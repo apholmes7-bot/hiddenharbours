@@ -133,10 +133,10 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (def.Lamps == null || def.Lamps.Length == 0) missing.Add(hull.Key);
             }
 
-            Assert.AreEqual(39, counted,
-                "twenty-one rigs publish navMounts and they dress thirty-nine hulls between them (the " +
+            Assert.AreEqual(40, counted,
+                "twenty-two rigs publish navMounts and they dress forty hulls between them (the " +
                 "lobster generator alone makes eighteen; the dory shows one all-round white, the punt, " +
-                "the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff and the lease scow a red, a green and an all-round white). A different number means a rig gained or " +
+                "the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow and the bowrider a red, a green and an all-round white). A different number means a rig gained or " +
                 "lost nav mounts, and the fleet's lamp table needs re-deriving — run the probe.");
             CollectionAssert.IsEmpty(missing,
                 "every hull whose rig says where her lamps are must declare them. Missing: " +
@@ -492,8 +492,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 "past their own bow: the cape, the lobster boat, her eighteen variants, the sport " +
                 "fisher convertible, the purse seiner, the scallop dragger, the harbour tug and the " +
                 "rescue lifeboat.");
-            Assert.AreEqual(14, without,
-                "and fourteen are not — the dory, the punt, the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff and the lease scow (no house published " +
+            Assert.AreEqual(15, without,
+                "and fifteen are not — the dory, the punt, the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow and the bowrider (no house published " +
                 "to con from), the side dragger, both stern trawlers, the coastal packet, the " +
                 "tanker and the sport fisher skybridge all con from abaft the point where a 9 m beam " +
                 "would clear their own stem, so a mount on them would rake their own deck rather than " +

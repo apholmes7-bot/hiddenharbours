@@ -163,6 +163,18 @@ MonoBehaviour:
       no fitting.'
   DefaultMount: 0
   Mounts:
+  - HullId: hullmesh.bowrider_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.86790085, y: 1.5792, z: 1.1646672}
+    NormalMetres: {x: -0.8487649, y: 0.29410252, z: -0.43943363}
+    LensMetres: {x: -0.9018514, y: 1.5909641, z: 1.14709}
+  - HullId: hullmesh.bowrider_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.86790085, y: 1.5792, z: 1.1646672}
+    NormalMetres: {x: 0.8487649, y: 0.29410252, z: -0.43943363}
+    LensMetres: {x: 0.9018514, y: 1.5909641, z: 1.14709}
   - HullId: hullmesh.cape_islander_iso
     Row: 0
     Mount: 0
