@@ -519,6 +519,48 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void SurfContrast_ThinFoamOnlyInsideTheCrest_AndLiftOnlyTheWhiteTone()
+        {
+            float Floor(float lip, float sheet, float relief) =>
+                WaterSurface.ShoreCrestUnderlay(lip, sheet, 0.5f, 0.5f, relief, 0.25f);
+            Assert.AreEqual(0f, Floor(0f, 1f, 0f));
+            Assert.AreEqual(0f, Floor(0f, 0.49f, 1f));
+            Assert.AreEqual(0.125f, Floor(0f, 0.5f, 1f));
+            Assert.AreEqual(0.5f, Floor(0.5f, 1f, 1f));
+            float Scale(float lip, float alpha, float cap, float field, float shoreX) =>
+                WaterSurface.ShoreCrestCapScale(0.75f, lip, 1f, alpha, 1f, cap, field, 0.5f, shoreX, 1f);
+            Assert.AreEqual(0.75f, Scale(1f, 1f, 0f, 1f, 0f));
+            Assert.AreEqual(0.75f, Scale(1f, 1f, 0.6f, 1f, 0f));
+            Assert.AreEqual(0.75f, Scale(1f, 0f, 1f, 1f, 0f));
+            Assert.AreEqual(0.75f, Scale(0.5f, 1f, 1f, 1f, 0f));
+            Assert.AreEqual(0.75f, Scale(1f, 1f, 1f, 0.25f, 0f));
+            Assert.AreEqual(1f, Scale(1f, 1f, 1f, 0.25f, 0.25f));
+        }
+
+        [Test]
+        public void SurfContrast_DepositStepsDownBeforeTheLipTopUp()
+        {
+            var contrast = new Vector4(0.5f, 0.75f, 0f, 0f);
+            Assert.AreEqual(0.5f, WaterSurface.ShoreDepositTone(0.5f, 0f, 1f, 1f, Vector4.zero));
+            Assert.AreEqual(0.5f, WaterSurface.ShoreDepositTone(0.5f, 0.5f, 1f, 1f, contrast));
+            Assert.AreEqual(0.375f, WaterSurface.ShoreDepositTone(0.5f, 0.49f, 1f, 1f, contrast));
+            Assert.AreEqual(0.5f, WaterSurface.ShoreDepositTone(0.5f, 0.25f, 0.5f, 1f, contrast));
+            Assert.AreEqual(0.5f, WaterSurface.ShoreDepositTone(0.5f, 0.25f, 1f, 0.5f, contrast));
+            Assert.AreEqual(0f, WaterSurface.ShoreDepositTone(0f, 0.49f, 1f, 1f, contrast));
+            string src = Src();
+            StringAssert.Contains("_SurfContrast      (\"Beach surf: x deposit cut (0 off), y thin share, z crest cap, w front tear relief\", Vector) = (0, 0, 0, 0)", src);
+            StringAssert.Contains("float4 _SurfContrast;", src);
+            int floor = IndexOf(src, "if (_SurfContrast.w > 0.0 && surfShore > 0.0 && surfBank <= 0.0");
+            int overlap = IndexOf(src, "if (_SurfOverlap.x > 0.0 && surfJoinStep > 0.0");
+            int cap = IndexOf(src, "if (_SurfContrast.z > 0.0 && lipTravel > 0.0 && surfShore > 0.0 && surfBank <= 0.0");
+            int tone = IndexOf(src, "wakeFoam = ShoreToneHard(wakeFoam / washCeil) * washCeil;");
+            int gate = IndexOf(src, "if (_SurfContrast.x > 0.0 && joinResidue && surfShore > 0.0 && residueLook > 0.0");
+            int thin = IndexOf(src, "if (drainField < cut) wakeFoam *= saturate(_SurfContrast.y);");
+            int topUp = IndexOf(src, "float topUp = saturate((wakeFoam - surfJoinLip)");
+            Assert.That(floor < overlap && overlap < cap && cap < tone && tone < gate && gate < thin && thin < topUp);
+        }
+
+        [Test]
         public void SurfJoin_FullOverlapKeepsTheGreaterCoverage()
         {
             float capped = WaterSurface.ShoreSurfJoinLip01(1f, 0.5f, 0.5f, 0f, 1f);
@@ -852,6 +894,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "meet the sand lip at the still line and break up the seam with older foam while keeping the crest bright");
             StringAssert.Contains("\n    - _SurfOverlap: {r: 1.58, g: 0.24, b: 0.6, a: 0.57}\n", mat,
                 "interrupt the lip's straight back and close the dark channel over fresh deposits");
+            StringAssert.Contains("\n    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}\n", mat,
+                "separate the bright crest from the older wash without opening holes in the deposit");
             StringAssert.Contains("\n    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n", mat,
                 "give the fresh sheet a one-second window to keep the spring-low breaker visible before it drains");
             StringAssert.Contains("\n    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n", mat);

@@ -3250,6 +3250,25 @@ namespace HiddenHarbours.Art
                 : Mathf.Min(edge, Mathf.Clamp01(tones.w));
         }
 
+        /// <summary>Keep a thin tone through tears inside a fully formed beach lip before overlap.</summary>
+        public static float ShoreCrestUnderlay(float lip, float washLip, float cut, float strength, float relief, float thin)
+            => relief > 0f && washLip > 0f && washLip >= cut
+                ? Mathf.Max(lip, strength * Mathf.Clamp01(relief) * Mathf.Clamp01(thin)) : lip;
+
+        /// <summary>Only the top tone of the travelling lip can lift the cap.</summary>
+        public static float ShoreCrestCapScale(float scale, float lip, float strength, float alpha, float heaviest,
+            float crestCap, float field, float foamCut, float shoreX, float joinM)
+        {
+            if (crestCap <= 0f || lip < strength || lip * alpha <= 0f) return scale;
+            float cut = Mathf.Clamp01(foamCut - shoreX / Mathf.Max(joinM, 1e-3f));
+            return field >= cut ? Mathf.Max(scale, Mathf.Clamp01(crestCap / Mathf.Max(heaviest, 1e-4f))) : scale;
+        }
+
+        /// <summary>Thin the shore deposit on the raw drain patches before topping up the lip.</summary>
+        public static float ShoreDepositTone(float cover, float field, float shore, float breaking, Vector4 contrast)
+            => contrast.x > 0f && field < Mathf.Clamp01(contrast.x) * shore * breaking
+                ? cover * Mathf.Clamp01(contrast.y) : cover;
+
         /// <summary>(the blind verdict of 12-17: an even milky veil behind) The shore residue's opening threshold —
         /// the shader's <c>residueThr</c>: from <paramref name="frontOpen"/> (_SurfShoreOpen.x) while fresh to
         /// <paramref name="oldestOpen"/> (never below front) as the freshness falls to 0.</summary>

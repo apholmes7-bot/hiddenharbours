@@ -26,7 +26,9 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "ebd81feb99e36dbe4dd6a91273b6548407361229c2498be6edc9820225db6c5d";
+        const string BaseWaterHash = "4081543ab34ff951aec9339d488e277d301c4fcef581c0035c036b1406d836dd";
+        // Re-approved at the beach crest (feat/beach-surf, 12-18). _SurfContrast thins deposited foam in patches
+        // and lifts the travelling lip's white tone. Its default (0, 0, 0, 0) keeps the older arithmetic.
         // Re-approved at the high-water fringe (feat/beach-surf, 12-18). _WashHighWater varies the sand foam
         // and keeps short white strokes along the wash. Its default (0, 0, 0, 0) keeps the older arithmetic.
         // Re-approved at the low-tide bank tips (feat/beach-surf, 12-18). _SurfBankTaper breaks the wet lip
@@ -338,7 +340,8 @@ namespace HiddenHarbours.Tests.EditMode
                     // _SurfOverlap breaks the back of the travelling lip over the older wash.
                     // _SurfBankTaper breaks bank lips, keeps remnants over narrow bars and tapers the wash stroke.
                     // _WashHighWater varies the outer sand foam and keeps short fresh sections of the wash line.
-                    // Exactly those seventeen new keys are authorized and stripped before the hash. BeachSurfLookTests pins them.
+                    // _SurfContrast separates the travelling crest from patches of thinner deposited foam.
+                    // Exactly those eighteen new keys are authorized and stripped before the hash. BeachSurfLookTests pins them.
                     foreach (string beachKey in new[] { "    - _SurfShoreLook: 1\n",
                                  "    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n",
                                  "    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n",
@@ -351,6 +354,7 @@ namespace HiddenHarbours.Tests.EditMode
                                  "    - _SurfLipTravel: {r: 1, g: 0.36, b: 0.68, a: 0.85}\n",
                                  "    - _SurfJoin: {r: 0.75, g: 0.83, b: 0.6, a: 0.78}\n",
                                  "    - _SurfOverlap: {r: 1.58, g: 0.24, b: 0.6, a: 0.57}\n",
+                                 "    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}\n",
                                  "    - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}\n",
                                  "    - _SurfBankTaper: {r: 0.41, g: 0.85, b: 2.6, a: 0.08}\n",
                                  "    - _WashBend: {r: 0.5, g: 0.18, b: 0.38, a: 0.16}\n",
@@ -579,7 +583,9 @@ namespace HiddenHarbours.Tests.EditMode
                 // WashLineAcross01. The optional inputs preserve the previous results with _SurfBankTaper off.
                 // The high-water fringe adds HighWashShare01, HighWashChurn01 and HighWashLipAge01 for
                 // sand cover and wash lip age. The _WashHighWater default keeps the older arithmetic.
-                Is.EqualTo("6691b1ff0795eaed31aa5b40f9301c75e1c19cf595539551da316c781bdfc254"));
+                // The beach crest adds ShoreCrestUnderlay, ShoreCrestCapScale and ShoreDepositTone for the lip
+                // and the wash behind it. The _SurfContrast default keeps the older arithmetic.
+                Is.EqualTo("f5de71f481394e89cb7e83ef0bce29e1f0f43b961dd265d5622a70f72736179c"));
         }
 
         static void RequireGpu()

@@ -532,6 +532,7 @@ Shader "HiddenHarbours/Water"
         // freshness footprint seaward. With z enabled, w limits double coverage at this join.
         _SurfJoin          ("Surf joins: x shore reach m, y freshness variation, z deposit share, w lip overlap", Vector) = (0, 0, 0, 0)
         _SurfOverlap       ("Surf overlap: x trailing cut (0 off), y start behind lip, z full cut behind lip, w freshness recovery", Vector) = (0, 0, 0, 0)
+        _SurfContrast      ("Beach surf: x deposit cut (0 off), y thin share, z crest cap, w front tear relief", Vector) = (0, 0, 0, 0)
         _SurfBank          ("Bank foam: x seaward reach m (0 = off), y clear depth m, z lip width share, w lip and left foam cut", Vector) = (0, 0, 0, 0)
         _WashBend          ("Wash line bends: x alongshore reach m (0 = off), y thin turn, z cut turn, w thin cap", Vector) = (0, 0, 0, 0)
         _WashHighWater     ("High wash: x full tide above datum m (0 off), y patch m, z outer sand loss, w white cut", Vector) = (0, 0, 0, 0)
@@ -2055,6 +2056,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SurfLipTravel;
                 float4 _SurfJoin;
                 float4 _SurfOverlap;
+                float4 _SurfContrast;
                 float4 _SurfBank;
                 float4 _WashBend;
                 float4 _WashHighWater;
@@ -8778,6 +8780,12 @@ Shader "HiddenHarbours/Water"
                                        ? min(edge, saturate(_SurfLipTones.w)) : edge;
                         lip = min(lip, strength * sandTone);
                     }
+                    // Hold a thin tone inside the crest where the break and the openings both cut out.
+                    // Use the same sheet as the visible lip. Leave its fading back and bank tears alone.
+                    // Twin: ShoreCrestUnderlay.
+                    if (_SurfContrast.w > 0.0 && surfShore > 0.0 && surfBank <= 0.0 && _SurfLipTones.y > 0.0
+                        && _SurfBeatStrength > 0.001 && washLip > 0.0 && washLip >= _ShoreFoamCut)
+                        lip = max(lip, strength * saturate(_SurfContrast.w) * saturate(_SurfLipTones.w));
                     // Let old foam through the back of the travelling lip across the first march step.
                     // The drain patches choose where the white ends. Keep the leading edge and sand intact.
                     // Twins: ShoreOverlapCut01 and ShoreOverlapLip. The reach matches ShoreResidueReachM below.
@@ -8815,6 +8823,16 @@ Shader "HiddenHarbours/Water"
                         float freshCap = lerp(saturate(_WashMaxCover), max(saturate(_SurfShoreAge.z), saturate(_WashMaxCover)),
                                               saturate(surfFresh * shoreSurf));
                         washCapScale = washHeaviest > freshCap ? freshCap / max(washHeaviest, 1e-4) : 1.0;
+                    }
+                    // The travelling lip can still be white after the swept sheet starts ageing.
+                    // Lift only its surviving top tone. Twin: ShoreCrestCapScale.
+                    if (_SurfContrast.z > 0.0 && lipTravel > 0.0 && surfShore > 0.0 && surfBank <= 0.0
+                        && lip >= strength && lip * _SurfLipColor.a > 0.0)
+                    {
+                        // Let the brightest patches meet the sand at different points on the join.
+                        float cut = saturate(_ShoreFoamCut - surfShoreX / max(_SurfJoin.x, 1e-3));
+                        if (surfOpenField >= cut)
+                            washCapScale = max(washCapScale, saturate(_SurfContrast.z / max(washHeaviest, 1e-4)));
                     }
                     // v8: the shore surf in the water wears the same cap, so the sea reads through its foam too.
                     col.rgb = lerp(washUnder, col.rgb, lerp(1.0, washCapScale, max(washBeach, shoreSurf)));
@@ -9290,6 +9308,15 @@ Shader "HiddenHarbours/Water"
                     float washCeil = saturate(_WakeFoamStrength);
                     if (_ShoreFoamTones >= 0.5 && washCeil > 1e-4)
                         wakeFoam = ShoreToneHard(wakeFoam / washCeil) * washCeil;
+                    // Held freshness can leave the whole deposit in one tone. Use the original drain
+                    // patches to thin it before the lip tops up, without punching through to bare water.
+                    // Twin: ShoreDepositTone.
+                    if (_SurfContrast.x > 0.0 && joinResidue && surfShore > 0.0 && residueLook > 0.0
+                        && _WashDrainPatches.y > 0.0 && _WashDrainPatches.z > 0.0 && _SurfShoreAge.x > 0.0)
+                    {
+                        float cut = saturate(_SurfContrast.x) * surfShore * surfBreaking;
+                        if (drainField < cut) wakeFoam *= saturate(_SurfContrast.y);
+                    }
                     // At the join the two tones describe one layer. Top the lip up to the residue's
                     // coverage instead of doubling the white at its back. Twin: ShoreResidueOverLip.
                     if (joinResidue && surfJoinStep > 0.0 && surfJoinLip > 0.0 && _SurfJoin.w > 0.0)

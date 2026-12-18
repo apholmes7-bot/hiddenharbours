@@ -388,6 +388,7 @@ Material:
     - _SurfLipTravel: {r: 1, g: 0.36, b: 0.68, a: 0.85}
     - _SurfJoin: {r: 0.75, g: 0.83, b: 0.6, a: 0.78}
     - _SurfOverlap: {r: 1.58, g: 0.24, b: 0.6, a: 0.57}
+    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}
     - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}
     - _SurfBankTaper: {r: 0.41, g: 0.85, b: 2.6, a: 0.08}
     - _WashBend: {r: 0.5, g: 0.18, b: 0.38, a: 0.16}
