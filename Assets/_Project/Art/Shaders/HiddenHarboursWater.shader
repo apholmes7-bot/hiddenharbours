@@ -681,6 +681,10 @@ Shader "HiddenHarbours/Water"
         _MirrorTiltSoft  ("Mirror tilt knee (0 = sharp cusp, 1 = soft round)", Range(0,1)) = 0
         _ReflectionSunStreak   ("Reflection sun streak intensity", Range(0,2)) = 0.9
         _ReflectionSunSharp    ("Reflection sun streak sharpness", Float) = 6.0
+        // The streak's glints were the contour lines of two noises: long thin loops over a breeze. x the share of
+        // the broken form (0 = the loops, bit-exact), y the piece size (m), z the share of pieces dropped, w the
+        // level a glint must reach to light: above it a flat crisp highlight, below it nothing.
+        _SunStreakBreak        ("Sun streak pieces (x share, y piece size m, z dropped, w crisp level)", Vector) = (0, 0.5, 0.5, 0.5)
 
         [Header(Object reflections (ADR 0027 num 8)   the HHReflect list warped by the wave field)]
         // Boats, wharf and bankside trees REFLECT in the water. _HHReflectTex is a fourth filtered
@@ -2103,6 +2107,7 @@ Shader "HiddenHarbours/Water"
                 float  _MirrorTiltSoft;
                 float  _ReflectionSunStreak;
                 float  _ReflectionSunSharp;
+                float4 _SunStreakBreak;
                 // ADR 0027 #8 — object reflections (the HHReflect list, warped by the wave field).
                 float  _ObjectReflectStrength;
                 float  _ObjectReflectWarp;
@@ -5647,6 +5652,17 @@ Shader "HiddenHarbours/Water"
                     float g1 = ValueNoise(Pixelize(sunUV * 0.7));
                     float g2 = ValueNoise(Pixelize(sunUV * 1.6 + 5.3));
                     float streak = pow(saturate(1.0 - abs(g1 - g2) * 2.0), max(_ReflectionSunSharp, 1.0));
+                    // SHORT CRISP GLINTS (_SunStreakBreak; twin: WaterReflection.StreakPiece): the ridge above is a
+                    // contour of two noises, so over a breeze it drew long looping hairlines. Cut it into pieces y
+                    // metres long that ride the glint field's own drift, drop a z share of them, and draw what is
+                    // left flat: lit where the ridge passes w, dark elsewhere. x 0 skips it, bit-exact.
+                    [branch] if (_SunStreakBreak.x > 0.0)
+                    {
+                        float piece = FoamValueNoise(Pixelize(pp / max(_SunStreakBreak.y, 1e-3) + float2(t * 0.5, -t * 0.3))
+                                                     + float2(13.7, 4.1));
+                        float lit = step(saturate(_SunStreakBreak.w), streak) * step(saturate(_SunStreakBreak.z), piece);
+                        streak = lerp(streak, lit, saturate(_SunStreakBreak.x));
+                    }
                     // only when the sun is up (or the cycle is off, in which case _SunElevation is 0 -> treat as day).
                     float sunUp = cycleOn ? saturate(_SunElevation) : 1.0;
                     // ---- GLITTER NEEDS RIPPLES (the same ruling, the other half of the surface) -----------

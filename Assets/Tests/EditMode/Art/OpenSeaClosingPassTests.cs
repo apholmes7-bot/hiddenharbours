@@ -103,6 +103,38 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _CapTrail: {r: 1, g: 0.5, b: 0.15, a: 0}", mat);
         }
 
+        // [glints] ---- the breeze's sun streak in short crisp pieces ----------------------------------------------
+
+        static readonly Vector4 Glints = new Vector4(1f, 0.2f, 0.7f, 0.4f);
+
+        [Test]
+        public void NoPieces_IsTheRidgeUnchanged()
+        {
+            var off = new Vector4(0f, 0.2f, 0.7f, 0.4f);
+            foreach (float s in new[] { 0f, 0.2f, 0.41f, 0.9f, 1f })
+                foreach (float p in new[] { 0f, 0.5f, 0.71f, 1f })
+                    Assert.AreEqual(s, WaterReflection.StreakPiece(s, p, off), 1e-7f);
+        }
+
+        [Test]
+        public void ThePieces_AreFlat_AndADroppedPieceIsDark()
+        {
+            Assert.AreEqual(1f, WaterReflection.StreakPiece(0.45f, 0.8f, Glints), 1e-7f, "a kept piece over the level is lit flat");
+            Assert.AreEqual(1f, WaterReflection.StreakPiece(0.95f, 0.8f, Glints), 1e-7f, "the same light, not graded");
+            Assert.AreEqual(0f, WaterReflection.StreakPiece(0.35f, 0.8f, Glints), 1e-7f, "under the level: dark, so the ridge is a short dash");
+            Assert.AreEqual(0f, WaterReflection.StreakPiece(0.95f, 0.5f, Glints), 1e-7f, "a dropped piece cuts the hairline");
+        }
+
+        [Test]
+        public void TheShader_CarriesTheGlints_AndTheMaterialShipsThem()
+        {
+            string src = Shader();
+            StringAssert.Contains("_SunStreakBreak        (\"Sun streak pieces", src);
+            StringAssert.Contains("twin: WaterReflection.StreakPiece", src);
+            StringAssert.Contains("float lit = step(saturate(_SunStreakBreak.w), streak) * step(saturate(_SunStreakBreak.z), piece);", src);
+            StringAssert.Contains("- _SunStreakBreak: {r: 1, g: 0.2, b: 0.7, a: 0.4}", Mat());
+        }
+
         // [end]
     }
 }

@@ -236,6 +236,19 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>
+        /// Twin of the shader's SHORT CRISP GLINTS (<c>_SunStreakBreak</c>): the sun streak's ridge
+        /// <paramref name="streak"/> (a contour of two noises, which drew long looping hairlines over a breeze)
+        /// cut by a piece field <paramref name="piece01"/> laid <paramref name="brk"/>.y metres to the piece:
+        /// a z share of the pieces dropped, the rest drawn flat, lit where the ridge passes w. x blends the
+        /// pieces in; x 0 is the ridge unchanged. Change one, change BOTH in the same PR.
+        /// </summary>
+        public static float StreakPiece(float streak, float piece01, Vector4 brk)
+        {
+            float lit = (streak >= Mathf.Clamp01(brk.w) ? 1f : 0f) * (piece01 >= Mathf.Clamp01(brk.z) ? 1f : 0f);
+            return Mathf.Lerp(streak, lit, Mathf.Clamp01(brk.x));
+        }
+
+        /// <summary>
         /// Twin of the shader's <c>CloudToneFlat</c>: the cloud cover (0..1) rounded to one of
         /// <paramref name="tones"/> flat tones above clear by hard thresholds, no dither. Fewer than one tone
         /// (after rounding) returns the cover unchanged. Change one, change BOTH in the same PR.
