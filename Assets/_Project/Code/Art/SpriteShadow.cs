@@ -712,6 +712,7 @@ namespace HiddenHarbours.Art
             // — the sun shadow above is byte-identical with or without a lamp in range.
             LampShadowSystem.RegisterCaster(this);
             CausticShadowMask.Register(_shadow);
+            PondShadow.Register(_shadow);   // after the mask, for the visible shade only
         }
 
         private void OnDisable()
@@ -720,6 +721,7 @@ namespace HiddenHarbours.Art
             if (_pool != null) _pool.enabled = false;
             LampShadowSystem.UnregisterCaster(this);
             CausticShadowMask.Unregister(_shadow);
+            PondShadow.Unregister(_shadow);
         }
 
         /// <summary>

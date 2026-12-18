@@ -86,6 +86,30 @@ namespace HiddenHarbours.Art
                 ? HullSunShadowMath.WaterAlphaScale(sunElevation, true, lowSunAlpha, fullSunElevation) * Mathf.Clamp01(waterAlpha)
                 : 1f;
 
+        // DayNightMath.ShadowStrength divided by sun height isolates weather without mistaking
+        // a low sun for cloud. Local rain can darken the sky further. Applied only on still water.
+        public static float PondReduction(float relief, float weather, float elevation, float strength, float rain)
+        {
+            if (elevation <= 0f || strength <= 0f) return 0f;
+            float lift = Mathf.Clamp01(relief);
+            if (weather <= 0f) return lift;
+            float clear = Mathf.Min(Mathf.Clamp01(strength / elevation), 1f - Mathf.Clamp01(rain));
+            return 1f - (1f - lift) * Mathf.Pow(clear, weather);
+        }
+
+        // One linear channel immediately before the visible sprite multiply. The R8 masks
+        // measure red loss, including overlap. Only one caster passes the visible stencil.
+        public static float PondChannel(float water, float column, float relief, float reduction,
+            float channelLoss, float redLoss, float artLoss, float screenLoss)
+        {
+            if (reduction <= 0f) return water;
+            float full = Mathf.Max(redLoss, 1e-6f);
+            float shade = channelLoss * (Mathf.Clamp01(artLoss / full) * (1f - reduction));
+            float floorShare = Mathf.Min(column, water) * Mathf.Clamp01(relief);
+            float screen = channelLoss * Mathf.Clamp01(screenLoss / full);
+            return (water - shade * (water - floorShare)) / Mathf.Max(1f - screen, 1e-6f);
+        }
+
         /// <summary>The breakup published to the shader: the profile's on water, 0 (a solid shade) on land.</summary>
         public static float Breakup(bool overWater, float breakup) => overWater ? Mathf.Clamp01(breakup) : 0f;
 

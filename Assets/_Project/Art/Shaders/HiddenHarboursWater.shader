@@ -27,6 +27,9 @@ Shader "HiddenHarbours/Water"
         // hard rounding, bit for bit.
         _DepthBandDitherWin ("Depth band edge dither window (0..1 of a band)", Range(0,1)) = 0.5
         _PondDepthSoftening ("Cut-off water depth edge contrast reduction (0 = unchanged)", Range(0,1)) = 0
+        // PondShadow reads these once per camera, after the caustic mask.
+        _PondShadowRelief ("Still water cast shadow reduction (0 = unchanged)", Range(0,1)) = 0
+        _PondShadowWeather ("Still water shadow clear sky exponent (0 = unchanged)", Float) = 0
         _PondTuftDensity ("Cut-off floor tuft probability (0 = original marram)", Range(0,1)) = 0
         _CreekDepthSoftening ("Tidal creek depth edge contrast reduction (0 = unchanged)", Range(0,1)) = 0
         _CreekBankReach ("Distance to probe for opposite banks (m)", Float) = 0
@@ -1515,6 +1518,8 @@ Shader "HiddenHarbours/Water"
             // CausticShadowMask publishes the origin and size in art pixels. Zero size is unbound.
             Texture2D<float> _HHCausticShadow;
             float4 _HHCausticShadowRect;
+            float4 _HHPondShadow; // RGB loss under one crown, fraction to restore
+            Texture2D<float> _HHPondScreen;
             #include "Assets/_Project/Art/Shaders/Include/DaylightSwellRead.hlsl"
 
             // ==== W4-4b — THE FLOOR IN THE SHALLOWS (ruling 7 of 2026-10-10: "Shallows: 2B") ==================
@@ -1871,6 +1876,8 @@ Shader "HiddenHarbours/Water"
                 float  _DepthBands;
                 float  _DepthBandDitherWin;
                 float  _PondDepthSoftening;
+                float  _PondShadowRelief;
+                float  _PondShadowWeather;
                 float  _PondTuftDensity;
                 float  _CreekDepthSoftening;
                 float  _CreekBankReach;
@@ -7525,6 +7532,7 @@ Shader "HiddenHarbours/Water"
                 waveSlope *= swellKeep;
                 waveCrest *= swellKeep;
 
+                float3 pondColumn = 0.0;
             #if defined(_USE_SEABEDTEX)
                 // ---- SEABED ABSORPTION (col.rgb ONLY; ADR 0027 #7 — SUPERSEDES the Arc C see-through) --------
                 // The bottom is composited HERE by the shader itself, so col.a stays OPAQUE and the alpha-blend
@@ -7599,6 +7607,8 @@ Shader "HiddenHarbours/Water"
             #endif
                     // The bed's weight: per channel as before, or one banded value under _FloorFadeOneTone.
                     col.rgb = lerp(col.rgb, bed.rgb, FloorFadeWeight(bedT) * saturate(bed.a) * bedIn);
+                    // Save the transmitted colour before any direct light, reflection or foam.
+                    pondColumn = col.rgb;
                 }
             #endif
 
@@ -9060,6 +9070,32 @@ Shader "HiddenHarbours/Water"
                     ? lightContent / max(_DayNightTint.rgb,
                                          float3(DN_COMP_MIN_CHANNEL, DN_COMP_MIN_CHANNEL, DN_COMP_MIN_CHANNEL))
                     : lightContent;
+
+                // Only the pond receives this colour. An opaque sprite in front of it takes
+                // the original shade. Cancel the later shadow at its actual screen pixel and
+                // leave a lighter one on the caustic map's art cell. Both masks multiply on
+                // overlap, so cap each at one crown to match the visible pass's stencil.
+                // Only still water can raise the composed depth above the tidal depth.
+                [branch]
+                if (_HHPondShadow.w > 0.0 && seaReach == 0.0 && depth > 0.0 && _HHCausticShadowRect.z > 0.0 &&
+                    depth > (_WaterLevel - elevation))
+                {
+                    float2 cell = floor(worldXY * artPpu) - _HHCausticShadowRect.xy;
+                    uint width, height;
+                    _HHPondScreen.GetDimensions(width, height);
+                    if (all(cell >= 0.0) && all(cell < _HHCausticShadowRect.zw) && all(uint2(width, height) == uint2(_ScreenParams.xy)))
+                    {
+                        float artLoss = 1.0 - _HHCausticShadow.Load(int3(cell, 0));
+                        float screenLoss = 1.0 - _HHPondScreen.Load(int3(int2(IN.positionCS.xy), 0));
+                        float2 cast = saturate(float2(artLoss, screenLoss) / max(_HHPondShadow.r, 1e-6));
+                        // Spare the same share of the column under the remaining shade. The
+                        // shadow can never make a channel brighter than the unshaded water.
+                        // Twin: ShadowOnWater.PondChannel.
+                        float3 shade = _HHPondShadow.rgb * (cast.x * (1.0 - _HHPondShadow.w));
+                        float3 floorShare = min(pondColumn, col.rgb) * saturate(_PondShadowRelief);
+                        col.rgb = (col.rgb - shade * (col.rgb - floorShare)) / max(1.0 - _HHPondShadow.rgb * cast.y, 1e-6);
+                    }
+                }
 
                 if (leftFoamOnly) col.a = leftFoamA * _SurfColor.a;
                 return col;
