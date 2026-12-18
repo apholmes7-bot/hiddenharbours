@@ -175,6 +175,12 @@ namespace HiddenHarbours.Boats
                  "over this time. 0 = in one frame, the look before the 12-17 third review.")]
         [Min(0f)] public float LetGoSeconds;
 
+        [Tooltip("How far into the swing to rest (share of Oar Settle Seconds) his hands stay on the handles " +
+                 "before he lets go and the oars are laid home on their own. A handle swinging in to rest goes " +
+                 "out of his reach, and a hand kept on it is reached toward with a straight arm (the 12-17 fifth " +
+                 "review: the far arm seemed to grow out of his forehead). 1 = held through the whole swing.")]
+        [Range(0f, 1f)] public float HoldIntoRestShare;
+
         public static RowingStationConfig Default => new RowingStationConfig
         {
             Enabled = true,
@@ -209,6 +215,7 @@ namespace HiddenHarbours.Boats
             OarSettleSeconds = 0.8f,
             OarSettleLiftDegrees = 10f,
             LetGoSeconds = 0.5f,
+            HoldIntoRestShare = 1f,
         };
     }
 }

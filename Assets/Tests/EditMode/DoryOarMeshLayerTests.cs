@@ -329,6 +329,23 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsFalse(t.StarboardGripValid);
         }
 
+        /// <summary>The 12-17 fifth review: the far arm "seemed to grow out of his forehead", reaching straight for a
+        /// handle swinging in to rest out of his reach. He lets go part way into that swing; the plain rule holds
+        /// everywhere else.</summary>
+        [Test]
+        public void TheHands_LetGo_PartWayIntoTheSwingToRest()
+        {
+            int rest = DoryOarMath.RestingColumn;
+            Assert.IsTrue(DoryOarMeshLayer.HandsOn(false, rest, true, 0.3f, 0.8f, 0.5f), "held through the first half");
+            Assert.IsFalse(DoryOarMeshLayer.HandsOn(false, rest, true, 0.41f, 0.8f, 0.5f), "laid home on its own after it");
+            Assert.IsTrue(DoryOarMeshLayer.HandsOn(false, rest, true, 0.79f, 0.8f, 1f), "a share of 1 holds the whole swing");
+            Assert.IsTrue(DoryOarMeshLayer.HandsOn(false, DoryOarMath.TrailingColumn, true, 0.79f, 0.8f, 0f),
+                          "the swing to TRAILING is always held");
+            Assert.IsFalse(DoryOarMeshLayer.HandsOn(false, rest, false, 0f, 0.8f, 1f), "at rest: let go");
+            Assert.IsFalse(DoryOarMeshLayer.HandsOn(true, 3, false, 0f, 0.8f, 1f), "under power: never held");
+            Assert.AreEqual(1f, RowingStationConfig.Default.HoldIntoRestShare, 1e-6f, "the default is the plain rule");
+        }
+
         /// <summary>The 12-17 fifth review: the near handle's square end showed through the outside of her hull. A
         /// shipped oar is laid in toward the centreline by the station's distance as it seats, never outboard.</summary>
         [Test]

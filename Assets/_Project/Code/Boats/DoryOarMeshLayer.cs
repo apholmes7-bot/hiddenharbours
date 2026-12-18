@@ -451,8 +451,10 @@ namespace HiddenHarbours.Boats
             StarboardStroking = IsStrokeColumn(starColumn);
             // What the hands read: an oar is in his hands while it rows, while it trails and while it swings
             // to rest; he lets go once it lies at rest (or is stowed under power).
-            PortHeld = HandsOn(underPower, portColumn, _portSettle.Easing);
-            StarboardHeld = HandsOn(underPower, starColumn, _starSettle.Easing);
+            float holdShare = _hasStation ? _station.HoldIntoRestShare : 1f;
+            float settleSeconds = _hasStation ? _station.OarSettleSeconds : 0f;
+            PortHeld = HandsOn(underPower, portColumn, _portSettle.Easing, _portSettle.Elapsed, settleSeconds, holdShare);
+            StarboardHeld = HandsOn(underPower, starColumn, _starSettle.Easing, _starSettle.Elapsed, settleSeconds, holdShare);
             // And once he lets go, his hands and body come back to his lap over the station's let-go time.
             float letGoSeconds = _hasStation ? _station.LetGoSeconds : 0f;
             _portLetGo = StepLetGo(_portLetGo, PortHeld, underPower, dt, letGoSeconds);
@@ -580,6 +582,20 @@ namespace HiddenHarbours.Boats
         {
             if (underPower) return false;
             return IsStrokeColumn(column) || column == DoryOarMath.TrailingColumn || settling;
+        }
+
+        /// <summary>
+        /// <see cref="HandsOn(bool,int,bool)"/>, letting go part way into the swing to REST: once
+        /// <paramref name="elapsed"/> of <paramref name="settleSeconds"/> passes <paramref name="holdShare"/>
+        /// the oar is laid home on its own, before its handle swings out of his reach. A share of 1 (or no
+        /// settle time) is the plain rule.
+        /// </summary>
+        public static bool HandsOn(bool underPower, int column, bool settling, float elapsed, float settleSeconds,
+                                   float holdShare)
+        {
+            if (!HandsOn(underPower, column, settling)) return false;
+            if (!settling || column != DoryOarMath.RestingColumn || holdShare >= 1f || !(settleSeconds > 0f)) return true;
+            return elapsed < Mathf.Max(0f, holdShare) * settleSeconds;
         }
 
         /// <summary>
