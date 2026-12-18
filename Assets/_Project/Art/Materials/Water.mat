@@ -75,6 +75,7 @@ Material:
     - _PondRainShadowKeep: 0.52
     - _PondRainShadowReach: 0.1
     - _PondTuftDensity: 0.52
+    - _PondTuftVariation: 1
     - _CreekDepthSoftening: 0.75
     - _CreekBankReach: 32
     - _CreekBankLevel: 2.2

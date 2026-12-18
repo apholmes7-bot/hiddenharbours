@@ -34,6 +34,7 @@ Shader "HiddenHarbours/Water"
         _PondRainShadowKeep ("Local shade retained in pond rain (0 = unchanged)", Range(0,1)) = 0
         _PondRainShadowReach ("Wet canopy projection scale (0 = unchanged)", Range(0,1)) = 0
         _PondTuftDensity ("Cut-off floor tuft probability (0 = original marram)", Range(0,1)) = 0
+        _PondTuftVariation ("Share of pond tufts with independent shoots (0 = original tufts)", Range(0,1)) = 0
         _CreekDepthSoftening ("Tidal creek depth edge contrast reduction (0 = unchanged)", Range(0,1)) = 0
         _CreekBankReach ("Distance to probe for opposite banks (m)", Float) = 0
         _CreekBankLevel ("Creek bank elevation above datum (m, 0 = off)", Float) = 0
@@ -1886,6 +1887,7 @@ Shader "HiddenHarbours/Water"
                 float  _PondRainShadowKeep;
                 float  _PondRainShadowReach;
                 float  _PondTuftDensity;
+                float  _PondTuftVariation;
                 float  _CreekDepthSoftening;
                 float  _CreekBankReach;
                 float  _CreekBankLevel;
@@ -3071,7 +3073,44 @@ Shader "HiddenHarbours/Water"
             // Per fragment, from the same reach as the still water above this floor.
             static float hhPondTufts = 0.0;
 
-            // Six 16 x 8 drawings, two rows per word, bottom row in the low bits.
+            // Eight 8 x 8 silhouettes, one byte per row, bottom first. Stepping three
+            // drawings per row keeps even diagonal neighbours from sharing a silhouette.
+            bool PondShoots(float2 cell, int2 p, out bool root)
+            {
+                int shape = ((int)cell.x + 3 * (int)cell.y) & 7;
+                uint2 stem = uint2(0x266c7870u, 0x010e1830u); // wind bent
+                if (shape == 1) stem = uint2(0x1cf37e38u, 0x00000006u); // low whorl
+                if (shape == 2) stem = uint2(0x4c783830u, 0x00000406u); // split tip
+                if (shape == 3) stem = uint2(0x0f3c7060u, 0x00000001u); // ribbon
+                if (shape == 4) stem = uint2(0xdc3b3c18u, 0x20309098u); // forked rush
+                if (shape == 5) stem = uint2(0x32767c70u, 0x00001030u); // folded
+                if (shape == 6) stem = uint2(0x18d83c18u, 0x00008070u); // trailing
+                if (shape == 7) stem = uint2(0x686c3c38u, 0x02060c48u); // upright
+
+                // Seven bits choose a single or grouped stem, its companion, the gap,
+                // the height offset and the facing of the whole 16 x 8 drawing.
+                int pick = (int)floor(FoamHash21(cell + float2(41, 13)) * 128.0);
+                if ((pick & 64) != 0) p.x = 15 - p.x;
+                int side = (pick & 32) != 0 ? (pick & 3) : 0;
+                int gap = (pick >> 2) & 3;
+                if (side == 0) p.x -= gap + 2; // centre a lone stem in the spare half
+                uint blades = (stem[p.y / 4] >> (8 * (p.y & 3))) & 255u;
+                if (side != 0 && p.x >= 8)
+                {
+                    uint2 shoot = uint2(0x180c0703u, 0u); // leaning
+                    if (side == 2) shoot = uint2(0x020a0e06u, 0x00000103u); // spike
+                    if (side == 3) shoot = uint2(0x01131e0cu, 0u); // short curl
+                    p.x -= 8 + gap;
+                    // The tallest companion takes six rows, leaving two to stagger its base.
+                    p.y -= ((pick >> 4) & 1) * 2;
+                    if (p.y < 0) { root = false; return false; }
+                    blades = (shoot[p.y / 4] >> (8 * (p.y & 3))) & 255u;
+                }
+                root = p.y < 2;
+                return p.x >= 0 && ((blades >> max(p.x, 0)) & 1u) != 0u;
+            }
+
+            // Six original 16 x 8 drawings, two rows per word, bottom row in the low bits.
             // One drawing fits a 24 x 16 art-pixel cell with 8 pixels of room to move on each axis.
             bool PondTuft(float2 pixel, out bool root)
             {
@@ -3083,8 +3122,13 @@ Shader "HiddenHarbours/Water"
                 float2 cell = floor(pixel / cellSize);
                 if (FoamHash21(cell) >= hhPondTufts) return false;
                 float2 jitter = float2(FoamHash21(cell + float2(17, 5)), FoamHash21(cell + float2(3, 29)));
+                float variety = FoamHash21(cell + float2(11, 37));
+                bool varied = variety < _PondTuftVariation;
+                if (varied) jitter.y = frac(jitter.y + variety); // stagger roots along each row
                 int2 p = int2(pixel - cell * cellSize - floor(jitter * (cellSize - float2(16, 8) + 1.0)));
                 if (any(p < 0) || p.x >= 16 || p.y >= 8) return false;
+                if (varied)
+                    return PondShoots(cell, p, root);
                 int pick = (int)floor(FoamHash21(cell + float2(41, 13)) * 12.0);
                 if (pick >= 6) p.x = 15 - p.x;
                 int shape = pick % 6;
