@@ -165,6 +165,49 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("- _FaceReadLow: {r: 4, g: 0.1, b: 0.3, a: 2}", Mat());
         }
 
+        // [particles] ---- rain and spray on the art grid --------------------------------------------------------
+
+        [Test]
+        public void ARainStreak_IsOneArtPixelPerRow_InTwoFlatTones()
+        {
+            for (int slope = 0; slope < RainEmitter.SlantSteps.Length; slope++)
+            for (int len = RainEmitter.MinStreakPixels; len <= RainEmitter.MaxStreakPixels; len++)
+            {
+                int prev = RainEmitter.StreakColumn(slope, len, 0);
+                for (int row = 0; row < len; row++)
+                {
+                    int col = RainEmitter.StreakColumn(slope, len, row);
+                    Assert.GreaterOrEqual(col, 0);
+                    Assert.LessOrEqual(Mathf.Abs(col - prev), 1, "a stepped line: no gaps between rows");
+                    prev = col;
+                    byte a = RainEmitter.StreakTone(len, row);
+                    Assert.IsTrue(a == 255 || a == 128, "two flat tones, no ramp");
+                }
+            }
+            Assert.AreEqual(RainEmitter.MinStreakPixels, RainEmitter.StreakPixels(0f));
+            Assert.AreEqual(0, RainEmitter.SlopeStep(new Vector2(0f, -10f)), "still air falls straight");
+            Assert.AreEqual(RainEmitter.SlantSteps.Length - 1, RainEmitter.SlopeStep(new Vector2(-12f, -6f)), "a gale slants it fully");
+        }
+
+        [Test]
+        public void ASprayPuff_IsWholeArtPixels_InTwoFlatTones()
+        {
+            for (int n = SprayEmitter.MinPuffPixels; n <= SprayEmitter.MaxPuffPixels; n++)
+            {
+                int core = 0;
+                for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    byte a = SprayEmitter.PuffTexel(x, y, n);
+                    Assert.IsTrue(a == 0 || a == SprayEmitter.PuffCoreTone || a == SprayEmitter.PuffRingTone, "flat tones only");
+                    if (a == SprayEmitter.PuffCoreTone) core++;
+                }
+                Assert.Greater(core, 0, "every puff has a body");
+            }
+            Assert.AreEqual(SprayEmitter.MinPuffPixels, SprayEmitter.PuffPixels(0f));
+            Assert.AreEqual(SprayEmitter.MaxPuffPixels, SprayEmitter.PuffPixels(100f));
+        }
+
         // [end]
     }
 }
