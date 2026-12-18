@@ -404,6 +404,14 @@ namespace HiddenHarbours.Boats
                                           _bothIdleSeconds, _restGraceSeconds, DoryOarMath.StrokeColumns);
             PortPose = PoseFor(portColumn, portStyled);
             StarboardPose = PoseFor(starColumn, starStyled);
+            // Shipped where the station lays it (the 12-17 fourth review: looms along the gunwales, each in its
+            // own oarlock), not at the rig's fixed resting angle. The column is unchanged, so nothing that reads
+            // it (splash, hands, body) sees a difference.
+            if (_hasStation)
+            {
+                PortPose = ShippedOr(portColumn, PortPose, in _station);
+                StarboardPose = ShippedOr(starColumn, StarboardPose, in _station);
+            }
 
             // EASED TO REST: an oar that stops rowing swings to trailing, and on to rest, over the station's
             // settle time instead of in one frame. Only the drawn pose eases; the column (what the splash, the
@@ -510,6 +518,16 @@ namespace HiddenHarbours.Boats
             if (_port is ISeaCoverExemptFitting portFit) portFit.AheadOfSea = exempt && level && portIdle > 0f;
             if (_star is ISeaCoverExemptFitting starFit) starFit.AheadOfSea = exempt && level && starIdle > 0f;
         }
+
+        /// <summary>
+        /// The pose an oar is drawn in for <paramref name="column"/>: where the station ships it
+        /// (<see cref="RowingStationConfig.ShippedSweepDegrees"/>, <see cref="RowingStationConfig.ShippedDipDegrees"/>)
+        /// when it lies at rest, otherwise <paramref name="pose"/> unchanged.
+        /// </summary>
+        public static DoryOarMeshPose.Pose ShippedOr(int column, DoryOarMeshPose.Pose pose, in RowingStationConfig station)
+            => column == DoryOarMath.RestingColumn
+                ? new DoryOarMeshPose.Pose(station.ShippedSweepDegrees, station.ShippedDipDegrees)
+                : pose;
 
         /// <summary>
         /// How far an oar is seated in its tholes for <paramref name="column"/>: 0 unless it is shipped at

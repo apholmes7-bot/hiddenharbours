@@ -253,6 +253,26 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(0.4f, RowingFigureReader.LetGoOf(in onHull), 1e-6f);
         }
 
+        /// <summary>A shipped oar lies where the station ships it (the 12-17 fourth review: looms along the
+        /// gunwales, each in its own oarlock), the rig's fixed resting angle only as the default; a rowing or
+        /// trailing oar is untouched.</summary>
+        [Test]
+        public void AShippedOar_LiesWhereTheStationShipsIt()
+        {
+            RowingStationConfig station = RowingStationConfig.Default;
+            Assert.AreEqual(DoryOarMeshPose.RestingSweepDegrees, station.ShippedSweepDegrees, 1e-6f);
+            Assert.AreEqual(DoryOarMeshPose.RestingDipDegrees, station.ShippedDipDegrees, 1e-6f);
+            station.ShippedSweepDegrees = -86f;
+            station.ShippedDipDegrees = 0f;
+            var any = new DoryOarMeshPose.Pose(10f, 20f);
+            DoryOarMeshPose.Pose shipped = DoryOarMeshLayer.ShippedOr(DoryOarMath.RestingColumn, any, in station);
+            Assert.AreEqual(-86f, shipped.SweepDegrees, 1e-6f);
+            Assert.AreEqual(0f, shipped.DipDegrees, 1e-6f);
+            DoryOarMeshPose.Pose trailing = DoryOarMeshLayer.ShippedOr(DoryOarMath.TrailingColumn, any, in station);
+            Assert.AreEqual(10f, trailing.SweepDegrees, 1e-6f);
+            Assert.AreEqual(20f, trailing.DipDegrees, 1e-6f);
+        }
+
         /// <summary>A SHIPPED oar is seated in its tholes and rocks with her (the 12-17 third review: a levelled
         /// resting blade hung above the forward oarlock): no seat while it rows or trails, all of it once it
         /// lies at rest, the swing's smoothstep between, and the station's weight scales it.</summary>

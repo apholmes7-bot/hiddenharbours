@@ -110,6 +110,14 @@ namespace HiddenHarbours.Boats
                  "own half-thickness).")]
         [Min(0f)] public float RestHandAboveThighMeters;
 
+        [Tooltip("Where a SHIPPED oar lies (the oars at rest, let go): its sweep about its own oarlock, degrees " +
+                 "(0 = straight out abeam, -90 = laid fore and aft along the gunwale, blade forward). -72 is the rig's " +
+                 "'resting' state, which left the blades hanging outboard over the forward oarlocks.")]
+        [Range(-110f, 0f)] public float ShippedSweepDegrees;
+
+        [Tooltip("And its dip, degrees (positive = blade down). 0 lays the loom level on its thole, over the rail.")]
+        [Range(-20f, 30f)] public float ShippedDipDegrees;
+
         [Header("Holding the blades over the water")]
         [Tooltip("How much the oars are turned in their oarlocks against the hull's roll so each blade keeps " +
                  "its height over the water (1 = fully, as a rower does with his hands; 0 = the blades roll with " +
@@ -183,6 +191,8 @@ namespace HiddenHarbours.Boats
             RestBreathSeconds = 4f,
             RestHandAlongThigh = 0.86f,
             RestHandAboveThighMeters = 0.07f,
+            ShippedSweepDegrees = DoryOarMeshPose.RestingSweepDegrees,
+            ShippedDipDegrees = DoryOarMeshPose.RestingDipDegrees,
             RockLevelling = 1f,
             RockLevelReachMeters = 1.45f,
             BladeFloorMeters = 0.2f,
