@@ -53,6 +53,11 @@ namespace HiddenHarbours.Art
         [Tooltip("The lantern's colour (a wick's warm flame).")]
         [SerializeField] private Color _lanternColor = new Color(1f, 0.78f, 0.48f, 1f);
 
+        [Tooltip("A pole flood: the open working deck aft of its pole, its crew and gear, from over their heads.")]
+        [SerializeField] private Glow _poleFlood = new Glow(3.6f, 2.2f);
+        [Tooltip("The pole flood's colour (the deck light's warm work flood).")]
+        [SerializeField] private Color _poleFloodColor = new Color(1f, 0.86f, 0.62f, 1f);
+
         [Tooltip("The colour the white lamps (stern, masthead, anchor, searchlight) throw on her: the cabin windows' " +
                  "warm family, so their spill reads as lamplight and not as a cold grey disc. The sidelights keep red and green.")]
         [SerializeField] private Color _spillColor = new Color(1f, 0.80f, 0.46f, 1f);
@@ -71,6 +76,8 @@ namespace HiddenHarbours.Art
         [Range(10f, 89f)] [SerializeField] private float _windowSpillHalfAngleDegrees = 80f;
         [Tooltip("The deck light's pool is drawn out aft along her length by this much (1 = round).")]
         [Min(1f)] [SerializeField] private float _deckLightAftStretch = 3f;
+        [Tooltip("The pole flood's pool is drawn out aft of its pole along her length by this much (1 = round).")]
+        [Min(1f)] [SerializeField] private float _poleFloodAftStretch = 2.2f;
         [Tooltip("The searchlight lights only ahead of its lens, inside this full cone angle, degrees (no ring behind it).")]
         [Range(1f, 180f)] [SerializeField] private float _searchlightConeDegrees = 70f;
 
@@ -142,6 +149,7 @@ namespace HiddenHarbours.Art
         public float TintHueCompensation => Mathf.Clamp01(_tintHueCompensation);
         public Color SpillColor => _spillColor;
         public float DeckLightAftStretch => Mathf.Max(1f, _deckLightAftStretch);
+        public float PoleFloodAftStretch => Mathf.Max(1f, _poleFloodAftStretch);
         public float SearchlightConeDegrees => Mathf.Clamp(_searchlightConeDegrees, 1f, 180f);
         public float ScreenHalfAngleDegrees => Mathf.Clamp(_screenHalfAngleDegrees, 30f, 180f);
         public Glow WindowSpill => _windowSpill;
@@ -178,6 +186,7 @@ namespace HiddenHarbours.Art
         public Glow ForWork(BoatLampFittingSet.WorkLightKind kind, out Color color)
         {
             if (kind == BoatLampFittingSet.WorkLightKind.Lantern) { color = _lanternColor; return _lantern; }
+            if (kind == BoatLampFittingSet.WorkLightKind.PoleFlood) { color = _poleFloodColor; return _poleFlood; }
             color = _deckLightColor;
             return _deckLight;
         }

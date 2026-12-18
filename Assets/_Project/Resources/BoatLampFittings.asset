@@ -554,68 +554,136 @@ MonoBehaviour:
     Kind: 1
     Reason: 'A dory carries no wiring: a lantern on a short post on her forward thwart.'
     ReachMetres: 0
+    StationShare: 0
   - HullId: hullmesh.lobster_boat_iso
     Kind: 0
     Reason: 'A working lobster boat: traps come over the rail aft of the house.'
     ReachMetres: 0
+    StationShare: 0
   - HullId: hullmesh.cape_islander_iso
     Kind: 0
     Reason: 'She hauls and bands over her open after deck: a flood under her roof''s
       after edge.'
     ReachMetres: 0
+    StationShare: 0
   - HullId: hullmesh.lobster_inshore_hardtop_fundy_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
     ReachMetres: 0
+    StationShare: 0
   - HullId: hullmesh.lobster_inshore_hardtop_newfoundland_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
     ReachMetres: 0
+    StationShare: 0
   - HullId: hullmesh.lobster_inshore_hardtop_northumberland_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
     ReachMetres: 0
+    StationShare: 0
   - HullId: hullmesh.lobster_offshore_hardtop_fundy_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
     ReachMetres: 4.6
+    StationShare: 0
   - HullId: hullmesh.lobster_offshore_hardtop_newfoundland_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
     ReachMetres: 4.6
+    StationShare: 0
   - HullId: hullmesh.lobster_offshore_hardtop_northumberland_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
     ReachMetres: 4.6
+    StationShare: 0
   - HullId: hullmesh.lobster_standard_hardtop_fundy_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
     ReachMetres: 0
+    StationShare: 0
   - HullId: hullmesh.lobster_standard_hardtop_newfoundland_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
     ReachMetres: 0
+    StationShare: 0
   - HullId: hullmesh.lobster_standard_hardtop_northumberland_iso
     Kind: 0
     Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
       the trap deck.'
     ReachMetres: 0
+    StationShare: 0
   - HullId: hullmesh.purse_seiner_iso
     Kind: 0
     Reason: Sets and pumps her net over the after deck at night.
     ReachMetres: 0
+    StationShare: 0
   - HullId: hullmesh.scallop_dragger_iso
     Kind: 0
     Reason: Shucks on deck through the night.
     ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_inshore_open_fundy_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_inshore_open_newfoundland_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_inshore_open_northumberland_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_offshore_open_fundy_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_offshore_open_newfoundland_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_offshore_open_northumberland_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_standard_open_fundy_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_standard_open_newfoundland_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_standard_open_northumberland_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
   WorkLights:
   - HullId: hullmesh.cape_islander_iso
     Kind: 0
@@ -641,6 +709,18 @@ MonoBehaviour:
     Kind: 0
     MountMetres: {x: 0, y: -0.602499, z: 2.790152}
     LensMetres: {x: 0, y: -0.602499, z: 2.734152}
+  - HullId: hullmesh.lobster_inshore_open_fundy_iso
+    Kind: 2
+    MountMetres: {x: 0, y: 0.8799999, z: 0.4460001}
+    LensMetres: {x: 0, y: 0.8799999, z: 2.746}
+  - HullId: hullmesh.lobster_inshore_open_newfoundland_iso
+    Kind: 2
+    MountMetres: {x: 0, y: 0.4199999, z: 0.44600058}
+    LensMetres: {x: 0, y: 0.4199999, z: 2.7460005}
+  - HullId: hullmesh.lobster_inshore_open_northumberland_iso
+    Kind: 2
+    MountMetres: {x: 0, y: 0.05999991, z: 0.4460001}
+    LensMetres: {x: 0, y: 0.05999991, z: 2.746}
   - HullId: hullmesh.lobster_offshore_hardtop_fundy_iso
     Kind: 0
     MountMetres: {x: 0, y: 0.55000275, z: 3.58268}
@@ -653,6 +733,18 @@ MonoBehaviour:
     Kind: 0
     MountMetres: {x: 0, y: -1.0574976, z: 3.49644}
     LensMetres: {x: 0, y: -1.0574976, z: 3.44044}
+  - HullId: hullmesh.lobster_offshore_open_fundy_iso
+    Kind: 2
+    MountMetres: {x: 0, y: 1.4999998, z: 0.5559993}
+    LensMetres: {x: 0, y: 1.4999998, z: 2.8559992}
+  - HullId: hullmesh.lobster_offshore_open_newfoundland_iso
+    Kind: 2
+    MountMetres: {x: 0, y: 0.73999983, z: 0.5560007}
+    LensMetres: {x: 0, y: 0.73999983, z: 2.8560007}
+  - HullId: hullmesh.lobster_offshore_open_northumberland_iso
+    Kind: 2
+    MountMetres: {x: 0, y: 0.099999845, z: 0.55599976}
+    LensMetres: {x: 0, y: 0.099999845, z: 2.8559997}
   - HullId: hullmesh.lobster_standard_hardtop_fundy_iso
     Kind: 0
     MountMetres: {x: 0, y: 0.46500212, z: 3.2538}
@@ -665,6 +757,18 @@ MonoBehaviour:
     Kind: 0
     MountMetres: {x: 0, y: -0.8649981, z: 3.1754}
     LensMetres: {x: 0, y: -0.8649981, z: 3.1194}
+  - HullId: hullmesh.lobster_standard_open_fundy_iso
+    Kind: 2
+    MountMetres: {x: 0, y: 1.22, z: 0.50600004}
+    LensMetres: {x: 0, y: 1.22, z: 2.806}
+  - HullId: hullmesh.lobster_standard_open_newfoundland_iso
+    Kind: 2
+    MountMetres: {x: 0, y: 0.6, z: 0.5060005}
+    LensMetres: {x: 0, y: 0.6, z: 2.8060005}
+  - HullId: hullmesh.lobster_standard_open_northumberland_iso
+    Kind: 2
+    MountMetres: {x: 0, y: 0.08000006, z: 0.50599957}
+    LensMetres: {x: 0, y: 0.08000006, z: 2.8059995}
   - HullId: hullmesh.purse_seiner_iso
     Kind: 0
     MountMetres: {x: 0, y: 0.56500286, z: 4.9}
@@ -677,6 +781,12 @@ MonoBehaviour:
     Mesh: {fileID: 11400000, guid: a9434d8038c65b94d910f0292e4c27c0, type: 2}
     BackMetres: 0.056
     BackHalfSizeMetres: {x: 0.045, y: 0.08}
+  PoleFlood:
+    Mesh: {fileID: 11400000, guid: 2b3eefd5d4ed6fb4f90edaf5ce580a7b, type: 2}
+    FootDepthMetres: 0.12
+    PostHalfWidthMetres: 0.022
+  PoleFloodHeadMetres: 2.3
+  PoleFloodStationShare: 0.6
   PostUnit: {fileID: 11400000, guid: b153a84d67bf69544bc50a803a726fac, type: 2}
   PostEmbedMetres: 0.02
   MaxBracketMetres: 0.35

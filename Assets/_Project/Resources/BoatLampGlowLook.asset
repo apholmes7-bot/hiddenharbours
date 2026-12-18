@@ -36,11 +36,16 @@ MonoBehaviour:
     ReachMetres: 1.6
     Strength: 0.6
   _lanternColor: {r: 1, g: 0.78, b: 0.48, a: 1}
+  _poleFlood:
+    ReachMetres: 3.6
+    Strength: 2.2
+  _poleFloodColor: {r: 1, g: 0.86, b: 0.62, a: 1}
   _spillColor: {r: 1, g: 0.8, b: 0.46, a: 1}
   _windowSpill:
     ReachMetres: 0.8
     Strength: 0.4
   _deckLightAftStretch: 3
+  _poleFloodAftStretch: 2.2
   _searchlightConeDegrees: 70
   _screenHalfAngleDegrees: 100
   _windowSpillHalfAngleDegrees: 80

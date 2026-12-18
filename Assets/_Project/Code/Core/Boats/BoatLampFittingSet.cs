@@ -171,6 +171,9 @@ namespace HiddenHarbours.Core
             DeckLight = 0,
             /// <summary>A small lantern on its own short post, standing on a thwart near the bow (a dory's light).</summary>
             Lantern = 1,
+            /// <summary>A flood head on its own pole, standing on her open working deck aft of her helm, lens aft:
+            /// the deck light of a working boat with no roof to hang one under.</summary>
+            PoleFlood = 2,
         }
 
         /// <summary>Which hulls carry which work light, and why (the owner's table; a re-bake keeps it).</summary>
@@ -183,6 +186,9 @@ namespace HiddenHarbours.Core
             [Tooltip("How far this hull's work light reaches, metres: 0 = the glow look's own reach for its kind. " +
                      "A deck light hung high over a long working deck (an offshore hardtop) needs more to reach it.")]
             [Min(0f)] public float ReachMetres;
+            [Tooltip("A pole flood only: where along her length its pole is looked for first (0 = her transom, 1 = her stem); " +
+                     "the bake steps aft from there to the first clear spot on her deck. 0 = the set's own station.")]
+            [Range(0f, 1f)] public float StationShare;
         }
 
         [Tooltip("Which hulls carry a work light, and why. Written once by the bake when empty; yours after that.")]
@@ -205,7 +211,7 @@ namespace HiddenHarbours.Core
         {
             public string HullId;
             public WorkLightKind Kind;
-            [Tooltip("Where the fitting's back touches her (the roof's underside for a deck light).")]
+            [Tooltip("Where the fitting's back touches her (the roof's underside for a deck light; where a pole flood's pole is stepped on her deck).")]
             public Vector3 MountMetres;
             [Tooltip("The lens centre: where the light comes from.")]
             public Vector3 LensMetres;
@@ -217,6 +223,27 @@ namespace HiddenHarbours.Core
         [Tooltip("The deck light's fitting: lens facing down, its flat back on the roof's underside.")]
         public FlushFitting DeckLight;
 
+        [Tooltip("The pole flood's fitting: its head on a short stub, the stub carried on down to her deck as its pole.")]
+        public Fitting PoleFlood;
+
+        [Tooltip("How high a pole flood's head stands above the deck its pole is stepped on, metres: over the heads of her crew.")]
+        [Min(0.5f)] public float PoleFloodHeadMetres = 2.3f;
+
+        [Tooltip("Where along her length a pole flood's pole is looked for first, when her row gives none (0 = her transom, " +
+                 "1 = her stem): the bake steps aft from there to the first clear spot on her working deck.")]
+        [Range(0f, 1f)] public float PoleFloodStationShare = 0.6f;
+
+        /// <summary>Where this hull's pole flood is looked for first: her row's own station, else the set's.</summary>
+        public float PoleStationFor(string hullId)
+        {
+            if (WorkLightChoices != null && hullId != null)
+                for (int i = 0; i < WorkLightChoices.Length; i++)
+                    if (WorkLightChoices[i].HullId == hullId && WorkLightChoices[i].Kind == WorkLightKind.PoleFlood
+                        && WorkLightChoices[i].StationShare > 0f)
+                        return Mathf.Clamp01(WorkLightChoices[i].StationShare);
+            return Mathf.Clamp01(PoleFloodStationShare);
+        }
+
         /// <summary>The fitting a work light of this kind burns in.</summary>
         public bool TryWorkFitting(WorkLightKind kind, out FlushFitting fitting)
         {
@@ -225,6 +252,13 @@ namespace HiddenHarbours.Core
                 // The all-round lantern, its own short post under it: the post's foot is what stands on her.
                 fitting = new FlushFitting { Mesh = Lantern.Mesh, BackMetres = Lantern.FootDepthMetres,
                                              BackHalfSizeMetres = new Vector2(Lantern.PostHalfWidthMetres, Lantern.PostHalfWidthMetres) };
+                return fitting.IsSet;
+            }
+            if (kind == WorkLightKind.PoleFlood)
+            {
+                // The head on its stub; the stub's foot is where the pole the bake measures down to her deck begins.
+                fitting = new FlushFitting { Mesh = PoleFlood.Mesh, BackMetres = PoleFlood.FootDepthMetres,
+                                             BackHalfSizeMetres = new Vector2(PoleFlood.PostHalfWidthMetres, PoleFlood.PostHalfWidthMetres) };
                 return fitting.IsSet;
             }
             fitting = kind == WorkLightKind.DeckLight ? DeckLight : default;

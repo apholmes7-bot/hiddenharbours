@@ -171,5 +171,20 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 Assert.Greater(set.WorkReachFor(id, BoatLampFittingSet.WorkLightKind.DeckLight), shared,
                                $"{id}: her deck light hangs higher over a longer deck and must reach further");
         }
+
+        [Test]
+        public void APoleFlood_LightsTheDeckUnderIt_FromOverHerCrewsHeads()
+        {
+            var look = Resources.Load<BoatLampGlowLook>(BoatLampGlowLook.ResourcePath);
+            BoatLampFittingSet set = BoatLampFittingSet.Current;
+            Assert.IsNotNull(look);
+            Assert.IsNotNull(set);
+            BoatLampGlowLook.Glow g = look.ForWork(BoatLampFittingSet.WorkLightKind.PoleFlood, out Color c);
+            Assert.Greater(g.Strength, 0f, "a pole flood that lights nothing");
+            // Its head stands over her crew: its glow must still reach the deck it is stepped on, and beyond it.
+            Assert.Greater(g.ReachMetres, set.PoleFloodHeadMetres, "the pole flood's glow stops short of the deck under it");
+            Assert.Greater(c.r, c.b, "a work flood is warm, not cold");
+            Assert.GreaterOrEqual(look.PoleFloodAftStretch, 1f);
+        }
     }
 }

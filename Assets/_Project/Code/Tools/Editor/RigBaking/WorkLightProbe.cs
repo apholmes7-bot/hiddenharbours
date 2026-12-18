@@ -157,6 +157,64 @@ namespace HiddenHarbours.Tools.RigBaking
                                 Note = $"on her forward thwart at {yc:F2} m ({run:F2} m wide), {h[mid]:F2} m up" };
         }
 
+        /// <summary>
+        /// A POLE FLOOD: its pole stepped on her open working deck on the centreline, its head
+        /// <paramref name="headHeight"/> above that step. From <paramref name="stationY"/> the search steps aft and
+        /// takes the first spot that is her working DECK (her lowest open boards aft of the station, not a house roof, a
+        /// console, a hatch or a box standing on them)
+        /// with open air straight up past the head over the whole of the head's footprint (no roof, no rail, no
+        /// windscreen in the way). Her rigging is looked through for the deck but not for the air: a pole may not
+        /// stand inside an arch.
+        /// </summary>
+        /// <param name="stationY">Where to start looking, rig metres along her length.</param>
+        /// <param name="headHeight">How far above the step the head's centre (the fitting's origin) stands, metres.</param>
+        /// <param name="headHalf">The head's half-size across and along her (x, y), metres: the air it needs.</param>
+        /// <param name="headTop">How far the head stands above its own centre, metres.</param>
+        public static Result PoleFlood(SidelightMountProbe.HullShape s, float stationY, float headHeight, Vector2 headHalf, float headTop)
+        {
+            bool[] skip = RiggingSkip(s);
+            float y0 = s.Bounds.min.y + EndClear, y1 = s.Bounds.max.y - EndClear;
+            int n = Mathf.Max(2, Mathf.CeilToInt((y1 - y0) / Step) + 1);
+            var h = new float[n];
+            float top = s.Bounds.max.z + 1f;
+            for (int i = 0; i < n; i++)
+            {
+                float y = y0 + i * Step;
+                h[i] = float.NaN;
+                if (LampMountGeometry.Raycast(new Vector3(0f, y, top), Vector3.back, s.V, s.T, skip, top - s.Bounds.min.z + 1f,
+                                              out float d, out _, out Vector3 nn) && nn.z >= DownMin)
+                    h[i] = top - d;
+            }
+            int start = Mathf.Clamp(Mathf.FloorToInt((stationY - y0) / Step), 0, n - 1);
+            // Her working deck is her LOWEST open boards between her transom and the station: anything standing higher
+            // (a house roof, a console, a box, a hatch, a raised foredeck) is not where a pole is stepped.
+            float floor = float.MaxValue;
+            for (int i = 0; i <= start; i++) if (!float.IsNaN(h[i])) floor = Mathf.Min(floor, h[i]);
+            if (floor == float.MaxValue) return new Result { Note = "nothing of her under her centreline aft of the station" };
+            for (int i = start; i >= 0; i--)
+            {
+                if (float.IsNaN(h[i])) continue;
+                if (h[i] >= floor + ThwartRise) continue;   // raised above her working deck
+                float y = y0 + i * Step;
+                var step = new Vector3(0f, y, h[i]);
+                float rise = headHeight + headTop;
+                bool clear = true;
+                for (int k = 0; k < 5 && clear; k++)
+                {
+                    Vector3 at = TopPoint(k, y, new Vector2(headHalf.y, headHalf.x), h[i] + ClearStartMetres);
+                    if (LampMountGeometry.Raycast(at, Vector3.forward, s.V, s.T, null, rise - ClearStartMetres, out _, out _, out _))
+                        clear = false;
+                }
+                if (!clear) continue;
+                return new Result { Found = true, Mount = step, Lens = step + new Vector3(0f, 0f, headHeight),
+                                    Note = $"stepped on her deck at {y:F2} m ({stationY - y:F2} m aft of where it was looked for), {h[i]:F2} m up" };
+            }
+            return new Result { Note = $"no clear deck on her centreline aft of {stationY:F2} m" };
+        }
+
+        /// <summary>How far above her deck the pole flood's air is looked at from (the step itself is her).</summary>
+        public const float ClearStartMetres = 0.05f;
+
         static bool Up(SidelightMountProbe.HullShape s, bool[] skip, Vector3 origin, out float z)
         {
             z = 0f;
