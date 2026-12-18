@@ -779,6 +779,45 @@ namespace HiddenHarbours.Tests.PlayMode
             _set = pair; ClearSet();                   // the pair's dials back to the material's own values
             _set = keep;
             Save(name + "-repeat.png", null, name + " repeat", boat);
+            if (x.TryGetValue("profile", out string ns)) Profile(name, int.Parse(ns), keep, both, pair);
+        }
+
+        // "profile=N" with a pair: N renders of the same frozen frame at W x H, alternating shipped and paired,
+        // each closed by a one-pixel readback so the GPU has finished before the clock stops. Logs the median
+        // and mean ms of each and their difference: what the paired-off part costs per frame on this machine.
+        void Profile(string name, int n, List<SetVal> keep, List<SetVal> both, List<SetVal> pair)
+        {
+            var one = new Texture2D(1, 1, TextureFormat.RGBAFloat, false, true);
+            var on = new List<double>(); var off = new List<double>();
+            var sw = new System.Diagnostics.Stopwatch();
+            for (int i = 0; i < 2 * n + 4; i++)
+            {
+                bool paired = (i & 1) == 1;
+                _set = paired ? both : keep;
+                ApplySet();
+                RenderTexture prev = RenderTexture.active;
+                sw.Restart();
+                _cam.Render();
+                RenderTexture.active = _rt;
+                one.ReadPixels(new Rect(0, 0, 1, 1), 0, 0);
+                one.Apply();
+                sw.Stop();
+                RenderTexture.active = prev;
+                if (paired) { _set = pair; ClearSet(); }
+                if (i < 4) continue;                    // warm-up renders are not counted
+                (paired ? off : on).Add(sw.Elapsed.TotalMilliseconds);
+            }
+            _set = keep;
+            Object.DestroyImmediate(one);
+            on.Sort(); off.Sort();
+            double mOn = 0, mOff = 0;
+            foreach (double v in on) mOn += v;
+            foreach (double v in off) mOff += v;
+            mOn /= Math.Max(1, on.Count); mOff /= Math.Max(1, off.Count);
+            double medOn = on.Count > 0 ? on[on.Count / 2] : 0, medOff = off.Count > 0 ? off[off.Count / 2] : 0;
+            _log.AppendLine(string.Format(CultureInfo.InvariantCulture,
+                "  PROFILE {0} {1}x{2} n={3}: shipped median {4:0.000} ms mean {5:0.000} | paired median {6:0.000} ms mean {7:0.000} | shipped minus paired median {8:0.000} ms mean {9:0.000}",
+                name, W, H, on.Count, medOn, mOn, medOff, mOff, medOn - medOff, mOn - mOff));
         }
 
         void Save(string file, string dir, string label, BoatController boat)
