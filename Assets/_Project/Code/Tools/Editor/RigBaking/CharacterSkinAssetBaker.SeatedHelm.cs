@@ -110,6 +110,48 @@ namespace HiddenHarbours.Tools.RigBaking
             catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
         }
 
+        /// <summary>
+        /// The batch entry for every OTHER committed skin (the villagers): re-append their seated helm
+        /// clips from the current contract, leaving their bind meshes and their mesh-state switch as
+        /// they are. A full villager bake does the same append; this is the narrow step for a contract
+        /// repin, so a walk pin moving does not rebuild twenty-eight bodies. Exits 0 on success.
+        /// </summary>
+        public static void RestampVillagerSeatedHelmsBatchCli()
+        {
+            try { RestampVillagerSeatedHelmsCli(); EditorApplication.Exit(0); }
+            catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
+        }
+
+        /// <summary>See <see cref="RestampVillagerSeatedHelmsBatchCli"/>.</summary>
+        public static void RestampVillagerSeatedHelmsCli()
+        {
+            var contract = ReadSeatedHelmContract();
+            var cast = new HashSet<string>(CastBakeOrder().Select(e => AssetPathFor(e.preset)), StringComparer.Ordinal);
+            int skins = 0;
+            using (var host = RigScriptHostFactory.Create())
+            {
+                CharacterSkinExtractor.Load9(host, CharacterRigKit.Rig10);
+                foreach (string file in Directory.GetFiles(AssetFolder, "*.asset"))
+                {
+                    string path = file.Replace('\\', '/');
+                    if (cast.Contains(path)) continue;
+                    var def = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(path);
+                    if (def == null) continue;
+                    if (def.SourceRigSha256 != contract.rigSha256 || def.BaseRigSha256 != contract.posesSha256)
+                        throw new InvalidOperationException("Committed skin source pins are stale: " + path);
+                    var bones = CharacterSkinExtractor.ReadSkeleton9(host, def.Preset);
+                    if (bones.Length != def.BoneCount) throw new InvalidOperationException("Skin skeleton changed: " + path);
+                    for (int i = 0; i < bones.Length; i++)
+                        if (bones[i].Id != def.Bones[i].Id) throw new InvalidOperationException("Skin bone order changed: " + path);
+                    AppendSeatedHelms(host, def, bones, enable: false);
+                    def.ReachPx = CharacterSkinPose.MeasureReach(def);
+                    EditorUtility.SetDirty(def); skins++;
+                }
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[char-skin] restamped the seated helm clips of {skins} villager skins");
+        }
+
         /// <summary>Add calibrated clips/pins without rebuilding the ten unchanged bind meshes.</summary>
         public static void BakeSeatedHelmsCli()
         {
