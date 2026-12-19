@@ -41,7 +41,6 @@ namespace HiddenHarbours.World
         // Today's hours she turns the board to OPEN and to CLOSED (NaN: no turn by hand, the clock's hour).
         private float _turnedOpenAt = float.NaN, _turnedClosedAt = float.NaN;
         private VillagerRoutine _keeper;
-        private bool _keeperSought;
 
         /// <summary>The front's definition.</summary>
         public StoreFrontDef Def => _def;
@@ -257,7 +256,6 @@ namespace HiddenHarbours.World
         private void OnEnable()
         {
             _sinceCheck = 0f;
-            _keeperSought = false;
             Check();
         }
 
@@ -277,8 +275,7 @@ namespace HiddenHarbours.World
         /// <summary>
         /// Today's turn hours from the keeper's own plan: the hour she reaches the board in each block that turns this
         /// front's board, plus her reach to the frame her hand is on it. NaN where today has no such block, she is
-        /// away, or nobody keeps the store, so the clock's hour stands. The keeper is looked for once per enable (one
-        /// sweep of the villagers, never per frame); the plan is read every slow check, which costs a walk over her
+        /// away, or nobody keeps the store, so the clock's hour stands. The keeper is found on the walker roster; the plan is read every slow check, which costs a walk over her
         /// day's handful of blocks and allocates nothing.
         /// </summary>
         private void RefreshTurnHours()
@@ -286,12 +283,15 @@ namespace HiddenHarbours.World
             _turnedOpenAt = float.NaN;
             _turnedClosedAt = float.NaN;
             if (_def == null || _def.Keeper == null || _byHand.Count == 0) return;
-            if (_keeper == null && !_keeperSought)
+            if (_keeper == null)
             {
-                _keeperSought = true;
-                foreach (VillagerRoutine routine in
-                         Object.FindObjectsByType<VillagerRoutine>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                // From the villagers already on the walker roster (no scene search): a handful of compares, once a
+                // slow check, only until she is found.
+                for (int i = 0, n = WalkerRoster.Count; i < n; i++)
+                {
+                    VillagerRoutine routine = WalkerRoster.Get(i);
                     if (routine != null && routine.Routine != null && routine.Routine.Npc == _def.Keeper) { _keeper = routine; break; }
+                }
             }
             if (_keeper == null || !_keeper.IsLiving || _keeper.IsAway) return;
             RoutinePlan plan = _keeper.Today;
