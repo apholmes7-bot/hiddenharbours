@@ -136,6 +136,7 @@ namespace HiddenHarbours.Tests.Audio
                 Starts(OarStrokePlayer.VoicePrefix)) return Group.Sea;
             if (Starts("PlaceLoop ")) return s.clip != null && s.clip.name == "hens" ? Group.Hens : Group.Places;
             if (n == "Songbirds") return Group.Songbirds;
+            if (n == "MeadowWind") return Group.Places;   // the wind in the grass: an outdoor bed, heard with the places
             if (Starts(GullCallPlayer.VoicePrefix)) return Group.Gulls;
             if (n == "RainOnGround" || n == "RainOnWater" || n == "Hearth") return Group.RainHearth;
             if (Starts("Footstep")) return Group.Footsteps;

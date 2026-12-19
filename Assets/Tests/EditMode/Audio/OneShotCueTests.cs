@@ -254,6 +254,28 @@ namespace HiddenHarbours.Tests.Audio
             }
         }
 
+        /// <summary>A chair scrapes as a villager sits down or stands up in the tavern: on a frame inside the rig's
+        /// 12-frame seat clips (the seat reached, the rise begun), inside the barroom only, sharing one room-wide gap.</summary>
+        [Test]
+        public void TheTavernsChairs_ScrapeOnTheSeatClips_InsideTheRoom_Sparsely()
+        {
+            var cues = Set().OneShots.Cues;
+            OneShotCue sit = cues.Single(c => c.Id == "cue.chair_sit"), stand = cues.Single(c => c.Id == "cue.chair_stand");
+            CollectionAssert.AreEqual(new[] { "sitDown" }, sit.Keys);
+            CollectionAssert.AreEqual(new[] { "standUp" }, stand.Keys);
+            foreach (OneShotCue c in new[] { sit, stand })
+            {
+                Assert.AreEqual(OneShotMoment.ClipContact, c.Moment, c.Id);
+                Assert.That(c.ContactFrame, Is.InRange(1, 11), $"{c.Id}: inside the 12-frame clip");
+                Assert.AreEqual("tavern.st_peters", c.InsideVenueId, c.Id);
+                Assert.AreEqual("tavern.chairs", c.GapGroup, c.Id);
+                Assert.That(c.GroupGapSeconds, Is.GreaterThan(0f), c.Id);
+                Assert.That(c.TakeCount, Is.GreaterThanOrEqualTo(3), $"{c.Id}: varied takes");
+                Assert.IsFalse(c.Flat, c.Id);
+            }
+            Assert.Greater(sit.ContactFrame, stand.ContactFrame, "sitting, the chair takes the weight late; standing, it is pushed back early");
+        }
+
         // ---- the notebook's signals -----------------------------------------------------------------
 
         [Test]

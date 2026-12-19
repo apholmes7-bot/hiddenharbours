@@ -59,6 +59,7 @@ MonoBehaviour:
   DockLapping: {fileID: 8300000, guid: 0f7d7c405ca64144ac3071b0c23c7448, type: 3}
   Creek: {fileID: 8300000, guid: af59bb27ad5340daba8e20e3e618ac3c, type: 3}
   Hens: {fileID: 8300000, guid: 3a5a1aac32b549d39379efd27a233459, type: 3}
+  MeadowWind: {fileID: 8300000, guid: f64b96d1ee7a433e97b083c34bd471f1, type: 3}
   Songs: []
   SongGapSeconds: 4
   MusicMix:
@@ -124,6 +125,8 @@ MonoBehaviour:
     WalkwaySurface: boat_deck
     FloorSurface: boat_deck
     WaterSurface: shallow_water
+    WadeDepthMetres: 0.25
+    WadeSurface: wading
     UnpaintedSurface: gravel
     Zones:
     - Zone: grass
@@ -131,11 +134,11 @@ MonoBehaviour:
     - Zone: marram
       Surface: grass
     - Zone: sand
-      Surface: 
+      Surface: sand
     - Zone: shingle
       Surface: shingle
     - Zone: ripple
-      Surface: 
+      Surface: sand
     - Zone: shelf
       Surface: shingle
     - Zone: silt
@@ -147,7 +150,7 @@ MonoBehaviour:
     - Zone: sedge
       Surface: grass
     - Zone: foreshore
-      Surface: 
+      Surface: sand
     - Zone: talus
       Surface: shingle
     - Zone: ledge
@@ -232,6 +235,20 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 9e04680ec69640e7a45214dc70565430, type: 3}
       - {fileID: 8300000, guid: 3a63c59be2a64866be4f5467f88e3527, type: 3}
       Gain: 0.96
+    - Surface: sand
+      Steps:
+      - {fileID: 8300000, guid: fda18ae745d946ffa80646110d6b2df1, type: 3}
+      - {fileID: 8300000, guid: 84e506aace584f2ebb2c8df3d39fd242, type: 3}
+      - {fileID: 8300000, guid: 7d33637a605847e7aaccc344b0c82da5, type: 3}
+      - {fileID: 8300000, guid: eedec9e7ee6a4f5b9305573f0133fc7d, type: 3}
+      Gain: 0.5
+    - Surface: wading
+      Steps:
+      - {fileID: 8300000, guid: cd90a051e6224d48a3ed1b49b5766a76, type: 3}
+      - {fileID: 8300000, guid: d84c1cf1f3044092b4033262120f0d4c, type: 3}
+      - {fileID: 8300000, guid: 23f4867cf45c44a780b11ac641c93872, type: 3}
+      - {fileID: 8300000, guid: 9604a48defd645cea5e9b2e887987ef0, type: 3}
+      Gain: 0.5
   Rain:
     GroundGain: 0.594
     WaterGain: 0.535
@@ -343,7 +360,7 @@ MonoBehaviour:
       FullAtSeaState: 0.4
       RoughGiveWay: 0.5
     - Kind: 4
-      Gain: 0.221
+      Gain: 0.19
       FullMetres: 3
       EarshotMetres: 18
       CloseOutMetres: 0
@@ -393,6 +410,19 @@ MonoBehaviour:
       FadeSeconds: 0.9
       FollowSeconds: 3
       Seed: 41
+    Meadow:
+      Gain: 0.2
+      Zones:
+      - grass
+      - marram
+      - sedge
+      RingMetres: 6
+      Points: 8
+      WindFromMs: 1
+      WindFullMs: 6
+      UnderTellFloor: 0.2
+      UnderTellKnee: 0.3
+      FollowSeconds: 4
     Sea:
       Gain: 0.794
       FullMetres: 2
@@ -914,3 +944,51 @@ MonoBehaviour:
       EarshotMetres: 0
       FromMetres: 0
       InsideVenueId: 
+    - Id: cue.chair_sit
+      Moment: 5
+      Keys:
+      - sitDown
+      ContactFrame: 10
+      FirstContactOnly: 0
+      Takes:
+      - {fileID: 8300000, guid: 5a2bbbaca7b74f0a82bb9d72118954eb, type: 3}
+      - {fileID: 8300000, guid: e23ccd21e01b4f31979d0cba1b242b3e, type: 3}
+      - {fileID: 8300000, guid: 896fd3d5ac5b439787f7479b07887af9, type: 3}
+      - {fileID: 8300000, guid: 0d9151b954d844568eb235473368e24c, type: 3}
+      Gain: 0.22
+      PitchJitter: 0.05
+      GainJitter: 0.12
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.5
+      GapGroup: tavern.chairs
+      GroupGapSeconds: 4
+      GroupGapJitterSeconds: 4
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.chair_stand
+      Moment: 5
+      Keys:
+      - standUp
+      ContactFrame: 3
+      FirstContactOnly: 0
+      Takes:
+      - {fileID: 8300000, guid: 5a2bbbaca7b74f0a82bb9d72118954eb, type: 3}
+      - {fileID: 8300000, guid: e23ccd21e01b4f31979d0cba1b242b3e, type: 3}
+      - {fileID: 8300000, guid: 896fd3d5ac5b439787f7479b07887af9, type: 3}
+      - {fileID: 8300000, guid: 0d9151b954d844568eb235473368e24c, type: 3}
+      Gain: 0.22
+      PitchJitter: 0.05
+      GainJitter: 0.12
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.5
+      GapGroup: tavern.chairs
+      GroupGapSeconds: 4
+      GroupGapJitterSeconds: 4
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters

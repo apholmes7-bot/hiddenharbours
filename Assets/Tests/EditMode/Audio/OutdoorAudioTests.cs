@@ -308,6 +308,68 @@ namespace HiddenHarbours.Tests.Audio
             Assert.That(differ, Is.GreaterThan(50), "another world, another schedule");
             Assert.IsFalse(OutdoorAudioLogic.PhraseAt(5d, 7, s, new float[0], out _, out _, out _), "no phrases: silent");
         }
+        // ---- the wind in the grass -------------------------------------------------------------
+
+        /// <summary>A field east of <see cref="From"/>: meadow there, bare ground west of it.</summary>
+        private sealed class Field : IMeadowGround
+        {
+            public float From;
+            public bool Meadow(Vector2 p) => p.x >= From;
+        }
+
+        [Test]
+        public void MeadowWind_FollowsTheGrassAroundYou_AndTheWind_UnderTheTell_NotAboard()
+        {
+            MeadowWindTuning m = T.Meadow;
+            var field = new Field { From = 0f };
+            Assert.AreEqual(1f, OutdoorAudioLogic.MeadowShare(field, new Vector2(50f, 0f), m), 1e-5f, "in the field");
+            Assert.AreEqual(0f, OutdoorAudioLogic.MeadowShare(field, new Vector2(-50f, 0f), m), 1e-5f, "far off it");
+            float edge = OutdoorAudioLogic.MeadowShare(field, new Vector2(0f, 0f), m);
+            Assert.That(edge, Is.InRange(0.3f, 0.7f), "at its edge, part of the ring: a fade, not a switch");
+            Assert.AreEqual(0f, OutdoorAudioLogic.MeadowShare(null, Vector2.zero, m), "no ground to ask: silent");
+
+            Assert.AreEqual(0f, OutdoorAudioLogic.MeadowTarget(m, 1f, 0f, 0f, false), "still air: the grass is still");
+            Assert.AreEqual(m.Gain, OutdoorAudioLogic.MeadowTarget(m, 1f, m.WindFullMs + 1f, 0f, false), 1e-5f, "a fresh breeze: full");
+            float mid = OutdoorAudioLogic.MeadowTarget(m, 1f, 0.5f * (m.WindFromMs + m.WindFullMs), 0f, false);
+            Assert.That(mid, Is.GreaterThan(0f).And.LessThan(m.Gain), "eased between");
+            Assert.AreEqual(0f, OutdoorAudioLogic.MeadowTarget(m, 1f, 8f, 0f, true), "aboard: none");
+            float told = OutdoorAudioLogic.MeadowTarget(m, 1f, 8f, 1f, false);
+            Assert.AreEqual(m.Gain * m.UnderTellFloor, told, 1e-5f, "the rising-wind tell is never masked");
+            Assert.That(OutdoorAudioLogic.MeadowTarget(m, 0.5f, 8f, 0f, false), Is.EqualTo(0.5f * m.Gain).Within(1e-5f), "half the ring: half");
+        }
+
+        [Test]
+        public void MeadowWind_AllocatesNothing()
+        {
+            MeadowWindTuning m = T.Meadow;
+            var field = new Field { From = 0f };
+            OutdoorAudioLogic.MeadowShare(field, Vector2.zero, m);
+            long before = GC.GetAllocatedBytesForCurrentThread();
+            float sum = 0f;
+            for (int i = 0; i < 200; i++)
+                sum += OutdoorAudioLogic.MeadowTarget(m, OutdoorAudioLogic.MeadowShare(field, new Vector2(i * 0.1f - 10f, 0f), m), 4f, 0f, false);
+            Assert.AreEqual(0L, GC.GetAllocatedBytesForCurrentThread() - before);
+            Assert.Greater(sum, 0f);
+        }
+
+        [Test]
+        public void ShippedSet_TheWindInTheGrass_IsOnTheMeadowZones_UnderTheShoreWashes()
+        {
+            var set = Resources.Load<AudioClipSetDef>("AudioClipSet");
+            Assert.IsNotNull(set);
+            Assert.IsNotNull(set.MeadowWind, "the slot is filled");
+            Assert.AreEqual("meadow_wind", set.MeadowWind.name);
+            MeadowWindTuning m = set.Outdoor.Meadow;
+            Assert.IsNotNull(m);
+            CollectionAssert.IsSubsetOf(new[] { "grass", "marram" }, m.Zones, "the fields and the dunes");
+            CollectionAssert.DoesNotContain(m.Zones, "lawn", "a mown lawn barely rustles");
+            CollectionAssert.DoesNotContain(m.Zones, "sand", "bare sand has no grass");
+            Assert.Greater(m.WindFullMs, m.WindFromMs);
+            Assert.That(m.Gain, Is.GreaterThan(0f).And.LessThan(set.Outdoor.For(PlaceLoop.SandWash).Gain), "a bed under the shore");
+            Assert.That(m.UnderTellFloor, Is.LessThan(0.5f), "it gives way to the tell");
+            Assert.That(m.FollowSeconds, Is.GreaterThanOrEqualTo(1f), "never a hard switch");
+        }
+
         // ---- the shipped tuning ----------------------------------------------------------------
 
         [Test]

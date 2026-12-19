@@ -153,6 +153,10 @@ namespace HiddenHarbours.Audio
         private AudioClip _dockLapping;
         private AudioClip _creek;
         private AudioClip _hens;
+        private AudioClip _meadowWind;        // the MeadowWind slot (null = silent)
+        private AudioSource _meadowSource;
+        private float _meadow01;              // the wind in the grass, eased (0..Gain)
+        private float _meadowTarget;          // ...its target at the last 4 Hz sample
         private OutdoorAudioTuning _outdoorTuning;   // carries the songbird phrases (takes, not a slot)
         private PlaceLoopPlayer _placeLoops;      // at most two place loops at once (ambience)
         private AudioSource[] _placeVoices;
@@ -167,6 +171,12 @@ namespace HiddenHarbours.Audio
 
         /// <summary>How near the sea is now, 0..1 (eased; tests and captures).</summary>
         public float SeaNearness => _seaNear01;
+
+        /// <summary>The wind in the grass now (eased, before the bus; tests and captures).</summary>
+        public float MeadowLevel => _meadow01;
+
+        /// <summary>The wind in the grass's voice (tests and captures).</summary>
+        public AudioSource MeadowVoice => _meadowSource;
 
         /// <summary>The sea beds' roof blend now, 0 outdoors .. 1 under a roof (tests and captures).</summary>
         public float SeaRoof => _seaRoof01;
@@ -323,6 +333,7 @@ namespace HiddenHarbours.Audio
             if (set.DockLapping  != null) _dockLapping  = set.DockLapping;
             if (set.Creek        != null) _creek        = set.Creek;
             if (set.Hens         != null) _hens         = set.Hens;
+            if (set.MeadowWind   != null) _meadowWind   = set.MeadowWind;
 
             // The one-shot cues: doors, the tavern, the store, home, the notebook and the camera.
             if (set.OneShots     != null) _oneShotTuning = set.OneShots;
@@ -464,8 +475,21 @@ namespace HiddenHarbours.Audio
         /// once per sample), a deck stands there, the ground is a rocky zone, fresh still water falls there. Made
         /// once; <see cref="Begin"/> refreshes it at each 4 Hz sample. No allocation.
         /// </summary>
-        private sealed class DirectorShoreGround : IShoreGround
+        private sealed class DirectorShoreGround : IShoreGround, IMeadowGround
         {
+            private string[] _meadowZones;
+
+            /// <summary>The meadow zones to answer <see cref="Meadow"/> from (needs no terrain or tide).</summary>
+            public void UseMeadow(MeadowWindTuning m) => _meadowZones = m != null ? m.Zones : null;
+
+            public bool Meadow(Vector2 p)
+            {
+                if (_meadowZones == null || !GroundZoneSources.TryGetZoneNow(p, out string zone) || zone == null) return false;
+                for (int i = 0; i < _meadowZones.Length; i++)
+                    if (string.Equals(_meadowZones[i], zone, System.StringComparison.Ordinal)) return true;
+                return false;
+            }
+
             private ITidalTerrain _terrain;
             private IStillWater _still;
             private float _tide;
@@ -526,6 +550,13 @@ namespace HiddenHarbours.Audio
                 answered = true;
             }
             if (aboard) r.Water = 0f;
+            // The wind in the grass: the meadow around the listener, the wind, under the tell; nothing aboard.
+            if (_meadowSource != null)
+            {
+                float meadow = 0f;
+                if (!aboard) { _shoreGround.UseMeadow(t.Meadow); meadow = OutdoorAudioLogic.MeadowShare(_shoreGround, at, t.Meadow); }
+                _meadowTarget = OutdoorAudioLogic.MeadowTarget(t.Meadow, meadow, _windMs, _tell01, aboard);
+            }
             // How near the sea is: aboard, full; with no terrain or tide to ask, today's level (never silence at sea).
             // The distance is the open water's: the nearer of the first wet ring and the waterline between rings.
             _seaNearTarget = OutdoorAudioLogic.SeaNearnessTarget(aboard, answered, Mathf.Min(r.Water, r.Shore), _seaState01, t.Sea);
@@ -553,6 +584,15 @@ namespace HiddenHarbours.Audio
             // gain and the same muffle (the filters are set in ApplyMix with the beds').
             float outdoorBus = ambDucked * OutdoorAudioLogic.SeaRoofGain(_seaRoof01, _outdoorTuning.Sea);
             if (_placeLoops != null) _placeLoops.Tick(_outdoorTuning, wall, outdoorBus);
+            if (_meadowSource != null)
+            {
+                MeadowWindTuning m = _outdoorTuning.Meadow;
+                float rate = m != null ? Mathf.Max(0.01f, m.Gain) / Mathf.Max(0.01f, m.FollowSeconds) : 1f;
+                _meadow01 = Mathf.MoveTowards(_meadow01, _meadowTarget, rate * wall);
+                _meadowSource.volume = outdoorBus * _meadow01;
+                if (_meadow01 > 0f && !_meadowSource.isPlaying) _meadowSource.Play();
+                else if (_meadow01 <= 0f && _meadowSource.isPlaying) _meadowSource.Stop();
+            }
             if (_songbirdPlayer == null) return;
 
             SongbirdTuning s = _outdoorTuning.Songbirds;
@@ -597,6 +637,8 @@ namespace HiddenHarbours.Audio
             _placeVoices = voices;
             _songbirdSource = MakeSource("Songbirds", null, loop: false, play: false);
             _songbirdPlayer = new SongbirdPlayer(_songbirdSource, _outdoorTuning.Songbirds.Phrases);
+            // The wind in the grass: one looped voice, made stopped, started when the grass is first heard.
+            if (_meadowWind != null) _meadowSource = MakeSource("MeadowWind", _meadowWind, loop: true, play: false);
         }
 
         /// <summary>The walls' muffle on the three sea beds, the place loops and the birds (off outdoors). After
@@ -604,9 +646,10 @@ namespace HiddenHarbours.Audio
         private void BuildSeaWalls()
         {
             int places = _placeVoices != null ? _placeVoices.Length : 0;
-            var beds = new AudioSource[4 + places];
+            var beds = new AudioSource[5 + places];
             beds[0] = _bed; beds[1] = _moderateSea; beds[2] = _roughSea; beds[3] = _songbirdSource;
             for (int i = 0; i < places; i++) beds[4 + i] = _placeVoices[i];
+            beds[4 + places] = _meadowSource;   // null without the slot: skipped below
             _seaWalls = new AudioLowPassFilter[beds.Length];
             for (int i = 0; i < beds.Length; i++)
             {

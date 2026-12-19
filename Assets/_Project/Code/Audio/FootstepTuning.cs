@@ -109,11 +109,19 @@ namespace HiddenHarbours.Audio
         [Tooltip("Water over the feet.")]
         public string WaterSurface = "shallow_water";
 
+        [Tooltip("Metres of water over the feet from which a step is a wade (a leg pushed through the water, the " +
+                 "wading set) instead of a splash. The walkable band runs to GameConfig's WadeDepth.")]
+        [Min(0f)] public float WadeDepthMetres = 0.25f;
+
+        [Tooltip("Water this deep or deeper over the feet (WadeDepthMetres). Empty, or a ground with no steps, " +
+                 "keeps the splash set at every depth.")]
+        public string WadeSurface = "wading";
+
         [Tooltip("Ground with no painted zone (a road, a yard, a region whose ground is not painted).")]
         public string UnpaintedSurface = "gravel";
 
-        [Tooltip("Each painted terrain zone and the ground it sounds as. An empty Surface is silent (wet sand " +
-                 "has no recording yet). A zone not listed is silent too.")]
+        [Tooltip("Each painted terrain zone and the ground it sounds as. An empty Surface is silent. A zone not " +
+                 "listed is silent too.")]
         public FootstepZoneSurface[] Zones = new FootstepZoneSurface[0];
 
         [Tooltip("The grounds and their steps.")]
