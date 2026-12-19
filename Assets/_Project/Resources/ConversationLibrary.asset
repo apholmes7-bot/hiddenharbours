@@ -15,3 +15,10 @@ MonoBehaviour:
   Conversations:
   - {fileID: 11400000, guid: b708e40878fd4b92a05b2e79d323338d, type: 2}
   - {fileID: 11400000, guid: 0af5886da2cb434a8c0e5cc23a7e9b45, type: 2}
+  - {fileID: 11400000, guid: 37aae4e49a3f4f5fbbb2ff20589c22f9, type: 2}
+  - {fileID: 11400000, guid: ab9c956a1d284dd5990c1a971c3e5b14, type: 2}
+  - {fileID: 11400000, guid: 7179dff5664d4efe8191c338aa02fc37, type: 2}
+  - {fileID: 11400000, guid: ae806a32a2d34811b7773dd776853ffc, type: 2}
+  - {fileID: 11400000, guid: 5922cc1af002441185c8abb4a0ff7b09, type: 2}
+  - {fileID: 11400000, guid: bd19be4cb109494aadd19f2af4ee360e, type: 2}
+  - {fileID: 11400000, guid: 93eb90b6777c4ae1b68e8afe8c3b08e1, type: 2}
