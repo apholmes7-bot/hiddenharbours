@@ -316,10 +316,14 @@ namespace HiddenHarbours.Tests.EditMode
 
             // Due east of the pier head, out along the entrance's final leg — the water the cape sails in
             // on, which is the last place a person on foot should be able to get to. Started clear of the
-            // cape's own bow (her outline reaches x 219.95) rather than at the head, because the metres
-            // right off her stem ARE hers and are supposed to be swimmable.
+            // cape's own bow rather than at the head, because the metres right off her stem ARE hers and
+            // are supposed to be swimmable. Her berth is on the extension now, by the player's ladder, so
+            // the sweep is carried east by exactly the distance her ladder moved (her outline reaches
+            // x 241.3 where it used to reach 219.95); the sweep stays inside the mouth at x 276.35.
+            float moved = StPetersWharf.PlayerLadderPosition().x - StPetersWharf.LadderPosition().x;
+            float head = StPetersWharf.HeadCellX + moved;
             int examined = 0, walled = 0;
-            for (float x = StPetersWharf.HeadCellX + 14f; x <= StPetersWharf.HeadCellX + 36f; x += 1f)
+            for (float x = head + 14f; x <= head + 36f; x += 1f)
             {
                 examined++;
                 if (!HullPresences.WithinReachOf(hulls, new Vector2(x, 0f), reach)) walled++;
