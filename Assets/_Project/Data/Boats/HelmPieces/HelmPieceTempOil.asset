@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2199b30c0b4f44339ca6f07f071add82, type: 3}
+  m_Name: HelmPieceTempOil
+  m_EditorClassIdentifier:
+  Id: helm_piece.temp_oil
+  Size: {x: 64, y: 144}
+  Body: {fileID: 2800000, guid: 34c5b439bd1f4a19bb6c634cafcdd2a5, type: 3}
+  Overlay: {fileID: 2800000, guid: aa10fc6f92a94487a3cec19307b00704, type: 3}
+  Parts:
+  - Name: needle_temp
+    Sheet: {fileID: 2800000, guid: d4524d8464f747479d7e2f65fb7f57fe, type: 3}
+    At: {x: 12, y: 22}
+    Cell: {x: 41, y: 41}
+    Frames: 17
+    Columns: 17
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+  - Name: needle_oil
+    Sheet: {fileID: 2800000, guid: 1ec4119047a54e36ad0d7987df3d3b1a, type: 3}
+    At: {x: 12, y: 82}
+    Cell: {x: 41, y: 41}
+    Frames: 17
+    Columns: 17
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []

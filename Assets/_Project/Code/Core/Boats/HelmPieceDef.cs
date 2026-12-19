@@ -46,6 +46,10 @@ namespace HiddenHarbours.Core
         [Tooltip("Per-frame placement (a stamp that moves with the frame); empty = At for every frame.")]
         public Vector2Int[] AtEach;
 
+        [Tooltip("Per-frame pivot inside the frame's own cell (a tiller arm cut to its extent at each " +
+                 "lean: this point sits on the clamp); empty = the part has no per-frame pivot.")]
+        public Vector2Int[] PivotEach;
+
         /// <summary>Frame <paramref name="frame"/>'s cell origin in the sheet, top-down px, on state row
         /// <paramref name="stateRow"/> (clamped to the rows the sheet has).</summary>
         public void CellOrigin(int frame, int stateRow, out int x, out int y)

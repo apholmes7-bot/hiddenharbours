@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2199b30c0b4f44339ca6f07f071add82, type: 3}
+  m_Name: HelmPieceTachTwin
+  m_EditorClassIdentifier:
+  Id: helm_piece.tach_twin
+  Size: {x: 88, y: 144}
+  Body: {fileID: 2800000, guid: 1afa415d43ad4468a1acddf6a063a979, type: 3}
+  Overlay: {fileID: 2800000, guid: ac791e65dbae476daae01555d5dadabf, type: 3}
+  Parts:
+  - Name: needle_port
+    Sheet: {fileID: 2800000, guid: 3c08aa07b2f343ee8070b449c8b474f6, type: 3}
+    At: {x: 20, y: 17}
+    Cell: {x: 49, y: 49}
+    Frames: 33
+    Columns: 33
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+  - Name: needle_stbd
+    Sheet: {fileID: 2800000, guid: 8765d80070684a5d9de25ac220dee7fa, type: 3}
+    At: {x: 20, y: 77}
+    Cell: {x: 49, y: 49}
+    Frames: 33
+    Columns: 33
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []

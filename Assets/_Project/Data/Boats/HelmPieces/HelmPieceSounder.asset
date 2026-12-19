@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2199b30c0b4f44339ca6f07f071add82, type: 3}
+  m_Name: HelmPieceSounder
+  m_EditorClassIdentifier:
+  Id: helm_piece.sounder
+  Size: {x: 112, y: 144}
+  Body: {fileID: 2800000, guid: f97a2ad435b74db1a0347495a9e2fbd1, type: 3}
+  Overlay: {fileID: 2800000, guid: 9a4a2cd0556a4ea896e265f1425efe1b, type: 3}
+  Parts:
+  - Name: range_knob
+    Sheet: {fileID: 2800000, guid: 82c6e5a7f02c432289e1b64b5994c6d5, type: 3}
+    At: {x: 25, y: 108}
+    Cell: {x: 19, y: 19}
+    Frames: 3
+    Columns: 3
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+  - Name: range_lamp
+    Sheet: {fileID: 2800000, guid: 50ad89492bd249d68ee0c3310be23135, type: 3}
+    At: {x: 91, y: 19}
+    Cell: {x: 11, y: 11}
+    Frames: 3
+    Columns: 3
+    LinesPerState: 1
+    StateRows: 1
+    AtEach:
+    - {x: 91, y: 19}
+    - {x: 91, y: 35}
+    - {x: 91, y: 51}
+  - Name: alarm_lamp
+    Sheet: {fileID: 2800000, guid: f023a620b84b428bb973df8f078a2e43, type: 3}
+    At: {x: 90, y: 74}
+    Cell: {x: 13, y: 13}
+    Frames: 1
+    Columns: 1
+    LinesPerState: 1
+    StateRows: 1
+    AtEach: []
+  - Name: echo_rock
+    Sheet: {fileID: 2800000, guid: 7a7e7171f42542e49f943fc380a59f57, type: 3}
+    At: {x: 12, y: 16}
+    Cell: {x: 148, y: 40}
+    Frames: 1
+    Columns: 1
+    LinesPerState: 1
+    StateRows: 1
+    AtEach: []
+  - Name: echo2_rock
+    Sheet: {fileID: 2800000, guid: a99bc088f8cf4ac982327990f9ac5c0d, type: 3}
+    At: {x: 12, y: 16}
+    Cell: {x: 148, y: 40}
+    Frames: 1
+    Columns: 1
+    LinesPerState: 1
+    StateRows: 1
+    AtEach: []
+  - Name: echo_sand
+    Sheet: {fileID: 2800000, guid: 69fe2e842a3b4d0d8f65cb11f35da123, type: 3}
+    At: {x: 12, y: 16}
+    Cell: {x: 148, y: 40}
+    Frames: 1
+    Columns: 1
+    LinesPerState: 1
+    StateRows: 1
+    AtEach: []
+  - Name: echo2_sand
+    Sheet: {fileID: 2800000, guid: 86396df18a804f99b25d1bb4583b6db8, type: 3}
+    At: {x: 12, y: 16}
+    Cell: {x: 148, y: 40}
+    Frames: 1
+    Columns: 1
+    LinesPerState: 1
+    StateRows: 1
+    AtEach: []
+  - Name: echo_mud
+    Sheet: {fileID: 2800000, guid: 4915ba8faecd4c6ba8f75fba486c2cf0, type: 3}
+    At: {x: 12, y: 16}
+    Cell: {x: 148, y: 40}
+    Frames: 1
+    Columns: 1
+    LinesPerState: 1
+    StateRows: 1
+    AtEach: []
+  - Name: screen
+    Sheet: {fileID: 2800000, guid: 42afee3b976544a78aea5c66e69b3269, type: 3}
+    At: {x: 12, y: 16}
+    Cell: {x: 74, y: 84}
+    Frames: 15
+    Columns: 15
+    LinesPerState: 1
+    StateRows: 1
+    AtEach: []

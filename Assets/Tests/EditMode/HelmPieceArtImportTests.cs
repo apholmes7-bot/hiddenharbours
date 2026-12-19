@@ -34,6 +34,12 @@ namespace HiddenHarbours.Tests.EditMode
             return list;
         }
 
+        // The two tiller cards (their own cell sizes, drawn beside the band, not in it).
+        private static readonly string[] Cards = { "helm_piece.dory_tiller", "helm_piece.punt_tiller" };
+
+        // The end cap and the paper chart are a housing only: a body and an overlay, nothing that moves.
+        private static readonly HashSet<string> PartlessPieces = new HashSet<string> { "helm_piece.cap", "helm_piece.paper_chart" };
+
         private static string ProjectRoot => Path.GetDirectoryName(Application.dataPath);
 
         // ---- the sheets -------------------------------------------------------------------------------
@@ -42,7 +48,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void EveryInstrumentSheet_KeepsTheImportLock_AndIsReadable()
         {
             string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { ArtFolder });
-            Assert.AreEqual(61, guids.Length, "the sheets of the thirteen pieces the four console hulls carry");
+            Assert.AreEqual(134, guids.Length, "the sheets of all thirty pieces of the art set");
             foreach (string guid in guids)
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
@@ -74,7 +80,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void EveryPiece_CarriesItsArtRecordsId_AndAFrameTableItsSheetsHoldExactly()
         {
             List<HelmPieceDef> pieces = Pieces();
-            Assert.AreEqual(6, pieces.Count, "tach, fuel, both compasses, the wheel and the gear lamps");
+            Assert.AreEqual(30, pieces.Count, "one Def per art record: the thirty pieces of the art set");
             var ids = new HashSet<string>();
             foreach (HelmPieceDef def in pieces)
             {
@@ -85,14 +91,16 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.IsTrue(File.Exists(record), def.Id + ": its art record");
                 StringAssert.Contains("\"id\": \"" + def.Id + "\"", File.ReadAllText(record), def.Id + ": the record's own id");
 
-                Assert.AreEqual(HelmBandGeometry.H, def.Size.y, def.Id + ": a band piece is 144 tall");
+                // The tillers are cards of their own size; every other piece is a band piece, 144 tall.
+                bool card = def.Size.y != HelmBandGeometry.H;
+                if (card) CollectionAssert.Contains(Cards, def.Id, def.Id + ": only the tiller cards are not 144 tall");
                 foreach (Texture2D sheet in new[] { def.Body, def.Overlay })
                 {
                     Assert.IsNotNull(sheet, def.Id + ": body and overlay");
                     Assert.AreEqual(def.Size.x * HelmPieceDef.StateCells, sheet.width, $"{def.Id}/{sheet.name}: a cell per state");
                     Assert.AreEqual(def.Size.y, sheet.height, $"{def.Id}/{sheet.name}");
                 }
-                Assert.IsNotEmpty(def.Parts, def.Id + ": a moving part");
+                if (!PartlessPieces.Contains(def.Id)) Assert.IsNotEmpty(def.Parts, def.Id + ": a moving part");
                 foreach (HelmPiecePart p in def.Parts)
                 {
                     string at = $"{def.Id}/{p.Name}";
@@ -106,12 +114,16 @@ namespace HiddenHarbours.Tests.EditMode
                     for (int f = 0; f < p.Frames; f++)
                     {
                         Vector2Int o = p.AtFor(f);
-                        Assert.IsTrue(o.x >= 0 && o.y >= 0 && o.x + p.Cell.x <= def.Size.x, $"{at}: frame {f} across the piece");
+                        // A scrolling strip (the sounder's echoes) is wider than the piece: the copy clips it to the screen.
+                        bool strip = p.Cell.x > def.Size.x;
+                        Assert.IsTrue(o.x >= 0 && o.y >= 0 && (strip || o.x + p.Cell.x <= def.Size.x), $"{at}: frame {f} across the piece");
                         // A stamp may ride below the band's edge (the wheel's king spoke past the hub): the copy clips it.
                         if (!stamped) Assert.LessOrEqual(o.y + p.Cell.y, def.Size.y, $"{at}: frame {f} inside the piece");
                     }
+                    bool pivoted = p.PivotEach != null && p.PivotEach.Length > 0;
+                    if (pivoted) Assert.AreEqual(p.Frames, p.PivotEach.Length, at + ": a pivot for every frame");
                 }
-                Assert.IsTrue(HelmPieceBlit.TryPrepare(def, def.Size.x), def.Id + ": the band can draw it");
+                if (!card) Assert.IsTrue(HelmPieceBlit.TryPrepare(def, def.Size.x), def.Id + ": the band can draw it");
             }
         }
 
