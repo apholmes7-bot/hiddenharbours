@@ -56,36 +56,36 @@
         {
           "id": "station.st_peters.store_counter",
           "position": [
-            3.532163,
-            23.514606
+            4.7,
+            26.009201
           ]
         },
         {
           "id": "station.st_peters.store_customer_a",
           "position": [
-            2.446781,
-            20.576588
+            3.8,
+            24.909201
           ]
         },
         {
           "id": "station.st_peters.store_customer_b",
           "position": [
-            3.3450282,
-            20.520447
+            4.7,
+            24.909201
           ]
         },
         {
           "id": "station.st_peters.store_customer_c",
           "position": [
-            4.2432756,
-            20.464306
+            5.6,
+            24.909201
           ]
         },
         {
           "id": "GeneralStoreCounter",
           "position": [
-            3.4385955,
-            22.017527
+            5.3,
+            26.759201
           ]
         }
       ]

@@ -15,8 +15,10 @@ namespace HiddenHarbours.App.Editor
             public readonly string Id;
             public readonly Vector2 Position;
             public readonly float Heading;
-            public VillageStation(string id, Vector2 position, float heading)
-            { Id = id; Position = position; Heading = heading; }
+            /// <summary>The station's reason, rewritten when the station's meaning moved with it; null keeps the scene's.</summary>
+            public readonly string Why;
+            public VillageStation(string id, Vector2 position, float heading, string why = null)
+            { Id = id; Position = position; Heading = heading; Why = why; }
         }
 
         static readonly string[] VillageStationIds =
@@ -56,6 +58,14 @@ namespace HiddenHarbours.App.Editor
                 }
                 Write("Position", Vec2Yaml(station.Position));
                 Write("StandHeadingDegrees", F(station.Heading));
+                if (station.Why != null)
+                {
+                    // A plain scalar only (letters, spaces, commas): written exactly as Unity writes it, so a save in the
+                    // editor never re-words the line and the pass stays byte-for-byte idempotent.
+                    if (station.Why.Length == 0 || !System.Text.RegularExpressions.Regex.IsMatch(station.Why, "^[a-z][a-z ,]*[a-z]$"))
+                        throw new Refusal("Village station reason must be plain lower-case words: " + station.Id);
+                    Write("Why", station.Why);
+                }
             }
             patch.Edit(stationDoc, string.Join("\n", lines), "RoutineStations positions and headings");
             var laneGo = scene.ChildNamed(rootTr, RoutineLanes.ObjectName);
@@ -96,11 +106,35 @@ namespace HiddenHarbours.App.Editor
             return patch.Seal(scene);
         }
 
+        /// <summary>
+        /// The general store's trade, on its own counter under the awning (2026-12-19: "Counter needs to be removed as
+        /// the in store counter should be the store counter"). The object that carries the vendors, the market, the buyer
+        /// and the sell point stands at the porch counter, and the detached counter it used to draw is gone: its picture
+        /// and the sort that went with it are deleted, so nothing stands in the lane. The vendors are not touched.
+        /// Idempotent: a second run finds the art already gone and the position already written.
+        /// </summary>
         public static LayerPatch VillageCounter(SceneYaml scene, Vector2 position)
         {
+            if (float.IsNaN(position.x) || float.IsNaN(position.y) || float.IsInfinity(position.x) || float.IsInfinity(position.y))
+                throw new Refusal("Village position is not finite.");
             var root = scene.RootNamed("GeneralStoreCounter");
             var patch = new LayerPatch("VillageCounter", "GeneralStoreCounter", root.FileId);
-            VillageStand(patch, scene, root, position);
+            var tr = scene.TransformOf(root);
+            patch.Edit(tr, SetField(tr.Text, "m_LocalPosition", Vec3Yaml(position.x, position.y, 0)), "GeneralStoreCounter position");
+            var art = scene.ComponentsOf(root).Where(d => d.ClassId == SpriteRendererClass ||
+                d.IsScript(typeof(YSortSprite).FullName)).ToList();
+            if (art.Count > 0)
+            {
+                string go = root.Text;
+                foreach (var d in art)
+                {
+                    string line = "  - component: {fileID: " + d.FileId.ToString(System.Globalization.CultureInfo.InvariantCulture) + "}\n";
+                    if (!go.Contains(line)) throw new Refusal("The counter's component list does not name its art: " + d.FileId);
+                    go = go.Replace(line, "");
+                    patch.Delete(d, "GeneralStoreCounter " + (d.ClassId == SpriteRendererClass ? "picture" : "sort"));
+                }
+                patch.Edit(root, go, "GeneralStoreCounter components");
+            }
             return patch.Seal(scene);
         }
 
