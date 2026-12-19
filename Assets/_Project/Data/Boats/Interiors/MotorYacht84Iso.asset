@@ -18,8 +18,8 @@ MonoBehaviour:
   SourceSidecar: docs/art/rigs/gameplay/motorYacht84IsoRig.motor_yacht_84.walk.json
   SourceInteriorRig: docs/art/rigs/motorYacht84IsoRig.js
   SourceHullRig: docs/art/rigs/motorYacht84IsoRig.js
-  InteriorRigSha256: 74273f8c75b73c2e168ceb4ff246373d372d438f528f25d5dd7ad20cb1b1b408
-  HullRigSha256: 74273f8c75b73c2e168ceb4ff246373d372d438f528f25d5dd7ad20cb1b1b408
+  InteriorRigSha256: 76c8457560ffeefa7c4f1cea9e990b48804bd2820480ae95bdf851bf60cad17d
+  HullRigSha256: 76c8457560ffeefa7c4f1cea9e990b48804bd2820480ae95bdf851bf60cad17d
   PixelsPerMetre: 32
   CellPixels: {x: 880, y: 680}
   PivotPixels: {x: 440, y: 412}
@@ -694,174 +694,518 @@ MonoBehaviour:
     Action: enter_helm
     ReachPoint: {x: 0, y: 4.62, z: 3.15}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: saloon_aft
     Action: open_close
     ReachPoint: {x: 0, y: -6.75, z: 3.75}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: garage_inner
     Action: open_close
     ReachPoint: {x: -1.4, y: -6.8, z: 2.15}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: master
     Action: open_close
     ReachPoint: {x: 0, y: -3, z: 1.5}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: master_bath
     Action: open_close
     ReachPoint: {x: -1.45, y: -5.3, z: 1.5}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: guest
     Action: open_close
     ReachPoint: {x: -0.7, y: -0.9, z: 1.5}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: guest_head
     Action: open_close
     ReachPoint: {x: -1.45, y: 0, z: 1.5}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: vip
     Action: open_close
     ReachPoint: {x: 0.7, y: -0.9, z: 1.5}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: vip_head
     Action: open_close
     ReachPoint: {x: 1.45, y: 0, z: 1.5}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: crew_head
     Action: open_close
     ReachPoint: {x: 0.435, y: 7.28, z: 2}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: crew_cabin
     Action: open_close
     ReachPoint: {x: 0.354, y: 7.864, z: 2}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: garage
     Action: open_close
     ReachPoint: {x: -0.4, y: -10.9, z: 2.15}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: stove
     Action: cook
     ReachPoint: {x: -1.385, y: -0.325, z: 3.75}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sink
     Action: wash_dishes
     ReachPoint: {x: -1.385, y: 0.55, z: 3.75}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: toilet_master_bath
     Action: toilet
     ReachPoint: {x: -1.399, y: -4.034, z: 1.5}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: toilet_guest_head
     Action: toilet
     ReachPoint: {x: -1.379, y: 0.386, z: 1.5}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: toilet_vip_head
     Action: toilet
     ReachPoint: {x: 1.371, y: 0.386, z: 1.5}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: toilet_crew_head
     Action: toilet
     ReachPoint: {x: 0.96, y: 7.66, z: 2}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: dine_port
     Action: dine
     ReachPoint: {x: -1.564, y: -9.366, z: 3.75}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: dine_stbd
     Action: dine
     ReachPoint: {x: 1.094, y: -9.366, z: 3.75}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: windlass
     Action: anchor
     ReachPoint: {x: 0, y: 10.55, z: 4.174}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: swim
     Action: enter_water
     ReachPoint: {x: 0, y: -12.515, z: 2.15}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sleep_master
     Action: sleep
     ReachPoint: {x: 0.254, y: -4.416, z: 1.5}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sleep_guest_out
     Action: sleep
     ReachPoint: {x: -1.566, y: -0.966, z: 1.5}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sleep_guest_in
     Action: sleep
     ReachPoint: {x: -1, y: -0.966, z: 1.5}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sleep_vip
     Action: sleep
     ReachPoint: {x: 1.566, y: -0.966, z: 1.5}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sleep_crew_lower
     Action: sleep
     ReachPoint: {x: 0.25, y: 8.3, z: 2}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sleep_crew_upper
     Action: sleep
     ReachPoint: {x: 0.75, y: 8.62, z: 2}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sit_sofa_port
     Action: sit
     ReachPoint: {x: -1.216, y: -3.846, z: 3.75}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sit_sofa_stbd
     Action: sit
     ReachPoint: {x: 1.216, y: -3.846, z: 3.75}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sit_chair_aft
     Action: sit
     ReachPoint: {x: 0.534, y: 2.454, z: 3.15}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sit_chair_mid
     Action: sit
     ReachPoint: {x: 0.534, y: 3.054, z: 3.15}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sit_chair_fwd
     Action: sit
     ReachPoint: {x: 0.079, y: 4.104, z: 3.15}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sit_settee
     Action: sit
     ReachPoint: {x: 1.466, y: 2.754, z: 3.15}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sit_bench
     Action: sit
     ReachPoint: {x: -1.696, y: 3.054, z: 3.15}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sit_armchair_port_aft
     Action: sit
     ReachPoint: {x: -0.934, y: -10.894, z: 3.75}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sit_armchair_port_fwd
     Action: sit
     ReachPoint: {x: -0.406, y: -8.366, z: 3.75}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sit_armchair_stbd_aft
     Action: sit
     ReachPoint: {x: 0.406, y: -10.894, z: 3.75}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sit_armchair_stbd_fwd
     Action: sit
     ReachPoint: {x: -0.114, y: -8.366, z: 3.75}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sit_lounger_port
     Action: sit
     ReachPoint: {x: -1.334, y: -3.996, z: 6.386}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sit_lounger_stbd
     Action: sit
     ReachPoint: {x: 1.334, y: -3.996, z: 6.386}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sit_master_settee
     Action: sit
     ReachPoint: {x: 1.599, y: -4.896, z: 1.5}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   - Id: sit_crew_settee
     Action: sit
     ReachPoint: {x: -1.196, y: 7.404, z: 2}
     VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
   Routes:
   - Id: house_steps_stbd
     FromLevel: saloon_sole

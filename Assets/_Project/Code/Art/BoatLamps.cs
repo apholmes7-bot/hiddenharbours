@@ -328,7 +328,7 @@ namespace HiddenHarbours.Art
         public bool WorkLightOn(BoatLampFittingSet.WorkLightKind kind)
         {
             if (!_lampsOn || !isActiveAndEnabled || _way == VesselWay.Derelict) return false;
-            // The deck light and the dory's lantern burn by the same rule: while she is worked.
+            // The deck light, the pole flood and the dory's lantern burn by the same rule: while she is worked.
             bool worked = _way == VesselWay.UnderWay || (_hull != null && _hull.DeckOccupied);
             return worked;
         }

@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/boat-gameplay-geometry@1",
   "rig": "zodiacIsoRig.js",
   "exportSymbol": "ZodiacIso",
-  "derivedFromRigSha256": "66e5a977f02452c6413fb523faf21e735aa48469995810244e0a88a1efeb6e8e",
+  "derivedFromRigSha256": "eb485594cf213824698fc478e962ec9decc608ee77f65ed8548405c406a51b74",
   "variant": {
     "hull": "frc",
     "loa_over_tubes_m": 6.66,

@@ -293,6 +293,10 @@
   const halfAtZ=(u,z,inset)=>skin(1,u,fracAtZ(station(u),z),inset)[0];
   const sheerZ=(u)=>{ const st=station(u); return st.kz+st.dep; };
   const uOf=(y)=>(y+L/2)/L, yOf=(u)=>-L/2+u*L;
+  // running lights: red and green bolted flush on the bow topsides just under the sheer (the lamp kit's flush fittings,
+  // placed by the bake from these points); the all-round white is the kit's lantern on a short stainless pole on the
+  // hardtop's centreline aft, between the radome and the whip
+  const NAV = { side: { u: 0.80, inset: 0.08, rise: 0.05 }, white: { x: 0, y: -2.70 }, pole: 0.22, poleHalf: 0.018, foot: 0.18 };
   const yAt=(u,z)=>{ const st=station(u); return st.y+rakeAt(u,(z-st.kz)/Math.max(1e-6,st.dep)); };
 
   // deck cap, cockpit opening, floors
@@ -945,6 +949,8 @@
     for(const f of prism([-0.82,-2.52,Z(-0.82)+0.096],0.15,0.05,10,'deck',0.35)) fs.push(f);
     for(const f of box([0.98,-2.82,Z(0.98)+0.03],[0.035,0.035,0.03],'steel',0.3)) fs.push(f);
     for(const f of tube([0.98,-2.82,Z(0.98)+0.05],[0.98,-3.32,Z(0.98)+1.40],0.016,'deck',0.35)) fs.push(f);
+    // the all-round white's pole on the hardtop (the lantern's own post meets its top)
+    for(const f of box([NAV.white.x,NAV.white.y,Z(NAV.white.x)+NAV.pole/2],[NAV.poleHalf,NAV.poleHalf,NAV.pole/2],'steel',0.3)) fs.push(f);
     stampTags(fs, _q, fs.length, 'top', 'fit');
     for(const f of fs){ f.tag=3; if(!f.db) f.db=0.002; out.push(f); }
   }
@@ -1994,7 +2000,17 @@
   // the transom door is clear when the walker, at the channel's starboard limit (GATE.x1 - R), passes its free edge
   function crGateClear(){ const R=NL_WALK.radius, w=GATE.x1-GATE.x0-0.03, xh=GATE.x0+0.01;
     return q3(Math.acos(Math.max(-1,Math.min(1,(GATE.x1-2*R-xh)/w)))/DEG/GATE.maxDeg); }
-  const HULL={ id:HULL_ID, label:HULL_LABEL, kind:'cabin', faceList, partFaces, interiorFaces, doorFaces, geometry, matsFor, walk, fitCheck, render, renderCut,
+  // running lights' lens points (rig metres) and where they project, for the lamp rows
+  function navLens(kind, side){
+    if(kind==='white') return [NAV.white.x, NAV.white.y, htZ(NAV.white.x)+NAV.pole+NAV.foot];
+    const u=NAV.side.u; return [side*(xOut(u)-NAV.side.inset), yOf(u), sheerZ(u)+NAV.side.rise];
+  }
+  function navMounts(dir, opts){
+    opts = Object.assign({}, (typeof opts==='number'?{elev:opts}:opts||{}), {dir});
+    const B=camBasis(opts), pt=(v)=>{ const p=projVert(v[0],v[1],v[2],B); return {x:p.sx,y:p.sy}; };
+    return { port: pt(navLens('side',-1)), star: pt(navLens('side',1)), mast: pt(navLens('white')) };
+  }
+  const HULL={ id:HULL_ID, NAV, navLens, navMounts, DIRS:8, label:HULL_LABEL, kind:'cabin', faceList, partFaces, interiorFaces, doorFaces, geometry, matsFor, walk, fitCheck, render, renderCut,
     GAIN, BIAS, LN, BAYER, PX, W, H, pivot:{ x:cx, y:cy }, defaultElev:DEFAULT_ELEV, KEY,
     schemeIds:Object.keys(SCHEMES), defaultScheme:DEFAULT_SCHEME, DWL:WATERLINE, cockpitZ:SOLE, loa:L+0.75 };
   const HULLS={ express_cruiser:HULL };
@@ -2005,7 +2021,7 @@
     render, renderWheel, renderDrive, renderRoof, bounds, allFaces:(o)=>{ const s=stateOf(o||{}); return assemble(s).F.concat(doorFaces(s.door)); }, wheelFaces, WHEEL_GEO, WHEEL_LOCK, WHEEL_HUB,
     ROCK, rock:rockMotion, PLANE, plane:planeMotion, TURN, turn:turnMotion, addPose:posesAdd,
     HT, HATCH, GATE, DOOR, DRIVE, PL, SEAT, SPEC, FIL, BENCH, stateOf,
-    helmSeat:_anchor(HELM), passengerSeat:_anchor(PASSENGER), wheelHub:_anchor(WHEEL_HUB), pilotStand:_anchor(PILOT),
+    NAV, navLens, navMounts, helmSeat:_anchor(HELM), passengerSeat:_anchor(PASSENGER), wheelHub:_anchor(WHEEL_HUB), pilotStand:_anchor(PILOT),
     driveMounts:many(DRIVE_MOUNTS), painter:_anchor(PAINTER), bowCleat:_anchor(BOW_CLEAT), springCleats:many(SPRING_CLEATS),
     sternCleats:many(STERN_CLEATS), sternEyes:many(STERN_EYES), ladder:_anchor(LADDER), platform:_anchor(PLATFORM),
     gate:_anchor(GATE_AT), companionway:_anchor(COMPANIONWAY), engineHatch:_anchor(ENGINE_HATCH), anchorRoller:_anchor(ANCHOR),

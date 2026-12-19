@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.zodiac_frc_iso
   SourceSidecar: docs/art/rigs/gameplay/zodiacFrcIso.gameplay.json
   SourceRig: docs/art/rigs/zodiacIsoRig.js
-  DerivedFromRigSha256: 66e5a977f02452c6413fb523faf21e735aa48469995810244e0a88a1efeb6e8e
+  DerivedFromRigSha256: eb485594cf213824698fc478e962ec9decc608ee77f65ed8548405c406a51b74
   LoaMeters: 6.66
   Areas:
   - Id: cockpit

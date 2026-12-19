@@ -41,6 +41,7 @@ namespace HiddenHarbours.Tests.EditMode
     public class HelmStationTests
     {
         private const string DeckFolder = "Assets/_Project/Data/Boats/Decks";
+        private const string HullFolder = "Assets/_Project/Data/Boats";
         private const string DoryDeckPath = DeckFolder + "/DoryIso.asset";
 
         private const float BakeElevationDeg = 40f;
@@ -275,8 +276,13 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>…and the mirror of it: any shipped hull whose rig publishes NO station, so the
         /// FALLBACK branch is measured against real fleet data. Chosen from the data for the same reason
         /// — the day the fleet is fully measured this fails by name, which is the notice that the
-        /// fallback (and the suite resting on it) can be retired.</summary>
-        private static (string stem, BoatDeckDef def) AnUnstationedHull()
+        /// fallback (and the suite resting on it) can be retired.
+        ///
+        /// <para>Every deck asset carries a station since 2026-12-18 (the coastal packet and the tanker
+        /// were the last two). A shipped hull whose visual names NO deck at all (the two sloops, so far)
+        /// still takes the fallback, by the same branch, so she is the subject then: an empty deck
+        /// stands in for the one she lacks, exactly what the switcher reads for her.</para></summary>
+        private (string stem, BoatDeckDef def) AnUnstationedHull()
         {
             foreach (string guid in UnityEditor.AssetDatabase.FindAssets("t:BoatDeckDef", new[] { DeckFolder })
                                                              .OrderBy(g => g))
@@ -285,6 +291,17 @@ namespace HiddenHarbours.Tests.EditMode
                 var def = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatDeckDef>(path);
                 if (def == null || def.HasHelmStation) continue;
                 return (Path.GetFileNameWithoutExtension(path), def);
+            }
+
+            foreach (string guid in UnityEditor.AssetDatabase.FindAssets("t:BoatHullDef", new[] { HullFolder })
+                                                             .OrderBy(g => g))
+            {
+                string path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
+                var hull = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>(path);
+                if (hull == null || hull.Visual == null || hull.Visual.Deck != null) continue;
+                var none = ScriptableObject.CreateInstance<BoatDeckDef>();
+                _spawned.Add(none);
+                return (Path.GetFileNameWithoutExtension(path) + " (no deck)", none);
             }
 
             Assert.Fail("every shipped deck now carries a helm station. That is the end state this whole " +

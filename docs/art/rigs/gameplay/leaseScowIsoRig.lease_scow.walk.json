@@ -5,7 +5,7 @@
  "hull": "lease_scow",
  "label": "Lease scow 26",
  "kind": "open",
- "derivedFromRigSha256": "dcefca10815ac24a4987b04e08f41657ae48f481b9e84d105d7e5a46c96068ff",
+ "derivedFromRigSha256": "745f4447ebe357a76766cd09c7bb0265e1bb186f795e7be6c7e17521db5de37f",
  "authoring": "Written by the rig: LeaseScowIso.byId('lease_scow').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

@@ -73,6 +73,16 @@ namespace HiddenHarbours.Art
                 NormalRigMetres = Vector3.zero; Turn = Quaternion.identity; Work = true;
             }
 
+            /// <summary>A work light on its own POLE (a pole flood): the head at the measured point, its stub's foot
+            /// carried on down to where the pole is stepped on her deck by the unit post, as a bracket is.</summary>
+            public Placement(BoatLampFittingSet.Fitting fitting, BoatLampFittingSet.WorkLight w)
+            {
+                Row = -1; Kind = HullLampKind.CabinGlow; Fitting = fitting; LensRigMetres = w.LensMetres;
+                BracketMetres = w.MountMetres - (w.LensMetres - new Vector3(0f, 0f, fitting.FootDepthMetres));
+                Flush = false; Turn = Quaternion.identity; Mount = BoatLampFittingSet.SidelightMount.Hull;
+                SurfaceRigMetres = w.MountMetres; NormalRigMetres = Vector3.zero; Work = true;
+            }
+
             /// <summary>True for a work light (no lamp row: <see cref="Row"/> is -1).</summary>
             public readonly bool Work;
 
@@ -138,14 +148,15 @@ namespace HiddenHarbours.Art
             return list;
         }
 
-        /// <summary>Her work lights' fittings (a deck light under her roof), where the bake measured them.</summary>
+        /// <summary>Her work lights' fittings (a deck light under her roof, a lantern on its thwart, a flood on its pole),
+        /// where the bake measured them.</summary>
         public static List<Placement> WorkPlacements(BoatLampFittingSet set, string hullId)
         {
             var list = new List<Placement>();
             if (set == null || hullId == null || set.WorkLights == null) return list;
             foreach (BoatLampFittingSet.WorkLight w in set.WorkLights)
                 if (w.HullId == hullId && set.TryWorkFitting(w.Kind, out var fit))
-                    list.Add(new Placement(fit.Mesh, w));
+                    list.Add(w.Kind == BoatLampFittingSet.WorkLightKind.PoleFlood ? new Placement(set.PoleFlood, w) : new Placement(fit.Mesh, w));
             return list;
         }
 

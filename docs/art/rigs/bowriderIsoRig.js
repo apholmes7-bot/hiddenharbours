@@ -294,6 +294,10 @@
   const halfAtZ=(u,z,inset)=>skin(1,u,fracAtZ(station(u),z),inset)[0];
   const sheerZ=(u)=>{ const st=station(u); return st.kz+st.dep; };
   const uOf=(y)=>(y+L/2)/L, yOf=(u)=>-L/2+u*L;
+  // running lights: red and green bolted flush on the bow topsides just under the sheer (the lamp kit's flush fittings,
+  // placed by the bake from these points); the all-round white is the kit's lantern on a stainless stern pole stepped in
+  // its socket on the starboard quarter's cap, aft of the stowed bimini's boot and clear over the bimini when it is up
+  const NAV = { side: { u: 0.78, inset: 0.08, rise: 0.05 }, white: { u: 0.06, inb: 0.10 }, top: 1.30, poleHalf: 0.016, foot: 0.18 };
   // interior y at height z: the raked forefoot pulls the low part of every bow section aft, so
   // anything built low in the bow has to move aft with it or it pokes out through the stem
   const yAt=(u,z)=>{ const st=station(u); return st.y+rakeAt(u,(z-st.kz)/Math.max(1e-6,st.dep)); };
@@ -701,6 +705,8 @@
     TAG('hull','fit');
     // ---- stern cleats ---------------------------------------------------------------------------
     for(const s of [-1,1]){ const u=0.03; boxF([s*(xOut(u)-0.10),yOf(u),capZ(u)+0.016],[0.022,0.065,0.014],'steel',0.5,-0.02); }
+    // ---- the all-round white's stern pole, in its socket on the starboard quarter ----
+    { const u=NAV.white.u; boxF([xOut(u)-NAV.white.inb,yOf(u),capZ(u)+NAV.top/2],[NAV.poleHalf,NAV.poleHalf,NAV.top/2],'steel',0.3,-0.02); }
     TAG(null);
   })();
 
@@ -1450,7 +1456,17 @@
       qa:{ fitCheck:fitCheck() },
     };
   }
-  const HULL={ id:HULL_ID, label:'Bowrider 18', kind:'open', faceList, partFaces, interiorFaces, doorFaces, geometry, matsFor, walk, fitCheck, render, renderCut,
+  // running lights' lens points (rig metres) and where they project, for the lamp rows
+  function navLens(kind, side){
+    if(kind==='white'){ const u=NAV.white.u; return [xOut(u)-NAV.white.inb, yOf(u), capZ(u)+NAV.top+NAV.foot]; }
+    const u=NAV.side.u; return [side*(xOut(u)-NAV.side.inset), yOf(u), sheerZ(u)+NAV.side.rise];
+  }
+  function navMounts(dir, opts){
+    opts = Object.assign({}, (typeof opts==='number'?{elev:opts}:opts||{}), {dir});
+    const B=camBasis(opts), pt=(v)=>{ const p=projVert(v[0],v[1],v[2],B); return {x:p.sx,y:p.sy}; };
+    return { port: pt(navLens('side',-1)), star: pt(navLens('side',1)), mast: pt(navLens('white')) };
+  }
+  const HULL={ id:HULL_ID, NAV, navLens, navMounts, DIRS:8, label:'Bowrider 18', kind:'open', faceList, partFaces, interiorFaces, doorFaces, geometry, matsFor, walk, fitCheck, render, renderCut,
     GAIN, BIAS, LN, BAYER, PX, W, H, pivot:{ x:cx, y:cy }, defaultElev:DEFAULT_ELEV, KEY,
     schemeIds:Object.keys(SCHEMES), defaultScheme:DEFAULT_SCHEME, DWL:WATERLINE, cockpitZ:DECK, loa:L-PL.y1-L/2 };
   const HULLS={ bowrider:HULL };
@@ -1461,7 +1477,7 @@
     render, renderWheel, renderDrive, allFaces:(o)=>assemble(stateOf(o||{})).F, wheelFaces, WHEEL_GEO, WHEEL_LOCK, WHEEL_HUB,
     ROCK, rock:rockMotion, PLANE, plane:planeMotion, TURN, turn:turnMotion, addPose:posesAdd,
     TOP, DRIVE, SP, PL, SPEC, stateOf,
-    helmSeat:_anchor(HELM), passengerSeat:_anchor(PASSENGER), wheelHub:_anchor(WHEEL_HUB), pilotStand:_anchor(PILOT),
+    NAV, navLens, navMounts, helmSeat:_anchor(HELM), passengerSeat:_anchor(PASSENGER), wheelHub:_anchor(WHEEL_HUB), pilotStand:_anchor(PILOT),
     driveMount:_anchor(DRIVE_MOUNT), painter:_anchor(PAINTER), sternEyes:many(STERN_EYES), ladder:_anchor(LADDER),
     sunPad:_anchor(SUNPAD), seats:many(SEATS),
     HELM, PASSENGER, SEATS, PILOT, DRIVE_MOUNT, PAINTER, STERN_EYES, LADDER, SUNPAD,

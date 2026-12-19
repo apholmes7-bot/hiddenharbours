@@ -539,7 +539,7 @@ namespace HiddenHarbours.Tests.PlayMode
             if (!w.Failed) yield return ToHerDoor(w);
             held.Release();
 
-            if (CabinFleet.BlockedOnArt.TryGetValue(subjectName, out string why))
+            if (CabinFleet.IsBlocked(subjectName, fromTheHelm: true, out string why))
             {
                 if (w.Failed) Assert.Ignore($"{subjectName}: {why}\nthe walk: {w.Failure}");
                 Assert.Fail($"{subjectName} WALKED from her helm through her door, and CabinFleet.BlockedOnArt " +

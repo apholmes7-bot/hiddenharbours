@@ -147,9 +147,9 @@ MonoBehaviour:
   - Id: quarter_star
     Type: bollard
     PositionMeters: {x: 3, y: -29.3, z: 5.11}
-  HasHelmStation: 0
-  HelmStationLocalMeters: {x: 0, y: 0, z: 0}
-  HelmStationSource: 
+  HasHelmStation: 1
+  HelmStationLocalMeters: {x: 0, y: -21.2, z: 10.02}
+  HelmStationSource: ANCHORS.helm
   WalkCenter: {x: 0, y: 0.70650005}
   WalkHalfExtents: {x: 4.941, y: 29.9865}
   BoardingFreeboardMetres: 3.21

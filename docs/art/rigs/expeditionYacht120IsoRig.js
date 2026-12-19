@@ -2402,6 +2402,16 @@
       side: D.side, hinge: D.hu, slide: D.kind === 'slide' ? { dir: D.dir, travel: D.travel, standOut: D.out } : undefined })), interiorFaces: () => IF, fitCheck, render, renderCut,
     cranePose: (o) => { const ln = launchOf(o && o.launch); return ln ? launchState(ln.side, ln.t).pose : ((o && o.crane) || STOW); }, launchState, sequence, craneTip,
     ROCK, rock, project, walk, _G: G };
+  // running lights: red and green bolted flush on her bow topsides under the sheer (the lamp kit's flush fittings, placed
+  // by the bake from these points); the masthead light is the kit's lantern seated on the cap at the topmast's head
+  // (top = that cap's top; seat = the lantern's glass half-height plus its base plate)
+  const NAV = { side: { y: 12.50, inset: 0.12, rise: 0.06 }, white: { y: -7.30, top: 16.44 }, seat: 0.084 };
+  function navLens(kind, side) {
+    if (kind === 'white') return [0, NAV.white.y, NAV.white.top + NAV.seat];
+    const y = NAV.side.y; return [side * (fSx(y) - NAV.side.inset), y, fSz(y) + NAV.side.rise]; }
+  function navMounts(dir, opts) { const pt = (v) => { const q = project(v, dir, opts); return { x: q.x, y: q.y }; };
+    return { port: pt(navLens('side', -1)), star: pt(navLens('side', 1)), mast: pt(navLens('white')) }; }
+  Object.assign(API, { NAV, navLens, navMounts });
   API.byId = (id) => id === HULL_ID ? API : null;
   root.ExpeditionYacht120Iso = API;
 })(typeof globalThis !== 'undefined' ? globalThis : window);

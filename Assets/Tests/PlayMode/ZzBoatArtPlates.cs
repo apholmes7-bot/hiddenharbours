@@ -186,7 +186,18 @@ namespace HiddenHarbours.Tests.PlayMode
             float heading = F(p[3]);
             string zoom = p[4].Trim();
             Vector2 local = Vector2.zero;
-            if (p.Length > 5 && p[5].Trim().Length > 0)
+            bool atHelm = p.Length > 5 && p[5].Trim() == "helm";
+            // Three numbers name a deck point (x, y, z hull metres) to centre on, projected the way
+            // the helm station is: for a fitting on a hull whose deck names no station.
+            Vector3? deckPoint = null;
+            if (!atHelm && p.Length > 5 && p[5].Split(',').Length == 3)
+            {
+                string[] q3 = p[5].Split(',');
+                deckPoint = new Vector3(F(q3[0]), F(q3[1]), F(q3[2]));
+                atHelm = true;
+            }
+            bool openHelmRoom = p.Length > 6 && p[6].Trim() == "open";
+            if (!atHelm && p.Length > 5 && p[5].Trim().Length > 0)
             {
                 string[] q = p[5].Split(',');
                 local = new Vector2(F(q[0]), F(q[1]));
@@ -226,6 +237,45 @@ namespace HiddenHarbours.Tests.PlayMode
                 file, boat.transform.position.x, boat.transform.position.y, drawn.x, drawn.y));
             Vector2 at = drawn
                        + (Vector2)boat.transform.right * local.x + (Vector2)boat.transform.up * local.y;
+            BoatDeckDef deck = hull.Visual != null ? hull.Visual.Deck : null;
+            if (atHelm)
+            {
+                // Centred on her measured helm station as the game projects it (the deck-walk's own
+                // transform), so the crop is of the place the skipper stands.
+                if (deckPoint.HasValue || (deck != null && deck.HasHelmStation))
+                {
+                    Vector3 st = deckPoint ?? deck.HelmStationLocalMeters;
+                    // From where her picture is drawn (the presenter's visual root), not her body: the
+                    // plate lays the body on the water and the picture rides at its own place.
+                    IBoatHullPresenter presenter = BoatHullPresenterHost.Resolve(boat.gameObject);
+                    Vector2 origin = presenter != null && presenter.Visual != null
+                        ? (Vector2)presenter.Visual.position : (Vector2)boat.transform.position;
+                    at = origin + DeckAreaMath.DeckToWorld(new Vector2(st.x, st.y), st.z,
+                        heading, hull.Visual.ArtBakeElevationDegrees);
+                    _log.AppendLine(string.Format(CultureInfo.InvariantCulture, "    visual root {0:0.00},{1:0.00}",
+                        origin.x, origin.y));
+                    _log.AppendLine(string.Format(CultureInfo.InvariantCulture, "    {4} {0:0.00},{1:0.00},{2:0.00} from {3}",
+                        st.x, st.y, st.z, deckPoint.HasValue ? "the plan" : deck.HelmStationSource,
+                        deckPoint.HasValue ? "deck point" : "helm station"));
+                }
+                else _log.AppendLine("    no measured helm station; framed on her drawn centre");
+            }
+            HullMeshDef.Cut opened = HullMeshDef.Cut.None;
+            var cutRenderers = new List<IHullCutaway>();
+            if (openHelmRoom)
+            {
+                BoatCutaway cutaway = boat.GetComponentInChildren<BoatCutaway>(true);
+                foreach (MonoBehaviour mb in boat.GetComponentsInChildren<MonoBehaviour>(true))
+                    if (mb is IHullCutaway hc) cutRenderers.Add(hc);
+                if (cutaway != null && cutRenderers.Count > 0 && cutaway.HelmRoomCut.Opens)
+                {
+                    opened = cutaway.HelmRoomCut;
+                    foreach (IHullCutaway r in cutRenderers) r.ShowCutaway(opened);
+                    _log.AppendLine($"    helm room opened (level {opened.Level}) on {cutRenderers.Count} renderer(s)");
+                    for (int i = 0; i < 10; i++) yield return null;
+                }
+                else _log.AppendLine($"    helm room not opened (cutaway {cutaway != null}, renderers {cutRenderers.Count})");
+            }
             _anchor.position = new Vector3(at.x, at.y, 0f);
             _follow.SetFraming(worldH, 0f);
             yield return Arrive();
@@ -250,6 +300,7 @@ namespace HiddenHarbours.Tests.PlayMode
             tex.Apply();
             File.WriteAllBytes(path, tex.EncodeToPNG());
             Object.DestroyImmediate(tex);
+            if (opened.Opens) foreach (IHullCutaway r in cutRenderers) r.ShowCutaway(HullMeshDef.Cut.None);
             _log.AppendLine(string.Format(CultureInfo.InvariantCulture,
                 "{0}/{1}: hull {2} heading {3:0} world height {4:0.00} m at {5:0.00},{6:0.00} (on screen {8:0.000},{9:0.000}); clock {7:0.0000} d",
                 hullName, file, hull.Id, heading, worldH, at.x, at.y, _clock.TotalSeconds / GameServices.Config.SecondsPerDay, got.x, got.y));
