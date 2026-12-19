@@ -34,7 +34,7 @@ MonoBehaviour:
       Liked:
       - 'A fish off the bottom, and not a mussel in sight. Thank you.'
       Neutral:
-      - 'That''ll do for supper. Thank you.'
+      - 'That''ll do for supper. With our Kevin gone out west, there''s only the two of us to feed. Thank you.'
       Disliked:
       - 'Mussels. You''ve brought a mussel man mussels. I''ll find them a home, I suppose.'
       NotGiftable: []

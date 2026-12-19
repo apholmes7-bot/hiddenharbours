@@ -23,7 +23,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// player each in front of and behind the woodshed, the net loft and the cedar. The save is never written (a no-op
     /// save stands in) and the real save's redirect is asserted first.
     /// </summary>
-    public class ZzTavernStreetPlates
+    public partial class ZzTavernStreetPlates
     {
         const string Scene = "StPeters";
         const string PlateDir = "zz-tavern-street";

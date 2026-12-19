@@ -95,9 +95,9 @@ namespace HiddenHarbours.Tests.RigBaking
                 }
                 skins++;
             }
-            // The ten rig presets plus charskin.basil, charskin.hubert and the twenty-six villagers' outfits:
-            // 38 skins x 4 rows x 6 frames (re-counted from the skin folder, 2026-12-08, after Armand Chiasson's outfit).
-            Assert.AreEqual(38, skins); Assert.AreEqual(912, frames);
+            // The ten rig presets plus charskin.basil, charskin.hubert and the twenty-nine villagers' outfits:
+            // 41 skins x 4 rows x 6 frames (re-counted from the skin folder, 2026-12-19, after the St Peters households' three).
+            Assert.AreEqual(41, skins); Assert.AreEqual(984, frames);
         }
 
         [Test]

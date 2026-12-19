@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88201f4f4f3247558c87e55aa4fb8ac4, type: 3}
+  m_Name: RaymondFirst
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.DialogueDef
+  Id: dialogue.raymond_first
+  FirstLines:
+  - 'Raymond Poirier, up at the farmhouse. Junior''s father, if you''ve met him. He got my name and none of my sense.'
+  - 'Hens first thing, the field after, and in between whatever wants mending about the island. Somebody always has a gate off.'
+  - 'Friday and Saturday you''ll find me at the tavern. The rest of the week I''m in early. The hens don''t wait on anybody.'
+  RepeatLines:
+  - 'Eggs are in and the gate''s back on. That''s a day.'

@@ -34,7 +34,7 @@ MonoBehaviour:
       Liked:
       - 'Oh, that''s lovely, dear. That''ll go in the pot with a bit of salt pork.'
       Neutral:
-      - 'Thank you, dear. Everything finds its way into the pot in this house sooner or later.'
+      - 'Thank you, dear. I cooked for one a long while after the sea took my Archie. It''s good to fill the big pot again.'
       Disliked:
       - 'A green crab? Those devils are eating the flats bare. Well, that''s one less of them, I suppose.'
       NotGiftable: []

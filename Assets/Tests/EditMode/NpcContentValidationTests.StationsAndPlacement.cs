@@ -25,20 +25,14 @@ namespace HiddenHarbours.Tests.EditMode
 
         static readonly Dictionary<string, string> NpcsWithoutRoutinesYet = new(StringComparer.Ordinal)
         {
-            ["npc.angus_gillis"] = "Angus Gillis has a character Def but no authored day yet.",
             ["npc.claudette_boudreau"] = "Claudette Boudreau has neither a routine nor a committed Nine Mile Creek placement yet.",
-            ["npc.dougie_macneil"] = "Dougie MacNeil has a character Def but no authored day yet.",
             ["npc.hector_bernard"] = "Hector Bernard is placed in Nine Mile Creek without an authored day.",
             ["npc.lucie_landry"] = "Lucie Landry has a character Def but no authored day yet.",
-            ["npc.monique_landry"] = "Monique Landry has a character Def but no authored day yet.",
             ["npc.ned_letter"] = "Ned's letter is a readable object using the NPC dialogue schema, not a walking resident.",
             ["npc.nmc_harbourmaster"] = "The harbourmaster is a stationary Nine Mile Creek service contact without an authored day.",
             ["npc.nmc_yard"] = "The yard hand is a stationary Nine Mile Creek service contact without an authored day.",
-            ["npc.paul_landry"] = "Paul Landry has a character Def but no authored day yet.",
-            ["npc.rene_chiasson"] = "Rene Chiasson has a character Def but no authored day yet.",
             ["npc.rpt_wreck"] = "The Rice Point wreck is a readable object using the NPC dialogue schema, not a walking resident.",
             ["npc.sam_landry"] = "Sam Landry has a character Def but no authored day yet.",
-            ["npc.theresa_gillis"] = "Theresa Gillis has a character Def but no authored day yet.",
             ["npc.wendell_arsenault"] = "Wendell Arsenault is placed in Nine Mile Creek without an authored day."
         };
 
