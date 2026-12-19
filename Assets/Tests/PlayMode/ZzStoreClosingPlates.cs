@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Text;
 using HiddenHarbours.App;
@@ -155,7 +156,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return Still(clock, output, $"store-{stamp}", ground + StoreLook, (Day + hour / 24.0) * perDay, report);
                 PropertyInfo board = typeof(StoreFront).GetProperty("BoardShowsClosed");
                 report.Append($"  displays out {front.DisplaysOut}, shows closed {front.ShowsClosed}, board closed " +
-                              $"{(board != null ? board.GetValue(front) : "-")}\n");
+                              $"{(board != null ? board.GetValue(front) : "-")}, pieces showing " +
+                              string.Join(" ", front.transform.Cast<Transform>().Where(t => t.gameObject.activeSelf)
+                                                    .Select(t => t.name.Replace("front.", ""))) + "\n");
                 Where(report, stamp, keeper, ground);
                 if (hour == 10f) Pieces(report, front, keeper);
             }

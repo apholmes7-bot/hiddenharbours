@@ -169,6 +169,41 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(morning.StartHour, Is.EqualTo(front.OpensHour).Within(1e-4f), "she comes out at opening");
         }
 
+        /// <summary>The goods out front (the crate, the bucket stand, the buoy rack) do not go in on the clock with
+        /// nobody near: they go in, and come out, at the moment she turns the board, standing in the row between them.
+        /// There is no carrying; the change happens in her presence instead of in an empty street.</summary>
+        [Test]
+        public void TheGoodsOutFront_GoInAndComeOut_WhenSheTurnsTheBoard()
+        {
+            var front = AssetDatabase.LoadAssetAtPath<StoreFrontDef>(FrontPath);
+            StoreFrontPiece[] goods = front.Pieces.Where(p => p.OnlyWhileOpen && !p.HideWhileInside
+                                                              && p.Id != "front.aframe_open").ToArray();
+            Assert.That(goods.Length, Is.GreaterThanOrEqualTo(2), "the store has goods out front");
+            foreach (StoreFrontPiece piece in goods)
+                Assert.That(piece.ByKeepersHand, Is.True, piece.Id + " goes in when she turns the board, not on the clock");
+
+            // The same moment as the board, built from the shipped front.
+            var copy = Object.Instantiate(front);
+            _made.Add(copy);
+            var building = new GameObject(copy.BuildingName);
+            _made.Add(building);
+            StoreFront built = StoreFront.Build(copy, building.transform);
+            const float turnedOpenAt = 7.03f, turnedClosedAt = 17.51f;
+            built.ApplyHour(17.505f, turnedOpenAt, turnedClosedAt);
+            foreach (StoreFrontPiece piece in goods)
+                Assert.That(built.transform.Find(piece.Id).gameObject.activeSelf, Is.True,
+                            piece.Id + " is still out at the closing hour while she walks to the board");
+            built.ApplyHour(17.51f, turnedOpenAt, turnedClosedAt);
+            foreach (StoreFrontPiece piece in goods)
+                Assert.That(built.transform.Find(piece.Id).gameObject.activeSelf, Is.False, piece.Id + " is in once she turns it");
+            built.ApplyHour(7.02f, turnedOpenAt, turnedClosedAt);
+            foreach (StoreFrontPiece piece in goods)
+                Assert.That(built.transform.Find(piece.Id).gameObject.activeSelf, Is.False, piece.Id + " waits for her in the morning");
+            built.ApplyHour(7.03f, turnedOpenAt, turnedClosedAt);
+            foreach (StoreFrontPiece piece in goods)
+                Assert.That(built.transform.Find(piece.Id).gameObject.activeSelf, Is.True, piece.Id + " is out once she turns it");
+        }
+
         [Test]
         public void HerReach_IsAClipHerSkinAlreadyDraws_AndTheBoardKeepsItsLength()
         {
