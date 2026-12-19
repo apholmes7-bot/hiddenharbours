@@ -43,11 +43,12 @@ namespace HiddenHarbours.Tools.RigBaking
         /// owner's). Deck lights go on the boats that are WORKED from an open after deck under a wheelhouse
         /// roof; a hull whose roof the bake finds no overhang on gets none and the bake says so. (The side
         /// dragger and both stern trawlers have no overhang: their after house wall runs up to the roof edge. The
-        /// Cape Islander's roof edge steps 0.6 m from its header to its underside: nothing flat to fix a flood to.)
+        /// Cape Islander's roof now runs out aft of her door track, so her flood bolts to its flat underside.)
         /// </summary>
         public static readonly (string HullId, BoatLampFittingSet.WorkLightKind Kind, string Reason)[] FirstWorkTable =
         {
             ("hullmesh.lobster_boat_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "A working lobster boat: traps come over the rail aft of the house."),
+            ("hullmesh.cape_islander_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "She hauls and bands over her open after deck: a flood under her roof's after edge."),
             ("hullmesh.lobster_inshore_hardtop_fundy_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
             ("hullmesh.lobster_inshore_hardtop_newfoundland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
             ("hullmesh.lobster_inshore_hardtop_northumberland_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
@@ -72,6 +73,7 @@ namespace HiddenHarbours.Tools.RigBaking
             ("hullmesh.cape_islander_iso", BoatLampFittingSet.SidelightMount.Hull, "Her nav points sit at the bow sheer, well forward of her house, so they bolt flush to the bow topsides."),
             ("hullmesh.coast_guard_lifeboat_iso", BoatLampFittingSet.SidelightMount.House, "A lifeboat's lights are on her wheelhouse sides, high and clear of the sea."),
             ("hullmesh.coastal_packet_iso", BoatLampFittingSet.SidelightMount.House, "A small ship: sidelights on the bridge sides."),
+            ("hullmesh.console_iso", BoatLampFittingSet.SidelightMount.Hull, "Her red and green sit on the bow topsides just under the sheer, forward of the console, so they bolt flush there."),
             ("hullmesh.harbour_tug_iso", BoatLampFittingSet.SidelightMount.House, "A tug carries them on her wheelhouse sides, above her fendering."),
             ("hullmesh.lobster_boat_iso", BoatLampFittingSet.SidelightMount.Hull, "An open working lobster boat: flush on the bow topsides."),
             ("hullmesh.lobster_inshore_hardtop_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
@@ -92,6 +94,7 @@ namespace HiddenHarbours.Tools.RigBaking
             ("hullmesh.lobster_standard_open_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
             ("hullmesh.lobster_standard_open_newfoundland_iso", BoatLampFittingSet.SidelightMount.Hull, "An open boat with no arch: on the bow topsides."),
             ("hullmesh.lobster_standard_open_northumberland_iso", BoatLampFittingSet.SidelightMount.House, "On her wheelhouse sides, forward: on the rack they read as lights on a pole at the game lens."),
+            ("hullmesh.punt_iso", BoatLampFittingSet.SidelightMount.Hull, "Her red and green sit on the bow topsides just under the sheer, so they bolt flush there."),
             ("hullmesh.purse_seiner_iso", BoatLampFittingSet.SidelightMount.House, "A seiner carries them on her wheelhouse sides."),
             ("hullmesh.scallop_dragger_iso", BoatLampFittingSet.SidelightMount.House, "A dragger carries them on her wheelhouse sides."),
             ("hullmesh.side_dragger_iso", BoatLampFittingSet.SidelightMount.House, "A side dragger carries them on her wheelhouse sides."),

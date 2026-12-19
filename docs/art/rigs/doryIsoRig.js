@@ -62,6 +62,11 @@
   const THWARTS = [0.34, 0.60], BOW_THWART_U = 0.80;
   const HANDLINE_U = 0.47;               // the hand-line chock on the rail, between the rowing thwarts
   const BAILER = { x: 0.20, y: -1.05 };  // the bailer's place on the boards, abaft the after thwart
+  // the all-round white lantern: a wooden staff stepped in a block on the bottom boards in her starboard stern sheets,
+  // inboard of the quarter knee and forward of the motor board, so the light stands over her own floor at every heading
+  // (on the knee it rose clear of her outline). lens = the lantern's light; foot = the lantern fitting's own post under it,
+  // which the staff is drawn up to meet.
+  const LANTERN = { x: 0.12, y: -1.95, step: [0.04, 0.04, 0.04], lens: 0.95, staffHalf: 0.016, foot: 0.18 };
   const NSEG = 18;                       // length segments
   const FR = [0, 0.36, 0.69, 1];         // strake edges up the side: garboard, broad strake, sheer strake
   const SEAM = 0.085;                    // the lap's shadow under each edge, as a share of the side's height
@@ -555,6 +560,12 @@
     SEC='bailer';
     { const u=(BAILER.y+L/2)/L, z=station(u).kz+FLOOR+BOARD_T; box([BAILER.x,BAILER.y,z+0.04],[0.06,0.085,0.04],'tin',0.4,0.02);
       box([BAILER.x,BAILER.y-0.125,z+0.055],[0.014,0.045,0.012],'tin',-0.6,0.02); }
+    // ---- the lantern step: a block on the bottom boards the all-round lantern's staff stands in, and the staff ----
+    // (appended last so every face before it keeps its index)
+    SEC='lantern_step';
+    { const z0=station((LANTERN.y+L/2)/L).kz+FLOOR+BOARD_T, top=z0+LANTERN.step[2], up=LANTERN.lens-LANTERN.foot;
+      box([LANTERN.x,LANTERN.y,z0],LANTERN.step,'wood',0.4,0.02);
+      box([LANTERN.x,LANTERN.y,(top+up)/2],[LANTERN.staffHalf,LANTERN.staffHalf,(up-top)/2],'wood',0.6,0.02); }
   })();
 
   // ---- motor upgrade (state motor) ----
@@ -743,7 +754,10 @@
                           v_add(v_add(P,v_mul(r,-rad)),v_mul(u,-rad)), v_add(v_add(P,v_mul(r,rad)),v_mul(u,-rad)) ];
     const P0=v_add(Hp,v_mul(ax,0.02)), P1=v_sub(Bt,v_mul(ax,O_BLEN)), faces=[];
     const r0=ring(P0,O_TS), r1=ring(P1,O_TS);
-    for(let k=0;k<4;k++){ const k2=(k+1)%4; faces.push({v:[r0[k],r0[k2],r1[k2],r1[k]],mat:'wood',b:0.3,db:-0.15}); }  // loom
+    // loom: wound so each face's normal points OUT of the shaft (the painter lights a face by its winding; the
+    // old order [r0k,r0k2,r1k2,r1k] turned every normal inward, so the top face read dark and the far faces
+    // fought the near ones for pixels along the silhouette)
+    for(let k=0;k<4;k++){ const k2=(k+1)%4; faces.push({v:[r1[k],r1[k2],r0[k2],r0[k]],mat:'wood',b:0.3,db:-0.15}); }
     // paddle-shaped blade: narrow throat -> shoulder swell -> rounded tip (width profile along blade)
     const prof=[[0,0.05],[0.25,0.085],[0.6,O_BW],[0.85,O_BW*0.92],[1,0.035]];
     let prev=null;
@@ -794,6 +808,13 @@
     const B=camBasis(opts), p=projVert(STERN_EYE.x, STERN_EYE.y, STERN_EYE.z, B);
     return { x:p.sx, y:p.sy };
   }
+  // nav light for the night bake: she shows one all-round white (a rowing boat's lantern; under 7 m, an all-round
+  // white under power too). Published as the masthead, so the anchor light is hoisted at the same lens.
+  function navMounts(dir, opts){
+    opts = Object.assign({}, (typeof opts==='number'?{elev:opts}:opts||{}), {dir});
+    const B=camBasis(opts), p=projVert(LANTERN.x, LANTERN.y, LANTERN.lens, B);
+    return { mast: { x:p.sx, y:p.sy } };
+  }
   // pilot foot-contact on the sole — rowing station (feet planted to work the oars), or the motor
   // station just forward of the stern bench when build:'motor'. Rides the wave.
   const PILOT = { x:0, y:-0.30 };
@@ -818,7 +839,7 @@
     frames: ['hull', 'fit'], breasthook: ['hull', 'fit'], knees: ['hull', 'fit'], stern_knee: ['hull', 'fit'], tholes: ['hull', 'fit'], chock: ['hull', 'fit'],
     ring_bow: ['hull', 'fit'], ring_stern: ['hull', 'fit'], motor_board: ['hull', 'fit'],
     boards: ['main_deck', 'floor'], thwart_aft: ['main_deck', 'fit'], thwart_fwd: ['main_deck', 'fit'], thwart_bow: ['main_deck', 'fit'],
-    painter: ['main_deck', 'fit'], bailer: ['main_deck', 'fit'], bench: ['main_deck', 'fit'] };
+    painter: ['main_deck', 'fit'], bailer: ['main_deck', 'fit'], bench: ['main_deck', 'fit'], lantern_step: ['main_deck', 'fit'] };
   const ORDER = ['N','NE','E','SE','S','SW','W','NW'];
   const FRAME = 'metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above';
   // the walker: radius = the largest collider of character rig 10.3's cast (0.23 m), stepTol = v3's, as on every layout hull
@@ -1046,7 +1067,7 @@
     order:['N','NE','E','SE','S','SW','W','NW'], BUILDS:['oars','motor'], defaultBuild:'oars',
     RAMP, KEY, IRON, render, ROCK, rock:rockMotion,
     renderOars, oarHandles, OAR, TUBS, tubMounts, PILOT, PILOT_MOTOR, pilotStand,
-    STERN_U, BOARD, MOUNT, motorMount, HELM, helmSeat, PAINTER, painter, STERN_EYE, sternEye,
+    STERN_U, BOARD, MOUNT, motorMount, HELM, helmSeat, PAINTER, painter, STERN_EYE, sternEye, LANTERN, navMounts,
     // the hull layout: the hull, through byId('dory_iso'); the global carries her members under the same names
     id: HULL_ID, label: LABEL, kind: 'open', hullIds: [HULL_ID], defaultHull: HULL_ID, LV, RO, GHOST_ROLES,
     PAINTS, matsFor, schemeIds: PAINTS.map((p) => p.id), defaultScheme: DEFAULT_SCHEME,

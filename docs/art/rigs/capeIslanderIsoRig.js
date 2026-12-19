@@ -69,6 +69,7 @@
   const GOLD  = ['#6f5119','#a8842a','#d9a838','#e7c14a'];                                 // cove line / brass
   const IRON  = ['#141a17','#20291f','#2f3d32','#43554a'];                                 // dark green-black fittings
   const MOTO  = ['#101317','#1d2127','#2b323a','#3d454e','#525c63','#6b767b','#8a9499'];  // mast, stack, metal
+  const SAFE  = ['#7a2a14','#a63a18','#cf5320','#e8722e','#f39a52'];                       // signal orange: the lifering
   const KEY   = '#0f1712';
   // ---- paint mixer (OKLCH): any base colour -> a fleet-legal ramp -------------------------------
   // The envelope is puntIsoRig.js / consoleIsoRig.js's, unchanged — same lightness curve, same chroma
@@ -187,12 +188,13 @@
     // the hull mesh's materials POSITIONALLY. Reordering this line repaints the glass with the boot.
     const mats = { hull:{ramp:hullR,off:0}, boot:{ramp:bootR,off:0}, cream:{ramp:houseR,off:0},
                    wood:{ramp:WOOD,off:0}, glas:{ramp:GLAS,off:0}, gold:{ramp:coveR,off:-1},
-                   iron:{ramp:IRON,off:0}, moto:{ramp:MOTO,off:0}, blk:{ramp:MOTO,off:-2}, dark:{ramp:MOTO,off:-3} };
+                   iron:{ramp:IRON,off:0}, moto:{ramp:MOTO,off:0}, blk:{ramp:MOTO,off:-2}, dark:{ramp:MOTO,off:-3},
+                   safe:{ramp:SAFE,off:0} };   // appended: the lifering's signal orange (the fleet's SAFE ramp)
     // ⚠️ LAST write wins, and the ramp order is the pre-paint RINDEX's, unchanged. This table is only
     // read by the keyline edge pass (it darkens the far side of a depth step by two ramp steps), so a
     // first-wins rule or a reordered list would move pixels wherever two ramps share a colour.
     const rindex={};
-    [hullR,bootR,houseR,WOOD,GLAS,coveR,IRON,MOTO].forEach(r=>r.forEach((c,i)=>{ rindex[c]={r,i}; }));
+    [hullR,bootR,houseR,WOOD,GLAS,coveR,IRON,MOTO,SAFE].forEach(r=>r.forEach((c,i)=>{ rindex[c]={r,i}; }));
     const out={ key, id:o.paint?'custom':(SCHEMES[o.scheme]?o.scheme:DEFAULT_SCHEME), name:base.name||'Custom',
                 base:{hull,boot,house,cove}, note:base.note||'',
                 ramps:{hull:hullR,boot:bootR,house:houseR,cove:coveR}, mats, rindex };
@@ -299,6 +301,8 @@
   // wheelhouse envelope (boat coords): forward of amidships, over the whaleback foredeck
   const HX = 1.32, HY0 = 0.5, HY1 = 2.9, HZ0 = DECK, HZ1 = 2.98;   // half-width, aft y, fwd y, floor, eaves
   const ROOFZ = 3.02;
+const ROOF_AFT = 0.26;                                // the roof's overhang aft of the house's after wall, metres
+const LIFERING = { x: -0.83, z: 1.72, r0: 0.17, r1: 0.30, t: 0.07, n: 16, band: 4 };   // on the after wall, port of the door; n segments, every band-th one white (four clean bands)
   const FYb = 2.54, FYt = 3.10;   // raked front wall bottom/top y — module scope since pass 3 (HOUSE reads them)
   const AY = HY0-0.03;
   // the sliding wheelhouse door — aft face, slides to starboard on an exterior track.
@@ -398,7 +402,10 @@
     face([AL,[DOOR.x0,HY0,HZ0],[DOOR.x0,HY0,HZ1],ALt],'cream',-0.7);                          // port of the doorway
     face([[DOOR.x1,HY0,HZ0],AR,ARt,[DOOR.x1,HY0,HZ1]],'cream',-0.7);                          // stbd of the doorway
     face([[DOOR.x0,HY0,DOOR.z1],[DOOR.x1,HY0,DOOR.z1],[DOOR.x1,HY0,HZ1],[DOOR.x0,HY0,HZ1]],'cream',-0.7);  // header
-    boxF([0,(HY0+FYt)/2,ROOFZ+0.05],[HX+0.11,(FYt-HY0)/2+0.11,0.055],'cream',0.6);   // roof slab (overhangs the raked brow)
+    // roof slab: overhangs the raked brow forward, and runs ROOF_AFT out over the cockpit aft so the deck flood
+    // has a flat underside to bolt to clear of the door track
+    { const ya=HY0-ROOF_AFT, yf=FYt+0.11;
+      boxF([0,(ya+yf)/2,ROOFZ+0.05],[HX+0.11,(yf-ya)/2,0.055],'cream',0.6); }
     // raked-front proud panel helper (outward normal = forward + down, following the rake)
     const _rny=(HZ1-HZ0), _rnz=-(FYt-FYb), _rn=Math.hypot(_rny,_rnz), nY=_rny/_rn, nZ=_rnz/_rn;
     const yFront=(z)=> FYb + (FYt-FYb)*(z-HZ0)/(HZ1-HZ0);
@@ -435,6 +442,17 @@
     // ---- hauling block on the starboard washboard ----
     (function(){ const st=station(0.30), z=st.kz+st.dep; boxF([1.30,st.y,z+0.10],[0.10,0.12,0.10],'iron',0.2);
       tubeF([1.18,st.y,z+0.14],[1.42,st.y,z+0.14],0.05,'moto',0.3); })();  // roller
+    lv('house');                                  // on the house's after wall: it cuts with the room
+    // ---- lifering in its bracket, port of the door: orange ring, four taped bands, open middle (appended last so
+    // every face before it keeps its index) ----
+    (function(){ const L=LIFERING, yw=AY-0.005, yf=yw-L.t;
+      const P=(r,a,y)=>[L.x+r*Math.cos(a), y, L.z+r*Math.sin(a)];
+      for(let i=0;i<L.n;i++){ const a0=2*Math.PI*i/L.n, a1=2*Math.PI*(i+1)/L.n, am=(a0+a1)/2, m=(i%L.band===1)?'cream':'safe';
+        F.push(faceO([P(L.r0,a0,yf),P(L.r1,a0,yf),P(L.r1,a1,yf),P(L.r0,a1,yf)],[0,-1,0],m,0.5,0.04));
+        F.push(faceO([P(L.r1,a0,yf),P(L.r1,a1,yf),P(L.r1,a1,yw),P(L.r1,a0,yw)],[Math.cos(am),0,Math.sin(am)],m,-0.3,0.04));
+        F.push(faceO([P(L.r0,a0,yf),P(L.r0,a1,yf),P(L.r0,a1,yw),P(L.r0,a0,yw)],[-Math.cos(am),0,-Math.sin(am)],m,-0.6,0.04)); }
+      boxF([L.x,yw-0.03,L.z+L.r1+0.03],[0.05,0.03,0.025],'iron',0.2,-0.02);   // the bracket it hangs from
+    })();
   })();
 
   // ---- rasterizer (shared recipe) ----

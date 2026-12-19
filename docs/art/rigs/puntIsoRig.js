@@ -54,6 +54,17 @@
   const LINING_AFT = 0.006;              // m the inner skin stops short of the transom (over the classifier's 4 mm tie)
   const INNER_TRANSOM = 0.010;           // m the inner transom board stands forward of the stern board
   const OARLOCK_U = 0.42;                // rowlock station — 0.31 m aft of the mid thwart, so a rower on it has the looms in hand
+// her running lights: red and green flush on the bow topsides just under the sheer, and an all-round white lantern on
+// a pole stepped on the starboard quarter knee (clear of the outboard on the centreline). `foot` is the lantern
+// fitting's own post under its lens; the pole is drawn up to meet it.
+const SIDELIGHT = { u: 0.80, inset: 0.08, rise: 0.05 };
+// the painter's run and coil: wide enough and a step lighter than her floor so the coil reads at normal zoom
+const PAINTER_RUN = { halfWidth: 0.024, coilOut: 0.19, coilIn: 0.06, tone: 0.7 };
+// a dark board on each bow topside the flush sidelight is bolted to, so the light's place reads by day on white paint
+const SIDELIGHT_BOARD = { halfY: 0.10, halfZ: 0.065, below: 0.072, proud: 0.014, tone: -0.2 };   // below = its centre under her sheer
+const LANTERN = { x: 0.50, y: -2.48, step: [0.035, 0.035, 0.026], stepRise: 0.04, pole: 0.62, poleHalf: 0.018, foot: 0.18 };
+const BAILER = { x: 0.30, y: -0.36 };                                 // a tin scoop on the floor, just abaft the mid thwart
+const FUEL_TANK = { x: 0.32, y: -1.40, half: [0.11, 0.15, 0.09], tone: -0.8 };   // the outboard's portable tank, starboard of the helm's feet; tone = a deep, dull step of her accent red so it sits back
   const NSEG = 18;
 
   // paint ramps dark->light (KTC: keyed to the fleet Punt scheme — teal #2ba39a / white #eef0ea / gold #e0b13a)
@@ -64,6 +75,8 @@
   const IRON  = ['#20180f','#2a2014','#3a2c1c'];
   const MOTO  = ['#101317','#1d2127','#2b323a','#3d454e','#525c63','#6b767b','#8a9499'];  // engine grey-blacks
   const RED   = ['#4a100e','#7c1a15','#a8241b','#cf3626','#e2573c'];                      // upgrade stripe/decals
+  const ROPE  = ['#6f6040','#8d7b53','#a99567','#c3af7f','#d7c699'];                       // hemp painter (the dory's)
+  const TIN   = ['#33393b','#474f53','#5e676c','#78828a','#949da3'];                       // the bailer (the dory's)
   const KEY   = '#101a19';
 
   // ---- paint mixer (OKLCH): any base colour -> a fleet-legal ramp -------------------------------
@@ -178,9 +191,10 @@
     const mats = { paint:{ramp:hullR,off:0}, trim:{ramp:trimR,off:-1}, gold:{ramp:coveR,off:-3},
                    bottom:{ramp:botR,off:-1}, wood:{ramp:intR,off:0}, oar:{ramp:WOOD,off:0},
                    iron:{ramp:IRON,off:-2}, moto:{ramp:MOTO,off:0}, blk:{ramp:panR,off:-2},
-                   red:{ramp:accR,off:-1}, cowl:{ramp:cowlR,off:0} };
+                   red:{ramp:accR,off:-1}, cowl:{ramp:cowlR,off:0},
+                   rope:{ramp:ROPE,off:-1}, tin:{ramp:TIN,off:-1} };   // appended: painter and bailer (the dory's ramps)
     const rindex={};
-    [hullR,trimR,coveR,botR,intR,cowlR,accR,panR,WOOD,IRON,MOTO,RED,PAINT].forEach(r=>r.forEach((c,i)=>{ if(!rindex[c]) rindex[c]={r,i}; }));
+    [hullR,trimR,coveR,botR,intR,cowlR,accR,panR,WOOD,IRON,MOTO,RED,PAINT,ROPE,TIN].forEach(r=>r.forEach((c,i)=>{ if(!rindex[c]) rindex[c]={r,i}; }));
     const out={ key, id:o.paint?'custom':(SCHEMES[o.scheme]?o.scheme:DEFAULT_SCHEME), name:base.name||'Custom',
                 base:{hull,trim,cove,bottom,interior}, note:base.note||'',
                 ramps:{hull:hullR,trim:trimR,cove:coveR,bottom:botR,interior:intR}, mats, rindex,
@@ -327,7 +341,47 @@
     // stem face closing the bow: the two sides' skins end 6-12 cm apart at the stem, and through that slot the sea saw
     // the inner skins' forward ends from outside and drew on them inside
     face([skin(-1,1,1),skin(1,1,1),skin(1,1,0),skin(-1,1,0)],'paint',-0.8,0.005);
+
+    // ---- pass-4 fit-out, to the dory's level (appended so every face before keeps its index) ----
+    // standing knees at both ends of every thwart, tying it to the inner skin (the dory's knee)
+    for(const [u,bd] of [[0.15,0.34],[0.48,0.20],[0.74,0.20]]){
+      const st=station(u), zTop=st.kz+SEAT, zBot=zTop-0.05, y0=st.y-bd/2, y1=st.y+bd/2;
+      const hx=Math.min(st.ws*0.90-TH, innerHalf((y0+L/2)/L,zBot)-0.004, innerHalf((y1+L/2)/L,zBot)-0.004);
+      for(const sx of [-1,1]) F.push(...box([sx*(hx-0.03),st.y,zTop+0.04],[0.03,Math.min(0.075,bd/2-0.02),0.04],'wood',-0.3,0,ID));
+    }
+    // the painter: from the stem ring aft over the breasthook, down to the floor, to a coil forward of the bow thwart
+    { const st=station(0.962), hw=PAINTER_RUN.halfWidth, fz=(u)=>station(u).kz+FLOOR+0.012, cu=0.835, cst=station(cu), ro=PAINTER_RUN.coilOut, ri=PAINTER_RUN.coilIn;
+      const run=[[st.y-0.03,st.kz+st.dep+0.05],[station(0.94).y-0.01,station(0.94).kz+station(0.94).dep+0.012],
+                 [station(0.90).y,fz(0.90)],[cst.y+ro,fz(cu)+0.02]];
+      for(let i=0;i+1<run.length;i++) face([[-hw,run[i][0],run[i][1]],[hw,run[i][0],run[i][1]],[hw,run[i+1][0],run[i+1][1]],[-hw,run[i+1][0],run[i+1][1]]],'rope',PAINTER_RUN.tone,0.04);
+      const cz=fz(cu)+0.02, N=8;
+      for(let i=0;i<N;i++){ const a=2*Math.PI*i/N, b=2*Math.PI*(i+1)/N, P=(r,t)=>[r*Math.cos(t),cst.y+r*Math.sin(t),cz];
+        face([P(ri,a),P(ro,a),P(ro,b),P(ri,b)],'rope',PAINTER_RUN.tone+((i%2)?0.3:-0.3),0.04); } }
+    // the bailer: a tin scoop on the floor, its handle aft (the dory's)
+    { const u=(BAILER.y+L/2)/L, z=station(u).kz+FLOOR;
+      F.push(...box([BAILER.x,BAILER.y,z+0.04],[0.06,0.085,0.04],'tin',0.4,0.02,ID));
+      F.push(...box([BAILER.x,BAILER.y-0.125,z+0.055],[0.014,0.045,0.012],'tin',-0.6,0.02,ID)); }
+    // the outboard's portable fuel tank on the floor, starboard of where the helmsman stands, with its filler cap
+    { const T2=FUEL_TANK, u=(T2.y+L/2)/L, z=station(u).kz+FLOOR;
+      F.push(...box([T2.x,T2.y,z+T2.half[2]],T2.half,'red',T2.tone,0.02,ID));
+      F.push(...box([T2.x,T2.y+T2.half[1]*0.55,z+T2.half[2]*2+0.015],[0.03,0.03,0.015],'blk',0.2,0.02,ID));
+      F.push(...box([T2.x,T2.y-T2.half[1]*0.35,z+T2.half[2]*2+0.01],[T2.half[0]*0.7,0.025,0.01],'blk',-0.2,0.02,ID)); }
+    // the all-round white's pole: a wooden step on the starboard quarter knee, an aluminium pole up to the lantern's own post
+    { const top=lanternStepTop();
+      F.push(...box([LANTERN.x,LANTERN.y,top-LANTERN.step[2]],LANTERN.step,'wood',0.4,0.02,ID));
+      F.push(...box([LANTERN.x,LANTERN.y,top+LANTERN.pole/2],[LANTERN.poleHalf,LANTERN.poleHalf,LANTERN.pole/2],'moto',0.3,0.02,ID)); }
+    // the sidelight boards: a dark board laid on each bow topside, standing proud of the paint, where the flush
+    // red and green are bolted (their housing measured 0.07 m under her sheer at SIDELIGHT.u)
+    { const B2=SIDELIGHT_BOARD, st=station(SIDELIGHT.u), du=B2.halfY/L, fc=1-B2.below/st.dep, df=B2.halfZ/st.dep;
+      for(const side of [-1,1]){
+        const P=(u,f)=>{ const p=skin(side,u,f); return [p[0]+side*B2.proud, p[1], p[2]]; };
+        const u0=SIDELIGHT.u-du, u1=SIDELIGHT.u+du, f0=fc-df, f1=fc+df;
+        face([P(u0,f0),P(u1,f0),P(u1,f1),P(u0,f1)],'blk',B2.tone,0.03);
+      } }
   })();
+  function lanternStepTop(){ return skin(1,0,1)[2]+LANTERN.stepRise; }
+  function lanternLens(){ return [LANTERN.x, LANTERN.y, lanternStepTop()+LANTERN.pole+LANTERN.foot]; }
+  function sidelightAt(side){ const st=station(SIDELIGHT.u); return [side*(st.ws-SIDELIGHT.inset), st.y, st.kz+st.dep+SIDELIGHT.rise]; }
 
   // ---- rasterizer (shared recipe; G overrides cell geometry for the motor layer) ----
   function normal(a,b,c){
@@ -649,12 +703,18 @@
     const st=station((PILOT.y+L/2)/L), B=camBasis(opts), p=projVert(PILOT.x, PILOT.y, st.kz+FLOOR, B);
     return { x:p.sx, y:p.sy };
   }
+  // running lights, hull-cell px: red and green on the bow topsides, the all-round white on its quarter pole
+  function navMounts(dir, opts){
+    opts = Object.assign({}, (typeof opts==='number'?{elev:opts}:opts||{}), {dir});
+    const B=camBasis(opts), pt=(v)=>{ const p=projVert(v[0],v[1],v[2],B); return {x:p.sx,y:p.sy}; };
+    return { port: pt(sidelightAt(-1)), star: pt(sidelightAt(1)), mast: pt(lanternLens()) };
+  }
 
   root.PuntIso = { W, H, PX, DIRS:8, pivot:{x:cx,y:cy}, defaultElev:DEFAULT_ELEV,
     order:['N','NE','E','SE','S','SW','W','NW'], PAINT, TRIM, GOLD, WOOD, IRON, MOTO, RED, KEY,
     render, ROCK, rock:rockMotion, MOTOR, renderMotor, tillerGrip, motorMount, MOUNT, TUBS, tubMounts, PILOT, pilotStand,
     MOTOR_SCHEMES, motorSchemeIds:Object.keys(MOTOR_SCHEMES), defaultMotorScheme:DEFAULT_MOTOR_SCHEME,
     OAR, OARLOCK_U, renderOars, oarHandles, oarPose,
-    ROW_SEAT, rowSeat, HELM, helmSeat, PAINTER, painter, STERN_EYE, sternEye,
+    ROW_SEAT, rowSeat, HELM, helmSeat, PAINTER, painter, STERN_EYE, sternEye, LANTERN, SIDELIGHT, navMounts,
     SCHEMES, schemeIds:Object.keys(SCHEMES), defaultScheme:DEFAULT_SCHEME, palette, rampFrom, chipWall, C_CAP };
 })(typeof globalThis!=='undefined'?globalThis:window);

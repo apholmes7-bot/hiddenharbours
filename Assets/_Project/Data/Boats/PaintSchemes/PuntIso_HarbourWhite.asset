@@ -167,3 +167,27 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4294179063
     Offset: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282409071
+    - serializedVersion: 2
+      rgba: 4283661197
+    - serializedVersion: 2
+      rgba: 4284978601
+    - serializedVersion: 2
+      rgba: 4286558147
+    - serializedVersion: 2
+      rgba: 4288267991
+    Offset: -1
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4282071347
+    - serializedVersion: 2
+      rgba: 4283649863
+    - serializedVersion: 2
+      rgba: 4285294430
+    - serializedVersion: 2
+      rgba: 4287267448
+    - serializedVersion: 2
+      rgba: 4288912788
+    Offset: -1
