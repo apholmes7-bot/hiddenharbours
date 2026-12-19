@@ -13182,7 +13182,7 @@ Transform:
   m_GameObject: {fileID: 238807295}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.032163, y: 27.905405, z: 0}
+  m_LocalPosition: {x: 3.1999998, y: 30.4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13304,7 +13304,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1090
+  m_SortingOrder: 1080
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2090634707, guid: d9bea104dffc24c4ba4fc0fe70847eaf, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -60302,7 +60302,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineLanes
   _nodePositions:
   - {x: 2.5, y: 7}
-  - {x: 2.032163, y: 27.905405}
+  - {x: 3.1999998, y: 30.4}
   - {x: -11.4, y: 29.985}
   - {x: 15.767875, y: 20.626465}
   - {x: 12.539912, y: 35.914948}
@@ -70295,8 +70295,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1384401486}
-  - component: {fileID: 1384401485}
-  - component: {fileID: 1384401484}
   - component: {fileID: 1384401483}
   - component: {fileID: 1384401482}
   - component: {fileID: 1384401481}
@@ -70453,84 +70451,6 @@ MonoBehaviour:
   _onPurchased:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &1384401484
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1384401473}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a2b3c4d5e6f70819203a4b5c6d7e8f9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.YSortSprite
-  _dynamic: 0
-  _baseOrder: 1202
-  _orderPerUnit: 4
-  _minOrder: 2
-  _maxOrder: 2402
-  _pivotYOffset: 0
---- !u!212 &1384401485
-SpriteRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1384401473}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1096
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: -1978074213, guid: cc44ce0efa4558140b737a069a906b35, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 2.96875, y: 2.90625}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
 --- !u!4 &1384401486
 Transform:
   m_ObjectHideFlags: 0
@@ -70540,7 +70460,7 @@ Transform:
   m_GameObject: {fileID: 1384401473}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.9385955, y: 26.408325, z: 0}
+  m_LocalPosition: {x: 3.8000002, y: 31.15, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -89345,26 +89265,26 @@ MonoBehaviour:
     LaneNodeName: yard_sage_cottage
     Why: "the sage cottage's dooryard \u2014 the last house before the shore"
   - Id: station.st_peters.store_counter
-    Position: {x: 2.032163, y: 27.905405}
-    StandHeadingDegrees: 179.17587
+    Position: {x: 3.1999998, y: 30.4}
+    StandHeadingDegrees: -178.89842
     Interior: {fileID: 0}
     LaneNodeName: lane_store
-    Why: "behind the store counter \u2014 the storekeeper's own doorstep, unmoved"
+    Why: at the store counter under the awning, on the porch by the door
   - Id: station.st_peters.store_customer_a
-    Position: {x: 0.9467809, y: 24.967386}
-    StandHeadingDegrees: 13.358199
+    Position: {x: 2.3, y: 29.3}
+    StandHeadingDegrees: 27.740637
     Interior: {fileID: 0}
     LaneNodeName: lane_store
     Why: customer slot 1 at the store counter, a stride the near side of it
   - Id: station.st_peters.store_customer_b
-    Position: {x: 1.8450282, y: 24.911245}
-    StandHeadingDegrees: 2.3005734
+    Position: {x: 3.1999998, y: 29.3}
+    StandHeadingDegrees: 0
     Interior: {fileID: 0}
     LaneNodeName: lane_store
     Why: customer slot 2 at the store counter, a stride the near side of it
   - Id: station.st_peters.store_customer_c
-    Position: {x: 2.7432756, y: 24.855104}
-    StandHeadingDegrees: -8.522487
+    Position: {x: 4.1, y: 29.3}
+    StandHeadingDegrees: -27.740645
     Interior: {fileID: 0}
     LaneNodeName: lane_store
     Why: customer slot 3 at the store counter, a stride the near side of it

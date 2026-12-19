@@ -16,8 +16,8 @@ namespace HiddenHarbours.App.Editor
     /// <c>design/npcs-and-routines.md</c> §2's routine system (P3, A Living Working Coast).
     ///
     /// <para><b>⭐ EVERY COORDINATE HERE IS DERIVED.</b> A dooryard comes out of its building's own site
-    /// through <see cref="StPetersInhabitants.Dooryard"/>; the counter's customer side comes out of
-    /// <see cref="StPetersBuilder.GeneralStoreCounterPos"/>; a room point comes out of the baked
+    /// through <see cref="StPetersInhabitants.Dooryard"/>; the store's keeper and customer places come out of
+    /// the store's drawn door frame (<see cref="StPetersVillageStations"/>); a room point comes out of the baked
     /// <c>InteriorFootprint</c>; and two of the three lanes are literally the dirt paths the terrain
     /// painter already paints (<see cref="StPetersStarterSplat.VillageToSlipPath"/> /
     /// <see cref="StPetersStarterSplat.VillageToBarHeadPath"/>) — so a villager walking east is walking on
@@ -64,22 +64,6 @@ namespace HiddenHarbours.App.Editor
         /// doorway lane's centre, so both are inside the ±0.7 m clear lane and neither is inside the
         /// other.</summary>
         public const float HousemateStrideMetres = 0.6f;
-
-        /// <summary>
-        /// How far out from the store's COUNTER a customer stands, in metres — the keeper is one stride
-        /// behind it, the customer one stride in front, so it is
-        /// <see cref="StPetersBuilder.StoreCounterStrideMetres"/> again and the two end up 3 m apart:
-        /// comfortably inside the 4 m <c>StallGate.DefaultRange</c> every stall interaction uses, even with
-        /// a slot's sideways offset on top. A customer further out would be a person queueing in the lane
-        /// rather than standing at the counter.
-        ///
-        /// <para>⚠️ It was <c>× 2</c> for one build, which measured from the DOORYARD rather than from the
-        /// counter and put the far slot <b>4.59 m</b> from the keeper — outside the reach, so the shop and
-        /// the shopkeeper came apart into two things to walk up to.
-        /// <c>TheThreeCustomerSlotsAreDistinct_AndAllWithinStallReachOfTheKeeper</c> caught it, and holds
-        /// the bound rather than the number.</para>
-        /// </summary>
-        public const float CustomerStrideMetres = StPetersBuilder.StoreCounterStrideMetres;
 
         /// <summary>How far apart the counter's customer slots stand, ALONG the counter, in metres. Wide
         /// enough that three people at once read as three people and not as one flickering sprite.</summary>
@@ -651,11 +635,10 @@ namespace HiddenHarbours.App.Editor
             Outdoor(StationSageDooryard, sage, HeadingTo(sage, green), LaneSageCottage,
                     "the sage cottage's dooryard — the last house before the shore");
 
-            // --- the store. The KEEPER's spot is the storekeeper's own dooryard (where #354 put her,
-            //     behind the counter #506 baked); the three CUSTOMER slots are the far side of it.
+            // --- the store. The KEEPER's spot is at the store's own counter under the awning, on its porch
+            //     (2026-12-19: the detached counter in the lane is gone); the three CUSTOMER slots are in front of her.
             Vector2 keeper = StPetersInhabitants.Dooryard(StPetersBuilder.GeneralStorePos);
-            Outdoor(StationStoreCounter, keeper, HeadingTo(keeper, green), LaneStore,
-                    "behind the store counter — the storekeeper's own doorstep, unmoved");
+            Outdoor(StationStoreCounter, keeper, HeadingTo(keeper, green), LaneStore, StoreCounterWhy);
             for (int slot = 0; slot < CustomerSlotIds.Length; slot++)
             {
                 Vector2 at = CustomerSlot(slot - 1);   // −1, 0, +1 along the counter
@@ -1085,6 +1068,9 @@ namespace HiddenHarbours.App.Editor
         public const string StationFarmhouseDooryard = P + "farmhouse_dooryard";
         public const string StationSageDooryard = P + "sage_dooryard";
         public const string StationStoreCounter = P + "store_counter";
+        /// <summary>Why the storekeeper's station is where it is: the store's own counter, under its awning (the
+        /// detached counter that stood across the lane was taken away 2026-12-19).</summary>
+        public const string StoreCounterWhy = "at the store counter under the awning, on the porch by the door";
         public const string StationStoreCustomerA = P + "store_customer_a";
         public const string StationStoreCustomerB = P + "store_customer_b";
         public const string StationStoreCustomerC = P + "store_customer_c";
