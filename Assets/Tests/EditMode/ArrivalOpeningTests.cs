@@ -414,7 +414,7 @@ namespace HiddenHarbours.Tests.EditMode
 
             // …and the player is put down ON the deck, not in the water beside it.
             Vector2 ashore = StPetersArrivalOpening.StepAshore();
-            Rect deck = StPetersWharf.DeckFootprint();
+            Rect deck = StPetersWharf.WholeFootprint();   // the landing and its extension, where the arrival berth is
             Assert.IsTrue(deck.Contains(ashore),
                 $"the player is put down at ({ashore.x:F1}, {ashore.y:F1}), which is off the deck " +
                 $"{deck} — the first step of a new game must land on planks");

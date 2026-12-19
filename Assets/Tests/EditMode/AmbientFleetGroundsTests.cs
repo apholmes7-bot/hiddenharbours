@@ -503,6 +503,8 @@ namespace HiddenHarbours.Tests.EditMode
 
             // The wharf deck: cells RootCellX..HeadCellX by MinCellY..MaxCellY.
             Box("wharf", LandingDockEvidence.WalkingTop);
+            // Its extension east of the head, where the arrival berth lies.
+            Box("wharf extension", StPetersWharf.ExtensionFootprint());
 
             // The sandbar, the gut cut through it, and the gut's buoyed fairway.
             Segment("sandbar", StPetersBuilder.SandbarFrom, StPetersBuilder.SandbarTo, StPetersBuilder.SandbarHalfWidth);

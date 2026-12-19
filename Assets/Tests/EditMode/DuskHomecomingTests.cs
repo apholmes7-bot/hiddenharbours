@@ -68,7 +68,8 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void OnEveryHaulingDayInSeason_SheComesHomeAtDusk_ThenToHerMooring()
         {
-            int hauling = 0;
+            int hauling = 0, mooredDays = 0;
+            var alongsideDays = new System.Collections.Generic.List<string>();
             foreach (int seed in Seeds)
             {
                 for (int d = 0; d < _daysPerSeason * 4; d++)
@@ -95,13 +96,29 @@ namespace HiddenHarbours.Tests.EditMode
                     // Between the trips she lands, then lies on her mooring, then comes alongside before she goes.
                     double first = today.TripReturnSeconds[0], second = today.TripDepartSeconds[1];
                     Assert.That(second - first, Is.GreaterThanOrEqualTo(NpcPotLanding.LongestSeconds(_def)), "the morning landing is done first");
-                    NpcPotBoatPose between = today.PoseAt((first + second) * 0.5);
-                    Assert.That(between.Resting, Is.True, "still between her trips");
+                    // Between them she is never back out on a passage, and she lies a while on her mooring. (A single
+                    // midpoint sample read this too finely: it could fall in her harbour run or her making fast.)
+                    bool moored = false;
+                    for (double t = first; t < second; t += 5.0)
+                    {
+                        NpcPotBoatStage s = today.PoseAt(t).Stage;
+                        Assert.That(s, Is.EqualTo(NpcPotBoatStage.AtBerth).Or.EqualTo(NpcPotBoatStage.AtMooring)
+                                         .Or.EqualTo(NpcPotBoatStage.Harbour).Or.EqualTo(NpcPotBoatStage.MakingFast),
+                                    $"seed {seed} day {d}: still between her trips at {HourOf(today, t):0.00} h");
+                        moored |= s == NpcPotBoatStage.AtMooring;
+                    }
+                    // On a day her morning comes home late there is no time to run out to the mooring and back before
+                    // the afternoon cast-off, and she waits alongside (NpcPotDay.BetweenTrips); most days she moors.
+                    if (moored) mooredDays++;
+                    else alongsideDays.Add($"seed {seed} day {d}");
                     NpcPotBoatPose before = today.PoseAt(second - 1.0);
                     Assert.That(before.Stage, Is.EqualTo(NpcPotBoatStage.AtBerth), "alongside before the afternoon cast-off");
                 }
             }
             Assert.That(hauling, Is.GreaterThan(20), "enough hauling days were looked at");
+            TestContext.WriteLine($"moored between trips on {mooredDays} of {hauling} hauling days; alongside: {string.Join(", ", alongsideDays)}");
+            Assert.That(mooredDays, Is.GreaterThanOrEqualTo(hauling * 3 / 4),
+                        $"she lies on her mooring between her trips on most days; alongside on {string.Join(", ", alongsideDays)}");
         }
 
         [Test]

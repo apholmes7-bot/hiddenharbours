@@ -7,6 +7,7 @@ using HiddenHarbours.Core;
 using HiddenHarbours.App;
 using HiddenHarbours.App.Editor;
 using HiddenHarbours.Boats;
+using HiddenHarbours.Fishing;
 using HiddenHarbours.World;
 
 namespace HiddenHarbours.Tests.PlayMode
@@ -145,6 +146,16 @@ namespace HiddenHarbours.Tests.PlayMode
                 go.AddComponent<ShoreCleat>().Configure($"wharf.st_peters.{f.Name}_{n}", deckElevation);
                 n++;
             }
+            // The wharf extension's own tie-offs: the arrival berth lies abreast its ladder.
+            n = 0;
+            foreach (StPetersWharf.Fitting f in StPetersWharf.ExtensionMooringFittings())
+            {
+                var go = new GameObject($"Cleat_extension_{f.Name}_{n}");
+                go.transform.SetParent(cleats.transform);
+                go.transform.position = new Vector3(f.Position.x, f.Position.y, 0f);
+                go.AddComponent<ShoreCleat>().Configure($"wharf.st_peters.extension.{f.Name}_{n}", deckElevation);
+                n++;
+            }
 
             // …and a camera, because the third defect the owner watched is a FRAMING. It follows the
             // player (which is what the camera does on foot and on a deck alike) and takes its framing
@@ -255,7 +266,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _ => 'M',
         };
 
-        private IEnumerator RunToBerth(float tideLevel, string what)
+        private IEnumerator RunToBerth(float tideLevel, string what, System.Action<Transform> eachFrame = null)
         {
             ArrivalOpening opening = Begin(tideLevel);
             Vector2 berth = StPetersArrivalOpening.Berth();
@@ -274,6 +285,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     track.Add(new Fix(opening.Boat.transform.position, opening.Pilotage));
                     nextSample = Time.realtimeSinceStartup + 1f;
                 }
+                if (eachFrame != null && opening.Boat != null) eachFrame(opening.Boat.transform);
                 yield return null;
             }
 
@@ -396,6 +408,50 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             yield return RunToBerth(StPetersBuilder.TideMean + StPetersBuilder.TideAmplitude,
                                     "spring high");
+        }
+
+        /// <summary>Clear water the arrival keeps off the island lobster boat lying at the landing's ladder berth.</summary>
+        private const float LobsterBoatClearanceMetres = 1f;
+
+        /// <summary>
+        /// ⭐ <b>The arrival berth is on the wharf extension, and the island lobster boat lies at the landing's
+        /// ladder berth west of it.</b> She docks at the extension's ladder with the lobster boat alongside, at both
+        /// ends of the tide, and her outline never comes within <see cref="LobsterBoatClearanceMetres"/> of the
+        /// lobster boat's.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator SheDocksAtTheExtension_WithTheLobsterBoatAlongside_AtSpringLow()
+        {
+            yield return DockPastTheLobsterBoat(StPetersBuilder.TideMean - StPetersBuilder.TideAmplitude, "spring low");
+        }
+
+        [UnityTest]
+        public IEnumerator SheDocksAtTheExtension_WithTheLobsterBoatAlongside_AtSpringHigh()
+        {
+            yield return DockPastTheLobsterBoat(StPetersBuilder.TideMean + StPetersBuilder.TideAmplitude, "spring high");
+        }
+
+        private IEnumerator DockPastTheLobsterBoat(float tide, string what)
+        {
+            var day = UnityEditor.AssetDatabase.LoadAssetAtPath<NpcPotDayDef>(StPetersLayerRefresh.MoniqueDayPath);
+            var owner = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatOwnerDef>(StPetersLayerRefresh.MoniqueOwnerPath);
+            Assert.IsNotNull(day); Assert.IsNotNull(owner);
+            HullFootprint lobster = HullFootprint.FromHeading(day.BerthPosition, day.BerthHeadingDegrees,
+                owner.Boat.LengthMeters, HullPresence.HalfBeamOf(owner.Boat));
+            BoatHullDef hull = ArrivalHull();
+            float least = float.MaxValue; Vector2 leastAt = default;
+            yield return RunToBerth(tide, what + " with the lobster boat alongside", t =>
+            {
+                HullFootprint me = HullFootprint.FromHeading(t.position, ArrivalPilot.HeadingOf(t), hull.LengthMeters,
+                                                             StPetersBuilder.ArrivalHullHalfBeamMetres);
+                float g = me.SignedGapTo(lobster);
+                if (g < least) { least = g; leastAt = t.position; }
+            });
+            Vector2 berth = StPetersArrivalOpening.Berth();
+            Debug.Log($"[arrival/real] {what}: least clear water to the lobster boat at her berth {least:F2} m (at {leastAt}); berth {berth}");
+            Assert.That(berth.x, Is.EqualTo(StPetersWharf.PlayerLadderPosition().x).Within(1e-3f), "the arrival berth is the extension's ladder");
+            Assert.That(least, Is.GreaterThanOrEqualTo(LobsterBoatClearanceMetres),
+                $"at {what} the arrival came within {least:F2} m of the lobster boat at {leastAt}");
         }
 
         /// <summary>
@@ -835,7 +891,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(ashore, "she has to finish before there is a resting place to measure — " +
                           Stuck(opening));
 
-            Rect deck = StPetersWharf.DeckFootprint();
+            Rect deck = StPetersWharf.WholeFootprint();   // the landing and its extension, where the berth is
             Vector2 berth = StPetersArrivalOpening.Berth();
             Transform boat = opening.Boat.transform;
             Vector2 bow = (Vector2)boat.position + (Vector2)(boat.up * (hull.LengthMeters * 0.5f));

@@ -6,8 +6,8 @@
   "heightRange": [-13, 12],
   "grid": {"w": 1520, "h": 1040, "mpp": 0.5, "x0": -380, "y1": 260},
   "sources": {"path": "Assets/_Project/Data/Terrain/StPetersPlan.sources.json", "sha256": "499c3d52a7c7de79a120e20a4f9c81ee70932e35ef4af3a22f54be3583ec6730"},
-  "base": {"from": "TidalTerrain.ElevationAt after StPetersBuilder.ConfigureTidalTerrain, float32, at each cell centre", "sha256": "6352f6fedd63fd4ea794b9dac49ffa4ac30b628b771a45bb5cab32b1c69bd0c5"},
-  "ground": {"id": "ground.stp_island", "file": "0c16426af980dcbb593f5f62bd3f458103e39e1a99ad46e134bafbe4909378ad", "basePixels": "8c077ea1eb31fa93bac381c8936c667dcb6e5bda1f77ed156a8833efef844544", "codes": "9ace80e6c8b0906ee85e7997015ce061b2a6c6f98b4972754399586eb96fde99", "patches": [["ground.stp_alder_fall_cut", "96c4d7971ee8d8ec43fd080ed96119a7ff3be78b1349daff21e1f8688cfbc056"], ["ground.stp_ne_head", "f21214e27542ed37fa8f0eb058a8a3aaa8e2858ce017ca3af0a2f4da4820d1e3"], ["ground.stp_gap_bridge", "0a2d7694b6115dfff5743f6a85fbf7b01d68c4afba0396e65348c6151bf88c3d"], ["ground.stp_west_ledges_broken", "bbdfafa06b37ff6060f6e29986ddd48999650248e46bad7e9958716bf8103db5"], ["ground.stp_east_ledges_broken", "af9cdcf21f9ff6bdf7d26359de305a46b291a77e145ac138384c7e36519af3da"], ["ground.stp_main_beach", "0133279ae9e1f6b3790873d282a0c5166910db861e11507da564f20a165c0195"], ["ground.stp_north_pocket", "03ad771ecbc22dcfcc105c2050ab710ed8dacb0284bcc6c9574a66eb2ac231e9"]]},
+  "base": {"from": "TidalTerrain.ElevationAt after StPetersBuilder.ConfigureTidalTerrain, float32, at each cell centre", "sha256": "706004db374c1bf6d38c10bf8603fb8d9c3aab16a3857449b7d3b5e7763b7e64"},
+  "ground": {"id": "ground.stp_island", "file": "0c16426af980dcbb593f5f62bd3f458103e39e1a99ad46e134bafbe4909378ad", "basePixels": "8c077ea1eb31fa93bac381c8936c667dcb6e5bda1f77ed156a8833efef844544", "codes": "0d1cbc8e79c8d40aaf584441f81a256880420e76b751eb64ace595d3915ade79", "patches": [["ground.stp_alder_fall_cut", "96c4d7971ee8d8ec43fd080ed96119a7ff3be78b1349daff21e1f8688cfbc056"], ["ground.stp_ne_head", "f21214e27542ed37fa8f0eb058a8a3aaa8e2858ce017ca3af0a2f4da4820d1e3"], ["ground.stp_gap_bridge", "0a2d7694b6115dfff5743f6a85fbf7b01d68c4afba0396e65348c6151bf88c3d"], ["ground.stp_west_ledges_broken", "bbdfafa06b37ff6060f6e29986ddd48999650248e46bad7e9958716bf8103db5"], ["ground.stp_east_ledges_broken", "af9cdcf21f9ff6bdf7d26359de305a46b291a77e145ac138384c7e36519af3da"], ["ground.stp_main_beach", "0133279ae9e1f6b3790873d282a0c5166910db861e11507da564f20a165c0195"], ["ground.stp_north_pocket", "03ad771ecbc22dcfcc105c2050ab710ed8dacb0284bcc6c9574a66eb2ac231e9"], ["ground.stp_lane_pocket", "6e6eca9f67c286933dbc1cbfaa6d3d1135f11b831ab0989e76752dca50122785"]]},
   "defs": [
     ["bar.stp_ne_bar", "Assets/_Project/Data/Terrain/StPetersPlan/Bar_NeBar.asset", "9fcd9919d4b6dd29982060227e0a696779325ae045dd99cf564369450963e68f", "terrain_change.stp_ne_head"],
     ["bay.stp_main_beach", "Assets/_Project/Data/Terrain/StPetersPlan/Bay_MainBeach.asset", "43259ac9492a69a71dc4943924157cc1619309a03b175b3d3f8a2d2492022f67", ""],
@@ -81,7 +81,8 @@
     ["ground.stp_gap_brook_bed", "Assets/_Project/Data/Terrain/StPetersGround/GroundAsk_StpGapBrookBed.asset", "f43c290420a8ac2935cc4045cb5c559008f77c720d153495349a12f45f7d1c08", ""],
     ["ground.stp_gap_mouth_hollow_fill", "Assets/_Project/Data/Terrain/StPetersGround/GroundAsk_StpGapMouthHollowFill.asset", "ef587135a9efcfd001b3714c9cb9f6c60963fdc50392902242d7bdbc98e77231", ""],
     ["ground.stp_heath_brook_bed", "Assets/_Project/Data/Terrain/StPetersGround/GroundAsk_StpHeathBrookBed.asset", "19139b68ca97a16c4c7f20d9e8b032795c620642ac884ef8c305e09a486d48ac", ""],
-    ["ground.stp_island", "Assets/_Project/Data/Terrain/StPetersGround/GroundFile_StpIsland.asset", "f204a36a01a42785d11b48379d721b4b0479b88ef769c8b6569160e502dde4a2", ""],
+    ["ground.stp_island", "Assets/_Project/Data/Terrain/StPetersGround/GroundFile_StpIsland.asset", "d103844fe2f05f37aaf355be6341d5e14edd3860ad5b9ce70d32f7584e593f84", ""],
+    ["ground.stp_lane_pocket", "Assets/_Project/Data/Terrain/StPetersGround/GroundAsk_StpLanePocket.asset", "ba805df00fd68151a0fd8d625ee6aaa8181dd4cfc608301e3a97a200f4494f32", ""],
     ["ground.stp_main_beach", "Assets/_Project/Data/Terrain/StPetersGround/GroundAsk_StpMainBeach.asset", "3019d4108bc86ad397ebff17e93668037b35bd8ad4afd66e246d88e7e4c3887b", ""],
     ["ground.stp_main_beach_west_blend", "Assets/_Project/Data/Terrain/StPetersGround/GroundAsk_Fix2_StpMainBeachWestBlend.asset", "ef526f714a7538e667a0784975ffbc32d160cccdd923a955bb5b20ab88c97bcc", ""],
     ["ground.stp_ne_head", "Assets/_Project/Data/Terrain/StPetersGround/GroundAsk_StpNeHead.asset", "b40ad8811bc71504a6c21434f859ebf581024b9e020f5bcf1594e0853d4b8c40", ""],
@@ -210,11 +211,11 @@
     ["stream.stp_storm_brook", "Assets/_Project/Data/Terrain/StPetersPlan/Stream_StormBrook.asset", "1e2437ddaa9add48395e749f6031b8ecd5617ff73987ed9606573a669b47e114", ""],
     ["terrain_plan.st_peters", "Assets/_Project/Data/Terrain/StPetersPlan/TerrainPlan_StPeters.asset", "48d017e9c1404bfc4bdf2dc43dcd86fe5a54c7ef03f434e65ba865c2731f3cdc", ""]
   ],
-  "derivation": "b09ea5792b27b8af3447a634a3948bc7f0307279b2f5a81b9ee49f5d0924e1fa",
+  "derivation": "838b71ea7773f365893f5b84d02c9dbbb495a3adcd1c5bfaeb1ee2f8428d9596",
   "order": [
     "01 part 1: bay.stp_main_beach: 10547 cells by its bands on the import (227 at its back)",
     "02 part 1: pass 9's plan: 7 sections, 5 ponds, 6 streams, 2 creeks, 4 pans, 7 paths",
-    "03 south: part 2's south (PR 5w): 11 sections, 5 on their walls' toes; 74107 cells by section, 42511 on the flats, 1549 under the forms' feet",
+    "03 south: part 2's south (PR 5w): 11 sections, 5 on their walls' toes; 73803 cells by section, 42511 on the flats, 1549 under the forms' feet",
     "04 crossing: part 2 §5, layout B (A's flank pools and B's crest pools): runnels, lobes, 23 pools; 1 clam holes pulled back",
     "05 key scenes: the Head (tier 3, max(plan, piece)): ground.stp_ne_neck 1555 cells (nearest 21.18 m from its guard, which keeps 21.06); form.stp_ne_head's top at 11 m: 2971 cells, 9483 m³ of fill; ground.stp_ne_platform 3604 cells; bar.stp_ne_bar 4009 cells (its crest 53.57 m); form.stp_lantern_stack's plinth at -0.7 m: 72 cells; 11298 cells painted by their recipes",
     "06 key scenes: ground.stp_ne_platform's rock pools (tier 3): 0 basins along its 94.5 m brow, 0.0 m² of water, painted irishmoss",
@@ -503,7 +504,7 @@
     "south.flats_still_cells": "1619",
     "south.fresh_cells": "2620",
     "south.rock_pool_cells": "75",
-    "south.section_cells": "74107",
+    "south.section_cells": "73803",
     "still.on_ground_dry_cells": "2291",
     "stream.stp_alder_run.ground_cells": "260",
     "stream.stp_alder_run.run_out_cells": "652",
@@ -559,12 +560,12 @@
     {"id": "path.stp_ginnys_path", "cells": 252, "alreadyHeld": 131, "centreHeld": false, "maxMove": 0}
   ],
   "maps": [
-    {"role": "height", "path": "Assets/_Project/Data/Terrain/StPetersSeabed_HeightTex.png", "values": "9ace80e6c8b0906ee85e7997015ce061b2a6c6f98b4972754399586eb96fde99", "file": "d493dbcecea8c6512fe9c8a572ef4d569738b39e20694f17d46497f143d02e62"},
+    {"role": "height", "path": "Assets/_Project/Data/Terrain/StPetersSeabed_HeightTex.png", "values": "0d1cbc8e79c8d40aaf584441f81a256880420e76b751eb64ace595d3915ade79", "file": "17cf1ab8d2c45b95ad4af8cc3177fe5d216b669f444853734e752223a5a528dc"},
     {"role": "splatA", "path": "Assets/_Project/Data/Terrain/StPetersSplatA.png", "values": "ff234221254501d261bf407f0cceb85ae54d5958edc23547f4f5f7611a91d1cd", "file": "742333e05c8b93a9a1b67b18af26d587e39cbf8568939befba18a3e22a5587bc"},
-    {"role": "splatB", "path": "Assets/_Project/Data/Terrain/StPetersSplatB.png", "values": "69d263422b68e072cdc5c30ec367106df32d0a6ac37262b71149a55dda08112c", "file": "8ddb1ee4edd06b05ee32e0f8533c51e86697847ecd5275b230aa6f26ebf5091d"},
+    {"role": "splatB", "path": "Assets/_Project/Data/Terrain/StPetersSplatB.png", "values": "0a5ed7af8ed0115fdca209e75e65731ee05f7c250308b8ba75de6286295c4f4a", "file": "ef67d5fda552096660c057aa6908e6e6845d97e4b5288d48b34c81c7c4bca0fb"},
     {"role": "splatC", "path": "Assets/_Project/Data/Terrain/StPetersSplatC.png", "values": "eea7f49491eeac096516554520d0263c05dc939ea29ba7ec9b96f3e3259655a4", "file": "ff181e2e6962b935be8560d92df1a1365b5f7ca9a0d0ebe5d01dd61b242cb88a"},
     {"role": "splatD", "path": "Assets/_Project/Data/Terrain/StPetersSplatD.png", "values": "3301cc96e329c2dcc6712b5b735620b103cc87a66c271df2b64403dc454424e7", "file": "30d4f809325655e542db90b6f5241100502d252979456fcf7c6c2c26c51ef31f"},
-    {"role": "splatE", "path": "Assets/_Project/Data/Terrain/StPetersSplatE.png", "values": "5bcd49128de6e2e9b58d09553bec9d49f5730970b21819cd42ba2ccae57f614b", "file": "0890ed62b15654271e9dfbce9c9cb6254b2077fc574145294c1ab5f6a9ed06f6"},
+    {"role": "splatE", "path": "Assets/_Project/Data/Terrain/StPetersSplatE.png", "values": "3ffb31aea8fc41bd65728756bcbc1bded6a31069b308f6cedeef950ff2d367d8", "file": "c9ac806ce2fdbc4bbb6d3b8635e25d5bba7567529f9d63043347824eca6fb2ce"},
     {"role": "splatF", "path": "Assets/_Project/Data/Terrain/StPetersSplatF.png", "values": "3fce92abdbbf9e611d7ea2fb2a1c331a567da46e04f7e8c9595bfad0b21663ae", "file": "5ed93b2e8221f79c38b2749ae2a8c0a7d2d222b5cd1b9d4f1c9aa27ca6cbbf8f"},
     {"role": "still", "path": "Assets/_Project/Data/Terrain/StPetersStillWater.png", "values": "38df5c2b28d2504fda1e654e80c1e2fdfe325031ee93135597729285f25930e2", "file": "42fa97df3f4087e39c36ff18abcc9a6dceb3f3e55d601137be7a30cfd2334f3f"}
   ]

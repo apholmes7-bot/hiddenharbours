@@ -140,6 +140,12 @@ namespace HiddenHarbours.Fishing
         [Tooltip("Her speed going astern (backing off her berth, dropping back onto her mooring), metres per clock second.")]
         [Min(0.05f)] public float AsternSpeed = 1f;
 
+        [Tooltip("Metres off the wharf face, to port of her berth heading, where she squares up before she closes " +
+                 "the face sideways onto her berth, and where she springs off to after backing off before she turns: " +
+                 "for a berth along a face, so her bow and stern never swing across the face on her turning circle. " +
+                 "She closes and opens that gap at her astern speed. 0 = she steers straight onto the berth line.")]
+        [Min(0f)] public float AlongsideStandoffMeters = 0f;
+
         [Header("The string")]
         [Tooltip("Seabed position of pot 0, world metres.")]
         public Vector2 StringStart;

@@ -70,20 +70,20 @@ MonoBehaviour:
   - Name: dock
     Source: StPetersBuilder.DockZonePos
     Shape: 0
-    A: {x: 211, y: -0.266548067}
-    B: {x: 211, y: -0.266548067}
+    A: {x: 232.35, y: -0.266548067}
+    B: {x: 232.35, y: -0.266548067}
     Radius: 0
   - Name: disembark
     Source: StPetersBuilder.DisembarkPos
     Shape: 0
-    A: {x: 211, y: 3.633452}
-    B: {x: 211, y: 3.633452}
+    A: {x: 232.35, y: 3.633452}
+    B: {x: 232.35, y: 3.633452}
     Radius: 0
   - Name: arrival
     Source: StPetersBuilder.ArrivalPos
     Shape: 0
-    A: {x: 213, y: -0.266548067}
-    B: {x: 213, y: -0.266548067}
+    A: {x: 234.35, y: -0.266548067}
+    B: {x: 234.35, y: -0.266548067}
     Radius: 0
   - Name: dory berth
     Source: StPetersBuilder.DoryMooredPos
@@ -95,25 +95,31 @@ MonoBehaviour:
     Source: 'StPetersNavMarks.Entrance: Waypoints, HalfWidthMetres'
     Shape: 0
     A: {x: 340, y: 40}
-    B: {x: 262, y: 26}
+    B: {x: 283.5, y: 26}
     Radius: 10
   - Name: entrance fairway leg 1
     Source: 'StPetersNavMarks.Entrance: Waypoints, HalfWidthMetres'
     Shape: 0
-    A: {x: 262, y: 26}
-    B: {x: 255, y: 0}
+    A: {x: 283.5, y: 26}
+    B: {x: 276.35, y: 0}
     Radius: 10
   - Name: entrance fairway leg 2
     Source: 'StPetersNavMarks.Entrance: Waypoints, HalfWidthMetres'
     Shape: 0
-    A: {x: 255, y: 0}
-    B: {x: 211, y: -0.266548067}
+    A: {x: 276.35, y: 0}
+    B: {x: 232.35, y: -0.266548067}
     Radius: 10
   - Name: wharf
     Source: 'StPetersWharf.RootCellX to HeadCellX + 1, MinCellY to MaxCellY + 1'
     Shape: 1
     A: {x: 183, y: 2.533452}
     B: {x: 213.5, y: 6.252202}
+    Radius: 0
+  - Name: wharf extension
+    Source: StPetersWharf.ExtensionFootprint
+    Shape: 1
+    A: {x: 213.5, y: 2.533452}
+    B: {x: 234.85, y: 6.252202}
     Radius: 0
   - Name: sandbar
     Source: 'StPetersBuilder.SandbarFrom, SandbarTo, SandbarHalfWidth'
@@ -178,50 +184,44 @@ MonoBehaviour:
   - Name: mark channel.stpeters_entrance.p0
     Source: StPetersNavMarks.Plan(terrain).Marks
     Shape: 0
-    A: {x: 341.7666, y: 30.15729}
-    B: {x: 341.7666, y: 30.15729}
+    A: {x: 342.40515, y: 30.293543}
+    B: {x: 342.40515, y: 30.293543}
     Radius: 0
   - Name: mark channel.stpeters_entrance.s0
     Source: StPetersNavMarks.Plan(terrain).Marks
     Shape: 0
-    A: {x: 338.2334, y: 49.84271}
-    B: {x: 338.2334, y: 49.84271}
+    A: {x: 337.59485, y: 49.70646}
+    B: {x: 337.59485, y: 49.70646}
     Radius: 0
   - Name: mark channel.stpeters_entrance.p1
     Source: StPetersNavMarks.Plan(terrain).Marks
     Shape: 0
-    A: {x: 270.0077, y: 17.27748}
-    B: {x: 270.0077, y: 17.27748}
+    A: {x: 291.5893, y: 17.702004}
+    B: {x: 291.5893, y: 17.702004}
     Radius: 0
   - Name: mark channel.stpeters_entrance.s1
     Source: StPetersNavMarks.Plan(terrain).Marks
     Shape: 0
-    A: {x: 253.9923, y: 34.72252}
-    B: {x: 253.9923, y: 34.72252}
+    A: {x: 275.4107, y: 34.297997}
+    B: {x: 275.4107, y: 34.297997}
     Radius: 0
   - Name: mark channel.stpeters_entrance.p2
     Source: StPetersNavMarks.Plan(terrain).Marks
     Shape: 0
-    A: {x: 262.676239, y: -9.953677}
-    B: {x: 262.676239, y: -9.953677}
+    A: {x: 283.98392, y: -9.953937}
+    B: {x: 283.98392, y: -9.953937}
     Radius: 0
   - Name: mark channel.stpeters_entrance.s2
     Source: StPetersNavMarks.Plan(terrain).Marks
     Shape: 0
-    A: {x: 247.323746, y: 9.953685}
-    B: {x: 247.323746, y: 9.953685}
+    A: {x: 268.7161, y: 9.95394}
+    B: {x: 268.7161, y: 9.95394}
     Radius: 0
   - Name: mark channel.stpeters_entrance.p3
     Source: StPetersNavMarks.Plan(terrain).Marks
     Shape: 0
-    A: {x: 211.060577, y: -10.2663651}
-    B: {x: 211.060577, y: -10.2663651}
-    Radius: 0
-  - Name: mark channel.stpeters_entrance.s3
-    Source: StPetersNavMarks.Plan(terrain).Marks
-    Shape: 0
-    A: {x: 210.939423, y: 9.733269}
-    B: {x: 210.939423, y: 9.733269}
+    A: {x: 232.4106, y: -10.266365}
+    B: {x: 232.4106, y: -10.266365}
     Radius: 0
   - Name: mark channel.stpeters_bar_gut.p0
     Source: StPetersNavMarks.Plan(terrain).Marks

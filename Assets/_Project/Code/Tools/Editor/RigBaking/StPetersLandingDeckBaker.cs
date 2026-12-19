@@ -20,6 +20,28 @@ namespace HiddenHarbours.Tools.RigBaking
         public const string ContractPath = Folder + "/stpLandingDeck.contract.json";
         public const string SpriteName = "stpLandingDeck";
         public const string RigFolder = "docs/art/rigs/wharf-rig-kit-v2/";
+
+        /// <summary>One bake of the landing pier: its recipe and the four files it writes. The landing and its east
+        /// extension are two bakes of the same rig and recipe schema.</summary>
+        public sealed class Target
+        {
+            public string Key, RecipePath, SheetPath, HeightPath, ContractPath;
+        }
+
+        public static readonly Target Landing = new Target
+        {
+            Key = SpriteName, RecipePath = RecipePath, SheetPath = SheetPath, HeightPath = HeightPath, ContractPath = ContractPath,
+        };
+
+        /// <summary>The pier carried on east of the landing's head: the player's berth lies along its south face.</summary>
+        public static readonly Target Extension = new Target
+        {
+            Key = "stpLandingDeckExtension",
+            RecipePath = Folder + "/stpLandingDeckExtension.bake.json",
+            SheetPath = Folder + "/stpLandingDeckExtension.png",
+            HeightPath = Folder + "/stpLandingDeckExtension_height.png",
+            ContractPath = Folder + "/stpLandingDeckExtension.contract.json",
+        };
         public static readonly string[] Scripts =
         {
             "wharfRig2.geo.js", "wharfRig2.fam.js", "wharfRig2.verbs.js", "wharfRig2.js", "wharfRig2.kit.js",
@@ -71,8 +93,10 @@ namespace HiddenHarbours.Tools.RigBaking
         }
 
         static string Abs(string path) => Path.Combine(RigCatalog.RepoRoot, path);
-        public static Recipe ReadRecipe() => JsonUtility.FromJson<Recipe>(File.ReadAllText(Abs(RecipePath)));
-        public static Contract ReadContract() => JsonUtility.FromJson<Contract>(File.ReadAllText(Abs(ContractPath)));
+        public static Recipe ReadRecipe() => ReadRecipe(Landing);
+        public static Contract ReadContract() => ReadContract(Landing);
+        public static Recipe ReadRecipe(Target t) => JsonUtility.FromJson<Recipe>(File.ReadAllText(Abs(t.RecipePath)));
+        public static Contract ReadContract(Target t) => JsonUtility.FromJson<Contract>(File.ReadAllText(Abs(t.ContractPath)));
 
         public static string Sha(byte[] bytes)
         {
@@ -84,16 +108,20 @@ namespace HiddenHarbours.Tools.RigBaking
 
         // These are the board's context options. Bed samples are measured from the game's terrain;
         // both script hosts receive the same immutable table, so the Node oracle can reproduce the bake.
-        public static string DefineScript(Recipe r, string bedFunction) =>
-            "WharfRig2Kit.define('stpLandingDeck',{label:'Landing context',tideRange:" + N(r.tideRange) +
+        public static string DefineScript(Recipe r, string bedFunction) => DefineScript(Landing, r, bedFunction);
+
+        public static string DefineScript(Target t, Recipe r, string bedFunction) =>
+            "WharfRig2Kit.define('" + t.Key + "',{label:'Landing context',tideRange:" + N(r.tideRange) +
             ",bed:" + bedFunction + ",road:()=>false,mods:[{id:'pier',key:'" + r.family + "',at:[" +
             N(r.x0 + r.length / 2 - r.originX) + "," + N(r.originY) + "],rot:0,o:{bays:" + r.bays +
             ",bayLen:" + N(r.bayLen) + ",width:" + N(r.width) + ",deckZ:" + N(r.deckElevation + r.datumShift) +
             ",berths:[],fixtures:[],fittings:{ladders:false,tyres:false,cleats:false,bollards:false,rings:false,foam:false,panels:false},stage:'" +
             r.stage + "'}}]});";
 
-        public static string FrameScript(Recipe r) =>
-            "globalThis.__stpDeckFrame=WharfRig2.frame('harbour:stpLandingDeck',{dir:" + r.dir +
+        public static string FrameScript(Recipe r) => FrameScript(Landing, r);
+
+        public static string FrameScript(Target t, Recipe r) =>
+            "globalThis.__stpDeckFrame=WharfRig2.frame('harbour:" + t.Key + "',{dir:" + r.dir +
             ",tide:" + N(r.tide + r.datumShift) + ",frame:" + r.frame + ",wind:{w:" + N(r.wind) +
             ",gust:" + N(r.gust) + ",dir:" + r.windDir + "},season:'" + r.season + "',stage:'" + r.stage + "'});";
 
@@ -112,7 +140,7 @@ namespace HiddenHarbours.Tools.RigBaking
             host.Execute(File.ReadAllText(Abs(StPetersSetPieceKit.KitFolder + "/lib/weatherSky.js")));
         }
 
-        static BedPoint[] MeasureBed(IRigScriptHost host, Recipe recipe, ITidalTerrain terrain)
+        static BedPoint[] MeasureBed(IRigScriptHost host, Target t, Recipe recipe, ITidalTerrain terrain)
         {
             var distinct = new List<BedPoint>();
             var seen = new HashSet<(float, float)>();
@@ -122,10 +150,10 @@ namespace HiddenHarbours.Tools.RigBaking
             {
                 host.Execute("globalThis.__stpBedQueries=[];globalThis.__stpBed=" +
                     JsonUtility.ToJson(new BedTable { points = distinct.ToArray() }) + ";");
-                host.Execute(DefineScript(recipe,
+                host.Execute(DefineScript(t, recipe,
                     "(x,y)=>{__stpBedQueries.push({x:x,y:y});let best=null,d=Infinity;" +
                     "for(const p of __stpBed.points){const q=(x-p.x)**2+(y-p.y)**2;if(q<d){best=p;d=q;}}return best?best.z:0;}"));
-                host.Execute(FrameScript(recipe));
+                host.Execute(FrameScript(t, recipe));
                 var table = JsonUtility.FromJson<BedTable>("{\"points\":" + host.EvaluateString("JSON.stringify(__stpBedQueries)") + "}");
                 bool added = false;
                 foreach (BedPoint point in table.points)
@@ -139,14 +167,16 @@ namespace HiddenHarbours.Tools.RigBaking
             throw new InvalidOperationException("Landing terrain queries did not stabilize within eight discovery frames.");
         }
 
-        public static Pixels Render(IRigScriptHost host, Recipe recipe, BedPoint[] bed)
+        public static Pixels Render(IRigScriptHost host, Recipe recipe, BedPoint[] bed) => Render(host, Landing, recipe, bed);
+
+        public static Pixels Render(IRigScriptHost host, Target t, Recipe recipe, BedPoint[] bed)
         {
             CheckRecipe(recipe);
             host.Execute("globalThis.__stpBed=" + JsonUtility.ToJson(new BedTable { points = bed }) + ";");
-            host.Execute(DefineScript(recipe,
+            host.Execute(DefineScript(t, recipe,
                 "(x,y)=>{let best=null,d=Infinity;for(const p of __stpBed.points){const q=(x-p.x)**2+(y-p.y)**2;if(q<d){best=p;d=q;}}" +
                 "if(!best||d>1e-8)throw Error('Landing bed query is not in the measured input table: '+x+','+y);return best.z;}"));
-            host.Execute(FrameScript(recipe));
+            host.Execute(FrameScript(t, recipe));
             host.Execute("globalThis.__stpDeckSky=WeatherSky.at({time:" + N(recipe.time) + ",cloud:" + N(recipe.cloud) + ",wind:" + N(recipe.wind) + "});");
             return new Pixels
             {
@@ -162,19 +192,21 @@ namespace HiddenHarbours.Tools.RigBaking
             };
         }
 
-        public static Contract Bake(ITidalTerrain terrain)
+        public static Contract Bake(ITidalTerrain terrain) => Bake(Landing, terrain);
+
+        public static Contract Bake(Target t, ITidalTerrain terrain)
         {
-            var recipe = ReadRecipe();
+            var recipe = ReadRecipe(t);
             CheckRecipe(recipe);
             using IRigScriptHost host = RigScriptHostFactory.Create();
             Install(host);
-            BedPoint[] bed = MeasureBed(host, recipe, terrain);
-            Pixels pixels = Render(host, recipe, bed);
+            BedPoint[] bed = MeasureBed(host, t, recipe, terrain);
+            Pixels pixels = Render(host, t, recipe, bed);
             if (pixels.Width <= 0 || pixels.Height <= 0 || pixels.Width > recipe.importSizeCap || pixels.Height > recipe.importSizeCap ||
                 pixels.Albedo.Length != pixels.Width * pixels.Height * 4 || pixels.HeightMap.Length != pixels.Albedo.Length)
                 throw new InvalidOperationException("Landing pier frame exceeds its import cap or returned an incomplete channel.");
-            WritePng(SheetPath, pixels.Albedo, pixels.Width, pixels.Height);
-            WritePng(HeightPath, pixels.HeightMap, pixels.Width, pixels.Height);
+            WritePng(t.SheetPath, pixels.Albedo, pixels.Width, pixels.Height);
+            WritePng(t.HeightPath, pixels.HeightMap, pixels.Width, pixels.Height);
             var hashes = new List<ScriptHash>();
             foreach (string script in Scripts)
                 hashes.Add(new ScriptHash { path = RigFolder + script, sha256 = RigRecipe.Sha256OfSource(RigFolder + script) });
@@ -182,19 +214,34 @@ namespace HiddenHarbours.Tools.RigBaking
             hashes.Add(new ScriptHash { path = weather, sha256 = RigRecipe.Sha256OfSource(weather) });
             var contract = new Contract
             {
-                recipeSha256 = Sha(File.ReadAllBytes(Abs(RecipePath))), width = pixels.Width, height = pixels.Height,
+                recipeSha256 = Sha(File.ReadAllBytes(Abs(t.RecipePath))), width = pixels.Width, height = pixels.Height,
                 pivotX = pixels.PivotX, pivotY = pixels.PivotY, pixelsPerUnit = pixels.PixelsPerUnit,
                 originX = recipe.originX,
                 originY = recipe.originY - recipe.datumShift * (float)host.EvaluateNumber("WharfRig2.CE"),
                 heightMinRigZ = pixels.HeightMinRigZ, heightRange = pixels.HeightRange, datumShift = recipe.datumShift,
                 importSizeCap = recipe.importSizeCap, bed = bed, scripts = hashes.ToArray(),
-                surface = File.Exists(Abs(ContractPath)) ? ReadContract().surface : null,
+                surface = File.Exists(Abs(t.ContractPath)) ? ReadContract(t).surface : CarriedSurface(t, recipe),
                 albedoSha256 = Sha(pixels.Albedo), heightSha256 = Sha(pixels.HeightMap),
             };
-            File.WriteAllText(Abs(ContractPath), JsonUtility.ToJson(contract, true) + "\n", new UTF8Encoding(false));
+            File.WriteAllText(Abs(t.ContractPath), JsonUtility.ToJson(contract, true) + "\n", new UTF8Encoding(false));
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-            Import(contract);
+            Import(t, contract);
             return contract;
+        }
+
+        /// <summary>
+        /// A continuation's walking top: the landing's own measured surface (same width, same lips, same datum),
+        /// carried along to the continuation's own x and length. Its pixel rows and columns are not re-measured;
+        /// nothing reads them for a continuation.
+        /// </summary>
+        static MeasuredSurface CarriedSurface(Target t, Recipe recipe)
+        {
+            if (t == Landing) return null;
+            MeasuredSurface s = JsonUtility.FromJson<MeasuredSurface>(JsonUtility.ToJson(ReadContract(Landing).surface));
+            s.x = recipe.x0;
+            s.width = recipe.length;
+            s.westConnector = new Vector2[0];
+            return s;
         }
 
         /// <summary>
@@ -251,13 +298,15 @@ namespace HiddenHarbours.Tools.RigBaking
             finally { UnityEngine.Object.DestroyImmediate(texture); }
         }
 
-        public static void Import(Contract contract)
+        public static void Import(Contract contract) => Import(Landing, contract);
+
+        public static void Import(Target t, Contract contract)
         {
-            foreach (string path in new[] { SheetPath, HeightPath })
+            foreach (string path in new[] { t.SheetPath, t.HeightPath })
             {
                 var importer = AssetImporter.GetAtPath(path) as TextureImporter;
                 if (importer == null) throw new InvalidOperationException("No landing importer: " + path);
-                bool height = path == HeightPath;
+                bool height = path == t.HeightPath;
                 importer.textureType = height ? TextureImporterType.Default : TextureImporterType.Sprite;
                 importer.spriteImportMode = SpriteImportMode.Single;
                 importer.spritePixelsPerUnit = contract.pixelsPerUnit;

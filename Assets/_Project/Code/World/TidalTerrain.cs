@@ -233,6 +233,23 @@ namespace HiddenHarbours.World
             _northPocketBedElevation = bed;
         }
 
+        // A second local cut, south of the wharf: the water the villager lobster boat comes and goes through past
+        // a boat lying at the wharf, and turns and lies to her mooring in. Absent (half-width 0) by default.
+        [SerializeField] private Vector2 _lanePocketFrom;
+        [SerializeField] private Vector2 _lanePocketTo;
+        [SerializeField] private float _lanePocketHalfWidth;
+        [SerializeField] private float _lanePocketThalwegHalfWidth;
+        [SerializeField] private float _lanePocketBedElevation;
+
+        public void ConfigureLanePocket(Vector2 from, Vector2 to, float halfWidth, float flatHalfWidth, float bed)
+        {
+            _lanePocketFrom = from;
+            _lanePocketTo = to;
+            _lanePocketHalfWidth = halfWidth;
+            _lanePocketThalwegHalfWidth = flatHalfWidth;
+            _lanePocketBedElevation = bed;
+        }
+
         public float ElevationAt(Vector2 worldPos) => ElevationAtZones(worldPos);
 
         /// <summary>
@@ -242,8 +259,13 @@ namespace HiddenHarbours.World
         /// the position wins), then carving the channel back down through the bar and the
         /// berth and its dredged approach back down through the reef.
         /// </summary>
-        public float ElevationAtZones(Vector2 worldPos) => NorthPocketElevation(
-            worldPos, ElevationAtWithoutNorthPocket(worldPos));
+        public float ElevationAtZones(Vector2 worldPos) => LanePocketElevation(worldPos, NorthPocketElevation(
+            worldPos, ElevationAtWithoutNorthPocket(worldPos)));
+
+        /// <summary>The south lane pocket cut into <paramref name="baseElevation"/>; only ever lowers it.</summary>
+        public float LanePocketElevation(Vector2 worldPos, float baseElevation) =>
+            Carve(baseElevation, worldPos, _lanePocketFrom, _lanePocketTo,
+                  _lanePocketHalfWidth, _lanePocketThalwegHalfWidth, _lanePocketBedElevation);
 
         /// <summary>Base profile retained for repeatable painted-pocket generation.</summary>
         public float ElevationAtWithoutNorthPocket(Vector2 worldPos)

@@ -118,6 +118,8 @@ namespace HiddenHarbours.Tests.EditMode
                 outside.WriteByte((byte)codes[i]); outside.WriteByte((byte)(codes[i] >> 8)); count++;
             }
             var proof = LandingDockEvidence.Load();
+            // Re-pinned for the dredged lane south of the wharf (ground.stp_lane_pocket): 1,618 texels inside its
+            // rectangle went deeper, none outside it changed and none was raised.
             Assert.That(count, Is.EqualTo(proof.expectedOutsideTexels));
             Assert.That(LandingDockEvidence.Sha(outside.ToArray()), Is.EqualTo(proof.outsidePocketTexelsSha256));
         }

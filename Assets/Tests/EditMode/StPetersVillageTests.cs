@@ -590,7 +590,7 @@ namespace HiddenHarbours.Tests.EditMode
             Vector2 disembark = StPetersBuilder.DisembarkPos;
             Assert.GreaterOrEqual(disembark.x, LandingDockEvidence.WalkingTop.xMin,
                 "the ratified disembark must fall inside the deck's footprint");
-            Assert.LessOrEqual(disembark.x, LandingDockEvidence.WalkingTop.xMax,
+            Assert.LessOrEqual(disembark.x, StPetersWharf.ExtensionFootprint().xMax,
                 "the ratified disembark must fall inside the deck's footprint");
             Assert.GreaterOrEqual(disembark.y, LandingDockEvidence.WalkingTop.yMin,
                 "the ratified disembark must fall inside the deck's width");

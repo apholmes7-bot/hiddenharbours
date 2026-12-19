@@ -134,6 +134,8 @@ namespace HiddenHarbours.Tests.EditMode
         {
             int day = FirstHaulingDay();
             float jitterHours = _def.DepartJitterMinutes / 60f;
+            var duskHomes = new List<string>();
+            var late = new List<string>();
             foreach (int seed in Seeds)
             {
                 for (int d = day; d < day + 6; d++)
@@ -159,9 +161,12 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That((night.Position - rest).magnitude, Is.LessThan(0.01f), "back on her mooring for the night");
                     Assert.That(today.TripReturnSeconds.Length, Is.EqualTo(2), $"seed {seed} day {d}: a morning and an afternoon trip");
                     float duskHome = HourOf(today, today.ReturnSeconds);
-                    Assert.That(duskHome, Is.InRange(DuskHomeFromHour, DuskHomeByHour), $"seed {seed} day {d}: home at dusk at {duskHome:0.00} h");
+                    duskHomes.Add($"seed {seed} day {d}: home {homeHour:0.00} h, at dusk {duskHome:0.00} h");
+                    if (duskHome < DuskHomeFromHour || duskHome > DuskHomeByHour) late.Add(duskHomes[duskHomes.Count - 1]);
                 }
             }
+            TestContext.WriteLine(string.Join("\n", duskHomes));
+            Assert.That(late, Is.Empty, $"home at dusk outside {DuskHomeFromHour}..{DuskHomeByHour} h");
         }
 
         [Test]
@@ -327,7 +332,13 @@ namespace HiddenHarbours.Tests.EditMode
                                             dory.x + doryHalf, dory.y + StPetersBuilder.DoryHalfBeamMetres);
             Assert.That(hull.Overlaps(arrival), Is.False, $"her hull {hull} lies over the arrival berth {arrival}");
             Assert.That(hull.Overlaps(doryRect), Is.False, $"her hull {hull} lies over the dory {doryRect}");
-            Assert.That(hull.xMin, Is.GreaterThanOrEqualTo(StPetersLandingLayout.Floor.xMax), "her stern is off the deck, not on it");
+            // Since the arrival berth moved onto the wharf extension she lies at the landing's ladder berth: alongside its
+            // south face on her fenders, her whole length within the landing's own reach.
+            Rect landing = StPetersLandingLayout.Floor;
+            Assert.That(hull.xMin, Is.GreaterThanOrEqualTo(landing.xMin), "she lies along the landing, not off its root");
+            Assert.That(hull.xMax, Is.LessThanOrEqualTo(landing.xMax), "she lies along the landing, her stem short of its head");
+            Assert.That(hull.yMax, Is.EqualTo(StPetersWharf.MooringFaceY - StPetersBuilder.AlongsideFenderGapMetres).Within(0.01f),
+                        "alongside the south face on her fenders");
 
             Assert.That(_def.LiesToMooring, Is.True, "she lies to a swing mooring, not across the wharf head");
             Vector2 m = NpcPotDay.RestPosition(_def);

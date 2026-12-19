@@ -21,14 +21,14 @@ namespace HiddenHarbours.Tests.EditMode
         private const string ConfigPath = "Assets/_Project/Data/Config/GameConfig.asset";
         private static readonly int[] Seeds = { 0, 1, 4242, 987654321, 12345 };
 
-        /// <summary>Clear water she keeps off the wharf deck, the dory and the arrival berth while she moves.</summary>
+        /// <summary>Clear water she keeps off the dory while she moves.</summary>
         private const float UnderWayMarginMeters = 0.5f;
-        /// <summary>Clear water she keeps off the reserved arrival berth (the cape islander's zone on the south face):
-        /// the same 0.27 m her old berth line kept; her line is held at y 4.4 because the bed shoals north of it.</summary>
-        private const float ArrivalBerthMarginMeters = 0.25f;
-        /// <summary>At rest, her stem lies this far east of the dory's outline: clear of it in plan AND in the picture,
-        /// where the dory is drawn down-screen of her plan by her tide ride (a picture shift is north-south only).</summary>
-        private const float DoryEastMarginMeters = 0.5f;
+        /// <summary>Clear water she keeps off the wharf deck: she lies alongside its south face on her fenders, so the
+        /// least gap at rest and under way is the fender gap the arrival berth keeps too.</summary>
+        private const float DeckMarginMeters = StPetersBuilder.AlongsideFenderGapMetres;
+        /// <summary>Clear water she keeps off the arrival berth (the cape islander moored at the extension's ladder):
+        /// her lanes pass south of him in and out, a good two metres off a moored boat.</summary>
+        private const float ArrivalBerthMarginMeters = 2f;
         /// <summary>Metres from the berth inside which a pose counts as a harbour move.</summary>
         private const float HarbourRadiusMeters = 30f;
         private const double Step = 0.05;
@@ -67,7 +67,7 @@ namespace HiddenHarbours.Tests.EditMode
 
         private static HullFootprint Deck()
         {
-            Rect deck = StPetersLandingLayout.Floor;
+            Rect deck = StPetersWharf.WholeFootprint();
             return HullFootprint.FromHeading(deck.center, 90f, deck.width, deck.height * 0.5f);
         }
 
@@ -105,14 +105,10 @@ namespace HiddenHarbours.Tests.EditMode
             var rest = new NpcPotBoatPose(_def.BerthPosition, _def.BerthHeadingDegrees, NpcPotBoatStage.AtBerth, -1, 0f);
             HullFootprint her = Her(rest), dory = Dory();
             float deck = her.SignedGapTo(Deck()), toDory = her.SignedGapTo(dory), arrival = her.SignedGapTo(ArrivalBerth());
-            float sternOrStemWest = Mathf.Min(her.BowPoint.x, her.SternPoint.x);
-            float doryEast = Mathf.Max(dory.BowPoint.x, dory.SternPoint.x);
-            TestContext.WriteLine($"at her berth: {her}; to the deck {deck:0.00} m, to the dory {toDory:0.00} m (east of it by " +
-                                  $"{sternOrStemWest - doryEast:0.00} m), to the arrival berth {arrival:0.00} m");
-            Assert.That(deck, Is.GreaterThanOrEqualTo(UnderWayMarginMeters), "clear of the wharf deck");
+            TestContext.WriteLine($"at her berth: {her}; to the deck {deck:0.00} m, to the dory {toDory:0.00} m, " +
+                                  $"to the arrival berth {arrival:0.00} m");
+            Assert.That(deck, Is.EqualTo(DeckMarginMeters).Within(0.01f), "alongside the wharf's south face on her fenders");
             Assert.That(toDory, Is.GreaterThanOrEqualTo(UnderWayMarginMeters), "clear of the dory");
-            Assert.That(sternOrStemWest - doryEast, Is.GreaterThanOrEqualTo(DoryEastMarginMeters - 1e-3f),
-                        "east of the dory's whole outline, so her picture cannot lie over the dory's at any tide");
             Assert.That(arrival, Is.GreaterThanOrEqualTo(ArrivalBerthMarginMeters), "clear of the arrival berth");
             Assert.That(her.SignedGapTo(HullFootprint.FromHeading(_def.MooringPosition, _def.MooringHeadingDegrees, _length, _halfBeam)),
                         Is.GreaterThan(0f), "her berth and her mooring do not overlap");
@@ -163,7 +159,7 @@ namespace HiddenHarbours.Tests.EditMode
             TestContext.WriteLine($"{samples} harbour samples: least clear water to the deck {leastDeck:0.00} m, the dory " +
                                   $"{leastDory:0.00} m, the arrival berth {leastArrival:0.00} m ({leastArrivalAt}); fastest turn {fastestTurn:0.0} deg/s");
             Assert.That(samples, Is.GreaterThan(1000));
-            Assert.That(leastDeck, Is.GreaterThanOrEqualTo(UnderWayMarginMeters), "she keeps off the wharf deck");
+            Assert.That(leastDeck, Is.GreaterThanOrEqualTo(DeckMarginMeters - 1e-3f), "she keeps off the wharf deck");
             Assert.That(leastDory, Is.GreaterThanOrEqualTo(UnderWayMarginMeters), "she keeps off the dory");
             Assert.That(leastArrival, Is.GreaterThanOrEqualTo(ArrivalBerthMarginMeters), "she keeps off the arrival berth");
         }
@@ -185,14 +181,37 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That(Mathf.Abs(Mathf.DeltaAngle(atBerth.HeadingDegrees, _def.BerthHeadingDegrees)), Is.LessThan(0.1f), where);
                     Assert.That(d.VelocityAt(fast + 0.01).magnitude, Is.LessThan(1e-3f), $"{where}: stopped once fast");
 
+                    // She squares up on the berth's heading a fender gap and a standoff off the face, stopped, then
+                    // closes the face sideways at no more than her astern speed, her heading held.
+                    Vector2 starboard = new Vector2(Mathf.Cos(_def.BerthHeadingDegrees * Mathf.Deg2Rad), -Mathf.Sin(_def.BerthHeadingDegrees * Mathf.Deg2Rad));
+                    Vector2 squareUp = _def.BerthPosition - starboard * _def.AlongsideStandoffMeters;
+                    double t = fast - Step;
+                    if (_def.AlongsideStandoffMeters > 0f)
+                    {
+                        for (; t > fast - 60.0 && (d.PoseAt(t).Position - squareUp).magnitude > 0.01f; t -= Step)
+                        {
+                            NpcPotBoatPose s = d.PoseAt(t);
+                            Assert.That(Mathf.Abs(Mathf.DeltaAngle(s.HeadingDegrees, _def.BerthHeadingDegrees)), Is.LessThan(0.1f),
+                                        $"{where} t {t:0.00}: off the berth's heading while she closes the face");
+                            Assert.That(d.VelocityAt(t).magnitude, Is.LessThanOrEqualTo(_def.AsternSpeed + 1e-3f),
+                                        $"{where} t {t:0.00}: closing the face faster than her astern speed");
+                        }
+                        Assert.That((d.PoseAt(t).Position - squareUp).magnitude, Is.LessThan(0.02f), $"{where}: she squared up off the face");
+                        // The first centimetre of the sideways close, from rest, is still the sidle.
+                        for (; t > fast - 60.0; t -= Step)
+                        {
+                            Vector2 v = d.VelocityAt(t);
+                            if (v.magnitude < 1e-4f || Mathf.Abs(Vector2.Dot(v.normalized, starboard)) < 0.7f) break;
+                        }
+                    }
+
                     // Back along her approach: speed never rises toward the berth over the distance she sheds it in,
                     // and over her straight run she is on the berth's heading.
                     float last = 0f;
-                    double t = fast - Step;
                     for (; t > fast - 60.0; t -= Step)
                     {
                         NpcPotBoatPose p = d.PoseAt(t);
-                        float along = (p.Position - _def.BerthPosition).magnitude;
+                        float along = (p.Position - squareUp).magnitude;
                         if (along > _def.ShedWayMeters - 0.05f) break;
                         float v = d.VelocityAt(t).magnitude;
                         Assert.That(v, Is.GreaterThanOrEqualTo(last - 1e-4f), $"{where} t {t:0.00}: she speeds up toward the berth");
@@ -215,7 +234,10 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 Vector2 v = d.VelocityAt(t);
                 Vector2 dp = (d.PoseAt(t + 0.01).Position - d.PoseAt(t - 0.01).Position) / 0.02f;
-                Assert.That(v.magnitude, Is.GreaterThan(0.05f), $"t {t}: no velocity for her wake while she moves");
+                // She stops once to square up off the face before closing it, so a moment of the last ten seconds is
+                // rightly still; wherever she moves, the wake is fed her motion.
+                if (dp.magnitude > 0.05f)
+                    Assert.That(v.magnitude, Is.GreaterThan(0.05f), $"t {t}: no velocity for her wake while she moves");
                 Assert.That((v - dp).magnitude, Is.LessThan(0.05f), $"t {t}: the wake's velocity {v} is not her motion {dp}");
             }
         }

@@ -39,11 +39,15 @@ namespace HiddenHarbours.Tests.PlayMode
 
         private sealed class PlateSave : ISaveService
         {
+            public bool Arrived = true;
             public SaveData Current { get; } = new SaveData();
-            public bool GetFlag(string key) => key == ArrivalOpening.ArrivedFlagKey;
+            public bool GetFlag(string key) => key == ArrivalOpening.ArrivedFlagKey && Arrived;
             public void SetFlag(string key, bool value) { }
             public void Save() { }
         }
+
+        private PlateSave _plateSave;
+        private GameObject _his;
 
         private WharfNightStage _stage;
         private bool _loadedAny, _introOnEntry, _saveSwapped, _hidePlayer;
@@ -85,6 +89,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 Object.DestroyImmediate(_rt);
                 _rt = null;
             }
+            if (_his != null) Object.Destroy(_his);
+            _his = null; _plateSave = null;
             _player = null; _playerBody = null; _clock = null; _follow = null; _anchor = null; _hull = null; _def = null;
             if (_stage != null) { yield return _stage.TearDown(); _stage = null; }
             if (!_loadedAny) yield break;
@@ -106,6 +112,10 @@ namespace HiddenHarbours.Tests.PlayMode
             WriteTrack();
             Flush();
 
+            if (EnvI("HH_BERTH_HIS", 0) == 1) yield return PlaceHisBoat();
+            if (EnvI("HH_BERTH_STILLS", 0) == 1) yield return Stills();
+            if (EnvI("HH_BERTH_FILMS", 1) == 0) { Flush(); yield break; }
+
             var cam = new Vector2(EnvF("HH_BERTH_CAMX", 221.5f), EnvF("HH_BERTH_CAMY", 3.8f));
             float before = EnvF("HH_BERTH_BEFORE", 30f), after = EnvF("HH_BERTH_AFTER", 10f);
             double[] home = _today.TripReturnSeconds;
@@ -123,6 +133,121 @@ namespace HiddenHarbours.Tests.PlayMode
                 n++;
             }
             Flush();
+        }
+
+        /// <summary>The player's arrival onto his berth, filmed at game zoom from a fixed camera: the region's own
+        /// arrival opening run on a fresh save at HH_BERTH_ARRIVE_HOUR (default 20.5), the island lobster boat
+        /// lying wherever her day has her. One frame every half second until he is handed over.</summary>
+        [UnityTest, Timeout(Timeout), Explicit("arrival pictures; run by name only")]
+        public IEnumerator Zz_PlayerArrival_Film()
+        {
+            yield return Begin();
+            yield return Bind();
+            _plateSave.Arrived = false;
+            _hidePlayer = false;
+            foreach (Renderer r in _player.GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = false;
+            ArrivalOpening opening = Object.FindAnyObjectByType<ArrivalOpening>(FindObjectsInactive.Include);
+            Assert.IsNotNull(opening, "no arrival opening in the region");
+            typeof(ArrivalOpening).GetField("_alwaysRunInEditor", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                ?.SetValue(opening, true);
+            opening.enabled = true;
+            double start = At(EnvF("HH_BERTH_ARRIVE_HOUR", 20.5f));
+            _clock.SeekTo(start);
+            var cam = new Vector2(EnvF("HH_BERTH_CAMX", 226f), EnvF("HH_BERTH_CAMY", 0.5f));
+            yield return Camera(cam);
+            Assert.IsTrue(opening.TryBegin(), "the arrival would not begin on a fresh save");
+            Note($"arrival begun at {Hm(start)}; route {string.Join(" ", System.Linq.Enumerable.Select(opening.Route, p => p.ToString()))}; berth {StPetersArrivalOpening.Berth()}");
+            string dir = System.IO.Path.Combine(_root, "player-arrival");
+            Directory.CreateDirectory(dir);
+            Time.captureFramerate = Fps;
+            var csv = new StringBuilder("file,frame,phase,pilot,x,y,heading\n");
+            int shot = 0;
+            for (int n = 0; n < Fps * 240 && opening.Current != ArrivalOpening.Phase.HandedOver; n++)
+            {
+                yield return null;
+                if (opening.Boat == null) continue;
+                Vector2 at = opening.Boat.transform.position;
+                if (n % (Fps / 2) != 0 || Vector2.Distance(at, cam) > 40f) continue;
+                if (opening.CanStepAshore) opening.StepAshore();
+                string file = $"player-arrival_{shot:000}.png";
+                SaveFrame(System.IO.Path.Combine(dir, file));
+                csv.Append(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4:0.000},{5:0.000},{6:0.0}\n",
+                    file, n, opening.Current, opening.Pilotage, at.x, at.y, ArrivalPilot.HeadingOf(opening.Boat.transform)));
+                shot++;
+            }
+            for (int n = 0; n < Fps * 4; n++)
+            {
+                yield return null;
+                if (n % (Fps / 2) != 0) continue;
+                SaveFrame(System.IO.Path.Combine(dir, $"player-arrival_{shot:000}.png"));
+                csv.Append($"player-arrival_{shot:000}.png,after,{opening.Current},,,,\n");
+                shot++;
+            }
+            File.WriteAllText(System.IO.Path.Combine(dir, "frames.csv"), csv.ToString());
+            Note($"player arrival: {shot} frames, ended {opening.Current}, tied up honestly {opening.TiedUpHonestly}, aborts {opening.Aborts}");
+            Flush();
+        }
+
+        /// <summary>The player's boat, moored at his berth as the plates need him: the arrival hull on her owner's
+        /// art, bow east, at the dock zone.</summary>
+        private IEnumerator PlaceHisBoat()
+        {
+            var owner = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatOwnerDef>(StPetersArrivalOpening.SkipperPath);
+            Assert.IsNotNull(owner, StPetersArrivalOpening.SkipperPath);
+            _his = new GameObject("PlateHisBoat");
+            _his.SetActive(false);
+            _his.transform.position = new Vector3(StPetersBuilder.DockZonePos.x, StPetersBuilder.DockZonePos.y, 0f);
+            var moored = _his.AddComponent<MooredBoat>();
+            moored.Configure(owner, 90f);
+            _his.SetActive(true);
+            for (int i = 0; i < 10; i++) yield return null;
+            Note($"his boat placed at {StPetersBuilder.DockZonePos} heading 90 ({owner.Boat?.Id}); drawn {Drawn(moored)}");
+        }
+
+        /// <summary>The still pictures: the harbour wide (day and dusk, in game-zoom tiles), her alongside at the day's
+        /// lowest and highest water, the deck joint by the dory, and the new stretch at night under its lamp.</summary>
+        private IEnumerator Stills()
+        {
+            string dir = System.IO.Path.Combine(_root, "stills");
+            Directory.CreateDirectory(dir);
+            float viewH = GameLens, viewW = GameLens * W / H;
+            foreach ((string tag, float hour) in new[] { ("day", 12.5f), ("dusk", 20.6f) })
+            {
+                int row = 0;
+                for (float y = 6.5f; y > -20f; y -= viewH, row++)
+                {
+                    int col = 0;
+                    for (float x = 186f; x < 262f; x += viewW, col++)
+                        yield return Still(System.IO.Path.Combine(dir, $"wide-{tag}_r{row}_c{col}.png"), At(hour), new Vector2(x, y));
+                }
+            }
+            // Her alongside at the lowest and highest water while she lies at her berth.
+            double lo = double.NaN, hi = double.NaN; float loH = float.MaxValue, hiH = float.MinValue;
+            for (double t = At(0f); t < At(24f); t += 30.0)
+            {
+                if (_today.PoseAt(t).Stage != NpcPotBoatStage.AtBerth) continue;
+                float h = _env.TideHeightAt(t);
+                if (h < loH) { loH = h; lo = t; }
+                if (h > hiH) { hiH = h; hi = t; }
+            }
+            var close = new Vector2(EnvF("HH_BERTH_CLOSEX", 210f), EnvF("HH_BERTH_CLOSEY", 2f));
+            if (!double.IsNaN(lo)) yield return Still(System.IO.Path.Combine(dir, "alongside-low.png"), lo, close);
+            if (!double.IsNaN(hi)) yield return Still(System.IO.Path.Combine(dir, "alongside-high.png"), hi, close);
+            Note($"alongside stills: low water {loH:0.00} m at {(double.IsNaN(lo) ? "-" : Hm(lo))}, high {hiH:0.00} m at {(double.IsNaN(hi) ? "-" : Hm(hi))}");
+            yield return Still(System.IO.Path.Combine(dir, "deck-joint-day.png"), At(12.5f), new Vector2(213.5f, 5f));
+            yield return Still(System.IO.Path.Combine(dir, "new-stretch-night.png"), At(23.5f), new Vector2(226f, 3f));
+            yield return Still(System.IO.Path.Combine(dir, "new-stretch-dusk.png"), At(20.6f), new Vector2(226f, 3f));
+            Flush();
+        }
+
+        private IEnumerator Still(string path, double t, Vector2 cam)
+        {
+            Time.captureFramerate = Fps;
+            PutThePlayerAt(cam + new Vector2(-60f, 40f));
+            yield return Camera(cam);
+            for (int i = 0; i < 40; i++) { _clock.SeekTo(t - 40.0 / Fps + i / (double)Fps); yield return null; ForceHidden(); }
+            SaveFrame(path);
+            Note($"still {System.IO.Path.GetFileName(path)} at {Hm(t)} camera {cam} tide {_env.TideHeightAt(t):0.00} m");
         }
 
         // ------------------------------------------------------------------------------------------ measuring
@@ -161,8 +286,8 @@ namespace HiddenHarbours.Tests.PlayMode
 
         private void Survey()
         {
-            Rect deck = StPetersLandingLayout.Floor;
-            Note($"wharf deck footprint (StPetersLandingLayout.Floor): x {deck.xMin:0.000}..{deck.xMax:0.000}, y {deck.yMin:0.000}..{deck.yMax:0.000}");
+            Rect deck = StPetersWharf.WholeFootprint();
+            Note($"wharf deck footprint (StPetersWharf.WholeFootprint): x {deck.xMin:0.000}..{deck.xMax:0.000}, y {deck.yMin:0.000}..{deck.yMax:0.000}");
             Vector2 berth = _def.BerthPosition;
             Note($"hull presences within {SurveyRadius} m of the berth:");
             foreach (IHullPresence p in HullPresences.Active)
@@ -207,7 +332,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// deck and to every other hull at the wharf as they lie now.</summary>
         private void WriteTrack()
         {
-            Rect deck = StPetersLandingLayout.Floor;
+            Rect deck = StPetersWharf.WholeFootprint();
             HullFootprint deckBox = HullFootprint.FromHeading(deck.center, 90f, deck.width, deck.height * 0.5f);
             var others = new List<(string name, HullFootprint f)>();
             foreach (IHullPresence p in HullPresences.Active)
@@ -322,7 +447,7 @@ namespace HiddenHarbours.Tests.PlayMode
             if (!_loadedAny) _introOnEntry = GameServices.OpeningCinematicRunning;
             _loadedAny = true;
             _saveBefore = GameServices.Save;
-            GameServices.Save = new PlateSave();
+            GameServices.Save = _plateSave = new PlateSave();
             _saveSwapped = true;
             _stage = new WharfNightStage(Scene, PlateDir);
             yield return _stage.Load();

@@ -343,7 +343,9 @@ namespace HiddenHarbours.Tests.EditMode
                         // independent PNG decode, little-endian R16, bottom row first; equals the manifest's height
                         // values. The beds move 9,853 texels, none inside the north cut; the 1e-5 m decode bar stands.
                         // Then ground.stp_east_deep (owner, 2026-12-04): the open floor east of the island falls to -12 m, and the range widens to -13..12 m.
-                        CodesSha256 = "9ace80e6c8b0906ee85e7997015ce061b2a6c6f98b4972754399586eb96fde99",
+                        // Then ground.stp_lane_pocket (2026-12-19, "we can change seabed as needed"): the dredged lane south
+                        // of the wharf, 1,618 texels lowered to at most -4 m inside x 205.9..252.1, y -15.1..-2.9, none raised.
+                        CodesSha256 = "0d1cbc8e79c8d40aaf584441f81a256880420e76b751eb64ace595d3915ade79",
                     };
                 case "NineMileCreek":
                     return new CommittedMap

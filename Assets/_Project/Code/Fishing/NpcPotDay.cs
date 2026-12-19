@@ -134,6 +134,9 @@ namespace HiddenHarbours.Fishing
             public bool Helm;
             /// <summary>She runs the piece stern first: her bow points the other way from her track.</summary>
             public bool Astern;
+            /// <summary>Degrees from her track to her bow: 0 ahead, 180 astern, ±90 closing or opening a wharf face
+            /// sideways (<see cref="Cursor.Sidle"/>).</summary>
+            public float BowOffset;
             public NpcHelmPiece Piece;
             public float V0, Acc;
         }
@@ -563,6 +566,7 @@ namespace HiddenHarbours.Fishing
                         Vector2 clear = cursor.Position - Along(cursor.Heading) * def.BackOffMeters;
                         cursor.Astern(segments, def, clear, NpcPotBoatStage.PassageOut);
                     }
+                    OpenTheFace(def, segments, ref cursor, NpcPotBoatStage.PassageOut);
                     cursor.Steer(segments, def, def.PassageOut[0], onto, 0f, 0f, speed, NpcPotBoatStage.PassageOut);
                     continue;
                 }
@@ -581,8 +585,9 @@ namespace HiddenHarbours.Fishing
             {
                 // Come alongside: off her last leg with her way on, round on her turning circle, a straight run
                 // parallel to the wharf face while she sheds her way, stopped at the berth on its heading.
-                cursor.Steer(segments, def, def.BerthPosition, def.BerthHeadingDegrees, def.AlongsideRunMeters,
+                cursor.Steer(segments, def, SquareUp(def), def.BerthHeadingDegrees, def.AlongsideRunMeters,
                              def.PassageHome.Length > 0 ? def.HarbourSpeed : 0f, 0f, NpcPotBoatStage.PassageHome);
+                CloseTheFace(def, segments, ref cursor, NpcPotBoatStage.PassageHome);
             }
             else
             {
@@ -606,9 +611,42 @@ namespace HiddenHarbours.Fishing
             float lateral = Mathf.Abs(Vector2.Dot(d, Starboard(cursor.Heading)));
             bool sameHeading = Mathf.Abs(Mathf.DeltaAngle(cursor.Heading, toHeading)) < AsternHeadingToleranceDegrees;
             if (sameHeading && Vector2.Dot(d, ahead) < 0f && lateral < AsternLineToleranceMeters)
+            {
                 cursor.Astern(segments, def, to, NpcPotBoatStage.Harbour);
-            else
-                cursor.Steer(segments, def, to, toHeading, def.AlongsideRunMeters, 0f, 0f, NpcPotBoatStage.Harbour);
+                return;
+            }
+            // Leaving her berth with her stem to the wharf's shoal end, she backs off clear first, as she does when
+            // she casts off for the grounds.
+            bool atBerth = (cursor.Position - def.BerthPosition).sqrMagnitude < AsternLineToleranceMeters * AsternLineToleranceMeters
+                           && Mathf.Abs(Mathf.DeltaAngle(cursor.Heading, def.BerthHeadingDegrees)) < AsternHeadingToleranceDegrees;
+            if (atBerth)
+            {
+                if (def.BackOffMeters > 0f)
+                    cursor.Astern(segments, def, cursor.Position - Along(cursor.Heading) * def.BackOffMeters, NpcPotBoatStage.Harbour);
+                OpenTheFace(def, segments, ref cursor, NpcPotBoatStage.Harbour);
+            }
+            bool toBerth = (to - def.BerthPosition).sqrMagnitude < AsternLineToleranceMeters * AsternLineToleranceMeters
+                           && Mathf.Abs(Mathf.DeltaAngle(toHeading, def.BerthHeadingDegrees)) < AsternHeadingToleranceDegrees;
+            cursor.Steer(segments, def, toBerth ? SquareUp(def) : to, toHeading, def.AlongsideRunMeters, 0f, 0f, NpcPotBoatStage.Harbour);
+            if (toBerth) CloseTheFace(def, segments, ref cursor, NpcPotBoatStage.Harbour);
+        }
+
+        /// <summary>Where she squares up off her berth before closing the face: <see cref="NpcPotDayDef.AlongsideStandoffMeters"/>
+        /// to port of it, on its heading. The berth itself when she has no standoff.</summary>
+        private static Vector2 SquareUp(NpcPotDayDef def)
+            => def.BerthPosition - Starboard(def.BerthHeadingDegrees) * def.AlongsideStandoffMeters;
+
+        /// <summary>From her square-up point sideways onto the berth (nothing without a standoff).</summary>
+        private static void CloseTheFace(NpcPotDayDef def, List<Segment> segments, ref Cursor cursor, NpcPotBoatStage stage)
+        {
+            if (def.AlongsideStandoffMeters > 0f) cursor.Sidle(segments, def, def.BerthPosition, stage);
+        }
+
+        /// <summary>Clear of the berth, sideways off the face by her standoff before she turns (nothing without one).</summary>
+        private static void OpenTheFace(NpcPotDayDef def, List<Segment> segments, ref Cursor cursor, NpcPotBoatStage stage)
+        {
+            if (def.AlongsideStandoffMeters > 0f)
+                cursor.Sidle(segments, def, cursor.Position - Starboard(cursor.Heading) * def.AlongsideStandoffMeters, stage);
         }
 
         /// <summary>How far off her line, and how far off her heading, a place may be and still be reached astern.</summary>
@@ -739,7 +777,7 @@ namespace HiddenHarbours.Fishing
             {
                 float along = HelmMetres(in s, totalSeconds);
                 return new NpcPotBoatPose(s.Piece.PositionAt(along),
-                                          Mathf.Repeat(s.Piece.HeadingAt(along) + (s.Astern ? 180f : 0f), 360f),
+                                          Mathf.Repeat(s.Piece.HeadingAt(along) + s.BowOffset, 360f),
                                           s.Stage, s.Pot, f, span);
             }
             float turn = s.TurnSeconds > 1e-4f
@@ -887,12 +925,26 @@ namespace HiddenHarbours.Fishing
                 Position = to;
             }
 
+            /// <summary>Sideways from rest to rest to <paramref name="to"/>, her heading held: she closes a wharf face
+            /// onto her berth, or opens it to clear water, at <see cref="NpcPotDayDef.AsternSpeed"/>.</summary>
+            public void Sidle(List<Segment> into, NpcPotDayDef def, Vector2 to, NpcPotBoatStage stage)
+            {
+                float length = (to - Position).magnitude;
+                if (length < 1e-3f) return;
+                float track = Bearing(Position, to, Heading);
+                var pieces = new List<NpcHelmPiece>(1) { new NpcHelmPiece(Position, track, length, 0f) };
+                Lay(into, pieces, def, Mathf.Max(0.05f, def.AsternSpeed), 0f, 0f, stage, astern: false,
+                    bowOffset: Mathf.DeltaAngle(track, Heading));
+                Position = to;
+            }
+
             /// <summary>Lays a track of pieces as segments of constant acceleration: from
             /// <paramref name="startSpeed"/> she gathers way to <paramref name="cruise"/> and sheds it to arrive at
             /// <paramref name="endSpeed"/>.</summary>
             private void Lay(List<Segment> into, List<NpcHelmPiece> pieces, NpcPotDayDef def, float cruise,
-                             float startSpeed, float endSpeed, NpcPotBoatStage stage, bool astern)
+                             float startSpeed, float endSpeed, NpcPotBoatStage stage, bool astern, float? bowOffset = null)
             {
+                float bow = bowOffset ?? (astern ? 180f : 0f);
                 float total = 0f;
                 for (int i = 0; i < pieces.Count; i++) total += pieces[i].Length;
                 if (total < 1e-3f) return;
@@ -920,13 +972,12 @@ namespace HiddenHarbours.Fishing
                             ? length / Mathf.Max(0.01f, v0)
                             : (v1 - v0) / acc;
                         NpcHelmPiece part = piece.From(a - pieceStart, length);
-                        float bow = astern ? 180f : 0f;
                         into.Add(new Segment
                         {
                             T0 = T, T1 = T + duration, A = part.Start, B = part.PositionAt(length),
                             HeadFrom = part.StartHeadingDegrees + bow, HeadTo = part.HeadingAt(length) + bow, TurnSeconds = 0f,
                             Stage = stage, Pot = -1,
-                            Helm = true, Astern = astern, Piece = part, V0 = v0, Acc = acc,
+                            Helm = true, Astern = astern, BowOffset = bow, Piece = part, V0 = v0, Acc = acc,
                         });
                         T += duration;
                         a = b;
