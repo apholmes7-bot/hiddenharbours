@@ -10320,7 +10320,7 @@ Transform:
   m_GameObject: {fileID: 7907577359686303024}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0000004406108, y: -3.2396493, z: 0}
+  m_LocalPosition: {x: -0.00000034444574, y: -2.532583, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10342,7 +10342,7 @@ MonoBehaviour:
   _coneHalfAngle: 30
   _range: 3.4
   _color: {r: 1, g: 0.6538038, b: 0.34276658, a: 1}
-  _intensity: 1.52
+  _intensity: 1.3299999
   _edgeSoftness: 0.88
   _angularSoftness: 0.4
   _coreBoost: 1
@@ -10363,7 +10363,7 @@ MonoBehaviour:
   _castsShadows: 0
   _lampHeightMeters: 1
   _bloomLiftMetres: 0.76604444
-  _reachMetres: 1.3
+  _reachMetres: 2.4
   _indoor: 0
   _poolMaxGain: 0
   _originOffset: {x: 0, y: -0.35}
@@ -10381,9 +10381,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PreconfiguredLight
   _preset: 0
-  _intensityScale: 1.6
+  _intensityScale: 1.4
   _fittingWidthMetres: 0
-  _reachOverrideMetres: 1.3
+  _reachOverrideMetres: 2.4
   _lampType: 0
   _poolOnly: 1
 --- !u!1 &7938366185292676455

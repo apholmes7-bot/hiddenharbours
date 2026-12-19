@@ -42,6 +42,10 @@ MonoBehaviour:
   WindowPoolMaxCount: 6
   WindowPoolAlphaThreshold: 0.5
   WindowPoolsCastShadows: 0
+  DoorSpillIntensityScale: 1.4
+  DoorSpillReachMetres: 2.4
+  DoorSpillOutMetres: -0.5
+  DoorSpillHeightMetres: 1
   PostLanternReachMetres: 4.2
   PostLanternIntensityScale: 1
   PostLanternCastsShadows: 0
