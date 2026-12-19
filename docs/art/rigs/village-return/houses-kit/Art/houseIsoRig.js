@@ -296,6 +296,7 @@
     if(b.live){ if(opts.windowBoxes) b.windowBoxes=true; if(opts.wallBench) b.wallBench=true; if(opts.stovepipe) b.stovepipe=true;   // return 3: a home lived in
       if(opts.roofPatches) b.roofPatches=Math.max(0,Math.min(6,opts.roofPatches|0)); if(opts.roofLadder) b.roofLadder=true;
       if(opts.upperWindows===false) b.upperWindows=false;
+      if(opts.entrySteps==='planked') b.entrySteps='planked';   // the entry's deck and steps in boards (plankedEntry); absent: plain, as before
       if(+opts.doorOpen>0) b.doorOpen=Math.min(1,+opts.doorOpen); }   // the door swung in (openDoor); absent or 0: shut, as before   // Ginny's enlarged cottage keeps the old one-row front (owner 2026-11-22)
     b.flat = b.live && opts.flat!==false;                             // 12-05: flat textures (FLAT_TEX); {flat:false} draws the old ones
     return b;
@@ -468,6 +469,50 @@
     }
     tagFrom(out,t0,'entry.steps');
   }
+  /* PLANKED ENTRY STEPS (opts.entrySteps:'planked', live look only; absent: the plain wooden deck and steps, face for
+     face as before). The same deck and treads, dressed in the flat stepped tones every other surface of the house wears:
+     boards running out from the door, the middle one on the door's centre line, a dark seam between them and a butt
+     joint across some; the boards weathered a step below the plain deck (a few a step darker again), a pale lip along
+     every tread's nosing, the risers and sides in the shade under it, and the boards down the middle worn back to the
+     plain deck's tone: three boards wide at the door, narrowing to one at the foot of the steps. Every mark is at least
+     two screen pixels across at the square-on facing (a seam across, a joint and a lip along the ground's 20.6 px/m),
+     the house's own FLAT_TEX law. The geometry is the plain entry's, box for box. Tunables here. */
+  const ENTRY_PLANKS={
+    board:0.25,                      // m across: a board and its seam (8 px at 32 px/m), the middle board on the door's centre line
+    seam:0.0625,                     // m across: the dark gap between two boards (2 px)
+    length:2.0,                      // m out from the door: a board's run between butt joints (about half the deck's boards show one)
+    joint:0.1,                       // m out: a butt joint (2 px of ground depth)
+    lip:0.1,                         // m out: the pale nosing along a tread's front edge (2 px)
+    dark:0.12,                       // the share of weathered boards a step darker again
+    wearHalf:0.3, wearNarrow:0.1,    // m either side of the centre line the bare boards reach: at the door, and at the foot
+    wearReach:1.8,                   // m out from the door over which the trodden band narrows
+    boardTone:-1, darkTone:-2, wornTone:0, seamTone:-2, jointTone:-2, lipTone:1, riserTone:-2,   // riser: every side of a tread
+  };
+  function plankedEntry(out, P, toAO, c, W2, D, run, n, dz){
+    const Q=ENTRY_PLANKS, t0=out.length;
+    const top=(u,v,o1)=>{
+      if(o1-v<Q.lip) return Q.lipTone;
+      const x=u+Q.board/2, bi=Math.floor(x/Q.board), fu=x-bi*Q.board;
+      if(fu<Q.seam) return Q.seamTone;
+      const sv=v+hash2(bi,11)*Q.length, si=Math.floor(sv/Q.length);
+      if(sv-si*Q.length<Q.joint) return Q.jointTone;
+      const uc=bi*Q.board, worn=Q.wearHalf-(Q.wearHalf-Q.wearNarrow)*Math.min(1,v/Q.wearReach);
+      if(Math.abs(uc)<=worn) return Q.wornTone;
+      return hash2(bi*7+si,5)<Q.dark?Q.darkTone:Q.boardTone;
+    };
+    // the plain entry's box (portico's bx and boxSolid, face for face and vertex for vertex), its faces dressed:
+    // the top in boards, measured across from the door's centre line (u) and out from the wall (v); every side in shade
+    const tread=(a0,a1,o0,o1,z1,tag)=>{ const p=P(a0,o0,0), q=P(a1,o1,0), t=out.length;
+      const x0=Math.min(p[0],q[0]), x1=Math.max(p[0],q[0]), y0=Math.min(p[1],q[1]), y1=Math.max(p[1],q[1]), side=()=>Q.riserTone;
+      wall(out, x0,y0, x1,y0, 0,z1, 'wood', side, 0); wall(out, x1,y1, x0,y1, 0,z1, 'wood', side, 0);
+      wall(out, x1,y0, x1,y1, 0,z1, 'wood', side, 0); wall(out, x0,y1, x0,y0, 0,z1, 'wood', side, 0);
+      const pts=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]], uv=pts.map(([x,y])=>{ const [a,o]=toAO(x,y); return [a-c,o]; });
+      out.push(F(pts.map(([x,y])=>[x,y,z1]),'wood',0.25,0,uv,(u,v)=>top(u,v,o1)));
+      tagFrom(out,t,tag); };
+    tread(c-W2,c+W2, 0,D, dz, 'entry.porch');
+    for(let k=0;k<n;k++) tread(c-W2+0.1,c+W2-0.1, D+k*run, D+(k+1)*run, dz*(n-k)/(n+1), 'entry.steps');
+    return out.length-t0;
+  }
   /* camera-first entry porch (live): a deck on its own footing, steps down along the door's normal, two posts and a
      gabled hood, and a lantern on a bracket off the post nearest the show face. For an eave door it is the front porch;
      for a side door it is what the camera sees of the way in at the square-on facing (the signpost). Tagged entry.* */
@@ -476,8 +521,11 @@
     const P=(a,o,z)=> axis==='x' ? [plane+nrm*o, a, z] : [a, plane+nrm*o, z];
     const bx=(a0,a1,o0,o1,z0,z1,mat,tg,bb)=>{ const p=P(a0,o0,0), q=P(a1,o1,0), t=out.length;
       boxSolid(out, Math.min(p[0],q[0]),Math.max(p[0],q[0]), Math.min(p[1],q[1]),Math.max(p[1],q[1]), z0,z1, mat, null, bb||0); tagFrom(out,t,tg); };
+    if(b.entrySteps==='planked') plankedEntry(out, P, (x,y)=> axis==='x' ? [y,(x-plane)*nrm] : [x,(y-plane)*nrm], c, W2, D, run, n, dz);
+    else {
     bx(c-W2,c+W2, 0,D, 0,dz, 'wood','entry.porch',0.1);
     for(let k=0;k<n;k++) bx(c-W2+0.1,c+W2-0.1, D+k*run, D+(k+1)*run, 0, dz*(n-k)/(n+1), 'wood','entry.steps',0.05);
+    }
     // the hood rides on knee brackets, no posts: at the diagonal facing the camera looks past the corner at the door
     const t0=out.length, ov=0.1, A=c-hwc-ov, B=c+hwc+ov, o1=0.95, ridge=rz+0.5;
     quad(out, P(A,-0.02,rz), P(A,o1,rz), P(c,o1,ridge), P(c,-0.02,ridge), 'roof', 0.1, null);
