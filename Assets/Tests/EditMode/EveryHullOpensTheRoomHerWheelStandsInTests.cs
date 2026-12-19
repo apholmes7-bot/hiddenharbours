@@ -57,7 +57,8 @@ namespace HiddenHarbours.Tests.EditMode
         /// def level's id, or the id her mesh keys a mesh-only room's cut by). Measured 2026-11-14 off
         /// the shipped assets. The cape and the eighteen lobster variants (the wheelhouse) are pinned by
         /// <see cref="WheelhouseHulls"/> instead of being listed here one by one. The lobster boat gained her helm
-        /// station on 2026-12-18 (her deck sidecar's ANCHORS.helm, on her house sole) and is pinned here.
+        /// station on 2026-12-18 (her deck sidecar's ANCHORS.helm, on her house sole) and is pinned here; the
+        /// coastal packet gained hers the same day (ANCHORS.helm, on the wheelhouse sole).
         /// </summary>
         private static readonly IReadOnlyDictionary<string, string> RoomAtTheWheel = new Dictionary<string, string>
         {
@@ -69,6 +70,7 @@ namespace HiddenHarbours.Tests.EditMode
             ["MotorYacht84"] = "dining_helm",
             ["ExpressCruiser"] = "house",
             ["LobsterBoat"] = "house_sole",
+            ["CoastalPacket"] = "bridge_sole",
         };
 
         private const string WheelhouseLevelId = "house_sole";
@@ -83,7 +85,7 @@ namespace HiddenHarbours.Tests.EditMode
         /// sidecar owes a helm anchor), not an exemption: the case below FAILS the day one gains a
         /// station, so the entry is retired and she is pinned in <see cref="RoomAtTheWheel"/> instead.
         /// </summary>
-        private static readonly string[] NoMeasuredStation = { "CoastalPacket", "Tanker" };
+        private static readonly string[] NoMeasuredStation = { "Tanker" };
 
         private readonly List<Object> _spawned = new();
         private GameConfig _configBefore;

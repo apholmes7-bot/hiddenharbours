@@ -129,6 +129,14 @@
       "provenance": "coastalPacketIsoRig.js:187 (starboard of the same pair)"
     }
   ],
+  "ANCHORS": {
+    "helm": {
+      "x": 0,
+      "y": -21.2,
+      "z": 10.02,
+      "provenance": "authored - the skipper's feet just aft of the wheel, on the wheelhouse sole. The room baked into her hull (boat-interiors-kit/boatInteriorRig.js LAYOUT.packet, level bridge) puts the helm console at y -20.95..-20.45 with the wheel at y -20.50, z 11.30, and the pedestal seat at y -21.70 (footprint -21.96..-21.48); he stands in the gap between seat and console, on the bridge sole z = WHZ + 0.02 = 10.02 (coastalPacketIsoRig.js: const WHZ=10.0), the lobster boat's convention. NOT the rig's const HELM = { x:0.30, y:-20.4, z:10.60 }: that is the seated figure's projection point, inside the console's footprint."
+    }
+  },
   "_excluded": [
     "WASHBOARD \u2014 merchant hull, full-beam steel deck inside open rails, no washboard strips",
     "mooring winch (line 188) + anchor windlass (line 359-360) \u2014 machinery, not tie-offs",
