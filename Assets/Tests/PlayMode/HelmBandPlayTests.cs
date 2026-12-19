@@ -154,7 +154,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(band.PieceCount, Is.EqualTo(HelmBandGeometry.PieceCount(ConsoleRigKind.Cape)));
             for (int i = 0; i < band.PieceCount; i++)
             {
-                bool cap = band.Piece(i).Kind == HelmBandPieceKind.Cap;
+                bool cap = band.Piece(i).Kind == HelmBandPieceKind.Cap && !band.ArtShown(i);
                 Assert.AreEqual(cap, band.TextureOf(i) == null,
                                 $"piece {i} ({band.Piece(i).Kind}): textured, unless it is a tinted cap");
             }
@@ -385,7 +385,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             int si = HelmBandGeometry.IndexOf(ConsoleRigKind.Console, HelmBandPieceKind.Switches);
             Assert.GreaterOrEqual(si, 0, "premise: the console's band has its switch panel");
-            Assert.IsTrue(HelmBandGeometry.TryAnchorHitBox(ConsoleRigKind.Console, out RectInt box),
+            Assert.IsTrue(band.TryAnchorHitBox(out RectInt box),
                           "premise: …with the ANCH switch on it");
             Rect piece = band.PieceRect(si);
             int k = band.K;

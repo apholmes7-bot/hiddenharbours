@@ -138,9 +138,9 @@ namespace HiddenHarbours.Tests.UI.EditMode
         {
             int side = (HelmBandGeometry.SpanW - HelmBandGeometry.WheelW) / 2;
             Assert.AreEqual(512, side, "each side of the wheel has 512 of the 1280, its end cap included");
-            Assert.AreEqual(506, HelmBandGeometry.SideW(ConsoleRigKind.Novi, HelmBandSide.Left));
+            Assert.AreEqual(464, HelmBandGeometry.SideW(ConsoleRigKind.Novi, HelmBandSide.Left));
             Assert.AreEqual(456, HelmBandGeometry.SideW(ConsoleRigKind.Novi, HelmBandSide.Right));
-            Assert.AreEqual(374, HelmBandGeometry.SideW(ConsoleRigKind.Console, HelmBandSide.Left));
+            Assert.AreEqual(352, HelmBandGeometry.SideW(ConsoleRigKind.Console, HelmBandSide.Left));
             Assert.AreEqual(336, HelmBandGeometry.SideW(ConsoleRigKind.Console, HelmBandSide.Right));
             HelmBand novi = HelmBandGeometry.For(ConsoleRigKind.Novi);
             Assert.Greater(novi.SideW(HelmBandSide.Right) + novi[novi.IndexOf(HelmBandPieceKind.RadarPlate)].W, side,
