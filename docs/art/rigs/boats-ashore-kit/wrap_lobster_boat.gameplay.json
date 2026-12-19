@@ -1,0 +1,57 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "yard",
+  "label": "wrap lobster boat",
+  "id": "yard.wrap_lobster_boat",
+  "kg": 86,
+  "hulls": [
+    "boat.lobster_boat"
+  ],
+  "contacts": [],
+  "points": {
+    "work": [
+      2.8200000000000003,
+      0,
+      -0.62
+    ]
+  },
+  "axes": {},
+  "frameOnly": true,
+  "origin": [
+    0,
+    0,
+    0.62
+  ],
+  "size": [
+    4.69,
+    12.73,
+    6.552246032126359
+  ],
+  "fresh": [
+    "wood",
+    "trim",
+    "galv",
+    "cream"
+  ],
+  "aged": [
+    "grey",
+    "trim",
+    "galv",
+    "cream"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 438,
+      "H": 640,
+      "pivot": {
+        "x": 219,
+        "y": 320
+      },
+      "defaultElev": 40
+    }
+  }
+}

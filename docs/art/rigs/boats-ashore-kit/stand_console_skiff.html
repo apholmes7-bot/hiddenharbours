@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><title>stand console skiff</title>
+<style>body{font:16px system-ui;background:#e7e9e0;color:#27343c;margin:2em}canvas,img{image-rendering:pixelated}label,a{margin-right:1em}canvas{display:block;background:#d5d8cf;margin:1em 0}</style>
+<a href="harness.html">Inventory</a><a href="stand_console_skiff.gameplay.json">Measurements</a><a href="stand_console_skiff-4x.png">4×</a>
+<h2>stand console skiff</h2><form><label>Heading <input type=range max=7 value=1 id=turn></label><label><input type=checkbox id=aged>Weathered</label></form>
+<canvas></canvas><img src="stand_console_skiff-1x.png" alt="Placement views"><script src="ashore.rig.js"></script>
+<script>
+const V=BoatsAshoreIso,body='stand_console_skiff',c=document.querySelector('canvas'),form=document.querySelector('form')
+const {W,H}=V.cellOf(body)
+c.width=W;c.height=H
+for(const [name,a] of Object.entries(V.BODIES[body].axes))form.insertAdjacentHTML('beforeend','<label>'+name+'<input type=range max=100 name="'+name+'" value="'+100*a.rest+'"></label>')
+function draw(){
+const o={body,weather:aged.checked}
+o.frameOnly=form.elements.bows?.checked;for(const k in V.BODIES[body].axes)o[k]=form.elements[k].value/100
+c.getContext('2d').putImageData(new ImageData(V.render(+turn.value,o),W,H),0,0)
+}
+form.oninput=draw;draw()
+</script>

@@ -1,0 +1,55 @@
+{
+  "rig": "ashore.rig.js",
+  "exportSymbol": "BoatsAshoreIso",
+  "derivedFromRigSha256": "0ee878c8c7c1f8340998f0b371c6bd75f7fdc754be49ef022cf6ef333ec6aad5",
+  "kind": "yard",
+  "label": "cover oyster skiff",
+  "id": "yard.cover_oyster_skiff",
+  "kg": 18,
+  "hulls": [
+    "boat.oyster_skiff"
+  ],
+  "contacts": [],
+  "points": {
+    "work": [
+      1.6,
+      0,
+      -0.9179999999999999
+    ]
+  },
+  "axes": {},
+  "frameOnly": true,
+  "origin": [
+    0,
+    0,
+    0.9179999999999999
+  ],
+  "size": [
+    2.321801618271976,
+    6.075,
+    1.190782943146391
+  ],
+  "fresh": [
+    "wood",
+    "blue",
+    "cream"
+  ],
+  "aged": [
+    "grey",
+    "blue",
+    "cream"
+  ],
+  "frame": {
+    "units": "m",
+    "axes": "+x starboard +y bow/uphill +z up",
+    "cell": {
+      "W": 228,
+      "H": 228,
+      "pivot": {
+        "x": 114,
+        "y": 114
+      },
+      "defaultElev": 40
+    }
+  }
+}
