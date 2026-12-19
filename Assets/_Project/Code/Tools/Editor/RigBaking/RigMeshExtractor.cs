@@ -545,6 +545,11 @@ namespace HiddenHarbours.Tools.RigBaking
                 ["consoleIsoRig.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
                 {
                     ["MATS"] = "palette({}).mats",
+                    // Her wheel is her rig's own: wheelFaces(deg) on the console's helm face, which
+                    // the sprite era drew as a separate spinning layer (renderWheel). Bare `F` left
+                    // the mesh with a console and no wheel, so the skipper stood at nothing. Baked at
+                    // 0 deg (king spoke up), the pose her renderWheel draws with the helm centred.
+                    ["F"] = "F.concat(wheelFaces(0))",
                 },
 
                 // ---- the lobster boat's paint kit (drop of 2026-08-12) ---------------------------
