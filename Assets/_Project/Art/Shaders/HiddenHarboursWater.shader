@@ -706,6 +706,9 @@ Shader "HiddenHarbours/Water"
         // the whole frame from bare to covered), y the art cells of the cut that shortens the strokes and breaks
         // their loops and big chips, z the share of cut cells kept, w the most a crisp glint adds (0 = no cap).
         _SunGlintTame         ("Sun glints, tamed (x steady facing, y cut cells, z cut kept, w brightness cap)", Vector) = (0, 2, 1, 0)
+        // x 0 keeps the old cut exactly. y is the spacing in art cells before empty groups are dropped.
+        // z scales the capped light on the grouped strokes, w lifts warm ripple tips within RIPPLE_ADD_CEIL.
+        _SunGlintGroups       ("Sun glint groups (x share, y spacing, z light gain, w low sun ripple gain)", Vector) = (0, 18, 1, 0)
 
         [Header(Object reflections (ADR 0027 num 8)   the HHReflect list warped by the wave field)]
         // Boats, wharf and bankside trees REFLECT in the water. _HHReflectTex is a fourth filtered
@@ -2159,6 +2162,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SunGlintCrisp;
                 float4 _SunGlintSea;
                 float4 _SunGlintTame;
+                float4 _SunGlintGroups;
                 float4 _CloudForm;
                 // ADR 0027 #8 — object reflections (the HHReflect list, warped by the wave field).
                 float  _ObjectReflectStrength;
@@ -5656,6 +5660,48 @@ Shader "HiddenHarbours/Water"
             // last word. Static: per invocation, 0 until set (0 = the mirror and the hold exactly as before).
             static float hhWarmLight = 0.0;
 
+            float LowSunWeight();
+
+            // Leave the twilight reflections alone. Fade both effects in above the night cutoff.
+            float GlintGroupShare(float glintSea)
+            {
+                float twilight = max(_NightSunCutoff, 1e-4);
+                return saturate(_SunGlintGroups.x) * glintSea * smoothstep(twilight, 2.0 * twilight, _SunElevation);
+            }
+
+            // One drifting anchor per patch. Grow a short stroke and a broken reflection beside it
+            // as the light passes. The projected crest tangent has rise -sx/sy, weighted by the
+            // tangent's horizontal share squared to avoid upright strokes and flips at sy = 0.
+            // Twin: WaterReflection.GlintGroup. All distances below are whole art cells.
+            float GlintGroup(float2 pp, float2 slope, float t)
+            {
+                float span = max(floor(_SunGlintGroups.y + 0.5), 1.0);
+                float2 drift = float2(t * 0.5, -t * 0.3);
+                float2 cell = floor((pp + drift * max(_SunStreakBreak.y, 1e-3)) * max(_PixelsPerUnit, 1.0));
+                float2 id = floor(cell / span);
+                float2 jitter = float2(FoamHash21(id + RIPPLE_BREAK_SEED_A), FoamHash21(id + RIPPLE_BREAK_SEED_B));
+                float2 d = cell - id * span - floor((0.5 + (jitter - 0.5) * 0.5) * span);
+                float flash = FoamValueNoise(id + jitter + drift + RIPPLE_BREAK_SEED_C);
+                float cut = saturate(_SunStreakBreak.z);
+                if (flash < cut) return 0.0;
+                float energy = saturate((flash - cut) / max(1.0 - cut, 1e-5));
+                float rise = -slope.x * slope.y / max(dot(slope, slope), 1e-5);
+                float row = d.y - floor(d.x * rise + jitter.y);
+                // Stagger back towards the patch centre. Leave one clear row between the two strokes.
+                float reach = max(floor(_SunGlintTame.y), 1.0);
+                float side = jitter.y < 0.5 ? 1.0 : -1.0;
+                float stagger = floor((0.5 - jitter.x) * span * 0.5);
+                float gap = 2.0 + floor(abs(jitter.y - 0.5) * reach * 2.0);
+                float wings = floor(energy * reach + jitter.x);
+                float core = step(abs(d.x), 1.0 + wings) * step(abs(row), 0.0);
+                float echo = step(abs(d.x - stagger), floor(energy * reach + jitter.y)) * step(abs(row - side * gap), 0.0);
+                // Only the centre of a strong flash reaches full light. Keep its wings and the
+                // companion at a second flat tone, lifted when the low sun tints the water.
+                float hot = core * step(abs(d.x), 0.0) * step(cut, energy);
+                float soft = lerp(saturate(_SunGlintTame.z), 0.5, LowSunWeight() + hhWarmLight);
+                return max(hot, soft * max(core, echo));
+            }
+
             float3 SkyReflection(float2 worldXY, float2 waveSlopeXY, float surf, float swellCrest, float t)
             {
                 float strength = ReflectionStrength();
@@ -5758,6 +5804,11 @@ Shader "HiddenHarbours/Water"
                     // metres long that ride the glint field's own drift, drop a z share of them, and draw what is
                     // left flat: lit where the ridge passes w, dark elsewhere. x 0 skips it, bit-exact.
                     float crispLit = 0.0;
+                    float oldCut = 0.0;
+                    float groupTone = 0.0;
+                    float groupShare = 0.0;
+                    [branch] if (_SunGlintGroups.x > 0.0)
+                        groupShare = GlintGroupShare(glintSea);
                     [branch] if (_SunStreakBreak.x > 0.0)
                     {
                         float piece = FoamValueNoise(Pixelize(pp / max(_SunStreakBreak.y, 1e-3) + float2(t * 0.5, -t * 0.3))
@@ -5771,6 +5822,12 @@ Shader "HiddenHarbours/Water"
                             float2 glintCut = floor((pp + float2(t * 0.5, -t * 0.3) * max(_SunStreakBreak.y, 1e-3))
                                                     * (max(_PixelsPerUnit, 1.0) / max(_SunGlintTame.y, 1.0)));
                             lit *= step(FoamHash21(glintCut + float2(57.3, 11.9)), saturate(_SunGlintTame.z));
+                        }
+                        [branch] if (groupShare > 0.0)
+                        {
+                            oldCut = lit;
+                            groupTone = GlintGroup(pp, waveSlopeXY, t);
+                            lit = lerp(lit, groupTone, groupShare);
                         }
                         streak = lerp(streak, lit, saturate(_SunStreakBreak.x));
                         crispLit = lit;
@@ -5805,10 +5862,18 @@ Shader "HiddenHarbours/Water"
                         // …and the facing comes x from a fixed share (the cut above) instead of the swell, whose
                         // slope turned every piece at once, and the add is capped at w (twin: GlintTamed)
                         float glintFacing = lerp(step(_SunGlintCrisp.y, glintCos), 1.0, saturate(_SunGlintTame.x));
+                        // With groups, apply both masks after the cap so a partial share fades linearly.
+                        [branch] if (groupShare > 0.0) crispLit = 1.0;
                         float3 glintAdd = glintCol * crispLit * glintFacing
                                         * _SunGlintCrisp.x * max(sunUp, saturate(_SunGlintCrisp.z)) * glintSea;
                         [branch] if (_SunGlintTame.w > 0.0)
                             glintAdd = min(glintAdd, _SunGlintTame.w);
+                        [branch] if (groupShare > 0.0)
+                        {
+                            // The low sun loses light again to the day/night tint. Give it a second gain.
+                            float gain = max(_SunGlintGroups.z, 0.0);
+                            glintAdd *= lerp(oldCut, groupTone * gain * lerp(gain, 1.0, sunUp), groupShare);
+                        }
                         reflectionRGB += glintAdd;
                     }
                 }
@@ -8449,6 +8514,17 @@ Shader "HiddenHarbours/Water"
                         if (rAmp > 0.001)
                         {
                             float rBand = RippleField(worldXY, t, rWindN);
+                            // Golden light catches only the tips of the existing wind patches. Take a
+                            // hard signed cut before the old band's dither. Leave the sky hues alone.
+                            [branch] if (_SunGlintGroups.x > 0.0 && _SunElevation > _NightSunCutoff)
+                            {
+                                float glintSea = _SunGlintSea.y > 0.0 ? smoothstep(_SunGlintSea.x, _SunGlintSea.y, _Chop) : 1.0;
+                                float tip = step(_SunStreakBreak.z, rBand) - step(_SunStreakBreak.z, 1.0 - rBand);
+                                float lift = rAmp * GlintGroupShare(glintSea) * max(_SunGlintGroups.w, 0.0)
+                                           * max(LowSunWeight(), WarmLightWeight()) * ReflectionStrength();
+                                // Reserve the old band's full amplitude within the shared ripple ceiling.
+                                col.rgb += tip * min(lift, 1.0 - rAmp) * RIPPLE_ADD_CEIL;
+                            }
                             // The layer's OWN quantization (ADR 0027's condition), DEFAULT ON — it matters
                             // most here because _DepthBands is 0, so the base ramp lends no pixel character
                             // and a smooth ripple would read as airbrushed shimmer. Dithered at the step EDGE

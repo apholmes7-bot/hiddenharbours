@@ -113,5 +113,83 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("floor(share * faceSteps + 0.5) / faceSteps", src);
             StringAssert.Contains("- _SwellFaceEdge: {r: 1, g: 0.01, b: 6, a: 1}", Mat());
         }
+
+        // [glints] ---- short grouped strokes and warm ripple tips -------------------------------------------------
+
+        static readonly Vector4 Groups = new Vector4(1f, 17f, 3.8f, 2.5f);
+        static readonly Vector4 StreakBreak = new Vector4(1f, 0.2f, 0.7f, 0.4f);
+        static readonly Vector4 Tame = new Vector4(1f, 2f, 0.2f, 0.16f);
+
+        [Test]
+        public void SunGlintGroups_Off_KeepThePassSevenCutLightAndRipple()
+        {
+            Vector4 off = new Vector4(0f, 18f, 1f, 0f);
+            float share = Glints.GlintGroupShare(1f, 1f, 0.1f, off);
+            Assert.AreEqual(0f, share);
+            foreach (float cut in new[] { 0f, 1f })
+            {
+                float light = Glints.GlintGroupLight(cut, 1f - cut, share, 0.3f, off, out float mask);
+                Assert.AreEqual(cut, mask);
+                Assert.AreEqual(Glints.GlintTamed(1f, cut * 2f, Tame), light * Glints.GlintTamed(1f, 2f, Tame));
+            }
+            off = Groups;
+            off.x = 0f;
+            Assert.AreEqual(0f, Glints.GlintRippleTip(1f, 0.1f, 1f, 1f, 0f, 1f, off, StreakBreak));
+            Assert.AreEqual(0f, Glints.GlintGroupShare(0f, 1f, 0.1f, Groups), "calm sea gate");
+            Assert.AreEqual(0f, Glints.GlintGroupShare(1f, 0.1f, 0.1f, Groups), "twilight");
+            float half = Glints.GlintGroupShare(1f, 0.15f, 0.1f, Groups);
+            Assert.AreEqual(0.5f, half, 1e-6f);
+            Assert.AreEqual(0.88f, Glints.GlintGroupLight(1f, 0.2f, half, 1f, Groups, out float blend), 1e-6f);
+            Assert.AreEqual(0.6f, blend, 1e-6f);
+        }
+
+        [Test]
+        public void SunGlintGroups_DriftAndFollowTheSlopeWithOneBrightCentreAndADimmerEcho()
+        {
+            Vector2 local = Glints.GlintGroupCell(Vector2.zero, 1f, 16f, Groups, StreakBreak, out Vector2 id);
+            Assert.AreEqual(new Vector2(0f, -1f), id);
+            Assert.AreEqual(new Vector2(1f, 16f), local);
+            float Tone(int x, int y, Vector2 slope, float flash = 0.99f, float warm = 0f)
+                => Glints.GlintGroup(new Vector2(x, y), slope, new Vector2(0.5f, 0.5f),
+                                     flash, 0f, warm, Groups, StreakBreak, Tame);
+            Assert.AreEqual(0f, Tone(8, 8, Vector2.zero, 0.69f));
+            Assert.AreEqual(0.2f, Tone(8, 8, Vector2.zero, 0.8f));
+            Assert.AreEqual(1f, Tone(8, 8, Vector2.zero));
+            Assert.AreEqual(0.2f, Tone(11, 8, Vector2.zero));
+            Assert.AreEqual(0f, Tone(12, 8, Vector2.zero));
+            Assert.AreEqual(0f, Tone(8, 7, Vector2.zero), "clear row between strokes");
+            Assert.AreEqual(0.2f, Tone(8, 6, Vector2.zero));
+            Assert.AreEqual(0.5f, Tone(8, 6, Vector2.zero, warm: 1f), 1e-6f);
+            Assert.AreEqual(0f, Tone(10, 9, Vector2.one));
+            Assert.AreEqual(0.2f, Tone(10, 9, new Vector2(1f, -1f)));
+        }
+
+        [Test]
+        public void SunGlintGroups_WarmTipsKeepTheRippleCeiling()
+        {
+            float Tip(float band, float amp = 0.1f, float warm = 1f, float strength = 0.4f)
+                => Glints.GlintRippleTip(band, amp, 1f, 0f, warm, strength, Groups, StreakBreak);
+            Assert.AreEqual(0f, Tip(1f, warm: 0f));
+            Assert.AreEqual(0f, Tip(1f, strength: 0f));
+            Assert.AreEqual(0f, Tip(0.5f));
+            Assert.AreEqual(0.01f, Tip(0.8f), 1e-6f);
+            Assert.AreEqual(-0.01f, Tip(0.2f), 1e-6f);
+            Assert.AreEqual(WaterRipple.AddCeiling, WaterRipple.SignedAdd(1f, 0.9f) + Tip(1f, 0.9f, strength: 1f), 1e-6f);
+        }
+
+        [Test]
+        public void SunGlintGroups_DefaultOff_AndShipOnWater()
+        {
+            string src = Shader();
+            StringAssert.Contains("_SunGlintGroups       (\"Sun glint groups (x share, y spacing, z light gain, w low sun ripple gain)\", Vector) = (0, 18, 1, 0)", src);
+            StringAssert.Contains("float4 _SunGlintGroups;", src);
+            StringAssert.Contains("[branch] if (_SunGlintGroups.x > 0.0)", src);
+            StringAssert.Contains("groupTone = GlintGroup(pp, waveSlopeXY, t);", src);
+            StringAssert.Contains("lit = lerp(lit, groupTone, groupShare);", src);
+            StringAssert.Contains("glintAdd *= lerp(oldCut, groupTone * gain * lerp(gain, 1.0, sunUp), groupShare);", src);
+            StringAssert.Contains("[branch] if (_SunGlintGroups.x > 0.0 && _SunElevation > _NightSunCutoff)", src);
+            StringAssert.Contains("tip * min(lift, 1.0 - rAmp) * RIPPLE_ADD_CEIL", src);
+            StringAssert.Contains("- _SunGlintGroups: {r: 1, g: 17, b: 3.8, a: 2.5}", Mat());
+        }
     }
 }

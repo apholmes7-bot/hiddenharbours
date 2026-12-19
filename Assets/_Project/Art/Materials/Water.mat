@@ -407,6 +407,7 @@ Material:
     - _CloudForm: {r: 1.2, g: 0, b: 0, a: 0}
     - _SunGlintSea: {r: 0.3, g: 0.36, b: 0, a: 0}
     - _SunGlintTame: {r: 1, g: 2, b: 0.2, a: 0.16}
+    - _SunGlintGroups: {r: 1, g: 17, b: 3.8, a: 2.5}
     - _CapCrestLift: {r: 0.6, g: 3, b: 0.3, a: 4}
     - _CapEndsFray: {r: 0.05, g: 2, b: 0.5, a: 0.03}
     - _CapTipStrands: {r: 0.23, g: 6, b: 2, a: -0.02}

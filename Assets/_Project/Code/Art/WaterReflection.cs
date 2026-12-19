@@ -405,5 +405,75 @@ namespace HiddenHarbours.Art
             float gate = nightGated ? Mathf.Clamp01(nightFactor) : 1f;
             return Mathf.Max(seaStateStrength, 0f) * Mathf.Max(elementStrength, 0f) * gate;
         }
+
+        /// <summary>Shared gate for grouped glints and warm ripple tips. Pass the existing GlintSeaGate result.</summary>
+        public static float GlintGroupShare(float glintSea, float sunElevation, float nightCutoff, Vector4 groups)
+        {
+            float twilight = Mathf.Max(nightCutoff, 1e-4f);
+            return Mathf.Clamp01(groups.x) * glintSea * WaterSurface.Smoothstep(twilight, 2f * twilight, sunElevation);
+        }
+
+        static float GlintSpan(Vector4 groups) => Mathf.Max(Mathf.Floor(groups.y + 0.5f), 1f);
+
+        /// <summary>Whole art cell within a drifting patch. The shader hashes the patch ID for jitter.</summary>
+        public static Vector2 GlintGroupCell(Vector2 snappedWorld, float time, float pixelsPerUnit,
+            Vector4 groups, Vector4 brk, out Vector2 id)
+        {
+            float span = GlintSpan(groups);
+            Vector2 drift = new Vector2(time * 0.5f, -time * 0.3f);
+            Vector2 p = (snappedWorld + drift * Mathf.Max(brk.y, 1e-3f)) * Mathf.Max(pixelsPerUnit, 1f);
+            Vector2 cell = new Vector2(Mathf.Floor(p.x), Mathf.Floor(p.y));
+            id = new Vector2(Mathf.Floor(cell.x / span), Mathf.Floor(cell.y / span));
+            return cell - id * span;
+        }
+
+        /// <summary>Twin of GlintGroup. Supply the two patch hashes as jitter and the drifting noise sample
+        /// as flash. Both strokes share these samples. Warm light is the raw WarmLightWeight.</summary>
+        public static float GlintGroup(Vector2 local, Vector2 slope, Vector2 jitter, float flash,
+            float lowSun, float warmLight, Vector4 groups, Vector4 brk, Vector4 tame)
+        {
+            float cut = Mathf.Clamp01(brk.z);
+            if (flash < cut) return 0f;
+            float span = GlintSpan(groups);
+            float x = local.x - Mathf.Floor((0.5f + (jitter.x - 0.5f) * 0.5f) * span);
+            float y = local.y - Mathf.Floor((0.5f + (jitter.y - 0.5f) * 0.5f) * span);
+            float energy = Mathf.Clamp01((flash - cut) / Mathf.Max(1f - cut, 1e-5f));
+            float rise = -slope.x * slope.y / Mathf.Max(Vector2.Dot(slope, slope), 1e-5f);
+            float row = y - Mathf.Floor(x * rise + jitter.y);
+            float reach = Mathf.Max(Mathf.Floor(tame.y), 1f);
+            float side = jitter.y < 0.5f ? 1f : -1f;
+            float stagger = Mathf.Floor((0.5f - jitter.x) * span * 0.5f);
+            float gap = 2f + Mathf.Floor(Mathf.Abs(jitter.y - 0.5f) * reach * 2f);
+            bool core = row == 0f && Mathf.Abs(x) <= 1f + Mathf.Floor(energy * reach + jitter.x);
+            bool echo = row == side * gap && Mathf.Abs(x - stagger) <= Mathf.Floor(energy * reach + jitter.y);
+            if (core && x == 0f && energy >= cut) return 1f;
+            float warmth = lowSun + warmLight * (1f - lowSun);
+            return core || echo ? Mathf.Lerp(Mathf.Clamp01(tame.z), 0.5f, warmth) : 0f;
+        }
+
+        /// <summary>Blend the streak mask and return the multiplier on the capped unit light from GlintTamed.
+        /// The original cut is binary, so it can be applied after the cap when blending.</summary>
+        public static float GlintGroupLight(float oldCut, float tone, float share, float sunUp, Vector4 groups,
+            out float streakMask)
+        {
+            if (groups.x <= 0f || share <= 0f)
+            {
+                streakMask = oldCut;
+                return oldCut;
+            }
+            streakMask = Mathf.Lerp(oldCut, tone, share);
+            float gain = Mathf.Max(groups.z, 0f);
+            return Mathf.Lerp(oldCut, tone * gain * Mathf.Lerp(gain, 1f, sunUp), share);
+        }
+
+        /// <summary>Extra signed contrast at warm ripple tips before quantization. Reserve the full base band.</summary>
+        public static float GlintRippleTip(float band, float amplitude, float share, float lowSun, float warmLight,
+            float strength, Vector4 groups, Vector4 brk)
+        {
+            if (groups.x <= 0f || amplitude <= 0.001f || share <= 0f) return 0f;
+            float tip = (band >= brk.z ? 1f : 0f) - (1f - band >= brk.z ? 1f : 0f);
+            float lift = amplitude * share * Mathf.Max(groups.w, 0f) * Mathf.Max(lowSun, warmLight) * strength;
+            return tip * Mathf.Min(lift, 1f - amplitude) * WaterRipple.AddCeiling;
+        }
     }
 }
