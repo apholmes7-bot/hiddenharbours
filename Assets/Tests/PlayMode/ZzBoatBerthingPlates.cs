@@ -46,6 +46,25 @@ namespace HiddenHarbours.Tests.PlayMode
             public void Save() { }
         }
 
+        /// <summary>The real environment with its tidal stream taken out: the A/B for the arrival trace.</summary>
+        private sealed class StillWater : IEnvironmentService
+        {
+            private readonly IEnvironmentService _real;
+            public StillWater(IEnvironmentService real) { _real = real; }
+            public int WorldSeed => _real.WorldSeed;
+            public TideProfile ActiveTideProfile { get => _real.ActiveTideProfile; set => _real.ActiveTideProfile = value; }
+            public EnvironmentSample Sample()
+            {
+                EnvironmentSample s = _real.Sample();
+                return new EnvironmentSample(s.WindVector, Vector2.zero, s.TideHeight, s.SeaState, s.Visibility, s.SeaState01);
+            }
+            public float TideHeightAt(double t) => _real.TideHeightAt(t);
+            public float TideHeightAt(double t, TideProfile place) => _real.TideHeightAt(t, place);
+            public float WaterLevelAt(double t) => _real.WaterLevelAt(t);
+            public float SeaState01At(double t) => _real.SeaState01At(t);
+            public long TideCycleIndexAt(double t) => _real.TideCycleIndexAt(t);
+        }
+
         private PlateSave _plateSave;
         private GameObject _his;
 
@@ -155,6 +174,12 @@ namespace HiddenHarbours.Tests.PlayMode
             _clock.SeekTo(start);
             var cam = new Vector2(EnvF("HH_BERTH_CAMX", 226f), EnvF("HH_BERTH_CAMY", 0.5f));
             yield return Camera(cam);
+            string mouthY = System.Environment.GetEnvironmentVariable("HH_BERTH_MOUTH_Y");
+            if (!string.IsNullOrEmpty(mouthY) && opening.Route.Length >= 2)
+            {
+                int m = opening.Route.Length - 2;
+                opening.Route[m] = new Vector2(opening.Route[m].x, float.Parse(mouthY, CultureInfo.InvariantCulture));
+            }
             Assert.IsTrue(opening.TryBegin(), "the arrival would not begin on a fresh save");
             Note($"arrival begun at {Hm(start)}; route {string.Join(" ", System.Linq.Enumerable.Select(opening.Route, p => p.ToString()))}; berth {StPetersArrivalOpening.Berth()}");
             string dir = System.IO.Path.Combine(_root, "player-arrival");
@@ -162,11 +187,36 @@ namespace HiddenHarbours.Tests.PlayMode
             Time.captureFramerate = Fps;
             var csv = new StringBuilder("file,frame,phase,pilot,x,y,heading\n");
             int shot = 0;
+            var trace = new StringBuilder("frame,phase,pilot,x,y,heading,vx,vy,throttle,steer,aground,bowFloat,bowDepth,windX,windY,curX,curY,wallPush,contacts\n");
+            var contacts = new System.Collections.Generic.List<ContactPoint2D>();
+            var wallDirector = Object.FindAnyObjectByType<HiddenHarbours.World.CampaignBarrierDirector>();
             for (int n = 0; n < Fps * 240 && opening.Current != ArrivalOpening.Phase.HandedOver; n++)
             {
                 yield return null;
                 if (opening.Boat == null) continue;
                 Vector2 at = opening.Boat.transform.position;
+                if (n % 5 == 0 && (opening.Current == ArrivalOpening.Phase.Docking
+                                   || (opening.Current == ArrivalOpening.Phase.Approaching && at.x < 300f)))
+                {
+                    var bc = opening.Boat;
+                    var rb = bc.GetComponent<Rigidbody2D>();
+                    Vector2 fwd = bc.transform.up;
+                    Vector2 bow = rb.position + fwd * Mathf.Max(0.5f, 8.6f * 0.5f);
+                    var env = GameServices.Environment != null ? GameServices.Environment.Sample() : default;
+                    float bowDepth = HiddenHarbours.Boats.BoatCrossing.DepthAt(GameServices.TidalTerrain, GameServices.Environment,
+                        GameServices.Clock.TotalSeconds, bow);
+                    contacts.Clear();
+                    rb.GetContacts(contacts);
+                    var names = new System.Collections.Generic.List<string>();
+                    foreach (var c in contacts) names.Add(c.collider.name + "@" + c.point.x.ToString("0.00", CultureInfo.InvariantCulture) + "/" + c.point.y.ToString("0.00", CultureInfo.InvariantCulture));
+                    trace.Append(string.Format(CultureInfo.InvariantCulture,
+                        "{0},{1},{2},{3:0.000},{4:0.000},{5:0.0},{6:0.000},{7:0.000},{8:0.00},{9:0.00},{10},{11},{12:0.00},{13:0.00},{14:0.00},{15:0.000},{16:0.000},{17:0.00},{18}\n",
+                        n, opening.Current, opening.Pilotage, rb.position.x, rb.position.y, ArrivalPilot.HeadingOf(bc.transform),
+                        rb.linearVelocity.x, rb.linearVelocity.y, bc.Throttle, bc.Steer, bc.IsAground,
+                        HiddenHarbours.Boats.BoatCrossing.CanFloatNow(bow, 1f), bowDepth,
+                        env.WindVector.x, env.WindVector.y, env.CurrentVector.x, env.CurrentVector.y,
+                        wallDirector != null ? wallDirector.PushAcceleration : -1f, string.Join(" ", names)));
+                }
                 if (n % (Fps / 2) != 0 || Vector2.Distance(at, cam) > 40f) continue;
                 if (opening.CanStepAshore) opening.StepAshore();
                 string file = $"player-arrival_{shot:000}.png";
@@ -184,6 +234,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 shot++;
             }
             File.WriteAllText(System.IO.Path.Combine(dir, "frames.csv"), csv.ToString());
+            File.WriteAllText(System.IO.Path.Combine(dir, "trace.csv"), trace.ToString());
             Note($"player arrival: {shot} frames, ended {opening.Current}, tied up honestly {opening.TiedUpHonestly}, aborts {opening.Aborts}");
             Flush();
         }
@@ -471,6 +522,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(_env, "harness: no environment service");
             _env.DevForceSeaState = true;
             _env.DevSeaState01 = 0f;
+            if (EnvI("HH_BERTH_NO_CURRENT", 0) == 1) GameServices.Environment = new StillWater(_env);
             _day = EnvI("HH_BERTH_DAY", 1114);
             Note($"seed {_env.WorldSeed}; SecondsPerDay {_spd}; sea forced calm; day {_day}");
             for (int f = 0; f < 240 && _player == null; f++)
