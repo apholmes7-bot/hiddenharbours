@@ -1,0 +1,480 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.sport_skiff",
+  "rig": "sportSkiffIsoRig.js",
+  "sidecar": "gameplay/sportSkiffIsoRig.sport_skiff_iso.walk.json",
+  "pick": "sport_skiff_iso",
+  "derivedFromRigSha256": "24fa7cabe868a5e69819ea0f15ba175c07c404d0126fe2abfbb64855f28eaaf9",
+  "cargo": {
+    "payloadKg": 49.53,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_sport_skiff",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            -0.631,
+            -2.715
+          ],
+          [
+            0.631,
+            -2.715
+          ],
+          [
+            0.631,
+            -2.201
+          ],
+          [
+            0.737,
+            -1.25
+          ],
+          [
+            -0.737,
+            -1.25
+          ],
+          [
+            -0.631,
+            -2.201
+          ]
+        ],
+        "z": 0.28,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": -0.218,
+              "y": -1.91,
+              "z": 0.28
+            },
+            "heading": 90,
+            "width": 1.128,
+            "depth": 0.69,
+            "side": "right",
+            "id": "slot.deck_sport_skiff_c1",
+            "access": "access.deck_sport_skiff_c1",
+            "accepts": [
+              "load.deck_wood_pot",
+              "load.deck_bait_box",
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.lobster_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_sport_skiff_c2"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.161,
+              "y": -2.026,
+              "z": 0.28
+            },
+            "width": 1.256,
+            "depth": 0.576,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_sport_skiff_c2",
+            "access": "access.deck_sport_skiff_c2",
+            "accepts": [
+              "load.fleet_sacks",
+              "load.deck_water_drum",
+              "load.deck_slatted_crate",
+              "container.fish_tray",
+              "container.clam_tote",
+              "container.research_hand_pail",
+              "load.fleet_coil",
+              "load.fleet_wire",
+              "container.research_portable_tote_65",
+              "container.research_portable_tote_70",
+              "container.research_low_pan"
+            ],
+            "stack": 3,
+            "excludes": [
+              "slot.deck_sport_skiff_c1",
+              "slot.deck_sport_skiff_c3"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.32,
+              "y": -2.6,
+              "z": 0.28
+            },
+            "heading": 0,
+            "width": 0.276,
+            "depth": 0.146,
+            "side": "right",
+            "id": "slot.deck_sport_skiff_c3",
+            "access": "access.deck_sport_skiff_c3",
+            "accepts": [
+              "fuelstore.gas_jerry_s5"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_sport_skiff_c2"
+            ],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_sport_skiff_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.218,
+              "y": -1.91,
+              "z": 0.28
+            },
+            "reach": {
+              "x": 0.4,
+              "y": -1.91,
+              "z": 0.28
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.69,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_sport_skiff_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.161,
+              "y": -2.026,
+              "z": 0.28
+            },
+            "reach": {
+              "x": 0.367,
+              "y": -2.026,
+              "z": 0.28
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.576,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_sport_skiff_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.32,
+              "y": -2.6,
+              "z": 0.28
+            },
+            "reach": {
+              "x": 0.4,
+              "y": -2.45,
+              "z": 0.28
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.146,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "cockpit",
+      "length": 7,
+      "beam": 2.3,
+      "storage": {
+        "holdUnits": 8,
+        "deckContainer": false,
+        "potStowage": null,
+        "tubs": 3
+      },
+      "keep": [
+        {
+          "reason": "passage",
+          "box": [
+            0.207,
+            -2.715,
+            0.727,
+            -1.25
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.4,
+            -1.31,
+            0.4,
+            -0.41
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            -0.25,
+            -0.86,
+            0.25,
+            120
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.27,
+            -1.07,
+            0.27,
+            -0.65
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.27,
+            -3.31,
+            0.27,
+            -2.89
+          ]
+        },
+        {
+          "reason": "console",
+          "box": [
+            -0.44,
+            -0.935,
+            0.44,
+            0.315
+          ]
+        }
+      ],
+      "lane": 0.46699999999999997,
+      "helm": {
+        "x": 0,
+        "y": -0.86,
+        "z": 0.87
+      },
+      "gear": null,
+      "door": null,
+      "walkAreas": [
+        "cockpit",
+        "port_side",
+        "starboard_side",
+        "bow"
+      ],
+      "support": "Pot to port of the stern passage. Strap the can between the pot and aft bench.",
+      "edgeMargin": 0.01,
+      "eye": {
+        "x": 0,
+        "y": -0.86,
+        "z": 1.65
+      },
+      "gameplayPin": "24fa7cabe868a5e69819ea0f15ba175c07c404d0126fe2abfbb64855f28eaaf9",
+      "clearM2": 1.235,
+      "rejected": [
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0.467,
+            "y": -1.9825,
+            "z": 0.28
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "helm",
+          "anchor": {
+            "x": 0,
+            "y": -1.28,
+            "z": 0.28
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "handling": {
+        "area": "cockpit",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 0.28,
+      "stack": {
+        "look": "load.deck_wood_pot",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 1,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": false,
+          "headroom": true,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 1,
+      "settingDayTraps": 0,
+      "fuel": {
+        "mode": "strapped_sole",
+        "slot": "slot.deck_sport_skiff_c3",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Two short straps over the can, secured to sole eyes.",
+        "position": {
+          "x": -0.32,
+          "y": -2.6,
+          "z": 0.28
+        }
+      },
+      "loads": {
+        "working": {
+          "items": [
+            {
+              "slot": "slot.deck_sport_skiff_c1",
+              "key": "load.deck_wood_pot",
+              "n": 1,
+              "grossKg": 32
+            },
+            {
+              "slot": "slot.deck_sport_skiff_c3",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            }
+          ],
+          "kg": 36.53,
+          "centre": {
+            "x": -0.2306,
+            "y": -1.9956,
+            "z": 0.2462
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_sport_skiff_c1",
+              "key": "load.deck_slatted_crate",
+              "n": 1,
+              "grossKg": 45
+            },
+            {
+              "slot": "slot.deck_sport_skiff_c3",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            }
+          ],
+          "kg": 49.53,
+          "centre": {
+            "x": -0.2273,
+            "y": -1.9731,
+            "z": 0.1985
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_sport_skiff_c1",
+              "key": "load.fleet_sacks",
+              "n": 1,
+              "grossKg": 25
+            },
+            {
+              "slot": "slot.deck_sport_skiff_c3",
+              "key": "fuelstore.gas_jerry_s5",
+              "n": 1,
+              "grossKg": 4.53
+            }
+          ],
+          "kg": 29.53,
+          "centre": {
+            "x": -0.2336,
+            "y": -2.0158,
+            "z": 0.1214
+          },
+          "warnings": [
+            "End loading, check trim."
+          ]
+        }
+      },
+      "sight": "aft quarters"
+    }
+  }
+}

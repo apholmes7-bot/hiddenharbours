@@ -1,0 +1,737 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.motor_yacht_84",
+  "rig": "motorYacht84IsoRig.js",
+  "sidecar": "gameplay/motorYacht84IsoRig.motor_yacht_84.walk.json",
+  "pick": "motor_yacht_84",
+  "derivedFromRigSha256": "74273f8c75b73c2e168ceb4ff246373d372d438f528f25d5dd7ad20cb1b1b408",
+  "cargo": {
+    "payloadKg": 24,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [
+      {
+        "id": "bay.deck_motor_yacht_84",
+        "floorType": "flat",
+        "cover": "open",
+        "poly": [
+          [
+            0.892,
+            -11.342
+          ],
+          [
+            0.892,
+            -10.89
+          ],
+          [
+            -2.587,
+            -10.89
+          ],
+          [
+            -2.586,
+            -10.928
+          ],
+          [
+            -2.586,
+            -10.965
+          ],
+          [
+            -2.585,
+            -11.003
+          ],
+          [
+            -2.575,
+            -11.041
+          ],
+          [
+            -2.563,
+            -11.078
+          ],
+          [
+            -2.559,
+            -11.116
+          ],
+          [
+            -2.544,
+            -11.154
+          ],
+          [
+            -2.515,
+            -11.191
+          ],
+          [
+            -2.428,
+            -11.229
+          ],
+          [
+            -2.325,
+            -11.267
+          ],
+          [
+            -2.221,
+            -11.304
+          ],
+          [
+            -2.104,
+            -11.342
+          ]
+        ],
+        "z": 3.75,
+        "clearHeight": 2.55,
+        "tieDowns": [],
+        "loose": {
+          "litres": 0,
+          "kg": 0
+        },
+        "palletSlots": [],
+        "containerSlots": [
+          {
+            "anchor": {
+              "x": -1.58,
+              "y": -11.121,
+              "z": 3.75
+            },
+            "width": 0.32,
+            "depth": 0.32,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_motor_yacht_84_c1",
+            "access": "access.deck_motor_yacht_84_c1",
+            "accepts": [
+              "container.research_hand_pail"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_motor_yacht_84_c4",
+              "slot.deck_motor_yacht_84_c5"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.22,
+              "y": -11.121,
+              "z": 3.75
+            },
+            "width": 0.32,
+            "depth": 0.32,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_motor_yacht_84_c2",
+            "access": "access.deck_motor_yacht_84_c2",
+            "accepts": [
+              "container.research_hand_pail"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_motor_yacht_84_c5"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.86,
+              "y": -11.121,
+              "z": 3.75
+            },
+            "width": 0.32,
+            "depth": 0.32,
+            "heading": 0,
+            "side": "right",
+            "id": "slot.deck_motor_yacht_84_c3",
+            "access": "access.deck_motor_yacht_84_c3",
+            "accepts": [
+              "container.research_hand_pail",
+              "load.deck_fuel_locker"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -2.013,
+              "y": -11.118,
+              "z": 3.75
+            },
+            "width": 0.276,
+            "depth": 0.146,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_motor_yacht_84_c4",
+            "access": "access.deck_motor_yacht_84_c4",
+            "accepts": [
+              "fuelstore.gas_jerry_s5"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_motor_yacht_84_c1"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -1.813,
+              "y": -11.143,
+              "z": 3.75
+            },
+            "width": 0.276,
+            "depth": 0.146,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_motor_yacht_84_c5",
+            "access": "access.deck_motor_yacht_84_c5",
+            "accepts": [
+              "fuelstore.gas_jerry_s5"
+            ],
+            "stack": 1,
+            "excludes": [
+              "slot.deck_motor_yacht_84_c1",
+              "slot.deck_motor_yacht_84_c2"
+            ],
+            "draw": "deck"
+          },
+          {
+            "anchor": {
+              "x": -0.613,
+              "y": -11.143,
+              "z": 3.75
+            },
+            "width": 0.276,
+            "depth": 0.146,
+            "heading": 90,
+            "side": "right",
+            "id": "slot.deck_motor_yacht_84_c6",
+            "access": "access.deck_motor_yacht_84_c6",
+            "accepts": [
+              "fuelstore.gas_jerry_s5"
+            ],
+            "stack": 1,
+            "excludes": [],
+            "draw": "deck"
+          }
+        ],
+        "interact": [
+          {
+            "id": "access.deck_motor_yacht_84_c1",
+            "action": "storage",
+            "label": "Deck 1",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.58,
+              "y": -11.121,
+              "z": 3.75
+            },
+            "reach": {
+              "x": -1.18,
+              "y": -11.121,
+              "z": 3.75
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.32,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_motor_yacht_84_c2",
+            "action": "storage",
+            "label": "Deck 2",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.22,
+              "y": -11.121,
+              "z": 3.75
+            },
+            "reach": {
+              "x": -0.82,
+              "y": -11.121,
+              "z": 3.75
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.32,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_motor_yacht_84_c3",
+            "action": "storage",
+            "label": "Deck 3",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.86,
+              "y": -11.121,
+              "z": 3.75
+            },
+            "reach": {
+              "x": -0.46,
+              "y": -11.121,
+              "z": 3.75
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.32,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_motor_yacht_84_c4",
+            "action": "storage",
+            "label": "Deck 4",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -2.013,
+              "y": -11.118,
+              "z": 3.75
+            },
+            "reach": {
+              "x": -1.7,
+              "y": -11.118,
+              "z": 3.75
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.146,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_motor_yacht_84_c5",
+            "action": "storage",
+            "label": "Deck 5",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -1.813,
+              "y": -11.143,
+              "z": 3.75
+            },
+            "reach": {
+              "x": -1.5,
+              "y": -11.143,
+              "z": 3.75
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.146,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          },
+          {
+            "id": "access.deck_motor_yacht_84_c6",
+            "action": "storage",
+            "label": "Deck 6",
+            "prompt": "Move cargo",
+            "area": "road",
+            "at": {
+              "x": -0.613,
+              "y": -11.143,
+              "z": 3.75
+            },
+            "reach": {
+              "x": -0.3,
+              "y": -11.143,
+              "z": 3.75
+            },
+            "side": "right",
+            "kind": "open",
+            "width": 0.146,
+            "height": 2.55,
+            "visible_facings": [
+              "N",
+              "NE",
+              "E",
+              "SE",
+              "S",
+              "SW",
+              "W",
+              "NW"
+            ],
+            "state": [],
+            "clearAt": 0,
+            "fork": null
+          }
+        ],
+        "cutaway": null
+      }
+    ],
+    "extra": {
+      "area": "aft_deck_aft",
+      "length": 25.5,
+      "beam": 6.139,
+      "storage": {
+        "holdUnits": 300,
+        "deckContainer": false,
+        "potStowage": null
+      },
+      "keep": [
+        {
+          "reason": "passage",
+          "box": [
+            -0.26,
+            -11.342,
+            0.26,
+            -10.89
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            -0.4,
+            4.17,
+            0.4,
+            5.07
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            -0.25,
+            4.62,
+            0.25,
+            120
+          ]
+        },
+        {
+          "reason": "door",
+          "box": [
+            -1.29,
+            -7.58,
+            1.29,
+            -5.58
+          ]
+        }
+      ],
+      "lane": 0,
+      "helm": {
+        "x": 0,
+        "y": 4.62,
+        "z": 3.15
+      },
+      "gear": null,
+      "door": {
+        "id": "saloon_aft",
+        "kind": "slide",
+        "face": "aft",
+        "y": -6.58,
+        "x0": -0.99,
+        "x1": 0.99,
+        "z0": 3.8,
+        "z1": 5.88,
+        "sillZ": 3.8,
+        "travel": 0.95,
+        "opensTo": "aft",
+        "clearAt": 0.242,
+        "leaves": [
+          "saloon_aft_port",
+          "saloon_aft_stbd"
+        ],
+        "leaf": "doorFaces({ saloon_aft_port: t, saloon_aft_stbd: t })",
+        "lv": "house",
+        "ro": "wall",
+        "label": "Saloon doors",
+        "clear": {
+          "width": 1.9,
+          "height": 2.08
+        },
+        "note": "the saloon's aft doors onto the aft deck: a glass slider pair, each leaf sliding outboard"
+      },
+      "walkAreas": [
+        "saloon",
+        "saloon_door",
+        "dining_helm",
+        "house_steps_stbd",
+        "spiral",
+        "corridor",
+        "master_door",
+        "master_lobby",
+        "master_fwd",
+        "master_stbd",
+        "master_port",
+        "master_squeeze",
+        "master_bath_door",
+        "master_bath",
+        "guest_door",
+        "guest",
+        "guest_head_door",
+        "guest_head",
+        "vip_door",
+        "vip",
+        "vip_head_door",
+        "vip_head",
+        "garage_steps",
+        "garage",
+        "garage_mouth",
+        "crew_mess",
+        "crew_squeeze",
+        "crew_cabin_door",
+        "crew_cabin",
+        "crew_ladder",
+        "platform",
+        "platform_steps",
+        "aft_deck_aft",
+        "aft_deck_port",
+        "aft_deck_mid",
+        "aft_deck_stbd",
+        "aft_deck_fwd",
+        "side_deck_stbd",
+        "side_deck_port",
+        "foredeck_1",
+        "foredeck_2",
+        "foredeck_3",
+        "foredeck_4",
+        "sun_deck_aft",
+        "sun_deck_hatch",
+        "sun_deck_mid",
+        "sun_deck_port",
+        "sun_deck_centre",
+        "sun_deck_stbd",
+        "sun_deck_fwd",
+        "sun_deck_ladder"
+      ],
+      "eye": {
+        "x": 0,
+        "y": 4.62,
+        "z": 4.7
+      },
+      "gameplayPin": "74273f8c75b73c2e168ceb4ff246373d372d438f528f25d5dd7ad20cb1b1b408",
+      "clearM2": 0.8925,
+      "rejected": [
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0,
+            "y": -11.116,
+            "z": 3.75
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "slot": "slot.deck_motor_yacht_84_c4",
+          "anchor": {
+            "x": -2.013,
+            "y": -11.118,
+            "z": 3.75
+          },
+          "blocked": true,
+          "reason": "Fuel restricted to the assigned station"
+        },
+        {
+          "slot": "slot.deck_motor_yacht_84_c5",
+          "anchor": {
+            "x": -1.813,
+            "y": -11.143,
+            "z": 3.75
+          },
+          "blocked": true,
+          "reason": "Fuel restricted to the assigned station"
+        },
+        {
+          "slot": "slot.deck_motor_yacht_84_c6",
+          "anchor": {
+            "x": -0.613,
+            "y": -11.143,
+            "z": 3.75
+          },
+          "blocked": true,
+          "reason": "Fuel restricted to the assigned station"
+        }
+      ],
+      "handling": {
+        "area": "aft_deck_aft",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 3.75,
+      "stack": {
+        "look": "load.fleet_wire",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 0,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": false,
+          "headroom": false,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 0,
+      "settingDayTraps": 0,
+      "noTrapReason": "No full pot footprint plus handoff fits outside the fixed equipment and access reserves.",
+      "fuel": {
+        "mode": "ventilated_locker",
+        "slot": "slot.deck_motor_yacht_84_c3",
+        "contains": "fuelstore.gas_jerry_s5",
+        "restraint": "Secure upright in the dedicated locker. Vent high and low overboard.",
+        "position": {
+          "x": -0.86,
+          "y": -11.121,
+          "z": 3.75
+        }
+      },
+      "loads": {
+        "working": {
+          "items": [
+            {
+              "slot": "slot.deck_motor_yacht_84_c1",
+              "key": "container.research_hand_pail",
+              "n": 1,
+              "grossKg": 8
+            }
+          ],
+          "kg": 8,
+          "centre": {
+            "x": -1.58,
+            "y": -11.121,
+            "z": 0.19
+          },
+          "warnings": [
+            "Off centre, check list.",
+            "End loading, check trim."
+          ]
+        },
+        "coming_home": {
+          "items": [
+            {
+              "slot": "slot.deck_motor_yacht_84_c1",
+              "key": "container.research_hand_pail",
+              "n": 1,
+              "grossKg": 8
+            },
+            {
+              "slot": "slot.deck_motor_yacht_84_c2",
+              "key": "container.research_hand_pail",
+              "n": 1,
+              "grossKg": 8
+            },
+            {
+              "slot": "slot.deck_motor_yacht_84_c3",
+              "key": "container.research_hand_pail",
+              "n": 1,
+              "grossKg": 8
+            }
+          ],
+          "kg": 24,
+          "centre": {
+            "x": -1.22,
+            "y": -11.121,
+            "z": 0.19
+          },
+          "warnings": [
+            "Off centre, check list.",
+            "End loading, check trim."
+          ]
+        },
+        "supply_run": {
+          "items": [
+            {
+              "slot": "slot.deck_motor_yacht_84_c1",
+              "key": "container.research_hand_pail",
+              "n": 1,
+              "grossKg": 8
+            },
+            {
+              "slot": "slot.deck_motor_yacht_84_c2",
+              "key": "container.research_hand_pail",
+              "n": 1,
+              "grossKg": 8
+            },
+            {
+              "slot": "slot.deck_motor_yacht_84_c3",
+              "key": "load.deck_fuel_locker",
+              "n": 1,
+              "grossKg": 7.53
+            }
+          ],
+          "kg": 23.53,
+          "centre": {
+            "x": -1.2272,
+            "y": -11.121,
+            "z": 0.1996
+          },
+          "warnings": [
+            "Off centre, check list.",
+            "End loading, check trim."
+          ]
+        }
+      },
+      "sight": "none"
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "boat.go_fast",
+  "rig": "goFastIsoRig.js",
+  "sidecar": "gameplay/goFastIsoRig.go_fast.walk.json",
+  "pick": "go_fast",
+  "derivedFromRigSha256": "77394353fc048ee56e4dd722d94fb73ad7be9be2443608d059699151f7704cef",
+  "cargo": {
+    "payloadKg": 0,
+    "basis": "Proposed review ceiling at heaviest illustrated booking. No sailing rating.",
+    "axles": [],
+    "bays": [],
+    "extra": {
+      "area": "foredeck_1c",
+      "length": 12.36,
+      "beam": 2.2,
+      "storage": {
+        "holdUnits": 8,
+        "deckContainer": false,
+        "potStowage": null
+      },
+      "keep": [
+        {
+          "reason": "passage",
+          "box": [
+            -0.26,
+            -1.035,
+            0.26,
+            3.265
+          ]
+        },
+        {
+          "reason": "helm",
+          "box": [
+            0.02,
+            -2.65,
+            0.82,
+            -1.75
+          ]
+        },
+        {
+          "reason": "forward sight",
+          "box": [
+            0.17,
+            -2.2,
+            0.67,
+            120
+          ]
+        },
+        {
+          "reason": "door",
+          "box": [
+            -0.5,
+            -2.56,
+            0.5,
+            -0.56
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.15,
+            -2.41,
+            0.69,
+            -1.99
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.69,
+            -2.41,
+            -0.15,
+            -1.99
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.76,
+            -3.33,
+            -0.22,
+            -2.91
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            -0.27,
+            -3.33,
+            0.27,
+            -2.91
+          ]
+        },
+        {
+          "reason": "seat",
+          "box": [
+            0.22,
+            -3.33,
+            0.76,
+            -2.91
+          ]
+        },
+        {
+          "reason": "boarding or ramp only",
+          "box": [
+            -0.38,
+            -1.035,
+            0.38,
+            3.265
+          ]
+        }
+      ],
+      "lane": 0,
+      "helm": {
+        "x": 0.42,
+        "y": -2.2,
+        "z": 1.18
+      },
+      "gear": null,
+      "door": {
+        "id": "cuddy_door",
+        "kind": "slide",
+        "face": "aft",
+        "y": -1.56,
+        "x0": -0.2,
+        "x1": 0.2,
+        "z0": 0.66,
+        "z1": 1.17,
+        "sillZ": 0.66,
+        "travel": 0.4,
+        "opensTo": "port",
+        "clearAt": 1,
+        "leaf": "doorFaces(t)",
+        "lv": "below",
+        "ro": "wall",
+        "clear": {
+          "width": 0.4,
+          "height": 0.51
+        },
+        "note": "shut until opened; E opens it; t 0..0.15 backs the leaf into the pocket, 0.15..1 slides it to port. The opening is 0.4 x 0.51 m: going through waits on duck and crawl (see _excluded cuddy_door)."
+      },
+      "walkAreas": [
+        "foredeck_1c",
+        "foredeck_1s1",
+        "foredeck_1p1",
+        "foredeck_1s2",
+        "foredeck_1p2",
+        "foredeck_1s3",
+        "foredeck_1p3",
+        "foredeck_1s4",
+        "foredeck_1p4",
+        "foredeck_2c",
+        "foredeck_2s1",
+        "foredeck_2p1",
+        "engine_hatch_1c",
+        "engine_hatch_1s1",
+        "engine_hatch_1p1",
+        "engine_hatch_2c",
+        "engine_hatch_2s1",
+        "engine_hatch_2p1",
+        "engine_hatch_3c",
+        "engine_hatch_3s1",
+        "engine_hatch_3p1"
+      ],
+      "eye": {
+        "x": 0.42,
+        "y": -2.2,
+        "z": 1.96
+      },
+      "gameplayPin": "77394353fc048ee56e4dd722d94fb73ad7be9be2443608d059699151f7704cef",
+      "clearM2": 0,
+      "rejected": [
+        {
+          "reason": "passage",
+          "anchor": {
+            "x": 0,
+            "y": 1.115,
+            "z": 1.584
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "forward sight",
+          "anchor": {
+            "x": 0.275,
+            "y": 1.115,
+            "z": 1.584
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "door",
+          "anchor": {
+            "x": 0,
+            "y": -0.7975,
+            "z": 1.584
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        },
+        {
+          "reason": "boarding or ramp only",
+          "anchor": {
+            "x": 0,
+            "y": 1.115,
+            "z": 1.584
+          },
+          "blocked": true,
+          "key": "load.deck_wood_pot",
+          "width": 1.128,
+          "depth": 0.69
+        }
+      ],
+      "handling": {
+        "area": "foredeck_1c",
+        "order": "pallets first, then hand slots, reverse to discharge",
+        "transfer": "sling pallet or high tier, hand off at reach",
+        "restraint": "unrated, lash before sailing",
+        "hold": "separate, no booking"
+      },
+      "deckZ": 1.584,
+      "stack": {
+        "look": "load.fleet_wire",
+        "source": "potstack.lobster_wood",
+        "trap": "trap.lobster",
+        "workingTiers": 0,
+        "settingDayTiers": null,
+        "step": 0.51,
+        "nesting": false,
+        "settingDayCheck": {
+          "fourTierDeck": false,
+          "handlingStation": false,
+          "headroom": false,
+          "sight": true,
+          "transverseBalance": true,
+          "longitudinalBalance": true
+        }
+      },
+      "defaultLoad": "working",
+      "traps": 0,
+      "settingDayTraps": 0,
+      "noCargoReason": "All supplied walking surfaces are sloped foredeck or engine hatch panels.",
+      "noTrapReason": "All supplied walking surfaces are sloped foredeck or engine hatch panels.",
+      "fuel": {
+        "mode": "none",
+        "reason": "All supplied walking surfaces are sloped foredeck or engine hatch panels."
+      },
+      "loads": {
+        "working": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        },
+        "coming_home": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        },
+        "supply_run": {
+          "items": [],
+          "kg": 0,
+          "centre": null,
+          "warnings": []
+        }
+      },
+      "sight": "none"
+    }
+  }
+}
