@@ -187,6 +187,15 @@ namespace HiddenHarbours.Tests.PlayMode
             string zoom = p[4].Trim();
             Vector2 local = Vector2.zero;
             bool atHelm = p.Length > 5 && p[5].Trim() == "helm";
+            // Three numbers name a deck point (x, y, z hull metres) to centre on, projected the way
+            // the helm station is: for a fitting on a hull whose deck names no station.
+            Vector3? deckPoint = null;
+            if (!atHelm && p.Length > 5 && p[5].Split(',').Length == 3)
+            {
+                string[] q3 = p[5].Split(',');
+                deckPoint = new Vector3(F(q3[0]), F(q3[1]), F(q3[2]));
+                atHelm = true;
+            }
             bool openHelmRoom = p.Length > 6 && p[6].Trim() == "open";
             if (!atHelm && p.Length > 5 && p[5].Trim().Length > 0)
             {
@@ -233,9 +242,9 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 // Centred on her measured helm station as the game projects it (the deck-walk's own
                 // transform), so the crop is of the place the skipper stands.
-                if (deck != null && deck.HasHelmStation)
+                if (deckPoint.HasValue || (deck != null && deck.HasHelmStation))
                 {
-                    Vector3 st = deck.HelmStationLocalMeters;
+                    Vector3 st = deckPoint ?? deck.HelmStationLocalMeters;
                     // From where her picture is drawn (the presenter's visual root), not her body: the
                     // plate lays the body on the water and the picture rides at its own place.
                     IBoatHullPresenter presenter = BoatHullPresenterHost.Resolve(boat.gameObject);
@@ -245,8 +254,9 @@ namespace HiddenHarbours.Tests.PlayMode
                         heading, hull.Visual.ArtBakeElevationDegrees);
                     _log.AppendLine(string.Format(CultureInfo.InvariantCulture, "    visual root {0:0.00},{1:0.00}",
                         origin.x, origin.y));
-                    _log.AppendLine(string.Format(CultureInfo.InvariantCulture, "    helm station {0:0.00},{1:0.00},{2:0.00} from {3}",
-                        st.x, st.y, st.z, deck.HelmStationSource));
+                    _log.AppendLine(string.Format(CultureInfo.InvariantCulture, "    {4} {0:0.00},{1:0.00},{2:0.00} from {3}",
+                        st.x, st.y, st.z, deckPoint.HasValue ? "the plan" : deck.HelmStationSource,
+                        deckPoint.HasValue ? "deck point" : "helm station"));
                 }
                 else _log.AppendLine("    no measured helm station; framed on her drawn centre");
             }
