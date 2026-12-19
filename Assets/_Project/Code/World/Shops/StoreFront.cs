@@ -35,6 +35,13 @@ namespace HiddenHarbours.World
         private float _sinceCheck;
         private int _shown = -1;   // -1 not yet decided, 0 put away, 1 out
         private int _wallShown = -1;   // -1 not yet decided, 0 hidden (he is inside), 1 shown
+        // The pieces the keeper turns or takes in by hand, and whether they read open (-1 not yet decided).
+        private readonly List<GameObject> _byHand = new List<GameObject>();
+        private int _handShown = -1;
+        // Today's hours she turns the board to OPEN and to CLOSED (NaN: no turn by hand, the clock's hour).
+        private float _turnedOpenAt = float.NaN, _turnedClosedAt = float.NaN;
+        private VillagerRoutine _keeper;
+        private bool _keeperSought;
 
         /// <summary>The front's definition.</summary>
         public StoreFrontDef Def => _def;
@@ -81,6 +88,7 @@ namespace HiddenHarbours.World
                 // Until the hour is first looked at the front reads as open (the displays stand), so a piece
                 // out only while shut starts put away rather than showing beside its open twin.
                 if (piece.OnlyWhileClosed) { _closedOnly.Add(go); go.SetActive(false); }
+                if (piece.ByKeepersHand) _byHand.Add(go);
                 if (piece.HideWhileInside) _onWall.Add(go);
                 if (piece.Glows)
                 {
@@ -160,13 +168,40 @@ namespace HiddenHarbours.World
             return at;
         }
 
-        /// <summary>Puts the displays out or away for <paramref name="hourOfDay"/>. Returns true when that
-        /// changed anything.</summary>
-        public bool ApplyHour(float hourOfDay)
+        /// <summary>True once the pieces turned by the keeper's hand read CLOSED (the board on its CLOSED side).</summary>
+        public bool BoardShowsClosed => _handShown == 0;
+
+        /// <summary>The hours today the keeper turns the board to OPEN and to CLOSED, NaN where it is the clock's
+        /// hour instead (no keeper, a day off, a day away). For tests and the evidence plates; allocates.</summary>
+        public float[] FlipHoursToday()
+        {
+            RefreshTurnHours();
+            return new[] { _turnedOpenAt, _turnedClosedAt };
+        }
+
+        /// <summary>Puts the displays out or away for <paramref name="hourOfDay"/>, the pieces turned by hand at
+        /// today's turn hours. Returns true when that changed anything.</summary>
+        public bool ApplyHour(float hourOfDay) => ApplyHour(hourOfDay, _turnedOpenAt, _turnedClosedAt);
+
+        /// <summary>Puts the displays out or away for <paramref name="hourOfDay"/>, and the pieces turned by hand as
+        /// if she turned the board to OPEN at <paramref name="turnedOpenAt"/> and to CLOSED at
+        /// <paramref name="turnedClosedAt"/> (NaN: at the clock's hour). Returns true when that changed anything.
+        /// Public so a test drives it without a clock or a keeper.</summary>
+        public bool ApplyHour(float hourOfDay, float turnedOpenAt, float turnedClosedAt)
         {
             if (_def == null) return false;
+            int byHand = StoreFrontDef.IsOpenByHandAt(hourOfDay, _def.OpensHour, _def.ClosesHour,
+                                                      turnedOpenAt, turnedClosedAt) ? 1 : 0;
+            bool handChanged = byHand != _handShown;
+            _handShown = byHand;
             int open = _def.IsOpenAt(hourOfDay) ? 1 : 0;
-            if (open == _shown) return false;
+            if (open == _shown)
+            {
+                if (handChanged)
+                    for (int i = 0; i < _byHand.Count; i++)
+                        if (_byHand[i] != null) ShowAsDecided(_byHand[i]);
+                return handChanged;
+            }
             _shown = open;
             for (int i = 0; i < _displays.Count; i++)
                 if (_displays[i] != null) ShowAsDecided(_displays[i]);
@@ -198,8 +233,10 @@ namespace HiddenHarbours.World
         /// piece the wall took away, nor stepping out one the hour put away.</summary>
         private void ShowAsDecided(GameObject piece)
         {
-            bool open = _shown != 0 || !_displays.Contains(piece);
-            bool shut = _shown == 0 || !_closedOnly.Contains(piece);
+            // A piece turned by hand reads the keeper's moment; every other the clock's.
+            int shown = _byHand.Contains(piece) ? _handShown : _shown;
+            bool open = shown != 0 || !_displays.Contains(piece);
+            bool shut = shown == 0 || !_closedOnly.Contains(piece);
             bool outside = _wallShown != 0 || !_onWall.Contains(piece);
             bool want = open && shut && outside;
             if (piece.activeSelf != want) piece.SetActive(want);
@@ -220,6 +257,7 @@ namespace HiddenHarbours.World
         private void OnEnable()
         {
             _sinceCheck = 0f;
+            _keeperSought = false;
             Check();
         }
 
@@ -228,15 +266,50 @@ namespace HiddenHarbours.World
             if (_def == null) return;
             // One bool a frame: the wall comes away the moment he steps in, so the sign must too.
             if (_onWall.Count > 0) ApplyInside(_building != null && _building.IsInside);
+            // The board turns on the frame her hand reaches it, not at the next slow check: two compares a frame.
+            if (_byHand.Count > 0 && GameServices.Clock != null) ApplyHour(GameServices.Clock.HourOfDay);
             _sinceCheck += Time.unscaledDeltaTime;
             if (_sinceCheck < _def.CheckRealSeconds) return;
             _sinceCheck = 0f;
             Check();
         }
 
+        /// <summary>
+        /// Today's turn hours from the keeper's own plan: the hour she reaches the board in each block that turns this
+        /// front's board, plus her reach to the frame her hand is on it. NaN where today has no such block, she is
+        /// away, or nobody keeps the store, so the clock's hour stands. The keeper is looked for once per enable (one
+        /// sweep of the villagers, never per frame); the plan is read every slow check, which costs a walk over her
+        /// day's handful of blocks and allocates nothing.
+        /// </summary>
+        private void RefreshTurnHours()
+        {
+            _turnedOpenAt = float.NaN;
+            _turnedClosedAt = float.NaN;
+            if (_def == null || _def.Keeper == null || _byHand.Count == 0) return;
+            if (_keeper == null && !_keeperSought)
+            {
+                _keeperSought = true;
+                foreach (VillagerRoutine routine in
+                         Object.FindObjectsByType<VillagerRoutine>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+                    if (routine != null && routine.Routine != null && routine.Routine.Npc == _def.Keeper) { _keeper = routine; break; }
+            }
+            if (_keeper == null || !_keeper.IsLiving || _keeper.IsAway) return;
+            RoutinePlan plan = _keeper.Today;
+            if (plan == null) return;
+            float secondsPerGameHour = GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay;
+            for (int block = 0; block < plan.BlockCount; block++)
+            {
+                if (!(plan.DoingAt(block) is NpcStoreBoardActivityDef board) || board.StoreFrontId != _def.Id) continue;
+                float turn = board.TurnHour(plan.ArrivalHour(block, secondsPerGameHour), secondsPerGameHour);
+                if (board.TurnsToOpen) _turnedOpenAt = turn;
+                else _turnedClosedAt = turn;
+            }
+        }
+
         private void Check()
         {
             IGameClock clock = GameServices.Clock;
+            RefreshTurnHours();
             if (clock != null)
             {
                 ApplyHour(clock.HourOfDay);
