@@ -109,22 +109,43 @@ namespace HiddenHarbours.Tests.EditMode.Economy
         }
 
         [Test]
-        public void SpecialOrders_AreSixExistingUnstockedBaits_WithValidCounterAndTerms()
+        public void SpecialOrders_OfferThreeUnstockedBaits_AndRetireTheThreeNowOnTheShelf()
         {
-            var lines = Resources.LoadAll<SpecialOrderLineDef>("SpecialOrders");
-            Assert.That(lines.Select(line => line.ItemId), Is.EquivalentTo(new[]
+            // Six lines were authored; ids are append-only, so all six assets stay. The owner (2026-12-04) moved sea
+            // worm, squid strip and shucked clam onto the St Peters shelf, so those three lines are retired, not offered.
+            var authored = Resources.LoadAll<SpecialOrderLineDef>("SpecialOrders");
+            Assert.That(authored.Select(line => line.ItemId), Is.EquivalentTo(new[]
             {
                 "bait.fish_scrap", "bait.herring", "bait.mackerel", "bait.sea_worm",
                 "bait.shucked_clam", "bait.squid_strip"
             }));
             Assert.That(AssetDatabase.FindAssets("t:SpecialOrderLineDef", new[] { "Assets/_Project/Data" }),
                 Has.Length.EqualTo(6), "Every authored line must be in the discoverable directory.");
-            Assert.That(lines.Select(line => line.Id).Distinct().Count(), Is.EqualTo(6));
+            Assert.That(authored.Select(line => line.Id).Distinct().Count(), Is.EqualTo(6));
+            var retired = authored.Where(line => line.Retired).ToArray();
+            var lines = authored.Where(line => !line.Retired).ToArray();
+            Assert.That(retired.Select(line => line.ItemId), Is.EquivalentTo(new[]
+            {
+                "bait.sea_worm", "bait.shucked_clam", "bait.squid_strip"
+            }));
+            Assert.That(lines.Select(line => line.ItemId), Is.EquivalentTo(new[]
+            {
+                "bait.fish_scrap", "bait.herring", "bait.mackerel"
+            }));
+            Assert.That(SpecialOrderLineDef.OfferedLines(authored).Select(line => line.Id),
+                Is.EqualTo(lines.Select(line => line.Id)), "The counter offers exactly the lines not retired.");
             var baits = Resources.LoadAll<BaitDef>("Catalog").ToDictionary(bait => bait.Id);
             var sellers = Resources.LoadAll<SellerDef>("Sellers").Select(seller => seller.Id).ToArray();
             var shop = AssetDatabase.LoadAssetAtPath<ShopDef>(PilotPath);
             var shelves = Resources.LoadAll<IslandStoreShelvesDef>("IslandSupply/Shelves")
                 .Single(shelf => shelf.SellerId == shop.Spec.SellerId);
+            foreach (var line in retired)
+            {
+                Assert.DoesNotThrow(() => line.BuildLine(), line.Id);
+                Assert.That(line.Bait, Is.SameAs(baits[line.ItemId]));
+                Assert.That(baits[line.ItemId].Catalog.Listed, Is.True, line.Id + " is retired because the shelf stocks it.");
+                Assert.That(shelves.Lines.SelectMany(shelf => shelf.CounterListingIds), Does.Contain(line.ItemId));
+            }
             foreach (var line in lines)
             {
                 Assert.DoesNotThrow(() => line.BuildLine(), line.Id);

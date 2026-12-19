@@ -22,7 +22,7 @@ MonoBehaviour:
   - fish.winter_flounder
   - fish.striped_bass
   Catalog:
-    Listed: 0
+    Listed: 1
     Section: 5
     Sellers:
     - seller.leblancs
