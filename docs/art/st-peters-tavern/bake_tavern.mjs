@@ -53,7 +53,7 @@ export const TAVERN = {
   label: 'St Peters tavern',
   optionsJs: "{era:'plain',shape:'gable',siding:'shingle',body:'greyShingle',roof:'asphaltBrown',size:1.2," +
     "windows:'twoOverTwo',winDensity:0.75,attic:'gable',porch:'none',upperWindows:true,dormers:0,chimneys:1," +
-    "shutters:'none',doorPaint:'red',stovepipe:true,roofPatches:3,weather:0.6}",
+    "shutters:'none',doorPaint:'red',stovepipe:true,roofPatches:3,weather:0.6,entrySteps:'planked'}",
 };
 
 // The new interior pieces, all from the prop rig's own catalogue. Wood and wear chosen to sit with the committed
