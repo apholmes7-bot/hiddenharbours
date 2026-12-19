@@ -1,0 +1,424 @@
+{
+  "id": "vehicle.trike_200",
+  "policy": "../policy.json",
+  "source": "gameplay/vehicles/atvIsoRig.atvPack.gameplay.json",
+  "rig": "atv-pack/atvIsoRig.js",
+  "body": "trike",
+  "options": {},
+  "light": {
+    "lights": [
+      {
+        "id": "lamp.tail",
+        "at": [
+          0,
+          -0.935,
+          0.575
+        ],
+        "face": 342,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "navigation",
+        "colour": "#ff1f1a",
+        "reachM": 1.5,
+        "intensity": 0.45,
+        "when": "running",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.brake",
+        "at": [
+          0,
+          -0.935,
+          0.575
+        ],
+        "face": 342,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "navigation",
+        "colour": "#ff1f1a",
+        "reachM": 3,
+        "intensity": 1.3,
+        "when": "braking",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.reverse",
+        "at": [
+          0,
+          -0.935,
+          0.575
+        ],
+        "face": 342,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "led",
+        "colour": "#fafaff",
+        "reachM": 3,
+        "intensity": 1,
+        "when": "reversing",
+        "castsShadows": false,
+        "fallback": "No dedicated reverse lens. Share lensR surface."
+      },
+      {
+        "id": "lamp.rear_indicator_l",
+        "at": [
+          -0.42,
+          -0.81342421,
+          0.45020013
+        ],
+        "face": 504,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "sodium",
+        "colour": "#ff8529",
+        "reachM": 1.8,
+        "intensity": 1,
+        "when": "signal_l",
+        "castsShadows": false,
+        "fallback": "No dedicated rear_indicator lens. Share rubber surface."
+      },
+      {
+        "id": "lamp.rear_indicator_r",
+        "at": [
+          0.42,
+          -0.81342421,
+          0.45020013
+        ],
+        "face": 576,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "sodium",
+        "colour": "#ff8529",
+        "reachM": 1.8,
+        "intensity": 1,
+        "when": "signal_r",
+        "castsShadows": false,
+        "fallback": "No dedicated rear_indicator lens. Share rubber surface."
+      },
+      {
+        "id": "lamp.low",
+        "at": [
+          0,
+          0.5202385,
+          0.81128005
+        ],
+        "face": 110,
+        "facing": [
+          0,
+          1,
+          0
+        ],
+        "lampType": "led",
+        "colour": "#fafaff",
+        "reachM": 5,
+        "intensity": 1,
+        "when": "low",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.high",
+        "at": [
+          0,
+          0.5202385,
+          0.81128005
+        ],
+        "face": 110,
+        "facing": [
+          0,
+          1,
+          0
+        ],
+        "lampType": "metalHalide",
+        "colour": "#bddbff",
+        "reachM": 9,
+        "intensity": 1,
+        "when": "high",
+        "castsShadows": false
+      },
+      {
+        "id": "lamp.front_indicator_l",
+        "at": [
+          -0.31,
+          0.3856066,
+          0.9306066
+        ],
+        "face": 49,
+        "facing": [
+          0,
+          1,
+          0
+        ],
+        "lampType": "sodium",
+        "colour": "#ff8529",
+        "reachM": 1.8,
+        "intensity": 1,
+        "when": "signal_l",
+        "castsShadows": false,
+        "fallback": "No dedicated front_indicator lens. Share rubber surface."
+      },
+      {
+        "id": "lamp.front_indicator_r",
+        "at": [
+          0.31,
+          0.3856066,
+          0.9306066
+        ],
+        "face": 56,
+        "facing": [
+          0,
+          1,
+          0
+        ],
+        "lampType": "sodium",
+        "colour": "#ff8529",
+        "reachM": 1.8,
+        "intensity": 1,
+        "when": "signal_r",
+        "castsShadows": false,
+        "fallback": "No dedicated front_indicator lens. Share rubber surface."
+      },
+      {
+        "id": "lamp.dash",
+        "at": [
+          0,
+          0.5102385,
+          0.81128005
+        ],
+        "face": 111,
+        "facing": [
+          0,
+          -1,
+          0
+        ],
+        "lampType": "fluorescent",
+        "colour": "#c2d1ba",
+        "reachM": 0.55,
+        "intensity": 1,
+        "when": "ignition",
+        "castsShadows": false,
+        "fallback": "Instrument surface"
+      }
+    ]
+  },
+  "windows": {},
+  "tones": {},
+  "pools": [
+    {
+      "when": "low",
+      "length": 5,
+      "width": 3.6,
+      "offset": [
+        0,
+        0.6802385
+      ],
+      "tones": [
+        "#3d545c",
+        "#5d7b82"
+      ]
+    },
+    {
+      "when": "high",
+      "length": 9,
+      "width": 4.5,
+      "offset": [
+        0,
+        0.6802385
+      ],
+      "tones": [
+        "#3d545c",
+        "#5d7b82"
+      ]
+    }
+  ],
+  "volume": [
+    [
+      -0.6,
+      0.6
+    ],
+    [
+      -0.935,
+      0.9204294
+    ],
+    [
+      0,
+      null
+    ]
+  ],
+  "STATIONS": [
+    {
+      "id": "seat.helm",
+      "type": "seated",
+      "role": "driver",
+      "pos": [
+        0,
+        -0.34,
+        0.76
+      ],
+      "seat_ref": [
+        0,
+        -0.34,
+        0.76
+      ],
+      "hip": [
+        0,
+        -0.17,
+        0.835
+      ],
+      "faces": "+y",
+      "height_above_floor_m": 0.76,
+      "door": null,
+      "stand": [
+        -1.17,
+        -0.34,
+        0
+      ],
+      "visible": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "fit": {
+        "maxHeight": 1.96509968,
+        "allowed": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "preview": "fisher"
+    }
+  ],
+  "steering_wheel": {
+    "grips": [
+      [
+        -0.31,
+        0.36,
+        0.92
+      ],
+      [
+        0.31,
+        0.36,
+        0.92
+      ]
+    ]
+  },
+  "doors": [],
+  "revisions": [],
+  "regularDriver": {
+    "key": "fisher",
+    "head": "regular",
+    "height": 1.76872158,
+    "drop": 0,
+    "fittings": [
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      78,
+      79,
+      80,
+      81,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88
+    ],
+    "original": {
+      "hand_L": 50,
+      "hand_R": 56
+    },
+    "spread": 0,
+    "remaining": {
+      "hand_L": 50,
+      "hand_R": 56
+    },
+    "blocked": false
+  }
+}
