@@ -26,3 +26,38 @@ MonoBehaviour:
     LinesPerState: 1
     StateRows: 2
     AtEach: []
+    FrameNames:
+    - anchor:off
+    - anchor:on
+    - spot:off
+    - spot:on
+    - nav:off
+    - nav:on
+    - inst:off
+    - inst:on
+    - deck:off
+    - deck:on
+    - cabin:off
+    - cabin:on
+    - bilge:off
+    - bilge:on
+    - horn:off
+    - horn:on
+    - wipe:off
+    - wipe:on
+    - vhf:off
+    - vhf:on
+    - hauler:off
+    - hauler:on
+    - glow:off
+    - glow:on
+    - cap
+    Sockets:
+    - {x: 11, y: 17}
+    - {x: 59, y: 17}
+    - {x: 11, y: 46}
+    - {x: 59, y: 46}
+    - {x: 11, y: 75}
+    - {x: 59, y: 75}
+    - {x: 11, y: 104}
+    - {x: 59, y: 104}

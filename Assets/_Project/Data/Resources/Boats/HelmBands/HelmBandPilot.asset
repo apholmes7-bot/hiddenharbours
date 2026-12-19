@@ -19,10 +19,10 @@ MonoBehaviour:
   LeftOfWheel:
   - Kind: 0
     Width: 16
-    Art: {fileID: 0}
+    Art: {fileID: 11400000, guid: 2555e2701d0e426cb0bf6cbe53bd6ecb, type: 2}
   - Kind: 1
-    Width: 154
-    Art: {fileID: 0}
+    Width: 112
+    Art: {fileID: 11400000, guid: eb6542046b1e4e7e970d35823f38ec2b, type: 2}
   - Kind: 2
     Width: 112
     Art: {fileID: 11400000, guid: 3c8becfeec62441ab09aef194e7f4669, type: 2}
@@ -47,8 +47,17 @@ MonoBehaviour:
     Art: {fileID: 11400000, guid: 864bd8ab1989453ca7f0539fe0897e81, type: 2}
   - Kind: 0
     Width: 16
-    Art: {fileID: 0}
+    Art: {fileID: 11400000, guid: 2555e2701d0e426cb0bf6cbe53bd6ecb, type: 2}
   WheelArt: {fileID: 11400000, guid: 27a4f97cdee14ffe91022ffe1f7a4356, type: 2}
+  SwitchBank:
+  - anchor
+  - spot
+  - nav
+  - inst
+  - deck
+  - cabin
+  - bilge
+  - horn
   Dials:
     WindDialFrames: 72
     CompassFrames: 72

@@ -182,10 +182,20 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual(HelmBandGeometry.DriveW, dw, rig + ": the drive keeps the lever window and the gear column");
                 Assert.AreEqual(HelmBandGeometry.WheelW, def.WheelArt.Size.x, rig + ": the wheel");
 
-                // Still rig-drawn until their hosts land (listed in the import's notes).
-                Assert.IsNull(ArtOf(def, HelmBandPieceKind.Cap, out _), rig + ": the caps stay tinted");
-                Assert.IsNull(ArtOf(def, HelmBandPieceKind.Switches, out _), rig + ": the switches wait for their pictograms");
+                Assert.AreEqual("helm_piece.cap", Id(HelmBandPieceKind.Cap, out int capW), rig + ": the end caps");
+                foreach (HelmBandSlot[] side in new[] { def.LeftOfWheel, def.RightOfWheel })
+                    foreach (HelmBandSlot s in side)
+                        if (s.Kind == HelmBandPieceKind.Cap) Assert.IsNotNull(s.Art, rig + ": both end caps draw the art");
+                Assert.AreEqual(HelmBandGeometry.CapW, capW, rig + ": the cap's slot is its art's width");
+                Assert.AreEqual("helm_piece.switches", Id(HelmBandPieceKind.Switches, out int sw), rig + ": the switch bank");
+                Assert.AreEqual(ArtOf(def, HelmBandPieceKind.Switches, out _).Size.x, sw, rig + ": the switches' slot is its art's width");
+                Assert.AreEqual(8, def.SwitchBank.Length, rig + ": a name for each of the bank's eight sockets");
+                Assert.AreEqual(HelmBandController.AnchorSwitch, def.SwitchBank[0], rig + ": the live anchor rocker in the first socket");
+
+                // Still rig-drawn until their hosts land (listed in the hand-back).
                 Assert.IsNull(ArtOf(def, HelmBandPieceKind.SounderPlate, out _), rig + ": the sounder's screen waits for its host");
+                Assert.IsNull(ArtOf(def, HelmBandPieceKind.RadarPlate, out _), rig + ": the radar's screen waits for its host");
+                Assert.IsNull(ArtOf(def, HelmBandPieceKind.GpsPlate, out _), rig + ": the plotter's screen waits for its host");
             }
         }
 
@@ -205,7 +215,7 @@ namespace HiddenHarbours.Tests.EditMode
                         named++;
                         Assert.IsTrue(ctl.ArtShown(i), $"{rig}, piece {i} ({ctl.Piece(i).Kind}): draws its art");
                     }
-                    Assert.AreEqual(5, named, rig + ": the tach, the wheel, the compass, the fuel gauge and the gear column");
+                    Assert.AreEqual(8, named, rig + ": both caps, the switches, the tach, the wheel, the compass, the fuel gauge and the gear column");
                 }
                 finally
                 {

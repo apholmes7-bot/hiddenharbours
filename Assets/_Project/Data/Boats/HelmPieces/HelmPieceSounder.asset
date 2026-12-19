@@ -101,3 +101,19 @@ MonoBehaviour:
     LinesPerState: 1
     StateRows: 1
     AtEach: []
+    FrameNames:
+    - rock:12
+    - rock:24
+    - rock:36
+    - rock:48
+    - rock:60
+    - sand:12
+    - sand:24
+    - sand:36
+    - sand:48
+    - sand:60
+    - mud:12
+    - mud:24
+    - mud:36
+    - mud:48
+    - mud:60

@@ -90,6 +90,18 @@ namespace HiddenHarbours.UI
             Copy(dst, dx + at.x, at.y, p.Sheet, sx, sy, p.Cell.x, p.Cell.y);
         }
 
+        /// <summary>Part <paramref name="part"/>'s frame <paramref name="frame"/> with its top-left at
+        /// (<paramref name="x"/>, <paramref name="y"/>) in the surface: a frame placed by the host (a
+        /// rocker at its socket) rather than at the part's own offset.</summary>
+        public static void PartAt(DrawSurface dst, int x, int y, HelmPieceDef def, int part, int frame, int stateRow)
+        {
+            HelmPiecePart p = def.Parts[part];
+            if (frame < 0) return;
+            frame %= p.Frames;
+            p.CellOrigin(frame, stateRow, out int sx, out int sy);
+            Copy(dst, x, y, p.Sheet, sx, sy, p.Cell.x, p.Cell.y);
+        }
+
         /// <summary>
         /// Copy a <paramref name="w"/>×<paramref name="h"/> cell from <paramref name="sheet"/> (top-down px)
         /// to (<paramref name="dx"/>, <paramref name="dy"/>) in the surface, clipped to both, where the

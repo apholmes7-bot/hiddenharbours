@@ -341,7 +341,7 @@ namespace HiddenHarbours.Tests.PlayMode
                                 int shown = 0;
                                 for (int i = 0; i < _host.BandController.PieceCount; i++)
                                     if (_host.BandController.ArtShown(i)) shown++;
-                                Assert.AreEqual(5, shown, $"{tag}: the tach, wheel, compass, fuel and gear lamps draw from the art");
+                                Assert.AreEqual(8, shown, $"{tag}: both caps, the switches, the tach, wheel, compass, fuel and gear lamps draw from the art");
                             }
                         }
                     }

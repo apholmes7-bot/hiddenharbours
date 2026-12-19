@@ -385,7 +385,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             int si = HelmBandGeometry.IndexOf(ConsoleRigKind.Console, HelmBandPieceKind.Switches);
             Assert.GreaterOrEqual(si, 0, "premise: the console's band has its switch panel");
-            Assert.IsTrue(HelmBandGeometry.TryAnchorHitBox(ConsoleRigKind.Console, out RectInt box),
+            Assert.IsTrue(band.TryAnchorHitBox(out RectInt box),
                           "premise: …with the ANCH switch on it");
             Rect piece = band.PieceRect(si);
             int k = band.K;

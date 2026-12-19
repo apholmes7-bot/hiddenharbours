@@ -50,6 +50,24 @@ namespace HiddenHarbours.Core
                  "lean: this point sits on the clamp); empty = the part has no per-frame pivot.")]
         public Vector2Int[] PivotEach;
 
+        [Tooltip("What each frame shows, by the art record's own index (e.g. anchor:off, anchor:on, cap); " +
+                 "empty = the frames are steps of one value.")]
+        public string[] FrameNames;
+
+        [Tooltip("Where a frame's top-left lands at each socket of a bank (the switch bank's eight), px, " +
+                 "y down; empty = the part has no sockets.")]
+        public Vector2Int[] Sockets;
+
+        /// <summary>The frame named <paramref name="name"/>, or −1 (ordinal compare, no allocation: call
+        /// it on a layout change, not per frame).</summary>
+        public int FrameNamed(string name)
+        {
+            if (FrameNames == null || name == null) return -1;
+            for (int i = 0; i < FrameNames.Length; i++)
+                if (string.Equals(FrameNames[i], name, StringComparison.Ordinal)) return i;
+            return -1;
+        }
+
         /// <summary>Frame <paramref name="frame"/>'s cell origin in the sheet, top-down px, on state row
         /// <paramref name="stateRow"/> (clamped to the rows the sheet has).</summary>
         public void CellOrigin(int frame, int stateRow, out int x, out int y)
