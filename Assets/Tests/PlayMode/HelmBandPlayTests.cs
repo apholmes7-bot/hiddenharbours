@@ -154,7 +154,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(band.PieceCount, Is.EqualTo(HelmBandGeometry.PieceCount(ConsoleRigKind.Cape)));
             for (int i = 0; i < band.PieceCount; i++)
             {
-                bool cap = band.Piece(i).Kind == HelmBandPieceKind.Cap;
+                bool cap = band.Piece(i).Kind == HelmBandPieceKind.Cap && !band.ArtShown(i);
                 Assert.AreEqual(cap, band.TextureOf(i) == null,
                                 $"piece {i} ({band.Piece(i).Kind}): textured, unless it is a tinted cap");
             }
