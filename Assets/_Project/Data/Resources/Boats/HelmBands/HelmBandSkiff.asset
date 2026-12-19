@@ -45,10 +45,10 @@ MonoBehaviour:
   WheelArt: {fileID: 11400000, guid: 27a4f97cdee14ffe91022ffe1f7a4356, type: 2}
   SwitchBank:
   - anchor
+  - deck
   - spot
-  - nav
-  - horn
-  - bilge
+  - cap
+  - cap
   - cap
   - cap
   - cap

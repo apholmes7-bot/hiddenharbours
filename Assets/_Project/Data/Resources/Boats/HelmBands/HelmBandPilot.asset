@@ -51,13 +51,13 @@ MonoBehaviour:
   WheelArt: {fileID: 11400000, guid: 27a4f97cdee14ffe91022ffe1f7a4356, type: 2}
   SwitchBank:
   - anchor
-  - spot
-  - nav
-  - inst
   - deck
-  - cabin
+  - spot
   - bilge
-  - horn
+  - wipe
+  - nav
+  - cabin
+  - inst
   Dials:
     WindDialFrames: 72
     CompassFrames: 72
