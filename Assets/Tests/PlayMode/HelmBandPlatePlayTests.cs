@@ -356,6 +356,51 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
+        /// <summary>
+        /// P8: every helm the fleet draws, as it stands, under way (drive 0.6, heading 40) at 1080p, by day
+        /// and by night: the four console helms' bands with every instrument each can carry, and the
+        /// outboard dory's and the punt's tiller cards. The whole screen is the plate (the game's own
+        /// zoom); the band or the card is cropped from it afterwards. Shot before and after a change to
+        /// the helm art, so the two can be laid side by side.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator P8_EveryHelm_UnderWay_ByDayAndByNight_AtTheGamesZoom()
+        {
+            WharfNightStage.RequireAGraphicsDevice();
+            yield return Stage();
+            foreach ((string file, string tag) in new[]
+                     {
+                         ("ConsoleSkiff", "console"), ("SportSkiff", "sport"), ("LobsterBoat", "novi"),
+                         ("CapeIslander", "cape"), ("DoryOutboard", "dory_outboard"), ("Punt", "punt"),
+                     })
+            {
+                BoatHullDef hull = LoadHull(file);
+                yield return Board(hull, FullKit(hull));
+                Steam(40f, 3f);
+                _relay.DragDrive(0.6f);
+                _relay.EndDrag();
+                yield return SetScreen(P1080);
+                yield return Settle(SettleSeconds);
+                Assert.Greater(_relay.Drive, 0.1f, $"{tag}: under way");
+                bool band = hull.Helm != null;
+                foreach (bool night in new[] { false, true })
+                {
+                    SetNight(night);
+                    yield return null;
+                    yield return null;
+                    Assert.That(_host.CardKind, Is.EqualTo(band ? HelmOverlayHost.HelmCardKind.Band
+                                                                : HelmOverlayHost.HelmCardKind.Tiller), tag);
+                    yield return Shoot("P8", $"{tag}_{P1080.x}x{P1080.y}_{(night ? "night" : "day")}",
+                                       band ? BandRect() : default,
+                                       $"{tag}'s helm under way at drive 0.6, heading 40, " + (night ? "by night" : "by day"));
+                }
+                SetNight(false);
+                _relay.DragDrive(0f);
+                _relay.EndDrag();
+                yield return null;
+            }
+        }
+
         private static void StripArt(HelmBandSlot[] side)
         {
             if (side == null) return;
