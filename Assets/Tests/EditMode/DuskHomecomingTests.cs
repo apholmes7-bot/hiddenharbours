@@ -21,6 +21,8 @@ namespace HiddenHarbours.Tests.EditMode
         private const string ConfigPath = "Assets/_Project/Data/Config/GameConfig.asset";
         private const float DuskFromHour = 19.25f, DuskByHour = 20f;
         private static readonly int[] Seeds = { 0, 1, 4242, 987654321, 12345 };
+        /// <summary>How far from her berth or mooring her helmed harbour moves reach (her first and last harbour marks).</summary>
+        private const float HelmedReachMeters = 25f;
 
         private NpcPotDayDef _def;
         private int _daysPerSeason, _startDayOfYear;
@@ -231,6 +233,12 @@ namespace HiddenHarbours.Tests.EditMode
                 underWay++;
                 bool known = Mathf.Abs(speed - _def.HarbourSpeed) < 1e-3f || Mathf.Abs(speed - _def.CruiseSpeed) < 1e-3f
                              || Mathf.Abs(speed - _def.WorkSpeed) < 1e-3f;
+                // Helmed in harbour she gathers and sheds her way (StPetersBerthingTests): any speed up to harbour
+                // speed, near her berth and mooring only.
+                bool helmed = _def.HelmsAlongside && speed <= Mathf.Max(_def.HarbourSpeed, _def.AsternSpeed) + 1e-3f
+                              && Mathf.Min((pose.Position - _def.BerthPosition).magnitude,
+                                           (pose.Position - _def.MooringPosition).magnitude) < HelmedReachMeters;
+                known |= helmed;
                 Assert.That(known, Is.True, $"{speed} m/s at {HourOf(today, t):0.00} h is one of her Def's speeds");
             }
             Assert.That(underWay, Is.GreaterThan(0));

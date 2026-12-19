@@ -178432,7 +178432,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.MooredBoat
   _owner: {fileID: 11400000, guid: 8a83616f58834b7893e557238988ad7f, type: 2}
-  _headingDegrees: 90
+  _headingDegrees: 270
 --- !u!1 &771979072
 GameObject:
   m_ObjectHideFlags: 0
