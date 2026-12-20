@@ -416,6 +416,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 else { _follow.Target = _anchor; _follow.Smooth = 1000f; _anchor.position = look; }
                 _follow.SetFraming(worldH, 0f);
                 yield return Arrive();
+                yield return WakeCasters(tag);
                 // a tried dial goes in a few frames ahead: the displaced sea's chunks copy the flat
                 // renderer's block once a frame, so a write just before the render reaches only the flat pass
                 if (_set != null)
@@ -709,6 +710,38 @@ namespace HiddenHarbours.Tests.PlayMode
             HideHud();
         }
 
+        // Sun-shadow casters near a fresh view come on a moment after the region and the camera arrive (the
+        // first still after a load caught the creek house with its shadow component still off, the second did
+        // not). Hold the clock and let real frames run until every caster in view is on, or 5 s pass.
+        IEnumerator WakeCasters(string tag)
+        {
+            float waited = 0f;
+            int asleep = AsleepCasters();
+            if (asleep == 0) yield break;
+            Time.timeScale = 1f;
+            while (waited < 5f && (asleep = AsleepCasters()) > 0)
+            {
+                if (_drive != null) _drive();
+                yield return null;
+                waited += Time.unscaledDeltaTime;
+            }
+            _log.AppendLine(string.Format(CultureInfo.InvariantCulture, "  {0}: waited {1:0.00} s for the shadow casters in view, {2} still off", tag, waited, asleep));
+        }
+
+        int AsleepCasters()
+        {
+            Vector3 c = _cam.transform.position;
+            float hh = _cam.orthographicSize, hw = hh * _cam.aspect;
+            int n = 0;
+            foreach (SpriteShadow s in Resources.FindObjectsOfTypeAll<SpriteShadow>())
+            {
+                if (s == null || !s.gameObject.scene.IsValid() || !s.gameObject.activeInHierarchy || s.enabled) continue;
+                Vector3 q = s.transform.position;
+                if (Mathf.Abs(q.x - c.x) <= hw + 6f && Mathf.Abs(q.y - c.y) <= hh + 6f) n++;
+            }
+            return n;
+        }
+
         IEnumerator Arrive()
         {
             Time.timeScale = 1f;
@@ -749,7 +782,38 @@ namespace HiddenHarbours.Tests.PlayMode
                     s.name, Fmt(q), s.isActiveAndEnabled, r != null, r != null && r.enabled, r != null && r.isVisible,
                     r != null && r.forceRenderingOff, r != null ? r.sortingOrder : 0,
                     r != null && r.sharedMaterial != null ? r.sharedMaterial.name : "-", col.a, s.Quiet));
+                if (!s.isActiveAndEnabled) _log.AppendLine("      path " + PathOf(s.transform) + " compEnabled " + s.enabled);
             }
+            // every other shadow-ish behaviour and renderer in view, active or not
+            foreach (MonoBehaviour mb in Resources.FindObjectsOfTypeAll<MonoBehaviour>())
+            {
+                if (mb == null || mb is SpriteShadow || !mb.gameObject.scene.IsValid()) continue;
+                string tn = mb.GetType().Name;
+                if (tn.IndexOf("Shadow", System.StringComparison.OrdinalIgnoreCase) < 0 && tn.IndexOf("Shade", System.StringComparison.OrdinalIgnoreCase) < 0) continue;
+                Vector3 q = mb.transform.position;
+                bool near = Mathf.Abs(q.x - c.x) <= hw + 12f && Mathf.Abs(q.y - c.y) <= hh + 12f;
+                if (!near && q.sqrMagnitude > 1f) continue;
+                _log.AppendLine(string.Format(CultureInfo.InvariantCulture, "    other {0} on '{1}' at {2} activeAndEnabled {3}",
+                    tn, PathOf(mb.transform), Fmt(q), mb.isActiveAndEnabled));
+            }
+            foreach (Renderer rr in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            {
+                if (rr == null || !rr.enabled) continue;
+                string nm = rr.gameObject.name;
+                if (nm.IndexOf("hadow", System.StringComparison.OrdinalIgnoreCase) < 0 && nm.IndexOf("hade", System.StringComparison.OrdinalIgnoreCase) < 0) continue;
+                Bounds b = rr.bounds;
+                if (Mathf.Abs(b.center.x - c.x) > hw + b.extents.x || Mathf.Abs(b.center.y - c.y) > hh + b.extents.y) continue;
+                _log.AppendLine(string.Format(CultureInfo.InvariantCulture, "    renderer '{0}' {1} visible {2} bounds {3} size {4} mat '{5}' order {6}",
+                    PathOf(rr.transform), rr.GetType().Name, rr.isVisible, Fmt(b.center), Fmt(b.size),
+                    rr.sharedMaterial != null ? rr.sharedMaterial.name : "-", rr.sortingOrder));
+            }
+        }
+
+        static string PathOf(Transform t)
+        {
+            string p = t.name;
+            for (Transform u = t.parent; u != null; u = u.parent) p = u.name + (u.gameObject.activeSelf ? "" : "(off)") + "/" + p;
+            return p;
         }
 
         void Freeze(bool on)

@@ -69,8 +69,8 @@ Material:
     - _CapAgeStrength: 1
     - _DepthBandDitherWin: 0.5
     - _PondDepthSoftening: 0.75
-    - _PondShadowRelief: 0.56
-    - _PondShadowWeather: 3
+    - _PondShadowRelief: 0.15
+    - _PondShadowWeather: 1
     - _CreekShadowKeep: 0.62
     - _PondRainShadowKeep: 0.52
     - _PondRainShadowReach: 0.1
