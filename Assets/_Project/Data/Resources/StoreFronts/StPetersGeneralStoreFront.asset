@@ -20,6 +20,7 @@ MonoBehaviour:
   CheckRealSeconds: 1
   NightSortingOrder: 32765
   Material: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  Keeper: {fileID: 11400000, guid: 5b26b6a8c5154f86b2ea4b17e2511e1f, type: 2}
   Pieces:
   - Id: front.sign
     Sprite: {fileID: 21300000, guid: a4488824e8d24e93a6c2c79e61758f21, type: 3}
@@ -69,6 +70,7 @@ MonoBehaviour:
     GlowRangeMetres: 1.25
     GlowIntensity: 1
     NightSprite: {fileID: 0}
+    ByKeepersHand: 1
   - Id: front.bucket_stand
     Sprite: {fileID: 21300000, guid: 6ba0fa475b584396b4a696283e331a38, type: 3}
     Offset: {x: 2.25, y: -4.972}
@@ -81,6 +83,7 @@ MonoBehaviour:
     GlowRangeMetres: 1.25
     GlowIntensity: 1
     NightSprite: {fileID: 0}
+    ByKeepersHand: 1
   - Id: front.buoy_rack
     Sprite: {fileID: 21300000, guid: fe39f2f9f1c54dab8fbadd78a9869814, type: 3}
     Offset: {x: -4.05, y: -5.622}
@@ -93,6 +96,7 @@ MonoBehaviour:
     GlowRangeMetres: 1.25
     GlowIntensity: 1
     NightSprite: {fileID: 0}
+    ByKeepersHand: 1
   - Id: front.aframe_open
     Sprite: {fileID: 21300000, guid: 169e0c24c08f4661a480cdca51c33874, type: 3}
     Offset: {x: -1.375, y: -4.59375}
@@ -105,6 +109,7 @@ MonoBehaviour:
     GlowRangeMetres: 1.25
     GlowIntensity: 1
     NightSprite: {fileID: 0}
+    ByKeepersHand: 1
   - Id: front.aframe_closed
     Sprite: {fileID: 21300000, guid: 2cd82100f9104ac692f5939375a53e23, type: 3}
     Offset: {x: -1.375, y: -4.59375}
@@ -118,3 +123,4 @@ MonoBehaviour:
     GlowIntensity: 1
     NightSprite: {fileID: 0}
     OnlyWhileClosed: 1
+    ByKeepersHand: 1

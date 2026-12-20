@@ -1,0 +1,5 @@
+{
+  "Type": "HiddenHarbours.World.NpcStoreBoardActivityDef",
+  "Guid": "47ee3064efb84fe09e0516699ac204bf",
+  "Id": "npc_activity.store_board_open"
+}

@@ -226,7 +226,7 @@ namespace HiddenHarbours.Tests.EditMode
             // (bake_tavern_door.mjs proves the rig re-bakes them unchanged before it writes a frame).
             var pinned = new Dictionary<string, string>
             {
-                [""] = "5996c5ff3987df230b07a7e6129f54d59ae56fe49ef9ff939bd8f513060f90be",
+                [""] = "a63ad7ea6f28a9391b0fcf41888f2c159ae79ce168402529cc05a24a8ba7a411",   // 12-19: the doorstep planked; the door's own rect is untouched (bake_tavern_door.mjs --check)
                 ["_mask"] = "feb55166cb01b73a49678f52f21292d482758664a21c68020bb470c0b4565220",
                 ["_normal"] = "b19c6ee3412fdbfd07705f5b97c1de62257cb9fd3da2ac1448324c820059607a",
                 ["_emit"] = "aac070ce9bda59ec209cee4db7e54da311bf61bfa63651464f6945ab052d0d05",
