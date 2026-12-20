@@ -67,9 +67,27 @@ namespace HiddenHarbours.Art
 
         public static bool InEvening(float hour, float until) => hour >= 12f && hour < until;
 
+#if UNITY_EDITOR
+        /// <summary>Optional Hard Winter day for filming this scene's decorations only.</summary>
+        public int? WinterDayForCapture { get; set; }
+#endif
+
+        public bool ShouldDecorate
+        {
+            get
+            {
+#if UNITY_EDITOR
+                if (WinterDayForCapture.HasValue)
+                    return GameServices.Config != null && GameServices.Clock != null &&
+                        GameServices.Config.IsFestive(Season.HardWinter, WinterDayForCapture.Value);
+#endif
+                return GameServices.Festive;
+            }
+        }
+
         void LateUpdate()
         {
-            bool active = GameServices.Festive;
+            bool active = ShouldDecorate;
             if (!active && !_built) return;
             if (!active) { Clear(); return; }
             if (!_built) Build(GameServices.Config);
@@ -118,27 +136,36 @@ namespace HiddenHarbours.Art
             _softness = config.FestiveMaterial.GetFloat("_EmitGateSoftness");
             _block = new MaterialPropertyBlock();
             var sites = new Dictionary<(string, int), IFestiveSite>();
+            var vessels = new Dictionary<string, Transform>();
             foreach (var root in gameObject.scene.GetRootGameObjects())
+            {
                 foreach (var site in root.GetComponentsInChildren<IFestiveSite>(true))
+                {
                     sites[(site.Ground.name, site.Facing)] = site;
+                    // The green uses the building's origin independent of its facing.
+                    sites[(site.Ground.name, -1)] = site;
+                }
+                foreach (var vessel in root.GetComponentsInChildren<IVesselWay>())
+                    if (vessel is Component body) vessels[body.name] = body.transform;
+            }
             foreach (var p in _layout.pieces)
             {
                 Transform host;
                 SpriteRenderer surface = null;
                 IVesselWay way = null;
-                if (p.slot == "boat" || p.slot == "green")
+                if (p.slot == "boat")
                 {
-                    var mark = GameObject.Find(p.host);
-                    if (!mark || mark.scene != gameObject.scene) continue;
-                    host = mark.transform;
-                    if (p.slot == "boat" && !mark.TryGetComponent(out way)) continue;
+                    if (!vessels.TryGetValue(p.host, out host) || !host.TryGetComponent(out way)) continue;
                 }
                 else
                 {
                     if (!sites.TryGetValue((p.host, p.face), out var site)) continue;
                     host = site.Ground;
-                    surface = p.slot == "shell" ? site.ShellRenderer : site.RoomRenderer;
-                    if (!surface) continue;
+                    if (p.slot != "green")
+                    {
+                        surface = p.slot == "shell" ? site.ShellRenderer : site.RoomRenderer;
+                        if (!surface) continue;
+                    }
                 }
                 var root = new GameObject("Midwinter " + p.slot);
                 root.transform.position = host.position + new Vector3(p.footX, p.footY) / _layout.ppu;

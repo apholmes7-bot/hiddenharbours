@@ -18,7 +18,6 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var previousConfig = GameServices.Config;
             var previousClock = GameServices.Clock;
-            var previousPin = GameServices.FestiveWinterDayForCapture;
             var root = new GameObject("FestiveCaptureClock");
             var config = ScriptableObject.CreateInstance<GameConfig>();
             try
@@ -29,18 +28,19 @@ namespace HiddenHarbours.Tests.EditMode
                 GameServices.Clock = clock;
                 GameServices.Config = config;
                 double seconds = clock.TotalSeconds;
-                GameServices.FestiveWinterDayForCapture = 14;
-                Assert.IsTrue(GameServices.Festive);
+                var lights = root.AddComponent<FestiveLights>();
+                lights.WinterDayForCapture = 14;
+                Assert.IsTrue(lights.ShouldDecorate);
+                Assert.IsFalse(GameServices.Festive);
                 Assert.AreEqual(seconds, clock.TotalSeconds);
                 Assert.AreEqual(Season.HighSummer, clock.Season);
-                GameServices.FestiveWinterDayForCapture = 19;
-                Assert.IsFalse(GameServices.Festive);
-                GameServices.FestiveWinterDayForCapture = null;
-                Assert.IsFalse(GameServices.Festive);
+                lights.WinterDayForCapture = 19;
+                Assert.IsFalse(lights.ShouldDecorate);
+                lights.WinterDayForCapture = null;
+                Assert.IsFalse(lights.ShouldDecorate);
             }
             finally
             {
-                GameServices.FestiveWinterDayForCapture = previousPin;
                 GameServices.Config = previousConfig;
                 GameServices.Clock = previousClock;
                 Object.DestroyImmediate(root);

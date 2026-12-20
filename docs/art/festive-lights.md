@@ -16,6 +16,6 @@ The homes table in the rig names the placed ground pivot, InteriorFrame facing, 
 
 ## Filming
 
-In an editor PlayMode harness, set `GameServices.FestiveWinterDayForCapture = 14` after loading. Clear it with `null` in teardown. The override selects only the day used to dress the buildings. The hour, snow, NPC routines and tides still follow the game. Outside the configured interval, for example day 19, the decorations come down. Allow five frames after each change and give the tavern lamps their usual real-time check.
+In an editor PlayMode harness, set `driver.WinterDayForCapture = 14` on the loaded scene's `FestiveLights` component. Clear it with `null` in teardown. The override selects only the day used to dress that scene. The hour, snow, NPC routines and tides still follow the game. Outside the configured interval, for example day 19, the decorations come down. Allow five frames after each change and give the tavern lamps their usual real-time check.
 
 For the full clock-driven camera test, set `HH_FESTIVE_PLATES` to an output directory, redirect the save with `HH_TEST_RUN_SAVE` and run PlayMode filter `TavernBandPlatePlayTests.FestiveStreet` with graphics. It seeks Hard Winter 14 via PlateCalendar. Use 21.5 for the warm facade and 22 for the band. The test also times sixteen alternating blocks of 36 frames at 22, with the driver and mounts disabled together for the baseline. Set `HH_FESTIVE_TIMING_ONLY=1` for the summer lock and cost pass alone.
