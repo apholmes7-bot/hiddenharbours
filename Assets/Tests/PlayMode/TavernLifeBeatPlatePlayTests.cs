@@ -243,6 +243,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 // Exercise each choice through the live rotation, keeping Eileen,
                 // her seat and the game camera fixed. The empty turn is the old rest.
                 var original = seat.Rotation.Clips;
+                int cadence = seat.Rotation.SipEveryTurns;
+                seat.Rotation.SipEveryTurns = 0;
                 try
                 {
                     uint seed = FigureKeyHash.Of(sitter.Routine.Npc.Id);
@@ -277,7 +279,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         }
                     }
                 }
-                finally { seat.Rotation.Clips = original; }
+                finally { seat.Rotation.Clips = original; seat.Rotation.SipEveryTurns = cadence; }
                 yield break;
             }
             double[] sitTimes = { 0.02, sitSeconds * 0.35, sitSeconds * 0.7, sitSeconds + 0.3 };
@@ -556,6 +558,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     var figure = v.GetComponentInChildren<IsoCharacterFigureRenderer>();
                     Assert.IsNotNull(figure);
                     var props = v.GetComponent<CharacterFigurePresenter>().ClipProps;
+                    if (label == "table") Assert.AreEqual(1, props?.DrawnCount, $"{v.name} at second {i}");
                     report.AppendFormat(" {0}/{1}/{2}", figure.DrawnStateKey, figure.DrawnFrame, props?.DrawnCount ?? 0);
                 }
                 report.AppendLine();

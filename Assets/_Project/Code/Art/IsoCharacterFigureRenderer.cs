@@ -214,6 +214,7 @@ namespace HiddenHarbours.Art
         /// </summary>
         public struct Life
         {
+            public ClipPropSurface PropSurface;
             /// <summary>True when <see cref="Target"/> names something to look at.</summary>
             public bool HasTarget;
 
@@ -938,12 +939,15 @@ namespace HiddenHarbours.Art
             if (!sameClip || RequestedFrame != frame) composed = SampleLook(clip, drawn, life);
 
             bool rowing = life.Rowing && _rowSolver != null && _rowSolver.IsUsable;
+            var surface = life.PropSurface;
+            bool tableMoved = surface.DrinkRestState != _drawnSurface.DrinkRestState ||
+                              surface.SetDownAt != _drawnSurface.SetDownAt || surface.RiseMetres != _drawnSurface.RiseMetres;
             bool rowMoved = rowing != _drawnRowing || (rowing && RowTargetsMoved(in life.Row, in _drawnRow));
             // A helm blend re-poses every call it runs, and once more on the call it ends, so the last
             // blended frame is never left standing.
             bool blending = life.Blend && life.BlendWeight < 1f && _blendFrom != null;
             if (!sameClip || DrawnFrame != drawn || _lookYaw != _drawnYaw || _lookPitch != _drawnPitch || rowMoved
-                || blending || _drawnBlending)
+                || tableMoved || blending || _drawnBlending)
             {
                 if (!composed) CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight);
                 if (_lookYaw != 0d || _lookPitch != 0d)
@@ -967,6 +971,9 @@ namespace HiddenHarbours.Art
                     FigurePoseBlend.BlendLocal(_blendFrom, _world, _def.Bones, life.BlendWeight, _blendOut);
                     System.Array.Copy(_blendOut, _world, _world.Length);
                 }
+                _drawnSurface = surface;
+                if (surface.TryDrinkAt(_def, stateKey, drawn, out _, out var grip, out bool reach) && reach)
+                    _rowSolver.ReachRightTool(_world, grip.Position);
                 _drawnBlending = blending;
                 _drawnBlendWeight = blending ? life.BlendWeight : 1f;
                 System.Array.Copy(_world, _drawnWorld, _world.Length);
@@ -1015,6 +1022,7 @@ namespace HiddenHarbours.Art
 
         // The rowing solve (RowingPoseSolver), bound to the skin's bones in ReadBindMesh, and the
         // targets the drawn mesh was solved onto.
+        private ClipPropSurface _drawnSurface;
         private RowingPoseSolver _rowSolver;
         private bool _drawnRowing;
         private RowingPoseSolver.Targets _drawnRow;

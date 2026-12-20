@@ -85,6 +85,7 @@ namespace HiddenHarbours.World
         {
             SortRungs = DrinkSortRungs,
             DrinkRestState = DrinkRestState,
+            SipState = Rotation?.SipState,
             SetDown = Table,
             SetDownAt = SetDownAt,
             RiseMetres = TableRiseMetres,

@@ -91,10 +91,11 @@ namespace HiddenHarbours.Art
             {
                 Resolve(figure.SkinDef, figure.DrawnStateKey);
                 // One renderer for the place setting, including on turns with no clip props.
-                if (surface.TryDrink(figure.SkinDef, out var vessel, out var rest))
+                if (surface.TryDrinkAt(figure.SkinDef, figure.DrawnStateKey, figure.DrawnFrame,
+                                       out var vessel, out var drinkKey, out _))
                 {
                     Piece drink = Ensure(vessel, figure);
-                    if (drink != null && drink.Renderer.Mount(figure, rest.Position, rest.Rotation))
+                    if (drink != null && drink.Renderer.Mount(figure, drinkKey.Position, drinkKey.Rotation))
                     {
                         drink.Drawn = true;
                         drink.SetDownSorted = surface.SortRungs != 0;

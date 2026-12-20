@@ -703,6 +703,8 @@ namespace HiddenHarbours.Art
                 frame = gestureFrame;
                 _workProp = null;
             }
+            if (stand is ICharacterFigureClipPropStand station && config != null && config.MeshHandToolInHand)
+                station.TryGetClipPropSurface(out life.PropSurface);
             BlendBeatClipChange(inBeat, stateKey, now, config, ref life);
             if (!_ashoreFigure.SetPose(stateKey, frame, life))
             {
