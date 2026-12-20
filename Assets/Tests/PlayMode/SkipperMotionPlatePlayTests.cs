@@ -85,7 +85,30 @@ namespace HiddenHarbours.Tests.PlayMode
             var walk = boats.LandingWalkOf(DefId);
             var skipper = hull.GetComponentInChildren<IsoCharacterSprite>(true);
             var presenter = skipper.GetComponent<CharacterFigurePresenter>();
-            double ladder = Find(plan, NpcLandingStep.Carrying, true);
+            if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-landingStrip") >= 0)
+            {
+                int index = 0;
+                for (double t = plan.StartSeconds; t < plan.EndSeconds; )
+                {
+                    var moment = plan.MomentAt(t);
+                    clock.SeekTo(t);
+                    yield return Settle();
+                    if (moment.OnLadder)
+                    {
+                        Assert.IsFalse(walk.InHands.enabled);
+                        Assert.AreEqual(moment.Step == NpcLandingStep.Climbing, walk.AtLadderTop.enabled);
+                    }
+                    bool near = moment.OnLadder || !moment.Ashore || moment.Velocity == Vector2.zero;
+                    var person = moment.Ashore ? walk.FigureCharacter.GetComponent<CharacterFigurePresenter>() : presenter;
+                    Grab("trip", index, moment.Ashore ? walk.Position : (Vector2)skipper.transform.position, person, true);
+                    Debug.Log($"[landing] {index++} {t - plan.StartSeconds:F1}s {moment.Step} ladder={moment.OnLadder} " +
+                              $"top={def.LandingRoute[0]} feet={(moment.Ashore ? walk.Position : (Vector2)presenter.Figure.FacetTransform.position)} " +
+                              $"water={GameServices.Environment.WaterLevelAt(t):F2}");
+                    t += near && moment.Step != NpcLandingStep.Selling ? 1 : 4;
+                }
+                yield break;
+            }
+            double ladder = Find(plan, NpcLandingStep.Climbing, true);
             double set = Find(plan, NpcLandingStep.SettingDown, false);
             double lift = Find(plan, NpcLandingStep.Lifting, false);
             bool deckOnly = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-checkLift") >= 0;
@@ -122,7 +145,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 var extra = new NpcPotLandingWalk(sample, hull.Owner.Skipper, null, null, null, skipper.transform.position.z);
                 try
                 {
-                    double first = Find(route, NpcLandingStep.Carrying, true) + sample.LadderSeconds;
+                    double first = Find(route, NpcLandingStep.Climbing, true) + sample.LadderSeconds + sample.CrateLiftSeconds;
                     for (int i = 0; i < 16; i++)
                     {
                         double time = first + i * 0.125;
@@ -169,7 +192,7 @@ namespace HiddenHarbours.Tests.PlayMode
             throw new AssertionException("Missing " + step);
         }
 
-        void Grab(string shot, int frame, Vector2 feet, CharacterFigurePresenter presenter)
+        void Grab(string shot, int frame, Vector2 feet, CharacterFigurePresenter presenter, bool wide = false)
         {
             var camera = _stage.Camera;
             var figure = presenter?.AshoreFigure ?? presenter?.Figure;
@@ -179,7 +202,7 @@ namespace HiddenHarbours.Tests.PlayMode
             camera.Render();
             var prev = RenderTexture.active;
             RenderTexture.active = camera.targetTexture;
-            int size = Mathf.Min(_stage.Height, Mathf.RoundToInt(_stage.Height * 1.6f / camera.orthographicSize));
+            int size = Mathf.Min(_stage.Height, Mathf.RoundToInt(_stage.Height * (wide ? 3.5f : 1.6f) / camera.orthographicSize));
             var tex = new Texture2D(size, size, TextureFormat.RGBAFloat, false, true);
             tex.ReadPixels(new Rect((_stage.Width-size)/2, (_stage.Height-size)/2, size, size), 0, 0);
             RenderTexture.active = prev;

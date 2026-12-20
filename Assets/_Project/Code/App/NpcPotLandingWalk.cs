@@ -38,7 +38,7 @@ namespace HiddenHarbours.App
 
         public bool TryGetFigureClip(out CharacterClip clip, out float progress)
         {
-            clip = Step == NpcLandingStep.Carrying ? CharacterClip.LadderUp : CharacterClip.LadderDown;
+            clip = Step == NpcLandingStep.Climbing ? CharacterClip.LadderUp : CharacterClip.LadderDown;
             progress = _ladderProgress;
             return _onLadder;
         }
@@ -49,6 +49,7 @@ namespace HiddenHarbours.App
         public Vector2 Position => _figure.position;
         /// <summary>The crate in her hands ashore; disabled when her hands are empty.</summary>
         public SpriteRenderer InHands => _inHands;
+        public SpriteRenderer AtLadderTop { get; }
         /// <summary>The step last drawn.</summary>
         public NpcLandingStep Step { get; private set; }
         public int GradeCount => _atCounter.Length;
@@ -86,6 +87,22 @@ namespace HiddenHarbours.App
             _inHands.enabled = false;
             _load = new SkipperCrate(def, _iso, _inHands);
 
+            // A sibling of the walker. Its foot is the first grounded frame of the lift, in
+            // wharf space, independent of the tide, the moving hull and the climbing figure.
+            var waiting = new GameObject("CrateAtLadderTop");
+            waiting.transform.SetParent(_root.transform, false);
+            AtLadderTop = waiting.AddComponent<SpriteRenderer>();
+            AtLadderTop.enabled = false;
+            AtLadderTop.sprite = NpcPotDeck.CrateFacing(def, NpcPotLanding.WharfLiftHeading);
+            var lift = def.LandingAnchors != null ? def.LandingAnchors.LoadFor("crateLift") : null;
+            float reach = lift?.Frames != null && lift.Frames.Length > 0 ? lift.Frames[0].Centre.y : def.HeldCrateSize.x;
+            Vector2 top = def.LandingRoute != null && def.LandingRoute.Length > 0 ? def.LandingRoute[0] : def.BerthPosition;
+            Vector2 foot = top + Vector2.right * reach;
+            waiting.transform.position = new Vector3(foot.x, foot.y, z);
+            if (def.DeckCrateFootprintMeters.x > 0f)
+                waiting.transform.localScale = Vector3.one * (def.HeldCrateSize.x / def.DeckCrateFootprintMeters.x);
+            AtLadderTop.sortingOrder = OrderAt(foot.y);
+
             int grades = (def.GradeBreaksMm != null ? def.GradeBreaksMm.Length : 0) + 1;
             _atCounter = new SpriteRenderer[grades];
             Vector2 counter = def.LandingRoute != null && def.LandingRoute.Length > 0
@@ -121,6 +138,7 @@ namespace HiddenHarbours.App
             bool ashore = landingNow && moment.Ashore;
             _onLadder = ashore && moment.OnLadder;
             _ladderProgress = moment.Step01;
+            AtLadderTop.enabled = _onLadder && moment.WharfCrate >= 0 && AtLadderTop.sprite != null;
             _iso.HoldSpeed(ashore ? moment.Velocity.magnitude : 0f);
 
             _load.Tick(moment, now, ashore && moment.Crate >= 0);
@@ -130,10 +148,10 @@ namespace HiddenHarbours.App
                 if (moment.OnLadder && _hull != null && _def.LandingRoute.Length > 0)
                 {
                     // The foot of the ladder is her rail where the hull is drawn (she rides the tide); the
-                    // top is the wharf. Up with a crate, down without.
+                    // top is the wharf. Her hands are free in both directions.
                     Vector2 foot = _hull.TransformPoint(new Vector3(_def.StepAshoreLocalMeters.x, _def.StepAshoreLocalMeters.y, 0f));
                     Vector2 top = _def.LandingRoute[0];
-                    at = moment.Step == NpcLandingStep.Carrying ? Vector2.Lerp(foot, top, moment.Step01)
+                    at = moment.Step == NpcLandingStep.Climbing ? Vector2.Lerp(foot, top, moment.Step01)
                                                                : Vector2.Lerp(top, foot, moment.Step01);
                 }
                 Vector3 p = _figure.position;
@@ -143,11 +161,6 @@ namespace HiddenHarbours.App
                 _body.sortingOrder = OrderAt(at.y);
                 bool holding = moment.Crate >= 0 && _inHands.sprite != null;
                 // Walking away from the camera the crate is in front of her, so her back hides it.
-                if (moment.OnLadder)
-                {
-                    _inHands.transform.localPosition = _def.CrateCarryOffsetMeters;
-                    _inHands.sprite = _def.LandingCrateSprite;
-                }
                 bool away = heading < 90f || heading > 270f;
                 if (holding) _inHands.sortingOrder = _body.sortingOrder + (away ? -1 : 1);
                 if (_inHands.enabled != holding) _inHands.enabled = holding;

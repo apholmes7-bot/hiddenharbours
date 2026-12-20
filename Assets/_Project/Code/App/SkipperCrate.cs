@@ -46,8 +46,8 @@ namespace HiddenHarbours.App
                 return;
             }
             _heading = moment.HeadingDegrees;
-            string key = moment.Step == NpcLandingStep.Lifting ? "crateLift"
-                : moment.Step == NpcLandingStep.SettingDown ? "crateSetDown"
+            string key = moment.Step is NpcLandingStep.Lifting or NpcLandingStep.LiftingOnWharf ? "crateLift"
+                : moment.Step is NpcLandingStep.SettingDown or NpcLandingStep.SettingAtRail ? "crateSetDown"
                 : moment.Velocity.sqrMagnitude > 0f ? "carryCrateWalk" : "carryCrateIdle";
             _track = _def.LandingAnchors.LoadFor(key);
             if (_track == null) return;

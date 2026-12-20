@@ -64,7 +64,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreSame(_hull.Owner.Skipper.Skin, walk.FigureCharacter.Visual.Skin);
             AssertDeckStancePose(aboard);
 
-            double up = plan.StartSeconds + 2 * _def.DeckWalkSeconds + _def.CrateLiftSeconds;
+            double up = plan.StartSeconds + 2 * _def.DeckWalkSeconds + _def.CrateLiftSeconds + _def.CrateSetDownSeconds;
             double down = plan.EndSeconds - _def.DeckWalkSeconds - _def.LadderSeconds;
             foreach (double start in new[] { up, down })
             {
@@ -74,6 +74,14 @@ namespace HiddenHarbours.Tests.PlayMode
                     yield return At(t);
                     var moment = plan.MomentAt(t);
                     Assert.IsTrue(moment.OnLadder);
+                    Assert.IsFalse(walk.InHands.enabled);
+                    Assert.IsFalse(_boats.DeckOf(_def.Id).InHand.enabled);
+                    Assert.AreEqual(start == up, walk.AtLadderTop.enabled);
+                    if (start == up)
+                    {
+                        Assert.AreEqual(_def.LandingRoute[0].y, walk.AtLadderTop.transform.position.y, 0.001f);
+                        Assert.Greater(walk.AtLadderTop.transform.position.x, _def.LandingRoute[0].x);
+                    }
                     Assert.IsTrue(walk.IsAshore);
                     var expectedClip = start == up ? CharacterClip.LadderUp : CharacterClip.LadderDown;
                     string key = CharacterClipStateMap.StateKeyFor(expectedClip);
@@ -87,14 +95,18 @@ namespace HiddenHarbours.Tests.PlayMode
                     int expectedFrame = Mathf.Clamp(Mathf.FloorToInt(moment.Step01 * skinClip.FrameCount), 0, skinClip.FrameCount - 1);
                     Assert.AreEqual(expectedFrame, ashore.AshoreFigure.RequestedFrame);
                     Vector2 foot = _hull.transform.TransformPoint(_def.StepAshoreLocalMeters);
-                    Vector2 expected = moment.Step == NpcLandingStep.Carrying
+                    Vector2 expected = moment.Step == NpcLandingStep.Climbing
                         ? Vector2.Lerp(foot, _def.LandingRoute[0], moment.Step01)
                         : Vector2.Lerp(_def.LandingRoute[0], foot, moment.Step01);
                     Assert.That((walk.Position - expected).magnitude, Is.LessThan(0.01f));
                 }
             }
 
-            yield return At(up + _def.LadderSeconds + 1.0);
+            yield return At(up + _def.LadderSeconds + _def.CrateLiftSeconds / 2);
+            AssertMesh(ashore, "crateLift", true);
+            Assert.IsFalse(walk.AtLadderTop.enabled);
+            Assert.IsTrue(walk.InHands.enabled);
+            yield return At(up + _def.LadderSeconds + _def.CrateLiftSeconds + 1.0);
             AssertMesh(ashore, "carryCrateWalk", true);
             Assert.That(walk.FigureCharacter.Speed, Is.EqualTo(_def.LandingWalkSpeed).Within(0.001f));
             Assert.IsTrue(walk.InHands.enabled);
@@ -161,7 +173,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             var plan = _boats.LandingOf(_def.Id);
             var walk = _boats.LandingWalkOf(_def.Id);
-            double onWharf = plan.StartSeconds + 2 * _def.DeckWalkSeconds + _def.CrateLiftSeconds + _def.LadderSeconds + 1.0;
+            double onWharf = plan.StartSeconds + 2 * _def.DeckWalkSeconds + _def.CrateLiftSeconds + _def.CrateSetDownSeconds + _def.LadderSeconds + _def.CrateLiftSeconds + 1.0;
             yield return At(onWharf);
             var ashore = walk.FigureCharacter.GetComponent<CharacterFigurePresenter>();
             AssertMesh(ashore, "carryCrateWalk", true);
@@ -191,7 +203,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var plan = _boats.LandingOf(_def.Id);
             var walk = _boats.LandingWalkOf(_def.Id);
             walk.FigureCharacter.Configure(visual);
-            yield return At(plan.StartSeconds + 2 * _def.DeckWalkSeconds + _def.CrateLiftSeconds + _def.LadderSeconds + 1.0);
+            yield return At(plan.StartSeconds + 2 * _def.DeckWalkSeconds + _def.CrateLiftSeconds + _def.CrateSetDownSeconds + _def.LadderSeconds + _def.CrateLiftSeconds + 1.0);
             AssertSprite(walk.FigureCharacter.GetComponent<CharacterFigurePresenter>());
             Assert.AreEqual(CharacterGait.Walk, walk.FigureCharacter.Gait);
         }
@@ -215,7 +227,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var walk = _boats.LandingWalkOf(_def.Id);
             walk.FigureCharacter.Configure(visual);
             var plan = _boats.LandingOf(_def.Id);
-            double ladder = plan.StartSeconds + 2 * _def.DeckWalkSeconds + _def.CrateLiftSeconds + _def.LadderSeconds * 0.5;
+            double ladder = plan.StartSeconds + 2 * _def.DeckWalkSeconds + _def.CrateLiftSeconds + _def.CrateSetDownSeconds + _def.LadderSeconds * 0.5;
             yield return At(ladder);
             var ashore = walk.FigureCharacter.GetComponent<CharacterFigurePresenter>();
             AssertSprite(ashore);

@@ -327,7 +327,7 @@ namespace HiddenHarbours.App
                     velocity = new Vector2(Vector2.Dot(at.Velocity, NpcPotDay.Starboard(_def.BerthHeadingDegrees)),
                                            Vector2.Dot(at.Velocity, NpcPotDay.Along(_def.BerthHeadingDegrees)));
                     held = null;
-                    if (at.Crate >= 0 && (at.Step == NpcLandingStep.Carrying || at.Step == NpcLandingStep.Lifting))
+                    if (at.Crate >= 0 && (at.Step == NpcLandingStep.Carrying || at.Step == NpcLandingStep.Lifting || at.Step == NpcLandingStep.SettingAtRail))
                     {
                         loadMoment = at;
                         carried = _def.LandingCrateSprite;
