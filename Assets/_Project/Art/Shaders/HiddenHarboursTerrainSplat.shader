@@ -492,6 +492,9 @@ Shader "HiddenHarbours/TerrainSplat"
                     TSA_GroundWeights(weightWP, weightWPX, TSA_WarpUV(weightWPX, weightUV), weightE, w, intensity);
                 }
 
+                // Where the two painted channels become one sand material, combine
+                // their ladder intensities before the pixel pick discards one weight.
+                float strandIntensity = saturate((w[1] > 0 ? intensity[1] : 0) + (w[2] > 0 ? intensity[2] : 0));
                 // THE BLENDS, DRAWN (terrain blends; Include/TerrainPixelTrueBlend.hlsl). Where the weights
                 // above are fractions, the ground is read once more at the centre of the art texel this pixel
                 // lies in (the same law at its own point, as the shore re-read is) and one material takes the
@@ -513,13 +516,14 @@ Shader "HiddenHarbours/TerrainSplat"
 
                 // Keep the roots of dune marram above spring high even on a painted
                 // or warped blend. Transfer its share to sand. Marsh sedge can flood.
-                [branch] if (w[1] > 0 && e < _DuneFloor + _BandBlendMetres)
+                [branch] if (e < _DuneFloor + _BandBlendMetres && (w[1] > 0 || w[2] > 0))
                 {
                     float dry = smoothstep(_DuneFloor, _DuneFloor + max(_BandBlendMetres, 1e-3), e);
                     if (dry < TPB_Threshold(floor(wp * ppm), wpx, _BlendRagged, _BlendClumpMetres))
                     {
                         w[2] += w[1];
                         w[1] = 0;
+                        intensity[2] = strandIntensity;
                     }
                 }
 
