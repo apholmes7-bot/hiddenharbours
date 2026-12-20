@@ -438,6 +438,13 @@ namespace HiddenHarbours.Art
 
             var load = character.FigureLoad;
             if (load?.State != null) stateKey = load.State;
+            var stancePose = new DeckStancePose(config.DeckStances, hull.RollDegrees, hull.RollPeakDegrees,
+                hull.RollPhaseDegrees, stand.FigureDeckBearingDegrees, config.DeckStances.CrewFooting);
+            bool onRoll = !Rowing && load?.State == null
+                && (stateKey == CharacterSkinStateMap.Balance || stateKey == CharacterSkinStateMap.Idle)
+                && skin.DrawsAsMesh(stancePose.State) && skin.TryGetClip(stancePose.State, out _);
+            if (onRoll) stateKey = stancePose.State;
+
             // ADR 0041: the switch is PER STATE. A state not listed keeps its sheet.
             if (!skin.DrawsAsMesh(stateKey)) { _refusalKey = stateKey; Stop(Refusal.StateNotMeshed); return; }
 
@@ -469,6 +476,11 @@ namespace HiddenHarbours.Art
             bool idle = !Rowing && stance != CharacterStance.Oars && stance != CharacterStance.Helm
                         && IdleFidgetSchedule.IsStandingIdle(stateKey);
             IsoCharacterFigureRenderer.Life life = _life.Step(skin, _key, _keyHash, now, _figure, looks: true, idle: idle);
+            if (onRoll)
+            {
+                frame = stancePose.Frame(clip.FrameCount);
+                life.DeckWeight = stancePose.Weight(frame, clip.FrameCount);
+            }
             if (idle && _life.TryFidgetClip(skin, out string fidgetKey, out int fidgetFrame) && skin.DrawsAsMesh(fidgetKey))
             {
                 stateKey = fidgetKey;

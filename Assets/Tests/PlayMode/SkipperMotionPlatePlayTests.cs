@@ -135,7 +135,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     clock.SeekTo(today.ReturnSeconds + 2 + i * 0.125);
                     float phase = i * 360f / 24;
                     driver.SetRockPhaseDegrees(phase);
-                    driver.SetStormRock(0, sea.Item2 * Mathf.Sin(phase * Mathf.Deg2Rad), 0);
+                    driver.SetStormRock(sea.Item2 / driver.BaseRollDegrees, 0, 0);
                     yield return Settle();
                     Grab(sea.Item1, i, skipper.transform.position, presenter);
                 }

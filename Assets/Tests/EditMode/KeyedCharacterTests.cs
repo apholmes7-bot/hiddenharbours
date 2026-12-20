@@ -9,6 +9,34 @@ namespace HiddenHarbours.Tests.EditMode
     {
         const string Folder = "Assets/_Project/Data/Characters/";
 
+        [TestCase(-5, 270, 4)]
+        [TestCase(5, 90, 12)]
+        [TestCase(0, 180, 0)]
+        [TestCase(0, 0, 8)]
+        public void SwayIsLockedToTheHull(float roll, float phase, int frame)
+        {
+            var stance = new DeckStancePose(new DeckStanceSettings(), roll, 5, phase, 0, 0.6f);
+            Assert.AreEqual("deckSway", stance.State);
+            Assert.AreEqual(frame, stance.Frame(16));
+            Assert.AreEqual(Mathf.Abs(roll) * 0.6f / 5, stance.Weight(frame, 16), 0.0001f);
+        }
+
+        [TestCase(0, "deckCalm")]
+        [TestCase(2, "deckSway")]
+        [TestCase(10, "deckSwayStrong")]
+        [TestCase(14, "deckBrace")]
+        public void PeakChoosesStanceEvenAtTheLevelCrossing(float peak, string state)
+        {
+            var bands = new DeckStanceSettings();
+            Assert.AreEqual(state, new DeckStancePose(bands, 0, peak, 0, 0, 1).State);
+            var astern = new DeckStancePose(bands, peak, peak, 90, 180, 1);
+            if (peak > 0) Assert.AreEqual(4, astern.Frame(16));
+            var side = new DeckStancePose(bands, peak, peak, 90, 90, 1);
+            Assert.AreEqual(0, side.Lean, 0.0001f);
+            var steady = new DeckStancePose(bands, peak, peak, 90, 0, 0);
+            Assert.AreEqual(0, steady.Lean);
+        }
+
         [TestCase(0, -1)]
         [TestCase(45, -1)]
         [TestCase(90, 1)]

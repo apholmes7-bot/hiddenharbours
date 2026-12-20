@@ -33,6 +33,14 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(state, ashore ? figure.AshoreFigure.DrawnStateKey : figure.DrawnStateKey);
         }
 
+        static void AssertDeckStancePose(CharacterFigurePresenter figure)
+        {
+            var hull = figure.Hull;
+            var expected = new DeckStancePose(GameServices.Config.DeckStances, hull.RollDegrees,
+                hull.RollPeakDegrees, hull.RollPhaseDegrees, figure.Stand.FigureDeckBearingDegrees, 1f);
+            AssertMesh(figure, expected.State, false);
+        }
+
         static void AssertSprite(CharacterFigurePresenter figure)
         {
             Assert.IsFalse(figure.DrawsInsteadOfSprite);
@@ -54,7 +62,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var aboard = DeckFigure;
             Assert.IsTrue(plan.HasLanding);
             Assert.AreSame(_hull.Owner.Skipper.Skin, walk.FigureCharacter.Visual.Skin);
-            AssertMesh(aboard, CharacterSkinStateMap.Idle, false);
+            AssertDeckStancePose(aboard);
 
             double up = plan.StartSeconds + 2 * _def.DeckWalkSeconds + _def.CrateLiftSeconds;
             double down = plan.EndSeconds - _def.DeckWalkSeconds - _def.LadderSeconds;
@@ -103,7 +111,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return At(plan.EndSeconds + 1.0);
             Assert.IsFalse(walk.IsAshore);
             Assert.IsFalse(ashore.DrawsInsteadOfSprite);
-            AssertMesh(aboard, CharacterSkinStateMap.Idle, false);
+            AssertDeckStancePose(aboard);
         }
 
         [UnityTest]
@@ -125,11 +133,11 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That((deck.StandDeckMeters - (deck.HelmDeckMeters + deck.RailDeckMeters) * 0.5f).magnitude, Is.LessThan(0.01f));
 
             yield return At(_today.HaulStart[0] + 1.0);
-            AssertMesh(figure, CharacterSkinStateMap.Idle, false);
+            AssertDeckStancePose(figure);
             Assert.AreEqual(0f, character.Speed);
 
             yield return At(_today.DepartSeconds + 30.0);
-            AssertMesh(figure, CharacterSkinStateMap.Idle, false);
+            AssertDeckStancePose(figure);
             Assert.AreEqual(0f, character.Speed, "hull travel is not a footstep");
             yield return At(moving);
             AssertMesh(figure, CharacterSkinStateMap.Walk, false);
@@ -143,7 +151,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(_boats.TryBind(_def, _hull));
             yield return At(_today.HaulStart[0] + 1.0);
             var deck = DeckFigure;
-            AssertMesh(deck, CharacterSkinStateMap.Idle, false);
+            AssertDeckStancePose(deck);
             var visual = Object.Instantiate(_hull.Owner.Skipper);
             _spawned.Add(visual);
             visual.Skin = null;

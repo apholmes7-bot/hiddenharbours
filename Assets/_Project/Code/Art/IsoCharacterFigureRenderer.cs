@@ -247,6 +247,7 @@ namespace HiddenHarbours.Art
 
             /// <summary>0 draws the captured pose, 1 the frame asked for (<see cref="FigurePoseBlend"/>).</summary>
             public float BlendWeight;
+            public float? DeckWeight;
         }
 
         /// <summary>
@@ -281,6 +282,7 @@ namespace HiddenHarbours.Art
         // allocated with _world in Configure, so a blend costs no allocation).
         private Matrix4x4[] _drawnWorld, _blendFrom, _blendOut;
         private bool _hasDrawnPose;
+        private float _deckWeight = 1f;
         private bool _drawnBlending;
         private float _drawnBlendWeight = 1f;
 
@@ -929,7 +931,9 @@ namespace HiddenHarbours.Art
             int drawn = _honestFrames.TryGetValue(stateKey, out int[] map) && frame < map.Length
                         ? map[frame] : frame;
 
-            bool sameClip = DrawnStateKey == stateKey;
+            float weight = life.DeckWeight ?? 1f;
+            bool sameClip = DrawnStateKey == stateKey && weight == _deckWeight;
+            _deckWeight = weight;
             bool composed = false;
             if (!sameClip || RequestedFrame != frame) composed = SampleLook(clip, drawn, life);
 
@@ -941,7 +945,7 @@ namespace HiddenHarbours.Art
             if (!sameClip || DrawnFrame != drawn || _lookYaw != _drawnYaw || _lookPitch != _drawnPitch || rowMoved
                 || blending || _drawnBlending)
             {
-                if (!composed) CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world);
+                if (!composed) CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight);
                 if (_lookYaw != 0d || _lookPitch != 0d)
                 {
                     var limits = CharacterFigureLook.Limits.Of(_def);
@@ -1054,7 +1058,7 @@ namespace HiddenHarbours.Art
             _gaze = CharacterFigureLook.GazeOpen;
             if (!_def.HasLook || !life.HasTarget || !(life.HeadLook || life.EyeLook)) return false;
 
-            CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world);
+            CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight);
             CharacterFigureLook.Result r = CharacterSkinPose.LookAtFrame(
                 _def, _world, life.Target, life.HeadLook ? _def.LookHeadShare : 0d);
             if (life.HeadLook)
