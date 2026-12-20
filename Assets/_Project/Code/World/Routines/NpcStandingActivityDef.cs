@@ -1,3 +1,4 @@
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.World
@@ -23,6 +24,15 @@ namespace HiddenHarbours.World
                  "here, so a clip made for a counter close ahead (leanOnBar: the near edge 0.27 m ahead of her feet) " +
                  "meets it. Her sprite, sort and save do not move. 0 = drawn on her station.")]
         public float StepMetres;
+
+        [Tooltip("Clip with a resting drink on this counter. Empty for ordinary standing activities.")]
+        public string DrinkRestState;
+
+        public ClipPropSurface Surface => new ClipPropSurface
+        {
+            DrinkRestState = DrinkRestState,
+            SipState = Rotation?.SipState,
+        };
 
         /// <summary>The heading she is drawn at: her station's, turned by <see cref="TurnDegrees"/> to the side her
         /// key picks. Pure; allocation-free.</summary>

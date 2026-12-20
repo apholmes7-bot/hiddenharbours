@@ -169,6 +169,21 @@ namespace HiddenHarbours.Tests.PlayMode
             report.Append("music clock set aside: the band keeps ").Append(band.FallbackBpm.ToString("F0", CultureInfo.InvariantCulture))
                   .Append(" bpm on the game clock\n");
 
+            if (Arg("-drinkTable") != null)
+            {
+                double barTime = (1d + 20.75 / 24d) * perDay;
+                var customer = Find("routine.junior_poirier");
+                yield return Lens(0.64f);
+                clock.SeekTo(barTime);
+                yield return new WaitForSecondsRealtime(2f);
+                for (int i = 0; i < 8; i++) yield return null;
+                var bar = (Vector2)customer.transform.position + Vector2.up;
+                yield return Sequence(clock, output, "bar", bar, barTime, 16,
+                                      new List<VillagerRoutine> { customer }, report);
+                yield return FullTable(clock, output, ground, (1d + RoomSettledHour / 24d) * perDay, report);
+                yield break;
+            }
+
             // ---- the room at 21:40, and the band close -------------------------------------------------------
             double room = (1.0 + RoomHour / 24.0) * perDay;
             yield return Lens(1f);
@@ -228,6 +243,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 // Exercise each choice through the live rotation, keeping Eileen,
                 // her seat and the game camera fixed. The empty turn is the old rest.
                 var original = seat.Rotation.Clips;
+                int cadence = seat.Rotation.SipEveryTurns;
+                seat.Rotation.SipEveryTurns = 0;
                 try
                 {
                     uint seed = FigureKeyHash.Of(sitter.Routine.Npc.Id);
@@ -262,7 +279,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         }
                     }
                 }
-                finally { seat.Rotation.Clips = original; }
+                finally { seat.Rotation.Clips = original; seat.Rotation.SipEveryTurns = cadence; }
                 yield break;
             }
             double[] sitTimes = { 0.02, sitSeconds * 0.35, sitSeconds * 0.7, sitSeconds + 0.3 };
@@ -470,6 +487,93 @@ namespace HiddenHarbours.Tests.PlayMode
             report.Append(name).Append(": hour ").Append(clock.HourOfDay.ToString("F4", CultureInfo.InvariantCulture))
                   .Append(" flow ").Append(clock.FlowSeconds.ToString("F3", CultureInfo.InvariantCulture)).Append('\n');
             File.WriteAllText(_reportPath, report.ToString());
+        }
+
+        // The live door table has only east and west stations. Lend it north and south places
+        // for this plate only. No scene, saved routine, animation choice or skin is edited.
+        IEnumerator FullTable(HiddenHarbours.Environment.GameClock clock, string output, Vector2 ground,
+                              double evening, StringBuilder report)
+        {
+            var group = new List<VillagerRoutine> { Find(Listener), Find("routine.monique_landry"),
+                Find("routine.bernadette_pitre"), Find("routine.lionel_cormier") };
+            var field = typeof(VillagerRoutine).GetField("_stations", BindingFlags.NonPublic | BindingFlags.Instance);
+            var stations = (RoutineStations)field.GetValue(group[0]);
+            var original = stations.Stations;
+            const string west = "station.st_peters.tavern_table_a";
+            Assert.IsTrue(stations.TryFind(west, out var a));
+            Assert.IsTrue(stations.TryFind(LentSeat, out var b));
+            Vector2 centre = (a.Position + b.Position) / 2f;
+            float radius = Vector2.Distance(a.Position, centre);
+            var entries = new List<RoutineStationEntry>(original);
+            var ids = new[] { west, LentSeat, "plate.north", "plate.south" };
+            for (int i = 2; i < group.Count; ++i)
+            {
+                var place = a;
+                place.Id = ids[i];
+                place.Position = centre + Vector2.up * ((i == 2 ? radius : -radius) * SpriteLightMath.GroundDepthScale);
+                place.StandHeadingDegrees = i == 2 ? 180f : 0f;
+                entries.Add(place);
+            }
+            var seat = Array.Find(group[0].Routine.Entries, e => e.StationId == west);
+            Assert.IsInstanceOf<NpcSeatedActivityDef>(seat.Doing);
+            stations.Configure(entries.ToArray());
+            try
+            {
+                for (int i = 0; i < group.Count; i++)
+                {
+                    var v = group[i];
+                    var copy = Object.Instantiate(v.Routine);
+                    copy.RegionId = group[0].Routine.RegionId;
+                    copy.WeeklyDays = Array.Empty<RoutineWeeklyDay>();
+                    seat.StationId = ids[i];
+                    seat.StartHour = 0;
+                    copy.Entries = new[] { seat, seat };
+                    copy.Entries[1].StartHour = 12;
+                    _lent.Add((v, v.Routine, copy));
+                    Rewire(v, copy, stations);
+                }
+                yield return Lens(1f);
+                yield return Still(clock, output, "evening", ground + TaproomLook, evening, report);
+                yield return Lens(0.64f);
+                if (Arg("-tableStill") != null) yield break;
+                yield return Sequence(clock, output, "table", centre + Vector2.up * CloseLookLift,
+                                      evening, 50, group, report);
+            }
+            finally { stations.Configure(original); }
+        }
+
+        IEnumerator Sequence(HiddenHarbours.Environment.GameClock clock, string output, string label, Vector2 at,
+                             double start, int seconds, List<VillagerRoutine> group, StringBuilder report)
+        {
+            _stage.Camera.transform.position = new Vector3(at.x, at.y, _stage.Camera.transform.position.z);
+            for (int i = 0; i < seconds; i++)
+            {
+                clock.SeekTo(start + i);
+                Time.timeScale = 0;
+                TickLight();
+                for (int frame = 0; frame < 4; frame++) yield return null;
+                report.Append(label).Append(' ').Append(i);
+                foreach (var v in group)
+                {
+                    var figure = v.GetComponentInChildren<IsoCharacterFigureRenderer>();
+                    Assert.IsNotNull(figure);
+                    var props = v.GetComponent<CharacterFigurePresenter>().ClipProps;
+                    Assert.AreEqual(1, props?.DrawnCount, $"{v.name} at second {i}");
+                    report.AppendFormat(" {0}/{1}/{2}", figure.DrawnStateKey, figure.DrawnFrame, props?.DrawnCount ?? 0);
+                }
+                report.AppendLine();
+                File.WriteAllText(Path.Combine(output, "draws.txt"), report.ToString());
+                const int side = 288;
+                var texture = new Texture2D(_stage.Width, _stage.Height, TextureFormat.RGBA32, false);
+                texture.LoadRawTextureData(_stage.Capture());
+                texture.Apply();
+                var near = new Texture2D(side, side, TextureFormat.RGBA32, false);
+                near.SetPixels(texture.GetPixels((_stage.Width - side) / 2, (_stage.Height - side) / 2, side, side));
+                near.Apply();
+                File.WriteAllBytes(Path.Combine(output, $"{label}-{i:D2}.png"), near.EncodeToPNG());
+                Object.DestroyImmediate(near);
+                Object.DestroyImmediate(texture);
+            }
         }
 
         static void TickLight()

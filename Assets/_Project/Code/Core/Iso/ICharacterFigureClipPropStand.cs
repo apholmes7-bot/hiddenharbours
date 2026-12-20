@@ -38,6 +38,49 @@ namespace HiddenHarbours.Core
         /// <summary>For <see cref="ClipPropSetDown.AtSetDownPoint"/>: metres the surface's top stands above the one
         /// the clip set the piece down on, as she is drawn (her seat lift already taken off).</summary>
         public float RiseMetres;
+
+        /// <summary>Clip whose first key defines the vessel and rest grip. Empty away from a place setting.</summary>
+        public string DrinkRestState;
+        public string SipState;
+
+        /// <summary>One key for both the hand solve and the vessel. A turn without a lift
+        /// (including the foot tap, authored with the hand in the lap) leaves the mug alone.</summary>
+        public bool TryDrinkAt(CharacterSkinDef skin, string state, int frame, out HeldPropMeshDef vessel,
+                               out ClipPropKey key, out bool reach)
+        {
+            reach = false;
+            if (!TryDrink(skin, out vessel, out key)) return false;
+            if (!skin.TryGetClipProps(state, out var track) || !track.TryGetKey(frame, 0, out var grip)
+                || track.Pieces[grip.Piece] != vessel || !track.TryGetKey(0, 0, out var first)
+                || (first.Hand != ClipPropHand.Resting && state != SipState)) return true;
+
+            // Some clips start with the grip below the table. Meet the handle at table
+            // height, then fade the adjustment to zero at the highest key (the lips).
+            reach = grip.Hand == ClipPropHand.Right;
+            if (!reach || grip.Position.z <= key.Position.z && first.Hand != ClipPropHand.Resting) return true;
+            float high = first.Position.z;
+            for (int f = 0; f < track.FrameCount; ++f)
+                if (track.TryGetKey(f, 0, out var k)) high = Mathf.Max(high, k.Position.z);
+            float low = first.Hand == ClipPropHand.Resting ? first.Position.z : key.Position.z;
+            float t = Mathf.InverseLerp(low, high, grip.Position.z);
+            var origin = new Vector3(first.Position.x, first.Position.y, low);
+            grip.Position += (key.Position - origin) * (1f - t);
+            key = grip;
+            return true;
+        }
+
+        public bool TryDrink(CharacterSkinDef skin, out HeldPropMeshDef vessel, out ClipPropKey rest)
+        {
+            vessel = null;
+            rest = default;
+            if (SetDown == ClipPropSetDown.NoSurfaceInReach || string.IsNullOrEmpty(DrinkRestState)
+                || skin == null || !skin.TryGetClipProps(DrinkRestState, out var reference)
+                || !reference.TryGetKey(0, 0, out rest) || rest.Hand != ClipPropHand.Resting) return false;
+            vessel = reference.Pieces[rest.Piece];
+            if (SetDown == ClipPropSetDown.AtSetDownPoint)
+                rest.Position = new Vector3(SetDownAt.x, SetDownAt.y, rest.Position.z + RiseMetres);
+            return vessel != null;
+        }
     }
 
     /// <summary>

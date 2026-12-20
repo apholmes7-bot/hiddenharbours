@@ -9,6 +9,33 @@ namespace HiddenHarbours.Tests.EditMode
     {
         const string Folder = "Assets/_Project/Data/Characters/";
 
+        [Test]
+        public void PackedKeysSurviveUnitySerializationWithEveryComponentIntact()
+        {
+            var original = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(Folder + "Skin/fisher.asset");
+            Assert.IsTrue(original.TryGetClip("idle", out var plain));
+            Assert.IsTrue(original.TryGetClip("ladderUp", out var ascent));
+            Assert.IsTrue(ascent.KeysWellFormed(original.BoneCount));
+            var packed = plain;
+            packed.PackKeys();
+            var source = ScriptableObject.CreateInstance<CharacterSkinDef>();
+            source.Bones = original.Bones;
+            source.Clips = new[] { plain, packed, ascent };
+            CharacterSkinDef copy = null;
+            try
+            {
+                copy = Object.Instantiate(source);
+                CollectionAssert.AreEqual(plain.Keys, copy.Clips[0].Keys);
+                CollectionAssert.AreEqual(plain.Keys, copy.Clips[1].Keys);
+                CollectionAssert.AreEqual(ascent.Keys, copy.Clips[2].Keys);
+            }
+            finally
+            {
+                Object.DestroyImmediate(copy);
+                Object.DestroyImmediate(source);
+            }
+        }
+
         [TestCase(-5, 270, 4)]
         [TestCase(5, 90, 12)]
         [TestCase(0, 180, 0)]

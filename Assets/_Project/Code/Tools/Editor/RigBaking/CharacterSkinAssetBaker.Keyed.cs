@@ -46,6 +46,7 @@ namespace HiddenHarbours.Tools.RigBaking
                     {
                         var rc = CharacterSkinExtractor.ReadClip9(host, def.Preset, name, bones, out string state);
                         var clip = ToClip(rc, state, bones.Length, ref worst, ref at);
+                        clip.PackKeys();
                         clip.Face = rc.Face;
                         clip.Tool = rc.Tool;
                         clips.RemoveAll(c => c.StateKey == state);

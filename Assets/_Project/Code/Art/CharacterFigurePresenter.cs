@@ -443,7 +443,10 @@ namespace HiddenHarbours.Art
             if (load?.State != null) stateKey = load.State;
             var stancePose = new DeckStancePose(config.DeckStances, hull.RollDegrees, hull.RollPeakDegrees,
                 hull.RollPhaseDegrees, stand.FigureDeckBearingDegrees, config.DeckStances.CrewFooting);
-            bool onRoll = !Rowing && load?.State == null
+            // A motionless berth has no wave clock. Let idle advance (including look samples).
+            // A rolling hull still owns the pose while passing through level.
+            bool onRoll = (character.WorkingOnDeck || hull.RollPeakDegrees != 0f || hull.RollDegrees != 0f)
+                && !Rowing && load?.State == null
                 && (stateKey == CharacterSkinStateMap.Balance || stateKey == CharacterSkinStateMap.Idle)
                 && skin.DrawsAsMesh(stancePose.State) && skin.TryGetClip(stancePose.State, out _);
             if (onRoll) stateKey = stancePose.State;
@@ -703,6 +706,8 @@ namespace HiddenHarbours.Art
                 frame = gestureFrame;
                 _workProp = null;
             }
+            if (stand is ICharacterFigureClipPropStand station && config != null && config.MeshHandToolInHand)
+                station.TryGetClipPropSurface(out life.PropSurface);
             BlendBeatClipChange(inBeat, stateKey, now, config, ref life);
             if (!_ashoreFigure.SetPose(stateKey, frame, life))
             {

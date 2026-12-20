@@ -226,6 +226,8 @@ namespace HiddenHarbours.World
             if (!TryAtStation(out NpcActivityDef doing, out float stationHeading, out bool free) || !free) return;
             if (doing is NpcStandingActivityDef standing && standing.TurnDegrees > 0f)
                 _character.HoldHeading(standing.FacingDegrees(stationHeading, _keyHash));
+            else if (doing is NpcDanceActivityDef)
+                _character.HoldHeading(Mathf.Repeat(_routine.Pose.HeadingDegrees, 360f)); // the way round the floor
             else if (doing is NpcBeatLoopActivityDef part)
                 _character.HoldHeading(Mathf.Repeat(part.FacingDegrees, 360f)); // the band and the floor face the room
         }
@@ -256,7 +258,15 @@ namespace HiddenHarbours.World
             if (!TryAtStation(out NpcActivityDef doing, out _, out _)) return false;
             switch (doing)
             {
-                case NpcSeatedActivityDef seated: surface = seated.Surface; return true;
+                case NpcSeatedActivityDef seated when !_routine.IsAway && TrySeated(out _):
+                    var skin = _character.Visual.Skin;
+                    if (SeatStepNow(seated, skin, out _, out _) != TavernClipSchedule.SeatStep.Seated) return false;
+                    surface = seated.Surface;
+                    return true;
+                case NpcStandingActivityDef customer when !_routine.IsAway &&
+                    _routine.HoldPhase == ConversationHoldPhase.Idle && !string.IsNullOrEmpty(customer.DrinkRestState):
+                    surface = customer.Surface;
+                    return true;
                 case NpcBarKeeperActivityDef keeper: surface = keeper.Surface; return true;
                 default: return false;
             }

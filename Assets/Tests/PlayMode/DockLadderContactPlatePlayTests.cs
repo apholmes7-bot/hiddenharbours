@@ -98,6 +98,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 $"registered hulls {hullsBefore} -> {IsoFacetHullRegistry.Count}. " +
                 "No banked scene asset edited; camera-visible geometry retained.\n");
             SetTheSwitch(true);
+            // Hull removal also reveals her reflection below the boat. Compare only
+            // her actual silhouette, keeping the zero-loss rule for every body pixel.
+            _switchOn.WaterMirrorStrength = 0f;
             if (_player.GetComponent<DeckWalkController>() == null)
                 _player.gameObject.AddComponent<DeckWalkController>();
             if (_player.GetComponent<CharacterClipPlayer>() == null)

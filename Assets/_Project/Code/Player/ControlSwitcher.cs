@@ -2425,13 +2425,17 @@ namespace HiddenHarbours.Player
             if (climbElapsed < _moveClimbSeconds)
             {
                 double phase = LadderBoardingMath.PhaseAt(climbElapsed, ClimbLoopSecondsNow());
-                var ladderClip = descending ? CharacterClip.LadderDown : CharacterClip.LadderUp;
+                // Older visuals have only the descent. Scrub that cycle backwards from
+                // the last rung, keeping the drawn phase and the vertical travel together.
+                bool reverse = !descending && ResolveClipPlayer()?.CanPlay(CharacterClip.LadderUp) != true;
+                var ladderClip = descending || reverse ? CharacterClip.LadderDown : CharacterClip.LadderUp;
+                double posePhase = reverse ? System.Math.Max(0.0, _moveEndPhase - phase) : phase;
                 if (_moveMesh)
                 {
                     var visual = ResolveClipPlayer()?.ResolvedVisual();
                     int frames = visual != null ? Mathf.Max(1, visual.ClipFrameCount(ladderClip)) : 10;
-                    // Both mesh cycles run forwards, two rungs per loop.
-                    phase = System.Math.Floor(phase * frames + 1e-5) / frames;
+                    posePhase = System.Math.Floor(posePhase * frames + 1e-5) / frames;
+                    phase = reverse ? _moveEndPhase - posePhase : posePhase;
                 }
                 float travelled = LadderBoardingMath.TravelForFigure(phase, _moveEndPhase,
                     _moveGapMetres, RungOfMoveLadder(), ascending: !descending, mesh: _moveMesh);
@@ -2442,7 +2446,7 @@ namespace HiddenHarbours.Player
                 // It LOOPS — played once, left to run, and Stop()ped when the move ends (StopVaultClip).
                 // scaleToSeconds 0: a ladder is not a fixed-length move, so the clip keeps its baked rate
                 // and the climb simply takes as many loops as the tide has put rungs between the two decks.
-                PlayLadderClip(ladderClip, climberHeading, phase);
+                PlayLadderClip(ladderClip, climberHeading, posePhase);
                 return;
             }
 

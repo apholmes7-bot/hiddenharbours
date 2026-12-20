@@ -18,9 +18,15 @@ MonoBehaviour:
   SeatLiftPx: 1
   Rotation:
     TurnSeconds: 8
+    SipState: sitDrink
+    SipEveryTurns: 3
     Clips:
+    - StateKey: ""
+      Weight: 4
+      HeldProp: {fileID: 0}
+      BeatLocked: 0
     - StateKey: drinkSeated
-      Weight: 3
+      Weight: 2
       HeldProp: {fileID: 0}
       BeatLocked: 0
     - StateKey: toast
@@ -44,7 +50,7 @@ MonoBehaviour:
       HeldProp: {fileID: 0}
       BeatLocked: 0
     - StateKey: footTap
-      Weight: 3
+      Weight: 2
       HeldProp: {fileID: 0}
       BeatLocked: 1
     - StateKey: clapAlongSeated
@@ -52,7 +58,7 @@ MonoBehaviour:
       HeldProp: {fileID: 0}
       BeatLocked: 1
     - StateKey: sitDrink
-      Weight: 0.75
+      Weight: 0
       HeldProp: {fileID: 0}
       BeatLocked: 0
     - StateKey: sitTalk
@@ -70,3 +76,5 @@ MonoBehaviour:
     Band: {fileID: 11400000, guid: e4b73d48fffa44b0b8edaae91d26d08b, type: 2}
   SitDownState: sitDown
   StandUpState: standUp
+  DrinkRestState: drinkSeated
+  DrinkSortRungs: 0

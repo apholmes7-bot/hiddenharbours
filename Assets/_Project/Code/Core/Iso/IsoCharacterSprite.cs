@@ -144,6 +144,9 @@ namespace HiddenHarbours.Core
         /// state, instead of substituting a different gait. Other characters retain the usual fallback.</summary>
         public bool RequireExactFigureState { get; set; }
 
+        /// <summary>Keep a working deck stance even between waves at the rail or helm.</summary>
+        public bool WorkingOnDeck { get; set; }
+
         // Bound once. A figure reports its solved sockets after posing, before sorting.
         public IFigureLoad FigureLoad { get; set; }
 
