@@ -200,10 +200,10 @@ namespace HiddenHarbours.Tools.RigBaking
         /// helms and the rowing stroke are not baked from rig 12 and take their fallbacks (PlayerMeshRule), which none of
         /// their boats asks for. Then Alban Doucet, the St Peters light keeper, with one accepted difference named in
         /// CharacterOutfitsTests.Rig12ColourExceptions (rig 12 draws the fisher body's stubble, which he wears, in one flat
-        /// colour, as for Lionel); he is painted over at run time (red trim, salt hair). Wendell Arsenault (the deck boss
-        /// body's skin and hair ramps) fails the check and stays on rig 10.
+        /// colour, as for Lionel); he is painted over at run time (red trim, salt hair).
         /// Hector Bernard (2026-12-15), the fish buyer at Nine Mile Creek, once the rig 12 host installs the cast's own
         /// ramps (<see cref="CastRamps"/>: his drab) as the rig 10 host does.
+        /// Raymond Poirier and Wendell Arsenault use the cast palette extension for the original deck boss colours.
         /// Append-only: a key added here is a villager whose visual names the rig 12 skin.
         /// </summary>
         public static readonly string[] Rig12VillagerKeys =
@@ -214,6 +214,7 @@ namespace HiddenHarbours.Tools.RigBaking
             "monique_landry", "leo_arsenault", "yvette_doiron", "marie_gallant", "ross_macdonald",
             "alban_doucet",
             "hector_bernard",
+            "raymond_poirier", "wendell_arsenault",
         };
 
         static Outfit[] _rig12Villagers;
