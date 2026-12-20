@@ -23,6 +23,15 @@ namespace HiddenHarbours.Tests.EditMode
     /// No dependency on the uncommitted B1Capture assembly or its evidence.</summary>
     public class SurfSequenceTests
     {
+        // feat/water-combined-2, the two picture judges' second look at the joined water: { the line Water.mat
+        // ships now, the line it replaced ("" = a key the material did not carry) }. Exactly these values are
+        // authorized; each maps back before the older checks. WaterJoinedLookTests pins the direction of each.
+        static readonly string[][] JoinedLookMoves =
+        {
+            new[] { "    - _PondShadowRelief: 0.15\n", "    - _PondShadowRelief: 0.56\n" },
+            new[] { "    - _PondShadowWeather: 1\n", "    - _PondShadowWeather: 3\n" },
+        };
+
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
@@ -316,6 +325,11 @@ namespace HiddenHarbours.Tests.EditMode
                 // worms at dusk). Exactly those two values are authorized; they are mapped back before the hash.
                 if (files[i].EndsWith("Materials/Water.mat", StringComparison.Ordinal))
                 {
+                    foreach (string[] moved in JoinedLookMoves)
+                    {
+                        Assert.That(Regex.Matches(yaml, Regex.Escape(moved[0])).Count, Is.EqualTo(1), files[i] + ": joined look " + moved[0].Trim());
+                        yaml = yaml.Replace(moved[0], moved[1]);
+                    }
                     // The open-sea ribs (feat/open-sea-water, the open-sea audit's even grating of fine stripes): the
                     // ripple band goes 0.25 -> 0.12 and gathers into patches through _RipplePatch (1, 0.15, 0.5, 0.12),
                     // share 1 at 0.15 patches a metre, quiet below 0.5. Exactly those values are authorized; the
