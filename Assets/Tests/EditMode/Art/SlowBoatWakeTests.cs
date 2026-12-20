@@ -86,8 +86,24 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 if (v >= S.MotorVSlowTrailFullSpeed) Assert.AreEqual(shape, r, 1e-6f, $"{v} m/s: changed at speed");
                 last = r;
             }
-            Assert.Greater(HullWaveMath.MotorSlowTrail01(0.5f / WakeKnee, 0.5f, S), 0.5f / WakeKnee * 1.5f,
+            Assert.Greater(HullWaveMath.MotorSlowTrail01(0.5f / WakeKnee, 0.5f, S), 0.5f / WakeKnee * 2f,
                 "at 0.5 m/s her stern stirs no more than it did");
+        }
+
+        [Test]
+        public void PropWashWidensWithWayAndLeavesStationaryHeaveAlone()
+        {
+            const float radius = 2f;
+            Assert.AreEqual(radius, HullWaveMath.MotorTrailRadius(radius, 0f, S));
+            float slow = HullWaveMath.MotorTrailRadius(radius, 0.5f, S);
+            float walking = HullWaveMath.MotorTrailRadius(radius, 1f, S);
+            Assert.That(slow, Is.InRange(radius * 0.5f, radius * 0.7f));
+            Assert.That(walking, Is.GreaterThan(slow).And.LessThan(radius));
+            Assert.AreEqual(radius, HullWaveMath.MotorTrailRadius(radius, S.MotorVSlowTrailFullSpeed, S));
+            Assert.AreEqual(radius, HullWaveMath.MotorTrailRadius(radius, 6f, S));
+            var off = S;
+            off.MotorVSlowTrail = 0f;
+            Assert.AreEqual(radius, HullWaveMath.MotorTrailRadius(radius, 0.5f, off));
         }
 
         [Test]

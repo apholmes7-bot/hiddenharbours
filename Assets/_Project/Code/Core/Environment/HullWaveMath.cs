@@ -153,8 +153,8 @@ namespace HiddenHarbours.Core
 
         /// <summary>
         /// A hull under motor or sail: her trail's lay rate (0..1), <paramref name="rate01"/>, raised at harbour
-        /// speed to at least <c>MotorVSlowTrail · e(speed / MotorVSlowTrailFullSpeed)</c> with the same easing
-        /// <c>e(x) = x(2 − x)</c>. 0 at rest, never falls as she speeds up, and with <c>MotorVSlowTrail</c> no
+        /// speed to at least <c>MotorVSlowTrail · e(speed / MotorVSlowTrailFullSpeed)</c> with cubic easing
+        /// <c>e(x) = 1 − (1 − x)³</c>. 0 at rest, never falls as she speeds up, and with <c>MotorVSlowTrail</c> no
         /// higher than the full speed over the wake knee the rate at and above that speed is
         /// <paramref name="rate01"/> unchanged.
         /// </summary>
@@ -162,7 +162,18 @@ namespace HiddenHarbours.Core
         {
             if (!s.Enabled || s.MotorVSlowTrail <= 0f || speed <= 0f) return rate01;
             float x = Mathf.Clamp01(speed / Mathf.Max(s.MotorVSlowTrailFullSpeed, 0.1f));
-            return Mathf.Max(rate01, Mathf.Clamp01(s.MotorVSlowTrail) * x * (2f - x));
+            return Mathf.Max(rate01, Mathf.Clamp01(s.MotorVSlowTrail) * x * (3f - x * (3f - x)));
+        }
+
+        /// <summary>At low speed consecutive deposits overlap almost completely. Keep the prop wash
+        /// narrow, with its area proportional to speed up to the trail knee. Below the wave onset
+        /// blend back to the normal radius for stationary heave.</summary>
+        public static float MotorTrailRadius(float radius, float speed, in HullWaveSettings s)
+        {
+            if (!s.Enabled || s.MotorVSlowTrail <= 0f || speed <= 0f || speed >= s.MotorVSlowTrailFullSpeed)
+                return radius;
+            float width = Mathf.Sqrt(speed / s.MotorVSlowTrailFullSpeed);
+            return radius * Mathf.Lerp(1f, width, Mathf.InverseLerp(0f, s.MinSpeed, speed));
         }
 
         /// <summary>

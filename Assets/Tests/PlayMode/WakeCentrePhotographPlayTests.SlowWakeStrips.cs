@@ -20,7 +20,8 @@ namespace HiddenHarbours.Tests.PlayMode
     /// (<see cref="HullWaveSettings.MotorVSlowCrestMetres"/>, <see cref="HullWaveSettings.MotorVSlowTrail"/>),
     /// which is the wake as it shipped before them. Optional "contrast" is a diagnostic only. It forces the
     /// post-grade light at noon. HH_WAKE_PROBE=1 counts green-channel differences with no sources on the
-    /// same frozen frame. HH_WAKE_OPEN=1 moves the run off the wharf. HH_WAKE_SLOW_RUNS selects speeds.
+    /// same frozen frame. HH_WAKE_OPEN=1 moves the run off the wharf. HH_WAKE_SLOW_RUNS selects speeds
+    /// in m/s, with "dory0.5" and "dory1" selecting the rowed hull.
     /// </summary>
     public partial class WakeCentrePhotographPlayTests
     {
@@ -89,9 +90,11 @@ namespace HiddenHarbours.Tests.PlayMode
                                     t => t < 5f ? 2f : Mathf.Max(0f, 2f - (t - 5f) * 0.25f), 19f);
                                 continue;
                             }
-                            float v = float.Parse(run, CultureInfo.InvariantCulture);
+                            bool rowed = run.StartsWith("dory", System.StringComparison.Ordinal);
+                            float v = float.Parse(rowed ? run.Substring(4) : run, CultureInfo.InvariantCulture);
                             float duration = Mathf.Min(14f, 28f / v);
-                            yield return SlowRun(root, $"{phase}-{when}-{run}ms", finish - runDir * v * duration, runDir, _ => v, duration);
+                            yield return SlowRun(root, $"{phase}-{when}-{run}ms", finish - runDir * v * duration,
+                                runDir, _ => v, duration, rowed);
                         }
                     }
                 }
@@ -107,14 +110,21 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         IEnumerator SlowRun(string root, string tag, Vector2 start, Vector2 dir, System.Func<float, float> speedAt,
-                            float seconds)
+                            float seconds, bool rowed = false)
         {
-            var hull = LoadAsset<BoatHullDef>(SlowLobsterHullPath);
-            var visual = LoadAsset<BoatVisualDef>(SlowLobsterVisualPath);
+            var hull = LoadAsset<BoatHullDef>(rowed ? DoryHullPath : SlowLobsterHullPath);
+            var visual = LoadAsset<BoatVisualDef>(rowed ? DoryVisualPath : SlowLobsterVisualPath);
             float heading = Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg;
-            Spawned she = Spawn("slow-" + tag, hull, visual, false, new Leg("along", heading, 0f), start);
-            she.Boat.enabled = false;
+            // The rowed dory shares her visual with the upgrade. Without the hull's propulsion
+            // the skinner fits the outboard, which stows the oars and selects the motor V.
+            Spawned she = Spawn("slow-" + tag, hull, visual, false, new Leg("along", heading, 0f), start, hull.Propulsion);
+            she.Boat.enabled = rowed;
             she.Rb.simulated = false;
+            if (rowed)
+            {
+                Assert.IsTrue(she.Go.GetComponentInChildren<IRowedHull>()?.IsRowed == true);
+                she.Boat.SetOarInput(1f, 1f, false);
+            }
 
             // Followed as the game follows her, held a little astern of her middle so her bow is still in the
             // frame and as much of the water behind her as the game's zoom allows.
@@ -162,6 +172,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         livePeak = Mathf.Max(livePeak, wave.AmplitudeAt(flow));
                     }
                 sawWave |= livePeak > 0f && Shader.GetGlobalVector("_HHHullWaveParams").x > 0f;
+                if (rowed) Assert.Zero(arms, "Rowed dory laid a motor V");
                 csv.AppendLine(string.Format(CultureInfo.InvariantCulture,
                     "{0},{1:F3},{2:F3},{3},{4},{5:F4},{6:F3},{7:F4},{8},{9}", frame, t, v,
                     hers, field?.Count ?? -1, strongest, flow, livePeak, arms, Shader.GetGlobalVector("_HHHullWaveParams").x));
@@ -208,8 +219,6 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Assert.IsNotNull(she.Injector);
             Vector2 stern = she.Injector.EmissionStern;
-
-
             DisplacedSea.TryGet(out var state);
             var water = GameServices.Environment.WaterLevelAt(clock.TotalSeconds);
             float depth = TidalExposure.WaterDepth(water, GameServices.TidalTerrain.ElevationAt(stern));

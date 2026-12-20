@@ -282,7 +282,7 @@ namespace HiddenHarbours.Core
                  "eased in from rest. Keep it at or below MotorVSlowTrailFullSpeed over the wake knee (3 m/s) so the " +
                  "trail at speed is unchanged. 0 = off. A rowed hull is never touched.")]
         [Range(0f, 1f)] public float MotorVSlowTrail;
-        [Tooltip("The speed (m/s) at which MotorVSlowTrail is reached in full; it eases in from rest.")]
+        [Tooltip("Speed (m/s) at which the motor trail reaches its full rate and width. Slow prop wash is narrower.")]
         [Range(0.1f, 4f)] public float MotorVSlowTrailFullSpeed;
 
         public static HullWaveSettings Default => new HullWaveSettings

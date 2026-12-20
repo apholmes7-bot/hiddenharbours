@@ -575,8 +575,9 @@ namespace HiddenHarbours.Art
                 // The capsule from the trail's last capsule to here — continuous at any frame rate.
                 // While the water draws her waves, a broad hull's trail band is held to her prop wash,
                 // so the waves beside it show (HullWaveSettings.TrailFoamMaxHalfWidthMetres).
-                _pending = new FoamInjection(_trailFrom, position,
-                                             HullWaveMath.TrailFoamRadius(RadiusMeters, _way != VesselWay.Moored, in hullWaves),
+                float radius = HullWaveMath.TrailFoamRadius(RadiusMeters, _way != VesselWay.Moored, in hullWaves);
+                if (slowTrail) radius = HullWaveMath.MotorTrailRadius(radius, horizontalSpeed, in hullWaves);
+                _pending = new FoamInjection(_trailFrom, position, radius,
                                              Mathf.Clamp01(amount), vigour, in dispersal);
                 _trailFrom = position;
                 // The dispersal can outlive the stamp it was taken from: a gently-working hull whose

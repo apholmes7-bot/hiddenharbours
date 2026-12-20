@@ -1284,7 +1284,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// sprite-path branch is a compiler formality that never executes.
         /// </summary>
         Spawned Spawn(string subject, BoatHullDef hull, BoatVisualDef visual, bool forceSprite,
-                      Leg leg, Vector2 start)
+                      Leg leg, Vector2 start, PropulsionType? propulsion = null)
         {
             // ── the boat, through the production path ────────────────────────────────────────────────
             var go = new GameObject($"Photo[{subject}-{leg.Name}]");
@@ -1299,6 +1299,7 @@ namespace HiddenHarbours.Tests.PlayMode
             rb.gravityScale = 0f; rb.linearDamping = 0f; rb.angularDamping = 0f;
 
             var options = default(BoatHullSkinner.Options);
+            options.Propulsion = propulsion;
             if (forceSprite) options.VariantOverride = BoatHullVariant.Sprite;
             BoatHullSkinner.Rig rig = BoatHullSkinner.Apply(go, visual, boat, options);
             Assert.IsTrue(rig.Skinned, $"{subject}: the skinner refused '{visual.Id}' — an unskinned hull " +
