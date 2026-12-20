@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e462da886a40bdc4b939f20562ce84c3, type: 3}
+  m_Name: AngusGillisRoutine
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineDef
+  Id: routine.angus_gillis
+  RegionId: region.st_peters
+  Npc: {fileID: 11400000, guid: 5db3b957dab246c690b124962e23bc1c, type: 2}
+  Entries:
+  - StartHour: 6
+    StationId: station.st_peters.cream_dooryard_a
+    Activity: 0
+    Why: out on his own step with the tea, looking at the sky over the east row
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 7
+    StationId: station.st_peters.flats_lookout
+    Activity: 1
+    Why: west to the head of the flats to look over the mussel beds
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 12.25
+    StationId: station.st_peters.store_customer_c
+    Activity: 2
+    Why: in to the store counter for his dinner
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 13.5
+    StationId: station.st_peters.wharf_stage_a
+    Activity: 1
+    Why: down to the wharf stage to give Theresa a hand
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 17.5
+    StationId: station.st_peters.cream_dooryard_a
+    Activity: 0
+    Why: home along the row for his supper
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 22
+    StationId: station.st_peters.home_cream_a
+    Activity: 0
+    Why: in for the night
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  WalkSpeedMetresPerSecond: 1.15
+  ScheduleJitterMinutes: 6
+  CatchUpSpeedMultiplier: 1.6
+  WeeklyDays: []
+  Crossings: []
+  Passages: []

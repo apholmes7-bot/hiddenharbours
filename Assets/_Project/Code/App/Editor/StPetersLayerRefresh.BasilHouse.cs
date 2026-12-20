@@ -100,7 +100,21 @@ namespace HiddenHarbours.App.Editor
             int parent = names.IndexOf(parentName);
             if (parent < 0) throw new Refusal("RoutineLanes has no node " + parentName);
             int at = names.IndexOf(StPetersRoutines.LaneBasilHouse);
-            if (at >= 0 && at != names.Count - 1) throw new Refusal($"RoutineLanes' {StPetersRoutines.LaneBasilHouse} is not its last node.");
+            if (at >= 0 && at != names.Count - 1)
+            {
+                // Nodes appended after his (the households, 2026-12-19): the scene's tree must then be the table's own,
+                // node for node, and his junction is re-written as the whole table writes it (VillageLifeLanes' way),
+                // which leaves a settled scene byte for byte as it stands.
+                if (!names.SequenceEqual(table.Names))
+                    throw new Refusal($"RoutineLanes' {StPetersRoutines.LaneBasilHouse} is not its last node, and the nodes after it are not the lane table's.");
+                string whole = DockVectorArray(lanes.Text, "_nodePositions", table.Positions);
+                whole = DockVectorArray(whole, "_via", table.Via);
+                whole = SetField(whole, "_nodeParents", Hex(table.Parents));
+                whole = SetField(whole, "_viaStart", Hex(table.ViaStart));
+                whole = SetField(whole, "_viaCount", Hex(table.ViaCount));
+                patch.Edit(lanes, whole, $"RoutineLanes: the {StPetersRoutines.LaneBasilHouse} junction, as the lane table lays it");
+                return patch.Seal(scene);
+            }
             // As PlanTavernRoutines counts it: where the OTHER nodes' bends end. His slice is the tail of _via, so the
             // stale line the landing step leaves there is overwritten, and a re-plan writes the same tail again.
             int viaTotal = 0;

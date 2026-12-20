@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e462da886a40bdc4b939f20562ce84c3, type: 3}
+  m_Name: ReneChiassonRoutine
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineDef
+  Id: routine.rene_chiasson
+  RegionId: region.st_peters
+  Npc: {fileID: 11400000, guid: ecfa620334b44cbfb4b1042dc60e5591, type: 2}
+  Entries:
+  - StartHour: 5.5
+    StationId: station.st_peters.harbour_dooryard_b
+    Activity: 0
+    Why: out first on the step
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 6.25
+    StationId: station.st_peters.wharf_stage_a
+    Activity: 1
+    Why: down the island to the wharf stage
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 13
+    StationId: station.st_peters.slip_head
+    Activity: 1
+    Why: his dinner eaten on the stage, along to the slip head for the afternoon,
+      taking the boats' lines
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 18
+    StationId: station.st_peters.harbour_dooryard_b
+    Activity: 0
+    Why: home to his own step for the evening
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 21
+    StationId: station.st_peters.home_harbour_b
+    Activity: 0
+    Why: in for the night
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  WalkSpeedMetresPerSecond: 1.2
+  ScheduleJitterMinutes: 6
+  CatchUpSpeedMultiplier: 1.6
+  WeeklyDays: []
+  Crossings: []
+  Passages: []

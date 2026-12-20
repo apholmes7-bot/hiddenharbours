@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e462da886a40bdc4b939f20562ce84c3, type: 3}
+  m_Name: GiselePoirierRoutine
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineDef
+  Id: routine.gisele_poirier
+  RegionId: region.st_peters
+  Npc: {fileID: 11400000, guid: 727d19f5424549f59c0af927f1ea516b, type: 2}
+  Entries:
+  - StartHour: 7.25
+    StationId: station.st_peters.farmhouse_dooryard_b
+    Activity: 0
+    Why: out on the farmhouse step to see Eileen off down the hill
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 9.75
+    StationId: station.st_peters.store_customer_c
+    Activity: 2
+    Why: down to the store for the morning's shopping
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 10.5
+    StationId: station.st_peters.garden_rows_b
+    Activity: 1
+    Why: her rows in the west garden, beside Monique's
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 15
+    StationId: station.st_peters.farmhouse_dooryard_b
+    Activity: 0
+    Why: home to the farmhouse step
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 18
+    StationId: station.st_peters.home_farmhouse_c
+    Activity: 0
+    Why: supper with Raymond and Eileen
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 19.25
+    StationId: station.st_peters.farmhouse_dooryard_b
+    Activity: 0
+    Why: out on the farmhouse step with Raymond in the evening
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 21
+    StationId: station.st_peters.home_farmhouse_c
+    Activity: 0
+    Why: in for the night
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  WalkSpeedMetresPerSecond: 1
+  ScheduleJitterMinutes: 5
+  CatchUpSpeedMultiplier: 1.6
+  WeeklyDays: []
+  Crossings: []
+  Passages: []

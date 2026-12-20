@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.DialogueDef
   Id: dialogue.theresa_first
   FirstLines:
-  - 'Theresa Gillis. Cream house, second step. You''ll smell the cannery on me before you see me.'
-  - 'Angus has the mussel beds and I have the packing table. Between us there''s supper and something to sell.'
+  - 'Theresa Gillis. Cream house, second step. The cannery''s shut this year, so it''s salt fish you''ll smell on me.'
+  - 'Angus has the mussel beds and I have the flakes on the wharf. Between us there''s supper and something to sell.'
   - 'Wipe your boots if you come in. That''s all I ask of anybody.'
   RepeatLines:
   - 'Still on your feet? Good. The island''s hard on new boots.'

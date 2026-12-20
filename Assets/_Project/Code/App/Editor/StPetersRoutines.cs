@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -397,6 +397,11 @@ namespace HiddenHarbours.App.Editor
             Vector2 basilYard = StPetersBasilHouse.Dooryard;
             Add(LaneBasilHouse, basilYard, nTavern, FlatsBends(road, basilYard, doorAlong));
 
+            // --- The households, batch 1 (2026-12-19): the three village homes' door yards and the west garden,
+            //     appended after Basil's so every older index stands (StPetersFamilies).
+            foreach (StPetersFamilies.Node node in StPetersFamilies.Nodes())
+                Add(node.Name, node.Position, names.IndexOf(node.Parent), node.Bends);
+
             return new LaneTable(names.ToArray(), positions.ToArray(), parents.ToArray(),
                                  viaStart.ToArray(), viaCount.ToArray(), via.ToArray());
         }
@@ -684,6 +689,12 @@ namespace HiddenHarbours.App.Editor
             Indoor(StationPostOfficeCounter, "postOffice", 0f, LanePostOffice,
                    "behind the post office counter. ⚠️ Its street door is on the OPPOSITE wall to a " +
                    "house's and 1.68 m off its centre, both MEASURED — see InsideStandPoint");
+
+            // --- the households, batch 1 (StPetersFamilies): their homes, dooryards and places of work.
+            foreach (StPetersFamilies.IndoorRow row in StPetersFamilies.IndoorRows())
+                Indoor(row.Id, row.Building, row.Lateral, row.Lane, row.Why);
+            foreach (StPetersFamilies.OutdoorRow row in StPetersFamilies.OutdoorRows())
+                Outdoor(row.Id, row.Position, row.Heading, row.Lane, row.Why);
 
             // --- the tavern's seats: offsets measured off its barroom, so they follow the building.
             if (interiors.TryGetValue(StPetersTavern.BuildingName, out BuildingInterior tavern) && tavern != null)
@@ -1166,7 +1177,7 @@ namespace HiddenHarbours.App.Editor
         /// checks that every routine asset names one of them — so a typo in a routine is a red test rather
         /// than a villager who quietly stands still for the rest of the milestone.
         /// </summary>
-        public static readonly string[] AllStationIds =
+        public static readonly string[] AllStationIds = new[]
         {
             StationGreenA, StationGreenB, StationGreenC, StationGreenD,
             StationCottageStep, StationCottageGarden, StationGinnyVillageMark,
@@ -1183,16 +1194,16 @@ namespace HiddenHarbours.App.Editor
             StationTavernStove, StationTavernStage,
             StationFlatsDig,
             StationHomeBasil,
-        };
+        }.Concat(StPetersFamilies.AllStationIds).ToArray();
 
         /// <summary>Every lane junction this region declares — the names a station may hang off.</summary>
-        public static readonly string[] AllLaneNodeNames =
+        public static readonly string[] AllLaneNodeNames = new[]
         {
             LaneGreen, LaneStore, LaneSchool, LaneFarmhouse, LanePostOffice,
             LaneSaltbox, LaneSageCottage, LaneCottage, LaneGinnyPlot,
             LaneFlatsHead, LaneSlipHead, LaneWharfHead, LaneTavern,
             LaneBasilHouse,
-        };
+        }.Concat(StPetersFamilies.LaneNodeNames).ToArray();
 
         // =====================================================================================
         //  THE TWO SPOTS THIS FILE SHARES WITH THE ANCHORED PLACEMENT

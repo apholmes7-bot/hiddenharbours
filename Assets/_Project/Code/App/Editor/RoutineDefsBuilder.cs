@@ -352,10 +352,200 @@ namespace HiddenHarbours.App.Editor
                         At(22.90f, StPetersRoutines.StationTavernKeeper, RoutineActivity.Work,
                            "back behind the bar until it shuts at midnight", BarKeeper),
                     }),
+        }.Concat(Households).ToArray();
+
+        /// <summary>
+        /// <b>THE HOUSEHOLDS, BATCH 1</b> (director 2026-12-19: "Yes, as proposed"; StPetersFamilies holds their places).
+        /// Nine days that overlap by household: two of a house out on their own step together at dawn and dusk, the
+        /// wharf stage worked by three, the west garden by two, and the store minded by Fernand while Marguerite walks
+        /// the mail. ⚠️ FERNAND'S DAY DOES NOT READ THE STORE'S SIGN OR ITS CLOSING: a change to both is in review on
+        /// another branch. When it lands, join his evening to her closing (he would lock up with her).
+        /// The tavern seats' clips (round table, bar) are rig 12's; these nine are on rig 10, so at a seat they stand.
+        /// </summary>
+        static IEnumerable<Day> Households => new[]
+        {
+            // ---- the cream saltbox ---------------------------------------------------------------------------------
+            new Day("AngusGillis", "routine.angus_gillis", walkSpeed: 1.15f, jitterMinutes: 6f,
+                    why: "Angus picks the mussel beds at the head of the flats in the morning and helps Theresa at the " +
+                         "wharf stage after his dinner; the two of them end the day on their own step",
+                    new[]
+                    {
+                        At(6.00f, StPetersFamilies.StationCreamDooryardA, RoutineActivity.Home,
+                           "out on his own step with the tea, looking at the sky over the east row"),
+                        At(7.00f, StPetersRoutines.StationFlatsLookout, RoutineActivity.Work,
+                           "west to the head of the flats to look over the mussel beds"),
+                        At(12.25f, StPetersRoutines.StationStoreCustomerC, RoutineActivity.Errand,
+                           "in to the store counter for his dinner"),
+                        At(13.50f, StPetersFamilies.StationWharfStageA, RoutineActivity.Work,
+                           "down to the wharf stage to give Theresa a hand"),
+                        At(17.50f, StPetersFamilies.StationCreamDooryardA, RoutineActivity.Home,
+                           "home along the row for his supper"),
+                        At(22.00f, StPetersFamilies.StationHomeCreamA, RoutineActivity.Home, "in for the night"),
+                    }),
+            new Day("TheresaGillis", "routine.theresa_gillis", walkSpeed: 1.05f, jitterMinutes: 5f,
+                    why: "the cannery is shut this year, so Theresa splits and salts at the wharf stage all day",
+                    new[]
+                    {
+                        At(6.25f, StPetersFamilies.StationCreamDooryardB, RoutineActivity.Home,
+                           "out on the step beside Angus before work"),
+                        At(7.25f, StPetersFamilies.StationWharfStageB, RoutineActivity.Work,
+                           "down the island to the wharf stage, splitting and salting"),
+                        At(15.00f, StPetersFamilies.StationHomeCreamB, RoutineActivity.Home,
+                           "home off the stage to get the supper on"),
+                        At(19.50f, StPetersFamilies.StationCreamDooryardB, RoutineActivity.Home,
+                           "out on the step with Angus in the evening"),
+                        At(21.50f, StPetersFamilies.StationHomeCreamB, RoutineActivity.Home, "in for the night"),
+                    }),
+
+            // ---- the white gable -----------------------------------------------------------------------------------
+            new Day("PaulLandry", "routine.paul_landry", walkSpeed: 1.10f, jitterMinutes: 6f,
+                    why: "Paul mends roofs: this week the harbour gable's while Dougie and Rene are at the wharf, and " +
+                         "his own in the afternoon",
+                    new[]
+                    {
+                        At(6.50f, StPetersFamilies.StationWhiteGableDooryardA, RoutineActivity.Home,
+                           "out on his own step at the east end of the row"),
+                        At(8.00f, StPetersFamilies.StationHarbourDooryardB, RoutineActivity.Work,
+                           "across the village to mend the harbour gable's roof"),
+                        At(12.00f, StPetersFamilies.StationHomeWhiteGableA, RoutineActivity.Home,
+                           "home for his dinner"),
+                        At(13.50f, StPetersFamilies.StationWhiteGableDooryardA, RoutineActivity.Work,
+                           "out to his own roof for the afternoon"),
+                        At(18.00f, StPetersFamilies.StationHomeWhiteGableA, RoutineActivity.Home, "in for supper"),
+                        At(19.50f, StPetersFamilies.StationWhiteGableDooryardA, RoutineActivity.Home,
+                           "out on the step with Monique in the evening"),
+                        At(21.50f, StPetersFamilies.StationHomeWhiteGableA, RoutineActivity.Home, "in for the night"),
+                    }),
+            new Day("MoniqueLandry", "routine.monique_landry", walkSpeed: 1.15f, jitterMinutes: 5f,
+                    why: "Monique keeps the family's rows in the west garden, morning and afternoon",
+                    new[]
+                    {
+                        At(6.25f, StPetersFamilies.StationWhiteGableDooryardB, RoutineActivity.Home,
+                           "out on the step before the day"),
+                        At(7.00f, StPetersFamilies.StationGardenRowsA, RoutineActivity.Work,
+                           "across the village to the family's rows in the west garden"),
+                        At(11.50f, StPetersRoutines.StationStoreCustomerC, RoutineActivity.Errand,
+                           "up to the store counter"),
+                        At(12.15f, StPetersFamilies.StationGardenRowsA, RoutineActivity.Work, "back to the rows"),
+                        At(17.00f, StPetersFamilies.StationHomeWhiteGableB, RoutineActivity.Home, "home for supper"),
+                        At(19.50f, StPetersFamilies.StationWhiteGableDooryardB, RoutineActivity.Home,
+                           "out on the step with Paul"),
+                        At(21.50f, StPetersFamilies.StationHomeWhiteGableB, RoutineActivity.Home, "in for the night"),
+                    }),
+
+            // ---- the harbour gable ---------------------------------------------------------------------------------
+            new Day("DougieMacNeil", "routine.dougie_macneil", walkSpeed: 1.30f, jitterMinutes: 7f,
+                    why: "Dougie was on the cannery floor until it shut; now he works the wharf stage, morning and afternoon",
+                    new[]
+                    {
+                        At(5.75f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Home, "out early on the step"),
+                        At(6.50f, StPetersFamilies.StationWharfStageC, RoutineActivity.Work,
+                           "down the island to the wharf stage, his dinner eaten on the stage"),
+                        At(15.75f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Home,
+                           "home off the stage, the flakes covered"),
+                        At(18.50f, StPetersFamilies.StationHomeHarbourA, RoutineActivity.Home, "in for his supper"),
+                        At(19.25f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Home,
+                           "out on the step with Rene in the evening"),
+                        At(21.00f, StPetersFamilies.StationHomeHarbourA, RoutineActivity.Home, "in for the night"),
+                    }),
+            new Day("ReneChiasson", "routine.rene_chiasson", walkSpeed: 1.20f, jitterMinutes: 6f,
+                    why: "Rene bosses the wharf stage in the morning and takes the boats' lines at the slip in the afternoon",
+                    new[]
+                    {
+                        At(5.50f, StPetersFamilies.StationHarbourDooryardB, RoutineActivity.Home, "out first on the step"),
+                        At(6.25f, StPetersFamilies.StationWharfStageA, RoutineActivity.Work,
+                           "down the island to the wharf stage"),
+                        At(13.00f, StPetersRoutines.StationSlipHead, RoutineActivity.Work,
+                           "his dinner eaten on the stage, along to the slip head for the afternoon, taking the boats' lines"),
+                        At(18.00f, StPetersFamilies.StationHarbourDooryardB, RoutineActivity.Home,
+                           "home to his own step for the evening"),
+                        At(21.00f, StPetersFamilies.StationHomeHarbourB, RoutineActivity.Home, "in for the night"),
+                    }),
+
+            // ---- the white farmhouse -------------------------------------------------------------------------------
+            new Day("RaymondPoirier", "routine.raymond_poirier", walkSpeed: 1.15f, jitterMinutes: 6f,
+                    why: "Raymond sees to the hens at first light and does the island's odd jobs with Paul. (The " +
+                         "homestead field is not cleared yet: his field hours wait for it. His Friday and Saturday " +
+                         "nights at the tavern wait for a free bar place: every one is a regular's or a visitor's.)",
+                    new[]
+                    {
+                        At(5.50f, StPetersFamilies.StationFarmhouseDooryardC, RoutineActivity.Work,
+                           "out at first light to see to the hens"),
+                        At(9.00f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Work,
+                           "across the village to lend Paul a hand at the harbour gable"),
+                        At(12.00f, StPetersFamilies.StationHomeFarmhouseB, RoutineActivity.Home, "home up the hill for his dinner"),
+                        At(13.00f, StPetersFamilies.StationFarmhouseDooryardC, RoutineActivity.Work,
+                           "the afternoon about the farmhouse yard"),
+                        At(18.00f, StPetersFamilies.StationHomeFarmhouseB, RoutineActivity.Home,
+                           "supper at the farmhouse with Gisele and Eileen"),
+                        At(19.50f, StPetersFamilies.StationFarmhouseDooryardC, RoutineActivity.Home,
+                           "out on the step with Gisele in the evening"),
+                        At(21.25f, StPetersFamilies.StationHomeFarmhouseB, RoutineActivity.Home, "in for the night"),
+                    }),
+            new Day("GiselePoirier", "routine.gisele_poirier", walkSpeed: 1.00f, jitterMinutes: 5f,
+                    why: "Gisele sees Eileen off to school, keeps her rows in the west garden beside Monique's, and is on " +
+                         "her own step in the evening. (Her Saturdays at the tavern for the band wait for a free bar place.)",
+                    new[]
+                    {
+                        At(7.25f, StPetersFamilies.StationFarmhouseDooryardB, RoutineActivity.Home,
+                           "out on the farmhouse step to see Eileen off down the hill"),
+                        At(9.75f, StPetersRoutines.StationStoreCustomerC, RoutineActivity.Errand,
+                           "down to the store for the morning's shopping"),
+                        At(10.50f, StPetersFamilies.StationGardenRowsB, RoutineActivity.Work,
+                           "her rows in the west garden, beside Monique's"),
+                        At(15.00f, StPetersFamilies.StationFarmhouseDooryardB, RoutineActivity.Home, "home to the farmhouse step"),
+                        At(18.00f, StPetersFamilies.StationHomeFarmhouseC, RoutineActivity.Home, "supper with Raymond and Eileen"),
+                        At(19.25f, StPetersFamilies.StationFarmhouseDooryardB, RoutineActivity.Home,
+                           "out on the farmhouse step with Raymond in the evening"),
+                        At(21.00f, StPetersFamilies.StationHomeFarmhouseC, RoutineActivity.Home, "in for the night"),
+                    }),
+
+            // ---- over the store ------------------------------------------------------------------------------------
+            new Day("FernandComeau", "routine.fernand_comeau", walkSpeed: 1.00f, jitterMinutes: 3f,
+                    why: "Fernand keeps the store's back room (the ice, the gas, the shelves) and minds the counter under " +
+                         "the awning while Marguerite walks the mail; once she has turned the board to CLOSED he walks down " +
+                         "to the green beside her. The board is hers to turn, so he never touches it. His tavern evening " +
+                         "with her waits for a free round-table place: every one is a regular's or a visitor's",
+                    new[]
+                    {
+                        At(6.50f, StPetersFamilies.StationHomeStoreB, RoutineActivity.Work,
+                           "down into the back room before she turns the board to OPEN: the ice, the gas and the shelves"),
+                        At(13.00f, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
+                           "at the counter under the awning while Marguerite walks the mail up the lane"),
+                        At(14.50f, StPetersFamilies.StationHomeStoreB, RoutineActivity.Work,
+                           "back to the back room when she is in again"),
+                        At(StoreShutsHour + StoreBoardMinutes / 60f, StPetersFamilies.StationGreenE, RoutineActivity.Errand,
+                           "the board turned to CLOSED, down to the green with Marguerite"),
+                        At(20.50f, StPetersFamilies.StationHomeStoreB, RoutineActivity.Home,
+                           "home and upstairs when she goes across to the tavern"),
+                    }),
         };
 
         [MenuItem(MenuBuild, priority = 240)]
         public static void Build() => Author(overwrite: false);
+
+        /// <summary>Headless <see cref="Build"/> (<c>-executeMethod</c>): creates the absent routine assets only, and
+        /// with <c>-rewriteRoutines A,B</c> rewrites the named villagers' assets (by NpcDef asset name) from this table,
+        /// leaving every other villager's retimed asset alone. Grep the log for <c>[RoutineDefsBuilder] CLI OK</c>.</summary>
+        public static void BuildCli()
+        {
+            try
+            {
+                string[] args = System.Environment.GetCommandLineArgs();
+                int at = System.Array.IndexOf(args, "-rewriteRoutines");
+                string[] only = at >= 0 && at + 1 < args.Length
+                    ? args[at + 1].Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries)
+                    : null;
+                Author(overwrite: false, rewriteOnly: only);
+                Debug.Log("[RoutineDefsBuilder] CLI OK");
+                EditorApplication.Exit(0);
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"[RoutineDefsBuilder] CLI FAILED: {e}");
+                EditorApplication.Exit(1);
+            }
+        }
 
         [MenuItem(MenuRewrite, priority = 241)]
         public static void Rewrite()
@@ -369,7 +559,7 @@ namespace HiddenHarbours.App.Editor
             if (ok) Author(overwrite: true);
         }
 
-        static void Author(bool overwrite)
+        static void Author(bool overwrite, ICollection<string> rewriteOnly = null)
         {
             EnsureFolder(RoutinesFolder);
 
@@ -390,7 +580,8 @@ namespace HiddenHarbours.App.Editor
                 string path = $"{RoutinesFolder}/{day.NpcAsset}Routine.asset";
                 var existing = AssetDatabase.LoadAssetAtPath<RoutineDef>(path);
 
-                if (existing != null && !overwrite)
+                bool named = rewriteOnly != null && rewriteOnly.Contains(day.NpcAsset);
+                if (existing != null && !overwrite && !named)
                 {
                     kept.Add($"{npc.DisplayName} ({existing.Entries.Length} block(s))");
                     if (existing.RegionId != StPetersLayerRefresh.StPetersRegionId)
@@ -415,6 +606,8 @@ namespace HiddenHarbours.App.Editor
                 def.WalkSpeedMetresPerSecond = day.WalkSpeed;
                 def.ScheduleJitterMinutes = day.JitterMinutes;
                 def.Entries = day.Blocks;
+                // A named rewrite is the table's day exactly, and the table authors no weekday differences.
+                if (named) def.WeeklyDays = System.Array.Empty<RoutineWeeklyDay>();
 
                 if (existing != null)
                 {

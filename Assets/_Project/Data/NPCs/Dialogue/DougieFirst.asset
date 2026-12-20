@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.DialogueDef
   Id: dialogue.dougie_first
   FirstLines:
-  - 'Dougie MacNeil. I''m on the cannery floor, me and Theresa and whoever else they can keep.'
+  - 'Dougie MacNeil. I was on the cannery floor, me and Theresa, till they shut it. Now it''s the wharf stage and the flakes.'
   - 'Rene and I split the harbour gable. He''s out before light and I''m in after dark, so we get along fine.'
-  - 'Fish comes in, somebody has to put it in a tin. That''s the whole job, and there''s less of it every year.'
+  - 'Fish comes in, somebody has to put it in a tin. That was the whole job, and there''s none of it this year.'
   RepeatLines:
-  - 'Back to the floor for me. Mind the tide.'
+  - 'Back to the flakes for me. Mind the tide.'
