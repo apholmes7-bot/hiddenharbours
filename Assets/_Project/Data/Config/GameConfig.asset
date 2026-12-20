@@ -497,6 +497,7 @@ MonoBehaviour:
     SpringHighWater: 2.2
     TideMargin: 0.16
     DriftMetres: 4.5
+    BuriedPlantMetres: 0.32
     SandCover: 0.94
     StoneCover: 0.48
     TrackWeight: 0.28

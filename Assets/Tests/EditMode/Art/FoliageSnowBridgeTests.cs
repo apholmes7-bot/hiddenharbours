@@ -52,7 +52,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
         public void BakedMasksMatchTheSpriteGridAndImportAsLinearBytes()
         {
             var masks = Resources.LoadAll<Texture2D>("HouseSnow");
-            Assert.AreEqual(18, masks.Length);
+            Assert.AreEqual(58, masks.Length);
+            foreach (string name in new[] { "Village_stPetersTavern", "Village_ginnyWoodshed",
+                         "Yard_barrelPlanter", "TavernStreet_flowerBedWall", "TavernStreet_hedge100RunEwA" })
+                Assert.IsTrue(System.Array.Exists(masks, m => m.name == name), name);
             foreach (var mask in masks)
             {
                 var paths = UnityEditor.AssetDatabase.FindAssets(mask.name + " t:Texture2D",

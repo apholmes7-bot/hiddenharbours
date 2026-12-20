@@ -135,7 +135,7 @@ namespace HiddenHarbours.Art
                         if (sheet.StartsWith("Village_", System.StringComparison.Ordinal) ||
                             sheet.StartsWith("Yard_", System.StringComparison.Ordinal) ||
                             sheet.StartsWith("NmcCreek_creekHouse_", System.StringComparison.Ordinal) ||
-                            sheet == "TavernStreet_smokehouse")
+                            sheet.StartsWith("TavernStreet_", System.StringComparison.Ordinal))
                             mask = Resources.Load<Texture2D>("HouseSnow/" + sheet);
                         masks.Add(source, mask);
                     }
@@ -218,7 +218,7 @@ namespace HiddenHarbours.Art
             if (cover <= 0f) return;
             var s = GameServices.FoliageSnow;
             Shader.SetGlobalVector(Coast, new Vector4(s.SpringHighWater, s.TideMargin, 1f / Mathf.Max(0.1f, s.DriftMetres), 0));
-            Shader.SetGlobalVector(Ground, new Vector4(s.SandCover, s.StoneCover, s.TrackWeight, 0));
+            Shader.SetGlobalVector(Ground, new Vector4(s.SandCover, s.StoneCover, s.TrackWeight, s.BuriedPlantMetres));
             Shader.SetGlobalVector(Surfaces, new Vector4(s.RoofOpacity, s.DeckOpacity, s.ClearedFraction, s.MinFacetUp));
             Shader.SetGlobalVector(Dusk, s.DuskSnow.linear);
             Shader.SetGlobalVector(Shade, s.SnowShade.linear);

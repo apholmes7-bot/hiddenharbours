@@ -147,6 +147,7 @@ namespace HiddenHarbours.Core
         public float SpringHighWater;
         [Min(0)] public float TideMargin;
         [Min(0.1f)] public float DriftMetres;
+        [Min(0f)] public float BuriedPlantMetres;
         [Range(0, 1)] public float SandCover, StoneCover, TrackWeight;
         public Color SnowShade, SnowMiddle, SnowLight;
         [Range(0, 1)] public float RoofOpacity, DeckOpacity, ClearedFraction, MinFacetUp;
@@ -168,6 +169,7 @@ namespace HiddenHarbours.Core
             SpringHighWater = 2.2f,
             TideMargin = 0.16f,
             DriftMetres = 4.5f,
+            BuriedPlantMetres = 0.32f,
             SandCover = 0.94f, StoneCover = 0.48f, TrackWeight = 0.28f,
             RoofOpacity = 0.73f, DeckOpacity = 0.65f, ClearedFraction = 0.31f, MinFacetUp = 0.45f,
             DuskSnow = new Color32(149, 198, 255, 255),

@@ -97,8 +97,8 @@ function roofMask(frame) {
     };
 }
 
-for (const s of houses.concat(yard.pieces.filter(s => s.cat === 'fence'))) {
-    const fence = s.cat === 'fence';
+for (const s of houses.concat(yard.pieces.filter(s => ['fence','bed','hedge','planter'].includes(s.cat) || s.piece === 'doryPlanter'))) {
+    const landscaping = !!s.cat;
     const cols = s.cols ?? s.columns;
     const opts = builds[s.build] ?? vm.runInNewContext('('+s.optionsJs+')');
     const w = s.cellW*cols, h = s.cellH*s.rows;
@@ -107,22 +107,33 @@ for (const s of houses.concat(yard.pieces.filter(s => s.cat === 'fence'))) {
         // CounterClockwise in the rig, corrected to the catalog facing in the sheet.
         const dir = (s.facings-d)%s.facings;
         const wharf = s.rig === 'wharfBuilding2';
-        const frame = fence ? YardIso.frame(s.piece,dir,opts)
+        const frame = landscaping ? YardIso.frame(s.piece,dir,opts)
             : (wharf ? WharfBuilding2 : HouseIso).frame(dir,opts);
         const {gb,sv,W,H} = frame;
         if (!wharf) assert.equal(W,s.nativeCellW ?? yard.nativeCellW);
         if (!wharf) assert.equal(H,s.nativeCellH ?? yard.nativeCellH);
         const ox = (d%cols)*s.cellW, oy = Math.floor(d/cols)*s.cellH;
-        const roof = fence ? null : roofMask(frame);
+        const roof = landscaping ? null : roofMask(frame);
+        const dormant = new Set(Object.entries(frame.mdl.MI)
+            .filter(([name]) => /^(leaf|bloom|weed)/.test(name)).map(([,id]) => id));
         let count = 0;
         for (let y=0;y<s.cellH;y++) for (let x=0;x<s.cellW;x++) {
             const u = x+s.cropX-(frame.x0 ?? 0), v = y+s.cropY-(frame.y0 ?? 0);
             if (u<0 || v<0 || u>=W || v>=H) continue;
             const i = v*W+u;
             // CoastalPass 3.2.0 exposure gates. Keep steps clear and exclude emitters.
-            if (!gb.a[i] || gb.em[i] || gb.nz[i]<=0.3 || sv[i]<=46 || (!fence && gb.Z[i]<1)) continue;
+            if (!gb.a[i] || gb.em[i]) continue;
+            const at = (oy+y)*(w+1)+ox+x+1;
+            if (landscaping && dormant.has(gb.mi[i])) {
+                // 64 is dormant growth below an exposed shelf.
+                rows[at] = sv[i]>75 && (gb.nz[i]>.06 || sv[i]>185) ?
+                    (gb.nz[i]>.5 ? 14 : 88) : 64;
+                count++;
+                continue;
+            }
+            if (gb.nz[i]<=0.3 || sv[i]<=46 || (!landscaping && gb.Z[i]<1)) continue;
             const slope = 1-gb.nz[i], shelter = 1-sv[i]/255;
-            rows[(oy+y)*(w+1)+ox+x+1] = fence
+            rows[at] = landscaping
                 ? Math.min(63,Math.round(9+47*slope+25*shelter)) : roof(i,x,y);
             count++;
         }
@@ -179,4 +190,24 @@ for (const s of manifest.sprites.filter(s=>s.piece==='creekHouse')) {
             rows[y*(w+1)+1+x]=roof(i,x,y);
     }
     writeMask({sheet:s.file},w,h,rows);
+}
+
+// The street kit has keyed materials instead of normals. Light and tip
+// are the sky-facing crown. Bury flower clumps but keep the bed's low rim.
+for (const key of street.KEYS.filter(k=>/^(Hedge|Flower)/.test(k))) {
+    const camel = key.replaceAll('_','').replaceAll('EW','Ew').replaceAll('NS','Ns');
+    const sheet = 'TavernStreet_'+camel[0].toLowerCase()+camel.slice(1)+'.png';
+    if (!fs.existsSync('Assets/_Project/Art/Sprites/TavernStreet/'+sheet)) continue;
+    const {w,h} = street.render(key), keys = street.toneKeys(key);
+    const rows = Buffer.alloc((w+1)*h);
+    for (let i=0;i<keys.length;i++) {
+        const tone=keys[i];
+        if (!tone) continue;
+        const y=Math.floor(i/w);
+        rows[i+y+1] = key.startsWith('FlowerClump') ? 128 :
+            key.startsWith('FlowerBed') ? (y < h*.55 ? 128 : tone.startsWith('soil') ? 64 : 16) :
+            y<h*.43 ? (/tip|light/.test(tone) ? 12 : 86) :
+            y<h*.73 && /tip|light/.test(tone) ? 148 : 64;
+    }
+    writeMask({sheet},w,h,rows);
 }

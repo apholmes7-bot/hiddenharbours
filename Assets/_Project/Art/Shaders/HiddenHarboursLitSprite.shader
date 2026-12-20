@@ -221,6 +221,14 @@ Shader "HiddenHarbours/LitSprite"
                     // R8 baked by house-snow.cjs. Two relief bits, six cover bits.
                     uint mask = (uint)round(SAMPLE_TEXTURE2D(_SnowMask, sampler_SnowMask, IN.uv).r * 255);
                     float threshold = (mask & 63u) / 63.0;
+                    // Zero threshold with a nonzero tag belongs to the yard
+                    // kit. Bury blooms, brown off stems and the hedge underside.
+                    if (mask == 128u && _FoliageSnow >= .25) discard;
+                    if (mask == 64u || mask == 128u)
+                    {
+                        float value = dot(col.rgb, float3(.28,.57,.15));
+                        col.rgb = lerp(col.rgb, value * float3(.86,.76,.65), saturate(4*_FoliageSnow));
+                    }
                     if (threshold > 0 && threshold <= _FoliageSnow)
                     {
                         uint tone = mask >> 6;
