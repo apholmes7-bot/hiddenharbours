@@ -261,6 +261,10 @@ namespace HiddenHarbours.World
                     if (SeatStepNow(seated, skin, out _, out _) != TavernClipSchedule.SeatStep.Seated) return false;
                     surface = seated.Surface;
                     return true;
+                case NpcStandingActivityDef customer when !_routine.IsAway &&
+                    _routine.HoldPhase == ConversationHoldPhase.Idle && !string.IsNullOrEmpty(customer.DrinkRestState):
+                    surface = customer.Surface;
+                    return true;
                 case NpcBarKeeperActivityDef keeper: surface = keeper.Surface; return true;
                 default: return false;
             }

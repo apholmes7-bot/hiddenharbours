@@ -558,7 +558,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     var figure = v.GetComponentInChildren<IsoCharacterFigureRenderer>();
                     Assert.IsNotNull(figure);
                     var props = v.GetComponent<CharacterFigurePresenter>().ClipProps;
-                    if (label == "table") Assert.AreEqual(1, props?.DrawnCount, $"{v.name} at second {i}");
+                    Assert.AreEqual(1, props?.DrawnCount, $"{v.name} at second {i}");
                     report.AppendFormat(" {0}/{1}/{2}", figure.DrawnStateKey, figure.DrawnFrame, props?.DrawnCount ?? 0);
                 }
                 report.AppendLine();

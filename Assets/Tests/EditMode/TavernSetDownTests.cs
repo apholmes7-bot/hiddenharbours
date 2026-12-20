@@ -130,6 +130,29 @@ namespace HiddenHarbours.Tests
         }
 
         [Test]
+        public void CounterDrinkStaysThroughTheLeanAndReturnsAfterEverySip()
+        {
+            var bar = AssetDatabase.LoadAssetAtPath<NpcStandingActivityDef>(ActivityFolder + "/BarCustomerActivity.asset");
+            var surface = bar.Surface;
+            int held = 0;
+            foreach (var skin in SkinsWithClipProps().Where(s => s.DrawsAsMesh(surface.SipState)))
+            {
+                Assert.IsTrue(surface.TryDrinkAt(skin, "leanOnBar", 0, out var drink, out var rest, out _));
+                Assert.AreEqual("mug_stoneware", drink.Variant);
+                Assert.AreEqual(ClipPropHand.Resting, rest.Hand);
+                Assert.IsTrue(skin.TryGetClip(surface.SipState, out var sip));
+                for (int f = 0; f < sip.FrameCount; f++)
+                {
+                    Assert.IsTrue(surface.TryDrinkAt(skin, surface.SipState, f, out var mug, out var key, out var reach));
+                    Assert.AreSame(drink, mug);
+                    if (reach) held++;
+                    else Assert.AreEqual(rest.Position, key.Position);
+                }
+            }
+            Assert.Positive(held);
+        }
+
+        [Test]
         public void OneVesselFollowsTheRightHandAndReturnsToItsOwnSpot()
         {
             var seat = AssetDatabase.LoadAssetAtPath<NpcSeatedActivityDef>(ActivityFolder + "/RoundTableSeatActivity.asset");
