@@ -50,6 +50,14 @@ namespace HiddenHarbours.Tests.RigBaking
                 {
                     string a = host10.EvaluateString($"String({g10}.normBuild('{key}')['{field}'])");
                     string b = host12.EvaluateString($"String({g12}.normBuild('{key}')['{field}'])");
+                    // The original deep ramp has a distinct id on rig 12. Check all six steps too.
+                    if (field == "skin" && a == "deep")
+                    {
+                        Assert.AreEqual("deep10", b, key);
+                        Assert.AreEqual(host10.EvaluateString($"{g10}.palettes.SKINS.deep.join(',')"),
+                                        host12.EvaluateString($"{g12}.palettes.SKINS.deep10.join(',')"), key);
+                        continue;
+                    }
                     Assert.AreEqual(a, b, $"{key}.{field} is '{a}' on rig 10 and '{b}' on rig 12");
                 }
 
