@@ -76,7 +76,11 @@ namespace HiddenHarbours.Art
                             Clip(renderer, sheet);
                     root.GetComponentsInChildren(false, _strips);
                     foreach (var strip in _strips)
-                        if (strip.TryGetComponent(out SpriteRenderer draw)) Clip(draw, sheet);
+                    {
+                        if (strip.TryGetComponent(out SpriteRenderer draw)) Clip(draw, sheet, true);
+                        if (strip.transform.parent != null && strip.transform.parent.TryGetComponent(out SpriteRenderer panel))
+                            Clip(panel, sheet, true);
+                    }
                 }
                 _roots.Clear();
                 _decor.Clear();
@@ -84,9 +88,10 @@ namespace HiddenHarbours.Art
             }
         }
 
-        void Clip(SpriteRenderer renderer, SpriteRenderer sheet)
+        // Either representation of a fence can become visible while the room stays open.
+        void Clip(SpriteRenderer renderer, SpriteRenderer sheet, bool fence = false)
         {
-            if (!renderer.enabled || renderer.forceRenderingOff || renderer.sprite == null ||
+            if (!renderer.enabled || (renderer.forceRenderingOff && !fence) || renderer.sprite == null ||
                 renderer.maskInteraction != SpriteMaskInteraction.None ||
                 !sheet.bounds.Intersects(renderer.bounds) || renderer == sheet ||
                 (sheet.transform.parent != null && renderer.transform.IsChildOf(sheet.transform.parent))) return;

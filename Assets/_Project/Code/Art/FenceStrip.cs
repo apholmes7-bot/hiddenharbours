@@ -30,6 +30,9 @@ namespace HiddenHarbours.Art
         static void OnLoaded(Scene scene, LoadSceneMode mode)
         {
             if (scene.name != "StPeters") return;
+            var host = new GameObject("Fence sorting");
+            SceneManager.MoveGameObjectToScene(host, scene);
+            var sorting = host.AddComponent<FenceStripSorting>();
             var sprites = new List<SpriteRenderer>();
             foreach (var root in scene.GetRootGameObjects())
             {
@@ -38,7 +41,7 @@ namespace HiddenHarbours.Art
                 {
                     if (!source.enabled || source.forceRenderingOff || source.sprite == null) continue;
                     float slope = GroundSlope(source.sprite.name);
-                    if (slope != 0f) Split(source, slope);
+                    if (slope != 0f) sorting.Add(source, Split(source, slope));
                 }
             }
         }
@@ -82,8 +85,9 @@ namespace HiddenHarbours.Art
                 SortingBands.DecorFloor, SortingBands.DecorCeiling);
         }
 
-        static void Split(SpriteRenderer source, float slope)
+        static List<SpriteRenderer> Split(SpriteRenderer source, float slope)
         {
+            var strips = new List<SpriteRenderer>();
             var sprite = source.sprite;
             var rect = sprite.rect;
             int width = Mathf.RoundToInt(rect.width);
@@ -116,9 +120,11 @@ namespace HiddenHarbours.Art
                 draw.flipY = source.flipY;
                 draw.sortingLayerID = source.sortingLayerID;
                 draw.sortingOrder = order;
+                draw.forceRenderingOff = true;
+                strips.Add(draw);
                 start = end;
             }
-            source.forceRenderingOff = true;
+            return strips;
         }
     }
 }

@@ -35,6 +35,10 @@ namespace HiddenHarbours.Tests.EditMode
                 var mask = root.AddComponent<RoomExteriorMask>();
                 var table = Draw(building.transform);
                 var flake = Draw(root.transform);
+                var panel = Draw(root.transform);
+                var strip = Draw(panel.transform);
+                strip.gameObject.AddComponent<FenceStrip>();
+                strip.forceRenderingOff = true;
                 var far = Draw(root.transform);
                 far.transform.localPosition = Vector3.right * 8;
                 var walker = Draw(root.transform);
@@ -42,12 +46,19 @@ namespace HiddenHarbours.Tests.EditMode
                 ShownRoofedRooms.Set(room, true);
                 mask.Refresh();
                 Assert.AreEqual(SpriteMaskInteraction.VisibleOutsideMask, flake.maskInteraction);
+                Assert.AreEqual(SpriteMaskInteraction.VisibleOutsideMask, panel.maskInteraction);
+                panel.forceRenderingOff = true;
+                strip.forceRenderingOff = false;
+                mask.Refresh();
+                Assert.AreEqual(SpriteMaskInteraction.VisibleOutsideMask, strip.maskInteraction);
                 Assert.AreEqual(SpriteMaskInteraction.None, table.maskInteraction);
                 Assert.AreEqual(SpriteMaskInteraction.None, far.maskInteraction);
                 Assert.AreEqual(SpriteMaskInteraction.None, walker.maskInteraction);
                 ShownRoofedRooms.Set(room, false);
                 mask.Refresh();
                 Assert.AreEqual(SpriteMaskInteraction.None, flake.maskInteraction);
+                Assert.AreEqual(SpriteMaskInteraction.None, panel.maskInteraction);
+                Assert.AreEqual(SpriteMaskInteraction.None, strip.maskInteraction);
             }
             finally
             {
