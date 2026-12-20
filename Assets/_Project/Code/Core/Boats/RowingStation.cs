@@ -21,6 +21,15 @@ namespace HiddenHarbours.Core
         /// <summary>True when the starboard oar is being rowed.</summary>
         public bool StarboardGripValid;
 
+        /// <summary>How far the hand on the port oar has come away from its grip toward its rest on his
+        /// thigh, 0..1, while <see cref="PortGripValid"/>: 0 (the default) on the grip, 1 at rest. The
+        /// station raises it over a short time once the oar lies at rest, so he lets go in a movement
+        /// rather than in one frame.</summary>
+        public float PortLetGo;
+
+        /// <summary>The same for the starboard hand.</summary>
+        public float StarboardLetGo;
+
         /// <summary>The port oar's grip: the point on its loom <c>GripInboard</c> metres inboard of the
         /// oarlock, where it is drawn this frame.</summary>
         public Vector3 PortGrip;

@@ -425,6 +425,7 @@ namespace HiddenHarbours.Art
             float sway = Vector2.Dot(through, new Vector2(heading.y, -heading.x));
             HullFoamSettings hullFoam = GameServices.HullFoam;
             float halfLength = _sternOffsetMeters;
+            PublishFootprint(halfLength, in hullFoam);
             // While the water draws her real waves, her trail foam thins and its fan is not laid, so
             // the waves behind her show (HullWaveSettings: TrailFoamShare, RetireFoamFan).
             // A short hull (a rowed dory) lays a thinner share still (HullWaveSettings.SmallHullTrailFoamShare).
@@ -846,6 +847,24 @@ namespace HiddenHarbours.Art
         /// force can see it: whether other boats ride another's wash is a simulation change with its
         /// own PR and its own helm verdict (ADR 0018, one sea / one force path).</para>
         /// </summary>
+        /// <summary>
+        /// Hand her waterline to the water shader (<see cref="HullFootprintRegistry"/>), laid exactly as
+        /// her foam is laid, so the sea's own foam can part round her. Every hull, moving or not: a moored
+        /// boat sits in the lanes too. Ranked by distance from the camera, so the hulls in view keep the slots.
+        /// </summary>
+        private void PublishFootprint(float halfLength, in HullFoamSettings hullFoam)
+        {
+            if (!(halfLength > 0f)) return;
+            if (hullFoam.LaneClearMeters <= 0f && hullFoam.LaneClearSoftMeters <= 0f) return;
+            Vector2 centre = HullPointLaid(Vector2.zero);
+            Vector2 stem = HullPointLaid(new Vector2(0f, halfLength));
+            Vector2 beam = HullPointLaid(new Vector2(RadiusMeters, 0f));
+            Camera cam = Camera.main;
+            float rank = cam != null ? ((Vector2)cam.transform.position - centre).sqrMagnitude : 0f;
+            HullFootprintRegistry.Publish(centre, stem - centre, beam - centre,
+                                          hullFoam.LaneClearMeters, hullFoam.LaneClearSoftMeters, rank);
+        }
+
         private void PublishWakeLift(Vector2 root, float wavelengthMetres, float gate01)
         {
             // The same forward direction the stern offset is measured along, so the train's axis and

@@ -358,8 +358,11 @@ namespace HiddenHarbours.Art
             SettleHeldProp();
             SettleClipProps(stand);
             // Her shadow and foliage outline take the shape the mesh is drawn in (the player's rule).
-            _castShape.Sync(_sprite, !DrawsInsteadOfSprite ? null
-                                     : _ashoreFigure != null && _ashoreFigure.Visible ? _ashoreFigure : _figure);
+            // Aboard, the figure stands on her deck away from the body at her pivot: its shadow is cast from
+            // its own feet (the 12-17 sixth review).
+            bool ashoreDrawn = _ashoreFigure != null && _ashoreFigure.Visible;
+            _castShape.Sync(_sprite, !DrawsInsteadOfSprite ? null : ashoreDrawn ? _ashoreFigure : _figure,
+                            onFigureFeet: DrawsInsteadOfSprite && !ashoreDrawn);
         }
 
         private readonly MeshFigureCastShape _castShape = new MeshFigureCastShape();

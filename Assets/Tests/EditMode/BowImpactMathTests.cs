@@ -18,6 +18,77 @@ namespace HiddenHarbours.Tests.EditMode
     {
         static BowImpactConfig Cfg() => BowImpactConfig.Default;
 
+        // ==== the bow shoulder (12-17 fourth review) =================================================
+
+        [Test]
+        public void TheShoulder_ShowsUnderPower_NotAtARowingPace_AndLosesNoDots()
+        {
+            var cfg = Cfg();
+            Assert.Greater(cfg.ShoulderPerSecond, 0f, "the shipped bow shows a shoulder");
+            Assert.AreEqual(0f, BowImpactMath.ShoulderOnset(1.5f, in cfg), 1e-6f, "a rowed dory (about 1.5 m/s) shows none");
+            Assert.AreEqual(0f, BowImpactMath.ShoulderOnset(cfg.ShoulderOnsetSpeed, in cfg), 1e-6f);
+            Assert.AreEqual(1f, BowImpactMath.ShoulderOnset(cfg.ShoulderFullSpeed, in cfg), 1e-6f);
+            float mid = BowImpactMath.ShoulderOnset(0.5f * (cfg.ShoulderOnsetSpeed + cfg.ShoulderFullSpeed), in cfg);
+            Assert.That(mid, Is.GreaterThan(0f).And.LessThan(1f));
+
+            // A rate with a carry: a second of 30 Hz ticks lays the per-second count, whatever the tick.
+            float carry = 0f;
+            int laid = 0;
+            for (int i = 0; i < 30; i++) laid += BowImpactMath.ShoulderCount(1f, 1f / 30f, in cfg, ref carry);
+            Assert.AreEqual(cfg.ShoulderPerSecond, laid, 1f, "per second at full onset");
+            carry = 0.5f;
+            Assert.AreEqual(0, BowImpactMath.ShoulderCount(0f, 1f / 30f, in cfg, ref carry), "stopped: none");
+            Assert.AreEqual(0f, carry, 1e-6f, "and nothing carried into the next start");
+            cfg.ShoulderPerSecond = 0f;
+            Assert.AreEqual(0f, BowImpactMath.ShoulderOnset(cfg.ShoulderFullSpeed, in cfg), 1e-6f, "0 = off");
+        }
+
+        [Test]
+        public void TheShoulder_FlaresFromTheStem_ToHerShoulder_AndNeverReachesHerStern()
+        {
+            var cfg = Cfg();
+            const float halfBeam = 1.4f;
+            Assert.AreEqual(cfg.ShoulderStemHalfWidthMeters, BowImpactMath.ShoulderHalfWidth(0f, halfBeam, in cfg), 1e-6f);
+            Assert.AreEqual(halfBeam * cfg.ShoulderBeamShare, BowImpactMath.ShoulderHalfWidth(1f, halfBeam, in cfg), 1e-6f);
+            Assert.Greater(BowImpactMath.ShoulderHalfWidth(0.25f, halfBeam, in cfg), 0.5f * halfBeam * cfg.ShoulderBeamShare,
+                           "a bow flares fast: half its width in the first quarter");
+            Assert.AreEqual(cfg.ShoulderStemHalfWidthMeters, BowImpactMath.ShoulderHalfWidth(1f, 0f, in cfg), 1e-6f,
+                            "no hull rig: the stem's own width");
+
+            // The furthest a dot can fall behind the cutwater, at a brisk 6 m/s, over its longest life: born at the
+            // aft end of the shoulder, carried at the least speed it keeps. The stern wash lies a hull's length
+            // (9 m and more under power) behind the stem, so the shoulder never feeds it.
+            const float speed = 6f;
+            float life = cfg.ShoulderLifetime * (1f + cfg.LifetimeJitter);
+            float kept = cfg.ShoulderCarry * Mathf.Pow(cfg.ShoulderVelocityRetention, life);
+            float worst = cfg.ShoulderLengthMeters + life * speed * (1f - kept);
+            Assert.Less(worst, 5f, "a dot dies within a few metres of the stem");
+        }
+
+        [Test]
+        public void TheShoulder_TouchesTheStem_AndOpensAftIntoAWedge()
+        {
+            // The fifth review: "a faint detached dotted line"; it must touch the stem and scatter aft from there.
+            var cfg = Cfg();
+            const float halfBeam = 1.4f;
+            Assert.AreEqual(BowImpactMath.ShoulderHalfWidth(0f, halfBeam, in cfg),
+                            BowImpactMath.ShoulderOutboard(0f, 1f, halfBeam, in cfg), 1e-6f,
+                            "at the stem no spread: every dot is born against her stem");
+            Assert.AreEqual(BowImpactMath.ShoulderHalfWidth(1f, halfBeam, in cfg) + cfg.ShoulderScatterMeters,
+                            BowImpactMath.ShoulderOutboard(1f, 1f, halfBeam, in cfg), 1e-6f, "the whole spread at the end");
+            for (int i = 0; i <= 10; i++)
+            {
+                float a = i / 10f;
+                Assert.GreaterOrEqual(BowImpactMath.ShoulderOutboard(a, 0.37f, halfBeam, in cfg),
+                                      BowImpactMath.ShoulderHalfWidth(a, halfBeam, in cfg) - 1e-6f, "never inboard of her side");
+            }
+            Assert.Less(BowImpactMath.ShoulderAlong(0.5f, in cfg), 0.5f, "piled toward the stem");
+            Assert.AreEqual(0f, BowImpactMath.ShoulderAlong(0f, in cfg), 1e-6f);
+            Assert.AreEqual(1f, BowImpactMath.ShoulderAlong(1f, in cfg), 1e-6f);
+            cfg.ShoulderStemBias = 0f;
+            Assert.AreEqual(0.5f, BowImpactMath.ShoulderAlong(0.5f, in cfg), 1e-6f, "a bias under 1 is the even draw");
+        }
+
         // ==== property 1: the SEA drives it, not the speed alone ======================================
 
         [Test]

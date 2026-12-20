@@ -62,6 +62,112 @@ namespace HiddenHarbours.Art
             => fade.y > 0f && FadeKeep(heightMeters, fade) <= bayerThreshold;
 
         internal static readonly int EndsId = Shader.PropertyToID("_HHMeshReflectEnds");
+        internal static readonly int FigureCutId = Shader.PropertyToID("_HHMeshReflectFigureCut");
+        internal static readonly int FlatToneId = Shader.PropertyToID("_HHMeshReflectFlatTone");
+
+        /// <summary>
+        /// The figure cut for a hull's crew, packed for <c>_HHMeshReflectFigureCut</c>: (the highest any corner of
+        /// her hull mesh's bounds stands above the mirror <paramref name="plane"/>, 1 = on). Off (zero) with no
+        /// hull mesh. Bounds corners, so a little generous, never short of her real top.
+        /// </summary>
+        internal static Vector4 FigureCut(Renderer hull, Mesh mesh, Vector4 plane)
+        {
+            if (hull == null || mesh == null) return Vector4.zero;
+            Bounds b = mesh.bounds;
+            Matrix4x4 m = hull.localToWorldMatrix;
+            float top = float.NegativeInfinity;
+            for (int corner = 0; corner < 8; corner++)
+            {
+                Vector3 p = m.MultiplyPoint3x4(b.center + Vector3.Scale(b.extents, new Vector3(
+                    (corner & 1) == 0 ? -1 : 1, (corner & 2) == 0 ? -1 : 1, (corner & 4) == 0 ? -1 : 1)));
+                top = Mathf.Max(top, FigureCutKeepsHeight(p, plane));
+            }
+            return new Vector4(top, 1f, 0f, 0f);
+        }
+
+        /// <summary>Stations along a hull mesh's length (its local y) its top profile is kept at.</summary>
+        internal const int FigureCutStations = 32;
+
+        static readonly System.Collections.Generic.Dictionary<Mesh, Vector3[]> s_TopProfiles =
+            new System.Collections.Generic.Dictionary<Mesh, Vector3[]>();
+
+        /// <summary>
+        /// A hull mesh's top profile: per station along its local y, the highest vertex (local z, the rig's up)
+        /// in it. Null for an unreadable or empty mesh. Kept per mesh, the mesh never changes at run time.
+        /// </summary>
+        internal static Vector3[] TopProfile(Mesh mesh)
+        {
+            if (mesh == null) return null;
+            if (s_TopProfiles.TryGetValue(mesh, out Vector3[] kept)) return kept;
+            Vector3[] profile = null;
+            if (mesh.isReadable)
+            {
+                Vector3[] vertices = mesh.vertices;
+                if (vertices.Length > 0)
+                {
+                    Bounds b = mesh.bounds;
+                    profile = new Vector3[FigureCutStations];
+                    var found = new bool[FigureCutStations];
+                    foreach (Vector3 v in vertices)
+                    {
+                        int s = Station(v.y, b);
+                        if (!found[s] || v.z > profile[s].z) { profile[s] = v; found[s] = true; }
+                    }
+                    // A station no vertex lands in takes its nearest filled neighbour's top.
+                    for (int s = 0; s < FigureCutStations; s++)
+                        if (!found[s])
+                            for (int d = 1; d < FigureCutStations; d++)
+                            {
+                                if (s - d >= 0 && found[s - d]) { profile[s] = profile[s - d]; break; }
+                                if (s + d < FigureCutStations && found[s + d]) { profile[s] = profile[s + d]; break; }
+                            }
+                }
+            }
+            s_TopProfiles[mesh] = profile;
+            return profile;
+        }
+
+        static int Station(float y, Bounds b)
+        {
+            float t = b.size.y > 0f ? (y - b.min.y) / b.size.y : 0f;
+            return Mathf.Clamp(Mathf.FloorToInt(t * FigureCutStations), 0, FigureCutStations - 1);
+        }
+
+        /// <summary>
+        /// The figure cut for one figure aboard: (the highest her hull's top stands over the mirror
+        /// <paramref name="plane"/> along the stretch of her length the <paramref name="figure"/> stands in, 1 = on).
+        /// So a rower amidships is cut at the gunwale beside him, not at the stem post's head. Falls back to
+        /// <see cref="FigureCut(Renderer, Mesh, Vector4)"/> when the mesh cannot be read.
+        /// </summary>
+        internal static Vector4 FigureCut(Renderer hull, Mesh mesh, Vector4 plane, Bounds figure)
+        {
+            Vector3[] profile = TopProfile(mesh);
+            if (hull == null || profile == null) return FigureCut(hull, mesh, plane);
+            Matrix4x4 toLocal = hull.worldToLocalMatrix;
+            float minY = float.PositiveInfinity, maxY = float.NegativeInfinity;
+            for (int corner = 0; corner < 8; corner++)
+            {
+                Vector3 local = toLocal.MultiplyPoint3x4(figure.center + Vector3.Scale(figure.extents, new Vector3(
+                    (corner & 1) == 0 ? -1 : 1, (corner & 2) == 0 ? -1 : 1, (corner & 4) == 0 ? -1 : 1)));
+                minY = Mathf.Min(minY, local.y);
+                maxY = Mathf.Max(maxY, local.y);
+            }
+            Bounds b = mesh.bounds;
+            Matrix4x4 toWorld = hull.localToWorldMatrix;
+            float top = float.NegativeInfinity;
+            for (int s = Station(minY, b); s <= Station(maxY, b); s++)
+                top = Mathf.Max(top, FigureCutKeepsHeight(toWorld.MultiplyPoint3x4(profile[s]), plane));
+            return new Vector4(top, 1f, 0f, 0f);
+        }
+
+        /// <summary>A point's source height over the mirror plane, the shader's <c>dot(float4(wp, 1), plane)</c>.</summary>
+        internal static float FigureCutKeepsHeight(Vector3 p, Vector4 plane)
+            => p.x * plane.x + p.y * plane.y + p.z * plane.z + plane.w;
+
+        /// <summary>Whether a figure fragment at source <paramref name="heightMeters"/> is mirrored under
+        /// <paramref name="cut"/>. Twin of <c>HHMeshReflectFigureCutKeeps</c>.</summary>
+        internal static bool FigureCutKeeps(float heightMeters, Vector4 cut)
+            => cut.y < 0.5f || heightMeters <= cut.x;
 
         /// <summary>
         /// The ragged ends, packed for <c>_HHMeshReflectEnds</c>: (most hull pixels a row may stop
@@ -396,12 +502,26 @@ namespace HiddenHarbours.Art
                     var fitting = filter.GetComponentInParent<IsoFacetPropRenderer>();
                     if (fitting == null || !fitting.isActiveAndEnabled ||
                         filter.GetComponentInParent<IsoFacetHullRenderer>() != hull) continue;
+                    int firstFitting = output.Count;
                     fits = output.Add(filter.GetComponent<MeshRenderer>(), filter.sharedMesh, mirror, plane, camera);
+                    // Her fittings' mirror images take flat tones: their edge-on faces dithered into dotted edges.
+                    for (int p = firstFitting; p < output.Count; p++)
+                        output.Packets[p].Properties.SetFloat(FlatToneId, 1f);
                 }
+                // Her crew is mirrored only up to the top of her own hull beside them: above it a figure's mirror
+                // image can only show as a fragment her side's reflection cuts off (the fifth review's lone patch
+                // of the rower's head under the dory in calm drift).
                 for (int f = 0; fits && f < s_Figures.Count; f++)
                     if (s_Figures[f].Hull == hull && !s_Figures[f].IsAshore)
+                    {
+                        Vector4 figureCut = FigureCut(hull.ReflectionHull, hull.ReflectionMesh, plane,
+                            s_Figures[f].ReflectionRenderer.bounds);
+                        int first = output.Count;
                         fits = output.Add(s_Figures[f].ReflectionRenderer, s_Figures[f].ReflectionMesh,
                             mirror, plane, camera);
+                        for (int p = first; p < output.Count; p++)
+                            output.Packets[p].Properties.SetVector(FigureCutId, figureCut);
+                    }
                 if (output.Count > before) output.HullCount++;
                 if (!fits || output.HullCount > maxHulls || output.Triangles > maxTriangles)
                 {

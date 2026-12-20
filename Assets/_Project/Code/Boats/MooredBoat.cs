@@ -96,6 +96,11 @@ namespace HiddenHarbours.Boats
                  "lies parallel to the wall she is tied to, not across it.")]
         [SerializeField] private float _headingDegrees = 90f;
 
+        [Tooltip("Where her skipper stands while she lies alongside: this share of the way from her helm station " +
+                 "back to the aft end of the deck it stands on, on her centreline, out on her open deck where he is " +
+                 "seen whole rather than against her house's wall. 0 = the middle of her deck, as before.")]
+        [Range(0f, 1f)] [SerializeField] private float _skipperAftOfHelmShare = 0.45f;
+
         [Tooltip("Name of the child the skipper is drawn under.")]
         public const string SkipperChildName = "Skipper";
 
@@ -419,7 +424,7 @@ namespace HiddenHarbours.Boats
             // a typed offset: the middle of the measured walkable deck, at the height that deck actually
             // is there. A hull with no measured deck leaves them at the pivot, which is where they are
             // drawn anyway.
-            _standRigMeters = StandPointOf(Visual.Deck);
+            _standRigMeters = StandPointOf(Visual.Deck, _skipperAftOfHelmShare);
             _slots.Set(_slot, this, _standRigMeters, active: true);
         }
 
@@ -435,6 +440,38 @@ namespace HiddenHarbours.Boats
             int hint = 0;
             // Washboards deliberately excluded: a skipper stands on the DECK, not up on the rail.
             Vector2 on = deck.ClampToWalkable(centre, ref hint, out float height);
+            return new Vector3(on.x, on.y, height);
+        }
+
+        /// <summary>
+        /// Where a moored boat's skipper stands: out on her open deck, <paramref name="aftOfHelmShare"/> of the way
+        /// from her helm station (where she is steered, under her house on a lobster boat) back to the aft end of
+        /// the deck area that helm stands on, on her centreline, at that deck's height (the 12-17 fifth review:
+        /// he read as a thin slice wedged against the aft wall of her house, because the middle of her deck box is
+        /// where that wall stands). A hull with no helm station, a helm on no deck area, or a share of 0 keeps
+        /// <see cref="StandPointOf(BoatDeckDef)"/>. Pure, so every hull's answer is provable without a scene.
+        /// </summary>
+        public static Vector3 StandPointOf(BoatDeckDef deck, float aftOfHelmShare)
+        {
+            Vector3 plain = StandPointOf(deck);
+            if (deck == null || !deck.HasWalkableDeck() || !deck.HasHelmStation || !(aftOfHelmShare > 0f)) return plain;
+
+            Vector3 helm = deck.HelmStationLocalMeters;
+            DeckArea under = null;
+            for (int i = 0; deck.Areas != null && i < deck.Areas.Length; i++)
+            {
+                DeckArea a = deck.Areas[i];
+                if (a == null || a.Kind != DeckAreaKind.Deck || !a.IsUsable()) continue;
+                // Bounds: (min x, min y, max x, max y) in the deck frame.
+                if (helm.x < a.Bounds.x || helm.x > a.Bounds.z || helm.y < a.Bounds.y || helm.y > a.Bounds.w) continue;
+                under = a;
+                break;
+            }
+            if (under == null) return plain;
+
+            var at = new Vector2(helm.x, Mathf.Lerp(helm.y, under.Bounds.y, Mathf.Clamp01(aftOfHelmShare)));
+            int hint = 0;
+            Vector2 on = deck.ClampToWalkable(at, ref hint, out float height);
             return new Vector3(on.x, on.y, height);
         }
 

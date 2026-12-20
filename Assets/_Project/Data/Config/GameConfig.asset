@@ -887,6 +887,8 @@ MonoBehaviour:
     SideReach: 0.7
     ContactBowTaper: 0.35
     ContactStemHalfBeams: 0.12
+    LaneClearMeters: 0.08
+    LaneClearSoftMeters: 0.06
   HullWaves:
     Enabled: 1
     RetirePaintedCrests: 1
@@ -985,7 +987,7 @@ MonoBehaviour:
     BandNoiseSizeMetres: 0.12
     Oar: 1
     OarRadius: 0.16
-    OarCatchRadius: 0.3
+    OarCatchRadius: 0.2
     OarPerSecond: 1
     OarCatch: 0.6
     OarCatchGrowSeconds: 0.1

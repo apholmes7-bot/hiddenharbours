@@ -160,11 +160,61 @@ namespace HiddenHarbours.Tests.EditMode
             int rafts = src.IndexOf("BoatWakeEmitter.SharedFoamRafts;", System.StringComparison.Ordinal);
             Assert.Greater(joinedReturn, 0);
             Assert.Greater(rafts, joinedReturn, "the foam rafts are only reached with the oar dial off");
-            // And the dot is a round soft dot: bright at the centre, clear at the corners.
+            // And the largest dot is a hard fleck: on at the centre, clear at the corners. (It was a soft round
+            // dot, 8 texels with a radial alpha, until the 12-17 water pass: drawn at screen resolution that
+            // soft edge was a mixel beside the sea's hard art pixels.)
             float[] dot = DoryOarSplashEmitter.DotCoverage(DoryOarSplashEmitter.DotTextureSize);
             int n = DoryOarSplashEmitter.DotTextureSize;
             Assert.Greater(dot[(n / 2) * n + n / 2], 0.9f);
             Assert.AreEqual(0f, dot[0], 1e-6f);
+        }
+
+        [Test]
+        public void TheDroplets_AreWholeArtPixels_OnTheWorldsArtGrid()
+        {
+            // Every texel of every droplet picture is fully on or fully off: no soft edge.
+            for (int k = 1; k <= DoryOarSplashEmitter.MaxDropletPixels; k++)
+                foreach (float a in DoryOarSplashEmitter.DotCoverage(k))
+                    Assert.IsTrue(a == 0f || a == 1f, $"a {k}-pixel droplet has a part-covered texel ({a})");
+            CollectionAssert.AreEqual(new[] { 1f }, DoryOarSplashEmitter.DotCoverage(1), "one pixel is one pixel");
+            CollectionAssert.AreEqual(new[] { 1f, 1f, 1f, 1f }, DoryOarSplashEmitter.DotCoverage(2), "two pixels is a 2x2 block");
+            // (Was the plus sign {0,1,0,1,1,1,0,1,0} until the 12-17 review read the largest droplets as plus
+            // signs; two opposite corners clear reads as a blob of water.)
+            CollectionAssert.AreEqual(new[] { 0f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 0f }, DoryOarSplashEmitter.DotCoverage(3),
+                "three pixels is a blob with two opposite corners clear: not a square, not a plus");
+
+            // Its width is its size on the 32 px/m grid, one to three pixels: the dory's 0.09 m droplet is
+            // the 3-pixel cross, her 0.05 m drip two pixels, and nothing is drawn under one or over three.
+            Assert.AreEqual(3, DoryOarSplashEmitter.DropletPixels(0.09f));
+            Assert.AreEqual(2, DoryOarSplashEmitter.DropletPixels(0.05f));
+            Assert.AreEqual(1, DoryOarSplashEmitter.DropletPixels(0.004f));
+            Assert.AreEqual(3, DoryOarSplashEmitter.DropletPixels(0.5f));
+
+            // It is drawn from its lower-left corner, and that corner is a whole multiple of 1/32 m in the
+            // world: the lattice the sea shades on, and the one the pixel-perfect camera snaps a sprite's
+            // origin to, so the snap cannot push it half a pixel off the foam's cells. (It was placed by its
+            // centre until the 12-17 review: an odd-width dot then sat half a cell off the foam.)
+            const float px = 1f / 32f;
+            foreach (Vector2 p in new[] { new Vector2(10.013f, -3.29f), new Vector2(-0.001f, 0.0156f), new Vector2(120.4f, -150.77f) })
+                for (int k = 1; k <= DoryOarSplashEmitter.MaxDropletPixels; k++)
+                {
+                    Vector2 c = DoryOarSplashEmitter.ArtGridCorner(p, k);
+                    float left = c.x / px, bottom = c.y / px;
+                    Assert.AreEqual(Mathf.Round(left), left, 1e-3f, $"a {k}-pixel droplet at {p} has its left edge off the grid");
+                    Assert.AreEqual(Mathf.Round(bottom), bottom, 1e-3f, $"a {k}-pixel droplet at {p} has its bottom edge off the grid");
+                    Vector2 centre = c + new Vector2(k, k) * (0.5f * px);
+                    Assert.LessOrEqual(Mathf.Abs(centre.x - p.x), 0.5f * px + 1e-5f, "snapped no further than half a pixel");
+                    Assert.LessOrEqual(Mathf.Abs(centre.y - p.y), 0.5f * px + 1e-5f, "snapped no further than half a pixel");
+                }
+            // The dot sprites pivot at that corner, never at the centre the camera's snap would move.
+            string src = System.IO.File.ReadAllText(System.IO.Path.Combine(UnityEngine.Application.dataPath,
+                "_Project/Code/Boats/DoryOarSplashEmitter.cs"));
+            StringAssert.Contains("new Rect(0, 0, n, n), Vector2.zero, n)", src);
+            // And a motored bow throws the same flecks, drawn the same way (the 12-17 review).
+            string wake = System.IO.File.ReadAllText(System.IO.Path.Combine(UnityEngine.Application.dataPath,
+                "_Project/Code/Boats/BoatWakeEmitter.cs"));
+            StringAssert.Contains("_dropletDots = DoryOarSplashEmitter.BuildDotSprites();", wake);
+            StringAssert.Contains("DoryOarSplashEmitter.PlacePixelDot(sr, _dropletDots,", wake);
         }
 
         [Test]
@@ -272,6 +322,43 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsTrue(sys3.TryGetSheetDeposit(DoryOarSplashSystem.Port, out var once));
             Assert.AreEqual(sheet.OarCatchRadius, once.Radius, 1e-6f);
             Assert.AreEqual(Mathf.Clamp01(smear + sheet.OarCatch * strength), once.Amount, 1e-6f);
+        }
+
+        /// <summary>The 12-17 review: the far shaft ended on open water where its blade was under. With a
+        /// throat given, the catch's white is drawn from where the loom goes in out to the blade; the pull's
+        /// smear after it is the blade's alone, as before, and no throat keeps the older catch.</summary>
+        [Test]
+        public void TheCatch_StartsWhereTheLoomGoesIn()
+        {
+            OarSplashConfig cfg = OarSplashConfig.Default;
+            Assert.Greater(cfg.CatchEntryReachMeters, 0f, "the shipped dory starts its catch at the throat");
+            Assert.Less(cfg.CatchEntryReachMeters, cfg.SplashReachMeters, "the throat is inboard of the blade centre");
+            FoamSheetSettings sheet = FoamSheetSettings.Default;
+            Vector2 blade = new Vector2(1.2f, 0f), throat = new Vector2(0.95f, 0f);
+            foreach (float grow in new[] { sheet.OarCatchGrowSeconds, 0f })
+            {
+                sheet.OarCatchGrowSeconds = grow;
+                var sys = NewSystem(in cfg);
+                var star = Held(1f, Vector2.zero);
+                var up = Held(0.2f, blade);
+                sys.Step(in up, in star, 2f, Vector2.zero, Dt, in cfg, in sheet);
+                var dip = Held(-0.05f, blade);
+                dip.EntryWorld = throat;
+                dip.HasEntry = true;
+                sys.Step(in dip, in star, 2f, Vector2.zero, Dt, in cfg, in sheet);
+                Assert.IsTrue(sys.TryGetSheetDeposit(DoryOarSplashSystem.Port, out var d));
+                Assert.AreEqual(throat.x, d.From.x, 1e-5f, "grow " + grow + ": from the throat");
+                Assert.AreEqual(blade.x, d.To.x, 1e-5f, "grow " + grow + ": out to the blade");
+            }
+
+            var plain = NewSystem(in cfg);
+            var s2 = Held(1f, Vector2.zero);
+            var a = Held(0.2f, blade);
+            plain.Step(in a, in s2, 2f, Vector2.zero, Dt, in cfg, in sheet);
+            var b = Held(-0.05f, blade);
+            plain.Step(in b, in s2, 2f, Vector2.zero, Dt, in cfg, in sheet);
+            Assert.IsTrue(plain.TryGetSheetDeposit(DoryOarSplashSystem.Port, out var p));
+            Assert.AreEqual(blade.x, p.From.x, 1e-5f, "no throat given: the catch at the blade alone");
         }
 
         [Test]

@@ -1216,6 +1216,32 @@ namespace HiddenHarbours.Art
                     });
                 }
 
+                // ---- the fittings the sea does not cover, ahead of the sea (ISeaCoverExemptFitting) --------
+                // A resting oar lies on the water by the gunwale. Drawn here, at its true place and depth,
+                // into the same MRT and z-buffer before the sea writes its depth: its colour is in, the sea
+                // cannot draw behind it, and the hull drawn below still sorts against it by true depth (an
+                // oarlock pin in front of its loom still shows). The full list draws it again after the sea,
+                // writing the same values where it passes. Nothing is recorded with no such fitting live.
+                if (drawHulls && DrawWater && IsoFacetPropRenderer.SeaExemptLive)
+                {
+                    using var builder = renderGraph.AddRasterRenderPass<FacetPassData>(
+                        "HH Hull Fittings Ahead Of Sea", out FacetPassData passData, profilingSampler);
+                    var sorting = new SortingSettings(cameraData.camera) { criteria = SortingCriteria.None };
+                    var drawing = new DrawingSettings(s_FacetTag, sorting) { perObjectData = PerObjectData.None };
+                    passData.Renderers = renderGraph.CreateRendererList(new RendererListParams(renderingData.cullResults,
+                        drawing, new FilteringSettings(IsoFacetPropRenderer.SeaExemptQueue)));
+                    builder.UseRendererList(passData.Renderers);
+                    builder.SetRenderAttachment(facet, 0);
+                    builder.SetRenderAttachment(dark, 1);
+                    builder.SetRenderAttachment(key, 2);
+                    builder.SetRenderAttachment(depthVal, 3);
+                    builder.SetRenderAttachmentDepth(depthBuf);
+                    builder.SetRenderFunc((FacetPassData data, RasterGraphContext ctx) =>
+                    {
+                        ctx.cmd.DrawRendererList(data.Renderers);
+                    });
+                }
+
                 if (DrawWater)
                 {
                     RTHandle waterTarget = GetWaterTarget(cameraData.camera.GetEntityId(), w, h);
