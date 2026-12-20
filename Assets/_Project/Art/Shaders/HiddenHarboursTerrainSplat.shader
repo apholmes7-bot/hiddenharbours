@@ -301,7 +301,17 @@ Shader "HiddenHarbours/TerrainSplat"
             float4 _SunDir;
             float  _SunElevation;
             float  _ShadowStrength;
+            // Hash integer texels directly. Multiplying large world coordinates
+            // by a fractional constant loses the low bits near the creek.
+            float SnowGrain(float2 pixel)
+            {
+                uint2 p = asuint(int2(pixel));
+                uint h = (p.x * 374761393u + p.y * 668265263u);
+                h = (h ^ (h >> 13)) * 1274126177u;
+                return (h >> 8) * (1.0 / 16777216.0);
+            }
             float _FoliageSnow;
+            float4 _WindWorld;
             float4 _SnowDusk, _SnowCoast, _SnowGround, _SnowShade, _SnowMiddle, _SnowLight;
 
             // (W4-4a) The UNDERWATER CLIP's two globals, outside UnityPerMaterial like the sun's: the
@@ -610,23 +620,30 @@ Shader "HiddenHarbours/TerrainSplat"
                 col = TSA_Macro(col, wp);
 
                 // Only above spring high water. The margin may move inland, never seaward.
-                // Use broad stepped drifts, with no pixel hash or repeating tile pattern.
                 [branch] if (_FoliageSnow > 0 && e > _SnowCoast.x)
                 {
-                    float drift = TSA_VNoise(wpx * _SnowCoast.z, 37.0);
+                    float2 px = floor(wp * ppm);
+                    float fleck = SnowGrain(px);
+                    float chip = SnowGrain(floor(px / 3));
                     float bank = TSA_VNoise(wpx * _SnowCoast.z * 5.0, 41.0);
-                    // A long windward edge broken by much smaller banks.
-                    drift = 0.76 * drift + 0.24 * bank;
                     float field = w[0] + w[1] + w[8] + w[9] + w[12] + w[18];
                     float eligible = field + w[2] * _SnowGround.x + (w[3] + w[5] + w[11]) * _SnowGround.y;
-                    if (e > _SnowCoast.x + _SnowCoast.y * bank)
+                    float crumble = .22 * (chip - .5) + .15 * (fleck - .5);
+                    if (e > _SnowCoast.x + _SnowCoast.y * saturate(bank + crumble))
                     {
-                        if (track >= _SnowGround.z)
+                        if (track >= _SnowGround.z + crumble)
                             col *= lerp(float3(1,1,1), float3(0.49,0.57,0.65), _FoliageSnow);
-                        else if (eligible * _FoliageSnow > 0.8 * drift + 0.2 * bank)
+                        else if (eligible * _FoliageSnow > .65 * bank + .35 * chip + crumble * .25)
                         {
-                            float3 snow = drift < 0.26 ? _SnowLight.rgb :
-                                          drift > 0.78 ? _SnowShade.rgb : _SnowMiddle.rgb;
+                            // Eight compass bearings, locked to world texels so wind
+                            // shifts cannot slide the drift marks across the ground.
+                            float2 wind = _WindWorld.xy;
+                            float2 axis = sign(wind) * step(.414 * abs(wind.yx), abs(wind));
+                            if (dot(axis,axis) < .5) axis = float2(1,0);
+                            float2 drift = float2(dot(px,axis),dot(px,float2(-axis.y,axis.x)));
+                            float driftMark = SnowGrain(floor(drift / float2(9,1)));
+                            float3 snow = fleck < .003 ? _SnowShade.rgb :
+                                driftMark < .012 && fleck < .84 ? _SnowMiddle.rgb : _SnowLight.rgb;
                             col = snow * lerp(_SnowDusk.rgb, float3(1,1,1), saturate(1 + 5 * _SunElevation));
                         }
                     }

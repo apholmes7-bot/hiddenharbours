@@ -507,7 +507,7 @@ MonoBehaviour:
     DuskSnow: {r: 0.584, g: 0.776, b: 1, a: 1}
     SnowShade: {r: 0.765, g: 0.835, b: 0.878, a: 1}
     SnowMiddle: {r: 0.827, g: 0.886, b: 0.91, a: 1}
-    SnowLight: {r: 0.894, g: 0.937, b: 0.953, a: 1}
+    SnowLight: {r: 0.969, g: 0.984, b: 1, a: 1}
   Snowfall:
     DesktopFlakes: 480
     MobileFlakes: 180

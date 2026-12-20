@@ -173,7 +173,7 @@ namespace HiddenHarbours.Core
             DuskSnow = new Color32(149, 198, 255, 255),
             SnowShade = new Color32(195, 213, 224, 255),
             SnowMiddle = new Color32(211, 226, 232, 255),
-            SnowLight = new Color32(228, 239, 243, 255),
+            SnowLight = new Color32(247, 251, 255, 255),
         };
     }
 }
