@@ -186,6 +186,9 @@ namespace HiddenHarbours.Vehicles
             if (!string.IsNullOrEmpty(_cargoKey) && _vehicle.CargoKinds?.Length > 0 && GetComponent<RoadBed>() == null)
                 gameObject.AddComponent<RoadBed>().Configure(this, _cargoKey);
 
+            if (_drivable && _vehicle.BallTrailers?.Length > 0 && GetComponent<BallHitch>() == null)
+                gameObject.AddComponent<BallHitch>();
+
             if (!_paintResolved)
             {
                 // The KEY is fixed on her first dressing (where she was placed), so a truck driven across the
