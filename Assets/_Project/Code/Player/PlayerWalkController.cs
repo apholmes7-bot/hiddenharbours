@@ -515,9 +515,12 @@ namespace HiddenHarbours.Player
 
         private readonly FootPrintTrail _footPrints = new FootPrintTrail();
 
+        private void OnEnable() => OnFootPresences.Register(transform);
+
         // Re-enabled after a boat or a vehicle: start a fresh trail rather than one stride from the old one.
         private void OnDisable()
         {
+            OnFootPresences.Unregister(transform);
             _footPrints.Reset();
             LeaveTheWater();
         }

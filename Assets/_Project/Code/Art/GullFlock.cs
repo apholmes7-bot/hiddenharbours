@@ -241,8 +241,6 @@ namespace HiddenHarbours.Art
         private readonly IHullPresence[] _hullRefs = new IHullPresence[MaxTrackedHulls];
         private readonly bool[] _hullSeen = new bool[MaxTrackedHulls];
         private readonly GullHullThreat[] _hulls = new GullHullThreat[MaxTrackedHulls];
-        private bool _personOnFoot;
-        private double _personX, _personY;
 
         // The states the flock puts a bird into itself, looked up once.
         private int _fly, _stand, _float, _land, _splash;
@@ -1454,7 +1452,7 @@ namespace HiddenHarbours.Art
         /// Watches every hull on the water (Core's <see cref="HullPresences"/>: the player's, a villager's,
         /// a moored one), her outline this instant and her velocity from how far she moved since the last
         /// tick, smoothed. A hull that jumped more than her own half-length in one tick was put there, not
-        /// sailed there: her speed starts again from rest. And the player, while on foot.
+        /// sailed there: her speed starts again from rest.
         /// </summary>
         private void ReadHulls(double deltaMilliseconds)
         {
@@ -1512,16 +1510,6 @@ namespace HiddenHarbours.Art
             }
             for (int i = 0; i < MaxTrackedHulls; i++)
                 if (!_hullSeen[i]) _hullRefs[i] = null;
-
-            Transform person = GameServices.PlayerTransform;
-            IActiveBoatService boat = GameServices.ActiveBoat;
-            _personOnFoot = t.FlushForPerson && person != null && (boat == null || !boat.HasActiveBoat);
-            if (_personOnFoot)
-            {
-                Vector3 at = person.position;
-                _personX = at.x;
-                _personY = at.y;
-            }
         }
 
         /// <summary>
@@ -1542,11 +1530,25 @@ namespace HiddenHarbours.Art
                 if (_hullRefs[i] == null) continue;
                 if (GullFlush.Threatens(_hulls[i], x, y, t, ring, scale, side, out heading)) return true;
             }
-            if (!_personOnFoot) return false;
-            double dx = x - _personX, dy = y - _personY;
+            if (!t.FlushForPerson) return false;
+            // If flee rings overlap, turn away from the closest walker.
+            var walkers = OnFootPresences.Active;
             double reach = ring * scale;
-            if (dx * dx + dy * dy > reach * reach) return false;
-            heading = GullFlush.AwayFrom(_personX, _personY, x, y, 1.0, 0.0, side);
+            double nearest = double.PositiveInfinity;
+            Vector2 person = default;
+            for (int i = 0; i < walkers.Count; i++)
+            {
+                Transform walker = walkers[i];
+                if (walker == null) continue;
+                Vector2 at = walker.position;
+                double dx = x - at.x, dy = y - at.y;
+                double distanceSquared = dx * dx + dy * dy;
+                if (distanceSquared >= nearest) continue;
+                nearest = distanceSquared;
+                person = at;
+            }
+            if (nearest > reach * reach) return false;
+            heading = GullFlush.AwayFrom(person.x, person.y, x, y, 1.0, 0.0, side);
             return true;
         }
 

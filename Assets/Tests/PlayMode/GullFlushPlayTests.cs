@@ -3,6 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 using HiddenHarbours.Art;
 using HiddenHarbours.Core;
+using HiddenHarbours.Player;
 
 namespace HiddenHarbours.Tests.PlayMode
 {
@@ -28,7 +29,6 @@ namespace HiddenHarbours.Tests.PlayMode
         IEnvironmentService _environmentBefore;
         IFishSchools _fishBefore;
         ITidalTerrain _terrainBefore;
-        Transform _playerBefore;
         Color _tintBefore;
         Vector4 _windBefore;
 
@@ -67,12 +67,10 @@ namespace HiddenHarbours.Tests.PlayMode
             _environmentBefore = GameServices.Environment;
             _fishBefore = GameServices.FishSchools;
             _terrainBefore = GameServices.TidalTerrain;
-            _playerBefore = GameServices.PlayerTransform;
             GameServices.Clock = null;
             GameServices.Environment = null;
             GameServices.FishSchools = null;
             GameServices.TidalTerrain = null;     // no raster: everywhere is open water
-            GameServices.PlayerTransform = null;  // nobody on foot to flush them
 
             foreach (GullFlock f in Resources.FindObjectsOfTypeAll<GullFlock>())
                 if (f != null && f.gameObject.name == "GullFlock" &&
@@ -95,7 +93,6 @@ namespace HiddenHarbours.Tests.PlayMode
             GameServices.Environment = _environmentBefore;
             GameServices.FishSchools = _fishBefore;
             GameServices.TidalTerrain = _terrainBefore;
-            GameServices.PlayerTransform = _playerBefore;
             foreach (GameObject go in _spawned) if (go != null) Object.Destroy(go);
             _spawned.Clear();
         }
@@ -119,12 +116,7 @@ namespace HiddenHarbours.Tests.PlayMode
             return -1;
         }
 
-        // Lengths and half-beams: the island dory (4.5 m) and the lobster boat (12.9 m, 2.4 m half-beam).
-        [TestCase(4.5f, 0.85f, 0.5f, TestName = "ADoryAtACrawl")]
-        [TestCase(12.9f, 2.4f, 0.75f, TestName = "TheLobsterBoatComingAlongsideSlowly")]
-        [TestCase(12.9f, 2.4f, 2f, TestName = "TheLobsterBoatAtHarbourSpeed")]
-        [TestCase(12.9f, 2.4f, 7f, TestName = "TheLobsterBoatAtSpeed")]
-        public void AGullOnTheWaterIsUpAndClearBeforeTheHullArrives(float length, float halfBeam, float speed)
+        GullFlock SettleBird(out int bird)
         {
             GullFlock flock = Spawn("FlushFlock").AddComponent<GullFlock>();
             flock.enabled = false;
@@ -133,7 +125,7 @@ namespace HiddenHarbours.Tests.PlayMode
             SeagullBehaviour table = flock.Behaviour;
             for (int i = 0; i < WarmUpTicks; i++) flock.Tick(TickMilliseconds);
 
-            int bird = BirdAloft(flock, 1.0);
+            bird = BirdAloft(flock, 1.0);
             Assert.GreaterOrEqual(bird, 0, "no bird was airborne to send to the water");
             int splash = table.IndexOf(SeagullStates.Splash);
             Assert.IsTrue(flock.CommandLanding(bird, Spot, splash, WindHeading));
@@ -144,6 +136,45 @@ namespace HiddenHarbours.Tests.PlayMode
                 down = table.IdOf(flock.BirdState(bird).State) == SeagullStates.Float;
             }
             Assert.IsTrue(down, "the gull never settled on the water");
+            return flock;
+        }
+
+        [Test]
+        public void ASecondWalkerFlushesTheBirdOnlyWhileOnFoot()
+        {
+            var far = Spawn("DistantWalker").AddComponent<PlayerWalkController>();
+            far.transform.position = PlaceHalfSize;
+            var near = Spawn("NearbyWalker").AddComponent<PlayerWalkController>();
+            near.transform.position = Spot;
+            near.enabled = false; // the control switcher disables the walk controller on boarding
+            try
+            {
+                CollectionAssert.Contains(OnFootPresences.Active, far.transform);
+                CollectionAssert.DoesNotContain(OnFootPresences.Active, near.transform);
+                GullFlock flock = SettleBird(out int bird);
+                near.enabled = true;
+                flock.Tick(TickMilliseconds);
+                Assert.AreEqual(SeagullStates.Takeoff, flock.Behaviour.IdOf(flock.BirdState(bird).State));
+                near.enabled = false;
+                CollectionAssert.DoesNotContain(OnFootPresences.Active, near.transform);
+                CollectionAssert.Contains(OnFootPresences.Active, far.transform);
+            }
+            finally
+            {
+                near.enabled = false;
+                far.enabled = false;
+            }
+        }
+
+        // Lengths and half-beams: the island dory (4.5 m) and the lobster boat (12.9 m, 2.4 m half-beam).
+        [TestCase(4.5f, 0.85f, 0.5f, TestName = "ADoryAtACrawl")]
+        [TestCase(12.9f, 2.4f, 0.75f, TestName = "TheLobsterBoatComingAlongsideSlowly")]
+        [TestCase(12.9f, 2.4f, 2f, TestName = "TheLobsterBoatAtHarbourSpeed")]
+        [TestCase(12.9f, 2.4f, 7f, TestName = "TheLobsterBoatAtSpeed")]
+        public void AGullOnTheWaterIsUpAndClearBeforeTheHullArrives(float length, float halfBeam, float speed)
+        {
+            GullFlock flock = SettleBird(out int bird);
+            SeagullBehaviour table = flock.Behaviour;
 
             // The hull comes in from the west, her centreline straight through the gull, from well beyond the
             // distance she should be seen at.
