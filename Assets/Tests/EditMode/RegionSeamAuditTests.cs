@@ -467,6 +467,7 @@ namespace HiddenHarbours.Tests.EditMode
             // The kit's apple tree is replaced by the pass-6 old apple (a sprite on the stepped material, a sorter, its
             // TreeStateRenderer, a shadow, a reflection and a trunk collider): no nested prefab and no travel
             // component. One for one: 56.
+            // The tavern doorstep walk adds one floor sprite with no nested prefab or travel component (57).
             Assert.That(seen.Select(g => paths[g].Replace('\\', '/')).OrderBy(p => p, StringComparer.Ordinal), Is.EqualTo(new[] {
                 "Assets/_Project/Prefabs/Boats/SlipDory.prefab",
                 "Assets/_Project/Prefabs/Bridges/CampBrookBridge.prefab",
@@ -504,6 +505,7 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_planter_door.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_smokehouse.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_walk_basil.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_walk_tavern.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_white_cedar.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_woodpile.prefab",
                 "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_woodshed.prefab",
