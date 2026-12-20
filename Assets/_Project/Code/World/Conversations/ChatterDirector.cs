@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using HiddenHarbours.Core;
 using UnityEngine;
 
@@ -9,7 +10,6 @@ namespace HiddenHarbours.World
     [DefaultExecutionOrder(-2)] // LateUpdate before NpcFigureStand (-1) and IsoCharacterSprite (0)
     public sealed class ChatterDirector : MonoBehaviour
     {
-        public static ChatterDirector Instance { get; private set; }
         public string Speaker { get; private set; }
 
         ChatterSettings _settings;
@@ -19,7 +19,8 @@ namespace HiddenHarbours.World
         VillagerRoutine _a, _b;
         ChatterDef _topic;
         int _window = int.MinValue, _turn = -1;
-        string _playerSpeaker;
+        // Each actor releases only the conversation they opened, even at a shared NPC.
+        readonly HashSet<(string player, string speaker)> _dialogues = new();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         ChatterDef _pinned;
         double _start;
@@ -48,7 +49,6 @@ namespace HiddenHarbours.World
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Install()
         {
-            if (Instance != null) return;
             var host = new GameObject(nameof(ChatterDirector)) { hideFlags = HideFlags.HideAndDontSave };
             DontDestroyOnLoad(host);
             host.AddComponent<ChatterDirector>();
@@ -56,7 +56,6 @@ namespace HiddenHarbours.World
 
         void Awake()
         {
-            Instance = this;
             _settings = Resources.Load<ChatterSettings>("ChatterSettings");
             _topics = Resources.LoadAll<ChatterDef>("Chatter");
             Array.Sort(_topics, (x, y) => string.CompareOrdinal(x.Id, y.Id));
@@ -76,23 +75,31 @@ namespace HiddenHarbours.World
             EventBus.Unsubscribe<DialogueOpened>(Opened);
             EventBus.Unsubscribe<DialogueClosed>(Closed);
             Cancel();
-            _playerSpeaker = null;
+            _dialogues.Clear();
         }
 
         void OnDestroy()
         {
-            if (Instance == this) Instance = null;
             if (_strip != null) Destroy(_strip);
         }
 
         void Opened(DialogueOpened e)
         {
-            _playerSpeaker = e.SpeakerId;
-            if (_a != null && _b != null && !ChatterSchedule.CanShow(Id(_a), Id(_b), _playerSpeaker, 0))
+            if (e.SpeakerId == null) return;
+            _dialogues.Add((e.PlayerKey, e.SpeakerId));
+            if (_a != null && _b != null && !ChatterSchedule.CanShow(Id(_a), Id(_b), e.SpeakerId, 0))
                 Cancel();
         }
 
-        void Closed(DialogueClosed e) => _playerSpeaker = null;
+        void Closed(DialogueClosed e) => _dialogues.Remove((e.PlayerKey, e.SpeakerId));
+
+        bool CanShow(string a, string b, int count)
+        {
+            if (!ChatterSchedule.CanShow(a, b, null, count)) return false;
+            foreach (var dialogue in _dialogues)
+                if (dialogue.speaker == a || dialogue.speaker == b) return false;
+            return true;
+        }
 
         static string Id(VillagerRoutine v) => v.Routine.Npc.Id;
 
@@ -148,7 +155,7 @@ namespace HiddenHarbours.World
             }
             if (_topic == null) return;
             if (!Available(_a, camera, out _, out _) || !Available(_b, camera, out _, out _) ||
-                !Near(_a, _b) || !ChatterSchedule.CanShow(Id(_a), Id(_b), _playerSpeaker, count))
+                !Near(_a, _b) || !CanShow(Id(_a), Id(_b), count))
             { Cancel(); return; }
 
             _a.LookAtNeighbour(_b.transform.position);

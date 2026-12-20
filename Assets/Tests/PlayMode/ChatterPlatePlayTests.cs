@@ -58,12 +58,23 @@ namespace HiddenHarbours.Tests.PlayMode
             const int height = 450;
             lens.GetType().GetProperty("refResolutionY").SetValue(lens, height);
             lens.GetType().GetProperty("refResolutionX").SetValue(lens, Mathf.RoundToInt(height * _stage.Camera.aspect));
-            _director = ChatterDirector.Instance;
-            Assert.NotNull(_director);
+            var directors = Resources.FindObjectsOfTypeAll<ChatterDirector>();
+            Assert.AreEqual(1, directors.Length);
+            _director = directors[0];
             EventBus.Subscribe<DialogueTypewriterTick>(Tick);
             var keeper = Find("marguerite_leblanc");
             yield return Take("tavern", 20.95, keeper, Find("eileen_doiron"), "band_tonight",
                 ground + new Vector2(2.2f, -2.3f));
+            // A second actor leaving the same NPC cannot release the first actor's gate.
+            var speakerId = keeper.Routine.Npc.Id;
+            EventBus.Publish(new DialogueOpened(speakerId, "first"));
+            EventBus.Publish(new DialogueOpened(speakerId, "second"));
+            EventBus.Publish(new DialogueClosed(speakerId, "second"));
+            _director.Pin(keeper, Find("eileen_doiron"), "chatter.band_tonight", _clock.TotalSeconds);
+            for (int frame = 0; frame < 3; frame++) yield return null;
+            Assert.IsNull(_director.Speaker);
+            EventBus.Publish(new DialogueClosed(speakerId, "first"));
+            _director.Unpin();
             if (_output == null) yield break;
 
             // There is no second shopper at closing. Lend Junior a customer stop

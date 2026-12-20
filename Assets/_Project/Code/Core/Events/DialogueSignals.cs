@@ -121,7 +121,11 @@ namespace HiddenHarbours.Core
         /// string-driven path).</summary>
         public readonly string SpeakerId;
 
-        public DialogueOpened(string speakerId) { SpeakerId = speakerId; }
+        /// <summary>Initiating actor, or null for a scripted or legacy bubble.</summary>
+        public readonly string PlayerKey;
+
+        public DialogueOpened(string speakerId, string playerKey = null)
+        { SpeakerId = speakerId; PlayerKey = playerKey; }
     }
 
     /// <summary>
@@ -133,6 +137,10 @@ namespace HiddenHarbours.Core
         /// <summary>Who was talking (as on <see cref="DialogueOpened"/>).</summary>
         public readonly string SpeakerId;
 
-        public DialogueClosed(string speakerId) { SpeakerId = speakerId; }
+        /// <summary>The actor announced at open, even if control has since changed.</summary>
+        public readonly string PlayerKey;
+
+        public DialogueClosed(string speakerId, string playerKey = null)
+        { SpeakerId = speakerId; PlayerKey = playerKey; }
     }
 }
