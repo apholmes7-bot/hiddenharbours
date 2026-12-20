@@ -57,6 +57,12 @@ namespace HiddenHarbours.App.Editor
         // (tavern_band.st_peters' PlaysFromHour and PlaysUntilHour). Five players: the tin whistle is back (Eileen,
         // 2026-12-15); the upright bass is heard in the music, never seen.
         public const float BandHour = 21.5f;
+
+        /// <summary>Game minutes Rose is in through the tavern door before the band's hour. She and Ginny both come in
+        /// from outside for half past nine, and with their jitters (6 and 3 minutes) they could reach the door in the
+        /// same second and walk through each other on the step. Rose, from the green next door, can always be early;
+        /// Ginny, on the long road from her plot, cannot. 12 keeps Rose in before Ginny's earliest.</summary>
+        public const float RoseEarlyForTheBand = 12f;
         /// <summary>When the band stops and the players and the door table's two go home: early enough that the
         /// longest walk home is done before midnight (Basil's used to be, to the sage cottage; since 2026-12-15 he
         /// lives two doors west of the tavern). Public: visitors from another
@@ -72,25 +78,42 @@ namespace HiddenHarbours.App.Editor
         /// morning, to CLOSED at the store's closing hour.</summary>
         const string StoreBoardOpen = "StoreBoardOpenActivity", StoreBoardClose = "StoreBoardCloseActivity";
 
+        /// <summary>Opening and closing acted out (2026-12-20): in the morning she turns the board to OPEN and carries
+        /// the outdoor goods out one at a time; at closing she is busy along the front, turns the board to CLOSED at
+        /// half past five, and carries the goods in. Between, she tends her counter.</summary>
+        const string StoreOpenUp = "StoreOpenUpActivity", StoreCloseUp = "StoreCloseUpActivity",
+                     StoreCounterTending = "StoreCounterTendingActivity";
+
+        /// <summary>Game minutes she spends opening up (the board, then three goods carried out): the sequence's own
+        /// walking and lifting is ~23 game minutes, and the two 5-minute day jitters can shorten the window by ten.</summary>
+        public const float StoreOpenUpMinutes = 36f;
+
+        /// <summary>Game minutes before half past five she comes out along the front to straighten the goods, so she is
+        /// busy, not standing, until she turns the board. She still leaves for the green at its old hour (half past five
+        /// and <see cref="StoreBoardMinutes"/>), so the board turns about seven game minutes before half past five: the
+        /// walk to it, the turn, and the three goods carried in, each its own trip, take ~18.6 game minutes.</summary>
+        public const float StoreTidyMinutes = 36f;
+
+
         /// <summary>The hour the general store shuts (the later 2026-12-15 ruling: half past five, so the tavern
         /// evening can start earlier). The same as its front's and its shelves' ClosesHour; a content test holds the
         /// three together. She reaches the board at this hour (arrive-by) and turns it.</summary>
         public const float StoreShutsHour = 17.5f;
 
-        /// <summary>Game minutes her block at the board lasts, morning and evening, before she moves on: twice the
-        /// 5-minute day jitter and a little over, so the blocks never swap (the jitter test's bound), and long enough to
-        /// walk there and turn it (a few metres: two game minutes) with time left to stand.</summary>
+        /// <summary>Game minutes after half past five she (and Fernand) leave for the green: the hour her evening was
+        /// built on (the fire on the sand, the tavern), kept when her closing came to be acted out (2026-12-20).</summary>
         public const float StoreBoardMinutes = 12f;
 
         /// <summary>The hour she is at her counter after turning the board to OPEN.</summary>
-        const float StoreServesFromHour = 7f + StoreBoardMinutes / 60f;
+        const float StoreServesFromHour = 7f + StoreOpenUpMinutes / 60f;
 
         static RoutineEntry At(float hour, string station, RoutineActivity activity, string why,
-                               string doingAsset = null, bool arriveBy = false, bool uninterruptible = false) =>
+                               string doingAsset = null, bool arriveBy = false, bool uninterruptible = false,
+                               float earlyMinutes = 0f) =>
             new RoutineEntry
             {
                 StartHour = hour, StationId = station, Activity = activity, Why = why,
-                ArriveByStartHour = arriveBy, Uninterruptible = uninterruptible,
+                ArriveByStartHour = arriveBy, Uninterruptible = uninterruptible, EarlyMinutes = earlyMinutes,
                 // What they do there, by the activity asset's name under Data/NPCs/Activities (or nothing).
                 Doing = string.IsNullOrEmpty(doingAsset)
                     ? null
@@ -147,7 +170,7 @@ namespace HiddenHarbours.App.Editor
                            "the green in the evening — the half of the day the village is a place to be IN"),
                         At(BandHour, BandStage, RoutineActivity.Recreation,
                            "off the green and into the tavern for the last of the evening, up onto the stage with her fiddle for the band",
-                           BandFiddle, arriveBy: true),
+                           BandFiddle, arriveBy: true, earlyMinutes: RoseEarlyForTheBand),
                         At(BandStopsHour, StPetersRoutines.StationHomeSaltbox, RoutineActivity.Home,
                            "in through her own door for the night"),
                     }),
@@ -161,17 +184,21 @@ namespace HiddenHarbours.App.Editor
                     {
                         At(7.00f, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
                            "out of her own door to the board by the step, and she turns it to OPEN — she opens before " +
-                           "anyone is up", StoreBoardOpen, uninterruptible: true),
+                           "anyone is up — then carries the goods out one at a time and sets them along the front",
+                           StoreOpenUp, uninterruptible: true),
                         At(StoreServesFromHour, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
-                           "at her counter under the awning"),
+                           "at her counter under the awning", StoreCounterTending),
                         At(13.00f, StPetersRoutines.StationPostOfficeDoor, RoutineActivity.Errand,
                            "up the lane with the day's mail. She crosses Rose coming the other way, which " +
                            "is a moment neither of them was scripted into"),
                         At(14.50f, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
-                           "back at her counter"),
-                        At(StoreShutsHour, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
-                           "half past five: along the porch to the board, and she turns it to CLOSED with the goods " +
-                           "beside her", StoreBoardClose, arriveBy: true, uninterruptible: true),
+                           "back at her counter", StoreCounterTending),
+                        At(StoreShutsHour - StoreTidyMinutes / 60f, StPetersRoutines.StationStoreCounter,
+                           RoutineActivity.Work,
+                           "out along the front, straightening the goods, until near half past five: then to the board, " +
+                           "she turns it to CLOSED, and carries the goods in one at a time, done in time for the green",
+                           StoreCloseUp,
+                           arriveBy: true, uninterruptible: true),
                         At(StoreShutsHour + StoreBoardMinutes / 60f, StPetersRoutines.StationGreenC,
                            RoutineActivity.Recreation, "shut up, she comes down to the green"),
                         At(20.47f, StPetersRoutines.StationTavernTableA, RoutineActivity.Recreation,

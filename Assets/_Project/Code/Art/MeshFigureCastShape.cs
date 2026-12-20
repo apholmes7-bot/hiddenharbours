@@ -35,7 +35,16 @@ namespace HiddenHarbours.Art
         /// This frame's word: <paramref name="drawn"/> is the figure drawn instead of
         /// <paramref name="body"/>, or null when the body (or nothing) is drawn.
         /// </summary>
-        public void Sync(SpriteRenderer body, IsoCharacterFigureRenderer drawn)
+        public void Sync(SpriteRenderer body, IsoCharacterFigureRenderer drawn) => Sync(body, drawn, false);
+
+        /// <summary>
+        /// <see cref="Sync(SpriteRenderer, IsoCharacterFigureRenderer)"/>, tracing <paramref name="drawn"/> on
+        /// its own feet when <paramref name="onFigureFeet"/> and casting the shadow from there
+        /// (<see cref="MeshFigureCastSilhouette.Refresh(IsoCharacterFigureRenderer, Transform, bool, out Vector3)"/>).
+        /// A figure that stands away from its body gives the foliage outline nothing (the body's own sprite
+        /// keeps it), as that outline is drawn on the body.
+        /// </summary>
+        public void Sync(SpriteRenderer body, IsoCharacterFigureRenderer drawn, bool onFigureFeet)
         {
             if (body != _body) { Clear(); _body = body; }
             if (_body == null) return;
@@ -47,6 +56,7 @@ namespace HiddenHarbours.Art
             bool wanted = (_shadow != null && _shadow.WouldCast)
                           || (_mask != null && _mask.isActiveAndEnabled && _body.enabled && _body.gameObject.activeInHierarchy);
             Sprite shape = null;
+            Vector3 shift = Vector3.zero;
             if (drawn != null && wanted)
             {
                 if (_silhouette == null)
@@ -54,9 +64,9 @@ namespace HiddenHarbours.Art
                     float ppu = _body.sprite != null ? _body.sprite.pixelsPerUnit : FallbackPixelsPerUnit;
                     _silhouette = new MeshFigureCastSilhouette(ppu);
                 }
-                if (_silhouette.Refresh(drawn, _body.transform)) shape = _silhouette.Sprite;
+                if (_silhouette.Refresh(drawn, _body.transform, onFigureFeet, out shift)) shape = _silhouette.Sprite;
             }
-            Apply(shape);
+            Apply(shape, shape != null ? shift : Vector3.zero);
         }
 
         /// <summary>Give the body its own sprite back on both, and forget it.</summary>
@@ -75,11 +85,17 @@ namespace HiddenHarbours.Art
             _silhouette = null;
         }
 
-        private void Apply(Sprite shape)
+        private void Apply(Sprite shape) => Apply(shape, Vector3.zero);
+
+        private void Apply(Sprite shape, Vector3 feetShift)
         {
             Current = shape;
-            if (_shadow != null) _shadow.SilhouetteOverride = shape;
-            if (_mask != null) _mask.SilhouetteOverride = shape;
+            if (_shadow != null)
+            {
+                _shadow.SilhouetteFeetShift = feetShift;
+                _shadow.SilhouetteOverride = shape;
+            }
+            if (_mask != null) _mask.SilhouetteOverride = feetShift == Vector3.zero ? shape : null;
         }
     }
 }

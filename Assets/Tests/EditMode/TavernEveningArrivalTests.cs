@@ -90,6 +90,14 @@ namespace HiddenHarbours.Tests.EditMode
             new List<(int, int, string, float, float, bool)>();
         int _outingDays, _crossingDays;
 
+        /// <summary>Every walk in through the tavern door, arrive-by or not: who, and the hour they reach it.</summary>
+        readonly List<(int seed, int day, string who, float atDoor)> _doorings =
+            new List<(int, int, string, float)>();
+
+        /// <summary>Two people reaching the door closer together than this (real seconds) would have to queue at it or
+        /// walk through each other in the doorway: about the time a walker takes to cross the step.</summary>
+        const float DoorGapSeconds = 2f;
+
         [OneTimeSetUp]
         public void PlanTheEvenings()
         {
@@ -226,12 +234,13 @@ namespace HiddenHarbours.Tests.EditMode
                 // The same block of the authored day: its station and its (jittered) hour, which a varied day keeps.
                 int a = System.Array.FindIndex(authored, s => s.Station.Id == stop.Station.Id &&
                                                               Mathf.Abs(s.DepartureHour - stop.DepartureHour) < 1e-5f);
-                if (a < 0 || !authored[a].ArriveBy) continue;
                 float enter = plan.EnterAtMetres[j];
                 if (float.IsInfinity(enter) || enter <= 0f) continue;   // a move inside the house, not a walk in
 
                 float atDoor = plan.DepartureHours[j] +
                                RoutineSchedule.TravelHours(enter, plan.WalkSpeedMetresPerSecond, _perHour);
+                _doorings.Add((seed, day, routine.Id, atDoor));
+                if (a < 0 || !authored[a].ArriveBy) continue;
                 _walks.Add(new Walk
                 {
                     Seed = seed, Day = day, Who = routine.Id, Station = stop.Station.Id, Outing = outing,
@@ -362,8 +371,9 @@ namespace HiddenHarbours.Tests.EditMode
 
         /// <summary>Owner 2026-12-15: Marguerite shuts the store at 17:30 (it was 18:30), so she has an evening before
         /// the tavern. Her day, the store's front (its displays come in) and its shelves (the islanders' buying ends)
-        /// all say the same hour. Since 2026-12-19 she turns the board to CLOSED herself: at 17:30 she is at the board,
-        /// in the block that turns it (arrive-by), and the block after it takes her away from the store.</summary>
+        /// all say the same hour. Since 2026-12-19 she turns the board to CLOSED herself, and since 2026-12-20 her closing
+        /// is acted out: her last block at the store starts before 17:30 (she is busy along the front), turns the board
+        /// (StoreClosingActedOutTests holds the turn at 17:30 on every day), and the block after it takes her away.</summary>
         [Test]
         public void TheStoreShutsAtHalfPastFive_InHerDay_ItsFront_AndItsShelves()
         {
@@ -374,12 +384,14 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(last, Is.GreaterThanOrEqualTo(0).And.LessThan(marguerite.Entries.Length - 1),
                         "her day has a last block at the store, and a block after it");
             RoutineEntry shut = marguerite.Entries[last];
-            Assert.That(shut.StartHour, Is.EqualTo(Shuts), "she is at the board at 17:30");
-            Assert.That(shut.ArriveByStartHour, Is.True, "17:30 is when she reaches the board, not when she sets off");
-            Assert.That(shut.Doing, Is.InstanceOf<NpcStoreBoardActivityDef>(), "that block turns the board");
-            Assert.That(((NpcStoreBoardActivityDef)shut.Doing).TurnsToOpen, Is.False, "to CLOSED");
+            Assert.That(shut.StartHour, Is.LessThan(Shuts), "she is out at the front before 17:30");
+            Assert.That(shut.ArriveByStartHour, Is.True, "she is at the front by the block's hour, not setting off");
+            Assert.That(shut.Doing, Is.InstanceOf<NpcChoreographyActivityDef>(), "that block turns the board");
+            Assert.That(((NpcChoreographyActivityDef)shut.Doing).TurnsToOpen, Is.False, "to CLOSED");
             Assert.That(marguerite.Entries[last + 1].StationId, Is.Not.EqualTo(StPetersRoutines.StationStoreCounter),
                         "and after it she leaves the store");
+            Assert.That(marguerite.Entries[last + 1].StartHour, Is.GreaterThan(Shuts),
+                        "not before the board is turned and the goods are in");
 
             var front = AssetDatabase.LoadAssetAtPath<StoreFrontDef>(
                 "Assets/_Project/Data/Resources/StoreFronts/StPetersGeneralStoreFront.asset");
@@ -436,6 +448,49 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That((w.AtDoor - w.Hour) * 60f, Is.LessThanOrEqualTo(LateMinutes), Line(w));
             TestContext.WriteLine($"{best} together at the fire on seed {where.seed} day {where.day}: " +
                                   string.Join(", ", people.Select(x => $"{x.who} {Clock(x.arrive)}-{Clock(x.leave)}")));
+        }
+
+        /// <summary>Nobody stands at the tavern door waiting a turn, and nobody walks through anybody in the doorway:
+        /// on every sampled evening, any two walk-ins reach the door at least <see cref="DoorGapSeconds"/> apart, so
+        /// each reaches it, opens it and steps in as one movement. (The door itself never holds a walker: DoorSwing
+        /// opens ahead of whoever is coming.)</summary>
+        [Test]
+        public void NoTwoWalkIns_ReachTheDoorTogether()
+        {
+            Assert.That(_doorings.Count, Is.GreaterThanOrEqualTo(_walks.Count), "the door times were not gathered");
+            var close = new List<string>();
+            float closest = float.PositiveInfinity;
+            foreach (var evening in _doorings.GroupBy(x => (x.seed, x.day)))
+            {
+                var inOrder = evening.OrderBy(x => x.atDoor).ToArray();
+                for (int k = 1; k < inOrder.Length; k++)
+                {
+                    if (inOrder[k].who == inOrder[k - 1].who) continue;
+                    float gap = (inOrder[k].atDoor - inOrder[k - 1].atDoor) * _perHour;
+                    closest = Mathf.Min(closest, gap);
+                    if (gap < DoorGapSeconds)
+                        close.Add(string.Format(CultureInfo.InvariantCulture, "seed {0} day {1}: {2} {3} then {4} {5}, {6:0.00} s apart",
+                            evening.Key.seed, evening.Key.day, inOrder[k - 1].who, Clock(inOrder[k - 1].atDoor),
+                            inOrder[k].who, Clock(inOrder[k].atDoor), gap));
+                }
+            }
+            TestContext.WriteLine(string.Format(CultureInfo.InvariantCulture,
+                "{0} walk-ins through the door; the closest two on one evening are {1:0.0} s apart", _doorings.Count, closest));
+            Assert.That(close, Is.Empty, $"{close.Count} pairs reach the tavern door together:\n" +
+                                         string.Join("\n", close.Take(25)));
+        }
+
+        /// <summary>EarlyMinutes brings an arrive-by hour forward, and only that: never onto the block before, never
+        /// for a block that is not arrive-by.</summary>
+        [Test]
+        public void EarlyMinutes_BringsOnlyAnArriveByHourForward_NeverOntoTheBlockBefore()
+        {
+            var early = new RoutineEntry { ArriveByStartHour = true, EarlyMinutes = 12f };
+            Assert.That(RoutinePlanner.EarlyHour(21.5f, 20f, early), Is.EqualTo(21.3f).Within(1e-4f));
+            Assert.That(RoutinePlanner.EarlyHour(21.5f, 21.4f, early), Is.EqualTo(21.5f), "would land on the block before");
+            Assert.That(RoutinePlanner.EarlyHour(21.5f, 20f, new RoutineEntry { EarlyMinutes = 12f }), Is.EqualTo(21.5f),
+                        "not arrive-by");
+            Assert.That(RoutinePlanner.EarlyHour(21.5f, 20f, new RoutineEntry { ArriveByStartHour = true }), Is.EqualTo(21.5f));
         }
 
         [Test]
