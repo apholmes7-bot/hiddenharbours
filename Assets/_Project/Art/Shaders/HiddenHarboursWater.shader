@@ -1184,6 +1184,7 @@ Shader "HiddenHarbours/Water"
         _HullBreak ("Rough contact: reach m, lace cut, slope gain, contrast", Vector) = (0,0,0,0)
         _SurfaceBreak ("Surface: sea depth blend, ripple warp scale, phase gain, moon core breakup", Vector) = (0,1,1,0)
         _SlowBow ("Harbour bow: arm tangent, reach in lengths, crest width m, light gain", Vector) = (0,0,0,0)
+        _ShelteredGrain ("Calm water: contrast, frequency per m, cross stretch, chop cutoff", Vector) = (0,0,0,0)
         _StormLaneVary         ("Storm lanes left by the caps (x share, y width swell, z age spread, w dropped)", Vector) = (0, 0.6, 0.3, 0.6)
         _StormLaneTrim         ("Storm lane trim (x pieces multiplier, y extra broken)", Vector) = (1.8, 0.1, 0, 0)
         // The lanes AGE ON THE WATER: x = how far a slow field adds to their age (0 = off, bit-exact), y = that
@@ -2468,7 +2469,7 @@ Shader "HiddenHarbours/Water"
                 float  _StormFoamLaneStretch;
                 float  _StormFoamLaneScale;
                 float4 _StormFoamLaneForm;
-                float4 _StormLaneVary, _HullBreak, _SurfaceBreak, _SlowBow;
+                float4 _StormLaneVary, _HullBreak, _SurfaceBreak, _SlowBow, _ShelteredGrain;
                 float4 _StormLaneTrim;
                 float4 _StormLaneAge;
                 // Boat spotlight REVEAL (searchlight not floodlamp; ADR 0016). Per-material so the owner tunes the
@@ -10651,6 +10652,19 @@ Shader "HiddenHarbours/Water"
                         col.rgb += hue * (gain * faceFloor * change * saturate(_SwellFaceEdge.x) * (1.0 - lowSun)
                                           * saturate(_PaletteGradeStrength) * (1.0 - saturate(_PalettePullStrength)));
                     }
+                }
+
+                // Very quiet facets between piles. Carry the art grid with the same
+                // surface clock as the wind patches. Preserve the silty hue and shade.
+                [branch] if (_ShelteredGrain.x > 0.0 && _Chop < _ShelteredGrain.w && seaReach > 0.0)
+                {
+                    float2 drift = normalize(_WindDir.xy + float2(1e-4, 0)) * (_RippleSpeed * t);
+                    float2 p = (Pixelize(worldXY) - drift) * _ShelteredGrain.y;
+                    p.y *= _ShelteredGrain.z;
+                    float body = FoamValueNoise(p);
+                    float flick = FoamValueNoise(p * _ShelteredGrain.z + body);
+                    float quiet = 1.0 - smoothstep(0.0, max(_ShelteredGrain.w, 1e-4), _Chop);
+                    col.rgb *= 1.0 + _ShelteredGrain.x * quiet * seaReach * (body + flick - 1.0);
                 }
 
                 // Her waves' low-light share (see REAL WAVES FROM HULLS): after the grade, so the dusk

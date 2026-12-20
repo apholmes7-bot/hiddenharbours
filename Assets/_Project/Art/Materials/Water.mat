@@ -451,6 +451,7 @@ Material:
     - _SurfaceBreak: {r: 1, g: 1.75, b: 2.4, a: 1}
     - _HullBreak: {r: 1.65, g: 0.6, b: 1.7, a: 0.68}
     - _SlowBow: {r: 0.36, g: 1.65, b: 0.115, a: 0.34}
+    - _ShelteredGrain: {r: 0.19, g: 0.66, b: 3.4, a: 0.36}
     - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}
     - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}
     - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}

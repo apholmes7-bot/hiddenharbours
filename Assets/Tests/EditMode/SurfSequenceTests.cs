@@ -53,7 +53,8 @@ namespace HiddenHarbours.Tests.EditMode
         // Add rough-water contact in the storm composite, separate from the bore and beach.
         // Depth step colour, ripple phase and moon facets only. The surf clock is unchanged.
         // Add slow hull contact after the grade. The surf source and control share that path.
-        const string BaseWaterHash = "664ea43d79f708251567c3d081be0dfb51a7d79501ed376353c1ff63616fa004";
+        // Vary sheltered water colour only. No change to the drawn edge, tide or bore.
+        const string BaseWaterHash = "ee08ec37b06b76cab64639d0b33766625728a861fbd1ed12d9df7b89aaecb0fe";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull
@@ -557,7 +558,7 @@ namespace HiddenHarbours.Tests.EditMode
                     // _WashHighWater varies the outer sand foam and keeps short fresh sections of the wash line.
                     // _SurfContrast separates the travelling crest from patches of thinner deposited foam.
                     // _SurfArrivalCover 0.47 restores weight inside the travelling beach crest and the newest wash.
-                    // Exactly those nineteen new keys are authorized and stripped before the hash. BeachSurfLookTests pins them.
+                    // Also remove the exact joined-water keys for hulls, shelter and wind before comparing the base hash.
                     foreach (string beachKey in new[] { "    - _SurfShoreLook: 1\n",
                                  "    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n",
                                  "    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n",
@@ -574,6 +575,7 @@ namespace HiddenHarbours.Tests.EditMode
                                  "    - _RippleDitherWin: 0\n",
                                  "    - _HullBreak: {r: 1.65, g: 0.6, b: 1.7, a: 0.68}\n",
                                  "    - _SlowBow: {r: 0.36, g: 1.65, b: 0.115, a: 0.34}\n",
+                                 "    - _ShelteredGrain: {r: 0.19, g: 0.66, b: 3.4, a: 0.36}\n",
                                  "    - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}\n",
                                  "    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}\n",
                                  "    - _SurfArrivalCover: 0.47\n",
