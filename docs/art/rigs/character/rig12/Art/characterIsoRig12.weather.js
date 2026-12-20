@@ -45,12 +45,12 @@
   // The watchcap's top face carries the head weights. Sew a wool bobble
   // onto the crown with the same weights, leaving the face groups alone.
   function bobble(faces,top) {
-    const z=top.v[0][2], r=0.052;
-    const ring=Array.from({length:6},(_,i)=>[r*Math.cos(i*Math.PI/3),r*Math.sin(i*Math.PI/3),z+0.033]);
+    const z=top.v[0][2], r=0.062;
+    const ring=Array.from({length:6},(_,i)=>[r*Math.cos(i*Math.PI/3),r*Math.sin(i*Math.PI/3),z+0.044]);
     const add=v=>faces.push(Object.assign({},top,{v,mat:'apron',bone:v.map(()=>top.bone[0])}));
     for (let i=0;i<ring.length;i++) {
       const a=ring[i], b=ring[(i+1)%ring.length];
-      add([a,b,[0,0,z+0.082]]);
+      add([a,b,[0,0,z+0.106]]);
       add([b,a,[0,0,z-0.018]]);
     }
   }
@@ -71,11 +71,20 @@
       } else if (/^(hand|upper|fore)_/.test(f.part)) {
         const [x0,,z0]=B.sk.bones[f.bone[0][0][0]].p;
         const mitt=f.part.startsWith('hand_');
-        const scale=mitt ? 1.58 : 1.5;
-        f.v=f.v.map(([x,y,z])=>[x0+(x-x0)*scale,y*scale,mitt ? z0+(z-z0)*1.12 : z]);
-        if (mitt) { f.mat='apron'; f.b=1; }
-      } else if (/^(torso|jacket|lapel|skirt)$/.test(f.part)) {
-        f.v=f.v.map(([x,y,z])=>[x*1.19,y*1.21,z]);
+        // Pad the outer edge of the mitten, keeping the grip side in place.
+        const scale=mitt ? 1.72 : 1.5;
+        const pad=mitt ? Math.sign(x0)*0.016 : 0;
+        f.v=f.v.map(([x,y,z])=>[x0+(x-x0)*scale+pad,y*scale,mitt ? z0+(z-z0)*1.12 : z]);
+        if (mitt || f.mat==='apronD') { f.mat='apron'; f.b=mitt ? 1 : 0; }
+      } else if (f.part==='skirt') {
+        // The greatcoat already flares below the waist. Leave room for
+        // the hands at rest instead of carrying the shoulder padding down.
+        f.v=f.v.map(([x,y,z])=>[x,y*1.08,z]);
+      } else if (/^(torso|jacket|lapel)$/.test(f.part)) {
+        f.v=f.v.map(([x,y,z])=>{
+          const fill=Math.max(0,Math.min(1,(z-B.D.shZ+B.D.upper)/B.D.upper));
+          return [x*(1.02+0.17*fill),y*(1.08+0.13*fill),z];
+        });
       } else if (/^boot_/.test(f.part)) {
         if (f.mat==='bootL') f.mat='apronD';
         f.v=f.v.map(([x,y,z])=>[x,y*1.12,z]);
