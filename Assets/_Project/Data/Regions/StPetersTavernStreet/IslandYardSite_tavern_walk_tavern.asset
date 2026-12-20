@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba82c5332f63c3744a35510a10f58c21, type: 3}
+  m_Name: IslandYardSite_tavern_walk_tavern
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.IslandYardSiteDef
+  Id: yardsite.st_peters_tavern_walk_tavern
+  RegionId: region.st_peters
+  SceneName: walk_tavern
+  Prefab: {fileID: 4148383923870083436, guid: 7df6eaa508d077b4c8bb3954a5bfaabd, type: 3}
+  Position: {x: -8.3125, y: 2.53125}
+  Why: 'A short stone landing from under the tavern''s planked step down to the road
+    (2026-12-20), Basil''s walk''s tile: the step no longer stands on bare grass
+    apart from the road it is reached from.'
