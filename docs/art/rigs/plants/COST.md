@@ -1,6 +1,6 @@
 # Tavern street frame cost
 
-The seasonal presentation added zero median draw calls. The median paired change in main-thread time was -1.2867 ms. This is below the 0.3 ms target as a point estimate. The run cannot establish a 0.3 ms upper bound. Individual pairs ranged from -5.8419 to +0.6700 ms, and the editor itself ran slower than a 60 Hz frame. Treat the negative difference as noise.
+The original seasonal bake added zero median draw calls. These timings predate the palette conversion. The median paired change in main-thread time was -1.2867 ms. This is below the 0.3 ms target as a point estimate. The run cannot establish a 0.3 ms upper bound. Individual pairs ranged from -5.8419 to +0.6700 ms, and the editor itself ran slower than a 60 Hz frame. Treat the negative difference as noise.
 
 | Unity editor sample | Original presentation | Seasonal presentation |
 |---|---:|---:|
@@ -18,4 +18,12 @@ The editor-only PlantYear.Baseline switch restores the authored sprites, tree ma
 
 ## Resources
 
-Each placement continues to draw its existing renderer. Garden sprites share a single point-filtered 4096 x 2657 page, about 41.5 MiB in RGBA32. Scene-load registration and the first use of a sprite view can allocate. The daily selection reuses cached views. Trees share the existing pass-six assets. Grass and field draws remain grouped by their original mesh paths. Draw-call totals can still vary with sorting and material changes elsewhere in the world.
+Full-resolution texture payloads use width times height times bytes per texel, divided by 1,048,576. Both new pages are point-filtered with one level and no CPU-readable copy. The figures exclude driver alignment, existing scene textures and managed data.
+
+| Garden resource | Dimensions | Format | MiB | Contents |
+|---|---:|---|---:|---|
+| Previous GardenYear | 4096 x 2657 | RGBA32 | 41.516 | Seven full rasters for each of 96 kits |
+| GardenYear | 1664 x 1232 | linear RGBA4444 | 3.910 | 174 distinct shape sheets with 12-bit palette indices and shadow alpha |
+| GardenPalette | 1887 x 8 | sRGB RGBA32 | 0.058 | Seven colour rows and the original basket pigment check |
+
+Scene registration and the first use of a sprite or shared seasonal material can allocate. Subsequent selections reuse them. The shader adds a palette lookup and material changes can affect batching. The bridge and lamps reuse the scene textures. Trees share the existing pass-six assets. Grass and field draws remain grouped by their original mesh paths.

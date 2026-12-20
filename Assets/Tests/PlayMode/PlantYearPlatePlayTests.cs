@@ -117,6 +117,12 @@ namespace HiddenHarbours.Tests.PlayMode
                 bool gardens = System.Environment.GetEnvironmentVariable("HH_PLANT_GARDENS") == "1";
                 if (gardens)
                 {
+                    foreach (string resource in new[] { "GardenYear", "GardenPalette" })
+                    {
+                        var texture = Resources.Load<Texture2D>(resource);
+                        Debug.Log($"Garden texture {resource} {texture.width}x{texture.height} {texture.graphicsFormat} " +
+                                  $"mips={texture.mipmapCount} readable={texture.isReadable}");
+                    }
                     views = views.Where(p => p.Key == "Basil" || p.Key == "Ginny")
                         .ToDictionary(p => p.Key, p => p.Value);
                     close = close.Where(p => p.Key == "Hedge" || p.Key == "Dory" || p.Key == "Kitchen" ||
@@ -143,6 +149,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 var pages = close.ToDictionary(p=>p.Key,p=>new byte[w*5*h*2*4]);
                 var summerLock = new Dictionary<string,byte[]>();
                 var originals = subjects.Select(s=>s.sprite).ToArray();
+                var materials = subjects.Select(s=>s.sharedMaterial).ToArray();
                 int switched = 0;
                 for (int d=0;d<dates.Length;d++)
                 {
@@ -185,6 +192,16 @@ namespace HiddenHarbours.Tests.PlayMode
                     }
                 }
                 foreach(var page in pages) PlantPng(Path.Combine(output,"sheet-"+page.Key+".png"),page.Value,w*5,h*2);
+                Assert.IsFalse(UnityEditor.ShaderUtil.ShaderHasError(Resources.Load<Shader>("GardenYearSprite")),
+                    "The garden shader failed to compile on the capture device.");
+                if (gardens)
+                {
+                    Assert.Positive(switched);
+                    PlantDate(Season.HighSummer,14,0,field);
+                    for(int i=0;i<3;i++) yield return null;
+                    Assert.IsTrue(subjects.Select(s=>s.sprite).SequenceEqual(originals));
+                    Assert.IsTrue(subjects.Select(s=>s.sharedMaterial).SequenceEqual(materials));
+                }
                 if (cottageOnly || gardens)
                 {
                     yield return PlantLibrary(field,dates,output,true);

@@ -55,11 +55,22 @@ namespace HiddenHarbours.Art
             public Sprite SummerCaster;
             public MaterialPropertyBlock SummerBlock;
             public bool Changed;
+
+            // An explicit crop stage can arrive between calendar samples. Its
+            // real RGB must never be read as a palette address, even for a frame.
+            public void OnCropChanged(SpriteRenderer renderer)
+            {
+                if (renderer.sprite == Presented) return;
+                renderer.sharedMaterial = SummerMaterial;
+                renderer.UnregisterSpriteChangeCallback(OnCropChanged);
+                Changed = false;
+            }
         }
 
         static readonly Dictionary<string, Sheet> Sheets = new Dictionary<string, Sheet>();
         static readonly Dictionary<string, SeasonalGrove.Entry> Trees = new Dictionary<string, SeasonalGrove.Entry>();
-        static readonly Dictionary<(Sprite, Picture), Sprite> Cache = new Dictionary<(Sprite, Picture), Sprite>();
+        static readonly Dictionary<(Sprite, int, int), Sprite> Cache = new Dictionary<(Sprite, int, int), Sprite>();
+        static readonly Dictionary<(Picture, bool), Material> Colours = new Dictionary<(Picture, bool), Material>();
         static readonly List<Placement> Plants = new List<Placement>();
         static Texture2D _atlas;
         static SeasonalGrove _grove;
@@ -71,7 +82,7 @@ namespace HiddenHarbours.Art
 #if UNITY_EDITOR
             Baseline = false;
 #endif
-            Plants.Clear(); Sheets.Clear(); Trees.Clear(); Cache.Clear();
+            Plants.Clear(); Sheets.Clear(); Trees.Clear(); Cache.Clear(); Colours.Clear();
             _atlas = null; _grove = null;
             SceneManager.sceneLoaded -= Loaded;
             SceneManager.sceneLoaded += Loaded;
@@ -120,18 +131,58 @@ namespace HiddenHarbours.Art
 
         static Sprite Variant(Placement p, Picture picture)
         {
-            if (picture == Picture.Original) return p.Original;
-            var key = (p.Original, picture);
+            if (picture == Picture.Original || p.Sheet.kind == "basket") return p.Original;
+            var origin = p.Sheet.cells[(int)picture - 1];
+            var key = (p.Original, origin.x, origin.y);
             if (Cache.TryGetValue(key, out var sprite) && sprite != null) return sprite;
             if (_atlas == null) _atlas = Resources.Load<Texture2D>("GardenYear");
             Rect rect = p.Original.rect;
-            var origin = p.Sheet.cells[(int)picture - 1];
             Vector2 pivot = p.Original.pivot / rect.size;
             rect.position += new Vector2(origin.x, origin.y);
             sprite = Sprite.Create(_atlas, rect, pivot, p.Original.pixelsPerUnit, 0, SpriteMeshType.FullRect);
-            sprite.name = p.Original.name + "_" + picture;
+            sprite.name = p.Original.name + "_garden";
             Cache[key] = sprite;
             return sprite;
+        }
+
+        static Material Palette(Picture picture, bool basket)
+        {
+            var key = (picture, basket);
+            if (Colours.TryGetValue(key, out var material) && material != null) return material;
+            material = new Material(Resources.Load<Shader>("GardenYearSprite")) {
+                name = "Garden " + picture + (basket ? " baskets" : ""), hideFlags = HideFlags.DontSave
+            };
+            material.SetTexture("_Palette", Resources.Load<Texture2D>("GardenPalette"));
+            material.SetFloat("_Row", (int)picture - 1);
+            material.SetFloat("_Basket", basket ? 1 : 0);
+            Colours[key] = material;
+            return material;
+        }
+
+        static void ApplyGarden(Placement p, Picture picture)
+        {
+            var sr = p.Renderer;
+            if (sr.sprite != p.Presented) return;
+            if (picture == Picture.Original)
+            {
+                if (!p.Changed) return;
+                if (p.Sheet.kind == "kitchen") sr.UnregisterSpriteChangeCallback(p.OnCropChanged);
+                sr.sharedMaterial = p.SummerMaterial;
+                p.Changed = false;
+            }
+            else
+            {
+                if (!p.Changed)
+                {
+                    p.SummerMaterial = sr.sharedMaterial;
+                    if (p.Sheet.kind == "kitchen") sr.RegisterSpriteChangeCallback(p.OnCropChanged);
+                    p.Changed = true;
+                }
+                var material = Palette(picture, p.Sheet.kind == "basket");
+                if (sr.sharedMaterial != material) sr.sharedMaterial = material;
+            }
+            p.Presented = Variant(p, picture);
+            if (sr.sprite != p.Presented) sr.sprite = p.Presented;
         }
 
         static void ApplyTree(Placement p, bool original, double day, double number, int per)
@@ -190,15 +241,7 @@ namespace HiddenHarbours.Art
                 if (p.Renderer == null) continue;
                 double u = TreeSeasonClock.TreeNumber(seed, p.Key);
                 if (p.Tree != null) ApplyTree(p, original, day, u, per);
-                else
-                {
-                    // A gameplay presenter (GardenBed.Show) owns any explicit stage change.
-                    // Never overwrite a picture the presentation calendar didn't put there.
-                    if (p.Renderer.sprite != p.Presented) continue;
-                    Sprite next = Variant(p, original ? Picture.Original : At(day, per, u, snow));
-                    if (p.Renderer.sprite != next) p.Renderer.sprite = next;
-                    p.Presented = next;
-                }
+                else ApplyGarden(p, original ? Picture.Original : At(day, per, u, snow));
             }
         }
     }

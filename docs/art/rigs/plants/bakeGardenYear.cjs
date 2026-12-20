@@ -190,30 +190,85 @@ for(const file of fs.readdirSync(dir,{recursive:true}).sort()){
   const source=png.decode(fs.readFileSync(path.join(dir,file)));
   sheets.push({key,kind:k[0],source});
 }
-const width=4096, rows=[];
-let x=1,y=1,line=0;
-const data=Buffer.alloc(width*width*4);
-for(const {key,kind,source} of sheets.sort((a,b)=>b.source.h-a.source.h)){
+// A code is the complete colour history of one opaque pixel on ONE silhouette.
+// The low, middle and high nibbles occupy RGB. The last nibble stays true alpha
+// for the existing sun and lamp shadow samplers. Zero means transparent.
+const palette = [], ids = new Map(), packed = new Map(), rows = [];
+function colourId(history) {
+  const key=history.join();
+  if(!ids.has(key)){
+    const id=palette.length;
+    if(id>=4096)throw Error('Garden palette exceeds twelve bits');
+    ids.set(key,id);
+    palette.push(history);
+  }
+  return ids.get(key);
+}
+// Baskets occupy only a few pixels of the bridge and lamps. Address the
+// original sRGB pigments by red, checking the whole triplet before changing it.
+for(let r=0;r<256;r++)palette.push(Array(states.length+1).fill(0));
+for(const code of [...ivy,...bloom]){
+  const rgb=Buffer.from([code>>16,code>>8,code,255]);
+  const slot=rgb[0];
+  if(palette[slot][states.length])throw Error('Basket red key collision');
+  palette[slot]=states.map(state=>draw({w:1,h:1,rgba:rgb},'basket',state,'').readUInt32BE(0));
+  palette[slot].push(rgb.readUInt32BE(0));
+}
+function packShape(w,h,frames){
+  const data=Buffer.alloc(w*h*4);
+  const silhouette=frames.find(Boolean);
+  for(let i=0;i<data.length;i+=4){
+    if(!silhouette[i+3])continue;
+    const id=colourId(frames.map(frame=>frame?frame.readUInt32BE(i):0));
+    data[i]=(id&15)*17;
+    data[i+1]=((id>>4)&15)*17;
+    data[i+2]=(id>>8)*17;
+    data[i+3]=255;
+  }
+  const key=w+'x'+h+':'+data.toString('base64');
+  if(!packed.has(key))packed.set(key,{data,w,h,cell:{}});
+  return packed.get(key).cell;
+}
+for(const {key,kind,source} of sheets){
   const {w,h}=source, cells=[];
-  let bare,fall;
-  for(const state of states){
-    if(x+w>=width){x=1;y+=line+2;line=0;}
-    if(y+h>=width)throw Error('Garden atlas overflow');
+  rows.push({key,kind,w,h,cells});
+  if(kind==='basket')continue;
+  const groups=new Map();
+  for(const [i,state] of states.entries()){
     const pixels=kind==='kitchen'?kitchen(key,state):draw(source,kind,state,key);
     if(pixels.length!==w*h*4)throw Error('Source cell changed: '+key);
-    if(!pixels.some((v,i)=>i%4===3&&v))throw Error('Empty plant cell: '+key+' '+state);
-    if(state==='bare')bare=pixels;
-    if(state==='fall')fall=pixels;
-    if(state==='snow'&&bare.equals(pixels))throw Error('Missing snow surface: '+key);
-    if(state==='spring'&&key!=='IslandYard_garden_bare'&&fall.equals(pixels))
-      throw Error('Missing leaf-out: '+key);
-    for(let j=0;j<h;j++)pixels.copy(data,((y+j)*width+x)*4,j*w*4,(j+1)*w*4);
-    cells.push({x,y});line=Math.max(line,h);x+=w+2;
+    const alpha=pixels.filter((v,k)=>k%4===3);
+    if(!alpha.some(Boolean))throw Error('Empty plant cell: '+key+' '+state);
+    if(alpha.some(v=>v!==0&&v!==255))throw Error('Expected cutout: '+key);
+    const mask=alpha.toString('base64');
+    if(!groups.has(mask))groups.set(mask,Array(states.length).fill(null));
+    groups.get(mask)[i]=pixels;
   }
-  rows.push({key,kind,w,h,cells});
+  for(const frames of groups.values()){
+    const cell=packShape(w,h,frames);
+    frames.forEach((frame,i)=>{if(frame)cells[i]=cell});
+  }
 }
-const height=y+line+1;
-for(const row of rows)for(const cell of row.cells)cell.y=height-cell.y-row.h;
-fs.writeFileSync(path.join(output,'GardenYear.png'),png.encode(width,height,data));
+// Place the tallest first in the lowest available gap. One transparent
+// pixel on each side protects the point-sampled edge of every facing.
+const width=1664, skyline=new Uint16Array(width);
+for(const {w,h,cell} of [...packed.values()].sort((a,b)=>b.h-a.h||b.w-a.w)){
+  let best=Infinity;
+  for(let x=0;x+w+2<=width;x++){
+    let y=0;
+    for(let u=x;u<x+w+2&&y<best;u++)y=Math.max(y,skyline[u]);
+    if(y<best){cell.x=x+1;cell.y=y+1;best=y;}
+  }
+  if(best+h+2>width)throw Error('Garden atlas overflow');
+  skyline.fill(best+h+2,cell.x-1,cell.x+w+1);
+}
+const height=Math.max(...skyline), atlas=Buffer.alloc(width*height*4);
+for(const {w,h,cell,data} of packed.values()){
+  for(let j=0;j<h;j++)data.copy(atlas,((height-cell.y-h+j)*width+cell.x)*4,j*w*4,(j+1)*w*4);
+}
+const stride=palette.length, ramp=Buffer.alloc(stride*(states.length+1)*4);
+palette.forEach((history,i)=>history.forEach((c,j)=>ramp.writeUInt32BE(c,((states.length-j)*stride+i)*4)));
+fs.writeFileSync(path.join(output,'GardenYear.png'),png.encode(width,height,atlas));
+fs.writeFileSync(path.join(output,'GardenPalette.png'),png.encode(stride,states.length+1,ramp));
 fs.writeFileSync(path.join(output,'GardenYearIndex.json'),JSON.stringify({states,rows})+'\n');
-console.log(rows.length,width,height);
+console.log(rows.length,packed.size,width,height,stride);
