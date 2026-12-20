@@ -103,6 +103,19 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Plate("01-before");
             truck.gameObject.SetActive(true);
             yield return Plate("02-approach");
+            var steps = new HeldWalkIntents();
+            walk.ConfigureWalkInput(steps);
+            float from = body.position.x;
+            steps.Walk(Vector2.right);
+            for (int i = 0; i < 3; i++)
+            {
+                Time.timeScale = 1;
+                for (int j = 0; j < 6; j++) yield return new WaitForFixedUpdate();
+                Time.timeScale = 0;
+                yield return Plate("02-walk-" + i);
+            }
+            steps.Release();
+            Assert.Greater(body.position.x, from);
             var bed = truck.GetComponent<RoadBed>();
             Assert.NotNull(bed);
             var hands = walk.GetComponent<CarryHands>();
@@ -182,8 +195,34 @@ namespace HiddenHarbours.Tests.PlayMode
             bed.Interact(InteractActor.For(at, Vector2.up, ControlMode.OnFoot));
             Assert.AreSame(crate, hands.Carried);
             Assert.Zero(bed.Count);
+            // Replay the saved cargo row against the registered, loose scene item.
+            Assert.AreEqual(CarryRefusal.None, hands.TryPlace(crate));
+            bed.Restore(save);
+            yield return null;
+            yield return null;
+            Assert.True(bed.Holds(crate));
+            bed.Interact(InteractActor.For(at, Vector2.up, ControlMode.OnFoot));
+            Assert.AreSame(crate, hands.Carried);
             bed.WriteRows(save);
             Assert.IsEmpty(CarriedItemRows.OnDeck(save, bed.Id));
+
+            if (string.IsNullOrEmpty(_dir)) yield break;
+            yield return _stage.SetNight(10f);
+            Vector2 market = GameObject.Find("structure.nmc_fish_market").transform.position;
+            yield return _stage.ReFrameOn(market);
+            // Pose the parked loan around the actual shop, holding the same camera and clock.
+            var chassis = truck.GetComponent<Rigidbody2D>();
+            foreach (Vector2 side in new[] { Vector2.up, Vector2.right, Vector2.down, Vector2.left })
+            {
+                string face = side == Vector2.up ? "north" : side == Vector2.down ? "south"
+                    : side == Vector2.left ? "west" : "east";
+                Vector2 point = market + Vector2.Scale(side, new Vector2(4.7f, 3.7f));
+                float yaw = Vector2.SignedAngle(Vector2.up, side) - 90;
+                chassis.position = point;
+                chassis.rotation = yaw;
+                truck.transform.SetPositionAndRotation(point, Quaternion.Euler(0, 0, yaw));
+                yield return Plate("market-" + face);
+            }
         }
     }
 }
