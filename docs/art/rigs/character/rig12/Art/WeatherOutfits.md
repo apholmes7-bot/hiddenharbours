@@ -11,3 +11,7 @@ The kit already draws peacoat, greatcoat with apron-colour scarf, cardigan, swea
 3. On the villager's CharacterVisualDef keep Skin as the ordinary skin and link the matching WinterOutfit and RainOutfit. Run WeatherOutfitTests. The face groups, bind poses and clip keys must agree. WeatherOutfitPlates is opt-in with HH_ATTIRE_PATH as its output directory and a redirected test save.
 
 The presenter warms both bindings when the figure is built. At the door the routine's shelter determines which side she is on, including while held for conversation. An aboard figure is outside. Hard Winter and VisibleRain (including local squalls) supply the default reading. Rain wins over cold. A future snow service can supply GameServices.AttireWeather through Core. There is no wardrobe state to restore.
+
+## Player choice
+
+The player picks an outfit in CharacterCreatorModel.SelectOutfit and can reopen the picker through InteriorWardrobe. CharacterWardrobe.asset supplies the choices, including Oilskins. On commit the creator calls OutfitLocker.Wear, which owns SaveData.WornOutfitId. Even an empty id means the baked choice. Leave that choice in place through changes of season, weather and room. The weather links here belong only to the cast.
