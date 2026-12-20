@@ -113,6 +113,9 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(CarryRefusal.None, hands.TryPickUp(crate));
             yield return Plate("02b-lift");
             var actor = InteractActor.For(at, Vector2.up, ControlMode.OnFoot);
+            bed.Interact(InteractActor.For(at, Vector2.up, ControlMode.OnFoot, "player.guest"));
+            Assert.AreSame(crate, hands.Carried);
+            Assert.Zero(bed.Count);
             bed.Interact(actor);
             Assert.IsTrue(bed.Holds(crate));
             Assert.IsFalse(hands.IsCarrying);

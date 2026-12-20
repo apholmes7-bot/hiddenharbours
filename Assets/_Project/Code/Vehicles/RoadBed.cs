@@ -14,6 +14,7 @@ namespace HiddenHarbours.Vehicles
         Transform _home;
         DeckItemDto _waiting;
         bool _restored;
+        readonly IActorServices _actors = new SinglePlayerActorServices();
         VehicleDef Def => _truck.Vehicle;
         public int Count => _item == null ? 0 : 1;
         public string Id => _key;
@@ -25,8 +26,15 @@ namespace HiddenHarbours.Vehicles
         public bool RequiresFacing => false;
         bool Parked => _truck != null && _truck.PlayerMayDrive && _truck.Controller != null &&
             Mathf.Approximately(_truck.Controller.SpeedMetersPerSecond, 0) && !_truck.Door.RunningLights;
-        public bool IsAvailable => Parked && _waiting == null && GameServices.Hands is IDeckLoadingHands hands &&
-            (Count == 0 ? Def.Fits(hands.Carried?.DefId) : !hands.IsCarrying);
+        public bool IsAvailable => TryHands(InteractActorProbe.Current, out _);
+
+        bool TryHands(in InteractActor actor, out IDeckLoadingHands hands)
+        {
+            hands = null;
+            if (!Parked || _waiting != null || !_actors.TryResolve(actor, out var services)) return false;
+            hands = services.Hands as IDeckLoadingHands;
+            return hands != null && (Count == 0 ? Def.Fits(hands.Carried?.DefId) : !hands.IsCarrying);
+        }
 
         public void Configure(ParkedVehicle truck, string key)
         {
@@ -50,8 +58,8 @@ namespace HiddenHarbours.Vehicles
 
         public void Interact(in InteractActor actor)
         {
-            if (!IsAvailable || actor.Context != Contexts || Vector2.Distance(actor.Position, WorldPosition) > ReachMeters) return;
-            var hands = (IDeckLoadingHands)GameServices.Hands;
+            if (actor.Context != Contexts || Vector2.Distance(actor.Position, WorldPosition) > ReachMeters ||
+                !TryHands(actor, out var hands)) return;
             if (Count == 0) hands.LoadOnto(this, Def.CargoSpot);
             else hands.LiftFrom(_item);
         }
