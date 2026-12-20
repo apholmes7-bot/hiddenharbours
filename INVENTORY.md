@@ -70,6 +70,7 @@ Each row is one BoatHullDef under Assets/_Project/Data/Boats. All 54 have a Visu
 ## Other art
 
 * bankSchoonerIsoRig, dinghyIsoRig, landingCraftIsoRig, lobsterCarrierIsoRig and musselBoatIsoRig have source but no matching playable mesh/Def chain. No berth, player access, hold, deck service, crew, runtime lamps or interior grant for these. FishingSkiff is retired. fleetCargoIsoRig is load art.
+* Nine Mile Creek's nmc-street-and-shore-pieces-kit/boats.js supplies ssAluSkiff and ssWorkSkiff. Each has moored and hauled SetPiece assets with four compass PNGs per state. Neither the four Def GUIDs nor the sixteen sprite GUIDs appear in NineMileCreek.unity. The same source defines ssPunt and ssBuffDory without matching set-piece bakes. All four lack playable hulls, berthing, control, ownership, gear, hold, lamp, room and crew bindings of their own. The separate full Punt and Dory above are the working rigs.
 * Nine Mile Creek has baked shore and yard sprites including canoe, kayak rack and skiff trailer. The upturned St Peters dory and planter are props too. No control, berth, hold, deck items, pot stacks, lights, rooms or crew for the props. The marina JS previews reuse sloops, sport fishers, Bowrider and GoFast. They are not additional Unity residents. The St Peters ambient fleet data uses a shared hull sprite and abstract schedules.
 
 ## Gaps in order
@@ -78,3 +79,18 @@ Each row is one BoatHullDef under Assets/_Project/Data/Boats. All 54 have a Visu
 2. Check the other three purchasable hulls for small faults. Preserve the earned starter, repair, and motor purchase. A multi-boat selector with physical storage for inactive hulls needs a separate decision.
 3. Later M2-15/17 covers the Cape, lobster specialists and component swaps. Other skiffs and leisure, service and sail hulls have no earlier purchase mandate. Resolve sloop decks, cabin transitions, berth dimensions and unlit craft before unlocking them.
 4. Later M3 covers offshore draggers, trawlers, seiners and hired skippers. M4 covers freight and tanker operations. No early sales or automation for these.
+
+## Player boats after this pass
+
+The table records the baseline. At Nine Mile Creek Boatyard, ask the yard seller (npc.nmc_yard) what's for sale and choose The Punt (Upgraded), 2,300. The stable id is boat.punt_upgraded. The offer buys a whole boat. It does not require a trade-in. The base Punt links the variant in the registered hull data, so purchase and active-hull restore can both find it in existing scenes. It keeps the authored engine, fuel curve, 14 HU hold and tiller.
+
+| Hull | Wharf and deck checks | Lights and remaining limits |
+|---|---|---|
+| Dory | Board by ladder, set a bucket down, reach the thwart, take the helm, make fast and cast off. Two rings. | One stern fitting serves two modes. The narrow floor cannot take the pot footprint. Keep the repair gate and 6 HU hold. |
+| Dory Outboard | Same manoeuvres and floor, with the motor on the same hull. | Same stern fitting and hold. No space for a full pot column. |
+| Punt | Same manoeuvres, two rings. Added the missing stack plan on the shared deck. | Port and starboard fittings and a white stern pole with two modes. No cabin. |
+| Punt Upgraded | Same manoeuvres plus the paid grant and active-hull restore. | Same fittings and floor as the Punt. The faster engine already has its own data. |
+
+The one new working advantage over the dories is physical pot stowage. The Punt fits one column of five lengthwise forward of the tiller. The plan reserves the after floor and uses a 4 cm edge inset. Each Punt keeps its own stack by stable hull id. Switching to a dory removes the live stack and its weight. The existing locker, deployment rules and save version 31 stand. Light hardware is checked by the fitting and regime suites. The night run is on the upgrade.
+
+No further small missing fitting, set-down or berth failure surfaced on these decks. Larger open work includes a way to select and physically berth inactive purchases, crew assignment and cabin access on future hulls, mooring points and decks for the two sloops, and a berth and draft review for larger boats. The later milestones above still apply.

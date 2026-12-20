@@ -255,7 +255,6 @@ namespace HiddenHarbours.Tests.PlayMode
             return go;
         }
 
-        /// <summary>Put him aboard the way the shipping verb does, from alongside her.</summary>
         private sealed class Purse : IWallet
         {
             public int Money { get; private set; }
@@ -290,6 +289,23 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.Zero(purse.Money);
             Assert.AreEqual(offer.BoatId, _boat.Hull.Id);
             Assert.AreSame(_boat.Hull, hold.Hull);
+            yield return CheckAlongside();
+        }
+
+        private static readonly string[] OtherHullFiles = { "Dory", "DoryOutboard", "Punt" };
+
+        [UnityTest]
+        public IEnumerator RegisteredBoat_AtTheWharf([ValueSource(nameof(OtherHullFiles))] string file)
+        {
+            var hull = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/" + file + ".asset");
+            _boat.SetHull(hull);
+            BoatHullSkinner.ApplyHull(_boat.gameObject, _boat.gameObject.AddComponent<SpriteRenderer>(), hull, _boat);
+            yield return CheckAlongside();
+        }
+
+        private IEnumerator CheckAlongside()
+        {
+            var root = _boat.gameObject;
             _deck = _boat.Hull.Visual.Deck;
             yield return null;
             // The ladder hangs from the south face. The banked starter lies across the pier on the north.
@@ -298,15 +314,19 @@ namespace HiddenHarbours.Tests.PlayMode
             _playerGo.transform.position = _ladder.transform.position;
             yield return null;
             Assert.True(_switcher.BeginInteract(), "board from the wharf ladder");
+            Assert.True(_switcher.IsLadderBoarding);
             yield return SettleAnyMove();
             Assert.AreEqual(ControlMode.OnDeck, _switcher.Mode);
             var pail = Spawn("Bucket");
             var bucket = pail.AddComponent<CarriableBucket>();
             bucket.Configure(20, pail.AddComponent<SpriteRenderer>(), "container.bucket#punt");
             var host = root.GetComponent<DeckSetDownHost>();
+            var clear = new Vector2(0f, 1f);
             Assert.AreEqual(DeckSetDownRefusal.None, host.TryPlace(bucket,
-                new Vector3(0f, 0f, _deck.HeightAt(0, Vector2.zero)), 0f, null));
+                new Vector3(clear.x, clear.y, _deck.HeightAt(0, clear)), 0f, null));
             yield return WalkToHerThwart();
+            FaceAwayFromTheWharf();
+            Assert.True(_switcher.TakesTheHelmOnThisPress());
             Assert.True(_switcher.BeginInteract());
             yield return SettleAnyMove();
             Assert.AreEqual(ControlMode.Aboard, _switcher.Mode);
@@ -320,6 +340,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.True(_mooring.CastOff());
         }
 
+        /// <summary>Put him aboard the way the shipping verb does, from alongside her.</summary>
         private IEnumerator BoardHer()
         {
             _playerGo.transform.position = _boat.transform.position;
