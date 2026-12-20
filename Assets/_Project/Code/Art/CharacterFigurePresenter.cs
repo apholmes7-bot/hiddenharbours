@@ -667,7 +667,18 @@ namespace HiddenHarbours.Art
             // A seated villager on furniture a touch above her clips' seat is drawn up by it; 0 for every other stand.
             _ashoreFigure.SetAshoreLiftPx(stand is ICharacterFigureLiftStand lift ? lift.FigureLiftPx : 0f);
             // A villager at a counter her walk cannot reach (the keeper behind the bar) is drawn a step ahead to it.
-            _ashoreFigure.SetAshoreStepMetres(stand is ICharacterFigureStepStand step ? step.FigureStepMetres : 0f);
+            float stepMetres = stand is ICharacterFigureStepStand step ? step.FigureStepMetres : 0f;
+            // The keyed gestures were posed about the stool, while the tavern's
+            // sit-down and sitIdle put the hips behind the figure's ground origin.
+            // Keep the same stool for each build, including through a clip change.
+            if (inBeat && (stateKey == "sitDrink" || stateKey == "sitTalk" ||
+                           stateKey == "sitClap" || stateKey == "sitTapFoot")
+                && skin.TryGetClip("sitIdle", out var seated))
+            {
+                int hip = skin.IndexOfBone("pelvis");
+                if (hip >= 0) stepMetres += seated.Keys[hip].Position.y - clip.Keys[hip].Position.y;
+            }
+            _ashoreFigure.SetAshoreStepMetres(stepMetres);
 
             // Her life, by the aboard rules: the blink her one key seeds, and a look at the player nearby.
             // Idle fidgets only while she stands at the plain idle: never on a driven move, at work or in a beat.

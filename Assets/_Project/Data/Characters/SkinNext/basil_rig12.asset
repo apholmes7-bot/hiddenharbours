@@ -110687,6 +110687,208 @@ MonoBehaviour:
       Hand: 0
       Position: {x: 0, y: 0, z: 0}
       Rotation: {x: 0, y: 0, z: 0, w: 1}
+  - StateKey: sitDrink
+    FrameCount: 16
+    Pieces:
+    - {fileID: 11400000, guid: 1f0bb2eff2dfd3248b777d60711a4bb9, type: 2}
+    Keys:
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.216, y: 0.366, z: 0.618}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.216, y: 0.36600003, z: 0.618}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.216, y: 0.36600003, z: 0.6179999}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.21599999, y: 0.36600003, z: 0.6179999}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.21399999, y: 0.387, z: 0.70299995}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.18999998, y: 0.403, z: 0.8670001}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.14599998, y: 0.35799998, z: 1.025}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.099, y: 0.273, z: 1.1259999}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.07599998, y: 0.192, z: 1.1739999}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.07100001, y: 0.14799997, z: 1.1850001}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.071, y: 0.14499997, z: 1.1869999}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.08400001, y: 0.21099997, z: 1.151}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.11999999, y: 0.311, z: 1.026}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.16700001, y: 0.382, z: 0.88899994}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.205, y: 0.384, z: 0.72699994}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.21599998, y: 0.366, z: 0.6180001}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+  - StateKey: sitTapFoot
+    FrameCount: 8
+    Pieces:
+    - {fileID: 11400000, guid: 1f0bb2eff2dfd3248b777d60711a4bb9, type: 2}
+    Keys:
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.21599999, y: 0.364, z: 0.6139999}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.21599999, y: 0.36400002, z: 0.618}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.216, y: 0.364, z: 0.62200004}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.21599999, y: 0.36400002, z: 0.618}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.21599999, y: 0.364, z: 0.6139999}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.21599999, y: 0.364, z: 0.61800003}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.216, y: 0.36399996, z: 0.62200004}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
+    - Piece: 0
+      Hand: 2
+      Position: {x: 0.21599999, y: 0.364, z: 0.61800003}
+      Rotation: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - Piece: -1
+      Hand: 0
+      Position: {x: 0, y: 0, z: 0}
+      Rotation: {x: 0, y: 0, z: 0, w: 1}
   KeptOffTheTiller: 0
   KeptOffTheOars: 0
 --- !u!43 &7705256183730230539

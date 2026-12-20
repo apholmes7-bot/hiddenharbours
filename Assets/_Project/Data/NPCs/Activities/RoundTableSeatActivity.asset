@@ -51,10 +51,22 @@ MonoBehaviour:
       Weight: 1
       HeldProp: {fileID: 0}
       BeatLocked: 1
-    - StateKey: 
-      Weight: 2
+    - StateKey: sitDrink
+      Weight: 0.75
       HeldProp: {fileID: 0}
       BeatLocked: 0
+    - StateKey: sitTalk
+      Weight: 1.25
+      HeldProp: {fileID: 0}
+      BeatLocked: 0
+    - StateKey: sitClap
+      Weight: 1
+      HeldProp: {fileID: 0}
+      BeatLocked: 1
+    - StateKey: sitTapFoot
+      Weight: 1
+      HeldProp: {fileID: 0}
+      BeatLocked: 1
     Band: {fileID: 11400000, guid: e4b73d48fffa44b0b8edaae91d26d08b, type: 2}
   SitDownState: sitDown
   StandUpState: standUp

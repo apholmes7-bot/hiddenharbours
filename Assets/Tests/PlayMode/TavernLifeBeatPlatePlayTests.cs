@@ -223,6 +223,48 @@ namespace HiddenHarbours.Tests.PlayMode
             Time.timeScale = 1f;
             for (int i = 0; i < 6; i++) yield return null;
             Vector2 sitAt = (Vector2)sitter.transform.position + Vector2.up * CloseLookLift;
+            if (Arg("-keyedSeats") != null)
+            {
+                // Exercise each choice through the live rotation, keeping Eileen,
+                // her seat and the game camera fixed. The empty turn is the old rest.
+                var original = seat.Rotation.Clips;
+                try
+                {
+                    uint seed = FigureKeyHash.Of(sitter.Routine.Npc.Id);
+                    float turn = seat.Rotation.TurnSeconds;
+                    double offset = TavernClipSchedule.KeyPhase01(seed) * turn;
+                    double start = Math.Ceiling((arrival + sitSeconds + offset) / turn) * turn - offset;
+                    foreach (string key in new[] { "", "sitDrink", "sitTalk", "sitClap", "sitTapFoot" })
+                    {
+                        if (key.Length > 0) Assert.IsTrue(Array.Exists(original, c => c.StateKey == key), key);
+                        seat.Rotation.Clips = new[] { new NpcClipChoice { StateKey = key, Weight = 1 } };
+                        string state = key.Length == 0 ? seat.PoseState : key;
+                        Assert.IsTrue(sitterSkin.TryGetClip(state, out var clip));
+                        for (int f = 0; f < (key.Length == 0 ? 1 : clip.FrameCount); f++)
+                        {
+                            clock.SeekTo(start + (f + 0.5) / clip.FramesPerSecond);
+                            Time.timeScale = 0;
+                            _stage.Camera.transform.position = new Vector3(sitAt.x, sitAt.y, _stage.Camera.transform.position.z);
+                            TickLight();
+                            for (int j = 0; j < 4; j++) yield return null;
+                            var figure = sitter.GetComponentInChildren<IsoCharacterFigureRenderer>();
+                            Assert.IsNotNull(figure);
+                            Assert.AreEqual(state, figure.DrawnStateKey);
+                            var texture = new Texture2D(_stage.Width, _stage.Height, TextureFormat.RGBA32, false);
+                            texture.LoadRawTextureData(_stage.Capture());
+                            texture.Apply();
+                            var near = new Texture2D(320, 320, TextureFormat.RGBA32, false);
+                            near.SetPixels(texture.GetPixels((_stage.Width - 320) / 2, (_stage.Height - 320) / 2, 320, 320));
+                            near.Apply();
+                            File.WriteAllBytes(Path.Combine(output, $"{state}-{f:D2}.png"), near.EncodeToPNG());
+                            Object.DestroyImmediate(near);
+                            Object.DestroyImmediate(texture);
+                        }
+                    }
+                }
+                finally { seat.Rotation.Clips = original; }
+                yield break;
+            }
             double[] sitTimes = { 0.02, sitSeconds * 0.35, sitSeconds * 0.7, sitSeconds + 0.3 };
             for (int k = 0; k < sitTimes.Length; k++)
             {
