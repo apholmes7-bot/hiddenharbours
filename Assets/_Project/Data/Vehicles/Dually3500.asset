@@ -37,4 +37,4 @@ MonoBehaviour:
   TowingBrakingFraction: 0.65
   TowingCoastFraction: 0.6
   CameraWorldHeightMeters: 18
-  TruckEngineSound: 1
+  EngineSound: 1

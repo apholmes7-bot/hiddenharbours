@@ -189,8 +189,8 @@ namespace HiddenHarbours.Vehicles
             if (_drivable && _vehicle.BallTrailers?.Length > 0 && GetComponent<BallHitch>() == null)
                 gameObject.AddComponent<BallHitch>();
 
-            if (_drivable && _vehicle.TruckEngineSound && GetComponent<TruckEngine>() == null)
-                gameObject.AddComponent<TruckEngine>();
+            if (_drivable && _vehicle.EngineSound != RoadMotor.None && GetComponent<RoadEngine>() == null)
+                gameObject.AddComponent<RoadEngine>();
 
             if (!_paintResolved)
             {

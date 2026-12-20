@@ -71,10 +71,10 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
-        [TestCase("FamilyVan"), TestCase("HightopVan"), TestCase("creek_highroof"),
+        [TestCase("HightopVan"), TestCase("creek_highroof"),
          TestCase("creek_panel"), TestCase("strait_cube")]
-        public void VansAreSilent(string name) =>
-            Assert.False(AssetDatabase.LoadAssetAtPath<VehicleDef>(Folder + name + ".asset").TruckEngineSound);
+        public void CargoVansUseTheVanRecordings(string name) =>
+            Assert.AreEqual(HiddenHarbours.Core.RoadMotor.Van, AssetDatabase.LoadAssetAtPath<VehicleDef>(Folder + name + ".asset").EngineSound);
 
         [Test]
         public void OnlyTheseTwoFixedCombinationsHaveRatings()

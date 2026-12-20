@@ -58,13 +58,17 @@ namespace HiddenHarbours.Audio
         public AudioClip OutboardEngine;
 
         [System.Serializable]
-        public sealed class TruckSounds
+        public sealed class RoadSounds
         {
-            public AudioClip Idle, PullAway;
+            public AudioClip Idle, PullAway, TruckStop;
+            public AudioClip VanStart, VanIdle, VanStop;
+            public AudioClip PetrolStart, Road;
+            [Range(0, 1)] public float CutGain;
+            [Min(0.01f)] public float BlendSeconds;
             [Min(0)] public float FullMetres;
             [Min(0)] public float EarshotMetres;
         }
-        public TruckSounds Trucks;
+        public RoadSounds Motoring;
 
         [Tooltip("The SACRED rising-wind tell (P1/P5). Faded up as the wind strengthens, ahead of danger, " +
                  "so the source must be an even wind with no gusts and no events of its own.")]

@@ -73,9 +73,13 @@ wind poll and reset each time you board, so the gate is **per-trip**. (Charter g
 earned, not constant"; bible §8.3 "the home exhale".) A **sale** (`CatchSold`) still warms
 unconditionally — see the flag below.
 
-### Truck engines
+### Road engines
 
-The public Trucks block holds `Ambient/truck_idle.ogg` and `Ambient/truck_depart.ogg` (licence rows 81–82). Each running truck loops the first and triggers the second once as it leaves rest. Both use the ducked ambience bus at the outboard idle gain and fall away with distance. The decoded cuts measure -31.3 and -31.8 LUFS, together -28.7 LUFS against the outboard at -27.6 LUFS. The two play clips add 150,336 bytes. The MP3 source previews stay outside Unity import in Sources~.
+The public Motoring block holds `Ambient/truck_idle.ogg` and `Ambient/truck_depart.ogg` (licence rows 81–82). Each running truck loops the first and triggers the second once as it leaves rest. Both use the ducked ambience bus at the outboard idle gain and fall away with distance. The decoded cuts measure -31.3 and -31.8 LUFS, together -28.7 LUFS against the outboard at -27.6 LUFS. The two play clips add 150,336 bytes. The MP3 source previews stay outside Unity import in Sources~.
+
+The additional WAVs in rows 83–85 match the untrimmed Ford idle level. Motoring.CutGain brings them down to the game mix. The truck shut-off overlaps idle for 340 ms. Cargo vans use the matching Kia start, idle and stop recordings. The sedan and SUV use the Peugeot pull-away and tyre loop on asphalt. Crossing onto pavement at speed brings in the loop without replaying the launch.
+
+PavedRoads reads the region’s road kit network at load. Nine Mile Creek uses the named asphalt segments and the default paved carriageways, including corner flares and the asphalt forecourt. Road noise stays off without an authored map. Distances use the same listener as the other outdoor beds.
 
 ### The oars on the stroke, and the engine bed
 A rowed boat has **no looping bed**. Its oars are heard **on the stroke**: the oar splash publishes the Core

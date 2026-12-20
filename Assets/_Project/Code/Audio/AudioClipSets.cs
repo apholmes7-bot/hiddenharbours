@@ -66,7 +66,7 @@ namespace HiddenHarbours.Audio
                 merged.Id = publicSet.Id;
                 merged.SongGapSeconds = publicSet.SongGapSeconds;
                 merged.OarStrokes = publicSet.OarStrokes;
-                merged.Trucks = publicSet.Trucks;
+                merged.Motoring = publicSet.Motoring;
                 merged.CatchStingGain = publicSet.CatchStingGain;
                 merged.CatchStingMinGapSeconds = publicSet.CatchStingMinGapSeconds;
                 merged.IndoorsAmbienceGain = publicSet.IndoorsAmbienceGain;

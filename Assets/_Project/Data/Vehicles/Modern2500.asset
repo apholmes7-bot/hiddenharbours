@@ -49,4 +49,4 @@ MonoBehaviour:
   RouteSlowForTurnDegrees: 12
   RouteSteerGainDegrees: 20
   CameraWorldHeightMeters: 18
-  TruckEngineSound: 1
+  EngineSound: 1

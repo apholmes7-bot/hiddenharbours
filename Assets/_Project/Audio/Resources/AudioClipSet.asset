@@ -23,7 +23,15 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 0eac1c169fe94674b567056cd9437e5e, type: 3}
   - {fileID: 8300000, guid: 12d2e10dd1d4416391196230081d1adf, type: 3}
   HullRow: {fileID: 0}
-  Trucks:
+  Motoring:
+    VanStart: {fileID: 8300000, guid: 18e7c5f6a4254cf3b40c9eea78aac78b, type: 3}
+    VanIdle: {fileID: 8300000, guid: 602d2a072e0342cbb228d16589abc52e, type: 3}
+    VanStop: {fileID: 8300000, guid: 4f262322658b47dea6faea1f38884759, type: 3}
+    TruckStop: {fileID: 8300000, guid: fb31dd0bead04733b30b5dbb80fe0e0a, type: 3}
+    PetrolStart: {fileID: 8300000, guid: 8c1f43cfc6d644119ec48366632c1571, type: 3}
+    Road: {fileID: 8300000, guid: 53b58ab11e82407b8d926795e2db67d0, type: 3}
+    CutGain: 0.32
+    BlendSeconds: 0.34
     Idle: {fileID: 8300000, guid: 03d03c17c7514b7d9a59f60aa2b97d50, type: 3}
     PullAway: {fileID: 8300000, guid: 06dc69d74e2f455a8b84e4d04077e553, type: 3}
     FullMetres: 4

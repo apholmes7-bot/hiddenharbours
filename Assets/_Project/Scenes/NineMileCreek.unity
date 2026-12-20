@@ -232833,6 +232833,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1447758932}
   - component: {fileID: 1447758931}
+  - component: {fileID: 1867304339}
   m_Layer: 0
   m_Name: NineMileCreekRoads
   m_TagString: Untagged
@@ -232840,6 +232841,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1867304339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1447758930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5304fad1e81e41f0b17a9232ea46d290, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.PavedRoads
+  _network: {fileID: 4900000, guid: 0c81b65367b3dc143f6ca04de9a46a5e, type: 3}
 --- !u!156049354 &1447758931
 Grid:
   m_ObjectHideFlags: 0
