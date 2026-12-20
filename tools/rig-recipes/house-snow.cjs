@@ -65,6 +65,13 @@ function scatter(x,y) {
     return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
 }
 
+function retention(x,y) {
+    const a=Math.floor(x), b=Math.floor(y), u=x-a, v=y-b;
+    const mix=(l,r,t)=>l+t*(r-l);
+    return mix(mix(scatter(a,b),scatter(a+1,b),u),
+               mix(scatter(a,b+1),scatter(a+1,b+1),u),v);
+}
+
 function roofMask(frame) {
     const {gb:g,mdl,sv,W} = frame;
     // The brick stack extends down through the roof. Project its footprint onto
@@ -92,7 +99,11 @@ function roofMask(frame) {
         if (!hood && sv[i] < 175) tone = 2;
         if (lip || (joint && run > .59)) tone = 3;
         else if (g.sb[i] <= recess && run > .24) tone = 1;
-        const threshold = 8 + 24*(1-g.nz[i]) + 16*(1-sv[i]/255) + (lip ? 15 : 0);
+        // A thaw first uncovers the lip and joints. Vary retention
+        // along the course and across a handful of adjoining courses.
+        const patch = retention(x/34,y/16);
+        const threshold = 4 + 13*(1-g.nz[i]) + 10*(1-sv[i]/255)
+            + 25*patch + 8*run + 4*grain + (lip || joint ? 12 : 0);
         return tone*64 + Math.min(63,Math.round(threshold));
     };
 }

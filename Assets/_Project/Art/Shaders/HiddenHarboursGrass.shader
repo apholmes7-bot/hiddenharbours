@@ -282,7 +282,10 @@ Shader "HiddenHarbours/GrassWind"
                 half4 col = tex * IN.color;
                 // discard near-transparent texels so the tuft silhouette stays clean and sorts without a quad halo.
                 // The low blade layer is buried as the cover closes.
-                clip(col.a - _AlphaClip - _FoliageSnow);
+                clip(col.a - _AlphaClip - saturate(_FoliageSnow * 3));
+                if (_FoliageSnow > 0)
+                    col.rgb = lerp(col.rgb, dot(col.rgb,float3(.26,.62,.12))*float3(1.32,1.03,.62),
+                                   saturate(4*_FoliageSnow));
                 return col;
             }
             ENDHLSL

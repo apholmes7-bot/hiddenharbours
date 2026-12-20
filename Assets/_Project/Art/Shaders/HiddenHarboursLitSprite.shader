@@ -234,7 +234,7 @@ Shader "HiddenHarbours/LitSprite"
                         uint tone = mask >> 6;
                         float3 snow = tone == 0 ? _SnowLight.rgb : tone == 1 ? _SnowMiddle.rgb : _SnowShade.rgb;
                         snow *= lerp(_SnowDusk.rgb, float3(1,1,1), saturate(1 + 5 * _SunElevation));
-                        col.rgb = lerp(col.rgb, snow * IN.color.rgb, _SnowSurfaces.x * (tone == 3 ? 0.46 : 1.0));
+                        col.rgb = lerp(col.rgb, snow * IN.color.rgb, _SnowSurfaces.x * lerp(.62,1,_FoliageSnow) * (tone == 3 ? 0.46 : 1.0));
                     }
                 }
 

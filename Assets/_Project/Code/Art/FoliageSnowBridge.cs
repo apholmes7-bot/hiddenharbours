@@ -94,22 +94,73 @@ namespace HiddenHarbours.Art
         private static Material _snowMaterial;
         private static bool _snowing;
 
+        // A small, transient shelter map. Rasterize north banks and hedge
+        // footprints only on a scene change or first snow, never per frame.
+        private static readonly List<SpriteRenderer> Shelter = new();
+        private static Texture2D _banks;
+        private static readonly int Banks = Shader.PropertyToID("_SnowBanks");
+        private static readonly int BankRect = Shader.PropertyToID("_SnowBankRect");
+
+        private static void RebuildShelter()
+        {
+            if (_banks != null) Destroy(_banks);
+            Shader.SetGlobalVector(BankRect, Vector4.zero);
+            Shelter.RemoveAll(sr => sr == null || sr.sprite == null);
+            if (Shelter.Count == 0) return;
+            Bounds bounds = Shelter[0].bounds;
+            foreach (var sr in Shelter) bounds.Encapsulate(sr.bounds);
+            bounds.Expand(8);
+            const int size = 512;
+            _banks = new Texture2D(size, size, TextureFormat.R8, false, true)
+                { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var pixels = _banks.GetRawTextureData<byte>();
+            for (int i = 0; i < pixels.Length; i++) pixels[i] = 0;
+            Vector2 scale = new Vector2(size / bounds.size.x, size / bounds.size.y);
+            foreach (var sr in Shelter)
+            {
+                var b = sr.bounds;
+                bool hedge = sr.sprite.texture.name.IndexOf("hedge", System.StringComparison.OrdinalIgnoreCase) >= 0;
+                Vector2 centre = b.center;
+                if (!hedge) centre.y = b.max.y;
+                Vector2 radius = new Vector2(b.extents.x + .75f, hedge ? b.extents.y + .5f : 2f);
+                centre = Vector2.Scale(centre - (Vector2)bounds.min, scale);
+                radius = Vector2.Scale(radius, scale);
+                for (int y = Mathf.Max(0, Mathf.FloorToInt(centre.y-radius.y)); y < Mathf.Min(size, centre.y+radius.y); y++)
+                for (int x = Mathf.Max(0, Mathf.FloorToInt(centre.x-radius.x)); x < Mathf.Min(size, centre.x+radius.x); x++)
+                {
+                    float dx = (x + .5f - centre.x) / radius.x;
+                    float dy = (y + .5f - centre.y) / radius.y;
+                    int i = y * size + x;
+                    pixels[i] = (byte)Mathf.Max(pixels[i], 255 * Mathf.Clamp01(1 - dx*dx - dy*dy));
+                }
+            }
+            _banks.Apply(false,true);
+            Shader.SetGlobalTexture(Banks, _banks);
+            Shader.SetGlobalVector(BankRect, new Vector4(bounds.min.x,bounds.min.y,1/bounds.size.x,1/bounds.size.y));
+        }
+
         private static void RestoreSurfaceMaterials()
         {
             foreach (var pair in SurfaceMaterials)
                 if (pair.Key != null && pair.Key.sharedMaterial == _snowMaterial)
                     pair.Key.sharedMaterial = pair.Value;
             SurfaceMaterials.Clear();
+            Shelter.Clear();
+            RebuildShelter();
             _snowing = false;
         }
 
         private static void SceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            if (_snowing) BindMasks(scene);
+            if (!_snowing) return;
+            BindMasks(scene);
+            RebuildShelter();
         }
 
         private static void SceneUnloaded(Scene scene)
         {
+            if (Shelter.RemoveAll(sr => sr == null || sr.gameObject.scene == scene) > 0)
+                RebuildShelter();
             if (SurfaceMaterials.Count == 0) return;
             var gone = new List<SpriteRenderer>();
             foreach (var sr in SurfaceMaterials.Keys)
@@ -150,6 +201,11 @@ namespace HiddenHarbours.Art
                         SurfaceMaterials.Add(sr, sr.sharedMaterial);
                         sr.sharedMaterial = _snowMaterial;
                     }
+                    if (mask.name.StartsWith("Village_", System.StringComparison.Ordinal) ||
+                        mask.name.StartsWith("NmcCreek_", System.StringComparison.Ordinal) ||
+                        mask.name.IndexOf("hedge", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        mask.name == "TavernStreet_smokehouse")
+                        Shelter.Add(sr);
                     sr.GetPropertyBlock(block);
                     block.SetTexture(Mask, mask);
                     sr.SetPropertyBlock(block);
@@ -213,6 +269,7 @@ namespace HiddenHarbours.Art
                         var scene = SceneManager.GetSceneAt(i);
                         if (scene.isLoaded) BindMasks(scene);
                     }
+                    RebuildShelter();
                 }
             }
             if (cover <= 0f) return;

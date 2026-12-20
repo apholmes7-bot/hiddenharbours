@@ -310,6 +310,8 @@ Shader "HiddenHarbours/TerrainSplat"
                 h = (h ^ (h >> 13)) * 1274126177u;
                 return (h >> 8) * (1.0 / 16777216.0);
             }
+            TEXTURE2D(_SnowBanks);
+            float4 _SnowBankRect;
             float _FoliageSnow;
             float4 _WindWorld;
             float4 _SnowDusk, _SnowCoast, _SnowGround, _SnowShade, _SnowMiddle, _SnowLight;
@@ -629,11 +631,33 @@ Shader "HiddenHarbours/TerrainSplat"
                     float field = w[0] + w[1] + w[8] + w[9] + w[12] + w[18];
                     float eligible = field + w[2] * _SnowGround.x + (w[3] + w[5] + w[11]) * _SnowGround.y;
                     float crumble = .22 * (chip - .5) + .15 * (fleck - .5);
+                    float winter = saturate(4 * _FoliageSnow);
+                    float melt = 1 - smoothstep(.38,.95,_FoliageSnow);
+                    // Winter stubble keeps the native ground's grain. A surviving
+                    // bank favours lee sides, hedges and local depressions.
+                    float value = dot(col,float3(.26,.62,.12));
+                    col = lerp(col, value * float3(1.32,1.03,.62), winter * saturate(field));
+                    float threshold = .65 * bank + .35 * chip + crumble * .25;
+                    [branch] if (melt > 0)
+                    {
+                        float2 bankUV = (wp - _SnowBankRect.xy) * _SnowBankRect.zw;
+                        float shelter = _SnowBankRect.z > 0 ?
+                            SAMPLE_TEXTURE2D_LOD(_SnowBanks, sampler_LinearClamp, bankUV, 0).r : 0;
+                        float2 d = 1.5 / max(_HeightWorldSize.xy, float2(.01,.01));
+                        float mean = SAMPLE_TEXTURE2D_LOD(_HeightTex,sampler_HeightTex,uv+d,0).r +
+                                     SAMPLE_TEXTURE2D_LOD(_HeightTex,sampler_HeightTex,uv-d,0).r +
+                                     SAMPLE_TEXTURE2D_LOD(_HeightTex,sampler_HeightTex,uv+float2(d.x,-d.y),0).r +
+                                     SAMPLE_TEXTURE2D_LOD(_HeightTex,sampler_HeightTex,uv-float2(d.x,-d.y),0).r;
+                        float hollow = saturate((mean*.25-r)*(_HeightMax-_HeightMin)*3);
+                        float bankScale = TSA_VNoise(wpx*_SnowCoast.z,37);
+                        float island = .32*bankScale + .48*bank + .20*chip + .22*crumble;
+                        threshold = lerp(threshold, max(.025,island + .04 - .48*shelter - .25*hollow), melt);
+                    }
                     if (e > _SnowCoast.x + _SnowCoast.y * saturate(bank + crumble))
                     {
                         if (track >= _SnowGround.z + crumble)
-                            col *= lerp(float3(1,1,1), float3(0.49,0.57,0.65), _FoliageSnow);
-                        else if (eligible * _FoliageSnow > .65 * bank + .35 * chip + crumble * .25)
+                            col *= lerp(float3(1,1,1), float3(0.49,0.57,0.65) * (1-.23*melt), winter);
+                        else if (eligible * _FoliageSnow > threshold)
                         {
                             // Eight compass bearings, locked to world texels so wind
                             // shifts cannot slide the drift marks across the ground.
