@@ -226,6 +226,8 @@ namespace HiddenHarbours.World
             if (!TryAtStation(out NpcActivityDef doing, out float stationHeading, out bool free) || !free) return;
             if (doing is NpcStandingActivityDef standing && standing.TurnDegrees > 0f)
                 _character.HoldHeading(standing.FacingDegrees(stationHeading, _keyHash));
+            else if (doing is NpcDanceActivityDef)
+                _character.HoldHeading(Mathf.Repeat(_routine.Pose.HeadingDegrees, 360f)); // the way round the floor
             else if (doing is NpcBeatLoopActivityDef part)
                 _character.HoldHeading(Mathf.Repeat(part.FacingDegrees, 360f)); // the band and the floor face the room
         }

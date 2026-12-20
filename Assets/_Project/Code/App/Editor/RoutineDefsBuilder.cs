@@ -55,6 +55,12 @@ namespace HiddenHarbours.App.Editor
         // (tavern_band.st_peters' PlaysFromHour and PlaysUntilHour). Five players: the tin whistle is back (Eileen,
         // 2026-12-15); the upright bass is heard in the music, never seen.
         public const float BandHour = 21.5f;
+
+        /// <summary>Game minutes Rose is in through the tavern door before the band's hour. She and Ginny both come in
+        /// from outside for half past nine, and with their jitters (6 and 3 minutes) they could reach the door in the
+        /// same second and walk through each other on the step. Rose, from the green next door, can always be early;
+        /// Ginny, on the long road from her plot, cannot. 12 keeps Rose in before Ginny's earliest.</summary>
+        public const float RoseEarlyForTheBand = 12f;
         /// <summary>When the band stops and the players and the door table's two go home: early enough that the
         /// longest walk home is done before midnight (Basil's used to be, to the sage cottage; since 2026-12-15 he
         /// lives two doors west of the tavern). Public: visitors from another
@@ -100,11 +106,12 @@ namespace HiddenHarbours.App.Editor
         const float StoreServesFromHour = 7f + StoreOpenUpMinutes / 60f;
 
         static RoutineEntry At(float hour, string station, RoutineActivity activity, string why,
-                               string doingAsset = null, bool arriveBy = false, bool uninterruptible = false) =>
+                               string doingAsset = null, bool arriveBy = false, bool uninterruptible = false,
+                               float earlyMinutes = 0f) =>
             new RoutineEntry
             {
                 StartHour = hour, StationId = station, Activity = activity, Why = why,
-                ArriveByStartHour = arriveBy, Uninterruptible = uninterruptible,
+                ArriveByStartHour = arriveBy, Uninterruptible = uninterruptible, EarlyMinutes = earlyMinutes,
                 // What they do there, by the activity asset's name under Data/NPCs/Activities (or nothing).
                 Doing = string.IsNullOrEmpty(doingAsset)
                     ? null
@@ -161,7 +168,7 @@ namespace HiddenHarbours.App.Editor
                            "the green in the evening — the half of the day the village is a place to be IN"),
                         At(BandHour, BandStage, RoutineActivity.Recreation,
                            "off the green and into the tavern for the last of the evening, up onto the stage with her fiddle for the band",
-                           BandFiddle, arriveBy: true),
+                           BandFiddle, arriveBy: true, earlyMinutes: RoseEarlyForTheBand),
                         At(BandStopsHour, StPetersRoutines.StationHomeSaltbox, RoutineActivity.Home,
                            "in through her own door for the night"),
                     }),
