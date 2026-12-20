@@ -14,6 +14,8 @@ namespace HiddenHarbours.App
         readonly Vector3 _scale;
         CarryAnchorTableDef.LoadTrack _track;
         float _heading;
+        public int Grade { get; private set; } = -1;
+        public IFigureLoadMesh DeckMesh { get; set; }
         public string State => _track?.State;
         public int Frame { get; private set; }
         public CharacterCarryPoseDef.Row Sockets { get; }
@@ -34,8 +36,11 @@ namespace HiddenHarbours.App
         public void Tick(in NpcLandingMoment moment, double now, bool holding)
         {
             if (!_body) return;
+            Grade = holding ? moment.Crate : -1;
+            DeckMesh = null;
             if (!holding || moment.OnLadder)
             {
+                if (_item.forceRenderingOff) _item.forceRenderingOff = false;
                 if (_track != null) _item.transform.localScale = _scale;
                 _track = null;
                 return;
@@ -66,6 +71,14 @@ namespace HiddenHarbours.App
             var row = Sockets;
             var grip = TwoHandCarryClips.GripInFigure(left, right, in row, false);
             var centre = f.Ground ? f.Centre : grip + f.Centre - (f.Left + f.Right) * 0.5f;
+            if (DeckMesh != null && DeckMesh.Hold(figure * Matrix4x4.TRS(centre,
+                    Quaternion.LookRotation(f.Up, f.Forward), Vector3.one), _def.HeldCrateSize))
+            {
+                // Keep the fallback hidden through the next Update as well.
+                _item.forceRenderingOff = true;
+                return;
+            }
+            if (_item.forceRenderingOff) _item.forceRenderingOff = false;
             var pivot = figure.MultiplyPoint3x4(centre - f.Up * (_def.HeldCrateSize.z * 0.5f));
             var t = _item.transform;
             t.position = new Vector3(pivot.x, pivot.y, t.position.z);

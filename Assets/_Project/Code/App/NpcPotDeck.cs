@@ -526,6 +526,7 @@ namespace HiddenHarbours.App
                 if (box.forceRenderingOff) box.forceRenderingOff = false;
                 return;
             }
+            if (_load.Grade == g) _load.DeckMesh = mesh as IFigureLoadMesh;
             mesh.FitmentOffsetMeters = OnTheSole(_crateStand[g]);
             if (mesh.Visible != box.enabled) mesh.Visible = box.enabled;
             if (!box.forceRenderingOff) box.forceRenderingOff = true;

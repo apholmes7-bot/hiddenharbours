@@ -25,6 +25,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            if (_stage == null) yield break;
             // Let go of every day the real scene bound before the scene goes, so the shared presenter is left
             // as found for the test after this one (it would refuse to bind a day still bound here).
             NpcPotBoats.AutoBind = false;
@@ -87,19 +88,28 @@ namespace HiddenHarbours.Tests.PlayMode
             double ladder = Find(plan, NpcLandingStep.Carrying, true);
             double set = Find(plan, NpcLandingStep.SettingDown, false);
             double lift = Find(plan, NpcLandingStep.Lifting, false);
-            foreach (string shot in new[] { "ladder", "set", "lift" })
+            bool deckOnly = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-checkLift") >= 0;
+            foreach (string shot in deckOnly ? new[] { "lift", "rail" } : new[] { "ladder", "set", "lift" })
             {
-                double start = shot == "ladder" ? ladder : shot == "set" ? set : lift;
+                double start = shot == "ladder" ? ladder : shot == "set" ? set :
+                    shot == "rail" ? Find(plan, NpcLandingStep.Carrying, false) : lift;
+                bool aboard = shot == "lift" || shot == "rail";
                 for (int i = 0; i < (shot == "ladder" ? 24 : 12); i++)
                 {
                     double time = start + i * 0.25;
                     clock.SeekTo(time);
                     yield return Settle();
-                    Grab(shot, i, shot == "lift" ? (Vector2)skipper.transform.position : walk.Position,
-                         shot == "lift" ? presenter : walk.FigureCharacter.GetComponent<CharacterFigurePresenter>());
+                    if (aboard && !plan.MomentAt(time).Ashore)
+                    {
+                        var hand = boats.DeckOf(DefId).InHand;
+                        Assert.IsTrue(hand.enabled && hand.forceRenderingOff, "the hull mesh owns the load");
+                    }
+                    Grab(shot, i, aboard ? (Vector2)skipper.transform.position : walk.Position,
+                         aboard ? presenter : walk.FigureCharacter.GetComponent<CharacterFigurePresenter>());
                 }
             }
 
+            if (deckOnly) yield break;
             clock.SeekTo(today.ReturnSeconds + 5);
             yield return Settle();
             var sample = _stage.Track(Object.Instantiate(def));
