@@ -182,7 +182,7 @@ namespace HiddenHarbours.Core
             // 0.4, 0.16) read as pale specks at game zoom, noon worst. A whiter, slightly wider catch and a
             // firmer puddle, still well under the old pink blobs' size.
             OarRadius = 0.16f,
-            OarCatchRadius = 0.3f,
+            OarCatchRadius = 0.2f,
             OarPerSecond = 1f,
             OarCatch = 0.6f,
             // The sunset rowing clip: the catch's white popped on as a flat disc on one frame. A tenth of a

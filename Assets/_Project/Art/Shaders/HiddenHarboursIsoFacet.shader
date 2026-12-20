@@ -376,6 +376,30 @@ Shader "HiddenHarbours/IsoFacet"
                 return t > 0.0 ? edge - HH_NEAR_EASE * t / (t + HH_NEAR_EASE) : z;
             }
 
+            // A TWO-SIDED PANEL SHOWS ITS FRONT. The rigs draw thin parts — the oar's blade above all
+            // (doryIsoRig.js buildOar) — as two faces on the same points with opposite windings, and they
+            // are lit by their own normals, so the two sides are two different tones at one depth. The
+            // rig's painter settles that tie the same way at every pixel (strict less-than: the face drawn
+            // first, the blade's upper side). The GPU does not: the two triangles interpolate depth in a
+            // different vertex order, the last bits differ pixel by pixel, and the blade came out as a
+            // field of single-pixel dots of the two tones that crawled as the oar turned (the 12-17 audit:
+            // "alternating single-screen-pixel gold and brown dots"). Here the face turned away from the
+            // camera stands HH_BACK_FACE_TIE metres further back, so the front always wins the tie. The
+            // same "front" vertGuard reads (the stored normal against the view's toward-camera axis).
+            // KEEP IT TINY. It also reaches faces that are tied only where they meet: a closed part's
+            // near and far faces share its silhouette, and the oar's loom box is wound INSIDE OUT in the
+            // rig (buildOar's ring runs the other way round from its normals), so there the push lands on
+            // the face that should win. At 2 mm that put a dotted far-face highlight along both loom edges
+            // (one pixel per stair step, the 12-17 review); 0.2 mm keeps the blade's sides clean (measured
+            // with 2, 0.5 and 0.2 mm on the same drift views) and leaves only a rare dot on the loom. The
+            // full cure is the rig's loom winding, and that relights the loom. The reflection keeps its
+            // own depth (not pushed here).
+            #define HH_BACK_FACE_TIE 0.0002
+            float HHBackFaceTie(float3 worldNormal)
+            {
+                return dot(worldNormal, UNITY_MATRIX_V[2].xyz) >= 0.0 ? 0.0 : HH_BACK_FACE_TIE;
+            }
+
             struct FragOut
             {
                 float4 facet : SV_Target0;       // rgb = facet colour, a = hull id
@@ -469,6 +493,9 @@ Shader "HiddenHarbours/IsoFacet"
                 {
                     wp.z  -= (wp.y - _HullShear.y) * _HullShear.x;   // ADR 0033: the y→z shear
                     wp.z  -= v.attrs.z;              // f.db pulls the face toward the camera
+#ifndef HH_FIGURE
+                    wp.z  += HHBackFaceTie(wn);      // a two-sided panel shows its front, not both
+#endif
                     wp.z   = HHKeepBehindNearPlane(wp.z);   // a tall mast is not cut by the near plane
                 }
                 o.positionCS = TransformWorldToHClip(wp);
@@ -639,6 +666,7 @@ Shader "HiddenHarbours/IsoFacet"
 #ifdef HH_FIGURE
                 bool hhUnder = _HHFigureWater.x > 0.5 && i.figureUp < _HHFigureWater.y;
                 if (hhUnder && (reflection || _HHFigureWaterLook.y < 0.5)) discard;
+                if (reflection && !HHMeshReflectFigureCutKeeps(i.reflectionHeight)) discard;
 #endif
 #ifndef HH_FIGURE
 #ifdef HH_FLAT_SEA_CUT
@@ -719,6 +747,8 @@ Shader "HiddenHarbours/IsoFacet"
 #endif
                 // Writers pack 1 for full Bayer and 0 for flat; Pack() defaults to 1 when a setup has no weights.
                 float thr = dith == 1.0 ? bay : (dith <= 0.0 ? 0.5 : 0.5 + (bay - 0.5) * dith);
+                // A fitting's mirror image takes the nearest tone, undithered (HullReflection.hlsl).
+                if (reflection && _HHMeshReflectFlatTone > 0.5) thr = 0.5;
                 float fbase = floor(i.fidx);
                 int idx = (int)fbase + ((i.fidx - fbase) > thr ? 1 : 0) + off;
 #ifdef HH_LEVEL_GATE
