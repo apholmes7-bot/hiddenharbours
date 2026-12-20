@@ -939,8 +939,7 @@ namespace HiddenHarbours.Art
                 s.Visibility, s.SeaState01, _rainBaselineIntensity, _rainSeaStateWeight,
                 _rainVisOnset, _rainVisFull, _rainSeaOnset);
             rainIntensity = LocalWeather.Rain(rainIntensity);   // and a local squall's own rain, as the drops do
-            var snowfall = GameServices.Config != null ? GameServices.Config.Snowfall : SnowfallSettings.Default;
-            _mpb.SetFloat(IdRainIntensity, AmbientParticleMath.LiquidRain(rainIntensity, GameServices.SnowToday, snowfall));
+            _mpb.SetFloat(IdRainIntensity, rainIntensity);
 
             // (ADR 0027 #7, gains 2) The water type, folded on the slow tick; a no-op for a surface that has
             // never had one (today's sea, exactly).

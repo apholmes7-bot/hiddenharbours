@@ -34,9 +34,6 @@ namespace HiddenHarbours.Art
             return rain < look.SteadyRain ? SnowKind.Flurries : SnowKind.Steady;
         }
 
-        public static float LiquidRain(float rain, Core.DailySnow snow, in Core.SnowfallSettings look)
-            => snow.Thaw ? Mathf.Max(look.ThawRain, rain) : snow.Cover > 0 ? 0 : rain;
-
         // ==== deterministic hash (no System.Random — rule 5) ==============================================
 
         /// <summary>A stable 0..1 hash of a uint (the per-particle jitter source). Same avalanche as the

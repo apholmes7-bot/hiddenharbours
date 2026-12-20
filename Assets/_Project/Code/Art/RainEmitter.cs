@@ -194,7 +194,7 @@ namespace HiddenHarbours.Art
                 _config.VisOnset, _config.VisFull, _config.SeaOnset);
             // An authored local squall brings rain of its own, and heavier streaks with it (Core's
             // LocalWeather; the surface rings ask the same question, so drops and rings stay one rain).
-            intensity = LocalWeather.Rain(intensity);
+            intensity = LocalWeather.Precipitation(intensity);
             // What is drawn is what is heard: the Audio module's rain beds read this through Core.
             var snow = GameServices.SnowToday;
             var look = GameServices.Config != null ? GameServices.Config.Snowfall : SnowfallSettings.Default;
@@ -210,7 +210,7 @@ namespace HiddenHarbours.Art
                 return;
             }
             if (_snowCount > 0) ClearSnow();
-            intensity = AmbientParticleMath.LiquidRain(intensity, snow, look);
+            intensity = LocalWeather.LiquidRain(intensity, snow, look);
             VisibleRain.Report(intensity);
             Vector2 streak = LocalWeather.RainStreakScale;
 

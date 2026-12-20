@@ -193,8 +193,23 @@ namespace HiddenHarbours.Tests.PlayMode
             FoliageSnowBridge.PublishFromClock();
             TreeSeasonBridge.ApplyAll();
             Assert.AreEqual(GameServices.SnowToday.Cover, FoliageSnowBridge.Published);
-            if (name == "thaw") Assert.IsTrue(GameServices.SnowToday.Thaw);
-            if (name == "start") Assert.AreEqual(0, FoliageSnowBridge.Published);
+            // The sea reads LocalWeather.Rain. A storm still supplies moisture
+            // for the emitter on a freezing day, but must leave no rain rings.
+            if (name == "thaw")
+            {
+                Assert.IsTrue(GameServices.SnowToday.Thaw);
+                Assert.GreaterOrEqual(LocalWeather.Rain(0f), GameServices.Config.Snowfall.ThawRain);
+            }
+            if (name == "blizzard")
+            {
+                Assert.AreEqual(1f, LocalWeather.Precipitation(1f));
+                Assert.AreEqual(0f, LocalWeather.Rain(1f));
+            }
+            if (name == "start")
+            {
+                Assert.AreEqual(0, FoliageSnowBridge.Published);
+                Assert.AreEqual(LocalWeather.Precipitation(.5f), LocalWeather.Rain(.5f));
+            }
             if (_target == null)
             {
                 yield return _stage.FrameOn(at);
