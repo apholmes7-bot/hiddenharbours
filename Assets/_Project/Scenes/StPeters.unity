@@ -60219,7 +60219,7 @@ MonoBehaviour:
   _ridesTheTide: 1
   _configured: 1
   _heightTexture: {fileID: 2800000, guid: 365f24a4cdb3266488d777fd67cf54cc, type: 3}
-  _heightDecode: {x: -8.054004, y: 8.054004, z: -5.354004}
+  _heightDecode: {x: -8.054004, y: 8.054004, z: -3.0329776}
 --- !u!1 &2287855274461833730
 GameObject:
   m_ObjectHideFlags: 0
@@ -60330,7 +60330,7 @@ MonoBehaviour:
   _ridesTheTide: 1
   _configured: 1
   _heightTexture: {fileID: 2800000, guid: 365f24a4cdb3266488d777fd67cf54cc, type: 3}
-  _heightDecode: {x: -8.054004, y: 8.054004, z: -5.354004}
+  _heightDecode: {x: -8.054004, y: 8.054004, z: -3.0329776}
 --- !u!1 &4021373221663381886
 GameObject:
   m_ObjectHideFlags: 0
@@ -62789,7 +62789,7 @@ MonoBehaviour:
   _ridesTheTide: 1
   _configured: 1
   _heightTexture: {fileID: 2800000, guid: 4f4d144dc280ecf4e9c80314746ef254, type: 3}
-  _heightDecode: {x: -8.116644, y: 8.116644, z: -5.354004}
+  _heightDecode: {x: -8.116644, y: 8.116644, z: -3.0329776}
 --- !u!1 &1190636137
 GameObject:
   m_ObjectHideFlags: 0
