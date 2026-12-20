@@ -445,6 +445,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         _set = keep;
                     }
                     _timeAb = x.TryGetValue("timeab", out string tab) ? ParseSet(new Dictionary<string, string> { { "set", tab } }) : null;
+                    if (x.TryGetValue("frameMs", out string frames)) MeasureFrames(tag, int.Parse(frames));
                     if (x.TryGetValue("time", out string tn)) TimeWater(tag, int.Parse(tn));
                     if (x.TryGetValue("gpu", out string gn)) yield return GpuTime(tag, int.Parse(gn), x);
                     Freeze(false);
@@ -845,9 +846,30 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         // ---------------------------------------------------------------- the water's frame cost
-        // time=N: the frozen frame rendered N times into the 1920 x 1080 target with the water on, off and on again,
-        // each render waited out on the GPU (a one-pixel readback), so a render's wall time is its GPU time plus
-        // the CPU submit. The water's cost is the on-minus-off difference. Logged, nothing on disk but the log.
+        // frameMs=N: time individual frozen camera renders, including CPU submit
+        // and one-pixel readback to drain the queue. No render scale conversion.
+        void MeasureFrames(string tag, int count)
+        {
+            Assert.AreSame(_rt, _cam.targetTexture);
+            Assert.AreEqual(1920, _rt.width);
+            Assert.AreEqual(1080, _rt.height);
+            var samples = new double[count];
+            var sw = new System.Diagnostics.Stopwatch();
+            for (int warm = 0; warm < 16; warm++) _cam.Render();
+            Sync();
+            for (int i = 0; i < count; i++)
+            {
+                sw.Restart();
+                _cam.Render();
+                Sync();
+                sw.Stop();
+                samples[i] = sw.Elapsed.TotalMilliseconds;
+            }
+            var rows = new StringBuilder("renderMs\n");
+            foreach (double ms in samples) rows.AppendLine(ms.ToString("F5", CultureInfo.InvariantCulture));
+            File.WriteAllText(Path.Combine(_out, tag + "-frames.csv"), rows.ToString());
+        }
+
         void TimeWater(string tag, int n)
         {
             var water = new List<Renderer>(WaterRenderers());
