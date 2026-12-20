@@ -502,20 +502,20 @@ namespace HiddenHarbours.App.Editor
 
             // ---- over the store ------------------------------------------------------------------------------------
             new Day("FernandComeau", "routine.fernand_comeau", walkSpeed: 1.00f, jitterMinutes: 3f,
-                    why: "Fernand keeps the store's back room (the ice, the gas, the shelves) and minds the counter while " +
-                         "Marguerite walks the mail; his evening on the green beside hers. Nothing here reads the store's " +
-                         "sign or closing (in review elsewhere): join him to it when it lands. His tavern evening with her " +
-                         "waits for a free round-table place: every one is a regular's or a visitor's",
+                    why: "Fernand keeps the store's back room (the ice, the gas, the shelves) and minds the counter under " +
+                         "the awning while Marguerite walks the mail; once she has turned the board to CLOSED he walks down " +
+                         "to the green beside her. The board is hers to turn, so he never touches it. His tavern evening " +
+                         "with her waits for a free round-table place: every one is a regular's or a visitor's",
                     new[]
                     {
                         At(6.50f, StPetersFamilies.StationHomeStoreB, RoutineActivity.Work,
-                           "down into the back room: the ice, the gas and the shelves"),
+                           "down into the back room before she turns the board to OPEN: the ice, the gas and the shelves"),
                         At(13.00f, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
-                           "behind the counter while Marguerite walks the mail up the lane"),
+                           "at the counter under the awning while Marguerite walks the mail up the lane"),
                         At(14.50f, StPetersFamilies.StationHomeStoreB, RoutineActivity.Work,
                            "back to the back room when she is in again"),
-                        At(17.50f, StPetersFamilies.StationGreenE, RoutineActivity.Errand,
-                           "the evening walk down to the green with Marguerite"),
+                        At(StoreShutsHour + StoreBoardMinutes / 60f, StPetersFamilies.StationGreenE, RoutineActivity.Errand,
+                           "the board turned to CLOSED, down to the green with Marguerite"),
                         At(20.50f, StPetersFamilies.StationHomeStoreB, RoutineActivity.Home,
                            "home and upstairs when she goes across to the tavern"),
                     }),

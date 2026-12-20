@@ -19,7 +19,8 @@ MonoBehaviour:
   - StartHour: 6.5
     StationId: station.st_peters.home_store_b
     Activity: 1
-    Why: 'down into the back room: the ice, the gas and the shelves'
+    Why: 'down into the back room before she turns the board to OPEN: the ice, the
+      gas and the shelves'
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
@@ -29,7 +30,7 @@ MonoBehaviour:
   - StartHour: 13
     StationId: station.st_peters.store_counter
     Activity: 1
-    Why: behind the counter while Marguerite walks the mail up the lane
+    Why: at the counter under the awning while Marguerite walks the mail up the lane
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
@@ -46,10 +47,10 @@ MonoBehaviour:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
-  - StartHour: 17.5
+  - StartHour: 17.7
     StationId: station.st_peters.green_e
     Activity: 2
-    Why: the evening walk down to the green with Marguerite
+    Why: the board turned to CLOSED, down to the green with Marguerite
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
