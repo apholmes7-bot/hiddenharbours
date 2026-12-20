@@ -10,6 +10,7 @@ namespace HiddenHarbours.Core
     public static class GameServices
     {
         public static IGameClock Clock { get; set; }
+        public static IAttireWeather AttireWeather { get; set; }
         public static IEnvironmentService Environment { get; set; }
         private static readonly System.Collections.Generic.Dictionary<string,
             (SwellClimateDef Climate, SwellShelterSettings Shelter)> SwellClimates = new();
@@ -1800,6 +1801,7 @@ namespace HiddenHarbours.Core
         {
             SleepFlow.Reset();   // nobody in bed, no chooser: the next session presents its own
             Clock = null;
+            AttireWeather = null;
             Environment = null;
             Wallet = null;
             Licenses = null;

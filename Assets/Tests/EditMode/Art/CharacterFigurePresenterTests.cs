@@ -108,8 +108,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         /// <summary>A villager on her own feet: a sprite and a key, and no hull.</summary>
-        private sealed class FakeAshoreStand : ICharacterFigureAshoreStand
+        private sealed class FakeAshoreStand : ICharacterFigureAshoreStand, IFigureShelter
         {
+            public bool Indoors { get; set; }
             public IsoCharacterSprite Character;
             public string Key;
 
@@ -811,6 +812,54 @@ namespace HiddenHarbours.Tests.Art.EditMode
             // What those seeds mean for a four-frame idle: the phases the two-villager case reads.
             Assert.AreEqual(2, CharacterSkinPose.PhaseFrame(1714630061, "idle", IdleFrameCount));
             Assert.AreEqual(1, CharacterSkinPose.PhaseFrame(485244004, "idle", IdleFrameCount));
+        }
+
+        sealed class AttireReading : IAttireWeather
+        {
+            public bool Cold => true;
+            public bool Raining { get; set; }
+        }
+
+        [Test]
+        public void WeatherChangesAndDoorCrossingsReuseThePosedFigureWithoutAllocating()
+        {
+            UseFreshIdPool();
+            UseScriptedTime(worldSeed: 0);
+            _config.MeshCastAshore = true;
+            var visual = UnityEditor.AssetDatabase.LoadAssetAtPath<CharacterVisualDef>(
+                "Assets/_Project/Data/Characters/BasilIso.asset");
+            _character.Configure(visual);
+            var stand = AshoreStand(_character, KeyA);
+            var presenter = Attach(_characterGo, stand);
+            var weather = new AttireReading();
+            var previous = GameServices.AttireWeather;
+            GameServices.AttireWeather = weather;
+            try
+            {
+                void Change(bool indoors, bool rain)
+                {
+                    stand.Indoors = indoors;
+                    weather.Raining = rain;
+                    presenter.PoseFigure(stand, false);
+                }
+
+                Change(false, false);
+                var figure = presenter.AshoreFigure;
+                Assert.AreSame(visual.WinterOutfit, figure.Attire);
+                Change(false, true);
+                Assert.AreSame(visual.RainOutfit, figure.Attire);
+                Change(true, true);
+                Assert.IsNull(figure.Attire);
+                Assert.That(() =>
+                {
+                    Change(false, false);
+                    Change(false, true);
+                    Change(true, true);
+                }, Is.Not.AllocatingGCMemory());
+                Assert.AreSame(figure, presenter.AshoreFigure);
+                AssertDrawsAshore(presenter, _sprite);
+            }
+            finally { GameServices.AttireWeather = previous; }
         }
 
         [Test]

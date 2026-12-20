@@ -9,6 +9,39 @@ namespace HiddenHarbours.Tests.RigBaking
 {
     public class WeatherOutfitTests
     {
+        sealed class Reading : IAttireWeather
+        {
+            public bool Cold { get; set; }
+            public bool Raining { get; set; }
+        }
+
+        [TestCase(false, false, WeatherOutfit.Ordinary)]
+        [TestCase(true, false, WeatherOutfit.Winter)]
+        [TestCase(false, true, WeatherOutfit.Rain)]
+        [TestCase(true, true, WeatherOutfit.Rain)]
+        public void DoorAndWeatherAreIndependentOfPreviousOutfit(bool cold, bool rain, WeatherOutfit outside)
+        {
+            var weather = new Reading { Cold = cold, Raining = rain };
+            Assert.AreEqual(outside, WeatherAttire.Choose(false, weather));
+            Assert.AreEqual(WeatherOutfit.Ordinary, WeatherAttire.Choose(true, weather));
+            Assert.AreEqual(outside, WeatherAttire.Choose(false, weather));
+        }
+
+        [Test]
+        public void EveryMigratedVisualHasMatchingOutfits()
+        {
+            foreach (var o in CharacterOutfits.Rig12Villagers)
+            {
+                var v = AssetDatabase.LoadAssetAtPath<CharacterVisualDef>(
+                    $"Assets/_Project/Data/Characters/{o.Stem}Iso.asset");
+                Assert.IsNotNull(v.Skin, o.Key);
+                Assert.AreSame(v.Skin, v.WinterOutfit.Wearer, o.Key);
+                Assert.AreSame(v.Skin, v.RainOutfit.Wearer, o.Key);
+                Assert.AreEqual($"attire.{o.Key}_winter", v.WinterOutfit.Id);
+                Assert.AreEqual($"attire.{o.Key}_rain", v.RainOutfit.Id);
+            }
+        }
+
         [Test]
         public void OrdinaryBakePixelsUnchangedByKit()
         {

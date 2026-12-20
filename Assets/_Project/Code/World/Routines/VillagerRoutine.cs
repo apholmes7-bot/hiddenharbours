@@ -173,6 +173,7 @@ namespace HiddenHarbours.World
 
         /// <summary>The pose last written onto the transform. For tests and tooling.</summary>
         public RoutinePose Pose { get; private set; }
+        public RoutineShelter DrawnShelter => _hold.IsActive ? _hold.Shelter : Pose.Shelter;
 
         /// <summary>True while this villager is actually keeping a routine (as opposed to standing where
         /// the builder left them because something did not resolve).</summary>
@@ -331,7 +332,7 @@ namespace HiddenHarbours.World
 
             // Boot prints (GroundPrintMade) only while she is OUTDOORS by the clock (or held in a talk
             // outdoors); indoors or away she lays none and her trail restarts at the door.
-            RoutineShelter printShelter = _hold.IsActive ? _hold.Shelter : pose.Shelter;
+            RoutineShelter printShelter = DrawnShelter;
             if (printShelter == RoutineShelter.Outdoors) _footPrints.Track(drawn);
             else _footPrints.Reset();
 
