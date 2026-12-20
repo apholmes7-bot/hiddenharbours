@@ -46,7 +46,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         private static float Curve(Season season, int day)
-            => FoliageSnowMath.Coverage(season, day, GameConfig.DefaultDaysPerSeason, FoliageSnowSettings.Default);
+            => FoliageSnowMath.ForDay(GameServices.Environment?.WorldSeed ?? 0, 1, season, day, GameConfig.DefaultDaysPerSeason, FoliageSnowSettings.Default).Cover;
 
         [Test]
         public void Publish_WritesTheCalendarsCover_ForEveryDayOfTheYear()

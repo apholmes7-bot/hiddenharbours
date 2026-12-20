@@ -4,14 +4,7 @@ using HiddenHarbours.Core;
 namespace HiddenHarbours.Art
 {
     /// <summary>
-    /// The SNOW bridge for the foliage shaders. It turns the calendar into one global float,
-    /// <c>_FoliageSnow</c> (0 bare .. 1 full cover), with <see cref="Shader.SetGlobalFloat(int, float)"/>,
-    /// and every tree reads that one number with no per-object wiring. The pass-4 tree sheets carry their
-    /// own snow map (the coverage at which each pixel turns white), so the shader only has to compare —
-    /// the curve that decides how much snow there is today lives here, in <see cref="FoliageSnowMath"/>.
-    ///
-    /// <para><b>Named for all foliage, used by trees first.</b> Shrubs and grass may read the same global
-    /// later (M2, with ground snow); nothing here is tree-specific, so they will need no second curve.</para>
+    /// Publishes the Core calendar's daily cover to trees, ground and exposed facets.
     ///
     /// <para><b>Self-installing</b>, like <see cref="GrassWindBridge"/>: a
     /// <see cref="RuntimeInitializeOnLoadMethod"/> spawns one hidden <c>[DontDestroyOnLoad]</c> host
@@ -95,7 +88,7 @@ namespace HiddenHarbours.Art
             EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
         }
 
-        private static void OnDayStarted(DayStarted e) => Publish(e.Season, e.DayOfSeason);
+        private static void OnDayStarted(DayStarted e) => Publish(e.Season, e.DayOfSeason, e.Year);
         private static void OnSeasonChanged(SeasonChanged _) => PublishFromClock();
         private static void OnGameLoaded(GameLoaded _) => PublishFromClock();
 
@@ -107,13 +100,15 @@ namespace HiddenHarbours.Art
         public static float CoverageFor(Season season, int dayOfSeason)
         {
             if (_overridden) return _override;
-            FoliageSnowSettings settings = GameServices.FoliageSnow;
-            return FoliageSnowMath.Coverage(season, dayOfSeason, GameServices.DaysPerSeason, settings);
+            return GameServices.SnowFor(season, dayOfSeason, GameServices.Clock?.Year ?? 1).Cover;
         }
 
         /// <summary>Publish the cover for a calendar day. What <see cref="DayStarted"/> calls, with its own payload.</summary>
         public static void Publish(Season season, int dayOfSeason)
-            => Shader.SetGlobalFloat(CoverageId, CoverageFor(season, dayOfSeason));
+            => Publish(season, dayOfSeason, GameServices.Clock?.Year ?? 1);
+
+        private static void Publish(Season season, int day, int year)
+            => Shader.SetGlobalFloat(CoverageId, _overridden ? _override : GameServices.SnowFor(season, day, year).Cover);
 
         /// <summary>
         /// Publish the cover for the day the clock is on. With no clock this publishes nothing (the global

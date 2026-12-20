@@ -492,6 +492,8 @@ MonoBehaviour:
     SnowfallDays: 11
     MeltStartDayOfEarlySpring: 1
     MeltDays: 28
+    ThawInterval: 14
+    ThawCover: 0.38
   DepthDrop:
     SinkSpeedPerKgMps: 2
     MinSinkSpeedMps: 0.5

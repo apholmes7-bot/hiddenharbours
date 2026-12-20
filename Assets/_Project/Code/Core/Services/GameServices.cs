@@ -1752,6 +1752,11 @@ namespace HiddenHarbours.Core
         public static FoliageSnowSettings FoliageSnow =>
             Config != null ? Config.FoliageSnow : FoliageSnowSettings.Default;
 
+        public static DailySnow SnowFor(Season season, int day, int year)
+            => FoliageSnowMath.ForDay(Environment?.WorldSeed ?? 0, year, season, day, DaysPerSeason, FoliageSnow);
+
+        public static DailySnow SnowToday => Clock == null ? default : SnowFor(Clock.Season, Clock.DayOfSeason, Clock.Year);
+
         /// <summary>
         /// Rebuilds a <see cref="CatchItem"/> from a stable species id — the save-restore's species
         /// resolver (M1 §7.3: the save carries the reference, the Def's stats re-cache at load).

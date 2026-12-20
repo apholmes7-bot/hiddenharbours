@@ -5,8 +5,7 @@ namespace HiddenHarbours.Core
 {
     /// <summary>
     /// How much snow sits in the trees on a given day: 0 (bare) .. 1 (every branch that can hold snow
-    /// holds it). The TREE snow of the pass-4 rig, brought forward from M2 on its own; ground, roof and
-    /// shrub snow stay M2 and may read the same number later.
+    /// holds it). The base curve is shared by branches, ground and roofs.
     ///
     /// <para><b>A pure function of the calendar.</b> <c>(Season, DayOfSeason)</c> plus the owner's
     /// tunables in, one float out — no clock read, no RNG, no state. The world is
@@ -66,8 +65,34 @@ namespace HiddenHarbours.Core
         public static float Coverage(IGameClock clock, int daysPerSeason, in FoliageSnowSettings settings)
             => clock == null ? 0f : Coverage(clock.Season, clock.DayOfSeason, daysPerSeason, settings);
 
+        // One mild day inside each interval, leaving a cold day at either end. Hash the
+        // interval, not the day: every winter gets a few thaws without long random runs.
+        public static DailySnow ForDay(int seed, int year, Season season, int day, int days,
+                                       in FoliageSnowSettings settings)
+        {
+            float cover = Coverage(season, day, days, settings);
+            if (season != Season.HardWinter || settings.ThawInterval < 3 || cover <= 0f)
+                return new DailySnow(cover, false);
+
+            int interval = (day - 1) / settings.ThawInterval;
+            uint hash = unchecked((uint)seed ^ (uint)year * 0x9e3779b9u ^ (uint)interval * 0x85ebca6bu);
+            hash = unchecked((hash ^ (hash >> 16)) * 0x7feb352du);
+            hash ^= hash >> 15;
+            int mildDay = 2 + (int)(hash % (uint)(settings.ThawInterval - 2));
+            bool thaw = (day - 1) % settings.ThawInterval + 1 == mildDay;
+            return new DailySnow(thaw ? cover * Mathf.Clamp01(settings.ThawCover) : cover, thaw);
+        }
+
         private static float Rise(int t, int firstSnow, int snowfall)
             => Mathf.Clamp01((t - firstSnow + 1) / (float)snowfall);
+    }
+
+    public readonly struct DailySnow
+    {
+        public readonly float Cover;
+        public readonly bool Thaw;
+
+        public DailySnow(float cover, bool thaw) { Cover = cover; Thaw = thaw; }
     }
 
     /// <summary>
@@ -94,6 +119,10 @@ namespace HiddenHarbours.Core
                  "1st of Early Spring leaves the trees bare on the last day of spring.")]
         [Min(1)] public int MeltDays;
 
+        [Tooltip("Days per mild spell in Hard Winter. Below 3 disables thaws.")]
+        [Min(0)] public int ThawInterval;
+        [Range(0, 1)] public float ThawCover;
+
         /// <summary>
         /// The proposed default (the owner rules the shape): bare through High Summer, first snow on the
         /// 19th of The Turn, full cover from the 1st of Hard Winter and through it, then a slow melt that
@@ -105,6 +134,8 @@ namespace HiddenHarbours.Core
             SnowfallDays = 11,
             MeltStartDayOfEarlySpring = 1,
             MeltDays = 28,
+            ThawInterval = 14,
+            ThawCover = 0.38f,
         };
     }
 }
