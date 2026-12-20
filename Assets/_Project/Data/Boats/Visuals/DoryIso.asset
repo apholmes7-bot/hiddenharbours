@@ -264,7 +264,8 @@ MonoBehaviour:
   OarSplash:
     Enabled: 1
     BladeReachMeters: 1.45
-    SplashReachMeters: 1.2
+    SplashReachMeters: 1.4
+    CatchEntryReachMeters: 1.2
     MinStrength: 0.35
     SpeedShare: 0.35
     SpeedForFullSplash: 2
@@ -345,9 +346,21 @@ MonoBehaviour:
     RestBreathSeconds: 4
     RestHandAlongThigh: 0.86
     RestHandAboveThighMeters: 0.07
+    ShippedSweepDegrees: -88
+    ShippedDipDegrees: 0
+    ShippedInboardMeters: 0.1
+    ShippedGripInboardMeters: 0.15
     RockLevelling: 1
     RockLevelReachMeters: 1.45
     BladeFloorMeters: 0.2
+    IdleBladeFloorMeters: 0.3
+    RestSeatedWeight: 1
+    IdleOarsAheadOfSea: 1
+    OarSettleSeconds: 0.8
+    OarSettleLiftDegrees: 10
+    LetGoSeconds: 0.7
+    HoldIntoRestShare: 1
+    FarHandHoldIntoRestShare: 0.45
   OarStow:
     Enabled: 1
     SweepDegrees: -95

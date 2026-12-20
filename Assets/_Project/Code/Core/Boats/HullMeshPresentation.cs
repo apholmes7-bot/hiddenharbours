@@ -166,6 +166,20 @@ namespace HiddenHarbours.Core
         bool IsConfigured { get; }
     }
 
+    /// <summary>
+    /// <b>A fitting the sea does not cover.</b> Optional beside <see cref="IHullPropRenderer"/>: a fitting
+    /// that answers it can be drawn at its TRUE place and depth while the sea's surface is kept from
+    /// drawing over it. Its own hull still sorts against it by depth exactly as before (an oarlock pin in
+    /// front of a resting loom still shows), and its reflection is the reflection of where it really is.
+    /// For a resting oar: its blade lies on the water by the gunwale and must never sink from view.
+    /// </summary>
+    public interface ISeaCoverExemptFitting
+    {
+        /// <summary>True: the sea's surface does not draw over this fitting. False (the default): the sea
+        /// covers it wherever it is under the water, as every other part of the boat.</summary>
+        bool AheadOfSea { get; set; }
+    }
+
     /// <summary>Installs / removes the Art-side mesh-hull renderer on a host GameObject.</summary>
     public interface IHullMeshPresentationService
     {
