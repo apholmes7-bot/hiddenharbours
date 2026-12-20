@@ -564,7 +564,7 @@ namespace HiddenHarbours.App.Editor
         /// east table, Eileen east of hers at the door table). The middle of the grown range lands every grown sitter's
         /// seat within 0.04 m of the stool's middle, well inside its 0.2 m top (a test reads the sidecars).
         /// </summary>
-        public const float SeatBehindFeetMetres = 0.355f;
+        public const float SeatBehindFeetMetres = HiddenHarbours.Core.SeatSorting.SeatBehindFeetMetres;
 
         /// <summary>The way a heading faces on the floor (0 north, clockwise), as a unit vector. The tavern's seats face
         /// along the compass only, so it is exact.</summary>

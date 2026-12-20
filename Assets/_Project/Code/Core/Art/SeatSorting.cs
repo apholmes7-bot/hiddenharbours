@@ -20,6 +20,9 @@ namespace HiddenHarbours.Core
     /// </summary>
     public static class SeatSorting
     {
+        /// <summary>Rig 12 seated clips place the seat this far behind the feet, in ground metres.</summary>
+        public const float SeatBehindFeetMetres = 0.355f;
+
         /// <summary>How far off the point a def names a sitter's seat may land (the rig 12 clips' seats lie 0.315
         /// to 0.394 m behind the feet against the tavern's 0.355: 0.04 m), with room to spare.</summary>
         public const float SeatToleranceMetres = 0.05f;

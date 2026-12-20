@@ -649,8 +649,8 @@ namespace HiddenHarbours.Art
             _ashoreFigure.SetAshoreYaw(yaw);
             // A seated villager on furniture a touch above her clips' seat is drawn up by it; 0 for every other stand.
             _ashoreFigure.SetAshoreLiftPx(stand is ICharacterFigureLiftStand lift ? lift.FigureLiftPx : 0f);
-            // A villager at a counter her walk cannot reach (the keeper behind the bar) is drawn a step ahead to it.
-            _ashoreFigure.SetAshoreStepMetres(stand is ICharacterFigureStepStand step ? step.FigureStepMetres : 0f);
+            // Her station defines the ground offset independently of her current turn.
+            _ashoreFigure.SetAshoreGroundStep(stand is ICharacterFigureStepStand step ? step.FigureStepMetres : Vector2.zero);
 
             // Her life, by the aboard rules: the blink her one key seeds, and a look at the player nearby.
             // Idle fidgets only while she stands at the plain idle: never on a driven move, at work or in a beat.
