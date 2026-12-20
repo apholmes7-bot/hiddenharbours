@@ -515,11 +515,13 @@ Shader "HiddenHarbours/TerrainSplat"
                 }
 
                 // Keep the roots of dune marram above spring high even on a painted
-                // or warped blend. Transfer its share to sand. Marsh sedge can flood.
+                // or warped blend. Use the strand's seeded grains independently
+                // of the terrain blend mode. Marsh sedge can flood.
+                int2 strandPixel = int2(floor(wp * ppm));
                 [branch] if (e < _DuneFloor + _BandBlendMetres && (w[1] > 0 || w[2] > 0))
                 {
                     float dry = smoothstep(_DuneFloor, _DuneFloor + max(_BandBlendMetres, 1e-3), e);
-                    if (dry < TPB_Threshold(floor(wp * ppm), wpx, _BlendRagged, _BlendClumpMetres))
+                    if (e <= _DuneFloor || dry < SL_Random(strandPixel.x, SL_Hash(asuint(strandPixel.y))))
                     {
                         w[2] += w[1];
                         w[1] = 0;
@@ -634,7 +636,7 @@ Shader "HiddenHarbours/TerrainSplat"
                 [branch] if (_ShoreLedgeCalm.x > 0.0)
                     col = TerrainLedgeCalm(col, w[5] + w[11] + w[12], _ShoreLedgeCalm);
 
-                col = SL_Over(col, shoreAddresses, int2(floor(wp * ppm)));
+                col = SL_Over(col, shoreAddresses, strandPixel);
 
                 // The wet band: ground just above the live waterline darkens — the tide line
                 // breathes with the SAME _WaterLevel the sea clips by. (Live water/wet effects are
