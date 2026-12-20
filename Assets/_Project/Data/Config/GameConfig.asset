@@ -1215,6 +1215,7 @@ MonoBehaviour:
     MaxPlayerHoles: 32
     PoolSize: 64
     NpcFirstHoleGameMinutes: 3
+    NpcTossFrame: 7
     NpcHoleEveryGameMinutes: 20
     NpcMaxHolesPerPlace: 6
     NpcHoleReachMetres: 0.55
