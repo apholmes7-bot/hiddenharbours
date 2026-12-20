@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.VehicleDef
   Id: vehicle.strait_freight_barn
   DisplayName: Island freight box
+  WorkFleetOnly: 1
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 60299ccf9ae20e142af024ad95236c99, type: 2}
   CargoSpot: {x: -0.48, y: -4.007, z: 1.1}

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.VehicleDef
   Id: vehicle.banks_pickup_extended_short
   DisplayName: Island work pickup
+  WorkFleetOnly: 1
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 0c4f9b931d5abc34cbdd540f6f6b951c, type: 2}
   CargoSpot: {x: 0, y: -1.226, z: 0.96}

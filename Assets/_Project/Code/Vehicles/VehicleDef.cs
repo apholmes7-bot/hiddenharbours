@@ -44,6 +44,9 @@ namespace HiddenHarbours.Vehicles
                  "she cannot be drawn OR driven — the wheelbase and lock angles live there.")]
         public VehicleMeshDef Mesh;
 
+        [Tooltip("The model is reserved for job loans or NPCs and has no dealer offer.")]
+        public bool WorkFleetOnly;
+
         [Header("Rear cargo position from the body layout")]
         public Vector3 CargoSpot;
         public string[] CargoKinds;

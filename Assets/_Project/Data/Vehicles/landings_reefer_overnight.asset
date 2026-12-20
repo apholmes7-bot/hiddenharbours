@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.VehicleDef
   Id: vehicle.landings_reefer_overnight
   DisplayName: Fish buyer reefer
+  WorkFleetOnly: 1
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: f75c264b3db6a864ba86fe2a46087bbc, type: 2}
   CargoSpot: {x: -0.48, y: -4.007, z: 1.16}

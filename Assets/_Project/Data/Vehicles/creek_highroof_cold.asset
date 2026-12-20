@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.VehicleDef
   Id: vehicle.creek_highroof_cold
   DisplayName: High-roof work van
+  WorkFleetOnly: 1
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: f1ba555034a3b084ca19b20fd0e0cb37, type: 2}
   CargoSpot: {x: 0, y: -1.986, z: 0.55}

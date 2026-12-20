@@ -110,7 +110,10 @@ namespace HiddenHarbours.Vehicles
         /// simply means the other order is not a trap. <see cref="Skin"/> is idempotent, so a caller
         /// who does both skins once.</para>
         /// </summary>
-        public void Configure(VehicleDef vehicle, bool drivable, bool lent = true, string offerId = null)
+        public void Configure(VehicleDef vehicle, bool drivable) =>
+            Configure(vehicle, drivable, lent: vehicle != null && !vehicle.WorkFleetOnly);
+
+        public void Configure(VehicleDef vehicle, bool drivable, bool lent, string offerId = null)
         {
             _vehicle = vehicle;
             _drivable = drivable;

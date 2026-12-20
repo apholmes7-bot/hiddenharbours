@@ -116,6 +116,7 @@ namespace HiddenHarbours.Tools.RigBaking
             EditorUtility.SetDirty(mesh);
             var def = AssetDatabase.LoadAssetAtPath<VehicleDef>(asset);
             def.MassKg = data.BODY.mass_kg;
+            def.WorkFleetOnly = true;
             EditorUtility.SetDirty(def);
         }
     }

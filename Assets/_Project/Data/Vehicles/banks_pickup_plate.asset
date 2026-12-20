@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.VehicleDef
   Id: vehicle.banks_pickup_plate
   DisplayName: Island work pickup
+  WorkFleetOnly: 1
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: a91dcf93f8ab0b84c83491ef93157b17, type: 2}
   PaintSchemes:

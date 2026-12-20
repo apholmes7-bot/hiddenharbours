@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.VehicleDef
   Id: vehicle.creek_panel
   DisplayName: Low roof panel van
+  WorkFleetOnly: 1
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 2d823d7180912fc4692ca08909923853, type: 2}
   CargoSpot: {x: 0, y: -1.666, z: 0.585}

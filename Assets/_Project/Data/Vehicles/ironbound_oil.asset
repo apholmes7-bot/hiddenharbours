@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.VehicleDef
   Id: vehicle.ironbound_oil
   DisplayName: Island oil delivery
+  WorkFleetOnly: 1
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 9dddf7945fc2d9246afd994367fa69c9, type: 2}
   PaintSchemes:

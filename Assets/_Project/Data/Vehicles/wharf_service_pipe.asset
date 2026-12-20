@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.VehicleDef
   Id: vehicle.wharf_service_pipe
   DisplayName: Wharf service pickup
+  WorkFleetOnly: 1
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: c8707d52c95e1594d93fbf98a7adb8cc, type: 2}
   CargoSpot: {x: 0, y: -2.282, z: 0.866}
