@@ -18,6 +18,22 @@ MonoBehaviour:
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: a3d5cb5e0d12d3c4c88e34944e5e66af, type: 2}
   CargoSpot: {x: -0.48, y: -2.535, z: 1.165}
+  PalletSlot:
+    BayId: bay.banks_pickup_deck
+    SlotId: slot.banks_pickup_deck_p0
+    Anchor: {x: 0, y: -1.4795, z: 1.165}
+    Tip: {x: 0, y: -2.42, z: 1.245}
+    Width: 1.016
+    Depth: 1.219
+    PayloadKg: 1350
+    ApproachTolerance: 0.2
+    ContactOpacity: 0.5
+    ContactOffset: 0.0625
+    Accepts:
+    - pallet.gma
+    - palletload.groceries
+    - palletload.wrapped_cartons
+    - palletload.fish_totes
   CargoKinds:
   - container.lobster_crate
   - container.fish_tray

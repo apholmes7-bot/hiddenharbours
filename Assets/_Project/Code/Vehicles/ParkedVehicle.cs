@@ -32,7 +32,6 @@ namespace HiddenHarbours.Vehicles
         [SerializeField] private string _offerId;
         [SerializeField] private string _cargoKey;
 
-        // Existing saddle placements are loan mounts. A parked cab needs explicit permission.
         [Tooltip("Stable world key and home region for a persistent drivable placement. Leave blank for scenery and trips.")]
         [SerializeField] private string _instanceId;
         [SerializeField] private string _region;
@@ -40,6 +39,9 @@ namespace HiddenHarbours.Vehicles
         private Vector3 _home;
         private Quaternion _homeRotation;
         private bool _hasHome;
+
+        internal static System.Collections.Generic.IReadOnlyList<ParkedVehicle> Placements => s_enrolled;
+        internal RoadBed Bed { get; private set; }
 
         public bool PlayerMayDrive => _drivable && (_lent ||
             (_vehicle != null && _vehicle.Mesh != null && _vehicle.Mesh.IsSaddle) ||
@@ -189,6 +191,7 @@ namespace HiddenHarbours.Vehicles
 
         internal void WritePose(SaveSnapshotting _)
         {
+            if (!_hasHome) return;
             Vector2 at = transform.position;
             RoadVehicleRows.Write(GameServices.Save?.Current, _instanceId, _region, at.x, at.y, transform.eulerAngles.z);
         }
@@ -225,8 +228,12 @@ namespace HiddenHarbours.Vehicles
                 if (Door == null) Door = gameObject.AddComponent<VehicleDoor>();
             }
 
-            if (!string.IsNullOrEmpty(_cargoKey) && _vehicle.CargoKinds?.Length > 0 && GetComponent<RoadBed>() == null)
-                gameObject.AddComponent<RoadBed>().Configure(this, _cargoKey);
+            if (!string.IsNullOrEmpty(_cargoKey) && Bed == null)
+            {
+                Bed = GetComponent<RoadBed>();
+                if (Bed == null) Bed = gameObject.AddComponent<RoadBed>();
+                Bed.Configure(this, _cargoKey);
+            }
 
             if (!_paintResolved)
             {

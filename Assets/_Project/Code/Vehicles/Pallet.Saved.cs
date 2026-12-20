@@ -19,12 +19,14 @@ namespace HiddenHarbours.Vehicles
     /// be put back first.</para>
     ///
     /// <para><b>When it reads.</b> On <see cref="GameLoaded"/>, and on waking (a region loaded after the game
-    /// was entered), once per loaded save blob: a pallet takes its row back, standing on the ground, with its
+    /// was entered), once per loaded save blob: a pallet takes its row back, on its rated bed or on the ground, with its
     /// goods replaced by the saved ones. A row for another kind is ignored; a pallet that is on forks at that
     /// moment stays with the machine. A loaded save with no row for it leaves it as it is.</para>
     /// </summary>
     public sealed partial class Pallet
     {
+        internal RoadBed Bed { get; set; }
+        private PalletRowDto _pending;
         private bool _moved;
         private SaveData _restoredFrom;
 
@@ -41,6 +43,7 @@ namespace HiddenHarbours.Vehicles
             if (!_moved || string.IsNullOrEmpty(_key) || _def == null || string.IsNullOrEmpty(_def.Id)) return null;
             Vector2 at = Position;
             var row = new PalletRowDto { PalletId = _key, KindId = _def.Id, X = at.x, Y = at.y, Bearing = HeadingDegrees };
+            if (Bed != null) Bed.Describe(row);
             for (int i = 0; i < _goods.Count; i++)
             {
                 GoodsLine line = _goods[i];
@@ -68,7 +71,10 @@ namespace HiddenHarbours.Vehicles
             if (row == null || _def == null || string.IsNullOrEmpty(_key)) return false;
             if (!string.Equals(row.PalletId, _key, System.StringComparison.Ordinal)) return false;
             if (!string.Equals(row.KindId, _def.Id, System.StringComparison.Ordinal)) return false;
-            if (_support != LoadSupportKind.Ground) return false;
+            if (_support == LoadSupportKind.Forks) return false;
+            if (Bed != null) Bed.ReleasePallet();
+            _support = LoadSupportKind.Ground;
+            _pending = null;
 
             var goods = new System.Collections.Generic.List<GoodsLine>();
             if (row.Goods != null)
@@ -91,7 +97,23 @@ namespace HiddenHarbours.Vehicles
             _goods.AddRange(goods);
             _moved = true;
             SetPose(new Vector2(row.X, row.Y), row.Bearing, 0f);   // redraws
+            if (row.SupportKind == (int)LoadSupportKind.VehicleBed)
+            {
+                _pending = row;
+                ResolveBed();
+            }
             return true;
+        }
+
+        // Scene pallets may enable before the truck. Retry after all OnEnable calls.
+        private void Start() => ResolveBed();
+
+        private void ResolveBed()
+        {
+            if (_pending == null || !RoadBed.RestoreSupport(this, _pending)) return;
+            _pending = null;
+            _support = LoadSupportKind.VehicleBed;
+            Changed();
         }
 
         /// <summary>The good with <paramref name="id"/>: one already on this pallet first, else the goods table.</summary>
@@ -116,6 +138,7 @@ namespace HiddenHarbours.Vehicles
         /// and writes it now.</summary>
         private void MarkMoved()
         {
+            _pending = null;
             _moved = true;
             WriteToSave(GameServices.Save?.Current);
         }

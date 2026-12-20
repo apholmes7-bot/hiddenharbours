@@ -5,7 +5,7 @@ namespace HiddenHarbours.Vehicles
 {
     // A single, rear-accessible position. Only placements with a stable deck key participate.
     [DefaultExecutionOrder(150)]
-    public sealed class RoadBed : MonoBehaviour, IDeckSetDown, IInteractable
+    public sealed partial class RoadBed : MonoBehaviour, IDeckSetDown, IInteractable
     {
         ParkedVehicle _truck;
         VehicleMeshDriver _driver;
@@ -31,7 +31,7 @@ namespace HiddenHarbours.Vehicles
         bool TryHands(in InteractActor actor, out IDeckLoadingHands hands)
         {
             hands = null;
-            if (!Parked || _waiting != null || !_actors.TryResolve(actor, out var services)) return false;
+            if (!Parked || Pallet != null || _waiting != null || !_actors.TryResolve(actor, out var services)) return false;
             hands = services.Hands as IDeckLoadingHands;
             return hands != null && (Count == 0 ? Def.Fits(hands.Carried?.DefId) : !hands.IsCarrying);
         }
@@ -44,6 +44,7 @@ namespace HiddenHarbours.Vehicles
 
         void OnEnable()
         {
+            CarriedLoads.Register(this);
             Interactables.Register(this);
             EventBus.Subscribe<SaveSnapshotting>(Snapshot);
             EventBus.Subscribe<GameLoaded>(Loaded);
@@ -51,6 +52,8 @@ namespace HiddenHarbours.Vehicles
 
         void OnDisable()
         {
+            ReleaseSlot();
+            CarriedLoads.Unregister(this);
             Interactables.Unregister(this);
             EventBus.Unsubscribe<SaveSnapshotting>(Snapshot);
             EventBus.Unsubscribe<GameLoaded>(Loaded);
@@ -70,7 +73,7 @@ namespace HiddenHarbours.Vehicles
         {
             spot = Def.CargoSpot;
             if (!Parked) return DeckSetDownRefusal.NoDeck;
-            return Count == 0 && _waiting == null ? DeckSetDownRefusal.None : DeckSetDownRefusal.DeckFull;
+            return Count == 0 && Pallet == null && _waiting == null ? DeckSetDownRefusal.None : DeckSetDownRefusal.DeckFull;
         }
 
         public DeckSetDownRefusal TryPlace(IDeckSetDownItem item, Vector3 feet, float bearing, Transform home)
@@ -132,7 +135,8 @@ namespace HiddenHarbours.Vehicles
         void LateUpdate()
         {
             if (!_restored && ShellFlow.Phase == ShellPhase.Playing) Restore(GameServices.Save?.Current);
-            if (_waiting != null && SavedCarriables.TryGet(_waiting.InstanceId, out ISavedCarriable saved)
+            if (Pallet != null) PosePallet();
+            if (Pallet == null && _waiting != null && SavedCarriables.TryGet(_waiting.InstanceId, out ISavedCarriable saved)
                 && saved is IDeckSetDownItem item && !saved.AwayFromItsSpot && item.DefId == _waiting.KindId)
             {
                 saved.LoadContents(_waiting.Catch, _waiting.Litres);
