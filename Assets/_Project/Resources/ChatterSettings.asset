@@ -12,6 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33fd181bb1eb4d7cf17f1eabf08e36b2, type: 3}
   m_Name: ChatterSettings
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.ChatterSettings
+  Density: 0.45
+  SeatedHeight: 1.2
+  StandingHeight: 1.45
   RangeMetres: 5
   LineSeconds: 2.1
   BeatSeconds: 0.5

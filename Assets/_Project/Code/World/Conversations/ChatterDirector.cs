@@ -6,6 +6,7 @@ namespace HiddenHarbours.World
 {
     // A single pooled slot shared by every pair. Longer authored conversations
     // retain priority. No routine holds, timers, random state or saved history.
+    [DefaultExecutionOrder(-2)] // LateUpdate before NpcFigureStand (-1) and IsoCharacterSprite (0)
     public sealed class ChatterDirector : MonoBehaviour
     {
         public static ChatterDirector Instance { get; private set; }
@@ -19,6 +20,30 @@ namespace HiddenHarbours.World
         ChatterDef _topic;
         int _window = int.MinValue, _turn = -1;
         string _playerSpeaker;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        ChatterDef _pinned;
+        double _start;
+
+        // Camera fixtures choose a take, but proximity, pose and dialogue gates still apply.
+        public void Pin(VillagerRoutine a, VillagerRoutine b, string topicId, double start)
+        {
+            Unpin();
+            foreach (var topic in _topics)
+                if (topic.Id == topicId) { _pinned = topic; break; }
+            if (_pinned == null) throw new ArgumentException(topicId, nameof(topicId));
+            _a = a;
+            _b = b;
+            _topic = _pinned;
+            _start = start;
+        }
+
+        public void Unpin()
+        {
+            _pinned = null;
+            _window = int.MinValue;
+            Cancel();
+        }
+#endif
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Install()
@@ -94,7 +119,17 @@ namespace HiddenHarbours.World
             double now = clock.TotalSeconds;
             int window = (int)Math.Floor(now / _settings.Period);
             float phase = (float)(now - (double)window * _settings.Period);
-            if (phase >= _settings.Duration) { Cancel(); return; }
+            bool pinned = false;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            pinned = _pinned != null;
+            if (pinned) phase = (float)(now - _start);
+#endif
+            if (phase < 0 || phase >= _settings.Duration || (!pinned && _settings.Density <= 0))
+            {
+                Hide();
+                if (!pinned) _window = int.MinValue;
+                return;
+            }
 
             Camera camera = Camera.main;
             var ambient = AmbientSpeechPresenter.Instance;
@@ -105,7 +140,7 @@ namespace HiddenHarbours.World
 
             // One draw per window. Losing sight of somebody or pressing Talk aborts
             // the exchange, never handing the answer to another passing villager.
-            if (window != _window)
+            if (!pinned && window != _window)
             {
                 Cancel();
                 _window = window;
@@ -132,13 +167,13 @@ namespace HiddenHarbours.World
                 EventBus.Publish(new DialogueTypewriterTick(Speaker, null, 0, onset,
                     DialogueTickSource.Overheard, body.transform.position));
             }
-            _bubble.Place(camera, body.ChatterHead, elapsed, _settings.LineSeconds);
+            _bubble.Place(camera, body.ChatterHead(_settings), elapsed, _settings.LineSeconds);
         }
 
-        static bool Available(VillagerRoutine v, Camera camera, out ChatterPlace place, out ChatterActivity activity)
+        bool Available(VillagerRoutine v, Camera camera, out ChatterPlace place, out ChatterActivity activity)
         {
             if (!ChatterSchedule.Context(v, out place, out activity)) return false;
-            Vector3 point = camera.WorldToViewportPoint(v.ChatterHead);
+            Vector3 point = camera.WorldToViewportPoint(v.ChatterHead(_settings));
             return point.z > 0 && point.x > 0 && point.x < 1 && point.y > 0 && point.y < 1;
         }
 
@@ -175,7 +210,7 @@ namespace HiddenHarbours.World
                     _b = first ? b : a;
                 }
             }
-            if (_a == null) return;
+            if (_a == null || !_settings.Allows(best)) return;
             ChatterSchedule.Context(_a, out var here, out var activity);
             _topic = ChatterSchedule.Pick(_topics, best, Id(_a), here, activity,
                 clock.HourOfDay, clock.Season, env.Sample().SeaState);

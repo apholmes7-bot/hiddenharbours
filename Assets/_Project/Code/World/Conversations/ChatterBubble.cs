@@ -37,8 +37,12 @@ namespace HiddenHarbours.World
             tail.rectTransform.pivot = new Vector2(0.5f, 0);
             tail.rectTransform.sizeDelta = new Vector2(DialogueBubbleKit.TailWidth, _tailHeight) * DialogueBubbleKit.ArtScale;
 
-            _words = Child<Text>(_panel, "Words");
+            _words = Child<ChatterText>(_panel, "Words");
             BubbleFace.Wear(_words);
+            // The icon is nine rows high, the face eight. Align glyph edges to
+            // whole pixels so point sampling never borrows the next atlas row.
+            _words.rectTransform.anchoredPosition = Vector2.down *
+                ((ChatterArt.Height - HarbourType.GlyphHeight) * DialogueBubbleKit.ArtScale * 0.5f);
             _words.color = art.Ink;
             _words.supportRichText = false;
             _words.alignment = TextAnchor.MiddleCenter;
@@ -69,7 +73,9 @@ namespace HiddenHarbours.World
             if (picture)
             {
                 float cell = 1f / _art.Strip.Length;
-                _icon.uvRect = new Rect(((int)icon - 1) * cell, 0, cell, 1);
+                // Sample just inside the edge texels even during the pop.
+                float inset = cell / (ChatterArt.Width * 8);
+                _icon.uvRect = new Rect(((int)icon - 1) * cell + inset, 0, cell - 2 * inset, 1);
             }
             else _words.text = words;
             int width = picture ? ChatterArt.Width : words.Length * HarbourType.Advance;
@@ -85,7 +91,8 @@ namespace HiddenHarbours.World
             float pop = Mathf.Clamp01(Mathf.Min(elapsed, duration - elapsed) / _art.PopSeconds);
             _root.localScale = Vector3.one * (pixels * units * pop / DialogueBubbleKit.ArtScale);
             Vector3 point = camera.WorldToScreenPoint(head);
-            point.x = Mathf.Round(point.x);
+            float halfWidth = _panel.sizeDelta.x * pixels / (2 * DialogueBubbleKit.ArtScale);
+            point.x = Mathf.Round(point.x - halfWidth) + halfWidth;
             point.y = Mathf.Round(point.y) + DialogueBubbleKit.TailGap * pixels;
             _root.position = camera.ScreenToWorldPoint(point);
         }

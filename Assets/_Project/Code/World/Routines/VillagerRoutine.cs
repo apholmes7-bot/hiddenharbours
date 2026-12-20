@@ -192,8 +192,13 @@ namespace HiddenHarbours.World
         internal bool ChatterVisible => !_away && !_onCrossing && _renderer != null && _renderer.enabled
             && _hold.Phase == ConversationHoldPhase.Idle && Pose.Shelter != RoutineShelter.OutOfSight;
         internal BuildingInterior ChatterInterior => InteriorFor(Pose);
-        internal Vector3 ChatterHead => transform.position + (_talkable != null
-            ? _talkable.BubbleAnchorOffset : Vector3.up * Interactable.DefaultBubbleHeightMetres);
+        internal Vector3 ChatterHead(ChatterSettings settings)
+        {
+            if (_talkable != null && _talkable.BubbleAnchorTransform != transform)
+                return _talkable.BubbleAnchorWorld;
+            bool sitting = Today.DoingAt(Pose.BlockIndex) is NpcSeatedActivityDef;
+            return transform.position + Vector3.up * (sitting ? settings.SeatedHeight : settings.StandingHeight);
+        }
 
         // The routine reapplies its authored stance every Update. Only override a free
         // stance for this frame. Seated and working clips own their own facing.

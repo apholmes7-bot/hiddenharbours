@@ -51,6 +51,28 @@ namespace HiddenHarbours.Tests
         }
 
         [Test]
+        public void LowerDensityOnlyRemovesWindowsAndZeroDisablesAll()
+        {
+            var settings = ScriptableObject.CreateInstance<ChatterSettings>();
+            try
+            {
+                for (int i = 0; i < 100; i++)
+                {
+                    uint key = ChatterSchedule.PairKey(9, i, "a", "b");
+                    settings.Density = 0;
+                    Assert.IsFalse(settings.Allows(key));
+                    settings.Density = 0.3f;
+                    bool sparse = settings.Allows(key);
+                    settings.Density = 0.6f;
+                    if (sparse) Assert.IsTrue(settings.Allows(key));
+                    settings.Density = 1;
+                    Assert.IsTrue(settings.Allows(key));
+                }
+            }
+            finally { Object.DestroyImmediate(settings); }
+        }
+
+        [Test]
         public void TopicsRespectWhereWhenWeatherAndTheOpeningSpeaker()
         {
             var close = Resources.Load<ChatterDef>("Chatter/board");
