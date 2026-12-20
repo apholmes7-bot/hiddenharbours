@@ -119,5 +119,30 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Greater(profile.MoonlightLiftMax, 0.2f,
                 "the ruled lift must be on the asset the game loads, not only in the code");
         }
+
+        // The dawn colour (owner pick A "slate blue", 12-20): 06:00 samples phase 0.23, so the first-light key sits there
+        // and is cool, not the old orange (0.95, 0.66, 0.45) twenty minutes later. Asset and code default agree.
+        [Test]
+        public void TheFirstLightKey_IsSlateBlue_At0600_OnTheAssetAndTheDefault()
+        {
+            var shipped = Resources.Load<DayNightProfile>("DayNightProfile");
+            Assert.IsNotNull(shipped, "the profile must ship - see the test above");
+            var fallback = DayNightProfile.CreateDefault();
+            try
+            {
+                foreach (var profile in new[] { shipped, fallback })
+                {
+                    GradientColorKey dawn = default;
+                    bool found = false;
+                    foreach (GradientColorKey k in profile.SkyTint.colorKeys)
+                        if (Mathf.Abs(k.time - 0.23f) < 1e-3f) { dawn = k; found = true; }
+                    Assert.IsTrue(found, "a sky tint key at 06:00 (phase 0.23)");
+                    Assert.AreEqual(0.94f, dawn.color.r, 1e-3f, "slate blue (r)");
+                    Assert.AreEqual(0.95f, dawn.color.g, 1e-3f, "slate blue (g)");
+                    Assert.AreEqual(1.00f, dawn.color.b, 1e-3f, "slate blue (b)");
+                }
+            }
+            finally { Object.DestroyImmediate(fallback); }
+        }
     }
 }
