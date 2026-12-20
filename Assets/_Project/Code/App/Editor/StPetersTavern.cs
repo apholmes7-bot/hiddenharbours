@@ -1322,14 +1322,10 @@ namespace HiddenHarbours.App.Editor
                     : LoadSprite(p.Sheet.Path, SpriteName(p.Sheet.Stem, p.Facing));
                 sr.sortingOrder = InteriorCatalog.PropSortingOrder;
                 var ysort = go.AddComponent<YSortSprite>();
-                // A floor piece (the rug) is ranked at the floor's far edge: under everything standing on it.
-                if (pieceDef != null && pieceDef.IsFloor)
-                    ysort.SortPivotYOffset = FloorPieceSortY - p.Offset.y;
+                ysort.SortPivotYOffset = SortPivotYOffsetOf(p, pieceDef);
                 if (p.Solid)
                 {
-                    Vector2[] path = pieceDef != null && pieceDef.Colliders.Length > 0
-                        ? Turned(pieceDef.Colliders[0].Points, p.Facing)
-                        : Box(p.Sheet, p.Facing);
+                    Vector2[] path = FootprintOf(p, pieceDef);
                     var col = go.AddComponent<PolygonCollider2D>();
                     col.pathCount = 1;
                     col.SetPath(0, path);
@@ -1374,6 +1370,50 @@ namespace HiddenHarbours.App.Editor
                 glow.SetActive(false);
                 (flat ? flatLit : lit).Add(glow);
             }
+        }
+
+        /// <summary>The walk-blocking footprint of one of the tavern's own pieces, local to it: its piece def's
+        /// collider turned to its facing, else the box its sheet gives.</summary>
+        public static Vector2[] FootprintOf(Piece p, PropPieceDef pieceDef) =>
+            pieceDef != null && pieceDef.Colliders.Length > 0 ? Turned(pieceDef.Colliders[0].Points, p.Facing) : Box(p.Sheet, p.Facing);
+
+        /// <summary>The piece def one of the tavern's own pieces is drawn from (null when its sheet has none).</summary>
+        public static PropPieceDef PieceDefOf(Piece p)
+        {
+            PieceDefRow row = PieceDefRows.FirstOrDefault(r => r.Sheet.Stem == p.Sheet.Stem);
+            return row.Id != null ? AssetDatabase.LoadAssetAtPath<PropPieceDef>(row.AssetPath) : null;
+        }
+
+        /// <summary>Whether a piece is one a body sits on: the room's stools (at the bar, at the round tables, on the stage).</summary>
+        public static bool IsSeat(Piece p) => p.Sheet.Stem == Stool.Stem;
+
+        /// <summary>Whether a piece is a table its seats' sitters sit at: the round tables.</summary>
+        public static bool IsSeatTable(Piece p) => p.Sheet.Stem == RoundTable.Stem;
+
+        /// <summary>The table seat whose sitter sits on the stool <paramref name="p"/>, if any.</summary>
+        public static Seat? SitterOn(Piece p)
+        {
+            foreach (Seat s in Seats)
+                if (StoolOf(s) is Vector2 stool && (stool - p.Offset).sqrMagnitude <= 1e-6f) return s;
+            return null;
+        }
+
+        /// <summary>
+        /// Where one of the tavern's own pieces is ranked on the Y-sort, as an offset from where it stands. A floor
+        /// piece (the rug) at the floor's far edge: under everything standing on it. A sitter between her seat and her
+        /// table (<see cref="HiddenHarbours.Core.SeatSorting"/>): a stool a rung and a margin behind its sitter's feet or its own
+        /// point (a table seat's sitter faces across her table, a stage stool's player sits on its point, a bar stool
+        /// has no sitter), a round table at its footprint's front edge. Anything else at the point it stands on.
+        /// </summary>
+        public static float SortPivotYOffsetOf(Piece p, PropPieceDef pieceDef)
+        {
+            if (pieceDef != null && pieceDef.IsFloor) return FloorPieceSortY - p.Offset.y;
+            if (IsSeat(p))
+                return (SitterOn(p) is Seat s ? HiddenHarbours.Core.SeatSorting.SeatSortY(p.Offset, s.Heading, SeatBehindFeetMetres)
+                                              : HiddenHarbours.Core.SeatSorting.SeatSortY(p.Offset)) - p.Offset.y;
+            if (IsSeatTable(p))
+                return HiddenHarbours.Core.SeatSorting.TableSortY(p.Offset, FootprintOf(p, pieceDef).Min(q => q.y)) - p.Offset.y;
+            return 0f;
         }
 
         /// <summary>Where a floor piece is ranked, from the storey's ground centre: a hand inside the floor's far
