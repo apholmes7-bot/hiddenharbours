@@ -43,7 +43,7 @@ namespace HiddenHarbours.App
         private readonly NpcPotDayDef _def;
         private readonly MooredBoat _hull;
         private readonly IsoCharacterSprite _skipper;
-        private readonly bool _requiredExactFigureState;
+        private readonly bool _requiredExactFigureState, _wasWorkingOnDeck;
         private readonly BoatDeckDef _deck;
         private readonly GameObject _root;
         private readonly SpriteRenderer _inHand;
@@ -113,6 +113,8 @@ namespace HiddenHarbours.App
             {
                 _requiredExactFigureState = _skipper.RequireExactFigureState;
                 _skipper.RequireExactFigureState = true;
+                _wasWorkingOnDeck = _skipper.WorkingOnDeck;
+                _skipper.WorkingOnDeck = true;
             }
             _deck = hull.Visual != null ? hull.Visual.Deck : null;
             _resolvedHull = BoatHullPresenterHost.Resolve(hull.gameObject);
@@ -197,6 +199,7 @@ namespace HiddenHarbours.App
                 _skipper.HoldSpeed(0f);
                 if (_skipper.FigureLoad == _load) _skipper.FigureLoad = null;
                 _skipper.RequireExactFigureState = _requiredExactFigureState;
+                _skipper.WorkingOnDeck = _wasWorkingOnDeck;
             }
         }
 

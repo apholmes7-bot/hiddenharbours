@@ -445,7 +445,7 @@ namespace HiddenHarbours.Art
                 hull.RollPhaseDegrees, stand.FigureDeckBearingDegrees, config.DeckStances.CrewFooting);
             // A motionless berth has no wave clock. Let idle advance (including look samples).
             // A rolling hull still owns the pose while passing through level.
-            bool onRoll = (hull.RollPeakDegrees != 0f || hull.RollDegrees != 0f)
+            bool onRoll = (character.WorkingOnDeck || hull.RollPeakDegrees != 0f || hull.RollDegrees != 0f)
                 && !Rowing && load?.State == null
                 && (stateKey == CharacterSkinStateMap.Balance || stateKey == CharacterSkinStateMap.Idle)
                 && skin.DrawsAsMesh(stancePose.State) && skin.TryGetClip(stancePose.State, out _);
