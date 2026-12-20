@@ -182,6 +182,8 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Assert.IsTrue(opening.TryBegin(), "the arrival would not begin on a fresh save");
             Note($"arrival begun at {Hm(start)}; route {string.Join(" ", System.Linq.Enumerable.Select(opening.Route, p => p.ToString()))}; berth {StPetersArrivalOpening.Berth()}");
+            EnvironmentSample begun = GameServices.Environment.Sample();
+            Note($"tide at the start {begun.TideHeight:F2} m, stream ({begun.CurrentVector.x:F3}, {begun.CurrentVector.y:F3}) m/s");
             string dir = System.IO.Path.Combine(_root, "player-arrival");
             Directory.CreateDirectory(dir);
             Time.captureFramerate = Fps;
