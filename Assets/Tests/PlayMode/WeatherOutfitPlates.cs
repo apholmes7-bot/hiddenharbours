@@ -18,7 +18,7 @@ namespace HiddenHarbours.Tests.PlayMode
     // Staged positions, real cast presenter and game camera. No region edits.
     public class WeatherOutfitPlates
     {
-        sealed class Stand : ICharacterFigureAshoreStand, IFigureShelter
+        class Stand : ICharacterFigureAshoreStand, IFigureShelter
         {
             public IsoCharacterSprite FigureCharacter { get; set; }
             public Transform FigureHull { get; set; }
@@ -29,7 +29,14 @@ namespace HiddenHarbours.Tests.PlayMode
             public CharacterFigurePresenter Presenter => FigureCharacter.GetComponent<CharacterFigurePresenter>();
         }
 
-        sealed class Reading : IAttireWeather
+        sealed class StagedStand : Stand, IAttireWeather
+        {
+            public Reading Weather;
+            public bool Cold => Weather.Cold;
+            public bool Raining => Weather.Raining;
+        }
+
+        sealed class Reading
         {
             public bool Cold { get; set; }
             public bool Raining { get; set; }
@@ -55,7 +62,6 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             if (_stage == null) yield break;
             LocalWeather.Clear();
-            GameServices.AttireWeather = null;
             GameServices.Save = _before;
             Time.timeScale = 1;
             Time.captureFramerate = 0;
@@ -75,7 +81,8 @@ namespace HiddenHarbours.Tests.PlayMode
             sprite.Configure(visual);
             sprite.HoldHeading(heading);
             sprite.HoldSpeed(speed);
-            var stand = new Stand { FigureCharacter = sprite };
+            Stand stand = ashore ? new StagedStand { Weather = _reading } : new Stand();
+            stand.FigureCharacter = sprite;
             CharacterFigurePresentation.Service.Attach(go, stand);
             return stand;
         }
@@ -125,10 +132,10 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest, Timeout(1200000)]
         public IEnumerator CastDoorStreetAndDeck()
         {
+            WharfNightStage.RequireAGraphicsDevice();
             _path = System.Environment.GetEnvironmentVariable("HH_ATTIRE_PATH");
             if (string.IsNullOrEmpty(_path)) Assert.Ignore("Opt-in weather plates");
             Assert.AreNotEqual(Path.GetFullPath(SaveStore.DefaultPath), Path.GetFullPath(SaveStore.ActivePath));
-            WharfNightStage.RequireAGraphicsDevice();
             _before = GameServices.Save;
             _intro = GameServices.OpeningCinematicRunning;
             GameServices.Save = new PlateSave();
@@ -140,7 +147,6 @@ namespace HiddenHarbours.Tests.PlayMode
             InteractionGate.Reset();
             Time.captureFramerate = 60;
             GameServices.Clock.IsPaused = GameServices.Clock.IsHeld = false;
-            GameServices.AttireWeather = _reading;
             var tavern = Object.FindObjectsByType<BuildingInterior>(FindObjectsSortMode.None)
                 .First(b=>b.GetComponent<TavernDoor>());
             Vector2 door = tavern.DoorWorld;
@@ -264,7 +270,6 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 if(j==1)
                 {
-                    GameServices.AttireWeather=null;
                     LocalWeather.SetSquall(new LocalSquall(0,Vector2.right,0,0,Color.white,1,new Vector2(1.6f,1.5f)));
                 }
                 hand.FigureDeckBearingDegrees=j==2?140:90;

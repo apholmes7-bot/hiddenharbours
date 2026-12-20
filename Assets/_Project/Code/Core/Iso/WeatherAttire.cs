@@ -2,7 +2,7 @@ namespace HiddenHarbours.Core
 {
     public enum WeatherOutfit { Ordinary, Winter, Rain }
 
-    /// <summary>A regional snow or weather service can supply this reading instead.</summary>
+    /// <summary>A figure stand can supply its local weather in place of the calendar reading.</summary>
     public interface IAttireWeather
     {
         bool Cold { get; }
@@ -28,7 +28,7 @@ namespace HiddenHarbours.Core
         public static WeatherOutfit Choose(bool indoors, IAttireWeather weather = null)
         {
             if (indoors) return WeatherOutfit.Ordinary;
-            weather ??= GameServices.AttireWeather ?? Default;
+            weather ??= Default;
             if (weather.Raining) return WeatherOutfit.Rain;
             return weather.Cold ? WeatherOutfit.Winter : WeatherOutfit.Ordinary;
         }

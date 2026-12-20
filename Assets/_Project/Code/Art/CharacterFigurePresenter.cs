@@ -483,7 +483,7 @@ namespace HiddenHarbours.Art
                 life.Rowing = true;
                 life.Row = row;
             }
-            _figure.Dress(WeatherAttire.Choose(false));
+            _figure.Dress(WeatherAttire.Choose(false, stand as IAttireWeather));
             if (!_figure.SetPose(stateKey, frame, life))
             {
                 _refusalKey = stateKey;
@@ -677,7 +677,8 @@ namespace HiddenHarbours.Art
                 _workProp = null;
             }
             BlendBeatClipChange(inBeat, stateKey, now, config, ref life);
-            _ashoreFigure.Dress(WeatherAttire.Choose(stand is IFigureShelter shelter && shelter.Indoors));
+            _ashoreFigure.Dress(WeatherAttire.Choose(stand is IFigureShelter shelter && shelter.Indoors,
+                stand as IAttireWeather));
             if (!_ashoreFigure.SetPose(stateKey, frame, life))
             {
                 _refusalKey = stateKey;
