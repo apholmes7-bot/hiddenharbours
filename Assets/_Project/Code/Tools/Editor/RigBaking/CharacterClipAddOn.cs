@@ -46,6 +46,14 @@ namespace HiddenHarbours.Tools.RigBaking
             "CharacterIso12.TAVERN.clips",
             "CharacterIso12.TAVERN.clips");
 
+        // The player and the original cast use the same skeleton and intent API on 10.3.
+        public static readonly CharacterClipAddOn Keyed10 = new CharacterClipAddOn(
+            "rig10-deck",
+            "docs/art/rigs/character/rig12/Art/characterIsoRig12.keyed.js",
+            "typeof CharacterIso10.KEYED==='object'",
+            "CharacterIso10.KEYED.clips",
+            "CharacterIso10.KEYED.clips.filter(n => /^(deck|ladderUp)/.test(n))");
+
         public static readonly CharacterClipAddOn Keyed12 = new CharacterClipAddOn(
             "rig12-keyed",
             "docs/art/rigs/character/rig12/Art/characterIsoRig12.keyed.js",

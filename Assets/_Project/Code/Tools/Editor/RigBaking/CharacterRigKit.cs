@@ -31,7 +31,7 @@ namespace HiddenHarbours.Tools.RigBaking
         /// exports <c>TOL</c>, <c>DITHER</c>, <c>INK</c> and <c>AIM</c> (<see cref="ExportsNumbers"/>).</summary>
         public static readonly CharacterRigKit Rig10 = new CharacterRigKit(
             "characterRig10", "characterIsoRig10", "10.3", 10, "v10", "CAST10", faceMarks: true,
-            exportsNumbers: true, clipAddOns: new[] { CharacterClipAddOn.Stow10 });
+            exportsNumbers: true, clipAddOns: new[] { CharacterClipAddOn.Stow10, CharacterClipAddOn.Keyed10 });
 
         /// <summary>Rig 11.0: the next-iteration proposal (2026-11-11), a copy of rig 10.3 with a key
         /// that leans left, a larger head and hands and a higher tone gain. It is no one's live rig:

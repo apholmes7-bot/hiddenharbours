@@ -518,7 +518,44 @@
         I.meta = Object.assign({}, I.meta, { keyed: spec.name, t }); if (spec.rise != null) I.pins.climb = { rise: +(spec.rise * t).toFixed(4), perLoop: spec.rise };
       };
     }
-    for (const spec of tables) lib.POSES[spec.name] = keyedPose(spec);
+    const ITEM_KINDS = {
+      crate: { shape: 'box', half: [0.25, 0.20, 0.175], mat: 'crate', top: 'crateTop', label: 'a fish crate, 0.50 m wide (x) x 0.40 deep (y) x 0.35 tall (z)' },
+      parcel: { shape: 'box', half: [0.15, 0.11, 0.12], mat: 'sack', top: 'sackTop', label: 'a store parcel / small sack, 0.30 wide x 0.22 deep x 0.24 tall' },
+      pail: { shape: 'pail', r: 0.12, h: 0.26, bail: 0.12, mat: 'pail', label: 'a pail, radius 0.12, 0.26 tall; its bail rises 0.12 above the rim to the hand' },
+    };
+    const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const nrm = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+    const colsOf = (R) => [[R[0], R[3], R[6]], [R[1], R[4], R[7]], [R[2], R[5], R[8]]];
+    const onAxes = (ax, v) => [ax[0][0] * v[0] + ax[1][0] * v[1] + ax[2][0] * v[2], ax[0][1] * v[0] + ax[1][1] * v[1] + ax[2][1] * v[2], ax[0][2] * v[0] + ax[1][2] * v[1] + ax[2][2] * v[2]];
+    function eulAxes(yaw, pitch, roll) { const D = Math.PI / 180, y = -yaw * D, p = -pitch * D, r = roll * D;
+      const Rz = [[Math.cos(y), Math.sin(y), 0], [-Math.sin(y), Math.cos(y), 0], [0, 0, 1]], Rx = (v) => [v[0], v[1] * Math.cos(p) - v[2] * Math.sin(p), v[1] * Math.sin(p) + v[2] * Math.cos(p)], Ry = (v) => [v[0] * Math.cos(r) + v[2] * Math.sin(r), v[1], -v[0] * Math.sin(r) + v[2] * Math.cos(r)];
+      /* the axes of Rz(-yaw) Rx(-pitch) Ry(roll), as columns */ return [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map((e) => onAxes(Rz, Rx(Ry(e)))); }
+    /* the hold at t: the latest key at or before t; between two consecutive keys of the SAME kind (both->both, the same hand->hand) the
+       offsets ease from one to the next (a regrip, the item sliding in the hands); a change of kind is instant */
+    function holdAt(it, t) { const K = it.keys; let i = 0; for (let k = 0; k < K.length; k++) if (t >= K[k][0] - 1e-9) i = k; const h = K[i][1];
+      if (t < K[0][0]) return K[0][1]; if (i + 1 >= K.length) return h; const n = K[i + 1][1], f = sm((t - K[i][0]) / ((K[i + 1][0] - K[i][0]) || 1e-9));
+      if (h.both && n.both) return { both: vlerp(h.both, n.both, f) };
+      if (h.hand && n.hand && h.hand === n.hand) return { hand: h.hand, at: vlerp(h.at || [0, 0, 0], n.at || [0, 0, 0], f), rot: vlerp(h.rot || [0, 0, 0], n.rot || [0, 0, 0], f) };
+      if (h.ground && n.ground) return { ground: vlerp(h.ground, n.ground, f), yaw: (h.yaw || 0) + ((n.yaw || 0) - (h.yaw || 0)) * f, touch: h.touch };
+      return h; }
+    const halfZ = (K) => K.shape === 'pail' ? K.h / 2 : K.half[2];
+    /* the item's pose this frame: centre c and axes ax (three unit columns), and which palms hold it */
+    function itemPose(kind, h, P, S, B) { const K = ITEM_KINDS[kind];
+      if (h.both) { const L = P.handL, R = P.handR, ex = nrm(vsub(R, L)), ey = nrm(cross([0, 0, 1], ex)), ez = cross(ex, ey), mid = vlerp(L, R, 0.5);
+        return { c: vadd(mid, onAxes([ex, ey, ez], h.both)), ax: [ex, ey, ez], palms: ['L', 'R'], hold: 'both' }; }
+      if (h.hand) { const Rc = colsOf(S.W[B.sk.ix.chest].R), palm = P['hand' + h.hand], loc = h.rot ? eulAxes(h.rot[0], h.rot[1], h.rot[2]) : [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+        return { c: vadd(palm, onAxes(Rc, h.at || [0, 0, 0])), ax: loc.map((a) => onAxes(Rc, a)), palms: [h.hand], hold: 'hand' + h.hand }; }
+      if (h.bail) { const palm = P['hand' + h.bail]; return { c: vsub(palm, [0, 0, K.bail + K.h / 2]), ax: [[1, 0, 0], [0, 1, 0], [0, 0, 1]], palms: [], bailPalm: palm, hold: 'bail' + h.bail }; }
+      const g = h.ground, ax = eulAxes(h.yaw || 0, 0, 0); return { c: vadd(g, [0, 0, halfZ(K)]), ax, palms: (h.touch || []).filter((s) => s === 'L' || s === 'R'), hold: 'ground' }; }
+    for (const spec of tables) {
+      lib.POSES[spec.name] = keyedPose(spec);
+      if (!/^(carry|crate)/.test(spec.name)) continue;
+      const [kind, track] = Object.entries(spec.props)[0];
+      lib.POST[spec.name] = (S, P) => {
+        const hold = holdAt(track, S.I.meta.t);
+        P.load = itemPose(kind, hold, P, S, S.B);
+      };
+    }
     return lib;
   });
-})(globalThis.CharacterIso12);
+})(globalThis.CharacterIso12 || globalThis.CharacterIso10);
