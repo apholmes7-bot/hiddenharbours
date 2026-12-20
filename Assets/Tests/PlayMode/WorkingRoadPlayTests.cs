@@ -28,6 +28,45 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator MorningFishMarketDelivery()
+        {
+            WharfNightStage.RequireAGraphicsDevice();
+            _dir = System.Environment.GetEnvironmentVariable("HH_ROAD_PROOF");
+            _stage = new WharfNightStage("NineMileCreek", _dir ?? "FishMarket");
+            yield return _stage.Load();
+            var truck = GameObject.Find("vehicle.nmc_lot_e");
+            var trip = truck.GetComponent<ScheduledTrip>();
+            Assert.True(trip.Trip.HasDelivery);
+            var times = trip.Trip;
+            yield return _stage.SetNight(times.WalkToTailHour);
+            var counter = trip.Pose.DriverPosition;
+            Vector2 centre = (counter + trip.Pose.MachinePosition) * 0.5f;
+            yield return _stage.FrameOn(centre);
+            var load = truck.transform.Find("Delivery").GetComponent<SpriteRenderer>();
+            var driver = GameObject.Find("WendellArsenault").transform;
+            Assert.IsNotNull(load.sprite);
+            Assert.AreEqual(VehicleTripPlan.LegRestAtDestination, trip.Pose.LegIndex);
+            Vector2 bed = load.transform.position;
+            load.forceRenderingOff = true;
+            yield return Plate("08-market");
+            load.forceRenderingOff = false;
+            yield return Plate("09-arrived");
+            float[] steps = { times.LiftHour, (times.LeaveTailHour + times.SetDownHour) / 2, times.SetDownHour + 0.02f };
+            for (int i = 0; i < steps.Length; i++)
+            {
+                yield return _stage.SetNight(steps[i]);
+                yield return _stage.ReFrameOn(centre);
+                yield return Plate((10 + i) + "-unload");
+                if (i == 1)
+                {
+                    Assert.Less(Vector2.Distance(driver.position, load.transform.position), 1f);
+                    Assert.Greater(Vector2.Distance(load.transform.position, bed), 1f);
+                }
+            }
+            Assert.Less(Vector2.Distance(load.transform.position, counter + times.CounterOffset), 0.05f);
+        }
+
+        [UnityTest]
         public IEnumerator BorrowFlatbedAtTruckPark()
         {
             WharfNightStage.RequireAGraphicsDevice();

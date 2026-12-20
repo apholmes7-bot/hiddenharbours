@@ -373628,7 +373628,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10994d861da992846929b5edf8c40f44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
-  _vehicle: {fileID: 11400000, guid: 44b1877c02967b34fa43964bbb98a772, type: 2}
+  _vehicle: {fileID: 11400000, guid: 764b27492bb0f014e9187472dab7164f, type: 2}
   _drivable: 1
 --- !u!1 &825696571
 GameObject:
@@ -382096,7 +382096,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01e0d2be484a43840b04c50cc27e1304, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.VehicleController
-  _vehicle: {fileID: 11400000, guid: 44b1877c02967b34fa43964bbb98a772, type: 2}
+  _vehicle: {fileID: 11400000, guid: 764b27492bb0f014e9187472dab7164f, type: 2}
 --- !u!114 &1285172395
 MonoBehaviour:
   m_ObjectHideFlags: 0

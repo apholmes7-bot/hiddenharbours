@@ -39,13 +39,13 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheBuyerOwnsTheExisting2500_AndTheDuallyKeepsHerSeparateBay()
+        public void TheBuyerUsesTheWorkingPickup_AndTheDuallyKeepsHerSeparateBay()
         {
             var scene = Scene();
             Doc buyer = Named(scene, "vehicle.nmc_lot_e");
             var machine = scene.ComponentsOf(buyer).Single(d => d.IsScript("HiddenHarbours.Vehicles.ParkedVehicle"));
             var trip = scene.ComponentsOf(buyer).Single(d => d.IsScript("HiddenHarbours.Vehicles.ScheduledTrip"));
-            StringAssert.Contains(AssetDatabase.AssetPathToGUID("Assets/_Project/Data/Vehicles/Modern2500.asset"), machine.Field("_vehicle"));
+            StringAssert.Contains(AssetDatabase.AssetPathToGUID("Assets/_Project/Data/Vehicles/banks_pickup_regular_long.asset"), machine.Field("_vehicle"));
             Assert.That(trip.FieldRef("_machine"), Is.EqualTo(machine.FileId));
             StringAssert.Contains(AssetDatabase.AssetPathToGUID("Assets/_Project/Data/Vehicles/Trips/FishBuyerRun.asset"), trip.Field("_trip"));
             Doc driver = Named(scene, NineMileCreekTrips.FishBuyerAssetName);
@@ -67,7 +67,7 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (var truck in new[]
             {
                 (name: NineMileCreekTruckPark.TruckName, width: 2.72f, length: 6.76f),
-                (name: "vehicle.nmc_lot_e", width: 2.24f, length: 6.62f),
+                (name: "vehicle.nmc_lot_e", width: 2.11f, length: 5.428f),
                 (name: "vehicle.nmc_lot_a", width: 2.41f, length: 6.92f),
             })
             {
@@ -80,7 +80,7 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
-        [TestCase("Modern350"), TestCase("Modern2500"), TestCase("Modern3500")]
+        [TestCase("banks_pickup_regular_long"), TestCase("Modern350"), TestCase("Modern2500"), TestCase("Modern3500")]
         public void EachAssignedModel_HasUsableDrivingAndItsPublishedDoor(string model)
         {
             var def = AssetDatabase.LoadAssetAtPath<VehicleDef>("Assets/_Project/Data/Vehicles/" + model + ".asset");

@@ -22,3 +22,11 @@ MonoBehaviour:
   ReturnDepartureHour: 20.5
   CruiseMetresPerSecond: 7
   WalkMetresPerSecond: 1.4
+  DeliveryLoad: {fileID: -5153473956015470704, guid: c9d6db2e0046eef46579c9e3311569d9, type: 3}
+  WalkToTailHour: 8
+  LiftHour: 8.2
+  LeaveTailHour: 8.25
+  SetDownHour: 8.45
+  CounterOffset: {x: -0.8, y: 0.15}
+  TailClearance: 0.55
+  CarryHeight: 0.7

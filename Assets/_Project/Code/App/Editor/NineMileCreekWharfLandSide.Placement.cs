@@ -25,7 +25,7 @@ namespace HiddenHarbours.App.Editor
         public const string BuyerRunRowId = "vehicle.nmc_lot_e";
         static readonly Dictionary<string, string> ParkedPickupModels = new Dictionary<string, string>(StringComparer.Ordinal)
         {
-            ["vehicle.nmc_lot_e"] = "Modern2500",
+            ["vehicle.nmc_lot_e"] = "banks_pickup_regular_long",
             ["vehicle.nmc_lot_a"] = "Modern350",
             ["vehicle.nmc_lot_c"] = "Modern3500",
             ["vehicle.nmc_pickup_leo"] = "Modern350",
