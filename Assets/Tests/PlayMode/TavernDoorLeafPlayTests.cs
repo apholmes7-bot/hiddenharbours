@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using HiddenHarbours.App.Editor;
+using HiddenHarbours.Art;
 using HiddenHarbours.Core;
 using HiddenHarbours.World;
 using NUnit.Framework;
@@ -61,7 +62,9 @@ namespace HiddenHarbours.Tests.PlayMode
             EventBus.Subscribe(_hear);
             yield return null;
             Assert.That(door.Openness, Is.EqualTo(0f), "shut with nobody at it");
-            var canopy = _tavern.transform.Find("Door canopy").GetComponent<SpriteRenderer>();
+            var canopy = CheckFrontage("Door canopy", door.Def.CanopyPixels);
+            var lamp = CheckFrontage("Door fixture", door.Def.FrontFixturePixels);
+            Assert.IsTrue(lamp.enabled);
             Assert.IsTrue(canopy.enabled);
             Assert.That(door.Leaf.enabled, Is.False);
 
@@ -83,6 +86,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(playerIn, Is.GreaterThanOrEqualTo(0.99f), "open as the player crosses, going in");
             Assert.That(building.IsInside, Is.True, "the building took him in");
             Assert.That(door.Leaf.enabled, Is.False, "no leaf over the room's cutaway");
+            Assert.IsFalse(lamp.enabled);
             Assert.IsFalse(canopy.enabled, "the porch clears the inside view");
 
             // Both out again, the villager first: someone leaving opens it too.
@@ -105,6 +109,36 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.Ignore("edit-time only");
             yield break;
 #endif
+        }
+
+        Renderer CheckFrontage(string label, RectInt crop)
+        {
+            var shell = _tavern.GetComponent<SpriteRenderer>();
+            var detail = _tavern.transform.Find(label).GetComponent<MeshRenderer>();
+            Assert.AreSame(shell.sharedMaterial, detail.sharedMaterial, label);
+            var source = new MaterialPropertyBlock();
+            var copy = new MaterialPropertyBlock();
+            shell.GetPropertyBlock(source);
+            detail.GetPropertyBlock(copy);
+            Assert.AreSame(shell.sprite.texture, copy.GetTexture("_MainTex"), label);
+            foreach (string key in new[] { SpriteLightBinding.MaskProperty, SpriteLightBinding.NormalProperty,
+                                           SpriteLightBinding.EmitProperty })
+            {
+                Assert.IsNotNull(source.GetTexture(key), key);
+                Assert.AreSame(source.GetTexture(key), copy.GetTexture(key), label + " " + key);
+            }
+            Assert.AreEqual(1f, copy.GetFloat(SpriteLightBinding.ChannelsProperty), label);
+            Assert.AreEqual(1f, copy.GetFloat(SpriteLightBinding.EmitChannelsProperty), label);
+            var mesh = detail.GetComponent<MeshFilter>().sharedMesh;
+            var size = new Vector2(shell.sprite.texture.width, shell.sprite.texture.height);
+            for (int i = 0; i < 4; i++)
+            {
+                var pixel = (Vector2)mesh.vertices[i] * shell.sprite.pixelsPerUnit + shell.sprite.pivot;
+                Assert.That(pixel.x, Is.EqualTo(i < 2 ? crop.xMin : crop.xMax).Within(0.001f));
+                Assert.That(pixel.y, Is.EqualTo(i == 0 || i == 3 ? crop.yMin : crop.yMax).Within(0.001f));
+                Assert.Less(Vector2.Distance(Vector2.Scale(mesh.uv[i], size), shell.sprite.rect.position + pixel), 0.001f);
+            }
+            return detail;
         }
 
         static Vector3 OutOf(BuildingInterior building, float along)

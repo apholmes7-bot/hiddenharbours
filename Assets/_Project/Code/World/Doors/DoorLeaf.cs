@@ -108,6 +108,9 @@ namespace HiddenHarbours.World
 
         private void OnDisable()
         {
+            _frontageBound = false;
+            if (_canopy != null) _canopy.enabled = false;
+            if (_fixture != null) _fixture.enabled = false;
             if (_swing.IsOpen) EventBus.Publish(new DoorLeafSwung(_buildingId, DoorPoint, false));
             _swing.Reset();
             Show();
@@ -127,6 +130,7 @@ namespace HiddenHarbours.World
         {
             Bind();
             if (_def == null || _building == null) return DoorSwing.Edge.None;
+            ShowFrontage();
             DoorCall call = Gather(dt);
             DoorSwing.Edge edge = _swing.Step(dt, call, _def);
             if (edge == DoorSwing.Edge.BeganOpening) EventBus.Publish(new DoorLeafSwung(_buildingId, DoorPoint, true));
@@ -192,7 +196,10 @@ namespace HiddenHarbours.World
                 call.SoonestArrivalSeconds = Mathf.Min(call.SoonestArrivalSeconds, distance / speed);
         }
 
-        private SpriteRenderer _canopy, _fixture;
+        private MeshRenderer _canopy, _fixture;
+        private MaterialPropertyBlock _frontage;
+        private Color _frontageTint;
+        private bool _frontageBound;
 
         /// <summary>The overhang covers heads all the way out to the front of the doorway sweep.</summary>
         public static int CanopyOrder(float thresholdY, float sweepOut) =>
@@ -206,6 +213,8 @@ namespace HiddenHarbours.World
             return EffectSorting.BandOrderAt(shell.transform.TransformPoint(0f, foot, 0f).y);
         }
 
+        // Bind on the first tick after all OnEnable calls, so the shell has published its
+        // light sheets regardless of component order. Reuse the same block for both crops.
         private void ShowFrontage()
         {
             if (!Application.isPlaying || _def == null || _shell == null || _shell.sprite == null) return;
@@ -214,32 +223,50 @@ namespace HiddenHarbours.World
                 _canopy = Detail("Door canopy", roof, CanopyOrder(DoorPoint.y, _def.SweepOutMetres));
             if (_fixture == null && fixture.width > 0 && fixture.height > 0)
                 _fixture = Detail("Door fixture", fixture, FixtureOrder(_shell, fixture));
+            if (_canopy == null && _fixture == null) return;
 
             bool outside = isActiveAndEnabled && _shell.enabled && !_shell.forceRenderingOff;
-            ShowDetail(_canopy, outside);
-            ShowDetail(_fixture, outside);
+            if (_canopy != null) _canopy.enabled = outside;
+            if (_fixture != null) _fixture.enabled = outside;
+            if (!outside || (_frontageBound && _frontageTint == _shell.color)) return;
+
+            _frontage ??= new MaterialPropertyBlock();
+            _shell.GetPropertyBlock(_frontage);
+            _frontage.SetTexture("_MainTex", _shell.sprite.texture);
+            _frontageTint = _shell.color;
+            _frontage.SetColor("_Color", _shell.sharedMaterial.GetColor("_Color") * _frontageTint);
+            if (_canopy != null) _canopy.SetPropertyBlock(_frontage);
+            if (_fixture != null) _fixture.SetPropertyBlock(_frontage);
+            _frontageBound = true;
         }
 
-        private void ShowDetail(SpriteRenderer detail, bool outside)
-        {
-            if (detail == null) return;
-            if (detail.enabled != outside) detail.enabled = outside;
-            if (detail.color != _shell.color) detail.color = _shell.color;
-        }
-
-        // Keep the shell pivot, texture and secondary maps. The original casts the sole shadow.
-        private SpriteRenderer Detail(string label, RectInt area, int order)
+        // One house sprite owns the lighting and casts the shadow. Redraw only the two
+        // independently sorted quads, using the same cell coordinates on all four sheets.
+        private MeshRenderer Detail(string label, RectInt area, int order)
         {
             var part = new GameObject(label) { layer = _shell.gameObject.layer };
             part.transform.SetParent(_shell.transform, false);
-            var sprite = Instantiate(_shell.sprite);
-            sprite.OverrideGeometry(new[]
+            Sprite cell = _shell.sprite;
+            Vector2 origin = cell.rect.position;
+            Vector2 scale = new Vector2(1f / cell.texture.width, 1f / cell.texture.height);
+            var uv = new Vector2[4];
+            var vertices = new Vector3[4];
+            void Corner(int index, float x, float y)
             {
-                new Vector2(area.xMin, area.yMin), new Vector2(area.xMin, area.yMax),
-                new Vector2(area.xMax, area.yMax), new Vector2(area.xMax, area.yMin)
-            }, new ushort[] { 0, 1, 2, 0, 2, 3 });
-            var draw = part.AddComponent<SpriteRenderer>();
-            draw.sprite = sprite;
+                var pixel = new Vector2(x, y);
+                vertices[index] = (pixel - cell.pivot) / cell.pixelsPerUnit;
+                uv[index] = Vector2.Scale(origin + pixel, scale);
+            }
+            Corner(0, area.xMin, area.yMin);
+            Corner(1, area.xMin, area.yMax);
+            Corner(2, area.xMax, area.yMax);
+            Corner(3, area.xMax, area.yMin);
+            part.AddComponent<MeshFilter>().sharedMesh = new Mesh
+            {
+                name = label, vertices = vertices, uv = uv, triangles = new[] { 0, 1, 2, 0, 2, 3 }
+            };
+            var draw = part.AddComponent<MeshRenderer>();
+            draw.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             draw.sharedMaterial = _shell.sharedMaterial;
             draw.sortingLayerID = _shell.sortingLayerID;
             draw.sortingOrder = order;
@@ -252,17 +279,16 @@ namespace HiddenHarbours.World
             Release(_fixture);
         }
 
-        private static void Release(SpriteRenderer detail)
+        private static void Release(MeshRenderer detail)
         {
             if (detail == null) return;
-            Destroy(detail.sprite);
+            Destroy(detail.GetComponent<MeshFilter>().sharedMesh);
             Destroy(detail.gameObject);
         }
 
         // Draw the state: the open picture over the shell, or nothing (the shell's own shut door); the light through it.
         private void Show()
         {
-            ShowFrontage();
             int frame = _frames != null ? DoorSwing.FrameFor(_swing.Openness, _frames.Length) : -1;
             Frame = frame;
             if (_leaf != null)
