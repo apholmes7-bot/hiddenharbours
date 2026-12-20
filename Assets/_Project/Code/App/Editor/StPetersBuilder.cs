@@ -1408,11 +1408,7 @@ namespace HiddenHarbours.App.Editor
             // Nulls are FILTERED, not tolerated: a missing asset would otherwise be a dead rung he cycles
             // into. The picker is NOT the fleet: being on it sells nothing.
             //
-            // The punts are the one nuance. boat.punt is NOT a dev-only hull — she is a REAL purchasable M1
-            // boat (PuntOffer, ₲1800) and lives in OwnedFleet's registry; she rides the picker so her new iso
-            // skin can be felt against the others, not because the picker owns her. Her upgraded engine
-            // (boat.punt_upgraded) is a picker rung ONLY: deliberately no ShipwrightOffer, because a
-            // purchasable engine upgrade is real economy work nobody has asked for (rule 8).
+            // Both punts are sold at the yard. The registered Punt links its upgraded variant by data.
             //
             // ⚠️ EVERY "TAILS THE CYCLE / position N" CLAIM BELOW IS HISTORICAL. Each paragraph records
             // why a hull was ADDED and where she landed AT THE TIME she arrived, and each of the Cape, the
