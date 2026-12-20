@@ -56,6 +56,7 @@ Shader "HiddenHarbours/RoomAmbient"
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
+                float2 worldXY : TEXCOORD1;
                 float2 uv : TEXCOORD0;
             };
 
@@ -65,6 +66,8 @@ Shader "HiddenHarbours/RoomAmbient"
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;
                 float4 _RoomFactor;
+                float4 _StagePool;
+                float4 _StageLift;
                 float _Cutoff;
             CBUFFER_END
 
@@ -73,6 +76,7 @@ Shader "HiddenHarbours/RoomAmbient"
                 Varyings OUT;
                 OUT.positionCS = GetVertexPositionInputs(IN.positionOS).positionCS;
                 OUT.uv = IN.uv;
+                OUT.worldXY = GetVertexPositionInputs(IN.positionOS).positionWS.xy;
                 return OUT;
             }
 
@@ -80,7 +84,13 @@ Shader "HiddenHarbours/RoomAmbient"
             {
                 half a = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv).a;
                 clip(a - _Cutoff);   // the same cut the lamp pools take "inside the room" by
-                return half4(_RoomFactor.rgb, 1.0);
+                float3 factor = _RoomFactor.rgb;
+                if (_StagePool.z > 0.0)
+                {
+                    float2 offset = (IN.worldXY - _StagePool.xy) / _StagePool.zw;
+                    factor *= 1.0 + _StageLift.rgb * (1.0 - smoothstep(0.0, 1.0, dot(offset, offset)));
+                }
+                return half4(factor, 1.0);
             }
             ENDHLSL
         }

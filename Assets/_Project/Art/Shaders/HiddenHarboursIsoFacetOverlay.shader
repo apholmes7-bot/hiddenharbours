@@ -109,6 +109,12 @@ Shader "HiddenHarbours/IsoFacetOverlay"
             Texture2D<float>  _HHHullDepthTex;
             float  _HHHullDepthLive;
             float4 _HHLampHullPlane;     // h = y*P.y + z*P.z + P.w (LightMath.HullHeightPlane); all 0 = no sea frame
+            // Ashore figures only. RGB is warm fill and W follows the room's lamp gate.
+            float4 _HHRoomFigure;
+            float4 _HHRoomFoot;
+            TEXTURE2D(_HHRoomSheet);
+            SAMPLER(sampler_HHRoomSheet);
+
             float  _HHLampFaceCount;     // pools this frame whose faces are lit here (0 = none)
             float  _HHLampFaceScale;     // how far up the screen one metre of height draws (IsoGround.HeightScale)
             float4 _HHLampFaceColor[HH_LAMP_FACE_MAX];   // rgb colour, a gain ceiling (the pool's _PoolColor)
@@ -487,7 +493,15 @@ Shader "HiddenHarbours/IsoFacetOverlay"
                 clip(HHIsThisHull(c.a) ? 1.0 : -1.0);
                 clip(c.a - 0.5 / 255.0);
                 // Her faces, lit by the lamps that reach her (see HHLampFaceRatio). 1 by day and with no pool.
-                c.rgb *= HHLampFaceRatio(i.worldXY, stepX, stepY, p, hullIdAtPixel);
+                // A native figure carries a mesh id, a magnified one normally has empty floor beneath.
+                // Let both take the room's projected pools once. The hull ratio divides by outdoor gain.
+                float room = _HHRoomFigure.w;
+                if (room > 0.0 && SAMPLE_TEXTURE2D_LOD(_HHRoomSheet, sampler_HHRoomSheet, _HHRoomFoot.xy, 0).a < _HHRoomFoot.z)
+                    room = 0.0;
+                if (room < 1.0)
+                    c.rgb *= lerp(HHLampFaceRatio(i.worldXY, stepX, stepY, p, hullIdAtPixel), 1.0, room);
+                if (room > 0.0)
+                    c.rgb += room * _HHRoomFigure.rgb * c.rgb * saturate(1.0 - c.rgb);
                 // Her own lamps' light on her faces, her fittings, her gear and her crew, ADDED (see HHBoatGlowAdd).
                 // A figure takes the light the deck at its feet takes (see HHFigureFoot).
                 int2 footP;
