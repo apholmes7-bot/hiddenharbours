@@ -88,6 +88,11 @@ namespace HiddenHarbours.Art
         private static bool _installed;
         private Sprite _flake;
         private SpriteRenderer _veil;
+#if UNITY_EDITOR
+        public static SnowKind? PreviewKind { get; set; }
+        public SnowKind CurrentKind { get; private set; }
+        public int FlakeCount => _snowCount;
+#endif
         private int _snowCount;
         private Vector2 _lastCenter;
         private float _snowTime;
@@ -156,7 +161,13 @@ namespace HiddenHarbours.Art
         private void Tick(float dt)
         {
             Camera cam = AmbientGlobals.ResolveCamera();
-            if (cam == null) { HideAll(); VisibleRain.Report(0f); return; }
+            if (cam == null)
+            {
+                if (_snowCount > 0) ClearSnow();
+                else HideAll();
+                VisibleRain.Report(0f);
+                return;
+            }
             Vector2 center = cam.transform.position;
 
             // --- shared signals (read-only) ---
@@ -187,6 +198,10 @@ namespace HiddenHarbours.Art
             var snow = GameServices.SnowToday;
             var look = GameServices.Config != null ? GameServices.Config.Snowfall : SnowfallSettings.Default;
             var kind = AmbientParticleMath.SnowMode(snow, intensity, windMs.magnitude, look);
+#if UNITY_EDITOR
+            kind = PreviewKind ?? kind;
+            CurrentKind = kind;
+#endif
             if (kind != SnowKind.None)
             {
                 VisibleRain.Report(0f);
