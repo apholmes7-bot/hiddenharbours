@@ -16,6 +16,12 @@ MonoBehaviour:
   DisplayName: Island freight box
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 9f570144312ecc641bb683dbd4c3dfd7, type: 2}
+  CargoSpot: {x: -0.48, y: -4.007, z: 1.1}
+  CargoKinds:
+  - container.lobster_crate
+  - container.fish_tray
+  - container.clam_tote
+  CoveredCargo: 1
   PaintSchemes:
   - {fileID: 11400000, guid: 373b98ee7940584e3caf679b1ec797a5, type: 2}
   - {fileID: 11400000, guid: 4b12543c1a8ae3a12558f611a8bcb1f3, type: 2}

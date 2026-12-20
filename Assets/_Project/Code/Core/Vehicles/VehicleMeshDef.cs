@@ -147,6 +147,8 @@ namespace HiddenHarbours.Core
         public float HeadlightRange = 8f;
         public float HeadlightHalfAngle = 19f;
         public float TailGlowRange = 0.45f;
+        public float HeadlightIntensity = 0.24f;
+        public float TailIntensity = 0.6f;
 
         [Tooltip("Peak steer of the INNER front wheel at full lock, degrees (the rig's STEER_MAX).")]
         [Min(0f)] public float MaxInnerSteerDegrees;

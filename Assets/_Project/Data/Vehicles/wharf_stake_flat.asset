@@ -16,6 +16,12 @@ MonoBehaviour:
   DisplayName: Wharf stake truck
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: bd4f7e65fe8a9c346ba0ba7f292c2a8c, type: 2}
+  CargoSpot: {x: -0.48, y: -3.285, z: 1.14}
+  CargoKinds:
+  - container.lobster_crate
+  - container.fish_tray
+  - container.clam_tote
+  CoveredCargo: 0
   PaintSchemes:
   - {fileID: 11400000, guid: 2a52718d2e02227b7d97aa0289cf245c, type: 2}
   - {fileID: 11400000, guid: 73d5bcbeda6b1ca2873b04d711b9177e, type: 2}

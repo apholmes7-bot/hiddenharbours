@@ -16,6 +16,12 @@ MonoBehaviour:
   DisplayName: Low roof panel van
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 2d823d7180912fc4692ca08909923853, type: 2}
+  CargoSpot: {x: 0, y: -1.666, z: 0.585}
+  CargoKinds:
+  - container.lobster_crate
+  - container.fish_tray
+  - container.clam_tote
+  CoveredCargo: 1
   PaintSchemes:
   - {fileID: 11400000, guid: 7adbb13453fb54eca1d1f663c9a4f9d6, type: 2}
   - {fileID: 11400000, guid: 524b7c1a7ed3a96a5346829953a298ab, type: 2}

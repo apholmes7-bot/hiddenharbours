@@ -16,6 +16,12 @@ MonoBehaviour:
   DisplayName: Fish buyer reefer
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: f75c264b3db6a864ba86fe2a46087bbc, type: 2}
+  CargoSpot: {x: -0.48, y: -4.007, z: 1.16}
+  CargoKinds:
+  - container.lobster_crate
+  - container.fish_tray
+  - container.clam_tote
+  CoveredCargo: 1
   PaintSchemes:
   - {fileID: 11400000, guid: c093a13c640bc8394f2768f3267be40d, type: 2}
   - {fileID: 11400000, guid: 2fcb7e810fb64d9dd62cad2341058f42, type: 2}

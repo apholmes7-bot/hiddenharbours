@@ -16,6 +16,12 @@ MonoBehaviour:
   DisplayName: Island crane truck
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: e32dc60751af13640a38570c0c519256, type: 2}
+  CargoSpot: {x: -0.48, y: -3.495, z: 1.169}
+  CargoKinds:
+  - container.lobster_crate
+  - container.fish_tray
+  - container.clam_tote
+  CoveredCargo: 0
   PaintSchemes:
   - {fileID: 11400000, guid: 9baf558c2fae0f238231038a9a6330be, type: 2}
   - {fileID: 11400000, guid: 0c4c777224f7c507d2898c7c9b7f4630, type: 2}

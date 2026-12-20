@@ -36,6 +36,20 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
+        [TestCase("banks_pickup_deck")]
+        [TestCase("creek_panel")]
+        [TestCase("strait_freight_short")]
+        public void OnlyMeasuredContainersFit(string key)
+        {
+            var truck = AssetDatabase.LoadAssetAtPath<VehicleDef>($"Assets/_Project/Data/Vehicles/{key}.asset");
+            Assert.IsTrue(truck.Fits("container.lobster_crate"));
+            Assert.IsTrue(truck.Fits("container.fish_tray"));
+            Assert.IsTrue(truck.Fits("container.clam_tote"));
+            Assert.IsFalse(truck.Fits("tool.shovel"));
+            Assert.IsFalse(truck.Fits(null));
+            Assert.Positive(truck.CargoSpot.z);
+        }
+
         [Test]
         public void AnUnlentTruckRefusesTheDoor()
         {

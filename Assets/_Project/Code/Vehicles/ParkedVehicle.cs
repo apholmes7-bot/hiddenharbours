@@ -30,6 +30,7 @@ namespace HiddenHarbours.Vehicles
 
         [SerializeField] private bool _lent;
         [SerializeField] private string _offerId;
+        [SerializeField] private string _cargoKey;
 
         // Existing saddle placements are loan mounts. A parked cab needs explicit permission.
         public bool PlayerMayDrive => _drivable && (_lent ||
@@ -178,6 +179,9 @@ namespace HiddenHarbours.Vehicles
                 Door = GetComponent<VehicleDoor>();
                 if (Door == null) Door = gameObject.AddComponent<VehicleDoor>();
             }
+
+            if (!string.IsNullOrEmpty(_cargoKey) && _vehicle.CargoKinds?.Length > 0 && GetComponent<RoadBed>() == null)
+                gameObject.AddComponent<RoadBed>().Configure(this, _cargoKey);
 
             if (!_paintResolved)
             {

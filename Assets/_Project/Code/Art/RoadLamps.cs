@@ -40,6 +40,7 @@ namespace HiddenHarbours.Art
                 var light = lamp.AddComponent<SceneLight>();
                 light.Shape = head ? SceneLight.LightShape.Cone : SceneLight.LightShape.Radial;
                 light.Color = head ? Color.white : Color.red;
+                light.Intensity = head ? def.HeadlightIntensity : def.TailIntensity;
                 light.FlickerAmount = 0;
                 light.Staggers = false;
                 light.Range = head ? def.HeadlightRange : def.TailGlowRange;

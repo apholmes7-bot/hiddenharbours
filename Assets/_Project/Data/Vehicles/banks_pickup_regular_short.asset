@@ -16,6 +16,12 @@ MonoBehaviour:
   DisplayName: Island work pickup
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 133e37c8996890942a804fd7f06004ca, type: 2}
+  CargoSpot: {x: 0, y: -0.608, z: 0.96}
+  CargoKinds:
+  - container.lobster_crate
+  - container.fish_tray
+  - container.clam_tote
+  CoveredCargo: 0
   PaintSchemes:
   - {fileID: 11400000, guid: 47d5aa825cf88739db285fa4db25d8d5, type: 2}
   - {fileID: 11400000, guid: 178d72b9b3bee9cb4864af8bacecde56, type: 2}

@@ -16,6 +16,12 @@ MonoBehaviour:
   DisplayName: Single rear axle tipper
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 8cd1dd7096f58914eaca1921e6bb81ce, type: 2}
+  CargoSpot: {x: -0.48, y: -2.744, z: 1.29}
+  CargoKinds:
+  - container.lobster_crate
+  - container.fish_tray
+  - container.clam_tote
+  CoveredCargo: 0
   PaintSchemes:
   - {fileID: 11400000, guid: de1c56faf62ff15323bfeaca65fc6ea4, type: 2}
   - {fileID: 11400000, guid: e2d44cd9e714ac1d7882e46480730303, type: 2}

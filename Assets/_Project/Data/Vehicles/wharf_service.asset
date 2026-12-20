@@ -16,6 +16,12 @@ MonoBehaviour:
   DisplayName: Wharf service pickup
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: d19aa9d4747df2f4180b0757aa9d495c, type: 2}
+  CargoSpot: {x: 0, y: -2.282, z: 0.866}
+  CargoKinds:
+  - container.lobster_crate
+  - container.fish_tray
+  - container.clam_tote
+  CoveredCargo: 0
   PaintSchemes:
   - {fileID: 11400000, guid: 99fd9cbe3e51bb32f9ea65d92641c692, type: 2}
   - {fileID: 11400000, guid: 5d9c4ea1ddf956070748703f81342cc1, type: 2}

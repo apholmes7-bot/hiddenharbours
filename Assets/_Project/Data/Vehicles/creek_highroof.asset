@@ -16,6 +16,12 @@ MonoBehaviour:
   DisplayName: High-roof work van
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 4cb9e568ca5d64946ab0051228002e59, type: 2}
+  CargoSpot: {x: 0, y: -2.122, z: 0.55}
+  CargoKinds:
+  - container.lobster_crate
+  - container.fish_tray
+  - container.clam_tote
+  CoveredCargo: 1
   PaintSchemes:
   - {fileID: 11400000, guid: df491aa02231c733519cd5e67d523a78, type: 2}
   - {fileID: 11400000, guid: 7e62bb1d1faaea426af6f1783349bd48, type: 2}

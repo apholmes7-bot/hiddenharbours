@@ -51,6 +51,24 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Plate("01-before");
             truck.gameObject.SetActive(true);
             yield return Plate("02-approach");
+            var bed = truck.GetComponent<RoadBed>();
+            Assert.NotNull(bed);
+            var hands = walk.GetComponent<CarryHands>();
+            var crate = GameObject.Find("container.lobster_crate").GetComponent<CarriableBucket>();
+            var at = bed.WorldPosition + Vector2.down * 0.6f;
+            body.position = at;
+            walk.transform.position = at;
+            Assert.AreEqual(CarryRefusal.None, hands.TryPickUp(crate));
+            yield return Plate("02b-lift");
+            var actor = InteractActor.For(at, Vector2.up, ControlMode.OnFoot);
+            bed.Interact(actor);
+            Assert.IsTrue(bed.Holds(crate));
+            Assert.IsFalse(hands.IsCarrying);
+            var save = new SaveData();
+            bed.Restore(save);
+            bed.WriteRows(save);
+            Assert.AreEqual(1, CarriedItemRows.OnDeck(save, bed.Id).Count);
+            yield return Plate("02c-loaded");
             body.position = truck.Door.WorldPosition;
             walk.transform.position = truck.Door.WorldPosition;
             yield return Plate("03-door");
@@ -73,6 +91,13 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(controls.LeaveDriving());
             Assert.AreEqual(ControlMode.OnFoot, controls.Mode);
             yield return Plate("07-exit");
+            Assert.True(bed.Holds(crate));
+            at = bed.WorldPosition + Vector2.down * 0.6f;
+            body.position = at;
+            walk.transform.position = at;
+            bed.Interact(InteractActor.For(at, Vector2.up, ControlMode.OnFoot));
+            Assert.AreSame(crate, hands.Carried);
+            Assert.Zero(bed.Count);
         }
     }
 }

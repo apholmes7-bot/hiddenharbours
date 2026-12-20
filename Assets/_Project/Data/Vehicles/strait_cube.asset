@@ -16,6 +16,12 @@ MonoBehaviour:
   DisplayName: Cutaway moving van
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: a2494c2f5d1daf849a9d0c01a26fa441, type: 2}
+  CargoSpot: {x: -0.48, y: -3.03, z: 0.963}
+  CargoKinds:
+  - container.lobster_crate
+  - container.fish_tray
+  - container.clam_tote
+  CoveredCargo: 1
   PaintSchemes:
   - {fileID: 11400000, guid: bd25a0d5ffde306ac02bec85b9454438, type: 2}
   - {fileID: 11400000, guid: b47e063a17a35094fae62ad4cebf0ff5, type: 2}
