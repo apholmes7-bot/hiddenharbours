@@ -17,3 +17,14 @@ Plants5 uses its own existing atlas, light and tide channels. Only dates near a 
 ## Review
 
 Run PlantYearTests in EditMode for calendar arithmetic, sheet coverage, summer selection and grove binding. See INVENTORY.md for the baseline catalogue and the distinction between the farm simulation and decorative foliage.
+
+## Harvest and picking boundaries
+
+The seasonal view changes pictures. FarmMath, FarmService, crop windows, inventory, picking beds, pick colliders and the save schema stay at the original revision. A scene decoration never changes a resource count. The field's seasonal state selects a cell after scatter and before drawing. It never edits the authored plant, scatter plane, seed or gameplay rules. A missing season picture cannot authorize a harvest.
+
+Ginny's authored bed shows sprouting potatoes when play starts. The calendar can draw its dormant soil or spring seedlings without setting GardenBed.Stage or CropId. An explicit GardenBed.Show sprite change takes precedence. The harvest window for potato spans The Turn 1–28, so a decorative fall bed can already look lifted while the simulation still has produce. The unplaced homestead field has no visible crop layer to change. Turnips still lack dedicated stage art.
+
+### Decisions for design
+
+- Should the kitchen bed eventually show FarmMath's exact planted, ready and lifted dates, including the actual year's crop, instead of the decorative calendar?
+- If fruit trees and shrubs become pickable, should bare, spent or snow-covered plants suppress the prompt, and should winter berries remain available? This change grants and removes no picking rights.
