@@ -1,0 +1,5 @@
+# Weather outfits on rig 12
+
+CharacterOutfits.All defines the rig 10 clothes. Rig12Villagers copies the 17 migrated keys over their original body presets. Install adds cast ramps and host-local BUILDS. CharacterSkinAssetBaker.BakeRig12VillagersCli uses Load9ForSkins with add-ons and ComposeV9 for the weighted mesh, ramps, skeleton and clips in Data/Characters/SkinNext. The corresponding CharacterVisualDef (*Iso) links Skin, drawn by CharacterFigurePresenter ashore and aboard. CastFigureColours can repaint hair and trim. The boy, nan and fisher rig 12 proposals have no live Iso links.
+
+The kit already draws peacoat, greatcoat with apron-colour scarf, cardigan, sweater, hoodie, oilskins, waders, coveralls, life vest and boots. Hats include watchcap, hood, souwester, flatcap, ballcap, captain, kerchief, bucket and beret. Bare hands need mitts. Extend the knit crown, cuffed boots and coat for cold weather and give the wet-weather coat its own cut. Keep CAST10 and the pinned source unchanged.
