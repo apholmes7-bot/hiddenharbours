@@ -85,6 +85,36 @@ namespace HiddenHarbours.Tests.PlayMode
             var walk = boats.LandingWalkOf(DefId);
             var skipper = hull.GetComponentInChildren<IsoCharacterSprite>(true);
             var presenter = skipper.GetComponent<CharacterFigurePresenter>();
+            if (WashboardPlate)
+            {
+                var sea = new AshoreFigurePlatePlayTests.MovePlateSea { Source = GameServices.Environment };
+                GameServices.Environment = sea;
+                try
+                {
+                    foreach (float level in PlateLevels)
+                    {
+                        sea.Water = level;
+                        foreach (bool up in new[] { true, false })
+                        {
+                            double start = up ? Find(plan, NpcLandingStep.SettingAtRail, false)
+                                : Find(plan, NpcLandingStep.WalkingBack, true);
+                            float duration = def.LadderSeconds + (up ? def.CrateSetDownSeconds + def.CrateLiftSeconds : 0);
+                            for (int i = 0; i <= duration * 4; i++)
+                            {
+                                double t = start + i * .25;
+                                clock.SeekTo(t);
+                                yield return Settle();
+                                bool ashore = plan.MomentAt(t).Ashore;
+                                Grab($"skipper-{Tide(level)}-{(up ? "up" : "down")}", i,
+                                    ashore ? walk.Position : (Vector2)skipper.transform.position,
+                                    ashore ? walk.FigureCharacter.GetComponent<CharacterFigurePresenter>() : presenter);
+                            }
+                        }
+                    }
+                }
+                finally { GameServices.Environment = sea.Source; }
+                yield break;
+            }
             if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-landingStrip") >= 0)
             {
                 int index = 0;
@@ -175,7 +205,12 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
-        static IEnumerator Settle()
+        internal static bool WashboardPlate =>
+            System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-washboardPlate") >= 0;
+        internal static readonly float[] PlateLevels = { -2.2f, 0f, 2.2f };
+        internal static string Tide(float level) => level < 0 ? "low" : level > 0 ? "high" : "mid";
+
+        internal static IEnumerator Settle()
         {
             yield return null;
             yield return null;
@@ -194,26 +229,32 @@ namespace HiddenHarbours.Tests.PlayMode
 
         void Grab(string shot, int frame, Vector2 feet, CharacterFigurePresenter presenter, bool wide = false)
         {
-            var camera = _stage.Camera;
             var figure = presenter?.AshoreFigure ?? presenter?.Figure;
             if (presenter != null && presenter.Hull != null && presenter.Figure != null)
                 feet = presenter.Figure.FacetTransform.position;
+            CaptureClose(_stage, _output, shot, frame, feet, wide);
+            Debug.Log($"[motion] {shot} {frame} {figure?.DrawnStateKey} {figure?.DrawnFrame} {presenter?.WhyNot} {presenter?.Hull?.RollDegrees}");
+        }
+
+        internal static void CaptureClose(WharfNightStage stage, string output, string shot, int frame,
+                                          Vector2 feet, bool wide = false)
+        {
+            var camera = stage.Camera;
             camera.transform.position = new Vector3(feet.x, feet.y + 0.65f, camera.transform.position.z);
             camera.Render();
             var prev = RenderTexture.active;
             RenderTexture.active = camera.targetTexture;
-            int size = Mathf.Min(_stage.Height, Mathf.RoundToInt(_stage.Height * (wide ? 3.5f : 1.6f) / camera.orthographicSize));
+            int size = Mathf.Min(stage.Height, Mathf.RoundToInt(stage.Height * (wide ? 3.5f : 1.6f) / camera.orthographicSize));
             var tex = new Texture2D(size, size, TextureFormat.RGBAFloat, false, true);
-            tex.ReadPixels(new Rect((_stage.Width-size)/2, (_stage.Height-size)/2, size, size), 0, 0);
+            tex.ReadPixels(new Rect((stage.Width-size)/2, (stage.Height-size)/2, size, size), 0, 0);
             RenderTexture.active = prev;
             var pixels = tex.GetPixels();
             for (int i = 0; i < pixels.Length; i++) { pixels[i] = pixels[i].gamma; pixels[i].a = 1; }
             var png = new Texture2D(size, size, TextureFormat.RGBA32, false);
             png.SetPixels(pixels);
-            File.WriteAllBytes(Path.Combine(_output, $"{shot}-{frame:D2}.png"), png.EncodeToPNG());
+            File.WriteAllBytes(Path.Combine(output, $"{shot}-{frame:D2}.png"), png.EncodeToPNG());
             Object.Destroy(png);
             Object.Destroy(tex);
-            Debug.Log($"[motion] {shot} {frame} {figure?.DrawnStateKey} {figure?.DrawnFrame} {presenter?.WhyNot} {presenter?.Hull?.RollDegrees}");
         }
     }
 }

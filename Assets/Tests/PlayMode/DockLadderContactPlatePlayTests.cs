@@ -71,6 +71,8 @@ namespace HiddenHarbours.Tests.PlayMode
         internal IEnumerator RunDockLadderContactPlate()
         {
             string output = Path.GetFullPath(Path.Combine(Application.dataPath, "../Evidence~/dock-lines/pr1/plates-ruling-14"));
+            bool washboard = SkipperMotionPlatePlayTests.WashboardPlate;
+            if (washboard) output = System.Environment.GetEnvironmentVariable("HH_ANIM_CAPTURE");
             Directory.CreateDirectory(output);
             File.WriteAllText(Path.Combine(output, "_floor.txt"), DateTime.UtcNow.ToString("O", CultureInfo.InvariantCulture));
             yield return Arrive(NineMileCreekScene, Noon);
@@ -118,7 +120,8 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             yield return FindHerPresenter();
 
-            var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Dory.asset");
+            var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>(washboard
+                ? "Assets/_Project/Data/Boats/LobsterStandardOpenFundy.asset" : "Assets/_Project/Data/Boats/Dory.asset");
             Assert.IsNotNull(hull);
             var boatGo = _stage.Track(new GameObject("Contact plate dory"));
             var boat = boatGo.AddComponent<BoatController>();
@@ -222,7 +225,7 @@ namespace HiddenHarbours.Tests.PlayMode
             riderTick.Invoke(_rider, null);
             try
             {
-                foreach (float water in new[] { 2.2f, -2.2f })
+                foreach (float water in washboard ? SkipperMotionPlatePlayTests.PlateLevels : new[] { 2.2f, -2.2f })
                 {
                     sea.Water = water;
                     Assert.AreEqual(water, HullTideRide.WaterLevelNow(), .0001f,
@@ -245,6 +248,23 @@ namespace HiddenHarbours.Tests.PlayMode
                         var seat = (Vector3)typeof(ControlSwitcher).GetField("_moveLadderSeat", flags).GetValue(controls);
                         // Foot OF THE CLIMB (root waypoint), separate from the two published sole pins below.
                         float foot = seat.y - LadderBoardingMath.ProjectHeight(gap, IsoGround.CameraElevationDegrees);
+                        if (washboard)
+                        {
+                            string shot = $"player-{SkipperMotionPlatePlayTests.Tide(water)}-{(direction == "Boarding" ? "down" : "up")}";
+                            for (int i = 0; i < 240; i++)
+                            {
+                                float dt = i == 0 ? 0f : .25f;
+                                controls.TickBoardingMove(dt);
+                                clip.Advance(dt);
+                                clock.SeekTo(clock.TotalSeconds + dt);
+                                yield return SkipperMotionPlatePlayTests.Settle();
+                                SkipperMotionPlatePlayTests.CaptureClose(_stage, output, shot, i, DrawnPoint());
+                                Debug.Log($"[washboard] {shot} {i} gap={gap} loops={loops} {clip.Clip} {DrawnPoint()}");
+                                if (!controls.IsBoardingMove) break;
+                            }
+                            Assert.AreEqual(direction == "Boarding" ? ControlMode.OnDeck : ControlMode.OnFoot, controls.Mode);
+                            continue;
+                        }
                         int shots = 0, lastFrame = -1, sequenceFrame = 0;
                         CharacterClip lastClip = CharacterClip.None;
                         string lastLeg = "";
