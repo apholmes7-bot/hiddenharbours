@@ -937,8 +937,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "interrupt the lip's straight back and close the dark channel over fresh deposits");
             StringAssert.Contains("\n    - _SurfArrivalCover: 0.1\n", mat,
                 "a faint floor under the incoming sheet: the 12-20 look found 0.47 laid a solid mid-tide band");
-            StringAssert.Contains("\n    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 0}\n", mat,
-                "separate the bright crest from the older wash; no front tear relief, so the seaward edge tears (12-20)");
+            StringAssert.Contains("\n    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}\n", mat,
+                "separate the bright crest from the older wash without opening holes in the deposit");
             StringAssert.Contains("\n    - _SurfShoreAge: {r: 1, g: 0.3, b: 0.9, a: 1.5}\n", mat,
                 "give the fresh sheet a one-second window to keep the spring-low breaker visible before it drains");
             StringAssert.Contains("\n    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n", mat);
@@ -948,8 +948,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "split large rounded openings into smaller irregular gaps on sand and water");
             StringAssert.Contains("\n    - _SurfShoreLip: {r: 0.12, g: 0.6, b: 0, a: 0}\n", mat,
                 "a narrower, torn lip: the 12-20 look asked for roughly half the solid mid-tide foam and a rough seaward edge");
-            StringAssert.Contains("\n    - _SurfShoreOpen: {r: 0.4, g: 0.7, b: 0.85, a: 0.8}\n", mat,
-                "irregular gaps at the front and trailing fragments in the oldest sheet (the 12-20 look)");
+            StringAssert.Contains("\n    - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}\n", mat,
+                "wider openings (12-20 sweep) stopped the swept front tracking the bore at site 2; these stay");
             StringAssert.Contains("\n    - _SurfLipDrain: {r: 0.07, g: 0.76, b: 0.18, a: 0.52}\n", mat,
                 "break the projected sand lip into fading patches below the brightness of the incoming crest");
             StringAssert.Contains("\n    - _SurfLipTones: {r: 0.27, g: 1, b: 0.14, a: 0.27}\n", mat,

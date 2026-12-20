@@ -76,15 +76,14 @@ namespace HiddenHarbours.Tests.EditMode
         public void TheMidTideBreaker_IsTornNotASolidBand()
         {
             var m = Water();
-            // (0.06, 0.3, 0.5, 0.5) with a 0.47 arrival floor and no front tear relief laid a near-solid white band.
-            Vector4 open = m.GetVector("_SurfShoreOpen");
-            Assert.GreaterOrEqual(open.x, 0.3f, "the breaker's front opens into gaps");
-            Assert.GreaterOrEqual(open.z, 0.7f, "the oldest sheet breaks into trailing fragments");
+            // A 0.47 arrival floor, a wide untorn lip and a long older share laid a near-solid white band. The
+            // openings (_SurfShoreOpen) stay as they were: opened at the front, behind the lip or in the oldest
+            // sheet, the swept front stops tracking the bore (SurfSequence_FrontTracksBorePhase, site 2).
             Assert.LessOrEqual(m.GetFloat("_SurfArrivalCover"), 0.2f, "incoming foam is not floored to a solid tone");
-            Assert.AreEqual(0f, m.GetVector("_SurfContrast").w, 1e-6f, "the seaward front tears instead of being relieved smooth");
             Vector4 lip = m.GetVector("_SurfShoreLip");
             Assert.LessOrEqual(lip.x, 0.15f, "a narrower lip");
             Assert.GreaterOrEqual(lip.y, 0.4f, "the lip is torn, so the seaward edge reads rough");
+            Assert.LessOrEqual(m.GetVector("_SurfShoreAge").y, 0.35f, "the older sheet keeps less of the fresh tone");
         }
 
         [Test]
