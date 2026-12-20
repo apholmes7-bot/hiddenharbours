@@ -241,6 +241,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.NpcAnglingActivityDef", new[] { "npc_activity" } },
             { "HiddenHarbours.World.NpcBandActivityDef", new[] { "npc_activity" } },
             { "HiddenHarbours.World.NpcBarKeeperActivityDef", new[] { "npc_activity" } },
+            { "HiddenHarbours.World.NpcChoreographyActivityDef", new[] { "npc_activity" } },
             { "HiddenHarbours.World.NpcDanceActivityDef", new[] { "npc_activity" } },
             { "HiddenHarbours.World.NpcSeatedActivityDef", new[] { "npc_activity" } },
             { "HiddenHarbours.World.NpcStandingActivityDef", new[] { "npc_activity" } },
