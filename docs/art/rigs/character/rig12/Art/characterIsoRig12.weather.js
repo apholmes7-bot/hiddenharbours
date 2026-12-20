@@ -51,7 +51,18 @@
       }
     }
   }
+  // Long rubber bib and storm collar, with a high-contrast yoke. Keep a
+  // workman's own colours at the cuffs and throat under the oilcloth.
+  coat('slicker',{coat:0.49,collar:'stand',collarMat:'apron',band:i=>i===2?'apron':'over'});
+  coat('mac',{coat:0.435,collar:'stand',collarMat:'apron'});
+  const olive = ['hector_bernard','alban_doucet','marie_gallant','junior_poirier'];
   const sets = {
+    rain(shell,knit,scarf,work,key) {
+      const oil = olive.indexOf(key)>=0 ? 'drab' : 'oil';
+      return { garment:work?'slicker':'mac',outfit:work?oil:shell,
+        hat:work?'souwester':'hood', hatCol:trim('hatCol',P.HATCOLS,work?oil:knit),
+        apronCol:trim('apronCol',P.APRONS,work?shell:scarf) };
+    },
     winter(shell,knit,scarf,work) {
       return { garment:work?'floater':'parka', outfit:shell, hat:'watchcap',
         hatCol:trim('hatCol',P.HATCOLS,knit), apronCol:trim('apronCol',P.APRONS,scarf) };
@@ -60,7 +71,7 @@
   R.dressForWeather = function (key,weather) {
     const b=R.BUILDS[key];
     if (!wool[key] || !b) throw Error('No weather colours or build for '+key);
-    Object.assign(b,sets[weather](...wool[key]),{bottom:'trousers'});
+    Object.assign(b,sets[weather](wool[key][0],wool[key][1],wool[key][2],!!wool[key][3],key),{bottom:'trousers'});
     R.clearCache();
     const B=R.buildOf(key);
     if (B.b.garment!==b.garment) throw Error('Unrecognised garment '+b.garment);

@@ -27,6 +27,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.IsTrue(host.EvaluateBool($"ordinary('{key}').every((a,i)=>a.every((v,j)=>v===original.{key}[i][j]))"), key);
         }
 
+        [TestCase("rain")]
         [TestCase("winter")]
         public void EveryBindFitsEveryClip(string weather)
         {

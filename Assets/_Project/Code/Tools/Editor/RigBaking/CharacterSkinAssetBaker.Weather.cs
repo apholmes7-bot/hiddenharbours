@@ -11,6 +11,7 @@ namespace HiddenHarbours.Tools.RigBaking
         const string Wardrobe = "Assets/_Project/Data/Characters/Weather";
         public const string WeatherKit = "docs/art/rigs/character/rig12/Art/characterIsoRig12.weather.js";
 
+        public static void BakeRain() => BakeWeather("rain");
         public static void BakeWinter() => BakeWeather("winter");
 
         static void BakeWeather(string weather)
