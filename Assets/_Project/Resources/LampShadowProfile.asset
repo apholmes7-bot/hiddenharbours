@@ -32,7 +32,7 @@ MonoBehaviour:
   _roomLightMaxLift: 64
   _roomLightMaskCutoff: 0.5
   _roomLightPoolMinGain: 1
-  RoomFigures: 0
+  RoomFigures: 2
   FigureFill: {x: 1.6, y: 1.22, z: 0.85}
   StageSheet: Interior_stPetersTavern_d2
   StagePool: {x: -2.97, y: 2.8, z: 2.65, w: 1.28}

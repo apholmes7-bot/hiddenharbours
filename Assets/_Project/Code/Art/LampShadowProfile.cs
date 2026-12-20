@@ -131,7 +131,7 @@ namespace HiddenHarbours.Art
         public enum FigureLook { Now, RoomPools, WarmFill, Stage }
 
         [Header("People in lit rooms")]
-        public FigureLook RoomFigures;
+        public FigureLook RoomFigures = FigureLook.WarmFill;
         [Tooltip("Extra warm light on figure midtones in linear space. Black ink and white highlights stay put.")]
         public Vector3 FigureFill = new Vector3(1.6f, 1.22f, 0.85f);
         [Tooltip("Only this room sprite has a stage. Leave empty for none.")]

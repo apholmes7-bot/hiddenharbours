@@ -227,14 +227,15 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
-        public void FigureOptionsKeepTheBaselineAndFollowTheLampGate()
+        public void FigureOptionsDefaultToWarmFillAndFollowTheLampGate()
         {
             var profile = Resources.Load<LampShadowProfile>("LampShadowProfile");
-            Assert.AreEqual(LampShadowProfile.FigureLook.Now, profile.RoomFigures);
-            Assert.AreEqual(Vector4.zero, RoomAmbient.FigureLight(profile, 1f));
+            Assert.AreEqual(LampShadowProfile.FigureLook.WarmFill, profile.RoomFigures);
             var trial = Object.Instantiate(profile);
             try
             {
+                trial.RoomFigures = LampShadowProfile.FigureLook.Now;
+                Assert.AreEqual(Vector4.zero, RoomAmbient.FigureLight(trial, 1f));
                 trial.RoomFigures = LampShadowProfile.FigureLook.RoomPools;
                 Assert.AreEqual(new Vector4(0, 0, 0, 1), RoomAmbient.FigureLight(trial, 1f));
                 trial.RoomFigures = LampShadowProfile.FigureLook.WarmFill;

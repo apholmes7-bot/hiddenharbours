@@ -60,6 +60,11 @@ namespace HiddenHarbours.Art
                  "same GameObject.")]
         [SerializeField] private SpriteRenderer _room;
 
+#if UNITY_EDITOR
+        /// <summary>Per-room filming choice. Set to null to resume the shared profile.</summary>
+        public LampShadowProfile.FigureLook? CaptureFigureLook { get; set; }
+#endif
+
         private SpriteRenderer _light;
         private MaterialPropertyBlock _mpb;
         private Bounds _bounds;
@@ -185,8 +190,12 @@ namespace HiddenHarbours.Art
             _factor = LightMath.RoomAmbientFactor(tint, p.RoomLightColour, p.RoomLightShare,
                                                   p.RoomLightFloorLuminance, p.RoomLightMaxLift, lit, linear);
             _ambientTint = LightMath.RoomAmbientTint(tint, _factor, linear);
-            _figureLight = FigureLight(p, lit);
-            Show(p, lit);
+            var look = p.RoomFigures;
+#if UNITY_EDITOR
+            look = CaptureFigureLook ?? look;
+#endif
+            _figureLight = FigureLight(p, lit, look);
+            Show(p, lit, look);
         }
 
         /// <summary>The world rectangle of the room sheet's whole texture rect, and the UV rectangle that maps
@@ -204,10 +213,12 @@ namespace HiddenHarbours.Art
             return RoomSheetMap.World(_room, _localLo, _localHi, _sheetUv, out _sheetUvNow);
         }
 
-        public static Vector4 FigureLight(LampShadowProfile p, float lit)
+        public static Vector4 FigureLight(LampShadowProfile p, float lit) => FigureLight(p, lit, p.RoomFigures);
+
+        private static Vector4 FigureLight(LampShadowProfile p, float lit, LampShadowProfile.FigureLook look)
         {
-            if (p.RoomFigures == LampShadowProfile.FigureLook.Now || lit <= 0f) return Vector4.zero;
-            Vector3 fill = p.RoomFigures == LampShadowProfile.FigureLook.RoomPools
+            if (look == LampShadowProfile.FigureLook.Now || lit <= 0f) return Vector4.zero;
+            Vector3 fill = look == LampShadowProfile.FigureLook.RoomPools
                 ? Vector3.zero : Vector3.Max(p.FigureFill, Vector3.zero);
             return new Vector4(fill.x, fill.y, fill.z, Mathf.Clamp01(lit));
         }
@@ -230,7 +241,7 @@ namespace HiddenHarbours.Art
             props.SetVector(IdFigureLight, r._figureLight);
         }
 
-        private void Show(LampShadowProfile p, float lit)
+        private void Show(LampShadowProfile p, float lit, LampShadowProfile.FigureLook look)
         {
             if (!EnsureLight()) return;
             if (_light.sprite != _room.sprite) _light.sprite = _room.sprite;
@@ -240,7 +251,7 @@ namespace HiddenHarbours.Art
             _mpb.SetVector(IdRoomFactor, new Vector4(_factor.x, _factor.y, _factor.z, 1f));
             _mpb.SetFloat(IdCutoff, p.RoomLightMaskCutoff);
             Vector4 pool = p.StagePool;
-            bool stage = p.RoomFigures == LampShadowProfile.FigureLook.Stage && _sheetName == p.StageSheet
+            bool stage = look == LampShadowProfile.FigureLook.Stage && _sheetName == p.StageSheet
                          && pool.z > 0f && pool.w > 0f;
             if (stage)
             {

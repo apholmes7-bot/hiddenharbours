@@ -242,7 +242,16 @@ namespace HiddenHarbours.Tests.PlayMode
                                      Vector2 ground, List<(VillagerRoutine villager, NpcBandActivityDef part)> players)
         {
             var profile = LampPoolSystem.Instance.Profile;
-            var previous = profile.RoomFigures;
+            var rooms = Object.FindObjectsByType<RoomAmbient>(FindObjectsInactive.Include);
+#if UNITY_EDITOR
+            var previous = Array.ConvertAll(rooms, room => room.CaptureFigureLook);
+            void SelectLook(int k)
+            {
+                foreach (var room in rooms) room.CaptureFigureLook = (LampShadowProfile.FigureLook)k;
+            }
+#else
+            void SelectLook(int k) => Assert.Ignore("Room look overrides require the editor.");
+#endif
             var report = new StringBuilder();
             string[] labels = { "NOW", "A", "B", "C" };
             try
@@ -271,7 +280,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         for (int j = 0; j < labels.Length; j++)
                         {
                             int k = (j + pass) % labels.Length;
-                            profile.RoomFigures = (LampShadowProfile.FigureLook)k;
+                            SelectLook(k);
                             for (int i = 0; i < 4; i++) yield return null;
                             for (int i = 0; i < 12; i++)
                             {
@@ -296,13 +305,16 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             finally
             {
-                profile.RoomFigures = previous;
+#if UNITY_EDITOR
+                for (int i = 0; i < rooms.Length; i++)
+                    if (rooms[i] != null) rooms[i].CaptureFigureLook = previous[i];
+#endif
+                Assert.AreEqual(LampShadowProfile.FigureLook.WarmFill, profile.RoomFigures);
                 File.WriteAllText(Path.Combine(output, "measurements.txt"), report.ToString());
             }
 
             void Grab(string name, bool close)
             {
-                var rooms = Object.FindObjectsByType<RoomAmbient>();
                 // Presenters mark their figure children DontSave, excluded by FindObjectsByType.
                 var figures = Resources.FindObjectsOfTypeAll<IsoCharacterFigureRenderer>();
                 var block = new MaterialPropertyBlock();
@@ -315,7 +327,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 {
                     for (int k = 0; k < labels.Length; k++)
                     {
-                        profile.RoomFigures = (LampShadowProfile.FigureLook)k;
+                        SelectLook(k);
                         foreach (var room in rooms)
                             if (room.isActiveAndEnabled) show.Invoke(room, null);
                         int lit = 0;
