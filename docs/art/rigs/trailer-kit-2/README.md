@@ -18,7 +18,7 @@ The road is z = 0 beneath the body centre. Metres run +x curb, +y nose, +z up. A
 ## Owner decisions
 
 1. Keep the Go Fast trailer as a **specialist drawing only** until a tow vehicle and route are approved. The five smaller hulls are candidates for service subject to the rating rule.
-2. A missing tow **or** vertical rating disables the pairing. All 132 original pairings and 410 draft comparisons are disabled. The geometry stays visible for review. A gross mass comparison never unlocks a hitch.
+2. A missing tow **or** vertical rating disables the pairing. The original and draft tables remain disabled by default. **2026-12-20** Decision 2 is satisfied only for the short crew pickup (vehicle.banks_pickup_crew_short) with an empty bed, rear ball at 550 mm and either bunk_dory carrying one bare dory or utility_short carrying two equal fish-tote pallets. The game ratings in Data/Vehicles limit tow to 1,500 kg, tongue to 150 kg and trailer axle to 950 kg. All other combinations, plate pickup, swaps and Go Fast stay disabled. The geometry stays visible for review. A gross mass comparison never unlocks a hitch.
 3. Use four working tiers and a five-tier restrained rack. Reject the full fifth tier on the short model because of payload. Offer the tandem for the same 50 pots. Ordinary floor slots remain single-tier for traps.
 4. Swap an empty dedicated module for the empty general rack only in the workshop. Enforce the empty state in both directions. The two modes have exclusive use of the floor.
 5. Keep the curtain fixed for the first import. Offer rear access only, with barn doors and an enclosed cutaway.

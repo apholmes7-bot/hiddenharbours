@@ -59,3 +59,6 @@ MonoBehaviour:
   ForkMountLocal: {x: 0, y: 0}
   ForkLiftSlots: []
   CameraWorldHeightMeters: 18
+  BallTrailers:
+  - {fileID: 11400000, guid: 582cbb5a4ffa48238990f9b9c5c0c343, type: 2}
+  - {fileID: 11400000, guid: 983ad4c8487c470bba51b098ed6ba9a3, type: 2}
