@@ -52,6 +52,8 @@ MonoBehaviour:
   BackOffMeters: 6
   AsternSpeed: 1.5
   AlongsideStandoffMeters: 1.5
+  AlongsideApproachDegrees: 12
+  AlongsideSwingPivotMeters: 4.3
   StringStart: {x: 268, y: -40}
   StringBearingDegrees: 90
   PotCount: 6
@@ -105,6 +107,10 @@ MonoBehaviour:
   LandingStartDelaySeconds: 10
   LandingWalkSpeed: 1.3
   LadderSeconds: 6
+  LadderUpClip: 4
+  LadderUpClipPlaysBackward: 1
+  LadderClimbLoopSeconds: 1.4
+  LadderClimbSlowestLoopSeconds: 2.4
   CrateLiftSeconds: 3
   CrateSetDownSeconds: 3
   SaleSeconds: 20
@@ -123,6 +129,8 @@ MonoBehaviour:
   PotAboardYawDegrees: 0
   PotRestAftOfHaulerMeters: 1
   CrateCarryOffsetMeters: {x: 0, y: 0.3}
+  CrateCarryAheadMeters: 0.25
+  CrateBehindWithinDegrees: 60
   CounterCrateOffsetMeters: {x: 0, y: 0.5}
   CounterCrateSpacingMeters: 0.7
   CrewStepSeconds: 0.55

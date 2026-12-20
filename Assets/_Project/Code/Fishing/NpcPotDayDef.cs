@@ -146,6 +146,18 @@ namespace HiddenHarbours.Fishing
                  "She closes and opens that gap at her astern speed. 0 = she steers straight onto the berth line.")]
         [Min(0f)] public float AlongsideStandoffMeters = 0f;
 
+        [Tooltip("Degrees her bow is turned in toward the face on the last of her approach: she comes in under way " +
+                 "on that line, sheds her way to stop with her stem at her berth's stem, and swings her stern in " +
+                 "about it to lie alongside (a skipper's come-alongside). Her stem never crosses the berth line. " +
+                 "0 = she squares up AlongsideStandoffMeters off the face and closes it sideways. Going out, she " +
+                 "still opens the face sideways by AlongsideStandoffMeters.")]
+        [Range(0f, 30f)] public float AlongsideApproachDegrees = 0f;
+
+        [Tooltip("How far ahead of her middle she pivots while she swings her stern in: her stem, about half her " +
+                 "length. Her heading turns one radian for every this-many metres her middle moves, so keep it at " +
+                 "least TurningRadiusMeters. Read only when AlongsideApproachDegrees is above 0.")]
+        [Min(0.5f)] public float AlongsideSwingPivotMeters = 4f;
+
         [Header("The string")]
         [Tooltip("Seabed position of pot 0, world metres.")]
         public Vector2 StringStart;
@@ -283,8 +295,28 @@ namespace HiddenHarbours.Fishing
         [Tooltip("Walking pace with a crate, metres per second.")]
         [Min(0.1f)] public float LandingWalkSpeed = 1.3f;
 
-        [Tooltip("Time on the ladder between the rail and the wharf top, either way.")]
+        [Tooltip("Time on the ladder between the rail and the wharf top, either way: the step across to the ladder, " +
+                 "the climb rung by rung at LadderClimbLoopSeconds a loop, and the step off at the top. Time the " +
+                 "climb does not need (a short ladder at high water) she spends at the foot of the ladder, facing it. " +
+                 "Keep it long enough for the climb at the lowest water she lands at.")]
         [Min(0.1f)] public float LadderSeconds = 6f;
+
+        [Tooltip("The clip played while she climbs UP to the wharf. STAND-IN: the character rig has no ladderUp, so " +
+                 "this is the rig's ladderDown played backward (LadderUpClipPlaysBackward), the body raised rung by " +
+                 "rung with it. When ladderUp art lands, name its clip here and untick LadderUpClipPlaysBackward.")]
+        public HiddenHarbours.Core.CharacterClip LadderUpClip = HiddenHarbours.Core.CharacterClip.LadderDown;
+
+        [Tooltip("Play LadderUpClip backward (the stand-in for a missing ladderUp). Going down always plays ladderDown forward.")]
+        public bool LadderUpClipPlaysBackward = true;
+
+        [Tooltip("Clock seconds one loop of the ladder clip (two rungs) takes her, either way. The rig's own loop is " +
+                 "1.1 s; a skipper with a crate in her arms climbs slower.")]
+        [Min(0.1f)] public float LadderClimbLoopSeconds = 1.1f;
+
+        [Tooltip("Her slowest climb, clock seconds a loop. Time on the ladder the climb does not need at " +
+                 "LadderClimbLoopSeconds slows the climb down to this pace first; only what is left over she waits " +
+                 "at the foot of the ladder. 0 or less than LadderClimbLoopSeconds: she climbs at her pace and waits.")]
+        [Min(0f)] public float LadderClimbSlowestLoopSeconds = 0f;
 
         [Tooltip("Time to pick a crate up off the deck.")]
         [Min(0f)] public float CrateLiftSeconds = 3f;
@@ -329,8 +361,18 @@ namespace HiddenHarbours.Fishing
                  "heading. Read only when the pot is drawn as a mesh (TrapDef.PotMesh). Negative lands it forward.")]
         public float PotRestAftOfHaulerMeters = 1.0f;
 
-        [Tooltip("Where the crate is drawn in her hands ashore, metres from her feet.")]
+        [Tooltip("Where the crate is drawn in her hands, screen metres from her feet (y = how high she holds it), " +
+                 "before CrateCarryAheadMeters puts it in front of her. Ashore and on her deck alike.")]
         public Vector2 CrateCarryOffsetMeters = new Vector2(0f, 0.3f);
+
+        [Tooltip("How far in front of her the crate is held, metres along the way she faces. It is drawn in front of " +
+                 "her when she faces the camera or side on, and behind her (her back hides it) when she faces away, " +
+                 "on the ladder too.")]
+        [Min(0f)] public float CrateCarryAheadMeters = 0.25f;
+
+        [Tooltip("Degrees either side of straight away from the camera (north) inside which she counts as facing " +
+                 "away, so the crate she holds is drawn behind her.")]
+        [Range(0f, 90f)] public float CrateBehindWithinDegrees = 60f;
 
         [Tooltip("Where the crates go down, metres from the end of the route.")]
         public Vector2 CounterCrateOffsetMeters = new Vector2(0f, 0.5f);
