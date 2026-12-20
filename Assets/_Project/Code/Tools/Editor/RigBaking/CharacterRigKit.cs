@@ -51,7 +51,7 @@ namespace HiddenHarbours.Tools.RigBaking
         /// bakes named presets from it beside the shipped skins.</summary>
         public static readonly CharacterRigKit Rig12 = new CharacterRigKit(
             "characterRig12", "characterIsoRig12", "12.4", 12, "v12", "CAST10", faceMarks: true,
-            exportsNumbers: true, clipAddOns: new[] { CharacterClipAddOn.Stow12, CharacterClipAddOn.Tavern12 },
+            exportsNumbers: true, clipAddOns: new[] { CharacterClipAddOn.Stow12, CharacterClipAddOn.Tavern12, CharacterClipAddOn.Keyed12 },
             personRowsFile: "builds/presets.json");
 
         /// <summary>Every kit the reader knows, oldest first.</summary>
