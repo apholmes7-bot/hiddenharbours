@@ -208,10 +208,20 @@ namespace HiddenHarbours.Art
                 float alpha = Mathf.Clamp01(_config.MaxAlpha * intensity * env01 * dayOpacity + moon * env01 * 0.5f);
 
                 var t = sr.transform;
+                // ON THE ART GRID: a rotated sub-pixel sprite drew a one-screen-pixel hairline across the art
+                // pixels. The streak is now a stepped line one art pixel wide, its length whole pixels and its
+                // slant one of a few steps (StepSlope), placed on the grid; the slant's side is a flip.
+                int length = StreakPixels(d.Size * streak.y);
+                int slope = SlopeStep(vel);
+                Sprite s = StreakSprite(slope, length);
+                if (sr.sprite != s) sr.sprite = s;
+                sr.flipX = vel.x < 0f;
                 // Nudge toward the camera (−z) so the streak draws in front of the water plane / boats.
-                t.position = new Vector3(d.Pos.x, d.Pos.y, -_cameraZOffset);
-                t.localScale = new Vector3(_config.Size * streak.x, d.Size * streak.y, 1f);
-                t.rotation = Quaternion.Euler(0f, 0f, slantDeg);
+                t.position = new Vector3(Mathf.Floor(d.Pos.x * DustMotes.ArtPixelsPerUnit) / DustMotes.ArtPixelsPerUnit,
+                                         Mathf.Floor(d.Pos.y * DustMotes.ArtPixelsPerUnit) / DustMotes.ArtPixelsPerUnit,
+                                         -_cameraZOffset);
+                t.localScale = Vector3.one;
+                t.rotation = Quaternion.identity;
                 Color col = _config.Color * tint;        // dim/warm with the day/night look
                 col.a = alpha;
                 sr.color = col;
@@ -253,6 +263,73 @@ namespace HiddenHarbours.Art
             for (int i = 0; i < _renderers.Length; i++)
                 if (_renderers[i] != null && _renderers[i].gameObject.activeSelf)
                     _renderers[i].gameObject.SetActive(false);
+        }
+
+        // ==== the streak on the art grid ===================================================================
+
+        /// <summary>The old streak sprite's height in metres (16 texels at 32 per metre); a drop's length scale
+        /// multiplies it.</summary>
+        public const float StreakMetres = 0.5f;
+
+        /// <summary>The shortest and longest streak, in art pixels.</summary>
+        public const int MinStreakPixels = 4, MaxStreakPixels = 24;
+
+        /// <summary>The slant steps: art pixels across per art pixel down, 0 (straight down) .. 1 (45°).</summary>
+        public static readonly float[] SlantSteps = { 0f, 0.25f, 0.5f, 0.75f, 1f };
+
+        /// <summary>The share of a streak, from its head, drawn at full tone; the tail above it is half tone.</summary>
+        public const float HeadShare = 0.6f;
+
+        /// <summary>A drop of length scale <paramref name="lengthScale"/> in whole art pixels.</summary>
+        public static int StreakPixels(float lengthScale)
+            => Mathf.Clamp(Mathf.RoundToInt(lengthScale * StreakMetres * DustMotes.ArtPixelsPerUnit),
+                           MinStreakPixels, MaxStreakPixels);
+
+        /// <summary>The slant step nearest a drop falling at <paramref name="velocity"/>.</summary>
+        public static int SlopeStep(Vector2 velocity)
+        {
+            float across = velocity.y < -1e-4f ? Mathf.Abs(velocity.x / velocity.y) : 1f;
+            int best = 0;
+            for (int i = 1; i < SlantSteps.Length; i++)
+                if (Mathf.Abs(SlantSteps[i] - across) < Mathf.Abs(SlantSteps[best] - across)) best = i;
+            return best;
+        }
+
+        /// <summary>The column (from the left) of the streak's pixel in row <paramref name="row"/> (0 = the bottom,
+        /// the head) of a streak <paramref name="length"/> long at slant step <paramref name="slope"/>: the tail
+        /// trails up and to the left, the way a drop blown to the right leaves it.</summary>
+        public static int StreakColumn(int slope, int length, int row)
+            => Mathf.RoundToInt((length - 1 - row) * SlantSteps[slope]);
+
+        /// <summary>The streak's alpha (0..255) in row <paramref name="row"/>: two flat tones, head and tail.</summary>
+        public static byte StreakTone(int length, int row) => row < Mathf.CeilToInt(length * HeadShare) ? HeadTone : TailTone;
+
+        /// <summary>The head's and the tail's alpha in the sprite (the drop's own alpha multiplies them). A gale's
+        /// streaks at full tone competed with the sea under them; the head is now a little under full.</summary>
+        public const byte HeadTone = 190, TailTone = 90;
+
+        Sprite[] _streaks;
+
+        Sprite StreakSprite(int slope, int length)
+        {
+            int lengths = MaxStreakPixels - MinStreakPixels + 1;
+            if (_streaks == null) _streaks = new Sprite[SlantSteps.Length * lengths];
+            int at = slope * lengths + (length - MinStreakPixels);
+            if (_streaks[at] != null) return _streaks[at];
+            int width = StreakColumn(slope, length, 0) + 1;
+            var tex = new Texture2D(width, length, TextureFormat.RGBA32, false, true)
+            {
+                name = "Rain.Streak." + slope + "." + length,
+                filterMode = FilterMode.Point,
+                wrapMode = TextureWrapMode.Clamp,
+            };
+            var px = new Color32[width * length];
+            for (int y = 0; y < length; y++)
+                px[y * width + StreakColumn(slope, length, y)] = new Color32(255, 255, 255, StreakTone(length, y));
+            tex.SetPixels32(px);
+            tex.Apply(false, false);
+            _streaks[at] = Sprite.Create(tex, new Rect(0, 0, width, length), Vector2.zero, DustMotes.ArtPixelsPerUnit);
+            return _streaks[at];
         }
 
         // ==== procedural streak sprite (thin crisp vertical line; one shared instance → batched) ============

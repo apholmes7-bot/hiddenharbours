@@ -1,3 +1,4 @@
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.Art
@@ -39,6 +40,36 @@ namespace HiddenHarbours.Art
             public float Seed;
         }
 
+        /// <summary>The art grid (PPU 32, ADR 0005's pixel scale). A mote is drawn as whole art pixels ON that grid:
+        /// a sub-pixel dot with a half-alpha ring, placed anywhere, read as a soft speck off the grid.</summary>
+        public const int ArtPixelsPerUnit = 32;
+
+        /// <summary>The dot sprite's own size in art pixels; a mote's <c>Size</c> scales it, so the size a mote is
+        /// drawn at is <c>Size × DotTexels</c> art pixels, rounded and never under one.</summary>
+        public const int DotTexels = 8;
+
+        /// <summary>Whole art pixels a mote of config size <paramref name="size"/> is drawn at (at least one).</summary>
+        public static int MotePixels(float size) => Mathf.Max(1, Mathf.RoundToInt(size * DotTexels));
+
+        /// <summary>The centre that puts a square of <paramref name="pixels"/> art pixels exactly on the art grid
+        /// nearest <paramref name="p"/>.</summary>
+        public static Vector2 OnArtGrid(Vector2 p, int pixels)
+        {
+            float half = pixels * 0.5f;
+            return new Vector2(
+                (Mathf.Round(p.x * ArtPixelsPerUnit - half) + half) / ArtPixelsPerUnit,
+                (Mathf.Round(p.y * ArtPixelsPerUnit - half) + half) / ArtPixelsPerUnit);
+        }
+
+        /// <summary>Whether a mote shows over ground <paramref name="waterDepth"/> metres under the water (TidalExposure's
+        /// depth; ≤ 0 is dry). Motes are sunbeam dust over land: over open water they read as floating specks.</summary>
+        public static bool ShowsOver(float waterDepth) => waterDepth <= 0f;
+
+        /// <summary>The water depth under <paramref name="p"/> for <see cref="ShowsOver"/>. No terrain is open water
+        /// (ITidalTerrain's own rule), so nothing shows before a region is wired.</summary>
+        static float DepthUnder(ITidalTerrain terrain, float waterLevel, Vector2 p)
+            => terrain == null ? float.PositiveInfinity : TidalExposure.WaterDepth(waterLevel, terrain.ElevationAt(p));
+
         private Mote[] _pool;
         private SpriteRenderer[] _renderers;
         private Sprite _sprite;
@@ -61,7 +92,8 @@ namespace HiddenHarbours.Art
 
         private void Awake()
         {
-            _sprite = AmbientGlobals.BuildDot("DustMotes.Dot", 8, 32);
+            // one solid art pixel; MotePixels scales it by whole pixels
+            _sprite = AmbientGlobals.BuildDot("DustMotes.Dot", 1, ArtPixelsPerUnit);
             BuildPool();
         }
 
@@ -107,6 +139,9 @@ namespace HiddenHarbours.Art
             Vector2 center = cam.transform.position;
             Vector2 wind = AmbientGlobals.Wind;
             float time = Time.time;
+            ITidalTerrain terrain = GameServices.TidalTerrain;
+            IEnvironmentService env = GameServices.Environment;
+            float waterLevel = env != null && GameServices.Clock != null ? env.WaterLevelAt(GameServices.Clock.TotalSeconds) : 0f;
 
             // spawn to keep the pool populated
             float targetRate = _config.MaxMotes / Mathf.Max(0.1f, _config.Lifetime);
@@ -129,14 +164,22 @@ namespace HiddenHarbours.Art
                 m.Age += dt;
                 if (m.Age >= m.Lifetime) { m.Alive = false; sr.gameObject.SetActive(false); continue; }
 
+                if (!ShowsOver(DepthUnder(terrain, waterLevel, m.Pos)))
+                {
+                    if (sr.gameObject.activeSelf) sr.gameObject.SetActive(false);
+                    continue;
+                }
+
                 float bob = AmbientParticleMath.MoteBob(time, _config.BobAmp, m.Seed, _config.BobSpeed);
                 float life = AmbientParticleMath.Life01(m.Age, m.Lifetime);
                 float env01 = AmbientParticleMath.LifeEnvelope(life, _config.FadeIn, _config.FadeOut);
                 float alpha = Mathf.Clamp01(_config.MaxAlpha * env01 * dayOpacity);
 
                 var t = sr.transform;
-                t.position = new Vector3(m.Pos.x, m.Pos.y + bob, 0f);
-                t.localScale = new Vector3(m.Size, m.Size, 1f);
+                int pixels = MotePixels(m.Size);
+                Vector2 onGrid = OnArtGrid(new Vector2(m.Pos.x, m.Pos.y + bob), pixels);
+                t.position = new Vector3(onGrid.x, onGrid.y, 0f);
+                t.localScale = new Vector3(pixels, pixels, 1f);
                 Color col = _config.Color * tint;
                 col.a = alpha;
                 sr.color = col;
