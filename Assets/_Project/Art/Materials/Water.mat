@@ -112,7 +112,7 @@ Material:
     - _CloudScale: 0.06
     - _CloudSoftness: 0.6
     - _CloudTones: 0
-    - _CloudStrength: 0.3
+    - _CloudStrength: 0.15
     - _CrossSwellScale: 0.16
     - _CrossSwellSpeed: 0.025
     - _DeepBlueStart: 0.25
@@ -132,6 +132,7 @@ Material:
     - _DriftLineTones: 0
     - _DriftLineConvergence: 0.5
     - _DriftLineStretch: 5
+    - _EnvelopeBandDitherWin: 0
     - _EnvelopeBandPatchMin: 0.5
     - _EnvelopeBandPatchScale: 0.025
     - _EnvelopeBandWarp: 0.27
@@ -204,7 +205,7 @@ Material:
     - _RainRingArcSpread: 1
     - _RainRingSpeed: 1.5
     - _RainRingStrength: 0.6
-    - _RippleStrength: 0.12
+    - _RippleStrength: 0.5
     - _ReflectionChopScatter: 1.5
     - _ReflectionFadeChop: 0.6
     - _ReflectionSkyTint: 0.85
@@ -397,7 +398,7 @@ Material:
     - _SurfColor: {r: 1, g: 1, b: 1, a: 1}
     - _SurfLipColor: {r: 1, g: 1, b: 1, a: 1}
     - _WindDir: {r: 0, g: 1, b: 0, a: 0}
-    - _RipplePatch: {r: 1, g: 0.15, b: 0.5, a: 0.12}
+    - _RipplePatch: {r: 1, g: 0.3, b: 0.35, a: 0.12}
     - _StormFoamLaneForm: {r: 1, g: 9, b: 0.45, a: 2}
     - _CapCrest: {r: 1, g: 0.4, b: 0.2, a: 0.9}
     - _CapTear: {r: 0.8, g: 0.7, b: 0.5, a: 0.35}
@@ -426,7 +427,7 @@ Material:
     - _EnvelopeTroughEase: {r: 0.75, g: 0.35, b: 0, a: 0}
     - _SpecRide: {r: 1.5, g: 0, b: 0, a: 0}
     - _CloudForm: {r: 1.2, g: 0, b: 0, a: 0}
-    - _SunGlintSea: {r: 0.3, g: 0.36, b: 0, a: 0}
+    - _SunGlintSea: {r: 0.6, g: 0.36, b: 0, a: 0}
     - _SunGlintTame: {r: 1, g: 2, b: 0.2, a: 0.16}
     - _SunGlintGroups: {r: 1, g: 17, b: 3.8, a: 2.5}
     - _CapCrestLift: {r: 0.6, g: 3, b: 0.3, a: 4}

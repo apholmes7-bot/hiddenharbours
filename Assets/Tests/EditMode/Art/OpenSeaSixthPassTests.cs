@@ -68,7 +68,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             string src = Shader();
             StringAssert.Contains("glintSea = smoothstep(_SunGlintSea.x, _SunGlintSea.y, _Chop);", src);
             StringAssert.Contains("* _SunGlintCrisp.x * max(sunUp, saturate(_SunGlintCrisp.z)) * glintSea;", src);
-            StringAssert.Contains("- _SunGlintSea: {r: 0.3, g: 0.36, b: 0, a: 0}", Mat());
+            StringAssert.Contains("- _SunGlintSea: {r: 0.6, g: 0.36, b: 0, a: 0}", Mat());
             StringAssert.Contains("_SunGlintCrisp        (\"Sun glints, crisp", src);
             StringAssert.Contains("reflectionRGB *= 1.0 + clamp((surf - 0.5) * 2.0 * _SunGlintCrisp.w, -0.5, 0.5) * tiltShare * glintSea;", src);
             StringAssert.Contains("#define SUN_GLINT_WARM_END 0.25", src);

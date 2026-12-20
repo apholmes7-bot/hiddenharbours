@@ -58,5 +58,18 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.LessOrEqual(form.z, 0.5f, "the lanes break into more separate pieces");
             Assert.LessOrEqual(form.w, 2.5f, "the lanes rise with roughness sooner than its cube");
         }
+
+        [Test]
+        public void ABreeze_ShowsWindTextureWithoutTheDotGridOrBroadBands()
+        {
+            var m = Water();
+            // 0.12 in patches above 0.5 left the harbour mouth and the open sea empty in a breeze.
+            Assert.GreaterOrEqual(m.GetFloat("_RippleStrength"), 0.35f, "small directional ripples read in a breeze");
+            Vector4 patch = m.GetVector("_RipplePatch");
+            Assert.LessOrEqual(patch.z, 0.4f, "the ripples gather in more, irregular groups");
+            Assert.AreEqual(0f, m.GetFloat("_EnvelopeBandDitherWin"), 1e-6f, "the band edges carry no regular dot grid");
+            Assert.LessOrEqual(m.GetFloat("_CloudStrength"), 0.2f, "the broad diagonal cloud shading stays faint");
+            Assert.GreaterOrEqual(m.GetVector("_SunGlintSea").x, 0.5f, "sun glints wait for a real chop, so a breeze is not glitter");
+        }
     }
 }
