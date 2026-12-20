@@ -87,6 +87,22 @@ namespace HiddenHarbours.Core
             => Mathf.Clamp01((t - firstSnow + 1) / (float)snowfall);
     }
 
+    [Serializable]
+    public struct SnowfallSettings
+    {
+        [Min(1)] public int DesktopFlakes, MobileFlakes;
+        [Range(0, 1)] public float SteadyRain, BlizzardRain, LooseCover, ThawRain, VeilOpacity;
+        [Min(0)] public float BlowingWind, BlizzardWind, FallSpeed, WindResponse, BlowingResponse;
+        [Min(1)] public float StreakPixels;
+        public static SnowfallSettings Default => new SnowfallSettings
+        {
+            DesktopFlakes = 480, MobileFlakes = 180,
+            SteadyRain = 0.09f, BlizzardRain = 0.35f, LooseCover = 0.6f, ThawRain = 0.22f,
+            VeilOpacity = 0.34f, BlowingWind = 8, BlizzardWind = 13, FallSpeed = 1.25f,
+            WindResponse = 0.22f, BlowingResponse = 0.7f, StreakPixels = 6
+        };
+    }
+
     public readonly struct DailySnow
     {
         public readonly float Cover;

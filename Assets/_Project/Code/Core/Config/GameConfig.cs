@@ -1535,11 +1535,12 @@ namespace HiddenHarbours.Core
                  "with no leaf detail left in it. 0.55 is the shipped read.")]
         public float FoliageSilhouetteStrength = DefaultFoliageSilhouetteStrength;
 
-        [Header("Foliage snow (tree snow by the calendar, recomputed and never saved)")]
+        [Header("Seasonal snow (recomputed, never saved)")]
         [Tooltip("When the snow comes to the trees and when it leaves, in days of the calendar. The trees " +
                  "wear the cover for the day the clock is on; nothing about it is saved, so a load shows " +
-                 "that day's snow. Ground, roof and shrub snow are later work and are not driven by this yet.")]
+                 "that day's snow. Ground, roofs and decks share this curve.")]
         public FoliageSnowSettings FoliageSnow = FoliageSnowSettings.Default;
+        public SnowfallSettings Snowfall = SnowfallSettings.Default;
 
         [Header("Depth drop (Rod Fishing v2 — the weighted rig's fall + the slack bottom tell)")]
         [Tooltip("The depth-fishing game's tunables (drop a weighted rig, count the fall, feel the floor): " +

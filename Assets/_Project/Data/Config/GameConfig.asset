@@ -503,6 +503,20 @@ MonoBehaviour:
     SnowShade: {r: 0.651, g: 0.745, b: 0.796, a: 1}
     SnowMiddle: {r: 0.827, g: 0.886, b: 0.91, a: 1}
     SnowLight: {r: 0.941, g: 0.965, b: 0.965, a: 1}
+  Snowfall:
+    DesktopFlakes: 480
+    MobileFlakes: 180
+    SteadyRain: 0.09
+    BlizzardRain: 0.35
+    LooseCover: 0.6
+    ThawRain: 0.22
+    VeilOpacity: 0.34
+    BlowingWind: 8
+    BlizzardWind: 13
+    FallSpeed: 1.25
+    WindResponse: 0.22
+    BlowingResponse: 0.7
+    StreakPixels: 6
   DepthDrop:
     SinkSpeedPerKgMps: 2
     MinSinkSpeedMps: 0.5

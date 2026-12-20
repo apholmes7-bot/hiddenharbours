@@ -2,6 +2,8 @@ using UnityEngine;
 
 namespace HiddenHarbours.Art
 {
+    public enum SnowKind { None, Flurries, Steady, Blowing, Blizzard }
+
     /// <summary>
     /// The PURE, deterministic maths behind every LIVING-COAST AMBIENT particle (sea mist, chimney smoke,
     /// gulls, dust motes). Like <see cref="WaterSurface"/> / <see cref="DayNightMath"/> /
@@ -23,6 +25,18 @@ namespace HiddenHarbours.Art
     /// </summary>
     public static class AmbientParticleMath
     {
+        public static SnowKind SnowMode(Core.DailySnow snow, float rain, float wind, in Core.SnowfallSettings look)
+        {
+            if (snow.Cover <= 0 || snow.Thaw) return SnowKind.None;
+            if (rain > 0 && rain >= look.BlizzardRain && wind >= look.BlizzardWind) return SnowKind.Blizzard;
+            if (wind >= look.BlowingWind && snow.Cover >= look.LooseCover) return SnowKind.Blowing;
+            if (rain <= 0) return SnowKind.None;
+            return rain < look.SteadyRain ? SnowKind.Flurries : SnowKind.Steady;
+        }
+
+        public static float LiquidRain(float rain, Core.DailySnow snow, in Core.SnowfallSettings look)
+            => snow.Thaw ? Mathf.Max(look.ThawRain, rain) : snow.Cover > 0 ? 0 : rain;
+
         // ==== deterministic hash (no System.Random — rule 5) ==============================================
 
         /// <summary>A stable 0..1 hash of a uint (the per-particle jitter source). Same avalanche as the
