@@ -54,9 +54,9 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest, Timeout(900000)]
         public IEnumerator PlantYearVillage()
         {
+            RequireAGraphicsDevice();
             string folder = System.Environment.GetEnvironmentVariable("HH_PLANT_CAPTURE");
             if (string.IsNullOrEmpty(folder)) Assert.Ignore("Set HH_PLANT_CAPTURE to the output directory.");
-            RequireAGraphicsDevice();
             yield return LoadRegion(StPeters); EnsureTheFollow(); HoldTheMood();
             var field = Object.FindAnyObjectByType<PlantField>();
             var pixel = _cam.GetComponents<Behaviour>().FirstOrDefault(b => b.GetType().Name == "PixelPerfectCamera");
@@ -114,6 +114,15 @@ namespace HiddenHarbours.Tests.PlayMode
                     close.Add(kind,foot);
                 }
                 bool cottageOnly = System.Environment.GetEnvironmentVariable("HH_PLANT_COTTAGE") == "1";
+                bool gardens = System.Environment.GetEnvironmentVariable("HH_PLANT_GARDENS") == "1";
+                if (gardens)
+                {
+                    views = views.Where(p => p.Key == "Basil" || p.Key == "Ginny")
+                        .ToDictionary(p => p.Key, p => p.Value);
+                    close = close.Where(p => p.Key == "Hedge" || p.Key == "Dory" || p.Key == "Kitchen" ||
+                        p.Key == "Rows" || p.Key == "Border" || p.Key == "WallBed")
+                        .ToDictionary(p => p.Key, p => p.Value);
+                }
                 if (cottageOnly)
                 {
                     var cottage = views["Ginny"];
@@ -147,6 +156,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         for(int i=0;i<4;i++) yield return null;
                         foreach(var view in views)
                         {
+                            if (gardens && d != 0 && (pass == 0 || label != "snow")) continue;
                             PlantFrame(view.Value,768,432,32);
                             for(int i=0;i<3;i++) yield return null;
                             byte[] pixels = Capture();
@@ -155,6 +165,7 @@ namespace HiddenHarbours.Tests.PlayMode
                                 if (pass == 0) summerLock[view.Key] = pixels;
                                 else Assert.IsTrue(summerLock[view.Key].SequenceEqual(pixels),view.Key+" changed in summer");
                             }
+                            if (gardens && d == 0) continue;
                             string name = Path.Combine(output,view.Key+"-"+label);
                             PlantPng(name+(pass==0?"-before":"")+".png",pixels,_w,_h);
                         }
@@ -174,7 +185,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     }
                 }
                 foreach(var page in pages) PlantPng(Path.Combine(output,"sheet-"+page.Key+".png"),page.Value,w*5,h*2);
-                if (cottageOnly)
+                if (cottageOnly || gardens)
                 {
                     yield return PlantLibrary(field,dates,output,true);
                     yield break;

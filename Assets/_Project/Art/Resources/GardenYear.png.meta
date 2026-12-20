@@ -11,6 +11,7 @@ TextureImporter:
     wrapU: 1
     wrapV: 1
   textureType: 0
+  spriteMode: 0
   maxTextureSize: 4096
   nPOTScale: 0
   alphaIsTransparency: 1
