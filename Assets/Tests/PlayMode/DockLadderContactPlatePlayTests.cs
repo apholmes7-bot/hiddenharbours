@@ -251,6 +251,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         if (washboard)
                         {
                             string shot = $"player-{SkipperMotionPlatePlayTests.Tide(water)}-{(direction == "Boarding" ? "down" : "up")}";
+                            bool grip = false, rungs = false;
                             for (int i = 0; i < 240; i++)
                             {
                                 float dt = i == 0 ? 0f : .25f;
@@ -259,9 +260,17 @@ namespace HiddenHarbours.Tests.PlayMode
                                 clock.SeekTo(clock.TotalSeconds + dt);
                                 yield return SkipperMotionPlatePlayTests.Settle();
                                 SkipperMotionPlatePlayTests.CaptureClose(_stage, output, shot, i, DrawnPoint());
-                                Debug.Log($"[washboard] {shot} {i} gap={gap} loops={loops} {clip.Clip} {DrawnPoint()}");
+                                if (controls.WashboardStage == WashboardCrossing.Stage.Grip) grip = true;
+                                if (controls.WashboardStage == WashboardCrossing.Stage.Rungs)
+                                {
+                                    Assert.AreEqual(direction == "Disembarking", grip);
+                                    rungs = true;
+                                }
+                                Debug.Log($"[washboard] {shot} {i} {controls.WashboardStage} gap={gap} loops={loops} {clip.Clip} {DrawnPoint()}");
                                 if (!controls.IsBoardingMove) break;
                             }
+                            Assert.IsTrue(grip);
+                            Assert.AreEqual(water < 2.2f, rungs);
                             Assert.AreEqual(direction == "Boarding" ? ControlMode.OnDeck : ControlMode.OnFoot, controls.Mode);
                             continue;
                         }

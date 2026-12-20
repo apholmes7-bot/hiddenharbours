@@ -1328,7 +1328,7 @@ namespace HiddenHarbours.Player
             BoardDeck();
         }
 
-        private void BoardDeckAt(Vector2? ladderLanding)
+        private void BoardDeckAt(Vector2? ladderLanding, Vector3? sole = null)
         {
             if (Mooring != null) Mooring.Stow();                     // the rope's stowed while you're aboard
             if (_boatController != null) _boatController.enabled = false;   // nobody at the helm yet
@@ -1339,7 +1339,10 @@ namespace HiddenHarbours.Player
             {
                 var deck = DeckWalk;
                 if (Player != null && Boat != null && deck != null)
-                    deck.SnapToFloorAtHeight(ladderLanding.Value, BoardSpotHeightMeters);
+                {
+                    if (!sole.HasValue || !deck.StandOnTheFloorNearest(sole.Value))
+                        deck.SnapToFloorAtHeight(ladderLanding.Value, BoardSpotHeightMeters);
+                }
                 else SnapPlayerToDeck(ladderLanding.Value);
             }
             else SnapPlayerToTheBoardSpot();
@@ -2042,6 +2045,8 @@ namespace HiddenHarbours.Player
         private Vector3 _returnFrom;
         private Vector3 _returnEnd;
         private float _returnSeconds;
+        private PlayerWashboardMove _crossing;
+        public WashboardCrossing.Stage? WashboardStage => _crossing.Stage;
         private IBoardingLadder _moveLadder;
         private Vector3 _moveLadderSeat;       // screen-space cap waypoint, including the rig's standoff
         private float _moveGapMetres;          // the tide gap this climb crosses (m), measured at the start
@@ -2144,6 +2149,7 @@ namespace HiddenHarbours.Player
                     Vector3.Distance(LegTwoStartWorld(), VaultEndWorld()), _boardApproachSpeed, _boardVaultHopMeters));
 
             // The fisher is now a free body in the air: nothing drives them but this move.
+            if (_crossing.Active) _moveLegTwoSeconds = _crossing.Path.Duration;
             if (_moveRoute == BoardingRoute.Ladder && kind == BoardingMoveKind.Disembarking)
                 Player.position = ApproachStartWorld(); // the free root takes over from the ridden picture here
             ApplyPlayerFor(Mode, inTransit: true);
@@ -2293,6 +2299,13 @@ namespace HiddenHarbours.Player
             // a MEASURED standoff off the plane, so seating the sprite on the stringers puts its hands
             // inside the wall. Never eyeballed (#454's contract states this outright).
             _moveLadderSeat = LadderSeatWorld(ladder, _moveBakeElevation);
+            if (_moveWashboards && _boatController != null && _boatController.Hull != null &&
+                _crossing.Begin(Player, Boat, _boatController.Hull.Visual, ladder, _moveShoreWorld, _boardApproachSpeed))
+            {
+                _moveGapMetres = _crossing.Path.Gap;
+                _moveEndPhase = _crossing.Path.Loops;
+                _moveClimbSeconds = _crossing.Path.ClimbSeconds;
+            }
             return true;
         }
 
@@ -2379,6 +2392,11 @@ namespace HiddenHarbours.Player
         /// </summary>
         private void TickLadderLeg(float legTwoElapsed, Vector3 climbStart)
         {
+            if (_crossing.Active)
+            {
+                Player.position = _crossing.At(legTwoElapsed, _moveKind == BoardingMoveKind.Boarding, Player.position.z);
+                return;
+            }
             Player.GetComponent<DeckRiderMeshPresenter>()?.BeginLadderForeground(Boat);
             bool descending = _moveKind == BoardingMoveKind.Boarding;
             float trans = _moveTransitionSeconds;
@@ -2489,6 +2507,8 @@ namespace HiddenHarbours.Player
         private Vector3 LegTwoStartWorld()
         {
             if (_moveRoute != BoardingRoute.Ladder) return RailWorld();
+            if (_crossing.Active) return _moveKind == BoardingMoveKind.Boarding
+                ? _moveShoreWorld : (Vector3)_crossing.DeckFeet;
             return _moveKind == BoardingMoveKind.Boarding
                 ? _moveLadderSeat
                 : _moveLadderSeat - new Vector3(0f,
@@ -2606,6 +2626,7 @@ namespace HiddenHarbours.Player
 
             bool ladderLanding = _moveRoute == BoardingRoute.Ladder && kind == BoardingMoveKind.Boarding;
             Vector2 landingRelative = _moveLadderLandingRelative;
+            Vector3? sole = _crossing.Active ? _crossing.Path.Sole : (Vector3?)null;
             if (Player != null)
                 Player.position = VaultEndWorld() - (ladderLanding ? HullRideOffsetNow() : Vector3.zero);
             _finishAtCurrentPosition = true;
@@ -2614,7 +2635,7 @@ namespace HiddenHarbours.Player
                 EndBoardingMove();
                 if (kind == BoardingMoveKind.Boarding)
                 {
-                    if (ladderLanding) BoardDeckAt(landingRelative);
+                    if (ladderLanding) BoardDeckAt(landingRelative, sole);
                     else BoardDeck();
                 }
                 else Disembark();
@@ -2649,6 +2670,7 @@ namespace HiddenHarbours.Player
         {
             if (_moveReturning) return;
             if (Player == null) { EndBoardingMove(); return; }
+            _crossing.End(false);
             _returnFrom = Player.position;
             _returnEnd = _moveKind == BoardingMoveKind.Boarding ? _moveShoreWorld : ApproachStartWorld();
             _returnSeconds = Mathf.Max(.01f, LadderBoardingMath.StepSeconds(
@@ -2680,7 +2702,8 @@ namespace HiddenHarbours.Player
         /// about everything else.</summary>
         private void EndBoardingMove()
         {
-            if (_moveRoute == BoardingRoute.Ladder && Player != null)
+            if (_crossing.Active) _crossing.End(_finishAtCurrentPosition && _moveKind == BoardingMoveKind.Disembarking);
+            else if (_moveRoute == BoardingRoute.Ladder && Player != null)
                 Player.GetComponent<DeckRiderMeshPresenter>()?.EndLadderForeground(
                     _finishAtCurrentPosition && _moveKind == BoardingMoveKind.Disembarking);
             _moveKind = BoardingMoveKind.None;
@@ -2723,6 +2746,7 @@ namespace HiddenHarbours.Player
 
         private Vector3 LadderLandingWorld()
         {
+            if (_crossing.Active) return _crossing.DeckFeet;
             var deck = DeckWalk;
             Vector3 world;
             if (deck == null || !deck.TryDeckPointWorldAtHeight(_moveLadderLandingRelative, BoardSpotHeightMeters, out world))

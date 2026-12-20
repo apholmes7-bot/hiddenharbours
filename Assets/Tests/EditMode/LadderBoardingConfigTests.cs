@@ -138,6 +138,42 @@ namespace HiddenHarbours.Tests.EditMode
                 "tide; 0.55 is the one-number swap to the wharf rig's stricter rule");
         }
 
+        [Test]
+        public void BothSidesOfEveryWashboardHull_UseTheirOwnHeightPlane()
+        {
+            int covered = 0;
+            var pier = new Pier();
+            foreach (string guid in AssetDatabase.FindAssets("t:BoatHullDef", new[] { "Assets/_Project/Data/Boats" }))
+            {
+                var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>(AssetDatabase.GUIDToAssetPath(guid));
+                var visual = hull.Visual;
+                if (visual == null || visual.Deck == null || !visual.Deck.HasWashboards())
+                {
+                    Debug.Log($"[no-washboard] {hull.Id}");
+                    continue;
+                }
+                foreach (int side in new[] { -1, 1 })
+                {
+                    Assert.IsTrue(WashboardCrossing.TryCreate(visual, Vector2.right * (hull.LengthMeters * side),
+                        0f, pier, out var path), hull.Id);
+                    Assert.AreEqual(side, Mathf.Sign(path.Cap.x), hull.Id);
+                    var board = System.Array.Find(visual.Deck.Areas, a => a.Kind == DeckAreaKind.Washboard &&
+                        (DeckAreaMath.Contains(a, path.Cap) || NearEdge(a, path.Cap)));
+                    Assert.IsNotNull(board, hull.Id);
+                    Assert.AreEqual(DeckAreaMath.HeightAt(board.HeightPlane, path.Cap), path.Cap.z, .0001f, hull.Id);
+                }
+                covered++;
+                Debug.Log($"[washboard-hull] {hull.Id}");
+            }
+            Assert.Positive(covered);
+        }
+
+        private static bool NearEdge(DeckArea area, Vector2 point)
+        {
+            DeckAreaMath.ClosestPointOnOutline(area, point, out float distance);
+            return distance < 1e-6f;
+        }
+
         private sealed class Pier : IBoardingLadder
         {
             public string Id => "test.pier";

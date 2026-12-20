@@ -40,8 +40,10 @@ namespace HiddenHarbours.Boats
                                      IBoardingLadder ladder, out WashboardCrossing crossing, float shoreSeconds = 0f)
         {
             crossing = default;
-            if (visual == null || ladder == null || !TryStrip(visual.Deck, station, out var cap, out _))
+            if (visual == null || ladder == null || !TryCap(visual.Deck, station, out var cap))
                 return false;
+            // Some short rails end aft of the beam. Approach at the selected station.
+            station.y = cap.y;
             int hint = -1;
             Vector2 deck = visual.Deck.ClampToWalkable(station, ref hint, out float z);
             if (hint < 0) return false;
@@ -120,6 +122,25 @@ namespace HiddenHarbours.Boats
             progress = Mathf.Clamp01((t - ClimbSeconds) / WharfSeconds);
             feet = Vector2.Lerp(_top, wharf, Mathf.SmoothStep(0, 1, progress));
             return Stage.Wharf;
+        }
+
+        private static bool TryCap(BoatDeckDef deck, Vector2 station, out Vector3 cap)
+        {
+            if (TryStrip(deck, station, out cap, out _)) return true;
+            if (deck == null || deck.Areas == null) return false;
+
+            // Keep to the ladder side on hulls with only a short strip (e.g. an aft cockpit).
+            float best = float.PositiveInfinity;
+            foreach (var area in deck.Areas)
+            {
+                if (area == null || area.Kind != DeckAreaKind.Washboard || !area.IsUsable()
+                    || Mathf.Sign(area.Bounds.x + area.Bounds.z) != Mathf.Sign(station.x)) continue;
+                var nearest = DeckAreaMath.ClosestPointOnOutline(area, station, out float distance);
+                if (distance >= best) continue;
+                best = distance;
+                cap = new Vector3(nearest.x, nearest.y, DeckAreaMath.HeightAt(area.HeightPlane, nearest));
+            }
+            return best < float.PositiveInfinity;
         }
 
         public static bool TryStrip(BoatDeckDef deck, Vector2 station, out Vector3 point, out float outerX)
