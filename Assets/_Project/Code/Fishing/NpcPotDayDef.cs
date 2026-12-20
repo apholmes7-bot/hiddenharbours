@@ -329,7 +329,10 @@ namespace HiddenHarbours.Fishing
                  "heading. Read only when the pot is drawn as a mesh (TrapDef.PotMesh). Negative lands it forward.")]
         public float PotRestAftOfHaulerMeters = 1.0f;
 
-        [Tooltip("Where the crate is drawn in her hands ashore, metres from her feet.")]
+        public HiddenHarbours.Core.CarryAnchorTableDef LandingAnchors;
+        [Tooltip("Size of the carry rig's grip model in metres, across, forward and up.")]
+        public Vector3 HeldCrateSize = new Vector3(0.50f, 0.40f, 0.35f);
+        [Tooltip("Fallback offset on a sprite without baked hand sockets.")]
         public Vector2 CrateCarryOffsetMeters = new Vector2(0f, 0.3f);
 
         [Tooltip("Where the crates go down, metres from the end of the route.")]

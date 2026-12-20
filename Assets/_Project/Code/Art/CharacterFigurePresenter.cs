@@ -436,6 +436,8 @@ namespace HiddenHarbours.Art
             }
             FellBackToGait = fellBack;
 
+            var load = character.FigureLoad;
+            if (load?.State != null) stateKey = load.State;
             // ADR 0041: the switch is PER STATE. A state not listed keeps its sheet.
             if (!skin.DrawsAsMesh(stateKey)) { _refusalKey = stateKey; Stop(Refusal.StateNotMeshed); return; }
 
@@ -458,7 +460,7 @@ namespace HiddenHarbours.Art
             // seed and time); a one-shot runs from the moment its state was entered and holds its end.
             double clipStart = clip.Loop ? 0d : _stateStartSeconds;
             int seed = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
-            int frame = Rowing ? rowFrame : CharacterSkinPose.FrameFor(clip, seed, now, clipStart);
+            int frame = load?.State != null ? load.Frame : Rowing ? rowFrame : CharacterSkinPose.FrameFor(clip, seed, now, clipStart);
 
             // Stood BEFORE it is posed: the look reads where the figure stands this frame.
             Place(stand, skin);
@@ -487,6 +489,7 @@ namespace HiddenHarbours.Art
                 Stop(Refusal.PoseRefused);
                 return;
             }
+            PlaceLoad(load, _figure);
             // Her footfalls, on the frames this figure plants a foot (the sheet is hidden, so it publishes none).
             _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Villager,
                        aboard: true, character.GetEntityId().GetHashCode());
@@ -560,7 +563,9 @@ namespace HiddenHarbours.Art
             bool inBeat = !driven && TryBeat(stand, skin, config, out stateKey, out beatStart, out beatScrub);
             _workInBeat = inBeat;
             bool working = inBeat || (!driven && TryWork(stand, skin, config, out stateKey));
-            if (driven)
+            var load = character.FigureLoad;
+            if (load?.State != null) stateKey = load.State;
+            else if (driven)
             {
                 stateKey = CharacterClipStateMap.StateKeyFor(move);
                 if (stateKey == null || !skin.TryGetClip(stateKey, out var moveClip) ||
@@ -635,7 +640,7 @@ namespace HiddenHarbours.Art
             // so a villager walked into view mid-beat is drawn where the timeline says he is.
             double clipStart = clip.Loop ? 0d : inBeat ? beatStart : _ashoreStateStartSeconds;
             int seed = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
-            int frame = driven ? ScrubFrame(progress, clip.FrameCount)
+            int frame = load?.State != null ? load.Frame : driven ? ScrubFrame(progress, clip.FrameCount)
                 : inBeat && !float.IsNaN(beatScrub) ? ScrubFrame(beatScrub, clip.FrameCount)
                 : CharacterSkinPose.FrameFor(clip, AshorePhaseSeed(seed, _keyHash), now, clipStart);
 
@@ -680,6 +685,7 @@ namespace HiddenHarbours.Art
                 Stop(Refusal.PoseRefused);
                 return;
             }
+            PlaceLoad(load, _ashoreFigure);
             AshoreYawDegrees = yaw;
             // Her footfalls, on the frames this figure plants a foot (a driven move scrubs the same clip, so its
             // plants follow the drawn feet too).
@@ -1160,6 +1166,17 @@ namespace HiddenHarbours.Art
         {
             if (o == null) return;
             if (Application.isPlaying) Destroy(o); else DestroyImmediate(o);
+        }
+
+        static void PlaceLoad(IFigureLoad load, IsoCharacterFigureRenderer figure)
+        {
+            if (load?.State == null || figure.FacetTransform == null) return;
+            var row = load.Sockets;
+            var skin = figure.SkinDef;
+            if (figure.TryBonePoint(skin.IndexOfBone(row.SocketLeft), out var left)
+                && figure.TryBonePoint(skin.IndexOfBone(row.SocketRight), out var right)
+                && figure.TryBonePoint(skin.IndexOfBone(row.BodyBone), out var body))
+                load.Place(figure.FacetTransform.localToWorldMatrix, left, right, body, figure.DrawnFrame);
         }
     }
 }

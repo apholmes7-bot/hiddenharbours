@@ -9,6 +9,20 @@ namespace HiddenHarbours.Tests.EditMode
     {
         const string Folder = "Assets/_Project/Data/Characters/";
 
+        [TestCase(0, -1)]
+        [TestCase(45, -1)]
+        [TestCase(90, 1)]
+        [TestCase(135, 1)]
+        [TestCase(180, 1)]
+        [TestCase(225, 1)]
+        [TestCase(270, 1)]
+        [TestCase(315, -1)]
+        public void CrateDrawsAcrossTheTorsoOnlyWhenFacingTheCamera(float heading, int order)
+        {
+            float depth = -Mathf.Cos(heading * Mathf.Deg2Rad) * 0.35f;
+            Assert.AreEqual(order, HiddenHarbours.App.SkipperCrate.Order(depth, 0.03f, heading));
+        }
+
         [Test]
         public void LoadsFollowTheSkinClockAndHaveACompleteBasis()
         {

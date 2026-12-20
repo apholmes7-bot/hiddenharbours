@@ -24,6 +24,7 @@ namespace HiddenHarbours.App
         private readonly SpriteRenderer _body;
         private readonly IsoCharacterSprite _iso;
         private readonly SpriteRenderer _inHands;
+        private readonly SkipperCrate _load;
         private readonly SpriteRenderer[] _atCounter;
         private bool _aboardHidden;
         private bool _onLadder;
@@ -83,6 +84,7 @@ namespace HiddenHarbours.App
             _inHands = hands.AddComponent<SpriteRenderer>();
             _inHands.sprite = def.LandingCrateSprite;
             _inHands.enabled = false;
+            _load = new SkipperCrate(def, _iso, _inHands);
 
             int grades = (def.GradeBreaksMm != null ? def.GradeBreaksMm.Length : 0) + 1;
             _atCounter = new SpriteRenderer[grades];
@@ -122,6 +124,7 @@ namespace HiddenHarbours.App
             _ladderProgress = moment.Step01;
             _iso.HoldSpeed(ashore ? moment.Velocity.magnitude : 0f);
 
+            _load.Tick(moment, now, ashore && moment.Crate >= 0);
             if (ashore)
             {
                 Vector2 at = moment.Position;
@@ -141,6 +144,11 @@ namespace HiddenHarbours.App
                 _body.sortingOrder = OrderAt(at.y);
                 bool holding = moment.Crate >= 0 && _inHands.sprite != null;
                 // Walking away from the camera the crate is in front of her, so her back hides it.
+                if (moment.OnLadder)
+                {
+                    _inHands.transform.localPosition = _def.CrateCarryOffsetMeters;
+                    _inHands.sprite = _def.LandingCrateSprite;
+                }
                 bool away = heading < 90f || heading > 270f;
                 if (holding) _inHands.sortingOrder = _body.sortingOrder + (away ? -1 : 1);
                 if (_inHands.enabled != holding) _inHands.enabled = holding;

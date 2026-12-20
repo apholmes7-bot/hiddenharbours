@@ -47,6 +47,7 @@ namespace HiddenHarbours.App
         private readonly BoatDeckDef _deck;
         private readonly GameObject _root;
         private readonly SpriteRenderer _inHand;
+        private readonly SkipperCrate _load;
         private readonly SpriteRenderer[][] _crates;
         private readonly int[] _shown;
         private readonly Vector2 _helm, _rail, _bench;
@@ -179,6 +180,7 @@ namespace HiddenHarbours.App
             }
             // Over her and over a crate she is stowing it in (a crate in front of her takes her order plus one).
             _inHand = Make("InHand", _rail, layer, order + 2);
+            _load = new SkipperCrate(def, _skipper, _inHand);
             _stand = _helm;
         }
 
@@ -193,6 +195,7 @@ namespace HiddenHarbours.App
             if (_skipper != null)
             {
                 _skipper.HoldSpeed(0f);
+                if (_skipper.FigureLoad == _load) _skipper.FigureLoad = null;
                 _skipper.RequireExactFigureState = _requiredExactFigureState;
             }
         }
@@ -310,6 +313,7 @@ namespace HiddenHarbours.App
                 }
             }
 
+            NpcLandingMoment loadMoment = default;
             // Home and landing: on deck she is where the landing says, a lifted crate in her hands; once she
             // is on the ladder the figure ashore is the one drawn and the deck's hand is empty.
             if (landing != null && landing.HasLanding && landing.IsLandingAt(now))
@@ -323,8 +327,9 @@ namespace HiddenHarbours.App
                     velocity = new Vector2(Vector2.Dot(at.Velocity, NpcPotDay.Starboard(_def.BerthHeadingDegrees)),
                                            Vector2.Dot(at.Velocity, NpcPotDay.Along(_def.BerthHeadingDegrees)));
                     held = null;
-                    if (at.Crate >= 0 && at.Step == NpcLandingStep.Carrying)
+                    if (at.Crate >= 0 && (at.Step == NpcLandingStep.Carrying || at.Step == NpcLandingStep.Lifting))
                     {
+                        loadMoment = at;
                         carried = _def.LandingCrateSprite;
                         carriedAt = stand;
                     }
@@ -341,6 +346,7 @@ namespace HiddenHarbours.App
             else Carry(carried, carriedAt, crate: true);
             if (_wasReturning && !returning) Splash();
             _wasReturning = returning;
+            _load.Tick(loadMoment, now, carried != null);
             FillCrates(catchOfTheDay, now, landing);
         }
 

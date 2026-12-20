@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Linq;
 using HiddenHarbours.Art;
+using HiddenHarbours.App;
 using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
 using NUnit.Framework;
@@ -84,10 +85,10 @@ namespace HiddenHarbours.Tests.PlayMode
             }
 
             yield return At(up + _def.LadderSeconds + 1.0);
-            AssertMesh(ashore, CharacterSkinStateMap.Walk, true);
+            AssertMesh(ashore, "carryCrateWalk", true);
             Assert.That(walk.FigureCharacter.Speed, Is.EqualTo(_def.LandingWalkSpeed).Within(0.001f));
             Assert.IsTrue(walk.InHands.enabled);
-            Assert.AreSame(_def.LandingCrateSprite, walk.InHands.sprite);
+            Assert.AreSame(NpcPotDeck.CrateFacing(_def, walk.FigureCharacter.HeadingDegrees), walk.InHands.sprite);
             Assert.AreEqual(1, walk.InHands.GetComponents<SpriteRenderer>().Length);
             Assert.IsNull(walk.InHands.GetComponent<MeshRenderer>());
             Assert.IsFalse(_boats.DeckOf(_def.Id).InHand.enabled);
@@ -153,7 +154,7 @@ namespace HiddenHarbours.Tests.PlayMode
             double onWharf = plan.StartSeconds + 2 * _def.DeckWalkSeconds + _def.CrateLiftSeconds + _def.LadderSeconds + 1.0;
             yield return At(onWharf);
             var ashore = walk.FigureCharacter.GetComponent<CharacterFigurePresenter>();
-            AssertMesh(ashore, CharacterSkinStateMap.Walk, true);
+            AssertMesh(ashore, "carryCrateWalk", true);
             walk.FigureCharacter.Configure(visual);
             yield return At(onWharf);
             AssertSprite(ashore);
