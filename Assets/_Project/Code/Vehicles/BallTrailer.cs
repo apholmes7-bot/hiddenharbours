@@ -12,6 +12,7 @@ namespace HiddenHarbours.Vehicles
         [SerializeField] VehicleMeshDef _body;
         [SerializeField] string _load;
         VehicleDoors _jack;
+        VehicleMeshDriver _driver;
         [SerializeField] int _units;
         [SerializeField] float _unitKg;
         [SerializeField] bool _secured;
@@ -29,8 +30,9 @@ namespace HiddenHarbours.Vehicles
 
         void OnEnable()
         {
-            VehicleSkinner.ApplyTowed(gameObject, _body);
+            _driver = VehicleSkinner.ApplyTowed(gameObject, _body).Driver;
             _jack = GetComponent<VehicleDoors>();
+            ProjectFrom(transform.up);
             Parked.Add(this);
         }
         void OnDisable()
@@ -52,11 +54,23 @@ namespace HiddenHarbours.Vehicles
             {
                 Vector2 axle = transform.TransformPoint(0, _rating.AxleY, 0);
                 angle = BoatKinematics.BearingDegrees(ball - axle);
+                if (_driver != null)
+                    _driver.TrailerTravelMeters += Vector2.Dot(ball - Socket, transform.up);
             }
             angle = bearing + VehicleCouplingMath.ClampArticulation(
                 Mathf.DeltaAngle(bearing, angle), _rating.MaxFoldDegrees);
             transform.rotation = Quaternion.Euler(0, 0, -angle);
             transform.position = ball - (Vector2)transform.up * _rating.SocketY;
+            ProjectFrom(Owner.transform.up);
+        }
+
+        // Project the two drawbars together about the pickup origin. Keep metres for
+        // the axle solve and leave the last drawing offset in place when released.
+        void ProjectFrom(Vector2 truckUp)
+        {
+            if (_driver == null) return;
+            Vector2 span = truckUp * _rating.BallY - (Vector2)transform.up * _rating.SocketY;
+            _driver.TrailerProjectionOffset = ForkMath.ProjectRigOffset(span, 0, _body.ElevationDeg) - span;
         }
     }
 }

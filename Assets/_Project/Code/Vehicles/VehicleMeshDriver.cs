@@ -43,6 +43,8 @@ namespace HiddenHarbours.Vehicles
         private Transform _visual;
         private VehicleMeshDef _def;
         private VehicleController _controller;
+        internal float TrailerTravelMeters { get; set; }
+        internal Vector3 TrailerProjectionOffset { get; set; }
 
         private VehicleFitment[] _fitments = System.Array.Empty<VehicleFitment>();
         private IHullPropRenderer[] _wheels = System.Array.Empty<IHullPropRenderer>();
@@ -205,7 +207,7 @@ namespace HiddenHarbours.Vehicles
         /// </summary>
         private void PoseSorting()
         {
-            int order = OrderAt(transform.position.y);
+            int order = OrderAt(transform.position.y + TrailerProjectionOffset.y);
             if (order == _sortOrder) return;
             _renderer.SetSorting(SortingLayer.NameToID("Default"), order);
             _sortOrder = order;
@@ -220,6 +222,9 @@ namespace HiddenHarbours.Vehicles
         {
             Vector2 up = transform.up;
             Vector2 axle = (Vector2)transform.position + up * _def.RearAxleY;
+            if (_controller == null && TrailerProjectionOffset != Vector3.zero)
+                axle = (Vector2)(transform.position + TrailerProjectionOffset) +
+                    ForkMath.ProjectRigOffset(up * _def.RearAxleY, 0, _def.ElevationDeg);
             float tire = _def.TireWidthMeters > 0f
                 ? _def.TireWidthMeters
                 : GroundPrintSettings.Current.DefaultTireWidthMetres;
@@ -262,13 +267,8 @@ namespace HiddenHarbours.Vehicles
         private void PosePixelGrid()
         {
             float grid = VehicleGridSnapMeters;
-            if (grid <= 0f)
-            {
-                if (_visual.localPosition != Vector3.zero) _visual.localPosition = Vector3.zero;
-                return;
-            }
-
-            Vector3 snapped = PixelGrid.Snap(transform.position, grid);
+            Vector3 origin = transform.position + TrailerProjectionOffset;
+            Vector3 snapped = grid > 0 ? PixelGrid.Snap(origin, grid) : origin;
             if (_visual.position != snapped) _visual.position = snapped;
         }
 
@@ -391,7 +391,7 @@ namespace HiddenHarbours.Vehicles
             }
             else
             {
-                float distance = _controller != null ? _controller.OdometerMeters : 0f;
+                float distance = _controller != null ? _controller.OdometerMeters : TrailerTravelMeters;
                 float revolutions =
                     -VehicleSteeringMath.RollRevolutions(distance, _def.WheelRadiusMeters);
                 rollLeftDegrees = revolutions * 360f;

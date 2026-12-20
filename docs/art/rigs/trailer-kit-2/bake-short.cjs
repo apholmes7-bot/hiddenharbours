@@ -20,6 +20,23 @@ function bake(rig, body) {
   const opts = {body, paint:'red', tow:'dually', gear:1}
   const faces = rig.assembly(rig.resolve(opts)).faces
   const mats = rig.makeMats(opts), cargo = FleetCargoIso
+  // At 32 px/m a 36 mm upright can disappear between samples. Thicken
+  // the lattice on both axes, with bright end uprights against the load.
+  if (s.family === 'utility') {
+    const spacing = (s.w/2-.06)/6
+    for (const f of faces.filter(f=>f.part==='gate' && f.mat==='galv')) {
+      const j = Math.round(f.v[0][0]/spacing)
+      f.v = f.v.map(([x,y,z])=>[j*spacing+(x-j*spacing)*1.9, -s.l/2+(y+s.l/2)*1.5, z])
+      if (Math.abs(j)===6 || j===0) f.mat='trim'
+    }
+  } else {
+    // A contrasting cap, reflective stripe and handle on the rig's winch post.
+    const y = s.l/2+.29, z = s.cradle.origin[2]+.46
+    cargo.box(faces,0,y,z+.11,.18,.16,.31,'paint')
+    cargo.box(faces,0,y,z+.30,.185,.165,.06,'trim')
+    cargo.box(faces,0,y,z+.42,.22,.19,.08,'lensA')
+    cargo.box(faces,.25,y+.14,z+.085,.16,.07,.075,'lensA')
+  }
   function load(list,at,colors) {
     for (const f of cargo.place(list,at)) {
       if (f.mat !== 'iron') {
