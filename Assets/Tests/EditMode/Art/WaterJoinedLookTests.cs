@@ -86,5 +86,16 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.LessOrEqual(lip.x, 0.15f, "a narrower lip");
             Assert.GreaterOrEqual(lip.y, 0.4f, "the lip is torn, so the seaward edge reads rough");
         }
+
+        [Test]
+        public void TheNightLampPatch_IsBrokenAndALittleDimmer()
+        {
+            var m = Water();
+            // 1.6 lit with relief 1 at gain 2.5 left a solid amber centre beside the wharf.
+            Assert.LessOrEqual(m.GetFloat("_BeamLitStrength"), 1.3f, "the lamp's patch on the water is a little dimmer");
+            Assert.Greater(m.GetFloat("_BeamLitStrength"), 0f, "the lamp still lights the water");
+            Assert.GreaterOrEqual(m.GetFloat("_BeamReliefStrength"), 1.2f, "the waves break the patch up more");
+            Assert.LessOrEqual(m.GetFloat("_BeamReliefMaxGain"), 2.2f, "no single facet flares into a solid block");
+        }
     }
 }

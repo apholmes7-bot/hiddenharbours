@@ -84,13 +84,13 @@ Material:
     - _MirrorSheen: 0.3125
     - _MirrorTiltScale: 6
     - _MirrorTiltSoft: 1
-    - _BeamLitStrength: 1.6
+    - _BeamLitStrength: 1.2
     - _AbsorptionBands: 6
     - _FloorFadeOneTone: 1
     - _FloorFadeTint: 0.15
-    - _BeamReliefMaxGain: 2.5
+    - _BeamReliefMaxGain: 2
     - _BeamReliefMinElevation: 0.15
-    - _BeamReliefStrength: 1
+    - _BeamReliefStrength: 1.4
     - _BoatLightBrighten: 2.5
     - _BoatLightGain: 0.5
     - _BoatLightTintAmount: 0.25

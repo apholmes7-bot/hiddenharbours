@@ -43,6 +43,9 @@ namespace HiddenHarbours.Tests.EditMode
             new[] { "    - _SurfShoreLip: {r: 0.12, g: 0.6, b: 0, a: 0}\n", "    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}\n" },
             new[] { "    - _SurfShoreAge: {r: 1, g: 0.3, b: 0.9, a: 1.5}\n", "    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n" },
             new[] { "    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 0}\n", "    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}\n" },
+            new[] { "    - _BeamLitStrength: 1.2\n", "    - _BeamLitStrength: 1.6\n" },
+            new[] { "    - _BeamReliefMaxGain: 2\n", "    - _BeamReliefMaxGain: 2.5\n" },
+            new[] { "    - _BeamReliefStrength: 1.4\n", "    - _BeamReliefStrength: 1\n" },
         };
 
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
