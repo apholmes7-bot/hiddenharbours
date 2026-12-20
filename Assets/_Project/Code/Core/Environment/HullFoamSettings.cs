@@ -47,12 +47,21 @@ namespace HiddenHarbours.Core
                  "point there, not a square end). Zero uses 0.12.")]
         [Range(0f, 1f)] public float ContactStemHalfBeams;
 
+        [Tooltip("THE SEA'S FOAM PARTS ROUND HER: how far beyond her waterline the wind's foam streaks are " +
+                 "kept clear of her, metres, so a lane breaks round a floating hull instead of running under " +
+                 "her. Drawn only. 0 = no clear band (the soft edge below still fades the foam at her side).")]
+        [Range(0f, 1f)] public float LaneClearMeters;
+        [Tooltip("How far the foam takes to come back beyond that clear band, metres: the soft edge of the " +
+                 "parting. 0 with a 0 clear band turns the parting off.")]
+        [Range(0f, 1f)] public float LaneClearSoftMeters;
+
         public static HullFoamSettings Default => new HullFoamSettings
         {
             TrailFlipSpeed = 0.15f,
             LeadWeight = 0.6f, LeadSpeedKnee = 3f, LeadSpanHalfBeams = 0.8f, LeadRadiusHalfBeams = 0.35f,
             SideWeight = 0.8f, SideSpeedKnee = 1.2f, SideRadiusHalfBeams = 0.3f, SideReach = 0.7f,
             ContactBowTaper = 0.35f, ContactStemHalfBeams = 0.12f,
+            LaneClearMeters = 0.08f, LaneClearSoftMeters = 0.06f,
         };
     }
 }
