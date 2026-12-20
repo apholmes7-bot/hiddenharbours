@@ -94,3 +94,19 @@ The table records the baseline. At Nine Mile Creek Boatyard, ask the yard seller
 The one new working advantage over the dories is physical pot stowage. The Punt fits one column of five lengthwise forward of the tiller. The plan reserves the after floor and uses a 4 cm edge inset. Each Punt keeps its own stack by stable hull id. Switching to a dory removes the live stack and its weight. The existing locker, deployment rules and save version 31 stand. Light hardware is checked by the fitting and regime suites. The night run is on the upgrade.
 
 No further small missing fitting, set-down or berth failure surfaced on these decks. Larger open work includes a way to select and physically berth inactive purchases, crew assignment and cabin access on future hulls, mooring points and decks for the two sloops, and a berth and draft review for larger boats. The later milestones above still apply.
+
+## Villager work candidates
+
+Start with the moored boats in Nine Mile Creek. NpcPotBoats looks up a day by owner and scene in NpcPotDayLibrary and uses the existing MooredBoat. For each pot day, author a separate NpcPotDayDef with the owner, home scene, season, gear and timing. Measure the actual home pose and depth at low tide, survey a clear exit, string and return, check the gear and crew positions and leave a landing window free of other traffic. The numbers below are local to the wall or float. Use the scene transform for the route.
+
+| Resident | Existing boat | What is missing |
+|---|---|---|
+| Ross MacDonald | Newfoundland hardtop inshore, wall 4, skipper and stowage | First candidate. Give him a day and short string sized to the smaller inshore plan. Check the hardtop clearance and hauling side on the return. |
+| Hughie Campbell | Northumberland open inshore, wall 5, stowage | Supply the missing skipper binding, verify his helm and working positions and stagger the day and landing against Ross. |
+| Dan Peters | Punt, float 2, skipper | A sheltered errand or short hand-worked string. Limit a trip to the five-pot column. Establish a hand-hauling position and a float route before using a commercial routine. |
+| Celeste Bernard | Dory Outboard, float 4, skipper | A short line-fishing or tender run needs a destination, timed activity and return path. No room for the commercial pot plan. |
+| Alma Boudreau | Console Skiff, float 6, skipper | Plot a supply run with a clear path past the console and one usable ring. Pot work would first need a measured stack plan and working position. |
+
+The three float jobs need an appropriate small-boat work routine or a verified hand-work variant before scheduling. Leo Arsenault, Yvette Doiron and Marie Gallant already have pot days at the Creek, as does Monique Landry at St Peters. Rice Point already has a stern trawler in NpcTrawlFleet. The wreck is separate. Leave the scripted Cape arrival alone.
+
+The shore props and preview rigs above have no resident boat to dispatch. To turn an aluminium skiff or work skiff set piece into one, first bind a full hull, deck, fittings, owner, skipper and mooring at an actual berth. For a Punt or buff dory, start with the live equivalent and author a new resident. The rack, trailer, planter and wreck supply no working hull. No new schedule or villager behaviour was built.
