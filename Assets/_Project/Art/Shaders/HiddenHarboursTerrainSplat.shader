@@ -621,8 +621,14 @@ Shader "HiddenHarbours/TerrainSplat"
                 // layer is the shader's half of that bargain.
                 col = TSA_Macro(col, wp);
 
-                // Only above spring high water. The margin may move inland, never seaward.
-                [branch] if (_FoliageSnow > 0 && e > _SnowCoast.x)
+                // NMC H4: the road floor over the ground, where its chunks are resident (see the header).
+                [branch]
+                if (_RoadLoaded > 0.5)
+                    col = RF4Over(col, wp, TerrainSky());
+
+                // Snow stays under the road, on exposed ground above spring high water.
+                // The margin may move inland, never seaward.
+                [branch] if (!RF4Covered && _FoliageSnow > 0 && e > _SnowCoast.x)
                 {
                     float2 px = floor(wp * ppm);
                     float fleck = SnowGrain(px);
@@ -644,11 +650,12 @@ Shader "HiddenHarbours/TerrainSplat"
                         float shelter = _SnowBankRect.z > 0 ?
                             SAMPLE_TEXTURE2D_LOD(_SnowBanks, sampler_LinearClamp, bankUV, 0).r : 0;
                         float2 d = 1.5 / max(_HeightWorldSize.xy, float2(.01,.01));
-                        float mean = SAMPLE_TEXTURE2D_LOD(_HeightTex,sampler_HeightTex,uv+d,0).r +
-                                     SAMPLE_TEXTURE2D_LOD(_HeightTex,sampler_HeightTex,uv-d,0).r +
-                                     SAMPLE_TEXTURE2D_LOD(_HeightTex,sampler_HeightTex,uv+float2(d.x,-d.y),0).r +
-                                     SAMPLE_TEXTURE2D_LOD(_HeightTex,sampler_HeightTex,uv-float2(d.x,-d.y),0).r;
-                        float hollow = saturate((mean*.25-r)*(_HeightMax-_HeightMin)*3);
+                        float ne = SAMPLE_TEXTURE2D_LOD(_HeightTex, sampler_HeightTex, uv + d, 0).r;
+                        float sw = SAMPLE_TEXTURE2D_LOD(_HeightTex, sampler_HeightTex, uv - d, 0).r;
+                        float se = SAMPLE_TEXTURE2D_LOD(_HeightTex, sampler_HeightTex, uv + float2(d.x,-d.y), 0).r;
+                        float nw = SAMPLE_TEXTURE2D_LOD(_HeightTex, sampler_HeightTex, uv - float2(d.x,-d.y), 0).r;
+                        float mean = (ne + sw + se + nw) * .25;
+                        float hollow = saturate((mean-r)*(_HeightMax-_HeightMin)*3);
                         float bankScale = TSA_VNoise(wpx*_SnowCoast.z,37);
                         float island = .32*bankScale + .48*bank + .20*chip + .22*crumble;
                         threshold = lerp(threshold, max(.025,island + .04 - .48*shelter - .25*hollow), melt);
@@ -672,11 +679,6 @@ Shader "HiddenHarbours/TerrainSplat"
                         }
                     }
                 }
-
-                // NMC H4: the road floor over the ground, where its chunks are resident (see the header).
-                [branch]
-                if (_RoadLoaded > 0.5)
-                    col = RF4Over(col, wp, TerrainSky());
 
                 // THE LEDGE CALM (owner 11 27): the shelf, talus and ledge rock at a cliff's foot lose some of
                 // their colour and spread, so the face over them reads as the wall and they as the floor. A
