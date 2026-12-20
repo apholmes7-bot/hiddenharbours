@@ -25,6 +25,8 @@ namespace HiddenHarbours.App
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Install()
         {
+            BoatHullSkinner.HullPresented -= Refit;
+            BoatHullSkinner.HullPresented += Refit;
             SceneManager.sceneLoaded -= OnSceneLoaded;
             SceneManager.sceneLoaded += OnSceneLoaded;
             if (!AutoBind) return;
@@ -125,13 +127,36 @@ namespace HiddenHarbours.App
             {
                 foreach (BoatController boat in root.GetComponentsInChildren<BoatController>(true))
                 {
-                    BoatHullDef hull = boat.Hull;
-                    BoatDeckDef deck = hull != null && hull.Visual != null ? hull.Visual.Deck : null;
-                    if (deck == null || pot == null || pot.StowageFor(deck) == null) continue;
-                    if (boat.GetComponent<PlayerDeckPotStack>() == null) MountDeck(boat.gameObject, deck, hull, pot, trap, def);
+                    BindDeck(boat, pot, trap, def);
                 }
                 foreach (CarryHands hands in root.GetComponentsInChildren<CarryHands>(true)) EnsureHands(hands);
             }
+        }
+
+        private static void Refit(BoatController boat)
+        {
+            // A purchase made on foot does not publish ActiveBoatChanged. A persistent boat
+            // also outlives its first region, so a scene-load scan alone misses both cases.
+            if (!AutoBind || !_begun || boat.GetComponent<OwnedFleet>() == null) return;
+            var def = PlayerPotStacks.Def;
+            if (def != null) BindDeck(boat, NpcPotStacks.Pot, FindTrap(def.TrapDefId), def);
+        }
+
+        private static void BindDeck(BoatController boat, PotStackDef pot, TrapDef trap, PlayerPotStacksDef def)
+        {
+            var hull = boat.Hull;
+            var deck = hull != null && hull.Visual != null ? hull.Visual.Deck : null;
+            var stack = boat.GetComponent<PlayerDeckPotStack>();
+            if (deck == null || pot == null || pot.StowageFor(deck) == null)
+            {
+                if (stack == null) return;
+                // Unregister and clear the live load, retaining the previous hull's saved row.
+                stack.enabled = false;
+                var view = boat.GetComponent<PlayerPotStackPresenter>();
+                if (view != null) view.enabled = false;
+                return;
+            }
+            MountDeck(boat.gameObject, deck, hull, pot, trap, def);
         }
 
         /// <summary>The deck spot id for a hull: one stack per boat.</summary>
@@ -147,8 +172,10 @@ namespace HiddenHarbours.App
             if (trap == null) Debug.LogWarning($"[pot-stacks] {DeckSpotId(def, hull)}: no trap {def?.TrapDefId} registered; the stack weighs nothing");
             stack.Configure(DeckSpotId(def, hull), deck, hull, pot, trap != null ? trap.MassKg : 0f,
                             trap == null || trap.MassIsAssumption, def != null ? def.DeckReachMeters : 0f);
+            stack.enabled = true;
             var view = root.GetComponent<PlayerPotStackPresenter>();
             if (view == null) view = root.AddComponent<PlayerPotStackPresenter>();
+            view.enabled = true;
             view.ShowDeck(stack, pot);
             return stack;
         }
@@ -201,7 +228,7 @@ namespace HiddenHarbours.App
             _deck = deck;
             _wharf = null;
             _pot = pot;
-            Redraw();
+            Redraw(force: true);
         }
 
         public void ShowWharf(WharfPotStackSpot wharf, PotStackDef pot)

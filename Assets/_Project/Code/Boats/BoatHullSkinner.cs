@@ -33,6 +33,9 @@ namespace HiddenHarbours.Boats
     /// </summary>
     public static class BoatHullSkinner
     {
+        // The composition root can refit deck gear only after the new mesh host exists.
+        public static event System.Action<BoatController> HullPresented;
+
         /// <summary>
         /// Name of the visual child the skin builds under the boat root. <b>Load-bearing:</b>
         /// <c>HiddenHarbours.Art.BoatSpotlight</c> looks this child up BY NAME to read the hull's wave
@@ -208,6 +211,7 @@ namespace HiddenHarbours.Boats
                     baseRenderer.enabled = true;
                     if (hull.Sprite != null) baseRenderer.sprite = hull.Sprite;   // null-safe: keep what's there
                 }
+                if (boat != null) HullPresented?.Invoke(boat);
                 return default;
             }
 
@@ -218,7 +222,9 @@ namespace HiddenHarbours.Boats
             // (the dory's) is drawn only on the hull that bought it. Callers with no hull in hand
             // (Apply, below) leave it null and the visual decides, as it always did.
             options.Propulsion = hull.Propulsion;
-            return Apply(root, visual, boat, options);
+            Rig rig = Apply(root, visual, boat, options);
+            if (boat != null) HullPresented?.Invoke(boat);
+            return rig;
         }
 
         /// <summary>
