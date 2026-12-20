@@ -55,6 +55,7 @@ namespace HiddenHarbours.Tests.PlayMode
         bool _intro;
         string _path;
         readonly Reading _reading = new Reading();
+        int _day = 56;
         float _hour = 13f;
 
         [UnityTearDown]
@@ -91,7 +92,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             for (int f = 0; f < frames; ++f)
             {
-                GameServices.Clock.SeekTo((56 + _hour / 24.0) * GameServices.Config.SecondsPerDay);
+                GameServices.Clock.SeekTo((_day + _hour / 24.0) * GameServices.Config.SecondsPerDay);
                 yield return null;
             }
         }
@@ -247,7 +248,12 @@ namespace HiddenHarbours.Tests.PlayMode
             Write(road,"Tavern-street");
             foreach (var s in friends) s.FigureCharacter.gameObject.SetActive(false);
 
+            // The skipper and hand use the live calendar and rain emitter.
+            // Start on a dry winter noon, then let the squall take precedence.
             _hour=12f;
+            int days = GameServices.DaysPerSeason;
+            _day = (int)Season.HardWinter * days - GameServices.Config.StartDayOfYear;
+            if (_day < 0) _day += 4 * days;
             Vector2 sea=door + Vector2.down*120f;
             MovePlayer(sea);
             var go=_stage.Track(new GameObject("Lobster boat"));
@@ -268,6 +274,14 @@ namespace HiddenHarbours.Tests.PlayMode
             var boatStrip=Panel(960,3*390);
             for(int j=0;j<3;j++)
             {
+                if (j==0)
+                {
+                    for (int d=1; d<days && VisibleRain.Intensity01>0; ++d)
+                    {
+                        ++_day;
+                        yield return Settle(36);
+                    }
+                }
                 if(j==1)
                 {
                     LocalWeather.SetSquall(new LocalSquall(0,Vector2.right,0,0,Color.white,1,new Vector2(1.6f,1.5f)));
@@ -275,6 +289,11 @@ namespace HiddenHarbours.Tests.PlayMode
                 hand.FigureDeckBearingDegrees=j==2?140:90;
                 yield return Settle(j==1 ? 150 : 36);
                 var leo=skipper.FigureCharacter.GetComponent<CharacterFigurePresenter>();
+                if (j==0)
+                {
+                    Assert.AreSame(hand.FigureCharacter.Visual.WinterOutfit,hand.Presenter.Figure.Attire);
+                    Assert.AreSame(skipper.FigureCharacter.Visual.WinterOutfit,leo.Figure.Attire);
+                }
                 Debug.Log($"[wardrobe] Leo {leo.WhyNot} {leo.Figure?.Attire?.Id} Junior {hand.Presenter.WhyNot} {hand.Presenter.Figure?.Attire?.Id}");
                 Tile(boatStrip,_stage.Capture(),sea+Vector2.up*1.2f,0,j,960,390);
             }
