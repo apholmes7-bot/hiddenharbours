@@ -449,6 +449,14 @@ ENDHLSL
             }
         }
 
+        [Test] public void FlatsUseOnlyDiscreteWeedAndStripsKeepTheirMetricAdvance()
+        {
+            var def = Resources.Load<TerrainShoreLinesDef>("TerrainShoreLines/StPetersShoreLines");
+            Assert.AreEqual(TerrainShoreLinesDef.Step.Off, def.Weedline);
+            string shader = File.ReadAllText("Assets/_Project/Art/Shaders/Include/TerrainShoreLines.hlsl");
+            StringAssert.Contains("return float2(along * address.b / 8.0,", shader);
+        }
+
         [Test] public void ShaderSamplesOnlyInsideBand_SeawardFirst()
         {
             string shader = File.ReadAllText("Assets/_Project/Art/Shaders/Include/TerrainShoreLines.hlsl");

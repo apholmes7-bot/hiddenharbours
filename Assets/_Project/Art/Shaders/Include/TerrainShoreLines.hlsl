@@ -63,7 +63,9 @@ uint SL_Variant(int cell)
 float2 SL_VaryUV(float4 address, int kind)
 {
     float along = address.g;
-    return float2(along * address.b / 8.0 + SL_Noise(along / 3.7, 31u + kind) * 1.7,
+    // Preserve arc length along the strip. Phase noise could cancel the advance
+    // of U and drag one texel for metres. V can still wander across the shore.
+    return float2(along * address.b / 8.0,
         address.r / 4.0 + SL_ANCHOR[kind] + (SL_Noise(along / 2.3, 47u + kind) - 0.5) * 0.06);
 }
 float SL_Wrack(float4 address, out float2 uv)
