@@ -15,7 +15,9 @@ namespace HiddenHarbours.Tests.PlayMode
 {
     public class NineMileCreekBerthFoamPlayTests : NineMileCreekBerthProof
     {
-        [UnityTest]
+        // Four tides x 22 hulls x 120 settling frames, plus two GPU readbacks per hull.
+        // Keep every frame and pixel check even on a shared editor machine.
+        [UnityTest, Timeout(600000)]
         public IEnumerator NoPaleWakeDiscUnderAnyResidentHullAtThePlateTides()
         {
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)

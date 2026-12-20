@@ -163,7 +163,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             Time.timeScale = 1f;
             Time.captureDeltaTime = 1f / SlowFps;
-            var csv = new StringBuilder("frame,seconds,speed,hersources,fieldsources,herstrongest\n");
+            var csv = new StringBuilder("frame,seconds,speed,hersources,fieldsources,herstrongest,flow,livepeak,arms,uploaded\n");
             int frames = Mathf.CeilToInt(seconds * SlowFps);
             int shot = 0;
             for (int frame = 0; frame < frames; frame++)
@@ -177,14 +177,23 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return null;
                 int owner = HullWaves.OwnerOf(she.Go);
                 HullWaveField field = HullWaves.Field;
-                int hers = 0;
-                float strongest = 0f;
+                double flow = GameServices.Clock?.FlowSeconds ?? Time.timeAsDouble;
+                int hers = 0, arms = 0;
+                float strongest = 0f, livePeak = 0f;
                 if (field != null)
                     for (int k = 0; k < field.Count; k++)
-                        if (field[k].Owner == owner) { hers++; strongest = Mathf.Max(strongest, field[k].Amplitude); }
-                csv.AppendLine(string.Format(CultureInfo.InvariantCulture, "{0},{1:F3},{2:F3},{3},{4},{5:F4}", frame, t, v,
-                    hers, field != null ? field.Count : -1, strongest));
-                if (frame % SlowEvery != 0) continue;
+                    {
+                        var wave = field[k];
+                        if (wave.Owner != owner) continue;
+                        hers++;
+                        if (wave.Travel != Vector2.zero) arms++;
+                        strongest = Mathf.Max(strongest, wave.Amplitude);
+                        livePeak = Mathf.Max(livePeak, wave.AmplitudeAt(flow));
+                    }
+                csv.AppendLine(string.Format(CultureInfo.InvariantCulture,
+                    "{0},{1:F3},{2:F3},{3},{4},{5:F4},{6:F3},{7:F4},{8},{9}", frame, t, v,
+                    hers, field?.Count ?? -1, strongest, flow, livePeak, arms, Shader.GetGlobalVector("_HHHullWaveParams").x));
+                if ((frame + 1) % SlowEvery != 0) continue;
                 byte[] rgba = Capture();
                 var tex = new Texture2D(_w, _h, TextureFormat.RGBA32, false);
                 tex.LoadRawTextureData(rgba);
