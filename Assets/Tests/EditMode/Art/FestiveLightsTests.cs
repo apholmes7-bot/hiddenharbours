@@ -12,6 +12,22 @@ namespace HiddenHarbours.Tests.Art.EditMode
         const string Path = "Assets/_Project/Data/Config/GameConfig.asset";
 
         [Test]
+        public void TreeUsesTheSameFootOrderAsAPassingWalker()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<GameConfig>(Path);
+            var layout = JsonUtility.FromJson<FestiveLights.Layout>(config.FestiveLayout.text);
+            var tree = System.Array.Find(layout.pieces, p => p.host == "tavern" && p.slot == "tree");
+            Assert.NotNull(tree);
+            float foot = tree.footY / (float)layout.ppu;
+            Assert.That(foot, Is.LessThan(-1.8f), "south of the dance floor");
+            Assert.That(tree.footX / (float)layout.ppu, Is.LessThan(-1f), "west of the door");
+            int Walker(float y) => YSortSprite.OrderFor(y, SortingBands.DecorBase,
+                SortingBands.OrdersPerMetre, SortingBands.DecorFloor, SortingBands.DecorCeiling);
+            Assert.Greater(Walker(foot - .4f), FestiveLights.FootOrder(foot));
+            Assert.Less(Walker(foot + .4f), FestiveLights.FootOrder(foot));
+        }
+
+        [Test]
         public void AtlasAndMountsAreComplete()
         {
             var config = AssetDatabase.LoadAssetAtPath<GameConfig>(Path);

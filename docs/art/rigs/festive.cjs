@@ -18,6 +18,7 @@ function hash(key) {
   return n;
 }
 function fixture(host,slot,at,draw,until,face=-1) {
+  const indoor=!['green','shell','boat'].includes(slot);
   let pixels=[], glow=[], seed=hash(host);
   const point=(x,y,c,a=255,layer=pixels)=>layer.push([Math.round(x),Math.round(y),c,a]);
   function disc(x,y,r,c,a=255,layer=pixels) {
@@ -29,7 +30,7 @@ function fixture(host,slot,at,draw,until,face=-1) {
     disc(x,y,r+.5,0x263636);
     disc(x,y,r,c);
     point(x,y+1,0xffe8bc);
-    for(const [radius,alpha] of [[8,13],[5,29],[3,80],[r,255]])
+    for(const [radius,alpha] of (indoor ? [[4,10],[2,26],[r,180]] : [[8,13],[5,29],[3,80],[r,255]]))
       disc(x,y,radius,c,alpha,glow);
     point(x,y,0xffefd0,255,glow);
   }
@@ -72,9 +73,12 @@ function fixture(host,slot,at,draw,until,face=-1) {
       const i=4*(x+y*fr.w);
       if(!rgba[i+3])continue;
       const xx=Math.round((x-fr.pivot[0])*scale),yy=Math.round((fr.pivot[1]-y)*scale);
-      point(xx,yy,(rgba[i]<<16)+(rgba[i+1]<<8)+rgba[i+2]);
+      const c=(rgba[i]<<16)+(rgba[i+1]<<8)+rgba[i+2];
+      // The keeper cuts a wider fir. Keep whole needles and the same floor pivot.
+      const spread=host==='tavern' && indoor ? 2 : 1;
+      for(let j=0;j<spread;j++) point(xx*spread+j,yy,c);
       if(!rows.has(yy))rows.set(yy,[]);
-      rows.get(yy).push(xx);
+      rows.get(yy).push(xx*spread);
     }
     const h=Math.max(...rows.keys());
     for(let y=Math.round(h*.23);y<h-6;y+=Math.max(10,Math.round(h/6))){
@@ -87,7 +91,7 @@ function fixture(host,slot,at,draw,until,face=-1) {
       point(i,h,amber);point(0,h+i,amber);
       point(i,h,amber,220,glow);point(0,h+i,amber,220,glow);
     }
-    bulb(0,h,amber);
+    bulb(0,h,amber,true);
   }
   draw({swag,wreath,candle,tree,bulb});
   if(!pixels.length)return;
@@ -101,7 +105,7 @@ function fixture(host,slot,at,draw,until,face=-1) {
   }
   write(pixels,0);write(glow,w+2);
   pieces.push({host,slot,face,footX:at[0],footY:at[1],x0,y0,x:left,y:size-top-h,w,h,
-    lit:!!glow.length,until:until??(22.5+(seed%6)/4)});
+    gain:indoor ? .09 : 1,lit:!!glow.length,until:until??(22.5+(seed%6)/4)});
   left+=width;shelf=Math.max(shelf,h+2);
 }
 
@@ -115,14 +119,14 @@ const homes=[
     [[-137,43],[0,104],7,5],[[0,104],[137,43],7,5],
     [[-119,-70],[0,-70],5,4],[[0,-70],[119,-70],5,4]]},
   {key:'harbourGable',face:4,level:1,door:[0,-36]},
-  {key:'whiteFarmhouse',face:1,level:3,door:[-113,-32,6,.7],pane:[39,-42],runs:[
+  {key:'whiteFarmhouse',face:1,level:3,door:[-113,-32,6,.7],pane:[37,-41],runs:[
     [[-233,-18],[-167,-54],4,4],[[-128,-81],[-61,-123],4,4],
     [[-235,88],[-134,26],5,6],[[-134,26],[-61,-24],4,6]]},
   {key:'whiteGable',face:4,level:0,door:[0,-39]},
   {key:'creamSaltbox',face:4,level:3,door:[0,-39],runs:[
     [[-112,-10],[-30,-10],4,4],[[30,-10],[112,-10],4,4],
     [[32,-91],[108,-91],4,3]]},
-  {key:'redSaltbox',face:2,level:2,pane:[-111,-32]},
+  {key:'redSaltbox',face:2,level:2,pane:[-43,-32]},
   {key:'sageCottage',face:2,level:2,pane:[-104,-32]},
   {key:'basil_house',face:4,door:[0,-39],pane:[-66,-46],runs:[
     [[-109,-90],[-31,-90],5,3],[[31,-90],[109,-90],5,3]]}
@@ -130,9 +134,15 @@ const homes=[
 for(const home of homes){
   home.level ??= hash(home.key)%4;
   if(!home.level) continue;
-  fixture(home.key,'shell',[0,0],({swag,wreath,candle})=>{
+  fixture(home.key,'shell',[0,0],({swag,wreath,candle,bulb})=>{
     if(home.door) wreath(...home.door);
-    if(home.level>=2 && home.pane) candle(...home.pane);
+    if(home.level>=2 && home.pane) {
+      const [x,y]=home.pane;
+      candle(x,y);
+      // Two colours of the tree beyond the glass, clear of the mullion.
+      bulb(x+12,y+4,colours[0],true);
+      bulb(x+7,y+17,colours[2],true);
+    }
     if(home.level>=3) for(const run of home.runs||[])swag(...run);
   },home.end,home.face);
 }
@@ -140,6 +150,36 @@ fixture('tavern','green',[228,-41],({tree})=>tree('young',2,1),24);
 fixture('Moored_owner.landry_monique','boat',[0,0],({swag})=>{
   swag([-5,149],[133,72],9,16);
 },23,90);
+
+// TavernFurniture ground anchors. Separate the beam, counter and floor pieces
+// so a visitor can stand between them. The entry tree is west of the door.
+fixture('tavern','tree',[-48,-72],({tree})=>tree('sapling',0,1),24,4);
+fixture('tavern','bar',[57,32],({swag})=>{
+  swag([-35,24],[0,24],2,4,true);
+  swag([0,24],[35,24],2,4,true);
+},24,4);
+fixture('tavern','beam',[0,87],({swag,wreath})=>{
+  swag([-188,87],[-98,87],5,7,true);
+  swag([-98,87],[6,87],5,7,true);
+  swag([70,87],[186,87],6,7,true);
+  wreath(-62,65,7);
+},24,4);
+fixture('generalStore','shelves',[0,80],({swag})=>{
+  swag([-67,3],[-10,3],3,4,true);
+  swag([26,3],[86,3],3,4,true);
+},22.75,4);
+fixture('generalStore','counter',[-24,-47],({swag})=>{
+  swag([-31,15],[21,15],4,4,true);
+  swag([95,26],[95,-19],3,0,true);
+},22.75,4);
+for(const [key,at] of [
+  ['redSaltbox',[-114,59]], ['sageCottage',[-116,64]], ['whiteFarmhouse',[-171,-10]]
+]){
+  const home=homes.find(h=>h.key===key);
+  if(home.level<2)continue;
+  const end=pieces.find(p=>p.host===key).until;
+  fixture(key,'tree',at,({tree})=>tree('sapling',1,1),end,home.face);
+}
 
 png.write(root+'/Art/Foliage/Festive.png',size,size,atlas);
 fs.writeFileSync(root+'/Data/Config/Festive.json',JSON.stringify({

@@ -8,5 +8,6 @@ namespace HiddenHarbours.Core
         Transform Ground { get; }
         int Facing { get; }
         SpriteRenderer ShellRenderer { get; }
+        SpriteRenderer RoomRenderer { get; }
     }
 }

@@ -26,14 +26,14 @@ namespace HiddenHarbours.Art
             public string host, slot;
             public int face, footX, footY, x0, y0, x, y, w, h;
             public bool lit;
-            public float until;
+            public float until, gain;
         }
 
         sealed class Mount
         {
             public GameObject Root;
             public SpriteRenderer Trim, Light, Surface;
-            public float Until;
+            public float Until, Gain;
             public Transform Boat;
             public int Heading;
             public Sprite BaseSprite, GlowSprite;
@@ -79,7 +79,7 @@ namespace HiddenHarbours.Art
             float hour = GameServices.Clock.HourOfDay;
             var emission = SpriteLightMath.EmitResponse(SpriteLightMath.EmitLevelMax / 255f,
                 tint, Color.white, _layout.strength, _threshold, _softness, 0);
-            emission.a = 1;
+
             foreach (var m in _mounts)
             {
                 if (!m.Root) continue;
@@ -97,7 +97,9 @@ namespace HiddenHarbours.Art
                 if (lit && (!m.Showing || changed))
                 {
                     m.Light.GetPropertyBlock(_block);
-                    _block.SetVector(Colour, emission);
+                    var colour = emission * m.Gain;
+                    colour.a = 1;
+                    _block.SetVector(Colour, colour);
                     m.Light.SetPropertyBlock(_block);
                 }
                 m.Showing = lit;
@@ -133,17 +135,18 @@ namespace HiddenHarbours.Art
                 {
                     if (!sites.TryGetValue((p.host, p.face), out var site)) continue;
                     host = site.Ground;
-                    surface = site.ShellRenderer;
+                    surface = p.slot == "shell" ? site.ShellRenderer : site.RoomRenderer;
                     if (!surface) continue;
                 }
                 var root = new GameObject("Midwinter " + p.slot);
                 root.transform.position = host.position + new Vector3(p.footX, p.footY) / _layout.ppu;
                 root.transform.SetParent(host, true);
                 var group = root.AddComponent<SortingGroup>();
-                group.sortingOrder = surface ? surface.sortingOrder + 1 : FootOrder(root.transform.position.y);
+                group.sortingOrder = p.slot == "shell"
+                    ? surface.sortingOrder + 1 : FootOrder(root.transform.position.y);
                 if (surface) group.sortingLayerID = surface.sortingLayerID;
                 var mount = new Mount { Root = root, Trim = Layer(false), Surface = surface,
-                    Until = p.until, Way = way, Boat = host, Heading = p.face };
+                    Until = p.until, Gain = p.gain, Way = way, Boat = host, Heading = p.face };
                 mount.BaseSprite = mount.Trim.sprite;
                 if (p.lit)
                 {
