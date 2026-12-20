@@ -1035,7 +1035,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// that aspect every LateUpdate. Attach, let the overlay refit, and only then drive and freeze.
         /// </para>
         /// </summary>
-        IEnumerator FrameOn(Transform subject, Bounds run)
+        IEnumerator FrameOn(Transform subject, Bounds run, int heightPx = PlateHeightPx, int widthPx = 0)
         {
             var follow = Object.FindFirstObjectByType<CameraFollow>();
             if (follow == null)
@@ -1056,8 +1056,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (_cam != null) _cam.targetTexture = null;
                 if (_rt != null) { _rt.Release(); Object.DestroyImmediate(_rt); }
                 _cam = cam;
-                _h = PlateHeightPx;
-                _w = Mathf.RoundToInt(_h * _cam.aspect);
+                _h = heightPx;
+                _w = widthPx > 0 ? widthPx : Mathf.RoundToInt(_h * _cam.aspect);
                 _rt = new RenderTexture(_w, _h, 24, RenderTextureFormat.ARGBHalf);
                 _rt.Create();
                 _cam.targetTexture = _rt;
@@ -1087,6 +1087,7 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (CameraFollow f in Resources.FindObjectsOfTypeAll<CameraFollow>())
             {
                 if (f == null || !f.gameObject.scene.IsValid()) continue;
+                if (_parked.Contains(f)) continue;
                 _parked.Add(f);
                 _parkedWas.Add(f.enabled);
                 f.enabled = false;
@@ -1107,6 +1108,7 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (Behaviour b in _cam.GetComponents<Behaviour>())
             {
                 if (b == null || b.GetType().Name != "PixelPerfectCamera") continue;
+                if (_parkedPpc == b) break;
                 _parkedPpc = b;
                 _parkedPpcWas = b.enabled;
                 b.enabled = false;

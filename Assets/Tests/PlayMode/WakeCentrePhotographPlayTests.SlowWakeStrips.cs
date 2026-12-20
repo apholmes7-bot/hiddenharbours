@@ -1,11 +1,9 @@
 using System.Collections;
-using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
 using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
@@ -15,12 +13,14 @@ namespace HiddenHarbours.Tests.PlayMode
 {
     /// <summary>
     /// CAPTURE HARNESS, run by name only: the lobster boat along the wharf at harbour speeds (0.5, 1 and 2 m/s)
-    /// and slowing from 2 m/s to a stop, by day and at dusk, through the game's own camera at the game's own
+    /// and slowing from 2 m/s to a stop, by day, dusk and night, through the game's own camera at the game's own
     /// zoom, followed as the game follows her, at real game speed (30 fps, a fixed capture step). Every sixth
     /// frame is written as a JPEG to <c>HH_STRIP_DIR</c> (default <c>Evidence~/slow-wake</c>).
     /// <c>HH_WAKE_SLOW_PHASE</c> (default "before,after") names the arms: "before" zeroes the harbour-speed dials
     /// (<see cref="HullWaveSettings.MotorVSlowCrestMetres"/>, <see cref="HullWaveSettings.MotorVSlowTrail"/>),
-    /// which is exactly the wake as it shipped before them, so the arms are the same shot.
+    /// which is the wake as it shipped before them. Optional "contrast" is a diagnostic only. It forces the
+    /// post-grade light at noon. HH_WAKE_PROBE=1 counts green-channel differences with no sources on the
+    /// same frozen frame. HH_WAKE_OPEN=1 moves the run off the wharf. HH_WAKE_SLOW_RUNS selects speeds.
     /// </summary>
     public partial class WakeCentrePhotographPlayTests
     {
@@ -29,12 +29,11 @@ namespace HiddenHarbours.Tests.PlayMode
         const float SlowGameZoomOrtho = 7.03125f;
         const int SlowFps = 30;
         const int SlowEvery = 6;
-        const float SlowWharfStandOffMetres = 6f;
         const float SlowSettleSeconds = 40f;
-        const float SlowWharfMaxMetres = 150f;
-        const float SlowWharfPieceMetres = 8f;
-        const float SlowWharfRunInMetres = 18f;
-        const float SlowLookAsternMetres = 2.5f;
+        const float SlowLookAsternMetres = 1.25f;
+        const int SlowHeightPx = 450; // 14.0625 metres at the game scale of 32 pixels per metre
+        // NineMileCreekGroundPlan.CraneCap spans x 50..78 at y 76. Keep the beam off the fenders.
+        static readonly Vector2 Alongside = new Vector2(64f, 70.5f);
 
         [UnityTest, Timeout(7200000), Explicit("capture harness: the lobster boat's wake at harbour speeds; run by name only")]
         public IEnumerator ZzSlowWakeStrips()
@@ -42,37 +41,43 @@ namespace HiddenHarbours.Tests.PlayMode
             RequireAGraphicsDevice();
             yield return LoadRegion();
 
-            bool wharf = TryWharfRun(out Vector2 runStart, out Vector2 runDir, out string where);
-            if (!wharf)
-            {
-                Assert.IsTrue(TryLegAnchors(1, out var starts, out _), "no wharf and no open water");
-                runStart = starts[0] - Vector2.right * 14f;
-                runDir = Vector2.right;
-                where = "open water (no wharf found)";
-            }
-            Debug.Log($"[slow-wake] run start {runStart} dir {runDir} along {where}");
-
+            bool open = System.Environment.GetEnvironmentVariable("HH_WAKE_OPEN") == "1";
+            Vector2 finish = open ? new Vector2(110f, 37f) : Alongside;
+            Vector2 runDir = Vector2.left;
             string root = System.Environment.GetEnvironmentVariable("HH_STRIP_DIR");
             if (string.IsNullOrEmpty(root)) root = Path.Combine(Application.dataPath, "../Evidence~/slow-wake");
             Directory.CreateDirectory(root);
             File.WriteAllText(Path.Combine(root, "where.txt"),
-                $"start {runStart.x:F1},{runStart.y:F1} dir {runDir.x:F3},{runDir.y:F3} along {where}\n");
+                $"Nine Mile Creek, arriving at {finish} heading west\n");
 
             string phases = System.Environment.GetEnvironmentVariable("HH_WAKE_SLOW_PHASE") ?? "before,after";
             string hours = System.Environment.GetEnvironmentVariable("HH_WAKE_SLOW_HOURS") ?? "11,21.4";
             float captureWas = Time.captureDeltaTime;
+            var clock = GameServices.Clock;
+            Assert.IsNotNull(clock);
+            bool paused = clock.IsPaused, held = clock.IsHeld;
+            float scale = clock.TimeScale;
             try
             {
+                // The region boots at the title. Holding the hour keeps tide and lighting fixed,
+                // but a paused clock also freezes FlowSeconds and the wave chains lay nothing.
+                Debug.Log($"[slow-wake] entering capture paused={paused} held={held} scale={scale}");
+                clock.IsPaused = false;
+                clock.IsHeld = true;
                 foreach (string h in hours.Split(','))
                 {
                     float hour = float.Parse(h, CultureInfo.InvariantCulture);
-                    string when = hour < 18f ? "day" : "dusk";
+                    string when = hour < 6f || hour >= 23f ? "night" : hour < 18f ? "day" : "dusk";
                     foreach (string phase in phases.Split(','))
                     {
                         RestoreHullWaves();
+                        // Diagnostic only. These luminance thresholds are shared with oar rings.
+                        if (phase == "contrast")
+                            EditHullWaves((ref HullWaveSettings w) => { w.LowLightStartLuminance = 1f; w.LowLightFullLuminance = 0.98f; w.MotorVLowLightGain = 2f; });
                         if (phase == "before")
                             EditHullWaves((ref HullWaveSettings w) => { w.MotorVSlowCrestMetres = 0f; w.MotorVSlowTrail = 0f; });
-                        if (GameServices.Clock != null) GameServices.Clock.IsHeld = false;
+                        clock.TimeScale = 1f;
+                        Time.captureDeltaTime = 1f / SlowFps;
                         yield return SetHour(hour);
                         string runs = System.Environment.GetEnvironmentVariable("HH_WAKE_SLOW_RUNS") ?? "0.5,1,2,stop";
                         foreach (string run in runs.Split(','))
@@ -80,12 +85,13 @@ namespace HiddenHarbours.Tests.PlayMode
                             if (run == "stop")
                             {
                                 // 5 s at 2 m/s, slowing evenly to a stop over 8 s, then 6 s lying still.
-                                yield return SlowRun(root, $"{phase}-{when}-stopping", runStart, runDir,
+                                yield return SlowRun(root, $"{phase}-{when}-stopping", finish - runDir * 18f, runDir,
                                     t => t < 5f ? 2f : Mathf.Max(0f, 2f - (t - 5f) * 0.25f), 19f);
                                 continue;
                             }
                             float v = float.Parse(run, CultureInfo.InvariantCulture);
-                            yield return SlowRun(root, $"{phase}-{when}-{run}ms", runStart, runDir, _ => v, 14f);
+                            float duration = Mathf.Min(14f, 28f / v);
+                            yield return SlowRun(root, $"{phase}-{when}-{run}ms", finish - runDir * v * duration, runDir, _ => v, duration);
                         }
                     }
                 }
@@ -93,54 +99,11 @@ namespace HiddenHarbours.Tests.PlayMode
             finally
             {
                 RestoreHullWaves();
-                if (GameServices.Clock != null) GameServices.Clock.IsHeld = false;
+                clock.IsHeld = held;
+                clock.IsPaused = paused;
+                clock.TimeScale = scale;
                 Time.captureDeltaTime = captureWas;
             }
-        }
-
-        /// <summary>A line along the region's wharf face, out on the water beside it, from one end. The face is
-        /// found from the small pieces hung on it (fenders, ladders: the object named for the wharf's water
-        /// side), and the land from the object named for its land side. False if either is missing.</summary>
-        static bool TryWharfRun(out Vector2 start, out Vector2 dir, out string where)
-        {
-            start = Vector2.zero; dir = Vector2.right; where = null;
-            if (!TryNamedBounds("wharfwaterside", SlowWharfPieceMetres, out Bounds face, out string faceName)) return false;
-            if (!TryNamedBounds("wharflandside", SlowWharfMaxMetres, out Bounds land, out _)) return false;
-            bool alongX = face.size.x >= face.size.y;
-            dir = alongX ? Vector2.right : Vector2.up;
-            Vector2 across = alongX ? Vector2.up : Vector2.right;
-            float halfAcross = alongX ? face.extents.y : face.extents.x;
-            float halfAlong = alongX ? face.extents.x : face.extents.y;
-            Vector2 c = face.center;
-            float outward = Vector2.Dot(c - (Vector2)land.center, across) >= 0f ? 1f : -1f;
-            Vector2 line = c + across * outward * (halfAcross + SlowWharfStandOffMetres);
-            start = line - dir * (halfAlong - SlowWharfRunInMetres);
-            where = $"{faceName} (face {face.size.x:F0} x {face.size.y:F0} m), {SlowWharfStandOffMetres} m out from its fenders";
-            return true;
-        }
-
-        static bool TryNamedBounds(string nameKey, float maxPiece, out Bounds bounds, out string name)
-        {
-            bounds = default; name = null;
-            bool any = false;
-            for (int s = 0; s < SceneManager.sceneCount; s++)
-            {
-                Scene scene = SceneManager.GetSceneAt(s);
-                if (!scene.isLoaded) continue;
-                foreach (GameObject rootGo in scene.GetRootGameObjects())
-                foreach (Transform t in rootGo.GetComponentsInChildren<Transform>(true))
-                {
-                    if (t.name.IndexOf(nameKey, System.StringComparison.OrdinalIgnoreCase) < 0) continue;
-                    foreach (Renderer r in t.GetComponentsInChildren<Renderer>())
-                    {
-                        Vector3 sz = r.bounds.size;
-                        if (sz.x <= 0f || sz.y <= 0f || sz.x > maxPiece || sz.y > maxPiece) continue;
-                        if (!any) { bounds = r.bounds; any = true; name = t.name; } else bounds.Encapsulate(r.bounds);
-                    }
-                    if (any) return true;
-                }
-            }
-            return false;
         }
 
         IEnumerator SlowRun(string root, string tag, Vector2 start, Vector2 dir, System.Func<float, float> speedAt,
@@ -157,27 +120,35 @@ namespace HiddenHarbours.Tests.PlayMode
             // frame and as much of the water behind her as the game's zoom allows.
             Vector2 Look() => (Vector2)she.Go.transform.position - dir * SlowLookAsternMetres;
             yield return FrameOn(she.Go.transform, new Bounds(Look(),
-                new Vector3(2f * SlowGameZoomOrtho, 2f * SlowGameZoomOrtho, 0f)));
+                new Vector3(2f * SlowGameZoomOrtho, 2f * SlowGameZoomOrtho, 0f)), SlowHeightPx, 800);
             // The sea flows at the game's pace while the hour is held where SetHour put it.
-            if (GameServices.Clock != null) { GameServices.Clock.IsHeld = true; GameServices.Clock.TimeScale = 1f; }
+            var clock = GameServices.Clock;
+            clock.TimeScale = 1f;
+            double startFlow = clock.FlowSeconds;
+            // Speeds are through the water, as measured by FoamInjector. The hour (and current) is fixed.
+            Vector2 current = GameServices.Environment.Sample().CurrentVector;
+            Debug.Log($"[slow-wake] {tag} current {current:F3}");
 
             Time.timeScale = 1f;
             Time.captureDeltaTime = 1f / SlowFps;
             var csv = new StringBuilder("frame,seconds,speed,hersources,fieldsources,herstrongest,flow,livepeak,arms,uploaded\n");
             int frames = Mathf.CeilToInt(seconds * SlowFps);
             int shot = 0;
+            bool sawWave = false;
             for (int frame = 0; frame < frames; frame++)
             {
                 float t = frame / (float)SlowFps;
                 float v = speedAt(t);
-                she.Rb.linearVelocity = dir * v;
+                she.Rb.linearVelocity = dir * v + current;
                 she.Go.transform.position += (Vector3)(dir * v / SlowFps);
                 Vector2 look = Look();
                 _cam.transform.position = new Vector3(look.x, look.y, _cam.transform.position.z);
                 yield return null;
                 int owner = HullWaves.OwnerOf(she.Go);
                 HullWaveField field = HullWaves.Field;
-                double flow = GameServices.Clock?.FlowSeconds ?? Time.timeAsDouble;
+                double flow = clock.FlowSeconds;
+                if (frame == SlowEvery)
+                    Assert.Greater(flow, startFlow, $"{tag}: wave clock stopped, paused={clock.IsPaused}, scale={clock.TimeScale}");
                 int hers = 0, arms = 0;
                 float strongest = 0f, livePeak = 0f;
                 if (field != null)
@@ -190,6 +161,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         strongest = Mathf.Max(strongest, wave.Amplitude);
                         livePeak = Mathf.Max(livePeak, wave.AmplitudeAt(flow));
                     }
+                sawWave |= livePeak > 0f && Shader.GetGlobalVector("_HHHullWaveParams").x > 0f;
                 csv.AppendLine(string.Format(CultureInfo.InvariantCulture,
                     "{0},{1:F3},{2:F3},{3},{4},{5:F4},{6:F3},{7:F4},{8},{9}", frame, t, v,
                     hers, field?.Count ?? -1, strongest, flow, livePeak, arms, Shader.GetGlobalVector("_HHHullWaveParams").x));
@@ -202,6 +174,46 @@ namespace HiddenHarbours.Tests.PlayMode
                 Object.DestroyImmediate(tex);
             }
             File.WriteAllText(Path.Combine(root, $"{tag}.csv"), csv.ToString());
+            if (speedAt(0f) > GameServices.HullWaves.MinSpeed)
+                Assert.IsTrue(sawWave, $"{tag}: no live waves reached the water");
+            if (System.Environment.GetEnvironmentVariable("HH_WAKE_PROBE") == "1")
+            {
+                Time.timeScale = 0;
+                clock.TimeScale = 0;
+                for (int i = 0; i < 3; i++) yield return null;
+                var on = Capture();
+                var normal = Shader.GetGlobalVector("_HHHullWaveParams");
+                try
+                {
+                    var off = normal;
+                    off.x = 0;
+                    Shader.SetGlobalVector("_HHHullWaveParams", off);
+                    var bare = Capture();
+                    int count = 0, peak = 0, changed = 0;
+                    for (int i = 0; i < on.Length; i += 4)
+                    {
+                        int delta = Mathf.Abs(on[i + 1] - bare[i + 1]);
+                        if (delta > 0) changed++;
+                        if (delta >= 5) count++;
+                        peak = Mathf.Max(peak, delta);
+                    }
+                    Debug.Log($"[slow-wake] {tag} params {normal:F3} changed {changed} over4 {count} peak {peak}");
+                }
+                finally
+                {
+                    Shader.SetGlobalVector("_HHHullWaveParams", normal);
+                    clock.TimeScale = 1;
+                    Time.timeScale = 1;
+                }
+            }
+            Assert.IsNotNull(she.Injector);
+            Vector2 stern = she.Injector.EmissionStern;
+
+
+            DisplacedSea.TryGet(out var state);
+            var water = GameServices.Environment.WaterLevelAt(clock.TotalSeconds);
+            float depth = TidalExposure.WaterDepth(water, GameServices.TidalTerrain.ElevationAt(stern));
+            Debug.Log($"[slow-wake] {tag} stern {stern:F2} depth {depth:F2} band {state.ShoreFadeBandMeters:F2}");
             _spawned.Remove(she.Go);
             Object.Destroy(she.Go);
 
