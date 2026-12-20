@@ -48,8 +48,10 @@ namespace HiddenHarbours.App.Editor
         // The keeper's turns at the kitchen stove.
         const string StoveKeeper = "StoveKeeperActivity";
         // The clam digger at work on the flats: the beach clam dig's own clip and tool (BeachClamDig's WorkState and
-        // HeldProp), turn after turn while he stands at the flats head.
-        const string FlatsDig = "FlatsDigActivity";
+        // HeldProp). Since 2026-12-20 the work shows what it makes: he fetches his bucket from beside his barrel, digs,
+        // lifts a clam out and puts it in the bucket beside him, again and again, and at his hour carries the bucket
+        // up to the barrel, tips the clams in and leaves it there (his Wednesday afternoon names the same work).
+        const string FlatsDig = "FlatsDigBucketActivity";
         // The band's parts (tavern_band.st_peters): each spot is measured from the stage's station on the north
         // wall, the station every band block names. The band strikes up at half past nine and plays until eleven
         // (tavern_band.st_peters' PlaysFromHour and PlaysUntilHour). Five players: the tin whistle is back (Eileen,
