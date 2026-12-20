@@ -1,0 +1,80 @@
+# Boats in play
+
+Baseline 20ef4c77. The yard already sells the 5.2 m Punt. The next unlisted inshore option is the same hull with the upgraded outboard. It has an authored 2,300 offer, tiller, engine and fuel curve. Resolve its grant and reload before listing it. The Dory and basic Punt remain the cheaper routes.
+
+## Reading the fleet
+
+Each row is one BoatHullDef under Assets/_Project/Data/Boats. All 54 have a Visual and baked HullMeshes/<mesh>IsoHullMesh.asset. The source column abbreviates docs/art/rigs/<name>IsoRig.js unless the extension is shown. Shared geometry accounts for the three extra definitions. Kit copies and alternate paints do not add hulls.
+
+* Play means the player can buy, own, board and helm the active version, by price. The 400 dory needs repair. The outboard is a variant. A dash denies all four in normal progression, including when a developer swap works. The active boat swaps in place. Neither a paid fleet selector nor commandeering residents is implied.
+* Place names identify a separate berthed resident and skipper unless marked empty. Stars have pot or trawl days. Arrival is scripted. Other rows have no resident crew or placed hull found. The starter is the player object. NMC means Nine Mile Creek.
+* Rings counts deck cleats for the shared mooring system, independent of a placed berth. Deck indicates geometry for walking and item set-down, Pots a stack plan, HU the hold capacity, Lights the number of lamp records on the mesh, Cabin an interior asset. These are wiring checks, not per-hull sea trials. Multiple lamp modes may share a fitting. HullLampFittings and BoatLamps supply hardware and light at runtime. A cabin asset alone does not prove accessible stairs.
+
+| Stable id | Source | Mesh | Place / crew | Play | Rings | Deck | Pots | HU | Lights | Cabin |
+|---|---|---|---|---:|---:|---|---|---:|---:|---|
+| boat.bowrider | bowrider | Bowrider | - | - | 4 | Y | - | 8 | 4 | - |
+| boat.canoe | paddleCraft | Canoe | - | - | 2 | Y | - | 2 | 0 | - |
+| boat.cape_islander | capeIslander | CapeIslander | NMC Marie* + arrival | - | 3 | Y | Y | 60 | 7 | Y |
+| boat.coastal_packet | coastalPacket | CoastalPacket | - | - | 4 | Y | - | 5500 | 6 | Y |
+| boat.coast_guard_lifeboat | lifeboat | CoastGuardLifeboat | - | - | 7 | Y | - | 6 | 7 | Y |
+| boat.console_skiff | console | Console | NMC Alma | - | 1 | Y | - | 20 | 4 | - |
+| boat.dory | dory | Dory | St Peters starter | 400 | 2 | Y | - | 6 | 2 | - |
+| boat.dory_outboard | dory | Dory | NMC Celeste | 900 | 2 | Y | - | 6 | 2 | - |
+| boat.expedition_yacht_120 | expeditionYacht120 | ExpeditionYacht120 | - | - | 4 | Y | - | 1400 | 4 | Y |
+| boat.express_cruiser | cruiser | ExpressCruiser | - | - | 6 | Y | - | 8 | 4 | Y |
+| boat.go_fast | goFast | GoFast | - | - | 4 | Y | - | 8 | 4 | Y |
+| boat.harbour_tug | harbourTug | HarbourTug | - | - | 7 | Y | - | 10 | 7 | Y |
+| boat.jet_ski | jetSki | JetSki | - | - | 2 | Y | - | 1 | 0 | - |
+| boat.lease_scow | leaseScow | LeaseScow | - | - | 4 | Y | - | 30 | 4 | - |
+| boat.lobster_boat | lobsterBoat | LobsterBoat | - | - | 3 | Y | - | 70 | 7 | Y |
+| boat.lobster_inshore_hardtop_fundy | lobsterBoatVariants | LobsterInshoreHardtopFundy | - | - | 3 | Y | Y | 26 | 7 | Y |
+| boat.lobster_inshore_hardtop_newfoundland | lobsterBoatVariants | LobsterInshoreHardtopNewfoundland | NMC Ross | - | 3 | Y | Y | 26 | 7 | Y |
+| boat.lobster_inshore_hardtop_northumberland | lobsterBoatVariants | LobsterInshoreHardtopNorthumberland | St Peters Monique* | - | 3 | Y | Y | 26 | 7 | Y |
+| boat.lobster_inshore_open_fundy | lobsterBoatVariants | LobsterInshoreOpenFundy | - | - | 3 | Y | Y | 26 | 7 | Y |
+| boat.lobster_inshore_open_newfoundland | lobsterBoatVariants | LobsterInshoreOpenNewfoundland | - | - | 3 | Y | Y | 26 | 7 | Y |
+| boat.lobster_inshore_open_northumberland | lobsterBoatVariants | LobsterInshoreOpenNorthumberland | NMC Hughie (empty) | - | 3 | Y | Y | 26 | 7 | Y |
+| boat.lobster_offshore_hardtop_fundy | lobsterBoatVariants | LobsterOffshoreHardtopFundy | - | - | 3 | Y | Y | 126 | 7 | Y |
+| boat.lobster_offshore_hardtop_newfoundland | lobsterBoatVariants | LobsterOffshoreHardtopNewfoundland | - | - | 3 | Y | Y | 126 | 7 | Y |
+| boat.lobster_offshore_hardtop_northumberland | lobsterBoatVariants | LobsterOffshoreHardtopNorthumberland | - | - | 3 | Y | Y | 126 | 7 | Y |
+| boat.lobster_offshore_open_fundy | lobsterBoatVariants | LobsterOffshoreOpenFundy | - | - | 3 | Y | Y | 126 | 7 | Y |
+| boat.lobster_offshore_open_newfoundland | lobsterBoatVariants | LobsterOffshoreOpenNewfoundland | - | - | 3 | Y | Y | 126 | 7 | Y |
+| boat.lobster_offshore_open_northumberland | lobsterBoatVariants | LobsterOffshoreOpenNorthumberland | - | - | 3 | Y | Y | 126 | 7 | Y |
+| boat.lobster_standard_hardtop_fundy | lobsterBoatVariants | LobsterStandardHardtopFundy | - | - | 3 | Y | Y | 70 | 7 | Y |
+| boat.lobster_standard_hardtop_newfoundland | lobsterBoatVariants | LobsterStandardHardtopNewfoundland | - | - | 3 | Y | Y | 70 | 7 | Y |
+| boat.lobster_standard_hardtop_northumberland | lobsterBoatVariants | LobsterStandardHardtopNorthumberland | NMC Leo* | - | 3 | Y | Y | 70 | 7 | Y |
+| boat.lobster_standard_open_fundy | lobsterBoatVariants | LobsterStandardOpenFundy | NMC Yvette* | - | 3 | Y | Y | 70 | 7 | Y |
+| boat.lobster_standard_open_newfoundland | lobsterBoatVariants | LobsterStandardOpenNewfoundland | - | - | 3 | Y | Y | 70 | 7 | Y |
+| boat.lobster_standard_open_northumberland | lobsterBoatVariants | LobsterStandardOpenNorthumberland | - | - | 3 | Y | Y | 70 | 7 | Y |
+| boat.motor_yacht_84 | motorYacht84 | MotorYacht84 | - | - | 6 | Y | - | 300 | 4 | Y |
+| boat.oyster_skiff | oysterSkiff | OysterSkiff | - | - | 3 | Y | - | 8 | 4 | - |
+| boat.punt | punt | Punt | NMC Dan | 1800 | 2 | Y | - | 14 | 4 | - |
+| boat.punt_upgraded | punt | Punt | - | - | 2 | Y | - | 14 | 4 | - |
+| boat.purse_seiner | purseSeiner | PurseSeiner | - | - | 5 | Y | - | 500 | 7 | Y |
+| boat.scallop_dragger | scallopDragger | ScallopDragger | - | - | 5 | Y | - | 300 | 7 | Y |
+| boat.sea_kayak | paddleCraft | SeaKayak | - | - | 2 | Y | - | 1 | 0 | - |
+| boat.side_dragger | sideDragger | SideDragger | - | - | 5 | Y | - | 400 | 6 | Y |
+| boat.sloop_30 | sloop | Sloop | - | - | 0 | - | - | 8 | 5 | - |
+| boat.sloop_88 | sloop88 | Sloop88 | - | - | 0 | - | - | 40 | 5 | - |
+| boat.sport_fisher_convertible | sportFisherIsoRig2.js | SportFisherConvertible | - | - | 5 | Y | - | 100 | 7 | Y |
+| boat.sport_fisher_skybridge | sportFisherIsoRig2.js | SportFisherSkybridge | - | - | 5 | Y | - | 300 | 6 | Y |
+| boat.sport_skiff | sportSkiff | SportSkiff | - | - | 1 | Y | - | 8 | 4 | - |
+| boat.sport_skiff_mk2 | sportSkiffMk2 | SportSkiffMk2 | - | - | 5 | Y | - | 10 | 4 | - |
+| boat.sport_skiff_twin | sportSkiff | SportSkiff | - | - | 1 | Y | - | 8 | 4 | - |
+| boat.stern_trawler | sternTrawler | SternTrawler | Rice Point trawl* + wreck | - | 5 | Y | - | 1400 | 6 | Y |
+| boat.stern_trawler_mk2 | sternTrawlerMk2 | SternTrawlerMk2 | - | - | 5 | Y | - | 1500 | 6 | Y |
+| boat.tanker | tanker | Tanker | - | - | 7 | Y | - | 34000 | 7 | Y |
+| boat.yacht_tender | yachtTender | YachtTender | - | - | 3 | Y | - | 6 | 4 | - |
+| boat.zodiac_frc | zodiac | ZodiacFrc | - | - | 5 | Y | - | 6 | 4 | - |
+| boat.zodiac_hurricane | zodiac | ZodiacHurricane | - | - | 5 | Y | - | 8 | 4 | - |
+
+## Other art
+
+* bankSchoonerIsoRig, dinghyIsoRig, landingCraftIsoRig, lobsterCarrierIsoRig and musselBoatIsoRig have source but no matching playable mesh/Def chain. No berth, player access, hold, deck service, crew, runtime lamps or interior grant for these. FishingSkiff is retired. fleetCargoIsoRig is load art.
+* Nine Mile Creek has baked shore and yard sprites including canoe, kayak rack and skiff trailer. The upturned St Peters dory and planter are props too. No control, berth, hold, deck items, pot stacks, lights, rooms or crew for the props. The marina JS previews reuse sloops, sport fishers, Bowrider and GoFast. They are not additional Unity residents. The St Peters ambient fleet data uses a shared hull sprite and abstract schedules.
+
+## Gaps in order
+
+1. M1 late rung per plan-to-m1 §§2,7 and VS-16. List the upgraded Punt through the existing yard only when OwnedFleet can resolve it. Verify the real grant, deck, ladder, tiller, berth and fitted lamps. Demonstrate capacity over the dory. Check the narrow floor for one fore-and-aft pot footprint. Scene-load-only stack binding misses hull swaps.
+2. Check the other three purchasable hulls for small faults. Preserve the earned starter, repair, and motor purchase. A multi-boat selector with physical storage for inactive hulls needs a separate decision.
+3. Later M2-15/17 covers the Cape, lobster specialists and component swaps. Other skiffs and leisure, service and sail hulls have no earlier purchase mandate. Resolve sloop decks, cabin transitions, berth dimensions and unlit craft before unlocking them.
+4. Later M3 covers offshore draggers, trawlers, seiners and hired skippers. M4 covers freight and tanker operations. No early sales or automation for these.
