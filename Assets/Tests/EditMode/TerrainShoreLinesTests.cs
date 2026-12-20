@@ -484,6 +484,7 @@ ENDHLSL
         [Test] public void ShaderSamplesOnlyInsideBand_SeawardFirst()
         {
             string shader = File.ReadAllText("Assets/_Project/Art/Shaders/Include/TerrainShoreLines.hlsl");
+            StringAssert.IsMatch(@"if \(SL_Step\(kind\) < 0\) continue;\s+float2 normal;\s+float4 a = SL_LoadAddress", shader);
             StringAssert.Contains("t >= 0.0 && t <= 1.0", shader);
             StringAssert.Contains("if (SL_InBand(a, kind))", shader);
             StringAssert.Contains("for (int order = 0; order < 5; order++)", shader);

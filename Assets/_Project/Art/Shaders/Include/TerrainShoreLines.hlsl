@@ -136,6 +136,9 @@ float2 SL_Prepare(float2 wp, float2 uv, float protectedFoot, float organic, floa
     float2 offset = float2(0, 0); float nearest = 1e6;
     [unroll] for (int kind = 0; kind < 5; kind++)
     {
+        // The step is uniform for this draw. Leave the empty address in place
+        // instead of searching the segment table for a disabled strip.
+        [branch] if (SL_Step(kind) < 0) continue;
         float2 normal;
         float4 a = SL_LoadAddress(wp, uv, kind, normal);
         if (kind < 2 && (organic < 0.5 || beach >= 0.01)) a = float4(8, 0, 0, 8);
