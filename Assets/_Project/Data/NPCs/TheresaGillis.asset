@@ -36,6 +36,6 @@ MonoBehaviour:
       Neutral:
       - 'Thank you. Leave it on the step and I''ll see to it.'
       Disliked:
-      - 'I pack that kind all day. I''d sooner not see it at home, but thank you all the same.'
+      - 'I split and salt that kind all day. I''d sooner not see it at home, but thank you all the same.'
       NotGiftable: []
       AlreadyGiftedToday: []

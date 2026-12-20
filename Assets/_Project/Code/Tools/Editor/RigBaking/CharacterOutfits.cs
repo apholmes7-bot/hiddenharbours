@@ -123,9 +123,10 @@ namespace HiddenHarbours.Tools.RigBaking
             // #14 Rene Chiasson (from the build at run time: apronCol red)
             new Outfit(CharacterRigKit.Rig10, "rene_chiasson", "ReneChiasson", "deckboss", "DeckBoss", "Rene Chiasson",
                        ("garment", "breton"), ("shirt", "cream")),
-            // #15 Paul Landry
-            new Outfit(CharacterRigKit.Rig10, "paul_landry", "PaulLandry", "skipper", "Skipper", "Paul Landry",
-                       ("garment", "workshirt"), ("hat", "flatcap"), ("outfit", "khaki"), ("shirt", "sky"), ("hatCol", "oat")),
+            // #15 Paul Landry (2026-12-19, St Peters families Q7: moved from the elder skipper body to the adult deck
+            // boss body; the deck boss already wears a flat cap, so the cap is no longer a change)
+            new Outfit(CharacterRigKit.Rig10, "paul_landry", "PaulLandry", "deckboss", "DeckBoss", "Paul Landry",
+                       ("garment", "workshirt"), ("outfit", "khaki"), ("shirt", "sky"), ("hatCol", "oat")),
             // #16 Alban Doucet (from the build at run time: apronCol red, hair salt)
             new Outfit(CharacterRigKit.Rig10, "alban_doucet", "AlbanDoucet", "fisher", "Fisher", "Alban Doucet",
                        ("garment", "greatcoat"), ("hat", "watchcap"), ("outfit", "navy"), ("hatCol", "black")),
@@ -168,6 +169,15 @@ namespace HiddenHarbours.Tools.RigBaking
             // #30 Dan Peters (from the build at run time: hair black)
             new Outfit(CharacterRigKit.Rig10, "dan_peters", "DanPeters", "fisher", "Fisher", "Dan Peters",
                        ("garment", "tee"), ("bottom", "cropped"), ("hat", "bucket"), ("outfit", "slate"), ("shirt", "ochre"), ("hatCol", "oat")),
+            // #39 Fernand Comeau (from the build at run time: hair grey)
+            new Outfit(CharacterRigKit.Rig10, "fernand_comeau", "FernandComeau", "fisher", "Fisher", "Fernand Comeau",
+                       ("garment", "cardigan"), ("hat", "flatcap"), ("outfit", "char"), ("shirt", "sky"), ("hatCol", "navy")),
+            // #40 Raymond Poirier
+            new Outfit(CharacterRigKit.Rig10, "raymond_poirier", "RaymondPoirier", "deckboss", "DeckBoss", "Raymond Poirier",
+                       ("garment", "overalls"), ("hat", "ballcap"), ("outfit", "denim"), ("shirt", "red"), ("hatCol", "teal")),
+            // #41 Gisèle Poirier
+            new Outfit(CharacterRigKit.Rig10, "gisele_poirier", "GiselePoirier", "packer", "Packer", "Gisèle Poirier",
+                       ("garment", "cardigan"), ("bottom", "longskirt"), ("outfit", "moss"), ("shirt", "cream"), ("hatCol", "rust")),
         };
 
         /// <summary>

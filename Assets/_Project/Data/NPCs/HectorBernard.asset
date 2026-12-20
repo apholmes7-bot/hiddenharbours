@@ -34,7 +34,7 @@ MonoBehaviour:
       Liked:
       - 'A good fish from a good boat. Thank you.'
       Neutral:
-      - 'Thanks. I''ll have it tonight, once I''ve scrubbed the oil off.'
+      - 'Thanks. Celeste will have it in the pan tonight, once I''ve scrubbed the oil off.'
       Disliked:
       - 'Shellfish. Grit in everything. I''ll take it, but I won''t pretend.'
       NotGiftable: []

@@ -34,7 +34,7 @@ MonoBehaviour:
       Liked:
       - 'Now that''s a fish that sits right in the hand. Thank you.'
       Neutral:
-      - 'Merci. That''s good of you.'
+      - 'Merci. That''s good of you. My uncle Armand will hear of it; he hears of everything.'
       Disliked:
       - 'An oyster. For the oyster man. You''re having me on. ...No? Well. Merci.'
       NotGiftable: []

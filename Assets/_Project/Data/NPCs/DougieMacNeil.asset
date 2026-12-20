@@ -32,10 +32,10 @@ MonoBehaviour:
       Loved:
       - 'A flounder! Nobody tins a flounder. That one''s going in a pan, whole, the way it should.'
       Liked:
-      - 'Fresh off the bottom. That''s a treat for a cannery man.'
+      - 'Fresh off the bottom. That''s a treat for a cannery man with no cannery.'
       Neutral:
       - 'Thanks. Rene will want half, but he can ask.'
       Disliked:
-      - 'I put that kind in tins all day long, and now here it is at home. Thanks, though.'
+      - 'I put that kind in tins for years, and now here it is at home. Thanks, though.'
       NotGiftable: []
       AlreadyGiftedToday: []

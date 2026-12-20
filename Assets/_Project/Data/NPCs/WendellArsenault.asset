@@ -34,7 +34,7 @@ MonoBehaviour:
       Liked:
       - 'Giving it to the buyer for nothing? You''ll never get rich. Thank you, though.'
       Neutral:
-      - 'Thanks. Goes in the cooler with my lunch.'
+      - 'Thanks. Goes in the cooler with my lunch. Half of it goes to my father, Leo, if he''s in off the water.'
       Disliked:
       - 'Green crab. Nobody pays for those, not me, not St Peters. Thanks for the laugh.'
       NotGiftable: []
