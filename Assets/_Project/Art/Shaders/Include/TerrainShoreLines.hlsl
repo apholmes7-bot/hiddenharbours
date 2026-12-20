@@ -63,7 +63,9 @@ uint SL_Variant(int cell)
 float2 SL_VaryUV(float4 address, int kind)
 {
     float along = address.g;
-    return float2(along * address.b / 8.0 + SL_Noise(along / 3.7, 31u + kind) * 1.7,
+    // Preserve arc length along the strip. Phase noise could cancel the advance
+    // of U and drag one texel for metres. V can still wander across the shore.
+    return float2(along * address.b / 8.0,
         address.r / 4.0 + SL_ANCHOR[kind] + (SL_Noise(along / 2.3, 47u + kind) - 0.5) * 0.06);
 }
 float SL_Wrack(float4 address, out float2 uv)
@@ -134,6 +136,9 @@ float2 SL_Prepare(float2 wp, float2 uv, float protectedFoot, float organic, floa
     float2 offset = float2(0, 0); float nearest = 1e6;
     [unroll] for (int kind = 0; kind < 5; kind++)
     {
+        // The step is uniform for this draw. Leave the empty address in place
+        // instead of searching the segment table for a disabled strip.
+        [branch] if (SL_Step(kind) < 0) continue;
         float2 normal;
         float4 a = SL_LoadAddress(wp, uv, kind, normal);
         if (kind < 2 && (organic < 0.5 || beach >= 0.01)) a = float4(8, 0, 0, 8);
@@ -180,7 +185,7 @@ float SL_Layer(float4 a, int kind, float3 colour, out float3 layerColour)
     }
     return 0;
 }
-float3 SL_Over(float3 colour, float4 addresses[5])
+float3 SL_Over(float3 colour, float4 addresses[5], int2 pixel)
 {
     [branch] if (_ShoreLoaded < 0.5) return colour;
     // Seaward first. One PNG-array sample, only inside the four-metre envelope.
@@ -189,6 +194,10 @@ float3 SL_Over(float3 colour, float4 addresses[5])
         int kind = 4 - order;
         float3 layerColour;
         float opacity = SL_Layer(addresses[kind], kind, colour, layerColour);
+        // Break up the high-water deposits on the same fixed pixel grid as
+        // the sand. Even a pinched corner of the contour keeps separate flecks.
+        if (kind == 2 && opacity > 0)
+            opacity *= step(SL_Random(pixel.x, SL_Hash(asuint(pixel.y))), _ShorePattern.z);
         if (opacity > 0) colour = lerp(colour, layerColour, opacity);
     }
     return colour;
