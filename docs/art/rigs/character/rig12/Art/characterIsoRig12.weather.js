@@ -12,7 +12,7 @@
     bernadette_pitre: ['denim','navy','sky'], alban_doucet: ['navy','black','oil',true],
     lionel_cormier: ['slate','rust','cream',true], leo_arsenault: ['navy','rust','sky',true],
     yvette_doiron: ['wine','navy','rust',true], marie_gallant: ['teal','char','cream',true],
-    ross_macdonald: ['moss','oil','black'], raymond_poirier: ['denim','teal','rust',true],
+    ross_macdonald: ['moss','oil','black',true], raymond_poirier: ['denim','teal','rust',true],
     wendell_arsenault: ['char','rust','cream',true]
   };
   function option(field, table, name, value) {

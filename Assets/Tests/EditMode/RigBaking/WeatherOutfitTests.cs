@@ -75,6 +75,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.IsTrue(skin.IsUsable());
                 Mesh bind = def.BindMesh;
                 CollectionAssert.AreEqual(skin.BindMesh.bindposes, bind.bindposes, key);
+                Assert.IsTrue(CharacterSkinPose.TryFaceRuns(bind.triangles, bind.vertexCount, out _, out _),
+                    $"{def.Id} lost its consecutive face vertices");
                 var vertices = bind.vertices;
                 var normals = bind.normals;
                 var weights = bind.boneWeights;

@@ -14,13 +14,27 @@ namespace HiddenHarbours.Tools.RigBaking
         public static void BakeRain() => BakeWeather("rain");
         public static void BakeWinter() => BakeWeather("winter");
 
-        static void BakeWeather(string weather)
+        // Optional -outfitKeys a,b,c refreshes only those wearers, preserving the
+        // other assets and their embedded mesh ids.
+        public static void BakeWeatherCli()
+        {
+            string[] args = System.Environment.GetCommandLineArgs();
+            int at = Array.IndexOf(args, "-outfitKeys");
+            string[] keys = at < 0 ? CharacterOutfits.Rig12VillagerKeys : args[at + 1].Split(',');
+            foreach (string key in keys)
+                if (Array.IndexOf(CharacterOutfits.Rig12VillagerKeys, key) < 0)
+                    throw new ArgumentException($"Unknown rig 12 villager {key}");
+            BakeWeather("winter", keys);
+            BakeWeather("rain", keys);
+        }
+
+        static void BakeWeather(string weather, string[] keys = null)
         {
             EnsureFolder(Wardrobe);
             using var host = RigScriptHostFactory.Create();
             CharacterSkinExtractor.Load9ForSkins(host, CharacterRigKit.Rig12);
             host.Execute(File.ReadAllText(WeatherKit));
-            foreach (string key in CharacterOutfits.Rig12VillagerKeys)
+            foreach (string key in keys ?? CharacterOutfits.Rig12VillagerKeys)
             {
                 var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(VariantPathFor(CharacterRigKit.Rig12, key));
                 host.Execute($"CharacterIso12.dressForWeather('{key}','{weather}');");
@@ -37,15 +51,18 @@ namespace HiddenHarbours.Tools.RigBaking
                 {
                     def = ScriptableObject.CreateInstance<CharacterAttireDef>();
                     AssetDatabase.CreateAsset(def, path);
-                    def.BindMesh = built.Mesh;
-                    AssetDatabase.AddObjectToAsset(built.Mesh, def);
                 }
-                else
+                else if (def.BindMesh)
                 {
-                    EditorUtility.CopySerialized(built.Mesh, def.BindMesh);
-                    UnityEngine.Object.DestroyImmediate(built.Mesh);
-                    EditorUtility.SetDirty(def.BindMesh);
+                    // CopySerialized can retain the previous native vertex stream
+                    // across a change of topology. Replace the embedded mesh as
+                    // BakeVariant does, retaining the asset and its external GUID.
+                    var old = def.BindMesh;
+                    AssetDatabase.RemoveObjectFromAsset(old);
+                    UnityEngine.Object.DestroyImmediate(old, allowDestroyingAssets: true);
                 }
+                def.BindMesh = built.Mesh;
+                AssetDatabase.AddObjectToAsset(built.Mesh, def);
                 def.Wearer = skin;
                 def.Id = $"attire.{key}_{weather}";
                 def.Materials = RampsV9(mats);
