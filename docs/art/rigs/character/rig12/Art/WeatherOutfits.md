@@ -15,3 +15,12 @@ The presenter warms both bindings when the figure is built. At the door the rout
 ## Player choice
 
 The player picks an outfit in CharacterCreatorModel.SelectOutfit and can reopen the picker through InteriorWardrobe. CharacterWardrobe.asset supplies the choices, including Oilskins. On commit the creator calls OutfitLocker.Wear, which owns SaveData.WornOutfitId. Even an empty id means the baked choice. Leave that choice in place through changes of season, weather and room. The weather links here belong only to the cast.
+
+## People still on older rigs
+
+On base 20ef4c771654b5d7e2d86ea91a73d4425f481928 only the 17 entries of CharacterOutfits.Rig12VillagerKeys use rig 12 in live visual Defs. The other 24 visuals still reference 10.3 binds. Weather geometry requires a matching rig 12 wearer, face groups and rest transforms. Migrate each ordinary outfit, check the person's colours and any boat poses, then bake both weather meshes. The five rig 10 seated helm and rowing states already omitted from the rig 12 migration retain their existing fallbacks.
+
+- Sam Landry and Lucie Landry use BoyIso and GirlIso. The boy in SkinNext is a proposal with no live link. There is no migrated girl skin.
+- Named rig 10 visuals cover Alma Boudreau, Angus Gillis, Armand Chiasson, Celeste Bernard, Claudette Boudreau, Dan Peters, Dougie MacNeil, Fernand Comeau, Gisele Poirier, Paul Landry, Raymond Poirier, Rene Chiasson, Theresa Gillis and Wendell Arsenault. Raymond's teal toque and Wendell's charcoal coat are palette rows ready for their migration. The deck boss skin and hair ramp check failed for Wendell in the original migration. Recheck it after the palette work lands.
+- Visitors using shared 10.3 visuals are Elsi Brindle (cutter), Ione Merrow (nan), Mara Fenwick, Pell Wickett, Tobin Rell and Vey Corren (hand), Nella Tarn (ginny) and Orrin Vale (skipper). The ginny preset is distinct from Aunt Ginny's named visual.
+- Other shared 10.3 visuals are DeckBossIso, FisherIso and PackerIso. The fisher and nan in SkinNext are also unlinked proposals. NedLetter, RicePointWreck, NmcHarbourmaster and NmcYard have no build reference in their NPC Def on this base.
