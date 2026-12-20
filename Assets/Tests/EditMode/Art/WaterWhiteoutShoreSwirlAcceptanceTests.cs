@@ -476,6 +476,10 @@ namespace HiddenHarbours.Tests.Art.EditMode
             mat.SetFloat("_MoonGlitter", 0f);
             mat.SetFloat("_StarStrength", 0f);
             mat.SetFloat("_SunGlitterStrength", 0f);
+            // The bars below were measured at the cloud reflection of 0.3; the joined water ships it fainter
+            // (0.15, the broad diagonal bands in a breeze), which halves every arm alike. Measure at 0.3 so the
+            // legacy sabotage arm still clears its bar; the gating under test does not depend on the strength.
+            mat.SetFloat("_CloudStrength", 0.3f);
 
             // MOON DOWN (published state: below the horizon — a real pre-moonrise dusk).
             Shader.SetGlobalVector("_MoonPhaseState", new Vector4(0.5f, 0f, 0f, 0f));
