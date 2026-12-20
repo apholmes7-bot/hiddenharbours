@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using HiddenHarbours.Art;
@@ -149,15 +150,16 @@ namespace HiddenHarbours.Tests.PlayMode
             near.enabled = false; // the control switcher disables the walk controller on boarding
             try
             {
-                CollectionAssert.Contains(OnFootPresences.Active, far.transform);
-                CollectionAssert.DoesNotContain(OnFootPresences.Active, near.transform);
+                // Transform enumerates its children, so collection assertions can equate two childless roots.
+                Assert.IsTrue(OnFootPresences.Active.Contains(far.transform));
+                Assert.IsFalse(OnFootPresences.Active.Contains(near.transform));
                 GullFlock flock = SettleBird(out int bird);
                 near.enabled = true;
                 flock.Tick(TickMilliseconds);
                 Assert.AreEqual(SeagullStates.Takeoff, flock.Behaviour.IdOf(flock.BirdState(bird).State));
                 near.enabled = false;
-                CollectionAssert.DoesNotContain(OnFootPresences.Active, near.transform);
-                CollectionAssert.Contains(OnFootPresences.Active, far.transform);
+                Assert.IsFalse(OnFootPresences.Active.Contains(near.transform));
+                Assert.IsTrue(OnFootPresences.Active.Contains(far.transform));
             }
             finally
             {
