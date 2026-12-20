@@ -22,6 +22,8 @@ Plants5 uses its own existing atlas, light and tide channels. Only dates near a 
 
 Run PlantYearTests in EditMode for calendar arithmetic, sheet coverage, summer selection and grove binding. See INVENTORY.md for the baseline catalogue and the distinction between the farm simulation and decorative foliage.
 
+For a palette or bed rebake, also run SpriteRectContentValidationTests. Check the texture formats in the graphics run against COST.md. At 32 pixels per metre the garden should keep its original footprint. Compare the bare and snowy columns of sheet-Kitchen and species/gardenBed_00ce2e. Snow should break into irregular patches across the soil and leave the frame legible. On the long bed, check for gaps repeating at the summer flowers' spacing. The bare and snow states share the exact same silhouette. Light and heavy cover sample the same drift pattern with different thresholds.
+
 ## Harvest and picking boundaries
 
 The seasonal view changes pictures. FarmMath, FarmService, crop windows, inventory, picking beds, pick colliders and the save schema stay at the original revision. A scene decoration never changes a resource count. The field's seasonal state selects a cell after scatter and before drawing. It never edits the authored plant, scatter plane, seed or gameplay rules. A missing season picture cannot authorize a harvest.
