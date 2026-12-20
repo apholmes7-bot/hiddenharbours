@@ -65,6 +65,11 @@ namespace HiddenHarbours.Tests.EditMode
             var m = Water();
             // 0.12 in patches above 0.5 left the harbour mouth and the open sea empty in a breeze.
             Assert.GreaterOrEqual(m.GetFloat("_RippleStrength"), 0.35f, "small directional ripples read in a breeze");
+            Assert.Zero(m.GetFloat("_RippleDitherWin"));
+            Vector4 breakup = m.GetVector("_SurfaceBreak");
+            Assert.AreEqual(1f, breakup.x, "blend the last Bayer dots at depth transitions");
+            Assert.Greater(breakup.y * breakup.z, 1f, "warp the overlapping ripple trains");
+            Assert.AreEqual(1f, breakup.w, "carry moon facets through the solid centre");
             Vector4 patch = m.GetVector("_RipplePatch");
             Assert.LessOrEqual(patch.z, 0.4f, "the ripples gather in more, irregular groups");
             Assert.AreEqual(0f, m.GetFloat("_EnvelopeBandDitherWin"), 1e-6f, "the band edges carry no regular dot grid");

@@ -1182,6 +1182,7 @@ Shader "HiddenHarbours/Water"
         // w = the blow's exponent over _Roughness (2 = the older ease-in). See StormFoamLaneRidge.
         _StormFoamLaneForm     ("Storm foam lane form (x share, y pieces, z broken, w blow exp)", Vector) = (0, 5, 0.55, 2)
         _HullBreak ("Rough contact: reach m, lace cut, slope gain, contrast", Vector) = (0,0,0,0)
+        _SurfaceBreak ("Surface: sea depth blend, ripple warp scale, phase gain, moon core breakup", Vector) = (0,1,1,0)
         _StormLaneVary         ("Storm lanes left by the caps (x share, y width swell, z age spread, w dropped)", Vector) = (0, 0.6, 0.3, 0.6)
         _StormLaneTrim         ("Storm lane trim (x pieces multiplier, y extra broken)", Vector) = (1.8, 0.1, 0, 0)
         // The lanes AGE ON THE WATER: x = how far a slow field adds to their age (0 = off, bit-exact), y = that
@@ -2447,7 +2448,7 @@ Shader "HiddenHarbours/Water"
                 float  _StormFoamLaneStretch;
                 float  _StormFoamLaneScale;
                 float4 _StormFoamLaneForm;
-                float4 _StormLaneVary, _HullBreak;
+                float4 _StormLaneVary, _HullBreak, _SurfaceBreak;
                 float4 _StormLaneTrim;
                 float4 _StormLaneAge;
                 // Boat spotlight REVEAL (searchlight not floodlamp; ADR 0016). Per-material so the owner tunes the
@@ -3117,7 +3118,9 @@ Shader "HiddenHarbours/Water"
                 float k = 6.2831853 / lambda;
                 float speed = DispersionBandSpeed(_RippleSpeed, _DispersionRippleMult, lambda);
                 float2 p = Pixelize(worldXY);
-                float wander = ValueNoise(p * (RIPPLE_WANDER_FREQ / lambda) + t * RIPPLE_WANDER_DRIFT) - 0.5;
+                // Warp the trains together before mixing so they bend rather than crosshatch.
+                float wander = (ValueNoise(p * (RIPPLE_WANDER_FREQ * _SurfaceBreak.y / lambda)
+                                         + t * RIPPLE_WANDER_DRIFT) - 0.5) * _SurfaceBreak.z;
                 float phase = (dot(p, windN) - speed * t) * k + wander * RIPPLE_WANDER_RAD;
                 float s0 = sin(phase);
                 // BROKEN RIPPLES (_RippleBreak; twin: WaterRipple.BrokenField): one wavelength in one direction
@@ -6658,6 +6661,9 @@ Shader "HiddenHarbours/Water"
                         // the core's own rim is jagged run by run, so no round edge is left anywhere
                         float core = 1.0 - step(discR * MOON_FACET_CORE * lerp(MOON_FACET_JAG, 1.0, fh), dMoon);
                         float ring = 1.0 - smoothstep(discR * MOON_FACET_CORE, discR * MOON_FACET_EDGE, dMoon);
+                        // The moon can fall directly against the pier. Carry its facet gaps
+                        // across the inner disc instead of leaving a solid half circle.
+                        core *= lerp(1.0, facetLit, saturate(_SurfaceBreak.w));
                         float discF = max(core, facetLit * step(fh2, ring * keep)) * litLimb;
                         float pathF = facetLit * step(fh2, pathMask * keep);
                         disc = lerp(disc, discF, saturate(_MoonFacet.x));
@@ -8635,7 +8641,9 @@ Shader "HiddenHarbours/Water"
                 [branch]
                 if (neighbour.y > 0.0 && seaReach > 0.0)
                 {
-                    if (!CreekBanks(worldXY)) neighbour.y = 0.0;
+                    // Average the adjacent tones across exposed water too. This preserves
+                    // the 4x4 tile mean without the isolated last Bayer dot in each tile.
+                    if (!CreekBanks(worldXY)) neighbour.y *= saturate(_SurfaceBreak.x) / max(_CreekDepthSoftening, 1e-4);
                 }
                 [branch]
                 if (neighbour.y > 0.0)

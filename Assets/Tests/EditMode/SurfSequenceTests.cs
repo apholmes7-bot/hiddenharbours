@@ -33,8 +33,8 @@ namespace HiddenHarbours.Tests.EditMode
             new[] { "    - _CapCrest: {r: 1, g: 0.4, b: 0.2, a: 0.9}\n", "    - _CapCrest: {r: 1, g: 0.7, b: 0.38, a: 1}\n" },
             new[] { "    - _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.2}\n", "    - _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.6}\n" },
             new[] { "    - _StormFoamLaneForm: {r: 1, g: 9, b: 0.45, a: 2}\n", "    - _StormFoamLaneForm: {r: 1, g: 9, b: 0.55, a: 3}\n" },
-            new[] { "    - _RippleStrength: 0.5\n", "    - _RippleStrength: 0.12\n" },
-            new[] { "    - _RipplePatch: {r: 1, g: 0.3, b: 0.35, a: 0.12}\n", "    - _RipplePatch: {r: 1, g: 0.15, b: 0.5, a: 0.12}\n" },
+            new[] { "    - _RippleStrength: 0.36\n", "    - _RippleStrength: 0.12\n" },
+            new[] { "    - _RipplePatch: {r: 0.82, g: 0.72, b: 0.37, a: 0.28}\n", "    - _RipplePatch: {r: 1, g: 0.15, b: 0.5, a: 0.12}\n" },
             new[] { "    - _CloudStrength: 0.15\n", "    - _CloudStrength: 0.3\n" },
             new[] { "    - _SunGlintSea: {r: 0.6, g: 0.36, b: 0, a: 0}\n", "    - _SunGlintSea: {r: 0.3, g: 0.36, b: 0, a: 0}\n" },
             new[] { "    - _EnvelopeBandDitherWin: 0\n", "" },
@@ -51,7 +51,8 @@ namespace HiddenHarbours.Tests.EditMode
         const string Dial = "_SurfFringeSequenceStrength";
         // Mid-tide beach 01: the shared lip and sheet mask leaves the bore and deposited front intact.
         // Add rough-water contact in the storm composite, separate from the bore and beach.
-        const string BaseWaterHash = "4f2a3c97851d8379ee1d742e5b7cf4493ceecbfde1edb194ed64e308f79d3b58";
+        // Depth step colour, ripple phase and moon facets only. The surf clock is unchanged.
+        const string BaseWaterHash = "8ecd703c3d1969701a074f7676153d564278e93625b16c761d81f9bb64f50e90";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull
@@ -568,6 +569,8 @@ namespace HiddenHarbours.Tests.EditMode
                                  "    - _SurfLipTravel: {r: 1, g: 0.36, b: 0.68, a: 0.85}\n",
                                  "    - _SurfJoin: {r: 0.75, g: 0.83, b: 0.6, a: 0.78}\n",
                                  "    - _SurfOverlap: {r: 1.58, g: 0.24, b: 0.6, a: 0.57}\n",
+                                 "    - _SurfaceBreak: {r: 1, g: 1.75, b: 2.4, a: 1}\n",
+                                 "    - _RippleDitherWin: 0\n",
                                  "    - _HullBreak: {r: 1.65, g: 0.6, b: 1.7, a: 0.68}\n",
                                  "    - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}\n",
                                  "    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}\n",

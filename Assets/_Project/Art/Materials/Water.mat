@@ -205,7 +205,8 @@ Material:
     - _RainRingArcSpread: 1
     - _RainRingSpeed: 1.5
     - _RainRingStrength: 0.6
-    - _RippleStrength: 0.5
+    - _RippleDitherWin: 0
+    - _RippleStrength: 0.36
     - _ReflectionChopScatter: 1.5
     - _ReflectionFadeChop: 0.6
     - _ReflectionSkyTint: 0.85
@@ -398,7 +399,7 @@ Material:
     - _SurfColor: {r: 1, g: 1, b: 1, a: 1}
     - _SurfLipColor: {r: 1, g: 1, b: 1, a: 1}
     - _WindDir: {r: 0, g: 1, b: 0, a: 0}
-    - _RipplePatch: {r: 1, g: 0.3, b: 0.35, a: 0.12}
+    - _RipplePatch: {r: 0.82, g: 0.72, b: 0.37, a: 0.28}
     - _StormFoamLaneForm: {r: 1, g: 9, b: 0.45, a: 2}
     - _CapCrest: {r: 1, g: 0.4, b: 0.2, a: 0.9}
     - _CapTear: {r: 0.8, g: 0.7, b: 0.5, a: 0.35}
@@ -447,6 +448,7 @@ Material:
     - _SurfLipTravel: {r: 1, g: 0.36, b: 0.68, a: 0.85}
     - _SurfJoin: {r: 0.75, g: 0.83, b: 0.6, a: 0.78}
     - _SurfOverlap: {r: 1.58, g: 0.24, b: 0.6, a: 0.57}
+    - _SurfaceBreak: {r: 1, g: 1.75, b: 2.4, a: 1}
     - _HullBreak: {r: 1.65, g: 0.6, b: 1.7, a: 0.68}
     - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}
     - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}
