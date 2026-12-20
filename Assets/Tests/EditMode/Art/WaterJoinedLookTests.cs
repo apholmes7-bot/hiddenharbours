@@ -71,5 +71,20 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.LessOrEqual(m.GetFloat("_CloudStrength"), 0.2f, "the broad diagonal cloud shading stays faint");
             Assert.GreaterOrEqual(m.GetVector("_SunGlintSea").x, 0.5f, "sun glints wait for a real chop, so a breeze is not glitter");
         }
+
+        [Test]
+        public void TheMidTideBreaker_IsTornNotASolidBand()
+        {
+            var m = Water();
+            // (0.06, 0.3, 0.5, 0.5) with a 0.47 arrival floor and no front tear relief laid a near-solid white band.
+            Vector4 open = m.GetVector("_SurfShoreOpen");
+            Assert.GreaterOrEqual(open.x, 0.3f, "the breaker's front opens into gaps");
+            Assert.GreaterOrEqual(open.z, 0.7f, "the oldest sheet breaks into trailing fragments");
+            Assert.LessOrEqual(m.GetFloat("_SurfArrivalCover"), 0.2f, "incoming foam is not floored to a solid tone");
+            Assert.AreEqual(0f, m.GetVector("_SurfContrast").w, 1e-6f, "the seaward front tears instead of being relieved smooth");
+            Vector4 lip = m.GetVector("_SurfShoreLip");
+            Assert.LessOrEqual(lip.x, 0.15f, "a narrower lip");
+            Assert.GreaterOrEqual(lip.y, 0.4f, "the lip is torn, so the seaward edge reads rough");
+        }
     }
 }

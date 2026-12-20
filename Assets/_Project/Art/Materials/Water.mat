@@ -257,7 +257,7 @@ Material:
     - _LowSunWakeHold: 0.6
     - _SunSideStrength: 1.7
     - _SurfAgeStrength: 1
-    - _SurfArrivalCover: 0.47
+    - _SurfArrivalCover: 0.1
     - _SurfBandDither: 0.7
     - _SurfBands: 4
     - _SurfBarrelBodyDark: 0.6
@@ -436,18 +436,18 @@ Material:
     - _EnvelopeTroughRim: {r: 0.35, g: 0.35, b: 3, a: 0}
     - _SwellFaceEdge: {r: 1, g: 0.01, b: 6, a: 1}
     - _ArtCellGround: {r: 1, g: 0, b: 0, a: 0}
-    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}
+    - _SurfShoreAge: {r: 1, g: 0.3, b: 0.9, a: 1.5}
     - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}
     - _WashDrainPatches: {r: 1.48, g: 1, b: 0.74, a: 0.88}
     - _WashDrainDetail: {r: 0.36, g: 0.165, b: 0.14, a: 0.85}
-    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}
-    - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}
+    - _SurfShoreLip: {r: 0.12, g: 0.6, b: 0, a: 0}
+    - _SurfShoreOpen: {r: 0.4, g: 0.7, b: 0.85, a: 0.8}
     - _SurfLipTones: {r: 0.27, g: 1, b: 0.14, a: 0.27}
     - _SurfLipDrain: {r: 0.07, g: 0.76, b: 0.18, a: 0.52}
     - _SurfLipTravel: {r: 1, g: 0.36, b: 0.68, a: 0.85}
     - _SurfJoin: {r: 0.75, g: 0.83, b: 0.6, a: 0.78}
     - _SurfOverlap: {r: 1.58, g: 0.24, b: 0.6, a: 0.57}
-    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}
+    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 0}
     - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}
     - _SurfBankTaper: {r: 0.41, g: 0.85, b: 2.6, a: 0.08}
     - _WashBend: {r: 0.5, g: 0.18, b: 0.38, a: 0.16}
