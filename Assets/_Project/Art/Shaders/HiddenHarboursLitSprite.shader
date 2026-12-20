@@ -207,7 +207,7 @@ Shader "HiddenHarbours/LitSprite"
             TEXTURE2D(_SnowMask);
             SAMPLER(sampler_SnowMask);
             float _FoliageSnow;
-            float4 _SnowMiddle, _SnowLight;
+            float4 _SnowMiddle, _SnowLight, _SnowDusk, _SnowSurfaces;
 
             half4 frag(Varyings IN) : SV_Target
             {
@@ -222,7 +222,8 @@ Shader "HiddenHarbours/LitSprite"
                     if (threshold > 0 && threshold <= _FoliageSnow)
                     {
                         float3 snow = threshold < 0.3 ? _SnowLight.rgb : _SnowMiddle.rgb;
-                        col.rgb = lerp(col.rgb, snow * IN.color.rgb, 0.87);
+                        snow *= lerp(_SnowDusk.rgb, float3(1,1,1), saturate(1 + 5 * _SunElevation));
+                        col.rgb = lerp(col.rgb, snow * IN.color.rgb, _SnowSurfaces.x);
                     }
                 }
 

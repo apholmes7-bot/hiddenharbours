@@ -16,6 +16,7 @@ namespace HiddenHarbours.Tests.PlayMode
 {
     /// <summary>
     /// Explicit game-camera evidence. HH_WINTER_DIR selects the output folder.
+    /// HH_WINTER_REFERENCE may point to a baseline run for the start.png byte lock.
     /// Set HH_WINTER_DAY (zero-based days since start) and optionally HH_WINTER_KIND
     /// (None, Flurries, Steady, Blowing, Blizzard) to frame a custom noon preview.
     /// </summary>
@@ -42,6 +43,8 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             if (_stage == null) yield break;
             RainEmitter.PreviewKind = null;
+            if (GameServices.Environment is HiddenHarbours.Environment.EnvironmentService environment)
+                environment.DevForceSeaState = false;
             Time.captureFramerate = _rate;
             if (_target != null)
             {
@@ -72,6 +75,11 @@ namespace HiddenHarbours.Tests.PlayMode
                 string kind = System.Environment.GetEnvironmentVariable("HH_WINTER_KIND");
                 SnowKind? forced = string.IsNullOrEmpty(kind) ? null : System.Enum.Parse<SnowKind>(kind, true);
                 yield return Shot("preview", street, 0, 12, 17, forced, preview);
+                yield break;
+            }
+            if (System.Environment.GetEnvironmentVariable("HH_WINTER_BENCH") == "1")
+            {
+                yield return Shot("benchmark", street, 14, 12, 17, SnowKind.Blizzard);
                 yield break;
             }
             yield return Shot("start", street, 0, 7.5f);
@@ -128,6 +136,45 @@ namespace HiddenHarbours.Tests.PlayMode
             GameServices.Clock.TimeScale = 1;
         }
 
+        // HH_WINTER_BENCH=1. Supplement the separate revision runs with adjacent
+        // off/on and on/off pairs. Keep the camera, calendar, simulation and render
+        // target fixed. Exclude mask binding and pool transitions from steady cost.
+        IEnumerator CompareCost(double instant)
+        {
+            var clock = GameServices.Clock;
+            var rain = System.Array.Find(Resources.FindObjectsOfTypeAll<RainEmitter>(), r => r.isActiveAndEnabled);
+            const int blocks = 40, frames = 36;
+            var samples = new double[blocks * frames];
+            try
+            {
+                for (int block = 0; block < blocks; block++)
+                {
+                    bool on = block % 4 == 1 || block % 4 == 2;
+                    RainEmitter.PreviewKind = on ? SnowKind.Blizzard : SnowKind.None;
+                    if (on) FoliageSnowBridge.ClearOverride();
+                    else FoliageSnowBridge.OverrideCoverage(0);
+                    for (int i = 0; i < 12; i++) { clock.SeekTo(instant); yield return null; }
+                    Assert.AreEqual(on ? 1f : 0f, FoliageSnowBridge.Published);
+                    Assert.AreEqual(on ? SnowKind.Blizzard : SnowKind.None, rain.CurrentKind);
+                    Assert.AreEqual(on ? (Application.isMobilePlatform ? GameServices.Config.Snowfall.MobileFlakes : GameServices.Config.Snowfall.DesktopFlakes) : 0, rain.FlakeCount);
+                    for (int i = 0; i < frames; i++)
+                    {
+                        clock.SeekTo(instant);
+                        double start = Time.realtimeSinceStartupAsDouble;
+                        yield return null;
+                        samples[block * frames + i] = (Time.realtimeSinceStartupAsDouble - start) * 1000;
+                    }
+                }
+            }
+            finally
+            {
+                FoliageSnowBridge.ClearOverride();
+                RainEmitter.PreviewKind = null;
+            }
+            File.WriteAllLines(Path.Combine(_dir, "abba-ms.txt"), System.Array.ConvertAll(samples,
+                x => x.ToString("F5", System.Globalization.CultureInfo.InvariantCulture)));
+        }
+
         IEnumerator Shot(string name, Vector2 at, int day, float hour, float height = 17,
                          SnowKind? kind = SnowKind.None, int? previewDay = null)
         {
@@ -140,8 +187,8 @@ namespace HiddenHarbours.Tests.PlayMode
             var environment = GameServices.Environment as HiddenHarbours.Environment.EnvironmentService;
             if (environment != null)
             {
-                environment.DevForceSeaState = true;
-                environment.DevSeaState01 = name == "boat" || name == "blizzard" ? 0.85f : 0f;
+                environment.DevForceSeaState = !previewDay.HasValue;
+                environment.DevSeaState01 = name == "boat" || name == "blizzard" || name == "benchmark" ? 0.85f : 0f;
             }
             FoliageSnowBridge.PublishFromClock();
             TreeSeasonBridge.ApplyAll();
@@ -169,8 +216,15 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.That(rain.FlakeCount, Application.isMobilePlatform ? Is.InRange(100, 200) : Is.InRange(250, 500));
             }
             Debug.Log($"WINTER {name} {clock.Season} {clock.DayOfSeason} {clock.HourOfDay} seed {GameServices.Environment?.WorldSeed} at {camera.transform.position} snow {FoliageSnowBridge.Published}");
+            if (name == "benchmark")
+            {
+                yield return CompareCost(instant);
+                yield break;
+            }
             if (name == "blizzard")
             {
+                // Whole editor frames on the settled game camera, including the 30 Hz
+                // emitter tick on alternate frames. No PNG work inside the measurement.
                 var times = new double[240];
                 for (int i = 0; i < times.Length; i++)
                 {
@@ -181,7 +235,12 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
                 File.WriteAllLines(Path.Combine(_dir, "ms.txt"), System.Array.ConvertAll(times, x => x.ToString("F5", System.Globalization.CultureInfo.InvariantCulture)));
             }
+            // The emitter begins on a wall-clock-dependent frame during scene load.
+            // Exclude only its moving puffs from the summer pixel comparison.
+            var smoke = name == "start" ? Object.FindObjectsByType<ChimneySmoke>() : null;
+            if (smoke != null) foreach (var chimney in smoke) chimney.gameObject.SetActive(false);
             camera.Render();
+            if (smoke != null) foreach (var chimney in smoke) chimney.gameObject.SetActive(true);
             var previous = RenderTexture.active;
             RenderTexture.active = _target;
             var tex = new Texture2D(Width, Height, TextureFormat.RGBAFloat, false, true);
@@ -193,7 +252,15 @@ namespace HiddenHarbours.Tests.PlayMode
             var png = new Texture2D(Width, Height, TextureFormat.RGB24, false);
             png.SetPixels(pixels);
             png.Apply();
-            File.WriteAllBytes(Path.Combine(_dir, name + ".png"), png.EncodeToPNG());
+            string output = Path.Combine(_dir, name + ".png");
+            File.WriteAllBytes(output, png.EncodeToPNG());
+            if (name == "boat")
+            {
+                string reference = System.Environment.GetEnvironmentVariable("HH_WINTER_REFERENCE");
+                if (!string.IsNullOrEmpty(reference))
+                    CollectionAssert.AreEqual(File.ReadAllBytes(Path.Combine(reference, "start.png")),
+                                              File.ReadAllBytes(Path.Combine(_dir, "start.png")));
+            }
             Object.DestroyImmediate(png);
         }
     }

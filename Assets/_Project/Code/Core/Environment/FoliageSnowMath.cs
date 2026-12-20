@@ -94,9 +94,13 @@ namespace HiddenHarbours.Core
         [Range(0, 1)] public float SteadyRain, BlizzardRain, LooseCover, ThawRain, VeilOpacity;
         [Min(0)] public float BlowingWind, BlizzardWind, FallSpeed, WindResponse, BlowingResponse;
         [Min(1)] public float StreakPixels;
+        [Range(0, 1)] public float FlurryDensity, SteadyDensity, LampMix;
+        public Color NightFlake, DayFlake;
         public static SnowfallSettings Default => new SnowfallSettings
         {
             DesktopFlakes = 480, MobileFlakes = 180,
+            FlurryDensity = 0.56f, SteadyDensity = 0.8f, LampMix = 0.55f,
+            NightFlake = new Color(0.66f, 0.76f, 0.86f), DayFlake = new Color(0.94f, 0.98f, 1f),
             SteadyRain = 0.09f, BlizzardRain = 0.35f, LooseCover = 0.6f, ThawRain = 0.22f,
             VeilOpacity = 0.34f, BlowingWind = 8, BlizzardWind = 13, FallSpeed = 1.25f,
             WindResponse = 0.22f, BlowingResponse = 0.7f, StreakPixels = 6
@@ -145,6 +149,8 @@ namespace HiddenHarbours.Core
         [Min(0.1f)] public float DriftMetres;
         [Range(0, 1)] public float SandCover, StoneCover, TrackWeight;
         public Color SnowShade, SnowMiddle, SnowLight;
+        [Range(0, 1)] public float RoofOpacity, DeckOpacity, ClearedFraction, MinFacetUp;
+        public Color DuskSnow;
 
         /// <summary>
         /// The proposed default (the owner rules the shape): bare through High Summer, first snow on the
@@ -163,9 +169,11 @@ namespace HiddenHarbours.Core
             TideMargin = 0.16f,
             DriftMetres = 4.5f,
             SandCover = 0.94f, StoneCover = 0.48f, TrackWeight = 0.28f,
-            SnowShade = new Color32(166, 190, 203, 255),
+            RoofOpacity = 0.73f, DeckOpacity = 0.65f, ClearedFraction = 0.31f, MinFacetUp = 0.45f,
+            DuskSnow = new Color32(149, 198, 255, 255),
+            SnowShade = new Color32(195, 213, 224, 255),
             SnowMiddle = new Color32(211, 226, 232, 255),
-            SnowLight = new Color32(240, 246, 246, 255),
+            SnowLight = new Color32(228, 239, 243, 255),
         };
     }
 }

@@ -36,6 +36,8 @@ namespace HiddenHarbours.Art
 
         private static readonly int CoverageId = Shader.PropertyToID(CoverageProperty);
 
+        private static readonly int Surfaces = Shader.PropertyToID("_SnowSurfaces");
+        private static readonly int Dusk = Shader.PropertyToID("_SnowDusk");
         private static readonly int Coast = Shader.PropertyToID("_SnowCoast");
         private static readonly int Ground = Shader.PropertyToID("_SnowGround");
         private static readonly int Shade = Shader.PropertyToID("_SnowShade");
@@ -71,6 +73,7 @@ namespace HiddenHarbours.Art
         private void OnEnable()
         {
             SceneManager.sceneLoaded += SceneLoaded;
+            SceneManager.sceneUnloaded += SceneUnloaded;
             Listen();
             PublishFromClock();
         }
@@ -78,6 +81,7 @@ namespace HiddenHarbours.Art
         private void OnDisable()
         {
             SceneManager.sceneLoaded -= SceneLoaded;
+            SceneManager.sceneUnloaded -= SceneUnloaded;
             StopListening();
             RestoreFences();
             if (_fenceMaterial != null) Destroy(_fenceMaterial);
@@ -104,8 +108,18 @@ namespace HiddenHarbours.Art
             if (_snowing) BindMasks(scene);
         }
 
+        private static void SceneUnloaded(Scene scene)
+        {
+            if (Fences.Count == 0) return;
+            var gone = new List<SpriteRenderer>();
+            foreach (var sr in Fences.Keys)
+                if (sr == null || sr.gameObject.scene == scene) gone.Add(sr);
+            foreach (var sr in gone) Fences.Remove(sr);
+        }
+
         private static void BindMasks(Scene scene)
         {
+            var masks = new Dictionary<Texture2D, Texture2D>();
             var sprites = new List<SpriteRenderer>();
             var block = new MaterialPropertyBlock();
             foreach (var root in scene.GetRootGameObjects())
@@ -114,14 +128,18 @@ namespace HiddenHarbours.Art
                 foreach (var sr in sprites)
                 {
                     if (sr.sprite == null || sr.sprite.texture == null) continue;
-                    string sheet = sr.sprite.texture.name;
-                    bool yard = sheet.StartsWith("Yard_", System.StringComparison.Ordinal);
-                    if (yard ? !sr.TryGetComponent<YSortSprite>(out _) :
-                        !sheet.StartsWith("Village_", System.StringComparison.Ordinal) ||
-                        !sr.TryGetComponent<SpriteLightBinder>(out _)) continue;
-
-                    var mask = Resources.Load<Texture2D>("HouseSnow/" + sheet);
-                    if (mask == null || mask.width != sr.sprite.texture.width || mask.height != sr.sprite.texture.height)
+                    Texture2D source = sr.sprite.texture;
+                    if (!masks.TryGetValue(source, out var mask))
+                    {
+                        string sheet = source.name;
+                        if (sheet.StartsWith("Village_", System.StringComparison.Ordinal) ||
+                            sheet.StartsWith("Yard_", System.StringComparison.Ordinal))
+                            mask = Resources.Load<Texture2D>("HouseSnow/" + sheet);
+                        masks.Add(source, mask);
+                    }
+                    if (mask == null || mask.width != source.width || mask.height != source.height) continue;
+                    bool yard = mask.name.StartsWith("Yard_", System.StringComparison.Ordinal);
+                    if (yard ? !sr.TryGetComponent<YSortSprite>(out _) : !sr.TryGetComponent<SpriteLightBinder>(out _))
                         continue;
                     if (yard && !Fences.ContainsKey(sr))
                     {
@@ -199,6 +217,8 @@ namespace HiddenHarbours.Art
             var s = GameServices.FoliageSnow;
             Shader.SetGlobalVector(Coast, new Vector4(s.SpringHighWater, s.TideMargin, 1f / Mathf.Max(0.1f, s.DriftMetres), 0));
             Shader.SetGlobalVector(Ground, new Vector4(s.SandCover, s.StoneCover, s.TrackWeight, 0));
+            Shader.SetGlobalVector(Surfaces, new Vector4(s.RoofOpacity, s.DeckOpacity, s.ClearedFraction, s.MinFacetUp));
+            Shader.SetGlobalVector(Dusk, s.DuskSnow.linear);
             Shader.SetGlobalVector(Shade, s.SnowShade.linear);
             Shader.SetGlobalVector(Middle, s.SnowMiddle.linear);
             Shader.SetGlobalVector(Light, s.SnowLight.linear);

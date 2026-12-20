@@ -500,12 +500,22 @@ MonoBehaviour:
     SandCover: 0.94
     StoneCover: 0.48
     TrackWeight: 0.28
-    SnowShade: {r: 0.651, g: 0.745, b: 0.796, a: 1}
+    RoofOpacity: 0.73
+    DeckOpacity: 0.65
+    ClearedFraction: 0.31
+    MinFacetUp: 0.45
+    DuskSnow: {r: 0.584, g: 0.776, b: 1, a: 1}
+    SnowShade: {r: 0.765, g: 0.835, b: 0.878, a: 1}
     SnowMiddle: {r: 0.827, g: 0.886, b: 0.91, a: 1}
-    SnowLight: {r: 0.941, g: 0.965, b: 0.965, a: 1}
+    SnowLight: {r: 0.894, g: 0.937, b: 0.953, a: 1}
   Snowfall:
     DesktopFlakes: 480
     MobileFlakes: 180
+    FlurryDensity: 0.56
+    SteadyDensity: 0.8
+    LampMix: 0.55
+    NightFlake: {r: 0.66, g: 0.76, b: 0.86, a: 1}
+    DayFlake: {r: 0.94, g: 0.98, b: 1, a: 1}
     SteadyRain: 0.09
     BlizzardRain: 0.35
     LooseCover: 0.6

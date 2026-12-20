@@ -302,7 +302,7 @@ Shader "HiddenHarbours/TerrainSplat"
             float  _SunElevation;
             float  _ShadowStrength;
             float _FoliageSnow;
-            float4 _SnowCoast, _SnowGround, _SnowShade, _SnowMiddle, _SnowLight;
+            float4 _SnowDusk, _SnowCoast, _SnowGround, _SnowShade, _SnowMiddle, _SnowLight;
 
             // (W4-4a) The UNDERWATER CLIP's two globals, outside UnityPerMaterial like the sun's: the
             // sea's drawn coverage in this camera (IsoFacetHullFeature's displaced-water target, alpha 1
@@ -615,6 +615,8 @@ Shader "HiddenHarbours/TerrainSplat"
                 {
                     float drift = TSA_VNoise(wpx * _SnowCoast.z, 37.0);
                     float bank = TSA_VNoise(wpx * _SnowCoast.z * 5.0, 41.0);
+                    // A long windward edge broken by much smaller banks.
+                    drift = 0.76 * drift + 0.24 * bank;
                     float field = w[0] + w[1] + w[8] + w[9] + w[12] + w[18];
                     float eligible = field + w[2] * _SnowGround.x + (w[3] + w[5] + w[11]) * _SnowGround.y;
                     if (e > _SnowCoast.x + _SnowCoast.y * bank)
@@ -625,7 +627,7 @@ Shader "HiddenHarbours/TerrainSplat"
                         {
                             float3 snow = drift < 0.26 ? _SnowLight.rgb :
                                           drift > 0.78 ? _SnowShade.rgb : _SnowMiddle.rgb;
-                            col = snow;
+                            col = snow * lerp(_SnowDusk.rgb, float3(1,1,1), saturate(1 + 5 * _SunElevation));
                         }
                     }
                 }

@@ -181,7 +181,7 @@ Shader "HiddenHarbours/TidalFace"
             SAMPLER(sampler_HHFaceHeight);
             float4 _HHFaceHeightDecode;
             float4 _HHFaceDress;
-            float4 _SnowPlankRows, _SnowMiddle;
+            float4 _SnowPlankRows, _SnowMiddle, _SnowSurfaces;
             float _FoliageSnow;
 
             #include "Assets/_Project/Art/Shaders/Include/TidalFaceDress.hlsl"
@@ -241,8 +241,10 @@ Shader "HiddenHarbours/TidalFace"
                     float row = floor((1 - input.uv.y) * _SnowPlankRows.z);
                     float along = (row - _SnowPlankRows.x) / (_SnowPlankRows.y - _SnowPlankRows.x);
                     // Leave the centre walk worn through. Carry the plank joints through the cap.
-                    if (along >= 0 && along <= 1 && abs(along - 0.5) > 0.5 - 0.36 * _FoliageSnow)
-                        drawn.rgb = lerp(drawn.rgb, _SnowMiddle.rgb, 0.78);
+                    float board = floor(input.faceWorldXY.x * 4);
+                    float edge = frac(board * 0.618) * 0.045;
+                    if (along >= 0 && along <= 1 && abs(along - 0.5) > 0.5 - (0.5 * (1 - _SnowSurfaces.z) + edge) * _FoliageSnow)
+                        drawn.rgb = lerp(drawn.rgb, _SnowMiddle.rgb, _SnowSurfaces.y);
                 }
                 return drawn;
             }

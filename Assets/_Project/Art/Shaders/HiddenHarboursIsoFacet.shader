@@ -289,7 +289,7 @@ Shader "HiddenHarbours/IsoFacet"
 #endif
 
             float _SnowSurface, _FoliageSnow;
-            float4 _SnowMiddle, _SnowShade;
+            float4 _SnowMiddle, _SnowShade, _SnowSurfaces;
             struct Attributes
             {
                 float4 positionOS : POSITION;
@@ -797,10 +797,10 @@ Shader "HiddenHarbours/IsoFacet"
 #endif
                 o.key   = float4(hhEnds ? HHMeshReflectCellKey(cell) : _KeyColor.rgb, 1.0);
 #ifndef HH_FIGURE
-                if (_FoliageSnow > 0 && _SnowSurface > 0 && i.snowUp > 1 - 0.55 * _FoliageSnow)
+                if (_FoliageSnow > 0 && _SnowSurface > 0 && i.snowUp > lerp(1, _SnowSurfaces.w, _FoliageSnow))
                 {
-                    o.facet.rgb = lerp(o.facet.rgb, _SnowMiddle.rgb, 0.85);
-                    o.dark.rgb = lerp(o.dark.rgb, _SnowShade.rgb, 0.85);
+                    o.facet.rgb = lerp(o.facet.rgb, _SnowMiddle.rgb, _SnowSurfaces.x);
+                    o.dark.rgb = lerp(o.dark.rgb, _SnowShade.rgb, _SnowSurfaces.x);
                 }
                 // Only the ordinary facet draw receives the band; reflected packets keep their original art.
                 if (!reflection && _HHHullCausticSettings.z > 0.5)

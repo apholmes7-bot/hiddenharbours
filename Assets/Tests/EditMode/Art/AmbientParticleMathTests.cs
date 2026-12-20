@@ -16,6 +16,19 @@ namespace HiddenHarbours.Tests.Art.EditMode
         private const float Eps = 1e-4f;
 
         [Test]
+        public void ShippedFlakeBudgetsFitBothPlatforms()
+        {
+            var s = UnityEditor.AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset").Snowfall;
+            foreach (float density in new[] { s.FlurryDensity, s.SteadyDensity, 1 })
+            {
+                Assert.That(Mathf.RoundToInt(s.DesktopFlakes * density), Is.InRange(250, 500));
+                Assert.That(Mathf.RoundToInt(s.MobileFlakes * density), Is.InRange(100, 200));
+            }
+            Assert.Less(s.SteadyRain, s.BlizzardRain);
+            Assert.Less(s.BlowingWind, s.BlizzardWind);
+        }
+
+        [Test]
         public void SnowRequiresColdAndAStormNeedsBothWindAndPrecipitation()
         {
             var s = SnowfallSettings.Default;
