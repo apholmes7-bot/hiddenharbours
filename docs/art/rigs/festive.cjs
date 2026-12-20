@@ -105,7 +105,7 @@ function fixture(host,slot,at,draw,until,face=-1) {
   }
   write(pixels,0);write(glow,w+2);
   pieces.push({host,slot,face,footX:at[0],footY:at[1],x0,y0,x:left,y:size-top-h,w,h,
-    gain:indoor ? .09 : 1,lit:!!glow.length,until:until??(22.5+(seed%6)/4)});
+    gain:indoor ? .09 : 1.65,lit:!!glow.length,until:until??(22.5+(seed%6)/4)});
   left+=width;shelf=Math.max(shelf,h+2);
 }
 

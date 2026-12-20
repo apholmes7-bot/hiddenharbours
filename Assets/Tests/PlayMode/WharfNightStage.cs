@@ -67,8 +67,9 @@ namespace HiddenHarbours.Tests.PlayMode
 
         private RenderTexture _rt;
 
-        public WharfNightStage(string sceneName, string plateDir)
+        public WharfNightStage(string sceneName, string plateDir, int height = PlateHeightPx)
         {
+            Height = height;
             _sceneName = sceneName;
             _plateDir = plateDir;
         }
@@ -216,7 +217,7 @@ namespace HiddenHarbours.Tests.PlayMode
                                      "be a frame behind every plate below");
 
             Camera = cam;
-            Height = PlateHeightPx;
+
             Width = Mathf.RoundToInt(Height * cam.aspect);
             _rt = new RenderTexture(Width, Height, 24, RenderTextureFormat.ARGBHalf);
             _rt.Create();

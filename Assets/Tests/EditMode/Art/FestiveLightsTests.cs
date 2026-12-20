@@ -28,6 +28,16 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void HouseholdsRetireAtDifferentHoursAndStayDarkAfterMidnight()
+        {
+            Assert.IsTrue(FestiveLights.InEvening(21.5f, 22.75f));
+            Assert.IsFalse(FestiveLights.InEvening(22.75f, 22.75f));
+            Assert.IsTrue(FestiveLights.InEvening(22.75f, 24f));
+            Assert.IsFalse(FestiveLights.InEvening(0f, 24f));
+            Assert.IsFalse(FestiveLights.InEvening(5f, 24f));
+        }
+
+        [Test]
         public void AtlasAndMountsAreComplete()
         {
             var config = AssetDatabase.LoadAssetAtPath<GameConfig>(Path);
@@ -47,6 +57,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 Assert.IsTrue(ids.Add(id), id);
                 Assert.IsNotEmpty(p.host);
                 Assert.That(p.until, Is.InRange(22f, 24f), id);
+                Assert.That(p.gain, Is.InRange(.01f, 2f), id);
                 Assert.Greater(p.w, 0);
                 Assert.Greater(p.h, 0);
                 var cell = new RectInt(p.x, p.y, p.lit ? p.w * 2 + 2 : p.w, p.h);

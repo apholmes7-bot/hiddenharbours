@@ -37,7 +37,7 @@ namespace HiddenHarbours.Art
             public Transform Boat;
             public int Heading;
             public Sprite BaseSprite, GlowSprite;
-            public IVesselWay Way;
+            public FestiveMooring Mooring;
             public bool Showing;
         }
 
@@ -65,6 +65,8 @@ namespace HiddenHarbours.Art
             host.AddComponent<FestiveLights>();
         }
 
+        public static bool InEvening(float hour, float until) => hour >= 12f && hour < until;
+
         void LateUpdate()
         {
             bool active = GameServices.Festive;
@@ -84,15 +86,15 @@ namespace HiddenHarbours.Art
             {
                 if (!m.Root) continue;
                 bool visible = m.Surface == null || (m.Surface.enabled && m.Surface.gameObject.activeInHierarchy);
-                if (m.Way != null)
+                if (m.Mooring != null)
                 {
-                    visible = m.Way.Way == VesselWay.Moored &&
+                    visible = m.Mooring.MadeFast &&
                         Mathf.Abs(Mathf.DeltaAngle(m.Boat.eulerAngles.z, m.Heading)) < 1;
-                    m.Root.transform.rotation = Quaternion.identity;
+                    if (visible && !m.Root.activeSelf) m.Root.transform.rotation = Quaternion.identity;
                 }
                 if (visible != m.Root.activeSelf) m.Root.SetActive(visible);
                 if (!m.Light) continue;
-                bool lit = visible && hour >= 12 && hour < m.Until && emission.maxColorComponent > 0;
+                bool lit = visible && InEvening(hour, m.Until) && emission.maxColorComponent > 0;
                 if (m.Showing != lit) m.Light.enabled = lit;
                 if (lit && (!m.Showing || changed))
                 {
@@ -146,7 +148,12 @@ namespace HiddenHarbours.Art
                     ? surface.sortingOrder + 1 : FootOrder(root.transform.position.y);
                 if (surface) group.sortingLayerID = surface.sortingLayerID;
                 var mount = new Mount { Root = root, Trim = Layer(false), Surface = surface,
-                    Until = p.until, Gain = p.gain, Way = way, Boat = host, Heading = p.face };
+                    Until = p.until, Gain = p.gain, Boat = host, Heading = p.face };
+                if (way != null)
+                {
+                    mount.Mooring = root.AddComponent<FestiveMooring>();
+                    mount.Mooring.OnVesselWayChanged(way.Way);
+                }
                 mount.BaseSprite = mount.Trim.sprite;
                 if (p.lit)
                 {
