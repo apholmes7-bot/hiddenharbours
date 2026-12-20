@@ -14,6 +14,41 @@ namespace HiddenHarbours.Tests.EditMode
     public class DayCalendarTests
     {
         [Test]
+        public void FestiveCaptureOnlyPinsTheDecorationDay()
+        {
+            var previousConfig = GameServices.Config;
+            var previousClock = GameServices.Clock;
+            var previousPin = GameServices.FestiveWinterDayForCapture;
+            var root = new GameObject("FestiveCaptureClock");
+            var config = ScriptableObject.CreateInstance<GameConfig>();
+            try
+            {
+                var clock = root.AddComponent<GameClock>();
+                typeof(GameClock).GetField("_config", BindingFlags.NonPublic | BindingFlags.Instance)
+                    .SetValue(clock, config);
+                GameServices.Clock = clock;
+                GameServices.Config = config;
+                double seconds = clock.TotalSeconds;
+                GameServices.FestiveWinterDayForCapture = 14;
+                Assert.IsTrue(GameServices.Festive);
+                Assert.AreEqual(seconds, clock.TotalSeconds);
+                Assert.AreEqual(Season.HighSummer, clock.Season);
+                GameServices.FestiveWinterDayForCapture = 19;
+                Assert.IsFalse(GameServices.Festive);
+                GameServices.FestiveWinterDayForCapture = null;
+                Assert.IsFalse(GameServices.Festive);
+            }
+            finally
+            {
+                GameServices.FestiveWinterDayForCapture = previousPin;
+                GameServices.Config = previousConfig;
+                GameServices.Clock = previousClock;
+                Object.DestroyImmediate(root);
+                Object.DestroyImmediate(config);
+            }
+        }
+
+        [Test]
         public void MidwinterRepeatsWithoutChangingTheSummerStart()
         {
             var config = AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");

@@ -1089,8 +1089,23 @@ namespace HiddenHarbours.Core
         public static GameConfig Config { get; set; }
 
         /// <summary>Pure calendar presentation. An unbound clock leaves every rig bare.</summary>
-        public static bool Festive => Config != null && Clock != null &&
-            Config.IsFestive(Clock.Season, Clock.DayOfSeason);
+        public static bool Festive
+        {
+            get
+            {
+                if (Config == null || Clock == null) return false;
+#if UNITY_EDITOR
+                if (FestiveWinterDayForCapture.HasValue)
+                    return Config.IsFestive(Season.HardWinter, FestiveWinterDayForCapture.Value);
+#endif
+                return Config.IsFestive(Clock.Season, Clock.DayOfSeason);
+            }
+        }
+
+#if UNITY_EDITOR
+        /// <summary>One-based Hard Winter day for decorations alone. Clear with null after filming.</summary>
+        public static int? FestiveWinterDayForCapture { get; set; }
+#endif
 
         /// <summary>The name limit, including the fallback for an unwired config.</summary>
         public static int PlayerNameMaxLength => Config != null
@@ -1803,6 +1818,9 @@ namespace HiddenHarbours.Core
         public static void Reset()
         {
             SleepFlow.Reset();   // nobody in bed, no chooser: the next session presents its own
+#if UNITY_EDITOR
+            FestiveWinterDayForCapture = null;
+#endif
             Clock = null;
             Environment = null;
             Wallet = null;
