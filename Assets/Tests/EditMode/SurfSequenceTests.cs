@@ -27,6 +27,54 @@ namespace HiddenHarbours.Tests.EditMode
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
         const string BaseWaterHash = "b9b3b396f88d18e4a7b8c88e4e11e61df32d3819b9931d186d17abfd999e228a";
+        // Re-approved at the beach arrival (feat/beach-surf, 12-18). _SurfArrivalCover lifts the crest body
+        // and new wash while keeping the torn rim brighter. Its default (0) keeps the older arithmetic.
+        // Re-approved at the beach crest (feat/beach-surf, 12-18). _SurfContrast thins deposited foam in patches
+        // and lifts the travelling lip's white tone. Its default (0, 0, 0, 0) keeps the older arithmetic.
+        // Re-approved at the high-water fringe (feat/beach-surf, 12-18). _WashHighWater varies the sand foam
+        // and keeps short white strokes along the wash. Its default (0, 0, 0, 0) keeps the older arithmetic.
+        // Re-approved at the low-tide bank tips (feat/beach-surf, 12-18). _SurfBankTaper breaks the wet lip
+        // at turns, retains broken foam on narrow banks and narrows the stroke approaching a bend.
+        // Its zero default keeps the older arithmetic. The sweep, wet edge and deposit clock are unchanged.
+        // Re-approved at the surf overlap (feat/beach-surf, 12-18). The deposit shows through the lip in patches
+        // and keeps its local freshness at the join. _SurfOverlap at its default (0, 0, 0, 0) keeps the older arithmetic.
+        // Re-approved at the flooded sand lip (feat/beach-surf, 12-18). The projected lip and its last carry
+        // at the still line drain in patches. _SurfLipDrain at its default (0, 0, 0, 0) keeps the older arithmetic.
+        // Re-approved at the finer beach drain (feat/beach-surf, 12-18). _WashDrainDetail splits the
+        // sample grids for smaller gaps in the wash and sand foam. Its default (0, 0, 0, 0) keeps the older arithmetic.
+        // Re-approved at the beach drain (feat/beach-surf, 12-18). _WashDrainPatches groups the frozen sand
+        // remnants and the ageing wash through the rim beyond the break. Its default (0, 0, 0, 0) keeps
+        // the older arithmetic. The travelling lip, sweep and deposit clock are unchanged.
+        // Re-approved at low tide and the bars (feat/beach-surf, 12-18). _SurfBank tapers the lip and opens
+        // the foam left on shallow banks. _WashBend caps the wash line at tight turns. Both at their defaults
+        // (x 0) keep the older arithmetic. No edge, clip, march, clock or deposit term moved.
+        // Re-approved at the beach surf join (feat/beach-surf, 12-18). The travelling lip meets the sand
+        // at the still line and overlaps the older wash on the surf's opening field. _SurfJoin at its default
+        // (0, 0, 0, 0) keeps the older arithmetic. No march, deposit or clock moved.
+        // Re-approved at the travelling breaker lip (feat/beach-surf, 12-18). The lip advances within each march
+        // step and carries across a crest reset for at most the sheet build interval. _SurfLipTravel at its
+        // default (x 0) keeps the older arithmetic and draw gate. No bore, sheet or deposit clock moved.
+        // Re-approved at the breaker band (feat/beach-surf, 12-17). The thrown lip over water steps down behind
+        // the crest after its wash tones (twins ShoreSurfLipTrail01 and ShoreSurfLipTone01). _SurfLipTones at
+        // its default (y 0) keeps the older arithmetic bit-exact. No bore, march, clock or sweep term moved.
+        // Re-approved at the beach surf's second pass (feat/beach-surf, the blind verdict of 12-17: the arrival lost its
+        // weight, the lip's holes were round soft stains, the sheet behind an even veil): the shore surf opens where its churn,
+        // read before the evening and ragged by a finer second read, falls under a threshold growing from the lip's leading
+        // edge through its back into the older sheet (_SurfShoreOpen, a hard step; twins ShoreSurfLipBehind01,
+        // ShoreSurfOpenField, ShoreSurfOpenThreshold), and the bore's residue under the look opens on the same field as it
+        // ages, its colour in flat tones from a broad freshness read (_SurfShoreResidue; twins ShoreResidueOpenThreshold,
+        // ShoreResidueFreshTone); and the lip's width share is taken by the look worn off the beach only (surfLook less
+        // surfShore; twin ShoreSurfLipWidth gains the shore share). Both new dials at 0 are the first pass's arithmetic; no bore, march, clock, sweep,
+        // gate or run-up term moved and the hull reads nothing new.
+        // Re-approved at the beach surf (feat/beach-surf, the beach audit of 12-17: a solid white band, a straight cut across
+        // it, slabs on the bars at low tide, like-sized bites in the foam left on the sand): the shore surf's look is floored by
+        // _SurfShoreLook on every breaker (surfLook; the shore zone still gates the box and the envelope reads, twin
+        // WaterSurface.ShoreSurfLook01), and the bore's residue in the foam buffer is read by the same look (washZone); in the water its weight takes an aged share before the tone ladder, the top tone kept
+        // within _SurfShoreAge.x seconds of the sheet's own front and the fresh lip capped up to _SurfShoreAge.z (twins
+        // ShoreSurfAgeRead, ShoreSurfFresh01, ShoreSurfAgedShare01, ShoreSurfFreshCap); and the left foam reads its own churn
+        // frozen at its crest's time through _WashLeftFoamForm (LeftFoamCrestChurn, twins LeftFoamCrestSeconds and
+        // LeftFoamChurnMix01). Every dial at its default (0; x 0; x 0) is the older arithmetic bit-exact; no bore, march, clock,
+        // sweep, gate or run-up term moved, the hull reads nothing new, and the B1 blocks are byte-identical.
         // Re-approved at the shore steer's dry-land reach (fix/water-swell-steer-near-shore-only, the spring-low pale lines
         // over the deepened St Peters shelf, under the owner's ruling of 12-04 to deepen the seabed): SwellDir and
         // FoamDriftDir read ShoreSteerDir in place of ShoreDir, which keeps the shore direction only where dry land at
@@ -456,6 +504,47 @@ namespace HiddenHarbours.Tests.EditMode
                     // _CapTipStrands (0.23, 6, 2, -0.02). Exactly that value is authorized; it is stripped before the hash.
                     Assert.That(Regex.Matches(yaml, @"(?m)^    - _CapTipStrands: \{r: 0\.23, g: 6, b: 2, a: -0\.02\}$").Count, Is.EqualTo(1), files[i] + ": cap tip strands");
                     yaml = yaml.Replace("    - _CapTipStrands: {r: 0.23, g: 6, b: 2, a: -0.02}\n", "");
+                    // The beach surf (feat/beach-surf, the beach audit of 12-17): the base Water.mat gains the one surf look
+                    // _SurfShoreLook 1, the shore surf by age _SurfShoreAge (1, 0.45, 0.9, 1.5) with a full second of
+                    // fresh sheet to keep the breaker visible at spring low, and the left foam's own churn
+                    // _WashLeftFoamForm (1, 2, 8, 0.5), and the shore lip _SurfShoreLip (0.25, 0, 0, 0: narrowed off the beach only,
+                    // the round tear off after the blind verdict of 12-17), the openings _SurfShoreOpen (0.06, 0.3, 0.5, 0.5) and the older foam
+                    // _SurfShoreResidue (0.65, 3, 1, 0), and the breaker's stepped lip _SurfLipTones (0.27, 1, 0.14, 0.27).
+                    // _SurfLipTravel (1, 0.36, 0.68, 0.85) resolves the lip within a step so its whitening travels shoreward.
+                    // _SurfJoin (0.75, 0.83, 0.6, 0.78) joins the lip at the still line and overlaps the older wash.
+                    // _SurfBank tapers the lip and opens the foam left on shallow banks. _WashBend trims the wash stroke on tight bends.
+                    // _WashDrainPatches groups the sand cuts and the old wash without changing the lip.
+                    // _WashDrainDetail splits the two drain samples across scales without narrowing the deposit rim.
+                    // _SurfLipDrain breaks the projected white cord on flooded sand as the crest passes.
+                    // _SurfOverlap breaks the back of the travelling lip over the older wash.
+                    // _SurfBankTaper breaks bank lips, keeps remnants over narrow bars and tapers the wash stroke.
+                    // _WashHighWater varies the outer sand foam and keeps short fresh sections of the wash line.
+                    // _SurfContrast separates the travelling crest from patches of thinner deposited foam.
+                    // _SurfArrivalCover 0.47 restores weight inside the travelling beach crest and the newest wash.
+                    // Exactly those nineteen new keys are authorized and stripped before the hash. BeachSurfLookTests pins them.
+                    foreach (string beachKey in new[] { "    - _SurfShoreLook: 1\n",
+                                 "    - _SurfShoreAge: {r: 1, g: 0.45, b: 0.9, a: 1.5}\n",
+                                 "    - _WashLeftFoamForm: {r: 1, g: 2, b: 8, a: 0.5}\n",
+                                 "    - _WashDrainPatches: {r: 1.48, g: 1, b: 0.74, a: 0.88}\n",
+                                 "    - _WashDrainDetail: {r: 0.36, g: 0.165, b: 0.14, a: 0.85}\n",
+                                 "    - _SurfShoreLip: {r: 0.25, g: 0, b: 0, a: 0}\n",
+                                 "    - _SurfShoreOpen: {r: 0.06, g: 0.3, b: 0.5, a: 0.5}\n",
+                                 "    - _SurfLipTones: {r: 0.27, g: 1, b: 0.14, a: 0.27}\n",
+                                 "    - _SurfLipDrain: {r: 0.07, g: 0.76, b: 0.18, a: 0.52}\n",
+                                 "    - _SurfLipTravel: {r: 1, g: 0.36, b: 0.68, a: 0.85}\n",
+                                 "    - _SurfJoin: {r: 0.75, g: 0.83, b: 0.6, a: 0.78}\n",
+                                 "    - _SurfOverlap: {r: 1.58, g: 0.24, b: 0.6, a: 0.57}\n",
+                                 "    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}\n",
+                                 "    - _SurfArrivalCover: 0.47\n",
+                                 "    - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}\n",
+                                 "    - _SurfBankTaper: {r: 0.41, g: 0.85, b: 2.6, a: 0.08}\n",
+                                 "    - _WashBend: {r: 0.5, g: 0.18, b: 0.38, a: 0.16}\n",
+                                 "    - _WashHighWater: {r: 0.8, g: 0.34, b: 0.98, a: 0.48}\n",
+                                 "    - _SurfShoreResidue: {r: 0.65, g: 3, b: 1, a: 0}\n" })
+                    {
+                        Assert.That(Regex.Matches(yaml, Regex.Escape(beachKey)).Count, Is.EqualTo(1), files[i] + ": " + beachKey.Trim());
+                        yaml = yaml.Replace(beachKey, "");
+                    }
                     Assert.That(Regex.Matches(yaml, @"(?m)^    - _RippleStrength: 0\.25$").Count, Is.EqualTo(1), files[i] + ": sunset ripple");
                     Assert.That(Regex.Matches(yaml, @"(?m)^    - _SunGlitterStrength: 0\.25$").Count, Is.EqualTo(1), files[i] + ": sunset glitter");
                     yaml = yaml.Replace("    - _RippleStrength: 0.25\n", "    - _RippleStrength: 0.45\n")
@@ -648,7 +737,38 @@ namespace HiddenHarbours.Tests.EditMode
                 // The arrival (fix/shore-wash-colour, 11-29) publishes the sheet's sweep speed, _SurfDepositSweepFromMetres, the slope floor and the ground scale for the foam pass (FoamInjectionRegistry.PublishSurfDepositSweep); no surf twin moved; the pinned source includes it.
                 // The shore steer's dry-land reach (fix/water-swell-steer-near-shore-only) adds ShoreDrySamples, ShoreDryDistance and
                 // ShoreDryKeep, the CPU twins of the shader's ShoreSteerDir march and fade; no surf twin moved; the pinned source includes them.
-                Is.EqualTo("be6f6a560cef83ddfb390b3c5cb8680a0cb740d9833a2a4be0347e7b5748e5b9"));
+                // The beach surf (feat/beach-surf, 12-17) adds ShoreSurfLook01, ShoreSurfAgeRead, ShoreSurfFresh01, ShoreSurfAgedShare01,
+                // ShoreSurfFreshCap, LeftFoamCrestSeconds and LeftFoamChurnMix01, the CPU twins of the shader's one surf look, shore surf by age
+                // and the left foam's own churn; no existing twin moved; the pinned source includes them.
+                // Its second pass adds ShoreSurfLipBehind01, ShoreSurfOpenField, ShoreSurfOpenThreshold, ShoreResidueOpenThreshold
+                // and ShoreResidueFreshTone, the twins of the shore surf's openings and older foam; no existing twin moved.
+                // The breaker band (feat/beach-surf, 12-17) adds ShoreSurfLipTrail01 and ShoreSurfLipTone01 for the lip's
+                // moving tone cuts. No existing twin moved. The _SurfLipTones default keeps the older arithmetic.
+                // The travelling breaker lip adds ShoreSurfLipAgeM and ShoreSurfLipCarry01. ShoreSurfLipBehind01
+                // takes the resolved lip age. The _SurfLipTravel default keeps the older arithmetic.
+                // The shore join adds ShoreSurfLipJoinM, ShoreSurfJoinStep01, ShoreSurfJoinBack01,
+                // ShoreSurfJoinTrail01, ShoreSurfJoinLip01, ShoreResidueReachM, ShoreResidueOverLip,
+                // ShoreResidueJoinCover and ShoreResidueJoin01. The _SurfJoin default keeps the older arithmetic.
+                // The low-tide pass adds ShoreSurfBank01, ShoreSurfBankWidth, ShoreSurfBankCut,
+                // LeftFoamBankChurn01 and WashBendCap01. ShoreSurfLipTone01 takes the bank's white cut.
+                // The _SurfBank and _WashBend defaults keep the older arithmetic.
+                // Beach drainage adds LeftFoamPatchChurn01, ShoreDrainShare01, ShoreDrainField01,
+                // ShoreDrainCut and ShoreDrainRimDepth for the sand remnants and the offshore wash.
+                // The _WashDrainPatches default keeps the older arithmetic.
+                // _WashDrainDetail changes only shader sampling. The twins still take the field as given.
+                // The flooded sand lip adds ShoreSurfLipRelease01 and ShoreSurfSandLip01 for the last carry
+                // and the projected lip's tone cap. The _SurfLipDrain default keeps the older arithmetic.
+                // The surf overlap adds ShoreOverlapCut01, ShoreOverlapLip, ShoreDepositShare01 and ShoreOverlapFreshness.
+                // ShoreResidueJoin01 recovers freshness before clamping. The _SurfOverlap default keeps the older arithmetic.
+                // The bank tips extend ShoreSurfBankCut, LeftFoamBankChurn01 and WashBendCap01 and add
+                // WashLineAcross01. The optional inputs preserve the previous results with _SurfBankTaper off.
+                // The high-water fringe adds HighWashShare01, HighWashChurn01 and HighWashLipAge01 for
+                // sand cover and wash lip age. The _WashHighWater default keeps the older arithmetic.
+                // The beach crest adds ShoreCrestUnderlay, ShoreCrestCapScale and ShoreDepositTone for the lip
+                // and the wash behind it. The _SurfContrast default keeps the older arithmetic.
+                // The beach arrival adds ShoreArrivalLip and ShoreArrivalWash for the crest tones and the
+                // release of the new wash in patches. The _SurfArrivalCover default keeps the older arithmetic.
+                Is.EqualTo("ddc1968c456ca17755647a54b196b65e2d817e0eeccb216d0442301e40b0de64"));
         }
 
         static void RequireGpu()

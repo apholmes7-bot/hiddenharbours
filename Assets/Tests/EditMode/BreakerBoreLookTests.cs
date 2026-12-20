@@ -660,6 +660,25 @@ namespace HiddenHarbours.Tests.EditMode
             block.SetFloat("_WashLeeShare", d.Surf.HasValue ? 0f : ShippedFloat("_WashLeeShare"));
             block.SetFloat("_SurfThreshold", d.SolidSheet ? 0f : ShippedFloat("_SurfThreshold"));
             block.SetFloat("_SurfThresholdSoft", d.SolidSheet ? 0.001f : ShippedFloat("_SurfThresholdSoft"));
+            // The solid sheet is exactly {alive}: the shore surf's openings (holes on the churn, the beach surf's second
+            // pass) would punch the cover map the mask and the passthrough are scored on, so they are off on that arm.
+            if (d.SolidSheet)
+            {
+                block.SetVector("_SurfShoreOpen", Vector4.zero);
+                block.SetVector("_SurfLipTones", Vector4.zero);
+                block.SetVector("_SurfLipDrain", Vector4.zero);
+                block.SetVector("_SurfLipTravel", Vector4.zero);
+                block.SetVector("_SurfJoin", Vector4.zero);
+                block.SetVector("_SurfOverlap", Vector4.zero);
+                block.SetVector("_SurfContrast", Vector4.zero);
+                block.SetVector("_SurfBank", Vector4.zero);
+                block.SetVector("_SurfBankTaper", Vector4.zero);
+                block.SetVector("_WashBend", Vector4.zero);
+                block.SetVector("_WashHighWater", Vector4.zero);
+                block.SetVector("_WashDrainPatches", Vector4.zero);
+                block.SetVector("_WashDrainDetail", Vector4.zero);
+                block.SetVector("_SurfShoreResidue", Vector4.zero);
+            }
             block.SetFloat("_SwellFaceShade", d.FaceShade >= 0f ? d.FaceShade : ShippedFloat("_SwellFaceShade"));
             if (d.FaceShade >= 0f)
             {
