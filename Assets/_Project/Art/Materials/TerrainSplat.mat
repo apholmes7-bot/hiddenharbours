@@ -26,7 +26,17 @@ Material:
     m_Ints: []
     m_Floats:
     - _DuneFloor: 2.2
+    - _DunePatch: 0.72
+    - _DuneRetreat: 0.38
+    - _DuneFringe: 0.18
+    - _SandLipPixels: 5
+    - _SandBackwash: 7
+    - _SandGlintScale: 0.1
+    - _SandPatch: 0.29
+    - _SandTones: 4
     - _WetBandMetres: 0.68
     - _WetStrength: 0.68
-    m_Colors: []
+    m_Colors:
+    - _SandFilm: {r: 0.62, g: 0.84, b: 1.21, a: 0.76}
+    - _SandGloss: {r: 0.76, g: 1.03, b: 1.32, a: 0.5}
   m_BuildTextureStacks: []

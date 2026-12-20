@@ -183,9 +183,19 @@ Shader "HiddenHarbours/TerrainSplat"
 
         [Header(Wet band above the waterline)]
         _DuneFloor ("Minimum elevation for dune grass (m)", Float) = -100
+        _DuneRetreat ("Additional dune clearance (m elevation)", Float) = 0
+        _DunePatch ("Dune clump scale (m)", Float) = 1
+        _DuneFringe ("Dune clump fringe", Range(0.01, 0.5)) = 0.25
         _WetBandMetres ("Wet band in metres", Float) = 0.45
         _WetStrength   ("Wet strength", Range(0, 1)) = 0.45
         _WetTint       ("Wet tint", Color) = (0.45, 0.52, 0.58, 1)
+        _SandFilm ("Damp sand multiplier (linear RGB) and strength", Vector) = (1, 1, 1, 0)
+        _SandPatch ("Damp patch scale (m)", Float) = 0.4
+        _SandTones ("Damp sand steps", Float) = 4
+        _SandLipPixels ("Reflective sand width (art pixels)", Float) = 0
+        _SandBackwash ("Exposed lip below still tide (art pixels)", Float) = 0
+        _SandGlintScale ("Glint scale (m)", Float) = 0.1
+        _SandGloss ("Gloss gain (linear RGB) and coverage", Vector) = (0, 0, 0, 0)
 
         [Header(Fallback colours when no detail arrays. A base and B grain)]
         _GrassColA   ("Grass A", Color) = (0.30, 0.46, 0.22, 1)
@@ -276,6 +286,9 @@ Shader "HiddenHarbours/TerrainSplat"
                 float  _BlendPixelTrue, _BlendFringe, _BlendRagged, _BlendClumpMetres;
                 float  _WetBandMetres, _WetStrength, _DuneFloor;
                 float4 _WetTint;
+                float  _DuneRetreat, _DunePatch, _SandPatch, _SandLipPixels;
+                float  _DuneFringe, _SandTones, _SandBackwash, _SandGlintScale;
+                float4 _SandFilm, _SandGloss;
 
                 float4 _GrassColA, _GrassColB, _MarramColA, _MarramColB, _SandColA, _SandColB;
                 float4 _ShingleColA, _ShingleColB, _RippleColA, _RippleColB, _ShelfColA, _ShelfColB;
@@ -518,9 +531,12 @@ Shader "HiddenHarbours/TerrainSplat"
                 // or warped blend. Use the strand's seeded grains independently
                 // of the terrain blend mode. Marsh sedge can flood.
                 int2 strandPixel = int2(floor(wp * ppm));
-                [branch] if (e < _DuneFloor + _BandBlendMetres && (w[1] > 0 || w[2] > 0))
+                [branch] if (e < _DuneFloor + _DuneRetreat + _BandBlendMetres && (w[1] > 0 || w[2] > 0))
                 {
-                    float dry = smoothstep(_DuneFloor, _DuneFloor + max(_BandBlendMetres, 1e-3), e);
+                    // Retreat in clumps, never pushing roots below the dry minimum.
+                    float duneNoise = TSA_VNoise(wpx / max(_DunePatch, 1e-3), 5.0);
+                    float retreat = _DuneRetreat * smoothstep(0.5 - _DuneFringe, 0.5 + _DuneFringe, duneNoise);
+                    float dry = smoothstep(_DuneFloor, _DuneFloor + max(_BandBlendMetres, 1e-3), e - retreat);
                     if (e <= _DuneFloor || dry < SL_Random(strandPixel.x, SL_Hash(asuint(strandPixel.y))))
                     {
                         w[2] += w[1];
@@ -642,6 +658,28 @@ Shader "HiddenHarbours/TerrainSplat"
                 // breathes with the SAME _WaterLevel the sea clips by. (Live water/wet effects are
                 // deliberately NOT in the kit's albedo — README §1.)
                 col = TSA_Wet(col, e, _WaterLevel);
+
+                // The last film on sand catches light in short steps. Convert the
+                // local rise to metres per art pixel so the lip never spreads across
+                // a flat shelf. Use the centre of the world texel at every zoom.
+                float2 dx = ddx(wp), dy = ddy(wp);
+                float2 slope = (dx * ddx(e) + dy * ddy(e)) / max(dot(dx, dx), 1e-9);
+                float rise = length(slope) / ppm;
+                float above = e - _WaterLevel + dot(wpx + 0.5 / ppm - wp, slope);
+                float sand = saturate(w[2] + w[10]);
+                [branch] if (sand > 0 && above >= -rise * _SandBackwash && above < _WetBandMetres)
+                {
+                    float film = TSA_VNoise(wpx / max(_SandPatch, 1e-3), 9.0);
+                    float damp = saturate(1.0 - above / max(_WetBandMetres, 1e-3));
+                    float tones = max(_SandTones, 1.0);
+                    float pools = floor(saturate(damp + (film - 0.5) * damp) * tones) / tones;
+                    col *= lerp(1.0.xxx, _SandFilm.rgb, pools * sand * _SandFilm.a);
+                    // Only the exposed fragments catch light as the swash drains.
+                    // Vary reach and coverage together to avoid a second outline.
+                    float glint = TSA_VNoise(wpx / max(_SandGlintScale, 1e-3), 13.0);
+                    if (above < rise * _SandLipPixels * glint && max(glint, film) < _SandGloss.a)
+                        col += col * _SandGloss.rgb * sand;
+                }
 
                 return half4(col, alpha);
             }
