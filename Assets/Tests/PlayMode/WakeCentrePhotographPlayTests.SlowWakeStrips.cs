@@ -149,6 +149,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Time.captureDeltaTime = 1f / SlowFps;
             var csv = new StringBuilder("frame,seconds,speed,hersources,fieldsources,herstrongest,flow,livepeak,arms,uploaded\n");
             int frames = Mathf.CeilToInt(seconds * SlowFps);
+            bool contactPair = System.Environment.GetEnvironmentVariable("HH_WAKE_CONTACT_PAIR") == "1";
             int shot = 0;
             bool sawWave = false;
             int owner = HullWaves.OwnerOf(she.Go);
@@ -184,6 +185,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     "{0},{1:F3},{2:F3},{3},{4},{5:F4},{6:F3},{7:F4},{8},{9}", frame, t, v,
                     hers, field?.Count ?? -1, strongest, flow, livePeak, arms, uploaded));
                 if ((frame + 1) % SlowEvery != 0) continue;
+                if (contactPair) { shot++; continue; }
                 byte[] rgba = Capture();
                 var tex = new Texture2D(_w, _h, TextureFormat.RGBA32, false);
                 tex.LoadRawTextureData(rgba);
@@ -196,6 +198,38 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(seconds, clock.FlowSeconds - startFlow, 2.0 / SlowFps, $"{tag}: clock drift");
             if (speedAt(0f) > GameServices.HullWaves.MinSpeed)
                 Assert.IsTrue(sawWave, $"{tag}: no live waves reached the water");
+            if (contactPair)
+            {
+                // Compare only the pressure ridge at one frozen instant. Retain
+                // the exact same foam history, wave sources and hull placement.
+                Time.timeScale = 0;
+                clock.TimeScale = 0;
+                for (int i = 0; i < 3; i++) yield return null;
+                var saved = Shader.GetGlobalVectorArray("_HHHullContact");
+                Assert.IsNotNull(saved);
+                var bare = (Vector4[])saved.Clone();
+                for (int i = 0; i < bare.Length; i++) bare[i].y = 0f;
+                var tex = new Texture2D(_w, _h, TextureFormat.RGBA32, false);
+                try
+                {
+                    void SaveContact(string arm, Vector4[] values)
+                    {
+                        Shader.SetGlobalVectorArray("_HHHullContact", values);
+                        tex.LoadRawTextureData(Capture());
+                        tex.Apply();
+                        File.WriteAllBytes(Path.Combine(root, $"{tag}-{arm}.png"), tex.EncodeToPNG());
+                    }
+                    SaveContact("off", bare);
+                    SaveContact("on", saved);
+                }
+                finally
+                {
+                    Shader.SetGlobalVectorArray("_HHHullContact", saved);
+                    Object.DestroyImmediate(tex);
+                    clock.TimeScale = 1;
+                    Time.timeScale = 1;
+                }
+            }
             if (System.Environment.GetEnvironmentVariable("HH_WAKE_PROBE") == "1")
             {
                 Time.timeScale = 0;

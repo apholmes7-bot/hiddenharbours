@@ -891,6 +891,7 @@ MonoBehaviour:
     LaneClearSoftMeters: 0.06
     LaneClearSea: {x: 0.4, y: 0.55}
     RoughClearShare: 0.1
+    BowRippleSpeed: {x: 0.12, y: 0.55, z: 1.25, w: 2}
   HullWaves:
     Enabled: 1
     RetirePaintedCrests: 1

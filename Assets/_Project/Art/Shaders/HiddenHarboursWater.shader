@@ -1183,6 +1183,7 @@ Shader "HiddenHarbours/Water"
         _StormFoamLaneForm     ("Storm foam lane form (x share, y pieces, z broken, w blow exp)", Vector) = (0, 5, 0.55, 2)
         _HullBreak ("Rough contact: reach m, lace cut, slope gain, contrast", Vector) = (0,0,0,0)
         _SurfaceBreak ("Surface: sea depth blend, ripple warp scale, phase gain, moon core breakup", Vector) = (0,1,1,0)
+        _SlowBow ("Harbour bow: arm tangent, reach in lengths, crest width m, light gain", Vector) = (0,0,0,0)
         _StormLaneVary         ("Storm lanes left by the caps (x share, y width swell, z age spread, w dropped)", Vector) = (0, 0.6, 0.3, 0.6)
         _StormLaneTrim         ("Storm lane trim (x pieces multiplier, y extra broken)", Vector) = (1.8, 0.1, 0, 0)
         // The lanes AGE ON THE WATER: x = how far a slow field adds to their age (0 = off, bit-exact), y = that
@@ -1923,13 +1924,14 @@ Shader "HiddenHarbours/Water"
             float4 _HHHullFootprintA[HH_HULL_FOOTPRINT_MAX];
             float4 _HHHullFootprintB[HH_HULL_FOOTPRINT_MAX];
             float  _HHHullFootprintCount;
-            float4 _HHHullContact[HH_HULL_FOOTPRINT_MAX]; // x = rough contact share
+            float4 _HHHullContact[HH_HULL_FOOTPRINT_MAX]; // rough share, harbour bow share, half-length and half-beam (m)
 
             // How much of the sea's drawn foam survives at a ground point: 0 within the clear band of a
             // hull's waterline (measured out along the line from her middle, |d|(1 - 1/r)), back to 1 at
             // the soft edge. HullFootprintRegistry.Keep is the C# twin.
-            float HullFootprintKeep(float2 p, float reach, out float contact)
+            float HullFootprintKeep(float2 p, float reach, float4 bow, out float contact, out float ripple)
             {
+                ripple = 0.0;
                 contact = 0.0;
                 float keep = 1.0;
                 if (_HHHullFootprintCount < 0.5) return keep;
@@ -1938,7 +1940,25 @@ Shader "HiddenHarbours/Water"
                     float4 a = _HHHullFootprintA[i];
                     float4 b = _HHHullFootprintB[i];
                     float2 d = p - a.xy;
-                    float r = length(float2(dot(b.xy, d), dot(b.zw, d)));
+                    float2 local = float2(dot(b.xy, d), dot(b.zw, d));
+                    float r = length(local);
+                    // A narrow pressure ridge round the stem, opening into two
+                    // shoulders that fade astern. Rowing uses the same waterline
+                    // frame as a motor at idle. No extra wave sources or foam.
+                    float4 hull = _HHHullContact[i];
+                    [branch] if (hull.y > 0.0 && bow.w > 0.0)
+                    {
+                        float aft = (1.0 - local.y) * hull.z;
+                        float halfBeam = hull.w;
+                        float span = abs(local.x) * halfBeam;
+                        float width = max(bow.z, 1e-4);
+                        float nose = length(float2(span, min(aft - halfBeam, 0.0))) - halfBeam;
+                        float arm = nose - max(aft - halfBeam, 0.0) * bow.x;
+                        float trail = saturate(1.0 - max(aft, 0.0) / max(2.0 * hull.z * bow.y, width));
+                        float ridge = 1.0 - smoothstep(0.0, width, abs(arm - width));
+                        float echo = 1.0 - smoothstep(0.0, width, abs(nose - 3.0 * width));
+                        ripple = max(ripple, hull.y * trail * max(ridge, echo * saturate(1.0 - aft / halfBeam)));
+                    }
                     float outside = length(d) * (1.0 - 1.0 / max(r, 1e-4));
                     float s = saturate((outside - a.z) / max(a.w - a.z, 1e-4));
                     contact = max(contact, _HHHullContact[i].x * saturate(1.0 - outside / max(reach, 1e-4)));
@@ -2448,7 +2468,7 @@ Shader "HiddenHarbours/Water"
                 float  _StormFoamLaneStretch;
                 float  _StormFoamLaneScale;
                 float4 _StormFoamLaneForm;
-                float4 _StormLaneVary, _HullBreak, _SurfaceBreak;
+                float4 _StormLaneVary, _HullBreak, _SurfaceBreak, _SlowBow;
                 float4 _StormLaneTrim;
                 float4 _StormLaneAge;
                 // Boat spotlight REVEAL (searchlight not floodlamp; ADR 0016). Per-material so the owner tunes the
@@ -10528,8 +10548,8 @@ Shader "HiddenHarbours/Water"
                 // age (_FoamSheetStorm.z: old foam, so they break into chains of lace patches) and its
                 // threshold and bands, and walks the one colour ramp at that age. _FoamSheetStorm.x = 0 is
                 // the older faint additive tint, bit-exact.
-                float contact;
-                float hullKeep = HullFootprintKeep(worldXY, _HullBreak.x, contact);
+                float contact, bowRipple;
+                float hullKeep = HullFootprintKeep(worldXY, _HullBreak.x, _SlowBow, contact, bowRipple);
                 // Break short facets of the existing wind lace against exposed hulls.
                 // Use the actual passing slope, never alter displacement or the sea state.
                 [branch] if (contact > 0.0 && _HullBreak.w > 0.0 && trainsLive)
@@ -10636,6 +10656,11 @@ Shader "HiddenHarbours/Water"
                 // Her waves' low-light share (see REAL WAVES FROM HULLS): after the grade, so the dusk
                 // value floor cannot flatten it. Exactly 0, and so a no-op, at noon or with no cycle.
                 col.rgb *= 1.0 + hullWaveLowLight * lowSunDilute;
+                // A little contrast after the grade, which otherwise flattens
+                // the low crests at noon. The existing fast wake is untouched.
+                [branch] if (bowRipple > 0.0)
+                    col.rgb = lerp(col.rgb, _FoamColor.rgb, saturate(bowRipple * _SlowBow.w * seaReach
+                                   * FoamSheetLace(worldXY)) * lowSunDilute);
                 // LOW SUN: the sea keeps its own hue under the coloured light (see the LOW SUN header). After
                 // the grade, so the rail's ceiling cannot clip the held channels. Exactly 1 at weight 0.
                 // WARM LIGHT: above the window the sea keeps _WarmLight.x of its hue the same way; the two

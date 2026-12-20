@@ -52,7 +52,8 @@ namespace HiddenHarbours.Tests.EditMode
         // Mid-tide beach 01: the shared lip and sheet mask leaves the bore and deposited front intact.
         // Add rough-water contact in the storm composite, separate from the bore and beach.
         // Depth step colour, ripple phase and moon facets only. The surf clock is unchanged.
-        const string BaseWaterHash = "8ecd703c3d1969701a074f7676153d564278e93625b16c761d81f9bb64f50e90";
+        // Add slow hull contact after the grade. The surf source and control share that path.
+        const string BaseWaterHash = "664ea43d79f708251567c3d081be0dfb51a7d79501ed376353c1ff63616fa004";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull
@@ -572,6 +573,7 @@ namespace HiddenHarbours.Tests.EditMode
                                  "    - _SurfaceBreak: {r: 1, g: 1.75, b: 2.4, a: 1}\n",
                                  "    - _RippleDitherWin: 0\n",
                                  "    - _HullBreak: {r: 1.65, g: 0.6, b: 1.7, a: 0.68}\n",
+                                 "    - _SlowBow: {r: 0.36, g: 1.65, b: 0.115, a: 0.34}\n",
                                  "    - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}\n",
                                  "    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}\n",
                                  "    - _SurfArrivalCover: 0.47\n",

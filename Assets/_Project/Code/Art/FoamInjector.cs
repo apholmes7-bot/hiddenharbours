@@ -144,6 +144,7 @@ namespace HiddenHarbours.Art
 
         private bool _registered;
         private bool _primed;
+        private float _bowRipple;
         private Vector2 _previousPosition;
 
         // ---- the whole hull (HullContactFoam) --------------------------------------------------------
@@ -425,6 +426,10 @@ namespace HiddenHarbours.Art
             float sway = Vector2.Dot(through, new Vector2(heading.y, -heading.x));
             HullFoamSettings hullFoam = GameServices.HullFoam;
             float halfLength = _sternOffsetMeters;
+            // Freeze the last rendered ripple with the surface on pause. A clock
+            // seek or a mooring takes it away even if the water has not ticked yet.
+            if (!_primed || clockSeek || _way == VesselWay.Moored) _bowRipple = 0f;
+            else if (dt > 0f) _bowRipple = hullFoam.BowRipple(surge);
             PublishFootprint(halfLength, in hullFoam, sample.SeaState01);
             // While the water draws her real waves, her trail foam thins and its fan is not laid, so
             // the waves behind her show (HullWaveSettings: TrailFoamShare, RetireFoamFan).
@@ -870,7 +875,7 @@ namespace HiddenHarbours.Art
             float rough = hullFoam.RoughContact(sea01);
             float scale = Mathf.Lerp(1f, hullFoam.RoughClearShare, rough);
             HullFootprintRegistry.Publish(centre, stem - centre, beam - centre,
-                                          hullFoam.LaneClearMeters * scale, hullFoam.LaneClearSoftMeters * scale, rank, rough);
+                                          hullFoam.LaneClearMeters * scale, hullFoam.LaneClearSoftMeters * scale, rank, rough, _bowRipple);
         }
 
         private void PublishWakeLift(Vector2 root, float wavelengthMetres, float gate01)

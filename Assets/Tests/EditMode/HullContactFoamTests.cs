@@ -25,6 +25,18 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(0f, default(HullFoamSettings).RoughContact(1f));
         }
 
+        [Test]
+        public void BowRipple_OnlyWhileMakingSlowForwardWay()
+        {
+            Assert.Zero(S.BowRipple(-1f));
+            Assert.Zero(S.BowRipple(0f));
+            Assert.Greater(S.BowRipple(0.5f), 0.9f);
+            Assert.AreEqual(1f, S.BowRipple(1f));
+            Assert.That(S.BowRipple(1.6f), Is.InRange(0.1f, 0.9f));
+            Assert.Zero(S.BowRipple(2f));
+            Assert.Zero(S.BowRipple(6f));
+        }
+
         const float HalfLength = 3f, HalfBeam = 1f;
         static readonly HullFoamSettings S = HullFoamSettings.Default;
 
