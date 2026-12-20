@@ -120,6 +120,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Core.KitchenStorageDef", new[] { "kitchen_storage" } },
             { "HiddenHarbours.Core.LoranChainDef", new[] { "loran_chain" } },
             { "HiddenHarbours.Core.LoranReceiverDef", new[] { "loran_receiver" } },
+            { "HiddenHarbours.Core.MovedBerthDef", new[] { "moved_berth" } },
             { "HiddenHarbours.Core.NeedReactionDef", new[] { "reaction" } },
             { "HiddenHarbours.Core.PhotoCameraDef", new[] { "photo_camera" } },
             { "HiddenHarbours.Core.ProduceDef", new[] { "produce" } },

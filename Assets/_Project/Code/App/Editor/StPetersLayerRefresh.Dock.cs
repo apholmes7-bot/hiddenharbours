@@ -66,10 +66,12 @@ namespace HiddenHarbours.App.Editor
             Doc root = scene.RootNamed(StPetersWharf.RootName), rootTr = scene.TransformOf(root);
             var patch = new LayerPatch("landing-dock", StPetersWharf.RootName, root.FileId) { AddAfter = rootTr.FileId };
             Rect floor = StPetersWharf.DeckFootprint();
+            // One standable floor over both decks: the landing and its extension share their lips.
+            Rect walk = StPetersWharf.WholeFootprint();
             Doc platform = DockComponent(scene, root, "StandablePlatform");
             string platformText = Regex.Replace(platform.Text, @"(?m)^  _footprint:\n(?:    [^\n]+\n)*",
-                "  _footprint:\n    serializedVersion: 2\n    x: " + F(floor.x) + "\n    y: " + F(floor.y) +
-                "\n    width: " + F(floor.width) + "\n    height: " + F(floor.height) + "\n");
+                "  _footprint:\n    serializedVersion: 2\n    x: " + F(walk.x) + "\n    y: " + F(walk.y) +
+                "\n    width: " + F(walk.width) + "\n    height: " + F(walk.height) + "\n");
             patch.Edit(platform, platformText, "StPetersWharf: measured standing surface");
 
             var fittings = StPetersWharf.Fittings();
@@ -116,7 +118,7 @@ namespace HiddenHarbours.App.Editor
         static void DockLamps(SceneYaml scene, LayerPatch patch, Doc rootTr)
         {
             long lampsGo = DockId("lamps"), lampsTr = DockId("lamps/transform");
-            var sites = StPetersWharf.LampPostSites();
+            var sites = StPetersWharf.LampPostSites().Concat(StPetersWharf.ExtensionLampPostSites()).ToList();
             var children = new List<long>();
             string sheet = "Assets/_Project/Art/Sprites/Wharf/Decor/lanternPost.png";
             string meta = File.ReadAllText(sheet + ".meta").Replace("\r\n", "\n");
@@ -195,7 +197,7 @@ namespace HiddenHarbours.App.Editor
                 "  m_SortingOrder: -1", "  m_SortAtRoot: 0"), "Dory: SortingGroup");
             DockPut(scene, patch, MonoBehaviourYaml(sort, go.FileId, DockScript("StPetersPierBoatSorting"), new[]
             {
-                "  _pier: " + RectYaml(StPetersWharf.DeckFootprint()), "  _behindOrder: -1",
+                "  _pier: " + RectYaml(StPetersWharf.WholeFootprint()), "  _behindOrder: -1",
             }), "Dory: pier sorting");
             return patch.Seal(scene);
         }
@@ -210,9 +212,13 @@ namespace HiddenHarbours.App.Editor
                 ("_northPocketFrom", Vec2Yaml(StPetersBuilder.NorthPocketFrom)), ("_northPocketTo", Vec2Yaml(StPetersBuilder.NorthPocketTo)),
                 ("_northPocketHalfWidth", F(StPetersBuilder.NorthPocketHalfWidth)),
                 ("_northPocketThalwegHalfWidth", F(StPetersBuilder.NorthPocketThalwegHalfWidth)),
-                ("_northPocketBedElevation", F(StPetersBuilder.NorthPocketBedElevation)) })
+                ("_northPocketBedElevation", F(StPetersBuilder.NorthPocketBedElevation)),
+                ("_lanePocketFrom", Vec2Yaml(StPetersBuilder.LanePocketFrom)), ("_lanePocketTo", Vec2Yaml(StPetersBuilder.LanePocketTo)),
+                ("_lanePocketHalfWidth", F(StPetersBuilder.LanePocketHalfWidth)),
+                ("_lanePocketThalwegHalfWidth", F(StPetersBuilder.LanePocketThalwegHalfWidth)),
+                ("_lanePocketBedElevation", F(StPetersBuilder.LanePocketBedElevation)) })
                 text = Regex.IsMatch(text, @"(?m)^  " + pair.Item1 + ":") ? SetField(text, pair.Item1, pair.Item2) : text + "\n  " + pair.Item1 + ": " + pair.Item2;
-            patch.Edit(component, text, "TidalTerrain: local north pocket only");
+            patch.Edit(component, text, "TidalTerrain: local north and lane pockets only");
             return patch.Seal(scene);
         }
 
@@ -300,6 +306,7 @@ namespace HiddenHarbours.App.Editor
             // The fender strings first: they replace the kit tyres the dock then places by name.
             Apply(LandingFenders(scene));
             Apply(LandingDock(scene));
+            Apply(LandingExtension(scene));
             Apply(LandingDory(scene));
             Apply(LandingPocket(scene));
             foreach (var patch in LandingConsumers(scene)) Apply(patch);

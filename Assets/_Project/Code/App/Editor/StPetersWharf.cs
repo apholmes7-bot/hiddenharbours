@@ -239,6 +239,78 @@ namespace HiddenHarbours.App.Editor
             return new Vector2(HeadCellX + 0.5f, MinCellY);
         }
 
+        // --- THE EXTENSION -----------------------------------------------------------------------------
+        // The pier carried on east of the landing's head, from a second bake of the same rig recipe. Its south face
+        // is the player's berth; the landing's own ladder berth is the island lobster boat's. The landing's footprint
+        // and its ladder do not move; the dory moves with the head, to the extension's north face.
+
+        /// <summary>Stable id of the extension's standable surface.</summary>
+        public const string ExtensionSurfaceId = SurfaceId + ".extension";
+
+        /// <summary>The extension's walking top: the landing's own lips and width, from the landing's head for the
+        /// extension recipe's length. Read from data, never typed.</summary>
+        public static Rect ExtensionFootprint()
+        {
+            Rect deck = DeckFootprint();
+            float length = StPetersLandingDeckBaker.ReadRecipe(StPetersLandingDeckBaker.Extension).length;
+            return new Rect(deck.xMax, deck.yMin, length, deck.height);
+        }
+
+        /// <summary>Both decks as one walking rectangle (they share their lips): what a hull lying off either face
+        /// is sorted behind.</summary>
+        public static Rect WholeFootprint()
+        {
+            Rect deck = DeckFootprint(), ext = ExtensionFootprint();
+            return Rect.MinMaxRect(deck.xMin, deck.yMin, ext.xMax, deck.yMax);
+        }
+
+        /// <summary>The player's ladder: on the extension's south face, the landing's ladder inset back from its head.
+        /// The player's alongside berth lies abreast of it.</summary>
+        public static Vector2 PlayerLadderPosition()
+        {
+            foreach (var f in ExtensionFittings())
+                if (f.Name == "ladder") return f.Position;
+            throw new System.InvalidOperationException("[StPetersWharf] the extension carries no ladder.");
+        }
+
+        /// <summary>The extension's south face fender run: where its strings hang (data).</summary>
+        public const string ExtensionFenderRunPath = "Assets/_Project/Data/Regions/Fenders/FenderRun_StPetersExtensionSouth.asset";
+
+        public static HiddenHarbours.World.WharfFenderRunDef ExtensionFenderRun() =>
+            AssetDatabase.LoadAssetAtPath<HiddenHarbours.World.WharfFenderRunDef>(ExtensionFenderRunPath)
+            ?? throw new System.InvalidOperationException("[StPetersWharf] no fender run at " + ExtensionFenderRunPath);
+
+        /// <summary>The extension's fittings, on the landing's rules: bollards every <see cref="BollardSpacing"/> m
+        /// back from its head, its own fender strings, a ladder and a cleat by it, pileheads at the head corners.</summary>
+        public static List<Fitting> ExtensionFittings()
+        {
+            var list = new List<Fitting>();
+            Rect deck = ExtensionFootprint();
+            float southEdge = deck.yMin;
+            float inset = StPetersLandingLayout.StandingInset;
+            for (float x = deck.xMax - 1.5f; x > deck.xMin + 1f; x -= BollardSpacing)
+                list.Add(new Fitting { Name = "bollard", Position = new Vector2(x, southEdge + inset) });
+            foreach (float x in ExtensionFenderRun().HangerXs)
+                list.Add(new Fitting { Name = "tyre", Position = new Vector2(x, southEdge) });
+            list.Add(new Fitting { Name = "ladder", Position = new Vector2(deck.xMax - StPetersLandingLayout.LadderInset, southEdge) });
+            list.Add(new Fitting { Name = "pilehead", Position = new Vector2(deck.xMax - inset, southEdge + inset) });
+            list.Add(new Fitting { Name = "pilehead", Position = new Vector2(deck.xMax - inset, deck.yMax - inset) });
+            list.Add(new Fitting { Name = "cleat", Position = new Vector2(deck.xMax - StPetersLandingLayout.CleatInset, southEdge + inset) });
+            return list;
+        }
+
+        /// <summary>The extension's tie-offs, by the kit's own rule.</summary>
+        public static IEnumerable<Fitting> ExtensionMooringFittings()
+            => ExtensionFittings().Where(f => WharfKitCatalog.IsMooringFitting(f.Name));
+
+        /// <summary>The extension's lamp: on the lamp row, abreast of the player's ladder.</summary>
+        public static IReadOnlyList<LampPosts.Site> ExtensionLampPostSites() => new[]
+        {
+            LampPosts.OnDeck(LampPosts.DecorFamily, LampPosts.LanternPost,
+                new Vector2(PlayerLadderPosition().x, LampRowY), MooringFaceHeadingDegrees, ExtensionFootprint(),
+                "the extension's head: it lights the ladder the player climbs and the bollards abreast of it"),
+        };
+
         /// <summary>One placed fitting: which kit slice, and where on the deck it goes.</summary>
         public struct Fitting
         {

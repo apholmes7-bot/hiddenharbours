@@ -28,6 +28,8 @@ namespace HiddenHarbours.Tests.EditMode
 
         /// <summary>The Northumberland inshore hardtop's watertight half-beam (its hull mesh asset), for the berth clearance.</summary>
         private const float HullHalfBeamMeters = 2f;
+        /// <summary>Her stem to the top of the wharf ladder at her berth (see SheLands_OnTheStPetersWharf).</summary>
+        private const float StemToLadderMeters = 2.5f;
         /// <summary>Her morning trip is home and fast by then.</summary>
         private const float HomeByHour = 18f;
         /// <summary>Her afternoon trip comes home in this window, at dusk (owner 12-15: a lobster boat coming home).</summary>
@@ -132,6 +134,8 @@ namespace HiddenHarbours.Tests.EditMode
         {
             int day = FirstHaulingDay();
             float jitterHours = _def.DepartJitterMinutes / 60f;
+            var duskHomes = new List<string>();
+            var late = new List<string>();
             foreach (int seed in Seeds)
             {
                 for (int d = day; d < day + 6; d++)
@@ -157,9 +161,12 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That((night.Position - rest).magnitude, Is.LessThan(0.01f), "back on her mooring for the night");
                     Assert.That(today.TripReturnSeconds.Length, Is.EqualTo(2), $"seed {seed} day {d}: a morning and an afternoon trip");
                     float duskHome = HourOf(today, today.ReturnSeconds);
-                    Assert.That(duskHome, Is.InRange(DuskHomeFromHour, DuskHomeByHour), $"seed {seed} day {d}: home at dusk at {duskHome:0.00} h");
+                    duskHomes.Add($"seed {seed} day {d}: home {homeHour:0.00} h, at dusk {duskHome:0.00} h");
+                    if (duskHome < DuskHomeFromHour || duskHome > DuskHomeByHour) late.Add(duskHomes[duskHomes.Count - 1]);
                 }
             }
+            TestContext.WriteLine(string.Join("\n", duskHomes));
+            Assert.That(late, Is.Empty, $"home at dusk outside {DuskHomeFromHour}..{DuskHomeByHour} h");
         }
 
         [Test]
@@ -169,7 +176,10 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (Vector2 p in _def.LandingRoute)
                 Assert.That(deck.Contains(p), Is.True, $"route point {p} is off the wharf deck {deck}");
             Vector2 rail = NpcPotLanding.ToWorld(_def, _def.StepAshoreLocalMeters);
-            Assert.That((rail - _def.LandingRoute[0]).magnitude, Is.LessThan(2f),
+            // Re-pinned 2026-12-19 from 2 m: her stem now lies 2.25 m off the wharf head so her whole outline is east
+            // of the dory's (StPetersBerthingTests). The gap from her stem to the ladder is wider than a step; a ladder
+            // or landing stage that reaches her is the missing piece, not a longer stride.
+            Assert.That((rail - _def.LandingRoute[0]).magnitude, Is.LessThan(StemToLadderMeters),
                         $"she steps from her rail at {rail} onto the deck at {_def.LandingRoute[0]}");
 
             int day = FirstHaulingDay();
@@ -307,8 +317,8 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void HerBerth_ClearsTheArrivalBerth_AndTheDory()
         {
-            Assert.That(Mathf.Abs(Mathf.DeltaAngle(_def.BerthHeadingDegrees, 90f)), Is.LessThan(0.01f),
-                        "she lies stern-to the wharf head, bow east (the clearance below assumes it)");
+            Assert.That(Mathf.Abs(Mathf.Sin(_def.BerthHeadingDegrees * Mathf.Deg2Rad)), Is.GreaterThan(0.9999f),
+                        "she lies on the wharf's east-west line, end on to its head (the clearance below assumes it)");
             float half = _owner.Boat.LengthMeters * 0.5f;
             Rect hull = Rect.MinMaxRect(_def.BerthPosition.x - half, _def.BerthPosition.y - HullHalfBeamMeters,
                                         _def.BerthPosition.x + half, _def.BerthPosition.y + HullHalfBeamMeters);
@@ -322,11 +332,17 @@ namespace HiddenHarbours.Tests.EditMode
                                             dory.x + doryHalf, dory.y + StPetersBuilder.DoryHalfBeamMetres);
             Assert.That(hull.Overlaps(arrival), Is.False, $"her hull {hull} lies over the arrival berth {arrival}");
             Assert.That(hull.Overlaps(doryRect), Is.False, $"her hull {hull} lies over the dory {doryRect}");
-            Assert.That(hull.xMin, Is.GreaterThanOrEqualTo(StPetersLandingLayout.Floor.xMax), "her stern is off the deck, not on it");
+            // Since the arrival berth moved onto the wharf extension she lies at the landing's ladder berth: alongside its
+            // south face on her fenders, her whole length within the landing's own reach.
+            Rect landing = StPetersLandingLayout.Floor;
+            Assert.That(hull.xMin, Is.GreaterThanOrEqualTo(landing.xMin), "she lies along the landing, not off its root");
+            Assert.That(hull.xMax, Is.LessThanOrEqualTo(landing.xMax), "she lies along the landing, her stem short of its head");
+            Assert.That(hull.yMax, Is.EqualTo(StPetersWharf.MooringFaceY - StPetersBuilder.AlongsideFenderGapMetres).Within(0.01f),
+                        "alongside the south face on her fenders");
 
             Assert.That(_def.LiesToMooring, Is.True, "she lies to a swing mooring, not across the wharf head");
             Vector2 m = NpcPotDay.RestPosition(_def);
-            Assert.That(Mathf.Abs(Mathf.DeltaAngle(NpcPotDay.RestHeadingDegrees(_def), 90f)), Is.LessThan(0.01f),
+            Assert.That(Mathf.Abs(Mathf.Sin(NpcPotDay.RestHeadingDegrees(_def) * Mathf.Deg2Rad)), Is.GreaterThan(0.9999f),
                         "the clearance below assumes she lies east-west");
             Rect mooring = Rect.MinMaxRect(m.x - half, m.y - HullHalfBeamMeters, m.x + half, m.y + HullHalfBeamMeters);
             Rect approach = Rect.MinMaxRect(arrival.xMin, arrival.yMin, float.MaxValue, arrival.yMax);

@@ -174,7 +174,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void TheStepAshoreIsOnThePlanks_AndWithinReachOfHerRail()
         {
             Vector2 ashore = new Vector2(StPetersBuilder.DisembarkPos.x, StPetersBuilder.DisembarkPos.y);
-            Rect deck = StPetersWharf.DeckFootprint();
+            Rect deck = StPetersWharf.WholeFootprint();   // the landing and its extension, where the berth is
 
             Assert.IsTrue(deck.Contains(ashore),
                 $"the player is put down at ({ashore.x:F2}, {ashore.y:F2}), which is off the deck " +
@@ -193,7 +193,7 @@ namespace HiddenHarbours.Tests.EditMode
                 "you step ashore beside the boat, not past her bow");
 
             // …and it is beside the LADDER, which is the fitting the berth is derived from.
-            Assert.AreEqual(StPetersWharf.LadderPosition().x, ashore.x, 1e-4f,
+            Assert.AreEqual(StPetersWharf.PlayerLadderPosition().x, ashore.x, 1e-4f,
                 "the landing must be abreast of the ladder — the berth is sited on it, so a landing " +
                 "anywhere else means the two have come apart");
         }

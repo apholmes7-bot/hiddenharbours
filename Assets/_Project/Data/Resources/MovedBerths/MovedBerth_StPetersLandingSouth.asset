@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c73837091bc43eba593ccbeb05eeb15, type: 3}
+  m_Name: MovedBerth_StPetersLandingSouth
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.MovedBerthDef
+  Id: moved_berth.st_peters_landing_south
+  RegionId: region.st_peters
+  Area:
+    serializedVersion: 2
+    x: 204.2
+    y: -1.866548
+    width: 8.6
+    height: 4
+  Offset: {x: 21.35, y: 0}
+  Reason: The landing's south face is the island lobster boat's berth now; the arrival berth moved east onto the wharf extension, one extension length on.

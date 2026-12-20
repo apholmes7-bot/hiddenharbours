@@ -105,9 +105,11 @@ namespace HiddenHarbours.Core
         {
             RestAnchor anchor = Anchor(save);
             if (!anchor.IsSet) return SleepPlace.None;
-            return new SleepPlace(anchor, save.RestBedId, save.RestWokeAtSeconds, save.RestAboard,
+            // A boat saved at a berth that has since moved reads as lying at its new berth (MovedBerthDef);
+            // the save's own fields are left as written.
+            return MovedBerths.Apply(new SleepPlace(anchor, save.RestBedId, save.RestWokeAtSeconds, save.RestAboard,
                                   save.RestBoatHullId, save.RestBoatRegion,
-                                  new Vector2(save.RestBoatPosX, save.RestBoatPosY), save.RestBoatRotation);
+                                  new Vector2(save.RestBoatPosX, save.RestBoatPosY), save.RestBoatRotation));
         }
 
         /// <summary>The live save's sleep place; <see cref="SleepPlace.None"/> with no save service.</summary>

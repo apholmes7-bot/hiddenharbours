@@ -992,12 +992,12 @@ namespace HiddenHarbours.App.Editor
             Mathf.Atan2(StPetersWharf.AxisInward().x, StPetersWharf.AxisInward().y) * Mathf.Rad2Deg;
 
         /// <summary>
-        /// Where along the pier she lies — <b>abreast of the head's north pilehead</b>
-        /// (<c>StPetersWharf.Fittings</c> stands one at <c>HeadCellX + 0.5</c>, <c>MaxCellY + 0.5</c>).
-        /// The north face carries exactly one fitting and this is it, so a small boat tied up there is
-        /// tied to something rather than parked beside nothing.
+        /// Where along the pier she lies — <b>abreast of the head's north pilehead</b>, and the head is the
+        /// EXTENSION's now (<c>StPetersWharf.ExtensionFittings</c> stands one at its north-east corner, inset
+        /// as the landing's). She showed just past the old head; with the pier carried on east she lies just
+        /// past the new one (director's choice, 2026-12-19), tied to something rather than parked beside nothing.
         /// </summary>
-        public static float DoryMooredX => StPetersWharf.DeckFootprint().xMax - StPetersLandingLayout.StandingInset;
+        public static float DoryMooredX => StPetersWharf.ExtensionFootprint().xMax - StPetersLandingLayout.StandingInset;
 
         /// <summary>
         /// How far north she lies: the pier's NORTH face, plus the fendering gap, plus her own
@@ -1065,9 +1065,10 @@ namespace HiddenHarbours.App.Editor
         public static float AlongsideBerthY =>
             StPetersWharf.MooringFaceY - AlongsideFenderGapMetres - ArrivalHullHalfBeamMetres;
 
-        /// <summary>Where along the face she lies: <b>abreast of the ladder</b> — the one fitting on
-        /// this pier whose whole job is getting a person between a boat and the planks.</summary>
-        public static float AlongsideBerthX => StPetersWharf.LadderPosition().x;
+        /// <summary>Where along the face she lies: <b>abreast of the player's ladder</b> on the extension's south
+        /// face — the one fitting whose whole job is getting a person between a boat and the planks. (The landing's
+        /// own ladder berth, west of it, is the island lobster boat's.)</summary>
+        public static float AlongsideBerthX => StPetersWharf.PlayerLadderPosition().x;
 
         /// <summary>Her inboard gunwale — the rail you step from. Derived, so the step ashore is
         /// measured off the HULL rather than off the pier's centre-line (which is what left the old
@@ -1149,6 +1150,26 @@ namespace HiddenHarbours.App.Editor
         public static Rect NorthPocketRectangle => Rect.MinMaxRect(
             NorthPocketFrom.x - NorthPocketHalfWidth, DoryMooredY - NorthPocketHalfWidth,
             NorthPocketTo.x + NorthPocketHalfWidth, DoryMooredY + NorthPocketHalfWidth);
+
+        // --- THE SOUTH LANE POCKET: the island lobster boat's water past a boat lying at the extension ----------
+        // A third local cut on the same only-ever-downward rule, south of the wharf: her way in and out past the
+        // player's berth, her turning water off her ladder berth, and her mooring. Sized to the water her plan
+        // actually sweeps (StPetersBerthingTests walks every pose of it against the bed). Its west end stops short
+        // of the beach slip, which keeps drying; it only ever lowers the bed, so no channel or pocket gets shallower.
+
+        /// <summary>West end of the lane pocket's centre-line.</summary>
+        public static readonly Vector2 LanePocketFrom = new Vector2(212f, -9f);
+        /// <summary>East end of the lane pocket's centre-line.</summary>
+        public static readonly Vector2 LanePocketTo = new Vector2(246f, -9f);
+        /// <summary>The flat bottom, y −13.5 to −4.5: her lane in at y −7 and out at y −9 with her hull and half a
+        /// metre round it, and the turns off her berth and onto her mooring. The shoulder takes it to y −15.1 and −2.9.</summary>
+        public const float LanePocketThalwegHalfWidth = 4.5f;
+        public static float LanePocketHalfWidth => LanePocketThalwegHalfWidth + BerthPocketShoulderMetres;
+        /// <summary>The same dredge as the channel it opens off.</summary>
+        public static float LanePocketBedElevation => ApproachBedElevation;
+        public static Rect LanePocketRectangle => Rect.MinMaxRect(
+            LanePocketFrom.x - LanePocketHalfWidth, LanePocketFrom.y - LanePocketHalfWidth,
+            LanePocketTo.x + LanePocketHalfWidth, LanePocketTo.y + LanePocketHalfWidth);
 
         /// <summary>ADR 0028: the ground renders as the splat-shaded field and the painter skips the
         /// ground/fringe tile layers. Flip to false and rebuild for the tiled-coast A/B.</summary>
@@ -1530,7 +1551,7 @@ namespace HiddenHarbours.App.Editor
                 PlayerStartPos   = StartSpawnPos,
                 BoatMooredPos    = DoryMooredPos,
                 BoatPictureDatum = StPetersLandingLayout.DatumElevation,
-                BoatPier = StPetersWharf.DeckFootprint(),
+                BoatPier = StPetersWharf.WholeFootprint(),   // she lies off the extension's north face
                 BoatMooredHeadingDegrees = DoryMooredHeadingDegrees,   // she lies ALONGSIDE, not athwart
                 TideGatedWalk    = true,
                 CurrentSceneName = SceneName,
@@ -2574,6 +2595,8 @@ namespace HiddenHarbours.App.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
             terrain.ConfigureNorthPocket(NorthPocketFrom, NorthPocketTo, NorthPocketHalfWidth,
                                          NorthPocketThalwegHalfWidth, NorthPocketBedElevation);
+            terrain.ConfigureLanePocket(LanePocketFrom, LanePocketTo, LanePocketHalfWidth,
+                                        LanePocketThalwegHalfWidth, LanePocketBedElevation);
         }
 
         /// <summary>Write the sector ring onto a serialized array field. Element-wise rather than by

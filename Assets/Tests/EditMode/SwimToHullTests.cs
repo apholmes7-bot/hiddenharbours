@@ -91,7 +91,9 @@ namespace HiddenHarbours.Tests.EditMode
             // on the planks rather than as standing in the berth they are built over.
             _pierGo = new GameObject("StPetersWharf_SwimToHullTest");
             _pier = _pierGo.AddComponent<StandablePlatform>();
-            _pier.Configure(StPetersWharf.SurfaceId, StPetersWharf.DeckFootprint(),
+            // The scene's one floor spans the landing and its extension (StPetersLayerRefresh.LandingDock), and
+            // the dory lies off the extension head.
+            _pier.Configure(StPetersWharf.SurfaceId, StPetersWharf.WholeFootprint(),
                             StPetersWharf.DeckElevationFrom(_terrain));
 
             _tide = new FixedTide { Level = StPetersBuilder.TideMean };
@@ -316,10 +318,14 @@ namespace HiddenHarbours.Tests.EditMode
 
             // Due east of the pier head, out along the entrance's final leg — the water the cape sails in
             // on, which is the last place a person on foot should be able to get to. Started clear of the
-            // cape's own bow (her outline reaches x 219.95) rather than at the head, because the metres
-            // right off her stem ARE hers and are supposed to be swimmable.
+            // cape's own bow rather than at the head, because the metres right off her stem ARE hers and
+            // are supposed to be swimmable. Her berth is on the extension now, by the player's ladder, so
+            // the sweep is carried east by exactly the distance her ladder moved (her outline reaches
+            // x 241.3 where it used to reach 219.95); the sweep stays inside the mouth at x 276.35.
+            float moved = StPetersWharf.PlayerLadderPosition().x - StPetersWharf.LadderPosition().x;
+            float head = StPetersWharf.HeadCellX + moved;
             int examined = 0, walled = 0;
-            for (float x = StPetersWharf.HeadCellX + 14f; x <= StPetersWharf.HeadCellX + 36f; x += 1f)
+            for (float x = head + 14f; x <= head + 36f; x += 1f)
             {
                 examined++;
                 if (!HullPresences.WithinReachOf(hulls, new Vector2(x, 0f), reach)) walled++;

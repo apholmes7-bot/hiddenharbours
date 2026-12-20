@@ -57,7 +57,8 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var look = LightPresets.For(Kind);
             var lanterns = PierLanterns();
-            Assert.That(lanterns, Has.Count.EqualTo(StPetersWharf.LampPostSites().Count), "one lantern per pier site");
+            Assert.That(lanterns, Has.Count.EqualTo(StPetersWharf.LampPostSites().Count + StPetersWharf.ExtensionLampPostSites().Count),
+                        "one lantern per pier site, the extension's among them");
             foreach (Doc go in lanterns)
             {
                 string name = go.Field("m_Name");
@@ -186,7 +187,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TheEntrancesInnerPair_WearsTheLook_AndNoOtherMarkDoes()
         {
-            Assert.That(Lighting.HarbourMarkIds, Is.EquivalentTo(new[] { "channel.stpeters_entrance.s3", "channel.stpeters_entrance.p3" }));
+            Assert.That(Lighting.HarbourMarkIds, Is.EquivalentTo(new[] { "channel.stpeters_entrance.s2", "channel.stpeters_entrance.p3" }));
             string text = File.ReadAllText(ScenePath).Replace("\r\n", "\n");
             WithHarbourMarkerLooks(text, out int changed);
             Assert.AreEqual(0, changed, "the committed scene is the marker step's output");
@@ -239,15 +240,23 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheHeadLantern_ThrowsNoShadow_BecauseTheRedCanStandsInsideItsReach()
+        public void TheHeadLantern_ThrowsNoShadow_AndNoCastingLanternHasAMarkInsideItsReach()
         {
+            // The head lantern went shadowless because the red can stood 4 m off it and its silhouette was thrown
+            // across open water. The can has moved out to the entrance's mouth with the berth; the setting is kept so
+            // the night look does not change. The rule it served still holds for every lantern that casts.
             Assert.That(Lighting.LanternsWithoutShadows, Is.EqualTo(new[] { "lanternPost_0" }), "only the head lantern");
-            Vector2 head = StPetersWharf.LampPostSites()[0].Position;
-            string text = File.ReadAllText(ScenePath).Replace("\r\n", "\n");
-            Vector2 can = MarkAt(text, "channel.stpeters_entrance.s3");
-            Assert.That(Vector2.Distance(head, can), Is.LessThan(Lighting.LanternReachMetres),
-                "the red can stands inside the head lantern's reach, so a cast shadow would be thrown across open water");
             Assert.That(Lighting.LanternCastsShadows("lanternPost_1"), Is.True, "the root lantern still casts (the 11-25 ruling)");
+            string text = File.ReadAllText(ScenePath).Replace("\r\n", "\n");
+            var sites = StPetersWharf.LampPostSites().Concat(StPetersWharf.ExtensionLampPostSites()).ToList();
+            for (int i = 0; i < sites.Count; i++)
+            {
+                string lantern = "lanternPost_" + i;
+                if (!Lighting.LanternCastsShadows(lantern)) continue;
+                foreach (string mark in Lighting.HarbourMarkIds)
+                    Assert.That(Vector2.Distance(sites[i].Position, MarkAt(text, mark)), Is.GreaterThanOrEqualTo(Lighting.LanternReachMetres),
+                        $"{mark} stands inside {lantern}'s reach, which casts: its shadow would be thrown across open water");
+            }
         }
 
         static float Saturation(Color c)
