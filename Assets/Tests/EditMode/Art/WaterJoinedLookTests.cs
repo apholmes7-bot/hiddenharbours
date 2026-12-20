@@ -43,5 +43,20 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.GreaterOrEqual(p.WaterAlpha, 0.8f, "the harbour's cast shade stays as readable as it was");
             Assert.Less(p.WaterAlpha, 1f, "a shadow on water is still fainter than one on ground");
         }
+
+        [Test]
+        public void ARoughSea_BreaksIntoManyCapsAndShortLanes()
+        {
+            var m = Water();
+            Vector4 cap = m.GetVector("_CapCrest");
+            // (1, 0.7, 0.38, 1) left a rough sea with a few long ribbons and broad empty water between.
+            Assert.AreEqual(1f, cap.x, 1e-4f, "the crest caps keep their full share");
+            Assert.LessOrEqual(cap.y, 0.5f, "caps start on lower crests, so more of them break across the frame");
+            Vector4 lane = m.GetVector("_StormLaneVary");
+            Assert.LessOrEqual(lane.w, 0.3f, "most storm lanes are kept: broken groups everywhere, not a few strips");
+            Vector4 form = m.GetVector("_StormFoamLaneForm");
+            Assert.LessOrEqual(form.z, 0.5f, "the lanes break into more separate pieces");
+            Assert.LessOrEqual(form.w, 2.5f, "the lanes rise with roughness sooner than its cube");
+        }
     }
 }

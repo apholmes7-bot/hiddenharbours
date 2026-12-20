@@ -30,6 +30,9 @@ namespace HiddenHarbours.Tests.EditMode
         {
             new[] { "    - _PondShadowRelief: 0.15\n", "    - _PondShadowRelief: 0.56\n" },
             new[] { "    - _PondShadowWeather: 1\n", "    - _PondShadowWeather: 3\n" },
+            new[] { "    - _CapCrest: {r: 1, g: 0.4, b: 0.2, a: 0.9}\n", "    - _CapCrest: {r: 1, g: 0.7, b: 0.38, a: 1}\n" },
+            new[] { "    - _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.2}\n", "    - _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.6}\n" },
+            new[] { "    - _StormFoamLaneForm: {r: 1, g: 9, b: 0.45, a: 2}\n", "    - _StormFoamLaneForm: {r: 1, g: 9, b: 0.55, a: 3}\n" },
         };
 
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";

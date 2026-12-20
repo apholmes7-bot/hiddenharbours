@@ -124,7 +124,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("float halfW = STORM_LANE_HALF * pieceT * lerp(1.0 - _StormLaneVary.y, 1.0 + _StormLaneVary.y, swell);", src);
             StringAssert.Contains("float kept = step(saturate(_StormLaneVary.w), FoamHash21(float2(idx, 23.9)));", src);
             StringAssert.Contains("* (0.5 - saturate(stormAmount * _FoamSheetStorm.y))), saturate(_StormLaneVary.x));", src);
-            StringAssert.Contains("- _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.6}", Mat());
+            StringAssert.Contains("- _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.2}", Mat());
             StringAssert.Contains("- _StormLaneTrim: {r: 1.8, g: 0.1, b: 0, a: 0}", Mat());
             Assert.AreEqual(StormFoamLaneMath.SwellFrequency, 2f, 0f);
         }

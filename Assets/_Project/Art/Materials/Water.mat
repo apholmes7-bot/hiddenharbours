@@ -398,8 +398,8 @@ Material:
     - _SurfLipColor: {r: 1, g: 1, b: 1, a: 1}
     - _WindDir: {r: 0, g: 1, b: 0, a: 0}
     - _RipplePatch: {r: 1, g: 0.15, b: 0.5, a: 0.12}
-    - _StormFoamLaneForm: {r: 1, g: 9, b: 0.55, a: 3}
-    - _CapCrest: {r: 1, g: 0.7, b: 0.38, a: 1}
+    - _StormFoamLaneForm: {r: 1, g: 9, b: 0.45, a: 2}
+    - _CapCrest: {r: 1, g: 0.4, b: 0.2, a: 0.9}
     - _CapTear: {r: 0.8, g: 0.7, b: 0.5, a: 0.35}
     - _FaceRead: {r: 3, g: 0.3, b: 0.9, a: 0}
     - _RippleBreak: {r: 1, g: 1.2, b: 0.45, a: 0.3}
@@ -409,7 +409,7 @@ Material:
     - _CapCrestBreak: {r: 0.4, g: 6, b: 0, a: 0}
     - _CapLip: {r: 1, g: 3, b: 0.8, a: 0.06}
     - _CapLipShape: {r: 2.5, g: 0.2, b: 0.15, a: 0.2}
-    - _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.6}
+    - _StormLaneVary: {r: 1, g: 0.6, b: 0.3, a: 0.2}
     - _StormLaneTrim: {r: 1.8, g: 0.1, b: 0, a: 0}
     - _FaceReadLow: {r: 4, g: 0.1, b: 0.3, a: 2}
     - _MoonFacet: {r: 1, g: 32, b: 3, a: 3}

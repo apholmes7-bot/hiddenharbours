@@ -191,7 +191,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         public void TheMaterialCarriesTheDialsTheseTestsRead()
         {
             string mat = File.ReadAllText(WaterMatPath);
-            StringAssert.Contains("- _CapCrest: {r: 1, g: 0.7, b: 0.38, a: 1}", mat);
+            StringAssert.Contains("- _CapCrest: {r: 1, g: 0.4, b: 0.2, a: 0.9}", mat);
             StringAssert.Contains("- _CapCrestStorm: 0.4", mat);
             StringAssert.Contains("- _CapTear: {r: 0.8, g: 0.7, b: 0.5, a: 0.35}", mat);
             StringAssert.Contains("- _CapCrestBreak: {r: 0.4, g: 6, b: 0, a: 0}", mat);
