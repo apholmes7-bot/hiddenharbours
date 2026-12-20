@@ -88,8 +88,8 @@ MonoBehaviour:
   - Name: dory berth
     Source: StPetersBuilder.DoryMooredPos
     Shape: 0
-    A: {x: 213, y: 7.502202}
-    B: {x: 213, y: 7.502202}
+    A: {x: 234.35, y: 7.502202}
+    B: {x: 234.35, y: 7.502202}
     Radius: 0
   - Name: entrance fairway leg 0
     Source: 'StPetersNavMarks.Entrance: Waypoints, HalfWidthMetres'

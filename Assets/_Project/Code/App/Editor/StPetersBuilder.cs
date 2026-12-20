@@ -1059,12 +1059,12 @@ namespace HiddenHarbours.App.Editor
             Mathf.Atan2(StPetersWharf.AxisInward().x, StPetersWharf.AxisInward().y) * Mathf.Rad2Deg;
 
         /// <summary>
-        /// Where along the pier she lies — <b>abreast of the head's north pilehead</b>
-        /// (<c>StPetersWharf.Fittings</c> stands one at <c>HeadCellX + 0.5</c>, <c>MaxCellY + 0.5</c>).
-        /// The north face carries exactly one fitting and this is it, so a small boat tied up there is
-        /// tied to something rather than parked beside nothing.
+        /// Where along the pier she lies — <b>abreast of the head's north pilehead</b>, and the head is the
+        /// EXTENSION's now (<c>StPetersWharf.ExtensionFittings</c> stands one at its north-east corner, inset
+        /// as the landing's). She showed just past the old head; with the pier carried on east she lies just
+        /// past the new one (director's choice, 2026-12-19), tied to something rather than parked beside nothing.
         /// </summary>
-        public static float DoryMooredX => StPetersWharf.DeckFootprint().xMax - StPetersLandingLayout.StandingInset;
+        public static float DoryMooredX => StPetersWharf.ExtensionFootprint().xMax - StPetersLandingLayout.StandingInset;
 
         /// <summary>
         /// How far north she lies: the pier's NORTH face, plus the fendering gap, plus her own
@@ -1618,7 +1618,7 @@ namespace HiddenHarbours.App.Editor
                 PlayerStartPos   = StartSpawnPos,
                 BoatMooredPos    = DoryMooredPos,
                 BoatPictureDatum = StPetersLandingLayout.DatumElevation,
-                BoatPier = StPetersWharf.DeckFootprint(),
+                BoatPier = StPetersWharf.WholeFootprint(),   // she lies off the extension's north face
                 BoatMooredHeadingDegrees = DoryMooredHeadingDegrees,   // she lies ALONGSIDE, not athwart
                 TideGatedWalk    = true,
                 CurrentSceneName = SceneName,

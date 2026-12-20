@@ -27,8 +27,10 @@ namespace HiddenHarbours.Tests.EditMode
             using var sha = SHA256.Create();
             return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
         }
-        // Survey fixture, independent of the builder's derivation.
-        internal static readonly Rect NorthCut = new Rect(207.3f, 4.05220215f, 11.4f, 6.9f);
+        // Survey fixture, independent of the builder's derivation. The dory's berth moved with the wharf head to the
+        // extension's north face (2026-12-19): x 207.3 then, 228.65 now (the head's 234.85 less the 0.5 m standing
+        // inset, less half her 4.5 m length and the 3.45 m pocket half-width).
+        internal static readonly Rect NorthCut = new Rect(228.65f, 4.05220215f, 11.4f, 6.9f);
         internal static readonly Rect WalkingTop = new Rect(183f, 2.53345215f, 30.5f, 3.71875f);
         internal static IEnumerable<Vector2> PlankSamples()
         {
@@ -92,19 +94,27 @@ namespace HiddenHarbours.Tests.EditMode
             var image = TerrainPlanPng.Read(File.ReadAllBytes(StPetersNorthPocket.PngPath));
             ushort[] codes = image.Channel(0);
             var map = StPetersTerrainPlan.LoadSeabed();
-            ushort[] once = StPetersNorthPocket.PatchCodes(codes, image.Width, image.Height,
+            // The cut is taken from the ground WITHOUT its own ask, so it is repeatable: cutting that ground again
+            // gives the same codes, and they are what the committed map holds inside the pocket.
+            var source = StPetersNorthPocket.ImportWithoutPocket();
+            ushort[] uncut = TerrainPlanPng.FlipRows(source.Codes, image.Width, image.Height);
+            ushort[] once = StPetersNorthPocket.PatchCodes(uncut, image.Width, image.Height,
                 StPetersBuilder.RegionWorldCenter, StPetersBuilder.RegionWorldSize, map.MinElevation, map.MaxElevation, _terrain);
-            ushort[] twice = StPetersNorthPocket.PatchCodes(once, image.Width, image.Height,
+            ushort[] twice = StPetersNorthPocket.PatchCodes(uncut, image.Width, image.Height,
                 StPetersBuilder.RegionWorldCenter, StPetersBuilder.RegionWorldSize, map.MinElevation, map.MaxElevation, _terrain);
-            // The pocket's patch keeps its own range (its ask's PatchRange) and the import re-encodes it onto the map's,
-            // so a fresh cut straight at the map's range may land one code under the installed one, never more.
-            for (int i = 0; i < codes.Length; i++)
+            CollectionAssert.AreEqual(once, twice, "a second application from the uncut ground gives the same cut");
+            for (int row = 0; row < image.Height; row++)
+            for (int x = 0; x < image.Width; x++)
             {
-                int under = codes[i] - once[i];
-                if (under < 0 || under > RequantizedCodes)
-                    Assert.Fail("the repeatable north cut is already installed: texel " + i + " is " + codes[i] + ", a fresh cut " + once[i]);
+                Vector2 at = StPetersNorthPocket.TexelCentre(x, row, image.Width, image.Height,
+                    StPetersBuilder.RegionWorldCenter, StPetersBuilder.RegionWorldSize);
+                if (!LandingDockEvidence.NorthCut.Contains(at)) continue;
+                int i = row * image.Width + x;
+                Assert.That(once[i], Is.LessThanOrEqualTo(uncut[i]), "the cut only lowers, texel " + x + "," + row);
+                int off = codes[i] - once[i];
+                if (off < -RequantizedCodes || off > RequantizedCodes)
+                    Assert.Fail("the north cut is installed: texel " + i + " is " + codes[i] + ", a fresh cut " + once[i]);
             }
-            CollectionAssert.AreEqual(once, twice, "a second shoulder application cannot deepen it");
             using var outside = new MemoryStream();
             int count = 0;
             for (int row = 0; row < image.Height; row++)
@@ -119,7 +129,8 @@ namespace HiddenHarbours.Tests.EditMode
             }
             var proof = LandingDockEvidence.Load();
             // Re-pinned for the dredged lane south of the wharf (ground.stp_lane_pocket): 1,618 texels inside its
-            // rectangle went deeper, none outside it changed and none was raised.
+            // rectangle went deeper, none outside it changed and none was raised. Re-pinned again when the dory's
+            // berth moved to the extension head: her old pocket's 274 texels went back to the ground without it.
             Assert.That(count, Is.EqualTo(proof.expectedOutsideTexels));
             Assert.That(LandingDockEvidence.Sha(outside.ToArray()), Is.EqualTo(proof.outsidePocketTexelsSha256));
         }
@@ -185,7 +196,7 @@ namespace HiddenHarbours.Tests.EditMode
                     Vector3 pose = Vector3.Lerp(marks[leg], marks[leg+1], step / (float)steps);
                     var hull = HullFootprint.FromHeading(berth + (Vector2)pose, 90f - pose.z,
                         StPetersBuilder.DoryLengthMetres, StPetersBuilder.DoryHalfBeamMetres);
-                    Rect floor = StPetersWharf.DeckFootprint();
+                    Rect floor = StPetersWharf.WholeFootprint();   // she lies off the extension head now
                     var planks = HullFootprint.FromHeading(floor.center, 90f, floor.width, floor.height * .5f);
                     Assert.That(hull.SignedGapTo(planks), Is.GreaterThanOrEqualTo(0f), "escape must clear the physical planks");
                     foreach (Vector2 p in HullAndMargin(hull, margin))

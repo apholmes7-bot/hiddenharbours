@@ -345,7 +345,10 @@ namespace HiddenHarbours.Tests.EditMode
                         // Then ground.stp_east_deep (owner, 2026-12-04): the open floor east of the island falls to -12 m, and the range widens to -13..12 m.
                         // Then ground.stp_lane_pocket (2026-12-19, "we can change seabed as needed"): the dredged lane south
                         // of the wharf, 1,618 texels lowered to at most -4 m inside x 205.9..252.1, y -15.1..-2.9, none raised.
-                        CodesSha256 = "0d1cbc8e79c8d40aaf584441f81a256880420e76b751eb64ace595d3915ade79",
+                        // Then ground.stp_north_pocket moves with the dory to the wharf's new head (2026-12-19): its box is
+                        // x 228.75..239.75, y 4.25..10.75; 276 codes lowered inside it, 274 at the old box back to the ground
+                        // without the ask, nothing else. Same independent decode; it reproduces the previous SHA from the base.
+                        CodesSha256 = "def33a0468ec564a70b6f2734dcd8322d3d517f5b2c9e8631d76e4f70e67b360",
                     };
                 case "NineMileCreek":
                     return new CommittedMap

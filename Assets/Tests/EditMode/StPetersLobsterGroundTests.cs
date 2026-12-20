@@ -84,7 +84,9 @@ namespace HiddenHarbours.Tests.EditMode
             ("berth seaward", 230.25f, -0.25f, -4.000000f),
             ("approach cut", 245.25f, 0.25f, -4.000000f),
             ("approach mouth", 254.75f, 0.25f, -4.000000f),
-            ("pocket north of the wharf head", 212.25f, 8.25f, -4.000000f),
+            // The dory's pocket moved with the wharf head to the extension (2026-12-19); its old site went back to
+            // the ground without it (-1.02 m there now).
+            ("pocket north of the wharf head", 234.25f, 8.25f, -4.000000f),
             ("east door", 364.25f, 40.25f, -4.000000f),
             ("west door", -356.25f, 150.25f, -4.000000f),
             ("crossing bar", -200.25f, 0.25f, 0.878981f),

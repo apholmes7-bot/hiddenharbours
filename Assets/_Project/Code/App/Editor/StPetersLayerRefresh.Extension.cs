@@ -328,6 +328,92 @@ namespace HiddenHarbours.App.Editor
             }
         }
 
+        [Serializable] public sealed class NorthPocketMoveResult
+        {
+            public bool success;
+            public string error, heightCodesSha256, navGuard;
+            public int firstSampleChanges, repeatSampleChanges, changedHeightCodes, loweredInsideNew, raisedInsideNew,
+                raisedInsideOld, loweredInsideOld, changedOutsideBoth;
+        }
+
+        /// <summary>
+        /// Publish the north-pocket ask after the dory's berth moved: the ask is cut afresh from the ground without it
+        /// (<see cref="StPetersNorthPocket.Apply"/>), so its new site is dredged and the site it left returns to the
+        /// ground as painted. Proves the second write is empty, that every changed height code lies inside the new
+        /// pocket or the old one (<c>-stpNorthPocketWas x0,y0,x1,y1</c>), that nothing inside the new pocket was raised,
+        /// and that the nav marks stay deep. <c>-stpNorthPocketMoveResult &lt;file&gt;</c> receives the receipt.
+        /// </summary>
+        public static void WriteNorthPocketMoveBatch()
+        {
+            string[] args = System.Environment.GetCommandLineArgs();
+            int at = Array.IndexOf(args, "-stpNorthPocketMoveResult");
+            int was = Array.IndexOf(args, "-stpNorthPocketWas");
+            if (at < 0 || at + 1 >= args.Length || was < 0 || was + 1 >= args.Length)
+                throw new Refusal("north pocket move: a results path and the old pocket rectangle are required.");
+            string output = Path.GetFullPath(args[at + 1]);
+            float[] o = args[was + 1].Split(',').Select(s => float.Parse(s, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+            Directory.SetCurrentDirectory(RigCatalog.RepoRoot);
+            var result = new NorthPocketMoveResult();
+            int code = 1;
+            try
+            {
+                if (o.Length != 4) throw new Refusal("north pocket move: the old rectangle is x0,y0,x1,y1.");
+                Rect old = Rect.MinMaxRect(o[0], o[1], o[2], o[3]);
+                string sources = StPetersTerrainPlan.FileSha256(StPetersTerrainPlan.SourcesPath);
+                var map = StPetersTerrainPlan.LoadSeabed();
+                var beforeImg = TerrainPlanPng.ReadFile(StPetersNorthPocket.PngPath);
+                ushort[] before = beforeImg.Channel(0);
+                TerrainPlanResult Write(out int changes)
+                {
+                    changes = StPetersNorthPocket.Apply();
+                    var plan = StPetersTerrainPlan.LoadPlan();
+                    var src = StPetersTerrainPlan.LoadFrozen();
+                    var derived = TerrainPlanDerivation.Derive(plan, src);
+                    TerrainPlanMapWriter.Write(plan, src, derived);
+                    if (StPetersTerrainPlan.FileSha256(StPetersTerrainPlan.SourcesPath) != sources)
+                        throw new Refusal("north pocket move: the frozen sources changed.");
+                    return derived;
+                }
+                var r = Write(out result.firstSampleChanges);
+                ushort[] once = TerrainPlanPng.ReadFile(StPetersNorthPocket.PngPath).Channel(0);
+                r = Write(out result.repeatSampleChanges);
+                ushort[] twice = TerrainPlanPng.ReadFile(StPetersNorthPocket.PngPath).Channel(0);
+                if (result.repeatSampleChanges != 0 || !once.SequenceEqual(twice))
+                    throw new Refusal("north pocket move: the second ask/map write was not empty.");
+                Rect now = StPetersBuilder.NorthPocketRectangle;
+                int w = beforeImg.Width, h = beforeImg.Height;
+                for (int row = 0; row < h; row++)
+                for (int x = 0; x < w; x++)
+                {
+                    int i = row * w + x;
+                    if (once[i] == before[i]) continue;
+                    result.changedHeightCodes++;
+                    bool raised = once[i] > before[i];
+                    Vector2 texel = StPetersNorthPocket.TexelCentre(x, row, w, h, map.WorldCenter, map.WorldSize);
+                    if (now.Contains(texel)) { if (raised) result.raisedInsideNew++; else result.loweredInsideNew++; }
+                    // The old patch was stored on its own narrower range; reading it back on the map's codes can land
+                    // one code under, which is rounding, not a cut. More than that is a cut and refuses.
+                    else if (old.Contains(texel)) { if (raised) result.raisedInsideOld++; else if (before[i] - once[i] > 1) result.loweredInsideOld++; }
+                    else result.changedOutsideBoth++;
+                }
+                result.heightCodesSha256 = StPetersTerrainPlan.Import(StPetersTerrainPlan.LoadPlan()).CodesSha256;
+                var input = StPetersTerrainPlan.GuardInput(StPetersTerrainPlan.LoadPlan(), StPetersTerrainPlan.LoadFrozen(), r);
+                var nav = TerrainPlanGuards.All(input).Single(c => c.Name == "NavMarksDeepAtSpringLow");
+                result.navGuard = nav.ToString();
+                if (result.raisedInsideNew != 0) throw new Refusal("north pocket move: " + result.raisedInsideNew + " height codes were raised inside the new pocket.");
+                if (result.loweredInsideOld != 0) throw new Refusal("north pocket move: the old site was cut deeper.");
+                if (!nav.Pass) throw new Refusal(result.navGuard);
+                result.success = true;
+                code = 0;
+            }
+            catch (Exception error) { result.error = error.ToString(); Debug.LogError(error); }
+            finally
+            {
+                File.WriteAllText(output, JsonUtility.ToJson(result, true) + "\n", new System.Text.UTF8Encoding(false));
+                EditorApplication.Exit(code);
+            }
+        }
+
         /// <summary>Batchmode entry: bake the extension from the region's analytic bed (the same terrain the landing's
         /// bake measures). <c>-stpExtensionBakeResult &lt;file&gt;</c> receives one line.</summary>
         public static void BakeExtensionFromCommandLine()
@@ -383,15 +469,27 @@ namespace HiddenHarbours.App.Editor
                 Color32[] have = disk.GetPixels32();
                 Color32[] bake = SeabedBake.Build(w, h, ground.WorldMin, ground.WorldSize,
                     p => SeabedPalette.Sample(ground.ElevationAt(p)), new Color(0f, 0f, 0f, 0f));
-                Rect lane = StPetersBuilder.LanePocketRectangle;
-                lane = Rect.MinMaxRect(lane.xMin - 1f, lane.yMin - 1f, lane.xMax + 1f, lane.yMax + 1f);
+                // The lane by default; or the rectangles named by -stpSeabedColourRect x0,y0,x1,y1 (repeatable), e.g. a
+                // moved pocket's new and old sites, so a cut that moves re-bakes where it now is and where it was.
+                var rects = new List<Rect>();
+                for (int a = 0; a + 1 < args.Length; a++)
+                {
+                    if (args[a] != "-stpSeabedColourRect") continue;
+                    float[] v = args[a + 1].Split(',').Select(s => float.Parse(s, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                    if (v.Length != 4) throw new Refusal("seabed colour: a rectangle is x0,y0,x1,y1, not " + args[a + 1]);
+                    rects.Add(Rect.MinMaxRect(v[0], v[1], v[2], v[3]));
+                }
+                if (rects.Count == 0) rects.Add(StPetersBuilder.LanePocketRectangle);
+                rects = rects.Select(r => Rect.MinMaxRect(r.xMin - 1f, r.yMin - 1f, r.xMax + 1f, r.yMax + 1f)).ToList();
+                string lane = string.Join(" ", rects);
                 int changed = 0, outsideDiffer = 0;
                 for (int y = 0; y < h; y++)
                 for (int x = 0; x < w; x++)
                 {
                     int i = y * w + x;
                     if (have[i].Equals(bake[i])) continue;
-                    if (!lane.Contains(SeabedBake.TexelCenterWorld(x, y, w, h, ground.WorldMin, ground.WorldSize))) { outsideDiffer++; continue; }
+                    Vector2 texel = SeabedBake.TexelCenterWorld(x, y, w, h, ground.WorldMin, ground.WorldSize);
+                    if (!rects.Any(r => r.Contains(texel))) { outsideDiffer++; continue; }
                     have[i] = bake[i];
                     changed++;
                 }

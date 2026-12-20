@@ -241,8 +241,8 @@ namespace HiddenHarbours.App.Editor
 
         // --- THE EXTENSION -----------------------------------------------------------------------------
         // The pier carried on east of the landing's head, from a second bake of the same rig recipe. Its south face
-        // is the player's berth; the landing's own ladder berth is the island lobster boat's. The landing's footprint,
-        // its ladder and the dory's spot do not move.
+        // is the player's berth; the landing's own ladder berth is the island lobster boat's. The landing's footprint
+        // and its ladder do not move; the dory moves with the head, to the extension's north face.
 
         /// <summary>Stable id of the extension's standable surface.</summary>
         public const string ExtensionSurfaceId = SurfaceId + ".extension";

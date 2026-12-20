@@ -13,29 +13,29 @@ MonoBehaviour:
   m_Name: GroundAsk_Fix5_StpNorthPocket
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.GroundAskDef
   Id: ground.stp_north_pocket
-  DisplayName:
+  DisplayName: 
   Source: 1
   Kind: 0
   Retired: 0
   IssueBoxes: []
-  RetirementWhy:
-  Rule: "the dory north berth, by the owner ruling"
-  Package:
-  GroundFileSha256:
-  Scene:
-  FileKind:
+  RetirementWhy: 
+  Rule: the dory north berth, by the owner ruling
+  Package: 
+  GroundFileSha256: 
+  Scene: 
+  FileKind: 
   Ruled: '2026-11-01: Dig a small pocket'
-  BoxMin: {x: 207.75, y: 4.25}
-  BoxMax: {x: 218.25, y: 10.75}
+  BoxMin: {x: 228.75, y: 4.25}
+  BoxMax: {x: 239.75, y: 10.75}
   Step: 0.5
-  Width: 22
+  Width: 23
   Height: 14
   Patch: {fileID: 2800000, guid: f0288173687a43ec899b33403dd4a717, type: 3}
-  PatchSha256: 03ad771ecbc22dcfcc105c2050ab710ed8dacb0284bcc6c9574a66eb2ac231e9
-  PatchRange: {x: -4, y: 12}
+  PatchSha256: cf08459934661f4ff63fe813d5329fbc4072abe8b1db16e16e5f03ff54e76aec
+  PatchRange: {x: -13, y: 12}
   Line: []
-  LineOf:
-  LineSource:
+  LineOf: 
+  LineSource: 
   WindowMin: {x: -14, y: -86}
   WindowMax: {x: 18, y: -54}
   ShoreYScaleDeg: 40
@@ -56,4 +56,34 @@ MonoBehaviour:
   Reach: 0
   Level: 0
   LevelTolerance: 0.01
-  KeepOutOf:
+  KeepOutOf: 
+  Stream: {fileID: 0}
+  FromStation: 0
+  BedHalfWidth: {x: 0.8, y: 1.2}
+  BedDepth: 0.22
+  BankWidth: 2
+  BedWander: {x: 0.3, y: 6}
+  BedFade: {x: 4, y: 2}
+  BedFloor: 0.35
+  BedDryAbove: 2.2
+  Seed: 0
+  BedShallowTo: 1
+  BedBraid: {x: 0, y: 0, z: 0, w: 0}
+  BedBraidOffset: 0
+  BedDamp: {x: 0, y: 0}
+  BedDampZone: ripple
+  DeepFloor: -12
+  DeepShelf: 3.5
+  DeepRun: {x: 9, y: 26, z: 10}
+  DeepWander: {x: 10, y: 70}
+  DeepOuter: {x: 0, y: 0, z: 0, w: 0}
+  DeepSector: {x: 0, y: 0, z: 0, w: 0}
+  DeepSectorCentre: {x: 0, y: 0, z: 0}
+  DeepRelief: {x: 0, y: 0}
+  DeepHoles: {x: 0, y: 0, z: 0, w: 0}
+  DeepRises: {x: 0, y: 0, z: 0, w: 0}
+  DeepHoldHalfWidth: 0
+  DeepHoldWander: {x: 0, y: 0}
+  DeepHoldBank: {x: 0.1, y: 0.4, z: 50, w: 0}
+  DeepEdge: {x: 20, y: 0.1, z: 70, w: 0}
+  DeepBlend: 0.8

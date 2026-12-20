@@ -292,11 +292,28 @@ namespace HiddenHarbours.App.Editor
         /// adopts his paint — is what the marks are derived from. Binding to the concrete class is how
         /// "paint = sail" quietly becomes "paint = sail, except the buoys".</para>
         /// </summary>
-        public static NavMarkPlanResult Plan(ITidalTerrain terrain) =>
-            terrain == null
-                ? new NavMarkPlanResult()
-                : NavMarkPlan.Plan(Channels, Cardinals, terrain.ElevationAt,
-                                   StPetersBuilder.TideMean, StPetersBuilder.TideAmplitude, Tuning);
+        public static NavMarkPlanResult Plan(ITidalTerrain terrain)
+        {
+            if (terrain == null) return new NavMarkPlanResult();
+            var plan = NavMarkPlan.Plan(Channels, Cardinals, terrain.ElevationAt,
+                                        StPetersBuilder.TideMean, StPetersBuilder.TideAmplitude, Tuning);
+            // ⚠ The dory's berth pocket off the wharf head is the water SHE lies in, not fairway. Its dredge is deep
+            // enough to float a buoy, and the entrance's last leg runs close enough that a starboard mark would be
+            // stood a metre off her side. A mark there marks nothing a skipper steers by: refused, not nudged.
+            Rect berth = StPetersBuilder.NorthPocketRectangle;
+            for (int i = plan.Marks.Count - 1; i >= 0; i--)
+            {
+                if (!berth.Contains(plan.Marks[i].At)) continue;
+                plan.Refusals.Add(new NavMarkRefusal
+                {
+                    OwnerId = plan.Marks[i].OwnerId,
+                    At = plan.Marks[i].At,
+                    Reason = $"{plan.Marks[i].Id} would stand in the dory's berth pocket {berth}. Refused, not nudged.",
+                });
+                plan.Marks.RemoveAt(i);
+            }
+            return plan;
+        }
 
         /// <summary>
         /// Stand the marks up. Returns how many were placed. Null-tolerant throughout: a missing def

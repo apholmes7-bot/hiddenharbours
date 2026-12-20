@@ -600,7 +600,9 @@ namespace HiddenHarbours.Tests.EditMode
             // The dory is alongside the north face. Measure her whole outline, not the old x-only proxy.
             var dory = HullFootprint.FromHeading(StPetersBuilder.DoryMooredPos,
                 StPetersBuilder.DoryMooredHeadingDegrees, StPetersBuilder.DoryLengthMetres, StPetersBuilder.DoryHalfBeamMetres);
-            Rect top = LandingDockEvidence.WalkingTop;
+            // She lies off the extension head (2026-12-19): the walking top runs on to the extension's end.
+            Rect top = Rect.MinMaxRect(LandingDockEvidence.WalkingTop.xMin, LandingDockEvidence.WalkingTop.yMin,
+                StPetersWharf.ExtensionFootprint().xMax, LandingDockEvidence.WalkingTop.yMax);
             var planks = HullFootprint.FromHeading(top.center, 90f, top.width, top.height * .5f);
             Assert.That(dory.SignedGapTo(planks), Is.InRange(.3f, .5f), "her whole hull is fendered clear of the planks");
         }

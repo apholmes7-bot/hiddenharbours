@@ -91,7 +91,9 @@ namespace HiddenHarbours.Tests.EditMode
             // on the planks rather than as standing in the berth they are built over.
             _pierGo = new GameObject("StPetersWharf_SwimToHullTest");
             _pier = _pierGo.AddComponent<StandablePlatform>();
-            _pier.Configure(StPetersWharf.SurfaceId, StPetersWharf.DeckFootprint(),
+            // The scene's one floor spans the landing and its extension (StPetersLayerRefresh.LandingDock), and
+            // the dory lies off the extension head.
+            _pier.Configure(StPetersWharf.SurfaceId, StPetersWharf.WholeFootprint(),
                             StPetersWharf.DeckElevationFrom(_terrain));
 
             _tide = new FixedTide { Level = StPetersBuilder.TideMean };

@@ -71,7 +71,7 @@ namespace HiddenHarbours.Tests.PlayMode
             // The pier, registered the way StPetersWharf.Place() registers it — so the planks are floor.
             var pierGo = Spawn("StPetersWharf");
             var pier = pierGo.AddComponent<StandablePlatform>();
-            pier.Configure(StPetersWharf.SurfaceId, StPetersWharf.DeckFootprint(),
+            pier.Configure(StPetersWharf.SurfaceId, StPetersWharf.WholeFootprint() /* the scene's one floor: landing and extension */,
                            StPetersWharf.DeckElevationFrom(terrain));
 
             // The player, on foot, with the region's tide gate on.
