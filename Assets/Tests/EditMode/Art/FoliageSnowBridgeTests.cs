@@ -49,6 +49,27 @@ namespace HiddenHarbours.Tests.Art.EditMode
             => FoliageSnowMath.ForDay(GameServices.Environment?.WorldSeed ?? 0, 1, season, day, GameConfig.DefaultDaysPerSeason, FoliageSnowSettings.Default).Cover;
 
         [Test]
+        public void BakedMasksMatchTheSpriteGridAndImportAsLinearBytes()
+        {
+            var masks = Resources.LoadAll<Texture2D>("HouseSnow");
+            Assert.AreEqual(18, masks.Length);
+            foreach (var mask in masks)
+            {
+                var paths = UnityEditor.AssetDatabase.FindAssets(mask.name + " t:Texture2D",
+                    new[] { "Assets/_Project/Art/Sprites" });
+                string path = System.Array.Find(System.Array.ConvertAll(paths, id => UnityEditor.AssetDatabase.GUIDToAssetPath(id)),
+                    p => p.EndsWith("/" + mask.name + ".png", System.StringComparison.Ordinal));
+                Assert.IsNotNull(path, mask.name);
+                var sprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+                Assert.AreEqual(sprite.width, mask.width, mask.name);
+                Assert.AreEqual(sprite.height, mask.height, mask.name);
+                Assert.AreEqual(TextureFormat.R8, mask.format, mask.name);
+                Assert.AreEqual(FilterMode.Point, mask.filterMode, mask.name);
+                Assert.AreEqual(1, mask.mipmapCount, mask.name);
+            }
+        }
+
+        [Test]
         public void Publish_WritesTheCalendarsCover_ForEveryDayOfTheYear()
         {
             for (int s = 0; s < 4; s++)

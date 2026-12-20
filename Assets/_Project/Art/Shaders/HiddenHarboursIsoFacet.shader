@@ -288,6 +288,8 @@ Shader "HiddenHarbours/IsoFacet"
             float4 _HHFigureWaterLook;      // x = how much the submerged part dims, y = 1 while it is drawn
 #endif
 
+            float _SnowSurface, _FoliageSnow;
+            float4 _SnowMiddle, _SnowShade;
             struct Attributes
             {
                 float4 positionOS : POSITION;
@@ -336,6 +338,7 @@ Shader "HiddenHarbours/IsoFacet"
                 float reflectionDepth : TEXCOORD7;
                 float3 wpos : TEXCOORD2;         // xy = dither frame  z = TRUE unbiased depth
 #ifndef HH_FIGURE
+                nointerpolation float snowUp : TEXCOORD11;
                 float3 causticPoint : TEXCOORD8; // plane-projected world XY and physical height
                 nointerpolation float4 causticFace : TEXCOORD9; // exterior, upward normal, ground-plane normal
 #ifdef HH_FLAT_SEA_CUT
@@ -409,6 +412,8 @@ Shader "HiddenHarbours/IsoFacet"
 #ifdef HH_LEVEL_GATE
                 causticInterior = causticInterior || v.levelTag.y > 0.5;
 #endif
+                // Model Z is up. Use the side actually being viewed for two-sided faces.
+                o.snowUp = causticInterior ? 0 : v.normalOS.z * (causticFront ? 1 : -1);
                 o.causticFace = float4(causticInterior ? 0.0 : 1.0,
                     abs(dot(wn, _HHHullCausticPlane.xyz * rsqrt(planeLength2))),
                     HHHullHorizontalNormal(wn, _HHHullCausticBearing.xy));
@@ -792,6 +797,11 @@ Shader "HiddenHarbours/IsoFacet"
 #endif
                 o.key   = float4(hhEnds ? HHMeshReflectCellKey(cell) : _KeyColor.rgb, 1.0);
 #ifndef HH_FIGURE
+                if (_FoliageSnow > 0 && _SnowSurface > 0 && i.snowUp > 1 - 0.55 * _FoliageSnow)
+                {
+                    o.facet.rgb = lerp(o.facet.rgb, _SnowMiddle.rgb, 0.85);
+                    o.dark.rgb = lerp(o.dark.rgb, _SnowShade.rgb, 0.85);
+                }
                 // Only the ordinary facet draw receives the band; reflected packets keep their original art.
                 if (!reflection && _HHHullCausticSettings.z > 0.5)
                 {

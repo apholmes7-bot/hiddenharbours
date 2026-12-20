@@ -170,6 +170,7 @@ namespace HiddenHarbours.Art
 
             return new IsoFacetHullSetup
             {
+                SnowOnRoof = true,
                 Mesh = def.Mesh,
                 ReceivesWaterCaustics = false,
                 Ramps = ramps,

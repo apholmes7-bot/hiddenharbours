@@ -94,6 +94,7 @@ Shader "HiddenHarbours/LitSprite"
         [Header(Emitter glow (a rig night glow from its own sheet))]
         // OPTIONAL. One byte per texel: the low five bits the glow level and the high three a source that
         // is RESERVED (see SpriteLightResponse.hlsl's EMITTER section). Only the village houses bake one.
+        [NoScaleOffset] _SnowMask ("Snow threshold", 2D) = "black" {}
         [NoScaleOffset] _LightEmit ("Emitter sheet (optional)", 2D) = "black" {}
         // 1 only when a renderer has bound the emitter sheet. At 0 the glow is never computed, so a sprite
         // with no emitter sheet draws exactly as it did before the glow existed.
@@ -203,12 +204,27 @@ Shader "HiddenHarbours/LitSprite"
                 return OUT;
             }
 
+            TEXTURE2D(_SnowMask);
+            SAMPLER(sampler_SnowMask);
+            float _FoliageSnow;
+            float4 _SnowMiddle, _SnowLight;
+
             half4 frag(Varyings IN) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(IN);
                 half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
                 half4 col = tex * IN.color;
                 clip(col.a - _AlphaClip);
+
+                [branch] if (_FoliageSnow > 0)
+                {
+                    float threshold = SAMPLE_TEXTURE2D(_SnowMask, sampler_SnowMask, IN.uv).r;
+                    if (threshold > 0 && threshold <= _FoliageSnow)
+                    {
+                        float3 snow = threshold < 0.3 ? _SnowLight.rgb : _SnowMiddle.rgb;
+                        col.rgb = lerp(col.rgb, snow * IN.color.rgb, 0.87);
+                    }
+                }
 
                 // Skipped entirely unless a renderer bound the light sheet AND the master is up, so an
                 // unbound sprite costs two scalar compares and nothing else.

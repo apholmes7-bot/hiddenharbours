@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using HiddenHarbours.Core;
 
 namespace HiddenHarbours.Art
@@ -68,11 +70,72 @@ namespace HiddenHarbours.Art
 
         private void OnEnable()
         {
+            SceneManager.sceneLoaded += SceneLoaded;
             Listen();
             PublishFromClock();
         }
 
-        private void OnDisable() => StopListening();
+        private void OnDisable()
+        {
+            SceneManager.sceneLoaded -= SceneLoaded;
+            StopListening();
+            RestoreFences();
+            if (_fenceMaterial != null) Destroy(_fenceMaterial);
+        }
+
+        // The yard kit ships on the default sprite material. Only swap eligible panels
+        // while there is cover. Scan once at first snow, then only newly loaded scenes.
+        private static readonly Dictionary<SpriteRenderer, Material> Fences = new();
+        private static readonly int Mask = Shader.PropertyToID("_SnowMask");
+        private static Material _fenceMaterial;
+        private static bool _snowing;
+
+        private static void RestoreFences()
+        {
+            foreach (var pair in Fences)
+                if (pair.Key != null && pair.Key.sharedMaterial == _fenceMaterial)
+                    pair.Key.sharedMaterial = pair.Value;
+            Fences.Clear();
+            _snowing = false;
+        }
+
+        private static void SceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (_snowing) BindMasks(scene);
+        }
+
+        private static void BindMasks(Scene scene)
+        {
+            var sprites = new List<SpriteRenderer>();
+            var block = new MaterialPropertyBlock();
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                root.GetComponentsInChildren(true, sprites);
+                foreach (var sr in sprites)
+                {
+                    if (sr.sprite == null || sr.sprite.texture == null) continue;
+                    string sheet = sr.sprite.texture.name;
+                    bool yard = sheet.StartsWith("Yard_", System.StringComparison.Ordinal);
+                    if (yard ? !sr.TryGetComponent<YSortSprite>(out _) :
+                        !sheet.StartsWith("Village_", System.StringComparison.Ordinal) ||
+                        !sr.TryGetComponent<SpriteLightBinder>(out _)) continue;
+
+                    var mask = Resources.Load<Texture2D>("HouseSnow/" + sheet);
+                    if (mask == null || mask.width != sr.sprite.texture.width || mask.height != sr.sprite.texture.height)
+                        continue;
+                    if (yard && !Fences.ContainsKey(sr))
+                    {
+                        if (_fenceMaterial == null)
+                            _fenceMaterial = new Material(Shader.Find("HiddenHarbours/LitSprite"));
+                        Fences.Add(sr, sr.sharedMaterial);
+                        sr.sharedMaterial = _fenceMaterial;
+                    }
+                    sr.GetPropertyBlock(block);
+                    block.SetTexture(Mask, mask);
+                    sr.SetPropertyBlock(block);
+                }
+            }
+        }
 
         /// <summary>Subscribe the day events, once. Internal so a test can drive the event path without a
         /// frame (EditMode never calls <c>OnEnable</c>).</summary>
@@ -119,6 +182,19 @@ namespace HiddenHarbours.Art
         private static void SetCover(float cover)
         {
             Shader.SetGlobalFloat(CoverageId, cover);
+            if (Application.isPlaying && (cover > 0f) != _snowing)
+            {
+                if (cover <= 0f) RestoreFences();
+                else
+                {
+                    _snowing = true;
+                    for (int i = 0; i < SceneManager.sceneCount; i++)
+                    {
+                        var scene = SceneManager.GetSceneAt(i);
+                        if (scene.isLoaded) BindMasks(scene);
+                    }
+                }
+            }
             if (cover <= 0f) return;
             var s = GameServices.FoliageSnow;
             Shader.SetGlobalVector(Coast, new Vector4(s.SpringHighWater, s.TideMargin, 1f / Mathf.Max(0.1f, s.DriftMetres), 0));
@@ -159,7 +235,7 @@ namespace HiddenHarbours.Art
         {
             _overridden = false;
             if (GameServices.Clock != null) PublishFromClock();
-            else Shader.SetGlobalFloat(CoverageId, 0f);
+            else SetCover(0f);
         }
 
         /// <summary>True while a plate has the cover pinned.</summary>
