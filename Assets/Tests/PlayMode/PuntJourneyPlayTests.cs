@@ -165,6 +165,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.True(control.TakesTheHelmOnThisPress());
             Assert.True(control.BeginInteract());
             Assert.AreEqual(ControlMode.Aboard, control.Mode);
+            // Let the seated pose and helm zoom settle before the empty-deck plate.
+            for (int f = 0; f < 6; f++) yield return null;
             yield return Shot("helm");
             var stack = _boat.GetComponent<PlayerDeckPotStack>();
             Assert.NotNull(stack);
@@ -218,6 +220,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.Less(Vector2.Distance(berth, _body.position), _boat.Hull.PainterLengthMeters);
             Assert.True(line.MakeFast(ring, shoreRing, _boat.Hull.PainterLengthMeters));
             yield return Shot("berthed");
+            // The persistent player boat outlives this stage's shore cleats.
+            Assert.True(line.CastOff());
         }
     }
 }
