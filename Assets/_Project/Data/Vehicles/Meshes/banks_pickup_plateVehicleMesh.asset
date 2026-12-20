@@ -291,7 +291,7 @@ MonoBehaviour:
   ColliderMinMeters: {x: -1.055, y: -3.38, z: 0}
   ColliderMaxMeters: {x: 1.055, y: 3.38, z: 2}
   FifthWheel:
-    Published: 1
+    Published: 0
     CouplingPointLocal: {x: 0, y: -2.4, z: 1.18}
     SlotHalfWidthMeters: 0.06
     ThroatHalfWidthMeters: 0.45

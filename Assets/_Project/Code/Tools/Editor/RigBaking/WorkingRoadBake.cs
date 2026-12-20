@@ -105,6 +105,9 @@ namespace HiddenHarbours.Tools.RigBaking
             mesh.HeadLenses = data.LIGHTS.lenses.Where(l => l.lens == "head").Select(l => Point(l.pos)).ToArray();
             mesh.TailLenses = data.LIGHTS.lenses.Where(l => l.lens == "tail").Select(l => Point(l.pos)).ToArray();
             mesh.SeatCount = data.SEATS.Length;
+            // trailer-kit-2 owner decision 2. Geometry is measurable but the vertical rating is missing.
+            // The pickup plate is display-only even if a receiver rating becomes available.
+            mesh.FifthWheel.Published = false;
             if (data.TOW.hitch?.coupling_point?.Length == 3)
             {
                 mesh.ReceiverBall = Point(data.TOW.hitch.coupling_point);

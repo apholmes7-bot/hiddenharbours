@@ -29,6 +29,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.Positive(def.MaxSpeedMetersPerSecond);
                 Assert.Positive(def.Mesh.FullLockTurnRadiusMeters);
                 Assert.Positive(def.Mesh.SeatCount);
+                Assert.IsFalse(def.Mesh.CanTow, key + " lacks a published vertical rating");
                 Assert.Negative(def.Mesh.DriveDoorLocal.x);
                 Assert.GreaterOrEqual(def.Mesh.HeadLenses.Length, 2);
                 Assert.GreaterOrEqual(def.Mesh.TailLenses.Length, 2);
