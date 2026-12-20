@@ -662,5 +662,5 @@ MonoBehaviour:
     FramesPerSecond: 10
     Loops: 0
     FacingCount: 0
-  Skin: {fileID: 11400000, guid: ac3d6e88a3e881a4b8cc9507a588543c, type: 2}
+  Skin: {fileID: 11400000, guid: 38272c6622fb2144588bca0c45cb02b0, type: 2}
   RowingStyle: {fileID: 0}

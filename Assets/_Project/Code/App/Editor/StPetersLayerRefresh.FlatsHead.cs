@@ -30,7 +30,9 @@ namespace HiddenHarbours.App.Editor
     /// (<see cref="StPetersRoutines.BarHead"/>), so the creek visitors and the quad never walk down to the sand.</item>
     /// <item><b>flats-stations</b>: the flats head at the bar head, the lookout (<see cref="StPetersRoutines.FlatsLookout"/>),
     /// and Junior's digging spot (<see cref="StPetersRoutines.StationFlatsDig"/> at <see cref="StPetersRoutines.JuniorSpot"/>,
-    /// added once, at the end of the table, if missing), each with heading and reason, all off the flats node.</item>
+    /// added once, at the end of the table, if missing), and Raymond's digging spot beside it
+    /// (<see cref="StPetersRoutines.StationFlatsDigBeside"/> at <see cref="StPetersRoutines.FlatsDigBeside"/>, 2026-12-20,
+    /// appended the same way), each with heading and reason, all off the flats node.</item>
     /// <item><b>junior-stand</b>: Junior's own placed body, at his spot, with the sort its sorter gives there.</item>
     /// <item><b>barrel</b>: <c>WetBucketSpot</c> takes the bait barrel art, untinted at unit scale, at
     /// <see cref="StPetersBuilder.WetBucketPos"/>. Same object, same <see cref="WetBucketPoint"/> (id and reach are
@@ -65,8 +67,9 @@ namespace HiddenHarbours.App.Editor
             ("mailbox", s => new[] { FlatsHeadMailbox(s) }),
         };
 
-        /// <summary>The flats head (the bar head on the road), the lookout and Junior's digging spot: position, heading
-        /// (west, over the bar) and reason. The digging spot's row is appended to the table if it is not there yet.</summary>
+        /// <summary>The flats head (the bar head on the road), the lookout, Junior's digging spot and Raymond's beside it:
+        /// position, heading (west over the bar; Raymond east, toward Junior) and reason. The two digging spots' rows are
+        /// appended to the table if they are not there yet.</summary>
         public static LayerPatch FlatsHeadStations(SceneYaml scene)
         {
             Doc root = scene.RootNamed(StPetersRoutines.RootName);
@@ -76,16 +79,18 @@ namespace HiddenHarbours.App.Editor
             Doc stationGo = scene.ChildNamed(rootTr, RoutineStations.ObjectName);
             Doc stationDoc = scene.ComponentsOf(stationGo).Single(d => d.IsScript(typeof(RoutineStations).FullName));
             var lines = stationDoc.Lines.ToList();
-            if (!lines.Contains("  - Id: " + StPetersRoutines.StationFlatsDig))
+            // Junior's digging spot (2026-12-15) and Raymond's beside it (2026-12-20), each appended once, in that
+            // order, after the table's last row (the table is the document's last block; ids are append-only).
+            foreach (string added in new[] { StPetersRoutines.StationFlatsDig, StPetersRoutines.StationFlatsDigBeside })
             {
-                // Appended after the table's last row (the table is the document's last block; ids are append-only).
+                if (lines.Contains("  - Id: " + added)) continue;
                 int stationsAt = lines.IndexOf("  _stations:");
                 if (stationsAt < 0) throw new Refusal($"{FlatsHeadStep}: the station table has no _stations block.");
                 int endAt = stationsAt + 1;
                 while (endAt < lines.Count && !lines[endAt].StartsWith("  _", StringComparison.Ordinal)) endAt++;
                 lines.InsertRange(endAt, new[]
                 {
-                    "  - Id: " + StPetersRoutines.StationFlatsDig,
+                    "  - Id: " + added,
                     "    Position: {x: 0, y: 0}",
                     "    StandHeadingDegrees: 0",
                     "    Interior: {fileID: 0}",
@@ -93,11 +98,13 @@ namespace HiddenHarbours.App.Editor
                     "    Why: \"\"",
                 });
             }
-            foreach ((string id, Vector2 at, string why) in new[]
+            foreach ((string id, Vector2 at, float heading, string why) in new[]
             {
-                (StPetersRoutines.StationFlatsHead, StPetersRoutines.BarHead, StPetersRoutines.FlatsHeadWhy),
-                (StPetersRoutines.StationFlatsLookout, StPetersRoutines.FlatsLookout, StPetersRoutines.FlatsLookoutWhy),
-                (StPetersRoutines.StationFlatsDig, StPetersRoutines.JuniorSpot, StPetersRoutines.FlatsDigWhy),
+                (StPetersRoutines.StationFlatsHead, StPetersRoutines.BarHead, 270f, StPetersRoutines.FlatsHeadWhy),
+                (StPetersRoutines.StationFlatsLookout, StPetersRoutines.FlatsLookout, 270f, StPetersRoutines.FlatsLookoutWhy),
+                (StPetersRoutines.StationFlatsDig, StPetersRoutines.JuniorSpot, 270f, StPetersRoutines.FlatsDigWhy),
+                (StPetersRoutines.StationFlatsDigBeside, StPetersRoutines.FlatsDigBeside,
+                 StPetersRoutines.FlatsDigBesideHeadingDegrees, StPetersRoutines.FlatsDigBesideWhy),
             })
             {
                 if (why.IndexOf('"') >= 0 || why.IndexOf('\\') >= 0 || why.Any(c => c > 126))
@@ -115,7 +122,7 @@ namespace HiddenHarbours.App.Editor
                     return f[0];
                 }
                 lines[Field("Position")] = "    Position: " + Vec2Yaml(at);
-                lines[Field("StandHeadingDegrees")] = "    StandHeadingDegrees: " + F(270f);
+                lines[Field("StandHeadingDegrees")] = "    StandHeadingDegrees: " + F(heading);
                 if (lines[Field("LaneNodeName")] != "    LaneNodeName: " + StPetersRoutines.LaneFlatsHead)
                     throw new Refusal($"{FlatsHeadStep}: the station {id} hangs off another lane node.");
                 int whyAt = Field("Why"), whyEnd = whyAt + 1;
@@ -123,7 +130,7 @@ namespace HiddenHarbours.App.Editor
                 lines.RemoveRange(whyAt, whyEnd - whyAt);
                 lines.Insert(whyAt, "    Why: \"" + why + "\"");
             }
-            patch.Edit(stationDoc, string.Join("\n", lines), "RoutineStations: the bar head, the lookout and Junior's digging spot");
+            patch.Edit(stationDoc, string.Join("\n", lines), "RoutineStations: the bar head, the lookout, Junior's digging spot and Raymond's beside it");
             return patch.Seal(scene);
         }
 
