@@ -14,7 +14,7 @@ namespace HiddenHarbours.World
         void OnDisable() => GroundZoneSources.Unregister(this);
 
         /// <summary>The terrain zone at a point: the cell's material slot read as a
-        /// <see cref="TerrainPlanZones"/> name. False outside the grid and on excluded cells.</summary>
+        /// <see cref="TerrainPlanZones"/> name. Cleared flats keep their underlying beach surface.</summary>
         public bool TryGetZone(Vector2 worldPos, out string zone)
         {
             zone = null;
@@ -24,7 +24,19 @@ namespace HiddenHarbours.World
             int r = Mathf.FloorToInt((worldPos.y - Data.Origin.y) / Data.CellSize);
             if (c < 0 || c >= Data.Width || r < 0 || r >= Data.Height) return false;
             byte value = _cells[r * Data.Width + c];
-            if (value == TerrainPlanZones.Unpainted) return false;
+            if (value == TerrainPlanZones.Unpainted)
+            {
+                // A planting exclusion (e.g. a busy digging ground) says nothing
+                // about the sand underfoot. Recover only majority beach paint.
+                // Deck and water rejection still belongs to LiveGroundPrintGround.
+                var cover = Data.ShoreCover;
+                if (cover == null || !cover.isReadable || cover.width != Data.Width || cover.height != Data.Height)
+                    return false;
+                Color paint = cover.GetPixel(c, r);
+                if (paint.b + paint.g <= .5f) return false;
+                zone = paint.b >= paint.g ? "sand" : "marram";
+                return true;
+            }
             int material = value & 31;
             if (material >= TerrainPlanZones.Names.Length) return false;
             zone = TerrainPlanZones.Names[material];

@@ -17,6 +17,25 @@ namespace HiddenHarbours.Tests.EditMode
     public class GroundPrintTests
     {
         private const double SecondsPerDay = 1800d;   // the shipped day: 30 real minutes
+
+        [Test]
+        public void ClearingTheDiggingGroundKeepsThePaintedSandUnderBothWalkers()
+        {
+            var go = new GameObject("print surface");
+            try
+            {
+                var ground = go.AddComponent<HiddenHarbours.World.StPetersPlantGround>();
+                ground.Data = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.World.PlantFieldGroundData>(
+                    "Assets/_Project/Data/Plants5/StPetersPlantGround.asset");
+                foreach (float y in new[] { 1.25f, 2.75f })
+                {
+                    Assert.True(ground.TryGetZone(new Vector2(-68, y), out string zone));
+                    Assert.AreEqual(GroundSurface.Sand, GroundPrintSettings.Default.SurfaceForZone(zone));
+                }
+                Assert.False(ground.TryGetZone(new Vector2(-370, -250), out _));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(go); }
+        }
         private static readonly double Lifetime = GroundPrintMath.LifetimeSeconds(24d, SecondsPerDay);
 
         private readonly List<GroundPrintMade> _published = new List<GroundPrintMade>();
