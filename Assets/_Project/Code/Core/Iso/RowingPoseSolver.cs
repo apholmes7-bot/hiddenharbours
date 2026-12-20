@@ -100,6 +100,9 @@ namespace HiddenHarbours.Core
         {
             public bool HasGripLeft, HasGripRight;
             public Vector3 GripLeft, GripRight;
+            /// <summary>How far each held hand has come away from its grip toward its rest on the thigh,
+            /// 0..1 (<see cref="RowingTargets.PortLetGo"/>): 0 on the grip, the default.</summary>
+            public float LetGoLeft, LetGoRight;
             /// <summary>The handle ends of the oars those hands hold, kept out of his body too.</summary>
             public Vector3 HandleEndLeft, HandleEndRight;
             /// <summary>Where the pelvis bone goes (the seat plus the rig's seated offset).</summary>
@@ -288,6 +291,8 @@ namespace HiddenHarbours.Core
             t.HasGripRight = starOnRight ? onHull.StarboardGripValid : onHull.PortGripValid;
             t.GripLeft = starOnRight ? port : star;
             t.HasGripLeft = starOnRight ? onHull.PortGripValid : onHull.StarboardGripValid;
+            t.LetGoRight = Mathf.Clamp01(starOnRight ? onHull.StarboardLetGo : onHull.PortLetGo);
+            t.LetGoLeft = Mathf.Clamp01(starOnRight ? onHull.PortLetGo : onHull.StarboardLetGo);
 
             bool starBraceOnRight = starBrace.x >= portBrace.x;
             t.BraceRight = starBraceOnRight ? starBrace : portBrace;
@@ -403,13 +408,14 @@ namespace HiddenHarbours.Core
             Leg(world, _hipR, _kneeR, _footR, t.BraceRight + new Vector3(0f, 0f, ankleR), footRotR, +1f);
 
             // 4. Reach.
-            r.LeanDegrees = ReachLean(world, in t);
+            // Letting go, he sits back up out of the reach as his hands come away from the handles.
+            r.LeanDegrees = ReachLean(world, in t) * (1f - LetGoEase(HeldLetGo(in t)));
             if (r.LeanDegrees > 0f)
                 Rotate(world, _spine, Pos(world, _spine), Quaternion.AngleAxis(-r.LeanDegrees, AxisX(world, _spine)));
 
             // 5. Hold: each hand on its grip, or, resting with no grip, on its thigh.
-            bool armL = HandTarget(world, in t, true, out Vector3 handL, out bool restL);
-            bool armR = HandTarget(world, in t, false, out Vector3 handR, out bool restR);
+            bool armL = HandTarget(world, in t, true, out Vector3 handL, out float restL);
+            bool armR = HandTarget(world, in t, false, out Vector3 handR, out float restR);
             if (armL) r.ReachUseLeft = Arm(world, true, handL, restL, 0f);
             if (armR) r.ReachUseRight = Arm(world, false, handR, restR, 0f);
 
@@ -471,39 +477,81 @@ namespace HiddenHarbours.Core
             return s;
         }
 
-        private bool HandTarget(Matrix4x4[] world, in Targets t, bool left, out Vector3 hand, out bool rest)
+        private bool HandTarget(Matrix4x4[] world, in Targets t, bool left, out Vector3 hand, out float rest)
         {
-            rest = false;
+            rest = 0f;
             hand = default;
             if (left ? t.HasGripLeft : t.HasGripRight)
             {
                 hand = left ? t.GripLeft : t.GripRight;
+                // LETTING GO: the hand travels from the grip to its rest on the thigh. It leaves the handle at
+                // once and slows into the lap (eased out), so an arm stretched to a far handle folds in from the
+                // first frame instead of staying straight while a two-ended ease gets going (the 12-17 fourth
+                // review: "the far arm sticks straight out for a moment"); the body comes up two-ended.
+                float g = LetGoHandEase(left ? t.LetGoLeft : t.LetGoRight);
+                if (g > 0f)
+                {
+                    hand = Vector3.Lerp(hand, ThighRestPoint(world, in t, left), g);
+                    rest = g;
+                }
                 return true;
             }
             if (!t.ThighRest) return false;
-            Vector3 hip = Pos(world, left ? _hipL : _hipR), knee = Pos(world, left ? _kneeL : _kneeR);
-            hand = Vector3.Lerp(hip, knee, t.RestHandAlongThigh) + new Vector3(0f, 0f, t.RestHandAboveThighMeters);
-            rest = true;
+            hand = ThighRestPoint(world, in t, left);
+            rest = 1f;
             return true;
+        }
+
+        /// <summary>Where a free hand rests on its thigh this frame.</summary>
+        private Vector3 ThighRestPoint(Matrix4x4[] world, in Targets t, bool left)
+        {
+            Vector3 hip = Pos(world, left ? _hipL : _hipR), knee = Pos(world, left ? _kneeL : _kneeR);
+            return Vector3.Lerp(hip, knee, t.RestHandAlongThigh) + new Vector3(0f, 0f, t.RestHandAboveThighMeters);
+        }
+
+        /// <summary>A let-go share eased at both ends (smoothstep), as a pair of hands moves.</summary>
+        public static float LetGoEase(float letGo01)
+        {
+            float g = Mathf.Clamp01(letGo01);
+            return g * g * (3f - 2f * g);
+        }
+
+        /// <summary>A hand's let-go share: away from the handle at once, slowing into the lap (quadratic ease-out).</summary>
+        public static float LetGoHandEase(float letGo01)
+        {
+            float g = 1f - Mathf.Clamp01(letGo01);
+            return 1f - g * g;
+        }
+
+        /// <summary>The least let-go among the hands still on a grip (0 when none is letting go): how much of
+        /// the reach toward the handles is still wanted.</summary>
+        public static float HeldLetGo(in Targets t)
+        {
+            float g = 1f;
+            bool any = false;
+            if (t.HasGripLeft) { g = Mathf.Min(g, t.LetGoLeft); any = true; }
+            if (t.HasGripRight) { g = Mathf.Min(g, t.LetGoRight); any = true; }
+            return any ? Mathf.Clamp01(g) : 0f;
         }
 
         /// <summary>Solve one arm onto <paramref name="hand"/>, its elbow swung <paramref name="outward"/>
         /// (0..1) from its usual pole toward <see cref="LeftElbowOutPole"/>.</summary>
-        private float Arm(Matrix4x4[] world, bool left, Vector3 hand, bool rest, float outward)
+        private float Arm(Matrix4x4[] world, bool left, Vector3 hand, float rest, float outward)
         {
-            Vector3 pole = Vector3.Lerp(rest ? LeftRestElbowPole : LeftElbowPole, LeftElbowOutPole, outward);
+            Vector3 pole = Vector3.Lerp(Vector3.Lerp(LeftElbowPole, LeftRestElbowPole, rest), LeftElbowOutPole, outward);
             if (!left) pole.x = -pole.x;
             int s = left ? _shoulderL : _shoulderR;
             return TwoBone(world, s, left ? _elbowL : _elbowR, left ? _palmL : _palmR, hand, Pos(world, s) + pole);
         }
 
         // The arms being cleared, for the probes below (set by Clear; read only inside it).
-        private bool _armL, _armR, _restL, _restR;
+        private bool _armL, _armR;
+        private float _restL, _restR;
         private Vector3 _handL, _handR;
         private float _outL, _outR;
 
-        private void Clear(Matrix4x4[] world, in Targets t, bool armL, Vector3 handL, bool restL,
-                           bool armR, Vector3 handR, bool restR, ref Result r)
+        private void Clear(Matrix4x4[] world, in Targets t, bool armL, Vector3 handL, float restL,
+                           bool armR, Vector3 handR, float restR, ref Result r)
         {
             float need = t.BodyClearanceMeters;
             _armL = armL; _armR = armR; _restL = restL; _restR = restR; _handL = handL; _handR = handR;
@@ -624,7 +672,7 @@ namespace HiddenHarbours.Core
             return hi;
         }
 
-        private float SwingOut(Matrix4x4[] world, bool left, Vector3 hand, bool rest, float need)
+        private float SwingOut(Matrix4x4[] world, bool left, Vector3 hand, float rest, float need)
         {
             float best = ArmSlack(world, left, need), bestOut = 0f;
             for (int k = 1; k <= ElbowOutSteps; k++)
@@ -645,8 +693,8 @@ namespace HiddenHarbours.Core
         {
             Rotate(world, _spine, pivot, q);
             float use = 0f;
-            if (_armL) { float u = Arm(world, true, _handL, _restL, _outL); if (!_restL) use = Mathf.Max(use, u); }
-            if (_armR) { float u = Arm(world, false, _handR, _restR, _outR); if (!_restR) use = Mathf.Max(use, u); }
+            if (_armL) { float u = Arm(world, true, _handL, _restL, _outL); use = Mathf.Max(use, u * (1f - _restL)); }
+            if (_armR) { float u = Arm(world, false, _handR, _restR, _outR); use = Mathf.Max(use, u * (1f - _restR)); }
             return use;
         }
 
