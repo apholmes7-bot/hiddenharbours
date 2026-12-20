@@ -304,8 +304,11 @@ namespace HiddenHarbours.Tests.Art.EditMode
             // shader are the shallows floor's explicit texture gradients.
             StringAssert.DoesNotContain("washGradM", src);
             StringAssert.DoesNotContain("ddx(washEdgeQ)", src);
-            Assert.AreEqual(1, Regex.Matches(src, @"\bddx\(").Count, "only the floor's ddx(worldXY)");
-            Assert.AreEqual(1, Regex.Matches(src, @"\bddy\(").Count, "only the floor's ddy(worldXY)");
+            // The open sea's art-cell snap (_ArtCellSnap, sixth pass) reads the lift's own screen step once, outside the wash:
+            // ddx/ddy(IN.cellLift). The wash still reads none.
+            Assert.AreEqual(2, Regex.Matches(src, @"\bddx\(").Count, "only the floor's ddx(worldXY) and the art cell's ddx(IN.cellLift)");
+            Assert.AreEqual(2, Regex.Matches(src, @"\bddy\(").Count, "only the floor's ddy(worldXY) and the art cell's ddy(IN.cellLift)");
+            StringAssert.Contains("float2 hhLiftD = float2(ddx(IN.cellLift), ddy(IN.cellLift));", src);
             Assert.AreEqual(0, Regex.Matches(src, @"\bfwidth\(").Count);
         }
 
