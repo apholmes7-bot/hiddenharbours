@@ -336,7 +336,10 @@ namespace HiddenHarbours.Tests.EditMode
             // NineMileCreekCrossingDoorPlayTests builds a flock and looks at every object it made.
             AssertNothingPhysical(new[] { "Art/GullFlock.cs", "Art/SpriteShadow.cs", "World/GullPerch.cs" },
                                   new[] { "GullFlock", "SpriteRenderer", "SpriteShadow" });
-            AssertNothingPhysical(new[] { "World/Routines/VillagerRoutine.cs", "World/Routines/RoutineLanes.cs" }, new string[0]);
+            // Carried props are child sprites with nothing a trigger can feel. Check their creator too.
+            AssertNothingPhysical(new[] { "World/Routines/VillagerRoutine.cs" }, new[] { "NpcChoreographyProps" });
+            AssertNothingPhysical(new[] { "World/Routines/NpcChoreographyProps.cs" }, new[] { "SpriteRenderer" });
+            AssertNothingPhysical(new[] { "World/Routines/RoutineLanes.cs" }, new string[0]);
             Assert.That(Added(CodeOf("Art/GullFlock.cs")), Has.Member("SpriteRenderer"),
                 "control: the scan reads the flock's own AddComponent calls");
         }
