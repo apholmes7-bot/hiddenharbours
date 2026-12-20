@@ -35,39 +35,39 @@ Every pick below has NO Unity bake, placement, player or NPC driving, functional
 
 ### docs/art/rigs/road-fleet-kit-2/
 
-- crane ? bolsters, boom
-- cube ? moving, parcel
-- fish ? coastal, overnight
-- freight ? barn, curtain, dock, long, short
-- highroof ? cold, crew, ladder
-- oil ? oil, split
-- panel ? blind, glazed
-- pickup ? crew_long, crew_short, deck, extended_long, extended_short, plate, regular_long, regular_short, topper
-- service ? pipe, rack
-- stake ? flat, stake
-- tipper ? gravel, high
-- tractor ? day, sleeper
+- crane - bolsters, boom
+- cube - moving, parcel
+- fish - coastal, overnight
+- freight - barn, curtain, dock, long, short
+- highroof - cold, crew, ladder
+- oil - oil, split
+- panel - blind, glazed
+- pickup - crew_long, crew_short, deck, extended_long, extended_short, plate, regular_long, regular_short, topper
+- service - pipe, rack
+- stake - flat, stake
+- tipper - gravel, high
+- tractor - day, sleeper
 
 ### docs/art/rigs/trailer-kit-2/
 
-- atv ? atv_short, atv_long
-- bunk ? bunk_dory, bunk_punt
-- curtain ? curtain_36, curtain_48
-- dry_van ? dry_van_28, dry_van_53
-- dump ? dump_short, dump_long
-- enclosed ? enclosed_short, enclosed_long
-- flatbed ? flatbed_36, flatbed_48
-- hauler ? hauler_short, hauler_long
-- live_fish ? live_fish_28, live_fish_40
-- reefer ? reefer_36, reefer_48
-- roller ? roller_oyster, roller_sport
-- step_deck ? step_deck_40, step_deck_48
-- tandem ? tandem_bowrider, tandem_go_fast
-- tank ? tank_750, tank_1800
-- tanker ? tanker_16000, tanker_22000
-- trap ? trap_short, trap_long
-- utility ? utility_short, utility_long
-- wagon ? wagon_single, wagon_tandem
+- atv - atv_short, atv_long
+- bunk - bunk_dory, bunk_punt
+- curtain - curtain_36, curtain_48
+- dry_van - dry_van_28, dry_van_53
+- dump - dump_short, dump_long
+- enclosed - enclosed_short, enclosed_long
+- flatbed - flatbed_36, flatbed_48
+- hauler - hauler_short, hauler_long
+- live_fish - live_fish_28, live_fish_40
+- reefer - reefer_36, reefer_48
+- roller - roller_oyster, roller_sport
+- step_deck - step_deck_40, step_deck_48
+- tandem - tandem_bowrider, tandem_go_fast
+- tank - tank_750, tank_1800
+- tanker - tanker_16000, tanker_22000
+- trap - trap_short, trap_long
+- utility - utility_short, utility_long
+- wagon - wagon_single, wagon_tandem
 
 The NMC street and shore vehicles.js crossover, crew pickup, work pickup, sedan and van are parked reference only, same all-no status. fleet-cargo-kit/fleetCargoIsoRig.js describes loads and bays, no additional driveable chassis.
 

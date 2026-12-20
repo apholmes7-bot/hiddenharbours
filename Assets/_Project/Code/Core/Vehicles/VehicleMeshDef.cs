@@ -138,6 +138,16 @@ namespace HiddenHarbours.Core
                  "ground.")]
         [Min(0f)] public float TireWidthMeters;
 
+        [Header("Working road fleet")]
+        public Vector3[] HeadLenses;
+        public Vector3[] TailLenses;
+        public Vector3 ReceiverBall;
+        public float TowRatingKg;
+        public int SeatCount;
+        public float HeadlightRange = 8f;
+        public float HeadlightHalfAngle = 19f;
+        public float TailGlowRange = 0.45f;
+
         [Tooltip("Peak steer of the INNER front wheel at full lock, degrees (the rig's STEER_MAX).")]
         [Min(0f)] public float MaxInnerSteerDegrees;
 
