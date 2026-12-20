@@ -74,16 +74,17 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheCrate_IsInFrontOfHer_UnlessSheFacesAway()
+        public void TheCrate_IsInFrontOfHer_OnlyWhenSheFacesTheCamera()
         {
             var def = ScriptableObject.CreateInstance<NpcPotDayDef>();
             try
             {
                 Assert.That(NpcPotLandingWalk.CrateBehind(def, 0f), Is.True, "facing north (away): behind her");
                 Assert.That(NpcPotLandingWalk.CrateBehind(def, 30f), Is.True, "facing north-east: behind her");
-                Assert.That(NpcPotLandingWalk.CrateBehind(def, 90f), Is.False, "side on: in front");
+                Assert.That(NpcPotLandingWalk.CrateBehind(def, 90f), Is.True, "side on: behind her near arm, not over her");
                 Assert.That(NpcPotLandingWalk.CrateBehind(def, 180f), Is.False, "facing the camera: in front");
-                Assert.That(NpcPotLandingWalk.CrateBehind(def, 270f), Is.False, "side on: in front");
+                Assert.That(NpcPotLandingWalk.CrateBehind(def, 270f), Is.True, "side on, walking up the wharf: behind her near arm, not over her");
+                Assert.That(NpcPotLandingWalk.CrateBehind(def, 135f), Is.False, "facing the camera, quartering: in front");
                 Vector2 south = NpcPotLandingWalk.CrateHeldOffset(def, 180f);
                 Vector2 north = NpcPotLandingWalk.CrateHeldOffset(def, 0f);
                 Assert.That(south.y, Is.LessThan(north.y), "held ahead of her along the way she faces");

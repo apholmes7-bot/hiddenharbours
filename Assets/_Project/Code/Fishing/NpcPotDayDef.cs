@@ -366,13 +366,14 @@ namespace HiddenHarbours.Fishing
         public Vector2 CrateCarryOffsetMeters = new Vector2(0f, 0.3f);
 
         [Tooltip("How far in front of her the crate is held, metres along the way she faces. It is drawn in front of " +
-                 "her when she faces the camera or side on, and behind her (her back hides it) when she faces away, " +
-                 "on the ladder too.")]
+                 "her when she faces the camera, and behind her when she faces away or walks side on (her back or her " +
+                 "near arm hides it, its front edge shows ahead of her), on the ladder too.")]
         [Min(0f)] public float CrateCarryAheadMeters = 0.25f;
 
         [Tooltip("Degrees either side of straight away from the camera (north) inside which she counts as facing " +
-                 "away, so the crate she holds is drawn behind her.")]
-        [Range(0f, 90f)] public float CrateBehindWithinDegrees = 60f;
+                 "away, so the crate she holds is drawn behind her. Past 90 side on counts too: drawn in front, a side-on " +
+                 "crate covers her whole figure.")]
+        [Range(0f, 180f)] public float CrateBehindWithinDegrees = 100f;
 
         [Tooltip("Where the crates go down, metres from the end of the route.")]
         public Vector2 CounterCrateOffsetMeters = new Vector2(0f, 0.5f);
