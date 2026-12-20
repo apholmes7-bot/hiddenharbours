@@ -1,0 +1,65 @@
+using System.IO;
+using HiddenHarbours.Core;
+using HiddenHarbours.Tools.RigBaking;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+namespace HiddenHarbours.Tests.RigBaking
+{
+    public class WeatherOutfitTests
+    {
+        [Test]
+        public void OrdinaryBakePixelsUnchangedByKit()
+        {
+            using var host = RigScriptHostFactory.Create();
+            CharacterSkinExtractor.Load9ForSkins(host, CharacterRigKit.Rig12);
+            host.Execute(@"function ordinary(key) {
+                const r = CharacterIso12;
+                return [0,2,4,6].map(dir => r.render({build:key,dir:dir,clip:'walk',frame:2}).rgba);
+            }
+            var original = {};");
+            foreach (string key in CharacterOutfits.Rig12VillagerKeys)
+                host.Execute($"original.{key}=ordinary('{key}');");
+            host.Execute(File.ReadAllText(CharacterSkinAssetBaker.WeatherKit));
+            host.Execute("CharacterIso12.clearCache();");
+            foreach (string key in CharacterOutfits.Rig12VillagerKeys)
+                Assert.IsTrue(host.EvaluateBool($"ordinary('{key}').every((a,i)=>a.every((v,j)=>v===original.{key}[i][j]))"), key);
+        }
+
+        [TestCase("winter")]
+        public void EveryBindFitsEveryClip(string weather)
+        {
+            foreach (string key in CharacterOutfits.Rig12VillagerKeys)
+            {
+                var def = AssetDatabase.LoadAssetAtPath<CharacterAttireDef>(
+                    $"Assets/_Project/Data/Characters/Weather/{key}_{weather}.asset");
+                Assert.IsNotNull(def, key);
+                var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(
+                    CharacterSkinAssetBaker.VariantPathFor(CharacterRigKit.Rig12, key));
+                Assert.AreSame(skin, def.Wearer);
+                Assert.IsTrue(skin.IsUsable());
+                Mesh bind = def.BindMesh;
+                CollectionAssert.AreEqual(skin.BindMesh.bindposes, bind.bindposes, key);
+                var vertices = bind.vertices;
+                var normals = bind.normals;
+                var weights = bind.boneWeights;
+                var posed = new Vector3[vertices.Length];
+                var directions = new Vector3[vertices.Length];
+                var world = new Matrix4x4[skin.BoneCount];
+                var matrices = new Matrix4x4[world.Length];
+                var inverse = bind.bindposes;
+                foreach (var clip in skin.Clips)
+                {
+                    Assert.IsTrue(clip.KeysWellFormed(world.Length), clip.StateKey);
+                    CharacterSkinPose.ComposeWorld(clip, clip.FrameCount / 2, skin.Bones, world);
+                    for (int i = 0; i < world.Length; ++i) matrices[i] = world[i] * inverse[i];
+                    CharacterSkinPose.Skin(matrices, weights, vertices, normals, posed, directions);
+                    foreach (var v in posed)
+                        if (!float.IsFinite(v.sqrMagnitude)) Assert.Fail($"{key} {clip.StateKey}");
+                }
+                TestContext.WriteLine($"{key} {weather} {skin.Clips.Length} clips");
+            }
+        }
+    }
+}
