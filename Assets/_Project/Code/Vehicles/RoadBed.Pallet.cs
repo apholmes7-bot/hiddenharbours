@@ -53,7 +53,11 @@ namespace HiddenHarbours.Vehicles
                 if (!ReferenceEquals(occupants, _slots)) ReleaseSlot();
                 _slots = occupants;
                 _index = occupants.Claim(this);
-                if (_index >= 0) occupants.Set(_index, this, Slot.Anchor, true);
+                // Test depth at the near edge. At the centre the floor itself clips half the pallet.
+                Vector2 near = ForkMath.Rotate(Vector2.down, -Heading);
+                Vector2 half = Pallet.Shape.HalfExtents;
+                Vector3 edge = new Vector3(Mathf.Sign(near.x) * half.x, Mathf.Sign(near.y) * half.y);
+                if (_index >= 0) occupants.Set(_index, this, Slot.Anchor + edge, true);
             }
             Pallet.SetPose(ForkMath.ToWorld(transform.position, Heading, Slot.Anchor),
                 Heading + _localBearing, Slot.Anchor.z);

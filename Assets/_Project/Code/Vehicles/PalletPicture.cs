@@ -98,7 +98,7 @@ namespace HiddenHarbours.Vehicles
             _child.SetPositionAndRotation(at, Quaternion.identity);
 
             int order = carried ? _view.LoadSortingOrder : PalletLook.OrderAt(ground.y);
-            bool onBed = carried && _pallet.Support == LoadSupportKind.VehicleBed;
+            bool onBed = carried && _pallet.Bed != null;
             if (onBed) order++;
             if (order != _order)
             {
