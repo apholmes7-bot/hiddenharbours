@@ -99,6 +99,7 @@ namespace HiddenHarbours.Tests.PlayMode
                             double start = up ? Find(plan, NpcLandingStep.SettingAtRail, false)
                                 : Find(plan, NpcLandingStep.WalkingBack, true);
                             float duration = def.LadderSeconds + (up ? def.CrateSetDownSeconds + def.CrateLiftSeconds : 0);
+                            bool stoodOnCap = false, usedRungs = false;
                             for (int i = 0; i <= duration * 4; i++)
                             {
                                 double t = start + i * .25;
@@ -106,10 +107,17 @@ namespace HiddenHarbours.Tests.PlayMode
                                 yield return Settle();
                                 var sampleAt = plan.MomentAt(t);
                                 bool ashore = sampleAt.Ashore;
-                                if (sampleAt.OnLadder && up)
+                                if (sampleAt.OnLadder)
                                 {
                                     Assert.IsFalse(walk.InHands.enabled);
-                                    Assert.IsTrue(walk.AtLadderTop.enabled);
+                                    Assert.AreEqual(up, walk.AtLadderTop.enabled);
+                                    Assert.IsFalse(boats.DeckOf(DefId).InHand.enabled);
+                                    if (walk.CrossingStage == WashboardCrossing.Stage.Grip) stoodOnCap = true;
+                                    if (walk.CrossingStage == WashboardCrossing.Stage.Rungs)
+                                    {
+                                        Assert.AreEqual(up, stoodOnCap);
+                                        usedRungs = true;
+                                    }
                                     Debug.Log($"[crossing] {level} {up} {i} {walk.CrossingStage} {walk.RungLoops} {walk.Position}");
                                     Assert.IsTrue(walk.CrossingStage.HasValue);
                                 }
@@ -117,6 +125,8 @@ namespace HiddenHarbours.Tests.PlayMode
                                     ashore ? walk.Position : (Vector2)skipper.transform.position,
                                     ashore ? walk.FigureCharacter.GetComponent<CharacterFigurePresenter>() : presenter);
                             }
+                            Assert.IsTrue(stoodOnCap);
+                            Assert.AreEqual(level < 2.2f, usedRungs);
                         }
                     }
                 }

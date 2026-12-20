@@ -50,7 +50,28 @@ namespace HiddenHarbours.Boats
             return true;
         }
 
-        public Stage Sample(float seconds, Transform pose, Vector2 wharf,
+        // Reverse the geometry, but play the authored downward clips forward.
+        public Stage Sample(float seconds, Transform pose, Vector2 wharf, bool descending,
+                            out Vector2 feet, out CharacterClip clip, out float progress)
+        {
+            var stage = SampleUp(descending ? Duration - seconds : seconds, pose, wharf,
+                                 out feet, out clip, out progress);
+            if (!descending) return stage;
+            if (clip == CharacterClip.LadderUp)
+            {
+                clip = CharacterClip.LadderDown;
+                float elapsed = Mathf.Clamp(seconds - WharfSeconds, 0, ClimbSeconds);
+                progress = Mathf.Repeat(Loops * (elapsed / ClimbSeconds), 1f);
+            }
+            else
+            {
+                clip = CharacterClip.BoardDown;
+                progress = 1f - progress;
+            }
+            return stage;
+        }
+
+        private Stage SampleUp(float seconds, Transform pose, Vector2 wharf,
                             out Vector2 feet, out CharacterClip clip, out float progress)
         {
             float t = Mathf.Clamp(seconds, 0f, Duration);

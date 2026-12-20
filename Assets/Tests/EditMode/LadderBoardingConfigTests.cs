@@ -151,7 +151,7 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase(-2.2f)]
         [TestCase(0f)]
         [TestCase(2.2f)]
-        public void Fundy_StepsOntoThePortCapBeforeUsingAnyRungs(float water)
+        public void Fundy_VisitsThePortCapBetweenSoleAndRungsBothWays(float water)
         {
             var visual = AssetDatabase.LoadAssetAtPath<BoatHullDef>(
                 "Assets/_Project/Data/Boats/LobsterStandardOpenFundy.asset").Visual;
@@ -164,6 +164,12 @@ namespace HiddenHarbours.Tests.EditMode
             float gap = Mathf.Max(0, ladder.TopElevationMeters - water - height + visual.HullMesh.RestingDraftMeters);
             Assert.AreEqual(gap / ladder.RungMetres, path.Loops * 2, .0001f);
             Assert.AreEqual(water == 2.2f, path.ClimbSeconds == 0);
+            foreach (bool descending in new[] { false, true })
+                CheckOrder(path, height, gap, ladder, descending);
+        }
+
+        private static void CheckOrder(WashboardCrossing path, float height, float gap, Pier ladder, bool descending)
+        {
             var rig = new GameObject("Test port rail");
             try
             {
@@ -171,11 +177,14 @@ namespace HiddenHarbours.Tests.EditMode
                 var stages = new List<WashboardCrossing.Stage>();
                 for (int i = 0; i <= 1000; i++)
                 {
-                    var stage = path.Sample(i * path.Duration / 1000, rig.transform, ladder.WorldPosition,
+                    var stage = path.Sample(i * path.Duration / 1000, rig.transform, ladder.WorldPosition, descending,
                         out var feet, out var clip, out _);
                     if (stages.Count == 0 || stages[stages.Count - 1] != stage) stages.Add(stage);
                     if (stage == WashboardCrossing.Stage.Grip) Assert.AreEqual(height, feet.y, .0001f);
-                    if (gap == 0) Assert.AreNotEqual(CharacterClip.LadderUp, clip);
+                    if (gap == 0) Assert.AreEqual(descending ? CharacterClip.BoardDown : CharacterClip.Board, clip);
+                    if (stage == WashboardCrossing.Stage.Rungs)
+                        Assert.AreEqual(descending ? CharacterClip.LadderDown : CharacterClip.LadderUp, clip);
+                    if (i == (descending ? 1000 : 0)) Assert.AreEqual(path.Sole.z, feet.y, .0001f);
                 }
                 var expected = new List<WashboardCrossing.Stage>
                     { WashboardCrossing.Stage.Step, WashboardCrossing.Stage.Grip, WashboardCrossing.Stage.Transfer };
@@ -184,6 +193,7 @@ namespace HiddenHarbours.Tests.EditMode
                     expected.Add(WashboardCrossing.Stage.Rungs);
                     expected.Add(WashboardCrossing.Stage.Wharf);
                 }
+                if (descending) expected.Reverse();
                 CollectionAssert.AreEqual(expected, stages);
             }
             finally { Object.DestroyImmediate(rig); }

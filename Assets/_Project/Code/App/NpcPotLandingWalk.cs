@@ -168,11 +168,11 @@ namespace HiddenHarbours.App
                 {
                     Vector2 top = _def.LandingRoute[0];
                     bool up = Step == NpcLandingStep.Climbing;
-                    if (up && TryCrossing(top, now, out var path))
+                    if (TryCrossing(top, now, out var path))
                     {
                         // Preserve the landing timetable and crate handoff, scaling the internal beats
                         // together to fit this load's reserved LadderSeconds.
-                        CrossingStage = path.Sample(moment.Step01 * path.Duration, _mesh.PosedMesh, top,
+                        CrossingStage = path.Sample(moment.Step01 * path.Duration, _mesh.PosedMesh, top, !up,
                             out at, out _clip, out _ladderProgress);
                         heading = path.Heading;
                         RungLoops = path.Loops;
