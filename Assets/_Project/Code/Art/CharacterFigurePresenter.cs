@@ -711,6 +711,13 @@ namespace HiddenHarbours.Art
                 Stop(Refusal.PoseRefused);
                 return;
             }
+            // SetAshoreStepMetres above resets the local offset on every sample.
+            if (driven && stand is ICharacterFigureAshoreClipStand crossing && crossing.ForegroundAgainst is Renderer hull)
+            {
+                var mesh = _ashoreFigure.FacetRenderer;
+                float shift = hull.bounds.min.z - mesh.bounds.max.z - 1f / skin.PxPerMetre;
+                if (shift < 0f) mesh.transform.position += Vector3.forward * shift;
+            }
             PlaceLoad(load, _ashoreFigure);
             AshoreYawDegrees = yaw;
             // Her footfalls, on the frames this figure plants a foot (a driven move scrubs the same clip, so its

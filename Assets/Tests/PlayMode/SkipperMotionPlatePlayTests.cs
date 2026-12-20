@@ -104,7 +104,15 @@ namespace HiddenHarbours.Tests.PlayMode
                                 double t = start + i * .25;
                                 clock.SeekTo(t);
                                 yield return Settle();
-                                bool ashore = plan.MomentAt(t).Ashore;
+                                var sampleAt = plan.MomentAt(t);
+                                bool ashore = sampleAt.Ashore;
+                                if (sampleAt.OnLadder && up)
+                                {
+                                    Assert.IsFalse(walk.InHands.enabled);
+                                    Assert.IsTrue(walk.AtLadderTop.enabled);
+                                    Debug.Log($"[crossing] {level} {up} {i} {walk.CrossingStage} {walk.RungLoops} {walk.Position}");
+                                    Assert.IsTrue(walk.CrossingStage.HasValue);
+                                }
                                 Grab($"skipper-{Tide(level)}-{(up ? "up" : "down")}", i,
                                     ashore ? walk.Position : (Vector2)skipper.transform.position,
                                     ashore ? walk.FigureCharacter.GetComponent<CharacterFigurePresenter>() : presenter);

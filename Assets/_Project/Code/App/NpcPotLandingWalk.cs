@@ -1,5 +1,6 @@
 using UnityEngine;
 using HiddenHarbours.Core;
+using HiddenHarbours.Boats;
 using HiddenHarbours.Fishing;
 
 namespace HiddenHarbours.App
@@ -29,6 +30,14 @@ namespace HiddenHarbours.App
         private bool _aboardHidden;
         private bool _onLadder;
         private float _ladderProgress;
+        private CharacterClip _clip;
+        private readonly MooredBoat _boat;
+        private readonly IHullTideRide _ride;
+        private IHullMeshRenderer _mesh;
+        private Renderer _rail;
+        public Renderer ForegroundAgainst { get; private set; }
+        public WashboardCrossing.Stage? CrossingStage { get; private set; }
+        public float RungLoops { get; private set; }
 
         public IsoCharacterSprite FigureCharacter => _iso;
         public Transform FigureHull => null;
@@ -38,7 +47,7 @@ namespace HiddenHarbours.App
 
         public bool TryGetFigureClip(out CharacterClip clip, out float progress)
         {
-            clip = Step == NpcLandingStep.Climbing ? CharacterClip.LadderUp : CharacterClip.LadderDown;
+            clip = _clip;
             progress = _ladderProgress;
             return _onLadder;
         }
@@ -64,6 +73,11 @@ namespace HiddenHarbours.App
             _def = def;
             _aboard = aboard;
             _hull = hull;
+            if (hull != null)
+            {
+                _boat = hull.GetComponent<MooredBoat>();
+                _ride = hull.GetComponent<IHullTideRide>();
+            }
             _root = new GameObject("NpcPotLanding_" + def.Id);
             _root.transform.SetParent(parent, worldPositionStays: true);
 
@@ -138,6 +152,10 @@ namespace HiddenHarbours.App
             bool ashore = landingNow && moment.Ashore;
             _onLadder = ashore && moment.OnLadder;
             _ladderProgress = moment.Step01;
+            _clip = Step == NpcLandingStep.Climbing ? CharacterClip.LadderUp : CharacterClip.LadderDown;
+            ForegroundAgainst = null;
+            CrossingStage = null;
+            RungLoops = 0f;
             AtLadderTop.enabled = _onLadder && moment.WharfCrate >= 0 && AtLadderTop.sprite != null;
             _iso.HoldSpeed(ashore ? moment.Velocity.magnitude : 0f);
 
@@ -145,18 +163,29 @@ namespace HiddenHarbours.App
             if (ashore)
             {
                 Vector2 at = moment.Position;
+                float heading = Mathf.Repeat(moment.HeadingDegrees, 360f);
                 if (moment.OnLadder && _hull != null && _def.LandingRoute.Length > 0)
                 {
-                    // The foot of the ladder is her rail where the hull is drawn (she rides the tide); the
-                    // top is the wharf. Her hands are free in both directions.
-                    Vector2 foot = _hull.TransformPoint(new Vector3(_def.StepAshoreLocalMeters.x, _def.StepAshoreLocalMeters.y, 0f));
                     Vector2 top = _def.LandingRoute[0];
-                    at = moment.Step == NpcLandingStep.Climbing ? Vector2.Lerp(foot, top, moment.Step01)
-                                                               : Vector2.Lerp(top, foot, moment.Step01);
+                    bool up = Step == NpcLandingStep.Climbing;
+                    if (up && TryCrossing(top, now, out var path))
+                    {
+                        // Preserve the landing timetable and crate handoff, scaling the internal beats
+                        // together to fit this load's reserved LadderSeconds.
+                        CrossingStage = path.Sample(moment.Step01 * path.Duration, _mesh.PosedMesh, top,
+                            out at, out _clip, out _ladderProgress);
+                        heading = path.Heading;
+                        RungLoops = path.Loops;
+                        ForegroundAgainst = _rail;
+                    }
+                    else
+                    {
+                        Vector2 foot = _hull.TransformPoint(_def.StepAshoreLocalMeters);
+                        at = Vector2.Lerp(foot, top, up ? moment.Step01 : 1f - moment.Step01);
+                    }
                 }
                 Vector3 p = _figure.position;
                 _figure.position = new Vector3(at.x, at.y, p.z);
-                float heading = Mathf.Repeat(moment.HeadingDegrees, 360f);
                 _iso.HoldHeading(heading);
                 _body.sortingOrder = OrderAt(at.y);
                 bool holding = moment.Crate >= 0 && _inHands.sprite != null;
@@ -175,6 +204,23 @@ namespace HiddenHarbours.App
                 bool down = landing != null && landing.AtCounterAt(now, g) > 0 && _atCounter[g].sprite != null;
                 if (_atCounter[g].enabled != down) _atCounter[g].enabled = down;
             }
+        }
+
+        private bool TryCrossing(Vector2 top, double now, out WashboardCrossing path)
+        {
+            path = default;
+            if (_boat == null || !BoardingLadders.TryFindNearestNow(top,
+                GameServices.LadderBoarding.LadderReachMetres, out var ladder)) return false;
+            if (_mesh == null || _rail == null)
+            {
+                _mesh = _hull.GetComponentInChildren<IHullMeshRenderer>();
+                if (_mesh?.PosedMesh == null) return false;
+                _rail = _mesh.PosedMesh.GetComponent<MeshRenderer>();
+            }
+            float waterline = _ride?.WaterlineNow() ?? GameServices.Environment?.WaterLevelAt(now) ?? 0f;
+            float shoreSeconds = Vector2.Distance(ladder.WorldPosition, top) / _def.LandingWalkSpeed;
+            return WashboardCrossing.TryCreate(_boat.Visual, _def.StepAshoreLocalMeters, waterline, ladder,
+                out path, shoreSeconds);
         }
 
         private void ShowAboard(bool show)

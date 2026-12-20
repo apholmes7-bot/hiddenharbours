@@ -1,9 +1,11 @@
 using System.IO;
+using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using HiddenHarbours.Core;
+using HiddenHarbours.Boats;
 
 namespace HiddenHarbours.Tests.EditMode
 {
@@ -83,6 +85,8 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(code.StandoffMetres, shipped.StandoffMetres, 1e-4f);
             Assert.AreEqual(code.ClimbLoopSeconds, shipped.ClimbLoopSeconds, 1e-4f);
             Assert.AreEqual(code.TransitionSeconds, shipped.TransitionSeconds, 1e-4f);
+            Assert.AreEqual(code.WashboardStepSeconds, shipped.WashboardStepSeconds);
+            Assert.AreEqual(code.WashboardGripSeconds, shipped.WashboardGripSeconds);
         }
 
         /// <summary>The guard-rail: whatever the owner tunes it to, it must still describe a climb that
@@ -132,6 +136,57 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(1.2f, LadderBoardingSettings.Default.BoardClampMetres, 1e-4f,
                 "we ship the character rig's generous 1.2 m so a step aboard survives the top of the " +
                 "tide; 0.55 is the one-number swap to the wharf rig's stricter rule");
+        }
+
+        private sealed class Pier : IBoardingLadder
+        {
+            public string Id => "test.pier";
+            public Vector2 WorldPosition => Vector2.up * 6;
+            public float TopElevationMeters => 3.4f;
+            public float FaceHeadingDegrees => 180;
+            public float RungMetres => LadderBoardingMath.RigRungMetres;
+            public float StandoffMetres => LadderBoardingMath.RigStandoffMetres;
+        }
+
+        [TestCase(-2.2f)]
+        [TestCase(0f)]
+        [TestCase(2.2f)]
+        public void Fundy_StepsOntoThePortCapBeforeUsingAnyRungs(float water)
+        {
+            var visual = AssetDatabase.LoadAssetAtPath<BoatHullDef>(
+                "Assets/_Project/Data/Boats/LobsterStandardOpenFundy.asset").Visual;
+            var ladder = new Pier();
+            Assert.IsTrue(WashboardCrossing.TryCreate(visual, new Vector2(-1.5f, 0f), water, ladder, out var path));
+            var side = System.Array.Find(visual.Deck.Areas, a => a.Id == "washboard_port");
+            Assert.IsTrue(DeckAreaMath.Contains(side, path.Cap));
+            float height = DeckAreaMath.HeightAt(side.HeightPlane, path.Cap);
+            Assert.AreEqual(height, path.Cap.z, .0001f);
+            float gap = Mathf.Max(0, ladder.TopElevationMeters - water - height + visual.HullMesh.RestingDraftMeters);
+            Assert.AreEqual(gap / ladder.RungMetres, path.Loops * 2, .0001f);
+            Assert.AreEqual(water == 2.2f, path.ClimbSeconds == 0);
+            var rig = new GameObject("Test port rail");
+            try
+            {
+                rig.transform.rotation = Quaternion.Euler(-90, 0, 0);
+                var stages = new List<WashboardCrossing.Stage>();
+                for (int i = 0; i <= 1000; i++)
+                {
+                    var stage = path.Sample(i * path.Duration / 1000, rig.transform, ladder.WorldPosition,
+                        out var feet, out var clip, out _);
+                    if (stages.Count == 0 || stages[stages.Count - 1] != stage) stages.Add(stage);
+                    if (stage == WashboardCrossing.Stage.Grip) Assert.AreEqual(height, feet.y, .0001f);
+                    if (gap == 0) Assert.AreNotEqual(CharacterClip.LadderUp, clip);
+                }
+                var expected = new List<WashboardCrossing.Stage>
+                    { WashboardCrossing.Stage.Step, WashboardCrossing.Stage.Grip, WashboardCrossing.Stage.Transfer };
+                if (gap > 0)
+                {
+                    expected.Add(WashboardCrossing.Stage.Rungs);
+                    expected.Add(WashboardCrossing.Stage.Wharf);
+                }
+                CollectionAssert.AreEqual(expected, stages);
+            }
+            finally { Object.DestroyImmediate(rig); }
         }
     }
 }
