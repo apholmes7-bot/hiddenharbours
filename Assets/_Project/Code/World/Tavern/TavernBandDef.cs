@@ -63,6 +63,11 @@ namespace HiddenHarbours.World
                  "(as StageArea). Every dance spot is inside it.")]
         public Rect DanceFloor;
 
+        [Tooltip("The way the couples travel round the dance floor while the band plays: the oval, the hold between " +
+                 "partners, the lap's length, the pace through the turns and the ease on and off it. Kept inside the " +
+                 "floor by a content test.")]
+        public TavernDanceCircuit Circuit;
+
         [Tooltip("The line-up: one part per instrument.")]
         public NpcBandActivityDef[] Players = System.Array.Empty<NpcBandActivityDef>();
 
