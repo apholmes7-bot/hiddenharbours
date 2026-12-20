@@ -244,7 +244,11 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("col.rgb = lerp(col.rgb, stormFoam, stormSheet * stormJoin * _FoamColor.a);", code);
             // join 0 is the older tint, bit-exact.
             StringAssert.Contains("if (_FoamSheetStorm.x <= 0.001)", code);
-            StringAssert.Contains("col.rgb += StormFoamLanes(worldXY, dt, t);", code);
+            // The hull footprint (water merge): both storm-lane reads are multiplied by HullFootprintKeep, which is
+            // exactly 1 while _HHHullFootprintCount is unset (no hull published), so join 0 stays the older tint.
+            StringAssert.Contains("col.rgb += StormFoamLanes(worldXY, dt, t) * HullFootprintKeep(worldXY);", code);
+            StringAssert.Contains("float stormAmount = StormFoamLaneAmount(worldXY, dt, t) * HullFootprintKeep(worldXY);", code);
+            StringAssert.Contains("if (_HHHullFootprintCount < 0.5) return keep;", code);
         }
 
         [Test]

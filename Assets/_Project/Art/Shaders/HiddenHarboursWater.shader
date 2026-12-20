@@ -1907,6 +1907,40 @@ Shader "HiddenHarbours/Water"
             float4 _HHWakeLiftRoot[HH_WAKE_LIFT_MAX];
             float4 _HHWakeLiftShape[HH_WAKE_LIFT_MAX];
 
+            // ---- THE SEA'S FOAM PARTS ROUND A HULL - globals, published by HullFootprintRegistry (Art) ------
+            // Each live hull's waterline as an ellipse on the ground plane foam is laid in:
+            //   _HHHullFootprintA[i] : xy = her middle (world m), z = the clear band (m, from
+            //                          HullFoamSettings.LaneClearMeters), w = z plus the soft edge
+            //                          (LaneClearSoftMeters); w 0 = an unused slot.
+            //   _HHHullFootprintB[i] : the 2x2 inverse frame, row 0 in xy and row 1 in zw, taking a ground
+            //                          offset from her middle to her waterline ellipse's unit frame.
+            //   _HHHullFootprintCount: live slots. UNSET reads as 0: no hull anywhere, nothing parts.
+            // HH_HULL_FOOTPRINT_MAX is pinned to HullFootprintRegistry.MaxHulls (compile-time unroll).
+            #define HH_HULL_FOOTPRINT_MAX 8
+            float4 _HHHullFootprintA[HH_HULL_FOOTPRINT_MAX];
+            float4 _HHHullFootprintB[HH_HULL_FOOTPRINT_MAX];
+            float  _HHHullFootprintCount;
+
+            // How much of the sea's drawn foam survives at a ground point: 0 within the clear band of a
+            // hull's waterline (measured out along the line from her middle, |d|(1 - 1/r)), back to 1 at
+            // the soft edge. HullFootprintRegistry.Keep is the C# twin.
+            float HullFootprintKeep(float2 p)
+            {
+                float keep = 1.0;
+                if (_HHHullFootprintCount < 0.5) return keep;
+                [unroll] for (int i = 0; i < HH_HULL_FOOTPRINT_MAX; i++)
+                {
+                    float4 a = _HHHullFootprintA[i];
+                    float4 b = _HHHullFootprintB[i];
+                    float2 d = p - a.xy;
+                    float r = length(float2(dot(b.xy, d), dot(b.zw, d)));
+                    float outside = length(d) * (1.0 - 1.0 / max(r, 1e-4));
+                    float s = saturate((outside - a.z) / max(a.w - a.z, 1e-4));
+                    keep *= a.w > 0.0 ? s * s * (3.0 - 2.0 * s) : 1.0;
+                }
+                return keep;
+            }
+
             // ---- REAL WAVES FROM HULLS — globals, published by HullWaveBridge (Core HullWaveField) ---------
             // Every hull making way lays wave sources at her stern and her bow; each is a ring of crests
             // spreading from where it was laid. Aged on the CPU in double, so only small numbers arrive:
@@ -10467,10 +10501,10 @@ Shader "HiddenHarbours/Water"
                 // threshold and bands, and walks the one colour ramp at that age. _FoamSheetStorm.x = 0 is
                 // the older faint additive tint, bit-exact.
                 if (_FoamSheetStorm.x <= 0.001)
-                    col.rgb += StormFoamLanes(worldXY, dt, t);
+                    col.rgb += StormFoamLanes(worldXY, dt, t) * HullFootprintKeep(worldXY);
                 else
                 {
-                    float stormAmount = StormFoamLaneAmount(worldXY, dt, t);
+                    float stormAmount = StormFoamLaneAmount(worldXY, dt, t) * HullFootprintKeep(worldXY);
                     float stormJoin = saturate(_FoamSheetStorm.x);
                     col.rgb += _FoamColor.rgb * stormAmount * 0.25 * (1.0 - stormJoin);
                     if (stormAmount > 0.0)
