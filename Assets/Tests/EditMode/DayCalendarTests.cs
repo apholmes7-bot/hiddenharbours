@@ -14,6 +14,22 @@ namespace HiddenHarbours.Tests.EditMode
     public class DayCalendarTests
     {
         [Test]
+        public void MidwinterRepeatsWithoutChangingTheSummerStart()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");
+            Assert.That(config.StartSeason, Is.EqualTo(Season.HighSummer));
+            Assert.That(config.StartDayOfSeason, Is.EqualTo(1));
+            for (int day = 0; day < 8 * config.DaysPerSeason; ++day)
+            {
+                var date = GameCalendar.AtDay(day, config.DaysPerSeason, config.StartDayOfYear);
+                int winterDay = day % 112 - 56 + 1;
+                Assert.AreEqual(winterDay >= 10 && winterDay <= 18,
+                    config.IsFestive(date.Season, date.DayOfSeason), $"elapsed day {day}");
+            }
+            Assert.False(config.IsFestive(Season.HardWinter, 0));
+        }
+
+        [Test]
         public void PlateDatesFollowEverySeasonBoundary(
             [Values(Season.EarlySpring, Season.HighSummer, Season.TheTurn, Season.HardWinter)] Season season,
             [Values(1, 7, 28)] int daysPerSeason,

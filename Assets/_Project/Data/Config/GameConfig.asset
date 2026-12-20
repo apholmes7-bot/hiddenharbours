@@ -31,6 +31,8 @@ MonoBehaviour:
   StartDayOfSeason: 1
   DaysPerWeek: 7
   DaysPerSeason: 28
+  FestiveStartDay: 10
+  FestiveEndDay: 18
   MarketDayIndex: 4
   InteractChooserEnabled: 1
   InteractChooserMaxPriority: 0
