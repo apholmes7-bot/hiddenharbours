@@ -21,8 +21,9 @@ namespace HiddenHarbours.Tests.PlayMode
     /// he lifts his bucket and walks home; at the game's zoom and closer; a game-speed run for a clip; and stills of
     /// Raymond in his yard hour and at the dig. Also checks, in play, that the two figures are never within a body width
     /// of each other while both are there. GPU and explicit request only (<c>-raymondDigsPlates &lt;folder&gt;</c>).
+    /// Add <c>-rig12SkinPairs</c> in the editor for matched rig 10/12 stills and the stepped distance log.
     /// </summary>
-    public class RaymondDigsPlatePlayTests
+    public partial class RaymondDigsPlatePlayTests
     {
         const string Region = "StPeters";
         const string JuniorId = "routine.junior_poirier";
@@ -40,6 +41,7 @@ namespace HiddenHarbours.Tests.PlayMode
         ISaveService _previousSave;
         IMusicClock _previousMusic;
         bool _loaded;
+        bool _skinPairs;
         Behaviour _lens;
         int _refX, _refY;
         bool _lensEnabled;
@@ -149,6 +151,10 @@ namespace HiddenHarbours.Tests.PlayMode
             float aFrom = arrive - 12f / perHour, aUntil = arrive + 28f / perHour;
             float dFrom = (arrive + leave) * 0.5f, dUntil = dFrom + 30f / perHour;
             float lFrom = leave - 24f / perHour, lUntil = leave + 14f / perHour;
+#if UNITY_EDITOR
+            _skinPairs = Array.IndexOf(System.Environment.GetCommandLineArgs(), "-rig12SkinPairs") >= 0;
+            if (_skinPairs) yield return CompareSkins(output, dFrom + 3f / perHour, raymond);
+#endif
             foreach ((string name, float from, float until) in new[] { ("arrive", aFrom, aUntil), ("dig", dFrom, dUntil), ("leave", lFrom, lUntil) })
             {
                 yield return Lens(1f);
@@ -156,16 +162,19 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return Lens(0.5f);
                 yield return Stepped(output, name + "-near", 0, from, until, at, junior, raymond, report);
             }
-            // A game-speed run for the clip: the last of the digging, the lift and the walk away.
-            yield return Lens(0.5f);
-            yield return Running(output, "clip-near", 0, leave - 30f / perHour, leave + 10f / perHour, at, junior, raymond, report);
+            if (!_skinPairs)
+            {
+                // A game-speed run for the clip: the last of the digging, the lift and the walk away.
+                yield return Lens(0.5f);
+                yield return Running(output, "clip-near", 0, leave - 30f / perHour, leave + 10f / perHour, at, junior, raymond, report);
 
-            // Stills of Raymond: his yard hour (what his afternoon was all through before), and at the dig.
-            yield return Lens(0.35f);
-            Vector2 yardLook = yard.Position + new Vector2(0f, 0.6f);
-            yield return Stepped(output, "still-yard", 0, 13.5f, 13.5f, yardLook, junior, raymond, report);
-            Vector2 raymondLook = beside.Position + new Vector2(0.4f, 0.6f);
-            yield return Stepped(output, "still-dig", 0, dFrom + 3f / perHour, dFrom + 9f / perHour, raymondLook, junior, raymond, report);
+                // Stills of Raymond: his yard hour (what his afternoon was all through before), and at the dig.
+                yield return Lens(0.35f);
+                Vector2 yardLook = yard.Position + new Vector2(0f, 0.6f);
+                yield return Stepped(output, "still-yard", 0, 13.5f, 13.5f, yardLook, junior, raymond, report);
+                Vector2 raymondLook = beside.Position + new Vector2(0.4f, 0.6f);
+                yield return Stepped(output, "still-dig", 0, dFrom + 3f / perHour, dFrom + 9f / perHour, raymondLook, junior, raymond, report);
+            }
 
             report.AppendFormat(CultureInfo.InvariantCulture, "closest the two came while both were on the flats: {0:F2} m\n", _closest);
             File.WriteAllText(Path.Combine(output, "raymond-digs-frames.txt"), report.ToString());
@@ -188,7 +197,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             _stage.Camera.transform.position = new Vector3(at.x, at.y, _stage.Camera.transform.position.z);
             string folder = Path.Combine(output, name);
-            Directory.CreateDirectory(folder);
+            if (!_skinPairs) Directory.CreateDirectory(folder);
             var clock = Clock();
             yield return Seek(day, from);
             double start = (day + from / 24.0) * clock.Config.SecondsPerDay;
@@ -233,11 +242,14 @@ namespace HiddenHarbours.Tests.PlayMode
 
         void Grab(string folder, int frame, string name, VillagerRoutine junior, VillagerRoutine raymond, StringBuilder report)
         {
-            var texture = new Texture2D(_stage.Width, _stage.Height, TextureFormat.RGBA32, false);
-            texture.LoadRawTextureData(_stage.Capture());
-            texture.Apply();
-            File.WriteAllBytes(Path.Combine(folder, $"{frame:000}.png"), texture.EncodeToPNG());
-            Object.DestroyImmediate(texture);
+            if (!_skinPairs)
+            {
+                var texture = new Texture2D(_stage.Width, _stage.Height, TextureFormat.RGBA32, false);
+                texture.LoadRawTextureData(_stage.Capture());
+                texture.Apply();
+                File.WriteAllBytes(Path.Combine(folder, $"{frame:000}.png"), texture.EncodeToPNG());
+                Object.DestroyImmediate(texture);
+            }
             var clock = Clock();
             report.AppendFormat(CultureInfo.InvariantCulture, "{0} {1:000} {2:F4}", name, frame, clock.HourOfDay);
             foreach ((string who, VillagerRoutine v) in new[] { ("J", junior), ("R", raymond) })
