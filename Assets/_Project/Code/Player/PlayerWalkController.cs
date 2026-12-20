@@ -454,6 +454,10 @@ namespace HiddenHarbours.Player
             // HasArt reads only serialized data, so this is safe whichever component's Awake runs first.
             var isoSkin = GetComponent<HiddenHarbours.Core.IsoCharacterSprite>();
             _isoSkinOwnsSprite = isoSkin != null && isoSkin.HasArt;
+            // Direct region starts can supply an iso walker without the persistent core's
+            // foot sort. Give it the same moving sort, leaving an authored writer alone.
+            if (isoSkin != null && !TryGetComponent<HiddenHarbours.Art.YSortSprite>(out _))
+                gameObject.AddComponent<HiddenHarbours.Art.YSortSprite>().Dynamic = true;
             // His sheet's footfalls are the player's own (heard clearly), not a passer-by's.
             if (isoSkin != null) isoSkin.Footfalls = FootfallSource.Player;
             _rb.gravityScale = 0f;
