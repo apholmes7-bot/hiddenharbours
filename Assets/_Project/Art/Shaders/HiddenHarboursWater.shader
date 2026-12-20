@@ -556,6 +556,7 @@ Shader "HiddenHarbours/Water"
         _SurfJoin          ("Surf joins: x shore reach m, y freshness variation, z deposit share, w lip overlap", Vector) = (0, 0, 0, 0)
         _SurfOverlap       ("Surf overlap: x trailing cut (0 off), y start behind lip, z full cut behind lip, w freshness recovery", Vector) = (0, 0, 0, 0)
         _SurfContrast      ("Beach surf: x deposit cut (0 off), y thin share, z crest cap, w front tear relief", Vector) = (0, 0, 0, 0)
+        _SurfUndertone ("Beach foam: x opening cut, y extra cut behind lip, z feather, w drain mix", Vector) = (0,0,0,0)
         _SurfArrivalCover  ("Incoming beach foam: minimum tone in the crest and new wash (0 off)", Range(0,1)) = 0
         _SurfBank          ("Bank foam: x seaward reach m (0 = off), y clear depth m, z lip width share, w lip and left foam cut", Vector) = (0, 0, 0, 0)
         _WashBend          ("Wash line bends: x alongshore reach m (0 = off), y thin turn, z cut turn, w thin cap", Vector) = (0, 0, 0, 0)
@@ -2245,6 +2246,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SurfOverlap;
                 float4 _SurfContrast;
                 float  _SurfArrivalCover;
+                float4 _SurfUndertone;
                 float4 _SurfBank;
                 float4 _WashBend;
                 float4 _WashHighWater;
@@ -9776,6 +9778,19 @@ Shader "HiddenHarbours/Water"
                     if (washThin > 0.001)
                         cover = WashSurfTone(cover, strength * lerp(1.0, saturate(_WashSheetOpacity), saturate(washOnSand)),
                                              strength * (washOnSand >= 0.5 ? saturate(_WashSheetOpacity) : 1.0));
+                    // Mid-tide: tone rounding and the lip floor used to fill each other's gaps.
+                    // Cut the two layers on the same churn, after rounding. The deposited
+                    // foam retains its own clock and openings. Leave sand and shallow bars alone.
+                    float brokenCover = 1.0;
+                    if (_SurfUndertone.x > 0.0 && surfShoreX >= _SurfJoin.x && surfBank <= 0.0
+                        && lipTravel > 0.0 && _SurfShoreOpen.y > 0.0)
+                    {
+                        float field = lerp(surfOpenField, drainField, saturate(_SurfUndertone.w));
+                        float cut = _SurfUndertone.x + _SurfUndertone.y * surfLipBehind;
+                        float edge = smoothstep(cut, cut + max(_SurfUndertone.z, 1e-4), field);
+                        brokenCover = lerp(1.0, edge, shoreSurf);
+                        cover *= brokenCover;
+                    }
                     float3 surfFoam = FoamAgedColor(lerp(surfAge01, washAge01, washThin), _SurfColor.rgb, _SurfAgeStrength, col.rgb);
                     col.rgb = lerp(col.rgb, surfFoam, cover * _SurfColor.a);
                     col.a   = max(col.a, cover * _SurfColor.a);
@@ -9877,6 +9892,7 @@ Shader "HiddenHarbours/Water"
                                 lip = min(lip, strength * (deposited >= 0.5 ? 0.0 : saturate(_SurfLipTones.w))); // Fixed midpoint of the freshness share, set by rounding to the nearest tone.
                         }
                     }
+                    lip *= brokenCover;
                     float3 lipFoam = FoamAgedColor(0.0, _SurfLipColor.rgb, _SurfAgeStrength, col.rgb);
                     col.rgb = lerp(col.rgb, lipFoam, lip * _SurfLipColor.a);
                     col.a   = max(col.a, lip * _SurfLipColor.a);

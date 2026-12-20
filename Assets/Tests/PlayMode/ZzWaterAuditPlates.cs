@@ -427,7 +427,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (!motion)
                 {
                     Freeze(true);
-                    yield return null; yield return null;
+                    yield return null; yield return null; yield return null;
                     if (x.ContainsKey("shadowlog")) ShadowLog(tag);
                     SaveFrozen(tag, x, boat);
                     // ab=_Prop:v/... (same form as set=): the same frozen moment again with those dials, so a
@@ -438,7 +438,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         bool dry = abs == "nowater";
                         _set = dry ? keep : ParseSet(new Dictionary<string, string> { { "set", abs } });
                         _noWater = dry || _noWater;
-                        for (int f = 0; f < 2; f++) { ApplySet(); yield return null; }
+                        for (int f = 0; f < 3; f++) { ApplySet(); yield return null; }
                         Save(tag + "-ab.png", null, tag + "-ab", boat);
                         _noWater = x.ContainsKey("nowater");
                         if (!dry) ClearSet();
@@ -453,7 +453,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         _follow.SetFraming(ZoomFor("closest"), 0f);
                         yield return Arrive();
                         Freeze(true);
-                        yield return null; yield return null;
+                        yield return null; yield return null; yield return null;
                         SaveFrozen(tag + "-closest", x, boat);
                         Freeze(false);
                     }

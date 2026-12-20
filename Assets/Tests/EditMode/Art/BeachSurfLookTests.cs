@@ -937,6 +937,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "interrupt the lip's straight back and close the dark channel over fresh deposits");
             StringAssert.Contains("\n    - _SurfArrivalCover: 0.1\n", mat,
                 "a faint floor under the incoming sheet: the 12-20 look found 0.47 laid a solid mid-tide band");
+            StringAssert.Contains("\n    - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}\n", mat);
             StringAssert.Contains("\n    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}\n", mat,
                 "separate the bright crest from the older wash without opening holes in the deposit");
             StringAssert.Contains("\n    - _SurfShoreAge: {r: 1, g: 0.3, b: 0.9, a: 1.5}\n", mat,
