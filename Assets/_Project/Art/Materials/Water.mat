@@ -68,6 +68,17 @@ Material:
     - _ArtGridSnap: 1
     - _CapAgeStrength: 1
     - _DepthBandDitherWin: 0.5
+    - _PondDepthSoftening: 0.75
+    - _PondShadowRelief: 0.56
+    - _PondShadowWeather: 3
+    - _CreekShadowKeep: 0.62
+    - _PondRainShadowKeep: 0.52
+    - _PondRainShadowReach: 0.1
+    - _PondTuftDensity: 0.52
+    - _PondTuftVariation: 1
+    - _CreekDepthSoftening: 0.75
+    - _CreekBankReach: 32
+    - _CreekBankLevel: 2.2
     - _DepthDitherWashMute: 1
     - _MirrorForm: 1
     - _MirrorSheen: 0.3125
@@ -92,6 +103,8 @@ Material:
     - _CausticDepth: 1.4
     - _CausticScale: 0.9
     - _CausticShallowBias: 0
+    - _CausticShadow: 1
+    - _CausticShelter: 0.62
     - _CausticTexStrength: 0.78
     - _Chop: 0.12
     - _CloudDriftSpeed: 0.06
@@ -182,7 +195,13 @@ Material:
     - _PixelsPerUnit: 32
     - _RainIntensity: 0
     - _RainRingDensity: 0.35
+    - _RainRingSeaBoost: 0.25
     - _RainRingScale: 6
+    - _RainRingSpan: 3
+    - _RainRingAspect: 0.53
+    - _RainRingGlint: 0.22
+    - _RainRingTones: 4
+    - _RainRingArcSpread: 1
     - _RainRingSpeed: 1.5
     - _RainRingStrength: 0.6
     - _RippleStrength: 0.12

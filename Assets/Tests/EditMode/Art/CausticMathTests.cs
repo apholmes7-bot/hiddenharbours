@@ -182,6 +182,27 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void ShelteredPattern_OpenSeaAndZeroDialAreExact_PoolsReconnect()
+        {
+            Assert.That(CausticMath.ShelteredPattern(1.37f, 1f, .75f), Is.EqualTo(1.37f));
+            Assert.That(CausticMath.ShelteredPattern(1.37f, 0f, 0f), Is.EqualTo(1.37f));
+            Assert.That(CausticMath.ShelteredPattern(1f, 0f, .62f), Is.EqualTo(.38f).Within(1e-6f));
+            Assert.That(CausticMath.ShelteredPattern(.5f, 0f, .75f), Is.EqualTo(.125f));
+            Assert.That(CausticMath.ShelteredPattern(.5f, .5f, .75f), Is.EqualTo(.3125f));
+            Assert.That(CausticMath.ShelteredPattern(.5f, 0f, 2f), Is.Zero);
+        }
+
+        [Test]
+        public void ShadowedPattern_OnlyTheSilhouetteBlocksDirectSun()
+        {
+            Assert.That(CausticMath.ShadowedPattern(1.37f, 1f, 1f), Is.EqualTo(1.37f));
+            Assert.That(CausticMath.ShadowedPattern(1.37f, .7f, 0f), Is.EqualTo(1.37f));
+            Assert.That(CausticMath.ShadowedPattern(.5f, .7f, .5f), Is.EqualTo(.25f));
+            Assert.That(CausticMath.ShadowedPattern(1.37f, 254f / 255f, 1f), Is.Zero);
+            Assert.That(CausticMath.ShadowedPattern(CausticMath.ShelteredPattern(.5f, 0f, .62f), .7f, 1f), Is.Zero);
+        }
+
+        [Test]
         public void CausticTransmission_ShaderUsesSharedLawInsideCausticGate()
         {
             string source = File.ReadAllText("Assets/_Project/Art/Shaders/HiddenHarboursWater.shader");
@@ -195,6 +216,15 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "causticT=AbsorptionBand(causticT,_AbsorptionBands);" +
                 "causticTransmission=lerp(float3(1.0,1.0,1.0),causticT,saturate(_CausticClarity));}}", block);
             StringAssert.Contains("col.rgb+=_CausticColor.rgb*caustic*_CausticAmount*causticGate*causticDay*causticTransmission;", block);
+            // Sheltered water changes only the seabed net. Both controls must opt in, and a white
+            // mask or full sea reach must leave the corresponding factor alone.
+            StringAssert.Contains("_CausticShelter(\"Causticreductionincut-offwater\",Range(0,1))=0", compact);
+            StringAssert.Contains("_CausticShadow(\"Causticreductioninprojectedsunshadows\",Range(0,1))=0", compact);
+            StringAssert.Contains("float_CausticShelter;", compact);
+            StringAssert.Contains("float_CausticShadow;", compact);
+            StringAssert.Contains("if(_CausticShelter>0.0&&seaReach<1.0)caustic*=1.0-saturate(_CausticShelter)*(1.0-seaReach);", block);
+            StringAssert.Contains("if(_CausticShadow>0.0&&_HHCausticShadowRect.z>0.0)", block);
+            StringAssert.Contains("if(_HHCausticShadow.Load(int3(cell,0))<1.0)caustic*=1.0-saturate(_CausticShadow);", block);
             StringAssert.Contains("float_CausticClarity;", compact);
             StringAssert.Contains("_CausticClarity(\"Causticclarity(0=off,1=seabedtransmission)\",Range(0,1))=1.0", compact);
         }

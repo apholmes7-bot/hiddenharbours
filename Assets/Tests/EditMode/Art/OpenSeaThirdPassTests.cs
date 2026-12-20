@@ -215,27 +215,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
 
         // [particles] ---- rain and spray on the art grid --------------------------------------------------------
 
-        [Test]
-        public void ARainStreak_IsOneArtPixelPerRow_InTwoFlatTones()
-        {
-            for (int slope = 0; slope < RainEmitter.SlantSteps.Length; slope++)
-            for (int len = RainEmitter.MinStreakPixels; len <= RainEmitter.MaxStreakPixels; len++)
-            {
-                int prev = RainEmitter.StreakColumn(slope, len, 0);
-                for (int row = 0; row < len; row++)
-                {
-                    int col = RainEmitter.StreakColumn(slope, len, row);
-                    Assert.GreaterOrEqual(col, 0);
-                    Assert.LessOrEqual(Mathf.Abs(col - prev), 1, "a stepped line: no gaps between rows");
-                    prev = col;
-                    byte a = RainEmitter.StreakTone(len, row);
-                    Assert.IsTrue(a == RainEmitter.HeadTone || a == RainEmitter.TailTone, "two flat tones, no ramp");
-                }
-            }
-            Assert.AreEqual(RainEmitter.MinStreakPixels, RainEmitter.StreakPixels(0f));
-            Assert.AreEqual(0, RainEmitter.SlopeStep(new Vector2(0f, -10f)), "still air falls straight");
-            Assert.AreEqual(RainEmitter.SlantSteps.Length - 1, RainEmitter.SlopeStep(new Vector2(-12f, -6f)), "a gale slants it fully");
-        }
+        // The rain streak test of this pass moved out at the water merge: the sheltered-water streak atlas
+        // (one art cell per row, RainStreakGridTests) draws the rain, and this pass's stepped-line helpers are gone.
 
         [Test]
         public void ASprayPuff_IsWholeArtPixels_InTwoFlatTones()

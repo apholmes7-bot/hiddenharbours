@@ -212,6 +212,80 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.LessOrEqual(distinct.Count, (int)bands + 1, "banding produced more steps than bands.");
         }
 
+        [Test]
+        public void PondDepthNeighbour_OnlyActsOnMixedCellsInCutOffWater()
+        {
+            foreach (float reach in new[] { 0.0001f, 0.5f, 1f })
+                Assert.AreEqual(0f, WaterAbsorption.PondDepthNeighbour(0.1f, 0f, 5f, 0.5f, reach, 1f).y);
+            Assert.AreEqual(0f, WaterAbsorption.PondDepthNeighbour(0.1f, 0f, 5f, 0.5f, 0f, 0f).y);
+            Assert.AreEqual(0f, WaterAbsorption.PondDepthNeighbour(0.1f, 0f, 5f, 0f, 0f, 1f).y);
+            Assert.AreEqual(0f, WaterAbsorption.PondDepthNeighbour(0.1f, 0.1f, 0f, 0.5f, 0f, 1f).y);
+            foreach (float d in new[] { 0f, 0.04f, 0.16f, 0.2f, 1f })
+                Assert.AreEqual(0f, WaterAbsorption.PondDepthNeighbour(d, Mathf.Round(d * 5f) / 5f, 5f, 0.5f, 0f, 1f).y);
+        }
+
+        [Test]
+        public void CreekBanks_RequiresTwoHighOppositePairsWithinTheMap()
+        {
+            var map = new Rect(-100f, -100f, 200f, 200f);
+            var p = new Vector2(-17f, 6f);
+            bool Banks(System.Func<Vector2, float> bed) => WaterAbsorption.CreekBanks(p, map, 32f, 2.2f, bed);
+            Assert.IsTrue(Banks(q => Mathf.Abs(q.y - p.y) > 20f ? 3f : -1f), "channel");
+            Assert.IsTrue(Banks(q => Mathf.Abs(q.x - p.x) > 14f ? 3f : -1f), "rotated channel");
+            Assert.IsFalse(Banks(q => -1f), "open sea");
+            Assert.IsFalse(Banks(q => q.y > p.y ? 3f : -1f), "beach");
+            Assert.IsFalse(Banks(q => Mathf.Abs(q.y - p.y) > 20f ? 2.2f : -1f), "tidal bar");
+            Assert.IsFalse(Banks(q => Mathf.Abs(q.x - p.x) > 20f ? 3f : -1f), "one pair");
+            Assert.IsFalse(Banks(q => q.y >= p.y ? 3f : -1f), "four high probes but only one pair");
+            Assert.IsFalse(Banks(null));
+            Assert.IsFalse(WaterAbsorption.CreekBanks(p, map, 0f, 2.2f, q => 3f));
+            Assert.IsFalse(WaterAbsorption.CreekBanks(p, map, 32f, 0f, q => 3f));
+            Assert.IsFalse(WaterAbsorption.CreekBanks(new Vector2(69f, 0f), map, 32f, 2.2f, q => 3f));
+        }
+
+        [Test]
+        public void DepthBandNeighbour_PondAndCreekDialsAreIndependent()
+        {
+            foreach (float reach in new[] { 0.0001f, 0.5f, 1f })
+            {
+                Assert.AreEqual(0f, WaterAbsorption.DepthBandNeighbour(0.1f, 0f, 5f, 0.5f, reach, 1f, 0f).y);
+                Assert.AreEqual(0.375f, WaterAbsorption.DepthBandNeighbour(0.1f, 0f, 5f, 0.5f, reach, 0f, 0.75f).y);
+            }
+            Assert.AreEqual(0f, WaterAbsorption.DepthBandNeighbour(0.1f, 0f, 5f, 0.5f, 0f, 0f, 1f).y);
+            Assert.AreEqual(0.375f, WaterAbsorption.DepthBandNeighbour(0.1f, 0f, 5f, 0.5f, 0f, 0.75f, 1f).y);
+        }
+
+        [Test]
+        public void PondDepthNeighbour_ReducesContrastAndPreservesMeanAcrossEveryBayerThreshold()
+        {
+            const float strength = 0.75f;
+            for (int band = 0; band < 5; band++)
+            for (int i = 0; i <= 32; i++)
+            {
+                float d = (band + 0.25f + i / 64f) / 5f;
+                float lo = band / 5f, hi = (band + 1) / 5f;
+                float sum = 0f, original = 0f, min = 1f, max = 0f;
+                int upperCount = 0;
+                for (int cell = 0; cell < 16; cell++)
+                {
+                    float stop = WhitecapSalienceMath.BandValue01(d, 6f, 0.5f, (cell + 0.5f) / 16f);
+                    Vector2 other = WaterAbsorption.PondDepthNeighbour(d, stop, 5f, 0.5f, 0f, strength);
+                    Assert.AreEqual(other, WaterAbsorption.DepthBandNeighbour(d, stop, 5f, 0.5f, 1f, 0f, strength),
+                        "A banked tidal creek keeps the pond's Bayer contrast and mean.");
+                    if (stop == hi) upperCount++;
+                    if (other.y > 0f) Assert.AreEqual(stop == lo ? hi : lo, other.x);
+                    float value = Mathf.Lerp(stop, other.x, other.y);
+                    original += stop;
+                    sum += value;
+                    min = Mathf.Min(min, value);
+                    max = Mathf.Max(max, value);
+                }
+                Assert.AreEqual(original / 16f, sum / 16f, 1e-6f);
+                bool mixed = upperCount > 0 && upperCount < 16;
+                Assert.AreEqual(mixed ? (hi - lo) * (1f - strength) : 0f, max - min, 1e-6f);
+            }
+        }
+
         // ===== the composite (absorption applies to the BOTTOM, never the water) ============
 
         [Test]

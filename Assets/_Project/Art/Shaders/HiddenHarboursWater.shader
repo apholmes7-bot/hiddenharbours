@@ -26,6 +26,18 @@ Shader "HiddenHarbours/Water"
         // The band edges are dithered on the world-locked Bayer cell (no hard contour rings). 0 = the old
         // hard rounding, bit for bit.
         _DepthBandDitherWin ("Depth band edge dither window (0..1 of a band)", Range(0,1)) = 0.5
+        _PondDepthSoftening ("Cut-off water depth edge contrast reduction (0 = unchanged)", Range(0,1)) = 0
+        // PondShadow reads these once per camera, after the caustic mask.
+        _PondShadowRelief ("Still water cast shadow reduction (0 = unchanged)", Range(0,1)) = 0
+        _PondShadowWeather ("Still water shadow clear sky exponent (0 = unchanged)", Float) = 0
+        _CreekShadowKeep ("Cast shade retained below spring high water (0 = unchanged)", Range(0,1)) = 0
+        _PondRainShadowKeep ("Local shade retained in pond rain (0 = unchanged)", Range(0,1)) = 0
+        _PondRainShadowReach ("Wet canopy projection scale (0 = unchanged)", Range(0,1)) = 0
+        _PondTuftDensity ("Cut-off floor tuft probability (0 = original marram)", Range(0,1)) = 0
+        _PondTuftVariation ("Share of pond tufts with independent shoots (0 = original tufts)", Range(0,1)) = 0
+        _CreekDepthSoftening ("Tidal creek depth edge contrast reduction (0 = unchanged)", Range(0,1)) = 0
+        _CreekBankReach ("Distance to probe for opposite banks (m)", Float) = 0
+        _CreekBankLevel ("Creek bank elevation above datum (m, 0 = off)", Float) = 0
 
         [Header(DEEP BLUE enrichment (bounded pull toward a rich navy in DEEP water   col.rgb only))]
         // The owner's "deep blues" ask (2026-07-08). The shipped material reads its base colour from his
@@ -687,6 +699,8 @@ Shader "HiddenHarbours/Water"
         [Header(Caustics (layer 5  shallows))]
         _CausticColor   ("Caustic color", Color)        = (0.75, 0.95, 0.92, 1.0)
         _CausticAmount  ("Caustic amount (0..1)", Range(0,1)) = 0.3
+        _CausticShelter ("Caustic reduction in cut-off water", Range(0,1)) = 0
+        _CausticShadow  ("Caustic reduction in projected sun shadows", Range(0,1)) = 0
         _CausticScale   ("Caustic scale", Float)        = 0.9
         _CausticDepth   ("Caustic max depth (m)", Float) = 1.4
 
@@ -1129,9 +1143,9 @@ Shader "HiddenHarbours/Water"
         _DriftLineEdgeTone   ("Drift line edge tone (0..1 of the core)", Range(0,1)) = 0.5
 
         [Header(Surface RAIN RINGS (dimple rings   night visible   Arc C   default OFF))]
-        // Expanding concentric dimple RINGS stippled over the water where rain strikes the surface (P1 Sea
-        // Has Moods). Pixelized value-noise seeds the ring CENTRES per cell; each ring expands (frac-phase
-        // radius) with a thin bright edge, gated by _RainIntensity (DERIVED in C# from sea-state + visibility
+        // Surface impacts (P1 Sea Has Moods). Positive span draws one expanding art-pixel oval per strike.
+        // Intensity sets the strike count. At zero span the legacy concentric rings keep their original
+        // brightness response. Both paths use _RainIntensity (DERIVED in C# from sea-state + visibility
         // via AmbientParticleMath.RainIntensity and pushed as the _RainIntensity uniform — NOT re-derived here,
         // NOT hand-tuned). Masked to open water via the READ-ONLY depth key. col.rgb ONLY: never depth/clip/
         // _WaterLevel/the height read/the sim (P1 integrity, CLAUDE.md rule 5). OWNER RULING (2026-07-05): the
@@ -1142,7 +1156,13 @@ Shader "HiddenHarbours/Water"
         _RainRingStrength  ("Rain ring strength (0 = off / today)", Range(0,2)) = 0.0
         _RainRingScale     ("Rain ring cell scale (cells/unit; BIGGER = smaller rings)", Float) = 6.0
         _RainRingDensity   ("Rain ring density (fraction of cells that ring)", Range(0,1)) = 0.35
+        _RainRingSeaBoost  ("Extra single strikes at sea (fraction, 0 = unchanged)", Range(0,1)) = 0
         _RainRingSpeed     ("Rain ring expansion speed (rings/sec)", Float) = 1.5
+        _RainRingSpan      ("Single drop span in ring cells (0 = legacy rings)", Range(0,6)) = 0
+        _RainRingAspect    ("Single drop height / width", Range(0.1,1)) = 1
+        _RainRingGlint     ("Single drop peak light", Range(0,1)) = 1
+        _RainRingTones     ("Single drop fade tones", Range(1,8)) = 1
+        _RainRingArcSpread ("Last arc direction spread (turns, 0 = near arc)", Range(0,1)) = 0
         _RainRingColor     ("Rain ring colour (pale cool white)", Color) = (0.86, 0.92, 0.98, 1.0)
 
         [Header(STORM FOAM LANES (downwind foam streaks in a blow   Arc C   default OFF))]
@@ -1664,6 +1684,12 @@ Shader "HiddenHarbours/Water"
             // a point receives at the drawn level, from the region's flooded sill map (SeaReachGlobals).
             // Unset or off the map it is exactly 1: every multiply by it is the older picture, bit for bit.
             #include "Assets/_Project/Art/Shaders/Include/SeaReach.hlsl"
+            // CausticShadowMask publishes the origin and size in art pixels. Zero size is unbound.
+            Texture2D<float> _HHCausticShadow;
+            float4 _HHCausticShadowRect;
+            float4 _HHPondShadow; // RGB loss under one crown, fraction to restore
+            Texture2D<float> _HHPondScreen;
+            Texture2D<float> _HHPondCanopy; // short projection on the caustic art grid
             #include "Assets/_Project/Art/Shaders/Include/DaylightSwellRead.hlsl"
 
             // ==== W4-4b — THE FLOOR IN THE SHALLOWS (ruling 7 of 2026-10-10: "Shallows: 2B") ==================
@@ -2019,6 +2045,17 @@ Shader "HiddenHarbours/Water"
                 float  _DeepDepth;
                 float  _DepthBands;
                 float  _DepthBandDitherWin;
+                float  _PondDepthSoftening;
+                float  _PondShadowRelief;
+                float  _PondShadowWeather;
+                float  _CreekShadowKeep;
+                float  _PondRainShadowKeep;
+                float  _PondRainShadowReach;
+                float  _PondTuftDensity;
+                float  _PondTuftVariation;
+                float  _CreekDepthSoftening;
+                float  _CreekBankReach;
+                float  _CreekBankLevel;
                 float  _ArtGridSnap;
                 float4 _ArtCellSnap;
                 float4 _ArtCellGround;
@@ -2211,6 +2248,8 @@ Shader "HiddenHarbours/Water"
                 float4 _LightDir;
                 float4 _CausticColor;
                 float  _CausticAmount;
+                float  _CausticShelter;
+                float  _CausticShadow;
                 float  _CausticScale;
                 float  _CausticDepth;
                 // Sky reflections (sea-state-driven; col.rgb-only dressing).
@@ -2355,7 +2394,13 @@ Shader "HiddenHarbours/Water"
                 float  _RainRingStrength;
                 float  _RainRingScale;
                 float  _RainRingDensity;
+                float  _RainRingSeaBoost;
                 float  _RainRingSpeed;
+                float  _RainRingSpan;
+                float  _RainRingAspect;
+                float  _RainRingGlint;
+                float  _RainRingTones;
+                float  _RainRingArcSpread;
                 float4 _RainRingColor;
                 // Storm foam lanes (col.rgb; keyed to _WindDir/_Roughness — the blow) — Arc C, default OFF.
                 float  _StormFoamLaneStrength;
@@ -2727,6 +2772,23 @@ Shader "HiddenHarbours/Water"
                 float win = clamp(ditherWin, 1e-3, 1.0);
                 float e = saturate(((x - fb) - (0.5 - 0.5 * win)) / win);
                 return (fb + (e > bayer ? 1.0 : 0.0)) / (bands - 1.0);
+            }
+
+            // Twin: WaterAbsorption.DepthBandNeighbour. Return the other ramp stop and its RGB weight.
+            // Count the 4x4 thresholds strictly below BandValue01's edge fraction. Pull each stop toward
+            // the same coverage-weighted mean, preserving the tile's mean at constant depth and the solid bands.
+            float2 DepthBandNeighbour(float depth01, float chosen, float bands, float window, float seaReach, float pondStrength, float creekStrength)
+            {
+                float strength = seaReach > 0.0 ? creekStrength : pondStrength;
+                if (strength <= 0.0 || bands < 1.0 || window <= 0.0) return float2(chosen, 0.0);
+                float x = saturate(depth01) * bands;
+                float lo = floor(x);
+                float win = clamp(window, 1e-3, 1.0);
+                float e = saturate(((x - lo) - (0.5 - 0.5 * win)) / win);
+                float upper = ceil(e * 16.0 - 0.5) / 16.0;
+                if (upper <= 0.0 || upper >= 1.0) return float2(chosen, 0.0);
+                bool high = chosen * bands > lo + 0.5;
+                return float2((lo + (high ? 0.0 : 1.0)) / bands, (high ? 1.0 - upper : upper) * saturate(strength));
             }
 
             // THE SHORE FOAM'S HARD TONES (owner ruling 2026-11-26, "no mixels"; the dithered tones read as
@@ -3270,6 +3332,27 @@ Shader "HiddenHarbours/Water"
             #endif
             }
 
+            // Twin: WaterAbsorption.CreekBanks. Probe a regular hexagon on the fixed bed. Two of
+            // its three diameters must cross high ground at BOTH ends. A single beach slope or a
+            // low bar cannot enclose the water this way. Keep clamped map edges out of the vote.
+            bool CreekBanks(float2 p)
+            {
+            #if defined(_USE_HEIGHTTEX)
+                float r = _CreekBankReach;
+                float2 local = p - _HeightWorldMin.xy;
+                if (r <= 0.0 || _CreekBankLevel <= 0.0 || any(min(local, _HeightWorldSize.xy - local) < r)) return false;
+                float2 a = float2(r, 0.0);
+                float2 b = float2(0.5, sqrt(3.0) * 0.5) * r;
+                float2 c = float2(-b.x, b.y);
+                bool x = min(SeabedElevation(p + a), SeabedElevation(p - a)) > _CreekBankLevel;
+                bool y = min(SeabedElevation(p + b), SeabedElevation(p - b)) > _CreekBankLevel;
+                bool z = min(SeabedElevation(p + c), SeabedElevation(p - c)) > _CreekBankLevel;
+                return (x && y) || (x && z) || (y && z);
+            #else
+                return false;
+            #endif
+            }
+
             // The VERTEX-STAGE twin of SeabedElevation (ADR 0023): identical math, sampled with
             // SAMPLE_TEXTURE2D_LOD (level 0) because the vertex stage has no derivatives for the
             // implicit-LOD sampler and would not compile with it. _HeightTex is imported without
@@ -3318,6 +3401,78 @@ Shader "HiddenHarbours/Water"
                 return worldXY + round(slope * depth * _ShallowsFloorRefraction * ppm) / ppm;
             }
 
+            // Per fragment, from the same reach as the still water above this floor.
+            static float hhPondTufts = 0.0;
+
+            // Eight 8 x 8 silhouettes, one byte per row, bottom first. Stepping three
+            // drawings per row keeps even diagonal neighbours from sharing a silhouette.
+            bool PondShoots(float2 cell, int2 p, out bool root)
+            {
+                int shape = ((int)cell.x + 3 * (int)cell.y) & 7;
+                uint2 stem = uint2(0x266c7870u, 0x010e1830u); // wind bent
+                if (shape == 1) stem = uint2(0x1cf37e38u, 0x00000006u); // low whorl
+                if (shape == 2) stem = uint2(0x4c783830u, 0x00000406u); // split tip
+                if (shape == 3) stem = uint2(0x0f3c7060u, 0x00000001u); // ribbon
+                if (shape == 4) stem = uint2(0xdc3b3c18u, 0x20309098u); // forked rush
+                if (shape == 5) stem = uint2(0x32767c70u, 0x00001030u); // folded
+                if (shape == 6) stem = uint2(0x18d83c18u, 0x00008070u); // trailing
+                if (shape == 7) stem = uint2(0x686c3c38u, 0x02060c48u); // upright
+
+                // Seven bits choose a single or grouped stem, its companion, the gap,
+                // the height offset and the facing of the whole 16 x 8 drawing.
+                int pick = (int)floor(FoamHash21(cell + float2(41, 13)) * 128.0);
+                if ((pick & 64) != 0) p.x = 15 - p.x;
+                int side = (pick & 32) != 0 ? (pick & 3) : 0;
+                int gap = (pick >> 2) & 3;
+                if (side == 0) p.x -= gap + 2; // centre a lone stem in the spare half
+                uint blades = (stem[p.y / 4] >> (8 * (p.y & 3))) & 255u;
+                if (side != 0 && p.x >= 8)
+                {
+                    uint2 shoot = uint2(0x180c0703u, 0u); // leaning
+                    if (side == 2) shoot = uint2(0x020a0e06u, 0x00000103u); // spike
+                    if (side == 3) shoot = uint2(0x01131e0cu, 0u); // short curl
+                    p.x -= 8 + gap;
+                    // The tallest companion takes six rows, leaving two to stagger its base.
+                    p.y -= ((pick >> 4) & 1) * 2;
+                    if (p.y < 0) { root = false; return false; }
+                    blades = (shoot[p.y / 4] >> (8 * (p.y & 3))) & 255u;
+                }
+                root = p.y < 2;
+                return p.x >= 0 && ((blades >> max(p.x, 0)) & 1u) != 0u;
+            }
+
+            // Six original 16 x 8 drawings, two rows per word, bottom row in the low bits.
+            // One drawing fits a 24 x 16 art-pixel cell with 8 pixels of room to move on each axis.
+            bool PondTuft(float2 pixel, out bool root)
+            {
+                root = false;
+                const float2 cellSize = float2(24, 16);
+                // Slide each row by whole pixels to break up columns. Separate hash salts
+                // for the row, position, and drawing keep them independent of occupancy.
+                pixel.x += floor(cellSize.x * FoamHash21(float2(7, floor(pixel.y / cellSize.y))));
+                float2 cell = floor(pixel / cellSize);
+                if (FoamHash21(cell) >= hhPondTufts) return false;
+                float2 jitter = float2(FoamHash21(cell + float2(17, 5)), FoamHash21(cell + float2(3, 29)));
+                float variety = FoamHash21(cell + float2(11, 37));
+                bool varied = variety < _PondTuftVariation;
+                if (varied) jitter.y = frac(jitter.y + variety); // stagger roots along each row
+                int2 p = int2(pixel - cell * cellSize - floor(jitter * (cellSize - float2(16, 8) + 1.0)));
+                if (any(p < 0) || p.x >= 16 || p.y >= 8) return false;
+                if (varied)
+                    return PondShoots(cell, p, root);
+                int pick = (int)floor(FoamHash21(cell + float2(41, 13)) * 12.0);
+                if (pick >= 6) p.x = 15 - p.x;
+                int shape = pick % 6;
+                uint4 rows = uint4(0x07fc01e0u, 0x18cc0ddcu, 0x01022086u, 0u); // swept fan
+                if (shape == 1) rows = uint4(0x01e000c0u, 0x020003b0u, 0x00000400u, 0u); // sprout
+                if (shape == 2) rows = uint4(0x1f7c0738u, 0x619636ecu, 0x00000104u, 0u); // low mat
+                if (shape == 3) rows = uint4(0x07c00380u, 0x09b00de0u, 0x11101190u, 0x02000300u); // upright
+                if (shape == 4) rows = uint4(0x1fc00700u, 0x30f01bf0u, 0x00100038u, 0u); // folded
+                if (shape == 5) rows = uint4(0x073c0318u, 0x0a18172cu, 0x00000c00u, 0u); // pair
+                root = p.y < 2; // the bottom pair of rows in the drawing
+                return ((rows[p.y / 2] >> (p.x + (p.y & 1) * 16)) & 1u) != 0u;
+            }
+
             half4 ShallowsFloorBed(half4 bed, float2 worldXY, float2 slope, float depth, float level,
                                    float2 dwx, float2 dwy)
             {
@@ -3333,7 +3488,28 @@ Shader "HiddenHarbours/Water"
                 float w[HH_MAT_COUNT], intensity[HH_MAT_COUNT];
                 float2 suv = TSA_WarpUV(wpx, uv);
                 TSA_GroundWeights(wp, wpx, suv, e, w, intensity);
-                float3 ground = TSA_KitAlbedo(wp, w, intensity, dwx, dwy);
+                // The dune tile carries repeated fans. Reshape only those marks in its
+                // own share of the pond floor, before the wet tint and water column.
+                const int marram = 1;
+                float3 pondLayer = 0.0;
+                [branch]
+                if (hhPondTufts > 0.0 && w[marram] > 0.004) // TSA_KitAlbedo's visibility cutoff
+                {
+                    float3 tile = TSA_SampleMat(marram, wp, intensity[marram], dwx, dwy);
+                    // TerrainRelight.json, Marram ramp. Keep the light sand and its highlights.
+                    // The darker steps include both the blades and the brown strokes at their feet.
+                    // Cut halfway between the two sand steps #957b63 and #bd9877 in linear space.
+                    const float3 sand = pow((float3(189, 152, 119) / 255.0 + 0.055) / 1.055, 2.4);
+                    const float shadeRed = pow((149.0 / 255.0 + 0.055) / 1.055, 2.4);
+                    const float3 leaf = pow((float3(108, 133, 88) / 255.0 + 0.055) / 1.055, 2.4);
+                    const float3 baseLeaf = pow((float3(80, 101, 71) / 255.0 + 0.055) / 1.055, 2.4);
+                    bool root;
+                    if (PondTuft(floor(wp * ppm), root)) tile = root ? baseLeaf : leaf;
+                    else if (tile.r < (sand.r + shadeRed) * 0.5) tile = sand;
+                    pondLayer = w[marram] * tile;
+                    w[marram] = 0.0;
+                }
+                float3 ground = TSA_KitAlbedo(wp, w, intensity, dwx, dwy) + pondLayer;
                 ground = TSA_Macro(ground, wp);
                 ground = TSA_Wet(ground, e, level);
                 float a = lerp(bed.a, 1.0, hem);
@@ -6881,7 +7057,67 @@ Shader "HiddenHarbours/Water"
             }
 
             // ---- SURFACE RAIN RINGS (col.rgb-only dressing; NIGHT-VISIBLE via post-grade compensation) -------
-            // Expanding concentric dimple RINGS where rain strikes the sea (P1). _RainIntensity is DERIVED in
+            // One strike per successful draw. The four corners of the containing square each own a
+            // jittered site within half a square of that corner. No other site can reach this pixel:
+            // the outer radius plus the half-pixel centre snap fits in the other half of the span.
+            float SingleRainRings(float2 worldXY, float t, float seaReach)
+            {
+                float ppu = max(_PixelsPerUnit, 1.0);
+                float spanPx = max(4.0, ppu * _RainRingSpan / max(_RainRingScale, 1e-4));
+                float2 pixel = floor(worldXY * ppu) + 0.5;
+                float2 baseSite = floor(pixel / spanPx);
+                float chance = saturate(_RainRingDensity) * saturate(_RainIntensity);
+                // Admit more of the same draws at sea. Cut-off water keeps the original strikes.
+                if (_RainRingSeaBoost > 0.0 && seaReach > 0.0)
+                    chance = saturate(chance * (1.0 + saturate(_RainRingSeaBoost) * seaReach));
+                float tones = max(1.0, round(_RainRingTones));
+                float light = 0.0;
+                [unroll]
+                for (int j = 0; j < 4; j++)
+                {
+                    float2 site = baseSite + float2(j % 2, j / 2);
+                    float phase = FoamHash21(site + 0.5);
+                    float cycle = t * max(_RainRingSpeed, 0.0) + phase;
+                    // Only the integer cycle re-seeds the lottery and centre. The salts separate
+                    // the two coordinates from the draw. A live drop never moves with the clock.
+                    float2 seed = site + FoamHash21(float2(floor(cycle), phase));
+                    if (FoamHash21(seed) >= chance) continue;
+                    float2 jitter = float2(FoamHash21(seed + 1.3), FoamHash21(seed + 7.9)) - 0.5;
+                    float2 centre = floor((site + jitter) * spanPx) + 0.5;
+                    float2 delta = pixel - centre;
+                    float life = frac(cycle);
+                    // Each strike grows between linear and quadratic ease-out. Advance by whole
+                    // pixels so tiny changes of radius cannot flicker the corners of a young ring.
+                    float growth = life + FoamHash21(seed + 3.7) * life * (1.0 - life);
+                    float radius = round(growth * floor(0.5 * spanPx - 1.0));
+                    float2 axes = 0.5 + radius * float2(1.0, saturate(_RainRingAspect));
+                    // One art pixel of rim: inside the ellipse with at least one cardinal neighbour
+                    // outside. By symmetry only the two neighbours farther from the centre matter.
+                    float2 q = abs(delta) / axes;
+                    float2 adjacent = (abs(delta) + 1.0) / axes;
+                    float2 outside = adjacent * adjacent + q.yx * q.yx;
+                    float rim = step(dot(q, q), 1.0) * (1.0 - step(max(outside.x, outside.y), 1.0));
+                    // Keep the far arc a tone dimmer until the last fade. Then turn the cut
+                    // about the centre by a fixed angle per strike. Crossings keep the brighter rim.
+                    float tone = ceil((1.0 - life) * tones);
+                    float fade = step(1.0, delta.y);
+                    if (_RainRingArcSpread > 0.0 && tone == 1.0)
+                    {
+                        const float fullTurn = 6.28318530718;
+                        // Mixed coordinate salts give a separate draw from the two jitter hashes.
+                        float angle = (FoamHash21(seed + float2(1.3, 7.9)) - 0.5) * fullTurn * saturate(_RainRingArcSpread);
+                        // Choose the angle on the unflattened ring so side arcs don't dominate.
+                        float2 axis = normalize(float2(sin(angle), cos(angle)) / axes);
+                        // Cut at the edge of the centre pixel, keeping the impact itself lit.
+                        fade = step(0.5, dot(delta, axis));
+                    }
+                    tone -= fade;
+                    light = max(light, rim * tone / tones);
+                }
+                return light;
+            }
+
+            // Legacy concentric dimples at zero span. _RainIntensity is DERIVED in
             // C# (AmbientParticleMath.RainIntensity of sea-state + visibility) and pushed as the uniform - this
             // helper NEVER re-derives it (WaterSurface owns the physics; the shader just draws). Mechanism, all
             // deterministic (reuses the shader ValueNoise/Hash21/Pixelize/_Time.y - no new RNG, rule 5):
@@ -6896,10 +7132,18 @@ Shader "HiddenHarbours/Water"
             // Returns the additive RGB (BEFORE the day/night compensation the caller applies). col.rgb ONLY:
             // never depth/clip/_WaterLevel/the height read/the sim (P1 integrity, CLAUDE.md rule 5).
             #define RAINRING_TAPS 3
-            float3 RainRings(float2 worldXY, float dt, float t)
+            float3 RainRings(float2 worldXY, float dt, float t, float seaReach)
             {
                 if (_RainRingStrength <= 0.001 || _RainIntensity <= 0.001)
                     return float3(0, 0, 0);                 // EXACT passthrough - opt-in (rule 6): today's look
+
+                if (_RainRingSpan > 0.0)
+                {
+                    // Rain lands on the surface even in shallow ponds. Keep the dry exclusion
+                    // but let intensity set the strike count and the glint set each rim's light.
+                    if (dt <= 0.0) return float3(0, 0, 0);
+                    return _RainRingColor.rgb * (SingleRainRings(worldXY, t, seaReach) * saturate(_RainRingGlint) * saturate(_RainRingStrength));
+                }
 
                 float2 pp   = Pixelize(worldXY * max(_RainRingScale, 1e-4));
                 float2 cell = floor(pp);                    // the ring-centre cell
@@ -7079,9 +7323,9 @@ Shader "HiddenHarbours/Water"
             // SOFTER RAIN SPECKS (_RainSpeckSoft; twin: WaterReflection.RainSpeckKept): a ring here is a few art
             // cells across, so up close a storm's rings drew as pale crosses and specks that read as snow over the
             // wave faces. x takes that share of their brightness away (0 = the rings as RainRings draws them).
-            float3 RainSpecks(float2 worldXY, float dt, float t)
+            float3 RainSpecks(float2 worldXY, float dt, float t, float seaReach)
             {
-                float3 rings = RainRings(worldXY, dt, t);
+                float3 rings = RainRings(worldXY, dt, t, seaReach);
                 [branch] if (_RainSpeckSoft.x > 0.0)
                     rings *= 1.0 - saturate(_RainSpeckSoft.x);
                 return rings;
@@ -7283,6 +7527,9 @@ Shader "HiddenHarbours/Water"
                 // the fetch factors zeroes every wave-field read below (lift, slope, crests, the swell read);
                 // the surf, the wash and the fringe are gated by name further down. Exactly 1 when unbound.
                 float seaReach = SeaReach01(worldXY, _WaterLevel);
+            #if defined(HH_SHALLOWS_FLOOR)
+                hhPondTufts = seaReach == 0.0 ? saturate(_PondTuftDensity) : 0.0;
+            #endif
                 waveFetchFactors.low *= seaReach;
                 waveFetchFactors.high *= seaReach;
                 float waveFetchEnv = FetchFactorAt(waveFetchFactors, clamp((int)(_WaveFieldParams.w + 0.5), 0, 7));
@@ -8284,6 +8531,7 @@ Shader "HiddenHarbours/Water"
                 }
 
                 float dt = saturate((depth - _ShallowDepth) / max(_DeepDepth - _ShallowDepth, 1e-3));
+                float depthBeforeBands = dt;
                 // Posterize the depth ramp into N bands for the pixel read (0 bands = smooth).
                 // THE ART GRID (owner ruling 2026-11-26): the band edges are dithered on the world-locked Bayer
                 // cell (one art pixel) inside _DepthBandDitherWin of each rounding boundary, so a depth step is a
@@ -8340,6 +8588,31 @@ Shader "HiddenHarbours/Water"
                     col.rgb = lerp(col.rgb, _DeepBlueColor.rgb, deepT * saturate(_DeepBlueStrength));
                 }
 
+                // Only mixed Bayer cells in tidal water need the bank probes. Cut-off pools keep
+                // their own setting. The adjacent colour changes RGB only, preserving alpha and dt.
+                float2 neighbour = DepthBandNeighbour(depthBeforeBands, dt, _DepthBands, depthDitherWin,
+                                                       seaReach, _PondDepthSoftening, _CreekDepthSoftening);
+                [branch]
+                if (neighbour.y > 0.0 && seaReach > 0.0)
+                {
+                    if (!CreekBanks(worldXY)) neighbour.y = 0.0;
+                }
+                [branch]
+                if (neighbour.y > 0.0)
+                {
+            #if defined(_USE_DEPTHRAMP)
+                    half3 other = SAMPLE_TEXTURE2D_LOD(_DepthRamp, sampler_DepthRamp, float2(neighbour.x, 0.5), 0).rgb;
+            #else
+                    half3 other = lerp(_ShallowColor.rgb, _DeepColor.rgb, neighbour.x);
+            #endif
+                    if (_DeepBlueStrength > 0.001)
+                    {
+                        float otherDeep = smoothstep(min(saturate(_DeepBlueStart), 0.99), 1.0, neighbour.x);
+                        other = lerp(other, _DeepBlueColor.rgb, otherDeep * saturate(_DeepBlueStrength));
+                    }
+                    col.rgb = lerp(col.rgb, other, neighbour.y);
+                }
+
                 // ---- THE WATER TYPE (ADR 0027 #7, gains 2; twin: WaterType) --------------------------------
                 // The region's water at this pixel. Its sigma joins the mood's inside AbsorptionSigma(), set
                 // here ahead of the seabed, the glow and the caustic so all see one water; its stain and silt tint the
@@ -8382,6 +8655,7 @@ Shader "HiddenHarbours/Water"
                 waveSlope *= swellKeep;
                 waveCrest *= swellKeep;
 
+                float3 pondColumn = 0.0;
             #if defined(_USE_SEABEDTEX)
                 // ---- SEABED ABSORPTION (col.rgb ONLY; ADR 0027 #7 — SUPERSEDES the Arc C see-through) --------
                 // The bottom is composited HERE by the shader itself, so col.a stays OPAQUE and the alpha-blend
@@ -8456,6 +8730,8 @@ Shader "HiddenHarbours/Water"
             #endif
                     // The bed's weight: per channel as before, or one banded value under _FloorFadeOneTone.
                     col.rgb = lerp(col.rgb, bed.rgb, FloorFadeWeight(bedT) * saturate(bed.a) * bedIn);
+                    // Save the transmitted colour before any direct light, reflection or foam.
+                    pondColumn = col.rgb;
                 }
             #endif
 
@@ -9023,6 +9299,20 @@ Shader "HiddenHarbours/Water"
                     float causticDnSum = _DayNightTint.r + _DayNightTint.g + _DayNightTint.b;
                     float causticSunUp = (causticDnSum > 1e-3) ? saturate(_SunElevation) : 1.0;
                     float causticDay = lerp(1.0, causticSunUp, saturate(_CausticDayGate));
+                    // A still pool focuses less light. Use the same reconnection as the frozen net.
+                    // Seabed only, after both pattern sources. Twin: CausticMath.ShelteredPattern.
+                    if (_CausticShelter > 0.0 && seaReach < 1.0)
+                        caustic *= 1.0 - saturate(_CausticShelter) * (1.0 - seaReach);
+                    // Even a translucent sprite shadow blocks direct sunlight on the bed.
+                    if (_CausticShadow > 0.0 && _HHCausticShadowRect.z > 0.0)
+                    {
+                        float2 cell = floor(worldXY * artPpu) - _HHCausticShadowRect.xy;
+                        if (all(cell >= 0.0) && all(cell < _HHCausticShadowRect.zw))
+                        {
+                            if (_HHCausticShadow.Load(int3(cell, 0)) < 1.0)
+                                caustic *= 1.0 - saturate(_CausticShadow);
+                        }
+                    }
                     // C2a: real column depth, RGB down-and-back absorption, same bands as the seabed.
                     // Owner look policy, ships at 1; zero clarity or inactive sigma is exactly one.
                     // One exp per channel only inside this shallow branch when clarity and sigma are active.
@@ -10348,11 +10638,56 @@ Shader "HiddenHarbours/Water"
                 // (hull planking, a tree, a wharf pile) are NOT light and stay pre-grade, dimming with the
                 // sea — that split is `post` vs `pre` from ObjectReflection, and it is 0 here by day because
                 // the compensation factor is ~1 then and the whole sample lands in `pre`.
-                float3 lightContent = beamTint + beamLit + skyNightRGB + objReflPost + RainSpecks(worldXY, dt, t);
+                float3 lightContent = beamTint + beamLit + skyNightRGB + objReflPost + RainSpecks(worldXY, dt, t, seaReach);
                 col.rgb += (dnSum > 1e-3)
                     ? lightContent / max(_DayNightTint.rgb,
                                          float3(DN_COMP_MIN_CHANNEL, DN_COMP_MIN_CHANNEL, DN_COMP_MIN_CHANNEL))
                     : lightContent;
+
+                // Only the water receives this colour. An opaque sprite in front of it takes
+                // the original shade. Cancel the later shadow at its actual screen pixel and
+                // leave a lighter one on the caustic map's art cell. Both masks multiply on
+                // overlap, so cap each at one crown to match the visible pass's stencil.
+                // The still map includes a brook above the ebb. Below spring high water
+                // keep its own cast tone, independent of pond weather and column relief.
+                // At zero reach the warp is zero and depth + elevation is the still level.
+                bool creekShade = _CreekShadowKeep > 0.0 && _CreekBankLevel > 0.0 && depth + elevation <= _CreekBankLevel;
+                [branch]
+                if ((_HHPondShadow.w > 0.0 || (creekShade && _HHPondShadow.r > 0.0)) && seaReach == 0.0 &&
+                    depth > 0.0 && _HHCausticShadowRect.z > 0.0 && depth > (_WaterLevel - elevation))
+                {
+                    float2 cell = floor(worldXY * artPpu) - _HHCausticShadowRect.xy;
+                    uint width, height;
+                    _HHPondScreen.GetDimensions(width, height);
+                    if (all(cell >= 0.0) && all(cell < _HHCausticShadowRect.zw) && all(uint2(width, height) == uint2(_ScreenParams.xy)))
+                    {
+                        float artLoss = 1.0 - _HHCausticShadow.Load(int3(cell, 0));
+                        float screenLoss = 1.0 - _HHPondScreen.Load(int3(int2(IN.positionCS.xy), 0));
+                        float2 cast = saturate(float2(artLoss, screenLoss) / max(_HHPondShadow.r, 1e-6));
+                        // Spare the same share of the column under the remaining shade. The
+                        // shadow can never make a channel brighter than the unshaded water.
+                        // Twin: ShadowOnWater.PondChannel.
+                        float3 shade = _HHPondShadow.rgb * (cast.x * (1.0 - _HHPondShadow.w));
+                        float3 floorShare = min(pondColumn, col.rgb) * saturate(_PondShadowRelief);
+                        float3 loss = shade * (col.rgb - floorShare);
+                        if (creekShade)
+                            loss = _HHPondShadow.rgb * (cast.x * saturate(_CreekShadowKeep)) * col.rgb;
+                        else if (_PondRainShadowKeep > 0.0 && _PondRainShadowReach > 0.0 && _RainIntensity > 0.0)
+                        {
+                            // A short silhouette meets the foot. Overlap takes the stronger tone once.
+                            _HHPondCanopy.GetDimensions(width, height);
+                            if (all(uint2(width, height) == uint2(_HHCausticShadowRect.zw)))
+                            {
+                                float localLoss = 1.0 - _HHPondCanopy.Load(int3(cell, 0));
+                                float canopy = saturate(localLoss / max(_HHPondShadow.r, 1e-6));
+                                // Ease in from dry. The caster already fades with the grey sky.
+                                float keep = min(sqrt(saturate(_RainIntensity)), saturate(_PondRainShadowKeep));
+                                loss = max(loss, _HHPondShadow.rgb * (canopy * keep) * col.rgb);
+                            }
+                        }
+                        col.rgb = (col.rgb - loss) / max(1.0 - _HHPondShadow.rgb * cast.y, 1e-6);
+                    }
+                }
 
                 if (leftFoamOnly) col.a = leftFoamA * _SurfColor.a;
                 return col;
