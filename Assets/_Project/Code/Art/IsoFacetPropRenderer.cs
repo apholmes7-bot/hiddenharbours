@@ -55,8 +55,50 @@ namespace HiddenHarbours.Art
     /// does not trouble (rule 7).</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class IsoFacetPropRenderer : MonoBehaviour, IHullPropRenderer, IFigureLoadMesh
+    public sealed class IsoFacetPropRenderer : MonoBehaviour, IHullPropRenderer, IFigureLoadMesh, ISeaCoverExemptFitting
     {
+        /// <summary>
+        /// The queue a fitting's facet material sits at while the sea does not cover it
+        /// (<see cref="ISeaCoverExemptFitting"/>): just under the dry figures', which no hull, deck or prop
+        /// material uses otherwise. The hull feature draws this queue once BEFORE the sea writes its depth,
+        /// so its colour is in the facet buffers at its true depth and the sea cannot draw behind it; the
+        /// full list after the sea draws it again (the same values, where it passes), so every hull part
+        /// nearer than it still draws over it.
+        /// </summary>
+        public const int SeaExemptRenderQueue = IsoFacetFigureTarget.DryFigureRenderQueue - 1;
+
+        /// <summary>The sea-exempt fittings, alone.</summary>
+        public static readonly RenderQueueRange SeaExemptQueue = new RenderQueueRange(SeaExemptRenderQueue, SeaExemptRenderQueue);
+
+        private static int s_SeaExemptLiveFrame = -2;
+
+        /// <summary>True when a visible sea-exempt fitting drew this frame or the last: the pass ahead of the
+        /// sea is recorded only then, so with none the frame is recorded exactly as before.</summary>
+        public static bool SeaExemptLive => Time.frameCount - s_SeaExemptLiveFrame <= 1;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetSeaExemptLive() => s_SeaExemptLiveFrame = -2;
+
+        private bool _aheadOfSea;
+
+        /// <inheritdoc/>
+        public bool AheadOfSea
+        {
+            get => _aheadOfSea;
+            set
+            {
+                if (value == _aheadOfSea) return;
+                _aheadOfSea = value;
+                ApplyQueue();
+                if (value && Visible) s_SeaExemptLiveFrame = Time.frameCount;
+            }
+        }
+
+        private void ApplyQueue()
+        {
+            if (_facetMaterial != null) _facetMaterial.renderQueue = _aheadOfSea ? SeaExemptRenderQueue : -1;
+        }
+
         private IsoFacetPropSetup _setup;
         private Material _facetMaterial;
         private bool _flatSeaCutKeywordOn;
@@ -181,6 +223,7 @@ namespace HiddenHarbours.Art
                 rows[x] = new Vector4(setup.Bayer16[x * 4 + 0], setup.Bayer16[x * 4 + 1],
                                       setup.Bayer16[x * 4 + 2], setup.Bayer16[x * 4 + 3]);
             _facetMaterial.SetVectorArray(IsoFacetShaderIds.Bayer, rows);
+            ApplyQueue();
         }
 
         private void BuildChild(IsoFacetPropSetup setup)
@@ -231,6 +274,7 @@ namespace HiddenHarbours.Art
 
         private void LateUpdate()
         {
+            if (_aheadOfSea && Visible) s_SeaExemptLiveFrame = Time.frameCount;
             Apply();
             EnsureWindow();
             WriteHullProperties();
@@ -291,7 +335,8 @@ namespace HiddenHarbours.Art
             // under the same sea (an outboard leg, a dipped blade). The hull speaks the plane in her rig
             // frame; each child draws in its own, so the plane is carried through that child's pose.
             // Zero (unladen, the displaced sea) stays zero, so the part draws exactly as before.
-            Vector4 hullCut = _hull.FlatSeaCutPlane;
+            // A fitting the sea does not cover takes no cut either: the flat sea is the same sea.
+            Vector4 hullCut = _aheadOfSea ? Vector4.zero : _hull.FlatSeaCutPlane;
             // The discard lives only in the HH_FLAT_SEA_CUT variant: on while her cut is, off otherwise.
             bool cutOn = hullCut.w > 0f;
             if (cutOn != _flatSeaCutKeywordOn)
