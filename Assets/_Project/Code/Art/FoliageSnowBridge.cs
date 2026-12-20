@@ -83,23 +83,23 @@ namespace HiddenHarbours.Art
             SceneManager.sceneLoaded -= SceneLoaded;
             SceneManager.sceneUnloaded -= SceneUnloaded;
             StopListening();
-            RestoreFences();
-            if (_fenceMaterial != null) Destroy(_fenceMaterial);
+            RestoreSurfaceMaterials();
+            if (_snowMaterial != null) Destroy(_snowMaterial);
         }
 
-        // The yard kit ships on the default sprite material. Only swap eligible panels
+        // The yard and wharf kits ship on the default sprite material. Only swap eligible panels
         // while there is cover. Scan once at first snow, then only newly loaded scenes.
-        private static readonly Dictionary<SpriteRenderer, Material> Fences = new();
+        private static readonly Dictionary<SpriteRenderer, Material> SurfaceMaterials = new();
         private static readonly int Mask = Shader.PropertyToID("_SnowMask");
-        private static Material _fenceMaterial;
+        private static Material _snowMaterial;
         private static bool _snowing;
 
-        private static void RestoreFences()
+        private static void RestoreSurfaceMaterials()
         {
-            foreach (var pair in Fences)
-                if (pair.Key != null && pair.Key.sharedMaterial == _fenceMaterial)
+            foreach (var pair in SurfaceMaterials)
+                if (pair.Key != null && pair.Key.sharedMaterial == _snowMaterial)
                     pair.Key.sharedMaterial = pair.Value;
-            Fences.Clear();
+            SurfaceMaterials.Clear();
             _snowing = false;
         }
 
@@ -110,11 +110,11 @@ namespace HiddenHarbours.Art
 
         private static void SceneUnloaded(Scene scene)
         {
-            if (Fences.Count == 0) return;
+            if (SurfaceMaterials.Count == 0) return;
             var gone = new List<SpriteRenderer>();
-            foreach (var sr in Fences.Keys)
+            foreach (var sr in SurfaceMaterials.Keys)
                 if (sr == null || sr.gameObject.scene == scene) gone.Add(sr);
-            foreach (var sr in gone) Fences.Remove(sr);
+            foreach (var sr in gone) SurfaceMaterials.Remove(sr);
         }
 
         private static void BindMasks(Scene scene)
@@ -133,20 +133,22 @@ namespace HiddenHarbours.Art
                     {
                         string sheet = source.name;
                         if (sheet.StartsWith("Village_", System.StringComparison.Ordinal) ||
-                            sheet.StartsWith("Yard_", System.StringComparison.Ordinal))
+                            sheet.StartsWith("Yard_", System.StringComparison.Ordinal) ||
+                            sheet.StartsWith("NmcCreek_creekHouse_", System.StringComparison.Ordinal) ||
+                            sheet == "TavernStreet_smokehouse")
                             mask = Resources.Load<Texture2D>("HouseSnow/" + sheet);
                         masks.Add(source, mask);
                     }
                     if (mask == null || mask.width != source.width || mask.height != source.height) continue;
-                    bool yard = mask.name.StartsWith("Yard_", System.StringComparison.Ordinal);
-                    if (yard ? !sr.TryGetComponent<YSortSprite>(out _) : !sr.TryGetComponent<SpriteLightBinder>(out _))
+                    bool yard = !sr.TryGetComponent<SpriteLightBinder>(out _);
+                    if (yard && !sr.TryGetComponent<YSortSprite>(out _))
                         continue;
-                    if (yard && !Fences.ContainsKey(sr))
+                    if (yard && !SurfaceMaterials.ContainsKey(sr))
                     {
-                        if (_fenceMaterial == null)
-                            _fenceMaterial = new Material(Shader.Find("HiddenHarbours/LitSprite"));
-                        Fences.Add(sr, sr.sharedMaterial);
-                        sr.sharedMaterial = _fenceMaterial;
+                        if (_snowMaterial == null)
+                            _snowMaterial = new Material(Shader.Find("HiddenHarbours/LitSprite"));
+                        SurfaceMaterials.Add(sr, sr.sharedMaterial);
+                        sr.sharedMaterial = _snowMaterial;
                     }
                     sr.GetPropertyBlock(block);
                     block.SetTexture(Mask, mask);
@@ -202,7 +204,7 @@ namespace HiddenHarbours.Art
             Shader.SetGlobalFloat(CoverageId, cover);
             if (Application.isPlaying && (cover > 0f) != _snowing)
             {
-                if (cover <= 0f) RestoreFences();
+                if (cover <= 0f) RestoreSurfaceMaterials();
                 else
                 {
                     _snowing = true;

@@ -207,7 +207,7 @@ Shader "HiddenHarbours/LitSprite"
             TEXTURE2D(_SnowMask);
             SAMPLER(sampler_SnowMask);
             float _FoliageSnow;
-            float4 _SnowMiddle, _SnowLight, _SnowDusk, _SnowSurfaces;
+            float4 _SnowShade, _SnowMiddle, _SnowLight, _SnowDusk, _SnowSurfaces;
 
             half4 frag(Varyings IN) : SV_Target
             {
@@ -218,12 +218,15 @@ Shader "HiddenHarbours/LitSprite"
 
                 [branch] if (_FoliageSnow > 0)
                 {
-                    float threshold = SAMPLE_TEXTURE2D(_SnowMask, sampler_SnowMask, IN.uv).r;
+                    // R8 baked by house-snow.cjs. Two relief bits, six cover bits.
+                    uint mask = (uint)round(SAMPLE_TEXTURE2D(_SnowMask, sampler_SnowMask, IN.uv).r * 255);
+                    float threshold = (mask & 63u) / 63.0;
                     if (threshold > 0 && threshold <= _FoliageSnow)
                     {
-                        float3 snow = threshold < 0.3 ? _SnowLight.rgb : _SnowMiddle.rgb;
+                        uint tone = mask >> 6;
+                        float3 snow = tone == 0 ? _SnowLight.rgb : tone == 1 ? _SnowMiddle.rgb : _SnowShade.rgb;
                         snow *= lerp(_SnowDusk.rgb, float3(1,1,1), saturate(1 + 5 * _SunElevation));
-                        col.rgb = lerp(col.rgb, snow * IN.color.rgb, _SnowSurfaces.x);
+                        col.rgb = lerp(col.rgb, snow * IN.color.rgb, _SnowSurfaces.x * (tone == 3 ? 0.46 : 1.0));
                     }
                 }
 
