@@ -370,12 +370,14 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator Zz_AlongsideBob_Probe()
         {
             yield return Begin();
+            SwellAsBefore();
             yield return Bind();
             NpcPotBoats boats = NpcPotBoats.Instance;
             NpcPotDeck deck = boats.DeckOf(PotDayId);
             Assert.IsNotNull(deck);
             double home = _today.TripReturnSeconds[_today.TripReturnSeconds.Length - 1];
             float seconds = EnvF("HH_BOB_SECONDS", 20f);
+            int every = Mathf.Max(1, EnvI("HH_BOB_EVERY", Fps / 2));
             // Her berth windows: the evening, then the lowest and highest water while she lies at the berth.
             double low = double.NaN, high = double.NaN;
             float lowLevel = float.MaxValue, highLevel = float.MinValue;
@@ -396,7 +398,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Time.captureFramerate = Fps;
             PutThePlayerAt(cam + new Vector2(-60f, 40f));
             var csv = new StringBuilder("window,frame,clock,file,water,heaveM,rideM,roll,pitch,visualY,rootY,hullOrder,seaState," +
-                                        "domAmp,domWavelength,fetchBerth,fetchOpen,displaced,hullWaves\n");
+                                        "domAmp,domWavelength,fetchBerth,fetchOpen,displaced,hullWaves,harbour\n");
             foreach (var w in windows)
             {
                 _clock.SeekTo(w.from - 2.0);
@@ -410,7 +412,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     yield return null;
                     ForceHidden();
                     string file = "";
-                    if (n % (Fps / 2) == 0)
+                    if (n % every == 0)
                     {
                         file = $"{w.name}_{n:00000}.png";
                         SaveFrame(System.IO.Path.Combine(dir, file));
@@ -421,14 +423,14 @@ namespace HiddenHarbours.Tests.PlayMode
                     if (SharedWaveField.TryGet(out WaveTrains trains)) { amp = trains.Dominant.Amplitude; wl = trains.Dominant.Wavelength; }
                     Vector2 at = _hull.transform.position;
                     csv.Append(string.Format(CultureInfo.InvariantCulture,
-                        "{0},{1},{2:0.000},{3},{4:0.0000},{5:0.0000},{6:0.0000},{7:0.00},{8:0.00},{9:0.0000},{10:0.0000},{11},{12:0.000},{13:0.0000},{14:0.00},{15:0.000},{16:0.000},{17},{18}\n",
+                        "{0},{1},{2:0.000},{3},{4:0.0000},{5:0.0000},{6:0.0000},{7:0.00},{8:0.00},{9:0.0000},{10:0.0000},{11},{12:0.000},{13:0.0000},{14:0.00},{15:0.000},{16:0.000},{17},{18},{19:0.0000}\n",
                         w.name, n, t, file, GameServices.Environment.WaterLevelAt(t),
                         hull != null ? hull.AppliedHeaveMeters : float.NaN, hull != null ? hull.DrawnRideMeters : float.NaN,
                         hull != null ? hull.AppliedRollDegrees : float.NaN, hull != null ? hull.AppliedPitchDegrees : float.NaN,
                         hull != null && hull.Visual != null ? hull.Visual.position.y : float.NaN, at.y,
                         group != null ? group.sortingOrder : int.MinValue, GameServices.Environment.Sample().SeaState01,
                         amp, wl, GameServices.FetchEnvelopeAt(at), GameServices.FetchEnvelopeAt(at + new Vector2(0f, -80f)),
-                        DisplacedSea.IsActive, HullWaves.IsActive));
+                        DisplacedSea.IsActive, HullWaves.IsActive, GameServices.SwellShelter.HarbourTransmissionAt(at)));
                 }
             }
             File.WriteAllText(System.IO.Path.Combine(dir, "bob.csv"), csv.ToString());
@@ -449,6 +451,104 @@ namespace HiddenHarbours.Tests.PlayMode
             File.WriteAllText(System.IO.Path.Combine(dir, "decor.csv"), decor.ToString());
             Note($"alongside bob: {windows.Count} windows of {seconds:0} s; low water {lowLevel:0.00} at {Hm(low)}, high {highLevel:0.00} at {Hm(high)}");
             Flush();
+        }
+
+        /// <summary>
+        /// The player's dory in the harbour's swell: the dory hull (boat.dory) on the shared ride and rock, first lying
+        /// at his berth abreast of his ladder (the builder's dock zone) for HH_BOB_SECONDS, then run straight out
+        /// through the harbour mouth to open water at HH_MOUTH_SPEED m/s. Every frame: where she is, the harbour's
+        /// share of the swell there, the dominant train's reach, her drawn heave and ride, roll and pitch. Pictures at
+        /// the berth every HH_BOB_EVERY frames. HH_SWELL_BEFORE=1 takes the harbour out first: the A/B.
+        /// </summary>
+        [UnityTest, Timeout(Timeout), Explicit("the player's dory in the harbour swell; run by name only")]
+        public IEnumerator Zz_PlayerDorySwell_Probe()
+        {
+            yield return Begin();
+            SwellAsBefore();
+            yield return Bind();
+            // The player's own dory, the live one, held on the water where the probe puts her (kinematic, so her
+            // physics neither drifts nor fights the placement; her ride and rock run as in play).
+            BoatController live = null;
+            foreach (var controller in Object.FindObjectsByType<BoatController>(FindObjectsSortMode.None))
+            {
+                Note($"live player boat: {Path(controller.transform)} hull {(controller.Hull != null ? controller.Hull.Id : "-")} at {(Vector2)controller.transform.position}");
+                if (live == null) live = controller;
+            }
+            Assert.IsNotNull(live, "no live player boat");
+            var body = live.GetComponent<Rigidbody2D>();
+            if (body != null) { body.linearVelocity = Vector2.zero; body.angularVelocity = 0f; body.bodyType = RigidbodyType2D.Kinematic; }
+            // Her presenter is the one her wave motion drives (a plain object, not a component).
+            var waveMotion = live.GetComponentInChildren<BoatWaveMotion>(true);
+            var hullProperty = typeof(BoatWaveMotion).GetProperty("Hull",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            IBoatHullPresenter presenter = waveMotion != null ? hullProperty?.GetValue(waveMotion) as IBoatHullPresenter : null;
+            Vector2 berth = StPetersBuilder.DockZonePos;
+            void Place(Vector2 at)
+            {
+                if (body != null) { body.position = at; body.rotation = -90f; body.linearVelocity = Vector2.zero; body.angularVelocity = 0f; }
+                live.transform.SetPositionAndRotation(new Vector3(at.x, at.y, live.transform.position.z), Quaternion.Euler(0f, 0f, -90f));
+            }
+            Place(berth);
+            for (int i = 0; i < 10; i++) yield return null;
+            Note($"dory {live.Hull?.Id} placed at {berth} heading 90; presenter {(presenter != null ? presenter.GetType().Name : "none")}");
+
+            double from = _today.TripReturnSeconds[_today.TripReturnSeconds.Length - 1] + 30.0;
+            float seconds = EnvF("HH_BOB_SECONDS", 20f);
+            float speed = EnvF("HH_MOUTH_SPEED", 2.5f);
+            Vector2 seaward = new Vector2(EnvF("HH_MOUTH_DX", 110f), EnvF("HH_MOUTH_DY", -110f));
+            int every = Mathf.Max(1, EnvI("HH_BOB_EVERY", Fps / 2));
+            string dir = System.IO.Path.Combine(_root, "dory-swell");
+            Directory.CreateDirectory(dir);
+            Time.captureFramerate = Fps;
+            PutThePlayerAt(berth + new Vector2(-60f, 40f));
+            var csv = new StringBuilder("window,frame,clock,file,x,y,harbour,swellReach,heaveM,rideM,roll,pitch,seaState\n");
+            _clock.SeekTo(from - 2.0);
+            yield return Camera(berth);
+            for (int i = 0; i < 2 * Fps; i++) { _clock.SeekTo(from - 2.0 + i / (double)Fps); yield return null; ForceHidden(); }
+            int atBerth = Mathf.CeilToInt(seconds * Fps);
+            int crossing = Mathf.CeilToInt(seaward.magnitude / Mathf.Max(0.1f, speed) * Fps);
+            for (int n = 0; n <= atBerth + crossing; n++)
+            {
+                bool moving = n > atBerth;
+                Vector2 at = moving ? berth + seaward * ((n - atBerth) / (float)crossing) : berth;
+                Place(at);
+                double t = from + n / (double)Fps;
+                _clock.SeekTo(t);
+                yield return null;
+                ForceHidden();
+                string file = "";
+                if (!moving && n % every == 0)
+                {
+                    file = $"dory_{n:00000}.png";
+                    SaveFrame(System.IO.Path.Combine(dir, file));
+                }
+                float reach = 1f;
+                if (SharedWaveField.TryGet(out WaveTrains trains))
+                    reach = GameServices.FetchAt(at).ForTrain(SwellMath.FirstSlot, trains[SwellMath.FirstSlot].Wavelength);
+                csv.Append(string.Format(CultureInfo.InvariantCulture,
+                    "{0},{1},{2:0.000},{3},{4:0.000},{5:0.000},{6:0.0000},{7:0.0000},{8:0.0000},{9:0.0000},{10:0.00},{11:0.00},{12:0.000}\n",
+                    moving ? "mouth" : "berth", n, t, file, at.x, at.y, GameServices.SwellShelter.HarbourTransmissionAt(at), reach,
+                    presenter != null ? presenter.AppliedHeaveMeters : float.NaN, presenter != null ? presenter.DrawnRideMeters : float.NaN,
+                    presenter != null ? presenter.AppliedRollDegrees : float.NaN, presenter != null ? presenter.AppliedPitchDegrees : float.NaN,
+                    GameServices.Environment.Sample().SeaState01));
+            }
+            File.WriteAllText(System.IO.Path.Combine(dir, "dory.csv"), csv.ToString());
+            Note($"dory swell: {seconds:0} s at the berth {berth}, then {seaward.magnitude:0} m out at {speed:0.0} m/s");
+            Flush();
+        }
+
+        /// <summary>HH_SWELL_BEFORE=1: register this region's swell again with its harbour taken out (the cove kept), so
+        /// a probe measures the sea as it was before the harbour sheltered the swell.</summary>
+        private void SwellAsBefore()
+        {
+            SwellShelterSettings now = GameServices.SwellShelter;
+            Note($"harbour shelter: bounds {now.Harbour} share {now.HarbourSwellShare:0.00} feather {now.HarbourFeather:0.0} m (region {GameServices.CurrentRegionId})");
+            if (EnvI("HH_SWELL_BEFORE", 0) != 1) return;
+            now.Harbour = Vector4.zero;
+            now.HarbourSwellShare = 0f;
+            now.HarbourFeatherMeters = 0f;
+            GameServices.RegisterSwellClimate(GameServices.CurrentRegionId, GameServices.SwellClimate, now);
+            Note("HH_SWELL_BEFORE: the harbour is taken out; the sea is as it was before it sheltered the swell");
         }
 
         /// <summary>The player's boat, moored at his berth as the plates need him: the arrival hull on her owner's

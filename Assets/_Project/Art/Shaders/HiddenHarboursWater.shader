@@ -1774,6 +1774,7 @@ Shader "HiddenHarbours/Water"
             float _WaveSwellBand;
             float4 _WaveSwellHarbour, _WaveSwellCove;
             float _WaveSwellFeather;
+            float4 _WaveSwellHarbourShelter; // x harbour swell share (0 = glass), y harbour feather metres (0 = _WaveSwellFeather)
             float4 _WaveFetchGrowth;
             float _WaveFetchFullStrength;
             float _WaveFetchGrowthPower;
@@ -4141,10 +4142,23 @@ Shader "HiddenHarbours/Water"
                 float t = saturate(distance / max(_WaveSwellFeather, 1e-3));
                 return t * t * (3.0 - 2.0 * t);
             }
+            // The harbour keeps a share of the swell (x), over its own feather (y, 0 = the basins' one):
+            // SwellShelterSettings.HarbourTransmissionAt, line for line. Share 0 is the glass basin exactly.
+            float SwellHarbourTransmission(float2 p)
+            {
+                float4 b = _WaveSwellHarbour;
+                if (b.z <= 0.0 || b.w <= 0.0) return 1.0;
+                float distance = max(abs(p.x - b.x) - b.z, abs(p.y - b.y) - b.w);
+                float feather = _WaveSwellHarbourShelter.y > 0.0 ? _WaveSwellHarbourShelter.y : _WaveSwellFeather;
+                float t = saturate(distance / max(feather, 1e-3));
+                float open = t * t * (3.0 - 2.0 * t);
+                float share = saturate(_WaveSwellHarbourShelter.x);
+                return (share <= 0.0 || open >= 1.0) ? open : share + (1.0 - share) * open;
+            }
             // Stage C transmission: a swell cannot regrow in the shadow of land.
             #define SWELL_MARCH_BODY(ELEV_FN) \
                 if (_WaveSwell.x <= 0.0) return 1.0; \
-                float transmission = SwellBasinTransmission(worldXY, _WaveSwellHarbour) \
+                float transmission = SwellHarbourTransmission(worldXY) \
                                    * SwellBasinTransmission(worldXY, _WaveSwellCove); \
                 if (transmission <= 0.0) return 0.0; \
                 [unroll] for (int si = 1; si <= FETCH_MARCH_STEPS; si++) \
