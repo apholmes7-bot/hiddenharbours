@@ -295,6 +295,11 @@ namespace HiddenHarbours.Tools.RigBaking
             // The cast's own ramps go into every kit the cast is baked from: rig 10, and rig 12 since Hector Bernard
             // moved there (2026-12-15) in his drab. One definition (CastRamps), the same steps on both rigs.
             if (kit == CharacterRigKit.Rig10 || kit == CharacterRigKit.Rig12) InstallCastRamps(host, g);
+            if (kit == CharacterRigKit.Rig12 && !host.EvaluateBool($"!!{g}.castPalette10"))
+            {
+                string file = System.IO.Path.Combine(kit.KitRoot, "Art/characterIsoRig12.castPalette.js");
+                host.Execute($"({System.IO.File.ReadAllText(file)})({g});");
+            }
             Outfit[] outfits = kit == CharacterRigKit.Rig12 ? Rig12Villagers : All;
             foreach (Outfit o in outfits)
             {
@@ -308,7 +313,9 @@ namespace HiddenHarbours.Tools.RigBaking
                     throw new InvalidOperationException(
                         $"Outfit '{o.Key}' wears '{o.BasePreset}', which is not one of {kit}'s {kit.PresetTable}.");
 
-                var js = new StringBuilder($"Object.assign({{}},{g}.BUILDS[{Js(o.BasePreset)}],{{label:{Js(o.Label)}");
+                string preset = Js(o.BasePreset);
+                string palette = kit == CharacterRigKit.Rig12 ? $",{g}.castPalette10[{preset}]" : "";
+                var js = new StringBuilder($"Object.assign({{}},{g}.BUILDS[{preset}]{palette},{{label:{Js(o.Label)}");
                 foreach ((string field, string value) in o.Changes)
                 {
                     if (!host.EvaluateBool($"{g}.FIELDS.indexOf({Js(field)})>=0"))
