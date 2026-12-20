@@ -26,7 +26,11 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "b9b3b396f88d18e4a7b8c88e4e11e61df32d3819b9931d186d17abfd999e228a";
+        const string BaseWaterHash = "e0c4b418d6eb996aabea1a55c2fa01bcdcab2a2f9c2220f95b55e899f0459138";
+        // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
+        // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
+        // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull
+        // published. No surf, bore, march, clock or B1 term moved.
         // Re-approved at the beach arrival (feat/beach-surf, 12-18). _SurfArrivalCover lifts the crest body
         // and new wash while keeping the torn rim brighter. Its default (0) keeps the older arithmetic.
         // Re-approved at the beach crest (feat/beach-surf, 12-18). _SurfContrast thins deposited foam in patches
