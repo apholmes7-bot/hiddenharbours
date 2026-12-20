@@ -391,10 +391,10 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That(Regex.Matches(yaml, @"(?m)^    - _FaceRead: \{r: 3, g: 0\.3, b: 0\.9, a: 0\}$").Count, Is.EqualTo(1), files[i] + ": face read");
                     yaml = yaml.Replace("    - _FaceRead: {r: 3, g: 0.3, b: 0.9, a: 0}\n", "");
                     // [ripples] The broken ripples (feat/open-sea-water, second pass: an 18 px period inside the patches):
-                    // _RippleBreak (1, 1.2, 0.45, 0.3). Exactly that value is authorized; it is stripped before the hash.
+                    // _RippleBreak (1, 0.45, 0.25, 0.24). Exactly that value is authorized; it is stripped before the hash.
                     // OpenSeaSecondPassTests pins it.
                     Assert.That(Regex.Matches(yaml, @"(?m)^    - _RippleBreak: \{r: 1, g: 1\.2, b: 0\.45, a: 0\.3\}$").Count, Is.EqualTo(1), files[i] + ": ripple break");
-                    yaml = yaml.Replace("    - _RippleBreak: {r: 1, g: 1.2, b: 0.45, a: 0.3}\n", "");
+                    yaml = yaml.Replace("    - _RippleBreak: {r: 1, g: 0.45, b: 0.25, a: 0.24}\n", "");
                     // [drift] The broken drift lines (feat/open-sea-water, second pass: the long smears like tube lights):
                     // _DriftLineBreak (1, 1, 0.6, 0), and the lines dimmed 0.35 -> 0.2 (a whole lit piece still read as a
                     // tube light). Exactly those values are authorized; the new key is stripped and the strength maps
@@ -571,9 +571,9 @@ namespace HiddenHarbours.Tests.EditMode
                                  "    - _SurfLipTravel: {r: 1, g: 0.36, b: 0.68, a: 0.85}\n",
                                  "    - _SurfJoin: {r: 0.75, g: 0.83, b: 0.6, a: 0.78}\n",
                                  "    - _SurfOverlap: {r: 1.58, g: 0.24, b: 0.6, a: 0.57}\n",
-                                 "    - _SurfaceBreak: {r: 1, g: 1.75, b: 2.4, a: 1}\n",
+                                 "    - _SurfaceBreak: {r: 1, g: 2.35, b: 3, a: 1}\n",
                                  "    - _RippleDitherWin: 0\n",
-                                 "    - _HullBreak: {r: 1.65, g: 0.6, b: 1.7, a: 0.68}\n",
+                                 "    - _HullBreak: {r: 1.1, g: 0.72, b: 1.3, a: 0.48}\n",
                                  "    - _SlowBow: {r: 0.36, g: 1.65, b: 0.115, a: 0.34}\n",
                                  "    - _ShelteredGrain: {r: 0.19, g: 0.66, b: 3.4, a: 0.36}\n",
                                  "    - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}\n",

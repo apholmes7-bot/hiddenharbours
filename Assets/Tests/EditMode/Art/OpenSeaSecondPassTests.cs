@@ -100,7 +100,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 "float mixS = clamp((w0 * s0 + wA * sA + wB * sB) * rsqrt(w0 * w0 + wA * wA + wB * wB), -1.0, 1.0);", src);
             StringAssert.Contains("float flip = 1.0 - 2.0 * smoothstep(RIPPLE_BREAK_FLIP_LO, RIPPLE_BREAK_FLIP_HI,", src);
             StringAssert.Contains("s0 = lerp(s0, mixS * flip, saturate(_RippleBreak.x));", src);
-            StringAssert.Contains("- _RippleBreak: {r: 1, g: 1.2, b: 0.45, a: 0.3}", Mat());
+            StringAssert.Contains("- _RippleBreak: {r: 1, g: 0.45, b: 0.25, a: 0.24}", Mat());
         }
 
         // [drift] ---- broken drift lines -----------------------------------------------------------------------
