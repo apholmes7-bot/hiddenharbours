@@ -156,6 +156,11 @@ Shader "HiddenHarbours/SpriteShadow"
         // The caster's own CELL on its sheet in uv (xMin, yMin, xMax, yMax): the self lookup only counts a
         // texel inside it. The default is the whole sheet, the bound the lookup always had.
         [HideInInspector] _ShadowSelfRect ("caster cell uv rect (published per renderer)", Vector) = (0, 0, 1, 1)
+        // THE CAST FLOOR, in the same caster heights as upFrac: rows of the caster's picture BELOW it cast no
+        // silhouette (they still count as the caster for the self lookup, so they are never shaded by it).
+        // Published per renderer from SunCastFloor (a building's low entry steps drawn below its front wall). The
+        // default is far below any picture, so a caster that names no floor casts exactly as it always did.
+        [HideInInspector] _ShadowCastFloor ("cast floor in caster heights (published per renderer)", Float) = -1000000
         // THE ARM. 0 = a dark sprite sorted under the caster (the shipped look); 1 = a multiply composited
         // over the assembled frame in the SunShade band, which is what darkens a RECEIVER. See the header.
         [HideInInspector] _ScreenShade ("Screen-space shade arm (0 = under the caster, 1 = over the frame)", Float) = 0
@@ -254,6 +259,7 @@ Shader "HiddenHarbours/SpriteShadow"
                 float  _GroundContact;
                 float4 _ShadowUVPerUnit;
                 float4 _ShadowSelfRect;
+                float  _ShadowCastFloor;
                 float  _ScreenShade;
                 float  _HHWaterBreak;
                 float4 _HHWaterGrid;
@@ -389,6 +395,9 @@ Shader "HiddenHarbours/SpriteShadow"
                 }
                 else
                 {
+                    // Below the cast floor the caster's picture throws nothing: a building's low entry steps,
+                    // drawn below its front wall's foot, would otherwise rake like a wall-high slab.
+                    if (IN.upFrac < _ShadowCastFloor) discard;
                     // Sample the caster's sprite — we only use its ALPHA (the silhouette mask); the colour is
                     // the flat _ShadowColor. So a textured caster casts a shadow of its own shape.
                     half srcA = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv).a;

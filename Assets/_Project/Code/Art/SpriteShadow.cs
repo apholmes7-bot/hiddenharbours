@@ -75,6 +75,7 @@ namespace HiddenHarbours.Art
         private static readonly int IdShadowUV     = Shader.PropertyToID("_ShadowUV");
         private static readonly int IdShadowUVPerUnit = Shader.PropertyToID("_ShadowUVPerUnit");
         private static readonly int IdShadowSelfRect = Shader.PropertyToID("_ShadowSelfRect");
+        private static readonly int IdShadowCastFloor = Shader.PropertyToID("_ShadowCastFloor");
         private static readonly int IdEdgeSoftness = Shader.PropertyToID("_EdgeSoftness");
         private static readonly int IdGroundContact = Shader.PropertyToID("_GroundContact");
         private static readonly int IdSunDir        = Shader.PropertyToID("_SunDir");
@@ -288,6 +289,45 @@ namespace HiddenHarbours.Art
         {
             get => _footOffset;
             set => _footOffset = value;
+        }
+
+        // ── the cast floor ──────────────────────────────────────────────────────────────────────────
+        private float _castFloorBelowPivot = float.PositiveInfinity;
+
+        /// <summary>
+        /// How far BELOW the pivot, in the caster's local units, its picture still casts; rows drawn lower than
+        /// that throw no silhouette (they still count as the caster, so its own shade never darkens them).
+        /// Infinity (the default) is no floor: every caster casts exactly as before. Set by
+        /// <see cref="SunCasterInstaller"/> from a <see cref="SunCastFloor"/> on the caster: a building whose
+        /// pivot is the centre of its ground footprint draws its front wall below the pivot, and low entry steps
+        /// drawn out below that wall's foot would otherwise rake south like a wall-high slab.
+        /// </summary>
+        public float CastFloorBelowPivot
+        {
+            get => _castFloorBelowPivot;
+            set
+            {
+                float next = value >= 0f ? value : float.PositiveInfinity;
+                if (next.Equals(_castFloorBelowPivot)) return;
+                _castFloorBelowPivot = next;
+                if (isActiveAndEnabled && _shadow != null) Tick();   // published at once, not at the next refresh
+            }
+        }
+
+        /// <summary>The value published to the shader when there is no floor: far below any picture.</summary>
+        public const float NoCastFloor = -1000000f;
+
+        /// <summary>
+        /// The cast floor in the shader's units (caster heights above the pivot, the same as its upFrac) for a
+        /// floor <paramref name="metresBelowPivot"/> under the pivot of a caster
+        /// <paramref name="casterLocalHeight"/> tall. No floor (infinite, NaN or negative) or no height gives
+        /// <see cref="NoCastFloor"/>. Pure.
+        /// </summary>
+        public static float CastFloorUpFrac(float metresBelowPivot, float casterLocalHeight)
+        {
+            if (!(metresBelowPivot >= 0f) || float.IsInfinity(metresBelowPivot) || !(casterLocalHeight > 1e-6f))
+                return NoCastFloor;
+            return -metresBelowPivot / casterLocalHeight;
         }
 
         // ── a caster in the air ─────────────────────────────────────────────────────────────────────
@@ -1067,6 +1107,9 @@ namespace HiddenHarbours.Art
             // first frame without depending on a silhouette swap ever happening.
             _mpb.SetVector(IdShadowUV, _shearMap);
             PublishSelfLookup(_mpb);
+            // Republished every tick: a property block is sticky, and the default must read as no floor.
+            _mpb.SetFloat(IdShadowCastFloor,
+                CastFloorUpFrac(_castFloorBelowPivot, cast != null ? cast.bounds.size.y : 0f));
             _mpb.SetFloat(IdEdgeSoftness, look.EdgeSoftness);
             // 0 = draw this caster's sheared SILHOUETTE. Published explicitly rather than left to the
             // material's default, because a MaterialPropertyBlock is STICKY: the pool below sets this on
