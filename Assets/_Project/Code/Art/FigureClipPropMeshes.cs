@@ -90,6 +90,17 @@ namespace HiddenHarbours.Art
                 && !string.IsNullOrEmpty(figure.DrawnStateKey))
             {
                 Resolve(figure.SkinDef, figure.DrawnStateKey);
+                // One renderer for the place setting, including on turns with no clip props.
+                if (surface.TryDrink(figure.SkinDef, out var vessel, out var rest))
+                {
+                    Piece drink = Ensure(vessel, figure);
+                    if (drink != null && drink.Renderer.Mount(figure, rest.Position, rest.Rotation))
+                    {
+                        drink.Drawn = true;
+                        drink.SetDownSorted = surface.SortRungs != 0;
+                        DrawnCount++;
+                    }
+                }
                 if (_hasTrack)
                 {
                     int frame = figure.DrawnFrame;

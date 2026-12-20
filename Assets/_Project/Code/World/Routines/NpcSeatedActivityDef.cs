@@ -74,10 +74,17 @@ namespace HiddenHarbours.World
                  "drawn.")]
         public float TableRiseMetres;
 
+        [Tooltip("First frame supplies the drink at rest between turns. Empty at a seat without a drink.")]
+        public string DrinkRestState;
+
+        [Tooltip("Sort the drink above the table when the table obscures the sitter.")]
+        public int DrinkSortRungs;
+
         /// <summary>Where a piece her clips set down rests, as the figure's presenter reads it.</summary>
         public ClipPropSurface Surface => new ClipPropSurface
         {
-            SortRungs = 0,   // she is drawn over her table already (a booth ranks its sitters over it)
+            SortRungs = DrinkSortRungs,
+            DrinkRestState = DrinkRestState,
             SetDown = Table,
             SetDownAt = SetDownAt,
             RiseMetres = TableRiseMetres,

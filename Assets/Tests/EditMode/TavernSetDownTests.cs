@@ -130,6 +130,26 @@ namespace HiddenHarbours.Tests
         }
 
         [Test]
+        public void OnlyOccupiedPlacesHaveADrink_EvenOnQuietTurns()
+        {
+            var seats = TavernSeatings();
+            Assert.IsNotEmpty(seats);
+            foreach (var skin in SkinsWithClipProps())
+            foreach (var (_, activity) in seats)
+            {
+                if (!activity.DrawsOn(skin)) continue;
+                var occupied = activity.Surface;
+                Assert.IsTrue(occupied.TryDrink(skin, out var drink, out var key), skin.name);
+                Assert.AreEqual(ClipPropHand.Resting, key.Hand);
+                Assert.AreEqual("mug_pewter", drink.Variant);
+                Assert.AreEqual(activity.SetDownAt, (Vector2)key.Position);
+                Assert.IsFalse(default(ClipPropSurface).TryDrink(skin, out _, out _));
+                occupied.SetDown = ClipPropSetDown.NoSurfaceInReach;
+                Assert.IsFalse(occupied.TryDrink(skin, out _, out _));
+            }
+        }
+
+        [Test]
         public void EveryTavernSeatWithADrink_SetsItDownOnItsTable()
         {
             List<(string Station, NpcSeatedActivityDef Activity)> seatings = TavernSeatings();

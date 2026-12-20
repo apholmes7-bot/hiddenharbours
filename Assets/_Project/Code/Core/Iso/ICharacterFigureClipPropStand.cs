@@ -38,6 +38,22 @@ namespace HiddenHarbours.Core
         /// <summary>For <see cref="ClipPropSetDown.AtSetDownPoint"/>: metres the surface's top stands above the one
         /// the clip set the piece down on, as she is drawn (her seat lift already taken off).</summary>
         public float RiseMetres;
+
+        /// <summary>Clip whose first key defines the vessel and rest grip. Empty away from a place setting.</summary>
+        public string DrinkRestState;
+
+        public bool TryDrink(CharacterSkinDef skin, out HeldPropMeshDef vessel, out ClipPropKey rest)
+        {
+            vessel = null;
+            rest = default;
+            if (SetDown == ClipPropSetDown.NoSurfaceInReach || string.IsNullOrEmpty(DrinkRestState)
+                || skin == null || !skin.TryGetClipProps(DrinkRestState, out var reference)
+                || !reference.TryGetKey(0, 0, out rest) || rest.Hand != ClipPropHand.Resting) return false;
+            vessel = reference.Pieces[rest.Piece];
+            if (SetDown == ClipPropSetDown.AtSetDownPoint)
+                rest.Position = new Vector3(SetDownAt.x, SetDownAt.y, rest.Position.z + RiseMetres);
+            return vessel != null;
+        }
     }
 
     /// <summary>
