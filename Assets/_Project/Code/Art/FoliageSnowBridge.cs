@@ -34,6 +34,12 @@ namespace HiddenHarbours.Art
 
         private static readonly int CoverageId = Shader.PropertyToID(CoverageProperty);
 
+        private static readonly int Coast = Shader.PropertyToID("_SnowCoast");
+        private static readonly int Ground = Shader.PropertyToID("_SnowGround");
+        private static readonly int Shade = Shader.PropertyToID("_SnowShade");
+        private static readonly int Middle = Shader.PropertyToID("_SnowMiddle");
+        private static readonly int Light = Shader.PropertyToID("_SnowLight");
+
         private static bool _installed;
         private static bool _listening;
         private static bool _overridden;
@@ -108,7 +114,19 @@ namespace HiddenHarbours.Art
             => Publish(season, dayOfSeason, GameServices.Clock?.Year ?? 1);
 
         private static void Publish(Season season, int day, int year)
-            => Shader.SetGlobalFloat(CoverageId, _overridden ? _override : GameServices.SnowFor(season, day, year).Cover);
+            => SetCover(_overridden ? _override : GameServices.SnowFor(season, day, year).Cover);
+
+        private static void SetCover(float cover)
+        {
+            Shader.SetGlobalFloat(CoverageId, cover);
+            if (cover <= 0f) return;
+            var s = GameServices.FoliageSnow;
+            Shader.SetGlobalVector(Coast, new Vector4(s.SpringHighWater, s.TideMargin, 1f / Mathf.Max(0.1f, s.DriftMetres), 0));
+            Shader.SetGlobalVector(Ground, new Vector4(s.SandCover, s.StoneCover, s.TrackWeight, 0));
+            Shader.SetGlobalVector(Shade, s.SnowShade.linear);
+            Shader.SetGlobalVector(Middle, s.SnowMiddle.linear);
+            Shader.SetGlobalVector(Light, s.SnowLight.linear);
+        }
 
         /// <summary>
         /// Publish the cover for the day the clock is on. With no clock this publishes nothing (the global
@@ -118,7 +136,7 @@ namespace HiddenHarbours.Art
         {
             var clock = GameServices.Clock;
             if (clock != null) Publish(clock.Season, clock.DayOfSeason);
-            else if (_overridden) Shader.SetGlobalFloat(CoverageId, _override);
+            else if (_overridden) SetCover(_override);
         }
 
         /// <summary>
@@ -130,7 +148,7 @@ namespace HiddenHarbours.Art
         {
             _overridden = true;
             _override = Mathf.Clamp01(coverage01);
-            Shader.SetGlobalFloat(CoverageId, _override);
+            SetCover(_override);
         }
 
         /// <summary>

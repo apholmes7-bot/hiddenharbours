@@ -301,6 +301,8 @@ Shader "HiddenHarbours/TerrainSplat"
             float4 _SunDir;
             float  _SunElevation;
             float  _ShadowStrength;
+            float _FoliageSnow;
+            float4 _SnowCoast, _SnowGround, _SnowShade, _SnowMiddle, _SnowLight;
 
             // (W4-4a) The UNDERWATER CLIP's two globals, outside UnityPerMaterial like the sun's: the
             // sea's drawn coverage in this camera (IsoFacetHullFeature's displaced-water target, alpha 1
@@ -473,6 +475,9 @@ Shader "HiddenHarbours/TerrainSplat"
                 float w[HH_MAT_COUNT], intensity[HH_MAT_COUNT];
                 float2 suv = TSA_WarpUV(wpx, uv);
                 TSA_GroundWeights(wp, wpx, suv, e, w, intensity);
+                // Keep the continuous track edge before pixel-true blending chooses a
+                // material. Snow must not alternate with bare mud inside a worn path.
+                float track = w[7] + w[19] + w[20];
                 float4 shoreAddresses[5];
                 // seat ruling s15, 11-07: physical protection on a wall's strand;
                 // the S11 procedural foot exclusion elsewhere, including fixtures without walls.
@@ -603,6 +608,27 @@ Shader "HiddenHarbours/TerrainSplat"
                 // The kit flattens each tile's low-frequency mean on purpose (README §4) — this
                 // layer is the shader's half of that bargain.
                 col = TSA_Macro(col, wp);
+
+                // Only above spring high water. The margin may move inland, never seaward.
+                // Use broad stepped drifts, with no pixel hash or repeating tile pattern.
+                [branch] if (_FoliageSnow > 0 && e > _SnowCoast.x)
+                {
+                    float drift = TSA_VNoise(wpx * _SnowCoast.z, 37.0);
+                    float bank = TSA_VNoise(wpx * _SnowCoast.z * 5.0, 41.0);
+                    float field = w[0] + w[1] + w[8] + w[9] + w[12] + w[18];
+                    float eligible = field + w[2] * _SnowGround.x + (w[3] + w[5] + w[11]) * _SnowGround.y;
+                    if (e > _SnowCoast.x + _SnowCoast.y * bank)
+                    {
+                        if (track >= _SnowGround.z)
+                            col *= lerp(float3(1,1,1), float3(0.49,0.57,0.65), _FoliageSnow);
+                        else if (eligible * _FoliageSnow > 0.8 * drift + 0.2 * bank)
+                        {
+                            float3 snow = drift < 0.26 ? _SnowLight.rgb :
+                                          drift > 0.78 ? _SnowShade.rgb : _SnowMiddle.rgb;
+                            col = snow;
+                        }
+                    }
+                }
 
                 // NMC H4: the road floor over the ground, where its chunks are resident (see the header).
                 [branch]

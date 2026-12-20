@@ -494,6 +494,15 @@ MonoBehaviour:
     MeltDays: 28
     ThawInterval: 14
     ThawCover: 0.38
+    SpringHighWater: 2.2
+    TideMargin: 0.16
+    DriftMetres: 4.5
+    SandCover: 0.94
+    StoneCover: 0.48
+    TrackWeight: 0.28
+    SnowShade: {r: 0.651, g: 0.745, b: 0.796, a: 1}
+    SnowMiddle: {r: 0.827, g: 0.886, b: 0.91, a: 1}
+    SnowLight: {r: 0.941, g: 0.965, b: 0.965, a: 1}
   DepthDrop:
     SinkSpeedPerKgMps: 2
     MinSinkSpeedMps: 0.5

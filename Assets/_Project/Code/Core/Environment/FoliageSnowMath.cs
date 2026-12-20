@@ -123,6 +123,13 @@ namespace HiddenHarbours.Core
         [Min(0)] public int ThawInterval;
         [Range(0, 1)] public float ThawCover;
 
+        [Header("Snow on the coast")]
+        public float SpringHighWater;
+        [Min(0)] public float TideMargin;
+        [Min(0.1f)] public float DriftMetres;
+        [Range(0, 1)] public float SandCover, StoneCover, TrackWeight;
+        public Color SnowShade, SnowMiddle, SnowLight;
+
         /// <summary>
         /// The proposed default (the owner rules the shape): bare through High Summer, first snow on the
         /// 19th of The Turn, full cover from the 1st of Hard Winter and through it, then a slow melt that
@@ -136,6 +143,13 @@ namespace HiddenHarbours.Core
             MeltDays = 28,
             ThawInterval = 14,
             ThawCover = 0.38f,
+            SpringHighWater = 2.2f,
+            TideMargin = 0.16f,
+            DriftMetres = 4.5f,
+            SandCover = 0.94f, StoneCover = 0.48f, TrackWeight = 0.28f,
+            SnowShade = new Color32(166, 190, 203, 255),
+            SnowMiddle = new Color32(211, 226, 232, 255),
+            SnowLight = new Color32(240, 246, 246, 255),
         };
     }
 }

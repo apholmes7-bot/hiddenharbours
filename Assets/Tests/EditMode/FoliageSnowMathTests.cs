@@ -35,6 +35,18 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void ShippedGroundKeepsTheWetBandAndExposesStones()
+        {
+            var s = UnityEditor.AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset").FoliageSnow;
+            Assert.GreaterOrEqual(s.SpringHighWater, 2.2f);
+            Assert.GreaterOrEqual(s.TideMargin, 0);
+            Assert.That(s.SandCover, Is.InRange(0f, 1f));
+            Assert.That(s.StoneCover, Is.InRange(0f, s.SandCover));
+            Assert.That(s.TrackWeight, Is.InRange(0.01f, 1f));
+            Assert.Greater(s.DriftMetres, 0);
+        }
+
+        [Test]
         public void TwoIsolatedThawsPerWinter_RecomputedInAnyOrder()
         {
             for (int year = 1; year <= 64; year++)

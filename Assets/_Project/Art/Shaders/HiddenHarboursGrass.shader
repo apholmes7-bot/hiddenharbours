@@ -274,13 +274,15 @@ Shader "HiddenHarbours/GrassWind"
                 return OUT;
             }
 
+            float _FoliageSnow;
             half4 frag(Varyings IN) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(IN);
                 half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
                 half4 col = tex * IN.color;
                 // discard near-transparent texels so the tuft silhouette stays clean and sorts without a quad halo.
-                clip(col.a - _AlphaClip);
+                // The low blade layer is buried as the cover closes.
+                clip(col.a - _AlphaClip - _FoliageSnow);
                 return col;
             }
             ENDHLSL
