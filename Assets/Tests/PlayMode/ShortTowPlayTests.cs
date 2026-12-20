@@ -90,6 +90,44 @@ namespace HiddenHarbours.Tests.PlayMode
             _ball.Interact(InteractActor.For(at, _pickup.transform.right, ControlMode.OnFoot));
         }
 
+        // Optional second camera pass. Present each rig broadside so the jack travel
+        // and the two separate loads are visible, then leave the parked trailer behind.
+        IEnumerator SideView(string key)
+        {
+            _body = GameObject.Find("Wharf_" + key).GetComponent<BallTrailer>();
+            var bay = new Vector2(-113, key == "bunk_dory" ? 64 : 57);
+            var facing = Quaternion.Euler(0, 0, -90);
+            var rb = _pickup.GetComponent<Rigidbody2D>();
+            rb.position = bay;
+            rb.rotation = -90;
+            _pickup.transform.SetPositionAndRotation(bay, facing);
+            _body.gameObject.SetActive(false);
+            yield return null;
+            _body.transform.SetPositionAndRotation(bay + Vector2.right *
+                (_body.Rating.BallY - _body.Rating.SocketY - 1.5f), facing);
+            _body.gameObject.SetActive(true);
+            _pedals.Release();
+            Enter();
+            yield return _stage.ReFrameOn(bay);
+            yield return Run(key + "-side-back", 10, -0.55f);
+            WorkBall();
+            Assert.AreSame(_body, _ball.Trailer);
+            yield return Run(key + "-side-hitch", 22);
+            Enter();
+            yield return Run(key + "-side-tow", 20, 0.6f, -0.7f);
+            yield return Run(key + "-side-stop", 9, 0, 0, true);
+            WorkBall();
+            yield return Run(key + "-side-drop", 22);
+            Assert.True(_body.JackDown);
+            Vector2 parked = _body.transform.position;
+            Enter();
+            yield return Run(key + "-side-clear", 13, 0.6f);
+            yield return Run(key + "-side-park", 8, 0, 0, true);
+            Assert.Greater(Vector2.Distance(_body.Socket, _ball.WorldPosition), 2);
+            Assert.Less(Vector2.Distance(parked, _body.transform.position), 0.001f);
+            Assert.True(_controls.LeaveDriving());
+        }
+
         [UnityTest]
         public IEnumerator LoanPickupHitchesTurnsReversesAndParksBothLoads()
         {
@@ -108,6 +146,13 @@ namespace HiddenHarbours.Tests.PlayMode
             _pedals = new HeldDriveInput();
             _controls.ConfigureDriveInput(_pedals);
             yield return _stage.FrameOn(GameObject.Find("WharfLoanFlatbed").transform.position);
+            if (_dir != null && System.Environment.GetEnvironmentVariable("HH_TOW_SIDE") == "1")
+            {
+                Time.captureDeltaTime = 0.125f;
+                yield return SideView("bunk_dory");
+                yield return SideView("utility_short");
+                yield break;
+            }
             yield return Frame("yard");
             EventBus.Subscribe<GroundPrintMade>(Tread);
             Time.captureDeltaTime = 0.125f;
