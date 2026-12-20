@@ -114,7 +114,8 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator TheBandAndTheFloor_AtTwoBeats()
         {
             WharfNightStage.RequireAGraphicsDevice();
-            string output = Arg("-tavernBandPlates");
+            string comparison = Arg("-tavernFigureLight");
+            string output = comparison ?? Arg("-tavernBandPlates");
             if (output == null) Assert.Ignore("Tavern band plates are an explicitly requested GPU evidence run.");
             Assert.AreNotEqual(SaveStore.DefaultPath, SaveStore.ActivePath, "the run must not touch the player's save");
             Directory.CreateDirectory(output);
@@ -141,7 +142,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(tavern, "the tavern is not standing in the scene");
             Vector2 ground = tavern.transform.position;
             Time.timeScale = 1f;
-            yield return _stage.FrameOn(ground);
+            yield return _stage.FrameOn(ground, comparison == null ? WharfNightStage.PlateHeightPx : 540);
             var follow = Object.FindAnyObjectByType<CameraFollow>();
             Assert.IsNotNull(follow);
             follow.enabled = false;
@@ -185,6 +186,12 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 20; i++) yield return null;
             yield return new WaitForSecondsRealtime(2f); // the lamps look at the clock once a real second
 
+            if (comparison != null)
+            {
+                yield return CompareRoomLight(clock, comparison, ground, players);
+                yield break;
+            }
+
             var report = new StringBuilder();
             report.Append("music clock set aside: the band keeps ").Append(band.FallbackBpm.ToString("F0", CultureInfo.InvariantCulture))
                   .Append(" bpm on the game clock\n");
@@ -227,6 +234,114 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Still(clock, output, "03-taproom-with-the-borrowed-floor-game-lens", ground + TaproomLook, downbeat, report);
 
             File.WriteAllText(Path.Combine(output, "tavern-band.txt"), report.ToString());
+        }
+
+        // Hold the routines, pose, hearth and camera for all four renders. The native lens
+        // deliberately has no separate figure target. The close lens must use it.
+        IEnumerator CompareRoomLight(HiddenHarbours.Environment.GameClock clock, string output,
+                                     Vector2 ground, List<(VillagerRoutine villager, NpcBandActivityDef part)> players)
+        {
+            var profile = LampPoolSystem.Instance.Profile;
+            var previous = profile.RoomFigures;
+            var report = new StringBuilder();
+            string[] labels = { "NOW", "A", "B", "C" };
+            try
+            {
+                yield return Lens(1f);
+                foreach (double hour in new[] { 19.5, 22.0 })
+                {
+                    clock.SeekTo((97d + hour / 24d) * clock.Config.SecondsPerDay); // Hard Winter day 14
+                    Time.timeScale = 1f;
+                    Vector2 centre = ground + Vector2.up;
+                    var cam = _stage.Camera;
+                    cam.transform.position = new Vector3(centre.x, centre.y, cam.transform.position.z);
+                    yield return new WaitForSecondsRealtime(2f);
+                    MusicClocks.Current = Elsewhere;
+                    Time.timeScale = 0f;
+                    TickLight();
+                    for (int i = 0; i < 6; i++) yield return null;
+                    Grab(hour < 20 ? "1930" : "2200", false);
+                }
+
+                // Rotate the starting look each block. Exclude readback, PNG encoding and switch frames.
+                var timer = new System.Diagnostics.Stopwatch();
+                using (var draws = Unity.Profiling.ProfilerRecorder.StartNew(Unity.Profiling.ProfilerCategory.Render, "Draw Calls Count"))
+                {
+                    for (int pass = 0; pass < 4; pass++)
+                        for (int j = 0; j < labels.Length; j++)
+                        {
+                            int k = (j + pass) % labels.Length;
+                            profile.RoomFigures = (LampShadowProfile.FigureLook)k;
+                            for (int i = 0; i < 4; i++) yield return null;
+                            for (int i = 0; i < 12; i++)
+                            {
+                                timer.Restart();
+                                yield return null;
+                                timer.Stop();
+                                long calls = draws.Valid ? draws.LastValue : 0;
+#if UNITY_EDITOR
+                                if (calls <= 0) calls = UnityEditor.UnityStats.drawCalls;
+#endif
+                                report.AppendLine(FormattableString.Invariant($"sample {labels[k]} {timer.Elapsed.TotalMilliseconds:F4} {calls}"));
+                            }
+                        }
+                }
+                yield return Lens(CloseLens);
+                Vector2 band = Centre(players) + Vector2.up * CloseLookLift;
+                _stage.Camera.transform.position = new Vector3(band.x, band.y, _stage.Camera.transform.position.z);
+                MusicClocks.Current = Elsewhere;
+                Time.timeScale = 0f;
+                for (int i = 0; i < 6; i++) yield return null;
+                Grab("band", true);
+            }
+            finally
+            {
+                profile.RoomFigures = previous;
+                File.WriteAllText(Path.Combine(output, "measurements.txt"), report.ToString());
+            }
+
+            void Grab(string name, bool close)
+            {
+                var rooms = Object.FindObjectsByType<RoomAmbient>();
+                // Presenters mark their figure children DontSave, excluded by FindObjectsByType.
+                var figures = Resources.FindObjectsOfTypeAll<IsoCharacterFigureRenderer>();
+                var block = new MaterialPropertyBlock();
+                var show = typeof(RoomAmbient).GetMethod("LateUpdate", BindingFlags.Instance | BindingFlags.NonPublic);
+                var write = typeof(IsoCharacterFigureRenderer).GetMethod("WriteAshoreProperties", BindingFlags.Instance | BindingFlags.NonPublic);
+                var cam = _stage.Camera;
+                Assert.IsTrue(IsoFacetFigureTarget.FiguresLive);
+                var texture = new Texture2D(_stage.Width, _stage.Height, TextureFormat.RGBA32, false);
+                try
+                {
+                    for (int k = 0; k < labels.Length; k++)
+                    {
+                        profile.RoomFigures = (LampShadowProfile.FigureLook)k;
+                        foreach (var room in rooms)
+                            if (room.isActiveAndEnabled) show.Invoke(room, null);
+                        int lit = 0;
+                        foreach (var figure in figures)
+                        {
+                            if (!figure.isActiveAndEnabled || !figure.gameObject.scene.isLoaded || figure.AshoreOverlay == null) continue;
+                            write.Invoke(figure, null);
+                            figure.AshoreOverlay.GetPropertyBlock(block);
+                            var light = block.GetVector("_HHRoomFigure");
+                            if (light.w <= 0f) continue;
+                            lit++;
+                            Assert.AreEqual(k >= 2, light.x > 0f);
+                        }
+                        report.AppendLine($"look {labels[k]} lit {lit} face lamps {Shader.GetGlobalFloat("_HHLampFaceCount")}");
+                        Assert.AreEqual(k > 0 && RoomAmbient.Lit.Count > 0, lit > 0);
+                        texture.LoadRawTextureData(_stage.Capture());
+                        texture.Apply();
+                        string id = name + "-" + labels[k];
+                        File.WriteAllBytes(Path.Combine(output, id + ".png"), texture.EncodeToPNG());
+                        var map = Shader.GetGlobalVector(IsoFacetFigureTarget.PixelMapId);
+                        report.AppendLine($"{id} frame {Time.frameCount} hour {clock.HourOfDay:F3} at {cam.transform.position} half {cam.orthographicSize} grid {map} pools {LampPoolSystem.Instance.ActivePoolCount} rooms {RoomAmbient.Lit.Count}");
+                        Assert.AreEqual(close, map.w > 1f, id);
+                    }
+                }
+                finally { Object.DestroyImmediate(texture); }
+            }
         }
 
         void Lend(string routineId, NpcDanceActivityDef[] spots, int couple, DanceRole role, string stageStation,

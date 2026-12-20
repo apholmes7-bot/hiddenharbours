@@ -498,10 +498,14 @@ Shader "HiddenHarbours/IsoFacetOverlay"
                 float room = _HHRoomFigure.w;
                 if (room > 0.0 && SAMPLE_TEXTURE2D_LOD(_HHRoomSheet, sampler_HHRoomSheet, _HHRoomFoot.xy, 0).a < _HHRoomFoot.z)
                     room = 0.0;
+                float3 paint = c.rgb;
                 if (room < 1.0)
-                    c.rgb *= lerp(HHLampFaceRatio(i.worldXY, stepX, stepY, p, hullIdAtPixel), 1.0, room);
+                    c.rgb *= HHLampFaceRatio(i.worldXY, stepX, stepY, p, hullIdAtPixel);
                 if (room > 0.0)
+                {
+                    c.rgb = lerp(c.rgb, paint, room);
                     c.rgb += room * _HHRoomFigure.rgb * c.rgb * saturate(1.0 - c.rgb);
+                }
                 // Her own lamps' light on her faces, her fittings, her gear and her crew, ADDED (see HHBoatGlowAdd).
                 // A figure takes the light the deck at its feet takes (see HHFigureFoot).
                 int2 footP;
