@@ -501,6 +501,10 @@ namespace HiddenHarbours.Art
             float rate01 = FoamBuffer.Injection01(horizontalSpeed, verticalRate,
                                                   _wakeSpeedKnee, wakeExponent, _wakeWeight,
                                                   _slapRateKnee, _slapExponent, _slapWeight);
+            // A hull under motor making way at harbour speed still stirs a little water at her stern
+            // (HullWaveSettings.MotorVSlowTrail); at speed, and at rest, this is the rate above unchanged.
+            bool slowTrail = _way != VesselWay.Moored && !IsRowed();
+            if (slowTrail) rate01 = HullWaveMath.MotorSlowTrail01(rate01, horizontalSpeed, in hullWaves);
             float amount = rate01 * Mathf.Max(_depositPerSecond, 0f) * dt * strength;
             // The FRESHNESS mark (the buffer's age channel) is the dt-INDEPENDENT rate, scaled by this
             // hull's own contribution dial but never by the frame's dt — a clock reset, not a deposit.
@@ -519,9 +523,10 @@ namespace HiddenHarbours.Art
             // until it saturates. So the edge is fed the WAKE channel alone, and the share is taken
             // out of only that part of the stamp, which keeps the two conserved against each other at
             // any mix of the two channels. At rest the bob channel's churn is untouched.
-            float wake01 = Mathf.Min(rate01,
-                FoamBuffer.Shape01(horizontalSpeed, _wakeSpeedKnee, wakeExponent)
-                * Mathf.Max(_wakeWeight, 0f));
+            float wakeShape = FoamBuffer.Shape01(horizontalSpeed, _wakeSpeedKnee, wakeExponent)
+                              * Mathf.Max(_wakeWeight, 0f);
+            if (slowTrail) wakeShape = HullWaveMath.MotorSlowTrail01(wakeShape, horizontalSpeed, in hullWaves);
+            float wake01 = Mathf.Min(rate01, wakeShape);
             float depositRate = wake01 * Mathf.Max(_depositPerSecond, 0f) * strength;
             FoamDispersal dispersal = BuildDispersal(position, depositRate, horizontalSpeed, dt,
                                                      out float share);
@@ -570,8 +575,9 @@ namespace HiddenHarbours.Art
                 // The capsule from the trail's last capsule to here — continuous at any frame rate.
                 // While the water draws her waves, a broad hull's trail band is held to her prop wash,
                 // so the waves beside it show (HullWaveSettings.TrailFoamMaxHalfWidthMetres).
-                _pending = new FoamInjection(_trailFrom, position,
-                                             HullWaveMath.TrailFoamRadius(RadiusMeters, _way != VesselWay.Moored, in hullWaves),
+                float radius = HullWaveMath.TrailFoamRadius(RadiusMeters, _way != VesselWay.Moored, in hullWaves);
+                if (slowTrail) radius = HullWaveMath.MotorTrailRadius(radius, horizontalSpeed, in hullWaves);
+                _pending = new FoamInjection(_trailFrom, position, radius,
                                              Mathf.Clamp01(amount), vigour, in dispersal);
                 _trailFrom = position;
                 // The dispersal can outlive the stamp it was taken from: a gently-working hull whose
