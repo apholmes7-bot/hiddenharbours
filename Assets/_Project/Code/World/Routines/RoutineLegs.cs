@@ -254,6 +254,7 @@ namespace HiddenHarbours.World
                 }
                 into[i] = hour;
             }
+            for (int i = 1; i < n; i++) into[i] = RoutinePlanner.EarlyHour(into[i], into[i - 1], entries[i]);
         }
 
         /// <summary>The largest per-day shift block <paramref name="i"/> may take on top of the person's own

@@ -70,6 +70,8 @@ namespace HiddenHarbours.Tests.World.EditMode
                 uint seed = RoutineSchedule.RoutineSeed(Seed, r.Id);
                 float[] deps = Enumerable.Range(0, authored.Length)
                     .Select(i => RoutineSchedule.DepartureHour(authored, i, seed, r.ScheduleJitterMinutes)).ToArray();
+                // An arrive-by block someone is always early for comes through the door that much sooner, in both.
+                for (int i = 1; i < deps.Length; i++) deps[i] = RoutinePlanner.EarlyHour(deps[i], deps[i - 1], r.Entries[i]);
 
                 var it = new RoutineItinerary(r);
                 for (int day = 0; day < DaysPerWeek; day++)

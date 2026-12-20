@@ -47,6 +47,7 @@ MonoBehaviour:
       for the band
     Doing: {fileID: 11400000, guid: d967cb7587cf46738b106d1bfed86ec9, type: 2}
     ArriveByStartHour: 1
+    EarlyMinutes: 12
   - StartHour: 23
     StationId: station.st_peters.home_saltbox
     Activity: 0

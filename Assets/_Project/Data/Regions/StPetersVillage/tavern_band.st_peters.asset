@@ -32,6 +32,14 @@ MonoBehaviour:
     y: -2.56
     width: 3.9
     height: 2.56
+  Circuit:
+    CentreFromStation: {x: 0, y: -1.3}
+    RadiiMetres: {x: 0.65, y: 1.25}
+    HoldGapMetres: 0.62
+    LoopsPerLap: 6
+    TurnPace: 2.5
+    EaseSeconds: 4
+    ClearanceMetres: 0.25
   Players:
   - {fileID: 11400000, guid: d967cb7587cf46738b106d1bfed86ec9, type: 2}
   - {fileID: 11400000, guid: ea9d249e4bee47fd955f6bb77c1f3237, type: 2}

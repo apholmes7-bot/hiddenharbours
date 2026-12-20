@@ -1,0 +1,177 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aa39f725e3445b1ae3e83611868fc03, type: 3}
+  m_Name: FlatsDigBucketActivity
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcChoreographyActivityDef
+  Id: npc_activity.flats_dig_bucket
+  StartAt: {x: 1, y: -2.5}
+  StartFacingDegrees: 180
+  Opening:
+  - Note: "picks the bucket up by his barrel"
+    Walk: 0
+    At: {x: 1, y: -2.5}
+    FacingDegrees: 180
+    Seconds: 0.84
+    State: lift
+    ClipSeconds: 0.84
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: prop.clam_bucket
+    Action: 2
+    ActAtSeconds: 0.42
+    PlaceAt: {x: 0, y: 0}
+  - Note: "carries it down to his digging spot"
+    Walk: 1
+    At: {x: 0, y: 0}
+    FacingDegrees: 0
+    Seconds: 0
+    State: walk_buckets
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "sets it down beside him"
+    Walk: 0
+    At: {x: 0, y: 0}
+    FacingDegrees: 180
+    Seconds: 0.88
+    State: place
+    ClipSeconds: 0.88
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: prop.clam_bucket
+    Action: 4
+    ActAtSeconds: 0.44
+    PlaceAt: {x: 0.15, y: -0.55}
+  Loop:
+  - Note: "digs (seven turns of the shovel)"
+    Walk: 0
+    At: {x: 0, y: 0}
+    FacingDegrees: 270
+    Seconds: 6.3
+    State: dig
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 11400000, guid: 0c552481041f20f47b91f48ad16a4023, type: 2}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "stoops and lifts a clam out of the hole"
+    Walk: 0
+    At: {x: 0, y: 0}
+    FacingDegrees: 270
+    Seconds: 2.16
+    State: pickShell
+    ClipSeconds: 2.16
+    Stretch: 0
+    HeldProp: {fileID: 11400000, guid: 0c552481041f20f47b91f48ad16a4023, type: 2}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "turns and puts it in the bucket beside him"
+    Walk: 0
+    At: {x: 0, y: 0}
+    FacingDegrees: 180
+    Seconds: 0.88
+    State: place
+    ClipSeconds: 0.88
+    Stretch: 0
+    HeldProp: {fileID: 11400000, guid: 0c552481041f20f47b91f48ad16a4023, type: 2}
+    Piece: prop.clam_bucket
+    Action: 6
+    ActAtSeconds: 0.5
+    PlaceAt: {x: 0, y: 0}
+  Closing:
+  - Note: "digs on until his hour (takes up the slack)"
+    Walk: 0
+    At: {x: 0, y: 0}
+    FacingDegrees: 270
+    Seconds: 0
+    State: dig
+    ClipSeconds: 0
+    Stretch: 1
+    HeldProp: {fileID: 11400000, guid: 0c552481041f20f47b91f48ad16a4023, type: 2}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "his hour: picks up the bucket of clams"
+    Walk: 0
+    At: {x: 0, y: 0}
+    FacingDegrees: 180
+    Seconds: 0.84
+    State: lift
+    ClipSeconds: 0.84
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: prop.clam_bucket
+    Action: 2
+    ActAtSeconds: 0.42
+    PlaceAt: {x: 0, y: 0}
+  - Note: "walks away up the sand with it to his barrel"
+    Walk: 1
+    At: {x: 1, y: -2.5}
+    FacingDegrees: 0
+    Seconds: 0
+    State: walk_buckets
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "tips the clams into the barrel"
+    Walk: 0
+    At: {x: 1, y: -2.5}
+    FacingDegrees: 120
+    Seconds: 0.76
+    State: toss
+    ClipSeconds: 0.76
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: prop.clam_bucket
+    Action: 7
+    ActAtSeconds: 0.4
+    PlaceAt: {x: 0, y: 0}
+  - Note: "sets the bucket down by the barrel for next time"
+    Walk: 0
+    At: {x: 1, y: -2.5}
+    FacingDegrees: 180
+    Seconds: 0.88
+    State: place
+    ClipSeconds: 0.88
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: prop.clam_bucket
+    Action: 4
+    ActAtSeconds: 0.44
+    PlaceAt: {x: 1, y: -2.95}
+  StoreFrontId: 
+  TurnsToOpen: 0
+  Props:
+  - Id: prop.clam_bucket
+    SpritesByFill:
+    - {fileID: -136991785, guid: ac204dae7878bba4cae5fd93486a406a, type: 3}
+    - {fileID: 514077269, guid: fcc78fb31fc639f44b41f7c1ec894f0d, type: 3}
+    - {fileID: -656121477, guid: 789bc177ee52b2947b520bf8dc3f6881, type: 3}
+    - {fileID: 1723703750, guid: 255ed17963e865144a5be217a70d932d, type: 3}
+    - {fileID: -1410702091, guid: cecf278b11611df4fa8837e550a7f269, type: 3}
+    FillsPerPicture: 8
+    At: {x: 1, y: -2.95}
+    CarriedOffset: {x: 0.22, y: 0, z: 0.22}
+  CarryWalkState: walk_buckets
