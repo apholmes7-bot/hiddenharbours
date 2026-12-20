@@ -52,6 +52,10 @@ namespace HiddenHarbours.App.Editor
         // lifts a clam out and puts it in the bucket beside him, again and again, and at his hour carries the bucket
         // up to the barrel, tips the clams in and leaves it there (his Wednesday afternoon names the same work).
         const string FlatsDig = "FlatsDigBucketActivity";
+        // His father beside him for part of the afternoon tide (2026-12-20, the director chose Raymond): he brings the
+        // farmhouse's own bucket down, sets it beside him at his spot two strides east of Junior's, digs toward his son,
+        // lifts each clam into it, and at his hour carries it home up the hill for the supper.
+        const string FlatsDigBeside = "FlatsDigBesideActivity";
         // The band's parts (tavern_band.st_peters): each spot is measured from the stage's station on the north
         // wall, the station every band block names. The band strikes up at half past nine and plays until eleven
         // (tavern_band.st_peters' PlaysFromHour and PlaysUntilHour). Five players: the tin whistle is back (Eileen,
@@ -466,7 +470,8 @@ namespace HiddenHarbours.App.Editor
 
             // ---- the white farmhouse -------------------------------------------------------------------------------
             new Day("RaymondPoirier", "routine.raymond_poirier", walkSpeed: 1.15f, jitterMinutes: 6f,
-                    why: "Raymond sees to the hens at first light and does the island's odd jobs with Paul. (The " +
+                    why: "Raymond sees to the hens at first light and does the island's odd jobs with Paul; in the " +
+                         "afternoon he digs clams on the flats beside Junior and carries his bucket home for the supper. (The " +
                          "homestead field is not cleared yet: his field hours wait for it. His Friday and Saturday " +
                          "nights at the tavern wait for a free bar place: every one is a regular's or a visitor's.)",
                     new[]
@@ -477,9 +482,12 @@ namespace HiddenHarbours.App.Editor
                            "across the village to lend Paul a hand at the harbour gable"),
                         At(12.00f, StPetersFamilies.StationHomeFarmhouseB, RoutineActivity.Home, "home up the hill for his dinner"),
                         At(13.00f, StPetersFamilies.StationFarmhouseDooryardC, RoutineActivity.Work,
-                           "the afternoon about the farmhouse yard"),
-                        At(18.00f, StPetersFamilies.StationHomeFarmhouseB, RoutineActivity.Home,
-                           "supper at the farmhouse with Gisele and Eileen"),
+                           "an hour and a half about the farmhouse yard after his dinner"),
+                        At(14.50f, StPetersRoutines.StationFlatsDigBeside, RoutineActivity.Work,
+                           "down to the flats with the farmhouse bucket to dig beside Junior on the afternoon tide",
+                           FlatsDigBeside),
+                        At(17.00f, StPetersFamilies.StationHomeFarmhouseB, RoutineActivity.Home,
+                           "home up the hill with his bucket of clams, for supper at the farmhouse with Gisele and Eileen"),
                         At(19.50f, StPetersFamilies.StationFarmhouseDooryardC, RoutineActivity.Home,
                            "out on the step with Gisele in the evening"),
                         At(21.25f, StPetersFamilies.StationHomeFarmhouseB, RoutineActivity.Home, "in for the night"),

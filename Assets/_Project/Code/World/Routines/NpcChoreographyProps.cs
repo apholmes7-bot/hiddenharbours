@@ -146,16 +146,36 @@ namespace HiddenHarbours.World
                 for (int p = 0; p < work.Props.Length; p++)
                 {
                     string id = work.Props[p].Id;
-                    if (Track(plan, id, block, secondsPerGameHour, out ChoreoPieceWhere where, out _, out _, out _,
-                              out NpcChoreographyActivityDef owner) && where == ChoreoPieceWhere.InHands)
+                    if (!Track(plan, id, block, secondsPerGameHour, out ChoreoPieceWhere where, out _, out _, out _,
+                               out NpcChoreographyActivityDef owner)) continue;
+                    if (where == ChoreoPieceWhere.InHands)
                     {
                         acted = owner;
+                        prop = id;
+                        return true;
+                    }
+                    // Brought from home: the work of this block sets it down first, so she walks there with it.
+                    if (ArrivesWith(plan, block, id, out NpcChoreographyActivityDef bringer))
+                    {
+                        acted = bringer;
                         prop = id;
                         return true;
                     }
                 }
             }
             return false;
+        }
+
+        /// <summary>True when block <paramref name="block"/>'s work names prop <paramref name="id"/> and its first act on
+        /// it is setting it down (she brings it with her, as Raymond brings his own bucket from the farmhouse). Pure.</summary>
+        public static bool ArrivesWith(RoutinePlan plan, int block, string id, out NpcChoreographyActivityDef work)
+        {
+            work = null;
+            if (plan == null || block < 0 || block >= plan.BlockCount) return false;
+            if (!(plan.DoingAt(block) is NpcChoreographyActivityDef acted) || !acted.TryProp(id, out _)) return false;
+            if (!acted.ArrivesCarrying(id)) return false;
+            work = acted;
+            return true;
         }
 
         /// <summary>The station block <paramref name="block"/> names, from her placed stop (the end of its walk) less the
@@ -185,19 +205,27 @@ namespace HiddenHarbours.World
             owner = null;
             if (plan == null || string.IsNullOrEmpty(id)) return false;
             bool any = false;
-            // The night's place: the last set-down of the day.
+            // The night's place: the last set-down of the day; or, when the day's last work with it ends with it in
+            // her hands (Raymond carries his own bucket home), put away at home, out of sight.
             for (int b = 0; b < plan.BlockCount; b++)
             {
                 if (!(plan.DoingAt(b) is NpcChoreographyActivityDef work) || !work.TryProp(id, out ChoreoProp found)) continue;
                 if (!any) { prop = found; any = true; }
                 NpcChoreographyActivityDef.Window(plan, b, 0f, secondsPerGameHour, out _, out double whole);
-                work.PieceAt(id, whole, whole, plan.WalkSpeedMetresPerSecond, out _, out _, out bool placed, out Vector2 at);
-                if (placed) { where = ChoreoPieceWhere.AtHome; home = StationOf(plan, b, work) + at; }
+                ChoreoPieceWhere left = work.PieceAt(id, whole, whole, plan.WalkSpeedMetresPerSecond, out _, out _,
+                                                     out bool placed, out Vector2 at);
+                if (left == ChoreoPieceWhere.InHands || left == ChoreoPieceWhere.Gone) where = ChoreoPieceWhere.Gone;
+                else if (placed) { where = ChoreoPieceWhere.AtHome; home = StationOf(plan, b, work) + at; }
             }
             if (!any) return false;
             for (int b = 0; b < block && b < plan.BlockCount; b++)
             {
-                if (!(plan.DoingAt(b) is NpcChoreographyActivityDef work) || !work.TryProp(id, out _)) continue;
+                // A piece carried away from its work is put away at the first block without it (she is home).
+                if (!(plan.DoingAt(b) is NpcChoreographyActivityDef work) || !work.TryProp(id, out _))
+                {
+                    if (where == ChoreoPieceWhere.InHands) where = ChoreoPieceWhere.Gone;
+                    continue;
+                }
                 NpcChoreographyActivityDef.Window(plan, b, 0f, secondsPerGameHour, out _, out double whole);
                 ChoreoPieceWhere after = work.PieceAt(id, whole, whole, plan.WalkSpeedMetresPerSecond, out int done,
                                                       out bool emptied, out bool placed, out Vector2 at);
@@ -222,7 +250,9 @@ namespace HiddenHarbours.World
             int c = pose.BlockIndex;
             if (!Track(plan, id, c, secondsPerGameHour, out ChoreoPieceWhere where, out home, out fills, out prop, out _))
                 return ChoreoPieceWhere.Untold;
-            if (pose.Walking) return where;   // on the walk to block c: as the work before left it
+            // On the walk to block c: as the work before left it, or in her hands when c's work brings it from home.
+            if (pose.Walking)
+                return where != ChoreoPieceWhere.InHands && ArrivesWith(plan, c, id, out _) ? ChoreoPieceWhere.InHands : where;
             if (plan.DoingAt(c) is NpcChoreographyActivityDef work && work.TryProp(id, out _))
             {
                 NpcChoreographyActivityDef.Window(plan, c, hourOfDay, secondsPerGameHour, out double since, out double window);

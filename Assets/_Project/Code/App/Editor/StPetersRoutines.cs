@@ -85,6 +85,15 @@ namespace HiddenHarbours.App.Editor
         /// station onto HIGHER ground than the one it was derived from.</summary>
         public const float BesideStationMetres = 3f;
 
+        /// <summary>Raymond's digging spot from Junior's, metres (2026-12-20, the director: Raymond digs beside his
+        /// son): two strides east of him, on the inland side of the same sand (west of Junior the sand is under spring
+        /// high water), so Raymond digs looking out over his son's shoulder toward the bar, clear of Junior's bucket
+        /// (south of Junior), of the barrel (south) and of the lookout (east).</summary>
+        public static readonly Vector2 FlatsDigBesideOffset = new Vector2(1.8f, -0.5f);
+
+        /// <summary>The way Raymond faces at his digging spot: west-north-west, toward Junior and the bar.</summary>
+        public const float FlatsDigBesideHeadingDegrees = 285f;
+
         /// <summary>How far back along the bar-head road toward the green, in metres, the bar head stands from where the
         /// road passes nearest Junior's digging spot. The bar head is the flats lane's end and the landing the creek
         /// boat and the quad use, so it stays on the road's own line; only Junior (and whoever takes the lookout)
@@ -660,6 +669,7 @@ namespace HiddenHarbours.App.Editor
             Outdoor(StationFlatsHead, BarHead, 270f, LaneFlatsHead, FlatsHeadWhy);
             Outdoor(StationFlatsLookout, FlatsLookout, 270f, LaneFlatsHead, FlatsLookoutWhy);
             Outdoor(StationFlatsDig, JuniorSpot, 270f, LaneFlatsHead, FlatsDigWhy);
+            Outdoor(StationFlatsDigBeside, FlatsDigBeside, FlatsDigBesideHeadingDegrees, LaneFlatsHead, FlatsDigBesideWhy);
             Outdoor(StationSlipHead, StPetersLandingLayout.Entry,
                     HeadingTo(StPetersLandingLayout.Entry, BasilSpot),
                     LaneSlipHead,
@@ -1092,6 +1102,8 @@ namespace HiddenHarbours.App.Editor
         public const string StationFlatsLookout = P + "flats_lookout";
         /// <summary>Junior's digging spot on the sand, off the bar head's lane node (2026-12-15).</summary>
         public const string StationFlatsDig = P + "flats_dig";
+        /// <summary>Raymond's digging spot beside Junior's (2026-12-20), off the same lane node.</summary>
+        public const string StationFlatsDigBeside = P + "flats_dig_b";
         public const string StationSlipHead = P + "slip_head";
         public const string StationWharfHead = P + "wharf_head";
         public const string StationHomeSaltbox = P + "home_saltbox";
@@ -1194,6 +1206,7 @@ namespace HiddenHarbours.App.Editor
             StationTavernStove, StationTavernStage,
             StationFlatsDig,
             StationHomeBasil,
+            StationFlatsDigBeside,
         }.Concat(StPetersFamilies.AllStationIds).ToArray();
 
         /// <summary>Every lane junction this region declares — the names a station may hang off.</summary>
@@ -1218,6 +1231,9 @@ namespace HiddenHarbours.App.Editor
         /// on higher ground than the digging and between it and the village.</summary>
         public static Vector2 FlatsLookout => Toward(JuniorSpot, StPetersBuilder.VillageGreen, BesideStationMetres);
 
+        /// <summary>Raymond's digging spot: <see cref="FlatsDigBesideOffset"/> from Junior's.</summary>
+        public static Vector2 FlatsDigBeside => JuniorSpot + FlatsDigBesideOffset;
+
         /// <summary>The three flats stations' reasons, as the station table carries them.</summary>
         public const string FlatsHeadWhy =
             "the bar head, where the bar-head road meets the sand - the landing the creek boat and the quad cross " +
@@ -1225,6 +1241,9 @@ namespace HiddenHarbours.App.Editor
         public const string FlatsDigWhy =
             "the head of the flats, on the sand above the tide with his barrel up the beach behind him - where a " +
             "man who digs for a living stands, looking west out over the bar, a few strides down off the road's end";
+        public const string FlatsDigBesideWhy =
+            "two strides east of Junior's digging, on the inland side of the same sand, looking out past him to the " +
+            "bar - where his father digs beside him for part of the afternoon tide";
         public const string FlatsLookoutWhy =
             "a few strides inland of the digging, looking west - the sun goes down over the bar, and this is the " +
             "only place on the island you can watch it do that";
