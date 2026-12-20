@@ -427,6 +427,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 {
                     Freeze(true);
                     yield return null; yield return null;
+                    if (x.ContainsKey("shadowlog")) ShadowLog(tag);
                     SaveFrozen(tag, x, boat);
                     // ab=_Prop:v/... (same form as set=): the same frozen moment again with those dials, so a
                     // layer is told apart on one frame instead of across two moments of a moving sea
@@ -725,6 +726,30 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             for (int f = 0; f < 4; f++) { if (_drive != null) _drive(); yield return null; }
             HideHud();
+        }
+
+        // shadowlog=1: every sun-shadow caster in view, what its shadow renderer is doing at the shot
+        void ShadowLog(string tag)
+        {
+            var f = typeof(SpriteShadow).GetField("_shadow", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            Vector3 c = _cam.transform.position;
+            float hh = _cam.orthographicSize, hw = hh * _cam.aspect;
+            _log.AppendLine(string.Format(CultureInfo.InvariantCulture, "  {0}: SHADOWLOG strength {1:0.000} elev {2:0.000}",
+                tag, Shader.GetGlobalFloat("_ShadowStrength"), Shader.GetGlobalFloat("_SunElevation")));
+            foreach (SpriteShadow s in Object.FindObjectsByType<SpriteShadow>(FindObjectsSortMode.None))
+            {
+                Vector3 q = s.transform.position;
+                if (Mathf.Abs(q.x - c.x) > hw + 6f || Mathf.Abs(q.y - c.y) > hh + 6f) continue;
+                var r = f != null ? f.GetValue(s) as SpriteRenderer : null;
+                var mpb = new MaterialPropertyBlock();
+                Color col = Color.clear;
+                if (r != null) { r.GetPropertyBlock(mpb); col = r.color; }
+                _log.AppendLine(string.Format(CultureInfo.InvariantCulture,
+                    "    caster '{0}' at {1} active {2} shadow {3} enabled {4} visible {5} force-off {6} order {7} mat '{8}' colour a {9:0.000} quiet {10}",
+                    s.name, Fmt(q), s.isActiveAndEnabled, r != null, r != null && r.enabled, r != null && r.isVisible,
+                    r != null && r.forceRenderingOff, r != null ? r.sortingOrder : 0,
+                    r != null && r.sharedMaterial != null ? r.sharedMaterial.name : "-", col.a, s.Quiet));
+            }
         }
 
         void Freeze(bool on)
