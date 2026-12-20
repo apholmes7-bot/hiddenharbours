@@ -87,6 +87,10 @@ namespace HiddenHarbours.App.Editor
         public const float DooryardPairHalfMetres = 0.5f;
         /// <summary>How far a gardener stands off the centre of the bed row she works, on the path side.</summary>
         public const float GardenStandOffMetres = 1.6f;
+        /// <summary>How many half-metre steps past Gisele Raymond stands in the farmhouse dooryard. The gate side of
+        /// the step is about 0.34 m off the yard's front pickets, so he read as standing in the fence; 1.5 m past
+        /// her he is about 1 m clear of it and clear of the shrubs either side.</summary>
+        public const int FarmFenceClearanceSteps = 3;
         /// <summary>Where along the wharf deck, from the slip head (0) to Basil's spot (1), the three stage hands work.</summary>
         public static readonly float[] WharfStageAlong = { 0.3f, 0.5f, 0.7f };
         /// <summary>The green slot index (as <see cref="StPetersRoutines.GreenSlot"/> counts) of the fifth place.</summary>
@@ -244,11 +248,14 @@ namespace HiddenHarbours.App.Editor
             // The farmhouse's own dooryard is Eileen's (StationFarmhouseDooryard); the Poiriers stand either side of it.
             Vector2 farm = StPetersBuilder.WhiteFarmhousePos;
             Vector2 farmYard = StPetersInhabitants.Dooryard(StPetersBuilder.WhiteFarmhousePos);
-            Vector2 fb = DooryardPlace(farmYard, farm, 2), fc = DooryardPlace(farmYard, farm, -2);
+            // The gate side of the step runs into the pickets and a shrub, so Raymond stands past Gisele instead,
+            // further along the dooryard from the gate, where the front fence has fallen back.
+            Vector2 fb = DooryardPlace(farmYard, farm, 2),
+                    fc = DooryardPlace(farmYard, farm, 2 + FarmFenceClearanceSteps);
             rows.Add(new OutdoorRow(StationFarmhouseDooryardB, fb, StPetersRoutines.HeadingTo(fb, green), StPetersRoutines.LaneFarmhouse,
                                     "the farmhouse dooryard, beside the boarder's step"));
             rows.Add(new OutdoorRow(StationFarmhouseDooryardC, fc, StPetersRoutines.HeadingTo(fc, green), StPetersRoutines.LaneFarmhouse,
-                                    "the farmhouse dooryard, the other side - where the hens are seen to"));
+                                    "the farmhouse dooryard, past the boarder's step and clear of the pickets - where the hens are seen to"));
 
             rows.Add(new OutdoorRow(StationGardenRowsA, GardenRowsA, 0f, LaneWestGarden,
                                     "in the west garden at the family's rows, facing the bed"));

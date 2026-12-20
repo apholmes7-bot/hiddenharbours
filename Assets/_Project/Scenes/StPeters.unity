@@ -89702,11 +89702,11 @@ MonoBehaviour:
     LaneNodeName: lane_farmhouse
     Why: the farmhouse dooryard, beside the boarder's step
   - Id: station.st_peters.farmhouse_dooryard_c
-    Position: {x: 15.051403, y: 21.324081}
-    StandHeadingDegrees: -150.61009
+    Position: {x: 17.559053, y: 18.882423}
+    StandHeadingDegrees: -140.83272
     Interior: {fileID: 0}
     LaneNodeName: lane_farmhouse
-    Why: the farmhouse dooryard, the other side - where the hens are seen to
+    Why: the farmhouse dooryard, past the boarder's step and clear of the pickets - where the hens are seen to
   - Id: station.st_peters.garden_rows_a
     Position: {x: -12.5, y: 19.9}
     StandHeadingDegrees: 0
@@ -189707,7 +189707,7 @@ Transform:
   m_GameObject: {fileID: 970017491}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15.051403, y: 21.324081, z: 0}
+  m_LocalPosition: {x: 17.559053, y: 18.882423, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -189760,7 +189760,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1117
+  m_SortingOrder: 1126
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1864626629, guid: 8fa7c980b74f44a4780848277007be49, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
