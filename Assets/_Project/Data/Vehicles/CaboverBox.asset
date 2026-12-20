@@ -43,3 +43,4 @@ MonoBehaviour:
   AfloatDragDecelerationMetersPerSecondSquared: 1.2
   SwimHysteresisMeters: 0.06
   CameraWorldHeightMeters: 18
+  TruckEngineSound: 1

@@ -57,6 +57,15 @@ namespace HiddenHarbours.Audio
                  "must hold one steady rev with no acceleration baked into it.")]
         public AudioClip OutboardEngine;
 
+        [System.Serializable]
+        public sealed class TruckSounds
+        {
+            public AudioClip Idle, PullAway;
+            [Min(0)] public float FullMetres;
+            [Min(0)] public float EarshotMetres;
+        }
+        public TruckSounds Trucks;
+
         [Tooltip("The SACRED rising-wind tell (P1/P5). Faded up as the wind strengthens, ahead of danger, " +
                  "so the source must be an even wind with no gusts and no events of its own.")]
         public AudioClip WindTell;

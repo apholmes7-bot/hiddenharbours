@@ -23,6 +23,11 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 0eac1c169fe94674b567056cd9437e5e, type: 3}
   - {fileID: 8300000, guid: 12d2e10dd1d4416391196230081d1adf, type: 3}
   HullRow: {fileID: 0}
+  Trucks:
+    Idle: {fileID: 8300000, guid: 03d03c17c7514b7d9a59f60aa2b97d50, type: 3}
+    PullAway: {fileID: 8300000, guid: 06dc69d74e2f455a8b84e4d04077e553, type: 3}
+    FullMetres: 4
+    EarshotMetres: 32
   OutboardEngine: {fileID: 8300000, guid: 53a2d7c984444aefb73920fcc7f14af9, type: 3}
   WindTell: {fileID: 8300000, guid: 805cd99312b140d285f919a6d93ac161, type: 3}
   CatchSting: {fileID: 8300000, guid: f04c52af2499af04b8d0d092837b18d3, type: 3}

@@ -189,6 +189,9 @@ namespace HiddenHarbours.Vehicles
             if (_drivable && _vehicle.BallTrailers?.Length > 0 && GetComponent<BallHitch>() == null)
                 gameObject.AddComponent<BallHitch>();
 
+            if (_drivable && _vehicle.TruckEngineSound && GetComponent<TruckEngine>() == null)
+                gameObject.AddComponent<TruckEngine>();
+
             if (!_paintResolved)
             {
                 // The KEY is fixed on her first dressing (where she was placed), so a truck driven across the

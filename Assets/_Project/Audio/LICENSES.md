@@ -158,6 +158,13 @@ fade and the last 220 ms by a raised-cosine fade, normalised to `10**(-3/20)`, a
 `SFX/foghorn.wav` as 44.1 kHz mono PCM16. WAVs were written with SoundFile. No compressor,
 limiter, pitch shift, reverb, or widening was applied.
 
+## Truck engine credits
+
+| Row | Files | Recording | Licence | Edit on 2026-12-20 |
+| --- | --- | --- | --- | --- |
+| 81 | `Ambient/truck_idle.ogg`, `Sources~/Diesel-Ford-LTL9000-idle-435656.mp3` | [Ford LTL9000 idle](https://freesound.org/people/YellowJacketStudios/sounds/435656/) by YellowJacketStudios, Freesound MP3 preview 435656 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 39–49 s, last beat matched by correlation at 48.91367 s, linear wrap blend 80 ms, -9 dB, mono 44100 Hz Vorbis q6. |
+| 82 | `Ambient/truck_depart.ogg`, `Sources~/Delivery-truck-pull-away-637922.mp3` | [Delivery truck pull-away](https://freesound.org/people/kyles/sounds/637922/) by kyles, Freesound MP3 preview 637922 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 18–22 s, 40 ms in, 950 ms fade before the pass, -12 dB, mono 44100 Hz Vorbis q6. |
+
 ## Credits owed (CC BY)
 
 The game has no credits screen yet. When it gets one, these lines go in it word for word:

@@ -287,6 +287,7 @@ namespace HiddenHarbours.Audio
             if (set.Gulls          != null) _gulls          = set.Gulls;
             if (set.GullCalls      != null) _gullTakes      = set.GullCalls;   // the separate calls, played instead of the slot
             if (set.HullRow        != null) _hullRow        = set.HullRow;
+            _trucks = set.Trucks;
             if (set.OutboardEngine != null) _outboardEngine = set.OutboardEngine;
             if (set.WindTell       != null) _windTell       = set.WindTell;
             if (set.CatchSting     != null) _catchSting     = set.CatchSting;
@@ -340,7 +341,11 @@ namespace HiddenHarbours.Audio
         }
 
         private void OnEnable()  => Subscribe();
-        private void OnDisable() => Unsubscribe();
+        private void OnDisable()
+        {
+            Unsubscribe();
+            foreach (var voice in _motors) voice.Stop();
+        }
         private void OnDestroy()
         {
             Unsubscribe();
@@ -770,10 +775,74 @@ namespace HiddenHarbours.Audio
             _music.Play();
         }
 
+        sealed class Motor
+        {
+            public AudioSource Idle, Departure;
+            public ITruckEngine Engine;
+            public bool Moving, Heard;
+
+            public void Stop()
+            {
+                if (Idle != null) Idle.Stop();
+                if (Departure != null) Departure.Stop();
+                Engine = null;
+                Moving = false;
+            }
+        }
+
+        AudioClipSetDef.TruckSounds _trucks;
+        readonly System.Collections.Generic.List<Motor> _motors = new();
+
+        Motor VoiceFor(ITruckEngine engine)
+        {
+            Motor free = null;
+            foreach (var voice in _motors)
+            {
+                if (voice.Engine == engine) return voice;
+                if (voice.Engine == null) free = voice;
+            }
+            if (free == null)
+            {
+                free = new Motor {
+                    Idle = MakeSource("Truck idle", _trucks.Idle, true, false),
+                    Departure = MakeSource("Truck departure", _trucks.PullAway, false, false)
+                };
+                _motors.Add(free);
+            }
+            free.Engine = engine;
+            free.Idle.Play();
+            return free;
+        }
+
+        void MixTrucks(float bus)
+        {
+            if (_trucks == null || _trucks.Idle == null || _trucks.PullAway == null) return;
+            foreach (var voice in _motors) voice.Heard = false;
+            var engines = TruckEngines.All;
+            for (int i = 0; i < engines.Count; i++)
+            {
+                var engine = engines[i];
+                if (!engine.Running) continue;
+                var voice = VoiceFor(engine);
+                voice.Heard = true;
+                float distance = Vector2.Distance(engine.Position, ListenerPosition(engine.Position));
+                float level = AudioDirectorLogic.EngineGain(bus * _engineLayerGain, 0f)
+                    * OutdoorAudioLogic.Reach(distance, _trucks.FullMetres, _trucks.EarshotMetres);
+                voice.Idle.volume = voice.Departure.volume = level;
+                bool moving = engine.Moving;
+                if (moving && !voice.Moving) voice.Departure.Play();
+                if (!moving && voice.Moving) voice.Departure.Stop();
+                voice.Moving = moving;
+            }
+            foreach (var voice in _motors)
+                if (voice.Engine != null && !voice.Heard) voice.Stop();
+        }
+
         private void ApplyMix()
         {
             float amb = _ambienceVolume * _masterVolume;
             float ambDucked = AudioDirectorLogic.DuckedGain(amb, _duck);
+            MixTrucks(ambDucked);
             float bedGain = AudioDirectorLogic.CalmBedGain(_tell01);
             // The outdoor beds (sea and gulls) duck under a roof; the tell, the horn, the oars and the engine do not.
             float outdoorBeds = ambDucked * AudioDirectorLogic.UnderRoofGain(_indoors01, _indoorsAmbienceGain);

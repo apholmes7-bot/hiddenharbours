@@ -73,6 +73,10 @@ wind poll and reset each time you board, so the gate is **per-trip**. (Charter g
 earned, not constant"; bible §8.3 "the home exhale".) A **sale** (`CatchSold`) still warms
 unconditionally — see the flag below.
 
+### Truck engines
+
+The public Trucks block holds `Ambient/truck_idle.ogg` and `Ambient/truck_depart.ogg` (licence rows 81–82). Each running truck loops the first and triggers the second once as it leaves rest. Both use the ducked ambience bus at the outboard idle gain and fall away with distance. The decoded cuts measure -31.3 and -31.8 LUFS, together -28.7 LUFS against the outboard at -27.6 LUFS. The two play clips add 150,336 bytes. The MP3 source previews stay outside Unity import in Sources~.
+
 ### The oars on the stroke, and the engine bed
 A rowed boat has **no looping bed**. Its oars are heard **on the stroke**: the oar splash publishes the Core
 `OarBladeWater` on the frame a ROWING blade goes in (catch) or comes out (release), the same frame the splash
