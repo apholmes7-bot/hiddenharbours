@@ -17,6 +17,9 @@ namespace HiddenHarbours.World
         /// <summary>Stable id, <c>door.snake_case</c>. Append-only.</summary>
         public string Id = "door.example";
 
+        [Tooltip("Overhead detail to draw across the doorway, in pixels from the bottom left of the shell cell. Empty for a plain door.")]
+        public RectInt CanopyPixels;
+
         [Header("Who it opens for")]
         [Tooltip("How far out from the threshold, metres, someone coming to the door makes it open: the step and a stride beyond.")]
         [Min(0f)] public float ReachOutMetres = 2.2f;

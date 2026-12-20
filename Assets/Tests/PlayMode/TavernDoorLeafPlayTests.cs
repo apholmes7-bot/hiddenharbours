@@ -61,6 +61,8 @@ namespace HiddenHarbours.Tests.PlayMode
             EventBus.Subscribe(_hear);
             yield return null;
             Assert.That(door.Openness, Is.EqualTo(0f), "shut with nobody at it");
+            var canopy = _tavern.transform.Find("Door canopy").GetComponent<SpriteRenderer>();
+            Assert.IsTrue(canopy.enabled);
             Assert.That(door.Leaf.enabled, Is.False);
 
             // The villager walks in, and the door is open as she crosses.
@@ -73,6 +75,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(atThreshold, Is.GreaterThanOrEqualTo(0.99f), "open as the villager crosses the threshold, going in");
             yield return Wait(door, 2f);
             Assert.That(door.Openness, Is.EqualTo(0f), "shut behind her");
+            Assert.IsTrue(canopy.enabled, "the villager passed under the porch");
 
             // The player walks in: open as he crosses; once he is inside the cutaway draws the room and no leaf.
             float playerIn = float.NaN;
@@ -80,6 +83,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(playerIn, Is.GreaterThanOrEqualTo(0.99f), "open as the player crosses, going in");
             Assert.That(building.IsInside, Is.True, "the building took him in");
             Assert.That(door.Leaf.enabled, Is.False, "no leaf over the room's cutaway");
+            Assert.IsFalse(canopy.enabled, "the porch clears the inside view");
 
             // Both out again, the villager first: someone leaving opens it too.
             float villagerOut = float.NaN, playerOut = float.NaN;
@@ -90,6 +94,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(building.IsInside, Is.False);
             yield return Wait(door, 2f);
             Assert.That(door.Openness, Is.EqualTo(0f), "shut once both are clear");
+            Assert.IsTrue(canopy.enabled, "the porch returns with the shell");
             Assert.That(door.Leaf.enabled, Is.False);
             Assert.That(_heard.Count, Is.GreaterThanOrEqualTo(2));
             Assert.That(_heard[0].Opened, Is.True);

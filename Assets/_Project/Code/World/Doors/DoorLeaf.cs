@@ -192,9 +192,51 @@ namespace HiddenHarbours.World
                 call.SoonestArrivalSeconds = Mathf.Min(call.SoonestArrivalSeconds, distance / speed);
         }
 
+        private SpriteRenderer _canopy;
+        private Sprite _canopySprite;
+
+        /// <summary>The overhang covers heads all the way out to the front of the doorway sweep.</summary>
+        public static int CanopyOrder(float thresholdY, float sweepOut) =>
+            Mathf.Min(SortingBands.DecorCeiling, EffectSorting.BandOrderAt(thresholdY - sweepOut) + 1);
+
+        private void ShowCanopy()
+        {
+            if (!Application.isPlaying || _def == null || _shell == null || _shell.sprite == null) return;
+            RectInt area = _def.CanopyPixels;
+            if (area.width <= 0 || area.height <= 0) return;
+            if (_canopy == null)
+            {
+                // Use the same cell, pivot and secondary maps as the shell. Only the overhang
+                // is repeated in front of the walker. The original casts the sole shadow.
+                var part = new GameObject("Door canopy") { layer = _shell.gameObject.layer };
+                part.transform.SetParent(_shell.transform, false);
+                _canopySprite = Instantiate(_shell.sprite);
+                _canopySprite.OverrideGeometry(new[]
+                {
+                    new Vector2(area.xMin, area.yMin), new Vector2(area.xMin, area.yMax),
+                    new Vector2(area.xMax, area.yMax), new Vector2(area.xMax, area.yMin)
+                }, new ushort[] { 0, 1, 2, 0, 2, 3 });
+                _canopy = part.AddComponent<SpriteRenderer>();
+                _canopy.sprite = _canopySprite;
+                _canopy.sharedMaterial = _shell.sharedMaterial;
+                _canopy.sortingLayerID = _shell.sortingLayerID;
+                _canopy.sortingOrder = CanopyOrder(DoorPoint.y, _def.SweepOutMetres);
+            }
+            bool outside = isActiveAndEnabled && _shell.enabled && !_shell.forceRenderingOff;
+            if (_canopy.enabled != outside) _canopy.enabled = outside;
+            if (_canopy.color != _shell.color) _canopy.color = _shell.color;
+        }
+
+        private void OnDestroy()
+        {
+            if (_canopy != null) Destroy(_canopy.gameObject);
+            if (_canopySprite != null) Destroy(_canopySprite);
+        }
+
         // Draw the state: the open picture over the shell, or nothing (the shell's own shut door); the light through it.
         private void Show()
         {
+            ShowCanopy();
             int frame = _frames != null ? DoorSwing.FrameFor(_swing.Openness, _frames.Length) : -1;
             Frame = frame;
             if (_leaf != null)
