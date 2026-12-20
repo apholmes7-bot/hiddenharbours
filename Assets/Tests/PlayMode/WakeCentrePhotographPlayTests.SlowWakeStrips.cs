@@ -52,7 +52,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 $"Nine Mile Creek, arriving at {finish} heading west\n");
 
             string phases = System.Environment.GetEnvironmentVariable("HH_WAKE_SLOW_PHASE") ?? "before,after";
-            string hours = System.Environment.GetEnvironmentVariable("HH_WAKE_SLOW_HOURS") ?? "11,21.4";
+            string hours = System.Environment.GetEnvironmentVariable("HH_WAKE_SLOW_HOURS") ?? "15,21.4,23.5";
             float captureWas = Time.captureDeltaTime;
             var clock = GameServices.Clock;
             Assert.IsNotNull(clock);
@@ -83,6 +83,11 @@ namespace HiddenHarbours.Tests.PlayMode
                         string runs = System.Environment.GetEnvironmentVariable("HH_WAKE_SLOW_RUNS") ?? "0.5,1,2,stop";
                         foreach (string run in runs.Split(','))
                         {
+                            // Rebase flow for each pair after the previous wash has settled. The
+                            // tint can take different numbers of frames to settle on each pass.
+                            clock.TimeScale = 0f;
+                            clock.SeekTo(clock.TotalSeconds);
+                            for (int settle = 0; settle < 3; settle++) yield return null;
                             if (run == "stop")
                             {
                                 // 5 s at 2 m/s, slowing evenly to a stop over 8 s, then 6 s lying still.
@@ -135,7 +140,8 @@ namespace HiddenHarbours.Tests.PlayMode
             var clock = GameServices.Clock;
             clock.TimeScale = 1f;
             double startFlow = clock.FlowSeconds;
-            // Speeds are through the water, as measured by FoamInjector. The hour (and current) is fixed.
+            // Track in water-relative metres so the two arms have identical framing through the
+            // stop. Give the non-simulated body the corresponding ground velocity for FoamInjector.
             Vector2 current = GameServices.Environment.Sample().CurrentVector;
             Debug.Log($"[slow-wake] {tag} current {current:F3}");
 
@@ -145,6 +151,7 @@ namespace HiddenHarbours.Tests.PlayMode
             int frames = Mathf.CeilToInt(seconds * SlowFps);
             int shot = 0;
             bool sawWave = false;
+            int owner = HullWaves.OwnerOf(she.Go);
             for (int frame = 0; frame < frames; frame++)
             {
                 float t = frame / (float)SlowFps;
@@ -154,7 +161,6 @@ namespace HiddenHarbours.Tests.PlayMode
                 Vector2 look = Look();
                 _cam.transform.position = new Vector3(look.x, look.y, _cam.transform.position.z);
                 yield return null;
-                int owner = HullWaves.OwnerOf(she.Go);
                 HullWaveField field = HullWaves.Field;
                 double flow = clock.FlowSeconds;
                 if (frame == SlowEvery)
@@ -171,11 +177,12 @@ namespace HiddenHarbours.Tests.PlayMode
                         strongest = Mathf.Max(strongest, wave.Amplitude);
                         livePeak = Mathf.Max(livePeak, wave.AmplitudeAt(flow));
                     }
-                sawWave |= livePeak > 0f && Shader.GetGlobalVector("_HHHullWaveParams").x > 0f;
+                float uploaded = Shader.GetGlobalVector("_HHHullWaveParams").x;
+                sawWave |= livePeak > 0f && uploaded > 0f;
                 if (rowed) Assert.Zero(arms, "Rowed dory laid a motor V");
                 csv.AppendLine(string.Format(CultureInfo.InvariantCulture,
                     "{0},{1:F3},{2:F3},{3},{4},{5:F4},{6:F3},{7:F4},{8},{9}", frame, t, v,
-                    hers, field?.Count ?? -1, strongest, flow, livePeak, arms, Shader.GetGlobalVector("_HHHullWaveParams").x));
+                    hers, field?.Count ?? -1, strongest, flow, livePeak, arms, uploaded));
                 if ((frame + 1) % SlowEvery != 0) continue;
                 byte[] rgba = Capture();
                 var tex = new Texture2D(_w, _h, TextureFormat.RGBA32, false);
@@ -185,6 +192,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 Object.DestroyImmediate(tex);
             }
             File.WriteAllText(Path.Combine(root, $"{tag}.csv"), csv.ToString());
+            Assert.AreEqual(frames / SlowEvery, shot);
+            Assert.AreEqual(seconds, clock.FlowSeconds - startFlow, 2.0 / SlowFps, $"{tag}: clock drift");
             if (speedAt(0f) > GameServices.HullWaves.MinSpeed)
                 Assert.IsTrue(sawWave, $"{tag}: no live waves reached the water");
             if (System.Environment.GetEnvironmentVariable("HH_WAKE_PROBE") == "1")
@@ -229,7 +238,7 @@ namespace HiddenHarbours.Tests.PlayMode
             // Let her foam and waves die away before the next run over the same water.
             Time.captureDeltaTime = 0.5f;
             for (int i = 0; i < Mathf.CeilToInt(SlowSettleSeconds / 0.5f); i++) yield return null;
-            Time.captureDeltaTime = 0f;
+            Time.captureDeltaTime = 1f / SlowFps;
         }
     }
 }
