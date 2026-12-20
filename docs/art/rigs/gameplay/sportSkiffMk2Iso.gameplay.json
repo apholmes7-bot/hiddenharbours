@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/boat-gameplay-geometry@1",
   "rig": "sportSkiffMk2IsoRig.js",
   "exportSymbol": "SportSkiffMk2Iso",
-  "derivedFromRigSha256": "fc0dcbc9bbcbafd8f3cf8943af50bf013b00460cd5ba6876f7c546812457c89c",
+  "derivedFromRigSha256": "f0f07db5a95d82ac66738b66e1ac84182c534f0e655e01ca1967f8e54b14f2d5",
   "units": "metres",
   "frame": {
     "origin": "amidships / keel-bottom / centreline",

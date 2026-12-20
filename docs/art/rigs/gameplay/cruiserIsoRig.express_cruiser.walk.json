@@ -5,7 +5,7 @@
  "hull": "express_cruiser",
  "label": "Express cruiser 31",
  "kind": "cabin",
- "derivedFromRigSha256": "e431aafbd98293864a7a16ab1d88e3d591623c2da7841dcbc8cf31c00aed72e5",
+ "derivedFromRigSha256": "7fc3490bea450a0970f2c1a12157a170200e77e8bbba1068d63b3e205e2e5b47",
  "authoring": "Written by the rig: CruiserIso.byId('express_cruiser').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

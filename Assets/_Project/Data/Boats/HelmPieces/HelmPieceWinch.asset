@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2199b30c0b4f44339ca6f07f071add82, type: 3}
+  m_Name: HelmPieceWinch
+  m_EditorClassIdentifier:
+  Id: helm_piece.winch
+  Size: {x: 112, y: 144}
+  Body: {fileID: 2800000, guid: ace7f020218744df9150a619a463cce9, type: 3}
+  Overlay: {fileID: 2800000, guid: 598111e5cb7e4f44b0a887e0da02be88, type: 3}
+  Parts:
+  - Name: lever_port
+    Sheet: {fileID: 2800000, guid: 168edcd7569c45ffb285223684f3d3db, type: 3}
+    At: {x: 12, y: 22}
+    Cell: {x: 28, y: 104}
+    Frames: 9
+    Columns: 9
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+  - Name: lever_stbd
+    Sheet: {fileID: 2800000, guid: b24119c19732453fa01ff5fde4af6b67, type: 3}
+    At: {x: 40, y: 22}
+    Cell: {x: 28, y: 104}
+    Frames: 9
+    Columns: 9
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+  - Name: needle
+    Sheet: {fileID: 2800000, guid: 32e53f6d55c64154a6249894470d74df, type: 3}
+    At: {x: 73, y: 23}
+    Cell: {x: 27, y: 27}
+    Frames: 21
+    Columns: 21
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+  - Name: pto_lamp
+    Sheet: {fileID: 2800000, guid: 153fe1d131bb41368eaf426467dfaf81, type: 3}
+    At: {x: 78, y: 68}
+    Cell: {x: 17, y: 17}
+    Frames: 1
+    Columns: 1
+    LinesPerState: 1
+    StateRows: 1
+    AtEach: []

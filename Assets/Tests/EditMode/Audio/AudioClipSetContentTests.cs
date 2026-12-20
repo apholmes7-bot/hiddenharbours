@@ -52,6 +52,7 @@ namespace HiddenHarbours.Tests.Audio
             "CalmBed", "Gulls", "HullRow", "OutboardEngine", "WindTell", "ModerateSeaBed", "RoughSeaBed",
             "RodCreakLoop", "PayoutTickLoop", "StrainGroanLoop", "ReelClickLoop", "SurfaceThrashLoop",
             "RainOnGround", "RainOnWater", "TavernHearth",
+            "ShoreSand", "ShoreRocks", "SurfFar", "DockLapping", "Creek", "Hens", "MeadowWind",
         };
 
         /// <summary>The slots deliberately left empty — and they are empty for two different reasons.
@@ -68,7 +69,7 @@ namespace HiddenHarbours.Tests.Audio
             "HullRow", "HomeWarmth", "CastEntry",
         };
 
-        private const int ExpectedFilledSlots = 28;
+        private const int ExpectedFilledSlots = 34;
 
         // ---- fixture ----------------------------------------------------------------------------
 
@@ -102,6 +103,121 @@ namespace HiddenHarbours.Tests.Audio
                 .ToList();
         }
 
+        /// <summary>The songbird phrases (takes in the Outdoor block), as (name, clip).</summary>
+        private static List<(string Name, AudioClip Clip)> GullCalls()
+        {
+            var set = LoadSet();
+            var list = new List<(string Name, AudioClip Clip)>();
+            if (set.GullCalls == null) return list;
+            for (int i = 0; i < set.GullCalls.Length; i++) list.Add(("GullCalls[" + i + "]", set.GullCalls[i]));
+            return list;
+        }
+
+        /// <summary>
+        /// The gulls are separate calls, each its own short file cut from the gull bed with the bed's silence on
+        /// both sides, so a call is played whole and never the same one twice running. Several, mono, short, and
+        /// each starting and ending in silence (no click at the cut).
+        /// </summary>
+        [Test]
+        public void TheGullCalls_AreSeveralShortSeparateCalls_EachCutInSilence()
+        {
+            var calls = GullCalls();
+            Assert.That(calls.Count, Is.GreaterThanOrEqualTo(4), "a handful of calls, or the repeats show again");
+            var files = new HashSet<string>();
+            foreach (var (name, clip) in calls)
+            {
+                Assert.IsNotNull(clip, name + " is empty");
+                Assert.IsTrue(files.Add(AssetDatabase.GetAssetPath(clip)), name + ": the same file twice");
+                Assert.AreEqual(1, clip.channels, name + " is mono");
+                Assert.That(clip.length, Is.InRange(0.3f, 4.5f), name + ": one call, not a bed");
+                if (clip.loadState != AudioDataLoadState.Loaded) clip.LoadAudioData();
+                var d = new float[clip.samples];
+                Assert.IsTrue(clip.GetData(d, 0), name);
+                int edge = clip.frequency / 100;   // 10 ms
+                float ends = 0f, peak = 0f;
+                for (int i = 0; i < d.Length; i++)
+                {
+                    peak = Mathf.Max(peak, Mathf.Abs(d[i]));
+                    if (i < edge || i >= d.Length - edge) ends = Mathf.Max(ends, Mathf.Abs(d[i]));
+                }
+                Assert.Less(ends, 0.003f, name + ": the first and last 10 ms are the bed's silence, faded");
+                Assert.Less(peak, 0.9f, name + ": peaks " + peak);
+            }
+        }
+
+        /// <summary>
+        /// Two listeners heard one call as a piercing double squeal on the beach (gull_call_5): it is 6 dB down, and
+        /// the calls are levelled by how loud the ear hears them (the loudest 400 ms, K-weighted, as momentary LUFS are
+        /// measured), not by plain rms, so none stands out. The squeal stays under the rest rather than back up to them.
+        /// </summary>
+        [Test]
+        public void TheGullCalls_SitTogetherByEar_AndTheSquealIsUnderTheRest()
+        {
+            var levels = new List<(string Name, double Lufs)>();
+            foreach (var (name, clip) in GullCalls())
+            {
+                Assert.IsNotNull(clip, name);
+                if (clip.loadState != AudioDataLoadState.Loaded) clip.LoadAudioData();
+                var d = new float[clip.samples];
+                Assert.IsTrue(clip.GetData(d, 0), name);
+                levels.Add((Path.GetFileName(AssetDatabase.GetAssetPath(clip)), MomentaryMaxLufs(d, clip.frequency)));
+            }
+            int squeal = levels.FindIndex(l => l.Name == "gull_call_5.ogg");
+            Assert.GreaterOrEqual(squeal, 0, "the squealing call is still one of the calls");
+            var rest = levels.Where((l, i) => i != squeal).Select(l => l.Lufs).OrderBy(v => v).ToList();
+            double median = rest[rest.Count / 2];
+            Debug.Log("[Audio test] gull calls, momentary LUFS: " + string.Join(", ", levels.Select(l => $"{l.Name} {l.Lufs:F1}")));
+            foreach (var (name, lufs) in levels)
+                Assert.That(lufs, Is.LessThanOrEqualTo(median + 1.0), name + " stands out above the others by ear");
+            foreach (double v in rest) Assert.That(v, Is.GreaterThanOrEqualTo(median - 1.0), "the calls sit together");
+            Assert.That(levels[squeal].Lufs, Is.LessThanOrEqualTo(median - 1.0), "the squeal is under the rest");
+        }
+
+        /// <summary>The loudest 400 ms of <paramref name="x"/>, K-weighted (BS.1770's two stages), as LUFS.</summary>
+        private static double MomentaryMaxLufs(float[] x, int rate)
+        {
+            // Stage 1: the head's high shelf (+4 dB above about 1.7 kHz); stage 2: the 38 Hz high-pass.
+            double w = 2 * Math.PI * 1681.9744509555319 / rate, A = Math.Pow(10, 3.99984385397 / 40), q = 0.7071752369554193;
+            double al = Math.Sin(w) / (2 * q), c = Math.Cos(w), sa = 2 * Math.Sqrt(A) * al;
+            double[] b1 = { A * ((A + 1) + (A - 1) * c + sa), -2 * A * ((A - 1) + (A + 1) * c), A * ((A + 1) + (A - 1) * c - sa) };
+            double[] a1 = { (A + 1) - (A - 1) * c + sa, 2 * ((A - 1) - (A + 1) * c), (A + 1) - (A - 1) * c - sa };
+            double w2 = 2 * Math.PI * 38.13547087602444 / rate, al2 = Math.Sin(w2) / (2 * 0.5003270373238773), c2 = Math.Cos(w2);
+            double[] b2 = { (1 + c2) / 2, -(1 + c2), (1 + c2) / 2 };
+            double[] a2 = { 1 + al2, -2 * c2, 1 - al2 };
+            double[] y = Biquad(Biquad(x.Select(v => (double)v).ToArray(), b1, a1), b2, a2);
+            int win = (int)(0.4 * rate);
+            double sum = 0, best = 0;
+            for (int i = 0; i < y.Length; i++)
+            {
+                sum += y[i] * y[i];
+                if (i >= win) sum -= y[i - win] * y[i - win];
+                best = Math.Max(best, sum);
+            }
+            return -0.691 + 10 * Math.Log10(Math.Max(1e-20, best / win));
+        }
+
+        private static double[] Biquad(double[] x, double[] b, double[] a)
+        {
+            var y = new double[x.Length];
+            double x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+            for (int i = 0; i < x.Length; i++)
+            {
+                double v = (b[0] * x[i] + b[1] * x1 + b[2] * x2 - a[1] * y1 - a[2] * y2) / a[0];
+                x2 = x1; x1 = x[i]; y2 = y1; y1 = v; y[i] = v;
+            }
+            return y;
+        }
+
+        private static List<(string Name, AudioClip Clip)> SongbirdPhrases()
+        {
+            var set = LoadSet();
+            var list = new List<(string Name, AudioClip Clip)>();
+            var phrases = set.Outdoor != null && set.Outdoor.Songbirds != null ? set.Outdoor.Songbirds.Phrases : null;
+            if (phrases == null) return list;
+            for (int i = 0; i < phrases.Length; i++) list.Add(("Outdoor.Songbirds.Phrases[" + i + "]", phrases[i]));
+            return list;
+        }
+
         private static float[] Samples(AudioClip clip, string slot)
         {
             if (clip.loadState != AudioDataLoadState.Loaded)
@@ -122,10 +238,10 @@ namespace HiddenHarbours.Tests.Audio
         // ---- the slot inventory -----------------------------------------------------------------
 
         [Test]
-        public void SetHasThirtyOneSlots_OneForEachManifestRow()
+        public void SetHasThirtyEightSlots_OneForEachManifestRow()
         {
-            Assert.AreEqual(31, ClipFields().Count(),
-                "The manifest has 31 slots — 7 original director slots, 4 moments, the talk tick, 13 rod-fight slots, 3 sea/fog slots, and rain on the ground, rain on water and the hearth. AudioClipSetDef must " +
+            Assert.AreEqual(38, ClipFields().Count(),
+                "The manifest has 38 slots — 7 original director slots, 4 moments, the talk tick, 13 rod-fight slots, 3 sea/fog slots, and rain on the ground, rain on water, the hearth, and the six outdoor place loops (shore sand, shore rocks, far surf, dock lapping, creek, hens) and the wind in the grass; the songbirds are phrases in the Outdoor block, not a slot. AudioClipSetDef must " +
                 "carry exactly one AudioClip field per slot.");
         }
 
@@ -192,6 +308,24 @@ namespace HiddenHarbours.Tests.Audio
                 "several bubbles filling at once share one slower cap");
         }
 
+        [Test]
+        public void Songbirds_AreEightSeparatePhrases_MonoShortAndDistinct()
+        {
+            var phrases = SongbirdPhrases();
+            Assert.AreEqual(8, phrases.Count, "the eight phrases the sound director picked, one take each");
+            var names = new HashSet<string>();
+            foreach (var (name, clip) in phrases)
+            {
+                Assert.IsNotNull(clip, $"{name}: an empty phrase");
+                Assert.IsTrue(names.Add(clip.name), $"{name}: {clip.name} twice — the takes are distinct");
+                Assert.AreEqual(1, clip.channels, $"{name}: mono");
+                Assert.AreEqual(RequiredHz, clip.frequency, $"{name}: {RequiredHz} Hz");
+                Assert.That(clip.length, Is.InRange(1f, 10f), $"{name}: a phrase, not a bed");
+                StringAssert.StartsWith("Assets/_Project/Audio/Ambient/Songbirds/", AssetDatabase.GetAssetPath(clip), name);
+                Samples(clip, name);
+            }
+        }
+
         // ---- the shape the runtime assumes ------------------------------------------------------
 
         [Test]
@@ -256,7 +390,7 @@ namespace HiddenHarbours.Tests.Audio
         public void CommittedAudioStaysUnderTheByteCeiling()
         {
             long total = 0;
-            foreach (var (name, clip) in FilledSlots())
+            foreach (var (name, clip) in FilledSlots().Concat(SongbirdPhrases()).Concat(GullCalls()))
             {
                 var assetPath = AssetDatabase.GetAssetPath(clip);
                 Assert.IsNotEmpty(assetPath, $"{name}: {clip.name} has no asset path.");
@@ -291,7 +425,7 @@ namespace HiddenHarbours.Tests.Audio
                                              "without it none of these files may be redistributed.");
 
             var text = File.ReadAllText(full);
-            foreach (var (name, clip) in FilledSlots())
+            foreach (var (name, clip) in FilledSlots().Concat(SongbirdPhrases()).Concat(GullCalls()))
             {
                 var file = Path.GetFileName(AssetDatabase.GetAssetPath(clip));
                 Assert.IsTrue(text.Contains(file),

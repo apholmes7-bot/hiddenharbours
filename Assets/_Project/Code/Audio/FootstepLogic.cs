@@ -62,6 +62,7 @@ namespace HiddenHarbours.Audio
             if (t == null) return string.Empty;
             if (g.Aboard) return t.DeckSurface ?? string.Empty;
             if (g.Indoors) return t.FloorSurface ?? string.Empty;
+            if (g.WaterDepth >= t.WadeDepthMetres && t.IndexOf(t.WadeSurface) >= 0) return t.WadeSurface;
             if (g.WaterDepth > t.SplashDepthMetres) return t.WaterSurface ?? string.Empty;
             if (g.OnWalkway) return t.WalkwaySurface ?? string.Empty;
             if (!string.IsNullOrEmpty(g.Zone)) return t.SurfaceForZone(g.Zone);

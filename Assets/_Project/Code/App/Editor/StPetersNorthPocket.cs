@@ -33,7 +33,10 @@ namespace HiddenHarbours.App.Editor
             {
                 Vector2 at = TexelCentre(x, row, width, height, centre, size);
                 if (!bounds.Contains(at)) continue;
-                float before = terrain.ElevationAtWithoutNorthPocket(at);
+                // Cut from the painted ground WITHOUT this ask, as the lane pocket is: at the dory's berth off the
+                // extension head the analytic profile is island ground the painted harbour is not, so a cut shaped on
+                // it would leave her aground. A second apply reproduces the same codes.
+                float before = minElevation + (maxElevation - minElevation) * original[row * width + x] / (float)ushort.MaxValue;
                 float after = terrain.NorthPocketElevation(at, before);
                 if (after >= before) continue;
                 ushort target = (ushort)Mathf.RoundToInt(Mathf.Clamp01(
@@ -71,6 +74,11 @@ namespace HiddenHarbours.App.Editor
                 throw new InvalidOperationException("The north pocket requires its own game patch ask.");
             if (ask.Retired) return 0;
             var map = StPetersTerrainPlan.LoadSeabed();
+            // The import decodes a patch's samples over the ask's own PatchRange; the samples written below are the
+            // map's codes, so the ask must carry the map's range (as the lane pocket's does) or the bed would rise.
+            if (ask.PatchRange.x != map.MinElevation || ask.PatchRange.y != map.MaxElevation)
+                throw new InvalidOperationException("The north-pocket ask's PatchRange " + ask.PatchRange +
+                    " is not the seabed map's range (" + map.MinElevation + ", " + map.MaxElevation + ").");
             var source = ImportWithoutPocket();
             int width = source.Grid.W, height = source.Grid.H;
             var go = new GameObject("NorthPocketProfile");
@@ -93,9 +101,12 @@ namespace HiddenHarbours.App.Editor
                         throw new InvalidOperationException("A north-pocket patch sample is not a source cell centre.");
                     samples[y * ask.Width + x] = updated[row * width + col];
                 }
-                ushort[] previous = GroundFileIntake.PatchOf(ask);
+                // A moved box (the dory's berth moved with the wharf head) leaves the old patch the wrong size:
+                // every sample is then new.
+                ushort[] previous = ask.Patch != null && ask.Patch.width == ask.Width && ask.Patch.height == ask.Height
+                    ? GroundFileIntake.PatchOf(ask) : null;
                 int changed = 0;
-                for (int i = 0; i < samples.Length; i++) if (samples[i] != previous[i]) changed++;
+                for (int i = 0; i < samples.Length; i++) if (previous == null || samples[i] != previous[i]) changed++;
                 string hash = GroundFileImport.Sha256BigEndian(samples);
                 if (changed == 0 && hash == ask.PatchSha256) return 0;
                 var pixels = new Color[samples.Length];

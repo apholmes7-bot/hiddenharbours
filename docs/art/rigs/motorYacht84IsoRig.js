@@ -1766,6 +1766,16 @@
     LADDER, STEPS: Object.assign({}, STEPS, { rise: r3(STEPS.rise), y0: r3(STEPS.y0), yTop: r3(STEPS.yTop) }), CLEATS, GEAR, render, ROCK, rock, project, _G: G,
     DINING_SOLE, interiorFaces: () => IF.slice(), interiorFaceCount: IF.length, fitCheck, doorFaces, leafTimes, renderCut, CUT_KEYS, HELM, WHEEL_GEO, ROOMS, BEDS, IDOORS, IFLIGHTS, get STAIR() { return STAIR; },
     geometry, get DOORS() { return clone(doorsOf().doors); }, DOOR_SET: DOOR_SET.map(d => Object.assign({}, d, { leaves: d.leaves.slice() })), partsList, WALK, CUTAWAY, GHOST, liftOf, walk };
+  // running lights: red and green bolted flush on her bow topsides under the sheer (the lamp kit's flush fittings, placed
+  // by the bake from these points); the masthead light is the kit's lantern seated on the steel block at the mast's head
+  // (cap = that block's height over the mast's top; seat = the lantern's glass half-height plus its base plate)
+  const NAV = { side: { y: 8.00, inset: 0.10, rise: 0.06 }, white: { y: -0.70, cap: 0.08 }, seat: 0.084 };
+  function navLens(kind, side) {
+    if (kind === 'white') return [0, NAV.white.y, MAST.zT + NAV.white.cap + NAV.seat];
+    const y = NAV.side.y; return [side * (sheerX(y) - NAV.side.inset), y, fSz(y) + NAV.side.rise]; }
+  function navMounts(dir, opts) { const pt = (v) => { const q = project(v, dir, opts); return { x: q.x, y: q.y }; };
+    return { port: pt(navLens('side', -1)), star: pt(navLens('side', 1)), mast: pt(navLens('white')) }; }
+  Object.assign(API, { NAV, navLens, navMounts });
   API.byId = (id) => id === HULL_ID ? API : null;
   root.MotorYacht84Iso = API;
 })(typeof globalThis !== 'undefined' ? globalThis : window);

@@ -5,7 +5,7 @@
  "hull": "motor_yacht_84",
  "label": "MOTOR YACHT 84",
  "kind": "ship",
- "derivedFromRigSha256": "74273f8c75b73c2e168ceb4ff246373d372d438f528f25d5dd7ad20cb1b1b408",
+ "derivedFromRigSha256": "76c8457560ffeefa7c4f1cea9e990b48804bd2820480ae95bdf851bf60cad17d",
  "authoring": "Written by the rig: MotorYacht84Iso.byId('motor_yacht_84').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.4 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

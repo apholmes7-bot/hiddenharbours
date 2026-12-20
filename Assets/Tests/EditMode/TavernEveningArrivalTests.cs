@@ -362,7 +362,8 @@ namespace HiddenHarbours.Tests.EditMode
 
         /// <summary>Owner 2026-12-15: Marguerite shuts the store at 17:30 (it was 18:30), so she has an evening before
         /// the tavern. Her day, the store's front (its displays come in) and its shelves (the islanders' buying ends)
-        /// all say the same hour.</summary>
+        /// all say the same hour. Since 2026-12-19 she turns the board to CLOSED herself: at 17:30 she is at the board,
+        /// in the block that turns it (arrive-by), and the block after it takes her away from the store.</summary>
         [Test]
         public void TheStoreShutsAtHalfPastFive_InHerDay_ItsFront_AndItsShelves()
         {
@@ -371,8 +372,14 @@ namespace HiddenHarbours.Tests.EditMode
             int last = System.Array.FindLastIndex(marguerite.Entries,
                                                   e => e.StationId == StPetersRoutines.StationStoreCounter);
             Assert.That(last, Is.GreaterThanOrEqualTo(0).And.LessThan(marguerite.Entries.Length - 1),
-                        "her day has a last block behind the counter, and a block after it");
-            Assert.That(marguerite.Entries[last + 1].StartHour, Is.EqualTo(Shuts), "she leaves the counter at 17:30");
+                        "her day has a last block at the store, and a block after it");
+            RoutineEntry shut = marguerite.Entries[last];
+            Assert.That(shut.StartHour, Is.EqualTo(Shuts), "she is at the board at 17:30");
+            Assert.That(shut.ArriveByStartHour, Is.True, "17:30 is when she reaches the board, not when she sets off");
+            Assert.That(shut.Doing, Is.InstanceOf<NpcStoreBoardActivityDef>(), "that block turns the board");
+            Assert.That(((NpcStoreBoardActivityDef)shut.Doing).TurnsToOpen, Is.False, "to CLOSED");
+            Assert.That(marguerite.Entries[last + 1].StationId, Is.Not.EqualTo(StPetersRoutines.StationStoreCounter),
+                        "and after it she leaves the store");
 
             var front = AssetDatabase.LoadAssetAtPath<StoreFrontDef>(
                 "Assets/_Project/Data/Resources/StoreFronts/StPetersGeneralStoreFront.asset");

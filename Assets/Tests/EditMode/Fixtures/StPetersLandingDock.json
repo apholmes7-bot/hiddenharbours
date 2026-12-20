@@ -37,7 +37,7 @@
     8914000000001003,
     8914000000001005
   ],
-  "protectedWharfSha256": "5b4a59c3399a9b7004532cf03c344c53d842c7c8a912c50efd03b82e36713255",
+  "protectedWharfSha256": "67248094e517c049bffc390f2f1bda058557bff308021179c9ef2481bf1caf11",
   "landingNonPlacementSha256": "79f7d88341c8eb7c1e3e2ad0b938e78ae5944f4f024bc5f1a77fe437d069df59",
   "placementIds": [
     "prop.stp_landing_bait_barrel",
@@ -49,7 +49,7 @@
     "station.st_peters.head_lamp",
     "station.st_peters.slip_lantern"
   ],
-  "outsidePocketTexelsSha256": "007caad84780be37b5bead2f7cf8674f93542807a78f0a39ac75a341849722f8",
-  "expectedWharfDocuments": 98,
-  "expectedOutsideTexels": 1580492
+  "outsidePocketTexelsSha256": "677948531292f46fc9505a26d01df9f148c20dbfbae011e2cfa4da9b6b46d553",
+  "expectedWharfDocuments": 168,
+  "expectedOutsideTexels": 1580478
 }

@@ -25,6 +25,9 @@ namespace HiddenHarbours.Art
         /// <summary>The child slot the merged fittings hang in under the hull's posed mesh.</summary>
         public const string Slot = "LampFittings";
 
+        /// <summary>Straight down in her rig metres (+x starboard, +y bow, +z up).</summary>
+        static readonly Vector3 RigDown = new Vector3(0f, 0f, -1f);
+
         /// <summary>One fitting placed on a hull: which lamp row, which body, and the point its lens is on.</summary>
         public readonly struct Placement
         {
@@ -68,6 +71,16 @@ namespace HiddenHarbours.Art
                 Fitting = new BoatLampFittingSet.Fitting { Mesh = mesh, FootDepthMetres = 0f, PostHalfWidthMetres = 0f };
                 Flush = true; Mount = BoatLampFittingSet.SidelightMount.House; SurfaceRigMetres = w.MountMetres;
                 NormalRigMetres = Vector3.zero; Turn = Quaternion.identity; Work = true;
+            }
+
+            /// <summary>A work light on its own POLE (a pole flood): the head at the measured point, its stub's foot
+            /// carried on down to where the pole is stepped on her deck by the unit post, as a bracket is.</summary>
+            public Placement(BoatLampFittingSet.Fitting fitting, BoatLampFittingSet.WorkLight w)
+            {
+                Row = -1; Kind = HullLampKind.CabinGlow; Fitting = fitting; LensRigMetres = w.LensMetres;
+                BracketMetres = w.MountMetres - (w.LensMetres - new Vector3(0f, 0f, fitting.FootDepthMetres));
+                Flush = false; Turn = Quaternion.identity; Mount = BoatLampFittingSet.SidelightMount.Hull;
+                SurfaceRigMetres = w.MountMetres; NormalRigMetres = Vector3.zero; Work = true;
             }
 
             /// <summary>True for a work light (no lamp row: <see cref="Row"/> is -1).</summary>
@@ -135,14 +148,15 @@ namespace HiddenHarbours.Art
             return list;
         }
 
-        /// <summary>Her work lights' fittings (a deck light under her roof), where the bake measured them.</summary>
+        /// <summary>Her work lights' fittings (a deck light under her roof, a lantern on its thwart, a flood on its pole),
+        /// where the bake measured them.</summary>
         public static List<Placement> WorkPlacements(BoatLampFittingSet set, string hullId)
         {
             var list = new List<Placement>();
             if (set == null || hullId == null || set.WorkLights == null) return list;
             foreach (BoatLampFittingSet.WorkLight w in set.WorkLights)
                 if (w.HullId == hullId && set.TryWorkFitting(w.Kind, out var fit))
-                    list.Add(new Placement(fit.Mesh, w));
+                    list.Add(w.Kind == BoatLampFittingSet.WorkLightKind.PoleFlood ? new Placement(set.PoleFlood, w) : new Placement(fit.Mesh, w));
             return list;
         }
 
@@ -248,8 +262,9 @@ namespace HiddenHarbours.Art
                     {
                         float w = p.Fitting.PostHalfWidthMetres;
                         Vector3 dir = p.BracketMetres / reach;
-                        // The unit post hangs DOWN from its origin; turn "down" onto the bracket.
-                        Quaternion turn = Quaternion.FromToRotation(Vector3.down, dir);
+                        // The unit post hangs DOWN from its origin, down being her rig's -z (z is up in rig
+                        // metres; Vector3.down is -y, her stern); turn that "down" onto the bracket.
+                        Quaternion turn = Quaternion.FromToRotation(RigDown, dir);
                         Append(unit, new Vector3(w, w, reach + 2f * embedMetres), turn,
                                p.PostFootRigMetres - dir * embedMetres, channels, verts, norms, uvs, tris, scratch);
                     }

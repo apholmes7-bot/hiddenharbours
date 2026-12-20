@@ -198,7 +198,7 @@ namespace HiddenHarbours.Tests.EditMode
                 $"{hullName}: at {nowhereHeadings} of {Headings} headings the {stand} stand puts her on no " +
                 $"measured floor.\n{nowhere}{unreached}graph: {graph.Describe()}");
 
-            if (BlockedOnArt.TryGetValue(hullName, out string why))
+            if (CabinFleet.IsBlocked(hullName, stand == Stand.LeaveHelm, out string why))
             {
                 if (unreachedHeadings == 0)
                     Assert.Fail($"{hullName} is named as blocked on art, but from the {stand} stand she now walks " +

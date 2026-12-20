@@ -173,6 +173,13 @@ namespace HiddenHarbours.World
             hoursUntilDeparture = length - elapsed;
         }
 
+        /// <summary>The hour of the day block <paramref name="block"/>'s villager reaches its station: its departure
+        /// plus its walk, wrapped to the day. Pure; NaN for a block out of range.</summary>
+        public float ArrivalHour(int block, float secondsPerGameHour) =>
+            block < 0 || block >= BlockCount
+                ? float.NaN
+                : Mathf.Repeat(DepartureHours[block] + TravelHours(block, secondsPerGameHour), RoutineSchedule.HoursPerDay);
+
         public static bool IsVisible(RoutineShelter shelter, bool sharesInterior) =>
             shelter != RoutineShelter.OutOfSight &&
             (shelter == RoutineShelter.Outdoors || sharesInterior);

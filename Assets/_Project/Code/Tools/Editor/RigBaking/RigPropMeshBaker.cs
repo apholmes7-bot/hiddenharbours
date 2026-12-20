@@ -56,15 +56,18 @@ namespace HiddenHarbours.Tools.RigBaking
         }
 
         /// <summary>Batch entry for ONE fitting, named by the environment variable HH_PROP_KEY (a
-        /// <see cref="FleetProp.Key"/>). A new hull's fitting is baked without re-baking the fleet's.</summary>
+        /// <see cref="FleetProp.Key"/>, or several comma-separated). A new hull's fitting is baked
+        /// without re-baking the fleet's.</summary>
         public static void BakeOnePropCli()
         {
             try
             {
+                // One key, or several separated by commas (a pair of oars is two fittings).
                 string key = Environment.GetEnvironmentVariable("HH_PROP_KEY") ?? "";
+                var keys = new List<string>(key.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries));
                 var one = new List<FleetProp>();
-                foreach (FleetProp p in HullPropFleet.All) if (p.Key == key) one.Add(p);
-                if (one.Count != 1 || BakeAllInternal(one) > 0)
+                foreach (FleetProp p in HullPropFleet.All) if (keys.Contains(p.Key)) one.Add(p);
+                if (one.Count == 0 || one.Count != keys.Count || BakeAllInternal(one) > 0)
                 {
                     Debug.LogError($"[rig-prop] CLI bake FAILED for HH_PROP_KEY '{key}' ({one.Count} rows match).");
                     EditorApplication.Exit(1);

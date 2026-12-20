@@ -56,7 +56,9 @@ namespace HiddenHarbours.Tests.EditMode
         /// The finding, by hull: the id of the room her wheel stands in, as her own data names it (a
         /// def level's id, or the id her mesh keys a mesh-only room's cut by). Measured 2026-11-14 off
         /// the shipped assets. The cape and the eighteen lobster variants (the wheelhouse) are pinned by
-        /// <see cref="WheelhouseHulls"/> instead of being listed here one by one.
+        /// <see cref="WheelhouseHulls"/> instead of being listed here one by one. The lobster boat gained her helm
+        /// station on 2026-12-18 (her deck sidecar's ANCHORS.helm, on her house sole) and is pinned here; the
+        /// coastal packet and the tanker gained theirs the same day (ANCHORS.helm, on the wheelhouse sole).
         /// </summary>
         private static readonly IReadOnlyDictionary<string, string> RoomAtTheWheel = new Dictionary<string, string>
         {
@@ -67,6 +69,9 @@ namespace HiddenHarbours.Tests.EditMode
             ["ExpeditionYacht120"] = "bridge_sole",
             ["MotorYacht84"] = "dining_helm",
             ["ExpressCruiser"] = "house",
+            ["LobsterBoat"] = "house_sole",
+            ["CoastalPacket"] = "bridge_sole",
+            ["Tanker"] = "bridge_sole",
         };
 
         private const string WheelhouseLevelId = "house_sole";
@@ -75,13 +80,6 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>Hulls with a cabin whose wheel stands in the open: a flybridge over the house.</summary>
         private static readonly string[] WheelInTheOpen = { "SportFisherConvertible" };
 
-        /// <summary>
-        /// 🔴 Hulls with a cabin whose art names NO helm station, so nothing can say which room the wheel
-        /// is in and the house stays closed at the wheel. A debt with an owner (the rig's gameplay
-        /// sidecar owes a helm anchor), not an exemption: the case below FAILS the day one gains a
-        /// station, so the entry is retired and she is pinned in <see cref="RoomAtTheWheel"/> instead.
-        /// </summary>
-        private static readonly string[] NoMeasuredStation = { "LobsterBoat", "CoastalPacket", "Tanker" };
 
         private readonly List<Object> _spawned = new();
         private GameConfig _configBefore;
@@ -295,14 +293,21 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsFalse(cut.Opens, $"{hullName}: her wheel is in the open and the rule opens room '{room}'");
         }
 
-        [TestCaseSource(nameof(NoMeasuredStation))]
-        public void AHullWhoseArtNamesNoHelmStation_IsADebt_NotAGuess(string hullName)
+        /// <summary>
+        /// The debt list of hulls whose art named no helm station is paid (the coastal packet and the
+        /// tanker were its last two, 2026-12-18), so the census now holds every hull with a cabin to it:
+        /// a cabin with no measured wheel would keep her house closed at the helm by guesswork.
+        /// </summary>
+        [TestCaseSource(nameof(InteriorHulls))]
+        public void EveryHullWithACabin_MeasuresAHelmStation(string hullName)
         {
             BoatHullDef hull = Load(hullName);
-            Assert.IsNotNull(hull, $"no hull asset named {hullName} under {BoatsFolder}: retire or rename her entry");
-            Assert.IsFalse(hull.Visual.Deck.HasHelmStation,
-                $"{hullName} now measures a helm station: retire her from {nameof(NoMeasuredStation)} and pin the room " +
-                $"her wheel stands in ({nameof(RoomAtTheWheel)}), so her house opens at the wheel and stays proven.");
+            Assert.IsNotNull(hull, $"no hull asset named {hullName} under {BoatsFolder}");
+            if (!hull.Visual.Interior.HasInterior())
+                Assert.Pass($"{hullName}: her interior def has no walkable level; she builds no cabin");
+            Assert.IsTrue(hull.Visual.Deck.HasHelmStation,
+                $"{hullName} builds a cabin and her art names no helm station: her rig's gameplay sidecar owes an " +
+                $"ANCHORS.helm, and the room it stands in is pinned in {nameof(RoomAtTheWheel)}.");
         }
 
         // =====================================================================================

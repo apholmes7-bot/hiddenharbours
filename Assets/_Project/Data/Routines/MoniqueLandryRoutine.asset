@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e462da886a40bdc4b939f20562ce84c3, type: 3}
+  m_Name: MoniqueLandryRoutine
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineDef
+  Id: routine.monique_landry
+  RegionId: region.st_peters
+  Npc: {fileID: 11400000, guid: 483cfc44e11f40d1a2b6f0de2cefe4e4, type: 2}
+  Entries:
+  - StartHour: 6.25
+    StationId: station.st_peters.white_gable_dooryard_b
+    Activity: 0
+    Why: out on the step before the day
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 7
+    StationId: station.st_peters.garden_rows_a
+    Activity: 1
+    Why: across the village to the family's rows in the west garden
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 11.5
+    StationId: station.st_peters.store_customer_c
+    Activity: 2
+    Why: up to the store counter
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 12.15
+    StationId: station.st_peters.garden_rows_a
+    Activity: 1
+    Why: back to the rows
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 17
+    StationId: station.st_peters.home_white_gable_b
+    Activity: 0
+    Why: home for supper
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 19.5
+    StationId: station.st_peters.white_gable_dooryard_b
+    Activity: 0
+    Why: out on the step with Paul
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 21.5
+    StationId: station.st_peters.home_white_gable_b
+    Activity: 0
+    Why: in for the night
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  WalkSpeedMetresPerSecond: 1.15
+  ScheduleJitterMinutes: 5
+  CatchUpSpeedMultiplier: 1.6
+  WeeklyDays: []
+  Crossings: []
+  Passages: []

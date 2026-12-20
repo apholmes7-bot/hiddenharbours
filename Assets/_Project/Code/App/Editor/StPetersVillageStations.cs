@@ -56,6 +56,10 @@ namespace HiddenHarbours.App.Editor
             }
         }
 
+        /// <summary>The general store's own counter under its awning, and the storekeeper's place at it: they stand on the
+        /// store's porch, which is inside its lot and its drawn bounds, so the frame's point is taken as it is.</summary>
+        public static bool OnStorePorch(string id) => id == "GeneralStoreCounter" || id == StPetersRoutines.StationStoreCounter;
+
         public static bool IsStreet(string id) => id == StPetersRoutines.StationStoreCounter ||
             id == StPetersRoutines.StationStoreCustomerA || id == StPetersRoutines.StationStoreCustomerB || id == StPetersRoutines.StationStoreCustomerC;
 
@@ -184,7 +188,9 @@ namespace HiddenHarbours.App.Editor
                 {
                     string id = station.Get("id").Text;
                     Vector2 candidate = InDoorFrame(Pair(station.Get("position")), Pair(frame.Get("door")), Pair(frame.Get("normal")), door, Vector2.down);
-                    output.Add(id, id == "GeneralStoreCounter" ? new Placement { Id = id, Lot = key, Candidate = candidate, Position = candidate } :
+                    // The counter and its keeper stand on the store's own porch, under its awning: inside its lot and its
+                    // drawn bounds by design, so neither is a street or own-walk stand and both stay where the frame puts them.
+                    output.Add(id, OnStorePorch(id) ? new Placement { Id = id, Lot = key, Candidate = candidate, Position = candidate, Street = IsStreet(id) } :
                         Resolve(id, key, candidate, Points(walk, "Points"), ParseFloat(walk.Field("WidthMetres")), areas, rigs, ground));
                 }
             }

@@ -173,8 +173,18 @@ namespace HiddenHarbours.UI
         // ---- imported piece art (resolved on a layout change; null = the rig-drawn piece) ----------
         // The art record's part names the painter drives (helm-instruments pieces/<piece>.json).
         public const string NeedlePart = "needle", LampPart = "lamp", CardPart = "card", LitPart = "lit";
-        public const string SpokesPart = "spokes", KingPart = "king";
+        public const string SpokesPart = "spokes", KingPart = "king", RockerPart = "rocker";
+        // The switch art's names (its record's index): a socket's off frame is "<name>:off", its on frame
+        // the next one, and an unwired or unfitted socket draws the blank cap.
+        public const string AnchorSwitch = "anchor", CapFrame = "cap", OffSuffix = ":off";
         private readonly HelmPieceDef[] _art = new HelmPieceDef[Max];
+        // The switch bank drawn from art (resolved on a layout change): each socket's off frame (or the
+        // cap's), which socket is the anchor's (−1 for none), the cap frame, and the anchor's hit box in
+        // switches-piece px.
+        private int[] _bankFrames = System.Array.Empty<int>();
+        private int _bankAnchor = -1;
+        private int _bankCap = -1;
+        private RectInt _bankAnchorHit;
         private readonly int[] _partA = new int[Max];       // the piece's main part (needle, card, spokes, lamps)
         private readonly int[] _partB = new int[Max];       // its second part (fuel lamp, king spoke), or −1
         private readonly int[] _shownArtKey = new int[Max]; // the frame key each art piece shows
@@ -314,7 +324,8 @@ namespace HiddenHarbours.UI
             for (int i = 0; i < _count; i++)
             {
                 HelmBandPiece p = _band[i];
-                if (p.Kind == HelmBandPieceKind.Cap) { _surfaces[i] = null; continue; }
+                // A cap with no art is the host's tinted quad; with art it is drawn like any piece.
+                if (p.Kind == HelmBandPieceKind.Cap && _art[i] == null) { _surfaces[i] = null; continue; }
                 DrawSurface s = _surfaces[i];
                 if (s == null || s.Width != p.W || s.Height != HelmBandGeometry.H)
                     _surfaces[i] = new DrawSurface(p.W, HelmBandGeometry.H);
@@ -331,6 +342,8 @@ namespace HiddenHarbours.UI
         private void ResolveArt()
         {
             _cropTach = _cropSwitches = _cropFuel = false;
+            _bankFrames = System.Array.Empty<int>();
+            _bankAnchor = _bankCap = -1;
             for (int i = 0; i < Max; i++)
             {
                 _art[i] = null;
@@ -341,7 +354,9 @@ namespace HiddenHarbours.UI
                 HelmBandPiece p = _band[i];
                 HelmPieceDef art = p.Art;
                 int room = p.Kind == HelmBandPieceKind.Drive ? HelmBandGeometry.GearW : p.W;
-                if (art != null && PartsFor(p.Kind, art, out int a, out int b) && HelmPieceBlit.TryPrepare(art, room))
+                if (art != null && PartsFor(p.Kind, art, out int a, out int b)
+                    && (p.Kind != HelmBandPieceKind.Switches || ResolveBank(art, a, p.W))
+                    && HelmPieceBlit.TryPrepare(art, room))
                 {
                     _art[i] = art;
                     _partA[i] = a;
@@ -354,12 +369,79 @@ namespace HiddenHarbours.UI
             }
         }
 
+        // The switch bank the layout names, in the art's socket order: every name must be one the art
+        // draws (its off frame, or the cap), else the switches keep their dash crop. The anchor's hit box
+        // is its rocker's frame at its socket, padded about its centre to the band's 24-px floor.
+        private bool ResolveBank(HelmPieceDef art, int rocker, int slotW)
+        {
+            _bankFrames = System.Array.Empty<int>();
+            _bankAnchor = _bankCap = -1;
+            string[] bank = _band.Layout != null ? _band.Layout.SwitchBank : null;
+            HelmPiecePart part = art.Parts[rocker];
+            Vector2Int[] sockets = part.Sockets;
+            if (bank == null || bank.Length == 0 || sockets == null || bank.Length > sockets.Length) return false;
+            int cap = part.FrameNamed(CapFrame);
+            if (cap < 0) return false;
+            var frames = new int[bank.Length];
+            int anchor = -1;
+            for (int s = 0; s < bank.Length; s++)
+            {
+                string name = bank[s];
+                if (string.Equals(name, CapFrame, System.StringComparison.Ordinal)) { frames[s] = cap; continue; }
+                int off = part.FrameNamed(name + OffSuffix);
+                if (off < 0 || off + 1 >= part.Frames) return false;
+                frames[s] = off;
+                if (string.Equals(name, AnchorSwitch, System.StringComparison.Ordinal)) anchor = s;
+            }
+            _bankFrames = frames;
+            _bankCap = cap;
+            _bankAnchor = anchor;
+            if (anchor >= 0)
+            {
+                int x = (slotW - art.Size.x) / 2 + sockets[anchor].x, y = sockets[anchor].y;
+                int w = part.Cell.x, h = part.Cell.y;
+                int floor = HelmBandGeometry.HitFloorPx;
+                if (w < floor) { x -= (floor - w + 1) / 2; w = floor; }
+                if (h < floor) { y -= (floor - h + 1) / 2; h = floor; }
+                _bankAnchorHit = new RectInt(x, y, w, h);
+            }
+            return true;
+        }
+
+        /// <summary>The anchor switch's hit box in switches-piece px, as this band draws it: the art's
+        /// socket when the bank is drawn from art, else the dash crop's box
+        /// (<see cref="HelmBandGeometry.TryAnchorHitBox"/>). False when there is no anchor switch.</summary>
+        public bool TryAnchorHitBox(out RectInt box)
+        {
+            if (TryArtAnchorHitBox(out box)) return true;
+            int si = _band.IndexOf(HelmBandPieceKind.Switches);
+            if (si >= 0 && _art[si] != null) { box = default; return false; }   // an art bank with no anchor socket
+            return HelmBandGeometry.TryAnchorHitBox(_rig, out box);
+        }
+
+        private bool TryArtAnchorHitBox(out RectInt box)
+        {
+            box = _bankAnchorHit;
+            int si = _band.IndexOf(HelmBandPieceKind.Switches);
+            return si >= 0 && _art[si] != null && _bankAnchor >= 0;
+        }
+
         // The parts each kind reads from its art (false = this kind is not drawn from art yet).
         private static bool PartsFor(HelmBandPieceKind kind, HelmPieceDef art, out int a, out int b)
         {
             a = b = -1;
             switch (kind)
             {
+                case HelmBandPieceKind.Cap:
+                    return true;                              // a housing only: nothing moves
+                case HelmBandPieceKind.Switches:
+                    a = art.PartIndex(RockerPart);
+                    return a >= 0;
+                case HelmBandPieceKind.WindDial:
+                case HelmBandPieceKind.WindSpeed:
+                case HelmBandPieceKind.SpeedLog:
+                    a = art.PartIndex(NeedlePart);
+                    return a >= 0;
                 case HelmBandPieceKind.Tach:
                     a = art.PartIndex(NeedlePart);
                     return a >= 0;
@@ -528,7 +610,7 @@ namespace HiddenHarbours.UI
                 HelmPieceDef art = _art[i];
                 if (art != null && p.Kind != HelmBandPieceKind.Drive)
                 {
-                    int key = ArtKey(p.Kind, i, art, in fit, rpm01, fuel01, headingDeg, night);
+                    int key = ArtKey(p.Kind, i, art, in fit, rpm01, fuel01, headingDeg, night, in glance, anchorFitted, anchorDown);
                     if (!all && key == _shownArtKey[i]) continue;
                     PaintArt(i, p.Kind, art, in fit, key, night);
                     Upload(i);
@@ -539,6 +621,9 @@ namespace HiddenHarbours.UI
                         _shownHeadingKey = headingKey;
                         _shownCompassNight = night;
                     }
+                    else if (p.Kind == HelmBandPieceKind.WindDial) _shownWindDialFrame = DialFrameOf(key);
+                    else if (p.Kind == HelmBandPieceKind.WindSpeed) _shownWindSpeedFrame = DialFrameOf(key);
+                    else if (p.Kind == HelmBandPieceKind.SpeedLog) _shownSpeedLogFrame = DialFrameOf(key);
                     continue;
                 }
                 switch (p.Kind)
@@ -658,7 +743,8 @@ namespace HiddenHarbours.UI
 
         // An art piece's change key: the frames it would draw and the panel lights, packed into one int.
         private int ArtKey(HelmBandPieceKind kind, int i, HelmPieceDef art, in HelmFit fit, float rpm01,
-                           float fuel01, float headingDeg, bool night)
+                           float fuel01, float headingDeg, bool night,
+                           in HelmBandGlance glance, bool anchorFitted, bool anchorDown)
         {
             int n = night ? 1 : 0;
             switch (kind)
@@ -674,10 +760,36 @@ namespace HiddenHarbours.UI
                     return HelmBandDials.AngleFrame(headingDeg, art.Parts[_partA[i]].Frames) * 2 + n;
                 case HelmBandPieceKind.Wheel:
                     return HelmPieceBlit.WheelStamp(_spin.Deg, art.Parts[_partB[i]].Frames) * 2 + n;
+                case HelmBandPieceKind.Switches:
+                    // Only the anchor is live: its rocker thrown, or the blank cap on a hull with no hook.
+                    return ((anchorFitted ? 2 : 0) + (anchorDown ? 1 : 0)) * 2 + n;
+                case HelmBandPieceKind.WindDial:
+                    // The art's own drive: frame round((awa + 180) / step), frame 0 with the wind dead astern.
+                    return DialKey(glance.HasWind
+                        ? HelmBandDials.AngleFrame(glance.WindAngleDeg + HalfTurnDeg, art.Parts[_partA[i]].Frames)
+                        : HelmBandDials.Unread, n);
+                case HelmBandPieceKind.WindSpeed:
+                    return DialKey(glance.HasWind
+                        ? HelmBandDials.ScaleFrame(glance.WindKn, _dials.WindSpeedFullScaleKn, art.Parts[_partA[i]].Frames)
+                        : HelmBandDials.Unread, n);
+                case HelmBandPieceKind.SpeedLog:
+                    return DialKey(glance.HasSpeed
+                        ? HelmBandDials.ScaleFrame(SailDrive.ToKnots(glance.SpeedOverGroundMps), _dials.SpeedLogFullScaleKn,
+                                                   art.Parts[_partA[i]].Frames)
+                        : HelmBandDials.Unread, n);
                 default:
                     return n;
             }
         }
+
+        // The wind dial's art counts its frames from the wind dead astern (its record's drive).
+        private const float HalfTurnDeg = 180f;
+
+        // A dial's key packs its frame (Unread = −1 → 0) above the panel-light bit.
+        private static int DialKey(int frame, int n) => (frame + 1) * 2 + n;
+
+        /// <summary>The dial frame a dial key shows (<see cref="HelmBandDials.Unread"/> for none).</summary>
+        private static int DialFrameOf(int key) => (key >> 1) - 1;
 
         // Paint an art piece from its key: body, parts, overlay, centred in its slot.
         private void PaintArt(int i, HelmBandPieceKind kind, HelmPieceDef art, in HelmFit fit, int key, bool night)
@@ -704,11 +816,39 @@ namespace HiddenHarbours.UI
                     HelmPieceBlit.Part(s, x, art, _partA[i], frames % art.Parts[_partA[i]].Frames, row);
                     HelmPieceBlit.Part(s, x, art, _partB[i], frames, row);
                     break;
+                case HelmBandPieceKind.Cap:
+                    break;                              // a housing only
+                case HelmBandPieceKind.Switches:
+                    PaintBank(s, x, art, _partA[i], (frames & 2) != 0, (frames & 1) != 0, row);
+                    break;
+                case HelmBandPieceKind.WindDial:
+                    if (frames > 0) HelmPieceBlit.Part(s, x, art, _partA[i], frames - 1, row);   // unread: no needle
+                    break;
+                case HelmBandPieceKind.WindSpeed:
+                case HelmBandPieceKind.SpeedLog:
+                    // Unread rests the needle at the face's zero (the record's off frame).
+                    HelmPieceBlit.Part(s, x, art, _partA[i], frames > 0 ? frames - 1 : 0, row);
+                    break;
                 default:
                     HelmPieceBlit.Part(s, x, art, _partA[i], frames, row);
                     break;
             }
             HelmPieceBlit.Overlay(s, x, art, state);
+        }
+
+        // The switch bank: each socket's rocker at its own socket, off (only the anchor is live), the
+        // anchor's thrown while the hook is out, and the blank cap where the layout says so or where the
+        // hull carries no hook.
+        private void PaintBank(DrawSurface s, int x, HelmPieceDef art, int rocker, bool anchorFitted, bool anchorDown,
+                               int row)
+        {
+            Vector2Int[] sockets = art.Parts[rocker].Sockets;
+            for (int k = 0; k < _bankFrames.Length; k++)
+            {
+                int frame = _bankFrames[k];
+                if (k == _bankAnchor) frame = !anchorFitted ? _bankCap : (anchorDown ? frame + 1 : frame);
+                HelmPieceBlit.PartAt(s, x + sockets[k].x, sockets[k].y, art, rocker, frame, row);
+            }
         }
 
         private static void PaintCompass(DrawSurface piece, CompassMount mount, int headingKey, bool night)
@@ -857,7 +997,7 @@ namespace HiddenHarbours.UI
             if (helm == null || _count == 0) return false;
             int si = _band.IndexOf(HelmBandPieceKind.Switches);
             if (si >= 0 && helm.HasAnchor && HelmBandLayout.ToPieceLocal(screen, _rects[si], _k, out Vector2 sw)
-                && HelmBandGeometry.IsOnAnchorSwitch(_rig, sw))
+                && IsOnAnchorSwitch(sw))
             {
                 helm.ToggleAnchor();
                 return true;
@@ -894,6 +1034,13 @@ namespace HiddenHarbours.UI
                 return true;
             }
             return false;
+        }
+
+        // The anchor rocker's box: the drawn art's socket when the bank is art, else the dash crop's.
+        private bool IsOnAnchorSwitch(Vector2 piecePx)
+        {
+            if (!TryAnchorHitBox(out RectInt b)) return false;
+            return piecePx.x >= b.xMin && piecePx.x < b.xMax && piecePx.y >= b.yMin && piecePx.y < b.yMax;
         }
 
         /// <summary>Continue a live drag with the pointer's screen position. A drag that leaves its

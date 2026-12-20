@@ -133,15 +133,16 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (def.Lamps == null || def.Lamps.Length == 0) missing.Add(hull.Key);
             }
 
-            Assert.AreEqual(31, counted,
-                "thirteen rigs publish navMounts and they dress thirty-one hulls between them (the " +
-                "lobster generator alone makes eighteen). A different number means a rig gained or " +
+            Assert.AreEqual(48, counted,
+                "twenty-nine rigs publish navMounts and they dress forty-eight hulls between them (the " +
+                "lobster generator alone makes eighteen; the dory shows one all-round white, the punt, " +
+                "the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider, the go-fast, the express cruiser, both motor yachts and both zodiacs a red, a green and an all-round white; both sloops a red, a green, a stern light and a masthead white). A different number means a rig gained or " +
                 "lost nav mounts, and the fleet's lamp table needs re-deriving — run the probe.");
             CollectionAssert.IsEmpty(missing,
                 "every hull whose rig says where her lamps are must declare them. Missing: " +
                 string.Join(", ", missing) + ". Run Hidden Harbours / Rig Baking / Probe: boat lamp " +
-                "anchors and copy the rows in. (Absence IS data for the open boats — the dory, punt, " +
-                "console, skiffs and zodiacs publish no mounts and carry no lamps — but those rigs " +
+                "anchors and copy the rows in. (Absence IS data for the open boats — the " +
+                "jetski and the kayak publish no mounts and carry no lamps — but those rigs " +
                 "are not counted here at all.)");
         }
 
@@ -374,6 +375,12 @@ namespace HiddenHarbours.Tests.RigBaking
             foreach (var pair in LampedHullsByRig())
                 foreach ((FleetHull hull, HullMeshDef def) in pair.Value)
                 {
+                    // A boat under 7 m may show one all-round white and no sidelights (the dory); one that
+                    // declares either sidelight declares both.
+                    bool hasPort = TryLamp(def, HullLampKind.PortSidelight, out _);
+                    bool hasStar = TryLamp(def, HullLampKind.StarboardSidelight, out _);
+                    Assert.AreEqual(hasPort, hasStar, $"{hull.Key}: a sidelight comes as a pair");
+                    if (!hasPort) continue;
                     HullLamp port = LampOf(def, HullLampKind.PortSidelight);
                     HullLamp star = LampOf(def, HullLampKind.StarboardSidelight);
 
@@ -485,8 +492,9 @@ namespace HiddenHarbours.Tests.RigBaking
                 "past their own bow: the cape, the lobster boat, her eighteen variants, the sport " +
                 "fisher convertible, the purse seiner, the scallop dragger, the harbour tug and the " +
                 "rescue lifeboat.");
-            Assert.AreEqual(6, without,
-                "and six are not — the side dragger, both stern trawlers, the coastal packet, the " +
+            Assert.AreEqual(23, without,
+                "and twenty-three are not — the dory, the punt, the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider, the go-fast, the express cruiser, both sloops, both motor yachts and both zodiacs (no house published " +
+                "to con from), the side dragger, both stern trawlers, the coastal packet, the " +
                 "tanker and the sport fisher skybridge all con from abaft the point where a 9 m beam " +
                 "would clear their own stem, so a mount on them would rake their own deck rather than " +
                 "the sea. Unblocking them is a per-hull throw: a preset change, not a measurement.");

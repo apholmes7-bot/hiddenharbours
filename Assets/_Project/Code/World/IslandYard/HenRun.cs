@@ -17,10 +17,11 @@ namespace HiddenHarbours.World
     /// a frame writes a sprite, a position and an order only when they change.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class HenRun : MonoBehaviour
+    public sealed class HenRun : MonoBehaviour, IHenYard
     {
         [SerializeField] HenFlockDef _flock;
 
+        int _hensOut;
         bool _built;
         int _builtSeed;
         HenTuning _k;
@@ -46,6 +47,16 @@ namespace HiddenHarbours.World
         public SpriteRenderer RendererOf(int i) => _built && i >= 0 && i < _renderers.Length ? _renderers[i] : null;
 
         static int WorldSeed => GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
+
+        /// <summary>The run's centre (Core's <see cref="IHenYard"/>: the audio hears the hens here).</summary>
+        public Vector2 Position => transform.position;
+
+        /// <summary>How many hens were out in the run at the last draw (the rest are roosting).</summary>
+        public int HensOut => _built ? _hensOut : 0;
+
+        // The run is heard while it is live: it registers with Core's HenYards and leaves when it goes.
+        void OnEnable() => HenYards.Register(this);
+        void OnDisable() => HenYards.Unregister(this);
 
         void Build()
         {
@@ -100,6 +111,7 @@ namespace HiddenHarbours.World
             float hour = clock != null ? clock.HourOfDay : 12f;
             double perHour = config != null ? config.SecondsPerHour : GameConfig.DefaultSecondsPerDay / 24.0;
             Vector3 origin = transform.position;
+            int out_ = 0;
             for (int i = 0; i < _renderers.Length; i++)
             {
                 SpriteRenderer sr = _renderers[i];
@@ -108,6 +120,7 @@ namespace HiddenHarbours.World
                 _poses[i] = pose;
                 if (sr.enabled != pose.Visible) sr.enabled = pose.Visible;
                 if (!pose.Visible) continue;
+                out_++;
                 int cell = pose.Cell;
                 if (cell != _cells[i])
                 {
@@ -119,6 +132,7 @@ namespace HiddenHarbours.World
                 int order = OrderFor(at.y);
                 if (sr.sortingOrder != order) sr.sortingOrder = order;
             }
+            _hensOut = out_;
         }
 
         /// <summary>The island's Y-sort mapping (the one <c>YSortSprite</c> applies), from <see cref="SortingBands"/>.</summary>

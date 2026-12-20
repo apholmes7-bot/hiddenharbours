@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2199b30c0b4f44339ca6f07f071add82, type: 3}
+  m_Name: HelmPiecePaperChart
+  m_EditorClassIdentifier:
+  Id: helm_piece.paper_chart
+  Size: {x: 112, y: 144}
+  Body: {fileID: 2800000, guid: a0f5ad8612594484a8039da5aecdac0b, type: 3}
+  Overlay: {fileID: 2800000, guid: 9d84f7ee5e8d4fb9bc13401637554e57, type: 3}
+  Parts: []

@@ -84,6 +84,63 @@ namespace HiddenHarbours.Tests.Audio
             }
         }
 
+        /// <summary>
+        /// Two listeners heard the keeper's pour twice, 1.9 s apart. It was one pour: the keeper's pour task loops the
+        /// barPour clip twice (BarKeeperActivity, LoopCycles 2), and each time round the jug tipped on the contact frame.
+        /// A contact now says how many came before it in the run of the clip, and the pour sounds on the first only.
+        /// Separate pours (a new run of the clip) each sound, and with two or three takes never the same take twice.
+        /// </summary>
+        [Test]
+        public void TheKeepersPour_SoundsOncePerPour_HoweverOftenTheJugTipsInIt()
+        {
+            ClipContacts.Clear();
+            ClipContacts.Register("barPour", 1);
+            var heard = new List<FigureClipContact>();
+            Action<FigureClipContact> on = e => heard.Add(e);
+            EventBus.Subscribe(on);
+            try
+            {
+                var t = new FigureClipTracker();
+                for (int lap = 0; lap < 2; lap++)
+                    for (int f = 0; f < 12; f++) t.Step("barPour", f, 12, Vector2.zero, 3);
+                Assert.AreEqual(2, heard.Count, "the jug tips twice in one pour");
+                Assert.AreEqual(0, heard[0].Repeat, "the first tip");
+                Assert.AreEqual(1, heard[1].Repeat, "the second time round");
+                t.Step("barPutDownJug", 0, 8, Vector2.zero, 3);   // a clip nobody listens to: the pour is over
+                for (int f = 0; f < 12; f++) t.Step("barPour", f, 12, Vector2.zero, 3);
+                Assert.AreEqual(0, heard[2].Repeat, "the next pour is a pour of its own");
+            }
+            finally
+            {
+                EventBus.Unsubscribe(on);
+                ClipContacts.Clear();
+            }
+
+            OneShotCue pour = Array.Find(Set().OneShots.Cues, c => c.Id == "cue.keeper_pour");
+            Assert.IsNotNull(pour);
+            Assert.IsTrue(pour.FirstContactOnly, "the pour sounds on the first tip of a pour only");
+            Assert.IsTrue(OneShotVoicing.AnswersRepeat(pour, 0));
+            Assert.IsFalse(OneShotVoicing.AnswersRepeat(pour, 1), "not again the next time the clip comes round");
+            Assert.That(pour.TakeCount, Is.InRange(1, 3), "one take now; two or three drop in with no code");
+
+            foreach (int takes in new[] { 2, 3 })
+            {
+                OneShotCue c = Cue(takes);
+                var v = new OneShotVoicing(1);
+                OneShotTuning tuning = Tuning(c);
+                int last = -1;
+                var used = new HashSet<int>();
+                for (int i = 0; i < 30; i++)
+                {
+                    Assert.IsTrue(v.TryVoice(tuning, 0, Vector2.zero, Vector2.zero, true, i * 10.0, out OneShotVoice voice));
+                    Assert.AreNotEqual(last, voice.Take, $"{takes} takes: never the same twice running");
+                    used.Add(voice.Take);
+                    last = voice.Take;
+                }
+                Assert.AreEqual(takes, used.Count, $"{takes} takes: all heard");
+            }
+        }
+
         // ---- voicing ---------------------------------------------------------------------------------
 
         private static OneShotTuning Tuning(params OneShotCue[] cues) => new OneShotTuning { Seed = 5, Cues = cues };
@@ -197,6 +254,28 @@ namespace HiddenHarbours.Tests.Audio
             }
         }
 
+        /// <summary>A chair scrapes as a villager sits down or stands up in the tavern: on a frame inside the rig's
+        /// 12-frame seat clips (the seat reached, the rise begun), inside the barroom only, sharing one room-wide gap.</summary>
+        [Test]
+        public void TheTavernsChairs_ScrapeOnTheSeatClips_InsideTheRoom_Sparsely()
+        {
+            var cues = Set().OneShots.Cues;
+            OneShotCue sit = cues.Single(c => c.Id == "cue.chair_sit"), stand = cues.Single(c => c.Id == "cue.chair_stand");
+            CollectionAssert.AreEqual(new[] { "sitDown" }, sit.Keys);
+            CollectionAssert.AreEqual(new[] { "standUp" }, stand.Keys);
+            foreach (OneShotCue c in new[] { sit, stand })
+            {
+                Assert.AreEqual(OneShotMoment.ClipContact, c.Moment, c.Id);
+                Assert.That(c.ContactFrame, Is.InRange(1, 11), $"{c.Id}: inside the 12-frame clip");
+                Assert.AreEqual("tavern.st_peters", c.InsideVenueId, c.Id);
+                Assert.AreEqual("tavern.chairs", c.GapGroup, c.Id);
+                Assert.That(c.GroupGapSeconds, Is.GreaterThan(0f), c.Id);
+                Assert.That(c.TakeCount, Is.GreaterThanOrEqualTo(3), $"{c.Id}: varied takes");
+                Assert.IsFalse(c.Flat, c.Id);
+            }
+            Assert.Greater(sit.ContactFrame, stand.ContactFrame, "sitting, the chair takes the weight late; standing, it is pushed back early");
+        }
+
         // ---- the notebook's signals -----------------------------------------------------------------
 
         [Test]
@@ -280,22 +359,63 @@ namespace HiddenHarbours.Tests.Audio
             return 20f * Mathf.Log10(Mathf.Max(1e-9f, (float)Math.Sqrt(Math.Max(0, best)) * gain));
         }
 
+        /// <summary>How far every cue's loudest 50 ms (at the top of its jitter) sits under the conversation's
+        /// ticks and the catch sting. The listening desk's balance (2026-12-17) set the cues where blind listeners
+        /// preferred them; that put the notebook closing 4 dB under talk and a few cues over the sale chime,
+        /// which plays only in the store, where the till cues keep their old level.</summary>
+        private const float UnderTalkAndStingDb = 3f;
+
         [Test]
-        public void EveryCue_SitsClearlyUnderTalk_TheCatchSting_AndTheSaleChime()
+        public void EveryCue_SitsUnderTalk_AndTheCatchSting_AndNeverPassesFullScale()
         {
             AudioClipSetDef set = Set();
             float talk = Max50(set.TalkTick, set.TalkTicks.Gain);
             float sting = Max50(set.CatchSting, set.CatchStingGain);
-            float chime = Max50(set.SaleChime, 1f);
-            float under = Mathf.Min(talk, Mathf.Min(sting, chime)) - 6f;
+            float under = Mathf.Min(talk, sting) - UnderTalkAndStingDb;
             foreach (OneShotCue c in set.OneShots.Cues)
+            {
+                Assert.LessOrEqual(c.Gain * (1f + c.GainJitter), 1f,
+                    $"{c.Id}: gain {c.Gain} at the top of its jitter passes 1, where a voice stops getting louder: " +
+                    "lift the take instead");
                 foreach (AudioClip clip in c.Takes)
                 {
                     float level = Max50(clip, c.Gain * (1f + c.GainJitter));
                     Assert.LessOrEqual(level, under,
                         $"{c.Id}: {clip.name} peaks {level:F1} dBFS (loudest 50 ms, at its top jitter) against {under:F1}: " +
-                        $"6 dB under the quietest of talk {talk:F1}, the catch sting {sting:F1} and the sale chime {chime:F1}");
+                        $"{UnderTalkAndStingDb} dB under the quieter of talk {talk:F1} and the catch sting {sting:F1}");
                 }
+            }
+        }
+
+        /// <summary>
+        /// The cues no scene of the desk heard took their sibling's change; none may come out louder than the
+        /// nearer or bigger one beside it. Pairs are (never louder, than this), by each cue's loudest take.
+        /// </summary>
+        [Test]
+        public void UnheardCues_AreNeverLouderThanTheirNearerOrBiggerSibling()
+        {
+            AudioClipSetDef set = Set();
+            float Loudest(string id)
+            {
+                OneShotCue c = Array.Find(set.OneShots.Cues, x => x.Id == id);
+                Assert.IsNotNull(c, id);
+                float best = float.NegativeInfinity;
+                foreach (AudioClip clip in c.Takes) best = Mathf.Max(best, Max50(clip, c.Gain));
+                return best;
+            }
+            var pairs = new (string quieter, string louder)[]
+            {
+                ("cue.door_shut_far", "cue.door_shut_soft"),       // the same door, further off
+                ("cue.mug_down_standing", "cue.mug_down_seated"),  // your own mug, set down standing or seated
+                ("cue.mug_served", "cue.mug_down_seated"),         // the keeper's mug, never over your own
+                ("cue.mug_served", "cue.mug_down_bar_cloth"),
+                ("cue.notebook_open", "cue.cupboard"),             // the cupboard took the notebook's change; it is the bigger
+            };
+            foreach ((string quieter, string louder) in pairs)
+            {
+                float q = Loudest(quieter), l = Loudest(louder);
+                Assert.LessOrEqual(q, l + 0.05f, $"{quieter} at {q:F1} dBFS is louder than {louder} at {l:F1}");
+            }
         }
 
         [Test]

@@ -368,6 +368,10 @@
   const COIL = { y: 2.02, ro: 0.17, ri: 0.07 };
   const CLEATS = [ { id:'stern_port', s:-1, y:-2.45 }, { id:'stern_star', s:1, y:-2.45 } ];
   const HELM_SEAT = { x: 0.30, y: (THWART.y0+THWART.y1)/2, z: THWART.z };
+  // running lights: red and green bolted flush on her bow topsides under the sheer (the lamp kit's flush fittings, placed
+  // by the bake from these points); the all-round white is the kit's lantern on a steel pole stepped on her bottom boards
+  // in the starboard quarter, clear of the tank, the tiller and the helmsman's back. top = the pole's top over the rail cap.
+  const NAV = { side: { u: 0.86, inset: 0.08, rise: 0.05 }, white: { x: 0.40, y: -2.50 }, top: 1.00, poleHalf: 0.018, foot: 0.18 };
 
   // ---- face builders (boat space). Each face carries the section it was drawn in (its level and role) ----
   const F = [];    // the static exterior
@@ -517,6 +521,8 @@
     SEC='rail_fit';
     for(const c of CLEATS){ const u=uOf(c.y), x=c.s*(station(u).ws-CAP_W/2+0.01);
       box([x,c.y,capZ(u)+0.03],[0.035,0.09,0.03],'dark',0.6,0); }
+    // ---- the all-round white's pole, stepped on the bottom boards in the starboard quarter ----
+    { const u=uOf(NAV.white.y); tube([NAV.white.x,NAV.white.y,floorZ(u)],[NAV.white.x,NAV.white.y,capZ(u)+NAV.top],NAV.poleHalf,'steel',0.3,0); }
   })();
 
   // ---- the parts that move ----
@@ -861,12 +867,18 @@
 
   const _at=(P,dir,opts)=>{ const o=Object.assign({}, norm(opts), {dir}); const p=projVert(P.x,P.y,P.z,camBasis(o)); return { x:p.sx, y:p.sy }; };
   function helmSeat(dir, opts){ return _at(HELM_SEAT,dir,opts); }
+  // the running lights' lens points (rig metres) and where they project, for the lamp rows
+  function navLens(kind, side){
+    if(kind==='white'){ const u=uOf(NAV.white.y); return [NAV.white.x, NAV.white.y, capZ(u)+NAV.top+NAV.foot]; }
+    const st=station(NAV.side.u); return [side*(st.ws-NAV.side.inset), st.y, st.sz+NAV.side.rise]; }
+  function navMounts(dir, opts){ const pt=(v)=>_at({x:v[0],y:v[1],z:v[2]},dir,opts);
+    return { port: pt(navLens('side',-1)), star: pt(navLens('side',1)), mast: pt(navLens('white')) }; }
 
   const HULL_OBJ = { id: HULL_ID, label: LABEL, kind: 'open', faceList, partFaces, interiorFaces, doorFaces, geometry, matsFor, walk, fitCheck, render, renderCut, bounds,
     GAIN, BIAS, LN, BAYER, PX, W, H, pivot: { x: cx, y: cy }, defaultElev: DEFAULT_ELEV, KEYLINE_DEFAULT, KEY,
     cell: { W, H, pivot: { x: cx, y: cy }, PX, defaultElev: DEFAULT_ELEV },
     schemeIds: SCHEMES.map((p) => p.id), defaultScheme: DEFAULT_SCHEME, DWL, cockpitZ: COCKPIT_Z, loa: LOA,
-    DIRS: 8, order: ORDER.slice(), ROCK, rock: rockMotion, helmSeat, HELM: HELM_SEAT, station,
+    DIRS: 8, order: ORDER.slice(), ROCK, rock: rockMotion, helmSeat, HELM: HELM_SEAT, station, NAV, navLens, navMounts,
     PAINTS: SCHEMES, SCHEMES, LV, RO, GHOST_ROLES,
     WEAR: wearModel(hullMatsOf(DEFAULT_SCHEME), skiffWearSpec(DEFAULT_SCHEME)), wearFaces: () => WF.map((f) => tagged(f)),
     wearMats: (id, wear) => wearMatsFor(id, wear || {}) };

@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2199b30c0b4f44339ca6f07f071add82, type: 3}
+  m_Name: HelmPieceAutopilot
+  m_EditorClassIdentifier:
+  Id: helm_piece.autopilot
+  Size: {x: 112, y: 144}
+  Body: {fileID: 2800000, guid: 14aefe621b6c46ae90e91d7c518de0b8, type: 3}
+  Overlay: {fileID: 2800000, guid: 3f9a84ac4625416c80454aff0a5b8550, type: 3}
+  Parts:
+  - Name: course_knob
+    Sheet: {fileID: 2800000, guid: 268c80e5e5b7443ca6fd362e9e0d93fe, type: 3}
+    At: {x: 17, y: 69}
+    Cell: {x: 47, y: 47}
+    Frames: 36
+    Columns: 36
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+  - Name: rudder_needle
+    Sheet: {fileID: 2800000, guid: 10bf40d67dd44427ac2bff534c4d5010, type: 3}
+    At: {x: 14, y: 15}
+    Cell: {x: 84, y: 32}
+    Frames: 15
+    Columns: 15
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+  - Name: mode_lever
+    Sheet: {fileID: 2800000, guid: 6a54b9e9e4f842e68545bbb979af97d5, type: 3}
+    At: {x: 81, y: 85}
+    Cell: {x: 14, y: 32}
+    Frames: 2
+    Columns: 2
+    LinesPerState: 1
+    StateRows: 1
+    AtEach: []
+  - Name: mode_lamp
+    Sheet: {fileID: 2800000, guid: dba6d4353f5645dba32ed26c42c75164, type: 3}
+    At: {x: 80, y: 58}
+    Cell: {x: 17, y: 17}
+    Frames: 2
+    Columns: 2
+    LinesPerState: 1
+    StateRows: 1
+    AtEach: []

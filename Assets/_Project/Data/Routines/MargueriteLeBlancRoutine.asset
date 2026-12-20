@@ -19,8 +19,13 @@ MonoBehaviour:
   - StartHour: 7
     StationId: station.st_peters.store_counter
     Activity: 1
-    Why: "out of her own door and behind the counter \u2014 she opens before anyone
-      is up"
+    Why: "out of her own door to the board by the step, and she turns it to OPEN \u2014 she opens before anyone is up"
+    Uninterruptible: 1
+    Doing: {fileID: 11400000, guid: 47ee3064efb84fe09e0516699ac204bf, type: 2}
+  - StartHour: 7.2
+    StationId: station.st_peters.store_counter
+    Activity: 1
+    Why: at her counter under the awning
   - StartHour: 13
     StationId: station.st_peters.post_office_door
     Activity: 2
@@ -29,11 +34,18 @@ MonoBehaviour:
   - StartHour: 14.5
     StationId: station.st_peters.store_counter
     Activity: 1
-    Why: back behind the counter
+    Why: back at her counter
   - StartHour: 17.5
+    StationId: station.st_peters.store_counter
+    Activity: 1
+    Why: "half past five: along the porch to the board, and she turns it to CLOSED with the goods beside her"
+    Uninterruptible: 1
+    Doing: {fileID: 11400000, guid: 64655f20c73642f3928eb33a4dab9e43, type: 2}
+    ArriveByStartHour: 1
+  - StartHour: 17.7
     StationId: station.st_peters.green_c
     Activity: 3
-    Why: shuts up and comes down to the green
+    Why: shut up, she comes down to the green
   - StartHour: 20.47
     StationId: station.st_peters.tavern_table_a
     Activity: 3

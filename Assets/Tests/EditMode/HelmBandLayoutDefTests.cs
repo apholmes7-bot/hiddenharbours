@@ -70,12 +70,12 @@ namespace HiddenHarbours.Tests.EditMode
 
         private static Want[] OldTable(ConsoleRigKind rig) => HelmDashGeometry.IsPilothouse(rig) ? OldPilot : OldSkiff;
 
-        // The shipped skiff band at the art's widths: 374 left of the wheel, 336 right. The tach and fuel
+        // The shipped skiff band at the art's widths: 352 left of the wheel, 336 right. The tach and fuel
         // cuts (the fallback when their art cannot be read) stay centred on the dash's gauges.
         private static readonly Want[] Skiff =
         {
             new Want(HelmBandPieceKind.Cap, HelmBandSide.Left, 16),
-            new Want(HelmBandPieceKind.Switches, HelmBandSide.Left, 134, 30, 288),
+            new Want(HelmBandPieceKind.Switches, HelmBandSide.Left, 112, 30, 288),
             new Want(HelmBandPieceKind.Tach, HelmBandSide.Left, 112, 48, 76),
             new Want(HelmBandPieceKind.SounderPlate, HelmBandSide.Left, 112),
             new Want(HelmBandPieceKind.Wheel, HelmBandSide.Centre, 256),
@@ -85,11 +85,11 @@ namespace HiddenHarbours.Tests.EditMode
             new Want(HelmBandPieceKind.Cap, HelmBandSide.Right, 16),
         };
 
-        // The shipped pilothouse band at the art's widths: 506 left of the wheel, 456 right.
+        // The shipped pilothouse band at the art's widths: 464 left of the wheel, 456 right.
         private static readonly Want[] Pilot =
         {
             new Want(HelmBandPieceKind.Cap, HelmBandSide.Left, 16),
-            new Want(HelmBandPieceKind.Switches, HelmBandSide.Left, 154, 34, 286),
+            new Want(HelmBandPieceKind.Switches, HelmBandSide.Left, 112, 34, 286),
             new Want(HelmBandPieceKind.Tach, HelmBandSide.Left, 112, 36, 142),
             new Want(HelmBandPieceKind.SounderPlate, HelmBandSide.Left, 112),
             new Want(HelmBandPieceKind.RadarPlate, HelmBandSide.Left, 112),
@@ -178,7 +178,7 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (ConsoleRigKind rig in Rigs)
             {
                 AssertBandIs(Table(rig), HelmBandGeometry.For(rig), rig + " (rig fallback)");
-                Assert.AreEqual(HelmDashGeometry.IsPilothouse(rig) ? 506 : 374, HelmBandGeometry.SideW(rig, HelmBandSide.Left), rig + ": left");
+                Assert.AreEqual(HelmDashGeometry.IsPilothouse(rig) ? 464 : 352, HelmBandGeometry.SideW(rig, HelmBandSide.Left), rig + ": left");
                 Assert.AreEqual(HelmDashGeometry.IsPilothouse(rig) ? 456 : 336, HelmBandGeometry.SideW(rig, HelmBandSide.Right), rig + ": right");
             }
         }

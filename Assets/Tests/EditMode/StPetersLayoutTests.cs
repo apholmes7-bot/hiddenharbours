@@ -466,6 +466,9 @@ namespace HiddenHarbours.Tests.EditMode
 
                 // Inside the berth's carve the ground is the slip, not the reef — the boat door.
                 if (DistanceToBerth(p) < StPetersBuilder.BerthHalfWidth) { throughBerth++; continue; }
+                // The dredged lane south of the wharf (2026-12-19) widens that same boat door: the berths it serves
+                // lie inside the ring, so it is the door, not a second way in.
+                if (DistanceToLanePocket(p) < StPetersBuilder.LanePocketHalfWidth) { throughBerth++; continue; }
 
                 // …and where the sandbar rides over the shelf, the ground is the walking path — the
                 // foot door. Both are crossings BY DESIGN, not holes in the ring.
@@ -509,6 +512,14 @@ namespace HiddenHarbours.Tests.EditMode
         private static float DistanceToSandbar(Vector2 p)
         {
             Vector2 a = StPetersBuilder.SandbarFrom, b = StPetersBuilder.SandbarTo;
+            Vector2 ab = b - a;
+            float t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / Mathf.Max(1e-6f, ab.sqrMagnitude));
+            return Vector2.Distance(p, a + t * ab);
+        }
+
+        private static float DistanceToLanePocket(Vector2 p)
+        {
+            Vector2 a = StPetersBuilder.LanePocketFrom, b = StPetersBuilder.LanePocketTo;
             Vector2 ab = b - a;
             float t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / Mathf.Max(1e-6f, ab.sqrMagnitude));
             return Vector2.Distance(p, a + t * ab);

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2199b30c0b4f44339ca6f07f071add82, type: 3}
+  m_Name: HelmPieceCap
+  m_EditorClassIdentifier:
+  Id: helm_piece.cap
+  Size: {x: 16, y: 144}
+  Body: {fileID: 2800000, guid: 993d2811a7de4b3d945c9c1647c8cd6e, type: 3}
+  Overlay: {fileID: 2800000, guid: b7a74a8e96d4478ba9357503d50da00e, type: 3}
+  Parts: []

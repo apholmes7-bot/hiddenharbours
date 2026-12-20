@@ -752,6 +752,12 @@ namespace HiddenHarbours.Tests.EditMode
             // The tavern's seats are indoors but hang off its door-yard junction, so the walk TO the tavern is
             // measured here (Basil's 200-odd metres from the wharf is the one that could fail to fit).
             if (System.Array.IndexOf(StPetersRoutines.TavernStationIds, stationId) >= 0) return StPetersRoutines.LaneTavern;
+            // The households (batch 1): every place declares its own junction; a home inside a house is measured to its
+            // door yard, which is the walk that could fail to fit.
+            foreach (StPetersFamilies.IndoorRow row in StPetersFamilies.IndoorRows())
+                if (row.Id == stationId) return row.Lane;
+            foreach (StPetersFamilies.OutdoorRow row in StPetersFamilies.OutdoorRows())
+                if (row.Id == stationId) return row.Lane;
             return string.Empty;
         }
     }

@@ -105,11 +105,46 @@ namespace HiddenHarbours.Fishing
         [Tooltip("Speed between pots on the string, metres per clock second.")]
         [Min(0.1f)] public float WorkSpeed = 1.6f;
 
-        [Tooltip("Clock seconds she takes to swing onto a new heading at the start of a leg.")]
+        [Tooltip("Clock seconds she takes to swing onto a new heading at the start of a leg (out at sea; in harbour " +
+                 "too unless HelmsAlongside).")]
         [Min(0f)] public float TurnSeconds = 4f;
 
         [Tooltip("Clock seconds alongside at the end of the day while she is made fast and swings to the berth's heading.")]
         [Min(0f)] public float MakeFastSeconds = 8f;
+
+        [Header("The helm in harbour (coming alongside, picking up her mooring, casting off)")]
+        [Tooltip("She is steered onto and off her berth and her mooring as a hull handles: along her turning circle, " +
+                 "her heading changing only while she has way on, gathering way from rest and shedding it to a stop. " +
+                 "Off = the plain legs: a straight run at harbour speed and a swing onto the berth's heading where she stops.")]
+        public bool HelmsAlongside;
+
+        [Tooltip("Radius of her tightest turn at harbour speed, metres. Her rate of turn is her speed over this, so " +
+                 "she turns slower as she slows.")]
+        [Min(0.5f)] public float TurningRadiusMeters = 6f;
+
+        [Tooltip("Metres she runs straight on the berth's (or the mooring's) heading before she stops there: the " +
+                 "last of her approach, parallel to the wharf face.")]
+        [Min(0f)] public float AlongsideRunMeters = 6f;
+
+        [Tooltip("Metres she takes to gather way from rest up to harbour speed when she casts off or slips her mooring.")]
+        [Min(0.1f)] public float GatherWayMeters = 4f;
+
+        [Tooltip("Metres over which she sheds her way, from harbour speed to a stop, as she comes alongside or up to " +
+                 "her mooring.")]
+        [Min(0.1f)] public float ShedWayMeters = 8f;
+
+        [Tooltip("Metres she backs off her berth, stern first, before she turns away when she casts off: for a berth " +
+                 "she lies in stem to the wharf. 0 = she steers straight off.")]
+        [Min(0f)] public float BackOffMeters = 0f;
+
+        [Tooltip("Her speed going astern (backing off her berth, dropping back onto her mooring), metres per clock second.")]
+        [Min(0.05f)] public float AsternSpeed = 1f;
+
+        [Tooltip("Metres off the wharf face, to port of her berth heading, where she squares up before she closes " +
+                 "the face sideways onto her berth, and where she springs off to after backing off before she turns: " +
+                 "for a berth along a face, so her bow and stern never swing across the face on her turning circle. " +
+                 "She closes and opens that gap at her astern speed. 0 = she steers straight onto the berth line.")]
+        [Min(0f)] public float AlongsideStandoffMeters = 0f;
 
         [Header("The string")]
         [Tooltip("Seabed position of pot 0, world metres.")]

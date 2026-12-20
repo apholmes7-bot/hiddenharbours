@@ -46,6 +46,42 @@ namespace HiddenHarbours.App.Editor
             finally { EditorUtility.ClearProgressBar(); }
         }
 
+        /// <summary>
+        /// Headless entry for SOME outfits (<c>-executeMethod</c> with <c>-outfitKeys a,b,c</c>): the outfit visual defs,
+        /// then only the named outfits' skins baked and linked, then the builds and cast mapping. For a new villager or a
+        /// changed body, so the other outfits' committed skins are not re-baked. Grep the log for <c>[outfits] CLI OK</c>.
+        /// </summary>
+        public static void BuildKeysCli()
+        {
+            try
+            {
+                string[] args = System.Environment.GetCommandLineArgs();
+                int at = Array.IndexOf(args, "-outfitKeys");
+                if (at < 0 || at + 1 >= args.Length) throw new ArgumentException("-outfitKeys a,b,c is required.");
+                string[] keys = args[at + 1].Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                int visuals = CharacterVisualLibraryBuilder.BuildOutfits();
+                Debug.Log($"[outfits] {visuals}/{CharacterOutfits.All.Length} outfit visual def(s) with art.");
+                foreach (string key in keys)
+                {
+                    CharacterOutfits.Outfit outfit = Array.Find(CharacterOutfits.All, o => o.Key == key)
+                        ?? throw new ArgumentException($"no outfit '{key}' in CharacterOutfits.All.");
+                    var def = CharacterSkinAssetBaker.Bake(outfit.Key, freshMeshStates: CharacterSkinAssetBaker.CastMeshStates);
+                    string link = CharacterSkinAssetBaker.LinkSkin(outfit.Stem, outfit.Key);
+                    Debug.Log($"[outfits] {outfit.Key} OK — {def.Id}, {def.Clips.Length} clips, {link}");
+                }
+                CharacterBuildsBuilder.Build();
+                AssetDatabase.SaveAssets();
+                Debug.Log("[outfits] CLI OK");
+                EditorApplication.Exit(0);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[outfits] CLI FAILED: {e}");
+                EditorApplication.Exit(1);
+            }
+            finally { EditorUtility.ClearProgressBar(); }
+        }
+
         /// <summary>Headless entry (<c>-executeMethod</c>). Grep the log for <c>[outfits] CLI OK</c>:
         /// a fresh worktree's first run skips <c>-executeMethod</c> and still exits 0.</summary>
         public static void BuildCli()

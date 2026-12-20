@@ -64,6 +64,10 @@ namespace HiddenHarbours.Audio
         [Tooltip("ClipContact only: the clip frame it lands on (the frame the mug meets the table, the glasses meet).")]
         [Min(0)] public int ContactFrame;
 
+        [Tooltip("ClipContact only: sound on the first contact of a run of the clip only, however many times a looped " +
+                 "clip comes round (the keeper's jug tips twice in one pour: one pour is heard).")]
+        public bool FirstContactOnly;
+
         [Tooltip("The recordings; a take is never played twice running when there are several.")]
         public AudioClip[] Takes = new AudioClip[0];
 
@@ -191,6 +195,10 @@ namespace HiddenHarbours.Audio
             _groupOpensAt.Clear();
             _fired = 0;
         }
+
+        /// <summary>True when a clip contact that is the figure's <paramref name="repeat"/>-th in this run of the clip
+        /// (0 = the first) sounds this cue: always, unless the cue sounds on the first contact only.</summary>
+        public static bool AnswersRepeat(OneShotCue c, int repeat) => c == null || !c.FirstContactOnly || repeat <= 0;
 
         /// <summary>How present a world cue is at <paramref name="distance"/> metres: 0 nearer than its From, full
         /// to its Full, smoothly to nothing at its Earshot.</summary>

@@ -32,7 +32,7 @@ namespace HiddenHarbours.UI
     /// without a registered helm service (EditMode/PlayMode tests, on foot, rowing).</para>
     ///
     /// <para><b>Perf (rule 7):</b> the band's pieces repaint and upload only on their own change keys
-    /// (<see cref="HelmBandController"/>); the panel and the caps are untextured tinted quads, retinted
+    /// (<see cref="HelmBandController"/>); the panel (and any cap without art) are untextured tinted quads, retinted
     /// only when the panel lights switch; piece rects move only when the screen or the rig does. The
     /// lone lever redraws only when its 1/48th-quantised drive or finish changes; the tiller only when
     /// a band segment or the gear flips (steering rotates the RectTransform, no re-raster). Zero
@@ -63,7 +63,7 @@ namespace HiddenHarbours.UI
         private DrawSurface _surface;
         private Texture2D _texture;
 
-        // The band: a tinted panel under one image per piece (the caps are tinted, untextured).
+        // The band: a tinted panel under one image per piece (a cap without art is tinted, untextured).
         private GameObject _bandGo;
         private RawImage _panel;
         private RectTransform _panelRect;
@@ -393,7 +393,7 @@ namespace HiddenHarbours.UI
                     if (go.activeSelf != on) go.SetActive(on);
                     if (!on) continue;
                     Place(_pieceRects[i], _bandCtl.PieceRect(i));
-                    bool cap = _bandCtl.Piece(i).Kind == HelmBandPieceKind.Cap;
+                    bool cap = TintedCap(i);
                     if (cap) _pieceImages[i].texture = null;
                     else _pieceImages[i].color = Color.white;
                 }
@@ -409,7 +409,7 @@ namespace HiddenHarbours.UI
             {
                 for (int i = 0; i < count; i++)
                 {
-                    if (_bandCtl.Piece(i).Kind == HelmBandPieceKind.Cap) continue;
+                    if (TintedCap(i)) continue;
                     Texture2D t = _bandCtl.TextureOf(i);
                     if (_pieceImages[i].texture != t) _pieceImages[i].texture = t;
                 }
@@ -423,10 +423,15 @@ namespace HiddenHarbours.UI
                 _panel.color = HelmBandPlateRender.Panel(lit);
                 Color32 capTint = HelmBandPlateRender.Cap(lit);
                 for (int i = 0; i < count; i++)
-                    if (_bandCtl.Piece(i).Kind == HelmBandPieceKind.Cap) _pieceImages[i].color = capTint;
+                    if (TintedCap(i)) _pieceImages[i].color = capTint;
                 _appliedNight = night;
             }
         }
+
+        // An end cap with no art of its own is an untextured quad, tinted by the panel lights; a cap the
+        // layout names art for is drawn like any other piece.
+        private bool TintedCap(int i)
+            => _bandCtl.Piece(i).Kind == HelmBandPieceKind.Cap && !_bandCtl.ArtShown(i);
 
         private static void Place(RectTransform rt, Rect r)
         {

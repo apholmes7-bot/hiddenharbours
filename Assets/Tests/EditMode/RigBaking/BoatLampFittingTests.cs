@@ -99,6 +99,44 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.IsEmpty(bad, "lamps with no fitting at their point:\n" + string.Join("\n", bad));
         }
 
+        /// <summary>
+        /// The bracket a post is carried on with is DRAWN along the bracket the bake measured. The unit post
+        /// hangs down her rig's z from its top; laid onto the bracket with the wrong "down", a straight-down
+        /// drop came out lying fore-and-aft along her deck (the dory's lantern) and a level arm came out
+        /// standing on end (the lifeboat's). Every bracket vertex must sit within the post's half-width of
+        /// the foot-to-mount line, and the bar must reach the mount.
+        /// </summary>
+        [Test]
+        public void EveryBracket_IsDrawnAlongItsMeasuredBracket()
+        {
+            BoatLampFittingSet set = Set();
+            var bad = new List<string>();
+            int brackets = 0;
+            foreach (HullMeshDef hull in LampedHulls())
+                foreach (HullLampFittings.Placement p in HullLampFittings.Placements(set, hull))
+                {
+                    if (p.Flush || p.BracketMetres == Vector3.zero) continue;
+                    brackets++;
+                    Mesh built = HullLampFittings.Build(new List<HullLampFittings.Placement> { p }, set.PostUnit, set.PostEmbedMetres);
+                    int own = p.Fitting.Mesh.Mesh.vertexCount;
+                    Vector3[] v = built.vertices;
+                    Vector3 a = p.PostFootRigMetres, dir = p.BracketMetres.normalized;
+                    float reach = p.BracketMetres.magnitude, side = p.Fitting.PostHalfWidthMetres * 1.5f + 0.005f, far = float.MinValue;
+                    for (int i = own; i < v.Length; i++)
+                    {
+                        Vector3 d = v[i] - a;
+                        float along = Vector3.Dot(d, dir);
+                        far = Mathf.Max(far, along);
+                        float off = (d - along * dir).magnitude;
+                        if (off > side) { bad.Add($"{hull.Id} {p.Kind}: a bracket vertex stands {off:F3} m off its line"); break; }
+                    }
+                    if (far < reach - 0.005f) bad.Add($"{hull.Id} {p.Kind}: the bracket reaches {far:F3} m of {reach:F3} m");
+                    Object.DestroyImmediate(built);
+                }
+            Assert.Greater(brackets, 0, "no fitting is carried on a bracket, so this check checks nothing");
+            Assert.IsEmpty(bad, "brackets not drawn along their measured line:\n" + string.Join("\n", bad));
+        }
+
         [Test]
         public void EveryFittingPost_MeetsItsHull()
         {
@@ -296,6 +334,55 @@ namespace HiddenHarbours.Tests.RigBaking
             }
         }
 
+        /// <summary>
+        /// <b>Every pole flood stands on its own pole on her open working deck</b> (owner, 2026-12-15: every boat light
+        /// from a real mounted fitting). For every hull the table gives one: it is measured; its head is straight over
+        /// where its pole is stepped, at the set's height; that step is ON her deck (her mesh just under it, facing up);
+        /// nothing of hers is in the pole's or the head's way; and it is drawn as one fitting whose pole is carried down
+        /// to that step.
+        /// </summary>
+        [Test]
+        public void EveryPoleFlood_StandsOnItsPole_OnHerOpenDeck()
+        {
+            BoatLampFittingSet set = Set();
+            Assert.IsTrue(set.PoleFlood.IsSet, "the pole flood body is not baked");
+            Assert.Greater(set.PoleFlood.FootDepthMetres, 0f, "the pole flood has no stub under its head");
+            Assert.Greater(set.PoleFlood.PostHalfWidthMetres, 0f, "the pole flood's pole has no width");
+            var hulls = AssetDatabase.FindAssets("t:HullMeshDef", new[] { BoatsFolder })
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<HullMeshDef>)
+                .Where(d => d != null && !string.IsNullOrEmpty(d.Id)).ToDictionary(d => d.Id);
+            float headTop = set.PoleFlood.Mesh.Mesh.bounds.max.z;
+            var bad = new List<string>();
+            int count = 0;
+            foreach (BoatLampFittingSet.WorkLightChoice c in set.WorkLightChoices)
+            {
+                if (c.Kind != BoatLampFittingSet.WorkLightKind.PoleFlood) continue;
+                BoatLampFittingSet.WorkLight[] placed = set.WorkLights.Where(w => w.HullId == c.HullId && w.Kind == c.Kind).ToArray();
+                if (placed.Length != 1) { bad.Add($"{c.HullId}: {placed.Length} pole floods measured, the table asks for one"); continue; }
+                if (!hulls.TryGetValue(c.HullId, out HullMeshDef hull)) { bad.Add($"{c.HullId}: no such hull"); continue; }
+                count++;
+                BoatLampFittingSet.WorkLight w = placed[0];
+                var shape = SidelightMountProbe.HullShape.Of(hull.Mesh);
+                if ((w.LensMetres - w.MountMetres - new Vector3(0f, 0f, set.PoleFloodHeadMetres)).sqrMagnitude > 1e-6f)
+                    bad.Add($"{c.HullId}: head {w.LensMetres:F3} is not {set.PoleFloodHeadMetres} m straight over its step {w.MountMetres:F3}");
+                float probe = WorkLightProbe.ClearStartMetres;
+                if (!LampMountGeometry.Raycast(w.MountMetres + new Vector3(0f, 0f, probe), Vector3.back, shape.V, shape.T, null,
+                                               probe + set.MountToleranceMetres, out _, out _, out Vector3 n) || n.z < WorkLightProbe.DownMin)
+                    bad.Add($"{c.HullId}: the pole is not stepped on her deck at {w.MountMetres:F3}");
+                if (LampMountGeometry.Raycast(w.MountMetres + new Vector3(0f, 0f, probe), Vector3.forward, shape.V, shape.T, null,
+                                              set.PoleFloodHeadMetres + headTop - probe, out float hit, out _, out _))
+                    bad.Add($"{c.HullId}: something of hers stands {hit + probe:F2} m up the pole");
+                HullLampFittings.Placement[] poles = HullLampFittings.WorkPlacements(set, hull.Id)
+                    .Where(p => p.Work && !p.Flush).ToArray();
+                if (poles.Length != 1) { bad.Add($"{c.HullId}: {poles.Length} pole fittings drawn"); continue; }
+                if ((poles[0].MountRigMetres - w.MountMetres).magnitude > 1e-4f)
+                    bad.Add($"{c.HullId}: the drawn pole ends at {poles[0].MountRigMetres:F3}, not at its step {w.MountMetres:F3}");
+                if (poles[0].BracketMetres.z >= 0f || Mathf.Abs(poles[0].BracketMetres.x) + Mathf.Abs(poles[0].BracketMetres.y) > 1e-5f)
+                    bad.Add($"{c.HullId}: the pole does not run straight down to her deck ({poles[0].BracketMetres:F3})");
+            }
+            Assert.Greater(count, 0, "no hull carries a pole flood");
+            Assert.IsEmpty(bad, string.Join("\n", bad));
+        }
         [Test]
         public void EverySidelight_IsBoltedFlushOnTheStructureItsMountNames()
         {

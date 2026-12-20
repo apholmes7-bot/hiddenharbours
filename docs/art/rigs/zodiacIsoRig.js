@@ -83,6 +83,8 @@
   const MOTO = ['#101317','#1d2127','#2b323a','#3d454e','#525c63','#6b767b','#8a9499'];  // fleet dark gear
   const GLAS = ['#16333c','#24505a','#3a7680','#5fa3a6','#8fc9c4'];                      // windscreen
   const BLU  = ['#0b1c4a','#123078','#1c4fb4','#3d7ee6','#7db4ff'];                      // beacon lens, blue
+  const NRED = ['#3e1610','#5a2218','#7a3022','#96402c','#bd5d45'];                      // port sidelight lens, unlit
+  const NGRN = ['#12261a','#183524','#20472f','#2b5b3c','#4c8760'];                      // starboard sidelight lens, unlit
   const AMB  = ['#5a3103','#8f5406','#c8800f','#efb02c','#ffd870'];                      // beacon lens, amber
   const KEY  = '#101a19';
 
@@ -98,9 +100,10 @@
     glas:{ramp:GLAS,off:0,dith:0},   blu:{ramp:BLU,off:0,dith:0},
     blulit:{ramp:BLU,off:2,dith:0},  amb:{ramp:AMB,off:0,dith:0},
     amblit:{ramp:AMB,off:2,dith:0},  seat:{ramp:MOTO,off:-1,dith:0.3},
+    navr:{ramp:NRED,off:0,dith:0},   navg:{ramp:NGRN,off:0,dith:0},
   };
   const RINDEX = {};
-  [HULL,TUBE,BOOT,RUB,SOLEG,SILV,PAINT,ALU,MOTO,GLAS,BLU,AMB].forEach(r=>r.forEach((c,i)=>{ if(!RINDEX[c]) RINDEX[c]={r,i}; }));
+  [HULL,TUBE,BOOT,RUB,SOLEG,SILV,PAINT,ALU,MOTO,GLAS,BLU,AMB,NRED,NGRN].forEach(r=>r.forEach((c,i)=>{ if(!RINDEX[c]) RINDEX[c]={r,i}; }));
 
   const GAIN = 3.0, BIAS = 2.7;
   const LN = (() => { const v=[-0.42,0.72,0.52]; const m=Math.hypot(...v); return v.map(c=>c/m); })();
@@ -373,6 +376,13 @@
       tubeF([0.30,CY-0.10,1.25],[0.30,CY-0.24,1.42],0.018,'alu',0.45,5);
       // deck-mounted VHF / plotter box on the console front
       boxF([0,CY+0.36,1.14],[0.16,0.035,0.10],'blk',0.3,0.03);
+      // running lights: a small black light board on each console side, forward, and the lens box on its face,
+      // red to port and green to starboard; the lamp kit adds no fitting here (her rig draws the boxes)
+      const N=navGeo(B);
+      for(const s of [-1,1]){
+        boxF([s*(N.wall+N.board[0]), N.y, N.z],N.board,'blk',0.1,0.02);
+        boxF([s*(N.wall+2*N.board[0]+N.lens[0]), N.y+N.lensFwd, N.z],N.lens,s<0?'navr':'navg',0.6,0.02);
+      }
     })();
 
     // -- seating ---------------------------------------------------------------------------------------
@@ -440,6 +450,24 @@
   function _lit(F, B){
     const g=lampGeo(B);
     F.push.apply(F, tubeOf(g.beacon, [g.beacon[0], g.beacon[1], g.beacon[2]+0.085], 0.046,'blu',-0.2,8));
+  }
+  // the running lights' geometry, one place for the drawing and the lens points: the console side's x at the
+  // light's height (the side leans in from 0.34 at the sole to 0.30 at the panel), the board's and lens's half sizes
+  const NAV = { y:0.10, z:1.12, board:[0.008,0.10,0.055], lens:[0.010,0.055,0.032], lensFwd:0.02,
+                white:{ x:-0.30, seat:0.084 } };
+  function navGeo(B){
+    const S0=soleZ(B), wall=0.34-(0.34-0.30)*(NAV.z-S0)/(1.30-S0);
+    return Object.assign({}, NAV, { wall, y:0.115*B.L+NAV.y });
+  }
+  // lens points (rig metres): a sidelight at the lens box's outer face; the all-round white is the lamp kit's lantern
+  // seated on the arch's top bar (its tube's top plus the lantern's glass half-height and base plate)
+  function navLens(kind, side, B){
+    if(kind==='white'){ const g=lampGeo(B); return [NAV.white.x, g.AY+0.10, g.AZ+0.042+NAV.white.seat]; }
+    const N=navGeo(B); return [side*(N.wall+2*N.board[0]+2*N.lens[0]), N.y+N.lensFwd, N.z];
+  }
+  function navMounts(dir, opts){
+    const B=buildOf(typeof opts==='object'?opts:{}), pt=(v)=>_at({x:v[0],y:v[1],z:v[2]}, dir, opts);
+    return { port:pt(navLens('side',-1,B)), star:pt(navLens('side',1,B)), mast:pt(navLens('white',0,B)) };
   }
   function lampGeo(B){
     const AZ=B.archZ, AY=0.115*B.L-1.95, ATOPX=0.60;
@@ -675,7 +703,7 @@
     ROCK, rock:rockMotion, PLANE, plane:planeMotion, TURN, turn:turnMotion, addPose:posesAdd,
     BEACON, beaconFrame, LIGHT,
     motorMount, helmSeat, pilotStand, painter, sternEye, towBridle,
-    beaconHead, lightHead, jockeySeats, collarPoints,
+    beaconHead, lightHead, jockeySeats, collarPoints, NAV, navGeo, navLens, navMounts,
     MOUNT, HELM, PILOT, PAINTER, STERN_EYE, BRIDLE, seatsOf,
     SKIFF_MOTOR, motorOffset, engines:enginesOf,
     station, soleZ, soleHalf, tubePath, tubeRad, TUBE_R, KEYLINE_DEFAULT,

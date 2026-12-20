@@ -37,7 +37,8 @@ namespace HiddenHarbours.App.Editor
             Vector2 keeper = checkedRows[StPetersRoutines.StationStoreCounter].Position;
             var rows = checkedRows.Values.Where(r => r.Street || r.Id == StPetersRoutines.StationSageDooryard)
                 .Select(r => new VillageStation(r.Id, r.Position, StPetersRoutines.HeadingTo(r.Position,
-                    r.Id == StPetersRoutines.StationStoreCounter || !r.Street ? StPetersBuilder.VillageGreen : keeper))).ToList();
+                    r.Id == StPetersRoutines.StationStoreCounter || !r.Street ? StPetersBuilder.VillageGreen : keeper),
+                    r.Id == StPetersRoutines.StationStoreCounter ? StPetersRoutines.StoreCounterWhy : null)).ToList();
             void Inside(string id, string key, float lateral)
             {
                 var move = moves.Single(m => m.Key == key);
@@ -123,7 +124,9 @@ namespace HiddenHarbours.App.Editor
             Add(VillageCounter(scene, data.Counter));
             foreach (var p in VillageMachines(scene, data.Machines, data.MachineHeading)) Add(p);
             var counter = before.RootNamed("GeneralStoreCounter");
-            foreach (var doc in before.ComponentsOf(counter).Where(d => d.ClassId != TransformClass && d.ClassId != SpriteRendererClass))
+            // The counter's place and its (retired) picture may change; its trade may not.
+            foreach (var doc in before.ComponentsOf(counter).Where(d => d.ClassId != TransformClass && d.ClassId != SpriteRendererClass &&
+                                                                         !d.IsScript(typeof(HiddenHarbours.Art.YSortSprite).FullName)))
                 if (scene.Get(doc.FileId)?.Text != doc.Text) throw new Refusal("Village pass changed a counter component: " + doc.FileId);
             var net = new List<Op>();
             foreach (var group in steps.SelectMany(p => p.Ops).GroupBy(o => o.FileId))

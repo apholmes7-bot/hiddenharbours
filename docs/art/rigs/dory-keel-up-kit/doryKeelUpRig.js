@@ -19,7 +19,8 @@
    it, and the outer stem, on her stem face (spineFaces()). A dory hauled out shows them.
 
    WHAT IS LEFT OUT, AND WHY. The loose gear does not ride a boat turned over: the painter and its coil (rope), the
-   bailer (tin) and the four thole pins (iron standing proud of the chocks) come off. Everything fixed stays: the
+   bailer (tin), the four thole pins (iron standing proud of the chocks) and the lantern's staff and its step (unshipped
+   with the lantern; stepped on her bottom boards, the step showed through her bottom when she was turned over) come off. Everything fixed stays: the
    thwarts, knees, frames, boards, chocks, ring bolts and the stem head; but not her inside planking ('inner': the
    lining, its seam strips, the bilge floor, the transom's inner face), which is out of sight with her open side to the
    grass, and whose seam strips (biased forward for the upright boat) won the depth test through her outer skin.
@@ -263,7 +264,10 @@
     // the inside planking ('inner': the lining, its seam strips, the bilge floor, the transom's inner face) is out of
     // sight in her keel-up pose (her open side faces the grass), and its seam strips, biased forward for the upright
     // boat, won the depth test through her outer skin by a few millimetres: it is left out
-    const keep = all.filter((f) => f.mat !== 'rope' && f.mat !== 'tin' && f.mat !== 'inner' && !(f.mat === 'iron' && tholes.some((p) => near(centroid(f.v), p))));
+    // the lantern's staff and step: every vertex inside the step's footprint on the dory's own LANTERN station
+    const LAN = DORY.LANTERN, lanHalf = Math.max(LAN.step[0], LAN.step[1]) + 1e-6;
+    const onStaff = (f) => f.v.every((p) => Math.abs(p[0] - LAN.x) <= lanHalf && Math.abs(p[1] - LAN.y) <= lanHalf);
+    const keep = all.filter((f) => !onStaff(f) && f.mat !== 'rope' && f.mat !== 'tin' && f.mat !== 'inner' && !(f.mat === 'iron' && tholes.some((p) => near(centroid(f.v), p))));
     // the strakes: the sheer strake is the b 0.25 face; the garboard is the one that shares its foot with the bottom
     const bottom = keep.filter((f) => f.mat === 'paint' && f.b === -1);
     const bottomV = new Set(); for (const f of bottom) for (const p of f.v) bottomV.add(kv(p));

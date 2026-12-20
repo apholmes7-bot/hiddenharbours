@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.motor_yacht84_iso
   SourceSidecar: docs/art/rigs/gameplay/motorYacht84IsoRig.motor_yacht_84.walk.json
   SourceRig: docs/art/rigs/motorYacht84IsoRig.js
-  DerivedFromRigSha256: 74273f8c75b73c2e168ceb4ff246373d372d438f528f25d5dd7ad20cb1b1b408
+  DerivedFromRigSha256: 76c8457560ffeefa7c4f1cea9e990b48804bd2820480ae95bdf851bf60cad17d
   LoaMeters: 25.5
   Areas:
   - Id: platform

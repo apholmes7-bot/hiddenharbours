@@ -148,6 +148,13 @@ namespace HiddenHarbours.Core
                  "rig-drawn wheel.")]
         public HelmPieceDef WheelArt;
 
+        [Header("Switch bank")]
+        [Tooltip("What each socket of the switch art holds, in the art's socket order, by the art's own " +
+                 "names (anchor, spot, nav, inst, deck, cabin, bilge, horn, wipe, vhf, hauler, glow; cap = a " +
+                 "blank cap). Read only when the switches slot names its art. Only the anchor is live; every " +
+                 "other rocker is drawn off, as the dash crop drew it.")]
+        public string[] SwitchBank = Array.Empty<string>();
+
         [Header("Dials")]
         [Tooltip("How this band's dial pieces (wind dial, wind speed, speed log) map a reading to a frame. " +
                  "Read only when the band carries such a piece.")]

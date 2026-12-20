@@ -62,13 +62,16 @@ namespace HiddenHarbours.Tests.EditMode
             return at;
         }
 
-        /// <summary>The objects a run hangs in its scene: St Peters keeps the fitting name the dock places by.</summary>
+        /// <summary>The objects a run hangs in its scene: St Peters keeps the fitting name the dock places by. St Peters'
+        /// landing and its extension share one south face, so a run there owns the strings within its own hangers' span.</summary>
         static List<Doc> StringsOf(WharfFenderRunDef run)
         {
             SceneYaml scene = Scene(run.RegionScene);
             string prefix = run.RegionScene == "StPeters" ? "Fitting_tyre" : "Fender_" + run.Id.Substring(run.Id.IndexOf('.') + 1) + "_";
+            float from = run.HangerXs.Min() - 1e-3f, to = run.HangerXs.Max() + 1e-3f;
             return scene.Docs.Where(d => d.ClassId == 1 && !d.Stripped && (d.Field("m_Name") ?? "").StartsWith(prefix, StringComparison.Ordinal))
-                .Where(d => Mathf.Abs(WorldOf(scene, d).y - run.LipWorldY) < 1e-3f).ToList();
+                .Where(d => Mathf.Abs(WorldOf(scene, d).y - run.LipWorldY) < 1e-3f)
+                .Where(d => WorldOf(scene, d).x >= from && WorldOf(scene, d).x <= to).ToList();
         }
 
         [Test]
@@ -182,18 +185,22 @@ namespace HiddenHarbours.Tests.EditMode
         {
             WharfLadderDef kind = Kind();
             int checkedCount = 0;
-            foreach (var run in Runs())
+            // One face can carry several runs (St Peters' landing and its extension): each ladder on the face is held
+            // clear of every string on it, once.
+            foreach (var face in Runs().GroupBy(r => (r.RegionScene, Math.Round(r.LipWorldY, 3))))
             {
-                SceneYaml scene = Scene(run.RegionScene);
-                var xs = StringsOf(run).Select(s => WorldOf(scene, s).x).ToArray();
-                foreach (var l in LaddersIn(run.RegionScene).Where(l => Mathf.Abs(l.at.y + l.climbTop - run.LipWorldY) < 0.01f))
+                string sceneName = face.Key.RegionScene;
+                SceneYaml scene = Scene(sceneName);
+                var strings = face.SelectMany(run => StringsOf(run).Select(s => (run.Id, x: WorldOf(scene, s).x))).ToArray();
+                float lip = face.First().LipWorldY;
+                foreach (var l in LaddersIn(sceneName).Where(l => Mathf.Abs(l.at.y + l.climbTop - lip) < 0.01f))
                 {
                     checkedCount++;
-                    foreach (float x in xs)
-                        Assert.GreaterOrEqual(Mathf.Abs(x - l.at.x), kind.FaceClearanceMetres, $"{run.Id}: the string at {x} crowds {l.id}");
+                    foreach (var s in strings)
+                        Assert.GreaterOrEqual(Mathf.Abs(s.x - l.at.x), kind.FaceClearanceMetres, $"{s.Id}: the string at {s.x} crowds {l.id}");
                 }
             }
-            Assert.AreEqual(10, checkedCount, "St Peters' one ladder and Nine Mile Creek's nine");
+            Assert.AreEqual(11, checkedCount, "St Peters' two ladders (the landing's and the extension's) and Nine Mile Creek's nine");
         }
 
         [Test]

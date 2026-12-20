@@ -273,6 +273,11 @@
   const MAIN = { P:30.0, E:10.2, head:0.9, roach:1.5, battens:[0.18,0.36,0.54,0.71,0.87] };
   const STEM_Y = 13.5;
   const FORESTAY = { foot:[0, 13.30, dZ(13.1)+0.32], headZ:36.55 };
+  // running lights: red and green bolted flush on her bow topsides under the sheer (the lamp kit's flush fittings, placed
+  // by the bake from these points); the stern light is the kit's lantern seated on the top of the pushpit's starboard inner
+  // leg, the all-round white the kit's lantern seated on the masthead crane. seat = the lantern's glass half-height plus
+  // its base plate (0.06 + 0.024), so the base sits ON the leg or crane and its own stub runs down inside it.
+  const NAV = { side: { u: 0.86, inset: 0.10, rise: 0.06 }, stern: { x: 1.15, y: -13.35, yDeck: -13.2, rail: 0.72 }, mast: { top: MAST.headZ+0.12 }, seat: 0.084 };
   FORESTAY.head = mastAt(FORESTAY.headZ); FORESTAY.head[1]+=0.08;
   const fsAt=(t)=>[0, lerp(FORESTAY.foot[1],FORESTAY.head[1],t), lerp(FORESTAY.foot[2],FORESTAY.head[2],t)];
   const JIB = { tackT:0.025, headT:0.97, LP:10.2, clewUp:1.25 };
@@ -1251,6 +1256,17 @@
     tenderWell:{x:0,y:(WELL.y0+WELL.y1)/2,z:dZ((WELL.y0+WELL.y1)/2)-WELL.depth},
     goose:{x:GOOSE[0],y:GOOSE[1],z:GOOSE[2]}, masthead:{x:0,y:mastY(MAST.headZ),z:MAST.headZ},
   };
+  // the running lights' lens points (rig metres, unheeled) and where they project, for the lamp rows
+  function navLens(kind, side){
+    if(kind==='mast') return [0, mastY(MAST.headZ), NAV.mast.top+NAV.seat];
+    if(kind==='stern'){ const z=deckZ(uOf(NAV.stern.yDeck))+NAV.stern.rail; return [NAV.stern.x, NAV.stern.y, z+NAV.seat]; }
+    const u=NAV.side.u; return [side*(halfAtZ(u,sheerZ(u))-NAV.side.inset), yOf(u), sheerZ(u)+NAV.side.rise];
+  }
+  function navMounts(dir, opts){
+    opts=Object.assign({}, (typeof opts==='number'?{elev:opts}:opts||{}), {dir});
+    const B=camBasis(opts), pt=(v)=>{ const p=projVert(v[0],v[1],v[2],B); return {x:p.sx,y:p.sy}; };
+    return { port: pt(navLens('side',-1)), star: pt(navLens('side',1)), stern: pt(navLens('stern')), mast: pt(navLens('mast')) };
+  }
   function anchors(dir, opts){
     opts=Object.assign({}, (typeof opts==='number'?{elev:opts}:opts||{}), {dir});
     const pose=poseOf(opts), B=camBasis(Object.assign({},opts,{roll:pose.roll,pitch:pose.pitch,heave:pose.heave}));
@@ -1481,7 +1497,7 @@
   function painter(dir, opts){ return eye(ANCHOR_PTS.bowRoller, dir, opts); }
   function sternEye(dir, opts){ return eye({x:0,y:-L/2,z:DWL}, dir, opts); }
 
-  root.Sloop88Iso = { W, H, PX, DIRS:8, pivot:{x:cx,y:cy}, defaultElev:DEFAULT_ELEV,
+  root.Sloop88Iso = { NAV, navLens, navMounts, W, H, PX, DIRS:8, pivot:{x:cx,y:cy}, defaultElev:DEFAULT_ELEV,
     order:['N','NE','E','SE','S','SW','W','NW'], PAINT, STEEL, DECKF, GLAS, MOTO, ROPE, TEAK, CREAM, KEY,
     render, renderWheel, wheelFaces, WHEEL_GEO, WHEEL_HUBS, WHEEL_LOCK, ROCK, rock:rockMotion,
     sailPose, poseOf, anchors, painter, sternEye, ANCHOR_PTS, CLEAT_PTS, doorMount, DOOR, RIG, STAY, SAILS:{ main:MAIN, jib:JIB, staysail:STAY },

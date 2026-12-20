@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.lease_scow_iso
   SourceSidecar: docs/art/rigs/gameplay/leaseScowIsoRig.lease_scow.walk.json
   SourceRig: docs/art/rigs/leaseScowIsoRig.js
-  DerivedFromRigSha256: dcefca10815ac24a4987b04e08f41657ae48f481b9e84d105d7e5a46c96068ff
+  DerivedFromRigSha256: 745f4447ebe357a76766cd09c7bb0265e1bb186f795e7be6c7e17521db5de37f
   LoaMeters: 8
   Areas:
   - Id: deck

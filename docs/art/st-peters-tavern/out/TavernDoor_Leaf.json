@@ -2,7 +2,7 @@
   "note": "The tavern door swung in, baked from the house rig (houseIsoRig.js opts.doorOpen) at the shell's door-facing cell by docs/art/st-peters-tavern/bake_tavern_door.mjs. Frames left to right, each frameW x frameH; frame n is open[n] of the swing. The shut door is the shell itself (no frame). rect is in the shell cell's px from its top-left; pivot is px from a frame's top-left and lands the frame on the shell when both stand at the same point; Unity wants (pivotX/frameW, (frameH-pivotY)/frameH).",
   "shellSheet": "Village_stPetersTavern.png",
   "cell": 2,
-  "optionsJs": "{era:'plain',shape:'gable',siding:'shingle',body:'greyShingle',roof:'asphaltBrown',size:1.2,windows:'twoOverTwo',winDensity:0.75,attic:'gable',porch:'none',upperWindows:true,dormers:0,chimneys:1,shutters:'none',doorPaint:'red',stovepipe:true,roofPatches:3,weather:0.6}",
+  "optionsJs": "{era:'plain',shape:'gable',siding:'shingle',body:'greyShingle',roof:'asphaltBrown',size:1.2,windows:'twoOverTwo',winDensity:0.75,attic:'gable',porch:'none',upperWindows:true,dormers:0,chimneys:1,shutters:'none',doorPaint:'red',stovepipe:true,roofPatches:3,weather:0.6,entrySteps:'planked'}",
   "swingDegrees": 80,
   "frames": 4,
   "open": [

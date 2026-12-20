@@ -139,16 +139,22 @@ namespace HiddenHarbours.Tests.Audio
             Assert.AreEqual("grass", FootstepVoicing.SurfaceFor(in g, t));
             g.OnWalkway = true;
             Assert.AreEqual("boat_deck", FootstepVoicing.SurfaceFor(in g, t), "a wharf's planks over the zone");
-            g.WaterDepth = 0.2f;
+            g.WaterDepth = 0.1f;
             Assert.AreEqual("shallow_water", FootstepVoicing.SurfaceFor(in g, t), "water over the feet");
+            g.WaterDepth = t.WadeDepthMetres + 0.05f;
+            Assert.AreEqual("wading", FootstepVoicing.SurfaceFor(in g, t), "deeper: a leg pushed through the water");
+            g.WaterDepth = 0.1f;
             g.Indoors = true;
             Assert.AreEqual("boat_deck", FootstepVoicing.SurfaceFor(in g, t), "indoors: the floor");
             g.Aboard = true;
             Assert.AreEqual("boat_deck", FootstepVoicing.SurfaceFor(in g, t));
             var road = new FootGround { WaterDepth = -1f };
             Assert.AreEqual("gravel", FootstepVoicing.SurfaceFor(in road, t), "unpainted ground (roads, yards)");
-            var sand = new FootGround { Zone = "sand", WaterDepth = -1f };
-            Assert.AreEqual("", FootstepVoicing.SurfaceFor(in sand, t), "wet sand has no approved recording: silent");
+            foreach (string beach in new[] { "sand", "ripple", "foreshore" })
+            {
+                var sand = new FootGround { Zone = beach, WaterDepth = -1f };
+                Assert.AreEqual("sand", FootstepVoicing.SurfaceFor(in sand, t), $"the beach ({beach}) has its own steps");
+            }
         }
 
         /// <summary>Every zone the terrain plan paints is listed, so none is silent by omission, and every ground a
@@ -165,8 +171,9 @@ namespace HiddenHarbours.Tests.Audio
             foreach (string s in named)
                 Assert.GreaterOrEqual(t.IndexOf(s), 0, $"ground '{s}' has no steps");
             string[] silent = t.Zones.Where(z => string.IsNullOrEmpty(z.Surface)).Select(z => z.Zone).OrderBy(z => z).ToArray();
-            CollectionAssert.AreEqual(new[] { "foreshore", "ripple", "sand" }, silent,
-                "only the sand zones are silent (wet sand is held)");
+            CollectionAssert.IsEmpty(silent, "every painted zone has a ground now (the beach has its sand steps)");
+            Assert.GreaterOrEqual(t.IndexOf(t.WadeSurface), 0, "wading has its steps");
+            Assert.That(t.WadeDepthMetres, Is.GreaterThan(t.SplashDepthMetres), "ankle splashes first, then wading");
         }
 
         // ---- voicing ------------------------------------------------------------------------------
@@ -252,7 +259,7 @@ namespace HiddenHarbours.Tests.Audio
         // ---- the steps as content -----------------------------------------------------------------
 
         [Test]
-        public void EveryGround_HasFourToTenMonoSteps_ShortAndLicensed()
+        public void EveryGround_HasThreeToTenMonoSteps_ShortAndLicensed()
         {
             FootstepTuning t = Shipped();
             string ledger = File.ReadAllText(Path.Combine(ProjectRoot, "Assets/_Project/Audio/LICENSES.md"));
@@ -261,13 +268,15 @@ namespace HiddenHarbours.Tests.Audio
             long bytes = 0;
             foreach (FootstepSurfaceSet s in t.Surfaces)
             {
-                Assert.That(s.Steps.Length, Is.InRange(4, 10), $"{s.Surface}: takes");
+                // Three is the least that never repeats in a pattern the ear catches (shallow water has three: its rasping step was cut).
+                Assert.That(s.Steps.Length, Is.InRange(3, 10), $"{s.Surface}: takes");
                 foreach (AudioClip c in s.Steps)
                 {
                     Assert.IsNotNull(c, $"{s.Surface}: an empty take");
                     Assert.AreEqual(1, c.channels, c.name);
                     Assert.AreEqual(44100, c.frequency, c.name);
-                    Assert.LessOrEqual(c.length, 0.5f, $"{c.name}: one step, not two");
+                    // A wading step is a leg pushed through the water, slower than a footfall: it may run to 0.8 s.
+                    Assert.LessOrEqual(c.length, s.Surface == t.WadeSurface ? 0.8f : 0.5f, $"{c.name}: one step, not two");
                     string path = AssetDatabase.GetAssetPath(c);
                     StringAssert.EndsWith(".wav", path);
                     StringAssert.Contains(Path.GetFileName(path), ledger, $"{path} has no ledger row");

@@ -278,14 +278,17 @@ namespace HiddenHarbours.Tests.UI.EditMode
                     ctl.Layout(rig, sc.x, sc.y);
                     int k = ctl.K;
                     Rect piece = ctl.PieceRect(si);
-                    Vector2 centre = OnScreen(piece, k, new Vector2(b.x + b.width / 2f, b.y + b.height / 2f));
+                    // The band presses where it DRAWS the switch: the art's anchor socket, else the crop's box.
+                    Assert.IsTrue(ctl.TryAnchorHitBox(out RectInt drawn), at + ": the band's own anchor box");
+                    if (!ctl.ArtShown(si)) Assert.AreEqual(b, drawn, at + ": a cropped bank presses where the crop puts it");
+                    Vector2 centre = OnScreen(piece, k, new Vector2(drawn.x + drawn.width / 2f, drawn.y + drawn.height / 2f));
                     Assert.IsTrue(ctl.PressControls(helm, centre, Cfg), at + ": the switch takes the press");
                     Assert.AreEqual(1, helm.Toggles, at + ": one flick, one toggle");
                     Assert.AreEqual(0, helm.DriveWrites, at + ": not the lever");
                     Assert.AreEqual(0, helm.SteerWrites, at + ": nor the wheel");
                     Assert.IsFalse(ctl.Interacting, at + ": a flick leaves no drag behind");
 
-                    ctl.PressControls(helm, OnScreen(piece, k, new Vector2(b.xMax + 1f, b.y + b.height / 2f)), Cfg);
+                    ctl.PressControls(helm, OnScreen(piece, k, new Vector2(drawn.xMax + 1f, drawn.y + drawn.height / 2f)), Cfg);
                     Assert.AreEqual(1, helm.Toggles, at + ": beside the switch is not the switch");
 
                     helm.HasAnchor = false;
@@ -361,7 +364,7 @@ namespace HiddenHarbours.Tests.UI.EditMode
                 int pieces = 0;
                 for (int i = 0; i < ctl.PieceCount; i++)
                 {
-                    bool cap = ctl.Piece(i).Kind == HelmBandPieceKind.Cap;
+                    bool cap = ctl.Piece(i).Kind == HelmBandPieceKind.Cap && !ctl.ArtShown(i);
                     if (!cap) pieces++;
                     Assert.AreEqual(cap, ctl.TextureOf(i) == null, $"piece {i}: textured, unless it is a tinted cap");
                 }

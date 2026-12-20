@@ -198,8 +198,9 @@ namespace HiddenHarbours.Tests.EditMode
             string[] docs = Docs(scene);
             string deck = docs.Single(d => d.Contains("\n  _id: wharf.st_peters\n"));
             float deckElevation = F(deck, "_deckElevation");
-            PlacedLadder ladder = LaddersIn(scene).Single();
-            Assert.AreEqual(deckElevation, ladder.Top, kind.TopToDeckToleranceMetres, "the top is bolted to the deck");
+            // The landing's ladder and the wharf extension's (the player's berth): each meets the one deck.
+            List<PlacedLadder> ladders = LaddersIn(scene);
+            Assert.AreEqual(2, ladders.Count, "the landing's ladder and the extension's");
 
             var gear = new List<(string name, Vector2 at)>();
             foreach (string d in docs.Where(d => d.StartsWith("--- !u!1 ")))
@@ -209,12 +210,16 @@ namespace HiddenHarbours.Tests.EditMode
                 string go = Regex.Match(d, @"^--- !u!1 &(\d+)").Groups[1].Value;
                 gear.Add((n.Groups[1].Value, PositionOf(docs, go)));
             }
-            Assert.AreEqual(1, gear.Count(g => g.name == "Fitting_ladder"), "one ladder picture");
-            Assert.AreEqual(ladder.Position, gear.Single(g => g.name == "Fitting_ladder").at,
-                            "the ladder you see is the ladder you climb");
-            foreach (var g in gear.Where(g => g.name != "Fitting_ladder"))
-                Assert.GreaterOrEqual(Vector2.Distance(g.at, ladder.Position), kind.FaceClearanceMetres,
-                                      $"{g.name} at {g.at} crowds the ladder at {ladder.Position}");
+            Assert.AreEqual(ladders.Count, gear.Count(g => g.name == "Fitting_ladder"), "one ladder picture per ladder");
+            foreach (PlacedLadder ladder in ladders)
+            {
+                Assert.AreEqual(deckElevation, ladder.Top, kind.TopToDeckToleranceMetres, ladder.Id + ": the top is bolted to the deck");
+                Assert.AreEqual(1, gear.Count(g => g.name == "Fitting_ladder" && g.at == ladder.Position),
+                                ladder.Id + ": the ladder you see is the ladder you climb");
+                foreach (var g in gear.Where(g => g.name != "Fitting_ladder"))
+                    Assert.GreaterOrEqual(Vector2.Distance(g.at, ladder.Position), kind.FaceClearanceMetres,
+                                          $"{g.name} at {g.at} crowds the ladder at {ladder.Position}");
+            }
         }
 
         [Test]
@@ -222,29 +227,34 @@ namespace HiddenHarbours.Tests.EditMode
         {
             const string scene = ScenesFolder + "/StPeters.unity";
             string[] docs = Docs(scene);
-            PlacedLadder ladder = LaddersIn(scene).Single();
-            string go = docs.Where(d => d.StartsWith("--- !u!1 ") && d.Contains("\n  m_Name: Fitting_ladder\n"))
-                            .Select(d => Regex.Match(d, @"^--- !u!1 &(\d+)").Groups[1].Value).Single();
+            List<PlacedLadder> ladders = LaddersIn(scene);
+            Assert.AreEqual(2, ladders.Count, "the landing's ladder and the extension's");
+            string[] pictures = docs.Where(d => d.StartsWith("--- !u!1 ") && d.Contains("\n  m_Name: Fitting_ladder\n"))
+                                    .Select(d => Regex.Match(d, @"^--- !u!1 &(\d+)").Groups[1].Value).ToArray();
+            foreach (PlacedLadder ladder in ladders)
+            {
+                string go = pictures.Single(g => PositionOf(docs, g) == ladder.Position);
 
-            var art = AssetDatabase.LoadAssetAtPath<SetPieceDef>(HiddenHarbours.App.Editor.StPetersWharf.LandingLadderArtPath);
-            Assert.IsNotNull(art);
-            Sprite frame = art.SpriteFor(HiddenHarbours.App.Editor.StPetersWharf.LandingLadderFacingFrame);
-            Assert.IsTrue(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(frame, out string spriteGuid, out long spriteId));
-            string renderer = docs.Single(d => d.StartsWith("--- !u!212 ") && d.Contains("m_GameObject: {fileID: " + go + "}"));
-            StringAssert.Contains($"m_Sprite: {{fileID: {spriteId}, guid: {spriteGuid}, type: 3}}", renderer,
-                                  "the visible ladder is the full-length landing art, not the 0.63 m kit slice");
+                var art = AssetDatabase.LoadAssetAtPath<SetPieceDef>(HiddenHarbours.App.Editor.StPetersWharf.LandingLadderArtPath);
+                Assert.IsNotNull(art);
+                Sprite frame = art.SpriteFor(HiddenHarbours.App.Editor.StPetersWharf.LandingLadderFacingFrame);
+                Assert.IsTrue(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(frame, out string spriteGuid, out long spriteId));
+                string renderer = docs.Single(d => d.StartsWith("--- !u!212 ") && d.Contains("m_GameObject: {fileID: " + go + "}"));
+                StringAssert.Contains($"m_Sprite: {{fileID: {spriteId}, guid: {spriteGuid}, type: 3}}", renderer,
+                                      "the visible ladder is the full-length landing art, not the 0.63 m kit slice");
 
-            string faceGuid = Regex.Match(File.ReadAllText("Assets/_Project/Code/Art/TidalFaceWaterline.cs.meta"),
-                                          @"(?m)^guid: (\w+)").Groups[1].Value;
-            string face = docs.Single(d => d.Contains("m_GameObject: {fileID: " + go + "}") && d.Contains("guid: " + faceGuid + ","));
-            Assert.AreEqual(ladder.Top, F(face, "_lipElevation"), 1e-4f, "the waterline is measured from the deck");
-            Assert.AreEqual(ladder.Position.y, F(face, "_lipWorldY"), 1e-4f);
-            StringAssert.Contains("_configured: 1", face);
+                string faceGuid = Regex.Match(File.ReadAllText("Assets/_Project/Code/Art/TidalFaceWaterline.cs.meta"),
+                                              @"(?m)^guid: (\w+)").Groups[1].Value;
+                string face = docs.Single(d => d.Contains("m_GameObject: {fileID: " + go + "}") && d.Contains("guid: " + faceGuid + ","));
+                Assert.AreEqual(ladder.Top, F(face, "_lipElevation"), 1e-4f, "the waterline is measured from the deck");
+                Assert.AreEqual(ladder.Position.y, F(face, "_lipWorldY"), 1e-4f);
+                StringAssert.Contains("_configured: 1", face);
 
-            Assert.AreEqual(HiddenHarbours.App.Editor.StPetersWharf.FullLengthLadderMetres(), ladder.Length, 1e-4f,
-                            "the climb's length is the drawn ladder's");
-            StringAssert.Contains($"\"top\":{ladder.Top.ToString(CultureInfo.InvariantCulture)}", art.BakedOptionsJson,
-                                  "the art was baked from this deck");
+                Assert.AreEqual(HiddenHarbours.App.Editor.StPetersWharf.FullLengthLadderMetres(), ladder.Length, 1e-4f,
+                                "the climb's length is the drawn ladder's");
+                StringAssert.Contains($"\"top\":{ladder.Top.ToString(CultureInfo.InvariantCulture)}", art.BakedOptionsJson,
+                                      "the art was baked from this deck");
+            }
         }
     }
 }

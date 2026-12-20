@@ -160,3 +160,15 @@ MonoBehaviour:
     - serializedVersion: 2
       rgba: 4288255114
     Offset: -3
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279511674
+    - serializedVersion: 2
+      rgba: 4279777958
+    - serializedVersion: 2
+      rgba: 4280308687
+    - serializedVersion: 2
+      rgba: 4281234152
+    - serializedVersion: 2
+      rgba: 4283603699
+    Offset: 0

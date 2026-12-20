@@ -423,7 +423,8 @@
     "matches": [
      12,
      17,
-     20
+     20,
+     41
     ],
     "creator": [
      {
@@ -640,7 +641,8 @@
     },
     "matches": [
      16,
-     21
+     21,
+     39
     ],
     "creator": [
      {
@@ -704,7 +706,8 @@
     "matches": [
      7,
      17,
-     20
+     20,
+     41
     ],
     "creator": [
      {
@@ -813,7 +816,8 @@
      "hatCol": "char"
     },
     "matches": [
-     19
+     19,
+     40
     ],
     "creator": [
      {
@@ -855,7 +859,7 @@
    "key": "paul_landry",
    "name": "Paul Landry",
    "status": "changed",
-   "base": "skipper",
+   "base": "deckboss",
    "before": {
     "structure": {
      "garment": "oilskins",
@@ -922,7 +926,8 @@
     },
     "matches": [
      11,
-     21
+     21,
+     39
     ],
     "creator": [
      {
@@ -986,7 +991,8 @@
     "matches": [
      7,
      12,
-     20
+     20,
+     41
     ],
     "creator": [
      {
@@ -1096,7 +1102,8 @@
      "hatCol": "char"
     },
     "matches": [
-     14
+     14,
+     40
     ],
     "creator": [
      {
@@ -1153,7 +1160,8 @@
     "matches": [
      7,
      12,
-     17
+     17,
+     41
     ],
     "creator": [
      {
@@ -1207,7 +1215,8 @@
     },
     "matches": [
      11,
-     16
+     16,
+     39
     ],
     "creator": [
      {
@@ -2010,6 +2019,181 @@
     "creator": []
    },
    "build": null
+  },
+  {
+   "n": 39,
+   "key": "fernand_comeau",
+   "name": "Fernand Comeau",
+   "status": "new",
+   "base": "fisher",
+   "before": {
+    "structure": {
+     "garment": "overalls",
+     "bottom": "-",
+     "hat": "none"
+    },
+    "colours": {
+     "outfit": "teal",
+     "shirt": "white"
+    },
+    "matches": [
+     11,
+     16,
+     21
+    ],
+    "creator": [
+     {
+      "body": "char_build.fisher",
+      "recipe": {
+       "outfit": "teal",
+       "shirt": "white"
+      }
+     },
+     {
+      "starter": "outfit.harbour_teal",
+      "distances": {
+       "outfit": 0,
+       "shirt": 0
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "cardigan",
+     "bottom": "trousers",
+     "hat": "flatcap"
+    },
+    "colours": {
+     "outfit": "char",
+     "shirt": "sky",
+     "hatCol": "navy"
+    },
+    "hair": "grey",
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.fernand_comeau",
+    "guid": "2cae026c97e4f55122aa59b1b7984f44",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/FernandComeauBuild.asset",
+    "wired": "Assets/_Project/Data/NPCs/FernandComeau.asset",
+    "owed": []
+   }
+  },
+  {
+   "n": 40,
+   "key": "raymond_poirier",
+   "name": "Raymond Poirier",
+   "status": "new",
+   "base": "deckboss",
+   "before": {
+    "structure": {
+     "garment": "vest",
+     "bottom": "trousers",
+     "hat": "flatcap"
+    },
+    "colours": {
+     "outfit": "navy",
+     "shirt": "slate",
+     "hatCol": "char"
+    },
+    "matches": [
+     14,
+     19
+    ],
+    "creator": [
+     {
+      "body": "char_build.deckboss",
+      "recipe": {
+       "outfit": "navy",
+       "shirt": "slate",
+       "hatCol": "char"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "overalls",
+     "bottom": "-",
+     "hat": "ballcap"
+    },
+    "colours": {
+     "outfit": "denim",
+     "shirt": "red",
+     "hatCol": "teal"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.raymond_poirier",
+    "guid": "4dabef34b5d046b81c51be62132b9635",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/RaymondPoirierBuild.asset",
+    "wired": "Assets/_Project/Data/NPCs/RaymondPoirier.asset",
+    "owed": []
+   }
+  },
+  {
+   "n": 41,
+   "key": "gisele_poirier",
+   "name": "Gisèle Poirier",
+   "status": "new",
+   "base": "packer",
+   "before": {
+    "structure": {
+     "garment": "apron",
+     "bottom": "trousers",
+     "hat": "kerchief"
+    },
+    "colours": {
+     "outfit": "slate",
+     "shirt": "white",
+     "hatCol": "teal",
+     "apronCol": "canvas"
+    },
+    "matches": [
+     7,
+     12,
+     17,
+     20
+    ],
+    "creator": [
+     {
+      "body": "char_build.packer",
+      "recipe": {
+       "outfit": "slate",
+       "shirt": "white",
+       "hatCol": "teal",
+       "apronCol": "canvas"
+      }
+     }
+    ]
+   },
+   "after": {
+    "structure": {
+     "garment": "cardigan",
+     "bottom": "longskirt",
+     "hat": "kerchief"
+    },
+    "colours": {
+     "outfit": "moss",
+     "shirt": "cream",
+     "hatCol": "rust"
+    },
+    "hair": null,
+    "matches": [],
+    "creator": []
+   },
+   "build": {
+    "id": "char_build.gisele_poirier",
+    "guid": "b4f1508ca80031db81df5c948adc52b5",
+    "asset": "Assets/_Project/Data/Characters/VillagerBuilds/GiselePoirierBuild.asset",
+    "wired": "Assets/_Project/Data/NPCs/GiselePoirier.asset",
+    "owed": []
+   }
   }
  ],
  "pairsBefore": [
@@ -2077,6 +2261,17 @@
    }
   },
   {
+   "a": "marguerite_leblanc",
+   "b": "gisele_poirier",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0,
+    "apronCol": 0
+   }
+  },
+  {
    "a": "junior_poirier",
    "b": "dougie_macneil",
    "exact": true,
@@ -2115,6 +2310,15 @@
    }
   },
   {
+   "a": "angus_gillis",
+   "b": "fernand_comeau",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0
+   }
+  },
+  {
    "a": "theresa_gillis",
    "b": "odile_marchand",
    "exact": true,
@@ -2137,8 +2341,29 @@
    }
   },
   {
+   "a": "theresa_gillis",
+   "b": "gisele_poirier",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0,
+    "apronCol": 0
+   }
+  },
+  {
    "a": "rene_chiasson",
    "b": "wendell_arsenault",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0
+   }
+  },
+  {
+   "a": "rene_chiasson",
+   "b": "raymond_poirier",
    "exact": true,
    "distances": {
     "outfit": 0,
@@ -2156,6 +2381,15 @@
    }
   },
   {
+   "a": "alban_doucet",
+   "b": "fernand_comeau",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0
+   }
+  },
+  {
    "a": "odile_marchand",
    "b": "claudette_boudreau",
    "exact": true,
@@ -2164,6 +2398,47 @@
     "shirt": 0,
     "hatCol": 0,
     "apronCol": 0
+   }
+  },
+  {
+   "a": "odile_marchand",
+   "b": "gisele_poirier",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "wendell_arsenault",
+   "b": "raymond_poirier",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0
+   }
+  },
+  {
+   "a": "claudette_boudreau",
+   "b": "gisele_poirier",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0,
+    "hatCol": 0,
+    "apronCol": 0
+   }
+  },
+  {
+   "a": "lionel_cormier",
+   "b": "fernand_comeau",
+   "exact": true,
+   "distances": {
+    "outfit": 0,
+    "shirt": 0
    }
   }
  ],
