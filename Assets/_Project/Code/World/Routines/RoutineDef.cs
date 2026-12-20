@@ -73,6 +73,13 @@ namespace HiddenHarbours.World
                  "is an appointment — the tavern at seven — and the walk there is long or varies by day.")]
         public bool ArriveByStartHour;
 
+        [Tooltip("Arrive-by blocks only: they come through the door this many GAME minutes before the hour, after " +
+                 "their jitter (someone who is always early). For two people who share an appointment and the " +
+                 "same door (the band at half past nine), so the first is in before the second reaches it rather " +
+                 "than both stepping into the doorway at once. 0, the default, is on the hour. Never pulls a block " +
+                 "before the one before it.")]
+        [Min(0f)] public float EarlyMinutes;
+
         /// <summary>True when a conversation may stop this block — the default, because the field
         /// records the EXCEPTION. A routine authored before this existed deserializes to false here and
         /// is therefore interruptible, which is what it always was.</summary>
