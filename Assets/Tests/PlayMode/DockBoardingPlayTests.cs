@@ -203,7 +203,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator AscentSeeksThePlantedContactDescentBackwards()
+        public IEnumerator AscentSeeksTheUpwardCycleForwards()
         {
             Build(0f);
             yield return null;
@@ -211,13 +211,13 @@ namespace HiddenHarbours.Tests.PlayMode
             TimedBoarding.Complete(_switcher);
             Assert.IsTrue(_switcher.BeginInteract());
             bool sawRungs = false;
-            float previous = float.PositiveInfinity;
+            float previous = 0f;
             for (int frame = 0; frame < 2400 && _switcher.IsBoardingMove; frame++)
             {
                 _switcher.TickBoardingMove(1f / 60f);
-                if (_clip.Clip != CharacterClip.LadderDown) continue;
+                if (_clip.Clip != CharacterClip.LadderUp) continue;
                 Assert.IsTrue(_clip.IsDriven, "ascent must seek its contact frames, not replay descent forwards");
-                Assert.LessOrEqual(_clip.FramePosition, previous + .001f);
+                Assert.GreaterOrEqual(_clip.FramePosition, previous - .001f);
                 previous = _clip.FramePosition;
                 sawRungs = true;
             }
@@ -251,7 +251,7 @@ namespace HiddenHarbours.Tests.PlayMode
             while ((bool)stepping.GetValue(arrival) && Time.realtimeSinceStartup < deadline)
             {
                 tick.Invoke(arrival, null);
-                sawLadder |= _clip.Clip == CharacterClip.LadderDown;
+                sawLadder |= _clip.Clip == CharacterClip.LadderUp;
                 yield return null;
             }
             Assert.IsTrue(sawLadder, "arrival StepAshore must use the registered berth ladder");

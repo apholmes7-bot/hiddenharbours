@@ -38,7 +38,7 @@ namespace HiddenHarbours.App
 
         public bool TryGetFigureClip(out CharacterClip clip, out float progress)
         {
-            clip = CharacterClip.LadderDown;
+            clip = Step == NpcLandingStep.Carrying ? CharacterClip.LadderUp : CharacterClip.LadderDown;
             progress = _ladderProgress;
             return _onLadder;
         }
@@ -120,7 +120,6 @@ namespace HiddenHarbours.App
             Step = moment.Step;
             bool ashore = landingNow && moment.Ashore;
             _onLadder = ashore && moment.OnLadder;
-            // The existing ladder clip is shared in both directions, as on the player's ladder.
             _ladderProgress = moment.Step01;
             _iso.HoldSpeed(ashore ? moment.Velocity.magnitude : 0f);
 

@@ -11,6 +11,7 @@ namespace HiddenHarbours.Core
         public const string Board = "board";
         public const string BoardDown = "boardDown";
         public const string LadderDown = "ladderDown";
+        public const string LadderUp = "ladderUp";
         public const string Haul = "haul";
         public const string Hauler = "hauler";
         public const string Bench = "bench";
@@ -47,6 +48,7 @@ namespace HiddenHarbours.Core
                 _ => BoardDown,
             },
             CharacterClip.LadderDown => LadderDown,
+            CharacterClip.LadderUp => LadderUp,
             CharacterClip.Haul => Haul,
             CharacterClip.Hauler => Hauler,
             CharacterClip.Bench => Bench,

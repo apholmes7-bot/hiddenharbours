@@ -2407,15 +2407,13 @@ namespace HiddenHarbours.Player
             if (climbElapsed < _moveClimbSeconds)
             {
                 double phase = LadderBoardingMath.PhaseAt(climbElapsed, ClimbLoopSecondsNow());
-                double posePhase = descending ? phase : System.Math.Max(0.0, _moveEndPhase - phase);
+                var ladderClip = descending ? CharacterClip.LadderDown : CharacterClip.LadderUp;
                 if (_moveMesh)
                 {
                     var visual = ResolveClipPlayer()?.ResolvedVisual();
-                    int frames = visual != null ? visual.ClipFrameCount(CharacterClip.LadderDown) : 10;
-                    frames = Mathf.Max(1, frames);
-                    // Mesh poses are discrete. Translate by the phase actually drawn, so a planted pin holds.
-                    posePhase = System.Math.Floor(posePhase * frames + 1e-5) / frames;
-                    phase = descending ? posePhase : _moveEndPhase - posePhase;
+                    int frames = visual != null ? Mathf.Max(1, visual.ClipFrameCount(ladderClip)) : 10;
+                    // Both mesh cycles run forwards, two rungs per loop.
+                    phase = System.Math.Floor(phase * frames + 1e-5) / frames;
                 }
                 float travelled = LadderBoardingMath.TravelForFigure(phase, _moveEndPhase,
                     _moveGapMetres, RungOfMoveLadder(), ascending: !descending, mesh: _moveMesh);
@@ -2426,7 +2424,7 @@ namespace HiddenHarbours.Player
                 // It LOOPS — played once, left to run, and Stop()ped when the move ends (StopVaultClip).
                 // scaleToSeconds 0: a ladder is not a fixed-length move, so the clip keeps its baked rate
                 // and the climb simply takes as many loops as the tide has put rungs between the two decks.
-                PlayLadderClip(climberHeading, posePhase);
+                PlayLadderClip(ladderClip, climberHeading, phase);
                 return;
             }
 
@@ -2446,18 +2444,18 @@ namespace HiddenHarbours.Player
             PlayMoveClip(CharacterClip.BoardDown, climberHeading, _moveOffSeconds, holdOnFinish: true);
         }
 
-        private void PlayLadderClip(float heading, double phase)
+        private void PlayLadderClip(CharacterClip clip, float heading, double phase)
         {
             var player = ResolveClipPlayer();
             if (player == null) return;
-            if (!_moveClipAttempted || _moveClipAsked != CharacterClip.LadderDown)
+            if (!_moveClipAttempted || _moveClipAsked != clip)
             {
                 _moveClipAttempted = true;
-                _moveClipAsked = CharacterClip.LadderDown;
-                if (player.PlayDriven(CharacterClip.LadderDown, heading)) _moveClipPlaying = true;
+                _moveClipAsked = clip;
+                if (player.PlayDriven(clip, heading)) _moveClipPlaying = true;
             }
-            if (!player.IsDriven || player.Clip != CharacterClip.LadderDown) return;
-            int frames = player.ResolvedVisual().ClipFrameCount(CharacterClip.LadderDown);
+            if (!player.IsDriven || player.Clip != clip) return;
+            int frames = player.ResolvedVisual().ClipFrameCount(clip);
             player.SetHeading(heading);
             player.SeekFrame((float)System.Math.Max(0.0, phase) * frames);
         }

@@ -102,7 +102,7 @@ namespace HiddenHarbours.Core
         Haul = 3,
         /// <summary>Climbing DOWN a fixed ladder, from the rig's <c>ladderDown</c> (10 f, 110 ms,
         /// LOOPING). Locomotion, not a transition: the cell plays in place and the engine translates the
-        /// sprite down the ladder. There is no <c>ladderUp</c> and it is not this reversed.</summary>
+        /// sprite down the ladder. Ascent has its own forward cycle.</summary>
         LadderDown = 4,
 
         // ---- the DECK-WORK family, rig pass 6.3 (drop of 2026-08-09) ------------------------------
@@ -210,6 +210,7 @@ namespace HiddenHarbours.Core
         /// the small builds cannot reach: the rig CLAMPS the height to what the figure can actually
         /// touch and reports the clamp rather than stretching the arm.</summary>
         ReachStowH = 17,
+        LadderUp = 18,
     }
 
     /// <summary>
@@ -402,6 +403,9 @@ namespace HiddenHarbours.Core
         [Tooltip("CLIMBING DOWN A LADDER — the rig's 'ladderDown' clip (LOOPING). The art for the tide-gap " +
                  "boarding slice; playing it is this def's job, deciding WHEN is the gameplay slice's.")]
         public CharacterClipSheets LadderDownClip = new CharacterClipSheets
+        { FrameCount = 10, FramesPerSecond = 1000f / 110f, Loops = true };
+
+        public CharacterClipSheets LadderUpClip = new CharacterClipSheets
         { FrameCount = 10, FramesPerSecond = 1000f / 110f, Loops = true };
 
         // ---- the deck-work family (rig pass 6.3) — declared ahead of the bake --------------------
@@ -690,6 +694,7 @@ namespace HiddenHarbours.Core
             CharacterClip.BoardDown => BoardDownClip,
             CharacterClip.Haul => HaulClip,
             CharacterClip.LadderDown => LadderDownClip,
+            CharacterClip.LadderUp => LadderUpClip,
             CharacterClip.Hauler => HaulerClip,
             CharacterClip.Bench => BenchClip,
             CharacterClip.Chop => ChopClip,

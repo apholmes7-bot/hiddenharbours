@@ -67,13 +67,15 @@ namespace HiddenHarbours.Tests.PlayMode
                     var moment = plan.MomentAt(t);
                     Assert.IsTrue(moment.OnLadder);
                     Assert.IsTrue(walk.IsAshore);
-                    AssertMesh(ashore, CharacterClipStateMap.LadderDown, true);
+                    var expectedClip = start == up ? CharacterClip.LadderUp : CharacterClip.LadderDown;
+                    string key = CharacterClipStateMap.StateKeyFor(expectedClip);
+                    AssertMesh(ashore, key, true);
                     Assert.IsFalse(aboard.DrawsInsteadOfSprite, "only the ashore figure draws");
                     Assert.IsFalse(aboard.GetComponent<SpriteRenderer>().enabled);
                     Assert.IsTrue(walk.TryGetFigureClip(out var clip, out float routeProgress));
-                    Assert.AreEqual(CharacterClip.LadderDown, clip);
+                    Assert.AreEqual(expectedClip, clip);
                     Assert.That(routeProgress, Is.EqualTo(moment.Step01).Within(0.0001f));
-                    Assert.IsTrue(walk.FigureCharacter.Visual.Skin.TryGetClip(CharacterClipStateMap.LadderDown, out var skinClip));
+                    Assert.IsTrue(walk.FigureCharacter.Visual.Skin.TryGetClip(key, out var skinClip));
                     int expectedFrame = Mathf.Clamp(Mathf.FloorToInt(moment.Step01 * skinClip.FrameCount), 0, skinClip.FrameCount - 1);
                     Assert.AreEqual(expectedFrame, ashore.AshoreFigure.RequestedFrame);
                     Vector2 foot = _hull.transform.TransformPoint(_def.StepAshoreLocalMeters);
@@ -170,7 +172,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var skin = Object.Instantiate(visual.Skin);
             _spawned.Add(visual);
             _spawned.Add(skin);
-            skin.Clips = skin.Clips.Where(clip => clip.StateKey != CharacterSkinStateMap.Walk).ToArray();
+            skin.Clips = skin.Clips.Where(clip => clip.StateKey != CharacterSkinStateMap.Walk && clip.StateKey != "carryCrateWalk").ToArray();
             Assert.IsTrue(skin.IsUsable());
             Assert.IsTrue(skin.TryGetClip(CharacterSkinStateMap.Idle, out _), "idle is present but must not replace walking");
             visual.Skin = skin;
@@ -196,7 +198,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _spawned.Add(visual);
             _spawned.Add(skin);
             skin.Clips = skin.Clips.Where(clip => clip.StateKey != CharacterSkinStateMap.Idle &&
-                                                 clip.StateKey != CharacterClipStateMap.LadderDown).ToArray();
+                                                 clip.StateKey != CharacterClipStateMap.LadderUp).ToArray();
             Assert.IsTrue(skin.IsUsable(), "remove clips without poisoning the rest of the skin");
             visual.Skin = skin;
             DeckFigure.Stand.FigureCharacter.Configure(visual);
@@ -211,7 +213,7 @@ namespace HiddenHarbours.Tests.PlayMode
             AssertSprite(ashore);
             walk.FigureCharacter.Configure(_hull.Owner.Skipper);
             yield return At(ladder);
-            AssertMesh(ashore, CharacterClipStateMap.LadderDown, true);
+            AssertMesh(ashore, CharacterClipStateMap.LadderUp, true);
         }
     }
 }

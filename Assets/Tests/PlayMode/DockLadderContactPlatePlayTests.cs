@@ -273,7 +273,7 @@ namespace HiddenHarbours.Tests.PlayMode
                             riderTick.Invoke(_rider, null); // publish the real handoff's mode; never force OnFoot
                             Assert.IsTrue(_presenter.DrawsInsteadOfSprite, _presenter.NotDrawingReason);
                             if (!controls.IsBoardingMove) afterComplete = moving ? 0 : afterComplete + 1;
-                            if (clip.Clip == CharacterClip.LadderDown)
+                            if ((clip.Clip == CharacterClip.LadderDown || clip.Clip == CharacterClip.LadderUp))
                             {
                                 Assert.IsTrue(_presenter.DrawsAshore, _presenter.NotDrawingReason);
                                 Assert.AreEqual(clip.Frame, _presenter.AshoreFigure.DrawnFrame);
@@ -300,7 +300,7 @@ namespace HiddenHarbours.Tests.PlayMode
                                 byte[] image = _stage.Capture();
                                 frameImage = image;
                                 shots++;
-                                if (!visibleClimberProved && clip.Clip == CharacterClip.LadderDown)
+                                if (!visibleClimberProved && (clip.Clip == CharacterClip.LadderDown || clip.Clip == CharacterClip.LadderUp))
                                 {
                                     _presenter.AshoreFigure.Visible = false;
                                     byte[] absent = _stage.Capture();

@@ -39,7 +39,7 @@ namespace HiddenHarbours.Tests.EditMode
                             CharacterSkinPose.FenceMetres, out int fenced);
                         Assert.Zero(fenced, file + ": " + key + " may not substitute a different frame");
                     }
-                Assert.AreEqual(16, mapped, file);
+                Assert.AreEqual(17, mapped, file);
                 string[] seated = { "drive_helm_go_fast", "drive_helm_bowrider", "drive_helm_express_cruiser",
                                     "astride_helm_jet_ski" };
                 foreach (string state in seated)
