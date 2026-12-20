@@ -60,6 +60,28 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.IsTrue(host.EvaluateBool($"ordinary('{key}').every((a,i)=>a.every((v,j)=>v===original.{key}[i][j]))"), key);
         }
 
+        [Test]
+        public void WinterKitKeepsTheScarfOnBothSidesAndExpressionsAtTheEnd()
+        {
+            using var host = RigScriptHostFactory.Create();
+            CharacterSkinExtractor.Load9ForSkins(host, CharacterRigKit.Rig12);
+            host.Execute(File.ReadAllText(CharacterSkinAssetBaker.WeatherKit));
+            host.Execute(@"function checkWinter(key) {
+                const r = CharacterIso12;
+                r.dressForWeather(key, 'winter');
+                const {faces, groups} = r.buildOf(key).mesh;
+                const scarf = faces.filter(f => f.part==='collar' && f.mat==='apron');
+                const hasTail = side => scarf.some(f => f.v.every(p => side*p[1]>0) &&
+                    Math.max(...f.v.map(p=>p[2])) - Math.min(...f.v.map(p=>p[2])) > 0.10);
+                const start = faces.findIndex(f => f.group);
+                return hasTail(1) && hasTail(-1) && start >= 0 && faces.slice(start).every(f => f.group) &&
+                    Object.entries(groups).every(([name,[i,n]]) =>
+                        faces.slice(i,i+n).every(f => f.group === name));
+            }");
+            foreach (string key in CharacterOutfits.Rig12VillagerKeys)
+                Assert.IsTrue(host.EvaluateBool($"checkWinter('{key}')"), key);
+        }
+
         [TestCase("rain")]
         [TestCase("winter")]
         public void EveryBindFitsEveryClip(string weather)
