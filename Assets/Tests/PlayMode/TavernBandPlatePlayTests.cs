@@ -189,6 +189,10 @@ namespace HiddenHarbours.Tests.PlayMode
             if (comparison != null)
             {
                 yield return CompareRoomLight(clock, comparison, ground, players);
+#if UNITY_EDITOR
+                string reference = Arg("-figureBaselineShader");
+                if (reference != null) yield return CompareOtherPools(comparison, reference, player);
+#endif
                 yield break;
             }
 
@@ -355,6 +359,108 @@ namespace HiddenHarbours.Tests.PlayMode
                 finally { Object.DestroyImmediate(texture); }
             }
         }
+
+#if UNITY_EDITOR
+        // Use the supplied main shader on the player's live overlay, holding everything else
+        // (including lamp flicker and water) in the same frame. A third draw proves visibility.
+        IEnumerator CompareOtherPools(string output, string shaderPath, Transform player)
+        {
+            var baseline = UnityEditor.ShaderUtil.CreateShaderAsset(File.ReadAllText(shaderPath)
+                .Replace("HiddenHarbours/IsoFacetOverlay", "Hidden/ReferenceFigureOverlay"));
+            var report = new StringBuilder();
+            try
+            {
+                Assert.IsFalse(UnityEditor.ShaderUtil.ShaderHasError(baseline));
+                yield return Lens(1f);
+                yield return Compare("store", "light.st_peters.doorstep_lantern_general_store", new Vector2(1f, -0.6f));
+                yield return Compare("inside", "light.st_peters.doorstep_lantern_general_store", new Vector2(1f, 1.7f));
+                Assert.IsTrue(GameObject.Find("generalStore").GetComponent<BuildingInterior>().IsInside);
+                yield return Compare("street", "light.st_peters.lantern_post_green", new Vector2(-1.2f, -0.5f));
+                yield return Compare("wharf", "lanternPost_1", new Vector2(-0.75f, -1.5f));
+            }
+            finally
+            {
+                Object.DestroyImmediate(baseline);
+                File.WriteAllText(Path.Combine(output, "other-pools.txt"), report.ToString());
+            }
+
+            IEnumerator Compare(string place, string lampName, Vector2 offset)
+            {
+                var post = GameObject.Find(lampName);
+                Assert.IsNotNull(post, lampName);
+                var lamp = post.GetComponentInChildren<SceneLight>();
+                Assert.IsNotNull(lamp, lampName);
+                var at = lamp.WorldOrigin + offset;
+                var body = player.GetComponent<Rigidbody2D>();
+                if (body != null) body.position = at;
+                player.position = at;
+                var cam = _stage.Camera;
+                cam.transform.position = new Vector3(at.x, at.y + 1f, cam.transform.position.z);
+                Time.timeScale = 1f;
+                yield return new WaitForSecondsRealtime(2f);
+                Time.timeScale = 0f;
+                TickLight();
+                for (int i = 0; i < 6; i++) yield return null;
+
+                Assert.AreEqual(0, RoomAmbient.Lit.Count, place);
+                var figure = player.GetComponentInChildren<IsoCharacterFigureRenderer>();
+                Assert.IsNotNull(figure, place);
+                var overlay = figure.AshoreOverlay;
+                Assert.IsTrue(overlay.enabled);
+                var block = new MaterialPropertyBlock();
+                overlay.GetPropertyBlock(block);
+                Assert.AreEqual(Vector4.zero, block.GetVector("_HHRoomFigure"));
+                float luma = LightMath.Luminance(Shader.GetGlobalColor("_DayNightTint"));
+                Assert.IsTrue(LampPoolSystem.PoolsLight(lamp, luma, true, out _), lampName);
+                Assert.Less(Vector2.Distance(player.position, lamp.WorldOrigin), lamp.ReachMetres);
+                Assert.Greater(LampPoolSystem.Instance.ActivePoolCount, 0);
+                var material = overlay.sharedMaterial;
+                var current = material.shader;
+                byte[] before, after, hidden;
+                try
+                {
+                    material.shader = baseline;
+                    before = _stage.Capture();
+                    material.shader = current;
+                    after = _stage.Capture();
+                    overlay.enabled = false;
+                    hidden = _stage.Capture();
+                }
+                finally
+                {
+                    overlay.enabled = true;
+                    material.shader = current;
+                }
+                Assert.LessOrEqual(Shader.GetGlobalVector(IsoFacetFigureTarget.PixelMapId).w, 1f);
+                int visible = 0, changed = 0;
+                for (int i = 0; i < before.Length; i += 4)
+                {
+                    if (Different(after, hidden, i)) visible++;
+                    if (Different(before, after, i)) changed++;
+                }
+                var texture = new Texture2D(_stage.Width, _stage.Height, TextureFormat.RGBA32, false);
+                try
+                {
+                    Write("main", before);
+                    Write("B", after);
+                }
+                finally { Object.DestroyImmediate(texture); }
+                report.AppendLine($"{place} frame {Time.frameCount} lamp {lamp.WorldOrigin} reach {lamp.ReachMetres} foot {player.position} pools {LampPoolSystem.Instance.ActivePoolCount} visible {visible} changed {changed}");
+                Assert.Greater(visible, 0, place);
+                Assert.Zero(changed, place);
+
+                void Write(string version, byte[] data)
+                {
+                    texture.LoadRawTextureData(data);
+                    texture.Apply();
+                    File.WriteAllBytes(Path.Combine(output, $"{place}-{version}.png"), texture.EncodeToPNG());
+                }
+            }
+
+            static bool Different(byte[] a, byte[] b, int i) =>
+                a[i] != b[i] || a[i + 1] != b[i + 1] || a[i + 2] != b[i + 2];
+        }
+#endif
 
         void Lend(string routineId, NpcDanceActivityDef[] spots, int couple, DanceRole role, string stageStation,
                   List<(VillagerRoutine villager, NpcBandActivityDef part)> lent)
