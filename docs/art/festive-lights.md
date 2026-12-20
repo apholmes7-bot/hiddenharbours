@@ -7,3 +7,9 @@ HouseIsoRig projects wall, door and pane anchors into eight 32 px/m views. The v
 SpriteLightBinder binds the aligned emitter map. SpriteLitDecor uses the packed source and intensity with the darkness gate and room stagger. TavernLamps keeps its own source gains and room lamp overlays. LampPoolSystem handles larger pools. Keep decorative points separate from the pane gains and pool budget.
 
 StPetersLayerRefresh only patches a named layer with preconditions. Never rebuild. Seasonal presentation can follow the existing runtime renderers without changing scene text.
+
+## Dressing a frontage
+
+Run `node docs/art/rigs/festive.cjs` at the repository root. Commit both Festive.png and Festive.json. Each projected fixture has a solid pass and an optional colour pass, side by side in the same point-filtered atlas. The colour pass is modulated with SpriteLightMath.EmitResponse using LitVillageBuilding's night gate. No additional lamp pool or window emitter is installed.
+
+The homes table in the rig names the placed ground pivot, InteriorFrame facing, visible door, sill and eave or rail spans. Coordinates are in the rig's 32 pixels per metre, positive up. Recheck these sockets if a shell changes. A side-on door has no visible door socket. Level 0 leaves a site bare, 1 hangs a wreath, 2 adds a sill light, 3 runs a string wherever there are hooks. Omit level for a stable choice by site key. The two cottages with the same name are distinguished by facing. Monique's mast line is only visible when made fast at the authored heading. The outdoor fir uses the young pass-6 balsam at the edge of the green, measured from the tavern.
