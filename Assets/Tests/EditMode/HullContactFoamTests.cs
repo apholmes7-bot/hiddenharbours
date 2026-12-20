@@ -13,6 +13,18 @@ namespace HiddenHarbours.Tests.EditMode
     /// </summary>
     public sealed class HullContactFoamTests
     {
+        [Test]
+        public void ClearBand_ShrinksSmoothlyOnlyInExposedSeas()
+        {
+            var settings = HullFoamSettings.Default;
+            Assert.AreEqual(0f, settings.RoughContact(0.15f));
+            Assert.AreEqual(0.5f, settings.RoughContact(0.475f), 1e-5f);
+            Assert.AreEqual(1f, settings.RoughContact(0.55f));
+            Assert.AreEqual(1f, settings.RoughContact(1f));
+            Assert.That(settings.RoughClearShare, Is.InRange(0.01f, 0.2f));
+            Assert.AreEqual(0f, default(HullFoamSettings).RoughContact(1f));
+        }
+
         const float HalfLength = 3f, HalfBeam = 1f;
         static readonly HullFoamSettings S = HullFoamSettings.Default;
 

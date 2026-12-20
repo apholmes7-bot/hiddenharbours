@@ -889,6 +889,8 @@ MonoBehaviour:
     ContactStemHalfBeams: 0.12
     LaneClearMeters: 0.08
     LaneClearSoftMeters: 0.06
+    LaneClearSea: {x: 0.4, y: 0.55}
+    RoughClearShare: 0.1
   HullWaves:
     Enabled: 1
     RetirePaintedCrests: 1

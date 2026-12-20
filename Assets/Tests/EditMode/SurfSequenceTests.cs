@@ -50,7 +50,8 @@ namespace HiddenHarbours.Tests.EditMode
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
         // Mid-tide beach 01: the shared lip and sheet mask leaves the bore and deposited front intact.
-        const string BaseWaterHash = "799fbc71c7574b97e4b1d8924ff0c8cf771762bbedcef1e5c10f172c8b79ae42";
+        // Add rough-water contact in the storm composite, separate from the bore and beach.
+        const string BaseWaterHash = "4f2a3c97851d8379ee1d742e5b7cf4493ceecbfde1edb194ed64e308f79d3b58";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull
@@ -567,6 +568,7 @@ namespace HiddenHarbours.Tests.EditMode
                                  "    - _SurfLipTravel: {r: 1, g: 0.36, b: 0.68, a: 0.85}\n",
                                  "    - _SurfJoin: {r: 0.75, g: 0.83, b: 0.6, a: 0.78}\n",
                                  "    - _SurfOverlap: {r: 1.58, g: 0.24, b: 0.6, a: 0.57}\n",
+                                 "    - _HullBreak: {r: 1.65, g: 0.6, b: 1.7, a: 0.68}\n",
                                  "    - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}\n",
                                  "    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}\n",
                                  "    - _SurfArrivalCover: 0.47\n",

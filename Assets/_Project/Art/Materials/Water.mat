@@ -447,6 +447,7 @@ Material:
     - _SurfLipTravel: {r: 1, g: 0.36, b: 0.68, a: 0.85}
     - _SurfJoin: {r: 0.75, g: 0.83, b: 0.6, a: 0.78}
     - _SurfOverlap: {r: 1.58, g: 0.24, b: 0.6, a: 0.57}
+    - _HullBreak: {r: 1.65, g: 0.6, b: 1.7, a: 0.68}
     - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}
     - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}
     - _SurfBank: {r: 4, g: 0.46, b: 0.38, a: 0.36}

@@ -425,7 +425,7 @@ namespace HiddenHarbours.Art
             float sway = Vector2.Dot(through, new Vector2(heading.y, -heading.x));
             HullFoamSettings hullFoam = GameServices.HullFoam;
             float halfLength = _sternOffsetMeters;
-            PublishFootprint(halfLength, in hullFoam);
+            PublishFootprint(halfLength, in hullFoam, sample.SeaState01);
             // While the water draws her real waves, her trail foam thins and its fan is not laid, so
             // the waves behind her show (HullWaveSettings: TrailFoamShare, RetireFoamFan).
             // A short hull (a rowed dory) lays a thinner share still (HullWaveSettings.SmallHullTrailFoamShare).
@@ -852,7 +852,7 @@ namespace HiddenHarbours.Art
         /// her foam is laid, so the sea's own foam can part round her. Every hull, moving or not: a moored
         /// boat sits in the lanes too. Ranked by distance from the camera, so the hulls in view keep the slots.
         /// </summary>
-        private void PublishFootprint(float halfLength, in HullFoamSettings hullFoam)
+        private void PublishFootprint(float halfLength, in HullFoamSettings hullFoam, float sea01)
         {
             if (!(halfLength > 0f)) return;
             if (hullFoam.LaneClearMeters <= 0f && hullFoam.LaneClearSoftMeters <= 0f) return;
@@ -861,8 +861,10 @@ namespace HiddenHarbours.Art
             Vector2 beam = HullPointLaid(new Vector2(RadiusMeters, 0f));
             Camera cam = Camera.main;
             float rank = cam != null ? ((Vector2)cam.transform.position - centre).sqrMagnitude : 0f;
+            float rough = hullFoam.RoughContact(sea01);
+            float scale = Mathf.Lerp(1f, hullFoam.RoughClearShare, rough);
             HullFootprintRegistry.Publish(centre, stem - centre, beam - centre,
-                                          hullFoam.LaneClearMeters, hullFoam.LaneClearSoftMeters, rank);
+                                          hullFoam.LaneClearMeters * scale, hullFoam.LaneClearSoftMeters * scale, rank, rough);
         }
 
         private void PublishWakeLift(Vector2 root, float wavelengthMetres, float gate01)

@@ -1181,6 +1181,7 @@ Shader "HiddenHarbours/Water"
         // (0 = the ridged noise, bit-exact), y = pieces per lane-along unit, z = how broken (piece noise level),
         // w = the blow's exponent over _Roughness (2 = the older ease-in). See StormFoamLaneRidge.
         _StormFoamLaneForm     ("Storm foam lane form (x share, y pieces, z broken, w blow exp)", Vector) = (0, 5, 0.55, 2)
+        _HullBreak ("Rough contact: reach m, lace cut, slope gain, contrast", Vector) = (0,0,0,0)
         _StormLaneVary         ("Storm lanes left by the caps (x share, y width swell, z age spread, w dropped)", Vector) = (0, 0.6, 0.3, 0.6)
         _StormLaneTrim         ("Storm lane trim (x pieces multiplier, y extra broken)", Vector) = (1.8, 0.1, 0, 0)
         // The lanes AGE ON THE WATER: x = how far a slow field adds to their age (0 = off, bit-exact), y = that
@@ -1921,15 +1922,17 @@ Shader "HiddenHarbours/Water"
             float4 _HHHullFootprintA[HH_HULL_FOOTPRINT_MAX];
             float4 _HHHullFootprintB[HH_HULL_FOOTPRINT_MAX];
             float  _HHHullFootprintCount;
+            float4 _HHHullContact[HH_HULL_FOOTPRINT_MAX]; // x = rough contact share
 
             // How much of the sea's drawn foam survives at a ground point: 0 within the clear band of a
             // hull's waterline (measured out along the line from her middle, |d|(1 - 1/r)), back to 1 at
             // the soft edge. HullFootprintRegistry.Keep is the C# twin.
-            float HullFootprintKeep(float2 p)
+            float HullFootprintKeep(float2 p, float reach, out float contact)
             {
+                contact = 0.0;
                 float keep = 1.0;
                 if (_HHHullFootprintCount < 0.5) return keep;
-                [unroll] for (int i = 0; i < HH_HULL_FOOTPRINT_MAX; i++)
+                [loop] for (int i = 0; i < min((int)_HHHullFootprintCount, HH_HULL_FOOTPRINT_MAX); i++)
                 {
                     float4 a = _HHHullFootprintA[i];
                     float4 b = _HHHullFootprintB[i];
@@ -1937,6 +1940,7 @@ Shader "HiddenHarbours/Water"
                     float r = length(float2(dot(b.xy, d), dot(b.zw, d)));
                     float outside = length(d) * (1.0 - 1.0 / max(r, 1e-4));
                     float s = saturate((outside - a.z) / max(a.w - a.z, 1e-4));
+                    contact = max(contact, _HHHullContact[i].x * saturate(1.0 - outside / max(reach, 1e-4)));
                     keep *= a.w > 0.0 ? s * s * (3.0 - 2.0 * s) : 1.0;
                 }
                 return keep;
@@ -2443,7 +2447,7 @@ Shader "HiddenHarbours/Water"
                 float  _StormFoamLaneStretch;
                 float  _StormFoamLaneScale;
                 float4 _StormFoamLaneForm;
-                float4 _StormLaneVary;
+                float4 _StormLaneVary, _HullBreak;
                 float4 _StormLaneTrim;
                 float4 _StormLaneAge;
                 // Boat spotlight REVEAL (searchlight not floodlamp; ADR 0016). Per-material so the owner tunes the
@@ -10516,11 +10520,24 @@ Shader "HiddenHarbours/Water"
                 // age (_FoamSheetStorm.z: old foam, so they break into chains of lace patches) and its
                 // threshold and bands, and walks the one colour ramp at that age. _FoamSheetStorm.x = 0 is
                 // the older faint additive tint, bit-exact.
+                float contact;
+                float hullKeep = HullFootprintKeep(worldXY, _HullBreak.x, contact);
+                // Break short facets of the existing wind lace against exposed hulls.
+                // Use the actual passing slope, never alter displacement or the sea state.
+                [branch] if (contact > 0.0 && _HullBreak.w > 0.0 && trainsLive)
+                {
+                    float lace = FoamSheetLace(worldXY);
+                    float face = dot(waveSlope, normalize(_WindDir.xy + float2(0, 1e-4)));
+                    float crest = lace + face * _HullBreak.z;
+                    float weight = contact * hullKeep * seaReach * _HullBreak.w;
+                    col.rgb *= 1.0 - weight * saturate(0.5 - crest);
+                    col.rgb = lerp(col.rgb, _FoamColor.rgb, weight * smoothstep(_HullBreak.y, 1.0, crest));
+                }
                 if (_FoamSheetStorm.x <= 0.001)
-                    col.rgb += StormFoamLanes(worldXY, dt, t) * HullFootprintKeep(worldXY);
+                    col.rgb += StormFoamLanes(worldXY, dt, t) * hullKeep;
                 else
                 {
-                    float stormAmount = StormFoamLaneAmount(worldXY, dt, t) * HullFootprintKeep(worldXY);
+                    float stormAmount = StormFoamLaneAmount(worldXY, dt, t) * hullKeep;
                     float stormJoin = saturate(_FoamSheetStorm.x);
                     col.rgb += _FoamColor.rgb * stormAmount * 0.25 * (1.0 - stormJoin);
                     if (stormAmount > 0.0)

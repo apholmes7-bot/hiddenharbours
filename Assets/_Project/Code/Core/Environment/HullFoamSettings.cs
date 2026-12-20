@@ -55,6 +55,16 @@ namespace HiddenHarbours.Core
                  "parting. 0 with a 0 clear band turns the parting off.")]
         [Range(0f, 1f)] public float LaneClearSoftMeters;
 
+        [Tooltip("Sea state 0..1 at which the sheltered clear band starts and finishes shrinking (smoothstep). Equal values disable the change.")]
+        public Vector2 LaneClearSea;
+        [Range(0f, 1f)] public float RoughClearShare;
+
+        public float RoughContact(float sea01)
+        {
+            if (LaneClearSea.y <= LaneClearSea.x) return 0f;
+            return Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(LaneClearSea.x, LaneClearSea.y, sea01));
+        }
+
         public static HullFoamSettings Default => new HullFoamSettings
         {
             TrailFlipSpeed = 0.15f,
@@ -62,6 +72,7 @@ namespace HiddenHarbours.Core
             SideWeight = 0.8f, SideSpeedKnee = 1.2f, SideRadiusHalfBeams = 0.3f, SideReach = 0.7f,
             ContactBowTaper = 0.35f, ContactStemHalfBeams = 0.12f,
             LaneClearMeters = 0.08f, LaneClearSoftMeters = 0.06f,
+            LaneClearSea = new Vector2(0.4f, 0.55f), RoughClearShare = 0.1f,
         };
     }
 }
