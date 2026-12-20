@@ -135,11 +135,15 @@ namespace HiddenHarbours.World
                  "preset the window pools burn. Lit only while the door is open and the lamps are.")]
         [Min(0f)] public float DoorSpillIntensityScale = 1.6f;
 
-        [Tooltip("How far the light out of the open door reaches across the step, metres.")]
+        [Tooltip("How far the light out of the open door reaches across the step and the ground before it, metres.")]
         [Min(0f)] public float DoorSpillReachMetres = 1.3f;
 
-        [Tooltip("How far out from the threshold, metres, the light's pool stands: on the step, in front of the door.")]
-        [Min(0f)] public float DoorSpillOutMetres = 0.6f;
+        [Tooltip("How far out from the threshold, metres (the building's own ground metres), the light's foot stands. " +
+                 "A window glow lights only the ground in front of its foot (Resources/LampMounts, the window spill's " +
+                 "wall line), and the step's top is drawn above its own ground by its height, so a NEGATIVE value, the " +
+                 "foot back inside the doorway, is what lets the light start at the door as drawn instead of halfway " +
+                 "down the step.")]
+        [Range(-2f, 2f)] public float DoorSpillOutMetres = 0.6f;
 
         [Tooltip("How high over the ground the light comes from, metres: the middle of the doorway it pours out of.")]
         [Min(0f)] public float DoorSpillHeightMetres = 1.0f;

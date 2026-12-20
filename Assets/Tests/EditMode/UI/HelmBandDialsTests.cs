@@ -192,6 +192,76 @@ namespace HiddenHarbours.Tests.UI.EditMode
             }
         }
 
+        private static HelmPieceDef Piece(string file)
+        {
+            var def = UnityEditor.AssetDatabase.LoadAssetAtPath<HelmPieceDef>(
+                "Assets/_Project/Data/Boats/HelmPieces/" + file + ".asset");
+            Assert.IsNotNull(def, file);
+            return def;
+        }
+
+        [Test]
+        public void ABandWithDialPieces_DrawsTheirArt_FromTheArtsOwnFrames()
+        {
+            var def = ScriptableObject.CreateInstance<HelmBandLayoutDef>();
+            try
+            {
+                def.Id = "helm_band.test_dial_art";
+                def.Dials = HelmBandDialSpec.Default;
+                def.LeftOfWheel = new[]
+                {
+                    new HelmBandSlot(HelmBandPieceKind.Cap, 16),
+                    new HelmBandSlot(HelmBandPieceKind.WindDial, 112, Piece("HelmPieceWind")),
+                    new HelmBandSlot(HelmBandPieceKind.WindSpeed, 88, Piece("HelmPieceWindSpeed")),
+                };
+                def.RightOfWheel = new[]
+                {
+                    new HelmBandSlot(HelmBandPieceKind.SpeedLog, 88, Piece("HelmPieceSpeed")),
+                    new HelmBandSlot(HelmBandPieceKind.Cap, 16),
+                };
+                var helm = new DialHelm
+                {
+                    Fit = new HelmFit(ConsoleRigKind.Console, SounderKind.None, CompassMount.None, false, false,
+                                      WindInstrumentGrade.Dial, false, def),
+                };
+                var ctl = new HelmBandController();
+                try
+                {
+                    ctl.Layout(ConsoleRigKind.Console, def, 1920, 1080);
+                    foreach (HelmBandPieceKind kind in new[] { HelmBandPieceKind.WindDial, HelmBandPieceKind.WindSpeed,
+                                                               HelmBandPieceKind.SpeedLog })
+                        Assert.IsTrue(ctl.ArtShown(ctl.Band.IndexOf(kind)), kind + ": drawn from its art");
+
+                    HelmBandGlance glance = HelmBandGlance.None
+                        .WithWind(true, new HelmWindReading(0f, 20f, false, 0f, 0f))
+                        .WithSpeed(true, SailDrive.ToMetresPerSecond(10f));
+                    ctl.UpdateAndPaint(helm, helm.Fit, 0f, 0.016f, in glance);
+                    Assert.AreEqual(36, ctl.WindDialFrameShown, "the wind dead ahead: the art's frame round((0 + 180) / 5)");
+                    Assert.AreEqual(20, ctl.WindSpeedFrameShown, "20 of 40 knots on the art's 41 frames");
+                    Assert.AreEqual(20, ctl.SpeedLogFrameShown, "10 of 20 knots on the art's 41 frames");
+
+                    HelmBandGlance beam = glance.WithWind(true, new HelmWindReading(-90f, 20f, false, 0f, 0f));
+                    ctl.UpdateAndPaint(helm, helm.Fit, 0f, 0.016f, in beam);
+                    Assert.AreEqual(18, ctl.WindDialFrameShown, "on the port beam: round((−90 + 180) / 5)");
+
+                    int uploads = ctl.UploadCount;
+                    Assert.IsFalse(ctl.UpdateAndPaint(helm, helm.Fit, 0f, 0.016f, in beam), "a steady reading repaints nothing");
+                    Assert.AreEqual(uploads, ctl.UploadCount);
+
+                    ctl.UpdateAndPaint(helm, helm.Fit, 0f, 0.016f, HelmBandGlance.None);
+                    Assert.AreEqual(HelmBandDials.Unread, ctl.WindDialFrameShown, "no reading, no frame");
+                }
+                finally
+                {
+                    ctl.ReleaseTextures();
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(def);
+            }
+        }
+
         [Test]
         public void TheGlance_KeepsEveryReading_WhenAnotherIsLaidOver()
         {

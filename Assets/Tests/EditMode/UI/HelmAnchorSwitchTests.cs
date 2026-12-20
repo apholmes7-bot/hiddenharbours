@@ -223,7 +223,7 @@ namespace HiddenHarbours.Tests.UI.EditMode
         /// rect, and the hit box inside it (piece px, y down) at the band's scale.</summary>
         private static Vector2 CentreOfBandSwitch(HelmBandController ctl, ConsoleRigKind rig)
         {
-            Assert.IsTrue(HelmBandGeometry.TryAnchorHitBox(rig, out RectInt b), $"{rig} must offer an anchor hit box");
+            Assert.IsTrue(ctl.TryAnchorHitBox(out RectInt b), $"{rig} must offer an anchor hit box");
             Rect r = ctl.PieceRect(HelmBandGeometry.IndexOf(rig, HelmBandPieceKind.Switches));
             int k = ctl.K;
             return new Vector2(r.xMin + (b.x + b.width / 2f) * k, r.yMax - (b.y + b.height / 2f) * k);
@@ -274,6 +274,70 @@ namespace HiddenHarbours.Tests.UI.EditMode
             finally
             {
                 ctl.ReleaseTextures();
+            }
+        }
+
+        // ---- 2b. the switch art ------------------------------------------------------------------------
+
+        private static Color32[] SwitchPixels(HelmBandController ctl)
+        {
+            int si = ctl.Band.IndexOf(HelmBandPieceKind.Switches);
+            return (Color32[])ctl.SurfaceOf(si).Pixels.Clone();
+        }
+
+        private static int Changed(Color32[] a, Color32[] b, int width, RectInt inside, out int outside)
+        {
+            int n = 0;
+            outside = 0;
+            for (int i = 0; i < a.Length; i++)
+            {
+                if (a[i].Equals(b[i])) continue;
+                int x = i % width, y = i / width;
+                if (inside.Contains(new Vector2Int(x, y))) n++;
+                else outside++;
+            }
+            return n;
+        }
+
+        [Test]
+        public void TheArtBank_ThrowsOnlyTheAnchorRocker_AndCapsItOnAHullWithNoHook()
+        {
+            foreach (ConsoleRigKind rig in new[] { ConsoleRigKind.Console, ConsoleRigKind.Novi })
+            {
+                var helm = new SwitchHelm();
+                HelmBandController ctl = BandOn(rig, helm);
+                try
+                {
+                    int si = ctl.Band.IndexOf(HelmBandPieceKind.Switches);
+                    Assert.IsTrue(ctl.ArtShown(si), $"{rig}: the switch bank draws from its art");
+                    Assert.IsTrue(ctl.TryAnchorHitBox(out RectInt hit), $"{rig}: the art's anchor socket");
+                    int w = ctl.SurfaceOf(si).Width;
+                    Color32[] stowed = SwitchPixels(ctl);
+
+                    helm.AnchorState = AnchorState.Set;
+                    ctl.UpdateAndPaint(helm, helm.Fit, 0f, 0.016f, HelmBandGlance.None);
+                    Assert.Greater(Changed(stowed, SwitchPixels(ctl), w, hit, out int stray), 0,
+                        $"{rig}: the anchor rocker is drawn thrown");
+                    Assert.AreEqual(0, stray, $"{rig}: …and nothing outside its socket moves");
+
+                    var bare = new SwitchHelm { HasAnchor = false };
+                    HelmBandController none = BandOn(rig, bare);
+                    try
+                    {
+                        Assert.Greater(Changed(stowed, SwitchPixels(none), w, hit, out int strayCap), 0,
+                            $"{rig}: no hook draws the blank cap in the anchor's socket");
+                        Assert.AreEqual(0, strayCap, $"{rig}: …and leaves the other rockers as they were");
+                        Assert.IsFalse(none.AnchorSwitchShown, $"{rig}: no switch is shown");
+                    }
+                    finally
+                    {
+                        none.ReleaseTextures();
+                    }
+                }
+                finally
+                {
+                    ctl.ReleaseTextures();
+                }
             }
         }
 

@@ -66,12 +66,29 @@ namespace HiddenHarbours.App.Editor
         // The floor's second couple (tavern_band.st_peters' dance spots, DanceCoupleBLead and DanceCoupleBFollow) is
         // not danced: Eileen, its lead, plays the whistle, and Marguerite stays at the door table and listens.
 
+        /// <summary>The storekeeper's board turns, by her own hand (2026-12-19): to OPEN as she comes out in the
+        /// morning, to CLOSED at the store's closing hour.</summary>
+        const string StoreBoardOpen = "StoreBoardOpenActivity", StoreBoardClose = "StoreBoardCloseActivity";
+
+        /// <summary>The hour the general store shuts (the later 2026-12-15 ruling: half past five, so the tavern
+        /// evening can start earlier). The same as its front's and its shelves' ClosesHour; a content test holds the
+        /// three together. She reaches the board at this hour (arrive-by) and turns it.</summary>
+        public const float StoreShutsHour = 17.5f;
+
+        /// <summary>Game minutes her block at the board lasts, morning and evening, before she moves on: twice the
+        /// 5-minute day jitter and a little over, so the blocks never swap (the jitter test's bound), and long enough to
+        /// walk there and turn it (a few metres: two game minutes) with time left to stand.</summary>
+        public const float StoreBoardMinutes = 12f;
+
+        /// <summary>The hour she is at her counter after turning the board to OPEN.</summary>
+        const float StoreServesFromHour = 7f + StoreBoardMinutes / 60f;
+
         static RoutineEntry At(float hour, string station, RoutineActivity activity, string why,
-                               string doingAsset = null, bool arriveBy = false) =>
+                               string doingAsset = null, bool arriveBy = false, bool uninterruptible = false) =>
             new RoutineEntry
             {
                 StartHour = hour, StationId = station, Activity = activity, Why = why,
-                ArriveByStartHour = arriveBy,
+                ArriveByStartHour = arriveBy, Uninterruptible = uninterruptible,
                 // What they do there, by the activity asset's name under Data/NPCs/Activities (or nothing).
                 Doing = string.IsNullOrEmpty(doingAsset)
                     ? null
@@ -141,14 +158,20 @@ namespace HiddenHarbours.App.Editor
                     new[]
                     {
                         At(7.00f, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
-                           "out of her own door and behind the counter — she opens before anyone is up"),
+                           "out of her own door to the board by the step, and she turns it to OPEN — she opens before " +
+                           "anyone is up", StoreBoardOpen, uninterruptible: true),
+                        At(StoreServesFromHour, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
+                           "at her counter under the awning"),
                         At(13.00f, StPetersRoutines.StationPostOfficeDoor, RoutineActivity.Errand,
                            "up the lane with the day's mail. She crosses Rose coming the other way, which " +
                            "is a moment neither of them was scripted into"),
                         At(14.50f, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
-                           "back behind the counter"),
-                        At(17.50f, StPetersRoutines.StationGreenC, RoutineActivity.Recreation,
-                           "shuts up and comes down to the green"),
+                           "back at her counter"),
+                        At(StoreShutsHour, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
+                           "half past five: along the porch to the board, and she turns it to CLOSED with the goods " +
+                           "beside her", StoreBoardClose, arriveBy: true, uninterruptible: true),
+                        At(StoreShutsHour + StoreBoardMinutes / 60f, StPetersRoutines.StationGreenC,
+                           RoutineActivity.Recreation, "shut up, she comes down to the green"),
                         At(20.47f, StPetersRoutines.StationTavernTableA, RoutineActivity.Recreation,
                            "her talk on the green done, across the road to the tavern, and she sits at the round table by " +
                            "the door until the band strikes up", RoundTable, arriveBy: true),

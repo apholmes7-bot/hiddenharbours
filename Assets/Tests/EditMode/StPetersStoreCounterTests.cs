@@ -1,130 +1,141 @@
+using System.IO;
+using System.Linq;
 using HiddenHarbours.App.Editor;
-using HiddenHarbours.Art.Editor;
+using HiddenHarbours.Art;
+using HiddenHarbours.Economy;
+using HiddenHarbours.World;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
+using static HiddenHarbours.App.Editor.StPetersLayerRefresh;
 
 namespace HiddenHarbours.Tests.EditMode
 {
     /// <summary>
-    /// The general store's counter, where the baked fixture meets the five vendors standing on it.
-    ///
-    /// <para>#356 built the store's economy and #495 put a real shop behind it; the counter itself
-    /// stayed a tinted rectangle scaled 1.6 × 0.9. These are the checks that the swap to the baked
-    /// fixture kept the two things that were already right — the stand-point and the reach — and got
-    /// the one new thing right: which way it faces.</para>
+    /// The general store trades over its OWN counter, the one drawn under its awning (2026-12-19: "Counter needs to
+    /// be removed as the in store counter should be the store counter"). The detached counter that stood across the
+    /// lane is gone; the object that carries the vendors, the market, the buyer and the sell point stands at the porch
+    /// counter with no picture of its own, and the storekeeper stands in front of it.
     /// </summary>
     public class StPetersStoreCounterTests
     {
-        static ShopFixtureCatalog.Placement Counter => ShopFixtureCatalog.Find("counter", "generalStore");
+        const string ScenePath = "Assets/_Project/Scenes/StPeters.unity";
+        const string LotPath = "Assets/_Project/Data/Regions/StPetersVillage/lot.st_peters.general_store.asset";
 
-        static ShopFixtureCatalog.Placement Baked()
+        static SceneYaml Scene() => SceneYaml.Parse(File.ReadAllText(ScenePath));
+
+        static LotDef Lot()
         {
-            var c = Counter;
-            if (!c.IsValid)
-                Assert.Ignore("no baked counter in the shop-fixture contract — run " +
-                              "Hidden Harbours ▸ Art ▸ Bake Shop Fixtures");
-            return c;
+            var lot = AssetDatabase.LoadAssetAtPath<LotDef>(LotPath);
+            Assert.That(lot, Is.Not.Null, "the general store's lot");
+            return lot;
         }
 
-        /// <summary>
-        /// The counter must turn its SERVICE face toward the village green — the side the player walks
-        /// up from, with the storekeeper behind it in her own dooryard.
-        ///
-        /// <para>Asserted as a bounded ERROR read off the bake's own anchors, never by re-deriving the
-        /// choice and finding it agrees with itself. That is not a stylistic preference: the arithmetic
-        /// version of this pointed a schoolhouse 92° away from the green it faces, and its test could
-        /// not see it because the test restated the implementation's own formula.</para>
-        /// </summary>
         [Test]
-        public void The_counter_faces_the_green_the_customer_walks_up_from()
+        public void TheDetachedCounterIsGone_NothingInTheSceneDrawsIt()
         {
-            var counter = Baked();
-
-            Vector2 at = StPetersBuilder.GeneralStoreCounterPos;
-            Vector2 green = StPetersBuilder.VillageGreen;
-
-            int facing = ShopFixtureCatalog.FacingToward(counter, at, green);
-            float error = ShopFixtureCatalog.FacingErrorDegrees(counter, at, green, facing);
-            int facings = counter.Entry.facings;
-            float halfCell = 180f / facings;
-
-            Assert.That(facing, Is.InRange(0, facings - 1));
-            Assert.That(error, Is.LessThanOrEqualTo(halfCell + 0.001f),
-                $"facing {facing} points the counter's service face {error:0.0}° from the green. With " +
-                $"{facings} facings the worst a NEAREST choice can be is half a cell ({halfCell:0.0}°); " +
-                "anything worse means the chosen facing is not the nearest one — a sign error rather " +
-                "than a resolution limit.");
-
-            // THE POSITIVE CONTROL: some other facing must score worse, or the bound above is vacuous
-            // and would pass for a FacingToward that returned a constant.
-            float worst = 0f;
-            for (int f = 0; f < facings; f++)
-                worst = Mathf.Max(worst, ShopFixtureCatalog.FacingErrorDegrees(counter, at, green, f));
-            Assert.That(worst, Is.GreaterThan(error + 1f),
-                "every facing scores the same error, so FacingToward is not choosing anything");
+            var scene = Scene();
+            var counter = scene.RootNamed("GeneralStoreCounter");
+            var components = scene.ComponentsOf(counter).ToList();
+            const int spriteRendererClass = 212;
+            Assert.That(components.Any(d => d.ClassId == spriteRendererClass), Is.False,
+                        "the counter object still draws a picture: the counter across the lane is still standing");
+            Assert.That(components.Any(d => d.IsScript(typeof(YSortSprite).FullName)), Is.False,
+                        "a sort with nothing to sort is the counter's leftover");
         }
 
-        /// <summary>
-        /// The swap must not move the counter. Its position is <c>GeneralStoreCounterPos</c>, derived
-        /// from the store's own site, and the five vendors, the market, the buyer and the sell point are
-        /// components on that same GameObject — so its transform IS every one of their stand-points.
-        /// </summary>
         [Test]
-        public void The_counters_stand_point_is_still_derived_from_the_stores_own_site()
+        public void TheTradeIsKept_EveryVendorTheMarketTheBuyerAndTheSellPoint()
         {
-            Vector2 door = StPetersInhabitants.Dooryard(StPetersBuilder.GeneralStorePos);
-            Vector2 at = StPetersBuilder.GeneralStoreCounterPos;
-
-            Assert.That(Vector2.Distance(at, door),
-                        Is.EqualTo(StPetersBuilder.StoreCounterStrideMetres).Within(1e-3f),
-                "the counter stands one stride out the storekeeper's own doorstep. Nothing in the art " +
-                "swap may offset it — the fixture's pivot is its GROUND CENTRE, which is exactly why " +
-                "no offset is needed.");
-
-            Vector2 green = StPetersBuilder.VillageGreen;
-            Assert.That(Vector2.Distance(at, green), Is.LessThan(Vector2.Distance(door, green)),
-                "and it stands on the GREEN side of the door, so you meet the counter and then her " +
-                "behind it");
+            var scene = Scene();
+            var counter = scene.RootNamed("GeneralStoreCounter");
+            var components = scene.ComponentsOf(counter).ToList();
+            int Count(System.Type t) => components.Count(d => d.IsScript(t.FullName));
+            Assert.That(Count(typeof(GearShop)), Is.GreaterThanOrEqualTo(1), "the rod");
+            Assert.That(Count(typeof(BaitShop)), Is.GreaterThanOrEqualTo(1), "the bait");
+            Assert.That(Count(typeof(SupplyShop)), Is.GreaterThanOrEqualTo(1), "ice and food");
+            Assert.That(Count(typeof(LicenseVendor)), Is.GreaterThanOrEqualTo(1), "the licences");
+            Assert.That(Count(typeof(Market)), Is.EqualTo(1), "the island store's market");
+            Assert.That(Count(typeof(FishBuyer)), Is.EqualTo(1), "the buyer");
+            Assert.That(Count(typeof(WharfSellPoint)), Is.EqualTo(1), "the sell point her sell row opens");
         }
 
-        /// <summary>
-        /// The real counter is 2.8 m of frontage against the placeholder's 1.6, so it is worth pinning
-        /// that it still reads as ONE thing to walk up to beside its keeper rather than as a wall.
-        /// </summary>
+        /// <summary>The trade stands at the counter under the awning: on the store's porch, between its front step and
+        /// its door, not out in the lane.</summary>
         [Test]
-        public void The_baked_counter_still_reads_as_one_thing_to_walk_up_to()
+        public void TheTradeStandsAtTheStoresOwnCounter_UnderTheAwning()
         {
-            var counter = Baked();
+            var lot = Lot();
+            Vector2 door = lot.Position + lot.DoorOffset;
+            Vector2 counter = StPetersBuilder.GeneralStoreCounterPos;
+            Assert.That(counter.y, Is.LessThan(door.y), "in front of the store's wall, not inside it");
+            Assert.That(counter.y, Is.GreaterThan(lot.Gate.y), "on the porch, not out past the forecourt in the lane");
+            Assert.That(Mathf.Abs(counter.x - door.x), Is.LessThan(lot.FrontageMetres * 0.5f), "along the store's own front");
 
-            float radius = ShopFixtureCatalog.FootprintRadiusMetres(counter);
-            Assert.That(radius, Is.GreaterThan(0f));
-            Assert.That(radius, Is.LessThan(StPetersBuilder.StoreCounterStrideMetres * 2f),
-                $"the baked counter's half-diagonal is {radius:0.00} m and its stand-point sits " +
-                $"{StPetersBuilder.StoreCounterStrideMetres:0.00} m out the store's door. A fixture much " +
-                "bigger than that reaches back through the wall it stands in front of.");
-
-            Assert.That(counter.FootprintMetres.x, Is.GreaterThan(counter.FootprintMetres.y),
-                "a shop counter is wider across its service face than it is deep — if that has " +
-                "flipped, the footprint is being read rotated and the facing maths is reading a " +
-                "different face than it thinks");
+            // And the scene stands it where the data says.
+            var scene = Scene();
+            Vector2 inScene = ParseVec3(scene.TransformOf(scene.RootNamed("GeneralStoreCounter")).Field("m_LocalPosition"));
+            Assert.That(Vector2.Distance(inScene, counter), Is.LessThan(1e-3f), "the scene's counter is where the frame puts it");
         }
 
-        /// <summary>
-        /// The fixture is baked at the same trade AND the same size as the shell it belongs to. Two
-        /// sizes would be two different weather-speckle streams dressing one shop.
-        /// </summary>
+        /// <summary>She serves from it: on the porch in front of the counter, within reach of it, turned to the lane the
+        /// customers come up from.</summary>
         [Test]
-        public void The_counter_is_dressed_as_the_shop_it_stands_outside()
+        public void TheStorekeeperStandsAtHerCounter_FacingTheLane()
         {
-            var counter = Baked();
+            var lot = Lot();
+            Vector2 keeper = StPetersVillageStations.Current[StPetersRoutines.StationStoreCounter].Position;
+            Vector2 counter = StPetersBuilder.GeneralStoreCounterPos;
+            Assert.That(keeper.y, Is.LessThan(counter.y), "she stands on the lane side of her counter");
+            Assert.That(keeper.y, Is.GreaterThan(lot.Gate.y), "on the porch, under the awning, not in the lane");
+            Assert.That(Vector2.Distance(keeper, counter), Is.LessThan(StallGate.DefaultRange * 0.5f),
+                        "the counter is at her back, in arm's reach");
+            float heading = StPetersRoutines.HeadingTo(keeper, StPetersBuilder.VillageGreen);
+            Assert.That(Mathf.Abs(Mathf.DeltaAngle(heading, 180f)), Is.LessThan(30f), "she faces out to the lane");
+        }
 
-            Assert.That(counter.Entry.trade, Is.EqualTo("generalStore"));
+        /// <summary>The village pass's counter step on a counter that still draws: the picture and its sort go, the
+        /// trade and its place in the list stay, and a second run finds nothing to do.</summary>
+        [Test]
+        public void TheCounterStep_DeletesThePictureOnce_AndKeepsTheTrade()
+        {
+            string ysort = "--- !u!114 &13\nMonoBehaviour:\n  m_GameObject: {fileID: 10}\n  m_Enabled: 1\n" +
+                           "  m_EditorClassIdentifier: HiddenHarbours.Art::" + typeof(YSortSprite).FullName + "\n  _baseOrder: 1202";
+            string shop = "--- !u!114 &14\nMonoBehaviour:\n  m_GameObject: {fileID: 10}\n  m_Enabled: 1\n" +
+                          "  m_EditorClassIdentifier: HiddenHarbours.Economy::" + typeof(GearShop).FullName + "\n  _sellerId: seller.leblancs";
+            string text =
+                "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n" +
+                "--- !u!1 &10\nGameObject:\n  m_Component:\n  - component: {fileID: 11}\n  - component: {fileID: 12}\n" +
+                "  - component: {fileID: 13}\n  - component: {fileID: 14}\n  m_Name: GeneralStoreCounter\n  m_IsActive: 1\n" +
+                "--- !u!4 &11\nTransform:\n  m_GameObject: {fileID: 10}\n  m_LocalPosition: {x: 1, y: 2, z: 0}\n" +
+                "  m_Children: []\n  m_Father: {fileID: 0}\n" +
+                "--- !u!212 &12\nSpriteRenderer:\n  m_GameObject: {fileID: 10}\n  m_Enabled: 1\n  m_SortingOrder: 1100\n" +
+                ysort + "\n" + shop + "\n" +
+                "--- !u!1660057539 &9\nSceneRoots:\n  m_ObjectHideFlags: 0\n  m_Roots:\n  - {fileID: 11}\n";
+            var scene = SceneYaml.Parse(text);
+            var patch = VillageCounter(scene, new Vector2(3.8f, 31.15f));
+            var after = patch.Apply(scene);
+            Assert.That(after.Get(12), Is.Null, "the picture is deleted");
+            Assert.That(after.Get(13), Is.Null, "its sort is deleted");
+            Assert.That(after.Get(14).Text, Is.EqualTo(shop), "the trade is untouched");
+            Assert.That(after.Get(10).FieldRefs("m_Component"), Is.EqualTo(new long[] { 11, 14 }));
+            Assert.That(ParseVec3(after.Get(11).Field("m_LocalPosition")).y, Is.EqualTo(31.15f).Within(1e-4f));
+            Assert.That(VillageCounter(after, new Vector2(3.8f, 31.15f)).IsEmpty, Is.True, "a second run has nothing to do");
+            Assert.That(patch.ApplyTo(after.Render()), Is.EqualTo(after.Render()), "applying twice is byte-identical");
+        }
 
-            var shell = ShopCatalog.FindShell("generalStore");
-            if (!shell.IsValid) Assert.Ignore("the general store's shell is not baked");
-
-            Assert.That(counter.Entry.size, Is.EqualTo(shell.Entry.size).Within(1e-6f),
-                $"the counter bakes at size {counter.Entry.size} and its shop at {shell.Entry.size}");
+        /// <summary>The customers queue in front of her, off the porch, each within the stall reach.</summary>
+        [Test]
+        public void TheCustomersQueueInFrontOfHer_OffThePorch()
+        {
+            var lot = Lot();
+            Vector2 keeper = StPetersVillageStations.Current[StPetersRoutines.StationStoreCounter].Position;
+            foreach (string id in StPetersRoutines.CustomerSlotIds)
+            {
+                Vector2 at = StPetersVillageStations.Current[id].Position;
+                Assert.That(at.y, Is.LessThan(lot.Gate.y), $"{id} stands in the lane, not on the porch");
+                Assert.That(Vector2.Distance(at, keeper), Is.LessThan(StallGate.DefaultRange), $"{id} is within reach of her");
+            }
         }
     }
 }

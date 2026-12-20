@@ -411,9 +411,31 @@ namespace HiddenHarbours.World
                 case NpcBeatLoopActivityDef part:
                     // The band and the floor: the frame is the music's, the same for every player and dancer.
                     return free && part.TryPoseAt(skin, part.LoopPhase(MusicClocks.Current, flow), out stateKey, out scrub01);
+                case NpcStoreBoardActivityDef board:
+                    // At her store's board: one reach, timed off her arrival, the board turning on its frame
+                    // (StoreFront reads the same numbers). Before and after it she stands.
+                    return free && BoardReachNow(board, plan, pose, in lengths, out stateKey, out scrub01);
                 default:
                     return false;
             }
+        }
+
+        /// <summary>Whether she is reaching for her store's board now, and how far through the reach: real seconds since
+        /// she reached the board (her routine's window at the station), only while the pose is that block's and her skin
+        /// draws the reach. Pure function of the plan and the clock; allocation-free.</summary>
+        private static bool BoardReachNow(NpcStoreBoardActivityDef board, RoutinePlan plan, in RoutinePose pose,
+                                          in TavernClipSchedule.SkinClipLengths lengths, out string stateKey,
+                                          out float scrub01)
+        {
+            stateKey = null;
+            scrub01 = float.NaN;
+            IGameClock clock = GameServices.Clock;
+            if (clock == null || !lengths.TryClip(board.ReachState, out _, out _)) return false;
+            float secondsPerGameHour = GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay;
+            plan.StationWindowAt(clock.HourOfDay, secondsPerGameHour, out int block, out float since, out _);
+            if (block != pose.BlockIndex || !board.TryReachAt(since * (double)secondsPerGameHour, out scrub01)) return false;
+            stateKey = board.ReachState;
+            return true;
         }
 
         /// <summary>A station's turn of clips now: while its band plays (<see cref="NpcClipRotation.BandPlaysAt"/>) the

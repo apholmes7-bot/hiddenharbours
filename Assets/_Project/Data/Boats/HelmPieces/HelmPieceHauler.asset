@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2199b30c0b4f44339ca6f07f071add82, type: 3}
+  m_Name: HelmPieceHauler
+  m_EditorClassIdentifier:
+  Id: helm_piece.hauler
+  Size: {x: 88, y: 144}
+  Body: {fileID: 2800000, guid: 3bfe81d1b7d040b7b8b7ee647ae1a1c8, type: 3}
+  Overlay: {fileID: 2800000, guid: 83a7db88c01c4d919e7a8977509ed645, type: 3}
+  Parts:
+  - Name: lever
+    Sheet: {fileID: 2800000, guid: 10e5e038c4db4b0caef8188e1075af6c, type: 3}
+    At: {x: 18, y: 22}
+    Cell: {x: 28, y: 104}
+    Frames: 9
+    Columns: 9
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+  - Name: needle
+    Sheet: {fileID: 2800000, guid: ee5166f002aa42c8b2abdc7c6ad767f7, type: 3}
+    At: {x: 49, y: 23}
+    Cell: {x: 27, y: 27}
+    Frames: 21
+    Columns: 21
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+  - Name: pto_lamp
+    Sheet: {fileID: 2800000, guid: 5bc78f6e062e4b99a33be2bd7d4ed60e, type: 3}
+    At: {x: 54, y: 68}
+    Cell: {x: 17, y: 17}
+    Frames: 1
+    Columns: 1
+    LinesPerState: 1
+    StateRows: 1
+    AtEach: []

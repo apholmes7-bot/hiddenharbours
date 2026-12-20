@@ -51,6 +51,8 @@ namespace HiddenHarbours.Tools.RigBaking
             ["stovepipe"] = true,
             ["roofPatches"] = 3,
             ["weather"] = 0.6,
+            // The doorstep in boards: seams, joints, a pale nosing, darker risers and the middle worn bare (12-19).
+            ["entrySteps"] = "planked",
         };
 
         /// <summary>The shell as a village-kit build (never added to the kit's tables).</summary>

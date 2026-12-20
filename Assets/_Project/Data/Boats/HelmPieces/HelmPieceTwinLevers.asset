@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2199b30c0b4f44339ca6f07f071add82, type: 3}
+  m_Name: HelmPieceTwinLevers
+  m_EditorClassIdentifier:
+  Id: helm_piece.twin_levers
+  Size: {x: 120, y: 144}
+  Body: {fileID: 2800000, guid: 7ebf3be4707649b68512e9833892396b, type: 3}
+  Overlay: {fileID: 2800000, guid: 8b64d73cd7a442fdac9ba63d8b73ba7b, type: 3}
+  Parts:
+  - Name: lever_port
+    Sheet: {fileID: 2800000, guid: 32b0eb01260f40bea34af6c3b9aacb42, type: 3}
+    At: {x: 10, y: 4}
+    Cell: {x: 40, y: 112}
+    Frames: 9
+    Columns: 9
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+  - Name: lever_stbd
+    Sheet: {fileID: 2800000, guid: e6d6e284a541403eafa87f3c1c897621, type: 3}
+    At: {x: 64, y: 4}
+    Cell: {x: 40, y: 112}
+    Frames: 9
+    Columns: 9
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+  - Name: gear_lamp
+    Sheet: {fileID: 2800000, guid: c6c120af256e487faa6287296f69dff6, type: 3}
+    At: {x: 0, y: 0}
+    Cell: {x: 10, y: 12}
+    Frames: 3
+    Columns: 3
+    LinesPerState: 1
+    StateRows: 1
+    AtEach:
+    - {x: 0, y: 31}
+    - {x: 0, y: 59}
+    - {x: 0, y: 87}
