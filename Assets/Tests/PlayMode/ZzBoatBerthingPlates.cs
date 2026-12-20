@@ -241,6 +241,216 @@ namespace HiddenHarbours.Tests.PlayMode
             Flush();
         }
 
+        /// <summary>
+        /// Her dusk arrival and the first crate going ashore, at the game's own speed (one clock second a second,
+        /// sixty frames a second), from a fixed camera at the game lens: the approach, alongside, the deck walk to
+        /// the ladder, the climb, and the walk onto the wharf with the crate. Every frame is logged (where each of
+        /// her two figures is drawn, which is drawn, the crate's order against hers); pictures are written four a
+        /// second, and every frame around the ladder. HH_ASHORE_BEFORE / HH_ASHORE_AFTER widen the window.
+        /// </summary>
+        [UnityTest, Timeout(Timeout), Explicit("going-ashore measurement and pictures; run by name only")]
+        public IEnumerator Zz_GoingAshore_Film()
+        {
+            yield return Begin();
+            yield return Bind();
+            Assert.IsNotNull(_def, "the island lobster boat's day is not bound");
+            NpcPotBoats boats = NpcPotBoats.Instance;
+            NpcPotLandingWalk walk = boats.LandingWalkOf(PotDayId);
+            NpcPotDeck deck = boats.DeckOf(PotDayId);
+            Assert.IsNotNull(walk, "no landing walk");
+            double home = _today.TripReturnSeconds[_today.TripReturnSeconds.Length - 1];
+            _clock.SeekTo(home);
+            yield return null;
+            GameConfig cfg = GameServices.Config;
+            NpcPotDay yesterday = NpcPotDay.Build(_def, _env.WorldSeed, _day - 1, _spd, cfg.DaysPerSeason, cfg.StartDayOfYear);
+            NpcPotDayCatch caught = NpcPotDayCatch.Build(_def, _env.WorldSeed, _today, yesterday, _clock.Season, GameServices.Environment.WaterLevelAt, _spd);
+            NpcPotLanding landing = NpcPotLanding.Build(_def, _today, caught);
+            Assert.IsTrue(landing.HasLanding, $"day {_day} has nothing to land; pick another HH_BERTH_DAY");
+            // The first crate: from the landing's start to the moment it is set down at the counter.
+            double ladderUp = double.NaN, ladderTop = double.NaN, setDown = double.NaN;
+            int visit = landing.VisitCount - 1;
+            for (double t = landing.VisitStartSeconds(visit); t < landing.VisitEndSeconds(visit); t += 1.0 / Fps)
+            {
+                NpcLandingMoment m = landing.MomentAt(t);
+                if (double.IsNaN(ladderUp) && m.OnLadder) ladderUp = t;
+                if (!double.IsNaN(ladderUp) && double.IsNaN(ladderTop) && !m.OnLadder) ladderTop = t;
+                if (m.Step == NpcLandingStep.SettingDown) { setDown = t; break; }
+            }
+            Note($"going ashore day {_day}: fast {Hm(home - _def.MakeFastSeconds)} (clock {home - _def.MakeFastSeconds:0.00}), landing starts {landing.VisitStartSeconds(visit):0.00}, " +
+                 $"on the ladder {ladderUp:0.00}..{ladderTop:0.00}, first crate set down {setDown:0.00}");
+
+            double from = home - EnvF("HH_ASHORE_BEFORE", 40f);
+            double to = (double.IsNaN(setDown) ? landing.VisitStartSeconds(visit) + 30.0 : setDown) + EnvF("HH_ASHORE_AFTER", 3f);
+            var cam = new Vector2(EnvF("HH_BERTH_CAMX", 209f), EnvF("HH_BERTH_CAMY", 1.5f));
+            string dir = System.IO.Path.Combine(_root, "going-ashore");
+            Directory.CreateDirectory(dir);
+            Time.captureFramerate = Fps;
+            PutThePlayerAt(cam + new Vector2(-60f, 40f));
+            _clock.SeekTo(from - 2.0);
+            yield return Camera(cam);
+            for (int i = 0; i < 30; i++) { _clock.SeekTo(from - 2.0 + i / (double)Fps); yield return null; ForceHidden(); }
+
+            var aboard = _hull.GetComponentInChildren<IsoCharacterSprite>(true);
+            SpriteRenderer aboardSprite = aboard != null ? aboard.GetComponent<SpriteRenderer>() : null;
+            HiddenHarbours.Art.CharacterFigurePresenter aboardFig = aboard != null ? aboard.GetComponent<HiddenHarbours.Art.CharacterFigurePresenter>() : null;
+            Transform ashoreT = walk.FigureCharacter != null ? walk.FigureCharacter.transform : null;
+            SpriteRenderer ashoreSprite = ashoreT != null ? ashoreT.GetComponent<SpriteRenderer>() : null;
+            HiddenHarbours.Art.CharacterFigurePresenter ashoreFig = ashoreT != null ? ashoreT.GetComponent<HiddenHarbours.Art.CharacterFigurePresenter>() : null;
+            Note($"aboard figure {(aboard != null ? Path(aboard.transform) : "-")} presenter {aboardFig != null}; ashore figure presenter {ashoreFig != null}");
+
+            var csv = new StringBuilder("frame,clock,hour,file,stage,hullX,hullY,heading,step,onLadder,ashore," +
+                                        "aboardSprite,aboardMesh,aboardWhy,aboardKey,aboardX,aboardY," +
+                                        "ashoreSprite,ashoreMesh,ashoreWhy,ashoreKey,ashoreFrame,ashoreX,ashoreY,ashoreOrder," +
+                                        "crateAshore,crateAshoreOrder,crateAshoreX,crateAshoreY,crateDeck,crateDeckOrder,crateDeckX,crateDeckY,drawn,heldHeading\n");
+            int frames = Mathf.CeilToInt((float)((to - from) * Fps));
+            int shot = 0;
+            bool legNoted = false;
+            for (int n = 0; n <= frames; n++)
+            {
+                double t = from + n / (double)Fps;
+                // Three frames on the same clock: a plate rendered straight after one Update shows that Update with
+                // the LAST frame's LateUpdate (the figure presenters, her place on the ladder), a mix the game never
+                // draws; and a seek is read by the next frame's Update. After the third, every phase ran on t.
+                for (int settle = 0; settle < 3; settle++)
+                {
+                    _clock.SeekTo(t);
+                    yield return null;
+                }
+                ForceHidden();
+                bool dense = !double.IsNaN(ladderUp) && t >= ladderUp - 2.0 && t <= ladderTop + 3.0;
+                string file = "";
+                if (dense || n % (Fps / 4) == 0)
+                {
+                    file = $"ashore_{n:00000}.png";
+                    SaveFrame(System.IO.Path.Combine(dir, file));
+                    shot++;
+                }
+                NpcPotBoatPose pose = _today.PoseAt(t);
+                NpcLandingMoment m = landing.IsLandingAt(t) ? landing.MomentAt(t) : default;
+                if (m.OnLadder && !legNoted)
+                {
+                    NpcLadderLeg leg = walk.LadderLeg();
+                    Note($"ladder leg at {t:0.00}: foot {leg.Foot} rungs {leg.RungsStart} seat {leg.Seat} top {leg.Top} heading {leg.ClimberHeading:0} " +
+                         $"gap {leg.GapMetres:0.00} m, across {leg.AcrossSeconds:0.00} wait {leg.WaitSeconds:0.00} climb {leg.ClimbSeconds:0.00} off {leg.OffSeconds:0.00} s; " +
+                         $"ladders {BoardingLadders.Count}");
+                    legNoted = true;
+                }
+                bool aboardMesh = aboardFig != null && aboardFig.DrawsInsteadOfSprite;
+                bool aboardSpr = aboardSprite != null && aboardSprite.enabled && !aboardSprite.forceRenderingOff && aboardSprite.gameObject.activeInHierarchy;
+                bool ashoreMesh = ashoreFig != null && ashoreFig.DrawsInsteadOfSprite;
+                bool ashoreSpr = ashoreSprite != null && ashoreSprite.enabled && !ashoreSprite.forceRenderingOff;
+                Vector3 ap = aboardMesh && aboardFig.Figure != null && aboardFig.Figure.FacetTransform != null
+                    ? aboardFig.Figure.FacetTransform.position : (aboard != null ? aboard.transform.position : Vector3.zero);
+                Vector3 sp = ashoreT != null ? ashoreT.position : Vector3.zero;
+                SpriteRenderer ca = walk.InHands, cd = deck != null ? deck.InHand : null;
+                bool caOn = ca != null && ca.enabled, cdOn = cd != null && cd.enabled;
+                int drawn = ((aboardMesh || aboardSpr) ? 1 : 0) + ((ashoreMesh || ashoreSpr) ? 1 : 0);
+                csv.Append(string.Format(CultureInfo.InvariantCulture,
+                    "{0},{1:0.000},{2},{3},{4},{5:0.000},{6:0.000},{7:0.0},{8},{9},{10},{11},{12},{13},{14},{15:0.000},{16:0.000},{17},{18},{19},{20},{21},{22:0.000},{23:0.000},{24},{25},{26},{27:0.000},{28:0.000},{29},{30},{31:0.000},{32:0.000},{33},{34:0.0}\n",
+                    n, t, Hm(t), file, pose.Stage, pose.Position.x, pose.Position.y, pose.HeadingDegrees, m.Step, m.OnLadder, m.Ashore,
+                    aboardSpr, aboardMesh, aboardFig != null ? aboardFig.WhyNot.ToString() : "-", aboardFig != null ? aboardFig.DrawnStateKey : "-", ap.x, ap.y,
+                    ashoreSpr, ashoreMesh, ashoreFig != null ? ashoreFig.WhyNot.ToString() : "-", ashoreFig != null ? ashoreFig.DrawnStateKey : "-",
+                    ashoreFig != null ? ashoreFig.DrawnFrame : -1, sp.x, sp.y, ashoreSprite != null ? ashoreSprite.sortingOrder : 0,
+                    caOn, caOn ? ca.sortingOrder : 0, caOn ? ca.transform.position.x : 0f, caOn ? ca.transform.position.y : 0f,
+                    cdOn, cdOn ? cd.sortingOrder : 0, cdOn ? cd.transform.position.x : 0f, cdOn ? cd.transform.position.y : 0f,
+                    drawn, m.HeadingDegrees));
+            }
+            File.WriteAllText(System.IO.Path.Combine(dir, "frames.csv"), csv.ToString());
+            Note($"going ashore: {frames + 1} frames logged, {shot} pictures, {Hm(from)}-{Hm(to)}, camera {cam}");
+            Flush();
+        }
+
+        /// <summary>
+        /// Her ride alongside: at her berth through three windows of the day (the evening after she is fast, the
+        /// lowest and the highest water she lies at), every frame at the game's rate, her drawn heave (the rig's
+        /// canned rock plus the sea's ride), the sea's dominant train and the wind-fetch shelter at her berth and
+        /// out in open water, then the decor drawn near her with its sorting. Pictures every half second.
+        /// </summary>
+        [UnityTest, Timeout(Timeout), Explicit("alongside bob measurement and pictures; run by name only")]
+        public IEnumerator Zz_AlongsideBob_Probe()
+        {
+            yield return Begin();
+            yield return Bind();
+            NpcPotBoats boats = NpcPotBoats.Instance;
+            NpcPotDeck deck = boats.DeckOf(PotDayId);
+            Assert.IsNotNull(deck);
+            double home = _today.TripReturnSeconds[_today.TripReturnSeconds.Length - 1];
+            float seconds = EnvF("HH_BOB_SECONDS", 20f);
+            // Her berth windows: the evening, then the lowest and highest water while she lies at the berth.
+            double low = double.NaN, high = double.NaN;
+            float lowLevel = float.MaxValue, highLevel = float.MinValue;
+            for (double t = _today.ActiveFromSeconds - 0.5 * _spd; t < home + 0.5 * _spd; t += 30.0)
+            {
+                NpcPotBoatPose p = _today.PoseAt(t);
+                if (p.Stage != NpcPotBoatStage.AtBerth || (p.Position - _def.BerthPosition).sqrMagnitude > 0.01f) continue;
+                float level = GameServices.Environment.WaterLevelAt(t);
+                if (level < lowLevel) { lowLevel = level; low = t; }
+                if (level > highLevel) { highLevel = level; high = t; }
+            }
+            var windows = new List<(string name, double from)> { ("evening", home + 30.0) };
+            if (!double.IsNaN(low)) windows.Add(("low", low));
+            if (!double.IsNaN(high)) windows.Add(("high", high));
+            var cam = new Vector2(EnvF("HH_BERTH_CAMX", 209f), EnvF("HH_BERTH_CAMY", 1.5f));
+            string dir = System.IO.Path.Combine(_root, "alongside-bob");
+            Directory.CreateDirectory(dir);
+            Time.captureFramerate = Fps;
+            PutThePlayerAt(cam + new Vector2(-60f, 40f));
+            var csv = new StringBuilder("window,frame,clock,file,water,heaveM,rideM,roll,pitch,visualY,rootY,hullOrder,seaState," +
+                                        "domAmp,domWavelength,fetchBerth,fetchOpen,displaced,hullWaves\n");
+            foreach (var w in windows)
+            {
+                _clock.SeekTo(w.from - 2.0);
+                yield return Camera(cam);
+                for (int i = 0; i < 2 * Fps; i++) { _clock.SeekTo(w.from - 2.0 + i / (double)Fps); yield return null; ForceHidden(); }
+                int frames = Mathf.CeilToInt(seconds * Fps);
+                for (int n = 0; n <= frames; n++)
+                {
+                    double t = w.from + n / (double)Fps;
+                    _clock.SeekTo(t);
+                    yield return null;
+                    ForceHidden();
+                    string file = "";
+                    if (n % (Fps / 2) == 0)
+                    {
+                        file = $"{w.name}_{n:00000}.png";
+                        SaveFrame(System.IO.Path.Combine(dir, file));
+                    }
+                    IBoatHullPresenter hull = deck.LiveHull();
+                    var group = _hull.GetComponent<UnityEngine.Rendering.SortingGroup>();
+                    float amp = 0f, wl = 0f;
+                    if (SharedWaveField.TryGet(out WaveTrains trains)) { amp = trains.Dominant.Amplitude; wl = trains.Dominant.Wavelength; }
+                    Vector2 at = _hull.transform.position;
+                    csv.Append(string.Format(CultureInfo.InvariantCulture,
+                        "{0},{1},{2:0.000},{3},{4:0.0000},{5:0.0000},{6:0.0000},{7:0.00},{8:0.00},{9:0.0000},{10:0.0000},{11},{12:0.000},{13:0.0000},{14:0.00},{15:0.000},{16:0.000},{17},{18}\n",
+                        w.name, n, t, file, GameServices.Environment.WaterLevelAt(t),
+                        hull != null ? hull.AppliedHeaveMeters : float.NaN, hull != null ? hull.DrawnRideMeters : float.NaN,
+                        hull != null ? hull.AppliedRollDegrees : float.NaN, hull != null ? hull.AppliedPitchDegrees : float.NaN,
+                        hull != null && hull.Visual != null ? hull.Visual.position.y : float.NaN, at.y,
+                        group != null ? group.sortingOrder : int.MinValue, GameServices.Environment.Sample().SeaState01,
+                        amp, wl, GameServices.FetchEnvelopeAt(at), GameServices.FetchEnvelopeAt(at + new Vector2(0f, -80f)),
+                        DisplacedSea.IsActive, HullWaves.IsActive));
+                }
+            }
+            File.WriteAllText(System.IO.Path.Combine(dir, "bob.csv"), csv.ToString());
+
+            // What is drawn near her berth, and in what order: the ladder, the piles, the fenders.
+            var decor = new StringBuilder("path,layer,order,group,groupOrder,posY,boundsMinY,boundsMaxY,boundsMinX,boundsMaxX\n");
+            var box = new Rect(_def.BerthPosition.x - 8f, _def.BerthPosition.y - 3f, 16f, 8f);
+            foreach (Renderer r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            {
+                if (!r.enabled || !r.gameObject.activeInHierarchy) continue;
+                Bounds b = r.bounds;
+                if (b.max.x < box.xMin || b.min.x > box.xMax || b.max.y < box.yMin || b.min.y > box.yMax) continue;
+                var g = r.GetComponentInParent<UnityEngine.Rendering.SortingGroup>();
+                decor.Append(string.Format(CultureInfo.InvariantCulture, "{0},{1},{2},{3},{4},{5:0.000},{6:0.000},{7:0.000},{8:0.000},{9:0.000}\n",
+                    Path(r.transform).Replace(',', ';'), r.sortingLayerName, r.sortingOrder, g != null ? Path(g.transform).Replace(',', ';') : "-",
+                    g != null ? g.sortingOrder : 0, r.transform.position.y, b.min.y, b.max.y, b.min.x, b.max.x));
+            }
+            File.WriteAllText(System.IO.Path.Combine(dir, "decor.csv"), decor.ToString());
+            Note($"alongside bob: {windows.Count} windows of {seconds:0} s; low water {lowLevel:0.00} at {Hm(low)}, high {highLevel:0.00} at {Hm(high)}");
+            Flush();
+        }
+
         /// <summary>The player's boat, moored at his berth as the plates need him: the arrival hull on her owner's
         /// art, bow east, at the dock zone.</summary>
         private IEnumerator PlaceHisBoat()
