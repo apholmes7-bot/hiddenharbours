@@ -24,6 +24,6 @@ Full-resolution texture payloads use width times height times bytes per texel, d
 |---|---:|---|---:|---|
 | Previous GardenYear | 4096 x 2657 | RGBA32 | 41.516 | Seven full rasters for each of 96 kits |
 | GardenYear | 1664 x 1232 | linear RGBA4444 | 3.910 | 174 distinct shape sheets with 12-bit palette indices and shadow alpha |
-| GardenPalette | 1887 x 8 | sRGB RGBA32 | 0.058 | Seven colour rows and the original basket pigment check |
+| GardenPalette | 1947 x 8 | sRGB RGBA32 | 0.059 | Seven colour rows and the original basket pigment check |
 
 Scene registration and the first use of a sprite or shared seasonal material can allocate. Subsequent selections reuse them. The shader adds a palette lookup and material changes can affect batching. The bridge and lamps reuse the scene textures. Trees share the existing pass-six assets. Grass and field draws remain grouped by their original mesh paths.

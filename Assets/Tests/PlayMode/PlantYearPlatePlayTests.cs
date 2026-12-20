@@ -151,6 +151,17 @@ namespace HiddenHarbours.Tests.PlayMode
                 var originals = subjects.Select(s=>s.sprite).ToArray();
                 var materials = subjects.Select(s=>s.sharedMaterial).ToArray();
                 int switched = 0;
+                // Warm both comparison views before locking the first summer
+                // reference. The distant cottage can request new shader variants.
+                if (gardens)
+                {
+                    foreach (var view in views)
+                    {
+                        PlantFrame(view.Value,768,432,32);
+                        for (int i=0;i<4;i++) yield return null;
+                        yield return ShadersReady();
+                    }
+                }
                 for (int d=0;d<dates.Length;d++)
                 {
                     var (label,season,day,snow)=dates[d];

@@ -26,6 +26,21 @@ const wood = [[60,46,43],[84,62,49],[109,83,61],[145,110,73]];
 const soil = [[55,44,40],[73,55,45],[86,65,51],[102,79,59]];
 const leaf = [[42,61,40],[72,97,46],[115,142,63],[160,176,79]];
 const frost = [[143,163,175],[175,194,200],[209,220,222],[232,235,227]];
+// Bed drifts run along the furrows. Interpolate the surrounding knots, then
+// break the contour with a second scale and one-pixel flecks. Both cover
+// levels sample the same drift so snow settles around the first dusting.
+function drift(x,y){
+  const u=Math.floor(x),v=Math.floor(y),a=x-u,b=y-v;
+  const knot=(i,j)=>(hash(i,j)&255)/255;
+  return (1-b)*((1-a)*knot(u,v)+a*knot(u+1,v))+
+    b*((1-a)*knot(u,v+1)+a*knot(u+1,v+1));
+}
+function bedSnow(x,y,deep){
+  const depth=.59*drift((x+y*.4)/13,y/6)+.31*drift(x/4+17,(y-x*.1)/3)+.10*(hash(x,y)%101)/100;
+  if(depth<(deep ? .30 : .55))return null;
+  const light=depth+.09*(drift(x/6,y/2)-.5);
+  return frost[light<.38?0:light<.49?1:light<.64?2:3];
+}
 // The bridge and lamp share nmcSetPieces.basket. Restrict the change to that
 // material ramp: road lines, painted railings and lantern panes keep their colours.
 const ivy = new Set([0x35572f,0x5e864b,0x4e723f,0x2b462a]);
@@ -153,9 +168,32 @@ function draw({w,h,rgba},kind,state,key) {
   }
   if(kind!=='basket'&&(state==='snow'||state==='dust')){
     const deep=state==='snow';
+    // Recover the whole soil surface between the two rails. Using each
+    // plant's top and bottom here leaves a dark gap at every former flower.
+    let front=h;
+    if(rim>=0){
+      for(let y=h-1;y>rim+1;y--){
+        let rail=0;
+        for(let x=0;x<w;x++){
+          const i=(y*w+x)*4;
+          const rgb=(rgba[i]<<16)+(rgba[i+1]<<8)+rgba[i+2];
+          if(rgb===border||(!raised&&rgb===0x8f8673))rail++;
+        }
+        // A single raised box shows only a short run of highlighted timber.
+        if(rail>w/(raised?6:3)){front=y;break;}
+      }
+    }
     for(let x=0;x<w;x++)for(let y=0;y<h;y++){
       const i=(y*w+x)*4,n=hash(x,y);
       if(!out[i+3])continue;
+      if(rim>=0&&front<h){
+        if(y<rim+2||y>=front)continue;
+        const rgb=(out[i]<<16)+(out[i+1]<<8)+out[i+2];
+        if(rgb===border||(!raised&&rgb===0x8f8673))continue;
+        const snow=bedSnow(x+w,y+h,deep);
+        if(snow)put(x,y,snow);
+        continue;
+      }
       if((town||wharf)&&(y<top[x]||y>bottom[x]))continue;
       const edge=y===0||!out[i-4*w+3];
       const cap=y-top[x]<(deep?5:2);
@@ -174,10 +212,10 @@ function kitchen(key,state) {
   const {w,h,rgba}=png.decode(fs.readFileSync(path.join(dir,'StPeters/Yards',stem+'.png')));
   if(state==='snow'||state==='dust'){
     for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-      const i=(y*w+x)*4, patch=hash(Math.floor(x/5),Math.floor(y/3));
-      if(!rgba[i+3] || (state==='dust'&&patch%4!==0))continue;
-      const rim=x<4||x>=w-4||y>=h-6;
-      if(!rim)rgba.set(frost[1+(y%9<2?0:1)+patch%2],i);
+      const i=(y*w+x)*4;
+      if(!rgba[i+3]||x<4||x>=w-4||y<10||y>=h-7)continue;
+      const snow=bedSnow(x,y,state==='snow');
+      if(snow)rgba.set(snow,i);
     }
   }
   return Buffer.from(rgba);
