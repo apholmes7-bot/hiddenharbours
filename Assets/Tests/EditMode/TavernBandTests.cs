@@ -258,8 +258,8 @@ namespace HiddenHarbours.Tests.EditMode
                 float f = lead.FacingDegrees * Mathf.Deg2Rad;
                 var right = new Vector2(Mathf.Cos(f), -Mathf.Sin(f)); // 0 = North, clockwise
                 Vector2 apart = follow.OffsetFromStation - lead.OffsetFromStation;
-                Assert.That(Vector2.Distance(apart, right * CoupleSpacingMetres), Is.LessThan(1e-3f),
-                            couple.Key + ": the follow 0.56 m to the lead's right");
+                Assert.That(Vector2.Distance(apart, right * band.Circuit.HoldGapMetres), Is.LessThan(1e-3f),
+                            couple.Key + ": the follow the hold's gap to the lead's right");
                 Assert.That(lead.Band, Is.SameAs(band));
                 Assert.That(follow.Band, Is.SameAs(band));
             }

@@ -336,8 +336,8 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(follow.FacingDegrees, Is.EqualTo(lead.FacingDegrees));
                 float f = lead.FacingDegrees * Mathf.Deg2Rad;
                 var right = new Vector2(Mathf.Cos(f), -Mathf.Sin(f));
-                Assert.That(Vector2.Distance(follow.OffsetFromStation - lead.OffsetFromStation, right * 0.56f), Is.LessThan(1e-3f),
-                            couple.Key + ": the follow 0.56 m to the lead's right");
+                Assert.That(Vector2.Distance(follow.OffsetFromStation - lead.OffsetFromStation, right * band.Circuit.HoldGapMetres), Is.LessThan(1e-3f),
+                            couple.Key + ": the follow the hold's gap to the lead's right");
                 for (int k = 0; k < 30; k++)
                 {
                     double flow = 5000.25 + k * 0.41;

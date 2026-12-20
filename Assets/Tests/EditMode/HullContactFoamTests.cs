@@ -219,5 +219,50 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(theirs.x, mine.x, 1e-5f);
             Assert.AreEqual(theirs.y, mine.y, 1e-5f);
         }
+
+        /// <summary>
+        /// The sea's foam parts round a hull (the 12-17 water audit: a storm foam lane ran straight under
+        /// the dory). Her waterline is published as an ellipse laid like her foam; inside her waterline plus
+        /// the clear band no lane foam survives, beyond the soft edge all of it does, and a foreshortened
+        /// hull (axes not at right angles on the ground plane) packs exactly the same way.
+        /// </summary>
+        [Test]
+        public void TheSeasFoam_PartsRoundHerWaterline_AndComesBackBeyondTheClearBand()
+        {
+            HullFoamSettings s = HullFoamSettings.Default;
+            Assert.Greater(s.LaneClearMeters + s.LaneClearSoftMeters, 0f, "the shipped game parts the foam");
+
+            Vector2 centre = new Vector2(104f, -142f);
+            foreach (float headingDeg in new[] { 0f, 37f, 90f, 200f })
+            {
+                Vector2 heading = new Vector2(Mathf.Sin(headingDeg * Mathf.Deg2Rad), Mathf.Cos(headingDeg * Mathf.Deg2Rad));
+                Vector2 stem = HullContactFoam.ToDrawn(centre, heading, new Vector2(0f, 2.2f), 40f) - centre;
+                Vector2 side = HullContactFoam.ToDrawn(centre, heading, new Vector2(0.7f, 0f), 40f) - centre;
+                Assert.IsTrue(HullFootprintRegistry.Pack(centre, stem, side, s.LaneClearMeters, s.LaneClearSoftMeters,
+                                                         out Vector4 a, out Vector4 b));
+
+                Assert.AreEqual(0f, HullFootprintRegistry.Keep(centre, a, b), 1e-6f, "none under her middle");
+                Assert.AreEqual(0f, HullFootprintRegistry.Keep(centre + stem * 0.999f, a, b), 1e-6f, "none at her stem");
+                Assert.AreEqual(0f, HullFootprintRegistry.Keep(centre + side * 0.999f, a, b), 1e-6f, "none at her side");
+                float sideLen = side.magnitude;
+                Vector2 sideDir = side / sideLen;
+                Assert.AreEqual(0f, HullFootprintRegistry.Keep(centre + sideDir * (sideLen + s.LaneClearMeters * 0.99f), a, b),
+                                1e-4f, "none in the clear band");
+                Assert.AreEqual(1f, HullFootprintRegistry.Keep(centre + sideDir * (sideLen + s.LaneClearMeters + s.LaneClearSoftMeters + 0.01f), a, b),
+                                1e-6f, "all of it beyond the soft edge");
+                Assert.AreEqual(1f, HullFootprintRegistry.Keep(centre + stem * 3f, a, b), 1e-6f, "all of it well clear ahead");
+            }
+
+            // An unused slot keeps everything; a degenerate hull packs nothing.
+            Assert.AreEqual(1f, HullFootprintRegistry.Keep(centre, Vector4.zero, Vector4.zero), 1e-6f);
+            Assert.IsFalse(HullFootprintRegistry.Pack(centre, Vector2.zero, Vector2.right, 0.1f, 0.1f, out _, out _));
+        }
+
+        [Test]
+        public void TheFootprintSlots_MatchTheWaterShadersUnroll()
+        {
+            Assert.AreEqual(8, HullFootprintRegistry.MaxHulls,
+                "HH_HULL_FOOTPRINT_MAX in the water shader patch is 8; the two move together");
+        }
     }
 }
