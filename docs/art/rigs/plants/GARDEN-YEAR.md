@@ -28,3 +28,13 @@ Ginny's authored bed shows sprouting potatoes when play starts. The calendar can
 
 - Should the kitchen bed eventually show FarmMath's exact planted, ready and lifted dates, including the actual year's crop, instead of the decorative calendar?
 - If fruit trees and shrubs become pickable, should bare, spent or snow-covered plants suppress the prompt, and should winter berries remain available? This change grants and removes no picking rights.
+
+## Game-camera proof
+
+Set `HH_PLANT_CAPTURE` to a writable evidence directory and run the PlayMode filter `WharfBuildingPass2PlatePlayTests.PlantYearVillage` with a graphics device. Use a redirected test save. The test holds the light and camera, then PlantDate pins the tree bridge at midday on a one-based season day, sets foliage cover independently and refreshes the field. It waits at least three frames before sampling and releases both overrides in a finally block.
+
+The five columns are High Summer 14, The Turn 15, Hard Winter 14 without snow, the same day with 0.72 cover, and Early Spring 21. The top row shows the wider framing. The bottom row moves closer. Village sheets use 32 and 64 pixels per metre, the whole apple tree uses 16 and 32, and isolated specimens use 32 and 48. The isolated field uses an exposed flat patch, including for tidal species, to keep the foliage visible.
+
+The pictures directory gets paired views of the tavern, Basil's house, Ginny's garden, the vegetable rows, dunes and reed bank. Files ending in `-before` use the original presentation in the same build. The test compares raw summer bytes, checks the return to the original sprites, records timing.csv and renders a two-scale sheet for each field species and selected props. The placed vegetable plots and kitchen bed stand in for the unplaced homestead field.
+
+For quick art checks set `HH_PLANT_COTTAGE=1` to restrict the world views to Ginny's cottage and retake the separate prop sheets, or `HH_PLANT_PROPS=1` for only the isolated props. Leave both unset for timing and the complete proof. See [COST.md](COST.md) for the comparison method.
