@@ -18,6 +18,11 @@ MonoBehaviour:
     y: 127
     width: 56
     height: 35
+  FrontFixturePixels:
+    x: 287
+    y: 11
+    width: 10
+    height: 56
   ReachOutMetres: 1.3
   ReachInMetres: 1.2
   ReachAcrossMetres: 1.1

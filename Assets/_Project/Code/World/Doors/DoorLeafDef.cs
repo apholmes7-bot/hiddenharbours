@@ -20,6 +20,10 @@ namespace HiddenHarbours.World
         [Tooltip("Overhead detail to draw across the doorway, in pixels from the bottom left of the shell cell. Empty for a plain door.")]
         public RectInt CanopyPixels;
 
+        [Tooltip("A free-standing fixture painted into the shell. Pixels from the lower left of the cell, " +
+                 "with the bottom edge on its foot. Empty for a plain frontage.")]
+        public RectInt FrontFixturePixels;
+
         [Header("Who it opens for")]
         [Tooltip("How far out from the threshold, metres, someone coming to the door makes it open: the step and a stride beyond.")]
         [Min(0f)] public float ReachOutMetres = 2.2f;

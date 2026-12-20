@@ -192,51 +192,77 @@ namespace HiddenHarbours.World
                 call.SoonestArrivalSeconds = Mathf.Min(call.SoonestArrivalSeconds, distance / speed);
         }
 
-        private SpriteRenderer _canopy;
-        private Sprite _canopySprite;
+        private SpriteRenderer _canopy, _fixture;
 
         /// <summary>The overhang covers heads all the way out to the front of the doorway sweep.</summary>
         public static int CanopyOrder(float thresholdY, float sweepOut) =>
             Mathf.Min(SortingBands.DecorCeiling, EffectSorting.BandOrderAt(thresholdY - sweepOut) + 1);
 
-        private void ShowCanopy()
+        /// <summary>A standing detail is ranked at its own ground contact in the shell cell.</summary>
+        public static int FixtureOrder(SpriteRenderer shell, RectInt area)
+        {
+            Sprite cell = shell.sprite;
+            float foot = (area.yMin - cell.pivot.y) / cell.pixelsPerUnit;
+            return EffectSorting.BandOrderAt(shell.transform.TransformPoint(0f, foot, 0f).y);
+        }
+
+        private void ShowFrontage()
         {
             if (!Application.isPlaying || _def == null || _shell == null || _shell.sprite == null) return;
-            RectInt area = _def.CanopyPixels;
-            if (area.width <= 0 || area.height <= 0) return;
-            if (_canopy == null)
-            {
-                // Use the same cell, pivot and secondary maps as the shell. Only the overhang
-                // is repeated in front of the walker. The original casts the sole shadow.
-                var part = new GameObject("Door canopy") { layer = _shell.gameObject.layer };
-                part.transform.SetParent(_shell.transform, false);
-                _canopySprite = Instantiate(_shell.sprite);
-                _canopySprite.OverrideGeometry(new[]
-                {
-                    new Vector2(area.xMin, area.yMin), new Vector2(area.xMin, area.yMax),
-                    new Vector2(area.xMax, area.yMax), new Vector2(area.xMax, area.yMin)
-                }, new ushort[] { 0, 1, 2, 0, 2, 3 });
-                _canopy = part.AddComponent<SpriteRenderer>();
-                _canopy.sprite = _canopySprite;
-                _canopy.sharedMaterial = _shell.sharedMaterial;
-                _canopy.sortingLayerID = _shell.sortingLayerID;
-                _canopy.sortingOrder = CanopyOrder(DoorPoint.y, _def.SweepOutMetres);
-            }
+            RectInt roof = _def.CanopyPixels, fixture = _def.FrontFixturePixels;
+            if (_canopy == null && roof.width > 0 && roof.height > 0)
+                _canopy = Detail("Door canopy", roof, CanopyOrder(DoorPoint.y, _def.SweepOutMetres));
+            if (_fixture == null && fixture.width > 0 && fixture.height > 0)
+                _fixture = Detail("Door fixture", fixture, FixtureOrder(_shell, fixture));
+
             bool outside = isActiveAndEnabled && _shell.enabled && !_shell.forceRenderingOff;
-            if (_canopy.enabled != outside) _canopy.enabled = outside;
-            if (_canopy.color != _shell.color) _canopy.color = _shell.color;
+            ShowDetail(_canopy, outside);
+            ShowDetail(_fixture, outside);
+        }
+
+        private void ShowDetail(SpriteRenderer detail, bool outside)
+        {
+            if (detail == null) return;
+            if (detail.enabled != outside) detail.enabled = outside;
+            if (detail.color != _shell.color) detail.color = _shell.color;
+        }
+
+        // Keep the shell pivot, texture and secondary maps. The original casts the sole shadow.
+        private SpriteRenderer Detail(string label, RectInt area, int order)
+        {
+            var part = new GameObject(label) { layer = _shell.gameObject.layer };
+            part.transform.SetParent(_shell.transform, false);
+            var sprite = Instantiate(_shell.sprite);
+            sprite.OverrideGeometry(new[]
+            {
+                new Vector2(area.xMin, area.yMin), new Vector2(area.xMin, area.yMax),
+                new Vector2(area.xMax, area.yMax), new Vector2(area.xMax, area.yMin)
+            }, new ushort[] { 0, 1, 2, 0, 2, 3 });
+            var draw = part.AddComponent<SpriteRenderer>();
+            draw.sprite = sprite;
+            draw.sharedMaterial = _shell.sharedMaterial;
+            draw.sortingLayerID = _shell.sortingLayerID;
+            draw.sortingOrder = order;
+            return draw;
         }
 
         private void OnDestroy()
         {
-            if (_canopy != null) Destroy(_canopy.gameObject);
-            if (_canopySprite != null) Destroy(_canopySprite);
+            Release(_canopy);
+            Release(_fixture);
+        }
+
+        private static void Release(SpriteRenderer detail)
+        {
+            if (detail == null) return;
+            Destroy(detail.sprite);
+            Destroy(detail.gameObject);
         }
 
         // Draw the state: the open picture over the shell, or nothing (the shell's own shut door); the light through it.
         private void Show()
         {
-            ShowCanopy();
+            ShowFrontage();
             int frame = _frames != null ? DoorSwing.FrameFor(_swing.Openness, _frames.Length) : -1;
             Frame = frame;
             if (_leaf != null)
