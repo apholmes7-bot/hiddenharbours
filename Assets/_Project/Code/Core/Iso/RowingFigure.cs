@@ -221,8 +221,30 @@ namespace HiddenHarbours.Core
                 onHull.RestWeight = 1f;
                 onHull.RestBreath = LetGoBreath(nowSeconds, onHull.RestBreathSeconds);
             }
+            else
+            {
+                // LETTING GO: as his hands come away from the handles he settles into the same rest, by
+                // the same eased share, so the body does not drop into it in one frame when they arrive.
+                float letGo = RowingPoseSolver.LetGoEase(LetGoOf(in onHull));
+                if (letGo > 0f)
+                {
+                    onHull.RestWeight = Mathf.Max(onHull.RestWeight, letGo);
+                    onHull.RestBreath = Mathf.Lerp(onHull.RestBreath,
+                                                   LetGoBreath(nowSeconds, onHull.RestBreathSeconds), letGo);
+                }
+            }
             targets = RowingPoseSolver.ToFigure(onHull, figureLocalMetres, figureYawDegrees, drive);
             return true;
+        }
+
+        /// <summary>The least let-go among the oars whose grips are still held (0 with none letting go).</summary>
+        public static float LetGoOf(in RowingTargets onHull)
+        {
+            float g = 1f;
+            bool any = false;
+            if (onHull.PortGripValid) { g = Mathf.Min(g, onHull.PortLetGo); any = true; }
+            if (onHull.StarboardGripValid) { g = Mathf.Min(g, onHull.StarboardLetGo); any = true; }
+            return any ? Mathf.Clamp01(g) : 0f;
         }
 
         /// <summary>The breath, -1..1, of a rower resting with his oars let go, at

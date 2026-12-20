@@ -210,7 +210,13 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.That(v.Whereabouts.RegionId, Is.EqualTo("region.st_peters"), routine + " at 22:00");
                 Assert.That(v.Whereabouts.InTransit, Is.False);
                 Assert.That(Drawn(v), Is.True, routine + " is not drawn in the tavern at 22:00");
-                Vector2 place = StationPosition(v.Whereabouts.StationId, DoingAt(v, MusicHour));
+                NpcActivityDef doing = DoingAt(v, MusicHour);
+                Vector2 place = StationPosition(v.Whereabouts.StationId, doing);
+                // A dancer travels round the floor while the band plays: her place is the circuit's, at this hour.
+                if (doing is NpcDanceActivityDef dance && GameServices.Clock != null &&
+                    dance.TryTravelAt(GameServices.Clock.HourOfDay, GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay,
+                                      1f, 1f, IsoGround.GroundDepthScale, out Vector2 travelled, out _))
+                    place += travelled - dance.OffsetFromStation;
                 float off = Vector2.Distance(v.transform.position, place);
                 Assert.That(off, Is.LessThan(AtTheirPlace),
                             $"{routine} stands {off:0.00} m from {v.Whereabouts.StationId}");

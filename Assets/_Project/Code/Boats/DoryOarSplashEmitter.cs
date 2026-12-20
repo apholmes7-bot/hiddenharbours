@@ -27,8 +27,9 @@ namespace HiddenHarbours.Boats
     /// <para><b>One foam (the owner, 2026-11-19).</b> With <see cref="FoamSheetSettings.Oar"/> on (the
     /// shipped config) the oars' FOAM is not drawn here at all: each blade's catch, pull and release is
     /// handed to <see cref="FoamSplashes"/> and the sea's foam buffer draws it with the wake's own lace,
-    /// bands and ageing. Only the droplets and drips (water in the air) are sprites, a small soft dot of
-    /// their own. The older puffs and rings survive only for an A/B with that dial at 0.</para>
+    /// bands and ageing. Only the droplets and drips (water in the air) are sprites: hard flecks of one to
+    /// three whole art pixels on the world's art grid (no mixels). The older puffs and rings survive only
+    /// for an A/B with that dial at 0.</para>
     ///
     /// <para><b>Reuse and cost (rule 7).</b> The motes are the wake's <see cref="WakeParticleSystem"/>
     /// pools in the wake's sorting band. Fixed pools of sprite renderers built once at wiring; a
@@ -207,10 +208,16 @@ namespace HiddenHarbours.Boats
                                                    float turntable, float elevation, float waterline, Vector2 aft,
                                                    float heightToScreen)
         {
-            Vector3 blade = DoryOarSplashMath.BladeOnWaterLocal(lockLocal, side, in pose,
-                                                                _config.SplashReachMeters, waterline);
+            // Where the shaft meets the water when the blade there is already under, else the splash reach.
+            float splashReach = DoryOarSplashMath.SplashReachOnShaft(lockLocal.z - waterline, pose.DipDegrees,
+                                                                     _config.SplashReachMeters);
+            Vector3 blade = DoryOarSplashMath.BladeOnWaterLocal(lockLocal, side, in pose, splashReach, waterline);
             Vector3 tip = DoryOarSplashMath.BladeOnWaterLocal(lockLocal, side, in pose,
                                                               _config.BladeReachMeters, waterline);
+            bool hasEntry = _config.CatchEntryReachMeters > 0f;
+            Vector3 entry = DoryOarSplashMath.BladeOnWaterLocal(lockLocal, side, in pose,
+                                                                Mathf.Min(_config.CatchEntryReachMeters, splashReach),
+                                                                waterline);
             return new DoryOarSplashSystem.OarFrame
             {
                 Stroking = stroking,
@@ -222,6 +229,8 @@ namespace HiddenHarbours.Boats
                 Effort01 = Mathf.Clamp01(Mathf.Abs(oarState)),
                 StrokeDirection = oarState < 0f ? -1f : 1f,
                 TipOnWaterWorld = origin + MountedRockPoseMath.Project(tip, turntable, 0f, 0f, elevation),
+                EntryWorld = origin + MountedRockPoseMath.Project(entry, turntable, 0f, 0f, elevation),
+                HasEntry = hasEntry,
                 GroundSquash = _groundSquash,
                 HeightToScreen = heightToScreen,
             };
@@ -250,12 +259,115 @@ namespace HiddenHarbours.Boats
             WakeConfig dropCfg = _config.DropletWakeConfig();
             bool foamAlive = _foamRenderers != null &&
                              RenderPool(_system.Foam, _foamRenderers, in foamCfg, _config.FoamColor);
-            bool dropsAlive = RenderPool(_system.Droplets, _dropletRenderers, in dropCfg, _config.DropletColor);
+            bool dropsAlive = RenderDroplets(_system.Droplets, _dropletRenderers, in dropCfg, _config.DropletColor, _dotSprites);
             bool ringsAlive = _ringRenderers != null &&
                               RenderMarks(_system.Ripples, _ringRenderers, _config.RippleColor,
                                           _config.RippleSpreadEase, _config.RippleFadePower, _groundSquash);
-            bool dripsAlive = RenderMarks(_system.Drips, _dripRenderers, _config.DropletColor, 1f, 1f, 1f);
+            bool dripsAlive = RenderDrips(_system.Drips, _dripRenderers, _config.DropletColor, _dotSprites);
             _anyAlive = foamAlive || dropsAlive || ringsAlive || dripsAlive;
+        }
+
+        /// <summary>
+        /// Draw the droplets as hard art pixels (no mixels, the owner 2026-11-26): each is a cluster of
+        /// <see cref="DropletPixels"/> whole art pixels, its edges on the world's 1/32 m lattice
+        /// (<see cref="ArtGridCorner"/>). Where, when and how long a droplet flies is the system's, untouched;
+        /// only the picture is quantised, so the splash keeps its timing.
+        /// </summary>
+        private static bool RenderDroplets(WakeParticleSystem system, SpriteRenderer[] renderers,
+                                           in WakeConfig cfg, Color tint, Sprite[] dots)
+        {
+            var pool = system.Pool;
+            bool any = false;
+            for (int i = 0; i < pool.Length; i++)
+            {
+                SpriteRenderer sr = renderers[i];
+                ref readonly var p = ref pool[i];
+                if (!p.Alive)
+                {
+                    if (sr.gameObject.activeSelf) sr.gameObject.SetActive(false);
+                    continue;
+                }
+
+                any = true;
+                float life = WakeParticleSystem.Life01(p.Age, p.Lifetime);
+                float size = WakeParticleSystem.LifeSpread(p.BaseSize, life, in cfg);
+                tint.a = WakeParticleSystem.LifeFade(life, in cfg) * p.BirthStrength;
+                PlacePixelDot(sr, dots, p.Pos, size, tint);
+            }
+            return any;
+        }
+
+        /// <summary>The drips off the blade, drawn as the droplets are: whole art pixels on the lattice.</summary>
+        private static bool RenderDrips(OarWaterMarkPool pool, SpriteRenderer[] renderers, Color tint, Sprite[] dots)
+        {
+            var marks = pool.Pool;
+            bool any = false;
+            for (int i = 0; i < marks.Length; i++)
+            {
+                SpriteRenderer sr = renderers[i];
+                ref readonly var m = ref marks[i];
+                if (m.Alive) any = true;
+                if (!OarWaterMarkPool.IsShown(in m))
+                {
+                    if (sr.gameObject.activeSelf) sr.gameObject.SetActive(false);
+                    continue;
+                }
+                tint.a = OarWaterMarkPool.Opacity(in m, 1f);
+                PlacePixelDot(sr, dots, m.Pos, 2f * OarWaterMarkPool.Radius(in m, 1f), tint);
+            }
+            return any;
+        }
+
+        /// <summary>Draw one droplet as whole art pixels: the dot of its size, its corner on the lattice.
+        /// Shared with the motored bow's droplets (<see cref="BoatWakeEmitter"/>), so every thrown fleck of
+        /// water in the game is one picture.</summary>
+        internal static void PlacePixelDot(SpriteRenderer sr, Sprite[] dots, Vector2 pos, float sizeMeters, Color tint)
+        {
+            int px = DropletPixels(sizeMeters);
+            Sprite dot = dots != null && dots.Length >= px ? dots[px - 1] : null;
+            if (dot == null) { if (sr.gameObject.activeSelf) sr.gameObject.SetActive(false); return; }
+            if (sr.sprite != dot) sr.sprite = dot;
+            Vector2 at = ArtGridCorner(pos, px);
+            Transform t = sr.transform;
+            t.position = new Vector3(at.x, at.y, 0f);
+            float scale = px * (float)FigurePixelGrid.ArtTexelMetres * SpriteScale(sr);
+            t.localScale = new Vector3(scale, scale, 1f);
+            sr.color = tint;
+            if (!sr.gameObject.activeSelf) sr.gameObject.SetActive(true);
+        }
+
+        /// <summary>The largest droplet, in art pixels: the 3-pixel blob. A droplet is a fleck of water
+        /// catching the light, never a ball (the reviewer's 1 to 3 art pixels).</summary>
+        public const int MaxDropletPixels = 3;
+
+        /// <summary>
+        /// How many whole art pixels across a droplet of <paramref name="sizeMeters"/> is drawn: its size on
+        /// the art's own 32 px/m grid, rounded, never under one pixel and never over
+        /// <see cref="MaxDropletPixels"/>.
+        /// </summary>
+        public static int DropletPixels(float sizeMeters)
+        {
+            if (!(sizeMeters > 0f)) return 1;
+            int px = Mathf.RoundToInt(sizeMeters * FigurePixelGrid.ArtPixelsPerMetre);
+            return Mathf.Clamp(px, 1, MaxDropletPixels);
+        }
+
+        /// <summary>
+        /// The lower-left CORNER a <paramref name="pixels"/>-wide dot is drawn from: a whole multiple of one
+        /// art pixel (1/32 m) in the WORLD, the nearest one to where the dot's own centre would put it. The
+        /// sea shades on this same lattice (its art-grid snap: cell <c>floor(xy*32)</c>, shaded at the
+        /// centre), so a dot's edges are the foam's edges.
+        /// <para>Why the corner and not the centre: the pixel-perfect camera snaps every SpriteRenderer's
+        /// ORIGIN to the 1/32 m lattice. A centre pivot on an odd-width dot sits half a pixel off that
+        /// lattice, and the snap then moved the whole dot half a pixel, off the sea's cells. The dot sprites
+        /// pivot at their lower-left corner, so the snap has nothing to move.</para>
+        /// </summary>
+        public static Vector2 ArtGridCorner(Vector2 world, int pixels)
+        {
+            float ppm = FigurePixelGrid.ArtPixelsPerMetre;
+            float half = 0.5f * Mathf.Max(1, pixels);
+            return new Vector2(Mathf.Round(world.x * ppm - half) / ppm,
+                               Mathf.Round(world.y * ppm - half) / ppm);
         }
 
         /// <summary>
@@ -345,9 +457,11 @@ namespace HiddenHarbours.Boats
                 _dripRenderers = BuildRenderers(_system.Drips.Capacity, "oarDrip");
                 _spritesBound = false;
 
-                // Droplets and drips are water in the air: a small soft dot of their own, never the
-                // wake's foam rafts (one foam, the owner 2026-11-19: no drawn foam blob beside the sheet).
-                _dotSprite = BuildDotSprite();
+                // Droplets and drips are water in the air: hard flecks of whole art pixels of their own,
+                // never the wake's foam rafts (one foam, the owner 2026-11-19: no drawn foam blob beside
+                // the sheet). One sprite per width; each frame picks the width the droplet's size rounds to.
+                _dotSprites = BuildDotSprites();
+                _dotSprite = _dotSprites[_dotSprites.Length - 1];
                 for (int i = 0; i < _dropletRenderers.Length; i++) _dropletRenderers[i].sprite = _dotSprite;
                 for (int i = 0; i < _dripRenderers.Length; i++) _dripRenderers[i].sprite = _dotSprite;
             }
@@ -379,50 +493,77 @@ namespace HiddenHarbours.Boats
             _spritesBound = true;
         }
 
-        /// <summary>The droplet picture's resolution (px across). An implementation size: the dot is
-        /// scaled to its size in metres by <see cref="OarSplashConfig"/>.</summary>
-        public const int DotTextureSize = 8;
+        /// <summary>The largest droplet picture's resolution: one texel per art pixel, so the biggest fleck
+        /// is <see cref="MaxDropletPixels"/> art pixels across.</summary>
+        public const int DotTextureSize = MaxDropletPixels;
 
         private Sprite _dotSprite;
+        private Sprite[] _dotSprites;
 
-        /// <summary>The droplet's picture, as numbers: a soft round dot, white with the dot in the alpha.</summary>
+        /// <summary>
+        /// The droplet's picture, as numbers: <paramref name="size"/> texels across, each either fully on or
+        /// fully off (white, the fleck in the alpha). One texel is one pixel, two a 2x2 block, three a 3x3
+        /// with two OPPOSITE corners clear: a lopsided blob of water, not a square and not the plus sign all
+        /// four clear corners made (the 12-17 review). Never a soft edge: a soft edge drawn at screen
+        /// resolution is exactly the mixel the art forbids.
+        /// </summary>
         public static float[] DotCoverage(int size)
         {
-            int n = Mathf.Max(2, size);
+            int n = Mathf.Max(1, size);
             var a = new float[n * n];
-            float c = (n - 1) * 0.5f, r = n * 0.5f;
-            for (int y = 0; y < n; y++)
-            for (int x = 0; x < n; x++)
+            for (int i = 0; i < a.Length; i++) a[i] = 1f;
+            if (n >= 3)
             {
-                float dx = (x - c) / r, dy = (y - c) / r;
-                float v = Mathf.Clamp01(1f - Mathf.Sqrt(dx * dx + dy * dy));
-                a[y * n + x] = Mathf.Clamp01(v * 2f);
+                a[0] = 0f;              // lower-left
+                a[n * n - 1] = 0f;      // upper-right
             }
             return a;
         }
 
-        private static Sprite BuildDotSprite()
+        /// <summary>The droplet pictures, 1 to <see cref="MaxDropletPixels"/> art pixels; the caller frees
+        /// them with <see cref="FreeDotSprites"/>.</summary>
+        internal static Sprite[] BuildDotSprites()
         {
-            int n = DotTextureSize;
+            var sprites = new Sprite[MaxDropletPixels];
+            for (int k = 1; k <= MaxDropletPixels; k++) sprites[k - 1] = BuildDotSprite(k);
+            return sprites;
+        }
+
+        private static Sprite BuildDotSprite(int n)
+        {
             float[] a = DotCoverage(n);
             var tex = new Texture2D(n, n, TextureFormat.RGBA32, false, true)
             {
-                name = "OarSplash.Droplet",
+                name = "OarSplash.Droplet" + n,
                 filterMode = FilterMode.Point,
                 wrapMode = TextureWrapMode.Clamp,
                 hideFlags = HideFlags.HideAndDontSave,
             };
             var px = new Color32[n * n];
             for (int i = 0; i < px.Length; i++)
-                px[i] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(Mathf.Clamp01(a[i]) * 255f));
+                px[i] = new Color32(255, 255, 255, a[i] > 0.5f ? (byte)255 : (byte)0);
             tex.SetPixels32(px);
             tex.Apply(false, false);
-            var sprite = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), n);
-            sprite.name = "OarSplash.Droplet";
+            // n texels per unit: the sprite is one metre across whatever its width, and is scaled to
+            // n art pixels when drawn (PlacePixelDot). Pivot at the lower-left corner (ArtGridCorner).
+            var sprite = Sprite.Create(tex, new Rect(0, 0, n, n), Vector2.zero, n);
+            sprite.name = "OarSplash.Droplet" + n;
             sprite.hideFlags = HideFlags.HideAndDontSave;
             return sprite;
         }
 
+        /// <summary>Free what <see cref="BuildDotSprites"/> made: each sprite and its texture.</summary>
+        internal static void FreeDotSprites(Sprite[] dots)
+        {
+            if (dots == null) return;
+            foreach (Sprite dot in dots)
+            {
+                if (dot == null) continue;
+                Texture2D tex = dot.texture;
+                if (Application.isPlaying) { Destroy(dot); if (tex != null) Destroy(tex); }
+                else { DestroyImmediate(dot); if (tex != null) DestroyImmediate(tex); }
+            }
+        }
         /// <summary>Every sprite the oars are drawing with right now, for tests: the droplet dot, and the
         /// older foam rafts and ring only on the A/B path.</summary>
         public void CollectSprites(System.Collections.Generic.List<Sprite> into)
@@ -527,12 +668,8 @@ namespace HiddenHarbours.Boats
                 if (Application.isPlaying) { Destroy(_ringSprite); if (tex != null) Destroy(tex); }
                 else { DestroyImmediate(_ringSprite); if (tex != null) DestroyImmediate(tex); }
             }
-            if (_dotSprite != null)
-            {
-                Texture2D tex = _dotSprite.texture;
-                if (Application.isPlaying) { Destroy(_dotSprite); if (tex != null) Destroy(tex); }
-                else { DestroyImmediate(_dotSprite); if (tex != null) DestroyImmediate(tex); }
-            }
+            FreeDotSprites(_dotSprites);
+            _dotSprites = null;
             _dotSprite = null;
             _ringSprite = null;
             _moteRoot = null;

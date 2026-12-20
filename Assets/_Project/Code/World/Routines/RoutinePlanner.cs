@@ -146,7 +146,19 @@ namespace HiddenHarbours.World
             for (int i = 0; i < n; i++)
                 stops[i].DepartureHour = RoutineSchedule.DepartureHour(authored, i, seed,
                                                                        routine.ScheduleJitterMinutes);
+            for (int i = 1; i < n; i++)
+                stops[i].DepartureHour = EarlyHour(stops[i].DepartureHour, stops[i - 1].DepartureHour, entries[i]);
             return stops;
+        }
+
+        /// <summary>An arrive-by block's (jittered) hour, brought forward by its <see cref="RoutineEntry.EarlyMinutes"/>
+        /// but never to or before the block before's hour (<paramref name="previousHour"/>), and never across midnight.
+        /// Any other block keeps its hour. Pure.</summary>
+        public static float EarlyHour(float hour, float previousHour, in RoutineEntry entry)
+        {
+            if (!entry.ArriveByStartHour || entry.EarlyMinutes <= 0f || previousHour >= hour) return hour;
+            float early = hour - entry.EarlyMinutes / 60f;
+            return early > previousHour ? early : hour;
         }
 
         /// <summary>
