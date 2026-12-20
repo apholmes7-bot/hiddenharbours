@@ -182,6 +182,7 @@ Shader "HiddenHarbours/TerrainSplat"
         _BlendClumpMetres ("Clump scale in metres", Float) = 0.4
 
         [Header(Wet band above the waterline)]
+        _DuneFloor ("Minimum elevation for dune grass (m)", Float) = -100
         _WetBandMetres ("Wet band in metres", Float) = 0.45
         _WetStrength   ("Wet strength", Range(0, 1)) = 0.45
         _WetTint       ("Wet tint", Color) = (0.45, 0.52, 0.58, 1)
@@ -273,7 +274,7 @@ Shader "HiddenHarbours/TerrainSplat"
                 float  _PixelsPerMetre, _GrainScale, _MacroScale, _MacroStrength;
                 float4 _MacroTint;
                 float  _BlendPixelTrue, _BlendFringe, _BlendRagged, _BlendClumpMetres;
-                float  _WetBandMetres, _WetStrength;
+                float  _WetBandMetres, _WetStrength, _DuneFloor;
                 float4 _WetTint;
 
                 float4 _GrassColA, _GrassColB, _MarramColA, _MarramColB, _SandColA, _SandColB;
@@ -510,6 +511,18 @@ Shader "HiddenHarbours/TerrainSplat"
                     TPB_Pick(TPB_Fringe(TPB_Threshold(texel, texelWPX, _BlendRagged, _BlendClumpMetres), _BlendFringe), w);
                 }
 
+                // Keep the roots of dune marram above spring high even on a painted
+                // or warped blend. Transfer its share to sand. Marsh sedge can flood.
+                [branch] if (w[1] > 0 && e < _DuneFloor + _BandBlendMetres)
+                {
+                    float dry = smoothstep(_DuneFloor, _DuneFloor + max(_BandBlendMetres, 1e-3), e);
+                    if (dry < TPB_Threshold(floor(wp * ppm), wpx, _BlendRagged, _BlendClumpMetres))
+                    {
+                        w[2] += w[1];
+                        w[1] = 0;
+                    }
+                }
+
                 // --- SHADE ------------------------------------------------------------------------
                 // Tool-only float target: the same layer and distance used below, before lighting.
                 [branch] if (_ShoreProofKind > 0.5)
@@ -617,7 +630,7 @@ Shader "HiddenHarbours/TerrainSplat"
                 [branch] if (_ShoreLedgeCalm.x > 0.0)
                     col = TerrainLedgeCalm(col, w[5] + w[11] + w[12], _ShoreLedgeCalm);
 
-                col = SL_Over(col, shoreAddresses);
+                col = SL_Over(col, shoreAddresses, int2(floor(wp * ppm)));
 
                 // The wet band: ground just above the live waterline darkens — the tide line
                 // breathes with the SAME _WaterLevel the sea clips by. (Live water/wet effects are

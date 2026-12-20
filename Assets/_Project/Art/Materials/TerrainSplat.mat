@@ -24,6 +24,9 @@ Material:
     serializedVersion: 3
     m_TexEnvs: []
     m_Ints: []
-    m_Floats: []
+    m_Floats:
+    - _DuneFloor: 2.2
+    - _WetBandMetres: 0.68
+    - _WetStrength: 0.68
     m_Colors: []
   m_BuildTextureStacks: []

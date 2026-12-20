@@ -457,6 +457,30 @@ ENDHLSL
             StringAssert.Contains("return float2(along * address.b / 8.0,", shader);
         }
 
+        [Test] public void HighStrandKeepsSparseWrackAndDryMarram()
+        {
+            var def = Resources.Load<TerrainShoreLinesDef>("TerrainShoreLines/StPetersShoreLines");
+            var ground = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Materials/TerrainSplat.mat");
+            Assert.GreaterOrEqual(ground.GetFloat("_DuneFloor"), def.SpringHigh);
+            Assert.That(def.WrackCoverage, Is.InRange(.01f, .5f));
+            string shader = File.ReadAllText(AssetDatabase.GetAssetPath(ground.shader));
+            StringAssert.Contains("smoothstep(_DuneFloor,", shader);
+            StringAssert.Contains("w[2] += w[1]", shader);
+        }
+
+        [Test] public void WetBandFollowsLiveWaterIncludingExposedRock()
+        {
+            var ground = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Materials/TerrainSplat.mat");
+            Assert.Greater(ground.GetFloat("_WetStrength"), 0);
+            Assert.Greater(ground.GetFloat("_WetBandMetres"), 0);
+            string shader = File.ReadAllText(AssetDatabase.GetAssetPath(ground.shader));
+            StringAssert.Contains("TSA_Wet(col, e, _WaterLevel)", shader);
+            string albedo = File.ReadAllText("Assets/_Project/Art/Shaders/Include/TerrainSplatAlbedo.hlsl");
+            StringAssert.Contains("smoothstep(level, level + max(_WetBandMetres", albedo);
+            string surface = File.ReadAllText("Assets/_Project/Code/Art/TerrainSplatSurface.cs");
+            StringAssert.Contains("return env.WaterLevelAt(now)", surface);
+        }
+
         [Test] public void ShaderSamplesOnlyInsideBand_SeawardFirst()
         {
             string shader = File.ReadAllText("Assets/_Project/Art/Shaders/Include/TerrainShoreLines.hlsl");

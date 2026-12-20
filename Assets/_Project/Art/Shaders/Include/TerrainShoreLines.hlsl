@@ -182,7 +182,7 @@ float SL_Layer(float4 a, int kind, float3 colour, out float3 layerColour)
     }
     return 0;
 }
-float3 SL_Over(float3 colour, float4 addresses[5])
+float3 SL_Over(float3 colour, float4 addresses[5], int2 pixel)
 {
     [branch] if (_ShoreLoaded < 0.5) return colour;
     // Seaward first. One PNG-array sample, only inside the four-metre envelope.
@@ -191,6 +191,10 @@ float3 SL_Over(float3 colour, float4 addresses[5])
         int kind = 4 - order;
         float3 layerColour;
         float opacity = SL_Layer(addresses[kind], kind, colour, layerColour);
+        // Break up the high-water deposits on the same fixed pixel grid as
+        // the sand. Even a pinched corner of the contour keeps separate flecks.
+        if (kind == 2 && opacity > 0)
+            opacity *= step(SL_Random(pixel.x, SL_Hash(asuint(pixel.y))), _ShorePattern.z);
         if (opacity > 0) colour = lerp(colour, layerColour, opacity);
     }
     return colour;
