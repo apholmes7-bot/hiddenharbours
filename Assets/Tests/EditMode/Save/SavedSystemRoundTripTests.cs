@@ -108,6 +108,7 @@ namespace HiddenHarbours.Tests.EditMode
                 field.SetValue(value, Populated(field.FieldType, path + "." + field.Name, variant));
             // A Loran waypoint is read on two DIFFERENT secondaries; the generic fill gives both the same
             // index, a row the load repair rightly drops as unusable. Keep every other value generic.
+            if (value is PalletRowDto pallet) pallet.SupportKind = (int)LoadSupportKind.VehicleBed;
             if (value is LoranWaypointDto loran) loran.SecondaryB = loran.SecondaryA + 1;
             // A stored world object is in ONE container (the load repair keeps its first occurrence and drops
             // every repeat). The generic fill gives both containers' item lists the same instance ids, an

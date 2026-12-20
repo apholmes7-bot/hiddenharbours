@@ -44805,6 +44805,8 @@ MonoBehaviour:
   _drivable: 1
   _lent: 1
   _cargoKey: deck.nmc_wharf_loan
+  _instanceId: vehicle.nmc_wharf_loan
+  _region: region.nine_mile_creek
 --- !u!50 &867304306
 Rigidbody2D:
   serializedVersion: 5

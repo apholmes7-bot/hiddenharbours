@@ -626,6 +626,9 @@ namespace HiddenHarbours.Core
         /// save starts with none, and its owned, unset pots are stowed on his wharf spot at the first load.
         /// </summary>
         public List<PotStackRecord> PotStacks = new();
+
+        /// <summary>v33. World poses of keyed road placements. Absent means use the scene pose.</summary>
+        public List<RoadVehicleRowDto> RoadVehicles = new();
     }
 
     /// <summary>

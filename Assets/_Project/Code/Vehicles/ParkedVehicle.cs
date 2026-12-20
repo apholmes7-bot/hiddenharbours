@@ -33,6 +33,14 @@ namespace HiddenHarbours.Vehicles
         [SerializeField] private string _cargoKey;
 
         // Existing saddle placements are loan mounts. A parked cab needs explicit permission.
+        [Tooltip("Stable world key and home region for a persistent drivable placement. Leave blank for scenery and trips.")]
+        [SerializeField] private string _instanceId;
+        [SerializeField] private string _region;
+        public string InstanceId => _instanceId;
+        private Vector3 _home;
+        private Quaternion _homeRotation;
+        private bool _hasHome;
+
         public bool PlayerMayDrive => _drivable && (_lent ||
             (_vehicle != null && _vehicle.Mesh != null && _vehicle.Mesh.IsSaddle) ||
             VehicleDeeds.IsUsable(GameServices.Save, _offerId));
@@ -149,7 +157,41 @@ namespace HiddenHarbours.Vehicles
             return VehiclePaintPick.Choose(named, vehicle.PaintSchemes, worldSeed, key);
         }
 
-        private void OnEnable() => Skin();
+        private void OnEnable()
+        {
+            Skin();
+            if (!_drivable || string.IsNullOrEmpty(_instanceId) || string.IsNullOrEmpty(_region)) return;
+            if (!_hasHome)
+            {
+                _home = transform.position;
+                _homeRotation = transform.rotation;
+                _hasHome = true;
+            }
+            EventBus.Subscribe<GameLoaded>(RestorePose);
+            EventBus.Subscribe<SaveSnapshotting>(WritePose);
+            if (GameServices.Save?.Current != null) RestorePose(default);
+        }
+
+        private void RestorePose(GameLoaded _)
+        {
+            var row = RoadVehicleRows.Find(GameServices.Save?.Current, _instanceId);
+            bool here = row != null && row.Region == _region;
+            Vector3 at = here ? new Vector3(row.X, row.Y, _home.z) : _home;
+            Quaternion angle = here ? Quaternion.Euler(0, 0, row.Bearing) : _homeRotation;
+            transform.SetPositionAndRotation(at, angle);
+            Controller.SetVehicle(_vehicle);
+            var body = GetComponent<Rigidbody2D>();
+            body.position = at;
+            body.rotation = angle.eulerAngles.z;
+            body.linearVelocity = Vector2.zero;
+            body.angularVelocity = 0;
+        }
+
+        internal void WritePose(SaveSnapshotting _)
+        {
+            Vector2 at = transform.position;
+            RoadVehicleRows.Write(GameServices.Save?.Current, _instanceId, _region, at.x, at.y, transform.eulerAngles.z);
+        }
 
         /// <summary>
         /// Install her picture (and her controller, if she is drivable). Idempotent, and safe to
@@ -310,6 +352,11 @@ namespace HiddenHarbours.Vehicles
 
         private void OnDisable()
         {
+            if (_hasHome)
+            {
+                EventBus.Unsubscribe<GameLoaded>(RestorePose);
+                EventBus.Unsubscribe<SaveSnapshotting>(WritePose);
+            }
             _seedWait = null;   // Unity stops a disabled behaviour's coroutines; OnEnable starts a fresh wait
             VehicleSkinner.Remove(gameObject);
             _rig = default;
