@@ -171,9 +171,9 @@ These 48 kHz PCM cuts use gain and end fades. Loops have 210–240 ms wrap blend
 
 | Row | Files | Source | Licence | Source intervals in seconds |
 | --- | --- | --- | --- | --- |
-| 83 | `Ambient/van-start.wav`, `Ambient/van-idle-loop.wav`, `Ambient/van-stop.wav` | [Kia Carnival 2.9 diesel, BigSoundBank 0967](https://bigsoundbank.com/big-diesel-engine-s0967.html) by Joseph SARDIN, original WAV | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 0.07–2.42, 19.55–24.870, 46.94–49.15 |
-| 84 | `Ambient/truck-shutoff.wav` | [Ford LTL 9000, Freesound 435667](https://freesound.org/people/YellowJacketStudios/sounds/435667/) by YellowJacketStudios, public HQ MP3 preview | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 81.91–85.38. Re-cut the shutdown from the original when supplied. |
-| 85 | `Ambient/petrol-pull-away.wav`, `Ambient/petrol-road-loop.wav` | [Peugeot 107, BigSoundBank 1286](https://bigsoundbank.com/car-on-a-road-s1286.html) by Joseph SARDIN, original WAV | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2.21–6.17, 35.60–40.464 |
+| 83 | `Ambient/van-start.ogg`, `Ambient/van-idle-loop.ogg`, `Ambient/van-stop.ogg` | [Kia Carnival 2.9 diesel, BigSoundBank 0967](https://bigsoundbank.com/big-diesel-engine-s0967.html) by Joseph SARDIN, original WAV | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 0.07–2.42, 19.55–24.870, 46.94–49.15 |
+| 84 | `Ambient/truck-shutoff.ogg` | [Ford LTL 9000, Freesound 435667](https://freesound.org/people/YellowJacketStudios/sounds/435667/) by YellowJacketStudios, public HQ MP3 preview | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 81.91–85.38. Re-cut the shutdown from the original when supplied. |
+| 85 | `Ambient/petrol-pull-away.ogg`, `Ambient/petrol-road-loop.ogg` | [Peugeot 107, BigSoundBank 1286](https://bigsoundbank.com/car-on-a-road-s1286.html) by Joseph SARDIN, original WAV | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2.21–6.17, 35.60–40.464 |
 
 | Source | SHA-256 |
 | --- | --- |
