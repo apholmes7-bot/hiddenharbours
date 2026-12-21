@@ -54,6 +54,10 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator Landing_IsAMeshOnBothLadderLegsAndTheWharf_ThenReturnsAboard()
         {
             EnableSkipperMeshes();
+            // Keep the fixture's working day, but give both presenters a winter reading.
+            _clock.Season = Season.HardWinter;
+            var coat = _hull.Owner.Skipper.WinterOutfit;
+            Assert.IsNotNull(coat);
             Assert.IsTrue(_boats.TryBind(_def, _hull));
             yield return At(_today.ReturnSeconds + 5.0);
             var plan = _boats.LandingOf(_def.Id);
@@ -65,6 +69,9 @@ namespace HiddenHarbours.Tests.PlayMode
             AssertDeckStancePose(aboard);
 
             double up = plan.StartSeconds + 2 * _def.DeckWalkSeconds + _def.CrateLiftSeconds + _def.CrateSetDownSeconds;
+            yield return At(up - _def.CrateSetDownSeconds / 2);
+            AssertMesh(aboard, "crateSetDown", false);
+            Assert.AreSame(coat, aboard.Figure.Attire);
             double down = plan.EndSeconds - _def.DeckWalkSeconds - _def.LadderSeconds;
             foreach (double start in new[] { up, down })
             {
@@ -74,6 +81,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     yield return At(t);
                     var moment = plan.MomentAt(t);
                     Assert.IsTrue(moment.OnLadder);
+                    Assert.AreSame(coat, ashore.AshoreFigure.Attire);
                     Assert.IsFalse(walk.InHands.enabled);
                     Assert.IsFalse(_boats.DeckOf(_def.Id).InHand.enabled);
                     Assert.AreEqual(start == up, walk.AtLadderTop.enabled);
@@ -120,10 +128,12 @@ namespace HiddenHarbours.Tests.PlayMode
 
             yield return At(up + _def.LadderSeconds + _def.CrateLiftSeconds / 2);
             AssertMesh(ashore, "crateLift", true);
+            Assert.AreSame(coat, ashore.AshoreFigure.Attire);
             Assert.IsFalse(walk.AtLadderTop.enabled);
             Assert.IsTrue(walk.InHands.enabled);
             yield return At(up + _def.LadderSeconds + _def.CrateLiftSeconds + 1.0);
             AssertMesh(ashore, "carryCrateWalk", true);
+            Assert.AreSame(coat, ashore.AshoreFigure.Attire);
             Assert.That(walk.FigureCharacter.Speed, Is.EqualTo(_def.LandingWalkSpeed).Within(0.001f));
             Assert.IsTrue(walk.InHands.enabled);
             Assert.AreSame(NpcPotDeck.CrateFacing(_def, walk.FigureCharacter.HeadingDegrees), walk.InHands.sprite);

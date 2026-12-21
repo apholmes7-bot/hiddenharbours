@@ -75,6 +75,28 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(NpcPotBoats.Instance != null && NpcPotBoats.Instance.IsBound(DefId), "she was not bound in the real scene");
             NpcPotBoats boats = NpcPotBoats.Instance;
 
+            bool winter = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-winterSequence") >= 0;
+            if (winter)
+            {
+                // Yvette normally stays in port in winter. Stage a working day on a private
+                // copy so both presenters still read the actual calendar and local rain.
+                boats.Unbind(DefId);
+                def = _stage.Track(Object.Instantiate(def));
+                def.Season = null;
+                Assert.IsTrue(boats.TryBind(def, hull));
+                int days = GameServices.DaysPerSeason;
+                int first = ((int)Season.HardWinter * days - GameServices.Config.StartDayOfYear + 4 * days) % (4 * days);
+                for (int d = first; d < first + days; d++)
+                {
+                    today = NpcPotDay.Build(def, GameServices.Environment.WorldSeed, d, day);
+                    clock.SeekTo(today.ReturnSeconds + 5);
+                    yield return Settle();
+                    if (VisibleRain.Intensity01 <= 0 && boats.LandingOf(DefId).HasLanding) break;
+                }
+                Assert.AreEqual(Season.HardWinter, clock.Season);
+                Assert.AreEqual(0f, VisibleRain.Intensity01);
+            }
+
             clock.SeekTo(today.ReturnSeconds + 5);
             yield return _stage.FrameOn(def.LandingRoute[0]);
             var camera = _stage.Camera;
@@ -85,6 +107,40 @@ namespace HiddenHarbours.Tests.PlayMode
             var walk = boats.LandingWalkOf(DefId);
             var skipper = hull.GetComponentInChildren<IsoCharacterSprite>(true);
             var presenter = skipper.GetComponent<CharacterFigurePresenter>();
+            if (winter)
+            {
+                var coat = hull.Owner.Skipper.WinterOutfit;
+                Assert.IsNotNull(coat);
+                var sea = new AshoreFigurePlatePlayTests.MovePlateSea { Source = GameServices.Environment, Water = PlateLevels[0] };
+                GameServices.Environment = sea;
+                try
+                {
+                    double start = Find(plan, NpcLandingStep.Climbing, true);
+                    int index = 0;
+                    // Shot times relative to first grip: approach, set, grip, rungs, step off, lift and leave.
+                    foreach (double offset in new[] { -3.5, -2.25, 0.45, 1.7, 3.4, 5.15, 6.5, 7.8, 10.4 })
+                    {
+                        double t = start + offset;
+                        clock.SeekTo(t);
+                        yield return Settle();
+                        var at = plan.MomentAt(t);
+                        var who = at.Ashore ? walk.FigureCharacter.GetComponent<CharacterFigurePresenter>() : presenter;
+                        Assert.IsTrue(who.DrawsInsteadOfSprite, who.NotDrawingReason);
+                        Assert.AreSame(coat, (at.Ashore ? who.AshoreFigure : who.Figure).Attire, at.Step.ToString());
+                        if (at.OnLadder)
+                        {
+                            Assert.IsTrue(walk.CrossingStage.HasValue);
+                            Assert.IsFalse(boats.DeckOf(DefId).InHand.enabled);
+                            Assert.IsFalse(walk.InHands.enabled);
+                            Assert.IsTrue(walk.AtLadderTop.enabled);
+                        }
+                        Debug.Log($"[sequence] {offset} {at.Step} {walk.CrossingStage} {walk.InHands.enabled} {walk.AtLadderTop.enabled}");
+                        Grab("Yvette", index++, at.Ashore ? walk.Position : (Vector2)skipper.transform.position, who, true);
+                    }
+                }
+                finally { GameServices.Environment = sea.Source; }
+                yield break;
+            }
             if (WashboardPlate)
             {
                 var sea = new AshoreFigurePlatePlayTests.MovePlateSea { Source = GameServices.Environment };

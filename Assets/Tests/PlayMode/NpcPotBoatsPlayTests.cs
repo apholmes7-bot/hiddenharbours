@@ -48,7 +48,7 @@ namespace HiddenHarbours.Tests.PlayMode
             public bool IsPaused { get; set; } = true;
             public float TimeScale { get; set; }
             public int DayIndex => (int)System.Math.Floor(T / Day);
-            public Season Season => Season.EarlySpring;
+            public Season Season { get; set; } = Season.EarlySpring;
             public int Year => 1;
             public int DayOfSeason => 1;
             public Weekday Weekday => Weekday.Monday;
