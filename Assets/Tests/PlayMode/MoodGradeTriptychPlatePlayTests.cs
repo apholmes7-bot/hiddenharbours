@@ -216,6 +216,14 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             RequireAGraphicsDevice();
             yield return LoadRegion(StPeters);
+            // The opening follows a moving subject. Pin both colour comparisons
+            // to the landing deck, as the creek comparison pins its dock zone.
+            var deck = GameObject.Find("WharfPass2Deck");
+            Assert.IsNotNull(deck, "the St Peters plate needs the authored landing deck");
+            var follow = Object.FindFirstObjectByType<CameraFollow>();
+            Assert.IsNotNull(follow);
+            follow.Target = deck.transform;
+            follow.Smooth = 1000f;
             yield return OpenTheLens();
 
             yield return Triptych("plate-1-stpeters-2300", StPeters, 23.0f, intro: false);
