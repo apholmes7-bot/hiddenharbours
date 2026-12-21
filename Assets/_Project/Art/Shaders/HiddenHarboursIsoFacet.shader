@@ -267,6 +267,7 @@ Shader "HiddenHarbours/IsoFacet"
             // never a mesh edit, never a second draw call. A v9 def baked before the face writes
             // _HHFigureFaceParams.y = 0, _HHFigureHead.w = 0 and _HHFigureInkOn = 0, and this variant
             // then draws exactly the program above it did.
+            float2 _HHFigurePaletteRows; // normal and dark band starts, zero on private ramps
             float4 _HHFigureFace;           // per draw: (eyes, brows, mouth, 0) — the group each slot shows
             float4 _HHFigureHead;           // per draw: the head's mid point, figure frame; w = 1 while it snaps
             float4 _HHFigureFaceMinT;       // the cull by role: (near, far, side, mouth)
@@ -792,13 +793,13 @@ Shader "HiddenHarbours/IsoFacet"
                 o.dark  = float4(hhInterior ? _DarkRampTexInterior.Load(int3(idx, m, 0)).rgb
                                             : _DarkRampTex.Load(int3(idx, m, 0)).rgb, 1.0);
 #elif defined(HH_FIGURE)
-                o.facet = float4(_RampTex.Load(int3(idx, m, 0)).rgb, hullId);
+                o.facet = float4(_RampTex.Load(int3(idx, m + (int)_HHFigurePaletteRows.x, 0)).rgb, hullId);
                 // THE INK FLAG. While rig 9's ink is live the renderer binds the one-step-down ramp
                 // here (paint's "stp[i]--") and this alpha reads 0, which is how the resolve knows the
                 // pixel is a figure's and inks it by the rig's rules. Every hull writes 1, as before.
                 // A figure inked without its keyline ring (rig 10, K4) reads 0.25: the resolve gives
                 // it the figure's edge and no ring.
-                o.dark  = float4(_DarkRampTex.Load(int3(idx, m, 0)).rgb, 1.0 - _HHFigureInkOn);
+                o.dark  = float4(_DarkRampTex.Load(int3(idx, m + (int)_HHFigurePaletteRows.y, 0)).rgb, 1.0 - _HHFigureInkOn);
                 // THE SEA ON HIM, its look: under the line tinted and dimmed toward the sea, and a pale
                 // foam band fading up from the line. Colour only; the alpha ids are untouched.
                 if (_HHFigureWater.x > 0.5)

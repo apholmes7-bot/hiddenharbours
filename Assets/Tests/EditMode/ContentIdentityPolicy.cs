@@ -92,6 +92,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Core.CharacterRampsDef", new[] { "ramps" } },
             { "HiddenHarbours.Core.CharacterReachDef", new[] { "reach" } },
             { "HiddenHarbours.Core.CharacterRigContractDef", new[] { "contract" } },
+            { "HiddenHarbours.Core.CharacterAttireDef", new[] { "attire" } },
             { "HiddenHarbours.Core.CharacterSkinDef", new[] { "charskin" } },
             { "HiddenHarbours.Core.CharacterVisualDef", new[] { "visual" } },
             { "HiddenHarbours.Core.CharacterWardrobeDef", new[] { "wardrobe" } },
