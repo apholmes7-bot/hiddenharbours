@@ -38,37 +38,12 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <see cref="LiveKit"/> says which.</summary>
         public static bool LiveRigIsV9 => LiveKit != null;
 
-        /// <summary>
-        /// Compose one preset's skin def from rig 9, without touching the AssetDatabase. The bind
-        /// mesh is EVERY face with every face group (<see cref="CharacterSkinExtractor.FaceMeshJs9"/>,
-        /// since character PR 2a), each face carrying its group, its cull role and its head flag in
-        /// UV1; every clip rig 9 ships is baked under its (anim, carry) key with its face track and
-        /// its tool track; the materials are the ones that mesh paints, each with its own gain, bias
-        /// and tone window, and the bake refuses a figure over <see cref="CharacterSkinDef.MaxMaterials"/>
-        /// for <see cref="ToneRule.V9"/> rather than dropping the tail. The blink, the look, the face
-        /// thresholds, the head snap, the edge and the keyline mix are read off the rig (the blink and
-        /// the look checked against the committed sidecar), and the finished def is painted against
-        /// rig 9's own render (<see cref="CharacterSkinInk9"/>) and the match recorded.
-        ///
-        /// <para>The host says which rig (<see cref="CharacterSkinExtractor.KitOf"/>): rig 9 unless it was
-        /// loaded with <see cref="CharacterRigKit.Rig10"/>. A rig 10 def also carries the face as point
-        /// marks (each mark's turn band in UV1.w, its flags and the faces' smooth normals in UV2, the two
-        /// mark floors on the def), no role thresholds (rig 10 culls its face by the marks' own
-        /// <c>az</c>), and <see cref="CharacterSkinDef.KeylineDefault"/> off: rig 10 draws no keyline
-        /// unless asked (K4).</para>
-        /// </summary>
-        public static SkinBake ComposeV9(IRigScriptHost host, string preset,
-                                         CharacterSkinDef target = null,
-                                         Action<string, float> progress = null)
+        // Weather variants reuse the full pose library on the ordinary def.
+        static (RigBone[], string[], RigSkinning, List<RigMaterial9>, RigMeshData,
+                CharacterSkinExtractor.FaceThresholds9, RigMeshBuild)
+            BindV9(IRigScriptHost host, string preset, Action<string, float> progress)
         {
-            if (host == null) throw new ArgumentNullException(nameof(host));
-            if (string.IsNullOrEmpty(preset)) throw new ArgumentNullException(nameof(preset));
-            var sw = Stopwatch.StartNew();
-
-            CharacterSkinExtractor.Load9(host);
             CharacterRigKit kit = CharacterSkinExtractor.KitOf(host);
-            CharacterSkinExtractor.AssertPreset9(host, preset);
-            Debug.Log($"[char-skin] census — {CharacterSkinExtractor.Census9(host, preset)}");
             double tol = CharacterSkinExtractor.GateTolerance9(host);
             string g = kit.GlobalName;
 
@@ -110,6 +85,66 @@ namespace HiddenHarbours.Tools.RigBaking
                     $"{skin.CornerCount} skinned corners. The weights would be attached to the " +
                     "wrong vertices — every one of them, by a different amount.");
             AttachSkin(built.Mesh, skin, rigBones);
+            return (rigBones, faceGroups, skin, mats, bind, thresholds, built);
+        }
+
+        static CharacterSkinDef.Material[] RampsV9(List<RigMaterial9> mats)
+        {
+            var ramps = new CharacterSkinDef.Material[mats.Count];
+            for (int m = 0; m < mats.Count; m++)
+            {
+                RigMaterial9 src = mats[m];
+                ramps[m] = src.Fixed
+                    ? new CharacterSkinDef.Material
+                    {
+                        Name = src.Name, Colors = src.Ramp, Offset = 0, Gain = 1f, Bias = 0f,
+                        OrderedDither = false, FixedIndex = -1, ToneLo = 0, ToneHi = 0,
+                    }
+                    : new CharacterSkinDef.Material
+                    {
+                        Name = src.Name, Colors = src.Ramp, Offset = src.Off,
+                        Gain = (float)src.Gain, Bias = (float)src.Bias,
+                        OrderedDither = false, FixedIndex = -1, ToneLo = src.Lo, ToneHi = src.Hi,
+                    };
+            }
+            return ramps;
+        }
+
+        /// <summary>
+        /// Compose one preset's skin def from rig 9, without touching the AssetDatabase. The bind
+        /// mesh is EVERY face with every face group (<see cref="CharacterSkinExtractor.FaceMeshJs9"/>,
+        /// since character PR 2a), each face carrying its group, its cull role and its head flag in
+        /// UV1; every clip rig 9 ships is baked under its (anim, carry) key with its face track and
+        /// its tool track; the materials are the ones that mesh paints, each with its own gain, bias
+        /// and tone window, and the bake refuses a figure over <see cref="CharacterSkinDef.MaxMaterials"/>
+        /// for <see cref="ToneRule.V9"/> rather than dropping the tail. The blink, the look, the face
+        /// thresholds, the head snap, the edge and the keyline mix are read off the rig (the blink and
+        /// the look checked against the committed sidecar), and the finished def is painted against
+        /// rig 9's own render (<see cref="CharacterSkinInk9"/>) and the match recorded.
+        ///
+        /// <para>The host says which rig (<see cref="CharacterSkinExtractor.KitOf"/>): rig 9 unless it was
+        /// loaded with <see cref="CharacterRigKit.Rig10"/>. A rig 10 def also carries the face as point
+        /// marks (each mark's turn band in UV1.w, its flags and the faces' smooth normals in UV2, the two
+        /// mark floors on the def), no role thresholds (rig 10 culls its face by the marks' own
+        /// <c>az</c>), and <see cref="CharacterSkinDef.KeylineDefault"/> off: rig 10 draws no keyline
+        /// unless asked (K4).</para>
+        /// </summary>
+        public static SkinBake ComposeV9(IRigScriptHost host, string preset,
+                                         CharacterSkinDef target = null,
+                                         Action<string, float> progress = null)
+        {
+            if (host == null) throw new ArgumentNullException(nameof(host));
+            if (string.IsNullOrEmpty(preset)) throw new ArgumentNullException(nameof(preset));
+            var sw = Stopwatch.StartNew();
+
+            CharacterSkinExtractor.Load9(host);
+            CharacterRigKit kit = CharacterSkinExtractor.KitOf(host);
+            CharacterSkinExtractor.AssertPreset9(host, preset);
+            Debug.Log($"[char-skin] census — {CharacterSkinExtractor.Census9(host, preset)}");
+            double tol = CharacterSkinExtractor.GateTolerance9(host);
+            string g = kit.GlobalName;
+
+            var (rigBones, faceGroups, skin, mats, bind, thresholds, built) = BindV9(host, preset, progress);
 
             string[] clipNames = CharacterSkinExtractor.ClipNames9(host);
             var packed = new HashSet<string>(StringComparer.Ordinal);
@@ -219,23 +254,7 @@ namespace HiddenHarbours.Tools.RigBaking
             for (int x = 0; x < 4; x++)
                 for (int y = 0; y < 4; y++)
                     def.Bayer16[x * 4 + y] = (float)bind.Bayer[x, y];
-            def.Materials = new CharacterSkinDef.Material[mats.Count];
-            for (int m = 0; m < mats.Count; m++)
-            {
-                RigMaterial9 src = mats[m];
-                def.Materials[m] = src.Fixed
-                    ? new CharacterSkinDef.Material
-                    {
-                        Name = src.Name, Colors = src.Ramp, Offset = 0, Gain = 1f, Bias = 0f,
-                        OrderedDither = false, FixedIndex = -1, ToneLo = 0, ToneHi = 0,
-                    }
-                    : new CharacterSkinDef.Material
-                    {
-                        Name = src.Name, Colors = src.Ramp, Offset = src.Off,
-                        Gain = (float)src.Gain, Bias = (float)src.Bias,
-                        OrderedDither = false, FixedIndex = -1, ToneLo = src.Lo, ToneHi = src.Hi,
-                    };
-            }
+            def.Materials = RampsV9(mats);
             def.Bones = new CharacterSkinDef.Bone[rigBones.Length];
             for (int b = 0; b < rigBones.Length; b++)
                 def.Bones[b] = new CharacterSkinDef.Bone

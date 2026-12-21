@@ -499,6 +499,9 @@ namespace HiddenHarbours.Core
                  "into describing two different characters. Leave it empty and the mesh path is simply " +
                  "not available for this character — no error, no placeholder, the sheets draw.")]
         public CharacterSkinDef Skin;
+        [Tooltip("Optional rig-matched outdoor meshes. Skin remains the ordinary indoor outfit.")]
+        public CharacterAttireDef WinterOutfit;
+        public CharacterAttireDef RainOutfit;
 
         [Header("Rowing (how this character pulls an oar when the game rows for them)")]
         [Tooltip("This character's RowingStyleDef when the game puts them at the oars. Empty = " +

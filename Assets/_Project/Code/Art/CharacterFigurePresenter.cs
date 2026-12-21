@@ -147,6 +147,8 @@ namespace HiddenHarbours.Art
         // Ashore (amendment 2026-09-27): a figure of her own under her sprite, and the latch that keeps a
         // refused id from being asked for again every frame. Her phase key is _keyHash above.
         private IsoCharacterFigureRenderer _ashoreFigure;
+        private bool _dressedIndoors;
+        private readonly Plane[] _attireFrustum = new Plane[6];
         private CharacterSkinDef _ashoreConfigured;
         private string _ashoreStateKey;
         private double _ashoreStateStartSeconds;
@@ -510,6 +512,7 @@ namespace HiddenHarbours.Art
                 life.Rowing = true;
                 life.Row = row;
             }
+            _figure.Dress(WeatherAttire.Choose(false, stand as IAttireWeather));
             if (!_figure.SetPose(stateKey, frame, life))
             {
                 _refusalKey = stateKey;
@@ -723,6 +726,7 @@ namespace HiddenHarbours.Art
             if (stand is ICharacterFigureClipPropStand station && config != null && config.MeshHandToolInHand)
                 station.TryGetClipPropSurface(out life.PropSurface);
             BlendBeatClipChange(inBeat, stateKey, now, config, ref life);
+            DressAshore(stand);
             if (!_ashoreFigure.SetPose(stateKey, frame, life))
             {
                 _refusalKey = stateKey;
@@ -766,6 +770,28 @@ namespace HiddenHarbours.Art
             _hidSprite = true;
             DrawsInsteadOfSprite = true;
             _refusal = Refusal.None;
+        }
+
+        private void DressAshore(ICharacterFigureStand stand)
+        {
+            bool indoors = stand is IFigureShelter shelter && shelter.Indoors;
+            // Crossing a threshold doesn't guarantee cover: the player can follow through
+            // an open door. Keep the last drawn outfit until a hidden frame or the entire
+            // overlay (including the head and coat at the screen edge) leaves the game view.
+            if (_ashoreFigure.Visible && indoors != _dressedIndoors)
+            {
+                Camera camera = Camera.main;
+                if (camera != null)
+                {
+                    GeometryUtility.CalculateFrustumPlanes(camera, _attireFrustum);
+                    if (GeometryUtility.TestPlanesAABB(_attireFrustum, _ashoreFigure.AshoreOverlay.bounds))
+                        return;
+                }
+            }
+
+            // Re-read both inputs on reveal. A return trip can cancel a pending change.
+            _dressedIndoors = indoors;
+            _ashoreFigure.Dress(WeatherAttire.Choose(indoors, stand as IAttireWeather));
         }
 
         /// <summary>
@@ -1043,6 +1069,7 @@ namespace HiddenHarbours.Art
             try
             {
                 figure.Configure(skin);
+                figure.PrepareOutfits(_stand.FigureCharacter.Visual);
             }
             catch (Exception e)
             {
@@ -1126,6 +1153,7 @@ namespace HiddenHarbours.Art
             try
             {
                 figure.Configure(skin);
+                figure.PrepareOutfits(_stand.FigureCharacter.Visual);
             }
             catch (Exception e)
             {
