@@ -15,6 +15,8 @@ namespace HiddenHarbours.Art
         /// (materialId, faceBias b, depthBias db, 0)).</summary>
         public Mesh Mesh;
         public bool ReceivesWaterCaustics;
+        public bool SnowOnRoof;
+        public bool SnowAtBerth;
         /// <summary>Her door leaf shut and open, in <see cref="Mesh"/>'s layout
         /// (<see cref="HiddenHarbours.Core.HullMeshDef.DoorLeafClosed"/>). Both null on a hull with no
         /// split leaf, and then nothing is drawn beside the hull mesh.</summary>
@@ -123,6 +125,8 @@ namespace HiddenHarbours.Art
         [SerializeField] private float _ridePixels;
 
         private IsoFacetHullSetup _setup;
+        private IVesselWay _snowVessel;
+        private static readonly int SnowSurface = Shader.PropertyToID("_SnowSurface");
         private Material _facetMaterial;
         private Material _overlayMaterial;
         private Texture2D _rampTex;
@@ -701,6 +705,7 @@ namespace HiddenHarbours.Art
 
             ReleaseOwned();
             _setup = setup;
+            _snowVessel = setup.SnowAtBerth ? GetComponentInParent<IVesselWay>() : null;
             _causticVertices = setup.ReceivesWaterCaustics ? setup.Mesh.vertices : null;
             _footprintRadiusMeters = DisplacedWaterMath.FootprintRadiusMeters(
                 setup.CellW, setup.PxPerMetre);
@@ -1281,6 +1286,8 @@ namespace HiddenHarbours.Art
             _props.SetVector(IsoFacetShaderIds.HullShear, depthShear);
             // Written unconditionally, the 0 included, so a re-used block never carries one hull's cut.
             _props.SetVector(IsoFacetShaderIds.HullFlatSeaCut, FlatSeaCutPlane);
+            bool exposed = _setup.SnowOnRoof || _snowVessel?.Way == VesselWay.Moored;
+            _props.SetFloat(SnowSurface, exposed ? 1f : 0f);
             _props.SetFloat(IsoFacetShaderIds.HullId, _hullId / 255f);
             _props.SetFloat(IsoFacetShaderIds.HullIdFore, _foreHullId / 255f);
             _props.SetFloat(IsoFacetShaderIds.HullIdForeSpan, DeckOccupantSlots);

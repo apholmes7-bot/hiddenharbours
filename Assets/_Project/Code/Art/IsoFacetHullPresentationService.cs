@@ -517,6 +517,7 @@ namespace HiddenHarbours.Art
 
             return new IsoFacetHullSetup
             {
+                SnowAtBerth = true,
                 Mesh = def.Mesh,
                 // A pair or nothing: a half-baked def must not draw one pose and never the other.
                 ReceivesWaterCaustics = def.RestingDraftMeters > 0,

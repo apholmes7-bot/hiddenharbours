@@ -315,6 +315,20 @@ Shader "HiddenHarbours/TerrainSplat"
             float4 _SunDir;
             float  _SunElevation;
             float  _ShadowStrength;
+            // Hash integer texels directly. Multiplying large world coordinates
+            // by a fractional constant loses the low bits near the creek.
+            float SnowGrain(float2 pixel)
+            {
+                uint2 p = asuint(int2(pixel));
+                uint h = (p.x * 374761393u + p.y * 668265263u);
+                h = (h ^ (h >> 13)) * 1274126177u;
+                return (h >> 8) * (1.0 / 16777216.0);
+            }
+            TEXTURE2D(_SnowBanks);
+            float4 _SnowBankRect;
+            float _FoliageSnow;
+            float4 _WindWorld;
+            float4 _SnowDusk, _SnowCoast, _SnowGround, _SnowShade, _SnowMiddle, _SnowLight;
 
             // (W4-4a) The UNDERWATER CLIP's two globals, outside UnityPerMaterial like the sun's: the
             // sea's drawn coverage in this camera (IsoFacetHullFeature's displaced-water target, alpha 1
@@ -487,6 +501,9 @@ Shader "HiddenHarbours/TerrainSplat"
                 float w[HH_MAT_COUNT], intensity[HH_MAT_COUNT];
                 float2 suv = TSA_WarpUV(wpx, uv);
                 TSA_GroundWeights(wp, wpx, suv, e, w, intensity);
+                // Keep the continuous track edge before pixel-true blending chooses a
+                // material. Snow must not alternate with bare mud inside a worn path.
+                float track = w[7] + w[19] + w[20];
                 float4 shoreAddresses[5];
                 // seat ruling s15, 11-07: physical protection on a wall's strand;
                 // the S11 procedural foot exclusion elsewhere, including fixtures without walls.
@@ -643,6 +660,60 @@ Shader "HiddenHarbours/TerrainSplat"
                 [branch]
                 if (_RoadLoaded > 0.5)
                     col = RF4Over(col, wp, TerrainSky());
+
+                // Snow stays under the road, on exposed ground above spring high water.
+                // The margin may move inland, never seaward.
+                [branch] if (!RF4Covered && _FoliageSnow > 0 && e > _SnowCoast.x)
+                {
+                    float2 px = floor(wp * ppm);
+                    float fleck = SnowGrain(px);
+                    float chip = SnowGrain(floor(px / 3));
+                    float bank = TSA_VNoise(wpx * _SnowCoast.z * 5.0, 41.0);
+                    float field = w[0] + w[1] + w[8] + w[9] + w[12] + w[18];
+                    float eligible = field + w[2] * _SnowGround.x + (w[3] + w[5] + w[11]) * _SnowGround.y;
+                    float crumble = .22 * (chip - .5) + .15 * (fleck - .5);
+                    float winter = saturate(4 * _FoliageSnow);
+                    float melt = 1 - smoothstep(.38,.95,_FoliageSnow);
+                    // Winter stubble keeps the native ground's grain. A surviving
+                    // bank favours lee sides, hedges and local depressions.
+                    float value = dot(col,float3(.26,.62,.12));
+                    col = lerp(col, value * float3(1.32,1.03,.62), winter * saturate(field));
+                    float threshold = .65 * bank + .35 * chip + crumble * .25;
+                    [branch] if (melt > 0)
+                    {
+                        float2 bankUV = (wp - _SnowBankRect.xy) * _SnowBankRect.zw;
+                        float shelter = _SnowBankRect.z > 0 ?
+                            SAMPLE_TEXTURE2D_LOD(_SnowBanks, sampler_LinearClamp, bankUV, 0).r : 0;
+                        float2 d = 1.5 / max(_HeightWorldSize.xy, float2(.01,.01));
+                        float ne = SAMPLE_TEXTURE2D_LOD(_HeightTex, sampler_HeightTex, uv + d, 0).r;
+                        float sw = SAMPLE_TEXTURE2D_LOD(_HeightTex, sampler_HeightTex, uv - d, 0).r;
+                        float se = SAMPLE_TEXTURE2D_LOD(_HeightTex, sampler_HeightTex, uv + float2(d.x,-d.y), 0).r;
+                        float nw = SAMPLE_TEXTURE2D_LOD(_HeightTex, sampler_HeightTex, uv - float2(d.x,-d.y), 0).r;
+                        float mean = (ne + sw + se + nw) * .25;
+                        float hollow = saturate((mean-r)*(_HeightMax-_HeightMin)*3);
+                        float bankScale = TSA_VNoise(wpx*_SnowCoast.z,37);
+                        float island = .32*bankScale + .48*bank + .20*chip + .22*crumble;
+                        threshold = lerp(threshold, max(.025,island + .04 - .48*shelter - .25*hollow), melt);
+                    }
+                    if (e > _SnowCoast.x + _SnowCoast.y * saturate(bank + crumble))
+                    {
+                        if (track >= _SnowGround.z + crumble)
+                            col *= lerp(float3(1,1,1), float3(0.49,0.57,0.65) * (1-.23*melt), winter);
+                        else if (eligible * _FoliageSnow > threshold)
+                        {
+                            // Eight compass bearings, locked to world texels so wind
+                            // shifts cannot slide the drift marks across the ground.
+                            float2 wind = _WindWorld.xy;
+                            float2 axis = sign(wind) * step(.414 * abs(wind.yx), abs(wind));
+                            if (dot(axis,axis) < .5) axis = float2(1,0);
+                            float2 drift = float2(dot(px,axis),dot(px,float2(-axis.y,axis.x)));
+                            float driftMark = SnowGrain(floor(drift / float2(9,1)));
+                            float3 snow = fleck < .003 ? _SnowShade.rgb :
+                                driftMark < .012 && fleck < .84 ? _SnowMiddle.rgb : _SnowLight.rgb;
+                            col = snow * lerp(_SnowDusk.rgb, float3(1,1,1), saturate(1 + 5 * _SunElevation));
+                        }
+                    }
+                }
 
                 // THE LEDGE CALM (owner 11 27): the shelf, talus and ledge rock at a cliff's foot lose some of
                 // their colour and spread, so the face over them reads as the wall and they as the floor. A

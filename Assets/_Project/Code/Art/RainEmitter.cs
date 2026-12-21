@@ -86,6 +86,19 @@ namespace HiddenHarbours.Art
         // ==== self-install =================================================================================
 
         private static bool _installed;
+        private SortingGroup _group;
+        private Sprite _flake;
+        private SpriteRenderer _veil;
+#if UNITY_EDITOR
+        public static SnowKind? PreviewKind { get; set; }
+        public SnowKind CurrentKind { get; private set; }
+        public int FlakeCount => _snowCount;
+#endif
+        private int _snowCount;
+        private Vector2 _lastCenter;
+        private float _snowTime;
+        private readonly Vector3[] _pools = new Vector3[LampPoolSystem.MaxFaceLamps];
+        private readonly Color[] _colours = new Color[LampPoolSystem.MaxFaceLamps];
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Install()
@@ -103,8 +116,8 @@ namespace HiddenHarbours.Art
             _sprite = BuildRainStreak("Rain.Streak", 4, 16, 32);
             // "Sort as 2D": make the sprite pool sort by sortingOrder against 2D content instead of falling back
             // to world-z, so the rain reliably reads in front of the water mesh (the #134 quirk).
-            var group = gameObject.AddComponent<SortingGroup>();
-            group.sortingOrder = _sortingOrder;
+            _group = gameObject.AddComponent<SortingGroup>();
+            _group.sortingOrder = _sortingOrder;
             BuildPool();
         }
 
@@ -116,9 +129,16 @@ namespace HiddenHarbours.Art
         private void BuildPool()
         {
             int n = Mathf.Max(1, _config.MaxDrops);
-            _pool = new Drop[n];
-            _renderers = new SpriteRenderer[n];
-            for (int i = 0; i < n; i++)
+            GrowPool(n);
+        }
+
+        private void GrowPool(int n)
+        {
+            int start = _pool?.Length ?? 0;
+            if (start >= n) return;
+            System.Array.Resize(ref _pool, n);
+            System.Array.Resize(ref _renderers, n);
+            for (int i = start; i < n; i++)
             {
                 var go = new GameObject("drop");
                 go.transform.SetParent(transform, false);
@@ -142,7 +162,13 @@ namespace HiddenHarbours.Art
         private void Tick(float dt)
         {
             Camera cam = AmbientGlobals.ResolveCamera();
-            if (cam == null) { HideAll(); VisibleRain.Report(0f); return; }
+            if (cam == null)
+            {
+                if (_snowCount > 0) ClearSnow();
+                else HideAll();
+                VisibleRain.Report(0f);
+                return;
+            }
             Vector2 center = cam.transform.position;
 
             // --- shared signals (read-only) ---
@@ -168,8 +194,23 @@ namespace HiddenHarbours.Art
                 _config.VisOnset, _config.VisFull, _config.SeaOnset);
             // An authored local squall brings rain of its own, and heavier streaks with it (Core's
             // LocalWeather; the surface rings ask the same question, so drops and rings stay one rain).
-            intensity = LocalWeather.Rain(intensity);
+            intensity = LocalWeather.Precipitation(intensity);
             // What is drawn is what is heard: the Audio module's rain beds read this through Core.
+            var snow = GameServices.SnowToday;
+            var look = GameServices.Config != null ? GameServices.Config.Snowfall : SnowfallSettings.Default;
+            var kind = AmbientParticleMath.SnowMode(snow, intensity, windMs.magnitude, look);
+#if UNITY_EDITOR
+            kind = PreviewKind ?? kind;
+            CurrentKind = kind;
+#endif
+            if (kind != SnowKind.None)
+            {
+                VisibleRain.Report(0f);
+                TickSnow(cam, windMs, kind, look, dt);
+                return;
+            }
+            if (_snowCount > 0) ClearSnow();
+            intensity = LocalWeather.LiquidRain(intensity, snow, look);
             VisibleRain.Report(intensity);
             Vector2 streak = LocalWeather.RainStreakScale;
 
@@ -189,7 +230,7 @@ namespace HiddenHarbours.Art
             // Rotate the streak sprite to lie along its travel so it reads as a slanted streak, not a tilted bar.
             float slantDeg = Mathf.Atan2(vel.x, -vel.y) * Mathf.Rad2Deg;   // 0 = straight down
 
-            for (int i = 0; i < _pool.Length; i++)
+            for (int i = 0; i < _config.MaxDrops; i++)
             {
                 ref Drop d = ref _pool[i];
                 var sr = _renderers[i];
@@ -219,10 +260,126 @@ namespace HiddenHarbours.Art
             }
         }
 
+        private void ClearSnow()
+        {
+            HideAll();
+            _veil.enabled = false;
+            _group.sortingOrder = _sortingOrder;
+            for (int i = 0; i < _config.MaxDrops; i++) _renderers[i].sprite = _sprite;
+            System.Array.Clear(_pool, 0, _pool.Length);
+            _snowCount = 0;
+        }
+
+        private void TickSnow(Camera camera, Vector2 wind, SnowKind kind, in SnowfallSettings look, float dt)
+        {
+            bool storm = kind == SnowKind.Blizzard;
+            bool blowing = storm || kind == SnowKind.Blowing;
+            int limit = Application.isMobilePlatform ? look.MobileFlakes : look.DesktopFlakes;
+            float fraction = storm ? 1 : kind == SnowKind.Flurries ? look.FlurryDensity : look.SteadyDensity;
+            int count = Mathf.Max(1, Mathf.RoundToInt(limit * Mathf.Clamp01(fraction)));
+            if (_flake == null)
+            {
+                _flake = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), Vector2.one * 0.5f,
+                    1, 0, SpriteMeshType.FullRect);
+                _veil = new GameObject("Snow veil").AddComponent<SpriteRenderer>();
+                _veil.transform.SetParent(transform, false);
+                _veil.sprite = _flake;
+                _veil.sortingOrder = _sortingOrder - 1;
+            }
+            Vector2 center = camera.transform.position;
+            Vector2 span = new Vector2(camera.aspect, 1) * (2 * camera.orthographicSize);
+            _veil.enabled = storm;
+            if (storm)
+            {
+                _veil.transform.position = new Vector3(center.x, center.y, -_cameraZOffset);
+                _veil.transform.localScale = new Vector3(span.x, span.y, 1);
+                Color veil = Color.Lerp(look.NightFlake, look.DayFlake, AmbientGlobals.Brightness);
+                veil.a = look.VeilOpacity;
+                _veil.color = veil;
+            }
+            if (_snowCount != count)
+            {
+                if (_snowCount == 0)
+                {
+                    HideAll();
+                    // The flakes take their own moon and lamp light. A second world
+                    // multiply would turn them into dark flecks against a lit wall.
+                    _group.sortingOrder = SortingBands.SunShade + 1;
+                }
+                GrowPool(Mathf.Max(1, limit));
+                for (int i = count; i < _snowCount; i++) _renderers[i].gameObject.SetActive(false);
+                for (int i = _snowCount; i < count; i++)
+                {
+                    ref Drop flake = ref _pool[i];
+                    flake.Seed = AmbientParticleMath.Hash01(i, 89);
+                    flake.Size = AmbientParticleMath.Hash01(i, 57);
+                    flake.Pos = new Vector2(AmbientParticleMath.Hash01(i, 13), AmbientParticleMath.Hash01(i, 31));
+                    _renderers[i].sprite = _flake;
+                    _renderers[i].gameObject.SetActive(true);
+                }
+                if (_snowCount == 0) _lastCenter = center;
+                _snowCount = count;
+            }
+
+            // Wrap in camera space but subtract camera travel so flakes hang in the world.
+            // Two moving waves of different periods leave gusts and quiet gaps.
+            Vector2 travel = center - _lastCenter;
+            _lastCenter = center;
+            _snowTime += dt;
+            float brightness = AmbientGlobals.Brightness;
+            Color ice = Color.Lerp(look.NightFlake, look.DayFlake, brightness);
+            int lights = CollectLights(look.LampMix);
+            float side = wind.x * (blowing ? look.BlowingResponse : look.WindResponse);
+            float fall = look.FallSpeed * (kind == SnowKind.Blowing ? 0.4f : 1);
+            float pixel = Mathf.Max(1f / 32, span.y / Mathf.Max(1, camera.pixelHeight));
+            for (int i = 0; i < count; i++)
+            {
+                ref Drop f = ref _pool[i];
+                float gust = Mathf.Sin(_snowTime * 1.7f + f.Pos.y * 12.56637f);
+                float flutter = Mathf.Sin(_snowTime * 2.3f + f.Seed * 31);
+                float dx = side * (0.75f + f.Size * 0.5f + gust * 0.28f) + flutter * 0.38f;
+                float dy = fall * (0.65f + f.Size * 0.7f);
+                f.Pos.x = Mathf.Repeat(f.Pos.x + (dx * dt - travel.x) / span.x, 1);
+                f.Pos.y = Mathf.Repeat(f.Pos.y - (dy * dt + travel.y) / span.y, 1);
+                Vector2 pos = center + (f.Pos - Vector2.one * 0.5f) * span;
+                float width = pixel * (f.Size > (kind == SnowKind.Flurries ? 0.5f : 0.78f) ? 2 : 1);
+                float length = blowing ? Mathf.Max(width, pixel * Mathf.Round(look.StreakPixels * f.Seed)) : width;
+                var sr = _renderers[i];
+                var t = sr.transform;
+                var rotation = blowing ? Quaternion.Euler(0, 0, Mathf.Atan2(dx, dy) * Mathf.Rad2Deg) : Quaternion.identity;
+                t.SetPositionAndRotation(new Vector3(pos.x, pos.y, -_cameraZOffset), rotation);
+                t.localScale = new Vector3(width, length, 1);
+                var colour = ice;
+                for (int j = 0; j < lights; j++)
+                {
+                    float x = pos.x - _pools[j].x, y = pos.y - _pools[j].y;
+                    if (x*x + y*y < _pools[j].z) { colour = _colours[j]; break; }
+                }
+                colour.a = Mathf.Clamp01(0.49f + f.Seed * 0.34f + gust * 0.22f + flutter * 0.14f);
+                sr.color = colour;
+            }
+        }
+
+        private int CollectLights(float mix)
+        {
+            var pools = LampPoolSystem.Instance;
+            if (pools == null) return 0;
+            int n = 0;
+            for (int i = 0; i < pools.ActivePoolCount && n < _pools.Length; i++)
+            {
+                var light = pools.SlotLight(i);
+                if (light == null || pools.SlotWeight(i) <= 0) continue;
+                Vector2 pos = light.WorldOrigin;
+                _pools[n] = new Vector3(pos.x, pos.y, light.ReachMetres * light.ReachMetres);
+                _colours[n++] = Color.Lerp(Color.white, light.DrawnColour, mix * pools.SlotWeight(i));
+            }
+            return n;
+        }
+
         private void Spawn(Vector2 center)
         {
             int i = _spawnCursor;
-            _spawnCursor = (_spawnCursor + 1) % _pool.Length;
+            _spawnCursor = (_spawnCursor + 1) % _config.MaxDrops;
 
             int salt = _spawnCounter++;
             float hx = AmbientParticleMath.Hash01(salt, 13);

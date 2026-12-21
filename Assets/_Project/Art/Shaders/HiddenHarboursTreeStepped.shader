@@ -120,6 +120,7 @@ Shader "HiddenHarbours/TreeStepped"
         TEXTURE2D(_TreeNormalTex);
         TEXTURE2D(_TreeRampTex);
 
+        float4 _SnowEdgeGrade;
         // GLOBAL shared wind (GrassWindBridge), outside the CBUFFER.
         float4 _WindWorld;
 
@@ -211,6 +212,7 @@ Shader "HiddenHarbours/TreeStepped"
                                 : ((lift > 0 && material == TREE_STEP_MAT_TWIG) ? (uint)TREE_STEP_MAT_BARK : material);
                 int b = min(TREE_STEP_KEY_BAND, band + lift);
                 tone = LOAD_TEXTURE2D(_TreeRampTex, int2((int)m * TREE_STEP_BANDS + b, rowTexel)).rgb;
+                if (snowed && lift == 0) tone *= 1.0 + _SnowEdgeGrade.rgb;
                 if (lift > 0)
                 {
                     // warmed a little toward the lamp at the tone's own brightness, never its colour

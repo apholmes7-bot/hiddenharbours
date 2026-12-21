@@ -278,6 +278,7 @@ Shader "HiddenHarbours/SpriteShadow"
                 float  _HHDeckOccluderId;
                 float  _HHDeckOccluderIdTop;
             CBUFFER_END
+            float _FoliageSnow;
 
             // GLOBAL, bound by IsoFacetHullFeature after the keyline resolve (a 1x1 clear fallback before it
             // has ever run): every mesh hull's pixels, alpha = her id over 255. Read only by a deck caster.
@@ -460,6 +461,17 @@ Shader "HiddenHarbours/SpriteShadow"
                     if (IN.upFrac > _HHWaterEdge.x) discard;
                     a *= (half)_HHWaterEdge.y *
                          HHShadowWaterKeep(IN.worldXY, _HHWaterEdge.z, _HHWaterGrid.x, _HHWaterGrid.y, _HHWaterGrid.z);
+                }
+                // Skylight reflected from the snow fills large cast shadows.
+                // Preserve contact pools and feather only the inside of silhouettes.
+                [branch] if (_FoliageSnow > 0 && _GroundContact <= 0.0)
+                {
+                    float2 d = _ShadowUVPerUnit.xy * .16;
+                    half support = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv + d).a
+                                 + SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv - d).a
+                                 + SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv + float2(d.x,-d.y)).a
+                                 + SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv - float2(d.x,-d.y)).a;
+                    a *= lerp(1.0, .014 * support * support, _FoliageSnow);
                 }
                 if (a <= 0.0) discard;   // no contribution -> skip (also the night/overcast = 0-alpha case)
 

@@ -15,6 +15,37 @@ namespace HiddenHarbours.Tests.Art.EditMode
     {
         private const float Eps = 1e-4f;
 
+        [Test]
+        public void ShippedFlakeBudgetsFitBothPlatforms()
+        {
+            var s = UnityEditor.AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset").Snowfall;
+            foreach (float density in new[] { s.FlurryDensity, s.SteadyDensity, 1 })
+            {
+                Assert.That(Mathf.RoundToInt(s.DesktopFlakes * density), Is.InRange(250, 500));
+                Assert.That(Mathf.RoundToInt(s.MobileFlakes * density), Is.InRange(100, 200));
+            }
+            Assert.Less(s.SteadyRain, s.BlizzardRain);
+            Assert.Less(s.BlowingWind, s.BlizzardWind);
+        }
+
+        [Test]
+        public void SnowRequiresColdAndAStormNeedsBothWindAndPrecipitation()
+        {
+            var s = SnowfallSettings.Default;
+            var cold = new DailySnow(1, false);
+            var thaw = new DailySnow(0.38f, true);
+            Assert.AreEqual(SnowKind.None, AmbientParticleMath.SnowMode(default, 1, 20, s));
+            Assert.AreEqual(SnowKind.None, AmbientParticleMath.SnowMode(thaw, 1, 20, s));
+            Assert.AreEqual(SnowKind.None, AmbientParticleMath.SnowMode(cold, 0, 0, s));
+            Assert.AreEqual(SnowKind.Flurries, AmbientParticleMath.SnowMode(cold, 0.01f, 0, s));
+            Assert.AreEqual(SnowKind.Steady, AmbientParticleMath.SnowMode(cold, 1, 0, s));
+            Assert.AreEqual(SnowKind.Blowing, AmbientParticleMath.SnowMode(cold, 0, 20, s));
+            Assert.AreEqual(SnowKind.Blizzard, AmbientParticleMath.SnowMode(cold, 1, 20, s));
+            Assert.AreEqual(0.43f, LocalWeather.LiquidRain(0.43f, default, s));
+            Assert.AreEqual(0, LocalWeather.LiquidRain(0.43f, cold, s));
+            Assert.AreEqual(s.ThawRain, LocalWeather.LiquidRain(0, thaw, s));
+        }
+
         // ---- Hash01 (deterministic, no RNG — rule 5) -----------------------------------------------------
 
         [Test]
