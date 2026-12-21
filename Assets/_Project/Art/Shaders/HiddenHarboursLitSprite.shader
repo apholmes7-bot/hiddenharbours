@@ -281,7 +281,7 @@ Shader "HiddenHarbours/LitSprite"
                         half3 calendar = SAMPLE_TEXTURE2D(_LightRimGate, sampler_LightRimGate, IN.uv).rgb;
                         if (bare && (green || calendar.g > .1)) discard;
                         if (green || calendar.g > .1) col.rgb = PlantStraw(col.rgb, calendar.b);
-                        else col.rgb = lerp(col.rgb, half3(.71,.8,.85), calendar.b * _FoliageSnow);
+                        else col.rgb = lerp(col.rgb, half3(.71,.8,.85) * (1.0 + _SnowEdgeGrade.rgb), calendar.b * _FoliageSnow);
                     }
                     else if (_PlantKind == 2)
                         col.rgb = PlantStraw(col.rgb, saturate(tex.g * 4));

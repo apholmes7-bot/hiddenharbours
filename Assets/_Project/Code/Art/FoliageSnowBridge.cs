@@ -40,6 +40,7 @@ namespace HiddenHarbours.Art
         private static readonly int Dusk = Shader.PropertyToID("_SnowDusk");
         private static readonly int Coast = Shader.PropertyToID("_SnowCoast");
         private static readonly int Ground = Shader.PropertyToID("_SnowGround");
+        private static readonly int EdgeGrade = Shader.PropertyToID("_SnowEdgeGrade");
         private static readonly int Shade = Shader.PropertyToID("_SnowShade");
         private static readonly int Middle = Shader.PropertyToID("_SnowMiddle");
         private static readonly int Light = Shader.PropertyToID("_SnowLight");
@@ -273,15 +274,39 @@ namespace HiddenHarbours.Art
                     RebuildShelter();
                 }
             }
-            if (cover <= 0f) return;
+            if (cover <= 0f)
+            {
+                Shader.SetGlobalVector(EdgeGrade, Vector4.zero);
+                return;
+            }
             var s = GameServices.FoliageSnow;
             Shader.SetGlobalVector(Coast, new Vector4(s.SpringHighWater, s.TideMargin, 1f / Mathf.Max(0.1f, s.DriftMetres), 0));
             Shader.SetGlobalVector(Ground, new Vector4(s.SandCover, s.StoneCover, s.TrackWeight, s.BuriedPlantMetres));
             Shader.SetGlobalVector(Surfaces, new Vector4(s.RoofOpacity, s.DeckOpacity, s.ClearedFraction, s.MinFacetUp));
             Shader.SetGlobalVector(Dusk, s.DuskSnow.linear);
-            Shader.SetGlobalVector(Shade, s.SnowShade.linear);
-            Shader.SetGlobalVector(Middle, s.SnowMiddle.linear);
-            Shader.SetGlobalVector(Light, s.SnowLight.linear);
+            GradeSnow(Shader.GetGlobalColor("_DayNightTint"));
+        }
+
+        // The overlay multiplies after the snow has been drawn. Cancel its warm cast
+        // on snow alone, using the sky's brightest channel for the available light.
+        // Local lamp pools and the unmodified world tint still do their own work.
+        internal static void GradeSnow(Color tint)
+        {
+            if (Published <= 0f) return;
+            var s = GameServices.FoliageSnow;
+            Color gain = Color.white;
+            if (tint.r > tint.b && tint.b > 0f)
+            {
+                Color sky = Color.Lerp(Color.white, s.DuskSnow, (tint.r - tint.b) / tint.r);
+                Color linear = tint.linear;
+                gain = sky.linear * new Color(1f, linear.r / Mathf.Max(linear.g, 1e-4f),
+                                              linear.r / Mathf.Max(linear.b, 1e-4f));
+            }
+            // Preserve each rig's snow ramp. Zero is the identity before first publish.
+            Shader.SetGlobalVector(EdgeGrade, gain - Color.white);
+            Shader.SetGlobalVector(Shade, s.SnowShade.linear * gain);
+            Shader.SetGlobalVector(Middle, s.SnowMiddle.linear * gain);
+            Shader.SetGlobalVector(Light, s.SnowLight.linear * gain);
         }
 
         /// <summary>

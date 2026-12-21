@@ -44,6 +44,7 @@ Shader "HiddenHarbours/Plant"
             CBUFFER_END
             float4 _WindWorld, _SunDir;
             float4 _SnowGround;
+            float4 _SnowEdgeGrade;
             float _FoliageSnow, _ShadowStrength, _SunElevation;
             #define WALKERS_N 8
             #define POINTS_N 24
@@ -113,7 +114,7 @@ Shader "HiddenHarbours/Plant"
                     albedo.rgb = lerp(albedo.rgb, stem * float3(1.1,.94,.76), saturate(_FoliageSnow * 3));
                 }
                 float snow = step(1.02 - saturate(_FoliageSnow) * 0.95, up) * step(0.2, light.r) * step(0.4, part);
-                albedo.rgb = lerp(albedo.rgb, half3(0.81, 0.87, 0.89), snow * saturate(_FoliageSnow));
+                albedo.rgb = lerp(albedo.rgb, half3(0.81, 0.87, 0.89) * (1.0 + _SnowEdgeGrade.rgb), snow * saturate(_FoliageSnow));
                 // The scene overlay applies the day and night grade after this pass.
                 return albedo;
             }

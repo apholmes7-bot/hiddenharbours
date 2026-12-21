@@ -45,6 +45,34 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Shader.SetGlobalFloat(FoliageSnowBridge.CoverageProperty, _savedGlobal);
         }
 
+        [Test]
+        public void DuskKeepsTheSnowCoolAndDaylightRestoresTheAuthoredRamp()
+        {
+            FoliageSnowBridge.OverrideCoverage(1f);
+            var warm = new Color(.86f, .53f, .43f);
+            FoliageSnowBridge.GradeSnow(warm);
+            Vector4 gain = Shader.GetGlobalVector("_SnowEdgeGrade") + Vector4.one;
+            Color light = Shader.GetGlobalVector("_SnowLight");
+            Color drawn = light * warm.linear;
+            Assert.Greater(drawn.b, drawn.r, "Snow in the open should stay cool under the dusk multiply");
+            Assert.Greater(gain.z, gain.x);
+            Assert.AreEqual(GameServices.FoliageSnow.SnowLight.linear.b * gain.z, light.b, .0001f);
+            FoliageSnowBridge.GradeSnow(Color.white);
+            Assert.AreEqual(Vector4.zero, Shader.GetGlobalVector("_SnowEdgeGrade"));
+            Assert.AreEqual((Vector4)GameServices.FoliageSnow.SnowLight.linear, Shader.GetGlobalVector("_SnowLight"));
+        }
+
+        [Test]
+        public void ClearGroundDropsTheTreeGradeAndIgnoresFurtherTintChanges()
+        {
+            var warm = new Color(.86f, .53f, .43f);
+            FoliageSnowBridge.OverrideCoverage(1f);
+            FoliageSnowBridge.GradeSnow(warm);
+            FoliageSnowBridge.OverrideCoverage(0f);
+            FoliageSnowBridge.GradeSnow(warm);
+            Assert.AreEqual(Vector4.zero, Shader.GetGlobalVector("_SnowEdgeGrade"));
+        }
+
         private static float Curve(Season season, int day)
             => FoliageSnowMath.ForDay(GameServices.Environment?.WorldSeed ?? 0, 1, season, day, GameConfig.DefaultDaysPerSeason, FoliageSnowSettings.Default).Cover;
 
