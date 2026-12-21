@@ -118,6 +118,7 @@ function bake(rig, body) {
         if (i===2) yaml+='    SlidePath:\n    - T: 0\n      OffsetMeters: {x: 0, y: 0, z: 0}\n    - T: 1\n      OffsetMeters: {x: 0, y: 0, z: 0.215}\n'
       })
     }
+    yaml+='  FlatTones: 1\n'
     write(path,yaml)
     return guid
   }

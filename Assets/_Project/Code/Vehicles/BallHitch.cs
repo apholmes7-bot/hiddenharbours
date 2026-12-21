@@ -50,7 +50,7 @@ namespace HiddenHarbours.Vehicles
             return null;
         }
 
-        string Check(BallTrailer t) => t.Check(_drive.Vehicle, _bed == null || _bed.Count == 0);
+        string Check(BallTrailer t) => t.Check(_drive.Vehicle, _bed == null || _bed.IsEmpty);
         public bool IsAvailable => _drive != null && _drive.SpeedMetersPerSecond == 0 &&
             !_pickup.Door.RunningLights && (Trailer != null || Match() != null);
         public string VerbLabel => Trailer != null ? "Lower jack and unhitch" :

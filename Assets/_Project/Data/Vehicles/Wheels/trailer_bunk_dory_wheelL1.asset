@@ -286,3 +286,4 @@ MonoBehaviour:
   CellH: 432
   ElevationDeg: 40
   PivotLocalMeters: {x: -1.047, y: -0.499375, z: 0.29}
+  FlatTones: 1

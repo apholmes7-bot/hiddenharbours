@@ -85,7 +85,7 @@ namespace HiddenHarbours.Vehicles
                 var truck = all[i];
                 if (truck == null || truck.InstanceId != row.VehicleInstanceId || truck.gameObject.scene != pallet.gameObject.scene) continue;
                 var bed = truck.Bed;
-                if (bed == null || !bed.isActiveAndEnabled || bed.Pallet != null || bed.Count != 0 || bed._waiting != null
+                if (bed == null || !bed.isActiveAndEnabled || !bed.IsEmpty
                     || bed.Slot == null || bed.Slot.SlotId != row.SlotId || bed.Slot.BayId != row.BayId
                     || !bed.Slot.Fits(pallet) || Mathf.Repeat(row.LocalBearingDegrees, 180f) != 0) return false;
                 bed.Attach(pallet, row.LocalBearingDegrees);
