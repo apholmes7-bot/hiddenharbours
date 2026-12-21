@@ -96,6 +96,26 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void SlowBow_OpensAheadOfTheStemAndNarrowsToTheTrailingTangent()
+        {
+            Vector4 bow = Water().GetVector("_SlowBow");
+            Assert.Greater(bow.x, 0f);
+            Assert.Greater(bow.z, 0f);
+            // In half-beams, measured aft from the stem. Check both the lead
+            // and the decreasing slope as the pressure ridge falls astern.
+            const float lengthToBeam = 3f;
+            float Span(float aft)
+            {
+                float x = aft + lengthToBeam * bow.x * 0.5f;
+                return Mathf.Sqrt(x * (2f + bow.x * bow.x * x));
+            }
+            Assert.Greater(Span(0), 0.75f);
+            Assert.Greater(Span(1), 1.5f);
+            Assert.Greater(Span(1) - Span(0), Span(2) - Span(1));
+            Assert.Greater(Span(2) - Span(1), bow.x);
+        }
+
+        [Test]
         public void TheNightLampPatch_IsBrokenAndALittleDimmer()
         {
             var m = Water();

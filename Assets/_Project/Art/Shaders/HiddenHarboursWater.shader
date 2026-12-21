@@ -1954,12 +1954,22 @@ Shader "HiddenHarbours/Water"
                         float halfBeam = hull.w;
                         float span = abs(local.x) * halfBeam;
                         float width = max(bow.z, 1e-4);
-                        float nose = length(float2(span, min(aft - halfBeam, 0.0))) - halfBeam;
-                        float arm = nose - max(aft - halfBeam, 0.0) * bow.x;
+                        // A rounded crest with the beam's radius at the nose, opening
+                        // smoothly to the authored far-field tangent. Start its pressure
+                        // rise ahead of the stem so both shoulders clear the projected bow.
+                        // span^2 = 2 R x + (tangent x)^2. Divide the implicit curve by
+                        // its gradient length to hold a constant crest width on the bend.
+                        // Scale the lead with the forebody. On a long, narrow hull
+                        // a beam-only lead leaves the far shoulder behind the gunwale.
+                        float x = aft + hull.z * bow.x * 0.5;
+                        float slope2 = bow.x * bow.x;
+                        float radius = halfBeam + slope2 * max(x, 0.0);
+                        float arm = (span * span - x * (halfBeam + radius))
+                                  / max(2.0 * length(float2(span, radius)), width);
                         float trail = saturate(1.0 - max(aft, 0.0) / max(2.0 * hull.z * bow.y, width));
                         float ridge = 1.0 - smoothstep(0.0, width, abs(arm - width));
-                        float echo = 1.0 - smoothstep(0.0, width, abs(nose - 3.0 * width));
-                        ripple = max(ripple, hull.y * trail * max(ridge, echo * saturate(1.0 - aft / halfBeam)));
+                        float echo = 1.0 - smoothstep(0.0, width, abs(arm + width));
+                        ripple = max(ripple, hull.y * trail * max(ridge, echo * saturate(1.0 - max(aft, 0.0) / max(halfBeam, width))));
                     }
                     float outside = length(d) * (1.0 - 1.0 / max(r, 1e-4));
                     float s = saturate((outside - a.z) / max(a.w - a.z, 1e-4));
