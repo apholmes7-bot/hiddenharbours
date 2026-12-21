@@ -62,6 +62,14 @@ namespace HiddenHarbours.Tests.PlayMode
             return clock;
         }
 
+        static StoreFront FrontOf(GameObject store)
+        {
+            // St Peters also dresses the tavern with a StoreFront. Only the general store owns these goods.
+            var front = store.GetComponentInChildren<StoreFront>(true);
+            Assert.IsNotNull(front, "the general store has no front");
+            return front;
+        }
+
         static VillagerRoutine Keeper()
         {
             foreach (VillagerRoutine v in Object.FindObjectsByType<VillagerRoutine>(FindObjectsInactive.Include))
@@ -104,8 +112,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var acted = (NpcChoreographyActivityDef)plan.DoingAt(close);
             NpcChoreographyActivityDef.Window(plan, close, 0f, perHour, out _, out double window);
             float arrive = plan.ArrivalHour(close, perHour);
-            StoreFront front = Object.FindAnyObjectByType<StoreFront>();
-            Assert.IsNotNull(front);
+            StoreFront front = FrontOf(store);
             foreach (string g in Goods)
             {
                 double inHands = -1d, gone = -1d;
@@ -165,6 +172,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             GameObject store = GameObject.Find(BuildingName);
             Assert.IsNotNull(store, "the store is not standing in the scene");
+            StoreFront front = FrontOf(store);
             Vector2 at = (Vector2)store.transform.position + Look;
             Transform player = GameServices.PlayerTransform;
             if (player != null)
@@ -211,17 +219,17 @@ namespace HiddenHarbours.Tests.PlayMode
             // Evening: from 10 real seconds before the board (she is tidying) to 4 after she leaves.
             float from = closeTurn - 10f / perHour, until = leave + 4f / perHour;
             yield return Lens(1f);
-            yield return Run(output, "close-game", 2, from, until, at, keeper, report);
+            yield return Run(output, "close-game", 2, from, until, at, keeper, front, report);
             yield return Lens(0.5f);
-            yield return Run(output, "close-near", 3, from, until, at, keeper, report);
+            yield return Run(output, "close-near", 3, from, until, at, keeper, front, report);
             // Morning: from her arrival to her leaving for the counter.
             yield return Lens(1f);
-            yield return Run(output, "open-game", 4, openArrive - 2f / perHour, openLeave + 2f / perHour, at, keeper, report);
+            yield return Run(output, "open-game", 4, openArrive - 2f / perHour, openLeave + 2f / perHour, at, keeper, front, report);
             yield return Lens(0.5f);
-            yield return Run(output, "open-near", 5, openArrive - 2f / perHour, openLeave + 2f / perHour, at, keeper, report);
+            yield return Run(output, "open-near", 5, openArrive - 2f / perHour, openLeave + 2f / perHour, at, keeper, front, report);
             // Before the board: the old dead standing at 14:30-17:30 is the counter now.
             yield return Lens(1f);
-            yield return Run(output, "counter-1600", 6, 16f, 16f + 12f / perHour, at, keeper, report);
+            yield return Run(output, "counter-1600", 6, 16f, 16f + 12f / perHour, at, keeper, front, report);
             File.WriteAllText(Path.Combine(output, "store-goods-frames.txt"), report.ToString());
         }
 
@@ -244,7 +252,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         IEnumerator Run(string output, string name, int day, float from, float until, Vector2 at, VillagerRoutine keeper,
-                        StringBuilder report)
+                        StoreFront front, StringBuilder report)
         {
             _stage.Camera.transform.position = new Vector3(at.x, at.y, _stage.Camera.transform.position.z);
             string folder = Path.Combine(output, name);
@@ -254,7 +262,6 @@ namespace HiddenHarbours.Tests.PlayMode
             double start = (day + from / 24.0) * clock.Config.SecondsPerDay;
             double end = (day + until / 24.0) * clock.Config.SecondsPerDay;
             clock.IsPaused = false;
-            StoreFront front = Object.FindAnyObjectByType<StoreFront>();
             int frame = 0;
             report.Append("== ").Append(name).Append('\n');
             for (double t = start; t <= end; t += Interval)

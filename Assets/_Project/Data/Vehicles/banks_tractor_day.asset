@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11110650f1338a5448a18175f8b903a0, type: 3}
+  m_Name: banks_tractor_day
+  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.VehicleDef
+  Id: vehicle.banks_tractor_day
+  DisplayName: Island road tractor
+  WorkFleetOnly: 1
+  KindToken: road_vehicle
+  Mesh: {fileID: 11400000, guid: 1018d9254ed674245bcfd3df075bb238, type: 2}
+  PaintSchemes:
+  - {fileID: 11400000, guid: 3ef23754574235fba8d176daccb0368d, type: 2}
+  - {fileID: 11400000, guid: 42f831efe18abc6858f709d7be02de72, type: 2}
+  - {fileID: 11400000, guid: 28ea01632f3de7d78a53297d78f1eab9, type: 2}
+  MassKg: 7440
+  MaxSpeedMetersPerSecond: 12
+  MaxReverseSpeedMetersPerSecond: 3.5
+  AccelerationMetersPerSecondSquared: 2.4
+  BrakingMetersPerSecondSquared: 6.2
+  CoastDecelerationMetersPerSecondSquared: 1.5
+  SteerRateFullLocksPerSecond: 1.3
+  SteerReturnFullLocksPerSecond: 1.9
+  SteerFalloffHalfSpeedMetersPerSecond: 10.32
+  SteerFalloffStartMetersPerSecond: 4
+  TowingSpeedFraction: 0.72
+  TowingAccelerationFraction: 0.45
+  TowingBrakingFraction: 0.65
+  TowingCoastFraction: 0.6
+  SpinRateDegreesPerSecond: 75
+  AfloatSpinRateDegreesPerSecond: 30
+  AfloatMaxSpeedMetersPerSecond: 1.6
+  AfloatMaxReverseSpeedMetersPerSecond: 0.9
+  AfloatAccelerationMetersPerSecondSquared: 0.8
+  AfloatDragDecelerationMetersPerSecondSquared: 1.2
+  SwimHysteresisMeters: 0.06
+  RouteWaypointReachMeters: 3
+  RouteLookaheadMeters: 12
+  RouteCruiseThrottle: 0.6
+  RouteTurnThrottle: 0.15
+  RouteSlowForTurnDegrees: 12
+  RouteSteerGainDegrees: 20
+  Forks: {fileID: 0}
+  ForkMountName: fork_heel
+  ForkMountLocal: {x: 0, y: 0}
+  ForkLiftSlots: []
+  CameraWorldHeightMeters: 18
