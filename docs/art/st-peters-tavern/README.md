@@ -85,8 +85,9 @@ exterior cell (cell 2) shut and stops unless all four channels are byte for byte
 door at 25, 50, 75 and 100 percent open and cuts every frame to the one rectangle the open door changes (34 x 48 px
 at 235, 428 of the cell; fully opaque, so it covers the shut door it lies over). Out: `TavernDoor_Leaf.png` and its
 `_mask`, `_normal`, `_emit` channels, four frames in a row, and `TavernDoor_Leaf.json` (frame size, the pivot that
-lands each frame on the shell's door, the openness of each). The doorway behind the leaf is the hall's dark, its emitter
-the hall's light source, so it is dark by day and warm when the tavern's lamps light the ground floor. In the editor,
+lands each frame on the shell's door, the openness of each). Only the tavern door bake supplies a painted room behind the open leaf. It draws the floorboards,
+shelf, stool and glowing sconce through the house rig's own polygon routine. The stamped house rig and other
+buildings keep their original hall. The check compares all four open strip PNGs in both output directories. In the editor,
 `Hidden Harbours/World/St Peters Tavern/Front Door (dry run)` then `(apply)` (`StPetersTavernDoor`) imports the strip
 and stands it on the tavern prefab.
 

@@ -41,10 +41,57 @@ function cellOf(sheet, bpp, k) {
   return out;
 }
 
+// Use the village rig unchanged for the shell. For the four open frames
+// give a private copy of its door routine the tavern's hall painter.
+// Keep the hinge, clipping, tags and lighting in the original rig.
+const shell = T.installHouse();
+const room = tavernDoorRig();
+
+function tavernDoorRig() {
+  const source = fs.readFileSync(path.join(REPO, 'docs/art/rigs/village-return/houses-kit/Art/houseIsoRig.js'), 'utf8');
+  const hall = "const hall=poly([[c-dw/2,z0],[c+dw/2,z0],[c+dw/2,top],[c-dw/2,top]],'dark',0.0,0.10); if(hall) hall.em='door';";
+  if (source.split(hall).length !== 2) throw new Error('Expected exactly one open-door hall in the house rig');
+  const scope = Object.create(globalThis);
+  const install = new Function('globalThis', 'drawHall', source.replace(hall, 'drawHall(poly,h,z0,dw,dh);'));
+  install(scope, drawHall);
+  if (!Object.hasOwn(scope, 'HouseIso')) throw new Error('Missing tavern door rig');
+  return scope.HouseIso;
+}
+
+function drawHall(poly, h, z0, dw, dh) {
+  // A slice of the lit room behind the moving leaf. Keep all the joinery on
+  // the hall plane, behind the threshold. Only the sconce burns at full strength.
+  const panel=(x,y,w,v,mat,shade,layer,lit=false)=>{
+    const l=h+x*dw, r=l+w*dw, b=z0+y*dh, t=b+v*dh;
+    const face=poly([[l,b],[r,b],[r,t],[l,t]],mat,shade,0.10+layer*0.001);
+    if(lit && face) face.em='door';
+  };
+  panel(0,0,1,1,'wood',0,0);
+  for(let i=0;i<7;i++) panel(i/7,.4,.12,.6,'wood',i%2?0.4:0.85,1);
+  // Receding floorboards, then wainscot, rail and the bar's bottle shelf.
+  for(let i=0;i<4;i++) panel(0,[.04,.16,.26,.34][i],1,[.10,.08,.06,.045][i],'wood',1.6-i*.25,2);
+  panel(0,.38,1,.21,'dark',.45,2);
+  panel(0,.56,1,.04,'wood',1.5,3);
+  panel(.55,.63,.45,.04,'dark',.4,3);
+  for(const x of [.60,.76,.87]){
+    panel(x,.67,.09,.10,'glass',-.6,4);
+    panel(x+.03,.77,.035,.04,'dark',.3,4);
+    panel(x,.70,.09,.03,'wood',1.7,5);
+  }
+  panel(.28,.65,.22,.25,'dark',0,4);
+  panel(.31,.69,.16,.16,'lamp',1,5,true);
+  panel(.25,.86,.28,.04,'wood',1.4,6);
+  // A stool, its round seat catching the light.
+  panel(.68,.23,.06,.18,'dark',0,6);
+  panel(.88,.23,.06,.18,'dark',0,6);
+  panel(.63,.38,.35,.06,'wood',-.7,7);
+  panel(.65,.43,.31,.045,'wood',1.8,8);
+}
+
 /** One render of the door-facing cell at <open> (0 = the committed options): albedo, mask, normal (RGBA) and emit
  *  (one byte), cropped to the shell's own crop. */
 function bake(open) {
-  const H = T.installHouse(), dir = T.dirForCell(CELL);
+  const H = open > 0 ? room : shell, dir = T.dirForCell(CELL);
   const optsJs = open > 0 ? side.optionsJs.replace(/\}$/, `,doorOpen:${open}}`) : side.optionsJs;
   const px = Buffer.from(H.render(dir, (0, eval)('(' + optsJs + ')')).buffer.slice(0));
   const ch = T.lightChannels(H, dir, optsJs, px);
@@ -95,10 +142,17 @@ function main() {
     frames.forEach((f, n) => { for (let y = 0; y < h; y++) f[k].copy(out, (y * w * frames.length + n * w) * bpp, ((y0 + y) * side.cellW + x0) * bpp, ((y0 + y) * side.cellW + x0 + w) * bpp); });
     return out;
   };
-  if (check) { console.log('--check: nothing written'); return; }
   const sw = w * frames.length;
   const files = [];
-  const put = (name, bytes) => { for (const dir of [OUT, SPRITES]) fs.writeFileSync(path.join(dir, name), bytes); files.push(name); };
+  const put = (name, bytes) => {
+    for (const dir of [OUT, SPRITES]) {
+      const file = path.join(dir, name);
+      if (!check) fs.writeFileSync(file, bytes);
+      else if (name.endsWith('.png') && !fs.readFileSync(file).equals(bytes))
+        throw new Error('Door strip differs from ' + file);
+    }
+    files.push(name);
+  };
   put(`${STEM}.png`, encodePng(strip('albedo', 4), sw, h));
   put(`${STEM}_mask.png`, encodePng(strip('mask', 4), sw, h));
   put(`${STEM}_normal.png`, encodePng(strip('normal', 4), sw, h));
@@ -113,6 +167,7 @@ function main() {
     pivotX: side.pivotX - x0, pivotY: side.pivotY - y0, ppu: 32,
   };
   put(`${STEM}.json`, JSON.stringify(sidecar, null, 2) + '\n');
+  if (check) { console.log("--check: all four open strip channels identical in both folders"); return; }
   console.log(`wrote ${files.join(', ')} (${sw}x${h}, ${frames.length} frames of ${w}x${h}) into out/ and the sprite folder`);
 }
 
