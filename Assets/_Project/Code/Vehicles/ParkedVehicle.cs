@@ -28,6 +28,15 @@ namespace HiddenHarbours.Vehicles
                  "drawn, and not simulated, which is what most trucks in a village should be.")]
         [SerializeField] private bool _drivable;
 
+        [SerializeField] private bool _lent;
+        [SerializeField] private string _offerId;
+        [SerializeField] private string _cargoKey;
+
+        // Existing saddle placements are loan mounts. A parked cab needs explicit permission.
+        public bool PlayerMayDrive => _drivable && (_lent ||
+            (_vehicle != null && _vehicle.Mesh != null && _vehicle.Mesh.IsSaddle) ||
+            VehicleDeeds.IsUsable(GameServices.Save, _offerId));
+
         [Tooltip("The paint she wears. Empty: one of her model's PaintSchemes, picked from the world seed and " +
                  "her stable key, so a row of one model is not all one colour and each keeps her colour.")]
         [SerializeField] private VehiclePaintSchemeDef _paint;
@@ -101,10 +110,15 @@ namespace HiddenHarbours.Vehicles
         /// simply means the other order is not a trap. <see cref="Skin"/> is idempotent, so a caller
         /// who does both skins once.</para>
         /// </summary>
-        public void Configure(VehicleDef vehicle, bool drivable)
+        public void Configure(VehicleDef vehicle, bool drivable) =>
+            Configure(vehicle, drivable, lent: vehicle != null && !vehicle.WorkFleetOnly);
+
+        public void Configure(VehicleDef vehicle, bool drivable, bool lent, string offerId = null)
         {
             _vehicle = vehicle;
             _drivable = drivable;
+            _lent = drivable && lent;
+            _offerId = offerId;
             _paintResolved = false;
             _pickIndex = -1;
             if (isActiveAndEnabled) Skin();
@@ -168,6 +182,9 @@ namespace HiddenHarbours.Vehicles
                 Door = GetComponent<VehicleDoor>();
                 if (Door == null) Door = gameObject.AddComponent<VehicleDoor>();
             }
+
+            if (!string.IsNullOrEmpty(_cargoKey) && _vehicle.CargoKinds?.Length > 0 && GetComponent<RoadBed>() == null)
+                gameObject.AddComponent<RoadBed>().Configure(this, _cargoKey);
 
             if (!_paintResolved)
             {

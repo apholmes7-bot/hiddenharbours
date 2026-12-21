@@ -2,6 +2,11 @@ using UnityEngine;
 
 namespace HiddenHarbours.Core
 {
+    public interface IRoadLightSwitch
+    {
+        bool RunningLights { get; }
+    }
+
     /// <summary>
     /// <b>A seat behind a wheel</b> — everything the Player lane needs in order to drive something, and
     /// nothing about what that something is (ADR 0035).
