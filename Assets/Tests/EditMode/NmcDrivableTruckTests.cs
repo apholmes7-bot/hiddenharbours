@@ -136,6 +136,12 @@ namespace HiddenHarbours.Tests.EditMode
                 return NineMileCreekWharfLandSide.MoveBuyer(SceneYaml.Parse(text)).ApplyTo(text);
             }
             string first = Apply(File.ReadAllText(NineMileCreekLayerRefresh.ScenePath));
+            var refreshed = SceneYaml.Parse(first);
+            foreach (string row in Rows)
+            {
+                var machine = refreshed.ComponentsOf(Named(refreshed, row)).Single(d => d.IsScript("HiddenHarbours.Vehicles.ParkedVehicle"));
+                Assert.AreEqual(row != NineMileCreekWharfLandSide.BuyerRunRowId, machine.Field("_lent") == "1", row);
+            }
             Assert.That(Apply(first), Is.EqualTo(first));
         }
     }
