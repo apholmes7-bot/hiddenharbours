@@ -77,7 +77,7 @@ namespace HiddenHarbours.World
     /// still has no idea a save file exists (rule 4) — and no allocation per frame (rule 5, rule 7).</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed partial class BuildingInterior : MonoBehaviour
+    public sealed partial class BuildingInterior : MonoBehaviour, IFestiveSite
     {
         [Header("What swaps")]
         [Tooltip("The exterior shell's renderer. Switched OFF while the occupant is inside.")]
@@ -271,6 +271,8 @@ namespace HiddenHarbours.World
 
         /// <summary>The facing the footprint is turned to, out of <see cref="Facings"/>.</summary>
         public int Facing => _facing;
+        Transform IFestiveSite.Ground => transform;
+        SpriteRenderer IFestiveSite.ShellRenderer => _shell;
 
         /// <summary>How many facings make a full turn for this building's footprint.</summary>
         public int Facings => _facings;

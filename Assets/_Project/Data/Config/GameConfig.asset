@@ -31,6 +31,11 @@ MonoBehaviour:
   StartDayOfSeason: 1
   DaysPerWeek: 7
   DaysPerSeason: 28
+  FestiveStartDay: 10
+  FestiveEndDay: 18
+  FestiveLayout: {fileID: 4900000, guid: fb15264b8c734633a9665a24a65fd56e, type: 3}
+  FestiveAtlas: {fileID: 2800000, guid: d8e11d2ad3e0462a9389b28debdc353b, type: 3}
+  FestiveMaterial: {fileID: 2100000, guid: e41a93ddb4d64064a90f725ea27b61c2, type: 2}
   MarketDayIndex: 4
   InteractChooserEnabled: 1
   InteractChooserMaxPriority: 0

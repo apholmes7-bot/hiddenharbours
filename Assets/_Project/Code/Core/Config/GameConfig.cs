@@ -323,6 +323,16 @@ namespace HiddenHarbours.Core
                                  + Mathf.Clamp(StartDayOfSeason, 1, System.Math.Max(1, DaysPerSeason)) - 1;
         [Min(1)] public int DaysPerWeek = 7;
         [Min(1)] public int DaysPerSeason = DefaultDaysPerSeason;
+        [Tooltip("First and last decorated days of Hard Winter, inclusive.")]
+        [Min(1)] public int FestiveStartDay = 10;
+        [Min(1)] public int FestiveEndDay = 18;
+        public TextAsset FestiveLayout;
+        public Texture2D FestiveAtlas;
+        public Material FestiveMaterial;
+
+        public bool IsFestive(Season season, int day) =>
+            season == Season.HardWinter && day >= 1 && day <= DaysPerSeason &&
+            day >= FestiveStartDay && day <= FestiveEndDay;
         [Tooltip("Which weekday is Market Day at Nine Mile Creek (0 = Monday).")]
         public int MarketDayIndex = 4; // Friday
 

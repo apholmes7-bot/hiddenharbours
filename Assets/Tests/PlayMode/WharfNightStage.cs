@@ -67,8 +67,9 @@ namespace HiddenHarbours.Tests.PlayMode
 
         private RenderTexture _rt;
 
-        public WharfNightStage(string sceneName, string plateDir)
+        public WharfNightStage(string sceneName, string plateDir, int height = PlateHeightPx)
         {
+            Height = height;
             _sceneName = sceneName;
             _plateDir = plateDir;
         }
@@ -164,7 +165,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         /// <summary>Park the game's own camera on a place, take the game's own framing, and only then stop
         /// the world — laws 3 and 4.</summary>
-        public IEnumerator FrameOn(Vector2 at) => FrameOn(at, PlateHeightPx);
+        public IEnumerator FrameOn(Vector2 at) => FrameOn(at, Height);
 
         public IEnumerator FrameOn(Vector2 at, int height)
         {

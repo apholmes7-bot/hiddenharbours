@@ -1088,6 +1088,10 @@ namespace HiddenHarbours.Core
         /// </summary>
         public static GameConfig Config { get; set; }
 
+        /// <summary>Pure calendar presentation. An unbound clock leaves every rig bare.</summary>
+        public static bool Festive => Config != null && Clock != null &&
+            Config.IsFestive(Clock.Season, Clock.DayOfSeason);
+
         /// <summary>The name limit, including the fallback for an unwired config.</summary>
         public static int PlayerNameMaxLength => Config != null
             ? System.Math.Max(1, Config.PlayerNameMaxLength) : GameConfig.DefaultPlayerNameMaxLength;
