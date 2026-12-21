@@ -157,7 +157,7 @@ Shader "HiddenHarbours/SpriteShadow"
         // texel inside it. The default is the whole sheet, the bound the lookup always had.
         [HideInInspector] _ShadowSelfRect ("caster cell uv rect (published per renderer)", Vector) = (0, 0, 1, 1)
         // THE CAST FLOOR, in the same caster heights as upFrac: rows of the caster's picture BELOW it cast no
-        // silhouette (they still count as the caster for the self lookup, so they are never shaded by it).
+        // silhouette. They receive the wall's shade just like the ground beyond them.
         // Published per renderer from SunCastFloor (a building's low entry steps drawn below its front wall). The
         // default is far below any picture, so a caster that names no floor casts exactly as it always did.
         [HideInInspector] _ShadowCastFloor ("cast floor in caster heights (published per renderer)", Float) = -1000000
@@ -440,9 +440,13 @@ Shader "HiddenHarbours/SpriteShadow"
                 if (_ScreenShade > 0.0 && _GroundContact <= 0.0)
                 {
                     float2 uvSelf = IN.uv + IN.shearUV;
+                    // Test the receiving texel against the same floor as the projecting texel.
+                    // A low step shares the wall sprite but lies outside its standing silhouette.
+                    float selfUpFrac = uvSelf.y * _ShadowUV.x + _ShadowUV.y;
                     // Bounded by the caster's own CELL: displaced by a gull's altitude the lookup would
                     // otherwise land on a neighbouring frame of the sheet and punch it into this shadow.
-                    if (all(uvSelf >= _ShadowSelfRect.xy) && all(uvSelf <= _ShadowSelfRect.zw) &&
+                    if (selfUpFrac >= _ShadowCastFloor &&
+                        all(uvSelf >= _ShadowSelfRect.xy) && all(uvSelf <= _ShadowSelfRect.zw) &&
                         SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uvSelf).a > 0.5)
                         discard;   // discards the STENCIL write too, so a neighbour's shade may still land here
                 }

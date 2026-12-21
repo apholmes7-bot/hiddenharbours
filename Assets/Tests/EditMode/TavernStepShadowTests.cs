@@ -18,7 +18,8 @@ namespace HiddenHarbours.Tests.EditMode
     /// front wall's foot, raked south like a wall-high slab and laid a dark rectangle across the road. The shell now
     /// names a cast floor at the wall's foot (<see cref="SunCastFloor"/>, stood by the named
     /// <see cref="StPetersTavernStepShadow"/>), the installer hands it to the shadow, and the shader casts nothing below
-    /// it. Every caster that names no floor casts exactly as before.
+    /// it. The treads below the floor still receive the wall's shade like the adjoining path.
+    /// Every caster that names no floor casts exactly as before.
     /// </summary>
     public class TavernStepShadowTests
     {
@@ -56,6 +57,18 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(shadow.CastFloorBelowPivot, Is.EqualTo(1.5f));
             shadow.CastFloorBelowPivot = -1f;
             Assert.That(float.IsPositiveInfinity(shadow.CastFloorBelowPivot), "a negative floor is no floor");
+        }
+
+        [Test]
+        public void TheShader_ExcludesOnlyTheStandingPartOfTheShellFromItsOwnShade()
+        {
+            string shader = File.ReadAllText("Assets/_Project/Art/Shaders/HiddenHarboursSpriteShadow.shader");
+            StringAssert.Contains("if (IN.upFrac < _ShadowCastFloor) discard;", shader,
+                "The planks would project a wall-height shadow across the road.");
+            StringAssert.Contains("float selfUpFrac = uvSelf.y * _ShadowUV.x + _ShadowUV.y;", shader,
+                "Measure the receiving texel from the same pivot as the casting texel.");
+            StringAssert.Contains("if (selfUpFrac >= _ShadowCastFloor &&", shader,
+                "Excluding the whole sprite leaves a sunlit cutout on the steps in the wall's shade.");
         }
 
         // ---- the installer hands it over ------------------------------------------------------------------------

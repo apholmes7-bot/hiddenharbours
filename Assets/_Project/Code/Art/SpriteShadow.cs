@@ -308,7 +308,7 @@ namespace HiddenHarbours.Art
 
         /// <summary>
         /// How far BELOW the pivot, in the caster's local units, its picture still casts; rows drawn lower than
-        /// that throw no silhouette (they still count as the caster, so its own shade never darkens them).
+        /// that receive the shadow but throw no silhouette of their own.
         /// Infinity (the default) is no floor: every caster casts exactly as before. Set by
         /// <see cref="SunCasterInstaller"/> from a <see cref="SunCastFloor"/> on the caster: a building whose
         /// pivot is the centre of its ground footprint draws its front wall below the pivot, and low entry steps
