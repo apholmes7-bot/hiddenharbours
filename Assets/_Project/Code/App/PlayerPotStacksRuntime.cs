@@ -20,8 +20,6 @@ namespace HiddenHarbours.App
         /// <summary>False in fixtures that wire the stacks by hand.</summary>
         public static bool AutoBind { get; set; } = true;
 
-        private static bool _begun;
-
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Install()
         {
@@ -36,10 +34,19 @@ namespace HiddenHarbours.App
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             if (!AutoBind) return;
-            PlayerPotStacksDef def = LoadDef();
-            if (def == null || NpcPotStacks.Pot == null) return;
-            if (!_begun) Begin(def);
-            BindScene(scene, def);
+            var def = EnsureSession();
+            if (def != null) BindScene(scene, def);
+        }
+
+        // A persistent fleet can restore its hull before the next sceneLoaded callback.
+        // Both entry points need the same stack data, even without a rendered frame.
+        private static PlayerPotStacksDef EnsureSession()
+        {
+            if (NpcPotStacks.Pot == null) return null;
+            if (PlayerPotStacks.Def != null) return PlayerPotStacks.Def;
+            var def = LoadDef();
+            if (def != null) Begin(def);
+            return def;
         }
 
         public static PlayerPotStacksDef LoadDef() => Resources.Load<PlayerPotStacksDef>(PlayerPotStacksDef.ResourcePath);
@@ -47,7 +54,6 @@ namespace HiddenHarbours.App
         /// <summary>Start the session's stacks from <paramref name="def"/> and teach the hands the trap's picture.</summary>
         public static void Begin(PlayerPotStacksDef def)
         {
-            _begun = true;
             if (NpcPotStacks.Pot != null) PlayerPotStacks.ShoreTiers = NpcPotStacks.Pot.ShoreTiers;   // from the pot data
             PlayerPotStacks.Begin(def);
             CarriedPotPictures.Dresser = DressCarried;
@@ -61,7 +67,6 @@ namespace HiddenHarbours.App
         /// <summary>Forget the session (fixtures): the next scene load begins again.</summary>
         public static void End()
         {
-            _begun = false;
             CarriedPotPictures.Sprites = null;
             CarriedPotPictures.Dresser = null;
             PlayerPotStacks.End();
@@ -137,8 +142,8 @@ namespace HiddenHarbours.App
         {
             // A purchase made on foot does not publish ActiveBoatChanged. A persistent boat
             // also outlives its first region, so a scene-load scan alone misses both cases.
-            if (!AutoBind || !_begun || boat.GetComponent<OwnedFleet>() == null) return;
-            var def = PlayerPotStacks.Def;
+            if (!AutoBind || boat.GetComponent<OwnedFleet>() == null) return;
+            var def = EnsureSession();
             if (def != null) BindDeck(boat, NpcPotStacks.Pot, FindTrap(def.TrapDefId), def);
         }
 

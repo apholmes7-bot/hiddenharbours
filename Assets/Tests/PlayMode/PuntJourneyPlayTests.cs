@@ -52,6 +52,7 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator SwappingPunts_LeavesEachLoadOnItsOwnDeck()
         {
             var prior = GameServices.Save;
+            var priorStacks = PlayerPotStacks.Def;
             var save = new TripSave();
             var root = new GameObject("Player boat");
             try
@@ -63,7 +64,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 var basic = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Punt.asset");
                 var dory = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Dory.asset");
                 var upgraded = basic.PurchaseVariants[0];
-                fleet.Configure(new[] { dory, basic }, boat, null, root.AddComponent<SpriteRenderer>());
+                fleet.Configure(new[] { dory, basic }, boat, null, null);
                 void Wear(BoatHullDef hull)
                 {
                     save.Current.ActiveHullId = hull.Id;
@@ -72,6 +73,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 Wear(dory);
                 yield return null;
                 Assert.Null(PlayerPotStacks.ActiveDeck(save.Current));
+                // Restore into a fresh session without a scene load or a frame to set up the deck.
+                PlayerPotStacksRuntime.End();
                 Wear(upgraded);
                 var stack = root.GetComponent<PlayerDeckPotStack>();
                 Assert.NotNull(stack);
@@ -97,6 +100,8 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 Object.Destroy(root);
                 GameServices.Save = prior;
+                if (priorStacks != null) PlayerPotStacksRuntime.Begin(priorStacks);
+                else PlayerPotStacksRuntime.End();
             }
             yield return null;
         }
