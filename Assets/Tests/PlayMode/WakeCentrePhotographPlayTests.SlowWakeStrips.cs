@@ -212,15 +212,27 @@ namespace HiddenHarbours.Tests.PlayMode
                 var tex = new Texture2D(_w, _h, TextureFormat.RGBA32, false);
                 try
                 {
-                    void SaveContact(string arm, Vector4[] values)
+                    byte[] SaveContact(string arm, Vector4[] values)
                     {
                         Shader.SetGlobalVectorArray("_HHHullContact", values);
-                        tex.LoadRawTextureData(Capture());
+                        byte[] pixels = Capture();
+                        tex.LoadRawTextureData(pixels);
                         tex.Apply();
                         File.WriteAllBytes(Path.Combine(root, $"{tag}-{arm}.png"), tex.EncodeToPNG());
+                        return pixels;
                     }
-                    SaveContact("off", bare);
-                    SaveContact("on", saved);
+                    byte[] control = SaveContact("off", bare);
+                    byte[] visible = SaveContact("on", saved);
+                    int changed = 0;
+                    for (int i = 0; i < visible.Length; i += 4)
+                        if (visible[i] != control[i] || visible[i + 1] != control[i + 1]
+                            || visible[i + 2] != control[i + 2]) changed++;
+                    File.WriteAllText(Path.Combine(root, $"{tag}-changed-rgb.txt"),
+                        changed.ToString(CultureInfo.InvariantCulture));
+                    // The fixed-speed fast controls must be identical, down to the last
+                    // visible pixel. Compare the same frame so history cannot drift.
+                    if (speedAt(0f) >= 2f && speedAt(seconds) >= 2f)
+                        Assert.Zero(changed, $"{tag}: the harbour ripple changed the fast wake");
                 }
                 finally
                 {
