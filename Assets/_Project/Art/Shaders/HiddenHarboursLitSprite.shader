@@ -209,7 +209,7 @@ Shader "HiddenHarbours/LitSprite"
 
             TEXTURE2D(_SnowMask);
             SAMPLER(sampler_SnowMask);
-            float _FoliageSnow;
+            // _FoliageSnow is declared in PlantYear.hlsl.
             float4 _SnowShade, _SnowMiddle, _SnowLight, _SnowDusk, _SnowSurfaces;
 
             half4 frag(Varyings IN) : SV_Target

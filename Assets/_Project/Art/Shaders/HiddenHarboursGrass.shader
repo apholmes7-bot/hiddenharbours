@@ -278,7 +278,7 @@ Shader "HiddenHarbours/GrassWind"
                 return OUT;
             }
 
-            float _FoliageSnow;
+            // _FoliageSnow is declared in PlantYear.hlsl.
             half4 frag(Varyings IN) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(IN);
