@@ -54,6 +54,7 @@ namespace HiddenHarbours.Art
         Color _lastTint;
         float _threshold, _softness;
         bool _built;
+        internal static int LitLines { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Install()
@@ -128,11 +129,24 @@ namespace HiddenHarbours.Art
                 if (visible != m.Root.activeSelf) m.Root.SetActive(visible);
                 if (!m.Light) continue;
                 bool lit = visible && (m.Line != null || InEvening(hour, m.Until)) && emission.maxColorComponent > 0;
-                if (m.Showing != lit) m.Light.enabled = lit;
+                if (m.Showing != lit)
+                {
+                    if (m.Line != null) LitLines += lit ? 1 : -1;
+                    m.Light.enabled = lit;
+                }
                 if (lit && (!m.Showing || changed))
                 {
                     m.Light.GetPropertyBlock(_block);
                     var colour = emission * m.Gain;
+                    if (m.Line != null)
+                    {
+                        // Match the actual linear multiply in the overlay material.
+                        // The night gate still reads the same published sky as every other light.
+                        float gate = LightMath.NightGateWithFallback(LightMath.Luminance(tint),
+                            _threshold, _softness, true, 0);
+                        colour = LightMath.CompensateForDayNightTint(Color.white * (_layout.strength * m.Gain * gate),
+                            tint.linear, LightMath.DayNightCompensationMinChannel);
+                    }
                     colour.a = 1;
                     _block.SetVector(Colour, colour);
                     m.Light.SetPropertyBlock(_block);
@@ -160,15 +174,23 @@ namespace HiddenHarbours.Art
                 hull.ReflectionElevation, HullMeshReflection.Waterline(hull));
             Vector2 ma = mirror.MultiplyPoint3x4(a);
             Vector2 mb = mirror.MultiplyPoint3x4(b);
+            MirrorRows(a, b, ma, mb, out Vector4 rowX, out Vector4 rowY);
+            mount.Light.GetPropertyBlock(_block);
+            _block.SetVector(MirrorX, rowX);
+            _block.SetVector(MirrorY, rowY);
+            mount.Light.SetPropertyBlock(_block);
+        }
+
+        internal static void MirrorRows(Vector2 a, Vector2 b, Vector2 ma, Vector2 mb,
+                                        out Vector4 rowX, out Vector4 rowY)
+        {
             Vector2 run = b - a;
             Vector2 image = mb - ma;
             float inv = 1f / Mathf.Max(run.sqrMagnitude, Mathf.Epsilon);
             float x = (run.x * image.x - run.y * image.y) * inv;
             float y = (run.x * image.y + run.y * image.x) * inv;
-            mount.Light.GetPropertyBlock(_block);
-            _block.SetVector(MirrorX, new Vector4(x, y, ma.x - x * a.x - y * a.y, 1));
-            _block.SetVector(MirrorY, new Vector4(y, -x, ma.y - y * a.x + x * a.y, 1));
-            mount.Light.SetPropertyBlock(_block);
+            rowX = new Vector4(x, y, ma.x - x * a.x - y * a.y, 1);
+            rowY = new Vector4(y, -x, ma.y - y * a.x + x * a.y, 1);
         }
 
         void Build(GameConfig config)
@@ -259,6 +281,7 @@ namespace HiddenHarbours.Art
         {
             foreach (var m in _mounts)
             {
+                if (m.Line != null && m.Showing) LitLines--;
                 Destroy(m.BaseSprite);
                 if (m.GlowSprite) Destroy(m.GlowSprite);
                 if (m.Root) { m.Root.SetActive(false); Destroy(m.Root); }

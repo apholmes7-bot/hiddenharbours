@@ -375,6 +375,7 @@ namespace HiddenHarbours.Art
             // ADR 0027 #8: object reflections. The tag says "this renderer KNOWS how to draw a
             // reflection"; ReflectionRegistry.RenderingLayer says "…and it should" (see below).
             private static readonly ShaderTagId s_ReflectTag = new ShaderTagId("HHReflect");
+            private static readonly ShaderTagId s_LineTag = new ShaderTagId("HHReflectLine");
             // W4-4c: the props under the water. The tag says "this renderer KNOWS how to draw under the
             // water"; UnderWaterRegistry.RenderingLayer says "…and it is under it now".
             private static readonly ShaderTagId s_UnderWaterTag = new ShaderTagId("HHUnderWater");
@@ -799,29 +800,34 @@ namespace HiddenHarbours.Art
                 // NO depth buffer and no interior mask: this is the flat mirrored silhouette the
                 // ADR's fidelity probe found sufficient at PPU 32. Premultiplied blending inside the
                 // pass means overlapping reflectors composite correctly with no sorting contract.
-                if (DrawReflections)
+                void RecordReflectors(ShaderTagId tag, string label, bool overlay)
                 {
                     using var builder = renderGraph.AddRasterRenderPass<ReflectPassData>(
-                        "HH Object Reflections", out ReflectPassData passData, profilingSampler);
+                        label, out ReflectPassData passData, profilingSampler);
                     var sorting = new SortingSettings(cameraData.camera) { criteria = SortingCriteria.None };
-                    var drawing = new DrawingSettings(s_ReflectTag, sorting) { perObjectData = PerObjectData.None };
+                    var drawing = new DrawingSettings(tag, sorting) { perObjectData = PerObjectData.None };
                     var filtering = new FilteringSettings(RenderQueueRange.all, -1,
                                                           ReflectionRegistry.RenderingLayer);
                     passData.Renderers = renderGraph.CreateRendererList(
                         new RendererListParams(renderingData.cullResults, drawing, filtering));
 
                     builder.UseRendererList(passData.Renderers);
-                    builder.SetRenderAttachment(reflectTex, 0);
+                    builder.SetRenderAttachment(reflectTex, 0, overlay ? AccessFlags.ReadWrite : AccessFlags.Write);
                     // The consumer is the in-scene water quad, whose read the graph cannot see —
                     // never cull, and publish the result.
                     builder.AllowPassCulling(false);
-                    if (mesh == null) builder.SetGlobalTextureAfterPass(reflectTex, ReflectionShaderIds.ReflectTex);
+                    if (overlay || mesh == null) builder.SetGlobalTextureAfterPass(reflectTex, ReflectionShaderIds.ReflectTex);
                     builder.SetRenderFunc((ReflectPassData data, RasterGraphContext ctx) =>
                     {
                         ctx.cmd.DrawRendererList(data.Renderers);
                     });
                 }
+                if (DrawReflections) RecordReflectors(s_ReflectTag, "HH Object Reflections", false);
                 if (mesh != null) RecordMeshReflection(renderGraph, mesh, reflectTex, w, h);
+                // A hull's opaque mirror would paint over the bulbs between rail and mast.
+                // Add their radiance last, before the shared water warp. No extra target.
+                if (DrawReflections && FestiveLights.LitLines > 0)
+                    RecordReflectors(s_LineTag, "HH Reflected String Lights", true);
                 // ---- THE PROPS UNDER THE WATER (W4-4c) --------------------------------------------
                 // One more filtered renderer list: every renderer that BOTH has an HHUnderWater pass AND
                 // carries UnderWaterRegistry.RenderingLayer (a shore plant wholly under the live water),

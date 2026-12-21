@@ -64,6 +64,22 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void ReflectedLineMeetsBothMirroredHooksAndReversesTheSag()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<GameConfig>(Path);
+            Assert.GreaterOrEqual(config.FestiveMaterial.FindPass("HHFestiveLine"), 0);
+            var mast = new Vector2(12, 7);
+            var rail = new Vector2(16, 4);
+            var reflectedMast = new Vector2(12, -5);
+            var reflectedRail = new Vector2(16, -1);
+            FestiveLights.MirrorRows(mast, rail, reflectedMast, reflectedRail, out var x, out var y);
+            Vector2 Image(Vector2 p) => new Vector2(x.x*p.x + x.y*p.y + x.z, y.x*p.x + y.y*p.y + y.z);
+            Assert.Less(Vector2.Distance(Image(mast), reflectedMast), .0001f);
+            Assert.Less(Vector2.Distance(Image(rail), reflectedRail), .0001f);
+            Assert.Less(x.x*y.y - x.y*y.x, 0);
+        }
+
+        [Test]
         public void AtlasAndMountsAreComplete()
         {
             var config = AssetDatabase.LoadAssetAtPath<GameConfig>(Path);

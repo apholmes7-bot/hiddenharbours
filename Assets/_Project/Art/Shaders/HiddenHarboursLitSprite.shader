@@ -178,7 +178,7 @@ Shader "HiddenHarbours/LitSprite"
                 float4 _Color;
                 float4 _LineMirrorX, _LineMirrorY;
                 float  _AlphaClip;
-                // Every lighting row, from the SHARED include. Two passes here (HHUnderWater below), and
+                // Every lighting row, from the SHARED include. Three passes here, and
                 // the SRP Batcher requires ONE UnityPerMaterial layout across a shader's passes: both take
                 // the rows from the same macros, which also keeps this shader and the tree on
                 // ONE property set as the family grows.
@@ -353,8 +353,10 @@ Shader "HiddenHarbours/LitSprite"
         Pass
         {
             Name "HHFestiveLine"
-            Tags { "LightMode" = "HHReflect" }
-            Blend One OneMinusSrcAlpha      // premultiplied: shared reflection target
+            Tags { "LightMode" = "HHReflectLine" }
+            // Keep the hull's coverage and add only the mirrored emitter.
+            Blend One One
+            ColorMask RGB
             Cull Off
             ZWrite Off
             ZTest Always                    // no depth buffer here; the list's sort orders the sources
