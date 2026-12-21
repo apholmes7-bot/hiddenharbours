@@ -173,10 +173,9 @@ namespace HiddenHarbours.App
             _ashore = landingNow && _moment.Ashore;
             _onLadder = _ashore && _moment.OnLadder;
             _now = now;
-            _climbing = false;
-            ForegroundAgainst = null;
-            CrossingStage = null;
-            RungLoops = 0f;
+            // Between Update and LateUpdate the last drawn pose is still visible.
+            // Keep its crossing stage and clip together until Place samples the next one.
+            if (!_onLadder) ClearCrossing();
             AtLadderTop.enabled = _onLadder && _moment.WharfCrate >= 0 && AtLadderTop.sprite != null;
             _load.Tick(_moment, now, _ashore && _moment.Crate >= 0);
 
@@ -193,6 +192,14 @@ namespace HiddenHarbours.App
                 bool down = landing != null && landing.AtCounterAt(now, g) > 0 && _atCounter[g].sprite != null;
                 if (_atCounter[g].enabled != down) _atCounter[g].enabled = down;
             }
+        }
+
+        private void ClearCrossing()
+        {
+            _climbing = false;
+            ForegroundAgainst = null;
+            CrossingStage = null;
+            RungLoops = 0f;
         }
 
         private bool TryCrossing(Vector2 top, double now, out WashboardCrossing path)
@@ -234,6 +241,7 @@ namespace HiddenHarbours.App
                 return;
             }
 
+            ClearCrossing();
             NpcLadderLeg leg = LadderLeg();
             NpcLadderLeg.Pose p = leg.At(_moment.Step01, up);
             _climbing = p.Climbing;
