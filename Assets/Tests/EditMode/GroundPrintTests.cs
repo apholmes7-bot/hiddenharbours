@@ -17,6 +17,62 @@ namespace HiddenHarbours.Tests.EditMode
     public class GroundPrintTests
     {
         private const double SecondsPerDay = 1800d;   // the shipped day: 30 real minutes
+
+        [Test]
+        public void ClearingTheDiggingGroundKeepsThePaintedSandUnderBothWalkers()
+        {
+            var go = new GameObject("print surface");
+            try
+            {
+                var ground = go.AddComponent<HiddenHarbours.World.StPetersPlantGround>();
+                ground.Data = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.World.PlantFieldGroundData>(
+                    "Assets/_Project/Data/Plants5/StPetersPlantGround.asset");
+                foreach (float y in new[] { 1.25f, 2.75f })
+                {
+                    Assert.True(ground.TryGetZone(new Vector2(-68, y), out string zone));
+                    Assert.AreEqual(GroundSurface.Sand, GroundPrintSettings.Default.SurfaceForZone(zone));
+                }
+                Assert.False(ground.TryGetZone(new Vector2(-370, -250), out _));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(go); }
+        }
+
+        [Test]
+        public void ClearedGroundUsesTheCachedPaintEvenAfterTheTextureIsReleased()
+        {
+            var go = new GameObject("cached surface");
+            var data = ScriptableObject.CreateInstance<HiddenHarbours.World.PlantFieldGroundData>();
+            var paint = new Texture2D(3, 1, TextureFormat.RGBA32, false, true);
+            try
+            {
+                var ground = go.AddComponent<HiddenHarbours.World.StPetersPlantGround>();
+                data.Width = 3;
+                data.Height = 1;
+                data.CellSize = 1;
+                data.Payload = Convert.ToBase64String(new byte[] { 3, 0, 255 });
+                paint.SetPixels(new[] { Color.blue, Color.green, Color.red });
+                paint.Apply();
+                data.ShoreCover = paint;
+                ground.Data = data;
+                Assert.True(ground.TryGetZone(Vector2.zero, out string sand));
+                Assert.AreEqual("sand", sand);
+                paint.Apply(false, true);
+                Assert.True(ground.TryGetZone(Vector2.right, out string marram));
+                Assert.AreEqual("marram", marram);
+                Assert.False(ground.TryGetZone(Vector2.right * 2, out _));
+                Assert.That(() =>
+                {
+                    for (int i = 0; i < 256; i++) ground.TryGetZone(new Vector2(i % 3, 0), out _);
+                }, Is.Not.AllocatingGCMemory());
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(go);
+                UnityEngine.Object.DestroyImmediate(data);
+                UnityEngine.Object.DestroyImmediate(paint);
+            }
+        }
+
         private static readonly double Lifetime = GroundPrintMath.LifetimeSeconds(24d, SecondsPerDay);
 
         private readonly List<GroundPrintMade> _published = new List<GroundPrintMade>();

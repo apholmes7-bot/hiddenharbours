@@ -186,6 +186,21 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
+        public void CastPalette_KeepsTheOriginalDeepAndBlack_AlongsideRig12sDefaults()
+        {
+            Assert.AreEqual("deep", Host12.EvaluateString($"{G12}.BUILDS.deckboss.skin"));
+            Assert.AreEqual("jet", Host12.EvaluateString($"{G12}.BUILDS.deckboss.hair"));
+            Assert.AreEqual(1, Array.FindAll(List(Host12, G12 + ".OPTIONS.skin"), s => s == "deep10").Length);
+            foreach (var (field, table) in new[] { ("skin", "SKINS"), ("hair", "HAIRS") })
+            {
+                string original = $"{G10}.BUILDS.deckboss.{field}";
+                string copy = $"{G12}.castPalette10.deckboss.{field}";
+                Assert.AreEqual(Host10.EvaluateString($"{G10}.palettes.{table}[{original}].join(',')"),
+                                Host12.EvaluateString($"{G12}.palettes.{table}[{copy}].join(',')"), field);
+            }
+        }
+
+        [Test]
         public void Rig10sSkeletonAndEveryRig10Clip_AreKept()
         {
             string bones = "{0}.skeleton('fisher').map(function(b){{return b.id+'<'+b.parent;}})";

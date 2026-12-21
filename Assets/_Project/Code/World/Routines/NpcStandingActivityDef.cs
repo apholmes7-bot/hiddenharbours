@@ -14,6 +14,9 @@ namespace HiddenHarbours.World
         [Tooltip("The clips she plays while she stands here, a turn at a time.")]
         public NpcClipRotation Rotation = new NpcClipRotation();
 
+        [Tooltip("Dig one tide-washed clam hole in front of this fixed station during the shift.")]
+        public bool DigsClams;
+
         [Tooltip("Degrees she is turned off her station's heading while she stands here, so the camera sees a lean " +
                  "side-on rather than from behind. Which way is her key's (half the villagers turn left, half right), " +
                  "so two neighbours at a bar turn their own ways. 0 = she faces as her station says.")]

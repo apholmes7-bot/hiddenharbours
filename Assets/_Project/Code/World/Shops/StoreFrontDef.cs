@@ -86,6 +86,11 @@ namespace HiddenHarbours.World
         /// clock: it changes at the moment she turns the board, standing at it, on a day she does. Off for every piece
         /// authored before it, which keeps the clock's hours. Append-only.</summary>
         public bool ByKeepersHand;
+
+        /// <summary>Where the piece rides while the keeper carries it in or out (a step of her closing-up names it), from
+        /// her feet in metres: x to her right, y ahead of her on the ground, z up the screen to her hands. Unused for a
+        /// piece nobody carries. Append-only.</summary>
+        public Vector3 CarriedOffset;
     }
 
     /// <summary>
