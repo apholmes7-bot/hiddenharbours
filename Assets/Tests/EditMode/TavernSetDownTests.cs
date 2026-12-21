@@ -130,6 +130,95 @@ namespace HiddenHarbours.Tests
         }
 
         [Test]
+        public void CounterDrinkStaysThroughTheLeanAndReturnsAfterEverySip()
+        {
+            var bar = AssetDatabase.LoadAssetAtPath<NpcStandingActivityDef>(ActivityFolder + "/BarCustomerActivity.asset");
+            var surface = bar.Surface;
+            int held = 0;
+            foreach (var skin in SkinsWithClipProps().Where(s => s.DrawsAsMesh(surface.SipState)))
+            {
+                Assert.IsTrue(surface.TryDrinkAt(skin, "leanOnBar", 0, out var drink, out var rest, out _));
+                Assert.AreEqual("mug_stoneware", drink.Variant);
+                Assert.AreEqual(ClipPropHand.Resting, rest.Hand);
+                Assert.IsTrue(skin.TryGetClip(surface.SipState, out var sip));
+                for (int f = 0; f < sip.FrameCount; f++)
+                {
+                    Assert.IsTrue(surface.TryDrinkAt(skin, surface.SipState, f, out var mug, out var key, out var reach));
+                    Assert.AreSame(drink, mug);
+                    if (reach) held++;
+                    else Assert.AreEqual(rest.Position, key.Position);
+                }
+            }
+            Assert.Positive(held);
+        }
+
+        [Test]
+        public void OneVesselFollowsTheRightHandAndReturnsToItsOwnSpot()
+        {
+            var seat = AssetDatabase.LoadAssetAtPath<NpcSeatedActivityDef>(ActivityFolder + "/RoundTableSeatActivity.asset");
+            var surface = seat.Surface;
+            int lifted = 0;
+            foreach (var skin in SkinsWithClipProps().Where(s => s.DrawsAsMesh(surface.SipState)))
+            {
+                Assert.IsTrue(surface.TryDrink(skin, out var mug, out var rest));
+                var world = new Matrix4x4[skin.BoneCount];
+                var arm = new RowingPoseSolver(skin.Bones);
+                int tool = skin.IndexOfBone(HeldPropSockets.RightHandTool);
+                foreach (string state in new[] { surface.SipState, surface.DrinkRestState, "toast", "sitTapFoot", "sitTalk" })
+                {
+                    if (!skin.TryGetClip(state, out var clip)) continue;
+                    for (int f = 0; f < clip.FrameCount; f++)
+                    {
+                        Assert.IsTrue(surface.TryDrinkAt(skin, state, f, out var drink, out var key, out bool reach));
+                        Assert.AreSame(mug, drink);
+                        if (f == 0 || f == clip.FrameCount - 1 || !reach) Assert.AreEqual(rest.Position, key.Position);
+                        if (!reach) continue;
+                        CharacterSkinPose.ComposeWorld(clip, f, skin.Bones, world);
+                        arm.ReachRightTool(world, key.Position);
+                        float gap = Vector3.Distance(world[tool].MultiplyPoint3x4(Vector3.zero), key.Position);
+                        Assert.Less(gap, 1f / skin.PxPerMetre, $"{skin.name} {state} f{f}");
+                        if (key.Hand == ClipPropHand.Right && state == surface.SipState) lifted++;
+                    }
+                }
+            }
+            Assert.Positive(lifted);
+        }
+
+        [Test]
+        public void DrinkScheduleRepeatsAfterSeeking_AndStaggersNeighbours()
+        {
+            var rotation = AssetDatabase.LoadAssetAtPath<NpcSeatedActivityDef>(ActivityFolder + "/RoundTableSeatActivity.asset").Rotation;
+            var lengths = new TavernClipSchedule.SkinClipLengths(SkinsWithClipProps().First(s => s.DrawsAsMesh(rotation.SipState)));
+            string State(int time, uint id) =>
+                rotation.TryAt(time, id, lengths, out var state, out _, out _) ? state : "";
+            var times = Enumerable.Range(0, (int)(2 * rotation.TurnSeconds * rotation.SipEveryTurns)).ToArray();
+            var first = times.Where(t => State(t, FigureKeyHash.Of("npc.marguerite_leblanc")) == rotation.SipState).ToArray();
+            Assert.IsNotEmpty(first);
+            CollectionAssert.AreEqual(first, times.Reverse().Where(t => State(t, FigureKeyHash.Of("npc.marguerite_leblanc")) == rotation.SipState).Reverse());
+            CollectionAssert.AreNotEqual(first, times.Where(t => State(t, FigureKeyHash.Of("npc.monique_landry")) == rotation.SipState));
+        }
+
+        [Test]
+        public void OnlyOccupiedPlacesHaveADrink_EvenOnQuietTurns()
+        {
+            var seats = TavernSeatings();
+            Assert.IsNotEmpty(seats);
+            foreach (var skin in SkinsWithClipProps())
+            foreach (var (_, activity) in seats)
+            {
+                if (!activity.DrawsOn(skin)) continue;
+                var occupied = activity.Surface;
+                Assert.IsTrue(occupied.TryDrink(skin, out var drink, out var key), skin.name);
+                Assert.AreEqual(ClipPropHand.Resting, key.Hand);
+                Assert.AreEqual("mug_pewter", drink.Variant);
+                Assert.AreEqual(activity.SetDownAt, (Vector2)key.Position);
+                Assert.IsFalse(default(ClipPropSurface).TryDrink(skin, out _, out _));
+                occupied.SetDown = ClipPropSetDown.NoSurfaceInReach;
+                Assert.IsFalse(occupied.TryDrink(skin, out _, out _));
+            }
+        }
+
+        [Test]
         public void EveryTavernSeatWithADrink_SetsItDownOnItsTable()
         {
             List<(string Station, NpcSeatedActivityDef Activity)> seatings = TavernSeatings();

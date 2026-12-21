@@ -185,6 +185,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void EveryPixelOfEveryFisherSheet_IsARigPaletteColour()
         {
             var palette = BakedPalette();
+            var ascentPalette = BakedPalette(ascent: true);
             var sheets = Directory.GetFiles(SheetsFolder, "Fisher_*.png").OrderBy(p => p).ToArray();
             Assert.Greater(sheets.Length, 0, $"No Fisher_*.png under {SheetsFolder}.");
 
@@ -199,6 +200,7 @@ namespace HiddenHarbours.Tests.EditMode
                 foreach (var path in sheets)
                 {
                     Assert.IsTrue(ImageConversion.LoadImage(tex, File.ReadAllBytes(path)), $"Could not decode {path}");
+                    var allowed = Path.GetFileName(path) == "Fisher_ladderUp.png" ? ascentPalette : palette;
                     foreach (var px in tex.GetPixels32())
                     {
                         if (px.a != 0 && px.a != 255) softAlpha.Add(px.a);
@@ -206,7 +208,7 @@ namespace HiddenHarbours.Tests.EditMode
 
                         opaque++;
                         int packed = (px.r << 16) | (px.g << 8) | px.b;
-                        if (palette.ContainsKey(packed)) continue;
+                        if (allowed.ContainsKey(packed)) continue;
 
                         strays.TryGetValue(packed, out int n);
                         strays[packed] = n + 1;
@@ -324,7 +326,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var w = Wardrobe();
             var fisher = FisherPreset();
-            var everything = BakedPalette().Keys.Select(Unpack).ToArray();
+            var everything = BakedPalette(ascent: true).Keys.Select(Unpack).ToArray();
 
             var owned = new List<Color32>();
             foreach (string axis in new[] { "outfit", "shirt" })
@@ -445,7 +447,7 @@ namespace HiddenHarbours.Tests.EditMode
         /// fixed materials (boots, leather, brass, ink, key) — and the tinted outline of every one of
         /// them.
         /// </summary>
-        static Dictionary<int, string> BakedPalette()
+        static Dictionary<int, string> BakedPalette(bool ascent = false)
         {
             var w = Wardrobe();
             var fisher = FisherPreset();
@@ -485,6 +487,21 @@ namespace HiddenHarbours.Tests.EditMode
             float browMix = float.Parse(brow.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
             var hairRamp = w.Ramps.Ramp("hair", fisher["hair"]);
             AddRamp("brow", new[] { CharacterPalette.KeyTint(hairRamp.Shades[0], ink[0], browMix) });
+
+            // Only the ascent is baked by rig 10. Its Fisher has stubble and an eye white.
+            // Both are face materials, outside the wardrobe's outfit and shirt axes.
+            if (ascent)
+            {
+                string rig = File.ReadAllText(RepoFile("docs/art/rigs/character/rig10/Art/characterIsoRig10.js"));
+                var white = Regex.Match(rig, @"const\s+EYE_WHITE\s*=\s*'(#\w{6})'");
+                var stub = Regex.Match(rig, @"stubR=skin\.map\(\(c,i\)=>mixHex\(c, hair\[clamp\(i-1,0,4\)\], ([0-9.]+)\)");
+                Assert.IsTrue(white.Success && stub.Success, "Check rig 10's eye and stubble materials.");
+                AddRamp("eye white", new[] { HexTo32(white.Groups[1].Value) });
+                float mix = float.Parse(stub.Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture);
+                var skin = w.Ramps.Ramp("skin", fisher["skin"]).Shades;
+                AddRamp("stubble", skin.Select((shade, i) =>
+                    CharacterPalette.KeyTint(shade, hairRamp.Shades[Mathf.Clamp(i - 1, 0, 4)], mix)));
+            }
 
             return palette;
         }

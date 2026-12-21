@@ -185,3 +185,13 @@ seen in-engine. Unverified:
   carries the light; there is no glow sprite for it.
 - **The board's lettering is 7 px high** in the hand of LeBlanc's board. TAVERN reads at 1x; the V and N are the least
   certain glyphs.
+
+## Occupied places in St Peters
+
+A drink is part of the villager's pose. No sale, inventory change or save entry occurs. The tavern admits no pets. Only the hearth flickers.
+
+Set DrinkRestState on the activity to a clip whose first frame has a resting vessel. The seated activities use drinkSeated for the pewter mug, the standing customer uses drinkStanding for stoneware. The round table and booth set their own grip points and height corrections. DrinkSortRungs clears the furniture at the seat's sort point. Leave DrinkRestState empty elsewhere.
+
+The presenter uses one mesh for the whole visit. SipEveryTurns schedules one cycle of SipState with an offset from the villager's key. Other turns keep the weighted choices, including quiet turns and gestures that follow the band. The right hand targets the adjusted grip after the pose blend. No drink is spawned on the furniture prefab.
+
+For a four-place camera check, run TavernLifeBeatPlatePlayTests with `-tavernLifeBeatPlates <output> -drinkTable yes`. The fixture lends the door table two extra places and restores the stations and routines after capture.

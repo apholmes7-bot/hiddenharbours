@@ -108,8 +108,11 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         /// <summary>A villager on her own feet: a sprite and a key, and no hull.</summary>
-        private sealed class FakeAshoreStand : ICharacterFigureAshoreStand
+        private sealed class FakeAshoreStand : ICharacterFigureAshoreStand, IFigureShelter, IAttireWeather
         {
+            public bool Cold { get; set; }
+            public bool Raining { get; set; }
+            public bool Indoors { get; set; }
             public IsoCharacterSprite Character;
             public string Key;
 
@@ -811,6 +814,116 @@ namespace HiddenHarbours.Tests.Art.EditMode
             // What those seeds mean for a four-frame idle: the phases the two-villager case reads.
             Assert.AreEqual(2, CharacterSkinPose.PhaseFrame(1714630061, "idle", IdleFrameCount));
             Assert.AreEqual(1, CharacterSkinPose.PhaseFrame(485244004, "idle", IdleFrameCount));
+        }
+
+        [Test]
+        public void DoorCrossingWaitsForTheWholeOverlayToLeaveViewOrTheVillagerToHide()
+        {
+            UseFreshIdPool();
+            UseScriptedTime(worldSeed: 0);
+            _config.MeshCastAshore = true;
+            var visual = UnityEditor.AssetDatabase.LoadAssetAtPath<CharacterVisualDef>(
+                "Assets/_Project/Data/Characters/BasilIso.asset");
+            _character.Configure(visual);
+            var stand = AshoreStand(_character, KeyA);
+            var presenter = Attach(_characterGo, stand);
+            var camera = Camera.main;
+            if (camera == null)
+            {
+                camera = Track(new GameObject("Door camera")).AddComponent<Camera>();
+                camera.tag = "MainCamera";
+                camera.orthographic = true;
+            }
+            Vector3 AtHeight(float y) => camera.ViewportToWorldPoint(new Vector3(0.5f, y, 10f));
+            _characterGo.transform.position = AtHeight(0.5f);
+
+            void Draw() => presenter.PoseFigure(stand, false);
+            stand.Cold = true;
+            Draw();
+            var figure = presenter.AshoreFigure;
+            Assert.AreSame(visual.WinterOutfit, figure.Attire);
+            stand.Indoors = true;
+            Draw();
+            Assert.AreSame(visual.WinterOutfit, figure.Attire);
+            Assert.That(() => Draw(), Is.Not.AllocatingGCMemory());
+
+            // Feet outside, upper body still in view.
+            _characterGo.transform.position = AtHeight(0f) + Vector3.down * 0.1f;
+            Draw();
+            Assert.AreSame(visual.WinterOutfit, figure.Attire);
+            _characterGo.transform.position = AtHeight(0f) + Vector3.down * (figure.AshoreOverlay.bounds.size.y + 1);
+            Draw();
+            Assert.IsNull(figure.Attire);
+
+            _characterGo.transform.position = AtHeight(0.5f);
+            stand.Indoors = false;
+            Draw();
+            Assert.IsNull(figure.Attire);
+            stand.Indoors = true;
+            Draw();
+            _sprite.enabled = false;
+            Draw();
+            _sprite.enabled = true;
+            Draw();
+            Assert.IsNull(figure.Attire, "Turning back cancels the exit.");
+
+            stand.Indoors = false;
+            Draw();
+            Assert.IsNull(figure.Attire);
+            _sprite.enabled = false;
+            Draw();
+            stand.Raining = true;
+            _sprite.enabled = true;
+            Draw();
+            Assert.AreSame(visual.RainOutfit, figure.Attire, "Use the weather at reveal.");
+            AssertDrawsAshore(presenter, _sprite);
+        }
+
+        [Test]
+        public void WeatherChangesAndDoorCrossingsReuseThePosedFigureWithoutAllocating()
+        {
+            UseFreshIdPool();
+            UseScriptedTime(worldSeed: 0);
+            _config.MeshCastAshore = true;
+            // Exercise actual clothing swaps, including when the test scene has a main camera.
+            if (Camera.main != null)
+                _characterGo.transform.position = Camera.main.ViewportToWorldPoint(new Vector3(2f, 0.5f, 10f));
+            var visual = UnityEditor.AssetDatabase.LoadAssetAtPath<CharacterVisualDef>(
+                "Assets/_Project/Data/Characters/BasilIso.asset");
+            _character.Configure(visual);
+            var stand = AshoreStand(_character, KeyA);
+            var presenter = Attach(_characterGo, stand);
+            stand.Cold = true;
+
+            void Change(bool indoors, bool rain)
+            {
+                stand.Indoors = indoors;
+                stand.Raining = rain;
+                presenter.PoseFigure(stand, false);
+            }
+
+            Change(false, false);
+            var figure = presenter.AshoreFigure;
+            Assert.AreSame(visual.WinterOutfit, figure.Attire);
+            Material Drawn() => figure.GetComponentInChildren<MeshRenderer>(true).sharedMaterial;
+            var page = (Texture2D)Drawn().GetTexture(IsoFacetShaderIds.RampTex);
+            Assert.AreSame(page, Drawn().GetTexture(IsoFacetShaderIds.DarkRampTex));
+            Assert.IsFalse(page.isReadable);
+            Assert.AreEqual(1, page.mipmapCount);
+            Assert.AreEqual(FilterMode.Point, page.filterMode);
+            Change(false, true);
+            Assert.AreSame(page, Drawn().GetTexture(IsoFacetShaderIds.RampTex));
+            Assert.AreSame(visual.RainOutfit, figure.Attire);
+            Change(true, true);
+            Assert.IsNull(figure.Attire);
+            Assert.That(() =>
+            {
+                Change(false, false);
+                Change(false, true);
+                Change(true, true);
+            }, Is.Not.AllocatingGCMemory());
+            Assert.AreSame(figure, presenter.AshoreFigure);
+            AssertDrawsAshore(presenter, _sprite);
         }
 
         [Test]

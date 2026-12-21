@@ -211,6 +211,7 @@ namespace HiddenHarbours.Art
         /// <summary>Is her cabin lit right now, as <see cref="BoatLamps"/> last said? Public so a test
         /// reads the state rather than inferring it back out of which quads happen to be enabled.</summary>
         public bool Lit => _lit;
+        internal float DrawnIntensity => _mpb != null ? _mpb.GetFloat(IdIntensity) : 0f;
 
         /// <summary>The renderer the panes are drawn by — null before the first build. Public so a
         /// fixture can measure what actually draws rather than what was asked for.</summary>

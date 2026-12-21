@@ -123,6 +123,7 @@ namespace HiddenHarbours.Art
         private static Material _sharedMaterial;
         private static readonly int TideId = Shader.PropertyToID(TideProperty);
         private static readonly int SeaLevelId = Shader.PropertyToID(SeaLevelProperty);
+        private static readonly int PlankRowsId = Shader.PropertyToID("_SnowPlankRows");
         private static readonly int HeightId = Shader.PropertyToID("_HHFaceHeight");
         private static readonly int HeightDecodeId = Shader.PropertyToID("_HHFaceHeightDecode");
         private static readonly int DressId = Shader.PropertyToID(DressProperty);
@@ -275,6 +276,11 @@ namespace HiddenHarbours.Art
             _block.SetVector(HeightDecodeId, new Vector4(_heightDecode.x, _heightDecode.y,
                 _heightDecode.z, _heightTexture != null ? 1f : 0f));
             _block.SetVector(DressId, DressVector(_dressing));
+            // stpLandingDeck[Extension].contract.json surface lip rows, from the top.
+            // The height channel alone saturates across both deck and fascia.
+            bool landing = _heightTexture != null && (_heightTexture.name == "stpLandingDeck_height" ||
+                _heightTexture.name == "stpLandingDeckExtension_height");
+            _block.SetVector(PlankRowsId, landing ? new Vector4(6, 125, _heightTexture.height, 1) : Vector4.zero);
             _renderer.SetPropertyBlock(_block);
         }
 

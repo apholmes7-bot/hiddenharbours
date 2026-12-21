@@ -323,6 +323,16 @@ namespace HiddenHarbours.Core
                                  + Mathf.Clamp(StartDayOfSeason, 1, System.Math.Max(1, DaysPerSeason)) - 1;
         [Min(1)] public int DaysPerWeek = 7;
         [Min(1)] public int DaysPerSeason = DefaultDaysPerSeason;
+        [Tooltip("First and last decorated days of Hard Winter, inclusive.")]
+        [Min(1)] public int FestiveStartDay = 10;
+        [Min(1)] public int FestiveEndDay = 18;
+        public TextAsset FestiveLayout;
+        public Texture2D FestiveAtlas;
+        public Material FestiveMaterial;
+
+        public bool IsFestive(Season season, int day) =>
+            season == Season.HardWinter && day >= 1 && day <= DaysPerSeason &&
+            day >= FestiveStartDay && day <= FestiveEndDay;
         [Tooltip("Which weekday is Market Day at Nine Mile Creek (0 = Monday).")]
         public int MarketDayIndex = 4; // Friday
 
@@ -1484,6 +1494,9 @@ namespace HiddenHarbours.Core
                  "every cast sprite is back exactly.")]
         public bool MeshCast = DefaultMeshCast;
 
+        [Tooltip("Deck stance bands in degrees of hull roll and the crew's share of the counter-lean.")]
+        public DeckStanceSettings DeckStances = new DeckStanceSettings();
+
         /// <summary>
         /// Code default for <see cref="MeshCastAshore"/>: <b>OFF</b>. The shipped
         /// <c>GameConfig.asset</c> turns it <b>ON</b>, by the owner's ruling of 2026-09-27
@@ -1535,11 +1548,12 @@ namespace HiddenHarbours.Core
                  "with no leaf detail left in it. 0.55 is the shipped read.")]
         public float FoliageSilhouetteStrength = DefaultFoliageSilhouetteStrength;
 
-        [Header("Foliage snow (tree snow by the calendar, recomputed and never saved)")]
+        [Header("Seasonal snow (recomputed, never saved)")]
         [Tooltip("When the snow comes to the trees and when it leaves, in days of the calendar. The trees " +
                  "wear the cover for the day the clock is on; nothing about it is saved, so a load shows " +
-                 "that day's snow. Ground, roof and shrub snow are later work and are not driven by this yet.")]
+                 "that day's snow. Ground, roofs and decks share this curve.")]
         public FoliageSnowSettings FoliageSnow = FoliageSnowSettings.Default;
+        public SnowfallSettings Snowfall = SnowfallSettings.Default;
 
         [Header("Depth drop (Rod Fishing v2 — the weighted rig's fall + the slack bottom tell)")]
         [Tooltip("The depth-fishing game's tunables (drop a weighted rig, count the fall, feel the floor): " +

@@ -155,6 +155,26 @@ namespace HiddenHarbours.Tests.PlayMode
             Flush();
         }
 
+        /// <summary>Compare the landing at game zoom, using the same camera and clock on both revisions.</summary>
+        [UnityTest, Timeout(Timeout), Explicit("evidence run; by name only")]
+        public IEnumerator Zz_TavernDoorstep_ShadowAtGameZoom()
+        {
+            yield return Begin();
+            _tavern = Object.FindObjectsByType<BuildingInterior>(FindObjectsSortMode.None)
+                            .FirstOrDefault(b => b.GetComponent<TavernDoor>() != null);
+            Assert.IsNotNull(_tavern, "no tavern in the scene");
+            Vector2 doorAt = _tavern.DoorWorld;
+            Vector2 away = doorAt + new Vector2(30f, -20f);
+            foreach (float hour in new[] { 10f, 16f, 21.5f })
+            {
+                yield return Frame(doorAt + CamFromDoor, hour, away, true);
+                yield return Hold(3);
+                SaveFrame(Path.Combine(_dir, $"tavern_{Tag(hour)}_game.png"));
+                Note($"{Tag(hour)} door {Pt(doorAt)}, camera height {_stage.Camera.orthographicSize * 2f:0.00} m");
+            }
+            Flush();
+        }
+
         /// <summary>Diagnosis: what lights the doorstep at night with the door open. Every scene light within 4 m of the
         /// door with its numbers, then the same frame with the door's light off, the lamp shadows off and the ground
         /// pools off, one at a time.</summary>
@@ -290,6 +310,58 @@ namespace HiddenHarbours.Tests.PlayMode
                     system.GetType().Name, PatchMean(true), PatchMean(false)));
                 system.enabled = true;
                 yield return Hold(10);
+            }
+            Flush();
+        }
+
+        /// <summary>The day hours the step's sun shadow is judged at: morning, the afternoon the clips film, late afternoon.</summary>
+        static readonly float[] DayHours = { 9f, 14f, 17.5f };
+
+        /// <summary>
+        /// The step's sun shadow by day: at 09:00, 14:00 and 17:30, at the game lens and closer, the tavern shell's shadow
+        /// as the game now casts it (its cast floor at the front wall's foot) and, the same frame, with the floor taken off
+        /// (how it cast before). Logs the patch on the road below the step and the band before the wall each way.
+        /// </summary>
+        [UnityTest, Timeout(Timeout), Explicit("evidence run; by name only")]
+        public IEnumerator Zz_TavernStepShadow_Day()
+        {
+            yield return Begin();
+            _tavern = Object.FindObjectsByType<BuildingInterior>(FindObjectsSortMode.None)
+                            .FirstOrDefault(b => b.GetComponent<TavernDoor>() != null);
+            Assert.IsNotNull(_tavern, "no tavern in the scene");
+            _door = _tavern.GetComponent<DoorLeaf>();
+            Vector2 doorAt = _tavern.DoorWorld;
+            Vector2 away = doorAt + new Vector2(30f, -20f);
+            Assert.IsNotNull(SunCasterInstaller.Instance, "no sun caster installer in the running game");
+            SpriteShadow shell = SunCasterInstaller.Instance.Installed
+                .FirstOrDefault(s => s != null && s.transform == _tavern.transform);
+            Assert.IsNotNull(shell, "the tavern shell has no installed sun shadow");
+            float floor = shell.CastFloorBelowPivot;
+            Assert.IsFalse(float.IsInfinity(floor), "the installer did not hand the tavern shell its cast floor");
+            int floored = SunCasterInstaller.Instance.Installed.Count(s => s != null && !float.IsInfinity(s.CastFloorBelowPivot));
+            Note(string.Format(CultureInfo.InvariantCulture, "door {0}; shell at {1}; cast floor {2:0.#####} below the pivot; casters with a floor: {3}",
+                Pt(doorAt), Pt(_tavern.transform.position), floor, floored));
+            foreach (float h in DayHours)
+            {
+                yield return Frame(doorAt + CamFromDoor, h, away, true);
+                yield return Hold(150);
+                foreach (bool after in new[] { true, false })
+                {
+                    shell.CastFloorBelowPivot = after ? floor : float.PositiveInfinity;
+                    yield return Hold(10);
+                    SaveFrame(Path.Combine(_dir, $"stepshadow_{Tag(h)}_{(after ? "after" : "before")}_game.png"));
+                }
+                yield return Camera(doorAt + CloseFromDoor, CloseLens);
+                yield return Hold(30);
+                foreach (bool after in new[] { true, false })
+                {
+                    shell.CastFloorBelowPivot = after ? floor : float.PositiveInfinity;
+                    yield return Hold(10);
+                    SaveFrame(Path.Combine(_dir, $"stepshadow_{Tag(h)}_{(after ? "after" : "before")}_close.png"));
+                    Note(string.Format(CultureInfo.InvariantCulture, "{0} {1}: patch below the step {2:0.0}, road beside it {3:0.0}, band before the wall {4:0.0}",
+                        Tag(h), after ? "after " : "before", PatchMean(true), PatchMean(false), BandMean()));
+                }
+                shell.CastFloorBelowPivot = floor;
             }
             Flush();
         }

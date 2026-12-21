@@ -53,6 +53,21 @@ namespace HiddenHarbours.Art
         private VesselWay _way = VesselWay.UnderWay;
 
         public void OnVesselWayChanged(VesselWay way) => _way = way;
+        // Plan-driven boats have no body. A posed stern also moves with pitch,
+        // heave and water displacement, even when the prop has stopped.
+        private IWakeSource PlannedWake()
+        {
+            for (int i = 0; i < WakeSources.Count; ++i)
+            {
+                var source = WakeSources.At(i);
+                if (source.WakeRoot && transform.IsChildOf(source.WakeRoot)) return source;
+            }
+            return null;
+        }
+
+        internal static float WayShare(Vector2 velocity, float knee)
+            => Mathf.Clamp01(velocity.magnitude / Mathf.Max(knee, Mathf.Epsilon));
+
         private Vector2 _wakeHeading = Vector2.up;
 
         /// <summary>Water-frame point used for this frame's newly deposited foam: the drawn transom with
@@ -410,13 +425,16 @@ namespace HiddenHarbours.Art
             // Rendered heave/pitch move the anchor but are not forward drive through water.
             // A moored visual moves with tide and waves; that movement is not travel.
             Vector2 heading = _wakeHeading.sqrMagnitude > 1e-8f ? _wakeHeading.normalized : Vector2.up;
+            var plan = _hullBody == null ? PlannedWake() : null;
+            float way = plan == null ? 1f : WayShare(plan.WakeVelocity, _wakeSpeedKnee);
             Vector2 through = Vector2.zero;
             float yawRate = 0f;
             if (_primed && dt > 0f && _way != VesselWay.Moored)
             {
                 Vector2 overGround = _hullBody != null
-                    ? _hullBody.linearVelocity : (stern - _previousStern) / dt;
+                    ? _hullBody.linearVelocity : plan != null ? plan.WakeVelocity : (stern - _previousStern) / dt;
                 through = overGround - sample.CurrentVector;
+                if (plan != null) through = Vector2.ClampMagnitude(through, overGround.magnitude);
                 yawRate = Vector2.SignedAngle(_previousHeading, heading) * Mathf.Deg2Rad / dt;
             }
             _previousStern = stern;
@@ -433,6 +451,10 @@ namespace HiddenHarbours.Art
             HullWaveSettings hullWaves = GameServices.HullWaves;
             float strength = Mathf.Max(HullWaveMath.TrailFoamStrength(
                 _strength, _way != VesselWay.Moored, HullLengthMetres, !IsRowed(), in hullWaves), 0f);
+            // The plan owns the wake, including the stop. Do not switch back
+            // to full-strength stern slap as she makes fast. Unscripted moorings
+            // retain their independent current and heave response.
+            strength *= way;
             _fanNow = HullWaveMath.FoamFanFraction(_spreadKelvinFraction, in hullWaves);
 
             // The trail is shed from the end that TRAILS: the bow, when she makes way astern (the owner,
@@ -449,7 +471,7 @@ namespace HiddenHarbours.Art
                               (position - _previousPosition).sqrMagnitude >
                               _teleportMeters * _teleportMeters;
 
-            if (!_primed || teleported || swappedEnds || clockSeek || dt <= 0f)
+            if (way <= 0f || !_primed || teleported || swappedEnds || clockSeek || dt <= 0f)
             {
                 // First tick after (re)entering the water: seed the history so the hull does not
                 // register a phantom slap from a standing start, and lay nothing this frame.
