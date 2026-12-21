@@ -1121,8 +1121,8 @@ MonoBehaviour:
     FadeExponent: 1
     FadeSteps: 6
     StrideMetres: 0.75
-    FootLengthMetres: 0.28
-    FootWidthMetres: 0.11
+    FootLengthMetres: 0.32
+    FootWidthMetres: 0.14
     FootSideOffsetMetres: 0.09
     TireSegmentMetres: 0.5
     DefaultTireWidthMetres: 0.22
@@ -1220,6 +1220,7 @@ MonoBehaviour:
     MaxPlayerHoles: 32
     PoolSize: 64
     NpcFirstHoleGameMinutes: 3
+    NpcTossFrame: 7
     NpcHoleEveryGameMinutes: 20
     NpcMaxHolesPerPlace: 6
     NpcHoleReachMetres: 0.55

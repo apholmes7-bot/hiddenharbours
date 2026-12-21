@@ -136,12 +136,7 @@ namespace HiddenHarbours.Player
             Transform t = _renderer.transform;
             Transform facet = t.parent;
             if (facet == null || facet == _home) return false;
-            Vector3 tipFacet = t.localPosition + t.localRotation * _renderer.TipLocal;
-            Vector3 tipWorld = facet.TransformPoint(tipFacet);
-            Vector3 groundWorld = facet.TransformPoint(new Vector3(tipFacet.x, tipFacet.y, 0f));
-            // The point straight under the tip in the picture: the tip's own x, the ground's y.
-            ground = new Vector2(tipWorld.x, groundWorld.y);
-            lift = Mathf.Max(0f, tipWorld.y - groundWorld.y);
+            _renderer.TipOverGround(out ground, out lift);
             return true;
         }
 

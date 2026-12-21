@@ -75,14 +75,21 @@ namespace HiddenHarbours.App.Editor
         public const int StoneTouchTexels = 3;
 
         /// <summary>The stone walks. Each runs from a door's step down to the road on the ground its lane already
-        /// takes, and stops in a tidy edge at the road's near edge. The tavern has none (round 3): the road reaches
-        /// within half a metre of its step, and a walk cut to that edge was a scrap.</summary>
+        /// takes, and stops in a tidy edge at the road's near edge. The tavern's (2026-12-20, after its step was planked)
+        /// is a short landing: the road reaches within half a metre of its step, so it starts under the bottom tread and
+        /// fills the grass between the step and the road.</summary>
         public static readonly Walk[] Walks =
         {
             new Walk { Name = "basil", Tile = "StonePath", WidthMetres = 1.2f,
                 Line = new[] { new Vector2(-24.0f, 4.75f), new Vector2(-24.05f, 2.6f) },
                 RoadEdge = new[] { new Vector2(-24.9f, 3.15f), new Vector2(-23.2f, 2.85f) },
                 Why = "From the foot of Basil's porch steps down to the road's near edge, on his house walk; the base tile." },
+            new Walk { Name = "tavern", Tile = "StonePath", WidthMetres = 1.4f,
+                Line = new[] { new Vector2(-7.25f, 4.7f), new Vector2(-7.25f, 3.6f) },
+                RoadEdge = new[] { new Vector2(-8.1f, 3.95f), new Vector2(-6.4f, 4.35f) },
+                Why = "From under the tavern's bottom tread down to the road's near edge, on the tavern lane's last leg to " +
+                      "the door; the base tile, as Basil's. The road's edge climbs to the east here, so the landing is " +
+                      "deeper on its west side." },
         };
 
         public static string SpritePath(string stem) => $"{SpriteFolder}/TavernStreet_{stem}.png";

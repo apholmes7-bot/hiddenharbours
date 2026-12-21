@@ -49,17 +49,29 @@ MonoBehaviour:
   - StartHour: 13
     StationId: station.st_peters.farmhouse_dooryard_c
     Activity: 1
-    Why: the afternoon about the farmhouse yard
+    Why: an hour and a half about the farmhouse yard after his dinner
     Uninterruptible: 0
-    RegionId: 
-    CrossingCarrierId: 
+    RegionId:
+    CrossingCarrierId:
     CrossingSpeedMetresPerSecond: 0
     Doing: {fileID: 0}
     ArriveByStartHour: 0
-  - StartHour: 18
+  - StartHour: 14.5
+    StationId: station.st_peters.flats_dig_b
+    Activity: 1
+    Why: down to the flats with the farmhouse bucket to dig beside Junior on the afternoon
+      tide
+    Uninterruptible: 0
+    RegionId:
+    CrossingCarrierId:
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: d682f2fd62784143b3fd08735f94db80, type: 2}
+    ArriveByStartHour: 0
+  - StartHour: 17
     StationId: station.st_peters.home_farmhouse_b
     Activity: 0
-    Why: supper at the farmhouse with Gisele and Eileen
+    Why: home up the hill with his bucket of clams, for supper at the farmhouse with
+      Gisele and Eileen
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 

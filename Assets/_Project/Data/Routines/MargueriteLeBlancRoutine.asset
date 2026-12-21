@@ -19,13 +19,14 @@ MonoBehaviour:
   - StartHour: 7
     StationId: station.st_peters.store_counter
     Activity: 1
-    Why: "out of her own door to the board by the step, and she turns it to OPEN \u2014 she opens before anyone is up"
+    Why: "out of her own door to the board by the step, and she turns it to OPEN \u2014 she opens before anyone is up \u2014 then carries the goods out one at a time and sets them along the front"
     Uninterruptible: 1
-    Doing: {fileID: 11400000, guid: 47ee3064efb84fe09e0516699ac204bf, type: 2}
-  - StartHour: 7.2
+    Doing: {fileID: 11400000, guid: faf543293efe4e33aad596f4e2d87cb1, type: 2}
+  - StartHour: 7.6
     StationId: station.st_peters.store_counter
     Activity: 1
     Why: at her counter under the awning
+    Doing: {fileID: 11400000, guid: 98cfcd6a2349495187196054446177c7, type: 2}
   - StartHour: 13
     StationId: station.st_peters.post_office_door
     Activity: 2
@@ -35,12 +36,13 @@ MonoBehaviour:
     StationId: station.st_peters.store_counter
     Activity: 1
     Why: back at her counter
-  - StartHour: 17.5
+    Doing: {fileID: 11400000, guid: 98cfcd6a2349495187196054446177c7, type: 2}
+  - StartHour: 16.9
     StationId: station.st_peters.store_counter
     Activity: 1
-    Why: "half past five: along the porch to the board, and she turns it to CLOSED with the goods beside her"
+    Why: "out along the front, straightening the goods, until near half past five: then to the board, she turns it to CLOSED, and carries the goods in one at a time, done in time for the green"
     Uninterruptible: 1
-    Doing: {fileID: 11400000, guid: 64655f20c73642f3928eb33a4dab9e43, type: 2}
+    Doing: {fileID: 11400000, guid: 666fad8618d04f56ac3dbbf9cf1454b5, type: 2}
     ArriveByStartHour: 1
   - StartHour: 17.7
     StationId: station.st_peters.green_c

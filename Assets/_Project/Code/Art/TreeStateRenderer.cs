@@ -140,6 +140,16 @@ namespace HiddenHarbours.Art
                 return false;
 
             if (_renderer == null) _renderer = GetComponent<SpriteRenderer>();
+            if (_shadow == null) _shadow = GetComponent<SpriteShadow>();
+            Draw(_renderer, _shadow, sheets, Species, Ramps, stage, look, u);
+            _look = look;
+            _hasLook = true;
+            return true;
+        }
+
+        internal static void Draw(SpriteRenderer _renderer, SpriteShadow _shadow, ShapeSheets sheets,
+            TreeSpeciesDef Species, Texture2D Ramps, TreeStageRow stage, TreeSeasonClock.TreeLook look, double u)
+        {
             if (_renderer.sprite != sheets.Sprite) _renderer.sprite = sheets.Sprite;
 
             s_block ??= new MaterialPropertyBlock();
@@ -158,16 +168,11 @@ namespace HiddenHarbours.Art
             Rect cell = sheets.Sprite.rect;
             s_block.SetVector(CellId, new Vector4(cell.xMin, cell.yMin, cell.xMax, cell.yMax));
             s_block.SetFloat(AnchorId, stage.TrunkAnchor);
-            Vector3 p = transform.position;
+            Vector3 p = _renderer.transform.position;
             s_block.SetVector(RootId, new Vector4(p.x, p.y, 0f, 1f));
             _renderer.SetPropertyBlock(s_block);
 
-            if (_shadow == null) _shadow = GetComponent<SpriteShadow>();
             if (_shadow != null && _shadow.SilhouetteOverride != sheets.Shadow) _shadow.SilhouetteOverride = sheets.Shadow;
-
-            _look = look;
-            _hasLook = true;
-            return true;
         }
     }
 }
