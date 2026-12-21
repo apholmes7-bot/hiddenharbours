@@ -100,6 +100,127 @@ namespace HiddenHarbours.Tests.PlayMode
             Debug.Log("[O3Wave1b] PLATES_COMPLETE " + PlatePath());
         }
 
+#if UNITY_EDITOR
+        [UnityTest, Explicit("GPU measurement. Set HH_MEDIA_DIR for the CSV and the matched frames.")]
+        public IEnumerator StPeters_FenceStripCost()
+        {
+            RequireAGraphicsDevice();
+            string dir = System.Environment.GetEnvironmentVariable("HH_MEDIA_DIR");
+            if (string.IsNullOrEmpty(dir)) Assert.Ignore("Set HH_MEDIA_DIR for fence measurements.");
+            _look = Path.GetFullPath(Path.Combine(dir, "fences"));
+            yield return LoadRegion(StPeters);
+            EnsureTheFollow();
+            HoldTheMood();
+            yield return PinTheHour(Noon, ClearRunSeconds);
+
+            var strips = Object.FindObjectsByType<HiddenHarbours.Art.FenceStrip>()
+                .Select(strip => strip.GetComponent<SpriteRenderer>()).ToArray();
+            var sources = strips.Select(s => s.transform.parent.GetComponent<SpriteRenderer>()).Distinct().ToArray();
+            Assert.IsNotEmpty(sources);
+            // For a pixel-snapped view, moving its left and bottom edges up to the first
+            // occupied pixel row and column can only add panel centres.
+            const int step = 2;
+            float height = CameraZoomPolicy.WorldHeightForStep(step, CameraFollow.AssetsPPU, PlateHeightPx);
+            float pixel = height / PlateHeightPx;
+            Vector2 half = new Vector2(PlateWidthPx, PlateHeightPx) * (pixel * 0.5f);
+            var points = sources.Select(s => (Vector2)s.transform.position).ToArray();
+            int most = 0;
+            Vector2 centre = default;
+            foreach (float x in points.Select(p => p.x).Distinct().OrderBy(x => x))
+            {
+                float left = Mathf.Floor(x / pixel) * pixel;
+                var column = points.Where(p => p.x >= left && p.x < left + half.x * 2f).ToArray();
+                if (column.Length <= most) continue;
+                foreach (float y in column.Select(p => p.y).OrderBy(y => y))
+                {
+                    float bottom = Mathf.Floor(y / pixel) * pixel;
+                    int count = column.Count(p => p.y >= bottom && p.y < bottom + height);
+                    if (count <= most) continue;
+                    most = count;
+                    centre = new Vector2(left, bottom) + half;
+                }
+            }
+            yield return FrameOn(centre, height);
+            yield return RunTheWorld(ClearRunSeconds, centre);
+            yield return ShadersReady();
+            Assert.AreEqual(PlateWidthPx, _cam.pixelWidth);
+            Assert.AreEqual(PlateHeightPx, _cam.pixelHeight);
+            Assert.AreEqual(height, _cam.orthographicSize * 2f, pixel);
+            Assert.IsTrue(_cam.isActiveAndEnabled);
+            var view = new Rect(centre - half, half * 2f);
+            string info = StartFile("view.txt");
+            File.WriteAllLines(info, new[] {
+                $"centre={centre:F5} size={view.size:F5} panels={most}/{sources.Length} strips={strips.Length}",
+                SystemInfo.graphicsDeviceName
+            }.Concat(sources.Where(s => view.Contains(s.transform.position))
+                .Select(s => $"{s.name} {s.sprite.name} {s.transform.position:F4}")));
+
+            // Stand a moving sort at the gate for both sides of the comparison. Exercise
+            // entry and departure before timing, even when the title has no walker there.
+            var sorting = Object.FindFirstObjectByType<HiddenHarbours.Art.FenceStripSorting>();
+            var gate = sources.First(s => view.Contains(s.transform.position) && s.sprite.name.Contains("Gate"));
+            var mover = new GameObject("Fence crossing probe");
+            _spawned.Add(mover);
+            mover.transform.position = gate.transform.position;
+            mover.AddComponent<SpriteRenderer>();
+            mover.AddComponent<HiddenHarbours.Art.YSortSprite>().Dynamic = true;
+            for (int f = 0; f < 4; f++) yield return null;
+            Assert.IsTrue(gate.forceRenderingOff);
+            Assert.IsTrue(strips.Where(s => s.transform.parent == gate.transform).All(s => !s.forceRenderingOff));
+            mover.transform.position += Vector3.down * height;
+            for (int f = 0; f < 4; f++) yield return null;
+            Assert.IsFalse(gate.forceRenderingOff);
+            mover.transform.position = gate.transform.position;
+
+            // Unity's editor renders the active camera every frame. Only force a readback
+            // for the reference photos, before the warmup. Keep the same static scene.
+            const int blocks = 32, settle = 12, samples = 90;
+            var elapsed = new double[blocks * samples];
+            var calls = new long[elapsed.Length];
+            using var counter = OfferedCounter("Draw Calls Count");
+            int vsync = QualitySettings.vSyncCount, target = Application.targetFrameRate;
+            try
+            {
+                QualitySettings.vSyncCount = 0;
+                Application.targetFrameRate = -1;
+                for (int b = 0; b < blocks; b++)
+                {
+                    bool on = b % 2 != 0;
+                    sorting.enabled = on;
+                    if (b < 2)
+                    {
+                        for (int f = 0; f < settle; f++) yield return null;
+                        Assert.AreEqual(on, gate.forceRenderingOff);
+                        File.AppendAllText(info, $"on={on} split={sources.Count(s => s.forceRenderingOff)} activeStrips={strips.Count(s => !s.forceRenderingOff)}\n");
+                        SavePlate(on ? "Fence-on.png" : "Fence-off.png", Capture());
+                    }
+                    for (int f = 0; f < settle; f++) yield return null;
+                    double last = Time.realtimeSinceStartupAsDouble;
+                    for (int f = 0; f < samples; f++)
+                    {
+                        yield return null;
+                        double now = Time.realtimeSinceStartupAsDouble;
+                        int i = b * samples + f;
+                        elapsed[i] = (now - last) * 1000;
+                        last = now;
+                        calls[i] = counter.Valid ? counter.LastValue : 0;
+                        if (calls[i] <= 0) calls[i] = UnityEditor.UnityStats.drawCalls;
+                    }
+                }
+            }
+            finally
+            {
+                QualitySettings.vSyncCount = vsync;
+                Application.targetFrameRate = target;
+                sorting.enabled = true;
+            }
+            File.WriteAllLines(StartFile("frames.csv"), new[] { "block,on,ms,calls" }
+                .Concat(Enumerable.Range(0, elapsed.Length).Select(i =>
+                    System.FormattableString.Invariant($"{i / samples},{i / samples % 2},{elapsed[i]:F6},{calls[i]}"))));
+            Assert.Greater(calls.Min(), 0, "No draw counter for at least one frame.");
+        }
+#endif
+
         static ProfilerRecorder OfferedCounter(string name)
         {
             var handles = new List<ProfilerRecorderHandle>();
