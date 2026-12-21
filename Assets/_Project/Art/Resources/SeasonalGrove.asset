@@ -1,0 +1,576 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d472a8f31a924ca78d815bea09e1141a, type: 3}
+  m_Name: SeasonalGrove
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SeasonalGrove
+  Material: {fileID: 2100000, guid: 382c799e22755fb49a72e9c35dcf0153, type: 2}
+  Entries:
+  - Species: {fileID: 11400000, guid: bda3f86500a4c1f0febb30bb7bd4c8f4, type: 2}
+    Ramps: {fileID: 2800000, guid: 531e70ee3643f3a42aeb43c216a443c0, type: 3}
+    Variant: 0
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: -1434750772, guid: f0943b97505f08d48b5ad5c22d986b30, type: 3}
+      Form: {fileID: 2800000, guid: 2164fc3df52116741b3bcf2c1f663369, type: 3}
+      Normal: {fileID: 2800000, guid: 70d2218010546a542b364d9a0672a4f6, type: 3}
+      Shadow: {fileID: 1394491882, guid: 0a4cd77386b95bb43b64fe5a11050833, type: 3}
+      LowestMassTrueM: 7.5
+    - Shape: thin
+      Sprite: {fileID: -1192489252, guid: c7e8537a5531a484d8cbb3ee4d33daf3, type: 3}
+      Form: {fileID: 2800000, guid: cd5a4f2dea67d854eb192cb63fb0ec12, type: 3}
+      Normal: {fileID: 2800000, guid: c23bbeb297ca6f04fb50d207df94edba, type: 3}
+      Shadow: {fileID: -220258299, guid: 68a0b8e0104c7d0449ee664df3896d3a, type: 3}
+      LowestMassTrueM: 7.5
+    - Shape: fall
+      Sprite: {fileID: 399320169, guid: baf518b2c5bc6904fbc161d78745ea14, type: 3}
+      Form: {fileID: 2800000, guid: 7b303809a67250e45b4996d6d97098f7, type: 3}
+      Normal: {fileID: 2800000, guid: a2a2547778826f6409227578f010e3c3, type: 3}
+      Shadow: {fileID: -461090620, guid: fa72185e7504a8c4da35b9a50f3ee559, type: 3}
+      LowestMassTrueM: 7.5
+    - Shape: bare
+      Sprite: {fileID: -1598659125, guid: d61a57340dddffe489b6c9ef22c297d3, type: 3}
+      Form: {fileID: 2800000, guid: 9e521c7aad960d545815ba30a75e26ee, type: 3}
+      Normal: {fileID: 2800000, guid: 06e6856a2660a7e4587e2f4a1ce7578b, type: 3}
+      Shadow: {fileID: -1776673232, guid: 3ccf3dbd361a01247b3bbfcfa8d8ceb6, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: bda3f86500a4c1f0febb30bb7bd4c8f4, type: 2}
+    Ramps: {fileID: 2800000, guid: 531e70ee3643f3a42aeb43c216a443c0, type: 3}
+    Variant: 1
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: 1465342919, guid: f0943b97505f08d48b5ad5c22d986b30, type: 3}
+      Form: {fileID: 2800000, guid: 2164fc3df52116741b3bcf2c1f663369, type: 3}
+      Normal: {fileID: 2800000, guid: 70d2218010546a542b364d9a0672a4f6, type: 3}
+      Shadow: {fileID: -557529172, guid: 0a4cd77386b95bb43b64fe5a11050833, type: 3}
+      LowestMassTrueM: 8
+    - Shape: thin
+      Sprite: {fileID: 1617023324, guid: c7e8537a5531a484d8cbb3ee4d33daf3, type: 3}
+      Form: {fileID: 2800000, guid: cd5a4f2dea67d854eb192cb63fb0ec12, type: 3}
+      Normal: {fileID: 2800000, guid: c23bbeb297ca6f04fb50d207df94edba, type: 3}
+      Shadow: {fileID: 1342903769, guid: 68a0b8e0104c7d0449ee664df3896d3a, type: 3}
+      LowestMassTrueM: 9
+    - Shape: fall
+      Sprite: {fileID: -1399984316, guid: baf518b2c5bc6904fbc161d78745ea14, type: 3}
+      Form: {fileID: 2800000, guid: 7b303809a67250e45b4996d6d97098f7, type: 3}
+      Normal: {fileID: 2800000, guid: a2a2547778826f6409227578f010e3c3, type: 3}
+      Shadow: {fileID: -517557499, guid: fa72185e7504a8c4da35b9a50f3ee559, type: 3}
+      LowestMassTrueM: 8
+    - Shape: bare
+      Sprite: {fileID: 911437385, guid: d61a57340dddffe489b6c9ef22c297d3, type: 3}
+      Form: {fileID: 2800000, guid: 9e521c7aad960d545815ba30a75e26ee, type: 3}
+      Normal: {fileID: 2800000, guid: 06e6856a2660a7e4587e2f4a1ce7578b, type: 3}
+      Shadow: {fileID: 732171129, guid: 3ccf3dbd361a01247b3bbfcfa8d8ceb6, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: bda3f86500a4c1f0febb30bb7bd4c8f4, type: 2}
+    Ramps: {fileID: 2800000, guid: 531e70ee3643f3a42aeb43c216a443c0, type: 3}
+    Variant: 2
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: 1856967593, guid: f0943b97505f08d48b5ad5c22d986b30, type: 3}
+      Form: {fileID: 2800000, guid: 2164fc3df52116741b3bcf2c1f663369, type: 3}
+      Normal: {fileID: 2800000, guid: 70d2218010546a542b364d9a0672a4f6, type: 3}
+      Shadow: {fileID: -585507059, guid: 0a4cd77386b95bb43b64fe5a11050833, type: 3}
+      LowestMassTrueM: 7.75
+    - Shape: thin
+      Sprite: {fileID: 627170062, guid: c7e8537a5531a484d8cbb3ee4d33daf3, type: 3}
+      Form: {fileID: 2800000, guid: cd5a4f2dea67d854eb192cb63fb0ec12, type: 3}
+      Normal: {fileID: 2800000, guid: c23bbeb297ca6f04fb50d207df94edba, type: 3}
+      Shadow: {fileID: 622595746, guid: 68a0b8e0104c7d0449ee664df3896d3a, type: 3}
+      LowestMassTrueM: 7.75
+    - Shape: fall
+      Sprite: {fileID: 958789048, guid: baf518b2c5bc6904fbc161d78745ea14, type: 3}
+      Form: {fileID: 2800000, guid: 7b303809a67250e45b4996d6d97098f7, type: 3}
+      Normal: {fileID: 2800000, guid: a2a2547778826f6409227578f010e3c3, type: 3}
+      Shadow: {fileID: 212376554, guid: fa72185e7504a8c4da35b9a50f3ee559, type: 3}
+      LowestMassTrueM: 7.75
+    - Shape: bare
+      Sprite: {fileID: 1329842450, guid: d61a57340dddffe489b6c9ef22c297d3, type: 3}
+      Form: {fileID: 2800000, guid: 9e521c7aad960d545815ba30a75e26ee, type: 3}
+      Normal: {fileID: 2800000, guid: 06e6856a2660a7e4587e2f4a1ce7578b, type: 3}
+      Shadow: {fileID: -1276554693, guid: 3ccf3dbd361a01247b3bbfcfa8d8ceb6, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: bda3f86500a4c1f0febb30bb7bd4c8f4, type: 2}
+    Ramps: {fileID: 2800000, guid: 531e70ee3643f3a42aeb43c216a443c0, type: 3}
+    Variant: 3
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: 1954729479, guid: f0943b97505f08d48b5ad5c22d986b30, type: 3}
+      Form: {fileID: 2800000, guid: 2164fc3df52116741b3bcf2c1f663369, type: 3}
+      Normal: {fileID: 2800000, guid: 70d2218010546a542b364d9a0672a4f6, type: 3}
+      Shadow: {fileID: -1162710566, guid: 0a4cd77386b95bb43b64fe5a11050833, type: 3}
+      LowestMassTrueM: 7.5
+    - Shape: thin
+      Sprite: {fileID: 1488780905, guid: c7e8537a5531a484d8cbb3ee4d33daf3, type: 3}
+      Form: {fileID: 2800000, guid: cd5a4f2dea67d854eb192cb63fb0ec12, type: 3}
+      Normal: {fileID: 2800000, guid: c23bbeb297ca6f04fb50d207df94edba, type: 3}
+      Shadow: {fileID: 1534885305, guid: 68a0b8e0104c7d0449ee664df3896d3a, type: 3}
+      LowestMassTrueM: 7.5
+    - Shape: fall
+      Sprite: {fileID: 718702843, guid: baf518b2c5bc6904fbc161d78745ea14, type: 3}
+      Form: {fileID: 2800000, guid: 7b303809a67250e45b4996d6d97098f7, type: 3}
+      Normal: {fileID: 2800000, guid: a2a2547778826f6409227578f010e3c3, type: 3}
+      Shadow: {fileID: 920598427, guid: fa72185e7504a8c4da35b9a50f3ee559, type: 3}
+      LowestMassTrueM: 7.5
+    - Shape: bare
+      Sprite: {fileID: 467469828, guid: d61a57340dddffe489b6c9ef22c297d3, type: 3}
+      Form: {fileID: 2800000, guid: 9e521c7aad960d545815ba30a75e26ee, type: 3}
+      Normal: {fileID: 2800000, guid: 06e6856a2660a7e4587e2f4a1ce7578b, type: 3}
+      Shadow: {fileID: 1141138128, guid: 3ccf3dbd361a01247b3bbfcfa8d8ceb6, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: 8f49aeaff8f1547641bafac2bff48180, type: 2}
+    Ramps: {fileID: 2800000, guid: 0af12816401d4b249a22560cbf49050e, type: 3}
+    Variant: 0
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: 1493043648, guid: dafabe74273bd99489e68f48ca6385c4, type: 3}
+      Form: {fileID: 2800000, guid: c4d1b0768da607b49a2d6e2a91329951, type: 3}
+      Normal: {fileID: 2800000, guid: d20f89ac44be9774bbe89d5d61493cd7, type: 3}
+      Shadow: {fileID: -382221355, guid: 1558c22159341aa4f84f4f0232c9eea2, type: 3}
+      LowestMassTrueM: 10.375
+    - Shape: thin
+      Sprite: {fileID: -643895109, guid: 142abff465d807c47b7d92e9bb6e8be2, type: 3}
+      Form: {fileID: 2800000, guid: 316df8943e91b0c4c93f7f2311af7138, type: 3}
+      Normal: {fileID: 2800000, guid: 7ba1c15213a71b94cbd617e05a5fcc31, type: 3}
+      Shadow: {fileID: 1391356753, guid: fd8367e5ce4511840804f4daafce63da, type: 3}
+      LowestMassTrueM: 10.375
+    - Shape: fall
+      Sprite: {fileID: -1527733166, guid: 9e37b90290eb08c4c866b58a11e1e609, type: 3}
+      Form: {fileID: 2800000, guid: 1e2432d069f06a54b89e01fe4642ca96, type: 3}
+      Normal: {fileID: 2800000, guid: 27a7286cc7a10d5448c2e901d5dbf011, type: 3}
+      Shadow: {fileID: -1797050428, guid: 9caa0b635127a2f48a7c1d627ef64c96, type: 3}
+      LowestMassTrueM: 10.875
+    - Shape: bare
+      Sprite: {fileID: 1508796129, guid: cbd2a9749f73e0b458b197bdbc6ccec5, type: 3}
+      Form: {fileID: 2800000, guid: 480fa66bb32ce9d499ffd8527a633ec9, type: 3}
+      Normal: {fileID: 2800000, guid: e4050b2ffe7624e4fbce6042341f2ab7, type: 3}
+      Shadow: {fileID: -989142307, guid: 01a714f9dc53fb547bb67e4cf46f78f3, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: 8f49aeaff8f1547641bafac2bff48180, type: 2}
+    Ramps: {fileID: 2800000, guid: 0af12816401d4b249a22560cbf49050e, type: 3}
+    Variant: 1
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: -1140439038, guid: dafabe74273bd99489e68f48ca6385c4, type: 3}
+      Form: {fileID: 2800000, guid: c4d1b0768da607b49a2d6e2a91329951, type: 3}
+      Normal: {fileID: 2800000, guid: d20f89ac44be9774bbe89d5d61493cd7, type: 3}
+      Shadow: {fileID: -94189908, guid: 1558c22159341aa4f84f4f0232c9eea2, type: 3}
+      LowestMassTrueM: 10.75
+    - Shape: thin
+      Sprite: {fileID: -874021717, guid: 142abff465d807c47b7d92e9bb6e8be2, type: 3}
+      Form: {fileID: 2800000, guid: 316df8943e91b0c4c93f7f2311af7138, type: 3}
+      Normal: {fileID: 2800000, guid: 7ba1c15213a71b94cbd617e05a5fcc31, type: 3}
+      Shadow: {fileID: 26842582, guid: fd8367e5ce4511840804f4daafce63da, type: 3}
+      LowestMassTrueM: 10.75
+    - Shape: fall
+      Sprite: {fileID: 640986543, guid: 9e37b90290eb08c4c866b58a11e1e609, type: 3}
+      Form: {fileID: 2800000, guid: 1e2432d069f06a54b89e01fe4642ca96, type: 3}
+      Normal: {fileID: 2800000, guid: 27a7286cc7a10d5448c2e901d5dbf011, type: 3}
+      Shadow: {fileID: 351920125, guid: 9caa0b635127a2f48a7c1d627ef64c96, type: 3}
+      LowestMassTrueM: 10.75
+    - Shape: bare
+      Sprite: {fileID: -117589275, guid: cbd2a9749f73e0b458b197bdbc6ccec5, type: 3}
+      Form: {fileID: 2800000, guid: 480fa66bb32ce9d499ffd8527a633ec9, type: 3}
+      Normal: {fileID: 2800000, guid: e4050b2ffe7624e4fbce6042341f2ab7, type: 3}
+      Shadow: {fileID: -1001480523, guid: 01a714f9dc53fb547bb67e4cf46f78f3, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: 8f49aeaff8f1547641bafac2bff48180, type: 2}
+    Ramps: {fileID: 2800000, guid: 0af12816401d4b249a22560cbf49050e, type: 3}
+    Variant: 2
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: -248834332, guid: dafabe74273bd99489e68f48ca6385c4, type: 3}
+      Form: {fileID: 2800000, guid: c4d1b0768da607b49a2d6e2a91329951, type: 3}
+      Normal: {fileID: 2800000, guid: d20f89ac44be9774bbe89d5d61493cd7, type: 3}
+      Shadow: {fileID: -271022835, guid: 1558c22159341aa4f84f4f0232c9eea2, type: 3}
+      LowestMassTrueM: 10.25
+    - Shape: thin
+      Sprite: {fileID: 1279000633, guid: 142abff465d807c47b7d92e9bb6e8be2, type: 3}
+      Form: {fileID: 2800000, guid: 316df8943e91b0c4c93f7f2311af7138, type: 3}
+      Normal: {fileID: 2800000, guid: 7ba1c15213a71b94cbd617e05a5fcc31, type: 3}
+      Shadow: {fileID: 232367585, guid: fd8367e5ce4511840804f4daafce63da, type: 3}
+      LowestMassTrueM: 10.25
+    - Shape: fall
+      Sprite: {fileID: 1283970843, guid: 9e37b90290eb08c4c866b58a11e1e609, type: 3}
+      Form: {fileID: 2800000, guid: 1e2432d069f06a54b89e01fe4642ca96, type: 3}
+      Normal: {fileID: 2800000, guid: 27a7286cc7a10d5448c2e901d5dbf011, type: 3}
+      Shadow: {fileID: -1050294598, guid: 9caa0b635127a2f48a7c1d627ef64c96, type: 3}
+      LowestMassTrueM: 10.25
+    - Shape: bare
+      Sprite: {fileID: -1400976585, guid: cbd2a9749f73e0b458b197bdbc6ccec5, type: 3}
+      Form: {fileID: 2800000, guid: 480fa66bb32ce9d499ffd8527a633ec9, type: 3}
+      Normal: {fileID: 2800000, guid: e4050b2ffe7624e4fbce6042341f2ab7, type: 3}
+      Shadow: {fileID: -623982505, guid: 01a714f9dc53fb547bb67e4cf46f78f3, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: 8f49aeaff8f1547641bafac2bff48180, type: 2}
+    Ramps: {fileID: 2800000, guid: 0af12816401d4b249a22560cbf49050e, type: 3}
+    Variant: 3
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: 1993645863, guid: dafabe74273bd99489e68f48ca6385c4, type: 3}
+      Form: {fileID: 2800000, guid: c4d1b0768da607b49a2d6e2a91329951, type: 3}
+      Normal: {fileID: 2800000, guid: d20f89ac44be9774bbe89d5d61493cd7, type: 3}
+      Shadow: {fileID: 792520093, guid: 1558c22159341aa4f84f4f0232c9eea2, type: 3}
+      LowestMassTrueM: 10.5
+    - Shape: thin
+      Sprite: {fileID: 2040867916, guid: 142abff465d807c47b7d92e9bb6e8be2, type: 3}
+      Form: {fileID: 2800000, guid: 316df8943e91b0c4c93f7f2311af7138, type: 3}
+      Normal: {fileID: 2800000, guid: 7ba1c15213a71b94cbd617e05a5fcc31, type: 3}
+      Shadow: {fileID: 960814146, guid: fd8367e5ce4511840804f4daafce63da, type: 3}
+      LowestMassTrueM: 10.5
+    - Shape: fall
+      Sprite: {fileID: 1729351113, guid: 9e37b90290eb08c4c866b58a11e1e609, type: 3}
+      Form: {fileID: 2800000, guid: 1e2432d069f06a54b89e01fe4642ca96, type: 3}
+      Normal: {fileID: 2800000, guid: 27a7286cc7a10d5448c2e901d5dbf011, type: 3}
+      Shadow: {fileID: 671376011, guid: 9caa0b635127a2f48a7c1d627ef64c96, type: 3}
+      LowestMassTrueM: 13.875
+    - Shape: bare
+      Sprite: {fileID: -2139612988, guid: cbd2a9749f73e0b458b197bdbc6ccec5, type: 3}
+      Form: {fileID: 2800000, guid: 480fa66bb32ce9d499ffd8527a633ec9, type: 3}
+      Normal: {fileID: 2800000, guid: e4050b2ffe7624e4fbce6042341f2ab7, type: 3}
+      Shadow: {fileID: 168063881, guid: 01a714f9dc53fb547bb67e4cf46f78f3, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: 92381367583b62c6a34c6d672ecce55b, type: 2}
+    Ramps: {fileID: 2800000, guid: 8f3ecd44e37d74643a12e7ed07bc9010, type: 3}
+    Variant: 0
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: -10235496, guid: eecea6f16ca2adc4d82cb46361f3ff12, type: 3}
+      Form: {fileID: 2800000, guid: 93fe808b8d0309545b873221216954c3, type: 3}
+      Normal: {fileID: 2800000, guid: e15cdbc04fa751e4ea6a079728a62cea, type: 3}
+      Shadow: {fileID: -971071688, guid: 6d33d45591a3d0d4dbdc53ee1489afa2, type: 3}
+      LowestMassTrueM: 4.25
+    - Shape: thin
+      Sprite: {fileID: -155948051, guid: f442e100250f83c419d0d7fd0e6da184, type: 3}
+      Form: {fileID: 2800000, guid: 265fcb4329d9bc441a268ac9c94c8ea5, type: 3}
+      Normal: {fileID: 2800000, guid: c5787aa2d70362648a43eaa0306b556d, type: 3}
+      Shadow: {fileID: -196733616, guid: 1c2d13f9f4fa4e6448d1b3cd3c726897, type: 3}
+      LowestMassTrueM: 4.25
+    - Shape: fall
+      Sprite: {fileID: 1840082763, guid: e8aa5d1cff2701745b198104fcdb9d36, type: 3}
+      Form: {fileID: 2800000, guid: 93e4270e0df50b244b86d933e78f6a1e, type: 3}
+      Normal: {fileID: 2800000, guid: d35815853fef1e64793a9309ba6d2d9b, type: 3}
+      Shadow: {fileID: -1674800551, guid: 2a4127b1c04db224bb6b6849980851cc, type: 3}
+      LowestMassTrueM: 4.25
+    - Shape: bare
+      Sprite: {fileID: -867783400, guid: 34aba6dc7783aac44adaa2959ef41680, type: 3}
+      Form: {fileID: 2800000, guid: 0850f0fcc6e7e014f943e39ab394aa09, type: 3}
+      Normal: {fileID: 2800000, guid: 96f69607665da5e46a8d31739aca99a0, type: 3}
+      Shadow: {fileID: -1006904187, guid: 91ff81a6c84cc50419c23c03a2ef6137, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: 92381367583b62c6a34c6d672ecce55b, type: 2}
+    Ramps: {fileID: 2800000, guid: 8f3ecd44e37d74643a12e7ed07bc9010, type: 3}
+    Variant: 1
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: -843186432, guid: eecea6f16ca2adc4d82cb46361f3ff12, type: 3}
+      Form: {fileID: 2800000, guid: 93fe808b8d0309545b873221216954c3, type: 3}
+      Normal: {fileID: 2800000, guid: e15cdbc04fa751e4ea6a079728a62cea, type: 3}
+      Shadow: {fileID: -1958329781, guid: 6d33d45591a3d0d4dbdc53ee1489afa2, type: 3}
+      LowestMassTrueM: 4.125
+    - Shape: thin
+      Sprite: {fileID: -2048451569, guid: f442e100250f83c419d0d7fd0e6da184, type: 3}
+      Form: {fileID: 2800000, guid: 265fcb4329d9bc441a268ac9c94c8ea5, type: 3}
+      Normal: {fileID: 2800000, guid: c5787aa2d70362648a43eaa0306b556d, type: 3}
+      Shadow: {fileID: -1748815246, guid: 1c2d13f9f4fa4e6448d1b3cd3c726897, type: 3}
+      LowestMassTrueM: 4.125
+    - Shape: fall
+      Sprite: {fileID: -1863122748, guid: e8aa5d1cff2701745b198104fcdb9d36, type: 3}
+      Form: {fileID: 2800000, guid: 93e4270e0df50b244b86d933e78f6a1e, type: 3}
+      Normal: {fileID: 2800000, guid: d35815853fef1e64793a9309ba6d2d9b, type: 3}
+      Shadow: {fileID: -1455701696, guid: 2a4127b1c04db224bb6b6849980851cc, type: 3}
+      LowestMassTrueM: 4.125
+    - Shape: bare
+      Sprite: {fileID: 1447422889, guid: 34aba6dc7783aac44adaa2959ef41680, type: 3}
+      Form: {fileID: 2800000, guid: 0850f0fcc6e7e014f943e39ab394aa09, type: 3}
+      Normal: {fileID: 2800000, guid: 96f69607665da5e46a8d31739aca99a0, type: 3}
+      Shadow: {fileID: 1418592213, guid: 91ff81a6c84cc50419c23c03a2ef6137, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: 92381367583b62c6a34c6d672ecce55b, type: 2}
+    Ramps: {fileID: 2800000, guid: 8f3ecd44e37d74643a12e7ed07bc9010, type: 3}
+    Variant: 2
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: 1486562292, guid: eecea6f16ca2adc4d82cb46361f3ff12, type: 3}
+      Form: {fileID: 2800000, guid: 93fe808b8d0309545b873221216954c3, type: 3}
+      Normal: {fileID: 2800000, guid: e15cdbc04fa751e4ea6a079728a62cea, type: 3}
+      Shadow: {fileID: 1041333455, guid: 6d33d45591a3d0d4dbdc53ee1489afa2, type: 3}
+      LowestMassTrueM: 4.25
+    - Shape: thin
+      Sprite: {fileID: -964928896, guid: f442e100250f83c419d0d7fd0e6da184, type: 3}
+      Form: {fileID: 2800000, guid: 265fcb4329d9bc441a268ac9c94c8ea5, type: 3}
+      Normal: {fileID: 2800000, guid: c5787aa2d70362648a43eaa0306b556d, type: 3}
+      Shadow: {fileID: -461727315, guid: 1c2d13f9f4fa4e6448d1b3cd3c726897, type: 3}
+      LowestMassTrueM: 4.25
+    - Shape: fall
+      Sprite: {fileID: 531282555, guid: e8aa5d1cff2701745b198104fcdb9d36, type: 3}
+      Form: {fileID: 2800000, guid: 93e4270e0df50b244b86d933e78f6a1e, type: 3}
+      Normal: {fileID: 2800000, guid: d35815853fef1e64793a9309ba6d2d9b, type: 3}
+      Shadow: {fileID: 560812596, guid: 2a4127b1c04db224bb6b6849980851cc, type: 3}
+      LowestMassTrueM: 4.25
+    - Shape: bare
+      Sprite: {fileID: 305520514, guid: 34aba6dc7783aac44adaa2959ef41680, type: 3}
+      Form: {fileID: 2800000, guid: 0850f0fcc6e7e014f943e39ab394aa09, type: 3}
+      Normal: {fileID: 2800000, guid: 96f69607665da5e46a8d31739aca99a0, type: 3}
+      Shadow: {fileID: -1931498967, guid: 91ff81a6c84cc50419c23c03a2ef6137, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: 92381367583b62c6a34c6d672ecce55b, type: 2}
+    Ramps: {fileID: 2800000, guid: 8f3ecd44e37d74643a12e7ed07bc9010, type: 3}
+    Variant: 3
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: 1651751142, guid: eecea6f16ca2adc4d82cb46361f3ff12, type: 3}
+      Form: {fileID: 2800000, guid: 93fe808b8d0309545b873221216954c3, type: 3}
+      Normal: {fileID: 2800000, guid: e15cdbc04fa751e4ea6a079728a62cea, type: 3}
+      Shadow: {fileID: -1417937661, guid: 6d33d45591a3d0d4dbdc53ee1489afa2, type: 3}
+      LowestMassTrueM: 4.25
+    - Shape: thin
+      Sprite: {fileID: -1153214861, guid: f442e100250f83c419d0d7fd0e6da184, type: 3}
+      Form: {fileID: 2800000, guid: 265fcb4329d9bc441a268ac9c94c8ea5, type: 3}
+      Normal: {fileID: 2800000, guid: c5787aa2d70362648a43eaa0306b556d, type: 3}
+      Shadow: {fileID: 1630430431, guid: 1c2d13f9f4fa4e6448d1b3cd3c726897, type: 3}
+      LowestMassTrueM: 4.25
+    - Shape: fall
+      Sprite: {fileID: 1942935583, guid: e8aa5d1cff2701745b198104fcdb9d36, type: 3}
+      Form: {fileID: 2800000, guid: 93e4270e0df50b244b86d933e78f6a1e, type: 3}
+      Normal: {fileID: 2800000, guid: d35815853fef1e64793a9309ba6d2d9b, type: 3}
+      Shadow: {fileID: -1119123032, guid: 2a4127b1c04db224bb6b6849980851cc, type: 3}
+      LowestMassTrueM: 4.25
+    - Shape: bare
+      Sprite: {fileID: 645315628, guid: 34aba6dc7783aac44adaa2959ef41680, type: 3}
+      Form: {fileID: 2800000, guid: 0850f0fcc6e7e014f943e39ab394aa09, type: 3}
+      Normal: {fileID: 2800000, guid: 96f69607665da5e46a8d31739aca99a0, type: 3}
+      Shadow: {fileID: 1281506516, guid: 91ff81a6c84cc50419c23c03a2ef6137, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: 3c702a0e83b4c1f752dcaea959563cfb, type: 2}
+    Ramps: {fileID: 2800000, guid: 7d6ec9a82b7294840af4307de33e7541, type: 3}
+    Variant: 0
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: -1195424850, guid: 1d8c92f8104beb147aa8850808c819b8, type: 3}
+      Form: {fileID: 2800000, guid: 9186a3e5a00bbfa4d8ad939b464c2eaf, type: 3}
+      Normal: {fileID: 2800000, guid: b5ba73e9c804e7e42b22cce07981799f, type: 3}
+      Shadow: {fileID: -335440019, guid: 1c246e057bd46e04a9190c12cfe94e6f, type: 3}
+      LowestMassTrueM: 9.875
+    - Shape: thin
+      Sprite: {fileID: -659677866, guid: d5f0cdd1b921d184db9a64fb0254ecb4, type: 3}
+      Form: {fileID: 2800000, guid: 80cc727209f32b34e801e97d6b9ddcf5, type: 3}
+      Normal: {fileID: 2800000, guid: a0e099cfd61dbf641b2606425ee0587a, type: 3}
+      Shadow: {fileID: -270412401, guid: 78c15a2ffcc80a54aaeb5cdbe081e839, type: 3}
+      LowestMassTrueM: 9.875
+    - Shape: fall
+      Sprite: {fileID: 2075141076, guid: 94ba21c8f69d709429301e2c7ae81f4e, type: 3}
+      Form: {fileID: 2800000, guid: ad4c50eff6c4a9d4da3235873830d41d, type: 3}
+      Normal: {fileID: 2800000, guid: eb501e0f53162ef4bae50e2bf639b023, type: 3}
+      Shadow: {fileID: -556383085, guid: e124ff2f2a99b6544896ae4c193d3517, type: 3}
+      LowestMassTrueM: 9.875
+    - Shape: bare
+      Sprite: {fileID: 444319351, guid: 4bfbb7463a4abbe498ac532662034f35, type: 3}
+      Form: {fileID: 2800000, guid: 06e189b716d0fc443bdbbfaedf33079a, type: 3}
+      Normal: {fileID: 2800000, guid: 61d4e208c4b168343b39f77c0a5ce271, type: 3}
+      Shadow: {fileID: 1032520016, guid: 0dc29adfbb0cbd04696a6975a075d3d5, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: 3c702a0e83b4c1f752dcaea959563cfb, type: 2}
+    Ramps: {fileID: 2800000, guid: 7d6ec9a82b7294840af4307de33e7541, type: 3}
+    Variant: 1
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: 1172633186, guid: 1d8c92f8104beb147aa8850808c819b8, type: 3}
+      Form: {fileID: 2800000, guid: 9186a3e5a00bbfa4d8ad939b464c2eaf, type: 3}
+      Normal: {fileID: 2800000, guid: b5ba73e9c804e7e42b22cce07981799f, type: 3}
+      Shadow: {fileID: 1352656773, guid: 1c246e057bd46e04a9190c12cfe94e6f, type: 3}
+      LowestMassTrueM: 10.125
+    - Shape: thin
+      Sprite: {fileID: -1426738939, guid: d5f0cdd1b921d184db9a64fb0254ecb4, type: 3}
+      Form: {fileID: 2800000, guid: 80cc727209f32b34e801e97d6b9ddcf5, type: 3}
+      Normal: {fileID: 2800000, guid: a0e099cfd61dbf641b2606425ee0587a, type: 3}
+      Shadow: {fileID: -1357762166, guid: 78c15a2ffcc80a54aaeb5cdbe081e839, type: 3}
+      LowestMassTrueM: 10.125
+    - Shape: fall
+      Sprite: {fileID: -1904601429, guid: 94ba21c8f69d709429301e2c7ae81f4e, type: 3}
+      Form: {fileID: 2800000, guid: ad4c50eff6c4a9d4da3235873830d41d, type: 3}
+      Normal: {fileID: 2800000, guid: eb501e0f53162ef4bae50e2bf639b023, type: 3}
+      Shadow: {fileID: 200548445, guid: e124ff2f2a99b6544896ae4c193d3517, type: 3}
+      LowestMassTrueM: 10.125
+    - Shape: bare
+      Sprite: {fileID: -768865134, guid: 4bfbb7463a4abbe498ac532662034f35, type: 3}
+      Form: {fileID: 2800000, guid: 06e189b716d0fc443bdbbfaedf33079a, type: 3}
+      Normal: {fileID: 2800000, guid: 61d4e208c4b168343b39f77c0a5ce271, type: 3}
+      Shadow: {fileID: 1713777801, guid: 0dc29adfbb0cbd04696a6975a075d3d5, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: 3c702a0e83b4c1f752dcaea959563cfb, type: 2}
+    Ramps: {fileID: 2800000, guid: 7d6ec9a82b7294840af4307de33e7541, type: 3}
+    Variant: 2
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: -603129946, guid: 1d8c92f8104beb147aa8850808c819b8, type: 3}
+      Form: {fileID: 2800000, guid: 9186a3e5a00bbfa4d8ad939b464c2eaf, type: 3}
+      Normal: {fileID: 2800000, guid: b5ba73e9c804e7e42b22cce07981799f, type: 3}
+      Shadow: {fileID: -1540959338, guid: 1c246e057bd46e04a9190c12cfe94e6f, type: 3}
+      LowestMassTrueM: 10
+    - Shape: thin
+      Sprite: {fileID: -231668313, guid: d5f0cdd1b921d184db9a64fb0254ecb4, type: 3}
+      Form: {fileID: 2800000, guid: 80cc727209f32b34e801e97d6b9ddcf5, type: 3}
+      Normal: {fileID: 2800000, guid: a0e099cfd61dbf641b2606425ee0587a, type: 3}
+      Shadow: {fileID: 440724860, guid: 78c15a2ffcc80a54aaeb5cdbe081e839, type: 3}
+      LowestMassTrueM: 10
+    - Shape: fall
+      Sprite: {fileID: 614754206, guid: 94ba21c8f69d709429301e2c7ae81f4e, type: 3}
+      Form: {fileID: 2800000, guid: ad4c50eff6c4a9d4da3235873830d41d, type: 3}
+      Normal: {fileID: 2800000, guid: eb501e0f53162ef4bae50e2bf639b023, type: 3}
+      Shadow: {fileID: -1673737295, guid: e124ff2f2a99b6544896ae4c193d3517, type: 3}
+      LowestMassTrueM: 10
+    - Shape: bare
+      Sprite: {fileID: 1414746375, guid: 4bfbb7463a4abbe498ac532662034f35, type: 3}
+      Form: {fileID: 2800000, guid: 06e189b716d0fc443bdbbfaedf33079a, type: 3}
+      Normal: {fileID: 2800000, guid: 61d4e208c4b168343b39f77c0a5ce271, type: 3}
+      Shadow: {fileID: -309476291, guid: 0dc29adfbb0cbd04696a6975a075d3d5, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: 3c702a0e83b4c1f752dcaea959563cfb, type: 2}
+    Ramps: {fileID: 2800000, guid: 7d6ec9a82b7294840af4307de33e7541, type: 3}
+    Variant: 3
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: -1982183166, guid: 1d8c92f8104beb147aa8850808c819b8, type: 3}
+      Form: {fileID: 2800000, guid: 9186a3e5a00bbfa4d8ad939b464c2eaf, type: 3}
+      Normal: {fileID: 2800000, guid: b5ba73e9c804e7e42b22cce07981799f, type: 3}
+      Shadow: {fileID: -1624312122, guid: 1c246e057bd46e04a9190c12cfe94e6f, type: 3}
+      LowestMassTrueM: 10.125
+    - Shape: thin
+      Sprite: {fileID: 433699139, guid: d5f0cdd1b921d184db9a64fb0254ecb4, type: 3}
+      Form: {fileID: 2800000, guid: 80cc727209f32b34e801e97d6b9ddcf5, type: 3}
+      Normal: {fileID: 2800000, guid: a0e099cfd61dbf641b2606425ee0587a, type: 3}
+      Shadow: {fileID: 438241602, guid: 78c15a2ffcc80a54aaeb5cdbe081e839, type: 3}
+      LowestMassTrueM: 10.125
+    - Shape: fall
+      Sprite: {fileID: 1807033644, guid: 94ba21c8f69d709429301e2c7ae81f4e, type: 3}
+      Form: {fileID: 2800000, guid: ad4c50eff6c4a9d4da3235873830d41d, type: 3}
+      Normal: {fileID: 2800000, guid: eb501e0f53162ef4bae50e2bf639b023, type: 3}
+      Shadow: {fileID: 2010227874, guid: e124ff2f2a99b6544896ae4c193d3517, type: 3}
+      LowestMassTrueM: 10.25
+    - Shape: bare
+      Sprite: {fileID: -1468335170, guid: 4bfbb7463a4abbe498ac532662034f35, type: 3}
+      Form: {fileID: 2800000, guid: 06e189b716d0fc443bdbbfaedf33079a, type: 3}
+      Normal: {fileID: 2800000, guid: 61d4e208c4b168343b39f77c0a5ce271, type: 3}
+      Shadow: {fileID: 9557845, guid: 0dc29adfbb0cbd04696a6975a075d3d5, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: f6ad40bec7d39b6704bc9a5291ca2c92, type: 2}
+    Ramps: {fileID: 2800000, guid: 18f0ca7ec296ee045b3f16f9ae543929, type: 3}
+    Variant: 0
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: -1590215202, guid: 3ca609d293772484e89c3c3e2e9ea906, type: 3}
+      Form: {fileID: 2800000, guid: 9047b904b52d810479a0d0d4223f4337, type: 3}
+      Normal: {fileID: 2800000, guid: eb374ca09ebaafc4aa5f61b0b8406bb8, type: 3}
+      Shadow: {fileID: 294265329, guid: 01d30f2bfa397ba4eb2817c657cc9e9a, type: 3}
+      LowestMassTrueM: 7.75
+    - Shape: thin
+      Sprite: {fileID: -1742786812, guid: 1a55ec1f7cf077346a3c3857d3919a47, type: 3}
+      Form: {fileID: 2800000, guid: 0c1d4031a87afe84ca2c240165a8e9fd, type: 3}
+      Normal: {fileID: 2800000, guid: f23a2abd4a3604d4792070a2a9b05958, type: 3}
+      Shadow: {fileID: 507746983, guid: 23a225528ae16ee4eb32592426c31434, type: 3}
+      LowestMassTrueM: 7.75
+    - Shape: fall
+      Sprite: {fileID: -1017732514, guid: e632aabecf62ef94681557a512227d07, type: 3}
+      Form: {fileID: 2800000, guid: 0fad162668dd9d74ab483790eae9674b, type: 3}
+      Normal: {fileID: 2800000, guid: 703d151bb2de0044bb0fd1da8be05bec, type: 3}
+      Shadow: {fileID: 1253116273, guid: 28fb39ae8e6d83947b46873c40828776, type: 3}
+      LowestMassTrueM: 7.75
+    - Shape: bare
+      Sprite: {fileID: -1414398957, guid: 7f559f8a1b89ac1468c0d8edb27917b4, type: 3}
+      Form: {fileID: 2800000, guid: 81227253c44204f4db1b4a1d880289d0, type: 3}
+      Normal: {fileID: 2800000, guid: 66c00cabea3ba954db1c1eae628c2710, type: 3}
+      Shadow: {fileID: -836190443, guid: eaddf1fbd2d37874c86a48647474a7cb, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: f6ad40bec7d39b6704bc9a5291ca2c92, type: 2}
+    Ramps: {fileID: 2800000, guid: 18f0ca7ec296ee045b3f16f9ae543929, type: 3}
+    Variant: 1
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: 1744226009, guid: 3ca609d293772484e89c3c3e2e9ea906, type: 3}
+      Form: {fileID: 2800000, guid: 9047b904b52d810479a0d0d4223f4337, type: 3}
+      Normal: {fileID: 2800000, guid: eb374ca09ebaafc4aa5f61b0b8406bb8, type: 3}
+      Shadow: {fileID: 809948562, guid: 01d30f2bfa397ba4eb2817c657cc9e9a, type: 3}
+      LowestMassTrueM: 7.625
+    - Shape: thin
+      Sprite: {fileID: 1988390685, guid: 1a55ec1f7cf077346a3c3857d3919a47, type: 3}
+      Form: {fileID: 2800000, guid: 0c1d4031a87afe84ca2c240165a8e9fd, type: 3}
+      Normal: {fileID: 2800000, guid: f23a2abd4a3604d4792070a2a9b05958, type: 3}
+      Shadow: {fileID: -216094976, guid: 23a225528ae16ee4eb32592426c31434, type: 3}
+      LowestMassTrueM: 7.625
+    - Shape: fall
+      Sprite: {fileID: 242123794, guid: e632aabecf62ef94681557a512227d07, type: 3}
+      Form: {fileID: 2800000, guid: 0fad162668dd9d74ab483790eae9674b, type: 3}
+      Normal: {fileID: 2800000, guid: 703d151bb2de0044bb0fd1da8be05bec, type: 3}
+      Shadow: {fileID: -1903419773, guid: 28fb39ae8e6d83947b46873c40828776, type: 3}
+      LowestMassTrueM: 7.75
+    - Shape: bare
+      Sprite: {fileID: -992902018, guid: 7f559f8a1b89ac1468c0d8edb27917b4, type: 3}
+      Form: {fileID: 2800000, guid: 81227253c44204f4db1b4a1d880289d0, type: 3}
+      Normal: {fileID: 2800000, guid: 66c00cabea3ba954db1c1eae628c2710, type: 3}
+      Shadow: {fileID: -2025397636, guid: eaddf1fbd2d37874c86a48647474a7cb, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: f6ad40bec7d39b6704bc9a5291ca2c92, type: 2}
+    Ramps: {fileID: 2800000, guid: 18f0ca7ec296ee045b3f16f9ae543929, type: 3}
+    Variant: 2
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: -823966521, guid: 3ca609d293772484e89c3c3e2e9ea906, type: 3}
+      Form: {fileID: 2800000, guid: 9047b904b52d810479a0d0d4223f4337, type: 3}
+      Normal: {fileID: 2800000, guid: eb374ca09ebaafc4aa5f61b0b8406bb8, type: 3}
+      Shadow: {fileID: 1446505128, guid: 01d30f2bfa397ba4eb2817c657cc9e9a, type: 3}
+      LowestMassTrueM: 7.875
+    - Shape: thin
+      Sprite: {fileID: -724194637, guid: 1a55ec1f7cf077346a3c3857d3919a47, type: 3}
+      Form: {fileID: 2800000, guid: 0c1d4031a87afe84ca2c240165a8e9fd, type: 3}
+      Normal: {fileID: 2800000, guid: f23a2abd4a3604d4792070a2a9b05958, type: 3}
+      Shadow: {fileID: 373028171, guid: 23a225528ae16ee4eb32592426c31434, type: 3}
+      LowestMassTrueM: 7.875
+    - Shape: fall
+      Sprite: {fileID: -767584112, guid: e632aabecf62ef94681557a512227d07, type: 3}
+      Form: {fileID: 2800000, guid: 0fad162668dd9d74ab483790eae9674b, type: 3}
+      Normal: {fileID: 2800000, guid: 703d151bb2de0044bb0fd1da8be05bec, type: 3}
+      Shadow: {fileID: 800257934, guid: 28fb39ae8e6d83947b46873c40828776, type: 3}
+      LowestMassTrueM: 7.875
+    - Shape: bare
+      Sprite: {fileID: 1696340612, guid: 7f559f8a1b89ac1468c0d8edb27917b4, type: 3}
+      Form: {fileID: 2800000, guid: 81227253c44204f4db1b4a1d880289d0, type: 3}
+      Normal: {fileID: 2800000, guid: 66c00cabea3ba954db1c1eae628c2710, type: 3}
+      Shadow: {fileID: -1614612337, guid: eaddf1fbd2d37874c86a48647474a7cb, type: 3}
+      LowestMassTrueM: 0
+  - Species: {fileID: 11400000, guid: f6ad40bec7d39b6704bc9a5291ca2c92, type: 2}
+    Ramps: {fileID: 2800000, guid: 18f0ca7ec296ee045b3f16f9ae543929, type: 3}
+    Variant: 3
+    Shapes:
+    - Shape: full
+      Sprite: {fileID: 59897743, guid: 3ca609d293772484e89c3c3e2e9ea906, type: 3}
+      Form: {fileID: 2800000, guid: 9047b904b52d810479a0d0d4223f4337, type: 3}
+      Normal: {fileID: 2800000, guid: eb374ca09ebaafc4aa5f61b0b8406bb8, type: 3}
+      Shadow: {fileID: -23215684, guid: 01d30f2bfa397ba4eb2817c657cc9e9a, type: 3}
+      LowestMassTrueM: 7.625
+    - Shape: thin
+      Sprite: {fileID: -1831097185, guid: 1a55ec1f7cf077346a3c3857d3919a47, type: 3}
+      Form: {fileID: 2800000, guid: 0c1d4031a87afe84ca2c240165a8e9fd, type: 3}
+      Normal: {fileID: 2800000, guid: f23a2abd4a3604d4792070a2a9b05958, type: 3}
+      Shadow: {fileID: -1315207657, guid: 23a225528ae16ee4eb32592426c31434, type: 3}
+      LowestMassTrueM: 7.625
+    - Shape: fall
+      Sprite: {fileID: 340064496, guid: e632aabecf62ef94681557a512227d07, type: 3}
+      Form: {fileID: 2800000, guid: 0fad162668dd9d74ab483790eae9674b, type: 3}
+      Normal: {fileID: 2800000, guid: 703d151bb2de0044bb0fd1da8be05bec, type: 3}
+      Shadow: {fileID: 1482461342, guid: 28fb39ae8e6d83947b46873c40828776, type: 3}
+      LowestMassTrueM: 7.625
+    - Shape: bare
+      Sprite: {fileID: -1106123358, guid: 7f559f8a1b89ac1468c0d8edb27917b4, type: 3}
+      Form: {fileID: 2800000, guid: 81227253c44204f4db1b4a1d880289d0, type: 3}
+      Normal: {fileID: 2800000, guid: 66c00cabea3ba954db1c1eae628c2710, type: 3}
+      Shadow: {fileID: -950243503, guid: eaddf1fbd2d37874c86a48647474a7cb, type: 3}
+      LowestMassTrueM: 0

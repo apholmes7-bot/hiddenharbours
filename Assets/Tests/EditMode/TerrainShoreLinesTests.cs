@@ -449,9 +449,120 @@ ENDHLSL
             }
         }
 
+        [Test] public void FlatsUseOnlyDiscreteWeedAndStripsKeepTheirMetricAdvance()
+        {
+            var def = Resources.Load<TerrainShoreLinesDef>("TerrainShoreLines/StPetersShoreLines");
+            Assert.AreEqual(TerrainShoreLinesDef.Step.Off, def.Weedline);
+            string shader = File.ReadAllText("Assets/_Project/Art/Shaders/Include/TerrainShoreLines.hlsl");
+            StringAssert.Contains("return float2(along * address.b / 8.0,", shader);
+        }
+
+        [Test] public void HighStrandKeepsSparseWrackAndDryMarram()
+        {
+            var def = Resources.Load<TerrainShoreLinesDef>("TerrainShoreLines/StPetersShoreLines");
+            var ground = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Materials/TerrainSplat.mat");
+            Assert.GreaterOrEqual(ground.GetFloat("_DuneFloor"), def.SpringHigh);
+            Assert.That(def.WrackCoverage, Is.InRange(.01f, .5f));
+            string shader = File.ReadAllText(AssetDatabase.GetAssetPath(ground.shader));
+            Assert.Greater(ground.GetFloat("_DuneRetreat"), 0);
+            Assert.Greater(ground.GetFloat("_DunePatch"), 0);
+            StringAssert.Contains("duneNoise = TSA_VNoise(wpx /", shader);
+            StringAssert.Contains("smoothstep(_DuneFloor,", shader);
+            StringAssert.Contains("e - retreat", shader);
+            StringAssert.Contains("e <= _DuneFloor ||", shader);
+            StringAssert.Contains("w[2] += w[1]", shader);
+        }
+
+        [TestCase(1), TestCase(4)]
+        public void SandGlints_AreBrokenAndTravelWithTheLiveTide(int metres)
+        {
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+                Assert.Ignore("A graphics device is needed to read back the sand.");
+
+            const int size = 128;
+            var source = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Materials/TerrainSplat.mat");
+            var mat = new Material(source);
+            var ramp = new Texture2D(size, 1, TextureFormat.RFloat, false, true) { wrapMode = TextureWrapMode.Clamp };
+            var sand = new Texture2D(1, 1, TextureFormat.RGBA32, false, true);
+            var empty = new Texture2D(1, 1, TextureFormat.RGBA32, false, true);
+            var pixels = new Texture2D(size, size, TextureFormat.RGBAFloat, false, true);
+            var target = RenderTexture.GetTemporary(size, size, 0, RenderTextureFormat.ARGBFloat);
+            var previous = RenderTexture.active;
+            GL.PushMatrix();
+            try
+            {
+                // A linear slope rising one metre from left to right at 128 or 32 art pixels/m.
+                ramp.SetPixelData(Enumerable.Range(0, size).Select(x => (x + .5f) / size).ToArray(), 0);
+                ramp.Apply();
+                sand.SetPixel(0, 0, new Color(0, 0, 1, 0)); sand.Apply();
+                empty.SetPixel(0, 0, Color.clear); empty.Apply();
+                mat.SetTexture("_HeightTex", ramp);
+                mat.SetVector("_HeightWorldMin", Vector4.zero);
+                mat.SetVector("_HeightWorldSize", Vector4.one * metres);
+                mat.SetFloat("_HeightMin", 0);
+                mat.SetFloat("_HeightMax", 1);
+                mat.SetFloat("_PixelsPerMetre", size / metres);
+                mat.SetTexture("_SplatA", sand);
+                foreach (char slot in "BCDEF") mat.SetTexture("_Splat" + slot, empty);
+                ShaderUtil.CompilePass(mat, 0, true);
+                Graphics.SetRenderTarget(target);
+                GL.LoadPixelMatrix(0, metres, 0, metres);
+
+                Color[] Render(float level, Vector4 gloss)
+                {
+                    mat.SetFloat("_WaterLevel", level);
+                    mat.SetVector("_SandGloss", gloss);
+                    GL.Clear(false, true, Color.clear);
+                    Assert.True(mat.SetPass(0));
+                    GL.Begin(GL.QUADS);
+                    GL.Vertex3(0, 0, 0); GL.Vertex3(0, metres, 0);
+                    GL.Vertex3(metres, metres, 0); GL.Vertex3(metres, 0, 0);
+                    GL.End();
+                    pixels.ReadPixels(new Rect(0, 0, size, size), 0, 0);
+                    return pixels.GetPixels();
+                }
+
+                var gain = source.GetVector("_SandGloss");
+                foreach (float level in new[] { .25f, .75f })
+                {
+                    var off = Render(level, Vector4.zero);
+                    var on = Render(level, gain);
+                    var hits = Enumerable.Range(0, on.Length).Where(i => on[i].b > off[i].b + .001f).ToArray();
+                    Assert.IsNotEmpty(hits, $"no reflection at {level}");
+                    foreach (int i in hits)
+                        Assert.That(i % size + .5f - level * size,
+                            Is.InRange(-mat.GetFloat("_SandBackwash"), mat.GetFloat("_SandLipPixels")));
+                    Assert.Less(hits.Select(i => i / size).Distinct().Count(), size, $"the reflection became a continuous stripe at {level} ({hits.Length} pixels)");
+                }
+            }
+            finally
+            {
+                GL.PopMatrix();
+                RenderTexture.active = previous;
+                RenderTexture.ReleaseTemporary(target);
+                foreach (UnityEngine.Object item in new UnityEngine.Object[] { mat, ramp, sand, empty, pixels })
+                    UnityEngine.Object.DestroyImmediate(item);
+            }
+        }
+
+
+        [Test] public void WetBandFollowsLiveWaterIncludingExposedRock()
+        {
+            var ground = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Materials/TerrainSplat.mat");
+            Assert.Greater(ground.GetFloat("_WetStrength"), 0);
+            Assert.Greater(ground.GetFloat("_WetBandMetres"), 0);
+            string shader = File.ReadAllText(AssetDatabase.GetAssetPath(ground.shader));
+            StringAssert.Contains("TSA_Wet(col, e, _WaterLevel)", shader);
+            string albedo = File.ReadAllText("Assets/_Project/Art/Shaders/Include/TerrainSplatAlbedo.hlsl");
+            StringAssert.Contains("smoothstep(level, level + max(_WetBandMetres", albedo);
+            string surface = File.ReadAllText("Assets/_Project/Code/Art/TerrainSplatSurface.cs");
+            StringAssert.Contains("return env.WaterLevelAt(now)", surface);
+        }
+
         [Test] public void ShaderSamplesOnlyInsideBand_SeawardFirst()
         {
             string shader = File.ReadAllText("Assets/_Project/Art/Shaders/Include/TerrainShoreLines.hlsl");
+            StringAssert.IsMatch(@"if \(SL_Step\(kind\) < 0\) continue;\s+float2 normal;\s+float4 a = SL_LoadAddress", shader);
             StringAssert.Contains("t >= 0.0 && t <= 1.0", shader);
             StringAssert.Contains("if (SL_InBand(a, kind))", shader);
             StringAssert.Contains("for (int order = 0; order < 5; order++)", shader);

@@ -12,6 +12,8 @@ namespace HiddenHarbours.World
         public float CellSize;
         public string Payload;
         public PaintedHeightMap HeightMap;
+        [Tooltip("Optional ground splat A for sand and marram where plants were cleared. Same extent as the plant grid.")]
+        public Texture2D ShoreCover;
 
         // Each run is uint16 length + byte (recipe * 32 + material); 255 excludes a cell.
         public byte[] Decode()

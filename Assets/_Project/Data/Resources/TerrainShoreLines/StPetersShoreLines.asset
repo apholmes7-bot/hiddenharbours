@@ -20,7 +20,9 @@ MonoBehaviour:
   Turf: -1
   Scarp: 1
   Wrack: 1
-  Weedline: 1
+  WrackAcrossMetres: 0.8
+  WrackCoverage: 0.24
+  Weedline: -1
   Reefedge: 1
   AddressTexelMetres: 1
   BlendMetres: 0.25

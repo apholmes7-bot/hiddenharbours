@@ -144,6 +144,7 @@ Shader "HiddenHarbours/FlowerWind"
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
+            #include "Assets/_Project/Art/Shaders/Include/PlantYear.hlsl"
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
 
@@ -346,6 +347,13 @@ Shader "HiddenHarbours/FlowerWind"
                 UNITY_SETUP_INSTANCE_ID(IN);
                 half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
                 half4 col = tex * IN.color;
+                if (any(_PlantYear.xyz > 0))
+                {
+                    // Keep the neutral cell and pose walk. Brittle heads lose their colour and die back.
+                    float height = frac(IN.uv.y * max(_Rows, 1.0));
+                    if (_PlantYear.z > 0) clip(.45 - height);
+                    col.rgb = PlantStraw(col.rgb, smoothstep(.14,.42,height));
+                }
                 // discard near-transparent texels so the silhouette stays clean and sorts without a quad halo.
                 clip(col.a - _AlphaClip);
                 return col;

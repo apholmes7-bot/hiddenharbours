@@ -84,6 +84,7 @@ namespace HiddenHarbours.Art
                  "computes a glow, and the sprite draws exactly as it did before the glow existed.")]
         [SerializeField] private Texture2D _emitSheet;
 
+        private static readonly int PlantKind = Shader.PropertyToID("_PlantKind");
         private SpriteRenderer _sr;
         private MaterialPropertyBlock _block;
 
@@ -147,13 +148,36 @@ namespace HiddenHarbours.Art
             if (_sr == null) return;
             _block ??= new MaterialPropertyBlock();
 
-            SpriteLightBinding.Apply(
-                _sr, _block, _lightSheet, _normalSheet, _rimGateSheet,
+            _sr.GetPropertyBlock(_block);
+            SpriteLightBinding.Fill(
+                _block, _lightSheet, _normalSheet, _rimGateSheet,
                 SelectorFor(_rimGateChannel), transform.position, _emitSheet);
+            _block.SetFloat(PlantKind, SeasonalChannels());
+            _sr.SetPropertyBlock(_block);
 
 #if UNITY_EDITOR
             _publishedRoot = transform.position;
 #endif
+        }
+
+        int SeasonalChannels()
+        {
+            if (_rimGateSheet != null)
+            {
+                string name = _rimGateSheet.name;
+                if (name.EndsWith("_atGreen_calendar", System.StringComparison.Ordinal)) return 1;
+                if (name.EndsWith("_summer_full_v0_tide", System.StringComparison.Ordinal))
+                {
+                    // Marine growth remains in the water palette.
+                    switch (name.Split('_')[0])
+                    {
+                        case "SugarKelp": case "SeaLettuce": case "Eelgrass":
+                        case "KnottedWrack": case "IrishMoss": case "Bladderwrack": return 0;
+                        default: return 2;
+                    }
+                }
+            }
+            return _sr.sprite != null && _sr.sprite.texture.name == "Village_ginnyCottage" ? 3 : 0;
         }
 
         /// <summary>The one-hot selector for a channel. Pure, so a test can assert the mapping without a

@@ -77,6 +77,27 @@ namespace HiddenHarbours.Art.Editor
             return AssetDatabase.LoadAssetAtPath<Material>(TreeKit6Catalog.MaterialPath);
         }
 
+        [MenuItem("Hidden Harbours/Art/Bind seasonal grove")]
+        public static void BindSeasonalGrove()
+        {
+            const string path = "Assets/_Project/Art/Resources/SeasonalGrove.asset";
+            var grove = AssetDatabase.LoadAssetAtPath<SeasonalGrove>(path);
+            if (grove == null) grove = ScriptableObject.CreateInstance<SeasonalGrove>();
+            grove.Material = LoadOrCreateMaterial();
+            grove.Entries = TreeKit6Catalog.LoadDefs().OrderBy(d => d.SpeciesKey, StringComparer.Ordinal)
+                .Where(d => d.Shapes.Contains("bare") && d.SpeciesKey != "AppleTree")
+                .SelectMany(def => Enumerable.Range(0, def.Variants).Select(v => new SeasonalGrove.Entry
+                {
+                    Species = def, Variant = v,
+                    Ramps = AssetDatabase.LoadAssetAtPath<Texture2D>(
+                        TreeKit6Catalog.SheetPath(TreeKit6Catalog.RampStem(def.SpeciesKey))),
+                    Shapes = def.Shapes.Select(shape => Sheets(def, shape, v)).ToArray()
+                })).ToArray();
+            if (!AssetDatabase.Contains(grove)) AssetDatabase.CreateAsset(grove, path);
+            EditorUtility.SetDirty(grove);
+            AssetDatabase.SaveAssetIfDirty(grove);
+        }
+
         static TreeStateRenderer.ShapeSheets Sheets(TreeSpeciesDef def, string shape, int variant)
         {
             string P(TreeKit6Catalog.Channel c) =>

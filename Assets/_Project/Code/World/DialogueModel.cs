@@ -68,10 +68,11 @@ namespace HiddenHarbours.World
 
         /// <summary>The speaker's <c>NpcDef.Id</c>, for the tick and pick signals. May be null.</summary>
         public readonly string SpeakerId;
+        public readonly string PlayerKey;
 
         public DialogueRequest(IReadOnlyList<DialogueLine> lines, Transform anchor, Vector3 anchorOffset,
                                in DialogueVoice voice, IReadOnlyList<DialogueOption> options = null,
-                               string dialogueId = null, string speakerId = null)
+                               string dialogueId = null, string speakerId = null, string playerKey = null)
         {
             Lines = lines;
             Anchor = anchor;
@@ -80,6 +81,7 @@ namespace HiddenHarbours.World
             Options = options;
             DialogueId = dialogueId;
             SpeakerId = speakerId;
+            PlayerKey = playerKey;
         }
 
         /// <summary>Just some lines, spoken by nobody in particular — the legacy <c>Play(lines)</c> shape.</summary>

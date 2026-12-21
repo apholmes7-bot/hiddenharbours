@@ -189,6 +189,25 @@ namespace HiddenHarbours.World
         /// <summary>True while she is stopped, facing whoever is talking to her.</summary>
         public bool IsTalking => _hold.IsHolding;
 
+        internal bool ChatterVisible => !_away && !_onCrossing && _renderer != null && _renderer.enabled
+            && _hold.Phase == ConversationHoldPhase.Idle && Pose.Shelter != RoutineShelter.OutOfSight;
+        internal BuildingInterior ChatterInterior => InteriorFor(Pose);
+        internal Vector3 ChatterHead(ChatterSettings settings)
+        {
+            if (_talkable != null && _talkable.BubbleAnchorTransform != transform)
+                return _talkable.BubbleAnchorWorld;
+            bool sitting = Today.DoingAt(Pose.BlockIndex) is NpcSeatedActivityDef;
+            return transform.position + Vector3.up * (sitting ? settings.SeatedHeight : settings.StandingHeight);
+        }
+
+        // The routine reapplies its authored stance every Update. Only override a free
+        // stance for this frame. Seated and working clips own their own facing.
+        internal void LookAtNeighbour(Vector2 position)
+        {
+            if (_iso != null && Today.DoingAt(Pose.BlockIndex) == null)
+                _iso.HoldHeading(IsoGround.BearingDegrees(position - (Vector2)transform.position));
+        }
+
         /// <summary>
         /// Stop her where she stands and turn her to <paramref name="player"/>. Returns FALSE when the
         /// block she is in was authored uninterruptible, or when she has no routine to interrupt — in

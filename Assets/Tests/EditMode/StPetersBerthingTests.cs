@@ -181,48 +181,86 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That(Mathf.Abs(Mathf.DeltaAngle(atBerth.HeadingDegrees, _def.BerthHeadingDegrees)), Is.LessThan(0.1f), where);
                     Assert.That(d.VelocityAt(fast + 0.01).magnitude, Is.LessThan(1e-3f), $"{where}: stopped once fast");
 
-                    // She squares up on the berth's heading a fender gap and a standoff off the face, stopped, then
-                    // closes the face sideways at no more than her astern speed, her heading held.
-                    Vector2 starboard = new Vector2(Mathf.Cos(_def.BerthHeadingDegrees * Mathf.Deg2Rad), -Mathf.Sin(_def.BerthHeadingDegrees * Mathf.Deg2Rad));
-                    Vector2 squareUp = _def.BerthPosition - starboard * _def.AlongsideStandoffMeters;
+                    // She comes in on a line angled in toward the face, sheds her way to stop with her stem at her
+                    // berth's stem, and swings her stern in about it: her stem holds its point, her middle never
+                    // goes faster than her astern speed, and she turns one way only.
+                    Assert.That(_def.AlongsideApproachDegrees, Is.GreaterThan(0f), "she comes alongside under way, angled in");
+                    Vector2 pivot = NpcPotDay.SwingPivot(_def);
+                    NpcPotDay.SwingStart(_def, out Vector2 swingFrom, out float approach);
                     double t = fast - Step;
-                    if (_def.AlongsideStandoffMeters > 0f)
+                    float lastTurn = 0f;
+                    // The swing turns her from its first instant: it is over (going back) where she is on her approach heading.
+                    for (; t > fast - 60.0 && Mathf.Abs(Mathf.DeltaAngle(d.PoseAt(t).HeadingDegrees, approach)) > 1e-3f; t -= Step)
                     {
-                        for (; t > fast - 60.0 && (d.PoseAt(t).Position - squareUp).magnitude > 0.01f; t -= Step)
-                        {
-                            NpcPotBoatPose s = d.PoseAt(t);
-                            Assert.That(Mathf.Abs(Mathf.DeltaAngle(s.HeadingDegrees, _def.BerthHeadingDegrees)), Is.LessThan(0.1f),
-                                        $"{where} t {t:0.00}: off the berth's heading while she closes the face");
-                            Assert.That(d.VelocityAt(t).magnitude, Is.LessThanOrEqualTo(_def.AsternSpeed + 1e-3f),
-                                        $"{where} t {t:0.00}: closing the face faster than her astern speed");
-                        }
-                        Assert.That((d.PoseAt(t).Position - squareUp).magnitude, Is.LessThan(0.02f), $"{where}: she squared up off the face");
-                        // The first centimetre of the sideways close, from rest, is still the sidle.
-                        for (; t > fast - 60.0; t -= Step)
-                        {
-                            Vector2 v = d.VelocityAt(t);
-                            if (v.magnitude < 1e-4f || Mathf.Abs(Vector2.Dot(v.normalized, starboard)) < 0.7f) break;
-                        }
+                        NpcPotBoatPose s = d.PoseAt(t);
+                        Vector2 stem = s.Position + NpcPotDay.Along(s.HeadingDegrees) * _def.AlongsideSwingPivotMeters;
+                        Assert.That((stem - pivot).magnitude, Is.LessThan(0.02f), $"{where} t {t:0.00}: her stem left its point in the swing");
+                        Assert.That(d.VelocityAt(t).magnitude, Is.LessThanOrEqualTo(_def.AsternSpeed + 1e-3f),
+                                    $"{where} t {t:0.00}: swinging in faster than her astern speed");
+                        float turn = Mathf.DeltaAngle(_def.BerthHeadingDegrees, s.HeadingDegrees);
+                        Assert.That(turn, Is.GreaterThanOrEqualTo(lastTurn - 1e-3f), $"{where} t {t:0.00}: she swung back");
+                        lastTurn = turn;
                     }
+                    Assert.That((d.PoseAt(t).Position - swingFrom).magnitude, Is.LessThan(0.02f), $"{where}: she stopped at her stem's point");
+                    Assert.That(Mathf.Abs(Mathf.DeltaAngle(d.PoseAt(t).HeadingDegrees, approach)), Is.LessThan(0.5f), $"{where}: angled in, heading {d.PoseAt(t).HeadingDegrees:0.00} vs {approach:0.00}");
 
                     // Back along her approach: speed never rises toward the berth over the distance she sheds it in,
-                    // and over her straight run she is on the berth's heading.
-                    float last = 0f;
+                    // and over her straight run she is on her approach line.
+                    // (Measured along her track: a path in from her mooring can pass near the berth while it turns.)
+                    float last = 0f, along = 0f;
+                    Vector2 prev = d.PoseAt(t).Position;
                     for (; t > fast - 60.0; t -= Step)
                     {
                         NpcPotBoatPose p = d.PoseAt(t);
-                        float along = (p.Position - squareUp).magnitude;
+                        along += (p.Position - prev).magnitude;
+                        prev = p.Position;
                         if (along > _def.ShedWayMeters - 0.05f) break;
                         float v = d.VelocityAt(t).magnitude;
                         Assert.That(v, Is.GreaterThanOrEqualTo(last - 1e-4f), $"{where} t {t:0.00}: she speeds up toward the berth");
                         last = v;
                         if (along < _def.AlongsideRunMeters - 0.05f)
-                            Assert.That(Mathf.Abs(Mathf.DeltaAngle(p.HeadingDegrees, _def.BerthHeadingDegrees)), Is.LessThan(0.1f),
-                                        $"{where} t {t:0.00}: off the berth's heading on her straight run");
+                            // 0.2: the last sample can be the swing's first centimetre, 0.13 deg round the stem.
+                            Assert.That(Mathf.Abs(Mathf.DeltaAngle(p.HeadingDegrees, approach)), Is.LessThan(0.2f),
+                                        $"{where} t {t:0.00}: off her approach line on her straight run, heading {p.HeadingDegrees:0.00} vs {approach:0.00}");
                     }
                     Assert.That(last, Is.GreaterThan(0.5f * _def.HarbourSpeed), $"{where}: she came in with way on");
                 }
             }
+        }
+
+        /// <summary>Fault B (the trailer's take): stopped off the face, she slid 1.5 m sideways into her berth on
+        /// a held heading. Coming home in the harbour now, every sideways movement of her middle is her turning about her stem:
+        /// it never exceeds her turn rate times the pivot, so she never crabs.</summary>
+        [Test]
+        public void ComingHome_SheNeverSlidesSideways()
+        {
+            const float SlideToleranceMetresPerSecond = 0.02f;
+            float worst = 0f;
+            string worstAt = "";
+            foreach (int seed in Seeds)
+            foreach (int day in WorkingDays())
+            {
+                NpcPotDay d = Build(seed, day);
+                if (!d.Fishing) continue;
+                foreach (double home in d.TripReturnSeconds)
+                {
+                    double fast = home - _def.MakeFastSeconds;
+                    for (double t = fast - 120.0; t < fast; t += Step)
+                    {
+                        NpcPotBoatPose a = d.PoseAt(t), b = d.PoseAt(t + Step);
+                        // In the harbour. (Out on her passage a waypoint's corner is still turned while she runs the
+                        // new leg, a separate, older crab: see Cursor.Move.)
+                        if ((a.Position - _def.BerthPosition).magnitude > HarbourRadiusMeters) continue;
+                        Vector2 v = (b.Position - a.Position) / (float)Step;
+                        float sideways = Mathf.Abs(Vector2.Dot(v, NpcPotDay.Starboard(a.HeadingDegrees)));
+                        float turning = Mathf.Abs(Mathf.DeltaAngle(a.HeadingDegrees, b.HeadingDegrees)) * Mathf.Deg2Rad / (float)Step;
+                        float slide = sideways - turning * _def.AlongsideSwingPivotMeters;
+                        if (slide > worst) { worst = slide; worstAt = $"seed {seed} day {day} t {t:0.00} (fast {fast:0.00}, {a.Stage}) at {a.Position} heading {a.HeadingDegrees:0.0} to {b.HeadingDegrees:0.0}, sideways {sideways:0.000} m/s"; }
+                    }
+                }
+            }
+            TestContext.WriteLine($"worst sideways slide coming home {worst:0.000} m/s at {worstAt}");
+            Assert.That(worst, Is.LessThan(SlideToleranceMetresPerSecond), $"she slid sideways {worst:0.000} m/s at {worstAt}");
         }
 
         [Test]

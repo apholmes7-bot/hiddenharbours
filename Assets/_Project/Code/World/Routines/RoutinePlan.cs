@@ -148,6 +148,7 @@ namespace HiddenHarbours.World
         /// <summary>What each block's villager DOES at its station (<see cref="RoutineEntry.Doing"/>), or
         /// null. Empty for a day planned before activities existed: every block then does nothing more.</summary>
         public readonly NpcActivityDef[] Doings;
+        internal string[] StationIds = System.Array.Empty<string>();
 
         /// <summary>The activity block <paramref name="block"/> names, or null (out of range included).</summary>
         public NpcActivityDef DoingAt(int block) =>

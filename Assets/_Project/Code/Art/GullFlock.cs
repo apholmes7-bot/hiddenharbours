@@ -160,7 +160,17 @@ namespace HiddenHarbours.Art
             /// <summary>The id hash of the place it is at or flying to, so a real change of place is
             /// told apart from the school list shifting under it.</summary>
             public uint PlaceHash;
+
+            /// <summary>A boat put her up: her wheel is moved this far (metres) off the boat's path...</summary>
+            public double FleeX, FleeY;
+
+            /// <summary>...until this sim time, then eased back over her place (<see cref="GullFlush.FleeWeight"/>).
+            /// 0 = never flushed.</summary>
+            public double FleeUntilMilliseconds;
         }
+
+        /// <summary>The most hulls the flush follows at once (any more are not looked at).</summary>
+        public const int MaxTrackedHulls = 16;
 
         /// <summary>A surface school the flock has seen near the view: its birds' place until a longest
         /// flight after it ends.</summary>
@@ -225,6 +235,13 @@ namespace HiddenHarbours.Art
         private readonly int[] _placePerched = new int[MaxAuthoredPlaces + MaxSchools];
         private readonly int[] _placeWanted = new int[MaxAuthoredPlaces + MaxSchools];
 
+        // The hulls on the water near the birds, watched each tick through Core (HullPresences): her outline,
+        // and her velocity from how far she moved since the last tick (smoothed). Fixed arrays: rule 7.
+        private GullFlushTuning _flush;
+        private readonly IHullPresence[] _hullRefs = new IHullPresence[MaxTrackedHulls];
+        private readonly bool[] _hullSeen = new bool[MaxTrackedHulls];
+        private readonly GullHullThreat[] _hulls = new GullHullThreat[MaxTrackedHulls];
+
         // The states the flock puts a bird into itself, looked up once.
         private int _fly, _stand, _float, _land, _splash;
 
@@ -265,6 +282,7 @@ namespace HiddenHarbours.Art
 
             // No library is no places: an empty sky, except for a fixture's pinned place.
             if (_library == null) _library = Resources.Load<BirdHauntLibrary>(BirdHauntLibrary.ResourcesPath);
+            _flush = _library != null && _library.Flush != null ? _library.Flush : GullFlushTuning.Default;
             ReadSunHours();
             BuildFlock();
         }
@@ -404,6 +422,7 @@ namespace HiddenHarbours.Art
             if (_refreshed && HeldByThePause(clock, _pinned)) return;
 
             _simMilliseconds += deltaMilliseconds;
+            ReadHulls(deltaMilliseconds);
 
             double now = _pinned || clock == null ? 0.0 : clock.FlowSeconds;
 
@@ -457,6 +476,27 @@ namespace HiddenHarbours.Art
                 {
                     centreX = _places[b.Roster.At].CentreX;
                     centreY = _places[b.Roster.At].CentreY;
+                }
+
+                // A bird a boat put up wheels off to the side of the boat's path for a while, then her wheel
+                // slides back over her place (no step: the weight is eased). She holds off while a hull is
+                // still in the way of her place, so a slow boat has passed before she comes back over it.
+                if (b.FleeUntilMilliseconds > 0.0 &&
+                    InTheWay(centreX, centreY, _flush?.SettleZoneScale ?? GullFlushTuning.Default.SettleZoneScale,
+                             b.Key, out _))
+                {
+                    double hold = _simMilliseconds + (_flush ?? GullFlushTuning.Default).FleeHoldSeconds * 1000.0;
+                    if (hold > b.FleeUntilMilliseconds) b.FleeUntilMilliseconds = hold;
+                }
+                double flee = GullFlush.FleeWeight(_flush, _simMilliseconds, b.FleeUntilMilliseconds);
+                if (flee > 0.0)
+                {
+                    centreX += b.FleeX * flee;
+                    centreY += b.FleeY * flee;
+                }
+                else if (b.FleeUntilMilliseconds > 0.0)
+                {
+                    b.FleeUntilMilliseconds = 0.0;
                 }
 
                 SeagullStateMachine.Step(ref b.Sim, deltaMilliseconds, _behaviour,
@@ -879,6 +919,8 @@ namespace HiddenHarbours.Art
             b.PlaceHash = 0u;
             b.Carrying = false;
             b.BurstState = -1;
+            b.FleeX = b.FleeY = 0.0;
+            b.FleeUntilMilliseconds = 0.0;
             ResetSim(b);
             if (b.Renderer.gameObject.activeSelf) b.Renderer.gameObject.SetActive(false);
         }
@@ -949,6 +991,7 @@ namespace HiddenHarbours.Art
         /// ground, floating on water. False where there is no place to put down.</summary>
         private bool TrySitAt(Bird b, double x, double y)
         {
+            if (KeptClear(x, y, b.Key)) return false;   // never materialised under, or in front of, a hull
             int state = SurfaceAt(new Vector2((float)x, (float)y)) switch
             {
                 SeagullSurface.Ground => _stand,
@@ -1128,6 +1171,11 @@ namespace HiddenHarbours.Art
                 return;
             }
             if (p < 0) return;
+
+            // A BOAT IS COMING (director, 2026-12-20: "it should fly away before a boat reaches it"). A gull
+            // sitting in a hull's way gets up and flies out to the side well before the bow arrives; one on
+            // her way down to a spot in a hull's way gives the descent up. A perched bird stays: she chose it.
+            if (b.Perch == null && FleeHulls(b, on, p)) return;
 
             // A bird that has wandered off her place's ground gets up and goes back to its wheel.
             if (on != SeagullSurface.None && b.Perch == null && OutsideItsPlace(b, p))
@@ -1318,6 +1366,7 @@ namespace HiddenHarbours.Art
         /// false where there is no place to put down.</summary>
         private bool TryDescendTo(Bird b, Vector2 spot, double windHeading)
         {
+            if (KeptClear(spot.x, spot.y, b.Key)) return false;   // not under a hull, nor in front of one
             int arrival = SurfaceAt(spot) switch
             {
                 SeagullSurface.Ground => _land,
@@ -1395,6 +1444,166 @@ namespace HiddenHarbours.Art
             double halfY = _places[p].IsSchool ? halfX : _places[p].HalfY;
             return Math.Abs(b.Sim.X - _places[p].CentreX) > halfX * OutsideSlack
                 || Math.Abs(b.Sim.Y - _places[p].CentreY) > halfY * OutsideSlack;
+        }
+
+        // ── boats coming ────────────────────────────────────────────────────────────────────────────
+
+        /// <summary>
+        /// Watches every hull on the water (Core's <see cref="HullPresences"/>: the player's, a villager's,
+        /// a moored one), her outline this instant and her velocity from how far she moved since the last
+        /// tick, smoothed. A hull that jumped more than her own half-length in one tick was put there, not
+        /// sailed there: her speed starts again from rest.
+        /// </summary>
+        private void ReadHulls(double deltaMilliseconds)
+        {
+            for (int i = 0; i < MaxTrackedHulls; i++) _hullSeen[i] = false;
+            GullFlushTuning t = _flush ?? GullFlushTuning.Default;
+            double dt = deltaMilliseconds / 1000.0;
+            double w = GullFlush.SmoothingWeight(t, dt);
+
+            var live = HullPresences.Active;
+            int n = live != null ? live.Count : 0;
+            for (int k = 0; k < n; k++)
+            {
+                IHullPresence h = live[k];
+                if (h == null || (h is UnityEngine.Object o && o == null)) continue;
+
+                int slot = -1;
+                for (int i = 0; i < MaxTrackedHulls; i++)
+                    if (ReferenceEquals(_hullRefs[i], h)) { slot = i; break; }
+                bool fresh = slot < 0;
+                if (fresh)
+                {
+                    for (int i = 0; i < MaxTrackedHulls; i++)
+                        if (_hullRefs[i] == null) { slot = i; break; }
+                    if (slot < 0) continue;   // more hulls than the flush follows
+                    _hullRefs[slot] = h;
+                }
+                _hullSeen[slot] = true;
+
+                HullFootprint f = h.Footprint;
+                ref GullHullThreat th = ref _hulls[slot];
+                double cx = f.Center.x, cy = f.Center.y;
+                if (fresh)
+                {
+                    th.VelocityX = th.VelocityY = 0.0;
+                }
+                else if (dt > 0.0)
+                {
+                    double mx = cx - th.CentreX, my = cy - th.CentreY;
+                    if (mx * mx + my * my > (double)f.HalfLength * f.HalfLength)
+                    {
+                        th.VelocityX = th.VelocityY = 0.0;
+                    }
+                    else
+                    {
+                        th.VelocityX += (mx / dt - th.VelocityX) * w;
+                        th.VelocityY += (my / dt - th.VelocityY) * w;
+                    }
+                }
+                th.CentreX = cx;
+                th.CentreY = cy;
+                th.BowX = f.BowDirection.x;
+                th.BowY = f.BowDirection.y;
+                th.HalfLength = f.HalfLength;
+                th.HalfBeam = f.HalfBeam;
+            }
+            for (int i = 0; i < MaxTrackedHulls; i++)
+                if (!_hullSeen[i]) _hullRefs[i] = null;
+        }
+
+        /// <summary>
+        /// Is this spot in a hull's way, or by a person on foot? <paramref name="scale"/> 1 is the zone a
+        /// sitting gull gets up from; the flush tuning's SettleZoneScale is the larger one she will not put
+        /// down in. <paramref name="heading"/> is her way out. The tie on a centreline is broken by the
+        /// bird's own key, so the same bird always goes the same side (rule 5).
+        /// </summary>
+        private bool InTheWay(double x, double y, double scale, int key, out double heading)
+        {
+            heading = 0.0;
+            GullFlushTuning t = _flush ?? GullFlushTuning.Default;
+            if (!t.Enabled) return false;
+            double ring = _behaviour.Flock.FleeRadiusMetres;
+            int side = (key & 1) == 0 ? 1 : -1;
+            for (int i = 0; i < MaxTrackedHulls; i++)
+            {
+                if (_hullRefs[i] == null) continue;
+                if (GullFlush.Threatens(_hulls[i], x, y, t, ring, scale, side, out heading)) return true;
+            }
+            if (!t.FlushForPerson) return false;
+            // If flee rings overlap, turn away from the closest walker.
+            var walkers = OnFootPresences.Active;
+            double reach = ring * scale;
+            double nearest = double.PositiveInfinity;
+            Vector2 person = default;
+            for (int i = 0; i < walkers.Count; i++)
+            {
+                Transform walker = walkers[i];
+                if (walker == null) continue;
+                Vector2 at = walker.position;
+                double dx = x - at.x, dy = y - at.y;
+                double distanceSquared = dx * dx + dy * dy;
+                if (distanceSquared >= nearest) continue;
+                nearest = distanceSquared;
+                person = at;
+            }
+            if (nearest > reach * reach) return false;
+            heading = GullFlush.AwayFrom(person.x, person.y, x, y, 1.0, 0.0, side);
+            return true;
+        }
+
+        /// <summary>
+        /// A sitting gull in a hull's way gets up, facing out of it (the take-off flies the heading she
+        /// sits on, so her own path goes clear), and her wheel is moved off the path for a while; one on
+        /// her way down to a spot in the way gives the descent up and climbs back to her (moved) wheel.
+        /// True when she did either.
+        /// </summary>
+        private bool FleeHulls(Bird b, SeagullSurface on, int p)
+        {
+            if (on != SeagullSurface.None)
+            {
+                if (!InTheWay(b.Sim.X, b.Sim.Y, 1.0, b.Key, out double heading)) return false;
+                double was = b.Sim.Heading;
+                b.Sim.Heading = heading;
+                if (!SeagullStateMachine.CommandDepart(ref b.Sim, _behaviour))
+                {
+                    b.Sim.Heading = was;
+                    return false;
+                }
+                b.Sim.Dir = SeagullFlockMath.DirOf(heading);
+                b.Carrying = false;
+                _placeSettled[p]--;
+                Displace(b, heading);
+                b.NextDecisionMilliseconds = _simMilliseconds + SettleMilliseconds;
+                return true;
+            }
+
+            if (b.Sim.IntentState < 0 || _behaviour.ArrivesOnSurface(b.Sim.State)) return false;
+            GullFlushTuning t = _flush ?? GullFlushTuning.Default;
+            if (!InTheWay(b.Sim.AlightTargetX, b.Sim.AlightTargetY, t.SettleZoneScale, b.Key, out double away))
+                return false;
+            b.Sim.IntentState = -1;
+            b.Sim.FlockBound = false;
+            b.Sim.RejoinMilliseconds = 1.0;   // any positive value arms the ramp back to her wheel
+            _placeSettled[p]--;
+            Displace(b, away);
+            return true;
+        }
+
+        private void Displace(Bird b, double heading)
+        {
+            GullFlushTuning t = _flush ?? GullFlushTuning.Default;
+            b.FleeX = Math.Sin(heading) * t.FleeDisplaceMetres;
+            b.FleeY = Math.Cos(heading) * t.FleeDisplaceMetres;
+            b.FleeUntilMilliseconds = _simMilliseconds + t.FleeHoldSeconds * 1000.0;
+        }
+
+        /// <summary>Is a spot no place to put down because a hull lies on it or is coming at it (the larger,
+        /// settling zone), or a person stands by it?</summary>
+        private bool KeptClear(double x, double y, int key)
+        {
+            GullFlushTuning t = _flush ?? GullFlushTuning.Default;
+            return InTheWay(x, y, t.SettleZoneScale, key, out _);
         }
 
         // ── what is under the bird ──────────────────────────────────────────────────────────────────

@@ -38,6 +38,7 @@ namespace HiddenHarbours.Core
         /// the thought quieter still, and it cannot tell them apart from the speaker id alone (a thought
         /// has none, and an overheard villager has the same id as when you talk to him).</summary>
         public readonly DialogueTickSource Source;
+        public readonly UnityEngine.Vector2? WorldPosition;
 
         public DialogueTypewriterTick(string speakerId, string voiceId, int charIndex, char character)
             : this(speakerId, voiceId, charIndex, character, DialogueTickSource.Conversation)
@@ -45,13 +46,14 @@ namespace HiddenHarbours.Core
         }
 
         public DialogueTypewriterTick(string speakerId, string voiceId, int charIndex, char character,
-                                      DialogueTickSource source)
+                                      DialogueTickSource source, UnityEngine.Vector2? worldPosition = null)
         {
             SpeakerId = speakerId;
             VoiceId = voiceId;
             CharIndex = charIndex;
             Character = character;
             Source = source;
+            WorldPosition = worldPosition;
         }
     }
 
@@ -119,7 +121,11 @@ namespace HiddenHarbours.Core
         /// string-driven path).</summary>
         public readonly string SpeakerId;
 
-        public DialogueOpened(string speakerId) { SpeakerId = speakerId; }
+        /// <summary>Initiating actor, or null for a scripted or legacy bubble.</summary>
+        public readonly string PlayerKey;
+
+        public DialogueOpened(string speakerId, string playerKey = null)
+        { SpeakerId = speakerId; PlayerKey = playerKey; }
     }
 
     /// <summary>
@@ -131,6 +137,10 @@ namespace HiddenHarbours.Core
         /// <summary>Who was talking (as on <see cref="DialogueOpened"/>).</summary>
         public readonly string SpeakerId;
 
-        public DialogueClosed(string speakerId) { SpeakerId = speakerId; }
+        /// <summary>The actor announced at open, even if control has since changed.</summary>
+        public readonly string PlayerKey;
+
+        public DialogueClosed(string speakerId, string playerKey = null)
+        { SpeakerId = speakerId; PlayerKey = playerKey; }
     }
 }

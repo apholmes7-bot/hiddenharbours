@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 using HiddenHarbours.Core;
 
 namespace HiddenHarbours.World
@@ -103,9 +104,35 @@ namespace HiddenHarbours.World
                     _shelfGoods[i] = good;
                 }
             }
+            SortFixtures();
             BuildSections(def);
             _dirty = true;
         }
+
+        // A free-standing shelf has a cover (the empty fixture) and one or more goods
+        // drawn on the same canvas. Their pivots name different products, but their bottom
+        // left corners coincide. Sort the whole stack at its foot, retaining the authored
+        // cover < goods < card order inside it. A card without a fixture stays on the wall.
+        private void SortFixtures()
+        {
+            for (int i = 0; i < _covers.Length; i++)
+            {
+                SpriteRenderer cover = _covers[i];
+                if (cover == null) continue;
+                var group = _made[i].AddComponent<SortingGroup>();
+                group.sortingLayerID = cover.sortingLayerID;
+                Vector2 corner = CanvasCorner(cover);
+                group.sortingOrder = EffectSorting.BandOrderAt(corner.y);
+                for (int j = 0; j < _goods.Length; j++)
+                {
+                    if (_covers[j] != null || _goods[j] == null || CanvasCorner(_goods[j]) != corner) continue;
+                    _made[j].transform.SetParent(group.transform, true);
+                }
+            }
+        }
+
+        private static Vector2 CanvasCorner(SpriteRenderer layer) =>
+            layer.transform.TransformPoint(-layer.sprite.pivot / layer.sprite.pixelsPerUnit);
 
         // One reachable place per section, at its own offset, selling its slots' goods through the chooser.
         private void BuildSections(ShopShelfSlotsDef def)

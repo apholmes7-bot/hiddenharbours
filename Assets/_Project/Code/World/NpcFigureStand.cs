@@ -233,19 +233,20 @@ namespace HiddenHarbours.World
         }
 
         /// <inheritdoc/>
-        /// <remarks>At his station behind the bar, the keeper's <see cref="NpcBarKeeperActivityDef.CounterStepMetres"/>;
-        /// standing about free at a station, its <see cref="NpcStandingActivityDef.StepMetres"/>; 0 otherwise.</remarks>
-        public float FigureStepMetres
+        public Vector2 FigureStepMetres
         {
             get
             {
-                if (!TryAtStation(out NpcActivityDef doing, out _, out bool free)) return 0f;
-                return doing switch
-                {
-                    NpcBarKeeperActivityDef keeper => keeper.CounterStepMetres,
-                    NpcStandingActivityDef standing when free => standing.StepMetres,
-                    _ => 0f,
-                };
+                if (!TryAtStation(out NpcActivityDef doing, out float heading, out bool free)) return Vector2.zero;
+                if (doing is NpcBarKeeperActivityDef keeper)
+                    return SeatSorting.Ahead(heading) * keeper.CounterStepMetres;
+                if (!free) return Vector2.zero;
+                if (doing is NpcStandingActivityDef standing)
+                    return standing.CounterStep(heading);
+                // A band spot names the stool. Table stations already name the feet.
+                if (doing is NpcBeatLoopActivityDef part && part.Seated && TryBeatLoop(out _, out _))
+                    return part.FootOffset;
+                return Vector2.zero;
             }
         }
 

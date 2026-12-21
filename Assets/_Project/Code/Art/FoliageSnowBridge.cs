@@ -113,7 +113,10 @@ namespace HiddenHarbours.Art
 
         /// <summary>Publish the cover for a calendar day. What <see cref="DayStarted"/> calls, with its own payload.</summary>
         public static void Publish(Season season, int dayOfSeason)
-            => Shader.SetGlobalFloat(CoverageId, CoverageFor(season, dayOfSeason));
+        {
+            Shader.SetGlobalFloat(CoverageId, CoverageFor(season, dayOfSeason));
+            PlantYear.Apply();
+        }
 
         /// <summary>
         /// Publish the cover for the day the clock is on. With no clock this publishes nothing (the global
@@ -136,6 +139,7 @@ namespace HiddenHarbours.Art
             _overridden = true;
             _override = Mathf.Clamp01(coverage01);
             Shader.SetGlobalFloat(CoverageId, _override);
+            PlantYear.Apply();
         }
 
         /// <summary>
@@ -146,7 +150,7 @@ namespace HiddenHarbours.Art
         {
             _overridden = false;
             if (GameServices.Clock != null) PublishFromClock();
-            else Shader.SetGlobalFloat(CoverageId, 0f);
+            else { Shader.SetGlobalFloat(CoverageId, 0f); PlantYear.Apply(); }
         }
 
         /// <summary>True while a plate has the cover pinned.</summary>

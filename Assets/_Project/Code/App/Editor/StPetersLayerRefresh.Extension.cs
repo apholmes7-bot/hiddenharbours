@@ -120,7 +120,8 @@ namespace HiddenHarbours.App.Editor
             foreach (var f in StPetersWharf.ExtensionFittings().Where(f => f.Name != "tyre"))
             {
                 Doc source = LandingFitting(scene, landingFittingsTr, f.Name, f.Position.y);
-                fittingChildren.Add(DockClone(scene, patch, source, "ext/fitting/" + n++, "Fitting_" + f.Name, f.Position, fittingsTrId));
+                fittingChildren.Add(DockClone(scene, patch, source, "ext/fitting/" + n++, "Fitting_" + f.Name, f.Position, fittingsTrId,
+                    (c, text) => c.IsScript("HiddenHarbours.Art.TidalFaceWaterline") ? WithHungDatum(text, f.Position.x) : text));
             }
             // Fender strings: one per hanger of the extension's own run, as the landing's.
             WharfFenderRunDef run = StPetersWharf.ExtensionFenderRun();
@@ -138,7 +139,7 @@ namespace HiddenHarbours.App.Editor
                 DockPut(scene, patch, TransformYaml(tr, go, new Vector2(xs[i], run.LipWorldY), Array.Empty<long>(), fittingsTrId), label + ": Transform");
                 DockPut(scene, patch, SpriteRendererYaml(sr, go, TidalFaceMaterialRef(), fender, StPetersWharf.SortingOrderMax + 1), label + ": SpriteRenderer");
                 DockPut(scene, patch, MonoBehaviourYaml(face, go, DockScript("TidalFaceWaterline"),
-                    HungFaceFields(run.LipWorldY, run.DeckElevationMetres, art)), label + ": TidalFaceWaterline");
+                    HungFaceFields(xs[i], run.LipWorldY, run.DeckElevationMetres, art)), label + ": TidalFaceWaterline");
                 fittingChildren.Add(tr);
             }
             DockPut(scene, patch, GameObjectYaml(fittingsGo, "ExtensionFittings", new[] { fittingsTrId }), ExtensionRootName + "/ExtensionFittings");

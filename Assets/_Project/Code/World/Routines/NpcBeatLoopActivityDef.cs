@@ -40,6 +40,11 @@ namespace HiddenHarbours.World
         [Tooltip("Which way she faces at her spot (degrees, 0 = North, clockwise; 180 faces the camera).")]
         [Range(0f, 360f)] public float FacingDegrees = 180f;
 
+        /// <summary>Seated parts name the stool centre. The rig origin is at the feet.</summary>
+        public Vector2 FootOffset => Seated
+            ? SeatSorting.Ahead(FacingDegrees) * SeatSorting.SeatBehindFeetMetres
+            : Vector2.zero;
+
         /// <inheritdoc/>
         /// <remarks>Indoors only: the band and the floor are the tavern's.</remarks>
         public override bool ValidAt(bool stationIndoors, out string why)

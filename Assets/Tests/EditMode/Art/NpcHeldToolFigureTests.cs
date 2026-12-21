@@ -301,6 +301,46 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void DigReleasesDirtOnceAtTheToolTipAndNeverPublishesAPlayerImpact()
+        {
+            UseFreshIdPool();
+            ScriptedClock clock = UseScriptedTime(worldSeed: 7);
+            FakeWorkStand stand = WorkStand(GinnyPath, out IsoCharacterSprite character);
+            stand.Prop = Load<HeldPropMeshDef>(ShovelMeshPath);
+            stand.State = DigState;
+            stand.Working = true;
+            CharacterFigurePresenter presenter = Attach(character.gameObject, stand);
+            int tosses = 0, impacts = 0;
+            Vector2 origin = default;
+            void Listen(JuiceMomentCue cue)
+            {
+                if (cue.Kind == JuiceMoment.DigImpact) impacts++;
+                if (cue.Kind != JuiceMoment.DigToss) return;
+                origin = cue.At;
+                tosses++;
+            }
+            EventBus.Subscribe<JuiceMomentCue>(Listen);
+            try
+            {
+                for (int i = 0; i < 3 * MeasuredFrames && tosses == 0; i++)
+                {
+                    clock.Advance(FrameSeconds);
+                    presenter.PoseFigure(stand, aboard: false);
+                }
+                Assert.AreEqual(1, tosses);
+                Assert.AreEqual(DugHoleSettings.Current.NpcTossFrame, presenter.AshoreFigure.DrawnFrame);
+                HeldTool(character.gameObject).TipOverGround(out Vector2 ground, out _);
+                Assert.AreEqual(ground, origin);
+                presenter.PoseFigure(stand, aboard: false);
+                stand.Working = false;
+                presenter.PoseFigure(stand, aboard: false);
+                Assert.AreEqual(1, tosses, "holding a frame and putting down the shovel release no dirt");
+                Assert.AreEqual(0, impacts);
+            }
+            finally { EventBus.Unsubscribe<JuiceMomentCue>(Listen); }
+        }
+
+        [Test]
         public void AVillagerAtWork_AllocatesNothingPerFrameAfterWarmUp()
         {
             UseFreshIdPool();

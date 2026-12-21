@@ -60,6 +60,9 @@ namespace HiddenHarbours.Core
         [Tooltip("Game minutes after a villager reaches their place on the flats that the first hole shows.")]
         [Min(0f)] public float NpcFirstHoleGameMinutes;
 
+        [Tooltip("Zero-based release frame of the villager dig clip.")]
+        [Min(0)] public int NpcTossFrame;
+
         [Tooltip("Game minutes between one hole and the next while a villager keeps digging at one place.")]
         [Min(1f)] public float NpcHoleEveryGameMinutes;
 
@@ -92,6 +95,7 @@ namespace HiddenHarbours.Core
             MaxPlayerHoles = 32,
             PoolSize = 64,
             NpcFirstHoleGameMinutes = 3f,
+            NpcTossFrame = 7,
             NpcHoleEveryGameMinutes = 20f,
             NpcMaxHolesPerPlace = 6,
             NpcHoleReachMetres = 0.55f,

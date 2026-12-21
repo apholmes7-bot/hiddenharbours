@@ -100,6 +100,19 @@ namespace HiddenHarbours.Art
         byte[] _plane = Array.Empty<byte>();
         float _nextTick;
         int _season = -1;
+        double _seasonAge;
+        int _yearSeed;
+        void ReadCalendar()
+        {
+            _season = _ground.PlantSeason;
+            _seasonAge = 1;
+            if (!TreeSeasonBridge.IsOverridden && GameServices.Clock == null) return;
+            double phase = TreeSeasonBridge.CurrentDayOfYear() / Math.Max(1, TreeSeasonBridge.DaysPerSeason) % 4;
+            if (TreeSeasonBridge.IsOverridden) _season = (int)phase;
+            if (_season != (int)phase) return;
+            _seasonAge = phase - _season;
+            _yearSeed = TreeSeasonBridge.WorldSeed;
+        }
         sealed class Site
         {
             public float X, Y, Z;
@@ -165,7 +178,7 @@ namespace HiddenHarbours.Art
                     _cells.Add((sp.Code, cell.Stage, cell.Season, cell.Variant, cell.Tide), cell);
             }
             _sites.Clear(); _plane = new byte[Width * Height];
-            _season = _ground.PlantSeason; MissingCells = 0; DormantCells = 0;
+            ReadCalendar(); MissingCells = 0; DormantCells = 0;
             // The clump law acts here, where the scatter is derived, and nowhere else: it scales a cell's
             // density, steps its growth stage and names its tone. Nothing baked or authored is read or moved.
             bool clumped = PlantClumpLaw.IsOn(Clump);
@@ -224,7 +237,7 @@ namespace HiddenHarbours.Art
         public void RefreshAppearance()
         {
             if (_ground == null) return;
-            _season = _ground.PlantSeason;
+            ReadCalendar();
             _dirty.Clear();
             _shadowDirty.Clear();
             foreach (var s in _sites)
@@ -261,7 +274,12 @@ namespace HiddenHarbours.Art
         {
             float over = ShorePlantTideMath.OverGround(_ground.WaterLevelAt(s.X, s.Y), s.Z);
             int tide = s.Def.TideLadder.Length == 0 ? 0 : ShorePlantTideMath.StateFor(over, s.Def.TideLadder);
-            _cells.TryGetValue((s.Def.Code, s.Stage, _season, s.Variant, tide), out var cell);
+            int season = _season;
+            if (_seasonAge < .125 && season != (int)Season.HighSummer)
+                season = PlantYear.FieldSeason(season, _seasonAge, PlantFieldScatter.Hash(
+                    Mathf.RoundToInt(s.X * TreeSeasonClock.PlacementPixelsPerMetre),
+                    Mathf.RoundToInt(s.Y * TreeSeasonClock.PlacementPixelsPerMetre), _yearSeed, s.Def.Code));
+            _cells.TryGetValue((s.Def.Code, s.Stage, season, s.Variant, tide), out var cell);
             bool under = s.Def.TideLadder.Length != 0 && ShorePlantTideMath.IsSubmerged(over, cell != null ? cell.HeightM : s.Def.StandingHeightM);
             // Under every hull if it lies flat; under a hull it stands behind (PlantHullSorting).
             bool flat = PlantHullSorting.LiesFlat(s.Def, GroundCoverMaxHeightM, LyingHabitats);

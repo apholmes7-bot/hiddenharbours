@@ -43,6 +43,7 @@ Shader "HiddenHarbours/GrassWind"
     Properties
     {
         [Header(Sprite)]
+        [HideInInspector] _WinterDrop ("Winter drop in metres", Float) = 0
         [NoScaleOffset] _MainTex ("Grass tuft sprite", 2D) = "white" {}
         _Color ("Tint", Color) = (1, 1, 1, 1)
         _AlphaClip ("Alpha clip threshold", Range(0, 1)) = 0.01
@@ -121,6 +122,7 @@ Shader "HiddenHarbours/GrassWind"
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
+            #include "Assets/_Project/Art/Shaders/Include/PlantYear.hlsl"
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
             float4 _MainTex_TexelSize;
@@ -163,6 +165,7 @@ Shader "HiddenHarbours/GrassWind"
                 float4 _Color;
                 float  _AlphaClip;
                 float  _PixelsPerUnit;
+                float  _WinterDrop;
                 float  _SwayAmount;
                 float  _IdleSway;
                 float  _WindLean;
@@ -195,6 +198,7 @@ Shader "HiddenHarbours/GrassWind"
                 VertexPositionInputs vpos = GetVertexPositionInputs(IN.positionOS);
                 float3 wp = vpos.positionWS;
                 OUT.restXY = wp.xy;
+                wp.y -= saturate(IN.uv.y) * _WinterDrop * _PlantYear.z;
 
                 // Bend weight: 0 at the root (uv.y = 0) -> 1 at the tip. Squared so the base stays planted and
                 // the displacement concentrates toward the tip.
@@ -305,6 +309,10 @@ Shader "HiddenHarbours/GrassWind"
                 float2 u = ddx(IN.uv), v = ddy(IN.uv);
                 float2 span = (ddx(IN.restXY) * u + ddy(IN.restXY) * v) / max(u*u + v*v, FLT_MIN);
                 float2 root = IN.restXY - (IN.uv - float2(0.5, 0.0)) * span;
+                if (any(_PlantYear.xyz > 0))
+                {
+                    col.rgb = PlantStraw(col.rgb, smoothstep(.25,.9,IN.uv.y));
+                }
                 // discard near-transparent texels so the tuft silhouette stays clean and sorts without a quad halo.
                 clip(col.a - _AlphaClip);
                 float row = floor(IN.uv.y * _MainTex_TexelSize.w);

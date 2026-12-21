@@ -209,6 +209,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.CoastRecipeDef", new[] { "coast_recipe" } },
             { "HiddenHarbours.World.CoastSectionDef", new[] { "coast" } },
             { "HiddenHarbours.World.CommonsDef", new[] { "commons" } },
+            { "HiddenHarbours.World.ChatterDef", new[] { "chatter" } },
             { "HiddenHarbours.World.ConversationDef", new[] { "conversation" } },
             { "HiddenHarbours.World.DialogueDef", new[] { "dialogue" } },
             { "HiddenHarbours.World.DialogueVoiceDef", new[] { "voice" } },

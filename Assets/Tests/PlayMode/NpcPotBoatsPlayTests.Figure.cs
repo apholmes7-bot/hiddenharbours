@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Linq;
+using HiddenHarbours.App;
 using HiddenHarbours.Art;
 using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
@@ -66,20 +67,28 @@ namespace HiddenHarbours.Tests.PlayMode
                     var moment = plan.MomentAt(t);
                     Assert.IsTrue(moment.OnLadder);
                     Assert.IsTrue(walk.IsAshore);
-                    AssertMesh(ashore, CharacterClipStateMap.LadderDown, true);
                     Assert.IsFalse(aboard.DrawsInsteadOfSprite, "only the ashore figure draws");
                     Assert.IsFalse(aboard.GetComponent<SpriteRenderer>().enabled);
-                    Assert.IsTrue(walk.TryGetFigureClip(out var clip, out float routeProgress));
-                    Assert.AreEqual(CharacterClip.LadderDown, clip);
-                    Assert.That(routeProgress, Is.EqualTo(moment.Step01).Within(0.0001f));
-                    Assert.IsTrue(walk.FigureCharacter.Visual.Skin.TryGetClip(CharacterClipStateMap.LadderDown, out var skinClip));
-                    int expectedFrame = Mathf.Clamp(Mathf.FloorToInt(moment.Step01 * skinClip.FrameCount), 0, skinClip.FrameCount - 1);
-                    Assert.AreEqual(expectedFrame, ashore.AshoreFigure.RequestedFrame);
-                    Vector2 foot = _hull.transform.TransformPoint(_def.StepAshoreLocalMeters);
-                    Vector2 expected = moment.Step == NpcLandingStep.Carrying
-                        ? Vector2.Lerp(foot, _def.LandingRoute[0], moment.Step01)
-                        : Vector2.Lerp(_def.LandingRoute[0], foot, moment.Step01);
-                    Assert.That((walk.Position - expected).magnitude, Is.LessThan(0.01f));
+                    // The leg: across from her rail to the ladder, a wait at its foot, the climb, the step off.
+                    bool upward = moment.Step == NpcLandingStep.Carrying;
+                    NpcLadderLeg leg = walk.LadderLeg();
+                    NpcLadderLeg.Pose pose = leg.At(moment.Step01, upward);
+                    Assert.AreEqual(pose.Climbing, walk.Climbing, $"progress {progress}: on the rungs");
+                    if (pose.Climbing)
+                    {
+                        AssertMesh(ashore, CharacterClipStateMap.LadderDown, true);
+                        Assert.IsTrue(walk.TryGetFigureClip(out var clip, out float clipProgress));
+                        Assert.AreEqual(upward ? _def.LadderUpClip : CharacterClip.LadderDown, clip);
+                        Assert.That(clipProgress, Is.InRange(0f, 1f));
+                        // Her body rides the stair of the frame drawn: within one sheet frame of the plan's climb.
+                        Vector2 climb = leg.ClimbAt(pose.Phase, upward);
+                        Assert.That((walk.Position - climb).magnitude, Is.LessThan(leg.RungMetres));
+                    }
+                    else
+                    {
+                        Assert.IsFalse(walk.TryGetFigureClip(out _, out _), "off the rungs she walks or stands");
+                        Assert.That((walk.Position - pose.Position).magnitude, Is.LessThan(0.01f));
+                    }
                 }
             }
 

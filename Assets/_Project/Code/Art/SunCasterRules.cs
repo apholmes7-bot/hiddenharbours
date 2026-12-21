@@ -79,7 +79,7 @@ namespace HiddenHarbours.Art
         /// <summary>The half of <see cref="IsExcludedArt"/> that belongs to the OBJECT: a UI canvas
         /// ancestor or an excluded object name. Neither changes while a sprite animates.</summary>
         public bool IsExcludedObject(SpriteRenderer renderer)
-            => renderer == null || renderer.GetComponentInParent<Canvas>() != null ||
+            => renderer == null || renderer.TryGetComponent<FenceStrip>(out _) || renderer.GetComponentInParent<Canvas>() != null ||
                 MatchesAny(renderer.name, ExcludedNames);
 
         /// <summary>The half of <see cref="IsExcludedArt"/> that belongs to the CELL being drawn. An

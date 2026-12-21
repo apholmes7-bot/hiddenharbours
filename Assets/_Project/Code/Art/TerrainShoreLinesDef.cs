@@ -43,6 +43,8 @@ namespace HiddenHarbours.Art
         public Vector2 WrackLengthMetres = new Vector2(1, 3);
         public Vector2 WrackGapMetres = new Vector2(2, 6);
         [Range(.1f, 4f)] public float WrackAcrossMetres = 2.5f;
+        [Tooltip("Fraction of art pixels kept inside each high-water wrack patch.")]
+        [Range(0, 1)] public float WrackCoverage = 1f;
         public Vector2 LipDepthMetres = new Vector2(.5f, 1f);
         public Vector2 LipBreakMetres = new Vector2(1, 2);
         [Min(.1f)] public float LipPitchMetres = .6f;

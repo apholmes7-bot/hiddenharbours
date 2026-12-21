@@ -162,8 +162,8 @@ namespace HiddenHarbours.App.Editor
                       "stood in front of the privy's door." },
 
             // ---- stage 3 (owner 2026-12-16): the tavern street kit ----
-            // Round 3: the tavern has no stone walk. The road reaches within half a metre of its step, so a walk cut
-            // to the road's edge was a scrap of stones with a grass hole.
+            // Round 3 left the tavern without a stone walk: the road reaches within half a metre of its step, and a walk
+            // cut to the road's edge, behind the old flat slab, was a scrap of stones with a grass hole.
             new Piece { Name = "walk_basil", SiteId = "yardsite.st_peters_tavern_walk_basil", Kind = PieceKind.Walk,
                 Key = "basil",
                 Why = "Stage 3: a stone walk from the foot of Basil's porch steps down to the road, on his house walk." },
@@ -205,6 +205,10 @@ namespace HiddenHarbours.App.Editor
             new Piece { Name = "flowers_smoke_e", SiteId = "yardsite.st_peters_tavern_flowers_smoke_e", Kind = PieceKind.Flower,
                 Key = "flowerClumpLupin", At = new Vector2(-13.3f, -3.35f),
                 Why = "Stage 3: lupins at the smokehouse's south-east corner." },
+            new Piece { Name = "walk_tavern", SiteId = "yardsite.st_peters_tavern_walk_tavern", Kind = PieceKind.Walk,
+                Key = "tavern",
+                Why = "A short stone landing from under the tavern's planked step down to the road (2026-12-20), Basil's " +
+                      "walk's tile: the step no longer stands on bare grass apart from the road it is reached from." },
         };
 
         public static Piece Find(string name) => Pieces.Single(p => p.Name == name);

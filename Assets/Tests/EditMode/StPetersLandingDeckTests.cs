@@ -243,8 +243,10 @@ namespace HiddenHarbours.Tests.EditMode
             // ladder dressing call (was ed356dc1434f6d2ab24615975bacccd1f530e038c7d093bddeb2888d46a75aa3).
             // Re-pinned for the fender strings: the tyre loop now reads the south face's fender run (data) and
             // a tyre fitting is dressed as its string (was 3d7db046f7989380474ec8b446f9e7b4c4a6c5931f8980cba785ca7a32e4ebfc).
+            // Re-pinned for the wharf fittings waterline: the ladder and string dressing calls now pass each fitting's
+            // cut datum, HungFittingDatumMetres (was 38d0f1cd0d2f1cb98500bf3ef2b3ff6985bf8eb8a2a52b5893c9ee7fd966a684).
             Assert.That(Sha(source.Substring(fittings, source.IndexOf("            Debug.Log($\"[StPetersWharf] Built", fittings, StringComparison.Ordinal) - fittings).TrimEnd()),
-                Is.EqualTo("38d0f1cd0d2f1cb98500bf3ef2b3ff6985bf8eb8a2a52b5893c9ee7fd966a684"));
+                Is.EqualTo("10a0073f1c176f936db8956e32934d42ac2d09bd4cd2f6da1d7cdbf403d633cf"));
             string rows = File.ReadAllText(Path.Combine(ProjectRoot, "Assets/_Project/Data/KeyScenes/KeyScene_stp_landing.asset")).Replace("\r\n", "\n");
             string nonPlacement = Regex.Replace(rows, @"(?ms)^  - Id: (\S+)\n(.*?)(?=^  - Id:|\z)", m =>
                 evidence.placementIds.Contains(m.Groups[1].Value) ? Regex.Replace(m.Value, @"(?m)^    (At|SortY): .*\n", "") : m.Value);

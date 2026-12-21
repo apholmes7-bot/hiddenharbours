@@ -397,6 +397,18 @@ namespace HiddenHarbours.Art
         /// <summary>The tip, in world space, as drawn this frame (lean included).</summary>
         public Vector3 TipWorld => transform.TransformPoint(_tipLocal);
 
+        /// <summary>Project a mounted tip onto its figure's ground plane for a dirt toss.</summary>
+        public void TipOverGround(out Vector2 ground, out float lift)
+        {
+            Transform t = transform;
+            Transform facet = t.parent;
+            Vector3 tipFacet = t.localPosition + t.localRotation * TipLocal;
+            Vector3 tipWorld = facet.TransformPoint(tipFacet);
+            Vector3 groundWorld = facet.TransformPoint(new Vector3(tipFacet.x, tipFacet.y, 0f));
+            ground = new Vector2(tipWorld.x, groundWorld.y);
+            lift = Mathf.Max(0f, tipWorld.y - groundWorld.y);
+        }
+
         /// <summary>
         /// Build the drawable mesh and material for <paramref name="def"/>. The dither is phased on the
         /// FIGURE's cell (<paramref name="ditherPivotPx"/>, <paramref name="ditherPxPerMetre"/>), never the

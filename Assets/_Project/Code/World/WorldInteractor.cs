@@ -611,7 +611,8 @@ namespace HiddenHarbours.World
                 DialogueVoiceDef.VoiceOf(npc != null ? npc.Voice : null),
                 options,
                 dialogueId,
-                npc != null ? npc.Id : null);
+                npc != null ? npc.Id : null,
+                CurrentActor().PlayerKey);
 
             // ⭐ SHE STOPS TO TALK — if she can. The interruptibility is authored per routine block, so
             // this asks rather than decides; a refused stop is not a refused conversation, she just

@@ -171,7 +171,7 @@ namespace HiddenHarbours.Art
             float pitch = (def.WrackGapMetres.x + def.WrackGapMetres.y + def.WrackLengthMetres.x + def.WrackLengthMetres.y) * .5f;
             float jitter = Mathf.Max(0, (def.WrackGapMetres.y - def.WrackGapMetres.x - def.WrackLengthMetres.y + def.WrackLengthMetres.x) * .25f);
             block.SetVector("_ShoreWrack", new Vector4(def.WrackLengthMetres.x, def.WrackLengthMetres.y, pitch, jitter));
-            block.SetVector("_ShorePattern", new Vector4(def.WrackAcrossMetres, def.LipPitchMetres, 0, 0));
+            block.SetVector("_ShorePattern", new Vector4(def.WrackAcrossMetres, def.LipPitchMetres, def.WrackCoverage, 0));
             block.SetVector("_ShoreLip", new Vector4(def.LipDepthMetres.x, def.LipDepthMetres.y, def.LipBreakMetres.x, def.LipBreakMetres.y));
             block.SetColor("_ShoreLipShadow", def.LipShadow);
         }

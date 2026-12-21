@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: FlatsDigActivity
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcStandingActivityDef
   Id: npc_activity.flats_dig
+  DigsClams: 1
   Rotation:
     TurnSeconds: 9
     Clips:

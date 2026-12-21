@@ -281,6 +281,7 @@ namespace HiddenHarbours.World
             var activities = new RoutineActivity[n];
             var interruptible = new bool[n];
             var doings = new NpcActivityDef[n];
+            var stationIds = new string[n];
             var standHeading = new float[n];
             var exitAt = new float[n];
             var enterAt = new float[n];
@@ -306,6 +307,7 @@ namespace HiddenHarbours.World
                 activities[i] = stops[i].Activity;
                 interruptible[i] = stops[i].Interruptible;
                 doings[i] = stops[i].Doing;
+                stationIds[i] = stops[i].Station.Id;
                 standHeading[i] = station[i].StandHeadingDegrees;
                 interiors[i] = station[i].Interior;
                 arriveStairFrom[i] = arriveStairTo[i] = float.PositiveInfinity;
@@ -544,7 +546,7 @@ namespace HiddenHarbours.World
             blockInteriors = interiors;
             var plan = new RoutinePlan(departures, flat, routeStart, routeCount, routeLength, activities,
                                        standHeading, exitAt, enterAt, walkSpeedMetresPerSecond,
-                                       interruptible, catchUpSpeedMetresPerSecond, hidden, doings);
+                                       interruptible, catchUpSpeedMetresPerSecond, hidden, doings) { StationIds = stationIds };
             if (anyStorey)
                 plan.SetStoreys(leaveStorey, leaveStairFrom, leaveStairTo, arriveStorey, arriveStairFrom, arriveStairTo);
             return plan;

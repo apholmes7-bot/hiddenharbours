@@ -776,6 +776,11 @@ namespace HiddenHarbours.Art
             _mpb ??= new MaterialPropertyBlock();
             _mpb.Clear();
             _mpb.SetTexture(IdMainTex, texture);
+            // Groups already share one bottom-pivot tuft texture. Press even the smallest
+            // blade by at most half its height, leaving the reed groups standing.
+            string key = texture.name;
+            if (!key.Contains("Cattail") && !key.Contains("Rush"))
+                _mpb.SetFloat("_WinterDrop", .5f * ScaleMin * texture.height / _variants[blades[0].Variant].pixelsPerUnit);
             mr.SetPropertyBlock(_mpb);
             mr.shadowCastingMode = ShadowCastingMode.Off;
             mr.receiveShadows = false;
