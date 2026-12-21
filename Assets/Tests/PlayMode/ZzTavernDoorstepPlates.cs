@@ -155,6 +155,26 @@ namespace HiddenHarbours.Tests.PlayMode
             Flush();
         }
 
+        /// <summary>Compare the landing at game zoom, using the same camera and clock on both revisions.</summary>
+        [UnityTest, Timeout(Timeout), Explicit("evidence run; by name only")]
+        public IEnumerator Zz_TavernDoorstep_ShadowAtGameZoom()
+        {
+            yield return Begin();
+            _tavern = Object.FindObjectsByType<BuildingInterior>(FindObjectsSortMode.None)
+                            .FirstOrDefault(b => b.GetComponent<TavernDoor>() != null);
+            Assert.IsNotNull(_tavern, "no tavern in the scene");
+            Vector2 doorAt = _tavern.DoorWorld;
+            Vector2 away = doorAt + new Vector2(30f, -20f);
+            foreach (float hour in new[] { 10f, 16f, 21.5f })
+            {
+                yield return Frame(doorAt + CamFromDoor, hour, away, true);
+                yield return Hold(3);
+                SaveFrame(Path.Combine(_dir, $"tavern_{Tag(hour)}_game.png"));
+                Note($"{Tag(hour)} door {Pt(doorAt)}, camera height {_stage.Camera.orthographicSize * 2f:0.00} m");
+            }
+            Flush();
+        }
+
         /// <summary>Diagnosis: what lights the doorstep at night with the door open. Every scene light within 4 m of the
         /// door with its numbers, then the same frame with the door's light off, the lamp shadows off and the ground
         /// pools off, one at a time.</summary>
