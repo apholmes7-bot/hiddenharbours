@@ -7,14 +7,8 @@ using UnityEngine;
 
 namespace HiddenHarbours.Tests.EditMode
 {
-    /// <summary>
-    /// A mesh vehicle sorts by where she stands (ADR 0032), not at the SortingGroup's birth order of 0.
-    ///
-    /// <para>At 0 every machine sat under the whole decor band, so a player standing north of a parked trailer drew
-    /// over her roof. These hold the rule <see cref="VehicleMeshDriver"/> now follows: her order is the band's own
-    /// Y-sort from her root, one rung behind it, so the player sorts behind her when he is north of her, in front
-    /// when he is south, and a rider stood on her root always draws over her.</para>
-    /// </summary>
+    /// <summary>Measured road bodies sort at their near ground edge. A rig without
+    /// measured bounds retains the original pivot sort.</summary>
     public class VehicleSortingTests
     {
         sealed class RecordingRenderer : IHullMeshRenderer
@@ -49,9 +43,9 @@ namespace HiddenHarbours.Tests.EditMode
         static int PersonAt(float y) => YSortSprite.OrderFor(y, SortingBands.DecorBase, SortingBands.OrdersPerMetre,
             SortingBands.DecorFloor, SortingBands.DecorCeiling);
 
-        (VehicleMeshDriver driver, RecordingRenderer renderer) ParkedMachine(Vector2 at)
+        (VehicleMeshDriver driver, RecordingRenderer renderer) ParkedMachine(Vector2 at, VehicleMeshDef mesh = null)
         {
-            var def = ScriptableObject.CreateInstance<VehicleMeshDef>();
+            var def = mesh ?? ScriptableObject.CreateInstance<VehicleMeshDef>();
             def.TireWidthMeters = 0.3f;
             _spawned.Add(def);
             var root = new GameObject("machine");
@@ -63,6 +57,30 @@ namespace HiddenHarbours.Tests.EditMode
             var driver = root.AddComponent<VehicleMeshDriver>();
             driver.Configure(visual.transform, renderer, def, null, null, null);
             return (driver, renderer);
+        }
+
+        [TestCase(0f)]
+        [TestCase(90f)]
+        [TestCase(180f)]
+        [TestCase(-37f)]
+        public void PickupCoversGrowthUnderItsBodyButYieldsToTheForeground(float yaw)
+        {
+            var mesh = Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<VehicleMeshDef>(
+                "Assets/_Project/Data/Vehicles/Meshes/banks_pickup_crew_shortVehicleMesh.asset"));
+            var (driver, _) = ParkedMachine(Vector2.zero, mesh);
+            driver.transform.rotation = Quaternion.Euler(0, 0, yaw);
+            driver.Drive();
+
+            float nearY = float.PositiveInfinity;
+            foreach (float x in new[] { mesh.ColliderMinMeters.x, mesh.ColliderMaxMeters.x })
+            foreach (float y in new[] { mesh.ColliderMinMeters.y, mesh.ColliderMaxMeters.y })
+            {
+                Vector2 plan = driver.transform.TransformPoint(x, y, 0f);
+                nearY = Mathf.Min(nearY, ForkMath.ProjectRigOffset(plan, 0f, mesh.ElevationDeg).y);
+            }
+            Assert.AreEqual(VehicleMeshDriver.OrderAt(nearY), driver.SortingOrder);
+            Assert.Greater(driver.SortingOrder, PersonAt(0f), "growth inside the footprint");
+            Assert.Less(driver.SortingOrder, PersonAt(nearY), "a walker at the near edge");
         }
 
         [TestCase(-120f)]
