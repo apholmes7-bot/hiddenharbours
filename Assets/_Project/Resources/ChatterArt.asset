@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6693d1111a7e182c12cc07a614e9960, type: 3}
+  m_Name: ChatterArt
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.ChatterArt
+  Panel: {fileID: 21300000, guid: 697c778e5f4f8354fbda155e2062c2bd, type: 3}
+  Tail: {fileID: 21300000, guid: 2abc6a2dd2cf17c44894d4c58db390d0, type: 3}
+  ReferenceHeight: 300
+  PopSeconds: 0.12
+  Ink: {r: 0.176, g: 0.149, b: 0.145, a: 1}
+  Gold: {r: 0.882, g: 0.635, b: 0.204, a: 1}
+  Sea: {r: 0.227, g: 0.522, b: 0.557, a: 1}
+  Rose: {r: 0.749, g: 0.278, b: 0.224, a: 1}
+  Strip:
+  - "...............KKK......KKSSSK..K.KSSSSSSKKKKSKSSSSSSSK.KGGGGGSKKK..KKGGGK..K....KKK..............."
+  - "..KKKKKK....K......K...KKKKKKKKK..KGG.GGK..K.KGG.GGK..K.KGG.GGKKK..KGGGGGK.....KKKKK..............."
+  - ".......KK......KKKKK....KKKK..K....KK....K....K.....K....K...KKK..KKK..KKKK..KKK...KK...KK........."
+  - ".KKK...KKK.KRRRK.KRRRKKR.RRKRRRRKKRRRRRRRRRK.KRRRRRRRK...KRRRRRK.....KRRRK.......KRK.........K....."
+  - ".....K.........KK........KGK.......KGGK..K....KKKKKKK..KKKKKKKKKKK.KRRRRRRRK...KKKKKKK...SSS..SSSS."
+  - "....KKK.......KSSSK....KKSSSSSKK.KSSSSSSSSSK.KKKKKKKKK..............S..S..S...S..S..S.............."

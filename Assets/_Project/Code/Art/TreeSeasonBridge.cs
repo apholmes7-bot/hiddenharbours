@@ -119,6 +119,7 @@ namespace HiddenHarbours.Art
         /// <summary>Every listening tree, for the day the clock is on (or the pinned day).</summary>
         public static void ApplyAll()
         {
+            PlantYear.Apply();
             double day = CurrentDayOfYear();
             int seed = WorldSeed, yearDays = TreeSeasonClock.YearDays(DaysPerSeason);
             for (int i = s_trees.Count - 1; i >= 0; i--)

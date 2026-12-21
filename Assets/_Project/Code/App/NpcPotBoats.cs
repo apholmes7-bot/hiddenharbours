@@ -200,7 +200,7 @@ namespace HiddenHarbours.App
             boat.Stacks = new NpcPotStacks(def, hull);
             boat.Walk = new NpcPotLandingWalk(def, hull.Owner != null ? hull.Owner.Skipper : null,
                                               boat.Skipper != null ? boat.Skipper.GetComponent<SpriteRenderer>() : null,
-                                              hull.transform, boat.GearRoot.transform, boat.Z);
+                                              hull.transform, boat.GearRoot.transform, boat.Z, boat.Deck);
             _boats.Add(boat);
             _nextSlowTick = 0f;   // read the tide and lay the gear on the very next frame
             return true;
@@ -227,7 +227,11 @@ namespace HiddenHarbours.App
         private void LateUpdate()
         {
             for (int b = 0; b < _boats.Count; b++)
-                if (_boats[b].Hull != null) _boats[b].Deck?.Place();
+            {
+                if (_boats[b].Hull == null) continue;
+                _boats[b].Deck?.Place();
+                _boats[b].Walk?.Place();   // the ladder's foot is her rail as the deck has just drawn it
+            }
         }
 
         /// <summary>One frame of every bound boat: hull, deck, landing and gear, from the clock. Update
