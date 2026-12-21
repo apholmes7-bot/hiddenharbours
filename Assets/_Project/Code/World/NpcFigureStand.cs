@@ -234,7 +234,6 @@ namespace HiddenHarbours.World
         }
 
         private Vector2 _danceStep;
-        private float _rise;
         private bool _danceActive;
 
         private void Dance(NpcDanceActivityDef dancer)
@@ -259,7 +258,6 @@ namespace HiddenHarbours.World
             DanceCircuitMath.Phrase(c, dancer.LapStart01 + since / lap, lap, band.LoopSeconds,
                 phase, dancer.Role, out var step, out float heading);
             _danceStep = step * ease;
-            _rise = ease * DanceCircuitMath.Rise(c, DanceCircuitMath.GesturePhase(c, dancer.Role, phase, band.BeatsPerLoop));
             _danceActive = true;
             _character.HoldHeading(Mathf.Repeat(Mathf.LerpAngle(facing, heading, ease), 360f));
         }
@@ -377,7 +375,8 @@ namespace HiddenHarbours.World
                     }
                 }
                 // A seated band part, while she plays it (talking, she stands at her stool).
-                if (_danceActive) return _rise;
+                // The balance clip already raises the pelvis. Keep the boots on the floor.
+                if (_danceActive) return 0f;
                 return TryBeatLoop(out NpcBeatLoopActivityDef part, out _) && part.Seated ? part.SeatLiftPx : 0f;
             }
         }

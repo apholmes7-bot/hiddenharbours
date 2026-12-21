@@ -104,6 +104,12 @@ namespace HiddenHarbours.Art
         // Every submesh's triangle list, joined once at Configure (topology never moves under skinning),
         // and a counter bumped on every re-skin: what a cast silhouette reads (MeshFigureCastSilhouette).
         private int[] _triangles;
+        private RowingPoseSolver.FootPlant _plant;
+        private SpriteRenderer _leftPool, _rightPool;
+        private Sprite _sole;
+        private Texture2D _contact;
+        internal bool OnFloor => _plant.Active;
+        internal Vector2 FloorOffset => new Vector2(_ashoreStep.x, _ashoreStep.y * IsoGround.GroundDepthScale);
         private int _poseVersion;
 
         /// <summary>Bumped every time the posed mesh is re-skinned (and at Configure). A reader that
@@ -147,6 +153,7 @@ namespace HiddenHarbours.Art
             {
                 if (_meshRenderer != null) _meshRenderer.enabled = value;
                 if (_overlayRenderer != null) _overlayRenderer.enabled = value;
+                if (_leftPool) _leftPool.enabled = _rightPool.enabled = value && OnFloor;
                 SyncInk();
                 // The pixel look's hand-in, on the call, as LateUpdate does it: a figure shown after her own
                 // LateUpdate (a presenter at order 100) or before it (a capture on the call) would otherwise draw
@@ -933,12 +940,30 @@ namespace HiddenHarbours.Art
             bool composed = false;
             if (!sameClip || RequestedFrame != frame) composed = SampleLook(clip, drawn, life);
 
+            bool dance = stateKey == "danceLead" || stateKey == "danceFollow";
+            dance &= IsAshore && _rowSolver != null && _rowSolver.IsUsable;
+            // The station itself may walk, and the renderer snaps it to the
+            // pixel grid. Plant in that drawn space, independent of both.
+            Vector2 ground = _ashoreStep;
+            if (dance)
+            {
+                var root = FigurePixelGrid.SnapDrawnRoot(transform.position, GameServices.FigurePixelTarget,
+                    GameServices.WorldUnitsPerRenderedPixel);
+                ground += new Vector2(root.x, root.y / IsoGround.GroundDepthScale);
+            }
+            bool stepping = dance && (!_plant.Active || _lastStep != ground || _lastFacing != _meshChild.localRotation);
+            if (!dance && _plant.Active)
+            {
+                _plant = default;
+                if (_leftPool) _leftPool.enabled = _rightPool.enabled = false;
+                stepping = true;
+            }
             bool rowing = life.Rowing && _rowSolver != null && _rowSolver.IsUsable;
             bool rowMoved = rowing != _drawnRowing || (rowing && RowTargetsMoved(in life.Row, in _drawnRow));
             // A helm blend re-poses every call it runs, and once more on the call it ends, so the last
             // blended frame is never left standing.
             bool blending = life.Blend && life.BlendWeight < 1f && _blendFrom != null;
-            if (!sameClip || DrawnFrame != drawn || _lookYaw != _drawnYaw || _lookPitch != _drawnPitch || rowMoved
+            if (stepping || !sameClip || DrawnFrame != drawn || _lookYaw != _drawnYaw || _lookPitch != _drawnPitch || rowMoved
                 || blending || _drawnBlending)
             {
                 if (!composed) CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world);
@@ -963,6 +988,13 @@ namespace HiddenHarbours.Art
                     FigurePoseBlend.BlendLocal(_blendFrom, _world, _def.Bones, life.BlendWeight, _blendOut);
                     System.Array.Copy(_blendOut, _world, _world.Length);
                 }
+                if (dance)
+                {
+                    _lastStep = ground;
+                    _lastFacing = _meshChild.localRotation;
+                    int beat = frame * 6 / clip.FrameCount;
+                    _rowSolver.PlantStep(_world, _lastStep, _lastFacing, beat, ref _plant);
+                }
                 _drawnBlending = blending;
                 _drawnBlendWeight = blending ? life.BlendWeight : 1f;
                 System.Array.Copy(_world, _drawnWorld, _world.Length);
@@ -980,6 +1012,7 @@ namespace HiddenHarbours.Art
                 _posedMesh.vertices = _outVerts;
                 _posedMesh.normals = _outNorms;
                 _posedMesh.RecalculateBounds();
+                if (stepping || dance) ApplyAshoreGroundOffset();
                 _poseVersion++;
 
                 if (_def.HasHeadSnap)
@@ -1256,6 +1289,12 @@ namespace HiddenHarbours.Art
 
         private void DestroyAshoreObjects()
         {
+            _plant = default;
+            if (_leftPool) _leftPool.sprite = null;
+            if (_rightPool) _rightPool.sprite = null;
+            if (_sole) DestroySafely(_sole);
+            if (_contact) DestroySafely(_contact);
+            _leftPool = _rightPool = null;
             if (_overlayChild != null) DestroySafely(_overlayChild.gameObject);
             if (_ashoreFrame != null) DestroySafely(_ashoreFrame.gameObject);
             if (_overlayQuad != null) DestroySafely(_overlayQuad);
@@ -1316,7 +1355,8 @@ namespace HiddenHarbours.Art
 
         private void ApplyAshoreGroundOffset()
         {
-            var p = new Vector3(_ashoreStep.x, _ashoreStep.y, _ashoreLiftMetres);
+            float height = OnFloor ? -_posedMesh.bounds.min.z : _ashoreLiftMetres;
+            var p = new Vector3(_ashoreStep.x, _ashoreStep.y, height);
             if (_meshChild.localPosition != p) _meshChild.localPosition = p;
             // The overlay is the window she is composited through: a step out of her cell is padded for.
             SetHeldReachMetres(HeldReachStep, Mathf.Abs(_ashoreStepMetres));
@@ -1487,16 +1527,80 @@ namespace HiddenHarbours.Art
             _props.SetFloat(IsoFacetShaderIds.HullIdFore, 0f);
             _props.SetFloat(IsoFacetShaderIds.HullIdForeSpan, 0f);
             _meshRenderer.SetPropertyBlock(_props);
+            if (OnFloor)
+            {
+                p += (Vector3)FloorOffset;
+                DrawContacts();
+            }
             RoomAmbient.SetFigureLight(_props, p);
             _overlayRenderer.SetPropertyBlock(_props);
 
             if (_sortSource == null) return;
             int layerId = _sortSource.sortingLayerID;
             int order = _sortSource.sortingOrder;
+            if (OnFloor)
+            {
+                order -= Mathf.RoundToInt(FloorOffset.y * SortingBands.OrdersPerMetre);
+                _leftPool.sortingOrder = _rightPool.sortingOrder = order - 1;
+                _leftPool.sortingLayerID = _rightPool.sortingLayerID = layerId;
+            }
             if (_overlaySortingGroup.sortingLayerID != layerId) _overlaySortingGroup.sortingLayerID = layerId;
             if (_overlaySortingGroup.sortingOrder != order) _overlaySortingGroup.sortingOrder = order;
             if (_overlayRenderer.sortingLayerID != layerId) _overlayRenderer.sortingLayerID = layerId;
             if (_overlayRenderer.sortingOrder != order) _overlayRenderer.sortingOrder = order;
+        }
+
+        private Vector2 _lastStep;
+        private Quaternion _lastFacing;
+
+        // The cast shadow can stretch away from a lamp. Two small contact
+        // pools stay under the boots in the same sorting group as the figure.
+        // Allocate only when this actor first takes the floor.
+        private void DrawContacts()
+        {
+            var look = SpriteShadow.SharedProfile;
+            if (!_leftPool)
+            {
+                int n = Mathf.Max(2, Mathf.RoundToInt(look.GroundContactRadius * _def.PxPerMetre));
+                _contact = new Texture2D(n, n, TextureFormat.RGBA32, false)
+                    { filterMode = FilterMode.Point, hideFlags = HideFlags.HideAndDontSave };
+                for (int y = 0; y < n; ++y)
+                for (int x = 0; x < n; ++x)
+                {
+                    Vector2 uv = new Vector2(x + .5f, y + .5f) * (2f / n) - Vector2.one;
+                    Color c = look.ShadowColor;
+                    c.a = look.MaxAlpha * look.GroundContactAlpha * Mathf.Clamp01(
+                        (1 - uv.sqrMagnitude) / Mathf.Max(.001f, look.GroundContactSoftness));
+                    _contact.SetPixel(x,y,c);
+                }
+                _contact.Apply(false, false);
+                _sole = Sprite.Create(_contact, new Rect(0,0,n,n), Vector2.one * .5f,
+                    _def.PxPerMetre, 0, SpriteMeshType.FullRect);
+                _leftPool = Contact();
+                _rightPool = Contact();
+            }
+            Place(_leftPool, _rowSolver.FootLeft);
+            Place(_rightPool, _rowSolver.FootRight);
+
+            SpriteRenderer Contact()
+            {
+                var go = new GameObject("Sole contact") { layer = gameObject.layer, hideFlags = HideFlags.DontSave };
+                go.transform.SetParent(_overlayChild, false);
+                go.transform.localScale = new Vector3(1, IsoGround.GroundDepthScale, 1);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = _sole;
+                return sr;
+            }
+
+            void Place(SpriteRenderer sr, int foot)
+            {
+                Vector3 ankle = _drawnWorld[foot].MultiplyPoint3x4(Vector3.zero);
+                ankle.z = 0;
+                Vector3 point = _meshChild.TransformPoint(ankle);
+                point.z = _overlayChild.position.z;
+                sr.transform.position = point;
+                sr.enabled = Visible;
+            }
         }
 
         // ---------------------------------------------------------------- aboard

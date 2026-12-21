@@ -783,6 +783,47 @@ namespace HiddenHarbours.Core
             return dT / reach;
         }
 
+        // The travelling waltz is layered over a six-beat balance step.
+        // Keep the supporting boot in ground space while the pelvis passes
+        // over it. A fast pivot hands off early at the width of the stance.
+        public struct FootPlant
+        {
+            public bool Active, Left;
+            public Vector2 Ground;
+            public Quaternion Orientation;
+            internal int Beat;
+        }
+
+        public void PlantStep(Matrix4x4[] world, Vector2 origin, Quaternion yaw,
+                              int beat, ref FootPlant plant)
+        {
+            if (!IsUsable) return;
+            Vector3 left = Pos(world, _footL), right = Pos(world, _footR);
+            float floor = Mathf.Min(left.z, right.z);
+            float stride = Mathf.Abs(left.x - right.x);
+            Vector2 a = origin + (Vector2)(yaw * left), b = origin + (Vector2)(yaw * right);
+            Vector2 here = plant.Left ? a : b;
+            if (!plant.Active || beat != plant.Beat || (here - plant.Ground).sqrMagnitude > stride * stride)
+            {
+                plant.Left = plant.Active ? !plant.Left : left.z <= right.z;
+                plant.Ground = plant.Left ? a : b;
+                plant.Orientation = yaw * world[plant.Left ? _footL : _footR].rotation;
+                plant.Beat = beat;
+                plant.Active = true;
+            }
+
+            int hip = plant.Left ? _hipL : _hipR, knee = plant.Left ? _kneeL : _kneeR;
+            int foot = plant.Left ? _footL : _footR;
+            Quaternion inverse = Quaternion.Inverse(yaw);
+            Vector3 target = inverse * (Vector3)(plant.Ground - origin);
+            target.z = floor;
+            Vector3 h = Pos(world, hip), k = Pos(world, knee);
+            float reach = Vector3.Distance(h,k) + Vector3.Distance(k, Pos(world,foot)) - LimbSlackMeters;
+            Vector3 delta = target - h;
+            if (delta.magnitude > reach) Translate(world, hip, delta - delta.normalized * reach);
+            Leg(world, hip, knee, foot, target, inverse * plant.Orientation, plant.Left ? -1f : 1f);
+        }
+
         private static Vector3 Perpendicular(Vector3 v, Vector3 unitAxis) => v - Vector3.Dot(v, unitAxis) * unitAxis;
 
         // ---------------------------------------------------------------- rigid moves of a subtree
