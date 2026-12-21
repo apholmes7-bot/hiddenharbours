@@ -170,7 +170,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 .Where(v=>v && v.WinterOutfit).OrderBy(v=>v.name).ToArray();
             Assert.IsNotEmpty(cast);
             CharacterVisualDef Who(string stem) => cast.First(v=>v.name==stem+"Iso");
-            foreach (bool close in new[] {false,true})
+            bool doorsOnly = System.Environment.GetEnvironmentVariable("HH_ATTIRE_DOORS_ONLY") == "1";
+            foreach (bool close in doorsOnly ? System.Array.Empty<bool>() : new[] {false,true})
             {
                 yield return Aim(street+Vector2.up*0.7f,close?6.75f:11.25f);
                 int w = close ? 168 : 108;
@@ -210,29 +211,51 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             _reading.Cold = true;
             _reading.Raining = false;
-            _hour = 18.25f;
-            yield return Aim(door + Vector2.up*0.4f);
-            var walker = Place(Who("Basil"),door,180,1.4f);
-            var exit = Panel(3*260,2*420);
-            var route = new RoutinePlan(new[] {0f}, new[] {door-outward,door+3*outward},
-                new[] {0},new[] {2},new[] {4f},new[] {RoutineActivity.Home},new[] {180f},
-                new[] {1f},null,1f);
-            float[] offsets = { -1f,-0.55f,0.25f,0.85f,1.5f,2.2f };
-            for (int j=0; j<offsets.Length; j++)
+            _hour = 13f;
+            Vector2 focus = door + Vector2.up * 0.55f;
+            yield return Aim(focus, 6.75f);
+            Assert.AreSame(_stage.Camera, Camera.main);
+            foreach (bool entering in new[] { false, true })
             {
-                RoutinePose pose = route.SampleAt(1f+offsets[j],1f);
-                Vector2 at=pose.Position;
-                MovePlayer(at + Vector2.right*0.36f);
-                walker.FigureCharacter.transform.position=at;
-                walker.Indoors=pose.Shelter!=RoutineShelter.Outdoors;
-                yield return Settle(14);
-                Assert.AreSame(walker.Indoors ? null : walker.FigureCharacter.Visual.WinterOutfit,
-                    walker.Presenter.AshoreFigure.Attire);
-                Tile(exit,_stage.Capture(),door+Vector2.up*0.42f,j%3,j/3,260,420);
+                Vector2 inside = door - 2 * outward, outside = door + 2 * outward;
+                var route = new RoutinePlan(new[] { 0f }, entering ? new[] { outside, inside } : new[] { inside, outside },
+                    new[] { 0 }, new[] { 2 }, new[] { 4f }, new[] { RoutineActivity.Home }, new[] { 180f },
+                    entering ? null : new[] { 2f }, entering ? new[] { 2f } : null, 1f);
+                var walker = Place(Who("Basil"), entering ? outside : inside, entering ? 0 : 180, 1.4f);
+                var visual = walker.FigureCharacter.Visual;
+                var crossing = Panel(3 * 260, 2 * 360);
+                var threshold = Panel(2 * 390, 480);
+                float[] distances = { 0.6f, 1.4f, 1.9f, 2.1f, 2.6f, 3.4f };
+                for (int j = 0; j < distances.Length; j++)
+                {
+                    RoutinePose pose = route.SampleAt(distances[j], 1f);
+                    MovePlayer(pose.Position + Vector2.right * 0.36f);
+                    walker.FigureCharacter.transform.position = pose.Position;
+                    walker.Indoors = pose.Shelter != RoutineShelter.Outdoors;
+                    yield return Settle(14);
+                    Assert.AreEqual(j < 3 ? !entering : entering, walker.Indoors);
+                    Assert.AreSame(entering ? visual.WinterOutfit : null, walker.Presenter.AshoreFigure.Attire,
+                        "Keep the approach outfit through a visible crossing.");
+                    var frame = _stage.Capture();
+                    Vector2 centre = pose.Position + Vector2.up * 0.85f;
+                    Tile(crossing, frame, centre, j % 3, j / 3, 260, 360);
+                    if (j == 2 || j == 3) Tile(threshold, frame, centre, j - 2, 0, 390, 480);
+                }
+                Write(crossing, entering ? "Tavern-entry" : "Tavern-exit");
+                Write(threshold, entering ? "Threshold-entry" : "Threshold-exit");
+                Vector3 last = walker.FigureCharacter.transform.position;
+                walker.FigureCharacter.transform.position = _stage.Camera.ViewportToWorldPoint(
+                    new Vector3(2f, 0.5f, _stage.Camera.WorldToViewportPoint(last).z));
+                yield return Settle();
+                Assert.AreSame(entering ? null : visual.WinterOutfit, walker.Presenter.AshoreFigure.Attire);
+                walker.FigureCharacter.transform.position = last;
+                yield return Settle();
+                Assert.AreSame(entering ? null : visual.WinterOutfit, walker.Presenter.AshoreFigure.Attire);
+                walker.FigureCharacter.gameObject.SetActive(false);
             }
-            Write(exit,"Tavern-exit");
-            walker.FigureCharacter.gameObject.SetActive(false);
+
             MovePlayer(street+Vector2.right*10);
+            if (doorsOnly) yield break;
             _hour = 19.5f;
             yield return Aim(street + Vector2.up*1.25f);
             var friends = new[] { "AuntGinny","JuniorPoirier","RoseMacIsaac","Hubert" }

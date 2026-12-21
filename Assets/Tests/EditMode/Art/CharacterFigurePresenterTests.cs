@@ -817,6 +817,68 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void DoorCrossingWaitsForTheWholeOverlayToLeaveViewOrTheVillagerToHide()
+        {
+            UseFreshIdPool();
+            UseScriptedTime(worldSeed: 0);
+            _config.MeshCastAshore = true;
+            var visual = UnityEditor.AssetDatabase.LoadAssetAtPath<CharacterVisualDef>(
+                "Assets/_Project/Data/Characters/BasilIso.asset");
+            _character.Configure(visual);
+            var stand = AshoreStand(_character, KeyA);
+            var presenter = Attach(_characterGo, stand);
+            var camera = Track(new GameObject("Door camera")).AddComponent<Camera>();
+            camera.tag = "MainCamera";
+            camera.orthographic = true;
+            camera.orthographicSize = 5;
+            camera.aspect = 1;
+            camera.transform.position = Vector3.back * 10;
+            Assert.AreSame(camera, Camera.main);
+
+            void Draw() => presenter.PoseFigure(stand, false);
+            stand.Cold = true;
+            Draw();
+            var figure = presenter.AshoreFigure;
+            Assert.AreSame(visual.WinterOutfit, figure.Attire);
+            stand.Indoors = true;
+            Draw();
+            Assert.AreSame(visual.WinterOutfit, figure.Attire);
+            Assert.That(() => Draw(), Is.Not.AllocatingGCMemory());
+
+            // Feet outside, upper body still in view.
+            _characterGo.transform.position = Vector3.down * (camera.orthographicSize + 0.1f);
+            Draw();
+            Assert.AreSame(visual.WinterOutfit, figure.Attire);
+            _characterGo.transform.position = Vector3.down * (camera.orthographicSize +
+                figure.AshoreOverlay.bounds.size.y + 1);
+            Draw();
+            Assert.IsNull(figure.Attire);
+
+            _characterGo.transform.position = Vector3.zero;
+            stand.Indoors = false;
+            Draw();
+            Assert.IsNull(figure.Attire);
+            stand.Indoors = true;
+            Draw();
+            _sprite.enabled = false;
+            Draw();
+            _sprite.enabled = true;
+            Draw();
+            Assert.IsNull(figure.Attire, "Turning back cancels the exit.");
+
+            stand.Indoors = false;
+            Draw();
+            Assert.IsNull(figure.Attire);
+            _sprite.enabled = false;
+            Draw();
+            stand.Raining = true;
+            _sprite.enabled = true;
+            Draw();
+            Assert.AreSame(visual.RainOutfit, figure.Attire, "Use the weather at reveal.");
+            AssertDrawsAshore(presenter, _sprite);
+        }
+
+        [Test]
         public void WeatherChangesAndDoorCrossingsReuseThePosedFigureWithoutAllocating()
         {
             UseFreshIdPool();
