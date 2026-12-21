@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 
 namespace HiddenHarbours.Art
 {
-    /// <summary>Seasonal attachments to the projected building and mooring rigs. No scene edits.
+    /// <summary>Seasonal attachments to the projected building and hull rigs. No scene edits.
     /// One pair of sprites per mount, regardless of the number of points in a string.</summary>
     public sealed class FestiveLights : MonoBehaviour
     {
@@ -26,6 +26,9 @@ namespace HiddenHarbours.Art
             public string host, slot;
             public int face, footX, footY, x0, y0, x, y, w, h;
             public bool lit;
+            // Local sockets on the posed mesh, and matching atlas points in art pixels.
+            public Vector3 mast, rail;
+            public Vector2 from, to;
             public float until, gain;
         }
 
@@ -34,14 +37,16 @@ namespace HiddenHarbours.Art
             public GameObject Root;
             public SpriteRenderer Trim, Light, Surface;
             public float Until, Gain;
-            public Transform Boat;
-            public int Heading;
+            public IsoFacetHullRenderer Hull;
+            public Piece Line;
+            public SortingGroup Group;
             public Sprite BaseSprite, GlowSprite;
-            public FestiveMooring Mooring;
             public bool Showing;
         }
 
         readonly List<Mount> _mounts = new();
+        static readonly int MirrorX = Shader.PropertyToID("_LineMirrorX");
+        static readonly int MirrorY = Shader.PropertyToID("_LineMirrorY");
         static readonly int Tint = Shader.PropertyToID("_DayNightTint");
         static readonly int Colour = Shader.PropertyToID("_Color");
         MaterialPropertyBlock _block;
@@ -104,15 +109,25 @@ namespace HiddenHarbours.Art
             {
                 if (!m.Root) continue;
                 bool visible = m.Surface == null || (m.Surface.enabled && m.Surface.gameObject.activeInHierarchy);
-                if (m.Mooring != null)
+                if (m.Line != null)
                 {
-                    visible = m.Mooring.MadeFast &&
-                        Mathf.Abs(Mathf.DeltaAngle(m.Boat.eulerAngles.z, m.Heading)) < 1;
-                    if (visible && !m.Root.activeSelf) m.Root.transform.rotation = Quaternion.identity;
+                    // Use the same world projection as the lamp lenses. Parenting
+                    // a sprite to the mesh would inherit its mirror and tilt.
+                    Transform pose = m.Hull && m.Hull.isActiveAndEnabled ? m.Hull.PosedMesh : null;
+                    visible = pose && pose.gameObject.activeInHierarchy;
+                    if (visible)
+                    {
+                        Vector3 a = pose.TransformPoint(m.Line.mast);
+                        Vector3 b = pose.TransformPoint(m.Line.rail);
+                        if (m.Light) MirrorLine(m, a, b);
+                        a.z = b.z = m.Hull.transform.position.z;
+                        AttachLine(m.Root.transform, a, b, m.Line.from / _layout.ppu, m.Line.to / _layout.ppu);
+                        m.Group.sortingOrder = FootOrder(m.Hull.transform.position.y);
+                    }
                 }
                 if (visible != m.Root.activeSelf) m.Root.SetActive(visible);
                 if (!m.Light) continue;
-                bool lit = visible && InEvening(hour, m.Until) && emission.maxColorComponent > 0;
+                bool lit = visible && (m.Line != null || InEvening(hour, m.Until)) && emission.maxColorComponent > 0;
                 if (m.Showing != lit) m.Light.enabled = lit;
                 if (lit && (!m.Showing || changed))
                 {
@@ -124,6 +139,36 @@ namespace HiddenHarbours.Art
                 }
                 m.Showing = lit;
             }
+        }
+
+        // A similarity transform keeps the bulbs round, including on the turn.
+        public static void AttachLine(Transform line, Vector3 mast, Vector3 rail, Vector2 from, Vector2 to)
+        {
+            Vector3 run = to - from;
+            float scale = (rail - mast).magnitude / run.magnitude;
+            Quaternion rotation = Quaternion.FromToRotation(run, rail - mast);
+            line.localScale = Vector3.one * scale;
+            line.SetPositionAndRotation(mast - rotation * ((Vector3)from * scale), rotation);
+        }
+
+        // The two sockets have different depths. Project both through the hull mirror,
+        // then map the decal onto that run, reversing the perpendicular for the sag.
+        void MirrorLine(Mount mount, Vector3 a, Vector3 b)
+        {
+            var hull = mount.Hull;
+            var mirror = IsoFacetMath.HullReflectionMatrix(hull.PosedMesh.position,
+                hull.ReflectionElevation, HullMeshReflection.Waterline(hull));
+            Vector2 ma = mirror.MultiplyPoint3x4(a);
+            Vector2 mb = mirror.MultiplyPoint3x4(b);
+            Vector2 run = b - a;
+            Vector2 image = mb - ma;
+            float inv = 1f / Mathf.Max(run.sqrMagnitude, Mathf.Epsilon);
+            float x = (run.x * image.x - run.y * image.y) * inv;
+            float y = (run.x * image.y + run.y * image.x) * inv;
+            mount.Light.GetPropertyBlock(_block);
+            _block.SetVector(MirrorX, new Vector4(x, y, ma.x - x * a.x - y * a.y, 1));
+            _block.SetVector(MirrorY, new Vector4(y, -x, ma.y - y * a.x + x * a.y, 1));
+            mount.Light.SetPropertyBlock(_block);
         }
 
         void Build(GameConfig config)
@@ -152,10 +197,12 @@ namespace HiddenHarbours.Art
             {
                 Transform host;
                 SpriteRenderer surface = null;
-                IVesselWay way = null;
+                IsoFacetHullRenderer hull = null;
                 if (p.slot == "boat")
                 {
-                    if (!vessels.TryGetValue(p.host, out host) || !host.TryGetComponent(out way)) continue;
+                    if (!vessels.TryGetValue(p.host, out host) || p.from == p.to) continue;
+                    hull = host.GetComponentInChildren<IsoFacetHullRenderer>(true);
+                    if (!hull) continue;
                 }
                 else
                 {
@@ -175,17 +222,13 @@ namespace HiddenHarbours.Art
                     ? surface.sortingOrder + 1 : FootOrder(root.transform.position.y);
                 if (surface) group.sortingLayerID = surface.sortingLayerID;
                 var mount = new Mount { Root = root, Trim = Layer(false), Surface = surface,
-                    Until = p.until, Gain = p.gain, Boat = host, Heading = p.face };
-                if (way != null)
-                {
-                    mount.Mooring = root.AddComponent<FestiveMooring>();
-                    mount.Mooring.OnVesselWayChanged(way.Way);
-                }
+                    Until = p.until, Gain = p.gain, Hull = hull, Group = group, Line = hull ? p : null };
                 mount.BaseSprite = mount.Trim.sprite;
                 if (p.lit)
                 {
                     mount.Light = Layer(true);
                     mount.Light.enabled = false;
+                    if (hull) mount.Light.gameObject.AddComponent<ReflectiveObject>();
                     mount.GlowSprite = mount.Light.sprite;
                 }
                 _mounts.Add(mount);

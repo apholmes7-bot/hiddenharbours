@@ -176,6 +176,7 @@ Shader "HiddenHarbours/LitSprite"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _Color;
+                float4 _LineMirrorX, _LineMirrorY;
                 float  _AlphaClip;
                 // Every lighting row, from the SHARED include. Two passes here (HHUnderWater below), and
                 // the SRP Batcher requires ONE UnityPerMaterial layout across a shader's passes: both take
@@ -318,6 +319,7 @@ Shader "HiddenHarbours/LitSprite"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _Color;
+                float4 _LineMirrorX, _LineMirrorY;
                 float  _AlphaClip;
                 float _PlantKind;
                 SPRITE_LIT_DECOR_MATERIAL_ROWS
@@ -337,6 +339,78 @@ Shader "HiddenHarbours/LitSprite"
             }
 
             half4 underWaterFrag(UnderWaterVaryings IN) : SV_Target
+            {
+                UNITY_SETUP_INSTANCE_ID(IN);
+                half4 col = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv) * IN.color;
+                clip(col.a - _AlphaClip);
+                return half4(col.rgb * col.a, col.a);
+            }
+            ENDHLSL
+        }
+
+        // Only the mounted line registers this layer. Its colour already carries
+        // the night gain. Unpublished rows collapse to a point.
+        Pass
+        {
+            Name "HHFestiveLine"
+            Tags { "LightMode" = "HHReflect" }
+            Blend One OneMinusSrcAlpha      // premultiplied: shared reflection target
+            Cull Off
+            ZWrite Off
+            ZTest Always                    // no depth buffer here; the list's sort orders the sources
+
+            HLSLPROGRAM
+            #pragma vertex mirrorVert
+            #pragma fragment mirrorFrag
+            #pragma multi_compile_instancing
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            // For the rows alone: this pass lights nothing.
+            #include "Assets/_Project/Art/Shaders/Include/SpriteLitDecor.hlsl"
+
+            struct MirrorAttributes
+            {
+                float3 positionOS : POSITION;
+                float4 color      : COLOR;
+                float2 uv         : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            struct MirrorVaryings
+            {
+                float4 positionCS : SV_POSITION;
+                float4 color      : COLOR;
+                float2 uv         : TEXCOORD0;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+
+            TEXTURE2D(_MainTex);
+            SAMPLER(sampler_MainTex);
+
+            CBUFFER_START(UnityPerMaterial)
+                float4 _Color;
+                float4 _LineMirrorX, _LineMirrorY;
+                float  _AlphaClip;
+                float _PlantKind;
+                SPRITE_LIT_DECOR_MATERIAL_ROWS
+                SPRITE_LIT_DECOR_EMIT_ROWS
+            CBUFFER_END
+
+            MirrorVaryings mirrorVert(MirrorAttributes IN)
+            {
+                MirrorVaryings OUT;
+                UNITY_SETUP_INSTANCE_ID(IN);
+                UNITY_TRANSFER_INSTANCE_ID(IN, OUT);
+                float3 wp = TransformObjectToWorld(IN.positionOS);
+                float3 p = float3(wp.xy, 1);
+                wp.xy = float2(dot(_LineMirrorX.xyz, p), dot(_LineMirrorY.xyz, p));
+                OUT.positionCS = TransformWorldToHClip(wp);
+                OUT.color = IN.color * _Color;
+                OUT.uv = IN.uv;
+                return OUT;
+            }
+
+            half4 mirrorFrag(MirrorVaryings IN) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(IN);
                 half4 col = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv) * IN.color;

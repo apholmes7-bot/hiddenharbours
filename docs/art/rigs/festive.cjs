@@ -150,6 +150,11 @@ fixture('tavern','green',[228,-41],({tree})=>tree('young',2,1),24);
 fixture('Moored_owner.landry_monique','boat',[0,0],({swag})=>{
   swag([-5,149],[133,72],9,16);
 },23,90);
+// Endpoints on the mesh, in rig metres (starboard, forward, up).
+Object.assign(pieces.at(-1), {
+  mast:{x:1.41,y:0.25,z:4.05},rail:{x:0,y:-4.21,z:1.23},
+  from:{x:-5,y:149},to:{x:133,y:72}
+});
 
 // TavernFurniture ground anchors. Separate the beam, counter and floor pieces
 // so a visitor can stand between them. The entry tree is west of the door.

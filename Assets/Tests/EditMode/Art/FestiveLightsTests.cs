@@ -38,6 +38,32 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void BothHooksFollowThePosedHullThroughEveryHeading()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<GameConfig>(Path);
+            var layout = JsonUtility.FromJson<FestiveLights.Layout>(config.FestiveLayout.text);
+            var line = new GameObject("Festive line");
+            try
+            {
+                foreach (var p in layout.pieces)
+                {
+                    if (p.slot != "boat") continue;
+                    Assert.AreNotEqual(p.from, p.to);
+                    for (int i = 0; i < 32; i++)
+                    {
+                        var pose = IsoFacetMath.RigToWorld(i / 4d, IsoGround.CameraElevationDegrees, i % 7 - 3, 2);
+                        Vector3 a = pose.MultiplyPoint3x4(p.mast), b = pose.MultiplyPoint3x4(p.rail);
+                        a.z = b.z = 0;
+                        FestiveLights.AttachLine(line.transform, a, b, p.from / layout.ppu, p.to / layout.ppu);
+                        Assert.Less(Vector3.Distance(a, line.transform.TransformPoint(p.from / layout.ppu)), .001f);
+                        Assert.Less(Vector3.Distance(b, line.transform.TransformPoint(p.to / layout.ppu)), .001f);
+                    }
+                }
+            }
+            finally { Object.DestroyImmediate(line); }
+        }
+
+        [Test]
         public void AtlasAndMountsAreComplete()
         {
             var config = AssetDatabase.LoadAssetAtPath<GameConfig>(Path);
