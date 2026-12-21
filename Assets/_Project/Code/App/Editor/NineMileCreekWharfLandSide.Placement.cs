@@ -109,7 +109,11 @@ namespace HiddenHarbours.App.Editor
             var mine = root == null ? new HashSet<long>() : scene.SubtreeOf(rootId);
             var wantIds = new HashSet<long>(wanted.Select(w => new Doc(w.text).FileId));
             var patch = new LayerPatch(step, name, rootId);
-            if (besideRoot && root != null) patch.AddAfter = scene.Docs.Last(d => mine.Contains(d.FileId)).FileId;
+            // Keep the talk anchor last even when adding stock to a counter that already has one.
+            // Removing and rebuilding just the anchor must reproduce the same document order.
+            if (besideRoot && root != null)
+                patch.AddAfter = scene.Docs.Last(d => mine.Contains(d.FileId) && wantIds.Contains(d.FileId)
+                    && !d.IsScript("HiddenHarbours.World.Interactable")).FileId;
             foreach (long id in mine.Where(id => !wantIds.Contains(id)).OrderBy(id => id))
                 patch.Delete(scene.Require(id, name), name + "/retired &" + id);
             foreach (var w in wanted)

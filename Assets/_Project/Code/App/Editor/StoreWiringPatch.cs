@@ -301,6 +301,17 @@ namespace HiddenHarbours.App.Editor
             patch.Note($"{s.Root}'s {s.Kind.Name}", $"sells {s.Wares} as {s.SellerId}");
         }
 
+        // The yard owns the final component ids and order. Give it the same validated vendor templates
+        // the store would add, including the wallet and empty events, without applying a second patch.
+        internal static IEnumerable<Doc> MissingYardVendors(SceneYaml scene, Doc template)
+        {
+            string root = NineMileCreekWharfYard.CatalogueName;
+            var rows = NineMileCreek.Sellers.Where(s => s.Root == root).ToList();
+            var patch = new LayerPatch(StepOf(NineMileCreek, root), root, template.FileId);
+            AddMissingCopies(patch, scene, template, scene.ComponentsOf(template), rows, NineMileCreek, new EditorStoreWiringAssets());
+            return patch.Ops.Where(op => op.Kind == StPetersLayerRefresh.OpKind.Add).Select(op => new Doc(op.After));
+        }
+
         /// <summary>The vendor classes the step may ADD as a copy of one the counter already holds, in the order
         /// their new documents are written. Each is a plain wares + seller id + wallet + empty events
         /// component, so a copy differs from its template by its wares and its id alone.</summary>

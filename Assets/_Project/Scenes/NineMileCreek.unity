@@ -384558,8 +384558,8 @@ GameObject:
   - component: {fileID: 922550797}
   - component: {fileID: 1979513581}
   - component: {fileID: 846461072}
+  - component: {fileID: 1555028519}
   - component: {fileID: 1107880298}
-  - component: {fileID: 1747811962}
   m_Layer: 0
   m_Name: NmcWharfYardCatalogue
   m_TagString: Untagged
@@ -384639,25 +384639,7 @@ MonoBehaviour:
   _onPurchased:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &1107880298
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 813580451}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4a24425962914e759250d447c6d94771, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.Interactable
-  _npc: {fileID: 11400000, guid: 007c0c1931c642f48c317b313d2648c0, type: 2}
-  _bubbleAnchor: {fileID: 0}
-  _kind: 0
-  _speaker: 
-  _conversationId: 
-  _completionFlag: 
---- !u!114 &1747811962
+--- !u!114 &1555028519
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -384678,6 +384660,24 @@ MonoBehaviour:
   _onRepaired:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1107880298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 813580451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a24425962914e759250d447c6d94771, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.Interactable
+  _npc: {fileID: 11400000, guid: 007c0c1931c642f48c317b313d2648c0, type: 2}
+  _bubbleAnchor: {fileID: 0}
+  _kind: 0
+  _speaker: 
+  _conversationId: 
+  _completionFlag: 
 --- !u!1 &1054019580
 GameObject:
   m_ObjectHideFlags: 0
