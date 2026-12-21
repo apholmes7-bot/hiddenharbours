@@ -22,10 +22,13 @@ namespace HiddenHarbours.World
                  "so two neighbours at a bar turn their own ways. 0 = she faces as her station says.")]
         [Range(0f, 90f)] public float TurnDegrees;
 
-        [Tooltip("Ground metres her figure is drawn forward of her station along the way she faces while she stands " +
-                 "here, so a clip made for a counter close ahead (leanOnBar: the near edge 0.27 m ahead of her feet) " +
-                 "meets it. Her sprite, sort and save do not move. 0 = drawn on her station.")]
+        [Tooltip("Distance to close along the lean axis, in ground metres. Only its component toward the " +
+                 "counter moves her feet, so turning left or right keeps her in her gap between stools.")]
         public float StepMetres;
+
+        /// <summary>Preserve the clip's reach to the counter while keeping the feet on the station normal.</summary>
+        public Vector2 CounterStep(float stationHeading) =>
+            HiddenHarbours.Core.SeatSorting.Ahead(stationHeading) * (StepMetres * Mathf.Cos(TurnDegrees * Mathf.Deg2Rad));
 
         /// <summary>The heading she is drawn at: her station's, turned by <see cref="TurnDegrees"/> to the side her
         /// key picks. Pure; allocation-free.</summary>
