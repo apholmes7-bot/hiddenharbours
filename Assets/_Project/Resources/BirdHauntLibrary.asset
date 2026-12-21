@@ -64,3 +64,18 @@ MonoBehaviour:
     SchoolAfternoonLevel: 0.8
     MaxSchoolGullsInView: 8
     MaxBirdsDrawn: 40
+  Flush:
+    Enabled: 1
+    MovingSpeedMetresPerSecond: 0.15
+    SlowLengthsAhead: 1.25
+    FastLengthsAhead: 3
+    FastSpeedMetresPerSecond: 5
+    ReactionSeconds: 2
+    PathMarginMetres: 2
+    SettleZoneScale: 1.5
+    FleeForwardLean: 0.35
+    FleeDisplaceMetres: 24
+    FleeHoldSeconds: 8
+    FleeReturnSeconds: 6
+    VelocitySmoothingSeconds: 0.25
+    FlushForPerson: 1

@@ -48,8 +48,14 @@ namespace HiddenHarbours.App.Editor
         // The keeper's turns at the kitchen stove.
         const string StoveKeeper = "StoveKeeperActivity";
         // The clam digger at work on the flats: the beach clam dig's own clip and tool (BeachClamDig's WorkState and
-        // HeldProp), turn after turn while he stands at the flats head.
-        const string FlatsDig = "FlatsDigActivity";
+        // HeldProp). Since 2026-12-20 the work shows what it makes: he fetches his bucket from beside his barrel, digs,
+        // lifts a clam out and puts it in the bucket beside him, again and again, and at his hour carries the bucket
+        // up to the barrel, tips the clams in and leaves it there (his Wednesday afternoon names the same work).
+        const string FlatsDig = "FlatsDigBucketActivity";
+        // His father beside him for part of the afternoon tide (2026-12-20, the director chose Raymond): he brings the
+        // farmhouse's own bucket down, sets it beside him at his spot two strides east of Junior's, digs toward his son,
+        // lifts each clam into it, and at his hour carries it home up the hill for the supper.
+        const string FlatsDigBeside = "FlatsDigBesideActivity";
         // The band's parts (tavern_band.st_peters): each spot is measured from the stage's station on the north
         // wall, the station every band block names. The band strikes up at half past nine and plays until eleven
         // (tavern_band.st_peters' PlaysFromHour and PlaysUntilHour). Five players: the tin whistle is back (Eileen,
@@ -76,18 +82,34 @@ namespace HiddenHarbours.App.Editor
         /// morning, to CLOSED at the store's closing hour.</summary>
         const string StoreBoardOpen = "StoreBoardOpenActivity", StoreBoardClose = "StoreBoardCloseActivity";
 
+        /// <summary>Opening and closing acted out (2026-12-20): in the morning she turns the board to OPEN and carries
+        /// the outdoor goods out one at a time; at closing she is busy along the front, turns the board to CLOSED at
+        /// half past five, and carries the goods in. Between, she tends her counter.</summary>
+        const string StoreOpenUp = "StoreOpenUpActivity", StoreCloseUp = "StoreCloseUpActivity",
+                     StoreCounterTending = "StoreCounterTendingActivity";
+
+        /// <summary>Game minutes she spends opening up (the board, then three goods carried out): the sequence's own
+        /// walking and lifting is ~23 game minutes, and the two 5-minute day jitters can shorten the window by ten.</summary>
+        public const float StoreOpenUpMinutes = 36f;
+
+        /// <summary>Game minutes before half past five she comes out along the front to straighten the goods, so she is
+        /// busy, not standing, until she turns the board. She still leaves for the green at its old hour (half past five
+        /// and <see cref="StoreBoardMinutes"/>), so the board turns about seven game minutes before half past five: the
+        /// walk to it, the turn, and the three goods carried in, each its own trip, take ~18.6 game minutes.</summary>
+        public const float StoreTidyMinutes = 36f;
+
+
         /// <summary>The hour the general store shuts (the later 2026-12-15 ruling: half past five, so the tavern
         /// evening can start earlier). The same as its front's and its shelves' ClosesHour; a content test holds the
         /// three together. She reaches the board at this hour (arrive-by) and turns it.</summary>
         public const float StoreShutsHour = 17.5f;
 
-        /// <summary>Game minutes her block at the board lasts, morning and evening, before she moves on: twice the
-        /// 5-minute day jitter and a little over, so the blocks never swap (the jitter test's bound), and long enough to
-        /// walk there and turn it (a few metres: two game minutes) with time left to stand.</summary>
+        /// <summary>Game minutes after half past five she (and Fernand) leave for the green: the hour her evening was
+        /// built on (the fire on the sand, the tavern), kept when her closing came to be acted out (2026-12-20).</summary>
         public const float StoreBoardMinutes = 12f;
 
         /// <summary>The hour she is at her counter after turning the board to OPEN.</summary>
-        const float StoreServesFromHour = 7f + StoreBoardMinutes / 60f;
+        const float StoreServesFromHour = 7f + StoreOpenUpMinutes / 60f;
 
         static RoutineEntry At(float hour, string station, RoutineActivity activity, string why,
                                string doingAsset = null, bool arriveBy = false, bool uninterruptible = false,
@@ -166,17 +188,21 @@ namespace HiddenHarbours.App.Editor
                     {
                         At(7.00f, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
                            "out of her own door to the board by the step, and she turns it to OPEN — she opens before " +
-                           "anyone is up", StoreBoardOpen, uninterruptible: true),
+                           "anyone is up — then carries the goods out one at a time and sets them along the front",
+                           StoreOpenUp, uninterruptible: true),
                         At(StoreServesFromHour, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
-                           "at her counter under the awning"),
+                           "at her counter under the awning", StoreCounterTending),
                         At(13.00f, StPetersRoutines.StationPostOfficeDoor, RoutineActivity.Errand,
                            "up the lane with the day's mail. She crosses Rose coming the other way, which " +
                            "is a moment neither of them was scripted into"),
                         At(14.50f, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
-                           "back at her counter"),
-                        At(StoreShutsHour, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
-                           "half past five: along the porch to the board, and she turns it to CLOSED with the goods " +
-                           "beside her", StoreBoardClose, arriveBy: true, uninterruptible: true),
+                           "back at her counter", StoreCounterTending),
+                        At(StoreShutsHour - StoreTidyMinutes / 60f, StPetersRoutines.StationStoreCounter,
+                           RoutineActivity.Work,
+                           "out along the front, straightening the goods, until near half past five: then to the board, " +
+                           "she turns it to CLOSED, and carries the goods in one at a time, done in time for the green",
+                           StoreCloseUp,
+                           arriveBy: true, uninterruptible: true),
                         At(StoreShutsHour + StoreBoardMinutes / 60f, StPetersRoutines.StationGreenC,
                            RoutineActivity.Recreation, "shut up, she comes down to the green"),
                         At(20.47f, StPetersRoutines.StationTavernTableA, RoutineActivity.Recreation,
@@ -471,7 +497,8 @@ namespace HiddenHarbours.App.Editor
 
             // ---- the white farmhouse -------------------------------------------------------------------------------
             new Day("RaymondPoirier", "routine.raymond_poirier", walkSpeed: 1.15f, jitterMinutes: 6f,
-                    why: "Raymond sees to the hens at first light and does the island's odd jobs with Paul. (The " +
+                    why: "Raymond sees to the hens at first light and does the island's odd jobs with Paul; in the " +
+                         "afternoon he digs clams on the flats beside Junior and carries his bucket home for the supper. (The " +
                          "homestead field is not cleared yet: his field hours wait for it. His Friday and Saturday " +
                          "nights at the tavern wait for a free bar place: every one is a regular's or a visitor's.)",
                     new[]
@@ -482,9 +509,12 @@ namespace HiddenHarbours.App.Editor
                            "across the village to lend Paul a hand at the harbour gable"),
                         At(12.00f, StPetersFamilies.StationHomeFarmhouseB, RoutineActivity.Home, "home up the hill for his dinner"),
                         At(13.00f, StPetersFamilies.StationFarmhouseDooryardC, RoutineActivity.Work,
-                           "the afternoon about the farmhouse yard"),
-                        At(18.00f, StPetersFamilies.StationHomeFarmhouseB, RoutineActivity.Home,
-                           "supper at the farmhouse with Gisele and Eileen"),
+                           "an hour and a half about the farmhouse yard after his dinner"),
+                        At(14.50f, StPetersRoutines.StationFlatsDigBeside, RoutineActivity.Work,
+                           "down to the flats with the farmhouse bucket to dig beside Junior on the afternoon tide",
+                           FlatsDigBeside),
+                        At(17.00f, StPetersFamilies.StationHomeFarmhouseB, RoutineActivity.Home,
+                           "home up the hill with his bucket of clams, for supper at the farmhouse with Gisele and Eileen"),
                         At(19.50f, StPetersFamilies.StationFarmhouseDooryardC, RoutineActivity.Home,
                            "out on the step with Gisele in the evening"),
                         At(21.25f, StPetersFamilies.StationHomeFarmhouseB, RoutineActivity.Home, "in for the night"),

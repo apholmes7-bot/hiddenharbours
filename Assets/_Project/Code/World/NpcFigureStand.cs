@@ -233,19 +233,20 @@ namespace HiddenHarbours.World
         }
 
         /// <inheritdoc/>
-        /// <remarks>At his station behind the bar, the keeper's <see cref="NpcBarKeeperActivityDef.CounterStepMetres"/>;
-        /// standing about free at a station, its <see cref="NpcStandingActivityDef.StepMetres"/>; 0 otherwise.</remarks>
-        public float FigureStepMetres
+        public Vector2 FigureStepMetres
         {
             get
             {
-                if (!TryAtStation(out NpcActivityDef doing, out _, out bool free)) return 0f;
-                return doing switch
-                {
-                    NpcBarKeeperActivityDef keeper => keeper.CounterStepMetres,
-                    NpcStandingActivityDef standing when free => standing.StepMetres,
-                    _ => 0f,
-                };
+                if (!TryAtStation(out NpcActivityDef doing, out float heading, out bool free)) return Vector2.zero;
+                if (doing is NpcBarKeeperActivityDef keeper)
+                    return SeatSorting.Ahead(heading) * keeper.CounterStepMetres;
+                if (!free) return Vector2.zero;
+                if (doing is NpcStandingActivityDef standing)
+                    return standing.CounterStep(heading);
+                // A band spot names the stool. Table stations already name the feet.
+                if (doing is NpcBeatLoopActivityDef part && part.Seated && TryBeatLoop(out _, out _))
+                    return part.FootOffset;
+                return Vector2.zero;
             }
         }
 
@@ -379,13 +380,17 @@ namespace HiddenHarbours.World
             RoutinePlan plan = _routine.Today;
             if (plan == null) return false;
             RoutinePose pose = _routine.Pose;
-            if (pose.Walking || pose.Shelter == RoutineShelter.OutOfSight || pose.Shelter == RoutineShelter.InsideOrigin)
+            if (pose.Walking)
+                return CarryWalkNow(plan, pose, out stateKey);
+            if (pose.Shelter == RoutineShelter.OutOfSight || pose.Shelter == RoutineShelter.InsideOrigin)
                 return false;
             CharacterVisualDef visual = _character != null ? _character.Visual : null;
             CharacterSkinDef skin = visual != null ? visual.Skin : null;
             if (skin == null) return false;
             NpcActivityDef doing = plan.DoingAt(pose.BlockIndex);
             bool free = !_routine.IsAway && _routine.HoldPhase == ConversationHoldPhase.Idle;
+            if (doing is NpcChoreographyActivityDef acted)
+                return free && ChoreographyClipNow(acted, plan, pose, out stateKey, out scrub01, out heldProp);
             IGameClock clock = GameServices.Clock;
             double flow = clock != null ? clock.FlowSeconds : double.NaN;
             var lengths = new TavernClipSchedule.SkinClipLengths(skin);
@@ -420,6 +425,39 @@ namespace HiddenHarbours.World
                 default:
                     return false;
             }
+        }
+
+        /// <summary>The clip of the step of acted work she is at now (<see cref="NpcChoreographyActivityDef"/>): none (she
+        /// stands or walks plainly) where the step names none. Pure function of the plan and the clock; allocation-free.</summary>
+        private static bool ChoreographyClipNow(NpcChoreographyActivityDef acted, RoutinePlan plan, in RoutinePose pose,
+                                                out string stateKey, out float scrub01, out HeldPropMeshDef heldProp)
+        {
+            stateKey = null;
+            scrub01 = float.NaN;
+            heldProp = null;
+            IGameClock clock = GameServices.Clock;
+            if (clock == null) return false;
+            float secondsPerGameHour = GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay;
+            NpcChoreographyActivityDef.Window(plan, pose.BlockIndex, clock.HourOfDay, secondsPerGameHour,
+                                              out double since, out double window);
+            if (!acted.TrySampleAt(since, window, plan.WalkSpeedMetresPerSecond, clock.FlowSeconds,
+                                   out NpcChoreographyActivityDef.Sample sample) || sample.State == null)
+                return false;
+            stateKey = sample.State;
+            scrub01 = sample.Scrub01;
+            heldProp = sample.HeldProp;
+            return true;
+        }
+
+        /// <summary>On her routine's walk to a block of acted work that she arrives at carrying its piece (Junior's
+        /// bucket), or away from one she leaves carrying it: that work's carry walk. False otherwise.</summary>
+        private static bool CarryWalkNow(RoutinePlan plan, in RoutinePose pose, out string stateKey)
+        {
+            stateKey = null;
+            if (pose.Shelter != RoutineShelter.Outdoors) return false;
+            if (NpcChoreographyProps.CarriedOnLeg(plan, pose.BlockIndex, out NpcChoreographyActivityDef acted, out _))
+                stateKey = string.IsNullOrEmpty(acted.CarryWalkState) ? null : acted.CarryWalkState;
+            return stateKey != null;
         }
 
         /// <summary>Whether she is reaching for her store's board now, and how far through the reach: real seconds since

@@ -551,6 +551,90 @@ namespace HiddenHarbours.Tests.PlayMode
             Note("HH_SWELL_BEFORE: the harbour is taken out; the sea is as it was before it sheltered the swell");
         }
 
+        /// <summary>
+        /// The pier's ladders and fender strings against the water: at the day's lowest and highest water while the
+        /// island lobster boat lies at her berth, with her there (two frames half her bob period apart, so she is seen
+        /// high and low) and with her hidden, at the landing ladder and at the player's ladder. Pictures only, plus
+        /// fittings.csv: each hung fitting's lip, datum and the row its cut is on at that tide.
+        /// </summary>
+        [UnityTest, Timeout(Timeout), Explicit("wharf fittings against the water; run by name only")]
+        public IEnumerator Zz_WharfFittings_Probe()
+        {
+            yield return Begin();
+            yield return Bind();
+            double low = double.NaN, high = double.NaN;
+            float lowLevel = float.MaxValue, highLevel = float.MinValue;
+            for (double t = _today.ActiveFromSeconds - 0.5 * _spd; t < _today.ActiveUntilSeconds + 0.5 * _spd; t += 30.0)
+            {
+                NpcPotBoatPose p = _today.PoseAt(t);
+                if (p.Stage != NpcPotBoatStage.AtBerth || (p.Position - _def.BerthPosition).sqrMagnitude > 0.01f) continue;
+                float level = GameServices.Environment.WaterLevelAt(t);
+                if (level < lowLevel) { lowLevel = level; low = t; }
+                if (level > highLevel) { highLevel = level; high = t; }
+            }
+            string dir = System.IO.Path.Combine(_root, "wharf-fittings");
+            Directory.CreateDirectory(dir);
+            var csv = new StringBuilder("tide,water,name,x,lipY,lipElevation,datum,cutRow\n");
+            var cams = new[] { ("landing", new Vector2(EnvF("HH_BERTH_CLOSEX", 210f), EnvF("HH_BERTH_CLOSEY", 1f))),
+                               ("player", (Vector2)StPetersBuilder.DockZonePos + new Vector2(0f, 1f)) };
+            // The player's own dory lies at his berth, abreast of his ladder, for the player's-ladder shots.
+            BoatController his = Object.FindFirstObjectByType<BoatController>();
+            if (his != null)
+            {
+                var body = his.GetComponent<Rigidbody2D>();
+                Vector2 berth = StPetersBuilder.DockZonePos;
+                if (body != null) { body.bodyType = RigidbodyType2D.Kinematic; body.linearVelocity = Vector2.zero; body.angularVelocity = 0f; body.position = berth; body.rotation = -90f; }
+                his.transform.SetPositionAndRotation(new Vector3(berth.x, berth.y, his.transform.position.z), Quaternion.Euler(0f, 0f, -90f));
+                Note($"his boat {his.Hull?.Id} at {berth}");
+            }
+            Time.captureFramerate = Fps;
+            foreach ((string tag, double t) in new[] { ("low", low), ("high", high) })
+            {
+                if (double.IsNaN(t)) continue;
+                float water = GameServices.Environment.WaterLevelAt(t);
+                foreach (var face in Object.FindObjectsByType<HiddenHarbours.Art.TidalFaceWaterline>(FindObjectsSortMode.None))
+                {
+                    string n = face.gameObject.name;
+                    if (n != "Fitting_ladder" && n != "Fitting_tyre") continue;
+                    var sr = face.GetComponent<SpriteRenderer>();
+                    var mpb = new MaterialPropertyBlock();
+                    sr.GetPropertyBlock(mpb);
+                    Vector4 decode = mpb.GetVector("_HHFaceHeightDecode");
+                    float datum = -decode.z;
+                    csv.Append(string.Format(CultureInfo.InvariantCulture, "{0},{1:0.000},{2},{3:0.000},{4:0.000},{5:0.000},{6:0.000},{7:0.000}\n",
+                        tag, water, Path(face.transform).Replace(',', ';'), face.transform.position.x, face.LipWorldY, face.LipElevation, datum,
+                        face.LipWorldY + (water - datum) * IsoGround.HeightScale));
+                }
+                foreach ((string cam, Vector2 at) in cams)
+                {
+                    PutThePlayerAt(at + new Vector2(-60f, 40f));
+                    yield return Camera(at);
+                    foreach (bool boat in new[] { true, false })
+                    {
+                        foreach (Renderer r in _hull.GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = !boat;
+                        if (his != null) foreach (Renderer r in his.GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = !boat;
+                        int shots = boat ? 2 : 1;
+                        for (int k = 0; k < shots; k++)
+                        {
+                            double at0 = t + k * 2.5;
+                            for (int i = 0; i < 40; i++) { _clock.SeekTo(at0 - 40.0 / Fps + i / (double)Fps); yield return null; ForceHidden(); }
+                            string file = $"{tag}_{cam}_{(boat ? "boat" : "noboat")}{(shots > 1 ? "_" + k : "")}.png";
+                            SaveFrame(System.IO.Path.Combine(dir, file));
+                            var view = _stage.Camera;
+                            Note(string.Format(CultureInfo.InvariantCulture, "{0}: water {1:0.000} camera ({2:0.000},{3:0.000}) ortho {4:0.000} {5}x{6}; hull at ({7:0.000},{8:0.000})",
+                                file, GameServices.Environment.WaterLevelAt(_clock.TotalSeconds), view.transform.position.x, view.transform.position.y,
+                                view.orthographicSize, W, H, _hull.transform.position.x, _hull.transform.position.y));
+                        }
+                    }
+                    foreach (Renderer r in _hull.GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = false;
+                    if (his != null) foreach (Renderer r in his.GetComponentsInChildren<Renderer>(true)) r.forceRenderingOff = false;
+                }
+            }
+            File.WriteAllText(System.IO.Path.Combine(dir, "fittings.csv"), csv.ToString());
+            Note($"wharf fittings: low water {lowLevel:0.00} m at {Hm(low)}, high {highLevel:0.00} m at {Hm(high)}");
+            Flush();
+        }
+
         /// <summary>The player's boat, moored at his berth as the plates need him: the arrival hull on her owner's
         /// art, bow east, at the dock zone.</summary>
         private IEnumerator PlaceHisBoat()
