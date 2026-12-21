@@ -7,8 +7,7 @@ using UnityEngine;
 
 namespace HiddenHarbours.Tests.EditMode
 {
-    /// <summary>Measured road bodies sort at their near ground edge. A rig without
-    /// measured bounds retains the original pivot sort.</summary>
+    /// <summary>Rigs sort at their pivot unless authored to use the near ground edge.</summary>
     public class VehicleSortingTests
     {
         sealed class RecordingRenderer : IHullMeshRenderer

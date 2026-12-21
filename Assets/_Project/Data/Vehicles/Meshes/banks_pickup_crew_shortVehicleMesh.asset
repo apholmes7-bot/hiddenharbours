@@ -470,6 +470,7 @@ MonoBehaviour:
   WatertightHalfBeamMeters: 0
   ColliderMinMeters: {x: -1.055, y: -2.86, z: 0}
   ColliderMaxMeters: {x: 1.055, y: 3.38, z: 2}
+  SortAtNearEdge: 1
   FifthWheel:
     Published: 0
     CouplingPointLocal: {x: 0, y: 0, z: 0}

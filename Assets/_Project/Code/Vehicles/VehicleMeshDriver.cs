@@ -191,9 +191,8 @@ namespace HiddenHarbours.Vehicles
             float groundY = transform.position.y + TrailerProjectionOffset.y;
             // A shrub under the near half of a truck would win a centre-pivot sort and
             // appear inside the bed. Project the nearest solid corner at ground level,
-            // using the rig axes (+x right, +y nose). Keep the pivot for floating hulls
-            // and rigs without measured bounds.
-            if (_def.HasCollider && !_def.Floats)
+            // using the rig axes (+x right, +y nose) only for rigs authored for this.
+            if (_def.SortAtNearEdge && _def.HasCollider)
             {
                 Vector3 min = _def.ColliderMinMeters, max = _def.ColliderMaxMeters;
                 float rightY = transform.right.y, noseY = transform.up.y;
