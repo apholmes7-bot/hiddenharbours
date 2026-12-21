@@ -19,6 +19,20 @@ namespace HiddenHarbours.Tests.EditMode
         static Doc Named(SceneYaml scene, string name) => scene.Docs.Single(d => d.ClassId == 1 && d.Field("m_Name") == name);
 
         [Test]
+        public void LegacyDrivablePlacementsKeepTheirLoans()
+        {
+            var scene = Scene();
+            foreach (string name in new[] { NineMileCreekTruckPark.TruckName, NineMileCreekTruckPark.Modern3500Name,
+                         "OtterAtTheRamp", "vehicle.nmc_lot_a", "vehicle.nmc_lot_c", "vehicle.nmc_pickup_leo",
+                         "vehicle.nmc_pickup_ross", "vehicle.nmc_pickup_marie", "vehicle.nmc_ramp_pickup" })
+            {
+                Doc parked = scene.ComponentsOf(Named(scene, name)).Single(d => d.IsScript("HiddenHarbours.Vehicles.ParkedVehicle"));
+                Assert.AreEqual("1", parked.Field("_drivable"), name);
+                Assert.AreEqual("1", parked.Field("_lent"), name);
+            }
+        }
+
+        [Test]
         public void EveryPlacedPickup_HasItsBodyControllerAndDoor()
         {
             var scene = Scene();
@@ -122,6 +136,12 @@ namespace HiddenHarbours.Tests.EditMode
                 return NineMileCreekWharfLandSide.MoveBuyer(SceneYaml.Parse(text)).ApplyTo(text);
             }
             string first = Apply(File.ReadAllText(NineMileCreekLayerRefresh.ScenePath));
+            var refreshed = SceneYaml.Parse(first);
+            foreach (string row in Rows)
+            {
+                var machine = refreshed.ComponentsOf(Named(refreshed, row)).Single(d => d.IsScript("HiddenHarbours.Vehicles.ParkedVehicle"));
+                Assert.AreEqual(row != NineMileCreekWharfLandSide.BuyerRunRowId, machine.Field("_lent") == "1", row);
+            }
             Assert.That(Apply(first), Is.EqualTo(first));
         }
     }

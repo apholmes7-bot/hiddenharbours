@@ -1,0 +1,349 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aa39f725e3445b1ae3e83611868fc03, type: 3}
+  m_Name: StoreCloseUpActivity
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcChoreographyActivityDef
+  Id: npc_activity.store_close_up
+  StartAt: {x: 0, y: 0}
+  StartFacingDegrees: 180
+  Opening:
+  - Note: "along the porch to the bucket stand"
+    Walk: 1
+    At: {x: 1.05, y: 0.05}
+    FacingDegrees: 0
+    Seconds: 0
+    State: 
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "straightens the buckets on the stand (takes up the slack of her hour)"
+    Walk: 0
+    At: {x: 1.05, y: 0.05}
+    FacingDegrees: 90
+    Seconds: 0.88
+    State: place
+    ClipSeconds: 0.88
+    Stretch: 1
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  Loop:
+  - Note: "straightens the buckets on the stand"
+    Walk: 0
+    At: {x: 1.05, y: 0.05}
+    FacingDegrees: 90
+    Seconds: 1.76
+    State: place
+    ClipSeconds: 0.88
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "over to the potato crate"
+    Walk: 1
+    At: {x: 0.05, y: -0.5}
+    FacingDegrees: 0
+    Seconds: 0
+    State: 
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "wipes down the crate lid"
+    Walk: 0
+    At: {x: 0.05, y: -0.5}
+    FacingDegrees: 90
+    Seconds: 3.52
+    State: barWipe
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "picks over the potatoes"
+    Walk: 0
+    At: {x: 0.05, y: -0.5}
+    FacingDegrees: 90
+    Seconds: 0.88
+    State: place
+    ClipSeconds: 0.88
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "along to the buoy rack"
+    Walk: 1
+    At: {x: -4.05, y: -0.55}
+    FacingDegrees: 0
+    Seconds: 0
+    State: 
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "squares the buoys on the rack"
+    Walk: 0
+    At: {x: -4.05, y: -0.55}
+    FacingDegrees: 270
+    Seconds: 1.76
+    State: place
+    ClipSeconds: 0.88
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "back along the porch to the buckets"
+    Walk: 1
+    At: {x: 1.05, y: 0.05}
+    FacingDegrees: 0
+    Seconds: 0
+    State: 
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  Closing:
+  - Note: "to the board"
+    Walk: 1
+    At: {x: -2.625, y: 0.2}
+    FacingDegrees: 0
+    Seconds: 0
+    State: 
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "stops at the board"
+    Walk: 0
+    At: {x: -2.625, y: 0.2}
+    FacingDegrees: 90
+    Seconds: 0.4
+    State: 
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "turns the board to CLOSED"
+    Walk: 0
+    At: {x: -2.625, y: 0.2}
+    FacingDegrees: 90
+    Seconds: 0.88
+    State: place
+    ClipSeconds: 0.88
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: front.aframe_closed
+    Action: 1
+    ActAtSeconds: 0.44
+    PlaceAt: {x: 0, y: 0}
+  - Note: "to the buoy rack"
+    Walk: 1
+    At: {x: -4.05, y: -0.55}
+    FacingDegrees: 0
+    Seconds: 0
+    State: 
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "lifts the buoy rack in both hands"
+    Walk: 0
+    At: {x: -4.05, y: -0.55}
+    FacingDegrees: 270
+    Seconds: 1.28
+    State: twoHandLift
+    ClipSeconds: 1.28
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: front.buoy_rack
+    Action: 2
+    ActAtSeconds: 0.56
+    PlaceAt: {x: 0, y: 0}
+  - Note: "carries the buoy rack to the door"
+    Walk: 1
+    At: {x: -0.7, y: 1.4}
+    FacingDegrees: 0
+    Seconds: 0
+    State: twoHandWalk
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "sets the buoy rack down inside the door"
+    Walk: 0
+    At: {x: -0.7, y: 1.4}
+    FacingDegrees: 0
+    Seconds: 1.28
+    State: twoHandSet
+    ClipSeconds: 1.28
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: front.buoy_rack
+    Action: 3
+    ActAtSeconds: 0.64
+    PlaceAt: {x: 0, y: 0}
+  - Note: "to the potato crate"
+    Walk: 1
+    At: {x: 0.05, y: -0.5}
+    FacingDegrees: 0
+    Seconds: 0
+    State: 
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "lifts the potato crate in both hands"
+    Walk: 0
+    At: {x: 0.05, y: -0.5}
+    FacingDegrees: 90
+    Seconds: 1.28
+    State: twoHandLift
+    ClipSeconds: 1.28
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: front.potato_crate
+    Action: 2
+    ActAtSeconds: 0.56
+    PlaceAt: {x: 0, y: 0}
+  - Note: "carries the potato crate to the door"
+    Walk: 1
+    At: {x: -0.7, y: 1.4}
+    FacingDegrees: 0
+    Seconds: 0
+    State: twoHandWalk
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "sets the potato crate down inside the door"
+    Walk: 0
+    At: {x: -0.7, y: 1.4}
+    FacingDegrees: 0
+    Seconds: 1.28
+    State: twoHandSet
+    ClipSeconds: 1.28
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: front.potato_crate
+    Action: 3
+    ActAtSeconds: 0.64
+    PlaceAt: {x: 0, y: 0}
+  - Note: "to the bucket stand"
+    Walk: 1
+    At: {x: 1.05, y: 0.05}
+    FacingDegrees: 0
+    Seconds: 0
+    State: 
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "lifts the bucket stand in both hands"
+    Walk: 0
+    At: {x: 1.05, y: 0.05}
+    FacingDegrees: 90
+    Seconds: 1.28
+    State: twoHandLift
+    ClipSeconds: 1.28
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: front.bucket_stand
+    Action: 2
+    ActAtSeconds: 0.56
+    PlaceAt: {x: 0, y: 0}
+  - Note: "carries the bucket stand to the door"
+    Walk: 1
+    At: {x: -0.7, y: 1.4}
+    FacingDegrees: 0
+    Seconds: 0
+    State: twoHandWalk
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  - Note: "sets the bucket stand down inside the door"
+    Walk: 0
+    At: {x: -0.7, y: 1.4}
+    FacingDegrees: 0
+    Seconds: 1.28
+    State: twoHandSet
+    ClipSeconds: 1.28
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: front.bucket_stand
+    Action: 3
+    ActAtSeconds: 0.64
+    PlaceAt: {x: 0, y: 0}
+  - Note: "out of the door to her place by the counter, and away"
+    Walk: 1
+    At: {x: 0, y: 0}
+    FacingDegrees: 0
+    Seconds: 0
+    State: 
+    ClipSeconds: 0
+    Stretch: 0
+    HeldProp: {fileID: 0}
+    Piece: 
+    Action: 0
+    ActAtSeconds: 0
+    PlaceAt: {x: 0, y: 0}
+  StoreFrontId: storefront.st_peters_general
+  TurnsToOpen: 0
+  Props: []
+  CarryWalkState: 

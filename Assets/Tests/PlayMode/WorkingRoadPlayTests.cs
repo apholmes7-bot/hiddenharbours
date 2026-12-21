@@ -95,7 +95,8 @@ namespace HiddenHarbours.Tests.PlayMode
             if (ShellFlow.WorldInputBlocked) ShellFlow.Reset();
             InteractionGate.Reset();
             controls.ConfigureDriveInput(drive);
-            Assert.IsFalse(controls.TryEnterDriving(GameObject.Find("Modern3500AtThePark").GetComponent<VehicleDoor>()));
+            Assert.IsTrue(GameObject.Find("Modern3500AtThePark").GetComponent<VehicleDoor>().IsDrivable);
+            Assert.IsFalse(controls.TryEnterDriving(GameObject.Find("vehicle.nmc_lot_e").GetComponent<VehicleDoor>()));
             Vector2 start = truck.transform.position;
             body.position = truck.Door.WorldPosition + Vector2.left * 2;
             yield return _stage.FrameOn(start);

@@ -236,7 +236,7 @@ namespace HiddenHarbours.Tests.EditMode
         private static readonly Vector2 Place = new Vector2(3f, 0f);
 
         /// <summary>Home until 10:00, dig at <see cref="Place"/> until 13:30, then home.</summary>
-        private static RoutinePlan DigDay()
+        private static RoutinePlan DigDay(NpcActivityDef doing = null)
         {
             float walk = Vector2.Distance(Home, Place);
             return new RoutinePlan(
@@ -249,7 +249,23 @@ namespace HiddenHarbours.Tests.EditMode
                 standHeadingDegrees: new[] { 180f, 180f, 0f },
                 exitAtMetres: new[] { 0f, 0f, 0f },
                 enterAtMetres: new[] { float.PositiveInfinity, float.PositiveInfinity, float.PositiveInfinity },
-                walkSpeedMetresPerSecond: 1.2f);
+                walkSpeedMetresPerSecond: 1.2f, doings: new NpcActivityDef[] { null, doing, null });
+        }
+
+        [Test]
+        public void A_scheduled_flats_shift_digs_without_an_outing_and_never_counts_twice()
+        {
+            var shift = UnityEditor.AssetDatabase.LoadAssetAtPath<NpcStandingActivityDef>(
+                "Assets/_Project/Data/NPCs/Activities/FlatsDigActivity.asset");
+            Assert.IsNotNull(shift);
+            RoutinePlan plan = DigDay(shift);
+            Assert.AreEqual(0, Ask(DigDay(), default, At(0, 12f)).Count);
+            Assert.AreEqual(0, Ask(plan, default, At(0, 9f)).Count);
+            var holes = Ask(plan, default, At(0, 12f));
+            Assert.AreEqual(1, holes.Count, "a stationary shift deepens the same hole");
+            Assert.AreEqual(Place.x, holes[0].Position.x, 1e-4f);
+            CollectionAssert.AreEqual(holes.Select(h => h.Key).ToArray(),
+                Ask(plan, DigOuting(), At(0, 12f)).Select(h => h.Key).ToArray());
         }
 
         private BeachOuting DigOuting(BeachActivityKind kind = BeachActivityKind.Dig)

@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System.IO;
+using HiddenHarbours.Tools.RigBaking;
 using HiddenHarbours.Vehicles;
 using NUnit.Framework;
 using UnityEditor;
@@ -15,7 +16,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void EveryPublishedBuildHasItsOwnWorkingChassis()
         {
-            var picks = Directory.GetFiles("docs/art/rigs/road-fleet-kit-2", "*.gameplay.json", SearchOption.AllDirectories);
+            var picks = WorkingRoadBake.Sidecars();
             Assert.That(picks, Has.Length.EqualTo(35));
             foreach (string file in picks)
             {
@@ -24,6 +25,7 @@ namespace HiddenHarbours.Tests.EditMode
                 var def = AssetDatabase.LoadAssetAtPath<VehicleDef>($"Assets/_Project/Data/Vehicles/{key}.asset");
                 Assert.IsNotNull(def, key);
                 Assert.AreEqual(pick.id, def.Id);
+                Assert.IsTrue(def.WorkFleetOnly, key);
                 Assert.IsTrue(def.IsUsable(), key);
                 Assert.AreEqual(pick.BODY.mass_kg, def.MassKg);
                 Assert.Positive(def.MaxSpeedMetersPerSecond);
