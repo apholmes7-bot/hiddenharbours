@@ -839,7 +839,14 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Change(false, false);
             var figure = presenter.AshoreFigure;
             Assert.AreSame(visual.WinterOutfit, figure.Attire);
+            Material Drawn() => figure.GetComponentInChildren<MeshRenderer>(true).sharedMaterial;
+            var page = (Texture2D)Drawn().GetTexture(IsoFacetShaderIds.RampTex);
+            Assert.AreSame(page, Drawn().GetTexture(IsoFacetShaderIds.DarkRampTex));
+            Assert.IsFalse(page.isReadable);
+            Assert.AreEqual(1, page.mipmapCount);
+            Assert.AreEqual(FilterMode.Point, page.filterMode);
             Change(false, true);
+            Assert.AreSame(page, Drawn().GetTexture(IsoFacetShaderIds.RampTex));
             Assert.AreSame(visual.RainOutfit, figure.Attire);
             Change(true, true);
             Assert.IsNull(figure.Attire);

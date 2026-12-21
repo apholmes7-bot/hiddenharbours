@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using HiddenHarbours.Core;
 using UnityEngine;
 
@@ -5,10 +6,73 @@ namespace HiddenHarbours.Art
 {
     public sealed partial class IsoCharacterFigureRenderer
     {
+        // The cast shares one immutable, point-sampled weather page. Custom hair
+        // colours temporarily use the existing private repaint path.
+        sealed class Page
+        {
+            public TextAsset Source;
+            public Texture2D Texture;
+            public int Users;
+
+            static readonly Dictionary<TextAsset, Page> Pages = new Dictionary<TextAsset, Page>();
+
+            public static Page Acquire(CharacterAttireDef outfit)
+            {
+                var source = outfit.Palette;
+                if (!Pages.TryGetValue(source, out var page))
+                {
+                    byte[] rgb = System.Convert.FromBase64String(source.text);
+                    int width = outfit.PaletteWidth;
+                    var texture = new Texture2D(width, rgb.Length / (3 * width), TextureFormat.RGB24, false, false)
+                    {
+                        name = "HHWeatherPalette",
+                        hideFlags = HideFlags.HideAndDontSave,
+                        filterMode = FilterMode.Point,
+                        wrapMode = TextureWrapMode.Clamp,
+                    };
+                    texture.LoadRawTextureData(rgb);
+                    texture.Apply(false, true);
+                    page = new Page { Source = source, Texture = texture };
+                    Pages.Add(source, page);
+                }
+                ++page.Users;
+                return page;
+            }
+
+            public void Release()
+            {
+                if (--Users != 0) return;
+                Pages.Remove(Source);
+                DestroySafely(Texture);
+            }
+        }
+
+        Page _page;
+        int _paletteRow;
+        static readonly int PaletteRows = Shader.PropertyToID("_HHFigurePaletteRows");
+
+        void UsePalette(Color32[][] ramps, int row)
+        {
+            _paletteRow = row;
+            ShownRamps = ramps;
+            _page = Page.Acquire(_attire);
+            _rampTex = _darkRampTex = _stepRampTex = _page.Texture;
+        }
+
+        void SetPaletteRows(bool ink)
+        {
+            if (_attire == null) return;
+            int row = _paletteRow;
+            _facetMaterial.SetVector(PaletteRows, _page == null ? Vector4.zero :
+                new Vector4(row, row + (ink ? 2 : 1) * _attire.Materials.Length, 0, 0));
+        }
+
         // Park geometry and its matching shader bindings together. The clock, animation,
         // skeleton, prop sockets, renderer, depth id and overlay all stay on the wearer.
         sealed class Binding
         {
+            Page page;
+            int paletteRow;
             Mesh posedMesh;
             Material facetMaterial;
             Texture2D rampTex, darkRampTex, stepRampTex;
@@ -23,6 +87,8 @@ namespace HiddenHarbours.Art
 
             public void Exchange(IsoCharacterFigureRenderer f)
             {
+                (paletteRow, f._paletteRow) = (f._paletteRow, paletteRow);
+                (page, f._page) = (f._page, page);
                 (posedMesh, f._posedMesh) = (f._posedMesh, posedMesh);
                 (facetMaterial, f._facetMaterial) = (f._facetMaterial, facetMaterial);
                 (rampTex, f._rampTex) = (f._rampTex, rampTex);
@@ -49,6 +115,7 @@ namespace HiddenHarbours.Art
             {
                 DestroySafely(posedMesh);
                 DestroySafely(facetMaterial);
+                if (page != null) { page.Release(); return; }
                 DestroySafely(rampTex);
                 DestroySafely(darkRampTex);
                 DestroySafely(stepRampTex);
@@ -68,15 +135,18 @@ namespace HiddenHarbours.Art
 
         Binding Prepare(CharacterAttireDef outfit)
         {
-            if (!outfit || outfit.Wearer != _def || !outfit.BindMesh) return null;
+            if (!outfit || outfit.Wearer != _def || string.IsNullOrEmpty(outfit.Patch) || !outfit.Palette) return null;
             var parked = new Binding();
             parked.Exchange(this);
             try
             {
                 _attire = outfit;
-                ReadBindMesh(_def);
-                BuildRampTextures(_def);
+                var expanded = outfit.Expand();
+                try { ReadBindMesh(_def, expanded); }
+                finally { DestroySafely(expanded); }
+                UsePalette(RampsOf(_def, null), outfit.PaletteRow);
                 BuildMaterial(_def);
+                SetPaletteRows(false);
             }
             finally { parked.Exchange(this); }
             return parked;
@@ -118,18 +188,10 @@ namespace HiddenHarbours.Art
             if (binding == null) return;
             binding.Exchange(this);
             var ramps = RampsOf(_def, null);
-            // Map by name. Garment palettes and even the material order change with the cut.
-            if (colours != null)
-                for (int i = 0; i < ramps.Length; ++i)
-                {
-                    string slot = ActiveMaterials[i].Name;
-                    if (!(slot.StartsWith("hair", System.StringComparison.Ordinal) ||
-                          slot.StartsWith("beard", System.StringComparison.Ordinal) || slot == "brow")) continue;
-                    for (int j = 0; j < colours.Length; ++j)
-                        if (slot == _def.Materials[j].Name && colours[j].Length == ramps[i].Length)
-                            ramps[i] = colours[j];
-                }
-            Repaint(ramps);
+            int row = _attire.PaletteRow;
+            if (colours != null && _attire.ApplyPerson(ramps, colours))
+                row = _attire.MatchesPerson(ramps) ? _attire.PersonRow : -1;
+            Repaint(ramps, row);
             binding.Exchange(this);
         }
     }

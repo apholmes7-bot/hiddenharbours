@@ -43,6 +43,39 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         [Test]
+        public void CastRepaintsAndDefaultOutfitsShareOnePaletteWithoutEmbeddedMeshes()
+        {
+            TextAsset page = null;
+            foreach (var o in CharacterOutfits.Rig12Villagers)
+            {
+                var build = AssetDatabase.LoadAssetAtPath<CharacterBuildDef>(
+                    $"Assets/_Project/Data/Characters/VillagerBuilds/{o.Stem}Build.asset");
+                foreach (string season in new[] { "winter", "rain" })
+                {
+                    string path = $"Assets/_Project/Data/Characters/Weather/{o.Key}_{season}.asset";
+                    var def = AssetDatabase.LoadAssetAtPath<CharacterAttireDef>(path);
+                    Assert.IsNull(AssetDatabase.LoadAssetAtPath<Mesh>(path), path);
+                    Assert.IsNotNull(def.Palette, path);
+                    if (!page) page = def.Palette;
+                    Assert.AreSame(page, def.Palette, path);
+                    var ramps = System.Array.ConvertAll(def.Materials, m => m.Colors);
+                    byte[] rgb = System.Convert.FromBase64String(page.text);
+                    for (int m = 0; m < ramps.Length; ++m)
+                        for (int k = 0; k < ramps[m].Length; ++k)
+                        {
+                            int p = 3 * ((def.PaletteRow + m) * def.PaletteWidth + k);
+                            Assert.AreEqual(ramps[m][k], new Color32(rgb[p], rgb[p+1], rgb[p+2], 255), path);
+                        }
+                    if (!build) continue;
+                    Assert.IsTrue(CharacterBuilder.TryRepaint(CharacterBuilderDef.LoadShipped(),
+                        def.Wearer, o.BasePreset, build, out var colours, out var problem), problem);
+                    if (def.ApplyPerson(ramps, colours)) Assert.IsTrue(def.MatchesPerson(ramps), path);
+                }
+            }
+        }
+
+
+        [Test]
         public void OrdinaryBakePixelsUnchangedByKit()
         {
             using var host = RigScriptHostFactory.Create();
@@ -95,8 +128,8 @@ namespace HiddenHarbours.Tests.RigBaking
                     CharacterSkinAssetBaker.VariantPathFor(CharacterRigKit.Rig12, key));
                 Assert.AreSame(skin, def.Wearer);
                 Assert.IsTrue(skin.IsUsable());
-                Mesh bind = def.BindMesh;
-                CollectionAssert.AreEqual(skin.BindMesh.bindposes, bind.bindposes, key);
+                Mesh bind = def.Expand();
+                Assert.AreEqual(0, bind.bindposes.Length, key);
                 Assert.IsTrue(CharacterSkinPose.TryFaceRuns(bind.triangles, bind.vertexCount, out _, out _),
                     $"{def.Id} lost its consecutive face vertices");
                 var vertices = bind.vertices;
@@ -106,7 +139,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 var directions = new Vector3[vertices.Length];
                 var world = new Matrix4x4[skin.BoneCount];
                 var matrices = new Matrix4x4[world.Length];
-                var inverse = bind.bindposes;
+                var inverse = skin.BindMesh.bindposes;
+                Object.DestroyImmediate(bind);
                 foreach (var clip in skin.Clips)
                 {
                     Assert.IsTrue(clip.KeysWellFormed(world.Length), clip.StateKey);

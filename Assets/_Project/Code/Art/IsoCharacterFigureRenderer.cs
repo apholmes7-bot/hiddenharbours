@@ -378,7 +378,7 @@ namespace HiddenHarbours.Art
             Teardown(keepDef: true);
             _hull = GetComponentInParent<IsoFacetHullRenderer>();
 
-            ReadBindMesh(def);
+            ReadBindMesh(def, def.BindMesh);
             BuildFenceMaps(def);
             BuildRampTextures(def);
             BuildMaterial(def);
@@ -437,19 +437,20 @@ namespace HiddenHarbours.Art
         /// uploaded, so a test reads these.</summary>
         internal Color32[][] ShownRamps { get; private set; }
 
-        private void Repaint(Color32[][] ramps)
+        private void Repaint(Color32[][] ramps, int paletteRow = -1)
         {
             DestroyRampTextures();
-            BuildRampTextures(_def, ramps);
+            if (paletteRow >= 0) UsePalette(ramps, paletteRow);
+            else BuildRampTextures(_def, ramps);
+            SetPaletteRows(_inkApplied);
             _facetMaterial.SetTexture(IsoFacetShaderIds.RampTex, _rampTex);
             _facetMaterial.SetTexture(IsoFacetShaderIds.DarkRampTex, _inkApplied ? _stepRampTex : _darkRampTex);
         }
 
         // ---------------------------------------------------------------- the bind mesh
 
-        private void ReadBindMesh(CharacterSkinDef def)
+        private void ReadBindMesh(CharacterSkinDef def, Mesh bind)
         {
-            Mesh bind = _attire != null ? _attire.BindMesh : def.BindMesh;
             _srcVerts = bind.vertices;
             _srcNorms = bind.normals;
             if (_srcNorms == null || _srcNorms.Length != _srcVerts.Length)
@@ -458,7 +459,7 @@ namespace HiddenHarbours.Art
                 _srcNorms = bind.normals;
             }
             _weights = bind.boneWeights;
-            _bindposes = bind.bindposes;
+            if (_attire == null) _bindposes = bind.bindposes;
 
             int bones = def.Bones.Length;
             if (_bindposes == null || _bindposes.Length < bones)
@@ -1161,6 +1162,7 @@ namespace HiddenHarbours.Art
                                         !on ? 0f
                                         : _def.KeylineDefault ? IsoFacetFigureShaderIds.InkWithRing
                                         : IsoFacetFigureShaderIds.InkWithoutRing);
+                SetPaletteRows(on);
                 _inkApplied = on;
             }
 
@@ -1580,6 +1582,13 @@ namespace HiddenHarbours.Art
 
         private void DestroyRampTextures()
         {
+            if (_page != null)
+            {
+                _page.Release();
+                _page = null;
+                _rampTex = _darkRampTex = _stepRampTex = null;
+                return;
+            }
             if (_rampTex != null) DestroySafely(_rampTex);
             if (_darkRampTex != null) DestroySafely(_darkRampTex);
             if (_stepRampTex != null) DestroySafely(_stepRampTex);
