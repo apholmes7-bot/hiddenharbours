@@ -34,19 +34,19 @@ namespace HiddenHarbours.App
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             if (!AutoBind) return;
-            var def = EnsureSession();
-            if (def != null) BindScene(scene, def);
+            if (EnsureSession()) BindScene(scene, PlayerPotStacks.Def);
         }
 
         // A persistent fleet can restore its hull before the next sceneLoaded callback.
         // Both entry points need the same stack data, even without a rendered frame.
-        private static PlayerPotStacksDef EnsureSession()
+        private static bool EnsureSession()
         {
-            if (NpcPotStacks.Pot == null) return null;
-            if (PlayerPotStacks.Def != null) return PlayerPotStacks.Def;
+            if (NpcPotStacks.Pot == null) return false;
+            if (PlayerPotStacks.Def != null) return true;
             var def = LoadDef();
-            if (def != null) Begin(def);
-            return def;
+            if (def == null) return false;
+            Begin(def);
+            return true;
         }
 
         public static PlayerPotStacksDef LoadDef() => Resources.Load<PlayerPotStacksDef>(PlayerPotStacksDef.ResourcePath);
@@ -64,7 +64,7 @@ namespace HiddenHarbours.App
             };
         }
 
-        /// <summary>Forget the session (fixtures): the next scene load begins again.</summary>
+        /// <summary>Forget the session (fixtures): the next scene load or fleet refit begins again.</summary>
         public static void End()
         {
             CarriedPotPictures.Sprites = null;
@@ -142,9 +142,9 @@ namespace HiddenHarbours.App
         {
             // A purchase made on foot does not publish ActiveBoatChanged. A persistent boat
             // also outlives its first region, so a scene-load scan alone misses both cases.
-            if (!AutoBind || boat.GetComponent<OwnedFleet>() == null) return;
-            var def = EnsureSession();
-            if (def != null) BindDeck(boat, NpcPotStacks.Pot, FindTrap(def.TrapDefId), def);
+            if (!AutoBind || boat.GetComponent<OwnedFleet>() == null || !EnsureSession()) return;
+            var def = PlayerPotStacks.Def;
+            BindDeck(boat, NpcPotStacks.Pot, FindTrap(def.TrapDefId), def);
         }
 
         private static void BindDeck(BoatController boat, PotStackDef pot, TrapDef trap, PlayerPotStacksDef def)
