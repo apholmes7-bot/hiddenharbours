@@ -78,7 +78,7 @@ namespace HiddenHarbours.Art
             Bloom.threshold.value = g.BloomThreshold;
             Bloom.scatter.value   = g.BloomScatter;
 
-            LiftGammaGain.lift.value  = g.Lift;
+            LiftGammaGain.lift.value  = StableLift(g);
             LiftGammaGain.gamma.value = g.Gamma;
             LiftGammaGain.gain.value  = g.Gain;
 
@@ -115,6 +115,23 @@ namespace HiddenHarbours.Art
             ActiveCount = active;
             DroppedCount = dropped;
             return active;
+        }
+
+        // URP LutBuilderLdr applies signed lift before RgbToHsv. At the black
+        // texel the saturation denominator is max(prepared lift) + 1e-4.
+        // Negative values just above the pole turn into bright complementary
+        // colours. Keep that texel black on either side, preserving the tint
+        // differences and moving the common offset by at most one epsilon.
+        internal static Vector4 StableLift(in MoodGrade grade)
+        {
+            const float epsilon = 1e-4f; // ShaderLibrary/Color.hlsl, RgbToHsv
+            var lift = grade.Lift;
+            if (lift.w >= 0f) return lift;
+            var dark = ColorUtils.PrepareLiftGammaGain(lift, grade.Gamma, grade.Gain).Item1;
+            float peak = Mathf.Max(dark.x, Mathf.Max(dark.y, dark.z));
+            if (peak < 0 && peak > -2f * epsilon)
+                lift.w += (peak > -epsilon ? 0f : -2f * epsilon) - peak;
+            return lift;
         }
 
         private static bool Take(bool wanted, ref int active, ref int dropped)
