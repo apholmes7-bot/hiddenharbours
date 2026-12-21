@@ -301,13 +301,11 @@ namespace HiddenHarbours.Fishing
                  "Keep it long enough for the climb at the lowest water she lands at.")]
         [Min(0.1f)] public float LadderSeconds = 6f;
 
-        [Tooltip("The clip played while she climbs UP to the wharf. STAND-IN: the character rig has no ladderUp, so " +
-                 "this is the rig's ladderDown played backward (LadderUpClipPlaysBackward), the body raised rung by " +
-                 "rung with it. When ladderUp art lands, name its clip here and untick LadderUpClipPlaysBackward.")]
-        public HiddenHarbours.Core.CharacterClip LadderUpClip = HiddenHarbours.Core.CharacterClip.LadderDown;
+        [Tooltip("The clip played while she climbs UP to the wharf. The forward ascent follows the rungs.")]
+        public HiddenHarbours.Core.CharacterClip LadderUpClip = HiddenHarbours.Core.CharacterClip.LadderUp;
 
         [Tooltip("Play LadderUpClip backward (the stand-in for a missing ladderUp). Going down always plays ladderDown forward.")]
-        public bool LadderUpClipPlaysBackward = true;
+        public bool LadderUpClipPlaysBackward;
 
         [Tooltip("Clock seconds one loop of the ladder clip (two rungs) takes her, either way. The rig's own loop is " +
                  "1.1 s; a skipper with a crate in her arms climbs slower.")]
@@ -361,8 +359,10 @@ namespace HiddenHarbours.Fishing
                  "heading. Read only when the pot is drawn as a mesh (TrapDef.PotMesh). Negative lands it forward.")]
         public float PotRestAftOfHaulerMeters = 1.0f;
 
-        [Tooltip("Where the crate is drawn in her hands, screen metres from her feet (y = how high she holds it), " +
-                 "before CrateCarryAheadMeters puts it in front of her. Ashore and on her deck alike.")]
+        public HiddenHarbours.Core.CarryAnchorTableDef LandingAnchors;
+        [Tooltip("Size of the carry rig's grip model in metres, across, forward and up.")]
+        public Vector3 HeldCrateSize = new Vector3(0.50f, 0.40f, 0.35f);
+        [Tooltip("Fallback offset on a sprite without baked hand sockets.")]
         public Vector2 CrateCarryOffsetMeters = new Vector2(0f, 0.3f);
 
         [Tooltip("How far in front of her the crate is held, metres along the way she faces. It is drawn in front of " +

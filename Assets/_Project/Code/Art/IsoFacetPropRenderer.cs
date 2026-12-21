@@ -55,7 +55,7 @@ namespace HiddenHarbours.Art
     /// does not trouble (rule 7).</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class IsoFacetPropRenderer : MonoBehaviour, IHullPropRenderer, ISeaCoverExemptFitting
+    public sealed class IsoFacetPropRenderer : MonoBehaviour, IHullPropRenderer, IFigureLoadMesh, ISeaCoverExemptFitting
     {
         /// <summary>
         /// The queue a fitting's facet material sits at while the sea does not cover it
@@ -252,6 +252,26 @@ namespace HiddenHarbours.Art
             return r;
         }
 
+        // The figure calls after this fitting's LateUpdate. Borrow the actual crate
+        // for just this draw, including on a seek back to an earlier trip.
+        public bool Hold(Matrix4x4 pose, Vector3 size)
+        {
+            if (!_meshChild || _setup == null || !_setup.Mesh) return false;
+            Bounds bounds = _setup.Mesh.bounds;
+            Vector3 span = bounds.size;
+            if (span.x <= 0 || span.y <= 0 || span.z <= 0) return false;
+            Matrix4x4 local = transform.worldToLocalMatrix * pose;
+            Vector3 scale = Vector3.Scale(local.lossyScale, new Vector3(size.x / span.x, size.y / span.y, size.z / span.z));
+            var rotation = local.rotation;
+            Vector3 centre = local.MultiplyPoint3x4(Vector3.zero);
+            _meshChild.SetLocalPositionAndRotation(centre - rotation * Vector3.Scale(bounds.center, scale), rotation);
+            _meshChild.localScale = scale;
+            Visible = true;
+            _dirty = true;
+            WriteHullProperties();
+            return true;
+        }
+
         private void LateUpdate()
         {
             if (_aheadOfSea && Visible) s_SeaExemptLiveFrame = Time.frameCount;
@@ -385,6 +405,7 @@ namespace HiddenHarbours.Art
         private void Apply()
         {
             if (!_dirty || _meshChild == null || _setup == null) return;
+            _meshChild.localScale = Vector3.one;
             _meshChild.SetLocalPositionAndRotation(
                 HullPropFitment.LocalPosition(_setup.PivotLocalMeters, _lateral, _fitment, _rotation),
                 _rotation);

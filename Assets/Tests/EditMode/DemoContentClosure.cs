@@ -149,13 +149,20 @@ namespace HiddenHarbours.Tests.EditMode
             int lineNumber = 0;
             bool buildSettings = source == "ProjectSettings/EditorBuildSettings.asset";
             bool configObjects = !buildSettings;
+            bool meta = source.EndsWith(".meta", StringComparison.Ordinal);
             foreach (string line in lines)
             {
                 lineNumber++;
-                Match header = ObjectHeader.Match(line);
-                if (header.Success) objectId = header.Groups[1].Value;
+                if (line.StartsWith("---", StringComparison.Ordinal))
+                {
+                    Match header = ObjectHeader.Match(line);
+                    if (header.Success) objectId = header.Groups[1].Value;
+                }
                 if (buildSettings && line.StartsWith("  m_configObjects:", StringComparison.Ordinal)) configObjects = true;
-                if (!configObjects || (source.EndsWith(".meta", StringComparison.Ordinal) && line.StartsWith("guid:", StringComparison.Ordinal))) continue;
+                if (!configObjects || (meta && line.StartsWith("guid:", StringComparison.Ordinal))) continue;
+                // Neither reference pattern can match a line without one of these literals.
+                if (line.IndexOf("guid", StringComparison.Ordinal) < 0 &&
+                    line.IndexOf("m_AssetGUID", StringComparison.Ordinal) < 0) continue;
                 foreach (Match match in GuidReference.Matches(line).Cast<Match>().Concat(JsonGuidReference.Matches(line).Cast<Match>()))
                 {
                     string guid = match.Groups[1].Value.ToLowerInvariant();
@@ -186,11 +193,17 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 string absolute = Path.Combine(root, folder);
                 if (!Directory.Exists(absolute)) continue;
-                foreach (string file in Directory.GetFiles(absolute, "*", SearchOption.AllDirectories).OrderBy(p => p, StringComparer.Ordinal))
+                // File reads are independent. Consume in the same ordinal order so only
+                // this thread writes the report and dependency chains stay reproducible.
+                var assets = Directory.GetFiles(absolute, "*", SearchOption.AllDirectories)
+                    .OrderBy(p => p, StringComparer.Ordinal)
+                    .AsParallel().AsOrdered().WithDegreeOfParallelism(AssetGuidIndex.MaxReaders)
+                    .Select(file => file.Substring(root.Length + 1).Replace('\\', '/'))
+                    .Where(path => IsPlayerSource(path) && (folder != "Packages" || File.Exists(Path.Combine(root, path) + ".meta")))
+                    .Select(path => ReadAsset(root, path, index));
+                foreach (Asset asset in assets)
                 {
-                    string path = file.Substring(root.TrimEnd('/', '\\').Length + 1).Replace('\\', '/');
-                    if (!IsPlayerSource(path) || (folder == "Packages" && !File.Exists(file + ".meta"))) continue;
-                    Asset asset = ReadAsset(root, path, index);
+                    string path = asset.Path;
                     report.Assets.Add(path, asset);
                     string reason = RootReason(path);
                     if (reason != null) report.Roots.Add(path, reason);

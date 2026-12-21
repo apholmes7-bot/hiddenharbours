@@ -455,6 +455,13 @@ namespace HiddenHarbours.Player
             ApplyTwoHand(skin, character, meshOnly,
                          apply: !clipPose && !Rowing && string.IsNullOrEmpty(seatedKey), ref stateKey);
 
+            var stancePose = new DeckStancePose(config.DeckStances, hull.RollDegrees, hull.RollPeakDegrees,
+                hull.RollPhaseDegrees, stand.FigureDeckBearingDegrees, _rider != null ? _rider.DeckFooting : config.DeckStances.CrewFooting);
+            bool onRoll = !clipPose && !Rowing && string.IsNullOrEmpty(seatedKey)
+                && (stateKey == CharacterSkinStateMap.Balance || stateKey == CharacterSkinStateMap.Idle)
+                && skin.DrawsAsMesh(stancePose.State) && skin.TryGetClip(stancePose.State, out _);
+            if (onRoll) stateKey = stancePose.State;
+
             // ADR 0041: the switch is PER STATE. A state not listed still plays its sheet, which is
             // how the sheets retire one at a time at parity instead of all at once on a promise.
             // ADR 0061: for the player, with the legacy switch off, the baked clip itself is the
@@ -510,6 +517,11 @@ namespace HiddenHarbours.Player
             bool idle = !clipPose && !atOars && string.IsNullOrEmpty(seatedKey) && !IdleFidgetInput.ActedRecently
                         && character.Stance != CharacterStance.Helm && IdleFidgetSchedule.IsStandingIdle(stateKey);
             IsoCharacterFigureRenderer.Life life = _life.Step(skin, string.Empty, 0u, now, _figure, looks: false, idle: idle);
+            if (onRoll)
+            {
+                frame = stancePose.Frame(clip.FrameCount);
+                life.DeckWeight = stancePose.Weight(frame, clip.FrameCount);
+            }
             if (idle && _life.TryFidgetClip(skin, out string fidgetKey, out int fidgetFrame)
                 && (meshOnly || skin.DrawsAsMesh(fidgetKey)))
             {

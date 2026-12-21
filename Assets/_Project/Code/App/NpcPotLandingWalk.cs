@@ -15,8 +15,7 @@ namespace HiddenHarbours.App
     /// the hand-over from the deck's figure is seamless at any water. She steps across to the ladder's line,
     /// climbs rung by rung (the <see cref="LadderBoardingMath"/> stair, the player's own climb), slowed by spare
     /// time down to her slowest pace, waits at the foot for any time still left, and steps off at the top; going down is
-    /// the same in reverse. Up plays <see cref="NpcPotDayDef.LadderUpClip"/>, a STAND-IN until the rig has a
-    /// <c>ladderUp</c> (the rig's <c>ladderDown</c> played backward). Where she is drawn on the ladder is worked out in
+    /// the same in reverse. Up plays <see cref="NpcPotDayDef.LadderUpClip"/>, the forward ascent. Where she is drawn on the ladder is worked out in
     /// <see cref="Place"/>, after her hull has posed itself, and before the figure presenter reads her.</para>
     ///
     /// <para>Renderers are made at binding and reused; a frame allocates nothing. The figure is sorted by its
@@ -35,6 +34,7 @@ namespace HiddenHarbours.App
         private readonly SpriteRenderer _body;
         private readonly IsoCharacterSprite _iso;
         private readonly SpriteRenderer _inHands;
+        private readonly SkipperCrate _load;
         private readonly SpriteRenderer[] _atCounter;
         private bool _aboardHidden;
         private bool _onLadder;
@@ -107,6 +107,7 @@ namespace HiddenHarbours.App
             _inHands = hands.AddComponent<SpriteRenderer>();
             _inHands.sprite = def.LandingCrateSprite;
             _inHands.enabled = false;
+            _load = new SkipperCrate(def, _iso, _inHands);
 
             int grades = (def.GradeBreaksMm != null ? def.GradeBreaksMm.Length : 0) + 1;
             _atCounter = new SpriteRenderer[grades];
@@ -144,6 +145,7 @@ namespace HiddenHarbours.App
             _ashore = landingNow && _moment.Ashore;
             _onLadder = _ashore && _moment.OnLadder;
             if (!_onLadder) _climbing = false;
+            _load.Tick(_moment, now, _ashore && _moment.Crate >= 0);
 
             // On the ladder Place stands her, after her hull is drawn: posing her here too would draw her, for a
             // frame, at the plan's straight line between the rail and the top.
@@ -223,6 +225,7 @@ namespace HiddenHarbours.App
             bool holding = _moment.Crate >= 0 && _inHands.sprite != null;
             if (holding)
             {
+                if (_onLadder) _inHands.sprite = _def.LandingCrateSprite;
                 Vector2 held = CrateHeldOffset(_def, heading);
                 _inHands.transform.localPosition = new Vector3(held.x, held.y, 0f);
                 _inHands.sortingOrder = _body.sortingOrder + (CrateBehind(_def, heading) ? -1 : 1);

@@ -214,6 +214,7 @@ namespace HiddenHarbours.Art
         /// </summary>
         public struct Life
         {
+            public ClipPropSurface PropSurface;
             /// <summary>True when <see cref="Target"/> names something to look at.</summary>
             public bool HasTarget;
 
@@ -247,6 +248,7 @@ namespace HiddenHarbours.Art
 
             /// <summary>0 draws the captured pose, 1 the frame asked for (<see cref="FigurePoseBlend"/>).</summary>
             public float BlendWeight;
+            public float? DeckWeight;
         }
 
         /// <summary>
@@ -281,6 +283,7 @@ namespace HiddenHarbours.Art
         // allocated with _world in Configure, so a blend costs no allocation).
         private Matrix4x4[] _drawnWorld, _blendFrom, _blendOut;
         private bool _hasDrawnPose;
+        private float _deckWeight = 1f;
         private bool _drawnBlending;
         private float _drawnBlendWeight = 1f;
 
@@ -933,19 +936,24 @@ namespace HiddenHarbours.Art
             int drawn = _honestFrames.TryGetValue(stateKey, out int[] map) && frame < map.Length
                         ? map[frame] : frame;
 
-            bool sameClip = DrawnStateKey == stateKey;
+            float weight = life.DeckWeight ?? 1f;
+            bool sameClip = DrawnStateKey == stateKey && weight == _deckWeight;
+            _deckWeight = weight;
             bool composed = false;
             if (!sameClip || RequestedFrame != frame) composed = SampleLook(clip, drawn, life);
 
             bool rowing = life.Rowing && _rowSolver != null && _rowSolver.IsUsable;
+            var surface = life.PropSurface;
+            bool tableMoved = surface.DrinkRestState != _drawnSurface.DrinkRestState ||
+                              surface.SetDownAt != _drawnSurface.SetDownAt || surface.RiseMetres != _drawnSurface.RiseMetres;
             bool rowMoved = rowing != _drawnRowing || (rowing && RowTargetsMoved(in life.Row, in _drawnRow));
             // A helm blend re-poses every call it runs, and once more on the call it ends, so the last
             // blended frame is never left standing.
             bool blending = life.Blend && life.BlendWeight < 1f && _blendFrom != null;
             if (!sameClip || DrawnFrame != drawn || _lookYaw != _drawnYaw || _lookPitch != _drawnPitch || rowMoved
-                || blending || _drawnBlending)
+                || tableMoved || blending || _drawnBlending)
             {
-                if (!composed) CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world);
+                if (!composed) CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight);
                 if (_lookYaw != 0d || _lookPitch != 0d)
                 {
                     var limits = CharacterFigureLook.Limits.Of(_def);
@@ -967,6 +975,9 @@ namespace HiddenHarbours.Art
                     FigurePoseBlend.BlendLocal(_blendFrom, _world, _def.Bones, life.BlendWeight, _blendOut);
                     System.Array.Copy(_blendOut, _world, _world.Length);
                 }
+                _drawnSurface = surface;
+                if (surface.TryDrinkAt(_def, stateKey, drawn, out _, out var grip, out bool reach) && reach)
+                    _rowSolver.ReachRightTool(_world, grip.Position);
                 _drawnBlending = blending;
                 _drawnBlendWeight = blending ? life.BlendWeight : 1f;
                 System.Array.Copy(_world, _drawnWorld, _world.Length);
@@ -1015,6 +1026,7 @@ namespace HiddenHarbours.Art
 
         // The rowing solve (RowingPoseSolver), bound to the skin's bones in ReadBindMesh, and the
         // targets the drawn mesh was solved onto.
+        private ClipPropSurface _drawnSurface;
         private RowingPoseSolver _rowSolver;
         private bool _drawnRowing;
         private RowingPoseSolver.Targets _drawnRow;
@@ -1058,7 +1070,7 @@ namespace HiddenHarbours.Art
             _gaze = CharacterFigureLook.GazeOpen;
             if (!_def.HasLook || !life.HasTarget || !(life.HeadLook || life.EyeLook)) return false;
 
-            CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world);
+            CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight);
             CharacterFigureLook.Result r = CharacterSkinPose.LookAtFrame(
                 _def, _world, life.Target, life.HeadLook ? _def.LookHeadShare : 0d);
             if (life.HeadLook)

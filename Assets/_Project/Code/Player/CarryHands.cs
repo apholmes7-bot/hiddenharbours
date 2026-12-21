@@ -290,7 +290,7 @@ namespace HiddenHarbours.Player
             CarryStowModes m = CarryStowModes.None;
             if (stance == CharacterStance.Helm) m |= CarryStowModes.Helm;
             if (stance == CharacterStance.Oars) m |= CarryStowModes.Oars;
-            if (clip == CharacterClip.LadderDown) m |= CarryStowModes.Ladder;
+            if (clip == CharacterClip.LadderDown || clip == CharacterClip.LadderUp) m |= CarryStowModes.Ladder;
             if (seated) m |= CarryStowModes.Seated;
             if (asleep || clip == CharacterClip.Sleep) m |= CarryStowModes.Bunk;
             // The seated pose IS the drive clip held on its first frame, so the clip alone cannot tell a

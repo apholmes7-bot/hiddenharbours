@@ -112,7 +112,7 @@ namespace HiddenHarbours.Art
     [ExecuteAlways]
     [DisallowMultipleComponent]
     public sealed class IsoFacetHullRenderer : MonoBehaviour,
-        HiddenHarbours.Core.IHullMeshRenderer, HiddenHarbours.Core.IHullCutaway,
+        HiddenHarbours.Core.IHullMeshRenderer, HiddenHarbours.Core.IDeckRollSource, HiddenHarbours.Core.IHullCutaway,
         HiddenHarbours.Core.IHullDoorLeaf, HiddenHarbours.Core.IHullDoorLeaves
     {
         [Tooltip("Heading in RIG dir units (1 unit = 45°, CCW, fractional allowed).")]
@@ -375,6 +375,9 @@ namespace HiddenHarbours.Art
             get => _headingDirUnits;
             set { if (!Mathf.Approximately(_headingDirUnits, value)) { _headingDirUnits = value; _poseDirty = true; } }
         }
+
+        public float RollPhaseDegrees { get; set; }
+        public float RollPeakDegrees { get; set; }
 
         public float RollDegrees
         {
