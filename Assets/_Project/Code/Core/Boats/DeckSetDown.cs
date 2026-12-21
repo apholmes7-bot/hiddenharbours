@@ -27,6 +27,12 @@ namespace HiddenHarbours.Core
         DeckFull,
     }
 
+    public interface IDeckLoadingHands : ICarrier
+    {
+        bool LoadOnto(IDeckSetDown deck, Vector3 spot);
+        bool LiftFrom(ICarriable item);
+    }
+
     /// <summary>
     /// <b>A carried thing that can be set down on a boat's deck</b> — the item half of the deck set-down
     /// seam. Implemented by the Player lane's carriables (the tool, the bucket, the fuel can); read by the

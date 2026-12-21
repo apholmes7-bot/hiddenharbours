@@ -52,15 +52,7 @@ namespace HiddenHarbours.Tools.RigBaking
             log.AppendLine($"{key}: body {mesh.Mesh.vertexCount} verts, {mesh.Wheels.Length} fittings, " +
                            $"{mesh.Ramps.Length} ramps, wheelbase {mesh.WheelbaseMeters.ToString("0.###", CultureInfo.InvariantCulture)} m.");
 
-            mesh.FlatTones = true;
-            EditorUtility.SetDirty(mesh);
-            foreach (VehicleFitment f in mesh.Wheels)
-            {
-                if (f.Prop != null) { f.Prop.FlatTones = true; EditorUtility.SetDirty(f.Prop); }
-                if (f.StateProps == null) continue;
-                foreach (HullPropMeshDef s in f.StateProps)
-                    if (s != null) { s.FlatTones = true; EditorUtility.SetDirty(s); }
-            }
+            ApplyFlatTones(mesh);
 
             var schemes = VehiclePaintSchemeBaker.LoadAll().Where(s => s.VehicleMeshId == v.MeshId).ToList();
             if (schemes.Count > 0)
@@ -80,6 +72,19 @@ namespace HiddenHarbours.Tools.RigBaking
             }
             AssetDatabase.SaveAssets();
             return mesh;
+        }
+
+        internal static void ApplyFlatTones(VehicleMeshDef mesh)
+        {
+            mesh.FlatTones = true;
+            EditorUtility.SetDirty(mesh);
+            foreach (VehicleFitment f in mesh.Wheels)
+            {
+                if (f.Prop != null) { f.Prop.FlatTones = true; EditorUtility.SetDirty(f.Prop); }
+                if (f.StateProps == null) continue;
+                foreach (HullPropMeshDef s in f.StateProps)
+                    if (s != null) { s.FlatTones = true; EditorUtility.SetDirty(s); }
+            }
         }
 
         static string Arg(string name)

@@ -25,7 +25,7 @@ namespace HiddenHarbours.App.Editor
         public const string BuyerRunRowId = "vehicle.nmc_lot_e";
         static readonly Dictionary<string, string> ParkedPickupModels = new Dictionary<string, string>(StringComparer.Ordinal)
         {
-            ["vehicle.nmc_lot_e"] = "Modern2500",
+            ["vehicle.nmc_lot_e"] = "banks_pickup_regular_long",
             ["vehicle.nmc_lot_a"] = "Modern350",
             ["vehicle.nmc_lot_c"] = "Modern3500",
             ["vehicle.nmc_pickup_leo"] = "Modern350",
@@ -37,6 +37,12 @@ namespace HiddenHarbours.App.Editor
         public static string ParkedPickupDefinition(string rowId) => ParkedPickupModels.TryGetValue(rowId, out string model)
             ? "Assets/_Project/Data/Vehicles/" + model + ".asset"
             : throw new Refusal(rowId + ": no parked pickup model is assigned to this VehicleIso row.");
+
+        // The buyer's scheduled pickup has a controller but is never on loan.
+        internal static string[] PickupFields(string rowId, string vehicle) => rowId == BuyerRunRowId
+            ? new[] { "  _vehicle: " + vehicle, "  _drivable: 1" }
+            : new[] { "  _vehicle: " + vehicle, "  _drivable: 1", "  _lent: 1" };
+
         public const string RecordPath = "Assets/_Project/Data/KeyScenes/KeyScene_nmc_wharf.owners.json";
         public const string KeyScenePath = "Assets/_Project/Data/KeyScenes/KeyScene_nmc_wharf.asset";
         [Serializable] sealed class OwnedRow { public string id, owner, waits; }
@@ -175,7 +181,9 @@ namespace HiddenHarbours.App.Editor
                         "HiddenHarbours.Vehicles", "HiddenHarbours.Vehicles." + (trailer ? "ParkedTrailer" : "ParkedVehicle"));
                     bool drivable = row.Kit == "VehicleIso";
                     parts.Add((row.Id + "/parked", MonoBehaviourYaml(parked, pieceGo, script,
-                        trailer ? new[] { "  _body: " + Asset(def).Yaml } : new[] { "  _vehicle: " + Asset(def).Yaml, "  _drivable: " + (drivable ? "1" : "0") })));
+                        trailer ? new[] { "  _body: " + Asset(def).Yaml } :
+                        drivable ? PickupFields(row.Id, Asset(def).Yaml) :
+                        new[] { "  _vehicle: " + Asset(def).Yaml, "  _drivable: 0" })));
                     if (drivable) AddTruckDriveParts(scene, ids, row.Id, pieceGo, Asset(def), comps, parts);
                     if (row.Id == BuyerRunRowId)
                     {

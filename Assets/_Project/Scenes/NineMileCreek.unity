@@ -26023,6 +26023,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
   _vehicle: {fileID: 11400000, guid: 402a3a434bc74bf6898b8d334894184e, type: 2}
   _drivable: 1
+  _lent: 1
 --- !u!50 &194637443
 Rigidbody2D:
   serializedVersion: 5
@@ -44696,6 +44697,157 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &867304402
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 867304407}
+  - component: {fileID: 867304405}
+  m_Layer: 0
+  m_Name: WharfLoanCrate
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &867304405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 867304402}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfbad432632611e79ccd3b2cae1abb90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Player::HiddenHarbours.Player.CarryContainerPlacement
+  _container: {fileID: 11400000, guid: 59e3290f76784110a4e7d89c18f99b22, type: 2}
+  _key: container.nmc_wharf_loan
+--- !u!4 &867304407
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 867304402}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -125.7, y: 74.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &867304302
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 867304307}
+  - component: {fileID: 867304306}
+  - component: {fileID: 867304305}
+  - component: {fileID: 867304304}
+  - component: {fileID: 867304303}
+  m_Layer: 0
+  m_Name: WharfLoanFlatbed
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &867304303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 867304302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeeb19a47979ad87e79f52bc06ce6c36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.VehicleDoor
+  _reachMeters: 1.5
+  _requiresFacing: 0
+--- !u!114 &867304304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 867304302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01e0d2be484a43840b04c50cc27e1304, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.VehicleController
+  _vehicle: {fileID: 11400000, guid: 9950b69f89337d841bd1c6a59c816411, type: 2}
+--- !u!114 &867304305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 867304302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10994d861da992846929b5edf8c40f44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
+  _vehicle: {fileID: 11400000, guid: 9950b69f89337d841bd1c6a59c816411, type: 2}
+  _drivable: 1
+  _lent: 1
+  _cargoKey: deck.nmc_wharf_loan
+--- !u!50 &867304306
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 867304302}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!4 &867304307
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 867304302}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -124.3, y: 78, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &324925302
 GameObject:
   m_ObjectHideFlags: 0
@@ -44757,6 +44909,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
   _vehicle: {fileID: 11400000, guid: c16d5c8b7a91f5043924c580c9e0e487, type: 2}
   _drivable: 1
+  _lent: 1
 --- !u!50 &324925306
 Rigidbody2D:
   serializedVersion: 5
@@ -306084,6 +306237,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
   _vehicle: {fileID: 11400000, guid: f4c436d86442a524693608ba796489be, type: 2}
   _drivable: 1
+  _lent: 1
 --- !u!50 &1809494774
 Rigidbody2D:
   serializedVersion: 5
@@ -373477,7 +373631,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10994d861da992846929b5edf8c40f44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
-  _vehicle: {fileID: 11400000, guid: 44b1877c02967b34fa43964bbb98a772, type: 2}
+  _vehicle: {fileID: 11400000, guid: 764b27492bb0f014e9187472dab7164f, type: 2}
   _drivable: 1
 --- !u!1 &825696571
 GameObject:
@@ -373528,6 +373682,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
   _vehicle: {fileID: 11400000, guid: 1825f967802c5cd41a0c6ce1d4f1c693, type: 2}
   _drivable: 1
+  _lent: 1
 --- !u!1 &1058170827
 GameObject:
   m_ObjectHideFlags: 0
@@ -373623,6 +373778,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
   _vehicle: {fileID: 11400000, guid: c16d5c8b7a91f5043924c580c9e0e487, type: 2}
   _drivable: 1
+  _lent: 1
 --- !u!1 &983099953
 GameObject:
   m_ObjectHideFlags: 0
@@ -373718,6 +373874,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
   _vehicle: {fileID: 11400000, guid: 1825f967802c5cd41a0c6ce1d4f1c693, type: 2}
   _drivable: 1
+  _lent: 1
 --- !u!1 &511595638
 GameObject:
   m_ObjectHideFlags: 0
@@ -373767,6 +373924,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
   _vehicle: {fileID: 11400000, guid: 44b1877c02967b34fa43964bbb98a772, type: 2}
   _drivable: 1
+  _lent: 1
 --- !u!1 &633351791
 GameObject:
   m_ObjectHideFlags: 0
@@ -373816,6 +373974,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
   _vehicle: {fileID: 11400000, guid: 1825f967802c5cd41a0c6ce1d4f1c693, type: 2}
   _drivable: 1
+  _lent: 1
 --- !u!1 &110266995
 GameObject:
   m_ObjectHideFlags: 0
@@ -381945,7 +382104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01e0d2be484a43840b04c50cc27e1304, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.VehicleController
-  _vehicle: {fileID: 11400000, guid: 44b1877c02967b34fa43964bbb98a772, type: 2}
+  _vehicle: {fileID: 11400000, guid: 764b27492bb0f014e9187472dab7164f, type: 2}
 --- !u!114 &1285172395
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -389130,6 +389289,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.ParkedVehicle
   _vehicle: {fileID: 11400000, guid: c16d5c8b7a91f5043924c580c9e0e487, type: 2}
   _drivable: 1
+  _lent: 1
 --- !u!50 &1790938328
 Rigidbody2D:
   serializedVersion: 5
@@ -530879,6 +531039,8 @@ SceneRoots:
   - {fileID: 948819348}
   - {fileID: 396535262}
   - {fileID: 324925307}
+  - {fileID: 867304307}
+  - {fileID: 867304407}
   - {fileID: 650766516}
   - {fileID: 1217537438}
   - {fileID: 356757657}
