@@ -1058,7 +1058,15 @@ namespace HiddenHarbours.Boats
                     }
                 }
 
-                hull.SetStormRock(responseMultiplier, extraRoll, extraPitch);
+                // THE HARBOUR CALMS THE CANNED ROCK TOO (director, 2026-12-20): while the swell is what moves
+                // her (the dominant train is a swell slot), inside a harbour that keeps only a share of it her
+                // rig's own roll, pitch and heave keep the same share, so she does not roll in water drawn near
+                // flat. Wind chop the harbour does not shelter keeps its rock. Exactly 1 in open water, with no
+                // harbour and in a glass harbour that keeps no share (x·1f): those draw as they always did.
+                var harbourShelter = GameServices.SwellShelter;
+                float harbourRock = dominantIndex >= SwellMath.FirstSlot && harbourShelter.HarbourSwellShare > 0f
+                    ? harbourShelter.HarbourTransmissionAt((Vector2)transform.position) : 1f;
+                hull.SetStormRock(responseMultiplier * harbourRock, extraRoll, extraPitch);
                 hull.SetDisplacedHeaveMeters(rideMeters);
                 RestoreVisual();    // her ROCK is the driver's, in pixels — never this transform
                 ApplyTideOnly();    // …but the TIDE is a world translation, and it is this one's
