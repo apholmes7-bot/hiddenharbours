@@ -44,12 +44,12 @@ namespace HiddenHarbours.App.Editor
         }
 
         /// <summary>The tidal-face fields of a picture hung from a deck lip, cut by its own height map.</summary>
-        internal static string[] HungFaceFields(float lipWorldY, float deckElevation, WharfFenderBaker.FaceArt art) => new[]
+        internal static string[] HungFaceFields(float x, float lipWorldY, float deckElevation, WharfFenderBaker.FaceArt art) => new[]
         {
             "  _lipWorldY: " + F(lipWorldY), "  _lipElevation: " + F(deckElevation),
             "  _ridesTheTide: 1", "  _configured: 1",
             "  _heightTexture: " + TextureRef(art.Height).Yaml,
-            "  _heightDecode: " + Vec3Yaml(art.MinimumLocalZ, art.HeightRange, -deckElevation),
+            "  _heightDecode: " + Vec3Yaml(art.MinimumLocalZ, art.HeightRange, -StPetersWharf.HungFittingDatumMetres(x, deckElevation)),
         };
 
         public static LayerPatch LandingFenders(SceneYaml scene)
@@ -78,7 +78,7 @@ namespace HiddenHarbours.App.Editor
                 DockPut(scene, patch, TransformYaml(tr, go, new Vector2(xs[i], run.LipWorldY), Array.Empty<long>(), fittingsTr.FileId), label + ": Transform");
                 DockPut(scene, patch, SpriteRendererYaml(sr, go, material, sprite, order), label + ": SpriteRenderer");
                 DockPut(scene, patch, MonoBehaviourYaml(face, go, DockScript("TidalFaceWaterline"),
-                    HungFaceFields(run.LipWorldY, run.DeckElevationMetres, art)), label + ": TidalFaceWaterline");
+                    HungFaceFields(xs[i], run.LipWorldY, run.DeckElevationMetres, art)), label + ": TidalFaceWaterline");
                 if (!children.Contains(tr)) children.Add(tr);
             }
             // Every other Fitting_tyre (the kit's lip tyres, or a string the run no longer names) goes.
