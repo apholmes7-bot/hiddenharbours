@@ -198,6 +198,132 @@ namespace HiddenHarbours.Tests.PlayMode
             Flush();
         }
 
+        /// <summary>Diagnosis: what draws the dark patch on the road below the step by day. The close frame at 14:00, then
+        /// every renderer whose bounds hold a point on the patch switched off one at a time, with the patch's mean before
+        /// and after, and the frame saved where switching it off brightens the patch.</summary>
+        [UnityTest, Timeout(Timeout), Explicit("evidence run; by name only")]
+        public IEnumerator Zz_TavernDoorstep_RoadPatchDiagnosis()
+        {
+            yield return Begin();
+            _tavern = Object.FindObjectsByType<BuildingInterior>(FindObjectsSortMode.None)
+                            .FirstOrDefault(b => b.GetComponent<TavernDoor>() != null);
+            Assert.IsNotNull(_tavern, "no tavern in the scene");
+            _door = _tavern.GetComponent<DoorLeaf>();
+            Vector2 doorAt = _tavern.DoorWorld;
+            Vector2 away = doorAt + new Vector2(30f, -20f);
+            yield return Frame(doorAt + CamFromDoor, Hours[0], away, true);
+            yield return Camera(doorAt + CloseFromDoor, CloseLens);
+            yield return Hold(30);
+            SaveFrame(Path.Combine(_dir, "patch_1400_all.png"));
+            double inside = PatchMean(true), outside = PatchMean(false), band = BandMean();
+            Note(string.Format(CultureInfo.InvariantCulture, "door {0}; patch mean {1:0.0}, road beside it {2:0.0}, grass band before the wall {3:0.0}",
+                Pt(doorAt), inside, outside, band));
+            // Every renderer near the door, not only those over the patch: a shadow drawn by a shader that moves its
+            // caster's picture keeps the caster's bounds.
+            var near = new Bounds(new Vector3(doorAt.x, doorAt.y - 1f, 0f), new Vector3(12f, 12f, 1000f));
+            var hits = Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None)
+                             .Where(r => r.enabled && r.gameObject.activeInHierarchy && !r.forceRenderingOff)
+                             .Where(r => r.bounds.Intersects(near) && !(_walker != null && r.transform.IsChildOf(_walker.transform)) &&
+                                         !(_player != null && r.transform.IsChildOf(_player.transform)))
+                             .ToList();
+            Note($"{hits.Count} renderer(s) within 6 m of {Pt(doorAt + Vector2.down)}");
+            int saved = 0;
+            foreach (Renderer r in hits)
+            {
+                Material m = r.sharedMaterial;
+                string what = string.Format(CultureInfo.InvariantCulture,
+                    "'{0}' {1} layer {2}/{3} mat '{4}' shader '{5}' bounds {6}..{7}",
+                    PathOf(r.transform), r.GetType().Name, r.sortingLayerName, r.sortingOrder, m != null ? m.name : "-",
+                    m != null && m.shader != null ? m.shader.name : "-", Pt(r.bounds.min), Pt(r.bounds.max));
+                r.forceRenderingOff = true;
+                yield return Hold(3);
+                Render();
+                double offIn = PatchMean(true), offOut = PatchMean(false);
+                r.forceRenderingOff = false;
+                double offBand = BandMean();
+                Note(string.Format(CultureInfo.InvariantCulture, "{0}: off -> patch {1:0.0} ({2:+0.0;-0.0}), road beside {3:0.0} ({4:+0.0;-0.0}), wall band {5:0.0} ({6:+0.0;-0.0})",
+                    what, offIn, offIn - inside, offOut, offOut - outside, offBand, offBand - band));
+                if ((offIn - inside > 3.0 || offBand - band > 3.0) && saved < 6)
+                {
+                    r.forceRenderingOff = true;
+                    yield return Hold(3);
+                    SaveFrame(Path.Combine(_dir, $"patch_1400_off_{saved++}.png"));
+                    r.forceRenderingOff = false;
+                }
+                yield return Hold(2);
+            }
+            // The sun shadows: a SpriteShadow draws through its own object, which a scene search does not return, so
+            // each one installed on a caster near the door is quieted in turn.
+            var shadows = new List<SpriteShadow>();
+            if (SunCasterInstaller.Instance != null) shadows.AddRange(SunCasterInstaller.Instance.Installed);
+            shadows.AddRange(Object.FindObjectsByType<SpriteShadow>(FindObjectsSortMode.None));
+            foreach (SpriteShadow s in shadows.Where(s => s != null).Distinct())
+            {
+                if (Vector2.Distance(s.transform.position, doorAt) > 8f || !s.IsDrawing) continue;
+                s.Quiet = true;
+                yield return Hold(3);
+                Render();
+                double offIn = PatchMean(true), offBand = BandMean();
+                s.Quiet = false;
+                Note(string.Format(CultureInfo.InvariantCulture, "sun shadow of '{0}' at {1} quiet -> patch {2:0.0} ({3:+0.0;-0.0}), wall band {4:0.0} ({5:+0.0;-0.0})",
+                    PathOf(s.transform), Pt(s.transform.position), offIn, offIn - inside, offBand, offBand - band));
+                if ((offIn - inside > 3.0 || offBand - band > 3.0) && saved < 6)
+                {
+                    s.Quiet = true;
+                    yield return Hold(3);
+                    SaveFrame(Path.Combine(_dir, $"patch_1400_noshadow_{saved++}.png"));
+                    s.Quiet = false;
+                }
+                yield return Hold(2);
+            }
+            foreach (Behaviour system in new Behaviour[]
+                     {
+                         Object.FindFirstObjectByType<LampShadowSystem>(), Object.FindFirstObjectByType<LampPoolSystem>(),
+                         Object.FindFirstObjectByType<CloudShadowSystem>(),
+                     })
+            {
+                if (system == null) continue;
+                system.enabled = false;
+                yield return Hold(10);
+                Render();
+                Note(string.Format(CultureInfo.InvariantCulture, "system {0} off -> patch {1:0.0}, road beside {2:0.0}",
+                    system.GetType().Name, PatchMean(true), PatchMean(false)));
+                system.enabled = true;
+                yield return Hold(10);
+            }
+            Flush();
+        }
+
+        /// <summary>The close frame's mean brightness on the dark patch below the step (screen x 830..1060, y 800..930 from
+        /// the top) or on the road east of the lamp post (x 1260..1460, same rows).</summary>
+        double PatchMean(bool onPatch)
+        {
+            int w = _rt.width, h = _rt.height, x0 = onPatch ? 830 : 1260, x1 = onPatch ? 1060 : 1460;
+            double sum = 0; int n = 0;
+            for (int y = 800; y < 930; y++)
+                for (int x = x0; x < x1; x++)
+                {
+                    Color32 p = _pixels[(h - 1 - y) * w + x];
+                    sum += (p.r + p.g + p.b) / 3.0; n++;
+                }
+            return sum / n;
+        }
+
+        /// <summary>The close frame's mean brightness on the grass before the front wall west of the step (screen x 300..700,
+        /// y 470..600 from the top).</summary>
+        double BandMean()
+        {
+            int w = _rt.width, h = _rt.height;
+            double sum = 0; int n = 0;
+            for (int y = 470; y < 600; y++)
+                for (int x = 300; x < 700; x++)
+                {
+                    Color32 p = _pixels[(h - 1 - y) * w + x];
+                    sum += (p.r + p.g + p.b) / 3.0; n++;
+                }
+            return sum / n;
+        }
+
         static string PathOf(Transform t) => t.parent == null ? t.name : PathOf(t.parent) + "/" + t.name;
 
         void Probe(string what, bool save = true)

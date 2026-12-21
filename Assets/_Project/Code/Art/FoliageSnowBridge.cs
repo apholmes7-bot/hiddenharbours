@@ -258,6 +258,7 @@ namespace HiddenHarbours.Art
         private static void SetCover(float cover)
         {
             Shader.SetGlobalFloat(CoverageId, cover);
+            PlantYear.Apply();
             if (Application.isPlaying && (cover > 0f) != _snowing)
             {
                 if (cover <= 0f) RestoreSurfaceMaterials();

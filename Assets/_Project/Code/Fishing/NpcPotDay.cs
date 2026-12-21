@@ -585,9 +585,8 @@ namespace HiddenHarbours.Fishing
             {
                 // Come alongside: off her last leg with her way on, round on her turning circle, a straight run
                 // parallel to the wharf face while she sheds her way, stopped at the berth on its heading.
-                cursor.Steer(segments, def, SquareUp(def), def.BerthHeadingDegrees, def.AlongsideRunMeters,
-                             def.PassageHome.Length > 0 ? def.HarbourSpeed : 0f, 0f, NpcPotBoatStage.PassageHome);
-                CloseTheFace(def, segments, ref cursor, NpcPotBoatStage.PassageHome);
+                ComeOntoTheBerth(def, segments, ref cursor, def.PassageHome.Length > 0 ? def.HarbourSpeed : 0f,
+                                 NpcPotBoatStage.PassageHome);
             }
             else
             {
@@ -627,8 +626,43 @@ namespace HiddenHarbours.Fishing
             }
             bool toBerth = (to - def.BerthPosition).sqrMagnitude < AsternLineToleranceMeters * AsternLineToleranceMeters
                            && Mathf.Abs(Mathf.DeltaAngle(toHeading, def.BerthHeadingDegrees)) < AsternHeadingToleranceDegrees;
-            cursor.Steer(segments, def, toBerth ? SquareUp(def) : to, toHeading, def.AlongsideRunMeters, 0f, 0f, NpcPotBoatStage.Harbour);
-            if (toBerth) CloseTheFace(def, segments, ref cursor, NpcPotBoatStage.Harbour);
+            if (toBerth) ComeOntoTheBerth(def, segments, ref cursor, 0f, NpcPotBoatStage.Harbour);
+            else cursor.Steer(segments, def, to, toHeading, def.AlongsideRunMeters, 0f, 0f, NpcPotBoatStage.Harbour);
+        }
+
+        /// <summary>
+        /// Onto her berth from wherever she is, as she is steered (<see cref="NpcPotDayDef.HelmsAlongside"/>). With an
+        /// approach angle (<see cref="NpcPotDayDef.AlongsideApproachDegrees"/>) she comes in under way on a line
+        /// angled in toward the face, sheds her way to stop with her stem at the berth's stem, and swings her stern
+        /// in about it (<see cref="Cursor.SwingIn"/>). Without one she squares up off the face and closes it
+        /// sideways (<see cref="CloseTheFace"/>), as before.
+        /// </summary>
+        private static void ComeOntoTheBerth(NpcPotDayDef def, List<Segment> segments, ref Cursor cursor, float startSpeed,
+                                             NpcPotBoatStage stage)
+        {
+            if (def.AlongsideApproachDegrees > 0f)
+            {
+                SwingStart(def, out Vector2 at, out float heading);
+                cursor.Steer(segments, def, at, heading, def.AlongsideRunMeters, startSpeed, 0f, stage);
+                cursor.SwingIn(segments, def, def.BerthPosition, def.BerthHeadingDegrees, stage);
+                return;
+            }
+            cursor.Steer(segments, def, SquareUp(def), def.BerthHeadingDegrees, def.AlongsideRunMeters, startSpeed, 0f, stage);
+            CloseTheFace(def, segments, ref cursor, stage);
+        }
+
+        /// <summary>The point she swings her stern in about: <see cref="NpcPotDayDef.AlongsideSwingPivotMeters"/>
+        /// ahead of her middle on her centreline, at her berth.</summary>
+        public static Vector2 SwingPivot(NpcPotDayDef def)
+            => def.BerthPosition + Along(def.BerthHeadingDegrees) * def.AlongsideSwingPivotMeters;
+
+        /// <summary>Where she stops on her angled approach, and her heading there: her bow turned in toward the
+        /// face (to starboard of the berth's heading) by <see cref="NpcPotDayDef.AlongsideApproachDegrees"/>, her
+        /// stem on the swing pivot, so the swing about it lays her exactly on her berth.</summary>
+        public static void SwingStart(NpcPotDayDef def, out Vector2 position, out float headingDegrees)
+        {
+            headingDegrees = Mathf.Repeat(def.BerthHeadingDegrees + def.AlongsideApproachDegrees, 360f);
+            position = SwingPivot(def) - Along(headingDegrees) * def.AlongsideSwingPivotMeters;
         }
 
         /// <summary>Where she squares up off her berth before closing the face: <see cref="NpcPotDayDef.AlongsideStandoffMeters"/>
@@ -936,6 +970,28 @@ namespace HiddenHarbours.Fishing
                 Lay(into, pieces, def, Mathf.Max(0.05f, def.AsternSpeed), 0f, 0f, stage, astern: false,
                     bowOffset: Mathf.DeltaAngle(track, Heading));
                 Position = to;
+            }
+
+            /// <summary>
+            /// From rest to rest, her bow angled in toward the face, she swings her stern in about her stem (a point
+            /// <see cref="NpcPotDayDef.AlongsideSwingPivotMeters"/> ahead of her middle) until she lies on
+            /// <paramref name="toHeading"/> at <paramref name="to"/>. Her middle runs an arc about that point, so her
+            /// heading turns with it, one degree per <c>pivot * pi / 180</c> metres; the stem holds its place. Her
+            /// middle gathers and sheds way at <see cref="NpcPotDayDef.AsternSpeed"/>, as a short burst on the wheel.
+            /// </summary>
+            public void SwingIn(List<Segment> into, NpcPotDayDef def, Vector2 to, float toHeading, NpcPotBoatStage stage)
+            {
+                float pivot = Mathf.Max(0.01f, def.AlongsideSwingPivotMeters);
+                float turn = Mathf.DeltaAngle(Heading, toHeading);       // negative: her bow comes back to port
+                float length = pivot * Mathf.Abs(turn) * Mathf.Deg2Rad;
+                if (length < 1e-3f) { Position = to; Heading = Mathf.Repeat(toHeading, 360f); return; }
+                // Her middle moves square to her heading, toward the side her stern swings to.
+                float side = turn < 0f ? 90f : -90f;
+                float perMeter = Mathf.Sign(turn) * Mathf.Rad2Deg / pivot;
+                var pieces = new List<NpcHelmPiece>(1) { new NpcHelmPiece(Position, Heading + side, length, perMeter) };
+                Lay(into, pieces, def, Mathf.Max(0.05f, def.AsternSpeed), 0f, 0f, stage, astern: false, bowOffset: -side);
+                Position = to;
+                Heading = Mathf.Repeat(toHeading, 360f);
             }
 
             /// <summary>Lays a track of pieces as segments of constant acceleration: from

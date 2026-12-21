@@ -154,6 +154,8 @@ namespace HiddenHarbours.Art
 
         // At work (ADR 0053 §10): the tool of this frame's work, and the driver that holds it in her hand.
         private HeldPropMeshDef _workProp;
+        private int _previousDigFrame = -1;
+        private bool _releaseDirt;
         private bool _workInBeat;   // this frame's tool is a beat's (its clip may step him round with no tool track)
         private FigureHeldPropMesh _heldProp;
 
@@ -354,8 +356,16 @@ namespace HiddenHarbours.Art
         {
             _workProp = null;
             _workInBeat = false;
+            _releaseDirt = false;
             PoseStand(stand, aboard);
             SettleHeldProp();
+            if (_releaseDirt && WorkPropDrawn)
+            {
+                _heldProp.Renderer.TipOverGround(out Vector2 ground, out float lift);
+                Vector2 direction = IsoGround.ToGround(ground - (Vector2)transform.position).normalized;
+                // Only the visual toss. A player impact would create a second, session-only hole.
+                EventBus.Publish(new JuiceMomentCue(JuiceMoment.DigToss, ground, 0f, lift, direction));
+            }
             SettleClipProps(stand);
             // Her shadow and foliage outline take the shape the mesh is drawn in (the player's rule).
             // Aboard, the figure stands on her deck away from the body at her pivot: its shadow is cast from
@@ -652,8 +662,8 @@ namespace HiddenHarbours.Art
             _ashoreFigure.SetAshoreYaw(yaw);
             // A seated villager on furniture a touch above her clips' seat is drawn up by it; 0 for every other stand.
             _ashoreFigure.SetAshoreLiftPx(stand is ICharacterFigureLiftStand lift ? lift.FigureLiftPx : 0f);
-            // A villager at a counter her walk cannot reach (the keeper behind the bar) is drawn a step ahead to it.
-            _ashoreFigure.SetAshoreStepMetres(stand is ICharacterFigureStepStand step ? step.FigureStepMetres : 0f);
+            // Her station defines the ground offset independently of her current turn.
+            _ashoreFigure.SetAshoreGroundStep(stand is ICharacterFigureStepStand step ? step.FigureStepMetres : Vector2.zero);
 
             // Her life, by the aboard rules: the blink her one key seeds, and a look at the player nearby.
             // Idle fidgets only while she stands at the plain idle: never on a driven move, at work or in a beat.
@@ -684,6 +694,14 @@ namespace HiddenHarbours.Art
                 return;
             }
             AshoreYawDegrees = yaw;
+            if (working && stateKey == "dig" && _workProp != null)
+            {
+                int release = DugHoleSettings.Current.NpcTossFrame;
+                _releaseDirt = _previousDigFrame < 0 ? frame == release
+                    : ClipContacts.Crossed(_previousDigFrame, frame, release, clip.FrameCount);
+                _previousDigFrame = frame;
+            }
+            else _previousDigFrame = -1;
             // Her footfalls, on the frames this figure plants a foot (a driven move scrubs the same clip, so its
             // plants follow the drawn feet too).
             _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Villager,
@@ -869,6 +887,7 @@ namespace HiddenHarbours.Art
             _life.EndIdle();
             _feet.Reset();   // the sheet takes the feet over from here
             _contacts.Reset();
+            _previousDigFrame = -1;
             RestoreSprite();
             if (_ashoreFigure != null) _ashoreFigure.Visible = false;
             StandDownAboard();

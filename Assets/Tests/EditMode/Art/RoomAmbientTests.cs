@@ -227,6 +227,33 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void FigureOptionsDefaultToWarmFillAndFollowTheLampGate()
+        {
+            var profile = Resources.Load<LampShadowProfile>("LampShadowProfile");
+            Assert.AreEqual(LampShadowProfile.FigureLook.WarmFill, profile.RoomFigures);
+            var trial = Object.Instantiate(profile);
+            try
+            {
+                trial.RoomFigures = LampShadowProfile.FigureLook.Now;
+                Assert.AreEqual(Vector4.zero, RoomAmbient.FigureLight(trial, 1f));
+                trial.RoomFigures = LampShadowProfile.FigureLook.RoomPools;
+                Assert.AreEqual(new Vector4(0, 0, 0, 1), RoomAmbient.FigureLight(trial, 1f));
+                trial.RoomFigures = LampShadowProfile.FigureLook.WarmFill;
+                Vector4 fill = RoomAmbient.FigureLight(trial, 0.5f);
+                Assert.AreEqual(0.5f, fill.w);
+                Assert.Greater(fill.x, fill.y);
+                Assert.Greater(fill.y, fill.z);
+                Assert.Greater(fill.z, 0f);
+                trial.RoomFigures = LampShadowProfile.FigureLook.Stage;
+                Assert.AreEqual(fill, RoomAmbient.FigureLight(trial, 0.5f));
+                Assert.AreEqual(Vector4.zero, RoomAmbient.FigureLight(trial, 0f));
+                Assert.Greater(trial.StageLift.x, trial.StageLift.y);
+                Assert.Greater(trial.StageLift.y, trial.StageLift.z);
+            }
+            finally { Object.DestroyImmediate(trial); }
+        }
+
+        [Test]
         public void TheShaderAndMaterialShip()
         {
             Assert.IsNotNull(Shader.Find("HiddenHarbours/RoomAmbient"), "the shader compiles and is found");
