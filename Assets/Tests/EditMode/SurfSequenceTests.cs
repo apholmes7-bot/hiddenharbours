@@ -56,7 +56,8 @@ namespace HiddenHarbours.Tests.EditMode
         // Vary sheltered water colour only. No change to the drawn edge, tide or bore.
         // Share displaced colour on the shown art grid. Native hull depth, both clip gates and bore paths unchanged.
         // One shared colour entry point, with the interior mask on the native pass only.
-        const string BaseWaterHash = "cc226cea0321f88e2ac1be7d20e8f69880ac0e95243cc5f2672b8e991eeb92dc";
+        // Break up visible breaker colour and residue after tone rounding. No change to the march, front or clocks.
+        const string BaseWaterHash = "2b0103de4918657a8c31573606a4e3675c6061692ed4b7dd994c1da7bbfd581e";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull
@@ -578,6 +579,7 @@ namespace HiddenHarbours.Tests.EditMode
                                  "    - _HullBreak: {r: 1.1, g: 0.72, b: 1.3, a: 0.48}\n",
                                  "    - _SlowBow: {r: 0.36, g: 1.65, b: 0.115, a: 0.34}\n",
                                  "    - _ShelteredGrain: {r: 0.19, g: 0.66, b: 3.4, a: 0.36}\n",
+                                 "    - _SurfRafts: {r: 1.72, g: 0.22, b: 0.17, a: 0.86}\n",
                                  "    - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}\n",
                                  "    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}\n",
                                  "    - _SurfArrivalCover: 0.47\n",

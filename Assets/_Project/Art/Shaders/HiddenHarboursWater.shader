@@ -556,6 +556,7 @@ Shader "HiddenHarbours/Water"
         _SurfJoin          ("Surf joins: x shore reach m, y freshness variation, z deposit share, w lip overlap", Vector) = (0, 0, 0, 0)
         _SurfOverlap       ("Surf overlap: x trailing cut (0 off), y start behind lip, z full cut behind lip, w freshness recovery", Vector) = (0, 0, 0, 0)
         _SurfContrast      ("Beach surf: x deposit cut (0 off), y thin share, z crest cap, w front tear relief", Vector) = (0, 0, 0, 0)
+        _SurfRafts ("Beach foam: spacing m, warp, torn margin, opening strength", Vector) = (0,0,0,0)
         _SurfUndertone ("Beach foam: x opening cut, y extra cut behind lip, z feather, w drain mix", Vector) = (0,0,0,0)
         _SurfArrivalCover  ("Incoming beach foam: minimum tone in the crest and new wash (0 off)", Range(0,1)) = 0
         _SurfBank          ("Bank foam: x seaward reach m (0 = off), y clear depth m, z lip width share, w lip and left foam cut", Vector) = (0, 0, 0, 0)
@@ -2272,7 +2273,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SurfOverlap;
                 float4 _SurfContrast;
                 float  _SurfArrivalCover;
-                float4 _SurfUndertone;
+                float4 _SurfUndertone, _SurfRafts;
                 float4 _SurfBank;
                 float4 _WashBend;
                 float4 _WashHighWater;
@@ -9162,6 +9163,26 @@ Shader "HiddenHarbours/Water"
                 // never depth/clip()/the deep tint/_WaterLevel/the height read/the sim (P1 integrity,
                 // CLAUDE.md rule 5). _EnvelopeBandStrength = 0 is an EXACT passthrough (today's look).
                 float bay = BayerWorld(worldXY);   // ONE world-locked dither read; the caps below reuse it
+                // Broad rafts of churn break apart across the front. Give them finite
+                // extent in BOTH axes so turning a corner cannot expose a continuous stripe.
+                // Warp the seams with the same evolving water as the smaller openings.
+                // Only the drawn foam is affected. Keep the swash and bore clocks separate.
+                float raftKeep = 1.0;
+                [branch] if (_SurfRafts.x > 0.0 && surfShoreX > _SurfJoin.x && surfBank <= 0.0
+                    && (surfBreaking > 0.002 || drainRim) && surfLook > 0.0 && _WashDrainPatches.y > 0.0)
+                {
+                    float2 q = worldXY / _SurfRafts.x;
+                    float2 axis = normalize(float2(1.0, sqrt(2.0)));
+                    float2 uv = float2(dot(q, axis), dot(q, float2(-axis.y, axis.x)));
+                    float2 bend = float2(FoamValueNoise(q), FoamValueNoise(float2(-q.y, q.x)));
+                    uv += _SurfRafts.y * (bend * 2.0 - 1.0 + (drainField - 0.5));
+                    float2 edge = 0.5 - abs(frac(uv) - 0.5);
+                    float margin = max(_SurfRafts.z, 1e-4);
+                    float gaps = 1.0 - smoothstep(0.0, margin, min(edge.x, edge.y));
+                    float afloat = saturate((surfShoreX - _SurfJoin.x) / max(_SurfJoin.x, 1e-3));
+                    raftKeep -= gaps * afloat * surfLook * saturate(_SurfRafts.w);
+                }
+
                 float sheetBay = FoamSheetBandDither(worldXY, bay);   // the one foam sheet's band edges
                 if (_EnvelopeBandStrength > 0.001 && trainsLive && swellReadGate > 0.001)
                 {
@@ -9964,7 +9985,7 @@ Shader "HiddenHarbours/Water"
                             washCapScale = max(washCapScale, saturate(_SurfContrast.z / max(washHeaviest, 1e-4)));
                     }
                     // v8: the shore surf in the water wears the same cap, so the sea reads through its foam too.
-                    col.rgb = lerp(washUnder, col.rgb, lerp(1.0, washCapScale, max(washBeach, shoreSurf)));
+                    col.rgb = lerp(washUnder, col.rgb, raftKeep * lerp(1.0, washCapScale, max(washBeach, shoreSurf)));
                     surfJoinLip = lip * _SurfLipColor.a * lerp(1.0, washCapScale, max(washBeach, shoreSurf));
                 }
                 // THE WASH'S LEADING LINE: the one foam stroke on the run-up's edge, in the fringe's colour.
@@ -10535,6 +10556,8 @@ Shader "HiddenHarbours/Water"
                         float topUp = saturate((wakeFoam - surfJoinLip) / max(1.0 - surfJoinLip, 1e-3));
                         wakeFoam = lerp(wakeFoam, topUp, saturate(_SurfJoin.w) * residueLook);
                     }
+                    // The deposited layer must not fill the same gaps back in.
+                    if (joinResidue || drainRim) wakeFoam *= raftKeep;
                 }
                 if (wakeFoam > 0.001)
                 {
