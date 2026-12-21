@@ -155,17 +155,24 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (string id in new[] { "front.aframe_open", "front.aframe_closed" })
                 Assert.That(front.Pieces.Single(p => p.Id == id).ByKeepersHand, Is.True, id + " is turned by her hand");
 
-            var boards = routine.Entries.Where(e => e.Doing is NpcStoreBoardActivityDef)
-                                .Select(e => (NpcStoreBoardActivityDef)e.Doing).ToArray();
+            // Since 2026-12-20 the board turns inside her acted opening and closing (the goods carried out and in).
+            var boards = routine.Entries.Where(e => e.Doing is NpcChoreographyActivityDef c && c.StoreFrontId == front.Id)
+                                .Select(e => (NpcChoreographyActivityDef)e.Doing).ToArray();
             Assert.That(boards.Count(b => b.TurnsToOpen), Is.EqualTo(1), "one turn to OPEN a day");
             Assert.That(boards.Count(b => !b.TurnsToOpen), Is.EqualTo(1), "one turn to CLOSED a day");
-            Assert.That(boards.All(b => b.StoreFrontId == front.Id), Is.True, "each turns this front's board");
-            foreach (RoutineEntry e in routine.Entries.Where(e => e.Doing is NpcStoreBoardActivityDef))
+            foreach (NpcChoreographyActivityDef b in boards)
+            {
+                string board = b.TurnsToOpen ? "front.aframe_open" : "front.aframe_closed";
+                int turns = new[] { b.Opening, b.Loop, b.Closing }.SelectMany(l => l)
+                                .Count(st => st.Action == ChoreoPieceAction.Turn && st.Piece == board);
+                Assert.That(turns, Is.EqualTo(1), b.Id + " turns " + board + " once");
+            }
+            foreach (RoutineEntry e in routine.Entries.Where(e => e.Doing is NpcChoreographyActivityDef))
             {
                 Assert.That(e.StationId, Is.EqualTo(StPetersRoutines.StationStoreCounter), "from her counter");
                 Assert.That(e.Uninterruptible, Is.True, "a timed beat: she does not stop halfway to talk");
             }
-            RoutineEntry morning = routine.Entries.First(e => e.Doing is NpcStoreBoardActivityDef b && b.TurnsToOpen);
+            RoutineEntry morning = routine.Entries.First(e => e.Doing is NpcChoreographyActivityDef b && b.TurnsToOpen);
             Assert.That(morning.StartHour, Is.EqualTo(front.OpensHour).Within(1e-4f), "she comes out at opening");
         }
 

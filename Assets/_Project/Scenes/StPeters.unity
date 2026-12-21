@@ -91313,6 +91313,12 @@ MonoBehaviour:
     Interior: {fileID: 0}
     LaneNodeName: green
     Why: standing on the green, a fifth place beyond the first - room for one more in the evening
+  - Id: station.st_peters.flats_dig_b
+    Position: {x: -57.7, y: -3.5}
+    StandHeadingDegrees: 285
+    Interior: {fileID: 0}
+    LaneNodeName: flats_head
+    Why: "two strides east of Junior's digging, on the inland side of the same sand, looking out past him to the bar - where his father digs beside him for part of the afternoon tide"
 --- !u!1 &1748750597
 GameObject:
   m_ObjectHideFlags: 0
