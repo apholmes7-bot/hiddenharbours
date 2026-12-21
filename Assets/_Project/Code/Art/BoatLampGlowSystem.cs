@@ -34,7 +34,7 @@ namespace HiddenHarbours.Art
         /// <summary>The most lamps the overlay reads: the shader's HH_BOAT_GLOW_MAX.</summary>
         public const int MaxLamps = 16;
 
-        private const float CycleActiveLuminance = 0.001f;
+        internal const float CycleActiveLuminance = 0.001f;
 
         private static readonly int IdCount  = Shader.PropertyToID("_HHBoatGlowCount");
         private static readonly int IdPlane  = Shader.PropertyToID("_HHBoatGlowPlane");
