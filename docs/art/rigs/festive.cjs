@@ -19,13 +19,14 @@ function hash(key) {
 }
 function fixture(host,slot,at,draw,until,face=-1) {
   const indoor=!['green','shell','boat'].includes(slot);
-  let pixels=[], glow=[], seed=hash(host);
+  let pixels=[], bulbs=[], glow=[], seed=hash(host);
   const point=(x,y,c,a=255,layer=pixels)=>layer.push([Math.round(x),Math.round(y),c,a]);
   function disc(x,y,r,c,a=255,layer=pixels) {
     for(let i=-Math.floor(r);i<=r;i++) for(let j=-Math.floor(r);j<=r;j++)
       if(i*i+j*j<=r*r) point(x+i,y+j,c,a,layer);
   }
   function bulb(x,y,c,small=false) {
+    if(slot==='boat') bulbs.push({x:Math.round(x)+.5,y:Math.round(y)+.5,rgb:c});
     const r=small?1:1.5;
     disc(x,y,r+.5,0x263636);
     disc(x,y,r,c);
@@ -104,7 +105,7 @@ function fixture(host,slot,at,draw,until,face=-1) {
     for(let [x,y,c,a] of list)atlas.writeUInt32BE(c*256+a,4*(left+offset+x-x0+size*(top+h-1-y+y0)));
   }
   write(pixels,0);write(glow,w+2);
-  pieces.push({host,slot,face,footX:at[0],footY:at[1],x0,y0,x:left,y:size-top-h,w,h,
+  pieces.push({host,slot,...(bulbs.length?{bulbs}:{}),face,footX:at[0],footY:at[1],x0,y0,x:left,y:size-top-h,w,h,
     gain:indoor ? .09 : 1.65,lit:!!glow.length,until:until??(22.5+(seed%6)/4)});
   left+=width;shelf=Math.max(shelf,h+2);
 }
@@ -186,7 +187,7 @@ for(const [key,at] of [
   fixture(key,'tree',at,({tree})=>tree('sapling',1,1),end,home.face);
 }
 
-png.write(root+'/Art/Foliage/Festive.png',size,size,atlas);
+if(!process.argv.includes('--layout-only')) png.write(root+'/Art/Foliage/Festive.png',size,size,atlas);
 fs.writeFileSync(root+'/Data/Config/Festive.json',JSON.stringify({
   region:'StPeters',ppu:32,strength:1.25,pieces
 },null,2)+'\n');

@@ -64,19 +64,29 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
-        public void ReflectedLineMeetsBothMirroredHooksAndReversesTheSag()
+        public void EveryBulbAndPaneCastsAColumnAcrossItsWaterline()
         {
             var config = AssetDatabase.LoadAssetAtPath<GameConfig>(Path);
-            Assert.GreaterOrEqual(config.FestiveMaterial.FindPass("HHFestiveLine"), 0);
-            var mast = new Vector2(12, 7);
-            var rail = new Vector2(16, 4);
-            var reflectedMast = new Vector2(12, -5);
-            var reflectedRail = new Vector2(16, -1);
-            FestiveLights.MirrorRows(mast, rail, reflectedMast, reflectedRail, out var x, out var y);
-            Vector2 Image(Vector2 p) => new Vector2(x.x*p.x + x.y*p.y + x.z, y.x*p.x + y.y*p.y + y.z);
-            Assert.Less(Vector2.Distance(Image(mast), reflectedMast), .0001f);
-            Assert.Less(Vector2.Distance(Image(rail), reflectedRail), .0001f);
-            Assert.Less(x.x*y.y - x.y*y.x, 0);
+            var layout = JsonUtility.FromJson<FestiveLights.Layout>(config.FestiveLayout.text);
+            var line = System.Array.Find(layout.pieces, p => p.slot == "boat");
+            Assert.AreEqual(9, line.bulbs.Length);
+            using var lights = new HullMeshReflection.Emission();
+            foreach (var bulb in line.bulbs)
+            {
+                Assert.Positive(bulb.rgb);
+                lights.Streak(new Vector3(bulb.x, bulb.y) / layout.ppu, 0, 0, bulb.Tint.linear);
+            }
+            lights.Streak(Vector3.up, 0, 1, Color.yellow);
+            var positions = lights.Upload().vertices;
+            Assert.AreEqual(10, lights.Count);
+            for (int i = 0; i < lights.Count; ++i)
+            {
+                int v = 4 * i;
+                float x = i == 9 ? 0 : line.bulbs[i].x / layout.ppu;
+                Assert.AreEqual(x, (positions[v].x + positions[v + 1].x) * .5f, .0001f);
+                Assert.Less(positions[v].y, 0);
+                Assert.Greater(positions[v + 2].y, 0);
+            }
         }
 
         [Test]

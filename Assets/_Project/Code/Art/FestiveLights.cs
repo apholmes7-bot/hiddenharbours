@@ -21,6 +21,14 @@ namespace HiddenHarbours.Art
         }
 
         [Serializable]
+        public struct Bulb
+        {
+            public float x, y;
+            public int rgb;
+            public Color Tint => new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255);
+        }
+
+        [Serializable]
         public sealed class Piece
         {
             public string host, slot;
@@ -28,11 +36,12 @@ namespace HiddenHarbours.Art
             public bool lit;
             // Local sockets on the posed mesh, and matching atlas points in art pixels.
             public Vector3 mast, rail;
+            public Bulb[] bulbs;
             public Vector2 from, to;
             public float until, gain;
         }
 
-        sealed class Mount
+        sealed class Mount : HullMeshReflection.ILightSource
         {
             public GameObject Root;
             public SpriteRenderer Trim, Light, Surface;
@@ -42,11 +51,30 @@ namespace HiddenHarbours.Art
             public SortingGroup Group;
             public Sprite BaseSprite, GlowSprite;
             public bool Showing;
+            public float Ppu;
+            public float Emission;
+
+            public void CollectLights(HullMeshReflection.Emission batch, IsoFacetHullRenderer hull,
+                                      Matrix4x4 pose, Matrix4x4 project, float luma)
+            {
+                if (!Light || !Light.enabled || !Light.gameObject.activeInHierarchy || Line.bulbs == null || Emission <= 0) return;
+                // The sprite follows the projected sockets, including sag. Its depth
+                // runs from mast to rail, independently of the decal's rotation.
+                var rig = Line;
+                foreach (var bulb in rig.bulbs)
+                {
+                    var pixel = new Vector2(bulb.x, bulb.y);
+                    var source = Root.transform.TransformPoint(pixel / Ppu);
+                    float t = Mathf.InverseLerp(rig.from.x, rig.to.x, pixel.x);
+                    var socket = Vector3.Lerp(rig.mast, rig.rail, t);
+                    float foot = (pose.MultiplyPoint3x4(socket).y + project.MultiplyPoint3x4(socket).y) * .5f;
+                    batch.Streak(source, Mathf.Min(foot, hull.PosedMesh.position.y),
+                        GlassLook.Current.NavStreak.WidthMetres, bulb.Tint.linear * (Emission * GlassLook.Current.NavStreak.Strength));
+                }
+            }
         }
 
         readonly List<Mount> _mounts = new();
-        static readonly int MirrorX = Shader.PropertyToID("_LineMirrorX");
-        static readonly int MirrorY = Shader.PropertyToID("_LineMirrorY");
         static readonly int Tint = Shader.PropertyToID("_DayNightTint");
         static readonly int Colour = Shader.PropertyToID("_Color");
         MaterialPropertyBlock _block;
@@ -54,7 +82,6 @@ namespace HiddenHarbours.Art
         Color _lastTint;
         float _threshold, _softness;
         bool _built;
-        internal static int LitLines { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Install()
@@ -120,7 +147,6 @@ namespace HiddenHarbours.Art
                     {
                         Vector3 a = pose.TransformPoint(m.Line.mast);
                         Vector3 b = pose.TransformPoint(m.Line.rail);
-                        if (m.Light) MirrorLine(m, a, b);
                         a.z = b.z = m.Hull.transform.position.z;
                         AttachLine(m.Root.transform, a, b, m.Line.from / _layout.ppu, m.Line.to / _layout.ppu);
                         m.Group.sortingOrder = FootOrder(m.Hull.transform.position.y);
@@ -129,22 +155,17 @@ namespace HiddenHarbours.Art
                 if (visible != m.Root.activeSelf) m.Root.SetActive(visible);
                 if (!m.Light) continue;
                 bool lit = visible && (m.Line != null || InEvening(hour, m.Until)) && emission.maxColorComponent > 0;
-                if (m.Showing != lit)
-                {
-                    if (m.Line != null) LitLines += lit ? 1 : -1;
-                    m.Light.enabled = lit;
-                }
+                if (m.Showing != lit) m.Light.enabled = lit;
                 if (lit && (!m.Showing || changed))
                 {
                     m.Light.GetPropertyBlock(_block);
                     var colour = emission * m.Gain;
+                    // The mirror pass compensates for the tint itself.
                     if (m.Line != null)
                     {
-                        // Match the actual linear multiply in the overlay material.
-                        // The night gate still reads the same published sky as every other light.
-                        float gate = LightMath.NightGateWithFallback(LightMath.Luminance(tint),
-                            _threshold, _softness, true, 0);
-                        colour = LightMath.CompensateForDayNightTint(Color.white * (_layout.strength * m.Gain * gate),
+                        m.Emission = _layout.strength * m.Gain * LightMath.NightGateWithFallback(
+                            LightMath.Luminance(tint), _threshold, _softness, true, 0);
+                        colour = LightMath.CompensateForDayNightTint(Color.white * m.Emission,
                             tint.linear, LightMath.DayNightCompensationMinChannel);
                     }
                     colour.a = 1;
@@ -163,34 +184,6 @@ namespace HiddenHarbours.Art
             Quaternion rotation = Quaternion.FromToRotation(run, rail - mast);
             line.localScale = Vector3.one * scale;
             line.SetPositionAndRotation(mast - rotation * ((Vector3)from * scale), rotation);
-        }
-
-        // The two sockets have different depths. Project both through the hull mirror,
-        // then map the decal onto that run, reversing the perpendicular for the sag.
-        void MirrorLine(Mount mount, Vector3 a, Vector3 b)
-        {
-            var hull = mount.Hull;
-            var mirror = IsoFacetMath.HullReflectionMatrix(hull.PosedMesh.position,
-                hull.ReflectionElevation, HullMeshReflection.Waterline(hull));
-            Vector2 ma = mirror.MultiplyPoint3x4(a);
-            Vector2 mb = mirror.MultiplyPoint3x4(b);
-            MirrorRows(a, b, ma, mb, out Vector4 rowX, out Vector4 rowY);
-            mount.Light.GetPropertyBlock(_block);
-            _block.SetVector(MirrorX, rowX);
-            _block.SetVector(MirrorY, rowY);
-            mount.Light.SetPropertyBlock(_block);
-        }
-
-        internal static void MirrorRows(Vector2 a, Vector2 b, Vector2 ma, Vector2 mb,
-                                        out Vector4 rowX, out Vector4 rowY)
-        {
-            Vector2 run = b - a;
-            Vector2 image = mb - ma;
-            float inv = 1f / Mathf.Max(run.sqrMagnitude, Mathf.Epsilon);
-            float x = (run.x * image.x - run.y * image.y) * inv;
-            float y = (run.x * image.y + run.y * image.x) * inv;
-            rowX = new Vector4(x, y, ma.x - x * a.x - y * a.y, 1);
-            rowY = new Vector4(y, -x, ma.y - y * a.x + x * a.y, 1);
         }
 
         void Build(GameConfig config)
@@ -250,7 +243,11 @@ namespace HiddenHarbours.Art
                 {
                     mount.Light = Layer(true);
                     mount.Light.enabled = false;
-                    if (hull) mount.Light.gameObject.AddComponent<ReflectiveObject>();
+                    if (hull)
+                    {
+                        mount.Ppu = _layout.ppu;
+                        hull.DecorativeLights = mount;
+                    }
                     mount.GlowSprite = mount.Light.sprite;
                 }
                 _mounts.Add(mount);
@@ -281,7 +278,7 @@ namespace HiddenHarbours.Art
         {
             foreach (var m in _mounts)
             {
-                if (m.Line != null && m.Showing) LitLines--;
+                if (m.Hull && ReferenceEquals(m.Hull.DecorativeLights, m)) m.Hull.DecorativeLights = null;
                 Destroy(m.BaseSprite);
                 if (m.GlowSprite) Destroy(m.GlowSprite);
                 if (m.Root) { m.Root.SetActive(false); Destroy(m.Root); }

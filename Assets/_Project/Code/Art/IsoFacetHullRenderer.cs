@@ -449,6 +449,8 @@ namespace HiddenHarbours.Art
         /// <summary>The id in [1,255] this hull writes into the facet buffer's alpha. 0 = not registered.</summary>
         public int HullId => _hullId;
 
+        internal HullMeshReflection.ILightSource DecorativeLights { get; set; }
+
         /// <summary>
         /// <b>This hull's y→z shear, as the facet shader wants it</b> (ADR 0033): x = the shear
         /// <c>g = cos(elev)(1−sin(elev))/sin(elev)</c> from her OWN bake elevation, y = the world y
