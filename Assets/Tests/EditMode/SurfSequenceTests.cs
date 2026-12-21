@@ -54,7 +54,9 @@ namespace HiddenHarbours.Tests.EditMode
         // Depth step colour, ripple phase and moon facets only. The surf clock is unchanged.
         // Add slow hull contact after the grade. The surf source and control share that path.
         // Vary sheltered water colour only. No change to the drawn edge, tide or bore.
-        const string BaseWaterHash = "ee08ec37b06b76cab64639d0b33766625728a861fbd1ed12d9df7b89aaecb0fe";
+        // Share displaced colour on the shown art grid. Native hull depth, both clip gates and bore paths unchanged.
+        // One shared colour entry point, with the interior mask on the native pass only.
+        const string BaseWaterHash = "cc226cea0321f88e2ac1be7d20e8f69880ac0e95243cc5f2672b8e991eeb92dc";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull

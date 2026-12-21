@@ -115,6 +115,10 @@ namespace HiddenHarbours.Art
         /// <summary>How many displaced surfaces are live and toggled on. The feature's cheap gate.</summary>
         public static int Count => s_Live.Count;
 
+        // During additive region transitions two surfaces can overlap. Keep their private
+        // depth ordering and different material grids independent by using native shading.
+        internal static float SingleSurfacePpu => Count == 1 && s_Live[0] ? s_Live[0].ShownCellPpu : 0f;
+
         /// <summary>
         /// The live calibrated iso-depth frame (ADR 0023 phase 3) — true only while an active
         /// displaced surface has published one. Read by <see cref="IsoFacetHullRenderer"/> every

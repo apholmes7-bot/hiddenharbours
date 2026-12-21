@@ -11,6 +11,17 @@ namespace HiddenHarbours.Art
     /// </summary>
     public static class WaterArtCell
     {
+        // A colour sample may serve several display pixels only at an integral zoom.
+        // At fractional zoom the centres drift through the art grid, so use the native path.
+        public static int RenderStride(int width, int height, float orthoSize, float ppu)
+        {
+            if (ppu <= 0 || orthoSize <= 0 || width <= 0 || height <= 0) return 1;
+            float scale = height / (2f * orthoSize * ppu);
+            int stride = Mathf.RoundToInt(scale);
+            return stride >= 2 && Mathf.Approximately(scale, stride)
+                && width % stride == 0 && height % stride == 0 ? stride : 1;
+        }
+
         /// <summary>
         /// The ground y a fragment at <paramref name="groundY"/>, lifted <paramref name="lift"/> metres, is shaded
         /// at. Off, or with no lift, it is the ground art cell's centre (the older art grid, bit for bit); on, it

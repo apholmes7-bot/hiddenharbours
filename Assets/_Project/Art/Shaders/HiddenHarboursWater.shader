@@ -7544,6 +7544,10 @@ Shader "HiddenHarbours/Water"
                 return OUT;
             }
 
+            // Zero = native. Positive shades one pixel per shown art cell. Negative
+            // replays that colour while testing depth and hull interiors at native size.
+            float _HHWaterStride;
+
             half4 frag(Varyings IN) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(IN);
@@ -7584,6 +7588,10 @@ Shader "HiddenHarbours/Water"
                 // point half a cell from every edge, so a tiny difference cannot split it. 0 skips it.
                 [branch] if (_ArtGridSnap > 0.5 && _ArtCellSnap.x > 0.5 && _ArtCellGround.x > 0.5)
                     worldXY.y = (floor(worldXY.y * artPpu) + 0.5) / artPpu;
+
+                // Painted mips still use the native footprint, even on the cell target.
+                hhWorldDx /= max(_HHWaterStride, 1.0);
+                hhWorldDy /= max(_HHWaterStride, 1.0);
 
                 // The WIND-FETCH envelope (ADR 0027 #1) — marched ONCE for this pixel and handed to every
                 // WaveFieldSample below, including the finite-difference taps a few centimetres away (see the
@@ -10981,11 +10989,29 @@ Shader "HiddenHarbours/Water"
             // IsoFacetHullRegistry before it has ever run). Unbound, a sampler returns Unity's grey
             // placeholder ~0.5 and this test becomes a coin flip on whether the whole sea vanishes.
             Texture2D<float> _HHHullGuardTex;
+            Texture2D<half4> _HHWaterCells;
 
             half4 fragDisplaced (Varyings IN) : SV_Target
             {
-                if (_HHHullGuardTex.Load(int3(int2(IN.positionCS.xy), 0)) > 0.5)
+                // Reflection, curl and pond reads are in full camera pixels.
+                if (_HHWaterStride > 0.0)
+                    IN.positionCS.xy *= _HHWaterStride;
+                else if (_HHHullGuardTex.Load(int3(int2(IN.positionCS.xy), 0)) > 0.5)
                     discard;
+                [branch] if (_HHWaterStride < 0.0)
+                {
+                    // The camera may pan a fraction of a cell. Project the centre of
+                    // this shown cell instead of anchoring a grid to the viewport.
+                    float2 shown = IN.worldXY + float2(0, IN.cellLift);
+                    float2 centre = (floor(shown * _PixelsPerUnit) + 0.5) / _PixelsPerUnit;
+                    float2 stepXY = float2(ddx(shown.x), ddy(shown.y));
+                    float2 px = IN.positionCS.xy + (centre - shown) / stepXY;
+                    int2 cell = int2(clamp(floor(px / -_HHWaterStride), 0.0,
+                                           _ScreenParams.xy / -_HHWaterStride - 1.0));
+                    half4 shaded = _HHWaterCells.Load(int3(cell, 0));
+                    if (shaded.a < 0.0) discard; // transparent wet pixels still write depth
+                    return shaded;
+                }
                 return frag(IN);
             }
             ENDHLSL
