@@ -827,13 +827,15 @@ namespace HiddenHarbours.Tests.Art.EditMode
             _character.Configure(visual);
             var stand = AshoreStand(_character, KeyA);
             var presenter = Attach(_characterGo, stand);
-            var camera = Track(new GameObject("Door camera")).AddComponent<Camera>();
-            camera.tag = "MainCamera";
-            camera.orthographic = true;
-            camera.orthographicSize = 5;
-            camera.aspect = 1;
-            camera.transform.position = Vector3.back * 10;
-            Assert.AreSame(camera, Camera.main);
+            var camera = Camera.main;
+            if (camera == null)
+            {
+                camera = Track(new GameObject("Door camera")).AddComponent<Camera>();
+                camera.tag = "MainCamera";
+                camera.orthographic = true;
+            }
+            Vector3 AtHeight(float y) => camera.ViewportToWorldPoint(new Vector3(0.5f, y, 10f));
+            _characterGo.transform.position = AtHeight(0.5f);
 
             void Draw() => presenter.PoseFigure(stand, false);
             stand.Cold = true;
@@ -846,15 +848,14 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Assert.That(() => Draw(), Is.Not.AllocatingGCMemory());
 
             // Feet outside, upper body still in view.
-            _characterGo.transform.position = Vector3.down * (camera.orthographicSize + 0.1f);
+            _characterGo.transform.position = AtHeight(0f) + Vector3.down * 0.1f;
             Draw();
             Assert.AreSame(visual.WinterOutfit, figure.Attire);
-            _characterGo.transform.position = Vector3.down * (camera.orthographicSize +
-                figure.AshoreOverlay.bounds.size.y + 1);
+            _characterGo.transform.position = AtHeight(0f) + Vector3.down * (figure.AshoreOverlay.bounds.size.y + 1);
             Draw();
             Assert.IsNull(figure.Attire);
 
-            _characterGo.transform.position = Vector3.zero;
+            _characterGo.transform.position = AtHeight(0.5f);
             stand.Indoors = false;
             Draw();
             Assert.IsNull(figure.Attire);
@@ -884,6 +885,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
             UseFreshIdPool();
             UseScriptedTime(worldSeed: 0);
             _config.MeshCastAshore = true;
+            // Exercise actual clothing swaps, including when the test scene has a main camera.
+            if (Camera.main != null)
+                _characterGo.transform.position = Camera.main.ViewportToWorldPoint(new Vector3(2f, 0.5f, 10f));
             var visual = UnityEditor.AssetDatabase.LoadAssetAtPath<CharacterVisualDef>(
                 "Assets/_Project/Data/Characters/BasilIso.asset");
             _character.Configure(visual);
