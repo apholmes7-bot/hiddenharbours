@@ -92,9 +92,29 @@ VehicleSidecarFacts needs a companion reader for this entire root, including
 pick and hash checks. Join by id, import limits, floor geometry, exclusions, access
 and draw data on the vehicle or trailer definition. The load presenter needs
 mesh/pose selection, depth and cutaway roles. Fork handling needs a raised support
-and transfer operation. Storage and pallet saves need vehicle, bay, slot and tier
-ownership before a load can follow a vehicle across saves. Today's pallet rows
-restore on the ground. No runtime changes are included.
+and transfer operation. The kit itself contains no runtime changes.
+
+### Nine Mile Creek proof in save v33
+
+The loan flatbed uses the [Banks deck pick](../road-fleet-kit-2/pickup/deck.gameplay.json).
+Its VehicleDef carries one rear relay position. The blade tips meet the load at
+(0, −2.42, 1.245) and a successful transfer stows it at (0, −1.4795, 1.165).
+The relay moves instantly. The hand crate and the pallet exclude each other.
+
+At the truck park, take the compact tractor behind the groceries. Hold R to lift
+fully. Drive straight up to the empty, unoccupied flatbed and stop with the
+tractor centre about 5.12 m behind the truck centre. Lower with F. Leave the
+tractor, drive the flatbed away and park it. To retrieve the pallet, align the
+empty tractor at the same rear point and raise with R. The existing world pose
+and goods survive a save along with the bed assignment (ADR 0070).
+
+Run PlayMode `RoadPalletPlayTests` with `HH_PALLET_PROOF` set to an absolute
+output directory to capture eight portrait crops. The before view hides the
+tractor and pallet. The test drives the approach, offsets the tractor to verify
+refusal, restores the approach pose, sets down, drives and turns, then opens
+the disk save in a fresh scene. It positions the tractor for the final pickup.
+Each capture waits at least three frames. The load uses eight sprite directions
+so a shallow turn can rotate the deck before the load changes facing.
 
 ## Shared dimensions
 

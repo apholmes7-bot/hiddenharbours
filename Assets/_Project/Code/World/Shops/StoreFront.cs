@@ -41,6 +41,13 @@ namespace HiddenHarbours.World
         // Today's hours she turns the board to OPEN and to CLOSED (NaN: no turn by hand, the clock's hour).
         private float _turnedOpenAt = float.NaN, _turnedClosedAt = float.NaN;
         private VillagerRoutine _keeper;
+        private SpriteRenderer _keeperSprite;
+        // Per piece turned by hand: its place and draw order as built, its carried offset, and whether her acted work
+        // (carrying it in or out) has it now, so it goes back to the board's say the frame the work lets it go.
+        private readonly List<Vector3> _byHandHome = new List<Vector3>();
+        private readonly List<int> _byHandOrder = new List<int>();
+        private readonly List<Vector3> _byHandCarry = new List<Vector3>();
+        private readonly List<bool> _byHandActed = new List<bool>();
 
         /// <summary>The front's definition.</summary>
         public StoreFrontDef Def => _def;
@@ -87,7 +94,14 @@ namespace HiddenHarbours.World
                 // Until the hour is first looked at the front reads as open (the displays stand), so a piece
                 // out only while shut starts put away rather than showing beside its open twin.
                 if (piece.OnlyWhileClosed) { _closedOnly.Add(go); go.SetActive(false); }
-                if (piece.ByKeepersHand) _byHand.Add(go);
+                if (piece.ByKeepersHand)
+                {
+                    _byHand.Add(go);
+                    _byHandHome.Add(go.transform.localPosition);
+                    _byHandOrder.Add(piece.SortingOrder);
+                    _byHandCarry.Add(piece.CarriedOffset);
+                    _byHandActed.Add(false);
+                }
                 if (piece.HideWhileInside) _onWall.Add(go);
                 if (piece.Glows)
                 {
@@ -232,8 +246,11 @@ namespace HiddenHarbours.World
         /// piece the wall took away, nor stepping out one the hour put away.</summary>
         private void ShowAsDecided(GameObject piece)
         {
-            // A piece turned by hand reads the keeper's moment; every other the clock's.
-            int shown = _byHand.Contains(piece) ? _handShown : _shown;
+            // A piece turned by hand reads the keeper's moment; every other the clock's. One she is carrying in or out
+            // right now is her acted work's (ApplyActed), not the board's.
+            int hand = _byHand.IndexOf(piece);
+            if (hand >= 0 && _byHandActed[hand]) return;
+            int shown = hand >= 0 ? _handShown : _shown;
             bool open = shown != 0 || !_displays.Contains(piece);
             bool shut = shown == 0 || !_closedOnly.Contains(piece);
             bool outside = _wallShown != 0 || !_onWall.Contains(piece);
@@ -265,7 +282,11 @@ namespace HiddenHarbours.World
             // One bool a frame: the wall comes away the moment he steps in, so the sign must too.
             if (_onWall.Count > 0) ApplyInside(_building != null && _building.IsInside);
             // The board turns on the frame her hand reaches it, not at the next slow check: two compares a frame.
-            if (_byHand.Count > 0 && GameServices.Clock != null) ApplyHour(GameServices.Clock.HourOfDay);
+            if (_byHand.Count > 0 && GameServices.Clock != null)
+            {
+                ApplyHour(GameServices.Clock.HourOfDay);
+                ApplyActed(GameServices.Clock.HourOfDay);
+            }
             _sinceCheck += Time.unscaledDeltaTime;
             if (_sinceCheck < _def.CheckRealSeconds) return;
             _sinceCheck = 0f;
@@ -299,11 +320,89 @@ namespace HiddenHarbours.World
             float secondsPerGameHour = GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay;
             for (int block = 0; block < plan.BlockCount; block++)
             {
-                if (!(plan.DoingAt(block) is NpcStoreBoardActivityDef board) || board.StoreFrontId != _def.Id) continue;
+                NpcActivityDef doing = plan.DoingAt(block);
+                if (doing is NpcChoreographyActivityDef acted && acted.StoreFrontId == _def.Id)
+                {
+                    // Her closing-up (or opening-up) turns the board at one of its steps, timed in her window.
+                    NpcChoreographyActivityDef.Window(plan, block, 0f, secondsPerGameHour, out _, out double window);
+                    double after = acted.TurnSecondsAfterArrival(window, plan.WalkSpeedMetresPerSecond);
+                    if (double.IsNaN(after)) continue;
+                    float turned = Mathf.Repeat(plan.ArrivalHour(block, secondsPerGameHour) + (float)(after / secondsPerGameHour),
+                                                RoutineSchedule.HoursPerDay);
+                    if (acted.TurnsToOpen) _turnedOpenAt = turned;
+                    else _turnedClosedAt = turned;
+                    continue;
+                }
+                if (!(doing is NpcStoreBoardActivityDef board) || board.StoreFrontId != _def.Id) continue;
                 float turn = board.TurnHour(plan.ArrivalHour(block, secondsPerGameHour), secondsPerGameHour);
                 if (board.TurnsToOpen) _turnedOpenAt = turn;
                 else _turnedClosedAt = turn;
             }
+        }
+
+        /// <summary>
+        /// The goods she carries in at closing (and out in the morning): while her acted work has a piece, it is where
+        /// the work says, on its place, in her hands, or gone in through the door; the frame the work lets it go, the
+        /// board's say decides it again. Every frame while she keeps the store: a few compares per piece.
+        /// </summary>
+        private void ApplyActed(float hourOfDay)
+        {
+            NpcChoreographyActivityDef acted = null;
+            double since = double.NaN, window = 0d;
+            float walkSpeed = 0f;
+            if (_keeper != null && _keeper.IsLiving && !_keeper.IsAway && _keeper.Today != null)
+            {
+                RoutinePlan plan = _keeper.Today;
+                RoutinePose pose = _keeper.Pose;
+                if (plan.DoingAt(pose.BlockIndex) is NpcChoreographyActivityDef work && work.StoreFrontId == _def.Id)
+                {
+                    float secondsPerGameHour = GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay;
+                    NpcChoreographyActivityDef.Window(plan, pose.BlockIndex, hourOfDay, secondsPerGameHour,
+                                                      out since, out window);
+                    acted = work;
+                    walkSpeed = plan.WalkSpeedMetresPerSecond;
+                    if (_keeperSprite == null) _keeper.TryGetComponent(out _keeperSprite);
+                }
+            }
+            for (int i = 0; i < _byHand.Count; i++)
+            {
+                GameObject piece = _byHand[i];
+                if (piece == null) continue;
+                ChoreoPieceWhere where = acted != null
+                    ? acted.PieceAt(piece.name, since, window, walkSpeed, out _)
+                    : ChoreoPieceWhere.Untold;
+                if (where == ChoreoPieceWhere.Untold)
+                {
+                    if (!_byHandActed[i]) continue;
+                    _byHandActed[i] = false;
+                    Home(i);
+                    ShowAsDecided(piece);
+                    continue;
+                }
+                _byHandActed[i] = true;
+                bool show = where == ChoreoPieceWhere.AtHome
+                            || (where == ChoreoPieceWhere.InHands && _keeperSprite != null && _keeperSprite.enabled);
+                if (piece.activeSelf != show) piece.SetActive(show);
+                if (!show) continue;
+                if (where == ChoreoPieceWhere.AtHome) Home(i);
+                else if (piece.TryGetComponent(out SpriteRenderer sr))
+                    CarriedDressing.Place(sr, _keeper.transform, _keeperSprite, _keeper.Pose.HeadingDegrees, _byHandCarry[i]);
+            }
+        }
+
+        private void Home(int i)
+        {
+            GameObject piece = _byHand[i];
+            if (piece.transform.localPosition != _byHandHome[i]) piece.transform.localPosition = _byHandHome[i];
+            if (piece.TryGetComponent(out SpriteRenderer sr) && sr.sortingOrder != _byHandOrder[i]) sr.sortingOrder = _byHandOrder[i];
+        }
+
+        /// <summary>True while her acted work (carrying it in or out) has the piece with this id. For tests and plates.</summary>
+        public bool IsActed(string pieceId)
+        {
+            for (int i = 0; i < _byHand.Count; i++)
+                if (_byHand[i] != null && _byHand[i].name == pieceId) return _byHandActed[i];
+            return false;
         }
 
         private void Check()

@@ -35,6 +35,7 @@ namespace HiddenHarbours.Core
         Ground = 0,
         /// <summary>On a machine's forks.</summary>
         Forks = 1,
+        VehicleBed = 2,
     }
 
     /// <summary>
