@@ -146,6 +146,7 @@ namespace HiddenHarbours.App.Editor
         public static readonly Region NineMileCreek = new Region("NineMileCreek", NineMileCreekScenePath, new[]
         {
             new Seller(NineMileCreekWharfYard.CatalogueName, typeof(Shipwright), "boat.punt", NineMileCreekBuilder.SellerYard),
+            new Seller(NineMileCreekWharfYard.CatalogueName, typeof(Shipwright), "boat.punt_upgraded", NineMileCreekBuilder.SellerYard),
             new Seller(NineMileCreekWharfYard.CatalogueName, typeof(PotShop), "offer.lobster_pot", NineMileCreekBuilder.SellerYard),
             new Seller(NineMileCreekWharfYard.CatalogueName, typeof(PotShop), "offer.crab_pot", NineMileCreekBuilder.SellerYard),
             new Seller(NineMileCreekWharfLandSide.OfficeVendorName, typeof(LicenseVendor), "license.cod", NineMileCreekBuilder.SellerHarbourmaster),
@@ -301,15 +302,15 @@ namespace HiddenHarbours.App.Editor
         }
 
         /// <summary>The vendor classes the step may ADD as a copy of one the counter already holds, in the order
-        /// their new documents are written. Each is a plain wares + seller id + wallet + empty purchase event
+        /// their new documents are written. Each is a plain wares + seller id + wallet + empty events
         /// component, so a copy differs from its template by its wares and its id alone.</summary>
-        static readonly Type[] CopyableKinds = { typeof(SupplyShop), typeof(InstrumentShop) };
+        static readonly Type[] CopyableKinds = { typeof(SupplyShop), typeof(InstrumentShop), typeof(Shipwright) };
 
         /// <summary>
-        /// The vendors the step may ADD: a <see cref="SupplyShop"/> or an <see cref="InstrumentShop"/> the wiring
+        /// The vendors the step may ADD: a shop from <see cref="CopyableKinds"/> that the wiring
         /// lists on a counter that already holds at least one of that class. The new vendor is a copy of the
         /// counter's first of its class (same script, same GameObject, same <c>_walletProvider</c>, same empty
-        /// purchase event), stocking the listed wares and selling as the row's id, written where Unity serialises
+        /// events), stocking the listed wares and selling as the row's id, written where Unity serialises
         /// <c>_sellerId</c>; it is listed last among the counter's components and its document follows the
         /// counter's own. Any other missing vendor is left to <see cref="Wire"/>, which refuses it. Returns the
         /// (class, wares) of the vendors added; one the counter already stocks is never added, so a second plan
@@ -350,9 +351,11 @@ namespace HiddenHarbours.App.Editor
                 if (waresAt < 0 || waresAt + 1 >= body.Count || !body[waresAt + 1].StartsWith($"  {WalletField}:", StringComparison.Ordinal))
                     throw new Refusal($"{patch.Step}: {NameOf(go)}'s {kind.Name} (&{template.FileId}) does not hold its {WalletField} right " +
                                       $"after its {wares.Name}; the step copies no shop it cannot read.");
-                if (!body.Contains("      m_Calls: []"))
-                    throw new Refusal($"{patch.Step}: {NameOf(go)}'s {kind.Name} (&{template.FileId}) has purchase calls wired; the step " +
-                                      "copies only a shop with an empty purchase event.");
+                // A Shipwright also has a repair event. Never duplicate callbacks from either event.
+                int expectedEvents = kind == typeof(Shipwright) ? 2 : 1;
+                if (body.Count(l => l == "      m_Calls: []") != expectedEvents ||
+                    body.Any(l => l.Trim() == "m_Calls:"))
+                    throw new Refusal($"{patch.Step}: {NameOf(go)}'s {kind.Name} (&{template.FileId}) lacks the expected empty events.");
                 ObjRef held = ObjRef.Parse(body[waresAt].Substring($"  {wares.Name}: ".Length));
 
                 ids ??= new IdAllocator(scene);
