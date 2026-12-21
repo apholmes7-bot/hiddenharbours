@@ -56,7 +56,7 @@ namespace HiddenHarbours.Art
             foreach (var hull in s_Hulls)
             {
                 if (!hull || hull.HullId <= 0 || !hull.PosedMesh) continue;
-                var row = new Vector4(hull.transform.position.y, hull.PosedMesh.position.y, 0, 1);
+                var row = new Vector4(hull.transform.position.y, 0, 0, 1);
                 BerthRows[hull.HullId] = row;
                 for (int band = hull.ForeHullId; band > 0 && band <= hull.ForeHullIdTop; band++)
                     BerthRows[band] = row;

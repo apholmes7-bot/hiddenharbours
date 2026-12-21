@@ -1467,6 +1467,8 @@ namespace HiddenHarbours.Art
                     float grid = GameServices.HullReflectionStreakPixels;
                     data.TexSize = new Vector4(outputWidth, outputHeight, 0, 0);
                     data.Material.SetVector(HullMeshReflection.FadeId, new Vector4(0, 0, grid, 0));
+                    if (data.Lights)
+                        data.Material.SetFloat("_HHGlassTolerance", BoatLampLook.Current.PaneHiddenBehindMetres);
                     data.KeylineFlood = KeylineFlood;
                     data.FigureInk = IsoFacetFigureInk.Value;
                     builder.UseTexture(facet, AccessFlags.Read);
@@ -1489,10 +1491,7 @@ namespace HiddenHarbours.Art
                         IsoFacetFigureInk.Apply(d.Material, d.FigureInk);
                         Blitter.BlitTexture(ctx.cmd, new Vector4(1, 1, 0, 0), d.Material, 1);
                         if (d.Lights)
-                        {
-                            d.Material.SetFloat("_HHGlassTolerance", BoatLampLook.Current.PaneHiddenBehindMetres);
                             ctx.cmd.DrawMesh(d.Lights, Matrix4x4.identity, d.Material, 0, 2);
-                        }
                         d.MeshSnapshot.InUse = false;
                     });
                 }

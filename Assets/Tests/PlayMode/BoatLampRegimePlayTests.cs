@@ -122,6 +122,30 @@ namespace HiddenHarbours.Tests.PlayMode
         // ---- the regime ------------------------------------------------------------------------------
 
         [UnityTest]
+        public IEnumerator WharfMaskFollowsTheHullAndReleasesItsId()
+        {
+            var boat = Build(LoadCommitted(LobsterMeshPath), "Berth", VesselWay.UnderWay);
+            var hull = boat.Lamps.GetComponent<IsoFacetHullRenderer>();
+            yield return null;
+            int id = hull.HullId;
+            Assert.Positive(id);
+            foreach (float y in new[] { -2f, 0f, 2f })
+            {
+                boat.Root.transform.position = Vector3.up * y;
+                IsoFacetHullRegistry.PublishBerthRows();
+                var rows = Shader.GetGlobalVectorArray("_HHBerthRows");
+                Assert.AreEqual(0, rows[0].w);
+                Assert.AreEqual(1, rows[id].w);
+                Assert.AreEqual(hull.transform.position.y, rows[id].x);
+                for (int i = hull.ForeHullId; i > 0 && i <= hull.ForeHullIdTop; i++)
+                    Assert.AreEqual(rows[id], rows[i]);
+            }
+            boat.Root.SetActive(false);
+            IsoFacetHullRegistry.PublishBerthRows();
+            Assert.AreEqual(0, Shader.GetGlobalVectorArray("_HHBerthRows")[id].w);
+        }
+
+        [UnityTest]
         public IEnumerator MirroredLightsFollowTheCabinSwitchAndWayAtNight()
         {
             var boat = Build(LoadCommitted(LobsterMeshPath), "Lobster", VesselWay.Moored);

@@ -168,7 +168,12 @@ Shader "HiddenHarbours/TidalFace"
             bool BehindHull(float2 pixel, float worldY, float metresPerRow)
             {
                 if (_HHHullDepthLive < 0.5 || worldY > _HHFaceTide.x) return false;
-                float rise = _HHFaceTide.x - worldY + max(0, _HHSeaLevelWorld.x * _HHFaceTide.z);
+                // Afloat, the anchor moves up by the same screen rise as the water.
+                // Compare it to the lip in plan space even on a spring high.
+                float ride = _HHSeaLevelWorld.x * _HHFaceTide.z;
+                float rise = _HHFaceTide.x - worldY + max(0, ride);
+                // Bounded probes across the remaining height of the face, including
+                // both ends. The sign of ddy follows this target's screen convention.
                 const int samples = 16;
                 [loop] for (int j = 0; j <= samples; ++j)
                 {
@@ -177,7 +182,7 @@ Shader "HiddenHarbours/TidalFace"
                     uint id = (uint)round(_HHHullScreenTex.Load(int3(p,0)).a * 255);
                     if (id == 0) continue;
                     float4 row = _HHBerthRows[id];
-                    if (row.w > 0 && row.x < _HHFaceTide.x) return true;
+                    if (row.w > 0 && row.x - ride < _HHFaceTide.x) return true;
                 }
                 return false;
             }
@@ -239,8 +244,6 @@ Shader "HiddenHarbours/TidalFace"
                 float sea = max(_HHSeaLevelWorld.x, StillLevelAt(input.faceWorldXY));
                 if (_HHFaceTide.w > 0.5 && _HHSeaLevelWorld.w > 0.5)
                 {
-                    if ((_HHFaceHeightDecode.w > 0.5 || (dressed && _HHFaceDress.x < 2.5)) &&
-                        BehindHull(input.positionCS.xy, input.faceWorldXY.y, metresPerRow)) discard;
                     if (_HHFaceHeightDecode.w > 0.5)
                     {
                         float height = _HHFaceHeightDecode.x +
@@ -255,6 +258,8 @@ Shader "HiddenHarbours/TidalFace"
                         // A dressed ROCK face cuts on its own silhouette (TidalFaceDress.hlsl), not this row.
                         if (!(dressed && _HHFaceDress.x > 2.5) && input.faceWorldXY.y < waterlineWorldY) discard;
                     }
+                    if ((_HHFaceHeightDecode.w > 0.5 || (dressed && _HHFaceDress.x < 2.5)) &&
+                        BehindHull(input.positionCS.xy, input.faceWorldXY.y, metresPerRow)) discard;
                 }
 
                 half4 drawn = CommonUnlitFragment(input, input.color);
