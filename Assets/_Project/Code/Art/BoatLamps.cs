@@ -39,7 +39,7 @@ namespace HiddenHarbours.Art
     /// </summary>
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-105)]   // after the hull poses herself (-110), before SceneLight's own LateUpdate
-    public sealed class BoatLamps : MonoBehaviour, IVesselWayListener, ICabinLights
+    public sealed class BoatLamps : MonoBehaviour, IVesselWayListener, ICabinLights, HullMeshReflection.ILightSource
     {
         [Tooltip("How much brighter the CABIN glow burns while somebody is actually below on this " +
                  "hull, over the preset it shows when the room is merely lit (1 = no change). The " +
@@ -106,6 +106,43 @@ namespace HiddenHarbours.Art
         /// <summary>The built lights, in the same order as <see cref="Lamps"/>. Null before the first
         /// build; a slot is null for a lamp whose light could not be made.</summary>
         public SceneLight[] Lights => _lights;
+
+        void HullMeshReflection.ILightSource.CollectLights(HullMeshReflection.Emission batch,
+            IsoFacetHullRenderer hull, Matrix4x4 pose, Matrix4x4 project, float luma)
+        {
+            if (!isActiveAndEnabled) return;
+            bool cycle = luma >= BoatLampGlowSystem.CycleActiveLuminance;
+            var windows = Windows;
+            if (windows && windows.Lit && windows.PaneRenderer && windows.PaneRenderer.enabled &&
+                windows.Spills != null && windows.Spills.Length > 0 && windows.Spills[0])
+            {
+                float gain = windows.DrawnIntensity * windows.Spills[0].NightGateNow(luma, cycle);
+                if (gain > 0)
+                {
+                    Color colour = BoatLampPresets.For(HullLampKind.CabinGlow).Color.linear * gain;
+                    foreach (HullPane pane in windows.Panes)
+                    {
+                        if (!pane.IsUsable || !BoatWindowGlow.FacesCamera(pose.MultiplyVector(pane.Outward))) continue;
+                        var centre = pose.MultiplyPoint3x4(pane.CentreMetres);
+                        float foot = (centre.y + project.MultiplyPoint3x4(pane.CentreMetres).y) * .5f;
+                        float span = Mathf.Abs(pose.MultiplyVector(pane.Corner(1,0) - pane.Corner(-1,0)).x);
+                        batch.Streak(centre, Mathf.Min(foot, hull.PosedMesh.position.y), span, colour);
+                    }
+                }
+            }
+            if (Lights == null) return;
+            for (int i = 0; i < Lights.Length; i++)
+            {
+                var light = Lights[i];
+                if (!light || !light.isActiveAndEnabled) continue;
+                float gain = light.Intensity * light.NightGateNow(luma, cycle);
+                if (gain <= 0) continue;
+                var p = project.MultiplyPoint3x4(hull.LampLens(i));
+                float r = Mathf.Max(light.CoreRadiusMetres, BoatLampGlowLook.Current.LensRadiusMetres);
+                Vector3 x = Vector3.right * r, y = Vector3.up * r;
+                batch.Quad(p-x-y, p+x-y, p+x+y, p-x+y, light.Color.linear * gain, true);
+            }
+        }
 
         /// <summary>Is somebody below on this hull right now (what drives the cabin-glow boost)? Public
         /// so a test can read the state the bus put the lamps in without a second source of truth.</summary>

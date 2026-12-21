@@ -1468,7 +1468,13 @@ namespace HiddenHarbours.Art
                     data.TexSize = new Vector4(outputWidth, outputHeight, 0, 0);
                     data.Material.SetVector(HullMeshReflection.FadeId, new Vector4(0, 0, grid, 0));
                     if (data.Lights)
+                    {
                         data.Material.SetFloat("_HHGlassTolerance", BoatLampLook.Current.PaneHiddenBehindMetres);
+                        var glass = GlassLook.Current;
+                        var streak = glass.NavStreak;
+                        data.Material.SetVector("_HHStreakRows", new Vector4(streak.RowPixels / glass.PixelsPerMetre,
+                            streak.WidthMetres, streak.Wobble, streak.Breakup));
+                    }
                     data.KeylineFlood = KeylineFlood;
                     data.FigureInk = IsoFacetFigureInk.Value;
                     builder.UseTexture(facet, AccessFlags.Read);

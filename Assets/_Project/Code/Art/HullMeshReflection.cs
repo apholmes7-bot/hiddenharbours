@@ -328,8 +328,15 @@ namespace HiddenHarbours.Art
             }
         }
 
-        // One camera-owned batch. Project the real sockets and glass corners through
-        // the same plane as the hull, then let the water warp the combined picture.
+        // A hull can carry both its own lamps and a removable string. Neither
+        // source needs to know about the other or register another render pass.
+        internal interface ILightSource
+        {
+            void CollectLights(Emission batch, IsoFacetHullRenderer hull, Matrix4x4 pose, Matrix4x4 project, float luma);
+        }
+
+        // One camera-owned batch. Carry surface streaks and mirrored lenses
+        // through the same water warp as the reflected shell.
         internal sealed class Emission : IDisposable
         {
             readonly List<Vector3> _positions = new();
@@ -357,39 +364,28 @@ namespace HiddenHarbours.Art
                 _indices.Add(first); _indices.Add(first+2); _indices.Add(first+3);
             }
 
+            // Start inside the silhouette. The foreground hull cuts the column
+            // at its actual water edge even when the light is on the far rail.
+            internal void Streak(Vector3 source, float foot, float width, Color colour)
+            {
+                var look = GlassLook.Current.NavStreak;
+                if (!look.IsOn) return;
+                Vector3 x = Vector3.right * (.5f * Mathf.Max(width, look.WidthMetres));
+                // A high bulb may hang over open air. Cap the top at the
+                // projected water plane plus one streak width of clearance inside the hull.
+                source.y = Mathf.Min(source.y, foot + look.WidthMetres);
+                var bottom = source;
+                bottom.y = foot - look.LengthMetres * (1 - look.HeightShare) - look.WidthMetres;
+                Quad(bottom-x, bottom+x, source+x, source-x, colour, false);
+            }
+
             internal void Collect(IsoFacetHullRenderer hull, Matrix4x4 mirror, float luma)
             {
-                if (!hull.TryGetComponent(out BoatLamps lamps) || !lamps.isActiveAndEnabled) return;
-                Matrix4x4 project = mirror * hull.PosedMesh.localToWorldMatrix;
-                bool cycle = luma >= BoatLampGlowSystem.CycleActiveLuminance;
-                var windows = lamps.Windows;
-                if (windows && windows.Lit && windows.PaneRenderer && windows.PaneRenderer.enabled &&
-                    windows.Spills != null && windows.Spills.Length > 0 && windows.Spills[0])
-                {
-                    float gain = windows.DrawnIntensity * windows.Spills[0].NightGateNow(luma, cycle);
-                    if (gain > 0)
-                    {
-                        Color colour = BoatLampPresets.For(HullLampKind.CabinGlow).Color.linear * gain;
-                        foreach (HullPane pane in windows.Panes)
-                        {
-                            if (!pane.IsUsable || !BoatWindowGlow.FacesCamera(project.MultiplyVector(pane.Outward))) continue;
-                            Quad(project.MultiplyPoint3x4(pane.Corner(-1,-1)), project.MultiplyPoint3x4(pane.Corner(1,-1)),
-                                 project.MultiplyPoint3x4(pane.Corner(1,1)), project.MultiplyPoint3x4(pane.Corner(-1,1)), colour, false);
-                        }
-                    }
-                }
-                if (lamps.Lights == null) return;
-                for (int i = 0; i < lamps.Lights.Length; i++)
-                {
-                    var light = lamps.Lights[i];
-                    if (!light || !light.isActiveAndEnabled) continue;
-                    float gain = light.Intensity * light.NightGateNow(luma, cycle);
-                    if (gain <= 0) continue;
-                    var p = project.MultiplyPoint3x4(hull.LampLens(i));
-                    float r = Mathf.Max(light.CoreRadiusMetres, BoatLampGlowLook.Current.LensRadiusMetres);
-                    Vector3 x = Vector3.right * r, y = Vector3.up * r;
-                    Quad(p-x-y, p+x-y, p+x+y, p-x+y, light.Color.linear * gain, true);
-                }
+                var pose = hull.PosedMesh.localToWorldMatrix;
+                Matrix4x4 project = mirror * pose;
+                hull.DecorativeLights?.CollectLights(this, hull, pose, project, luma);
+                if (hull.TryGetComponent(out ILightSource lamps))
+                    lamps.CollectLights(this, hull, pose, project, luma);
             }
 
             internal Mesh Upload()
