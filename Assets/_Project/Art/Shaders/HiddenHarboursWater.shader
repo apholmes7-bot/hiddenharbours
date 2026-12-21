@@ -7559,6 +7559,16 @@ Shader "HiddenHarbours/Water"
             // replays that colour while testing depth and hull interiors at native size.
             float _HHWaterStride;
 
+            // Both the colour pass and the full-size cell lookup need the same
+            // screen steps. The shown y step is the ground step plus the lift.
+            float2 ArtCellGradients(Varyings IN)
+            {
+                hhWorldDx = ddx(IN.worldXY);
+                hhWorldDy = ddy(IN.worldXY);
+                float2 hhLiftD = float2(ddx(IN.cellLift), ddy(IN.cellLift));
+                return hhLiftD;
+            }
+
             half4 frag(Varyings IN) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(IN);
@@ -7567,8 +7577,7 @@ Shader "HiddenHarbours/Water"
                 // every screen pixel of one art pixel gets one colour and every edge in the sea (the shore band,
                 // the foam, the swell, the depth tones) falls on an art-pixel edge. The gradients are taken from
                 // the unsnapped position first (see hhWorldDx). worldXY is still set exactly once.
-                hhWorldDx = ddx(IN.worldXY);
-                hhWorldDy = ddy(IN.worldXY);
+                float2 hhLiftD = ArtCellGradients(IN);
                 float artPpu = max(_PixelsPerUnit, 1.0);
                 float2 worldXY = (_ArtGridSnap > 0.5) ? (floor(IN.worldXY * artPpu) + 0.5) / artPpu : IN.worldXY;
                 // ON THE SCREEN'S ART CELLS (_ArtCellSnap.x; twin: WaterArtCell.ShownCellGroundY): the displaced
@@ -7579,7 +7588,6 @@ Shader "HiddenHarbours/Water"
                 // cell's centre (its screen gradients, linear across a triangle), so every pixel of the cell
                 // lands on the same ground point. No lift (the flat pass, the shore's faded edge) is the snap
                 // above, bit for bit; 0 skips it.
-                float2 hhLiftD = float2(ddx(IN.cellLift), ddy(IN.cellLift));
                 [branch] if (_ArtGridSnap > 0.5 && _ArtCellSnap.x > 0.5)
                 {
                     float shownY = IN.worldXY.y + IN.cellLift;
@@ -9995,7 +10003,8 @@ Shader "HiddenHarbours/Water"
                             washCapScale = max(washCapScale, saturate(_SurfContrast.z / max(washHeaviest, 1e-4)));
                     }
                     // v8: the shore surf in the water wears the same cap, so the sea reads through its foam too.
-                    col.rgb = lerp(washUnder, col.rgb, raftKeep * lerp(1.0, washCapScale, max(washBeach, shoreSurf)));
+                    col.rgb = lerp(washUnder, col.rgb, raftKeep);
+                    col.rgb = lerp(washUnder, col.rgb, lerp(1.0, washCapScale, max(washBeach, shoreSurf)));
                     surfJoinLip = lip * _SurfLipColor.a * lerp(1.0, washCapScale, max(washBeach, shoreSurf));
                 }
                 // THE WASH'S LEADING LINE: the one foam stroke on the run-up's edge, in the fringe's colour.
@@ -11037,7 +11046,8 @@ Shader "HiddenHarbours/Water"
                     // this shown cell instead of anchoring a grid to the viewport.
                     float2 shown = IN.worldXY + float2(0, IN.cellLift);
                     float2 centre = (floor(shown * _PixelsPerUnit) + 0.5) / _PixelsPerUnit;
-                    float2 stepXY = float2(ddx(shown.x), ddy(shown.y));
+                    float2 liftD = ArtCellGradients(IN);
+                    float2 stepXY = float2(hhWorldDx.x, hhWorldDy.y + liftD.y);
                     float2 px = IN.positionCS.xy + (centre - shown) / stepXY;
                     int2 cell = int2(clamp(floor(px / -_HHWaterStride), 0.0,
                                            _ScreenParams.xy / -_HHWaterStride - 1.0));

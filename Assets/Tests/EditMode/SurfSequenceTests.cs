@@ -59,7 +59,8 @@ namespace HiddenHarbours.Tests.EditMode
         // Break up visible breaker colour and residue after tone rounding. No change to the march, front or clocks.
         // Round the slow pressure ridge inside the moving-hull gate. No surf or fast-wake arithmetic changed.
         // Use the forebody length for the lead and keep the echo nearer the stem.
-        const string BaseWaterHash = "441d44ced9e348f47bad66b843471021d01e3893f85875973e8877df08882b46";
+        // Share the existing art-cell gradients and leave the wash cap last.
+        const string BaseWaterHash = "6b3f797d318a3d6c02f0a2a49870f2e37423f83a56a8e267a14424cf9d90e909";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull

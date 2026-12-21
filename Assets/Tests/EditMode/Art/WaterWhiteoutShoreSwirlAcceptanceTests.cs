@@ -494,9 +494,16 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Apply(mat, c);
             Shader.SetGlobalVector("_MoonPhaseState", new Vector4(0.5f, 0f, 1f, 1f));   // back to the moon-up state the legacy arm was measured in
 
-            // LEGACY (sabotage the same assert): _CloudMoonlitVis = 1 is the exact pre-fix
-            // full-strength night share — the veil magnitude.
+            // Check the moon gate on the shipped clouds first. Restoring only the
+            // night share on today's faint clouds cannot reproduce the old veil.
             mat.SetFloat("_CloudMoonlitVis", 1f);
+            float ungated = CloudImprint(scene, mat, c, "ungated");
+            Assert.Greater(ungated, moonUp * 1.5f,
+                "the moon gate must still suppress the night share on the shipped clouds");
+
+            // The absolute sabotage bar was measured at the original 0.5 cloud
+            // strength. Restore that input for the historical control alone.
+            mat.SetFloat("_CloudStrength", 0.5f);
             float legacyVeil = CloudImprint(scene, mat, c, "legacy_veil");
             Debug.Log($"[white-out] dusk cloud imprint: moonDown {moonDown:F4}, moonUp {moonUp:F4}, " +
                       $"legacy veil {legacyVeil:F4}, sun down {sunDown:F4}");
