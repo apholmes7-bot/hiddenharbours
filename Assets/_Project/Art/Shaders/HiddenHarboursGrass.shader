@@ -43,6 +43,7 @@ Shader "HiddenHarbours/GrassWind"
     Properties
     {
         [Header(Sprite)]
+        [HideInInspector] _WinterDrop ("Winter drop in metres", Float) = 0
         [NoScaleOffset] _MainTex ("Grass tuft sprite", 2D) = "white" {}
         _Color ("Tint", Color) = (1, 1, 1, 1)
         _AlphaClip ("Alpha clip threshold", Range(0, 1)) = 0.01
@@ -118,6 +119,7 @@ Shader "HiddenHarbours/GrassWind"
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
+            #include "Assets/_Project/Art/Shaders/Include/PlantYear.hlsl"
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
 
@@ -146,6 +148,7 @@ Shader "HiddenHarbours/GrassWind"
                 float4 _Color;
                 float  _AlphaClip;
                 float  _PixelsPerUnit;
+                float  _WinterDrop;
                 float  _SwayAmount;
                 float  _IdleSway;
                 float  _WindLean;
@@ -175,6 +178,7 @@ Shader "HiddenHarbours/GrassWind"
 
                 VertexPositionInputs vpos = GetVertexPositionInputs(IN.positionOS);
                 float3 wp = vpos.positionWS;
+                wp.y -= saturate(IN.uv.y) * _WinterDrop * _PlantYear.z;
 
                 // Bend weight: 0 at the root (uv.y = 0) -> 1 at the tip. Squared so the base stays planted and
                 // the displacement concentrates toward the tip.
@@ -279,6 +283,10 @@ Shader "HiddenHarbours/GrassWind"
                 UNITY_SETUP_INSTANCE_ID(IN);
                 half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
                 half4 col = tex * IN.color;
+                if (any(_PlantYear.xyz > 0))
+                {
+                    col.rgb = PlantStraw(col.rgb, smoothstep(.25,.9,IN.uv.y));
+                }
                 // discard near-transparent texels so the tuft silhouette stays clean and sorts without a quad halo.
                 clip(col.a - _AlphaClip);
                 return col;

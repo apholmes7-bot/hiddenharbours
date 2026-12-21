@@ -49,7 +49,7 @@ namespace HiddenHarbours.Audio
         }
 
         /// <summary>One tick heard at <paramref name="now"/>. True when a sound was started.</summary>
-        public bool Hear(in DialogueTypewriterTick e, double now)
+        public bool Hear(in DialogueTypewriterTick e, double now, float distanceGain = 1f)
         {
             if (_clip == null || _voices.Length == 0) return false;
             if (!_voicing.TryVoice(in e, now, _tuning, out TalkTickVoice v)) return false;
@@ -61,7 +61,7 @@ namespace HiddenHarbours.Audio
             voice.clip = _clip;
             voice.loop = false;
             voice.pitch = v.Pitch;
-            voice.volume = BusGain * v.Gain;
+            voice.volume = BusGain * v.Gain * distanceGain;
             voice.Play();
             _endAt[i] = now + _clipSeconds / Mathf.Max(0.01f, v.Pitch);
             _conversation[i] = v.Source == DialogueTickSource.Conversation;

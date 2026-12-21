@@ -47,6 +47,7 @@ Shader "HiddenHarbours/LitSprite"
         _AlphaClip ("Alpha clip", Range(0, 1)) = 0.01
 
         [Header(Light response master (0 is off and the sprite draws flat))]
+        [HideInInspector] _PlantKind ("Seasonal plant channels", Float) = 0
         _LightResponse ("Light response", Range(0, 2)) = 1
 
         [Header(Baked channels (bound per renderer by SpriteLightBinder))]
@@ -144,6 +145,7 @@ Shader "HiddenHarbours/LitSprite"
             #pragma multi_compile_instancing
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Assets/_Project/Art/Shaders/Include/PlantYear.hlsl"
             // The SHARED lit-decor consumer — the sheet declarations, the sun / day-night / boat-lamp
             // globals, the per-material rows and the assembled response. The same file the tree calls.
             #include "Assets/_Project/Art/Shaders/Include/SpriteLitDecor.hlsl"
@@ -179,6 +181,7 @@ Shader "HiddenHarbours/LitSprite"
                 // the SRP Batcher requires ONE UnityPerMaterial layout across a shader's passes: both take
                 // the rows from the same macros, which also keeps this shader and the tree on
                 // ONE property set as the family grows.
+                float _PlantKind;
                 SPRITE_LIT_DECOR_MATERIAL_ROWS
                 // The emitter glow's rows. This shader opts in; the tree does not (see
                 // SpriteLitDecor.hlsl's EMIT section), so its layout is untouched by them.
@@ -239,6 +242,30 @@ Shader "HiddenHarbours/LitSprite"
                 // not foliage at all as they are adopted. That is correct and deliberate: anything the
                 // fisher can walk BEHIND should let her read through it. If a family ever wants out,
                 // the exit is its own material dial, not a second copy of this function.
+                // Legacy shrub and tidal sheets retain their UVs, so the light, tide and
+                // calendar channels continue to address the same cell when the water moves.
+                if (any(_PlantYear.xyz > 0) && _PlantKind > 0)
+                {
+                    bool green = tex.g > max(tex.r,tex.b) * 1.06;
+                    bool bare = _PlantYear.z > 0 || (_PlantYear.x > 0 && _PlantYear.w < .22);
+                    if (_PlantKind == 1)
+                    {
+                        half3 calendar = SAMPLE_TEXTURE2D(_LightRimGate, sampler_LightRimGate, IN.uv).rgb;
+                        if (bare && (green || calendar.g > .1)) discard;
+                        if (green || calendar.g > .1) col.rgb = PlantStraw(col.rgb, calendar.b);
+                        else col.rgb = lerp(col.rgb, half3(.71,.8,.85), calendar.b * _FoliageSnow);
+                    }
+                    else if (_PlantKind == 2)
+                        col.rgb = PlantStraw(col.rgb, saturate(tex.g * 4));
+                    else if (_PlantKind == 3)
+                    {
+                        // homeDetails: the ivy has a much warmer green than the blue-green
+                        // shutter paint. Compare unlit linear channels, never the lit result.
+                        bool ivy = tex.g > tex.r*1.63 && tex.g > tex.b*1.4;
+                        bool bloom = tex.r > tex.g*3 && tex.r > tex.b*3;
+                        if (ivy || bloom) col.rgb = PlantStraw(col.rgb, saturate(tex.g * 4));
+                    }
+                }
                 col.rgb = SilhouetteThrough(col.rgb, IN.positionCS.xy);
 
                 return col;
@@ -292,6 +319,7 @@ Shader "HiddenHarbours/LitSprite"
             CBUFFER_START(UnityPerMaterial)
                 float4 _Color;
                 float  _AlphaClip;
+                float _PlantKind;
                 SPRITE_LIT_DECOR_MATERIAL_ROWS
                 SPRITE_LIT_DECOR_EMIT_ROWS
             CBUFFER_END
