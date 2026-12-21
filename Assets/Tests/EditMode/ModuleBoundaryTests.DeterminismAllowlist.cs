@@ -158,10 +158,6 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("Art/WalkerLights.cs", "75f45aa5a8a783a2a322221c15f7ac57ceb3b1513ebeb817f4fa61bde7f2a512", 1),
             // PRESENTATION, base line(s) 194: Press/hold gesture controls lamp appearance; not autonomous world simulation.
             new SourceAllowance("Art/WalkerLights.cs", "8606f9903726151400b0b8c5bf32661bdd005ba1661ea2fd836c2b365bfb8efe", 1),
-            // PRESENTATION, current line(s) 341: ends each talk tick's voice on time; sound playback only, never saved or read by game state.
-            new SourceAllowance("Audio/AudioDirector.cs", "0b8546f9bff51b3779ee82dbb291c90b3184b415659d08762b22fe885f16e7f9", 1),
-            // PRESENTATION, current line(s) 764: spaces the talk ticks as a bubble fills; sound gating only, never saved or read by game state.
-            new SourceAllowance("Audio/AudioDirector.cs", "3a77ff15def6d21873ef4eb501756d25641d01ddbd93530345ea870cf3071d40", 1),
             // PRESENTATION, base line(s) 386: Oar sound scheduling and listener discovery only.
             new SourceAllowance("Audio/AudioDirector.cs", "04c89f71b922567e4f16f18a069e03643f180dff26e90e7bc10075301957b607", 1),
             // PRESENTATION, base line(s) 395: Oar sound scheduling and listener discovery only.
@@ -179,8 +175,8 @@ namespace HiddenHarbours.Tests.EditMode
             // PRESENTATION, current line(s) 421: a footstep's wall-clock time, only to space villagers' steps so
             // a crowd never stacks; sound gating only, never saved or read by game state.
             new SourceAllowance("Audio/AudioDirector.cs", "c7e6a0d16ba6471f2273dff746fe4b865ad73f9679e2c1dfd386713aebe130a0", 1),
-            // PRESENTATION, current line(s) 1043: the one-shot cues' wall clock (OneShotNow), only to space a cue
-            // from its own last start so a busy room never stacks it; sound gating only, never saved or read by game state.
+            // PRESENTATION: OneShotNow spaces audio cues and retires pooled talk voices.
+            // Playback only. The game clock determines when villagers speak.
             new SourceAllowance("Audio/AudioDirector.cs", "fccc3c7181d2064d85408391e63e7b3eb8d2c16af05d59c107f04bd2c111d3ac", 1),
             // PRESENTATION, base line(s) 157: Fishing sound cooldown only.
             new SourceAllowance("Audio/FishingAudio.cs", "2fb92a6e8810f46e2150c5f470583a5033f668e0a49b55a4754e55db07090868", 1),

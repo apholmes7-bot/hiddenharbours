@@ -298,11 +298,12 @@ namespace HiddenHarbours.World
         private IReadOnlyList<DialogueOption> _options;
         private string _dialogueId;
         private string _speakerId;
+        private string _playerKey;
 
         // Whether DialogueOpened has gone out without its DialogueClosed yet, and for whom. Kept apart from
         // IsShowing so the pair is published exactly once each, whichever way the conversation ends.
         private bool _announcedOpen;
-        private string _announcedSpeakerId;
+        private DialogueOpened _announcement;
         private CanvasGroup _rootGroup;
         private bool _awaitingCatalog;
 
@@ -397,8 +398,8 @@ namespace HiddenHarbours.World
         {
             if (_announcedOpen) return;
             _announcedOpen = true;
-            _announcedSpeakerId = _speakerId;
-            EventBus.Publish(new DialogueOpened(_speakerId));
+            _announcement = new DialogueOpened(_speakerId, _playerKey);
+            EventBus.Publish(_announcement);
         }
 
         /// <summary>Publishes <see cref="DialogueClosed"/> for the conversation announced open (once).</summary>
@@ -406,9 +407,9 @@ namespace HiddenHarbours.World
         {
             if (!_announcedOpen) return;
             _announcedOpen = false;
-            string speaker = _announcedSpeakerId;
-            _announcedSpeakerId = null;
-            EventBus.Publish(new DialogueClosed(speaker));
+            var opened = _announcement;
+            _announcement = default;
+            EventBus.Publish(new DialogueClosed(opened.SpeakerId, opened.PlayerKey));
         }
 
         /// <summary>
@@ -460,6 +461,7 @@ namespace HiddenHarbours.World
             _options = request.Options;
             _dialogueId = request.DialogueId;
             _speakerId = request.SpeakerId;
+            _playerKey = request.PlayerKey;
             _picker = null;
             _awaitingCatalog = false;   // a fresh conversation never inherits a previous book's hold
             SetDimmed(false);
