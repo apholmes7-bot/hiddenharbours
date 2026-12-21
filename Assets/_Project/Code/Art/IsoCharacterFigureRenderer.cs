@@ -1487,6 +1487,7 @@ namespace HiddenHarbours.Art
             _props.SetFloat(IsoFacetShaderIds.HullIdFore, 0f);
             _props.SetFloat(IsoFacetShaderIds.HullIdForeSpan, 0f);
             _meshRenderer.SetPropertyBlock(_props);
+            RoomAmbient.SetFigureLight(_props, p);
             _overlayRenderer.SetPropertyBlock(_props);
 
             if (_sortSource == null) return;
