@@ -892,7 +892,7 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (var prop in Props())
                 AssertClear(prop.Key, prop.Position);
             var scene = NineMileCreekLiveGround.Scene;
-            int wares = 0;
+            var wares = new List<string>();
             foreach (string name in new[] { NineMileCreekWharfYard.CatalogueName, NineMileCreekWharfYard.DoryTradeName })
             {
                 var root = scene.RootNamed(name);
@@ -900,12 +900,15 @@ namespace HiddenHarbours.Tests.EditMode
                     d.IsScript("HiddenHarbours.Economy.Shipwright") || d.IsScript("HiddenHarbours.Economy.PotShop")))
                 {
                     AssertClear(name + " ware &" + ware.FileId, NineMileCreekLiveGround.WorldPosition(root));
-                    wares++;
+                    wares.Add(NineMileCreekLiveGround.RefGuid(ware.Field("_offer")));
                 }
             }
-            Assert.That(wares, Is.EqualTo(4), "the punt, two pot offers and damaged dory stand at the shed door");
+            const string catalog = "Assets/_Project/Data/Resources/Catalog/Shipwright/";
+            var expected = new[] { "PuntOffer", "PuntUpgradedOffer", "LobsterPotOffer", "CrabPotOffer", "DamagedDoryOffer" };
+            CollectionAssert.AreEquivalent(expected.Select(id => NineMileCreekLiveGround.GuidOf(catalog + id + ".asset")), wares,
+                "both Punts, both pots and the damaged dory must all clear the approach");
             TestContext.WriteLine($"yard sightline {approach} to {NineMileCreekDory.HaulOutPos}: " +
-                                  $"{Props().Count} props and {wares} wares, minimum clearance {minimum:0.000000} m");
+                                  $"{Props().Count} props and {wares.Count} wares, minimum clearance {minimum:0.000000} m");
         }
 
         [Test]
