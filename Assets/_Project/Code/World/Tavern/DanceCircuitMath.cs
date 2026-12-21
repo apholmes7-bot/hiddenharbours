@@ -76,6 +76,32 @@ namespace HiddenHarbours.World
             offsetFromStation = c.CentreFromStation + new Vector2(ground.x, ground.y * depthScale);
         }
 
+        // Differentiate this displacement to get a cosine peaking halfway through
+        // beat one. Its integral over the bar is zero, so the travel never drifts
+        // out of time. Offsets apply to the drawing only, never the planned route.
+        public static double PulseSeconds(in TavernDanceCircuit c, double phase, double loopSeconds) =>
+            c.DownbeatDrive * loopSeconds / (2 * Tau) * Math.Sin(2 * Tau * phase - Tau / 6);
+
+        public static double GesturePhase(in TavernDanceCircuit c, DanceRole role, double phase, int beats)
+        {
+            if (role == DanceRole.Follow && beats > 0) phase -= c.FollowBeats / beats;
+            return phase - Math.Floor(phase);
+        }
+
+        public static float Rise(in TavernDanceCircuit c, double phase) =>
+            c.RisePixels * .5f * (1f - Mathf.Cos(2 * Tau * (float)phase));
+
+        public static void Phrase(in TavernDanceCircuit c, double lap01, double lapSeconds,
+            double loopSeconds, double phase, DanceRole role, out Vector2 step, out float heading)
+        {
+            PartnerAt(c, lap01, role, 1f, out Vector2 from, out _);
+            double timed = lap01 + PulseSeconds(c, phase, loopSeconds) / lapSeconds;
+            PartnerAt(c, timed, role, 1f, out Vector2 to, out heading);
+            Vector2 inward = new Vector2(-Mathf.Cos(heading * Mathf.Deg2Rad), Mathf.Sin(heading * Mathf.Deg2Rad));
+            // One slow sway over the pair of bars, shared so the handhold stays intact.
+            step = to - from + inward * (c.SwayMetres * .5f * (1f - Mathf.Cos(Tau * (float)phase)));
+        }
+
         /// <summary>Real seconds the band plays for on one evening (its hours on the hour clock).</summary>
         public static double EveningSeconds(TavernBandDef band, float secondsPerGameHour) =>
             band == null ? 0d

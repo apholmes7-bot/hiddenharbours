@@ -445,7 +445,33 @@
     const L=(u,z)=>[h+u*ct, z+u*st*rise];                              // a leaf point u metres from the hinge, z up
     const quadL=(u0,u1,z0_,z1_)=>clip([L(u0,z0_),L(u1,z0_),L(u1,z1_),L(u0,z1_)]);
     const t0=out.length;
-    const hall=poly([[c-dw/2,z0],[c+dw/2,z0],[c+dw/2,top],[c-dw/2,top]],'dark',0.0,0.10); if(hall) hall.em='door';
+    // A slice of the lit room behind the moving leaf. Keep all the joinery on
+    // the hall plane, behind the threshold. Only the sconce burns at full strength.
+    const panel=(x,y,w,v,mat,shade,layer,lit=false)=>{
+      const l=h+x*dw, r=l+w*dw, b=z0+y*dh, t=b+v*dh;
+      const face=poly([[l,b],[r,b],[r,t],[l,t]],mat,shade,0.10+layer*0.001);
+      if(lit && face) face.em='door';
+    };
+    panel(0,0,1,1,'wood',0,0);
+    for(let i=0;i<7;i++) panel(i/7,.4,.12,.6,'wood',i%2?0.4:0.85,1);
+    // Receding floorboards, then wainscot, rail and the bar's bottle shelf.
+    for(let i=0;i<4;i++) panel(0,[.04,.16,.26,.34][i],1,[.10,.08,.06,.045][i],'wood',1.6-i*.25,2);
+    panel(0,.38,1,.21,'dark',.45,2);
+    panel(0,.56,1,.04,'wood',1.5,3);
+    panel(.55,.63,.45,.04,'dark',.4,3);
+    for(const x of [.60,.76,.87]){
+      panel(x,.67,.09,.10,'glass',-.6,4);
+      panel(x+.03,.77,.035,.04,'dark',.3,4);
+      panel(x,.70,.09,.03,'wood',1.7,5);
+    }
+    panel(.28,.65,.22,.25,'dark',0,4);
+    panel(.31,.69,.16,.16,'lamp',1,5,true);
+    panel(.25,.86,.28,.04,'wood',1.4,6);
+    // A stool, its round seat catching the light.
+    panel(.68,.23,.06,.18,'dark',0,6);
+    panel(.88,.23,.06,.18,'dark',0,6);
+    panel(.63,.38,.35,.06,'wood',-.7,7);
+    panel(.65,.43,.31,.045,'wood',1.8,8);
     poly(clip([[c-dw/2,z0],[c+dw/2,z0],[c+dw/2,z0+0.08],[c-dw/2,z0+0.08]]),'wood',-0.2,0.11);   // the threshold board
     const lean=0.15-0.9*st;                                            // the leaf turns away from the key as it opens
     poly(quadL(0,dw,z0,top),'door',lean,0.12);                                                  // slab
