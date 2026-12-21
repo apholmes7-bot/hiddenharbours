@@ -393,7 +393,7 @@ namespace HiddenHarbours.Tests.EditMode
                     // [ripples] The broken ripples (feat/open-sea-water, second pass: an 18 px period inside the patches):
                     // _RippleBreak (1, 0.45, 0.25, 0.24). Exactly that value is authorized; it is stripped before the hash.
                     // OpenSeaSecondPassTests pins it.
-                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _RippleBreak: \{r: 1, g: 1\.2, b: 0\.45, a: 0\.3\}$").Count, Is.EqualTo(1), files[i] + ": ripple break");
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _RippleBreak: \{r: 1, g: 0\.45, b: 0\.25, a: 0\.24\}$").Count, Is.EqualTo(1), files[i] + ": ripple break");
                     yaml = yaml.Replace("    - _RippleBreak: {r: 1, g: 0.45, b: 0.25, a: 0.24}\n", "");
                     // [drift] The broken drift lines (feat/open-sea-water, second pass: the long smears like tube lights):
                     // _DriftLineBreak (1, 1, 0.6, 0), and the lines dimmed 0.35 -> 0.2 (a whole lit piece still read as a
