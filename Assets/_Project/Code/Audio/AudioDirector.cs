@@ -467,7 +467,7 @@ namespace HiddenHarbours.Audio
 
             ApplyMix();
             if (_gullPlayer != null) _gullPlayer.Tick(dt);
-            if (_talkPlayer != null) _talkPlayer.Tick(Time.unscaledTimeAsDouble);
+            if (_talkPlayer != null) _talkPlayer.Tick(OneShotNow());
             TickRainAndHearth();
             TickOutdoor();
             TickPlaceEntries();
@@ -1296,7 +1296,13 @@ namespace HiddenHarbours.Audio
         private void OnTypewriterTick(DialogueTypewriterTick e)
         {
             if (_talkPlayer == null) return;
-            _talkPlayer.Hear(in e, Time.unscaledTimeAsDouble);
+            float gain = 1f;
+            if (e.WorldPosition is Vector2 at && _footTuning != null)
+            {
+                gain = OarStrokeVoicing.DistanceGain(Vector2.Distance(at, ListenerPosition(at)),
+                    _footTuning.VillagerFullMetres, _footTuning.VillagerEarshotMetres);
+            }
+            if (gain > 0f) _talkPlayer.Hear(in e, OneShotNow(), gain);
         }
 
         // ---- events -------------------------------------------------------------------------

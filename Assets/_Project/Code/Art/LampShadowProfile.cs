@@ -128,6 +128,19 @@ namespace HiddenHarbours.Art
                  "halo past the walls.")]
         [Min(0f)] [SerializeField] private float _roomLightPoolMinGain = 1f;
 
+        public enum FigureLook { Now, RoomPools, WarmFill, Stage }
+
+        [Header("People in lit rooms")]
+        public FigureLook RoomFigures = FigureLook.WarmFill;
+        [Tooltip("Extra warm light on figure midtones in linear space. Black ink and white highlights stay put.")]
+        public Vector3 FigureFill = new Vector3(1.6f, 1.22f, 0.85f);
+        [Tooltip("Only this room sprite has a stage. Leave empty for none.")]
+        public string StageSheet;
+        [Tooltip("Pool centre relative to the room pivot (xy), then horizontal and vertical radii in metres.")]
+        public Vector4 StagePool;
+        [Tooltip("Extra light at the centre of the stage, fading to zero at the edge.")]
+        public Vector3 StageLift;
+
         [Header("The village recedes while a room is shown")]
         [Tooltip("How far everything outside a shown roofed room steps back while the player is in it: the frame " +
                  "outside the room's sheet is dimmed and greyed by this share of the two amounts below. 0 = no " +
