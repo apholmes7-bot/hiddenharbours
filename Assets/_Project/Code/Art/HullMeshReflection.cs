@@ -328,11 +328,96 @@ namespace HiddenHarbours.Art
             }
         }
 
+        // One camera-owned batch. Project the real sockets and glass corners through
+        // the same plane as the hull, then let the water warp the combined picture.
+        internal sealed class Emission : IDisposable
+        {
+            readonly List<Vector3> _positions = new();
+            readonly List<Color> _colours = new();
+            readonly List<Vector2> _uv = new();
+            readonly List<int> _indices = new();
+            Mesh _mesh;
+            internal int Count => _indices.Count / 6;
+            internal void Clear()
+            {
+                _positions.Clear();
+                _colours.Clear();
+                _uv.Clear();
+                _indices.Clear();
+            }
+
+            internal void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Color colour, bool lens)
+            {
+                int first = _positions.Count;
+                _positions.Add(a); _positions.Add(b); _positions.Add(c); _positions.Add(d);
+                colour.a = lens ? 1 : 0;
+                for (int i = 0; i < 4; i++) _colours.Add(colour);
+                _uv.Add(Vector2.zero); _uv.Add(Vector2.right); _uv.Add(Vector2.one); _uv.Add(Vector2.up);
+                _indices.Add(first); _indices.Add(first+1); _indices.Add(first+2);
+                _indices.Add(first); _indices.Add(first+2); _indices.Add(first+3);
+            }
+
+            internal void Collect(IsoFacetHullRenderer hull, Matrix4x4 mirror, float luma)
+            {
+                if (!hull.TryGetComponent(out BoatLamps lamps) || !lamps.isActiveAndEnabled) return;
+                Matrix4x4 project = mirror * hull.PosedMesh.localToWorldMatrix;
+                bool cycle = luma >= BoatLampGlowSystem.CycleActiveLuminance;
+                var windows = lamps.Windows;
+                if (windows && windows.Lit && windows.PaneRenderer && windows.PaneRenderer.enabled &&
+                    windows.Spills != null && windows.Spills.Length > 0 && windows.Spills[0])
+                {
+                    float gain = windows.DrawnIntensity * windows.Spills[0].NightGateNow(luma, cycle);
+                    if (gain > 0)
+                    {
+                        Color colour = BoatLampPresets.For(HullLampKind.CabinGlow).Color.linear * gain;
+                        foreach (HullPane pane in windows.Panes)
+                        {
+                            if (!pane.IsUsable || !BoatWindowGlow.FacesCamera(project.MultiplyVector(pane.Outward))) continue;
+                            Quad(project.MultiplyPoint3x4(pane.Corner(-1,-1)), project.MultiplyPoint3x4(pane.Corner(1,-1)),
+                                 project.MultiplyPoint3x4(pane.Corner(1,1)), project.MultiplyPoint3x4(pane.Corner(-1,1)), colour, false);
+                        }
+                    }
+                }
+                if (lamps.Lights == null) return;
+                for (int i = 0; i < lamps.Lights.Length; i++)
+                {
+                    var light = lamps.Lights[i];
+                    if (!light || !light.isActiveAndEnabled) continue;
+                    float gain = light.Intensity * light.NightGateNow(luma, cycle);
+                    if (gain <= 0) continue;
+                    var p = project.MultiplyPoint3x4(hull.LampLens(i));
+                    float r = Mathf.Max(light.CoreRadiusMetres, BoatLampGlowLook.Current.LensRadiusMetres);
+                    Vector3 x = Vector3.right * r, y = Vector3.up * r;
+                    Quad(p-x-y, p+x-y, p+x+y, p-x+y, light.Color.linear * gain, true);
+                }
+            }
+
+            internal Mesh Upload()
+            {
+                if (Count == 0) return null;
+                if (!_mesh)
+                {
+                    _mesh = new Mesh { name = "Reflected hull lights", hideFlags = HideFlags.HideAndDontSave,
+                        indexFormat = IndexFormat.UInt32 };
+                    _mesh.MarkDynamic();
+                }
+                _mesh.Clear();
+                _mesh.SetVertices(_positions);
+                _mesh.SetColors(_colours);
+                _mesh.SetUVs(0, _uv);
+                _mesh.SetTriangles(_indices, 0, false);
+                return _mesh;
+            }
+
+            public void Dispose() => CoreUtils.Destroy(_mesh);
+        }
+
         internal sealed class Snapshot : IDisposable
         {
             internal readonly Packet[] Packets;
             internal RTHandle Output;
             internal Material ResolveMaterial;
+            internal readonly Emission Lights = new();
             internal readonly float[] Lit = new float[256];
             internal readonly List<MeshFilter> Fittings = new List<MeshFilter>();
             internal int Count, HullCount, Width, Height;
@@ -348,6 +433,7 @@ namespace HiddenHarbours.Art
                 Triangles = 0;
                 Overflow = false;
                 Array.Clear(Lit, 0, Lit.Length);
+                Lights.Clear();
             }
             internal bool Add(Renderer renderer, Mesh mesh, Matrix4x4 mirror, Vector4 plane, Camera camera)
             {
@@ -386,6 +472,7 @@ namespace HiddenHarbours.Art
             public void Dispose()
             {
                 for (int i = 0; i < Packets.Length; i++) Packets[i]?.Dispose();
+                Lights.Dispose();
                 CoreUtils.Destroy(ResolveMaterial);
                 ResolveMaterial = null;
                 InUse = false;
@@ -476,6 +563,7 @@ namespace HiddenHarbours.Art
             output.Ends = Vector4.zero;
             output.Width = width; output.Height = height;
             if (!camera.orthographic) return;
+            float luma = LightMath.Luminance(Shader.GetGlobalColor("_DayNightTint"));
             for (int f = 0; f < s_Figures.Count; f++) s_Figures[f].PrepareReflection();
             for (int i = 0; i < s_Hulls.Count; i++)
             {
@@ -522,7 +610,11 @@ namespace HiddenHarbours.Art
                         for (int p = first; p < output.Count; p++)
                             output.Packets[p].Properties.SetVector(FigureCutId, figureCut);
                     }
-                if (output.Count > before) output.HullCount++;
+                if (output.Count > before)
+                {
+                    output.HullCount++;
+                    output.Lights.Collect(hull, mirror, luma);
+                }
                 if (!fits || output.HullCount > maxHulls || output.Triangles > maxTriangles)
                 {
                     output.Clear(); output.Overflow = true; return;

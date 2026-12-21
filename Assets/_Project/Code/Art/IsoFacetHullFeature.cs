@@ -710,6 +710,7 @@ namespace HiddenHarbours.Art
                 public Material Material;
                 public TextureHandle Facet, Dark, Key, Depth;
                 public HullMeshReflection.Snapshot MeshSnapshot;
+                public Mesh Lights;
                 public Vector4 TexSize;
                 /// <summary>ADR 0031: this frame's keyline-gate value, applied to the material in
                 /// the render func through <see cref="IsoFacetKeylineGate.Apply"/>.</summary>
@@ -1461,8 +1462,11 @@ namespace HiddenHarbours.Art
                 {
                     data.Material = snapshot.ResolveMaterial;
                     data.MeshSnapshot = snapshot;
+                    data.Lights = snapshot.Lights.Upload();
                     data.Facet = facet; data.Dark = dark; data.Key = key; data.Depth = trueDepth;
+                    float grid = GameServices.HullReflectionStreakPixels;
                     data.TexSize = new Vector4(outputWidth, outputHeight, 0, 0);
+                    data.Material.SetVector(HullMeshReflection.FadeId, new Vector4(0, 0, grid, 0));
                     data.KeylineFlood = KeylineFlood;
                     data.FigureInk = IsoFacetFigureInk.Value;
                     builder.UseTexture(facet, AccessFlags.Read);
@@ -1484,6 +1488,11 @@ namespace HiddenHarbours.Art
                         IsoFacetKeylineGate.Apply(d.Material, d.KeylineFlood);
                         IsoFacetFigureInk.Apply(d.Material, d.FigureInk);
                         Blitter.BlitTexture(ctx.cmd, new Vector4(1, 1, 0, 0), d.Material, 1);
+                        if (d.Lights)
+                        {
+                            d.Material.SetFloat("_HHGlassTolerance", BoatLampLook.Current.PaneHiddenBehindMetres);
+                            ctx.cmd.DrawMesh(d.Lights, Matrix4x4.identity, d.Material, 0, 2);
+                        }
                         d.MeshSnapshot.InUse = false;
                     });
                 }

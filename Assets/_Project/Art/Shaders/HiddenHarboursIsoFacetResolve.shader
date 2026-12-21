@@ -308,5 +308,54 @@ Shader "Hidden/HiddenHarbours/IsoFacetResolve"
             #pragma target 3.5
             ENDHLSL
         }
+        Pass
+        {
+            Name "HHHullReflectedLights"
+            ZTest Always
+            ZWrite Off
+            Cull Off
+            Blend One One
+            ColorMask RGB
+            HLSLPROGRAM
+            #pragma vertex LampVertex
+            #pragma fragment LampFragment
+            #pragma target 3.5
+            float _HHGlassTolerance;
+
+            struct LampPoint { float3 position : POSITION; float4 tint : COLOR; float2 uv : TEXCOORD0; };
+            struct LampPixel { float4 screen : SV_POSITION; float4 tint : COLOR; float2 uv : TEXCOORD0; float depth : TEXCOORD1; };
+
+            LampPixel LampVertex(LampPoint v)
+            {
+                LampPixel o;
+                o.screen = TransformWorldToHClip(v.position);
+                o.screen.z = 0.5 * o.screen.w;
+                o.depth = -TransformWorldToView(v.position).z;
+                o.tint = v.tint;
+                o.uv = v.uv;
+                return o;
+            }
+
+            float4 LampFragment(LampPixel i) : SV_Target
+            {
+                uint w, h;
+                _HHDepthTex.GetDimensions(w, h);
+                int2 p = min(int2(i.screen.xy * float2(w,h) / _HHMeshReflectSize.xy), int2(w-1,h-1));
+                float depth = _HHDepthTex.Load(int3(p, 0));
+                if (depth != 0 && depth + _HHGlassTolerance < i.depth) discard;
+                float2 q = i.uv * 2 - 1;
+                float shape = saturate(1 - dot(q,q));
+                if (i.tint.a < 0.5)
+                {
+                    // Break up the broad glass on the same streak grid as the hull.
+                    float2 cell = floor(i.screen.xy);
+                    float row = HHMeshReflectFadeThreshold(int2(cell), HHMeshReflectCellNoise(cell));
+                    shape = saturate(shape + row - 0.5);
+                }
+                // Add radiance only. The ordinary hull still owns coverage, fade and the water warp.
+                return HHReflectPremultiply(i.tint.rgb, shape, 1, _DayNightTint.rgb);
+            }
+            ENDHLSL
+        }
     }
 }
