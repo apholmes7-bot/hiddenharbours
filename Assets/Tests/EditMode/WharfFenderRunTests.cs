@@ -153,7 +153,11 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.AreEqual(run.LipWorldY, Num(face.Field("_lipWorldY")), 1e-4f);
                     StringAssert.Contains("_configured: 1", face.Text);
                     StringAssert.DoesNotContain("_heightTexture: {fileID: 0}", face.Text, run.Id + ": cut by its own height map");
-                    Assert.AreEqual(-run.DeckElevationMetres, ParseVec3(face.Field("_heightDecode")).z, 1e-4f, run.Id + ": heights read from the deck");
+                    // St Peters' strings behind the landing's lobster boat are read from her line, so they stop where
+                    // she meets the water (StPetersWharfFittingsWaterlineTests); every other string from the deck.
+                    float datum = run.RegionScene == "StPeters"
+                        ? StPetersWharf.HungFittingDatumMetres(WorldOf(scene, s).x, run.DeckElevationMetres) : run.DeckElevationMetres;
+                    Assert.AreEqual(-datum, ParseVec3(face.Field("_heightDecode")).z, 1e-4f, run.Id + ": heights read from the datum");
                 }
             }
         }

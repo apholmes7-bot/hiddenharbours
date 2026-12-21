@@ -33,8 +33,10 @@ namespace HiddenHarbours.Tests.EditMode
             public float ElevationAt(Vector2 p) => field.ElevationAt(p);
         }
 
+        /// <summary>The open-coast pier is no glass basin: no land stops the swell there. Since the director's
+        /// 2026-12-20 call its harbour keeps only its authored share, at every tide (HarbourSwellShelterTests).</summary>
         [Test]
-        public void StPetersExposedPier_CanCarryTheOceanSwell()
+        public void StPetersExposedPier_KeepsItsHarboursShareOfTheOceanSwell()
         {
             var region = AssetDatabase.LoadAssetAtPath<RegionDef>("Assets/_Project/Data/Regions/StPeters.asset");
             var map = AssetDatabase.LoadAssetAtPath<PaintedHeightMap>("Assets/_Project/Data/Terrain/StPetersSeabed.asset");
@@ -46,9 +48,12 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var at = new Vector2(211f, -6f);
             var direction = SwellMath.Direction(in climate, 12345, 0.0, 1800f);
-            Assert.AreEqual(1f, basins.TransmissionAt(at));
+            float share = basins.HarbourSwellShare;
+            Assert.That(share, Is.GreaterThan(0f).And.LessThan(1f), "the pier keeps a share of the swell: neither glass nor open");
+            Assert.AreEqual(share, basins.TransmissionAt(at));
             foreach (float tide in new[] { 0f, 2.2f })
-                Assert.AreEqual(1f, SwellMath.ShelterAt(at, direction, tide, bed, in climate, in basins));
+                Assert.AreEqual(share, SwellMath.ShelterAt(at, direction, tide, bed, in climate, in basins), 1e-6f,
+                    "no land stops the swell on its way in: only the harbour's share");
         }
 
         public static void Verify(ITidalTerrain bed, SwellClimateSettings climate, SwellShelterSettings basins,

@@ -1300,9 +1300,19 @@ namespace HiddenHarbours.Art
         public void SetAshoreStepMetres(float metres)
         {
             if (!IsAshore || _meshChild == null || _def == null) return;
-            _ashoreStepMetres = metres;
+            SetAshoreGroundStep(_meshChild.localRotation * new Vector3(0f, metres, 0f));
+        }
+
+        /// <summary>Draw the figure at a station-relative ground offset, independent of her yaw.</summary>
+        public void SetAshoreGroundStep(Vector2 step)
+        {
+            if (!IsAshore || _meshChild == null || _def == null) return;
+            _ashoreStep = step;
+            _ashoreStepMetres = step.magnitude;
             ApplyAshoreGroundOffset();
         }
+
+        private Vector2 _ashoreStep;
 
         /// <summary>The step this figure is drawn ahead by (<see cref="SetAshoreStepMetres"/>), ground metres.</summary>
         public float AshoreStepMetres => _ashoreStepMetres;
@@ -1311,10 +1321,7 @@ namespace HiddenHarbours.Art
 
         private void ApplyAshoreGroundOffset()
         {
-            Vector3 step = Mathf.Approximately(_ashoreStepMetres, 0f)
-                ? Vector3.zero
-                : _meshChild.localRotation * new Vector3(0f, _ashoreStepMetres, 0f);
-            var p = new Vector3(step.x, step.y, _ashoreLiftMetres);
+            var p = new Vector3(_ashoreStep.x, _ashoreStep.y, _ashoreLiftMetres);
             if (_meshChild.localPosition != p) _meshChild.localPosition = p;
             // The overlay is the window she is composited through: a step out of her cell is padded for.
             SetHeldReachMetres(HeldReachStep, Mathf.Abs(_ashoreStepMetres));
@@ -1485,6 +1492,7 @@ namespace HiddenHarbours.Art
             _props.SetFloat(IsoFacetShaderIds.HullIdFore, 0f);
             _props.SetFloat(IsoFacetShaderIds.HullIdForeSpan, 0f);
             _meshRenderer.SetPropertyBlock(_props);
+            RoomAmbient.SetFigureLight(_props, p);
             _overlayRenderer.SetPropertyBlock(_props);
 
             if (_sortSource == null) return;
