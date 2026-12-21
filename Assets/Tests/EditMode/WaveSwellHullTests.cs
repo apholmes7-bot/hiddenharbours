@@ -78,7 +78,8 @@ namespace HiddenHarbours.Tests.EditMode
             public float Torque;
         }
 
-        Frame[] Sail(string regionName, Vector2 position, bool continuous, bool swell)
+        Frame[] Sail(string regionName, Vector2 position, bool continuous, bool swell,
+                     GameConfig source = null, bool harbourTakenOut = false, int count = 150)
         {
             GameServices.Reset();
             var config = ScriptableObject.CreateInstance<GameConfig>();
@@ -88,8 +89,8 @@ namespace HiddenHarbours.Tests.EditMode
             root.transform.position = position;
             try
             {
-                config.WaveField = WaveSwellTests.Field();
-                config.WaveFetch = default;
+                config.WaveField = source != null ? source.WaveField : WaveSwellTests.Field();
+                config.WaveFetch = source != null ? source.WaveFetch : default;
                 var clock = new Clock();
                 var weather = new Weather();
                 var region = AssetDatabase.LoadAssetAtPath<RegionDef>(
@@ -99,7 +100,9 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.IsNotNull(region); Assert.IsNotNull(climate);
                 GameServices.Config = config; GameServices.Clock = clock; GameServices.Environment = weather;
                 GameServices.CurrentRegionId = region.Id;
-                if (swell) GameServices.RegisterSwellClimate(region.Id, climate, region.SwellShelter);
+                var shelter = region.SwellShelter;
+                if (harbourTakenOut) { shelter.Harbour = Vector4.zero; shelter.HarbourSwellShare = 0f; shelter.HarbourFeatherMeters = 0f; }
+                if (swell) GameServices.RegisterSwellClimate(region.Id, climate, shelter);
                 DisplacedSea.Publish(this, new DisplacedSeaState(1f, 0.6f));
                 var hull = new Hull { Continuous = continuous };
                 var motion = root.AddComponent<BoatWaveMotion>();
@@ -108,7 +111,7 @@ namespace HiddenHarbours.Tests.EditMode
                 var settings = config.WaveField;
                 var policy = SeakeepingSettings.Default;
                 var response = new SeakeepingResponse(1f, 0f);
-                var frames = new Frame[150];
+                var frames = new Frame[count];
                 for (int i = 0; i < frames.Length; i++)
                 {
                     clock.Seconds = 900.0 + i / 30.0;
@@ -150,6 +153,46 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual(0f, on[i].Roll); Assert.AreEqual(0f, on[i].Pitch);
                 Assert.AreEqual(off[i], on[i], "swell hidden by the water must not move a hull or change seakeeping");
             }
+        }
+
+        const string GameConfigPath = "Assets/_Project/Data/Config/GameConfig.asset";
+        const string MoniquePath = "Assets/_Project/Data/Traps/StpLandryMoniquePotDay.asset";
+
+        static (float heave, float scale) PeakToPeak(Frame[] frames, int skip)
+        {
+            float lo = float.MaxValue, hi = float.MinValue, scale = 0f;
+            for (int i = skip; i < frames.Length; i++)
+            {
+                lo = Mathf.Min(lo, frames[i].Heave); hi = Mathf.Max(hi, frames[i].Heave);
+                scale = Mathf.Max(scale, frames[i].Scale);
+            }
+            return (hi - lo, scale);
+        }
+
+        /// <summary>
+        /// The island lobster boat at her St Peters berth in a flat calm (no wind; the ocean swell alone), on the
+        /// game's own wave field (director, 2026-12-20: roughly 0.08-0.12 m peak to peak, roll and pitch reduced to
+        /// match). This seam harness draws no hull of its own, so its heave runs lower than the game's (the game's
+        /// probe measured 0.30-0.43 m open and 0.08-0.115 m sheltered, Zz_AlongsideBob_Probe); what it locks is the
+        /// rule that puts the game in that band: the swell reaches her berth, her heave keeps the harbour's share of
+        /// the open sea's, and her rig's rock keeps exactly that share.
+        /// </summary>
+        [Test]
+        public void StPetersLobsterBerth_InAFlatCalm_KeepsTheHarboursShareOfTheRide()
+        {
+            var real = AssetDatabase.LoadAssetAtPath<GameConfig>(GameConfigPath);
+            var pot = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Fishing.NpcPotDayDef>(MoniquePath);
+            var region = AssetDatabase.LoadAssetAtPath<RegionDef>("Assets/_Project/Data/Regions/StPeters.asset");
+            Assert.IsNotNull(real, GameConfigPath); Assert.IsNotNull(pot, MoniquePath); Assert.IsNotNull(region);
+            const int frames = 30 * 24, skip = 30 * 4;
+            var before = PeakToPeak(Sail("StPeters", pot.BerthPosition, true, true, real, harbourTakenOut: true, count: frames), skip);
+            var after = PeakToPeak(Sail("StPeters", pot.BerthPosition, true, true, real, count: frames), skip);
+            string seen = $"heave p-p before {before.heave:0.000} m after {after.heave:0.000} m; rock scale before {before.scale:0.000} after {after.scale:0.000}";
+            TestContext.WriteLine(seen);
+            float share = region.SwellShelter.HarbourSwellShare;
+            Assert.That(before.heave, Is.GreaterThan(0.15f), "the ocean swell reaches her berth when the harbour is taken out: " + seen);
+            Assert.That(after.heave / before.heave, Is.InRange(share - 0.05f, share + 0.05f), "her ride keeps the harbour's share: " + seen);
+            Assert.AreEqual(region.SwellShelter.HarbourSwellShare * before.scale, after.scale, 1e-4f, "her rig's rock keeps the harbour's share: " + seen);
         }
 
         [TestCase("StPeters", 300f, -180f, true)]

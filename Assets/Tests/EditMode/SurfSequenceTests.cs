@@ -26,7 +26,11 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
-        const string BaseWaterHash = "fed1acb4a747c2fd74eb1bd318f98c121e5eead4039c8cd78b20b739b3e3b8f4";
+        // Approved calmer St Peters swell (fix/harbour-shelters-swell). The control pins the whole
+        // shader outside B1 and F2, including the new uniform, SwellHarbourTransmission and its
+        // call in SWELL_MARCH_BODY before the terrain march. No surf or bore calculation changed.
+        // Previous control SHA256: fed1acb4a747c2fd74eb1bd318f98c121e5eead4039c8cd78b20b739b3e3b8f4
+        const string BaseWaterHash = "a3a50524b5c7fc548607e2c11815382f8e54be67d7d245ca62ea7bf17aa83c8c";
         // Re-approved at the shore steer's dry-land reach (fix/water-swell-steer-near-shore-only, the spring-low pale lines
         // over the deepened St Peters shelf, under the owner's ruling of 12-04 to deepen the seabed): SwellDir and
         // FoamDriftDir read ShoreSteerDir in place of ShoreDir, which keeps the shore direction only where dry land at
@@ -417,7 +421,9 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(Hash(Read(AdvectPath)),
                 // The arrival (fix/shore-wash-colour, 11-29) reads the deposit's pulse later where its front has further to come, by the sheet's
                 // sweep from _HHSurfDepositSweep (0 = as before, bit-exact), outside both twins; the pinned source includes it.
-                Is.EqualTo("354a3d77df445d3f4340cd9ec2b84410358236d0aa406095456aa6c1813efeb0"));
+                // Approved calmer St Peters swell (fix/harbour-shelters-swell), same input edits as Water.
+                // Previous full shader SHA256: 354a3d77df445d3f4340cd9ec2b84410358236d0aa406095456aa6c1813efeb0
+                Is.EqualTo("5bc0af6b77292472a12c2cdef2fef4384de5ab19518f51ca2aa34747a32d00f1"));
             Assert.That(Hash(Read("Assets/_Project/Code/Core/Environment/BreakerMath.cs")),
                 // The drain (fix/shore-wash-colour, 11-28) adds BoreSheetBuilt01, the CPU twin of the shader's sheet build; BoreSheet01 unchanged; the pinned source includes it.
                 // The arrival (fix/shore-wash-colour, 11-29) adds SheetSweepDelaySeconds and BoreSheetSwept01, the CPU twins of the shader's sheet sweep; BoreSheet01 unchanged; the pinned source includes them.
