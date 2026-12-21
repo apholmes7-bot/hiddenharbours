@@ -124,6 +124,7 @@ Shader "HiddenHarbours/TidalFace"
             HLSLPROGRAM
             #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl"
 
+            #pragma target 3.5
             #pragma vertex UnlitVertex
             #pragma fragment UnlitFragment
 
@@ -155,7 +156,31 @@ Shader "HiddenHarbours/TidalFace"
             // THE DRAWN WATERLINE, published by WaterSurface for everything that meets the sea without
             // being it: x = the eased sea level in metres above the game's datum, w = 1 once published.
             // All-zero is the unset state and means there is no sea here.
+            float4 _HHFaceTide;
             float4 _HHSeaLevelWorld;
+            Texture2D<float4> _HHHullScreenTex;
+            float _HHHullDepthLive;
+            float4 _HHBerthRows[256];
+
+            // Follow the actual column of the posed hull up from the face. The
+            // camera has already depth-tested her against the displaced surface.
+            // Keep the lip and anything in front of her. Never move the sea.
+            bool BehindHull(float2 pixel, float worldY, float metresPerRow)
+            {
+                if (_HHHullDepthLive < 0.5 || worldY > _HHFaceTide.x) return false;
+                float rise = _HHFaceTide.x - worldY + max(0, _HHSeaLevelWorld.x * _HHFaceTide.z);
+                const int samples = 16;
+                [loop] for (int j = 0; j <= samples; ++j)
+                {
+                    int2 p = int2(pixel.x, pixel.y + rise * j / (samples * metresPerRow));
+                    if (p.y < 0 || p.y >= _ScreenParams.y) break;
+                    uint id = (uint)round(_HHHullScreenTex.Load(int3(p,0)).a * 255);
+                    if (id == 0) continue;
+                    float4 row = _HHBerthRows[id];
+                    if (row.w > 0 && row.x < _HHFaceTide.x) return true;
+                }
+                return false;
+            }
 
             // THE STILL WATER above the tide (ADR 0046), the water shader's own read: ponds and a
             // brook's fresh reach stand ABOVE the sea, and a face standing in one is wet to the pond's
@@ -176,7 +201,6 @@ Shader "HiddenHarbours/TidalFace"
             // Per RENDERER (MaterialPropertyBlock), deliberately outside UnityPerMaterial: one wharf
             // draws six runs of face off one material and each run stands on its own lip, so folding
             // this into the batched block would cut every wall at one wall's waterline.
-            float4 _HHFaceTide;
             TEXTURE2D(_HHFaceHeight);
             SAMPLER(sampler_HHFaceHeight);
             float4 _HHFaceHeightDecode;
@@ -208,12 +232,15 @@ Shader "HiddenHarbours/TidalFace"
                 // The uv step per screen pixel, taken here in uniform flow: the dressing's rock relief
                 // samples its neighbours inside branches, where a gradient instruction may not run.
                 float2 uvStep = fwidth(input.uv);
+                float metresPerRow = ddy(input.faceWorldXY.y);
                 float waterlineWorldY = -1e30;
                 // The water over this pixel is max(tide, still) — the level the water shader
                 // draws beneath it (ADR 0046). No still water: -1e30, and sea IS the tide.
                 float sea = max(_HHSeaLevelWorld.x, StillLevelAt(input.faceWorldXY));
                 if (_HHFaceTide.w > 0.5 && _HHSeaLevelWorld.w > 0.5)
                 {
+                    if ((_HHFaceHeightDecode.w > 0.5 || (dressed && _HHFaceDress.x < 2.5)) &&
+                        BehindHull(input.positionCS.xy, input.faceWorldXY.y, metresPerRow)) discard;
                     if (_HHFaceHeightDecode.w > 0.5)
                     {
                         float height = _HHFaceHeightDecode.x +

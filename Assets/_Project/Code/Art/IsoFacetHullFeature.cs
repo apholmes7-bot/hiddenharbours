@@ -207,6 +207,7 @@ namespace HiddenHarbours.Art
             // §26.10's activation opted the fleet in (IsoFacetHullPresentationService.Install) and
             // the trees in (DecorPrefabBuilder / AcadianTreeCatalog), so a live harbour records this
             // pass deliberately, and Water.mat ships _ObjectReflectStrength 0.5 to show it.
+            IsoFacetHullRegistry.PublishBerthRows();
             bool meshReflect = GameServices.HullMeshReflections;
             HullMeshReflection.SetMode(meshReflect);
             bool reflect = (meshReflect ? ReflectionRegistry.NonHullCount : ReflectionRegistry.Count) > 0;

@@ -46,6 +46,24 @@ namespace HiddenHarbours.Art
         /// <summary>How many hulls are live. Half of the renderer feature's cheap gate.</summary>
         public static int Count => s_Hulls.Count;
 
+        // Same eight-bit ownership index as the resolved image, including fore bands.
+        // An ashore figure or a released id must never punch a hole in the quay.
+        static readonly Vector4[] BerthRows = new Vector4[256];
+        static readonly int BerthRowsId = Shader.PropertyToID("_HHBerthRows");
+        internal static void PublishBerthRows()
+        {
+            System.Array.Clear(BerthRows, 0, BerthRows.Length);
+            foreach (var hull in s_Hulls)
+            {
+                if (!hull || hull.HullId <= 0 || !hull.PosedMesh) continue;
+                var row = new Vector4(hull.transform.position.y, hull.PosedMesh.position.y, 0, 1);
+                BerthRows[hull.HullId] = row;
+                for (int band = hull.ForeHullId; band > 0 && band <= hull.ForeHullIdTop; band++)
+                    BerthRows[band] = row;
+            }
+            Shader.SetGlobalVectorArray(BerthRowsId, BerthRows);
+        }
+
         /// <summary>How many figures hold a facet id with no hull under them (ashore). The other
         /// half of the renderer feature's gate; never folded into <see cref="Count"/>.</summary>
         public static int FigureCount => s_FigureIds.Count;
