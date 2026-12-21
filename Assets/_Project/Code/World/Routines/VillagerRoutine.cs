@@ -255,6 +255,8 @@ namespace HiddenHarbours.World
         }
 
         private readonly FootPrintTrail _footPrints = new FootPrintTrail();
+        // The plan last looked at for props its acted work brings (a clam bucket): the component is added once.
+        private RoutinePlan _propsPlanSeen;
 
         void OnEnable()
         {
@@ -311,7 +313,16 @@ namespace HiddenHarbours.World
 
             RoutinePlan today = Today;
             RoutinePose pose = today.SampleAt(clock.HourOfDay, secondsPerGameHour);
+            // A block of acted work (closing up the store, digging into a bucket) moves her about her station by
+            // its steps, from the same clock (rule 5): the place and facing are the step's.
+            pose = NpcChoreographyActivityDef.Choreograph(today, in pose, clock.HourOfDay, secondsPerGameHour, out _);
             Pose = pose;
+            if (!ReferenceEquals(today, _propsPlanSeen))
+            {
+                _propsPlanSeen = today;
+                if (NpcChoreographyProps.PlanHasProps(today) && !TryGetComponent(out NpcChoreographyProps _))
+                    gameObject.AddComponent<NpcChoreographyProps>();
+            }
 
             if (_itinerary != null && UpdateLegs(clock, secondsPerGameHour)) return;
 

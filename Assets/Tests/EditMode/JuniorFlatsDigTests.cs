@@ -31,6 +31,7 @@ namespace HiddenHarbours.Tests.EditMode
         const string LibraryPath = "Assets/_Project/Resources/BeachLifeLibrary.asset";
         const string RoutinePath = "Assets/_Project/Data/Routines/JuniorPoirierRoutine.asset";
         const string DigPath = "Assets/_Project/Data/NPCs/Activities/FlatsDigActivity.asset";
+        const string BucketPath = "Assets/_Project/Data/NPCs/Activities/FlatsDigBucketActivity.asset";
         const string ClamDigPath = "Assets/_Project/Data/Beaches/BeachClamDig.asset";
         const string SkinPath = "Assets/_Project/Data/Characters/Skin/junior_poirier.asset";
         const string Region = "region.st_peters";
@@ -81,6 +82,7 @@ namespace HiddenHarbours.Tests.EditMode
         RoutineStations _stations;
         RoutineDef _junior;
         NpcStandingActivityDef _dig;
+        NpcChoreographyActivityDef _bucket;
         BeachActivityDef _clamDig;
         readonly List<Day> _days = new List<Day>();
 
@@ -89,6 +91,8 @@ namespace HiddenHarbours.Tests.EditMode
         {
             _junior = AssetDatabase.LoadAssetAtPath<RoutineDef>(RoutinePath);
             _dig = AssetDatabase.LoadAssetAtPath<NpcStandingActivityDef>(DigPath);
+            _bucket = AssetDatabase.LoadAssetAtPath<NpcChoreographyActivityDef>(BucketPath);
+            Assert.That(_bucket, Is.Not.Null, BucketPath);
             _clamDig = AssetDatabase.LoadAssetAtPath<BeachActivityDef>(ClamDigPath);
             Assert.That(_junior, Is.Not.Null, RoutinePath);
             Assert.That(_dig, Is.Not.Null, DigPath);
@@ -220,8 +224,10 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (RoutineEntry e in all)
             {
                 string at = $"{e.StationId} at {e.StartHour.ToString(CultureInfo.InvariantCulture)}";
-                if (IsFlatsWork(e)) Assert.That(e.Doing, Is.SameAs(_dig), "digs at work: " + at);
-                else Assert.That(e.Doing, Is.Not.SameAs(_dig), "digs only at work on the flats: " + at);
+                // Since 2026-12-20 the dig fills a bucket (JuniorClamBucketTests): the same clip and tool, in loops.
+                if (IsFlatsWork(e)) Assert.That(e.Doing, Is.SameAs(_bucket), "digs at work: " + at);
+                else Assert.That(e.Doing, Is.Not.SameAs(_bucket), "digs only at work on the flats: " + at);
+                Assert.That(e.Doing, Is.Not.SameAs(_dig), "the bare dig is the bucket work's now: " + at);
             }
         }
 
@@ -245,6 +251,9 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(_dig.Rotation.TurnSeconds, Is.GreaterThanOrEqualTo(seconds * 4f), "several digs a turn");
             Assert.That(_dig.TurnDegrees, Is.EqualTo(0f), "he faces as the flats head says");
             Assert.That(_dig.StepMetres, Is.EqualTo(0f), "drawn on his station");
+            ChoreoStep digging = _bucket.Loop.Single(s => s.State == _clamDig.WorkState);
+            Assert.That(digging.HeldProp, Is.SameAs(_clamDig.HeldProp), "the bucket work digs with the beach dig's tool");
+            Assert.That(digging.At, Is.EqualTo(Vector2.zero), "on his station");
         }
 
         /// <summary>Every minute he is drawn digging he is standing at the flats head inside a flats block; every
@@ -266,17 +275,17 @@ namespace HiddenHarbours.Tests.EditMode
                 float hisHour = d.Stops[lastFlats + 1].DepartureHour;
 
                 RoutinePose before = d.Plan.SampleAt(hisHour - 0.25f, _perHour);
-                if (before.Walking || !(d.Plan.DoingAt(before.BlockIndex) is NpcStandingActivityDef s) || s != _dig)
+                if (before.Walking || !ReferenceEquals(d.Plan.DoingAt(before.BlockIndex), _bucket))
                     problems.AppendLine($"seed {d.Seed} day {d.Index} ({d.Outing}): not digging a quarter hour before {hisHour:F3}");
 
                 for (float h = 0f; h < 24f; h += StepMinutes / 60f)
                 {
                     RoutinePose pose = d.Plan.SampleAt(h, _perHour);
-                    bool digs = !pose.Walking && ReferenceEquals(d.Plan.DoingAt(pose.BlockIndex), _dig);
+                    bool digs = !pose.Walking && ReferenceEquals(d.Plan.DoingAt(pose.BlockIndex), _bucket);
                     if (!digs) continue;
                     if (h >= hisHour)
                         problems.AppendLine($"seed {d.Seed} day {d.Index}: digging at {h:F3}, after his hour {hisHour:F3}");
-                    else if (Vector2.Distance(pose.Position, flats.Position) > 0.5f)
+                    else if (Vector2.Distance(pose.Position - _bucket.StartAt, flats.Position) > 0.5f)
                         problems.AppendLine($"seed {d.Seed} day {d.Index}: digging at {h:F3} {pose.Position} off the flats head");
                 }
             }
@@ -303,7 +312,7 @@ namespace HiddenHarbours.Tests.EditMode
                 for (float h = 0f; h < 24f; h += StepMinutes / 60f)
                 {
                     RoutinePose pose = d.Plan.SampleAt(h, _perHour);
-                    if (pose.Walking || !ReferenceEquals(d.Plan.DoingAt(pose.BlockIndex), _dig)) continue;
+                    if (pose.Walking || !ReferenceEquals(d.Plan.DoingAt(pose.BlockIndex), _bucket)) continue;
                     workMinutes += StepMinutes;
                     double t = (d.Index + h / 24.0) * _cfg.SecondsPerDay;
                     float over = d.Sky.WaterLevelAt(t) - ground;
