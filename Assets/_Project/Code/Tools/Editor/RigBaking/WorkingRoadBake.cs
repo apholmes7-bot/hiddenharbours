@@ -36,13 +36,23 @@ namespace HiddenHarbours.Tools.RigBaking
         [Serializable] class Hitch { public float[] coupling_point; }
 #pragma warning restore CS0649
 
+        // Only published chassis folders belong to this intake.
+        public static string[] Sidecars()
+        {
+            string[] folders = { "crane", "cube", "fish", "freight", "highroof", "oil",
+                                 "panel", "pickup", "service", "stake", "tipper", "tractor" };
+            return folders.SelectMany(folder => Directory.GetFiles(Root + "road-fleet-kit-2/" + folder,
+                                                                    "*.gameplay.json"))
+                          .Select(path => path.Replace('\\', '/'))
+                          .OrderBy(path => path, StringComparer.Ordinal).ToArray();
+        }
+
         public static void BakeMissing()
         {
             int failed = 0;
-            foreach (string file in Directory.GetFiles(Root + "road-fleet-kit-2", "*.gameplay.json",
-                                                        SearchOption.AllDirectories).OrderBy(x => x, StringComparer.Ordinal))
+            foreach (string file in Sidecars())
             {
-                try { Bake(file.Replace('\\', '/')); }
+                try { Bake(file); }
                 catch (Exception e) { Debug.LogError($"Working road {file}: {e}"); failed++; }
             }
             AssetDatabase.SaveAssets();
@@ -53,8 +63,8 @@ namespace HiddenHarbours.Tools.RigBaking
 
         public static System.Collections.Generic.IEnumerable<Vehicle> Catalogue()
         {
-            foreach (var file in Directory.GetFiles(Root + "road-fleet-kit-2", "*.gameplay.json", SearchOption.AllDirectories))
-                yield return Describe(file.Replace('\\', '/'));
+            foreach (var file in Sidecars())
+                yield return Describe(file);
         }
 
         static Vehicle Describe(string file)
@@ -98,7 +108,12 @@ namespace HiddenHarbours.Tools.RigBaking
         {
             var v = Describe(file);
             var asset = v.VehicleDefPath;
-            if (File.Exists(asset)) return;
+            if (File.Exists(asset))
+            {
+                // Upgrade the drawing flags in place, preserving the baked geometry and authored cargo.
+                VehicleBodyBakeCli.ApplyFlatTones(AssetDatabase.LoadAssetAtPath<VehicleMeshDef>(v.MeshAssetPath));
+                return;
+            }
             var data = JsonUtility.FromJson<Pick>(File.ReadAllText(file));
             var mesh = VehicleMeshAssetBaker.Bake(v);
             mesh.TireWidthMeters = data.WHEELS.tire_width_m;
@@ -113,7 +128,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 mesh.ReceiverBall = Point(data.TOW.hitch.coupling_point);
                 mesh.TowRatingKg = data.TOW.max_kg;
             }
-            EditorUtility.SetDirty(mesh);
+            VehicleBodyBakeCli.ApplyFlatTones(mesh);
             var def = AssetDatabase.LoadAssetAtPath<VehicleDef>(asset);
             def.MassKg = data.BODY.mass_kg;
             def.WorkFleetOnly = true;

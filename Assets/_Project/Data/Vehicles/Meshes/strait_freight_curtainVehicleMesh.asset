@@ -455,6 +455,8 @@ MonoBehaviour:
   HeadlightRange: 8
   HeadlightHalfAngle: 19
   TailGlowRange: 0.45
+  HeadlightIntensity: 0.24
+  TailIntensity: 0.6
   MaxInnerSteerDegrees: 35
   MaxOuterSteerDegrees: 30.317213
   SteeredAxle: 0
@@ -543,4 +545,4 @@ MonoBehaviour:
     StateProps: []
     StateNames: []
     ParentSlot: 
-  FlatTones: 0
+  FlatTones: 1
