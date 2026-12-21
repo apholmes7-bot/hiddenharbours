@@ -164,7 +164,9 @@ namespace HiddenHarbours.Tests.PlayMode
 
         /// <summary>Park the game's own camera on a place, take the game's own framing, and only then stop
         /// the world — laws 3 and 4.</summary>
-        public IEnumerator FrameOn(Vector2 at)
+        public IEnumerator FrameOn(Vector2 at) => FrameOn(at, PlateHeightPx);
+
+        public IEnumerator FrameOn(Vector2 at, int height)
         {
             // ⚠ The follow and the camera are taken from the SAME core, the one this load brought. A core an
             // earlier class left behind (#764) also has a CameraFollow and a Main Camera: picking the follow
@@ -216,7 +218,7 @@ namespace HiddenHarbours.Tests.PlayMode
                                      "be a frame behind every plate below");
 
             Camera = cam;
-            Height = PlateHeightPx;
+            Height = height;
             Width = Mathf.RoundToInt(Height * cam.aspect);
             _rt = new RenderTexture(Width, Height, 24, RenderTextureFormat.ARGBHalf);
             _rt.Create();
