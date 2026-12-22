@@ -4,6 +4,9 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using HiddenHarbours.Core;
 using HiddenHarbours.UI;
 
@@ -211,6 +214,46 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(0, _gameLoaded, "and nothing is told the game has loaded");
             Assert.IsTrue(TitleScreen.IsOpen, "the title page is on screen");
             Assert.IsTrue(ScreenShows(ShellStrings.GameTitle), "with the game's name on it");
+        }
+
+        [UnityTest]
+        public IEnumerator Credits_ScrollAndReturnToTheirEntryWithoutLoadingTheSave()
+        {
+            GivenSave(existing: true);
+            ShellFlow.EnterTitle();
+            yield return null;
+            var entry = FindButton("Credits");
+            Assert.AreSame(entry, FindButton("Settings").navigation.selectOnDown);
+            Assert.AreSame(FindButton("Quit"), entry.navigation.selectOnDown);
+            var events = EventSystem.current;
+            entry.OnSubmit(new BaseEventData(events));
+            yield return null;
+            Assert.IsTrue(ScreenShows(ShellStrings.CreditsHint));
+            Assert.IsTrue(ScreenShows("Luftrum"));
+            Assert.IsTrue(ScreenShows("wildear1"));
+            Assert.IsNull(FindButton("Quit"));
+
+            var scroll = Object.FindAnyObjectByType<CreditsSheet>().GetComponentInChildren<ScrollRect>();
+            Assert.Greater(scroll.content.rect.height, scroll.viewport.rect.height);
+            scroll.OnScroll(new PointerEventData(events) { scrollDelta = Vector2.down });
+            Assert.Less(scroll.verticalNormalizedPosition, 1f);
+            var pad = InputSystem.AddDevice<Gamepad>();
+            try
+            {
+                float before = scroll.verticalNormalizedPosition;
+                InputSystem.QueueStateEvent(pad, new GamepadState().WithButton(GamepadButton.DpadDown));
+                yield return null;
+                yield return null;
+                Assert.Less(scroll.verticalNormalizedPosition, before);
+                InputSystem.QueueStateEvent(pad, new GamepadState().WithButton(GamepadButton.East));
+                yield return null;
+                yield return null;
+            }
+            finally { InputSystem.RemoveDevice(pad); }
+            Assert.IsFalse(CreditsSheet.IsOpen);
+            Assert.AreSame(entry.gameObject, events.currentSelectedGameObject);
+            Assert.IsTrue(ShellFlow.AtTitle && _clock.IsPaused);
+            Assert.AreEqual(0, _clock.SeekCount);
         }
 
         [UnityTest]

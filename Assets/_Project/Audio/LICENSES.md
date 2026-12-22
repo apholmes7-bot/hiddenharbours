@@ -183,7 +183,7 @@ These 48 kHz PCM cuts use gain and end fades. Loops have 210–240 ms wrap blend
 
 ## Credits owed (CC BY)
 
-The game has no credits screen yet. When it gets one, these lines go in it word for word:
+Keep these lines in [the editable credits](../Resources/Credits.txt), with the source, licence link and edits.
 
 - "Oceanwavescrushing" by Luftrum, CC BY 3.0 (row 21).
 - "Rural Back Yard Whitehill Nova Scotia April 21 2010" by wildear1 (https://freesound.org/people/wildear1/sounds/95258/), CC BY 3.0, cut and levelled (row 75).

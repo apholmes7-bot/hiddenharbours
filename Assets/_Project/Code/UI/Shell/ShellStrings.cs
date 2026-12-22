@@ -29,6 +29,9 @@ namespace HiddenHarbours.UI
         public const string Continue = "Continue";
         public const string NewGame  = "New game";
         public const string Settings = "Settings";
+        public const string Credits  = "Credits";
+        public const string CreditsHint = KeyNames.ArrowsEither + "/wheel" + KeyNames.Says + "scroll"
+                                        + KeyNames.Gap + KeyNames.BackEither + KeyNames.Says + "go back";
         public const string Quit     = "Quit";
 
         /// <summary>The tick that marks the line the keyboard/gamepad is on — the shape channel that

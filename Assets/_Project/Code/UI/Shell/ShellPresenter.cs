@@ -131,7 +131,7 @@ namespace HiddenHarbours.UI
             if (ShellFlow.AtTitle) return false;
             // The sheet is checked FIRST: opened from the pause menu it sits ON TOP of a menu that is
             // still open, and Esc there means Back, not "close the menu underneath as well".
-            if (SettingsSheet.IsOpen) return false;
+            if (SettingsSheet.IsOpen || CreditsSheet.IsOpen) return false;
             if (PauseMenu.IsOpen) return true;          // Esc closes the menu it opened
             if (TidePanel.IsOpen) return false;         // its Esc puts the page away
             // The wardrobe's Esc leaves the wardrobe. Asked as "owns the key THIS frame" rather than

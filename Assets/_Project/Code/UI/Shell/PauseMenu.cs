@@ -37,7 +37,7 @@ namespace HiddenHarbours.UI
         private const float FirstY   = -252f;
         private const float ItemW    = 420f;
         private const float ItemH    = 54f;
-        private const float ItemStep = 64f;
+        private const float ItemStep = 58f;
         private const float HintY    = -664f;
 
         private RectTransform _host;
@@ -129,7 +129,7 @@ namespace HiddenHarbours.UI
             PaperUi.MakeRule(_host, MarginX, RuleY, 520f);
 
             float y = FirstY;
-            var items = new Selectable[5];
+            var items = new Selectable[6];
 
             items[0] = PaperUi.MakeMenuItem(_host, "Resume", ShellStrings.Resume,
                                             MarginX, y, ItemW, ItemH, OnResume);
@@ -139,22 +139,24 @@ namespace HiddenHarbours.UI
             y -= ItemStep;
             items[2] = PaperUi.MakeMenuItem(_host, "Settings", ShellStrings.Settings,
                                             MarginX, y, ItemW, ItemH, OnSettings);
+            y -= ItemStep;
+            items[3] = CreditsSheet.MakeEntry(_host, _host, MarginX, y, ItemW, ItemH);
             y -= ItemStep + 12f;
-            items[3] = PaperUi.MakeMenuItem(_host, "QuitToTitle", ShellStrings.QuitToTitle,
+            items[4] = PaperUi.MakeMenuItem(_host, "QuitToTitle", ShellStrings.QuitToTitle,
                                             MarginX, y, ItemW, ItemH, OnQuitToTitle);
             y -= ItemStep;
-            items[4] = PaperUi.MakeMenuItem(_host, "QuitToDesktop", ShellStrings.QuitToDesktop,
+            items[5] = PaperUi.MakeMenuItem(_host, "QuitToDesktop", ShellStrings.QuitToDesktop,
                                             MarginX, y, ItemW, ItemH, OnQuitToDesktop);
             y -= ItemStep;
 
             // Said once, under both of them, rather than twice beside them.
             PaperUi.MakeText(_host, ShellStrings.QuitSavesFirst, 22, TextAnchor.UpperLeft,
-                             MarginX + 36f, y + 8f, ItemW, 30f, PaperUi.ChalkFaint);
+                             MarginX + 36f, y + 4f, 580f, 30f, PaperUi.ChalkFaint);
 
             PaperUi.WireVerticalNavigation(items);
 
             PaperUi.MakeText(_host, ShellStrings.PauseHint, 22, TextAnchor.UpperLeft,
-                             MarginX, HintY, 720f, 32f, PaperUi.ChalkFaint);
+                             MarginX, HintY, 900f, 32f, PaperUi.ChalkFaint);
         }
 
         // ---- choices ----------------------------------------------------------------------------

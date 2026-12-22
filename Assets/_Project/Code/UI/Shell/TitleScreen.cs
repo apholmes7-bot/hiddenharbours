@@ -8,7 +8,7 @@ namespace HiddenHarbours.UI
 {
     /// <summary>
     /// The title page (M1 §7.8) — the first thing a tester sees, and the only door into the game.
-    /// Continue, New game, Quit; and the confirm that stands between an impatient click and somebody's
+    /// Continue, New game, Settings, Credits, Quit; and the confirm that stands between an impatient click and somebody's
     /// harbour.
     ///
     /// <para><b>It is a view, not the state.</b> <see cref="ShellFlow"/> owns the phase and stopped the
@@ -59,7 +59,7 @@ namespace HiddenHarbours.UI
         private const float LetterboxFraction = 0.042f;
 
         private RectTransform _host;
-        private GameObject _menu;       // the three lines
+        private GameObject _menu;       // the menu column
         private GameObject _confirm;    // the New Game confirm, built lazily and toggled
 
         /// <summary>Open the page (reusing the one that is up, if any). Argument-free so any opener can
@@ -153,10 +153,10 @@ namespace HiddenHarbours.UI
             bool canContinue = ShellFlow.HasGameToContinue;
             float y = MenuTopY;
 
-            // Up to four lines, built in the order the player should walk them. Continue is offered only
+            // Up to five lines, built in the order the player should walk them. Continue is offered only
             // when there is something behind it — a first launch must not dangle a button that loads
             // nothing (and would silently mean "new game" if it were pressed).
-            var items = new Selectable[canContinue ? 4 : 3];
+            var items = new Selectable[canContinue ? 5 : 4];
             int n = 0;
 
             if (canContinue)
@@ -177,6 +177,9 @@ namespace HiddenHarbours.UI
 
             items[n++] = PaperUi.MakeMenuItem(column, "Settings", ShellStrings.Settings,
                                               MarginX, y, MenuItemW, MenuItemH, OnSettings);
+            y -= MenuStep;
+
+            items[n++] = CreditsSheet.MakeEntry(_host, column, MarginX, y, MenuItemW, MenuItemH);
             y -= MenuStep;
 
             items[n] = PaperUi.MakeMenuItem(column, "Quit", ShellStrings.Quit,

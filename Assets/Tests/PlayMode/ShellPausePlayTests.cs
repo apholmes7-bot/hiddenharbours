@@ -4,6 +4,8 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using HiddenHarbours.Core;
 using HiddenHarbours.UI;
 
@@ -138,6 +140,50 @@ namespace HiddenHarbours.Tests.PlayMode
                      .Any(t => !string.IsNullOrEmpty(t.text) && t.text.Contains(fragment));
 
         // ---- pause freezes and unfreezes cleanly --------------------------------------------
+
+        [UnityTest]
+        public IEnumerator Credits_BackAndEscapeLeaveTheGamePaused()
+        {
+            PauseMenu.Open();
+            yield return null;
+            var entry = FindButton("Credits");
+            entry.onClick.Invoke();
+            yield return null;
+            FindButton("Back").onClick.Invoke();
+            yield return null;
+            Assert.AreSame(entry.gameObject, UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject);
+            entry.onClick.Invoke();
+            yield return null;
+            var keyboard = InputSystem.AddDevice<Keyboard>();
+            var settings = InputSystem.settings;
+            var focus = settings.editorInputBehaviorInPlayMode;
+            var background = settings.backgroundBehavior;
+            try
+            {
+                // Batchmode has no focused Game view to receive keyboard events.
+                settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+                settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+                InputSystem.EnableDevice(keyboard);
+                keyboard.MakeCurrent();
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.DownArrow));
+                yield return null;
+                yield return null;
+                var scroll = Object.FindAnyObjectByType<CreditsSheet>().GetComponentInChildren<ScrollRect>();
+                Assert.Less(scroll.verticalNormalizedPosition, 1f);
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Escape));
+                yield return null;
+                yield return null;
+            }
+            finally
+            {
+                InputSystem.RemoveDevice(keyboard);
+                settings.backgroundBehavior = background;
+                settings.editorInputBehaviorInPlayMode = focus;
+            }
+            Assert.IsFalse(CreditsSheet.IsOpen);
+            Assert.IsTrue(PauseMenu.IsOpen && _clock.IsPaused && InteractionGate.IsBlocked);
+            Assert.AreSame(entry, FindButton("Credits"));
+        }
 
         [UnityTest]
         public IEnumerator Pause_StopsTheWorld_AndResumingStartsItAgain()
