@@ -24,35 +24,50 @@ namespace HiddenHarbours.Tests.PlayMode
             EnsureTheFollow();
             HoldTheMood();
             var held = GameServices.Environment;
-            var tyres = Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None)
+            var tyres = Object.FindObjectsByType<SpriteRenderer>()
                 .Where(x => x.name == "Fitting_tyre" && x.gameObject.scene.name == StPeters)
                 .OrderBy(x => x.transform.position.x).ToArray();
             Assert.GreaterOrEqual(tyres.Length, 2);
             Vector3 mid = (tyres.First().transform.position + tyres.Last().transform.position) / 2;
             mid.y += HiddenHarbours.App.Editor.StPetersLandingLayout.StandingInset;
             mid.z = 0;
-            string folder = Path.GetFullPath("Evidence~/walk-foot");
+            try
+            {
+                yield return LandingPropsTide(held, 1f);
+                yield return PinTheHour(12.5f, ClearRunSeconds);
+                LandingPropsCamera(mid + Vector3.up * 0.7f, 3.5f);
+                yield return WalkPass(mid, tyres[0].sortingOrder + 1, false);
+                yield return WalkPass(mid, tyres[0].sortingOrder + 1, true);
+            }
+            finally
+            {
+                GameServices.Environment = held;
+                LandingPropsReleaseCamera();
+            }
+        }
+
+        IEnumerator WalkPass(Vector3 mid, int order, bool plant)
+        {
+            string folder = Path.GetFullPath("Evidence~/walk-foot/" + (plant ? "after" : "before"));
             Directory.CreateDirectory(folder);
             string csv = Path.Combine(folder, "drift.csv");
             File.WriteAllText(csv, "skin,mode,heading,metresPerSecond,leftPx,rightPx\n");
             string[] ids = { "fisher", "aunt_ginny", "basil", "rose_macisaac" };
+            string[] visuals = { "Fisher", "AuntGinny", "Basil", "RoseMacIsaac" };
             float[] speeds = { 3f, 1f, 0.95f, 1.2f };
             var figures = new IsoCharacterFigureRenderer[ids.Length];
             var bodies = new SpriteRenderer[ids.Length];
             var skins = new CharacterSkinDef[ids.Length];
             try
             {
-                yield return LandingPropsTide(held, 1f);
-                yield return PinTheHour(12.5f, ClearRunSeconds);
-                LandingPropsCamera(mid + Vector3.up * 0.7f, 3.5f);
                 for (int i = 0; i < ids.Length; ++i)
                 {
-                    var skin = skins[i] = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(
-                        $"Assets/_Project/Data/Characters/Skin/{ids[i]}.asset");
+                    var skin = skins[i] = AssetDatabase.LoadAssetAtPath<CharacterVisualDef>(
+                        $"Assets/_Project/Data/Characters/{visuals[i]}Iso.asset").Skin;
                     var go = new GameObject(ids[i]);
                     _spawned.Add(go);
                     var body = bodies[i] = go.AddComponent<SpriteRenderer>();
-                    body.sortingOrder = tyres[0].sortingOrder + 1;
+                    body.sortingOrder = order;
                     var figure = figures[i] = go.AddComponent<IsoCharacterFigureRenderer>();
                     figure.IsCastFigure = true;
                     figure.Configure(skin);
@@ -74,7 +89,7 @@ namespace HiddenHarbours.Tests.PlayMode
                             double t = tick / 60d;
                             go.transform.position = mid + direction * (speed * (float)t);
                             figure.EnterAshore(body);
-                            int frame = WalkSample(figure, clip, t);
+                            int frame = WalkSample(figure, clip, t, plant);
                             if (previous != frame && FootPlants.IsPlantFrame(frame, clip.FrameCount, out bool left)
                                 && (contacts > 0 || left))
                             {
@@ -87,6 +102,8 @@ namespace HiddenHarbours.Tests.PlayMode
                                     (Ankle(contacts == 1) - start).magnitude);
                         }
                         Assert.AreEqual(3, contacts);
+                        if (plant)
+                            Assert.Less(Mathf.Max(drift[0], drift[1]), 0.1f, $"{ids[i]} {mode} {heading} in art px");
                         File.AppendAllText(csv, System.FormattableString.Invariant(
                             $"{ids[i]},{mode},{heading},{speed},{drift[0]:F4},{drift[1]:F4}\n"));
 
@@ -112,7 +129,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         figure.EnterAshore(bodies[i]);
                         figure.SetAshoreYaw(-90f);
                         skins[i].TryGetClip("walk", out var clip);
-                        WalkSample(figure, clip, t);
+                        WalkSample(figure, clip, t, plant);
                     }
                     yield return null;
                     yield return null;
@@ -126,16 +143,15 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             finally
             {
-                foreach (var f in figures) if (f) f.LeaveAshore();
-                GameServices.Environment = held;
-                LandingPropsReleaseCamera();
+                foreach (var f in figures) if (f) { f.LeaveAshore(); f.Visible = false; }
             }
         }
 
-        static int WalkSample(IsoCharacterFigureRenderer figure, CharacterSkinDef.SkinClip clip, double t)
+        static int WalkSample(IsoCharacterFigureRenderer figure, CharacterSkinDef.SkinClip clip, double t, bool plant)
         {
             int frame = CharacterSkinPose.FrameFor(clip, 0, t, 0d);
-            Assert.IsTrue(figure.SetLocomotionPose(clip.StateKey, ref frame, default, t));
+            Assert.IsTrue(plant ? figure.SetLocomotionPose(clip.StateKey, ref frame, default, t)
+                                : figure.SetPose(clip.StateKey, frame));
             return frame;
         }
     }
