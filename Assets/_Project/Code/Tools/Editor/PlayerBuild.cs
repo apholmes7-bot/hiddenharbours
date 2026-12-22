@@ -117,11 +117,13 @@ namespace HiddenHarbours.Tools.Editor
                 BuildOptions options = BuildOptions.DetailedBuildReport;
                 if (development) options |= BuildOptions.Development;
                 if (lz4hc) options |= BuildOptions.CompressWithLz4HC;
+                string playerDirectory = demo ? Path.Combine(output, "Player") : output;
+                Directory.CreateDirectory(playerDirectory);
                 BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {
                     scenes = scenes,
                     extraScriptingDefines = demo ? new[] { DemoBuild.ScriptingDefine } : Array.Empty<string>(),
-                    locationPathName = Path.Combine(output, product + ".exe"),
+                    locationPathName = Path.Combine(playerDirectory, product + ".exe"),
                     target = BuildTarget.StandaloneWindows64,
                     options = options
                 });
@@ -129,6 +131,7 @@ namespace HiddenHarbours.Tools.Editor
                 WriteReport(output, report, scenes);
                 if (report.summary.result != BuildResult.Succeeded)
                     throw new BuildFailedException("Player build failed: " + report.summary.result);
+                if (demo) BuildLoadingCard(output, product);
                 File.WriteAllLines(Path.Combine(output, "build-info.txt"), new[]
                 {
                     "main-commit: " + mainCommit,
@@ -152,6 +155,27 @@ namespace HiddenHarbours.Tools.Editor
                 PlayerSettings.SetScriptingBackend(target, oldBackend);
             }
             Debug.Log("[player-build] Completed; product, company, version and backend restored.");
+        }
+
+        // The Windows demo must show feedback before Unity even loads Mono. Compile
+        // the small desktop entry point with the Windows inbox .NET Framework tools.
+        static void BuildLoadingCard(string output, string product)
+        {
+            string compiler = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.Windows),
+                "Microsoft.NET", "Framework64", "v4.0.30319", "csc.exe");
+            string source = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "tools", "build", "DemoLoadingCard.cs"));
+            if (!File.Exists(compiler) || !File.Exists(source))
+                throw new BuildFailedException("Windows demo needs .NET Framework 4 csc and " + source);
+            string exe = Path.Combine(output, product + ".exe");
+            var start = new ProcessStartInfo(compiler,
+                $"/nologo /target:winexe /platform:x64 /optimize+ /out:\"{exe}\" \"{source}\"")
+            {
+                UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true
+            };
+            using var process = Process.Start(start);
+            string diagnostics = process.StandardOutput.ReadToEnd();
+            process.WaitForExit();
+            if (process.ExitCode != 0) throw new BuildFailedException(diagnostics);
         }
 
         static void EnsureCliffBake()

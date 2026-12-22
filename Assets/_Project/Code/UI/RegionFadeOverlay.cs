@@ -126,6 +126,14 @@ namespace HiddenHarbours.UI
         private void OnTravelCover(RegionTravelCover cover)
         {
             _loading = cover.IsLoading;
+            // The opening publishes its cover before the sea scene starts loading.
+            // Keep something legible on the last frame even if scene activation stalls.
+            // OnActiveSceneChanged replaces this with the normal destination caption.
+            if (_loading && _arrivalLabel != null)
+            {
+                _arrivalLabel.text = ShellStrings.Loading;
+                _arrivalLabel.enabled = true;
+            }
             _elapsed = 0f;
             _fading = true;
             Apply(1f);
