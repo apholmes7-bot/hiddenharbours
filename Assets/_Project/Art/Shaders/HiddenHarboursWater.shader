@@ -8717,6 +8717,21 @@ Shader "HiddenHarbours/Water"
                     // the 4x4 tile mean without the isolated last Bayer dot in each tile.
                     if (!CreekBanks(worldXY)) neighbour.y *= saturate(_SurfaceBreak.x) / max(_CreekDepthSoftening, 1e-4);
                 }
+                // In the painted wash the first ramp stop has no dither. As the
+                // sand fades, bring in the darker side of that step early, or a
+                // second straight line shows through the attenuated floor.
+                float floodFade = 0.0;
+                [branch] if (_WashSandFade.y > 0.0 && washBand * _WashFloorPainted >= 0.5
+                    && depth > 0.0 && _WashHighWater.x > 0.0 && _WaterLevel > 0.5 * _WashHighWater.x)
+                {
+                    float flood = smoothstep(0.5 * _WashHighWater.x, _WashHighWater.x, _WaterLevel);
+                    float patch = FoamValueNoise(Pixelize(worldXY) / max(_WashSandFade.z, 1e-3));
+                    float onset = clamp(_WashSandFade.x + (patch - 0.5) * _WashSandFade.w, 0.0, 0.99);
+                    floodFade = smoothstep(onset, 1.0, depth / max(_WashSeawardDepth, 1e-3))
+                              * flood * saturate(_WashSandFade.y);
+                    if (_DepthBands >= 1.0 && depthDitherWin <= 0.0 && dt == 0.0)
+                        neighbour = float2(1.0 / _DepthBands, flood * smoothstep(onset, 1.0, depthBeforeBands * _DepthBands * 2.0));
+                }
                 [branch]
                 if (neighbour.y > 0.0)
                 {
@@ -8730,6 +8745,7 @@ Shader "HiddenHarbours/Water"
                         float otherDeep = smoothstep(min(saturate(_DeepBlueStart), 0.99), 1.0, neighbour.x);
                         other = lerp(other, _DeepBlueColor.rgb, otherDeep * saturate(_DeepBlueStrength));
                     }
+                    if (depthDitherWin <= 0.0) other = min(other, col.rgb);
                     col.rgb = lerp(col.rgb, other, neighbour.y);
                 }
 
@@ -8840,15 +8856,7 @@ Shader "HiddenHarbours/Water"
                     // wash limit. Lose its excess light before that handoff. Vary the
                     // onset on the bed, never the final depth or the wash gate. Props
                     // still get their own transmission, and dark rocks cannot brighten.
-                    [branch] if (_WashSandFade.y > 0.0 && washBand * _WashFloorPainted >= 0.5
-                        && depth > 0.0 && _WashHighWater.x > 0.0 && _WaterLevel > 0.5 * _WashHighWater.x)
-                    {
-                        float flood = smoothstep(0.5 * _WashHighWater.x, _WashHighWater.x, _WaterLevel);
-                        float patch = FoamValueNoise(bedP / max(_WashSandFade.z, 1e-3));
-                        float onset = _WashSandFade.x + (patch - 0.5) * _WashSandFade.w;
-                        float fade = smoothstep(clamp(onset, 0.0, 0.99), 1.0, depth / max(_WashSeawardDepth, 1e-3));
-                        bed.rgb = lerp(bed.rgb, min(bed.rgb, col.rgb), fade * flood * saturate(_WashSandFade.y));
-                    }
+                    bed.rgb = lerp(bed.rgb, min(bed.rgb, col.rgb), floodFade);
                     // W4-4c: the props under the water (ShallowsPropsBed), over the floor, through the SAME
                     // column below. Lowered (the switch off, nothing under, a camera without the pass), off
                     // the rect or where the column passes nothing, the bed is the floor's, bit for bit.

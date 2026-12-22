@@ -66,7 +66,8 @@ namespace HiddenHarbours.Tests.EditMode
         // Keep the harbour transmission and feather before the shared swell march.
         // Attenuate bright painted sand inside the existing wash band before adding props.
         // Bound the shore churn drift on bends and vary the breaks across the drawn front and residue.
-        const string BaseWaterHash = "43528f727bd0f1006c36f470fb6c99be27f696274581240d025ca5c11c25bd0a";
+        // Ease the first undithered depth stop under the high wash without raising any channel.
+        const string BaseWaterHash = "dd3f451df61215486c24e3afd77bc5aac33cdc6236ccf187797562005ed0d7de";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull
@@ -592,7 +593,7 @@ namespace HiddenHarbours.Tests.EditMode
                                  "    - _HullBreak: {r: 1.1, g: 0.72, b: 1.3, a: 0.48}\n",
                                  "    - _SlowBow: {r: 0.44, g: 1.65, b: 0.13, a: 0.42}\n",
                                  "    - _ShelteredGrain: {r: 0.19, g: 0.66, b: 3.4, a: 0.36}\n",
-                                 "    - _WashSandFade: {r: 0.32, g: 0.78, b: 1.15, a: 0.42}\n",
+                                 "    - _WashSandFade: {r: 0.29, g: 0.64, b: 1.15, a: 0.54}\n",
                                  "    - _SurfRafts: {r: 1.72, g: 0.22, b: 0.17, a: 0.86}\n",
                                  "    - _SurfUndertone: {r: 0.37, g: 0.16, b: 0.075, a: 0.32}\n",
                                  "    - _SurfContrast: {r: 0.46, g: 0.79, b: 0.73, a: 1}\n",
