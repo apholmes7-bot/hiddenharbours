@@ -24,12 +24,12 @@ namespace HiddenHarbours.Tests.EditMode
         public void FirstLandingCanBringTheOffersForward_ButOnlyThePotsRequireIt()
         {
             var jobs = Resources.LoadAll<IslandErrandDef>("IslandErrands");
-            Assert.AreEqual(3, jobs.Length);
+            Assert.AreEqual(4, jobs.Length);
             var save = new SaveSlot();
             save.Current.RepairedBoats.Add("boat.dory");
             Assert.IsFalse(jobs.Any(j => j.Available(save, 5)));
             save.SetFlag(IslandWeekStart.FirstWeekKey, true);
-            Assert.IsFalse(jobs.Any(j => j.Available(save, 4)));
+            Assert.IsFalse(jobs.Any(j => !j.HighWaterOnly && j.Available(save, 4)));
             foreach (var job in jobs)
             {
                 Assert.AreEqual(job.Arrangement == null, job.Available(save, 5), job.Id);
@@ -53,7 +53,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void EveryCombinationFitsTheNote_AndDoneOffersLeaveIt()
         {
-            var jobs = Resources.LoadAll<IslandErrandDef>("IslandErrands");
+            var jobs = Resources.LoadAll<IslandErrandDef>("IslandErrands").Where(j => !j.HighWaterOnly).ToArray();
             var gate = Resources.Load<StoryGateDef>("StoryGates/StPetersWeather");
             string reminder = gate.Notes.Last().TaskNote;
             var note = new IslandErrands.TaskList();

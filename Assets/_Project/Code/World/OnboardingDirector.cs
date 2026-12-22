@@ -43,6 +43,7 @@ namespace HiddenHarbours.World
         // a sale, a licence, a repair, a load, or a new day.
         private string _template;
         private string _expanded;
+        private int _openingRoom;
         private string _gateNote;
         private bool _potsGiven;
         private int _errandRows;
@@ -156,14 +157,20 @@ namespace HiddenHarbours.World
             if (opening?.Run == null) return GateNote();
             OnboardingFacts facts = Facts();
             string line = opening.Next(in facts, GameServices.Save?.Current, FlagStore,
-                InteractActorProbe.Current.HasShellfish) ?? GateNote();
+                InteractActorProbe.Current.HasShellfish);
+            bool openingNote = line != null;
+            line ??= GateNote();
             if (line != _template)
             {
                 _template = line;
                 _expanded = line?.Replace("{act}", KeyNames.Interact).Replace("{tide}", KeyNames.TideTable)
                                  .Replace("{cast}", KeyNames.Space);
+                _openingRoom = QuestPanelLayout.MaxLines - QuestPanelLayout.Rows(_expanded).Count;
             }
-            return _expanded;
+            return openingNote && _openingRoom > 0
+                ? _errands.Read(GameServices.Save, (GameServices.Clock?.DayIndex ?? 0) + 1,
+                    _expanded, _openingRoom, opening: true)
+                : _expanded;
         }
 
         // ---- signals ------------------------------------------------------------------------

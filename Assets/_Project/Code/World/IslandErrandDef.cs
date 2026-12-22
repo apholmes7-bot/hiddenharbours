@@ -11,6 +11,8 @@ namespace HiddenHarbours.World
         public string Id;
         [Min(1)] public int FirstDay;
         public bool NeedsLanding;
+        public bool HighWaterOnly;
+        public float CoveredMetres;
         public string OfferNote;
         public Visit Offer;
         [TextArea] public string Invitation;
@@ -24,6 +26,13 @@ namespace HiddenHarbours.World
         public string DeliveryNote;
         public Visit Delivery;
         [Min(0)] public int RewardMoney;
+        public FoodDef RewardFood;
+        public ShoppingBagDef Bag;
+        public string NeedRoom, NeedBag;
+
+        public bool HighWaterNow(IGameClock clock, IEnvironmentService sea) =>
+            clock != null && sea != null && clock.HourOfDay >= Offer.FromHour &&
+            clock.HourOfDay < Offer.UntilHour && sea.WaterLevelAt(clock.TotalSeconds) >= CoveredMetres;
 
         [System.Serializable]
         public struct Visit
@@ -53,6 +62,7 @@ namespace HiddenHarbours.World
             if (!IslandWeekStart.Begun(save)) return false;
             if (Arrangement == null && save.GetFlag(DoneFlag)) return false;
             if (Accepted(save)) return true;
+            if (HighWaterOnly) return day >= FirstDay; // An early landing cannot bring the tide job forward.
             bool landed = save.GetFlag(IslandWeekFactRecorder.FishFromDoryKey);
             if (!landed && (NeedsLanding || day < FirstDay)) return false;
             return Arrangement == null || UnderLicence.PotsDue(Arrangement, save.Current);

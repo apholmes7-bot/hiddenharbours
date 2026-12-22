@@ -32,6 +32,7 @@ namespace HiddenHarbours.World
             {
                 if (!job.Available(save, clock.DayIndex + 1)) continue;
                 bool returning = job.Accepted(save);
+                if (!returning && job.HighWaterOnly && !job.HighWaterNow(clock, GameServices.Environment)) continue;
                 var visit = returning ? job.Delivery : job.Offer;
                 if (!visit.Matches(speaker, clock.HourOfDay)) continue;
 
@@ -50,7 +51,8 @@ namespace HiddenHarbours.World
                 {
                     Id = visit.OptionId,
                     Label = visit.Label,
-                    ReplyAtPick = () => Pick(job, returning, save, GameServices.Wallet, SlipDoryStory.HostHere)
+                    ReplyAtPick = () => visit.Matches(speaker, clock.HourOfDay)
+                        ? Pick(job, returning, save, GameServices.Wallet, SlipDoryStory.HostHere) : null
                 });
                 return;
             }
@@ -62,10 +64,23 @@ namespace HiddenHarbours.World
                 || job.Accepted(save) != returning) return null;
             if (!returning)
             {
+                if (job.HighWaterOnly && !job.HighWaterNow(GameServices.Clock, GameServices.Environment)) return null;
                 save.SetFlag(job.AcceptedFlag, true);
                 return new[] { job.Offer.Reply };
             }
 
+            if (job.RewardFood != null)
+            {
+                using (save.DeferWrites())
+                {
+                    var result = SupplyGiftResponder.BagItems(save, GameServices.BagHands, job.Bag,
+                        new[] { job.RewardFood.ItemId });
+                    if (result != SupplyGiftOutcome.Given)
+                        return new[] { result == SupplyGiftOutcome.BagElsewhere ? job.NeedBag : job.NeedRoom };
+                    save.SetFlag(job.DoneFlag, true);
+                }
+                return new[] { job.Delivery.Reply };
+            }
             if (job.RewardMoney > 0 && wallet == null) return null;
             if (job.RewardMoney > 0) wallet.Add(job.RewardMoney);
             save.SetFlag(job.DoneFlag, true);
@@ -80,23 +95,29 @@ namespace HiddenHarbours.World
             string[] _lines;
             string _text;
 
-            public string Read(ISaveService save, int day, string reminder, int room)
+            public string Read(ISaveService save, int day, string reminder, int room, bool opening = false)
             {
                 if (!IslandWeekStart.Begun(save)) return reminder;
                 var jobs = All;
                 _lines ??= new string[jobs.Length + 1];
                 bool changed = false;
                 int count = 0;
+                // A short-lived opportunity (or the count in hand) can share the opening note.
+                // Keep the longer-lived invitations in their usual order after it.
+                for (int pass = 0; pass < (opening ? 1 : 2); pass++)
                 foreach (var job in jobs)
                 {
                     if (count >= room) break;
-                    if (!job.Available(save, day)) continue;
+                    if (job.HighWaterOnly != (pass == 0) || !job.Available(save, day)) continue;
+                    if (job.HighWaterOnly && !job.Accepted(save) &&
+                        !job.HighWaterNow(GameServices.Clock, GameServices.Environment)) continue;
                     string line = job.Accepted(save) ? job.DeliveryNote : job.OfferNote;
                     changed |= _lines[count] != line;
                     _lines[count++] = line;
                 }
                 changed |= _lines[count] != reminder;
                 _lines[count++] = reminder;
+                if (count == 1) return _text = reminder;
                 if (changed) _text = string.Join("\n", _lines, 0, count);
                 return _text;
             }
