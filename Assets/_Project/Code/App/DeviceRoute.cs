@@ -29,15 +29,21 @@ namespace HiddenHarbours.App
             _controls = controls;
             _walker = walker;
             _boat = boat.GetComponent<BoatController>();
-            _folder = System.Environment.GetEnvironmentVariable("DEVICE_PLATES");
+            _folder = System.Environment.GetEnvironmentVariable("DEVICE_LEG") == null
+                ? System.Environment.GetEnvironmentVariable("DEVICE_PLATES") : null;
         }
 
         void Finger(int id, Vector2 point, Phase phase) =>
             InputSystem.QueueStateEvent(_screen, new TouchState { touchId = id, position = point, phase = phase });
 
-        static IEnumerator Frames(int count)
+        Camera _manualCamera;
+        IEnumerator Frames(int count)
         {
-            while (count-- > 0) yield return null;
+            while (count-- > 0)
+            {
+                if (_manualCamera != null) _manualCamera.Render();
+                yield return null;
+            }
         }
 
         IEnumerator Tap(Vector2 point)
@@ -66,14 +72,16 @@ namespace HiddenHarbours.App
             var active = RenderTexture.active;
             var target = RenderTexture.GetTemporary(Screen.width, Screen.height, 24);
             var texture = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
-            var overlays = new System.Collections.Generic.List<(Canvas canvas, Camera previous, float distance)>();
+            var overlays = new System.Collections.Generic.List<(Canvas canvas, Camera previous, float distance, int layer)>();
             try
             {
                 camera.targetTexture = target;
                 foreach (var c in Object.FindObjectsByType<Canvas>())
                 {
                     if (!c.isRootCanvas || c.renderMode != RenderMode.ScreenSpaceOverlay) continue;
-                    overlays.Add((c, c.worldCamera, c.planeDistance));
+                    overlays.Add((c, c.worldCamera, c.planeDistance, c.sortingLayerID));
+                    var layers = SortingLayer.layers;
+                    c.sortingLayerID = layers[layers.Length - 1].id;
                     c.renderMode = RenderMode.ScreenSpaceCamera;
                     c.worldCamera = camera;
                     c.planeDistance = Mathf.Max(1, camera.nearClipPlane + 1);
@@ -88,6 +96,7 @@ namespace HiddenHarbours.App
             {
                 foreach (var item in overlays)
                 {
+                    item.canvas.sortingLayerID = item.layer;
                     item.canvas.worldCamera = item.previous;
                     item.canvas.planeDistance = item.distance;
                     item.canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -113,11 +122,103 @@ namespace HiddenHarbours.App
 
         IEnumerator FinishClimb()
         {
-            for (int i = 0; i < 250 && _controls.IsBoardingMove; i++) yield return null;
+            for (int i = 0; i < 900 && _controls.IsBoardingMove; i++) yield return Frames(1);
             yield return Frames(5);
         }
 
-        #if HH_DEVICE_TEST && UNITY_STANDALONE_WIN && !UNITY_EDITOR
+#if HH_DEVICE_TEST && UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        // DEVICE_LEG 0..5 runs the contact route once under one of the same six
+        // conditions. Do not take readbacks or encode PNGs in a timed journey.
+        public IEnumerator Journey(int leg)
+        {
+            var camera = Camera.main;
+            var previous = camera.targetTexture;
+            var target = RenderTexture.GetTemporary(Screen.width, Screen.height, 24);
+            camera.targetTexture = target;
+            var frames = new float[4096];
+            int n = 0;
+            void Count(UnityEngine.Rendering.ScriptableRenderContext context, Camera cam)
+            {
+                if (cam == camera && n < frames.Length) frames[n++] = 1000 * Time.unscaledDeltaTime;
+            }
+            try
+            {
+                var clock = GameServices.Clock;
+                var config = GameServices.Config;
+                config.HullReflectionResolutionDivisor = 1 + leg % 2;
+                // St Peters still serializes the old calm ceiling. Drive a controlled
+                // rough sea through the real weather model for this Windows probe only.
+                var service = (HiddenHarbours.Environment.EnvironmentService)GameServices.Environment;
+                var originalWind = service.ActiveWindProfile;
+                if (leg / 2 == 1)
+                {
+                    var wind = originalWind;
+                    wind.MeanStrength = wind.CalmMaxStrength =
+                        HiddenHarbours.Environment.WeatherModel.WindStrengthFor(0.83f);
+                    wind.StrengthVariability = wind.GustStrength = wind.SystemStrength = 0;
+                    service.ActiveWindProfile = wind;
+                }
+                clock.SeekTo((leg / 2 == 2 ? 22 : 13) * config.SecondsPerHour);
+                clock.IsHeld = true;
+                yield return Frames(32);
+                Debug.Log($"[Phone] leg={leg} hour={clock.HourOfDay:F2} sea={GameServices.Environment.Sample().SeaState01:F3}");
+                UnityEngine.Rendering.RenderPipelineManager.endCameraRendering += Count;
+                yield return Frames(8);
+                if (n == 0) _manualCamera = camera;
+                if (leg / 2 == 1)
+                {
+                    string save = System.Environment.GetEnvironmentVariable(SaveStore.TestRunSaveVariable);
+                    if (!string.IsNullOrEmpty(save))
+                        Capture(Path.Combine(Path.GetDirectoryName(save), $"rough-{leg}.png"));
+                    yield return Frames(10);
+                    n = 0;
+                    float elapsed = 0;
+                    while (elapsed < 50 && n < frames.Length)
+                    {
+                        yield return Frames(1);
+                        elapsed += Time.unscaledDeltaTime;
+                    }
+                    System.Array.Sort(frames, 0, n);
+                    if (n > 0)
+                        Debug.Log($"[Phone] exposed leg={leg} n={n} p50={frames[n/2]:F2} p95={frames[Mathf.CeilToInt(n*0.95f)-1]:F2}");
+                }
+                n = 0;
+                yield return Run();
+                service.ActiveWindProfile = originalWind;
+                System.Array.Sort(frames, 0, n);
+                if (n > 0)
+                    Debug.Log($"[Phone] journey leg={leg} n={n} p50={frames[n/2]:F2} p95={frames[Mathf.CeilToInt(n*0.95f)-1]:F2} max={frames[n-1]:F2}");
+            }
+            finally
+            {
+                UnityEngine.Rendering.RenderPipelineManager.endCameraRendering -= Count;
+                _manualCamera = null;
+                GameServices.Clock.IsHeld = false;
+                camera.targetTexture = previous;
+                RenderTexture.ReleaseTemporary(target);
+            }
+        }
+
+        static double[] TrialTimes()
+        {
+            // Use the same active region asset as the wave field. SeaState01At
+            // can instead sample the scene's legacy inline wind profile.
+            var sea = (IWaveWindSource)GameServices.Environment;
+            double hour = GameServices.Config.SecondsPerHour;
+            double rough = 0;
+            float closest = float.MaxValue;
+            for (int day = 0; day < 365; ++day)
+            for (int h = 9; h <= 16; ++h)
+            {
+                double t = (day * 24 + h) * hour;
+                float distance = Mathf.Abs(sea.WaveWindAt(t).SeaState01 - 0.83f);
+                if (distance >= closest) continue;
+                closest = distance;
+                rough = t;
+            }
+            return new[] { 13 * hour, rough, 22 * hour };
+        }
+
         public IEnumerator Measure()
         {
             // Compare at the same ladder with the same camera, clock and weather.
@@ -125,44 +226,66 @@ namespace HiddenHarbours.App
             var clock = GameServices.Clock;
             var config = GameServices.Config;
             var sea = GameServices.Environment;
-            double hour = config.SecondsPerHour;
-            double rough = 0;
-            for (int i = 0; i < 24 * 28; ++i)
-                if (sea.SeaState01At(i * hour) > sea.SeaState01At(rough)) rough = i * hour;
-            double[] times = { 13 * hour, rough, 22 * hour };
-            string[] cases = { "day", "rough", "night" };
+            double[] times = TrialTimes();
+            string[] cases = { "day", "windiest", "night" };
             float[] frames = new float[4096];
             int original = config.HullReflectionResolutionDivisor;
-            clock.IsHeld = true;
-            Debug.Log($"[Phone] start {Screen.width}x{Screen.height} cap={Application.targetFrameRate} gpu={SystemInfo.graphicsDeviceName} mem={UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()} texture={Texture.currentTextureMemory}");
-            for (int pass = 0; pass < 2; ++pass)
-            for (int scene = 0; scene < times.Length; ++scene)
-            for (int test = 0; test < 2; ++test)
+            // A hidden Windows player may skip presenting the back buffer. Verify
+            // the game camera rendered on every measured frame, including in CI.
+            var camera = Camera.main;
+            var previous = camera.targetTexture;
+            var target = RenderTexture.GetTemporary(Screen.width, Screen.height, 24);
+            camera.targetTexture = target;
+            int rendered = 0;
+            void Count(UnityEngine.Rendering.ScriptableRenderContext context, Camera cam)
             {
-                int divisor = 1 + (pass ^ test);
-                config.HullReflectionResolutionDivisor = divisor;
-                clock.SeekTo(times[scene]);
-                yield return Frames(30);
-                yield return Record(cases[scene] + "-" + divisor);
-                int n = 0;
-                float elapsed = 0;
-                int late = 0;
-                while (elapsed < 50 && n < frames.Length)
-                {
-                    yield return null;
-                    float dt = Time.unscaledDeltaTime;
-                    elapsed += dt;
-                    if (dt > 0.035f) late++;
-                    frames[n++] = dt * 1000;
-                }
-                System.Array.Sort(frames, 0, n);
-                Debug.Log($"[Phone] bench {cases[scene]} divisor={divisor} pass={pass} hour={clock.HourOfDay:F2} sea={sea.Sample().SeaState01:F3} n={n} elapsed={elapsed:F3} p50={frames[n/2]:F2} p95={frames[Mathf.CeilToInt(n*0.95f)-1]:F2} late35={late} mem={UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()} texture={Texture.currentTextureMemory}");
+                if (cam == camera) rendered++;
             }
-            config.HullReflectionResolutionDivisor = original;
+            UnityEngine.Rendering.RenderPipelineManager.endCameraRendering += Count;
+            try
+            {
+                clock.IsHeld = true;
+                Debug.Log($"[Phone] start {Screen.width}x{Screen.height} cap={Application.targetFrameRate} gpu={SystemInfo.graphicsDeviceName} mem={UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()} texture={Texture.currentTextureMemory}");
+                for (int pass = 0; pass < 2; ++pass)
+                for (int scene = 0; scene < times.Length; ++scene)
+                for (int test = 0; test < 2; ++test)
+                {
+                    int divisor = 1 + (pass ^ test);
+                    config.HullReflectionResolutionDivisor = divisor;
+                    clock.SeekTo(times[scene]);
+                    yield return Frames(30);
+                    yield return Record(cases[scene] + "-" + divisor);
+                    int before = rendered;
+                    yield return Frames(8);
+                    bool manual = rendered == before;
+                    before = rendered;
+                    int n = 0;
+                    float elapsed = 0;
+                    int late = 0;
+                    while (elapsed < 50 && n < frames.Length)
+                    {
+                        yield return null;
+                        if (manual) camera.Render();
+                        float dt = Time.unscaledDeltaTime;
+                        elapsed += dt;
+                        if (dt > 0.035f) late++;
+                        frames[n++] = dt * 1000;
+                    }
+                    System.Array.Sort(frames, 0, n);
+                    Debug.Log($"[Phone] bench {cases[scene]} divisor={divisor} pass={pass} hour={clock.HourOfDay:F2} sea={sea.Sample().SeaState01:F3} n={n} rendered={rendered-before} manual={manual} elapsed={elapsed:F3} p50={frames[n/2]:F2} p95={frames[Mathf.CeilToInt(n*0.95f)-1]:F2} late35={late} mem={UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()} texture={Texture.currentTextureMemory}");
+                }
+            }
+            finally
+            {
+                UnityEngine.Rendering.RenderPipelineManager.endCameraRendering -= Count;
+                camera.targetTexture = previous;
+                RenderTexture.ReleaseTemporary(target);
+                config.HullReflectionResolutionDivisor = original;
+            }
             clock.IsHeld = false;
             clock.SeekTo(times[0]);
         }
-        #endif
+#endif
 
         public IEnumerator Run()
         {
@@ -220,7 +343,11 @@ namespace HiddenHarbours.App
                     for (int i = 0; i < 20 && !tavern.IsInside; i++)
                         yield return Move(Vector2.up, 5);
                     Entered = tavern.IsInside;
-                    if (Entered) yield return Move(Vector2.up, 7);
+                    // Crossing the cutaway can leave us just inside the threshold.
+                    // Walk into the room before looking for the nearest speaker, or
+                    // the villager outside the west wall wins at some frame rates.
+                    for (int i = 0; Entered && i < 6 && _walker.position.y < tavern.DoorWorld.y + 1.6f; i++)
+                        yield return Move(Vector2.up, 4);
                     foreach (var speaker in Object.FindObjectsByType<Interactable>())
                         if (Vector2.Distance(speaker.transform.position, _walker.position) < 10)
                             Debug.Log($"[Nearby] {speaker.Speaker} {speaker.transform.position} {speaker.Kind}");

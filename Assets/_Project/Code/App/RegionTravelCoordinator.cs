@@ -74,7 +74,9 @@ namespace HiddenHarbours.App
             Application.runInBackground = true;
             if (System.Environment.GetEnvironmentVariable("DEVICE_AUTORUN") == "measure")
                 yield return trial.Measure();
-            yield return trial.Run();
+            if (int.TryParse(System.Environment.GetEnvironmentVariable("DEVICE_LEG"), out int leg) && leg >= 0 && leg < 6)
+                yield return trial.Journey(leg);
+            else yield return trial.Run();
             Application.Quit(trial.Boarded && trial.Steered && trial.Braked && trial.Landed &&
                 trial.Entered && trial.Talked ? 0 : 2);
         }
