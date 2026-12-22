@@ -81,7 +81,7 @@ Material:
     - _CreekBankLevel: 2.2
     - _DepthDitherWashMute: 1
     - _MirrorForm: 1
-    - _MirrorSheen: 0.3125
+    - _MirrorSheen: 0.24
     - _MirrorTiltScale: 6
     - _MirrorTiltSoft: 1
     - _BeamLitStrength: 1.2

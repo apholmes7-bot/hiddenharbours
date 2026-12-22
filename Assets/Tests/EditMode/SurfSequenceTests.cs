@@ -380,6 +380,10 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That(Regex.Matches(yaml, @"(?m)^    - _CloudCameraShare: 0\.4$").Count, Is.EqualTo(1), files[i] + ": cloud anchor");
                     Assert.That(Regex.Matches(yaml, @"(?m)^    - _CloudStrength: 0\.3$").Count, Is.EqualTo(1), files[i] + ": cloud strength");
                     yaml = yaml.Replace("    - _CloudCameraShare: 0.4\n", "").Replace("    - _CloudStrength: 0.3\n", "    - _CloudStrength: 0.5\n");
+                    // Broad sky reflections through the soft knee must leave pale topsides distinct.
+                    // Only the diffuse sky sheen changes. Reflected objects and their lights keep full strength.
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _MirrorSheen: 0\.24$").Count, Is.EqualTo(1), files[i]);
+                    yaml = yaml.Replace("    - _MirrorSheen: 0.24\n", "    - _MirrorSheen: 0.3125\n");
                     // The open-sea calm scratches (feat/open-sea-water): the base Water.mat reads the mirror's tilt
                     // through the round knee, _MirrorTiltSoft 1 (new). Exactly that value is authorized; it is
                     // stripped before the hash. WaterReflectionTests pins the knee.
