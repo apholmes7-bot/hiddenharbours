@@ -43,6 +43,8 @@ namespace HiddenHarbours.UI
         private const float ItemW   = 420f;
         private const float ItemH   = 54f;
         private const float SavedY  = ItemY - ItemH - 16f;
+        // A single frame can still be queued behind the previous card on the Windows player.
+        private const int ReturnPresentationFrames = 3;
 
         private bool _gateWasBlocked;
         private bool _released;
@@ -156,8 +158,8 @@ namespace HiddenHarbours.UI
         private IEnumerator ReturnToTitle()
         {
             // Show the acknowledgement before the synchronous save and boot scene reload.
-            // Keep the world paused and the interaction gate held for that frame.
-            yield return null;
+            // Keep the world paused and the interaction gate held until the frame is presented.
+            for (int frame = 0; frame < ReturnPresentationFrames; frame++) yield return null;
             if (_released) yield break;
             Close();                    // hand the clock back before the world is rebuilt
             if (Leave != null) Leave();

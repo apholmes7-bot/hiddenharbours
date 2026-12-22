@@ -275,7 +275,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(InteractionGate.IsBlocked);
             leave.onClick.Invoke(); // two submit events in one frame must still mean one return
             yield return null;
-            yield return null;
+            Assert.IsTrue(DemoClosingCard.IsOpen, "allow the render queue to present the feedback");
+            for (int frame = 0; frame < 4 && DemoClosingCard.IsOpen; frame++) yield return null;
             Assert.IsFalse(DemoClosingCard.IsOpen, "the card is down");
             Assert.IsFalse(ShellPause.IsPaused, "the clock is handed back");
             Assert.IsFalse(InteractionGate.IsBlocked);
