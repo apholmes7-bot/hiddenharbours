@@ -34,3 +34,9 @@ MonoBehaviour:
     y: 86
     width: 101.6
     height: 12
+  Working:
+    serializedVersion: 2
+    x: 93.8
+    y: 80.5
+    width: 72
+    height: 5.5

@@ -745,7 +745,7 @@ namespace HiddenHarbours.App
             if (_mode == ControlMode.Aboard && covered.SpansFullWidth && _cam != null)
             {
                 var screen = FramingScreenPixels;
-                if (HelmHullView.TryScreenRect(_cam, screen.x, screen.y, out Rect hull))
+                if (HelmHullView.TryScreenRect(Target, _cam, screen.x, screen.y, out Rect hull))
                 {
                     float extra = covered.TopPx + 1f - hull.yMin;
                     if (extra > 0) transform.position -= Vector3.up * (extra * MetersPerScreenPixelNow());

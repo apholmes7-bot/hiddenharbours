@@ -17,10 +17,10 @@ MonoBehaviour:
   Approach:
     serializedVersion: 2
     x: 230
-    y: 6.252202
+    y: 3.5
     width: 10
-    height: 4
-  Face: {x: 234.85, y: 6.252202}
+    height: 7
+  Face: {x: 234.85, y: 4.392827}
   Gap: 0.4
   NorthHead: 1
   Heading: 270
@@ -34,3 +34,9 @@ MonoBehaviour:
     y: 2.533452
     width: 51.85
     height: 3.71875
+  Working:
+    serializedVersion: 2
+    x: 204
+    y: -3
+    width: 14
+    height: 5.533452

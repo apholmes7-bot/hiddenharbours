@@ -314,7 +314,7 @@ namespace HiddenHarbours.UI
             int rigH = style == HelmControlStyle.Lever ? LeverRigRender.H : TillerRigRender.H;
 
             Rect card = HelmOverlayLayout.CardRect(rigW, rigH, in cfg, HudScreen.Width, HudScreen.Height);
-            if (HelmHullView.TryScreenRect(Camera.main, HudScreen.Width, HudScreen.Height, out Rect hull))
+            if (HelmHullView.TryScreenRect(helm as Component, Camera.main, HudScreen.Width, HudScreen.Height, out Rect hull))
                 card = HelmOverlayLayout.ClearHull(card, hull, HudScreen.Width);
             PublishFootprint(FootprintOf(CardKind, card, HudScreen.Height));
 

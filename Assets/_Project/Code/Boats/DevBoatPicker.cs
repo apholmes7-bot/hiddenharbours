@@ -206,7 +206,7 @@ namespace HiddenHarbours.Boats
         {
             if (!DemoBuild.DevShortcutsAllowed || hull == null) return false;
 
-            if (_boat != null && !PlayerBerth.FitAtMark(_boat.transform, hull, true)) return false;
+            if (_boat != null && !_boat.Berths.FitAtMark(_boat.transform, hull, true, _boat.BerthRegionId)) return false;
             _variantOverride = null;   // a roster hop always shows the hull as her DATA says (V re-forces)
 
             if (_boat != null) _boat.SetHull(hull);   // FEEL: mass, thrust, drag, propulsion branch

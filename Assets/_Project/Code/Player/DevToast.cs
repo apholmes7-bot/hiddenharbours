@@ -185,7 +185,15 @@ namespace HiddenHarbours.Player
         {
             if (e.Text == null) return;
             var rt = (RectTransform)e.Text.transform;
-            rt.anchoredPosition = new Vector2(0f, SlotY(_baseY, _lift, slotFromBottom, _lineSpacing));
+            float bottom = SlotY(_baseY, _lift, slotFromBottom, _lineSpacing);
+            // The stern of a boat pointing north can occupy the ordinary toast row.
+            // Keep the transient hull caption in the opposite half of the view.
+            if (e == _boatNotice)
+            {
+                float view = HudScreen.Height / CanvasScale(HudScreen.Width, HudScreen.Height);
+                bottom = Mathf.Max(bottom, view - _baseY);
+            }
+            rt.anchoredPosition = new Vector2(0f, bottom);
         }
 
         // ---- keeping out of what the helm covers (ADR 0050) -----------------------------------------
@@ -201,7 +209,7 @@ namespace HiddenHarbours.Player
             _liftW = w;
             _liftH = h;
             float lift = LiftRef(in covered, w, h, _baseY, _lineSpacing, _pool.Length);
-            if (lift == _lift) return;
+            if (lift == _lift && _boatNotice == null) return;
             _lift = lift;
             Restack();
         }

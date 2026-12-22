@@ -17,10 +17,10 @@ namespace HiddenHarbours.Core
             return Rect.MinMaxRect(centre.x - x, centre.y - y, centre.x + x, centre.y + y);
         }
 
-        public static bool TryScreenRect(Camera camera, int width, int height, out Rect rect)
+        public static bool TryScreenRect(Component pilot, Camera camera, int width, int height, out Rect rect)
         {
             rect = default;
-            if (camera == null || !(GameServices.Helm.PilotedHull is Component pilot) || pilot == null ||
+            if (camera == null || pilot == null ||
                 !pilot.TryGetComponent<IHullPresence>(out var hull)) return false;
             Rect world = Outline(hull);
             var a = camera.WorldToViewportPoint(world.min);

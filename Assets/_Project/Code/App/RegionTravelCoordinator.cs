@@ -219,7 +219,7 @@ namespace HiddenHarbours.App
             if (boat != null && (anchor.HasAuthoredBoatBerth || arrivalPoint == anchor.ArrivalPoint))
             {
                 var controller = boat.GetComponent<BoatController>();
-                if (controller != null && !PlayerBerth.FitAtMark(boat, controller.Hull, false, anchor.RegionId))
+                if (controller != null && !controller.Berths.FitAtMark(boat, controller.Hull, false, anchor.RegionId))
                     alongside = false;
             }
             if (player != null && landingPoint != null) player.position = landingPoint.position;
@@ -904,9 +904,18 @@ namespace HiddenHarbours.App
         void ApplyBoatWithhold()
         {
             bool withheld = SlipDoryStory.WithholdsPlayersBoat(GameServices.Save);
+            string region = GameServices.CurrentRegionId;
+            // A direct region launch can bypass activeSceneChanged entirely. Bind
+            // the authored mark even if the story already has the right visibility.
+            if (_boat != null && _boat.TryGetComponent<BoatController>(out var boat) &&
+                string.IsNullOrEmpty(boat.BerthRegionId) && !string.IsNullOrEmpty(region))
+            {
+                boat.BerthRegionId = region;
+                boat.Berths.FitAtMark(_boat, boat.Hull, false, region);
+            }
             if (withheld == _boatWithheld) return;
             _boatWithheld = withheld;
-            UpdateBoatPresence(GameServices.CurrentRegionId);
+            UpdateBoatPresence(region);
         }
 
         void ShowBoat(bool present)
@@ -916,9 +925,13 @@ namespace HiddenHarbours.App
         }
 
         /// <summary>The boat is present only in her own region (or while her region is not yet known).</summary>
-        void UpdateBoatPresence(string currentRegionId) =>
+        void UpdateBoatPresence(string currentRegionId)
+        {
+            if (_boat != null && _boat.TryGetComponent<BoatController>(out var boat))
+                boat.BerthRegionId = string.IsNullOrEmpty(_boatRegionId) ? currentRegionId : _boatRegionId;
             ShowBoat(string.IsNullOrEmpty(_boatRegionId) ||
                      string.Equals(_boatRegionId, currentRegionId, System.StringComparison.Ordinal));
+        }
 
         // ---- IWorldWhereabouts ------------------------------------------------------------------
 

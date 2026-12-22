@@ -119,7 +119,7 @@ namespace HiddenHarbours.Boats
             // PICTURE ONLY: no SetHull (nothing changed hands — she is already wearing this hull) and no
             // ActiveBoatChanged. Framing at load belongs to the ControlSwitcher, which publishes it when the
             // player actually boards; a grant's reframe is keyed on _aboard for exactly that reason.
-            PlayerBerth.FitAtMark(transform, hull, false);
+            if (_boat != null) _boat.Berths.FitAtMark(transform, hull, false, _boat.BerthRegionId);
             BoatHullSkinner.ApplyHull(gameObject, _spriteRenderer, hull, _boat);
         }
 
@@ -167,7 +167,7 @@ namespace HiddenHarbours.Boats
             var hull = FindHull(boatId);
             if (hull == null) return;   // unknown id → no-op: no exception, no null-swap
 
-            PlayerBerth.FitAtMark(transform, hull, false);
+            if (_boat != null) _boat.Berths.FitAtMark(transform, hull, false, _boat.BerthRegionId);
             if (_boat != null) _boat.SetHull(hull);                                  // feel + mass
             if (_hold != null) _hold.SetHull(hull);                                  // capacity 6→14
 

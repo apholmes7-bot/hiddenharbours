@@ -525,7 +525,7 @@ namespace HiddenHarbours.UI
                 atHelm ? helm.Fit : HelmFit.None,
                 in covered, HudScreen.Width, HudScreen.Height);
             if (placement == NavClusterPlacement.BottomCentre &&
-                HelmHullView.TryScreenRect(Camera.main, HudScreen.Width, HudScreen.Height, out Rect hull) &&
+                HelmHullView.TryScreenRect(helm as Component, Camera.main, HudScreen.Width, HudScreen.Height, out Rect hull) &&
                 hull.Overlaps(HelmHudSuppression.NavClusterScreenRect(placement, HudScreen.Width, HudScreen.Height)))
                 placement = NavClusterPlacement.ClearOfTheDash;
             SetNavPlacement(placement,

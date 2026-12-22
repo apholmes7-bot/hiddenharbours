@@ -18,30 +18,8 @@ namespace HiddenHarbours.Boats
         public Vector2 Roads;
         [Tooltip("Physical deck limits, including the working berths. One record per wharf supplies them.")]
         public Rect Deck;
-        static PlayerBerth[] _slots;
-
-        public static PlayerBerth At(string region, Vector2 position)
-        {
-            if (string.IsNullOrEmpty(region)) return null;
-            _slots ??= Resources.LoadAll<PlayerBerth>("PlayerBerths");
-            foreach (var slot in _slots)
-                if (slot.RegionId == region && slot.Approach.Contains(position)) return slot;
-            return null;
-        }
-
-        public static bool IntersectsDeck(string region, Transform boat, BoatHullDef hull)
-        {
-            if (string.IsNullOrEmpty(region) || hull == null) return false;
-            var outline = HullFootprint.FromBowDirection(boat.position, boat.up, hull.LengthMeters, HullPresence.HalfBeamOf(hull));
-            _slots ??= Resources.LoadAll<PlayerBerth>("PlayerBerths");
-            foreach (var slot in _slots)
-            {
-                if (slot.RegionId != region || slot.Deck.width <= 0) continue;
-                var deck = HullFootprint.FromHeading(slot.Deck.center, 90f, slot.Deck.width, slot.Deck.height * .5f);
-                if (outline.SignedGapTo(deck) < slot.Gap) return true;
-            }
-            return false;
-        }
+        [Tooltip("Water already allocated to the local fleet.")]
+        public Rect Working;
 
         public bool Fits(BoatHullDef hull) => hull != null && hull.LengthMeters <= Length
             && HullPresence.HalfBeamOf(hull) <= HalfBeam && hull.DraughtMeters <= Draught;
@@ -50,7 +28,7 @@ namespace HiddenHarbours.Boats
         {
             float side = Gap + HullPresence.HalfBeamOf(hull);
             return NorthHead
-                ? Face + new Vector2(Gap + hull.LengthMeters * .5f, side)
+                ? Face + Vector2.right * (Gap + hull.LengthMeters * .5f)
                 : Face + Vector2.down * side;
         }
 
@@ -70,19 +48,6 @@ namespace HiddenHarbours.Boats
             return fits;
         }
 
-        public static bool FitAtMark(Transform boat, BoatHullDef hull, bool canDecline, string region = null)
-        {
-            var slot = At(region ?? GameServices.CurrentRegionId, boat.position);
-            if (hull == null) return true;
-            if (slot == null)
-            {
-                if (!canDecline || !IntersectsDeck(region ?? GameServices.CurrentRegionId, boat, hull)) return true;
-                Refuse();
-                return false;
-            }
-            return slot.Place(boat, hull, canDecline);
-        }
-
         // The mooring line can go slack. Keep the live rotated outline on the water side
         // without cancelling drift along the wall or changing the water simulation.
         public Vector2 FenderOffset(in HullFootprint footprint)
@@ -97,6 +62,53 @@ namespace HiddenHarbours.Boats
             return NorthHead
                 ? Vector2.right * Mathf.Max(0, Face.x + Gap - minX)
                 : Vector2.down * Mathf.Max(0, maxY - (Face.y - Gap));
+        }
+    }
+
+    /// <summary>The hull's local berth lookup. No global player or selected harbour.</summary>
+    public sealed class BerthChart
+    {
+        private PlayerBerth[] _slots;
+        private PlayerBerth[] Slots => _slots ??= Resources.LoadAll<PlayerBerth>("PlayerBerths");
+
+        public PlayerBerth At(string region, Vector2 position)
+        {
+            if (string.IsNullOrEmpty(region)) return null;
+            foreach (var slot in Slots)
+                if (slot.RegionId == region && slot.Approach.Contains(position)) return slot;
+            return null;
+        }
+
+        public bool IntersectsDeck(string region, Transform boat, BoatHullDef hull)
+        {
+            if (string.IsNullOrEmpty(region) || hull == null) return false;
+            var outline = HullFootprint.FromBowDirection(boat.position, boat.up, hull.LengthMeters, HullPresence.HalfBeamOf(hull));
+            foreach (var slot in Slots)
+            {
+                if (slot.RegionId != region || slot.Deck.width <= 0) continue;
+                if (slot.Working.width > 0)
+                {
+                    var reserved = HullFootprint.FromHeading(slot.Working.center, 90f,
+                        slot.Working.width, slot.Working.height * .5f);
+                    if (outline.SignedGapTo(reserved) < 0f) return true;
+                }
+                var deck = HullFootprint.FromHeading(slot.Deck.center, 90f, slot.Deck.width, slot.Deck.height * .5f);
+                if (outline.SignedGapTo(deck) < slot.Gap) return true;
+            }
+            return false;
+        }
+
+        public bool FitAtMark(Transform boat, BoatHullDef hull, bool canDecline, string region)
+        {
+            var slot = At(region, boat.position);
+            if (hull == null) return true;
+            if (slot == null)
+            {
+                if (!canDecline || !IntersectsDeck(region, boat, hull)) return true;
+                PlayerBerth.Refuse();
+                return false;
+            }
+            return slot.Place(boat, hull, canDecline);
         }
     }
 }
