@@ -91,8 +91,7 @@ namespace HiddenHarbours.UI
             canvasGo.transform.SetParent(parent, false);
 
             var canvas = canvasGo.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = sortingOrder;
+            ReadingSurface.Configure(canvas, sortingOrder);
 
             var scaler = canvasGo.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
