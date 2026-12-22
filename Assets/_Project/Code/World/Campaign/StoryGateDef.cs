@@ -30,6 +30,8 @@ namespace HiddenHarbours.World
         {
             if (!facts.MetGinny) return WorldStrings.OnboardTalkGinny;
             if (facts.BoughtDory && !facts.DoryRepaired) return Mend(save, flags);
+            // The last coat of paint records the repair. Launch is a separate press.
+            if (facts.DoryRepaired && flags.Get(SlipDoryStory.OnTheSlipFlag)) return LaunchLine;
             if (!flags.Get(IslandWeekFactRecorder.ShellfishSoldKey))
             {
                 if (save?.OwnedLicenses?.Contains(ShellfishLicenceId) != true) return ShellfishLine;

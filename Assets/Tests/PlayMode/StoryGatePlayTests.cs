@@ -229,7 +229,11 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
             StringAssert.Contains("launch", note.Text);
             _save.Current.RepairedBoats.Add(_rules.DoryId);
+            _save.SetFlag(SlipDoryStory.OnTheSlipFlag, true);
             director.OnBoatRepaired(new BoatRepaired(_rules.DoryId, 0));
+            yield return null;
+            StringAssert.Contains("launch", note.Text);
+            _save.SetFlag(SlipDoryStory.OnTheSlipFlag, false);
             yield return null;
             StringAssert.Contains("Keep a fish", note.Text);
             StringAssert.Contains(KeyNames.Space, note.Text);

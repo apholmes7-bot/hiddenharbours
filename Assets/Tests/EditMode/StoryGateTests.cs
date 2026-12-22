@@ -212,6 +212,9 @@ namespace HiddenHarbours.Tests.EditMode
             Finish(2);
             Check("launch", "Hold", "paint");
             _save.Current.RepairedBoats.Add(_rules.DoryId);
+            _flags.Set(SlipDoryStory.OnTheSlipFlag, true);
+            Check("launch", "Keep a fish");
+            _flags.Set(SlipDoryStory.OnTheSlipFlag, false);
             Check("Keep a fish", "launch", "Buy her", "Hold {act}");
             _flags.Set(IslandWeekFactRecorder.FishFromDoryKey, true);
             _clock.Day = 4;
