@@ -26,7 +26,8 @@ namespace HiddenHarbours.Tests.PlayMode
             var plate = new MoodGradeTriptychPlatePlayTests();
 
             Assert.IsFalse(plate.TearDownRegion().MoveNext(), "Nothing was loaded to unwind.");
-            Assert.AreEqual(active, SceneManager.GetActiveScene());
+            Scene after = SceneManager.GetActiveScene();
+            Assert.AreEqual(active, after, $"Skipped capture switched from '{active.name}' to '{after.name}'.");
             Assert.AreEqual(count, SceneManager.sceneCount);
         }
     }
@@ -150,6 +151,10 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator TearDownRegion()
         {
+            // Assert.Ignore still runs teardown. LoadRegion takes this snapshot before
+            // starting its first load, so even a partial load still gets cleaned up.
+            if (!_residentTaken) yield break;
+
             LogAssert.ignoreFailingMessages = false;
 
             // ⚠ STATICS. Left where a plate wants them these stop, un-grade or mis-strength every later
@@ -173,10 +178,7 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (Object o in _runtimeCopies) if (o != null) Object.DestroyImmediate(o);
             _runtimeCopies.Clear();
 
-            // ⚠⚠ LOOK THE CLEANUP SCENE UP BEFORE CREATING IT — CreateScene THROWS on a name that already
-            // exists, and this teardown also runs after a case that SKIPPED before loading a region (on
-            // CI, with no graphics device, that is every case). A teardown that can throw turns a fixture
-            // that should have cost CI nothing into a red PR.
+            // Reuse an existing cleanup scene. CreateScene throws on a duplicate name.
             Scene clean = SceneManager.GetSceneByName(CleanupSceneName);
             if (!clean.IsValid() || !clean.isLoaded) clean = SceneManager.CreateScene(CleanupSceneName);
             if (clean.IsValid()) SceneManager.SetActiveScene(clean);
@@ -196,16 +198,13 @@ namespace HiddenHarbours.Tests.PlayMode
             // leaves them there. This fixture left three whole extra cores behind it: four players, four
             // dories and four live cameras and listeners for every class after it. Destroy exactly the
             // roots this case added, by identity, then clear the service slots that pointed into them.
-            if (_residentTaken)
-            {
-                foreach (GameObject go in PersistentRoots())
-                    if (go != null && !_residentBefore.Contains(go)) Object.DestroyImmediate(go);
-                _residentBefore.Clear();
-                _residentTaken = false;
-                GameServices.Reset();
-                if (configKept != null) GameServices.Config = configKept;   // the asset, not a core's
-                yield return null;
-            }
+            foreach (GameObject go in PersistentRoots())
+                if (go != null && !_residentBefore.Contains(go)) Object.DestroyImmediate(go);
+            _residentBefore.Clear();
+            _residentTaken = false;
+            GameServices.Reset();
+            if (configKept != null) GameServices.Config = configKept;   // the asset, not a core's
+            yield return null;
         }
 
         readonly HashSet<GameObject> _residentBefore = new HashSet<GameObject>();
