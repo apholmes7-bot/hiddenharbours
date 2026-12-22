@@ -11,6 +11,7 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "${PROJECT_DIRECTORY:-$root}"
 python3 - <<'PY'
 from pathlib import Path
+from datetime import datetime, timezone, date
 import os
 import re
 
@@ -52,7 +53,13 @@ for key, value in {
         raise SystemExit("Missing or ambiguous Unity field " + key)
 player = change(player, "  applicationIdentifier:\n", "  applicationIdentifier:\n    iPhone: " + bundle + "\n")
 player = change(player, "  scriptingDefineSymbols: {}", "  scriptingDefineSymbols:\n    iPhone: HH_DEVICE_TEST")
-player = change(player, "    iPhone: 0\n", "    iPhone: 1\n")
+# One serial target, one start per UTC minute. All components fit Apple's 4.2.2 fields.
+now = datetime.now(timezone.utc)
+day = (now.date() - date(2020, 1, 1)).days + 1
+if not 1 <= day <= 9999:
+    raise SystemExit("Review the trial build number epoch.")
+number = f"{day}.{now.hour}.{now.minute}"
+player = change(player, "    iPhone: 0\n", f"    iPhone: {number}\n")
 
 build = scenes.read_text()
 start = build.index("  m_Scenes:\n")
@@ -64,5 +71,5 @@ if not entry or not Path(scene).is_file():
 build = build[:start] + "  m_Scenes:\n" + entry.group() + build[end:]
 settings.write_text(player)
 scenes.write_text(build)
-print("Prepared Red Skies At Night for the single-scene iPhone trial.")
+print("Prepared Red Skies At Night for the single-scene iPhone trial.", "Build", number)
 PY

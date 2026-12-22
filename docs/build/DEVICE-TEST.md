@@ -12,17 +12,100 @@ Stay on Windows and use **Unity Build Automation** for the first internal test. 
 
 Check current prices, failed-build charges, quotas, macOS and Xcode images, exact Unity editor availability, Unity licence eligibility, Git LFS transfer, disk space, build timeouts and secret masking before paying. Codemagic is another Unity build candidate. A hosted Mac with Xcode, such as a MacStadium machine, is an alternative for building the existing Xcode folder if the Unity version is unavailable. You would manage more of the signing and delivery there. No provider, plan or portal was checked online in this offline preparation.
 
-## Create the game?s own Apple entries
+The following terms came through the director?s research. I could not verify them offline.
 
-In Apple Developer ? Certificates, Identifiers & Profiles register an explicit App ID and request a new Apple Distribution certificate with a Windows OpenSSL certificate signing request. Use the same private key to package the downloaded certificate in a password-protected .p12. In Profiles create an App Store Connect distribution profile for that ID and certificate. Create a new iOS app in App Store Connect ? Apps with the same ID. Under Users and Access ? Integrations create a new Team API key for delivery. Keep credentials in the service?s signing and secret stores only. Never commit any certificates, keys, profiles or passwords. Upload the signed IPA from the Mac builder to App Store Connect and then follow the internal installation steps.
+- Unity Personal was said to include 100 standard Mac minutes ? as the director was told on 12-22, check before paying.
+- Additional standard Mac time was quoted at about US$0.07 per minute ? as the director was told on 12-22, check before paying.
+- Failed builds may consume minutes ? as the director was told on 12-22, check before paying.
+- Codemagic?s Unity guide reportedly asks for a paid Plus or Pro licence ? as the director was told on 12-22, check before paying.
 
-## What the cloud Mac needs
+Use [Unity?s TestFlight upload article supplied by the director](https://support.unity.com/hc/en-us/articles/27576236407956) alongside this guide. I could not open it offline. The script names, output location, key staging, variable names, upload switch and timestamp here are specific to this project and may differ from the article. Confirm the current field names, supported Xcode image and availability of altool before paying. Unity Build Automation produces the signed package. This target needs a separate post-build step for TestFlight.
+
+**Before spending minutes**, check that the exact revision exports locally with Unity 6000.5.0f1 and iOS support, without missing LFS files, compiler errors or import failures. The Windows export proves the Unity stage only. A clean checkout on a Mac still needs to import, compile native code, sign and pass Apple validation. Do not assume the simulator or Windows run proves those steps.
+
+## 3. Register this game on the existing team
+
+1. In **developer.apple.com/account** open **Certificates, Identifiers & Profiles ? Identifiers ? + ? App IDs ? App**. Choose **Explicit**. Use description **Red Skies At Night** and an unused permanent reverse-domain ID under a domain you control, for example `com.yourstudio.redskiesatnight` with your own prefix. Register it. Leave unrelated capabilities off. Copy the ID exactly. Never use the example or the live app?s ID.
+2. In **appstoreconnect.apple.com ? Apps ? + ? New App**, select **iOS**, name **Red Skies At Night**, primary language, that Bundle ID and a unique private SKU, for example `RSAN-IOS-01` if unused. Choose access for the people who need it and Create. Use the same app for subsequent builds. Stop if the legal name, team or app does not match.
+3. Keep all credentials in an encrypted location outside every repository, cloud-sync folder and build output. Store passwords in a password manager. Back up the signing files privately. **Never commit keys, certificates, passwords, API values, provisioning profiles, .p8, .key, .cer or .p12 files.** Never paste them in chat, scripts or logs. Only you enter them in the service?s protected signing or secret fields.
+
+## 4. Make the certificate request on Windows
+
+Use **Windows PowerShell 5.1** on a private Windows account. The commands below use the OpenSSL bundled with Git for Windows in its default location. If the check fails, locate the trusted OpenSSL installation and its configuration before continuing. Do not use a web converter. Run the blocks in the same session. Stop at any error. Type passwords only when OpenSSL prompts.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$ssl = 'C:\Program Files\Git\mingw64\bin\openssl.exe'
+$cnf = 'C:\Program Files\Git\mingw64\etc\ssl\openssl.cnf'
+if (!(Test-Path -LiteralPath $ssl) -or !(Test-Path -LiteralPath $cnf)) { throw 'Check the OpenSSL installation' }
+& $ssl version
+if ($LASTEXITCODE) { throw 'OpenSSL did not start' }
+$vault = Join-Path $env:LOCALAPPDATA 'RedSkiesSigning-01'
+if (Test-Path -LiteralPath $vault) { throw 'Keep existing keys. Use a new empty folder name.' }
+New-Item -ItemType Directory -Path $vault | Out-Null
+Set-Location -LiteralPath $vault
+& $ssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -aes-256-cbc -out distribution.key
+if ($LASTEXITCODE) { throw 'Key creation failed' }
+& $ssl req -new -sha256 -config $cnf -key distribution.key -out RedSkies.certSigningRequest
+if ($LASTEXITCODE) { throw 'Request failed' }
+& $ssl req -in RedSkies.certSigningRequest -verify -noout
+if ($LASTEXITCODE) { throw 'Request did not verify' }
+Invoke-Item -LiteralPath $vault
+```
+
+Choose a new strong private-key passphrase, confirm it and use it again for the request. Give your real country code, location, legal name or organization, a recognizable common name and account contact email. Leave optional challenge password and extra company fields blank. File Explorer opens the private folder.
+
+## 5. Get Apple Distribution signing
+
+1. In Apple Developer ? Certificates, Identifiers & Profiles ? **Certificates ? +**, choose **Apple Distribution** for App Store distribution. Upload only **RedSkies.certSigningRequest**. Download the new certificate. Put that new download in the open folder as **distribution.cer**. Turn on file extensions in Explorer first. Keep the private key on Windows.
+2. Back in the same PowerShell window, convert the downloaded certificate and export the password-protected signing package. Confirm the printed team and dates before proceeding. Enter the original key passphrase, then set a separate nonempty export password twice. Verify with that export password. A key mismatch means this certificate and request do not belong together. Keep both intact and locate the correct download.
+
+```powershell
+if ((Test-Path .\distribution.pem) -or (Test-Path .\RedSkies.p12)) { throw 'Keep existing files. Check the signing folder.' }
+& $ssl x509 -inform DER -in distribution.cer -out distribution.pem
+if ($LASTEXITCODE) { throw 'Check the downloaded Apple certificate' }
+& $ssl x509 -in distribution.pem -noout -subject -dates
+if ($LASTEXITCODE) { throw 'Certificate inspection failed' }
+& $ssl pkcs12 -export -inkey distribution.key -in distribution.pem -out RedSkies.p12 -name 'Red Skies At Night Distribution'
+if ($LASTEXITCODE) { throw 'Signing export failed' }
+& $ssl pkcs12 -in RedSkies.p12 -noout
+if ($LASTEXITCODE) { throw 'Check the export password' }
+```
+
+3. Apple Developer ? Certificates, Identifiers & Profiles ? **Profiles ? + ? Distribution ? App Store Connect** (may be labeled App Store). Select the registered explicit ID and your new Apple Distribution certificate. Give it a unique name, generate and download the .mobileprovision into the private folder. Internal TestFlight uses this distribution profile. No device list is needed.
+4. In Unity Build Automation ? Signing credentials add **new** iOS credentials dedicated to this target. Upload **RedSkies.p12**, its export password and the matching **.mobileprovision** to the protected signing fields. Keep the original .key and its passphrase out of the service. Stop if only plain-text fields are available.
+
+## 6. Set up a manual Unity Build Automation target
 
 1. Use a private reviewed copy of this branch after the project owner makes it available. This is a local branch until then. In Unity Dashboard open the project ? DevOps ? Build Automation, connect the repository read-only with access to its LFS objects and create a **manual**, trusted-branch-only iOS target. Disable pull-request builds and unrelated triggers. Only people trusted with the signing account may edit the branch or scripts run with secrets.
 2. Choose repository root `.`. Include **Assets** with .meta files, **Packages** with its lockfile, **ProjectSettings**, **tools** and .gitattributes. Enable Git LFS checkout before Unity starts. The art must be real files. A tiny pointer headed ?version https://git-lfs.github.com/spec/v1? means stop and fix LFS permissions or quotas. Use a clean disposable checkout. Exclude Library, Temp, logs, local builds and all signing material.
 3. Select **macOS**, Unity **6000.5.0f1** with iOS support, and Xcode with an Apple-accepted iOS SDK. Choose physical iPhone, IL2CPP, ARM64, Metal, release, both landscape orientations, development build off. Set your exact app identifier. Export a signed **App Store Connect** IPA using Apple Distribution and the matching App Store profile. Do not choose simulator, development, enterprise, ad hoc or an Xcode-project-only export.
 4. Under advanced settings select the pre-build shell script **tools/build/prepare-ios-trial.sh** (before the editor starts, Python 3 required). The hosted builder runs it. Set target environment variables **DEVICE_CLOUD_TRIAL** to **1** and **DEVICE_BUNDLE_ID** to your registered ID. Keep Unity?s project scenes or list only **Assets/_Project/Scenes/StPeters.unity**. Leave the settings from the script intact. If the service replaces custom defines, set **HH_DEVICE_TEST** as the only extra define on this target. Never enable it for desktop builds.
 5. The script checks for unresolved art, prepares this disposable checkout for **Red Skies At Night**, version **0.1.0**, and restricts the trial to St Peters. A normal Unity build without the hook can start the campaign. Check the pre-build success line and the actual output before delivery. The editor supplies temporary dory icons when the marketing slot is missing. Have the final icon approved before release. Archive the symbols privately.
+
+6. Choose **tools/build/upload-testflight.sh** as the macOS **post-build** script, after IPA export. The two .sh files run on the hosted Mac. Use PowerShell only on Windows. The post-build step reads **UNITY_PLAYER_PATH** or accepts the absolute path to the .ipa or a directory containing exactly one .ipa as its first argument. Confirm the builder provides that path. Point it at the signed file if the service uses another layout. Do not enable shell tracing or environment dumps.
+7. Use **one serial target** for this bundle and version. Disable service overrides of version and build number. The pre-build step numbers each build automatically as UTC day count since 1 January 2020 inclusive, hour and minute. Start at most once per UTC minute, including retries. Never resubmit an old archive. Check the logged three-part number against App Store Connect, including any manual uploads. If it is already used or lower, wait for a higher number and run a fresh build. No commit is needed.
+8. First run with **DEVICE_UPLOAD** set to **0**, without API credentials. Trigger a clean manual build. Check the first failing stage in the dashboard. Missing assets point to LFS, compiler errors to the editor or plugins, signing errors to the team, ID, profile or certificate. If the script reports a wrong name, number or orientation, check for settings overrides. Require a signed IPA and the ?Checked Red Skies At Night? line before enabling delivery.
+
+## 7. Add a new Team API key and upload
+
+1. In **App Store Connect ? Users and Access ? Integrations ? App Store Connect API ? Team Keys**, request access through the account holder if needed. Create a **new** Team key named for this upload with **Developer** access if sufficient, or **App Manager** if required. Check the role?s access to other apps before granting it. Use the Team key, not a personal key or the Apple Developer team ID. Download the .p8 **once**, move it to the private folder and back it up encrypted immediately. Keep the **Key ID** and **Issuer ID** private.
+2. In the target?s protected, masked environment variables add **ASC_KEY_ID** from Key ID and **ASC_ISSUER_ID** from Issuer ID. Never put their values into the repository or build arguments. To prepare **ASC_KEY_BASE64** turn off clipboard history, clipboard sync and clipboard managers first. In the same PowerShell window use the following. This copies the file?s bytes in Base64 without printing them. Base64 is as sensitive as the key itself.
+
+```powershell
+$keys = @(Get-ChildItem -LiteralPath $vault -Filter 'AuthKey_*.p8' -File)
+if ($keys.Count -ne 1) { throw 'Use the one new Team key in this folder' }
+Set-Clipboard -Value ([Convert]::ToBase64String([IO.File]::ReadAllBytes($keys[0].FullName)))
+```
+
+3. Paste once into **ASC_KEY_BASE64**, mark secret, save, then immediately clear the clipboard in PowerShell.
+
+```powershell
+Set-Clipboard -Value ' '
+```
+
+4. Confirm all three values are masked and unavailable to untrusted builds. If the service cannot guarantee this, leave delivery disabled. Set **DEVICE_UPLOAD** to **1** and start a new clean manual build. The script decodes the key in a temporary private directory, invokes **xcrun altool** on the builder, suppresses tool output and removes the key on exit. The service still needs to protect the environment and dispose of the machine.
+5. Look for ?Upload accepted for processing?. If delivery fails, check the selected Xcode image, tool availability, role, key type, bundle ID and build history in App Store Connect before retrying. Never print the variables to troubleshoot. An accepted upload still needs Apple processing. Set **DEVICE_UPLOAD** back to **0** when finished.
 
 ## Install from TestFlight
 
