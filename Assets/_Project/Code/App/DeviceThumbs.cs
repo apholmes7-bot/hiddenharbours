@@ -51,7 +51,9 @@ namespace HiddenHarbours.App
         bool _widenDeck;
         float _deckBearing = float.NaN;
         RigidbodyConstraints2D _originalConstraints;
-        public void Bind(ControlSwitcher controls, Rigidbody2D berth)
+        internal DialoguePresenter Talk => _talk;
+
+        public void Bind(ControlSwitcher controls, Rigidbody2D berth, CameraFollow cameraRig, DialoguePresenter speaker)
         {
             _controls = controls;
             _berthed = berth;
@@ -59,7 +61,7 @@ namespace HiddenHarbours.App
             // On a narrow thwart the rail can absorb all motion. A held direction
             // must still let the fisher look at the ladder, even without a sprite.
             controls.ConfigureDeckFacing(() => _deckBearing);
-            _camera = FindAnyObjectByType<CameraFollow>();
+            _camera = cameraRig;
             _camera?.NudgePlayerZoom(-2);
             if (berth != null)
             {
@@ -68,7 +70,7 @@ namespace HiddenHarbours.App
                 _originalConstraints = berth.constraints;
                 berth.constraints = RigidbodyConstraints2D.FreezeAll;
             }
-            _talk = FindAnyObjectByType<DialoguePresenter>();
+            _talk = speaker;
             _keys = InputSystem.AddDevice<Keyboard>("ThumbKeys");
             InputSystem.EnableDevice(_keys);
             _keys.MakeCurrent();

@@ -20,11 +20,16 @@ namespace HiddenHarbours.App
         readonly Transform _walker;
         readonly BoatController _boat;
         readonly string _folder;
+        readonly WharfLadder _ladder;
+        readonly TavernDoor _door;
         Touchscreen _screen;
         public bool Boarded, Steered, Braked, Landed, Entered, Talked;
 
-        public DeviceRoute(DeviceThumbs pad, ControlSwitcher controls, Transform walker, Transform boat)
+        public DeviceRoute(DeviceThumbs pad, ControlSwitcher controls, Transform walker, Transform boat,
+            WharfLadder ladder, TavernDoor door)
         {
+            _ladder = ladder;
+            _door = door;
             _pad = pad;
             _controls = controls;
             _walker = walker;
@@ -76,7 +81,13 @@ namespace HiddenHarbours.App
             try
             {
                 camera.targetTexture = target;
-                foreach (var c in Object.FindObjectsByType<Canvas>())
+                // Include both the region overlay and the persistent rig's canvases.
+                var region = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+                var canvases = new System.Collections.Generic.List<Canvas>(
+                    RegionTravelCoordinator.InTrialScene<Canvas>(region));
+                if (camera.gameObject.scene != region)
+                    canvases.AddRange(RegionTravelCoordinator.InTrialScene<Canvas>(camera.gameObject.scene));
+                foreach (var c in canvases)
                 {
                     if (!c.isRootCanvas || c.renderMode != RenderMode.ScreenSpaceOverlay) continue;
                     overlays.Add((c, c.worldCamera, c.planeDistance, c.sortingLayerID));
@@ -322,9 +333,7 @@ namespace HiddenHarbours.App
                 }
                 if (_controls.Mode == ControlMode.OnDeck)
                 {
-                    Vector2 ladder = _walker.position;
-                    foreach (var fitting in Object.FindObjectsByType<WharfLadder>())
-                        if (fitting.Id == "wharf.st_peters.ladder_1") ladder = fitting.WorldPosition;
+                    Vector2 ladder = _ladder.WorldPosition;
                     for (int i = 0; i < 5 && !_controls.LooksAtALadderAshore(); ++i)
                         yield return Move(ladder - (Vector2)_walker.position, 5);
                     yield return Record("face-ladder");
@@ -337,7 +346,7 @@ namespace HiddenHarbours.App
                 {
                     yield return Tap(_pad.RouteCentre);
                     yield return Frames(35);
-                    var tavern = Object.FindAnyObjectByType<TavernDoor>().GetComponent<BuildingInterior>();
+                    var tavern = _door.GetComponent<BuildingInterior>();
                     Debug.Log($"[Phone] door={tavern.DoorWorld} street={_walker.position}");
                     yield return Record("street");
                     for (int i = 0; i < 20 && !tavern.IsInside; i++)
@@ -348,11 +357,8 @@ namespace HiddenHarbours.App
                     // the villager outside the west wall wins at some frame rates.
                     for (int i = 0; Entered && i < 6 && _walker.position.y < tavern.DoorWorld.y + 1.6f; i++)
                         yield return Move(Vector2.up, 4);
-                    foreach (var speaker in Object.FindObjectsByType<Interactable>())
-                        if (Vector2.Distance(speaker.transform.position, _walker.position) < 10)
-                            Debug.Log($"[Nearby] {speaker.Speaker} {speaker.transform.position} {speaker.Kind}");
                     yield return Record("tavern");
-                    var talk = Object.FindAnyObjectByType<DialoguePresenter>();
+                    var talk = _pad.Talk;
                     for (int i = 0; i < 24 && Entered && !talk.IsShowing; i++)
                     {
                         if (InteractOffer.Current.Source == InteractOfferSource.Conversation || InteractChooser.IsOpen)
@@ -362,7 +368,7 @@ namespace HiddenHarbours.App
                         }
                         Vector2 to = Vector2.zero;
                         float best = float.MaxValue;
-                        foreach (var npc in Object.FindObjectsByType<Interactable>())
+                        foreach (var npc in RegionTravelCoordinator.InTrialScene<Interactable>(_door.gameObject.scene))
                         {
                             Vector2 delta = npc.transform.position - _walker.position;
                             if (npc.Kind != InteractKind.Talk || delta.sqrMagnitude >= best) continue;

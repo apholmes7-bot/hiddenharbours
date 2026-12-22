@@ -66,7 +66,7 @@ namespace HiddenHarbours.App
 
 #if HH_DEVICE_TEST || UNITY_EDITOR
 #if UNITY_EDITOR || UNITY_STANDALONE_WIN
-        public DeviceRoute Trial(DeviceThumbs pad) => new DeviceRoute(pad, _switcher, _player, _boat);
+        public DeviceRoute Trial(DeviceThumbs pad) => new DeviceRoute(pad, _switcher, _player, _boat, _trialLadder, _trialDoor);
 #endif
 #if HH_DEVICE_TEST && UNITY_STANDALONE_WIN && !UNITY_EDITOR
         System.Collections.IEnumerator ProbeDevice(DeviceRoute trial)
@@ -81,10 +81,26 @@ namespace HiddenHarbours.App
                 trial.Entered && trial.Talked ? 0 : 2);
         }
 #endif
+        WharfLadder _trialLadder;
+        TavernDoor _trialDoor;
+
+        // Only fixtures owned by this trial's region. The acting rig always comes
+        // from the coordinator's serialized references, never a player lookup.
+        internal static IEnumerable<T> InTrialScene<T>(Scene scene) where T : Component
+        {
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var fixture in root.GetComponentsInChildren<T>())
+                    if (fixture.gameObject.activeInHierarchy) yield return fixture;
+        }
+
         public DeviceThumbs AddThumbs()
         {
+            var region = _trialLadder.gameObject.scene;
+            foreach (var door in InTrialScene<TavernDoor>(region)) { _trialDoor = door; break; }
+            DialoguePresenter speaker = null;
+            foreach (var presenter in InTrialScene<DialoguePresenter>(region)) { speaker = presenter; break; }
             var thumbs = gameObject.AddComponent<DeviceThumbs>();
-            thumbs.Bind(_switcher, _boat.GetComponent<Rigidbody2D>());
+            thumbs.Bind(_switcher, _boat.GetComponent<Rigidbody2D>(), Camera.main?.GetComponent<CameraFollow>(), speaker);
             thumbs.VisitStreet = VisitTavernStreet;
             return thumbs;
         }
@@ -93,8 +109,7 @@ namespace HiddenHarbours.App
         // leaving the player to walk through the real doorway and speak to a villager.
         void VisitTavernStreet()
         {
-            var door = FindAnyObjectByType<TavernDoor>();
-            var room = door.GetComponent<BuildingInterior>();
+            var room = _trialDoor.GetComponent<BuildingInterior>();
             var plan = room.Footprint;
             Vector2 at = room.DoorWorld;
             Vector2 street = plan.ModelToWorld(plan.WorldToModel(at) + Vector2.up * (3 * Mathf.Sign(plan.DoorSign)));
@@ -109,9 +124,10 @@ namespace HiddenHarbours.App
         {
             const float fenderGap = 0.4f, plankInset = 0.5f;
             float halfBeam = LiveHalfBeam(_boat, 0.85f); // StPetersBuilder.DoryHalfBeamMetres
-            foreach (var ladder in FindObjectsByType<WharfLadder>())
+            foreach (var ladder in InTrialScene<WharfLadder>(SceneManager.GetActiveScene()))
             {
                 if (ladder.Id != "wharf.st_peters.ladder_1") continue;
+                _trialLadder = ladder;
                 Vector2 foot = ladder.WorldPosition + Vector2.up * plankInset;
                 Vector2 berth = ladder.WorldPosition + Vector2.down * (halfBeam + fenderGap);
                 _player.position = foot;
