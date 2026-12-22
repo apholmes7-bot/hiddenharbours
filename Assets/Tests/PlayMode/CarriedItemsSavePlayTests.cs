@@ -266,6 +266,21 @@ namespace HiddenHarbours.Tests.PlayMode
             return BuildSaleWorld(service);
         }
 
+        [Test]
+        public void NewGame_DoesNotInheritTheLastSlotsGroundCatch()
+        {
+            var service = OpenService();
+            var w = Build();
+            Assert.IsTrue(w.Pail.TryAdd(Clam(0f, 0d)));
+            service.Save();
+            Assert.AreEqual(1, StoredContainers.CatchIn(service.Current, PailId).Count);
+            service.BeginNewGame();
+            EventBus.Publish(new GameLoaded());
+            Assert.AreEqual(0, w.Pail.UsedUnits);
+            service.Save();
+            Assert.IsNull(StoredContainers.CatchIn(SaveStore.Read(_path), PailId));
+        }
+
         [TestCase("dug", 1)]
         [TestCase("fish", 1)]
         [TestCase("beach", 0)]

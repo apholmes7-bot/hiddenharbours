@@ -462,6 +462,7 @@ namespace HiddenHarbours.Player
         private void SnapshotAshore(SaveSnapshotting _)
         {
             if (!SavedCarriables.TryGet(SaveInstanceId, out var live) || !ReferenceEquals(live, this)) return;
+            if (GameServices.CatchFactory == null && _items.Count == 0 && !AwayFromItsSpot) return;
             StoredContainers.WriteCatch(GameServices.Save?.Current, SaveInstanceId, DefId,
                                         AwayFromItsSpot ? null : _items);
         }
@@ -469,8 +470,11 @@ namespace HiddenHarbours.Player
         private void RestoreAshore(GameLoaded _)
         {
             if (AwayFromItsSpot || string.IsNullOrEmpty(SaveInstanceId)) return;
-            var rows = StoredContainers.CatchIn(GameServices.Save?.Current, SaveInstanceId);
-            if (rows != null) LoadContents(rows, 0f);
+            SaveData data = GameServices.Save?.Current;
+            if (data == null) return;
+            // An absent row on New Game must also clear a previous slot's ground catch.
+            var rows = StoredContainers.CatchIn(data, SaveInstanceId);
+            if (rows == null || GameServices.CatchFactory != null) LoadContents(rows, 0f);
         }
 
         /// <inheritdoc/>
@@ -545,7 +549,7 @@ namespace HiddenHarbours.Player
             EventBus.Subscribe<GameLoaded>(RestoreAshore);
             SavedCarriableLife.Join(this, gameObject);
             // An additive region may arrive after GameLoaded.
-            if (isActiveAndEnabled && GameServices.CatchFactory != null) RestoreAshore(default);
+            if (isActiveAndEnabled && !ShellFlow.AtTitle) RestoreAshore(default);
         }
 
         private void ResolveWords()
