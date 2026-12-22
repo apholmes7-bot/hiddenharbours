@@ -710,6 +710,11 @@ namespace HiddenHarbours.Tests.PlayMode
             AssertTheSubjectIsInFrame(_player.transform, arm.Key + ": her");
             ArmTheReadback(cam);
 
+            // An ashore figure now casts a separate reflection. The shutters compare
+            // only body coverage, including its lamp shadows, against the figure ID.
+            // Use the fixture's copy and keep the shipped water settings intact.
+            if (_switchOff != null) _switchOff.WaterMirrorStrength = 0f;
+
             // ---- THE SHUTTERS: one engine frame, no yield between them ------------------------------
             cam.orthographicSize = _plateOrtho;
             _sprite.enabled = true;              // SpriteShadow reads this: it stays TRUE throughout (Q3)
@@ -1050,9 +1055,13 @@ namespace HiddenHarbours.Tests.PlayMode
             byte[] shotOff = _stage.Capture();
             IdRead readOff = ReadTheIds();
             byte[] shotOffB = _stage.Capture();
-            byte[] shotOffNoFence = null;
+            byte[] shotOffNoFence = null, shotOffBare = null;
             if (fence != null)
             {
+                bool wasHidden = body.forceRenderingOff;
+                body.forceRenderingOff = true;
+                try { shotOffBare = _stage.Capture(); }
+                finally { body.forceRenderingOff = wasHidden; }
                 foreach (Renderer r in fence) r.forceRenderingOff = true;   // CONTROL, one shutter: the fence out
                 shotOffNoFence = _stage.Capture();
                 foreach (Renderer r in fence) r.forceRenderingOff = false;
@@ -1232,9 +1241,14 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 bool[] fenceOff = Erode(Changed(shotOffNoFence, shotOff), w, h, 1);
                 int decidable = Count(And(And(And(fenceOff, Changed(shotOffNoFence, shotOnNoFence)), box), Not(noisy)));
-                int leak = Count(And(And(And(fenceOff, Changed(shotOff, shotOn)), box), Not(noisy)));
+                // The mesh and sprite now cast different silhouettes. Compare each body
+                // against its own hidden-body shutter in the same frame, with the fence
+                // still in place. This also catches a leak common to both bodies.
+                Assert.IsNotNull(shotOnBare, "the fence needs the mesh-hidden control");
+                bool[] bodyVisible = Or(Changed(shotOffBare, shotOff), Changed(shotOnBare, shotOn));
+                int leak = Count(And(And(And(fenceOff, bodyVisible), box), Not(noisy)));
                 string ne = $"{fence.Count} fence piece(s); fence px where her sprite and mesh differ behind it " +
-                            $"{decidable}; fence px that changed OFF -> ON {leak}";
+                            $"{decidable}; fence px changed by either body {leak}";
                 if (decidable == 0) Verdict("S-e fence stays in front", arm, Unknown, ne + " — nothing of her differs behind the fence");
                 else Verdict("S-e fence stays in front", arm, leak > 0 ? Fail : Pass, ne);
             }
@@ -1263,6 +1277,7 @@ namespace HiddenHarbours.Tests.PlayMode
             SavePlate(arm, "c-off-again", shotOff2, "OFF again — her sprite; the ashore figure and its id gone");
             if (idsOn != null && _fid != 0)
                 SavePlate(arm, "d-her-id-mask", Tint(shotOn, Where(idsOn, _fid)), $"b-on with every pixel holding id {_fid} tinted magenta");
+            if (shotOffBare != null) SavePlate(arm, "f-off-bare", shotOffBare, "CONTROL: OFF with the sprite hidden");
             if (shotOffNoFence != null) SavePlate(arm, "e-off-fence-hidden", shotOffNoFence, "CONTROL: OFF with every fence piece hidden");
             if (shotOnNoFence != null) SavePlate(arm, "e-on-fence-hidden", shotOnNoFence, "CONTROL: ON with every fence piece hidden");
             if (shotOnNext != null) SavePlate(arm, "e-on-next", shotOnNext, "ON, two frames after the re-seat call");
@@ -2026,7 +2041,10 @@ namespace HiddenHarbours.Tests.PlayMode
         static SpriteRenderer PickTheRail(GameObject yards, string key, Vector2 near) =>
             yards.GetComponentsInChildren<SpriteRenderer>()
                  .Where(r => r.enabled && r.name.StartsWith(key + "_", System.StringComparison.Ordinal) &&
-                             r.bounds.size.x >= r.bounds.size.y)
+                             // All eight cells have the same padded bounds. The measured
+                             // normals in yardIso.contract.json are north/south for d0/d4.
+                             r.sprite != null && (r.sprite.name.EndsWith("_d0", System.StringComparison.Ordinal) ||
+                                                  r.sprite.name.EndsWith("_d4", System.StringComparison.Ordinal)))
                  .OrderBy(r => Vector2.Distance(r.transform.position, near))
                  .ThenBy(r => r.name, System.StringComparer.Ordinal)
                  .FirstOrDefault();

@@ -39,7 +39,7 @@ namespace HiddenHarbours.Tests.EditMode
                             CharacterSkinPose.FenceMetres, out int fenced);
                         Assert.Zero(fenced, file + ": " + key + " may not substitute a different frame");
                     }
-                Assert.AreEqual(16, mapped, file);
+                Assert.AreEqual(17, mapped, file);
                 string[] seated = { "drive_helm_go_fast", "drive_helm_bowrider", "drive_helm_express_cruiser",
                                     "astride_helm_jet_ski" };
                 foreach (string state in seated)
@@ -67,9 +67,9 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.IsTrue(skin.DrawsAsMesh("stowCatch"), file + ": stowCatch switch");
                 Assert.IsTrue(skin.DrawsAsMesh("landBeside"), file + ": landBeside switch");
             Assert.IsTrue(skin.DrawsAsMesh("walkCarry"), file + ": walkCarry switch");
-                Assert.AreEqual(60, Array.FindAll(skin.MeshStates, s => Array.IndexOf(seated, s) < 0).Length,
-                    file + ": the 27 existing states plus eight rod clips, dig, row_oars, the three idle fidgets, the show and stow catch clips, the land-beside clip, the carry walk, the three later idle fidgets, the shellfish pick, the four two-hand carry clips and the eight per-facing stows");
-                Assert.AreEqual(64, skin.MeshStates.Length, file);
+                Assert.AreEqual(65, Array.FindAll(skin.MeshStates, s => Array.IndexOf(seated, s) < 0).Length,
+                    file + ": five deck/ladder states plus the 27 existing states plus eight rod clips, dig, row_oars, the three idle fidgets, the show and stow catch clips, the land-beside clip, the carry walk, the three later idle fidgets, the shellfish pick, the four two-hand carry clips and the eight per-facing stows");
+                Assert.AreEqual(69, skin.MeshStates.Length, file);
             }
         }
     }

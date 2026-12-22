@@ -33,6 +33,14 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(state, ashore ? figure.AshoreFigure.DrawnStateKey : figure.DrawnStateKey);
         }
 
+        static void AssertDeckStancePose(CharacterFigurePresenter figure)
+        {
+            var hull = figure.Hull;
+            var expected = new DeckStancePose(GameServices.Config.DeckStances, hull.RollDegrees,
+                hull.RollPeakDegrees, hull.RollPhaseDegrees, figure.Stand.FigureDeckBearingDegrees, 1f);
+            AssertMesh(figure, expected.State, false);
+        }
+
         static void AssertSprite(CharacterFigurePresenter figure)
         {
             Assert.IsFalse(figure.DrawsInsteadOfSprite);
@@ -54,7 +62,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var aboard = DeckFigure;
             Assert.IsTrue(plan.HasLanding);
             Assert.AreSame(_hull.Owner.Skipper.Skin, walk.FigureCharacter.Visual.Skin);
-            AssertMesh(aboard, CharacterSkinStateMap.Idle, false);
+            AssertDeckStancePose(aboard);
 
             double up = plan.StartSeconds + 2 * _def.DeckWalkSeconds + _def.CrateLiftSeconds;
             double down = plan.EndSeconds - _def.DeckWalkSeconds - _def.LadderSeconds;
@@ -76,10 +84,19 @@ namespace HiddenHarbours.Tests.PlayMode
                     Assert.AreEqual(pose.Climbing, walk.Climbing, $"progress {progress}: on the rungs");
                     if (pose.Climbing)
                     {
-                        AssertMesh(ashore, CharacterClipStateMap.LadderDown, true);
+                        var expectedClip = upward ? CharacterClip.LadderUp : CharacterClip.LadderDown;
+                        string key = CharacterClipStateMap.StateKeyFor(expectedClip);
+                        AssertMesh(ashore, key, true);
                         Assert.IsTrue(walk.TryGetFigureClip(out var clip, out float clipProgress));
                         Assert.AreEqual(upward ? _def.LadderUpClip : CharacterClip.LadderDown, clip);
-                        Assert.That(clipProgress, Is.InRange(0f, 1f));
+                        Assert.AreEqual(expectedClip, clip);
+                        Assert.IsFalse(_def.LadderUpClipPlaysBackward);
+                        int frames = walk.FigureCharacter.Visual.ClipFrameCount(clip);
+                        double phase = System.Math.Floor(pose.Phase * frames + 1e-5) / frames;
+                        Assert.That(clipProgress, Is.EqualTo(phase - System.Math.Floor(phase)).Within(0.0001f));
+                        Assert.IsTrue(walk.FigureCharacter.Visual.Skin.TryGetClip(key, out var skinClip));
+                        int expectedFrame = Mathf.Clamp(Mathf.FloorToInt(clipProgress * skinClip.FrameCount), 0, skinClip.FrameCount - 1);
+                        Assert.AreEqual(expectedFrame, ashore.AshoreFigure.RequestedFrame);
                         // Her body rides the stair of the frame drawn: within one sheet frame of the plan's climb.
                         Vector2 climb = leg.ClimbAt(pose.Phase, upward);
                         Assert.That((walk.Position - climb).magnitude, Is.LessThan(leg.RungMetres));
@@ -93,10 +110,10 @@ namespace HiddenHarbours.Tests.PlayMode
             }
 
             yield return At(up + _def.LadderSeconds + 1.0);
-            AssertMesh(ashore, CharacterSkinStateMap.Walk, true);
+            AssertMesh(ashore, "carryCrateWalk", true);
             Assert.That(walk.FigureCharacter.Speed, Is.EqualTo(_def.LandingWalkSpeed).Within(0.001f));
             Assert.IsTrue(walk.InHands.enabled);
-            Assert.AreSame(_def.LandingCrateSprite, walk.InHands.sprite);
+            Assert.AreSame(NpcPotDeck.CrateFacing(_def, walk.FigureCharacter.HeadingDegrees), walk.InHands.sprite);
             Assert.AreEqual(1, walk.InHands.GetComponents<SpriteRenderer>().Length);
             Assert.IsNull(walk.InHands.GetComponent<MeshRenderer>());
             Assert.IsFalse(_boats.DeckOf(_def.Id).InHand.enabled);
@@ -109,7 +126,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return At(plan.EndSeconds + 1.0);
             Assert.IsFalse(walk.IsAshore);
             Assert.IsFalse(ashore.DrawsInsteadOfSprite);
-            AssertMesh(aboard, CharacterSkinStateMap.Idle, false);
+            AssertDeckStancePose(aboard);
         }
 
         [UnityTest]
@@ -131,11 +148,11 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That((deck.StandDeckMeters - (deck.HelmDeckMeters + deck.RailDeckMeters) * 0.5f).magnitude, Is.LessThan(0.01f));
 
             yield return At(_today.HaulStart[0] + 1.0);
-            AssertMesh(figure, CharacterSkinStateMap.Idle, false);
+            AssertDeckStancePose(figure);
             Assert.AreEqual(0f, character.Speed);
 
             yield return At(_today.DepartSeconds + 30.0);
-            AssertMesh(figure, CharacterSkinStateMap.Idle, false);
+            AssertDeckStancePose(figure);
             Assert.AreEqual(0f, character.Speed, "hull travel is not a footstep");
             yield return At(moving);
             AssertMesh(figure, CharacterSkinStateMap.Walk, false);
@@ -149,7 +166,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(_boats.TryBind(_def, _hull));
             yield return At(_today.HaulStart[0] + 1.0);
             var deck = DeckFigure;
-            AssertMesh(deck, CharacterSkinStateMap.Idle, false);
+            AssertDeckStancePose(deck);
             var visual = Object.Instantiate(_hull.Owner.Skipper);
             _spawned.Add(visual);
             visual.Skin = null;
@@ -162,7 +179,7 @@ namespace HiddenHarbours.Tests.PlayMode
             double onWharf = plan.StartSeconds + 2 * _def.DeckWalkSeconds + _def.CrateLiftSeconds + _def.LadderSeconds + 1.0;
             yield return At(onWharf);
             var ashore = walk.FigureCharacter.GetComponent<CharacterFigurePresenter>();
-            AssertMesh(ashore, CharacterSkinStateMap.Walk, true);
+            AssertMesh(ashore, "carryCrateWalk", true);
             walk.FigureCharacter.Configure(visual);
             yield return At(onWharf);
             AssertSprite(ashore);
@@ -178,7 +195,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var skin = Object.Instantiate(visual.Skin);
             _spawned.Add(visual);
             _spawned.Add(skin);
-            skin.Clips = skin.Clips.Where(clip => clip.StateKey != CharacterSkinStateMap.Walk).ToArray();
+            skin.Clips = skin.Clips.Where(clip => clip.StateKey != CharacterSkinStateMap.Walk && clip.StateKey != "carryCrateWalk").ToArray();
             Assert.IsTrue(skin.IsUsable());
             Assert.IsTrue(skin.TryGetClip(CharacterSkinStateMap.Idle, out _), "idle is present but must not replace walking");
             visual.Skin = skin;
@@ -204,7 +221,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _spawned.Add(visual);
             _spawned.Add(skin);
             skin.Clips = skin.Clips.Where(clip => clip.StateKey != CharacterSkinStateMap.Idle &&
-                                                 clip.StateKey != CharacterClipStateMap.LadderDown).ToArray();
+                                                 clip.StateKey != CharacterClipStateMap.LadderUp).ToArray();
             Assert.IsTrue(skin.IsUsable(), "remove clips without poisoning the rest of the skin");
             visual.Skin = skin;
             DeckFigure.Stand.FigureCharacter.Configure(visual);
@@ -219,7 +236,7 @@ namespace HiddenHarbours.Tests.PlayMode
             AssertSprite(ashore);
             walk.FigureCharacter.Configure(_hull.Owner.Skipper);
             yield return At(ladder);
-            AssertMesh(ashore, CharacterClipStateMap.LadderDown, true);
+            AssertMesh(ashore, CharacterClipStateMap.LadderUp, true);
         }
     }
 }

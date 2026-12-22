@@ -1750,20 +1750,18 @@ namespace HiddenHarbours.App
                 if (climbing < _stepClimbSeconds)
                 {
                     double phase = LadderBoardingMath.PhaseAt(climbing, ArrivalClimbLoopSeconds());
-                    double posePhase = System.Math.Max(0.0, _stepEndPhase - phase);
                     if (_stepMesh)
                     {
                         ResolveArrivalClip();
                         int frames = _clipPlayer != null && _clipPlayer.ResolvedVisual() != null
-                            ? Mathf.Max(1, _clipPlayer.ResolvedVisual().ClipFrameCount(CharacterClip.LadderDown)) : 10;
-                        posePhase = System.Math.Floor(posePhase * frames + 1e-5) / frames;
-                        phase = _stepEndPhase - posePhase;
+                            ? Mathf.Max(1, _clipPlayer.ResolvedVisual().ClipFrameCount(CharacterClip.LadderUp)) : 10;
+                        phase = System.Math.Floor(phase * frames + 1e-5) / frames;
                     }
                     float travel = LadderBoardingMath.TravelForFigure(phase, _stepEndPhase,
                         _stepGap, _stepLadder.RungMetres, true, _stepMesh);
                     _player.position = _stepRungsStart + new Vector3(0f,
                         LadderBoardingMath.ProjectHeight(travel, IsoGround.CameraElevationDegrees), 0f);
-                    PlayArrivalMove(CharacterClip.LadderDown, heading, 0f, posePhase);
+                    PlayArrivalMove(CharacterClip.LadderUp, heading, 0f, phase);
                     return;
                 }
                 float v = Mathf.Clamp01((climbing - _stepClimbSeconds) / Mathf.Max(.01f, _stepOffSeconds));
@@ -1813,13 +1811,13 @@ namespace HiddenHarbours.App
             if (_stepClipAsked != clip)
             {
                 _stepClipAsked = clip;
-                bool played = clip == CharacterClip.LadderDown
+                bool played = clip == CharacterClip.LadderUp
                     ? _clipPlayer.PlayDriven(clip, heading)
                     : _clipPlayer.Play(clip, heading, seconds, holdOnFinish: true);
                 _clipPlaying |= played;
             }
             _clipPlayer.SetHeading(heading);
-            if (clip == CharacterClip.LadderDown && _clipPlayer.IsDriven)
+            if (clip == CharacterClip.LadderUp && _clipPlayer.IsDriven)
                 _clipPlayer.SeekFrame((float)phase * _clipPlayer.ResolvedVisual().ClipFrameCount(clip));
         }
 

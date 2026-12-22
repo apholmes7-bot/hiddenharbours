@@ -31,7 +31,7 @@ namespace HiddenHarbours.Tools.RigBaking
         /// exports <c>TOL</c>, <c>DITHER</c>, <c>INK</c> and <c>AIM</c> (<see cref="ExportsNumbers"/>).</summary>
         public static readonly CharacterRigKit Rig10 = new CharacterRigKit(
             "characterRig10", "characterIsoRig10", "10.3", 10, "v10", "CAST10", faceMarks: true,
-            exportsNumbers: true, clipAddOns: new[] { CharacterClipAddOn.Stow10 });
+            exportsNumbers: true, clipAddOns: new[] { CharacterClipAddOn.Stow10, CharacterClipAddOn.Keyed10 });
 
         /// <summary>Rig 11.0: the next-iteration proposal (2026-11-11), a copy of rig 10.3 with a key
         /// that leans left, a larger head and hands and a higher tone gain. It is no one's live rig:
@@ -51,7 +51,7 @@ namespace HiddenHarbours.Tools.RigBaking
         /// bakes named presets from it beside the shipped skins.</summary>
         public static readonly CharacterRigKit Rig12 = new CharacterRigKit(
             "characterRig12", "characterIsoRig12", "12.4", 12, "v12", "CAST10", faceMarks: true,
-            exportsNumbers: true, clipAddOns: new[] { CharacterClipAddOn.Stow12, CharacterClipAddOn.Tavern12 },
+            exportsNumbers: true, clipAddOns: new[] { CharacterClipAddOn.Stow12, CharacterClipAddOn.Tavern12, CharacterClipAddOn.Keyed12 },
             personRowsFile: "builds/presets.json");
 
         /// <summary>Every kit the reader knows, oldest first.</summary>

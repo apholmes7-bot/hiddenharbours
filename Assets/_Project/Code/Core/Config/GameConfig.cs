@@ -1484,6 +1484,9 @@ namespace HiddenHarbours.Core
                  "every cast sprite is back exactly.")]
         public bool MeshCast = DefaultMeshCast;
 
+        [Tooltip("Deck stance bands in degrees of hull roll and the crew's share of the counter-lean.")]
+        public DeckStanceSettings DeckStances = new DeckStanceSettings();
+
         /// <summary>
         /// Code default for <see cref="MeshCastAshore"/>: <b>OFF</b>. The shipped
         /// <c>GameConfig.asset</c> turns it <b>ON</b>, by the owner's ruling of 2026-09-27

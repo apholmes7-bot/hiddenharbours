@@ -256,6 +256,7 @@ namespace HiddenHarbours.Boats
         /// amounts in different directions.</para>
         /// </summary>
         public float AppliedRollDegrees => _appliedRollDegrees;
+        public float BaseRollDegrees => _rockRollDegrees;
 
         /// <inheritdoc cref="AppliedRollDegrees"/>
         public float AppliedPitchDegrees => _appliedPitchDegrees;
@@ -533,6 +534,11 @@ namespace HiddenHarbours.Boats
             if (_loadTrimDegrees != 0f) _appliedPitchDegrees += _loadTrimDegrees;
             _appliedHeaveMeters = heave / Mathf.Max(1e-4f, _pxPerMetre);
 
+            if (_renderer is IDeckRollSource rollSource)
+            {
+                rollSource.RollPhaseDegrees = _rockPhaseDegrees;
+                rollSource.RollPeakDegrees = _rockLevel ? 0f : _rockRollDegrees * _stormAmplitudeScale;
+            }
             _renderer.RollDegrees = _appliedRollDegrees;
             _renderer.PitchDegrees = _appliedPitchDegrees;
             _renderer.HeavePixels = heave;
