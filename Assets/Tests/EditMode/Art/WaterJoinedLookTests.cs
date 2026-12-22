@@ -85,6 +85,12 @@ namespace HiddenHarbours.Tests.EditMode
             // openings (_SurfShoreOpen) stay as they were: opened at the front, behind the lip or in the oldest
             // sheet, the swept front stops tracking the bore (SurfSequence_FrontTracksBorePhase, site 2).
             Assert.LessOrEqual(m.GetFloat("_SurfArrivalCover"), 0.2f, "incoming foam is not floored to a solid tone");
+            Vector4 fade = m.GetVector("_WashSandFade");
+            Assert.That(fade.y, Is.InRange(0.5f, 1f), "fade excess sand light without overshooting the sea");
+            Assert.Greater(fade.z, 0f);
+            Assert.Greater(fade.w, 0f);
+            Assert.Greater(fade.x - fade.w * 0.5f, 0f, "leave the very shallow rim intact");
+            Assert.Less(fade.x + fade.w * 0.5f, 1f, "all patches fade before the depth limit");
             Vector4 rafts = m.GetVector("_SurfRafts");
             Assert.That(rafts.x, Is.InRange(1f, 2f), "break the broad foam within a couple of metres");
             Assert.That(rafts.z, Is.InRange(0.1f, 0.25f));

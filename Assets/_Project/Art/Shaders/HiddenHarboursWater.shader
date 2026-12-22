@@ -556,6 +556,7 @@ Shader "HiddenHarbours/Water"
         _SurfJoin          ("Surf joins: x shore reach m, y freshness variation, z deposit share, w lip overlap", Vector) = (0, 0, 0, 0)
         _SurfOverlap       ("Surf overlap: x trailing cut (0 off), y start behind lip, z full cut behind lip, w freshness recovery", Vector) = (0, 0, 0, 0)
         _SurfContrast      ("Beach surf: x deposit cut (0 off), y thin share, z crest cap, w front tear relief", Vector) = (0, 0, 0, 0)
+        _WashSandFade ("Flooded sand: start share, attenuation, patch metres, onset variation", Vector) = (0,0,0,0)
         _SurfRafts ("Beach foam: spacing m, warp, torn margin, opening strength", Vector) = (0,0,0,0)
         _SurfUndertone ("Beach foam: x opening cut, y extra cut behind lip, z feather, w drain mix", Vector) = (0,0,0,0)
         _SurfArrivalCover  ("Incoming beach foam: minimum tone in the crest and new wash (0 off)", Range(0,1)) = 0
@@ -2284,7 +2285,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SurfOverlap;
                 float4 _SurfContrast;
                 float  _SurfArrivalCover;
-                float4 _SurfUndertone, _SurfRafts;
+                float4 _SurfUndertone, _SurfRafts, _WashSandFade;
                 float4 _SurfBank;
                 float4 _WashBend;
                 float4 _WashHighWater;
@@ -8826,6 +8827,19 @@ Shader "HiddenHarbours/Water"
                         && max(bedT.r, max(bedT.g, bedT.b)) > 0.0 && washBand * _WashFloorPainted < 0.5)
                         bed = ShallowsFloorBed(bed, worldXY, waveSlope, max(depthC, 0.0), elevation + depth,
                                                floorDx, floorDy);
+                    // At flood the light painted sand used to stop in one row at the
+                    // wash limit. Lose its excess light before that handoff. Vary the
+                    // onset on the bed, never the final depth or the wash gate. Props
+                    // still get their own transmission, and dark rocks cannot brighten.
+                    [branch] if (_WashSandFade.y > 0.0 && washBand * _WashFloorPainted >= 0.5
+                        && depth > 0.0 && _WashHighWater.x > 0.0 && _WaterLevel > 0.5 * _WashHighWater.x)
+                    {
+                        float flood = smoothstep(0.5 * _WashHighWater.x, _WashHighWater.x, _WaterLevel);
+                        float patch = FoamValueNoise(bedP / max(_WashSandFade.z, 1e-3));
+                        float onset = _WashSandFade.x + (patch - 0.5) * _WashSandFade.w;
+                        float fade = smoothstep(clamp(onset, 0.0, 0.99), 1.0, depth / max(_WashSeawardDepth, 1e-3));
+                        bed.rgb = lerp(bed.rgb, min(bed.rgb, col.rgb), fade * flood * saturate(_WashSandFade.y));
+                    }
                     // W4-4c: the props under the water (ShallowsPropsBed), over the floor, through the SAME
                     // column below. Lowered (the switch off, nothing under, a camera without the pass), off
                     // the rect or where the column passes nothing, the bed is the floor's, bit for bit.
