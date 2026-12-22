@@ -28,6 +28,35 @@ test or gap. Otherwise compare Actions clocks and editor logs as below.
   in [the parallel jobs proposal](ci-parallel-jobs-proposal.md). Recheck
   step durations on Linux before the slow tail reaches 150 minutes.
 
+## Verification on the larger suite
+
+Both unfiltered Windows batch runs wrote complete XML. The journal matched
+every case by name and outcome, including parameterized cases and skips.
+Both would have crossed the former 130 minute step. The slower editor
+left 31 min (21%) before the soft stop and 36 min (25%) before the hard
+stop. Only the repeat had the 175 minute deadline enabled locally.
+
+| Measurement | First | Repeat |
+| --- | ---: | ---: |
+| Editor launch to exit | 144m03s | 133m23s |
+| NUnit duration | 137m33s | 130m11s |
+| Passed / failed / skipped | 1360 / 1 / 456 | 1359 / 2 / 456 |
+| Scene operations / total seconds | 122 / 1320.30 | 122 / 1061.51 |
+| Berth foam / wharf plates skipped, seconds | 0.174 / 0.453 | 0.214 / 0.411 |
+
+Nine Mile Creek loads fell from 45 to 43. Neither skipped case loaded the
+scene. With 15 more cases and different machine load, these runs establish
+a setup saving only. The first run failed VenueMusic's waltz beat, the
+repeat failed IntroCabinPassage door continuity and NpcPotCrewRide boarding.
+Each passed in the other run. Keep all three failures visible.
+
+The workflow's clock, recovery and verdict shell blocks were replayed
+offline with no editor log and with a copy of the live journal during
+the third case. Both simulations produced a red CUT and failed-root XML.
+Hosted cancellation and upload remain unverified. On the next Linux run
+check the test-results archive for playmode-events.tsv alongside both
+complete XML files.
+
 ## Offline diagnosis at 1542ecd629686c7fe2763b884c1c87d60bda264c
 
 The **130 minute PlayMode step** is the leading suspect in the two December

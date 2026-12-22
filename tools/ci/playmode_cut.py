@@ -49,7 +49,22 @@ def note(path):
     return ""
 
 
-def diagnose(directory, outcome, fallback=""):
+def last_start(logs):
+    # No log or no START is normal for a pre-test cut. Neither should abort recovery.
+    last = ""
+    try:
+        path = max(logs.glob("playmode-tests-*.log"), key=lambda p: p.stat().st_mtime, default=None)
+        if path:
+            with path.open("rb") as stream:
+                for line in stream:
+                    if b"[HangWatchdog] START" in line:
+                        last = line.decode(errors="replace").strip()
+    except OSError:
+        pass
+    return last
+
+
+def diagnose(directory, outcome, logs=Path("Builds/Logs")):
     hang = note(directory / "playmode-hang.txt")
     budget = note(directory / "playmode-budget.txt")
     complete = closed(directory / "playmode-results.xml")
@@ -57,10 +72,11 @@ def diagnose(directory, outcome, fallback=""):
         return ""
     directory.mkdir(exist_ok=True, parents=True)
     case, last, count = recover(directory)
-    event = note(directory / "playmode-current-test.txt") or last or fallback or "no test recorded"
+    event = note(directory / "playmode-current-test.txt") or last or last_start(logs) or "no test recorded"
     cause = hang or budget or ("step cancelled" if outcome == "cancelled"
                                else "missing or unfinished Unity XML, check step time and editor exit")
-    message = f"PlayMode CUT — {cause}. {count} cases recorded. Last test event: {case or event}"
+    unit = "case" if count == 1 else "cases"
+    message = f"PlayMode CUT — {cause}. {count} {unit} recorded. Last test event: {case or event}"
     if case and last != case:
         message += f". Last suite event: {last}"
     (directory / "playmode-cut.txt").write_text(message + "\n", encoding="utf-8")
@@ -71,9 +87,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("outcome")
-    parser.add_argument("--fallback", default="")
     args = parser.parse_args()
-    message = diagnose(args.directory, args.outcome, args.fallback)
+    message = diagnose(args.directory, args.outcome)
     if message:
         print(message)
         return 1

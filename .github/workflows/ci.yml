@@ -341,18 +341,9 @@ jobs:
         env:
           PLAYMODE: ${{ steps.playmode.outcome }}
         run: |
-          dir=artifacts
-          last=""
-          [ -f "$dir/playmode-current-test.txt" ] && last=$(tail -n 1 "$dir/playmode-current-test.txt")
-          if [ -z "$last" ]; then
-            log=$(ls -t Builds/Logs/playmode-tests-*.log 2>/dev/null | head -n 1)
-            [ -n "$log" ] && last=$(grep -a '\[HangWatchdog\] START' "$log" | tail -n 1)
-          fi
-          [ -n "$last" ] || last="(no test had started: the watchdog never armed, or the editor died before the first test)"
           echo "PlayMode step: $PLAYMODE"
-          echo "Last PlayMode test event: $last"
           set -o pipefail
-          python3 tools/ci/playmode_cut.py "$dir" "$PLAYMODE" --fallback "$last" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 tools/ci/playmode_cut.py artifacts "$PLAYMODE" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload test results
         uses: actions/upload-artifact@v4

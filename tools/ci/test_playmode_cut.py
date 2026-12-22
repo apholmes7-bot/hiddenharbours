@@ -17,7 +17,7 @@ class PlayModeCutTests(unittest.TestCase):
         self.events = self.directory / "playmode-events.tsv"
 
     def test_step_kill_before_first_case_is_explicit_and_red(self):
-        message = playmode_cut.diagnose(self.directory, "failure")
+        message = playmode_cut.diagnose(self.directory, "failure", self.directory)
         self.assertIn("no test recorded", message)
         self.assertIn("PlayMode CUT", message)
         self.assertFalse(self.original.exists())
@@ -50,8 +50,10 @@ class PlayModeCutTests(unittest.TestCase):
 
     def test_budget_and_fallback(self):
         (self.directory / "playmode-budget.txt").write_text("budget expired\n")
-        message = playmode_cut.diagnose(self.directory, "failure", "log START Case")
-        self.assertIn("log START Case", message)
+        log = self.directory / "playmode-tests-1.log"
+        log.write_bytes(b"[HangWatchdog] START First\nnoise\n[HangWatchdog] START Case\n")
+        message = playmode_cut.diagnose(self.directory, "failure", self.directory)
+        self.assertIn("[HangWatchdog] START Case", message)
         self.assertIn("budget expired", message)
 
     def test_complete_assertion_failure_is_not_a_cut(self):
