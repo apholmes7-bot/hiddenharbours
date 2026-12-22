@@ -213,8 +213,48 @@ namespace HiddenHarbours.Fishing
         private string EffectiveRegionId
             => string.IsNullOrEmpty(GameServices.CurrentRegionId) ? _regionId : GameServices.CurrentRegionId;
 
+        // The sailing boat is inactive before launch. Borrow its authored kit, never its hold.
+        public GameObject CreateShoreRig(Transform angler)
+        {
+            var rig = new GameObject("Shore rod");
+            rig.SetActive(false);
+            rig.transform.SetParent(angler, false);
+            var fishing = rig.AddComponent<FishingController>();
+            fishing._angler = angler;
+            fishing._shoreOnly = true;
+            fishing._holdProvider = angler.gameObject;
+            fishing._config = _config;
+            fishing._regionId = _regionId;
+            fishing._regionFish = _regionFish;
+            fishing._licenses = _licenses;
+            fishing._gear = _gear;
+            fishing._bait = _bait;
+            fishing._tackle = _tackle;
+            fishing._baitBox = _baitBox;
+            fishing._tackleBox = _tackleBox;
+            rig.AddComponent<DevFishingInput>();
+            return rig;
+        }
+
+        private bool _shoreOnly;
+        private ShoreSpotLibrary _spots;
+        private ShoreSpotDef _shoreCast;
+        private FishSpeciesDef[] _shorePool;
+
+        private ShoreSpotDef LocalShore()
+        {
+            if (_mode != ControlMode.OnFoot || _spots == null) return null;
+            foreach (var spot in _spots.Spots)
+                if (spot != null && spot.PlayerShore && spot.RegionId == EffectiveRegionId && spot.Gear == _gear)
+                    return spot;
+            return null;
+        }
+
+        private IHold LandingHold => _shoreCast != null ? ShoreCatchHandOver.CarriedHold() : _hold;
+
         private void Awake()
         {
+            if (_angler != null) _spots = Resources.Load<ShoreSpotLibrary>(ShoreCatchRegistrar.ResourcesPath);
             ResetCatchRandom();
             EnsureHold();
             if (_hold == null)
@@ -242,7 +282,12 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>Public so a test can drive the mode through the same path the bus uses (the
         /// DevFishingInput convention).</summary>
-        public void OnControlModeChanged(ControlModeChanged e) => _mode = e.Mode;
+        public void OnControlModeChanged(ControlModeChanged e)
+        {
+            if (_mode != e.Mode && _phase != FishingPhase.Idle && (_shoreCast != null || e.Mode == ControlMode.OnFoot))
+                ToIdle();
+            _mode = e.Mode;
+        }
 
         /// <summary>Offer the fish to her hands. False = no hands published, or hands already full of a
         /// catch — the caller then lands it in the hold, which is the compatibility path.</summary>
@@ -260,6 +305,7 @@ namespace HiddenHarbours.Fishing
             // Only clear what we still own — a later producer may already have taken over (the
             // GameServices.CurrentRegionBounds discipline). Assigning null is what turns the accessor back
             // into EmptyFishSchools, so a torn-down region leaves an honest empty sea, never a dead model.
+            if (_shoreCast != null && _phase != FishingPhase.Idle) ToIdle();
             if (ReferenceEquals(GameServices.FishSchools, _schoolModel)) GameServices.FishSchools = null;
             _schoolModel = null;
         }
@@ -283,6 +329,14 @@ namespace HiddenHarbours.Fishing
         /// the gesture then can't start, and a wind-back in progress simply records nothing.</param>
         public void Tick(float dt, bool actionHeld, Vector2 pointerWorld, bool pointerValid)
         {
+            if (_shoreCast != null && _phase != FishingPhase.Idle &&
+                (PlayerStorey.Indoors || _shoreCast.RegionId != EffectiveRegionId ||
+                 (_lastCast.IsCast && _phase != FishingPhase.WindBack &&
+                  (_lastCast.LandingPoint - AnglerPosition).sqrMagnitude > _rod.LineMetres * _rod.LineMetres)))
+            {
+                ToIdle();
+                return;
+            }
             bool pressed = actionHeld && !_actionWasHeld;
             _actionWasHeld = actionHeld;
 
@@ -442,8 +496,14 @@ namespace HiddenHarbours.Fishing
         private void BeginWindBack(Vector2 pointerWorld)
         {
             EnsureHold();
-            if (_hold == null) { Debug.LogWarning("[Fishing] No hold to land into.", this); return; }
-            if (_hold.UsedUnits >= _hold.CapacityUnits)
+            _shoreCast = LocalShore();
+            if (_shoreOnly && _shoreCast == null) return;
+            if (_shoreCast != null && (PlayerStorey.Indoors || GameServices.TidalTerrain == null ||
+                GameServices.Environment == null || (ShoreCatchHandOver.TryGetCatchHands(out var hands)
+                && hands.TryPeekHand(out _)))) return;
+            IHold destination = LandingHold;
+            if (destination == null) { Debug.LogWarning("[Fishing] No hold to land into.", this); return; }
+            if (destination.UsedUnits >= destination.CapacityUnits)
             {
                 // Refused BEFORE the line is wet: nothing is hooked, fought and then lost for want of
                 // room. Told to the player on the one feedback channel, not only to the console.
@@ -463,6 +523,14 @@ namespace HiddenHarbours.Fishing
             }
 
             CaptureRod();
+            if (_shoreCast != null)
+            {
+                _rod.CastMetres *= _shoreCast.ReachFraction;
+                var ids = _shoreCast.SpeciesIds;
+                if (_shorePool == null || _shorePool.Length != ids.Length)
+                    _shorePool = new FishSpeciesDef[ids.Length];
+                for (int i = 0; i < ids.Length; i++) _shorePool[i] = FishSpeciesRegistry.Get(ids[i]);
+            }
             _pendingFish = null;
             _pendingWeight = 0f;
 
@@ -473,7 +541,7 @@ namespace HiddenHarbours.Fishing
             // Gear decides the branch (v2 §2.1): a weighted rig DROPS and reads the column — no cast,
             // no gesture, no bobber (rebase resolution: the depth branch moved here from the retired
             // press-to-cast entry — the press itself starts the drop). Cast gear winds back as below.
-            if (DepthDropMath.IsWeightedRig(_gear, _rigWeightKg, DepthSettings.WeightedHandlineMinKg))
+            if (_shoreCast == null && DepthDropMath.IsWeightedRig(_gear, _rigWeightKg, DepthSettings.WeightedHandlineMinKg))
             {
                 BeginDrop();
                 return;
@@ -555,6 +623,7 @@ namespace HiddenHarbours.Fishing
         private void BeginWaiting()
         {
             _phaseTimer = RandomBiteDelay();
+            if (_shoreCast != null) _phaseTimer *= _shoreCast.WaitMultiplier;
             // A fresh cast starts with a dead rod: the working has to be earned again, so the flick's
             // own sweep can't be mistaken for the first few strokes of a jig.
             _jig.Reset();
@@ -617,7 +686,9 @@ namespace HiddenHarbours.Fishing
             BaitTackleSettings kit = _config != null ? _config.BaitTackle : BaitTackleSettings.Default;
             // The line on the rod may put small fish off; with a line that puts nothing off this is the
             // resolver's own roll, unchanged.
-            FishSpeciesDef fish = LineShyCatch.Resolve(_regionFish, in ctx, DepthSettings, in kit, in _rod, _rng);
+            bool feeding = _shoreCast == null || _rng.NextDouble() < _shoreCast.PlayerBiteChance(in ctx, SeaState01());
+            FishSpeciesDef fish = feeding ? LineShyCatch.Resolve(_shoreCast != null ? _shorePool : _regionFish,
+                in ctx, DepthSettings, in kit, in _rod, _rng) : null;
             if (fish == null)
             {
                 _phaseTimer = _resultDisplay;
@@ -825,7 +896,7 @@ namespace HiddenHarbours.Fishing
 
             // Capture origin before delivery or presentation subscribers can change the occupied hull
             // or repair ledger. Only a successful keep below publishes this moment; later stows do not.
-            string landingHullId = GameServices.Helm.PlayersBoatId;
+            string landingHullId = _shoreCast != null ? null : GameServices.Helm.PlayersBoatId;
             bool hullWasRepaired = !string.IsNullOrEmpty(landingHullId)
                 && GameServices.Save?.Current?.RepairedBoats?.Contains(landingHullId) == true;
             var landing = new FreshCatchKept(item, landingHullId, hullWasRepaired);
@@ -850,7 +921,7 @@ namespace HiddenHarbours.Fishing
                 EventBus.Publish(landing);
                 Debug.Log($"[Fishing] Landed {item} — it's in your hand.");
             }
-            else if (_hold != null && _hold.TryAdd(item))
+            else if (LandingHold != null && LandingHold.TryAdd(item))
             {
                 EventBus.Publish(new FishCaught(item));          // unchanged land path
                 EventBus.Publish(landing);
@@ -941,6 +1012,7 @@ namespace HiddenHarbours.Fishing
 
         private void ToIdle()
         {
+            _shoreCast = null;
             _pendingFish = null;
             _pendingWeight = 0f;
             _fight = null;

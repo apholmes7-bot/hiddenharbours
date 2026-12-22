@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using HiddenHarbours.Core;
 using HiddenHarbours.Boats;
+using HiddenHarbours.Fishing;
 using HiddenHarbours.Player;
 using HiddenHarbours.World;
 
@@ -903,10 +904,21 @@ namespace HiddenHarbours.App
             UpdateBoatPresence(GameServices.CurrentRegionId);
         }
 
+        private GameObject _shoreRod;
+
         void ShowBoat(bool present)
         {
             if (_boatWithheld) present = false;
-            if (_boat != null && _boat.gameObject.activeSelf != present) _boat.gameObject.SetActive(present);
+            if (_boat == null) return;
+            // Only one input reader and school model may run. The sailing rig resumes both at launch.
+            if (!_boatWithheld && _shoreRod != null) _shoreRod.SetActive(false);
+            if (_boat.gameObject.activeSelf != present) _boat.gameObject.SetActive(present);
+            if (_boatWithheld && _player != null)
+            {
+                if (_shoreRod == null && _boat.TryGetComponent(out FishingController fishing))
+                    _shoreRod = fishing.CreateShoreRig(_player);
+                if (_shoreRod != null) _shoreRod.SetActive(true);
+            }
         }
 
         /// <summary>The boat is present only in her own region (or while her region is not yet known).</summary>

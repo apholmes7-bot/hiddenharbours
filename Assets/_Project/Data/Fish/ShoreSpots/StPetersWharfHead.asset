@@ -22,6 +22,13 @@ MonoBehaviour:
   - fish.winter_flounder
   - fish.rainbow_smelt
   BiteChance01: 0.7
+  PlayerShore: 1
+  ReachFraction: 0.5
+  WaitMultiplier: 4
+  SlackPenalty: 0.1
+  NightPenalty: 0.15
+  RoughPenalty: 0.15
+  DaylightHours: {x: 6, y: 20}
   HasStand: 1
   StandPosition: {x: 207, y: 5.6}
   StandHeadingDegrees: 0
