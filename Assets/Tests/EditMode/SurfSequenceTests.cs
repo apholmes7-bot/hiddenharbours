@@ -65,7 +65,8 @@ namespace HiddenHarbours.Tests.EditMode
         // Share the existing art-cell gradients and leave the wash cap last.
         // Keep the harbour transmission and feather before the shared swell march.
         // Attenuate bright painted sand inside the existing wash band before adding props.
-        const string BaseWaterHash = "c7f857e22a02c59f1a07e5a419692151463b89a34f2a75f972fe3a606bc0eccc";
+        // Bound the shore churn drift on bends and vary the breaks across the drawn front and residue.
+        const string BaseWaterHash = "43528f727bd0f1006c36f470fb6c99be27f696274581240d025ca5c11c25bd0a";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull

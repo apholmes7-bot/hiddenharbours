@@ -8131,6 +8131,15 @@ Shader "HiddenHarbours/Water"
                         // whitecaps use, drifting shoreward with the bore rather than scrolling against it,
                         // so the surf reads as this sea and not as a decal laid over it.
                         float2 surfDrift = surfDir * (_Flow * t * 0.5);
+                        // Normals fan out on turns. An ever longer translation along
+                        // each normal stretches the fine churn into parallel threads.
+                        // Keep the offset within the local patch warp. EvolvingField
+                        // continues to roll the texture and the bore carries the front.
+                        if (_SurfRafts.x > 0.0 && surfLook > 0.0)
+                        {
+                            float reach = max(_SurfRafts.x * _SurfRafts.y, 1e-3);
+                            surfDrift *= reach / (reach + length(surfDrift));
+                        }
                         float churn = EvolvingField(worldXY, surfDrift,
                                                     max(_SurfNoiseScale, 1e-3), _SurfEvolveSpeed, t);
                         // THE MARBLING (the owner, 11-25): beside a beach the breaker's band lies in the shallows by
@@ -9220,11 +9229,18 @@ Shader "HiddenHarbours/Water"
                     float2 q = worldXY / _SurfRafts.x;
                     float2 axis = normalize(float2(1.0, sqrt(2.0)));
                     float2 uv = float2(dot(q, axis), dot(q, float2(-axis.y, axis.x)));
+                    // Vary seam spacing over several patches, independently of
+                    // the smaller bites that shorten individual white tops.
                     float2 bend = float2(FoamValueNoise(q), FoamValueNoise(float2(-q.y, q.x)));
-                    uv += _SurfRafts.y * (bend * 2.0 - 1.0 + (drainField - 0.5));
+                    float broad = FoamValueNoise(uv * 0.5);
+                    uv += _SurfRafts.y * (bend * 2.0 - 1.0 + (drainField - 0.5)
+                                          + (broad - 0.5) * float2(4.0, -4.0));
                     float2 edge = 0.5 - abs(frac(uv) - 0.5);
-                    float margin = max(_SurfRafts.z, 1e-4);
+                    float margin = max(_SurfRafts.z * (0.5 + bend.y), 1e-4);
                     float gaps = 1.0 - smoothstep(0.0, margin, min(edge.x, edge.y));
+                    float rim = 1.0 - smoothstep(0.0, margin, surfLipBehind);
+                    float bite = smoothstep(0.5 - margin, 0.5 + margin, drainField);
+                    gaps = max(gaps, rim * bite);
                     float afloat = saturate((surfShoreX - _SurfJoin.x) / max(_SurfJoin.x, 1e-3));
                     raftKeep -= gaps * afloat * surfLook * saturate(_SurfRafts.w);
                 }
