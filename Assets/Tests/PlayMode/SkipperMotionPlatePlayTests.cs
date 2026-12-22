@@ -75,6 +75,28 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(NpcPotBoats.Instance != null && NpcPotBoats.Instance.IsBound(DefId), "she was not bound in the real scene");
             NpcPotBoats boats = NpcPotBoats.Instance;
 
+            bool winter = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-winterSequence") >= 0;
+            if (winter)
+            {
+                // Yvette normally stays in port in winter. Stage a working day on a private
+                // copy so both presenters still read the actual calendar and local rain.
+                boats.Unbind(DefId);
+                def = _stage.Track(Object.Instantiate(def));
+                def.Season = null;
+                Assert.IsTrue(boats.TryBind(def, hull));
+                int days = GameServices.DaysPerSeason;
+                int first = ((int)Season.HardWinter * days - GameServices.Config.StartDayOfYear + 4 * days) % (4 * days);
+                for (int d = first; d < first + days; d++)
+                {
+                    today = NpcPotDay.Build(def, GameServices.Environment.WorldSeed, d, day);
+                    clock.SeekTo(today.ReturnSeconds + 5);
+                    yield return Settle();
+                    if (VisibleRain.Intensity01 <= 0 && boats.LandingOf(DefId).HasLanding) break;
+                }
+                Assert.AreEqual(Season.HardWinter, clock.Season);
+                Assert.AreEqual(0f, VisibleRain.Intensity01);
+            }
+
             clock.SeekTo(today.ReturnSeconds + 5);
             yield return _stage.FrameOn(def.LandingRoute[0]);
             var camera = _stage.Camera;
@@ -85,7 +107,112 @@ namespace HiddenHarbours.Tests.PlayMode
             var walk = boats.LandingWalkOf(DefId);
             var skipper = hull.GetComponentInChildren<IsoCharacterSprite>(true);
             var presenter = skipper.GetComponent<CharacterFigurePresenter>();
-            double ladder = Find(plan, NpcLandingStep.Carrying, true);
+            if (winter)
+            {
+                var coat = hull.Owner.Skipper.WinterOutfit;
+                Assert.IsNotNull(coat);
+                var sea = new AshoreFigurePlatePlayTests.MovePlateSea { Source = GameServices.Environment, Water = PlateLevels[0] };
+                GameServices.Environment = sea;
+                try
+                {
+                    double start = Find(plan, NpcLandingStep.Climbing, true);
+                    int index = 0;
+                    // Shot times relative to first grip: approach, set, grip, rungs, step off, lift and leave.
+                    foreach (double offset in new[] { -3.5, -2.25, 0.45, 1.7, 3.4, 5.15, 6.5, 7.8, 10.4 })
+                    {
+                        double t = start + offset;
+                        clock.SeekTo(t);
+                        yield return Settle();
+                        var at = plan.MomentAt(t);
+                        var who = at.Ashore ? walk.FigureCharacter.GetComponent<CharacterFigurePresenter>() : presenter;
+                        Assert.IsTrue(who.DrawsInsteadOfSprite, who.NotDrawingReason);
+                        Assert.AreSame(coat, (at.Ashore ? who.AshoreFigure : who.Figure).Attire, at.Step.ToString());
+                        if (at.OnLadder)
+                        {
+                            Assert.IsTrue(walk.CrossingStage.HasValue);
+                            Assert.IsFalse(boats.DeckOf(DefId).InHand.enabled);
+                            Assert.IsFalse(walk.InHands.enabled);
+                            Assert.IsTrue(walk.AtLadderTop.enabled);
+                        }
+                        Debug.Log($"[sequence] {offset} {at.Step} {walk.CrossingStage} {walk.InHands.enabled} {walk.AtLadderTop.enabled}");
+                        Grab("Yvette", index++, at.Ashore ? walk.Position : (Vector2)skipper.transform.position, who, true);
+                    }
+                }
+                finally { GameServices.Environment = sea.Source; }
+                yield break;
+            }
+            if (WashboardPlate)
+            {
+                var sea = new AshoreFigurePlatePlayTests.MovePlateSea { Source = GameServices.Environment };
+                GameServices.Environment = sea;
+                try
+                {
+                    foreach (float level in PlateLevels)
+                    {
+                        sea.Water = level;
+                        foreach (bool up in new[] { true, false })
+                        {
+                            double start = up ? Find(plan, NpcLandingStep.SettingAtRail, false)
+                                : Find(plan, NpcLandingStep.WalkingBack, true);
+                            float duration = def.LadderSeconds + (up ? def.CrateSetDownSeconds + def.CrateLiftSeconds : 0);
+                            bool stoodOnCap = false, usedRungs = false;
+                            for (int i = 0; i <= duration * 4; i++)
+                            {
+                                double t = start + i * .25;
+                                clock.SeekTo(t);
+                                yield return Settle();
+                                var sampleAt = plan.MomentAt(t);
+                                bool ashore = sampleAt.Ashore;
+                                if (sampleAt.OnLadder)
+                                {
+                                    Assert.IsFalse(walk.InHands.enabled);
+                                    Assert.AreEqual(up, walk.AtLadderTop.enabled);
+                                    Assert.IsFalse(boats.DeckOf(DefId).InHand.enabled);
+                                    if (walk.CrossingStage == WashboardCrossing.Stage.Grip) stoodOnCap = true;
+                                    if (walk.CrossingStage == WashboardCrossing.Stage.Rungs)
+                                    {
+                                        Assert.AreEqual(up, stoodOnCap);
+                                        usedRungs = true;
+                                    }
+                                    Debug.Log($"[crossing] {level} {up} {i} {walk.CrossingStage} {walk.RungLoops} {walk.Position}");
+                                    Assert.IsTrue(walk.CrossingStage.HasValue);
+                                }
+                                Grab($"skipper-{Tide(level)}-{(up ? "up" : "down")}", i,
+                                    ashore ? walk.Position : (Vector2)skipper.transform.position,
+                                    ashore ? walk.FigureCharacter.GetComponent<CharacterFigurePresenter>() : presenter);
+                            }
+                            Assert.IsTrue(stoodOnCap);
+                            Assert.AreEqual(level < 2.2f, usedRungs);
+                        }
+                    }
+                }
+                finally { GameServices.Environment = sea.Source; }
+                yield break;
+            }
+            if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-landingStrip") >= 0)
+            {
+                int index = 0;
+                for (double t = plan.StartSeconds; t < plan.EndSeconds; )
+                {
+                    var moment = plan.MomentAt(t);
+                    clock.SeekTo(t);
+                    yield return Settle();
+                    if (moment.OnLadder)
+                    {
+                        Assert.IsFalse(walk.InHands.enabled);
+                        Assert.AreEqual(moment.Step == NpcLandingStep.Climbing, walk.AtLadderTop.enabled);
+                    }
+                    bool near = moment.OnLadder || !moment.Ashore || moment.Velocity == Vector2.zero;
+                    var person = moment.Ashore ? walk.FigureCharacter.GetComponent<CharacterFigurePresenter>() : presenter;
+                    Grab("trip", index, moment.Ashore ? walk.Position : (Vector2)skipper.transform.position, person, true);
+                    Debug.Log($"[landing] {index++} {t - plan.StartSeconds:F1}s {moment.Step} ladder={moment.OnLadder} " +
+                              $"top={def.LandingRoute[0]} feet={(moment.Ashore ? walk.Position : (Vector2)presenter.Figure.FacetTransform.position)} " +
+                              $"water={GameServices.Environment.WaterLevelAt(t):F2}");
+                    t += near && moment.Step != NpcLandingStep.Selling ? 1 : 4;
+                }
+                yield break;
+            }
+            double ladder = Find(plan, NpcLandingStep.Climbing, true);
             double set = Find(plan, NpcLandingStep.SettingDown, false);
             double lift = Find(plan, NpcLandingStep.Lifting, false);
             bool deckOnly = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-checkLift") >= 0;
@@ -122,7 +249,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 var extra = new NpcPotLandingWalk(sample, hull.Owner.Skipper, null, null, null, skipper.transform.position.z);
                 try
                 {
-                    double first = Find(route, NpcLandingStep.Carrying, true) + sample.LadderSeconds;
+                    double first = Find(route, NpcLandingStep.Climbing, true) + sample.LadderSeconds + sample.CrateLiftSeconds;
                     for (int i = 0; i < 16; i++)
                     {
                         double time = first + i * 0.125;
@@ -152,7 +279,12 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
-        static IEnumerator Settle()
+        internal static bool WashboardPlate =>
+            System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-washboardPlate") >= 0;
+        internal static readonly float[] PlateLevels = { -2.2f, 0f, 2.2f };
+        internal static string Tide(float level) => level < 0 ? "low" : level > 0 ? "high" : "mid";
+
+        internal static IEnumerator Settle()
         {
             yield return null;
             yield return null;
@@ -169,28 +301,34 @@ namespace HiddenHarbours.Tests.PlayMode
             throw new AssertionException("Missing " + step);
         }
 
-        void Grab(string shot, int frame, Vector2 feet, CharacterFigurePresenter presenter)
+        void Grab(string shot, int frame, Vector2 feet, CharacterFigurePresenter presenter, bool wide = false)
         {
-            var camera = _stage.Camera;
             var figure = presenter?.AshoreFigure ?? presenter?.Figure;
             if (presenter != null && presenter.Hull != null && presenter.Figure != null)
                 feet = presenter.Figure.FacetTransform.position;
+            CaptureClose(_stage, _output, shot, frame, feet, wide);
+            Debug.Log($"[motion] {shot} {frame} {figure?.DrawnStateKey} {figure?.DrawnFrame} {presenter?.WhyNot} {presenter?.Hull?.RollDegrees}");
+        }
+
+        internal static void CaptureClose(WharfNightStage stage, string output, string shot, int frame,
+                                          Vector2 feet, bool wide = false)
+        {
+            var camera = stage.Camera;
             camera.transform.position = new Vector3(feet.x, feet.y + 0.65f, camera.transform.position.z);
             camera.Render();
             var prev = RenderTexture.active;
             RenderTexture.active = camera.targetTexture;
-            int size = Mathf.Min(_stage.Height, Mathf.RoundToInt(_stage.Height * 1.6f / camera.orthographicSize));
+            int size = Mathf.Min(stage.Height, Mathf.RoundToInt(stage.Height * (wide ? 3.5f : 1.6f) / camera.orthographicSize));
             var tex = new Texture2D(size, size, TextureFormat.RGBAFloat, false, true);
-            tex.ReadPixels(new Rect((_stage.Width-size)/2, (_stage.Height-size)/2, size, size), 0, 0);
+            tex.ReadPixels(new Rect((stage.Width-size)/2, (stage.Height-size)/2, size, size), 0, 0);
             RenderTexture.active = prev;
             var pixels = tex.GetPixels();
             for (int i = 0; i < pixels.Length; i++) { pixels[i] = pixels[i].gamma; pixels[i].a = 1; }
             var png = new Texture2D(size, size, TextureFormat.RGBA32, false);
             png.SetPixels(pixels);
-            File.WriteAllBytes(Path.Combine(_output, $"{shot}-{frame:D2}.png"), png.EncodeToPNG());
+            File.WriteAllBytes(Path.Combine(output, $"{shot}-{frame:D2}.png"), png.EncodeToPNG());
             Object.Destroy(png);
             Object.Destroy(tex);
-            Debug.Log($"[motion] {shot} {frame} {figure?.DrawnStateKey} {figure?.DrawnFrame} {presenter?.WhyNot} {presenter?.Hull?.RollDegrees}");
         }
     }
 }

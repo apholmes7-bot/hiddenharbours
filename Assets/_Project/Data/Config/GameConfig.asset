@@ -407,6 +407,8 @@ MonoBehaviour:
     StandoffMetres: 0.275
     ClimbLoopSeconds: 1.1
     TransitionSeconds: 0.45
+    WashboardStepSeconds: 0.9
+    WashboardGripSeconds: 0.4
   DisplacedWater:
     WaveExaggeration: 1.6
     ShoreBandCoefficient: 2

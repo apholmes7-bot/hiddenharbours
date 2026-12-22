@@ -734,6 +734,13 @@ namespace HiddenHarbours.Art
                 Stop(Refusal.PoseRefused);
                 return;
             }
+            // SetAshoreGroundStep above resets the local offset on every sample.
+            if (driven && stand is ICharacterFigureAshoreClipStand crossing && crossing.ForegroundAgainst is Renderer hull)
+            {
+                var mesh = _ashoreFigure.FacetRenderer;
+                float shift = hull.bounds.min.z - mesh.bounds.max.z - 1f / skin.PxPerMetre;
+                if (shift < 0f) mesh.transform.position += Vector3.forward * shift;
+            }
             PlaceLoad(load, _ashoreFigure);
             AshoreYawDegrees = yaw;
             if (working && stateKey == "dig" && _workProp != null)

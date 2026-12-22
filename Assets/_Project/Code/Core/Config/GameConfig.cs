@@ -3141,6 +3141,12 @@ namespace HiddenHarbours.Core
         /// runs the rig's own measured geometry at its own baked rate. Sized against that wharf's REAL
         /// numbers — a +3.0 m deck against a 2.2 m tide amplitude — so a dory is stepped onto around high
         /// water and climbed down to for the bottom half of the ebb.</summary>
+        [Tooltip("Seconds to step from the sole onto the washboard, or back down.")]
+        [Min(.01f)] public float WashboardStepSeconds;
+
+        [Tooltip("Seconds to steady on the cap before transferring to the ladder.")]
+        [Min(.01f)] public float WashboardGripSeconds;
+
         public static LadderBoardingSettings Default => new LadderBoardingSettings
         {
             BoardClampMetres = 1.2f,
@@ -3149,6 +3155,8 @@ namespace HiddenHarbours.Core
             StandoffMetres = LadderBoardingMath.RigStandoffMetres,
             ClimbLoopSeconds = LadderBoardingMath.RigLoopSeconds,
             TransitionSeconds = 0.45f,
+            WashboardStepSeconds = 0.9f,
+            WashboardGripSeconds = 0.4f,
         };
     }
 

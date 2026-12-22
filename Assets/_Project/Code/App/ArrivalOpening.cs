@@ -333,6 +333,7 @@ namespace HiddenHarbours.App
         private bool _stepping;
         private float _stepElapsed;
         private Vector3 _stepFrom;
+        private PlayerWashboardMove _arrivalCrossing;
         private IBoardingLadder _stepLadder;
         private Vector3 _stepLadderSeat;
         private Vector3 _stepRungsStart;
@@ -1684,6 +1685,12 @@ namespace HiddenHarbours.App
             if (BoardingLadders.TryFindNearestNow(_stepAshore, cfg.LadderReachMetres, out IBoardingLadder ladder))
             {
                 _stepLadder = ladder;
+                if (_skipper != null && _skipper.Boat != null &&
+                    _arrivalCrossing.Begin(_player, _boatRoot, _skipper.Boat.Visual, ladder, _stepAshore, _deckWalkSpeed))
+                {
+                    _stepApproachSeconds = Vector2.Distance(_stepFrom, _arrivalCrossing.DeckFeet) / Mathf.Max(.1f, _deckWalkSpeed);
+                    return true;
+                }
                 var config = GameServices.Config;
                 _stepMesh = config != null && config.MeshCharacter && config.MeshCharacterAshore
                     && _player.GetComponent<DeckRiderMeshPresenter>() != null;
@@ -1730,7 +1737,20 @@ namespace HiddenHarbours.App
 
             _stepElapsed += Time.deltaTime;
             var landing = new Vector3(_stepAshore.x, _stepAshore.y, _player.position.z);
-            if (_stepLadder != null)
+            if (_arrivalCrossing.Active)
+            {
+                if (_stepElapsed < _stepApproachSeconds)
+                {
+                    Vector2 feet = Vector2.Lerp(_stepFrom, _arrivalCrossing.DeckFeet, _stepElapsed / _stepApproachSeconds);
+                    _player.position = new Vector3(feet.x, feet.y, _stepFrom.z);
+                    return;
+                }
+                float elapsed = _stepElapsed - _stepApproachSeconds;
+                _player.position = _arrivalCrossing.At(elapsed, false, _stepFrom.z);
+                if (elapsed < _arrivalCrossing.Path.Duration) return;
+                _arrivalCrossing.End(true);
+            }
+            else if (_stepLadder != null)
             {
                 float heading = LadderBoardingMath.ClimberHeadingFor(_stepLadder.FaceHeadingDegrees);
                 if (_stepElapsed < _stepApproachSeconds)
@@ -1825,6 +1845,7 @@ namespace HiddenHarbours.App
         /// walks up the path mid-vault.</summary>
         private void StopTheStepClip()
         {
+            _arrivalCrossing.End(false);
             _clipResolved = false;
             _stepClipAsked = CharacterClip.None;
             if (!_clipPlaying) return;

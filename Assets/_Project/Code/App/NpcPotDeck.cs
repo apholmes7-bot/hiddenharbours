@@ -349,7 +349,7 @@ namespace HiddenHarbours.App
                     velocity = new Vector2(Vector2.Dot(at.Velocity, NpcPotDay.Starboard(_def.BerthHeadingDegrees)),
                                            Vector2.Dot(at.Velocity, NpcPotDay.Along(_def.BerthHeadingDegrees)));
                     held = null;
-                    if (at.Crate >= 0 && (at.Step == NpcLandingStep.Carrying || at.Step == NpcLandingStep.Lifting))
+                    if (at.Crate >= 0 && (at.Step == NpcLandingStep.Carrying || at.Step == NpcLandingStep.Lifting || at.Step == NpcLandingStep.SettingAtRail))
                     {
                         loadMoment = at;
                         carried = _def.LandingCrateSprite;
@@ -625,34 +625,7 @@ namespace HiddenHarbours.App
         /// <summary><see cref="TryWashboardMiddle"/>, with the strip's outer edge (its x farthest from her
         /// centreline) at the station.</summary>
         public static bool TryWashboardStrip(BoatDeckDef deck, Vector2 station, out Vector3 point, out float outerX)
-        {
-            point = default;
-            outerX = 0f;
-            if (deck == null || deck.Areas == null) return false;
-            for (int i = 0; i < deck.Areas.Length; i++)
-            {
-                DeckArea a = deck.Areas[i];
-                if (a == null || a.Kind != DeckAreaKind.Washboard || !a.IsUsable()) continue;
-                if (station.y < a.Bounds.y || station.y > a.Bounds.w) continue;
-                if (Mathf.Sign(a.Bounds.x + a.Bounds.z) != Mathf.Sign(station.x)) continue;   // the other side
-                float lo = float.PositiveInfinity, hi = float.NegativeInfinity;
-                Vector2[] o = a.Outline;
-                for (int k = 0; k < o.Length; k++)
-                {
-                    Vector2 p = o[k], q = o[(k + 1) % o.Length];
-                    if ((p.y <= station.y) == (q.y <= station.y)) continue;
-                    float x = p.x + (station.y - p.y) * (q.x - p.x) / (q.y - p.y);
-                    lo = Mathf.Min(lo, x);
-                    hi = Mathf.Max(hi, x);
-                }
-                if (hi < lo) continue;
-                var mid = new Vector2(0.5f * (lo + hi), station.y);
-                point = new Vector3(mid.x, mid.y, deck.HeightAt(i, mid));
-                outerX = station.x >= 0f ? hi : lo;
-                return true;
-            }
-            return false;
-        }
+            => WashboardCrossing.TryStrip(deck, station, out point, out outerX);
 
         /// <summary>The crate picture for a drawn hull heading: the deck sheet's facing nearest it, else the
         /// landing crate at every heading.</summary>

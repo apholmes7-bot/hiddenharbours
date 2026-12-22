@@ -48,7 +48,7 @@ namespace HiddenHarbours.Tests.PlayMode
             public bool IsPaused { get; set; } = true;
             public float TimeScale { get; set; }
             public int DayIndex => (int)System.Math.Floor(T / Day);
-            public Season Season => Season.EarlySpring;
+            public Season Season { get; set; } = Season.EarlySpring;
             public int Year => 1;
             public int DayOfSeason => 1;
             public Weekday Weekday => Weekday.Monday;
@@ -516,10 +516,10 @@ namespace HiddenHarbours.Tests.PlayMode
             for (double t = plan.StartSeconds; t < plan.EndSeconds && top < 0.0; t += Frame)
             {
                 NpcLandingMoment m = plan.MomentAt(t);
-                if (up < 0.0 && m.OnLadder && m.Step == NpcLandingStep.Carrying) up = t;
+                if (up < 0.0 && m.OnLadder && m.Step == NpcLandingStep.Climbing) up = t;
                 else if (up >= 0.0 && !m.OnLadder) top = t;
             }
-            Assert.That(up, Is.GreaterThan(0.0), "she goes up the ladder with a crate");
+            Assert.That(up, Is.GreaterThan(0.0), "she climbs after setting down the crate");
             Assert.That(top, Is.GreaterThan(up));
 
             SpriteRenderer aboard = _hull.GetComponentInChildren<IsoCharacterSprite>(true)?.GetComponent<SpriteRenderer>();
@@ -552,7 +552,16 @@ namespace HiddenHarbours.Tests.PlayMode
                 bool ashoreDrawn = walk.Body.enabled && (!walk.Body.forceRenderingOff
                                                          || ashoreFig != null && ashoreFig.DrawsInsteadOfSprite);
                 Assert.IsTrue(ashoreDrawn, $"t {t:0.000}: none of her is drawn");
-                if (_def.LandingCrateSprite != null && plan.MomentAt(t).Crate >= 0)
+                var moment = plan.MomentAt(t);
+                if (moment.OnLadder)
+                {
+                    Assert.IsFalse(walk.InHands.enabled, $"t {t:0.000}: she needs both hands to climb");
+                    Assert.IsFalse(deck.InHand.enabled);
+                    Assert.IsTrue(walk.AtLadderTop.enabled);
+                    Assert.GreaterOrEqual(moment.WharfCrate, 0);
+                }
+                else Assert.IsFalse(walk.AtLadderTop.enabled);
+                if (_def.LandingCrateSprite != null && moment.Crate >= 0)
                     Assert.IsTrue(walk.InHands.enabled, $"t {t:0.000}: the crate left her hands");
                 if (walk.InHands.enabled)
                 {
