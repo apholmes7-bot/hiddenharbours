@@ -64,10 +64,11 @@ namespace HiddenHarbours.Tests.EditMode
         // Use the forebody length for the lead and keep the echo nearer the stem.
         // Share the existing art-cell gradients and leave the wash cap last.
         // Keep the harbour transmission and feather before the shared swell march.
-        // Attenuate bright painted sand inside the existing wash band before adding props.
+        // Attenuate excess column light only inside the existing flooded wash band.
         // Bound the shore churn drift on bends and vary the breaks across the drawn front and residue.
         // Ease the first undithered depth stop under the high wash without raising any channel.
-        const string BaseWaterHash = "dd3f451df61215486c24e3afd77bc5aac33cdc6236ccf187797562005ed0d7de";
+        // Limit the torn rim to the live beach lip and fade after the common bed composite.
+        const string BaseWaterHash = "825c02b8876247a06d4c90ec49c4a1eb11c322f20037f2834e026c56c95221b9";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull
@@ -385,8 +386,8 @@ namespace HiddenHarbours.Tests.EditMode
                     yaml = yaml.Replace("    - _CloudCameraShare: 0.4\n", "").Replace("    - _CloudStrength: 0.3\n", "    - _CloudStrength: 0.5\n");
                     // Broad sky reflections through the soft knee must leave pale topsides distinct.
                     // Only the diffuse sky sheen changes. Reflected objects and their lights keep full strength.
-                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _MirrorSheen: 0\.24$").Count, Is.EqualTo(1), files[i]);
-                    yaml = yaml.Replace("    - _MirrorSheen: 0.24\n", "    - _MirrorSheen: 0.3125\n");
+                    Assert.That(Regex.Matches(yaml, @"(?m)^    - _MirrorSheen: 0\.278$").Count, Is.EqualTo(1), files[i]);
+                    yaml = yaml.Replace("    - _MirrorSheen: 0.278\n", "    - _MirrorSheen: 0.3125\n");
                     // The open-sea calm scratches (feat/open-sea-water): the base Water.mat reads the mirror's tilt
                     // through the round knee, _MirrorTiltSoft 1 (new). Exactly that value is authorized; it is
                     // stripped before the hash. WaterReflectionTests pins the knee.

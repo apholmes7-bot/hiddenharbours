@@ -8135,7 +8135,7 @@ Shader "HiddenHarbours/Water"
                         // each normal stretches the fine churn into parallel threads.
                         // Keep the offset within the local patch warp. EvolvingField
                         // continues to roll the texture and the bore carries the front.
-                        if (_SurfRafts.x > 0.0 && surfLook > 0.0)
+                        if (_SurfRafts.x > 0.0 && surfShore > 0.0)
                         {
                             float reach = max(_SurfRafts.x * _SurfRafts.y, 1e-3);
                             surfDrift *= reach / (reach + length(surfDrift));
@@ -8835,6 +8835,7 @@ Shader "HiddenHarbours/Water"
                     // instead, so a region larger than its bake simply has no bottom outside it.
                     float bedIn = (bedUV.x >= 0.0 && bedUV.x <= 1.0 &&
                                    bedUV.y >= 0.0 && bedUV.y <= 1.0) ? 1.0 : 0.0;
+                    float3 columnColour = col.rgb;
                     half4 bed = SAMPLE_TEXTURE2D_LOD(_SeabedTex, sampler_SeabedTex, bedUV, 0);
 
                     float3 bedT = AbsorptionTransmission(absSigma, max(depthC, 0.0));
@@ -8852,11 +8853,6 @@ Shader "HiddenHarbours/Water"
                         && max(bedT.r, max(bedT.g, bedT.b)) > 0.0 && washBand * _WashFloorPainted < 0.5)
                         bed = ShallowsFloorBed(bed, worldXY, waveSlope, max(depthC, 0.0), elevation + depth,
                                                floorDx, floorDy);
-                    // At flood the light painted sand used to stop in one row at the
-                    // wash limit. Lose its excess light before that handoff. Vary the
-                    // onset on the bed, never the final depth or the wash gate. Props
-                    // still get their own transmission, and dark rocks cannot brighten.
-                    bed.rgb = lerp(bed.rgb, min(bed.rgb, col.rgb), floodFade);
                     // W4-4c: the props under the water (ShallowsPropsBed), over the floor, through the SAME
                     // column below. Lowered (the switch off, nothing under, a camera without the pass), off
                     // the rect or where the column passes nothing, the bed is the floor's, bit for bit.
@@ -8871,6 +8867,10 @@ Shader "HiddenHarbours/Water"
             #endif
                     // The bed's weight: per channel as before, or one banded value under _FloorFadeOneTone.
                     col.rgb = lerp(col.rgb, bed.rgb, FloorFadeWeight(bedT) * saturate(bed.a) * bedIn);
+                    // Fade the excess light transmitted through the flooded wash.
+                    // Leave the floor and submerged props in their common column
+                    // and keep all darker details, including rock and weed.
+                    col.rgb = lerp(col.rgb, min(col.rgb, columnColour), floodFade);
                     // Save the transmitted colour before any direct light, reflection or foam.
                     pondColumn = col.rgb;
                 }
@@ -9248,7 +9248,11 @@ Shader "HiddenHarbours/Water"
                     float gaps = 1.0 - smoothstep(0.0, margin, min(edge.x, edge.y));
                     float rim = 1.0 - smoothstep(0.0, margin, surfLipBehind);
                     float bite = smoothstep(0.5 - margin, 0.5 + margin, drainField);
-                    gaps = max(gaps, rim * bite);
+                    // The leading-edge coordinate is also zero outside the lip.
+                    // Cutting there would erase the whole incoming sheet and the
+                    // separate reef breakers, well before the crest reaches them.
+                    if (surfLip > 0.0 && surfShore > 0.0)
+                        gaps = max(gaps, rim * bite);
                     float afloat = saturate((surfShoreX - _SurfJoin.x) / max(_SurfJoin.x, 1e-3));
                     raftKeep -= gaps * afloat * surfLook * saturate(_SurfRafts.w);
                 }
