@@ -26,14 +26,14 @@ namespace HiddenHarbours.World
         [TextArea] public string BandLine;
 
         // Null hands the note back to the gate for the first fish, spare days and evening visit.
-        public string Next(in OnboardingFacts facts, SaveData save, IFlagStore flags, bool caught)
+        public string Next(in OnboardingFacts facts, SaveData save, IFlagStore flags, bool carryingShellfish)
         {
             if (!facts.MetGinny) return WorldStrings.OnboardTalkGinny;
             if (facts.BoughtDory && !facts.DoryRepaired) return Mend(save, flags);
             if (!flags.Get(IslandWeekFactRecorder.ShellfishSoldKey))
             {
                 if (save?.OwnedLicenses?.Contains(ShellfishLicenceId) != true) return ShellfishLine;
-                return caught ? SellLine : DigLine;
+                return carryingShellfish ? SellLine : DigLine;
             }
             if (!facts.HasCodLicence) return CodLine;
             if (facts.DoryRepaired) return null;

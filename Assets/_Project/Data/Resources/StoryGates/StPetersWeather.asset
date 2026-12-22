@@ -34,9 +34,9 @@ MonoBehaviour:
     ShellfishLine: "Get the Shellfish Licence from Marguerite at LeBlanc's. Ginny fronted the fee."
     DigLine: "Check {tide} for low tide. Dig at two squirts on the flats with the shovel from the mailbox."
     SellLine: "Sell your clams to Marguerite at LeBlanc's."
-    CodLine: "Save for a cod licence at LeBlanc's. Marguerite buys clams."
-    RodLine: "Save for Basil's dory at the slip. LeBlanc's sells rods, or use the one by the pier."
-    BuyLine: "Save up for Basil's dory. Buy her at the island slip."
+    CodLine: "Save for a cod licence at LeBlanc's. Sell clams or cast from the wharf with the worn rod in the grass."
+    RodLine: "Save for Basil's dory at the slip. Cast off the wharf. LeBlanc's can upgrade the worn rod."
+    BuyLine: "Clams or wharf fish pay for Basil's dory. Buy her at the island slip."
     Run: {fileID: 11400000, guid: 2369bba327ad4a4d98a098d29765d994, type: 2}
     AskLine: "Ask Basil what she needs. The neighbours can spare it. Hold {act} at the slip to mend her."
     Jobs:

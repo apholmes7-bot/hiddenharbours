@@ -202,6 +202,9 @@ namespace HiddenHarbours.Art
             //     _DayNightTint keeps meaning "the whole-frame multiply colour" for every consumer) ---
             Color tint = DayNightMath.DayNightTint(hour, _profile, visibility, seaState01,
                                                    moonIllumination, moonElevation);
+            if (GameServices.OpeningCinematicRunning && clock?.IsHeld == true && _profile != null
+                && GameServices.Config != null && hour < GameServices.Config.StartHour)
+                tint = Color.Lerp(tint, Color.white, _profile.ArrivalFill);
             float sunrise       = _profile != null ? _profile.SunriseHour : DaylightHours.DefaultSunriseHour;
             float sunset        = _profile != null ? _profile.SunsetHour : DaylightHours.DefaultSunsetHour;
             float bias          = _profile != null ? _profile.ShadowSouthBias : 0.2f;

@@ -471,6 +471,10 @@ namespace HiddenHarbours.Fishing
         public void Configure(IHold hold, FishSpeciesDef[] regionFish, string regionId, Gear gear, int seed)
             => Configure(hold, regionFish, regionId, gear, seed, null);
 
+        /// <summary>The skipper supplies a rig and targets one unrestricted species.</summary>
+        public void ConfigureLesson(IHold bucket, FishSpeciesDef species, string region, GameConfig config)
+            => Configure(bucket, new[] { species }, region, Gear.Handline, 0, null, config);
+
         /// <summary>Wire the controller, including the authored licence data used for the land-time gate
         /// (the cod licence gates cod). The player's HELD licences still come from
         /// <see cref="GameServices.Licenses"/> at land-time — this is only the species→licence mapping.</summary>

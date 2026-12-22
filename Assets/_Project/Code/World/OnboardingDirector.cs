@@ -155,9 +155,7 @@ namespace HiddenHarbours.World
             IslandOpening opening = gate.Opening;
             if (opening?.Run == null) return GateNote();
             OnboardingFacts facts = Facts();
-            // Later purchases imply a dig in the original route. Here a sale has its own fact.
-            bool caught = Flags.LandedCatch || _landedCatch || GameServices.Save?.Current?.BucketCatch?.Count > 0;
-            string line = opening.Next(in facts, GameServices.Save?.Current, FlagStore, caught) ?? GateNote();
+            string line = opening.Next(in facts, GameServices.Save?.Current, FlagStore, CarryingShellfish()) ?? GateNote();
             if (line != _template)
             {
                 _template = line;
@@ -167,12 +165,31 @@ namespace HiddenHarbours.World
             return _expanded;
         }
 
+        // A lesson or shore fish can set LandedCatch long before the first dig.
+        // Check the same three places the island counter can buy from.
+        private static bool CarryingShellfish()
+        {
+            var hands = GameServices.Hands;
+            return (hands is ICatchHands loose && loose.TryPeekHand(out var item)
+                    && item.Category == FishCategory.Shellfish)
+                || HasShellfish(CarriedItem.Held(hands, HandLoad.Container) as IHold)
+                || HasShellfish(GameServices.PlayerHold);
+        }
+
+        private static bool HasShellfish(IHold hold)
+        {
+            var items = hold?.Items;
+            if (items == null) return false;
+            for (int i = 0; i < items.Count; i++)
+                if (items[i].Category == FishCategory.Shellfish) return true;
+            return false;
+        }
+
         // ---- signals ------------------------------------------------------------------------
         // Public so a test can drive each through the same path the bus uses (an EditMode AddComponent
         // does not run OnEnable, so nothing is subscribed there).
 
-        /// <summary>Any landed catch on the island is the clam dig (the first by-hand catch, before any
-        /// rod). Sold, it leaves nothing in the save to read — so the first one is written down.</summary>
+        /// <summary>Remember the first catch for the legacy opening.</summary>
         public void OnCaught(FishCaught e)
         {
             _landedCatch = true;

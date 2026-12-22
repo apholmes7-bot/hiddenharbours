@@ -33,7 +33,7 @@ namespace HiddenHarbours.UI
 
         private void Update()
         {
-            if (!_keyOpensTable) return;
+            if (!_keyOpensTable || HiddenHarbours.Core.GameServices.Clock?.IsHeld == true) return;
 
             var kb = Keyboard.current;
             if (kb == null) return;

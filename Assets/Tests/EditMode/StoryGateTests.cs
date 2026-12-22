@@ -147,11 +147,12 @@ namespace HiddenHarbours.Tests.EditMode
             _flags.Set(_gate.LiveWhileFlag, true);
             var ginny = AssetDatabase.LoadAssetAtPath<DialogueDef>(DataRoot + "/NPCs/Dialogue/GinnyOpening.asset");
             _flags.Set(ginny.ConditionalFlag, true);
+            bool carryingShellfish = false;
             void Check(string expected, params string[] finished)
             {
                 _save.Current = SaveSerialization.FromJson(SaveSerialization.ToJson(_save.Current));
                 var facts = OnboardingProgress.Read(_save.Current, flags);
-                string line = opening.Next(in facts, _save.Current, _flags, flags.LandedCatch) ??
+                string line = opening.Next(in facts, _save.Current, _flags, carryingShellfish) ??
                               StoryGates.TaskNote(_flags);
                 StringAssert.Contains(expected, line);
                 Assert.LessOrEqual(NotebookLayout.Wrap(line, QuestPanelLayout.Cols).Count,
@@ -171,14 +172,16 @@ namespace HiddenHarbours.Tests.EditMode
             _save.Current.OwnedLicenses.Add(opening.ShellfishLicenceId);
             Assert.IsFalse(ginny.ConditionMet(_flags));
             Check("shovel", "Sign for");
-            flags.LandedCatch = true;
+            flags.LandedCatch = true; // The lesson fish is not a clam.
+            Check("shovel", "Sell your");
+            carryingShellfish = true;
             Check("Sell", "shovel", "Sign for");
             _flags.Set(IslandWeekFactRecorder.ShellfishSoldKey, true);
             Check("cod licence", "Sell your");
             _save.Current.OwnedLicenses.Add(_rules.LicenceId);
-            Check("rods", "cod licence");
+            Check("upgrade", "cod licence");
             _save.Current.OwnedGear.Add(OnboardingProgress.RodGearId);
-            Check("Buy her", "rods");
+            Check("Buy her", "upgrade");
             flags.BoughtDory = true;
             _save.Current.OwnedBoats.Add(_rules.DoryId);
             Check("Ask Basil", "Buy her");
