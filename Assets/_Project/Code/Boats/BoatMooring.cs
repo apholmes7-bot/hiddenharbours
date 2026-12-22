@@ -371,7 +371,7 @@ namespace HiddenHarbours.Boats
             return true;
         }
 
-        /// <summary>Drop the painter at the walker?s feet, releasing the walker.</summary>
+        /// <summary>Drop the painter at the walker's feet, releasing the walker.</summary>
         public void Root(Vector2 groundPoint)
         {
             if (State == MooringState.MadeFastToCleat) return;   // she is on a cleat, not on the ground

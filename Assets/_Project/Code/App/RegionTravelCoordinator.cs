@@ -219,8 +219,14 @@ namespace HiddenHarbours.App
             if (boat != null && (anchor.HasAuthoredBoatBerth || arrivalPoint == anchor.ArrivalPoint))
             {
                 var controller = boat.GetComponent<BoatController>();
-                if (controller != null && !controller.Berths.FitAtMark(boat, controller.Hull, false, anchor.RegionId))
-                    alongside = false;
+                if (controller != null && controller.Hull != null)
+                {
+                    // LayAlongside already uses the live beam. Without a registered
+                    // hull presence the authored design beam must stand in for it.
+                    var slot = controller.Berths.At(anchor.RegionId, boat.position);
+                    if (slot != null && (!alongside || !slot.Fits(controller.Hull)) &&
+                        !slot.Place(boat, controller.Hull, false)) alongside = false;
+                }
             }
             if (player != null && landingPoint != null) player.position = landingPoint.position;
             if (switcher != null)
