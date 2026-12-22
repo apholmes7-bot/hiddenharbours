@@ -61,6 +61,7 @@ namespace HiddenHarbours.App
             var body = sea._boat.GetComponent<Rigidbody2D>();
             _crossing = new SeaTransfer
             {
+                FirstCatch = sea._ice.Count > 0 ? sea._ice[0] : (CatchItem?)null,
                 Heading = ArrivalPilot.HeadingOf(sea._boatRoot),
                 Velocity = body.linearVelocity,
                 AngularVelocity = body.angularVelocity,
@@ -126,6 +127,7 @@ namespace HiddenHarbours.App
             // The island leg uses its authored tide and wind for pilotage. Keep the watch
             // hidden and the clock held until the passenger finishes climbing ashore.
             if (GameServices.Clock is GameClock clock) clock.SeekTo(clock.StartSeconds);
+            home._firstCatch = _crossing.FirstCatch;
             home._incoming = _crossing;
             home._incoming.ArrivalPosition = anchor.ArrivalPointFor(key).position;
             _crossing = null;
@@ -176,7 +178,7 @@ namespace HiddenHarbours.App
         {
             if (!_ownsHourHold) return;
             _ownsHourHold = false;
-            if (_seaJourney == false && GameServices.Clock is GameClock clock) clock.SeekTo(clock.StartSeconds);
+            if (!_seaJourney && GameServices.Clock is GameClock clock) clock.SeekTo(clock.StartSeconds);
             if (GameServices.Clock != null) GameServices.Clock.IsHeld = false;
         }
 
@@ -201,6 +203,7 @@ namespace HiddenHarbours.App
 
         sealed class SeaTransfer
         {
+            public CatchItem? FirstCatch;
             public Vector2 ArrivalPosition, Velocity, DeckPoint, SolePoint;
             public float Heading, AngularVelocity, Facing, Pace, Gait;
             public bool Below, DoorOpen, PlayerWasSimulated;

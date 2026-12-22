@@ -44,6 +44,8 @@ MonoBehaviour:
   HeadIn:
     Id: option.head_in
     Label: Head in
+    ReplyLines:
+    - "First fish is yours. The rest stay on ice with me. Leave my rod here and go see Ginny."
   KeepFishing:
     Id: option.keep_fishing
     Label: Keep fishing

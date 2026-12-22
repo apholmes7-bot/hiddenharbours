@@ -1874,6 +1874,7 @@ namespace HiddenHarbours.App
             if (HoldHandoverForCharacterCreator()) return;
             ReleaseThePlayer();
             ReleaseTheHour();
+            GiveFirstCatch();
 
             var save = GameServices.Save;
             if (save != null)

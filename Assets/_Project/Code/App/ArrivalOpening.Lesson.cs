@@ -38,6 +38,22 @@ namespace HiddenHarbours.App
             public void Clear() => _items.Clear();
         }
 
+        // Only the first fish is the passenger's. Repeated practice cannot finance a boat.
+        // Take it out of ice at handover, before the existing arrived flag and save write.
+        CatchItem? _firstCatch;
+
+        void GiveFirstCatch()
+        {
+            if (!_firstCatch.HasValue) return;
+            var bucket = _player.GetComponentInParent<ClamBucket>();
+            var fish = _firstCatch.Value;
+            var spoil = SpoilContext.Capture();
+            var fresh = Freshness.WithMode(fish.Freshness, spoil.NowGameSeconds,
+                fish.SpoilPerDay, spoil.SecondsPerDay, spoil.Policy, StorageMode.Ambient);
+            if (bucket != null && bucket.TryAdd(fish.WithFreshness(fresh))) _firstCatch = null;
+            else Debug.LogError("[ArrivalOpening] No room for the first fish in the starting bucket.");
+        }
+
         FishingController _line;
         DialoguePresenter _talk;
         QuestPanelPresenter _note;
@@ -291,4 +307,3 @@ namespace HiddenHarbours.App
         }
     }
 }
-
