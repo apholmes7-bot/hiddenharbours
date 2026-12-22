@@ -253,6 +253,13 @@ namespace HiddenHarbours.Tests.PlayMode
             CollectionAssert.Contains(shown, ShellStrings.DemoEndTitle);
             CollectionAssert.Contains(shown, ShellStrings.DemoEndLine1);
             CollectionAssert.Contains(shown, ShellStrings.DemoEndLine2);
+            foreach (var paragraph in card.GetComponentsInChildren<UnityEngine.UI.Text>())
+            {
+                if (paragraph.text != ShellStrings.DemoEndLine1 && paragraph.text != ShellStrings.DemoEndLine2)
+                    continue;
+                Assert.LessOrEqual(paragraph.preferredHeight, paragraph.rectTransform.rect.height,
+                    "The closing copy must fit above the next paragraph or button: " + paragraph.text);
+            }
 
             // The weather stays: in the demo no way off the island ever opens.
             foreach (CampaignBarrierDef wall in Walls().Where(w => w.RegionId == Region))

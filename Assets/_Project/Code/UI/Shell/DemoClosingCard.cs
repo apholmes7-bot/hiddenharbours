@@ -33,13 +33,15 @@ namespace HiddenHarbours.UI
         private const float MarginX = 110f;
         private const float TitleY  = -200f;
         private const float RuleY   = -264f;
-        private const float Line1Y  = -300f;
-        private const float LineH   = 40f;
+        private const float Line1Y  = -292f;
+        // The pixel font wraps the first sentence at the island name on a small window.
+        // Reserve two lines per paragraph, including the gap before the button.
+        private const float ParagraphH = 80f;
         private const float TextW   = 1000f;
-        private const float ItemY   = -430f;
+        private const float ItemY   = Line1Y - 2f * ParagraphH;
         private const float ItemW   = 420f;
         private const float ItemH   = 54f;
-        private const float SavedY  = -500f;
+        private const float SavedY  = ItemY - ItemH - 16f;
 
         private bool _gateWasBlocked;
         private bool _released;
@@ -125,9 +127,9 @@ namespace HiddenHarbours.UI
                              MarginX, TitleY, TextW, 66f, PaperUi.Chalk);
             PaperUi.MakeRule(host, MarginX, RuleY, 520f);
             PaperUi.MakeText(host, ShellStrings.DemoEndLine1, 26, TextAnchor.UpperLeft,
-                             MarginX, Line1Y, TextW, LineH, PaperUi.Chalk);
+                             MarginX, Line1Y, TextW, ParagraphH, PaperUi.Chalk);
             PaperUi.MakeText(host, ShellStrings.DemoEndLine2, 26, TextAnchor.UpperLeft,
-                             MarginX, Line1Y - LineH, TextW, LineH, PaperUi.Chalk);
+                             MarginX, Line1Y - ParagraphH, TextW, ParagraphH, PaperUi.Chalk);
 
             Button leave = PaperUi.MakeMenuItem(host, "BackToTitle", ShellStrings.DemoEndLeave,
                                                 MarginX, ItemY, ItemW, ItemH, OnLeave);
