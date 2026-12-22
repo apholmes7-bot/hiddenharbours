@@ -210,6 +210,45 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsFalse(_presenter.IsShowing, "the conversation ended");
         }
 
+        [UnityTest]
+        public IEnumerator IslandTask_FollowsLaunchWithoutTheSailingTimerAndDropsAcceptedWork()
+        {
+            _clock.Day = 4;
+            _save.SetFlag(IslandWeekFactRecorder.FishFromDoryKey, false);
+            _save.SetFlag(OnboardingFlags.BoughtDoryKey, true);
+            _save.Current.RepairedBoats.Clear();
+            var director = Spawn("Week note").AddComponent<OnboardingDirector>();
+            var note = director.GetComponent<QuestPanelPresenter>();
+            yield return null;
+            StringAssert.Contains("Ask Basil", note.Text);
+            StringAssert.Contains("Hold " + KeyNames.Interact, note.Text);
+            _save.SetFlag(_gate.Opening.Run.NamedFlag, true);
+            yield return null;
+            StringAssert.Contains("Odile", note.Text);
+            foreach (var job in _gate.Opening.Jobs) _save.SetFlag(job.Gift.ReceivedFlags.Single(), true);
+            yield return null;
+            StringAssert.Contains("launch", note.Text);
+            _save.Current.RepairedBoats.Add(_rules.DoryId);
+            director.OnBoatRepaired(new BoatRepaired(_rules.DoryId, 0));
+            yield return null;
+            StringAssert.Contains("Keep a fish", note.Text);
+            StringAssert.Contains(KeyNames.Space, note.Text);
+            _save.SetFlag(IslandWeekFactRecorder.FishFromDoryKey, true);
+            director.OnCatchLanded(default);
+            yield return null;
+            StringAssert.Contains("forecast", note.Text);
+            _save.SetFlag(_gate.Opening.PotsGivenFlag, true);
+            yield return null;
+            StringAssert.Contains("band", note.Text);
+            StringAssert.DoesNotContain("forecast", note.Text);
+            _clock.Day = _rules.EarliestDay - 1;
+            yield return null;
+            Assert.AreEqual(_gate.AllHoldNote, note.Text);
+            _save.SetFlag(_gate.SetsFlag, true);
+            yield return null;
+            Assert.IsFalse(note.IsShowing);
+        }
+
         void AssertTheWallsStand()
         {
             _weather.Step();
@@ -361,6 +400,8 @@ namespace HiddenHarbours.Tests.PlayMode
         public IEnumerator BeforeEvening_SheAsksHimBack_AndNothingEnds()
         {
             _clock.Hour = 11f;
+            _save.SetFlag(_islander.Dialogue.ConditionalFlag, true);
+            _save.Current.OwnedLicenses.Add(_gate.Opening.ShellfishLicenceId);
 
             Assert.IsTrue(_interactor.BeginInteract());
             yield return null;
@@ -368,6 +409,8 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return HearItOut(heard);
             string all = string.Join(" ", heard);
 
+            StringAssert.Contains("put that dory right", all);
+            Assert.IsFalse(Regex.IsMatch(all, "sign for|buy|cross|shipwright|sail|nine mile|coddle", RegexOptions.IgnoreCase), all);
             StringAssert.Contains(Flat(_gate.OutsideHoursLine), all, "come back this evening");
             StringAssert.Contains(Flat(_islander.Dialogue.Lines(true)[0]), all, "after her ordinary talk");
             Assert.IsFalse(_save.Writes.ContainsKey(_gate.SetsFlag));

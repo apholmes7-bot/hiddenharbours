@@ -138,6 +138,119 @@ namespace HiddenHarbours.Tests.EditMode
             GameServices.Reset();
         }
 
+        [Test]
+        public void IslandDirections_TrackUnfinishedWorkAcrossReloadAndOutOfOrderGifts()
+        {
+            var opening = _gate.Opening;
+            _save.Current = SaveMigration.NewGame();
+            var flags = new OnboardingFlags(_flags);
+            _flags.Set(_gate.LiveWhileFlag, true);
+            var ginny = AssetDatabase.LoadAssetAtPath<DialogueDef>(DataRoot + "/NPCs/Dialogue/GinnyOpening.asset");
+            _flags.Set(ginny.ConditionalFlag, true);
+            void Check(string expected, params string[] finished)
+            {
+                _save.Current = SaveSerialization.FromJson(SaveSerialization.ToJson(_save.Current));
+                var facts = OnboardingProgress.Read(_save.Current, flags);
+                string line = opening.Next(in facts, _save.Current, _flags, flags.LandedCatch) ??
+                              StoryGates.TaskNote(_flags);
+                StringAssert.Contains(expected, line);
+                Assert.LessOrEqual(NotebookLayout.Wrap(line, QuestPanelLayout.Cols).Count,
+                                   QuestPanelLayout.MaxLines, line);
+                string repeat = string.Join(" ", ginny.Lines(true, _flags));
+                var hint = StoryGates.TalkWith(_gate.NpcId, _flags);
+                string all = line + " " + repeat + " " + string.Join(" ", hint.Lines);
+                AssertLocal(all);
+                foreach (string stale in finished) StringAssert.DoesNotContain(stale, all);
+            }
+
+            _clock.Day = 0;
+            Check("Ginny");
+            flags.MetGinny = true;
+            Check("Shellfish Licence");
+            Assert.IsTrue(ginny.ConditionMet(_flags));
+            _save.Current.OwnedLicenses.Add(opening.ShellfishLicenceId);
+            Assert.IsFalse(ginny.ConditionMet(_flags));
+            Check("shovel", "Sign for");
+            flags.LandedCatch = true;
+            Check("Sell", "shovel", "Sign for");
+            _flags.Set(IslandWeekFactRecorder.ShellfishSoldKey, true);
+            Check("cod licence", "Sell your");
+            _save.Current.OwnedLicenses.Add(_rules.LicenceId);
+            Check("rods", "cod licence");
+            _save.Current.OwnedGear.Add(OnboardingProgress.RodGearId);
+            Check("Buy her", "rods");
+            flags.BoughtDory = true;
+            _save.Current.OwnedBoats.Add(_rules.DoryId);
+            Check("Ask Basil", "Buy her");
+            _flags.Set(opening.Run.NamedFlag, true);
+            CollectionAssert.AreEquivalent(opening.Run.Gifts, opening.Jobs.Select(j => j.Gift));
+            CollectionAssert.AreEqual(new[] { "npc.odile_marchand", "npc.rose_macisaac", "npc.alban_doucet" },
+                                      opening.Jobs.Select(j => j.Gift.GiverNpcId));
+            var jobs = opening.Jobs;
+            void Receive(int i)
+            {
+                foreach (string item in jobs[i].Gift.ItemIds) SupplyLocker.Add(_save.Current, item, 1);
+            }
+            void Finish(int i)
+            {
+                foreach (string item in jobs[i].Gift.ItemIds) Assert.IsTrue(SupplyLocker.TrySpend(_save.Current, item));
+                _flags.Set(jobs[i].Gift.ReceivedFlags.Single(), true);
+            }
+            Receive(2);
+            Check("Odile", "Ask Basil", "Buy her");
+            Receive(0);
+            Check("Hold", "Odile");
+            Finish(0);
+            Check("Rose", "Odile", "plank");
+            Receive(1);
+            Check("caulk", "Rose", "plank");
+            Finish(1);
+            Check("paint", "Alban", "oakum");
+            Finish(2);
+            Check("launch", "Hold", "paint");
+            _save.Current.RepairedBoats.Add(_rules.DoryId);
+            Check("Keep a fish", "launch", "Buy her", "Hold {act}");
+            _flags.Set(IslandWeekFactRecorder.FishFromDoryKey, true);
+            _clock.Day = 4;
+            Check("forecast", "Keep a fish");
+            _flags.Set(opening.PotsGivenFlag, true);
+            Check("band", "forecast");
+            _clock.Day = 5;
+            Check("band", "forecast");
+            _clock.Day = 6;
+            _clock.Hour = Noon;
+            Check("Ginny", "band", "Sign for", "Buy her");
+        }
+
+        static void AssertLocal(string words)
+        {
+            foreach (string forbidden in new[] { "nine mile", "coddle", "the bar", "sandbar", "shipwright",
+                                                 "sail her home", "the creek", "pay to put" })
+                StringAssert.DoesNotContain(forbidden, words.ToLowerInvariant());
+        }
+
+        [Test]
+        public void IslandDirections_FirstAndRepeatSpeechAndEveryRepairNoteStayLocal()
+        {
+            foreach (string name in new[] { "GinnyOpening", "NedLetter", "MargueriteFirst", "BasilFirst",
+                                            "JuniorFirst", "EileenFirst", "LucieFirst", "SamFirst" })
+            {
+                var d = AssetDatabase.LoadAssetAtPath<DialogueDef>(DataRoot + "/NPCs/Dialogue/" + name + ".asset");
+                AssertLocal(string.Join(" ", d.FirstLines.Concat(d.RepeatLines).Concat(d.ConditionalLines)));
+                foreach (var option in d.Options)
+                    AssertLocal(option.Label + " " + string.Join(" ", option.ReplyLines ?? System.Array.Empty<string>()));
+            }
+            foreach (var job in _gate.Opening.Jobs)
+                foreach (string line in new[] { job.AskLine, job.WorkLine })
+                {
+                    AssertLocal(line);
+                    StringAssert.Contains("Hold {act}", line);
+                    StringAssert.Contains("slip", line);
+                    Assert.LessOrEqual(NotebookLayout.Wrap(line, QuestPanelLayout.Cols).Count,
+                                       QuestPanelLayout.MaxLines, line);
+                }
+        }
+
         private void CountWord(StoryWordGiven e) => _wordsGiven++;
 
         private void SleepToMorning(bool chosen)
