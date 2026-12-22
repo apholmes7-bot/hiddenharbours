@@ -30,6 +30,33 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>Real seconds a frame at 60 fps; and the most a dancer may move in one (no pop), metres.</summary>
         const float FrameSeconds = 1f / 60f, MostStepMetres = 0.05f;
 
+        [Test]
+        public void StrongStepDrivesBothFeetAndTheRiseWaitsForTheLightBeats()
+        {
+            var band = Band();
+            var c = band.Circuit;
+            double lap = DanceCircuitMath.LapSeconds(c, band, SecondsPerGameHour);
+            double loop = band.LoopSeconds;
+            double Drive(int beat) => DanceCircuitMath.PulseSeconds(c, (beat + 1) / 6d, loop)
+                                     - DanceCircuitMath.PulseSeconds(c, beat / 6d, loop);
+            Assert.Greater(Drive(0), Drive(1));
+            Assert.Greater(Drive(0), Drive(2));
+            Assert.AreEqual(0, Drive(0) + Drive(1) + Drive(2), 1e-5);
+            Assert.Greater(DanceCircuitMath.Rise(c, .25), DanceCircuitMath.Rise(c, 0));
+            Assert.Less(DanceCircuitMath.GesturePhase(c, DanceRole.Follow, .5, 6), .5);
+            for (int i = 0; i < 180; i++)
+            {
+                double t = i / 180d;
+                Vector2 Draw(DanceRole role)
+                {
+                    DanceCircuitMath.PartnerAt(c, t, role, 1f, out var feet, out _);
+                    DanceCircuitMath.Phrase(c, t, lap, loop, t * lap / loop, role, out var step, out _);
+                    return feet + step;
+                }
+                Assert.AreEqual(c.HoldGapMetres, Vector2.Distance(Draw(DanceRole.Lead), Draw(DanceRole.Follow)), 1e-4f);
+            }
+        }
+
         static float K => IsoGround.GroundDepthScale;
         static float SecondsPerGameHour => GameConfig.DefaultSecondsPerDay / RoutineSchedule.HoursPerDay;
 

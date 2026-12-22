@@ -43,6 +43,15 @@ namespace HiddenHarbours.World
                  "width. Held by a content test over a whole lap.")]
         [Min(0f)] public float ClearanceMetres;
 
+        [Tooltip("Fraction of the mean pace added on the strong step and taken back on the two light ones.")]
+        [Range(0f, 1f)] public float DownbeatDrive;
+        [Tooltip("Highest point of the rise, in art pixels.")]
+        [Min(0f)] public float RisePixels;
+        [Tooltip("How far the follower's gesture trails the lead, in beats.")]
+        [Range(0f, 0.25f)] public float FollowBeats;
+        [Tooltip("Maximum inward sway of the couple together, in ground metres.")]
+        [Min(0f)] public float SwayMetres;
+
         /// <summary>True when the circuit is authored: a band without one leaves its dancers on their spots.</summary>
         public bool IsSet => RadiiMetres.x > 0f && RadiiMetres.y > 0f && LoopsPerLap > 0;
     }
