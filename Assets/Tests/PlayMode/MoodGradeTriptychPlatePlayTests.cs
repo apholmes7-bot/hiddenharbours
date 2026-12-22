@@ -14,6 +14,23 @@ using Object = UnityEngine.Object;
 
 namespace HiddenHarbours.Tests.PlayMode
 {
+    public class MoodGradeTriptychIsolationTests
+    {
+        [Test]
+        public void SkippedBeforeRegionLoad_TearDownLeavesTheActiveSceneAlone()
+        {
+            // Unity still calls UnityTearDown after Assert.Ignore on a null device.
+            // Exercise that path on any device, before the fixture owns a region.
+            Scene active = SceneManager.GetActiveScene();
+            int count = SceneManager.sceneCount;
+            var plate = new MoodGradeTriptychPlatePlayTests();
+
+            Assert.IsFalse(plate.TearDownRegion().MoveNext(), "Nothing was loaded to unwind.");
+            Assert.AreEqual(active, SceneManager.GetActiveScene());
+            Assert.AreEqual(count, SceneManager.sceneCount);
+        }
+    }
+
     /// <summary>
     /// <b>THE OWNER RULES ON THE NUMBERS FROM THE PLATES</b> — the evidence for the grade tone-down
     /// (his 2026-09-09 playtest: <i>"a very blue filter at night and very noticeable yellow filter
