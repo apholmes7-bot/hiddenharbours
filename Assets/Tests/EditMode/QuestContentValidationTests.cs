@@ -54,7 +54,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual("quest.the_letter", quest.Id);
             Assert.AreEqual("Ned’s letter", quest.Title);
             Assert.AreEqual("St Peters Island", quest.Context);
-            CollectionAssert.AreEqual(new[] { "read the letter at the mailbox", "find Aunt Ginny", "launch the mended dory" },
+            CollectionAssert.AreEqual(new[] { "read the letter at the mailbox", "find Aunt Ginny", "mend the dory at the slip" },
                 quest.Steps.Select(s => s.Label));
             string[] keys = { "read_logbook", "met_ginny", "onboarded" };
             CollectionAssert.AreEqual(keys, quest.Steps.Select(s => s.Flag));

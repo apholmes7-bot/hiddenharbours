@@ -20,5 +20,5 @@ MonoBehaviour:
     Flag: read_logbook
   - Label: 'find Aunt Ginny'
     Flag: met_ginny
-  - Label: 'launch the mended dory'
+  - Label: 'mend the dory at the slip'
     Flag: onboarded
