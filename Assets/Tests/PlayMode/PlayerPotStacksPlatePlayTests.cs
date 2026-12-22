@@ -257,7 +257,8 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
             yield return null;
             Assert.AreEqual(capacity, wharf.GetComponent<PlayerPotStackPresenter>().Shown);
-            Vector2 at = 0.5f * (block.center + arrival);
+            // The extended wharf puts the stack outside a crop centred halfway to the arrival.
+            Vector2 at = block.center;
             yield return Frame(at);
             SaveCrop("stp-his-wharf-spot.png", _stage.Capture(), at, 16f, 9f);
         }

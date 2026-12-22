@@ -315,6 +315,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 string key = albedo.name.Substring(VillageSheetPrefix.Length);
                 if (key != CanneryKey && !key.StartsWith(YardKeyPrefix, StringComparison.Ordinal)) continue;
                 if (!rows.TryGetValue(key, out Building row)) continue;   // a house, or a channel sheet
+                // The tavern street reuses the woodshed sheet. Only the yard belongs to this census.
+                if (key != CanneryKey && !InGinnyPlot(sr.transform)) continue;
                 found.Add((sr, key, row.rig));
                 sizes.Add($"{key} {albedo.width}x{albedo.height}");
                 Assert.AreEqual((row.sheetW, row.sheetH), (albedo.width, albedo.height),
@@ -323,9 +325,16 @@ namespace HiddenHarbours.Tests.PlayMode
                     "A plate of it is neither the before nor the after.");
             }
             CollectionAssert.AreEquivalent(rows.Keys, found.Select(f => f.Item2),
-                "each wharf-rig row of the contract must be placed in St Peters exactly once");
+                "expect one cannery on St Peters and one of each outbuilding in Ginny's yard");
             _lookEvidence = $"sheets {string.Join(", ", sizes.OrderBy(s => s, StringComparer.Ordinal))}";
             return found;
+        }
+
+        internal static bool InGinnyPlot(Transform subject)
+        {
+            for (Transform t = subject; t != null; t = t.parent)
+                if (t.name == "GinnyPlot") return true;
+            return false;
         }
 
         /// <summary>Before or after, read off the contract: all four drawn by pass 1 is main's look, all
@@ -704,8 +713,6 @@ namespace HiddenHarbours.Tests.PlayMode
             _follow.Smooth = 1000f;   // any residue arrives in a frame, not over a second of easing
             _cam.transform.position = new Vector3(at.x, at.y, _cam.transform.position.z);
             _askedHeight = worldHeight;
-            _follow.SetFraming(worldHeight, 0f);
-
             if (_rt == null)
             {
                 _w = PlateWidthPx;
@@ -714,7 +721,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 _rt.Create();
             }
             _cam.targetTexture = _rt;
-            for (int i = 0; i < 2; i++) yield return null;   // the follow reads the anchor while nothing can move
+            // CameraFollow chooses a zoom step from the current render target.
+            _follow.SetFraming(worldHeight, 0f);
+            for (int i = 0; i < 3; i++) yield return null;   // the follow reads the anchor while nothing can move
 
             Time.timeScale = 1f;
             for (int i = 0; i < 8; i++) yield return null;

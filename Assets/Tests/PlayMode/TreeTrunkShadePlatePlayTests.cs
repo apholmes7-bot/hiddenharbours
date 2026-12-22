@@ -19,7 +19,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// the ground-contact field, so they read the component default (on) and every tree drew a soft round
     /// pool at its foot. The class rules now name the trees and the installer applies a class's flag to a
     /// baked caster. This plate loads St Peters and Nine Mile Creek (read only, nothing saved), frames the
-    /// densest group of trees, and shoots BEFORE (the flags the scene bakes, which is what main draws) and
+    /// densest group of trees, and shoots BEFORE (the former tree pool, with today's other rules) and
     /// AFTER (the flags the rules set) at 09:00, 13:00 and 18:00, at 1x and 3x, under the scene's own day
     /// cycle. St Peters also frames a lamp post among shrubs, a non-tree, which must not change by a pixel.
     /// Game time and the engine clock are held for each pair, so the only difference is the pool.
@@ -99,7 +99,27 @@ namespace HiddenHarbours.Tests.PlayMode
 
             var baked = new Dictionary<SpriteShadow, (bool Contact, bool Foot)>();
             foreach (var s in Object.FindObjectsByType<SpriteShadow>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-                if (s.gameObject.scene == scene) baked[s] = (s.CastsGroundContact, s.CastsTrunkFoot);
+            {
+                if (s.gameObject.scene != scene) continue;
+                // Some casters already have the trunk rule at load. Recreate the former pool
+                // on every tree so the installer still has to move every one of them.
+                if (IsTree(s))
+                {
+                    s.CastsGroundContact = true;
+                    s.CastsTrunkFoot = false;
+                }
+                else
+                {
+                    // Keep unrelated class rules identical on both sides of the tree comparison.
+                    var rule = _rules.ClassFor(s.GetComponent<SpriteRenderer>());
+                    if (rule != null)
+                    {
+                        s.CastsGroundContact = rule.CastsGroundContact;
+                        s.CastsTrunkFoot = rule.CastsTrunkFoot;
+                    }
+                }
+                baked[s] = (s.CastsGroundContact, s.CastsTrunkFoot);
+            }
 
             // ── the rules, applied by the installer as the game does ──
             installer.enabled = true;
@@ -128,7 +148,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Debug.Log($"[tree-pool] {sceneName}: baked casters {baked.Count}: trees {treeCount} ({treeChanged} moved from the round pool to the trunk foot), " +
                       $"others {otherCount} ({otherChanged} flags changed, {otherDrawChanged} drawn changes)");
             Assert.Greater(treeCount, 0, $"{sceneName}: no baked tree casters found");
-            Assert.AreEqual(treeCount, treeChanged, $"{sceneName}: every baked tree had the default pool flag and the rule moves it to the trunk foot");
+            Assert.AreEqual(treeCount, treeChanged, $"{sceneName}: the rule moves every tree from the default pool to the trunk foot");
             Assert.AreEqual(0, otherDrawChanged, $"{sceneName}: what a non-tree caster draws changed");
             Assert.IsTrue(ruled.Where(p => IsTree(p.Key)).All(p => !p.Value.Contact && p.Value.Foot), "every tree: no round pool, a trunk foot");
 

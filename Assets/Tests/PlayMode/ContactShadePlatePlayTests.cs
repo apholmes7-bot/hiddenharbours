@@ -107,7 +107,7 @@ namespace HiddenHarbours.Tests.PlayMode
         Prop Finish(string name, GameObject go, SpriteRenderer sr, float weight)
         {
             SpriteShadow.Attach(sr);   // the sun shadow it carries in the game
-            var cs = go.AddComponent<ContactShade>();
+            if (!go.TryGetComponent(out ContactShade cs)) cs = go.AddComponent<ContactShade>();
             cs.Weight = weight;
             return new Prop { Name = name, Go = go, Shade = cs, Base = new Vector2(sr.bounds.center.x, sr.bounds.min.y) };
         }

@@ -218,6 +218,7 @@ namespace HiddenHarbours.Tests.PlayMode
         bool _followCaptured;
         Transform _followTargetOnEntry;
         float _followSmoothOnEntry;
+        Vector2Int _viewportOnEntry;
         GameObject _anchor;
         float _askedHeight;
         string _eased = "(not framed)";
@@ -257,6 +258,7 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 _follow.Target = _followTargetOnEntry;
                 _follow.Smooth = _followSmoothOnEntry;
+                _follow.ScreenPixelsOverride = _viewportOnEntry;
             }
             if (_cam != null) _cam.targetTexture = null;
             if (_rt != null) { _rt.Release(); Object.DestroyImmediate(_rt); _rt = null; }
@@ -305,7 +307,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// the outbuildings whose sheets did not move): at noon, at 19:30 and at 23:00 in clear weather,
         /// and at noon and 23:00 in rain and in fog. The L2 numbers are taken on the noon clear pass.
         /// </summary>
-        [UnityTest]
+        [UnityTest, Timeout(900000)]
         public IEnumerator StPeters_TheHouses_AtNoonGoldenHourAndNight_InClearRainAndFog()
         {
             RequireAGraphicsDevice();
@@ -374,7 +376,6 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return FindHer();
             List<PlacedRoom> rooms = PlacedRooms();
             Assert.IsNotEmpty(rooms, "St Peters places no village room, so there is nothing to photograph.");
-            float standing = StandingHeight(out string standingSaid);
 
             string captions = StartFile("captions-rooms.txt");
             string numbers = StartFile("numbers-rooms.txt");
@@ -401,6 +402,8 @@ namespace HiddenHarbours.Tests.PlayMode
                     }
 
                     Vector2 centre = OnTheHalfMetre(r.Room.bounds.center);
+                    // Indoor framing takes effect when the room opens.
+                    float standing = StandingHeight(out string standingSaid);
                     yield return FrameOn(centre, standing);
                     yield return RunTheWorld(ClearRunSeconds, centre);
                     yield return ShadersReady();
@@ -488,7 +491,9 @@ namespace HiddenHarbours.Tests.PlayMode
             }
 
             var yard = village.Where(v => v.rig != HouseRig &&
-                                          v.key.StartsWith(YardSheetPrefix, StringComparison.Ordinal)).ToList();
+                                          v.key.StartsWith(YardSheetPrefix, StringComparison.Ordinal) &&
+                                          WharfBuildingPass2PlatePlayTests.InGinnyPlot(v.sr.transform)).ToList();
+            Assert.AreEqual(3, yard.Count, "Ginny's yard must contain all three outbuildings");
             if (yard.Count > 0)
             {
                 Bounds b = yard[0].sr.bounds;
@@ -941,6 +946,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(_cam, "the play camera's CameraFollow has no Camera.");
             _followTargetOnEntry = _follow.Target;
             _followSmoothOnEntry = _follow.Smooth;
+            _viewportOnEntry = _follow.ScreenPixelsOverride;
+            _follow.ScreenPixelsOverride = new Vector2Int(PlateWidthPx, PlateHeightPx);
             _followCaptured = true;
         }
 

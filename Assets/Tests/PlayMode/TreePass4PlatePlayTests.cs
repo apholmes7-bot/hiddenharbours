@@ -45,7 +45,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <para><b>THE FRAME.</b> The persistent core's camera and its own <see cref="CameraFollow"/>, asked for a
     /// world height that the zoom ladder hits exactly at the 1080 px design screen: zoom 2 frames
     /// 1080 / (2 x 32) = 16.875 m, which holds the tallest pass-4 tree (the white pine, 13.4 m above its root),
-    /// and the on-foot plate asks <see cref="CameraFraming.OnFoot"/>, 8.4375 m. Every centre lies on the half
+    /// and the on-foot plate asks the current <see cref="CameraFraming.OnFoot"/> zoom. Every centre lies on the half
     /// metre, on every grid the camera snaps to, and was scored with no Unity from the committed scene: the
     /// woods frame holds 11 whole trees of all nine species.</para>
     ///
@@ -126,6 +126,7 @@ namespace HiddenHarbours.Tests.PlayMode
         bool _followCaptured;
         Transform _followTargetOnEntry;
         float _followSmoothOnEntry;
+        Vector2Int _viewportOnEntry;
         float _askedHeight;
         string _eased = "(not framed)";
         RenderTexture _rt;
@@ -175,6 +176,7 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 _follow.Target = _followTargetOnEntry;
                 _follow.Smooth = _followSmoothOnEntry;
+                _follow.ScreenPixelsOverride = _viewportOnEntry;
             }
             if (_cam != null) _cam.targetTexture = null;
             ReleaseTarget();
@@ -576,6 +578,8 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 _followTargetOnEntry = _follow.Target;
                 _followSmoothOnEntry = _follow.Smooth;
+                _viewportOnEntry = _follow.ScreenPixelsOverride;
+                _follow.ScreenPixelsOverride = new Vector2Int(PlateWidthPx, PlateHeightPx);
                 _followCaptured = true;
             }
 
@@ -612,7 +616,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.LessOrEqual(Vector2.Distance(new Vector2(p.x, p.y), at), OnTheCentreMetres,
                 $"the camera sits at ({p.x:0.####}, {p.y:0.####}), not on the frame centre ({at.x:0.###}, {at.y:0.###}), " +
                 $"after {_eased}: something else drives it, so the two arms would not line up.");
-            float want = onFoot ? 8.4375f : _askedHeight;
+            float want = _askedHeight;
             Assert.AreEqual(want, worldHeight, 0.01f, $"the camera frames {worldHeight:0.###} m tall, not {want:0.####} m.");
         }
 
