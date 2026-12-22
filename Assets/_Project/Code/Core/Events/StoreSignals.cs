@@ -1,5 +1,19 @@
 namespace HiddenHarbours.Core
 {
+    /// <summary>A read-only enquiry for the clerk's row. Reply with the unit count and offer
+    /// during this publish. This never raises a sale report or reserves any items.</summary>
+    public readonly struct CounterQuoteRequested
+    {
+        public readonly string SellerId;
+        public readonly System.Action<int, int> Reply;
+
+        public CounterQuoteRequested(string sellerId, System.Action<int, int> reply)
+        {
+            SellerId = sellerId;
+            Reply = reply;
+        }
+    }
+
     /// <summary>
     /// Raised when the player buys a consumable SUPPLY over a counter (the island general store's ice —
     /// plan-to-m1 §7.5). The economy side has already deducted the price and incremented the counted stock
