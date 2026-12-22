@@ -484,3 +484,12 @@ The tables include conditional and empty-sale replies, chatter, optional errands
 |Code/World/WorldStrings.cs|OnboardRepairDory|She's yours but broken — pay the shipwright to REPAIR her.|No / stale|
 |Code/World/WorldStrings.cs|OnboardSailHome|Seaworthy at last — sail your dory home to Coddle Cove.|No / stale|
 |Code/World/WorldStrings.cs|OnboardDone|You earned her, plank and rope. Fair winds, skipper!|Yes|
+## Regression checks for the island route
+
+Use the shipped StPetersWeather gate, IslandWeek rules and the dialogue and supply assets. Run StoryGateTests in EditMode and StoryGatePlayTests with and without graphics, alongside FirstWeekTextGuardTests and the conversation, Notebook and content validation suites. Check these transitions in the game too.
+
+1. Read the letter twice. Buy the shellfish paper before returning to Ginny. The reminder to sign should disappear.
+2. Dig before selling. The next note names Marguerite. Selling advances to the cod paper even without a new catch.
+3. Buy the boat, speak to Basil, then collect a later gift early. The note should follow the next unfinished job, skipping requests for supplies already held. Reload after a job to check spent stock.
+4. Launch. The first fish note should appear immediately. Once the other facts hold, take the pots after the forecast and check that only the music and visit remain.
+5. Return on day seven before supper, then during the evening window. The first visit acknowledges the repair. The second gives the demo word. The task stays gone on Continue.
