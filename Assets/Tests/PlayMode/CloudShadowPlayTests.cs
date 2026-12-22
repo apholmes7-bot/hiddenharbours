@@ -28,6 +28,7 @@ namespace HiddenHarbours.Tests.PlayMode
         IEnvironmentService _environment;
         GameConfig _config;
         ISaveService _save;
+        ILicenseService _licenses;
         double _seconds;
         float _clockScale, _timeScale;
         bool _paused, _clockLive;
@@ -56,6 +57,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             _timeScale = Time.timeScale; _ignore = LogAssert.ignoreFailingMessages;
             _clock = GameServices.Clock; _environment = GameServices.Environment; _config = GameServices.Config; _save = GameServices.Save;
+            _licenses = GameServices.Licenses;
             _title = ShellFlow.AtTitle; _intro = GameServices.OpeningCinematicRunning;
             _clockLive = _clock != null && (!(_clock is Object clockObject) || clockObject != null);
             if (_clockLive) { _seconds = _clock.TotalSeconds; _clockScale = _clock.TimeScale; _paused = _clock.IsPaused; }
@@ -88,6 +90,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (!(_clock is Object previousClock) || previousClock != null) GameServices.Clock = _clock;
                 if (!(_environment is Object previousEnvironment) || previousEnvironment != null) GameServices.Environment = _environment;
                 GameServices.Config = _config; GameServices.Save = _save; GameServices.OpeningCinematicRunning = _intro;
+                GameServices.Licenses = _licenses;
                 if (_title) ShellFlow.EnterTitle();
             }
             foreach (var root in _sleeping) if (root != null) root.SetActive(true); _sleeping.Clear();

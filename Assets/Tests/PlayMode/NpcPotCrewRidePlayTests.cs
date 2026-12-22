@@ -165,8 +165,14 @@ namespace HiddenHarbours.Tests.PlayMode
 
         IEnumerator Until(System.Func<bool> done, string what)
         {
-            float until = Time.unscaledTime + StepTimeoutSeconds;
-            while (!done() && Time.unscaledTime < until) yield return null;
+            // NpcPotCrewRide advances in Update by deltaTime. A stalled frame spends only
+            // maximumDeltaTime of this budget, just as it does of the hop.
+            double until = Time.timeAsDouble + StepTimeoutSeconds;
+            while (!done() && Time.timeAsDouble < until)
+            {
+                Assert.That(Time.timeScale, Is.EqualTo(1f), "the crew hop needs a running simulation");
+                yield return null;
+            }
             Assert.IsTrue(done(), what);
         }
 
