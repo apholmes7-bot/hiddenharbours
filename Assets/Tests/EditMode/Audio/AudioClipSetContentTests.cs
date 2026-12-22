@@ -417,6 +417,49 @@ namespace HiddenHarbours.Tests.Audio
         // ---- provenance -------------------------------------------------------------------------
 
         [Test]
+        public void Credits_CoverEveryAttributionInTheLedger()
+        {
+            string text = Resources.Load<TextAsset>("Credits").text.Replace("\r", "");
+            StringAssert.StartsWith(HiddenHarbours.UI.ShellStrings.GameTitle + "\n", text);
+            var sections = text.Split(new[] { "\n\n" }, StringSplitOptions.RemoveEmptyEntries);
+            var credited = new HashSet<int>();
+            foreach (var line in File.ReadLines("Assets/_Project/Audio/LICENSES.md"))
+            {
+                var cells = line.Split('|').Select(s => s.Trim()).ToArray();
+                if (cells.Length < 3 || !int.TryParse(cells[1], out int id)) continue;
+                // The truck table uses a shorter layout. Only CC0 and original work are exempt.
+                int licence = cells.Length == 7 ? 4 : 7;
+                string terms = cells[licence];
+                if (terms.StartsWith("[CC0 ") || terms.StartsWith("Original work of the project")) continue;
+
+                string row = "(row " + id + ")";
+                string section = sections.SingleOrDefault(s => s.Contains(row));
+                Assert.IsNotNull(section, "Add the attribution and edits for " + cells[2] + " " + row);
+                Assert.IsTrue(credited.Add(id), "Duplicate attribution " + row);
+                var source = Link(cells[licence == 4 ? 3 : 4]);
+                var rights = Link(terms);
+                string author = licence == 4
+                    ? cells[3].Split(new[] { " by " }, StringSplitOptions.None)[1].Split(',')[0]
+                    : cells[6];
+                string title = source.label.EndsWith(".mp3") ? Path.GetFileNameWithoutExtension(source.label) : source.label;
+                foreach (var required in new[] { author, title, source.url, rights.label, rights.url })
+                    StringAssert.Contains(required, section, row);
+                if (id == 21)
+                    foreach (string edit in new[] { "trimmed", "mono", "70 Hz", "60 ms crossfade", "-12 dBFS", "Vorbis" })
+                        StringAssert.Contains(edit, section, row);
+                if (id == 75) StringAssert.Contains("cut and levelled", section, row);
+            }
+            CollectionAssert.IsSubsetOf(new[] { 21, 75 }, credited, "Missing CC BY rows or changed ledger layout.");
+
+            static (string label, string url) Link(string cell)
+            {
+                var link = System.Text.RegularExpressions.Regex.Match(cell, @"\[([^\]]+)\]\(([^)]+)\)");
+                Assert.IsTrue(link.Success, "Missing ledger link in " + cell);
+                return (link.Groups[1].Value, link.Groups[2].Value);
+            }
+        }
+
+        [Test]
         public void EveryFilledSlot_HasALicenceRow()
         {
             const string ledger = "Assets/_Project/Audio/LICENSES.md";

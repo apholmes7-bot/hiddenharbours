@@ -132,6 +132,7 @@ namespace HiddenHarbours.Tools.Editor
                 if (report.summary.result != BuildResult.Succeeded)
                     throw new BuildFailedException("Player build failed: " + report.summary.result);
                 if (demo) BuildLoadingCard(output, product);
+                WriteCredits(output, demo);
                 File.WriteAllLines(Path.Combine(output, "build-info.txt"), new[]
                 {
                     "main-commit: " + mainCommit,
@@ -155,6 +156,42 @@ namespace HiddenHarbours.Tools.Editor
                 PlayerSettings.SetScriptingBackend(target, oldBackend);
             }
             Debug.Log("[player-build] Completed; product, company, version and backend restored.");
+        }
+
+        // The demo opens through a launcher one level above the Unity executable.
+        // Keep the same two files beside both entry points. A missing notice fails packaging.
+        public static void WriteCredits(string output, bool demo)
+        {
+            const string credits = "Credits.txt";
+            const string notices = "Third Party Notices.txt";
+            File.Copy(Path.Combine(Application.dataPath, "_Project/Resources", credits), Path.Combine(output, credits));
+            using (var writer = new StreamWriter(Path.Combine(output, notices), false, new UTF8Encoding(false)))
+            {
+                writer.WriteLine("Unity " + Application.unityVersion);
+                writer.WriteLine(File.ReadAllText(Path.Combine(EditorApplication.applicationContentsPath,
+                    "Resources", "legal.txt")));
+                writer.WriteLine("Unity package licences and notices (including development tools)");
+                var packages = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages();
+                if (!packages.Any(p => p.source == UnityEditor.PackageManager.PackageSource.Registry))
+                    throw new BuildFailedException("No registry packages available for third-party notices.");
+                foreach (var package in packages.OrderBy(p => p.name, StringComparer.Ordinal))
+                {
+                    string license = Path.Combine(package.resolvedPath, "LICENSE.md");
+                    // Engine modules without a separate licence are covered by the engine above.
+                    if (!File.Exists(license) && package.source == UnityEditor.PackageManager.PackageSource.BuiltIn)
+                        continue;
+                    writer.WriteLine();
+                    writer.WriteLine(package.name + " " + package.version);
+                    writer.WriteLine(File.ReadAllText(license));
+                    foreach (string path in Directory.EnumerateFiles(package.resolvedPath, "*.md")
+                                 .Where(p => Path.GetFileName(p).IndexOf("Notices", StringComparison.OrdinalIgnoreCase) >= 0)
+                                 .OrderBy(p => p, StringComparer.Ordinal))
+                        writer.WriteLine(File.ReadAllText(path));
+                }
+            }
+            if (!demo) return;
+            foreach (string file in new[] { credits, notices })
+                File.Copy(Path.Combine(output, file), Path.Combine(output, "Player", file));
         }
 
         // The Windows demo must show feedback before Unity even loads Mono. Compile

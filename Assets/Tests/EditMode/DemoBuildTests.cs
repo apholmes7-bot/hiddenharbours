@@ -160,6 +160,33 @@ namespace HiddenHarbours.Tests.EditMode
             return parse;
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void CreditsAndNoticesShipBesideEachExecutable(bool demo)
+        {
+            string root = Path.Combine("Temp", "Credits-" + Guid.NewGuid().ToString("N"));
+            string player = demo ? Path.Combine(root, "Player") : root;
+            Directory.CreateDirectory(player);
+            try
+            {
+                var builder = Type.GetType("HiddenHarbours.Tools.Editor.PlayerBuild, HiddenHarbours.Tools.Editor", true);
+                builder.GetMethod("WriteCredits").Invoke(null, new object[] { root, demo });
+                foreach (string folder in new[] { root, player }.Distinct())
+                {
+                    FileAssert.AreEqual("Assets/_Project/Resources/Credits.txt", Path.Combine(folder, "Credits.txt"));
+                    string notices = File.ReadAllText(Path.Combine(folder, "Third Party Notices.txt"));
+                    StringAssert.Contains("THIRD PARTY NOTICES", notices);
+                    StringAssert.Contains("Component Name: Newtonsoft.Json", notices);
+                    StringAssert.Contains("FXAA3_11", notices);
+                    StringAssert.Contains("Unity Companion Package License", notices);
+                    foreach (var package in UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages())
+                        if (package.source == UnityEditor.PackageManager.PackageSource.Registry)
+                            StringAssert.Contains(package.name + " " + package.version, notices);
+                }
+            }
+            finally { Directory.Delete(root, true); }
+        }
+
         static List<string> BuildArguments() => new List<string>
         {
             "-buildOutput", "unused-output", "-buildProduct", "Test player",
