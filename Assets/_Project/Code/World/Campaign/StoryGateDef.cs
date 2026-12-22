@@ -28,7 +28,8 @@ namespace HiddenHarbours.World
         // Null hands the note back to the gate for the first fish, spare days and evening visit.
         public string Next(in OnboardingFacts facts, SaveData save, IFlagStore flags, bool carryingShellfish)
         {
-            if (!facts.MetGinny) return WorldStrings.OnboardTalkGinny;
+            // A finished opening can predate the individual meeting flag.
+            if (!facts.MetGinny && !facts.Onboarded && !facts.DoryRepaired) return WorldStrings.OnboardTalkGinny;
             if (facts.BoughtDory && !facts.DoryRepaired) return Mend(save, flags);
             // The last coat of paint records the repair. Launch is a separate press.
             if (facts.DoryRepaired && flags.Get(SlipDoryStory.OnTheSlipFlag)) return LaunchLine;

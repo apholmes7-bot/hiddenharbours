@@ -219,6 +219,10 @@ namespace HiddenHarbours.Tests.EditMode
             _flags.Set(IslandWeekFactRecorder.FishFromDoryKey, true);
             _clock.Day = 4;
             Check("day seven", "Keep a fish");
+            flags.MetGinny = false;
+            flags.Onboarded = true;
+            Check("day seven", "Find Aunt Ginny");
+            flags.MetGinny = true;
             _flags.Set(opening.PotsGivenFlag, true);
             Check("band", "forecast");
             _clock.Day = 5;
