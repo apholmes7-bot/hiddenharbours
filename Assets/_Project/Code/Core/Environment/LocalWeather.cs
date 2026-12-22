@@ -137,10 +137,19 @@ namespace HiddenHarbours.Core
 
         public static void SetSquall(in LocalSquall squall) => _squall = squall;
 
-        /// <summary>The rain to draw: what the sky's own mood gives (<paramref name="derived01"/>), or
-        /// the squall's own, whichever is more. The falling streaks and the rings on the water both
-        /// ask here, so they stay one rain.</summary>
-        public static float Rain(float derived01) => Mathf.Max(derived01, _squall.Rain01);
+        /// <summary>Wet weather before the daily cover selects flakes or drops.</summary>
+        public static float Precipitation(float derived01) => Mathf.Max(derived01, _squall.Rain01);
+
+        /// <summary>Only liquid precipitation draws water rings. The emitter uses the same
+        /// conversion after selecting the snow mode from the full precipitation.</summary>
+        public static float Rain(float derived01)
+        {
+            var settings = GameServices.Config != null ? GameServices.Config.Snowfall : SnowfallSettings.Default;
+            return LiquidRain(Precipitation(derived01), GameServices.SnowToday, settings);
+        }
+
+        public static float LiquidRain(float precipitation, DailySnow snow, in SnowfallSettings settings)
+            => snow.Thaw ? Mathf.Max(settings.ThawRain, precipitation) : snow.Cover > 0 ? 0 : precipitation;
 
         /// <summary>How much wider (x) and longer (y) to draw a rain streak: (1, 1) with no squall
         /// rain, the squall's own scale at a downpour.</summary>

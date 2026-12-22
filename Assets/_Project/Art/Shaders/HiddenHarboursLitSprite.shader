@@ -95,6 +95,7 @@ Shader "HiddenHarbours/LitSprite"
         [Header(Emitter glow (a rig night glow from its own sheet))]
         // OPTIONAL. One byte per texel: the low five bits the glow level and the high three a source that
         // is RESERVED (see SpriteLightResponse.hlsl's EMITTER section). Only the village houses bake one.
+        [NoScaleOffset] _SnowMask ("Snow threshold", 2D) = "black" {}
         [NoScaleOffset] _LightEmit ("Emitter sheet (optional)", 2D) = "black" {}
         // 1 only when a renderer has bound the emitter sheet. At 0 the glow is never computed, so a sprite
         // with no emitter sheet draws exactly as it did before the glow existed.
@@ -206,12 +207,39 @@ Shader "HiddenHarbours/LitSprite"
                 return OUT;
             }
 
+            TEXTURE2D(_SnowMask);
+            SAMPLER(sampler_SnowMask);
+            // _FoliageSnow is declared in PlantYear.hlsl.
+            float4 _SnowShade, _SnowMiddle, _SnowLight, _SnowDusk, _SnowSurfaces;
+
             half4 frag(Varyings IN) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(IN);
                 half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
                 half4 col = tex * IN.color;
                 clip(col.a - _AlphaClip);
+
+                [branch] if (_FoliageSnow > 0)
+                {
+                    // R8 baked by house-snow.cjs. Two relief bits, six cover bits.
+                    uint mask = (uint)round(SAMPLE_TEXTURE2D(_SnowMask, sampler_SnowMask, IN.uv).r * 255);
+                    float threshold = (mask & 63u) / 63.0;
+                    // Zero threshold with a nonzero tag belongs to the yard
+                    // kit. Bury blooms, brown off stems and the hedge underside.
+                    if (mask == 128u && _FoliageSnow >= .25) discard;
+                    if (mask == 64u || mask == 128u)
+                    {
+                        float value = dot(col.rgb, float3(.28,.57,.15));
+                        col.rgb = lerp(col.rgb, value * float3(.86,.76,.65), saturate(4*_FoliageSnow));
+                    }
+                    if (threshold > 0 && threshold <= _FoliageSnow)
+                    {
+                        uint tone = mask >> 6;
+                        float3 snow = tone == 0 ? _SnowLight.rgb : tone == 1 ? _SnowMiddle.rgb : _SnowShade.rgb;
+                        snow *= lerp(_SnowDusk.rgb, float3(1,1,1), saturate(1 + 5 * _SunElevation));
+                        col.rgb = lerp(col.rgb, snow * IN.color.rgb, _SnowSurfaces.x * lerp(.62,1,_FoliageSnow) * (tone == 3 ? 0.46 : 1.0));
+                    }
+                }
 
                 // Skipped entirely unless a renderer bound the light sheet AND the master is up, so an
                 // unbound sprite costs two scalar compares and nothing else.
@@ -253,7 +281,7 @@ Shader "HiddenHarbours/LitSprite"
                         half3 calendar = SAMPLE_TEXTURE2D(_LightRimGate, sampler_LightRimGate, IN.uv).rgb;
                         if (bare && (green || calendar.g > .1)) discard;
                         if (green || calendar.g > .1) col.rgb = PlantStraw(col.rgb, calendar.b);
-                        else col.rgb = lerp(col.rgb, half3(.71,.8,.85), calendar.b * _FoliageSnow);
+                        else col.rgb = lerp(col.rgb, half3(.71,.8,.85) * (1.0 + _SnowEdgeGrade.rgb), calendar.b * _FoliageSnow);
                     }
                     else if (_PlantKind == 2)
                         col.rgb = PlantStraw(col.rgb, saturate(tex.g * 4));

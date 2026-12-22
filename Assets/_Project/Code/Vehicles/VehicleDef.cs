@@ -49,6 +49,7 @@ namespace HiddenHarbours.Vehicles
 
         [Header("Rear cargo position from the body layout")]
         public Vector3 CargoSpot;
+        public RoadPalletSlot PalletSlot;
         public string[] CargoKinds;
         public bool CoveredCargo;
         [Min(0)] public float LoadingReach = 1.5f;

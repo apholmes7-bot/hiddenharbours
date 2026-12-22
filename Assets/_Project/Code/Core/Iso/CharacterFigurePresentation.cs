@@ -78,6 +78,8 @@ namespace HiddenHarbours.Core
     /// </summary>
     public interface ICharacterFigureAshoreClipStand : ICharacterFigureAshoreStand
     {
+        // The crossing is in front of the rail even when the hull spans the figure's depth.
+        Renderer ForegroundAgainst => null;
         bool TryGetFigureClip(out CharacterClip clip, out float progress);
     }
 

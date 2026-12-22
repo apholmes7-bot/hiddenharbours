@@ -308,5 +308,59 @@ Shader "Hidden/HiddenHarbours/IsoFacetResolve"
             #pragma target 3.5
             ENDHLSL
         }
+        Pass
+        {
+            Name "HHHullReflectedLights"
+            ZTest Always
+            ZWrite Off
+            Cull Off
+            Blend One One
+            ColorMask RGB
+            HLSLPROGRAM
+            #pragma vertex LampVertex
+            #pragma fragment LampFragment
+            #pragma target 3.5
+            float _HHGlassTolerance;
+            float4 _HHStreakRows;
+
+            struct LampPoint { float3 position : POSITION; float4 tint : COLOR; float2 uv : TEXCOORD0; };
+            struct LampPixel { float4 screen : SV_POSITION; float4 tint : COLOR; float2 uv : TEXCOORD0; float depth : TEXCOORD1; };
+
+            LampPixel LampVertex(LampPoint v)
+            {
+                LampPixel o;
+                o.screen = TransformWorldToHClip(v.position);
+                o.screen.z = 0.5 * o.screen.w;
+                o.depth = -TransformWorldToView(v.position).z;
+                o.tint = v.tint;
+                o.uv = v.uv;
+                return o;
+            }
+
+            float4 LampFragment(LampPixel i) : SV_Target
+            {
+                uint w, h;
+                _HHDepthTex.GetDimensions(w, h);
+                int2 p = min(int2(i.screen.xy * float2(w,h) / _HHMeshReflectSize.xy), int2(w-1,h-1));
+                float depth = _HHDepthTex.Load(int3(p, 0));
+                // Only a mirrored lens is depth-tested against the reflected shell.
+                // Streaks ride on the surface in front of it.
+                if (i.tint.a > 0.5 && depth != 0 && depth + _HHGlassTolerance < i.depth) discard;
+                float2 q = i.uv * 2 - 1;
+                float shape = saturate(1 - dot(q,q));
+                if (i.tint.a < 0.5)
+                {
+                    float ppm = _HHMeshReflectSize.y / unity_OrthoParams.y;
+                    float row = floor(i.screen.y / max(1, ppm * _HHStreakRows.x));
+                    float noise = HHMeshReflectCellNoise(float2(floor(i.screen.x / max(1, ppm * _HHStreakRows.y)), row));
+                    float sway = (HHMeshReflectCellNoise(float2(0,row)) * 2 - 1) * _HHStreakRows.z;
+                    float bar = saturate(1 - abs(q.x - sway));
+                    shape = bar * saturate(i.uv.y * 2) * saturate(noise * 2 - _HHStreakRows.w + i.uv.y);
+                }
+                // Add radiance only. The ordinary hull still owns coverage, fade and the water warp.
+                return HHReflectPremultiply(i.tint.rgb, shape, 1, _DayNightTint.rgb);
+            }
+            ENDHLSL
+        }
     }
 }

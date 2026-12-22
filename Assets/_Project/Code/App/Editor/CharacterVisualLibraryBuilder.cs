@@ -332,6 +332,8 @@ namespace HiddenHarbours.App.Editor
             def.BoardDownClip = TakeClip(folder, kit.Stem, "_boardDown", BoardDownFrames, BoardDownFps,
                                          loops: false);
             def.HaulClip = TakeClip(folder, kit.Stem, "_haul", HaulFrames, HaulFps, loops: true);
+            if (kit.Stem == "Fisher") def.LadderUpClip = TakeClip(folder, kit.Stem, "_ladderUp",
+                LadderDownFrames, LadderDownFps, loops: true);
             def.LadderDownClip = TakeClip(folder, kit.Stem, "_ladderDown", LadderDownFrames,
                                           LadderDownFps, loops: true);
 
@@ -448,6 +450,50 @@ namespace HiddenHarbours.App.Editor
         /// <summary>One clip's sheet, or an EMPTY (never null) block where the art isn't baked — the same
         /// all-or-nothing <see cref="TakeExactly"/> gate the free body and the stances go through, for the
         /// same reason. <paramref name="loops"/> is the rig's own <c>oneShot</c> flag, inverted.</summary>
+        public static void BakeLadderUpCli()
+        {
+            try
+            {
+                const string path = ArtIso + "/Fisher_ladderUp.png";
+                var def = AssetDatabase.LoadAssetAtPath<CharacterVisualDef>("Assets/_Project/Data/Characters/FisherIso.asset");
+                var skin = def.Skin;
+                using var host = HiddenHarbours.Tools.RigBaking.RigScriptHostFactory.Create();
+                HiddenHarbours.Tools.RigBaking.CharacterSkinExtractor.Load9ForSkins(host,
+                    HiddenHarbours.Tools.RigBaking.CharacterRigKit.Rig10);
+                int w = skin.CellW, h = skin.CellH;
+                int n = (int)host.EvaluateNumber("CharacterIso10.ANIMS.ladderUp.frames");
+                float fps = 1000f / (float)host.EvaluateNumber("CharacterIso10.ANIMS.ladderUp.ms");
+                var tex = new Texture2D(n * w, Directions * h, TextureFormat.RGBA32, false);
+                var pixels = new Color32[n * w * Directions * h];
+                for (int d = 0; d < Directions; d++)
+                for (int f = 0; f < n; f++)
+                {
+                    var rgba = host.EvaluateBytes($"CharacterIso10.render({{build:'fisher',clip:'ladderUp',dir:{d},frame:{f}}}).rgba");
+                    for (int y = 0; y < h; y++)
+                    for (int x = 0; x < w; x++)
+                    {
+                        int i = (y * w + x) * 4;
+                        pixels[((Directions - d) * h - 1 - y) * w * n + f * w + x] =
+                            new Color32(rgba[i], rgba[i+1], rgba[i+2], rgba[i+3]);
+                    }
+                }
+                tex.SetPixels32(pixels);
+                tex.Apply();
+                System.IO.File.WriteAllBytes(path, tex.EncodeToPNG());
+                UnityEngine.Object.DestroyImmediate(tex);
+                AssetDatabase.ImportAsset(path);
+                if (!HiddenHarbours.Art.Editor.ApplianceSheetSlicer.Slice(path, Directions, n, w, h, skin.PivotPx,
+                    skin.PxPerMetre, (d, f) => $"Fisher_ladderUp_d{d}_f{f}")) throw new System.InvalidOperationException(path);
+                def.LadderUpClip = TakeClip(ArtIso, "Fisher", "_ladderUp", n, fps, true);
+                if (!def.HasClip(CharacterClip.LadderUp)) throw new System.InvalidOperationException(path);
+                EditorUtility.SetDirty(def);
+                AssetDatabase.SaveAssets();
+                Debug.Log("[ladderUp] OK");
+                EditorApplication.Exit(0);
+            }
+            catch (System.Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
+        }
+
         static CharacterClipSheets TakeClip(string folder, string stem, string suffix,
                                             int frames, float fps, bool loops)
         {

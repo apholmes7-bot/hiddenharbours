@@ -8,13 +8,13 @@ using UnityEngine;
 namespace HiddenHarbours.Tests.Art.EditMode
 {
     /// <summary>
-    /// Guards the baked slice of the 8-direction ISO CHARACTER sheets — the player's forty-four sheets
+    /// Guards the baked slice of the 8-direction ISO CHARACTER sheets — the player's forty-five sheets
     /// at the folder root, and the nine cast presets one subfolder each. The slice lives in the
     /// <c>.meta</c>, not in code, so nothing at runtime would notice it rotting: a re-export that
     /// drifts the grid, a re-slice that loses the ground pivot, or an importer setting that downscales
     /// the sheet all land as silently wrong sprites.
     ///
-    /// <para><b>TWO CELL SIZES, and each carries its own ground inset.</b> The locomotion and deck
+    /// <para><b>THREE CELL SIZES, each with its own ground inset.</b> The locomotion and deck
     /// sheets are <b>64 × 92, inset 10</b> (pass 6, 2026-08-02; it was 64 × 88 at pass 1). The
     /// rig-6.5 OFF-DECK four — swim, tread, sleep, drive — are <b>64 × 88, inset 8</b>: the
     /// same 92 cell re-windowed 2 rows top and 2 bottom, so cropping two rows off the BOTTOM leaves
@@ -22,7 +22,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
     /// <c>GroundInset</c> px above the cell bottom, on the centreline</b> →
     /// <c>(0.5, 10/92 ≈ 0.1087)</c> and <c>(0.5, 8/88 ≈ 0.0909)</c>. Both land the SAME ground
     /// point, which is what lets a character walk on one cell and tread water on the other without
-    /// hopping.</para>
+    /// hopping. Rig 10's ladder ascent uses an 80 × 104 cell with 14 px below its pivot.</para>
     ///
     /// <para>⚠️ <b>The inset is per-cell, not global.</b> It is <c>H − pivotY</c> read off
     /// the rig, so it moves whenever the cell is re-windowed at the bottom. Pairing 88 with the 92
@@ -47,8 +47,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
     {
         private const string Iso = "Assets/_Project/Art/Characters/Iso/";
 
-        /// <summary>Cell width and direction-row count are the same on every sheet the rig bakes.</summary>
-        private const int CellW = 64, Rows = 8;
+        /// <summary>Direction-row count is the same on every sheet the rig bakes.</summary>
+        private const int Rows = 8;
 
         /// <summary>
         /// One sheet family's cell: the size, and ground contact this many px above the cell BOTTOM.
@@ -76,6 +76,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
 
         /// <summary>The rig-6.5 OFF-DECK cell — the 92 cell re-windowed 2 rows top and 2 bottom.</summary>
         private static readonly Cell OffDeck = new Cell(64, 88, 8);
+        private static readonly Cell Ascent = new Cell(80, 104, 14);
 
         /// <summary>The four states baked at <see cref="OffDeck"/> — everything a character does
         /// with its feet off the ground.</summary>
@@ -83,6 +84,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
 
         /// <summary>Which cell a sheet is baked at, from its STATE name.</summary>
         private static Cell CellOf(string path) =>
+            StateOf(path) == "ladderUp" ? Ascent :
             OffDeckStates.Contains(StateOf(path)) ? OffDeck : Locomotion;
 
         /// <summary>
@@ -105,7 +107,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             // only steadies and the weight drops ahead of the foot — so boardDown carries its own
             // count. Cross-checked against the rig's own ANIMS table by CharacterRigBakeTests.
             { "board", 10 },   { "boardDown", 6 },
-            { "haul", 8 },     { "ladderDown", 10 },
+            { "haul", 8 },     { "ladderDown", 10 }, { "ladderUp", 10 },
 
             // The pass-6.3 deck-work family (#473/#474): the hauler drum, the bench, bait cutting,
             // and the lift/place/toss one-shots — plus the pot carry on idle and walk (a pot is
@@ -138,7 +140,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             { "reach_ground", 6 }, { "reach_stowV", 6 }, { "reach_stowH", 6 },
         };
 
-        /// <summary>The player's forty: every state the rig declares, plus its carry stances and the
+        /// <summary>The player's sheets: every state the rig declares, plus its carry stances and the
         /// pass-6.2, 6.3 and 6.6 clip families.</summary>
         private static readonly string[] PlayerStates =
         {
@@ -148,7 +150,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             "idle_helm", "walk_helm", "idle_oars", "walk_oars",
             "hold", "cast_short", "cast_long", "castBack", "castRelease",
             "bite", "strike", "reel", "land", "dig",
-            "board", "boardDown", "haul", "ladderDown",
+            "board", "boardDown", "haul", "ladderDown", "ladderUp",
             "hauler", "bench", "chop", "lift", "place", "toss",
             "idle_pot", "walk_pot",
             "swim", "tread", "sleep", "drive",

@@ -36,6 +36,35 @@ namespace HiddenHarbours.App.Editor
     /// </summary>
     public static class CarryAnchorTableBuilder
     {
+        [System.Serializable]
+        sealed class LoadExport
+        {
+            public CarryAnchorTableDef.LoadTrack[] Loads = System.Array.Empty<CarryAnchorTableDef.LoadTrack>();
+        }
+
+        public static void BakeKeyedCli()
+        {
+            try
+            {
+                Tools.RigBaking.CharacterSkinAssetBaker.BakeKeyed();
+                var table = AssetDatabase.LoadAssetAtPath<CarryAnchorTableDef>(TablePath);
+                ImportLoads(table);
+                EditorUtility.SetDirty(table);
+                AssetDatabase.SaveAssets();
+                Debug.Log("[keyed] OK");
+                EditorApplication.Exit(0);
+            }
+            catch (System.Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
+        }
+
+        static void ImportLoads(CarryAnchorTableDef table)
+        {
+            var file = Tools.RigBaking.CharacterSkinAssetBaker.LoadPath;
+            var data = JsonUtility.FromJson<LoadExport>(System.IO.File.ReadAllText(file));
+            if (data.Loads.Length != 7) throw new System.IO.InvalidDataException(file);
+            table.Loads = data.Loads;
+        }
+
         const string MenuPath = "Hidden Harbours/Art/Import (after a new drop)/Build Carry Anchor Table";
         const string OutputFolder = "Assets/_Project/Data/Characters";
         const string AssetName = "FisherCarryAnchors";
@@ -125,6 +154,7 @@ namespace HiddenHarbours.App.Editor
             bool created = table == null;
             if (created) table = ScriptableObject.CreateInstance<CarryAnchorTableDef>();
 
+            ImportLoads(table);
             table.Id = TableId;
             table.SourceSidecar = SidecarPath;
             table.Pass = MiniJson.Float(handProps, "pass");

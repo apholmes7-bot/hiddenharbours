@@ -75,6 +75,7 @@ namespace HiddenHarbours.Art
         private static readonly int IdShadowUV     = Shader.PropertyToID("_ShadowUV");
         private static readonly int IdShadowUVPerUnit = Shader.PropertyToID("_ShadowUVPerUnit");
         private static readonly int IdShadowSelfRect = Shader.PropertyToID("_ShadowSelfRect");
+        private static readonly int IdShadowCastFloor = Shader.PropertyToID("_ShadowCastFloor");
         private static readonly int IdEdgeSoftness = Shader.PropertyToID("_EdgeSoftness");
         private static readonly int IdGroundContact = Shader.PropertyToID("_GroundContact");
         private static readonly int IdSunDir        = Shader.PropertyToID("_SunDir");
@@ -302,6 +303,45 @@ namespace HiddenHarbours.Art
             set => _footOffset = value;
         }
 
+        // ── the cast floor ──────────────────────────────────────────────────────────────────────────
+        private float _castFloorBelowPivot = float.PositiveInfinity;
+
+        /// <summary>
+        /// How far BELOW the pivot, in the caster's local units, its picture still casts; rows drawn lower than
+        /// that receive the shadow but throw no silhouette of their own.
+        /// Infinity (the default) is no floor: every caster casts exactly as before. Set by
+        /// <see cref="SunCasterInstaller"/> from a <see cref="SunCastFloor"/> on the caster: a building whose
+        /// pivot is the centre of its ground footprint draws its front wall below the pivot, and low entry steps
+        /// drawn out below that wall's foot would otherwise rake south like a wall-high slab.
+        /// </summary>
+        public float CastFloorBelowPivot
+        {
+            get => _castFloorBelowPivot;
+            set
+            {
+                float next = value >= 0f ? value : float.PositiveInfinity;
+                if (next.Equals(_castFloorBelowPivot)) return;
+                _castFloorBelowPivot = next;
+                if (isActiveAndEnabled && _shadow != null) Tick();   // published at once, not at the next refresh
+            }
+        }
+
+        /// <summary>The value published to the shader when there is no floor: far below any picture.</summary>
+        public const float NoCastFloor = -1000000f;
+
+        /// <summary>
+        /// The cast floor in the shader's units (caster heights above the pivot, the same as its upFrac) for a
+        /// floor <paramref name="metresBelowPivot"/> under the pivot of a caster
+        /// <paramref name="casterLocalHeight"/> tall. No floor (infinite, NaN or negative) or no height gives
+        /// <see cref="NoCastFloor"/>. Pure.
+        /// </summary>
+        public static float CastFloorUpFrac(float metresBelowPivot, float casterLocalHeight)
+        {
+            if (!(metresBelowPivot >= 0f) || float.IsInfinity(metresBelowPivot) || !(casterLocalHeight > 1e-6f))
+                return NoCastFloor;
+            return -metresBelowPivot / casterLocalHeight;
+        }
+
         // ── a caster in the air ─────────────────────────────────────────────────────────────────────
         // Everything above treats the caster as an upright standee, which is right for a tree, a post or
         // a figure and wrong for a bird on the wing: seen by the sun a flying gull is FLAT, so its shadow
@@ -368,7 +408,11 @@ namespace HiddenHarbours.Art
         }
 
         private bool _castOnWalkingDeck;
-        private bool CasterVisible => _caster != null && !(_artExcluded && _silhouetteOverride == null) && !Quiet &&
+        // A supported pallet already has its contact on the host and shares its ground shadow.
+        // Projecting another standing silhouette here paints a second shadow across the cab.
+        private ILiftable _load;
+        private bool _onBed;
+        private bool CasterVisible => !_onBed && _caster != null && !(_artExcluded && _silhouetteOverride == null) && !Quiet &&
             (_caster.enabled || (_castOnWalkingDeck && DeckStance.IsActive));
 
         // ── what the shadow traces when the caster is drawn some other way ─────────────────────────
@@ -408,7 +452,7 @@ namespace HiddenHarbours.Art
         /// <summary>Whether the caster's own visibility rules would show a shadow now, whatever its shape:
         /// an owner that traces an override asks this first, so nothing is traced for a shadow nobody
         /// sees (the rower at the oars, whose body is disabled off a walking deck).</summary>
-        public bool WouldCast => isActiveAndEnabled && _caster != null && !Quiet &&
+        public bool WouldCast => !_onBed && isActiveAndEnabled && _caster != null && !Quiet &&
             (_caster.enabled || (_castOnWalkingDeck && DeckStance.IsActive));
 
         /// <summary>The sprite the shadow is cast from this frame: the override, else the caster's own.</summary>
@@ -704,6 +748,8 @@ namespace HiddenHarbours.Art
         private void Awake()
         {
             _caster = GetComponent<SpriteRenderer>();
+            _load = GetComponentInParent<ILiftable>();
+            _onBed = _load?.Support == LoadSupportKind.VehicleBed;
             _mpb = new MaterialPropertyBlock();
             _resolvedProfile = _profile != null ? _profile : Resources.Load<DayNightProfile>("DayNightProfile");
             if (_resolvedProfile == null) _resolvedProfile = DayNightProfile.CreateDefault();
@@ -786,6 +832,11 @@ namespace HiddenHarbours.Art
         // the throttle); both are cheap, and the heavier light recompute stays throttled in Update.
         private void LateUpdate()
         {
+            if (_load != null && _onBed != (_load.Support == LoadSupportKind.VehicleBed))
+            {
+                _onBed = _load.Support == LoadSupportKind.VehicleBed;
+                Tick();
+            }
             SyncSilhouette();
             PoseShadow();
             SyncFootOffset();
@@ -1118,6 +1169,9 @@ namespace HiddenHarbours.Art
             // first frame without depending on a silhouette swap ever happening.
             _mpb.SetVector(IdShadowUV, _shearMap);
             PublishSelfLookup(_mpb);
+            // Republished every tick: a property block is sticky, and the default must read as no floor.
+            _mpb.SetFloat(IdShadowCastFloor,
+                CastFloorUpFrac(_castFloorBelowPivot, cast != null ? cast.bounds.size.y : 0f));
             PublishDeckOccluder(_mpb);
             _mpb.SetFloat(IdEdgeSoftness, look.EdgeSoftness);
             // 0 = draw this caster's sheared SILHOUETTE. Published explicitly rather than left to the

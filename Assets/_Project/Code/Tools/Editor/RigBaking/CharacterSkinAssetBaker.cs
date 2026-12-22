@@ -203,7 +203,7 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <see cref="CharacterCarryPoseDef"/> asks for <c>buckets</c>. The rig bakes no run at the wheel
         /// or the oars, so there is none to switch on.</para>
         /// </summary>
-        public static readonly string[] CastMeshStates = WithStowStates(WithCarryAndPickStates(WithLaterIdleFidgetStates(WithShowCatchState(WithIdleFidgetStates(WithFishingAndDigStates(WithSeatedHelmStates(new[]
+        public static readonly string[] CastMeshStates = WithDeckStates(WithStowStates(WithCarryAndPickStates(WithLaterIdleFidgetStates(WithShowCatchState(WithIdleFidgetStates(WithFishingAndDigStates(WithSeatedHelmStates(new[]
         {
             CharacterSkinStateMap.Idle, CharacterSkinStateMap.Walk,
             CharacterSkinStateMap.Run, CharacterSkinStateMap.Balance,
@@ -216,7 +216,12 @@ namespace HiddenHarbours.Tools.RigBaking
             "hauler", "bench", "chop", "lift",
             "place", "toss", "board_buckets", "board_tray",
             "board_pot", "boardDown_buckets", "boardDown_tray", "boardDown_pot",
-        })))))));
+        }))))))));
+
+        static string[] WithDeckStates(string[] prior) => new List<string>(prior)
+        {
+            "ladderUp", "deckSway", "deckCalm", "deckSwayStrong", "deckBrace"
+        }.ToArray();
 
         private static string[] WithFishingAndDigStates(string[] existing)
         {

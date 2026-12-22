@@ -60,6 +60,7 @@ TEXTURE2D(_TreePalette);
 // FoliageSnowBridge on DayStarted and SeasonChanged from FoliageSnowMath — recomputed from the clock and
 // never saved. Named for all foliage so the shrubs and the grass can read the same number later.
 float _FoliageSnow;
+float4 _SnowEdgeGrade;
 
 // The per-material rows — a MACRO, pasted into BOTH passes' UnityPerMaterial (the SRP Batcher wants one
 // layout across a shader's passes). _TreeMaps, _TreeWind0, _TreeWind1 and _TreeCell are PUBLISHED per
@@ -416,7 +417,9 @@ float3 TreeWindRestSnow(float3 albedoRgb, int2 texel, float cover)
     if (TreeWindClassOf(word) == TREE_WIND_CLASS_OUTSIDE) return albedoRgb;
     uint index;
     uint pick = TreeWindDecode(word, TreeByte(LOAD_TEXTURE2D(_TreeSnowTex, texel).r), false, cover, index);
-    return pick == TREE_WIND_PICK_SNOW_ROW ? LOAD_TEXTURE2D(_TreePalette, int2(index, 0)).rgb : albedoRgb;
+    return pick == TREE_WIND_PICK_SNOW_ROW
+        ? LOAD_TEXTURE2D(_TreePalette, int2(index, 0)).rgb * (1.0 + _SnowEdgeGrade.rgb)
+        : albedoRgb;
 }
 
 #endif // HIDDEN_HARBOURS_TREE_WIND_MAPS_INCLUDED
