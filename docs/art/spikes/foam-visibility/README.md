@@ -140,7 +140,7 @@ controls, with `SHA256-run-02-priority.txt` and its own three measured records.
 
 ![Turn: production foam when the subject receives a slot](foam-priority-probe-turn-000-thru-088-live-on.png)
 
-Durable original run: `C:/Users/aphol/.codex/workspaces/hh-water-evidence-20260915/run-01`.
+Durable original run: `~/.codex/workspaces/hh-water-evidence-20260915/run-01`.
 The fixture is documented in `docs/design/water-foam-visibility-diagnostic.md`.
 
 ## Test, process, and save outcomes

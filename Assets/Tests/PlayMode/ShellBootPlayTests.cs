@@ -4,6 +4,9 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using HiddenHarbours.Core;
 using HiddenHarbours.UI;
 
@@ -176,6 +179,27 @@ namespace HiddenHarbours.Tests.PlayMode
         // ---- boot ---------------------------------------------------------------------------
 
         [UnityTest]
+        public IEnumerator LoadingCover_NamesTheGameUntilTravelCompletes()
+        {
+            RegionFadeOverlay.Install();
+            EventBus.Publish(new RegionTravelCover(true));
+            try
+            {
+                yield return null;
+                var caption = Object.FindObjectsByType<Text>()
+                    .FirstOrDefault(t => t.isActiveAndEnabled && t.text == ShellStrings.Loading);
+                Assert.IsNotNull(caption);
+                StringAssert.Contains(ShellStrings.GameTitle, caption.text);
+                Assert.AreEqual(1f, caption.color.a);
+            }
+            finally { EventBus.Publish(new RegionTravelCover(false)); }
+            yield return new WaitForSecondsRealtime(RegionFade.DefaultFadeSeconds);
+            yield return null;
+            Assert.IsFalse(Object.FindObjectsByType<Text>()
+                .Any(t => t.isActiveAndEnabled && t.text == ShellStrings.Loading));
+        }
+
+        [UnityTest]
         public IEnumerator Boot_ParksAtTheTitle_WithTheWorldStoppedAndTheSaveUnapplied()
         {
             GivenSave(existing: true);
@@ -190,6 +214,46 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(0, _gameLoaded, "and nothing is told the game has loaded");
             Assert.IsTrue(TitleScreen.IsOpen, "the title page is on screen");
             Assert.IsTrue(ScreenShows(ShellStrings.GameTitle), "with the game's name on it");
+        }
+
+        [UnityTest]
+        public IEnumerator Credits_ScrollAndReturnToTheirEntryWithoutLoadingTheSave()
+        {
+            GivenSave(existing: true);
+            ShellFlow.EnterTitle();
+            yield return null;
+            var entry = FindButton("Credits");
+            Assert.AreSame(entry, FindButton("Settings").navigation.selectOnDown);
+            Assert.AreSame(FindButton("Quit"), entry.navigation.selectOnDown);
+            var events = EventSystem.current;
+            entry.OnSubmit(new BaseEventData(events));
+            yield return null;
+            Assert.IsTrue(ScreenShows(ShellStrings.CreditsHint));
+            Assert.IsTrue(ScreenShows("Luftrum"));
+            Assert.IsTrue(ScreenShows("wildear1"));
+            Assert.IsNull(FindButton("Quit"));
+
+            var scroll = Object.FindAnyObjectByType<CreditsSheet>().GetComponentInChildren<ScrollRect>();
+            Assert.Greater(scroll.content.rect.height, scroll.viewport.rect.height);
+            scroll.OnScroll(new PointerEventData(events) { scrollDelta = Vector2.down });
+            Assert.Less(scroll.verticalNormalizedPosition, 1f);
+            var pad = InputSystem.AddDevice<Gamepad>();
+            try
+            {
+                float before = scroll.verticalNormalizedPosition;
+                InputSystem.QueueStateEvent(pad, new GamepadState().WithButton(GamepadButton.DpadDown));
+                yield return null;
+                yield return null;
+                Assert.Less(scroll.verticalNormalizedPosition, before);
+                InputSystem.QueueStateEvent(pad, new GamepadState().WithButton(GamepadButton.East));
+                yield return null;
+                yield return null;
+            }
+            finally { InputSystem.RemoveDevice(pad); }
+            Assert.IsFalse(CreditsSheet.IsOpen);
+            Assert.AreSame(entry.gameObject, events.currentSelectedGameObject);
+            Assert.IsTrue(ShellFlow.AtTitle && _clock.IsPaused);
+            Assert.AreEqual(0, _clock.SeekCount);
         }
 
         [UnityTest]
@@ -271,6 +335,10 @@ namespace HiddenHarbours.Tests.PlayMode
 
             Assert.IsTrue(ScreenShows(ShellStrings.ConfirmNewGameTitle), "it asks before it destroys");
             Assert.IsTrue(ScreenShows(ShellStrings.ConfirmNewGameBody), "and says what is lost");
+            var warning = FindButton("KeepGame").transform.parent.GetComponentsInChildren<Text>()
+                .Single(t => t.text == ShellStrings.ConfirmNewGameBody);
+            Assert.LessOrEqual(warning.preferredHeight, warning.rectTransform.rect.height,
+                "The warning must not run into the day and money of the save being replaced.");
             Assert.AreEqual(0, _save.NewGameCount, "nothing has happened to the save yet");
             Assert.IsTrue(ShellFlow.AtTitle, "and the world has not been entered");
 

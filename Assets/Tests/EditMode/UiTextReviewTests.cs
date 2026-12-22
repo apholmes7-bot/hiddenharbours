@@ -116,6 +116,12 @@ namespace HiddenHarbours.Tests.EditMode
             return font.characterInfo.Select(c => (char)c.index).ToHashSet();
         }
 
+        [Test]
+        public void CreditsOpenWithThePublicTitle()
+        {
+            Assert.AreEqual(ShellStrings.GameTitle, File.ReadLines("Assets/_Project/Resources/Credits.txt").First());
+        }
+
         private static IEnumerable<string> StringsTheFaceDraws()
         {
             yield return string.Format(ShelfGood.BuyLabelFormat, "Hooks", MoneyFormat.Balance(1240));
@@ -125,9 +131,15 @@ namespace HiddenHarbours.Tests.EditMode
             yield return MoneyFormat.Payout(35);
             yield return WorldStrings.ContinueHint;
             yield return WorldStrings.OptionCursor;
+            // Source links and future maker edits also have to survive the menu's bitmap alphabet.
+            foreach (string line in File.ReadLines("Assets/_Project/Resources/Credits.txt"))
+                yield return line;
             // The pages now set in the face: the shell, the tide table, the sell screen.
             foreach (var f in typeof(ShellStrings).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static))
-                if (f.IsLiteral && f.FieldType == typeof(string)) yield return (string)f.GetRawConstantValue();
+                if (f.IsLiteral && f.FieldType == typeof(string))
+                    // The loading caption spans two lines. Text lays them out before drawing glyphs.
+                    foreach (string line in ((string)f.GetRawConstantValue()).Split('\n'))
+                        yield return line;
             yield return HudStrings.TideTableTitle;
             yield return HudStrings.TideTableCloseHint;
             yield return HudStrings.TideTableNowMarker;

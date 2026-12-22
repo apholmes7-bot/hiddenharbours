@@ -1,0 +1,29 @@
+Red Skies At Night
+Made by [name to be supplied]
+
+The sea
+"Oceanwavescrushing" by Luftrum, CC BY 3.0 (row 21).
+https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg
+https://creativecommons.org/licenses/by/3.0/
+For the moderate sea bed, we trimmed the waves to 18.05 s,
+mixed to mono and applied a 70 Hz high-pass filter. We joined
+the loop with a 60 ms crossfade, set the peak to -12 dBFS
+and encoded it as Vorbis.
+
+The hens
+"Rural Back Yard Whitehill Nova Scotia April 21 2010" by wildear1
+(https://freesound.org/people/wildear1/sounds/95258/),
+CC BY 3.0, cut and levelled (row 75).
+https://creativecommons.org/licenses/by/3.0/
+We joined four cuts from the mono preview with crossfades,
+applied a 90 Hz high-pass filter, softened the peaks and
+encoded the loop as Vorbis.
+
+Field recordings
+Thank you to everyone who shared public-domain recordings
+under CC0, from the gulls over the water to boots on gravel.
+
+Engine and software
+Made with Unity. Unity is a trademark of Unity Technologies.
+For engine and package licences and third-party notices,
+see Third Party Notices.txt beside the game.

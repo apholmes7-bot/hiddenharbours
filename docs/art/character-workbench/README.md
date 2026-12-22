@@ -130,7 +130,7 @@ acceptance.
 ## Source provenance and boot correction
 
 `sources/` contains snapshots from the 13 September cast viewer:
-`C:/Users/aphol/.codex/visualizations/2026/09/13/01a09bee-b46e-74c1-9638-96c10598fd2c/cast-viewer`.
+`~/.codex/visualizations/2026/09/13/01a09bee-b46e-74c1-9638-96c10598fd2c/cast-viewer`.
 The original 03 face is kept in `face-rig-pass03.js`; `face-rig.js` is the editable
 06 study; passes 04 and 05 are also preserved for comparison. `face-render.cjs` uses a small standard-library PNG writer, removing
 the earlier machine-specific Sharp dependency. `load-study.cjs` centralizes loading.

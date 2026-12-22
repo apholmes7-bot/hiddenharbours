@@ -47,7 +47,35 @@ namespace HiddenHarbours.UI
             // flow somehow got there first, the page still appears rather than the world silently sitting
             // stopped behind nothing.
             Apply(ShellFlow.Phase);
+#if DEMO_BUILD && UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            StartCoroutine(DismissLoadingCard());
+#endif
         }
+
+#if DEMO_BUILD && UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        // The Windows loading card runs outside Unity so it can paint before device
+        // creation. Let the first title frame reach the display before dismissing it.
+        private System.Collections.IEnumerator DismissLoadingCard()
+        {
+            string token = System.Environment.GetEnvironmentVariable("RED_SKIES_SPLASH");
+            if (!System.Guid.TryParseExact(token, "N", out _)) yield break;
+            System.Environment.SetEnvironmentVariable("RED_SKIES_SPLASH", null);
+            yield return new WaitForEndOfFrame();
+            yield return null;
+            const uint modifyState = 0x0002;
+            var ready = OpenEvent(modifyState, false, @"Local\RedSkiesTitle-" + token);
+            if (ready == System.IntPtr.Zero) yield break;
+            try { SetEvent(ready); }
+            finally { CloseHandle(ready); }
+        }
+
+        [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        private static extern System.IntPtr OpenEvent(uint access, bool inherit, string name);
+        [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+        private static extern bool SetEvent(System.IntPtr handle);
+        [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+        private static extern bool CloseHandle(System.IntPtr handle);
+#endif
 
         private void OnDestroy()
         {
@@ -103,7 +131,7 @@ namespace HiddenHarbours.UI
             if (ShellFlow.AtTitle) return false;
             // The sheet is checked FIRST: opened from the pause menu it sits ON TOP of a menu that is
             // still open, and Esc there means Back, not "close the menu underneath as well".
-            if (SettingsSheet.IsOpen) return false;
+            if (SettingsSheet.IsOpen || CreditsSheet.IsOpen) return false;
             if (PauseMenu.IsOpen) return true;          // Esc closes the menu it opened
             if (TidePanel.IsOpen) return false;         // its Esc puts the page away
             // The wardrobe's Esc leaves the wardrobe. Asked as "owns the key THIS frame" rather than

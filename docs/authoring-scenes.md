@@ -368,7 +368,7 @@ so **step 0 makes a branch first.**
 
 ### Step 0 — branch off the latest main (fixes the detached HEAD)
 ```powershell
-cd "C:\Users\aphol\Claude\Projects\Hidden Harbours"
+# Run from the project root.
 git fetch origin
 git checkout -b paint/coddle-cove origin/main
 ```
@@ -381,7 +381,7 @@ git checkout -b paint/coddle-cove origin/main
 
 ### Step 2 — commit the initial committed scene (terminal)
 ```powershell
-cd "C:\Users\aphol\Claude\Projects\Hidden Harbours"
+# Run from the project root.
 git add "Assets/_Project/Scenes/Greybox.unity" "Assets/_Project/Scenes/Greybox.unity.meta"
 git status
 git commit -m "feat(cove): commit the baked Coddle Cove scene (--LOGIC-- root)"
@@ -400,7 +400,7 @@ Do the painting from **§2–§5 above**:
 
 ### Step 4 — commit your art, push, open the PR (terminal)
 ```powershell
-cd "C:\Users\aphol\Claude\Projects\Hidden Harbours"
+# Run from the project root.
 git add "Assets/_Project/Scenes/Greybox.unity" "Assets/_Project/Scenes/Greybox.unity.meta"
 git status
 git commit -m "art(cove): hand-paint Coddle Cove terrain + decor"

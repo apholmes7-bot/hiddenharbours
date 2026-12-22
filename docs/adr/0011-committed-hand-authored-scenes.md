@@ -214,7 +214,7 @@ flow must **make a branch first** — you cannot commit on a detached HEAD.
 
 ```powershell
 # ===== STEP 0 — branch off latest main (you start on a detached HEAD; this fixes that) =====
-cd "C:\Users\aphol\Claude\Projects\Hidden Harbours"
+# Run from the project root.
 git fetch origin
 git checkout -b paint/coddle-cove origin/main      # creates + switches to the branch from fresh main
 
@@ -224,7 +224,7 @@ git checkout -b paint/coddle-cove origin/main      # creates + switches to the b
 #   Then File ▸ Save (Ctrl+S).
 
 # ===== STEP 2 (terminal) — COMMIT the initial committed scene (logic only) =====
-cd "C:\Users\aphol\Claude\Projects\Hidden Harbours"
+# Run from the project root.
 git add "Assets/_Project/Scenes/Greybox.unity" "Assets/_Project/Scenes/Greybox.unity.meta"
 git status                      # confirm ONLY the scene (+ .meta) is staged — nothing else
 git commit -m "feat(cove): commit the baked Coddle Cove scene (--LOGIC-- root)"
@@ -238,7 +238,7 @@ git commit -m "feat(cove): commit the baked Coddle Cove scene (--LOGIC-- root)"
 #   File ▸ Save (Ctrl+S). Save often.
 
 # ===== STEP 4 (terminal) — COMMIT your art, push, open the PR =====
-cd "C:\Users\aphol\Claude\Projects\Hidden Harbours"
+# Run from the project root.
 git add "Assets/_Project/Scenes/Greybox.unity" "Assets/_Project/Scenes/Greybox.unity.meta"
 git status                      # confirm ONLY the scene (+ .meta) — see the note on NEW decor prefabs
 git commit -m "art(cove): hand-paint Coddle Cove terrain + decor"

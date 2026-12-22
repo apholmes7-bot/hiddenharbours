@@ -117,11 +117,13 @@ namespace HiddenHarbours.Tools.Editor
                 BuildOptions options = BuildOptions.DetailedBuildReport;
                 if (development) options |= BuildOptions.Development;
                 if (lz4hc) options |= BuildOptions.CompressWithLz4HC;
+                string playerDirectory = demo ? Path.Combine(output, "Player") : output;
+                Directory.CreateDirectory(playerDirectory);
                 BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {
                     scenes = scenes,
                     extraScriptingDefines = demo ? new[] { DemoBuild.ScriptingDefine } : Array.Empty<string>(),
-                    locationPathName = Path.Combine(output, product + ".exe"),
+                    locationPathName = Path.Combine(playerDirectory, product + ".exe"),
                     target = BuildTarget.StandaloneWindows64,
                     options = options
                 });
@@ -129,6 +131,8 @@ namespace HiddenHarbours.Tools.Editor
                 WriteReport(output, report, scenes);
                 if (report.summary.result != BuildResult.Succeeded)
                     throw new BuildFailedException("Player build failed: " + report.summary.result);
+                if (demo) BuildLoadingCard(output, product);
+                WriteCredits(output, demo);
                 File.WriteAllLines(Path.Combine(output, "build-info.txt"), new[]
                 {
                     "main-commit: " + mainCommit,
@@ -152,6 +156,63 @@ namespace HiddenHarbours.Tools.Editor
                 PlayerSettings.SetScriptingBackend(target, oldBackend);
             }
             Debug.Log("[player-build] Completed; product, company, version and backend restored.");
+        }
+
+        // The demo opens through a launcher one level above the Unity executable.
+        // Keep the same two files beside both entry points. A missing notice fails packaging.
+        public static void WriteCredits(string output, bool demo)
+        {
+            const string credits = "Credits.txt";
+            const string notices = "Third Party Notices.txt";
+            File.Copy(Path.Combine(Application.dataPath, "_Project/Resources", credits), Path.Combine(output, credits));
+            using (var writer = new StreamWriter(Path.Combine(output, notices), false, new UTF8Encoding(false)))
+            {
+                writer.WriteLine("Unity " + Application.unityVersion);
+                writer.WriteLine(File.ReadAllText(Path.Combine(EditorApplication.applicationContentsPath,
+                    "Resources", "legal.txt")));
+                writer.WriteLine("Unity package licences and notices (including development tools)");
+                var packages = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages();
+                if (!packages.Any(p => p.source == UnityEditor.PackageManager.PackageSource.Registry))
+                    throw new BuildFailedException("No registry packages available for third-party notices.");
+                foreach (var package in packages.OrderBy(p => p.name, StringComparer.Ordinal))
+                {
+                    string license = Path.Combine(package.resolvedPath, "LICENSE.md");
+                    // Engine modules without a separate licence are covered by the engine above.
+                    if (!File.Exists(license) && package.source == UnityEditor.PackageManager.PackageSource.BuiltIn)
+                        continue;
+                    writer.WriteLine();
+                    writer.WriteLine(package.name + " " + package.version);
+                    writer.WriteLine(File.ReadAllText(license));
+                    foreach (string path in Directory.EnumerateFiles(package.resolvedPath, "*.md")
+                                 .Where(p => Path.GetFileName(p).IndexOf("Notices", StringComparison.OrdinalIgnoreCase) >= 0)
+                                 .OrderBy(p => p, StringComparer.Ordinal))
+                        writer.WriteLine(File.ReadAllText(path));
+                }
+            }
+            if (!demo) return;
+            foreach (string file in new[] { credits, notices })
+                File.Copy(Path.Combine(output, file), Path.Combine(output, "Player", file));
+        }
+
+        // The Windows demo must show feedback before Unity even loads Mono. Compile
+        // the small desktop entry point with the Windows inbox .NET Framework tools.
+        static void BuildLoadingCard(string output, string product)
+        {
+            string compiler = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.Windows),
+                "Microsoft.NET", "Framework64", "v4.0.30319", "csc.exe");
+            string source = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "tools", "build", "DemoLoadingCard.cs"));
+            if (!File.Exists(compiler) || !File.Exists(source))
+                throw new BuildFailedException("Windows demo needs .NET Framework 4 csc and " + source);
+            string exe = Path.Combine(output, product + ".exe");
+            var start = new ProcessStartInfo(compiler,
+                $"/nologo /target:winexe /platform:x64 /optimize+ /out:\"{exe}\" \"{source}\"")
+            {
+                UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true
+            };
+            using var process = Process.Start(start);
+            string diagnostics = process.StandardOutput.ReadToEnd();
+            process.WaitForExit();
+            if (process.ExitCode != 0) throw new BuildFailedException(diagnostics);
         }
 
         static void EnsureCliffBake()

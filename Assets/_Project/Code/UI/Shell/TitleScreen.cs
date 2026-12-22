@@ -8,7 +8,7 @@ namespace HiddenHarbours.UI
 {
     /// <summary>
     /// The title page (M1 §7.8) — the first thing a tester sees, and the only door into the game.
-    /// Continue, New game, Quit; and the confirm that stands between an impatient click and somebody's
+    /// Continue, New game, Settings, Credits, Quit; and the confirm that stands between an impatient click and somebody's
     /// harbour.
     ///
     /// <para><b>It is a view, not the state.</b> <see cref="ShellFlow"/> owns the phase and stopped the
@@ -47,7 +47,9 @@ namespace HiddenHarbours.UI
         private const float MenuItemH    = 54f;
         private const float MenuStep     = 64f;
         private const float DetailX      = MarginX + MenuItemW + 28f;
-        private const float ConfirmBodyW = 660f;
+        // The confirmation replaces the menu, so its warning can use the detail column too.
+        private const float ConfirmBodyW = 1000f;
+        private const float ConfirmTopY = RuleY - 36f;
 
         // The footer line — the hint on the left, the build stamp on the right — sits clear of the lower
         // letterbox bar rather than on it. 4.2% of 720 is 30px of bar; the footer's 32px box ends 44px up.
@@ -57,7 +59,7 @@ namespace HiddenHarbours.UI
         private const float LetterboxFraction = 0.042f;
 
         private RectTransform _host;
-        private GameObject _menu;       // the three lines
+        private GameObject _menu;       // the menu column
         private GameObject _confirm;    // the New Game confirm, built lazily and toggled
 
         /// <summary>Open the page (reusing the one that is up, if any). Argument-free so any opener can
@@ -151,10 +153,10 @@ namespace HiddenHarbours.UI
             bool canContinue = ShellFlow.HasGameToContinue;
             float y = MenuTopY;
 
-            // Up to four lines, built in the order the player should walk them. Continue is offered only
+            // Up to five lines, built in the order the player should walk them. Continue is offered only
             // when there is something behind it — a first launch must not dangle a button that loads
             // nothing (and would silently mean "new game" if it were pressed).
-            var items = new Selectable[canContinue ? 4 : 3];
+            var items = new Selectable[canContinue ? 5 : 4];
             int n = 0;
 
             if (canContinue)
@@ -175,6 +177,9 @@ namespace HiddenHarbours.UI
 
             items[n++] = PaperUi.MakeMenuItem(column, "Settings", ShellStrings.Settings,
                                               MarginX, y, MenuItemW, MenuItemH, OnSettings);
+            y -= MenuStep;
+
+            items[n++] = CreditsSheet.MakeEntry(_host, column, MarginX, y, MenuItemW, MenuItemH);
             y -= MenuStep;
 
             items[n] = PaperUi.MakeMenuItem(column, "Quit", ShellStrings.Quit,
@@ -226,15 +231,15 @@ namespace HiddenHarbours.UI
             var column = (RectTransform)_confirm.transform;
 
             PaperUi.MakeText(column, ShellStrings.ConfirmNewGameTitle, 38, TextAnchor.UpperLeft,
-                             MarginX, MenuTopY, ConfirmBodyW, 50f, PaperUi.Chalk);
+                             MarginX, ConfirmTopY, ConfirmBodyW, 50f, PaperUi.Chalk);
             PaperUi.MakeText(column, ShellStrings.ConfirmNewGameBody, 24, TextAnchor.UpperLeft,
-                             MarginX, MenuTopY - 54f, ConfirmBodyW, 90f, PaperUi.ChalkFaint);
+                             MarginX, ConfirmTopY - 54f, ConfirmBodyW, 110f, PaperUi.ChalkFaint);
 
             // What is actually at stake, in the same words the menu used to describe it.
             PaperUi.MakeText(column, DescribeSavedGame(), 24, TextAnchor.UpperLeft,
-                             MarginX, MenuTopY - 150f, ConfirmBodyW, 34f, PaperUi.ChalkFaint);
+                             MarginX, ConfirmTopY - 168f, ConfirmBodyW, 34f, PaperUi.ChalkFaint);
 
-            float y = MenuTopY - 200f;
+            float y = ConfirmTopY - 212f;
             var keep = PaperUi.MakeMenuItem(column, "KeepGame", ShellStrings.ConfirmNewGameNo,
                                             MarginX, y, MenuItemW, MenuItemH, ShowMenu);
             var overwrite = PaperUi.MakeMenuItem(column, "Overwrite", ShellStrings.ConfirmNewGameYes,
