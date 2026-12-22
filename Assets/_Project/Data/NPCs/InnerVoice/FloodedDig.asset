@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: FloodedDig
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.InnerVoiceLineDef
   Id: innervoice.flooded_dig
-  Line: "Flats under. Rene might need a hand at the slip."
+  Line: "Rene might need a hand east at the slip."
   FloodedErrand: {fileID: 11400000, guid: 773be712ca0c47bf8fbb4850d9312b05, type: 2}
   Elsewhere: "Flats under. I could cast off the wharf."
   Voice: {fileID: 11400000, guid: 39c5f36a05544a3ca51529354d86a52a, type: 2}
   Trigger: 1
-  SubjectId: 
+  SubjectId:
   RegionId: region.st_peters
   WorldPosition: {x: -64, y: -3}
   RadiusMeters: 22

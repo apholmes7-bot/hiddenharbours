@@ -35,7 +35,7 @@ MonoBehaviour:
     LowWater: "Next low water, {0}."
     Breakfast: "Breakfast will be ready when you wake."
     BookTitle: "GINNY'S BOOK"
-    Saving: "{0} put by. Another {1} for Basil's dory."
+    Saving: "{0} put by. {1} more for Basil's dory."
     Enough: "{0} put by. Enough for Basil's dory."
     Launch: "She's ready to launch at the slip."
     InOut: "Today, {0} in and {1} out."
@@ -50,7 +50,7 @@ MonoBehaviour:
     AskLine: "Ask Basil what she needs. The neighbours can spare it. Hold {act} at the slip to mend her."
     Jobs:
     - Gift: {fileID: 11400000, guid: 786fa411457e4752b352be1ba61d069f, type: 2}
-      NextJob: "Patch the dory with a plank and nails."
+      NextJob: "Patch her with a plank and nails."
       AskLine: "Ask Odile at the Whelps cottage for a plank and nails. Hold {act} at the slip to patch her."
       WorkLine: "Bring the plank and nails to the slip. Hold {act} to patch the dory."
     - Gift: {fileID: 11400000, guid: b3e375a8771c48a39753cd2281e0b13c, type: 2}

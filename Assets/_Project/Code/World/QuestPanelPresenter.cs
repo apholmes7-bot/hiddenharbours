@@ -106,13 +106,18 @@ namespace HiddenHarbours.World
             if (sleep.Phase == SleepPhase.Choosing)
             {
                 var flags = new SaveFlagStore();
-                var opening = StoryGates.FirstLive(flags)?.Opening;
+                var gate = StoryGates.FirstLive(flags);
+                var opening = gate?.Opening;
                 if (opening?.Sale != null && opening.Sale.RegionId == GameServices.CurrentRegionId &&
                     GameServices.Wallet != null && GameServices.Clock != null && GameServices.Save?.Current != null)
                 {
                     _bookTitle = opening.BookTitle;
-                    entry = _book.Read(opening, GameServices.Save, flags, GameServices.Wallet.Money,
-                        GameServices.Clock.DayIndex, StoryGates.TaskNote(flags)?.Replace("{cast}", KeyNames.Space));
+                    int day = GameServices.Clock.DayIndex;
+                    var week = GameServices.IslandWeek.Read(GameServices.Save.Current, day);
+                    string goal = gate.AllHoldNote;
+                    if (week.MissingTextKeys.Count != 0 && gate.TryNote(week.MissingTextKeys[0], out var task))
+                        goal = task.TaskNote?.Replace("{cast}", KeyNames.Space);
+                    entry = _book.Read(opening, GameServices.Save, flags, GameServices.Wallet.Money, day, goal);
                     entry += BedtimeBook.Overnight(opening, GameServices.Save, GameServices.Clock.TotalSeconds,
                         sleep.WakeSeconds, GameServices.SecondsPerDay);
                 }
@@ -323,7 +328,7 @@ namespace HiddenHarbours.World
             // The leaf itself, then its printed furniture, then his hand on top of it.
             AddPiece(_noteRect, "Leaf", _stock, 0, 0, fit.WidthPx, fit.HeightPx, NotebookInk.Paper);
 
-            int textX = NotebookKit.PadL + NotebookKit.CursorLane;
+            int textX = NotebookKit.PadL + NotebookKit.CursorLane + (_bedtime != null ? NotebookKit.BoxLane : 0);
             int textW = NotebookKit.CellWidth * fit.Cols - 1;
 
             // The head letters which page this came off — the same stub the book's fore-edge shows, so
@@ -340,8 +345,9 @@ namespace HiddenHarbours.World
 
                 // Every ruled line is printed whether or not anything sits on it — it is stock, not
                 // decoration that follows the text (the book's own rule).
-                AddPiece(_noteRect, "Rule", null, NotebookKit.RuleInset, rowY + NotebookKit.RuleRow,
-                         fit.WidthPx - 2 * NotebookKit.RuleInset, 1, NotebookInk.Rule);
+                if (_bedtime == null || _stock == null)
+                    AddPiece(_noteRect, "Rule", null, NotebookKit.RuleInset, rowY + NotebookKit.RuleRow,
+                             fit.WidthPx - 2 * NotebookKit.RuleInset, 1, NotebookInk.Rule);
 
                 if (r >= rows.Count) continue;
 

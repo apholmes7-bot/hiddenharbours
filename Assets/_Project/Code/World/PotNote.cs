@@ -11,11 +11,12 @@ namespace HiddenHarbours.World
         bool _ready;
         string _text;
 
-        public static string Stamp(double time, double day, bool roundUp = false)
+        public static string Stamp(double time, double day, bool roundUp = false, bool nearest = false)
         {
             double minutes = time / day * (24 * 60);
-            long whole = (long)(roundUp ? Math.Ceiling(minutes) : Math.Floor(minutes));
-            var weekday = (Weekday)(whole / (24 * 60) % 7);
+            long whole = (long)(roundUp ? Math.Ceiling(minutes - 1e-9) : nearest ? Math.Round(minutes) : Math.Floor(minutes + 1e-9));
+            int week = GameServices.Config != null ? GameServices.Config.DaysPerWeek : (int)Weekday.Sunday + 1;
+            var weekday = (Weekday)(whole / (24 * 60) % week);
             return $"{weekday.ToString().Substring(0, 3)} {whole / 60 % 24:00}:{whole % 60:00}";
         }
 
@@ -27,7 +28,7 @@ namespace HiddenHarbours.World
                 if (deal == null || !(job.Pot is IPotTiming pot) || !save.GetFlag(deal.PotsGivenFlag)) continue;
                 var data = save.Current;
                 int owned = PotLocker.OwnedCount(data, pot.PotId);
-                if (owned <= 0) continue;
+                if (owned <= 0 || deal.Pots == null || deal.Pots.Length == 0) continue;
                 int free = Math.Min(owned - PotLocker.DeployedCount(data, pot.PotId), deal.Pots[0].Count);
                 double first = double.PositiveInfinity;
                 foreach (var row in data.PlacedTraps)

@@ -34,7 +34,7 @@ namespace HiddenHarbours.World
         {
             double? low = GameServices.NextLow?.Invoke(now);
             string extra = low.HasValue
-                ? "\n" + string.Format(opening.LowWater, PotNote.Stamp(low.Value, day)) : "";
+                ? "\n" + string.Format(opening.LowWater, PotNote.Stamp(low.Value, day, nearest: true)) : "";
             if (GameServices.Cooking.IsCooking(opening.Stove, out var meal) && meal.ReadyAt <= wake &&
                 meal.Recipe != null && GameServices.Food.Check(meal.Recipe.OutputId, out _) == EatRefusal.None)
                 extra += "\n" + opening.Breakfast;
