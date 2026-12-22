@@ -176,6 +176,27 @@ namespace HiddenHarbours.Tests.PlayMode
         // ---- boot ---------------------------------------------------------------------------
 
         [UnityTest]
+        public IEnumerator LoadingCover_NamesTheGameUntilTravelCompletes()
+        {
+            RegionFadeOverlay.Install();
+            EventBus.Publish(new RegionTravelCover(true));
+            try
+            {
+                yield return null;
+                var caption = Object.FindObjectsByType<Text>()
+                    .FirstOrDefault(t => t.isActiveAndEnabled && t.text == ShellStrings.Loading);
+                Assert.IsNotNull(caption);
+                StringAssert.Contains(ShellStrings.GameTitle, caption.text);
+                Assert.AreEqual(1f, caption.color.a);
+            }
+            finally { EventBus.Publish(new RegionTravelCover(false)); }
+            yield return new WaitForSecondsRealtime(RegionFade.DefaultFadeSeconds);
+            yield return null;
+            Assert.IsFalse(Object.FindObjectsByType<Text>()
+                .Any(t => t.isActiveAndEnabled && t.text == ShellStrings.Loading));
+        }
+
+        [UnityTest]
         public IEnumerator Boot_ParksAtTheTitle_WithTheWorldStoppedAndTheSaveUnapplied()
         {
             GivenSave(existing: true);
