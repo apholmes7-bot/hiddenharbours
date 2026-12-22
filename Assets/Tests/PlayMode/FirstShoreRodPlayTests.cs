@@ -19,6 +19,7 @@ namespace HiddenHarbours.Tests.PlayMode
     public class FirstShoreRodPlayTests
     {
         private string _originalSave;
+        private bool _registryWasEmpty;
 
         private static void Move(Vector2 point)
         {
@@ -73,6 +74,12 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest, Timeout(600000)]
         public IEnumerator FirstDayAtTheWharf()
         {
+            // BeforeSceneLoad runs once per PlayMode session. Earlier fixtures can clear the
+            // registry, so publish the same shipped species the game loads before St Peters.
+            _registryWasEmpty = FishSpeciesRegistry.Count == 0;
+            var species = Resources.Load<FishSpeciesLibrary>(FishSpeciesRegistrar.ResourcesPath);
+            Assert.IsNotNull(species, "The wharf needs the shipped fish species library.");
+            species.RegisterAll();
             LogAssert.ignoreFailingMessages = true;
             yield return Support.SceneSettle.Load("StPeters", LoadSceneMode.Single);
             for (int i = 0; i < 8; i++) yield return null;
@@ -117,7 +124,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(SlipDoryStory.WithholdsPlayersBoat(save));
             Assert.IsFalse(PlayerGear.CanRodFish());
             Assert.IsTrue(fishing.HasSomethingOnTheHook);
-            Assert.IsTrue(FishSpeciesRegistry.Has("fish.mackerel"));
+            Assert.IsTrue(FishSpeciesRegistry.Has("fish.mackerel"), "The wharf must resolve mackerel by id.");
             Assert.Greater(G.PlayerHold.CapacityUnits, 0);
 
             var building = new object();
@@ -251,6 +258,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return Support.SceneSettle.Unload(island);
             }
             G.Reset();
+            if (_registryWasEmpty) FishSpeciesRegistry.Reset();
             LogAssert.ignoreFailingMessages = false;
         }
     }
