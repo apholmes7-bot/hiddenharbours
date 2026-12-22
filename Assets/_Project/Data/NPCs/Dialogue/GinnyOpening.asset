@@ -14,27 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.DialogueDef
   Id: dialogue.ginny_first
   FirstLines:
-  - 'Oh, child — you made it out to the island. Your uncle Ned thought the world of
-    you, you know.'
-  - 'He''s gone to the deep now, rest him. He left you his cottage and his memory —
-    but the old dory of his is past mending, and there''s no boat handed to you here.'
-  - 'No matter. We earn our way on this coast. When the big tide drops, the flats out
-    front bare — get the shovel and dig CLAMS where you see the two little squirts.'
-  - 'Then the sandbar to Nine Mile Creek opens up, dry enough to walk. Go before the flood
-    seals it, mind — dawdle and you''re stuck till the next low.'
-  - 'In Nine Mile Creek, sell your clams, buy a COD LICENCE and a ROD, and save. There''s a
-    damaged dory for sale at the shipwright — buy her, pay to put her right, and she''s
-    truly yours.'
-  - 'Then sail her home to Coddle Cove. That''s where your harbour starts. Off you go,
-    now — the tide won''t wait on us.'
+  - 'Oh, child — you made it out to the island. Your uncle Ned thought the world of you, you know.'
+  - 'He''s gone to the deep now, rest him. He left you his cottage and his memory — but the old dory of his is past mending, and there''s no boat handed to you here.'
+  - 'No matter. We earn our way on this coast. LeBlanc''s sells the shellfish licence, and there''s a shovel by the mailbox.'
+  - 'When the flats bare, look for two little squirts. That''s a clam. Marguerite buys them at the store.'
+  - 'Basil''s old dory down at the slip? There''s a boat worth mending, child.'
   RepeatLines:
-  - 'Back already? Good. Watch the tide — clams on the flats at low water, then the
-    bar to Nine Mile Creek.'
-  - 'Sell, licence, rod, then buy and mend that dory. Earn her, and she''ll be yours
-    for good.'
+  - 'Back already? Good. I''ve the kettle on.'
+  UntilLicenceId: license.clam
   ConditionalFlag: ginny_fronted_clam_fee
   ConditionalLines:
-  - 'And your CLAM LICENCE — I''ve put the fee in your hand, so walk up to the store
-    and sign for it yourself. It''s your name that has to go on the paper, not mine.'
-  - 'It''s not a gift, mind. It goes in the book at the counter, and that book keeps
-    better than I do. Square it with me when the flats start paying you.'
+  - 'I''ve put the fee in your hand, child. Sign for your shellfish licence at LeBlanc''s. It''s your name goes on the paper.'

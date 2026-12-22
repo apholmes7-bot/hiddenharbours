@@ -213,10 +213,10 @@ namespace HiddenHarbours.Tests.EditMode
         public void ShippedExceptionsAreExplicitAndCanOnlyShrink()
         {
             // The initial audit found eleven authored lines. This ceiling must fall as those lines are corrected.
-            const int InitialOffendingLineCount = 11;
+            const int LegacyTaskCount = 4;
             var asset = JsonUtility.FromJson<FirstWeekTextGuard.ExceptionAsset>(File.ReadAllText(FirstWeekTextCorpus.ExceptionsPath));
             Assert.That(asset.Comment, Is.Not.Null.And.Not.Empty);
-            Assert.That(asset.Lines.Length, Is.LessThanOrEqualTo(InitialOffendingLineCount));
+            Assert.That(asset.Lines.Length, Is.LessThanOrEqualTo(LegacyTaskCount));
             Assert.That(asset.Lines.Select(e => e.Key).Distinct().Count(), Is.EqualTo(asset.Lines.Length));
             Assert.That(asset.Lines.All(e => !string.IsNullOrWhiteSpace(e.Reason)), Is.True);
         }

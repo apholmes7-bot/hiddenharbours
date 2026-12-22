@@ -4,38 +4,8 @@ using HiddenHarbours.Core;
 namespace HiddenHarbours.World
 {
     /// <summary>
-    /// Light onboarding — the St Peters BUY-AND-REPAIR opening (canon §5.8). A single gentle hint line
-    /// points the player through the new earned-dory arc, one beat at a time, then bows out:
-    /// <list type="number">
-    ///   <item>meet Aunt Ginny (she teaches the loop),</item>
-    ///   <item>dig CLAMS on the bared low-water flats,</item>
-    ///   <item>walk the sandbar to Nine Mile Creek + buy a COD LICENCE,</item>
-    ///   <item>buy a ROD,</item>
-    ///   <item>save and BUY the damaged dory at the shipwright,</item>
-    ///   <item>pay to REPAIR her,</item>
-    ///   <item>sail her home to Coddle Cove.</item>
-    /// </list>
-    /// The dory is <b>earned, never inherited</b> (P4). Which step you're on is DERIVED from what the
-    /// save holds (<see cref="OnboardingProgress"/>: the opening flags, the cod licence by its Def id,
-    /// the owned rod, the repaired dory), so a new game, a Continue and a reload show the same line for
-    /// the same state. The Core signals — <see cref="FishCaught"/> (the clam dig), <see cref="LicensePurchased"/>,
-    /// <see cref="GearPurchased"/>, <see cref="BoatPurchased"/>, <see cref="BoatRepaired"/> — are still
-    /// heard, for the session's own sake (a rig with no save service must still walk the steps) and to
-    /// record the two beats that leave nothing behind to read. It never references another module's
-    /// types (cross-module talk via Core/EventBus).
-    ///
-    /// Persistence: the loop closes when the dory is REPAIRED (the climactic earned-and-seaworthy beat),
-    /// which sets <c>onboarded</c> via <see cref="OnboardingFlags"/> (save-backed); the closing line then
-    /// nudges the player to sail home. On a later run the flag is already set, so the hint never shows
-    /// again — the opening doesn't nag returning players. Deliberately minimal: no quests, no routines
-    /// (that's M2), just one self-dismissing nudge.
-    ///
-    /// <para><b>⭐ It stopped DRAWING on 2026-08-22 (the owner's diegetic ruling).</b> The step logic
-    /// below is untouched — it is still the one thing that knows which beat the player is on, and the
-    /// lines are still <see cref="WorldStrings"/>'s. What went is the bottom-centre banner of white
-    /// outlined text this file used to build for itself: the nudge is now drawn by
-    /// <see cref="QuestPanelPresenter"/> as a leaf off her notebook, pinned lower-right. One source,
-    /// one voice, and the director is left holding nothing but the decision.</para>
+    /// The island week owns its note from the first meeting through Ginny's word. Other
+    /// openings retain the original onboarding sequence. QuestPanelPresenter draws both.
     /// </summary>
     public sealed class OnboardingDirector : MonoBehaviour
     {
@@ -71,7 +41,10 @@ namespace HiddenHarbours.World
         // The story gate's note, once the opening has gone quiet. Reading the facts allocates, so the
         // note is kept and read again only when something that could change it has happened: a catch,
         // a sale, a licence, a repair, a load, or a new day.
+        private string _template;
+        private string _expanded;
         private string _gateNote;
+        private bool _potsGiven;
         private bool _gateNoteStale = true;
         private int _gateNoteDay = int.MinValue;
 
@@ -117,7 +90,15 @@ namespace HiddenHarbours.World
         {
             if (_panel == null) return;
 
-            // Once the loop's done (dory repaired), nudge "sail her home" briefly, then go quiet for good.
+            // The island route takes precedence even on the frame the launch signal arrives.
+            // After the word there is no more checklist, including on a demo Continue.
+            if (Flags.Get(OnboardingFlags.FirstWeekKey) || DemoBuild.Enabled)
+            {
+                StoryGateDef gate = StoryGates.FirstLive(FlagStore);
+                SetHint(IslandNote(gate));
+                return;
+            }
+
             OnboardingStep step = CurrentStep;
             if (step == OnboardingStep.Done)
             {
@@ -164,6 +145,24 @@ namespace HiddenHarbours.World
                 boughtDory: boughtDory,
                 doryRepaired: saved.DoryRepaired,
                 onboarded: saved.Onboarded);
+        }
+
+        private string IslandNote(StoryGateDef gate)
+        {
+            if (gate == null) return null;
+            IslandOpening opening = gate.Opening;
+            if (opening?.Run == null) return GateNote();
+            OnboardingFacts facts = Facts();
+            // Later purchases imply a dig in the original route. Here a sale has its own fact.
+            bool caught = Flags.LandedCatch || _landedCatch || GameServices.Save?.Current?.BucketCatch?.Count > 0;
+            string line = opening.Next(in facts, GameServices.Save?.Current, FlagStore, caught) ?? GateNote();
+            if (line != _template)
+            {
+                _template = line;
+                _expanded = line?.Replace("{act}", KeyNames.Interact).Replace("{tide}", KeyNames.TideTable)
+                                 .Replace("{cast}", KeyNames.Space);
+            }
+            return _expanded;
         }
 
         // ---- signals ------------------------------------------------------------------------
@@ -217,6 +216,7 @@ namespace HiddenHarbours.World
         /// before it. The save just restored is the whole truth from here.</summary>
         public void OnGameLoaded(GameLoaded e)
         {
+            _doneTimer = 0f;
             _landedCatch = false;
             _hasCodLicence = false;
             _hasRod = false;
@@ -234,12 +234,15 @@ namespace HiddenHarbours.World
         /// </summary>
         public string GateNote()
         {
-            if (StoryGates.FirstLive(FlagStore) == null) return null;
+            StoryGateDef gate = StoryGates.FirstLive(FlagStore);
+            if (gate == null) return null;
+            bool potsGiven = Flags.Get(gate.Opening?.PotsGivenFlag);
 
             IGameClock clock = GameServices.Clock;
             int day = clock != null ? clock.DayIndex : 0;
-            if (_gateNoteStale || day != _gateNoteDay)
+            if (_gateNoteStale || day != _gateNoteDay || potsGiven != _potsGiven)
             {
+                _potsGiven = potsGiven;
                 _gateNote = StoryGates.TaskNote(FlagStore);
                 _gateNoteStale = false;
                 _gateNoteDay = day;

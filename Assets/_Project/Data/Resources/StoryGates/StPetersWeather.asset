@@ -20,8 +20,8 @@ MonoBehaviour:
   ProgressId: island_week.st_peters
   FromHour: 17
   ToHour: 4.5
-  OutsideHoursLine: "Come by this evening, child. We'll talk then."
-  AllHoldNote: See Ginny at her cottage this evening.
+  OutsideHoursLine: "You put that dory right yourself, child. Come by this evening. We'll talk then."
+  AllHoldNote: See Ginny at her cottage from 5 pm to 4:30 am.
   LiveWhileFlag: st_peters.first_week
   SetsFlag: st_peters.ginny_word_completed
   MorningSetsFlag: st_peters.weather_turned
@@ -29,19 +29,42 @@ MonoBehaviour:
   DemoAfterLine: "There's plenty of fishing here yet, child. Come home for supper."
   PendingUntilFlag: st_peters.weather_turned
   PendingDialogue: {fileID: 11400000, guid: c3f82c125c08472993659b3219517dde, type: 2}
+  Opening:
+    ShellfishLicenceId: license.clam
+    ShellfishLine: "Get the Shellfish Licence from Marguerite at LeBlanc's. Ginny fronted the fee."
+    DigLine: "Check {tide} for low tide. Dig at two squirts on the flats with the shovel from the mailbox."
+    SellLine: "Sell your clams to Marguerite at LeBlanc's."
+    CodLine: "Save for a cod licence at LeBlanc's. Marguerite buys clams."
+    RodLine: "Save for Basil's dory at the slip. LeBlanc's sells rods, or use the one by the pier."
+    BuyLine: "Save up for Basil's dory. Buy her at the island slip."
+    Run: {fileID: 11400000, guid: 2369bba327ad4a4d98a098d29765d994, type: 2}
+    AskLine: "Ask Basil what she needs. The neighbours can spare it. Hold {act} at the slip to mend her."
+    Jobs:
+    - Gift: {fileID: 11400000, guid: 786fa411457e4752b352be1ba61d069f, type: 2}
+      AskLine: "Ask Odile at the Whelps cottage for a plank and nails. Hold {act} at the slip to patch her."
+      WorkLine: "Bring the plank and nails to the slip. Hold {act} to patch the dory."
+    - Gift: {fileID: 11400000, guid: b3e375a8771c48a39753cd2281e0b13c, type: 2}
+      AskLine: "Ask Rose on her step at the red saltbox at 7 am for oakum. Hold {act} at the slip to caulk."
+      WorkLine: "Bring the oakum to the slip. Hold {act} to caulk the seam."
+    - Gift: {fileID: 11400000, guid: 33d0ad19f52d45de8a9f77789c8e623a, type: 2}
+      AskLine: "Ask Alban at the light for paint. Hold {act} at the slip to paint the dory."
+      WorkLine: "Bring the paint to the slip. Hold {act} to paint the dory."
+    LaunchLine: "She's sound. Press {act} at the slip to launch her."
+    PotsGivenFlag: st_peters.basil_lobster_pots_given
+    BandLine: "Hear the band at the tavern at 9:30 each night. See Ginny on day seven."
   Notes:
   - TextKey: tasks.st_peters.mend_dory
     TaskNote: Mend the dory at the island slip.
-    SpokenHint: "Finish putting that dory right, child. We're in no hurry off this island."
+    SpokenHint: "There's good timber in that dory at the slip, child."
   - TextKey: tasks.st_peters.cod_licence
-    TaskNote: Get a cod licence on St Peters.
+    TaskNote: Buy a cod licence at LeBlanc's.
     SpokenHint: "Get your cod licence sorted, child. Then you can keep a cod for your trouble."
   - TextKey: tasks.st_peters.fish_from_dory
-    TaskNote: Catch and keep a fish from the dory.
+    TaskNote: Take a rod aboard at the pier head. Hold {cast} and flick to cast. Keep a fish from the dory.
     SpokenHint: "Have a fish from that dory you can keep, child. You'll know her better for it."
   - TextKey: tasks.st_peters.sell_shellfish
     TaskNote: Carry shellfish to the island store and sell them.
     SpokenHint: "Sell a clam at the store, child. You'll need your shellfish licence to keep one."
   - TextKey: tasks.st_peters.first_week
-    TaskNote: Settle into island life until day seven.
-    SpokenHint: "Stay a little yet, child. There's time to learn this shore before you take on the next."
+    TaskNote: Ask Basil for work after his forecast. Tavern band at 9:30 pm. See Ginny on day seven.
+    SpokenHint: "There's music at the tavern of a night. Come see me on the seventh evening, child."

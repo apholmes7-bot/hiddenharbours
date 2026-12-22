@@ -18,13 +18,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5b26b6a8c5154f86b2ea4b17e2511e1f, type: 2}
   Lines:
   - SpeakerIndex: 0
-    Text: That dory's still sat up at the yard across the bar.
+    Text: Ever mend a dory down at the slip?
     Voice: {fileID: 0}
   - SpeakerIndex: 1
-    Text: She'll want somebody with the patience for her.
+    Text: Takes patience, that.
     Voice: {fileID: 0}
   - SpeakerIndex: 0
-    Text: And the money for her.
+    Text: And a deal of paint.
     Voice: {fileID: 0}
   - SpeakerIndex: 1
     Text: That too.

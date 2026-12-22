@@ -98,6 +98,9 @@ namespace HiddenHarbours.World
         {
             if (!IsLive(gate, flags)) return null;
             if (facts.AllHold) return string.IsNullOrWhiteSpace(gate.AllHoldNote) ? null : gate.AllHoldNote;
+            if (facts.Held == (IslandWeekFact.All & ~IslandWeekFact.DayReached) &&
+                !string.IsNullOrEmpty(gate.Opening?.PotsGivenFlag) && flags.Get(gate.Opening.PotsGivenFlag))
+                return gate.Opening.BandLine;
             return TryFirstMissing(gate, in facts, out StoryGateNote note) && !string.IsNullOrWhiteSpace(note.TaskNote)
                 ? note.TaskNote
                 : null;

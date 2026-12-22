@@ -582,7 +582,10 @@ namespace HiddenHarbours.World
             var all = new string[own.Length + gate.Lines.Length];
             System.Array.Copy(own, all, own.Length);
             System.Array.Copy(gate.Lines, 0, all, own.Length, gate.Lines.Length);
-            Speak(it, all, DialogueOptionPicker.RowsFor(npc.Dialogue.Options), npc.Dialogue.Id,
+            // A reminder from the islander must not hide the supply questions she can answer.
+            var rows = SupplyRunTalk.WithRows(npc.Id, DialogueOptionPicker.RowsFor(npc.Dialogue.Options),
+                                              GameServices.Save, _flagStore, () => GameServices.BagHands);
+            Speak(it, all, rows, npc.Dialogue.Id,
                   () => { if (!string.IsNullOrEmpty(flag)) _flags.Set(flag, true); });
             return true;
         }

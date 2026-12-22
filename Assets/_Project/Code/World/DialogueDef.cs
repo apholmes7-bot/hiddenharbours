@@ -48,6 +48,9 @@ namespace HiddenHarbours.World
                  "Empty = no condition, and the lines below never play.")]
         public string ConditionalFlag = "";
 
+        [Tooltip("Stop giving this reminder once this licence is held. Empty keeps the flag-only condition.")]
+        public string UntilLicenceId = "";
+
         [Tooltip("Lines APPENDED to whichever pool plays (first or repeat), but only while " +
                  "ConditionalFlag is set — so the speaker acknowledges what has actually happened to " +
                  "this player, and says nothing about it before it has.")]
@@ -110,6 +113,8 @@ namespace HiddenHarbours.World
         /// than a line that is missing.
         /// </summary>
         public bool ConditionMet(IFlagStore flags)
-            => !string.IsNullOrEmpty(ConditionalFlag) && flags != null && flags.Get(ConditionalFlag);
+            => !string.IsNullOrEmpty(ConditionalFlag) && flags != null && flags.Get(ConditionalFlag)
+               && (string.IsNullOrEmpty(UntilLicenceId) ||
+                   Core.GameServices.Save?.Current?.OwnedLicenses?.Contains(UntilLicenceId) != true);
     }
 }
