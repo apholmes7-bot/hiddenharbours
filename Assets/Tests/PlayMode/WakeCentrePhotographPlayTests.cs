@@ -1384,12 +1384,13 @@ namespace HiddenHarbours.Tests.PlayMode
         const float LiftPatchNccFloor = 0.5f;
 
         /// <summary>How many of the along-track samples must be MEASURABLE before the profile is called a
-        /// profile. ⚠ This was 12 of 25 and is 8, because honest skipping removes samples that used to be
+        /// profile. ⚠ Require at least twice the original eight measurable patches. Honest skipping removes samples once
         /// counted: a patch the lift left byte-identical is now reported unmeasurable instead of as
         /// "0.0000 m, ncc 1.000" (see ElevationMetresAt), and on the cape six consecutive samples in the
         /// middle of the field are exactly that. The dropped samples are listed in the measurement rows and
         /// the band they sit in is a finding in its own right, NOT a licence to lower this again.</summary>
-        const int AlongMeasurableFloor = 8;
+        const int SamplesPerWavelength = 24;
+        const int AlongMeasurableFloor = 16;
 
         /// <summary>And the three shape bars, named ONCE because two arms are judged by them: the honest
         /// lift must clear all three, and the sabotage arm — the same train with its heading reversed —
@@ -1688,7 +1689,11 @@ namespace HiddenHarbours.Tests.PlayMode
             var marks = new List<(Vector2 world, Color32 colour)>();
 
             var along = new List<(float astern, float lateral)>();
-            for (int i = 0; i <= 24; i++) along.Add((i * lambda / 12f, 0f));
+            // Retain every original probe, including the transom where a patch can straddle
+            // stationary hull pixels. Also measure halfway between each pair so a single
+            // ambiguous edge match cannot dominate the two-wavelength profile.
+            for (int i = 0; i <= 2 * SamplesPerWavelength; i++)
+                along.Add((i * lambda / SamplesPerWavelength, 0f));
             List<LiftSample> alongL = MeasureLift(subject, "ALONG the track, lateral 0, arm L", l, z,
                                                  rootXY, heading, amp, lambda, halfBeam, LiftDecayMetres,
                                                  along, marks, new Color32(80, 200, 255, 255));
@@ -1750,6 +1755,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 "floor, or the two plates byte-identical there. That is too few to call a profile, and it " +
                 "is a finding about this plate's texture and geometry rather than about the sea. The rows " +
                 "above name every skipped point and why.");
+            Assert.GreaterOrEqual(Measurable(alongP), AlongMeasurableFloor, "Too few measurable patches at the shipped dial.");
+            Assert.Greater(Pearson(alongP), ProfileCorrelationFloor, "The shipped dial must follow the predicted train too.");
             Assert.Greater(r, ProfileCorrelationFloor,
                 $"{subject}: the measured elevation profile and the C# twin's prediction correlate at " +
                 $"r = {r:0.000} over {nAlong} samples. The water moves, but not as the hull's own Kelvin " +

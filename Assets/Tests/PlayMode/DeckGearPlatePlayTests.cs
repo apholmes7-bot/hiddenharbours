@@ -8,6 +8,7 @@ using HiddenHarbours.App;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Fishing;
+using HiddenHarbours.Economy;
 using HiddenHarbours.Player;
 
 namespace HiddenHarbours.Tests.PlayMode
@@ -29,6 +30,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private const float CropWidthMeters = 13f, CropHeightMeters = 9f;
 
         private WharfNightStage _stage;
+        private LicenseService _plateLicenses;
         private bool _autoBindWas, _registryWasEmpty;
         private NpcPotDayDef _def;
         private float _departWas;
@@ -38,6 +40,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            if (_plateLicenses != null) Object.Destroy(_plateLicenses.gameObject);
             if (_def != null)
             {
                 _def.DepartHour = _departWas;
@@ -128,8 +131,17 @@ namespace HiddenHarbours.Tests.PlayMode
             // ⚠️ Her keepers are filtered by the PLAYER's licences (DeckPot -> UnlicensedCatch.MustReleaseHauled), so
             // with none every lobster she hauls goes back and no crate ever stands on her deck. The run's own save
             // (never the player's, asserted above) is given the lobster licence so her crates fill.
+            // Stage teardown resets the service registry. AfterSceneLoad bootstraps only
+            // once per run, so re-register the surviving component or supply a local one.
+            if (GameServices.Licenses == null)
+            {
+                var licenses = Object.FindFirstObjectByType<LicenseService>();
+                if (licenses != null) licenses.Register();
+                else _plateLicenses = new GameObject("[Deck gear licences]").AddComponent<LicenseService>();
+            }
             Assert.IsNotNull(GameServices.Licenses, "no licence service in the scene");
             GameServices.Licenses.Grant(LobsterLicenceId);
+            Assert.IsTrue(GameServices.Licenses.IsLicensed(LobsterLicenceId));
 
             // A day in her season with keepers in her crates by the last pot: her crates only stand on deck
             // once they hold one. The season is the clock's, read at that day.

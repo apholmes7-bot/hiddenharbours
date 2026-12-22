@@ -171,8 +171,11 @@ namespace HiddenHarbours.Tests.PlayMode
             var start=anchors[0]-Vector2.right*36f;
             var she=Spawn("v24-ramp",hull,visual,false,new Leg("ramp",90f,0f),start);
             she.Boat.enabled=false; she.Rb.simulated=false;
-            var probe=she.Go.AddComponent<V24RenderedSternProbe>(); probe.Configure(she.Boat);
+            // A stationary rigidbody in the tidal stream makes way astern while the camera
+            // settles. Start at rest relative to the water, like the end of the ramp.
+            she.Rb.linearVelocity = GameServices.Environment.Sample().CurrentVector;
             yield return FrameOn(she.Go.transform,new Bounds(anchors[0],new Vector3(115f,80f,0f)));
+            var probe=she.Go.AddComponent<V24RenderedSternProbe>(); probe.Configure(she.Boat);
             Time.timeScale=1f;
             for(int frame=1;frame<=720;frame++)
             {
@@ -316,6 +319,7 @@ namespace HiddenHarbours.Tests.PlayMode
         static void V24AssertTheWaterDrawsHerFoamOnHerTrack(V24RenderedSternProbe probe, string what)
         {
             string data = $"{what}: {probe.Summary()}";
+            Assert.Greater(probe.Deposits, 0, "No actual trail capsule was measured. " + data);
             Assert.Greater(probe.Samples, 0, "The probe measured no frame. " + data);
             Assert.LessOrEqual(probe.MaxPoseError, AttachmentToleranceMetres,
                 "The wake pose's stern must be the stern the mesh draws. " + data);
@@ -357,11 +361,20 @@ namespace HiddenHarbours.Tests.PlayMode
             Time.timeScale=1f;
             var opening=Object.FindAnyObjectByType<ArrivalOpening>();
             Assert.IsNotNull(opening,"Authored StPeters opening missing");
-            if(opening.Boat==null)
+            if(opening.Boat==null && !opening.WaitingForSea)
             {
                 typeof(ArrivalOpening).GetField("_alwaysRunInEditor",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(opening,true);
                 Assert.IsTrue(opening.TryBegin(),"Authored intro could not start");
             }
+            // The sea leg runs on a temporary opening. Wait for the original to resume
+            // at home with the replacement hull and the route through the scripted turns.
+            double deadline = Time.realtimeSinceStartupAsDouble + 240d;
+            while (opening != null && opening.Boat == null)
+            {
+                Assert.Less(Time.realtimeSinceStartupAsDouble, deadline, "The Cape never returned from the sea hop.");
+                yield return null;
+            }
+            Assert.IsTrue(opening != null && !opening.IsAtSea, "The St Peters opening was lost during the hop.");
             var boat=opening.Boat;
             var probe=boat.gameObject.AddComponent<V24RenderedSternProbe>();
             probe.Configure(boat);
@@ -534,7 +547,8 @@ namespace HiddenHarbours.Tests.PlayMode
             MaxPoseError=Mathf.Max(MaxPoseError,Vector2.Distance(oracle,pose.DrawnStern));
             // The deposit laid THIS frame when there is one; otherwise the point it would be laid at.
             Vector2 born;
-            if(_injector.TryTakeInjection(out FoamInjection injection)) { born=injection.To; Deposits++; }
+            // Contact frames still check where the stern would emit, just like frames without a deposit.
+            if(_injector.TryTakeInjection(out FoamInjection injection) && !_injector.PendingIsContact) { born=injection.To; Deposits++; }
             else born=_injector.EmissionStern;
             float swell=WakeCentrePhotographPlayTests.V24WaterSwellLift(born);
             WakeCentrePhotographPlayTests.V24WaterWakeLift(born,born,_liftAmplitude,_liftDecay,out float own,out float others);

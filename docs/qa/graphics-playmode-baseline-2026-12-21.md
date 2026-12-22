@@ -2,7 +2,9 @@
 
 Main efa93fb9d023de5e129d9a1a788c2df6792b0c0f, Unity 6000.5.0f1, RTX 4060, Direct3D 12. No opt-in flags.
 
-**1,791 cases in 386 classes** across 17 completed batches including Audio. 1,609 passed, 45 failed and 137 skipped. The five reported cases also ran in a separate batch. The other 41 failures ran again by class in fresh editors. Of the 45 suite failures, 19 passed on retry and 26 failed again. One additional failure appeared only in the separate five-case batch.
+**1,788 default cases in 384 classes** across 17 completed batches including Audio. 1,607 passed, 44 failed and 137 skipped. The five reported cases also ran in a separate batch. The other 40 failures ran again by class in fresh editors. Of the 44 suite failures, 19 passed on retry and 25 failed again. One additional failure appeared only in the separate five-case batch.
+
+The class filters also activated three NUnit Explicit cases inadvertently. CliffFaceMixPlatesPlayTests and CliffRoughEdgesPlatesPlayTests passed one each. WalkerFittingPlayTests.HousingRaster_SignedReadBeforeTheOneCorrection failed twice. The totals above exclude these three. Its historical failure is retained below for clarity.
 
 The table is the pre-fix record. Flaky includes order sensitivity. A provisional game fault is a repeatable symptom whose in-game cause has yet to be isolated.
 
@@ -12,13 +14,13 @@ The table is the pre-fix record. Flaky includes order sensitivity. A provisional
 | 2 | `AshoreFigurePlatePlayTests.Ashore_UnderTheHeadLamp_StPetersNight` | Failed / Failed | Game fault (provisional) — overlay or shadow pixels outside the figure. |
 | 3 | `AshoreFigurePlatePlayTests.Switch_BehindAYardFence_OffThenOn_StPetersNoon` | Failed / Passed | Flaky — passed on isolated retry. |
 | 4 | `BoatLoadFeelPlayTests.ALadenBoat_IsSlowerSteadierAndSitsLower` | Failed / Passed | Flaky — passed on isolated retry. |
-| 5 | `BuoyWaterlinePlatePlayTests.TheWaterlineWrapsEveryFloatAtRestInATroughAndOnACrest` | Failed / Failed | Game fault (provisional) — arc comparison changes pixels above the line. |
+| 5 | `BuoyWaterlinePlatePlayTests.TheWaterlineWrapsEveryFloatAtRestInATroughAndOnACrest` | Failed / Failed | Outdated test — unprimed camera target changes pixels above the line, including with the arc off. |
 | 6 | `CliffPxLookPlatePlayTests.NineMileCreek_TheEastRamp_AtNoonAndGoldenHour` | Failed / Failed | Outdated test — Nine Mile Creek has ledge cliffs instead of the named island segments. |
 | 7 | `CliffPxLookPlatePlayTests.NineMileCreek_TheTallestEastWall_FromMorningToNight` | Failed / Failed | Outdated test — Nine Mile Creek has ledge cliffs instead of the named island segments. |
 | 8 | `CliffPxLookPlatePlayTests.TheCloneCheck_NineMileCreek_TheCreekWalls_DayAndNoon` | Failed / Failed | Outdated test — Nine Mile Creek has ledge cliffs instead of the named island segments. |
 | 9 | `CodLicenceAtTheCounterPlayTests.WalkUpToMarguerite_BrowseHerBook_BuyTheCodLicence_OwnedOnceAndDebitedItsPrice` | Failed / Passed | Flaky — passed on isolated retry. |
 | 10 | `ContactShadePlatePlayTests.PropsOnGrassSandAndPlanksAtNoonDuskAndNight` | Failed / Failed | Outdated test — prop setup fails when adding contact shade. |
-| 11 | `DeckGearPlatePlayTests.HerDeckGear_BeforeAndAfter_DayAndSunset` | Failed / Passed | Flaky — passed on isolated retry. |
+| 11 | `DeckGearPlatePlayTests.HerDeckGear_BeforeAndAfter_DayAndSunset` | Failed / Passed | Flaky — passed on isolated retry. Repeats after the previous stage resets the licence registry. |
 | 12 | `DockLadderContactPlatePlayTests.NineMileCreekLadder_HighAndLow_BothWays` | Failed / Failed | Game fault (provisional) — same boarding frames lose pixels at both tides. |
 | 13 | `DryFigureFeetPlayTests.DryFigure_AtTheWharfEdge_LosesNoBootPixels_ThroughAWaveCycle_AndAWaderKeepsHerLine` | Failed / Passed | Flaky — passed on isolated retry. |
 | 14 | `FoamHistoryInitializationGpuTests.AbortedBeforeCallback_Retries_AbortedSubmissionNeverReady` | Failed / Passed | Flaky — passed on isolated retry. |
@@ -28,7 +30,7 @@ The table is the pre-fix record. Flaky includes order sensitivity. A provisional
 | 18 | `FoamHistoryInitializationGpuTests.SubmissionFenceSanity` | Failed / Passed | Flaky — passed on isolated retry. |
 | 19 | `FoamHistoryInitializationGpuTests.TwoCameras_InitializeIndependently` | Failed / Passed | Flaky — passed on isolated retry. |
 | 20 | `PierHeadFigureFeetPlayTests.DryFigure_AtThePierHead_KeepsHerBoots_AndARiderAboardIsUnchanged` | Failed / Failed | Outdated test — search targets the former pier head. |
-| 21 | `PlantRig5PlatePlayTests.EveryPageDrawsTheSameFromItsImportedMapsAsFromItsSourcePngs` | Failed / Failed | Game fault (provisional) — page and albedo coverage differ. |
+| 21 | `PlantRig5PlatePlayTests.EveryPageDrawsTheSameFromItsImportedMapsAsFromItsSourcePngs` | Failed / Failed | Outdated test — the clear background resolves to opaque alpha. Compare against the empty camera and check each opaque and clipped source texel. |
 | 22 | `PlayerPotStacksPlatePlayTests.StPeters_HisWharfSpot_DryRun` | Failed / Failed | Game fault — occupied noon footprint at the player stack. |
 | 23 | `SportFishersAndYachtsSailingPlatePlayTests.The120_BoardsTakesTheHelmAndSails` | Failed / Failed | Outdated test — assumes a repair gate on the first yacht and different save states on later runs. |
 | 24 | `SportFishersAndYachtsSailingPlatePlayTests.The84_BoardsTakesTheHelmAndSails` | Failed / Failed | Outdated test — assumes a repair gate on the first yacht and different save states on later runs. |
@@ -51,9 +53,37 @@ The table is the pre-fix record. Flaky includes order sensitivity. A provisional
 | 41 | `WakeCentrePhotographPlayTests.TheCape_UnderWay_PhotographsHowFarTheWakeLiftsTheWater` | Passed / Failed | Flaky — lift correlation 0.498 isolated, 0.982 in the suite. Shipped dial 0.978 and 0.981. |
 | 42 | `WakeCentrePhotographPlayTests.V24_AuthoredIntroRoute_RenderedSternThroughScriptedTurns` | Failed / Failed | Outdated test — the sea hop leaves the home boat pending. |
 | 43 | `WakeCentrePhotographPlayTests.V24_Cape_ContinuousAccelerationDecelerationAndRest` | Failed / Failed | Outdated test — counts bow contact as stern foam. Offset is one hull length along and half a beam across. |
-| 44 | `WalkerFittingPlayTests.HousingRaster_SignedReadBeforeTheOneCorrection` | Failed / Failed | Game fault (provisional) — lens alignment varies with pose. |
+| 44 | `WalkerFittingPlayTests.HousingRaster_SignedReadBeforeTheOneCorrection` | Explicit / Failed | Outdated test — explicitly requests the historical pre-correction housing. |
 | 45 | `WalkerFittingPlayTests.TheLightLeavesTheLens_EveryMeshClipEveryFacing` | Failed / Failed | Game fault (provisional) — lens alignment varies with pose. |
 | 46 | `WharfBuildingPass2PlatePlayTests.StPeters_TheCanneryAndGinnysSheds_AtNoonGoldenHourAndNight` | Failed / Failed | Outdated test — the tavern street also uses the woodshed sheet. |
+
+## Follow-up on the same main
+
+The original checkout contained only the baseline document commit during the extra checks. All gameplay, data and tests matched `efa93fb9d023de5e129d9a1a788c2df6792b0c0f`. Two fresh D3D12 runs of the two PlayMode classes below explicitly enabled only the requested vehicle proof (`HH_SHADOWS_B_PLATES=1`). These runs and the EditMode checks are separate from the default totals.
+
+| Class | Passed / failed / skipped per run | Diagnosis |
+|---|---|---|
+| ForkLiftPoseTests | 32 / 0 / 0 twice on D3D12, 32 / 0 / 0 on Null | Could not reproduce the reported six failures here. Both machines at all three heights cleared their property blocks. Left the assertion intact. |
+| VehicleSunShadowPlayTests | 2 / 1 / 0 twice with proof enabled, 2 / 0 / 1 by default | Outdated fixture. ProofFrames_OffOn reaches the first road tile. The second selection fails at line 258 after reserving the truck site. |
+| DeckGearPlatePlayTests | 1 / 1 / 0 twice | Order-sensitive fixture. Nine Mile Creek passed first each time. St Peters passed by itself but follows a stage reset in the pair and finds no licence service. |
+| BuoyWaterlinePlatePlayTests | Two failures of the waterline case across suite and retry | The resting StbdNun changes 5,998 pixels above its line. Prime the render target before comparing the arc shutters. |
+| AshoreFigurePlatePlayTests | Two repeat failures and one fence failure that passed alone | See cases 1–3. The separate reflection and independent shadow silhouettes need matching control frames. |
+
+`VehicleSunShadowPlayTests.ProofFrames_OffOn` returned the same message twice.
+
+~~~text
+A separated road tile must exist in the banked scene.
+  Expected: True
+  But was:  False
+~~~
+
+## Wake regression and the wharf
+
+In the two-case D3D12 comparison, the first parent of #1098 (`88f37b910a057e422b6fd2e7c251ca38e13a1acf`) passed both tests at r = 0.983. The merge (`2a65bee8b1c1bacb39dc618cb2341d773b315700`) gave r = 0.370 and 1.542487 m across, about 12.8 m along. The old manifests could not resolve offline, so this pair used the same cached baseline package manifests in both checkouts. Both sides of the later swell change #1895 failed the ramp and lift in these runs (r = 0.284 before, 0.479 after). The lift is sensitive to image content, so these are observations from matched runs, not evidence of a deterministic lift regression.
+
+#1098 alternates contact stamps with stern deposits. The test treated a bow stamp as a misplaced stern deposit. The photographs show more outboard flecks and a wider, straight white streak after #1098. There is no displaced wake stripe matching the measured offset. The recent ramp shows little trail on either side of #1895. The density and extent of the wake need visual review. No water tuning changed.
+
+Dougie occupies the old player stack footprint at noon. The data now puts the same forty pots at (226, 2.5) on the extension, clear of the path. The dry run still checks the footprint against the villagers and now frames the actual stack.
 
 ## Failure messages
 

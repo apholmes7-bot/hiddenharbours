@@ -121,7 +121,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(tide, Is.GreaterThan(1.5f), "the plate is of a high tide (the clip's +2 m)");
             yield return FindHer();
 
-            Rect deck = StPetersWharf.DeckFootprint();
+            Rect deck = StPetersWharf.ExtensionFootprint();
             var at = new Vector2(deck.xMax - 0.25f, deck.center.y);
             StandHer(at);
             yield return _stage.FrameOn(at + new Vector2(0f, 1f));

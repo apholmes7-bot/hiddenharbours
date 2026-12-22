@@ -197,6 +197,8 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             if (!HasGpu) Assert.Ignore("SKIPPED: plate capture needs a GPU.");
             foreach (var f in floats) f.Wave.ApplyWaveHeight(height, amplitude);
+            // Prime the camera's render features before comparing the two states.
+            _cam.Render();
             _cam.Render();
             var prev = RenderTexture.active;
             RenderTexture.active = _rt;

@@ -189,6 +189,8 @@ namespace HiddenHarbours.Art
         private float _previousSurfaceY;
 
         private FoamInjection _pending;
+        // Identifies the capsule returned by TryTakeInjection, including when a bow stamp takes the trail's turn.
+        internal bool PendingIsContact { get; private set; }
         private bool _hasPending;
         private int _pendingFrame = -1;
 
@@ -545,7 +547,8 @@ namespace HiddenHarbours.Art
             bool leadTurn = contactTurn && (lead.IsActive && (_turn == 1 || !side.IsActive));
             bool sideTurn = contactTurn && !leadTurn && side.IsActive;
 
-            if (leadTurn || sideTurn)
+            PendingIsContact = leadTurn || sideTurn;
+            if (PendingIsContact)
             {
                 HullContactFoam.Stamp stamp = leadTurn ? lead : side;
                 float seconds = leadTurn ? _leadSeconds : _sideSeconds;
