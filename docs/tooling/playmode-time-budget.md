@@ -44,3 +44,86 @@ were persisted by the workflow. The upload and streaming results.py gate
 run under always() after successful setup. The gate fails on absent, broken,
 empty, inconsistent or unsuccessful XML. The old failure verdict attributed
 missing XML to a crash even when a timer could have killed the editor.
+
+## Local Null baseline, 22 December
+
+The two local Windows 6000.5.0f1 batch runs from the dusk investigation
+used e81c3ad4e87200ed884087fd22fc45effb1a1ec7. These are pre-change
+observations, on a slightly smaller suite than current main. Times below
+come from NUnit duration attributes and corresponding editor log markers.
+
+| Measurement in seconds | merged (slow) | full (unchanged repeat) |
+| --- | ---: | ---: |
+| Cases passed / failed / skipped | 1344 / 5 / 453 | 1349 / 0 / 453 |
+| Test run, 391 fixtures | 8070.10 | 6385.74 |
+| Sum of case durations | 8032.56 | 6376.42 |
+| Skipped cases | 87.63 | 11.95 |
+| Initial asset refresh | 92.28 | 30.47 |
+| All four refreshes | 104.57 | 37.20 |
+| ImportOutOfDateAssets within refreshes | 24.16 | 7.73 |
+| Three domain reloads | 1.28 + 13.81 + 5.65 | 0.85 + 7.32 + 2.36 |
+| 124 scene operations including two backup restores | 1199.12 | 309.80 |
+
+These counters overlap. Scene Total Operation Time includes loads inside
+cases. Reload and import time can sit inside refresh. Both runs loaded
+St Peters 53 times and Nine Mile Creek 45 times. Scene time varied by
+889 s, about 53% of the suite duration difference. The first run's five
+case failures make it a stress sample, not a green reference.
+
+Two Null skips first loaded Nine Mile Creek. BerthFoam's pale disc test
+took 49.05 / 5.33 s (43.68 / 4.85 s loading), and Loop's wharf counter
+plates 19.69 / 3.53 s (16.19 / 2.89 s loading). The shared berth setup
+also serves non-pixel tests. Loop starts a new game for each test.
+Keep those checks for all other cases. CamperHomeDoor's two key skips
+depend on actual input delivery, which cannot be inferred from graphics.
+The final backup restore follows the last test and is outside its work.
+The 100 ms sleep in VenueMusic simulates a slow render for a clock test.
+Sharing state between journeys or removing that delay would change coverage.
+
+### Slowest 40 fixtures and 40 cases in the slow run
+
+Each side is independently ranked. Fixture times include their cases.
+Names omit the common namespace. Seconds rounded to two decimal places.
+
+| Fixture | s | Case | s |
+| --- | ---: | --- | ---: |
+| ArrivalOverRealTerrainPlayTests | 819.02 | ArrivalAtSeaPlayTests.NewGameOpensAtSeaCrossesWithoutASeatSnapAndStepsAshore | 242.25 |
+| PilotableFleetPlayTests | 425.34 | CharacterCreatorOpeningPlayTests.NewGameCommit_ChangesTheLivePlayer_PersistsAndResumesBeforeTheCaptain | 190.09 |
+| NineMileCreekLoopPlayTests | 422.25 | CharacterCreatorOpeningPlayTests.NewGameCancel_RestoresBakedLookWornOutfitAndNoName_ThenTheCaptain | 165.01 |
+| RoadFleetTurningCirclePlayTests | 385.92 | RicePointPlayablePlayTests.DirectPlay_OneCore_WalkStrand_RowPoint_CastIsAnswered | 163.16 |
+| CharacterCreatorOpeningPlayTests | 383.52 | VisitorsLooseEndsPlayTests.AtTheBarHead_WhenTheSkiffLands_NoVisitorIsDrawnOutOfNothingInView | 147.89 |
+| RoadFleetJourneyPlayTests | 382.81 | NineMileCreekLoopPlayTests.TheDually_DrivesDownTheRamp_RoundThePad_AndBackUp | 142.03 |
+| FootstepsRainHearthCapturePlayTests | 304.27 | NineMileCreekLoopPlayTests.TheLoop_LicenceRodClamsDoryRepairOutboardFuel_TheReturn_AndASaveReload | 139.37 |
+| NmcWharfWaterSidePlayTests | 243.92 | CumberlandPlayablePlayTests.DirectPlay_OneCore_WalkNorthBeach_RowBasinAndBay_CastIsAnswered | 119.19 |
+| ArrivalAtSeaPlayTests | 242.69 | SlipDoryMendAndLaunchPlayTests.BuyCarryMendLaunch_SheIsHisDoryAfloat_AndAReloadKeepsIt | 91.66 |
+| IntroStormPlayTests | 212.55 | FootstepsRainHearthCapturePlayTests.Demo2_RainComesOn_ThenThePlayerStepsIndoors | 89.68 |
+| StPetersWeatherWallsPlayTests | 184.57 | FootstepsRainHearthCapturePlayTests.Demo1_AWalk_DirtGrassWharf_WithTheSeaAndTheVillageTune | 80.98 |
+| VisitorsLooseEndsPlayTests | 183.23 | PilotableFleetPlayTests.TheFiveNewFamilies_MeasureToTheirDerivedSpeeds | 79.70 |
+| NineMileCreekWallPlayTests | 173.86 | ArrivalOverRealTerrainPlayTests.SheRidesTheTiedUpBoatUntilShePressesTheExitKey | 76.89 |
+| RicePointPlayablePlayTests | 168.57 | CameraWheelDeviceTests.TheDeviceReachesTheWalkingAndAboardReader | 76.35 |
+| ArrivalOpeningPlayTests | 150.08 | NmcWharfWaterSidePlayTests.AllNineRegisteredLadders_AreClimbedDownAndUp_AtBothTides | 76.22 |
+| CumberlandPlayablePlayTests | 130.87 | NmcWharfWaterSidePlayTests.TheLiveDesignHull_TracesEveryRegisteredTrack_WithOneMetreClearance | 75.38 |
+| OutdoorSoundsPlayTests | 125.17 | BoatWindowPaneBoundsPlayTests.EveryLitCabinAtTheBerthsHasAPaneBoxAroundItsOwnWindows | 73.74 |
+| BoatCabinOnASwappedHullPlayTests | 122.25 | FootstepsRainHearthCapturePlayTests.Demo4_AWalk_GravelShingleMudShallowWater | 73.11 |
+| MooredDoryOnDeckPlayTests | 100.82 | NineMileCreekWallPlayTests.SheIsHeldAtEveryGuardedEdgeOfTheQuay | 71.27 |
+| SailDrivePlayTests | 100.01 | PilotableFleetPlayTests.TheDory_IsTheSlowestBoatAfloat | 71.09 |
+| RicePointCrossingPlayTests | 95.92 | IndoorSoundsPlayTests.EachMoment_PlaysItsSoundOnce | 70.70 |
+| SlipDoryMendAndLaunchPlayTests | 91.88 | ArrivalOverRealTerrainPlayTests.WhereSheLiesAgainstTheWharf_IsMeasuredAndReported | 70.17 |
+| IndoorSoundsPlayTests | 91.18 | ArrivalOverRealTerrainPlayTests.ThePassageIsFramedForTheHullSheIsRidingOn_AndTheWalkerAfterwards | 68.08 |
+| WharfBuildingPass2PlatePlayTests | 76.66 | ArrivalOverRealTerrainPlayTests.ThePassengerIsTakenOutOfThePhysicsWorld_SoSheCannotShoveTheBoat | 67.34 |
+| CameraWheelDeviceTests | 76.37 | ArrivalOverRealTerrainPlayTests.SheRunsTheRealFairwayAndDocks_AtSpringLow | 67.10 |
+| BoatWindowPaneBoundsPlayTests | 73.75 | ArrivalOverRealTerrainPlayTests.OnceAshore_SheCanActuallyWalkAway | 66.97 |
+| SunCastersEverywherePlayTests | 65.47 | ArrivalOverRealTerrainPlayTests.SheRunsTheRealFairwayAndDocks_AtSpringHigh | 66.92 |
+| CharacterMeshCastAshorePlayTests | 64.99 | ArrivalOverRealTerrainPlayTests.SheClearsEveryMarkOnTheWayIn_AndTheMooredDory | 66.59 |
+| LightStationInteriorsPlayTests | 63.27 | ArrivalOverRealTerrainPlayTests.SheDocksAtTheExtension_WithTheLobsterBoatAlongside_AtSpringLow | 66.59 |
+| LadderBoardingPlayTests | 60.25 | ArrivalOverRealTerrainPlayTests.SheDocksAtTheExtension_WithTheLobsterBoatAlongside_AtSpringHigh | 66.54 |
+| ForkPalletMovePlayTests | 59.38 | ArrivalOverRealTerrainPlayTests.OnceSheIsAshore_DisablingTheArrivalSaysNothingMoreAboutTheControlMode | 66.47 |
+| PickingBedPlayTests | 55.86 | ArrivalOverRealTerrainPlayTests.SheStillTiesUpAndHandsOver_WithWindAndASeaRunning | 66.28 |
+| IntroCabinPassagePlayTests | 55.58 | RoadFleetJourneyPlayTests.TheHightopVanDrivesFromHerBayToWharfRoad | 65.58 |
+| NavBuoyCollisionPlayTests | 54.22 | MooredDoryOnDeckPlayTests.OnDeck_AtLowWater_TheFigureIsInTheHullAndNothingLitStandsOnTheWater | 64.85 |
+| CarryPickClipsPlayTests | 52.38 | LightStationInteriorsPlayTests.TheKeepersHouseAndTheTower_AsTheSceneStandsThem_AreWalkedIntoAtNoon_ByTheSideDoor | 63.23 |
+| WaveBathymetryLoadingTests | 51.95 | RoadFleetJourneyPlayTests.TheConventionalBoxDrivesFromHerBayToWharfRoad | 60.63 |
+| StPetersBuildingWalkInPlayTests | 50.48 | FootstepsRainHearthCapturePlayTests.Demo3_ATavernEvening_TheBandAndTheHearth | 60.32 |
+| NineMileCreekBerthFoamPlayTests | 49.07 | PilotableFleetPlayTests.TheMeasuredLadder_MatchesTheDerivation | 58.87 |
+| TavernSoundCapturePlayTests | 48.16 | RoadFleetJourneyPlayTests.TheClassicSemiDrivesFromHerBayToWharfRoad | 57.06 |
+| BoardingWhileCarriedPlayTests | 46.00 | PickingBedPlayTests.OysterBed_PicksIntoHandThenBucket_UntilEmpty_AndIsRefusedWhenCovered | 55.82 |
