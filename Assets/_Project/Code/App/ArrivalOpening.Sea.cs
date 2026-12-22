@@ -32,7 +32,8 @@ namespace HiddenHarbours.App
         {
             if (_loader == null || _seaOpening.SeaRegion == null) return false;
             var clock = GameServices.Clock;
-            if (clock is GameClock authored) authored.SeekTo(GameServices.Config.SecondsPerDay * (_seaOpening.LessonHour / 24d));
+            if (clock is GameClock authored && authored.Config != null)
+                authored.SeekTo(authored.Config.SecondsPerDay * (_seaOpening.LessonHour / 24d));
             if (clock != null) clock.IsHeld = true;
             _ownsHourHold = clock != null;
             _waitingForSea = true;

@@ -87,10 +87,8 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(clock);
             var def = AssetDatabase.LoadAssetAtPath<ArrivalSeaDef>(ArrivalSeaAuthoring.DefPath);
             Assert.IsNotNull(def);
-            // ⚠️ WHERE SHE IS LAID is read on the activation itself, not on the first frame this coroutine
-            // happens to see her. From her first fixed step the pilot has her under way toward the exit, so
-            // a read one or more frames later measures how many physics steps the (slow, uncapped) first
-            // frames of a freshly activated region ran: the 0.1024 m one CI run saw against a 0.1 m limit.
+            // Read the lie on activation, before even the first fixed step. She must now remain
+            // there until the passenger has put a fish on ice and asked the captain to head in.
             // Subscribed after the travel coordinator (it lives on the persistent core loaded above), so its
             // handler has already run ReceiveSeaJourney when this one runs; OnCrossing below relies on the
             // same order.
@@ -121,7 +119,7 @@ namespace HiddenHarbours.Tests.PlayMode
             var sea = ArrivalOpening.SeaJourney;
             Assert.IsTrue(sea.IsAtSea);
             Assert.AreEqual(def.SeaRegion.SceneName, SceneManager.GetActiveScene().name);
-            Assert.AreEqual(clock.StartSeconds, clock.TotalSeconds);
+            Assert.AreEqual(def.LessonHour, clock.HourOfDay);
             Assert.IsTrue(clock.IsHeld);
             Assert.IsFalse(sea.IsBelowDecks);
             Assert.IsTrue(laid, "the boot hop seated the player without the sea region's activation laying the cape");
@@ -145,6 +143,7 @@ namespace HiddenHarbours.Tests.PlayMode
             ShellPause.Resume();
             Assert.IsTrue(clock.IsHeld);
 
+            yield return FishBeforePassage();
             bool crossed = false;
             float sourceHeading = 0f, targetHeading = 0f, sourceSpeed = 0f, targetSpeed = 0f;
             float sourceFrameDt = 0f;
@@ -183,6 +182,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 + $"crossing frame dt {Time.unscaledDeltaTime:R} s");
             Assert.Less(Vector2.Distance(sourceSeat, targetSeat), 1e-4f, "the passenger keeps her metres of deck");
             Assert.Greater(clock.FlowSeconds, flow, "the world flowed while the hour stood");
+            held = clock.StartSeconds;
+            Assert.AreEqual(held, clock.TotalSeconds);
             var arrival = ArrivalOpening.SeaJourney;
             Assert.IsFalse(arrival.IsAtSea);
             yield return null;
@@ -219,6 +220,99 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
             yield return null;
             Assert.IsTrue(watch.enabled, "the ordinary sea visit shows the watch again");
+        }
+
+        // Exercise the same input edges and gesture samples as the physical devices. Run the
+        // line at a fixed step even on builders that render no frames during a bite window.
+        internal static IEnumerator FishBeforePassage(bool practice = false)
+        {
+            var a = ArrivalOpening.SeaJourney;
+            var def = AssetDatabase.LoadAssetAtPath<ArrivalSeaDef>(ArrivalSeaAuthoring.DefPath);
+            Assert.IsNotNull(def.StowedRod);
+            Assert.IsNotNull(def.ClosedTub);
+            Assert.IsNotNull(def.EmptyBucket);
+            Assert.IsNotNull(def.FishBucket);
+            if (CharacterCreatorOpener.Model?.IsOpen == true) CharacterCreatorOpener.Model.Cancel();
+            yield return null;
+            Assert.AreEqual(ArrivalOpening.LessonStep.Tradition, a.Lesson);
+            Assert.AreEqual(6f, GameServices.Clock.HourOfDay);
+            Assert.IsTrue(GameServices.Clock.IsHeld);
+            Assert.AreEqual(Vector2.zero, a.Boat.Velocity);
+            const float dt = 1f / 60f;
+            void Step(bool use = false, bool pull = false, float aim = 0, int axis = 0) =>
+                a.TickLesson(dt, use, axis, pull, (Vector2)GameServices.PlayerTransform.position + Vector2.right * aim, true);
+
+            void Read(string text)
+            {
+                Assert.IsTrue(a.Instructor.IsShowing);
+                if (a.Instructor.IsFilling) Step(use: true);
+                Assert.AreEqual(text, a.Instructor.VisibleText);
+                Step(use: true);
+            }
+
+            void Cast(bool lose)
+            {
+                for (int i = 0; i < 300 && a.Line.IsActive; i++) Step();
+                Assert.AreEqual(ArrivalOpening.LessonStep.Fishing, a.Lesson);
+                Step(pull: true, aim: -5f);
+                Step(pull: true, aim: 5f);
+                Step();
+                Assert.AreEqual(FishingPhase.Cast, a.Line.Phase);
+                bool hooked = false, rested = false, easing = false;
+                for (int i = 0; i < 3600 && a.Lesson == ArrivalOpening.LessonStep.Fishing; i++)
+                {
+                    var state = a.Line;
+                    if (state.IsFightPhase)
+                    {
+                        hooked = true;
+                        if (state.Tension01 >= def.RestAtTension) easing = true;
+                        if (state.Tension01 <= 0.1f) easing = false;
+                        if (easing && !lose) rested = true;
+                    }
+                    Step(pull: state.Phase == FishingPhase.Bite || (state.IsFightPhase && (lose || !easing)));
+                }
+                Assert.IsTrue(hooked);
+                if (lose)
+                {
+                    Assert.AreEqual(ArrivalOpening.LessonStep.Retry, a.Lesson);
+                    Assert.Zero(a.OnIce);
+                    Read(def.Encouragement);
+                    return;
+                }
+                Assert.IsTrue(rested);
+                Assert.AreEqual(ArrivalOpening.LessonStep.Bucket, a.Lesson);
+                Assert.AreEqual(def.LessonFish.Id, a.Line.FishId);
+                int before = a.OnIce;
+                Step(use: true);
+                Assert.AreEqual(before + 1, a.OnIce);
+                Assert.IsTrue(a.LidClosed);
+                for (int i = 0; i < 300 && a.Lesson == ArrivalOpening.LessonStep.Approach; i++) Step();
+                Assert.AreEqual(ArrivalOpening.LessonStep.Question, a.Lesson);
+                Read(def.Question);
+                Assert.IsTrue(a.Instructor.IsChoosing);
+                Assert.AreEqual(def.HeadIn.Id, a.Instructor.Options[0].Id);
+                Assert.AreEqual(def.KeepFishing.Id, a.Instructor.Options[1].Id);
+            }
+
+            Read(def.Tradition);
+            Assert.AreEqual(ArrivalOpening.LessonStep.Rod, a.Lesson);
+            Step(use: true);
+            if (practice)
+            {
+                Cast(true);
+                Cast(false);
+                Step(axis: -1);
+                Step(use: true);
+                for (int i = 0; i < 300 && a.Lesson == ArrivalOpening.LessonStep.Return; i++) Step();
+            }
+            Cast(false);
+            Step(use: true);
+            Read(def.HeadIn.ReplyLines[0]);
+            for (int i = 0; i < 600 && a.Teaching; i++) Step();
+            Assert.IsFalse(a.Teaching);
+            Assert.AreEqual(practice ? 2 : 1, a.OnIce);
+            Assert.IsFalse(GameServices.Save.GetFlag(IslandWeekFactRecorder.FishFromDoryKey));
+            Assert.IsFalse(GameServices.Save.Current.OwnedGear.Contains(def.LoanRod.GearId));
         }
 
         IEnumerator Plate(string name)

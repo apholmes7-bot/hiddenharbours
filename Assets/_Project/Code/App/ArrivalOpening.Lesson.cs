@@ -17,7 +17,8 @@ namespace HiddenHarbours.App
         public FishingState Line => _line != null ? _line.State : FishingState.Idle;
         public DialoguePresenter Instructor => _talk;
         public int OnIce => _ice.Count;
-        public bool LidClosed => _tub != null && _pail.UsedUnits == 0 && OnIce > 0;
+        public bool LidClosed => _pail.UsedUnits == 0 && OnIce > 0 &&
+            _ice[OnIce - 1].Freshness.Mode == StorageMode.Iced;
 
         // The captain's equipment is local to this voyage. ShipHold would mirror into the
         // player's OWN hull on every add, even though she is a passenger here.
