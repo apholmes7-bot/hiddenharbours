@@ -5,7 +5,7 @@ MEASURED — the shore-corner hairline, shipped against fixed (TheCorner_Shipped
 shot 2026-09-13 17:59:34, Unity 6000.5.0f1, NVIDIA GeForce RTX 4060
 difference images amplified ×8
 
-RUN: run-20260913-175926   plates under C:/Users/aphol/AppData/Local/Temp/DefaultCompany/My project\shore-hairline\run-20260913-175926
+RUN: run-20260913-175926   plates under %TEMP%\DefaultCompany\My project\shore-hairline\run-20260913-175926
 FIXED arm  = shader 'HiddenHarbours/Water' (this branch's working tree)
 SHIPPED arm = shader 'HiddenHarbours/Water SHIPPED (plate rider)' (the uncommitted rider copy of the pre-fix source; identical to it but for its Shader "…" line)
 HOUR: asked 11.00 h, clock reads 11.00 h, tint (0.816, 0.827, 0.838) after 7 frames
@@ -31,7 +31,7 @@ MEASURED — the shore-corner hairline, shipped against fixed (TheStraightShores
 shot 2026-09-13 17:59:43, Unity 6000.5.0f1, NVIDIA GeForce RTX 4060
 difference images amplified ×8
 
-RUN: run-20260913-175934   plates under C:/Users/aphol/AppData/Local/Temp/DefaultCompany/My project\shore-hairline\run-20260913-175934
+RUN: run-20260913-175934   plates under %TEMP%\DefaultCompany\My project\shore-hairline\run-20260913-175934
 FIXED arm  = shader 'HiddenHarbours/Water' (this branch's working tree)
 SHIPPED arm = shader 'HiddenHarbours/Water SHIPPED (plate rider)' (the uncommitted rider copy of the pre-fix source; identical to it but for its Shader "…" line)
 HOUR: asked 11.00 h, clock reads 11.00 h, tint (0.816, 0.827, 0.838) after 5 frames
