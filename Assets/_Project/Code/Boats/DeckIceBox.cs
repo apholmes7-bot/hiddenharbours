@@ -36,7 +36,7 @@ namespace HiddenHarbours.Boats
     /// addition (one double + one bool) if the loss reads as unfair in play.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class DeckIceBox : MonoBehaviour, IInteractable
+    public sealed class DeckIceBox : MonoBehaviour, IInteractable, IMultiActionInteractable
     {
         [Tooltip("DEV: add one unit of ice (the store is §7.5's; this is greybox scaffolding).")]
         [SerializeField] private Key _devAddIceKey = Key.I;
@@ -91,6 +91,38 @@ namespace HiddenHarbours.Boats
         public bool RequiresFacing => false;
         public bool IsAvailable => Def != null && GameServices.PlayerTransform != null
             && GameServices.PlayerTransform.IsChildOf(transform);
+
+        private readonly IActorServices _actors = new SinglePlayerActorServices();
+
+        // Open the lid first. Only a player standing at this boat's tray can take a fish
+        // ashore. The store never reaches into a boat, even if it is tied up nearby.
+        public int ActionCount => !_lidOn && _hold != null && _hold.UsedUnits > 0 ? 2 : 1;
+        public string ActionLabel(int index) => index == 1 ? "Take a fish ashore" : VerbLabel;
+        public bool ActionAvailable(int index) => index >= 0 && index < ActionCount;
+
+        public void Interact(in InteractActor actor, int index)
+        {
+            if (index == 0) { Interact(actor); return; }
+            if (!ActionAvailable(index) || actor.Context != InteractContext.OnDeck || !IsAvailable ||
+                !_actors.TryResolve(actor, out ActorServices services) ||
+                services.Hands is not IUnloadingHands hands) return;
+
+            TickProtection();
+            int last = _hold.UsedUnits - 1;
+            CatchItem item = _hold.Items[last];
+            SpoilContext spoil = SpoilContext.Capture();
+            item = item.WithFreshness(Freshness.WithMode(item.Freshness, spoil.NowGameSeconds,
+                item.SpoilPerDay, spoil.SecondsPerDay, spoil.Policy, StorageMode.Ambient));
+            if (!hands.TryReceiveCatch(item))
+            {
+                EventBus.Publish(new DevNotice("Free your hands to lift the catch."));
+                return;
+            }
+            _hold.TryRemoveAt(last);
+            if (_presenter == null) _presenter = GetComponent<DeckContainerPresenter>();
+            if (_presenter != null) _presenter.Refresh();
+            EventBus.Publish(new DevNotice($"You lift the {item.DisplayName} out."));
+        }
 
         // The shared interact verb owns the binding and its gates (ADR 0043); no private E read.
         public void Interact(in InteractActor actor)

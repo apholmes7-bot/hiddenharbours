@@ -1071,6 +1071,19 @@ namespace HiddenHarbours.World
             return filled;
         }
 
+        // Only asked when the picker opens or the cursor moves. Prices can change while
+        // browsing, so revisiting the choices always asks the counter again.
+        private static string OptionLabel(DialogueOption option)
+        {
+            string label = option.Label;
+            if (!option.SellsAtCounter || !label.Contains(DialogueOption.PayoutToken)) return label;
+            int count = 0, price = 0;
+            EventBus.Publish(new CounterQuoteRequested(option.SellAtSellerId,
+                (units, offer) => { count = units; price = offer; }));
+            return label.Replace(DialogueOption.UnitsToken, count.ToString())
+                        .Replace(DialogueOption.PayoutToken, price.ToString());
+        }
+
         private void DrawOptions()
         {
             EnsureOptionRows(_options.Count);
@@ -1088,9 +1101,8 @@ namespace HiddenHarbours.World
                 if (!used) continue;
 
                 bool selected = i == _picker.Index;
-                _optionRows[i].text = hasCursorArt
-                    ? _options[i].Label
-                    : (selected ? WorldStrings.OptionCursor : "   ") + _options[i].Label;
+                string label = OptionLabel(_options[i]);
+                _optionRows[i].text = hasCursorArt ? label : (selected ? WorldStrings.OptionCursor : "   ") + label;
 
                 // On gold, the selected label is dark ink at full strength; the unselected rows keep
                 // the greybox's soft treatment either way.

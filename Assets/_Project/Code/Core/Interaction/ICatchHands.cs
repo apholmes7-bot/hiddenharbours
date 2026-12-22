@@ -1,5 +1,12 @@
 namespace HiddenHarbours.Core
 {
+    /// <summary>Receive a previously landed catch without reporting another landing.
+    /// The source keeps the item on refusal and removes it only on success.</summary>
+    public interface IUnloadingHands
+    {
+        bool TryReceiveCatch(in CatchItem item);
+    }
+
     /// <summary>
     /// <b>Hands a landed catch can be put INTO</b> — the seam behind the owner's third ruling of
     /// 2026-08-13: "a clam can be in hand but needs to be placed in a container to stack — same with fish

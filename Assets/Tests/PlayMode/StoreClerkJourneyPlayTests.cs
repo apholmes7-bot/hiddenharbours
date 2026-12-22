@@ -351,7 +351,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(0, _wallet.Credits, "nothing was paid");
             Assert.IsTrue(_bubble.IsShowing, "she still says something");
             for (int fill = 0; fill < 3 && _bubble.IsFilling; fill++) _bubble.Advance();
-            StringAssert.Contains("air", _bubble.VisibleText, "her empty-pail line, not her payout line");
+            StringAssert.Contains("bring it along", _bubble.VisibleText, "her empty-pail line, not her payout line");
         }
 
         // =========================================================================================
@@ -457,7 +457,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             Assert.AreEqual(0, _wallet.Credits, "no payout was invented");
             for (int fill = 0; fill < 3 && _bubble.IsFilling; fill++) _bubble.Advance();
-            StringAssert.Contains("air", _bubble.VisibleText, "the empty-pail line");
+            StringAssert.Contains("bring it along", _bubble.VisibleText, "the empty-pail line");
         }
 
         // ---- helpers -------------------------------------------------------------------------------

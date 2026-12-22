@@ -57,7 +57,7 @@ namespace HiddenHarbours.Player
     // (101), which says whether it is drawing its own rod: a carried prop posed before either would be
     // a frame behind the hand it is in.
     [DefaultExecutionOrder(102)]
-    public sealed partial class CarryHands : MonoBehaviour, IHandsCarrier, IDeckLoadingHands, ICatchHands, IDigBladeReader,
+    public sealed partial class CarryHands : MonoBehaviour, IHandsCarrier, IDeckLoadingHands, ICatchHands, IUnloadingHands, IDigBladeReader,
                                              IShoppingBagHands
     {
         [Header("Wiring (auto-resolved off this object if empty)")]
@@ -380,7 +380,11 @@ namespace HiddenHarbours.Player
         /// the catch STILL cannot be taken, the tool comes straight back out. A half-applied refusal is
         /// the failure mode the continuity law exists to prevent.</para>
         /// </summary>
-        public bool TryPutInHand(in CatchItem item)
+        public bool TryPutInHand(in CatchItem item) => TakeCatch(item, landed: true);
+
+        public bool TryReceiveCatch(in CatchItem item) => TakeCatch(item, landed: false);
+
+        private bool TakeCatch(in CatchItem item, bool landed)
         {
             if (!CatchKeep.MayKeep(in item)) return false;    // protected: release-only, never in hand
             if (Slung != null) return false;                  // a sling outstanding means a hand is busy
@@ -425,7 +429,7 @@ namespace HiddenHarbours.Player
             _lastTaken = catchObject;
             ApplyCarriedPose();
             RegisterFoodChoices();
-            EventBus.Publish(new CatchLanded(item));
+            if (landed) EventBus.Publish(new CatchLanded(item));
             return true;
         }
 
