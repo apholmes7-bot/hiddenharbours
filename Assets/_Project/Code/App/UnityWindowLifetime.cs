@@ -12,7 +12,7 @@ namespace HiddenHarbours.App
     /// (release UnityPlayer.dll + 0x109401). This game supplies no accessibility hierarchy.
     /// Leave that one provider to Windows' default proxy. Retest without this on upgrade.
     /// </summary>
-    internal static class PlayerWindowLifetime
+    internal static class UnityWindowLifetime
     {
         private const uint GetObject = 0x003D;
         private const int UiaRootObjectId = -25;

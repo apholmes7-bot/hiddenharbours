@@ -12,14 +12,14 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase(0x0010, -25, false)] // WM_CLOSE
         public void OnlyTheAutomationRootUsesTheWindowsProxy(int message, int objectId, bool expected)
         {
-            Assert.AreEqual(expected, PlayerWindowLifetime.UseDefaultProvider((uint)message, new IntPtr(objectId)));
+            Assert.AreEqual(expected, UnityWindowLifetime.UseDefaultProvider((uint)message, new IntPtr(objectId)));
         }
 
         [Test]
         public void ZeroExtendedRootIdAlsoUsesTheProxy()
         {
             if (IntPtr.Size == 8)
-                Assert.IsTrue(PlayerWindowLifetime.UseDefaultProvider(0x003D, new IntPtr(0xffffffe7L)));
+                Assert.IsTrue(UnityWindowLifetime.UseDefaultProvider(0x003D, new IntPtr(0xffffffe7L)));
         }
     }
 }
