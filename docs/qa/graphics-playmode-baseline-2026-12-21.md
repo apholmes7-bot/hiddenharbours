@@ -85,6 +85,15 @@ In the two-case D3D12 comparison, the first parent of #1098 (`88f37b910a057e422b
 
 Dougie occupies the old player stack footprint at noon. The data now puts the same forty pots at (226, 2.5) on the extension, clear of the path. The dry run still checks the footprint against the villagers and now frames the actual stack.
 
+## Integration check
+
+The recorded baseline stays at `efa93fb9`. The integration target includes `89ba02b8e435f0eef737ec87c27732dca3ba7028` (weather attire, carrying and tavern step shadow). Keep the following checks separate from the baseline counts.
+
+* Run both EditMode guard lists with graphics and on the Null device, including the forklift checks. Check test counts by class.
+* Repeat the changed PlayMode classes and every default failure on both devices. Split the wake fixture by method to keep scene loads bounded. Run the four sailing cases in their own editor because the test observes cold boot and reset state.
+* Enable the requested vehicle shadow proof only for its graphics batch. Keep the other plate switches off. A graphics-only skip on Null gives no visual verdict.
+* Compare the ashore and ladder cases in particular. The incoming changes supply their own new camera controls. Preserve the old failure messages below for comparison.
+
 ## Failure messages
 
 ### 1. AshoreFigurePlatePlayTests.Ashore_InFrontOfAMooredMeshHull_DisplacedSea_StPetersNoon
