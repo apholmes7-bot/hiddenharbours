@@ -458,7 +458,7 @@ namespace HiddenHarbours.World
             if (_presenter == null) return;
 
             bool metBefore = _flags.Get(it.CompletionFlag);
-            if (BeginStoryGate(it, metBefore))
+            if (BeginStoryGate(it, metBefore, out string[] hint))
             {
                 RecordTalk(it);
                 return;
@@ -515,6 +515,13 @@ namespace HiddenHarbours.World
                 }
             }
 
+            if (hint != null && hint.Length > 0)
+            {
+                int count = text.Length;
+                System.Array.Resize(ref text, count + hint.Length);
+                System.Array.Copy(hint, 0, text, count, hint.Length);
+            }
+
             string flag = it.CompletionFlag;
             RecordTalk(it);
             Speak(it, text, rows,
@@ -556,8 +563,9 @@ namespace HiddenHarbours.World
         /// (<see cref="StoryGateDef"/>); the facts come through Core. True when the gate took the
         /// conversation; with no gate on this speaker nothing changes what they say.
         /// </summary>
-        private bool BeginStoryGate(Interactable it, bool metBefore)
+        private bool BeginStoryGate(Interactable it, bool metBefore, out string[] hint)
         {
+            hint = null;
             if (!it.HasNpcData) return false;
             NpcDef npc = it.Npc;
             string flag = it.CompletionFlag;
@@ -576,18 +584,9 @@ namespace HiddenHarbours.World
                 return true;
             }
 
-            // Their ordinary talk, with the gate's one line after it.
-            string[] own = it.DialogueLines(metBefore, _flagStore);
-            if (own == null || own.Length == 0) return false;
-            var all = new string[own.Length + gate.Lines.Length];
-            System.Array.Copy(own, all, own.Length);
-            System.Array.Copy(gate.Lines, 0, all, own.Length, gate.Lines.Length);
-            // A reminder from the islander must not hide the supply questions she can answer.
-            var rows = SupplyRunTalk.WithRows(npc.Id, DialogueOptionPicker.RowsFor(npc.Dialogue.Options),
-                                              GameServices.Save, _flagStore, () => GameServices.BagHands);
-            Speak(it, all, rows, npc.Dialogue.Id,
-                  () => { if (!string.IsNullOrEmpty(flag)) _flags.Set(flag, true); });
-            return true;
+            // Keep the ordinary conversation path, including the supply questions.
+            hint = gate.Lines;
+            return false;
         }
 
         /// <summary>
