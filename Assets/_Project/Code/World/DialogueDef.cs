@@ -19,8 +19,9 @@ namespace HiddenHarbours.World
     /// tables land, a line becomes a key lookup and no call site changes (see <see cref="WorldStrings"/>).
     /// Keeping the FORMAT data-driven is the commitment now (design/npcs-and-routines.md §6).</para>
     ///
-    /// <para><b>A third, CONDITIONAL pool</b> (<see cref="ConditionalLines"/>, gated by
-    /// <see cref="ConditionalFlag"/>) lets a speaker acknowledge something that has happened to this
+    /// <para><b>A third, CONDITIONAL pool</b> (<see cref="ConditionalLines"/>) can replace the repeat
+    /// greeting during a supply run (<see cref="RepeatWhileMending"/>). Otherwise a
+    /// <see cref="ConditionalFlag"/> lets a speaker acknowledge something that has happened to this
     /// player — Aunt Ginny mentioning the licence fee she fronted — without a C# branch per beat. The
     /// gate is a stable save-flag KEY authored in the asset, read through the world's own
     /// <see cref="IFlagStore"/>, so a flag another module persists (the economy's fronted-fee grant
@@ -42,18 +43,20 @@ namespace HiddenHarbours.World
         [Tooltip("A shorter, warmer re-greet once the player has met this speaker. Empty = reuse FirstLines.")]
         [TextArea] public string[] RepeatLines = new string[0];
 
-        [Header("Conditional lines (an extra beat, gated on a world flag)")]
+        [Header("Conditional lines (flag reminder or alternate mending greeting)")]
+        [Tooltip("When set, use ConditionalLines instead of RepeatLines while this boat is owned " +
+                 "and still needs work at the slip. The first meeting is unchanged.")]
+        public SupplyRunDef RepeatWhileMending;
+
         [Tooltip("Stable, append-only save-flag key that unlocks ConditionalLines (e.g. " +
                  "\"ginny_fronted_clam_fee\", the key the economy's fronted-fee grant persists). " +
-                 "Empty = no condition, and the lines below never play.")]
+                 "Leave empty for a mending greeting.")]
         public string ConditionalFlag = "";
 
         [Tooltip("Stop giving this reminder once this licence is held. Empty keeps the flag-only condition.")]
         public string UntilLicenceId = "";
 
-        [Tooltip("Lines APPENDED to whichever pool plays (first or repeat), but only while " +
-                 "ConditionalFlag is set — so the speaker acknowledges what has actually happened to " +
-                 "this player, and says nothing about it before it has.")]
+        [Tooltip("Extra lines after the greeting for a flag reminder, or the alternate greeting for a mending run.")]
         [TextArea] public string[] ConditionalLines = new string[0];
 
         [Header("Player options (the picker at the end of the exchange)")]
@@ -84,11 +87,7 @@ namespace HiddenHarbours.World
         public string[] Lines(bool metBefore) => Lines(metBefore, null);
 
         /// <summary>
-        /// The lines to play: the first/repeat pool, plus <see cref="ConditionalLines"/> appended when
-        /// <paramref name="flags"/> says <see cref="ConditionalFlag"/> is set. Appended rather than
-        /// substituted, because the conditional beat is something the speaker says AS WELL — and it
-        /// keeps being said on the re-greet, which is the point of a debt somebody is remembering.
-        /// Allocates only when the condition actually fires, and only at the start of a conversation.
+        /// Flag reminders follow either greeting. A mending question replaces only a repeat greeting.
         /// </summary>
         public string[] Lines(bool metBefore, IFlagStore flags)
         {
@@ -96,8 +95,12 @@ namespace HiddenHarbours.World
                 ? RepeatLines
                 : FirstLines;
 
-            if (!ConditionMet(flags) || ConditionalLines == null || ConditionalLines.Length == 0)
+            if (ConditionalLines == null || ConditionalLines.Length == 0)
                 return pool;
+
+            if (RepeatWhileMending != null)
+                return metBefore && ConditionMet(flags) ? ConditionalLines : pool;
+            if (!ConditionMet(flags)) return pool;
 
             int poolCount = pool != null ? pool.Length : 0;
             var combined = new string[poolCount + ConditionalLines.Length];
@@ -107,14 +110,23 @@ namespace HiddenHarbours.World
         }
 
         /// <summary>
-        /// True when this asset carries a condition AND the store says it is met. An unset key, a null
-        /// store (EditMode / pre-boot) and an unset flag all read the same: the extra lines stay silent.
-        /// Failing CLOSED is deliberate — a line about a debt the player was never given would be worse
-        /// than a line that is missing.
+        /// Recheck the current save at each conversation. Finishing the work can precede launch,
+        /// so the question expires as soon as the last supply is used.
         /// </summary>
         public bool ConditionMet(IFlagStore flags)
-            => !string.IsNullOrEmpty(ConditionalFlag) && flags != null && flags.Get(ConditionalFlag)
-               && (string.IsNullOrEmpty(UntilLicenceId) ||
-                   Core.GameServices.Save?.Current?.OwnedLicenses?.Contains(UntilLicenceId) != true);
+        {
+            if (flags == null) return false;
+            if (RepeatWhileMending != null)
+            {
+                if (RepeatWhileMending.Gifts == null ||
+                    !SupplyRunTalk.IsUnderway(RepeatWhileMending, Core.GameServices.Save)) return false;
+                foreach (var gift in RepeatWhileMending.Gifts)
+                    if (gift != null && !gift.Used(flags)) return true;
+                return false;
+            }
+            return !string.IsNullOrEmpty(ConditionalFlag) && flags.Get(ConditionalFlag)
+                && (string.IsNullOrEmpty(UntilLicenceId) ||
+                    Core.GameServices.Save?.Current?.OwnedLicenses?.Contains(UntilLicenceId) != true);
+        }
     }
 }

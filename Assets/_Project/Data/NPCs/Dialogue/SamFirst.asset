@@ -19,3 +19,6 @@ MonoBehaviour:
   - 'Do you have a boat? Can I see it? I won''t touch anything. Probably.'
   RepeatLines:
   - 'Seen any crabs bigger than mine?'
+  RepeatWhileMending: {fileID: 11400000, guid: 2369bba327ad4a4d98a098d29765d994, type: 2}
+  ConditionalLines:
+  - 'Is your boat fixed yet?'

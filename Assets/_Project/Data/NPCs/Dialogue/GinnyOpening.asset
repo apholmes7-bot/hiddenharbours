@@ -16,12 +16,14 @@ MonoBehaviour:
   FirstLines:
   - 'Oh, child — you made it out to the island. Your uncle Ned thought the world of you, you know.'
   - 'He''s gone to the deep now, rest him. He left you his cottage and his memory — but the old dory of his is past mending, and there''s no boat handed to you here.'
-  - 'No matter. We earn our way on this coast. LeBlanc''s sells the shellfish licence, and there''s a shovel by the mailbox.'
-  - 'When the flats bare, look for two little squirts. That''s a clam. Marguerite buys them at the store.'
-  - 'Basil''s old dory down at the slip? There''s a boat worth mending, child.'
+  - 'No matter. We earn our way on this coast. There''s a shovel by the mailbox. When the big tide drops, the flats out front bare.'
+  - 'Two squirts in the sand. That''s where the clams are. Dig there. Marguerite buys them at the store.'
+  - 'Basil''s old dory down at the slip? There''s a boat worth mending, child. Earn her, and she''ll be yours for good.'
+  - 'Off you go, now — the tide won''t wait on us.'
   RepeatLines:
   - 'Back already? Good. I''ve the kettle on.'
   UntilLicenceId: license.clam
   ConditionalFlag: ginny_fronted_clam_fee
   ConditionalLines:
-  - 'I''ve put the fee in your hand, child. Sign for your shellfish licence at LeBlanc''s. It''s your name goes on the paper.'
+  - 'I''ve put the fee in your hand, child. Sign for your shellfish licence at LeBlanc''s. It''s your name that has to go on the paper, not mine.'
+  - 'It''s not a gift, mind. It goes in the book at the counter, and that book keeps better than I do. Square it with me when the flats start paying you.'

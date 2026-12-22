@@ -23,7 +23,7 @@ MonoBehaviour:
   MissingLines:
   - 'Whatever you''re short of, somebody''s got it put by.'
   AllInHandLines:
-  - 'That''s the lot. She''s ready for you down at the slip.'
+  - 'That''s the lot. She''s ready for you down at the slip. Go at it.'
   Gifts:
   - {fileID: 11400000, guid: b3e375a8771c48a39753cd2281e0b13c, type: 2}
   - {fileID: 11400000, guid: 33d0ad19f52d45de8a9f77789c8e623a, type: 2}

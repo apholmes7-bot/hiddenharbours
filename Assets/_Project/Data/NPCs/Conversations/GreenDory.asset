@@ -18,13 +18,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5b26b6a8c5154f86b2ea4b17e2511e1f, type: 2}
   Lines:
   - SpeakerIndex: 0
-    Text: Ever mend a dory down at the slip?
+    Text: 'Say a dory comes up for sale down at the slip, half her seams gone.'
     Voice: {fileID: 0}
   - SpeakerIndex: 1
-    Text: Takes patience, that.
+    Text: 'She''ll want somebody with the patience for her.'
     Voice: {fileID: 0}
   - SpeakerIndex: 0
-    Text: And a deal of paint.
+    Text: 'And the money for her.'
     Voice: {fileID: 0}
   - SpeakerIndex: 1
     Text: That too.

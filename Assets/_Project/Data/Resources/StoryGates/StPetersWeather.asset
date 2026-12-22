@@ -55,7 +55,7 @@ MonoBehaviour:
   Notes:
   - TextKey: tasks.st_peters.mend_dory
     TaskNote: Mend the dory at the island slip.
-    SpokenHint: "There's good timber in that dory at the slip, child."
+    SpokenHint: "There's good timber in that dory at the slip, child. We're in no hurry off this island."
   - TextKey: tasks.st_peters.cod_licence
     TaskNote: Buy a cod licence at LeBlanc's.
     SpokenHint: "Get your cod licence sorted, child. Then you can keep a cod for your trouble."
@@ -67,4 +67,4 @@ MonoBehaviour:
     SpokenHint: "Sell a clam at the store, child. You'll need your shellfish licence to keep one."
   - TextKey: tasks.st_peters.first_week
     TaskNote: Ask Basil for work after his forecast. Tavern band at 9:30 pm. See Ginny on day seven.
-    SpokenHint: "There's music at the tavern of a night. Come see me on the seventh evening, child."
+    SpokenHint: "Stay a little yet, child. There's time to learn this shore before you take on the next. There's music at the tavern of a night. Come see me on the seventh evening."
