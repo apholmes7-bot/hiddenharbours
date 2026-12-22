@@ -41,7 +41,7 @@ namespace HiddenHarbours.World
         /// Under the notebook (400) and the shell, alongside the HUD band — the sorting order the banner
         /// this replaced already had, so nothing else on screen changed order underneath it.
         /// </summary>
-        public const int SortingOrder = 94;
+        public const int SortingOrder = ReadingSurface.Tasks;
 
         private Canvas _canvas;
         private RectTransform _noteRect;
@@ -380,8 +380,7 @@ namespace HiddenHarbours.World
             canvasGo.transform.SetParent(transform, false);
 
             _canvas = canvasGo.GetComponent<Canvas>();
-            _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            _canvas.sortingOrder = SortingOrder;
+            ReadingSurface.Configure(_canvas, SortingOrder);
 
             // ConstantPixelSize, like the book: the note is drawn in whole kit pixels at a whole scale,
             // and a scaler that resampled it would undo the very thing that keeps the face crisp.
