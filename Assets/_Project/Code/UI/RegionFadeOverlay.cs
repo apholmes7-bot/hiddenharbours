@@ -40,6 +40,8 @@ namespace HiddenHarbours.UI
 
         private Image _black;
         private Text _arrivalLabel;
+        private Text _loadingLabel;
+        private Text _caption;
         private float _elapsed;
         private bool _fading;
         private bool _subscribed;
@@ -92,12 +94,8 @@ namespace HiddenHarbours.UI
             _elapsed = 0f;
             _fading = true; // restart the single fade — a re-trigger never stacks (no double-fade)
 
-            if (_arrivalLabel != null)
-            {
-                bool show = _showArrivalCard;
-                _arrivalLabel.enabled = show;
-                if (show) _arrivalLabel.text = RegionFade.ArrivalTitle(next.name);
-            }
+            if (_showArrivalCard) _arrivalLabel.text = RegionFade.ArrivalTitle(next.name);
+            ShowCaption(_showArrivalCard ? _arrivalLabel : null);
             Apply(1f); // flash black immediately
         }
 
@@ -113,7 +111,7 @@ namespace HiddenHarbours.UI
                 if (alpha <= 0f)
                 {
                     _fading = false; // fade always completes → no stuck-black
-                    if (_arrivalLabel != null) _arrivalLabel.enabled = false;
+                    ShowCaption(null);
                 }
             }
 
@@ -129,14 +127,17 @@ namespace HiddenHarbours.UI
             // The opening publishes its cover before the sea scene starts loading.
             // Keep something legible on the last frame even if scene activation stalls.
             // OnActiveSceneChanged replaces this with the normal destination caption.
-            if (_loading && _arrivalLabel != null)
-            {
-                _arrivalLabel.text = ShellStrings.Loading;
-                _arrivalLabel.enabled = true;
-            }
+            if (_loading) ShowCaption(_loadingLabel);
             _elapsed = 0f;
             _fading = true;
             Apply(1f);
+        }
+
+        private void ShowCaption(Text label)
+        {
+            if (_caption != null) _caption.enabled = false;
+            _caption = label;
+            if (_caption != null) _caption.enabled = true;
         }
 
         private void Apply(float alpha)
@@ -147,9 +148,9 @@ namespace HiddenHarbours.UI
                 var c = _black.color; c.a = alpha; _black.color = c;
                 _black.enabled = alpha > 0f; // fully clear → render nothing
             }
-            if (_arrivalLabel != null && _arrivalLabel.enabled)
+            if (_caption != null)
             {
-                var tc = _arrivalLabel.color; tc.a = alpha; _arrivalLabel.color = tc;
+                var tc = _caption.color; tc.a = alpha; _caption.color = tc;
             }
         }
 
@@ -180,27 +181,40 @@ namespace HiddenHarbours.UI
             _black.raycastTarget = false;
             _black.enabled = false;
 
-            // Centred arrival card — fades with the black (most legible on black, gone as the world reveals).
-            var labelGo = new GameObject("Arrival", typeof(RectTransform), typeof(Text), typeof(Outline));
-            labelGo.transform.SetParent(canvasGo.transform, false);
+            _arrivalLabel = BuildCaption(canvasGo.transform, "Arrival");
+            _loadingLabel = BuildCaption(canvasGo.transform, "Loading");
+
+            // Wrap at the wordmark width. Allow one em for rounding and the separating space.
+            _loadingLabel.text = ShellStrings.GameTitle;
+            _loadingLabel.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,
+                Mathf.Ceil(_loadingLabel.preferredWidth) + _loadingLabel.fontSize);
+            _loadingLabel.horizontalOverflow = HorizontalWrapMode.Wrap;
+            _loadingLabel.text = ShellStrings.Loading;
+        }
+
+        private static Text BuildCaption(Transform parent, string name)
+        {
+            var labelGo = new GameObject(name, typeof(RectTransform), typeof(Text), typeof(Outline));
+            labelGo.transform.SetParent(parent, false);
             var lrt = (RectTransform)labelGo.transform;
             lrt.anchorMin = new Vector2(0.5f, 0.5f); lrt.anchorMax = new Vector2(0.5f, 0.5f);
             lrt.pivot = new Vector2(0.5f, 0.5f);
             lrt.anchoredPosition = Vector2.zero;
             lrt.sizeDelta = new Vector2(900f, 140f);
-            _arrivalLabel = labelGo.GetComponent<Text>();
-            _arrivalLabel.font = DefaultFont();
-            _arrivalLabel.fontSize = _arrivalLabel.font != null && _arrivalLabel.font.name == HarbourType.FontName
+            var label = labelGo.GetComponent<Text>();
+            label.font = DefaultFont();
+            label.fontSize = label.font != null && label.font.name == HarbourType.FontName
                 ? HarbourType.SizeNearest(56) : 56;
-            _arrivalLabel.alignment = TextAnchor.MiddleCenter;
-            _arrivalLabel.color = new Color(1f, 1f, 1f, 0f);
-            _arrivalLabel.raycastTarget = false;
-            _arrivalLabel.horizontalOverflow = HorizontalWrapMode.Overflow;
-            _arrivalLabel.verticalOverflow = VerticalWrapMode.Overflow;
+            label.alignment = TextAnchor.MiddleCenter;
+            label.color = new Color(1f, 1f, 1f, 0f);
+            label.raycastTarget = false;
+            label.horizontalOverflow = HorizontalWrapMode.Overflow;
+            label.verticalOverflow = VerticalWrapMode.Overflow;
             var outline = labelGo.GetComponent<Outline>();
             outline.effectColor = new Color(0f, 0f, 0f, 0.85f);
             outline.effectDistance = new Vector2(2f, -2f);
-            _arrivalLabel.enabled = false;
+            label.enabled = false;
+            return label;
         }
 
         // The pixel face, one face for everything the player reads. The built-in font is only the
