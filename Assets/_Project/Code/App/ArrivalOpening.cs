@@ -602,6 +602,7 @@ namespace HiddenHarbours.App
         {
             if (_subscribed) EventBus.Unsubscribe<ShellPhaseChanged>(OnShellPhase);
             _subscribed = false;
+            EndLesson();
 
             // The grade must never keep the intro's strength over a torn-down opening. Cleared first and
             // unconditionally: if this component is not enabled, no opening is running, whatever _phase says.
@@ -1140,6 +1141,7 @@ namespace HiddenHarbours.App
             if (_skipperSkin != null) _skipperSkin.HoldHeading(heading);
 
             if (!TryHelmStation(out Vector3 helm)) return;
+            if (Teaching) PoseInstructor(ref helm, heading);
 
             // ⭐ THE SAME POINT ON THE BOAT, THROUGH WHICHEVER FRAME HER PICTURE IS IN THIS FRAME. Below
             // decks the room is a turntable (BoatCabinWalkMath folds its handedness in); on deck the hull
@@ -1282,6 +1284,7 @@ namespace HiddenHarbours.App
             if (_pilotage == null || _helm == null || !_helm.IsAlive) return;
             if (_phase != Phase.Approaching && _phase != Phase.Docking) return;
 
+            if (Teaching) return;
             if (_seaLeg)
             {
                 var command = ArrivalPilot.Command(_boatRoot.position, ArrivalPilot.HeadingOf(_boatRoot),
@@ -1327,7 +1330,8 @@ namespace HiddenHarbours.App
             // with a different floor under it, which is what the owner expected when he came up through
             // the door and pressed them (playtest 2026-09-04). Below the arrival ran a walk and above it
             // ran none, and that asymmetry was the whole of "going outside locks them in place".
-            Vector2 move = CabinInputSource.Read().Move;
+            if (Teaching) ReadLessonInput();
+            Vector2 move = Teaching ? Vector2.zero : CabinInputSource.Read().Move;
             if (MoveActionClaim.IsClaimed) move = Vector2.zero;
             if (IsBelowDecks) WalkTheCabin(move, Time.deltaTime);
             else              WalkTheDeck(move, Time.deltaTime);
@@ -2317,7 +2321,7 @@ namespace HiddenHarbours.App
             get
             {
                 if (_arrival == null || _arrival.Current == ArrivalOpening.Phase.HandedOver) return false;
-                if (_arrival.IsSteppingAshore) return false;
+                if (_arrival.IsSteppingAshore || _arrival.Teaching) return false;
                 BoatCabinDoor door = _arrival.CabinDoor;
                 return door != null && door.IsAvailable;
             }

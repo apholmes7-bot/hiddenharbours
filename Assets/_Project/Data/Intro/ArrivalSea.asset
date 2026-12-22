@@ -19,3 +19,40 @@ MonoBehaviour:
   HomeArrivalKey: east_water
   LiePosition: {x: -220, y: 0}
   ExitTarget: {x: -396, y: 0}
+  LessonHour: 6
+  LoanRod: {fileID: 11400000, guid: bf7e9e4e6ea24c84abbbb836a145c061, type: 2}
+  LessonFish: {fileID: 11400000, guid: 2dda7f6271e3f744c959bcafa2cf0bdb, type: 2}
+  StrikeWindowScale: 3
+  LineStrengthScale: 1.4
+  RestAtTension: 0.55
+  Passenger: {x: -0.75, y: -3.55}
+  Skipper: {x: 0.55, y: -0.45}
+  BesidePassenger: {x: 0.2, y: -2.35}
+  RackPoint: {x: 1.1, y: -4.9, z: 0.72}
+  BucketPoint: {x: -0.95, y: -4.55, z: 0.72}
+  TubPoint: {x: 0, y: -5.65, z: 0.72}
+  StowedRod: {fileID: -1264543942, guid: 268736d9f8d7f754d8b7af303b99df0e, type: 3}
+  EmptyBucket: {fileID: -136991785, guid: ac204dae7878bba4cae5fd93486a406a, type: 3}
+  FishBucket: {fileID: 1503272928, guid: c1f93adab5be52247968b45b50aa3291, type: 3}
+  ClosedTub: {fileID: -3875049928512793974, guid: a559f76891f2c4447b1a6d8666959118, type: 3}
+  RodScale: 2.1
+  BucketScale: 1.8
+  TubScale: 1.45
+  Tradition: "Island tradition. We always bring a fish ashore. Borrow my rod there by the stern."
+  Encouragement: "That one got away. Try again. Short pulls, then let the line rest."
+  Question: "Safe on ice. Head in or keep fishing?"
+  HeadIn:
+    Id: option.head_in
+    Label: Head in
+  KeepFishing:
+    Id: option.keep_fishing
+    Label: Keep fishing
+  TakeRod: "Press E to take the rod by the stern."
+  Cast: "Hold Space. Draw the mouse back behind you, then flick out to sea and release."
+  WindBack: "Flick the mouse across your fisher and release Space over the water."
+  Wait: "Wait for a bite. Let the little nibbles go."
+  Strike: "Bite! Press Space to hook it."
+  Pull: "Hold Space for a short pull. Let go to rest the line."
+  Rest: "Let go of Space. Rest the line."
+  Stow: "Fish in the bucket. Press E to put it on ice and close the tub."
+  Iced: "Lid shut. Your fish is on ice."
