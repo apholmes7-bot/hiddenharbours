@@ -221,6 +221,52 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator DayFiveBeforeLanding_ShowsTheTwoInvitationsAndKeepsTheFishingTask()
+        {
+            _clock.Day = 4;
+            _save.Current.OnboardingFlags.RemoveAll(f => f.Key == IslandWeekFactRecorder.FishFromDoryKey);
+            var director = Spawn("Tasks").AddComponent<OnboardingDirector>();
+            string note = director.GateNote();
+            var rows = QuestPanelLayout.Rows(note);
+            foreach (var job in Resources.LoadAll<IslandErrandDef>("IslandErrands"))
+                Assert.AreEqual(!job.NeedsLanding, rows.Contains(job.OfferNote));
+            Assert.IsTrue(_gate.TryNote(_rules.FishFromDoryTextKey, out var fish));
+            StringAssert.Contains(fish.TaskNote, string.Join(" ", rows));
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator IgnoreAllThreeOffers_AndStillHearHerWordOnDaySeven()
+        {
+            var director = Spawn("Tasks").AddComponent<OnboardingDirector>();
+            var jobs = Resources.LoadAll<IslandErrandDef>("IslandErrands");
+            Assert.AreEqual(3, jobs.Length);
+            foreach (int day in new[] { 5, 6 })
+            {
+                _clock.Day = day - 1;
+                string note = director.GateNote();
+                foreach (var job in jobs) StringAssert.Contains(job.OfferNote, note);
+                Assert.IsFalse(DemoWeek.Ended);
+                yield return null;
+            }
+
+            _clock.Day = _rules.EarliestDay - 1;
+            Assert.AreEqual(_gate.AllHoldNote, director.GateNote());
+            Assert.IsTrue(_interactor.BeginInteract());
+            yield return null;
+            yield return HearItOut(new List<string>());
+            yield return null;
+            Assert.IsTrue(_save.GetFlag(DemoWeek.EndedKey));
+            Assert.IsTrue(DemoClosingCard.IsOpen);
+            Assert.AreEqual(1, _ended);
+            foreach (var job in jobs)
+            {
+                Assert.IsFalse(job.Accepted(_save));
+                Assert.IsFalse(_save.GetFlag(job.Arrangement != null ? job.Arrangement.PotsGivenFlag : job.DoneFlag));
+            }
+        }
+
+        [UnityTest]
         public IEnumerator InTheDemo_HerEveningWordEndsTheWeek_TheCardComesUp_AndGoesBackToTheTitle()
         {
             Assert.AreSame(_save, GameServices.Save, "the fixture save, never a file");
