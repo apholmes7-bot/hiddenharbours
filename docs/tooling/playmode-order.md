@@ -31,3 +31,20 @@ that camera case then the counter passed both tests. The licence service
 bootstraps once per session. Another scene load cannot republish it.
 Other fixtures also intentionally reset the whole registry, so the counter
 needs its own fresh save and wallet even with the cloud cleanup repaired.
+
+## Verification
+
+Use the PlayMode runner with the regular isolated test save. Run
+CloudShadowPlayTests and CodLicenceAtTheCounterPlayTests together on a
+graphics device. Both cloud tests and the purchase must run. On a Null
+device those three skip, so check the other 14 cases in **two unfiltered
+PlayMode runs** and check the entire result of each run.
+
+CheckPlayModeState runs before setup and after teardown on the cloud,
+counter, cabin passage and crew ride fixtures. It checks the Unity time
+scale, capture step and redirect. Use BorrowServices on fixtures that
+must return the incoming save, its file and the licence wallet. To check
+the diagnostic locally, omit the licence restore in the scene-loading
+cloud case in a fresh session. That case should fail at teardown naming
+GameServices.Licenses, even without a later purchase. Restore the line
+before running the suite.
