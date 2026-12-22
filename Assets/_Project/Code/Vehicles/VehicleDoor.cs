@@ -226,6 +226,7 @@ namespace HiddenHarbours.Vehicles
         public void ReleaseControls()
         {
             _driving = false;
+            if (_parked != null) _parked.WritePose(default);
             if (_controller == null) _controller = GetComponent<VehicleController>();
             if (_controller == null) return;
             _controller.Throttle = 0f;

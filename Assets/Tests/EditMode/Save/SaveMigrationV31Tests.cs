@@ -145,7 +145,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheNewKeys_AreInTheFile_AndNoLiftSupportTideWindOrWeather()
+        public void TheNewKeys_AreInTheFile_AndNoLiftTideWindOrWeather()
         {
             string json = SaveSerialization.ToJson(WithPallets());
             foreach (string key in new[] { "\"Pallets\"", "\"PalletId\"", "\"KindId\"", "\"Bearing\"", "\"GoodId\"", "\"Units\"" })
@@ -153,7 +153,8 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (string forbidden in new[] { "tide", "wind", "weather" })
                 Assert.AreEqual(-1, json.IndexOf(forbidden, StringComparison.OrdinalIgnoreCase), forbidden);
             string row = UnityEngine.JsonUtility.ToJson(WithPallets().Pallets[0]);
-            foreach (string forbidden in new[] { "lift", "support", "height" })
+            StringAssert.Contains("\"SupportKind\":0", row, "v33 defaults to ground");
+            foreach (string forbidden in new[] { "lift", "height" })
                 Assert.AreEqual(-1, row.IndexOf(forbidden, StringComparison.OrdinalIgnoreCase), "a pallet row keeps no " + forbidden);
         }
 

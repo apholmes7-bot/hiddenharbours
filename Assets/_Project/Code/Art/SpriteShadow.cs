@@ -408,7 +408,11 @@ namespace HiddenHarbours.Art
         }
 
         private bool _castOnWalkingDeck;
-        private bool CasterVisible => _caster != null && !(_artExcluded && _silhouetteOverride == null) && !Quiet &&
+        // A supported pallet already has its contact on the host and shares its ground shadow.
+        // Projecting another standing silhouette here paints a second shadow across the cab.
+        private ILiftable _load;
+        private bool _onBed;
+        private bool CasterVisible => !_onBed && _caster != null && !(_artExcluded && _silhouetteOverride == null) && !Quiet &&
             (_caster.enabled || (_castOnWalkingDeck && DeckStance.IsActive));
 
         // ── what the shadow traces when the caster is drawn some other way ─────────────────────────
@@ -448,7 +452,7 @@ namespace HiddenHarbours.Art
         /// <summary>Whether the caster's own visibility rules would show a shadow now, whatever its shape:
         /// an owner that traces an override asks this first, so nothing is traced for a shadow nobody
         /// sees (the rower at the oars, whose body is disabled off a walking deck).</summary>
-        public bool WouldCast => isActiveAndEnabled && _caster != null && !Quiet &&
+        public bool WouldCast => !_onBed && isActiveAndEnabled && _caster != null && !Quiet &&
             (_caster.enabled || (_castOnWalkingDeck && DeckStance.IsActive));
 
         /// <summary>The sprite the shadow is cast from this frame: the override, else the caster's own.</summary>
@@ -744,6 +748,8 @@ namespace HiddenHarbours.Art
         private void Awake()
         {
             _caster = GetComponent<SpriteRenderer>();
+            _load = GetComponentInParent<ILiftable>();
+            _onBed = _load?.Support == LoadSupportKind.VehicleBed;
             _mpb = new MaterialPropertyBlock();
             _resolvedProfile = _profile != null ? _profile : Resources.Load<DayNightProfile>("DayNightProfile");
             if (_resolvedProfile == null) _resolvedProfile = DayNightProfile.CreateDefault();
@@ -826,6 +832,11 @@ namespace HiddenHarbours.Art
         // the throttle); both are cheap, and the heavier light recompute stays throttled in Update.
         private void LateUpdate()
         {
+            if (_load != null && _onBed != (_load.Support == LoadSupportKind.VehicleBed))
+            {
+                _onBed = _load.Support == LoadSupportKind.VehicleBed;
+                Tick();
+            }
             SyncSilhouette();
             PoseShadow();
             SyncFootOffset();
