@@ -156,6 +156,8 @@ namespace HiddenHarbours.Tools.Editor
                 PlayerSettings.companyName = oldCompany;
                 PlayerSettings.bundleVersion = oldVersion;
                 PlayerSettings.SetScriptingBackend(target, oldBackend);
+                // A rejected payload exits batch mode by exception, without the usual quit-time save.
+                if (demo && Application.isBatchMode) AssetDatabase.SaveAssets();
             }
             Debug.Log("[player-build] Completed; product, company, version and backend restored.");
         }

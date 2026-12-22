@@ -36,6 +36,8 @@ namespace HiddenHarbours.Tools.Editor
             Active = true;
             // Filter actual object references, never serialized text or positions in a roster.
             Filter("Resources/CoopSpike/Settings.asset", "Roster");
+            // The ambient punt also advertises the mainland yard's upgraded motor.
+            Filter("Data/Boats/Punt.asset", "PurchaseVariants");
             Filter("Resources/FuelSpeedProfileLibrary.asset", "Profiles");
             Filter("Data/Resources/Boats/BoatVoyageLibrary.asset", "Voyages");
             Filter("Data/Resources/Catalog/Boats/LobsterPotStack.asset", "Stowages");
