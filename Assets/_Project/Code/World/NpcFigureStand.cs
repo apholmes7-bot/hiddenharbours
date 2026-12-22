@@ -44,7 +44,7 @@ namespace HiddenHarbours.World
     public sealed class NpcFigureStand : MonoBehaviour, ICharacterFigureWorkStand, ICharacterFigureBeatStand,
                                          ICharacterFigureLiftStand, ICharacterFigureStepStand,
                                          ICharacterFigureClipPropStand, IAnglerStand,
-                                         IAnglerApproach, IAnglerShowCatch
+                                         IAnglerApproach, IAnglerShowCatch, IFigureShelter
     {
         private IsoCharacterSprite _character;
         private string _key;
@@ -167,6 +167,17 @@ namespace HiddenHarbours.World
         /// <inheritdoc/>
         public IsoCharacterSprite FigureCharacter => _character;
 
+        public bool Indoors
+        {
+            get
+            {
+                EnsureRoutine();
+                return _routine != null && _routine.IsLiving
+                    ? _routine.DrawnShelter != RoutineShelter.Outdoors
+                    : ShownRoofedRooms.AnyCovers(transform.position);
+            }
+        }
+
         /// <inheritdoc/>
         /// <remarks>Always null: she stands on the ground.</remarks>
         public Transform FigureHull => null;
@@ -259,7 +270,15 @@ namespace HiddenHarbours.World
             if (!TryAtStation(out NpcActivityDef doing, out _, out _)) return false;
             switch (doing)
             {
-                case NpcSeatedActivityDef seated: surface = seated.Surface; return true;
+                case NpcSeatedActivityDef seated when !_routine.IsAway && TrySeated(out _):
+                    var skin = _character.Visual.Skin;
+                    if (SeatStepNow(seated, skin, out _, out _) != TavernClipSchedule.SeatStep.Seated) return false;
+                    surface = seated.Surface;
+                    return true;
+                case NpcStandingActivityDef customer when !_routine.IsAway &&
+                    _routine.HoldPhase == ConversationHoldPhase.Idle && !string.IsNullOrEmpty(customer.DrinkRestState):
+                    surface = customer.Surface;
+                    return true;
                 case NpcBarKeeperActivityDef keeper: surface = keeper.Surface; return true;
                 default: return false;
             }

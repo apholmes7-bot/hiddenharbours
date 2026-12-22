@@ -31,6 +31,7 @@ namespace HiddenHarbours.Vehicles
         private Pallet _pallet;
         private Transform _child;
         private SpriteRenderer _renderer;
+        private SpriteRenderer _contact;
         private int _order = int.MinValue;
 
         // ---- carried: drawn in the carrying machine's picture ----
@@ -74,7 +75,7 @@ namespace HiddenHarbours.Vehicles
             // On the forks, the machine says where the load is drawn in HER picture, at what order and
             // behind which of her parts (Core: ICarriedLoadView). Its position already carries the lift,
             // so it replaces the ground-point raise below rather than adding to it.
-            bool carried = _pallet.Support == LoadSupportKind.Forks
+            bool carried = _pallet.Support != LoadSupportKind.Ground
                            && CarriedLoads.TryFor(_pallet, out _view) && _view.DrawsLoad;
             if (!carried) _view = null;
             Vector3 at;
@@ -97,12 +98,39 @@ namespace HiddenHarbours.Vehicles
             _child.SetPositionAndRotation(at, Quaternion.identity);
 
             int order = carried ? _view.LoadSortingOrder : PalletLook.OrderAt(ground.y);
+            bool onBed = carried && _pallet.Bed != null;
+            if (onBed) order++;
             if (order != _order)
             {
                 _order = order;
                 _renderer.sortingOrder = order;
             }
             ApplyOcclusion(carried);
+            DrawContact(onBed, at, order - 1);
+        }
+
+        // A dark footprint on the bed, clipped by the same body mask as the load.
+        // The existing hull casters continue to project the truck onto the road.
+        private void DrawContact(bool onBed, Vector3 at, int order)
+        {
+            if (!onBed)
+            {
+                if (_contact != null) _contact.enabled = false;
+                return;
+            }
+            if (_contact == null)
+            {
+                _contact = new GameObject("Bed contact").AddComponent<SpriteRenderer>();
+                _contact.transform.SetParent(_child, false);
+            }
+            var slot = _pallet.Bed.Slot;
+            _contact.enabled = true;
+            _contact.sprite = PalletLook.PictureFor(_pallet.Def, null, _pallet.HeadingDegrees);
+            _contact.color = new Color(0, 0, 0, slot.ContactOpacity);
+            _contact.transform.position = at + Vector3.down * slot.ContactOffset;
+            _contact.sortingOrder = order;
+            _contact.sharedMaterial = _renderer.sharedMaterial;
+            _contact.SetPropertyBlock(_block);
         }
 
         /// <summary>The machine carrying this pallet, while it is carried (for tests and probes).</summary>

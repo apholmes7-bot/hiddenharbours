@@ -382,6 +382,8 @@ Shader "HiddenHarbours/TreeWind"
                         half4 picked = pick == TREE_WIND_PICK_ALBEDO
                             ? half4(LOAD_TEXTURE2D(_MainTex, srcTexel))
                             : half4(LOAD_TEXTURE2D(_TreePalette, int2((int)index, paletteRow)).rgb, 1.0);
+                        // The same snow row supplies the moving tree and its still reflection.
+                        if (pick == TREE_WIND_PICK_SNOW_ROW) picked.rgb *= 1.0 + _SnowEdgeGrade.rgb;
                         col = picked * IN.color;
                         lightUV = TreeWindSourceUv(srcTexel, _TreeCell);
                     }

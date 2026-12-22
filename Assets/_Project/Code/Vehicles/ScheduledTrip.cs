@@ -163,6 +163,7 @@ namespace HiddenHarbours.Vehicles
 
         private void OnDisable()
         {
+            if (_delivery != null) _delivery.enabled = false;
             ReleaseSeat();
             ReleaseTrailer();
             ShowDriver();       // never leave a villager hidden — an invisible, un-talkable person reads
@@ -187,6 +188,7 @@ namespace HiddenHarbours.Vehicles
 
             ApplyMachine(pose);
             ApplyDriver(pose);
+            if (_trip.HasDelivery && _driver != null) Deliver(pose, clock.HourOfDay);
             ApplySeat(pose);
             ApplyTrailer(pose);
         }
@@ -196,6 +198,54 @@ namespace HiddenHarbours.Vehicles
         /// <summary>Pose the machine. Her ROOT carries her heading — <c>transform.up</c> is the nose, the
         /// fleet's one convention — and the mesh driver reads it back to pick her picture, so setting
         /// <c>up</c> is the whole of "point her that way". Z is left alone: the Y-sort owns draw order.</summary>
+        SpriteRenderer _delivery;
+        VehicleMeshDriver _meshDriver;
+
+        // Sample each step directly, including when sleep or loading jumps over the handoff.
+        // This is the buyer's stock, never a second interactable or player inventory.
+        void Deliver(in VehicleTripPose pose, float hour)
+        {
+            if (_delivery == null)
+            {
+                var go = new GameObject("Delivery");
+                go.transform.SetParent(transform, false);
+                _delivery = go.AddComponent<SpriteRenderer>();
+                _delivery.sprite = _trip.DeliveryLoad;
+                _meshDriver = _machine.GetComponent<VehicleMeshDriver>();
+            }
+            bool here = pose.LegIndex == VehicleTripPlan.LegRestAtDestination;
+            bool delivered = here && hour >= _trip.SetDownHour;
+            bool carrying = here && hour >= _trip.LiftHour && !delivered;
+            bool working = here && hour >= _trip.WalkToTailHour && !delivered;
+            if (working)
+            {
+                Vector2 tail = _machine.transform.TransformPoint(0,
+                    _machine.Vehicle.Mesh.ColliderMinMeters.y - _trip.TailClearance, 0);
+                float toTail = carrying ? 1f - Mathf.InverseLerp(_trip.LeaveTailHour, _trip.SetDownHour, hour)
+                                        : Mathf.InverseLerp(_trip.WalkToTailHour, _trip.LiftHour, hour);
+                _driver.position = Vector2.Lerp(_destinationPost, tail, toTail);
+            }
+
+            _delivery.enabled = pose.LegIndex <= VehicleTripPlan.LegRestAtDestination;
+            if (!_delivery.enabled) return;
+            Vector2 at;
+            if (carrying || delivered)
+            {
+                at = delivered ? _destinationPost + _trip.CounterOffset :
+                    (Vector2)_driver.position + Vector2.up * _trip.CarryHeight;
+                float foot = carrying ? _driver.position.y : at.y;
+                _delivery.sortingOrder = Mathf.RoundToInt(SortingBands.DecorBase - foot * SortingBands.OrdersPerMetre) + 1;
+            }
+            else
+            {
+                var spot = _machine.Vehicle.CargoSpot;
+                Vector2 plan = _machine.transform.TransformVector(new Vector3(spot.x, spot.y));
+                at = pose.MachinePosition + ForkMath.ProjectRigOffset(plan, spot.z, _machine.Vehicle.Mesh.ElevationDeg);
+                if (_meshDriver != null) _delivery.sortingOrder = _meshDriver.SortingOrder + 1;
+            }
+            _delivery.transform.SetPositionAndRotation(at, Quaternion.identity);
+        }
+
         private void ApplyMachine(in VehicleTripPose pose)
         {
             Transform root = _machine != null ? _machine.transform : transform;

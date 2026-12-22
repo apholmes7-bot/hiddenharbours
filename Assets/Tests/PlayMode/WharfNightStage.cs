@@ -67,8 +67,9 @@ namespace HiddenHarbours.Tests.PlayMode
 
         private RenderTexture _rt;
 
-        public WharfNightStage(string sceneName, string plateDir)
+        public WharfNightStage(string sceneName, string plateDir, int height = PlateHeightPx)
         {
+            Height = height;
             _sceneName = sceneName;
             _plateDir = plateDir;
         }
@@ -164,7 +165,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         /// <summary>Park the game's own camera on a place, take the game's own framing, and only then stop
         /// the world — laws 3 and 4.</summary>
-        public IEnumerator FrameOn(Vector2 at) => FrameOn(at, PlateHeightPx);
+        public IEnumerator FrameOn(Vector2 at) => FrameOn(at, Height);
 
         public IEnumerator FrameOn(Vector2 at, int height)
         {
@@ -257,6 +258,22 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 2; i++) yield return null;
         }
 
+        // The camera target is ARGBHalf. Each possible channel value has one exact
+        // answer under the same clamped Color.gamma conversion, even over hundreds
+        // of paired full-frame captures. Build this once on the test thread.
+        static byte[] s_GammaBytes;
+
+        static byte[] GammaBytes()
+        {
+            var table = new byte[ushort.MaxValue + 1];
+            for (int i = 0; i < table.Length; i++)
+            {
+                float linear = Mathf.Clamp01(Mathf.HalfToFloat((ushort)i));
+                table[i] = (byte)Mathf.RoundToInt(new Color(linear, linear, linear).gamma.r * 255f);
+            }
+            return table;
+        }
+
         /// <summary>Render the game's camera as the player sees it and read it back, gamma-corrected — the
         /// project is LINEAR, so a raw float read-back saves far too dark.</summary>
         public byte[] Capture()
@@ -266,24 +283,29 @@ namespace HiddenHarbours.Tests.PlayMode
 
             RenderTexture prev = RenderTexture.active;
             RenderTexture.active = _rt;
-            var tex = new Texture2D(Width, Height, TextureFormat.RGBAFloat, false, true);
-            tex.ReadPixels(new Rect(0, 0, Width, Height), 0, 0);
-            tex.Apply();
-            RenderTexture.active = prev;
-
-            Color[] px = tex.GetPixels();
-            var bytes = new byte[px.Length * 4];
-            for (int i = 0; i < px.Length; i++)
+            var tex = new Texture2D(Width, Height, TextureFormat.RGBAHalf, false, true);
+            ushort[] channels;
+            try
             {
-                Color c = px[i];
-                c.r = Mathf.Clamp01(c.r); c.g = Mathf.Clamp01(c.g); c.b = Mathf.Clamp01(c.b); c.a = 1f;
-                c = c.gamma;
-                bytes[i * 4 + 0] = (byte)Mathf.RoundToInt(c.r * 255f);
-                bytes[i * 4 + 1] = (byte)Mathf.RoundToInt(c.g * 255f);
-                bytes[i * 4 + 2] = (byte)Mathf.RoundToInt(c.b * 255f);
-                bytes[i * 4 + 3] = 255;
+                tex.ReadPixels(new Rect(0, 0, Width, Height), 0, 0);
+                // ReadPixels already filled the CPU buffer. No upload back to the GPU.
+                channels = tex.GetRawTextureData<ushort>().ToArray();
             }
-            Object.DestroyImmediate(tex);
+            finally
+            {
+                RenderTexture.active = prev;
+                Object.DestroyImmediate(tex);
+            }
+
+            byte[] gamma = s_GammaBytes ??= GammaBytes();
+            var bytes = new byte[channels.Length];
+            for (int i = 0; i < channels.Length; i += 4)
+            {
+                bytes[i] = gamma[channels[i]];
+                bytes[i + 1] = gamma[channels[i + 1]];
+                bytes[i + 2] = gamma[channels[i + 2]];
+                bytes[i + 3] = 255;
+            }
             return bytes;
         }
 

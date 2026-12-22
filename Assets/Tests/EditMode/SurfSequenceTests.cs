@@ -49,6 +49,9 @@ namespace HiddenHarbours.Tests.EditMode
         const string WaterPath = "Assets/_Project/Art/Shaders/HiddenHarboursWater.shader";
         const string AdvectPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
         const string Dial = "_SurfFringeSequenceStrength";
+        // Approved calmer St Peters swell (fix/harbour-shelters-swell). The control pins the whole
+        // shader outside B1 and F2, including the new uniform, SwellHarbourTransmission and its
+        // call in SWELL_MARCH_BODY before the terrain march. No surf or bore calculation changed.
         // Mid-tide beach 01: the shared lip and sheet mask leaves the bore and deposited front intact.
         // Add rough-water contact in the storm composite, separate from the bore and beach.
         // Depth step colour, ripple phase and moon facets only. The surf clock is unchanged.
@@ -60,7 +63,8 @@ namespace HiddenHarbours.Tests.EditMode
         // Round the slow pressure ridge inside the moving-hull gate. No surf or fast-wake arithmetic changed.
         // Use the forebody length for the lead and keep the echo nearer the stem.
         // Share the existing art-cell gradients and leave the wash cap last.
-        const string BaseWaterHash = "6b3f797d318a3d6c02f0a2a49870f2e37423f83a56a8e267a14424cf9d90e909";
+        // Keep the harbour transmission and feather before the shared swell march.
+        const string BaseWaterHash = "a3df976012b11a3d6487e9d3408b493aa8e931bcba8e46af14eaef135030a3c6";
         // Re-approved at the water merge (feat/water-combined, 12-20): the open sea (b9b3b396), the beach surf (0207ab0d)
         // and the sheltered water (2360d802) joined in one file, each region's dials as approved; RainSpecks passes the
         // sheltered sea reach through to RainRings; the storm lanes multiply by HullFootprintKeep, exactly 1 with no hull
@@ -809,7 +813,9 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(Hash(Read(AdvectPath)),
                 // The arrival (fix/shore-wash-colour, 11-29) reads the deposit's pulse later where its front has further to come, by the sheet's
                 // sweep from _HHSurfDepositSweep (0 = as before, bit-exact), outside both twins; the pinned source includes it.
-                Is.EqualTo("354a3d77df445d3f4340cd9ec2b84410358236d0aa406095456aa6c1813efeb0"));
+                // Approved calmer St Peters swell (fix/harbour-shelters-swell), same input edits as Water.
+                // Previous full shader SHA256: 354a3d77df445d3f4340cd9ec2b84410358236d0aa406095456aa6c1813efeb0
+                Is.EqualTo("5bc0af6b77292472a12c2cdef2fef4384de5ab19518f51ca2aa34747a32d00f1"));
             Assert.That(Hash(Read("Assets/_Project/Code/Core/Environment/BreakerMath.cs")),
                 // The drain (fix/shore-wash-colour, 11-28) adds BoreSheetBuilt01, the CPU twin of the shader's sheet build; BoreSheet01 unchanged; the pinned source includes it.
                 // The arrival (fix/shore-wash-colour, 11-29) adds SheetSweepDelaySeconds and BoreSheetSwept01, the CPU twins of the shader's sheet sweep; BoreSheet01 unchanged; the pinned source includes them.

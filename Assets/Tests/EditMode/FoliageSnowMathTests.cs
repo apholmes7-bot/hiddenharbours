@@ -20,6 +20,54 @@ namespace HiddenHarbours.Tests.EditMode
 
         private static float Cover(Season season, int day) => FoliageSnowMath.Coverage(season, day, Days, S);
 
+        [Test]
+        public void SummerAndShippedStartAreBitIdenticalToTheBareCurve()
+        {
+            var config = UnityEditor.AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");
+            Assert.AreEqual(Season.HighSummer, config.StartSeason);
+            Assert.AreEqual(1, config.StartDayOfSeason);
+            for (int day = 1; day <= config.DaysPerSeason; day++)
+            {
+                var snow = FoliageSnowMath.ForDay(12345, 1, Season.HighSummer, day, config.DaysPerSeason, config.FoliageSnow);
+                Assert.AreEqual(0, System.BitConverter.SingleToInt32Bits(snow.Cover));
+                Assert.IsFalse(snow.Thaw);
+            }
+        }
+
+        [Test]
+        public void ShippedGroundKeepsTheWetBandAndExposesStones()
+        {
+            var s = UnityEditor.AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset").FoliageSnow;
+            Assert.GreaterOrEqual(s.SpringHighWater, 2.2f);
+            Assert.GreaterOrEqual(s.TideMargin, 0);
+            Assert.That(s.SandCover, Is.InRange(0f, 1f));
+            Assert.That(s.StoneCover, Is.InRange(0f, s.SandCover));
+            Assert.That(s.TrackWeight, Is.InRange(0.01f, 1f));
+            Assert.Greater(s.DriftMetres, 0);
+        }
+
+        [Test]
+        public void TwoIsolatedThawsPerWinter_RecomputedInAnyOrder()
+        {
+            for (int year = 1; year <= 64; year++)
+            {
+                int dips = 0;
+                bool previous = false;
+                for (int d = Days; d >= 1; d--)
+                {
+                    var snow = FoliageSnowMath.ForDay(12345, year, Season.HardWinter, d, Days, S);
+                    Assert.AreEqual(snow.Thaw ? S.ThawCover : 1f, snow.Cover);
+                    Assert.IsFalse(previous && snow.Thaw);
+                    if (snow.Thaw) dips++;
+                    previous = snow.Thaw;
+                    Assert.AreEqual(snow.Cover, FoliageSnowMath.ForDay(12345, year, Season.HardWinter, d, Days, S).Cover);
+                }
+                Assert.AreEqual(2, dips);
+            }
+            Assert.IsTrue(FoliageSnowMath.ForDay(12345, 1, Season.HardWinter, 4, Days, S).Thaw);
+            Assert.IsFalse(FoliageSnowMath.ForDay(12345, 1, Season.HardWinter, 14, Days, S).Thaw);
+        }
+
         // ---- deterministic and clamped ------------------------------------------------------------
 
         [Test]

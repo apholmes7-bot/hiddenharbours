@@ -173,6 +173,32 @@ namespace HiddenHarbours.Core
                      menuName = "Hidden Harbours/Art/Carry Anchor Table")]
     public sealed class CarryAnchorTableDef : ScriptableObject
     {
+        // Rig-space metres. Projecting the solved points at draw time keeps all eight
+        // facings (and continuous mesh headings) on the very same pair of palms.
+        [Serializable]
+        public struct LoadFrame
+        {
+            public Vector3 Left, Right, Centre, Across, Forward, Up;
+            public bool Ground;
+        }
+
+        [Serializable]
+        public sealed class LoadTrack
+        {
+            public string State;
+            public float Travel;
+            public LoadFrame[] Frames;
+        }
+
+        public LoadTrack[] Loads = Array.Empty<LoadTrack>();
+
+        public LoadTrack LoadFor(string state)
+        {
+            foreach (var track in Loads)
+                if (track.State == state) return track;
+            return null;
+        }
+
         [Tooltip("Stable id, append-only (carryanchors.fisher_iso).")]
         public string Id;
 

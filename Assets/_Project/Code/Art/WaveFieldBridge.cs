@@ -348,6 +348,7 @@ namespace HiddenHarbours.Art
             Shader.SetGlobalVector("_WaveSwellHarbour", shelter.Harbour);
             Shader.SetGlobalVector("_WaveSwellCove", shelter.Cove);
             Shader.SetGlobalFloat("_WaveSwellFeather", Mathf.Max(0f, shelter.FeatherMeters));
+            Shader.SetGlobalVector("_WaveSwellHarbourShelter", shelter.HarbourShelterVector);
         }
 
         /// <summary>

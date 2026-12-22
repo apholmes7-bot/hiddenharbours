@@ -171,20 +171,28 @@ namespace HiddenHarbours.Tests.Economy
         }
 
         [Test]
-        public void NmcStock_CoversEveryVehicleExactlyOnce_WithBothSellersResolved()
+        public void NmcStock_CoversEveryRetailVehicleOnce_AndExcludesAllWorkOnlyBuilds()
         {
             var offers = ShippedOffers().Select(row => row.Offer).ToArray();
             var vehicles = AssetDatabase.FindAssets("t:" + nameof(VehicleDef), new[] { DataRoot })
                 .Select(guid => AssetDatabase.LoadAssetAtPath<VehicleDef>(AssetDatabase.GUIDToAssetPath(guid)))
                 .ToArray();
-            Assert.AreEqual(18, vehicles.Length, "a new model needs an explicitly reviewed stock entry");
+            var retail = vehicles.Where(def => !def.WorkFleetOnly).ToArray();
+            var work = vehicles.Where(def => def.WorkFleetOnly).ToArray();
+            Assert.AreEqual(18, retail.Length, "a new retail model needs an explicitly reviewed stock entry");
+            Assert.AreEqual(35, work.Length, "only the approved work fleet is outside dealer stock");
+            foreach (var def in work)
+            {
+                StringAssert.StartsWith("docs/art/rigs/road-fleet-kit-2/", def.Mesh.SourceRigPath);
+                Assert.IsFalse(offers.Any(offer => offer.VehicleId == def.Id), def.Id);
+            }
             Assert.AreEqual(18, offers.Length);
             Assert.AreEqual(14, offers.Count(offer => offer.SellerId == DealerSeller));
             Assert.AreEqual(4, offers.Count(offer => offer.SellerId == YardSeller));
             CollectionAssert.AllItemsAreUnique(vehicles.Select(def => def.Id));
             CollectionAssert.AllItemsAreUnique(offers.Select(offer => offer.Id));
             CollectionAssert.AllItemsAreUnique(offers.Select(offer => offer.VehicleId));
-            CollectionAssert.AreEquivalent(vehicles.Select(def => def.Id), offers.Select(offer => offer.VehicleId));
+            CollectionAssert.AreEquivalent(retail.Select(def => def.Id), offers.Select(offer => offer.VehicleId));
             foreach (var offer in offers)
             {
                 TradeCounterparty seller = SellerDirectory.Resolve(offer.SellerId);

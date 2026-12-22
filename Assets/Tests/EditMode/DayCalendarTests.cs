@@ -14,6 +14,57 @@ namespace HiddenHarbours.Tests.EditMode
     public class DayCalendarTests
     {
         [Test]
+        public void FestiveCaptureOnlyPinsTheDecorationDay()
+        {
+            var previousConfig = GameServices.Config;
+            var previousClock = GameServices.Clock;
+            var root = new GameObject("FestiveCaptureClock");
+            var config = ScriptableObject.CreateInstance<GameConfig>();
+            try
+            {
+                var clock = root.AddComponent<GameClock>();
+                typeof(GameClock).GetField("_config", BindingFlags.NonPublic | BindingFlags.Instance)
+                    .SetValue(clock, config);
+                GameServices.Clock = clock;
+                GameServices.Config = config;
+                double seconds = clock.TotalSeconds;
+                var lights = root.AddComponent<FestiveLights>();
+                lights.WinterDayForCapture = 14;
+                Assert.IsTrue(lights.ShouldDecorate);
+                Assert.IsFalse(GameServices.Festive);
+                Assert.AreEqual(seconds, clock.TotalSeconds);
+                Assert.AreEqual(Season.HighSummer, clock.Season);
+                lights.WinterDayForCapture = 19;
+                Assert.IsFalse(lights.ShouldDecorate);
+                lights.WinterDayForCapture = null;
+                Assert.IsFalse(lights.ShouldDecorate);
+            }
+            finally
+            {
+                GameServices.Config = previousConfig;
+                GameServices.Clock = previousClock;
+                Object.DestroyImmediate(root);
+                Object.DestroyImmediate(config);
+            }
+        }
+
+        [Test]
+        public void MidwinterRepeatsWithoutChangingTheSummerStart()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");
+            Assert.That(config.StartSeason, Is.EqualTo(Season.HighSummer));
+            Assert.That(config.StartDayOfSeason, Is.EqualTo(1));
+            for (int day = 0; day < 8 * config.DaysPerSeason; ++day)
+            {
+                var date = GameCalendar.AtDay(day, config.DaysPerSeason, config.StartDayOfYear);
+                int winterDay = day % 112 - 56 + 1;
+                Assert.AreEqual(winterDay >= 10 && winterDay <= 18,
+                    config.IsFestive(date.Season, date.DayOfSeason), $"elapsed day {day}");
+            }
+            Assert.False(config.IsFestive(Season.HardWinter, 0));
+        }
+
+        [Test]
         public void PlateDatesFollowEverySeasonBoundary(
             [Values(Season.EarlySpring, Season.HighSummer, Season.TheTurn, Season.HardWinter)] Season season,
             [Values(1, 7, 28)] int daysPerSeason,

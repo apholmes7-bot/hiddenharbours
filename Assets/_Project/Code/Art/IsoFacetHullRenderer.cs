@@ -15,6 +15,8 @@ namespace HiddenHarbours.Art
         /// (materialId, faceBias b, depthBias db, 0)).</summary>
         public Mesh Mesh;
         public bool ReceivesWaterCaustics;
+        public bool SnowOnRoof;
+        public bool SnowAtBerth;
         /// <summary>Her door leaf shut and open, in <see cref="Mesh"/>'s layout
         /// (<see cref="HiddenHarbours.Core.HullMeshDef.DoorLeafClosed"/>). Both null on a hull with no
         /// split leaf, and then nothing is drawn beside the hull mesh.</summary>
@@ -112,7 +114,7 @@ namespace HiddenHarbours.Art
     [ExecuteAlways]
     [DisallowMultipleComponent]
     public sealed class IsoFacetHullRenderer : MonoBehaviour,
-        HiddenHarbours.Core.IHullMeshRenderer, HiddenHarbours.Core.IHullCutaway,
+        HiddenHarbours.Core.IHullMeshRenderer, HiddenHarbours.Core.IDeckRollSource, HiddenHarbours.Core.IHullCutaway,
         HiddenHarbours.Core.IHullDoorLeaf, HiddenHarbours.Core.IHullDoorLeaves
     {
         [Tooltip("Heading in RIG dir units (1 unit = 45°, CCW, fractional allowed).")]
@@ -123,6 +125,8 @@ namespace HiddenHarbours.Art
         [SerializeField] private float _ridePixels;
 
         private IsoFacetHullSetup _setup;
+        private IVesselWay _snowVessel;
+        private static readonly int SnowSurface = Shader.PropertyToID("_SnowSurface");
         private Material _facetMaterial;
         private Material _overlayMaterial;
         private Texture2D _rampTex;
@@ -376,6 +380,9 @@ namespace HiddenHarbours.Art
             set { if (!Mathf.Approximately(_headingDirUnits, value)) { _headingDirUnits = value; _poseDirty = true; } }
         }
 
+        public float RollPhaseDegrees { get; set; }
+        public float RollPeakDegrees { get; set; }
+
         public float RollDegrees
         {
             get => _rollDegrees;
@@ -448,6 +455,8 @@ namespace HiddenHarbours.Art
 
         /// <summary>The id in [1,255] this hull writes into the facet buffer's alpha. 0 = not registered.</summary>
         public int HullId => _hullId;
+
+        internal HullMeshReflection.ILightSource DecorativeLights { get; set; }
 
         /// <summary>
         /// <b>This hull's y→z shear, as the facet shader wants it</b> (ADR 0033): x = the shear
@@ -696,6 +705,7 @@ namespace HiddenHarbours.Art
 
             ReleaseOwned();
             _setup = setup;
+            _snowVessel = setup.SnowAtBerth ? GetComponentInParent<IVesselWay>() : null;
             _causticVertices = setup.ReceivesWaterCaustics ? setup.Mesh.vertices : null;
             _footprintRadiusMeters = DisplacedWaterMath.FootprintRadiusMeters(
                 setup.CellW, setup.PxPerMetre);
@@ -1276,6 +1286,8 @@ namespace HiddenHarbours.Art
             _props.SetVector(IsoFacetShaderIds.HullShear, depthShear);
             // Written unconditionally, the 0 included, so a re-used block never carries one hull's cut.
             _props.SetVector(IsoFacetShaderIds.HullFlatSeaCut, FlatSeaCutPlane);
+            bool exposed = _setup.SnowOnRoof || _snowVessel?.Way == VesselWay.Moored;
+            _props.SetFloat(SnowSurface, exposed ? 1f : 0f);
             _props.SetFloat(IsoFacetShaderIds.HullId, _hullId / 255f);
             _props.SetFloat(IsoFacetShaderIds.HullIdFore, _foreHullId / 255f);
             _props.SetFloat(IsoFacetShaderIds.HullIdForeSpan, DeckOccupantSlots);

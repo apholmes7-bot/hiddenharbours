@@ -107,8 +107,8 @@ MonoBehaviour:
   LandingStartDelaySeconds: 10
   LandingWalkSpeed: 1.3
   LadderSeconds: 4.2
-  LadderUpClip: 4
-  LadderUpClipPlaysBackward: 1
+  LadderUpClip: 18
+  LadderUpClipPlaysBackward: 0
   LadderClimbLoopSeconds: 1.4
   LadderClimbSlowestLoopSeconds: 2.4
   CrateLiftSeconds: 3
@@ -128,6 +128,8 @@ MonoBehaviour:
   DeckCrateFootprintMeters: {x: 0.72, y: 0.56}
   PotAboardYawDegrees: 0
   PotRestAftOfHaulerMeters: 1
+  LandingAnchors: {fileID: 11400000, guid: c8c38e5415365444a8d219b5b872baba, type: 2}
+  HeldCrateSize: {x: 0.5, y: 0.4, z: 0.35}
   CrateCarryOffsetMeters: {x: 0, y: 0.3}
   CrateCarryAheadMeters: 0.25
   CrateBehindWithinDegrees: 100

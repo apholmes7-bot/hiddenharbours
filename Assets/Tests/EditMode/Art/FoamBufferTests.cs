@@ -33,6 +33,16 @@ namespace HiddenHarbours.Tests.Art.EditMode
     /// </summary>
     public class FoamBufferTests
     {
+        [Test]
+        public void PlannedWashFollowsWayAndCannotRelightWhenMakingFast()
+        {
+            const float knee = 3f;
+            Assert.AreEqual(1f, FoamInjector.WayShare(Vector2.left * 4, knee));
+            Assert.AreEqual(.5f, FoamInjector.WayShare(Vector2.left * 1.5f, knee));
+            Assert.Less(FoamInjector.WayShare(Vector2.left * .02f, knee), .01f);
+            Assert.Zero(FoamInjector.WayShare(Vector2.zero, knee));
+        }
+
         const string ShaderPath = "Assets/_Project/Art/Shaders/HiddenHarboursFoamBufferAdvect.shader";
 
         static string ReadShaderSource()

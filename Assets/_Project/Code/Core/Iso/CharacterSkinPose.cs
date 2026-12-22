@@ -211,12 +211,20 @@ namespace HiddenHarbours.Core
         /// the look measures from (<see cref="LookAtFrame"/>) before it turns anything.
         /// </summary>
         public static void ComposeWorld(in CharacterSkinDef.SkinClip clip, int frame,
-                                        CharacterSkinDef.Bone[] bones, Matrix4x4[] world)
+                                        CharacterSkinDef.Bone[] bones, Matrix4x4[] world, float deckWeight = 1f)
         {
             int n = bones.Length;
             for (int b = 0; b < n; b++)
             {
                 CharacterSkinDef.BoneKey k = clip.KeyOf(frame, b, n);
+                if (deckWeight < 1f)
+                {
+                    // Frame zero is level in every deck clip. Blend bone locals
+                    // to preserve limb lengths and the brace's planted stance.
+                    var level = clip.KeyOf(0, b, n);
+                    k.Position = Vector3.Lerp(level.Position, k.Position, deckWeight);
+                    k.Rotation = Quaternion.Slerp(level.Rotation, k.Rotation, deckWeight);
+                }
                 var local = Matrix4x4.TRS(k.Position, k.Rotation, Vector3.one);
                 int p = bones[b].Parent;
                 // A parent always precedes its child in the rig's bone order. The >= b guard is not

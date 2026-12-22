@@ -1,3 +1,4 @@
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.World
@@ -25,6 +26,15 @@ namespace HiddenHarbours.World
         [Tooltip("Distance to close along the lean axis, in ground metres. Only its component toward the " +
                  "counter moves her feet, so turning left or right keeps her in her gap between stools.")]
         public float StepMetres;
+
+        [Tooltip("Clip with a resting drink on this counter. Empty for ordinary standing activities.")]
+        public string DrinkRestState;
+
+        public ClipPropSurface Surface => new ClipPropSurface
+        {
+            DrinkRestState = DrinkRestState,
+            SipState = Rotation?.SipState,
+        };
 
         /// <summary>Preserve the clip's reach to the counter while keeping the feet on the station normal.</summary>
         public Vector2 CounterStep(float stationHeading) =>

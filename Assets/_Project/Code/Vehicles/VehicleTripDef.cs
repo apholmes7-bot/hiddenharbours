@@ -80,8 +80,20 @@ namespace HiddenHarbours.Vehicles
                  "trailer either runs the errand in a bobtail tractor or does not go at all.")]
         public TrailerAbsence WhenTheTrailerIsNotThere = TrailerAbsence.GoWithoutIt;
 
-        /// <summary>True when this run hauls something. The plan then runs ten blocks rather than
-        /// eight — see <c>Core.VehicleTripPlan</c>.</summary>
+        [Header("Optional delivery during the destination stop (clock hours)")]
+        public Sprite DeliveryLoad;
+        public float WalkToTailHour;
+        public float LiftHour;
+        public float LeaveTailHour;
+        public float SetDownHour;
+        public Vector2 CounterOffset;
+        public float TailClearance;
+        public float CarryHeight;
+
+        public bool HasDelivery => DeliveryLoad != null && !Tows &&
+            OutboundDepartureHour < WalkToTailHour && WalkToTailHour < LiftHour &&
+            LiftHour < LeaveTailHour && LeaveTailHour < SetDownHour && SetDownHour < ReturnDepartureHour;
+
         public bool Tows => !string.IsNullOrEmpty(TowedBodyId);
 
         /// <summary>True when this asset can actually make a trip. A window that is not a window (the two

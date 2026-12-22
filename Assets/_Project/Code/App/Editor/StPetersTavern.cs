@@ -1234,6 +1234,8 @@ namespace HiddenHarbours.App.Editor
                 StPetersTavernLight.Stand(go, def, apply: true, new StringBuilder());
                 // The front door that opens (StPetersTavernDoor), as its own step stands it, so a rebuilt prefab keeps it.
                 StPetersTavernDoor.StandInBuild(go, def);
+                // The steps' sun shadow stops at the front wall's foot (StPetersTavernStepShadow), so a rebuilt prefab keeps it.
+                StPetersTavernStepShadow.StandInBuild(go);
                 int gated = GateTheFlat(go, def);
 
                 Directory.CreateDirectory(PrefabFolder);

@@ -282,6 +282,9 @@ float3 RF4Relight(int s, int2 G, TL6Sky k, int role)
 
 // ---- the overlay --------------------------------------------------------------------------------------------
 
+// Per fragment. Keep the coverage decision for ground snow without a second road lookup.
+static bool RF4Covered = false;
+
 // The road over the ground's colour at world position wp: the ground where no road covers the pixel or its
 // chunk is not resident (past the pool's slots, at a wide framing, the ground shows: RoadFloorSlots' overflow),
 // else the kit's bytes relit and linearised to land where the ground's relit materials do (RelightMat).
@@ -290,7 +293,8 @@ float3 RF4Over(float3 ground, float2 wp, TL6Sky sky)
     int2 G = RF4Pixel(wp);
     int s = RF4Slot(G);
     int role = (int)RF4LoadLight(s, G).g;
-    [branch] if (s < 0 || role == RF4_ROLE_NONE) return ground;
+    RF4Covered = s >= 0 && role != RF4_ROLE_NONE;
+    [branch] if (!RF4Covered) return ground;
     return TL6SrgbToLinear(RF4Relight(s, G, sky, role));
 }
 

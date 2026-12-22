@@ -576,6 +576,19 @@ derivable from nothing. It is an authored decision by the player, the same famil
 (v12) and `PlacedTraps` (v3) — storing it is not a rule-5 violation, and recomputing it is not
 possible.
 
+### Save schema v33 (approved 2026-12-20, ADR 0070)
+
+The v31 ground rule still applies to rows without support fields and to pallets on forks.
+`PalletRowDto` appends `SupportKind` (0 ground, 2 vehicle bed), `VehicleInstanceId`,
+`BayId`, `SlotId`, `Tier` (zero-based) and `LocalBearingDegrees` (relative Z rotation).
+The vehicle definition supplies the slot centre and floor height. The existing world pose is
+the fallback if the support is missing or invalid. Goods remain on the same row.
+
+`SaveData.RoadVehicles` contains `RoadVehicleRowDto` rows with `VehicleInstanceId`, `Region`,
+`X`, `Y` (world metres) and `Bearing` (Z rotation in degrees). One key per persistent placement
+across the world. The v32 upgrade starts the list empty, leaving each vehicle at its authored pose.
+An older build loses vehicle poses and returns supported pallets to the ground.
+
 ## 5. ID & naming conventions
 
 - Def id format: `type.snake_case_name` → `fish.atlantic_cod`, `boat.cape_islander`,

@@ -31,7 +31,7 @@ namespace HiddenHarbours.Vehicles
     /// EditMode fixture) that is a no-op rather than a null reference.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class VehicleDoor : MonoBehaviour, IInteractable, IDriveSeat, IImplementSeat
+    public sealed class VehicleDoor : MonoBehaviour, IInteractable, IDriveSeat, IImplementSeat, IRoadLightSwitch
     {
         [Tooltip("How close (m) the player must stand to work the door. Forgiving enough not to hunt for " +
                  "a spot (P5), tight enough that you cannot open the driver's door from the curb side — " +
@@ -89,7 +89,8 @@ namespace HiddenHarbours.Vehicles
                 VehicleDef v = Vehicle;
                 if (v == null || !v.IsUsable()) return false;
                 if (_controller == null) _controller = GetComponent<VehicleController>();
-                return _controller != null && HasDoor;
+                if (_parked == null) _parked = GetComponent<ParkedVehicle>();
+                return _controller != null && HasDoor && (_parked == null || _parked.PlayerMayDrive);
             }
         }
 
@@ -183,10 +184,14 @@ namespace HiddenHarbours.Vehicles
         public bool IsAlive => this != null;   // MonoBehaviour's Unity-aware ==, which the interface's is not
 
         /// <inheritdoc/>
+        public bool RunningLights => _driving || DriveSeats.IsOccupied(this);
+        private bool _driving;
+
         public void TakeControls()
         {
             if (_controller == null) _controller = GetComponent<VehicleController>();
             if (_controller == null) return;
+            _driving = true;
             _controller.enabled = true;
             _controller.Throttle = 0f;
             _controller.SteerDemand = 0f;
@@ -220,6 +225,8 @@ namespace HiddenHarbours.Vehicles
         /// <inheritdoc/>
         public void ReleaseControls()
         {
+            _driving = false;
+            if (_parked != null) _parked.WritePose(default);
             if (_controller == null) _controller = GetComponent<VehicleController>();
             if (_controller == null) return;
             _controller.Throttle = 0f;

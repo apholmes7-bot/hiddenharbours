@@ -125,6 +125,7 @@ namespace HiddenHarbours.Tools.RigBaking
                         }
                     }
 
+                    AppendSeatedMugs(skin, tracks, family, pieceDefs);
                     ClipPropTrack[] next = tracks.ToArray();
                     bool same = SameTracks(skin.ClipProps, next);
                     report.Append($"  {key}: {next.Length} clip(s) with props, {keys} prop key(s): " +
@@ -139,6 +140,58 @@ namespace HiddenHarbours.Tools.RigBaking
             if (!dryRun && written > 0) AssetDatabase.SaveAssets();
             report.Append($"  {written} skin(s) written, {unchanged} unchanged.");
             return report.ToString();
+        }
+
+        public static void BakeSeatedMugsCli()
+        {
+            try
+            {
+                var family = HeldPropFleet.FamilyNamed(HeldPropMeshDef.TavernFamily);
+                var pieces = new Dictionary<string, HeldPropMeshDef>();
+                foreach (var key in CharacterOutfits.Rig12VillagerKeys)
+                {
+                    string path = VariantPathFor(CharacterRigKit.Rig12, key);
+                    var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(path);
+                    var tracks = new List<ClipPropTrack>(skin.ClipProps);
+                    tracks.RemoveAll(t => t.StateKey == "sitDrink" || t.StateKey == "sitTapFoot");
+                    AppendSeatedMugs(skin, tracks, family, pieces);
+                    skin.ClipProps = tracks.ToArray();
+                    EditorUtility.SetDirty(skin);
+                }
+                AssetDatabase.SaveAssets();
+                Debug.Log("[seated] OK");
+                EditorApplication.Exit(0);
+            }
+            catch (Exception e) { Debug.LogException(e); EditorApplication.Exit(1); }
+        }
+
+        // The desk mug extends inwards from the right palm. The tavern mesh's
+        // origin is the handle and its body is along +Y, so turn +Y to -X.
+        static void AppendSeatedMugs(CharacterSkinDef skin, List<ClipPropTrack> tracks,
+                                      HeldPropFamily family, Dictionary<string, HeldPropMeshDef> pieces)
+        {
+            int socket = skin.IndexOfBone(HeldPropSockets.RightHandTool);
+            if (socket < 0) throw new InvalidOperationException(skin.name + " has no right hand socket");
+            var world = new Matrix4x4[skin.BoneCount];
+            var mug = PieceDef(family, "mug_pewter", pieces);
+            foreach (string state in new[] { "sitDrink", "sitTapFoot" })
+            {
+                if (!skin.TryGetClip(state, out var clip)) continue;
+                var keys = new ClipPropKey[clip.FrameCount * ClipPropTrack.SlotsPerFrame];
+                for (int i = 0; i < keys.Length; i++)
+                    keys[i] = new ClipPropKey { Piece = ClipPropKey.NoPiece, Rotation = Quaternion.identity };
+                for (int f = 0; f < clip.FrameCount; f++)
+                {
+                    CharacterSkinPose.ComposeWorld(clip, f, skin.Bones, world);
+                    keys[f * ClipPropTrack.SlotsPerFrame] = new ClipPropKey
+                    {
+                        Piece = 0, Hand = ClipPropHand.Right, Position = world[socket].GetColumn(3),
+                        Rotation = Quaternion.AngleAxis(90f, Vector3.forward)
+                    };
+                }
+                tracks.Add(new ClipPropTrack { StateKey = state, FrameCount = clip.FrameCount,
+                    Pieces = new[] { mug }, Keys = keys });
+            }
         }
 
         /// <summary>One clip's props on every frame for <paramref name="preset"/>'s build, as the rig pins them.

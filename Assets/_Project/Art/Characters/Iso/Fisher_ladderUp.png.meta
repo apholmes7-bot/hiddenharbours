@@ -1,0 +1,2210 @@
+fileFormatVersion: 2
+guid: bb2b79166ff618843a56b588a60870c4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1332409707986232966
+    second: Fisher_ladderUp_0
+  - first:
+      213: -3232945395146734142
+    second: Fisher_ladderUp_1
+  - first:
+      213: -2071683928252123600
+    second: Fisher_ladderUp_2
+  - first:
+      213: -7239930626174290225
+    second: Fisher_ladderUp_3
+  - first:
+      213: 2872088175764858166
+    second: Fisher_ladderUp_4
+  - first:
+      213: -5978228111910051327
+    second: Fisher_ladderUp_5
+  - first:
+      213: 1216194382874272617
+    second: Fisher_ladderUp_6
+  - first:
+      213: 6094557536460553135
+    second: Fisher_ladderUp_7
+  - first:
+      213: 1009713348518230110
+    second: Fisher_ladderUp_8
+  - first:
+      213: 1903879974947069071
+    second: Fisher_ladderUp_9
+  - first:
+      213: -6399646979713040989
+    second: Fisher_ladderUp_10
+  - first:
+      213: 6001019553254104749
+    second: Fisher_ladderUp_11
+  - first:
+      213: 2600360383231956457
+    second: Fisher_ladderUp_12
+  - first:
+      213: 3930409213158780453
+    second: Fisher_ladderUp_13
+  - first:
+      213: -4423771030679872727
+    second: Fisher_ladderUp_14
+  - first:
+      213: -5084364710878005964
+    second: Fisher_ladderUp_15
+  - first:
+      213: -3780354650870059666
+    second: Fisher_ladderUp_16
+  - first:
+      213: 8920158393529742967
+    second: Fisher_ladderUp_17
+  - first:
+      213: -4721922916793564152
+    second: Fisher_ladderUp_18
+  - first:
+      213: 4682751409445592376
+    second: Fisher_ladderUp_19
+  - first:
+      213: -6937151997517432583
+    second: Fisher_ladderUp_20
+  - first:
+      213: 4490854823528067304
+    second: Fisher_ladderUp_21
+  - first:
+      213: -878023244756823641
+    second: Fisher_ladderUp_22
+  - first:
+      213: 5949672958245741883
+    second: Fisher_ladderUp_23
+  - first:
+      213: -3683239934491666085
+    second: Fisher_ladderUp_24
+  - first:
+      213: -1884948216709743886
+    second: Fisher_ladderUp_25
+  - first:
+      213: -7583868434678941865
+    second: Fisher_ladderUp_26
+  - first:
+      213: 9024536845078678751
+    second: Fisher_ladderUp_27
+  - first:
+      213: 8828968078051461566
+    second: Fisher_ladderUp_28
+  - first:
+      213: 789998322851994569
+    second: Fisher_ladderUp_29
+  - first:
+      213: -2647373778519444326
+    second: Fisher_ladderUp_30
+  - first:
+      213: -2371283323943733235
+    second: Fisher_ladderUp_31
+  - first:
+      213: 4096083166828662848
+    second: Fisher_ladderUp_32
+  - first:
+      213: 2956794715250496144
+    second: Fisher_ladderUp_33
+  - first:
+      213: -3673696398060223525
+    second: Fisher_ladderUp_34
+  - first:
+      213: -6814332035154777219
+    second: Fisher_ladderUp_35
+  - first:
+      213: 2251819893704654359
+    second: Fisher_ladderUp_36
+  - first:
+      213: 4012690859243039116
+    second: Fisher_ladderUp_37
+  - first:
+      213: 7061879332364627517
+    second: Fisher_ladderUp_38
+  - first:
+      213: 6076306633923099981
+    second: Fisher_ladderUp_39
+  - first:
+      213: -2808020902411949263
+    second: Fisher_ladderUp_40
+  - first:
+      213: -637244293550450682
+    second: Fisher_ladderUp_41
+  - first:
+      213: 3738522216625669707
+    second: Fisher_ladderUp_42
+  - first:
+      213: 8883456518467662394
+    second: Fisher_ladderUp_43
+  - first:
+      213: -2833142550876793528
+    second: Fisher_ladderUp_44
+  - first:
+      213: 1475422356868098219
+    second: Fisher_ladderUp_45
+  - first:
+      213: 5739083454623557979
+    second: Fisher_ladderUp_46
+  - first:
+      213: 4915809131503218058
+    second: Fisher_ladderUp_47
+  - first:
+      213: 1305229364821240899
+    second: Fisher_ladderUp_48
+  - first:
+      213: -9171566008159929509
+    second: Fisher_ladderUp_49
+  - first:
+      213: -563213196842722240
+    second: Fisher_ladderUp_50
+  - first:
+      213: -2434956683128802034
+    second: Fisher_ladderUp_51
+  - first:
+      213: 9046890974983414648
+    second: Fisher_ladderUp_52
+  - first:
+      213: -7305730201509253242
+    second: Fisher_ladderUp_53
+  - first:
+      213: -5545448289764386474
+    second: Fisher_ladderUp_54
+  - first:
+      213: -3599504856211812743
+    second: Fisher_ladderUp_55
+  - first:
+      213: -5568966503325083948
+    second: Fisher_ladderUp_56
+  - first:
+      213: 6022711031599163087
+    second: Fisher_ladderUp_57
+  - first:
+      213: -1755125688332861996
+    second: Fisher_ladderUp_58
+  - first:
+      213: -3486984525982147620
+    second: Fisher_ladderUp_59
+  - first:
+      213: 1886908900098949508
+    second: Fisher_ladderUp_60
+  - first:
+      213: -7744524776485149498
+    second: Fisher_ladderUp_61
+  - first:
+      213: -3038068896960824885
+    second: Fisher_ladderUp_62
+  - first:
+      213: -5110902102926731420
+    second: Fisher_ladderUp_63
+  - first:
+      213: -8611511981947241200
+    second: Fisher_ladderUp_64
+  - first:
+      213: -2815942168842492651
+    second: Fisher_ladderUp_65
+  - first:
+      213: -3969468921507606412
+    second: Fisher_ladderUp_66
+  - first:
+      213: -789611361963932245
+    second: Fisher_ladderUp_67
+  - first:
+      213: 9159242282641906771
+    second: Fisher_ladderUp_68
+  - first:
+      213: 3533184232701577730
+    second: Fisher_ladderUp_69
+  - first:
+      213: 105239564293052601
+    second: Fisher_ladderUp_70
+  - first:
+      213: 8728379833453745963
+    second: Fisher_ladderUp_71
+  - first:
+      213: -6499156526450520748
+    second: Fisher_ladderUp_72
+  - first:
+      213: 3572704492636412391
+    second: Fisher_ladderUp_73
+  - first:
+      213: 4416723518006994893
+    second: Fisher_ladderUp_74
+  - first:
+      213: -1444613595111336876
+    second: Fisher_ladderUp_75
+  - first:
+      213: 6876246989637144939
+    second: Fisher_ladderUp_76
+  - first:
+      213: -2554368080592738486
+    second: Fisher_ladderUp_77
+  - first:
+      213: 557678403637750052
+    second: Fisher_ladderUp_78
+  - first:
+      213: -5736567537597602041
+    second: Fisher_ladderUp_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d0_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 728
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a135cf4a84319342bc2adac8908d05e
+      internalID: -1925644895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d0_f1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 728
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 284ccbfa9dbfc8e4fad69a3a000dc5c5
+      internalID: 1040316328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d0_f2
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 728
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 963cbd502d006734e89ed8497b449d21
+      internalID: 406054246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d0_f3
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 728
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5a4787a2c98964429a8fe7fa3515738
+      internalID: 1605628430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d0_f4
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 728
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72e30c68da14b9b47962186a5548b2d3
+      internalID: 315167072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d0_f5
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 728
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 023ae12cc9765094e870cf1c297b116d
+      internalID: -1831247096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d0_f6
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 728
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0dd3160b01ac6c458e0a1d6042ddfb8
+      internalID: -447697492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d0_f7
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 728
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0004ae23daad454eb763f01efede29d
+      internalID: 1180225895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d0_f8
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 728
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1879a6a65e580f34fb91cebc8cac96cc
+      internalID: 1881198147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d0_f9
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 728
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bef726bf38e8d654394dccf762145521
+      internalID: -591842555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d1_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 624
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 531aa43b7400ee349a51d41cfdfe5eca
+      internalID: 1959296308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d1_f1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 624
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42c0095a5ea91b3409c31faa7511b211
+      internalID: 1845634142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d1_f2
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 624
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a62180e6f4a77ab468509812db9f34ce
+      internalID: 1441845054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d1_f3
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 624
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5e9ec779876c854e9b15bf01ca7966d
+      internalID: -890807587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d1_f4
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 624
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6136d6bf705062c4eb40219d1236ca4f
+      internalID: 1351421854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d1_f5
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 624
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7a6a34dcaced6846a89741cee978038
+      internalID: -483716640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d1_f6
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 624
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be070823ab72d74498eae06e8a3b2aa6
+      internalID: 992721488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d1_f7
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 624
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76f322ba32f545a48bcd1af16b05ae2c
+      internalID: -62359370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d1_f8
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 624
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfd38fd045d8805429eca39ce76cc573
+      internalID: -1344706980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d1_f9
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 624
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05b68f30ab21bb04cb7e878ee62ace8d
+      internalID: 1817829352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d2_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 520
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9626473ffafd6044abb6b37b66bf0bd8
+      internalID: 140390030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d2_f1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 520
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d65860d3b46a7a499c570aab5d25a4f
+      internalID: -1795986542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d2_f2
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 520
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8aaa3f88be0ccc74f8290422f04ae9b2
+      internalID: -238388889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d2_f3
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 520
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98d3437025a54144c8f7d9322cbbfb79
+      internalID: -532370231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d2_f4
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 520
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fbf775dd6b63f4478c8484cc1fec848
+      internalID: -402225225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d2_f5
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 520
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd293fd1ddb10124daf2cf1b1f56eb17
+      internalID: -1256338924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d2_f6
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 520
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75de66ad0d0296f4bba44425d1ab2c4e
+      internalID: -2142787095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d2_f7
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 520
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52f6d3041fafb904fb09561b52cb0bc0
+      internalID: -862873722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d2_f8
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 520
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 323afa522ebf4e34081d5a67b797164e
+      internalID: -103810282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d2_f9
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 520
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56adeda9fdf8fbf42b1ebeb5e0044dd7
+      internalID: 130606538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d3_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 416
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a163de0b232c83439f8de6376318df5
+      internalID: 1796264587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d3_f1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 416
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c720a7f99aa0a949ae68eebc117e48d
+      internalID: 1477652895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d3_f2
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 416
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5dc13b9dc0cf40c49aef94651c833b8a
+      internalID: -661281903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d3_f3
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 416
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fc99d4fea92a794887db48418d0e3bd
+      internalID: 1556707570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d3_f4
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 416
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9875a207161347844a18b5de173c620c
+      internalID: -1650884783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d3_f5
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 416
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b954dde174e08584ea12493f70a6e004
+      internalID: -704075879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d3_f6
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 416
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39b63908a940d4141b30040771c8dbcd
+      internalID: 1778670927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d3_f7
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 416
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 195c1d05b378444499ef5d7920d8dd18
+      internalID: 273931337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d3_f8
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 416
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 388498090fbc2244a98faffc56e7002d
+      internalID: -1468477224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d3_f9
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 416
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbfaa9bd28355e8479d365c4bf77c21f
+      internalID: -506976810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d4_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 312
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70c279fcaa31f2c41bf5b28bc14cbe23
+      internalID: -921278464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d4_f1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 312
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bb54e90c0323834897396236645a15d
+      internalID: 691306887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d4_f2
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 312
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44bc8a34bf7914b468a806d4ff9f1c3a
+      internalID: -2118494978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d4_f3
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 312
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd43ac60c23cde3478a4323e3cbd51e9
+      internalID: 957309607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d4_f4
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 312
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7886bd623ba5c4498e15e425b176ec2
+      internalID: -706782443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d4_f5
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 312
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b55f21cddd13434c9ee96c677d9dffb
+      internalID: -1171191150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d4_f6
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 312
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 454bf7dc0b138364dbde0d99cd9085e9
+      internalID: 1812590937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d4_f7
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 312
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68e5875dd98c6284da84a6dcfd0828e6
+      internalID: 855729549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d4_f8
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 312
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03202d4e6286063458c5bb8290448491
+      internalID: -258578282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d4_f9
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 312
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0eb7dca000a2467439c0270bef386cd1
+      internalID: 475896233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d5_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 208
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a0a552f3cdb58e49a14348a402e07f2
+      internalID: 982704755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d5_f1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 208
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c28ec3f1c0097b44a948b7f276976b5
+      internalID: 654553805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d5_f2
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 208
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 225091c23538ee1488cb5cd589a3e098
+      internalID: -1022243039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d5_f3
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 208
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a092774eb400d9c4785f93671c51ea54
+      internalID: 1096066635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d5_f4
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 208
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b8931d9d7c64d84cbf80540fe700a54
+      internalID: -705416106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d5_f5
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 208
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78cb46e6e4cea8d4f93c6d5e2772a02b
+      internalID: 1893334212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d5_f6
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 208
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c404df0bfb0c5946b54a0337fda3bbd
+      internalID: -1759058263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d5_f7
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 208
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb7343916fa2bf74ebad61b51a7deecc
+      internalID: 1858767378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d5_f8
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 208
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86f517ef4b096dc40afbc8b5fbbe76d1
+      internalID: -233839677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d5_f9
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 208
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a8f8bd992600ab4da76b766a549370a
+      internalID: 348745762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d6_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 104
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6864e48c5e599104a86dc8b74d7ad649
+      internalID: 1725588149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d6_f1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 104
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a6dd17b042c42f459b9a7e82b939c56
+      internalID: -1850230678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d6_f2
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 104
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0570a425c7f7bad45bb0a4662658c6b4
+      internalID: -1082061097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d6_f3
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 104
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47c9b807236618548967cabb9d3ac4c9
+      internalID: 2040535383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d6_f4
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 104
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4581d46202f666b42af963884b806fee
+      internalID: 1836153226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d6_f5
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 104
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82d599516966695408cefdcaef2c20a2
+      internalID: -1931299024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d6_f6
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 104
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a741c117b320ec46a1bba2d3975ca4c
+      internalID: 1377162637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d6_f7
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 104
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2456a487d508c5e4cb576e0bc495a03c
+      internalID: 1880438519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d6_f8
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 104
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 267e318375b5db74d9d329fec85b08b4
+      internalID: -585146040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d6_f9
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 104
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4d203b6584fbf74598c2044c9e6369e
+      internalID: 1894331718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d7_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67873f08057878a4e95ee28aa837804a
+      internalID: 547428642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d7_f1
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7d0197b239cf5a4389870e18077da92
+      internalID: 426780916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d7_f2
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15c069a8ac8103646b631d1b490edd11
+      internalID: -1734209107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d7_f3
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 0
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9d2cd82cc36ca2418068e29538eda25
+      internalID: -822513582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d7_f4
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db0290acb06be3446a54bd5e0cc6779b
+      internalID: 946252828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d7_f5
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3592153c14e9704c963fb8924346360
+      internalID: -1660423522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d7_f6
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b489ab259c8c23a47bffa15ad914f53f
+      internalID: 1941562936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d7_f7
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 0
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30709d2fee26b6848b971170de3e4ed5
+      internalID: 1222988356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d7_f8
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 298931e2b9ef0014c8f6a54de064079b
+      internalID: 1769586675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fisher_ladderUp_d7_f9
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 80
+        height: 104
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13461539}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c6af0543251c20408ddb64b76a324c3
+      internalID: 2044702372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d58dd1d6cfd94494ba99ce740d0e260a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Fisher_ladderUp_d0_f0: -1925644895
+      Fisher_ladderUp_d0_f1: 1040316328
+      Fisher_ladderUp_d0_f2: 406054246
+      Fisher_ladderUp_d0_f3: 1605628430
+      Fisher_ladderUp_d0_f4: 315167072
+      Fisher_ladderUp_d0_f5: -1831247096
+      Fisher_ladderUp_d0_f6: -447697492
+      Fisher_ladderUp_d0_f7: 1180225895
+      Fisher_ladderUp_d0_f8: 1881198147
+      Fisher_ladderUp_d0_f9: -591842555
+      Fisher_ladderUp_d1_f0: 1959296308
+      Fisher_ladderUp_d1_f1: 1845634142
+      Fisher_ladderUp_d1_f2: 1441845054
+      Fisher_ladderUp_d1_f3: -890807587
+      Fisher_ladderUp_d1_f4: 1351421854
+      Fisher_ladderUp_d1_f5: -483716640
+      Fisher_ladderUp_d1_f6: 992721488
+      Fisher_ladderUp_d1_f7: -62359370
+      Fisher_ladderUp_d1_f8: -1344706980
+      Fisher_ladderUp_d1_f9: 1817829352
+      Fisher_ladderUp_d2_f0: 140390030
+      Fisher_ladderUp_d2_f1: -1795986542
+      Fisher_ladderUp_d2_f2: -238388889
+      Fisher_ladderUp_d2_f3: -532370231
+      Fisher_ladderUp_d2_f4: -402225225
+      Fisher_ladderUp_d2_f5: -1256338924
+      Fisher_ladderUp_d2_f6: -2142787095
+      Fisher_ladderUp_d2_f7: -862873722
+      Fisher_ladderUp_d2_f8: -103810282
+      Fisher_ladderUp_d2_f9: 130606538
+      Fisher_ladderUp_d3_f0: 1796264587
+      Fisher_ladderUp_d3_f1: 1477652895
+      Fisher_ladderUp_d3_f2: -661281903
+      Fisher_ladderUp_d3_f3: 1556707570
+      Fisher_ladderUp_d3_f4: -1650884783
+      Fisher_ladderUp_d3_f5: -704075879
+      Fisher_ladderUp_d3_f6: 1778670927
+      Fisher_ladderUp_d3_f7: 273931337
+      Fisher_ladderUp_d3_f8: -1468477224
+      Fisher_ladderUp_d3_f9: -506976810
+      Fisher_ladderUp_d4_f0: -921278464
+      Fisher_ladderUp_d4_f1: 691306887
+      Fisher_ladderUp_d4_f2: -2118494978
+      Fisher_ladderUp_d4_f3: 957309607
+      Fisher_ladderUp_d4_f4: -706782443
+      Fisher_ladderUp_d4_f5: -1171191150
+      Fisher_ladderUp_d4_f6: 1812590937
+      Fisher_ladderUp_d4_f7: 855729549
+      Fisher_ladderUp_d4_f8: -258578282
+      Fisher_ladderUp_d4_f9: 475896233
+      Fisher_ladderUp_d5_f0: 982704755
+      Fisher_ladderUp_d5_f1: 654553805
+      Fisher_ladderUp_d5_f2: -1022243039
+      Fisher_ladderUp_d5_f3: 1096066635
+      Fisher_ladderUp_d5_f4: -705416106
+      Fisher_ladderUp_d5_f5: 1893334212
+      Fisher_ladderUp_d5_f6: -1759058263
+      Fisher_ladderUp_d5_f7: 1858767378
+      Fisher_ladderUp_d5_f8: -233839677
+      Fisher_ladderUp_d5_f9: 348745762
+      Fisher_ladderUp_d6_f0: 1725588149
+      Fisher_ladderUp_d6_f1: -1850230678
+      Fisher_ladderUp_d6_f2: -1082061097
+      Fisher_ladderUp_d6_f3: 2040535383
+      Fisher_ladderUp_d6_f4: 1836153226
+      Fisher_ladderUp_d6_f5: -1931299024
+      Fisher_ladderUp_d6_f6: 1377162637
+      Fisher_ladderUp_d6_f7: 1880438519
+      Fisher_ladderUp_d6_f8: -585146040
+      Fisher_ladderUp_d6_f9: 1894331718
+      Fisher_ladderUp_d7_f0: 547428642
+      Fisher_ladderUp_d7_f1: 426780916
+      Fisher_ladderUp_d7_f2: -1734209107
+      Fisher_ladderUp_d7_f3: -822513582
+      Fisher_ladderUp_d7_f4: 946252828
+      Fisher_ladderUp_d7_f5: -1660423522
+      Fisher_ladderUp_d7_f6: 1941562936
+      Fisher_ladderUp_d7_f7: 1222988356
+      Fisher_ladderUp_d7_f8: 1769586675
+      Fisher_ladderUp_d7_f9: 2044702372
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

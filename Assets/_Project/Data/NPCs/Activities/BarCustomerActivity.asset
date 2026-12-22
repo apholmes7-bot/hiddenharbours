@@ -13,8 +13,11 @@ MonoBehaviour:
   m_Name: BarCustomerActivity
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcStandingActivityDef
   Id: npc_activity.bar_customer
+  DrinkRestState: drinkStanding
   Rotation:
     TurnSeconds: 8
+    SipState: drinkStanding
+    SipEveryTurns: 3
     Clips:
     - StateKey: leanOnBar
       Weight: 4

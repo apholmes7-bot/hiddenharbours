@@ -4,6 +4,7 @@
 // All zero in High Summer. Colours here are linear.
 float4 _PlantYear;
 float _FoliageSnow;
+float4 _SnowEdgeGrade;
 
 half3 PlantStraw(half3 rgb, float upward)
 {
@@ -13,6 +14,6 @@ half3 PlantStraw(half3 rgb, float upward)
     float spring = _PlantYear.x * smoothstep(.06,.56,_PlantYear.w);
     float dry = max(_PlantYear.y, max(_PlantYear.z, _PlantYear.x - spring));
     half3 result = lerp(lerp(rgb, straw, dry), bud, spring);
-    return lerp(result, half3(.71,.8,.85), saturate(upward * _FoliageSnow));
+    return lerp(result, half3(.71,.8,.85) * (1.0 + _SnowEdgeGrade.rgb), saturate(upward * _FoliageSnow));
 }
 #endif

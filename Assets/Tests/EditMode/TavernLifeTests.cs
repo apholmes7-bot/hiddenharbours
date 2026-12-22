@@ -71,14 +71,14 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 NpcClipRotation r = Load<NpcSeatedActivityDef>(Activities + n + ".asset").Rotation;
                 Assert.That(r.Clips.Where(c => c.BeatLocked).Select(c => c.StateKey),
-                            Is.EquivalentTo(new[] { "footTap", "clapAlongSeated" }), n);
+                            Is.EquivalentTo(new[] { "footTap", "clapAlongSeated", "sitClap", "sitTapFoot" }), n);
             }
             Assert.That(Load<NpcStandingActivityDef>(Activities + StandingListener + ".asset").Rotation.Clips
                             .Where(c => c.BeatLocked).Select(c => c.StateKey), Is.EquivalentTo(new[] { "clapAlong" }));
         }
 
         /// <summary>Every beat-locked clip a listener may pick is, on every rig 12 villager's skin that draws it, a loop of
-        /// the kit's 24 frames lasting exactly one band cycle: so its frame from the band's phase is the beat that is
+        /// the kit's original 24 frames or a shorter keyed gesture scrubbed over one band cycle, so the beat is
         /// heard.</summary>
         [Test]
         public void EveryBeatClip_IsALoopOfOneBandCycle_OnTheVillagersSkins()
@@ -92,8 +92,12 @@ namespace HiddenHarbours.Tests.EditMode
                 if (!skin.DrawsAsMesh(key)) continue;
                 Assert.That(skin.TryGetClip(key, out CharacterSkinDef.SkinClip clip), Is.True, skin.name + " " + key);
                 Assert.That(clip.Loop, Is.True, skin.name + " " + key);
-                Assert.That(clip.FrameCount, Is.EqualTo(KitLoopFrames), skin.name + " " + key);
-                Assert.That(clip.FrameCount / clip.FramesPerSecond, Is.EqualTo(band.LoopSeconds).Within(0.01), skin.name + " " + key);
+                int frames = key == "sitClap" ? 12 : key == "sitTapFoot" ? 8 : KitLoopFrames;
+                Assert.That(clip.FrameCount, Is.EqualTo(frames), skin.name + " " + key);
+                if (frames == KitLoopFrames)
+                    Assert.That(clip.FrameCount / clip.FramesPerSecond, Is.EqualTo(band.LoopSeconds).Within(0.01), skin.name + " " + key);
+                else
+                    Assert.AreEqual(frames / 2, TavernClipSchedule.FrameFromLoopPhase(0.5, frames));
                 checkedClips++;
             }
             Assert.That(checkedClips, Is.GreaterThan(10), "the villagers' beat clips were read");

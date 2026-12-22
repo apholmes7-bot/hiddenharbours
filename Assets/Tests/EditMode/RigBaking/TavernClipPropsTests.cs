@@ -97,6 +97,23 @@ namespace HiddenHarbours.Tests.RigBaking
         static void AssertNear(Vector3 want, Vector3 got, string what) =>
             Assert.Less((want - got).magnitude, 1e-5f, $"{what}: wanted {want}, got {got}");
 
+        [TestCase("sitDrink", "mug_pewter")]
+        [TestCase("drinkStanding", "mug_stoneware")]
+        public void DrinkersShareTheBakedTavernVessel(string state, string variant)
+        {
+            var mug = Piece(variant);
+            Assert.IsNotNull(mug);
+            Assert.IsTrue(mug.IsUsable());
+            foreach (var (name, skin) in Skins())
+            {
+                if (!skin.DrawsAsMesh(state)) continue;
+                Assert.IsTrue(skin.TryGetClipProps(state, out var track), name);
+                CollectionAssert.AreEqual(new[] { mug }, track.Pieces, name);
+                for (int f = 0; f < track.FrameCount; f++)
+                    Assert.AreEqual(1, FigureClipPropMeshes.PiecesOn(track, f), $"{name} {state} f{f}");
+            }
+        }
+
         [Test]
         public void EveryPieceAClipNames_IsABakedUsableFlatUnlinedMesh()
         {

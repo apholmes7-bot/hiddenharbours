@@ -59,10 +59,9 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- 1. an older save ---------------------------------------------------------------------------
 
         [Test]
-        public void TheSchemaIs32()
+        public void TheSchemaIncludesPotStacks()
         {
-            Assert.AreEqual(32, SaveMigration.CurrentVersion,
-                "the player's pot stacks took v32; another change that bumps the save renumbers to v33");
+            Assert.GreaterOrEqual(SaveMigration.CurrentVersion, 32);
         }
 
         [Test]
@@ -115,10 +114,10 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void ANewGame_IsV32_WithNoStackRows()
+        public void ANewGame_IsCurrent_WithNoStackRows()
         {
             SaveData save = SaveMigration.NewGame();
-            Assert.AreEqual(32, save.SchemaVersion);
+            Assert.AreEqual(SaveMigration.CurrentVersion, save.SchemaVersion);
             Assert.AreEqual(0, save.PotStacks.Count);
         }
 

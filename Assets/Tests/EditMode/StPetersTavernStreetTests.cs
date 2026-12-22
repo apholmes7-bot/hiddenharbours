@@ -157,7 +157,11 @@ namespace HiddenHarbours.Tests.EditMode
                         Assert.AreEqual(StPetersWoodsPlanter.LitShrubMaterialPath, AssetDatabase.GetAssetPath(prefab.GetComponent<SpriteRenderer>().sharedMaterial), p.Name);
                         break;
                     default:
-                        Assert.IsFalse(shadow, $"{p.Name} casts a shadow its neighbours (the tavern, the houses, the fuel shed, the roadside props) do not");
+                        // Its neighbours (the tavern, the houses, the fuel shed, the roadside props) carry no SpriteShadow in
+                        // their prefabs either: the sun caster rules give each its sun shadow at run time, so a piece's
+                        // shadow is the rules' to give, not baked into its prefab.
+                        Assert.IsFalse(shadow, $"{p.Name} carries a baked SpriteShadow; its neighbours carry none in their " +
+                                               "prefabs and take their sun shadow from the sun caster rules at run time");
                         break;
                 }
             }

@@ -25,7 +25,7 @@ namespace HiddenHarbours.Vehicles
     /// </summary>
     [RequireComponent(typeof(VehicleController))]
     [DisallowMultipleComponent]
-    public sealed class ForkCarrier : MonoBehaviour, ICarriedLoadView
+    public sealed partial class ForkCarrier : MonoBehaviour, ICarriedLoadView
     {
         private const float Unposed = -1f;
 
@@ -265,6 +265,8 @@ namespace HiddenHarbours.Vehicles
                 return;
             }
 
+            if (TryLiftFromBed(spec, next)) return;
+
             Scan(spec, out ILiftable best, out ForkEngagement bestEng, out ILiftable near);
             if (best == null)
             {
@@ -366,6 +368,8 @@ namespace HiddenHarbours.Vehicles
                 _lift = next;
                 return;
             }
+
+            if (TryLowerOverVehicle(spec, next)) return;
 
             float pocketTop = _load.Shape.PocketTopMeters;
             if (next > pocketTop)

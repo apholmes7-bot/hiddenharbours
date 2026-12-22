@@ -47,6 +47,10 @@ namespace HiddenHarbours.World
         [Tooltip("The clips she may play, each with its weight.")]
         public NpcClipChoice[] Clips = Array.Empty<NpcClipChoice>();
 
+        [Tooltip("Play one cycle of this clip on a regular turn, staggered by villager.")]
+        public string SipState;
+        [Min(0)] public int SipEveryTurns;
+
         [Tooltip("The band whose beat the beat-locked choices keep, and in whose hours (TavernBandDef.PlaysFromHour " +
                  "to PlaysUntilHour) they are picked. None: a beat-locked choice is never picked.")]
         public TavernBandDef Band;
@@ -82,6 +86,18 @@ namespace HiddenHarbours.World
             heldProp = null;
             bool beat = bandPlaying && Band != null;
             int pick = TavernClipSchedule.PickTurn(Clips, TurnSeconds, flowSeconds, key, in lengths, beat, out double into);
+            if (SipEveryTurns > 0 && TurnSeconds > 0 && !string.IsNullOrEmpty(SipState)
+                && lengths.TryClip(SipState, out float sipLength, out _))
+            {
+                double turn = Math.Floor(flowSeconds / TurnSeconds + TavernClipSchedule.KeyPhase01(key));
+                double phase = Math.Floor(TavernClipSchedule.Hash01(key, 0) * SipEveryTurns);
+                if ((turn + phase) % SipEveryTurns == 0)
+                {
+                    if (!TavernClipSchedule.TryTurnScrub(into, TurnSeconds, sipLength, false, out scrub01)) return false;
+                    stateKey = SipState;
+                    return true;
+                }
+            }
             if (pick < 0 || string.IsNullOrEmpty(Clips[pick].StateKey)) return false;
             if (Clips[pick].BeatLocked)
             {

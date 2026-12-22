@@ -31,6 +31,11 @@ MonoBehaviour:
   StartDayOfSeason: 1
   DaysPerWeek: 7
   DaysPerSeason: 28
+  FestiveStartDay: 10
+  FestiveEndDay: 18
+  FestiveLayout: {fileID: 4900000, guid: fb15264b8c734633a9665a24a65fd56e, type: 3}
+  FestiveAtlas: {fileID: 2800000, guid: d8e11d2ad3e0462a9389b28debdc353b, type: 3}
+  FestiveMaterial: {fileID: 2100000, guid: e41a93ddb4d64064a90f725ea27b61c2, type: 2}
   MarketDayIndex: 4
   InteractChooserEnabled: 1
   InteractChooserMaxPriority: 0
@@ -402,6 +407,8 @@ MonoBehaviour:
     StandoffMetres: 0.275
     ClimbLoopSeconds: 1.1
     TransitionSeconds: 0.45
+    WashboardStepSeconds: 0.9
+    WashboardGripSeconds: 0.4
   DisplacedWater:
     WaveExaggeration: 1.6
     ShoreBandCoefficient: 2
@@ -483,6 +490,11 @@ MonoBehaviour:
   MeshCharacter: 1
   MeshCharacterAshore: 1
   MeshCast: 1
+  DeckStances:
+    SwayDegrees: 1.5
+    StrongDegrees: 6
+    BraceDegrees: 11
+    CrewFooting: 1
   MeshCastAshore: 1
   FoliageSilhouette: 1
   FoliageSilhouetteTint: {r: 0.94, g: 0.9, b: 0.82, a: 1}
@@ -492,6 +504,42 @@ MonoBehaviour:
     SnowfallDays: 11
     MeltStartDayOfEarlySpring: 1
     MeltDays: 28
+    ThawInterval: 14
+    ThawCover: 0.38
+    SpringHighWater: 2.2
+    TideMargin: 0.16
+    DriftMetres: 4.5
+    BuriedPlantMetres: 0.32
+    SandCover: 0.94
+    StoneCover: 0.48
+    TrackWeight: 0.28
+    RoofOpacity: 0.73
+    DeckOpacity: 0.65
+    ClearedFraction: 0.31
+    MinFacetUp: 0.45
+    DuskSnow: {r: 0.584, g: 0.776, b: 1, a: 1}
+    SnowShade: {r: 0.765, g: 0.835, b: 0.878, a: 1}
+    SnowMiddle: {r: 0.827, g: 0.886, b: 0.91, a: 1}
+    SnowLight: {r: 0.969, g: 0.984, b: 1, a: 1}
+  Snowfall:
+    DesktopFlakes: 480
+    MobileFlakes: 180
+    FlurryDensity: 0.56
+    SteadyDensity: 0.8
+    LampMix: 0.55
+    NightFlake: {r: 0.66, g: 0.76, b: 0.86, a: 1}
+    DayFlake: {r: 0.94, g: 0.98, b: 1, a: 1}
+    SteadyRain: 0.09
+    BlizzardRain: 0.35
+    LooseCover: 0.6
+    ThawRain: 0.22
+    VeilOpacity: 0.34
+    BlowingWind: 8
+    BlizzardWind: 13
+    FallSpeed: 1.25
+    WindResponse: 0.22
+    BlowingResponse: 0.7
+    StreakPixels: 6
   DepthDrop:
     SinkSpeedPerKgMps: 2
     MinSinkSpeedMps: 0.5

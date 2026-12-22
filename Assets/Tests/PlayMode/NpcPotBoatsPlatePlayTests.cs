@@ -107,7 +107,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 for (double t = plan.StartSeconds; t < plan.SoldAtSeconds && down < 0; t += 0.25)
                 {
                     NpcLandingMoment m = plan.MomentAt(t);
-                    if (onLadder < 0 && m.Ashore && m.Crate >= 0) onLadder = t + 0.5 * def.LadderSeconds;
+                    if (onLadder < 0 && m.WharfCrate >= 0) onLadder = t + 0.5 * def.LadderSeconds;
                     if (onWharf < 0 && m.Ashore && m.Crate >= 0 && m.Position.y > midRoute.y) onWharf = t;
                     if (plan.AtCounterAt(t) > 0) down = t;
                 }
@@ -141,7 +141,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 for (double t = landing.StartSeconds; t < landing.SoldAtSeconds && counter < 0; t += 0.25)
                 {
                     NpcLandingMoment m = landing.MomentAt(t);
-                    if (ladder < 0 && m.OnLadder && m.Crate >= 0) ladder = t + 0.5 * other.LadderSeconds;
+                    if (ladder < 0 && m.WharfCrate >= 0) ladder = t + 0.5 * other.LadderSeconds;
                     if (wharf < 0 && m.Ashore && m.Crate >= 0 && m.Position.y > half.y) wharf = t;
                     if (landing.AtCounterAt(t) > 0) counter = t;
                 }

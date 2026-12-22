@@ -66,7 +66,7 @@ namespace HiddenHarbours.Tests.RigBaking
         public void Rig12TakesTheTavernAddOn_AfterItsStowCopy_AndTheBakeTakesEveryClip()
         {
             CharacterClipAddOn[] addOns = CharacterRigKit.Rig12.ClipAddOns;
-            CollectionAssert.AreEqual(new[] { CharacterClipAddOn.Stow12, CharacterClipAddOn.Tavern12 }, addOns);
+            CollectionAssert.AreEqual(new[] { CharacterClipAddOn.Stow12, CharacterClipAddOn.Tavern12, CharacterClipAddOn.Keyed12 }, addOns);
             Assert.IsTrue(Host.EvaluateBool(CharacterClipAddOn.Tavern12.LoadedJs), CharacterClipAddOn.Tavern12.LoadedJs);
             Assert.IsTrue(Host.EvaluateBool(CharacterClipAddOn.Stow12.LoadedJs), "the stow copy is gone with the tavern loaded");
             string[] added = List(Host, CharacterClipAddOn.Tavern12.AddedClipsJs);

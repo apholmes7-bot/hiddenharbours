@@ -173,6 +173,7 @@ namespace HiddenHarbours.Core
         private readonly bool[] _subtree;
         private readonly int _pelvis, _spine, _neck;
         private readonly int _hipL, _kneeL, _footL, _hipR, _kneeR, _footR;
+        private readonly int _toolR;
         private readonly int _shoulderL, _elbowL, _palmL, _shoulderR, _elbowR, _palmR;
 
         /// <summary>The bone ids the solve needs. The palm is the hand's <c>carry</c> socket.</summary>
@@ -224,6 +225,7 @@ namespace HiddenHarbours.Core
             _hipL = Find(bones, HipLId); _kneeL = Find(bones, KneeLId); _footL = Find(bones, FootLId);
             _hipR = Find(bones, HipRId); _kneeR = Find(bones, KneeRId); _footR = Find(bones, FootRId);
             _shoulderL = Find(bones, ShoulderLId); _elbowL = Find(bones, ElbowLId); _palmL = Find(bones, PalmLId);
+            _toolR = Find(bones, HeldPropSockets.RightHandTool);
             _shoulderR = Find(bones, ShoulderRId); _elbowR = Find(bones, ElbowRId); _palmR = Find(bones, PalmRId);
 
             IsUsable = n > 0 && _pelvis >= 0 && _spine >= 0
@@ -781,6 +783,20 @@ namespace HiddenHarbours.Core
             Vector3 e1 = Pos(world, b), c1 = Pos(world, c);
             Rotate(world, b, e1, Quaternion.FromToRotation(c1 - e1, reached - e1));
             return dT / reach;
+        }
+
+        /// <summary>Reuse the two-bone reach for a right-handed prop. Keep the
+        /// clip's own elbow pole and the rest of the pose, including its head turn.</summary>
+        public void ReachRightTool(Matrix4x4[] world, Vector3 grip)
+        {
+            if (!IsUsable || _toolR < 0 || world == null || world.Length < _parent.Length) return;
+            // Let the shoulder follow a long reach by the shortfall, keeping both bone lengths.
+            Vector3 shoulder = Pos(world, _shoulderR), elbow = Pos(world, _elbowR);
+            float span = Vector3.Distance(shoulder, elbow) + Vector3.Distance(elbow, Pos(world, _toolR));
+            Vector3 delta = grip - shoulder;
+            if (delta.magnitude > span)
+                Translate(world, _shoulderR, delta - delta.normalized * span);
+            TwoBone(world, _shoulderR, _elbowR, _toolR, grip, Pos(world, _elbowR));
         }
 
         private static Vector3 Perpendicular(Vector3 v, Vector3 unitAxis) => v - Vector3.Dot(v, unitAxis) * unitAxis;

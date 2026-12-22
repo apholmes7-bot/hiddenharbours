@@ -71,6 +71,8 @@ namespace HiddenHarbours.Tests.PlayMode
         internal IEnumerator RunDockLadderContactPlate()
         {
             string output = Path.GetFullPath(Path.Combine(Application.dataPath, "../Evidence~/dock-lines/pr1/plates-ruling-14"));
+            bool washboard = SkipperMotionPlatePlayTests.WashboardPlate;
+            if (washboard) output = System.Environment.GetEnvironmentVariable("HH_ANIM_CAPTURE");
             Directory.CreateDirectory(output);
             File.WriteAllText(Path.Combine(output, "_floor.txt"), DateTime.UtcNow.ToString("O", CultureInfo.InvariantCulture));
             yield return Arrive(NineMileCreekScene, Noon);
@@ -96,6 +98,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 $"registered hulls {hullsBefore} -> {IsoFacetHullRegistry.Count}. " +
                 "No banked scene asset edited; camera-visible geometry retained.\n");
             SetTheSwitch(true);
+            // Hull removal also reveals her reflection below the boat. Compare only
+            // her actual silhouette, keeping the zero-loss rule for every body pixel.
+            _switchOn.WaterMirrorStrength = 0f;
             if (_player.GetComponent<DeckWalkController>() == null)
                 _player.gameObject.AddComponent<DeckWalkController>();
             if (_player.GetComponent<CharacterClipPlayer>() == null)
@@ -118,7 +123,8 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             yield return FindHerPresenter();
 
-            var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Dory.asset");
+            var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>(washboard
+                ? "Assets/_Project/Data/Boats/LobsterStandardOpenFundy.asset" : "Assets/_Project/Data/Boats/Dory.asset");
             Assert.IsNotNull(hull);
             var boatGo = _stage.Track(new GameObject("Contact plate dory"));
             var boat = boatGo.AddComponent<BoatController>();
@@ -222,7 +228,7 @@ namespace HiddenHarbours.Tests.PlayMode
             riderTick.Invoke(_rider, null);
             try
             {
-                foreach (float water in new[] { 2.2f, -2.2f })
+                foreach (float water in washboard ? SkipperMotionPlatePlayTests.PlateLevels : new[] { 2.2f, -2.2f })
                 {
                     sea.Water = water;
                     Assert.AreEqual(water, HullTideRide.WaterLevelNow(), .0001f,
@@ -245,6 +251,32 @@ namespace HiddenHarbours.Tests.PlayMode
                         var seat = (Vector3)typeof(ControlSwitcher).GetField("_moveLadderSeat", flags).GetValue(controls);
                         // Foot OF THE CLIMB (root waypoint), separate from the two published sole pins below.
                         float foot = seat.y - LadderBoardingMath.ProjectHeight(gap, IsoGround.CameraElevationDegrees);
+                        if (washboard)
+                        {
+                            string shot = $"player-{SkipperMotionPlatePlayTests.Tide(water)}-{(direction == "Boarding" ? "down" : "up")}";
+                            bool grip = false, rungs = false;
+                            for (int i = 0; i < 240; i++)
+                            {
+                                float dt = i == 0 ? 0f : .25f;
+                                controls.TickBoardingMove(dt);
+                                clip.Advance(dt);
+                                clock.SeekTo(clock.TotalSeconds + dt);
+                                yield return SkipperMotionPlatePlayTests.Settle();
+                                SkipperMotionPlatePlayTests.CaptureClose(_stage, output, shot, i, DrawnPoint());
+                                if (controls.WashboardStage == WashboardCrossing.Stage.Grip) grip = true;
+                                if (controls.WashboardStage == WashboardCrossing.Stage.Rungs)
+                                {
+                                    Assert.AreEqual(direction == "Disembarking", grip);
+                                    rungs = true;
+                                }
+                                Debug.Log($"[washboard] {shot} {i} {controls.WashboardStage} gap={gap} loops={loops} {clip.Clip} {DrawnPoint()}");
+                                if (!controls.IsBoardingMove) break;
+                            }
+                            Assert.IsTrue(grip);
+                            Assert.AreEqual(water < 2.2f, rungs);
+                            Assert.AreEqual(direction == "Boarding" ? ControlMode.OnDeck : ControlMode.OnFoot, controls.Mode);
+                            continue;
+                        }
                         int shots = 0, lastFrame = -1, sequenceFrame = 0;
                         CharacterClip lastClip = CharacterClip.None;
                         string lastLeg = "";
@@ -273,7 +305,7 @@ namespace HiddenHarbours.Tests.PlayMode
                             riderTick.Invoke(_rider, null); // publish the real handoff's mode; never force OnFoot
                             Assert.IsTrue(_presenter.DrawsInsteadOfSprite, _presenter.NotDrawingReason);
                             if (!controls.IsBoardingMove) afterComplete = moving ? 0 : afterComplete + 1;
-                            if (clip.Clip == CharacterClip.LadderDown)
+                            if (clip.Clip == CharacterClip.LadderDown || clip.Clip == CharacterClip.LadderUp)
                             {
                                 Assert.IsTrue(_presenter.DrawsAshore, _presenter.NotDrawingReason);
                                 Assert.AreEqual(clip.Frame, _presenter.AshoreFigure.DrawnFrame);
@@ -300,7 +332,7 @@ namespace HiddenHarbours.Tests.PlayMode
                                 byte[] image = _stage.Capture();
                                 frameImage = image;
                                 shots++;
-                                if (!visibleClimberProved && clip.Clip == CharacterClip.LadderDown)
+                                if (!visibleClimberProved && (clip.Clip == CharacterClip.LadderDown || clip.Clip == CharacterClip.LadderUp))
                                 {
                                     _presenter.AshoreFigure.Visible = false;
                                     byte[] absent = _stage.Capture();
@@ -323,7 +355,7 @@ namespace HiddenHarbours.Tests.PlayMode
                             var figureOverlay = _presenter.DrawsAshore ? drawnFigure.AshoreOverlay : hullPose.OverlayRenderer;
                             var hullOverlay = hullPose.OverlayRenderer;
                             int visiblePixels = -1, withoutHullPixels = -1, missingPixels = -1, referenceMismatch = -1;
-                            string occlusionRule = direction == "Boarding" && !_presenter.DrawsAshore ? "aboard-balance" : "zero-loss";
+                            string occlusionRule = direction == "Boarding" && !_presenter.DrawsAshore ? "aboard-stance" : "zero-loss";
                             string withoutHullName = "";
                             if (drawOrderFrame)
                             {
@@ -345,13 +377,21 @@ namespace HiddenHarbours.Tests.PlayMode
                                     SaveFrame(withoutHull, withoutHullName);
                                     SaveFrame(absent, name.Replace(".png", "-without-figure.png"));
                                     SaveFrame(neither, name.Replace(".png", "-neither.png"));
-                                    if (occlusionRule == "aboard-balance")
+                                    if (occlusionRule == "aboard-stance")
                                     {
-                                        Assert.AreEqual("balance", drawnFigure.DrawnStateKey);
+                                        var standPose = new DeckStancePose(GameServices.Config.DeckStances,
+                                            hullPose.RollDegrees, hullPose.RollPeakDegrees, hullPose.RollPhaseDegrees,
+                                            ((ICharacterFigureStand)_rider).FigureDeckBearingDegrees, _rider.DeckFooting);
+                                        Assert.AreEqual(standPose.State, drawnFigure.DrawnStateKey);
+                                        Assert.IsTrue(_iso.Visual.Skin.TryGetClip(standPose.State, out var stanceClip));
+                                        int stanceFrame = standPose.Frame(stanceClip.FrameCount);
+                                        Assert.AreEqual(stanceFrame, drawnFigure.DrawnFrame);
+                                        var stanceLife = new IsoCharacterFigureRenderer.Life
+                                        { DeckWeight = standPose.Weight(stanceFrame, stanceClip.FrameCount) };
                                         referenceGo.transform.SetLocalPositionAndRotation(
                                             ((ICharacterFigureStand)_rider).FigureStandRigMetres,
                                             Quaternion.AngleAxis(_presenter.FigureYawDegrees, Vector3.forward));
-                                        Assert.IsTrue(referenceFigure.SetPose("balance", drawnFigure.DrawnFrame));
+                                        Assert.IsTrue(referenceFigure.SetPose(standPose.State, stanceFrame, stanceLife));
                                         figureTick.Invoke(referenceFigure, null);
                                         referenceFigure.Visible = true;
                                         byte[] referenceWithoutHull = _stage.Capture();

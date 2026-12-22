@@ -68,6 +68,8 @@ namespace HiddenHarbours.App
 
         private bool _hasBoardedFrom;
         private Vector2 _boardedFrom;
+        private PlayerWashboardMove _crewCrossing;
+        private float _approachSeconds;
         private Vector3 _stepFrom;
         private Vector2 _stepLanding;
         private float _stepElapsed, _stepSeconds;
@@ -246,8 +248,11 @@ namespace HiddenHarbours.App
                 case Phase.SteppingAboard:
                 {
                     float v = _stepElapsed / _stepSeconds;
-                    _player.position = NpcPotCrewRules.HopAt(_stepFrom, Seat(), v, _def.CrewStepHopMeters);
+                    if (_crewCrossing.Active)
+                        _player.position = _crewCrossing.At(_stepElapsed, true, _stepFrom.z);
+                    else _player.position = NpcPotCrewRules.HopAt(_stepFrom, Seat(), v, _def.CrewStepHopMeters);
                     if (v < 1f) break;
+                    _crewCrossing.End(false);
                     _phase = Phase.Aboard;
                     PoseTheHand();
                     break;
@@ -257,7 +262,18 @@ namespace HiddenHarbours.App
                 {
                     float v = _stepElapsed / _stepSeconds;
                     var landing = new Vector3(_stepLanding.x, _stepLanding.y, _player.position.z);
-                    _player.position = NpcPotCrewRules.HopAt(_stepFrom, landing, v, _def.CrewStepHopMeters);
+                    if (_crewCrossing.Active)
+                    {
+                        if (_stepElapsed < _approachSeconds)
+                        {
+                            Vector2 feet = Vector2.Lerp(_stepFrom, _crewCrossing.DeckFeet, _stepElapsed / _approachSeconds);
+                            _player.position = new Vector3(feet.x, feet.y, _stepFrom.z);
+                            break;
+                        }
+                        _player.position = _crewCrossing.At(_stepElapsed - _approachSeconds, false, _stepFrom.z);
+                        if (v >= 1f) _crewCrossing.End(true);
+                    }
+                    else _player.position = NpcPotCrewRules.HopAt(_stepFrom, landing, v, _def.CrewStepHopMeters);
                     if (v < 1f) break;
                     ReleaseThePlayer();
                     break;
@@ -273,6 +289,19 @@ namespace HiddenHarbours.App
             _stepElapsed = 0f;
             _stepFrom = _player.position;
             float walk = _def.CrewDeckWalkMetersPerSecond;
+            if (_def.LandingRoute != null && _def.LandingRoute.Length > 0 &&
+                BoardingLadders.TryFindNearestNow(_def.LandingRoute[0], GameServices.LadderBoarding.LadderReachMetres, out var ladder) &&
+                _crewCrossing.Begin(_player, _hullRoot, _hull.Visual, ladder,
+                    phase == Phase.SteppingAboard ? (Vector2)_stepFrom : _stepLanding, walk, _def.StepAshoreLocalMeters))
+            {
+                _approachSeconds = 0f;
+                if (phase == Phase.SteppingAboard)
+                    _walk.SeedFromDeckPoint(_crewCrossing.Path.Sole, DrawnHeading(), DrawnHeading());
+                else
+                    _approachSeconds = Vector2.Distance(_stepFrom, _crewCrossing.DeckFeet) / Mathf.Max(.1f, walk);
+                _stepSeconds = _approachSeconds + _crewCrossing.Path.Duration;
+                return;
+            }
             _stepSeconds = NpcPotCrewRules.StepSeconds(Vector2.Distance(_stepFrom, to), walk, _def.CrewStepHopMeters,
                                                        _def.CrewStepSeconds);
         }
@@ -312,6 +341,7 @@ namespace HiddenHarbours.App
 
         private void ReleaseThePlayer()
         {
+            _crewCrossing.End(false);
             if (_playerWalk != null) _playerWalk.enabled = true;
             if (_body != null) _body.simulated = _bodyWasSimulated;
             if (_figure != null) _figure.Release();

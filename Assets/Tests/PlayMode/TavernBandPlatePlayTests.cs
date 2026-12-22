@@ -34,7 +34,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// batch run cannot hold still), so the band keeps the waltz's tempo on the paused game clock and every picture is
     /// a pure function of the time it names.</para>
     /// </summary>
-    public class TavernBandPlatePlayTests
+    public partial class TavernBandPlatePlayTests
     {
         const string Region = "StPeters";
         const string BuildingName = "tavern";

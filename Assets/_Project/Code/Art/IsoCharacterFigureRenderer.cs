@@ -48,7 +48,7 @@ namespace HiddenHarbours.Art
     /// a bookkeeping one. Aboard is unchanged by the ashore path; that debt is still owed.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class IsoCharacterFigureRenderer : MonoBehaviour
+    public sealed partial class IsoCharacterFigureRenderer : MonoBehaviour
     {
         private CharacterSkinDef _def;
         private Material _facetMaterial;
@@ -214,6 +214,7 @@ namespace HiddenHarbours.Art
         /// </summary>
         public struct Life
         {
+            public ClipPropSurface PropSurface;
             /// <summary>True when <see cref="Target"/> names something to look at.</summary>
             public bool HasTarget;
 
@@ -247,6 +248,7 @@ namespace HiddenHarbours.Art
 
             /// <summary>0 draws the captured pose, 1 the frame asked for (<see cref="FigurePoseBlend"/>).</summary>
             public float BlendWeight;
+            public float? DeckWeight;
         }
 
         /// <summary>
@@ -281,6 +283,7 @@ namespace HiddenHarbours.Art
         // allocated with _world in Configure, so a blend costs no allocation).
         private Matrix4x4[] _drawnWorld, _blendFrom, _blendOut;
         private bool _hasDrawnPose;
+        private float _deckWeight = 1f;
         private bool _drawnBlending;
         private float _drawnBlendWeight = 1f;
 
@@ -378,7 +381,7 @@ namespace HiddenHarbours.Art
             Teardown(keepDef: true);
             _hull = GetComponentInParent<IsoFacetHullRenderer>();
 
-            ReadBindMesh(def);
+            ReadBindMesh(def, def.BindMesh);
             BuildFenceMaps(def);
             BuildRampTextures(def);
             BuildMaterial(def);
@@ -418,7 +421,7 @@ namespace HiddenHarbours.Art
                         $"{(colours[m] == null ? "none" : colours[m].Length.ToString())}.", nameof(colours));
                 copy[m] = (Color32[])colours[m].Clone();
             }
-            Repaint(RampsOf(_def, copy));
+            RepaintWardrobe(copy);
             Recoloured = true;
         }
 
@@ -426,7 +429,7 @@ namespace HiddenHarbours.Art
         public void ResetColours()
         {
             if (!IsConfigured || !Recoloured) return;
-            Repaint(RampsOf(_def, null));
+            RepaintWardrobe(null);
             Recoloured = false;
         }
 
@@ -437,19 +440,20 @@ namespace HiddenHarbours.Art
         /// uploaded, so a test reads these.</summary>
         internal Color32[][] ShownRamps { get; private set; }
 
-        private void Repaint(Color32[][] ramps)
+        private void Repaint(Color32[][] ramps, int paletteRow = -1)
         {
             DestroyRampTextures();
-            BuildRampTextures(_def, ramps);
+            if (paletteRow >= 0) UsePalette(ramps, paletteRow);
+            else BuildRampTextures(_def, ramps);
+            SetPaletteRows(_inkApplied);
             _facetMaterial.SetTexture(IsoFacetShaderIds.RampTex, _rampTex);
             _facetMaterial.SetTexture(IsoFacetShaderIds.DarkRampTex, _inkApplied ? _stepRampTex : _darkRampTex);
         }
 
         // ---------------------------------------------------------------- the bind mesh
 
-        private void ReadBindMesh(CharacterSkinDef def)
+        private void ReadBindMesh(CharacterSkinDef def, Mesh bind)
         {
-            Mesh bind = def.BindMesh;
             _srcVerts = bind.vertices;
             _srcNorms = bind.normals;
             if (_srcNorms == null || _srcNorms.Length != _srcVerts.Length)
@@ -458,7 +462,7 @@ namespace HiddenHarbours.Art
                 _srcNorms = bind.normals;
             }
             _weights = bind.boneWeights;
-            _bindposes = bind.bindposes;
+            if (_attire == null) _bindposes = bind.bindposes;
 
             int bones = def.Bones.Length;
             if (_bindposes == null || _bindposes.Length < bones)
@@ -468,17 +472,20 @@ namespace HiddenHarbours.Art
 
             _outVerts = (Vector3[])_srcVerts.Clone();   // the bind pose until the first SetPose
             _outNorms = new Vector3[_srcVerts.Length];
-            _world = new Matrix4x4[bones];
-            _drawnWorld = new Matrix4x4[bones];
-            _blendFrom = new Matrix4x4[bones];
-            _blendOut = new Matrix4x4[bones];
-            _hasDrawnPose = false;
-            _drawnBlending = false;
-            _drawnBlendWeight = 1f;
-            _skin = new Matrix4x4[bones];
-            // The skin's own torso, measured once from its bind mesh: the arms are kept out of it.
-            _rowSolver = new RowingPoseSolver(def.Bones, RowingBodyVolume.Of(def));
-            _drawnRowing = false;
+            if (_attire == null) // All three binds share the same pose buffers and joints.
+            {
+                _world = new Matrix4x4[bones];
+                _drawnWorld = new Matrix4x4[bones];
+                _blendFrom = new Matrix4x4[bones];
+                _blendOut = new Matrix4x4[bones];
+                _hasDrawnPose = false;
+                _drawnBlending = false;
+                _drawnBlendWeight = 1f;
+                _skin = new Matrix4x4[bones];
+                // The skin's own torso, measured once from its bind mesh: the arms are kept out of it.
+                _rowSolver = new RowingPoseSolver(def.Bones, RowingBodyVolume.Of(def));
+                _drawnRowing = false;
+            }
 
             // ONE mesh, written into every frame — MarkDynamic so the driver keeps it in a buffer it
             // expects to be rewritten. The topology and every UV channel are copied once, here: only
@@ -630,13 +637,13 @@ namespace HiddenHarbours.Art
         /// given (a recolour), else the def's own. A material with no colours is drawn in the keyline,
         /// as it always has been.
         /// </summary>
-        private static Color32[][] RampsOf(CharacterSkinDef def, Color32[][] colours)
+        private Color32[][] RampsOf(CharacterSkinDef def, Color32[][] colours)
         {
-            int count = Mathf.Min(def.Materials.Length, CharacterSkinDef.MaxMaterials(def.ToneRule));
+            int count = Mathf.Min(ActiveMaterials.Length, CharacterSkinDef.MaxMaterials(def.ToneRule));
             var ramps = new Color32[count][];
             for (int m = 0; m < count; m++)
             {
-                Color32[] c = colours != null ? colours[m] : def.Materials[m].Colors;
+                Color32[] c = colours != null ? colours[m] : ActiveMaterials[m].Colors;
                 ramps[m] = c != null && c.Length > 0 ? c : new[] { def.Keyline };
             }
             return ramps;
@@ -730,11 +737,11 @@ namespace HiddenHarbours.Art
             _facetMaterial.SetFloat(IsoFacetShaderIds.PixelsPerMetre, def.PxPerMetre);
 
             var meta = new Vector4[CharacterSkinDef.RampSlots];
-            int count = Mathf.Min(def.Materials.Length, CharacterSkinDef.RampSlots);
+            int count = Mathf.Min(ActiveMaterials.Length, CharacterSkinDef.RampSlots);
             for (int m = 0; m < count; m++)
             {
-                Color32[] c = def.Materials[m].Colors;
-                meta[m] = new Vector4(c != null && c.Length > 0 ? c.Length : 1, def.Materials[m].Offset, 1f, 0);
+                Color32[] c = ActiveMaterials[m].Colors;
+                meta[m] = new Vector4(c != null && c.Length > 0 ? c.Length : 1, ActiveMaterials[m].Offset, 1f, 0);
             }
             _facetMaterial.SetVectorArray(IsoFacetShaderIds.RampMeta, meta);
 
@@ -782,7 +789,7 @@ namespace HiddenHarbours.Art
 
             var meta = new Vector4[CharacterSkinDef.V9RampSlots];
             var tone = new Vector4[CharacterSkinDef.V9RampSlots];
-            int count = Mathf.Min(def.Materials.Length, CharacterSkinDef.V9RampSlots);
+            int count = Mathf.Min(ActiveMaterials.Length, CharacterSkinDef.V9RampSlots);
             for (int m = 0; m < meta.Length; m++)
             {
                 if (m >= count)
@@ -791,7 +798,7 @@ namespace HiddenHarbours.Art
                     tone[m] = Vector4.zero;
                     continue;
                 }
-                CharacterSkinDef.Material mat = def.Materials[m];
+                CharacterSkinDef.Material mat = ActiveMaterials[m];
                 Color32[] c = mat.Colors;
                 float gain = def.Gain * mat.Gain;
                 float bias = IsoFacetFigureTone.FoldBias(gain, mat.BiasOr(def.Bias), def.Form, def.FormMid);
@@ -929,19 +936,24 @@ namespace HiddenHarbours.Art
             int drawn = _honestFrames.TryGetValue(stateKey, out int[] map) && frame < map.Length
                         ? map[frame] : frame;
 
-            bool sameClip = DrawnStateKey == stateKey;
+            float weight = life.DeckWeight ?? 1f;
+            bool sameClip = DrawnStateKey == stateKey && weight == _deckWeight;
+            _deckWeight = weight;
             bool composed = false;
             if (!sameClip || RequestedFrame != frame) composed = SampleLook(clip, drawn, life);
 
             bool rowing = life.Rowing && _rowSolver != null && _rowSolver.IsUsable;
+            var surface = life.PropSurface;
+            bool tableMoved = surface.DrinkRestState != _drawnSurface.DrinkRestState ||
+                              surface.SetDownAt != _drawnSurface.SetDownAt || surface.RiseMetres != _drawnSurface.RiseMetres;
             bool rowMoved = rowing != _drawnRowing || (rowing && RowTargetsMoved(in life.Row, in _drawnRow));
             // A helm blend re-poses every call it runs, and once more on the call it ends, so the last
             // blended frame is never left standing.
             bool blending = life.Blend && life.BlendWeight < 1f && _blendFrom != null;
             if (!sameClip || DrawnFrame != drawn || _lookYaw != _drawnYaw || _lookPitch != _drawnPitch || rowMoved
-                || blending || _drawnBlending)
+                || tableMoved || blending || _drawnBlending)
             {
-                if (!composed) CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world);
+                if (!composed) CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight);
                 if (_lookYaw != 0d || _lookPitch != 0d)
                 {
                     var limits = CharacterFigureLook.Limits.Of(_def);
@@ -963,6 +975,9 @@ namespace HiddenHarbours.Art
                     FigurePoseBlend.BlendLocal(_blendFrom, _world, _def.Bones, life.BlendWeight, _blendOut);
                     System.Array.Copy(_blendOut, _world, _world.Length);
                 }
+                _drawnSurface = surface;
+                if (surface.TryDrinkAt(_def, stateKey, drawn, out _, out var grip, out bool reach) && reach)
+                    _rowSolver.ReachRightTool(_world, grip.Position);
                 _drawnBlending = blending;
                 _drawnBlendWeight = blending ? life.BlendWeight : 1f;
                 System.Array.Copy(_world, _drawnWorld, _world.Length);
@@ -1011,6 +1026,7 @@ namespace HiddenHarbours.Art
 
         // The rowing solve (RowingPoseSolver), bound to the skin's bones in ReadBindMesh, and the
         // targets the drawn mesh was solved onto.
+        private ClipPropSurface _drawnSurface;
         private RowingPoseSolver _rowSolver;
         private bool _drawnRowing;
         private RowingPoseSolver.Targets _drawnRow;
@@ -1054,7 +1070,7 @@ namespace HiddenHarbours.Art
             _gaze = CharacterFigureLook.GazeOpen;
             if (!_def.HasLook || !life.HasTarget || !(life.HeadLook || life.EyeLook)) return false;
 
-            CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world);
+            CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight);
             CharacterFigureLook.Result r = CharacterSkinPose.LookAtFrame(
                 _def, _world, life.Target, life.HeadLook ? _def.LookHeadShare : 0d);
             if (life.HeadLook)
@@ -1158,6 +1174,7 @@ namespace HiddenHarbours.Art
                                         !on ? 0f
                                         : _def.KeylineDefault ? IsoFacetFigureShaderIds.InkWithRing
                                         : IsoFacetFigureShaderIds.InkWithoutRing);
+                SetPaletteRows(on);
                 _inkApplied = on;
             }
 
@@ -1557,6 +1574,7 @@ namespace HiddenHarbours.Art
 
         private void Teardown(bool keepDef)
         {
+            ReleaseOutfits();
             ReleaseAshoreId();
             if (_inkJoined) IsoFacetFigureInk.Leave(this);
             _inkJoined = false;
@@ -1584,6 +1602,13 @@ namespace HiddenHarbours.Art
 
         private void DestroyRampTextures()
         {
+            if (_page != null)
+            {
+                _page.Release();
+                _page = null;
+                _rampTex = _darkRampTex = _stepRampTex = null;
+                return;
+            }
             if (_rampTex != null) DestroySafely(_rampTex);
             if (_darkRampTex != null) DestroySafely(_darkRampTex);
             if (_stepRampTex != null) DestroySafely(_stepRampTex);

@@ -298,6 +298,7 @@ Shader "HiddenHarbours/GrassWind"
                 return OUT;
             }
 
+            // _FoliageSnow is declared in PlantYear.hlsl.
             half4 frag(Varyings IN) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(IN);
@@ -314,7 +315,11 @@ Shader "HiddenHarbours/GrassWind"
                     col.rgb = PlantStraw(col.rgb, smoothstep(.25,.9,IN.uv.y));
                 }
                 // discard near-transparent texels so the tuft silhouette stays clean and sorts without a quad halo.
-                clip(col.a - _AlphaClip);
+                // The low blade layer is buried as the cover closes.
+                clip(col.a - _AlphaClip - saturate(_FoliageSnow * 3));
+                if (_FoliageSnow > 0)
+                    col.rgb = lerp(col.rgb, dot(col.rgb,float3(.26,.62,.12))*float3(1.32,1.03,.62),
+                                   saturate(4*_FoliageSnow));
                 float row = floor(IN.uv.y * _MainTex_TexelSize.w);
                 float rows = min(round(_PondRootRows), _MainTex_TexelSize.w * 0.5);
                 // Either property at its zero default keeps the original sprite coverage.

@@ -263,6 +263,9 @@ namespace HiddenHarbours.Art
             if (light == null) return;
             LightPresets.Config c = For(HullLampKind.CabinGlow);
             LightPresets.Stamp(light, c);
+            // Window spill is a soft wash. The moving pane must not sweep
+            // long hard silhouettes across fixed objects on shore.
+            light.CastsShadows = false;
             light.Intensity = c.Intensity * Mathf.Max(0f, intensityScale);
             light.Shape = SceneLight.LightShape.Cone;
             light.ConeHalfAngle = WallSpillHalfAngleDeg;
@@ -366,6 +369,7 @@ namespace HiddenHarbours.Art
             if (light == null) return;
             LightPresets.Config c = Legacy(kind);
             LightPresets.Stamp(light, c);
+            light.CastsShadows = kind == HullLampKind.Spotlight;
             light.Intensity = c.Intensity * Mathf.Max(0f, intensityScale);
             // The disc had no cone and the shipped core boost; a light re-stamped from the spill
             // back to the disc has to have BOTH put back, or the A/B's other arm is not yesterday.
@@ -386,6 +390,7 @@ namespace HiddenHarbours.Art
             if (light == null) return;
             LightPresets.Config c = For(kind);
             LightPresets.Stamp(light, c);
+            light.CastsShadows = kind == HullLampKind.Spotlight;
             light.Intensity = c.Intensity * Mathf.Max(0f, intensityScale);
             if (IsNavigationLamp(kind))
             {

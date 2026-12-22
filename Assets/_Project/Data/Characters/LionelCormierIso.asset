@@ -1623,4 +1623,6 @@ MonoBehaviour:
     Loops: 0
     FacingCount: 0
   Skin: {fileID: 11400000, guid: 1c75fe515b209a14c95598c88bb54a4e, type: 2}
+  WinterOutfit: {fileID: 11400000, guid: b663417f9d7bfdd4aa7d272dddea082c, type: 2}
+  RainOutfit: {fileID: 11400000, guid: 07482376e93e4284abe3c9c3c0810839, type: 2}
   RowingStyle: {fileID: 0}

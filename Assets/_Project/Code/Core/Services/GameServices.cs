@@ -1088,6 +1088,10 @@ namespace HiddenHarbours.Core
         /// </summary>
         public static GameConfig Config { get; set; }
 
+        /// <summary>Pure calendar presentation. An unbound clock leaves every rig bare.</summary>
+        public static bool Festive => Config != null && Clock != null &&
+            Config.IsFestive(Clock.Season, Clock.DayOfSeason);
+
         /// <summary>The name limit, including the fallback for an unwired config.</summary>
         public static int PlayerNameMaxLength => Config != null
             ? System.Math.Max(1, Config.PlayerNameMaxLength) : GameConfig.DefaultPlayerNameMaxLength;
@@ -1751,6 +1755,11 @@ namespace HiddenHarbours.Core
         /// snows on the same days the shipped asset does.</summary>
         public static FoliageSnowSettings FoliageSnow =>
             Config != null ? Config.FoliageSnow : FoliageSnowSettings.Default;
+
+        public static DailySnow SnowFor(Season season, int day, int year)
+            => FoliageSnowMath.ForDay(Environment?.WorldSeed ?? 0, year, season, day, DaysPerSeason, FoliageSnow);
+
+        public static DailySnow SnowToday => Clock == null ? default : SnowFor(Clock.Season, Clock.DayOfSeason, Clock.Year);
 
         /// <summary>
         /// Rebuilds a <see cref="CatchItem"/> from a stable species id — the save-restore's species

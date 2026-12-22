@@ -147,6 +147,8 @@ namespace HiddenHarbours.Art
         // Ashore (amendment 2026-09-27): a figure of her own under her sprite, and the latch that keeps a
         // refused id from being asked for again every frame. Her phase key is _keyHash above.
         private IsoCharacterFigureRenderer _ashoreFigure;
+        private bool _dressedIndoors;
+        private readonly Plane[] _attireFrustum = new Plane[6];
         private CharacterSkinDef _ashoreConfigured;
         private string _ashoreStateKey;
         private double _ashoreStateStartSeconds;
@@ -449,6 +451,18 @@ namespace HiddenHarbours.Art
             }
             FellBackToGait = fellBack;
 
+            var load = character.FigureLoad;
+            if (load?.State != null) stateKey = load.State;
+            var stancePose = new DeckStancePose(config.DeckStances, hull.RollDegrees, hull.RollPeakDegrees,
+                hull.RollPhaseDegrees, stand.FigureDeckBearingDegrees, config.DeckStances.CrewFooting);
+            // A motionless berth has no wave clock. Let idle advance (including look samples).
+            // A rolling hull still owns the pose while passing through level.
+            bool onRoll = (character.WorkingOnDeck || hull.RollPeakDegrees != 0f || hull.RollDegrees != 0f)
+                && !Rowing && load?.State == null
+                && (stateKey == CharacterSkinStateMap.Balance || stateKey == CharacterSkinStateMap.Idle)
+                && skin.DrawsAsMesh(stancePose.State) && skin.TryGetClip(stancePose.State, out _);
+            if (onRoll) stateKey = stancePose.State;
+
             // ADR 0041: the switch is PER STATE. A state not listed keeps its sheet.
             if (!skin.DrawsAsMesh(stateKey)) { _refusalKey = stateKey; Stop(Refusal.StateNotMeshed); return; }
 
@@ -471,7 +485,7 @@ namespace HiddenHarbours.Art
             // seed and time); a one-shot runs from the moment its state was entered and holds its end.
             double clipStart = clip.Loop ? 0d : _stateStartSeconds;
             int seed = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
-            int frame = Rowing ? rowFrame : CharacterSkinPose.FrameFor(clip, seed, now, clipStart);
+            int frame = load?.State != null ? load.Frame : Rowing ? rowFrame : CharacterSkinPose.FrameFor(clip, seed, now, clipStart);
 
             // Stood BEFORE it is posed: the look reads where the figure stands this frame.
             Place(stand, skin);
@@ -480,6 +494,11 @@ namespace HiddenHarbours.Art
             bool idle = !Rowing && stance != CharacterStance.Oars && stance != CharacterStance.Helm
                         && IdleFidgetSchedule.IsStandingIdle(stateKey);
             IsoCharacterFigureRenderer.Life life = _life.Step(skin, _key, _keyHash, now, _figure, looks: true, idle: idle);
+            if (onRoll)
+            {
+                frame = stancePose.Frame(clip.FrameCount);
+                life.DeckWeight = stancePose.Weight(frame, clip.FrameCount);
+            }
             if (idle && _life.TryFidgetClip(skin, out string fidgetKey, out int fidgetFrame) && skin.DrawsAsMesh(fidgetKey))
             {
                 stateKey = fidgetKey;
@@ -493,6 +512,7 @@ namespace HiddenHarbours.Art
                 life.Rowing = true;
                 life.Row = row;
             }
+            _figure.Dress(WeatherAttire.Choose(false, stand as IAttireWeather));
             if (!_figure.SetPose(stateKey, frame, life))
             {
                 _refusalKey = stateKey;
@@ -500,6 +520,7 @@ namespace HiddenHarbours.Art
                 Stop(Refusal.PoseRefused);
                 return;
             }
+            PlaceLoad(load, _figure);
             // Her footfalls, on the frames this figure plants a foot (the sheet is hidden, so it publishes none).
             _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Villager,
                        aboard: true, character.GetEntityId().GetHashCode());
@@ -573,7 +594,9 @@ namespace HiddenHarbours.Art
             bool inBeat = !driven && TryBeat(stand, skin, config, out stateKey, out beatStart, out beatScrub);
             _workInBeat = inBeat;
             bool working = inBeat || (!driven && TryWork(stand, skin, config, out stateKey));
-            if (driven)
+            var load = character.FigureLoad;
+            if (load?.State != null) stateKey = load.State;
+            else if (driven)
             {
                 stateKey = CharacterClipStateMap.StateKeyFor(move);
                 if (stateKey == null || !skin.TryGetClip(stateKey, out var moveClip) ||
@@ -648,7 +671,7 @@ namespace HiddenHarbours.Art
             // so a villager walked into view mid-beat is drawn where the timeline says he is.
             double clipStart = clip.Loop ? 0d : inBeat ? beatStart : _ashoreStateStartSeconds;
             int seed = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
-            int frame = driven ? ScrubFrame(progress, clip.FrameCount)
+            int frame = load?.State != null ? load.Frame : driven ? ScrubFrame(progress, clip.FrameCount)
                 : inBeat && !float.IsNaN(beatScrub) ? ScrubFrame(beatScrub, clip.FrameCount)
                 : CharacterSkinPose.FrameFor(clip, AshorePhaseSeed(seed, _keyHash), now, clipStart);
 
@@ -663,7 +686,22 @@ namespace HiddenHarbours.Art
             // A seated villager on furniture a touch above her clips' seat is drawn up by it; 0 for every other stand.
             _ashoreFigure.SetAshoreLiftPx(stand is ICharacterFigureLiftStand lift ? lift.FigureLiftPx : 0f);
             // Her station defines the ground offset independently of her current turn.
-            _ashoreFigure.SetAshoreGroundStep(stand is ICharacterFigureStepStand step ? step.FigureStepMetres : Vector2.zero);
+            Vector2 groundStep = stand is ICharacterFigureStepStand step ? step.FigureStepMetres : Vector2.zero;
+            // The keyed gestures were posed about the stool, while the tavern's
+            // sit-down and sitIdle put the hips behind the figure's ground origin.
+            // Keep the same stool for each build, including through a clip change.
+            if (inBeat && (stateKey == "sitDrink" || stateKey == "sitTalk" ||
+                           stateKey == "sitClap" || stateKey == "sitTapFoot")
+                && skin.TryGetClip("sitIdle", out var seated))
+            {
+                int hip = skin.IndexOfBone("pelvis");
+                if (hip >= 0)
+                {
+                    float along = seated.Keys[hip].Position.y - clip.Keys[hip].Position.y;
+                    groundStep += (Vector2)(Quaternion.AngleAxis(yaw, Vector3.forward) * (Vector3.up * along));
+                }
+            }
+            _ashoreFigure.SetAshoreGroundStep(groundStep);
 
             // Her life, by the aboard rules: the blink her one key seeds, and a look at the player nearby.
             // Idle fidgets only while she stands at the plain idle: never on a driven move, at work or in a beat.
@@ -685,7 +723,10 @@ namespace HiddenHarbours.Art
                 frame = gestureFrame;
                 _workProp = null;
             }
+            if (stand is ICharacterFigureClipPropStand station && config != null && config.MeshHandToolInHand)
+                station.TryGetClipPropSurface(out life.PropSurface);
             BlendBeatClipChange(inBeat, stateKey, now, config, ref life);
+            DressAshore(stand);
             if (!_ashoreFigure.SetPose(stateKey, frame, life))
             {
                 _refusalKey = stateKey;
@@ -693,6 +734,14 @@ namespace HiddenHarbours.Art
                 Stop(Refusal.PoseRefused);
                 return;
             }
+            // SetAshoreGroundStep above resets the local offset on every sample.
+            if (driven && stand is ICharacterFigureAshoreClipStand crossing && crossing.ForegroundAgainst is Renderer hull)
+            {
+                var mesh = _ashoreFigure.FacetRenderer;
+                float shift = hull.bounds.min.z - mesh.bounds.max.z - 1f / skin.PxPerMetre;
+                if (shift < 0f) mesh.transform.position += Vector3.forward * shift;
+            }
+            PlaceLoad(load, _ashoreFigure);
             AshoreYawDegrees = yaw;
             if (working && stateKey == "dig" && _workProp != null)
             {
@@ -721,6 +770,28 @@ namespace HiddenHarbours.Art
             _hidSprite = true;
             DrawsInsteadOfSprite = true;
             _refusal = Refusal.None;
+        }
+
+        private void DressAshore(ICharacterFigureStand stand)
+        {
+            bool indoors = stand is IFigureShelter shelter && shelter.Indoors;
+            // Crossing a threshold doesn't guarantee cover: the player can follow through
+            // an open door. Keep the last drawn outfit until a hidden frame or the entire
+            // overlay (including the head and coat at the screen edge) leaves the game view.
+            if (_ashoreFigure.Visible && indoors != _dressedIndoors)
+            {
+                Camera camera = Camera.main;
+                if (camera != null)
+                {
+                    GeometryUtility.CalculateFrustumPlanes(camera, _attireFrustum);
+                    if (GeometryUtility.TestPlanesAABB(_attireFrustum, _ashoreFigure.AshoreOverlay.bounds))
+                        return;
+                }
+            }
+
+            // Re-read both inputs on reveal. A return trip can cancel a pending change.
+            _dressedIndoors = indoors;
+            _ashoreFigure.Dress(WeatherAttire.Choose(indoors, stand as IAttireWeather));
         }
 
         /// <summary>
@@ -998,6 +1069,7 @@ namespace HiddenHarbours.Art
             try
             {
                 figure.Configure(skin);
+                figure.PrepareOutfits(_stand.FigureCharacter.Visual);
             }
             catch (Exception e)
             {
@@ -1081,6 +1153,7 @@ namespace HiddenHarbours.Art
             try
             {
                 figure.Configure(skin);
+                figure.PrepareOutfits(_stand.FigureCharacter.Visual);
             }
             catch (Exception e)
             {
@@ -1182,6 +1255,17 @@ namespace HiddenHarbours.Art
         {
             if (o == null) return;
             if (Application.isPlaying) Destroy(o); else DestroyImmediate(o);
+        }
+
+        static void PlaceLoad(IFigureLoad load, IsoCharacterFigureRenderer figure)
+        {
+            if (load?.State == null || figure.FacetTransform == null) return;
+            var row = load.Sockets;
+            var skin = figure.SkinDef;
+            if (figure.TryBonePoint(skin.IndexOfBone(row.SocketLeft), out var left)
+                && figure.TryBonePoint(skin.IndexOfBone(row.SocketRight), out var right)
+                && figure.TryBonePoint(skin.IndexOfBone(row.BodyBone), out var body))
+                load.Place(figure.FacetTransform.localToWorldMatrix, left, right, body, figure.DrawnFrame);
         }
     }
 }

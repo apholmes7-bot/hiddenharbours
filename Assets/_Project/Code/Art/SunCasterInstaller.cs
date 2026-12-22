@@ -172,6 +172,16 @@ namespace HiddenHarbours.Art
             renderer.TryGetComponent<TidalFaceWaterline>(out var face) && face.IsConfigured && face.LipElevation > 0f &&
             face.HangsFromItsLip;
 
+        /// <summary>A caster that names a <see cref="SunCastFloor"/> casts nothing below it (a building's low entry
+        /// steps under its front wall's foot); every other caster keeps no floor.</summary>
+        static void ApplyCastFloor(SpriteRenderer renderer, SpriteShadow shadow)
+        {
+            if (shadow == null) return;
+            shadow.CastFloorBelowPivot = renderer.TryGetComponent<SunCastFloor>(out var floor)
+                ? floor.MetresBelowPivot
+                : float.PositiveInfinity;
+        }
+
         /// <summary>Only new or changed candidates evaluate data; a settled pass allocates nothing.</summary>
         public SpriteShadow Consider(SpriteRenderer renderer)
         {
@@ -193,6 +203,7 @@ namespace HiddenHarbours.Art
                     existing.CastsGroundContact = rule.CastsGroundContact;
                     existing.CastsTrunkFoot = rule.CastsTrunkFoot;
                 }
+                ApplyCastFloor(renderer, existing);
                 if (IsSilhouetteMask(renderer))
                 {
                     existing.CastsLampShadow = false;
@@ -212,6 +223,7 @@ namespace HiddenHarbours.Art
                 next.Shadow.CastsTrunkFoot = settings != null && settings.CastsTrunkFoot;
                 next.Shadow.FootOffset = settings != null ? settings.FootOffset : _rules.DefaultFootOffset;
                 next.Shadow.CastsLampShadow = settings == null || !settings.Floats;
+                ApplyCastFloor(renderer, next.Shadow);
                 _installed.Add(next.Shadow);
                 // A scene load must not wake every distant caster until the next arrival scan.
                 ApplyVisibility(next.Shadow, _rules.CameraDistanceMetres > 0f ? Camera.main : null,

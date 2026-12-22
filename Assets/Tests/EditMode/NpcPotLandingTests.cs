@@ -61,9 +61,9 @@ namespace HiddenHarbours.Tests.EditMode
         {
             NpcPotLanding plan = Build(4242, 2, out _, out _);
             Assert.IsTrue(plan.HasLanding);
-            double ladder = plan.StartSeconds + 2 * _def.DeckWalkSeconds + _def.CrateLiftSeconds;
+            double ladder = plan.StartSeconds + 2 * _def.DeckWalkSeconds + _def.CrateLiftSeconds + _def.CrateSetDownSeconds;
             double climb = ladder + _def.LadderSeconds * 0.5;
-            double walk = ladder + _def.LadderSeconds + 1.0;
+            double walk = ladder + _def.LadderSeconds + _def.CrateLiftSeconds + 1.0;
             foreach (double t in new[] { plan.StartSeconds + _def.DeckWalkSeconds * 0.5, climb, walk })
             {
                 const double sample = 0.125;
@@ -110,7 +110,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void EveryKeeper_IsAboard_InHerHands_OrAtTheCounter_UntilItIsSold()
+        public void EveryKeeper_IsAboard_InHand_OnTheWharfOrAtTheCounter_UntilSold()
         {
             foreach (int seed in Seeds)
             {
@@ -123,6 +123,7 @@ namespace HiddenHarbours.Tests.EditMode
                     {
                         NpcLandingMoment m = plan.MomentAt(t);
                         int total = plan.AtCounterAt(t);
+                        if (m.WharfCrate >= 0) total += caught.StowedAt(today.ReturnSeconds, m.WharfCrate);
                         for (int g = 0; g < plan.GradeCount; g++) total += plan.AboardAt(t, g);
                         bool holding = m.Crate >= 0 && plan.AboardAt(t, m.Crate) == 0 && plan.AtCounterAt(t, m.Crate) == 0;
                         if (holding) total += caught.StowedAt(today.ReturnSeconds, m.Crate);
@@ -157,6 +158,34 @@ namespace HiddenHarbours.Tests.EditMode
                 }
                 last = m;
             }
+        }
+
+        [Test]
+        public void EachCrateWaitsBesideTheLadderUntilSheLiftsItAgain()
+        {
+            var plan = Build(4242, 2, out _, out _);
+            int trips = 0;
+            for (double t = plan.StartSeconds; t < plan.EndSeconds; t += Step)
+            {
+                var climb = plan.MomentAt(t);
+                if (climb.Step != NpcLandingStep.Climbing) continue;
+                double start = t - climb.Step01 * _def.LadderSeconds;
+                var rail = plan.MomentAt(start - _def.CrateSetDownSeconds / 2);
+                var lift = plan.MomentAt(start + _def.LadderSeconds + _def.CrateLiftSeconds / 2);
+                var walk = plan.MomentAt(start + _def.LadderSeconds + _def.CrateLiftSeconds + Step);
+                Assert.AreEqual(NpcLandingStep.SettingAtRail, rail.Step);
+                Assert.IsFalse(rail.Ashore);
+                Assert.AreEqual(NpcLandingStep.LiftingOnWharf, lift.Step);
+                Assert.AreEqual(_def.LandingRoute[0], lift.Position);
+                Assert.AreEqual(NpcLandingStep.Carrying, walk.Step);
+                Assert.AreEqual(rail.Crate, lift.Crate);
+                Assert.AreEqual(lift.Crate, walk.Crate);
+                Assert.AreEqual(-1, climb.Crate);
+                Assert.AreEqual(rail.Crate, climb.WharfCrate);
+                if (climb.Step01 < Step / _def.LadderSeconds) trips++;
+            }
+            Assert.Positive(trips);
+            Assert.AreEqual(plan.TripCount, trips);
         }
 
         [Test]

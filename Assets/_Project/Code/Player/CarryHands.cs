@@ -57,7 +57,7 @@ namespace HiddenHarbours.Player
     // (101), which says whether it is drawing its own rod: a carried prop posed before either would be
     // a frame behind the hand it is in.
     [DefaultExecutionOrder(102)]
-    public sealed partial class CarryHands : MonoBehaviour, IHandsCarrier, ICatchHands, IDigBladeReader,
+    public sealed partial class CarryHands : MonoBehaviour, IHandsCarrier, IDeckLoadingHands, ICatchHands, IDigBladeReader,
                                              IShoppingBagHands
     {
         [Header("Wiring (auto-resolved off this object if empty)")]
@@ -290,7 +290,7 @@ namespace HiddenHarbours.Player
             CarryStowModes m = CarryStowModes.None;
             if (stance == CharacterStance.Helm) m |= CarryStowModes.Helm;
             if (stance == CharacterStance.Oars) m |= CarryStowModes.Oars;
-            if (clip == CharacterClip.LadderDown) m |= CarryStowModes.Ladder;
+            if (clip == CharacterClip.LadderDown || clip == CharacterClip.LadderUp) m |= CarryStowModes.Ladder;
             if (seated) m |= CarryStowModes.Seated;
             if (asleep || clip == CharacterClip.Sleep) m |= CarryStowModes.Bunk;
             // The seated pose IS the drive clip held on its first frame, so the clip alone cannot tell a
@@ -657,6 +657,11 @@ namespace HiddenHarbours.Player
             if (settles) BeginSettle(thing, feet);
             return CarryRefusal.None;
         }
+
+        bool IDeckLoadingHands.LoadOnto(IDeckSetDown deck, Vector3 spot) =>
+            TryPlaceOnDeck(Carried, deck, spot, 0f) == CarryRefusal.None;
+
+        bool IDeckLoadingHands.LiftFrom(ICarriable item) => TryPickUp(item) == CarryRefusal.None;
 
         /// <summary>
         /// <b>Set one carried thing down on a boat's deck</b> (<see cref="IDeckSetDown"/>), at his feet in the

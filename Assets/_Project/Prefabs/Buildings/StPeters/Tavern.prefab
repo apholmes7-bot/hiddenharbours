@@ -10996,6 +10996,7 @@ GameObject:
   - component: {fileID: 2207418650191940788}
   - component: {fileID: 9040002231128366849}
   - component: {fileID: 848292595865761887}
+  - component: {fileID: 3742476036965244287}
   m_Layer: 0
   m_Name: Tavern
   m_TagString: Untagged
@@ -11248,6 +11249,19 @@ MonoBehaviour:
   - {fileID: -1500858335, guid: 063a062749540734e83ea4193d9f71c7, type: 3}
   - {fileID: 1352949707, guid: 063a062749540734e83ea4193d9f71c7, type: 3}
   _spill: {fileID: 7907577359686303024}
+--- !u!114 &3742476036965244287
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8571516271904200593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c53dd87ed130405096eee1acd6069268, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SunCastFloor
+  _metresBelowPivot: 2.875
 --- !u!1 &8588954446713026084
 GameObject:
   m_ObjectHideFlags: 0

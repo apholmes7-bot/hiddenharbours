@@ -26,6 +26,20 @@ namespace HiddenHarbours.Tests.Art.EditMode
     /// </summary>
     public class HullMeshReflectionTests
     {
+        [Test]
+        public void PaneStreakKeepsItsWidthAndMeetsTheWaterBelowTheGlass()
+        {
+            using var lights = new HullMeshReflection.Emission();
+            const float water = 2f;
+            float width = GlassLook.Current.NavStreak.WidthMetres * 2;
+            lights.Streak(Vector3.up * (water + width), water, width, Color.yellow);
+            var vertices = lights.Upload().vertices;
+            Assert.AreEqual(width, vertices[1].x - vertices[0].x, 1e-5f);
+            Assert.Less(vertices[0].y, water);
+            Assert.Greater(vertices[2].y, water);
+            Assert.Less(vertices[2].y, water + width);
+        }
+
         const BindingFlags Members = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         readonly List<Object> _objects = new List<Object>();
         readonly List<RTHandle> _handles = new List<RTHandle>();

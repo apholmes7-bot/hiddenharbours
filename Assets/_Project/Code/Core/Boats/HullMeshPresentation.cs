@@ -15,6 +15,9 @@ namespace HiddenHarbours.Core
     /// </summary>
     public interface IHullMeshRenderer
     {
+        // Local rig metres to the actual ridden, heaving and rolling picture.
+        Transform PosedMesh => null;
+
         /// <summary>Heading in RIG dir units (1 = 45°, fractional allowed — continuous is the point).
         /// Map a compass heading through <see cref="HullMeshMath.HeadingToDirUnits"/>.</summary>
         float HeadingDirUnits { get; set; }

@@ -455,6 +455,29 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
+        public void SignalAndWindowGlowsLeaveHardShadowsToTheBeam()
+        {
+            var go = new GameObject("soft light");
+            try
+            {
+                var light = go.AddComponent<SceneLight>();
+                foreach (var kind in new[] { HullLampKind.Masthead, HullLampKind.CabinGlow, HullLampKind.PortSidelight })
+                {
+                    light.CastsShadows = true;
+                    BoatLampPresets.Apply(light, kind);
+                    Assert.IsFalse(light.CastsShadows);
+                    light.CastsShadows = true;
+                    BoatLampPresets.ApplyLegacy(light, kind);
+                    Assert.IsFalse(light.CastsShadows);
+                }
+                light.CastsShadows = true;
+                BoatLampPresets.ApplyWallSpill(light, 1f);
+                Assert.IsFalse(light.CastsShadows);
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        [Test]
         public void StampingIsNullSafe()
         {
             Assert.DoesNotThrow(() => BoatLampPresets.Apply(null, HullLampKind.Masthead));

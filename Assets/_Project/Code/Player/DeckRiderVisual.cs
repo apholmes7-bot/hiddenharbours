@@ -179,6 +179,7 @@ namespace HiddenHarbours.Player
                  "under half — the deck rolls 5° and they take about 3°. This is the runtime's stand-in " +
                  "for the rig's own counterLean, which needs a re-bake to draw properly.")]
         [SerializeField, Range(0f, 1f)] private float _footing = 0.6f;
+        public float DeckFooting => Mathf.Clamp01(_footing * _rideStrength);
 
         [Tooltip("How much of the hull's DISPLACED RIDE the character takes — the sea lifting the whole " +
                  "boat bodily, which on any real sea is by far the biggest thing the deck does (the rock " +

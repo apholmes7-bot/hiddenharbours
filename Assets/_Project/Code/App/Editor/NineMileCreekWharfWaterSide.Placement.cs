@@ -229,7 +229,7 @@ namespace HiddenHarbours.App.Editor
                 else if(row.Kind=="vehicle")
                 {
                     string path=ParkedPickupDefinition(row.Id);
-                    writer.Mono(rowNode,"parked","Assets/_Project/Code/Vehicles/ParkedVehicle.cs","HiddenHarbours.Vehicles","HiddenHarbours.Vehicles.ParkedVehicle",new[]{"  _vehicle: "+WaterAsset(path).Yaml,"  _drivable: 1"});
+                    writer.Mono(rowNode,"parked","Assets/_Project/Code/Vehicles/ParkedVehicle.cs","HiddenHarbours.Vehicles","HiddenHarbours.Vehicles.ParkedVehicle",NineMileCreekWharfLandSide.PickupFields(row.Id, WaterAsset(path).Yaml));
                     writer.Drive(scene,rowNode,row.Id,WaterAsset(path));
                     double angle=-KitDirHeading(row.Dir)*Math.PI/360;rowNode.Rotation="{x: 0, y: 0, z: "+F((float)Math.Sin(angle))+", w: "+F((float)Math.Cos(angle))+"}";
                 }

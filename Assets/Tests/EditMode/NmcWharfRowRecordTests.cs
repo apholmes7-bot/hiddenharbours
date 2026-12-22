@@ -388,7 +388,7 @@ namespace HiddenHarbours.Tests.EditMode
             var yaml = StPetersLayerRefresh.SceneYaml.Parse(File.ReadAllText(NineMileCreekLayerRefresh.ScenePath));
             var expected = new Dictionary<string, string>
             {
-                ["vehicle.nmc_lot_e"] = "Modern2500",
+                ["vehicle.nmc_lot_e"] = "banks_pickup_regular_long",
                 ["vehicle.nmc_lot_a"] = "Modern350",
                 ["vehicle.nmc_lot_c"] = "Modern3500",
                 ["vehicle.nmc_pickup_leo"] = "Modern350",

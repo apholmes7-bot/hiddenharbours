@@ -218,6 +218,7 @@ namespace HiddenHarbours.Art
 
             // --- push the globals (read by the overlay + the water specular + the projected shadows) ---
             Shader.SetGlobalColor(IdDayNightTint, tint);
+            FoliageSnowBridge.GradeSnow(tint);
             Shader.SetGlobalVector(IdSunDir, new Vector4(sunDir.x, sunDir.y, 0f, 0f));
             Shader.SetGlobalFloat(IdSunElevation, elevation);
             Shader.SetGlobalFloat(IdShadowStrength, shadowStrength);

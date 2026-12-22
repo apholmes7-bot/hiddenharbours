@@ -74,6 +74,8 @@ namespace HiddenHarbours.Tools.RigBaking
         {
             foreach (VehicleRigFleet.Vehicle v in VehicleRigFleet.Vehicles)
                 if (v.MeshId == meshId) return v;
+            foreach (var working in WorkingRoadBake.Catalogue())
+                if (working.MeshId == meshId) return working;
             throw new ArgumentException($"No vehicle in VehicleRigFleet bakes '{meshId}'.");
         }
 
