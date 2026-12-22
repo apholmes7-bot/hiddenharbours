@@ -137,7 +137,10 @@ namespace HiddenHarbours.Tests.PlayMode
             var input = boat.GetComponent<DevBoatInput>(); if (input != null) input.enabled = false;
             boat.Stop(); boat.enabled = false;
             yield return _stage.FrameOn(player.transform.position);
-            var follow = Object.FindFirstObjectByType<CameraFollow>(); if (follow != null) follow.enabled = false;
+            var follow = _stage.Camera.GetComponent<CameraFollow>();
+            if (follow != null) follow.enabled = false;
+            var presence = boat.GetComponent<IHullPresence>();
+            Assert.IsNotNull(presence);
             var csv = new StringBuilder("hull,heading,state,origin_x,origin_y,origin_z,mesh_drawn\n");
             for (int heading = 0; heading < 8; heading++)
             {
@@ -152,10 +155,12 @@ namespace HiddenHarbours.Tests.PlayMode
                     .Append(',').Append(p.x.ToString("R",System.Globalization.CultureInfo.InvariantCulture))
                     .Append(',').Append(p.y.ToString("R",System.Globalization.CultureInfo.InvariantCulture))
                     .Append(',').Append(p.z.ToString("R",System.Globalization.CultureInfo.InvariantCulture)).Append(",true\n");
-                // Zoom the scene's own camera for a readable helm plate; no stand-in hull or figure.
+                // The seated sprite moves relative to the root with heading and
+                // waterline. Centre each view on the hull that actually draws it.
                 var cam = _stage.Camera;
-                cam.orthographicSize = 2.8f;
-                cam.transform.position = new Vector3(player.transform.position.x,player.transform.position.y+.7f,cam.transform.position.z);
+                Rect picture = HelmHullView.Outline(presence);
+                cam.orthographicSize = Mathf.Max(2.8f, Mathf.Max(picture.height, picture.width / cam.aspect) * .65f);
+                cam.transform.position = new Vector3(picture.center.x, picture.center.y, cam.transform.position.z);
                 for (int i = 0; i < 3; i++) yield return null;
                 var bytes = _stage.Capture();
                 var texture = new Texture2D(_stage.Width,_stage.Height,TextureFormat.RGBA32,false);
