@@ -38,6 +38,43 @@ namespace HiddenHarbours.Tests.Art.EditMode
             Object.DestroyImmediate(_profile);
         }
 
+        [TestCase(Season.HighSummer)]
+        [TestCase(Season.HardWinter)]
+        public void DuskLutBlackDoesNotFlashAcrossTheLiftTransition(Season season)
+        {
+            var config = UnityEditor.AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");
+            var day = HiddenHarbours.Tests.Support.PlateCalendar.ElapsedDay(config, season, 14);
+            double seconds = (day + 21.71 / 24) * config.SecondsPerDay;
+            Assert.AreEqual(season, GameCalendar.AtSeconds(seconds, config).Season);
+            float hour = 0;
+            var profile = Resources.Load<MoodGradeProfile>("MoodGradeProfile");
+            var sky = Resources.Load<DayNightProfile>("DayNightProfile");
+            var juice = config.Juice;
+            juice.GradeNightBlendHours = sky.NightHour - sky.SunsetHour;
+            float previous = -1;
+            bool crossed = false;
+            for (int frame = 0; frame < 480; ++frame)
+            {
+                hour = (float)(seconds % config.SecondsPerDay / config.SecondsPerDay) * 24;
+                var grade = MoodGradeMath.Evaluate(profile, null, hour, sky.SunriseHour,
+                    sky.SunsetHour, 1, 0, juice, juice.GradeStrength, out _);
+                _stack.Write(grade);
+                var rgb = ColorUtils.PrepareLiftGammaGain(_stack.LiftGammaGain.lift.value, grade.Gamma, grade.Gain).Item1;
+                float peak = Mathf.Max(rgb.x, Mathf.Max(rgb.y, rgb.z));
+                float delta = peak - Mathf.Min(rgb.x, Mathf.Min(rgb.y, rgb.z));
+                // The two extrema of URP's HSV round trip at input black.
+                float low = peak * (1 - delta / (peak + 1e-4f));
+                float value = Mathf.Max(0, Mathf.Max(peak, low));
+                if (previous >= 0)
+                    Assert.Less(Mathf.Abs(value - previous), 1e-5f, $"LUT spike at {hour:R}");
+                previous = value;
+                crossed |= peak < -2e-4f;
+                seconds += 1d / 240;
+            }
+            Assert.IsTrue(crossed);
+            Assert.Greater(hour, 21.73f);
+        }
+
         IEnumerable<VolumeComponent> All()
         {
             yield return _stack.Bloom; yield return _stack.ColorAdjustments; yield return _stack.LiftGammaGain;
