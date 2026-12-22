@@ -665,7 +665,8 @@ namespace HiddenHarbours.Art
                 _ashoreStateStartSeconds = now;
             }
 
-            // RULE 5, as aboard: a looping clip runs from absolute game time, a one-shot from its entry. Her
+            // Clock frame for non-locomotion and fallback rigs. SetLocomotionPose replaces
+            // a walk's frame with the distance sample before footfall and prop reads. Her
             // key moves the loop's phase off her neighbours' (aboard's phase is untouched).
             // A beat's one-shot plays from the beat's own start, not from when this presenter first saw it,
             // so a villager walked into view mid-beat is drawn where the timeline says he is.
@@ -727,7 +728,10 @@ namespace HiddenHarbours.Art
                 station.TryGetClipPropSurface(out life.PropSurface);
             BlendBeatClipChange(inBeat, stateKey, now, config, ref life);
             DressAshore(stand);
-            if (!_ashoreFigure.SetPose(stateKey, frame, life))
+            bool posed = driven || working
+                ? _ashoreFigure.SetPose(stateKey, frame, life)
+                : _ashoreFigure.SetLocomotionPose(stateKey, ref frame, life, now);
+            if (!posed)
             {
                 _refusalKey = stateKey;
                 _refusalFrame = frame;
