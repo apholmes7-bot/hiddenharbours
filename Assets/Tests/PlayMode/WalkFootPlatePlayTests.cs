@@ -135,7 +135,7 @@ namespace HiddenHarbours.Tests.PlayMode
         static int WalkSample(IsoCharacterFigureRenderer figure, CharacterSkinDef.SkinClip clip, double t)
         {
             int frame = CharacterSkinPose.FrameFor(clip, 0, t, 0d);
-            Assert.IsTrue(figure.SetPose(clip.StateKey, frame));
+            Assert.IsTrue(figure.SetLocomotionPose(clip.StateKey, ref frame, default, t));
             return frame;
         }
     }
