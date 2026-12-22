@@ -492,6 +492,7 @@ namespace HiddenHarbours.World
                 rows = UnderLicenceTalk.WithRows(npc.Id, rows, save,
                                                  () => CarriedItem.Held(GameServices.Hands, HandLoad.Container) as IHold,
                                                  () => SlipDoryStory.HostHere);
+                IslandErrands.AddTo(it, ref text, ref rows);
             }
 
             // A photo request she carries (data in Resources/PhotoRequests) adds her asking, a reminder

@@ -43,5 +43,5 @@ MonoBehaviour:
     TaskNote: Carry shellfish to the island store and sell them.
     SpokenHint: "Sell a clam at the store, child. You'll need your shellfish licence to keep one."
   - TextKey: tasks.st_peters.first_week
-    TaskNote: Settle into island life until day seven.
+    TaskNote: Ginny, day seven after 5pm.
     SpokenHint: "Stay a little yet, child. There's time to learn this shore before you take on the next."

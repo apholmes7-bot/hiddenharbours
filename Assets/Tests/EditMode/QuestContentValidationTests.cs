@@ -160,6 +160,15 @@ namespace HiddenHarbours.Tests.EditMode
                 if (!string.IsNullOrEmpty(req.DoneFlag)) flags.Add(req.DoneFlag);
             }
 
+            foreach (var job in LoadAll<IslandErrandDef>())
+            {
+                if (job.Arrangement != null) flags.Add(job.Arrangement.PotsGivenFlag);
+                else
+                {
+                    flags.Add(job.AcceptedFlag);
+                    flags.Add(job.DoneFlag);
+                }
+            }
             return flags;
         }
 

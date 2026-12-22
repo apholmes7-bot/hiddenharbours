@@ -90,7 +90,14 @@ namespace HiddenHarbours.World
         {
             if (string.IsNullOrEmpty(text)) return new List<string>();
 
-            List<string> rows = NotebookLayout.Wrap(text, Cols);
+            // Keep individual errands on separate ruled lines. The notebook wraps spaces only.
+            List<string> rows;
+            if (text.IndexOf('\n') < 0) rows = NotebookLayout.Wrap(text, Cols);
+            else
+            {
+                rows = new List<string>();
+                foreach (string line in text.Split('\n')) rows.AddRange(NotebookLayout.Wrap(line, Cols));
+            }
             if (rows.Count > MaxLines) rows.RemoveRange(MaxLines, rows.Count - MaxLines);
             return rows;
         }
