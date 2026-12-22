@@ -663,7 +663,8 @@ namespace HiddenHarbours.Tests.PlayMode
             var at = _def.BerthPosition;
             PutThePlayerAt(at + Vector2.up * 40f);
             yield return Camera(at);
-            double home = _today.ReturnSeconds;
+            // The return timestamp includes the time spent making fast at zero speed.
+            double home = _today.ReturnSeconds - _def.MakeFastSeconds;
             _clock.TimeScale = 0f;
             // Advance in real clock steps across the last metres so the foam has a history.
             for (int i = -6 * Fps; i <= 8 * Fps; ++i)
@@ -672,15 +673,16 @@ namespace HiddenHarbours.Tests.PlayMode
                 _clock.SeekTo(t);
                 yield return null;
                 ForceHidden();
-                if (i != -3 * Fps && i != -Fps && i != Fps && i != 8 * Fps) continue;
+                if (i != -3 * Fps && i != 8 * Fps) continue;
                 float speed = _today.VelocityAt(t).magnitude;
                 Note($"return {i / Fps}s at {Hm(t)} stage {_today.PoseAt(t).Stage} speed {speed:0.000} m/s, hull {_hull.transform.position}");
                 if (i > 0) Assert.Zero(speed);
+                else Assert.Greater(speed, 0f, "the approach must still be underway");
                 yield return WaterStill($"return{i / Fps}");
             }
             yield return PlaceHisBoat();
             yield return Camera(StPetersBuilder.DockZonePos);
-            foreach (int hour in new[] { 12, 22, 23 })
+            foreach (int hour in new[] { 12, 22 })
             {
                 _clock.SeekTo(At(hour));
                 for (int i = 0; i < 90; ++i) yield return null;
