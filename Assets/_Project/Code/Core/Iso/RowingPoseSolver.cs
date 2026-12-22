@@ -814,16 +814,23 @@ namespace HiddenHarbours.Core
                 plant.Active = true;
             }
 
-            int hip = plant.Left ? _hipL : _hipR, knee = plant.Left ? _kneeL : _kneeR;
-            int foot = plant.Left ? _footL : _footR;
             Quaternion inverse = Quaternion.Inverse(yaw);
             Vector3 target = inverse * (Vector3)(plant.Ground - origin);
             target.z = floor;
+            PlaceBoot(world, plant.Left, target, inverse * plant.Orientation);
+        }
+
+        // Both dance and walk hold the boot rigid. Allow the hip to follow
+        // only the reach shortfall, preserving both bone lengths.
+        internal void PlaceBoot(Matrix4x4[] world, bool left, Vector3 target, Quaternion orientation)
+        {
+            int hip = left ? _hipL : _hipR, knee = left ? _kneeL : _kneeR;
+            int foot = left ? _footL : _footR;
             Vector3 h = Pos(world, hip), k = Pos(world, knee);
             float reach = Vector3.Distance(h,k) + Vector3.Distance(k, Pos(world,foot)) - LimbSlackMeters;
             Vector3 delta = target - h;
             if (delta.magnitude > reach) Translate(world, hip, delta - delta.normalized * reach);
-            Leg(world, hip, knee, foot, target, inverse * plant.Orientation, plant.Left ? -1f : 1f);
+            Leg(world, hip, knee, foot, target, orientation, left ? -1f : 1f);
         }
 
         /// <summary>Reuse the two-bone reach for a right-handed prop. Keep the

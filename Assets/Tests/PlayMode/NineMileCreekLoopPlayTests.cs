@@ -128,6 +128,7 @@ namespace HiddenHarbours.Tests.PlayMode
         ILicenseService _previousLicences;
         string _runPath, _casePath;
         float _engineTimeScale = 1f;
+        bool _skipPlateSetup;
 
         // =============================================================================================
         //  THE FIXTURE
@@ -136,6 +137,11 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnitySetUp]
         public IEnumerator LoadTheCreekAndStartANewGame()
         {
+            // The plate still reports Ignore in its body. Do not touch shared state on either side.
+            _skipPlateSetup = TestContext.CurrentContext.Test.MethodName ==
+                nameof(TheWharfCounters_AndTheBuyerAtSix_HaveTheirNativePlates) &&
+                SystemInfo.graphicsDeviceType == UnityEngine.Rendering.GraphicsDeviceType.Null;
+            if (_skipPlateSetup) yield break;
             LogAssert.ignoreFailingMessages = true;   // the region's known decor-import errors, as every NMC fixture
             _engineTimeScale = Time.timeScale;
             Time.timeScale = 1f;
@@ -212,6 +218,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator TearDownTheCreek()
         {
+            if (_skipPlateSetup) yield break;
             _held?.Release();
             _drive?.Release();
             Time.timeScale = _engineTimeScale > 0f ? _engineTimeScale : 1f;

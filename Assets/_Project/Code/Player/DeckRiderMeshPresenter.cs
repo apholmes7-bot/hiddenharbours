@@ -680,7 +680,8 @@ namespace HiddenHarbours.Player
                 _ashoreStateKey = stateKey;
                 _ashoreStateStartSeconds = now;
             }
-            // RULE 5, exactly as aboard: loops from absolute game time, one-shots from their entry.
+            // Default clock sample. Ordinary walk frames are replaced by the
+            // distance sample below, after we know the figure's ground heading.
             double clipStart = clip.Loop ? 0d : _ashoreStateStartSeconds;
             int seed = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
             int frame = SabotageHoldFrameZero
@@ -697,11 +698,6 @@ namespace HiddenHarbours.Player
                 stateKey = fidgetKey;
                 frame = fidgetFrame;
             }
-            if (!_ashoreFigure.SetPose(stateKey, frame, life)) { HoldSprite($"could not pose '{stateKey}' frame {frame}"); return; }
-            // His footfalls ashore, on the frames this figure plants a foot (his sheet is hidden meanwhile).
-            _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Player,
-                       aboard: false, character.GetEntityId().GetHashCode());
-            ApplyAshoreWaterline(skin, clip, stateKey, water, config, body);
 
             // Her facing: the sprite's own compass heading, through the def's MEASURED azimuth sign. The
             // ashore frame is a hull frame at heading 0, where a deck bearing and a compass heading are
@@ -710,6 +706,14 @@ namespace HiddenHarbours.Player
             heading = FigureHeadingDial.Heading(heading, FigureHeadingDial.LiveSteps);   // the pixel look's dial; 0: as is
             float yaw = skin.AzimuthCounterClockwise ? -heading : heading;
             _ashoreFigure.SetAshoreYaw(yaw);
+            bool posed = clipPose || SabotageHoldFrameZero
+                ? _ashoreFigure.SetPose(stateKey, frame, life)
+                : _ashoreFigure.SetLocomotionPose(stateKey, ref frame, life, GameServices.Clock?.FlowSeconds ?? now);
+            if (!posed) { HoldSprite($"could not pose '{stateKey}' frame {frame}"); return; }
+            // Footfalls follow the frame chosen by the distance cycle.
+            _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Player,
+                       aboard: false, character.GetEntityId().GetHashCode());
+            ApplyAshoreWaterline(skin, clip, stateKey, water, config, body);
             PlaceLadderForeground(skin);
             AshoreYawDegrees = yaw;
 

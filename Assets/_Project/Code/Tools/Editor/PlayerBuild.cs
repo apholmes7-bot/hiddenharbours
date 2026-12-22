@@ -80,7 +80,9 @@ namespace HiddenHarbours.Tools.Editor
             output = Path.GetFullPath(output);
             string buildRoot = Path.GetFullPath("C:/hh-builds").TrimEnd(
                 Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-            if (!output.StartsWith(buildRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+            string demoRoot = Path.GetFullPath("D:/hh-boxes/builds") + Path.DirectorySeparatorChar;
+            if (!output.StartsWith(buildRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) &&
+                !(demo && output.StartsWith(demoRoot, StringComparison.OrdinalIgnoreCase)))
                 throw new BuildFailedException("Player output must be under the private build root.");
             string project = Path.GetFullPath(Path.Combine(Application.dataPath, "..")).TrimEnd(
                 Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
@@ -100,7 +102,8 @@ namespace HiddenHarbours.Tools.Editor
             if (Directory.Exists(output) && Directory.EnumerateFileSystemEntries(output).Any())
                 throw new BuildFailedException("Use an empty output folder so stale player files cannot ship.");
 
-            EnsureRoadBake();
+            DemoBuildStage.CheckClean();
+            if (!demo) EnsureRoadBake();
             EnsureCliffBake();
             Directory.CreateDirectory(output);
             string oldProduct = PlayerSettings.productName;
@@ -119,6 +122,8 @@ namespace HiddenHarbours.Tools.Editor
                 if (lz4hc) options |= BuildOptions.CompressWithLz4HC;
                 string playerDirectory = demo ? Path.Combine(output, "Player") : output;
                 Directory.CreateDirectory(playerDirectory);
+                using var stage = demo ? new DemoBuildStage() : null;
+                stage?.Prepare();
                 BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {
                     scenes = scenes,
@@ -131,7 +136,11 @@ namespace HiddenHarbours.Tools.Editor
                 WriteReport(output, report, scenes);
                 if (report.summary.result != BuildResult.Succeeded)
                     throw new BuildFailedException("Player build failed: " + report.summary.result);
-                if (demo) BuildLoadingCard(output, product);
+                if (demo)
+                {
+                    DemoPayload.Verify(output, playerDirectory, product, report);
+                    BuildLoadingCard(output, product);
+                }
                 File.WriteAllLines(Path.Combine(output, "build-info.txt"), new[]
                 {
                     "main-commit: " + mainCommit,
@@ -153,6 +162,8 @@ namespace HiddenHarbours.Tools.Editor
                 PlayerSettings.companyName = oldCompany;
                 PlayerSettings.bundleVersion = oldVersion;
                 PlayerSettings.SetScriptingBackend(target, oldBackend);
+                // A rejected payload exits batch mode by exception, without the usual quit-time save.
+                if (demo && Application.isBatchMode) AssetDatabase.SaveAssets();
             }
             Debug.Log("[player-build] Completed; product, company, version and backend restored.");
         }
