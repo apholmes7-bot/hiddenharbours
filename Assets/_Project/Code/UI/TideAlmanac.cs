@@ -1,5 +1,4 @@
 using System;
-using HiddenHarbours.Core;
 using System.Collections.Generic;
 
 namespace HiddenHarbours.UI
@@ -42,26 +41,6 @@ namespace HiddenHarbours.UI
     /// </summary>
     public static class TideAlmanac
     {
-        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.BeforeSceneLoad)]
-        static void Register() => GameServices.NextLow = NextLow;
-
-        public static double? NextLow(double now)
-        {
-            var config = GameServices.Config;
-            var env = GameServices.Environment;
-            if (env == null || config == null) return null;
-            var settings = GameServices.TideTable;
-            double hour = config.SecondsPerHour;
-            double day = config.SecondsPerDay;
-            double start = DayStartSeconds(now, day);
-            var turns = new List<TideTurn>();
-            FindTurns(env.TideHeightAt, start, start + 2 * day, hour * settings.SlopeStepHours,
-                hour * settings.ScanStepHours, hour * config.TidalPeriodHours, settings.MaxTurns, turns);
-            foreach (var turn in turns)
-                if (!turn.IsHigh && turn.Seconds > now) return turn.Seconds;
-            return null;
-        }
-
         /// <summary>
         /// Collect every high/low water in <c>[windowStartSeconds, windowEndSeconds)</c> into
         /// <paramref name="results"/> (cleared first), in ascending time order.

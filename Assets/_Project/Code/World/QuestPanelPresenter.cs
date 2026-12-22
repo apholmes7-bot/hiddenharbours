@@ -108,7 +108,7 @@ namespace HiddenHarbours.World
                 var flags = new SaveFlagStore();
                 var gate = StoryGates.FirstLive(flags);
                 var opening = gate?.Opening;
-                if (opening?.Sale != null && opening.Sale.RegionId == GameServices.CurrentRegionId &&
+                if (opening?.Sale != null &&
                     GameServices.Wallet != null && GameServices.Clock != null && GameServices.Save?.Current != null)
                 {
                     _bookTitle = opening.BookTitle;

@@ -227,6 +227,11 @@ namespace HiddenHarbours.Core
             return refusedForMicrowave ? CookRefusal.NotMicrowavable : CookRefusal.NothingToCook;
         }
 
+        /// <summary>Only promise a meal if the job finishes by the selected time and produces edible food.</summary>
+        public bool MealBy(string stationKey, double wake)
+            => IsCooking(stationKey, out var meal) && meal.ReadyAt <= wake && meal.Recipe != null
+               && _foods()?.FindByItem(meal.Recipe.OutputId)?.EdibleRaw == true;
+
         private bool IsMicrowavable(string itemId)
         {
             FoodDef food = _foods()?.FindByItem(itemId);

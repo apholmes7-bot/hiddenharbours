@@ -32,11 +32,10 @@ namespace HiddenHarbours.World
 
         public static string Overnight(IslandOpening opening, ISaveService save, double now, double wake, double day)
         {
-            double? low = GameServices.NextLow?.Invoke(now);
+            double? low = TideTurningPoints.NextLow(GameServices.Environment, GameServices.Config, now);
             string extra = low.HasValue
                 ? "\n" + string.Format(opening.LowWater, PotNote.Stamp(low.Value, day, nearest: true)) : "";
-            if (GameServices.Cooking.IsCooking(opening.Stove, out var meal) && meal.ReadyAt <= wake &&
-                meal.Recipe != null && GameServices.Food.Check(meal.Recipe.OutputId, out _) == EatRefusal.None)
+            if (GameServices.Cooking.MealBy(opening.Stove, wake))
                 extra += "\n" + opening.Breakfast;
             string pots = new PotNote().Read(save, now, day, detail: true);
             if (pots != null) extra += "\n" + pots;

@@ -1485,9 +1485,6 @@ namespace HiddenHarbours.Core
         public static TideTableSettings TideTable =>
             Config != null ? Config.TideTable : TideTableSettings.Default;
 
-        /// <summary>The almanac's next low at this region, in absolute game seconds.</summary>
-        public static System.Func<double, double?> NextLow { get; set; }
-
         /// <summary>The notched helm throttle's tunables (ADR 0025 — detent counts, hold-to-repeat,
         /// the neutral snap window). Same contract as <see cref="WaveField"/>, including the
         /// <c>Config != null</c> discipline (never <c>?.</c>/<c>??</c> on a <c>UnityEngine.Object</c>).

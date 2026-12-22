@@ -42,17 +42,11 @@ namespace HiddenHarbours.Tests.EditMode
             var job = Supper;
             slot.Set(IslandWeekStart.FirstWeekKey, true);
             slot.Set(job.AcceptedFlag, true);
-            var previous = GameServices.BagHands;
-            try
-            {
-                GameServices.BagHands = new FullHands { Reason = reason };
-                var reply = IslandErrands.Pick(job, true, slot, null, true);
-                Assert.AreEqual(reason == ShoppingBagRefusal.BagElsewhere ? job.NeedBag : job.NeedRoom, reply.Single());
-                Assert.IsFalse(slot.Get(job.DoneFlag));
-                Assert.IsTrue(job.Accepted(slot));
-                Assert.Zero(SupplyLocker.Owned(slot.Current, job.RewardFood.ItemId));
-            }
-            finally { GameServices.BagHands = previous; }
+            var reply = IslandErrands.Pick(job, true, slot, null, true, new FullHands { Reason = reason });
+            Assert.AreEqual(reason == ShoppingBagRefusal.BagElsewhere ? job.NeedBag : job.NeedRoom, reply.Single());
+            Assert.IsFalse(slot.Get(job.DoneFlag));
+            Assert.IsTrue(job.Accepted(slot));
+            Assert.Zero(SupplyLocker.Owned(slot.Current, job.RewardFood.ItemId));
         }
 
         static IslandOpening Opening => Resources.Load<StoryGateDef>("StoryGates/StPetersWeather").Opening;

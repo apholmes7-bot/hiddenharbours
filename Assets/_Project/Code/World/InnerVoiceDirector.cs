@@ -225,7 +225,7 @@ namespace HiddenHarbours.World
         {
             if (!job.Available(save, clock.DayIndex + 1) || job.Accepted(save) || !job.HighWaterNow(clock, sea))
                 return false;
-            foreach (var speaker in Object.FindObjectsByType<Interactable>())
+            foreach (var speaker in Interactable.Speakers)
                 if (speaker.isActiveAndEnabled && speaker.Npc != null && job.Offer.Matches(speaker, clock.HourOfDay))
                     return true;
             return false;

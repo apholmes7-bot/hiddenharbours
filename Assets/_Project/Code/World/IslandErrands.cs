@@ -23,7 +23,7 @@ namespace HiddenHarbours.World
         }
 
         // The speaker must actually have reached the named stop, even on a day with a visit or a late walk.
-        public static void AddTo(Interactable speaker, ref string[] lines, ref List<DialogueOption> rows)
+        public static void AddTo(Interactable speaker, InteractActor actor, ref string[] lines, ref List<DialogueOption> rows)
         {
             var save = GameServices.Save;
             var clock = GameServices.Clock;
@@ -46,19 +46,21 @@ namespace HiddenHarbours.World
                 }
                 if (job.Arrangement != null) return; // UnderLicenceTalk has already supplied the row.
 
+                if (!new SinglePlayerActorServices().TryResolve(actor, out var services)) return;
                 rows ??= new List<DialogueOption> { DialogueOption.Close };
                 rows.Insert(0, new DialogueOption
                 {
                     Id = visit.OptionId,
                     Label = visit.Label,
                     ReplyAtPick = () => visit.Matches(speaker, clock.HourOfDay)
-                        ? Pick(job, returning, save, GameServices.Wallet, SlipDoryStory.HostHere) : null
+                        ? Pick(job, returning, save, services.Purse, SlipDoryStory.HostHere, services.BagHands) : null
                 });
                 return;
             }
         }
 
-        public static string[] Pick(IslandErrandDef job, bool returning, ISaveService save, IWallet wallet, bool host)
+        public static string[] Pick(IslandErrandDef job, bool returning, ISaveService save, IWallet wallet, bool host,
+                                    IShoppingBagHands bagHands = null)
         {
             if (!host || job.Arrangement != null || !job.Available(save, (GameServices.Clock?.DayIndex ?? 0) + 1)
                 || job.Accepted(save) != returning) return null;
@@ -73,7 +75,7 @@ namespace HiddenHarbours.World
             {
                 using (save.DeferWrites())
                 {
-                    var result = SupplyGiftResponder.BagItems(save, GameServices.BagHands, job.Bag,
+                    var result = SupplyGiftResponder.BagItems(save, bagHands, job.Bag,
                         new[] { job.RewardFood.ItemId });
                     if (result != SupplyGiftOutcome.Given)
                         return new[] { result == SupplyGiftOutcome.BagElsewhere ? job.NeedBag : job.NeedRoom };
