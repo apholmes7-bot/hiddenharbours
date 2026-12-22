@@ -55,3 +55,25 @@ on the main camera at near clip plus one. Leave layer and order alone.
 These are staged presentation checks using existing dialogue assets, a supplied demo
 save and scripted positions. They do not establish a quest or sale outcome. The
 regular overlay path does not put these words in the reflection input.
+
+## Final order and regression checks
+
+ReadingSurface reserves Reading above Default for world and camera canvases. Unity
+can reset the layer during a render-mode switch, so the component checks it before
+rendering. Gameplay overlays continue to use their own compositor after the grade.
+In ascending order the slots are chatter 90, tasks 94, notices 96, watch 100,
+ambient speech and inner voice 109, dialogue including name and choices 110,
+offer 208 and chooser 209. Never assign a world renderer or sorting group to Reading.
+
+The 38% width allowance gives the note a 2x face at 960 and 4x at 1920. Its own
+fit drives drawing, click targets and the published footprint. The offer accounts
+for its widest label. A free conversation can move up to clear the leaf when there
+is room. A speaker-anchored conversation keeps its existing tail solver. Notices
+queue in arrival order and stop aging while a modal interaction owns the key.
+
+Run ReadingSurfaceTests in EditMode and ReadingSurfacePlayTests in PlayMode,
+including with a null device. The layout check reserves the entire top band for
+the watch. The canvas check forces a canvas update after changing render mode.
+For camera comparisons, set the target size as above and leave sorting and note
+scale untouched. Camera-only pictures can still reflect the UI in calm water
+because the reflection samples the camera image after transparents.
