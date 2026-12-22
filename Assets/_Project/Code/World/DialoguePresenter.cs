@@ -771,7 +771,19 @@ namespace HiddenHarbours.World
             {
                 // Nobody on screen to hang it off (a legacy string conversation, or no camera at all):
                 // park it where the old panel sat, low and centred, and keep the tail hidden.
-                anchorPoint = new Vector2(canvasSize.x * 0.5f, canvasSize.y * 0.22f);
+                float y = canvasSize.y * 0.22f;
+                // A full task leaf can reach this low speaking position on a small screen.
+                // Only a free bubble may move. An anchored tail still tracks its speaker.
+                Rect note = QuestNoteFootprint.Current;
+                float scale = _canvas.scaleFactor;
+                if (!QuestNoteFootprint.IsEmpty(note) && scale > 0f &&
+                    note.xMin < (canvasSize.x + _bubbleRect.sizeDelta.x) * 0.5f * scale)
+                {
+                    float raised = Mathf.Ceil(note.yMax / scale) + ScreenMargin - TailHeight;
+                    if (raised + TailHeight + _bubbleRect.sizeDelta.y <= canvasSize.y - ScreenMargin)
+                        y = Mathf.Max(y, raised);
+                }
+                anchorPoint = new Vector2(canvasSize.x * 0.5f, y);
             }
 
             bool hasAnchor = _anchor != null && cam != null;
@@ -1234,8 +1246,7 @@ namespace HiddenHarbours.World
             var canvasGo = new GameObject("Dialogue_Canvas", typeof(Canvas), typeof(PixelSnappedCanvasScaler));
             canvasGo.transform.SetParent(transform, false);
             _canvas = canvasGo.GetComponent<Canvas>();
-            _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            _canvas.sortingOrder = 110; // above the HUD (100)
+            ReadingSurface.Configure(_canvas, ReadingSurface.Dialogue);
             var scaler = canvasGo.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280f, 720f);

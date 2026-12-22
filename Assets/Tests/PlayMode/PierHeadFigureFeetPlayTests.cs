@@ -121,9 +121,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(tide, Is.GreaterThan(1.5f), "the plate is of a high tide (the clip's +2 m)");
             yield return FindHer();
 
-            // The boat lies at the end of the extension. The original deck ends
-            // more than twenty metres short of today's boarding point.
-            Rect deck = StPetersWharf.WholeFootprint();
+            Rect deck = StPetersWharf.ExtensionFootprint();
             var at = new Vector2(deck.xMax - 0.25f, deck.center.y);
             StandHer(at);
             yield return _stage.FrameOn(at + new Vector2(0f, 1f));

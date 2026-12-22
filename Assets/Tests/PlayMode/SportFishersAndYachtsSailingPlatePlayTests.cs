@@ -97,8 +97,11 @@ namespace HiddenHarbours.Tests.PlayMode
             Directory.CreateDirectory(Plates);
             File.AppendAllText(Path.Combine(Plates, file + "-boarding.txt"), beforeRepair + "\n");
             if (file == "ExpeditionYacht120")
-                Assert.IsTrue(saveLive && owned && !repaired && !boardableBeforeRepair,
-                    "the first hull must meet the live save as owned, unrepaired and unboardable");
+            {
+                Assert.IsTrue(saveLive && owned && !repaired, "the first hull must be owned and unrepaired");
+                Assert.AreEqual(!GameServices.Config.RequireBoatRepairsBeforeBoarding, boardableBeforeRepair,
+                    "an owned, unrepaired hull follows the boarding gate in GameConfig");
+            }
             else
                 Assert.IsFalse(saveLive, "the later hulls must meet the reset null save");
             // A sailing plate is about a working hull; a hull bought undamaged is marked repaired on purchase.
@@ -128,6 +131,12 @@ namespace HiddenHarbours.Tests.PlayMode
             while (sw.Mode != ControlMode.OnDeck && Time.realtimeSinceStartup < until) yield return null;
             Assert.AreEqual(ControlMode.OnDeck, sw.Mode, "boarding must finish on her delivered deck");
             player.transform.position = sw.HelmWorldPosition;
+            // Deck facing is local to the hull. Look forward at the wheel, turning away
+            // if a climbable ladder in that direction would take the interaction.
+            sw.ConfigureDeckFacing(() => 0f);
+            if (sw.LooksAtALadderAshore()) sw.ConfigureDeckFacing(() => 180f);
+            Assert.IsTrue(sw.WithinHelmReach(), "the player is at the wheel");
+            Assert.IsFalse(sw.LooksAtALadderAshore(), "the skipper is looking away from the ladder");
             Assert.IsTrue(sw.TakesTheHelmOnThisPress());
             Assert.IsTrue(sw.BeginInteract());
             Assert.AreEqual(ControlMode.Aboard, sw.Mode);

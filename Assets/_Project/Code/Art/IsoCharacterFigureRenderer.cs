@@ -105,6 +105,8 @@ namespace HiddenHarbours.Art
         // and a counter bumped on every re-skin: what a cast silhouette reads (MeshFigureCastSilhouette).
         private int[] _triangles;
         private RowingPoseSolver.FootPlant _plant;
+        private WalkCycle _walk;
+        private bool _walkPosed;
         private SpriteRenderer _leftPool, _rightPool;
         private Sprite _sole;
         private Texture2D _contact;
@@ -151,6 +153,7 @@ namespace HiddenHarbours.Art
             get => _meshRenderer != null && _meshRenderer.enabled;
             set
             {
+                if (!value) _walk?.Reset();
                 if (_meshRenderer != null) _meshRenderer.enabled = value;
                 if (_overlayRenderer != null) _overlayRenderer.enabled = value;
                 if (_leftPool) _leftPool.enabled = _rightPool.enabled = value && OnFloor;
@@ -491,6 +494,8 @@ namespace HiddenHarbours.Art
                 _skin = new Matrix4x4[bones];
                 // The skin's own torso, measured once from its bind mesh: the arms are kept out of it.
                 _rowSolver = new RowingPoseSolver(def.Bones, RowingBodyVolume.Of(def));
+                _walk = new WalkCycle(def, _rowSolver, _world);
+                _walkPosed = false;
                 _drawnRowing = false;
             }
 
@@ -933,11 +938,23 @@ namespace HiddenHarbours.Art
         /// facet shader lights each such face by (<see cref="CharacterSkinPose.PoseSmoothNormals"/>).</item>
         /// </list>
         /// </summary>
-        public bool SetPose(string stateKey, int frame, in Life life)
+        public bool SetPose(string stateKey, int frame, in Life life) =>
+            PoseFigure(stateKey, ref frame, life, false, 0d);
+
+        /// <summary>Ordinary ashore movement only. Set yaw first. Returns the chosen
+        /// distance frame to the presenter for footfalls and contacts.</summary>
+        public bool SetLocomotionPose(string stateKey, ref int frame, in Life life, double now) =>
+            PoseFigure(stateKey, ref frame, life, true, now);
+
+        private bool PoseFigure(string stateKey, ref int frame, in Life life, bool locomotion, double now)
         {
             if (!IsConfigured || string.IsNullOrEmpty(stateKey)) return false;
             if (!_def.TryGetClip(stateKey, out CharacterSkinDef.SkinClip clip)) return false;
             if (clip.FrameCount <= 0) return false;
+
+            bool walking = locomotion && IsAshore && _walk != null && _walk.Advance(stateKey, clip.FrameCount,
+                IsoGround.ToGround(transform.position) + _ashoreStep, _meshChild.localRotation, now, ref frame);
+            if (!locomotion || !IsAshore) _walk?.Reset();
 
             frame = Mathf.Clamp(frame, 0, clip.FrameCount - 1);
             int drawn = _honestFrames.TryGetValue(stateKey, out int[] map) && frame < map.Length
@@ -954,7 +971,7 @@ namespace HiddenHarbours.Art
             // The station itself may walk, and the renderer snaps it to the
             // pixel grid. Plant in that drawn space, independent of both.
             Vector2 ground = _ashoreStep;
-            if (dance)
+            if (dance || walking)
             {
                 var root = FigurePixelGrid.SnapDrawnRoot(transform.position, GameServices.FigurePixelTarget,
                     GameServices.WorldUnitsPerRenderedPixel);
@@ -975,7 +992,9 @@ namespace HiddenHarbours.Art
             // A helm blend re-poses every call it runs, and once more on the call it ends, so the last
             // blended frame is never left standing.
             bool blending = life.Blend && life.BlendWeight < 1f && _blendFrom != null;
-            if (stepping || !sameClip || DrawnFrame != drawn || _lookYaw != _drawnYaw || _lookPitch != _drawnPitch || rowMoved
+            bool moveFeet = walking != _walkPosed || (walking &&
+                (_walk.Settling || _lastStep != ground || _lastFacing != _meshChild.localRotation));
+            if (moveFeet || stepping || !sameClip || DrawnFrame != drawn || _lookYaw != _drawnYaw || _lookPitch != _drawnPitch || rowMoved
                 || tableMoved || blending || _drawnBlending)
             {
                 if (!composed) CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight);
@@ -1007,6 +1026,13 @@ namespace HiddenHarbours.Art
                     int beat = frame * 6 / clip.FrameCount;
                     _rowSolver.PlantStep(_world, _lastStep, _lastFacing, beat, ref _plant);
                 }
+                if (walking)
+                {
+                    _lastStep = ground;
+                    _lastFacing = _meshChild.localRotation;
+                    _walk.Solve(_rowSolver, _world, ground);
+                }
+                _walkPosed = walking;
                 _drawnSurface = surface;
                 if (surface.TryDrinkAt(_def, stateKey, drawn, out _, out var grip, out bool reach) && reach)
                     _rowSolver.ReachRightTool(_world, grip.Position);
@@ -1307,6 +1333,7 @@ namespace HiddenHarbours.Art
         private void DestroyAshoreObjects()
         {
             _plant = default;
+            _walk?.Reset();
             if (_leftPool) _leftPool.sprite = null;
             if (_rightPool) _rightPool.sprite = null;
             if (_sole) DestroySafely(_sole);

@@ -184,6 +184,8 @@ namespace HiddenHarbours.Tests.PlayMode
 
         static void Park(ParkedVehicle vehicle, Vector2 at)
         {
+            // The buyer's scheduled trip also writes the parked pose on every clock seek.
+            if (vehicle.TryGetComponent<ScheduledTrip>(out var trip)) trip.enabled = false;
             if (vehicle.Controller != null) vehicle.Controller.enabled = false;
             var rb = vehicle.GetComponent<Rigidbody2D>();
             if (rb != null) { rb.bodyType = RigidbodyType2D.Kinematic; rb.position = at; }
@@ -267,9 +269,12 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield break;
             }
             Vector2 park = truck.transform.position;
-            var road = RoadStation(NineMileCreekMainland.WharfRoad[2]);
-            var quadSite = RoadStation(road.world + Vector2.left * 50f,
-                Placed().Select(p => (Vector2)p.transform.position).Concat(new[] { road.world, new Vector2(122f, 77f) }).ToArray());
+            // Reserve the constrained site first. The quad must clear every parked vehicle
+            // and the mooring. The truck then has the rest of the road, still 25 m clear.
+            Vector2 near = NineMileCreekMainland.WharfRoad[2];
+            var quadSite = RoadStation(near + Vector2.left * 50f,
+                Placed().Select(p => (Vector2)p.transform.position).Concat(new[] { new Vector2(122f, 77f) }).ToArray());
+            var road = RoadStation(near, quadSite.world);
             var quad = Quad(quadSite.world);
             yield return null;
             yield return Pair("truck-park-1700", truck, park, 17f, "authored truck park; world=" + park);
@@ -330,7 +335,8 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (var other in Placed())
                 if (other != subject)
                     Assert.That(GeometryUtility.TestPlanesAABB(planes, Body(other).OverlayRenderer.bounds), Is.False,
-                        other.name + ": another vehicle must not enter " + name);
+                        other.name + ": another vehicle must not enter " + name +
+                        $", parked at {other.transform.position}, bounds {Body(other).OverlayRenderer.bounds}, camera {_stage.Camera.transform.position}, height {_stage.Camera.orthographicSize * 2}");
             if (name == "atv-1700")
                 foreach (var other in Placed())
                     if (other != subject) Assert.That(Vector2.Distance(subject.transform.position, other.transform.position), Is.GreaterThanOrEqualTo(25f));

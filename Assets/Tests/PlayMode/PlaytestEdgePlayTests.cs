@@ -21,24 +21,72 @@ namespace HiddenHarbours.Tests.PlayMode
             try
             {
                 Time.timeScale = 0;
+                InteractionGate.Reset();
                 host.AddComponent<DevToast>();
-                var labels = host.GetComponentsInChildren<Text>(true);
-                bool Visible(string value) => labels.Any(t => t.enabled && t.text == value);
+                var label = host.GetComponentsInChildren<Text>(true).Single();
+                float ordinaryY = label.rectTransform.anchoredPosition.y;
+                InteractionGate.IsBlocked = true;
                 EventBus.Publish(new DevNotice("Cargo"));
                 EventBus.Publish(new DevNotice("First", true));
                 EventBus.Publish(new DevNotice("Second", true));
-                Assert.IsTrue(Visible("Cargo") && Visible("Second") && !Visible("First"));
-                EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
-                Assert.IsTrue(Visible("Cargo") && !Visible("Second"));
+                yield return null;
+                Assert.IsFalse(label.enabled);
+                InteractionGate.Reset();
+                yield return null;
+                Assert.IsTrue(label.enabled);
+                Assert.AreEqual("Cargo", label.text);
+                yield return new WaitForSecondsRealtime(3.2f);
+                Assert.IsTrue(label.enabled);
+                Assert.AreEqual("Second", label.text);
+                Assert.Greater(label.rectTransform.anchoredPosition.y, ordinaryY);
                 EventBus.Publish(new DevNotice("Last", true));
-                Assert.IsTrue(Visible("Last"));
+                Assert.AreEqual("Last", label.text);
+                Assert.AreEqual(1f, label.color.a);
                 yield return new WaitForSecondsRealtime(3.2f);
                 yield return null;
-                Assert.IsFalse(Visible("Last"));
+                Assert.IsFalse(label.enabled);
             }
             finally
             {
                 Time.timeScale = speed;
+                InteractionGate.Reset();
+                Object.DestroyImmediate(host);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ChangingHullOrLeavingTheHelmClearsOnlyBoatNotices()
+        {
+            var host = new GameObject("Boat notice cancellation");
+            try
+            {
+                InteractionGate.Reset();
+                var toast = host.AddComponent<DevToast>();
+                var label = host.GetComponentsInChildren<Text>(true).Single();
+                float ordinaryY = label.rectTransform.anchoredPosition.y;
+                EventBus.Publish(new DevNotice("First", true));
+                toast.Show("Cargo");
+                EventBus.Publish(new ActiveBoatChanged("boat.punt", 10f, 5f));
+                Assert.IsTrue(label.enabled);
+                Assert.AreEqual("Cargo", label.text);
+                Assert.AreEqual(ordinaryY, label.rectTransform.anchoredPosition.y);
+                EventBus.Publish(new DevNotice("Second", true));
+                toast.Show("Catch");
+                EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
+                Assert.AreEqual("Cargo", label.text);
+                yield return new WaitForSecondsRealtime(3.2f);
+                Assert.IsTrue(label.enabled);
+                Assert.AreEqual("Catch", label.text);
+                toast.enabled = false;
+                toast.enabled = true;
+                Assert.IsFalse(label.enabled);
+                EventBus.Publish(new DevNotice("Last", true));
+                Assert.IsTrue(label.enabled);
+                EventBus.Publish(new ControlModeChanged(ControlMode.OnDeck));
+                Assert.IsFalse(label.enabled);
+            }
+            finally
+            {
                 Object.DestroyImmediate(host);
             }
         }

@@ -293,8 +293,8 @@ namespace HiddenHarbours.Tests.PlayMode
                             for (int si = 0; si < SnowCover.Length; si++)
                             {
                                 Shader.SetGlobalFloat("_FoliageSnow", SnowCover[si]);
-                                var fromImport = DrawPage(material, page.Albedo, page.Normal, page.Light, page.Detail);
-                                var fromSource = DrawPage(material, source[0], source[1], source[2], source[3]);
+                                var fromImport = DrawPage(material, page.Albedo, page.Normal, page.Light, page.Detail, out var clear);
+                                var fromSource = DrawPage(material, source[0], source[1], source[2], source[3], out _);
                                 try
                                 {
                                     var drawnImport = fromImport.GetPixels32(); var drawnSource = fromSource.GetPixels32();
@@ -303,7 +303,10 @@ namespace HiddenHarbours.Tests.PlayMode
                                     for (int i = 0; i < drawnImport.Length; i++)
                                     {
                                         if (!Same(drawnImport[i], drawnSource[i])) differing++;
-                                        if (drawnImport[i].a > 0) drawn++;
+                                        bool covered = !Same(drawnImport[i], clear[i]);
+                                        if (covered) drawn++;
+                                        if (albedo[i].a == byte.MaxValue && !covered || albedo[i].a < ClipKeepsAlpha && covered)
+                                            Assert.Fail($"{def.SpeciesKey} page {p}, texel {i}: alpha {albedo[i].a}, covered {covered}");
                                         if (!Same(drawnImport[i], bare[i])) snowed++;
                                     }
                                     string file = "page-" + si + "-" + def.SpeciesKey + "_" + p + ".png";
@@ -338,9 +341,9 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
-        // clip(albedo.a - 0.01) in HiddenHarboursPlant.shader keeps every texel whose alpha is 3/255 or more. The pass
-        // blends SrcAlpha OneMinusSrcAlpha onto a clear target, so a kept texel writes alpha a*a/255, which rounds to 0
-        // below about 12/255: a page's drawn pixels lie between its opaque texels and its kept ones.
+        // clip(albedo.a - 0.01) in HiddenHarboursPlant.shader keeps every texel whose alpha is 3/255 or more. URP can resolve
+        // the whole target to opaque alpha. Compare against the very same empty camera, allowing
+        // faint edge texels to round to the background while requiring every opaque texel to show.
         const byte ClipKeepsAlpha = 3;
 
         static PlantSpeciesDef[] Defs()
@@ -423,7 +426,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         // One page through the plant shader at one texel per pixel: a quad over the whole page with its roots at height 0,
         // so nothing bends, seen square-on by an orthographic camera the page's size.
-        static Texture2D DrawPage(Material material, Texture albedo, Texture normal, Texture light, Texture detail)
+        static Texture2D DrawPage(Material material, Texture albedo, Texture normal, Texture light, Texture detail, out Color32[] clear)
         {
             int w = albedo.width, h = albedo.height; float mw = w / Ppu, mh = h / Ppu;
             var mesh = new Mesh { name = "PlantPagePlate", hideFlags = HideFlags.DontSave };
@@ -449,6 +452,11 @@ namespace HiddenHarbours.Tests.PlayMode
             var result = new Texture2D(w, h, TextureFormat.RGBA32, false);
             try
             {
+                mr.enabled = false;
+                cam.Render(); cam.Render(); RenderTexture.active = target;
+                result.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+                clear = result.GetPixels32();
+                mr.enabled = true;
                 cam.Render(); cam.Render(); RenderTexture.active = target;
                 result.ReadPixels(new Rect(0, 0, w, h), 0, 0); result.Apply();
                 return result;

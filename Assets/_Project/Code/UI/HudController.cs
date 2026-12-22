@@ -917,8 +917,7 @@ namespace HiddenHarbours.UI
             _canvasGo = canvasGo;   // the handle the shell hides the band by
 
             var canvas = canvasGo.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 100; // above gameplay
+            ReadingSurface.Configure(canvas, ReadingSurface.Hud);
             canvas.pixelPerfect = true; // the face's pixels start on whole screen pixels
 
             var scaler = canvasGo.GetComponent<CanvasScaler>();

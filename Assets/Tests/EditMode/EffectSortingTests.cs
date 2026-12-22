@@ -378,14 +378,11 @@ namespace HiddenHarbours.Tests.EditMode
             "Assets/_Project/Code/App/Editor/CarryProof.cs|sortingOrder|100",
 
             // A Canvas order: screen space, a separate ladder from the world's.
-            "Assets/_Project/Code/Player/DevToast.cs|sortingOrder|96",
             "Assets/_Project/Code/UI/ChartplotterOverlayHost.cs|_sortingOrder|63",
             "Assets/_Project/Code/UI/FishFinderOverlayHost.cs|_sortingOrder|62",
             "Assets/_Project/Code/UI/HelmOverlayHost.cs|_sortingOrder|60",
-            "Assets/_Project/Code/UI/HudController.cs|sortingOrder|100",
             "Assets/_Project/Code/UI/RadarOverlayHost.cs|_sortingOrder|64",
             "Assets/_Project/Code/UI/SounderOverlayHost.cs|_sortingOrder|62",
-            "Assets/_Project/Code/World/QuestPanelPresenter.cs|SortingOrder|94",
         };
 
         [Test] public void NoNewSortingOrderLiteral_InTheBandsLowFloor()
