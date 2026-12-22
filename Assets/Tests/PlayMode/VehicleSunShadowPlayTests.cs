@@ -17,7 +17,6 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
-using UnityEngine.Tilemaps;
 using Object = UnityEngine.Object;
 
 namespace HiddenHarbours.Tests.PlayMode
@@ -210,26 +209,37 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(LampShadowSystem.LiveCasterCount, Is.EqualTo(count));
         }
 
-        static (Vector2 world, string caption) RoadStation(Vector2 near, params Vector2[] avoid)
+        (Vector2 world, string caption) RoadStation(Vector2 near, params Vector2[] avoid)
         {
-            var road = Object.FindObjectsByType<Tilemap>(FindObjectsSortMode.None)
-                .FirstOrDefault(t => t.gameObject.scene.name == "NineMileCreek" && t.name == "RoadTop");
-            Assert.That(road, Is.Not.Null, "Read the road from the loaded scene, not its builder.");
+            // RoadTop no longer holds the pavement. Sample the authored centrelines and
+            // require the loaded scene's road motor map to confirm the station.
+            var probe = _stage.Track(new GameObject("RoadStationProbe"));
+            SceneManager.MoveGameObjectToScene(probe, SceneManager.GetSceneByName("NineMileCreek"));
             float nearest = float.PositiveInfinity;
-            Vector3Int chosen = default;
-            bool found = false;
-            foreach (var cell in road.cellBounds.allPositionsWithin)
+            Vector2 chosen = default;
+            string routeId = null;
+            foreach (var route in NineMileCreekRoadNetwork.Load().Routes)
             {
-                if (!road.HasTile(cell)) continue;
-                Vector2 world = road.GetCellCenterWorld(cell);
-                if (avoid.Any(p => Vector2.Distance(p, world) < 25f)) continue;
-                float distance = (world - near).sqrMagnitude;
-                if (distance >= nearest) continue;
-                nearest = distance; chosen = cell; found = true;
+                if (!route.Vehicles) continue;
+                for (int i = 1; i < route.Points.Length; i++)
+                {
+                    Vector2 a = route.Points[i - 1], b = route.Points[i];
+                    int metres = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(a, b)));
+                    for (int step = 0; step <= metres; step++)
+                    {
+                        Vector2 world = Vector2.Lerp(a, b, (float)step / metres);
+                        float distance = (world - near).sqrMagnitude;
+                        if (distance >= nearest || avoid.Any(p => Vector2.Distance(p, world) < 25f)) continue;
+                        probe.transform.position = world;
+                        if (!PavedRoads.Contains(probe)) continue;
+                        nearest = distance;
+                        chosen = world;
+                        routeId = route.Id;
+                    }
+                }
             }
-            Assert.That(found, Is.True, "A separated road tile must exist in the banked scene.");
-            Vector2 at = road.GetCellCenterWorld(chosen);
-            return (at, $"NineMileCreek/RoadTop cell={chosen}; world={at}");
+            Assert.That(routeId, Is.Not.Null, "A separated paved road station must exist in the loaded scene.");
+            return (chosen, $"NineMileCreek/{routeId}; world={chosen}");
         }
 
         static void ParkOtherVehicles(ParkedVehicle subject, Vector2 centre)
@@ -245,6 +255,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
                 Assert.Ignore("Opt-in GPU proof; presence and lamp registration run on the Null device.");
             yield return Load();
+            // A clock seek would otherwise drive parked traffic back into the comparison.
+            foreach (var trip in Object.FindObjectsByType<ScheduledTrip>())
+                if (trip.gameObject.scene.name == "NineMileCreek") trip.enabled = false;
             var truck = Placed().First(p => p.name == NineMileCreekTruckPark.TruckName);
             if (System.Environment.GetEnvironmentVariable("HH_SHADOWS_B_NIGHT_ONLY") == "1")
             {
