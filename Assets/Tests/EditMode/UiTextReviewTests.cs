@@ -136,7 +136,10 @@ namespace HiddenHarbours.Tests.EditMode
                 yield return line;
             // The pages now set in the face: the shell, the tide table, the sell screen.
             foreach (var f in typeof(ShellStrings).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static))
-                if (f.IsLiteral && f.FieldType == typeof(string)) yield return (string)f.GetRawConstantValue();
+                if (f.IsLiteral && f.FieldType == typeof(string))
+                    // The loading caption spans two lines. Text lays them out before drawing glyphs.
+                    foreach (string line in ((string)f.GetRawConstantValue()).Split('\n'))
+                        yield return line;
             yield return HudStrings.TideTableTitle;
             yield return HudStrings.TideTableCloseHint;
             yield return HudStrings.TideTableNowMarker;
