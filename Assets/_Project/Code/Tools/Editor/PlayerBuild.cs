@@ -129,6 +129,7 @@ namespace HiddenHarbours.Tools.Editor
                 WriteReport(output, report, scenes);
                 if (report.summary.result != BuildResult.Succeeded)
                     throw new BuildFailedException("Player build failed: " + report.summary.result);
+                if (demo) DemoPayload.Verify(output, product, report);
                 File.WriteAllLines(Path.Combine(output, "build-info.txt"), new[]
                 {
                     "main-commit: " + mainCommit,
