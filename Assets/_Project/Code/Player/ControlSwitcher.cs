@@ -1029,7 +1029,11 @@ namespace HiddenHarbours.Player
                     // helm radius the helm stands down (owner, 2026-09-17): the door keeps the press, and
                     // BeginInteract is what hands it over.
                     if (TakesTheHelmOnThisPress()) { TakeHelm(); return true; }
-                    if (StepAshoreOnThisPress()) { Disembark(); return true; }
+                    if (StepAshoreOnThisPress())
+                    {
+                        if (Mooring == null || !Mooring.BerthRefused()) Disembark();
+                        return true;
+                    }
                     return false;
 
                 case ControlMode.Driving:  // behind the wheel → get out at her door
@@ -1119,6 +1123,7 @@ namespace HiddenHarbours.Player
             bool stepAshoreWantsThisPress = onDeckAwayFromTheHelm && StepAshoreOnThisPress();
             if (stepAshoreWantsThisPress)
             {
+                if (Mooring != null && Mooring.BerthRefused()) return true;
                 if (BeginBoardingMove(BoardingMoveKind.Disembarking)) return true;
                 if (_moveRefused || HasShoreLanding()) return false;
             }

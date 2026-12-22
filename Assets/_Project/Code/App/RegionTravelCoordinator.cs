@@ -216,6 +216,12 @@ namespace HiddenHarbours.App
                 alongside = true;
             }
             else if (boat != null && arrivalPoint != null) boat.position = arrivalPoint.position;
+            if (boat != null && (anchor.HasAuthoredBoatBerth || arrivalPoint == anchor.ArrivalPoint))
+            {
+                var controller = boat.GetComponent<BoatController>();
+                if (controller != null && !PlayerBerth.FitAtMark(boat, controller.Hull, false, anchor.RegionId))
+                    alongside = false;
+            }
             if (player != null && landingPoint != null) player.position = landingPoint.position;
             if (switcher != null)
             {

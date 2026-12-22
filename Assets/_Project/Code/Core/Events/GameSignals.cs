@@ -335,7 +335,12 @@ namespace HiddenHarbours.Core
     public readonly struct DevNotice
     {
         public readonly string Text;
-        public DevNotice(string text) { Text = text; }
+        public readonly bool ReplacesBoatNotice;
+        public DevNotice(string text, bool replacesBoatNotice = false)
+        {
+            Text = text;
+            ReplacesBoatNotice = replacesBoatNotice;
+        }
     }
 
     /// <summary>

@@ -45,6 +45,7 @@ namespace HiddenHarbours.Player
             public bool Active;
         }
 
+        private Entry _boatNotice;
         private Entry[] _pool;
         private int[] _order;       // pre-allocated restack scratch (rule 7 — no per-message GC)
         private int _next;          // round-robin cursor into the pool
@@ -68,22 +69,31 @@ namespace HiddenHarbours.Player
         private void OnEnable()
         {
             EventBus.Subscribe<DevNotice>(OnNotice);
+            EventBus.Subscribe<ControlModeChanged>(OnControl);
+            EventBus.Subscribe<ActiveBoatChanged>(OnHull);
             EventBus.Subscribe<FishCaught>(OnFishCaught);
         }
 
         private void OnDisable()
         {
             EventBus.Unsubscribe<DevNotice>(OnNotice);
+            EventBus.Unsubscribe<ControlModeChanged>(OnControl);
+            EventBus.Unsubscribe<ActiveBoatChanged>(OnHull);
+            ClearBoatNotice();
             EventBus.Unsubscribe<FishCaught>(OnFishCaught);
         }
 
         /// <summary>Show a message now (also the <see cref="DevNotice"/> handler). Public so a
         /// test/tool can drive it without the bus.</summary>
-        public void Show(string message)
+        public void Show(string message) => Show(message, false);
+
+        private void Show(string message, bool boatNotice)
         {
             if (_pool == null || string.IsNullOrEmpty(message)) return;
             Entry e = _pool[_next];
             _next = (_next + 1) % _pool.Length;
+            if (e == _boatNotice) _boatNotice = null;
+            if (boatNotice) _boatNotice = e;
             e.Age = 0f;
             e.Active = true;
             if (e.Text != null)
@@ -96,7 +106,27 @@ namespace HiddenHarbours.Player
             Restack();
         }
 
-        private void OnNotice(DevNotice e) => Show(e.Text);
+        private void OnNotice(DevNotice e)
+        {
+            if (e.ReplacesBoatNotice) ClearBoatNotice();
+            Show(e.Text, e.ReplacesBoatNotice);
+        }
+
+        private void OnHull(ActiveBoatChanged _) => ClearBoatNotice();
+
+        private void OnControl(ControlModeChanged e)
+        {
+            if (e.Mode != ControlMode.Aboard) ClearBoatNotice();
+        }
+
+        private void ClearBoatNotice()
+        {
+            if (_boatNotice == null) return;
+            _boatNotice.Active = false;
+            if (_boatNotice.Text != null) _boatNotice.Text.enabled = false;
+            _boatNotice = null;
+            Restack();
+        }
 
         // Name the landed catch (the haul/rod land path both raise FishCaught through Core) — event-time
         // string build only, never per frame.
@@ -115,6 +145,7 @@ namespace HiddenHarbours.Player
                 e.Age += dt;
                 if (e.Age >= lifetime)
                 {
+                    if (e == _boatNotice) _boatNotice = null;
                     e.Active = false;
                     if (e.Text != null) e.Text.enabled = false;
                     continue;

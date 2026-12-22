@@ -14,6 +14,23 @@ namespace HiddenHarbours.UI
     /// </summary>
     public static class HelmOverlayLayout
     {
+        // Keep the instrument full size where possible. Reserve a card height to
+        // either side of its pivot for the tiller's sweep. Prefer the right side
+        // since the compass can move to the left.
+        public static Rect ClearHull(Rect card, Rect hull, float width)
+        {
+            if (card.height <= 0 || hull.yMin >= card.yMax || hull.yMax <= card.yMin) return card;
+            float reach = Mathf.Max(card.width * .5f, card.height);
+            if (card.center.x - reach >= hull.xMax || card.center.x + reach <= hull.xMin) return card;
+            float right = width - hull.xMax;
+            bool starboard = right >= 2f * reach || right >= hull.xMin;
+            float space = starboard ? right : hull.xMin;
+            if (space <= 0) return default;
+            float scale = Mathf.Min(1, space / (2f * reach));
+            float x = starboard ? width - reach * scale : reach * scale;
+            return new Rect(x - card.width * scale * .5f, card.y, card.width * scale, card.height * scale);
+        }
+
         /// <summary>
         /// The card's screen rect, CENTRED AT THE BOTTOM of the screen (the owner's placement ruling,
         /// 2026-08-03, replacing S1's bottom-right placeholder): at <c>SmallCenterX01</c>, standing
