@@ -52,6 +52,9 @@ namespace HiddenHarbours.Player
                  "record at all, which is legal: a thing you found is still a thing you can hold.")]
         public string GearId;
 
+        [Tooltip("Optional replacement setup once this tool's gear offer is owned. The physical instance keeps its storage identity.")]
+        public ToolDef PurchasedSetup;
+
         [Tooltip("Rod progression tier; zero for other equipment. The original rod remains tier one.")]
         public int RodTier;
 
