@@ -9,6 +9,8 @@ using HiddenHarbours.Art;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Player;
+using HiddenHarbours.Economy;
+using HiddenHarbours.Fishing;
 using Object = UnityEngine.Object;
 
 namespace HiddenHarbours.Tests.PlayMode
@@ -190,6 +192,193 @@ namespace HiddenHarbours.Tests.PlayMode
             _world.Clear();
             Interactables.Clear();
         }
+
+#if UNITY_EDITOR
+        sealed class LowWater : ITidalTerrain, IEnvironmentService
+        {
+            public int WorldSeed => 1;
+            public TideProfile ActiveTideProfile { get; set; }
+            public float ElevationAt(Vector2 pos) => 1f;
+            public float TideHeightAt(double seconds) => 0f;
+            public float WaterLevelAt(double seconds) => 0f;
+            public EnvironmentSample Sample() => default;
+        }
+
+        static T Data<T>(string path) where T : Object =>
+            UnityEditor.AssetDatabase.LoadAssetAtPath<T>("Assets/_Project/Data/" + path + ".asset");
+
+        sealed class SaleSpecies : ICatchItemFactory
+        {
+            public readonly FishSpeciesDef Clams = Data<FishSpeciesDef>("Fish/SoftShellClam");
+            public readonly FishSpeciesDef Cod = Data<FishSpeciesDef>("Fish/AtlanticCod");
+
+            public bool TryCreate(string id, out CatchItem item)
+            {
+                var def = id == Cod.Id ? Cod : Clams;
+                item = new CatchItem(def.Id, def.DisplayName, def.Category, def.MinWeightKg, def.BaseValue,
+                    def.SupplyElasticity, def.SpoilPerDay, Freshness.Landed(0));
+                return def.Id == id;
+            }
+        }
+
+        static void Wire(Component component, string field, object value) =>
+            component.GetType().GetField(field, System.Reflection.BindingFlags.NonPublic |
+                System.Reflection.BindingFlags.Instance).SetValue(component, value);
+
+        private WharfSellPoint Store(World w)
+        {
+            var counter = new GameObject("Store");
+            _world.Add(counter);
+            counter.SetActive(false);
+            var market = counter.AddComponent<Market>();
+            market.Configure(Data<GameConfig>("Config/GameConfig"), MarketId.StPetersStore);
+            var buyer = counter.AddComponent<FishBuyer>();
+            Wire(buyer, "_market", market);
+            var point = counter.AddComponent<WharfSellPoint>();
+            Wire(point, "_buyer", buyer);
+            Wire(point, "_holdProvider", w.Hands.gameObject);
+            Wire(point, "_walletProvider", w.Hands.gameObject);
+            counter.SetActive(true);
+            return point;
+        }
+
+        private World BuildSaleWorld(SaveService service)
+        {
+            World w = Build();
+            GameServices.PlayerTransform = w.Hands.transform;
+            GameServices.Wallet = w.Hands.gameObject.AddComponent<PlayerWallet>();
+            w.Hands.gameObject.AddComponent<LicenseService>();
+            var belt = w.Hands.gameObject.AddComponent<ClamBucket>();
+            belt.Configure(w.Pail.CapacityUnits, false);
+            var hold = w.Boat.AddComponent<ShipHold>();
+            hold.SetHull(Data<BoatHullDef>("Boats/Dory"));
+            SaveRestore.ApplyToLiveServices(service.Current, null, GameServices.Wallet, GameServices.Licenses);
+            return w;
+        }
+
+        private World ReloadSaleWorld(out SaveService service)
+        {
+            GameServices.Save.Save();
+            ThrowTheWorldAway();
+            SavedCarriables.Reset();
+            service = OpenService();
+            Assert.IsTrue(service.LoadedExistingSave);
+            return BuildSaleWorld(service);
+        }
+
+        [TestCase("dug", 1)]
+        [TestCase("fish", 1)]
+        [TestCase("beach", 0)]
+        [TestCase("full", 20)]
+        [TestCase("mixed", 3)]
+        public void StoreSale_PreservesCustodyAndPaysOnceAcrossReloads(string delivery, int expected)
+        {
+            var terrain = GameServices.TidalTerrain;
+            var environment = GameServices.Environment;
+            var wallet = GameServices.Wallet;
+            var player = GameServices.PlayerTransform;
+            var licenses = GameServices.Licenses;
+            var belt = GameServices.PlayerHold;
+            try
+            {
+                var water = new LowWater();
+                GameServices.Environment = water;
+                GameServices.TidalTerrain = water;
+                var species = new SaleSpecies();
+                GameServices.CatchFactory = species;
+                SaveService service = OpenService();
+                service.BeginNewGame();
+                service.Current.OwnedGear.Add("gear.shovel");
+                service.Current.OwnedLicenses.Add("license.clam");
+                service.Current.OwnedLicenses.Add("license.cod");
+                World w = BuildSaleWorld(service);
+                int initial = GameServices.Wallet.Money;
+                if (delivery == "fish")
+                {
+                    var hold = w.Boat.GetComponent<ShipHold>();
+                    Assert.IsTrue(species.TryCreate(species.Cod.Id, out CatchItem fish));
+                    Assert.IsTrue(hold.TryAdd(fish));
+                    Assert.IsTrue(hold.TryAdd(fish));
+                    Assert.AreEqual(0, Store(w).SellOverTheCounter(), "the store cannot reach the boat");
+                    w.Hands.transform.SetParent(w.Boat.transform);
+                    var tray = w.Boat.GetComponent<DeckIceBox>();
+                    tray.SetLid(false);
+                    var actor = new InteractActor(tray.WorldPosition, Vector2.zero, InteractContext.OnDeck);
+                    Assert.AreEqual(2, tray.ActionCount);
+                    tray.Interact(actor, 1);
+                    Assert.IsTrue(w.Hands.TryPeekHand(out _));
+                    tray.Interact(actor, 1); // occupied hands must leave the second fish aboard
+                    Assert.AreEqual(1, hold.UsedUnits);
+                    w.Hands.transform.SetParent(null);
+                }
+                else
+                {
+                    Assert.AreEqual(CarryRefusal.None, w.Hands.TryPickUp(w.Shovel));
+                    Assert.AreEqual(CarryRefusal.None, w.Hands.TryPickUp(w.Pail));
+                    var hole = w.Region.gameObject.AddComponent<ClamDig>();
+                    hole.Configure(species.Clams, GameServices.PlayerHold, w.Region, "gear.shovel", water.WorldSeed);
+                    hole.ConfigureInteract("fixture.store_sale", ToolDef.ShovelId);
+                    Assert.IsTrue(hole.TryDig());
+                    Assert.IsTrue(w.Hands.TryPeekHand(out CatchItem clam));
+                    w.Pail.Interact(default);
+                    Assert.AreEqual(1, w.Pail.UsedUnits);
+                    if (delivery == "beach") Assert.AreEqual(CarryRefusal.None, w.Hands.TryPlace(w.Pail));
+                    if (delivery == "full")
+                        while (w.Pail.UsedUnits < w.Pail.CapacityUnits) Assert.IsTrue(w.Pail.TryAdd(clam));
+                    if (delivery == "mixed")
+                    {
+                        Assert.IsTrue(w.Pail.TryAdd(clam.WithFreshness(new FreshnessState(1f, 0d, StorageMode.Ambient))));
+                        Assert.IsTrue(GameServices.PlayerHold.TryAdd(clam));
+                        Assert.AreEqual(CarryRefusal.None, w.Hands.TryPlace(w.Shovel));
+                        Assert.IsTrue(w.Hands.TryPutInHand(clam));
+                    }
+                }
+
+                int price = Store(w).QuoteOverTheCounter(out int count);
+                Assert.AreEqual(expected, count);
+                Assert.AreEqual(initial, GameServices.Wallet.Money);
+                if (delivery == "dug") Assert.AreEqual(7, price);
+                if (delivery == "full") Assert.AreEqual(52, price);
+                if (expected > 0) Assert.Greater(price, 0);
+                w = ReloadSaleWorld(out service);
+                var till = Store(w);
+                Assert.AreEqual(price, till.QuoteOverTheCounter(out count));
+                Assert.AreEqual(expected, count);
+                Assert.AreEqual(price, till.SellOverTheCounter());
+                Assert.AreEqual(expected, till.LastUnitsSold);
+                Assert.AreEqual(initial + price, GameServices.Wallet.Money);
+                Assert.AreEqual(0, till.SellOverTheCounter());
+                Assert.AreEqual(0, till.LastPayout);
+
+                w = ReloadSaleWorld(out service);
+                Assert.AreEqual(initial + price, GameServices.Wallet.Money);
+                Assert.AreEqual(0, Store(w).SellOverTheCounter());
+                Assert.AreEqual(delivery == "fish" ? 1 : 0, w.Boat.GetComponent<ShipHold>().UsedUnits);
+                Assert.IsFalse(w.Hands.TryPeekHand(out _));
+                Assert.AreEqual(0, GameServices.PlayerHold.UsedUnits);
+                Assert.AreEqual(delivery != "beach" && delivery != "fish", w.Pail.IsCarried);
+                Assert.AreEqual(delivery == "beach" || delivery == "mixed" ? 1 : 0, w.Pail.UsedUnits);
+                if (delivery == "mixed") Assert.AreEqual(1f, w.Pail.Items[0].Freshness.SpoilAccrued);
+                if (delivery == "beach")
+                {
+                    Assert.AreEqual(CarryRefusal.None, w.Hands.TryPickUp(w.Pail));
+                    Assert.Greater(Store(w).SellOverTheCounter(), 0);
+                    w = ReloadSaleWorld(out service);
+                    Assert.AreEqual(0, w.Pail.UsedUnits);
+                    Assert.IsNull(StoredContainers.CatchIn(service.Current, PailId));
+                }
+            }
+            finally
+            {
+                GameServices.Environment = environment;
+                GameServices.TidalTerrain = terrain;
+                GameServices.Wallet = wallet;
+                GameServices.PlayerTransform = player;
+                GameServices.Licenses = licenses;
+                GameServices.PlayerHold = belt;
+            }
+        }
+#endif
 
         [UnityTest]
         public IEnumerator A_shovel_a_pail_of_clams_and_a_can_on_deck_survive_a_save_and_a_reload()

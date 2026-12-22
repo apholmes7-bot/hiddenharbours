@@ -22,8 +22,8 @@ namespace HiddenHarbours.Tests.EditMode
     /// and a counter that sells its provider's hold still does.
     ///
     /// <para>In the committed scene, Wendell's counter names itself with the id his sell row names, and it sells what
-    /// is carried. The builder has nothing left to do, and it rebuilds both fields to the byte. No St Peters sell point
-    /// sells what is carried.</para>
+    /// is carried. The builder has nothing left to do, and it rebuilds both fields to the byte. St Peters also keeps its
+    /// belt inventory available.</para>
     /// </summary>
     public class NmcCarriedCounterTests
     {
@@ -142,6 +142,21 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(counter.LastUnitsSold, Is.EqualTo(5));
             Assert.That(provider.UsedUnits, Is.EqualTo(0), "its provider's hold was sold");
             Assert.That(pail.UsedUnits, Is.Zero, "the pail in hand was sold too");
+        }
+
+        [Test]
+        public void AContainerReferencedTwice_IsQuotedAndSoldOnlyOnce()
+        {
+            var pail = Filled(new TestPail("container.bucket"), 2);
+            GameServices.Hands = new OneHand(pail);
+            var wallet = new TestWallet();
+            var counter = Counter(carried: false, provider: pail, wallet: wallet);
+            int quote = counter.QuoteOverTheCounter(out int units);
+            Assert.AreEqual(2, units);
+            Assert.AreEqual(quote, counter.SellOverTheCounter());
+            Assert.AreEqual(2, counter.LastUnitsSold);
+            Assert.AreEqual(0, counter.SellOverTheCounter());
+            Assert.AreEqual(quote, wallet.Money);
         }
 
         [Test]
