@@ -268,6 +268,13 @@ namespace HiddenHarbours.Tests.PlayMode
             // Its one button: the card comes down and the way on is taken, once.
             var leave = card.GetComponentsInChildren<UnityEngine.UI.Button>(true).Single();
             leave.onClick.Invoke();
+            Assert.IsFalse(leave.gameObject.activeSelf);
+            Assert.IsTrue(card.GetComponentsInChildren<UnityEngine.UI.Text>()
+                .Any(t => t.enabled && t.text == ShellStrings.DemoReturning));
+            Assert.IsTrue(ShellPause.IsPaused);
+            Assert.IsTrue(InteractionGate.IsBlocked);
+            leave.onClick.Invoke(); // two submit events in one frame must still mean one return
+            yield return null;
             yield return null;
             Assert.IsFalse(DemoClosingCard.IsOpen, "the card is down");
             Assert.IsFalse(ShellPause.IsPaused, "the clock is handed back");

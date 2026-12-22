@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using HiddenHarbours.Core;
@@ -45,6 +46,8 @@ namespace HiddenHarbours.UI
 
         private bool _gateWasBlocked;
         private bool _released;
+        private Button _leave;
+        private Text _returning;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -131,9 +134,12 @@ namespace HiddenHarbours.UI
             PaperUi.MakeText(host, ShellStrings.DemoEndLine2, 26, TextAnchor.UpperLeft,
                              MarginX, Line1Y - ParagraphH, TextW, ParagraphH, PaperUi.Chalk);
 
-            Button leave = PaperUi.MakeMenuItem(host, "BackToTitle", ShellStrings.DemoEndLeave,
-                                                MarginX, ItemY, ItemW, ItemH, OnLeave);
-            PaperUi.WireVerticalNavigation(new Selectable[] { leave });
+            _leave = PaperUi.MakeMenuItem(host, "BackToTitle", ShellStrings.DemoEndLeave,
+                                         MarginX, ItemY, ItemW, ItemH, OnLeave);
+            PaperUi.WireVerticalNavigation(new Selectable[] { _leave });
+            _returning = PaperUi.MakeText(host, ShellStrings.DemoReturning, 30, TextAnchor.MiddleLeft,
+                                           MarginX, ItemY, TextW, ItemH, PaperUi.Chalk);
+            _returning.enabled = false;
 
             PaperUi.MakeText(host, ShellStrings.DemoEndSaved, 22, TextAnchor.UpperLeft,
                              MarginX + 36f, SavedY, TextW, 30f, PaperUi.ChalkFaint);
@@ -141,6 +147,18 @@ namespace HiddenHarbours.UI
 
         private void OnLeave()
         {
+            if (_released || _returning.enabled) return;
+            _leave.gameObject.SetActive(false);
+            _returning.enabled = true;
+            StartCoroutine(ReturnToTitle());
+        }
+
+        private IEnumerator ReturnToTitle()
+        {
+            // Show the acknowledgement before the synchronous save and boot scene reload.
+            // Keep the world paused and the interaction gate held for that frame.
+            yield return null;
+            if (_released) yield break;
             Close();                    // hand the clock back before the world is rebuilt
             if (Leave != null) Leave();
             else ShellFlow.QuitToTitle();   // saves first, then returns to the title
