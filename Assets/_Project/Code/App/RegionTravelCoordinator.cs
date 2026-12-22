@@ -54,10 +54,54 @@ namespace HiddenHarbours.App
             ApplyBoatWithhold();
 #if HH_DEVICE_TEST && !UNITY_EDITOR
             StartDeviceRun();
+            QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = 30;
+            var thumbs = AddThumbs();
+#if UNITY_STANDALONE_WIN
+            if (System.Environment.GetEnvironmentVariable("DEVICE_AUTORUN") != null)
+                StartCoroutine(ProbeDevice(Trial(thumbs)));
+#endif
 #endif
         }
 
 #if HH_DEVICE_TEST || UNITY_EDITOR
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
+        public DeviceRoute Trial(DeviceThumbs pad) => new DeviceRoute(pad, _switcher, _player, _boat);
+#endif
+#if HH_DEVICE_TEST && UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        System.Collections.IEnumerator ProbeDevice(DeviceRoute trial)
+        {
+            Application.runInBackground = true;
+            if (System.Environment.GetEnvironmentVariable("DEVICE_AUTORUN") == "measure")
+                yield return trial.Measure();
+            yield return trial.Run();
+            Application.Quit(trial.Boarded && trial.Steered && trial.Braked && trial.Landed &&
+                trial.Entered && trial.Talked ? 0 : 2);
+        }
+#endif
+        public DeviceThumbs AddThumbs()
+        {
+            var thumbs = gameObject.AddComponent<DeviceThumbs>();
+            thumbs.Bind(_switcher, _boat.GetComponent<Rigidbody2D>());
+            thumbs.VisitStreet = VisitTavernStreet;
+            return thumbs;
+        }
+
+        // Skip the long cross-island walk for this trial only. Stop on the street,
+        // leaving the player to walk through the real doorway and speak to a villager.
+        void VisitTavernStreet()
+        {
+            var door = FindAnyObjectByType<TavernDoor>();
+            var room = door.GetComponent<BuildingInterior>();
+            var plan = room.Footprint;
+            Vector2 at = room.DoorWorld;
+            Vector2 street = plan.ModelToWorld(plan.WorldToModel(at) + Vector2.up * (3 * Mathf.Sign(plan.DoorSign)));
+            _boat.GetComponent<BoatMooring>().Root(_player.position);
+            GameServices.Clock.SeekTo(20 * GameServices.Config.SecondsPerHour);
+            _player.position = street;
+            if (_player.TryGetComponent(out Rigidbody2D walker)) walker.position = street;
+        }
+
         // Use the authored extension ladder. The ordinary berth has no north-face ladder.
         public void StartDeviceRun()
         {
