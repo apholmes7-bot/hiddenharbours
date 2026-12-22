@@ -278,7 +278,13 @@ namespace HiddenHarbours.Art
             HideAll();
             _veil.enabled = false;
             _group.sortingOrder = _sortingOrder;
-            for (int i = 0; i < _config.MaxDrops; i++) _renderers[i].sprite = _sprite;
+            // Rain selects its atlas sprite per drop. Undo the snow pose before reusing the pool.
+            for (int i = 0; i < _snowCount; i++)
+            {
+                var t = _renderers[i].transform;
+                t.localScale = Vector3.one;
+                t.localRotation = Quaternion.identity;
+            }
             System.Array.Clear(_pool, 0, _pool.Length);
             _snowCount = 0;
         }
