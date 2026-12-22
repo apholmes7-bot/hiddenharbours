@@ -40,8 +40,8 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <para><b>Each plate proves its subjects are in it.</b> Each subject's point is in the frame and a renderer
     /// of hers rasterised. Each subject removed ALONE changes her own box by more than the back-to-back noise
     /// there. A control with every subject removed, saved beside the plate, hashes differently. The mesh claims
-    /// are <see cref="MeshProblemsOf"/>'s, and every mesh villager's frame is the one (worldSeed, gameTime) asks
-    /// for. A villager in frame but hidden by the scene (a roof, a wall) is named in the caption rather than
+    /// are <see cref="MeshProblemsOf"/>'s. A held walk starts at mid-support and other loops keep their clock
+    /// phase. A villager in frame but hidden by the scene (a roof, a wall) is named in the caption rather than
     /// failed: that is what the owner reads the plate for.</para>
     ///
     /// <para><b>The numbers</b> are the facet census at St Peters, at a cold Nine Mile Creek and at the creek
@@ -1163,7 +1163,7 @@ namespace HiddenHarbours.Tests.PlayMode
             return CharacterSkinPose.PhaseFrame(phaseSeed, idle.StateKey, idle.FrameCount);
         }
 
-        /// <summary>The frame (worldSeed, gameTime) and her key ask for, or -1 when she draws no looping clip.</summary>
+        /// <summary>Expected frame on this frozen plate, or -1 when she draws no looping clip.</summary>
         private static int ExpectedFrame(IsoCharacterSprite v)
         {
             CharacterFigurePresenter p = Presenter(v);
@@ -1171,6 +1171,11 @@ namespace HiddenHarbours.Tests.PlayMode
             CharacterSkinDef skin = v.Visual != null ? v.Visual.Skin : null;
             if (f == null || skin == null || string.IsNullOrEmpty(f.DrawnStateKey)) return -1;
             if (!skin.TryGetClip(f.DrawnStateKey, out CharacterSkinDef.SkinClip clip) || !clip.Loop) return -1;
+            // HoldTheWalkers enters walk at a fixed position. Holding speed selects
+            // the clip but supplies no distance. The left support starts halfway
+            // between its contact at 0 and the right contact at half a cycle.
+            if (v.IsSpeedHeld && f.DrawnStateKey == CharacterSkinStateMap.Walk)
+                return clip.FrameCount / 4;
             string key = v.TryGetComponent(out NpcFigureStand stand) ? stand.FigureKey : null;
             int seed = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
             double now = GameServices.Clock != null ? GameServices.Clock.TotalSeconds : 0d;
@@ -1271,8 +1276,7 @@ namespace HiddenHarbours.Tests.PlayMode
         //  The claims
         // =============================================================================================
 
-        /// <summary>Every villager as her mesh, or sheltered as nothing, with no id shared and every frame the one
-        /// (worldSeed, gameTime) asks for.</summary>
+        /// <summary>Every villager as her mesh, or sheltered as nothing, with distinct ids and the expected frames.</summary>
         private static void AssertEveryVillagerIsHerMesh(List<IsoCharacterSprite> villagers, string what)
         {
             var problems = villagers.SelectMany(MeshProblemsOf)
@@ -1355,15 +1359,15 @@ namespace HiddenHarbours.Tests.PlayMode
                              $"heading {heading:0.00}° asks for {yaw:0.00}°";
         }
 
-        /// <summary>Rule 5: a mesh villager's looping clip asks for the frame (worldSeed, gameTime) and her key give.</summary>
+        /// <summary>Check both stationary held walkers and clock-driven loops.</summary>
         private static IEnumerable<string> FrameProblemsOf(IsoCharacterSprite villager)
         {
             if (!IsMesh(villager)) yield break;
             int expected = ExpectedFrame(villager);
             IsoCharacterFigureRenderer figure = Presenter(villager).AshoreFigure;
             if (expected >= 0 && figure.RequestedFrame != expected)
-                yield return $"{Who(villager)}: asks for '{figure.DrawnStateKey}' frame {figure.RequestedFrame}, and " +
-                             $"(worldSeed, gameTime) and her key give {expected}";
+                yield return $"{Who(villager)}: asks for '{figure.DrawnStateKey}' frame {figure.RequestedFrame}, " +
+                             $"expected {expected} on the frozen plate";
         }
 
         /// <summary>Everything that would make a villager draw other than as her sprite, exactly as before, by name.</summary>
@@ -2099,7 +2103,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     ? $"overlay layer {f.AshoreOverlay.sortingLayerID} order {f.AshoreOverlay.sortingOrder}"
                     : "no overlay";
                 state = $"her MESH, facet id {f.FigureId}, '{f.DrawnStateKey}' frame {f.DrawnFrame} (asked " +
-                        $"{f.RequestedFrame}; (worldSeed, gameTime) and her key give {ExpectedFrame(v)}), yaw " +
+                        $"{f.RequestedFrame}; expected {ExpectedFrame(v)} on this plate), yaw " +
                         $"{p.AshoreYawDegrees:0.0}°, {sort}";
             }
             else if (p.AshoreRefused)
