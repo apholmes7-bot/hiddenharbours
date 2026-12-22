@@ -450,11 +450,31 @@
   function geometry(){
     return {...names,schema:'hidden-harbours/hull-geometry@1',ids:LV,roles:RO,ghostRoles:GHOST_ROLES,dwlZ:DWL,
       levels:[{id:'main_deck',deck:'deck',sole:DECK,ceil:null,kind:'open',soleZ:DECK,ceilingZ:null,ceiling:{kind:'open',lid:null}}],
-      cutaway:{gate:{deck:[]},ghost:{deck:[]},shows:{deck:null}},states:{},parts:{}};
+      cutaway:{gate:{deck:[]},ghost:{deck:[]},shows:{deck:null}},states:{},parts:[]};
   }
   function fitCheck(){return {tol:.01,faces:0,outside:0,worst:0,note:'Open cargo deck without rooms'};}
   const cell={W,H,pivot:{x:cx,y:cy},PX,defaultElev:DEFAULT_ELEV};
-  const barge={...cell,cell,id:HULL_ID,label:HULL_LABEL,kind:'open',faceList:()=>F,partFaces:()=>[],
+  function walk(){
+    const stations={bow:{x:0,y:7.1,z:DECK},stern:{x:0,y:-7.1,z:DECK},watch:{x:2.22,y:0,z:DECK}};
+    const cargo={poly:nlRect(-1.8,-6,1.8,6),z:DECK};
+    const R=NL_WALK.radius, half=q3(X-.32-R);
+    return {...names,schema:'hidden-harbours/hull-walk@1',label:HULL_LABEL,kind:'open',
+      loa_m:LOA,loh_m:LOA,beam_m:BEAM,DWL,cockpitZ:DECK,
+      cell:{W,H,pivot:cell.pivot,pxPerM:PX,defaultElev:DEFAULT_ELEV,order:['N','NE','E','SE','S','SW','W','NW']},
+      tags:{lv:LV,ro:RO,ghostRoles:GHOST_ROLES},
+      walk:{...NL_WALK,rule:NL_RULE,spawn:{x:stations.watch.x,y:0,area:'cargo_deck'},
+        areas:[{id:'cargo_deck',cut:'deck',z:DECK,poly:nlRect(-half,-7.2,half,7.2),holes:[]}]},
+      house:null,anchors:{tow,nav:NAV,stations,cargo,berths:[],fenders:{tyres}},
+      footprint:{collision:section(DECK).map(p=>p.slice(0,2)),berth:nlRect(-3.29,-9.09,3.29,9.09)},
+      interact:Object.entries(tow).map(([id,at])=>({id,action:'tow',label:id==='bowBridle'?'Bow bridle':'Stern eye',
+        prompt:'Make fast',at,reach:at.y>0?stations.bow:stations.stern,area:'cargo_deck'})),
+      cleats,washboards:[],_excluded:[
+        {id:'washboards',of:'washboards',reason:'No raised side decks. Both ways round the load are on the deck plane.'},
+        {id:'helm',of:'station',reason:'Towed only. No helm, oars or machinery.'},
+        {id:'deck_edge',of:'climb',kind:'ladder',z:DECK,waitsOn:['ladderOn'],reason:'No fixed swim ladder.'}],
+      rock:ROCK,qa:{fitCheck:fitCheck()}};
+  }
+  const barge={walk,...cell,cell,id:HULL_ID,label:HULL_LABEL,kind:'open',faceList:()=>F,partFaces:()=>[],
     interiorFaces:()=>[],doorFaces:()=>[],geometry,matsFor,fitCheck,render,renderCut:(dir,key,o)=>render(dir,o),
     GAIN,BIAS,LN,BAYER,KEY,schemeIds:Object.keys(SCHEMES),defaultScheme:DEFAULT_SCHEME,DWL,cockpitZ:DECK,loa:LOA,navMounts};
   const HULLS={[HULL_ID]:barge};

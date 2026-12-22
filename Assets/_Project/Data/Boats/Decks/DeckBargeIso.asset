@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8e963cec94c290ca72be0cf932b826b, type: 3}
+  m_Name: DeckBargeIso
+  m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.BoatDeckDef
+  Id: deck.deck_barge_iso
+  SourceSidecar: docs/art/rigs/gameplay/deckBargeIsoRig.deck_barge.walk.json
+  SourceRig: docs/art/rigs/deckBargeIsoRig.js
+  DerivedFromRigSha256: 7ae8525508a887c51d08823e80e37d906ffa00d71c320a068dbbf1869776b4e9
+  LoaMeters: 18
+  Areas:
+  - Id: cargo_deck
+    Kind: 0
+    Outline:
+    - {x: -2.45, y: -7.2}
+    - {x: 2.45, y: -7.2}
+    - {x: 2.45, y: 7.2}
+    - {x: -2.45, y: 7.2}
+    Holes: []
+    HeightPlane: {x: 0, y: 0, z: 1.68}
+    HeightResidualMax: 0
+    Bounds: {x: -2.45, y: -7.2, z: 2.45, w: 7.2}
+  Cleats:
+  - Id: quarter_port
+    Type: bollard
+    PositionMeters: {x: -2.17, y: -7.9, z: 2.13}
+  - Id: quarter_port_cleat
+    Type: cleat
+    PositionMeters: {x: -2.68, y: -7.85, z: 1.88}
+  - Id: bow_port
+    Type: bollard
+    PositionMeters: {x: -2.17, y: 7.9, z: 2.13}
+  - Id: bow_port_cleat
+    Type: cleat
+    PositionMeters: {x: -2.68, y: 7.85, z: 1.88}
+  - Id: quarter_star
+    Type: bollard
+    PositionMeters: {x: 2.17, y: -7.9, z: 2.13}
+  - Id: quarter_star_cleat
+    Type: cleat
+    PositionMeters: {x: 2.68, y: -7.85, z: 1.88}
+  - Id: bow_star
+    Type: bollard
+    PositionMeters: {x: 2.17, y: 7.9, z: 2.13}
+  - Id: bow_star_cleat
+    Type: cleat
+    PositionMeters: {x: 2.68, y: 7.85, z: 1.88}
+  HasHelmStation: 0
+  HelmStationLocalMeters: {x: 0, y: 0, z: 0}
+  HelmStationSource: 
+  WalkCenter: {x: 0, y: 0}
+  WalkHalfExtents: {x: 2.45, y: 7.2}
+  BoardingFreeboardMetres: 0
+  RailsBlockTheSide: 0
+  ClimbAboardOnlyAtBoardingPoints: 0
+  BoardingPoints: []

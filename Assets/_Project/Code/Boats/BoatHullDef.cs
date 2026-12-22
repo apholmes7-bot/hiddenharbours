@@ -17,6 +17,8 @@ namespace HiddenHarbours.Boats
         /// what she does when the sails are up; the engine seam underneath is untouched.
         /// </summary>
         Sail,
+        /// <summary>Passive hull pulled by another vessel. No helm or drive.</summary>
+        Towed,
     }
 
     /// <summary>

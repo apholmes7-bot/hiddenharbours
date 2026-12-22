@@ -1037,7 +1037,7 @@ namespace HiddenHarbours.Boats
                 ApplySailDrive(fwd, vel, env, unmanned);
             else if (UsesEngineHelm(_hull.Propulsion))
                 ApplyEngineDrive(fwd, vel, env);
-            else
+            else if (_hull.Propulsion != PropulsionType.Towed)
                 ApplyOarDrive(fwd, vel, env);
 
             // --- Hull drag RELATIVE TO THE WATER (tidal current is the ambient water velocity) ---
