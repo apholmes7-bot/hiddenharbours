@@ -32,6 +32,9 @@ namespace HiddenHarbours.Boats
         public string Id = "boat.dory";
         public string DisplayName = "The Dory";
 
+        [Tooltip("Other complete boats offered alongside this hull. Only direct variants of a registered hull can be granted.")]
+        public BoatHullDef[] PurchaseVariants;
+
         [Header("Art")]
         [Tooltip("Optional DIRECTIONAL SKIN — how this hull LOOKS, as data (rule 2). Points at a " +
                  "BoatVisualDef binding the hull compass, the wave-coupled rock grid and the baked oar " +

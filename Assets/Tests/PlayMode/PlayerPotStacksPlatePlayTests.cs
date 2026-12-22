@@ -46,6 +46,8 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator TearDown()
         {
+            // A headless skip happens before Stage saves either AutoBind flag or owns a session.
+            if (_stage == null) yield break;
             if (_swappedSave)
             {
                 GameServices.Save = _saveWas;
@@ -54,7 +56,7 @@ namespace HiddenHarbours.Tests.PlayMode
             PlayerPotStacks.State.Seed(null);
             PlayerPotStacksRuntime.End();
             if (_def != null) Object.Destroy(_def);
-            if (_stage != null) yield return _stage.TearDown();
+            yield return _stage.TearDown();
             _stage = null;
             NpcPotBoats.AutoBind = _npcAutoWas;
             PlayerPotStacksRuntime.AutoBind = _autoWas;

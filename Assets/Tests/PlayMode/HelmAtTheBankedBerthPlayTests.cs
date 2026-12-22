@@ -255,6 +255,91 @@ namespace HiddenHarbours.Tests.PlayMode
             return go;
         }
 
+        private sealed class Purse : IWallet
+        {
+            public int Money { get; private set; }
+            public void Add(int amount) => Money += amount;
+            public bool TrySpend(int amount)
+            {
+                if (amount > Money) return false;
+                Money -= amount;
+                return true;
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator BuyPunt_BoardAtLadder_SetDownBucket_TakeHelmAndMakeFast()
+        {
+            var root = _boat.gameObject;
+            var fleet = root.AddComponent<OwnedFleet>();
+            var hold = root.AddComponent<ShipHold>();
+            var basic = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Punt.asset");
+            fleet.Configure(new[] { _boat.Hull, basic }, _boat, hold, root.AddComponent<SpriteRenderer>());
+            yield return null;
+            var offer = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Economy.ShipwrightOffer>(
+                "Assets/_Project/Data/Resources/Catalog/Shipwright/PuntUpgradedOffer.asset");
+            var counter = Spawn("Counter");
+            counter.SetActive(false);
+            var yard = counter.AddComponent<HiddenHarbours.Economy.Shipwright>();
+            var purse = new Purse();
+            Assert.False(yard.TryBuy(offer, purse));
+            Assert.AreEqual("boat.dory", _boat.Hull.Id);
+            purse.Add(offer.Price);
+            Assert.True(yard.TryBuy(offer, purse));
+            Assert.Zero(purse.Money);
+            Assert.AreEqual(offer.BoatId, _boat.Hull.Id);
+            Assert.AreSame(_boat.Hull, hold.Hull);
+            yield return CheckAlongside();
+        }
+
+        private static readonly string[] OtherHullFiles = { "Dory", "DoryOutboard", "Punt" };
+
+        [UnityTest]
+        public IEnumerator RegisteredBoat_AtTheWharf([ValueSource(nameof(OtherHullFiles))] string file)
+        {
+            var hull = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/" + file + ".asset");
+            _boat.SetHull(hull);
+            BoatHullSkinner.ApplyHull(_boat.gameObject, _boat.gameObject.AddComponent<SpriteRenderer>(), hull, _boat);
+            yield return CheckAlongside();
+        }
+
+        private IEnumerator CheckAlongside()
+        {
+            var root = _boat.gameObject;
+            _deck = _boat.Hull.Visual.Deck;
+            yield return null;
+            // The ladder hangs from the south face. The banked starter lies across the pier on the north.
+            root.transform.position = _ladder.transform.position + Vector3.down *
+                (_boat.Hull.Visual.HullMesh.WatertightHalfBeamMeters + StPetersBuilder.AlongsideFenderGapMetres);
+            _playerGo.transform.position = _ladder.transform.position;
+            yield return null;
+            Assert.True(_switcher.BeginInteract(), "board from the wharf ladder");
+            Assert.True(_switcher.IsLadderBoarding);
+            yield return SettleAnyMove();
+            Assert.AreEqual(ControlMode.OnDeck, _switcher.Mode);
+            var pail = Spawn("Bucket");
+            var bucket = pail.AddComponent<CarriableBucket>();
+            bucket.Configure(20, pail.AddComponent<SpriteRenderer>(), "container.bucket#punt");
+            var host = root.GetComponent<DeckSetDownHost>();
+            var clear = new Vector2(0f, 1f);
+            Assert.AreEqual(DeckSetDownRefusal.None, host.TryPlace(bucket,
+                new Vector3(clear.x, clear.y, _deck.HeightAt(0, clear)), 0f, null));
+            yield return WalkToHerThwart();
+            FaceAwayFromTheWharf();
+            Assert.True(_switcher.TakesTheHelmOnThisPress());
+            Assert.True(_switcher.BeginInteract());
+            yield return SettleAnyMove();
+            Assert.AreEqual(ControlMode.Aboard, _switcher.Mode);
+            Assert.True(host.Holds(bucket));
+            var bollard = Spawn("Bollard").AddComponent<ShoreCleat>();
+            bollard.transform.position = _ladder.transform.position;
+            bollard.Configure("shore.pier", _ladder.TopElevationMeters);
+            var cleats = root.GetComponent<BoatCleats>().Published;
+            Assert.True(_mooring.MakeFast(cleats[0], bollard, _mooring.RopeLength));
+            Assert.True(_mooring.IsMadeFast);
+            Assert.True(_mooring.CastOff());
+        }
+
         /// <summary>Put him aboard the way the shipping verb does, from alongside her.</summary>
         private IEnumerator BoardHer()
         {

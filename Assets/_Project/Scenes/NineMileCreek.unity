@@ -384887,6 +384887,7 @@ GameObject:
   - component: {fileID: 922550797}
   - component: {fileID: 1979513581}
   - component: {fileID: 846461072}
+  - component: {fileID: 1555028519}
   - component: {fileID: 1107880298}
   m_Layer: 0
   m_Name: NmcWharfYardCatalogue
@@ -384965,6 +384966,27 @@ MonoBehaviour:
   _sellerId: seller.nmc_yard
   _walletProvider: {fileID: 957678902}
   _onPurchased:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1555028519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 813580451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b68f033363ac481c8bf1113457511fba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Economy::HiddenHarbours.Economy.Shipwright
+  _offer: {fileID: 11400000, guid: 9694d7cfad2945c49d282697dbd19f4e, type: 2}
+  _sellerId: seller.nmc_yard
+  _walletProvider: {fileID: 957678902}
+  _onPurchased:
+    m_PersistentCalls:
+      m_Calls: []
+  _onRepaired:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &1107880298

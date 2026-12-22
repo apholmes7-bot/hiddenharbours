@@ -28,6 +28,7 @@ MonoBehaviour:
   RiggingMesh: {fileID: 11400000, guid: 94f148f6ef8edf148aeba048ca9fec2d, type: 2}
   FarTierMesh: {fileID: 11400000, guid: 5f208312394241a4c9ee5f2d9b6a52f7, type: 2}
   Stowages:
+  - {fileID: 11400000, guid: e9cf235ea444408f89fceadd6a54f8db, type: 2}
   - {fileID: 11400000, guid: 7756b44c177249f29df27d737947e1d7, type: 2}
   - {fileID: 11400000, guid: 41110a7253b34779a82ed51c1fb81c4b, type: 2}
   - {fileID: 11400000, guid: ecc97aa60bfd48c5bc4c32f5180107d5, type: 2}

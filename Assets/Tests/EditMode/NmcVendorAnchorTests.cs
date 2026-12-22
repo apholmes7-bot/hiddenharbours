@@ -115,6 +115,23 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(text == committed, Is.True, "the builders give the committed scene back to the byte");
         }
 
+        [Test]
+        public void YardCatalogue_RebuildsTheUpgradedPuntAtTheCounter_ToTheByte()
+        {
+            string committed = File.ReadAllText(NineMileCreekLayerRefresh.ScenePath);
+            SceneYaml scene = SceneYaml.Parse(committed);
+            Doc counter = scene.RootNamed(NineMileCreekWharfYard.CatalogueName);
+            string guid = GuidOf(CatalogRoot + "/Shipwright/PuntUpgradedOffer.asset");
+            Doc upgrade = scene.ComponentsOf(counter).Single(d => d.IsScript("HiddenHarbours.Economy.Shipwright")
+                && RefGuid(d.Field("_offer")) == guid);
+            string stripped = committed.Replace(upgrade.Text + "\n", "")
+                .Replace("  - component: {fileID: " + upgrade.FileId + "}\n", "");
+            SceneYaml bare = SceneYaml.Parse(stripped);
+            Assert.That(bare.Contains(upgrade.FileId), Is.False);
+            var patch = NineMileCreekWharfLandSide.PlaceYardCatalogue(bare);
+            Assert.That(patch.Apply(bare).Render() == committed, Is.True, "the offer returns before the talk anchor");
+        }
+
         /// <summary>True when some catalogue listing names this seller in its Sellers list.</summary>
         static bool Stocked(string sellerId) =>
             Directory.EnumerateFiles(CatalogRoot, "*.asset", SearchOption.AllDirectories)

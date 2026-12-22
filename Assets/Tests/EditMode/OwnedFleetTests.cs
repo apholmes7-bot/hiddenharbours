@@ -85,6 +85,45 @@ namespace HiddenHarbours.Tests.EditMode
         // ---- tests --------------------------------------------------------------------------
 
         [Test]
+        public void DirectVariant_IsGrantedAndRestored_ButItsChildrenAreNotRegistered()
+        {
+            var basic = MakeHull("boat.basic", 6);
+            var option = MakeHull("boat.option", 14);
+            var other = MakeHull("boat.other", 30);
+            basic.PurchaseVariants = new[] { null, option };
+            option.PurchaseVariants = new[] { basic, other };
+            var (fleet, boat, hold, _) = MakeFleet(new[] { basic }, basic);
+            EventBus.Publish(new BoatPurchased(option.Id, 1));
+            Assert.AreSame(option, boat.Hull);
+            Assert.AreSame(option, hold.Hull);
+            fleet.RestoreFromSave(new SaveData { ActiveHullId = basic.Id });
+            fleet.RestoreFromSave(new SaveData { ActiveHullId = other.Id });
+            Assert.AreSame(basic, boat.Hull);
+            fleet.RestoreFromSave(new SaveData { ActiveHullId = option.Id });
+            Assert.AreSame(option, boat.Hull);
+        }
+
+        [Test]
+        public void UpgradedPunt_HasAListedGrantAndFittedMotor()
+        {
+            var basic = UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Punt.asset");
+            var offer = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Economy.ShipwrightOffer>(
+                "Assets/_Project/Data/Resources/Catalog/Shipwright/PuntUpgradedOffer.asset");
+            Assert.True(offer.Catalog.IsListed);
+            CollectionAssert.Contains(offer.Catalog.Sellers, "seller.nmc_yard");
+            Assert.IsFalse(offer.StartsDamaged);
+            var hull = System.Array.Find(basic.PurchaseVariants, h => h != null && h.Id == offer.BoatId);
+            Assert.NotNull(hull);
+            Assert.Greater(hull.EnginePower, basic.EnginePower);
+            Assert.Greater(hull.RudderAuthority, 0f);
+            Assert.AreSame(basic.Visual.Deck, hull.Visual.Deck);
+            Assert.True(hull.Visual.Deck.HasHelmStation);
+            Assert.NotNull(hull.Visual.MotorMesh);
+            Assert.AreNotSame(basic.Visual.MotorMesh, hull.Visual.MotorMesh);
+            Assert.IsNotEmpty(hull.Visual.HullMesh.Lamps);
+        }
+
+        [Test]
         public void Purchase_KnownId_SwapsHull_AndGrowsHold()
         {
             var dory = MakeHull("boat.dory", 6);
