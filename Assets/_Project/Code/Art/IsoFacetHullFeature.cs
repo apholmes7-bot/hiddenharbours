@@ -634,6 +634,28 @@ namespace HiddenHarbours.Art
                 public bool ClipTerrain;
             }
 
+            // The globals belong to this draw only, including on an early exit.
+            // Scope disposal runs after coverage and the terrain clip have been published.
+            private readonly struct WaterCellScope : System.IDisposable
+            {
+                readonly RasterCommandBuffer _cmd;
+                readonly WaterPassData _data;
+
+                public WaterCellScope(RasterCommandBuffer cmd, WaterPassData data)
+                {
+                    _cmd = cmd;
+                    _data = data;
+                    if (data.Stride != 0) cmd.SetGlobalFloat(WaterStride, data.Stride);
+                    if (data.Cells.IsValid()) cmd.SetGlobalTexture(WaterCells, data.Cells);
+                }
+
+                public void Dispose()
+                {
+                    if (_data.Cells.IsValid()) _cmd.SetGlobalTexture(WaterCells, _data.Fallback);
+                    if (_data.Stride != 0) _cmd.SetGlobalFloat(WaterStride, 0f);
+                }
+            }
+
             private class GuardPassData
             {
                 public RendererListHandle Renderers;
@@ -1318,8 +1340,13 @@ namespace HiddenHarbours.Art
                         }
                         // W4-4a: the pass raises the ground's clip flag, a global, once its coverage
                         // is drawn (AddRenderPasses lowered it for this camera).
-                        passData.ClipTerrain = ClipTerrain && !shadeCells;
-                        if (ClipTerrain) builder.AllowGlobalStateModification(true);
+                        if (shadeCells)
+                            passData.ClipTerrain = false;
+                        else
+                        {
+                            passData.ClipTerrain = ClipTerrain;
+                            if (ClipTerrain) builder.AllowGlobalStateModification(true);
+                        }
                         if (reflectTex.IsValid()) builder.UseTexture(reflectTex, AccessFlags.Read);
                         if (foamTex.IsValid()) builder.UseTexture(foamTex, AccessFlags.Read);
                         // W4-4c: the sea reads the props under it; declaring the read puts their pass first.
@@ -1342,11 +1369,8 @@ namespace HiddenHarbours.Art
                         {
                             if (data.ClearReflection.IsValid())
                                 ctx.cmd.SetGlobalTexture(ReflectionShaderIds.ReflectTex, data.ClearReflection);
-                            if (data.Stride != 0) ctx.cmd.SetGlobalFloat(WaterStride, data.Stride);
-                            if (data.Cells.IsValid()) ctx.cmd.SetGlobalTexture(WaterCells, data.Cells);
+                            using var cellsScope = new WaterCellScope(ctx.cmd, data);
                             ctx.cmd.DrawRendererList(data.Renderers);
-                            if (data.Cells.IsValid()) ctx.cmd.SetGlobalTexture(WaterCells, data.Fallback);
-                            if (data.Stride != 0) ctx.cmd.SetGlobalFloat(WaterStride, 0f);
                             // The ground draws after this pass (BeforeRenderingSprites on the lowest
                             // layer), so from here to the end of this camera it reads this coverage.
                             if (data.ClipTerrain)
