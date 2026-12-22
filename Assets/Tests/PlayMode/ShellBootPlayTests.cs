@@ -271,6 +271,10 @@ namespace HiddenHarbours.Tests.PlayMode
 
             Assert.IsTrue(ScreenShows(ShellStrings.ConfirmNewGameTitle), "it asks before it destroys");
             Assert.IsTrue(ScreenShows(ShellStrings.ConfirmNewGameBody), "and says what is lost");
+            var warning = FindButton("KeepGame").transform.parent.GetComponentsInChildren<Text>()
+                .Single(t => t.text == ShellStrings.ConfirmNewGameBody);
+            Assert.LessOrEqual(warning.preferredHeight, warning.rectTransform.rect.height,
+                "The warning must not run into the day and money of the save being replaced.");
             Assert.AreEqual(0, _save.NewGameCount, "nothing has happened to the save yet");
             Assert.IsTrue(ShellFlow.AtTitle, "and the world has not been entered");
 
