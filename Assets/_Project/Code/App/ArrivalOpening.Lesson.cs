@@ -57,7 +57,7 @@ namespace HiddenHarbours.App
 
         FishingController _line;
         DialoguePresenter _talk;
-        QuestPanelPresenter _note;
+        string _hint;
         CarryHands _hands;
         CarriableTool _loan;
         SpriteRenderer _bucket, _tub, _rack;
@@ -77,15 +77,9 @@ namespace HiddenHarbours.App
             _deckWalk.SeedFromDeckPoint(_seaOpening.Passenger, DrawnHeadingDegrees(), DrawnHeadingDegrees());
             _instructor = _seaOpening.Skipper;
             Lesson = LessonStep.Creating;
-            _note = FindAnyObjectByType<QuestPanelPresenter>();
-            if (_note != null) _note.ShowLesson(string.Empty);
+            Hint(string.Empty);
             _talk = gameObject.AddComponent<DialoguePresenter>();
-            foreach (var source in FindObjectsByType<DialoguePresenter>(FindObjectsInactive.Include))
-            {
-                if (source == _talk || !source.TryReadKitArt(out var panel, out var gold, out var tails)) continue;
-                _talk.WireKitArt(panel, gold, tails);
-                break;
-            }
+            _talk.WireKitArt(_seaOpening.BubblePanel, _seaOpening.ChoiceGold, _seaOpening.BubbleTails);
             var rig = new GameObject("Borrowed line");
             rig.transform.SetParent(transform, false);
             rig.SetActive(false);
@@ -106,7 +100,7 @@ namespace HiddenHarbours.App
             if (!Teaching) return;
             Lesson = LessonStep.None;
             EventBus.Unsubscribe<DialogueOptionPicked>(OnLessonAnswer);
-            if (_note != null) _note.ShowLesson(null);
+            Hint(null);
             if (_lying != null) _lying.constraints = _free;
             if (_loan != null && _hands != null) _hands.TryStowInto(_loan, _boatRoot);
             if (_loan != null) Destroy(_loan.gameObject);
@@ -272,7 +266,9 @@ namespace HiddenHarbours.App
 
         void Hint(string text)
         {
-            if (_note != null) _note.ShowLesson(text);
+            if (text == _hint) return;
+            _hint = text;
+            EventBus.Publish(new ArrivalLessonHint(_player, text));
         }
 
         void Say(string text, System.Action next, DialogueOption[] options = null)

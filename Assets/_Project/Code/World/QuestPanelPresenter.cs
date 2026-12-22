@@ -96,10 +96,14 @@ namespace HiddenHarbours.World
         private string _lesson, _task;
         private TasksNoteMode NoteMode => _lesson != null ? TasksNoteMode.Shown : TasksNoteFold.Mode;
 
-        public void ShowLesson(string text)
+        private Transform _passenger;
+
+        private void ShowLesson(ArrivalLessonHint hint)
         {
-            if (_lesson == text) return;
-            _lesson = text;
+            if (_passenger != null && _passenger != hint.Passenger) return;
+            _passenger = hint.Text != null ? hint.Passenger : null;
+            if (_lesson == hint.Text) return;
+            _lesson = hint.Text;
             Show(_task);
             SyncFold();
         }
@@ -199,12 +203,14 @@ namespace HiddenHarbours.World
 
         private void OnEnable()
         {
+            EventBus.Subscribe<ArrivalLessonHint>(ShowLesson);
             if (_drawing && _noteRect != null) Place();
         }
 
         // The canvas hangs off this object, so a disabled or destroyed presenter draws no note.
         private void OnDisable()
         {
+            EventBus.Unsubscribe<ArrivalLessonHint>(ShowLesson);
             QuestNoteFootprint.Clear();
             TasksNoteFold.SetClickTarget(default);
         }

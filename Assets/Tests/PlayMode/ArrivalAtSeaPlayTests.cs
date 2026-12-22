@@ -295,7 +295,12 @@ namespace HiddenHarbours.Tests.PlayMode
             }
 
             Read(def.Tradition);
+            Assert.IsTrue(a.Instructor.TryReadKitArt(out var panel, out _, out _));
+            Assert.AreEqual(def.BubblePanel, panel);
             Assert.AreEqual(ArrivalOpening.LessonStep.Rod, a.Lesson);
+            var note = Object.FindFirstObjectByType<QuestPanelPresenter>();
+            Assert.IsNotNull(note);
+            Assert.AreEqual(def.TakeRod, note.Text);
             Step(use: true);
             if (practice)
             {

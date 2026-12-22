@@ -29,6 +29,8 @@ namespace HiddenHarbours.App
         public float RodScale, BucketScale, TubScale;
 
         [Header("Armand")]
+        public Sprite BubblePanel, ChoiceGold;
+        public Sprite[] BubbleTails;
         [TextArea] public string Tradition, Encouragement, Question;
         public DialogueOption HeadIn, KeepFishing;
         [TextArea] public string TakeRod, Cast, WindBack, Wait, Strike, Pull, Rest, Stow, Iced;
