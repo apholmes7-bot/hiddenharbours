@@ -49,7 +49,35 @@ namespace HiddenHarbours.App
 
         // A new game keeps the sailing boat out of the world until the slip dory is launched
         // (SlipDoryStory). Read at the first frame and again whenever a game is loaded over this one.
-        private void Start() => ApplyBoatWithhold();
+        private void Start()
+        {
+            ApplyBoatWithhold();
+#if HH_DEVICE_TEST && !UNITY_EDITOR
+            StartDeviceRun();
+#endif
+        }
+
+#if HH_DEVICE_TEST || UNITY_EDITOR
+        // Use the authored extension ladder. The ordinary berth has no north-face ladder.
+        public void StartDeviceRun()
+        {
+            const float fenderGap = 0.4f, plankInset = 0.5f;
+            float halfBeam = LiveHalfBeam(_boat, 0.85f); // StPetersBuilder.DoryHalfBeamMetres
+            foreach (var ladder in FindObjectsByType<WharfLadder>())
+            {
+                if (ladder.Id != "wharf.st_peters.ladder_1") continue;
+                Vector2 foot = ladder.WorldPosition + Vector2.up * plankInset;
+                Vector2 berth = ladder.WorldPosition + Vector2.down * (halfBeam + fenderGap);
+                _player.position = foot;
+                _boat.position = berth;
+                if (_player.TryGetComponent(out Rigidbody2D walker)) walker.position = foot;
+                if (_boat.TryGetComponent(out Rigidbody2D body)) body.position = berth;
+                _boat.GetComponent<BoatMooring>().Root(foot);
+                return;
+            }
+            Debug.LogError("The test berth needs the St Peters extension ladder.");
+        }
+#endif
 
         private void OnGameLoaded(GameLoaded e) => ApplyBoatWithhold();
 
@@ -455,6 +483,10 @@ namespace HiddenHarbours.App
 
         private void FixedUpdate()
         {
+#if HH_DEVICE_TEST && !UNITY_EDITOR
+            // The test build contains no adjacent scenes to preload or cross into.
+            return;
+#else
             if (_pending != null) return;                       // one crossing at a time
             if (GameServices.OpeningCinematicRunning) { _seamFade.Cancel(); return; }   // it sails its own door
             EnsureWorldFrame();
@@ -519,6 +551,7 @@ namespace HiddenHarbours.App
             Rect r = f.LocalRect;
             Vector2 p = mover.position;
             HoldAtEdge(mover, new Vector2(Mathf.Clamp(p.x, r.xMin, r.xMax), Mathf.Clamp(p.y, r.yMin, r.yMax)), d.Edge);
+#endif
         }
 
         // The region scene whose shared-edge solids have been stood down (its handle), so the scan runs once
