@@ -338,10 +338,16 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(ShellPause.IsPaused, "over a stopped world");
             Assert.IsTrue(InteractionGate.IsBlocked, "that takes no other input");
             var card = Object.FindFirstObjectByType<DemoClosingCard>();
-            string[] shown = card.GetComponentsInChildren<UnityEngine.UI.Text>(true).Select(t => t.text).ToArray();
+            var labels = card.GetComponentsInChildren<UnityEngine.UI.Text>(true);
+            string[] shown = labels.Select(t => t.text).ToArray();
             CollectionAssert.Contains(shown, ShellStrings.DemoEndTitle);
             CollectionAssert.Contains(shown, ShellStrings.DemoEndLine1);
             CollectionAssert.Contains(shown, ShellStrings.DemoEndLine2);
+            var firstLine = labels.Single(t => t.text == ShellStrings.DemoEndLine1);
+            var nextLine = labels.Single(t => t.text == ShellStrings.DemoEndLine2);
+            Assert.LessOrEqual(nextLine.rectTransform.anchoredPosition.y,
+                               firstLine.rectTransform.anchoredPosition.y - firstLine.preferredHeight,
+                               "The second sentence must clear the whole first sentence.");
 
             // The weather stays: in the demo no way off the island ever opens.
             foreach (CampaignBarrierDef wall in Walls().Where(w => w.RegionId == Region))
