@@ -231,6 +231,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.World.HenFlockDef", new[] { "henflock" } },
             { "HiddenHarbours.World.HouseYardDef", new[] { "yard" } },
             { "HiddenHarbours.World.InnerVoiceLineDef", new[] { "innervoice" } },
+            { "HiddenHarbours.World.IslandErrandDef", new[] { "island_errand" } },
             { "HiddenHarbours.World.IslandYardSiteDef", new[] { "yardsite" } },
             { "HiddenHarbours.World.KeySceneDef", new[] { "keyscene" } },
             { "HiddenHarbours.World.KeySceneFittingsDef", new[] { "fittings" } },

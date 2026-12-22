@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a2421c4ac4344b0152491171862b8, type: 3}
+  m_Name: BasilPots
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.QuestDef
+  Id: quest.basil_pots
+  Title: "Basil's lobster pots"
+  Context: "Wharf head, 8 to 11:30 am"
+  Steps:
+  - Label: "ask Basil for work"
+    Flag: st_peters.basil_lobster_pots_given
+  OpensWithFlag: st_peters.fact.fish_from_dory

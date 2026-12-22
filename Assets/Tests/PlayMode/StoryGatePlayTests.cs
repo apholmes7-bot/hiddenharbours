@@ -236,11 +236,11 @@ namespace HiddenHarbours.Tests.PlayMode
             _save.SetFlag(IslandWeekFactRecorder.FishFromDoryKey, true);
             director.OnCatchLanded(default);
             yield return null;
-            StringAssert.Contains("forecast", note.Text);
+            StringAssert.Contains("Basil's pots", note.Text);
             _save.SetFlag(_gate.Opening.PotsGivenFlag, true);
             yield return null;
             StringAssert.Contains("band", note.Text);
-            StringAssert.DoesNotContain("forecast", note.Text);
+            StringAssert.DoesNotContain("Basil", note.Text);
             _clock.Day = _rules.EarliestDay - 1;
             yield return null;
             Assert.AreEqual(_gate.AllHoldNote, note.Text);
@@ -257,6 +257,52 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(LocalWeather.Active, "laid over the look");
             foreach (CampaignBarrierDef wall in Walls().Where(w => w.RegionId == Region))
                 Assert.IsTrue(CampaignBarrierDirector.Stands(wall), wall.Id);
+        }
+
+        [UnityTest]
+        public IEnumerator DayFiveBeforeLanding_ShowsTheTwoInvitationsAndKeepsTheFishingTask()
+        {
+            _clock.Day = 4;
+            _save.Current.OnboardingFlags.RemoveAll(f => f.Key == IslandWeekFactRecorder.FishFromDoryKey);
+            var director = Spawn("Tasks").AddComponent<OnboardingDirector>();
+            string note = director.GateNote();
+            var rows = QuestPanelLayout.Rows(note);
+            foreach (var job in Resources.LoadAll<IslandErrandDef>("IslandErrands"))
+                Assert.AreEqual(!job.NeedsLanding, rows.Contains(job.OfferNote));
+            Assert.IsTrue(_gate.TryNote(_rules.FishFromDoryTextKey, out var fish));
+            StringAssert.Contains(fish.TaskNote, string.Join(" ", rows));
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator IgnoreAllThreeOffers_AndStillHearHerWordOnDaySeven()
+        {
+            var director = Spawn("Tasks").AddComponent<OnboardingDirector>();
+            var jobs = Resources.LoadAll<IslandErrandDef>("IslandErrands");
+            Assert.AreEqual(3, jobs.Length);
+            foreach (int day in new[] { 5, 6 })
+            {
+                _clock.Day = day - 1;
+                string note = director.GateNote();
+                foreach (var job in jobs) StringAssert.Contains(job.OfferNote, note);
+                Assert.IsFalse(DemoWeek.Ended);
+                yield return null;
+            }
+
+            _clock.Day = _rules.EarliestDay - 1;
+            Assert.AreEqual(_gate.AllHoldNote, director.GateNote());
+            Assert.IsTrue(_interactor.BeginInteract());
+            yield return null;
+            yield return HearItOut(new List<string>());
+            yield return null;
+            Assert.IsTrue(_save.GetFlag(DemoWeek.EndedKey));
+            Assert.IsTrue(DemoClosingCard.IsOpen);
+            Assert.AreEqual(1, _ended);
+            foreach (var job in jobs)
+            {
+                Assert.IsFalse(job.Accepted(_save));
+                Assert.IsFalse(_save.GetFlag(job.Arrangement != null ? job.Arrangement.PotsGivenFlag : job.DoneFlag));
+            }
         }
 
         [UnityTest]

@@ -51,7 +51,7 @@ MonoBehaviour:
       WorkLine: "Bring the paint to the slip. Hold {act} to paint the dory."
     LaunchLine: "She's sound. Press {act} at the slip to launch her."
     PotsGivenFlag: st_peters.basil_lobster_pots_given
-    BandLine: "Hear the band at the tavern at 9:30 each night. See Ginny on day seven."
+    BandLine: "Tavern band 9:30 pm. Ginny on day seven after 5 pm."
   Notes:
   - TextKey: tasks.st_peters.mend_dory
     TaskNote: Mend the dory at the island slip.
@@ -60,11 +60,11 @@ MonoBehaviour:
     TaskNote: Buy a cod licence at LeBlanc's.
     SpokenHint: "Get your cod licence sorted, child. Then you can keep a cod for your trouble."
   - TextKey: tasks.st_peters.fish_from_dory
-    TaskNote: Take a rod aboard at the pier head. Hold {cast} and flick to cast. Keep a fish from the dory.
+    TaskNote: "Pier head. Hold {cast}, flick. Keep a fish from the dory."
     SpokenHint: "Have a fish from that dory you can keep, child. You'll know her better for it."
   - TextKey: tasks.st_peters.sell_shellfish
     TaskNote: Carry shellfish to the island store and sell them.
     SpokenHint: "Sell a clam at the store, child. You'll need your shellfish licence to keep one."
   - TextKey: tasks.st_peters.first_week
-    TaskNote: Ask Basil for work after his forecast. Tavern band at 9:30 pm. See Ginny on day seven.
+    TaskNote: Ginny, day seven after 5pm.
     SpokenHint: "Stay a little yet, child. There's time to learn this shore before you take on the next. There's music at the tavern of a night. Come see me on the seventh evening."

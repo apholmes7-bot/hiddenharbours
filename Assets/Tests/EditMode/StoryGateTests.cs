@@ -212,7 +212,7 @@ namespace HiddenHarbours.Tests.EditMode
             Check("Keep a fish", "launch", "Buy her", "Hold {act}");
             _flags.Set(IslandWeekFactRecorder.FishFromDoryKey, true);
             _clock.Day = 4;
-            Check("forecast", "Keep a fish");
+            Check("day seven", "Keep a fish");
             _flags.Set(opening.PotsGivenFlag, true);
             Check("band", "forecast");
             _clock.Day = 5;

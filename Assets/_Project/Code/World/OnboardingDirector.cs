@@ -45,6 +45,8 @@ namespace HiddenHarbours.World
         private string _expanded;
         private string _gateNote;
         private bool _potsGiven;
+        private int _errandRows;
+        private readonly IslandErrands.TaskList _errands = new IslandErrands.TaskList();
         private bool _gateNoteStale = true;
         private int _gateNoteDay = int.MinValue;
 
@@ -236,18 +238,21 @@ namespace HiddenHarbours.World
         {
             StoryGateDef gate = StoryGates.FirstLive(FlagStore);
             if (gate == null) return null;
-            bool potsGiven = Flags.Get(gate.Opening?.PotsGivenFlag);
 
+            bool potsGiven = Flags.Get(gate.Opening?.PotsGivenFlag);
             IGameClock clock = GameServices.Clock;
             int day = clock != null ? clock.DayIndex : 0;
             if (_gateNoteStale || day != _gateNoteDay || potsGiven != _potsGiven)
             {
                 _potsGiven = potsGiven;
-                _gateNote = StoryGates.TaskNote(FlagStore);
+                _gateNote = StoryGates.TaskNote(FlagStore, out bool beforeWordDay);
+                // Leave room for the required task, even if the first landing comes late.
+                _errandRows = beforeWordDay && _gateNote != null
+                    ? QuestPanelLayout.MaxLines - QuestPanelLayout.Rows(_gateNote).Count : 0;
                 _gateNoteStale = false;
                 _gateNoteDay = day;
             }
-            return _gateNote;
+            return _errandRows > 0 ? _errands.Read(GameServices.Save, day + 1, _gateNote, _errandRows) : _gateNote;
         }
 
         // ---- the nudge ----------------------------------------------------------------------
