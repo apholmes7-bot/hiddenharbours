@@ -553,7 +553,7 @@ namespace HiddenHarbours.Tests.PlayMode
             int seed = GameServices.Environment.WorldSeed;
             int basilPhase = IdlePhase(basil, idle, seed);
             IsoCharacterSprite partner = villagers
-                .Where(v => v != basil)
+                .Where(v => v != basil && Presenter(v)?.AshoreFigure?.DrawnStateKey == CharacterSkinStateMap.Idle)
                 .OrderBy(v => v.name == JuniorName ? 0 : 1).ThenBy(v => v.name, StringComparer.Ordinal)
                 .FirstOrDefault(v => IdlePhase(v, idle, seed) != basilPhase);
             Assert.IsNotNull(partner,

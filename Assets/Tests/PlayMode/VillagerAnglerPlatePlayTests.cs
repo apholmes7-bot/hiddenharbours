@@ -93,6 +93,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private bool _loadedAny;
         private bool _introOnEntry;
         private NpcFigureStand _basil;
+        private RoutineDef _plateRoutine;
         private NpcAnglerPresenter _angler;
         private CharacterFigurePresenter _figure;
         private IGameClock _clock;
@@ -138,6 +139,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return _stage.TearDown();
                 _stage = null;
             }
+            if (_plateRoutine != null) Object.Destroy(_plateRoutine);
+            _plateRoutine = null;
             if (!_loadedAny) yield break;
             GameServices.Reset();
             GameServices.OpeningCinematicRunning = _introOnEntry;
@@ -1774,6 +1777,26 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(_figure, "Basil has no mesh figure");
             var routine = _basil.GetComponent<VillagerRoutine>();
             Assert.IsNotNull(routine, "Basil has no routine");
+
+            // The tavern shift now takes him away before golden hour. Verify that his real
+            // stand still fishes first, then stage the original 15:00–19:30 shift on a copy
+            // so the same tide, lighting, cast and catch checks exercise the shipped rod.
+            RoutineDef source = routine.Routine;
+            int rod = Array.FindIndex(source.Entries, e =>
+                e.StationId == "station.st_peters.wharf_head" && e.Doing != null);
+            Assert.That(rod, Is.InRange(1, source.Entries.Length - 2), "Basil needs his wharf rod shift");
+            double spd = GameServices.Config.SecondsPerDay;
+            double original = _clock.TotalSeconds;
+            yield return SeekAndDraw((1d + (source.Entries[rod].StartHour + 1d) / 24d) * spd);
+            Assert.IsNotNull(_basil.Angling, "Basil must fish during his authored shift");
+            _plateRoutine = Object.Instantiate(source);
+            _plateRoutine.Entries[rod].StartHour = 15f;
+            _plateRoutine.Entries[rod + 1].StartHour = 19.5f;
+            _plateRoutine.Entries[rod + 1].ArriveByStartHour = false;
+            routine.Configure(_plateRoutine, Object.FindFirstObjectByType<RoutineStations>(),
+                routine.Lanes, routine.GetComponent<SpriteRenderer>());
+            yield return SeekAndDraw((1d + GoldenOffBlockHour / 24d) * spd);
+            yield return SeekAndDraw(original);
             for (int f = 0; f < 120 && _basil.Angling == null; f++) yield return null;
             _basilAngling = _basil.Angling;
             Assert.IsNotNull(_basilAngling,
