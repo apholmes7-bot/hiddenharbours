@@ -17,6 +17,24 @@ namespace HiddenHarbours.Tests.EditMode
 {
     public class DemoBuildTests
     {
+        [TestCase("Assets/_Project/Art/Boats/Interiors/TankerIsoInterior3.png", true)]
+        [TestCase("Assets/_Project/Art/Resources/HouseSnow/NmcCreek_creekHouse_d4.png", true)]
+        [TestCase(@"Assets\StreamingAssets\RoadFloor\NineMileCreek\RoadFloor.json", true)]
+        [TestCase("Assets/_Project/Data/Boats/Voyages/VoyageTanker.asset", true)]
+        [TestCase("Assets/_Project/Data/Boats/NovelHull.asset", true)]
+        [TestCase("Assets/_Project/Data/Regions/NineMileCreek.asset", false)]
+        [TestCase("Assets/_Project/Scenes/NineMileCreek.unity", true)]
+        [TestCase("Assets/_Project/Scenes/EastWater.unity", false)]
+        [TestCase("Assets/_Project/Data/Boats/LobsterInshoreHardtopNorthumberland.asset", false)]
+        [TestCase("Assets/_Project/Art/Boats/CapeIslanderIsoRock1.png", false)]
+        [TestCase("Assets/_Project/Art/Boats/PuntIso.png", false)]
+        [TestCase("Assets/_Project/Data/Boats/Dory.asset", false)]
+        public void PackedDemoChecksActualAssetPaths(string path, bool excluded)
+        {
+            Type policy = Type.GetType("HiddenHarbours.Tools.Editor.DemoPayload, HiddenHarbours.Tools.Editor", true);
+            Assert.AreEqual(excluded, policy.GetMethod("Excluded").Invoke(null, new object[] { path }), path);
+        }
+
         readonly List<GameObject> _hosts = new();
         const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
 
