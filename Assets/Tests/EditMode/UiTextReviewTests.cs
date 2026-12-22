@@ -116,6 +116,12 @@ namespace HiddenHarbours.Tests.EditMode
             return font.characterInfo.Select(c => (char)c.index).ToHashSet();
         }
 
+        [Test]
+        public void CreditsOpenWithThePublicTitle()
+        {
+            Assert.AreEqual(ShellStrings.GameTitle, File.ReadLines("Assets/_Project/Resources/Credits.txt").First());
+        }
+
         private static IEnumerable<string> StringsTheFaceDraws()
         {
             yield return string.Format(ShelfGood.BuyLabelFormat, "Hooks", MoneyFormat.Balance(1240));

@@ -420,7 +420,6 @@ namespace HiddenHarbours.Tests.Audio
         public void Credits_CoverEveryAttributionInTheLedger()
         {
             string text = Resources.Load<TextAsset>("Credits").text.Replace("\r", "");
-            StringAssert.StartsWith(HiddenHarbours.UI.ShellStrings.GameTitle + "\n", text);
             var sections = text.Split(new[] { "\n\n" }, StringSplitOptions.RemoveEmptyEntries);
             var credited = new HashSet<int>();
             foreach (var line in File.ReadLines("Assets/_Project/Audio/LICENSES.md"))
