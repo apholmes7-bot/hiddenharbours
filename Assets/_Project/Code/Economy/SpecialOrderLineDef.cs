@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
@@ -13,11 +14,26 @@ namespace HiddenHarbours.Economy
         [Min(1)] public int DeliveryDays;
         [Min(1)] public int MaxOnOrder;
 
+        /// <summary>No longer offered at the counter (its bait is now kept on the shelf). The asset and its id stay,
+        /// because ids are append-only; a paid order for a retired line stays in the save, owed and marked for refund.</summary>
+        [Tooltip("No longer offered. Keep the asset and its id; paid orders for it stay owed and are marked for refund.")]
+        public bool Retired;
+
         public string ItemId => Bait == null ? null : Bait.Id;
         public int Price => Bait == null ? 0 : Bait.Price;
 
         public SpecialOrderLine BuildLine() => new SpecialOrderLine(
             Id, ItemId, SellerId, Price, DeliveryDays, MaxOnOrder);
+
+        /// <summary>The lines a counter offers: every authored line that is not retired, in the given order.</summary>
+        public static List<SpecialOrderLine> OfferedLines(IEnumerable<SpecialOrderLineDef> defs)
+        {
+            var offered = new List<SpecialOrderLine>();
+            if (defs == null) return offered;
+            foreach (var def in defs)
+                if (def != null && !def.Retired) offered.Add(def.BuildLine());
+            return offered;
+        }
     }
 
     /// <summary>One immutable offer. Price and limit count individual delivered units.</summary>
