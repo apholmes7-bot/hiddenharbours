@@ -75,3 +75,4 @@ MonoBehaviour:
   ForkMountLocal: {x: 0, y: 0}
   ForkLiftSlots: []
   CameraWorldHeightMeters: 18
+  EngineSound: 1

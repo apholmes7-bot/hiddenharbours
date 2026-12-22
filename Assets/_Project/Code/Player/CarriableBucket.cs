@@ -25,9 +25,8 @@ namespace HiddenHarbours.Player
     /// One consequence worth knowing: you cannot put the pail down while holding a fish, because stowing
     /// the fish is the more specific act — and it is also the one you were about to do.</para>
     ///
-    /// <para><b>What it does NOT do.</b> No persistence: a pail set down is SESSION-LOCAL, the same honest
-    /// half-measure the carried tool and the fuel can ship with, because world-placed persistence is
-    /// net-new save schema and its own ADR (<c>diegetic-ui-and-inventory.md</c> §4.3). No ownership gate:
+    /// <para>A bucket set down ashore returns to its authored spot on load. Its catch follows
+    /// its instance id through StoredContainers. Hands and deck keep their own rows. No ownership gate:
     /// this is a physical object you are holding, so owning <c>gear.bucket</c> has nothing to say about
     /// it — the gate belongs to the belt pail, which is a capability rather than a thing.</para>
     ///
@@ -39,7 +38,7 @@ namespace HiddenHarbours.Player
     [DisallowMultipleComponent]
     [AddComponentMenu("Hidden Harbours/Carriable Bucket")]
     public sealed class CarriableBucket : MonoBehaviour,
-                                          IInteractable, ICarriable, ICarryAnchored, IHandLoad, IHold, IHandsNeeded, IMultiActionInteractable,
+                                          IInteractable, ICarriable, ICarryAnchored, IHandLoad, IHold, IHoldRemove, IHandsNeeded, IMultiActionInteractable,
                                           IDeckSetDownItem, ILaidFlatItem, ISavedCarriable
     {
         [Header("What it holds (rule 6 — a tunable, not a literal)")]
@@ -128,6 +127,14 @@ namespace HiddenHarbours.Player
 
         /// <inheritdoc/>
         public void Clear() => _items.Clear();
+
+        public bool TryRemoveAt(int index)
+        {
+            if (index < 0 || index >= _items.Count) return false;
+            _items.RemoveAt(index);
+            if (_containerPresenter != null) _containerPresenter.RefreshNow();
+            return true;
+        }
 
         // ---- ICarriable / ICarryAnchored / IHandLoad ---------------------------------------------------
 
@@ -443,7 +450,32 @@ namespace HiddenHarbours.Player
 
         // ---- the save (v30): found again by its authored id, its catch kept -------------------------
 
-        private void OnDestroy() => SavedCarriables.Unregister(this);
+        private void OnDestroy()
+        {
+            EventBus.Unsubscribe<SaveSnapshotting>(SnapshotAshore);
+            EventBus.Unsubscribe<GameLoaded>(RestoreAshore);
+            SavedCarriables.Unregister(this);
+        }
+
+        // A bucket left on the beach is neither a hand row nor a deck row. Preserve
+        // its contents in the existing catch store, never a second copy of a delivery.
+        private void SnapshotAshore(SaveSnapshotting _)
+        {
+            if (!SavedCarriables.TryGet(SaveInstanceId, out var live) || !ReferenceEquals(live, this)) return;
+            if (GameServices.CatchFactory == null && _items.Count == 0 && !AwayFromItsSpot) return;
+            StoredContainers.WriteCatch(GameServices.Save?.Current, SaveInstanceId, DefId,
+                                        AwayFromItsSpot ? null : _items);
+        }
+
+        private void RestoreAshore(GameLoaded _)
+        {
+            if (AwayFromItsSpot || string.IsNullOrEmpty(SaveInstanceId)) return;
+            SaveData data = GameServices.Save?.Current;
+            if (data == null) return;
+            // An absent row on New Game must also clear a previous slot's ground catch.
+            var rows = StoredContainers.CatchIn(data, SaveInstanceId);
+            if (rows == null || GameServices.CatchFactory != null) LoadContents(rows, 0f);
+        }
 
         /// <inheritdoc/>
         public string SaveInstanceId => string.IsNullOrEmpty(_id) ? null : _id;
@@ -513,7 +545,11 @@ namespace HiddenHarbours.Player
                 _handsNeeded = _container.HandsNeeded;
                 _defId = _container.Id;
             }
+            EventBus.Subscribe<SaveSnapshotting>(SnapshotAshore);
+            EventBus.Subscribe<GameLoaded>(RestoreAshore);
             SavedCarriableLife.Join(this, gameObject);
+            // An additive region may arrive after GameLoaded.
+            if (isActiveAndEnabled && !ShellFlow.AtTitle) RestoreAshore(default);
         }
 
         private void ResolveWords()

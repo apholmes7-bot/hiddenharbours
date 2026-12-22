@@ -46,6 +46,8 @@ namespace HiddenHarbours.Vehicles
 
         [Tooltip("The model is reserved for job loans or NPCs and has no dealer offer.")]
         public bool WorkFleetOnly;
+        public TrailerRating[] BallTrailers;
+        public RoadMotor EngineSound;
 
         [Header("Rear cargo position from the body layout")]
         public Vector3 CargoSpot;

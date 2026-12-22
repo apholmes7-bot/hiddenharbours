@@ -31,7 +31,7 @@ MonoBehaviour:
     SellAtSellerId:
     NothingToSellLines: []
   - Id: option.sell_catch
-    Label: 'Will you take what''s in my bucket?'
+    Label: 'Sell my catch ({units}) for ₲{payout}'
     ReplyLines:
     - '₲{payout} for the lot, and it''s on the scale there where you can see it.'
     - 'I''ll be straight with you — a buyer in a bigger place would give you more for that, and he''d be right to. I sell to the same island I buy from, so I can''t.'
@@ -40,8 +40,7 @@ MonoBehaviour:
     CatalogSection:
     SellAtSellerId: seller.leblancs
     NothingToSellLines:
-    - 'There''s nothing in that bucket but air, my dear. Bring it back with something
-      in it and I''ll weigh it gladly.'
+    - 'Nothing I can buy, my dear. Bring your catch by hand. If you set the bucket down, bring it along.'
   - Id: option.ask_about_store
     Label: 'How do you keep a shop going out here?'
     ReplyLines:

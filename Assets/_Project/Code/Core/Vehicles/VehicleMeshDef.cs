@@ -318,6 +318,10 @@ namespace HiddenHarbours.Core
                  "'unknown' rather than 'zero-sized'. Measured art, not feel (rule 6).")]
         public Vector3 ColliderMaxMeters;
 
+        [Tooltip("Sort the body at the nearest projected ground corner of the solid bounds. " +
+                 "Use for rigs that drive through low growth. Other rigs keep their pivot sort.")]
+        public bool SortAtNearEdge;
+
         /// <summary>
         /// True when this def carries the art's solid box. The same shape as <see cref="Floats"/>
         /// and <see cref="ShowsDriver"/> beside it: the question is answered by the geometry she

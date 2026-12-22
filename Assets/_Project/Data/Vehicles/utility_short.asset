@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad3838155e27463e88a216f3aa620edf, type: 3}
+  m_Name: utility_short
+  m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.TrailerRating
+  BodyId: vehiclemesh.trailer_utility_short
+  LoadId: palletload.fish_totes
+  Units: 2
+  BallY: -2.807
+  SocketY: 2.8
+  AxleY: -0.35
+  TareKg: 295
+  TowKg: 1500
+  TongueKg: 150
+  TrailerAxleKg: 950
+  CargoKg: 750
+  FrontKg: 2100
+  RearKg: 2700
+  TruckKg: 4250
+  DriverKg: 80
+  FrontFraction: 0.55
+  CaptureMeters: 0.42
+  CaptureDegrees: 18
+  MaxFoldDegrees: 48
+  ReachMeters: 1.65

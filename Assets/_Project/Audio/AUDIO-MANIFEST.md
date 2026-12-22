@@ -73,6 +73,14 @@ wind poll and reset each time you board, so the gate is **per-trip**. (Charter g
 earned, not constant"; bible §8.3 "the home exhale".) A **sale** (`CatchSold`) still warms
 unconditionally — see the flag below.
 
+### Road engines
+
+The public Motoring block holds `Ambient/truck_idle.ogg` and `Ambient/truck_depart.ogg` (licence rows 81–82). Each running truck loops the first and triggers the second once as it leaves rest. Both use the ducked ambience bus at the outboard idle gain and fall away with distance. The decoded cuts measure -31.4 and -31.8 LUFS, together -28.7 LUFS against the outboard at -27.6 LUFS. The two play clips add 113,858 bytes. The MP3 source previews stay outside Unity import in Sources~.
+
+The six additional clips in rows 83–85 use mono 44.1 kHz Vorbis (quality 5, 230,577 bytes in total). They retain the complete start and stop cues and the crossfaded loops. The stereo Ford shutdown is averaged to mono to preserve its level. Motoring.CutGain brings them down to the game mix. The truck shut-off overlaps idle for 340 ms. Cargo vans use the matching Kia start, idle and stop recordings. The sedan and SUV use the Peugeot pull-away and tyre loop on asphalt. Crossing onto pavement at speed brings in the loop without replaying the launch.
+
+PavedRoads reads the region’s road kit network at load. Nine Mile Creek uses the named asphalt segments and the default paved carriageways, including corner flares and the asphalt forecourt. Road noise stays off without an authored map. Distances use the same listener as the other outdoor beds.
+
 ### The oars on the stroke, and the engine bed
 A rowed boat has **no looping bed**. Its oars are heard **on the stroke**: the oar splash publishes the Core
 `OarBladeWater` on the frame a ROWING blade goes in (catch) or comes out (release), the same frame the splash

@@ -45,6 +45,7 @@ namespace HiddenHarbours.Economy
             if (_installed) return;
             _installed = true;
             EventBus.Subscribe<CounterSellRequested>(OnRequested);
+            EventBus.Subscribe<CounterQuoteRequested>(OnQuote);
         }
 
         /// <summary>Stand the desk down. For tests — a PlayMode fixture that installs its own must be
@@ -55,6 +56,15 @@ namespace HiddenHarbours.Economy
             if (!_installed) return;
             _installed = false;
             EventBus.Unsubscribe<CounterSellRequested>(OnRequested);
+            EventBus.Unsubscribe<CounterQuoteRequested>(OnQuote);
+        }
+
+        private static void OnQuote(CounterQuoteRequested request)
+        {
+            WharfSellPoint counter = CounterFor(request.SellerId);
+            if (counter == null) return;
+            int offer = counter.QuoteOverTheCounter(out int units);
+            request.Reply?.Invoke(units, offer);
         }
 
         private static void OnRequested(CounterSellRequested request)

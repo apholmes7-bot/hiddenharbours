@@ -203,35 +203,64 @@ namespace HiddenHarbours.Economy
         {
             if (hold == null || wallet == null || hold.UsedUnits == 0) return 0;
 
-            // Walk the hold once, pricing each sellable unit at its category's supply-so-far (base
-            // supply plus however many of that category we have already priced into this sale).
-            var soldPerCategory = new Dictionary<FishCategory, int>();
-            var keep = new List<CatchItem>(hold.Items.Count);
-            int grandTotal = 0;
-            int soldCount = 0;
-            float priceLevel = SellerPriceLevel(market);   // per-outlet, not per-category
-            var items = hold.Items;
-            for (int i = 0; i < items.Count; i++)
-            {
-                CatchItem it = items[i];
-                if (!MaySell(it, in spoil)) { keep.Add(it); continue; }   // rubbish: refused, stays aboard
+            return TradeLot(hold, null, null, wallet, market, spoil, false, out _);
+        }
 
+        // One marginal curve, credit and CatchSold for the entire delivery. The preview follows
+        // exactly the same order without changing custody, the market, or the player's purse.
+        internal static int TradeLot(IHold carried, IHold provider, ICatchHands hands,
+            IWallet wallet, Market market, SpoilContext spoil, bool preview, out int units)
+        {
+            var soldPerCategory = new Dictionary<FishCategory, int>();
+            int grandTotal = 0, soldCount = 0;
+            float priceLevel = SellerPriceLevel(market);
+
+            void Price(CatchItem it)
+            {
                 float baseSupply = market != null ? market.SupplyOf(it.Category) : 0f;
                 float demand = market != null ? market.DemandFor(it.Category) : 1f;
-                int already = soldPerCategory.TryGetValue(it.Category, out int s) ? s : 0;
+                soldPerCategory.TryGetValue(it.Category, out int already);
                 grandTotal += SellPricing.MarginalPrice(it.BaseValue, it.SupplyElasticity, baseSupply,
                                                         already, demand, spoil.ValueMultiplier(it),
                                                         WithFleet(priceLevel, market, it.Category));
                 soldPerCategory[it.Category] = already + 1;
                 soldCount++;
             }
-            if (soldCount == 0) return 0;   // a hold of pure rubbish sells nothing — dump it instead
 
+            void Include(IHold source)
+            {
+                if (source == null || source.UsedUnits == 0) return;
+                var items = source.Items;
+                var remove = source as IHoldRemove;
+                // Older hold providers only expose Clear/TryAdd. Physical containers and the
+                // belt support indexed removal so refused items never leave their own storage.
+                var keep = !preview && remove == null ? new List<CatchItem>(items.Count) : null;
+                for (int i = 0; i < items.Count; i++)
+                {
+                    CatchItem item = items[i];
+                    if (!MaySell(item, in spoil)) { keep?.Add(item); continue; }
+                    if (!preview && remove != null)
+                    {
+                        if (!remove.TryRemoveAt(i)) continue;
+                        i--; // the next item shifted into this slot
+                    }
+                    Price(item);
+                }
+                if (keep != null && keep.Count != items.Count) Rebuild(source, keep);
+            }
+
+            if (hands != null && hands.TryPeekHand(out CatchItem loose) && MaySell(loose, in spoil)
+                && (preview || hands.TryTakeFromHand(out loose)))
+                Price(loose);
+            Include(carried);
+            if (!ReferenceEquals(carried, provider)) Include(provider);
+
+            units = soldCount;
+            if (preview || soldCount == 0) return grandTotal;
             if (market != null)
                 foreach (var kv in soldPerCategory)
                     market.RegisterSale(kv.Key, kv.Value);
 
-            Rebuild(hold, keep);
             wallet.Add(grandTotal);
             soldPerCategory.TryGetValue(FishCategory.Shellfish, out int shellfishSold);
             EventBus.Publish(new CatchSold(grandTotal, soldCount, default, shellfishSold));

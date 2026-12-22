@@ -1,0 +1,257 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!43 &-2343533463915312792
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: trailer_utility_short_gear
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 72
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 48
+    localAABB:
+      m_Center: {x: 0.135, y: 2.3, z: 0.15500000000000003}
+      m_Extent: {x: 0.10999999999999999, y: 0.10499999999999998, z: 0.15500000000000003}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 0
+  m_KeepIndices: 0
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200000002000300040005000600040006000700080009000a0008000a000b000c000d000e000c000e000f00100011001200100012001300140015001600140016001700180019001a0018001a001b001c001d001e001c001e001f00200021002200200022002300240025002600240026002700280029002a0028002a002b002c002d002e002c002e002f00
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 48
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 1920
+    _typelessdata: 560ead3d5c8f1640000000000000000000000000000080bf00000000000000000000000000000000b6f33d3e5c8f1640000000000000000000000000000080bf00000000000000000000000000000000b6f33d3e0ad70f40000000000000000000000000000080bf00000000000000000000000000000000560ead3d0ad70f40000000000000000000000000000080bf00000000000000000000000000000000560ead3d0ad70f4052b89e3e00000000000000000000803f00000000000000000000000000000000b6f33d3e0ad70f4052b89e3e00000000000000000000803f00000000000000000000000000000000b6f33d3e5c8f164052b89e3e00000000000000000000803f00000000000000000000000000000000560ead3d5c8f164052b89e3e00000000000000000000803f00000000000000000000000000000000560ead3d0ad70f400000000000000000000080bf0000000000000000000000000000000000000000b6f33d3e0ad70f400000000000000000000080bf0000000000000000000000000000000000000000b6f33d3e0ad70f4052b89e3e00000000000080bf0000000000000000000000000000000000000000560ead3d0ad70f4052b89e3e00000000000080bf0000000000000000000000000000000000000000b6f33d3e0ad70f40000000000000803f000000000000000000000000000000000000000000000000b6f33d3e5c8f1640000000000000803f000000000000000000000000000000000000000000000000b6f33d3e5c8f164052b89e3e0000803f000000000000000000000000000000000000000000000000b6f33d3e0ad70f4052b89e3e0000803f000000000000000000000000000000000000000000000000b6f33d3e5c8f164000000000000000000000803f0000000000000000000000000000000000000000560ead3d5c8f164000000000000000000000803f0000000000000000000000000000000000000000560ead3d5c8f164052b89e3e000000000000803f0000000000000000000000000000000000000000b6f33d3e5c8f164052b89e3e000000000000803f0000000000000000000000000000000000000000560ead3d5c8f164000000000000080bf000000000000000000000000000000000000000000000000560ead3d0ad70f4000000000000080bf000000000000000000000000000000000000000000000000560ead3d0ad70f4052b89e3e000080bf000000000000000000000000000000000000000000000000560ead3d5c8f164052b89e3e000080bf000000000000000000000000000000000000000000000000cdcccc3c85eb1940000000000000000000000000000080bf0000803f00000000000000000000000048e17a3e85eb1940000000000000000000000000000080bf0000803f00000000000000000000000048e17a3ee17a0c40000000000000000000000000000080bf0000803f000000000000000000000000cdcccc3ce17a0c40000000000000000000000000000080bf0000803f000000000000000000000000cdcccc3ce17a0c407f6a3c3d00000000000000000000803f0000803f00000000000000000000000048e17a3ee17a0c407f6a3c3d00000000000000000000803f0000803f00000000000000000000000048e17a3e85eb19407f6a3c3d00000000000000000000803f0000803f000000000000000000000000cdcccc3c85eb19407f6a3c3d00000000000000000000803f0000803f000000000000000000000000cdcccc3ce17a0c400000000000000000000080bf000000000000803f00000000000000000000000048e17a3ee17a0c400000000000000000000080bf000000000000803f00000000000000000000000048e17a3ee17a0c407f6a3c3d00000000000080bf000000000000803f000000000000000000000000cdcccc3ce17a0c407f6a3c3d00000000000080bf000000000000803f00000000000000000000000048e17a3ee17a0c40000000000000803f00000000000000000000803f00000000000000000000000048e17a3e85eb1940000000000000803f00000000000000000000803f00000000000000000000000048e17a3e85eb19407f6a3c3d0000803f00000000000000000000803f00000000000000000000000048e17a3ee17a0c407f6a3c3d0000803f00000000000000000000803f00000000000000000000000048e17a3e85eb194000000000000000000000803f000000000000803f000000000000000000000000cdcccc3c85eb194000000000000000000000803f000000000000803f000000000000000000000000cdcccc3c85eb19407f6a3c3d000000000000803f000000000000803f00000000000000000000000048e17a3e85eb19407f6a3c3d000000000000803f000000000000803f000000000000000000000000cdcccc3c85eb194000000000000080bf00000000000000000000803f000000000000000000000000cdcccc3ce17a0c4000000000000080bf00000000000000000000803f000000000000000000000000cdcccc3ce17a0c407f6a3c3d000080bf00000000000000000000803f000000000000000000000000cdcccc3c85eb19407f6a3c3d000080bf00000000000000000000803f000000000000000000000000
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: 0.135, y: 2.3, z: 0.15500000000000003}
+    m_Extent: {x: 0.10999999999999999, y: 0.10499999999999998, z: 0.15500000000000003}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7a183bdcbdd04f40ba313a1453773cd, type: 3}
+  m_Name: trailer_utility_short_gear
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.HullPropMeshDef
+  Id: vehicleprop.trailer_utility_short_gear
+  SourceRigPath: docs/art/rigs/trailer-kit-2/utility/utility.rig.js
+  SourceFaceBuilder: assembly(resolve({"body":"utility_short","paint":"red","tow":"dually","gear":1})).faces
+  Mesh: {fileID: -2343533463915312792}
+  FixedMesh: {fileID: 0}
+  Ramps:
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4284439382
+    - serializedVersion: 2
+      rgba: 4285952621
+    - serializedVersion: 2
+      rgba: 4287597446
+    - serializedVersion: 2
+      rgba: 4289242528
+    - serializedVersion: 2
+      rgba: 4290887611
+    - serializedVersion: 2
+      rgba: 4292532694
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  - Colors:
+    - serializedVersion: 2
+      rgba: 4279636497
+    - serializedVersion: 2
+      rgba: 4280491548
+    - serializedVersion: 2
+      rgba: 4281543978
+    - serializedVersion: 2
+      rgba: 4282793530
+    - serializedVersion: 2
+      rgba: 4284109389
+    - serializedVersion: 2
+      rgba: 4285557091
+    Offset: 0
+    _hasDitherWeight: 1
+    _ditherWeight: 0
+  LightN: {x: -0.4275044441062873, y: 0.732864761325064, z: 0.5292912165125462}
+  Gain: 3.1
+  Bias: 2.55
+  Bayer16:
+  - 0.03125
+  - 0.53125
+  - 0.15625
+  - 0.65625
+  - 0.78125
+  - 0.28125
+  - 0.90625
+  - 0.40625
+  - 0.21875
+  - 0.71875
+  - 0.09375
+  - 0.59375
+  - 0.96875
+  - 0.46875
+  - 0.84375
+  - 0.34375
+  PivotPx: {x: 160, y: 265}
+  PxPerMetre: 32
+  CellW: 320
+  CellH: 384
+  ElevationDeg: 40
+  PivotLocalMeters: {x: 0, y: 0, z: 0}
+  FlatTones: 1

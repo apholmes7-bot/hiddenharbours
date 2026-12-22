@@ -90,6 +90,8 @@ namespace HiddenHarbours.Tests.PlayMode
         void AssertRiding()
         {
             Assert.AreSame(_pallet, _bed.Pallet);
+            Assert.Zero(_bed.Count);
+            Assert.False(_bed.IsEmpty, "A riding pallet rules out empty-bed towing, including after reload.");
             Assert.AreEqual(LoadSupportKind.VehicleBed, _pallet.Support);
             Vector2 target = _truck.transform.TransformPoint(_truck.Vehicle.PalletSlot.Anchor);
             Assert.Less(Vector2.Distance(target, _pallet.Position), 0.001f);
@@ -206,6 +208,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Settle("07-lift");
             Assert.AreSame(_pallet, _forks.Load);
             Assert.IsNull(_bed.Pallet);
+            Assert.True(_bed.IsEmpty, "The bed is clear after the forks take the pallet.");
             Assert.AreEqual(LoadSupportKind.Forks, _pallet.Support);
             Assert.AreEqual(DeckSetDownRefusal.None, _bed.CanPlace(Vector3.zero, out _));
             _save.Save();

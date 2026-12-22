@@ -158,6 +158,29 @@ fade and the last 220 ms by a raised-cosine fade, normalised to `10**(-3/20)`, a
 `SFX/foghorn.wav` as 44.1 kHz mono PCM16. WAVs were written with SoundFile. No compressor,
 limiter, pitch shift, reverb, or widening was applied.
 
+## Truck engine credits
+
+| Row | Files | Recording | Licence | Edit on 2026-12-20 |
+| --- | --- | --- | --- | --- |
+| 81 | `Ambient/truck_idle.ogg`, `Sources~/Diesel-Ford-LTL9000-idle-435656.mp3` | [Ford LTL9000 idle](https://freesound.org/people/YellowJacketStudios/sounds/435656/) by YellowJacketStudios, Freesound MP3 preview 435656 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 39–49 s, last beat matched by correlation at 48.91367 s, linear wrap blend 80 ms, cyclic zero-phase 430 Hz second-order Butterworth low-pass to soften the diesel tick, -5 dB, mono 44100 Hz Vorbis q6. |
+| 82 | `Ambient/truck_depart.ogg`, `Sources~/Delivery-truck-pull-away-637922.mp3` | [Delivery truck pull-away](https://freesound.org/people/kyles/sounds/637922/) by kyles, Freesound MP3 preview 637922 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 18–22 s, 40 ms in, 950 ms fade before the pass, -12 dB, mono 44100 Hz Vorbis q6. |
+
+### Additional road recordings approved 2026-12-21
+
+These 48 kHz PCM cuts use gain and end fades. Loops have 210–240 ms wrap blends. The source hashes cover the unedited recordings.
+
+| Row | Files | Source | Licence | Source intervals in seconds |
+| --- | --- | --- | --- | --- |
+| 83 | `Ambient/van-start.ogg`, `Ambient/van-idle-loop.ogg`, `Ambient/van-stop.ogg` | [Kia Carnival 2.9 diesel, BigSoundBank 0967](https://bigsoundbank.com/big-diesel-engine-s0967.html) by Joseph SARDIN, original WAV | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 0.07–2.42, 19.55–24.870, 46.94–49.15 |
+| 84 | `Ambient/truck-shutoff.ogg` | [Ford LTL 9000, Freesound 435667](https://freesound.org/people/YellowJacketStudios/sounds/435667/) by YellowJacketStudios, public HQ MP3 preview | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 81.91–85.38. Re-cut the shutdown from the original when supplied. |
+| 85 | `Ambient/petrol-pull-away.ogg`, `Ambient/petrol-road-loop.ogg` | [Peugeot 107, BigSoundBank 1286](https://bigsoundbank.com/car-on-a-road-s1286.html) by Joseph SARDIN, original WAV | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2.21–6.17, 35.60–40.464 |
+
+| Source | SHA-256 |
+| --- | --- |
+| 0967.wav | `84349D8A6EF95CB790BE9099BF5BDC3FCF271C0EE73CC2A2FBC4B829623FBB64` |
+| 435667_2347916-hq.mp3 | `E76EB7F218D40756F282C239CF1067B501E8684909BB8ECB8E68CCAD564CABBF` |
+| 1286.wav | `97DF793C7A72AE31F0552F28B2451E7BD477DCD1E66F80110B2759BAB235D0E8` |
+
 ## Credits owed (CC BY)
 
 The game has no credits screen yet. When it gets one, these lines go in it word for word:

@@ -161,6 +161,7 @@ namespace HiddenHarbours.Vehicles
 
         /// <summary>Take a body onto the plate, or (with an unpublished pin) let one go. Called by
         /// <see cref="VehicleHitch"/> only.</summary>
+        internal BallHitch Ball { get; set; }
         public void SetTow(in VehicleKingpin pin) => Towing = pin;
 
         /// <summary>What the pedals mean right now — her afloat envelope while she is swimming, her
@@ -349,6 +350,7 @@ namespace HiddenHarbours.Vehicles
 
             _speed = StepSpeed(_speed, Throttle, Brake, in envelope, deltaTime);
             _speed = GroundSpeed(_speed, in envelope);
+            if (Ball != null && Ball.Hold(_speed)) _speed = 0f;
             _odometerMeters += _speed * deltaTime;
             StepTrackOdometers(deltaTime);
 
