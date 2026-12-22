@@ -43,6 +43,8 @@ Shader "HiddenHarbours/Plant"
             float4 _UnderWaterTint;
             CBUFFER_END
             float4 _WindWorld, _SunDir;
+            float4 _SnowGround;
+            float4 _SnowEdgeGrade;
             float _FoliageSnow, _ShadowStrength, _SunElevation;
             #define WALKERS_N 8
             #define POINTS_N 24
@@ -52,10 +54,11 @@ Shader "HiddenHarbours/Plant"
             #define TONES_N 8
             float4 _PlantTone[TONES_N];
             struct Input { float3 vertex : POSITION; float2 uv : TEXCOORD0; float4 root : TEXCOORD1; };
-            struct Output { float4 vertex : SV_POSITION; float2 uv : TEXCOORD0; nointerpolation half3 tone : TEXCOORD1; };
+            struct Output { float4 vertex : SV_POSITION; float height : TEXCOORD3; float2 uv : TEXCOORD0; nointerpolation half3 tone : TEXCOORD1; };
             Output Vert(Input v)
             {
                 Output o;
+                o.height = TransformObjectToWorld(v.vertex).y - v.root.y;
                 float3 wp = TransformObjectToWorld(v.vertex);
                 // root.z is height above this cell's pivot, supplied by the mesh, independent of atlas UV.
                 float bend = v.root.z * v.root.z;
@@ -84,6 +87,8 @@ Shader "HiddenHarbours/Plant"
             }
             half4 Frag(Output i) : SV_Target
             {
+                // Bury the bottom of low plants and their matching shadow together.
+                if (_FoliageSnow > 0) clip(i.height - _SnowGround.w * _FoliageSnow);
                 half4 albedo = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv); clip(albedo.a - 0.01);
                 // One tone step for the whole plant: a discrete tint, never a gradient across it.
                 albedo.rgb *= i.tone;
@@ -103,8 +108,13 @@ Shader "HiddenHarbours/Plant"
                 float level = skyTerm + direct + through + _Bounce * (0.5 - 0.5 * up);
                 // Four-map approximation: the voxel sun transmission and palette ramps stay in the rig.
                 albedo.rgb *= clamp(level, 0.2, 1.6);
+                if (_FoliageSnow > 0)
+                {
+                    float stem = dot(albedo.rgb, float3(.28,.57,.15));
+                    albedo.rgb = lerp(albedo.rgb, stem * float3(1.1,.94,.76), saturate(_FoliageSnow * 3));
+                }
                 float snow = step(1.02 - saturate(_FoliageSnow) * 0.95, up) * step(0.2, light.r) * step(0.4, part);
-                albedo.rgb = lerp(albedo.rgb, half3(0.81, 0.87, 0.89), snow * saturate(_FoliageSnow));
+                albedo.rgb = lerp(albedo.rgb, half3(0.81, 0.87, 0.89) * (1.0 + _SnowEdgeGrade.rgb), snow * saturate(_FoliageSnow));
                 // The scene overlay applies the day and night grade after this pass.
                 return albedo;
             }

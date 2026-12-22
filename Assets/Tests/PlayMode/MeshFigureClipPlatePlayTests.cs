@@ -43,7 +43,7 @@ namespace HiddenHarbours.Tests.PlayMode
     public partial class AshoreFigurePlatePlayTests
     {
         Vector3 _movePlateCameraPosition;
-        sealed class MovePlateSea : IEnvironmentService
+        internal sealed class MovePlateSea : IEnvironmentService
         {
             public IEnvironmentService Source;
             public float Water;

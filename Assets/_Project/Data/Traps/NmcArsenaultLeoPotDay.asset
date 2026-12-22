@@ -122,6 +122,8 @@ MonoBehaviour:
   DeckCrateFootprintMeters: {x: 0.72, y: 0.56}
   PotAboardYawDegrees: 0
   PotRestAftOfHaulerMeters: 1
+  LandingAnchors: {fileID: 11400000, guid: c8c38e5415365444a8d219b5b872baba, type: 2}
+  HeldCrateSize: {x: 0.5, y: 0.4, z: 0.35}
   CrateCarryOffsetMeters: {x: 0, y: 0.3}
   CounterCrateOffsetMeters: {x: 0, y: 0.5}
   CounterCrateSpacingMeters: 0.7

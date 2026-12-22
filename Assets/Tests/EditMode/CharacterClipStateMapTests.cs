@@ -24,6 +24,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [TestCase(CharacterClip.LadderDown, "ladderDown")]
+        [TestCase(CharacterClip.LadderUp, "ladderUp")]
         [TestCase(CharacterClip.Haul, "haul")]
         [TestCase(CharacterClip.Hauler, "hauler")]
         [TestCase(CharacterClip.Bench, "bench")]

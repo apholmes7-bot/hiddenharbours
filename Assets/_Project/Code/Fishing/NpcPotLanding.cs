@@ -11,7 +11,7 @@ namespace HiddenHarbours.Fishing
         Aboard,
         /// <summary>Picking a crate up off the deck.</summary>
         Lifting,
-        /// <summary>Carrying it across the deck, up to the wharf and along to the buyer.</summary>
+        /// <summary>Carrying it across the deck or along the wharf to the buyer.</summary>
         Carrying,
         /// <summary>Putting it down at the buyer's counter.</summary>
         SettingDown,
@@ -19,6 +19,12 @@ namespace HiddenHarbours.Fishing
         Selling,
         /// <summary>Walking back empty-handed: to the boat for the next crate, or home aboard at the end.</summary>
         WalkingBack,
+        /// <summary>Put the load up before taking the first rung.</summary>
+        SettingAtRail,
+        /// <summary>Both hands on the ladder, the crate waiting on the wharf.</summary>
+        Climbing,
+        /// <summary>Pick the same crate back up beside the ladder.</summary>
+        LiftingOnWharf,
     }
 
     /// <summary>The landing at one instant.</summary>
@@ -31,6 +37,8 @@ namespace HiddenHarbours.Fishing
         public readonly float HeadingDegrees;
         /// <summary>The crate (grade) in her hands, or -1.</summary>
         public readonly int Crate;
+        /// <summary>The grade standing at the head of the ladder while both hands are free, or -1.</summary>
+        public readonly int WharfCrate;
         /// <summary>True once she is off the boat: on the ladder or the wharf.</summary>
         public readonly bool Ashore;
         public readonly float Step01;
@@ -45,7 +53,9 @@ namespace HiddenHarbours.Fishing
         public NpcLandingMoment(NpcLandingStep step, Vector2 position, float headingDegrees, int crate, bool ashore, float step01,
                                 bool onLadder = false, Vector2 velocity = default)
         {
-            Step = step; Position = position; HeadingDegrees = headingDegrees; Crate = crate; Ashore = ashore; Step01 = step01;
+            Step = step; Position = position; HeadingDegrees = headingDegrees; Ashore = ashore; Step01 = step01;
+            WharfCrate = step == NpcLandingStep.Climbing ? crate : -1;
+            Crate = onLadder ? -1 : crate;
             OnLadder = onLadder; Velocity = velocity;
         }
     }
@@ -155,7 +165,7 @@ namespace HiddenHarbours.Fishing
 
         /// <summary>
         /// Clock seconds from her making fast to being back aboard on the longest landing her Def allows: a crate
-        /// of every grade carried up the ladder, along the route and back. Zero when she cannot land at all. A boat
+        /// of every grade, including both transfers, the climb, the route and the return. Zero when she cannot land at all. A boat
         /// that goes back to a mooring stays alongside at least this long.
         /// </summary>
         public static double LongestSeconds(NpcPotDayDef def)
@@ -204,7 +214,12 @@ namespace HiddenHarbours.Fishing
                 liftedAt[g] = t;
 
                 Walk(ref t, ref at, rail, def.DeckWalkSeconds, NpcLandingStep.Carrying, g, false);
-                Walk(ref t, ref at, route[0], def.LadderSeconds, NpcLandingStep.Carrying, g, true, ladder: true);
+                // Use the same timed set-down and lift as the two ends of this trip. The extra
+                // dwells count in LongestSeconds too, so the next departure cannot cut them short.
+                Dwell(ref t, at, def.CrateSetDownSeconds, NpcLandingStep.SettingAtRail, g, false,
+                      NpcPotDay.Bearing(at, route[0], def.BerthHeadingDegrees));
+                Walk(ref t, ref at, route[0], def.LadderSeconds, NpcLandingStep.Climbing, g, true, ladder: true);
+                Dwell(ref t, at, def.CrateLiftSeconds, NpcLandingStep.LiftingOnWharf, g, true, WharfLiftHeading);
                 for (int i = 1; i < route.Length; i++)
                     Walk(ref t, ref at, route[i], Seconds(at, route[i], def.LandingWalkSpeed), NpcLandingStep.Carrying, g, true);
                 Dwell(ref t, at, def.CrateSetDownSeconds, NpcLandingStep.SettingDown, g, true);
@@ -314,9 +329,13 @@ namespace HiddenHarbours.Fishing
             at = to;
         }
 
-        private void Dwell(ref double t, Vector2 at, float seconds, NpcLandingStep step, int crate, bool ashore)
+        // The north-facing approaches leave the crate to the east, clear of both rails.
+        public const float WharfLiftHeading = 90f;
+
+        private void Dwell(ref double t, Vector2 at, float seconds, NpcLandingStep step, int crate, bool ashore,
+                           float? face = null)
         {
-            float heading = _keys.Count > 0 ? _keys[_keys.Count - 1].Heading : 0f;
+            float heading = face ?? (_keys.Count > 0 ? _keys[_keys.Count - 1].Heading : 0f);
             if (seconds > 1e-6f)
                 _keys.Add(new Key { T0 = t, T1 = t + seconds, A = at, B = at, Step = step, Crate = crate, Ashore = ashore, Heading = heading });
             t += Mathf.Max(0f, seconds);
