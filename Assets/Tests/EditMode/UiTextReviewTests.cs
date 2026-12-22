@@ -125,6 +125,9 @@ namespace HiddenHarbours.Tests.EditMode
             yield return MoneyFormat.Payout(35);
             yield return WorldStrings.ContinueHint;
             yield return WorldStrings.OptionCursor;
+            // Source links and future maker edits also have to survive the menu's bitmap alphabet.
+            foreach (string line in File.ReadLines("Assets/_Project/Resources/Credits.txt"))
+                yield return line;
             // The pages now set in the face: the shell, the tide table, the sell screen.
             foreach (var f in typeof(ShellStrings).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static))
                 if (f.IsLiteral && f.FieldType == typeof(string)) yield return (string)f.GetRawConstantValue();
