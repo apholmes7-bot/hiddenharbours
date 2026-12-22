@@ -222,6 +222,70 @@ namespace HiddenHarbours.Tests.EditMode
             Check("Ginny", "band", "Sign for", "Buy her");
         }
 
+        [Test]
+        public void Sam_AsksOnlyOnReturnWhileTheOwnedDoryStillNeedsWork()
+        {
+            var sam = AssetDatabase.LoadAssetAtPath<DialogueDef>(DataRoot + "/NPCs/Dialogue/SamFirst.asset");
+            _save.Current = SaveMigration.NewGame();
+            SlipDoryStory.BeginForNewGame(_save);
+            const string crab = "Seen any crabs bigger than mine?";
+            const string boat = "Is your boat fixed yet?";
+            void Revisit(string expected)
+            {
+                _save.Current = SaveSerialization.FromJson(SaveSerialization.ToJson(_save.Current));
+                CollectionAssert.AreEqual(new[] { expected }, sam.Lines(true, _flags));
+            }
+
+            Revisit(crab);
+            _save.Current.OwnedBoats.Add(_rules.DoryId);
+            CollectionAssert.AreEqual(sam.FirstLines, sam.Lines(false, _flags));
+            CollectionAssert.AreEqual(new[] { crab }, sam.Lines(true));
+            Revisit(boat);
+            _save.Current.RepairedBoats.Add(_rules.DoryId);
+            Revisit(crab);
+            _save.Current.RepairedBoats.Remove(_rules.DoryId);
+            var jobs = _gate.Opening.Jobs;
+            for (int i = 0; i < jobs.Length; i++)
+            {
+                _flags.Set(jobs[i].Gift.ReceivedFlags.Single(), true);
+                Revisit(i == jobs.Length - 1 ? crab : boat);
+            }
+            _save.Current.RepairedBoats.Add(_rules.DoryId);
+            _flags.Set(SlipDoryStory.OnTheSlipFlag, false);
+            Revisit(crab);
+        }
+
+        [Test]
+        public void Ginny_KeepsTheBookWithTheFeeOnlyUntilTheLicenceIsSigned()
+        {
+            var ginny = AssetDatabase.LoadAssetAtPath<DialogueDef>(DataRoot + "/NPCs/Dialogue/GinnyOpening.asset");
+            _save.Current = SaveMigration.NewGame();
+            _flags.Set(ginny.ConditionalFlag, true);
+            foreach (bool repeat in new[] { false, true })
+            {
+                var words = ginny.Lines(repeat, _flags);
+                StringAssert.Contains("Sign for your shellfish licence", words[words.Length - 2]);
+                StringAssert.Contains("that book keeps better than I do", words.Last());
+            }
+            _save.Current.OwnedLicenses.Add(_gate.Opening.ShellfishLicenceId);
+            CollectionAssert.AreEqual(ginny.FirstLines, ginny.Lines(false, _flags));
+            CollectionAssert.AreEqual(ginny.RepeatLines, ginny.Lines(true, _flags));
+        }
+
+        [Test]
+        public void Marguerite_ExplainsHerPriceAndHerOrderBookBeforeOfferingBait()
+        {
+            var shop = AssetDatabase.LoadAssetAtPath<DialogueDef>(DataRoot + "/NPCs/Dialogue/MargueriteFirst.asset");
+            StringAssert.Contains("not price my neighbours", shop.FirstLines[2]);
+            var sale = shop.Options.Single(o => o.Id == "option.sell_catch").ReplyLines;
+            StringAssert.Contains("a buyer in a bigger place", sale[1]);
+            StringAssert.Contains("you're standing here and he isn't", sale[2]);
+            var orders = shop.Options.Single(o => o.Id == "option.ask_about_store").ReplyLines;
+            StringAssert.Contains("The boat comes Thursdays.", orders[1]);
+            StringAssert.Contains("it has never once failed me.", orders[1]);
+            StringAssert.Contains("bait", orders[2]);
+        }
+
         static void AssertLocal(string words)
         {
             foreach (string forbidden in new[] { "nine mile", "coddle", "the bar", "sandbar", "shipwright",
@@ -240,6 +304,11 @@ namespace HiddenHarbours.Tests.EditMode
                 foreach (var option in d.Options)
                     AssertLocal(option.Label + " " + string.Join(" ", option.ReplyLines ?? System.Array.Empty<string>()));
             }
+            var green = AssetDatabase.LoadAssetAtPath<ConversationDef>(DataRoot + "/NPCs/Conversations/GreenDory.asset");
+            foreach (var line in green.Lines) AssertLocal(line.Text);
+            var bucket = AssetDatabase.LoadAssetAtPath<InnerVoiceLineDef>(DataRoot + "/NPCs/InnerVoice/ClamBucket.asset");
+            AssertLocal(bucket.Line);
+            StringAssert.Contains("Clams don't walk", bucket.Line);
             foreach (var job in _gate.Opening.Jobs)
                 foreach (string line in new[] { job.AskLine, job.WorkLine })
                 {
