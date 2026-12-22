@@ -19,6 +19,9 @@ namespace HiddenHarbours.World
 
         [Header("An arrangement supplies its own choice, grant and completion flag")]
         public UnderLicenceArrangementDef Arrangement;
+        [Tooltip("The arrangement's pot kind, implementing IPotTiming.")]
+        public ScriptableObject Pot;
+        public string ToSet, LastToSet, CheckAt, CheckNow;
 
         [Header("Otherwise, accept and finish in two visits")]
         public string AcceptedFlag;

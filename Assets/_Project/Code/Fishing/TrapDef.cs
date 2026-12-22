@@ -17,8 +17,11 @@ namespace HiddenHarbours.Fishing
     /// property of the trap itself.</para>
     /// </summary>
     [CreateAssetMenu(menuName = "Hidden Harbours/Trap", fileName = "Trap")]
-    public class TrapDef : ScriptableObject
+    public class TrapDef : ScriptableObject, HiddenHarbours.Core.IPotTiming
     {
+        public string PotId => Id;
+        public double SoakSeconds(double secondsPerDay) => TrapSoak.SoakSeconds(SoakHours, secondsPerDay);
+
         [Header("Identity")]
         [Tooltip("Stable, append-only trap id (e.g. \"trap.lobster\"). Never reuse or rename.")]
         public string Id = "trap.lobster";

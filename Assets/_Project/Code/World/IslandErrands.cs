@@ -11,7 +11,7 @@ namespace HiddenHarbours.World
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Reset() => _all = null;
 
-        static IslandErrandDef[] All
+        internal static IslandErrandDef[] All
         {
             get
             {
@@ -92,6 +92,7 @@ namespace HiddenHarbours.World
         // Build the text only when a line changes.
         public sealed class TaskList
         {
+            readonly PotNote _pots = new PotNote();
             string[] _lines;
             string _text;
 
@@ -102,6 +103,16 @@ namespace HiddenHarbours.World
                 _lines ??= new string[jobs.Length + 1];
                 bool changed = false;
                 int count = 0;
+                var clock = GameServices.Clock;
+                if (room > 0 && clock != null)
+                {
+                    string pots = _pots.Read(save, clock.TotalSeconds, GameServices.SecondsPerDay);
+                    if (pots != null)
+                    {
+                        changed |= _lines[count] != pots;
+                        _lines[count++] = pots;
+                    }
+                }
                 // A short-lived opportunity (or the count in hand) can share the opening note.
                 // Keep the longer-lived invitations in their usual order after it.
                 for (int pass = 0; pass < (opening ? 1 : 2); pass++)

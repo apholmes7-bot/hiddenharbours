@@ -30,6 +30,17 @@ namespace HiddenHarbours.World
             return line;
         }
 
+        public static string Overnight(IslandOpening opening, ISaveService save, double now, double wake, double day)
+        {
+            string extra = "";
+            if (GameServices.Cooking.IsCooking(opening.Stove, out var meal) && meal.ReadyAt <= wake &&
+                meal.Recipe != null && GameServices.Food.Check(meal.Recipe.OutputId, out _) == EatRefusal.None)
+                extra += "\n" + opening.Breakfast;
+            string pots = new PotNote().Read(save, now, day, detail: true);
+            if (pots != null) extra += "\n" + pots;
+            return extra;
+        }
+
         static string Goal(IslandOpening opening, ISaveService save, IFlagStore flags, int money, string nextGoal)
         {
             var sale = opening.Sale;

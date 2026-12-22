@@ -31,6 +31,8 @@ MonoBehaviour:
   PendingDialogue: {fileID: 11400000, guid: c3f82c125c08472993659b3219517dde, type: 2}
   Opening:
     Sale: {fileID: 11400000, guid: 5c44c122895e4595a5e20f55df8dabee, type: 2}
+    Stove: fixture.st_peters.ginny_cottage.stove
+    Breakfast: "Breakfast will be ready when you wake."
     BookTitle: "GINNY'S BOOK"
     Saving: "{0} put by. Another {1} for Basil's dory."
     Enough: "{0} put by. Enough for Basil's dory."

@@ -113,6 +113,8 @@ namespace HiddenHarbours.World
                     _bookTitle = opening.BookTitle;
                     entry = _book.Read(opening, GameServices.Save, flags, GameServices.Wallet.Money,
                         GameServices.Clock.DayIndex, StoryGates.TaskNote(flags)?.Replace("{cast}", KeyNames.Space));
+                    entry += BedtimeBook.Overnight(opening, GameServices.Save, GameServices.Clock.TotalSeconds,
+                        sleep.WakeSeconds, GameServices.SecondsPerDay);
                 }
             }
             if (entry == _bedtime) return;
