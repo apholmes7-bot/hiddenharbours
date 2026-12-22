@@ -91,7 +91,9 @@ jobs:
     # 2.7 min inside the cap; two PR runs the same day were cancelled at 150 inside PlayMode with
     # nothing red. 210 holds a slow run with room to spare and still stops a hang 2.5 hours short
     # of the default.
-    timeout-minutes: 210
+    # Reserve 25 setup + 90 EditMode + 5 gdb + 180 PlayMode + 30 cache, activation,
+    # checkout and reporting. A job cancellation can kill even always() uploads.
+    timeout-minutes: 330
     env:
       # The Unity Hub's editor folder. "Set up Unity" installs into it and lists from it
       # (`install-path`), and the editor cache restores and saves exactly this folder. Runner logs
@@ -275,6 +277,7 @@ jobs:
 
       - name: EditMode tests
         id: editmode
+        timeout-minutes: 90
         uses: buildalon/unity-action@2d420bea0f47fbe01377601fa3231bcf4de04f3a # v3
         with:
           log-name: editmode-tests
@@ -289,6 +292,11 @@ jobs:
         timeout-minutes: 5
         shell: bash
         run: command -v gdb >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends gdb; }
+
+      - name: Set PlayMode deadline
+        if: (success() || failure()) && steps.setup_unity.outcome == 'success'
+        id: play_clock
+        run: echo "deadline=$(date -u -d '+175 minutes' +%s)" >> "$GITHUB_OUTPUT"
 
       - name: PlayMode tests
         id: playmode
@@ -314,17 +322,19 @@ jobs:
         #     If green runs climb toward 100, raise it with the measurement, as the job cap's note does.
         #     2026-12-04: green PlayMode phases now take 86.6-89.5 min (runs 47386080244, 47405812355),
         #     so 100 was 12% over the slowest. 130 is 45% over it and sits inside the job cap of 210.
-        timeout-minutes: 130
+        # Local Null reached 134.5 min in tests alone. Allow 175 min (30% extra)
+        # then five more for the hard stop if the editor cannot run the watchdog.
+        # See docs/tooling/playmode-time-budget.md for evidence and recovery.
+        timeout-minutes: 180
         env:
+          HH_PLAYMODE_DEADLINE: ${{ steps.play_clock.outputs.deadline }}
           HH_TEST_WATCHDOG_DIR: ${{ github.workspace }}/artifacts
         uses: buildalon/unity-action@2d420bea0f47fbe01377601fa3231bcf4de04f3a # v3
         with:
           log-name: playmode-tests
           args: -batchmode -runTests -testPlatform PlayMode -testResults ${{ github.workspace }}/artifacts/playmode-results.xml
 
-      # Names the test a hung or crashed PlayMode run was in, so the red job says it without anyone reading
-      # a 1.2-million-line log. Reads the watchdog's two files (above) and, as a fallback, the last
-      # `[HangWatchdog] START` line of the Unity log. A reporter: always exits 0.
+      # Recover before upload even on a failed or timed out step. Partial XML is diagnostic only.
       - name: Name the last PlayMode test
         if: always() && steps.setup_unity.outcome == 'success' && steps.playmode.outcome != 'skipped'
         shell: bash
@@ -341,15 +351,8 @@ jobs:
           [ -n "$last" ] || last="(no test had started: the watchdog never armed, or the editor died before the first test)"
           echo "PlayMode step: $PLAYMODE"
           echo "Last PlayMode test event: $last"
-          if [ -f "$dir/playmode-hang.txt" ]; then
-            verdict=$(head -n 1 "$dir/playmode-hang.txt")
-            echo "::error title=PlayMode HANG - the watchdog ended the editor::$verdict"
-            cat "$dir/playmode-hang.txt"
-            { echo "## PlayMode HANG"; echo; echo "\`$verdict\`"; } >> "$GITHUB_STEP_SUMMARY"
-          elif [ "$PLAYMODE" != "success" ]; then
-            echo "::error title=PlayMode did not finish cleanly - last test event::$last"
-            { echo "## PlayMode did not finish cleanly"; echo; echo "Last test event: \`$last\`"; } >> "$GITHUB_STEP_SUMMARY"
-          fi
+          set -o pipefail
+          python3 tools/ci/playmode_cut.py "$dir" "$PLAYMODE" --fallback "$last" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload test results
         uses: actions/upload-artifact@v4
@@ -433,9 +436,11 @@ jobs:
           elif [ "$SETUP" = "skipped" ] || [ "$ACTIVATE" = "skipped" ]; then
             verdict "ENVIRONMENT FAULT before Unity setup — not a code failure" \
               "Checkout / LFS / cache died, so Unity setup never ran and no test ran. Re-run the job; the red step in the step list says which one."
+          elif [ -s artifacts/playmode-cut.txt ]; then
+            verdict "PlayMode CUT — see partial results and watchdog events" "$(head -n 1 artifacts/playmode-cut.txt)"
           elif [ "$EDITMODE" = "failure" ] || [ "$PLAYMODE" = "failure" ]; then
             verdict "TESTS RAN AND FAILED — read the failure summary" \
-              "The environment came up (setup and licensing green) and a test step failed (EditMode: ${EDITMODE}, PlayMode: ${PLAYMODE}). The 'Summarise test failures' step lists the failing tests — if it reports no results XML, the editor crashed mid-run rather than tests asserting."
+              "A test step failed (EditMode: ${EDITMODE}, PlayMode: ${PLAYMODE}). Check the failure summary and editor exit. Missing XML can indicate cancellation, timeout or crash."
           elif [ "$RESULTS_GATE" = "failure" ]; then
             verdict "TEST RESULTS ARE NOT VALID — read the failure summary" \
               "The results gate rejected a missing, incomplete, empty, inconsistent or unsuccessful suite result. A successful Unity exit code does not prove that a filter matched any tests."

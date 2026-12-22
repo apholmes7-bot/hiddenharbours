@@ -1,5 +1,33 @@
 # Missing PlayMode reports
 
+## Operating the revised workflow
+
+Use the **PlayMode CUT** summary and the test-results artifact. CUT means
+the report was interrupted or unavailable. Only playmode-budget.txt proves
+the soft deadline fired. A playmode-hang.txt verdict identifies the stalled
+test or gap. Otherwise compare Actions clocks and editor logs as below.
+
+* A UTC deadline set just before PlayMode gives it 175 minutes, 40.5 min
+  (30%) above the slow local suite for startup, variation and growth.
+  The existing watchdog checks it while armed. Its per-test hang check
+  takes precedence. The 180-minute step covers stalls outside play mode.
+* EditMode gets 90 minutes (previously only the job cap, 53.9 observed
+  in run 47405812355). The 330-minute job allows 25 for setup, 5 for gdb,
+  both test caps and 30 for everything else. Healthy runs pay only elapsed
+  time. A progressing PlayMode run can use 45 extra machine minutes before
+  the soft stop or 50 at the hard stop. The worst job ceiling rises by 120.
+* The watchdog closes each event in playmode-events.tsv on disk. After the
+  step, playmode_cut.py writes playmode-cut.txt and playmode-partial.xml
+  before the always() upload if the report is missing or unfinished, the
+  watchdog fired or the step was cancelled. The partial lists finished
+  cases only, fails at the root and cannot replace playmode-results.xml.
+  The full XML gate remains authoritative even for a closed but corrupt file.
+  No recovery step can guarantee upload after runner loss, job cancellation
+  or a failed artifact service. The reserve reduces exposure to that limit.
+* Keep serial execution pending the license concurrency and coverage trials
+  in [the parallel jobs proposal](ci-parallel-jobs-proposal.md). Recheck
+  step durations on Linux before the slow tail reaches 150 minutes.
+
 ## Offline diagnosis at 1542ecd629686c7fe2763b884c1c87d60bda264c
 
 The **130 minute PlayMode step** is the leading suspect in the two December
