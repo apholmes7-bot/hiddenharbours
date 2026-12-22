@@ -94,7 +94,33 @@ namespace HiddenHarbours.World
 
         // The deck lesson temporarily owns the note. Restore the live task and fold on departure.
         private string _lesson, _task;
-        private TasksNoteMode NoteMode => _lesson != null ? TasksNoteMode.Shown : TasksNoteFold.Mode;
+        readonly BedtimeBook _book = new BedtimeBook();
+        string _bedtime, _bookTitle;
+
+        void OnDay(DayStarted _) => _book.BeginDay(GameServices.Clock?.DayIndex ?? -1);
+        void OnLoad(GameLoaded _) => _book.BeginDay(-1);
+
+        void OnSleep(SleepFlowChanged sleep)
+        {
+            string entry = null;
+            if (sleep.Phase == SleepPhase.Choosing)
+            {
+                var flags = new SaveFlagStore();
+                var opening = StoryGates.FirstLive(flags)?.Opening;
+                if (opening?.Sale != null && opening.Sale.RegionId == GameServices.CurrentRegionId &&
+                    GameServices.Wallet != null && GameServices.Clock != null && GameServices.Save?.Current != null)
+                {
+                    _bookTitle = opening.BookTitle;
+                    entry = _book.Read(opening, GameServices.Save, flags, GameServices.Wallet.Money,
+                        GameServices.Clock.DayIndex, StoryGates.TaskNote(flags)?.Replace("{cast}", KeyNames.Space));
+                }
+            }
+            if (entry == _bedtime) return;
+            _bedtime = entry;
+            Show(_task);
+        }
+
+        private TasksNoteMode NoteMode => _bedtime != null || _lesson != null ? TasksNoteMode.Shown : TasksNoteFold.Mode;
 
         private Transform _passenger;
 
@@ -115,10 +141,10 @@ namespace HiddenHarbours.World
         public void Show(string text)
         {
             _task = text;
-            text = _lesson ?? text;
+            text = _bedtime ?? _lesson ?? text;
             string next = string.IsNullOrEmpty(text) ? null : text;
             if (next == _text) return;
-            if (QuestChipSignal.Calls(TasksNoteFold.Mode, _text, next)) _signal.Start(SignalSeconds);
+            if (_bedtime == null && QuestChipSignal.Calls(TasksNoteFold.Mode, _text, next)) _signal.Start(SignalSeconds);
             _text = next;
             Rebuild();
         }
@@ -177,6 +203,14 @@ namespace HiddenHarbours.World
             QuestPanelFit fit = Fit;
             _placedFor = covered;
 
+            if (_bedtime != null)
+            {
+                _noteRect.anchoredPosition = new Vector2((fit.ScreenWidthPx - _builtScreenW) / 2,
+                    (_builtScreenH - fit.ScreenHeightPx) / 2);
+                QuestNoteFootprint.Clear();
+                TasksNoteFold.SetClickTarget(default);
+                return;
+            }
             if (_drawnMode == TasksNoteMode.Chip)
             {
                 // The chip: the note's own corner, the note's own scale. It states its box like the note
@@ -204,6 +238,10 @@ namespace HiddenHarbours.World
         private void OnEnable()
         {
             EventBus.Subscribe<ArrivalLessonHint>(ShowLesson);
+            EventBus.Subscribe<DayStarted>(OnDay);
+            EventBus.Subscribe<GameLoaded>(OnLoad);
+            EventBus.Subscribe<MoneyChanged>(_book.Record);
+            EventBus.Subscribe<SleepFlowChanged>(OnSleep);
             if (_drawing && _noteRect != null) Place();
         }
 
@@ -211,6 +249,10 @@ namespace HiddenHarbours.World
         private void OnDisable()
         {
             EventBus.Unsubscribe<ArrivalLessonHint>(ShowLesson);
+            EventBus.Unsubscribe<DayStarted>(OnDay);
+            EventBus.Unsubscribe<GameLoaded>(OnLoad);
+            EventBus.Unsubscribe<MoneyChanged>(_book.Record);
+            EventBus.Unsubscribe<SleepFlowChanged>(OnSleep);
             QuestNoteFootprint.Clear();
             TasksNoteFold.SetClickTarget(default);
         }
@@ -247,6 +289,15 @@ namespace HiddenHarbours.World
 
             List<string> rows = QuestPanelLayout.Rows(_text);
             QuestPanelFit fit = QuestPanelLayout.Fit(rows.Count, HudScreen.Width, HudScreen.Height);
+            if (_bedtime != null)
+            {
+                const int bookColumns = NotebookKit.MaxCols;
+                rows.Clear();
+                foreach (string line in _bedtime.Split('\n')) rows.AddRange(NotebookLayout.Wrap(line, bookColumns));
+                int scale = Mathf.Min((HudScreen.Width - 2 * QuestPanelLayout.MarginPx) / NotebookKit.PageWidthFor(bookColumns),
+                    (HudScreen.Height / 2) / NotebookKit.PageHeightFor(rows.Count));
+                fit = new QuestPanelFit(Mathf.Clamp(scale, 1, NotebookKit.MaxScale), bookColumns, rows.Count, false);
+            }
             Fit = fit;
 
             _builtScreenW = HudScreen.Width;
@@ -275,10 +326,10 @@ namespace HiddenHarbours.World
 
             // The head letters which page this came off — the same stub the book's fore-edge shows, so
             // the note reads as torn from TASKS rather than as a second, separate thing.
-            AddText(_noteRect, NotebookContent.LabelQuests, textX, 2, textW, NotebookInk.InkFaint);
+            AddText(_noteRect, _bedtime != null ? _bookTitle : NotebookContent.LabelQuests, textX, 2, textW, NotebookInk.InkFaint);
 
             // The fold mark at the head's far end: the head is what a click folds, and this says so.
-            AddText(_noteRect, WorldStrings.TasksFoldMark, textX + textW - NotebookKit.CellWidth, 2,
+            if (_bedtime == null) AddText(_noteRect, WorldStrings.TasksFoldMark, textX + textW - NotebookKit.CellWidth, 2,
                     NotebookKit.CellWidth, NotebookInk.InkFaint);
 
             for (int r = 0; r < fit.Lines; r++)
@@ -294,7 +345,7 @@ namespace HiddenHarbours.World
 
                 // The current-step arrow, on the first line only: one note, one step, and that arrow is
                 // what says "this is the live one" everywhere else in the book.
-                if (r == 0)
+                if (r == 0 && _bedtime == null)
                 {
                     AddPiece(_noteRect, "Current", _currentMark, NotebookKit.PadL + 2, rowY, 8, 8,
                              NotebookInk.Gold);

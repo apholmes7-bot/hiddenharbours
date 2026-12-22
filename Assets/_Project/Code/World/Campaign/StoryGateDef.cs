@@ -13,10 +13,13 @@ namespace HiddenHarbours.World
         public struct Job
         {
             public SupplyGiftDef Gift;
+            public string NextJob;
             [TextArea] public string AskLine;
             [TextArea] public string WorkLine;
         }
 
+        public SlipBoatSaleDef Sale;
+        public string Saving, Enough, Launch, InOut, BookTitle;
         public string ShellfishLicenceId;
         [TextArea] public string ShellfishLine, DigLine, SellLine, CodLine, RodLine, BuyLine;
         public SupplyRunDef Run;
