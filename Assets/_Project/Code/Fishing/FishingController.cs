@@ -250,6 +250,44 @@ namespace HiddenHarbours.Fishing
             return null;
         }
 
+        private bool _byWater;
+        private float _probeIn;
+        private bool _taughtTake;
+        private bool _taughtFight;
+
+        internal void CheckShorePrompt(float dt, bool live)
+        {
+            if (_phase != FishingPhase.Idle) return;
+            if (!live || PlayerStorey.Indoors) { _byWater = false; return; }
+            ShoreSpotDef spot = LocalShore();
+            if (spot == null || GameServices.TidalTerrain == null || GameServices.Environment == null) return;
+            _probeIn -= dt;
+            if (_probeIn > 0f) return;
+            _probeIn = spot.PromptIntervalSeconds;
+            if (ShoreCatchHandOver.TryGetCatchHands(out var hands) && hands.TryPeekHand(out _)) return;
+
+            CaptureRod();
+            float reach = _rod.CastMetres * spot.ReachFraction;
+            bool wet = false;
+            const int bearings = 8;
+            for (int i = 0; i < bearings; i++)
+            {
+                Vector2 ray = Quaternion.Euler(0f, 0f, i * (360f / bearings)) * Vector2.up;
+                if (IsWaterAt(AnglerPosition + ray * reach)) { wet = true; break; }
+            }
+            if (wet && !_byWater)
+            {
+                EventBus.Publish(new DevNotice(FishingStrings.ShoreCast));
+                foreach (string id in spot.SpeciesIds)
+                    if (UnlicensedCatch.MustRelease(id, _licenses))
+                    {
+                        EventBus.Publish(new DevNotice(FishingStrings.ShorePaper));
+                        break;
+                    }
+            }
+            _byWater = wet;
+        }
+
         private IHold LandingHold => _shoreCast != null ? ShoreCatchHandOver.CarriedHold() : _hold;
 
         private void Awake()
@@ -623,7 +661,12 @@ namespace HiddenHarbours.Fishing
         private void BeginWaiting()
         {
             _phaseTimer = RandomBiteDelay();
-            if (_shoreCast != null) _phaseTimer *= _shoreCast.WaitMultiplier;
+            if (_shoreCast != null)
+            {
+                _phaseTimer *= _shoreCast.WaitMultiplier;
+                if (!_taughtTake) EventBus.Publish(new DevNotice(FishingStrings.ShoreTake));
+                _taughtTake = true;
+            }
             // A fresh cast starts with a dead rod: the working has to be earned again, so the flick's
             // own sweep can't be mistaken for the first few strokes of a jig.
             _jig.Reset();
@@ -791,6 +834,11 @@ namespace HiddenHarbours.Fishing
         /// snaps a line), whatever a stray Def says.</summary>
         private void BeginFight()
         {
+            if (_shoreCast != null && !_taughtFight)
+            {
+                EventBus.Publish(new DevNotice(FishingStrings.ShoreFight));
+                _taughtFight = true;
+            }
             bool tend = FishFightTuning.IsHandGathered(_pendingFish.Category);
             _fightEarnsSkill = !tend;
             _fightDifficulty01 = _pendingFish.RodFight != null

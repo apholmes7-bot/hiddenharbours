@@ -23,6 +23,7 @@ MonoBehaviour:
   - fish.rainbow_smelt
   BiteChance01: 0.7
   PlayerShore: 1
+  PromptIntervalSeconds: 0.35
   ReachFraction: 0.5
   WaitMultiplier: 4
   SlackPenalty: 0.1

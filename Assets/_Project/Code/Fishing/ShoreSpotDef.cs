@@ -40,6 +40,7 @@ namespace HiddenHarbours.Fishing
         [Range(0f, 1f)] public float NightPenalty;
         [Range(0f, 1f)] public float RoughPenalty;
         public Vector2 DaylightHours;
+        [Min(0.1f)] public float PromptIntervalSeconds;
 
         public float PlayerBiteChance(in CatchContext context, float seaState)
         {
