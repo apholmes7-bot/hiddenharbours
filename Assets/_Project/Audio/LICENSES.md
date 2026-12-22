@@ -213,11 +213,9 @@ clip-set byte ceiling above does not count it. It is listed here because it is r
 | # | File | Def | Source | Original file | Author | Licence | Received | Changed |
 |---|---|---|---|---|---|---|---|---|
 | M1 | `Music/TavernWaltz/tavern_waltz_loop.wav` | `music.tavern_waltz` (`Resources/VenueMusic/TavernWaltz.asset`) | **Original, made for the project**: the tavern waltz, music pack 01, final delivery. D major, 66 bpm, 3/4, a 16-bar game loop (48 beats) with its instrument releases and room already wrapped into the head. Rendered from Ableton Live stock library instruments and samples only (all 63 samples are stock library sounds; no third-party packs), stated 2026-12-13. **Stand-in**: a band arrangement with the same notes and the same length replaces it later (swap the clip on the Def). | `Game-loop.wav` (stereo, 48 kHz, 24-bit PCM, 2,094,545 frames = 43.636354 s, peak about −2.9 dBFS) | the project | Original composition made for this project. Rendered mixes of stock library content may be distributed as part of a musical work. | 2026-12-12 | **None.** Byte-for-byte the delivered file (12,567,314 bytes, 11.99 MiB). Imported Streaming, Vorbis quality 0.7, sample rate preserved; the whole clip loops with no crossfade. |
-| M2 | `Music/TavernWaltz/tavern_waltz_band_loop.wav` | `music.tavern_waltz` (`Resources/VenueMusic/TavernWaltz.asset`), **the clip the game plays** | **Original, made for the project**: the tavern waltz, band version for the in-game tavern, music pack 01. Same tune, notes and length as M1, voiced for the five players seen on the tavern stage (Rose's fiddle, Eileen's tin whistle, Basil's accordion, Junior's guitar, Aunt Ginny's bodhran; the whistle part was off the stage from 2026-12-14 and is back from 2026-12-15) over M1's unmodified upright-bass stem, in a shared wooden room. D major, 66 bpm, 3/4, a 16-bar loop (48 beats); frame 0 is the first downbeat (source bar 21, A2), loop bar 9 (source bar 13, B) starts at frame 1,047,273. Instrument models synthesized locally for this piece; the bass stem is M1's. M1 stays in the project as the score for the recorded video. | `Band-loop.wav` (stereo, 48 kHz, 24-bit PCM, 2,094,545 frames = 43.636354 s, −17.17 LUFS, −2.81 dBTP) | the project | Original composition made for this project. | 2026-12-13 | **None.** Byte-for-byte the delivered file (12,567,314 bytes, SHA-256 `8748a188…763a8049`). Imported exactly as M1: Streaming, Vorbis quality 0.7, sample rate preserved, not forced to mono; the whole clip loops with no crossfade. |
+| M2 | `Music/TavernWaltz/tavern_waltz_band_loop.wav` | `music.tavern_waltz` (`Resources/VenueMusic/TavernWaltz.asset`), **the clip the game plays** | **Original, made for the project**: the tavern waltz, band version for the in-game tavern, music pack 01. Same tune, notes and length as M1, voiced for the five players seen on the tavern stage (Rose's fiddle, Eileen's tin whistle, Basil's accordion, Junior's guitar, Aunt Ginny's bodhran; the whistle part was off the stage from 2026-12-14 and is back from 2026-12-15) over M1's unmodified upright-bass stem, in a shared wooden room. D major, 66 bpm, 3/4, a 16-bar loop (48 beats); frame 0 is the first downbeat (source bar 21, A2), loop bar 9 (source bar 13, B) starts at frame 1,047,273. Instrument models synthesized locally for this piece; the bass stem is M1's. M1 stays in the project as the score for the recorded video. | `Band-loop.wav` (stereo, 48 kHz, 24-bit PCM, 2,094,545 frames = 43.636354 s, −17.17 LUFS, −2.81 dBTP) | the project | Original composition made for this project. | 2026-12-13 | Converted to 16-bit PCM. Delivery (12,567,314 bytes, SHA-256 `8748a188…763a8049`). Imported exactly as M1: Streaming, Vorbis quality 0.7, sample rate preserved, not forced to mono; the whole clip loops with no crossfade. |
 
-**Size.** Each loop is 11.99 MiB of 24-bit stereo PCM, about twice the clip set's per-PR 6 MiB ceiling on
-its own. Each is committed as delivered so its frame count is exact; Unity ships it Vorbis-compressed and
-streamed, so the build carries far less than the repository does.
+**Size.** The original waltz (M1) is 11.99 MiB. The band loop (M2) is 7.99 MiB. Unity streams the band loop as Vorbis.
 
 ## Region themes (not a clip-set slot)
 
@@ -227,16 +225,15 @@ count them.
 
 | # | File | Def | Source | Original file | Author | Licence | Received | Changed |
 |---|---|---|---|---|---|---|---|---|
-| R1 | `Music/RegionThemes/StPetersVillage/st_peters_village_dawn.wav` | `music.st_peters_village` (`Resources/RegionMusic/StPetersVillage.asset`), dawn | **Original, made for the project**: the St Peters village theme, music pack 02, village master. D major, 76 bpm, 4/4, a 40-bar loop; frame 0 is the first downbeat. Dawn mix: bed + melody. Rendered from Ableton Live 12 Core Library instruments and samples only; no third-party samples or loops (stated in the delivery's readme). | `Mixes/dawn.wav` (stereo, 48 kHz, 24-bit PCM, 6,063,158 frames = 126.315792 s, −21.38 LUFS, −9.83 dBTP) | the project | Original composition made for this project. | 2026-12-13 | **None.** Byte-for-byte the delivered file (36,378,992 bytes, SHA-256 `22dfe366…88e45fc6` as listed in the delivery's SHA256SUMS). Imported Streaming, Vorbis quality 0.7, sample rate preserved, not forced to mono, not normalised; the whole clip loops with no crossfade. |
-| R2 | `Music/RegionThemes/StPetersVillage/st_peters_village_day.wav` | as R1, day | As R1. Day mix: bed + harmony + melody + pulse + light (the only mix with the upright bass and hand drum). | `Mixes/day.wav` (as R1, −19.83 LUFS, −5.98 dBTP) | the project | As R1. | 2026-12-13 | **None.** Byte-for-byte (SHA-256 `39722424…95230143`). Imported as R1. |
-| R3 | `Music/RegionThemes/StPetersVillage/st_peters_village_dusk.wav` | as R1, dusk | As R1. Dusk mix: bed + harmony + melody. | `Mixes/dusk.wav` (as R1, −20.01 LUFS, −6.43 dBTP) | the project | As R1. | 2026-12-13 | **None.** Byte-for-byte (SHA-256 `0317686c…bf17d9a14`). Imported as R1. |
-| R4 | `Music/RegionThemes/StPetersVillage/st_peters_village_night.wav` | as R1, night | As R1. Night mix: bed + the sparse night guitar. | `Mixes/night.wav` (as R1, −23.83 LUFS, −11.47 dBTP) | the project | As R1. | 2026-12-13 | **None.** Byte-for-byte (SHA-256 `704ddbc3…793e2f56`). Imported as R1. |
+| R1 | `Music/RegionThemes/StPetersVillage/st_peters_village_dawn.wav` | `music.st_peters_village` (`Resources/RegionMusic/StPetersVillage.asset`), dawn | **Original, made for the project**: the St Peters village theme, music pack 02, village master. D major, 76 bpm, 4/4, a 40-bar loop; frame 0 is the first downbeat. Dawn mix: bed + melody. Rendered from Ableton Live 12 Core Library instruments and samples only; no third-party samples or loops (stated in the delivery's readme). | `Mixes/dawn.wav` (stereo, 48 kHz, 24-bit PCM, 6,063,158 frames = 126.315792 s, −21.38 LUFS, −9.83 dBTP) | the project | Original composition made for this project. | 2026-12-13 | Converted to 16-bit PCM. Delivery (36,378,992 bytes, SHA-256 `22dfe366…88e45fc6` as listed in the delivery's SHA256SUMS). Imported Streaming, Vorbis quality 0.7, sample rate preserved, not forced to mono, not normalised; the whole clip loops with no crossfade. |
+| R2 | `Music/RegionThemes/StPetersVillage/st_peters_village_day.wav` | as R1, day | As R1. Day mix: bed + harmony + melody + pulse + light (the only mix with the upright bass and hand drum). | `Mixes/day.wav` (as R1, −19.83 LUFS, −5.98 dBTP) | the project | As R1. | 2026-12-13 | Converted to 16-bit PCM. Delivery (SHA-256 `39722424…95230143`). Imported as R1. |
+| R3 | `Music/RegionThemes/StPetersVillage/st_peters_village_dusk.wav` | as R1, dusk | As R1. Dusk mix: bed + harmony + melody. | `Mixes/dusk.wav` (as R1, −20.01 LUFS, −6.43 dBTP) | the project | As R1. | 2026-12-13 | Converted to 16-bit PCM. Delivery (SHA-256 `0317686c…bf17d9a14`). Imported as R1. |
+| R4 | `Music/RegionThemes/StPetersVillage/st_peters_village_night.wav` | as R1, night | As R1. Night mix: bed + the sparse night guitar. | `Mixes/night.wav` (as R1, −23.83 LUFS, −11.47 dBTP) | the project | As R1. | 2026-12-13 | Converted to 16-bit PCM. Delivery (SHA-256 `704ddbc3…793e2f56`). Imported as R1. |
 
 `st_peters_village.cue-points.json` beside the mixes is the delivery's `Cue-points.json`, unchanged: the bar-line
 frames on the def come from it (`Hidden Harbours/Audio/Rebuild St Peters village theme def`).
 
-**Size.** Each mix is 34.69 MiB of 24-bit stereo PCM (138.8 MiB for the four), committed as delivered so the
-frame count is exact. The game streams one mix at a time (two for a moment at a bar-line change).
+**Size.** Each 16-bit mix is 23.13 MiB (92.52 MiB for the four). The game streams one mix at a time (two for a moment at a bar-line change).
 
 ## The rest of the score (not a clip-set slot)
 
@@ -245,13 +242,13 @@ mixes live on a `ScoreThemeDef` (the stingers on the `StingerSetDef`) under `Res
 region themes, the clip-set byte ceiling does not count them. All rows: **original, made for the project**,
 rendered from Ableton Live 12 Core Library instruments and samples and the approved St Peters village master
 only; no third-party samples or loops (stated in each piece's delivery readme). Author: the project. Licence:
-original composition made for this project. Received 2026-12-14. Every file is **byte-for-byte the delivered
-mix** (`<piece>/Delivery/Final/Mixes/<name>.wav`; the SHA-256 below was checked against the delivered file after the copy),
-stereo, 48 kHz, 24-bit PCM, renamed only to carry the piece in the name. Loops start at frame 0 and repeat
+original composition made for this project. Received 2026-12-14. The delivered mixes were stereo, 48 kHz, 24-bit PCM
+(`<piece>/Delivery/Final/Mixes/<name>.wav`). The short hashes identify those deliveries. Only S5 stays
+at 24 bits. The game uses 16-bit copies of the other sixteen mixes. Loops start at frame 0 and repeat
 whole with no crossfade. Imported Vorbis quality 0.7, sample rate preserved, not forced to mono, not
 normalised: Streaming for the loops, compressed in memory and preloaded for the stingers.
 
-| # | File | Def | Piece and mix | Frames | SHA-256 |
+| # | File | Def | Piece and mix | Frames | Delivery SHA-256 |
 |---|---|---|---|---|---|
 | S1 | `Music/Score/Sea/sea_calm.wav` | `music.sea` (`Resources/ScoreMusic/Sea.asset`), calm | B Soundings, 6/8 at dotted quarter 76, 32 bars. Calm: bed + flute call. | 2,425,263 | `360dd24e…42fb328f` |
 | S2 | `Music/Score/Sea/sea_breeze.wav` | as S1, breeze | As S1. Breeze: calm + motion + second melody. | 2,425,263 | `76bd7027…7cd72da2` |
@@ -274,9 +271,41 @@ normalised: Streaming for the loops, compressed in memory and preloaded for the 
 Each piece's folder also holds the delivery's `Cue-points.json`, unchanged, renamed `<piece>.cue-points.json`:
 the defs' bar-line frames come from it (`Hidden Harbours/Audio/Rebuild score defs`).
 
-**Size.** 196,711,114 bytes (187.6 MiB) of PCM for the seventeen files. The game streams one loop at a time
+**Size.** 138,887,182 bytes (132.5 MiB) of PCM for the seventeen files. The game streams one loop at a time
 (two around a bar-line change or a hand-over, up to two of the sea's three while its mixes cross), and holds the
 six stingers compressed in memory.
+
+### Music conversion and file verification
+
+Commit `0d09311701cc` reduced 21 WAV files from 24-bit to 16-bit PCM with triangular dither.
+The band waltz, four village mixes and sixteen in-game score files kept their original stereo
+channels, 48 kHz rate and frame counts. The largest absolute sample difference in each pair
+was below 1.5 steps on a 16-bit scale. M1 and S5 remain the original 24-bit files.
+
+| Row | Original 24-bit delivery SHA-256 | Current 16-bit WAV SHA-256 |
+| --- | --- | --- |
+| M2 | `8748a188988c887bc44e79287ce4167f2a7fbc181bac5c588073d8ee763a8049` | `2d4ff2ffb0982c7e1d9de0370e9dd670023f796223899bbc476493c94de05bf3` |
+| R1 | `22dfe366df0a543f9b56be536af4db987c195a7f531811982006bde488e45fc6` | `e0d544cd19c74ff852ecdbd49f8708ab7636b13309dc87f88842d92e10ebf32c` |
+| R2 | `3972242465d8e41c5e90ea85f314b166db3115472e1736039554513d95230143` | `3835a272ace549f14e1d0003beb5409472919708f46188602781f3d7fc451ac9` |
+| R3 | `0317686cc6a74bb71ce8f0d848a46306db72f5240eeda1405f0038bbf17d9a14` | `754efe6149e4a321382e78f4a2c61288d9b892ab16cc19ed38c72164a5b9f381` |
+| R4 | `704ddbc3f243946604644c7c9e78dc43bf61af21d9819b513bbc2d52793e2f56` | `e0c82429b9f0ee70866dc2cb5c31f084b715a435aca0ddd4231acf616ca2bbf5` |
+| S1 | `360dd24ee0979afd48ba253b3ddc4f3d56b0d0c96648fa1e4e47925f42fb328f` | `c2858f759fff183f2c2442f38c272e3711a9c3eef614be025b3f997c38140688` |
+| S2 | `76bd7027a3b487941a700b1a0ac97bd99c34b234f87c78139a04bc447cd72da2` | `c97b1d3315627d1a9048df4fd2c0fe5a216ee7b48d3b2385c4298a9de8d07ad9` |
+| S3 | `a0e7e9609caf1e262b6d403dff556d8592e883a1158e2f40252633b0018ecbef` | `57dedb54c82d453eb5c11776e3dabdfa96015a65c6631dd4541230db1ab8d8e0` |
+| S4 | `607b7195163bb39cbd36de5393713a46e77dec6e65a3b8658752d80fd1bc0d2a` | `63b8e6ee4b0a3dc0a1222033e5056d1f18195f4011eef279197bbb2fa5d97c20` |
+| S6 | `efa4bff7164927e87951e5fe57f82556e0ad488b87f13461958c8bac83343bd8` | `029df062e46c8da05becf8957bebb3f9a169e58af621e9bca7030dff08c5b3fe` |
+| S7 | `316ce7881e5753da8289306ceeda880333c75aac31cf4156a5e490679e388980` | `498789b37ac9f075f4cee45a559eadfb4629643d23973653a10dd52952916fcb` |
+| S8 | `d7ced6c23853da6ebbc01f1ba3bde9252aee236ce3511c0159160c7ded6fd5cd` | `be40526985a5b583117a451cf41923b61cf8670b7238d58576a6bef79c7b6839` |
+| S9 | `313fa04b9d86acdfb08d13d002b042171f2575dada1caaf1b86ef8da9b187fbe` | `6d40564848082a1eca1e26d7a6e0b6f80aa9a47db1bc6b244c591ff3741f478f` |
+| S10 | `27704d73ccfc48b98f2c57b917b231197167e49f4c3d6d0140007e4987ce2e1e` | `c289d90e55052c0bb0d41f5f83f96c82201b9cb7008ca9930c98509c655aa7f0` |
+| S11 | `c9b2790fad134546a180d163afa7d974f91b6de3620200bab71e902f5fa39913` | `216e9ff793b8784ea6dea1fd3da50914b3da257200b6e74c51321632612e605f` |
+| S12 | `cc2639f1d4f7aa82b1b3c25d579cd77d8febc821570fb8f58cc3d4094285715e` | `0016c71f624595ba6948379cf5fd3a8f2e384e85a9f99c3d871095686eeb7c33` |
+| S13 | `07e4e6cb55933c9a74b2d1a1ce6064dc1555470bfa163e854a8696088b3f4412` | `2dfea59887dd87556eab1f37037cddff38ec028a3e01b9528224e891da63d015` |
+| S14 | `f5dbc4480783adb94462c1158b711ecf71a370a0b52dd47e5f059752f725eb7a` | `6bb8989ead9ae72ce28638acead855305f735c120b3a4bde3df9574e0ed56681` |
+| S15 | `8ab4aad55d899e17ea47775c3698760ce0c907b2ab538dcc868565f6ef1415d9` | `3c464d23090d0d0ebcdb40f72b61593e9af0cafd2eda2d90819b0de780aac70f` |
+| S16 | `e1562c83458eb684cfc25bb5146dc9046ae598d5c654d6c35323df284cdfae7f` | `e1850bcc3ed70cfc4f64585388269743bc7e2e8ed686140086b07171697e14d5` |
+| S17 | `fafbaf5f618dacd37daa9158f450a839301d8710127361ea46c13a207830a182` | `7cfa7dfa4e58b0253af1c6af92b1ba7df4d21de7d97246426b680dfcf112a034` |
+
 ## Slots deliberately left empty
 
 An empty slot is honest; a wrong licence is not. The first two keep the procedural placeholder from
