@@ -155,7 +155,8 @@ namespace HiddenHarbours.World
             IslandOpening opening = gate.Opening;
             if (opening?.Run == null) return GateNote();
             OnboardingFacts facts = Facts();
-            string line = opening.Next(in facts, GameServices.Save?.Current, FlagStore, CarryingShellfish()) ?? GateNote();
+            string line = opening.Next(in facts, GameServices.Save?.Current, FlagStore,
+                InteractActorProbe.Current.HasShellfish) ?? GateNote();
             if (line != _template)
             {
                 _template = line;
@@ -163,26 +164,6 @@ namespace HiddenHarbours.World
                                  .Replace("{cast}", KeyNames.Space);
             }
             return _expanded;
-        }
-
-        // A lesson or shore fish can set LandedCatch long before the first dig.
-        // Check the same three places the island counter can buy from.
-        private static bool CarryingShellfish()
-        {
-            var hands = GameServices.Hands;
-            return (hands is ICatchHands loose && loose.TryPeekHand(out var item)
-                    && item.Category == FishCategory.Shellfish)
-                || HasShellfish(CarriedItem.Held(hands, HandLoad.Container) as IHold)
-                || HasShellfish(GameServices.PlayerHold);
-        }
-
-        private static bool HasShellfish(IHold hold)
-        {
-            var items = hold?.Items;
-            if (items == null) return false;
-            for (int i = 0; i < items.Count; i++)
-                if (items[i].Category == FishCategory.Shellfish) return true;
-            return false;
         }
 
         // ---- signals ------------------------------------------------------------------------
