@@ -88,6 +88,14 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (!roster.Contains(hull)) roster.Add(hull);
                 field.SetValue(picker, roster.ToArray());
             }
+            // The head only accepts small boats. Start the real picker in open
+            // water so an eight-heading sweep can turn clear of the pier.
+            var boat = picker.GetComponent<BoatController>();
+            var head = boat.Berths.At("region.st_peters", HiddenHarbours.App.Editor.StPetersBuilder.DoryMooredPos);
+            Assert.IsNotNull(head);
+            boat.transform.position = head.Roads;
+            Physics2D.SyncTransforms();
+            Assert.IsFalse(boat.Berths.IntersectsDeck(head.RegionId, boat.transform, hull));
             bool found = false;
             for (int i = 0; i < picker.RosterCount; i++)
             {
@@ -96,9 +104,9 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Assert.IsTrue(found, "Actual scene roster contains " + file);
             yield return null;
-            var boat = picker.GetComponent<BoatController>();
+            Assert.AreSame(hull, boat.Hull);
             RepairLedger.MarkRepaired(GameServices.Save?.Current, hull.Id);
-            // Setup boards her dry-shod from the scene's dock. Since 2026-11-13 a hull this tall is
+            // Setup emulates a dry-shod boarding. Since 2026-11-13 a hull this tall is
             // climbed from the WATER only at her ladder (BoardingRuleMath); this test is about the helm,
             // not that rule (BoardingRuleTests owns it), so the teleport is pinned as the dockside
             // boarding it stands for instead of inheriting whatever water band the last tick read.
