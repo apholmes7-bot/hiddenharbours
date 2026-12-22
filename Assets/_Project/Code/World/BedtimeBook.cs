@@ -32,7 +32,9 @@ namespace HiddenHarbours.World
 
         public static string Overnight(IslandOpening opening, ISaveService save, double now, double wake, double day)
         {
-            string extra = "";
+            double? low = GameServices.NextLow?.Invoke(now);
+            string extra = low.HasValue
+                ? "\n" + string.Format(opening.LowWater, PotNote.Stamp(low.Value, day)) : "";
             if (GameServices.Cooking.IsCooking(opening.Stove, out var meal) && meal.ReadyAt <= wake &&
                 meal.Recipe != null && GameServices.Food.Check(meal.Recipe.OutputId, out _) == EatRefusal.None)
                 extra += "\n" + opening.Breakfast;
