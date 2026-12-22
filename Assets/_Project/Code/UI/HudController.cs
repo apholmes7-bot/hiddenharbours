@@ -806,6 +806,7 @@ namespace HiddenHarbours.UI
                                              System.StringComparison.Ordinal)) return;
 
             _captured = e.Captured;
+            if (_couplingLabel != null) _couplingLabel.text = e.Instruction ?? HudStrings.TrailerCaptured;
             _captureVehicleId = e.Captured ? e.VehicleId : null;
             ApplyCouplingNotice();
         }

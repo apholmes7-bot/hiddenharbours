@@ -17,6 +17,8 @@ namespace HiddenHarbours.Vehicles
         readonly IActorServices _actors = new SinglePlayerActorServices();
         VehicleDef Def => _truck.Vehicle;
         public int Count => _item == null ? 0 : 1;
+        // Count is the hand-loaded item count. A pallet or pending restore also occupies the bed.
+        public bool IsEmpty => Count == 0 && Pallet == null && _waiting == null;
         public string Id => _key;
         public string VerbLabel => Count == 0 ? "Load cargo" : "Unload cargo";
         public Vector2 WorldPosition => transform.TransformPoint(0, Def.Mesh.ColliderMinMeters.y, 0);
@@ -73,7 +75,7 @@ namespace HiddenHarbours.Vehicles
         {
             spot = Def.CargoSpot;
             if (!Parked) return DeckSetDownRefusal.NoDeck;
-            return Count == 0 && Pallet == null && _waiting == null ? DeckSetDownRefusal.None : DeckSetDownRefusal.DeckFull;
+            return IsEmpty ? DeckSetDownRefusal.None : DeckSetDownRefusal.DeckFull;
         }
 
         public DeckSetDownRefusal TryPlace(IDeckSetDownItem item, Vector3 feet, float bearing, Transform home)

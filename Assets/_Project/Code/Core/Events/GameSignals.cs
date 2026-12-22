@@ -235,10 +235,12 @@ namespace HiddenHarbours.Core
         /// <summary>True when a pin is in the slot and the release handle would couple her.</summary>
         public readonly bool Captured;
 
-        public TrailerCaptureChanged(string vehicleId, string trailerMeshId, bool captured)
+        public readonly string Instruction;
+        public TrailerCaptureChanged(string vehicleId, string trailerMeshId, bool captured, string instruction = null)
         {
             VehicleId = vehicleId;
             TrailerMeshId = trailerMeshId;
+            Instruction = instruction;
             Captured = captured;
         }
     }
