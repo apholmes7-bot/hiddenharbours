@@ -413,6 +413,28 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TavernHoldsForThreeWalkersASecondApart()
+        {
+            using var rig = new Rig();
+            var walker = rig.Walker(0f);
+            rig.Wait(1f);
+            for (int gap = 0; gap < 2; gap++)
+            {
+                walker.transform.position = rig.Out(40f);
+                for (int frame = 0; frame < 60; frame++)
+                {
+                    rig.Door.Tick(Dt);
+                    Assert.AreEqual(1f, rig.Door.Openness, "the leaf dipped between walkers");
+                }
+                walker = rig.Walker(0f);
+                rig.Door.Tick(Dt);
+            }
+            walker.transform.position = rig.Out(40f);
+            rig.Wait(3f);
+            Assert.AreEqual(0f, rig.Door.Openness);
+        }
+
+        [Test]
         public void TheLightThroughIt_IsOnOnlyWhileItIsOpen()
         {
             using var rig = new Rig();
@@ -425,6 +447,8 @@ namespace HiddenHarbours.Tests.EditMode
             rig.Door.Tick(Dt);
             Assert.That(spill.activeSelf, Is.False, "dark while shut");
             VillagerRoutine v = rig.Walker(0f);
+            rig.Door.Tick(Dt);
+            Assert.IsTrue(spill.activeSelf, "light spills from the first motion");
             rig.Wait(1f);
             Assert.That(spill.activeSelf, Is.True, "on while open");
             v.transform.position = rig.Out(40f);

@@ -20,6 +20,38 @@ namespace HiddenHarbours.Tests.EditMode
     /// </summary>
     public class RowingHandsOnOarsTests
     {
+        [TestCase("lionel_cormier", "danceLead")]
+        [TestCase("bernadette_pitre", "danceFollow")]
+        public void PlantedAnkleHoldsItsGroundAcrossTranslationAndTurn(string id, string key)
+        {
+            var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(
+                $"Assets/_Project/Data/Characters/SkinNext/{id}_rig12.asset");
+            Assert.IsNotNull(skin, id);
+            Assert.IsTrue(skin.TryGetClip(key, out var clip), key);
+            var world = new Matrix4x4[skin.Bones.Length];
+            var solver = new RowingPoseSolver(skin.Bones);
+            var plant = new RowingPoseSolver.FootPlant();
+            Vector2 start = default;
+            for (int i = 0; i < 7; ++i)
+            {
+                CharacterSkinPose.ComposeWorld(clip, 0, skin.Bones, world);
+                Vector2 root = Vector2.right * (i * .01f);
+                var yaw = Quaternion.AngleAxis(i * 2, Vector3.forward);
+                solver.PlantStep(world, root, yaw, 0, ref plant);
+                Assert.IsTrue(plant.Active);
+                var ankle = world[plant.Left ? solver.FootLeft : solver.FootRight];
+                Vector2 point = root + (Vector2)(yaw * ankle.MultiplyPoint3x4(Vector3.zero));
+                if (i == 0) start = point;
+                Assert.Less(Vector2.Distance(start, point), .001f);
+            }
+            // A transfer must release the old support even if that ankle is
+            // still slightly lower in the sampled balance clip.
+            bool first = plant.Left;
+            CharacterSkinPose.ComposeWorld(clip, 0, skin.Bones, world);
+            solver.PlantStep(world, Vector2.zero, Quaternion.identity, 1, ref plant);
+            Assert.AreNotEqual(first, plant.Left);
+        }
+
         private const string SkinFolder = "Assets/_Project/Data/Characters/Skin";
         private const string DoryVisualPath = "Assets/_Project/Data/Boats/Visuals/DoryIso.asset";
 

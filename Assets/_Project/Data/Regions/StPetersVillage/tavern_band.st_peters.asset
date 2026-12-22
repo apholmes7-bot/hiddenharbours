@@ -40,6 +40,10 @@ MonoBehaviour:
     TurnPace: 2.5
     EaseSeconds: 4
     ClearanceMetres: 0.25
+    DownbeatDrive: 0.62
+    RisePixels: 1.5
+    FollowBeats: 0.08
+    SwayMetres: 0.055
   Players:
   - {fileID: 11400000, guid: d967cb7587cf46738b106d1bfed86ec9, type: 2}
   - {fileID: 11400000, guid: ea9d249e4bee47fd955f6bb77c1f3237, type: 2}

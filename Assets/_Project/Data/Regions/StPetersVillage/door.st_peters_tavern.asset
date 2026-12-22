@@ -31,9 +31,9 @@ MonoBehaviour:
   SweepAcrossMetres: 0.8
   OpenSeconds: 0.45
   FastestOpenSeconds: 0.1
-  LingerSeconds: 0.6
+  LingerSeconds: 1.25
   CloseSeconds: 0.45
   LeastArrivalSeconds: 0.05
-  SpillFromOpen: 0.25
+  SpillFromOpen: 0
   GlowUnevenness: 0
   Why: The Dory & Lantern's front door: swings in as someone comes up the step, shuts a moment after the last one is clear; never on anyone, never in the way of the walk.

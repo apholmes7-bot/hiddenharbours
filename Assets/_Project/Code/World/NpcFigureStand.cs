@@ -228,6 +228,7 @@ namespace HiddenHarbours.World
         /// is the station's turned by it while she is free.</summary>
         private void LateUpdate()
         {
+            _danceActive = false;
             if (_character == null) return;
             if (_anglerAttached && Sample() == AnglerStatus.InSession && _beat.ShowCatchTurn01 > 0f)
             {
@@ -237,10 +238,39 @@ namespace HiddenHarbours.World
             if (!TryAtStation(out NpcActivityDef doing, out float stationHeading, out bool free) || !free) return;
             if (doing is NpcStandingActivityDef standing && standing.TurnDegrees > 0f)
                 _character.HoldHeading(standing.FacingDegrees(stationHeading, _keyHash));
-            else if (doing is NpcDanceActivityDef)
-                _character.HoldHeading(Mathf.Repeat(_routine.Pose.HeadingDegrees, 360f)); // the way round the floor
+            else if (doing is NpcDanceActivityDef dancer)
+                Dance(dancer);
             else if (doing is NpcBeatLoopActivityDef part)
                 _character.HoldHeading(Mathf.Repeat(part.FacingDegrees, 360f)); // the band and the floor face the room
+        }
+
+        private Vector2 _danceStep;
+        private bool _danceActive;
+
+        private void Dance(NpcDanceActivityDef dancer)
+        {
+            float facing = _routine.Pose.HeadingDegrees;
+            _character.HoldHeading(facing);
+            var band = dancer.Band;
+            var clock = GameServices.Clock;
+            if (!band || !band.Circuit.IsSet || clock == null || !band.PlaysAt(clock.HourOfDay)) return;
+            var c = band.Circuit;
+            float sph = GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay;
+            double lap = DanceCircuitMath.LapSeconds(c, band, sph);
+            if (!(lap > 0)) return;
+            double since = RoutineSchedule.ElapsedHours(clock.HourOfDay, band.PlaysFromHour) * (double)sph;
+            NpcChoreographyActivityDef.Window(_routine.Today, _routine.Pose.BlockIndex, clock.HourOfDay, sph,
+                out double arrived, out double window);
+            float ease = DanceCircuitMath.Ease(since, c.EaseSeconds)
+                * DanceCircuitMath.Ease(DanceCircuitMath.EveningSeconds(band, sph) - since, c.EaseSeconds)
+                * DanceCircuitMath.Ease(arrived, c.EaseSeconds) * DanceCircuitMath.Ease(window - arrived, c.EaseSeconds);
+            if (!(ease > 0)) return;
+            double phase = dancer.LoopPhase(MusicClocks.Current, clock.FlowSeconds);
+            DanceCircuitMath.Phrase(c, dancer.LapStart01 + since / lap, lap, band.LoopSeconds,
+                phase, dancer.Role, out var step, out float heading);
+            _danceStep = step * ease;
+            _danceActive = true;
+            _character.HoldHeading(Mathf.Repeat(Mathf.LerpAngle(facing, heading, ease), 360f));
         }
 
         /// <inheritdoc/>
@@ -252,6 +282,7 @@ namespace HiddenHarbours.World
                 if (doing is NpcBarKeeperActivityDef keeper)
                     return SeatSorting.Ahead(heading) * keeper.CounterStepMetres;
                 if (!free) return Vector2.zero;
+                if (doing is NpcDanceActivityDef && _danceActive) return _danceStep;
                 if (doing is NpcStandingActivityDef standing)
                     return standing.CounterStep(heading);
                 // A band spot names the stool. Table stations already name the feet.
@@ -363,6 +394,8 @@ namespace HiddenHarbours.World
                     }
                 }
                 // A seated band part, while she plays it (talking, she stands at her stool).
+                // The balance clip already raises the pelvis. Keep the boots on the floor.
+                if (_danceActive) return 0f;
                 return TryBeatLoop(out NpcBeatLoopActivityDef part, out _) && part.Seated ? part.SeatLiftPx : 0f;
             }
         }
@@ -436,7 +469,10 @@ namespace HiddenHarbours.World
                                                                     in lengths, out stateKey, out scrub01);
                 case NpcBeatLoopActivityDef part:
                     // The band and the floor: the frame is the music's, the same for every player and dancer.
-                    return free && part.TryPoseAt(skin, part.LoopPhase(MusicClocks.Current, flow), out stateKey, out scrub01);
+                    double phase = part.LoopPhase(MusicClocks.Current, flow);
+                    if (part is NpcDanceActivityDef dancer && part.Band)
+                        phase = DanceCircuitMath.GesturePhase(part.Band.Circuit, dancer.Role, phase, part.Band.BeatsPerLoop);
+                    return free && part.TryPoseAt(skin, phase, out stateKey, out scrub01);
                 case NpcStoreBoardActivityDef board:
                     // At her store's board: one reach, timed off her arrival, the board turning on its frame
                     // (StoreFront reads the same numbers). Before and after it she stands.
