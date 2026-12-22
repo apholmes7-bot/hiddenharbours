@@ -20,3 +20,11 @@ Ready selected Reset on Tab (#1020 18594231ef2). When #1212 832064e5b0e added tr
 I used a virtual keyboard with Enter on the title, Tab through creation, arrows and Enter for two traits, Tab to Ready, Enter to reset, then repicked and moved to Keep. I pressed Space and checked the active components, then accelerated the unattended passage 4x. I left the game camera at game zoom, rendering overlay canvases into a 960×540 target for four frames per still. The time scale changes the look of the wake. The cabin roof hides the figures from this angle. The demo probe's final assertion failed because E opened a two-row chooser at the ladder. The image labelled 05-ashore in that run shows the chooser. The probe did reach St Peters.
 
 In ordinary New Game, choosing 2 at the ladder completed the arrival. Armand pointed to Ginny and the watch resumed. Both modes agreed on all ten pre-landing beats. The ordinary probe passed.
+
+## After the change
+
+New Game in either configuration now holds the Cape Islander on East Water while the player creates a character and borrows Armand’s rod. The sea clock stays at the lesson hour through departure. The island leg holds the normal start hour until the climb ends. The pilot needs the island’s starting wind and tide. An ordinary eastward crossing after arrival has no lesson or clock hold.
+
+For a manual check, pick two traits, Tab to Ready and confirm that Keep is selected. Try Reset once and check both picks remain. Keep the character, press E through the tradition and take the stowed rod. Hold Space, draw the mouse behind the fisher, flick over the water and release. Press Space on the take. Pull continuously to lose one, then retry and alternate short pulls with rests. Press E to ice the fish. Choose Keep fishing, land a second, then choose Head in. At the ladder select Step ashore. Expect one mackerel in the saved bucket, no owned rod, no dory fishing credit and a direction to Ginny.
+
+The automated checks live in CharacterCreatorModelTests, ArrivalAtSeaPlayTests and CharacterCreatorOpeningPlayTests. Include the absent-scene case in ArrivalOpeningPlayTests when changing the clock hold. A missing destination must still release the cover and the hour.
