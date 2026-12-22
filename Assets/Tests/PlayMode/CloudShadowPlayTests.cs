@@ -15,6 +15,7 @@ namespace HiddenHarbours.Tests.PlayMode
 {
     /// <summary>GPU guards for the cloud shade: off is exactly nothing, and the pattern is anchored to the
     /// world (a camera pan shifts it, a zoom released returns it). Both skip on the Null graphics device.</summary>
+    [CheckPlayModeState(BorrowServices = true)]
     public sealed class CloudShadowPlayTests
     {
         readonly HashSet<GameObject> _residents = new HashSet<GameObject>();

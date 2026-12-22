@@ -20,6 +20,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// Her track is the clock's the whole time: the hull is where <see cref="NpcPotDay.PoseAt"/> says with him
     /// aboard exactly as without him.
     /// </summary>
+    [CheckPlayModeState]
     public class NpcPotCrewRidePlayTests
     {
         const string DefPath = "Assets/_Project/Data/Traps/NmcDoironYvettePotDay.asset";

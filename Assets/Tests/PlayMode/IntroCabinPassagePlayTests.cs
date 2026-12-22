@@ -32,6 +32,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <para><b>⚠ Every wait is on a STATE with a wall-clock ceiling.</b> Frames are not time; a fixture
     /// that yields sixty times has waited for whatever sixty frames cost on that machine.</para>
     /// </summary>
+    [CheckPlayModeState]
     public class IntroCabinPassagePlayTests
     {
         /// <summary>Sized as <c>ArrivalOpeningPlayTests</c>' is, plus the cabin beat: she enters at 5 m/s

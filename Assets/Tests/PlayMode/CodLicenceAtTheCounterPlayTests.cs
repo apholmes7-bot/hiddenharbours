@@ -31,6 +31,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <para>The plates (the open book on the cod row, before and after the purchase) need a GPU; on a
     /// null device the case skips before loading anything.</para>
     /// </summary>
+    [CheckPlayModeState(BorrowServices = true)]
     public class CodLicenceAtTheCounterPlayTests
     {
         const string Seller = "seller.leblancs";
