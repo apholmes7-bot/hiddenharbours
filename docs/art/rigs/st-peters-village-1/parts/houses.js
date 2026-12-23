@@ -17,7 +17,12 @@
   /* THE TEACHER'S CAPE: one low storey under a big slate roof, green fishscale shingles, one dormer. Eileen boards at the farmhouse today */
   H.teachersCape = { label: 'the teacher’s cape', who: 'Eileen Doiron, who teaches, and boards at the farmhouse today', cell: 2, isNew: true, opts: { era: 'seaside', shape: 'cape', siding: 'fishscale', body: 'green', roof: 'slate', size: 0, windows: 'sixOverSix', winDensity: 0.6, porch: 'none', dormers: 1, chimneys: 1, shutters: 'none', doorPaint: 'ivory', weather: 0.25 } };
   /* THE NURSE'S ELL: white over green, a green tin roof, a front wing with a door of its own where the island comes to be bandaged */
-  H.nursesEll = { label: 'the nurse’s ell', who: 'the district nurse: the front wing is her surgery, the porch door behind it is home', cell: 4, isNew: true, opts: { era: 'plain', shape: 'ell', siding: 'twotone', body: 'white', lower: 'green', roof: 'metalGreen', size: 0, windows: 'twoOverOne', winDensity: 0.6, porch: 'front', dormers: 0, chimneys: 1, shutters: 'none', doorPaint: 'red', weather: 0.15 } };
+  /* The rig's wing is a second tall gable, and with its porch the house read like Basil's. Here the wing is pulled down to one low storey
+     (eave 3.65 to 3.2 m, ridge 5.42 to 3.95 m) and its gable window is left out: a tall house with a low room before it. Its walls, door and
+     footprint do not move. */
+  const lowWing = (faces) => { const wx = -0.89, half = 1.86, top = 3.3; const out = []; for (const f of faces) { if (f.tag !== 'show.wing') { out.push(f); continue; } const P = f.v, y = Math.min(...P.map(p => p[1])), z0 = Math.min(...P.map(p => p[2])), across = Math.max(...P.map(p => Math.abs(p[0] - wx)));
+    if (y > 6.3 && z0 > 2.66 && across < 0.7) continue; const d = P.map(p => p[2] > top ? 0.45 + 1.017 * (1 - Math.abs(p[0] - wx) / half) : 0), g = Object.assign({}, f); g.v = P.map((p, i) => [p[0], p[1], p[2] - d[i]]); if (f.uv && f.mat !== 'roof') g.uv = f.uv.map((q, i) => [q[0], q[1] - d[i]]); out.push(g); } return out; };
+  H.nursesEll = { add() {}, warp: lowWing, label: 'the nurse’s ell', who: 'the district nurse: the front wing is the surgery, the house behind it is home', cell: 4, isNew: true, opts: { era: 'plain', shape: 'ell', siding: 'twotone', body: 'white', lower: 'green', roof: 'metalGreen', size: 0, windows: 'twoOverOne', winDensity: 0.6, porch: 'front', dormers: 0, chimneys: 1, shutters: 'none', doorPaint: 'red', weather: 0.15 } };
 
   /* SMALL DIFFERENCES. Each is an overlay for a house that stands today, one picture at the facing it stands at: only the pixels that differ
      from the sheet the game has, so the sheet is never touched and taking the overlay away gives the house back. dials: what the house rig

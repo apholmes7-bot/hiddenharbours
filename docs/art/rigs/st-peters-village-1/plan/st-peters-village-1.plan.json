@@ -2984,6 +2984,51 @@
    ]
   },
   {
+   "id": "wood_store_1",
+   "group": "cluster:wood_store",
+   "art": {
+    "piece": "woodRow"
+   },
+   "at": [
+    -2.95,
+    33.25
+   ]
+  },
+  {
+   "id": "wood_store_2",
+   "group": "cluster:wood_store",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/dockCart.png",
+    "cell": "_3"
+   },
+   "at": [
+    -4.25,
+    32.3
+   ]
+  },
+  {
+   "id": "wood_store_3",
+   "group": "cluster:wood_store",
+   "art": {
+    "piece": "splitHeap"
+   },
+   "at": [
+    -2.55,
+    32.15
+   ]
+  },
+  {
+   "id": "wood_store_4",
+   "group": "cluster:wood_store",
+   "art": {
+    "piece": "choppingBlock"
+   },
+   "at": [
+    -3.45,
+    31.95
+   ]
+  },
+  {
    "id": "store_border",
    "group": "street",
    "art": {
@@ -3062,7 +3107,7 @@
     "cell": "_4"
    },
    "at": [
-    -4.6,
+    -3.8,
     30.7
    ]
   },
@@ -3075,8 +3120,8 @@
     "cell": 4
    },
    "at": [
-    -4.4,
-    33.4
+    -3.4,
+    35.2
    ]
   },
   {
@@ -4130,6 +4175,46 @@
     ]
    ],
    "why": "the teacher’s bicycle, and a chair to read in"
+  },
+  {
+   "id": "wood_store",
+   "name": "a wood corner",
+   "at": [
+    -3.3,
+    32.5
+   ],
+   "parts": [
+    [
+     {
+      "piece": "woodRow"
+     },
+     0.35,
+     0.75
+    ],
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/dockCart.png",
+      "cell": "_3"
+     },
+     -0.95,
+     -0.2
+    ],
+    [
+     {
+      "piece": "splitHeap"
+     },
+     0.75,
+     -0.35
+    ],
+    [
+     {
+      "piece": "choppingBlock"
+     },
+     -0.15,
+     -0.55
+    ]
+   ],
+   "why": "Fernand sells stove wood by the cartload; every house on the row sends somebody for it, and they stop to talk"
   }
  ],
  "addons": [

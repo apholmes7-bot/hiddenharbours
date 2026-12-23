@@ -69,7 +69,7 @@ Read, not run. In `StPetersVillagePlanTests`:
 
 - **G01** counts 23 nodes and five player links; the plan has 29 nodes.
 - **G06 and G08** fix the hearth at (0, 14), and its 8 m of clear ground. The new hearth is at (5.6, 13.6), about 6.5 m from the hall's
-  wall. Either the clearance drops to 6 m or the hearth moves; I would lower it, since the hall is why people sit there.
+  wall. The clear space becomes **6 m**, so both need the new place and the new number.
 - **G09** wants house walks of exactly three points, in dirt. Several here have two points or are flagstone.
 - **G05 and G07** (4 m between footprints, the bar in sight): this kit's own check applies the same rule and passes. It leaves out the
   old tavern street, whose houses already stand closer.
@@ -115,9 +115,14 @@ ways are `square.heart.worn` in the plan: from the hall's door to the tavern, an
 `Yard_hearthRing_burning` has the flame and embers and **no glow**: the glow is the game's own lamp, at the hearth's ground point
 (5.6, 13.6). The plan's `lights` lists all of them with who lights each and when.
 
+## Rooms
+
+Everybody else's rooms still fit. **The teacher's cape and the nurse's ell have none**: stand them with their doors shut.
+`docs/art/rigs/st-peters-village-1/ROOMS-NEXT.md` lists what each could hold, with sizes.
+
 ## Memory
 
-Uncompressed, every sheet at every facing: new houses 59 MB, what is built on 20 MB, other buildings 79 MB, overlays under 1 MB, square
+Uncompressed, every sheet at every facing: new houses 58 MB, what is built on 20 MB, other buildings 79 MB, overlays under 1 MB, square
 and yard 16 MB: **about 175 MB**. That is too much for one village, and seven eighths of it is never seen, because a building stands at one
 facing. **Bake each building only at the facing the plan gives it: about 20 MB, and 2 MB for the square and yard.** The driver keeps all
 eight because the contract asks for them.
@@ -135,7 +140,7 @@ Blocks walking: metres from the ground point, at cell 4. A porch deck is walked 
 |---|---|---|---|---|---|---|---:|
 | `Village_basilGambrel` | 434 x 472 | 217, 336 | house e -3.48 to 3.48, n -4.29 to 4.29 | (0, -4.235, 0) | (2, 1.2, 8.1) | (1.03, -4.465, 2.462) (-1.03, -4.465, 2.462) | 21.9 |
 | `Village_teachersCape` | 378 x 386 | 189, 266 | house e -3.06 to 3.06, n -3.56 to 3.56 | (-3, 0, 0) | (0, 1.96, 9.06) | (-5.7, -1.24, 1.924) | 15.6 |
-| `Village_nursesEll` | 472 x 424 | 236, 272 | house e -3.06 to 3.06, n -3.56 to 3.56; wing e -0.97 to 2.75, n -6.44 to -3 | (0.89, -6.44, 0) | (0, 1.96, 8.76) | (1.92, -6.67, 2.462) (-0.14, -6.67, 2.462) | 21.4 |
+| `Village_nursesEll` | 472 x 410 | 236, 258 | house e -3.06 to 3.06, n -3.56 to 3.56; wing e -0.97 to 2.75, n -6.44 to -3 | (0.89, -6.44, 0) | (0, 1.96, 8.76) | (1.92, -6.67, 2.462) (-0.14, -6.67, 2.462) | 20.7 |
 | `Village_islandHall_tired` | 538 x 485 | 269, 321 | e -6.6 to 6.6, n -4.5 to 4.5 | (0, -4.5, 0) | (-4.2, 0.9, 7.95) | (-1.62, -4.7, 2.2) (1.62, -4.7, 2.2) | 27.9 |
 | `Village_islandHall_mended` | 538 x 485 | 269, 321 | e -6.6 to 6.6, n -4.5 to 4.5 | (0, -4.5, 0) | (-4.2, 0.9, 7.95) | (-1.62, -4.7, 2.2) (1.62, -4.7, 2.2) | 27.9 |
 | `Village_fuelShed_worn` | 174 x 169 | 87, 113 | e -1.6 to 1.6, n -1.1 to 1.1 | (-0.85, -1.1, 0) | - | - | 3.1 |
@@ -153,7 +158,7 @@ Blocks walking: metres from the ground point, at cell 4. A porch deck is walked 
 | `Village_wallWoodshed` | 126 x 133 | 63, 99 | e -1.6 to 1.6, n -0.7 to 0.7 | - | - | - | 1.8 |
 | `Village_cellarHatch` | 76 x 68 | 38, 43 | e -0.85 to 0.85, n -0.75 to 0.75 | - | - | - | 0.6 |
 | `Village_cellarHatch_open` | 106 x 77 | 53, 43 | e -0.85 to 0.85, n -0.75 to 0.75 | - | - | - | 0.9 |
-| `Village_outsideStair` | 132 x 196 | 66, 154 | e -2 to 2, n -0.55 to 0.55 | - | - | - | 2.8 |
+| `Village_outsideStair` | 130 x 195 | 65, 153 | e -2 to 2, n -0.55 to 0.55 | - | - | - | 2.7 |
 
 | sheet | cell | facings | foot point | blocks walking (m) |
 |---|---|---:|---|---|

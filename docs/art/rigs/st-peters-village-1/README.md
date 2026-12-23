@@ -92,17 +92,22 @@ clothesline reads as party bunting. `washPulley` replaces it.
 
 **Whose lot is it** (`review/yards-5-whose-lot-is-it.png`). Each household has things only it would have: Rose flowers and fruit, the
 Poiriers food for four, Junior traps and buoys, the two cannery hands a wash tub and a gutting table, the Landrys a sandbox and a dog, the
-Gillises the flakes, Basil his nets, wood and boats, the teacher a bicycle and a chair, the nurse roses and a bench to wait on. Fifteen
+Gillises the flakes, Basil his nets, wood and boats, the teacher a bicycle and a chair, the nurse roses and a bench to wait on. Sixteen
 ready groups (`review/yards-4-clusters.png`) carry most of it.
+
+**The nurse's house and Basil's** were both a tall gable over a porch from the front. The nurse's wing now has a low roof and a plain front
+(`review/gate-6-finishing.png` shows the two without colour). **The hall's two states** are side by side in
+`review/gate-5-hall-both-states.png`, by day and in the evening. **West of the store** its stove wood is stacked for sale, with the cart that
+takes it round and a bench that looks over the green (`review/scene-2-street.png`).
+
+**Rooms:** the cape and the ell have none yet. `ROOMS-NEXT.md` says what each could hold and how big.
 
 ## What still reads wrong
 
-- The outside stair reads as a ladder from the front of the house. It needs a gable wall that faces the camera, and no standing house
-  has one free.
 - The freshly painted front of the cream saltbox is only a shade cleaner. The pail on its porch does more than the paint.
 - The school and the sage cottage differ by 12.2 %, a hair over the limit. The new houses are what make the row read as varied.
-- The well's trough and the wall's cap stones are pale and flat beside the houses.
 - The lanes and cobbles in the scenes are stand-ins. They show what is wanted (wheel-worn middles, broken grassy rims, a smoother way
   across the square, moss only at its rim); the ground kit has to do it in the game.
 - The tree behind the tavern's roof hides a person standing at the south edge of the green.
-- The street between the Bluff Path and the store is still thin, and so is the grass between the flakes and the teacher’s cape.
+- The grass between the flakes and the teacher’s cape is still thin.
+- The outside stair stands on a side wall, so from the front its rail is seen edge on and its door is a thin upright.
