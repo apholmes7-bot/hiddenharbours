@@ -799,7 +799,7 @@
     measure:'turn = lookAt(S, target, share), applied: the angle between the turned head bone\'s +y and the target seen from the turned head point',
     measured:'10.3 on the 30 builds: 2.82 to 2.98 deg, the seven elders 3.65 to 3.73 (9.2: 1.70, the skipper and Nan 2.40)' };
   function lookE(look, id){ const w=LOOK.split[id], y=clamp(+look.yaw||0, LOOK.yaw[0], LOOK.yaw[1]), p=clamp(+look.pitch||0, LOOK.pitch[0], LOOK.pitch[1]); return eul({ yaw:y*w, pitch:p*w }); }
-  const SKIRT = { hem:0.285, longHem:0.200, pull:0.96, back:0.66, under:-0.075, knee:0.40 };   /* 13.0: the skirts' hems (canonical z), how much of the hem goes with the thigh, and of a long skirt's back hem with the calf */
+  const SKIRT = { hem:0.285, longHem:0.200, pull:0.96, back:0.66, under:-0.23, knee:0.40 };   /* 13.0: the skirts' hems (canonical z), how much of the hem goes with the thigh, and of a long skirt's back hem with the calf */
   /* 13.0 SILH: hip, waist, chest and sh the torso's rings; delt, biceps, elbow, fore, wrist the arm's radii; thigh, knee, calf, ankle the leg's */
   const SILH = {
     m:     { hip:0.97, waist:0.94, chest:1.03, sh:1.07, delt:1.12, biceps:1.06, elbow:0.90, fore:1.08, wrist:0.92, thigh:1.06, knee:0.90, calf:1.12, ankle:0.84 },
@@ -824,6 +824,7 @@
     /* short back and sides, parted on the left and combed over to the right: the forehead steps up at the parting */
     crop(H){ const {mass,lock,onCrown,PXL,RWL,ZL,hz,fAt,hwAt,eyeCut,HAT}=H;
       mass([[1.245,0.006,0,0.008],[1.36,0.012,0,0.014],[1.452,0.018,0.012,0.018],[1.500,0.020,0.020,0.016],[1.535,0.012,0.022,0.010]], [1.452,1.462,1.40,1.352,1.245,1.245,1.245,1.352], (i,k)=> i<=1 ? 1 : (k===0||k===1) ? 3 : k===2 ? 2 : 3, eyeCut(0.030), 3);
+      if(HAT) for(const g of [-1,1]) lock([g*(hwAt(1.30)+0.004),-0.018,hz(1.262),0.016,0.030],[g*(hwAt(1.36)+0.006),-0.026,hz(1.372),0.018,0.040],2);   /* the hair before the ear, under any brim */
       if(!HAT){ const f=fAt(1.45); lock([0.050,f+0.004,hz(1.452),0.075,0.020],[0.036,f-0.040,hz(1.535),0.080,0.030],(i)=>i===4?4:3); onCrown(-0.075,-0.040,0.075,-0.055,0.016,0); onCrown(0.004,0.070,0.045,0.005,0.017,4); } },
     /* a boy's thatch: uneven fringe to the brows, tufts that stand off the crown and over the ears */
     mop(H){ const {mass,lock,solid,PXL,RWL,hz,fAt,hwAt,kAt,eyeCut,HAT,hood,onCrown}=H;
@@ -859,7 +860,7 @@
       mass([[1.26,0.004,0,0.006],[1.42,0.012,0.004,0.014],[1.500,0.014,0.012,0.014],[1.534,0.006,0.008,0.008]], [1.425,1.440,1.425,1.352,1.26,1.26,1.26,1.352], (i,k)=>i===0?((k===3||k===7)?2:1):(k>=3&&i===1)?2:3, eyeCut(0.022), 3);
       const zT=HAT?1.33:1.46, y0=-kAt(zT), T=(b.headSize==='regular'||!b.headSize)?0:0.02; lockY([0,y0+0.020,hz(zT)+0.012,0.044,0.040],[0,y0-0.044,hz(zT)+0.026,0.042,0.036],1);
       lockY([0,y0-0.040,hz(zT)+0.026,0.052,0.052],[0,y0-0.100,hz(zT)-0.010,0.056,0.056],4);
-      lock([0,y0-0.082,hz(zT)-0.010,0.054,0.044],[0.010,y0-0.040+T,hz(zT)-0.200,0.052,0.060],3); lock([0.010,y0-0.040+T,hz(zT)-0.200,0.052,0.060],[0.022,y0-0.020+T,hz(zT)-0.290,0.022,0.050],2);
+      lock([0,y0-0.082,hz(zT)-0.010,0.054,0.044],[0.010,y0-0.000+T,hz(zT)-0.200,0.060,0.090],3); lock([0.010,y0-0.000+T,hz(zT)-0.200,0.060,0.090],[0.022,y0-0.020+T,hz(zT)-0.290,0.022,0.050],2);
       if(!HAT) onCrown(-0.040,0.050,0.040,0.002,0.014,4); },
     buzz(){}, 
     bald(H){ const {SKR,cen,newell,hc,put,same,HD,vadd,vlerp,vmul,vnorm,vdot,HAT}=H; if(HAT) return; const vsub2=(a,c)=>[a[0]-c[0],a[1]-c[1],a[2]-c[2]];
@@ -883,7 +884,8 @@
     thin(H){ const {mass,lock,hz,hwAt,kAt,eyeCut,HAT,hood,SKR}=H; if(hood) return; HAIR13.bald(H);
       const H2=Object.assign({},H,{HAT:1}); 
       for(const g of [-1,1]) lock([g*(hwAt(1.33)+0.004),-0.058,hz(1.318),0.030,0.064],[g*(hwAt(1.40)+0.006),-0.068,hz(1.420),0.024,0.056],(i)=>i===4?4:3);
-      lock([0,-kAt(1.28),hz(1.245),0.118,0.020],[0,-kAt(1.38)-0.004,hz(1.400),0.130,0.024],(i)=>i===4?4:2); },
+      lock([0,-kAt(1.28),hz(1.245),0.118,0.020],[0,-kAt(1.38)-0.004,hz(1.400),0.130,0.024],(i)=>i===4?4:2);
+      if(!HAT) for(const [y,t] of [[0.052,3],[0.006,2],[-0.044,3]]) lock([-0.086,y,hz(1.500),0.022,0.018],[0.070,y+0.006,hz(1.528),0.026,0.016],(i)=>i===4?4:t); },   /* three strands combed over */
     /* 13.0, appended: six more */
     /* two bunches, tied low behind the ears and standing out from the head: a girl's */
     pigtails(H){ const {mass,lock,lockX,hz,fAt,hwAt,kAt,eyeCut,HAT,hood,onCrown,RWL,curl}=H; const f=fAt(1.43)+0.012;
@@ -909,10 +911,11 @@
       if(!HAT) for(const [x,y,h,t] of [[0,0.030,0.022,1],[-0.086,0.004,0,-1],[0.086,0.004,0,-1],[0,-0.062,0.010,-1],[-0.072,-0.082,-0.010,0],[0.072,-0.082,-0.010,0]]) curl([x,y,ZL+0.002+h],[0.060,0.052,0.044],m(t)); },
     /* parted in the middle, drawn down over the ears to a knot at the nape: an older woman's */
     chignon(H){ const {mass,curl,lock,hz,fAt,hwAt,kAt,eyeCut,HAT,hood,onCrown}=H;
-      for(const g of [-1,1]) lock([g*0.050,fAt(1.46)-0.002,hz(1.496),0.054,0.018],[g*0.128,fAt(1.40)-0.030,hz(1.372),0.034,0.026],(i)=>(i===4?4:3)); if(hood) return;
-      mass([[1.26,0.014,0,0.014],[1.38,0.022,0,0.018],[1.500,0.016,0.002,0.014],[1.528,0.006,0,0.006]], [1.42,1.488,1.42,1.275,1.26,1.26,1.26,1.275], (i,k)=>i===0?((k===3||k===7)?2:1):(k>=3&&i===1)?2:3, eyeCut(0.028), 3);
+      lock([-0.052,fAt(1.46)-0.002,hz(1.500),0.040,0.018],[-0.128,fAt(1.40)-0.030,hz(1.392),0.032,0.026],(i)=>(i===4?4:3)); lock([0.030,fAt(1.46)+0.004,hz(1.496),0.080,0.022],[0.126,fAt(1.40)-0.016,hz(1.440),0.046,0.030],(i)=>(i===4?4:3)); if(hood) return;   /* one deep wave across the brow */
+      mass([[1.26,0.016,0,0.014],[1.36,0.040,0,0.024],[1.470,0.036,0.006,0.022],[1.530,0.014,0.004,0.010]], [1.42,1.488,1.42,1.275,1.26,1.26,1.26,1.275], (i,k)=>i===0?((k===3||k===7)?2:1):(k>=3&&i===1)?2:3, eyeCut(0.028), 3);
+      for(const g of [-1,1]) lock([g*(hwAt(1.38)+0.030),-0.008,hz(1.400),0.022,0.050],[g*(hwAt(1.28)+0.014),-0.046,hz(1.262),0.022,0.042],(i)=>i===4?4:2);   /* drawn down over the ears to the knot */
       curl([0,-kAt(1.27)-0.052,hz(1.268)],[0.092,0.062,0.062],(i)=>i===6?4:3);
-      if(!HAT) onCrown(-0.016,0.016,0.066,-0.085,0.010,0); },
+      if(!HAT) { onCrown(-0.070,-0.040,0.066,-0.085,0.010,0); onCrown(-0.010,0.066,0.050,0.010,0.012,4); }; },
     /* short and spiked on top, long over the collar: 1988's */
     mullet(H){ const {mass,lock,hz,fAt,hwAt,kAt,eyeCut,HAT,hood,ZL,RWL,onCrown}=H; const f=fAt(1.44)+0.010;
       if(!hood) mass([[1.245,0.008,0,0.014],[1.36,0.012,0,0.018],[1.452,0.018,0.006,0.020],[1.500,0.020,0.012,0.018],[1.538,0.014,0.012,0.012]], [1.440,1.452,1.440,1.352,1.245,1.245,1.245,1.352], (i,k)=>i<=0?2:3, eyeCut(0.030), 3);
@@ -936,14 +939,15 @@
       if(o.inside){ const nn=newell(vv); if(vdot(nn, vsub(cen(vv), o.inside))<0){ vv.reverse(); ss.reverse(); } }
       /* 10.1: a body face within 35 deg of vertical carries a smooth shading normal: its own, turned level */
       let sn=null; if(!o.group && SMOOTH.test(part)){ const n=vnorm(newell(vv)), hh=Math.hypot(n[0],n[1]); if(Math.abs(n[2])<SMOOTH_Z && hh>1e-6) sn=[n[0]/hh,n[1]/hh,0]; }
-      (o.group?FG:F).push({ v:vv, mat, b:o.b||0, db:o.db||0, part, group:o.group||null, minT:o.minT||0, side:o.side||0, pt:o.pt||0, az:o.az==null?null:o.az, sn, oh:o.oh||0, bone:ss.map(q=>q.map(p=>p.slice())) }); }
+      const under=GM.skirt && /^(thigh|shin|boot|foot)_/.test(part) ? SKIRT.under : 0;   // 13.0: a leg under a skirt is drawn as under it
+      (o.group?FG:F).push({ v:vv, mat, b:o.b||0, db:(o.db||0)+under, part, group:o.group||null, minT:o.minT||0, side:o.side||0, pt:o.pt||0, az:o.az==null?null:o.az, sn, oh:o.oh||0, bone:ss.map(q=>q.map(p=>p.slice())) }); }
     /* 13.0: a leg's tone rounds down a little, so the turn-out of a foot at rest (7 deg one way, 8 the other) no longer lights one leg and not the
        other; a leg swung forward still takes the light */
     const LEG_B=-0.62;
-    function loft(part, rings, o){ o=o||{}; const n=rings[0].pts.length, lb=/^(thigh|shin)_/.test(part)?LEG_B:0, ld=lb&&GM.skirt?SKIRT.under:0;
+    function loft(part, rings, o){ o=o||{}; const n=rings[0].pts.length, lb=/^(thigh|shin)_/.test(part)?LEG_B:0;
       for(let i=0;i+1<rings.length;i++){ const A=rings[i], Bq=rings[i+1];
         for(let k=0;k<n;k++){ const k2=(k+1)%n, mat=A.matOf?A.matOf(k):(A.mat||o.mat); if(!mat) continue;
-          put([A.pts[k],A.pts[k2],Bq.pts[k2],Bq.pts[k]], [A.sk,A.sk,Bq.sk,Bq.sk], mat, part, { b:(A.b||0)+lb, db:ld }); } }
+          put([A.pts[k],A.pts[k2],Bq.pts[k2],Bq.pts[k]], [A.sk,A.sk,Bq.sk,Bq.sk], mat, part, { b:(A.b||0)+lb }); } }
       const T=rings[rings.length-1], B0=rings[0];
       if(o.top) put(T.pts, same(n,T.sk), o.top, part, { b:o.topB||0 });
       if(o.bot) put(B0.pts.slice().reverse(), same(n,B0.sk), o.bot, part, { b:o.botB||0 }); }
@@ -1062,7 +1066,7 @@
         : [[lo,0.222,0.184,0.172],[lo+0.035,0.218,0.180,0.168],[0.43,0.204,0.162,0.152],[0.53,0.190,0.144,0.136],[0.61,0.176,0.122,0.120],[hi,0.156,0.104,0.099]];
       const ease=(t)=>{ t=clamp01(t); return t*t*(3-2*t); };
       const skV=(x,y,z)=>{ if(z>=0.605) return PL; const a=(y<0?SKIRT.back:SKIRT.pull)*ease((0.605-z)/0.20), r=ease((x/ (0.075)+1)/2), kn=LN && y<0 ? SKIRT.knee*ease((0.36-z)/(0.36-lo)) : 0, o=[[ix.pelvis,1-a]];
-        for(const [bh,bk,sh] of [['hip_R','knee_R',r],['hip_L','knee_L',1-r]]) if(sh>1e-4 && a>1e-4){ if(kn>0) o.push([ix[bk],a*sh*kn]); o.push([ix[bh],a*sh*(1-kn)]); } return o.filter(q=>q[1]>1e-4); };
+        for(const [bh,bk,sh] of [['hip_R','knee_R',r],['hip_L','knee_L',1-r]]) if(sh>1e-4 && a>1e-4){ if(kn>0) o.push([ix[bk],a*sh*kn]); o.push([ix[bh],a*sh*(1-kn)]); } const q=o.filter(w=>w[1]>1e-3), t=q.reduce((n,w)=>n+w[1],0); return q.map(w=>[w[0],w[1]/t]); };
       const RS2=rowsS.map(([z,w,f,k])=>poly(w*(z>0.6?TW.hip:hk),f*(z>0.6?TD:dk)+(z>0.55?D.belly*0.5:0),k*(z>0.6?TD:dk)+(z>0.55?D.seat*0.6:0)).map(([x,y])=>({ p:[x,y,zm(z)], sk:skV(x,y,z) })));
       for(let i=0;i+1<RS2.length;i++) for(let k=0;k<12;k++){ const k2=(k+1)%12, A=RS2[i], Bq=RS2[i+1], fold=(k===1||k===3||k===7||k===9) && i<=3 && i>0;
         put([A[k].p,A[k2].p,Bq[k2].p,Bq[k].p], [A[k].sk,A[k2].sk,Bq[k2].sk,Bq[k].sk], i===0?'overD':'over', 'skirt', { b:fold?-1:0 }); } }
@@ -1249,7 +1253,8 @@
     const lockY=(a,c,mt,part)=>{ const R=(p)=>[[p[0]-p[3],p[1],p[2]-p[4]],[p[0]+p[3],p[1],p[2]-p[4]],[p[0]+p[3],p[1],p[2]+p[4]],[p[0]-p[3],p[1],p[2]+p[4]]]; frus(R(a),R(c),mt,part); };
     const lockX=(a,c,mt,part)=>{ const R=(p)=>[[p[0],p[1]-p[3],p[2]-p[4]],[p[0],p[1]+p[3],p[2]-p[4]],[p[0],p[1]+p[3],p[2]+p[4]],[p[0],p[1]-p[3],p[2]+p[4]]]; frus(R(a),R(c),mt,part); };
     const curl=(c,r,mt,part)=>{ const m=mt||(()=>['hair',0]), z0=c[2]-r[2], z1=c[2]+r[2], h=(z,k)=>[[c[0]+r[0]*k,c[1],z],[c[0]+r[0]*k*0.5,c[1]+r[1]*k,z],[c[0]-r[0]*k*0.5,c[1]+r[1]*k,z],[c[0]-r[0]*k,c[1],z],[c[0]-r[0]*k*0.5,c[1]-r[1]*k,z],[c[0]+r[0]*k*0.5,c[1]-r[1]*k,z]];
-      frus(h(z0,0.62),h(c[2]-r[2]*0.2,1),m,part); frus(h(c[2]-r[2]*0.2,1),h(z1,0.62),m,part); };
+      const R=[h(z0,0.62),h(c[2]-r[2]*0.2,1),h(z1,0.62)], fs=[], of=[]; for(let i=0;i<2;i++) for(let k=0;k<6;k++){ const k2=(k+1)%6; fs.push([R[i][k],R[i][k2],R[i+1][k2],R[i+1][k]]); of.push(k); } fs.push(R[2]); of.push(6);
+      solid(fs,(i)=>m(of[i]),part); };   // a curl is 13 faces: nothing ever sees its underside
     /* the mass: rows [zc, w+, f+, k+] (canonical z, metres proud of the skull at the sides, front and back); low[k] the canonical z side k stops
        at; tone(i,k) the ramp tone; yMax(zc) the front edge of the side planes */
     const mass=(rows, low, tone, yMax, lidTone)=>{ const O=(r)=>{ const zc=Math.min(r[0],1.522), z=hz(r[0]); return oct(0,0,z, hwAt(zc)+r[1], fAt(zc)+r[2], kAt(zc)+r[3], cAt(zc)+(r[1]+r[2])*0.25); };
@@ -1803,7 +1808,7 @@
   const zcOfBuild=(B,z)=>1.31+((B.D.headZ+(z-B.D.headZ)/B.D.kH)-B.D.eyeZ)/B.D.zs;   /* 10.0: undo the head's scale first */
 
   const API = {
-    rig:'characterIsoRig13', pass:13, revision:'13.0', PX, W, H, pivot:PIVOT, ELEV, order:ORDER, SHADING, DITHER, TOL, INK, INK_ROLES, EYE_WHITE, EYE_ON_DARK, FACE_VALUE, BRIM_BEARD, AIM, R7, BOTTOMS, garmentOf, BEARDS, randomBuild, CAST10, NPCS,
+    rig:'characterIsoRig13', pass:13, revision:'13.0', PX, W, H, pivot:PIVOT, ELEV, order:ORDER, SHADING, DITHER, TOL, INK, INK_ROLES, SKIRT_FIT:SKIRT, EYE_WHITE, EYE_ON_DARK, FACE_VALUE, BRIM_BEARD, AIM, R7, BOTTOMS, garmentOf, BEARDS, randomBuild, CAST10, NPCS,
     ANIMS, ANIMS_SHIPPED, SEGMENTS, GROUPS, ANIM_MOUNT, CARRIES, CARRY_ORDER, CARRY_CLIPS, CONTRACT, BUILDS, CAST, READY, SOCKETS, HUMANOID,
     OPTIONS, FIELDS, PERSON_FIELDS, PERSON_OPTIONS, PERSON_DEFAULT, RETIRED, withPerson, STANCES, STANCE_CLIPS, STANCE_WALK, FOLD_FLAT, LONE, LONE_SKIN, LONE_TONE, STUBBLE, HAT_BAND, clearCache:()=>{ for(const k in _cache) delete _cache[k]; }, GREYING, SPECKS, HEAD_SIZES, PROPORTIONS, AGES, SHAPE, SEX, FRAMES, frameOf, HEADS, GARMENTS, HATS, EYE_SHAPES, ROLES, PT_UNDER, FACE_EMPTY, HSTEP, normBuild, buildKey, dimsOf, kOf, zmOf,
     palettes:{ SKINS, HAIRS, OUTFITS, SHIRTS, HATCOLS, APRONS, EYES },

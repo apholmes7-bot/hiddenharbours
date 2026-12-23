@@ -40,6 +40,8 @@
     const cp=(o)=>JSON.parse(JSON.stringify(o));
     function copyIntent(I,J){ for(const k of ['pelvis','spine','chest','neck','head','legs','arms','face']) I[k]=cp(J[k]);
       for(const k of ['pelvis','spine','chest','neck','head']) for(const a of ['yaw','pitch','roll']) if(typeof I[k][a]!=='number') I[k][a]=0; }
+    /* 13.0: a foot turned out rolls along its own line, so the heel or toe it rolls over stays put on the ground */
+    const rollFoot=(p,pitch,h,fk,yaw)=>{ const q=footPivot(p,pitch,h,fk), r=q[1]-p[1], t=yaw*DEG; return [q[0]+r*Math.sin(t), p[1]+r*Math.cos(t), q[2]]; };
     function footPivot(p,pitch,h,fk){ if(!pitch) return p.slice(); fk=fk||1; const t=Math.abs(pitch)*DEG, c=Math.cos(t), s=Math.sin(t);
       if(pitch>0){ const toe=0.178*fk; return [p[0], p[1]+toe-toe*c+h*s, p[2]-h+toe*s+h*c]; }
       const heel=0.083*fk; return [p[0], p[1]-heel+heel*c-h*s, p[2]-h+heel*s+h*c]; }
@@ -181,7 +183,7 @@
           pitch = t<0.4 ? g.toeOff*(1-sm(t/0.4))-6*sm(t/0.4) : -6-(g.strike-6)*sm((t-0.4)/0.6); }
         else { const t=(phi-beta)/(1-beta); planted=false; y=-Dst/2+Dst*sm(Math.pow(t,0.86)); z=D.ankle+lift*Math.sin(Math.PI*Math.pow(t,0.46));
           pitch = t<0.16 ? g.toeOff+g.trail*sm(t/0.16) : t<0.62 ? (g.toeOff+g.trail)*(1-sm((t-0.16)/0.46)) : -g.strike*sm((t-0.62)/0.38); }
-        I.legs[s]={ p:footPivot([sg*width,y,z],pitch,D.ankle,D.footK), yaw:sg*g.toeOut, pitch }; I.plant[s]=planted; }
+        I.legs[s]={ p:(g.run?footPivot:rollFoot)([sg*width,y,z],pitch,D.ankle,D.footK,sg*g.toeOut), yaw:sg*g.toeOut, pitch }; I.plant[s]=planted; }
       const c2=Math.cos(TAU*2*(u-beta/2)), c1=Math.cos(TAU*(u-beta/2)), py=g.hipYaw*Math.cos(TAU*u);
       I.pelvis.p=[-g.sway*k.f*c1, 0, D.pelvisZ-g.drop*k.l+(g.run?-g.bob*c2:g.bob*c2)*k.l]; I.pelvis.yaw=py;
       if(g.run){ I.pelvis.roll=g.hipRoll*c1; I.spine.yaw=-0.8*py; I.chest.yaw=-0.8*py; I.neck.yaw=0.3*py; I.head.yaw=0.3*py;
@@ -573,9 +575,9 @@
       twoHandStart(u,I,K){ const t=fidgetT(u,K), D=K.D, k=K.k, J0=holdAt(K), J1=holdWalkAt(K); copyIntent(I,J0); blendIntent(I,J1,sm(t));
         const v=WALK.v*k.l, Dst=v*WALK.beta*WALK.T, yR1=Dst/2-Dst*(0.5/WALK.beta), pR1=WALK.toeOff*sm((0.5/WALK.beta-0.6)/0.4), w=WALK.width*k.f;
         const R0=J0.legs.R, L0=J0.legs.L, s=(R0.p[1]-yR1)*t*t, pR=pR1*seg(t,0.35,1);
-        I.legs.R={ p:footPivot([R0.p[0], R0.p[1]-s, D.ankle], pR, D.ankle, D.footK), yaw:lerp(R0.yaw, WALK.toeOut, sm(t)), pitch:pR };
+        I.legs.R={ p:rollFoot([R0.p[0], R0.p[1]-s, D.ankle], pR, D.ankle, D.footK, lerp(R0.yaw, WALK.toeOut, sm(t))), yaw:lerp(R0.yaw, WALK.toeOut, sm(t)), pitch:pR };
         const a=sm(clamp01((t-0.10)/0.90)), pL=-WALK.strike*seg(t,0.55,1);
-        I.legs.L={ p:footPivot([lerp(L0.p[0],-w,a), lerp(L0.p[1],Dst/2,a), D.ankle+WALK.lift*k.l*Math.sin(Math.PI*a)], pL, D.ankle, D.footK), yaw:lerp(L0.yaw,-WALK.toeOut,a), pitch:pL };
+        I.legs.L={ p:rollFoot([lerp(L0.p[0],-w,a), lerp(L0.p[1],Dst/2,a), D.ankle+WALK.lift*k.l*Math.sin(Math.PI*a)], pL, D.ankle, D.footK, lerp(L0.yaw,-WALK.toeOut,a)), yaw:lerp(L0.yaw,-WALK.toeOut,a), pitch:pL };
         I.plant={ L:a<=0 || t>=1, R:true };
         loadPins(I,K,true,'start',t,{ travel_m:+s.toFixed(4), walk_mps:+v.toFixed(3) }); I.meta.handoff={ from:'twoHandIdle f0', to:'twoHandWalk f0' }; },
       /* the lift: from idle, crouch, grip the load's sides on the ground ahead, and rise into the hold */

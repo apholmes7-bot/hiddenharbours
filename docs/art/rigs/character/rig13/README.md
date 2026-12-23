@@ -46,7 +46,7 @@ Rendered with rig 12's own files, the ten core bodies, eight headings, idle and 
 At 1x, side by side, these are what tell rig 13 from rig 12: hair with an edge that is not a circle, a face with two eyes in it, footwear with a colour,
 a walk with a low knee and a trailing toe, a skirt that moves. What still reads wrong at the gate:
 
-- **Lucie-dark skin is still the weakest face.** On `ebony` the eyes are ink on near-ink. A light eye glows and was turned down before, and the skin may not be
+- **The darkest skin is still the weakest face.** On `ebony` the eyes are ink on near-ink. A light eye glows and was turned down before, and the skin may not be
   lifted, so the face reads by the lit cheek and nose and not by the eyes. At 1x from the south it reads as "a face", not as an expression.
 - **The kerchief is a little like a bucket** from the south and north; the knot at the nape saves it from behind.
 - **A mouth is two pixels.** A smile and a flat mouth can be told apart at 4x, not at 1x.

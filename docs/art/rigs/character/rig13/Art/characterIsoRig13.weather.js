@@ -13,7 +13,18 @@
     lionel_cormier: ['slate','rust','cream',true], leo_arsenault: ['navy','rust','sky',true],
     yvette_doiron: ['wine','navy','rust',true], marie_gallant: ['teal','char','cream',true],
     ross_macdonald: ['moss','oil','black',true], raymond_poirier: ['denim','teal','rust',true],
-    wendell_arsenault: ['char','rust','cream',true]
+    wendell_arsenault: ['char','rust','cream',true],
+    // 13.0: everyone rig 12 left out, in the colours they are known by.
+    angus_gillis: ['denim','rust','cream',true], theresa_gillis: ['sky','cream','navy'],
+    dougie_macneil: ['char','teal','rust',true], rene_chiasson: ['navy','char','cream',true],
+    paul_landry: ['khaki','cream','sky'], claudette_boudreau: ['moss','teal','plum'],
+    armand_chiasson: ['char','khaki','orange',true], celeste_bernard: ['khaki','cream','rust',true],
+    alma_boudreau: ['char','navy','rust',true], dan_peters: ['slate','khaki','cream',true],
+    fernand_comeau: ['char','navy','sky'], gisele_poirier: ['moss','rust','cream'],
+    mara_fenwick: ['cream','moss','char'], tobin_rell: ['slate','navy','rust'],
+    elsi_brindle: ['denim','cream','rose'], orrin_vale: ['navy','teal','cream'],
+    nella_tarn: ['plum','navy','cream'], vey_corren: ['char','moss','khaki'],
+    ione_merrow: ['orange','cream','rust'], pell_wickett: ['cream','navy','sky']
   };
   function option(field, table, name, value) {
     if (!value || table[name]) throw Error('Weather kit option: '+name);
@@ -111,17 +122,22 @@
   // workman's own colours at the cuffs and throat under the oilcloth.
   coat('slicker',{coat:0.49,collar:'stand',collarMat:'apron',band:i=>i===2?'apron':'over'});
   coat('mac',{coat:0.435,collar:'stand',collarMat:'apron'});
+  // 13.0: eighteen people own the yellow slicker. From behind they were one person, so the slicker has four backs: a belt, a deep yoke,
+  // crossed straps and a trimmed hem, dealt round so that no two people of one wharf share a back and a trim colour.
+  const BACKS=[['belt','apron','brass'],['yoke','apron'],['cross','apron'],['vent','apron']];
+  BACKS.forEach((k,i)=>coat('slicker_'+k[0],{coat:0.49,collar:'stand',collarMat:'apron',band:j=>j===(k[0]==='vent'?0:2)?'apron':'over',back:[k]}));
   const olive = ['hector_bernard','alban_doucet','marie_gallant','junior_poirier'];
+  const workers = Object.keys(wool).filter(k=>wool[k][3]);
   const sets = {
     rain(shell,knit,scarf,work,key) {
       const oil = olive.indexOf(key)>=0 ? 'drab' : 'oil';
-      return { garment:work?'slicker':'mac',outfit:work?oil:shell,
+      return { garment:work?'slicker_'+BACKS[workers.indexOf(key)%4][0]:'mac', footwear:'rubber',outfit:work?oil:shell,
         hat:work?'souwester':'hood', hatCol:trim('hatCol',P.HATCOLS,work?oil:knit),
         apronCol:trim('apronCol',P.APRONS,work?shell:scarf) };
     },
     winter(shell,knit,scarf,work,key) {
       if (winterColours[key]) [shell,knit,scarf]=winterColours[key];
-      return { garment:work?'floater':'parka', outfit:shell, hat:'watchcap',
+      return { garment:work?'floater':'parka', footwear:work?'rubber':'work', outfit:shell, hat:'watchcap',
         hatCol:trim('hatCol',P.HATCOLS,knit), apronCol:trim('apronCol',P.APRONS,scarf) };
     }
   };
