@@ -92,7 +92,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                     p => p.EndsWith("/" + mask.name + ".png", System.StringComparison.Ordinal));
                 Assert.IsNotNull(path, mask.name);
                 if (mask.name.StartsWith("Village_") || mask.name.StartsWith("Yard_") ||
-                    mask.name.StartsWith("TavernStreet_") || mask.name.StartsWith("NmcCreek_"))
+                    mask.name.StartsWith("TavernStreet_") || mask.name.StartsWith("NmcCreek_creekHouse_"))
                 {
                     original++;
                     var sprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(path);
