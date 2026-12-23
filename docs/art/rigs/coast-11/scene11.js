@@ -28,7 +28,7 @@ function villager(dir) {
   });
 }
 function scene(which, hour, o) {
-  o = Object.assign({ joins: which === 'new', villager: true }, o || {});
+  o = Object.assign({ joins: which === 'new', villager: true, shore: false }, o || {});   /* shore: weed, mussels and rocks as well, in both halves */
   const im = PNG.image(W, H, '#000000'), px = (x, y, s, sx, sy) => { const i = (sy * s.w + sx) * 4, a = s.d[i + 3] / 255; if (!a) return; const j = (y * W + x) * 4; for (let c = 0; c < 3; c++) im.d[j + c] = s.d[i + c] * a + im.d[j + c] * (1 - a); };
   const m = (v, n) => ((v % n) + n) % n, G = (s) => memo(which + hour + s, () => { const t = L.grade(tileOf(which, s), hour); for (let i = 3; i < t.d.length; i += 4) t.d[i] = 255; return t; });
   const lip = memo('L' + which + hour, () => L.grade(lipOf(which), hour)), sea = L.HOURS[hour].grade.map((g, i) => [70, 112, 126][i] * g);
@@ -41,7 +41,8 @@ function scene(which, hour, o) {
         /* the game mixes two skins by blocks of 12 x 6 over six metres; this rig's faces change under a join piece */
         const half = o.joins ? 0 : 96, t = clamp((x - (SKIN - half)) / Math.max(1, half * 2), 0, 1), tan = half ? hash2(FL(x / 12), FL(v / 6), 91) < t : x >= SKIN;
         const f = wallOf(which, tan ? 'tan' : 'red', asp, hour); px(x, y, f, x % f.w, v % f.h); continue; }
-      const mat = y > LINE.sand(x) ? 'Sand' : y < foot + LINE.talus(x) && x < END + 60 ? 'Talus' : 'Ledge';
+      const weed = o.shore && x > 470 + step(x, 86, 9, 4, 8) && y > LINE.sea(x) - 34 - RD(12 * Math.sin(x / 47)) + step(x, 87, 10, 5, 9), mus = weed && x < 566 + step(y, 88, 7, 3, 14);
+      const mat = mus ? 'Musselbed' : weed ? 'Rockweed' : y > LINE.sand(x) ? 'Sand' : y < foot + LINE.talus(x) && x < END + 60 ? 'Talus' : 'Ledge';
       px(x, y, G(mat), x % 256, y % 256);
     }
     if (x < END) for (let k = 0; k < 3; k++) { const j = ((foot + k) * W + x) * 4; for (let c = 0; c < 3; c++) im.d[j + c] *= k < 2 ? .55 : .75; }   /* where wall meets floor */
@@ -50,6 +51,11 @@ function scene(which, hour, o) {
   const put = (s, X, Y, flat) => { for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) { const dx = X + x, dy = Y + y; if (dx >= 0 && dy >= 0 && dx < W && dy < H) px(dx, dy, s, x, y); } };
   const piece = (form, variant, x, out) => { const b = memo('j' + form + variant, () => C.join(form, { variant })), t = L.grade({ w: b.w, h: b.h, d: hour === 'night' ? b.unlit : b.albedo }, hour); put(t, x - b.pivot[0], BROW[clamp(x, 0, END - 1)] + WALL + out - b.pivot[1]); };
   if (o.joins && C.join) { piece('Gully9', 0, SKIN, 22); piece('Buttress9', 3, BEND, C.join('Buttress9', { variant: 3 }).pivot[1] - WALL); piece('RunEnd', 2, END + 66, 16); }
+  if (o.shore) {
+    if (o.joins) { piece('Slump', 1, 70, 24); piece('Rockfall4', 3, 486, 26); }
+    const K = globalThis.PxRockIso2, rk = (f, variant, x, y, tide, stone) => { const q = { variant, tide: tide || 'dry', stone: stone || 'sandstone' }, b = memo('r' + which + f + JSON.stringify(q), () => { if (which === 'new') return C.rock(f, q); const k = K.build(f, q); return { w: k.w, h: k.h, pivot: [k.w / 2, k.baseY], albedo: Uint8ClampedArray.from(K.albedo(k)), unlit: Uint8ClampedArray.from(K.unlit(k)) }; }); put(L.grade({ w: b.w, h: b.h, d: hour === 'night' ? b.unlit : b.albedo }, hour), RD(x - b.pivot[0]), y - b.pivot[1]); };
+    rk('scree', 3, 566, 384); rk('erratic', 1, 640, 398, 'dry', 'granite'); rk('cobbles', 3, 210, 444); rk('block', 3, 696, 436, 'wet'); rk('knuckle', 0, 610, 462, 'wet'); rk('block', 1, 52, 440); rk('cloven', 3, 736, 476, 'wet'); rk('skerry', 1, 440, 494, 'awash'); rk('erratic', 3, 150, 452, 'dry', 'granite');
+  }
   for (let x = 0; x < END + (o.joins ? 24 : 0); x++) for (let y = 0; y < lip.h; y++) { const Y = BROW[Math.min(x, END - 1)] - 10 + y; if (Y >= 0) px(x, Y, lip, x % 2048, y); }
   if (o.villager) { const v = L.grade(villager(3), hour); put(v, 300 - 40, 442 - 90); }
   return im;

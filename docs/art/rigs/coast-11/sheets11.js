@@ -16,6 +16,7 @@ const piece = (S, form, o, x, footY) => { const b = C.join(form, o); PNG.blit(S,
 
 const SHEETS = {
   scene() { const { scene, W, H } = require('./scene11.js'), S = PNG.image(W * 2 + 12, (H + 24) * 3, BG); ['noon', 'sunset', 'night'].forEach((h, r) => ['today', 'new'].forEach((w, c) => { const x = c * (W + 12), y = r * (H + 24); PNG.text(S, `${w} - ${h}`, x + 4, y + 6, '#e8e2d2', 2); PNG.blit(S, scene(w, h), x, y + 24); })); save('gate-scene', S); },
+  shore() { const { scene, W, H } = require('./scene11.js'), S = PNG.image(W * 2 + 12, (H + 24) * 2, BG); ['noon', 'sunset'].forEach((h, r) => ['today', 'new'].forEach((w, c) => { const x = c * (W + 12), y = r * (H + 24); PNG.text(S, `${w} - ${h}, with weed, shellfish and rocks`, x + 4, y + 6, '#e8e2d2', 2); PNG.blit(S, scene(w, h, { shore: true }), x, y + 24); })); save('shore-scene', S); },
   faces() {
     /* a 24 m run of each skin, and one that changes skin half way: today by the game's six metre block blend, new behind a gully */
     const S = PNG.image(768 * 2 + 12, 3 * 340 + 330, BG);
