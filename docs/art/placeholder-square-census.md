@@ -1,16 +1,6 @@
 # Placeholder square census
 
-Baseline: `c626cea10d1cb496df41cca2f9ab2f580ad47b28` (2026-11-23).
-
-Scanned all 149 `.prefab` files under `Assets/_Project` as YAML text. **Seven prefabs contain 117 explicit SpriteRenderer references** to `Assets/_Project/Art/Sprites/Square.png`, GUID `0c1634d5861312443ac89b42a97625b6`.
-
-Since the first census at `f1b4ab2`, main added `Assets/_Project/Prefabs/Dwellings/CamperClipperDwelling.prefab`. It has no Square reference. The seven-prefab list and all 117 renderer rows below are unchanged.
-
-Checked again at `d46bde303e6aa256d23d47a05ede5d7d6f38e51e`: the same 149 prefab files and all seven users remain. Their source files are unchanged from the previous passing census run, so every renderer row and the shrinking allowlist are retained exactly. This refresh does not replace any pixel expectation.
-
-The two Nine Mile Creek wholesalers were dressed in their art: **116 rows now**, one fewer. The shell and the room quad of each now draw the building's own pictures (4 rows deleted: Interior and Shell on both). The art kit laid the shop floors out anew, so four shelf rows changed size in place (WallShelfWest, ShelfGondola, WallShelfEast, TackleGondola). Three greybox blocks were added under goods art: AntennaReels, FloatBins and OilskinRack. They are the same kind of row this census already holds for these two prefabs: a switched-off quad that keeps the layout's block, and its sort foot, under the drawn goods. They draw nothing. The three houses for sale beside them let go of the square entirely, so they are not listed.
-
-This records existing content debt; it does not accept a look or authorize more square placeholders. No asset was changed and no scene was rendered.
+The Nine Mile Creek fish plant has released the layout squares, including disabled markers. The two wholesalers retain their disabled references. **66 explicit SpriteRenderer references in six prefabs** remain for `Assets/_Project/Art/Sprites/Square.png`, GUID `0c1634d5861312443ac89b42a97625b6`.
 
 ## Scope and maintenance
 
@@ -27,7 +17,6 @@ This records existing content debt; it does not accept a look or authorize more 
 | --- | ---: |
 | `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcBoatGearWholesaler.prefab` | 15 |
 | `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcCommunityHall.prefab` | 22 |
-| `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishPlant.prefab` | 50 |
 | `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishingGearWholesaler.prefab` | 24 |
 | `Assets/_Project/Prefabs/Props/Storage/CamperShoreLead.prefab` | 3 |
 | `Assets/_Project/Prefabs/Props/Storage/GinnyGearLocker.prefab` | 1 |
@@ -81,61 +70,6 @@ This records existing content debt; it does not accept a look or authorize more 
 | 7835466295187029648 | gym_equipment.skipping_rope | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 2, y: 1.3621798, z: 1} |
 | 2285363962650125835 | gym_equipment.squat_rack | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 4.0000005, y: 5.9417467, z: 1} |
 | 2347734893766794088 | gym_equipment.treadmill | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 3.9999998, y: 3.2772903, z: 1} |
-
-### `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishPlant.prefab`
-
-| Renderer fileID | Object name | Tint RGBA | Local scale XYZ |
-| --- | --- | --- | --- |
-| 3965781039780425417 | CanningConveyor | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 24, y: 2.8176641, z: 1} |
-| 407889897892073694 | ColdStoreDoorA | {r: 0.3, g: 0.3, b: 0.32, a: 1} | {x: 0.5999985, y: 6.762394, z: 1} |
-| 7494703892916933131 | ColdStoreDoorB | {r: 0.3, g: 0.3, b: 0.32, a: 1} | {x: 0.5999985, y: 6.762394, z: 1} |
-| 1944801372206881465 | ColdStoreWall | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 0.5999985, y: 27.73662, z: 1} |
-| 2860819194485899626 | DeliveryEdgeRail | {r: 0.85, g: 0.7, b: 0.2, a: 1} | {x: 0.5999985, y: 14.54105, z: 1} |
-| 5090604240282840050 | DispatchPallets | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 16, y: 4.4096565, z: 1} |
-| 1903441142509735340 | DoorStep | {r: 0.3, g: 0.3, b: 0.32, a: 1} | {x: 2.800003, y: 1.285574, z: 1} |
-| 6420372219635204209 | DryStoreRacks | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 24, y: 5.6053762, z: 1} |
-| 7299440088763908973 | Filler | {r: 0.4, g: 0.42, b: 0.45, a: 1} | {x: 6, y: 6.584534, z: 1} |
-| 1841617583090726179 | FilletTableA | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 24, y: 2.9215698, z: 1} |
-| 6447776041966647135 | FilletTableB | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 24, y: 2.9215698, z: 1} |
-| 3236908180549252331 | GradingTable | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 12, y: 2.9215703, z: 1} |
-| 2183987990841079353 | IntakeScale | {r: 0.4, g: 0.42, b: 0.45, a: 1} | {x: 4, y: 3.1839862, z: 1} |
-| 1947298915873887853 | IntakeTotes | {r: 0.25, g: 0.45, b: 0.7, a: 1} | {x: 3, y: 3.1786852, z: 1} |
-| 2379873953262691716 | Interior | {r: 0.62, g: 0.63, b: 0.63, a: 1} | {x: 96, y: 35.996105, z: 1} |
-| 3360208153927791607 | OfficeCounter | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 1.4000015, y: 5.465419, z: 1} |
-| 1093289573295555318 | OfficeWall | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 0.5999985, y: 6.521181, z: 1} |
-| 5393332582201460072 | OfficeWestWallNorth | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 0.6000004, y: 4.142867, z: 1} |
-| 3600091528420070713 | OfficeWestWallSouth | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 0.6000004, y: 4.335703, z: 1} |
-| 9109465696936027174 | PackingTableA | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 8, y: 3.3072429, z: 1} |
-| 7866174225364084817 | PackingTableB | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 8, y: 3.3072429, z: 1} |
-| 1078513864442261556 | ReceptionBench | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 4, y: 1.3322277, z: 1} |
-| 6371140212240009322 | Retort | {r: 0.4, g: 0.42, b: 0.45, a: 1} | {x: 6, y: 7.197369, z: 1} |
-| 2316759123955711468 | ReturnsRail | {r: 0.85, g: 0.7, b: 0.2, a: 1} | {x: 15.700001, y: 2.0709705, z: 1} |
-| 6782901030354319712 | Shell | {r: 0.72, g: 0.74, b: 0.76, a: 1} | {x: 96, y: 45.188637, z: 1} |
-| 8617307760597031280 | StaffRoomWestWallNorth | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 0.6000004, y: 4.142867, z: 1} |
-| 3965860303970977298 | StaffRoomWestWallSouth | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 0.6000004, y: 4.335703, z: 1} |
-| 2860431140340403264 | StaffRowWall | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 60, y: 1.7645521, z: 1} |
-| 1481131701134342059 | StaffWashWestWall | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 0.5999985, y: 8.899495, z: 1} |
-| 1625842356780668731 | Zone_CanningLine | {r: 0.55, g: 0.62, b: 0.6, a: 1} | {x: 32, y: 12.855751, z: 1} |
-| 9159030749824882608 | Zone_DeliveryEdge | {r: 0.8, g: 0.77, b: 0.7, a: 1} | {x: 4, y: 12.855751, z: 1} |
-| 901326057444365837 | Zone_DispatchStaging | {r: 0.68, g: 0.64, b: 0.55, a: 1} | {x: 24, y: 5.1423016, z: 1} |
-| 4951698408672683128 | Zone_DryStore | {r: 0.68, g: 0.64, b: 0.55, a: 1} | {x: 32, y: 5.1423016, z: 1} |
-| 4545699681365135204 | Zone_FilletLine | {r: 0.55, g: 0.62, b: 0.6, a: 1} | {x: 32, y: 10.284601, z: 1} |
-| 4410875283941787782 | Zone_FinishedColdStore | {r: 0.6, g: 0.68, b: 0.78, a: 1} | {x: 28, y: 10.284601, z: 1} |
-| 4046543824928012653 | Zone_IntakeI1 | {r: 0.8, g: 0.77, b: 0.7, a: 1} | {x: 12, y: 5.1423006, z: 1} |
-| 3962724597899278701 | Zone_IntakeI2 | {r: 0.62, g: 0.63, b: 0.63, a: 1} | {x: 12, y: 5.1423, z: 1} |
-| 1557478547533969094 | Zone_LobsterCell | {r: 0.6, g: 0.68, b: 0.78, a: 1} | {x: 28, y: 5.1423, z: 1} |
-| 7966192486589647002 | Zone_Office | {r: 0.7, g: 0.66, b: 0.6, a: 1} | {x: 20, y: 7.7134514, z: 1} |
-| 8286144444548690478 | Zone_OutboundDock | {r: 0.62, g: 0.63, b: 0.63, a: 1} | {x: 12, y: 5.1423016, z: 1} |
-| 7520149861881018620 | Zone_Packing | {r: 0.55, g: 0.62, b: 0.6, a: 1} | {x: 24, y: 10.284601, z: 1} |
-| 2023085979929883138 | Zone_PlantServices | {r: 0.5, g: 0.5, b: 0.52, a: 1} | {x: 20, y: 7.7134514, z: 1} |
-| 815464153775814190 | Zone_RawChilledBuffer | {r: 0.6, g: 0.68, b: 0.78, a: 1} | {x: 28, y: 7.713451, z: 1} |
-| 4411138036123833131 | Zone_ReceivingAisle | {r: 0.8, g: 0.77, b: 0.7, a: 1} | {x: 12, y: 7.713451, z: 1} |
-| 7741397824037436368 | Zone_Reception | {r: 0.8, g: 0.77, b: 0.7, a: 1} | {x: 16, y: 7.7134514, z: 1} |
-| 2790124294653816884 | Zone_Refrigeration | {r: 0.5, g: 0.5, b: 0.52, a: 1} | {x: 28, y: 5.1423016, z: 1} |
-| 1224862977984875585 | Zone_ReturnsWash | {r: 0.55, g: 0.62, b: 0.6, a: 1} | {x: 12, y: 5.1423006, z: 1} |
-| 536756657175690762 | Zone_StaffEntranceWash | {r: 0.7, g: 0.66, b: 0.6, a: 1} | {x: 20, y: 7.7134514, z: 1} |
-| 4431859451482574411 | Zone_StaffRoom | {r: 0.7, g: 0.66, b: 0.6, a: 1} | {x: 20, y: 7.7134514, z: 1} |
-| 1929948195302007281 | Zone_WeighAndGrade | {r: 0.55, g: 0.62, b: 0.6, a: 1} | {x: 20, y: 12.855751, z: 1} |
 
 ### `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishingGearWholesaler.prefab`
 

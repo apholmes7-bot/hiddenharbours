@@ -115,6 +115,7 @@ namespace HiddenHarbours.World
                     lit.transform.SetParent(go.transform, false);
                     var litRenderer = lit.AddComponent<SpriteRenderer>();
                     litRenderer.sprite = piece.NightSprite;
+                    litRenderer.color = new Color(1f, 1f, 1f, piece.NightOpacity);
                     litRenderer.sortingOrder = def.NightSortingOrder;
                     lit.SetActive(false);
                     _nightPictures.Add(lit);
