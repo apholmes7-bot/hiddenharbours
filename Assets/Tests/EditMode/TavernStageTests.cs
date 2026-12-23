@@ -104,7 +104,8 @@ namespace HiddenHarbours.Tests.EditMode
                     }
                     Assert.That(Overlaps(a, b, d0, d1), Is.False, t.name + " stands on the dance floor");
                     bool onStage = Overlaps(a, b, s0, s1);
-                    Assert.That(onStage, Is.EqualTo(StPetersTavern.StageStoolNames.Contains(t.name)),
+                    bool bandSeat = StPetersTavern.StageStoolNames.Any(name => t.name == name || t.name == name + " chair");
+                    Assert.That(onStage, Is.EqualTo(bandSeat),
                                 t.name + (onStage ? " stands on the stage" : " is a stage stool off the stage"));
                 }
                 Assert.That(looked, Is.GreaterThan(10), "the barroom's pieces were looked at");
