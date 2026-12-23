@@ -41,7 +41,7 @@ namespace HiddenHarbours.Tools.RigBaking
         // Refresh only the requested skins. Keep the existing weather meshes and visual links.
         public static void BakeActivitySkins13Cli()
         {
-            string[] args = Environment.GetCommandLineArgs();
+            string[] args = System.Environment.GetCommandLineArgs();
             int index = Array.IndexOf(args, "-outfitKeys");
             if (index < 0) throw new ArgumentException("Specify -outfitKeys");
             var kit = CharacterRigKit.Rig13;
