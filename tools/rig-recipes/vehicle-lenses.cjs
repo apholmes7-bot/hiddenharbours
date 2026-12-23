@@ -67,7 +67,7 @@ for(let p of fs.readdirSync(dir).filter(p=>p.endsWith('VehicleMesh.asset')&&!/tr
     }
     const rig=fromRig && rigLenses(id,s);
     const head=rig ? rig.heads : lenses(/Enduro|Trike/.test(id)?fs.readFileSync(dir+'../Wheels/'+id.toLowerCase()+'_ForkF.asset','utf8'):s,true);
-    const tail=rig?.tail.length ? rig.tail : lenses(s,false);
+    const tail=rig && rig.tail.length ? rig.tail : lenses(s,false);
     const yaml=(name,list)=>'  '+name+':\n'+list.map(([x,y,z])=>{
         if(!Number.isFinite(x+y+z)||z<=0)throw Error(id+' invalid socket');
         return '  - {x: '+x+', y: '+y+', z: '+z+'}\n';
