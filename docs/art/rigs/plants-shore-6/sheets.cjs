@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /* Shore plant kit 6: draws the proof sheets under proof/. Node 18+, built-in modules only; takes a minute or two.
-     node sheets.cjs            every sheet
+     node sheets.cjs            every sheet, each kind in its own process
      node sheets.cjs audit      today's shore plants (rig 5.1) at every depth, and today's floating and washed-up weed
      node sheets.cjs gate       today beside rig 6, three states, three times of day
      node sheets.cjs shore      a strip of shore 20 m wide at low, half and high tide
+     node sheets.cjs flats      20 x 15 m of flats at low tide, today and rig 6
      node sheets.cjs kit        every species, stage, season, bed, stand and loose piece of rig 6
    TODAY is rig 5.1 and the two older weed rigs, loaded from their own folders and never written to. The light is a Node
    twin of the game's plant shader; the water is a plain stand-in (checks/lib.cjs: through), not the game's. */
@@ -86,20 +87,20 @@ function shorePlants() {
   /* beds first, wide apart, in the thick of each kind's own ground; then stands; then singles over the rims and between */
   const free = (x, y, d, set) => all.every(q => (set && q.set !== set) || Math.hypot(q.x - x, (q.y - y) * 1.4) > d + (q.rad || 8));
   const scatter = (keys, rad, n, ok, o) => { for (let i = 0, c = 0; i < n * 60 && c < n; i++) { const x = 8 + r() * (SW - 16), y = 10 + r() * (SH - 20), h = height(x, y); if (!ok(x, y, h) || !free(x, y, rad * 0.8)) continue; const k = keys[(all.length + (r() * 2 | 0)) % keys.length]; put(k, x, y, Object.assign({ rad, v: r() * 4 | 0 }, o && o(r))); c++; } };
-  const rock = (x) => x < 262, mid = (x) => x >= 262 && x < 420, mar = (x) => x >= 420, has = (k) => k in R6.PIECES || R6.byKey[k];
+  const rock = (x) => x < 262, mid = (x) => x >= 262 && x < 420, mar = (x) => x >= 420;
   scatter(['KnottedWrack.bed5'], 58, 2, (x, y, h) => rock(x) && x > 50 && h < -0.35 && h > -1.25);
   scatter(['KnottedWrack.bed3', 'Bladderwrack.bed3'], 36, 6, (x, y, h) => (rock(x) || (mar(x) && x < 600)) && x > 30 && h < -0.15 && h > -1.6);
   scatter(['KnottedWrack.bed2', 'Bladderwrack.bed2'], 22, 9, (x, y, h) => (!mid(x) || r() < 0.15) && h < 0.0 && h > -1.6);
   scatter(['SugarKelp.bed5'], 54, 3, (x, y, h) => h < -2.1 && y < SH - 16); scatter(['SugarKelp.bed3'], 34, 5, (x, y, h) => h < -2.0);
   scatter(['Eelgrass.bed5', 'Eelgrass.bed3'], 40, 5, (x, y, h) => !rock(x) && h < -1.35 && h > -2.2); scatter(['Eelgrass.bed2'], 20, 5, (x, y, h) => !rock(x) && h < -1.1 && h > -2.2);
   scatter(['Cordgrass.stand3'], 40, 6, (x, y, h) => x > 440 && h > 0.15 && h < 1.1); scatter(['Cordgrass.stand2'], 22, 8, (x, y, h) => x > 425 && h > 0.05 && h < 1.2);
-  if (R6.PIECES['SaltmeadowHay.stand3']) { scatter(['SaltmeadowHay.stand3'], 38, 5, (x, y, h) => x > 440 && h > 1.2 && h < 2.1); scatter(['SaltmeadowHay.stand2', 'BlackRush.stand2'], 20, 7, (x, y, h) => x > 430 && h > 1.15 && h < 2.2); }
-  if (R6.PIECES['MarramGrass.stand3']) { scatter(['MarramGrass.line3', 'MarramGrass.stand3'], 36, 7, (x, y, h) => h > 2.5); }
+  scatter(['SaltmeadowHay.stand3'], 38, 5, (x, y, h) => x > 440 && h > 1.2 && h < 2.1); scatter(['SaltmeadowHay.stand2', 'BlackRush.stand2'], 20, 7, (x, y, h) => x > 430 && h > 1.15 && h < 2.2);
+  scatter(['MarramGrass.line3', 'MarramGrass.stand3'], 36, 7, (x, y, h) => h > 2.5);
   const st = (q) => ({ stage: q() < 0.35 ? 'mature' : q() < 0.6 ? 'young' : 'seedling' });
   scatter(['MarramGrass'], 13, 34, (x, y, h) => h > 2.45, st); scatter(['Cordgrass'], 12, 18, (x, y, h) => x > 415 && h > -0.1 && h < 1.2, st);
   scatter(['KnottedWrack', 'Bladderwrack'], 11, 30, (x, y, h) => (!mid(x) || r() < 0.10) && h < 0.05 && h > -1.7, st); scatter(['SugarKelp'], 18, 6, (x, y, h) => h < -1.95, st); scatter(['Eelgrass'], 12, 12, (x, y, h) => !rock(x) && h < -1.1, st);
-  if (globalThis.HH_LOW) scatter(['IrishMoss', 'SeaLettuce'], 9, 16, (x, y, h) => !mid(x) && h < -1.0 && h > -2.0, st);
-  return all.filter(p => has(p.key)).sort((a, b) => a.y - b.y);
+  scatter(['IrishMoss.bed2'], 18, 4, (x, y, h) => rock(x) && h < -1.2 && h > -2.05); scatter(['IrishMoss', 'SeaLettuce'], 8, 20, (x, y, h) => !mid(x) && h < -0.9 && h > -2.0, st); scatter(['BeachPea'], 22, 3, (x, y, h) => h > 2.45 && x < 420); scatter(['Glasswort.stand2', 'Glasswort'], 14, 6, (x, y, h) => x > 415 && h > 0.0 && h < 0.8);
+  return all.sort((a, b) => a.y - b.y);
 }
 /* the wrack line: walk the high-tide mark from the west edge and lay pieces nose to tail, each the best fit of those not just used */
 function wrackLine() {
@@ -134,6 +135,38 @@ function shore() {
   }
 }
 
+if (want === 'all') { for (const k of ['audit', 'gate', 'shore', 'flats', 'kit']) require('child_process').spawn(process.execPath, [__filename, k], { stdio: 'inherit' }).on('close', c => { if (c) process.exitCode = 1; }); return; }
 if (on('audit')) audit();
 if (on('gate')) gate();
+// ---- 4. the flats: 20 x 15 m at low tide, the pattern the eye first meets --------------------------------------------------------
+function flats() {
+  const W = 640, H = 480, r = L.mulberry(5), put = [], F = (x, y) => vnoise(x, y, 150, 31) * 0.7 + vnoise(x, y, 60, 32) * 0.3, kind = (x, y) => vnoise(x + 900, y, 200, 8) > 0.52 ? 'KnottedWrack' : 'Bladderwrack';
+  /* today: singles in clumps, thick in the middle, as the game scatters them */
+  const was = []; for (let i = 0; i < 9000; i++) { const x = r() * W, y = r() * H, f = F(x, y); if (f < 0.50) continue; if (was.every(q => Math.hypot(q.x - x, (q.y - y) * 1.3) > (f > 0.60 ? 21 : 34))) was.push({ x, y, key: kind(x, y), v: r() * 4 | 0, stage: f > 0.58 ? 'mature' : 'young' }); }
+  /* rig 6: a bed where a clump is thick, smaller ones toward its rim, singles outside; no picture within 4 m of its twin */
+  for (const [b, rad, lo, n] of [['bed5', 62, 0.66, 40], ['bed3', 38, 0.60, 60], ['bed2', 22, 0.54, 70], ['', 11, 0.48, 160]]) for (let i = 0, c = 0; i < n * 60 && c < n; i++) { const x = r() * W, y = r() * H; if (F(x, y) < lo || put.some(q => Math.hypot(q.x - x, (q.y - y) * 1.5) < (q.rad + rad) * 0.66)) continue; const k = kind(x, y), key = b ? k + '.' + b : k, o = [0, 1, 2, 3].filter(v => put.every(q => q.key !== key || q.v !== v || Math.hypot(q.x - x, q.y - y) > 128)); if (!o.length) continue; put.push({ x, y, rad, key, v: o[r() * o.length | 0], stage: b || r() < 0.5 ? 'mature' : 'young' }); c++; }
+  for (const [name, R, list] of [['today', R5, was], ['rig6', R6, put]]) { const c = new L.Canvas(W, H); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) c.rect(x, y, 1, 1, L.grade(ground('Ripple', x, y).map(v => v * 0.86), SKY.noon)); list.sort((a, b) => a.y - b.y).forEach(p => plant(c, R, R.frame(p.key, { water: -0.85, season: 'summer', stage: p.stage, variant: p.v }), Math.round(p.x), Math.round(p.y), SKY.noon)); out(c, 'flats-' + name, 1); }
+}
+
+// ---- 5. the whole kit ----------------------------------------------------------------------------------------------------------------
+function kit() {
+  /* rows of frames set on their roots, a label before each */
+  const sheet = (name, rows, bg, k) => { let H = 6, W = 0; const laid = rows.map(([label, fr]) => { const up = Math.max(...fr.map(f => f.mdl.pivot.y)), dn = Math.max(...fr.map(f => f.v.h - f.mdl.pivot.y)), y = H + 8 + up; H = y + dn + 5; W = Math.max(W, 6 + fr.reduce((a, f) => a + f.v.w + 6, 0)); return { label, fr, y, up }; }); const c = new L.Canvas(Math.max(W, 200), H, bg); for (const q of laid) { c.text(q.label, 4, q.y - q.up - 7, '#2a2a24'); let x = 6; for (const f of q.fr) { c.blit(R6.view(f, 'unlit'), f.v.w, f.v.h, x, q.y - f.mdl.pivot.y); x += f.v.w + 6; } } out(c, name, 1); if (k) out(c, name, k); };
+  const F = (key, o) => R6.frame(key, Object.assign({ season: 'summer', stage: 'mature', variant: 0 }, o)), V = [0, 1, 2, 3], sea = R6.SPECIES.filter(s => s.sea), dry = R6.SPECIES.filter(s => !s.sea), poses = (k) => [...new Set(R6.TIDE.map(w => R6.poseOf(k, w)))];
+  sheet('kit-sea', sea.flatMap(s => [[s.name + ': ' + poses(s.key).join(', ') + '. then young and seedling, dry and covered', poses(s.key).flatMap(p => V.map(v => F(s.key, { variant: v, pose: p }))).concat(['young', 'seedling'].flatMap(g => ['dry', 'covered'].map(p => F(s.key, { stage: g, pose: p, variant: 1 }))))]]), '#a08f70', 3);
+  for (const s of sea.filter(q => (q.key + '.bed3') in R6.PIECES)) sheet('beds-' + s.key, poses(s.key).flatMap(p => [[p + ', fresh', V.map(v => F(s.key + '.bed3', { variant: v, pose: p })).concat(V.map(v => F(s.key + '.bed2', { variant: v, pose: p })))], [p + ', 5 m, the last worn', V.map(v => F(s.key + '.bed5', { variant: v, pose: p, season: v === 3 ? 'winter' : 'summer' }))]]), p6(s.key), 2);
+  sheet('beds-drape', ['dry', 'awash', 'covered'].map(p => ['drape over a ledge, ' + p, V.map(v => F('KnottedWrack.drape3', { variant: v, pose: p })).concat(V.map(v => F('KnottedWrack.drape2', { variant: v, pose: p })))]), '#a08f70', 2);
+  function p6() { return '#a08f70'; }
+  const yr = (key) => R6.SEASONS.map((s, i) => F(key, { season: s, variant: i }));
+  sheet('kit-marsh', dry.map(s => [s.name + ': spring, summer, autumn, winter; young, seedling' + (poses(s.key).length > 1 ? '; standing in 0.5 and 1 m' : ''), yr(s.key).concat([F(s.key, { stage: 'young', variant: 1 }), F(s.key, { stage: 'seedling', variant: 2 })], poses(s.key).slice(1).map(p => F(s.key, { pose: p })))]), '#b8ab88', 3);
+  sheet('stands', Object.keys(R6.PIECES).filter(k => !R6.byKey[k.split('.')[0]].sea && !/2$/.test(k)).map(k => [k + ': the year', yr(k)]), '#b8ab88', 2);
+  sheet('stands-small', Object.keys(R6.PIECES).filter(k => !R6.byKey[k.split('.')[0]].sea && /2$/.test(k)).map(k => [k + ': four of them', V.map(v => F(k, { variant: v }))]), '#b8ab88', 2);
+  /* loose weed */
+  const c = new L.Canvas(470, 470, '#4f7d80'); let y = 10; c.text('floating: today, then rig 6 living, golden, bleached', 4, 3); for (const k of Object.keys(R6.LOOSE.float)) { const S = OLD.SPECIES[k]; let x = 4; S.variants.forEach((v, i) => { const q = OLD.render(k, { variant: i }, 'living'); c.blit(q.rgba, q.w, q.h, x, y); x += q.w + 2; }); x = 214; S.variants.forEach((v, i) => { const f = R6.loose('float', k, { variant: i }); c.blit(R6.view(f, 'unlit'), f.v.w, f.v.h, x, y); x += f.v.w + 2; }); y += S.cell.h; x = 214; for (const row of ['golden', 'bleached']) { S.variants.slice(0, 2).forEach((v, i) => { const f = R6.loose('float', k, { variant: i, row }); c.blit(R6.view(f, 'unlit'), f.v.w, f.v.h, x, y); x += f.v.w; }); } y += S.cell.h + 2; }
+  c.rect(0, y, 470, 470 - y, '#b39d74'); c.text('washed up: today, then rig 6', 4, y + 3, '#2a2a24'); let x = 4; for (const t of ['wisp', 'clump', 'mat']) for (const v of ['a', 'b']) { const q = WASH.render(t, v, 'beach'); c.blit(q.rgba, q.w, q.h, x, y + 12); x += q.w + 4; } x = 214; for (const t of ['wisp', 'clump', 'mat']) for (const v of V) { const f = R6.loose('washed', t, { variant: v }); c.blit(R6.view(f, 'unlit'), f.v.w, f.v.h, x, y + 12); x += f.v.w + 3; } y += 40; c.text('the eight lengths of wrack line, and six scraps', 4, y, '#2a2a24'); y += 9; x = 4; let mh = 0; for (let i = 0; i < 8; i++) { const f = R6.loose('line', i); if (x + f.v.w > 466) { x = 4; y += mh + 3; mh = 0; } c.blit(R6.view(f, 'unlit'), f.v.w, f.v.h, x, y); x += f.v.w + 5; mh = Math.max(mh, f.v.h); } for (let i = 0; i < 6; i++) { const f = R6.loose('scrap', i); if (x + f.v.w > 466) { x = 4; y += mh + 3; mh = 0; } c.blit(R6.view(f, 'unlit'), f.v.w, f.v.h, x, y + 8); x += f.v.w + 5; } y += mh + 6;
+  const h = new L.Canvas(470, y); h.blit(c.d, 470, 470, 0, 0); out(h, 'kit-loose', 1); out(h, 'kit-loose', 3);
+}
+
 if (on('shore')) shore();
+if (on('flats')) flats();
+if (on('kit')) kit();
