@@ -1,0 +1,415 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5d4ebc05de4cf6957872faaf3cb719, type: 3}
+  m_Name: KeyScene_rpt_harbour_works
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef
+  Id: keyscene.rpt_harbour_works
+  DisplayName: the harbour works
+  RegionId: region.rice_point
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 26220 bytes, sha256 94e5ca4c31c4d3a935c2cfd20870f1ebf8a3f44c34f5f72caf63a2b9a3729c49, scene keyscene.rpt_harbour_works
+  Placed: 0
+  Pieces:
+  - Id: shed.rpt_store
+    Kind: building
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: harbourOffice
+    State: 
+    At: {x: -110.861, y: -85.004}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 7
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-28,-12]'
+    - Key: rpt.sizeM
+      Value: '[12,8,5.5]'
+    - Key: rpt.note
+      Value: 'the old store reopened as the harbour office and store: shingled, a board sign over the door, two gooseneck lamps, single-pane windows lit at night'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: structure.rpt_net_loft
+    Kind: building
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: netLoft
+    State: 
+    At: {x: -130.513, y: -64.417}
+    Z: 5.024
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-55,-3]'
+    - Key: rpt.sizeM
+      Value: '[8,14,8.5]'
+    - Key: rpt.note
+      Value: 'two storeys: a gear store below, a loft above for mending trawl nets, a loading door and beam in the gable; proposed on the shed pad (the package''s stage-3 cold store site)'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 5.024
+  - Id: structure.rpt_weigh_shed
+    Kind: building
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: weighShed
+    State: 
+    At: {x: -94.727, y: -71.199}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-20.2,7.75]'
+    - Key: rpt.sizeM
+      Value: '[3.6,4.4,3.4]'
+    - Key: rpt.note
+      Value: a small shed over the platform scale where the catch is weighed before the truck
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: prop.rpt_net_rack_1
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: netFrame
+    State: 
+    At: {x: -125.782, y: -72.579}
+    Z: 5.034
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-47,-8]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor (the mending rack)
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.034
+  - Id: prop.rpt_net_rack_2
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: netFrame
+    State: 
+    At: {x: -123.442, y: -68.16}
+    Z: 5.026
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-47,-3]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.026
+  - Id: prop.rpt_yard_net_pile
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: netPile
+    State: 
+    At: {x: -120.219, y: -64.209}
+    Z: 5.018
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-46,2]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.018
+  - Id: prop.rpt_yard_trawl_doors
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: trawlDoor
+    State: 
+    At: {x: -117.23, y: -60.7}
+    Z: 5.012
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-45,6.5]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.012
+  - Id: prop.rpt_net_reel
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: netReel
+    State: 
+    At: {x: -129.889, y: -76.062}
+    Z: 5.058
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-49,-13]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.058
+  - Id: prop.rpt_wire_reel_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: wireReel
+    State: 
+    At: {x: -120.999, y: -59.27}
+    Z: 5.021
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-49,6]'
+    - Key: rpt.sizeM
+      Value: '[1.4,1,1.4]'
+    - Key: rpt.note
+      Value: a timber drum of trawl warp on its side
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 5.021
+  - Id: prop.rpt_wire_reel_2
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: wireReel
+    State: 
+    At: {x: -118.503, y: -57.762}
+    Z: 5.019
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-47.5,8.5]'
+    - Key: rpt.sizeM
+      Value: '[1.4,1,1.4]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 5.019
+  - Id: prop.rpt_yard_wood_stack
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: woodStack
+    State: 
+    At: {x: -120.739, y: -86.564}
+    Z: 4.966
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-36,-18]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 4.966
+  - Id: prop.rpt_office_bench
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: bench
+    State: 
+    At: {x: -105.08, y: -82.634}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 7
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-24,-7.2]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 4
+  Lights: []
+  RetiredIds: []
+  PlacementIds: []
