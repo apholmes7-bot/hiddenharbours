@@ -64,18 +64,26 @@ namespace HiddenHarbours.Tools.RigBaking
                 var def = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(VariantPathFor(kit, outfit.Key));
                 if (!def) throw new InvalidOperationException(outfit.Key);
                 SelectPersonalIdles(def);
+                if (outfit.Key == "hubert")
+                    foreach (var clip in host.EvaluateString("CharacterIso13.KITCHEN.clips.join(',')").Split(','))
+                        StampActivity(host, def, clip);
                 StampActivity(host, def);
                 def.MeshStates = Array.ConvertAll(def.Clips, clip => clip.StateKey);
                 def.ReachPx = CharacterSkinPose.MeasureReach(def);
                 EditorUtility.SetDirty(def);
             }
+            if (keys == null || Array.IndexOf(keys, "hubert") >= 0)
+            {
+                BakeSpoon();
+                Debug.Log(WriteTavernTracks(false, kit, new[] { "hubert" }));
+            }
             AssetDatabase.SaveAssets();
         }
 
         // Only the occupied couple and the keeper of the general store have these jobs.
-        static void StampActivity(IRigScriptHost host, CharacterSkinDef def)
+        static void StampActivity(IRigScriptHost host, CharacterSkinDef def, string clipName = null)
         {
-            string state = def.Preset switch
+            string state = clipName ?? def.Preset switch
             {
                 "lionel_cormier" => "waltzLead",
                 "bernadette_pitre" => "waltzFollow",

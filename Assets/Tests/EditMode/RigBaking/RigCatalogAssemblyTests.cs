@@ -367,6 +367,8 @@ namespace HiddenHarbours.Tests.RigBaking
                          "TalkCue", AzimuthConvention.Clockwise, "character"),
             // Added by the tavern hand props (2026-12-13): the props rig 12's tavern clips hold, painted by rig 12
             // (its prerequisite; the held bake reads its cell, scale and light off CharacterIso12).
+            new Snapshot("tavernStageProps", "docs/art/rigs/character/rig12-tavern-stage-clips/Art/tavernStageProps.js",
+                         "TavernStageProps", AzimuthConvention.Clockwise, "characterRig13"),
             new Snapshot("tavernProps", "docs/art/rigs/character/rig13/Art/tavernProps.js",
                          "TavernProps", AzimuthConvention.Clockwise, "characterRig13"),
             new Snapshot("trap", "docs/art/rigs/deck-loop-kit/Art/trapIsoRig.js",

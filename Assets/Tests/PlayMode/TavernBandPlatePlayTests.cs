@@ -230,6 +230,34 @@ namespace HiddenHarbours.Tests.PlayMode
                 finally { foreach (var r in hidden) if (r) r.forceRenderingOff = false; }
                 yield return Lens(0.3f);
                 yield return Still(clock, output, "kitchen-cook", ground + new Vector2(4f, 2.9f), (1d + StoveHour / 24d) * perDay, report);
+                if (Arg("-kitchenBeats") != null)
+                {
+                    var keeper = Array.Find(Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None),
+                        v => v.Routine && v.Routine.Id == "routine.hubert_gaudet");
+                    Assert.IsNotNull(keeper);
+                    var npc = keeper.Routine.Npc;
+                    var lengths = new TavernClipSchedule.SkinClipLengths(npc.Build.Visual.Skin);
+                    var entry = Array.Find(keeper.Routine.Entries, e => e.StationId == "station.st_peters.tavern_stove");
+                    var cook = (NpcBarKeeperActivityDef)entry.Doing;
+                    foreach (var desired in new[] { "stirPot", "tasteSpoon" })
+                    {
+                        bool found = false;
+                        for (double t = (1 + (entry.StartHour + .075) / 24) * perDay;
+                             t < (1 + (entry.StartHour + .37) / 24) * perDay; t += .05)
+                        {
+                            if (!TavernClipSchedule.TryKeeperStep(cook.Tasks, cook.RestSeconds, t,
+                                FigureKeyHash.Of(npc.Id), in lengths, out var key, out var scrub) ||
+                                key != desired || scrub < .45f || scrub > .55f) continue;
+                            yield return Still(clock, output, desired, ground + new Vector2(4f, 2.9f), t, report);
+                            var mesh = keeper.GetComponent<CharacterFigurePresenter>().AshoreFigure;
+                            Assert.AreEqual(desired, mesh.DrawnStateKey);
+                            report.AppendLine(desired + " frame " + mesh.DrawnFrame);
+                            found = true;
+                            break;
+                        }
+                        Assert.IsTrue(found, desired);
+                    }
+                }
                 yield return Lens(1f);
                 yield return Still(clock, output, "01-taproom-night", ground, downbeat, report);
                 yield return Lens(0.405f);

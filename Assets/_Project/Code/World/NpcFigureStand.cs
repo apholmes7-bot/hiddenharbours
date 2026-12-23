@@ -238,6 +238,8 @@ namespace HiddenHarbours.World
             if (!TryAtStation(out NpcActivityDef doing, out float stationHeading, out bool free) || !free) return;
             if (doing is NpcStandingActivityDef standing && standing.TurnDegrees > 0f)
                 _character.HoldHeading(standing.FacingDegrees(stationHeading, _keyHash));
+            else if (doing is NpcBarKeeperActivityDef keeper && keeper.WorkTurnDegrees != 0f)
+                _character.HoldHeading(Mathf.Repeat(stationHeading + keeper.WorkTurnDegrees, 360f));
             else if (doing is NpcDanceActivityDef dancer)
                 Dance(dancer);
             else if (doing is NpcBeatLoopActivityDef part)

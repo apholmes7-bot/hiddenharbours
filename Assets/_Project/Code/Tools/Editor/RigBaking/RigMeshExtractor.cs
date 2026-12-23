@@ -1628,6 +1628,15 @@ namespace HiddenHarbours.Tools.RigBaking
                 // which runs the widened file over pass 1's global, would return before installing it and read
                 // pass 1's unwidened literal. This turns the guard into "replace it": the widened file installs.
                 // Nothing else in the file moves.
+                ["tavernStageProps.js"] = new[]
+                {
+                    new InnerWidening
+                    {
+                        AnchorPattern = @"if \(root\.TavernStageProps\)",
+                        Insert = " delete root.TavernStageProps; else if (false)",
+                        Why = "Reload with the rig 13 camera and material exports on pass two.",
+                    },
+                },
                 ["tavernProps.js"] = new[]
                 {
                     new InnerWidening
@@ -1667,6 +1676,13 @@ namespace HiddenHarbours.Tools.RigBaking
         public static string ExpressionFor(string scriptPath, string symbol, string viewOptions = null)
         {
             string file = Path.GetFileName(scriptPath ?? string.Empty);
+            // Both hand prop sheets use the rig 13 camera and identical material windows.
+            if (file == "tavernStageProps.js")
+            {
+                // The cook takes only the spoon. The unused drum has a different tonal range.
+                if (symbol == "BIAS") return "MATS.ts_spoon.bias-MATS.ts_spoon.lo";
+                file = "tavernProps.js";
+            }
             return Reconstructions.TryGetValue(file, out var bySymbol)
                    && bySymbol.TryGetValue(symbol, out string expr)
                 ? expr.Replace(ViewOptionsToken,

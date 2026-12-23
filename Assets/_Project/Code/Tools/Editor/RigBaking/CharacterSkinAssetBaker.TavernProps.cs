@@ -90,6 +90,16 @@ namespace HiddenHarbours.Tools.RigBaking
         public static string WriteRig12TavernPropTracks(bool dryRun) =>
             WriteTavernTracks(dryRun, CharacterRigKit.Rig12, CharacterOutfits.Rig12VillagerKeys);
 
+        static void BakeSpoon()
+        {
+            var source = HeldPropFleet.FamilyNamed(HeldPropMeshDef.TavernFamily);
+            var kitchen = new HeldPropFamily(source.Family, "tavernStageProps", source.CellPath,
+                "the keeper's spoon", extraSymbols: source.ExtraSymbols, materialsBuilder: source.MaterialsBuilder);
+            var spoon = RigPropMeshBaker.BakeHeld(HeldPropFleet.Make(kitchen, "spoon"));
+            spoon.FlatTones = true;
+            EditorUtility.SetDirty(spoon);
+        }
+
         static string WriteTavernTracks(bool dryRun, CharacterRigKit kit, string[] people)
         {
             HeldPropFamily family = HeldPropFleet.FamilyNamed(HeldPropMeshDef.TavernFamily);
@@ -111,7 +121,14 @@ namespace HiddenHarbours.Tools.RigBaking
                                ?? throw new InvalidOperationException("Missing villager skin: " + path);
                     var tracks = new List<ClipPropTrack>();
                     int keys = 0;
-                    foreach (string state in TavernStatesFor(host, key))
+                    var states = new List<string>(TavernStatesFor(host, key));
+                    if (kit == CharacterRigKit.Rig13 && key == "hubert")
+                    {
+                        var cooking = host.EvaluateString($"{g}.KITCHEN.clips.join(',')").Split(',');
+                        states.AddRange(cooking);
+                        tavernClips.UnionWith(cooking);
+                    }
+                    foreach (string state in states)
                     {
                         if (!tavernClips.Contains(state) || !skin.DrawsAsMesh(state)) continue;
                         if (!skin.TryGetClip(state, out CharacterSkinDef.SkinClip clip))
