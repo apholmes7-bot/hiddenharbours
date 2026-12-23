@@ -17,7 +17,7 @@ laying it down, for all three. **The rules are not built, and are the game side'
 
 1. **One that is taken stays away.** `schedule` saves nothing, so by itself it would show the same animal again at once. Keep a small ledger of taken
    animals, keyed by place and slot, and draw none that is in it: `ClamHoleLedger.cs` does this for dug clams. This adds to the save, so it needs the
-   save owner's yes. How long one stays away is his to say; we would try two days.
+   save owner's yes. A taken animal stays away for **two game days** (decided 2026-12-23): 3,600 seconds of `totalSeconds`, not the next tide as for a clam.
 2. **When it can be taken.** An animal leaves at 1.2 m, so with an arm shorter than that nobody ever catches one. We would allow the grab while it is rearing or
    defending, and lower `leaveMetres` in `vectors/numbers.json` until a slow approach works and a rush does not. Not one that is dug in or under its stone.
 3. **Licence, size limit and nips** as for one from a pot: the same rules and the same gauge, or the pots lose their worth. Not ours to set.
