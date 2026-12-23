@@ -259,7 +259,7 @@
 
   /* harbourOffice: the old store reopened as the harbour office; 12 along the wharf by 8, cedar shingles and white trim, a tarred shingle
      gable roof along e, greened at the eave, a square of new shingles where it leaked and the ladder still lying on it; on its south
-     side three windows and the word board with its two lamps, the door, a notice board, the barometer in its glazed case, and a bench */
+     side three windows and the word board with its two lamps, the door, a notice board, the barometer in its glazed case (the bench is its own row) */
   B.harbourOffice = function (C) { const mk = begin(C), o = C.s.o, hw = 6, hd = 4, eave = 3.9, ridge = 6.5, fz = 0.3;
     const W = walls(C, -hw, hw, -hd, hd, 0, eave, { mat: 'rfCedar', tex: RF.WALL.shingle({ seed: 9, age: 1, mat: 'rfCedar', mat2: 'rfCedarW', share: 0.16, patches: [{ u0: 8.3, u1: 9.4, v0: 2.6, v1: 3.6, mat: 'rfCedarN' }] }), gable: ['E', 'W'], ridge, skirt: fz,
       holes: { S: [hole(1.2, 2.3, 0.95, 2.0), hole(4.0, 5.1, 0.95, 2.0), hole(6.85, 7.95, fz, fz + 2.05), hole(9.7, 10.8, 0.95, 2.0)], E: [hole(1.2, 2.2, 0.95, 2.0), hole(5.6, 6.6, 0.95, 2.0), hole(3.5, 4.4, 4.0, 4.85)],
@@ -274,12 +274,11 @@
     RF.gutter(C, -hw - 0.2, hw + 0.2, -hd - 0.3, eave - 0.12, { sag: 0.05, pipe: -5.75, wall: -hd });
     wordBoard(C, o.sign || KINDS.harbourOffice.sign, 1.4, -hd - 0.02, 2.6, { lampAt: [0.12, 0.88] });
     lampOf(C, 'incandescent', 0.55, -hd - 0.3, 2.15, 0.4, 2.2); box(C, 0.45, 0.65, -hd - 0.2, -hd - 0.02, 2.0, 2.3, 'rptBoard', { tag: 'office.doorlamp' });   // the door lamp
-    // the notice board, papers curling on it, under a little pent roof; the barometer in its case; the bench under the west windows
+    // the notice board, papers curling on it, under a little pent roof; the barometer in its case; the bench is its own row
     fbox(C, W.S.M, 8.25, 9.35, 1.0, 1.95, 0.0, 0.07, 'rptGreen', { tag: 'office.notices' }); fbox(C, W.S.M, 8.33, 9.27, 1.08, 1.87, 0.07, 0.08, 'rfSack', { tag: 'office.notices', b: -1 });
     for (const [a, z, w, q, m] of [[8.4, 1.45, 0.25, 0.34, 'rptBoard'], [8.74, 1.52, 0.2, 0.26, 'rfClothB'], [9.0, 1.4, 0.2, 0.4, 'rptBoard'], [8.5, 1.14, 0.32, 0.22, 'rfCloth'], [8.92, 1.13, 0.22, 0.18, 'yel']]) fbox(C, W.S.M, a, a + w, z, z + q, 0.08, 0.09, m, { tag: 'office.paper' });
     fbox(C, W.S.M, 8.17, 9.43, 1.95, 2.03, 0.0, 0.24, 'rfTin', { tag: 'office.notices' });
     fbox(C, W.S.M, 6.05, 6.5, 1.15, 1.95, 0.0, 0.12, 'wood', { tag: 'office.barometer' }); fbox(C, W.S.M, 6.13, 6.42, 1.5, 1.86, 0.12, 0.13, 'rptBoard', { tag: 'office.barometer' }); fbox(C, W.S.M, 6.24, 6.31, 1.23, 1.62, 0.13, 0.14, 'rptIron', { tag: 'office.barometer' });
-    bench(C, -3.45, -2.0, -hd - 0.12, 0.44);
     C.door = { e: 1.4, n: -hd, z: fz, facing: 'S' };
     end(C, mk); };
 
@@ -360,7 +359,7 @@
   Object.assign(NS.RAMP, {
     rptDeck: ['#47433c', '#57524a', '#68625a', '#7a746a', '#8c857b', '#9d968b'],     // deck plank, salt-grey
     rptCrib: ['#36332f', '#433f3a', '#514c46', '#5f5952', '#6d675f', '#7b746b'],     // crib logs above the tide
-    rptBarn: ['#5c5f5a', '#6f726c', '#83867f', '#979a92', '#aaada4', '#bbbdb4'],     // the barnacle band
+    rptBarn: ['#4c4e48', '#5b5d56', '#6b6d65', '#7b7d74', '#8b8d83', '#9b9c92'],     // the barnacle band
     rptWeed: ['#2b2713', '#363119', '#423c1f', '#4e4826', '#5b542d', '#686034'],     // rockweed
   });
   Object.assign(TEX, {
@@ -369,15 +368,15 @@
   });
   Object.assign(NS.RAMP, {
     rdOld: ['#403d38', '#4e4a44', '#5d5850', '#6c675e', '#7b756b', '#8a8479'],       // a plank that has been there since the start
-    rdNew: ['#5e4f38', '#725f44', '#867152', '#9a8361', '#ad9571', '#bea783'],       // one put in since
-    rdWorn: ['#575249', '#696358', '#7b7568', '#8d8678', '#9f9788', '#afa798'],      // polished by wheels
+    rdNew: ['#564b3a', '#695c48', '#7d6e57', '#908067', '#a39278', '#b5a48a'],       // one put in since
+    rdWorn: ['#524d45', '#635d53', '#746e62', '#867f72', '#978f81', '#a79f90'],      // polished by wheels
   });
   /* the deck's planks for one tile variant: TILE.planks a tile, each of its own lengths, three ages, a few replaced, in variant 3 a short
      length gone and the dark below; the lane the forklift runs worn pale in two tracks (lane: their middle in n). u metres from the tile's
      west end, clamped so a tile's overlap repeats its own end plank */
-  const deckTex = (L, seed, lane, gone) => RF.make((u, v) => { const j = Math.max(0, Math.min(TILE.planks - 1, fl(u / L * TILE.planks))), len = 2.7 + 1.9 * hsh(j, seed, 3), q = v + hsh(j, seed, 4) * len + 20, k = fl(q / len), h = hsh(j * 9 + k, seed, 5), g = hsh(j * 9 + k, seed, 6); let t = h < 0.32 ? -1 : h > 0.72 ? 1 : 0, m = g < 0.36 ? 'rdOld' : g > 0.93 ? 'rdNew' : null;
-    if (gone && gone.some(p => p[0] === j && v >= p[1] && v < p[2])) return [-2, 'rfTar']; if (md(q, len) < 0.09) return [-2, 'rdOld'];
-    const d = Math.min(Math.abs(v - lane - 0.62), Math.abs(v - lane + 0.62)); if (d < 0.2 + 0.1 * hsh(j, seed, 8)) { m = 'rdWorn'; t = hsh(j, seed, 9) < 0.4 ? 0 : 1; } return [t, m]; });
+  const deckTex = (L, seed, lane, gone) => RF.make((u, v) => { const j = Math.max(0, Math.min(TILE.planks - 1, fl(u / L * TILE.planks))), len = 2.7 + 1.9 * hsh(j, seed, 3), q = v + hsh(j, seed, 4) * len + 20, k = fl(q / len), h = hsh(j * 9 + k, seed, 5), g = hsh(j * 9 + k, seed, 6); let t = h < 0.26 ? -1 : h > 0.8 ? 1 : 0, m = g < 0.34 ? 'rdOld' : g > 0.955 ? 'rdNew' : null;
+    if (gone && gone.some(p => p[0] === j && v >= p[1] && v < p[2])) return [-2, 'rfTar']; if (md(q, len) < 0.075) return [Math.max(-1, t - 1), m];
+    const d = Math.min(Math.abs(v - lane - 0.62), Math.abs(v - lane + 0.62)); if (d < 0.2 + 0.1 * hsh(j, seed, 8)) { m = 'rdWorn'; t = hsh(j, seed, 9) < 0.7 ? 0 : 1; } return [t, m]; });
   /* a crib face for one tile variant, by absolute height v and u metres from the tile's middle: stacked logs, each length its own tone,
      tie ends; rust run down from the bolts; the barnacle band's edges ragged in blocks; the weed hanging in clumps of uneven length */
   const cribTex = (seed) => RF.make((u, v) => { const c = md(v, 0.3), r = fl(v / 0.3), k = fl((u + hsh(r, seed, 1) * 1.7) / 1.7), h = hsh(k, r, seed + 3); for (const b of [-0.72, 0.6]) { const top = 3.0 - 0.3 * fl(hsh(b * 10, seed, 7) * 3); if (Math.abs(u - b) < 0.07 && v < top && v > top - 0.5 - 0.9 * hsh(b * 10, seed, 8)) return [0, 'rfTinR']; }
@@ -397,10 +396,10 @@
   B.deck = function (C) { const mk = begin(C), o = C.s.o, L = +o.L, h = L / 2 + TILE.ov, w = o.w.map(Number), s = +(o.slope || 0), v = +(o.v || 0), head = w[1] > 5, seed = (head ? 100 : 200) + v * 7, q = L / 2;
     F(C, [[-h, w[0], -s * h], [h, w[0], s * h], [h, w[1], s * h], [-h, w[1], -s * h]], 'rptDeck', { tag: 'deck.plank', tex: deckTex(L, seed, head ? -4.35 : 0, GONE[v]), uv: [[q - h, w[0]], [q + h, w[0]], [q + h, w[1]], [q - h, w[1]]] });
     // the cap log along each side, let in flush, its lengths told apart, gouged where a hull or a load has hit it
-    const top = (e, n, d) => [e, n, s * e + d], CT = RF.make((u) => { const m = hsh(fl(u / 0.31), seed, 31), z = fl(u / 0.56); return m < 0.14 ? [0, 'rfNew'] : m > 0.86 ? [-2, null] : [hsh(z, seed, 32) < 0.4 ? -1 : 0, null]; });
+    const top = (e, n, d) => [e, n, s * e + d], CT = RF.make((u) => { const m = hsh(fl(u / 0.31), seed, 31), z = fl(u / 0.56); return m < 0.07 ? [0, 'rfBare'] : m > 0.86 ? [-2, null] : [hsh(z, seed, 32) < 0.4 ? -1 : 0, null]; });
     for (const [a, b] of [[w[0], w[0] + 0.28], [w[1] - 0.28, w[1]]]) F(C, [top(-h, a, 0.004), top(h, a, 0.004), top(h, b, 0.004), top(-h, b, 0.004)], 'rptCreo', { tag: 'deck.cap', tex: CT, uv: [[q - h, 0], [q + h, 0], [q + h, 0.28], [q - h, 0.28]] });
     // bolt heads over the stringers, on some planks only
-    for (let j = 0; j < TILE.planks; j++) for (const n of head ? [-5, -1.6, 1.6, 5] : [-2.9, 2.9]) if (hsh(j, fl(n * 3) + v, 33) < 0.3) { const e = -q + (j + 0.5) * L / TILE.planks; flatAt(C, e, n, 0.055, s, 'rfTinR'); }
+    for (let j = 0; j < TILE.planks; j++) for (const n of head ? [-5, -1.6, 1.6, 5] : [-2.9, 2.9]) if (hsh(j, fl(n * 3) + v, 33) < 0.12) { const e = -q + (j + 0.5) * L / TILE.planks; flatAt(C, e, n, 0.055, s, 'rfTinR'); }
     end(C, mk); };
 
   /* cribFace: one tile of a crib face under the deck edge: the cap log along the top, proud of the face, then the stacked logs down
@@ -412,12 +411,12 @@
     const face = clipBy([[-h, -60], [h, -60], [h, capZ(h)], [-h, capZ(-h)]], above);
     for (let k = 0; k + 1 < cuts.length; k++) { const p = clipBy(clipBy(face, (q) => q[1] - cuts[k]), (q) => cuts[k + 1] - q[1]); if (p) faceF(C, p, 0, looks[k][0], looks[k][1], looks[k][3], looks[k][2]); }
     const cap = clipBy([[-h, capZ(-h)], [h, capZ(h)], [h, top(h)], [-h, top(-h)]], above);
-    if (cap) { const CT = RF.make((u) => { const m = hsh(fl((u + 9) / 0.33), seed, 31); return m < 0.12 ? [1, 'rfBare'] : m > 0.88 ? [-2, null] : [m < 0.4 ? -1 : 0, null]; }); faceF(C, cap, -TILE.capOut, 'rptCreo', CT, (e, z) => [e, z], 'crib.cap');
+    if (cap) { const CT = RF.make((u) => { const m = hsh(fl((u + 9) / 0.33), seed, 31); return m < 0.06 ? [0, 'rfBare'] : m > 0.88 ? [-2, null] : [m < 0.4 ? -1 : 0, null]; }); faceF(C, cap, -TILE.capOut, 'rptCreo', CT, (e, z) => [e, z], 'crib.cap');
       F(C, [[-h, -TILE.capOut, top(-h)], [h, -TILE.capOut, top(h)], [h, 0, top(h)], [-h, 0, top(-h)]], 'rptCreo', { tag: 'crib.capTop', b: 1 }); }
     // a ladder's recess: a dark slot in the logs where a ladder hangs (o.recess: its middle, metres along the tile); a timber sprung off
     // its bolts in variant 2, standing out at one end with the dark behind it; a rusted strap
     const strip = (a, b, za, zb, n, mat, tag, bb) => { const p = clipBy([[a, za], [b, za], [b, zb], [a, zb]], above); if (p) F(C, p.map(([e, z]) => [e, n, z]), mat, { tag, b: bb || 0 }); };
-    if (o.recess != null) { const r = +o.recess; strip(r - 0.46, r + 0.46, -60, -0.12, -TILE.capOut - 0.005, 'rfTar', 'crib.recess', -1); for (const q of [r - 0.52, r + 0.46]) strip(q, q + 0.08, -60, -0.02, -TILE.capOut - 0.02, 'rptCreo', 'crib.recessPost', 0); }
+    if (o.recess != null) { const r = +o.recess; { const q = clipBy([[r - 0.4, -60], [r + 0.4, -60], [r + 0.4, -0.3], [r - 0.4, -0.3]], above); if (q) faceF(C, q, -0.01, 'rptWeed', RF.make((u, v) => { const c = md(v, 0.3), k = hsh(fl(v / 0.3), 3, 5), w = v < lo + 0.3 * hsh(fl(u / 0.2), 3, 7); return [c < 0.09 ? -2 : k < 0.4 ? -2 : -1, w ? null : 'rptCreo']; }), (e, z) => [e, z + zt], 'crib.recess'); } for (const q of [r - 0.48, r + 0.4]) strip(q, q + 0.08, -60, -0.02, -TILE.capOut - 0.02, 'rptCreo', 'crib.recessPost', 0); }
     if ((o.v | 0) === 2 && zt + b0 < 1.5) { const z = 2.55 - zt; F(C, [[-0.5, -0.005, z - 0.16], [1.02, -0.005, z - 0.3], [1.02, -0.005, z + 0.16], [-0.5, -0.005, z + 0.02]], 'rfTar', { tag: 'crib.gap', b: -1 }); F(C, [[-0.55, -0.02, z], [1.0, -0.12, z - 0.2], [1.0, -0.12, z + 0.06], [-0.55, -0.02, z + 0.24]], 'rfBare', { tag: 'crib.sprung' }); F(C, [[-0.55, -0.02, z + 0.24], [1.0, -0.12, z + 0.06], [1.0, 0, z + 0.06], [-0.55, 0, z + 0.24]], 'rfBare', { tag: 'crib.sprung', b: 1 }); }
     end(C, mk); };
 

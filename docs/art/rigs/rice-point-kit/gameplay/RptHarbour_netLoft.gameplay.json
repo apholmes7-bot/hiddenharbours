@@ -16,14 +16,14 @@
  "sprite": {
   "file": "RptHarbour_netLoft.png",
   "w": 278,
-  "h": 508,
+  "h": 509,
   "pivotPx": [
    139,
-   361
+   362
   ],
   "pivotUnity": [
    0.5,
-   0.28937
+   0.288802
   ],
   "ppu": 32,
   "dir": 4,
@@ -41,12 +41,12 @@
    4.3
   ],
   "n": [
-   -8.1,
+   -8.328,
    7.3
   ],
   "z": [
    0,
-   8.55
+   9.37
   ]
  },
  "foot": [
@@ -112,7 +112,7 @@
   "facing": "S (the front the camera sees)",
   "px": [
    139,
-   498.856
+   499.856
   ]
  },
  "era": "rustic",
@@ -136,7 +136,7 @@
     ],
     "px": [
      118.222,
-     418.816
+     419.816
     ],
     "kind": "incandescent",
     "colour": "#ffd9a0",
@@ -153,7 +153,7 @@
     ],
     "px": [
      159.778,
-     418.816
+     419.816
     ],
     "kind": "incandescent",
     "colour": "#ffd9a0",

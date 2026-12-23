@@ -16,14 +16,14 @@
  "sprite": {
   "file": "RptRoad_wharfHouse.png",
   "w": 246,
-  "h": 389,
+  "h": 390,
   "pivotPx": [
    123,
-   287
+   288
   ],
   "pivotUnity": [
    0.5,
-   0.262211
+   0.261538
   ],
   "ppu": 32,
   "dir": 4,
@@ -46,7 +46,7 @@
   ],
   "z": [
    0,
-   8.51
+   8.7
   ]
  },
  "foot": [
@@ -112,7 +112,7 @@
   "facing": "S (the front the camera sees)",
   "px": [
    51,
-   357.02
+   358.02
   ]
  },
  "era": "rustic",
@@ -133,7 +133,7 @@
    "facing": "S",
    "px": [
     51,
-    357.02
+    358.02
    ]
   },
   "glowingWindows": 0,

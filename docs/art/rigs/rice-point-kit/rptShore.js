@@ -97,7 +97,7 @@
   /* These lie against her or near her: the drifts cover the edge where her bottom goes into the beach, so each sorts by its own south
      edge, in front of her. The sand is the beach's own colour, a step or two about it, its wind ripples broad flat bands. */
   const RF = root.RptFinish, fl = Math.floor, { heap, patch, ropeCoil } = RH.lib;
-  Object.assign(NS.RAMP, { rsSand: ['#7d7159', '#8f8268', '#a19378', '#b2a489', '#c2b59a', '#d1c5ab'], rsSandW: ['#5f5644', '#6f6551', '#7f745e', '#8f846c', '#9f947b', '#aea48b'], rsWeed: ['#2c2a18', '#3a3720', '#494529', '#585333', '#67613e', '#76704b'] });
+  Object.assign(NS.RAMP, { rsSand: ['#756a53', '#867a61', '#978a70', '#a7997e', '#b6a88d', '#c4b79c'], rsSandW: ['#5f5644', '#6f6551', '#7f745e', '#8f846c', '#9f947b', '#aea48b'], rsWeed: ['#2c2a18', '#3a3720', '#494529', '#585333', '#67613e', '#76704b'] });
   const RIP = (seed) => RF.make((u, v) => { const q = v + Math.sin(u * 1.3 + seed) * 0.12 + Math.sin(u * 0.47 + seed * 2) * 0.2, k = fl(q / 0.27); return [hsh(k, seed, 5) < 0.34 ? -1 : hsh(k, seed, 6) > 0.78 ? 1 : 0, null]; });
   /* a drift L long by 2.4 deep, h high at its back, its toe ragged, its back edge standing against whatever stopped it */
   function drift(C, L, dp, h, seed) { const K = 16, prof = (t) => Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, t))), 0.6), toe = [], sh = [], cr = []; for (let i = 0; i <= K; i++) { const t = i / K, e = (t - 0.5) * L, q = prof(t); toe.push([e, -dp * (0.35 + 0.65 * q) * (0.86 + 0.28 * hsh(i, seed, 3)), 0]); sh.push([e * 0.97, -dp * 0.42 * q, h * 0.62 * q * (0.85 + 0.3 * hsh(i, seed, 4))]); cr.push([e * 0.94, 0.05, h * q * (0.8 + 0.35 * hsh(i, seed, 5))]); }

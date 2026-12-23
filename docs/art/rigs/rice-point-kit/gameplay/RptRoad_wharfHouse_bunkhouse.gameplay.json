@@ -16,14 +16,14 @@
  "sprite": {
   "file": "RptRoad_wharfHouse_bunkhouse.png",
   "w": 246,
-  "h": 389,
+  "h": 390,
   "pivotPx": [
    123,
-   287
+   288
   ],
   "pivotUnity": [
    0.5,
-   0.262211
+   0.261538
   ],
   "ppu": 32,
   "dir": 4,
@@ -46,7 +46,7 @@
   ],
   "z": [
    0,
-   8.51
+   8.7
   ]
  },
  "foot": [
@@ -112,7 +112,7 @@
   "facing": "S (the front the camera sees)",
   "px": [
    51,
-   357.02
+   358.02
   ]
  },
  "era": "rustic",
@@ -134,7 +134,7 @@
     ],
     "px": [
      76.6,
-     310.881
+     311.881
     ],
     "kind": "incandescent",
     "colour": "#ffd9a0",
@@ -155,10 +155,10 @@
    "facing": "S",
    "px": [
     51,
-    357.02
+    358.02
    ]
   },
-  "glowingWindows": 6,
+  "glowingWindows": 5,
   "household": null,
   "interior": {
    "source": "the piece’s kit, rice-point-kit/rptRoad.js (KINDS.wharfHouse.residence); no interior is drawn: the exterior sprite only",
@@ -166,7 +166,7 @@
    "kitchen": true,
    "bathroom": true
   },
-  "interiorNote": "The crew's bunkhouse, lived in: its six front windows glow by night (its night picture) and its door lamp is lit."
+  "interiorNote": "The crew's bunkhouse, lived in: five of its six front windows glow by night (its night picture) and its door lamp is lit."
  },
  "stage": {
   "key": "bunkhouse",

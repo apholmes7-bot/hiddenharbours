@@ -46,7 +46,7 @@
   ],
   "z": [
    0,
-   6.01
+   6.2
   ]
  },
  "foot": [
@@ -156,7 +156,7 @@
     207.902
    ]
   },
-  "glowingWindows": 3,
+  "glowingWindows": 2,
   "household": null,
   "interior": {
    "source": "the piece’s kit, rice-point-kit/rptRoad.js (KINDS.marshCottage.residence); no interior is drawn: the exterior sprite only",

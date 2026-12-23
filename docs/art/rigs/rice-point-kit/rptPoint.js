@@ -13,7 +13,7 @@
    Pieces:  pointHouse . dayMark . poolRim { pool, outline } */
 (function (root) {
   'use strict';
-  const NS = root.NmcStores, RH = root.RptHarbour; if (!NS || !RH) throw new Error('rptPoint.js: load plaza-stores/nmcStores.js and rice-point-kit/rptHarbour.js first');
+  const NS = root.NmcStores, RH = root.RptHarbour, RF = root.RptFinish; if (!NS || !RH) throw new Error('rptPoint.js: load plaza-stores/nmcStores.js and rice-point-kit/rptHarbour.js first');
   const { F, box, cyl, stick, lamp, wall, TEX, md } = NS.lib, B = NS.B, { turn, roof, pane, door, walls, hole } = RH.lib;
   const begin = (C) => [C.out.length, C.lamps.length, C.st.length];
   const end = (C, mark) => { for (let i = mark[0]; i < C.out.length; i++) { const f = C.out[i]; if (typeof f.tex === 'string') { if (!TEX[f.tex]) throw new Error('rptPoint: no texture ' + f.tex); f.tex = TEX[f.tex]; } }
@@ -31,10 +31,6 @@
   function steps(C, e, w, n, fz) { const k = Math.max(1, Math.round(fz / 0.2)), rise = fz / k;
     for (let i = 0; i < k; i++) box(C, e - w / 2, e + w / 2, n - 0.3 * (k - i), n, i * rise, (i + 1) * rise, 'rptConc', { tag: 'house.step', top: 'rptConc', topB: 1 }); }
   function doorLamp(C, e, n, z) { box(C, e - 0.08, e + 0.08, n - 0.14, n, z - 0.14, z + 0.14, 'rptIron', { tag: 'house.lamp', noN: true }); lamp(C, e, n - 0.2, z - 0.05, '#ffd9a0', 0.45, 3.2); }
-  function chimney(C, e0, e1, n0, n1, z0, z1) { box(C, e0, e1, n0, n1, z0, z1 - 0.12, 'rptOchre', { tag: 'house.chimney', noTop: true });
-    box(C, e0 - 0.06, e1 + 0.06, n0 - 0.06, n1 + 0.06, z1 - 0.12, z1, 'rptConc', { tag: 'house.chimney.cap', top: 'rptConc' });
-    const ec = (e0 + e1) / 2, nc = (n0 + n1) / 2, f = Math.min(e1 - e0, n1 - n0) * 0.3;
-    F(C, [[ec - f, nc - f, z1 + 0.01], [ec + f, nc - f, z1 + 0.01], [ec + f, nc + f, z1 + 0.01], [ec - f, nc + f, z1 + 0.01]], 'rptIron', { tag: 'house.chimney.flue', b: -1 }); }
   function vent(C, e, n, z0) { cyl(C, e, n, 0.06, z0 - 0.2, z0 + 0.45, 6, 'rptIron', { tag: 'house.vent', top: 'rptIron' }); }
 
   /* pointHouse: a storey-and-a-half house on the point's bank top, 10 along e by 8, its front to the ledges: white clapboard with red
@@ -43,24 +39,24 @@
      (home.rice_point_point_house): it stands empty until it is bought, so the game shows its night picture only once someone lives
      there. */
   B.pointHouse = function (C) { const mk = begin(C), hw = 5, n0 = -3.6, n1 = 4, eave = 3.3, ridge = 7.2, fz = 0.5, nb = -4, bw = 1.4;
-    const side = { mat: 'rptWhite', tex: 'rptClapP' }, wins = [[0.8, 1.8], [2.3, 3.3], [6.7, 7.7], [8.2, 9.2]];
+    const side = { mat: 'rptWhite', tex: RF.WALL.clap({ seed: 31, age: 1, c: 0.22, foot: 0.7 }) }, tn = (seed) => RF.ROOF.cedar({ seed, c: 0.25, moss: 0.3, patches: seed === 33 ? [{ u0: -4.4, u1: -2.9, v0: 2.2, v1: 3.6, mat: 'rfTinO', flat: -1 }] : [] }), wins = [[0.8, 1.8], [2.3, 3.3], [6.7, 7.7], [8.2, 9.2]];
     const W = walls(C, -hw, hw, n0, n1, 0, eave, { mat: side.mat, tex: side.tex, gable: ['E', 'W'], ridge, cornerMat: 'rptRedTrim', skirt: fz,
       holes: { S: wins.map(([a, b]) => hole(a, b, 0.95, 2.35)) } });
-    for (const [a, b] of wins) pane(C, W.S, a, b, 0.95, 2.35, { frame: 'rptRedTrim' });
-    const R = roof(C, -hw, hw, n0, n1, eave, ridge, 'e', 'rptRoof', 'rptRoofT', 0.3, { fascia: 'rptRedTrim' }), s = R.slope;
+    wins.forEach(([a, b], i) => RF.win(C, W.S, a, b, 0.95, 2.35, { frame: 'rptRedTrim', dress: ['curtain', 'curtain', 'blind', 'net'][i], cloth: i < 2 ? 'rfCloth' : 'rfClothB', pull: 0.55, room: ['lit', 'lit', 'dim', 'dark'][i], seed: 3 + i * 4 }));
+    const R = roof(C, -hw, hw, n0, n1, eave, ridge, 'e', 'rfCedar', tn(33), 0.3, { fascia: 'rptRedTrim', cap: 'rfBare' }), s = R.slope;
     // the centre bay and its gable: one front wall from the ground to the gable's peak, proud of the main eave, its roof run back
     // into the main roof (behind the main slope it is hidden)
     const ke = eave + 0.5, zr = ke + bw * 1.0, ov = 0.25;
     const Wb = wall(C, { a: [-bw, nb], b: [bw, nb], out: [0, -1], z0: 0, top: ke, eave: ke, gable: [bw, zr], holes: [hole(0.95, 1.85, fz, fz + 2.0), hole(0.95, 1.85, eave + 0.55, eave + 1.45)],
       mat: side.mat, tex: side.tex, inMat: 'rptBoardG', t: 0.15, tag: 'bay.front', revMat: 'rptTrim' });
-    door(C, Wb, 0.95, 1.85, fz, fz + 2.0, { mat: 'rptRedTrim', frame: 'rptRedTrim', tex: 'rptFlatP' }); pane(C, Wb, 0.95, 1.85, eave + 0.55, eave + 1.45, { frame: 'rptRedTrim' });
+    door(C, Wb, 0.95, 1.85, fz, fz + 2.0, { mat: 'rptRedTrim', frame: 'rptRedTrim', tex: RH.lib.PLK(5) }); RF.win(C, Wb, 0.95, 1.85, eave + 0.55, eave + 1.45, { frame: 'rptRedTrim', dress: 'curtain', room: 'dim', seed: 9 });
     for (const e of [-bw, bw]) box(C, e - 0.07, e + 0.07, nb - 0.07, nb + 0.07, 0, ke, 'rptRedTrim', { tag: 'wall.corner' });
     box(C, -bw - 0.04, bw + 0.04, nb - 0.04, n0, 0, fz, 'rptConc', { tag: 'wall.foundation', noTop: true });
     const back = n0 + (zr - eave) / s + 0.3, zb = ke - ov + 0.05, zt = zr + 0.05;
-    F(C, [[-bw - ov, nb - ov, zb], [0, nb - ov, zt], [0, back, zt], [-bw - ov, back, zb]], 'rptRoof', { tag: 'bay.roof', tex: 'rptRoofT', uv: [[0, 0], [0, 2], [3, 2], [3, 0]] });
-    F(C, [[0, nb - ov, zt], [bw + ov, nb - ov, zb], [bw + ov, back, zb], [0, back, zt]], 'rptRoof', { tag: 'bay.roof', tex: 'rptRoofT', uv: [[0, 2], [0, 0], [3, 0], [3, 2]] });
+    F(C, [[-bw - ov, nb - ov, zb], [0, nb - ov, zt], [0, back, zt], [-bw - ov, back, zb]], 'rfCedar', { tag: 'bay.roof', tex: tn(41), uv: [[0, 0], [0, 2], [3, 2], [3, 0]] });
+    F(C, [[0, nb - ov, zt], [bw + ov, nb - ov, zb], [bw + ov, back, zb], [0, back, zt]], 'rfCedar', { tag: 'bay.roof', tex: tn(41), uv: [[0, 2], [0, 0], [3, 0], [3, 2]] });
     for (const [a, b] of [[[-bw - ov, nb - ov + 0.03, zb], [0, nb - ov + 0.03, zt]], [[0, nb - ov + 0.03, zt], [bw + ov, nb - ov + 0.03, zb]]]) F(C, [a, b, [b[0], b[1], b[2] - 0.14], [a[0], a[1], a[2] - 0.14]], 'rptRedTrim', { tag: 'bay.barge', b: -1 });
-    chimney(C, 3.0, 3.7, -0.35, 0.35, 6.4, 7.5); vent(C, -3.4, -1.4, eave + 0.05 + (-1.4 - n0) * s);
+    RF.chimney(C, 3.0, 3.7, -0.35, 0.35, 6.4, 7.5); RF.gutter(C, 1.7, hw + 0.2, n0 - 0.3, eave - 0.14, { sag: 0.06, pipe: 4.72, wall: n0 }); vent(C, -3.4, -1.4, eave + 0.05 + (-1.4 - n0) * s);
     steps(C, 0, 1.3, nb, fz); doorLamp(C, 0.8, nb, fz + 2.1);
     C.door = { e: 0, n: nb, z: fz, facing: 'S' };
     end(C, mk); };
@@ -110,7 +106,7 @@
   // ---- sizes, feet and households (metres about the ground point, square to the grid) ---------------------------------------------
   const KINDS = {
     pointHouse: { label: 'The point house', size: [10, 8, 7.5], foot: [-5, 5, -4, 4], building: true, era: 'rustic',   // an older storey-and-a-half (round 7)
-      residence: { windows: 5, kitchen: true, bathroom: true, note: 'For sale (home.rice_point_point_house) and empty until bought: the game shows its night picture once someone lives there.',
+      residence: { windows: 4, kitchen: true, bathroom: true, note: 'For sale (home.rice_point_point_house) and empty until bought: the game shows its night picture once someone lives there.',
         rooms: 'the front hall and stair in the centre bay; the parlour to the west; the kitchen to the east at the back, its door to the lane (north) and its window over the ledges; the bathroom off the kitchen (a small window on the east side); three bedrooms in the half storey, one under the centre gable' } },
     dayMark: { label: 'The day beacon on the point (port hand)', size: [1.5, 1.55, 4.96], foot: [-0.35, 0.35, -0.35, 0.35] },
     poolRim: { label: 'Rockweed and barnacles round a ledge pool', foot: null, walk: 'none', layer: 'ground' },

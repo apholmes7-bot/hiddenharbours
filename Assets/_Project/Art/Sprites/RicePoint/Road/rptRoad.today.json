@@ -17,12 +17,24 @@
     "sha256Lf": "823ce694e88354c29183bf2f1ac613bc5cb17ac2066ad05ec074601f576452c8"
    },
    {
+    "path": "rice-point-kit/lib/rptFinish.js",
+    "sha256Lf": "8b13d526e68d55e9b4f3f73650106c247e3453e87e00b20967345e83efd4163b"
+   },
+   {
     "path": "rice-point-kit/rptHarbour.js",
-    "sha256Lf": "fdca8260006d833fbcab987ea0b42723084e63f28e3c90b86d937ad6addbdd8d"
+    "sha256Lf": "0f03543f7aafd9904bc7502bfee408ccc15e2809c50c8dfcac2185d82775322b"
+   },
+   {
+    "path": "rice-point-kit/rptGear.js",
+    "sha256Lf": "e1fd03f4ac91d07955ca6b3864677c40dfb80cc80fe3070f6e495bd045225fda"
    },
    {
     "path": "rice-point-kit/rptRoad.js",
-    "sha256Lf": "8f4d17d432f34f3d77a7b9bc26012a9b8739d13e0b630ce345a83222d438994a"
+    "sha256Lf": "766b3ae950ac0bfd6373061a3ebc30f432bc3cb9a2ed5049bd862eeb742ec9b9"
+   },
+   {
+    "path": "rice-point-kit/rptYards.js",
+    "sha256Lf": "a25bce509a11111dc31f47370581b8a54ede8fa69d9caa27a244017282b55713"
    }
   ],
   "recordReader": {
@@ -57,46 +69,46 @@
   {
    "id": "keyscene.rpt_road_in",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_road_in.asset",
-   "sha256Lf": "58f6f1cb5fe3e9509f688af3354263dadd8317c2e1e9c0295d3725cc20d792be",
+   "sha256Lf": "abe856a4df262fef622abc6298c39c9f3447c8de83e5719bb44a085e2d1a93a3",
    "placed": false,
-   "rows": 14
+   "rows": 26
   }
  ],
  "recordsRead": [
   {
    "id": "keyscene.rpt_wharf",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
-   "sha256Lf": "0d072a5222aabaa73423ab3640109dae1ed8a97575b527824c1da2690420c19e"
+   "sha256Lf": "e4afbc169838b5e63b937310fb58fa0278bdb981b03936bd59936262e3fc54eb"
   },
   {
    "id": "keyscene.rpt_harbour_works",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
-   "sha256Lf": "431a23a6d01b6a3019e3bbef4e97361ae6f9c09e1a9ba73dfa3d2cd1be68a8b1"
+   "sha256Lf": "a45da7bca2fa5c55591ad7ab2a62892ebf70d29a5ab7a6e6615e419595dd7b83"
   },
   {
    "id": "keyscene.rpt_fish_landing",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
-   "sha256Lf": "ae454ce04af00276622d9dbdb2e5cdef50b8e65940fa504e0dcd17e4e0c1421d"
+   "sha256Lf": "c20f3fe7fe07399848b715db982ec60b3a721d1ffaf38fd066ef20719c0823f2"
   },
   {
    "id": "keyscene.rpt_beached_trawler",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_beached_trawler.asset",
-   "sha256Lf": "ac4035997923e05f2a8ced665796b8096ea7c56b5d51e28a4cf8a01bee3486b6"
+   "sha256Lf": "bde0b405ef9fe7d97066d83daea022c0360162900469984b54dff698d665cc84"
   },
   {
    "id": "keyscene.rpt_cove_marsh",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_cove_marsh.asset",
-   "sha256Lf": "4ab7c8540287fec28122a278a3635432866b723938b6aef9628b27d16f604fd3"
+   "sha256Lf": "ab66e40974e582de4c1187309a08ddc32ae81cfe57e280a492e2ebc9c50760a7"
   },
   {
    "id": "keyscene.rpt_road_in",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_road_in.asset",
-   "sha256Lf": "58f6f1cb5fe3e9509f688af3354263dadd8317c2e1e9c0295d3725cc20d792be"
+   "sha256Lf": "abe856a4df262fef622abc6298c39c9f3447c8de83e5719bb44a085e2d1a93a3"
   },
   {
    "id": "keyscene.rpt_point_ledges",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_point_ledges.asset",
-   "sha256Lf": "500ee48d302c1f5e7a28b17e91b5e6c96479a934077fd1ef689ccc1299bb452d"
+   "sha256Lf": "3c92cc5fc4e34f217eeb6045c6f83e9a303ab2abbbe92bdb3e5ff44c3d86d2cf"
   }
  ],
  "sprites": [
@@ -106,16 +118,16 @@
    "kit": "RptRoad (rice-point-kit)",
    "file": "RptRoad_strandHouse.png",
    "w": 406,
-   "h": 311,
+   "h": 322,
    "pivotPx": [
     203,
-    215
+    226
    ],
    "night": "RptRoad_strandHouse_night.png",
    "sidecar": "gameplay/RptRoad_strandHouse.gameplay.json",
    "rows": 1,
    "places": 1,
-   "opaque": 104526
+   "opaque": 106805
   },
   {
    "name": "RptRoad_coveHouse",
@@ -132,7 +144,7 @@
    "sidecar": "gameplay/RptRoad_coveHouse.gameplay.json",
    "rows": 1,
    "places": 1,
-   "opaque": 65928
+   "opaque": 65948
   },
   {
    "name": "RptRoad_brookHouse",
@@ -140,16 +152,16 @@
    "kit": "RptRoad (rice-point-kit)",
    "file": "RptRoad_brookHouse.png",
    "w": 246,
-   "h": 396,
+   "h": 390,
    "pivotPx": [
     123,
-    280
+    274
    ],
    "night": "RptRoad_brookHouse_night.png",
    "sidecar": "gameplay/RptRoad_brookHouse.gameplay.json",
    "rows": 1,
    "places": 1,
-   "opaque": 81452
+   "opaque": 70907
   },
   {
    "name": "RptRoad_marshCottage",
@@ -166,7 +178,7 @@
    "sidecar": "gameplay/RptRoad_marshCottage.gameplay.json",
    "rows": 1,
    "places": 1,
-   "opaque": 54317
+   "opaque": 55075
   },
   {
    "name": "RptRoad_wharfHouse",
@@ -174,16 +186,16 @@
    "kit": "RptRoad (rice-point-kit)",
    "file": "RptRoad_wharfHouse.png",
    "w": 246,
-   "h": 389,
+   "h": 390,
    "pivotPx": [
     123,
-    287
+    288
    ],
    "night": null,
    "sidecar": "gameplay/RptRoad_wharfHouse.gameplay.json",
    "rows": 1,
    "places": 1,
-   "opaque": 80860,
+   "opaque": 81367,
    "stages": [
     "RptRoad_wharfHouse_bunkhouse"
    ]
@@ -194,16 +206,16 @@
    "kit": "RptRoad (rice-point-kit)",
    "file": "RptRoad_wharfHouse_bunkhouse.png",
    "w": 246,
-   "h": 389,
+   "h": 390,
    "pivotPx": [
     123,
-    287
+    288
    ],
    "night": "RptRoad_wharfHouse_bunkhouse_night.png",
    "sidecar": "gameplay/RptRoad_wharfHouse_bunkhouse.gameplay.json",
    "rows": 1,
    "places": 0,
-   "opaque": 80860,
+   "opaque": 80990,
    "stage": {
     "of": "RptRoad_wharfHouse",
     "key": "bunkhouse",
@@ -213,6 +225,125 @@
     "night": "RptRoad_wharfHouse_bunkhouse_night.png",
     "sidecar": "gameplay/RptRoad_wharfHouse_bunkhouse.gameplay.json"
    }
+  },
+  {
+   "name": "RptRoad_yardSeed",
+   "piece": "yardSeed",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "file": "RptRoad_yardSeed.png",
+   "w": 154,
+   "h": 58,
+   "pivotPx": [
+    76,
+    37
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptRoad_yardSeed.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 5626
+  },
+  {
+   "name": "RptRoad_yardWood",
+   "piece": "yardWood",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "file": "RptRoad_yardWood.png",
+   "w": 108,
+   "h": 59,
+   "pivotPx": [
+    54,
+    50
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptRoad_yardWood.gameplay.json",
+   "rows": 4,
+   "places": 4,
+   "opaque": 5578
+  },
+  {
+   "name": "RptRoad_yardSkiff",
+   "piece": "yardSkiff",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "file": "RptRoad_yardSkiff.png",
+   "w": 162,
+   "h": 60,
+   "pivotPx": [
+    81,
+    38
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptRoad_yardSkiff.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 5001
+  },
+  {
+   "name": "RptRoad_yardPoles",
+   "piece": "yardPoles",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "file": "RptRoad_yardPoles.png",
+   "w": 161,
+   "h": 76,
+   "pivotPx": [
+    80,
+    63
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptRoad_yardPoles.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 6698
+  },
+  {
+   "name": "RptRoad_yardShingles",
+   "piece": "yardShingles",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "file": "RptRoad_yardShingles.png",
+   "w": 140,
+   "h": 48,
+   "pivotPx": [
+    71,
+    30
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptRoad_yardShingles.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 2421
+  },
+  {
+   "name": "RptRoad_yardLeft",
+   "piece": "yardLeft",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "file": "RptRoad_yardLeft.png",
+   "w": 144,
+   "h": 49,
+   "pivotPx": [
+    73,
+    40
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptRoad_yardLeft.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 4264
+  },
+  {
+   "name": "RptRoad_yardPath",
+   "piece": "yardPath",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "file": "RptRoad_yardPath.png",
+   "w": 50,
+   "h": 84,
+   "pivotPx": [
+    25,
+    42
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptRoad_yardPath.gameplay.json",
+   "rows": 3,
+   "places": 3,
+   "opaque": 2878
   }
  ],
  "rows": [
@@ -295,6 +426,198 @@
    "sortY": null,
    "sortPivotYOffsetUnits": -2.571,
    "nightLit": false
+  },
+  {
+   "id": "prop.rpt_yard_seed_1",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_yardSeed",
+   "at": [
+    290.6,
+    -63.4
+   ],
+   "z": 5.5,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.707,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_yard_wood_1",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_yardWood",
+   "at": [
+    309.2,
+    -59.8
+   ],
+   "z": 5.551,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.289,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_yard_skiff_1",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_yardSkiff",
+   "at": [
+    131.4,
+    -46.2
+   ],
+   "z": 4.362,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.643,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_yard_wood_2",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_yardWood",
+   "at": [
+    133.75,
+    -41.5
+   ],
+   "z": 5.088,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.289,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_yard_poles_1",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_yardPoles",
+   "at": [
+    86.2,
+    35.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.386,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_yard_wood_3",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_yardWood",
+   "at": [
+    85.4,
+    46.6
+   ],
+   "z": 6,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.289,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_yard_shingles_1",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_yardShingles",
+   "at": [
+    -47.6,
+    -3.6
+   ],
+   "z": 4.994,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.514,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_yard_wood_4",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_yardWood",
+   "at": [
+    -32.4,
+    1.2
+   ],
+   "z": 4.948,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.289,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_yard_left_1",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_yardLeft",
+   "at": [
+    -85.9,
+    -59.4
+   ],
+   "z": 4.184,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.386,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_yard_path_1",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_yardPath",
+   "at": [
+    75.75,
+    34.4
+   ],
+   "z": 6,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -1.286,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_yard_path_2",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_yardPath",
+   "at": [
+    -40,
+    -7.6
+   ],
+   "z": 4.179,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -1.286,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_yard_path_3",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptRoad_yardPath",
+   "at": [
+    144,
+    -50.4
+   ],
+   "z": 4.526,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -1.286,
+   "nightLit": false
   }
  ],
  "notBakedHere": [
@@ -374,66 +697,108 @@
  "files": {
   "RptRoad_strandHouse.png": {
    "w": 406,
-   "h": 311,
-   "sha256": "a0f8f3ca5bd64d3782a9d539f8a85961d460253d307aced57dbefb07ab869ff1"
+   "h": 322,
+   "sha256": "a0e2a1d214e284868df5e680db0c5c63c22ac56d9ee5e38497ba0defb9b283f8"
   },
   "RptRoad_strandHouse_night.png": {
    "w": 406,
-   "h": 311,
-   "sha256": "c110ee4579c14fd435be2d249a5113fb45489cdf280a8037bdea6180cdf4cb76"
+   "h": 322,
+   "sha256": "76dcb10e1eacf76bd17df345d948ae157420c46e85d29b2ba5521ddfd581a4a3"
   },
   "RptRoad_coveHouse.png": {
    "w": 314,
    "h": 241,
-   "sha256": "d15eaa1e8107aa2303e3ce82754ec9c4c72821ee0919b4276645c257db31a855"
+   "sha256": "ce81a8d762328b2e25dc7022e2e5412113b73b66e48737a4d167efd54e3d5c4e"
   },
   "RptRoad_coveHouse_night.png": {
    "w": 314,
    "h": 241,
-   "sha256": "5fd2192ab5000394c261ec6ebd6a2b400f4477afbf6f25e995e5520d05d50044"
+   "sha256": "6467ab220acc59a979ccaf9bc10106a461e2ae818fa5ba04cea88dab7465bc56"
   },
   "RptRoad_brookHouse.png": {
    "w": 246,
-   "h": 396,
-   "sha256": "988004780b23a4484b71af473980c89480e985db5a87ea6711d4dae54077755c"
+   "h": 390,
+   "sha256": "851fe1ef27858967e140280dc74d6ae08111d730c03c524122b26163138b1327"
   },
   "RptRoad_brookHouse_night.png": {
    "w": 246,
-   "h": 396,
-   "sha256": "130eec7518deac2936899bd52f7575916846f3de9a20ae810f765f95c194781e"
+   "h": 390,
+   "sha256": "604c5c6b03cb24063405d46d703ccac98f5e2334b4c2a6017e1ccc2aeee950e1"
   },
   "RptRoad_marshCottage.png": {
    "w": 278,
    "h": 231,
-   "sha256": "8959bec7b451c7f7b47c76b4b4e7d802798975107517cf3de000e02d04dbccf0"
+   "sha256": "6d4e37322b3f8ccc34600526d4d6629b9dde9bce94ef6e60fb4648ed3500928a"
   },
   "RptRoad_marshCottage_night.png": {
    "w": 278,
    "h": 231,
-   "sha256": "38b70e9014a5dae45ce5e4b2cb96b1968ab02e1ae67067f289e918b6008afdb4"
+   "sha256": "d178d84d1828207125abc616316356ed4489d144438f6ad34a2b6914d546fdad"
   },
   "RptRoad_wharfHouse.png": {
    "w": 246,
-   "h": 389,
-   "sha256": "da8825f84a200eace0c31cf25fa4d3fa7e0cf6c43eb9438ebfb160e7ffbe0953"
+   "h": 390,
+   "sha256": "330645391f736bc84f315ab54c54890349aae800e4d2ad16a99762e0fa5c2b1b"
   },
   "RptRoad_wharfHouse_bunkhouse.png": {
    "w": 246,
-   "h": 389,
-   "sha256": "6d2423c509c7cd86220a7d3978db17a2ac50297813900fe749b26a05b582face"
+   "h": 390,
+   "sha256": "8ddf7d28a1e4d7311f2b6246a63365cfdb2e2a9b5546cb93aa52cece22a8e985"
   },
   "RptRoad_wharfHouse_bunkhouse_night.png": {
    "w": 246,
-   "h": 389,
-   "sha256": "ee8ade67f8bbba97f689276f4cab343d41e26a37e72a3621cdc4d456f182637e"
+   "h": 390,
+   "sha256": "93e4c605f4a3707e6c6b596efd9f3793407abba3170ce3b7e07309987771645d"
+  },
+  "RptRoad_yardSeed.png": {
+   "w": 154,
+   "h": 58,
+   "sha256": "fdf27ebd9cf096d0ad52259639fdb90d222cfe0f7f0c610d200c26c939973afc"
+  },
+  "RptRoad_yardWood.png": {
+   "w": 108,
+   "h": 59,
+   "sha256": "e4f920f24d455f88538629a6b7f0d82107c9f973cb8835e23441a7e15ae2fcf4"
+  },
+  "RptRoad_yardSkiff.png": {
+   "w": 162,
+   "h": 60,
+   "sha256": "194191cc2b3e76a49c2f2343d74acfc96cb178e29e22fc0eec322714c6e0188f"
+  },
+  "RptRoad_yardPoles.png": {
+   "w": 161,
+   "h": 76,
+   "sha256": "6d5abe5ae60cb4010bbc158de0b130705edd67e6cabe6a57eec41a9ecde1ff04"
+  },
+  "RptRoad_yardShingles.png": {
+   "w": 140,
+   "h": 48,
+   "sha256": "c47425486e219de41bf8df69563bae40106d690b25a7acac18bddd9ec20697a2"
+  },
+  "RptRoad_yardLeft.png": {
+   "w": 144,
+   "h": 49,
+   "sha256": "be46accb2e1a35669cec736076051e804181faf7ce6eff50dba9383fbc3a5e27"
+  },
+  "RptRoad_yardPath.png": {
+   "w": 50,
+   "h": 84,
+   "sha256": "b987276e7acc1d7d0ee77c5e5681a6431fea292b7dac1185974bf9bb9999a9dc"
   }
  },
  "sidecars": {
-  "RptRoad_strandHouse.gameplay.json": "f0bd142d3bf03e34b384f79642c1c01fe4faa1d14acf37056a65011a2961989c",
-  "RptRoad_coveHouse.gameplay.json": "2490a0532d6230c72d2d287a452dff4ce1f9c3f49a0e3876ad3833278b1008a9",
-  "RptRoad_brookHouse.gameplay.json": "b7c133319ee456b94be3dee02ff37f5e7d8f99a5b538405c11ddca9cd57924f7",
-  "RptRoad_marshCottage.gameplay.json": "2d11cd17568bd3fdacf78494c0eaf2729aa41b25370bf5abe6c0d134f69be6f7",
-  "RptRoad_wharfHouse.gameplay.json": "e9f6680aa570a362c271dcb12c92311de8cddcbdbc48947404991a318600feb4",
-  "RptRoad_wharfHouse_bunkhouse.gameplay.json": "eb431335af86c56c1caa66f6691a92c14ff0c0900c21b3e1dee4da84f8a92be9"
+  "RptRoad_strandHouse.gameplay.json": "7aa43f4c00c326b85f77267e1179d496fb8dae223c7a53411bd3e498eae85b1c",
+  "RptRoad_coveHouse.gameplay.json": "5800ee4617990267395a120a5b2e66d58f2e60ee6fefae0cc0b977c85b9968c6",
+  "RptRoad_brookHouse.gameplay.json": "aa160ff2c0911475ef12c3291c867b28cb6ceddbeab7b748431bee8af7371e63",
+  "RptRoad_marshCottage.gameplay.json": "75891cc49674f5eec05c609381aabfbbabdb0e77fd9039b38493e1110f67e856",
+  "RptRoad_wharfHouse.gameplay.json": "929a09d43b489240bf3b582baa704c4f0bf8e88393a2107e33bc9523aeaf7190",
+  "RptRoad_wharfHouse_bunkhouse.gameplay.json": "cf4e6ae2ba752dab9bd6360f9609bea02430a75c1ce4052911646f68b8c573e8",
+  "RptRoad_yardSeed.gameplay.json": "042af838b1613fd82ff68399c76418165f88352aa6b44752e83ad242307b2b58",
+  "RptRoad_yardWood.gameplay.json": "66594af4ecbe8b6cda504db94a83c4d250415c3cc29d4fe5bdb8eaebd9e90b89",
+  "RptRoad_yardSkiff.gameplay.json": "f3f9598737e95952668a1b545e2706ab353000414cf11f53f970b20c251f30db",
+  "RptRoad_yardPoles.gameplay.json": "62bbd8b3c9569d755779dbe54f791857f1257fc40e4d83232a07e6f5b5bb1fe5",
+  "RptRoad_yardShingles.gameplay.json": "5fceb044deb362adc6d4c6077f174233da907a4e15f63d05c35880dc1b92e296",
+  "RptRoad_yardLeft.gameplay.json": "74ddbbb0671a7ab944edb569bcdb06b7a6fc75545030051bd148e1bffe6f7d79",
+  "RptRoad_yardPath.gameplay.json": "30beef2b062f6154ebda98735f9704affddea0c59e067ae6348fd430e39dabdc"
  }
 }

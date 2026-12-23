@@ -17,12 +17,20 @@
     "sha256Lf": "823ce694e88354c29183bf2f1ac613bc5cb17ac2066ad05ec074601f576452c8"
    },
    {
+    "path": "rice-point-kit/lib/rptFinish.js",
+    "sha256Lf": "8b13d526e68d55e9b4f3f73650106c247e3453e87e00b20967345e83efd4163b"
+   },
+   {
     "path": "rice-point-kit/rptHarbour.js",
-    "sha256Lf": "fdca8260006d833fbcab987ea0b42723084e63f28e3c90b86d937ad6addbdd8d"
+    "sha256Lf": "0f03543f7aafd9904bc7502bfee408ccc15e2809c50c8dfcac2185d82775322b"
+   },
+   {
+    "path": "rice-point-kit/rptGear.js",
+    "sha256Lf": "e1fd03f4ac91d07955ca6b3864677c40dfb80cc80fe3070f6e495bd045225fda"
    },
    {
     "path": "rice-point-kit/rptShore.js",
-    "sha256Lf": "23190553aa22d9f5962b69f6c1e3fd26829f1158994954535c153f769750312b"
+    "sha256Lf": "20dcc119ae64dfeb0fddcfa06ea7b8d60c04289a843e199d3fdd148a21565fdf"
    }
   ],
   "recordReader": {
@@ -57,46 +65,46 @@
   {
    "id": "keyscene.rpt_beached_trawler",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_beached_trawler.asset",
-   "sha256Lf": "ac4035997923e05f2a8ced665796b8096ea7c56b5d51e28a4cf8a01bee3486b6",
+   "sha256Lf": "bde0b405ef9fe7d97066d83daea022c0360162900469984b54dff698d665cc84",
    "placed": false,
-   "rows": 12
+   "rows": 21
   }
  ],
  "recordsRead": [
   {
    "id": "keyscene.rpt_wharf",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
-   "sha256Lf": "0d072a5222aabaa73423ab3640109dae1ed8a97575b527824c1da2690420c19e"
+   "sha256Lf": "e4afbc169838b5e63b937310fb58fa0278bdb981b03936bd59936262e3fc54eb"
   },
   {
    "id": "keyscene.rpt_harbour_works",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
-   "sha256Lf": "431a23a6d01b6a3019e3bbef4e97361ae6f9c09e1a9ba73dfa3d2cd1be68a8b1"
+   "sha256Lf": "a45da7bca2fa5c55591ad7ab2a62892ebf70d29a5ab7a6e6615e419595dd7b83"
   },
   {
    "id": "keyscene.rpt_fish_landing",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
-   "sha256Lf": "ae454ce04af00276622d9dbdb2e5cdef50b8e65940fa504e0dcd17e4e0c1421d"
+   "sha256Lf": "c20f3fe7fe07399848b715db982ec60b3a721d1ffaf38fd066ef20719c0823f2"
   },
   {
    "id": "keyscene.rpt_beached_trawler",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_beached_trawler.asset",
-   "sha256Lf": "ac4035997923e05f2a8ced665796b8096ea7c56b5d51e28a4cf8a01bee3486b6"
+   "sha256Lf": "bde0b405ef9fe7d97066d83daea022c0360162900469984b54dff698d665cc84"
   },
   {
    "id": "keyscene.rpt_cove_marsh",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_cove_marsh.asset",
-   "sha256Lf": "4ab7c8540287fec28122a278a3635432866b723938b6aef9628b27d16f604fd3"
+   "sha256Lf": "ab66e40974e582de4c1187309a08ddc32ae81cfe57e280a492e2ebc9c50760a7"
   },
   {
    "id": "keyscene.rpt_road_in",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_road_in.asset",
-   "sha256Lf": "58f6f1cb5fe3e9509f688af3354263dadd8317c2e1e9c0295d3725cc20d792be"
+   "sha256Lf": "abe856a4df262fef622abc6298c39c9f3447c8de83e5719bb44a085e2d1a93a3"
   },
   {
    "id": "keyscene.rpt_point_ledges",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_point_ledges.asset",
-   "sha256Lf": "500ee48d302c1f5e7a28b17e91b5e6c96479a934077fd1ef689ccc1299bb452d"
+   "sha256Lf": "3c92cc5fc4e34f217eeb6045c6f83e9a303ab2abbbe92bdb3e5ff44c3d86d2cf"
   }
  ],
  "sprites": [
@@ -167,6 +175,142 @@
    "rows": 1,
    "places": 1,
    "opaque": 272
+  },
+  {
+   "name": "RptShore_wreckDrift_1",
+   "piece": "wreckDrift",
+   "kit": "RptShore (rice-point-kit)",
+   "file": "RptShore_wreckDrift_1.png",
+   "w": 434,
+   "h": 82,
+   "pivotPx": [
+    217,
+    31
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptShore_wreckDrift_1.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 25711
+  },
+  {
+   "name": "RptShore_wreckDrift_2",
+   "piece": "wreckDrift",
+   "kit": "RptShore (rice-point-kit)",
+   "file": "RptShore_wreckDrift_2.png",
+   "w": 306,
+   "h": 69,
+   "pivotPx": [
+    153,
+    24
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptShore_wreckDrift_2.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 13985
+  },
+  {
+   "name": "RptShore_wreckDrift_3",
+   "piece": "wreckDrift",
+   "kit": "RptShore (rice-point-kit)",
+   "file": "RptShore_wreckDrift_3.png",
+   "w": 370,
+   "h": 88,
+   "pivotPx": [
+    185,
+    34
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptShore_wreckDrift_3.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 21708
+  },
+  {
+   "name": "RptShore_wreckScour",
+   "piece": "wreckScour",
+   "kit": "RptShore (rice-point-kit)",
+   "file": "RptShore_wreckScour.png",
+   "w": 227,
+   "h": 77,
+   "pivotPx": [
+    116,
+    40
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptShore_wreckScour.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 12879
+  },
+  {
+   "name": "RptShore_wreckLadder",
+   "piece": "wreckLadder",
+   "kit": "RptShore (rice-point-kit)",
+   "file": "RptShore_wreckLadder.png",
+   "w": 46,
+   "h": 105,
+   "pivotPx": [
+    10,
+    89
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptShore_wreckLadder.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 1096
+  },
+  {
+   "name": "RptShore_wreckMast",
+   "piece": "wreckMast",
+   "kit": "RptShore (rice-point-kit)",
+   "file": "RptShore_wreckMast.png",
+   "w": 179,
+   "h": 56,
+   "pivotPx": [
+    98,
+    33
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptShore_wreckMast.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 2267
+  },
+  {
+   "name": "RptShore_wreckPlates",
+   "piece": "wreckPlates",
+   "kit": "RptShore (rice-point-kit)",
+   "file": "RptShore_wreckPlates.png",
+   "w": 152,
+   "h": 52,
+   "pivotPx": [
+    79,
+    40
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptShore_wreckPlates.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 3357
+  },
+  {
+   "name": "RptShore_wreckWrack",
+   "piece": "wreckWrack",
+   "kit": "RptShore (rice-point-kit)",
+   "file": "RptShore_wreckWrack.png",
+   "w": 205,
+   "h": 23,
+   "pivotPx": [
+    103,
+    12
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptShore_wreckWrack.gameplay.json",
+   "rows": 2,
+   "places": 2,
+   "opaque": 2056
   }
  ],
  "rows": [
@@ -232,6 +376,150 @@
    "standsOn": "ground",
    "sortY": null,
    "sortPivotYOffsetUnits": -0.239,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_wreck_drift_1",
+   "scene": "keyscene.rpt_beached_trawler",
+   "sprite": "RptShore_wreckDrift_1",
+   "at": [
+    -129.5,
+    -126
+   ],
+   "z": 0.158,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -1.564,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_wreck_drift_2",
+   "scene": "keyscene.rpt_beached_trawler",
+   "sprite": "RptShore_wreckDrift_2",
+   "at": [
+    -118.5,
+    -125.6
+   ],
+   "z": 0.682,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -1.367,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_wreck_drift_3",
+   "scene": "keyscene.rpt_beached_trawler",
+   "sprite": "RptShore_wreckDrift_3",
+   "at": [
+    -109,
+    -123.8
+   ],
+   "z": 0.609,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -1.67,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_wreck_scour_1",
+   "scene": "keyscene.rpt_beached_trawler",
+   "sprite": "RptShore_wreckScour",
+   "at": [
+    -140.5,
+    -125.2
+   ],
+   "z": -0.254,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -1.124,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_wreck_ladder_1",
+   "scene": "keyscene.rpt_beached_trawler",
+   "sprite": "RptShore_wreckLadder",
+   "at": [
+    -121.6,
+    -127.7
+   ],
+   "z": 0.329,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.482,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_wreck_mast_1",
+   "scene": "keyscene.rpt_beached_trawler",
+   "sprite": "RptShore_wreckMast",
+   "at": [
+    -110.6,
+    -129.2
+   ],
+   "z": 0.023,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.161,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_wreck_plates_1",
+   "scene": "keyscene.rpt_beached_trawler",
+   "sprite": "RptShore_wreckPlates",
+   "at": [
+    -126.6,
+    -130.4
+   ],
+   "z": -0.108,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.321,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_wreck_wrack_1",
+   "scene": "keyscene.rpt_beached_trawler",
+   "sprite": "RptShore_wreckWrack",
+   "at": [
+    -134,
+    -129.4
+   ],
+   "z": -0.254,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.321,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_wreck_wrack_2",
+   "scene": "keyscene.rpt_beached_trawler",
+   "sprite": "RptShore_wreckWrack",
+   "at": [
+    -104.2,
+    -128.4
+   ],
+   "z": -0.149,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.321,
    "nightLit": false
   }
  ],
@@ -305,28 +593,76 @@
   "RptShore_rustedPlate_1.png": {
    "w": 54,
    "h": 23,
-   "sha256": "0f33977c14f7b1ceaf3c2ac062d4b42ae81b0e3dddf512c0f6f2dc93837ea5de"
+   "sha256": "9a72a2fa856f2dcc67c123cccb0fd9a84649532c1df15d439719f6ccc67fc281"
   },
   "RptShore_rustedPlate_2.png": {
    "w": 54,
    "h": 25,
-   "sha256": "eb25d384ff3429566e834df9ef02b53f60e5d5febb63ebacfb879a2821b2ded6"
+   "sha256": "a0d41f0c20c522fc55017a6f41c10e8991d51f18dc898b2de389eeed9164e936"
   },
   "RptShore_wireCable.png": {
    "w": 89,
    "h": 28,
-   "sha256": "bdaba5b5e4785a404e6ceeb4f91c65f02c910d6f80fdcab048617147c09644c2"
+   "sha256": "29d4b45c520afc7035ac66fe4716c525b36046e663c3898731c048bf3cc6c29c"
   },
   "RptShore_lifebuoy.png": {
    "w": 26,
    "h": 20,
-   "sha256": "9de251aee7753f63c8f7200e6582cbd348b1805699b0cf79e23b80ce63b4cc10"
+   "sha256": "215d4d71ba5e4a8e5b1fa88dfda42c26792d2fd1bfaf0eeae64a7cda52edd27f"
+  },
+  "RptShore_wreckDrift_1.png": {
+   "w": 434,
+   "h": 82,
+   "sha256": "cc1abf5e7712bbba1072d040bf42b9f6bf86140b2359ea5fc72ad620d968b4c3"
+  },
+  "RptShore_wreckDrift_2.png": {
+   "w": 306,
+   "h": 69,
+   "sha256": "637031a02075e25cf7f1c548fcc46598c9f3406db4963ae7f7a2fc05b33bade4"
+  },
+  "RptShore_wreckDrift_3.png": {
+   "w": 370,
+   "h": 88,
+   "sha256": "bffd2f25377dda41c07cef12f0da1cfb2db9e5e272fb9be4b227113bfa93e67e"
+  },
+  "RptShore_wreckScour.png": {
+   "w": 227,
+   "h": 77,
+   "sha256": "14dd38c97d075969cff4e18544b25e4e85903791ab3a73d5f4e4a0f611075d4f"
+  },
+  "RptShore_wreckLadder.png": {
+   "w": 46,
+   "h": 105,
+   "sha256": "8ff63174590044ab9f28e674e5aef5965439b31699fa27f741860da1ad46667c"
+  },
+  "RptShore_wreckMast.png": {
+   "w": 179,
+   "h": 56,
+   "sha256": "dbce3d06e12d7dbc467b0ba4476280d84336d6ee1432cfe4d335094452192339"
+  },
+  "RptShore_wreckPlates.png": {
+   "w": 152,
+   "h": 52,
+   "sha256": "c75c944a895d489241f28b3f43c80854459478843386da70069b74616002e6d5"
+  },
+  "RptShore_wreckWrack.png": {
+   "w": 205,
+   "h": 23,
+   "sha256": "dc3095b5b2a8c9b49398c613a2ac3e0908e4192a64aa13c242c59988e6ee0532"
   }
  },
  "sidecars": {
   "RptShore_rustedPlate_1.gameplay.json": "9b672012025e640206025cc030128fe4dd567e152da13b54c206d6bc3f2b63e7",
   "RptShore_rustedPlate_2.gameplay.json": "6ec9676d368e39d9753bd36165255ae3f0c22ba0d3e669fba2ca77c88e8cf550",
   "RptShore_wireCable.gameplay.json": "22883aad5b56c4aec76660190b51129e8908c7b0c9a5cda1c8b6948560529fae",
-  "RptShore_lifebuoy.gameplay.json": "80fa803491284a24745bd69a27d242782ea33e06f8c393c2417e55f76bb9b0e3"
+  "RptShore_lifebuoy.gameplay.json": "80fa803491284a24745bd69a27d242782ea33e06f8c393c2417e55f76bb9b0e3",
+  "RptShore_wreckDrift_1.gameplay.json": "c682428ada521030d998e1650682052e97158a1fa31525b0286327c47dfbfa90",
+  "RptShore_wreckDrift_2.gameplay.json": "e46e5a57b8cddd22d76179a18da6db2d2ffc73e35f15a1b067c29bd9334a9be2",
+  "RptShore_wreckDrift_3.gameplay.json": "e38db5965bd11bd36acfd62175956fdf3d5a7c6f0ea99d015a940b690f3a249f",
+  "RptShore_wreckScour.gameplay.json": "d93ad9afa80f76c2ce02eda7ce871c49968f977e2a572ecd37ab0b440bcad2b4",
+  "RptShore_wreckLadder.gameplay.json": "3ed3e3f38f5f5459a69bd2e1c789df9020120ff7a9fba8849891c865155a4eeb",
+  "RptShore_wreckMast.gameplay.json": "d37ada45aed8ad084ab0c74bd45572b514ae2aa6b330be808211d1985139272a",
+  "RptShore_wreckPlates.gameplay.json": "a0c9719baa4b9fae3578714f0153dd29dae84d4a39803ddd88977a0ecf2919ba",
+  "RptShore_wreckWrack.gameplay.json": "1a242c10c6f6578889742158c611bda1551e3356ebfa8eb25e85ccfe4e577439"
  }
 }

@@ -33,7 +33,7 @@
  "sizeM": {
   "e": 5.79,
   "n": 8.154,
-  "h": 0.036
+  "h": 0.04
  },
  "bounds": {
   "e": [
@@ -46,7 +46,7 @@
   ],
   "z": [
    -0.018,
-   0.018
+   0.022
   ]
  },
  "foot": [
@@ -74,7 +74,8 @@
    -4,
    4
   ],
-  "slope": -0.015789
+  "slope": -0.015789,
+  "v": 1
  },
  "light": {
   "emitters": [],
@@ -103,62 +104,12 @@
    },
    {
     "row": "crib.rpt_approach",
-    "tile": 1,
-    "at": [
-     -93.445,
-     -80.647
-    ],
-    "z": 3.947,
-    "lip": null
-   },
-   {
-    "row": "crib.rpt_approach",
-    "tile": 2,
-    "at": [
-     -91.47,
-     -81.693
-    ],
-    "z": 3.912,
-    "lip": null
-   },
-   {
-    "row": "crib.rpt_approach",
-    "tile": 3,
-    "at": [
-     -89.494,
-     -82.738
-    ],
-    "z": 3.876,
-    "lip": null
-   },
-   {
-    "row": "crib.rpt_approach",
     "tile": 4,
     "at": [
      -87.518,
      -83.784
     ],
     "z": 3.841,
-    "lip": null
-   },
-   {
-    "row": "crib.rpt_approach",
-    "tile": 5,
-    "at": [
-     -85.543,
-     -84.83
-    ],
-    "z": 3.806,
-    "lip": null
-   },
-   {
-    "row": "crib.rpt_approach",
-    "tile": 6,
-    "at": [
-     -83.567,
-     -85.876
-    ],
-    "z": 3.771,
     "lip": null
    },
    {
@@ -173,36 +124,6 @@
    },
    {
     "row": "crib.rpt_approach",
-    "tile": 8,
-    "at": [
-     -79.616,
-     -87.968
-    ],
-    "z": 3.7,
-    "lip": null
-   },
-   {
-    "row": "crib.rpt_approach",
-    "tile": 9,
-    "at": [
-     -77.641,
-     -89.014
-    ],
-    "z": 3.665,
-    "lip": null
-   },
-   {
-    "row": "crib.rpt_approach",
-    "tile": 10,
-    "at": [
-     -75.665,
-     -90.06
-    ],
-    "z": 3.629,
-    "lip": null
-   },
-   {
-    "row": "crib.rpt_approach",
     "tile": 11,
     "at": [
      -73.69,
@@ -213,52 +134,12 @@
    },
    {
     "row": "crib.rpt_approach",
-    "tile": 12,
-    "at": [
-     -71.714,
-     -92.151
-    ],
-    "z": 3.559,
-    "lip": null
-   },
-   {
-    "row": "crib.rpt_approach",
     "tile": 13,
     "at": [
      -69.738,
      -93.197
     ],
     "z": 3.524,
-    "lip": null
-   },
-   {
-    "row": "crib.rpt_approach",
-    "tile": 14,
-    "at": [
-     -67.763,
-     -94.243
-    ],
-    "z": 3.488,
-    "lip": null
-   },
-   {
-    "row": "crib.rpt_approach",
-    "tile": 15,
-    "at": [
-     -65.787,
-     -95.289
-    ],
-    "z": 3.453,
-    "lip": null
-   },
-   {
-    "row": "crib.rpt_approach",
-    "tile": 16,
-    "at": [
-     -63.812,
-     -96.335
-    ],
-    "z": 3.418,
     "lip": null
    }
   ]

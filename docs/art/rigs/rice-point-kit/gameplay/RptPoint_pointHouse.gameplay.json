@@ -16,14 +16,14 @@
  "sprite": {
   "file": "RptPoint_pointHouse.png",
   "w": 342,
-  "h": 295,
+  "h": 296,
   "pivotPx": [
    171,
-   193
+   194
   ],
   "pivotUnity": [
    0.5,
-   0.345763
+   0.344595
   ],
   "ppu": 32,
   "dir": 4,
@@ -46,7 +46,7 @@
   ],
   "z": [
    0,
-   7.51
+   7.7
   ]
  },
  "foot": [
@@ -112,7 +112,7 @@
   "facing": "S (the front the camera sees)",
   "px": [
    171,
-   263.02
+   264.02
   ]
  },
  "era": "rustic",
@@ -132,7 +132,7 @@
     ],
     "px": [
      196.6,
-     216.881
+     217.881
     ],
     "kind": "incandescent",
     "colour": "#ffd9a0",
@@ -153,10 +153,10 @@
    "facing": "S",
    "px": [
     171,
-    263.02
+    264.02
    ]
   },
-  "glowingWindows": 5,
+  "glowingWindows": 4,
   "household": null,
   "interior": {
    "source": "the piece’s kit, rice-point-kit/rptPoint.js (KINDS.pointHouse.residence); no interior is drawn: the exterior sprite only",

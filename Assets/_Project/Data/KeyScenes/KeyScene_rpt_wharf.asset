@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_wharf
   DisplayName: the trawler wharf
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 33378 bytes, sha256 688b6ca18fd4afa1516878f4b719aff3c2a41c265215563c55091fadf0315c16, scene keyscene.rpt_wharf
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48716 bytes, sha256 44c3531644631db170e2eb4bd3c5f5219b3e4a3f2b1b21f71d07beca0527d45a, scene keyscene.rpt_wharf
   Placed: 0
   Pieces:
   - Id: crib.rpt_head
@@ -1202,6 +1202,618 @@ MonoBehaviour:
       Value: owned
     - Key: rpt.groundZ
       Value: -7
+  - Id: prop.rpt_deck_wet_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: deckWet
+    State: 
+    At: {x: -58.069, y: -107.971}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: deck
+    Walk: none
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[29.402,-7.596]'
+    - Key: rpt.sizeM
+      Value: '[4.4,2.8,0.2]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_deck_scales_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: deckScales
+    State: 
+    At: {x: -63.529, y: -111.871}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: deck
+    Walk: none
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[26.401,-13.598]'
+    - Key: rpt.sizeM
+      Value: '[3,1.8,0.02]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_gear_tubs_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearTubs
+    State: 
+    At: {x: -65.539, y: -109.681}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[23.6,-12.603]'
+    - Key: rpt.sizeM
+      Value: '[2.9,1.4,1.1]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_gear_boxes_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearBoxes
+    State: 
+    At: {x: -67.65, y: -115.631}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[24.519,-18.849]'
+    - Key: rpt.sizeM
+      Value: '[2.9,1.5,1.4]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_gear_nets_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearNets
+    State: 
+    At: {x: -71.03, y: -116.471}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[21.925,-21.173]'
+    - Key: rpt.sizeM
+      Value: '[3.6,2,0.9]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_gear_doors_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearDoors
+    State: 
+    At: {x: -55.749, y: -89.06}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[22.604,10.202]'
+    - Key: rpt.sizeM
+      Value: '[3.6,1.6,1.6]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_gear_warp_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearWarp
+    State: 
+    At: {x: -67.659, y: -120.101}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[26.602,-22.804]'
+    - Key: rpt.sizeM
+      Value: '[3,1.5,1.6]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_gear_fuel_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearFuel
+    State: 
+    At: {x: -67.17, y: -122.171}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[28.003,-24.404]'
+    - Key: rpt.sizeM
+      Value: '[2.4,1.3,1.2]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_gear_salt_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearSalt
+    State: 
+    At: {x: -62.869, y: -99.731}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[21.304,-2.56]'
+    - Key: rpt.sizeM
+      Value: '[2.6,1.4,1.5]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_gear_hose_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearHose
+    State: 
+    At: {x: -51.649, y: -97.12}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[29.999,4.997]'
+    - Key: rpt.sizeM
+      Value: '[2.2,1.3,1.1]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_gear_pallets_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearPallets
+    State: 
+    At: {x: -68.899, y: -111.631}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[21.543,-15.898]'
+    - Key: rpt.sizeM
+      Value: '[2.8,1.5,1.1]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.342
+  - Id: prop.rpt_gear_bench_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearBench
+    State: 
+    At: {x: -59.03, y: -95.25}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[22.601,3.196]'
+    - Key: rpt.sizeM
+      Value: '[2.4,0.8,0.8]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_gear_ring_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearRing
+    State: 
+    At: {x: -61.959, y: -113.611}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[28.603,-14.401]'
+    - Key: rpt.sizeM
+      Value: '[1.4,0.6,2.1]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_gear_bobbins_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearBobbins
+    State: 
+    At: {x: -70.96, y: -120.461}
+    Z: 3.4
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[23.853,-24.666]'
+    - Key: rpt.sizeM
+      Value: '[3.4,0.9,0.5]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.4
+  - Id: prop.rpt_gear_cart_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearCart
+    State: 
+    At: {x: -69.44, y: -96.531}
+    Z: 3.495
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[14,-2.806]'
+    - Key: rpt.sizeM
+      Value: '[2.8,1.1,1.2]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.054
+  - Id: prop.rpt_gear_boxes_2
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearBoxes
+    State: 
+    At: {x: -74.96, y: -87.37}
+    Z: 3.639
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[4.835,2.707]'
+    - Key: rpt.sizeM
+      Value: '[2.9,1.5,1.4]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.45
+  - Id: prop.rpt_gear_ring_2
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearRing
+    State: 
+    At: {x: -81.651, y: -83.27}
+    Z: 3.763
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[-2.996,3.2]'
+    - Key: rpt.sizeM
+      Value: '[1.4,0.6,2.1]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 2.837
+  - Id: prop.rpt_gear_fuel_2
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearFuel
+    State: 
+    At: {x: -89.76, y: -85.76}
+    Z: 3.858
+    StandsOn: deck
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.uv
+      Value: '[-8.998,-2.795]'
+    - Key: rpt.sizeM
+      Value: '[2.4,1.3,1.2]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.797
   Lights: []
   RetiredIds: []
   PlacementIds: []

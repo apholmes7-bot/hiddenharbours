@@ -46,7 +46,25 @@
         { "id": "prop.rpt_water_standpipe", "kind": "setPiece", "group": "ref", "kit": "Utility", "piece": "standpipe", "uv": [31.2, 3], "standsOn": "deck", "ref": "Art/Sprites/Utility" },
         { "id": "gull.rpt_wharf_gull_1", "kind": "gull", "group": "ref", "kit": "seagull", "piece": "perch", "uv": [31.6, -6], "standsOn": "mount", "host": "prop.rpt_bollard_face_3", "anchor": "top", "anchorZ": 4.1 },
         { "id": "gull.rpt_wharf_gull_2", "kind": "gull", "group": "ref", "kit": "seagull", "piece": "perch", "uv": [28.5, -18.5], "standsOn": "deck" },
-        { "id": "boat.rpt_face_trawler", "kind": "boat", "group": "owned", "owner": "trawler lane (Data/Trawlers/RicePointFaceTrawlDay.asset)", "kit": "trawler (the trawler lane's)", "piece": "berth.rpt_trawler_face", "uv": [38, -7], "standsOn": "water", "dir": 5, "note": "the day trawler alongside the face, as its TrawlerDef berths it (heading 27.9); not drawn or placed here" }
+        { "id": "boat.rpt_face_trawler", "kind": "boat", "group": "owned", "owner": "trawler lane (Data/Trawlers/RicePointFaceTrawlDay.asset)", "kit": "trawler (the trawler lane's)", "piece": "berth.rpt_trawler_face", "uv": [38, -7], "standsOn": "water", "dir": 5, "note": "the day trawler alongside the face, as its TrawlerDef berths it (heading 27.9); not drawn or placed here" },
+        { "id": "prop.rpt_deck_wet_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "deckWet", "uv": [29.402, -7.596], "standsOn": "deck", "dir": 4, "size": [4.4, 2.8, 0.2], "options": { "rpt.pass": 2 }, "layer": "deck", "walk": "none" },
+        { "id": "prop.rpt_deck_scales_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "deckScales", "uv": [26.401, -13.598], "standsOn": "deck", "dir": 4, "size": [3, 1.8, 0.02], "options": { "rpt.pass": 2 }, "layer": "deck", "walk": "none" },
+        { "id": "prop.rpt_gear_tubs_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearTubs", "uv": [23.6, -12.603], "standsOn": "deck", "dir": 4, "size": [2.9, 1.4, 1.1], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_boxes_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearBoxes", "uv": [24.519, -18.849], "standsOn": "deck", "dir": 4, "size": [2.9, 1.5, 1.4], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_nets_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearNets", "uv": [21.925, -21.173], "standsOn": "deck", "dir": 4, "size": [3.6, 2, 0.9], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_doors_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearDoors", "uv": [22.604, 10.202], "standsOn": "deck", "dir": 4, "size": [3.6, 1.6, 1.6], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_warp_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearWarp", "uv": [26.602, -22.804], "standsOn": "deck", "dir": 4, "size": [3, 1.5, 1.6], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_fuel_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearFuel", "uv": [28.003, -24.404], "standsOn": "deck", "dir": 4, "size": [2.4, 1.3, 1.2], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_salt_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearSalt", "uv": [21.304, -2.56], "standsOn": "deck", "dir": 4, "size": [2.6, 1.4, 1.5], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_hose_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearHose", "uv": [29.999, 4.997], "standsOn": "deck", "dir": 4, "size": [2.2, 1.3, 1.1], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_pallets_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearPallets", "uv": [21.543, -15.898], "standsOn": "deck", "dir": 4, "size": [2.8, 1.5, 1.1], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_bench_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearBench", "uv": [22.601, 3.196], "standsOn": "deck", "dir": 4, "size": [2.4, 0.8, 0.8], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_ring_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearRing", "uv": [28.603, -14.401], "standsOn": "deck", "dir": 4, "size": [1.4, 0.6, 2.1], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_bobbins_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearBobbins", "uv": [23.853, -24.666], "standsOn": "deck", "dir": 4, "size": [3.4, 0.9, 0.5], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_cart_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearCart", "uv": [14, -2.806], "standsOn": "deck", "dir": 4, "size": [2.8, 1.1, 1.2], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_boxes_2", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearBoxes", "uv": [4.835, 2.707], "standsOn": "deck", "dir": 4, "size": [2.9, 1.5, 1.4], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_ring_2", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearRing", "uv": [-2.996, 3.2], "standsOn": "deck", "dir": 4, "size": [1.4, 0.6, 2.1], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_fuel_2", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearFuel", "uv": [-8.998, -2.795], "standsOn": "deck", "dir": 4, "size": [2.4, 1.3, 1.2], "options": { "rpt.pass": 2 } }
       ]
     },
     {
@@ -65,7 +83,23 @@
         { "id": "prop.rpt_wire_reel_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "wireReel", "uv": [-49, 6], "size": [1.4, 1.1, 1.4], "note": "a timber drum of trawl warp on its side", "dir": 4 },
         { "id": "prop.rpt_wire_reel_2", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptHarbour.js)", "piece": "wireReel", "uv": [-47.5, 8.5], "size": [1.4, 1.1, 1.4], "dir": 4 },
         { "id": "prop.rpt_yard_wood_stack", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "woodStack", "uv": [-36, -18], "ref": "Art/Sprites/Wharf/Decor" },
-        { "id": "prop.rpt_office_bench", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "bench", "uv": [-26.183, -14.891], "dir": 4, "ref": "Art/Sprites/Wharf/Decor" }
+        { "id": "prop.rpt_office_bench", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "bench", "uv": [-26.183, -14.891], "dir": 4, "ref": "Art/Sprites/Wharf/Decor" },
+        { "id": "prop.rpt_yard_rack_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "yardRack", "at": [-134.5, -76.5], "dir": 4, "size": [5.4, 1.6, 2], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_yard_boat_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "yardBoat", "at": [-121.8, -53.4], "dir": 4, "size": [6.2, 2.4, 1.9], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_yard_cribbing_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "yardCribbing", "at": [-97.4, -82.6], "dir": 4, "size": [3.6, 2, 1.3], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_yard_scrap_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "yardScrap", "at": [-137.6, -73.6], "dir": 4, "size": [3.4, 1.8, 1.1], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_nets_2", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearNets", "at": [-124.6, -74.8], "dir": 4, "size": [3.6, 2, 0.9], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_bobbins_2", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearBobbins", "at": [-119.6, -55.2], "dir": 4, "size": [3.4, 0.9, 0.5], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_bench_2", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearBench", "at": [-90.6, -66.4], "dir": 4, "size": [2.4, 0.8, 0.8], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_yard_mud_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "yardMud", "at": [-130.5, -73.2], "dir": 4, "size": [4.6, 2.8, 0], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" },
+        { "id": "prop.rpt_yard_mud_2", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "yardMud", "at": [-106.6, -89.6], "dir": 4, "size": [4.6, 2.8, 0], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" },
+        { "id": "prop.rpt_yard_puddle_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "yardPuddle", "at": [-112.8, -70.2], "dir": 4, "size": [2.6, 1.5, 0], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" },
+        { "id": "prop.rpt_yard_puddle_2", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "yardPuddle", "at": [-101.6, -78.2], "dir": 4, "size": [2.6, 1.5, 0], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" },
+        { "id": "prop.rpt_yard_puddle_3", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "yardPuddle", "at": [-125, -79.8], "dir": 4, "size": [2.6, 1.5, 0], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" },
+        { "id": "prop.rpt_yard_tracks_1", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "yardTracks", "at": [-107.4, -78.9], "dir": 4, "size": [4.2, 2.2, 0], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" },
+        { "id": "prop.rpt_yard_tracks_2", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "yardTracks", "at": [-103.2, -78.4], "dir": 4, "size": [4.2, 2.2, 0], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" },
+        { "id": "prop.rpt_yard_tracks_3", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "yardTracks", "at": [-111.6, -79.2], "dir": 4, "size": [4.2, 2.2, 0], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" },
+        { "id": "prop.rpt_yard_tracks_4", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "yardTracks", "at": [-99, -77.4], "dir": 4, "size": [4.2, 2.2, 0], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" }
       ]
     },
     {
@@ -82,7 +116,11 @@
         { "id": "prop.rpt_landing_totes", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "toteStack", "uv": [-31.749, -13.425], "ref": "Art/Sprites/Wharf/Decor" },
         { "id": "prop.rpt_landing_scale", "kind": "setPiece", "group": "ref", "kit": "wharfDecor", "piece": "weighScale", "uv": [-22.5, 7.6], "ref": "Art/Sprites/Wharf/Decor" },
         { "id": "prop.rpt_landing_lamp", "kind": "setPiece", "group": "ref", "kit": "fuelStopRig (pass 6)", "piece": "lampPole", "uv": [-31, -15], "ref": "SetPiece_lampPole" },
-        { "id": "gull.rpt_landing_gull", "kind": "gull", "group": "ref", "kit": "seagull", "piece": "perch", "uv": [-33, -9], "standsOn": "ground" }
+        { "id": "gull.rpt_landing_gull", "kind": "gull", "group": "ref", "kit": "seagull", "piece": "perch", "uv": [-33, -9], "standsOn": "ground" },
+        { "id": "prop.rpt_gear_boxes_3", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearBoxes", "at": [-96.55, -73.85], "dir": 4, "size": [2.9, 1.5, 1.4], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_pallets_2", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearPallets", "at": [-99.6, -86.6], "dir": 4, "size": [2.8, 1.5, 1.1], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_gear_cart_2", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "gearCart", "at": [-122.8, -81.8], "dir": 4, "size": [2.8, 1.1, 1.2], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_yard_mud_3", "kind": "setPiece", "group": "A", "kit": "RptHarbour (rice-point-kit/rptGear.js)", "piece": "yardMud", "at": [-118.2, -85.6], "dir": 4, "size": [4.6, 2.8, 0], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" }
       ]
     },
     {
@@ -101,7 +139,16 @@
         { "id": "rock.rpt_wreck_rock_1", "kind": "rock", "group": "ref", "kit": "pxRockIso3", "piece": "knuckle", "at": [-106, -132], "ref": "Art/Sprites/Shore/RockPx" },
         { "id": "rock.rpt_wreck_rock_2", "kind": "rock", "group": "ref", "kit": "pxRockIso3", "piece": "slab", "at": [-137, -130], "ref": "Art/Sprites/Shore/RockPx" },
         { "id": "rock.rpt_wreck_rock_3", "kind": "rock", "group": "ref", "kit": "pxRockIso3", "piece": "rock", "at": [-112, -137], "ref": "Art/Sprites/Shore/RockPx" },
-        { "id": "gull.rpt_wreck_gull", "kind": "gull", "group": "ref", "kit": "seagull", "piece": "perch", "at": [-123, -127] }
+        { "id": "gull.rpt_wreck_gull", "kind": "gull", "group": "ref", "kit": "seagull", "piece": "perch", "at": [-123, -127] },
+        { "id": "prop.rpt_wreck_drift_1", "kind": "setPiece", "group": "C", "kit": "RptShore (rice-point-kit)", "piece": "wreckDrift", "at": [-129.5, -126], "dir": 4, "size": [13.5, 2.6, 1.4], "options": { "variant": 1, "rpt.pass": 2 }, "layer": "raised", "walk": "none" },
+        { "id": "prop.rpt_wreck_drift_2", "kind": "setPiece", "group": "C", "kit": "RptShore (rice-point-kit)", "piece": "wreckDrift", "at": [-118.5, -125.6], "dir": 4, "size": [13.5, 2.6, 1.4], "options": { "variant": 2, "rpt.pass": 2 }, "layer": "raised", "walk": "none" },
+        { "id": "prop.rpt_wreck_drift_3", "kind": "setPiece", "group": "C", "kit": "RptShore (rice-point-kit)", "piece": "wreckDrift", "at": [-109, -123.8], "dir": 4, "size": [13.5, 2.6, 1.4], "options": { "variant": 3, "rpt.pass": 2 }, "layer": "raised", "walk": "none" },
+        { "id": "prop.rpt_wreck_scour_1", "kind": "setPiece", "group": "C", "kit": "RptShore (rice-point-kit)", "piece": "wreckScour", "at": [-140.5, -125.2], "dir": 4, "size": [7.4, 3.8, 0], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" },
+        { "id": "prop.rpt_wreck_ladder_1", "kind": "setPiece", "group": "C", "kit": "RptShore (rice-point-kit)", "piece": "wreckLadder", "at": [-121.6, -127.7], "dir": 4, "size": [1.6, 1.4, 3.2], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_wreck_mast_1", "kind": "setPiece", "group": "C", "kit": "RptShore (rice-point-kit)", "piece": "wreckMast", "at": [-110.6, -129.2], "dir": 4, "size": [5.3, 1.7, 0.7], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_wreck_plates_1", "kind": "setPiece", "group": "C", "kit": "RptShore (rice-point-kit)", "piece": "wreckPlates", "at": [-126.6, -130.4], "dir": 4, "size": [4.7, 1.6, 1.1], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_wreck_wrack_1", "kind": "setPiece", "group": "C", "kit": "RptShore (rice-point-kit)", "piece": "wreckWrack", "at": [-134, -129.4], "dir": 4, "size": [6, 1.1, 0.3], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" },
+        { "id": "prop.rpt_wreck_wrack_2", "kind": "setPiece", "group": "C", "kit": "RptShore (rice-point-kit)", "piece": "wreckWrack", "at": [-104.2, -128.4], "dir": 4, "size": [6, 1.1, 0.3], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" }
       ]
     },
     {
@@ -142,7 +189,19 @@
         { "id": "structure.rpt_marsh_cottage", "kind": "building", "group": "D", "kit": "RptRoad (rice-point-kit)", "piece": "marshCottage", "at": [-40, -2], "dir": 4, "size": [8, 6, 6], "note": "a fisherman's cottage, shingled, its back to the road, its window over the marsh; a residence: kitchen and bathroom" },
         { "id": "prop.rpt_marsh_cottage_mailbox", "kind": "setPiece", "group": "ref", "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox", "piece": "mailbox", "at": [-38, 7.2], "ref": "the NMC mailbox" },
         { "id": "prop.rpt_marsh_cottage_clothesline", "kind": "setPiece", "group": "ref", "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), clothesline", "piece": "clothesline", "at": [-32, -4], "ref": "the NMC shore lane clothesline" },
-        { "id": "structure.rpt_wharf_house", "kind": "building", "group": "D", "kit": "RptRoad (rice-point-kit)", "piece": "wharfHouse", "at": [-92, -57], "dir": 4, "size": [7, 8, 8.5], "note": "two storeys, pale yellow clapboard, its gable end to the south (the lot is 7 wide and 8 deep), the door there, facing the yard: the old buyer's house at the slip's head, the crew's bunkhouse once the wharf works (the package's stage 2); a residence: kitchen and bathroom" }
+        { "id": "structure.rpt_wharf_house", "kind": "building", "group": "D", "kit": "RptRoad (rice-point-kit)", "piece": "wharfHouse", "at": [-92, -57], "dir": 4, "size": [7, 8, 8.5], "note": "two storeys, pale yellow clapboard, its gable end to the south (the lot is 7 wide and 8 deep), the door there, facing the yard: the old buyer's house at the slip's head, the crew's bunkhouse once the wharf works (the package's stage 2); a residence: kitchen and bathroom" },
+        { "id": "prop.rpt_yard_seed_1", "kind": "setPiece", "group": "D", "kit": "RptRoad (rice-point-kit/rptYards.js)", "piece": "yardSeed", "at": [290.6, -63.4], "dir": 4, "size": [5, 2.4, 0.9], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_yard_wood_1", "kind": "setPiece", "group": "D", "kit": "RptRoad (rice-point-kit/rptYards.js)", "piece": "yardWood", "at": [309.2, -59.8], "dir": 4, "size": [3.4, 1.3, 1.5], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_yard_skiff_1", "kind": "setPiece", "group": "D", "kit": "RptRoad (rice-point-kit/rptYards.js)", "piece": "yardSkiff", "at": [131.4, -46.2], "dir": 4, "size": [6, 2.4, 1.1], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_yard_wood_2", "kind": "setPiece", "group": "D", "kit": "RptRoad (rice-point-kit/rptYards.js)", "piece": "yardWood", "at": [133.75, -41.5], "dir": 4, "size": [3.4, 1.3, 1.5], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_yard_poles_1", "kind": "setPiece", "group": "D", "kit": "RptRoad (rice-point-kit/rptYards.js)", "piece": "yardPoles", "at": [86.2, 35.6], "dir": 4, "size": [5.6, 1.8, 2.5], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_yard_wood_3", "kind": "setPiece", "group": "D", "kit": "RptRoad (rice-point-kit/rptYards.js)", "piece": "yardWood", "at": [85.4, 46.6], "dir": 4, "size": [3.4, 1.3, 1.5], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_yard_shingles_1", "kind": "setPiece", "group": "D", "kit": "RptRoad (rice-point-kit/rptYards.js)", "piece": "yardShingles", "at": [-47.6, -3.6], "dir": 4, "size": [5, 2, 1], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_yard_wood_4", "kind": "setPiece", "group": "D", "kit": "RptRoad (rice-point-kit/rptYards.js)", "piece": "yardWood", "at": [-32.4, 1.2], "dir": 4, "size": [3.4, 1.3, 1.5], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_yard_left_1", "kind": "setPiece", "group": "D", "kit": "RptRoad (rice-point-kit/rptYards.js)", "piece": "yardLeft", "at": [-85.9, -59.4], "dir": 4, "size": [4.4, 1.8, 1.1], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_yard_path_1", "kind": "setPiece", "group": "D", "kit": "RptRoad (rice-point-kit/rptYards.js)", "piece": "yardPath", "at": [75.75, 34.4], "dir": 4, "size": [1.5, 4, 0], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" },
+        { "id": "prop.rpt_yard_path_2", "kind": "setPiece", "group": "D", "kit": "RptRoad (rice-point-kit/rptYards.js)", "piece": "yardPath", "at": [-40, -7.6], "dir": 4, "size": [1.5, 4, 0], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" },
+        { "id": "prop.rpt_yard_path_3", "kind": "setPiece", "group": "D", "kit": "RptRoad (rice-point-kit/rptYards.js)", "piece": "yardPath", "at": [144, -50.4], "dir": 4, "size": [1.5, 4, 0], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" }
       ]
     },
     {
@@ -166,7 +225,9 @@
         { "id": "rock.rpt_ledge_rock_4", "kind": "rock", "group": "ref", "kit": "pxRockIso3", "piece": "rock", "at": [-150, -128], "ref": "Art/Sprites/Shore/RockPx" },
         { "id": "rock.rpt_ledge_rock_5", "kind": "rock", "group": "ref", "kit": "pxRockIso3", "piece": "slab", "at": [-165, -118], "ref": "Art/Sprites/Shore/RockPx" },
         { "id": "rock.rpt_ledge_rock_6", "kind": "rock", "group": "ref", "kit": "pxRockIso3", "piece": "rock", "at": [-180, -106], "ref": "Art/Sprites/Shore/RockPx" },
-        { "id": "gull.rpt_ledge_gull", "kind": "gull", "group": "ref", "kit": "seagull", "piece": "perch", "at": [-125, -148] }
+        { "id": "gull.rpt_ledge_gull", "kind": "gull", "group": "ref", "kit": "seagull", "piece": "perch", "at": [-125, -148] },
+        { "id": "prop.rpt_yard_chop_1", "kind": "setPiece", "group": "E", "kit": "RptPoint (rice-point-kit/rptYards.js)", "piece": "yardChop", "at": [-172.8, -79.2], "dir": 4, "size": [4, 1.7, 1], "options": { "rpt.pass": 2 } },
+        { "id": "prop.rpt_yard_path_4", "kind": "setPiece", "group": "E", "kit": "RptPoint (rice-point-kit/rptYards.js)", "piece": "yardPath", "at": [-165, -84.6], "dir": 4, "size": [1.5, 4, 0], "options": { "rpt.pass": 2 }, "layer": "ground", "walk": "none" }
       ]
     }
   ]

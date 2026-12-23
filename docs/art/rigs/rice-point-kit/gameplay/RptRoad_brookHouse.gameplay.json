@@ -16,14 +16,14 @@
  "sprite": {
   "file": "RptRoad_brookHouse.png",
   "w": 246,
-  "h": 396,
+  "h": 390,
   "pivotPx": [
    123,
-   280
+   274
   ],
   "pivotUnity": [
    0.5,
-   0.292929
+   0.297436
   ],
   "ppu": 32,
   "dir": 4,
@@ -46,7 +46,7 @@
   ],
   "z": [
    0,
-   7.51
+   7.7
   ]
  },
  "foot": [
@@ -112,7 +112,7 @@
   "facing": "S (the front the camera sees)",
   "px": [
    51,
-   371.815
+   365.815
   ]
  },
  "era": "rustic",
@@ -132,7 +132,7 @@
     ],
     "px": [
      76.6,
-     325.676
+     319.676
     ],
     "kind": "incandescent",
     "colour": "#ffd9a0",
@@ -153,10 +153,10 @@
    "facing": "S",
    "px": [
     51,
-    371.815
+    365.815
    ]
   },
-  "glowingWindows": 3,
+  "glowingWindows": 1,
   "household": null,
   "interior": {
    "source": "the piece’s kit, rice-point-kit/rptRoad.js (KINDS.brookHouse.residence); no interior is drawn: the exterior sprite only",

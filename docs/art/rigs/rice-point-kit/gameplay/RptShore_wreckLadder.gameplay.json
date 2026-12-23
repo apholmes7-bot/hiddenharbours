@@ -1,0 +1,115 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptShore 1.0 (Rice Point group C, 12-05)",
+ "key": "RptShore_wreckLadder",
+ "piece": "wreckLadder",
+ "kit": "RptShore (rice-point-kit)",
+ "name": "A ladder left against her",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_beached_trawler"
+ ],
+ "ids": [
+  "prop.rpt_wreck_ladder_1"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptShore_wreckLadder.png",
+  "w": 46,
+  "h": 105,
+  "pivotPx": [
+   10,
+   89
+  ],
+  "pivotUnity": [
+   0.217391,
+   0.152381
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": null
+ },
+ "sizeM": {
+  "e": 1.6,
+  "n": 1.4,
+  "h": 3.2
+ },
+ "bounds": {
+  "e": [
+   -0.28,
+   1.1
+  ],
+  "n": [
+   -0.738,
+   0.588
+  ],
+  "z": [
+   -0.017,
+   3.117
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": [
+  -0.35,
+  1.1,
+  -0.75,
+  0
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.35,
+     -0.75
+    ],
+    [
+     1.1,
+     -0.75
+    ],
+    [
+     1.1,
+     0
+    ],
+    [
+     -0.35,
+     0
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.75,
+  "pivotYOffsetUnits": -0.482,
+  "southBoundary": [
+   [
+    -0.35,
+    -0.75
+   ],
+   [
+    1.1,
+    -0.75
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}
