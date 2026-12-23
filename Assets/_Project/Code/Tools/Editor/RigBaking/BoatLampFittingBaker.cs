@@ -48,6 +48,7 @@ namespace HiddenHarbours.Tools.RigBaking
         /// </summary>
         public static readonly (string HullId, BoatLampFittingSet.WorkLightKind Kind, string Reason)[] FirstWorkTable =
         {
+            ("hullmesh.mussel_boat_iso", BoatLampFittingSet.WorkLightKind.RigFlood, "Two flood heads stand on the aft roof edge over the grader."),
             ("hullmesh.lobster_boat_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "A working lobster boat: traps come over the rail aft of the house."),
             ("hullmesh.cape_islander_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "She hauls and bands over her open after deck: a flood under her roof's after edge."),
             ("hullmesh.lobster_inshore_hardtop_fundy_iso", BoatLampFittingSet.WorkLightKind.DeckLight, "Hardtop lobster boat: the flood hangs under the roof's after edge over the trap deck."),
@@ -106,6 +107,7 @@ namespace HiddenHarbours.Tools.RigBaking
             ("hullmesh.lobster_standard_open_fundy_iso", BoatLampFittingSet.SidelightMount.Hull, "Fundy boats: high freeboard and a centreline mast, so on the bow topsides."),
             ("hullmesh.lobster_standard_open_newfoundland_iso", BoatLampFittingSet.SidelightMount.Hull, "An open boat with no arch: on the bow topsides."),
             ("hullmesh.lobster_standard_open_northumberland_iso", BoatLampFittingSet.SidelightMount.House, "On her wheelhouse sides, forward: on the rack they read as lights on a pole at the game lens."),
+            ("hullmesh.mussel_boat_iso", BoatLampFittingSet.SidelightMount.Rig, "Both light housings are drawn on the wheelhouse sides."),
             ("hullmesh.punt_iso", BoatLampFittingSet.SidelightMount.Hull, "Her red and green sit on the bow topsides just under the sheer, so they bolt flush there."),
             ("hullmesh.purse_seiner_iso", BoatLampFittingSet.SidelightMount.House, "A seiner carries them on her wheelhouse sides."),
             ("hullmesh.scallop_dragger_iso", BoatLampFittingSet.SidelightMount.House, "A dragger carries them on her wheelhouse sides."),
@@ -285,6 +287,23 @@ namespace HiddenHarbours.Tools.RigBaking
                     Debug.LogWarning($"[boat-lamp-fittings] work light {c.Kind} for '{c.HullId}': no such hull");
                     continue;
                 }
+                if (c.Kind == BoatLampFittingSet.WorkLightKind.RigFlood)
+                {
+                    // The walk and the visible heads come from the same rig. Adding the generic
+                    // under-roof fitting here would put a third lamp over the door.
+                    FleetHull fleet = System.Linq.Enumerable.Single(HullMeshFleet.Hulls, h => h.MeshId == hull.Id);
+                    using var host = RigScriptHostFactory.Create();
+                    var rig = RigMeshExtractor.ExtractFrom(host, fleet.ScriptPath, fleet.GlobalName, hull: fleet.Extraction);
+                    var floods = HullLayoutJson.Array(rig.Walk.Anchors, "floods");
+                    if (floods.Count == 0) throw new FormatException(hull.Id + ": no flood heads in the walk");
+                    foreach (object head in floods)
+                    {
+                        Vector3 lens = HullLayoutJson.Point(head, "anchors.floods");
+                        lights.Add(new BoatLampFittingSet.WorkLight
+                            { HullId = hull.Id, Kind = c.Kind, MountMetres = lens, LensMetres = lens });
+                    }
+                    continue;
+                }
                 if (!set.TryWorkFitting(c.Kind, out var fit)) continue;
                 var shape = SidelightMountProbe.HullShape.Of(hull.Mesh);
                 WorkLightProbe.Result r = default;
@@ -316,7 +335,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 lights.Add(new BoatLampFittingSet.WorkLight { HullId = hull.Id, Kind = c.Kind, MountMetres = r.Mount, LensMetres = r.Lens });
                 Debug.Log($"[boat-lamp-fittings] {hull.Id} {c.Kind}: lens {r.Lens:F3} ({r.Note})");
             }
-            lights.Sort((a, b) => a.HullId != b.HullId ? string.CompareOrdinal(a.HullId, b.HullId) : a.Kind.CompareTo(b.Kind));
+            lights.Sort((a, b) => a.HullId != b.HullId ? string.CompareOrdinal(a.HullId, b.HullId) : a.Kind != b.Kind ? a.Kind.CompareTo(b.Kind) : a.LensMetres.x.CompareTo(b.LensMetres.x));
             return lights.ToArray();
         }
 

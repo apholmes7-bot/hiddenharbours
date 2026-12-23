@@ -174,6 +174,8 @@ namespace HiddenHarbours.Core
             /// <summary>A flood head on its own pole, standing on her open working deck aft of her helm, lens aft:
             /// the deck light of a working boat with no roof to hang one under.</summary>
             PoleFlood = 2,
+            /// <summary>Flood heads already modelled by the rig. Only their light is added.</summary>
+            RigFlood = 3,
         }
 
         /// <summary>Which hulls carry which work light, and why (the owner's table; a re-bake keeps it).</summary>

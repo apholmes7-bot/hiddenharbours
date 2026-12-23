@@ -92,6 +92,7 @@ namespace HiddenHarbours.Tools.RigBaking
         /// fitting's <see cref="RigPropExtraction"/> rather than a reuse of it.</para>
         /// </summary>
         public readonly RigHullExtraction Extraction;
+        public readonly bool AllowSearchlight;
 
         public bool FlipsToMesh => OverlayBlockedReason == null;
 
@@ -102,9 +103,10 @@ namespace HiddenHarbours.Tools.RigBaking
         public FleetHull(string key, string scriptPath, string globalName, string meshAssetPath,
                          string meshId, string[] visualAssetPaths, string[] visualIds,
                          bool hasBakedSheet, string label, string overlayBlockedReason = null,
-                         RigHullExtraction extraction = null)
+                         RigHullExtraction extraction = null, bool allowSearchlight = true)
         {
             Extraction = extraction;
+            AllowSearchlight = allowSearchlight;
             Key = key;
             ScriptPath = scriptPath;
             GlobalName = globalName;
@@ -516,7 +518,8 @@ namespace HiddenHarbours.Tools.RigBaking
             new FleetHull("musselBoat", "docs/art/rigs/musselBoatIsoRig.js", "MusselBoatIso",
                 "Assets/_Project/Data/Boats/HullMeshes/MusselBoatIsoHullMesh.asset", "hullmesh.mussel_boat_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/MusselBoatIso.asset" }, new[] { "visual.mussel_boat_iso" },
-                false, "Mussel boat", extraction: new RigHullExtraction { HullScope = "byId('mussel_boat')" }),
+                false, "Mussel boat", extraction: new RigHullExtraction { HullScope = "byId('mussel_boat')" },
+                allowSearchlight: false),
             new FleetHull("deckBarge", "docs/art/rigs/deckBargeIsoRig.js", "DeckBargeIso",
                 "Assets/_Project/Data/Boats/HullMeshes/DeckBargeIsoHullMesh.asset", "hullmesh.deck_barge_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/DeckBargeIso.asset" }, new[] { "visual.deck_barge_iso" },
