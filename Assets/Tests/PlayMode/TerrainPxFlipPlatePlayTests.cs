@@ -389,6 +389,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 foreach (var (hour, day, light) in new[] { (12, 9, "summer"), (18, 41, "sunset"), (12, 69, "winter"), (23, 9, "night") })
                 {
                     clock.SeekTo((day + hour / 24.0) * GameServices.Config.SecondsPerDay);
+                    yield return new WaitForSeconds(0.45f);
                     for (int i = 0; i < 8; i++) yield return null;
                     Debug.Log($"GroundYear {region} {light} {clock.Season} {clock.HourOfDay} {Shader.GetGlobalColor("_DayNightTint")}");
                     foreach (var (place, x, y) in Stations(region))
@@ -408,10 +409,35 @@ namespace HiddenHarbours.Tests.PlayMode
                             System.Array.Sort(frames);
                             Debug.Log($"GroundYear saltbox ms median {frames[30]} p90 {frames[54]} {SystemInfo.graphicsDeviceName}");
                         }
+                        var look = new MaterialPropertyBlock();
+                        _ground.GetPropertyBlock(look);
+                        var cover = look.GetTexture("_GroundPaint");
+                        Assert.IsNotNull(cover);
+                        Assert.AreEqual(1520, cover.width);
+                        Assert.AreEqual(1f, look.GetFloat("_RelightLoaded"));
+                        if (place == "square" && light == "summer")
+                        {
+                            for (int i = 0; i < 20; i++) yield return null;
+                            _ground.GetPropertyBlock(look);
+                            Assert.AreEqual(1f, look.GetFloat("_RoadLoaded"));
+                        }
                         var picture = new Texture2D(_w, _h, TextureFormat.RGBA32, false);
                         picture.LoadRawTextureData(Capture());
                         picture.Apply();
                         File.WriteAllBytes(Path.Combine(dir, $"{region}-{place}-{light}.png"), picture.EncodeToPNG());
+                        if (light == "night" && (place == "field" || place == "garden" || place == "camp"))
+                        {
+                            var year = look.GetVector("_GroundYear");
+                            look.SetVector("_GroundYear", new Vector4(year.x, year.y, year.z, 0));
+                            _ground.SetPropertyBlock(look);
+                            picture.LoadRawTextureData(Capture());
+                            picture.Apply();
+                            string controls = Path.Combine(dir, "controls");
+                            Directory.CreateDirectory(controls);
+                            File.WriteAllBytes(Path.Combine(controls, $"{region}-{place}.png"), picture.EncodeToPNG());
+                            look.SetVector("_GroundYear", year);
+                            _ground.SetPropertyBlock(look);
+                        }
                         Object.DestroyImmediate(picture);
                     }
                 }
