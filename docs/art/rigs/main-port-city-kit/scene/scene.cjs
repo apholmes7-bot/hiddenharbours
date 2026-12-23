@@ -2,7 +2,7 @@
 /* Every cell a plan asks for, drawn from its rig: node scene.cjs <plan> <cellDir> <i>/<n>  (the i-th share of n, so that n can run at once)
    node scene.cjs list <plan>  prints which module and rig each piece comes from. */
 const fs = require('fs'), plans = require('./plan.cjs'), { write } = require('./cells.cjs');
-const MODS = ['front', 'town', 'harbour', 'port', 'life'].map(n => { let m; return { n, get: () => m || (m = require('./' + n + '.cjs')) }; });
+const MODS = ['front', 'town', 'harbour', 'port', 'life', 'regionTown', 'regionBridge', 'regionCountry', 'regionRiver'].map(n => { let m; return { n, get: () => m || (m = require('./' + n + '.cjs')) }; });
 const names = (P) => [...new Set([...P.sheets, ...P.items, ...P.water, ...P.sky].flatMap(i => i.eve ? [i.c, i.eve] : [i.c]))].sort();
 const home = (n) => { const m = MODS.find(m => m.get().list().includes(n)); if (!m) throw new Error('no rig draws ' + n); return m; };
 /* the shade levels as the compositor reads them: 255 full, 160 what comes through leaves or a rail */

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""The proofs, from build.sh's pictures. sheets.py <workDir>/out <proofsDir> <plates|marked|scale|check|harbour|fleet|port|joins>
+"""The proofs, from build.sh's pictures. sheets.py <workDir>/out <proofsDir> <plates|marked|scale|check|harbour|fleet|port|joins|windows|region|region-joins>
 plates: each scene at 1x and at exactly 4x (nearest neighbour). marked: the dusk scene with a ring at every lamp's own pixel.
 scale: the gate's front row at 2x with rulers in metres. check: what a program can tell about the plates.
 harbour: the four harbour scenes at 1x and a detail window of each at exactly 4x. fleet: every size of hull side by side, on one scale.
 port: the joined waterfront, each mini region at 1x, the whole at one sixth, and a window over each join at exactly 4x.
-joins: strips drawn across every cut, compared pixel by pixel with the mini regions on both sides."""
+joins: strips drawn across every cut, compared pixel by pixel with the mini regions on both sides.
+windows: every window build.sh has to lay for the region. region: the whole region at one tenth, each mini region at 1x, and a window of four of them at exactly 4x. region-joins: as joins."""
 import json, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -61,6 +62,38 @@ elif what in ('port', 'joins'):
         for h in ('day', 'dusk'):
             for n, b in CUTS.items():
                 a, w = np.asarray(Image.open(f'{src}/port-cut-{n}-{h}.png').convert('RGB')), np.asarray(window(h, px(b))); bad = int((a != w).any(axis=-1).sum()); print(h, n, a.shape[1], 'x', a.shape[0], 'px, different:', bad); assert not bad
+elif what in ('windows', 'region', 'region-joins'):
+    import os, subprocess
+    from concurrent.futures import ThreadPoolExecutor
+    here = os.path.dirname(os.path.abspath(__file__)); R = json.loads(subprocess.check_output(['node', '-p', "JSON.stringify(require('./plan.cjs').region.regions)"], cwd=here)); M = 32; ALL = list(R)
+    CUTS = {'x0': (-2, 0, 2, 136), 'x-76': (-78, 0, -74, 100), 'y0-marinas': (160, -2, 268, 2), 'y0-landing': (268, -2, 296, 2), 'y0-long-quay': (600, -2, 741, 2), 'x784': (782, -92, 786, 0), 'x944': (942, -92, 946, 0),
+            'x64': (62, 0, 66, 136), 'x268': (266, 0, 270, 136), 'x411': (409, 0, 413, 136), 'x512': (510, 0, 514, 136), 'x240': (238, 136, 242, 264), 'x440': (438, 136, 442, 264), 'y136-west': (0, 134, 370, 138), 'y136-east': (370, 134, 741, 138)}
+    TILES = {f't{j}{i}': (-220 + i * 160, -262 + j * 120, -60 + i * 160, -142 + j * 120) for j in range(6) for i in range(8)}
+    NEAR = {'north-bridge': (-90, -203), 'east-bridge': (868, -65), 'old-streets': (192, -68), 'rocky-point': (323, 376)}      # 37.5 x 21.25 m of each, shown at exactly 4x
+    pic = lambda n, h: np.asarray(Image.open(f'{src}/region-{n}-{h}.png').convert('RGB'))
+    if what == 'windows': sys.stdout.write(''.join(f'{n}\0{" ".join(map(str, b))}\0{h}\0' for n, b in [*R.items(), *(('cut-' + n, b) for n, b in CUTS.items()), *TILES.items()] for h in ('day', 'dusk')))
+    elif what == 'region':
+        os.makedirs(dst + '/region', exist_ok=True)
+        def one(a):
+            n, h = a
+            if n == 'whole':
+                o = Image.new('RGB', (4096, 2304))
+                for t, b in TILES.items(): o.paste(Image.open(f'{src}/region-{t}-{h}.png').convert('RGB').reduce(10), ((b[0] + 220) * M // 10, (b[1] + 262) * M // 10))
+                o.save(f'{dst}/region/whole-{h}.png', optimize=True)
+            elif n[5:] in NEAR:
+                n = n[5:]; x, y = ((v - w) * M for v, w in zip(NEAR[n], R[n])); c = Image.open(f'{src}/region-{n}-{h}.png').convert('RGB').crop((x, y, x + 1200, y + 680)); c.resize((4800, 2720), Image.NEAREST).save(f'{dst}/region/{n}-{h}-4x.png', compress_level=9)
+            else: k = ALL.index(n) + 1; Image.open(f'{src}/region-{n}-{h}.png').convert('RGB').save(f'{dst}/{"waterfront" if k < 9 else "region"}/{k}-{n}-{h}.png', optimize=True); print(n, h)
+        with ThreadPoolExecutor(3) as ex: list(ex.map(one, [(n, h) for n in (*ALL, 'whole', *('near-' + n for n in NEAR)) for h in ('day', 'dusk')]))
+    else:
+        # each strip was drawn in one go across the cut; where a mini region covers it, the two must be the same
+        for h in ('day', 'dusk'):
+            for n, b in CUTS.items():
+                a = pic('cut-' + n, h); seen = np.zeros(a.shape[:2], bool); bad = 0
+                for r, q in R.items():
+                    x0, y0, x1, y1 = max(b[0], q[0]), max(b[1], q[1]), min(b[2], q[2]), min(b[3], q[3])
+                    if x1 <= x0 or y1 <= y0: continue
+                    s, t = (slice((y0 - b[1]) * M, (y1 - b[1]) * M), slice((x0 - b[0]) * M, (x1 - b[0]) * M)), (slice((y0 - q[1]) * M, (y1 - q[1]) * M), slice((x0 - q[0]) * M, (x1 - q[0]) * M)); bad += int((a[s] != pic(r, h)[t]).any(axis=-1).sum()); seen[s] = True
+                print(h, n, a.shape[1], 'x', a.shape[0], 'px, both sides covered:', bool(seen.all()), 'different:', bad); assert not bad
 elif what == 'fleet':
     cells = src + '/../cells'; F = [[('liner_e', 'Visiting liner', 140)], [('tanker_e', 'Gas tanker', 110)], [('yacht245_e', 'Yacht 245', 74.7), ('packet_w', 'Coastal packet', 60)], [('yacht165_w', 'Yacht 165', 50.3), ('exp120_e', 'Expedition Yacht 120', 36.75), ('sloop88_e', 'Sloop 88', 27)], [('seiner_e', 'Seiner', 0), ('tug_e', 'Harbour tug', 0), ('lobster_e', 'Lobster boat', 0), ('v_box_trailer_e', 'Box trailer', 0), ('p_by_captain', '1.8 m figure', 0)]]
     def cell(n): j = json.load(open(f'{cells}/{n}.json')); return Image.open(f'{cells}/{n}.png').convert('RGBA'), j

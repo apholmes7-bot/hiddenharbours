@@ -51,21 +51,22 @@ module.exports = (plans, { DROP, BRICK, SLAB, street, setts, paving, promenade, 
   take(mole, 'mole', MOLE[0], () => MOLE[1]);
 
   /* ---- the streets, as one net */
-  const lane = (id, x) => street(id, [[x, -4], [x, 30]], { w: 4.8, stop: true, bands: SLAB });
+  const lane = (id, x, y) => street(id, [[x, y], [x, 30]], { w: 4.8, stop: true, bands: SLAB });          // each begins in the old streets, off this picture (plan-region.cjs)
   const routes = [
     street('main_street', ROAD.slice().reverse(), { w: 5.2, bands: SLAB }), setts('back_lane', [[60, 16.3], [X.end + 6, 16.3]], 3.4),
-    lane('boatyard_hill', 166.6), lane('cooper_street', 413.2), lane('cold_store_hill', 550.6),
+    lane('boatyard_hill', 166.6, -187), lane('cooper_street', 413.2, -94), lane('cold_store_hill', 550.6, -58),
     street('water_street', [[262.9, 37], [262.9, 40], [262.9, 44], [262.9, 48], [263.9, 51.4], [267.4, 53.4], [271.4, 53.7], [276, 53.7], [320, 53.7], [379, 53.7]], { ends: 'flat', walkSurf: 'brick', bands: BRICK }),
     promenade(62, 379, 61.6), paving('landing', 'slab', [[64, 65.2], [334.6, 65.2]], 2.4),
     { id: 'finnigans.boardwalk', cls: 'boardwalk', w: 1.9, pts: BOARDS },
-    ...['spindle_hill', 'landing_street', 'chapel_lane', 'freight_lane', 'apron_gate', 'back_walk', 'forecourt_hotel', 'forecourt_exchange', 'forecourt_chapel', 'foot_w', 'foot_u', 'foot_u2', 'foot_u3', 'square_axis', 'square_way', 'square_stand', 'fountain_court'].map(n => moved(road(key, n), X.key, 0)),
+    Object.assign(moved(road(key, 'spindle_hill'), X.key, 0, {}), { pts: [[X.key + 32.55, -94], [X.key + 32.55, 52]] }),
+    ...['landing_street', 'chapel_lane', 'freight_lane', 'apron_gate', 'back_walk', 'forecourt_hotel', 'forecourt_exchange', 'forecourt_chapel', 'foot_w', 'foot_u', 'foot_u2', 'foot_u3', 'square_axis', 'square_way', 'square_stand', 'fountain_court'].map(n => moved(road(key, n), X.key, 0)),
     paving('back_walk_e', 'slab', [[305, 13.9], [408, 13.9]], 1.0), paving('back_walk_f', 'slab', [[418.6, 13.9], [441, 13.9]], 1.0), paving('back_walk_q', 'slab', [[556, 13.9], [584, 13.9]], 1.0), paving('back_walk_m', 'slab', [[242, 13.9], [265, 13.9]], 1.0),
     setts('apron', [[X.key + 110.9, 56], [X.fish + .4, 56]], 17, 'flat'),
     paving('boat_yard', 'slab', [[168, 59], [204, 59]], 14.6, [], 'yard'), paving('club_way', 'brick', [[122, 37], [122, 48.4]], 2.4, [], 'sq'), setts('yard_gate', [[166.6, 35], [166.6, 58]], 3.4, 'flat'), setts('car_park', [[145.6, 49], [165, 49]], 9, 'flat'),
     paving('shop_foot', 'slab', [[62, 57.8], [102, 57.8]], 1.8), paving('office_foot', 'slab', [[142, 58], [162, 58]], 1.4), paving('hotel_foot', 'slab', [[210, 57.6], [258, 57.6]], 2.0),
-    setts('works_yard', [[X.fish, 52.9], [X.end + 6, 52.9]], 28.8, 'flat'), paving('crane_way', 'slab', [[STEP - .4, 73.8], [X.end + 6, 73.8]], 13.4, [], 'prom2'),
+    setts('works_yard', [[X.fish, 52.9], [X.end + 12.4, 52.9]], 28.8, 'flat'), paving('crane_way', 'slab', [[STEP - .4, 73.8], [X.end + 12.4, 73.8]], 13.4, [], 'prom2'),
     setts('gate_f', [[509, 35], [509, 44]], 4.2, 'flat'), ...[52.6, 93, 170.4].map((x, k) => setts('gate_' + k, [[X.quay + x, 35], [X.quay + x, 46]], 4.2, 'flat')),
-    paving('net_ground', 'shell', [[441, 8.4], [543, 8.4]], 12.4, [], 'net'), setts('trailer_yard', [[592, 7], [X.end + 6, 7]], 15.4, 'flat'), setts('trailer_gate', [[640, 10], [640, 17]], 5, 'flat'),
+    paving('net_ground', 'shell', [[441, 8.4], [543, 8.4]], 12.4, [], 'net'), setts('trailer_yard', [[592, 7], [X.end + 12.4, 7]], 15.4, 'flat'), setts('trailer_gate', [[640, 10], [640, 17]], 5, 'flat'),
     ...['forecourt', 'mole_yard', 'mole_apron', 'garden_w'].map(n => moved(road(mole, n), ...MOLE)), paving('yacht_walk', 'slab', [[44, 205.1], [230, 205.1]], 2.2, [{ role: 'walk', w: .9, z: 0, surf: 'brick' }, { role: 'kerb', w: .25, z: .04 }], 'prom'), paving('wood_glade', 'slab', [[21, 128], [35, 128]], 1.2, [], 'glade'),
   ];
   routes.find(r => /mole_yard/.test(r.id)).pts[1][0] = 230; routes.find(r => /mole_apron/.test(r.id)).pts[1][0] = 230;

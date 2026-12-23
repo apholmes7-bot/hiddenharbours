@@ -9,7 +9,7 @@ mid = '#4e656e'; grass, trees, field, stone, roof, brick, street, wood, gold = '
 LEN = dict(liner=(140, 19.6), tanker=(110, 17), yacht245=(74.7, 12.8), packet=(60, 10), yacht165=(50.3, 9.4), exp120=(36.75, 8), trawler=(38, 9), schooner=(38, 7), my84=(25.5, 6.2), sloop88=(27, 6.5), skybridge=(27.4, 7), carrier=(20, 6), convertible=(16.2, 5), tug=(22, 7), barge=(24, 8), landing=(18, 6), dragger=(25, 7), seiner=(24, 7), scalloper=(20, 6), cruiser=(10.2, 3.4), sloop=(9.4, 3), lobster=(12, 4), cape=(13, 4.2), lifeboat=(14.6, 4.6), skiff=(5.8, 2.2), dory=(4.5, 1.6), tender=(5.8, 2.2), punt=(4, 1.5), dinghy=(4, 1.6))
 ANG = dict(e=0, se=45, s=90, sw=135, w=180, nw=225, n=270, ne=315)
 FLOAT = dict(float_bar=(24, 12), float_lido=(26, 15), float_stage=(15, 11), float_fuel=(18, 5), float_chips=(10, 7), float_oysters=(10, 7), float_coffee=(10, 7), float_ices=(10, 7))
-SHED = dict(terminal=(60, 15), portcontrol=(12, 9), shed=(26, 13), bonded=(26, 13), customs=(26, 13), coldstore=(34, 16), bunkers=(33, 15), fishhall=(45, 13), icehouse=(9.2, 9), yachtclub=(26, 12), marinaoffice=(13.6, 7), boatshed=(23, 16), hotel=(24, 14), exchange=(20, 12), chapel=(14, 22), canneryLofts=(31, 18))
+SHED = dict(terminal=(60, 15), portcontrol=(12, 9), shed=(26, 13), bonded=(26, 13), customs=(26, 13), coldstore=(34, 16), bunkers=(33, 15), lumber=(24, 26), school=(22, 13), industrialShed=(20, 14), railShed=(24, 12), gymHall=(16, 12), vehicleDealer=(16, 13), serviceStore=(18, 12), farTanks=(18, 12), cmbHall=(20, 11), cmbStore=(16, 11), cmbBarn2=(14, 12), fishhall=(45, 13), icehouse=(9.2, 9), yachtclub=(26, 12), marinaoffice=(13.6, 7), boatshed=(23, 16), hotel=(24, 14), exchange=(20, 12), chapel=(14, 22), canneryLofts=(31, 18))
 SHOP = dict(latch=(10, 10), kettle=(9, 9), bolt=(8, 9), milliner=(7, 9))
 QUAY, STEP, LOW = 66.4, 519, 80.4                                                  # the quay edge, where it steps out, and the deep quay's edge
 TURN = (484, 246.2, 110)                                                          # the turning circle: 220 m across
@@ -18,10 +18,12 @@ SLATE = [(136, 60), (411, 60), (411, 65), (545, 65), (545, 144), (394, 184), (22
 CHANNEL = [[(519, 78), (754, 78), (754, 108), (624, 184), (564, 214), (484, 154)], [(40, 237), (364, 237), (394, 270), (40, 270)]]
 
 
-def plan(): return json.loads(subprocess.check_output(['node', str(here / 'plan.cjs'), 'port']))
+def plan(name='port'): return json.loads(subprocess.check_output(['node', str(here / 'plan.cjs'), name]))
 
 
-def is_building(c): return c in SHED or c in SHOP or bool(re.match(r'[a-z]+[A-Z]', c))
+# the lean shed, sheds, garages, rails, wagons and farm gear that stand by a building and are not one
+GEAR = re.compile(r'leanShed|race|rail(Track)|buffer|boxcar|lumber(Shed|Rack)|yard|service(Canopy|Pylon)|cmbGarage|farm(Gate|Mailbox|Stand)|hayBales|shedSmall|stoneWall|oilHouse')
+def is_building(c): return c in ('library', 'lumber', 'school', 'clinic', 'terrace', 'walkup') or c.startswith('bw_') or c in SHED or c in SHOP or bool(re.match(r'[a-z]+[A-Z]', c)) and not GEAR.match(c)
 
 
 def land(P):

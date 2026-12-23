@@ -4,9 +4,6 @@
    Boats go through harbourHull.cjs, wharf and set pieces through the kits' own light. See `make` for what a cell carries. */
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const H = require('./harbourHull.cjs'), { ctx, png } = require('./harbourWharf.cjs'), { WG, h2r, CE, SE, S, RIGS } = H;
-/* the deck barge's rig is still on its own branch (feat/barge-hull): use the file once it is merged, and until then that branch's copy */
-const BARGE = (() => { const f = path.join(RIGS, 'deckBargeIsoRig.js'); if (fs.existsSync(f)) return f; const t = path.join(require('os').tmpdir(), 'deckBargeIsoRig.js');
-  try { fs.writeFileSync(t, cp.execFileSync('git', ['-C', RIGS, 'show', 'origin/feat/barge-hull:docs/art/rigs/deckBargeIsoRig.js'], { maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] })); } catch (e) { return path.join(RIGS, 'deckBargeIsoRig.js'); } return t; })();
 const CITY = path.join(__dirname, 'cityShips.js');
 const BOW = ['N', 'NW', 'W', 'SW', 'S', 'SE', 'E', 'NE'];           // every hull rig here turns counter-clockwise: dir 2 = bow west
 const UNDERWAY = ['port', 'starboard', 'stern', 'masthead'];
@@ -23,7 +20,7 @@ function bargeLoad() { const F = fleet(), out = [], put = (key, x, y, half, turn
   return out; }
 const R = {      // rig, global, asset stem (draft and lamp table), true metres
   tug: { file: 'harbourTugIsoRig.js', g: 'HarbourTugIso', asset: 'HarbourTugIso', m: [22, 8, 12], glass: true, back: ['hull'], patch: 90, patchMat: 'deck' },
-  barge: { file: BARGE, g: 'DeckBargeIso', draft: 0.8, m: [18, 6, 2.5] },
+  barge: { file: 'deckBargeIsoRig.js', g: 'DeckBargeIso', draft: 0.8, m: [18, 6, 2.5] },
   cape: { file: 'capeIslanderIsoRig.js', g: 'CapeIslanderIso', asset: 'CapeIslanderIso', m: [12.9, 4.4, 4.5], glass: true },
   lobster: { file: 'lobsterBoatVariantsIsoRig.js', g: 'LobsterBoatVariantsIso', asset: 'LobsterStandardHardtopFundyIso', m: [12, 4.44, 5.5], glass: true, o: { size: 'standard', style: 'hardtop', region: 'fundy' } },
   dragger: { file: 'sideDraggerIsoRig.js', g: 'SideDraggerIso', asset: 'SideDraggerIso', m: [25, 7, 11.5], glass: true },
@@ -57,14 +54,15 @@ const B = {
   tug_e: ['tug', 6, 'harbour-red', 'underway'], tug_nw: ['tug', 1, 'coal-black', 'underway'], tug_w: ['tug', 2, 'moss-green', 'moored'],
   barge_e_loaded: ['barge', 6, 'wharf-green', 'moored', null, bargeLoad], barge_w: ['barge', 2, 'wharf-green', 'moored'],
   cape_w: ['cape', 2, 'sage-green', 'underway'], cape_e: ['cape', 6, 'banks-white', 'moored'], cape_nw: ['cape', 1, 'mackerel', 'underway'],
+  lobster_run_n: ['lobster', 0, 'oxblood', 'underway'], lobster_run_s: ['lobster', 4, 'harbour', 'underway'],
   lobster_e: ['lobster', 6, 'oxblood', 'moored'], lobster_se: ['lobster', 5, 'harbour', 'underway'], lobster_w: ['lobster', 2, 'ochre', 'moored'],
   dragger_e: ['dragger', 6, 'rust-red', 'moored'], dragger_w: ['dragger', 2, 'gulf-blue', 'moored'], trawler_w: ['trawler', 2, 'atlantic-blue', 'moored'],
   carrier_e: ['carrier', 6, 'buyer-red', 'moored'], carrier_sw: ['carrier', 3, 'buyer-white', 'underway'], landing_w: ['landing', 2, 'gulf-blue', 'moored'],
-  dory_sw: ['dory', 3, 'dory-buff', 'dark'], dory_n: ['dory', 0, 'pine-tar', 'dark'], punt_e: ['punt', 6, 'harbour-white', 'dark'], punt_nw: ['punt', 1, 'cranberry', 'dark'],
+  dory_sw: ['dory', 3, 'dory-buff', 'dark'], dory_n: ['dory', 0, 'pine-tar', 'dark'], dory_w: ['dory', 2, 'pine-tar', 'dark'], punt_w: ['punt', 2, 'cranberry', 'dark'], punt_e: ['punt', 6, 'harbour-white', 'dark'], punt_nw: ['punt', 1, 'cranberry', 'dark'],
   dinghy_n: ['dinghy', 0, 'atlantic-blue', 'dark'], dinghy_e: ['dinghy', 6, 'lobster-red', 'dark'], dinghy_sail_w: ['dinghy', 2, 'harbour-white', 'dark', { hoist: 1, main: 0.45, awa: 70, aws: 9, board: 1 }],
   tender_n: ['tender', 0, 'grey', 'dark'], tender_e: ['tender', 6, 'orange', 'dark'],
   sloop_n: ['sloop', 0, 'atlantic-navy', 'moored'], sloop_s: ['sloop', 4, 'gelcoat-white', 'dark'], sloop_w: ['sloop', 2, 'cranberry', 'dark'], sloop_sail_nw: ['sloop', 1, 'gelcoat-white', 'underway', { hoist: 1, cover: 0, furl: 0, awa: 60, aws: 10 }],
-  skiff_n: ['skiff', 0, 'gelcoat-white', 'dark'], skiff_s: ['skiff', 4, 'atlantic-navy', 'dark'], cruiser_n: ['cruiser', 0, 'express-navy', 'dark'], cruiser_s: ['cruiser', 4, 'cranberry', 'moored'], cruiser_e: ['cruiser', 6, 'harbour-white', 'underway'],
+  skiff_n: ['skiff', 0, 'gelcoat-white', 'dark'], skiff_w: ['skiff', 2, 'gelcoat-white', 'dark'], skiff_s: ['skiff', 4, 'atlantic-navy', 'dark'], cruiser_n: ['cruiser', 0, 'express-navy', 'dark'], cruiser_s: ['cruiser', 4, 'cranberry', 'moored'], cruiser_e: ['cruiser', 6, 'harbour-white', 'underway'],
   tanker_e: ['tanker', 6, undefined, 'moored'], tanker_w: ['tanker', 2, undefined, 'moored'], packet_e: ['packet', 6, undefined, 'moored'], packet_w: ['packet', 2, undefined, 'moored'],
   seiner_e: ['seiner', 6, 'spruce-green', 'moored'], seiner_w: ['seiner', 2, 'fundy-blue', 'moored'], seiner_n: ['seiner', 0, 'oxide-red', 'moored'], scalloper_e: ['scalloper', 6, 'black-buff', 'moored'], scalloper_w: ['scalloper', 2, 'oxide-red', 'moored'], scalloper_n: ['scalloper', 0, 'fundy-blue', 'moored'],
   lifeboat_e: ['lifeboat', 6, 'rescue-red', 'moored'], lifeboat_w: ['lifeboat', 2, 'rescue-red', 'moored'],
@@ -209,7 +207,7 @@ const list = () => Object.keys(B).concat(Object.keys(W), Object.keys(N));
 /* {name,w,h,px,py, day,dusk,glow RGBA, below Uint8 (1 = under the water at the stated tide or draft), waterline, shadow{w,h,px,py,mask}, metres, lamps, anchors, rig, version}
    (px,py) = the pivot on the water plane (boats: amidships on the centreline). opts: tide (m above datum, wharf cells), state 'underway'|'moored'|'dark' (boats), shadow false */
 function make(name, o) { o = o || {}; const c = B[name] ? boat(name, o) : W[name] ? wharfCell(name, o) : N[name] ? setPiece(name, o) : null; if (!c) throw new Error('no cell ' + name + ' (see list())');
-  const rel = B[name] ? (R[B[name][0]].file === BARGE ? null : R[B[name][0]].file) : W[name] ? 'wharf-rig-kit-v2/wharfRig2.js' : 'nmc-set-pieces-kit/nmcSetPieces.js'; const v = rel && path.isAbsolute(rel) ? '1.0.0' : rel ? version(rel) : 'origin/feat/barge-hull (unmerged)'; c.version = (c.version ? c.version + ', ' : '') + v; return c; }
+  const rel = B[name] ? R[B[name][0]].file : W[name] ? 'wharf-rig-kit-v2/wharfRig2.js' : 'nmc-set-pieces-kit/nmcSetPieces.js'; const v = version(rel); c.version = (c.version ? c.version + ', ' : '') + v; return c; }
 module.exports = { list, make, line, BOATS: B, WHARF: W, SETPIECES: N, TIDE, RANGE, DECK, H };
 
 if (require.main === module) { const out = path.resolve(process.argv[2] || 'out'), names = process.argv.slice(3); fs.mkdirSync(out, { recursive: true });

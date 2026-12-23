@@ -93,7 +93,6 @@ That is 28.8 MiB as whole pictures. The envelope also has to hold the park, the 
 
 It also needs:
 
-- the deck barge hull merged, since it is still on its own branch;
 - an import step that assembles a building from its swatches and parts, and a check of what about 26,000 small parts cost to draw;
 - glow pictures for the skiff, cruiser, tenders, dory, punt and barge;
 - colliders, doors, walk lanes, sort lines and berths, which a picture does not prove.

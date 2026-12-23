@@ -59,11 +59,15 @@ function sea(P, sky, shade, k) {
 const REL = 2.4, PAD = 24, mod = (a, n) => ((a % n) + n) % n; let G10;
 const material = (() => { const mem = new Map(); return (key, step, v) => { const id = [key, step, v].join(); if (mem.has(id)) return mem.get(id); if (!G10) { L('ground-10/groundRig10.js'); G10 = c.GroundRig10; } const b = G10.build(key, step, { variant: v });
   const o = { id: mem.size + 1, t: b.tile, relief: b.relief, pals: b.roles.map(r => G10.ramp(r, 'summer').map(PxLang.h2r)), cls: b.roles.map(r => G10.ROLES[r][0]) }; mem.set(id, o); return o; }; })();
+/* the road kit's net of the routes that come near a block, or null when `none` and there are none */
+function roads(P, box, OX, OY, W, H, none) {
+  const near = P.routes.filter(r => { const w = (r.w || 6) / 2 + 6, xs = r.pts.map(p => p[0]), ys = r.pts.map(p => p[1]); return Math.min(...xs) - w < box[2] && Math.max(...xs) + w > box[0] && Math.min(...ys) - w < box[3] && Math.max(...ys) + w > box[1]; });
+  return none && !near.length ? null : R4.network(near.map((r) => ({ ...r, pts: r.pts.map((p) => p.map((v, i) => i === 0 ? v * M - OX : i === 1 ? v * M - OY : v)) })), { w: W, h: H, seed: P.seed });
+}
 /* ground pass 10 under road kit v4. P.ground(x, y) -> [kind, 0 to 1]: what grows there and how full */
 function floorBlock(P, box) {
   const OX = Math.round(box[0] * M) - PAD, OY = Math.round(box[1] * M) - PAD, W = Math.round(box[2] * M) + PAD - OX, H = Math.round(box[3] * M) + PAD - OY, N = W * H, t = new PxLang.Tile(W, H), cls = [], base = new Map(), S = 256, vn = TL6.vn;
-  const near = P.routes.filter(r => { const w = (r.w || 6) / 2 + 6, xs = r.pts.map(p => p[0]), ys = r.pts.map(p => p[1]); return Math.min(...xs) - w < box[2] && Math.max(...xs) + w > box[0] && Math.min(...ys) - w < box[3] && Math.max(...ys) + w > box[1]; });
-  const net = R4.network(near.map((r) => ({ ...r, pts: r.pts.map((p) => p.map((v, i) => i === 0 ? v * M - OX : i === 1 ? v * M - OY : v)) })), { w: W, h: H, seed: P.seed });
+  const net = roads(P, box, OX, OY, W, H);
   t.mark = new Uint32Array(N); t.live = [];
   const rag = (x, y) => (vn(x / 9, y / 7, 43) - .5) * 1.3 + (vn(x / 3.2, y / 2.6, 53) - .5) * .9;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
@@ -94,10 +98,10 @@ if (require.main === module) {
   const [, , key, out, part, which, k] = process.argv, P = plans[key], t0 = Date.now(), save = (n, r, x0, x1) => { let { w, h, rgba } = r; if (x1 != null) { const W = x1 - x0, o = new Uint8ClampedArray(W * h * 4); for (let y = 0; y < h; y++) o.set(rgba.subarray((y * w + x0) * 4, (y * w + x1) * 4), y * W * 4); w = W; rgba = o; } fs.writeFileSync(path.join(out, n + '.png'), png(w, h, rgba)); };
   fs.mkdirSync(out, { recursive: true });
   if (part === 'block') { const i = +which, land = i < P.floors.length, k2 = land ? i : i - P.floors.length, tag = land ? 'floor' : 'sea', f = land ? floorBlock(P, P.floors[k2]) : seaBlock(P, P.waters[k2]);
-    for (const [hour, shades] of [['day', land ? [0, 2, 3] : [0, 3]], ['dusk', [0]]]) for (const s of shades) { const r = inner(land ? lightBlock(f, WeatherSky.at(plans.SKY[hour]), s) : f(WeatherSky.at(plans.SKY[hour]), s)); save(`${tag}-${hour}-${s}-${k2}`, r); } }
+    for (const [hour, shades] of [['day', [0, 3]], ['dusk', [0]]]) for (const s of shades) { const r = inner(land ? lightBlock(f, WeatherSky.at(plans.SKY[hour]), s) : f(WeatherSky.at(plans.SKY[hour]), s)); save(`${tag}-${hour}-${s}-${k2}`, r); } }
   else if (part === 'sea') { for (const s of which === 'day' ? [0, 3] : [0]) save(`sea${+k ? k : ''}-${which}-${s}`, sea(P, WeatherSky.at(plans.SKY[which]), s, +k || 0)); }
   else { const [i, n] = which.split('/').map(Number), cut = (k) => P.strips && P.strips.length === n + 1 ? P.strips[k] : Math.round(P.w * k / n), x0 = cut(i), x1 = cut(i + 1), a = Math.max(0, x0 - 2), b = Math.min(P.w, x1 + 2), f = floor(P, a, b), l = (x0 - a) * M, r = l + (x1 - x0) * M;
-    for (const [hour, shades] of [['day', [0, 2, 3]], ['dusk', [0]]]) for (const s of shades) save(`floor-${hour}-${s}-${i}`, lightFloor(f, WeatherSky.at(plans.SKY[hour]), s), l, r); }
+    for (const [hour, shades] of [['day', [0, 3]], ['dusk', [0]]]) for (const s of shades) save(`floor-${hour}-${s}-${i}`, lightFloor(f, WeatherSky.at(plans.SKY[hour]), s), l, r); }
   console.log(part, which, ((Date.now() - t0) / 1000).toFixed(1) + 's');
 }
-module.exports = { floor, lightFloor, sea, floorBlock, seaBlock, lightBlock };
+module.exports = { floor, lightFloor, sea, floorBlock, seaBlock, lightBlock, kit: c, material, roads, PAD, REL };

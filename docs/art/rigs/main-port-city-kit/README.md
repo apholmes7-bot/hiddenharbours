@@ -135,7 +135,7 @@ Nine Mile Creek’s own two- and three-storey shop blocks run 4.20 to 4.30 m on 
 | Park basin wall and landing steps | `nmc-set-pieces-kit` 1.4.0, river wall and wall stairs | Nothing |
 | Floats, fingers, gangway | `nmc-marina-kit` on the wharf rig | Nothing |
 | Boats | Side dragger, Cape Islander, lobster boat, harbour tug, sloop, sport skiff, cruiser, yacht tender, dory, punt, each from its newest standalone rig | Nothing |
-| Deck barge | `deckBargeIsoRig.js`, still on its own open branch (`feat/barge-hull`) | Read from that branch; not copied here |
+| Deck barge | `deckBargeIsoRig.js`, landed on main since the last pictures | Nothing |
 | 61 villager cells | `character/rig12`, 12.4 | Passers-by use the creator’s own clothing options |
 | 23 vehicles | `road-fleet-kit-2`, `trailer-kit-2`, sedan, SUV, van, `modern2500-kit` and forklift kits | Dusk colours are matched, not relit |
 | Trees | `treeIsoRig6.js`, pass 6 | Dusk colours are matched, not relit |
@@ -199,7 +199,7 @@ The 8 px split places about 26,000 parts for the 22 buildings. The game would ha
 
 ### Rebuild the scene
 
-From this folder, with Node, Python, NumPy, Pillow, the repository’s LFS art, and the barge branch fetched (`git fetch origin feat/barge-hull`) until that hull is on main:
+From this folder, with Node, Python, NumPy and Pillow, and the repository’s LFS art:
 
 ```sh
 scene/build.sh /tmp/landing gate

@@ -54,5 +54,6 @@ module.exports = { SKY, DROP, gate };
 try { module.exports.key = require('./plan-key.cjs')({ DROP, BRICK, SLAB, street, setts, paving, promenade, I, at, row, W }); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; }
 { const lib = { DROP, BRICK, SLAB, street, setts, paving, promenade, I, at, row, W }; Object.assign(module.exports, require('./plan-harbour.cjs')(lib)); }
 module.exports.port = require('./plan-port.cjs')(module.exports, { DROP, BRICK, SLAB, street, setts, paving, promenade, I, W });
+module.exports.region = require('./plan-region.cjs')(module.exports.port, { DROP, SLAB, street, setts, paving, I, W });
 for (const k of Object.keys(module.exports).filter(k => module.exports[k].land)) if (module.exports[k]) { const p = module.exports[k]; p.sea = (p.h * 32 - p.land * 32 - p.drop) / 32; }
 if (require.main === module) process.stdout.write(JSON.stringify(module.exports[process.argv[2]]));
