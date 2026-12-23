@@ -125,6 +125,8 @@ namespace HiddenHarbours.App.Editor
                     }
                     var kind = StPetersVillageLights.Preset(def.Preset);
                     var look = LightPresets.For(kind);
+                    var tint = StPetersVillageLights.FittingColour(def.KitPiece);
+                    string colour = "{r: " + F(tint.r) + ", g: " + F(tint.g) + ", b: " + F(tint.b) + ", a: " + F(tint.a) + "}";
                     float width = StPetersVillageLights.FittingWidth(def.KitPiece);
                     float height = StPetersVillageLights.FittingHeight(name, def.KitPiece);
                     long lamp = Next(name, "SceneLight"), preset = Next(name, "PreconfiguredLight");
@@ -133,7 +135,7 @@ namespace HiddenHarbours.App.Editor
                     {
                         "  _shape: " + Int((int)look.Shape), "  _coneHalfAngle: 30",
                         "  _range: " + F(width > 0f ? LightPresets.BloomForFitting(width) : look.Range),
-                        "  _color: {r: " + F(look.Color.r) + ", g: " + F(look.Color.g) + ", b: " + F(look.Color.b) + ", a: " + F(look.Color.a) + "}",
+                        "  _color: " + colour,
                         "  _intensity: " + F(look.Intensity * def.IntensityScale), "  _edgeSoftness: " + F(look.EdgeSoftness),
                         "  _angularSoftness: 0.4", "  _coreBoost: 1", "  _gateThreshold: 0.12", "  _gateSoftness: 0.35", "  _gateFallback: 1",
                         "  _flickerAmount: " + F(look.FlickerAmount), "  _flickerSpeed: 1", "  _sortingOrder: " + Int(SceneLight.MaxSortingOrder),
@@ -145,7 +147,7 @@ namespace HiddenHarbours.App.Editor
                     wanted.Add(Want(MonoBehaviourYaml(preset, go, assets.ScriptFor(typeof(PreconfiguredLight)), new[]
                     {
                         "  _preset: " + Int((int)kind), "  _intensityScale: " + F(def.IntensityScale), "  _fittingWidthMetres: " + F(width),
-                        "  _reachOverrideMetres: " + F(def.Reach),
+                        "  _reachOverrideMetres: " + F(def.Reach), "  _fittingColour: " + colour,
                     }), name, "PreconfiguredLight"));
                 }
                 wanted.Add(Want(GameObjectYaml(go, name, components), name, "GameObject"));

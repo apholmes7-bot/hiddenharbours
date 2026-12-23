@@ -53,6 +53,9 @@ namespace HiddenHarbours.Art
                  "rule names a type for this light's place.")]
         [SerializeField] private LampType _lampType = LampType.Unset;
 
+        [Tooltip("Colour of the glass or flame. Clear keeps the preset. A typed lamp still takes its palette colour.")]
+        [SerializeField] private Color _fittingColour = Color.clear;
+
         [Tooltip("Light the ground only: no glow is drawn at the light itself. For a light with no fitting in the art " +
                  "(the tavern's hearth, a window's spill on the ground outside), whose picture is the patch of ground it lights.")]
         [SerializeField] private bool _poolOnly;
@@ -65,6 +68,12 @@ namespace HiddenHarbours.Art
         }
 
         /// <summary>The lamp type this placement names (Unset = the palette's rules, else the preset's colour).</summary>
+        public Color FittingColour
+        {
+            get => _fittingColour;
+            set { _fittingColour = value; ConfigureLight(); }
+        }
+
         public LampType LampType
         {
             get => _lampType;
@@ -145,6 +154,7 @@ namespace HiddenHarbours.Art
             // ApplyFitting is Apply plus this placement's own bloom radius; a zero width falls back to the
             // preset's archetype, so a light that never measured its fitting behaves exactly as before.
             LightPresets.ApplyFitting(_light, _preset, _fittingWidthMetres);
+            if (_fittingColour.a > 0f) _light.Color = _fittingColour;
             _light.ReachMetres = ResolvedReach(_preset, _reachOverrideMetres);
             // Layer this placement's own intensity scale over the preset's base intensity (the preset set it just
             // above; multiply so the owner can trim ONE placement without editing the shared preset).

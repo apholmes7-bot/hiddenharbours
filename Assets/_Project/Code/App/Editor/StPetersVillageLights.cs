@@ -25,6 +25,11 @@ namespace HiddenHarbours.App.Editor
             return kind;
         }
 
+        // The shared carried flame stays at its own temperature. Village fittings
+        // overlap along the paths, multiplying their tint on every pass.
+        public static Color FittingColour(string piece) => piece == "firePit"
+            ? LampPalette.Current.VillageHearth : LampPalette.Current.VillageGlass;
+
         public static float FittingHeight(string id, string piece) => piece == LampPosts.LanternPost
             ? LampPosts.LanternPostFittingHeightMetres
             : piece == "firePit" ? .35f
@@ -55,6 +60,8 @@ namespace HiddenHarbours.App.Editor
             light.BloomLiftMetres = BloomLift(def.Id, def.KitPiece);
             var preset = go.AddComponent<PreconfiguredLight>();
             preset.Preset = kind;
+            preset.FittingColour = FittingColour(def.KitPiece);
+            light.Color = preset.FittingColour;
             preset.IntensityScale = def.IntensityScale;
             preset.FittingWidthMetres = width;
             preset.ReachOverrideMetres = def.Reach;

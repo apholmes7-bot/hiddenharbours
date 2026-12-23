@@ -65,6 +65,10 @@ namespace HiddenHarbours.Art
             public string Why;
         }
 
+        [Header("Village fittings")]
+        public Color VillageGlass = new Color(1f, .88f, .64f);
+        public Color VillageHearth = new Color(1f, .795f, .48f);
+
         [SerializeField] private Kind[] _kinds = Array.Empty<Kind>();
         [SerializeField] private SignStyle[] _signStyles = Array.Empty<SignStyle>();
         [Tooltip("Placement rules, first match wins.")]
