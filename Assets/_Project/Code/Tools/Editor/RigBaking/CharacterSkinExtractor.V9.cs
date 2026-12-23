@@ -161,6 +161,8 @@ namespace HiddenHarbours.Tools.RigBaking
             if (!loaded)
             {
                 RigCatalog.InstallModule(host, kit.Entry);
+                if (kit == CharacterRigKit.Rig13)
+                    host.Execute("(" + ReadRepoText(kit.ScriptPath.Replace(".js", ".castPalette.js")) + ")(" + kit.GlobalName + ");");
                 if (addOns)
                     foreach (CharacterClipAddOn addOn in kit.ClipAddOns)
                     {
@@ -194,6 +196,8 @@ namespace HiddenHarbours.Tools.RigBaking
             // A cast member's own clothes over a preset's body, in this host's copy of BUILDS only;
             // the rig's CAST10 and its bytes stay as they ship (CharacterOutfits).
             CharacterOutfits.Install(host, kit);
+            if (!loaded && addOns && kit == CharacterRigKit.Rig13)
+                host.Execute(ReadRepoText(kit.ScriptPath.Replace(".js", ".weather.js")));
             if (held == null) HostKits.Add(host, kit);
             if (!loaded && addOns && kit.ClipAddOns.Length > 0) HostsWithAddOns.Add(host, kit);
         }
@@ -1618,6 +1622,10 @@ namespace HiddenHarbours.Tools.RigBaking
                 "if(!fc||typeof fc!=='object')return '!frame '+t+' carries no face';" +
                 "var ks=Object.keys(fc);if(ks.length!==S.length)return '!frame '+t+' names the slots '+ks.join('/');" +
                 "for(var s=0;s<S.length;s++){var gi=GO.indexOf(S[s]+'.'+fc[S[s]]);" +
+                // lookSea asks for a squint that the rig 13 mesh calls half.
+                (KitOf(host) == CharacterRigKit.Rig13
+                    ? "if(gi<0&&c.name==='lookSea'&&S[s]==='eyes'&&fc.eyes==='narrow')gi=GO.indexOf('eyes.half');"
+                    : "") +
                 "if(gi<0)return '!frame '+t+' shows '+S[s]+'.'+fc[S[s]]+', which GROUP_ORDER does not list';" +
                 "o.push(gi+1);}}return o.join(',');})()");
             if (ids.StartsWith("!", StringComparison.Ordinal))

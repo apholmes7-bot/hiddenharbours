@@ -8,7 +8,27 @@ below has been run in the game, and the code notes come from reading main at `5b
 - 36 land species redrawn under the same keys, stages, seasons and variants. **They can go in one at a time.**
 - 28 **group pieces** (thickets, mats, drifts, meadow with its rims, wet stands). The game cannot place these yet.
 - 3 new species: `Bracken`, `Bunchberry`, `BogCranberry`. They have no code yet.
-- 52.9 MB for everything, against 73.4 MB for the 36 alone today.
+- 53.3 MB for everything, against 73.4 MB for the 36 alone today.
+
+## Changed after the first import
+
+The plants went into the game with pages made before this change. To take it in, bake and import these nine keys again. Keys, looks,
+widths (`widthM`), root points and the number of cells are the same.
+
+| key | page before | page now | what changed |
+|---|---|---|---|
+| `MeadowGrass.short` | 368 x 86 | 336 x 107 | outline, all four maps |
+| `MeadowGrass.shortflowers` | 368 x 89 | 128 x 307 | outline, all four maps |
+| `MeadowGrass.middle` | 352 x 78 | 320 x 117 | outline, all four maps, `depthM` 0.58 to 0.95 |
+| `MeadowGrass.middleflowers` | 272 x 104 | 128 x 273 | outline, all four maps, `depthM` 0.58 to 0.95 |
+| `Timothy.tall` | 336 x 87 | 272 x 144 | outline, all four maps, `depthM` 0.42 to 0.95 |
+| `RedOsierDogwood`, `RedOsierDogwood.thicket` | same | same | autumn colour, `unlit` only |
+| `BogCranberry`, `BogCranberry.mat` | same | same | autumn colour, `unlit` only |
+
+The counts that `PlantRig5CatalogTests` holds do not move: 39 plants, 28 pieces, 2680 cells, 24 dormant. Every height stays on its side
+of the 0.5 m line (short under it, middle and tall over it, all under 1 m), and the footprints grow by 3 px at most to the sides and
+not at all upward beyond 1 px. The spill reaches 11 px below the root; the rim rule keeps such pieces at least 1.2 of the map away from a
+path, so it does not run over one. `depthM` is read for patches only, so the new depth moves no meadow piece.
 
 ## What it replaces
 
@@ -63,6 +83,9 @@ one page. `widthM` is the four looks' planned widths; leaves reach a little furt
 The pivot is on the **front** foot line, and the piece runs `depthM` back from there. That makes the snow line and the sorting
 work with the present rules: the near edge decides whether a person stands before it or behind it. A person deep inside a
 piece is covered by its height and its depth together; the meadow pieces are cut so that a villager is seen from the belt up.
+The low grass of the short, middle and tall meadow pieces spills 0.36 m (7 px) **before** the pivot, except in winter. Those pixels lie on
+the ground: they need no bend and no snow line. `depthM` does not count them. The rim pieces do not spill, so they are still the ones
+to set beside a path.
 Drifts and thickets are not made to be walked through.
 
 ### How the game could place them
@@ -90,11 +113,17 @@ one file.
 
 Meadow has to cover, not gather. A steady grid does that better than patches.
 
-| grass | step across, m | step deep, m | pieces on 100 m² | covers | the same look again |
-|---|---:|---:|---:|---:|---|
-| `MeadowGrass.short` and `.shortflowers` | 1.81 | 0.78 | 71 | 90.5 % | not within 3 m |
-| `MeadowGrass.middle` and `.middleflowers` | 1.81 | 0.63 | 88 | 91 % | not within 2.2 m |
-| `Timothy.tall` | 1.81 | 0.63 | 88 | 89 % | not within 1.5 m |
+| grass | step across | step deep, on the ground | **row step in the map** | pieces on 100 m² | covers | the same look again |
+|---|---:|---:|---:|---:|---:|---|
+| `MeadowGrass.short` and `.shortflowers` | 1.81 m | 0.78 m | **0.50** | 71 | 92 % | not within 3 m |
+| `MeadowGrass.middle` and `.middleflowers` | 1.81 m | 0.78 m | **0.50** | 71 | 92 % | not within 3 m |
+| `Timothy.tall` | 1.81 m | 0.78 m | **0.50** | 71 | 94 % | not within 1.5 m |
+
+**Ground and map are not the same measure.** The ground is seen from 40 degrees, so a metre of depth is 20.6 px on the screen, while
+one unit of the map is 32 px both ways. A row step on the ground times 0.643 is the row step in the map. An earlier form of this
+table gave the ground figure alone, and `Meadow.Step.y` stands at 0.71 in the map, which is 1.10 m of ground. At that step the field
+is 79 % covered (it was 67 % before the pieces got their spill); at 0.50 it is 91 %, for 42 % more meadow pieces. The pieces are now
+drawn so that both work. Which one is worth its frame time is for the game side to measure.
 
 Every second row is shifted by half a step and each piece moves at random by up to 15 % of a step. Of the looks that keep the
 distance, take the one whose twin is nearest; if none is free, move the piece a little and try again. Draw from back to front.
@@ -105,7 +134,7 @@ distance, take the one whose twin is nearest; if none is free, move the piece a 
   any other plant. In winter the driest step warms the grey straw to tan; half its strength would do.
 - **The rim:** where a field meets bare ground, set one row of `MeadowGrass.edgeback`, `.edgefront`, `.edgeleft` or `.edgeright` with
   the thin side outward, let the line wander by a metre, and leave a gap here and there. Go down from tall to short before it.
-- **Winter** needs nothing: the pieces themselves are thinner then. The short field above is 70 % open snow. Looks 2 and 4 of every
+- **Winter** needs nothing: the pieces themselves are thinner then. The short field above is 71 % open snow. Looks 2 and 4 of every
   meadow piece are nearly buried on purpose: they make the clear patches. Do not take them for an error, and keep all four in the mix.
 
 The ground under the meadow should be the painted grass. The part that is not covered shows it.
@@ -177,11 +206,11 @@ a single and the highest tip of a piece in summer.
 | `OxeyeDaisy.drift` | 4 | 1.6 / 2.0 / 2.4 / 2.8 | 1.1 | 224 x 211 | 41 |
 | `Buttercup.drift` | 4 | 1.7 / 1.9 / 2.3 / 2.6 | 0.8 | 304 x 128 | 42 |
 | `QueenAnne.drift` | 4 | 1.9 / 2.3 / 2.7 / 2.9 | 1.4 | 320 x 170 | 39 |
-| `MeadowGrass.short` | 4 | 1.5 / 1.9 / 2.1 / 2.4 | 0.3 | 368 x 86 | 71 |
-| `MeadowGrass.shortflowers` | 4 | 1.5 / 1.9 / 2.0 / 2.3 | 0.5 | 368 x 89 | 71 |
-| `MeadowGrass.middle` | 4 | 1.5 / 1.9 / 2.0 / 2.3 | 0.7 | 352 x 78 | 88 |
-| `MeadowGrass.middleflowers` | 4 | 1.4 / 1.9 / 2.0 / 2.4 | 0.7 | 272 x 104 | 88 |
-| `Timothy.tall` | 4 | 1.4 / 1.7 / 2.2 / 2.3 | 0.9 | 336 x 87 | 88 |
+| `MeadowGrass.short` | 4 | 1.4 / 1.8 / 2.1 / 2.2 | 0.4 | 336 x 107 | 71 |
+| `MeadowGrass.shortflowers` | 4 | 1.6 / 1.8 / 2.0 / 2.3 | 0.5 | 128 x 307 | 71 |
+| `MeadowGrass.middle` | 4 | 1.4 / 1.8 / 2.1 / 2.5 | 0.7 | 320 x 117 | 71 |
+| `MeadowGrass.middleflowers` | 4 | 1.4 / 1.8 / 1.8 / 2.2 | 0.7 | 128 x 273 | 71 |
+| `Timothy.tall` | 4 | 1.4 / 1.8 / 2.1 / 2.4 | 0.9 | 272 x 144 | 71 |
 | `MeadowGrass.edgeback` | 4 | 1.4 / 1.7 / 1.8 / 2.3 | 0.3 | 336 x 75 | one row, 55 on 100 m of rim |
 | `MeadowGrass.edgefront` | 4 | 1.4 / 1.8 / 2.0 / 2.5 | 0.3 | 352 x 83 | one row, 55 on 100 m of rim |
 | `MeadowGrass.edgeleft` | 4 | 1.0 / 1.5 / 1.8 / 2.0 | 0.3 | 288 x 81 | one row, 55 on 100 m of rim |
@@ -195,7 +224,7 @@ a single and the highest tip of a piece in summer.
 ## Memory
 
 11 bytes a pixel (`unlit` 4, `normal` 4, `light` 2, `detail` 1), MB = 1 000 000 bytes, mipmaps not counted. The 36 species take
-33.6 MB (73.4 today), the three new ones 1.8, the 28 pieces 17.6. **Together 52.9 MB.** No look had to be dropped. Pieces add 28
+33.6 MB (73.4 today), the three new ones 1.8, the 28 pieces 18.0. **Together 53.3 MB.** No look had to be dropped. Pieces add 28
 page sets; if that costs too many material changes, a piece can share its main species' page, at the price that the two are
 then swapped together.
 
@@ -254,11 +283,11 @@ then swapped together.
 | OxeyeDaisy.drift | 224 x 211 | 0.52 | new piece |
 | Buttercup.drift | 304 x 128 | 0.43 | new piece |
 | QueenAnne.drift | 320 x 170 | 0.60 | new piece |
-| MeadowGrass.short | 368 x 86 | 0.35 | new piece |
-| MeadowGrass.shortflowers | 368 x 89 | 0.36 | new piece |
-| MeadowGrass.middle | 352 x 78 | 0.30 | new piece |
-| MeadowGrass.middleflowers | 272 x 104 | 0.31 | new piece |
-| Timothy.tall | 336 x 87 | 0.32 | new piece |
+| MeadowGrass.short | 336 x 107 | 0.40 | new piece |
+| MeadowGrass.shortflowers | 128 x 307 | 0.43 | new piece |
+| MeadowGrass.middle | 320 x 117 | 0.41 | new piece |
+| MeadowGrass.middleflowers | 128 x 273 | 0.38 | new piece |
+| Timothy.tall | 272 x 144 | 0.43 | new piece |
 | MeadowGrass.edgeback | 336 x 75 | 0.28 | new piece |
 | MeadowGrass.edgefront | 352 x 83 | 0.32 | new piece |
 | MeadowGrass.edgeleft | 288 x 81 | 0.26 | new piece |

@@ -1,0 +1,91 @@
+{
+ "id": "garage_2",
+ "name": "the garage of house 2",
+ "record": "structure.cmb_village_house_2_garage",
+ "use": "work",
+ "who": "the children of house 2",
+ "theOneBigThing": "bicycles, and a red canoe hoped for all winter",
+ "outside": "CmbHouses_Garage_2.png",
+ "facing": 0,
+ "axes": "house metres: origin the floor’s centre, +y toward the building’s own front door, +x to your left as you come in",
+ "centreInOutsideMetres": { "e0": 0, "n0": 0 },
+ "onScreen": "+x is right, +y is up",
+ "floorAboveGround": 0.12,
+ "groundPoint": "the pictures’ pivot is the building’s own ground point, lifted by the floor’s height",
+ "notes": [
+  "One shell with six others; the middle is left clear for the car."
+ ],
+ "storeys": {
+  "ground": {
+   "picture": [
+    "sheets/CmbRoom_garage_2.png"
+   ],
+   "floorAboveGroundFloor": 0,
+   "rooms": [
+    { "name": "the garage", "areas": [ { "x0": -2.3, "x1": 2.3, "y0": -3.3, "y1": 3.3 } ], "floor": "conc", "wall": "pineBoard" }
+   ],
+   "partitions": [],
+   "doorways": [],
+   "outsideDoors": [
+    { "wall": "south", "onScreen": "north", "at": [ 0, 3.5 ], "drawnWidth": 2.6, "clear": 2.6 },
+    { "wall": "west", "onScreen": "east", "at": [ 2.5, -1.5 ], "drawnWidth": 0.95, "clear": 1.15 }
+   ],
+   "windows": [
+    { "wall": "east", "onScreen": "west", "at": 0, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": false },
+    { "wall": "north", "onScreen": "south", "at": 0, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": false },
+    { "wall": "west", "onScreen": "east", "at": 1.1, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": false }
+   ],
+   "stairs": [],
+   "stairwells": [],
+   "fixed": [],
+   "furniture": [
+    {
+     "kit": "shop-fittings-1",
+     "key": "bikeStand",
+     "options": { "mat": "sfRed" },
+     "x": -1.95,
+     "y": 1.4,
+     "faces": "east",
+     "blocks": { "x0": -2.175, "x1": -1.725, "y0": 0.7, "y1": 2.1 },
+     "sortsAt": 0.7
+    },
+    {
+     "kit": "shop-fittings-1",
+     "key": "bikeStand",
+     "options": { "mat": "sfBlue" },
+     "x": -1.95,
+     "y": -0.2,
+     "faces": "east",
+     "blocks": { "x0": -2.175, "x1": -1.725, "y0": -0.9, "y1": 0.5 },
+     "sortsAt": -0.9
+    },
+    { "kit": "home-furniture-1", "key": "toyBox", "colourway": "red", "x": -1.9, "y": -1.8, "faces": "east", "frame": 2, "blocks": { "x0": -2.14, "x1": -1.6, "y0": -2.18, "y1": -1.42 }, "sortsAt": -2.18 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "mower", "picture": "rf_mower_S", "x": 1.85, "y": 1.6, "faces": "south", "blocks": { "x0": 1.5, "x1": 2.2, "y0": 0.95, "y1": 2.25 }, "sortsAt": 0.95 },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "junkShelf",
+     "picture": "rf_junkShelf_6cba3_W",
+     "options": { "seed": 5 },
+     "x": 2.05,
+     "y": 0.1,
+     "faces": "west",
+     "blocks": { "x0": 1.84, "x1": 2.26, "y0": -0.65, "y1": 0.85 },
+     "sortsAt": -0.65
+    },
+    { "kit": "shop-fittings-1", "key": "ballRack", "x": -0.6, "y": -3, "faces": "north", "blocks": { "x0": -1.4, "x1": 0.2, "y0": -3.25, "y1": -2.75 }, "sortsAt": -3.25 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "junkBoxes", "picture": "rf_junkBoxes_N", "x": 1.6, "y": -2.9, "faces": "north", "blocks": { "x0": 1, "x1": 2.2, "y0": -3.25, "y1": -2.55 }, "sortsAt": -3.25 }
+   ],
+   "places": {
+    "stand": [
+     { "on": "rf:junkShelf", "at": [ 1.25, 0.1 ] }
+    ],
+    "browse": [
+     { "on": "shop:ballRack", "at": [ -0.6, -2.25 ] }
+    ]
+   },
+   "lampsLit": { "evening": [], "night": [] },
+   "festive": [],
+   "sets": {}
+  }
+ }
+}

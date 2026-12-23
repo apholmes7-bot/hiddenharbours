@@ -15,8 +15,8 @@
      gameplay/<Sprite>.gameplay.json  the sidecar (beside this script): size, foot, colliders, decks, sort line, stations, lights, boards
      pins/*.tsv                     plain tables a test reads without a JSON parser
    Rows that draw the same picture share one sprite. The CANTEEN board is drawn on the canteen: its row points at the canteen's sprite.
-   The canteen and the change huts face east to the beach in the record (facing 6); this camera never shows an east wall, so they are
-   drawn facing the camera (facing 4), each square on its record footprint, their hatch, board and doors in sight; the rows keep facing 6.
+   The canteen and the change huts face the camera (facing 4), in the record and in the picture, each square on its record footprint,
+   their hatch, board and doors in sight.
    The beach stairs are laid on the bank's own profile (STAIRS). The umbrellas and the towels come in two colourways, odd rows A, even B.
    Each float of the swimming line carries the rope to the next float north; the northmost carries none.
    A .meta is written once (fresh GUID) and on a re-bake only its rects and pivots change. The default outDir is
