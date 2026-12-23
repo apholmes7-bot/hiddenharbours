@@ -1,0 +1,254 @@
+{
+ "schema": "hidden-harbours/cmb-village-piece@1",
+ "generatedBy": "cmb-village-kit/bake.cjs, CmbVillagePieces 1.0 (2026-12-05: round 11, the village and the farms)",
+ "key": "CmbVillage_Hall",
+ "piece": "cmbHall",
+ "kind": "cmbHall",
+ "name": "The community hall",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_village"
+ ],
+ "ids": [
+  "structure.cmb_hall"
+ ],
+ "record": "a row of keyscene.cmb_village",
+ "lot": {
+  "id": "lot.cmb_hall",
+  "at": [
+   -150,
+   -50
+  ],
+  "z": 6,
+  "size": [
+   22,
+   12
+  ],
+  "faces": "S",
+  "kind": "a community hall, one storey, clapboard"
+ },
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbVillage_Hall.png",
+  "w": 672,
+  "h": 434,
+  "pivotPx": [
+   336,
+   277
+  ],
+  "pivotUnity": [
+   0.5,
+   0.361751
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": "CmbVillage_Hall_glow.png",
+  "drawnAt": "the row’s own facing"
+ },
+ "size": {
+  "w": 20,
+  "d": 11.8,
+  "h": 8.85,
+  "floor": 0.5,
+  "basement": null,
+  "foot": [
+   -10,
+   10,
+   -6.8,
+   5
+  ]
+ },
+ "bounds": {
+  "e": [
+   -10.465,
+   10.465
+  ],
+  "n": [
+   -7.36,
+   5.56
+  ],
+  "z": [
+   -0.18,
+   8.25
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -10,
+  10,
+  -6.8,
+  5
+ ],
+ "walled": {
+  "e": [
+   -10,
+   10
+  ],
+  "n": [
+   -6.8,
+   5
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the body’s walls",
+   "pts": [
+    [
+     -10,
+     -5
+    ],
+    [
+     10,
+     -5
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     -10,
+     5
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the entry’s walls",
+   "pts": [
+    [
+     -2,
+     -6.8
+    ],
+    [
+     2,
+     -6.8
+    ],
+    [
+     2,
+     -5
+    ],
+    [
+     -2,
+     -5
+    ]
+   ]
+  }
+ ],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -6.8,
+  "pivotYOffsetUnits": -4.371,
+  "note": "YSortSprite.SortPivotYOffset: the foot of the building’s south wall (porches and steps are in front of it), in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "frontDoor",
+   "verb": "enter",
+   "at": [
+    0,
+    -6.8,
+    0.5
+   ],
+   "stand": [
+    0,
+    -8.1
+   ],
+   "px": [
+    336,
+    404.614
+   ]
+  }
+ ],
+ "options": {},
+ "boards": [],
+ "era": "rustic",
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     -0.825,
+     5.3,
+     2.32
+    ],
+    "px": [
+     309.6,
+     111.112
+    ],
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     0,
+     -6.95,
+     3.25
+    ],
+    "px": [
+     336,
+     340.287
+    ],
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     0,
+     5.15,
+     2.8
+    ],
+    "px": [
+     336,
+     102.431
+    ],
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "building": {
+  "door": {
+   "at": [
+    0,
+    -6.8,
+    0.5
+   ],
+   "facing": "S",
+   "px": [
+    336,
+    404.614
+   ]
+  },
+  "glowingWindows": 23,
+  "floor": 0.5,
+  "form": "The community hall",
+  "storeys": 1,
+  "names": "none: the plan gives it no name, so it has no name board",
+  "interiorNote": "Exteriors only in this lane: the interior is not drawn."
+ }
+}
