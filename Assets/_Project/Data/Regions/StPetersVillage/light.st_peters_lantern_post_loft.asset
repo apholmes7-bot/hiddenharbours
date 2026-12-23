@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.LightPostDef
   Id: "light.st_peters_lantern_post_loft"
   LotId: ""
-  CommonsId: ""
+  CommonsId: "commons.st_peters.square"
   RouteId: ""
   KitPiece: "lanternPost"
   Position: {x: 146, y: 4.7}

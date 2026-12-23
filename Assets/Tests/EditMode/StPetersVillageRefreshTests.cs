@@ -109,7 +109,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void LightsPatch_EqualsAllFortyTwoDefs_LeavesBatteryShedUnlit_AndReplansToNothing()
+        public void LightsPatch_EqualsAllFortyThreeDefs_LeavesBatteryShedUnlit_AndReplansToNothing()
         {
             var scene = SceneYaml.Parse(File.ReadAllText("Assets/_Project/Scenes/StPeters.unity"));
             var defs = Directory.GetFiles("Assets/_Project/Data/Regions/StPetersVillage", "light.*.asset")
@@ -127,8 +127,8 @@ namespace HiddenHarbours.Tests.EditMode
                     def.CastsShadow = doc.Field("CastsShadow") == "1";
                     return def;
                 }).ToArray();
-            // Six original posts, seventeen along walks and eighteen other active lights. Only the battery shed awaits a fitting.
-            Assert.That(defs.Length, Is.EqualTo(42));
+            // Six original posts, eighteen along walks and eighteen other active lights. Only the battery shed awaits a fitting.
+            Assert.That(defs.Length, Is.EqualTo(43));
             var assets = new EditorVillageLightAssets();
             var patch = VillageLights(scene, defs, assets);
             var after = patch.Apply(scene);
@@ -136,8 +136,8 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(after.Get(doc.FileId).Text, Is.EqualTo(doc.Text));
             var root = after.RootNamed(StPetersVillageLights.RootName);
             var owned = after.SubtreeOf(root.FileId);
-            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SceneLight).FullName)), Is.EqualTo(41));
-            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SpriteShadow).FullName)), Is.EqualTo(23));
+            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SceneLight).FullName)), Is.EqualTo(42));
+            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SpriteShadow).FullName)), Is.EqualTo(24));
             foreach (var def in defs)
             {
                 var go = after.ChildNamed(after.TransformOf(root), def.Id);
@@ -455,7 +455,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void LightsPatch_EqualsAllFortyTwoDefs_LeavesBatteryShedUnlit_AndReplansToNothing_FirstApplicationOnSmallScene()
+        public void LightsPatch_EqualsAllFortyThreeDefs_LeavesBatteryShedUnlit_AndReplansToNothing_FirstApplicationOnSmallScene()
         {
             var scene = SmallScene();
             var defs = Directory.GetFiles("Assets/_Project/Data/Regions/StPetersVillage", "light.*.asset")
@@ -473,8 +473,8 @@ namespace HiddenHarbours.Tests.EditMode
                     def.CastsShadow = doc.Field("CastsShadow") == "1";
                     return def;
                 }).ToArray();
-            // Six original posts, seventeen along walks and eighteen other active lights. Only the battery shed awaits a fitting.
-            Assert.That(defs.Length, Is.EqualTo(42));
+            // Six original posts, eighteen along walks and eighteen other active lights. Only the battery shed awaits a fitting.
+            Assert.That(defs.Length, Is.EqualTo(43));
             var assets = new Assets();
             var patch = VillageLights(scene, defs, assets);
             var after = patch.Apply(scene);
@@ -482,8 +482,8 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(after.Get(doc.FileId).Text, Is.EqualTo(doc.Text));
             var root = after.RootNamed(StPetersVillageLights.RootName);
             var owned = after.SubtreeOf(root.FileId);
-            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SceneLight).FullName)), Is.EqualTo(41));
-            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SpriteShadow).FullName)), Is.EqualTo(23));
+            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SceneLight).FullName)), Is.EqualTo(42));
+            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SpriteShadow).FullName)), Is.EqualTo(24));
             foreach (var def in defs)
             {
                 var go = after.Docs.Single(d => d.ClassId == 1 && d.Field("m_Name") == def.Id);

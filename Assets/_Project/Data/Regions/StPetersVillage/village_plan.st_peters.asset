@@ -194,6 +194,7 @@ MonoBehaviour:
   - "light.st_peters_lantern_post_rise"
   - "light.st_peters_lantern_post_loft"
   - "light.st_peters_lantern_post_rail"
+  - "light.st_peters_lantern_post_green_row"
   - "light.st_peters_lantern_post_green_crossing"
   - "light.st_peters_lantern_post_east_walk"
   - "light.st_peters_lantern_post_lane"
@@ -1518,7 +1519,7 @@ MonoBehaviour:
   - Id: "light.st_peters.lantern_post_green_walk"
     Kit: "wharfDecor"
     Piece: "lanternPost"
-    Position: {x: -0.3, y: 26.55}
+    Position: {x: -0.3, y: 20.5}
     Z: 6
     Dir: 4
     Pending: 0
@@ -1705,6 +1706,16 @@ MonoBehaviour:
     OptionsJson: "{}"
     CasterAnchors: []
     MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":13,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_green_row"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: -4.4, y: 26.55}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
   - Id: "light.st_peters_lantern_post_green_crossing"
     Kit: "wharfDecor"
     Piece: "lanternPost"
