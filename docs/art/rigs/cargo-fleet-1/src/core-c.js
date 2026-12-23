@@ -1,8 +1,8 @@
   // ==== SHIPYARD CORE, part C: rooms, paint, pictures, layout, walk ==========================================
   // ---- rooms: rectangles that tile a level, open doorways between them, fittings along their walls ----------
   const LEVELS={}, RF=[]; let _wheel=[];
-  const NOW=()=>LEVELS[_cur]; let _cur=null;
-  function level(lv,o){ LEVELS[lv]=Object.assign({ lv, rooms:[], gaps:[], fx:[], wells:[], flights:[], low:1.12 },o); _cur=lv; }
+  const NOW=()=>LEVELS[_cur], PW={}; let _cur=null;
+  function level(lv,o){ LEVELS[lv]=Object.assign({ lv, rooms:[], gaps:[], fx:[], wells:PW[lv]||[], flights:[], low:1.12 },o); _cur=lv; }
   const room=(id,name,x0,x1,y0,y1,o)=>{ const r=Object.assign({ id, name, x0, x1, y0, y1, floor:'rm_lino' },o); NOW().rooms.push(r); return r; };
   const gapY=(id,x0,x1,y)=>NOW().gaps.push({ id, ax:'y', a:x0, b:x1, at:y });    // through a wall that runs across the ship
   const gapX=(id,y0,y1,x)=>NOW().gaps.push({ id, ax:'x', a:y0, b:y1, at:x });    // through a wall that runs fore and aft
@@ -10,7 +10,7 @@
   const fx=(kind,x0,x1,y0,y1,face,o)=>{ const f=Object.assign({ kind, x0, x1, y0, y1, face },o); NOW().fx.push(f); return f; };
   // a flight of stairs inside: lo / hi are the levels it joins; draw: the levels whose picture shows it
   const FL=[]; const flight=(id,x0,x1,ya,za,yb,zb,o)=>{ FL.push(Object.assign({ id, x0, x1, ya, za, yb, zb },o)); };
-  const well=(lv,x0,x1,y0,y1)=>LEVELS[lv].wells.push([x0,x1,y0,y1]);
+  const well=(lv,x0,x1,y0,y1)=>(LEVELS[lv]?LEVELS[lv].wells:PW[lv]=PW[lv]||[]).push([x0,x1,y0,y1]);
   const LANDS=[];                                                                 // half landings inside closed storeys
   const WHEEL_GEO={ rad:0.19, rimIn:0.158, rake:-20, seg:16, hubR:0.05, spokes:[0,180,270], col:0.10 };   // the fleet's wheel, seated fit 30 of 30
   function wheelFaces(H){ const W_=WHEEL_GEO, r=W_.rake*DEG, u=[1,0,0], v=[0,Math.sin(-r),Math.cos(r)], n=[0,-Math.cos(r),Math.sin(r)], o=[], c=[H.x,H.y,H.z], P=(a,b,d)=>[c[0]+a,c[1]+b*v[1]+d*n[1],c[2]+b*v[2]+d*n[2]];

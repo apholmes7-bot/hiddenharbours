@@ -329,8 +329,8 @@
   // ==== SHIPYARD CORE, part C: rooms, paint, pictures, layout, walk ==========================================
   // ---- rooms: rectangles that tile a level, open doorways between them, fittings along their walls ----------
   const LEVELS={}, RF=[]; let _wheel=[];
-  const NOW=()=>LEVELS[_cur]; let _cur=null;
-  function level(lv,o){ LEVELS[lv]=Object.assign({ lv, rooms:[], gaps:[], fx:[], wells:[], flights:[], low:1.12 },o); _cur=lv; }
+  const NOW=()=>LEVELS[_cur], PW={}; let _cur=null;
+  function level(lv,o){ LEVELS[lv]=Object.assign({ lv, rooms:[], gaps:[], fx:[], wells:PW[lv]||[], flights:[], low:1.12 },o); _cur=lv; }
   const room=(id,name,x0,x1,y0,y1,o)=>{ const r=Object.assign({ id, name, x0, x1, y0, y1, floor:'rm_lino' },o); NOW().rooms.push(r); return r; };
   const gapY=(id,x0,x1,y)=>NOW().gaps.push({ id, ax:'y', a:x0, b:x1, at:y });    // through a wall that runs across the ship
   const gapX=(id,y0,y1,x)=>NOW().gaps.push({ id, ax:'x', a:y0, b:y1, at:x });    // through a wall that runs fore and aft
@@ -338,7 +338,7 @@
   const fx=(kind,x0,x1,y0,y1,face,o)=>{ const f=Object.assign({ kind, x0, x1, y0, y1, face },o); NOW().fx.push(f); return f; };
   // a flight of stairs inside: lo / hi are the levels it joins; draw: the levels whose picture shows it
   const FL=[]; const flight=(id,x0,x1,ya,za,yb,zb,o)=>{ FL.push(Object.assign({ id, x0, x1, ya, za, yb, zb },o)); };
-  const well=(lv,x0,x1,y0,y1)=>LEVELS[lv].wells.push([x0,x1,y0,y1]);
+  const well=(lv,x0,x1,y0,y1)=>(LEVELS[lv]?LEVELS[lv].wells:PW[lv]=PW[lv]||[]).push([x0,x1,y0,y1]);
   const LANDS=[];                                                                 // half landings inside closed storeys
   const WHEEL_GEO={ rad:0.19, rimIn:0.158, rake:-20, seg:16, hubR:0.05, spokes:[0,180,270], col:0.10 };   // the fleet's wheel, seated fit 30 of 30
   function wheelFaces(H){ const W_=WHEEL_GEO, r=W_.rake*DEG, u=[1,0,0], v=[0,Math.sin(-r),Math.cos(r)], n=[0,-Math.cos(r),Math.sin(r)], o=[], c=[H.x,H.y,H.z], P=(a,b,d)=>[c[0]+a,c[1]+b*v[1]+d*n[1],c[2]+b*v[2]+d*n[2]];
@@ -597,6 +597,15 @@
     fx('counter',gx[0]+0.02,gx[0]+0.70,mt-1.5,mt-0.02,'e',{sink:1}); fx('range',gx[0]+0.02,gx[0]+0.72,mt-2.6,mt-1.54,'e'); fx('counter',gx[0]+0.02,gx[0]+0.70,mt-3.36,mt-2.64,'e'); fx('fridge',gx[0]+0.02,gx[0]+0.72,mt-4.25,mt-3.53,'e'); fx('fridge',gx[0]+0.02,gx[0]+0.72,mt-5.0,mt-4.28,'e'); fx('shelf',gx[0]+0.1,gx[1]-0.7,mb+0.02,mb+0.36,'n'); fx('washer',wx[1]-0.70,wx[1]-0.02,mt-5.0,mt-4.34,'w'); fx('counter',wx[1]-0.70,wx[1]-0.02,mb+0.04,mt-5.1,'w',{sink:1});
     if(o.aft){ const q=mb-0.1, p1=hx1, p0=hx1-1.2; room('aft_passage','the after passage',p0,p1,ah,q); room('casing_room','the walk round the engine casing',-hh,p0-0.1,ah,q,{ floor:'rm_steel' }); room('dayroom','the day room',p1+0.1,hh,ah,q,{ floor:'rm_carpet' }); gapY('aft_way',p0+0.1,p1-0.1,mb-0.05); gapX('casing_way',q-0.95,q-0.15,p0-0.05); gapX('dayroom_way',q-0.95,q-0.15,p1+0.05); fx('casing',-hh+1.4,p0-1.1,ah+0.7,q-0.9,'n',{act:0}); fx('sofa',p1+0.5,hh-0.1,ah+0.02,ah+0.5,'n'); fx('table',p1+0.7,hh-0.3,ah+1.05,ah+1.65,'n',{ seats:4 }); }
     flight('stair_below',D,D+0.9,mt-5.6,o.zh,mt-3.2,o.zb,{ lo:'below', hi:'house', draw:['house','below'], note:'down to the cabins and the engine room' }); well('house',D,D+0.9,mt-5.6,mt-3.2); return { A, B, yf:mt-1.4, ya:mt-3.8, fb, e0, hb, mt, mb, cross:(c[0]+c[1])/2 }; }
+  // the rooms of a small coaster, crew of five: single cabins and engine room below, mess, galley, washroom and desk in the house
+  function coasterRooms(o){ const { yA,hh,bx }=o, P=(y)=>yA+y; level('below',{ z0:o.zb, zt:o.zbt, of:'the main deck: five single cabins and the engine room' });
+    const small=(id,x0,x1,y0,y1,w)=>{ room(id,'a cabin for one',x0,x1,y0,y1,{ floor:'rm_carpet' }); gapX(id+'_way',y1-0.88,y1-0.08,w?x0-0.05:x1+0.05); fx('bunk',w?x1-2.22:x0+0.02,w?x1-0.02:x0+2.22,y0+0.02,y0+0.78,'n',(o.q=!o.q)?{ q:'rm_seat' }:{}); const a=w?x1-0.55:x0+0.02; fx('desk',a,a+0.53,y1-0.80,y1-0.02,w?'w':'e'); fx('shelf',w?a-0.62:a+0.59,w?a-0.05:a+1.16,y1-0.32,y1-0.02,'s',{act:0}); };
+    const l0=P(2.62), l1=P(5.92), b1=[P(6.02),P(8.12)], b2=[P(8.22),P(10.32)]; room('lobby','the lower lobby',-0.45,bx,l0,l1); small('cabin_1',-bx,-0.55,P(3.60),l1,0); room('passage','the cabin passage',-0.45,0.45,P(6.02),P(10.32)); gapY('passage_way',-0.40,0.40,P(5.97)); small('cabin_2',-bx,-0.55,...b1,0); small('cabin_3',0.55,bx,...b1,1); small('cabin_4',-bx,-0.55,...b2,0); small('cabin_5',0.55,bx,...b2,1); fx('shelf',bx-0.36,bx-0.02,l0+0.3,l1-0.4,'w',{label:'Ship’s stores'});
+    const ea=P(o.ea), eh=o.eh; room('engine_room',o.pump?'the engine and pump room':'the engine room',-eh,eh,ea,P(2.52),{ floor:'rm_steel' }); gapY('engine_way',-0.36,0.44,P(2.57)); fx('engine',-0.62,0.52,ea+0.15,P(1.45),'n',{ up:o.zbt-o.zb-0.1, shaft:0.1 }); fx('genset',-eh+0.05,-eh+0.75,ea+0.1,P(1.2),'e'); if(o.pump) fx('pump',eh-0.72,eh-0.06,ea+0.1,P(1.5),'w'); else fx('workbench',eh-0.60,eh-0.02,ea+0.1,P(1.4),'w'); fx('board',-eh+0.02,-eh+0.36,P(1.35),P(2.45),'e');
+    level('house',{ z0:o.zh, zt:o.zht, of:'the bridge deck over the house' }); room('mess','the mess and galley',-hh,hh,yA,P(2.52)); room('hall','the stair hall',-hh,hh,P(2.62),P(5.82)); room('wash','the washroom',-hh,-0.75,P(5.92),P(8.04),{ floor:'rm_tile' }); room('entry','the entry and cargo desk',-0.65,hh,P(5.92),P(8.04));
+    gapY('mess_way',-0.55,0.35,P(2.57)); gapY('entry_way',-0.35,0.45,P(5.87)); gapX('wash_way',P(6.0),P(6.8),-0.70); fx('table',-1.75,0.25,yA+0.95,yA+1.55,'n',{ seats:6 }); fx('bench',-1.75,0.25,yA+0.28,yA+0.72,'n'); fx('range',hh-0.72,hh-0.02,P(0.75),P(1.65),'w'); fx('counter',hh-0.70,hh-0.02,P(0.02),P(0.70),'w',{micro:1}); fx('counter',hh-0.70,hh-0.02,P(1.70),P(2.48),'w',{sink:1}); fx('fridge',0.55,1.22,yA+0.02,yA+0.66,'n'); fx('shelf',-hh+0.02,-hh+0.34,yA+0.3,yA+1.9,'e'); fx('locker',-hh+0.02,-hh+0.56,P(2.8),P(3.7),'e',{act:0});
+    fx('shower',-hh+0.02,-hh+0.84,P(7.18),P(8.02),'e'); fx('wc',-hh+0.02,-hh+0.62,P(6.50),P(7.06),'e'); fx('basin',-1.42,-0.92,P(7.52),P(8.02),'s'); fx('washer',-hh+0.02,-hh+0.60,P(5.94),P(6.44),'e'); fx('desk',hh-1.35,hh-0.05,P(7.44),P(8.02),'s',{label:'Cargo desk'}); fx('chair',hh-0.95,hh-0.55,P(6.95),P(7.35),'n',{hole:false}); fx('shelf',hh-0.34,hh-0.02,P(5.95),P(6.7),'w',{act:0});
+    flight('stair_below',0.72,1.57,P(3.35),o.zh,P(5.35),o.zb,{ lo:'below', hi:'house', draw:['house','below'], note:'down to the cabins' }); well('house',0.72,1.57,P(3.35),P(5.35)); flight('stair_up',-1.75,-0.90,P(5.12),o.zh,P(2.95),o.zbr,{ lo:'house', hi:'bridge', draw:['house','bridge'], note:'up to the wheelhouse' }); well('bridge',-1.75,-0.90,P(2.95),P(5.12)); }
   // <<<< shipyard core
   // ---- the dry cargo ship ----------------------------------------------------------------------------------------
   const POOP=9.4, PB=-43.0, BRK=40.0, FZ=(y)=>9.95+0.65*clamp01((y-BRK)/13), deckZ=(y)=>y<PB?POOP:y<BRK?DECK:FZ(y);
