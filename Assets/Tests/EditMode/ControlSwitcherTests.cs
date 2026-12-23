@@ -750,6 +750,24 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TowedDeck_AtTheFallbackTiller_NeitherOffersNorTakesTheHelm()
+        {
+            var (sw, boat, _, _) = AboardInOpenWaterAt(Vector2.zero);
+            Assert.IsTrue(sw.TakesTheHelmOnThisPress());
+            boat.Hull.Propulsion = PropulsionType.Towed;
+            Assert.IsTrue(sw.WithinHelmReach());
+            Assert.IsFalse(sw.TakesTheHelmOnThisPress());
+            var refresh = typeof(ControlSwitcher).GetMethod("UpdateOffer",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            Assert.IsNotNull(refresh);
+            refresh.Invoke(sw, null);
+            Assert.AreNotEqual(ControlStrings.IdTakeHelm, InteractOffer.Current.Id);
+            Assert.IsFalse(sw.BeginInteract());
+            Assert.AreEqual(ControlMode.OnDeck, sw.Mode);
+            Assert.IsFalse(boat.enabled);
+        }
+
+        [Test]
         public void ThePopupAgrees_AtTheDoorItOffersTheDoor_OnTheHelmSpotTheHelm()
         {
             var (sw, _, playerGo, helm) = AboardInOpenWaterAt(new Vector2(0.3f, 0f));

@@ -330,6 +330,8 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual(helmHull && !outboard, h.AutopilotOffered,
                     $"{h.Id}: offered on every helm hull without an outboard, never on an outboard, towed or rowed one " +
                     $"(outboard {outboard}, propulsion {h.Propulsion}).");
+                if (h.Propulsion.IsTowed())
+                    Assert.IsFalse(BoatController.AutopilotFitted(h), h.Id);
                 if (h.AutopilotOffered)
                     Assert.IsTrue(BoatController.AutopilotFitted(h),
                         $"{h.Id} offers the autopilot but has no rudder it can hold on (engine helm or usable sail plan).");

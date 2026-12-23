@@ -89,6 +89,33 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TowedHulls_HaveNoGaugeReadingOrPumpPurchase()
+        {
+            var passive = Hulls().FindAll(h => h.Propulsion.IsTowed());
+            Assert.IsNotEmpty(passive);
+            var go = new GameObject("passive tank");
+            try
+            {
+                var tank = go.AddComponent<BoatFuelTank>();
+                foreach (var hull in passive)
+                {
+                    tank.Configure(hull);
+                    Assert.IsFalse(tank.HasTank, hull.Id);
+                    Assert.IsFalse(HelmControlRelay.FuelOf(tank, out _), hull.Id);
+                    Assert.IsFalse(tank.TryMeteredLitresPerHour(out _), hull.Id);
+                    foreach (string grade in new[] { FuelGrades.Gas, FuelGrades.Diesel })
+                    {
+                        var offer = new FuelGradeOffer { Grade = grade, Available = true, PricePerLitre = 2f };
+                        var quote = FuelPricing.Quote(offer, tank, 100);
+                        Assert.IsFalse(quote.CanBuy, hull.Id);
+                        Assert.AreEqual(FuelRefusal.NoVessel, quote.Refusal, hull.Id);
+                    }
+                }
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        [Test]
         public void EveryTank_IsOneOfTheTwoENGINEGrades()
         {
             // §9.10: gas or diesel. Nothing burns oil or stove oil — those heat houses and lubricate
