@@ -15,7 +15,7 @@ const zline = (x, y, pts, z) => { let bd = 1e9, bz = 0, s = 0, bs = 0; for (let 
 const QX0 = -60, walls = P.quays, coast = P.coast;
 /* the made ground: inside these the land is flat and ends in a true step */
 const APRON = [[[-60, 5], [85, 5], [85, 0], [340, 0], [340, -60], [441, -60], [441, 62], [330, 62], [330, 92], [80, 92], [80, 95], [-60, 95]]];
-const WHARF = [[-290, 142], [-214, 142], [-214, 147], [-290, 147]];
+const WHARF = [[-290, 142], [-219, 142], [-219, 147], [-290, 147]];
 const isWallNear = (x, y) => { let d = 1e9; for (const w of walls) d = Math.min(d, segd(x, y, w.a, w.b)); return d; };
 const MUD = (x, y) => sm(412, 432, x) * sm(-172, -160, y) * sm(-56, -64, y);
 function natural(x, y, din) { // land away from everything built: din metres in from the shore
@@ -69,7 +69,7 @@ function height(x, y) {
     { const [q, v] = zline(x, y, P.brook.pts, P.brook.z); if (q < 9 && zline(x, y, P.roads[0].pts, 0)[0] > 4.4) z = Math.min(z, v - .55 + Math.max(0, q - P.brook.half) * .55); }
     for (const p of P.ponds) { const q = Math.hypot((x - p.c[0]) / p.r[0], (y - p.c[1]) / p.r[1]) + (vn(x / 6, y / 6, 61) - .5) * .16; if (q < 1) z = lerp(p.surface, p.bed, sm(1, .7, q)) - .02; else if (q < 1.7) z = lerp(p.surface + .25, z, sm(1, 1.7, q)); }
     if (x > 338 && x < 420 && y > -48 && y < -26) { const D = P.dock.inside; if (x < D[1] && y > D[2] && y < D[3]) z = P.dock.floor; }
-  } else if (y > 74 && x > -300 && x < -204) { const q = lined(x, y, [[-290, 142], [-214, 142]]); if (q > 3 && MUD(x, y) === 0 && y > 141) z = Math.min(z, -4.9); }
+  } else if (y > 74 && x > -300 && x < -204) { const q = lined(x, y, [[-290, 142], [-219, 142]]); if (q > 3 && MUD(x, y) === 0 && y > 141) z = Math.min(z, -4.9); }
   /* the edges: the strait is -20.0 flat, so that a later strait can meet it */
   if (x < -440) z = lerp(-20, z, sm(-470, -440, x)); if (y < -262 && x < 110) z = lerp(-20, z, Math.max(sm(-276, -262, y), sm(60, 110, x)));
   if (x < -372 && y > 262) z = lerp(-20, z, Math.max(sm(276, 262, y), sm(-384, -372, x)));

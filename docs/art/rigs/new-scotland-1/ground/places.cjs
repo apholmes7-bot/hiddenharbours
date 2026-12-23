@@ -5,11 +5,11 @@ const P = module.exports = {};
 P.SIZE = [960, 560]; P.X0 = -480; P.Y1 = 280; P.PER = 2; P.RANGE = [-24, 24]; P.TIDE = 2.2; P.PICTURE_TIDE = 1.1;
 P.setting = { word: 'New Scotland lies south-east of the home region, across a large ocean strait (the director, 2026-12-23).', means: ['home lies to the north-west, out of sight: no shore of home is drawn, and none is seen from the hill', 'the west edge is open ocean along its whole length, and every ship comes in from there', 'the crossing is a voyage of its own and is not in this region'] };
 /* the shore at mean water, the land on its left hand going round; walls are steps, the rest is boulders and ledge */
-P.coast = [[-358, 300], [-358, 88], [-300, 88], [-297, 104], [-291, 118], [-290, 142], [-214, 142], [-212, 118], [-215, 96], [-209, 76], [-190, 71], [-168, 76], [-140, 73], [-112, 77], [-86, 72], [-60, 74], [-60, 5], [85, 5], [85, 0], [340, 0], [340, -60], [441, -60],
+P.coast = [[-358, 300], [-358, 88], [-300, 88], [-297, 104], [-291, 118], [-290, 142], [-219, 142], [-212, 118], [-215, 96], [-209, 76], [-190, 71], [-168, 76], [-140, 73], [-112, 77], [-86, 72], [-60, 74], [-60, 5], [85, 5], [85, 0], [340, 0], [340, -60], [441, -60],
   [462, -66], [473, -92], [470, -132], [444, -160], [404, -176], [352, -186], [304, -201], [252, -224], [206, -252], [168, -300], [520, -300], [520, 300]];
 P.quays = [ // true steps: a wall face from a to b, water on its right hand
   { id: 'wall.nsc_landing_west', a: [-60, 74], b: [-60, 5], top: 3.4 }, { id: 'wall.nsc_landing_south', a: [-60, 5], b: [85, 5], top: 3.4 }, { id: 'wall.nsc_quay_step', a: [85, 5], b: [85, 0], top: 3.4 },
-  { id: 'wall.nsc_cargo_quay', a: [85, 0], b: [340, 0], top: 3.4 }, { id: 'wall.nsc_yard_west', a: [340, 0], b: [340, -60], top: 3.4 }, { id: 'wall.nsc_yard_south', a: [340, -60], b: [441, -60], top: 3.4 }, { id: 'wall.nsc_cove_wharf', a: [-290, 142], b: [-214, 142], top: 3.4 }];
+  { id: 'wall.nsc_cargo_quay', a: [85, 0], b: [340, 0], top: 3.4 }, { id: 'wall.nsc_yard_west', a: [340, 0], b: [340, -60], top: 3.4 }, { id: 'wall.nsc_yard_south', a: [340, -60], b: [441, -60], top: 3.4 }, { id: 'wall.nsc_cove_wharf', a: [-290, 142], b: [-219, 142], top: 3.4 }];
 /* offshore: metres from the shore, bed */
 P.steepTo = [[0, 0], [3, -1.6], [7, -3.6], [13, -6.4], [22, -10], [36, -13], [60, -15.5], [95, -18.2], [130, -20], [9999, -20]];
 P.headland = { poly: [[-358, 300], [-358, 88], [-300, 88], [-300, 128], [-304, 170], [-296, 215], [-300, 300]], top: 12, cliffs: [[[-358, 88], [-300, 88]], [[-358, 300], [-358, 88]]] };
@@ -60,7 +60,7 @@ P.outcrops = [[[-51, 131], [-42, 134], [-31, 132], 2.2], [[-10, 133], [2, 136], 
 P.islands = [{ id: 'island.nsc_landing', poly: [[24, 67], [57, 67], [57, 93], [24, 93]], what: 'bedrock left standing between the way in and the way off' }];
 P.hill = { id: 'hill.nsc', at: [150, 250], top: 22, r: [10, 34], at0: 14, what: 'a bench, the storm mast, and over the roofs the open ocean she came across; home is too far off to be seen' };
 P.roads = [
-  { id: 'road.nsc.shore', name: 'the shore road', cls: 'route', surface: 'asphalt', width: 5.8, pts: [[-252, 160], [-236, 156], [-222, 146], [-206, 122], [-190, 106], [-170, 100], [-60, 100], [320, 100], [372, 98], [420, 86], [452, 74], [480, 70]], z: [5, 5, 4.6, 4.4, 4.2, 4, 4, 4, 4.6, 5.4, 6, 6] },
+  { id: 'road.nsc.shore', name: 'the shore road', cls: 'route', surface: 'asphalt', width: 5.8, pts: [[-252, 160], [-222, 149], [-207, 141], [-207, 124], [-191, 106.5], [-170, 100], [-60, 100], [320, 100], [372, 98], [420, 86], [452, 74], [480, 70]], z: [5, 5, 4.6, 4.4, 4.2, 4, 4, 4, 4.6, 5.4, 6, 6] },
   { id: 'road.nsc.main_street', name: 'Main Street', cls: 'town', surface: 'setts', width: 5, pts: [[40, 100], [40, 226]], z: [4, 16], grade: 0.1, steps: 'a stair and a handrail on the east side; lorries stay below' },
   { id: 'road.nsc.landing', name: 'the way off the ferry', cls: 'route', surface: 'asphalt', width: 6, pts: [[-60, 39], [-40, 36.6], [-28, 35.5], [46, 35.5], [54, 37.2], [60, 42], [63.8, 49], [64.6, 56], [64.6, 97]], on: 'the landing and quay ground' },
   { id: 'road.nsc.landing_in', name: 'the way to the lanes, past the booth', cls: 'route', surface: 'asphalt', width: 4.6, pts: [[60.6, 97], [60.6, 60], [59.4, 53.6], [55.6, 48.6], [50, 46], [44, 45.5], [32, 45.5]], on: 'the landing and quay ground' },
