@@ -102,6 +102,8 @@ not always on the right; lobsters go either way, and most accounts found say the
 | Rock crab | 0.1 to 0.4 kg | 82 to 130 mm | 70 to 150 mm, keep from 102 | 150 mm would be 0.6 kg, 70 mm only 0.06 |
 | Green crab | 0.02 to 0.1 kg | the rig has no weight for it | 35 to 90 mm, keep from 36 | cannot be told: propose a weight for the rig first |
 
-**Proposals, each needs his yes:** (a) let the gauge read the animal's own weight by the rig's rule, or cap an ordinary lobster at 1.4 kg and make the 4 kg one a rare find that is over
-the gauge; (b) lightest lobster 0.2 kg, so that a short one under 83 mm can come up and go back; (c) rock crab 0.06 to 0.6 kg; (d) add a green crab to `SIZES`. The rock crab's 102 mm agrees
+**Decided (2026-12-23):** an ordinary lobster stops at 1.4 kg, which is 140 mm and the top of the gauge. The 4 kg one stays in the game as a rare find, over the gauge.
+How rare is not said yet.
+
+**Still proposals, each needs his yes:** (b) lightest lobster 0.2 kg, so that a short one under 83 mm can come up and go back; (c) rock crab 0.06 to 0.6 kg; (d) add a green crab to `SIZES`. The rock crab's 102 mm agrees
 with the smallest legal size in extract [1].
