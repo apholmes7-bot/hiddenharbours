@@ -36,6 +36,7 @@
    "part": "south of the river bridge",
    "from": "roads[0]",
    "cls": "route",
+   "pri": 6,
    "w": 5.8,
    "clip": "starts at the bridge's south abutment; the deck carries it over the river",
    "pts": [
@@ -4464,6 +4465,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "access the grocery court in, from Route 91 southbound by the entrance and the east drive (AeroSemi+TrailerReefer53)"
@@ -4480,6 +4482,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.951,
    "for": [
     "access the grocery court in, from Route 91 southbound by the entrance and the east drive (ClassicSemi, ClassicSemi+TrailerFlatbed28, ClassicSemi+TrailerFlatbed53)"
@@ -4500,6 +4503,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction road.nmc_shore_lane out onto road.nmc_route_91 (south of the river bridge) forward (HightopVan, Modern3500)"
@@ -4522,6 +4526,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 2.24,
    "for": [
     "junction drive.nmc_south_shore_3 out onto road.nmc_route_91 (south of the river bridge) forward (Dually3500, HightopVan, Modern350, Modern3500)"
@@ -4546,6 +4551,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction drive.nmc_south_shore_6 out onto road.nmc_route_91 (south of the river bridge) reversed (HightopVan, Modern3500)",
@@ -4565,6 +4571,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.107,
    "for": [
     "junction drive.nmc_south_shore_2 out onto road.nmc_route_91 (south of the river bridge) reversed (HightopVan)",
@@ -4589,6 +4596,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.14,
    "for": [
     "junction drive.nmc_south_shore_5 out onto road.nmc_route_91 (south of the river bridge) reversed (HightopVan, Modern350, Modern3500)",
@@ -4609,6 +4617,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.022,
    "for": [
     "junction road.nmc_route_91 (south of the river bridge) reversed into drive.nmc_south_shore_5 (Dually3500, HightopVan, Modern2500, Modern350, Modern3500)"
@@ -4628,6 +4637,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction drive.nmc_south_shore_2 out onto road.nmc_route_91 (south of the river bridge) forward (HightopVan, Modern350)"
@@ -4650,6 +4660,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.386,
    "for": [
     "junction drive.nmc_south_shore_1 out onto road.nmc_route_91 (south of the river bridge) forward (Dually3500, HightopVan, Modern2500, Modern350, Modern3500)",
@@ -4673,6 +4684,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.516,
    "for": [
     "junction drive.nmc_south_shore_1 out onto road.nmc_route_91 (south of the river bridge) forward (Dually3500, HightopVan, Modern2500, Modern350, Modern3500)",
@@ -4693,6 +4705,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "access the grocery court in, from Route 91 southbound by the entrance and the east drive (AeroSemi+TrailerReefer53, ClassicSemi+TrailerFlatbed53)"
@@ -4717,6 +4730,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction road.nmc_route_91 (south of the river bridge) forward into road.nmc_shore_lane (HightopVan, Modern350, Modern3500)"
@@ -4735,6 +4749,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.125,
    "for": [
     "junction road.nmc_route_91 (south of the river bridge) reversed into road.nmc_shore_lane (Dually3500, HightopVan, Modern2500, Modern350, Modern3500)"
@@ -4755,6 +4770,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction drive.nmc_south_shore_6 out onto road.nmc_route_91 (south of the river bridge) reversed (Modern350)"
@@ -4772,6 +4788,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.35,
    "for": [
     "junction drive.nmc_south_shore_2 out onto road.nmc_route_91 (south of the river bridge) reversed (Modern3500)",
@@ -4805,6 +4822,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction drive.nmc_south_shore_2 out onto road.nmc_route_91 (south of the river bridge) forward (HightopVan, Modern3500)",
@@ -4829,6 +4847,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction court.nmc_south_shore_1 forward into drive.nmc_south_shore_1 (HightopVan, Modern3500)",
@@ -4849,6 +4868,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.886,
    "for": [
     "junction drive.nmc_south_shore_1 out onto road.nmc_route_91 (south of the river bridge) forward (Dually3500, HightopVan, Modern2500, Modern350, Modern3500)",
@@ -4877,6 +4897,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.235,
    "for": [
     "junction drive.nmc_south_shore_4 out onto road.nmc_route_91 (south of the river bridge) reversed (HightopVan, Modern3500)"
@@ -4895,6 +4916,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction drive.nmc_south_shore_4 out onto road.nmc_route_91 (south of the river bridge) reversed (HightopVan, Modern3500)"

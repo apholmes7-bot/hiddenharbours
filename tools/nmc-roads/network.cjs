@@ -190,7 +190,8 @@ function routeOf(RK, o, from, extra = {}) {
   // width, verge and group intact. Wharf already shares Route 91's group. On the
   // other three, a tie would still let the town gutter draw across the carriage.
   if (r.id === 'road.nmc_wharf_road') r.pri = RK.CLASSES.town.pri;
-  if (['road.nmc_north_creek_lane', 'road.nmc_creek_lane_south', 'road.nmc_mill_road'].includes(r.id))
+  // Preserve Route 91's precedence at the east end of gravel Mill Road.
+  if (['road.nmc_north_creek_lane', 'road.nmc_creek_lane_south', 'road.nmc_mill_road', 'road.nmc_route_91'].includes(r.id))
     r.pri = RK.CLASSES.town.pri + 1;
   r.w = +(extra.w || o.width || RK.CLASSES[cls].w);
   const surf = extra.surf !== undefined ? extra.surf : o.surface;
