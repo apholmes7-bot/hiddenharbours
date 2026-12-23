@@ -3,7 +3,8 @@
    ground pivot. `node plan.cjs <key>` prints the plan as JSON for compose.py.
    gate : one block, the shopping block beside two Nine Mile Creek buildings, with a street, the quay and the harbour.
    key  : the waterfront from Spindle Row to the freight apron, two screens wide at the game's scale.
-   quay, fish, mole, marina : the working harbour (plan-harbour.cjs). */
+   quay, fish, mole, marina : the working harbour (plan-harbour.cjs).
+   port : all of them as one waterfront, 741 by 264 m, cut into mini regions (plan-port.cjs). */
 const SKY = { day: { time: 14, cloud: .1, wind: .3 }, dusk: { time: 20.75, cloud: .18, wind: .3 } };
 const DROP = 56;                                                     // px: 2.3 m of quay wall above the water (harbour.cjs TIDE, DECK)
 const BRICK = [{ role: 'gutter', w: .3, z: -.015 }, { role: 'kerb', w: .16, z: .14 }, { role: 'walk', w: 2.2, z: .125, surf: 'brick' }];
@@ -52,5 +53,6 @@ const gate = {
 module.exports = { SKY, DROP, gate };
 try { module.exports.key = require('./plan-key.cjs')({ DROP, BRICK, SLAB, street, setts, paving, promenade, I, at, row, W }); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; }
 { const lib = { DROP, BRICK, SLAB, street, setts, paving, promenade, I, at, row, W }; Object.assign(module.exports, require('./plan-harbour.cjs')(lib)); }
+module.exports.port = require('./plan-port.cjs')(module.exports, { DROP, BRICK, SLAB, street, setts, paving, promenade, I, W });
 for (const k of Object.keys(module.exports).filter(k => module.exports[k].land)) if (module.exports[k]) { const p = module.exports[k]; p.sea = (p.h * 32 - p.land * 32 - p.drop) / 32; }
 if (require.main === module) process.stdout.write(JSON.stringify(module.exports[process.argv[2]]));

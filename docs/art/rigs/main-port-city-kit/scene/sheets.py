@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""The proofs, from build.sh's pictures. sheets.py <workDir>/out <proofsDir> <plates|marked|scale|check|harbour|fleet>
+"""The proofs, from build.sh's pictures. sheets.py <workDir>/out <proofsDir> <plates|marked|scale|check|harbour|fleet|port|joins>
 plates: each scene at 1x and at exactly 4x (nearest neighbour). marked: the dusk scene with a ring at every lamp's own pixel.
 scale: the gate's front row at 2x with rulers in metres. check: what a program can tell about the plates.
-harbour: the four harbour scenes at 1x and a detail window of each at exactly 4x. fleet: every size of hull side by side, on one scale."""
+harbour: the four harbour scenes at 1x and a detail window of each at exactly 4x. fleet: every size of hull side by side, on one scale.
+port: the joined waterfront, each mini region at 1x, the whole at one sixth, and a window over each join at exactly 4x.
+joins: strips drawn across every cut, compared pixel by pixel with the mini regions on both sides."""
 import json, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -33,6 +35,32 @@ elif what == 'harbour':
         c = i.crop((x, y, x + 1200, y + 680)); f = f'{dst}/harbour-{NAME[k]}-{h}-detail-4x.png'; c.resize((4800, 2720), Image.NEAREST).save(f, compress_level=9)
         b = np.asarray(Image.open(f)); assert (b[::4, ::4] == np.asarray(c)).all() and (b[3::4, 3::4] == np.asarray(c)).all() and (np.asarray(Image.open(f'{dst}/harbour-{NAME[k]}-{h}.png')) == np.asarray(i)).all(); print(NAME[k], h, i.size)
     with ThreadPoolExecutor(4) as ex: list(ex.map(one, [(k, h) for k in WIN for h in ('day', 'dusk')]))
+elif what in ('port', 'joins'):
+    import os, subprocess
+    from concurrent.futures import ThreadPoolExecutor
+    here = os.path.dirname(os.path.abspath(__file__)); R = json.loads(subprocess.check_output(['node', '-p', "JSON.stringify(require('./plan.cjs').port.regions)"], cwd=here)); M = 32
+    px = lambda b: [round(v * M) for v in b]; pic = lambda n, h: Image.open(f'{src}/port-{n}-{h}.png').convert('RGB')
+    def window(h, b, held={}):
+        x0, y0, x1, y1 = b; o = Image.new('RGB', (x1 - x0, y1 - y0))
+        for n, r in R.items():
+            r = px(r)
+            if r[0] < x1 and r[2] > x0 and r[1] < y1 and r[3] > y0: held.setdefault((n, h), pic(n, h)); o.paste(held[n, h], (r[0] - x0, r[1] - y0))
+        return o
+    CUTS = {'x64': (62, 0, 66, 136), 'x268': (266, 0, 270, 136), 'x411': (409, 0, 413, 136), 'x512': (510, 0, 514, 136), 'x240': (238, 136, 242, 264), 'x440': (438, 136, 442, 264), 'y136-west': (0, 134, 370, 138), 'y136-east': (370, 134, 741, 138)}
+    if what == 'port':
+        dst += '/waterfront'; os.makedirs(dst, exist_ok=True)
+        JOIN = {'marinas-to-landing': (249, 38), 'landing-to-fish-quay': (392, 44), 'fish-quay-to-long-quay': (500, 50), 'wood-to-marinas': (45, 50)}
+        def one(a):
+            h, n = a
+            if n in R: i = pic(n, h); i.save(f'{dst}/{list(R).index(n) + 1}-{n}-{h}.png', optimize=True); print(n, h, i.size)
+            elif n == 'whole': window(h, px((0, 0, 741, 264)), {}).reduce(6).save(f'{dst}/whole-{h}.png', optimize=True)
+            else: x, y = JOIN[n]; c = window(h, (x * M, y * M, x * M + 1200, y * M + 680), {}); c.resize((4800, 2720), Image.NEAREST).save(f'{dst}/join-{n}-{h}-4x.png', compress_level=9)
+        with ThreadPoolExecutor(3) as ex: list(ex.map(one, [(h, n) for n in (*R, 'whole', *JOIN) for h in ('day', 'dusk')]))
+    else:
+        # build.sh draws each strip in one go across the cut, as port-cut-<name>-<hour>.png
+        for h in ('day', 'dusk'):
+            for n, b in CUTS.items():
+                a, w = np.asarray(Image.open(f'{src}/port-cut-{n}-{h}.png').convert('RGB')), np.asarray(window(h, px(b))); bad = int((a != w).any(axis=-1).sum()); print(h, n, a.shape[1], 'x', a.shape[0], 'px, different:', bad); assert not bad
 elif what == 'fleet':
     cells = src + '/../cells'; F = [[('liner_e', 'Visiting liner', 140)], [('tanker_e', 'Gas tanker', 110)], [('yacht245_e', 'Yacht 245', 74.7), ('packet_w', 'Coastal packet', 60)], [('yacht165_w', 'Yacht 165', 50.3), ('exp120_e', 'Expedition Yacht 120', 36.75), ('sloop88_e', 'Sloop 88', 27)], [('seiner_e', 'Seiner', 0), ('tug_e', 'Harbour tug', 0), ('lobster_e', 'Lobster boat', 0), ('v_box_trailer_e', 'Box trailer', 0), ('p_by_captain', '1.8 m figure', 0)]]
     def cell(n): j = json.load(open(f'{cells}/{n}.json')); return Image.open(f'{cells}/{n}.png').convert('RGBA'), j

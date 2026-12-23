@@ -53,14 +53,51 @@ function sea(P, sky, shade, k) {
   const rgba = TL6.relight(G, sky, { frame: P.frame || 0, tide: 0, tideHigh: 0.35, lv: shade ? new Uint8Array(N).fill(shade) : null });
   return { w: W, h: H, rgba };
 }
-/* node ground.cjs <plan> <outDir> floor <i>/<n>  : the i-th of n strips, lit for each hour and cast-shade level the scene needs
+/* ---- the joined waterfront (plan-port.cjs) is too wide for one floor or one sea, so both are drawn in blocks: P.floors and P.waters, each
+   [x0, y0, x1, y1] in metres. Everything that varies is read at its place in the whole picture, never at its place in the block, and each
+   block is drawn with a margin that is cut off again, so two blocks meet as if they had been drawn together. */
+const REL = 2.4, PAD = 24, mod = (a, n) => ((a % n) + n) % n; let G10;
+const material = (() => { const mem = new Map(); return (key, step, v) => { const id = [key, step, v].join(); if (mem.has(id)) return mem.get(id); if (!G10) { L('ground-10/groundRig10.js'); G10 = c.GroundRig10; } const b = G10.build(key, step, { variant: v });
+  const o = { id: mem.size + 1, t: b.tile, relief: b.relief, pals: b.roles.map(r => G10.ramp(r, 'summer').map(PxLang.h2r)), cls: b.roles.map(r => G10.ROLES[r][0]) }; mem.set(id, o); return o; }; })();
+/* ground pass 10 under road kit v4. P.ground(x, y) -> [kind, 0 to 1]: what grows there and how full */
+function floorBlock(P, box) {
+  const OX = Math.round(box[0] * M) - PAD, OY = Math.round(box[1] * M) - PAD, W = Math.round(box[2] * M) + PAD - OX, H = Math.round(box[3] * M) + PAD - OY, N = W * H, t = new PxLang.Tile(W, H), cls = [], base = new Map(), S = 256, vn = TL6.vn;
+  const near = P.routes.filter(r => { const w = (r.w || 6) / 2 + 6, xs = r.pts.map(p => p[0]), ys = r.pts.map(p => p[1]); return Math.min(...xs) - w < box[2] && Math.max(...xs) + w > box[0] && Math.min(...ys) - w < box[3] && Math.max(...ys) + w > box[1]; });
+  const net = R4.network(near.map((r) => ({ ...r, pts: r.pts.map((p) => p.map((v, i) => i === 0 ? v * M - OX : i === 1 ? v * M - OY : v)) })), { w: W, h: H, seed: P.seed });
+  t.mark = new Uint32Array(N); t.live = [];
+  const rag = (x, y) => (vn(x / 9, y / 7, 43) - .5) * 1.3 + (vn(x / 3.2, y / 2.6, 53) - .5) * .9;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const X = x + OX, Y = y + OY, r = rag(X, Y), [key, v] = P.ground((X + r * 14) / M, (Y + r * 10) / M), f = v + r * .16, step = f < .28 ? 0 : f < .75 ? 1 : 2, tx = Math.floor(X / S), ty = Math.floor(Y / S), s = material(key, step, key === 'grass' ? Math.floor(PxLang.hash2(tx, ty, 77) * 3) : 0);
+    let b = base.get(s); if (b == null) { b = t.pals.length; base.set(s, b); s.pals.forEach((p, k) => { t.pals.push(p); cls.push(s.cls[k]); t.live.push(0); }); }
+    const i = y * W + x, j = mod(Y, S) * S + mod(X, S), k = s.t.mark[j]; t.pal[i] = b + s.t.pal[j]; t.band[i] = s.t.band[j]; t.h[i] = s.t.h[j] * s.relief / REL; t.mark[i] = k ? ((s.id * 64 + mod(ty, 8) * 8 + mod(tx, 8)) * 65536 + k) >>> 0 : 0;
+  }
+  R4.paint(t, net);
+  for (let i = 0; i < N; i++) { const p = t.pal[i]; if (p === net.PA.conc3) t.pal[i] = net.PA.conc; if ((p === net.PA.conc || p === net.PA.conc2 || p === net.PA.conc3) && t.band[i] > 2) t.band[i] = 2; }
+  const G = TL6.gbuf(t, { relief: REL, cls: cls.concat(t.pals.slice(cls.length).map(() => null)), wrap: false });
+  R4.patchG(G, net); R4.faces(net, t, G);
+  return { W, H, net, G };
+}
+/* the water of one block. TerrainLight6 reads its waves at the absolute place (x0, y0) and the bed through G.ix, which is turned back to the block */
+function seaBlock(P, box) {
+  const OX = Math.round(box[0] * M) - PAD, OY = Math.round(box[1] * M) - PAD, W = Math.round(box[2] * M) + PAD - OX, H = Math.round(box[3] * M) + PAD - OY, N = W * H, t = new PxLang.Tile(W, H), S = 256, src = PxKit.build('mud', 1, { N: S }).tile, elev = new Float32Array(N).fill(-6), fetch = new Float32Array(N);
+  for (const p of src.pals) t.pals.push(p);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, j = mod(y + OY, S) * S + mod(x + OX, S); t.pal[i] = src.pal[j]; t.band[i] = src.band[j]; t.h[i] = src.h[j]; t.mark[i] = src.mark[j]; fetch[i] = P.fetch((x + OX) / M, (y + OY) / M); }
+  const G = TL6.gbuf(t, { relief: 1.2, wrap: false, elev, far: () => 0, fetch }), ix = G.ix; G.ix = (x, y) => ix(x - OX, y - OY);
+  return (sky, shade) => ({ w: W, h: H, rgba: TL6.relight(G, sky, { frame: P.frame || 0, tide: 0, tideHigh: 0.35, x0: OX, y0: OY, w: W, h: H, lv: shade ? new Uint8Array(N).fill(shade) : null }) });
+}
+const lightBlock = (f, sky, shade) => { const lv = shade ? new Uint8Array(f.W * f.H).fill(shade) : null, o = { frame: 0, lv }, lit = TL6.relight(f.G, sky, o); R4.weather(f.G, f.net, sky, lit, o); const out = R4.composite(f.net, lit, R4.relightFaces(f.net, sky, o)); return { w: f.W, h: f.H, rgba: out.rgba || out }; };
+const inner = ({ w, h, rgba }) => { const W = w - 2 * PAD, H = h - 2 * PAD, o = new Uint8ClampedArray(W * H * 4); for (let y = 0; y < H; y++) o.set(rgba.subarray(((y + PAD) * w + PAD) * 4, ((y + PAD) * w + PAD + W) * 4), y * W * 4); return { w: W, h: H, rgba: o }; };
+/* node ground.cjs <plan> <outDir> block <i>  : the i-th block, floors first and then waters, at both hours
+   node ground.cjs <plan> <outDir> floor <i>/<n>  : the i-th of n strips, lit for each hour and cast-shade level the scene needs
    node ground.cjs <plan> <outDir> sea <day|dusk> [k]                                                                          */
 if (require.main === module) {
   const [, , key, out, part, which, k] = process.argv, P = plans[key], t0 = Date.now(), save = (n, r, x0, x1) => { let { w, h, rgba } = r; if (x1 != null) { const W = x1 - x0, o = new Uint8ClampedArray(W * h * 4); for (let y = 0; y < h; y++) o.set(rgba.subarray((y * w + x0) * 4, (y * w + x1) * 4), y * W * 4); w = W; rgba = o; } fs.writeFileSync(path.join(out, n + '.png'), png(w, h, rgba)); };
   fs.mkdirSync(out, { recursive: true });
-  if (part === 'sea') { for (const s of which === 'day' ? [0, 3] : [0]) save(`sea${+k ? k : ''}-${which}-${s}`, sea(P, WeatherSky.at(plans.SKY[which]), s, +k || 0)); }
+  if (part === 'block') { const i = +which, land = i < P.floors.length, k2 = land ? i : i - P.floors.length, tag = land ? 'floor' : 'sea', f = land ? floorBlock(P, P.floors[k2]) : seaBlock(P, P.waters[k2]);
+    for (const [hour, shades] of [['day', land ? [0, 2, 3] : [0, 3]], ['dusk', [0]]]) for (const s of shades) { const r = inner(land ? lightBlock(f, WeatherSky.at(plans.SKY[hour]), s) : f(WeatherSky.at(plans.SKY[hour]), s)); save(`${tag}-${hour}-${s}-${k2}`, r); } }
+  else if (part === 'sea') { for (const s of which === 'day' ? [0, 3] : [0]) save(`sea${+k ? k : ''}-${which}-${s}`, sea(P, WeatherSky.at(plans.SKY[which]), s, +k || 0)); }
   else { const [i, n] = which.split('/').map(Number), cut = (k) => P.strips && P.strips.length === n + 1 ? P.strips[k] : Math.round(P.w * k / n), x0 = cut(i), x1 = cut(i + 1), a = Math.max(0, x0 - 2), b = Math.min(P.w, x1 + 2), f = floor(P, a, b), l = (x0 - a) * M, r = l + (x1 - x0) * M;
     for (const [hour, shades] of [['day', [0, 2, 3]], ['dusk', [0]]]) for (const s of shades) save(`floor-${hour}-${s}-${i}`, lightFloor(f, WeatherSky.at(plans.SKY[hour]), s), l, r); }
   console.log(part, which, ((Date.now() - t0) / 1000).toFixed(1) + 's');
 }
-module.exports = { floor, lightFloor, sea };
+module.exports = { floor, lightFloor, sea, floorBlock, seaBlock, lightBlock };
