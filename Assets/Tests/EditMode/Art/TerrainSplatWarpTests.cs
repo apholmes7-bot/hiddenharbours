@@ -67,11 +67,13 @@ namespace HiddenHarbours.Tests.Art.EditMode
             StringAssert.Contains("_SplatA.GetDimensions(sw,sh);", helper);
             StringAssert.Contains("returnuv+shift/float2((float)sw,(float)sh);", helper);
 
-            // No texture is read for the warp, and the include declares none of its own.
+            // The warp stays arithmetic. Only the later packed cell lookup owns a texture.
             foreach (string read in new[] { "SAMPLE_TEXTURE", "TSA_SAMPLE_SPLAT", "TSA_SAMPLE_KIT", "LOAD_TEXTURE", ".Sample(", ".Load(" })
                 Assert.AreEqual(-1, helper.IndexOf(read, StringComparison.Ordinal), "the warp reads no texture: " + read);
-            Assert.AreEqual(0, Count(include, @"(?<![A-Za-z0-9_])(TEXTURE2D\w*|SAMPLER)\s*\("),
-                "the include declares no texture or sampler; the includer declares the six splats");
+            const string packed = "TEXTURE2D(_GroundPaint);";
+            Assert.AreEqual(1, Count(include, Regex.Escape(packed)), "one shared cover map, loaded without a sampler");
+            Assert.AreEqual(0, Count(include.Replace(packed, ""), @"(?<![A-Za-z0-9_])(TEXTURE2D\w*|SAMPLER)\s*\("),
+                "no additional texture or sampler for the warp");
         }
 
         /// <summary>The mix (a + b, a - b) / 2 of two octaves each in [-1, 1] is at most one amplitude long:
