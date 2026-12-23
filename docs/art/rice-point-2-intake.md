@@ -41,7 +41,7 @@ Footprints, doors, facings, colliders and rows did not change (`checks/check-loo
 
 **The gear store and the ice house are turned with the wharf** (the director's change of 12-23, to leave a vehicle room). Both keep their size and turn 27.9 degrees
 clockwise; the gear store keeps its ground point and the ice house stands 1 m further back from the face, at (24.5, -6.5) on the wharf's grid; the front, door and sign now look southwest and the east wall is seen as well. Rows carry `rpt.rotDeg` = -27.9; the pictures are already turned, so place them unturned.
-Between the ice house and the face there are now 4 m of deck all along (3.4 m to the bollards), where its corner left 1.8 m; between the two buildings 8.2 m, where it was 5.9 m
+Between the ice house and the face there are now 4 m of deck all along (3.3 m to the bollards), as far as the derrick, whose east leg stands 0.3 m from a bollard's line: nothing drives past it, where its corner left 1.8 m; between the two buildings 8.2 m, where it was 5.9 m
 (5.3 m past the bench). The game must take from the sidecars:
 
 - *Colliders*: turned rectangles, no longer square boxes. The doors and lamps moved with the walls (section 4 for the lamps).
