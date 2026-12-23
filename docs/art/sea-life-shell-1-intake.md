@@ -3,11 +3,12 @@
 The art is in `docs/art/rigs/sea-life-shell-1/`. Nothing in the game has been changed, and **nothing here has been run in the game**: it was
 drawn and checked in Node, on a machine without Unity. Old rigs as at commit `e8646a78`.
 
-## His to pick first: not settled
+## Decided: true size (2026-12-23)
 
-An earlier choice kept today's big pot-deck animals, the laid lobster and rock crab, and the held lobster. New ones are drawn for all of them, at
-true size, and stand beside today's in `review/gate.png`. Until he picks, **do not swap** `LobsterDeck`, `RockCrabDeck`, `GreenCrabDeck`,
-`CatchItem2_lobster`, `CatchItem2_crab`, `Crust2Held_lobster`. At true size a lobster on the deck is 13 pixels long and a green crab 5: honest, and much quieter.
+An earlier choice kept today's big pot-deck animals, the laid lobster and rock crab, and the held lobster. Shown old beside new
+(`review/gate.png`), the answer was "Use true size". So the game side **swaps in** `LobsterDeck`, `RockCrabDeck`, `GreenCrabDeck`,
+`CatchItem2_lobster`, `CatchItem2_crab` and `Crust2Held_lobster` from `sheets/`, with the rest. The cells, pivots and frame order are
+today's, so the slices stay as they are. Look at the deck in the game first thing: a lobster there is 13 pixels long and a green crab 5.
 
 ## What the game side must do
 
