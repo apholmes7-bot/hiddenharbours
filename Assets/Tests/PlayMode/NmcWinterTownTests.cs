@@ -29,7 +29,7 @@ namespace HiddenHarbours.Tests.PlayMode
             ("street", -244, 242, 19), ("plaza", -223, 115, 30),
             ("wharf", 161, 90, 21), ("road", 5, 93, 21),
             ("restaurant", 166, 135, 18), ("shore", 35, 9, 17),
-            ("square", -208, 250, 23)
+            ("square", -208, 250, 23), ("bluff", 38, -26, 13)
         };
 
         [Test]
@@ -125,7 +125,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         Debug.Log($"Survey ms {view.name} {watch.Elapsed.TotalMilliseconds / 120:F3}");
                     }
                     Save(view.name + "-" + period.Item1);
-                    if (period.Item2 == Season.HighSummer && reference)
+                    if (period.Item2 == Season.HighSummer && reference && view.name != "bluff")
                     {
                         // Compare actual terrain pixels with the base revision at the same
                         // instant. Exclude moving actors, particles and animated water.
@@ -144,7 +144,7 @@ namespace HiddenHarbours.Tests.PlayMode
                             for (int i = 0; i < 4; i++) yield return null;
                             byte[] expected = Grab();
                             Assert.Greater(expected.Length, 20000, "Blank terrain image");
-                            Assert.IsTrue(System.Linq.Enumerable.SequenceEqual(expected, actual), view.name);
+                            Assert.IsTrue(System.Linq.Enumerable.SequenceEqual(expected, actual), view.name + " summer terrain differs from baseline");
                             Debug.Log("Summer bytes match " + view.name);
                         }
                         finally

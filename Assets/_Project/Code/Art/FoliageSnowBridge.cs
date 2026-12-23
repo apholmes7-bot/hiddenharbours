@@ -102,6 +102,12 @@ namespace HiddenHarbours.Art
         private static readonly int Banks = Shader.PropertyToID("_SnowBanks");
         private static readonly int BankRect = Shader.PropertyToID("_SnowBankRect");
 
+        private static bool StreetFoot(string sheet) =>
+            sheet.StartsWith("msBlock_", System.StringComparison.Ordinal) ||
+            sheet.StartsWith("nmc_boardwalkLamp", System.StringComparison.Ordinal) ||
+            sheet.StartsWith("NmcWharf_", System.StringComparison.Ordinal) ||
+            sheet == "SetPiece_restaurant" || sheet == "NmcMissing_restaurantBar";
+
         private static void RebuildShelter()
         {
             if (_banks != null) Destroy(_banks);
@@ -111,8 +117,12 @@ namespace HiddenHarbours.Art
             Bounds bounds = Shelter[0].bounds;
             foreach (var sr in Shelter) bounds.Encapsulate(sr.bounds);
             bounds.Expand(8);
-            const int size = 512;
-            _banks = new Texture2D(size, size, TextureFormat.R8, false, true)
+            // Green records snow trapped against the foot of a facade or post.
+            // Double resolution only when the narrow street features are present.
+            bool street = Shelter.Exists(sr => StreetFoot(sr.sprite.texture.name));
+            int size = street ? 1024 : 512;
+            int channels = street ? 2 : 1;
+            _banks = new Texture2D(size, size, street ? TextureFormat.RG16 : TextureFormat.R8, false, true)
                 { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
             var pixels = _banks.GetRawTextureData<byte>();
             for (int i = 0; i < pixels.Length; i++) pixels[i] = 0;
@@ -124,6 +134,12 @@ namespace HiddenHarbours.Art
                 Vector2 centre = b.center;
                 if (!hedge) centre.y = b.max.y;
                 Vector2 radius = new Vector2(b.extents.x + .75f, hedge ? b.extents.y + .5f : 2f);
+                bool foot = StreetFoot(sr.sprite.texture.name);
+                if (foot)
+                {
+                    centre.y = sr.transform.position.y;
+                    radius = new Vector2(b.extents.x + .4f, .9f);
+                }
                 centre = Vector2.Scale(centre - (Vector2)bounds.min, scale);
                 radius = Vector2.Scale(radius, scale);
                 for (int y = Mathf.Max(0, Mathf.FloorToInt(centre.y-radius.y)); y < Mathf.Min(size, centre.y+radius.y); y++)
@@ -131,7 +147,7 @@ namespace HiddenHarbours.Art
                 {
                     float dx = (x + .5f - centre.x) / radius.x;
                     float dy = (y + .5f - centre.y) / radius.y;
-                    int i = y * size + x;
+                    int i = (y * size + x) * channels + (foot ? 1 : 0);
                     pixels[i] = (byte)Mathf.Max(pixels[i], 255 * Mathf.Clamp01(1 - dx*dx - dy*dy));
                 }
             }
@@ -181,6 +197,9 @@ namespace HiddenHarbours.Art
                 {
                     if (sr.sprite == null || sr.sprite.texture == null) continue;
                     Texture2D source = sr.sprite.texture;
+                    if (StreetFoot(source.name) && !source.name.EndsWith("_glow", System.StringComparison.Ordinal)
+                        && !source.name.EndsWith("_night", System.StringComparison.Ordinal))
+                        Shelter.Add(sr);
                     if (!masks.TryGetValue(source, out var mask))
                     {
                         string sheet = source.name;
