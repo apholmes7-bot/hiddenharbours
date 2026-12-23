@@ -149,7 +149,7 @@ The owner asked for the "LPG" lettering to go. The new rig carries a flame over 
 
 ## Anchors that moved
 
-No published anchor name is gone. Metres, in the ship's frame. The old rigs also published their colour ramps (`HULL`, `WHITE` and so on; use `matsFor()`) and `HOUSE` (use `walk().house`). `BoatLampAnchorProbe` and `BoatWindowProbe` look for `HOUSE` first, so check what they fall back to.
+No published anchor name is gone. Metres, in the ship's frame. The old rigs also published their colour ramps (\`HULL\`, \`WHITE\` and so on; use \`matsFor()\`) and \`HOUSE\` (use \`walk().house\`). \`BoatLampAnchorProbe\` looks for \`HOUSE\` or \`houseOf\` and finds neither on any of these eight, so point it at the walk's \`anchors.lamps\`; check \`BoatWindowProbe\` too.
 
 **Coastal packet**
 

@@ -100,7 +100,7 @@ The owner asked for the "LPG" lettering to go. The new rig carries a flame over 
 
 ## Anchors that moved
 
-No published name is gone. Metres, in the ship's frame.
+No published anchor name is gone. Metres, in the ship's frame. The old rigs also published their colour ramps (`HULL`, `WHITE` and so on; use `matsFor()`) and `HOUSE` (use `walk().house`). `BoatLampAnchorProbe` looks for `HOUSE` or `houseOf` and finds neither on any of these eight, so point it at the walk's `anchors.lamps`; check `BoatWindowProbe` too.
 
 **Coastal packet**
 
@@ -138,7 +138,7 @@ The tubs have not moved. The ladder to the boat deck is now a stair on the port 
 | light: star | (8.5, -34.5, 21.15) | (8.77, -31.4, 20.45) |
 | light: stern | (0, -54.45, 12.85) | (0, -55.019, 12.98) |
 | light: mast | (0, 37, 27.15) | (0, 34.2, 22.9) |
-| light: range, now also mast_aft | (0, -37.5, 30.85) | (0, -36.08, 28.63) |
+| light: range, now `mast_aft` as well | (0, -37.5, 30.85) | (0, -36.08, 28.63) |
 
 Pixels a metre 16 to 32. Preview cell 1920 x 1600 to 3904 x 3392.
 
