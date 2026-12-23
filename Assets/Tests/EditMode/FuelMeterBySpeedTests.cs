@@ -207,13 +207,23 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsNotNull(library, "Resources/FuelSpeedProfileLibrary did not load");
 
             int profileAssets = AssetDatabase.FindAssets("t:FuelSpeedProfileDef", new[] { DataRoot }).Length;
-            Assert.AreEqual(profileAssets, library.Profiles.Length,
-                "every profile asset must be listed in the library, or its hull silently keeps the throttle curve");
+            var hulls = Hulls();
+            int passive = hulls.FindAll(h => h.Propulsion.IsTowed()).Count;
+            Assert.AreEqual(profileAssets, library.Profiles.Length + passive,
+                "Every independently driven hull needs its profile in the live library.");
             foreach (FuelSpeedProfileDef p in library.Profiles)
                 Assert.IsNotNull(p, "the library has a null entry");
 
-            foreach (BoatHullDef h in Hulls())
+            foreach (BoatHullDef h in hulls)
             {
+                // The authored zero-burn profile is tested with the entire fleet. A Resources
+                // reference would also ship the passive hull and its mesh in the island demo.
+                if (h.Propulsion.IsTowed())
+                {
+                    Assert.IsNull(library.Find(h.Id), h.Id);
+                    Assert.IsFalse(h.HasFuelEngine, h.Id);
+                    continue;
+                }
                 FuelSpeedProfileDef p = ProfileOf(h);
                 Assert.AreSame(h, p.Hull, h.Id);
                 bool fuelled = h.HasFuelEngine;

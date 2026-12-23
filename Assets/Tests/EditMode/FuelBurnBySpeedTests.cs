@@ -308,6 +308,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.IsNotNull(p.Hull); Assert.IsNotNull(p.Curve);
                 Assert.IsTrue(seen.Add(p.Hull.Id));
                 Assert.AreSame(hulls[p.Hull.Id], p.Hull);
+                if (p.Hull.Propulsion.IsTowed()) Assert.AreEqual(0f, p.ReferenceCruiseSpeedMps, p.Hull.Id);
                 Assert.AreEqual("fuelprofile." + p.Hull.Id.Substring(5), p.Id);
                 float expected = p.Hull.HasFuelEngine
                     ? FuelBurn.LitresPerHour(p.Hull.FullThrottleLitresPerHour, p.Curve.ReferenceCruiseThrottle,

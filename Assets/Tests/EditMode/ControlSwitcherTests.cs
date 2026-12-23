@@ -762,7 +762,8 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsNotNull(refresh);
             refresh.Invoke(sw, null);
             Assert.AreNotEqual(ControlStrings.IdTakeHelm, InteractOffer.Current.Id);
-            Assert.IsFalse(sw.BeginInteract());
+            // BeginInteract can still handle other deck verbs. Test the steering transition itself.
+            Assert.IsFalse(sw.TryInteract());
             Assert.AreEqual(ControlMode.OnDeck, sw.Mode);
             Assert.IsFalse(boat.enabled);
         }
