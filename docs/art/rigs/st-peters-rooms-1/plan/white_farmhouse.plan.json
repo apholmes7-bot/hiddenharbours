@@ -59,9 +59,9 @@
     { "key": "clothesHorse", "colourway": "family", "x": 1.75, "y": -2.6, "faces": "south", "frame": 4, "blocks": { "x0": 1.2, "x1": 2.3, "y0": -2.86, "y1": -2.34 } },
     { "key": "coatHooks", "colourway": "family", "x": 2.75, "y": -4.77, "faces": "south", "frame": 4 },
     { "key": "bootTray", "colourway": "two", "x": 2.75, "y": -4.5, "faces": "south", "frame": 4, "blocks": { "x0": 2.33, "x1": 3.17, "y0": -4.68, "y1": -4.32 } },
-    { "key": "appliance:kitchenSink", "x": -1.613, "y": -4.44, "faces": "south", "frame": 4, "blocks": { "x0": -2.113, "x1": -1.113, "y0": -4.74, "y1": -4.14 } },
+    { "key": "sinkApron", "colourway": "blue", "x": -1.613, "y": -4.44, "faces": "south", "frame": 4, "blocks": { "x0": -2.113, "x1": -1.113, "y0": -4.74, "y1": -4.14 } },
     { "key": "curtainsCafe", "colourway": "red", "x": -1.613, "y": -4.77, "faces": "south", "frame": 4 },
-    { "key": "appliance:cookStove", "x": -2.62, "y": -4.45, "faces": "south", "frame": 4, "blocks": { "x0": -2.99, "x1": -2.25, "y0": -4.74, "y1": -4.16 } },
+    { "key": "stoveLittle", "colourway": "iron", "x": -2.62, "y": -4.45, "faces": "south", "frame": 4, "blocks": { "x0": -2.99, "x1": -2.25, "y0": -4.74, "y1": -4.16 } },
     { "key": "panRow", "colourway": "copper", "x": -3.05, "y": -4.77, "z": 0.3, "faces": "south", "frame": 4 },
     { "key": "appliance:fridge", "x": -3.28, "y": -3.2, "faces": "west", "frame": 6, "blocks": { "x0": -3.62, "x1": -2.94, "y0": -3.55, "y1": -2.85 } },
     { "key": "tableFarm", "colourway": "dark", "x": -2.6, "y": -1.35, "faces": "west", "frame": 6, "blocks": { "x0": -3.02, "x1": -2.18, "y0": -2.3, "y1": -0.4 } },
@@ -89,12 +89,12 @@
     ],
     "beds": [],
     "wash": [
-     { "on": "kitchenSink", "stand": [ -1.613, -3.82 ] },
+     { "on": "sinkApron", "stand": [ -1.613, -3.82 ] },
      { "on": "bath", "stand": [ -2.8, 3.64 ] },
      { "on": "basin", "stand": [ -1.75, 2.6 ] }
     ],
     "cook": [
-     { "on": "cookStove", "stand": [ -2.62, -3.84 ] }
+     { "on": "stoveLittle", "stand": [ -2.62, -3.84 ] }
     ],
     "toilets": [
      { "at": [ -3.2, 2.75, 0.43 ], "stand": [ -2.53, 2.75 ] }

@@ -105,11 +105,13 @@ Read, not run: anything that names today's furniture keys, counts rooms or beds,
 
 ## Memory
 
-Uncompressed: rooms 7.4 MB, furniture 12.9 MB, together **20.3 MB** while old and new both stand, inside the 25 MB allowed. The old room sheets that then go
-are 45 MB, so St Peters' insides end at about 41 MB against 66 MB today. Baking only the facings that are used would shrink the furniture further.
+Uncompressed: rooms 7.4 MB, furniture 13.6 MB, together **21.0 MB** while old and new both stand, inside the 25 MB allowed. The old room sheets that then go
+are 45 MB, so St Peters' insides end at about 42 MB against 66 MB today. Baking only the facings that are used would shrink the furniture further.
 
 ## What is still a stand-in
 
+- **The four new sinks and stoves** (`sinkApron`, `sinkPump`, `stoveEnamel`, `stoveLittle`) are one still picture each. The game's running water and its cooking
+  belong to `appliance:kitchenSink` and `appliance:cookStove`: give the new ones the same use, at the places the plan files list. They have the same footprints.
 - **Over the general store and over the post office:** the shop rig draws no upper storey, so the roof line, the storey height and the two back windows are
   this kit's own. Check them against the shopfronts.
 - **The sheds' wall heights** are this kit's own. The root cellar's room is only the stone-lined part inside its bank, 2.8 x 2.9 m.

@@ -1,7 +1,8 @@
 # Home furniture, pass 1
 
 What the houses of St Peters, the hall, the school and the surgery are furnished with. It extends the tavern's furniture kit: the same builders,
-ramps, 40 degree camera and look pass, so a piece from either stands beside the other. Kitchen and washroom fixtures are the appliance kit's own.
+ramps, 40 degree camera and look pass, so a piece from either stands beside the other. Kitchen and washroom fixtures are the appliance kit's own,
+and beside its sink and stove stand two more of each (`sinkApron`, `sinkPump`, `stoveEnamel`, `stoveLittle`) on the same footprints.
 
 ![Sitting and eating](review/sheet-1-sitting-eating.png)
 ![Every piece at its eight facings](review/sheet-8-eight-facings.png)
@@ -93,6 +94,10 @@ node docs/art/rigs/st-peters-rooms-1/checks/check.cjs                 # the chec
 | `flourBin` Flour bin | kitchen | 0.48 x 0.44 | 0.72 | free |  |  | **cream**, **white** |
 | `kitchenDresserLow` Kitchen cupboard and board | kitchen | 1.2 x 0.54 | 0.92 | back to a wall | stand 0, -0.62, 0; top 0, 0, 0.88 |  | white, **blue**, sage, red |
 | `icebox` Ice box | kitchen | 0.64 x 0.54 | 1.20 | back to a wall | stand 0, -0.62, 0 |  | **oak**, **white** |
+| `sinkApron` Deep white sink with a curtain under it | kitchen | 1 x 0.6 | 1.17 | back to a wall | stand 0, -0.62, 0; wash 0, -0.62, 0 |  | **blue**, **red**, **sage** |
+| `sinkPump` Zinc sink with a hand pump | kitchen | 1 x 0.6 | 1.17 | back to a wall | stand 0, -0.62, 0; wash 0, -0.62, 0 |  | **green**, **grey**, **red** |
+| `stoveEnamel` Enamel range with a warming shelf | kitchen | 0.74 x 0.58 | 2.06 | back to a wall | stand 0, -0.61, 0; cook 0, -0.61, 0; fire -0.2, -0.29, 0.5 |  | **cream**, **green**, **white** |
+| `stoveLittle` Little two-lid stove | kitchen | 0.74 x 0.58 | 2.06 | back to a wall | stand 0, -0.61, 0; cook 0, -0.61, 0; fire 0, -0.24, 0.42 |  | **iron**, **kettle** |
 | `bootTray` Boot tray | hall | 0.84 x 0.36 | 0.36 | free |  |  | **two**, **small**, **one** |
 | `umbrellaCrock` Crock of sticks and brollies | hall | 0.3 x 0.3 | 0.95 | free |  |  | **blue** |
 | `broom` Broom and pan | hall | 0.4 x 0.24 | 1.35 | back to a wall |  |  | **corn** |

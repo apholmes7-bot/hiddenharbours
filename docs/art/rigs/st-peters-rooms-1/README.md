@@ -15,7 +15,7 @@ git lfs pull --include="Assets/_Project/Art/Sprites/**"          # only the befo
 node docs/art/rigs/st-peters-rooms-1/tools/read-shells.cjs       # data/shells.json: footprints, doors, windows and heights, read from the house rig
 node docs/art/rigs/st-peters-rooms-1/bake.cjs [--all]            # sheets/, plan/, manifest.json; --all adds the seven other facings
 node docs/art/rigs/st-peters-rooms-1/checks/check.cjs            # every check, about 20 seconds
-node docs/art/rigs/st-peters-rooms-1/checks/broken.cjs           # breaks a good room 16 ways and sees that each is noticed
+node docs/art/rigs/st-peters-rooms-1/checks/broken.cjs           # breaks a good room 17 ways and sees that each is noticed
 node docs/art/rigs/st-peters-rooms-1/review/sheets.cjs           # review/*.png (also gate.cjs, audit.cjs)
 node docs/art/rigs/st-peters-rooms-1/tools/tables.cjs            # the tables in the documents
 ```
@@ -81,7 +81,8 @@ The second stoves in the front rooms of the ell, the cream saltbox and the harbo
 
 ## What still reads wrong
 
-- **Every kitchen has the same sink, stove and cupboard**, because the appliance kit has one of each. Floors, curtains and tables tell them apart.
+- **The cupboard with the chopping board is still the same one** wherever it stands. There are three sinks and three stoves now, and no two homes near
+  each other share a pair.
 - **A dresser, desk or press against a side wall** is still a plain box. Sofas and wardrobes have framed ends and backs; the side walls themselves are
   seen edge on, so nothing hangs there.
 - **Some stoves do not stand under a chimney**: the table above.

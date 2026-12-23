@@ -40,7 +40,7 @@
    "stairwell": null,
    "furniture": [
     { "key": "plateDresser", "colourway": "pine", "x": -0.42, "y": -3.76, "faces": "south", "frame": 4, "blocks": { "x0": -1.04, "x1": 0.2, "y0": -4, "y1": -3.52 } },
-    { "key": "appliance:kitchenSink", "x": 1.5, "y": -3.72, "faces": "south", "frame": 4, "blocks": { "x0": 1, "x1": 2, "y0": -4.02, "y1": -3.42 } },
+    { "key": "sinkApron", "colourway": "red", "x": 1.5, "y": -3.72, "faces": "south", "frame": 4, "blocks": { "x0": 1, "x1": 2, "y0": -4.02, "y1": -3.42 } },
     { "key": "appliance:cookStove", "x": 0.6, "y": -3.72, "faces": "south", "frame": 4, "blocks": { "x0": 0.23, "x1": 0.97, "y0": -4.01, "y1": -3.43 } },
     { "key": "curtainsCafe", "colourway": "red", "x": 1.436, "y": -4.035, "faces": "south", "frame": 4 },
     { "key": "curtainsCafe", "colourway": "red", "x": -1.436, "y": -4.035, "faces": "south", "frame": 4 },
@@ -82,7 +82,7 @@
     ],
     "beds": [],
     "wash": [
-     { "on": "kitchenSink", "stand": [ 1.5, -3.1 ] },
+     { "on": "sinkApron", "stand": [ 1.5, -3.1 ] },
      { "on": "bath", "stand": [ 2.38, 2.91 ] },
      { "on": "basin", "stand": [ 1.82, 2.79 ] }
     ],

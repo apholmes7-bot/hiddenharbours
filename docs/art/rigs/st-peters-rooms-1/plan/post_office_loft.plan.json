@@ -49,11 +49,11 @@
     { "key": "blanketBox", "colourway": "green", "x": -0.75, "y": 3.7, "faces": "south", "frame": 4, "blocks": { "x0": -1.25, "x1": -0.25, "y0": 3.46, "y1": 3.94 } },
     { "key": "dropLeaf", "colourway": "oak", "x": 2.98, "y": -0.8, "faces": "east", "frame": 2, "blocks": { "x0": 2.7, "x1": 3.26, "y0": -1.22, "y1": -0.38 } },
     { "key": "kitchenChair", "colourway": "cream", "x": 2.4, "y": -0.8, "faces": "west", "frame": 6, "blocks": { "x0": 2.18, "x1": 2.62, "y0": -1.02, "y1": -0.58 } },
-    { "key": "appliance:cookStove", "x": 0.98, "y": -0.9, "faces": "west", "frame": 6, "blocks": { "x0": 0.69, "x1": 1.27, "y0": -1.27, "y1": -0.53 } },
+    { "key": "stoveEnamel", "colourway": "green", "x": 0.98, "y": -0.9, "faces": "west", "frame": 6, "blocks": { "x0": 0.69, "x1": 1.27, "y0": -1.27, "y1": -0.53 } },
     { "key": "kitchenDresserLow", "colourway": "blue", "x": 1.95, "y": 0.86, "faces": "north", "frame": 0, "blocks": { "x0": 1.35, "x1": 2.55, "y0": 0.59, "y1": 1.13 } },
     { "key": "potPlant", "colourway": "bloom", "x": 3.05, "y": -2.5, "faces": "south", "frame": 4, "blocks": { "x0": 2.87, "x1": 3.23, "y0": -2.68, "y1": -2.32 } },
     { "key": "appliance:toilet", "x": 2.9, "y": 3.3, "faces": "east", "frame": 2, "blocks": { "x0": 2.55, "x1": 3.25, "y0": 3.07, "y1": 3.53 } },
-    { "key": "appliance:kitchenSink", "x": 1.9, "y": 1.58, "faces": "south", "frame": 4, "blocks": { "x0": 1.4, "x1": 2.4, "y0": 1.28, "y1": 1.88 } }
+    { "key": "sinkApron", "colourway": "blue", "x": 1.9, "y": 1.58, "faces": "south", "frame": 4, "blocks": { "x0": 1.4, "x1": 2.4, "y0": 1.28, "y1": 1.88 } }
    ],
    "places": {
     "lamps": [
@@ -66,10 +66,10 @@
     ],
     "beds": [],
     "wash": [
-     { "on": "kitchenSink", "stand": [ 1.9, 2.2 ] }
+     { "on": "sinkApron", "stand": [ 1.9, 2.2 ] }
     ],
     "cook": [
-     { "on": "cookStove", "stand": [ 1.59, -0.9 ] }
+     { "on": "stoveEnamel", "stand": [ 1.59, -0.9 ] }
     ],
     "toilets": [
      { "at": [ 2.9, 3.3, 0.43 ], "stand": [ 2.23, 3.3 ] }

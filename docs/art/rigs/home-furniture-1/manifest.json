@@ -1994,6 +1994,165 @@
     }
    }
   },
+  "sinkApron": {
+   "name": "Deep white sink with a curtain under it",
+   "group": "kitchen",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1, 0.6 ],
+   "foot": [ -0.5, 0.5, -0.3, 0.3 ],
+   "height": 1.17,
+   "sortsAt": "n -0.3 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "stand": [ 0, -0.62, 0 ],
+    "wash": [ 0, -0.62, 0 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "blue",
+    "red",
+    "sage"
+   ],
+   "baked": {
+    "blue": {
+     "sheet": "sheets/Home_sinkApron_blue.png",
+     "cell": [ 38, 52 ],
+     "pivot": [ 19, 40 ],
+     "bytes": 63232
+    },
+    "red": {
+     "sheet": "sheets/Home_sinkApron_red.png",
+     "cell": [ 38, 52 ],
+     "pivot": [ 19, 40 ],
+     "bytes": 63232
+    },
+    "sage": {
+     "sheet": "sheets/Home_sinkApron_sage.png",
+     "cell": [ 38, 52 ],
+     "pivot": [ 19, 40 ],
+     "bytes": 63232
+    }
+   }
+  },
+  "sinkPump": {
+   "name": "Zinc sink with a hand pump",
+   "group": "kitchen",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1, 0.6 ],
+   "foot": [ -0.5, 0.5, -0.3, 0.3 ],
+   "height": 1.17,
+   "sortsAt": "n -0.3 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "stand": [ 0, -0.62, 0 ],
+    "wash": [ 0, -0.62, 0 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "green",
+    "grey",
+    "red"
+   ],
+   "baked": {
+    "green": {
+     "sheet": "sheets/Home_sinkPump_green.png",
+     "cell": [ 38, 51 ],
+     "pivot": [ 19, 40 ],
+     "bytes": 62016
+    },
+    "grey": {
+     "sheet": "sheets/Home_sinkPump_grey.png",
+     "cell": [ 38, 51 ],
+     "pivot": [ 19, 40 ],
+     "bytes": 62016
+    },
+    "red": {
+     "sheet": "sheets/Home_sinkPump_red.png",
+     "cell": [ 38, 51 ],
+     "pivot": [ 19, 40 ],
+     "bytes": 62016
+    }
+   }
+  },
+  "stoveEnamel": {
+   "name": "Enamel range with a warming shelf",
+   "group": "kitchen",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.74, 0.58 ],
+   "foot": [ -0.37, 0.37, -0.29, 0.29 ],
+   "height": 2.065,
+   "sortsAt": "n -0.29 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "stand": [ 0, -0.61, 0 ],
+    "cook": [ 0, -0.61, 0 ],
+    "fire": [ -0.2, -0.29, 0.5 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "cream",
+    "green",
+    "white"
+   ],
+   "baked": {
+    "cream": {
+     "sheet": "sheets/Home_stoveEnamel_cream.png",
+     "cell": [ 32, 68 ],
+     "pivot": [ 16, 59 ],
+     "bytes": 69632
+    },
+    "green": {
+     "sheet": "sheets/Home_stoveEnamel_green.png",
+     "cell": [ 32, 68 ],
+     "pivot": [ 16, 59 ],
+     "bytes": 69632
+    },
+    "white": {
+     "sheet": "sheets/Home_stoveEnamel_white.png",
+     "cell": [ 32, 68 ],
+     "pivot": [ 16, 59 ],
+     "bytes": 69632
+    }
+   }
+  },
+  "stoveLittle": {
+   "name": "Little two-lid stove",
+   "group": "kitchen",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.74, 0.58 ],
+   "foot": [ -0.37, 0.37, -0.29, 0.29 ],
+   "height": 2.065,
+   "sortsAt": "n -0.29 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "stand": [ 0, -0.61, 0 ],
+    "cook": [ 0, -0.61, 0 ],
+    "fire": [ 0, -0.24, 0.42 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "iron",
+    "kettle"
+   ],
+   "baked": {
+    "iron": {
+     "sheet": "sheets/Home_stoveLittle_iron.png",
+     "cell": [ 32, 67 ],
+     "pivot": [ 16, 57 ],
+     "bytes": 68608
+    },
+    "kettle": {
+     "sheet": "sheets/Home_stoveLittle_kettle.png",
+     "cell": [ 32, 67 ],
+     "pivot": [ 16, 57 ],
+     "bytes": 68608
+    }
+   }
+  },
   "bootTray": {
    "name": "Boot tray",
    "group": "hall",
@@ -3896,5 +4055,5 @@
    }
   }
  },
- "bytes": 13553280
+ "bytes": 14275136
 }

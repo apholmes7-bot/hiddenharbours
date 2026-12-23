@@ -75,7 +75,7 @@
     { "key": "appliance:toilet", "x": 2.42, "y": 1.85, "faces": "east", "frame": 2, "blocks": { "x0": 2.07, "x1": 2.77, "y0": 1.62, "y1": 2.08 } },
     { "key": "appliance:basin", "x": 0.9, "y": 1.95, "faces": "west", "frame": 6, "blocks": { "x0": 0.68, "x1": 1.12, "y0": 1.66, "y1": 2.24 } },
     { "key": "appliance:prepCounter", "x": 2.3, "y": -2.98, "faces": "south", "frame": 4, "blocks": { "x0": 1.85, "x1": 2.75, "y0": -3.28, "y1": -2.68 } },
-    { "key": "appliance:kitchenSink", "x": 1.26, "y": -2.98, "faces": "south", "frame": 4, "blocks": { "x0": 0.76, "x1": 1.76, "y0": -3.28, "y1": -2.68 } },
+    { "key": "sinkPump", "colourway": "green", "x": 1.26, "y": -2.98, "faces": "south", "frame": 4, "blocks": { "x0": 0.76, "x1": 1.76, "y0": -3.28, "y1": -2.68 } },
     { "key": "appliance:cookStove", "x": 0.1, "y": -2.98, "faces": "south", "frame": 4, "blocks": { "x0": -0.27, "x1": 0.47, "y0": -3.27, "y1": -2.69 } },
     { "key": "curtainsCafe", "colourway": "sage", "x": 1.26, "y": -3.3, "faces": "south", "frame": 4 },
     { "key": "curtains", "colourway": "sage", "x": -1.26, "y": -3.3, "faces": "south", "frame": 4 },
@@ -102,7 +102,7 @@
     "wash": [
      { "on": "bath", "stand": [ 1.75, 2.17 ] },
      { "on": "basin", "stand": [ 1.44, 1.95 ] },
-     { "on": "kitchenSink", "stand": [ 1.26, -2.36 ] }
+     { "on": "sinkPump", "stand": [ 1.26, -2.36 ] }
     ],
     "cook": [
      { "on": "parlourStove", "stand": [ 2.45, 0.18 ] },

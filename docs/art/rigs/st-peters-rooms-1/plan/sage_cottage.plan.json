@@ -35,8 +35,8 @@
    "stair": null,
    "stairwell": null,
    "furniture": [
-    { "key": "appliance:kitchenSink", "x": 1.386, "y": -3.52, "faces": "south", "frame": 4, "blocks": { "x0": 0.886, "x1": 1.886, "y0": -3.82, "y1": -3.22 } },
-    { "key": "appliance:cookStove", "x": 0.42, "y": -3.52, "faces": "south", "frame": 4, "blocks": { "x0": 0.05, "x1": 0.79, "y0": -3.81, "y1": -3.23 } },
+    { "key": "sinkPump", "colourway": "grey", "x": 1.386, "y": -3.52, "faces": "south", "frame": 4, "blocks": { "x0": 0.886, "x1": 1.886, "y0": -3.82, "y1": -3.22 } },
+    { "key": "stoveLittle", "colourway": "kettle", "x": 0.42, "y": -3.52, "faces": "south", "frame": 4, "blocks": { "x0": 0.05, "x1": 0.79, "y0": -3.81, "y1": -3.23 } },
     { "key": "buoyString", "colourway": "own", "x": -0.36, "y": -3.825, "faces": "south", "frame": 4 },
     { "key": "netFloats", "colourway": "cork", "x": 2.5, "y": -3.825, "faces": "south", "frame": 4 },
     { "key": "icebox", "colourway": "oak", "x": -0.52, "y": -3.5, "faces": "south", "frame": 4, "blocks": { "x0": -0.84, "x1": -0.2, "y0": -3.77, "y1": -3.23 } },
@@ -78,12 +78,12 @@
      { "on": "bunk", "at": [ -2.05, -3.36, 0.6 ], "pillow": "west" }
     ],
     "wash": [
-     { "on": "kitchenSink", "stand": [ 1.386, -2.9 ] },
+     { "on": "sinkPump", "stand": [ 1.386, -2.9 ] },
      { "on": "shower", "stand": [ -2.66, 2.145 ] },
      { "on": "basin", "stand": [ -2.5, 3.04 ] }
     ],
     "cook": [
-     { "on": "cookStove", "stand": [ 0.42, -2.91 ] }
+     { "on": "stoveLittle", "stand": [ 0.42, -2.91 ] }
     ],
     "toilets": [
      { "at": [ -1.6, 3.42, 0.43 ], "stand": [ -1.6, 2.75 ] }

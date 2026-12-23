@@ -44,7 +44,7 @@
    "stair": { "treads": { "x0": 2.34, "x1": 3.24, "y0": -2.85, "y1": -0.05 }, "foot": [ 2.79, 0.5 ] },
    "stairwell": null,
    "furniture": [
-    { "key": "appliance:cookStove", "x": -0.62, "y": -3.72, "faces": "south", "frame": 4, "blocks": { "x0": -0.99, "x1": -0.25, "y0": -4.01, "y1": -3.43 } },
+    { "key": "stoveEnamel", "colourway": "cream", "x": -0.62, "y": -3.72, "faces": "south", "frame": 4, "blocks": { "x0": -0.99, "x1": -0.25, "y0": -4.01, "y1": -3.43 } },
     { "key": "curtainsCafe", "colourway": "red", "x": 1.436, "y": -4.035, "faces": "south", "frame": 4 },
     { "key": "appliance:kitchenSink", "x": 1.436, "y": -3.72, "faces": "south", "frame": 4, "blocks": { "x0": 0.936, "x1": 1.936, "y0": -4.02, "y1": -3.42 } },
     { "key": "appliance:prepCounter", "x": 0.42, "y": -3.72, "faces": "south", "frame": 4, "blocks": { "x0": -0.03, "x1": 0.87, "y0": -4.02, "y1": -3.42 } },
@@ -96,7 +96,7 @@
      { "on": "basin", "stand": [ -2.45, -2.2 ] }
     ],
     "cook": [
-     { "on": "cookStove", "stand": [ -0.62, -3.11 ] }
+     { "on": "stoveEnamel", "stand": [ -0.62, -3.11 ] }
     ],
     "toilets": [
      { "at": [ -1.63, -2.72, 0.43 ], "stand": [ -2.3, -2.72 ] }
