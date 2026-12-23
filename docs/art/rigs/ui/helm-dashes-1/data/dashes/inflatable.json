@@ -82,8 +82,8 @@
       {
        "kind": "Drive",
        "piece": "levers_chrome2",
-       "w": 88,
-       "plate": 88,
+       "w": 120,
+       "plate": 120,
        "touch": true
       },
       {
@@ -139,8 +139,8 @@
       {
        "kind": "Drive",
        "piece": "levers_chrome2",
-       "w": 88,
-       "plate": 88,
+       "w": 120,
+       "plate": 120,
        "touch": true
       },
       {
@@ -191,8 +191,8 @@
       {
        "kind": "Drive",
        "piece": "levers_chrome2",
-       "w": 88,
-       "plate": 88,
+       "w": 120,
+       "plate": 120,
        "touch": true
       }
      ]
@@ -264,8 +264,8 @@
       {
        "kind": "Drive",
        "piece": "lever_side",
-       "w": 88,
-       "plate": 88,
+       "w": 120,
+       "plate": 120,
        "touch": true
       },
       {
@@ -321,8 +321,8 @@
       {
        "kind": "Drive",
        "piece": "lever_side",
-       "w": 88,
-       "plate": 88,
+       "w": 120,
+       "plate": 120,
        "touch": true
       },
       {
@@ -373,8 +373,8 @@
       {
        "kind": "Drive",
        "piece": "lever_side",
-       "w": 88,
-       "plate": 88,
+       "w": 120,
+       "plate": 120,
        "touch": true
       }
      ]
@@ -487,8 +487,8 @@
     {
      "kind": "Drive",
      "piece": "levers_chrome2",
-     "w": 88,
-     "plate": 88,
+     "w": 120,
+     "plate": 120,
      "touch": true
     },
     {
@@ -544,8 +544,8 @@
     {
      "kind": "Drive",
      "piece": "levers_chrome2",
-     "w": 88,
-     "plate": 88,
+     "w": 120,
+     "plate": 120,
      "touch": true
     },
     {
@@ -596,8 +596,8 @@
     {
      "kind": "Drive",
      "piece": "levers_chrome2",
-     "w": 88,
-     "plate": 88,
+     "w": 120,
+     "plate": 120,
      "touch": true
     }
    ]

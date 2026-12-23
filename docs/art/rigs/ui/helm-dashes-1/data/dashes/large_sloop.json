@@ -1,0 +1,476 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.large_sloop",
+ "no": 30,
+ "name": "Large sloop",
+ "kind": "band",
+ "hulls": [
+  "boat.sloop_88"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": 0,
+  "spokes": 6,
+  "spokesFrom": "proposed: a thin ring",
+  "lever": "right"
+ },
+ "tells": "a great thin leather wheel on its own pedestal, her twin beyond it to port, a slim pod with the wind first, teak underfoot",
+ "trim": {
+  "default": "gelcoat-white",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "gelcoat-white": {
+    "day": [
+     "#15283d",
+     "#1c2f44",
+     "#22354a",
+     "#677d90"
+    ],
+    "night": [
+     "#0a111f",
+     "#0c1321",
+     "#0d1524",
+     "#202b3d"
+    ],
+    "lamp1": [
+     "#272319",
+     "#2c271c",
+     "#312b1e",
+     "#685839"
+    ],
+    "lamp2": [
+     "#18191b",
+     "#1b1c1e",
+     "#1f1f20",
+     "#45413b"
+    ]
+   },
+   "atlantic-navy": {
+    "day": [
+     "#15283d",
+     "#1c2f44",
+     "#22354a",
+     "#677d90"
+    ],
+    "night": [
+     "#0a111f",
+     "#0c1321",
+     "#0d1524",
+     "#202b3d"
+    ],
+    "lamp1": [
+     "#272319",
+     "#2c271c",
+     "#312b1e",
+     "#685839"
+    ],
+    "lamp2": [
+     "#18191b",
+     "#1b1c1e",
+     "#1f1f20",
+     "#45413b"
+    ]
+   },
+   "oyster-bone": {
+    "day": [
+     "#15283d",
+     "#1c2f44",
+     "#22354a",
+     "#677d90"
+    ],
+    "night": [
+     "#0a111f",
+     "#0c1321",
+     "#0d1524",
+     "#202b3d"
+    ],
+    "lamp1": [
+     "#272319",
+     "#2c271c",
+     "#312b1e",
+     "#685839"
+    ],
+    "lamp2": [
+     "#18191b",
+     "#1b1c1e",
+     "#1f1f20",
+     "#45413b"
+    ]
+   },
+   "squall-grey": {
+    "day": [
+     "#15283d",
+     "#1c2f44",
+     "#22354a",
+     "#677d90"
+    ],
+    "night": [
+     "#0a111f",
+     "#0c1321",
+     "#0d1524",
+     "#202b3d"
+    ],
+    "lamp1": [
+     "#272319",
+     "#2c271c",
+     "#312b1e",
+     "#685839"
+    ],
+    "lamp2": [
+     "#18191b",
+     "#1b1c1e",
+     "#1f1f20",
+     "#45413b"
+    ]
+   },
+   "bottle-green": {
+    "day": [
+     "#15283d",
+     "#1c2f44",
+     "#22354a",
+     "#677d90"
+    ],
+    "night": [
+     "#0a111f",
+     "#0c1321",
+     "#0d1524",
+     "#202b3d"
+    ],
+    "lamp1": [
+     "#272319",
+     "#2c271c",
+     "#312b1e",
+     "#685839"
+    ],
+    "lamp2": [
+     "#18191b",
+     "#1b1c1e",
+     "#1f1f20",
+     "#45413b"
+    ]
+   },
+   "graphite": {
+    "day": [
+     "#15283d",
+     "#1c2f44",
+     "#22354a",
+     "#677d90"
+    ],
+    "night": [
+     "#0a111f",
+     "#0c1321",
+     "#0d1524",
+     "#202b3d"
+    ],
+    "lamp1": [
+     "#272319",
+     "#2c271c",
+     "#312b1e",
+     "#685839"
+    ],
+    "lamp2": [
+     "#18191b",
+     "#1b1c1e",
+     "#1f1f20",
+     "#45413b"
+    ]
+   },
+   "cranberry": {
+    "day": [
+     "#15283d",
+     "#1c2f44",
+     "#22354a",
+     "#677d90"
+    ],
+    "night": [
+     "#0a111f",
+     "#0c1321",
+     "#0d1524",
+     "#202b3d"
+    ],
+    "lamp1": [
+     "#272319",
+     "#2c271c",
+     "#312b1e",
+     "#685839"
+    ],
+    "lamp2": [
+     "#18191b",
+     "#1b1c1e",
+     "#1f1f20",
+     "#45413b"
+    ]
+   },
+   "seafoam": {
+    "day": [
+     "#15283d",
+     "#1c2f44",
+     "#22354a",
+     "#677d90"
+    ],
+    "night": [
+     "#0a111f",
+     "#0c1321",
+     "#0d1524",
+     "#202b3d"
+    ],
+    "lamp1": [
+     "#272319",
+     "#2c271c",
+     "#312b1e",
+     "#685839"
+    ],
+    "lamp2": [
+     "#18191b",
+     "#1b1c1e",
+     "#1f1f20",
+     "#45413b"
+    ]
+   }
+  }
+ },
+ "panel": {
+  "sheet": "sheets/dashes/30_large_sloop_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/30_large_sloop_trim.png",
+   "cell": [752, 3],
+   "at": [336, 124],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/30_large_sloop_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/30_large_sloop_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/30_large_sloop_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_ring6",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "WindSpeed",
+     "piece": "wind_speed_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "WindDial",
+     "piece": "wind_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "cabin",
+      "inst"
+     ]
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_side",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "WindSpeed",
+     "piece": "wind_speed_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "WindDial",
+     "piece": "wind_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "SpeedLog",
+     "piece": "speed_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "cabin",
+      "inst"
+     ]
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_side",
+     "w": 80,
+     "plate": 64,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "cabin",
+      "inst"
+     ]
+    },
+    {
+     "kind": "WindDial",
+     "piece": "wind_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "SpeedLog",
+     "piece": "speed_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_side",
+     "w": 80,
+     "plate": 64,
+     "touch": true
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "speed_bare",
+  "wind_speed_bare"
+ ],
+ "damage": "the pod split, a wire hanging",
+ "memory_mb": 10.3
+}

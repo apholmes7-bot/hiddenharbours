@@ -8,20 +8,20 @@ const consoleSkiff = {
   no: 5, id: 'console_skiff', name: 'Console skiff', open: true, hulls: ['boat.console_skiff'], view: { files: ['consoleIsoRig.js'], sym: 'ConsoleIso', crop: [86, 70, 72, 48] }, wheel: 'wheel_bare',
   tells: 'a plain white box standing on bare boards in the open, a stripe across it, a low screen, one lever on its side', facts: { panes: 1, spokes: 8, lever: 'right' }, damage: 'the box holed and its screen cracked',
   side(c, x, w) { O.hullside(c, x, w, { y: 84, rail: M.OAK, liner: M.GEL, b: 3, rib: 1, sole: M.OILED, soleY: 118 }); },
-  panel(c) { O.leg(c, 236, 9, 0, 130, P.GRAPH); O.leg(c, 1092, 9, 0, 130, P.GRAPH); O.box(c, 266, 1056, M.GEL, { y: 9, r: 16, shade: M.OILED });
-    c.rect(300, 0, 722, 9, M.GLASS[2]); c.rect(300, 0, 722, 2, M.GLASS[3]); c.as('post', () => { for (const x of [296, 1016]) { c.rect(x, 0, 10, 12, P.CHR[2]); c.rect(x, 0, 3, 12, P.CHR[4]); } }); c.rect(296, 9, 730, 3, P.CHR[2]);
-    c.rect(270, 124, 782, 2, M.GEL[2]); m.rail(c, 276, 40, 276, 112, 6); c.rect(272, 36, 9, 8, P.CHR[2]); c.rect(272, 108, 9, 8, P.CHR[2]); },
+  panel(c) { O.leg(c, 236, 9, 0, 130, P.GRAPH); O.leg(c, 1132, 9, 0, 130, P.GRAPH); O.box(c, 266, 1102, M.GEL, { y: 9, r: 16, shade: M.OILED });
+    c.rect(300, 0, 768, 9, M.GLASS[2]); c.rect(300, 0, 768, 2, M.GLASS[3]); c.as('post', () => { for (const x of [296, 1062]) { c.rect(x, 0, 10, 12, P.CHR[2]); c.rect(x, 0, 3, 12, P.CHR[4]); } }); c.rect(296, 9, 776, 3, P.CHR[2]);
+    c.rect(270, 124, 828, 2, M.GEL[2]); m.rail(c, 276, 40, 276, 112, 6); c.rect(272, 36, 9, 8, P.CHR[2]); c.rect(272, 108, 9, 8, P.CHR[2]); },
   lamps: [{ x: 528, y: 14, k: 'hood', ramp: P.GRAPH, rx: 190, ry: 116 }, { x: 760, y: 14, k: 'hood', ramp: P.GRAPH, rx: 190, ry: 116 }],
   broken(c) { m.torn(c, 524, 40, 30, 18, 4, M.GEL[1]); m.crack(c, 960, 126, 1048, 134, 3, M.GEL[0], M.GEL[6]); m.crack(c, 860, 1, 900, 8, 3, M.GLASS[0], M.GLASS[4]); },
-  trim(c, T) { c.rect(269, 114, 784, 9, T[2]); c.rect(269, 114, 784, 2, T[3]); c.rect(269, 121, 784, 2, T[1]); }, paints: pal('consoleIsoRig.js', 'ConsoleIso', 'trim'),
+  trim(c, T) { c.rect(269, 114, 830, 9, T[2]); c.rect(269, 114, 830, 2, T[3]); c.rect(269, 121, 830, 2, T[1]); }, paints: pal('consoleIsoRig.js', 'ConsoleIso', 'trim'),
   plate(c, w, t) { if (t === 'seat') return; m.plate(c, 8, 30, w - 16, 78, 6, M.GEL, 3, { edge: 2 }); for (const x of [16, w - 17]) for (const y of [38, 99]) m.screw(c, x, y); },
   cap(c, d) { O.hullside(c, 0, 16, { y: 84, rail: M.OAK, liner: M.GEL, b: 3, sole: M.OILED, soleY: 118 }); },
-  lists: { now: wrap([S.sw(sk), S.tach()], [S.compw(), S.fuel(), drive('lever_side', 72)]), full: wrap([S.sw(sk), S.tach()], [S.compw(), S.fuel(), drive('lever_side', 72)]), phone: { left: [S.keys({ switches: sk.switches }), S.tach()], right: [S.compw(), S.fuel(), drive('lever_side', 72)] } }, drops: ['tach_bare', 'fuel_bare'],
+  lists: { now: wrap([S.sw(sk), S.tach()], [S.compw(), S.fuel(), drive('lever_side', 120)]), full: wrap([S.sw(sk), S.tach()], [S.compw(), S.fuel(), drive('lever_side', 72)]), phone: { left: [S.keys({ switches: sk.switches }), S.tach()], right: [S.compw(), S.fuel(), drive('lever_side', 72)] } }, drops: ['tach_bare', 'fuel_bare'],
   note: 'no sounder place: an owned sounder would need one, see the intake',
 };
 
 const G = M.GREYG;
-const sportLists = (tw) => { const ta = tw ? S.tach2() : S.tach(), lv = tw ? drive('twin_levers_bare', 120) : lever(); return { now: wrap([S.sw(small), S.fuel(), ta], [S.sound(), S.compw(), lv]), full: wrap([S.sw(small), S.fuel(), ta], [S.sound(), S.compw(), S.temp(), lv]), phone: { left: [S.keys({ switches: small.switches }), ta], right: [S.sound(), S.compw(), lv] } }; };
+const sportLists = (tw) => { const ta = tw ? S.tach2() : S.tach(), lv = tw ? drive('twin_levers_bare', 120) : lever(); return { now: wrap([S.sw(small), S.fuel(), ta], [S.sound(), S.compw(), lv]), full: wrap([S.sw(small), S.fuel(), ta], [S.sound(), S.compw(), lv]), phone: { left: [S.keys({ switches: small.switches }), ta], right: [S.sound(), S.compw(), lv] } }; };
 const sport = {
   no: 6, id: 'sport_skiff', name: 'Sport skiff', open: true, view: { files: ['sportSkiffIsoRig.js'], sym: 'SportSkiffIso', crop: [86, 70, 72, 48] }, wheel: 'wheel_sport3',
   tells: 'one smooth grey face, leaning in at the shoulders, chrome legs at each side, a drilled chrome wheel; two levers on the twin', facts: { panes: 1, spokes: 3, spokesFrom: 'the older dash', lever: 'right' }, damage: 'a long crack from the wheel to the shoulder',
@@ -34,7 +34,7 @@ const sport = {
   lamps: [{ x: 530, y: 13, k: 'strip', w: 36, ramp: P.CHR, rx: 220, ry: 120 }, { x: 752, y: 13, k: 'strip', w: 36, ramp: P.CHR, rx: 220, ry: 120 }],
   broken(c) { m.crack(c, 506, 30, 590, 44, 8, G[0], G[6]); m.torn(c, 742, 34, 26, 14, 3, G[1]); },
   trim(c, T) { c.rect(198, 20, 302, 4, T[2]); c.rect(198, 20, 302, 1, T[3]); c.rect(784, 20, 330, 4, T[2]); c.rect(784, 20, 330, 1, T[3]); }, paints: () => { const r = load(['sportSkiffIsoRig.js'], 'SportSkiffIso'), o = {}; for (const p of r.PAINTS) o[p.id] = p.trim; return o; },
-  plate(c, w, t) { if (t === 'seat') return; m.moulded(c, 8, 30, w - 16, 84, 18, G, { base: 5, foot: 0 }); }, cap(c) { O.hullside(c, 0, 16, { y: 96, rail: M.GEL, rb: 4, liner: M.GEL, b: 4, sole: M.DECKG, soleY: 130 }); }, drops: ['fuel_bare', 'temp_oil_bare', 'sounder_bare'],
+  plate(c, w, t) { if (t === 'seat') return; m.moulded(c, 8, 30, w - 16, 84, 18, G, { base: 5, foot: 0 }); }, cap(c) { O.hullside(c, 0, 16, { y: 96, rail: M.GEL, rb: 4, liner: M.GEL, b: 4, sole: M.DECKG, soleY: 130 }); }, drops: ['fuel_bare', 'sounder_bare'],
 };
 
 const K2 = M.BLACKG;
@@ -52,15 +52,15 @@ const mk2 = {
   lists: { now: wrap([S.fuel(), S.sw(small), S.radar(), S.tach()], [S.plot(), S.compw(), lever({ w: 124 })]), full: wrap([S.fuel(), S.sw(small), S.radar(), S.tach()], [S.plot(), S.sound(), lever({ w: 124 })]), phone: { left: [S.keys({ switches: small.switches }), S.tach()], right: [S.plot(), S.radar(), lever()] } }, drops: ['fuel_bare', 'compass_white_bare', 'sounder_bare', 'radar_bare'],
 };
 
-const ribLists = (tw) => { const lv = tw ? drive('levers_chrome2', 88) : drive('lever_side', 88), ta = tw ? S.tach2({ w: 100 }) : S.tach(); return { now: wrap([S.sw(small), ta], [S.fuel(), S.compw(), lv].filter((q, i) => i !== 0 || true)), full: wrap([S.sw(small), ta], [S.fuel(), S.compw(), lv]), phone: { left: [S.keys({ switches: small.switches }), ta], right: [S.fuel(), S.compw(), lv] } }; };
+const ribLists = (tw) => { const lv = tw ? drive('levers_chrome2', 120) : drive('lever_side', 120), ta = tw ? S.tach2({ w: 100 }) : S.tach(); return { now: wrap([S.sw(small), ta], [S.fuel(), S.compw(), lv].filter((q, i) => i !== 0 || true)), full: wrap([S.sw(small), ta], [S.fuel(), S.compw(), lv]), phone: { left: [S.keys({ switches: small.switches }), ta], right: [S.fuel(), S.compw(), lv] } }; };
 const T0 = M.TUBEO;
 const rib = {
   no: 8, id: 'inflatable', name: 'Inflatables', open: true, view: { files: ['zodiacIsoRig.js'], sym: 'ZodiacIso', crop: [92, 70, 88, 48] }, wheel: 'wheel_grip3',
   tells: 'a narrow pod between two great soft tubes, a small fat-gripped wheel, the lever to starboard', facts: { panes: 1, spokes: 3, lever: 'right' }, damage: 'a tube gone soft with a patch lifting, the pod cracked',
   variants: [{ id: 'twin', hulls: ['boat.zodiac_hurricane'], panes: 1, lists: ribLists(true) }, { id: 'single', hulls: ['boat.zodiac_frc'], panes: 1, lists: ribLists(false) }],
-  side(c, x, w) { }, panel(c) { c.as('cheek', () => { c.rect(196, 128, 910, 16, M.DECKG[1]); c.rect(196, 128, 910, 2, M.DECKG[0]); }); c.as('cheek', () => { c.poly([[150, 144], [290, 96], [290, 144]], M.DECKG[1]); c.poly([[1194, 144], [1054, 96], [1054, 144]], M.DECKG[1]); }); O.sweep(c, 0, 330, -1, T0); O.sweep(c, 1010, 270, 1, T0, { line: [0.26, 0.55, 0.84] });
-    m.moulded(c, 280, 9, 784, 141, 26, M.WORKG, { base: 2, foot: 0 }); c.rect(330, 0, 684, 9, M.GLASS[2]); c.rect(330, 0, 684, 2, M.GLASS[4]); c.rect(318, 8, 708, 4, P.RUBBER[4]); c.as('post', () => { for (const x of [308, 1022]) { c.rect(x, 0, 14, 26, M.ALLOY[2]); c.rect(x, 0, 4, 26, M.ALLOY[4]); c.rect(x + 11, 0, 3, 26, M.ALLOY[1]); } });
-    c.rect(296, 126, 752, 3, M.WORKG[0]); c.rect(296, 129, 752, 2, M.WORKG[4]); for (const x of [292, 1048]) { m.bolt(c, x, 60, M.WORKG, 2); m.bolt(c, x, 100, M.WORKG, 2); } },
+  side(c, x, w) { }, panel(c) { c.as('cheek', () => { c.rect(196, 128, 910, 16, M.DECKG[1]); c.rect(196, 128, 910, 2, M.DECKG[0]); }); c.as('cheek', () => { c.poly([[150, 144], [290, 96], [290, 144]], M.DECKG[1]); c.poly([[1194, 144], [1054, 96], [1054, 144]], M.DECKG[1]); }); O.sweep(c, 0, 330, -1, T0); O.sweep(c, 1040, 240, 1, T0, { line: [0.26, 0.55, 0.84] });
+    m.moulded(c, 280, 9, 816, 141, 26, M.WORKG, { base: 2, foot: 0 }); c.rect(330, 0, 716, 9, M.GLASS[2]); c.rect(330, 0, 716, 2, M.GLASS[4]); c.rect(318, 8, 740, 4, P.RUBBER[4]); c.as('post', () => { for (const x of [308, 1054]) { c.rect(x, 0, 14, 26, M.ALLOY[2]); c.rect(x, 0, 4, 26, M.ALLOY[4]); c.rect(x + 11, 0, 3, 26, M.ALLOY[1]); } });
+    c.rect(296, 126, 784, 3, M.WORKG[0]); c.rect(296, 129, 784, 2, M.WORKG[4]); for (const x of [292, 1080]) { m.bolt(c, x, 60, M.WORKG, 2); m.bolt(c, x, 100, M.WORKG, 2); } },
   lamps: [{ x: 520, y: 13, k: 'strip', w: 26, ramp: P.RUBBER, rx: 180, ry: 116 }, { x: 760, y: 13, k: 'strip', w: 26, ramp: P.RUBBER, rx: 190, ry: 116 }], broken(c) { m.blob(c, 176, 58, 46, 26, T0[1], 5); m.blob(c, 180, 56, 40, 22, T0[5], 6); m.crack(c, 512, 40, 580, 60, 4, M.WORKG[0], M.WORKG[5]); m.torn(c, 748, 30, 20, 12, 8, M.WORKG[4]); },
   trim: null, paints: null, plate(c, w, t) { if (t === 'seat') return; m.plate(c, 8, 28, w - 16, 84, 8, P.RUBBER, 3, { edge: 2 }); for (const x of [17, w - 18]) for (const y of [37, 102]) m.screw(c, x, y); }, cap() { }, drops: ['fuel_bare', 'tach_bare', 'tach_twin_bare'],
   note: 'the rig gives them one livery, so no paint table',

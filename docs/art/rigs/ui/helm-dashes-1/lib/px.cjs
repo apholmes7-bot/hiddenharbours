@@ -97,8 +97,8 @@ function admit(c) {
 for (const t of [P, M]) for (const k of Object.keys(t)) t[k].forEach(admit);
 
 // wet: the same board under spray, one step down its own ramp (no new colour)
-const WETMAP = new Map();
-for (const t of [P, M]) for (const k of Object.keys(t)) t[k].forEach((c, i) => { if (!WETMAP.has(c)) WETMAP.set(c, t[k][Math.max(0, i - 1)]); });
+const WETMAP = new Map(), LOOSE = new Set(['ECHO', 'POP', 'PLATE', 'LITEF']);      // lists of single colours, not ramps
+for (const t of [M, P]) for (const k of Object.keys(t)) if (!LOOSE.has(k)) t[k].forEach((c, i) => { if (!WETMAP.has(c)) WETMAP.set(c, t[k][Math.max(0, i - 1)]); });
 
 // ---- light and rounding (helmpx.py) ----------------------------------------------------------------------
 const SNAP = 1048576;

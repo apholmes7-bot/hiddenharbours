@@ -17,7 +17,7 @@ const WHEELS = {
   grip3: { what: "the inflatables' small wheel: thick soft grip", n: 3, R: 70, t: 11, rim: P.RUBBER, spoke: M.ALLOY, sp: [9, 7], hub: 19, hubRamp: M.ALLOY, cap: P.RUBBER, king: 'cord' },
   ring6: { what: 'thin sailing ring, six thin spokes, leather cover', n: 6, R: 118, t: 4, rim: M.LEATH, spoke: P.CHR, sp: [3, 2], hub: 16, hubRamp: P.CHR, cap: P.CHR, king: 'cord' },
   schooner8: { what: "the schooner's: oak felloes, eight turned spokes and handles, brass hub", n: 8, R: 88, t: 11, rim: M.OAK, spoke: M.OAK, sp: [6, 5], hub: 25, hubRamp: P.BRASS, cap: P.BRASS, king: 'turk', knobs: 24, turned: 1 },
-  ship4: { what: "the ships': dark rim, four flat spokes, small handles", n: 4, R: 90, t: 9, rim: M.BLACKG, spoke: M.ALLOY, sp: [9, 6], hub: 24, hubRamp: M.ALLOY, cap: M.BLACKG, king: 'band', knobs: 14 },
+  ship3: { what: "the ships': a dark rim on three broad flat spokes, a brass band", n: 3, R: 86, t: 10, rim: M.BLACKG, spoke: M.ALLOY, sp: [12, 8], hub: 26, hubRamp: M.ALLOY, cap: M.BLACKG, king: 'band' },
 };
 const split = (w) => !w.knobs;      // a plain rim looks the same at every angle: it stands in the body, only the spokes turn
 function reach(w) { return w.R + w.t + (w.knobs || 0) + 2; }

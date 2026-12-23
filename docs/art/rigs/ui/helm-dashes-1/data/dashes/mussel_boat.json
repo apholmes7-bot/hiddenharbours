@@ -189,7 +189,7 @@
   ],
   "trim": {
    "sheet": "sheets/dashes/09_mussel_boat_trim.png",
-   "cell": [916, 5],
+   "cell": [924, 5],
    "at": [278, 112],
    "states": [
     "day",
@@ -267,8 +267,8 @@
     {
      "kind": "Drive",
      "piece": "lever_side",
-     "w": 80,
-     "plate": 64,
+     "w": 120,
+     "plate": 120,
      "touch": true
     },
     {

@@ -268,7 +268,7 @@
   ],
   "trim": {
    "sheet": "sheets/dashes/05_console_skiff_trim.png",
-   "cell": [784, 9],
+   "cell": [830, 9],
    "at": [269, 114],
    "states": [
     "day",
@@ -369,8 +369,8 @@
     {
      "kind": "Drive",
      "piece": "lever_side",
-     "w": 72,
-     "plate": 64,
+     "w": 120,
+     "plate": 120,
      "touch": true
     },
     {

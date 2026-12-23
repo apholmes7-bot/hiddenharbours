@@ -115,7 +115,7 @@ function phoneSwitches() {
 // ---- proposals: new kinds the hulls carry and the game does not place yet -----------------------------------------
 const lampFrames = (r, on, dark, ic) => { const f = new Canvas(2 * r + 1, 2 * r + 1); f.circle(r, r, r, on); if (ic) icon(f, ic, r, r, dark); return f; };
 function lampBank(id, name, w, cols, rows, icons, o) {
-  const p = new Piece(id, name, w, Object.assign({ proposal: true }, o)), ramp = o.ramp || P.GRAPH, r = 9, X = (i) => rs(w * (i + 0.5) / cols), Y = (j) => rs(18 + (108) * (j + 0.5) / rows), pos = [];
+  const p = new Piece(id, name, w, Object.assign({ proposal: true }, o)), ramp = o.ramp || P.GRAPH, r = 9, X = (i) => rs(8 + (w - 16) * (i + 0.5) / cols), Y = (j) => rs(18 + (108) * (j + 0.5) / rows), pos = [];
   p.face((c) => { plate(c, 4, 10, w - 8, 124, 5, ramp, o.b || 2, { edge: 2 }); for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { c.disc(X(i), Y(j), r + 2, P.CHR, { ri: r, lo: 0.2, hi: 0.9 }); c.circle(X(i), Y(j), r, P.GREEN[1]); icon(c, icons[(j * cols + i) % icons.length], X(i), Y(j), P.GREEN[0]); pos.push([X(i) - r, Y(j) - r]); } screw(c, 11, 16); screw(c, w - 13, 128); });
   p.part('lit', [...new Set(icons)].map((ic) => lampFrames(r, o.on || P.GREEN[3], P.GREEN[0], ic)), [19, 19], { rows: 1, sockets: pos.slice(0, cols * rows), drive: 'one lit lens a socket', value: o.value }); p.hit('bank', 4, 10, w - 8, 124);
   p.over.broken = (() => { const c = new Canvas(w, H); crack(c, 10, 30, w - 12, 90, 9, P.RUBBER[0], P.CHR[2]); return c; })(); return p;

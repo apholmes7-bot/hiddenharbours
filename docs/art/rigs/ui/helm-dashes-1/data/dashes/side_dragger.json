@@ -136,7 +136,7 @@
   ],
   "trim": {
    "sheet": "sheets/dashes/10_side_dragger_trim.png",
-   "cell": [1022, 4],
+   "cell": [1040, 4],
    "at": [168, 104],
    "states": [
     "day",
@@ -238,8 +238,8 @@
     {
      "kind": "Drive",
      "piece": "levers_red2",
-     "w": 100,
-     "plate": 88,
+     "w": 120,
+     "plate": 120,
      "touch": true
     },
     {

@@ -33,10 +33,10 @@ function dark(c, lamps, all) {   // the board after dark, warm where a lamp reac
   const E = lamps.map((l) => ({ x: l.x + (c.ox || 0), y: l.y + 8, a: l.rx || 110, b: l.ry || 84 }));
   return c.map((q, x, y) => { let t = all ? 1 : 2; for (const e of E) { const yy = y - e.y; if (yy < 0) continue; const u = (Math.floor(x / 2) * 2 + 1 - e.x) / e.a, v = (Math.floor(yy / 2) * 2) / e.b, d = u * u + v * v; if (d <= 0.36) t = 0; else if (d <= 1 && t > 1) t = 1; } const T = t === 0 ? LAMP1 : t === 1 ? LAMP2 : NIGHT; const n = T.get(q); if (n == null) throw new Error('no night tone for ' + hex(q)); return n; });
 }
-function wet(c, seed, y0) {   // spray: the board one step down its own ramp in runs, with flat beads of light
-  const r = lcg(seed || 77), o = c.map((q) => (WETMAP.has(q) ? WETMAP.get(q) : q)), n = Math.round(c.w / 26);
-  for (let i = 0; i < n; i++) { const x = Math.floor(r() * c.w), y = Math.floor((y0 || 10) + r() * (c.h - 24)), h = 4 + Math.floor(r() * 4) * 3, w = r() < 0.4 ? 4 : 3; const px = o.get(x + 1, y + 2); if (px < 0 || o.get(x, y + h) < 0) continue; const s = o.ox; o.ox = 0; o.rect(x, y, w, h, P.WATER[1]); o.rect(x, y + h - 3, w + 1, 3, P.WATER[2]); o.ox = s; }
-  return o;
+function wet(c, seed, y0) {   // spray: the board one step down its own ramp, with a few flat runs of water on it
+  const r = lcg(seed || 77), o = c.map((q) => (WETMAP.has(q) ? WETMAP.get(q) : q)), n = Math.round(c.w / 46), s = o.ox; o.ox = 0;
+  for (let i = 0; i < n; i++) { const x = Math.floor((i + r()) * c.w / n), y = Math.floor((y0 || 10) + r() * (c.h - 40)), h = 9 + Math.floor(r() * 5) * 4, w = 4 + Math.floor(r() * 2) * 2; if (o.get(x, y) < 0 || o.get(x + w, y + h + 3) < 0 || o.get(x + w, y) < 0) continue; o.rect(x + 1, y, w - 2, h, P.WATER[1]); o.rrect(x, y + h - 5, w, 7, 2, P.WATER[1]); o.rect(x + 1, y + h - 3, 2, 3, P.WATER[3]); }
+  o.ox = s; return o;
 }
 
 // ---- trim: the paint's own colours -----------------------------------------------------------------------------
@@ -72,7 +72,7 @@ function render(spec, emit, forget) {
   { // plates: seat (behind a fitted instrument) and blank (in its place), 64, 88, 112 and 120 wide
     const ws = [64, 88, 112, 120], cells = {}, c = new Canvas(ws.reduce((a, b) => a + b, 0) * 2, 144 * 3); let x = 0; for (const t of ['blank', 'seat']) for (const w of ws) { cells[t + '_' + w] = [x, 0]; ['day', 'night', 'broken'].forEach((s, i) => c.blit(inState(s, w, 144, 0, (q) => spec.plate(q, w, t), (q) => (t === 'blank' && spec.plateBroken ? spec.plateBroken(q, w) : null), [], true), x, i * 144)); x += w; }
     J.plates = { sheet: emit(id + '_plates', c), cells, height: 144, states: ['day', 'night', 'broken'], note: 'off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat' }; }
-  J.wheel = spec.wheel; J.lists = spec.lists || (J.variants && J.variants[0].lists); return finish();
+  J.wheel = spec.wheel; if (spec.proposal) J.proposal = true; J.lists = spec.lists || (J.variants && J.variants[0].lists); return finish();
   function finish() { J.phone_drops = spec.drops || []; J.damage = spec.damage; if (spec.note) J.note = spec.note; return J; }
 }
 module.exports = { render, S, slot, drive, lever, neu, gap, none, TODAY, four, lampBody, H };

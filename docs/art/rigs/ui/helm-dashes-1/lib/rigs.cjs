@@ -9,4 +9,6 @@ function picture(px, W, H) { const c = new Canvas(W, H); let x0 = W, x1 = 0, y0 
 // view: { files, sym, cut, opts, hull }: hull picks one of a rig's several hulls
 function view(v) { let r = load(v.files, v.sym); if (v.hull) r = (r.HULLS && (r.HULLS[v.hull] || r.byId && r.byId(v.hull))) || r[v.hull] || r; const o = v.opts || {}, px = v.cut ? r.renderCut(0, v.cut, o) : r.render(0, o); let W = r.W, H = r.H; if (px.length !== W * H * 4) { const cs = [r.cell, r.cells && Object.values(r.cells)].flat().filter(Boolean); for (const c of cs) { const q = typeof c === 'function' ? c(o) : c; const w = q.W || q.w, h = q.H || q.h; if (w * h * 4 === px.length) { W = w; H = h; } } } return picture(px, W, H); }
 function interior(hull, opts) { const K = 'boat-cutaway-kit-5/hull-rigs/', B = load([K + 'capeIslanderIsoRig.js', K + 'lobsterBoatIsoRig.js', K + 'lobsterBoatVariantsIsoRig.js', 'boat-cutaway-kit-5/boatInteriorRig.js'], 'BoatInterior'), c = B.cellOf(hull); return picture(B.render(0, Object.assign({ hull, level: 'house' }, opts || {})), c.W, c.H); }
-module.exports = { load, view, interior, picture, RIGS, REF };
+// her front panes in metres, as the rig writes them: the W_FRONT list, or the frontGlass record
+function panesOf(files) { const f = files[files.length - 1], t = fs.readFileSync(f[0] === '/' ? f : path.join(RIGS, f), 'utf8'), m = t.match(/W_FRONT *= *(\[\[.*?\]\])/) || t.match(/frontGlass: *\{[^}]*?panes: *(\[\[.*?\]\])/); return m ? JSON.parse(m[1]) : null; }
+module.exports = { panesOf, load, view, interior, picture, RIGS, REF };

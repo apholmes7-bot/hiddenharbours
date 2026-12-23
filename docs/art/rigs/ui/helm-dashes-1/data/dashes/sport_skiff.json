@@ -298,13 +298,6 @@
        "touch": true
       },
       {
-       "kind": "new:TempOil",
-       "piece": "temp_oil_bare",
-       "w": 64,
-       "plate": 64,
-       "touch": false
-      },
-      {
        "kind": "Drive",
        "piece": "lever_bare",
        "w": 120,
@@ -510,13 +503,6 @@
        "w": 112,
        "plate": 112,
        "touch": true
-      },
-      {
-       "kind": "new:TempOil",
-       "piece": "temp_oil_bare",
-       "w": 64,
-       "plate": 64,
-       "touch": false
       },
       {
        "kind": "Drive",
@@ -766,13 +752,6 @@
      "touch": true
     },
     {
-     "kind": "new:TempOil",
-     "piece": "temp_oil_bare",
-     "w": 64,
-     "plate": 64,
-     "touch": false
-    },
-    {
      "kind": "Drive",
      "piece": "lever_bare",
      "w": 120,
@@ -838,7 +817,6 @@
  },
  "phone_drops": [
   "fuel_bare",
-  "temp_oil_bare",
   "sounder_bare"
  ],
  "damage": "a long crack from the wheel to the shoulder",
