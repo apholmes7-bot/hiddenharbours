@@ -949,6 +949,124 @@
       "flat": true,
       "blocks": false,
       "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_outskirts_parade_0",
+      "art": "nmBrazier",
+      "at": [
+        -211.6,
+        244.2
+      ],
+      "z": 0,
+      "dir": 4,
+      "season": "parade",
+      "role": "square",
+      "foot": [
+        0.9,
+        0.8
+      ],
+      "blocks": true,
+      "opts": {
+        "fire": 1
+      },
+      "picture": "nm_Brazier_fire"
+    },
+    {
+      "id": "prop.nmc_outskirts_parade_1",
+      "art": "nmBrazier",
+      "at": [
+        -204,
+        248.7
+      ],
+      "z": 0,
+      "dir": 4,
+      "season": "parade",
+      "role": "square",
+      "foot": [
+        0.9,
+        0.8
+      ],
+      "blocks": true,
+      "opts": {
+        "fire": 1
+      },
+      "picture": "nm_Brazier_fire"
+    },
+    {
+      "id": "prop.nmc_outskirts_parade_2",
+      "art": "clean:lanternPost",
+      "at": [
+        -213,
+        249.2
+      ],
+      "z": 0,
+      "dir": 4,
+      "season": "parade",
+      "role": "corner",
+      "foot": [
+        0.4576,
+        0.728
+      ],
+      "blocks": true,
+      "group": "smoke",
+      "picture": "nm_clean_lanternPost"
+    },
+    {
+      "id": "prop.nmc_outskirts_parade_3",
+      "art": "clean:lanternPost",
+      "at": [
+        -203.1,
+        243.4
+      ],
+      "z": 0,
+      "dir": 4,
+      "season": "parade",
+      "role": "corner",
+      "foot": [
+        0.4576,
+        0.728
+      ],
+      "blocks": true,
+      "group": "smoke",
+      "picture": "nm_clean_lanternPost"
+    },
+    {
+      "id": "prop.nmc_outskirts_parade_4",
+      "art": "clean:lanternPost",
+      "at": [
+        -213.4,
+        239.4
+      ],
+      "z": 0,
+      "dir": 4,
+      "season": "parade",
+      "role": "corner",
+      "foot": [
+        0.4576,
+        0.728
+      ],
+      "blocks": true,
+      "group": "smoke",
+      "picture": "nm_clean_lanternPost"
+    },
+    {
+      "id": "prop.nmc_outskirts_parade_5",
+      "art": "clean:lanternPost",
+      "at": [
+        131.5,
+        93.7
+      ],
+      "z": 0,
+      "dir": 4,
+      "season": "parade",
+      "role": "corner",
+      "foot": [
+        0.4576,
+        0.728
+      ],
+      "blocks": true,
+      "group": "smoke",
+      "picture": "nm_clean_lanternPost"
     }
   ],
   "windowMin": 0.68,
@@ -1007,5 +1125,27 @@
         90.15
       ]
     }
-  ]
+  ],
+  "paradeScale": 0.34,
+  "paradeReach": 1.35,
+  "spanLamp": {
+    "atM": [
+      0,
+      0,
+      2.6
+    ],
+    "reachM": 5,
+    "strength": 0.76,
+    "colour": "#ffc882"
+  },
+  "postLamp": {
+    "atM": [
+      0,
+      0,
+      2.55
+    ],
+    "reachM": 4,
+    "strength": 0.71,
+    "colour": "#ffbf68"
+  }
 }
