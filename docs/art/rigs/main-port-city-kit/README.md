@@ -1,8 +1,73 @@
 # Finnigan’s Landing · exterior studies
 
-![The key scene by day](proofs/key-scene-day.png)
+![The whole waterfront by day](proofs/waterfront/whole-day.png)
 
 [Region design, berth dimensions and piece budget](../../../design/main-port-city.md)
+
+## The joined waterfront
+
+The first key scene and the four harbour scenes are now one waterfront, 741 × 264 m, in the game’s own view at 32 px to the metre. At full size that is 23,712 × 8,448 px, so it is cut into eight mini regions. [The plan shows the cuts](proofs/harbour-plan.png) and [the region chart shows where it lies](proofs/region.png).
+
+| Mini region | Size | By day | At dusk |
+|---|---|---|---|
+| Whole waterfront, at one sixth | 741 × 264 m | [picture](proofs/waterfront/whole-day.png) | [picture](proofs/waterfront/whole-dusk.png) |
+| 1 · Battery Wood | 64 × 136 m, 2048 × 4352 px | [1×](proofs/waterfront/1-battery-wood-day.png) | [1×](proofs/waterfront/1-battery-wood-dusk.png) |
+| 2 · The marinas | 204 × 136 m, 6528 × 4352 px | [1×](proofs/waterfront/2-marinas-day.png) | [1×](proofs/waterfront/2-marinas-dusk.png) |
+| 3 · The Landing, the first key scene | 143 × 136 m, 4576 × 4352 px | [1×](proofs/waterfront/3-landing-day.png) | [1×](proofs/waterfront/3-landing-dusk.png) |
+| 4 · The Fish Quay | 101 × 136 m, 3232 × 4352 px | [1×](proofs/waterfront/4-fish-quay-day.png) | [1×](proofs/waterfront/4-fish-quay-dusk.png) |
+| 5 · The Long Quay | 229 × 136 m, 7328 × 4352 px | [1×](proofs/waterfront/5-long-quay-day.png) | [1×](proofs/waterfront/5-long-quay-dusk.png) |
+| 6 · The Passenger Mole | 240 × 128 m, 7680 × 4096 px | [1×](proofs/waterfront/6-passenger-mole-day.png) | [1×](proofs/waterfront/6-passenger-mole-dusk.png) |
+| 7 · The Fairway | 200 × 128 m, 6400 × 4096 px | [1×](proofs/waterfront/7-fairway-day.png) | [1×](proofs/waterfront/7-fairway-dusk.png) |
+| 8 · The Turning Basin | 301 × 128 m, 9632 × 4096 px | [1×](proofs/waterfront/8-turning-basin-day.png) | [1×](proofs/waterfront/8-turning-basin-dusk.png) |
+
+A window over each join at exact 4×: wood to marinas ([day](proofs/waterfront/join-wood-to-marinas-day-4x.png), [dusk](proofs/waterfront/join-wood-to-marinas-dusk-4x.png)), marinas to the Landing ([day](proofs/waterfront/join-marinas-to-landing-day-4x.png), [dusk](proofs/waterfront/join-marinas-to-landing-dusk-4x.png)), the Landing to the Fish Quay ([day](proofs/waterfront/join-landing-to-fish-quay-day-4x.png), [dusk](proofs/waterfront/join-landing-to-fish-quay-dusk-4x.png)), Fish Quay to Long Quay ([day](proofs/waterfront/join-fish-quay-to-long-quay-day-4x.png), [dusk](proofs/waterfront/join-fish-quay-to-long-quay-dusk-4x.png)).
+
+| Mini region | Buildings | Boats and ships | Vehicles | Villager cells | Trees |
+|---|---:|---:|---:|---:|---:|
+| 1 · Battery Wood | 0 | 4 | 3 | 12 | 259 |
+| 2 · The marinas | 32 | 42 | 21 | 107 | 80 |
+| 3 · The Landing | 31 | 21 | 23 | 61 | 34 |
+| 4 · The Fish Quay | 17 | 22 | 19 | 31 | 3 |
+| 5 · The Long Quay | 25 | 18 | 52 | 32 | 6 |
+| 6 · The Passenger Mole | 6 | 32 | 17 | 53 | 158 |
+| 7 · The Fairway | 0 | 14 | 0 | 0 | 0 |
+| 8 · The Turning Basin | 0 | 9 | 0 | 0 | 0 |
+| **All** | **111** | **162** | **135** | **296** | **540** |
+
+### How the scenes were joined
+
+- **One road, one quay.** The shore road, the lane behind it, the promenade and the quay edge each run through in one line. The marinas’ street moved 24 m to meet it. Water Street now turns up to the shore road at the marinas’ last shop. The working yard is one surface from the freight shed to the last bonded store.
+- **The quay steps out once**, by 14 m, where the Fish Quay ends and the 8 m water begins.
+- **Battery Wood** is new. The headland road and the boardwalk run through it to the mole, with a red bank down to the cove.
+- **Third row.** Some street buildings moved back to a third row, as the first scene has. Gardens, a net ground and a trailer yard fill the ground between. One shop was dropped where the marinas meet the Landing. No building was added.
+- **No shop front twice on one screen.** Five were changed for this. The navy and ochre row houses still repeat 55 m apart.
+- **Channel marks.** Green cans to port and red nuns to starboard, coming in.
+
+### Newer kits taken up
+
+The joined waterfront uses the newest rig of each kind on main: people from character rig 13, trees from tree rig 7, ground from ground pass 10, land plants from rig 6, the bank and rocks from coast 11, and the marks from the buoy kit. None of those kits was changed. The older single pictures further down still show character rig 12 and the older trees.
+
+### What still reads wrong in the joined waterfront
+
+- **Dark at dusk.** The freight, bonded and customs sheds, the tank yard, the sea baths and the small open boats have few lights or none of their own.
+- **Repeats.** Yacht designs repeat along the mole. Two cold stores stand 88 m apart on the Long Quay.
+- **Plain roofs.** The large flat roofs are bare grey from this height.
+- **The cove bank faces east**, away from the view, so it shows only as a thin stepped red line.
+- **Still water.** The sheltered water is flat and plain. The open water has a light chop. Moving water is the engine’s job.
+- **Cuts through things.** A few boats and shop fronts cross a cut. Both halves match, but the mini regions would need to share them.
+- **A strip of grass** shows between the freight shed and the fish yard.
+
+Every mini region was looked at whole, reduced, by day and at dusk, and in parts at 1×. All 16 cut strips differ from the mini regions by no pixel. Not every part was viewed at 1×.
+
+### Rebuild the joined waterfront
+
+```sh
+scene/build.sh /tmp/landing port
+for w in port joins; do python3 scene/sheets.py /tmp/landing/out proofs $w; done
+python3 chart.py && python3 scene/harbour_chart.py proofs
+```
+
+`plan-port.cjs` takes the five scene plans, moves them into place and adds what lies between. The ground and sea are drawn in 41 blocks, which took about 25 minutes here on four processes. `compose.py` lays any window of the plan, so a mini region can be recut without redrawing the ground. The `joins` step draws a strip across every cut in one go and compares it with the mini regions on both sides. The bank needs two palette pictures from LFS: `git lfs pull --include "Assets/_Project/Art/Terrain/CliffPx/CliffPx_palette*.png"`.
 
 ## The key scene
 
@@ -158,7 +223,7 @@ Four more pictures in the same view and at the same scale, each at 14.00 and at 
 | The Passenger Mole: the liner at the terminal, 17 yachts stern-to behind it | 176 × 96 m, 5632 × 3072 px | [1×](proofs/harbour-passenger-mole-day.png) | [1×](proofs/harbour-passenger-mole-dusk.png) | [day](proofs/harbour-passenger-mole-day-detail-4x.png), [dusk](proofs/harbour-passenger-mole-dusk-detail-4x.png) |
 | The marinas: small craft, great yachts, the floating bar, food stands, sea baths and bandstand | 204 × 111 m, 6528 × 3552 px | [1×](proofs/harbour-marinas-day.png) | [1×](proofs/harbour-marinas-dusk.png) | [day](proofs/harbour-marinas-day-detail-4x.png), [dusk](proofs/harbour-marinas-dusk-detail-4x.png) |
 
-[How the four lie along the shore with the first key scene](proofs/harbour-plan.png). [The fleet on one scale](proofs/harbour-fleet-scale.png), with a trailer and a 1.8 m figure.
+These four pictures are the scenes as first drawn, each on its own. The joined waterfront above replaces them as the layout. [The fleet on one scale](proofs/harbour-fleet-scale.png), with a trailer and a 1.8 m figure.
 
 | Scene | Port buildings | Street buildings | Boats and ships | Vehicles | Villager cells |
 |---|---:|---:|---:|---:|---:|
@@ -204,7 +269,6 @@ Light, kept as one channel and only in the 32 px tiles that hold any, adds 1.14 
 - The yachts on the mole have no gangways to the walk, and only the larger vessels have mooring lines.
 - The mole’s north side shows no wall, since this camera only sees faces that look south.
 - The travel lift hides most of the boat shed’s door.
-- Some street buildings stand in more than one scene. They need their own mix if two scenes ever share a screen.
 - The yard kit’s floodlight has no lit lens, so the harbour uses its own mast. That kit is unchanged.
 - The gas tanker’s own rig draws the foot of her deckhouse outside the hull. It is moved in memory here, and the rig needs the fix in its own job.
 
@@ -213,7 +277,6 @@ Light, kept as one channel and only in the 32 px tiles that hold any, adds 1.14 
 ```sh
 for p in quay fish mole marina; do scene/build.sh /tmp/landing $p; done
 for w in harbour fleet; do python3 scene/sheets.py /tmp/landing/out proofs $w; done
-python3 scene/harbour_chart.py proofs
 ```
 
 `plan-harbour.cjs` holds the four plans. The ground and sea took 3 to 5 minutes a scene here, on four processes. The liner alone takes about a minute and 0.8 GB of memory to draw. The fleet sheet also needs the `exp120_e` and `sloop88_e` cells, drawn with `node scene/harbour.cjs /tmp/landing/cells exp120_e sloop88_e`.
@@ -273,7 +336,7 @@ One uncompressed native RGBA32 colour cell uses four bytes per pixel. The table 
 | Terrace shade | 84 × 86 | 0.03 |
 | **Nine colour cells** | | **8.63** |
 
-For the three shops the colour cells plus full-sized overlays total about 3.05 MiB. The three landmarks with matching overlays total about 10.47 MiB. Both fit their existing allowances of 8 and 15 MiB respectively. The full kit’s **32 MiB** planning envelope includes the proposed pieces beyond these nine. Packing, sliced bays and actual residency need a local profile.
+For the three shops the colour cells plus full-sized overlays total about 3.05 MiB. The three landmarks with matching overlays total about 10.47 MiB. Both fit their existing allowances of 8 and 15 MiB respectively. The full kit’s **38 MiB** planning envelope includes the proposed pieces beyond these nine. Packing, sliced bays and actual residency need a local profile.
 
 ## Sources examined
 

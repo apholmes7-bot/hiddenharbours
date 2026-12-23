@@ -22,7 +22,8 @@ module.exports = (plans, { DROP, BRICK, SLAB, street, setts, paving, promenade, 
   const PROM = ['y_ash_a', 'y_redmaple_st_b', 'y_ash_b', 'y_birch_st_a', 'y_ash_a', 'y_sugarmaple_st_a', 'y_ash_b', 'y_birch_st_b'];
   const TREES = { t_maple_a: 'y_redmaple_st_a', t_maple_b: 'y_sugarmaple_st_b', t_maple_young: 'y_ash_a', t_oak_a: 'y_oak_st_b', t_oak_young: 'y_ash_b', t_birch_a: 'y_birch_st_a', t_birch_young: 'y_birch_st_b', t_cedar_a: 'y_cedar_a', t_cedar_small: 'y_cedar_st_b', t_spruce: 'y_spruce_a', t_apple: 'y_apple_a', t_apple_small: 'y_apple_b' };
   const out = { sheets: [], items: [], water: [], sky: [], lines: [] };
-  const NUDGE = { 'fish:coldstore': [-3, 0], 'quay:portcontrol': [1.5, 0], 'fish:seiner_e': [-3, 0], 'fish:lifeboat_e': [-7, 2] };          // where two scenes met too closely
+  const NUDGE = { 'fish:coldstore': [-3, 0], 'quay:portcontrol': [1.5, 0], 'fish:seiner_e': [-3, 0], 'fish:lifeboat_e': [-7, 2],
+    'fish:tallcrane_b': [4.8, 0], 'fish:boxes_c': [4.8, 0] };          // where two scenes met too closely
   const SWAP = { 'fish:netLoft': 'nettleHardware', 'marina:cornerGrocer': 'cornerTeas' };          // the same shop front never twice on one screen
   const newer = (j) => { if (/^p_/.test(j.c)) j.c = 'q_' + j.c.slice(2); else if (/^t_/.test(j.c)) j.c = j.y > 58 && j.y < 62.5 ? PROM[Math.round(j.x / 10) % 8] : TREES[j.c]; return j; };
   const put = (k, ...L) => out[k].push(...L.map(newer));
@@ -40,6 +41,7 @@ module.exports = (plans, { DROP, BRICK, SLAB, street, setts, paving, promenade, 
   for (const l of out.lines) if (l.on === 'key:s_power_pole') l.to = [423 + (l.to[0] > X.key + 146.2 ? 1 : -1) * 38 / 32, 31.2];
   /* ---- THE FISH QUAY */
   take(fish, 'fish', X.fish, (i, k) => (k === 'items' && i.y === 10.2) || (k === 'sheets' && i.y === 62) ? null : k === 'items' && i.y < 21 ? 18 : 18.4);
+  { const D = { v_forklift_pallet_w: [4.6, 2.2], q_by_docker: [3.4, 0], c_barrels: [2.6, 0], c_pallets_pair: [2.8, 0] }; for (const i of out.items) if (i.x > 530 && i.y > 66 && D[i.c]) { i.x += D[i.c][0]; i.y += D[i.c][1]; } }          // clear of the crane, which stands wholly on the stepped quay
   put('items', ...lay(ROW2, 417.9, ['pilotFlats', 'cornerGrocer', 'cornerPilot', 'rowTeal', 'rowOchre', 'rowNavy', 5, 'ropeWarehouse', 'harbourPrint', 'chandlersRow', 'nettleHardware', 'doubleShop', 4.5, 'cornerSavings']), ...lay(ROW3, 419, ['taylorFlats', 'rowRose', 2.4, 'dryGoods']));
   /* ---- THE LONG QUAY */
   take(quay, 'quay', X.quay, (i, k) => (k === 'items' && i.y === 11.4) || k === 'sheets' ? null : k === 'items' && i.y < 24 ? 16.6 : k === 'items' && i.y < 26.6 ? 17.8 : 18.4);
@@ -78,7 +80,7 @@ module.exports = (plans, { DROP, BRICK, SLAB, street, setts, paving, promenade, 
   for (let q = 0, y = 2; y < 250; y += 3.3, q++) for (let x = -1 + (q % 2) * 2; x < 66; x += 4.1) {
     const px = x + (hash(q, x, 1) - .5) * 2.6, py = y + (hash(q, x, 2) - .5) * 2.0, r = off(ROAD, px, py), b = off(BOARDS, px, py), e = Math.min(py < 60 ? 99 : shoreX(py) - px, shoreY(px) - py), g = Math.hypot(px - GLADE[0], (py - GLADE[1]) * 1.1), v = 'abcd'[Math.floor(hash(q, x, 3) * 4)], k = hash(q, x, 4);
     if (py > 26 && py < 53 && px > 22) continue;                                                       // the street through the trees is kept in sight
-    if (px > 60 && py < 27) continue; if (px > 24 && py > 218) continue; if (r < 5.2 || b < 2.6 || e < 2.4 || g < GLADE[2]) continue;
+    if ((px > 60 && py < 27) || (px > 54.5 && py > 13.6 && py < 21)) continue; if (px > 24 && py > 218) continue; if (r < 5.2 || b < 2.6 || e < 2.4 || g < GLADE[2]) continue;
     if (e < 7) { if (k < .34) wood.push(I(['y_wspruce_coast_', 'y_fir_coast_', 'y_bspruce_coast_', 'y_birch_coast_'][Math.floor(hash(q, x, 5) * 4)] + 'ab'[v < 'c' ? 0 : 1], px, py)); else if (k < .72) wood.push(I(['l_bayberry_', 'l_rose_', 'l_juniper_', 'l_rose_'][Math.floor(hash(q, x, 5) * 4)] + 'ab'[v < 'c' ? 0 : 1], px, py)); continue; }
     if (k < .74) wood.push(I(WOODS[Math.floor(hash(Math.floor(x / 9), Math.floor(y / 11), 6) * 5 + hash(q, x, 7) * 2.99) % 7] + v, px, py)); else if (k < .9) wood.push(I(['l_fern_', 'l_bracken_', 'l_fern_', 'l_alder_'][Math.floor(hash(q, x, 8) * 4)] + 'ab'[v < 'c' ? 0 : 1], px, py));
   }
@@ -91,7 +93,7 @@ module.exports = (plans, { DROP, BRICK, SLAB, street, setts, paving, promenade, 
     I('s_picnic_table', 25.4, 124), I('s_picnic_table', 31.6, 131), I('p_bench_alma_hubert', 30.4, 122.2), I('p_by_girl', 27.4, 126.6), I('p_by_elder', 25, 129), I('p_tobin_wave', 28.4, 130.2), I('p_by_pair_b', 32.2, 126.4), I('l_daisy_a', 34, 121.4), I('l_daisy_b', 23.4, 119.6), I('s_bins', 35, 130),
     I('p_eileen_walk', 58.4, 65.6), I('p_elsi_walk', 47.4, 77.6), I('p_vey_walk', 41.4, 95.4), I('p_by_hoodie', 37.6, 113), I('p_by_suit', 35.4, 140), I('p_by_dress', 34.4, 141), I('p_nella_walk', 34.8, 163), I('p_by_visitor', 38.2, 188.4), I('p_by_visitor_two', 37.4, 187.6), I('s_bench', 41, 104), I('s_bench', 37, 147), I('s_bench', 38, 171), I('s_life_ring', 42.4, 98.4), ...[[59.6, 62.8], [46.6, 82.4], [40.4, 103], [37, 122], [35.6, 145.6], [36.4, 174], [41.2, 194]].map(([x, y]) => I('s_lamp_post', x, y)),
     // the fishing stand, looking down on the liner
-    I('s_bench', 36, 233.4), I('p_bench_eileen', 30, 234.6), I('p_dan_rod', 34.4, 244.2), I('p_sam_rod', 27.8, 247.8), I('p_by_captain', 38.6, 236), I('p_alban_fish', 31.6, 244), I('c_baskets', 33, 244.4), I('s_lamp_post', 33, 229.8), I('s_picnic_table', 24.6, 238), I('l_rose_a', 41.4, 238.6), I('l_bayberry_b', 20.6, 246), I('l_juniper_a', 14.6, 249.4), I('l_meadow_a', 37.6, 240.8), I('l_lupin_b', 27.4, 241.8), I('l_grass_a', 30.6, 239.6), I('l_daisy_a', 22.4, 242), I('y_wspruce_coast_a', 18, 247), I('y_fir_coast_b', 10.6, 248.6), I('y_birch_coast_a', 5, 249.6), I('l_juniper_b', 7.6, 251), I('l_rose_c', 42.6, 232.2), I('y_ash_b', 44, 215.6), I('y_ash_a', 38, 214.4), I('s_bus_shelter', 40.4, 231));
+    I('s_bench', 36, 233.4), I('p_bench_eileen', 30, 234.6), I('p_dan_rod', 34.4, 244.2), I('p_sam_rod', 27.8, 247.8), I('p_by_captain', 38.6, 236), I('p_alban_fish', 31.6, 244), I('c_baskets', 33, 244.4), I('s_lamp_post', 33, 229.8), I('s_picnic_table', 24.6, 238), I('l_rose_a', 41.4, 238.6), I('l_bayberry_a', 44.8, 240.2), I('l_rose_b', 62.4, 64.6), I('l_grass_a', 61.2, 65.6), I('l_alder_a', 58.6, 17.4), I('l_alder_b', 57.8, 15.6), I('l_bayberry_b', 20.6, 246), I('l_juniper_a', 14.6, 249.4), I('l_meadow_a', 37.6, 240.8), I('l_lupin_b', 27.4, 241.8), I('l_grass_a', 30.6, 239.6), I('l_daisy_a', 22.4, 242), I('y_wspruce_coast_a', 18, 247), I('y_fir_coast_b', 10.6, 248.6), I('y_birch_coast_a', 5, 249.6), I('l_juniper_b', 7.6, 251), I('l_rose_c', 38.4, 232.6), I('y_ash_b', 44, 215.6), I('y_ash_a', 38, 214.4), I('s_bus_shelter', 40.4, 231));
   out.items = out.items.filter(i => !i.skip);
 
   /* ---- BEHIND THE ROWS : what the sett lane backs on. Wood, then gardens, then the freight yard */
@@ -154,7 +156,7 @@ module.exports = (plans, { DROP, BRICK, SLAB, street, setts, paving, promenade, 
     fetch: (x, y) => .14 + .72 * Math.max(ss(230, 430, x) * ss(76, 150, y), ss(236, 262, y) * .8),
     floors: [...[0, 74, 148, 222, 296, 370, 444].map((x, k, a) => [x, 0, a[k + 1] || STEP, 67]), ...[STEP, 593, 667].map((x, k, a) => [x, 0, a[k + 1] || X.end, 81]), [0, 67, 68, 131], [0, 131, 50, 195], [0, 195, 50, 256], [50, 202, 108, 238], [108, 202, 166, 238], [166, 202, 225, 238]],
     waters: [...[36, 124, 212, 300, 388, 476].map((x, k, a) => [x, 66, a[k + 1] || STEP, 134]), ...[STEP, 593, 667].map((x, k, a) => [x, 80, a[k + 1] || X.end, 134]), ...[36, 124, 212, 300, 388, 476, 564, 652].map((x, k, a) => [x, 134, a[k + 1] || X.end, 203]), [0, 236, 111, H], [111, 236, 222, H], ...[222, 300, 388, 476, 564, 652].map((x, k, a) => [x, 203, a[k + 1] || X.end, H])],
-    dark: [.55, .6, .7],
+    dark: [.705, .763, .801],
     /* the mini regions. They tile the whole picture; every cut runs over open ground or water where it can */
     regions: { 'battery-wood': [0, 0, 64, 136], marinas: [64, 0, 268, 136], landing: [268, 0, 411, 136], 'fish-quay': [411, 0, 512, 136], 'long-quay': [512, 0, X.end, 136], 'passenger-mole': [0, 136, 240, H], fairway: [240, 136, 440, H], 'turning-basin': [440, 136, X.end, H] },
   });
