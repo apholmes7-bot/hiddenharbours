@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using HiddenHarbours.Art;
 using HiddenHarbours.Art.Editor;
+using HiddenHarbours.Core;
 using HiddenHarbours.World;
 using UnityEngine;
 
@@ -113,10 +114,18 @@ namespace HiddenHarbours.App.Editor
             {
                 var root = scene.RootNamed(group.Key);
                 var patch = new LayerPatch("VillageMoves", group.Key, root.FileId);
+                var ids = new IdAllocator(scene, new HashSet<long>());
                 foreach (var move in group)
                 {
                     var go = scene.ChildNamed(scene.TransformOf(root), move.Key);
                     var tr = scene.TransformOf(go);
+                    if (square && !scene.ComponentsOf(go).Any(c => c.IsScript(typeof(WakeClearance).FullName)))
+                    {
+                        long marker = ids.Next(group.Key + "/" + move.Key + "/WakeClearance");
+                        patch.Add(MonoBehaviourYaml(marker,go.FileId,new EditorVillageLightAssets().ScriptFor(typeof(WakeClearance)),
+                            Array.Empty<string>()),move.Key + " wake marker");
+                        patch.Edit(go,WithComponentListed(go.Text,marker),move.Key + " wake marker");
+                    }
                     var fp = move.Footprint;
                     if (fp.Centre != Vector2.zero) throw new Refusal("Moved room geometry must be local to its building.");
                     patch.Edit(tr, SetField(tr.Text, "m_LocalPosition", Vec3Yaml(move.Position.x, move.Position.y, 0)), move.Key + " site");
