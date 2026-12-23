@@ -31,7 +31,7 @@ namespace HiddenHarbours.App.Editor
             // The current palette has shingle, dirt and the stone path. Retain the requested
             // surface keys in the plan so a more specific palette takes priority.
             int gravel = Slot("gravel","path"), dirt = Slot("dirt","dirt");
-            int flag = Slot("flag","path"), cobble = Slot("cobble","shingle");
+            int flag = Slot("flag","path"), cobble = Slot("cobble","path");
             for (int r=0;r<grid.H;r++)
             for (int c=0;c<grid.W;c++)
             {
@@ -56,10 +56,8 @@ namespace HiddenHarbours.App.Editor
                 }
                 if (VillageGeometry.Contains(heart,p))
                 {
-                    // Existing shingle alone reads as a black beach. Wear the stone down
-                    // into the same light path aggregate used on the adjoining street.
                     zone[i] = (byte)cobble;
-                    weight[i] = cobble == TerrainPlanZones.IndexOf("shingle") ? .74 : 0;
+                    weight[i] = 0;
                 }
             }
             return TerrainPlanMaps.Splat(grid,zone,weight);

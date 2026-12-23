@@ -43,7 +43,7 @@ namespace HiddenHarbours.App.Editor
         {
             var kit = YardKit.Load();
             if (!YardCatalog.HasMeasuredBearings(kit)) throw new Refusal("Yard boundary bearings are not baked.");
-            return StPetersYards.Yards.Where(y => StPetersVillageYards.TryKey(y.Name, out _))
+            return StPetersYards.Yards.Where(y => StPetersVillageYards.TryKey(y.Name, out _) && !HomesteadYardNames.Contains(y.Name))
                 .Select(y => new VillageYard { Yard = y, Plan = YardDressing.PlanOne(y, kit) }).ToArray();
         }
 

@@ -103,7 +103,8 @@ namespace HiddenHarbours.App.Editor
                 ["RoseMacIsaac"] = HallSquarePlan.At(HallSquarePlan.Stations.Single(station =>
                     station.Get("id").Text == "saltbox_dooryard"))
             }).Apply(scene);
-            return SquareRoutes(scene).Apply(scene);
+            scene = SquareRoutes(scene).Apply(scene);
+            return PlanFamiliesVillagers(scene, new EditorTavernKeeperAssets()).Apply(scene);
         }
 
         static LayerPatch StandSquare(SceneYaml scene, HallSquarePlan plan)
@@ -131,6 +132,8 @@ namespace HiddenHarbours.App.Editor
             var lightBinder = scripts.ScriptFor(typeof(SpriteLightBinder));
 
             var seasonal = scripts.ScriptFor(typeof(VillageSeasonSprite));
+            AcadianTreeCatalog.Placement tree = default;
+            float treeScale = 1;
             void Stand(string key, Vector2 at, Sprite sprite, float sortY, params Vector4[] blocks)
             {
                 if (!sprite) throw new Refusal("Missing " + key);
@@ -140,8 +143,34 @@ namespace HiddenHarbours.App.Editor
                 children.Add(tr);
                 int order = YSortSprite.OrderFor(sortY,SortingBands.DecorBase,SortingBands.OrdersPerMetre,
                     SortingBands.DecorFloor,SortingBands.DecorCeiling);
-                wanted.Add(Want(TransformYaml(tr,go,at,new List<long>(),transform),key,"Transform"));
+                string placement = TransformYaml(tr,go,at,new List<long>(),transform);
                 var material = assets.Material;
+                if (tree.IsValid)
+                {
+                    placement = SetField(placement,"m_LocalScale",Vec3Yaml(treeScale,treeScale,1));
+                    material = Asset(AcadianTreeCatalog.LoadMaterial());
+                    var maps = AcadianTreeCatalog.LoadWindMaps(tree);
+                    var (mask, normal) = AcadianTreeCatalog.LoadLightSheets(tree);
+                    var data = new[] {
+                        "  _trunkAnchor: " + F(tree.Entry.trunkAnchor),
+                        "  _lightMask: " + Asset(mask).Yaml, "  _lightNormal: " + Asset(normal).Yaml,
+                        "  _windMaps:", "    Wind: " + Asset(maps.Wind).Yaml, "    Phase: " + Asset(maps.Phase).Yaml,
+                        "    Snow: " + Asset(maps.Snow).Yaml, "    Palette: " + Asset(maps.Palette).Yaml,
+                        "    BendPx: " + F(maps.BendPx), "    LimbPx: " + F(maps.LimbPx),
+                        "    Bob: " + F(maps.Bob), "    Flutter: " + F(maps.Flutter),
+                        "    ShimmerCalm: " + F(maps.ShimmerCalm), "    Conifer: " + (maps.Conifer ? "1" : "0"),
+                        "    PaletteRow: " + Int(maps.PaletteRow), "    CellW: " + Int(maps.CellW),
+                        "    CellH: " + Int(maps.CellH), "    SheetW: " + Int(maps.SheetW), "    SheetH: " + Int(maps.SheetH)
+                    };
+                    long state = Next(key,"TreeTrunkAnchor"), reflection = Next(key,"ReflectiveObject");
+                    parts.Add(state);
+                    parts.Add(reflection);
+                    wanted.Add(Want(MonoBehaviourYaml(state,go,scripts.ScriptFor(typeof(TreeTrunkAnchor)),
+                        data),key,"TreeTrunkAnchor"));
+                    wanted.Add(Want(MonoBehaviourYaml(reflection,go,scripts.ScriptFor(typeof(ReflectiveObject)),
+                        Array.Empty<string>()),key,"ReflectiveObject"));
+                }
+                wanted.Add(Want(placement,key,"Transform"));
                 if (plan.Sheets.TryGetValue(sprite.name, out var info) && info.building)
                 {
                     material = lit;
@@ -189,6 +218,7 @@ namespace HiddenHarbours.App.Editor
                     parts.Add(shade);
                     wanted.Add(Want(MonoBehaviourYaml(shade,go,shadow,new[] {
                         "  _sortingOffset: -1", "  _pixelSnap: 1", "  _pixelsPerUnit: 32", "  _castsGroundContact: 0",
+                        "  _castsTrunkFoot: " + (tree.IsValid ? "1" : "0"),
                         "  _footOffset: 0", "  _fallbackHour: 10", "  _refreshHz: 10", "  _profile: {fileID: 0}"
                     }),key,"SpriteShadow"));
                     foreach (var block in blocks)
@@ -270,6 +300,39 @@ namespace HiddenHarbours.App.Editor
             Edge("south",wallLine[0],wallLine[1],new[]{"Yard_lowWall_run1_d4","Yard_lowWall_run2_d4","Yard_lowWall_run3_d4","Yard_lowWall_run4_d4"});
             Edge("east",wallLine[1],wallLine[2],new[]{"Yard_lowWall_run1_d2"});
             Edge("rope",ropeLine[0],ropeLine[1],new[]{"Yard_ropeEdge_d2"});
+            var kit = YardKit.Load();
+            var panel = kit.Find("postRail");
+            int facing = YardCatalog.FacingFor(kit,YardCatalog.BearingOf(Vector2.up));
+            var fence = YardCatalog.LoadFacing(YardCatalog.Find(kit,panel.key),facing);
+            int section = 0;
+            foreach (var run in plan.Row("fences","fence_green").Get("runs").Items)
+            {
+                var line = Line(run);
+                float length = Vector2.Distance(line[0],line[1]);
+                int count = Mathf.CeilToInt(length/panel.footprintWidthMetres);
+                float half = length/count/2, depth = YardPlan.FenceThicknessMetres/2;
+                for (int i=0;i<count;i++)
+                {
+                    var p = Vector2.Lerp(line[0],line[1],(i+.5f)/count);
+                    Stand("green_rail_" + section++,p,fence,p.y,new Vector4(-half,-depth,half,depth));
+                }
+            }
+
+            // Match the island woods' material and seasonal maps. Use pass six species sizes for poles.
+            var grove = AcadianTreeCatalog.Scan();
+            // Yard habits belong to the next tree pass and their sites stay reserved.
+            foreach (var row in plan.Rows("trees").Where(r => !r.Has("habit")))
+            {
+                var def = AssetDatabase.LoadAssetAtPath<TreeSpeciesDef>(
+                    TreeKit6Catalog.DefsFolder + "/" + row.Get("species").Text + ".asset");
+                tree = grove.Single(x => x.Species == def.SpeciesKey && x.Season == "summer" && x.Entry.stage == "mature");
+                var mature = def.Stage("mature");
+                treeScale = def.Stage(row.Get("stage").Text).Size / mature.Size;
+                float radius = mature.TrunkRadiusM;
+                var p = HallSquarePlan.At(row);
+                Stand(row.Get("id").Text,p,AcadianTreeCatalog.LoadVariant(tree,row.Get("variant").Int("variant")),p.y,
+                    new Vector4(-radius,-radius,radius,radius));
+            }
             long clearance = Next("", "WakeClearance");
             wanted.Add(Want(MonoBehaviourYaml(clearance,parent,scripts.ScriptFor(typeof(WakeClearance)),Array.Empty<string>()),SquareRoot,"WakeClearance"));
             wanted.Insert(0,Want(GameObjectYaml(parent,SquareRoot,new[]{transform,clearance}),SquareRoot,"GameObject"));
