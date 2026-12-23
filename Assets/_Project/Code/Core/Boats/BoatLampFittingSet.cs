@@ -101,6 +101,8 @@ namespace HiddenHarbours.Core
         {
             public string HullId;
             public SidelightMount Mount;
+            [Tooltip("All added lanterns and navigation lights are on the roof or its mast. Lift them with the cutaway.")]
+            public bool LiftWithRoof;
             [TextArea(1, 3)] public string Reason;
         }
 
@@ -109,6 +111,14 @@ namespace HiddenHarbours.Core
 
         [Tooltip("The mount a hull not listed in Mount Choices takes.")]
         public SidelightMount DefaultMount = SidelightMount.Hull;
+
+        public bool LiftsWithRoof(string hullId)
+        {
+            if (MountChoices != null)
+                foreach (var choice in MountChoices)
+                    if (choice.HullId == hullId) return choice.LiftWithRoof;
+            return false;
+        }
 
         /// <summary>The mount chosen for this hull's sidelights.</summary>
         public SidelightMount MountFor(string hullId)

@@ -39,9 +39,11 @@ MonoBehaviour:
   MountChoices:
   - HullId: hullmesh.lobster_carrier_iso
     Mount: 3
+    LiftWithRoof: 1
     Reason: Screened sidelights stand at the wheelhouse roof edges.
   - HullId: hullmesh.mussel_boat_iso
     Mount: 3
+    LiftWithRoof: 1
     Reason: Both light housings are drawn on the wheelhouse sides.
   - HullId: hullmesh.cape_islander_iso
     Mount: 0

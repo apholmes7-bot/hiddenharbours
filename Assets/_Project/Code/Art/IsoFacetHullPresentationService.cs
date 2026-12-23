@@ -78,13 +78,17 @@ namespace HiddenHarbours.Art
         /// </summary>
         void MakeLampFittings(GameObject host, HullMeshDef def)
         {
-            HullPropMeshDef fittings = HullLampFittings.DefFor(def, BoatLampFittingSet.Current);
+            var set = BoatLampFittingSet.Current;
+            var lamps = host.GetComponent<BoatLamps>();
+            HullPropMeshDef fittings = HullLampFittings.DefFor(def, set);
             if (fittings == null || !fittings.IsUsable())
             {
+                if (lamps != null) lamps.SetRoofFittings(null);
                 DetachProp(host, HullLampFittings.Slot);
                 return;
             }
-            AttachProp(host, fittings, HullLampFittings.Slot);
+            var prop = AttachProp(host, fittings, HullLampFittings.Slot);
+            if (lamps != null) lamps.SetRoofFittings(set.LiftsWithRoof(def.Id) ? prop as IsoFacetPropRenderer : null);
         }
 
         static void MakeShadowCasting(GameObject host)
@@ -298,7 +302,7 @@ namespace HiddenHarbours.Art
             // art was baked, so it does not spring from her middle through a turn. A def that never had
             // a stern measured passes 0 and keeps the shipped anchor.
             if (def != null)
-                injector.ConfigureStern(def.WakeSternOffsetMeters, def.ElevationDeg);
+                injector.ConfigureStern(def.WakeSternOffsetMeters, def.ElevationDeg, def.WakeRequiresGroundMotion);
         }
 
         /// <summary>
