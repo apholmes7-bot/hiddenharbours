@@ -28,6 +28,12 @@ namespace HiddenHarbours.Boats
         [Tooltip("The hull she is. Her picture, length, beam and draught all come from this.")]
         public BoatHullDef Hull;
 
+        [Tooltip("Optional picture in the original hull frame while she lies on shore.")]
+        public BoatVisualDef BeachedVisual;
+
+        [Tooltip("Under head height, region axes about Position at the authored heel and bearing.")]
+        public Vector2[] SolidOutline = System.Array.Empty<Vector2>();
+
         [Tooltip("Her paint as she lies now (rust, bare plate). Empty = the hull's own paint as shipped.")]
         public HullPaintSchemeDef Paint;
 

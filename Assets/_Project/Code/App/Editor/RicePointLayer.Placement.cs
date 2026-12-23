@@ -22,6 +22,9 @@ namespace HiddenHarbours.App.Editor
             var root = Child(scene.GetRootGameObjects().Single(o => o.name == "LandRegion").transform,
                 Root, Vector2.zero).transform;
             Place(root, "Harbour", "wharf");
+            if (!File.Exists(MeshPath)) BakeWreck();
+            RicePointWrecks.Ensure(scene, plan);
+            Place(root, "Shore", "beached_trawler");
             Place(root, "Harbour", "harbour_works");
             Place(root, "Landing", "fish_landing");
             Place(root, "Road", "road_in");
@@ -116,6 +119,8 @@ namespace HiddenHarbours.App.Editor
                 case "mailbox": case "clothesline": case "picketFence":
                     path = "NineMileCreek/Shore/NmcShore_" + p.Piece + "_1"; break;
                 case "vegRows": path = "Yard/Yard_vegRows"; break;
+                case "NetFloat": case "RopeScrap": case "Driftwood":
+                    path = "Shore/FindsIso/" + p.Piece + "_dry"; break;
                 case "standpipe": path = "Utility/standpipe"; break;
                 case "pump_sSingle_diesel": path = "FuelStorage/Iso/" + p.Piece; break;
                 case "netFrame": case "netReel": case "woodStack": case "bench":

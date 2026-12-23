@@ -81,7 +81,7 @@ namespace HiddenHarbours.App.Editor
                 if (info.Get("key").Text != key) throw new InvalidDataException(key);
                 pieces.Add(key, new Piece {
                     Day = Checked(dir, spec, "file"),
-                    Glass = string.IsNullOrEmpty(spec.Get("night").Text) ? null : Checked(dir, spec, "night"),
+                    Glass = spec.Get("night")?.Kind != Json.Of.String ? null : Checked(dir, spec, "night"),
                     Info = info
                 });
             }

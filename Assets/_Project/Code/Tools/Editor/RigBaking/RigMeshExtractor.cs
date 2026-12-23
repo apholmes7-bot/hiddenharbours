@@ -2073,7 +2073,15 @@ namespace HiddenHarbours.Tools.RigBaking
             if (prop != null) InstallAddOns(host, prop.PrerequisiteRigKeys);
 
             // ---- pass 1: run the rig UNMODIFIED and see what it already gives us -------------
+            // The derelict supplies new faces and ramps in the parent trawler's frame.
+            // Its own render() is a fixed beach view. Probe azimuth on the parent compass.
+            if (g == "RptWreck")
+                host.Execute(File.ReadAllText(Path.Combine(RigCatalog.RepoRoot, "docs/art/rigs/sternTrawlerIsoRig.js")));
             host.Execute(source);
+            if (g == "RptWreck")
+                host.Execute(@"(function(t) {
+                    for (var k of ['W','H','PX','pivot','defaultElev','KEY','render']) RptWreck[k] = t[k];
+                })(SternTrawlerIso.byId('stern_trawler'));");
             if (!host.EvaluateBool($"typeof {g} === 'object' && {g} !== null"))
                 throw new InvalidOperationException(
                     $"Rig '{scriptPath}' ran but did not install globalThis.{g}. Either the global " +
