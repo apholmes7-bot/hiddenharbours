@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "cormorantIsoRig.js",
   "exportSymbol": "CormorantIso",
-  "derivedFromRigSha256": "a8f94c19fecbf501df6fe0e3e499fdba55270cd4b4a669c1a01ea87e051adea4",
+  "derivedFromRigSha256": "8682f847e6aa99a454cfda1772f200c47d22dd4fe9f3ed70fa418521bc7ead2f",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",
@@ -61,7 +61,17 @@
       "loop": true,
       "note": "low and straight, neck out, quick even beats; never wheels or soars",
       "surface": "air",
-      "gull_fallback": "fly"
+      "gull_fallback": "fly",
+      "baked_z": [
+        0.017,
+        0.002,
+        -0.015,
+        -0.027,
+        -0.018,
+        0,
+        0.024,
+        0.03
+      ]
     },
     "glide": {
       "frames": 2,
@@ -75,7 +85,11 @@
       "loop": true,
       "note": "a short flat glide on the way in",
       "surface": "air",
-      "gull_fallback": "glide"
+      "gull_fallback": "glide",
+      "baked_z": [
+        0,
+        0.004
+      ]
     },
     "dive": {
       "frames": 5,
@@ -92,7 +106,14 @@
       "ring_frame": 4,
       "note": "from floating: a small leap, bill first, tail last. The bird is then hidden for UNDER.spell_s and moved; surface plays there. f4: the water closes over the tail; ring from splashRig.js at the pivot",
       "surface": "water",
-      "gull_fallback": "peck"
+      "gull_fallback": "peck",
+      "baked_z": [
+        0,
+        0.05,
+        0.03,
+        -0.06,
+        -0.165
+      ]
     },
     "surface": {
       "frames": 4,
@@ -109,7 +130,13 @@
       "ring_frame": 0,
       "note": "neck first, like a stick, then the back; ring at f0",
       "surface": "water",
-      "gull_fallback": "float"
+      "gull_fallback": "float",
+      "baked_z": [
+        -0.215,
+        -0.12,
+        -0.05,
+        -0.008
+      ]
     },
     "splash": {
       "frames": 4,
@@ -126,7 +153,13 @@
       "ring_frame": 1,
       "note": "water landing: feet first, skis, settles; burst from splashRig.js at f1",
       "surface": "water",
-      "gull_fallback": "splash"
+      "gull_fallback": "splash",
+      "baked_z": [
+        0.24,
+        0.1,
+        0,
+        -0.008
+      ]
     },
     "float": {
       "frames": 4,
@@ -140,7 +173,13 @@
       "loop": true,
       "note": "swims low, only back and neck out, bill tilted up; looks about",
       "surface": "water",
-      "gull_fallback": "float"
+      "gull_fallback": "float",
+      "baked_z": [
+        -0.008,
+        -0.002,
+        -0.008,
+        -0.014
+      ]
     },
     "patter": {
       "frames": 4,
@@ -160,7 +199,13 @@
       "ring_frame": 0,
       "note": "the run along the water: wings beat twice a cycle, a foot strikes on f0 (left) and f2 (right); smallest burst at each",
       "surface": "water",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.15,
+        0.168,
+        0.15,
+        0.168
+      ]
     },
     "land": {
       "frames": 7,
@@ -176,7 +221,16 @@
       "travel": 0.6,
       "note": "reach, two back-beats, touch at f4, fold, shake",
       "surface": "ground",
-      "gull_fallback": "land"
+      "gull_fallback": "land",
+      "baked_z": [
+        0.62,
+        0.52,
+        0.42,
+        0.31,
+        0.215,
+        0.232,
+        0.223
+      ]
     },
     "stand": {
       "frames": 4,
@@ -190,7 +244,13 @@
       "loop": true,
       "note": "upright, propped on its tail; looks slowly about",
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.232,
+        0.232,
+        0.232,
+        0.232
+      ]
     },
     "dry": {
       "frames": 5,
@@ -208,7 +268,14 @@
       ],
       "note": "THE PICTURE: wings hung out, slow fanning; from stand and perch only",
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.232,
+        0.232,
+        0.232,
+        0.232,
+        0.232
+      ]
     },
     "perch": {
       "frames": 3,
@@ -222,7 +289,12 @@
       "loop": true,
       "note": "the pivot is the perch top (pile, buoy, ledge lip)",
       "surface": "perch",
-      "gull_fallback": "perch"
+      "gull_fallback": "perch",
+      "baked_z": [
+        0.232,
+        0.232,
+        0.232
+      ]
     },
     "takeoff": {
       "frames": 4,
@@ -238,7 +310,13 @@
       "travel": 1.3,
       "note": "the calm lift from rock or perch: leans, opens, one deep beat, away low",
       "surface": "ground",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.195,
+        0.245,
+        0.37,
+        0.5
+      ]
     },
     "walk": {
       "frames": 8,
@@ -252,7 +330,17 @@
       "loop": true,
       "note": "an upright waddle, rolling from foot to foot",
       "surface": "ground",
-      "gull_fallback": "walk"
+      "gull_fallback": "walk",
+      "baked_z": [
+        0.223,
+        0.229,
+        0.235,
+        0.229,
+        0.223,
+        0.229,
+        0.235,
+        0.229
+      ]
     },
     "alert": {
       "frames": 2,
@@ -266,7 +354,11 @@
       "loop": true,
       "note": "the warning: neck straight up, thin, bill level",
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.225,
+        0.225
+      ]
     },
     "crouch": {
       "frames": 1,
@@ -281,7 +373,10 @@
       "next": "alarm",
       "note": "leans out and loosens the wings: it is about to go",
       "surface": "ground",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.19
+      ]
     },
     "alarm": {
       "frames": 3,
@@ -297,7 +392,12 @@
       "travel": 0.9,
       "note": "the alarm take-off from rock or perch: steeper and quicker than takeoff",
       "surface": "ground",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.24,
+        0.38,
+        0.52
+      ]
     },
     "settle": {
       "frames": 3,
@@ -312,7 +412,12 @@
       "next": "stand",
       "note": "the scare is over: the neck sinks, the feathers shake down",
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.232,
+        0.232,
+        0.232
+      ]
     },
     "preen": {
       "frames": 4,
@@ -330,7 +435,13 @@
       ],
       "note": "on dry ground: bill into the breast, then under the wing",
       "surface": "ground",
-      "gull_fallback": "preen"
+      "gull_fallback": "preen",
+      "baked_z": [
+        0.232,
+        0.232,
+        0.232,
+        0.232
+      ]
     },
     "gulp": {
       "frames": 4,
@@ -345,7 +456,13 @@
       "next": "float",
       "note": "after a good dive: the fish across the bill (f0, f1), bill up and down it goes",
       "surface": "water",
-      "gull_fallback": "peck"
+      "gull_fallback": "peck",
+      "baked_z": [
+        -0.008,
+        -0.008,
+        -0.008,
+        -0.008
+      ]
     },
     "shake": {
       "frames": 3,
@@ -363,7 +480,12 @@
       ],
       "note": "half-open wings shaken before and after drying",
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.232,
+        0.232,
+        0.232
+      ]
     },
     "alert_float": {
       "frames": 1,
@@ -377,7 +499,10 @@
       "loop": true,
       "note": "the warning on the water: neck straight up, body sunk lower; then it dives or patters",
       "surface": "water",
-      "gull_fallback": "float"
+      "gull_fallback": "float",
+      "baked_z": [
+        -0.045
+      ]
     },
     "sleep": {
       "frames": 1,
@@ -391,7 +516,10 @@
       "loop": true,
       "note": "night: neck down, bill laid back over the shoulder",
       "surface": "ground",
-      "gull_fallback": "perch"
+      "gull_fallback": "perch",
+      "baked_z": [
+        0.225
+      ]
     }
   },
   "TRANSITIONS": [

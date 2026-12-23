@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "blackduckIsoRig.js",
   "exportSymbol": "BlackDuckIso",
-  "derivedFromRigSha256": "db828f2cb111127bbb8ee269bb9cace45d3139dcf5f8bcc171895fb0082de1f8",
+  "derivedFromRigSha256": "93add5eaf80bcf6e7e40c10cac17a7b9c98dc2d6e0b61ed12d7b5099b2676429",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",
@@ -56,7 +56,17 @@
       "loop": true,
       "note": "fast shallow beats, neck out; the white under the wing flashes on every upstroke",
       "surface": "air",
-      "gull_fallback": "fly"
+      "gull_fallback": "fly",
+      "baked_z": [
+        0.012,
+        0.001,
+        -0.011,
+        -0.02,
+        -0.013,
+        0,
+        0.018,
+        0.022
+      ]
     },
     "glide": {
       "frames": 2,
@@ -70,7 +80,11 @@
       "loop": true,
       "note": "wings cupped, on the way down",
       "surface": "air",
-      "gull_fallback": "glide"
+      "gull_fallback": "glide",
+      "baked_z": [
+        0,
+        0
+      ]
     },
     "splash": {
       "frames": 5,
@@ -87,7 +101,14 @@
       "ring_frame": 2,
       "note": "water landing: back-beats, feet out as skis, settles, tail shake; burst at f2",
       "surface": "water",
-      "gull_fallback": "splash"
+      "gull_fallback": "splash",
+      "baked_z": [
+        0.32,
+        0.21,
+        0.09,
+        0.035,
+        0.03
+      ]
     },
     "float": {
       "frames": 4,
@@ -101,7 +122,13 @@
       "loop": true,
       "note": "swims high, tail clear of the water; looks about",
       "surface": "water",
-      "gull_fallback": "float"
+      "gull_fallback": "float",
+      "baked_z": [
+        0.03,
+        0.034,
+        0.03,
+        0.026
+      ]
     },
     "land": {
       "frames": 6,
@@ -116,7 +143,15 @@
       "next": "stand",
       "travel": 0.6,
       "surface": "ground",
-      "gull_fallback": "land"
+      "gull_fallback": "land",
+      "baked_z": [
+        0.5,
+        0.4,
+        0.3,
+        0.215,
+        0.158,
+        0.165
+      ]
     },
     "stand": {
       "frames": 3,
@@ -129,7 +164,12 @@
       ],
       "loop": true,
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.165,
+        0.165,
+        0.165
+      ]
     },
     "walk": {
       "frames": 8,
@@ -143,7 +183,17 @@
       "loop": true,
       "note": "a rolling waddle",
       "surface": "ground",
-      "gull_fallback": "walk"
+      "gull_fallback": "walk",
+      "baked_z": [
+        0.159,
+        0.165,
+        0.171,
+        0.165,
+        0.159,
+        0.165,
+        0.171,
+        0.165
+      ]
     },
     "takeoff": {
       "frames": 4,
@@ -160,7 +210,13 @@
       "ring_frame": 0,
       "note": "the calm lift, from water or ground: a spring straight up, no run",
       "surface": "water",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.075,
+        0.215,
+        0.33,
+        0.45
+      ]
     },
     "dabble": {
       "frames": 4,
@@ -178,7 +234,13 @@
       ],
       "note": "bill along the water, sifting",
       "surface": "water",
-      "gull_fallback": "peck"
+      "gull_fallback": "peck",
+      "baked_z": [
+        0.03,
+        0.03,
+        0.03,
+        0.03
+      ]
     },
     "tipup": {
       "frames": 8,
@@ -198,7 +260,17 @@
       "ring_frame": 1,
       "note": "THE PICTURE: tips up, tail in the air, feet paddling, for as long as f2 to f6 are held; ring at f1",
       "surface": "water",
-      "gull_fallback": "peck"
+      "gull_fallback": "peck",
+      "baked_z": [
+        0.03,
+        0.03,
+        0.03,
+        0.04,
+        0.03,
+        0.042,
+        0.034,
+        0.03
+      ]
     },
     "preen_float": {
       "frames": 3,
@@ -215,7 +287,12 @@
         8
       ],
       "surface": "water",
-      "gull_fallback": "preen"
+      "gull_fallback": "preen",
+      "baked_z": [
+        0.03,
+        0.03,
+        0.03
+      ]
     },
     "preen": {
       "frames": 3,
@@ -232,7 +309,12 @@
         8
       ],
       "surface": "ground",
-      "gull_fallback": "preen"
+      "gull_fallback": "preen",
+      "baked_z": [
+        0.165,
+        0.165,
+        0.165
+      ]
     },
     "stretch": {
       "frames": 3,
@@ -247,7 +329,12 @@
       "next": "float",
       "note": "rises on the water and flaps once",
       "surface": "water",
-      "gull_fallback": "float"
+      "gull_fallback": "float",
+      "baked_z": [
+        0.075,
+        0.085,
+        0.03
+      ]
     },
     "sleep_float": {
       "frames": 1,
@@ -260,7 +347,10 @@
       ],
       "loop": true,
       "surface": "water",
-      "gull_fallback": "float"
+      "gull_fallback": "float",
+      "baked_z": [
+        0.03
+      ]
     },
     "sleep": {
       "frames": 1,
@@ -274,7 +364,10 @@
       "loop": true,
       "note": "down on the bank, bill in the back",
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.08
+      ]
     },
     "alert_float": {
       "frames": 1,
@@ -288,7 +381,10 @@
       "loop": true,
       "note": "the warning: neck straight up",
       "surface": "water",
-      "gull_fallback": "float"
+      "gull_fallback": "float",
+      "baked_z": [
+        0.03
+      ]
     },
     "alert": {
       "frames": 1,
@@ -301,7 +397,10 @@
       ],
       "loop": true,
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.165
+      ]
     },
     "crouch": {
       "frames": 1,
@@ -316,7 +415,10 @@
       "next": "alarm",
       "note": "on the ground; on the water the neck sinks with alert_float, then alarm",
       "surface": "ground",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.125
+      ]
     },
     "alarm": {
       "frames": 3,
@@ -333,7 +435,12 @@
       "ring_frame": 0,
       "note": "the alarm take-off, from water or ground: straight up, steeper and quicker",
       "surface": "water",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.125,
+        0.27,
+        0.41
+      ]
     },
     "settle": {
       "frames": 2,
@@ -347,7 +454,11 @@
       "loop": false,
       "next": "float",
       "surface": "water",
-      "gull_fallback": "float"
+      "gull_fallback": "float",
+      "baked_z": [
+        0.03,
+        0.03
+      ]
     }
   },
   "TRANSITIONS": [

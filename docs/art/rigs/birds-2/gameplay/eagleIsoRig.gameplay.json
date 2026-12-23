@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "eagleIsoRig.js",
   "exportSymbol": "EagleIso",
-  "derivedFromRigSha256": "69f8281cbeea745172eed44528d366ad594eac7bdf70de6aac1b5bdda5c5876a",
+  "derivedFromRigSha256": "e09ef3da9c4a1c40af929c7b8b127cf9b3939a15d3522b013cf67e12f21b87cf",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",
@@ -55,7 +55,17 @@
       "loop": true,
       "note": "slow, deep, heavy beats",
       "surface": "air",
-      "gull_fallback": "fly"
+      "gull_fallback": "fly",
+      "baked_z": [
+        0.078,
+        0.053,
+        0.025,
+        0.005,
+        0.02,
+        0.05,
+        0.09,
+        0.1
+      ]
     },
     "glide": {
       "frames": 2,
@@ -69,7 +79,11 @@
       "loop": true,
       "note": "flat as a plank: also its soaring",
       "surface": "air",
-      "gull_fallback": "glide"
+      "gull_fallback": "glide",
+      "baked_z": [
+        0.05,
+        0.05
+      ]
     },
     "perch": {
       "frames": 4,
@@ -83,7 +97,13 @@
       "loop": true,
       "note": "on its bough, upright, turning its head",
       "surface": "perch",
-      "gull_fallback": "perch"
+      "gull_fallback": "perch",
+      "baked_z": [
+        0.296,
+        0.296,
+        0.296,
+        0.296
+      ]
     },
     "look_down": {
       "frames": 3,
@@ -101,7 +121,12 @@
       ],
       "note": "THE PICTURE: leans out and looks straight down",
       "surface": "perch",
-      "gull_fallback": "perch"
+      "gull_fallback": "perch",
+      "baked_z": [
+        0.296,
+        0.296,
+        0.296
+      ]
     },
     "preen": {
       "frames": 3,
@@ -118,7 +143,12 @@
         9
       ],
       "surface": "perch",
-      "gull_fallback": "preen"
+      "gull_fallback": "preen",
+      "baked_z": [
+        0.296,
+        0.296,
+        0.296
+      ]
     },
     "call": {
       "frames": 3,
@@ -133,7 +163,12 @@
       "next": "perch",
       "note": "head thrown up, a thin chatter",
       "surface": "perch",
-      "gull_fallback": "perch"
+      "gull_fallback": "perch",
+      "baked_z": [
+        0.296,
+        0.296,
+        0.296
+      ]
     },
     "stretch": {
       "frames": 2,
@@ -148,7 +183,11 @@
       "next": "perch",
       "note": "one wing opened along the tail and folded",
       "surface": "perch",
-      "gull_fallback": "perch"
+      "gull_fallback": "perch",
+      "baked_z": [
+        0.296,
+        0.296
+      ]
     },
     "launch": {
       "frames": 4,
@@ -164,7 +203,13 @@
       "travel": 1.8,
       "note": "the calm start: tips forward off the bough, opens, two strokes; it falls a little before it climbs",
       "surface": "perch",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.265,
+        0.27,
+        0.3,
+        0.38
+      ]
     },
     "snatch": {
       "frames": 5,
@@ -181,7 +226,14 @@
       "ring_frame": 2,
       "note": "never a plunge: skims in with the feet swung forward, one grab at the surface at f2 (burst there), and labours up",
       "surface": "water",
-      "gull_fallback": "dive"
+      "gull_fallback": "dive",
+      "baked_z": [
+        0.48,
+        0.36,
+        0.27,
+        0.4,
+        0.48
+      ]
     },
     "carry": {
       "frames": 8,
@@ -195,7 +247,17 @@
       "loop": true,
       "note": "fly with the feet down, holding something; the fish is not drawn",
       "surface": "air",
-      "gull_fallback": "fly"
+      "gull_fallback": "fly",
+      "baked_z": [
+        0.078,
+        0.053,
+        0.025,
+        0.005,
+        0.02,
+        0.05,
+        0.09,
+        0.1
+      ]
     },
     "land": {
       "frames": 6,
@@ -211,7 +273,15 @@
       "travel": 0.8,
       "note": "swings up to the bough from below, two back-beats, grips at f4",
       "surface": "perch",
-      "gull_fallback": "land"
+      "gull_fallback": "land",
+      "baked_z": [
+        0.44,
+        0.43,
+        0.41,
+        0.38,
+        0.285,
+        0.296
+      ]
     },
     "alert": {
       "frames": 1,
@@ -225,7 +295,10 @@
       "loop": true,
       "note": "the warning: tall and thin, staring",
       "surface": "perch",
-      "gull_fallback": "perch"
+      "gull_fallback": "perch",
+      "baked_z": [
+        0.296
+      ]
     },
     "crouch": {
       "frames": 1,
@@ -239,7 +312,10 @@
       "loop": false,
       "next": "alarm",
       "surface": "perch",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.255
+      ]
     },
     "alarm": {
       "frames": 3,
@@ -254,7 +330,12 @@
       "next": "fly",
       "travel": 1.2,
       "surface": "perch",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.37,
+        0.48,
+        0.6
+      ]
     },
     "settle": {
       "frames": 2,
@@ -268,7 +349,11 @@
       "loop": false,
       "next": "perch",
       "surface": "perch",
-      "gull_fallback": "perch"
+      "gull_fallback": "perch",
+      "baked_z": [
+        0.296,
+        0.296
+      ]
     },
     "sleep": {
       "frames": 1,
@@ -281,7 +366,10 @@
       ],
       "loop": true,
       "surface": "perch",
-      "gull_fallback": "perch"
+      "gull_fallback": "perch",
+      "baked_z": [
+        0.296
+      ]
     }
   },
   "TRANSITIONS": [

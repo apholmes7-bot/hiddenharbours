@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "heronIsoRig.js",
   "exportSymbol": "HeronIso",
-  "derivedFromRigSha256": "7a976b1405b5688b47bd13d7b5bf16a6c46a4f36308c716ef44e0b4802464760",
+  "derivedFromRigSha256": "43e1a52f36631746008c49b86f84ffc0c5434ad9852408c4fe27c2ae979f1bb9",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",
@@ -55,7 +55,17 @@
       "loop": true,
       "note": "slow deep beats, neck folded, legs straight out behind; alone and in a straight line",
       "surface": "air",
-      "gull_fallback": "fly"
+      "gull_fallback": "fly",
+      "baked_z": [
+        0.115,
+        0.092,
+        0.068,
+        0.049,
+        0.063,
+        0.09,
+        0.126,
+        0.135
+      ]
     },
     "glide": {
       "frames": 2,
@@ -69,7 +79,11 @@
       "loop": true,
       "note": "wings bowed, on the way down",
       "surface": "air",
-      "gull_fallback": "glide"
+      "gull_fallback": "glide",
+      "baked_z": [
+        0.09,
+        0.094
+      ]
     },
     "takeoff": {
       "frames": 4,
@@ -85,7 +99,13 @@
       "travel": 1.6,
       "note": "the calm lift from water or ground: crouch, open, two deep strokes; the legs hang, then trail",
       "surface": "ground",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.43,
+        0.56,
+        0.74,
+        0.9
+      ]
     },
     "land": {
       "frames": 6,
@@ -101,7 +121,15 @@
       "travel": 0.8,
       "note": "legs reach, two back-beats, touch at f4, fold; ends in stand (water) or stand_dry",
       "surface": "ground",
-      "gull_fallback": "land"
+      "gull_fallback": "land",
+      "baked_z": [
+        0.95,
+        0.82,
+        0.72,
+        0.6,
+        0.49,
+        0.52
+      ]
     },
     "stand": {
       "frames": 3,
@@ -115,7 +143,12 @@
       "loop": true,
       "note": "in the shallows, still, looking about",
       "surface": "wading",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.52,
+        0.52,
+        0.52
+      ]
     },
     "stalk": {
       "frames": 8,
@@ -129,7 +162,17 @@
       "loop": true,
       "note": "the slow wade: a foot drawn clear of the water, set down without a ring; the neck holds, then slides on",
       "surface": "wading",
-      "gull_fallback": "walk"
+      "gull_fallback": "walk",
+      "baked_z": [
+        0.499,
+        0.505,
+        0.511,
+        0.505,
+        0.499,
+        0.505,
+        0.511,
+        0.505
+      ]
     },
     "poise": {
       "frames": 2,
@@ -147,7 +190,11 @@
       ],
       "note": "frozen over a fish, neck drawn back like a spring",
       "surface": "wading",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.495,
+        0.495
+      ]
     },
     "strike": {
       "frames": 4,
@@ -163,7 +210,13 @@
       "ring_frame": 2,
       "note": "f1 the lunge, f2 the bill under the water (smallest burst of splashRig.js at the bill), f3 out again with the fish",
       "surface": "wading",
-      "gull_fallback": "peck"
+      "gull_fallback": "peck",
+      "baked_z": [
+        0.495,
+        0.48,
+        0.47,
+        0.5
+      ]
     },
     "roost": {
       "frames": 2,
@@ -177,7 +230,11 @@
       "loop": true,
       "note": "dry and hunched, neck sunk between the shoulders",
       "surface": "perch",
-      "gull_fallback": "perch"
+      "gull_fallback": "perch",
+      "baked_z": [
+        0.515,
+        0.515
+      ]
     },
     "swallow": {
       "frames": 4,
@@ -193,7 +250,13 @@
       "hold_frame": 1,
       "note": "THE PICTURE goes on: the fish held crosswise (f0, f1), bill up, down it goes",
       "surface": "wading",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.52,
+        0.52,
+        0.52,
+        0.52
+      ]
     },
     "stand_dry": {
       "frames": 2,
@@ -207,7 +270,11 @@
       "loop": true,
       "note": "on sand, mud or grass",
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.52,
+        0.52
+      ]
     },
     "walk_dry": {
       "frames": 8,
@@ -221,7 +288,17 @@
       "loop": true,
       "note": "long slow strides on dry ground; the head waits, then thrusts",
       "surface": "ground",
-      "gull_fallback": "walk"
+      "gull_fallback": "walk",
+      "baked_z": [
+        0.494,
+        0.5,
+        0.506,
+        0.5,
+        0.494,
+        0.5,
+        0.506,
+        0.5
+      ]
     },
     "preen": {
       "frames": 3,
@@ -239,7 +316,12 @@
       ],
       "note": "on dry ground: down the breast, then along the wing",
       "surface": "ground",
-      "gull_fallback": "preen"
+      "gull_fallback": "preen",
+      "baked_z": [
+        0.52,
+        0.52,
+        0.52
+      ]
     },
     "alert": {
       "frames": 1,
@@ -253,7 +335,10 @@
       "loop": true,
       "note": "the warning in the water: neck straight up like a post",
       "surface": "wading",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.52
+      ]
     },
     "alert_dry": {
       "frames": 1,
@@ -267,7 +352,10 @@
       "loop": true,
       "note": "the same on dry ground and on a roost",
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.52
+      ]
     },
     "crouch": {
       "frames": 1,
@@ -282,7 +370,10 @@
       "next": "alarm",
       "note": "bends the legs and loosens the wings",
       "surface": "ground",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.425
+      ]
     },
     "alarm": {
       "frames": 3,
@@ -298,7 +389,12 @@
       "travel": 1.2,
       "note": "the alarm take-off, from water, ground or roost: steeper and quicker",
       "surface": "ground",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.56,
+        0.74,
+        0.9
+      ]
     },
     "settle": {
       "frames": 2,
@@ -313,7 +409,11 @@
       "next": "stand",
       "note": "the scare is over: the neck folds back into its S",
       "surface": "wading",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.52,
+        0.52
+      ]
     }
   },
   "TRANSITIONS": [

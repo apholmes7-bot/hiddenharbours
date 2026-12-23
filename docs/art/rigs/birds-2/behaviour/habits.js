@@ -63,15 +63,15 @@ HABITS.plunger=(ctx,t)=>{ const { sp, entry }=ctx, P=sp.plunge, R=round(ctx,t,P.
   if (s<P.rest_s){ const i=C.idle(ctx,t,sp.idle,sp.idle_s,1); return still(i.state,i.s,home[0],home[1],dirRest); } s-=P.rest_s;
   const work=P.round_s-P.rest_s, turns=Math.floor(work/P.turn_s), L=work/turns, k=Math.min(turns-1,Math.floor(s/L)), q=s-k*L;   // the last turn flies home
   const spot=(j)=>j<0?home:inBox(W,unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot*64+j,n,TAG.spotU),unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot*64+j,n,TAG.spotV)), high=(j)=>pick(ctx,P.height_m,ctx.slot*64+j,n,TAG.alt), got=(j)=>j>=0&&unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot*64+j,n,TAG.catch)<P.catch_p;
-  const a=spot(k-1), za=k===0?0:0.6, fish=got(k-1);
-  if (k===turns-1){ const D=hyp(next[0]-a[0],next[1]-a[1]), T=Math.max(2,D/sp.flight.cruise), dn=len('land'); if (q<T) return still(q>T*0.8?'glide':fish?'carry':'fly',q,lerp(a[0],next[0],q/T),lerp(a[1],next[1],q/T),dirOf(next[0]-a[0],next[1]-a[1]),{ z:Math.min(za+q*sp.flight.climb*1.5,4,(T-q)*sp.flight.sink), surface:'air', wing:true }); if (q<T+dn) return still('land',q-T,next[0],next[1],dirOf(next[0]-a[0],next[1]-a[1]),{ surface:'ground' }); const i=C.idle(ctx,t,sp.idle,sp.idle_s,1); return still(i.state,i.s,next[0],next[1],dirRest); }
+  const a=spot(k-1), za=k===0?C.rose(sp,'takeoff'):C.rose(sp,'rise'), fish=got(k-1);
+  if (k===turns-1){ const D=hyp(next[0]-a[0],next[1]-a[1]), T=Math.max(2,D/sp.flight.cruise), dn=len('land'); if (q<T) return still(q>T*0.8?'glide':fish?'carry':'fly',q,lerp(a[0],next[0],q/T),lerp(a[1],next[1],q/T),dirOf(next[0]-a[0],next[1]-a[1]),{ z:Math.min(za+q*sp.flight.climb*1.5,4,C.reach(sp,'land')+(T-q)*sp.flight.sink), surface:'air', wing:true }); if (q<T+dn) return still('land',q-T,next[0],next[1],dirOf(next[0]-a[0],next[1]-a[1]),{ surface:'ground' }); const i=C.idle(ctx,t,sp.idle,sp.idle_s,1); return still(i.state,i.s,next[0],next[1],dirRest); }
   const b=spot(k), z=high(k), fall=z/P.sink, hov=pick(ctx,P.hover_s,ctx.slot*64+k,n,TAG.spell), tail=hov+fall+len('dip')+len('rise'), fly=L-tail, dir=dirOf(b[0]-a[0],b[1]-a[1]);
   if (q<fly){ // from the last spot to this one, along a line that bows out to one side: no sine needed
     const up=k===0?len('takeoff'):0; if (q<up) return still('takeoff',q,a[0],a[1],dir,{ surface:'ground', wing:true }); const u=(q-up)/(fly-up), bow=4*u*(1-u)*P.bow_m*(unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot*64+k,n,TAG.wheel)-0.5)*2, D=hyp(b[0]-a[0],b[1]-a[1])||1, nx=-(b[1]-a[1])/D, ny=(b[0]-a[0])/D;
     return still(fish?'carry':(u>0.45&&u<0.6?'glide':'fly'),q-up,lerp(a[0],b[0],u)+nx*bow,lerp(a[1],b[1],u)+ny*bow,dir,{ z:Math.min(za+(q-up)*sp.flight.climb*1.5,z), surface:'air', wing:true }); }
   let r=q-fly; if (r<hov) return still('hover',r,b[0],b[1],into,{ z, surface:'air', wing:true }); r-=hov;
   if (r<fall) return still('plunge',r,b[0],b[1],into,{ z:Math.max(0,z-r*P.sink), surface:'air', wing:true }); r-=fall; if (r<len('dip')) return still('dip',r,b[0],b[1],into,{ surface:'water', wing:true }); r-=len('dip');
-  return still(got(k)?'rise':'fly',r,b[0],b[1],into,{ z:got(k)?0:r*1.5, surface:'water', wing:true }); };
+  return still(got(k)?'rise':'fly',r,b[0],b[1],into,{ z:got(k)?0:r/len('rise')*C.rose(sp,'rise'), surface:'water', wing:true }); };
 
 /* BLACK DUCK: a company that drifts together. Every turn_s the company has a new middle; each bird keeps its own place round it,
    swims there, then feeds: one tip-up a turn at a hashed moment, dabbling between. On a tidal shore the middle lies where the bed is
@@ -103,7 +103,7 @@ HABITS.percher=(ctx,t)=>{ const { sp, entry }=ctx, G=sp.bough, R=round(ctx,t,G.r
       if (s<rings){ const w=C.wheel(p[0],p[1],r,1,P,0,s); return still('glide',s,w.x,w.y,dirOf(w.hx,w.hy),{ z:top, surface:'air', wing:true }); }
       const w=C.wheel(p[0],p[1],r,1,P,0,rings); s-=rings; if (s<down) return still('glide',s,lerp(w.x,p[0],s/down),lerp(w.y,p[1],s/down),dirOf(p[0]-w.x,p[1]-w.y),{ z:top*(1-s/down), surface:'air', wing:true }); s-=down;
       const e=[p[0]-w.x,p[1]-w.y], m=hyp(e[0],e[1])||1, f=[p[0]+e[0]/m*3.2,p[1]+e[1]/m*3.2]; if (s<sn) return still('snatch',s,lerp(p[0],f[0],s/sn),lerp(p[1],f[1],s/sn),dirOf(e[0],e[1]),{ surface:'water', wing:true }); s-=sn;
-      const D2=hyp(x-f[0],y-f[1]), back=Math.max(h/1.2,D2/7), d2=dirOf(x-f[0],y-f[1]), got=unit(ctx.seed,ctx.ph,ctx.sh,n,0,TAG.catch)<G.catch_p; if (s<back){ const q=s/back; return still(got?'carry':'fly',s,lerp(f[0],x,q),lerp(f[1],y,q),d2,{ z:h*q, surface:'air', wing:true }); } s-=back; if (s<la) return still('land',s,x,y,d2,{ z:h, wing:s<la*0.6 }); } }
+      const D2=hyp(x-f[0],y-f[1]), back=Math.max(h/1.2,D2/7), d2=dirOf(x-f[0],y-f[1]), got=unit(ctx.seed,ctx.ph,ctx.sh,n,0,TAG.catch)<G.catch_p; if (s<back){ const q=s/back; return still(got?'carry':'fly',s,lerp(f[0],x,q),lerp(f[1],y,q),d2,{ z:lerp(C.rose(sp,'snatch'),h+C.reach(sp,'land'),q), surface:'air', wing:true }); } s-=back; if (s<la) return still('land',s,x,y,d2,{ z:h, wing:s<la*0.6 }); } }
   const turn=Math.floor(t/sp.idle_s); if (turn%G.look_every===0) return still('look_down',t-turn*sp.idle_s,x,y,dir,{ z:h });   // the picture always comes round
   const i=C.idle(ctx,t,sp.idle,sp.idle_s,1); return still(i.state,i.s,x,y,dir,{ z:h }); };
 module.exports=HABITS;

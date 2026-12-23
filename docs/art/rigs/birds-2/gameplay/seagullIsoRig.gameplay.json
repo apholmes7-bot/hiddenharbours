@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "seagullIsoRig.js",
   "exportSymbol": "SeagullIso",
-  "derivedFromRigSha256": "78ba1689c0d3ef530043320b1868eb58c5861b3d822f1d4251bdd14eb0280b2a",
+  "derivedFromRigSha256": "90cc1535862481bf1e24c38a484a43aa3cb4d0a7010cd1179bd2778f2ccd444a",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",
@@ -56,7 +56,17 @@
       ],
       "loop": true,
       "surface": "air",
-      "gull_fallback": "fly"
+      "gull_fallback": "fly",
+      "baked_z": [
+        0.099,
+        0.082,
+        0.063,
+        0.048,
+        0.059,
+        0.08,
+        0.108,
+        0.115
+      ]
     },
     "glide": {
       "frames": 2,
@@ -69,7 +79,11 @@
       ],
       "loop": true,
       "surface": "air",
-      "gull_fallback": "glide"
+      "gull_fallback": "glide",
+      "baked_z": [
+        0.08,
+        0.084
+      ]
     },
     "swoop": {
       "frames": 4,
@@ -83,7 +97,13 @@
       "loop": true,
       "note": "banked pass; page steers the heading round the target",
       "surface": "air",
-      "gull_fallback": "swoop"
+      "gull_fallback": "swoop",
+      "baked_z": [
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ]
     },
     "dive": {
       "frames": 4,
@@ -98,7 +118,13 @@
       "next": "splash",
       "note": "tips, half folds, goes in bill first; hold f3 until the surface",
       "surface": "air",
-      "gull_fallback": "dive"
+      "gull_fallback": "dive",
+      "baked_z": [
+        0,
+        0,
+        0,
+        0
+      ]
     },
     "splash": {
       "frames": 5,
@@ -115,7 +141,14 @@
       "ring_frame": 2,
       "note": "brakes with wings up, sits, folds; splashRig.js burst at f2",
       "surface": "water",
-      "gull_fallback": "splash"
+      "gull_fallback": "splash",
+      "baked_z": [
+        0.3,
+        0.19,
+        0.075,
+        0.045,
+        0.04
+      ]
     },
     "float": {
       "frames": 3,
@@ -129,7 +162,12 @@
       "loop": true,
       "note": "drifts with the surface current",
       "surface": "water",
-      "gull_fallback": "float"
+      "gull_fallback": "float",
+      "baked_z": [
+        0.04,
+        0.046,
+        0.042
+      ]
     },
     "preen": {
       "frames": 3,
@@ -146,7 +184,12 @@
         5
       ],
       "surface": "water",
-      "gull_fallback": "preen"
+      "gull_fallback": "preen",
+      "baked_z": [
+        0.04,
+        0.04,
+        0.04
+      ]
     },
     "peck": {
       "frames": 3,
@@ -163,7 +206,12 @@
         3
       ],
       "surface": "water",
-      "gull_fallback": "peck"
+      "gull_fallback": "peck",
+      "baked_z": [
+        0.04,
+        0.04,
+        0.04
+      ]
     },
     "land": {
       "frames": 6,
@@ -179,7 +227,15 @@
       "travel": 0.5,
       "note": "reach, two back-beats, touch at f4, fold and shake",
       "surface": "ground",
-      "gull_fallback": "land"
+      "gull_fallback": "land",
+      "baked_z": [
+        0.55,
+        0.44,
+        0.34,
+        0.255,
+        0.194,
+        0.2
+      ]
     },
     "stand": {
       "frames": 3,
@@ -192,7 +248,12 @@
       ],
       "loop": true,
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.2,
+        0.2,
+        0.2
+      ]
     },
     "walk": {
       "frames": 8,
@@ -205,7 +266,17 @@
       ],
       "loop": true,
       "surface": "ground",
-      "gull_fallback": "walk"
+      "gull_fallback": "walk",
+      "baked_z": [
+        0.194,
+        0.2,
+        0.206,
+        0.2,
+        0.194,
+        0.2,
+        0.206,
+        0.2
+      ]
     },
     "perch": {
       "frames": 2,
@@ -219,7 +290,11 @@
       "loop": true,
       "note": "contact plane = the perch top; feet grip its edge",
       "surface": "perch",
-      "gull_fallback": "perch"
+      "gull_fallback": "perch",
+      "baked_z": [
+        0.19,
+        0.19
+      ]
     },
     "takeoff": {
       "frames": 4,
@@ -234,7 +309,13 @@
       "next": "fly",
       "travel": 0.9,
       "surface": "ground",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.17,
+        0.265,
+        0.385,
+        0.51
+      ]
     },
     "call": {
       "frames": 3,
@@ -252,7 +333,12 @@
       ],
       "note": "THE PICTURE: the long call from a pile head. Bill down on the breast (f0), then thrown up and held open (f1, f2)",
       "surface": "perch",
-      "gull_fallback": "perch"
+      "gull_fallback": "perch",
+      "baked_z": [
+        0.19,
+        0.194,
+        0.194
+      ]
     },
     "preen_dry": {
       "frames": 3,
@@ -269,7 +355,12 @@
         5
       ],
       "surface": "ground",
-      "gull_fallback": "preen"
+      "gull_fallback": "preen",
+      "baked_z": [
+        0.2,
+        0.2,
+        0.2
+      ]
     },
     "peck_dry": {
       "frames": 3,
@@ -286,7 +377,12 @@
         3
       ],
       "surface": "ground",
-      "gull_fallback": "peck"
+      "gull_fallback": "peck",
+      "baked_z": [
+        0.2,
+        0.2,
+        0.2
+      ]
     },
     "alert": {
       "frames": 1,
@@ -300,7 +396,10 @@
       "loop": true,
       "note": "the warning: neck up",
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.2
+      ]
     },
     "alert_float": {
       "frames": 1,
@@ -313,7 +412,10 @@
       ],
       "loop": true,
       "surface": "water",
-      "gull_fallback": "float"
+      "gull_fallback": "float",
+      "baked_z": [
+        0.04
+      ]
     },
     "crouch": {
       "frames": 1,
@@ -327,7 +429,10 @@
       "loop": false,
       "next": "alarm",
       "surface": "ground",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.16
+      ]
     },
     "alarm": {
       "frames": 3,
@@ -343,7 +448,12 @@
       "travel": 0.9,
       "note": "steeper and quicker than takeoff",
       "surface": "ground",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.245,
+        0.38,
+        0.515
+      ]
     },
     "settle": {
       "frames": 2,
@@ -357,7 +467,11 @@
       "loop": false,
       "next": "stand",
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.2,
+        0.2
+      ]
     },
     "sleep": {
       "frames": 1,
@@ -371,7 +485,10 @@
       "loop": true,
       "note": "bill under the back feathers",
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.19
+      ]
     }
   },
   "TRANSITIONS": [

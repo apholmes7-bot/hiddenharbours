@@ -211,7 +211,7 @@
 {"in":[1,"birdplace.stp_ginnys_cove",2,"41076ca34e64da00"],"out":["float",0,"4058305c6606cb96","405287450d33b60e","0000000000000000",4,0,"water"]},
 {"in":[7,"birdplace.stp_ginnys_cove",3,"40eb91fb93682e00"],"out":null},
 {"in":[13,"birdplace.stp_ginnys_cove",4,"40fe14690fe05600"],"out":null},
-{"in":[1,"birdplace.stp_ginnys_cove",5,"410729c4aca1d180"],"out":["fly",6,"4059a20e4f66dd96","40629071bf44f0b7","40098478dbbd70a4",0,0,"air"]},
+{"in":[1,"birdplace.stp_ginnys_cove",5,"410729c4aca1d180"],"out":["fly",6,"4059a20e4f66dd96","40629071bf44f0b7","400d057f009a9fbf",0,0,"air"]},
 {"in":[7,"birdplace.stp_ginnys_cove",6,"40ead0a167075000"],"out":null},
 {"in":[13,"birdplace.stp_ginnys_cove",7,"40fdcfd38336d000"],"out":null},
 {"in":[1,"birdplace.stp_ginnys_cove",0,"4106f023d2bf1600"],"out":null},

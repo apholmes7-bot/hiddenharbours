@@ -54,13 +54,15 @@ const clipLen=(sp,state)=>sp.states[state].frames*sp.states[state].ms/1000;
 const still=(state,s,x,y,dir,o)=>Object.assign({ state, s, x, y, z:0, dir, hidden:false },o||{});
 
 /* ---- a flight from a to b that starts at 0: up, along, down, calm speeds. Returns the moment s, or null when it is over ---- */
+/* the pictures of a take-off already carry the bird up inside the cell (baked_z, metres, one a frame): the flight goes on from there, and comes down to where the landing's first picture has it */
+const rose=(sp,st)=>{ const z=sp.states[st].baked_z; return Math.max(0,z[z.length-1]-sp.states.fly.baked_z[0]); }, reach=(sp,st)=>Math.max(0,sp.states[st].baked_z[0]-sp.states.fly.baked_z[0]);
 function flightLen(sp,a,b,from,to){ const F=sp.flight, d=hyp(b[0]-a[0],b[1]-a[1]), up=clipLen(sp,from)*(from==='patter'?3:1), dn=clipLen(sp,to); return { d, up, dn, air:Math.max(1.2,d/F.cruise), total:up+Math.max(1.2,d/F.cruise)+dn }; }
 function flight(sp,a,b,s,from,to,alt){ const L=flightLen(sp,a,b,from,to); if (s<0||s>=L.total) return null; const dx=b[0]-a[0], dy=b[1]-a[1], dir=dirOf(dx,dy), F=sp.flight, k=L.d>0?1/L.d:0;
   // the lift-off and the landing take the ground their clips' speed gives; the rest is flown evenly between
   const r0=Math.min(L.d*0.25, F.lift*L.up*0.5), r1=Math.min(L.d*0.25, sp.states[to].travel||0.6);
   if (s<L.up){ const u=s/L.up; return still(from,s,a[0]+dx*k*r0*u*u,a[1]+dy*k*r0*u*u,dir,{ surface:from==='patter'?'water':sp.states[from].surface, wing:true }); }
   if (s>=L.total-L.dn){ const u=s-(L.total-L.dn), q=1-u/L.dn, e=q*q; return still(to,u,b[0]-dx*k*r1*e,b[1]-dy*k*r1*e,dir,{ surface:sp.states[to].surface, wing:u<L.dn*0.6 }); }
-  const q=(s-L.up)/L.air, z=Math.min(alt, Math.min((s-L.up)*F.climb, (L.total-L.dn-s)*F.sink)), g=r0+(L.d-r0-r1)*q, gl=q>0.72&&L.air>3; return still(gl?'glide':'fly',s-L.up,a[0]+dx*k*g,a[1]+dy*k*g,dir,{ z, surface:'air', wing:true }); }
+  const q=(s-L.up)/L.air, z=Math.min(alt, Math.min(rose(sp,from)+(s-L.up)*F.climb, reach(sp,to)+(L.total-L.dn-s)*F.sink)), g=r0+(L.d-r0-r1)*q, gl=q>0.72&&L.air>3; return still(gl?'glide':'fly',s-L.up,a[0]+dx*k*g,a[1]+dy*k*g,dir,{ z, surface:'air', wing:true }); }
 /* round and round a point: the only sine and cosine in the schedule */
 function wheel(cx,cy,r,squash,period,phase,s){ const a=6.283185307179586*(s/period+phase), c=Math.cos(a), q=Math.sin(a); return { x:cx+r*c, y:cy+r*squash*q, hx:-q, hy:squash*c }; }
 
@@ -85,7 +87,7 @@ function schedule(seed,region,place,species,slot,t,world){
   if (ch){ // just come: in from where it left to
     const s=t-ch.at, F=species.flight, T=F.out_m/F.cruise, m0=H(ctx,ch.at+T+1.5), w=place.away, wet=m0.surface==='water', to=wet?species.land_water:'land';
     if (m0.hidden){ if (s<T+1.5) return none; } else { const B=[m0.x,m0.y], A=[B[0]+w[0]*F.out_m,B[1]+w[1]*F.out_m], dn=m0.wing?0:clipLen(species,to), a=T+1.5-dn;
-      if (s<a){ const q=s/a; return out(still(q>0.75?'glide':'fly',s,lerp(A[0],B[0],q),lerp(A[1],B[1],q),dirOf(-w[0],-w[1]),{ z:Math.min(F.alt[1],m0.z+(a-s)*F.sink), surface:'air' })); }
+      if (s<a){ const q=s/a; return out(still(q>0.75?'glide':'fly',s,lerp(A[0],B[0],q),lerp(A[1],B[1],q),dirOf(-w[0],-w[1]),{ z:Math.min(F.alt[1],m0.z+(m0.wing?0:reach(species,to))+(a-s)*F.sink), surface:'air' })); }
       if (s<T+1.5) return out(still(m0.wing?m0.state:to,s-a,B[0],B[1],m0.wing?m0.dir:dirOf(-w[0],-w[1]),{ z:m0.z, surface:m0.surface })); } }
   return out(H(ctx,t)); }
 
@@ -125,5 +127,5 @@ function boatThreatens(b,x,y,ring,scale){ const sp=hyp(b.vx,b.vy), hl=b.length/2
 /* an eagle on the wing: birds under it lift as if he had rushed them. True while it flies within reach_m of them */
 const underEagle=(eagle,x,y,reach_m)=>!!eagle&&eagle.here&&eagle.surface==='air'&&hyp(eagle.x-x,eagle.y-y)<reach_m;
 
-module.exports={ underEagle,DAY,HOUR,SEASON_DAYS,YEAR_DAYS,GRID,NARROW,TICK,DIR,TAG,clamp01,lerp,smooth,mod,hyp,dirOf,id,mix,mulberry,unit,hourOf,dayOf,birdDay,seasonOf,progressOf,curve,frozen,expected,owns,isHere,lastChange,shoreAt,bedAt,lineAt,frameOf,clipLen,still,flightLen,flight,wheel,idle,pick,HABITS,context,schedule,begin,react,closing,windScale,windAlong,escape,BOAT,boatLead,boatThreatens };
+module.exports={ underEagle,DAY,HOUR,SEASON_DAYS,YEAR_DAYS,GRID,NARROW,TICK,DIR,TAG,clamp01,lerp,smooth,mod,hyp,dirOf,id,mix,mulberry,unit,hourOf,dayOf,birdDay,seasonOf,progressOf,curve,frozen,expected,owns,isHere,lastChange,shoreAt,bedAt,lineAt,frameOf,clipLen,still,flightLen,flight,wheel,rose,reach,idle,pick,HABITS,context,schedule,begin,react,closing,windScale,windAlong,escape,BOAT,boatLead,boatThreatens };
 require('./habits.js');

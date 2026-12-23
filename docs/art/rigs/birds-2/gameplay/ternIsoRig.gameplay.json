@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "ternIsoRig.js",
   "exportSymbol": "TernIso",
-  "derivedFromRigSha256": "60e75f965c1de10b5d1ce5121579ee6377bcf51b69d4079d7f8fc20022926ea0",
+  "derivedFromRigSha256": "25599a256875b6bb4f5539860bdda35b64c1c5041eae732d102363ea1a5219a1",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",
@@ -54,7 +54,17 @@
       "loop": true,
       "note": "as if on a spring: deep beats, the body bounces against them; bill pointed down",
       "surface": "air",
-      "gull_fallback": "fly"
+      "gull_fallback": "fly",
+      "baked_z": [
+        0.025,
+        0.002,
+        -0.022,
+        -0.041,
+        -0.027,
+        0,
+        0.036,
+        0.045
+      ]
     },
     "glide": {
       "frames": 2,
@@ -67,7 +77,11 @@
       ],
       "loop": true,
       "surface": "air",
-      "gull_fallback": "glide"
+      "gull_fallback": "glide",
+      "baked_z": [
+        0,
+        0
+      ]
     },
     "hover": {
       "frames": 8,
@@ -85,7 +99,17 @@
       ],
       "note": "THE PICTURE: hangs head to wind on beating wings, tail fanned, looking straight down",
       "surface": "air",
-      "gull_fallback": "glide"
+      "gull_fallback": "glide",
+      "baked_z": [
+        0.012,
+        0,
+        -0.012,
+        -0.02,
+        -0.02,
+        0,
+        0.02,
+        0.025
+      ]
     },
     "plunge": {
       "frames": 4,
@@ -101,7 +125,13 @@
       "travel": 0.5,
       "note": "tips over, half folds, falls bill first; hold f3 until the water",
       "surface": "air",
-      "gull_fallback": "dive"
+      "gull_fallback": "dive",
+      "baked_z": [
+        0,
+        0,
+        0,
+        0
+      ]
     },
     "dip": {
       "frames": 3,
@@ -117,7 +147,12 @@
       "ring_frame": 0,
       "note": "in and out of the top half metre; burst from splashRig.js at f0",
       "surface": "water",
-      "gull_fallback": "splash"
+      "gull_fallback": "splash",
+      "baked_z": [
+        0.02,
+        0.012,
+        0.035
+      ]
     },
     "rise": {
       "frames": 4,
@@ -133,7 +168,13 @@
       "travel": 0.6,
       "note": "up from the water with the fish across the bill; without one, go on with fly",
       "surface": "water",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.08,
+        0.18,
+        0.27,
+        0.37
+      ]
     },
     "carry": {
       "frames": 8,
@@ -147,7 +188,17 @@
       "loop": true,
       "note": "fly with the fish across the bill",
       "surface": "air",
-      "gull_fallback": "fly"
+      "gull_fallback": "fly",
+      "baked_z": [
+        0.025,
+        0.002,
+        -0.022,
+        -0.041,
+        -0.027,
+        0,
+        0.036,
+        0.045
+      ]
     },
     "land": {
       "frames": 6,
@@ -163,7 +214,15 @@
       "travel": 0.5,
       "note": "light: two back-beats, touch at f4, wings up a moment, fold",
       "surface": "ground",
-      "gull_fallback": "land"
+      "gull_fallback": "land",
+      "baked_z": [
+        0.4,
+        0.31,
+        0.23,
+        0.15,
+        0.096,
+        0.1
+      ]
     },
     "stand": {
       "frames": 3,
@@ -177,7 +236,12 @@
       "loop": true,
       "note": "low on short legs, facing the wind with its company",
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.1,
+        0.1,
+        0.1
+      ]
     },
     "walk": {
       "frames": 8,
@@ -191,7 +255,17 @@
       "loop": true,
       "note": "a quick shuffle, a few steps only",
       "surface": "ground",
-      "gull_fallback": "walk"
+      "gull_fallback": "walk",
+      "baked_z": [
+        0.094,
+        0.1,
+        0.106,
+        0.1,
+        0.094,
+        0.1,
+        0.106,
+        0.1
+      ]
     },
     "takeoff": {
       "frames": 4,
@@ -206,7 +280,13 @@
       "next": "fly",
       "travel": 0.8,
       "surface": "ground",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.088,
+        0.15,
+        0.25,
+        0.35
+      ]
     },
     "preen": {
       "frames": 3,
@@ -223,7 +303,12 @@
         9
       ],
       "surface": "ground",
-      "gull_fallback": "preen"
+      "gull_fallback": "preen",
+      "baked_z": [
+        0.1,
+        0.1,
+        0.1
+      ]
     },
     "call": {
       "frames": 2,
@@ -241,7 +326,11 @@
       ],
       "note": "bill up at a neighbour coming in; the harsh long call",
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.1,
+        0.1
+      ]
     },
     "stretch": {
       "frames": 2,
@@ -256,7 +345,11 @@
       "next": "stand",
       "note": "both wings straight up, then down",
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.1,
+        0.1
+      ]
     },
     "sleep": {
       "frames": 1,
@@ -269,7 +362,10 @@
       ],
       "loop": true,
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.086
+      ]
     },
     "alert": {
       "frames": 1,
@@ -283,7 +379,10 @@
       "loop": true,
       "note": "the warning: neck up, body slim",
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.1
+      ]
     },
     "crouch": {
       "frames": 1,
@@ -297,7 +396,10 @@
       "loop": false,
       "next": "alarm",
       "surface": "ground",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.08
+      ]
     },
     "alarm": {
       "frames": 3,
@@ -313,7 +415,12 @@
       "travel": 0.8,
       "note": "the alarm take-off, steeper and quicker",
       "surface": "ground",
-      "gull_fallback": "takeoff"
+      "gull_fallback": "takeoff",
+      "baked_z": [
+        0.135,
+        0.245,
+        0.355
+      ]
     },
     "settle": {
       "frames": 2,
@@ -327,7 +434,11 @@
       "loop": false,
       "next": "stand",
       "surface": "ground",
-      "gull_fallback": "stand"
+      "gull_fallback": "stand",
+      "baked_z": [
+        0.1,
+        0.1
+      ]
     }
   },
   "TRANSITIONS": [

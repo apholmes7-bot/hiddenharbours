@@ -2,7 +2,7 @@
   "sheet": "docs/art/rigs/birds-2/birds/sheets/BlackDuck.png",
   "rig": "docs/art/rigs/birds-2/blackduckIsoRig.js",
   "global": "BlackDuckIso",
-  "derivedFromRigSha256": "db828f2cb111127bbb8ee269bb9cace45d3139dcf5f8bcc171895fb0082de1f8",
+  "derivedFromRigSha256": "93add5eaf80bcf6e7e40c10cac17a7b9c98dc2d6e0b61ed12d7b5099b2676429",
   "engine": "V8 (Node, docs/art/rigs/birds-2/birds/tools/build.cjs)",
   "sheetRgbaSha256": "a1ad537031aa03ca055adc5f256d66dc009493d24562a1a2c333279fb0fcc1da",
   "cell": {
