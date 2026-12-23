@@ -1,7 +1,7 @@
 {
  "rig": "docs/art/rigs/sea-mammals-1/rig/seaMarksRig.js",
  "derivedFromRigSha256": "d2cb4907f737dc66f970190651f3b4b009af9d53baa35c511b3898a3e81d0f69",
- "derivedFromCoreSha256": "fb0c153b8b6a8ab293ff296861a981ec1d432dc06db4a7a7f1ee92d5032ba47d",
+ "derivedFromCoreSha256": "ad3530a2f6a819889f6b9216f2f25709210f631a1e8c534f2ae8caa3d4c16545",
  "pixelsPerUnit": 32,
  "sheets": [
   {

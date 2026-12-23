@@ -38,21 +38,21 @@
   }
   /* coats. DRY fur is matt and pale; WET is darker, closer together, with a stepped shine on the upper left. */
   const dry = (coat, patch, belly, flip, muzzle) => ({ coat: { ramp: coat }, patch: { ramp: patch }, belly: { ramp: belly }, flipper: { ramp: flip }, muzzle: { ramp: muzzle }, nose: { ramp: ['#2a2b2e'] }, eye: { ramp: ['#0d0f12'] }, mouth: { ramp: ['#33292b'] } });
-  const wet = (o, s1, s2) => { const r = {}; for (const k in o) { const m = o[k], shine = k === 'coat'; r[k] = shine ? { ramp: m.ramp.concat([s1, s2]), sheen: [0.925, 0.992] } : m; } return r; };
+  const wet = (o, s1, s2) => { const r = {}; for (const k in o) { const m = o[k], shine = k === 'coat' || k === 'patch'; r[k] = shine ? { ramp: m.ramp.concat([s1, s2]), sheen: [0.79, 0.94] } : m; } return r; };
   const coats = {
-    pale_dry: dry(['#6b6d6d', '#8a8c89', '#a6a7a1', '#bdbdb4'], ['#3f4347', '#52575a', '#666b6c', '#777b7a'], ['#7d7b74', '#9f9d93', '#bfbcaf', '#d3cfc1'], ['#46494c', '#5b5f61', '#717473', '#838583'], ['#8f8c84', '#b1aea3', '#c8c4b7', '#d6d2c5']),
-    pale_wet: wet(dry(['#41484d', '#586167', '#6e777b', '#838c8e'], ['#23292e', '#2f363c', '#3c444a', '#495257'], ['#5a5d5c', '#767976', '#91938d', '#a5a69e'], ['#2b3136', '#3a4147', '#4a5257', '#596166'], ['#6b6d6a', '#878984', '#a0a19a', '#b2b2aa']), '#aab4b6', '#d5dddd'),
-    brown_dry: dry(['#5d5044', '#786857', '#94826c', '#a99780'], ['#352c27', '#453a32', '#574a3f', '#66584a'], ['#6e6152', '#8e7e69', '#ab9a81', '#bfae94'], ['#3c332d', '#4e433a', '#625548', '#716353'], ['#7e705d', '#a08f77', '#b8a78d', '#c8b89d']),
-    brown_wet: wet(dry(['#382f29', '#4b4037', '#5f5245', '#716252'], ['#1f1a18', '#2a2320', '#362e29', '#423832'], ['#4d443a', '#655a4c', '#7d705e', '#90826d'], ['#272120', '#342c28', '#433a33', '#50463d'], ['#5d5346', '#776b5a', '#8f816c', '#a0927b']), '#a39b8e', '#d3cec3'),
-    dark_dry: dry(['#34373c', '#45494f', '#585c62', '#686c71'], ['#1f2226', '#2a2d32', '#363a3f', '#41454a'], ['#4a4c50', '#5f6266', '#74777a', '#85888a'], ['#25282c', '#313539', '#3f4348', '#4b4f54'], ['#575a5d', '#6e7174', '#84878a', '#94979a']),
-    dark_wet: wet(dry(['#1c2025', '#282d33', '#353b42', '#424950'], ['#121519', '#1a1e23', '#23282e', '#2c3238'], ['#303439', '#41464b', '#53585d', '#62676b'], ['#15181c', '#1f2328', '#2a2f35', '#343a40'], ['#3b3f43', '#4d5256', '#60656a', '#70757a']), '#8896a0', '#c3ced3'),
+    pale_dry: dry(['#6b6d6d', '#8a8c89', '#a6a7a1', '#bdbdb4'], ['#474b4e', '#5b6062', '#707574', '#858984'], ['#7d7b74', '#9f9d93', '#bfbcaf', '#d3cfc1'], ['#5e6262', '#777a78', '#8f918d', '#a5a69f'], ['#8f8c84', '#b1aea3', '#c8c4b7', '#d6d2c5']),
+    pale_wet: wet(dry(['#41484d', '#586167', '#6e777b', '#838c8e'], ['#2a3136', '#384046', '#485157', '#5b656a'], ['#5a5d5c', '#767976', '#91938d', '#a5a69e'], ['#3a4147', '#4d555b', '#636c71', '#7d878a'], ['#6b6d6a', '#878984', '#a0a19a', '#b2b2aa']), '#aab4b6', '#d5dddd'),
+    brown_dry: dry(['#5d5044', '#786857', '#94826c', '#a99780'], ['#352c27', '#453a32', '#574a3f', '#66584a'], ['#6e6152', '#8e7e69', '#ab9a81', '#bfae94'], ['#4f443a', '#665849', '#7d6d5a', '#917f69'], ['#7e705d', '#a08f77', '#b8a78d', '#c8b89d']),
+    brown_wet: wet(dry(['#382f29', '#4b4037', '#5f5245', '#716252'], ['#1f1a18', '#2a2320', '#362e29', '#423832'], ['#4d443a', '#655a4c', '#7d705e', '#90826d'], ['#312a26', '#433a32', '#564b40', '#6a5d4e'], ['#5d5346', '#776b5a', '#8f816c', '#a0927b']), '#a39b8e', '#d3cec3'),
+    dark_dry: dry(['#34373c', '#45494f', '#585c62', '#686c71'], ['#23262a', '#303338', '#3f4348', '#4d5156'], ['#4a4c50', '#5f6266', '#74777a', '#85888a'], ['#2f3337', '#404449', '#53575c', '#64686d'], ['#575a5d', '#6e7174', '#84878a', '#94979a']),
+    dark_wet: wet(dry(['#1c2025', '#282d33', '#353b42', '#424950'], ['#121519', '#1a1e23', '#23282e', '#2c3238'], ['#303439', '#41464b', '#53585d', '#62676b'], ['#191d22', '#242a30', '#31383f', '#3f474e'], ['#3b3f43', '#4d5256', '#60656a', '#70757a']), '#8896a0', '#c3ced3'),
   };
 
   /* ---- poses. Angles in degrees; for the bones behind the chest, minus lifts the tail. ---- */
   const LIE = BODY.lie_z_m;
   function P(o) { const p = { at: [0, 0, o.z != null ? o.z : LIE], water: o.water || 0, mouth: o.mouth || 0 }; if (!o.free) p.ground = 0;
     for (const k of ['chest', 'neck', 'head', 'loin', 'hip', 'tail']) { const v = o[k]; if (v != null) p[k] = Array.isArray(v) ? { pitch: v[0] * D, yaw: (v[1] || 0) * D, roll: (v[2] || 0) * D } : { pitch: v * D }; }
-    const f = o.fore || [0, 0]; p.flipperL = { pitch: f[0] * D, yaw: f[1] * D }; p.flipperR = { pitch: f[0] * D, yaw: -f[1] * D }; if (o.wave) p.flipperL = { pitch: o.wave * D, yaw: 0 }; if (o.up) p.at[1] = o.up; return p; }
+    const f = o.fore || (o.free ? [0, 0] : [2, 9]); p.flipperL = { pitch: f[0] * D, yaw: f[1] * D }; p.flipperR = { pitch: f[0] * D, yaw: -f[1] * D }; if (o.wave) p.flipperL = { pitch: o.wave * D, yaw: 0 }; if (o.up) p.at[1] = o.up; return p; }
   const flat = (o) => P(Object.assign({ chest: -2, neck: -9, head: 6, loin: 2, hip: 3, tail: 2 }, o));
   const banana = (o) => P(Object.assign({ chest: 7, neck: 26, head: -16, loin: -12, hip: -26, tail: -22, z: LIE + 0.01 }, o));
   const side = (o) => P(Object.assign({ chest: [0, 0, 74], neck: [0, 6], head: [2, 4], loin: 0, hip: [0, 5], tail: [0, 6], z: 0.33, fore: [-10, 20] }, o));

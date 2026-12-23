@@ -1,0 +1,334 @@
+{
+ "schema": "hidden-harbours/creature-gameplay@1",
+ "rig": "humpbackWhaleRig.js",
+ "exportSymbol": "HumpbackWhaleIso",
+ "derivedFromRigSha256": "c245f94cb57c2dcd31485ca3a2a37e73f4b0fb797668a30a2b4a6f802a3ae53e",
+ "units": "metres",
+ "frame": {
+  "origin": "the pivot: the still water line under the middle of the animal",
+  "axes": "+x right side, +y nose, +z up",
+  "scale_px_per_m": 32,
+  "dirs": 8,
+  "dir0": "nose toward +y (N), 45deg steps CW"
+ },
+ "authoring": "Written by tools/species.cjs from the rig and the hand-set numbers in that file. Do not hand-edit.",
+ "creature": {
+  "label": "HUMPBACK WHALE",
+  "species_id_proposed": "wildlife.humpback_whale",
+  "length_m": 13,
+  "body": {
+   "length_m": 13,
+   "girth_r_m": 1.45,
+   "fin_h_m": 0.32,
+   "flipper_m": 3.9,
+   "fluke_w_m": 4.4
+  },
+  "min_water_m": 12,
+  "cruise_m_s": 1.6,
+  "deepest_travel_m": 9,
+  "group": [
+   1,
+   1
+  ],
+  "hours_present": [
+   [
+    2.5,
+    21.5
+   ]
+  ],
+  "hours_for_pictures": [
+   6,
+   20
+  ],
+  "seasons": [
+   "High Summer",
+   "The Turn"
+  ]
+ },
+ "STATES": {
+  "travel": {
+   "frames": 8,
+   "ms": 420,
+   "seconds": 3.36,
+   "v": 1.6,
+   "loop": true,
+   "next": [
+    "rise",
+    "veer_left",
+    "veer_right"
+   ],
+   "picture_frames": [],
+   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "body_axis_depth_m": [
+    2.9,
+    2.9,
+    2.9,
+    2.9,
+    2.9,
+    2.9,
+    2.9,
+    2.9
+   ],
+   "sea_marks": []
+  },
+  "rise": {
+   "frames": 4,
+   "ms": 375,
+   "seconds": 1.5,
+   "v": 1.6,
+   "loop": false,
+   "next": [
+    "roll",
+    "arch"
+   ],
+   "picture_frames": [],
+   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "body_axis_depth_m": [
+    2.084,
+    1.833,
+    1.574,
+    1.318
+   ],
+   "sea_marks": [
+    "blow_humpback"
+   ]
+  },
+  "roll": {
+   "frames": 12,
+   "ms": 334,
+   "seconds": 4.008,
+   "v": 1.6,
+   "loop": false,
+   "next": [
+    "travel"
+   ],
+   "picture_frames": [],
+   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "body_axis_depth_m": [
+    1.09,
+    0.896,
+    0.728,
+    0.593,
+    0.494,
+    0.436,
+    0.42,
+    0.448,
+    0.517,
+    0.626,
+    0.771,
+    0.947
+   ],
+   "sea_marks": [
+    "wake_large",
+    "ring_large"
+   ]
+  },
+  "arch": {
+   "frames": 8,
+   "ms": 313,
+   "seconds": 2.504,
+   "v": 1.6,
+   "loop": false,
+   "next": [
+    "tail_up"
+   ],
+   "picture_frames": [],
+   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "body_axis_depth_m": [
+    0.43,
+    0.294,
+    0.195,
+    0.137,
+    0.12,
+    0.145,
+    0.21,
+    0.312
+   ],
+   "sea_marks": [
+    "ring_large"
+   ]
+  },
+  "tail_up": {
+   "frames": 10,
+   "ms": 400,
+   "seconds": 4,
+   "v": 0.3,
+   "loop": false,
+   "next": [
+    "dive"
+   ],
+   "picture_frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "counted_point": {
+    "name": "tail_root",
+    "metres_ahead_of_pivot": [
+     -6.855,
+     -6.671,
+     -6.045,
+     -5.556,
+     -5.542,
+     -5.562,
+     -5.59,
+     -5.61,
+     -5.617,
+     -5.617
+    ],
+    "metres_above_still_water": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "body_axis_depth_m": [
+    2.239,
+    3.194,
+    3.689,
+    4.05,
+    4.05,
+    4.2,
+    4.7,
+    5.5,
+    6.5,
+    7.6
+   ],
+   "sea_marks": [
+    "splash_large"
+   ]
+  },
+  "dive": {
+   "frames": 6,
+   "ms": 350,
+   "seconds": 2.1,
+   "v": 1.4,
+   "loop": false,
+   "next": [
+    "travel"
+   ],
+   "picture_frames": [],
+   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "body_axis_depth_m": [
+    2.9,
+    3.3,
+    3.7,
+    4.1,
+    4.5,
+    4.9
+   ],
+   "sea_marks": [
+    "footprint"
+   ]
+  },
+  "veer_left": {
+   "frames": 4,
+   "ms": 450,
+   "seconds": 1.8,
+   "v": 1.8,
+   "loop": false,
+   "next": [
+    "travel"
+   ],
+   "picture_frames": [],
+   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "body_axis_depth_m": [
+    2.9,
+    3.15,
+    3.4,
+    3.65
+   ],
+   "sea_marks": []
+  },
+  "veer_right": {
+   "frames": 4,
+   "ms": 450,
+   "seconds": 1.8,
+   "v": 1.8,
+   "loop": false,
+   "next": [
+    "travel"
+   ],
+   "picture_frames": [],
+   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "body_axis_depth_m": [
+    2.9,
+    3.15,
+    3.4,
+    3.65
+   ],
+   "sea_marks": []
+  }
+ },
+ "TRANSITIONS": [
+  [
+   "travel",
+   "rise"
+  ],
+  [
+   "travel",
+   "veer_left"
+  ],
+  [
+   "travel",
+   "veer_right"
+  ],
+  [
+   "rise",
+   "roll"
+  ],
+  [
+   "rise",
+   "arch"
+  ],
+  [
+   "roll",
+   "travel"
+  ],
+  [
+   "arch",
+   "tail_up"
+  ],
+  [
+   "tail_up",
+   "dive"
+  ],
+  [
+   "dive",
+   "travel"
+  ],
+  [
+   "veer_left",
+   "travel"
+  ],
+  [
+   "veer_right",
+   "travel"
+  ]
+ ],
+ "BOATS": {
+  "rule": "GullFlush LeadMetres and Threatens with their default numbers, half the animal's length added all round",
+  "lead_scale": 1.5,
+  "still_below_m_s": 0.15,
+  "never_surfaces_within_m_of_a_hull": 9.5,
+  "fleeSpeed": 2.6,
+  "returnSpeed": 3.2,
+  "sinkSpeed": 0.9,
+  "underSeconds": 14,
+  "giveUpSeconds": 120,
+  "shySeconds": 70,
+  "turnRate": 0.35
+ }
+}

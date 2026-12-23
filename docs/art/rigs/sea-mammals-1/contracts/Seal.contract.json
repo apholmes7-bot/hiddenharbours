@@ -1,7 +1,7 @@
 {
  "rig": "docs/art/rigs/sea-mammals-1/rig/greySealRig.js",
- "derivedFromRigSha256": "9cba3ed645ea81501ab6ce16fc3c62c3aa6630aa8e4322da9f73edda9f63c788",
- "derivedFromCoreSha256": "fb0c153b8b6a8ab293ff296861a981ec1d432dc06db4a7a7f1ee92d5032ba47d",
+ "derivedFromRigSha256": "6a8630e5efdb2f944ab5faab998aa01c9c07d5c0fe54aec6afb7cb0060f5a842",
+ "derivedFromCoreSha256": "ad3530a2f6a819889f6b9216f2f25709210f631a1e8c534f2ae8caa3d4c16545",
  "pixelsPerUnit": 32,
  "sheets": [
   {
@@ -167,8 +167,8 @@
      ]
     ]
    },
-   "eyePixels": 49,
-   "rgbaSha256": "918716d0f7fe88c536ba6bcb1258b5e42fdb0ce57bac563df20a752da6a90baf"
+   "eyePixels": 50,
+   "rgbaSha256": "a50b086724ccc87d2e94086895c59cab501ba275ee0533909726c4cec1a15884"
   }
  ]
 }

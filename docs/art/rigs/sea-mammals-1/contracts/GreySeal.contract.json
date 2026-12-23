@@ -2,8 +2,8 @@
  "rig": "docs/art/rigs/sea-mammals-1/rig/greySealRig.js",
  "global": "GreySealIso",
  "id": "wildlife.grey_seal",
- "derivedFromRigSha256": "9cba3ed645ea81501ab6ce16fc3c62c3aa6630aa8e4322da9f73edda9f63c788",
- "derivedFromCoreSha256": "fb0c153b8b6a8ab293ff296861a981ec1d432dc06db4a7a7f1ee92d5032ba47d",
+ "derivedFromRigSha256": "6a8630e5efdb2f944ab5faab998aa01c9c07d5c0fe54aec6afb7cb0060f5a842",
+ "derivedFromCoreSha256": "ad3530a2f6a819889f6b9216f2f25709210f631a1e8c534f2ae8caa3d4c16545",
  "pixelsPerUnit": 32,
  "rowOrder": [
   "N",
@@ -45,6 +45,7 @@
     {
      "anim": "rest",
      "from": 0,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 200,
      "loop": true
@@ -52,6 +53,7 @@
     {
      "anim": "alert",
      "from": 6,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 800,
      "loop": false
@@ -59,6 +61,7 @@
     {
      "anim": "slide",
      "from": 10,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 200,
      "loop": false
@@ -66,13 +69,14 @@
     {
      "anim": "haulout",
      "from": 16,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 260,
      "loop": false
     }
    ],
    "eyePixels": 359,
-   "rgbaSha256": "fc44c474fec27eb6eec91d7d9713637ae78c21367af3b2c2d8acddec918daf1d"
+   "rgbaSha256": "e577bca4389fdc9cb3b5b7897d5649f1a0e279ec3fa600e5501c060b31ebcf3e"
   },
   {
    "sheet": "GreySeal_rock_height.png",
@@ -99,6 +103,7 @@
     {
      "anim": "rest",
      "from": 0,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 200,
      "loop": true
@@ -106,6 +111,7 @@
     {
      "anim": "alert",
      "from": 6,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 800,
      "loop": false
@@ -113,6 +119,7 @@
     {
      "anim": "slide",
      "from": 10,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 200,
      "loop": false
@@ -120,6 +127,7 @@
     {
      "anim": "haulout",
      "from": 16,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 260,
      "loop": false
@@ -131,7 +139,7 @@
     "rangeMetres": 2,
     "reads": "metres above the pivot = zero + range x red / 255"
    },
-   "rgbaSha256": "4c00d485a72a17c9da89a27277e410f299b0baa90ab13c470330fc58b853f301"
+   "rgbaSha256": "2442b3d3803a2a3573b18fd241baed63d4e81bba3b7962bfecbc270d84b3f5c1"
   },
   {
    "sheet": "GreySeal_rock_under.png",
@@ -158,6 +166,7 @@
     {
      "anim": "rest",
      "from": 0,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 200,
      "loop": true
@@ -165,6 +174,7 @@
     {
      "anim": "alert",
      "from": 6,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 800,
      "loop": false
@@ -172,6 +182,7 @@
     {
      "anim": "slide",
      "from": 10,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 200,
      "loop": false
@@ -179,13 +190,14 @@
     {
      "anim": "haulout",
      "from": 16,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 260,
      "loop": false
     }
    ],
    "eyePixels": 359,
-   "rgbaSha256": "ef54f7a1c887593819647332702153c84b80ff9b68385988051ecb7fe8ad9416"
+   "rgbaSha256": "d9e2bc6bade928c52975ef595948db3eb11b864e196c82646dbe109f037954ab"
   },
   {
    "sheet": "GreySeal_rock_wet.png",
@@ -212,6 +224,7 @@
     {
      "anim": "rest",
      "from": 0,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 200,
      "loop": true
@@ -219,6 +232,7 @@
     {
      "anim": "alert",
      "from": 6,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 800,
      "loop": false
@@ -226,6 +240,7 @@
     {
      "anim": "slide",
      "from": 10,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 200,
      "loop": false
@@ -233,13 +248,14 @@
     {
      "anim": "haulout",
      "from": 16,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 260,
      "loop": false
     }
    ],
    "eyePixels": 359,
-   "rgbaSha256": "183a15a2c579ad391dcace992cbbf2341df6b1c5cdbdf7283ff39ac17d4de8c4"
+   "rgbaSha256": "072eddbc02a81276b46e428106b3418f9dc58068772a114a087d24b8162e908d"
   },
   {
    "sheet": "GreySeal_water_wet.png",
@@ -266,6 +282,7 @@
     {
      "anim": "swim",
      "from": 0,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 400,
      "loop": true
@@ -273,13 +290,14 @@
     {
      "anim": "dive",
      "from": 4,
+     "firstFrame": 0,
      "frames": 5,
      "ms": 200,
      "loop": false
     }
    ],
    "eyePixels": 148,
-   "rgbaSha256": "bed0b97533e01372c99ccb01236cd94b992e633e9e36c9fdcc79859e1debb042"
+   "rgbaSha256": "0c27975a22c685632e892b969b54ea036997e9d357d8f9c0ed758bd209c87b8a"
   },
   {
    "sheet": "GreySeal_water_height.png",
@@ -306,6 +324,7 @@
     {
      "anim": "swim",
      "from": 0,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 400,
      "loop": true
@@ -313,6 +332,7 @@
     {
      "anim": "dive",
      "from": 4,
+     "firstFrame": 0,
      "frames": 5,
      "ms": 200,
      "loop": false
@@ -324,7 +344,7 @@
     "rangeMetres": 2,
     "reads": "metres above the pivot = zero + range x red / 255"
    },
-   "rgbaSha256": "2b1e5068d628981411a6dd04feed0063046416142faad1b36a8a3ba2eff63ad2"
+   "rgbaSha256": "25b61567e822db5e2fb48177c83a919b85766f3249b29fa7780da9a5315f095a"
   },
   {
    "sheet": "GreySeal_water_under.png",
@@ -351,6 +371,7 @@
     {
      "anim": "swim",
      "from": 0,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 400,
      "loop": true
@@ -358,13 +379,14 @@
     {
      "anim": "dive",
      "from": 4,
+     "firstFrame": 0,
      "frames": 5,
      "ms": 200,
      "loop": false
     }
    ],
    "eyePixels": 148,
-   "rgbaSha256": "e85b26bac4fea960f174e51864f9c45f56ad7b6785630675cc56feec6c09545b"
+   "rgbaSha256": "59cbb2ee4fe8c6e349b6d0328067df3c6dfc2f375f0305f5ed41f8a9d4d2df49"
   },
   {
    "sheet": "GreySeal_rock_brown_dry.png",
@@ -391,6 +413,7 @@
     {
      "anim": "rest",
      "from": 0,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 200,
      "loop": true
@@ -398,6 +421,7 @@
     {
      "anim": "alert",
      "from": 6,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 800,
      "loop": false
@@ -405,6 +429,7 @@
     {
      "anim": "slide",
      "from": 10,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 200,
      "loop": false
@@ -412,13 +437,14 @@
     {
      "anim": "haulout",
      "from": 16,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 260,
      "loop": false
     }
    ],
    "eyePixels": 359,
-   "rgbaSha256": "a4e2db32b19509700f00c84caeafc6506d9630ec6676859cc724d93f63ad542c"
+   "rgbaSha256": "1cab7ba0b1458fb56041ab0a860713f9d884312f24e900d9d3e3b74cabe729ea"
   },
   {
    "sheet": "GreySeal_rock_brown_wet.png",
@@ -445,6 +471,7 @@
     {
      "anim": "rest",
      "from": 0,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 200,
      "loop": true
@@ -452,6 +479,7 @@
     {
      "anim": "alert",
      "from": 6,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 800,
      "loop": false
@@ -459,6 +487,7 @@
     {
      "anim": "slide",
      "from": 10,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 200,
      "loop": false
@@ -466,13 +495,14 @@
     {
      "anim": "haulout",
      "from": 16,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 260,
      "loop": false
     }
    ],
    "eyePixels": 359,
-   "rgbaSha256": "75b5a5d37e4406beaae5be95698b374468772bece7c8db9133f6252e24f84717"
+   "rgbaSha256": "af4c090dc9be2e2206ec184bf9c4249eaf0646250d44a4759d5109fc8dc99e56"
   },
   {
    "sheet": "GreySeal_rock_dark_dry.png",
@@ -499,6 +529,7 @@
     {
      "anim": "rest",
      "from": 0,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 200,
      "loop": true
@@ -506,6 +537,7 @@
     {
      "anim": "alert",
      "from": 6,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 800,
      "loop": false
@@ -513,6 +545,7 @@
     {
      "anim": "slide",
      "from": 10,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 200,
      "loop": false
@@ -520,13 +553,14 @@
     {
      "anim": "haulout",
      "from": 16,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 260,
      "loop": false
     }
    ],
    "eyePixels": 359,
-   "rgbaSha256": "b85789dbec8f743d33c5bb9e6974361004936eb7e9da022ae1420a55aa732d02"
+   "rgbaSha256": "d48987c1480a6ab2d493f3d84d7cd0f306e02d24f08788b796a30d470fa043d3"
   },
   {
    "sheet": "GreySeal_rock_dark_wet.png",
@@ -553,6 +587,7 @@
     {
      "anim": "rest",
      "from": 0,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 200,
      "loop": true
@@ -560,6 +595,7 @@
     {
      "anim": "alert",
      "from": 6,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 800,
      "loop": false
@@ -567,6 +603,7 @@
     {
      "anim": "slide",
      "from": 10,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 200,
      "loop": false
@@ -574,13 +611,14 @@
     {
      "anim": "haulout",
      "from": 16,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 260,
      "loop": false
     }
    ],
    "eyePixels": 359,
-   "rgbaSha256": "244bc6f218bd5b48d3d07ff33d0c0b214f7b2fa5a0a354ab5ac743279e3d5253"
+   "rgbaSha256": "7e64470dd6e568505b53e4424cf37371d8e2914c7cd7874a6542d4e46dc44a3f"
   },
   {
    "sheet": "GreySeal_water_brown_wet.png",
@@ -607,6 +645,7 @@
     {
      "anim": "swim",
      "from": 0,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 400,
      "loop": true
@@ -614,13 +653,14 @@
     {
      "anim": "dive",
      "from": 4,
+     "firstFrame": 0,
      "frames": 5,
      "ms": 200,
      "loop": false
     }
    ],
    "eyePixels": 148,
-   "rgbaSha256": "2b8621aa86ec1355b0b7a838987ee7bdb22f948ad77525d2ca04993d834b558d"
+   "rgbaSha256": "bba4f718f405d28277cfa844826159d33ac963451a0e8714f7c7f9e338a99df9"
   },
   {
    "sheet": "GreySeal_water_dark_wet.png",
@@ -647,6 +687,7 @@
     {
      "anim": "swim",
      "from": 0,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 400,
      "loop": true
@@ -654,13 +695,14 @@
     {
      "anim": "dive",
      "from": 4,
+     "firstFrame": 0,
      "frames": 5,
      "ms": 200,
      "loop": false
     }
    ],
    "eyePixels": 148,
-   "rgbaSha256": "cf30624dcf2bcba4233d5561915e61fea2f483d1784eaeca943b0e84151d3d72"
+   "rgbaSha256": "2efef6a5c2e13f6885f5c4a3839cddeb42bf0dd2e9576480b0a716e38d367e08"
   }
  ]
 }

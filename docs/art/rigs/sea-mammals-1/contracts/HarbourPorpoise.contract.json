@@ -2,8 +2,8 @@
  "rig": "docs/art/rigs/sea-mammals-1/rig/harbourPorpoiseRig.js",
  "global": "HarbourPorpoiseIso",
  "id": "wildlife.harbour_porpoise",
- "derivedFromRigSha256": "56f20ac9fe47703b69bb9ef62dc506e2a61eea81e1264da514e85ed15ad54d90",
- "derivedFromCoreSha256": "fb0c153b8b6a8ab293ff296861a981ec1d432dc06db4a7a7f1ee92d5032ba47d",
+ "derivedFromRigSha256": "a5d00a9e1e682bdac2f54f2bae15b7522c9416a9f02fed5ce68f1942c431ae45",
+ "derivedFromCoreSha256": "ad3530a2f6a819889f6b9216f2f25709210f631a1e8c534f2ae8caa3d4c16545",
  "pixelsPerUnit": 32,
  "rowOrder": [
   "N",
@@ -58,7 +58,7 @@
     }
    ],
    "eyePixels": 91,
-   "rgbaSha256": "db9e31521bd7f7fcc0ec489ccb953469c572eb29275f851d62881f3fa487667b"
+   "rgbaSha256": "ae021d1a6907b64a0a5c3c43243c50c8d988ce8779bbd1bd0a85c5164662c7b5"
   },
   {
    "sheet": "HarbourPorpoise_surface_height.png",
@@ -103,7 +103,7 @@
     "rangeMetres": 1.6,
     "reads": "metres above the pivot = zero + range x red / 255"
    },
-   "rgbaSha256": "04257068b9f8ee4386f863425610e805c5f70803e7418fedf213420d41b79393"
+   "rgbaSha256": "eaee2ccbaa923a7621d1b2ed9321ae1d491fc03b59644bb16c7154ae87af09f2"
   },
   {
    "sheet": "HarbourPorpoise_surface_under.png",
@@ -143,7 +143,7 @@
     }
    ],
    "eyePixels": 91,
-   "rgbaSha256": "b6993f375bb8d19e6d80d85e1b3d4ab6e29c6e1befbc375f2d6c9cb548f7beca"
+   "rgbaSha256": "1366294516437af9b88e3675713400e4e4b7f60e9d2399a9529668b7b0e3dfd7"
   },
   {
    "sheet": "HarbourPorpoise_swim_under.png",
@@ -190,7 +190,7 @@
     }
    ],
    "eyePixels": 84,
-   "rgbaSha256": "45539fc28694cc3d6c21a1ee737c02e936e1c35fec242499ba90dcb0a9e6f961"
+   "rgbaSha256": "df8fa2506cfce3272ab8ec4299fb29398b93a9430aa69795cf4ac83a663d77d1"
   },
   {
    "sheet": "HarbourPorpoise_swim_deep.png",
@@ -236,7 +236,7 @@
      "loop": false
     }
    ],
-   "rgbaSha256": "05b6d9dc0b6243e58d3eaa2fbe602612b8457389e9313f7e42838e59a42e30e6"
+   "rgbaSha256": "87965bb696d00c182d90b4c1127b2d716c53eb2be266fddc4388ae262079cf70"
   }
  ]
 }

@@ -25,7 +25,7 @@
     return part === 'ridge' ? 'back' : 'fin';
   }
   const coats = { wet: {
-    back: { ramp: ['#141b22', '#1f2a33', '#2c3843', '#3d4c57', '#6b808b', '#abbcc3'], sheen: [0.915, 0.990] },
+    back: { ramp: ['#141b22', '#1f2a33', '#2c3843', '#3d4c57', '#6b808b', '#abbcc3'], sheen: [0.50, 0.90] },
     fin: { ramp: ['#18212a', '#273440', '#394a57', '#546773'], steps: [-0.35, 0.05, 0.60] },
     flank: { ramp: ['#25313a', '#394751', '#4d5d67', '#64757f'] },
     white: { ramp: ['#8fa1a7', '#b7c5c7', '#d9e2e1', '#ebf0ee'], steps: [-0.35, 0.05, 0.55] },

@@ -1,0 +1,137 @@
+[
+ {
+  "animal": "wildlife.grey_seal",
+  "plate": "GreySeal_plate.png",
+  "pixelsPerMetre": 60,
+  "barMetres": 1,
+  "barPixels": 60,
+  "drawn": [
+   136,
+   37
+  ],
+  "inStepsOf20": true,
+  "small": {
+   "plate": "GreySeal_plate_small.png",
+   "room": [
+    89,
+    80
+   ],
+   "pixelsPerMetre": 20,
+   "barMetres": 1,
+   "barPixels": 20,
+   "drawn": [
+    45,
+    12
+   ],
+   "inStepsOf20": true
+  }
+ },
+ {
+  "animal": "wildlife.harbour_porpoise",
+  "plate": "HarbourPorpoise_plate.png",
+  "pixelsPerMetre": 80,
+  "barMetres": 1,
+  "barPixels": 80,
+  "drawn": [
+   132,
+   41
+  ],
+  "inStepsOf20": true,
+  "small": {
+   "plate": "HarbourPorpoise_plate_small.png",
+   "room": [
+    89,
+    80
+   ],
+   "pixelsPerMetre": 40,
+   "barMetres": 1,
+   "barPixels": 40,
+   "drawn": [
+    64,
+    20
+   ],
+   "inStepsOf20": true
+  }
+ },
+ {
+  "animal": "wildlife.long_finned_pilot_whale",
+  "plate": "PilotWhale_plate.png",
+  "pixelsPerMetre": 20,
+  "barMetres": 1,
+  "barPixels": 20,
+  "drawn": [
+   99,
+   29
+  ],
+  "inStepsOf20": true,
+  "small": {
+   "plate": "PilotWhale_plate_small.png",
+   "room": [
+    89,
+    80
+   ],
+   "pixelsPerMetre": 15,
+   "barMetres": 2,
+   "barPixels": 30,
+   "drawn": [
+    73,
+    22
+   ],
+   "inStepsOf20": false
+  }
+ },
+ {
+  "animal": "wildlife.minke_whale",
+  "plate": "MinkeWhale_plate.png",
+  "pixelsPerMetre": 18,
+  "barMetres": 2,
+  "barPixels": 36,
+  "drawn": [
+   146,
+   33
+  ],
+  "inStepsOf20": false,
+  "small": {
+   "plate": "MinkeWhale_plate_small.png",
+   "room": [
+    89,
+    80
+   ],
+   "pixelsPerMetre": 10,
+   "barMetres": 2,
+   "barPixels": 20,
+   "drawn": [
+    81,
+    18
+   ],
+   "inStepsOf20": false
+  }
+ },
+ {
+  "animal": "wildlife.humpback_whale",
+  "plate": "HumpbackWhale_plate.png",
+  "pixelsPerMetre": 11,
+  "barMetres": 5,
+  "barPixels": 55,
+  "drawn": [
+   146,
+   36
+  ],
+  "inStepsOf20": false,
+  "small": {
+   "plate": "HumpbackWhale_plate_small.png",
+   "room": [
+    89,
+    80
+   ],
+   "pixelsPerMetre": 6,
+   "barMetres": 5,
+   "barPixels": 30,
+   "drawn": [
+    78,
+    20
+   ],
+   "inStepsOf20": false
+  }
+ }
+]

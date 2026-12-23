@@ -20,8 +20,9 @@
   const UNDER = { base: 0.30, perMetre: 0.9, step: 0.14, max: 0.72 };
   const MIN_PATCH = 5;
   const unit = (v) => { const m = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / m, v[1] / m, v[2] / m]; };
-  const LN = unit([-0.42, 0.72, 0.52]);          // the birds' key light, upper left, fixed to the screen
-  const LN_TOP = unit([0, 0.80, 0.56]);          // sheet A only: straight above, since the game mirrors that sheet
+  const LN = unit([-0.52, 0.78, 0.34]);          // the birds' key light, upper left, fixed to the screen, but lower: it grazes the edge,
+                                                 // so the brightest step starts ON the upper left edge and no dark rim is left there
+  const LN_TOP = unit([0, 0.90, 0.40]);          // sheet A only: straight above, since the game mirrors that sheet
   const hex2rgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
   const mod = (a, n) => ((a % n) + n) % n;
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -142,7 +143,7 @@
       const w = cell.w, h = cell.h, sw = w * SS, sh = h * SS, zb = new Float32Array(sw * sh).fill(Infinity), key = new Int16Array(sw * sh).fill(-1), hz = new Float32Array(sw * sh), pt = new Uint8Array(sw * sh);
       const pal = [], palI = {}, tone = (m, i) => { const k = m + '/' + i; if (palI[k] == null) { palI[k] = pal.length; pal.push({ m, i, thin: false }); } return palI[k]; };
       const coat = opts.coat || spec.coat, MATS = spec.coats[coat], g = px * SS;
-      const HV = unit([L[0], L[1], L[2] + 1]);
+      const HV = unit([L[0], L[1], 0.08]);
       const wt = new Int32Array(sw * sh).fill(-1), wu = new Float32Array(sw * sh), wv = new Float32Array(sw * sh), sx = new Float64Array(V.length), sy = new Float64Array(V.length);
       for (let i = 0; i < V.length; i++) { sx[i] = Q[i][0] * g + cell.px * SS; sy[i] = cell.py * SS - Q[i][1] * g; }
       for (let ti = 0; ti < T.length; ti++) {                                                            // who is in front, sample by sample

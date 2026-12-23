@@ -32,7 +32,7 @@
     if (z > cape) return 'back'; if (z > cape - 0.055 && y > -0.45) return 'flank'; return y < -0.52 ? 'back' : 'belly';
   };
   const coats = { wet: {
-    back: { ramp: ['#141c24', '#1e2932', '#2b3843', '#40515e', '#7d939f', '#bccbd1'], sheen: [0.875, 0.985] },
+    back: { ramp: ['#141c24', '#1e2932', '#2b3843', '#40515e', '#7d939f', '#bccbd1'], sheen: [0.50, 0.90] },
     fin: { ramp: ['#1b252e', '#2b3843', '#40515e', '#667c89'], steps: [-0.35, 0.0, 0.50] },
     flank: { ramp: ['#2b3740', '#43525c', '#5b6c76', '#74868f', '#8c9da4'] },
     belly: { ramp: ['#5d6d74', '#8b999e', '#b4bfc0', '#cfd7d6', '#dfe5e3'] },

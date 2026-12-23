@@ -23,9 +23,9 @@
     return part === 'dorsal' ? 'fin' : 'fin';
   }
   const coats = { wet: {
-    back: { ramp: ['#0f1418', '#181f25', '#232c33', '#313d46', '#5f727d', '#a2b4bb'], sheen: [0.915, 0.990] },
+    back: { ramp: ['#0f1418', '#181f25', '#232c33', '#313d46', '#5f727d', '#a2b4bb'], sheen: [0.50, 0.90] },
     fin: { ramp: ['#12181d', '#202930', '#303c45', '#4a5a65'], steps: [-0.35, 0.05, 0.60] },
-    saddle: { ramp: ['#1b2329', '#28323a', '#38454d', '#48565f', '#74858e', '#a9babf'], sheen: [0.915, 0.990] },
+    saddle: { ramp: ['#1b2329', '#28323a', '#38454d', '#48565f', '#74858e', '#a9babf'], sheen: [0.50, 0.90] },
     throat: { ramp: ['#1f272d', '#39444b', '#57646b', '#6f7c82'] }, eye: { ramp: ['#060a0d'] } } };
 
   const V = 1.8, DEPTH = 1.5, roll = K.arch(DEPTH, 0.10, 3.7), last = K.over(DEPTH, 0.0, 3.7, 0.16, 1.1);
