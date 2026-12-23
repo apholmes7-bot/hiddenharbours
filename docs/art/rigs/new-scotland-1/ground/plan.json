@@ -68,6 +68,26 @@
     300
    ],
    [
+    -362,
+    250
+   ],
+   [
+    -357,
+    214
+   ],
+   [
+    -361,
+    182
+   ],
+   [
+    -360,
+    140
+   ],
+   [
+    -355.5,
+    112
+   ],
+   [
     -358,
     88
    ],
@@ -247,6 +267,26 @@
     [
      -358,
      300
+    ],
+    [
+     -362,
+     250
+    ],
+    [
+     -357,
+     214
+    ],
+    [
+     -361,
+     182
+    ],
+    [
+     -360,
+     140
+    ],
+    [
+     -355.5,
+     112
     ],
     [
      -358,
@@ -2185,12 +2225,16 @@
      124
     ],
     [
-     -346,
-     100
+     -345,
+     106
     ],
     [
      -351,
-     84
+     94
+    ],
+    [
+     -351,
+     82
     ],
     [
      -351,
@@ -4594,15 +4638,15 @@
     {
      "kind": "open water (below the spring low)",
      "from": -479.75,
-     "to": -358.25,
+     "to": -359.75,
      "ground": [
       -20,
-      -5.167
+      -11.139
      ]
     },
     {
      "kind": "land",
-     "from": -357.75,
+     "from": -359.25,
      "to": 479.75,
      "ground": [
       5.357,
@@ -4985,21 +5029,21 @@
   ],
   "stillTexels": 10412,
   "dryM2": {
-   "spring_low": 244307.5,
-   "mean": 237196.25,
-   "spring_high": 233655.25
+   "spring_low": 244552.25,
+   "mean": 237436.5,
+   "spring_high": 233893.25
   },
-  "waterShare": 0.554,
+  "waterShare": 0.553,
   "paintM2": {
-   "Silt": 282570.5,
-   "Grass": 152719.25,
+   "Silt": 282344,
+   "Grass": 152940.5,
    "Dirt": 47352,
-   "Shelf": 31759.75,
+   "Shelf": 31716,
    "Talus": 9959.75,
    "Mud": 4079.25,
-   "Irishmoss": 3975.25,
-   "Rockweed": 2262.5,
-   "Ledge": 1910,
+   "Irishmoss": 4011,
+   "Rockweed": 2267.25,
+   "Ledge": 1918.5,
    "Shingle": 529.75,
    "Path": 482
   }
@@ -5009,9 +5053,9 @@
    "file": "NewScotlandSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG (IHDR, one IDAT, IEND), 1920 x 1120, codes big-endian, filter 0, deflate 9",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 1960819,
-   "fileSha256": "81872469139d54dbb2073df15b7f04730f9a2df4f62265c5097cdfd357ae4760",
-   "pixelsSha256": "24bb6fc8252b485d5012e950f7df452e3775af92f9fe5514f9bb35c21edbd00c"
+   "fileBytes": 1962741,
+   "fileSha256": "813ca37d6b676dea4ae9389f6839adb49011aa868c2178bd67e1cc7b5c228db2",
+   "pixelsSha256": "6a1ff91dc640da9101662e4d9536189d11de4e4ec18184d400fc4018f9443fe2"
   },
   "still": {
    "file": "NewScotlandSeabed_StillTex_plan.png",
@@ -5031,9 +5075,9 @@
     "Sand",
     "Shingle"
    ],
-   "fileBytes": 36917,
-   "fileSha256": "d7665929acbc52a23deff8de27ea3bffac111fc83cfef356da547d894246863c",
-   "pixelsSha256": "02217f05ed6199c8f1c1f574249f4eea7c9b29aa8ea1cae74bf0cd6d0736fbf6"
+   "fileBytes": 36986,
+   "fileSha256": "b03719188664c3bc26a2369fb02869a48302c4ea8cb0cb29dfdfcba64fdcbf3e",
+   "pixelsSha256": "85d7999a3ec405de6de657420fa660c375eae35be8f36ceaf8d094676a88067c"
   },
   "splatB": {
    "file": "NewScotlandSplatB.png",
@@ -5045,9 +5089,9 @@
     "Silt",
     "Dirt"
    ],
-   "fileBytes": 42043,
-   "fileSha256": "44232dc43ce0b9ba401410f2605014a4afc860f355390af9e1258a61512757d2",
-   "pixelsSha256": "a3de09411a293330e8f5390a5c0a99111800582bbe6977746f68379bf2efd23a"
+   "fileBytes": 42104,
+   "fileSha256": "d2478bbd1b00672d1a36472920fc55773a1507b7bd67b44a253a0b5979250209",
+   "pixelsSha256": "b3699bb95dda02f655b08364846816d8618ab2114c4e41e66f4e8c93724f5959"
   },
   "splatC": {
    "file": "NewScotlandSplatC.png",
@@ -5073,9 +5117,9 @@
     "Musselbed",
     "Oysterreef"
    ],
-   "fileBytes": 17674,
-   "fileSha256": "ce016f9a77d2557d6188e02c52aa9c6ad322a675551a0921a8388504a08ee757",
-   "pixelsSha256": "b965b3ad9e8446a1c4e87e6bf180381afc6a4f7e41a6eaff70b096cffa8ef5fd"
+   "fileBytes": 17846,
+   "fileSha256": "f32b2286d0082112ab3a9d19750c3be7061b3304b8818c96a94a4e87870f4dad",
+   "pixelsSha256": "c761ba82f0fde7709d2ae72f88b6621dbf729b318c87a7bf9d2d5c8da5b226a4"
   },
   "splatE": {
    "file": "NewScotlandSplatE.png",
@@ -5087,9 +5131,9 @@
     "Lawn",
     "Mud"
    ],
-   "fileBytes": 15174,
-   "fileSha256": "6620ac1c394149f4d1014a994363574c6cf2f8abd3c11a9d26e166f57c88dfe7",
-   "pixelsSha256": "4b42b0116b56ac6787fc32805c2e3427129182ee1cd779573bbe21996e2f703c"
+   "fileBytes": 15213,
+   "fileSha256": "e9d54fe7fa10db37c1170b2e25706396e502f6e8823252fff1654cd3ba4a972b",
+   "pixelsSha256": "191ce0ebeff624251fe704ed665454ff83f1d7b7f16e0eb3924c6919c77267a5"
   },
   "splatF": {
    "file": "NewScotlandSplatF.png",

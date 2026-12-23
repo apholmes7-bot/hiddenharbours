@@ -70,6 +70,8 @@ function height(x, y) {
     for (const p of P.ponds) { const q = Math.hypot((x - p.c[0]) / p.r[0], (y - p.c[1]) / p.r[1]) + (vn(x / 6, y / 6, 61) - .5) * .16; if (q < 1) z = lerp(p.surface, p.bed, sm(1, .7, q)) - .02; else if (q < 1.7) z = lerp(p.surface + .25, z, sm(1, 1.7, q)); }
     if (x > 338 && x < 420 && y > -48 && y < -26) { const D = P.dock.inside; if (x < D[1] && y > D[2] && y < D[3]) z = P.dock.floor; }
   } else if (y > 74 && x > -300 && x < -204) { const q = lined(x, y, [[-290, 142], [-219, 142]]); if (q > 3 && MUD(x, y) === 0 && y > 141) z = Math.min(z, -4.9); }
+  /* the breakwater's stair: from its crest up through the cliff's lip */
+  if (Math.abs(x + 351) < 1.5 && y > 82 && y < 94.2) z = lerp(P.breakwater.crest, 12, clamp((y - 82.2) / 11.6, 0, 1));
   /* the edges: the strait is -20.0 flat, so that a later strait can meet it */
   if (x < -440) z = lerp(-20, z, sm(-470, -440, x)); if (y < -262 && x < 110) z = lerp(-20, z, Math.max(sm(-276, -262, y), sm(60, 110, x)));
   if (x < -372 && y > 262) z = lerp(-20, z, Math.max(sm(276, 262, y), sm(-384, -372, x)));

@@ -5,14 +5,14 @@ const P = module.exports = {};
 P.SIZE = [960, 560]; P.X0 = -480; P.Y1 = 280; P.PER = 2; P.RANGE = [-24, 24]; P.TIDE = 2.2; P.PICTURE_TIDE = 1.1;
 P.setting = { word: 'New Scotland lies south-east of the home region, across a large ocean strait (the director, 2026-12-23).', means: ['home lies to the north-west, out of sight: no shore of home is drawn, and none is seen from the hill', 'the west edge is open ocean along its whole length, and every ship comes in from there', 'the crossing is a voyage of its own and is not in this region'] };
 /* the shore at mean water, the land on its left hand going round; walls are steps, the rest is boulders and ledge */
-P.coast = [[-358, 300], [-358, 88], [-300, 88], [-297, 104], [-291, 118], [-290, 142], [-219, 142], [-212, 118], [-215, 96], [-209, 76], [-190, 71], [-168, 76], [-140, 73], [-112, 77], [-86, 72], [-60, 74], [-60, 5], [85, 5], [85, 0], [340, 0], [340, -60], [441, -60],
+P.coast = [[-358, 300], [-362, 250], [-357, 214], [-361, 182], [-360, 140], [-355.5, 112], [-358, 88], [-300, 88], [-297, 104], [-291, 118], [-290, 142], [-219, 142], [-212, 118], [-215, 96], [-209, 76], [-190, 71], [-168, 76], [-140, 73], [-112, 77], [-86, 72], [-60, 74], [-60, 5], [85, 5], [85, 0], [340, 0], [340, -60], [441, -60],
   [462, -66], [473, -92], [470, -132], [444, -160], [404, -176], [352, -186], [304, -201], [252, -224], [206, -252], [168, -300], [520, -300], [520, 300]];
 P.quays = [ // true steps: a wall face from a to b, water on its right hand
   { id: 'wall.nsc_landing_west', a: [-60, 74], b: [-60, 5], top: 3.4 }, { id: 'wall.nsc_landing_south', a: [-60, 5], b: [85, 5], top: 3.4 }, { id: 'wall.nsc_quay_step', a: [85, 5], b: [85, 0], top: 3.4 },
   { id: 'wall.nsc_cargo_quay', a: [85, 0], b: [340, 0], top: 3.4 }, { id: 'wall.nsc_yard_west', a: [340, 0], b: [340, -60], top: 3.4 }, { id: 'wall.nsc_yard_south', a: [340, -60], b: [441, -60], top: 3.4 }, { id: 'wall.nsc_cove_wharf', a: [-290, 142], b: [-219, 142], top: 3.4 }];
 /* offshore: metres from the shore, bed */
 P.steepTo = [[0, 0], [3, -1.6], [7, -3.6], [13, -6.4], [22, -10], [36, -13], [60, -15.5], [95, -18.2], [130, -20], [9999, -20]];
-P.headland = { poly: [[-358, 300], [-358, 88], [-300, 88], [-300, 128], [-304, 170], [-296, 215], [-300, 300]], top: 12, cliffs: [[[-358, 88], [-300, 88]], [[-358, 300], [-358, 88]]] };
+P.headland = { poly: [[-358, 300], [-362, 250], [-357, 214], [-361, 182], [-360, 140], [-355.5, 112], [-358, 88], [-300, 88], [-300, 128], [-304, 170], [-296, 215], [-300, 300]], top: 12, cliffs: [[[-358, 88], [-300, 88]], [[-358, 300], [-358, 88]]] };
 P.breakwater = { id: 'breakwater.nsc', pts: [[-352, 88], [-351, 50], [-348, 14], [-345, -18]], crest: 4.5, half: 3, side: 1.35, what: 'granite armour; its head carries a light; closed in a blow' };
 P.ledges = { id: 'shoal.nsc_ledges', at: [-330, -190], across: 40, top: -1.0, what: 'awash at half tide, hidden at high: the teeth', buoy: [-326, -158] };
 /* water kept or made deep. bed: at or below, in metres */
@@ -73,7 +73,7 @@ P.lanes = [
   { id: 'lane.nsc_light', name: 'the light\'s road', surface: 'gravel', width: 3, pts: [[-252, 160], [-272, 166], [-296, 172], [-318, 156], [-332, 138]], z: [5, 6.5, 10, 12, 12] }];
 P.paths = [
   { id: 'path.nsc_lookout', name: 'to the whale look-out', width: 1.5, pts: [[-332, 138], [-342, 150], [-354, 160]] },
-  { id: 'path.nsc_breakwater', name: 'the breakwater walk', width: 2, pts: [[-338, 124], [-346, 100], [-351, 84], [-351, 50], [-348, 14], [-345, -14]] },
+  { id: 'path.nsc_breakwater', name: 'the breakwater walk', width: 2, pts: [[-338, 124], [-345, 106], [-351, 94], [-351, 82], [-351, 50], [-348, 14], [-345, -14]] },
   { id: 'path.nsc_hill', name: 'the hill steps', width: 1.8, pts: [[52, 236], [92, 240], [116, 240], [132, 244], [148, 249]] },
   { id: 'path.nsc_quay_walk', name: 'the walk off the ferry', width: 3, pts: [[-60, 35], [-57.8, 34.4], [-57.8, 66.4], [-45, 66.6], [-32, 67], [-15.5, 74], [-15.5, 106]] },
   { id: 'path.nsc_harbour_walk', name: 'the dry way round, crossing no traffic', width: 2.4, pts: [[-57.8, 33], [-46, 31.4], [48, 31.2], [58, 33.6], [66, 40.6], [69.4, 50], [69.4, 97.4]] }];
