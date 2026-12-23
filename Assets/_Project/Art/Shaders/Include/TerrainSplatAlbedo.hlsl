@@ -117,7 +117,11 @@ float TSA_BaseSlice(int i, float2 wp)
 float2 TSA_MatUV(int i, float2 wp)
 {
     float2 uv = wp / MAT_METRES[i];
-    if (MAT_OFFSET[i] > 0.5)
+    // Move the grain by whole art texels per eight-metre turf tile, even when
+    // neighbouring cells draw the same variant. All four maps use this address.
+    if (i == 0 || i == 18)
+        uv += floor(256.0 * float2(TSA_Hash21(floor(uv) + 7.0), TSA_Hash21(floor(uv) + 19.0))) / 256.0;
+    else if (MAT_OFFSET[i] > 0.5)
     {
         float2 cell = floor(wp / max(_DetailOffsetCellMetres, 1.0));
         uv += float2(TSA_Hash21(cell), TSA_Hash21(cell + 17.0));

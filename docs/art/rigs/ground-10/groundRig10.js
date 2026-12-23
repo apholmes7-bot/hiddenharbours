@@ -8,9 +8,9 @@
 
    What is different from pass 9, in one line each:
      CLUMPS     Grass is drawn as clumps: a low dome of ONE flat tone whose top edge is blades, laid like shingles so
-                each covers the foot of the one behind. No texel is sprinkled by itself.
-     TONES      A tile's variety is two or three palettes a small step apart, not bands up and down. The bands are left
-                to the light, and each palette can go its own way in autumn.
+                each covers the foot of the one behind. Short strokes break up the faces of the clumps.
+     TONES      Clumps use neighbouring palettes. Grain moves a few pixels into the neighbouring bands before
+                relighting. Flower heads fade to the colour of dry stems as the meadow dies back.
      EVEN       The field that places tones has everything broader than about a metre taken out of it, so no tile has a
                 patch you could point at, and an 8 m repeat has nothing to repeat.
      VARIANTS   Grass comes three to a step. The three share one frame, so any may lie beside any other.
@@ -37,15 +37,18 @@
     // wild grass: worn turf, sward, rank meadow
     thinA: [CL.VEG, .6, '#717a43', '#667041', '#746e49', '#857b5d'], thinB: [CL.VEG, .6, '#7c8149', '#707946', '#7f774e', '#8d8263'], thinC: [CL.VEG, .6, '#66703f', '#5d683d', '#6a6746', '#7b7258'],
     soil: [CL.SOIL, .6, '#7b684b', '#78684b', '#75654b', '#7a6c55'],
-    turfA: [CL.VEG, .62, '#5b6d33', '#4c6030', '#69663a', '#80744f'], turfB: [CL.VEG, .62, '#697737', '#546830', '#746f3f', '#8b7f5a'], turfC: [CL.VEG, .62, '#506531', '#465b30', '#57613a', '#746a4b'],
-    turfD: [CL.VEG, .62, '#7c7d43', '#5b6f35', '#85794a', '#958a63'],
-    rankA: [CL.VEG, .66, '#4e5e2f', '#3b5029', '#6f6640', '#716644'], rankB: [CL.VEG, .66, '#5b6832', '#445829', '#7f7247', '#7f734d'], rankC: [CL.VEG, .66, '#44562d', '#344829', '#5d5e3a', '#61583d'],
-    rankD: [CL.VEG, .66, '#6a6f39', '#4d602d', '#8b7d4e', '#8a7e57'],
+    turfA: [CL.VEG, .62, '#5b6d33', '#485d2f', '#69663a', '#80744f'], turfB: [CL.VEG, .62, '#697737', '#546634', '#746f3f', '#8b7f5a'], turfC: [CL.VEG, .62, '#506531', '#3f5936', '#57613a', '#746a4b'],
+    turfD: [CL.VEG, .62, '#7c7d43', '#5f703a', '#85794a', '#958a63'],
+    rankA: [CL.VEG, .66, '#4e5e2f', '#39512f', '#6f6640', '#716644'], rankB: [CL.VEG, .66, '#5b6832', '#435933', '#7f7247', '#7f734d'], rankC: [CL.VEG, .66, '#44562d', '#334a2c', '#5d5e3a', '#61583d'],
+    rankD: [CL.VEG, .66, '#6a6f39', '#4d6031', '#8b7d4e', '#8a7e57'],
     straw: [CL.LITTER, .6, '#837c49', '#556335', '#948651', '#968b64'], seed: [CL.LITTER, .6, '#73723f', '#4a5c2e', '#85784a', '#8c815b'],
+    buttercup: [CL.VEG, .5, '#898144', '#a78c43', '#88743e', '#887957'],
+    vetch: [CL.VEG, .5, '#757352', '#806c81', '#796241', '#7c7359'],
+    flint: [CL.ROCK, .55, '#736e60'],
     // mown grass
     letA: [CL.VEG, .62, '#637636', '#54693a', '#5f693d', '#837c5c'], letB: [CL.VEG, .62, '#727f3b', '#5e7139', '#6b7140', '#8a8363'], letC: [CL.VEG, .62, '#566a35', '#4b6038', '#55613b', '#797255'],
     keptA: [CL.VEG, .62, '#698338', '#58733a', '#5d723c', '#868061'], keptB: [CL.VEG, .62, '#75893c', '#617b3c', '#687a41', '#8b8567'], keptC: [CL.VEG, .62, '#5f7937', '#516b39', '#556a3a', '#807a5c'],
-    cutA: [CL.VEG, .62, '#6d873f', '#648140', '#667b40', '#8c8562'], cutB: [CL.VEG, .62, '#748c41', '#6a8742', '#6d8243', '#8f8865'], cutC: [CL.VEG, .62, '#66803e', '#5e7a3e', '#5f743e', '#88815f'],
+    cutA: [CL.VEG, .62, '#6d873f', '#5c793e', '#667b40', '#8c8562'], cutB: [CL.VEG, .62, '#748c41', '#648042', '#6d8243', '#8f8865'], cutC: [CL.VEG, .62, '#66803e', '#57733c', '#5f743e', '#88815f'],
     clover: [CL.VEG, .62, '#577538', '#4c6a3a', '#50663b', '#7e785b'], moss: [CL.VEG, .62, '#697637', '#5a6d35', '#5b693a', '#777355'],
     head: [CL.VEG, 0, ['#5d7a40', '#6b8544', '#75893c', '#838f45', '#92984f'], ['#546a3f', '#66804a', '#7d9459', '#8da267', '#9bad74'], ['#5c6a47', '#6e7b51', '#848c5e', '#969c6b', '#a5a978'], ['#6b6750', '#7b765c', '#8b8567', '#989170', '#a39b79']],
     // under the trees
@@ -379,13 +382,69 @@
     }
   }
 
+  // Broken strokes across the clump faces. Hash each possible start independently so the
+  // grain can bunch and open out. Match the shared variant frame, including wrapped strokes.
+  // Keep the existing relief: a root darkens its own texels without casting a second shadow.
+  function grain(c, key) {
+    const t = c.t, meadow = key === 'grass', lawn = key === 'lawn';
+    const density = lawn ? .105 : meadow ? .19 : .12;
+    const flowers = meadow && c.step > 0 ? [c.pal('buttercup'), c.pal('vetch')] : null;
+    const stone = lawn ? null : c.pal('flint');
+    const gust = c.field(19, 820);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const seed = c.seed + 8042 + (c.near(x, y) > EDGE + 3 ? c.variant * VSEED : 0);
+      if (hash2(x, y, seed) > density * (1 + .24 * gust(x, y))) continue;
+      const i = t.i(x, y), p = t.pal[i], cls = ROLES[c.roles[p]][0];
+      if (cls !== CL.VEG && cls !== CL.SOIL) continue;
+      const h = k => hash2(x, y, seed + 73 * k);
+      const dark = h(1) < .44, band = dark ? 1 : 3;
+      const blade = meadow && cls === CL.VEG && h(2) < .32;
+      const up = blade || h(3) < (meadow ? .45 : .22);
+      const end = t.i(x + (up ? 0 : 1), y - (up ? 1 : 0));
+      if (ROLES[c.roles[t.pal[end]]][0] !== cls) continue;
+      t.pal[end] = p;
+      t.band[i] = t.band[end] = band;
+      if (!lawn && h(4) < .42) {
+        const tip = t.i(x + (up ? (h(5) < .5 ? -1 : 1) : 2), y - (up ? 2 : 0));
+        t.band[tip] = blade ? 3 : band;
+      }
+      // Small paired flecks held against a darker lip. No isolated white highlights.
+      const accent = h(6);
+      if (flowers && blade && accent < .018) {
+        t.pal[end] = t.pal[t.i(x + 1, y - 1)] = flowers[h(7) < .65 ? 0 : 1];
+        t.band[end] = t.band[t.i(x + 1, y - 1)] = 2;
+        t.band[i] = 1;
+      } else if (stone != null && !up && accent > .994) {
+        t.pal[i] = t.pal[end] = stone;
+        t.band[i] = t.band[end] = 2;
+        t.band[t.i(x, y + 1)] = 1;
+      }
+    }
+    // Join singletons left where two strokes crossed to a neighbour of the
+    // same material. Keep a few broken tips so the blades don't read as stripes.
+    if (!meadow) return;
+    const pal = t.pal.slice(), band = t.band.slice();
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const i = t.i(x, y), near = [t.i(x, y - 1), t.i(x, y + 1), t.i(x + 1, y), t.i(x - 1, y)];
+      if (near.some(j => pal[i] === pal[j] && band[i] === band[j])) continue;
+      const n = hash2(x, y, c.seed + 301);
+      if (n < .5) continue;
+      const j = near[Math.floor((n - .5) * 8)];
+      if (ROLES[c.roles[pal[i]]][0] !== ROLES[c.roles[pal[j]]][0]) continue;
+      t.pal[i] = pal[j];
+      t.band[i] = band[j];
+    }
+  }
+
   // ---- the tiles ---------------------------------------------------------------------------------------------------
   const STEPS = ['_Lo', '', '_Hi'], TILES = [];
   for (const [key, M] of Object.entries(MATS)) { M.metres = 8; for (let step = 0; step < 3; step++) for (let v = 0; v < M.variants; v++) TILES.push({ name: M.name + (v ? '_v' + (v + 1) : '') + STEPS[step], key, step, variant: v }); }
   function build(key, step, o) {
     const M = MATS[key]; if (!M) throw new Error('groundRig10: no material ' + key);
     const t = new P.Tile(N, N), c = painter(t, step, (o && o.variant) | 0, (o && o.seed) || M.seeds[step]);
-    M.paint(c, step); if (M.round && M.round[step]) round(t, M.round[step]); return { tile: t, relief: M.relief, roles: c.roles, key, step };
+    M.paint(c, step);
+    if (key === 'grass' || key === 'lawn' || key === 'tilled') grain(c, key);
+    if (M.round && M.round[step]) round(t, M.round[step]); return { tile: t, relief: M.relief, roles: c.roles, key, step };
   }
   root.GroundRig10 = { N, SEASONS, STEPS, ROLES, MATS, TILES, ramp, build };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

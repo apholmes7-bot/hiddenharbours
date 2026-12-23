@@ -167,7 +167,10 @@ def paint(region, verify):
         m = eligible & yard
         kind[m], cover[m] = 18, value
     for u, v, width, depth in cfg["rough"]:
-        m = eligible & rect(u, v, width, depth)
+        # The dry area is a patch within the yard. Let its edges follow the
+        # same drift as the meadow, without tracing the lot corners.
+        radius = ((x-u)*2/width)**2 + ((y-v)*2/depth)**2
+        m = eligible & (radius < 1 + .17*drift)
         kind[m], cover[m] = 0, 48
     m = beds & land & ((kind == 7) | eligible)
     kind[m], cover[m] = 23, 128
