@@ -1,3 +1,4 @@
+using System.Linq;
 using HiddenHarbours.Core;
 using UnityEngine;
 
@@ -11,6 +12,7 @@ namespace HiddenHarbours.Art
         IRoadLightSwitch _power;
         IRoadEngine _engine;
         VehicleMeshDef _def;
+        Vector3[] _beamOrigins;
         SceneLight[] _lights;
 
         public void Clear()
@@ -33,12 +35,17 @@ namespace HiddenHarbours.Art
             _engine = transform.parent.GetComponent<IRoadEngine>();
             _pose = pose;
             _def = def;
-            _lights = new SceneLight[def.HeadLenses.Length * 2 + def.TailLenses.Length];
+            // Overlapping pools multiply. Keep every lens visible, but share a
+            // throw per side (or one on the centreline for a single headlamp).
+            _beamOrigins = def.HeadLenses.GroupBy(p => System.Math.Sign(p.x))
+                .Select(side => side.Aggregate((a, b) => a + b) / side.Count()).ToArray();
+            int heads = def.HeadLenses.Length;
+            int firstTail = heads + _beamOrigins.Length;
+            _lights = new SceneLight[firstTail + def.TailLenses.Length];
             for (int i = 0; i < _lights.Length; i++)
             {
-                int heads = def.HeadLenses.Length;
-                bool beam = i >= heads && i < heads * 2;
-                bool head = i < heads * 2;
+                bool head = i < firstTail;
+                bool beam = head && i >= heads;
                 var lamp = new GameObject(beam ? "Road pool" : head ? "Headlamp" : "Tail lamp");
                 lamp.transform.SetParent(transform, false);
                 var light = lamp.AddComponent<SceneLight>();
@@ -79,8 +86,9 @@ namespace HiddenHarbours.Art
             {
                 if (_lights[i].gameObject.activeSelf != on) _lights[i].gameObject.SetActive(on);
                 if (!on) continue;
-                int tail = i - 2 * heads;
-                var lens = tail < 0 ? _def.HeadLenses[i % heads] : _def.TailLenses[tail];
+                int beam = i - heads;
+                var lens = beam < 0 ? _def.HeadLenses[i] :
+                    beam < _beamOrigins.Length ? _beamOrigins[beam] : _def.TailLenses[beam - _beamOrigins.Length];
                 // Project the lamp and its foot separately. Only the lens rises
                 // above the road, even on a pitched or rolled body.
                 var foot = _pose.TransformPoint(new Vector3(lens.x, lens.y, 0));

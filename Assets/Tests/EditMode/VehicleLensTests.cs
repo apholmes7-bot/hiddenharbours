@@ -1,5 +1,7 @@
 #if UNITY_EDITOR
 using System;
+using System.Linq;
+using HiddenHarbours.Art;
 using HiddenHarbours.Core;
 using NUnit.Framework;
 using UnityEditor;
@@ -7,8 +9,54 @@ using UnityEngine;
 
 namespace HiddenHarbours.Tests.EditMode
 {
+    public sealed class LensTestPower : MonoBehaviour, IRoadLightSwitch
+    {
+        public bool RunningLights => true;
+    }
+
     public class VehicleLensTests
     {
+        [Test]
+        public void EveryVehicleGlowsAtEachLensAndThrowsOneBeamPerSide()
+        {
+            var ids = AssetDatabase.FindAssets("t:VehicleMeshDef", new[] { "Assets/_Project/Data/Vehicles/Meshes" });
+            Assert.IsNotEmpty(ids);
+            var root = new GameObject("Vehicle", typeof(LensTestPower));
+            try
+            {
+                var lamps = new GameObject("Lights").AddComponent<RoadLamps>();
+                lamps.transform.SetParent(root.transform, false);
+                foreach (string guid in ids)
+                {
+                    var d = AssetDatabase.LoadAssetAtPath<VehicleMeshDef>(AssetDatabase.GUIDToAssetPath(guid));
+                    lamps.Fit(root.transform, d);
+                    var lights = lamps.GetComponentsInChildren<SceneLight>();
+                    var glows = lights.Where(l => l.DrawsBloom && l.transform.position.y > 0);
+                    CollectionAssert.AreEquivalent(d.HeadLenses, glows.Select(Socket).ToArray(), d.Id);
+                    var beams = lights.Where(l => l.Shape == SceneLight.LightShape.Cone).ToArray();
+                    var sides = d.HeadLenses.Select(p => Math.Sign(p.x)).Distinct().ToArray();
+                    Assert.AreEqual(sides.Length, beams.Length, d.Id);
+                    foreach (int side in sides)
+                    {
+                        var points = d.HeadLenses.Where(p => Math.Sign(p.x) == side).ToArray();
+                        var beam = beams.Single(l => Math.Sign(l.transform.position.x) == side);
+                        var centre = new Vector3(points.Average(p => p.x), points.Average(p => p.y), points.Average(p => p.z));
+                        Assert.AreEqual(centre, Socket(beam), d.Id);
+                        Assert.IsFalse(beam.DrawsBloom, d.Id);
+                        Assert.AreEqual(d.HeadlightRange, beam.ReachMetres, d.Id);
+                        Assert.AreEqual(d.HeadlightHalfAngle, beam.ConeHalfAngle, d.Id);
+                        Assert.AreEqual(d.RoadPoolIntensity, beam.Intensity, d.Id);
+                    }
+                    CollectionAssert.AreEquivalent(d.TailLenses,
+                        lights.Where(l => l.transform.position.y < 0).Select(Socket).ToArray(), d.Id);
+                }
+            }
+            finally { UnityEngine.Object.DestroyImmediate(root); }
+        }
+
+        static Vector3 Socket(SceneLight light) =>
+            new Vector3(light.transform.position.x, light.transform.position.y, light.LampHeightMeters);
+
         [Test]
         public void EverySocketIsMirroredAndOnItsOwnGlass()
         {
