@@ -1,0 +1,443 @@
+[
+  {
+    "id": "saltbox_dooryard",
+    "node": "yard_saltbox",
+    "at": [
+      23.4,
+      12.35
+    ],
+    "heading": 180
+  },
+  {
+    "id": "farmhouse_dooryard",
+    "node": "lane_farmhouse",
+    "at": [
+      39.2,
+      12.7
+    ],
+    "heading": 180
+  },
+  {
+    "id": "farmhouse_dooryard_b",
+    "node": "lane_farmhouse",
+    "at": [
+      38.6,
+      12.7
+    ],
+    "heading": 180
+  },
+  {
+    "id": "farmhouse_dooryard_c",
+    "node": "lane_farmhouse",
+    "at": [
+      39.8,
+      12.7
+    ],
+    "heading": 180
+  },
+  {
+    "id": "post_office_door",
+    "node": "lane_post_office",
+    "at": [
+      18.18,
+      31.85
+    ],
+    "heading": 0
+  },
+  {
+    "id": "green_a",
+    "node": "lane_hall",
+    "at": [
+      8,
+      12.5
+    ],
+    "heading": 270
+  },
+  {
+    "id": "green_b",
+    "node": "lane_hall",
+    "at": [
+      9.8,
+      13.6
+    ],
+    "heading": 270
+  },
+  {
+    "id": "green_c",
+    "node": "lane_hall",
+    "at": [
+      8,
+      13.5
+    ],
+    "heading": 90
+  },
+  {
+    "id": "green_d",
+    "node": "lane_hall",
+    "at": [
+      9.8,
+      12.5
+    ],
+    "heading": 0
+  },
+  {
+    "id": "green_e",
+    "node": "lane_hall",
+    "at": [
+      8.9,
+      14.7
+    ],
+    "heading": 180
+  },
+  {
+    "id": "garden_rows_a",
+    "node": "yard_west_garden",
+    "at": [
+      -19.2,
+      19.9
+    ],
+    "heading": 270
+  },
+  {
+    "id": "garden_rows_b",
+    "node": "yard_west_garden",
+    "at": [
+      -19.2,
+      22.6
+    ],
+    "heading": 270
+  },
+  {
+    "id": "hall_step",
+    "node": "hall_door",
+    "at": [
+      9.3,
+      15.6
+    ],
+    "heading": 180
+  },
+  {
+    "id": "well",
+    "node": "lane_hall",
+    "at": [
+      14.4,
+      12.7
+    ],
+    "heading": 0
+  },
+  {
+    "id": "hearth_e",
+    "node": "lane_hall",
+    "at": [
+      7.6,
+      13.6
+    ],
+    "heading": 270
+  },
+  {
+    "id": "hearth_n",
+    "node": "cross_walk",
+    "at": [
+      5.6,
+      15.3
+    ],
+    "heading": 180
+  },
+  {
+    "id": "notice_board",
+    "node": "cross_walk",
+    "at": [
+      4.7,
+      8.8
+    ],
+    "heading": 0
+  },
+  {
+    "id": "green_bench_w",
+    "node": "lane_school",
+    "at": [
+      -6.6,
+      25
+    ],
+    "heading": 180
+  },
+  {
+    "id": "green_bench_e",
+    "node": "lane_school",
+    "at": [
+      -3.4,
+      25
+    ],
+    "heading": 180
+  },
+  {
+    "id": "garden_bench",
+    "node": "garden_gate",
+    "at": [
+      -17.5,
+      16.4
+    ],
+    "heading": 0
+  },
+  {
+    "id": "mending",
+    "node": "lane_barren",
+    "at": [
+      37.5,
+      31.4
+    ],
+    "heading": 0
+  },
+  {
+    "id": "washing",
+    "node": "lane_farmhouse",
+    "at": [
+      45.5,
+      17.3
+    ],
+    "heading": 0
+  },
+  {
+    "id": "chopping",
+    "node": "yard_basil_house",
+    "at": [
+      -28.85,
+      5.4
+    ],
+    "heading": 0
+  },
+  {
+    "id": "horseshoe_w",
+    "node": "garden_gate",
+    "at": [
+      -10.2,
+      20.2
+    ],
+    "heading": 180
+  },
+  {
+    "id": "horseshoe_e",
+    "node": "green_walk_foot",
+    "at": [
+      -2.2,
+      20.2
+    ],
+    "heading": 180
+  },
+  {
+    "id": "supper_n_1",
+    "node": "lane_hall",
+    "at": [
+      7.6,
+      10.2
+    ],
+    "heading": 180
+  },
+  {
+    "id": "supper_s_1",
+    "node": "lane_hall",
+    "at": [
+      7.6,
+      8.3
+    ],
+    "heading": 0
+  },
+  {
+    "id": "supper_n_2",
+    "node": "lane_hall",
+    "at": [
+      8.2,
+      10.2
+    ],
+    "heading": 180
+  },
+  {
+    "id": "supper_s_2",
+    "node": "lane_hall",
+    "at": [
+      8.2,
+      8.3
+    ],
+    "heading": 0
+  },
+  {
+    "id": "supper_n_3",
+    "node": "lane_hall",
+    "at": [
+      8.8,
+      10.2
+    ],
+    "heading": 180
+  },
+  {
+    "id": "supper_s_3",
+    "node": "lane_hall",
+    "at": [
+      8.8,
+      8.3
+    ],
+    "heading": 0
+  },
+  {
+    "id": "supper_n_4",
+    "node": "lane_hall",
+    "at": [
+      9.4,
+      10.2
+    ],
+    "heading": 180
+  },
+  {
+    "id": "supper_s_4",
+    "node": "lane_hall",
+    "at": [
+      9.4,
+      8.3
+    ],
+    "heading": 0
+  },
+  {
+    "id": "supper_n_5",
+    "node": "lane_hall",
+    "at": [
+      10,
+      10.2
+    ],
+    "heading": 180
+  },
+  {
+    "id": "supper_s_5",
+    "node": "lane_hall",
+    "at": [
+      10,
+      8.3
+    ],
+    "heading": 0
+  },
+  {
+    "id": "supper_n_6",
+    "node": "lane_hall",
+    "at": [
+      10.6,
+      10.2
+    ],
+    "heading": 180
+  },
+  {
+    "id": "supper_s_6",
+    "node": "lane_hall",
+    "at": [
+      10.6,
+      8.3
+    ],
+    "heading": 0
+  },
+  {
+    "id": "supper_n_7",
+    "node": "lane_hall",
+    "at": [
+      11.2,
+      10.2
+    ],
+    "heading": 180
+  },
+  {
+    "id": "supper_s_7",
+    "node": "lane_hall",
+    "at": [
+      11.2,
+      8.3
+    ],
+    "heading": 0
+  },
+  {
+    "id": "supper_n_8",
+    "node": "lane_hall",
+    "at": [
+      11.8,
+      10.2
+    ],
+    "heading": 180
+  },
+  {
+    "id": "supper_s_8",
+    "node": "lane_hall",
+    "at": [
+      11.8,
+      8.3
+    ],
+    "heading": 0
+  },
+  {
+    "id": "supper_n_9",
+    "node": "lane_hall",
+    "at": [
+      12.4,
+      10.2
+    ],
+    "heading": 180
+  },
+  {
+    "id": "supper_s_9",
+    "node": "lane_hall",
+    "at": [
+      12.4,
+      8.3
+    ],
+    "heading": 0
+  },
+  {
+    "id": "supper_n_10",
+    "node": "lane_hall",
+    "at": [
+      13,
+      10.2
+    ],
+    "heading": 180
+  },
+  {
+    "id": "supper_s_10",
+    "node": "lane_hall",
+    "at": [
+      13,
+      8.3
+    ],
+    "heading": 0
+  },
+  {
+    "id": "supper_n_11",
+    "node": "lane_hall",
+    "at": [
+      13.6,
+      10.2
+    ],
+    "heading": 180
+  },
+  {
+    "id": "supper_s_11",
+    "node": "lane_hall",
+    "at": [
+      13.6,
+      8.3
+    ],
+    "heading": 0
+  },
+  {
+    "id": "supper_n_12",
+    "node": "lane_hall",
+    "at": [
+      14.2,
+      10.2
+    ],
+    "heading": 180
+  },
+  {
+    "id": "supper_s_12",
+    "node": "lane_hall",
+    "at": [
+      14.2,
+      8.3
+    ],
+    "heading": 0
+  }
+]

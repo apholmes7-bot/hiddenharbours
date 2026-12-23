@@ -15,6 +15,9 @@ namespace HiddenHarbours.App.Editor
         public readonly Json Data = Json.Parse(File.ReadAllText(Path), Path);
         public readonly Dictionary<string, HallSquareSheets.Sheet> Sheets =
             HallSquareSheets.Read().ToDictionary(s => s.name);
+        public static List<Json> Stations => Json.Parse(File.ReadAllText(HallSquareSheets.Source +
+            "stations.json"), "Hall Square stations").Items;
+
         public List<Json> Rows(string field) => Data.Get(field).Items;
         public Json Row(string field, string key) => Rows(field).Single(r => r.Get("id").Text == key);
         public static Vector2 Point(Json a) => new Vector2(a.Items[0].Float("x"), a.Items[1].Float("y"));

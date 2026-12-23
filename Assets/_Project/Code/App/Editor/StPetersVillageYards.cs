@@ -19,6 +19,8 @@ namespace HiddenHarbours.App.Editor
                 StPetersYards.GeneralStoreYard => "general_store",
                 StPetersYards.SageCottageYard => "sage_cottage",
                 StPetersYards.HarbourGableYard => "harbour_gable",
+                StPetersYards.RedSaltboxYard => "red_saltbox",
+                StPetersYards.WhiteFarmhouseYard => "white_farmhouse",
                 StPetersYards.WhiteGableYard => "white_gable",
                 _ => null,
             };
