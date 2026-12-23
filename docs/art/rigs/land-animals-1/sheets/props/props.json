@@ -11,7 +11,12 @@
     "x": 27,
     "y": 17
    },
-   "rgbaSha256": "00e1b9224a713d91eab316f7fcbeb524c44121bbd2f0ecebe34b3308da3bb342"
+   "rgbaSha256": "00e1b9224a713d91eab316f7fcbeb524c44121bbd2f0ecebe34b3308da3bb342",
+   "mouth": {
+    "x": 0,
+    "y": -0.3,
+    "heading": 4
+   }
   },
   "foxDen_snow": {
    "file": "foxDen_snow.png",
@@ -21,7 +26,84 @@
     "x": 27,
     "y": 17
    },
-   "rgbaSha256": "22534d76d0742d888c02f4f9d29620b4c05b656ab76d101235ce9aa902f0f7c2"
+   "rgbaSha256": "22534d76d0742d888c02f4f9d29620b4c05b656ab76d101235ce9aa902f0f7c2",
+   "mouth": {
+    "x": 0,
+    "y": -0.3,
+    "heading": 4
+   }
+  },
+  "binPairOpen": {
+   "file": "binPairOpen.png",
+   "w": 57,
+   "h": 50,
+   "pivotTopLeft": {
+    "x": 31,
+    "y": 37
+   },
+   "rgbaSha256": "1aecbf68dcae0b99804897831c657c756633d20026e718a9694a27a850aa63c0",
+   "replaces": "Town/msProp_913a53.png",
+   "perch": {
+    "x": 0.12,
+    "y": 0,
+    "height": 1.02,
+    "heading": 6,
+    "on": "the shut blue lid"
+   }
+  },
+  "binPairOpen_snow": {
+   "file": "binPairOpen_snow.png",
+   "w": 57,
+   "h": 50,
+   "pivotTopLeft": {
+    "x": 31,
+    "y": 37
+   },
+   "rgbaSha256": "94e4db45fc59725340d0a8be94228f1b04227aabb7826c61244cfd62eebe4902",
+   "replaces": "Town/msProp_913a53.png",
+   "perch": {
+    "x": 0.12,
+    "y": 0,
+    "height": 1.02,
+    "heading": 6,
+    "on": "the shut blue lid"
+   }
+  },
+  "binOpen": {
+   "file": "binOpen.png",
+   "w": 36,
+   "h": 44,
+   "pivotTopLeft": {
+    "x": 23,
+    "y": 30
+   },
+   "rgbaSha256": "1aeafb2361effb5892c61571492dad9c29a5408cfa6ee7ce9791df3c67440bc3",
+   "replaces": "FuelStop/SetPiece_bin.png, frame RigDir 4",
+   "perch": {
+    "x": 0.18,
+    "y": 0,
+    "height": 0.92,
+    "heading": 6,
+    "on": "the east rim"
+   }
+  },
+  "binOpen_snow": {
+   "file": "binOpen_snow.png",
+   "w": 36,
+   "h": 44,
+   "pivotTopLeft": {
+    "x": 23,
+    "y": 30
+   },
+   "rgbaSha256": "fa014b0ac178735cfa74dbaff3cc7e003e498fb1f6fc821e0e0f4960ed4ff2c5",
+   "replaces": "FuelStop/SetPiece_bin.png, frame RigDir 4",
+   "perch": {
+    "x": 0.18,
+    "y": 0,
+    "height": 0.92,
+    "heading": 6,
+    "on": "the east rim"
+   }
   }
  }
 }

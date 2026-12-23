@@ -44,15 +44,15 @@ function planOf(cx, k) {
   if (P.seasons && !P.seasons.includes(season)) return home;
   const out = windowOf(S(H.out), h, day); if (!out) { const b = S(H.bask); if (b && inWin(h, b.hours) && P.bask && P.bask.length) { const block = Math.floor(k / b.beats); if (u(block, SALT.bask) < b.share) return { node: P.bask[Math.floor(u(block, SALT.spot) * P.bask.length) % P.bask.length], kind: 'bask', season }; } return home; }
   const night = out.day * 4 + out.i; if (H.everyNights) { const due = mod(out.day + Math.floor(cx.shared(0, SALT.phase) * H.everyNights), H.everyNights) === 0; if (!due && cx.shared(night, SALT.night) >= H.extraNights) return home; } else { const sh = S(H.share); if (sh != null && sh < 1 && cx.shared(night, SALT.night) >= sh) return home; }
-  const m = windowOf(S(H.momentHours), h, day); if (m) { const L = P.lookouts, w = L[(Math.floor(cx.shared(m.day * 4 + m.i, SALT.lookout) * L.length) + cx.slot) % L.length]; return { node: w.nodes[mod(k, w.nodes.length)], kind: 'moment', season, lookout: w.id }; }
+  const m = windowOf(S(H.momentHours), h, day); if (m && P.lookouts.length) { const L = P.lookouts, w = L[(Math.floor(cx.shared(m.day * 4 + m.i, SALT.lookout) * L.length) + cx.slot) % L.length]; return { node: w.nodes[mod(k, w.nodes.length)], kind: 'moment', season, lookout: w.id }; }
   const R = P.roam.filter(r => !r.season || r.season.includes(season)); return { node: R[(Math.floor(cx.shared(k, SALT.roam) * R.length) + cx.slot) % R.length].node, kind: 'roam', season, feed: 1 };
 }
 
 /* the acts of a beat after it has arrived: whole phrases while they fit, then a filler that can stop anywhere */
 function actsOf(cx, k, plan, room) {
-  const { H, M, u } = cx, acts = [], book = H.acts[plan.kind] || H.acts.roam; let t = 0, n = 0; const len = (it) => { const m = M[it.s]; if (it.t) return it.t[0] + u(k * 64 + n++, SALT.length) * (it.t[1] - it.t[0]); return (it.loops || 1) * m.n * m.ms / 1000; };
-  const base = Math.floor(u(k, SALT.heading) * 8); let list = book.phrases, order = plan.kind === 'moment' ? 0 : Math.floor(u(k, SALT.act) * list.length), off = [0, 0];
-  for (let guard = 0; guard < 12; guard++) { const ph = list[(order + guard) % list.length], items = ph.map(it => Object.assign({}, it, { len: len(it) })), sum = items.reduce((a, i) => a + i.len, 0); if (t + sum > room - 0.05) break; for (const it of items) { const h = mod(base + (it.turn || 0) + (it.free ? guard : 0), 8), m = M[it.s], a = { s: it.s, from: t, len: it.len, h, x: off[0], y: off[1], rev: it.rev }; if (m.travel) { a.travel = m.travel; off = [off[0] + STEP[h][0] * m.travel, off[1] + STEP[h][1] * m.travel]; } acts.push(a); t += it.len; } }
+  const { H, M, u, P } = cx, fixed = P.face ? P.face[plan.node] : undefined, acts = [], book = H.acts[plan.kind] || H.acts.roam; let t = 0, n = 0; const len = (it) => { const m = M[it.s]; if (it.t) return it.t[0] + u(k * 64 + n++, SALT.length) * (it.t[1] - it.t[0]); return (it.loops || 1) * m.n * m.ms / 1000; };
+  const base = fixed !== undefined ? fixed : Math.floor(u(k, SALT.heading) * 8); let list = book.phrases, order = plan.kind === 'moment' ? 0 : Math.floor(u(k, SALT.act) * list.length), off = [0, 0];
+  for (let guard = 0; guard < 12; guard++) { const ph = list[(order + guard) % list.length], items = ph.map(it => Object.assign({}, it, { len: len(it) })), sum = items.reduce((a, i) => a + i.len, 0); if (t + sum > room - 0.05) break; for (const it of items) { const h = mod(base + (it.turn || 0) + (it.free ? guard : 0), 8), m = M[it.s], a = { s: it.s, from: t, len: it.len, h, x: off[0], y: off[1], rev: it.rev }; if (m.travel) { const w = it.rev ? -m.travel : m.travel, o2 = [off[0] + STEP[h][0] * w, off[1] + STEP[h][1] * w]; a.travel = m.travel; if (it.rev) { a.x = o2[0]; a.y = o2[1]; } off = o2; } acts.push(a); t += it.len; } }
   acts.push({ s: book.filler || 'stand', from: t, len: 1e9, h: acts.length ? acts[acts.length - 1].h : base, x: off[0], y: off[1] }); return acts;
 }
 
@@ -69,8 +69,8 @@ function schedule(kit, seed, speciesId, placeId, slotId, time, tide, weather) {
   if (t < go) { let d = t * v, i = 0; const N = R.pts; while (i < N.length - 2) { const l = Math.hypot(N[i + 1][0] - N[i][0], N[i + 1][1] - N[i][1]); if (d <= l) break; d -= l; i++; } const a = N[i], b = N[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return { present: true, x: a[0] + (b[0] - a[0]) * d / l, y: a[1] + (b[1] - a[1]) * d / l, heading: headingOf(b[0] - a[0], b[1] - a[1]), state: g, frame: mod(fr(M[g], t), M[g].n), moment: null, coat }; }
   if (plan.kind === 'home') return away;
   const at = P.nodes[plan.node], acts = actsOf(cx, k, plan, B - go), q = t - go; let a = acts[0]; for (const c of acts) if (q >= c.from) a = c; const m = M[a.s], s = q - a.from; let f = fr(m, s); f = m.loop ? mod(f, m.n) : Math.min(m.n - 1, f); if (a.rev) f = m.n - 1 - f;
-  let x = at[0] + a.x, y = at[1] + a.y; if (a.travel) { const [f0, f1] = m.travelFrames, c = Math.max(0, Math.min(1, (s * 1000 / m.ms - f0) / (f1 - f0))); x += STEP[a.h][0] * a.travel * c; y += STEP[a.h][1] * a.travel * c; }
-  const spot = P.face && P.face[plan.node]; return { present: true, x, y, heading: spot != null ? spot : a.h, state: a.s, frame: f, moment: m.moment || null, coat };
+  let x = at[0] + a.x, y = at[1] + a.y; if (a.travel) { const [f0, f1] = m.travelFrames, c = Math.max(0, Math.min(1, ((a.rev ? a.len - s : s) * 1000 / m.ms - f0) / (f1 - f0))); x += STEP[a.h][0] * a.travel * c; y += STEP[a.h][1] * a.travel * c; }
+  return { present: true, x, y, heading: a.h, state: a.s, frame: f, moment: m.moment || null, coat };
 }
 
 /* how much bigger or smaller its distances are for the wind; the seal's own sum (SealMind.WindScale).  from: person to animal; wind: the way it blows, m/s */
@@ -95,6 +95,12 @@ function react(kit, speciesId, state, who, scale, dt) {
   }
   return s;
 }
-/* where it goes: the nearest cover it can reach without coming nearer the person than it already is (or than its second distance) */
-function coverFor(P, x, y, px, py, leave) { let best = null; const now = Math.hypot(x - px, y - py); for (const id of P.cover) { const c = P.nodes[id], l = Math.hypot(c[0] - x, c[1] - y) || 1e-6, t = Math.max(0, Math.min(1, ((px - x) * (c[0] - x) + (py - y) * (c[1] - y)) / (l * l))), pass = Math.hypot(x + (c[0] - x) * t - px, y + (c[1] - y) * t - py), end = Math.hypot(c[0] - px, c[1] - py), cost = l + (pass < Math.min(now, leave) - 0.75 ? 1000 : 0) + (end < leave * 1.5 ? 200 : 0); if (!best || cost < best.cost) best = { id, x: c[0], y: c[1], metres: l, cost, passes: pass }; } return best; }
+/* where it goes when it leaves: along the proven legs, to the cover that is near, does not lead past the person,
+   and cannot be cut off by someone running nine tenths as fast as it does (`room`).
+   gives { id, pts: the way from here, metres, passes: the nearest it comes to the person on the way }.  p: where the person stands. */
+function coverFor(P, x, y, px, py, leave) {
+  const N = P.nodes, seg = (a, b, q) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / l)) : 0; return Math.hypot(q[0] - a[0] - t * dx, q[1] - a[1] - t * dy); };
+  let ends = [], d0 = Infinity; for (const [a, b] of P.legs) { const d = seg(N[a], N[b], [x, y]); if (d < d0 - 1e-9) { d0 = d; ends = [a, b]; } } if (d0 > 0.6) { let m = Infinity; for (const k of Object.keys(N)) { const d = Math.hypot(N[k][0] - x, N[k][1] - y); if (d < m) { m = d; ends = [k]; } } }
+  const now = Math.hypot(x - px, y - py); let best = null; for (const id of P.cover) for (const e of ends) { const pts = [[x, y], ...route(P, e, id).pts]; if (pts.length > 2 && Math.hypot(pts[2][0] - x, pts[2][1] - y) < 1e-6) pts.splice(1, 1); let l = 0, pass = now, room = now; for (let i = 1; i < pts.length; i++) { const g = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); for (let q = 0; q <= g; q += 0.5) room = Math.min(room, Math.hypot(pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * q / (g || 1) - px, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * q / (g || 1) - py) - (l + q) * 0.9); l += g; pass = Math.min(pass, seg(pts[i - 1], pts[i], [px, py])); } const end = Math.hypot(N[id][0] - px, N[id][1] - py), floor = Math.min(now, leave), cost = l + (pass < floor - 0.75 ? 300 + 100 * (floor - pass) : 0) + (end < leave ? 60 : 0) + (room < 1.2 ? 200 + 60 * (1.2 - room) : 0); if (!best || cost < best.cost) best = { id, pts, metres: l, cost, passes: pass }; } return best;
+}
 module.exports = { schedule, react, coverFor, windScale, hashId, mix, unit32, unit, route, headingOf, planOf, SALT, DAY, HOUR, STEP };
