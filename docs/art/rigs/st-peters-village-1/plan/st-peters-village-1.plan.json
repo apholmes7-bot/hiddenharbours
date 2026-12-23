@@ -1,0 +1,2643 @@
+{
+ "schema": "hidden-harbours/st-peters-village-1-plan@1",
+ "note": "Written by tools/build-plan.cjs; do not edit by hand.",
+ "units": "world units: x east, y screen-north; 1 m of ground going north is 0.6428 units; widths in metres",
+ "facing": "cell k looks 45 k degrees clockwise from north; cell 4 shows the front to the camera",
+ "fixed": {
+  "start": [
+   5,
+   0
+  ],
+  "junction": [
+   2.5,
+   7
+  ],
+  "tavernStrip": [
+   -13.3,
+   11.5,
+   -1.2,
+   14.1
+  ]
+ },
+ "widths": {
+  "street": 4,
+  "lane": 2.5,
+  "footpath": 1.5,
+  "trodden": 0.8
+ },
+ "square": {
+  "name": "the Hall Square",
+  "outline": [
+   [
+    0.2,
+    8
+   ],
+   [
+    6.2,
+    7.8
+   ],
+   [
+    16.7,
+    7.8
+   ],
+   [
+    16.7,
+    16.3
+   ],
+   [
+    2.6,
+    17.7
+   ],
+   [
+    0.2,
+    17.7
+   ]
+  ],
+  "heart": {
+   "surface": "cobble",
+   "poly": [
+    [
+     3.5,
+     10
+    ],
+    [
+     4.3,
+     8.7
+    ],
+    [
+     6.2,
+     8.2
+    ],
+    [
+     15.6,
+     8.2
+    ],
+    [
+     16.3,
+     9.2
+    ],
+    [
+     16.3,
+     14.6
+    ],
+    [
+     15.3,
+     16
+    ],
+    [
+     12.4,
+     16.5
+    ],
+    [
+     6,
+     16.5
+    ],
+    [
+     4,
+     15.9
+    ],
+    [
+     3.5,
+     14.6
+    ]
+   ]
+  },
+  "edges": {
+   "north": "the hall’s long front and its porch",
+   "east": "the East Walk, Rose’s fence and her red house",
+   "south": "the low wall, then the slip road",
+   "west": "the tavern’s east gable, across the Green Walk"
+  },
+  "why": "The junction where both roads come in opens straight onto it, the hall closes it to the north with its door to the camera, and the way from the store to the tavern, the wharf and Rose’s crosses it."
+ },
+ "green": {
+  "name": "the School Green",
+  "outline": [
+   [
+    -16.4,
+    19
+   ],
+   [
+    -0.5,
+    19
+   ],
+   [
+    -0.5,
+    26.4
+   ],
+   [
+    -16.4,
+    26.4
+   ]
+  ],
+  "clearMiddle": [
+   -12.2,
+   20.6,
+   -3.4,
+   24.8
+  ],
+  "why": "Open grass across the street from the school. South of it the tavern’s roof hides the ground up to y 18.8, so nothing is laid lower than that."
+ },
+ "buildings": [
+  {
+   "id": "school",
+   "name": "the school",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Buildings/Village/Village_school.png",
+    "cell": "_d4"
+   },
+   "at": [
+    -11.4,
+    35.423
+   ],
+   "cell": 4,
+   "footMetres": [
+    6.36,
+    7.63
+   ],
+   "footprint": [
+    -14.58,
+    32.971,
+    -8.22,
+    37.875
+   ],
+   "door": {
+    "at": [
+     -11.4,
+     32.971
+    ],
+    "wall": "s"
+   },
+   "sortY": 32.971,
+   "stays": true
+  },
+  {
+   "id": "general_store",
+   "name": "the general store",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Buildings/Shops/Shopfront_generalStore.png",
+    "cell": "_d4"
+   },
+   "at": [
+    2.5,
+    35.422
+   ],
+   "cell": 4,
+   "footMetres": [
+    8,
+    10
+   ],
+   "footprint": [
+    -1.5,
+    32.208,
+    6.5,
+    38.636
+   ],
+   "door": {
+    "at": [
+     2.5,
+     32.209
+    ],
+    "wall": "s"
+   },
+   "sortY": 32.208,
+   "stays": true
+  },
+  {
+   "id": "harbour_gable",
+   "name": "the harbour gable",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Buildings/Village/Village_harbourGable.png",
+    "cell": "_d2"
+   },
+   "at": [
+    -6.25,
+    46.125
+   ],
+   "cell": 2,
+   "footMetres": [
+    8.26,
+    6.72
+   ],
+   "footprint": [
+    -10.38,
+    43.965,
+    -2.12,
+    48.285
+   ],
+   "door": {
+    "at": [
+     -6.25,
+     43.965
+    ],
+    "wall": "s"
+   },
+   "sortY": 43.965,
+   "stays": true
+  },
+  {
+   "id": "sage_cottage",
+   "name": "the sage cottage",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Buildings/Village/Village_sageCottage.png",
+    "cell": "_d4"
+   },
+   "at": [
+    -21.5,
+    41.643
+   ],
+   "cell": 4,
+   "footMetres": [
+    6.6,
+    8.05
+   ],
+   "footprint": [
+    -24.8,
+    39.056,
+    -18.2,
+    44.23
+   ],
+   "door": {
+    "at": [
+     -21.5,
+     39.056
+    ],
+    "wall": "s"
+   },
+   "sortY": 39.056,
+   "stays": true
+  },
+  {
+   "id": "cream_saltbox",
+   "name": "the cream saltbox",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Buildings/Village/Village_creamSaltbox.png",
+    "cell": "_d4"
+   },
+   "at": [
+    28.5,
+    35.704
+   ],
+   "cell": 4,
+   "footMetres": [
+    6.84,
+    8.47
+   ],
+   "footprint": [
+    25.08,
+    32.982,
+    31.92,
+    38.426
+   ],
+   "door": {
+    "at": [
+     28.5,
+     32.982
+    ],
+    "wall": "s"
+   },
+   "sortY": 32.982,
+   "stays": true
+  },
+  {
+   "id": "white_gable",
+   "name": "the white gable",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Buildings/Village/Village_whiteGable.png",
+    "cell": "_d4"
+   },
+   "at": [
+    53,
+    35.204
+   ],
+   "cell": 4,
+   "footMetres": [
+    6.84,
+    8.47
+   ],
+   "footprint": [
+    49.58,
+    32.482,
+    56.42,
+    37.926
+   ],
+   "door": {
+    "at": [
+     53,
+     32.482
+    ],
+    "wall": "s"
+   },
+   "sortY": 32.482,
+   "stays": true
+  },
+  {
+   "id": "tavern",
+   "name": "the tavern",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Buildings/Tavern/Village_stPetersTavern.png",
+    "cell": "_d2"
+   },
+   "at": [
+    -7.25,
+    8.6875
+   ],
+   "cell": 2,
+   "footMetres": [
+    12.04,
+    8.88
+   ],
+   "footprint": [
+    -13.27,
+    5.833,
+    -1.23,
+    11.542
+   ],
+   "door": {
+    "at": [
+     -7.25,
+     5.83
+    ],
+    "wall": "s"
+   },
+   "sortY": 5.833,
+   "stays": true
+  },
+  {
+   "id": "net_loft",
+   "name": "the red net loft",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Buildings/Village/Village_stPetersNetLoft.png",
+    "cell": "_d4"
+   },
+   "at": [
+    -30,
+    8
+   ],
+   "cell": 4,
+   "footMetres": [
+    4.09,
+    5.55
+   ],
+   "footprint": [
+    -32.045,
+    6.216,
+    -27.955,
+    9.784
+   ],
+   "door": {
+    "at": [
+     -30,
+     6.216
+    ],
+    "wall": "s"
+   },
+   "sortY": 6.216,
+   "stays": true,
+   "shut": true
+  },
+  {
+   "id": "post_office",
+   "name": "the post office",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Buildings/Shops/Shopfront_postOffice.png",
+    "cell": "_d4"
+   },
+   "at": [
+    16.5,
+    35.766
+   ],
+   "cell": 4,
+   "footMetres": [
+    7,
+    8.5
+   ],
+   "footprint": [
+    13,
+    33.034,
+    20,
+    38.498
+   ],
+   "door": {
+    "at": [
+     18.18,
+     33.034
+    ],
+    "wall": "s"
+   },
+   "sortY": 33.034,
+   "movesFrom": [
+    15,
+    43
+   ],
+   "why": "The plan of 2025-11 gave it this lot and its path ends there today; the building never came. Its front joins the store’s."
+  },
+  {
+   "id": "red_saltbox",
+   "name": "the red saltbox",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Buildings/Village/Village_redSaltbox.png",
+    "cell": "_d4"
+   },
+   "at": [
+    22.6,
+    18
+   ],
+   "cell": 4,
+   "footMetres": [
+    6.96,
+    8.68
+   ],
+   "footprint": [
+    19.12,
+    15.21,
+    26.08,
+    20.79
+   ],
+   "door": {
+    "at": [
+     22.6,
+     15.21
+    ],
+    "wall": "s"
+   },
+   "sortY": 15.21,
+   "movesFrom": [
+    25,
+    8
+   ],
+   "turnsFrom": 6,
+   "why": "The east side of the square. Turned a quarter so its own front door meets the lane and the camera sees it."
+  },
+  {
+   "id": "white_farmhouse",
+   "name": "the white farmhouse",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Buildings/Village/Village_whiteFarmhouse.png",
+    "cell": "_d4"
+   },
+   "at": [
+    38.2,
+    16.9
+   ],
+   "cell": 4,
+   "footMetres": [
+    7.68,
+    9.94
+   ],
+   "footprint": [
+    34.36,
+    13.705,
+    42.04,
+    20.095
+   ],
+   "door": {
+    "at": [
+     38.2,
+     13.705
+    ],
+    "wall": "s"
+   },
+   "sortY": 13.705,
+   "movesFrom": [
+    21,
+    26
+   ],
+   "turnsFrom": 5,
+   "why": "The biggest lot, at the end of the lane, room round it for a kitchen garden. Off the street it stands on today."
+  },
+  {
+   "id": "basil_house",
+   "name": "Basil’s gambrel",
+   "art": {
+    "house": "basilGambrel"
+   },
+   "at": [
+    -24,
+    8.6
+   ],
+   "cell": 4,
+   "footMetres": [
+    6.84,
+    8.47
+   ],
+   "footprint": [
+    -27.42,
+    5.878,
+    -20.58,
+    11.322
+   ],
+   "door": {
+    "at": [
+     -24,
+     5.878
+    ],
+    "wall": "s"
+   },
+   "sortY": 5.878,
+   "isNew": true,
+   "replaces": "the second white gable picture, in the same place on the same footprint with the same door",
+   "why": "One man and his boats: low eaves, a loft to hang gear in."
+  },
+  {
+   "id": "island_hall",
+   "name": "the island hall",
+   "art": {
+    "piece": "islandHall",
+    "o": {
+     "state": "mended"
+    }
+   },
+   "at": [
+    9.3,
+    20.7
+   ],
+   "cell": 4,
+   "footMetres": [
+    13.2,
+    9
+   ],
+   "footprint": [
+    2.7,
+    17.807,
+    15.9,
+    23.593
+   ],
+   "door": {
+    "at": [
+     9.3,
+     17.807
+    ],
+    "wall": "s"
+   },
+   "sortY": 17.807,
+   "isNew": true,
+   "states": [
+    "tired",
+    "mended"
+   ],
+   "why": "The weekly evening and the winter suppers. The north side of the square; its roof stops short of Green Row, so it hides nobody on the street."
+  }
+ ],
+ "paths": [
+  {
+   "id": "green_row",
+   "name": "Green Row",
+   "class": "street",
+   "widthMetres": 4,
+   "surface": "gravel",
+   "pts": [
+    [
+     -19,
+     28.3
+    ],
+    [
+     57,
+     28.3
+    ]
+   ],
+   "ends": [
+    "path:bluff_walk",
+    "path:plot_path"
+   ],
+   "route": "route.stpeters.school_lane"
+  },
+  {
+   "id": "green_step",
+   "name": "the Green Step",
+   "class": "lane",
+   "widthMetres": 2.5,
+   "surface": "gravel",
+   "pts": [
+    [
+     2.5,
+     7
+    ],
+    [
+     2.5,
+     11
+    ]
+   ],
+   "ends": [
+    "junction",
+    "path:square_lane"
+   ],
+   "route": "route.stpeters.green_step"
+  },
+  {
+   "id": "green_walk",
+   "name": "the Green Walk",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "flag",
+   "pts": [
+    [
+     2.5,
+     11
+    ],
+    [
+     0.9,
+     13.6
+    ],
+    [
+     0.9,
+     25.4
+    ],
+    [
+     2.5,
+     28.3
+    ]
+   ],
+   "ends": [
+    "path:green_step",
+    "path:green_row"
+   ],
+   "route": "route.stpeters.green_walk",
+   "was": "straight up x 2.5; now round the hall’s west end"
+  },
+  {
+   "id": "square_lane",
+   "name": "Rose’s Lane",
+   "class": "lane",
+   "widthMetres": 2.5,
+   "surface": "gravel",
+   "pts": [
+    [
+     2.5,
+     11
+    ],
+    [
+     38.2,
+     11
+    ]
+   ],
+   "ends": [
+    "path:green_step",
+    "gate:white_farmhouse"
+   ],
+   "route": "route.stpeters.cross_walk_east",
+   "was": "y 12.5, stopping at the East Walk"
+  },
+  {
+   "id": "east_walk",
+   "name": "the East Walk",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "gravel",
+   "pts": [
+    [
+     17.4,
+     11
+    ],
+    [
+     17.4,
+     28.3
+    ]
+   ],
+   "ends": [
+    "path:square_lane",
+    "path:green_row"
+   ],
+   "route": "route.stpeters.east_walk",
+   "was": "x 13.25"
+  },
+  {
+   "id": "farm_walk",
+   "name": "the Farm Walk",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "dirt",
+   "pts": [
+    [
+     30.2,
+     28.3
+    ],
+    [
+     30.2,
+     11
+    ]
+   ],
+   "ends": [
+    "path:green_row",
+    "path:square_lane"
+   ],
+   "route": "route.stpeters.farm_walk",
+   "was": "x 34, stopping at y 17.9"
+  },
+  {
+   "id": "bluff_path",
+   "name": "the Bluff Path",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "dirt",
+   "pts": [
+    [
+     -6.25,
+     28.3
+    ],
+    [
+     -6.25,
+     41.5
+    ]
+   ],
+   "ends": [
+    "path:green_row",
+    "gate:harbour_gable"
+   ],
+   "route": "route.stpeters.bluff_path"
+  },
+  {
+   "id": "bluff_walk",
+   "name": "the Bluff Walk",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "dirt",
+   "pts": [
+    [
+     -17.5,
+     28.3
+    ],
+    [
+     -17.5,
+     34.5
+    ]
+   ],
+   "ends": [
+    "path:green_row",
+    "path:shore_walk"
+   ],
+   "route": "route.stpeters.bluff_walk"
+  },
+  {
+   "id": "shore_walk",
+   "name": "the Shore Walk",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "dirt",
+   "pts": [
+    [
+     -37.409,
+     34.5
+    ],
+    [
+     -17.5,
+     34.5
+    ]
+   ],
+   "ends": [
+    "shore",
+    "path:bluff_walk"
+   ],
+   "route": "route.stpeters.shore_walk"
+  },
+  {
+   "id": "garden_walk",
+   "name": "the Garden Walk",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "dirt",
+   "pts": [
+    [
+     -17.5,
+     28.3
+    ],
+    [
+     -17.5,
+     14.6
+    ]
+   ],
+   "ends": [
+    "path:green_row",
+    "gate:west_garden"
+   ],
+   "route": "route.stpeters.garden_walk",
+   "was": "joined to the Garden Path at y 12.5, which ran through the ground kept for the tavern"
+  },
+  {
+   "id": "barren_gap",
+   "name": "the Barren Gap",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "dirt",
+   "pts": [
+    [
+     41,
+     28.3
+    ],
+    [
+     41,
+     43.5
+    ]
+   ],
+   "ends": [
+    "path:green_row",
+    "shore"
+   ],
+   "route": "route.stpeters.barren_gap",
+   "note": "meets the barren path of terrain pass 9 at its north end"
+  },
+  {
+   "id": "plot_path",
+   "name": "Ginny’s path",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "dirt",
+   "pts": [
+    [
+     57,
+     28.3
+    ],
+    [
+     62,
+     27
+    ],
+    [
+     76.74,
+     26.13
+    ]
+   ],
+   "ends": [
+    "path:green_row",
+    "gate:ginny_plot"
+   ],
+   "route": "route.stpeters.plot_path"
+  },
+  {
+   "id": "walk_school",
+   "name": "the walk to the school",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "dirt",
+   "pts": [
+    [
+     -11.4,
+     28.3
+    ],
+    [
+     -11.4,
+     32.97
+    ]
+   ],
+   "ends": [
+    "path",
+    "door:school"
+   ],
+   "route": "route.stpeters.school_walk"
+  },
+  {
+   "id": "walk_general_store",
+   "name": "the walk to the general store",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "flag",
+   "pts": [
+    [
+     2.5,
+     28.3
+    ],
+    [
+     2.5,
+     32.209
+    ]
+   ],
+   "ends": [
+    "path",
+    "door:general_store"
+   ],
+   "route": "route.stpeters.general_store_walk"
+  },
+  {
+   "id": "walk_post_office",
+   "name": "the walk to the post office",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "flag",
+   "pts": [
+    [
+     18.18,
+     28.3
+    ],
+    [
+     18.18,
+     33.034
+    ]
+   ],
+   "ends": [
+    "path",
+    "door:post_office"
+   ],
+   "route": "route.stpeters.post_office_walk"
+  },
+  {
+   "id": "walk_cream_saltbox",
+   "name": "the walk to the cream saltbox",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "dirt",
+   "pts": [
+    [
+     28.5,
+     28.3
+    ],
+    [
+     28.5,
+     32.98
+    ]
+   ],
+   "ends": [
+    "path",
+    "door:cream_saltbox"
+   ],
+   "route": "route.stpeters.cream_saltbox_walk"
+  },
+  {
+   "id": "walk_white_gable",
+   "name": "the walk to the white gable",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "dirt",
+   "pts": [
+    [
+     53,
+     28.3
+    ],
+    [
+     53,
+     32.48
+    ]
+   ],
+   "ends": [
+    "path",
+    "door:white_gable"
+   ],
+   "route": "route.stpeters.white_gable_walk"
+  },
+  {
+   "id": "walk_sage_cottage",
+   "name": "the walk to the sage cottage",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "dirt",
+   "pts": [
+    [
+     -21.5,
+     34.5
+    ],
+    [
+     -21.5,
+     39.05
+    ]
+   ],
+   "ends": [
+    "path",
+    "door:sage_cottage"
+   ],
+   "route": "route.stpeters.sage_cottage_walk"
+  },
+  {
+   "id": "walk_harbour_gable",
+   "name": "the walk to the harbour gable",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "dirt",
+   "pts": [
+    [
+     -6.25,
+     41.5
+    ],
+    [
+     -6.25,
+     43.97
+    ]
+   ],
+   "ends": [
+    "path",
+    "door:harbour_gable"
+   ],
+   "route": "route.stpeters.harbour_gable_walk"
+  },
+  {
+   "id": "walk_red_saltbox",
+   "name": "the walk to the red saltbox",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "flag",
+   "pts": [
+    [
+     22.6,
+     11
+    ],
+    [
+     22.6,
+     15.21
+    ]
+   ],
+   "ends": [
+    "path",
+    "door:red_saltbox"
+   ],
+   "route": "route.stpeters.red_saltbox_walk"
+  },
+  {
+   "id": "walk_white_farmhouse",
+   "name": "the walk to the white farmhouse",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "flag",
+   "pts": [
+    [
+     38.2,
+     11
+    ],
+    [
+     38.2,
+     13.7
+    ]
+   ],
+   "ends": [
+    "path",
+    "door:white_farmhouse"
+   ],
+   "route": "route.stpeters.white_farmhouse_walk"
+  },
+  {
+   "id": "walk_island_hall",
+   "name": "the walk to the island hall",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "flag",
+   "pts": [
+    [
+     9.3,
+     11
+    ],
+    [
+     9.3,
+     17.8
+    ]
+   ],
+   "ends": [
+    "path",
+    "door:island_hall"
+   ],
+   "route": "route.stpeters.island_hall_walk"
+  },
+  {
+   "id": "green_crossing",
+   "name": "the trodden line over the green",
+   "class": "trodden",
+   "widthMetres": 0.8,
+   "surface": "trod",
+   "pts": [
+    [
+     -17.5,
+     20.7
+    ],
+    [
+     -12,
+     20.4
+    ],
+    [
+     0.9,
+     20.6
+    ]
+   ],
+   "ends": [
+    "path:garden_walk",
+    "path:green_walk"
+   ],
+   "note": "worn by feet, south of the open middle"
+  }
+ ],
+ "roadsUnchanged": [
+  "bar_road",
+  "slip_road",
+  "landing"
+ ],
+ "fences": [
+  {
+   "id": "fence_red_saltbox",
+   "of": "red_saltbox",
+   "kind": "postRail",
+   "runs": [
+    [
+     [
+      18.7,
+      12.3
+     ],
+     [
+      21.700000000000003,
+      12.3
+     ]
+    ],
+    [
+     [
+      23.5,
+      12.3
+     ],
+     [
+      29.2,
+      12.3
+     ]
+    ],
+    [
+     [
+      29.2,
+      12.3
+     ],
+     [
+      29.2,
+      22.4
+     ]
+    ],
+    [
+     [
+      29.2,
+      22.4
+     ],
+     [
+      18.7,
+      22.4
+     ]
+    ],
+    [
+     [
+      18.7,
+      22.4
+     ],
+     [
+      18.7,
+      12.3
+     ]
+    ]
+   ],
+   "gates": [
+    {
+     "at": [
+      22.6,
+      12.3
+     ],
+     "widthMetres": 1.8,
+     "leaf": "postRail",
+     "open": true
+    }
+   ]
+  },
+  {
+   "id": "fence_white_farmhouse",
+   "of": "white_farmhouse",
+   "kind": "picket",
+   "runs": [
+    [
+     [
+      31.6,
+      12.2
+     ],
+     [
+      37.300000000000004,
+      12.2
+     ]
+    ],
+    [
+     [
+      39.1,
+      12.2
+     ],
+     [
+      46.4,
+      12.2
+     ]
+    ],
+    [
+     [
+      46.4,
+      12.2
+     ],
+     [
+      46.4,
+      21.8
+     ]
+    ],
+    [
+     [
+      46.4,
+      21.8
+     ],
+     [
+      31.6,
+      21.8
+     ]
+    ],
+    [
+     [
+      31.6,
+      21.8
+     ],
+     [
+      31.6,
+      12.2
+     ]
+    ]
+   ],
+   "gates": [
+    {
+     "at": [
+      38.2,
+      12.2
+     ],
+     "widthMetres": 1.8,
+     "leaf": "picket",
+     "open": true
+    }
+   ]
+  },
+  {
+   "id": "fence_green",
+   "of": "green",
+   "kind": "postRail",
+   "runs": [
+    [
+     [
+      -16.3,
+      26.45
+     ],
+     [
+      -12.7,
+      26.45
+     ]
+    ],
+    [
+     [
+      -10.1,
+      26.45
+     ],
+     [
+      -0.7,
+      26.45
+     ]
+    ]
+   ],
+   "gates": [
+    {
+     "at": [
+      -11.4,
+      26.45
+     ],
+     "widthMetres": 2.6,
+     "leaf": null,
+     "open": true,
+     "note": "open, across from the school gate"
+    }
+   ]
+  }
+ ],
+ "fencesUnchanged": [
+  "School",
+  "SageCottage",
+  "HarbourGable",
+  "WhiteGable",
+  "GinnyPlot"
+ ],
+ "ropes": [
+  {
+   "id": "square_rope",
+   "pts": [
+    [
+     3,
+     12.1
+    ],
+    [
+     3,
+     15.9
+    ]
+   ],
+   "posts": "old mooring posts"
+  }
+ ],
+ "walls": [
+  {
+   "id": "square_wall",
+   "pts": [
+    [
+     6.6,
+     8
+    ],
+    [
+     16.4,
+     8
+    ],
+    [
+     16.4,
+     9.5
+    ]
+   ],
+   "note": "low enough to sit on and to see over"
+  }
+ ],
+ "things": [
+  {
+   "id": "long_table",
+   "group": "square",
+   "art": {
+    "piece": "longTable",
+    "o": {
+     "set": 1
+    }
+   },
+   "at": [
+    10.9,
+    9.15
+   ],
+   "why": "twelve a side: the whole island at one table. Off the lane, in the lee of the wall."
+  },
+  {
+   "id": "well",
+   "group": "square",
+   "art": {
+    "piece": "cappedWell"
+   },
+   "at": [
+    14.4,
+    14
+   ]
+  },
+  {
+   "id": "hearth",
+   "group": "square",
+   "art": {
+    "piece": "hearthRing"
+   },
+   "at": [
+    5.6,
+    13.6
+   ],
+   "replaces": "the hearth at (0, 14)"
+  },
+  {
+   "id": "log_bench_n",
+   "group": "square",
+   "art": {
+    "piece": "logBench"
+   },
+   "at": [
+    5.6,
+    14.75
+   ]
+  },
+  {
+   "id": "log_bench_w",
+   "group": "square",
+   "art": {
+    "piece": "logBench",
+    "cell": 2
+   },
+   "at": [
+    4.25,
+    13.6
+   ]
+  },
+  {
+   "id": "log_bench_e",
+   "group": "square",
+   "art": {
+    "piece": "logBench",
+    "cell": 2
+   },
+   "at": [
+    6.95,
+    13.6
+   ]
+  },
+  {
+   "id": "notice_board",
+   "group": "square",
+   "art": {
+    "piece": "noticeBoardRoofed"
+   },
+   "at": [
+    4.7,
+    9.5
+   ],
+   "replaces": "the notice board at (4.4, 18.5)"
+  },
+  {
+   "id": "planter_w",
+   "group": "square",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_barrelPlanter.png",
+    "cell": "_d4"
+   },
+   "at": [
+    7.2,
+    16.1
+   ]
+  },
+  {
+   "id": "planter_e",
+   "group": "square",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_barrelPlanter.png",
+    "cell": "_d4"
+   },
+   "at": [
+    11.4,
+    16.1
+   ]
+  },
+  {
+   "id": "hall_border_w",
+   "group": "square",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_borderBed.png",
+    "cell": "_d4"
+   },
+   "at": [
+    4.9,
+    17.35
+   ]
+  },
+  {
+   "id": "hall_border_e",
+   "group": "square",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_borderBed.png",
+    "cell": "_d4"
+   },
+   "at": [
+    13.7,
+    17.35
+   ]
+  },
+  {
+   "id": "fiddler",
+   "group": "square",
+   "art": {
+    "piece": "fiddlerStand"
+   },
+   "at": [
+    11.6,
+    12.75
+   ]
+  },
+  {
+   "id": "square_bench",
+   "group": "square",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/bench.png",
+    "cell": "_4"
+   },
+   "at": [
+    13.6,
+    15.7
+   ],
+   "faces": "s"
+  },
+  {
+   "id": "post_green",
+   "group": "light",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/lanternPost.png",
+    "cell": "_4"
+   },
+   "at": [
+    3.7,
+    8.6
+   ]
+  },
+  {
+   "id": "post_square_e",
+   "group": "light",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/lanternPost.png",
+    "cell": "_4"
+   },
+   "at": [
+    16,
+    10
+   ]
+  },
+  {
+   "id": "post_green_walk",
+   "group": "light",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/lanternPost.png",
+    "cell": "_4"
+   },
+   "at": [
+    2.5,
+    26.4
+   ]
+  },
+  {
+   "id": "post_farm_walk",
+   "group": "light",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/lanternPost.png",
+    "cell": "_4"
+   },
+   "at": [
+    31.2,
+    26.5
+   ]
+  },
+  {
+   "id": "post_barren_gap",
+   "group": "light",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/lanternPost.png",
+    "cell": "_4"
+   },
+   "at": [
+    42.42,
+    30.085
+   ]
+  },
+  {
+   "id": "post_bluff_walk",
+   "group": "light",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/lanternPost.png",
+    "cell": "_4"
+   },
+   "at": [
+    -16.3,
+    27
+   ]
+  },
+  {
+   "id": "chopping_basil_1",
+   "group": "cluster:chopping_basil",
+   "art": {
+    "piece": "woodRow"
+   },
+   "at": [
+    -27.8,
+    7.1
+   ]
+  },
+  {
+   "id": "chopping_basil_2",
+   "group": "cluster:chopping_basil",
+   "art": {
+    "piece": "choppingBlock"
+   },
+   "at": [
+    -28.6,
+    6.2
+   ]
+  },
+  {
+   "id": "chopping_basil_3",
+   "group": "cluster:chopping_basil",
+   "art": {
+    "piece": "splitHeap"
+   },
+   "at": [
+    -27.5,
+    6.05
+   ]
+  },
+  {
+   "id": "chopping_rose_1",
+   "group": "cluster:chopping_rose",
+   "art": {
+    "piece": "woodRow"
+   },
+   "at": [
+    27.6,
+    14.3
+   ]
+  },
+  {
+   "id": "chopping_rose_2",
+   "group": "cluster:chopping_rose",
+   "art": {
+    "piece": "sawbuck"
+   },
+   "at": [
+    26.3,
+    13.4
+   ]
+  },
+  {
+   "id": "chopping_rose_3",
+   "group": "cluster:chopping_rose",
+   "art": {
+    "piece": "choppingBlock"
+   },
+   "at": [
+    27.8,
+    13.25
+   ]
+  },
+  {
+   "id": "chopping_rose_4",
+   "group": "cluster:chopping_rose",
+   "art": {
+    "piece": "splitHeap"
+   },
+   "at": [
+    28.3,
+    13.65
+   ]
+  },
+  {
+   "id": "green_bench",
+   "group": "green",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/bench.png",
+    "cell": "_4"
+   },
+   "at": [
+    -6.6,
+    25.6
+   ],
+   "faces": "s"
+  },
+  {
+   "id": "green_bench_2",
+   "group": "green",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/bench.png",
+    "cell": "_4"
+   },
+   "at": [
+    -3.4,
+    25.6
+   ],
+   "faces": "s"
+  },
+  {
+   "id": "green_swing",
+   "group": "green",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_swingSet.png",
+    "cell": "_d4"
+   },
+   "at": [
+    -14.2,
+    24.2
+   ]
+  },
+  {
+   "id": "green_seesaw",
+   "group": "green",
+   "art": {
+    "piece": "seesaw",
+    "o": {
+     "tip": -1
+    }
+   },
+   "at": [
+    -14,
+    22.2
+   ]
+  },
+  {
+   "id": "horseshoe_w",
+   "group": "green",
+   "art": {
+    "piece": "horseshoePit",
+    "o": {
+     "shoes": 1
+    }
+   },
+   "at": [
+    -10.2,
+    19.35
+   ]
+  },
+  {
+   "id": "horseshoe_e",
+   "group": "green",
+   "art": {
+    "piece": "horseshoePit"
+   },
+   "at": [
+    -2.2,
+    19.35
+   ]
+  },
+  {
+   "id": "green_hedge_0",
+   "group": "green",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d4"
+   },
+   "at": [
+    -15.2,
+    19
+   ]
+  },
+  {
+   "id": "green_hedge_1",
+   "group": "green",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d4"
+   },
+   "at": [
+    -12.9,
+    19
+   ]
+  },
+  {
+   "id": "green_border_w",
+   "group": "green",
+   "art": {
+    "yard": "borderBed",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    -14.4,
+    26
+   ]
+  },
+  {
+   "id": "green_border_e",
+   "group": "green",
+   "art": {
+    "yard": "borderBed",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    -10.1,
+    25.95
+   ]
+  },
+  {
+   "id": "green_hedge_e0",
+   "group": "green",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d6"
+   },
+   "at": [
+    -0.7,
+    22
+   ]
+  },
+  {
+   "id": "green_hedge_e1",
+   "group": "green",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d6"
+   },
+   "at": [
+    -0.7,
+    23.6
+   ]
+  },
+  {
+   "id": "green_hedge_e2",
+   "group": "green",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d6"
+   },
+   "at": [
+    -0.7,
+    25.2
+   ]
+  },
+  {
+   "id": "garden_hedge_0",
+   "group": "garden",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d6"
+   },
+   "at": [
+    -24,
+    14.6
+   ]
+  },
+  {
+   "id": "garden_hedge_1",
+   "group": "garden",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d6"
+   },
+   "at": [
+    -24,
+    16.12
+   ]
+  },
+  {
+   "id": "garden_hedge_2",
+   "group": "garden",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d6"
+   },
+   "at": [
+    -24,
+    17.64
+   ]
+  },
+  {
+   "id": "garden_hedge_3",
+   "group": "garden",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d6"
+   },
+   "at": [
+    -24,
+    19.16
+   ]
+  },
+  {
+   "id": "garden_hedge_4",
+   "group": "garden",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d6"
+   },
+   "at": [
+    -24,
+    20.68
+   ]
+  },
+  {
+   "id": "garden_hedge_5",
+   "group": "garden",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d6"
+   },
+   "at": [
+    -24,
+    22.2
+   ]
+  },
+  {
+   "id": "garden_bench",
+   "group": "garden",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/bench.png",
+    "cell": "_4"
+   },
+   "at": [
+    -20.6,
+    24.9
+   ],
+   "faces": "s"
+  },
+  {
+   "id": "garden_raspberry",
+   "group": "garden",
+   "art": {
+    "yard": "raspberryRow",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    -21.2,
+    23.4
+   ]
+  },
+  {
+   "id": "garden_barrel",
+   "group": "garden",
+   "art": {
+    "yard": "rainBarrel",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    -18.7,
+    23.6
+   ]
+  },
+  {
+   "id": "garden_compost",
+   "group": "garden",
+   "art": {
+    "yard": "compostBin",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    -15.4,
+    16.6
+   ]
+  },
+  {
+   "id": "garden_beans",
+   "group": "garden",
+   "art": {
+    "yard": "vegRows",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    -15,
+    18
+   ]
+  },
+  {
+   "id": "bed_potato",
+   "group": "garden",
+   "art": {
+    "piece": "kitchenGarden",
+    "o": {
+     "crop": "potato",
+     "stage": "grown"
+    }
+   },
+   "at": [
+    -21.2,
+    15.6
+   ]
+  },
+  {
+   "id": "bed_cabbage",
+   "group": "garden",
+   "art": {
+    "piece": "kitchenGarden",
+    "o": {
+     "crop": "cabbage",
+     "stage": "ready"
+    }
+   },
+   "at": [
+    -21.2,
+    18.4
+   ]
+  },
+  {
+   "id": "bed_carrot",
+   "group": "garden",
+   "art": {
+    "piece": "kitchenGarden",
+    "o": {
+     "crop": "carrot",
+     "stage": "grown"
+    }
+   },
+   "at": [
+    -21.2,
+    21.2
+   ]
+  },
+  {
+   "id": "rose_wash",
+   "group": "yard:red_saltbox",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_clothesline.png",
+    "cell": "_d4"
+   },
+   "at": [
+    27,
+    19.2
+   ]
+  },
+  {
+   "id": "rose_bush_door",
+   "group": "yard:red_saltbox",
+   "art": {
+    "yard": "roseBush",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    20.4,
+    13.6
+   ]
+  },
+  {
+   "id": "rose_rhubarb",
+   "group": "yard:red_saltbox",
+   "art": {
+    "yard": "rhubarb",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    25,
+    13.4
+   ]
+  },
+  {
+   "id": "farm_potato",
+   "group": "yard:white_farmhouse",
+   "art": {
+    "piece": "kitchenGarden",
+    "o": {
+     "crop": "potato",
+     "stage": "grown"
+    }
+   },
+   "at": [
+    44,
+    14.6
+   ]
+  },
+  {
+   "id": "farm_wash",
+   "group": "yard:white_farmhouse",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_clothesline.png",
+    "cell": "_d4"
+   },
+   "at": [
+    44.2,
+    19.4
+   ]
+  },
+  {
+   "id": "farm_lilac",
+   "group": "yard:white_farmhouse",
+   "art": {
+    "yard": "lilac",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    33,
+    13.2
+   ]
+  }
+ ],
+ "moves": [
+  {
+   "id": "StPetersVillageCommons/roadside/prop.stp_vl_road_harbour_sign_01",
+   "from": [
+    9.5,
+    7.372
+   ],
+   "to": [
+    18,
+    6.6
+   ],
+   "why": "it stood before the long table; east of the wall it is the first thing seen coming up from the wharf"
+  }
+ ],
+ "lights": [
+  {
+   "id": "post_green",
+   "kind": "lanternPost",
+   "at": [
+    3.7,
+    8.6
+   ],
+   "lit": "dusk",
+   "by": "whoever is last up from the slip"
+  },
+  {
+   "id": "post_square_e",
+   "kind": "lanternPost",
+   "at": [
+    16,
+    10
+   ],
+   "lit": "dusk",
+   "by": "Rose"
+  },
+  {
+   "id": "post_green_walk",
+   "kind": "lanternPost",
+   "at": [
+    2.5,
+    26.4
+   ],
+   "lit": "dusk",
+   "by": "Marguerite, closing up"
+  },
+  {
+   "id": "post_farm_walk",
+   "kind": "lanternPost",
+   "at": [
+    31.2,
+    26.5
+   ],
+   "lit": "dusk",
+   "by": "Eileen, home from the school"
+  },
+  {
+   "id": "post_barren_gap",
+   "kind": "lanternPost",
+   "at": [
+    42.42,
+    30.085
+   ],
+   "lit": "dusk",
+   "by": "the cannery hands"
+  },
+  {
+   "id": "post_bluff_walk",
+   "kind": "lanternPost",
+   "at": [
+    -16.3,
+    27
+   ],
+   "lit": "dusk",
+   "by": "Junior"
+  },
+  {
+   "id": "door_school",
+   "kind": "doorLantern",
+   "at": [
+    -10.5,
+    33.271
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "door_general_store",
+   "kind": "doorLantern",
+   "at": [
+    3.4,
+    32.509
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "door_harbour_gable",
+   "kind": "doorLantern",
+   "at": [
+    -5.35,
+    44.265
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "door_sage_cottage",
+   "kind": "doorLantern",
+   "at": [
+    -20.6,
+    39.356
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "door_cream_saltbox",
+   "kind": "doorLantern",
+   "at": [
+    29.4,
+    33.282
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "door_white_gable",
+   "kind": "doorLantern",
+   "at": [
+    53.9,
+    32.782
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "door_post_office",
+   "kind": "doorLantern",
+   "at": [
+    19.08,
+    33.334
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "door_red_saltbox",
+   "kind": "doorLantern",
+   "at": [
+    23.5,
+    15.51
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "door_white_farmhouse",
+   "kind": "doorLantern",
+   "at": [
+    39.1,
+    14.005
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "door_basil_house",
+   "kind": "doorLantern",
+   "at": [
+    -23.1,
+    6.178
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "door_island_hall",
+   "kind": "doorLantern",
+   "at": [
+    10.2,
+    18.107
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "hearth_fire",
+   "kind": "fire",
+   "at": [
+    5.6,
+    13.6
+   ],
+   "lit": "a hall night or a warm evening"
+  }
+ ],
+ "clusters": [
+  {
+   "id": "chopping_basil",
+   "name": "a chopping corner",
+   "at": [
+    -28,
+    6.6
+   ],
+   "parts": [
+    [
+     {
+      "piece": "woodRow"
+     },
+     0.2,
+     0.5
+    ],
+    [
+     {
+      "piece": "choppingBlock"
+     },
+     -0.6,
+     -0.4
+    ],
+    [
+     {
+      "piece": "splitHeap"
+     },
+     0.5,
+     -0.55
+    ]
+   ],
+   "why": "Basil’s stove burns wood; it is the only fire he has"
+  },
+  {
+   "id": "chopping_rose",
+   "name": "a chopping corner",
+   "at": [
+    27.3,
+    13.6
+   ],
+   "parts": [
+    [
+     {
+      "piece": "woodRow"
+     },
+     0.3,
+     0.7
+    ],
+    [
+     {
+      "piece": "sawbuck"
+     },
+     -1,
+     -0.2
+    ],
+    [
+     {
+      "piece": "choppingBlock"
+     },
+     0.5,
+     -0.35
+    ],
+    [
+     {
+      "piece": "splitHeap"
+     },
+     1,
+     0.05
+    ]
+   ],
+   "why": "by the east fence, seen from the lane"
+  }
+ ],
+ "addons": [
+  {
+   "id": "sage_cottage_stormPorch",
+   "of": "sage_cottage",
+   "art": {
+    "piece": "stormPorch",
+    "o": {
+     "body": "spSage",
+     "siding": "clapboard",
+     "door": "spCream"
+    },
+    "cell": 4
+   },
+   "offMetres": [
+    0,
+    -4.8
+   ],
+   "at": [
+    -21.5,
+    38.558
+   ],
+   "why": "The Shore Walk takes the north-west wind."
+  },
+  {
+   "id": "harbour_gable_leanTo",
+   "of": "harbour_gable",
+   "art": {
+    "piece": "leanTo",
+    "o": {
+     "body": "spTeal",
+     "siding": "shingle",
+     "roof": "spRust",
+     "roofTex": "tin",
+     "door": "spDrift"
+    },
+    "cell": 2
+   },
+   "offMetres": [
+    5.05,
+    0.6
+   ],
+   "at": [
+    -1.2,
+    46.511
+   ],
+   "why": "Two cannery hands: boots, oilskins and a place to gut a fish."
+  },
+  {
+   "id": "cream_saltbox_outsideStair",
+   "of": "cream_saltbox",
+   "art": {
+    "piece": "outsideStair",
+    "o": {
+     "h": 2.6,
+     "paint": "spGreen"
+    },
+    "cell": 2
+   },
+   "offMetres": [
+    3.97,
+    0.2
+   ],
+   "at": [
+    32.47,
+    35.833
+   ],
+   "why": "One hand sleeps up, one down, on different shifts."
+  },
+  {
+   "id": "red_saltbox_backKitchen",
+   "of": "red_saltbox",
+   "art": {
+    "piece": "backKitchen",
+    "o": {
+     "body": "spRed",
+     "siding": "clapboard",
+     "roof": "spTin",
+     "door": "spBlue"
+    },
+    "cell": 2
+   },
+   "offMetres": [
+    4.78,
+    1.9
+   ],
+   "at": [
+    27.38,
+    19.221
+   ],
+   "why": "Rose bakes for the store; the oven came out of the house."
+  },
+  {
+   "id": "white_farmhouse_wallWoodshed",
+   "of": "white_farmhouse",
+   "art": {
+    "piece": "wallWoodshed",
+    "o": {},
+    "cell": 2
+   },
+   "offMetres": [
+    4.54,
+    2.2
+   ],
+   "at": [
+    42.74,
+    18.314
+   ],
+   "why": "Eileen’s wood, dry and a step from the door."
+  },
+  {
+   "id": "white_gable_cellarHatch",
+   "of": "white_gable",
+   "art": {
+    "piece": "cellarHatch",
+    "o": {
+     "paint": "spGreen"
+    },
+    "cell": 6
+   },
+   "offMetres": [
+    -4.17,
+    0.8
+   ],
+   "at": [
+    48.83,
+    35.718
+   ],
+   "why": "Potatoes for four go under the house."
+  },
+  {
+   "id": "school_wallWoodshed",
+   "of": "school",
+   "art": {
+    "piece": "wallWoodshed",
+    "o": {},
+    "cell": 6
+   },
+   "offMetres": [
+    -3.88,
+    1.6
+   ],
+   "at": [
+    -15.28,
+    36.451
+   ],
+   "why": "The children bring a stick each, and it goes here."
+  }
+ ],
+ "trees": [
+  {
+   "id": "tree_1",
+   "species": "RedMaple",
+   "stage": "young",
+   "variant": 1,
+   "at": [
+    16,
+    14.9
+   ],
+   "why": "the square’s own tree: small enough to see the hall past"
+  },
+  {
+   "id": "tree_2",
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 0,
+   "at": [
+    -12,
+    14.7
+   ],
+   "why": "its crown stands over the tavern’s roof and closes the green to the south"
+  },
+  {
+   "id": "tree_3",
+   "species": "RedMaple",
+   "stage": "mature",
+   "variant": 1,
+   "at": [
+    -24.6,
+    21.6
+   ],
+   "why": "the west end of the garden"
+  },
+  {
+   "id": "tree_4",
+   "species": "WhiteBirch",
+   "stage": "pole",
+   "variant": 1,
+   "at": [
+    -2.6,
+    21.2
+   ],
+   "why": "the green’s east corner"
+  },
+  {
+   "id": "tree_5",
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 2,
+   "at": [
+    -14.9,
+    19.7
+   ],
+   "why": "the green’s west corner"
+  },
+  {
+   "id": "tree_6",
+   "species": "WhiteCedar",
+   "stage": "mature",
+   "variant": 2,
+   "at": [
+    -4,
+    14.5
+   ],
+   "why": "behind the tavern, north of the ground kept for it: its top stands over the roof"
+  },
+  {
+   "id": "tree_7",
+   "species": "AppleTree",
+   "stage": "pole",
+   "variant": 0,
+   "at": [
+    28,
+    16.3
+   ],
+   "why": "Rose’s apple"
+  },
+  {
+   "id": "tree_8",
+   "species": "RedOak",
+   "stage": "pole",
+   "variant": 0,
+   "at": [
+    45,
+    16.9
+   ],
+   "why": "the farmhouse’s shade"
+  },
+  {
+   "id": "tree_9",
+   "species": "WhiteBirch",
+   "stage": "pole",
+   "variant": 0,
+   "at": [
+    9.2,
+    40.6
+   ],
+   "why": "between the store and the post office"
+  },
+  {
+   "id": "tree_10",
+   "species": "RedSpruce",
+   "stage": "mature",
+   "variant": 0,
+   "at": [
+    22.4,
+    41.8
+   ],
+   "why": "behind the post office"
+  },
+  {
+   "id": "tree_11",
+   "species": "WhiteCedar",
+   "stage": "mature",
+   "variant": 0,
+   "at": [
+    33.2,
+    40.2
+   ],
+   "why": "behind the cream saltbox"
+  },
+  {
+   "id": "tree_12",
+   "species": "RedMaple",
+   "stage": "pole",
+   "variant": 0,
+   "at": [
+    -15.6,
+    38.4
+   ],
+   "why": "behind the school"
+  },
+  {
+   "id": "tree_13",
+   "species": "TremblingAspen",
+   "stage": "mature",
+   "variant": 0,
+   "at": [
+    48.6,
+    40.6
+   ],
+   "why": "behind the white gable"
+  }
+ ],
+ "removedToday": [
+  "IslandVillage/redSaltbox",
+  "IslandVillage/whiteFarmhouse",
+  "IslandShops/postOffice",
+  "StPetersTavernStreet/basil_house",
+  "Yards/RedSaltbox",
+  "Yards/WhiteFarmhouse",
+  "commons.st_peters.square",
+  "commons.st_peters.west_garden/prop.stp_vl_common_(garden|tool|bench_03|bench_04)",
+  "StPetersVillageLights/light.st_peters.lantern",
+  "IslandVillage/",
+  "IslandShops/",
+  "StPetersTavernStreet/net_loft"
+ ]
+}
