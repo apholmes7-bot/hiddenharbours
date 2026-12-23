@@ -156,7 +156,7 @@
         if (C) { const g = nrm(toView([(p[0] - C.c[0]) / (C.r[0] * C.r[0]), (p[1] - C.c[1]) / (C.r[1] * C.r[1]), (p[2] - C.c[2]) / (C.r[2] * C.r[2])])); nv = nrm([nv[0] * (1 - bend) + g[0] * bend, nv[1] * (1 - bend) + g[1] * bend, nv[2] * (1 - bend) + Math.max(0, g[2]) * bend]); }
         nv = nrm([nv[0] + (e - 0.5) * 0.16, nv[1] + (f - 0.5) * 0.16, nv[2]]);
         const second = o.rid2 && vnoise(X / 6 + seed + 40, Y / 5, 9) < (o.turn == null ? 0.3 : o.turn);
-        this.stamp(p, G.S[Math.floor(c * 977 + d * 61) % G.S.length], second ? o.rid2 : rid, q.part, { n: nv, zb: 0.6 + a * 0.3, ng: 1, gp: q.gp, mat: o.mat });
+        this.stamp(p, G.S[Math.floor(c * 977 + d * 61) % G.S.length], second ? o.rid2 : rid, q.part, { tone: o.under && v > 1 - o.under ? -1 : 0, n: nv, zb: 0.6 + a * 0.3, ng: 1, gp: q.gp, mat: o.mat });
       }
     }
   };
@@ -221,8 +221,8 @@
       p: { env: 'broom', R: 0.32, fill: 1.15, flat: 1.15, grain: 'lance', stems: 11, depth: 0.5, stemR: 0.6, upright: true } },
     { key: 'WinterberryHolly', name: 'Winterberry', latin: 'Ilex verticillata', fam: 'shrub', hab: 'bog', habit: 'woody', h: 78, w: 44, fol: '#396e41', lit: '#5e944e', spr: '#6f9c51', fall: '#9c8a34', fallLit: '#c4b04c', fall2: '#7a7a3c', bark: '#6a5c4e', winterBark: '#7a6c60', wind: WSHRUB,
       p: { env: 'column', R: 0.52, fill: 1.12, flat: 0.84, grain: 'oval', stems: 5, depth: 0.55, stemR: 0.95 } },
-    { key: 'SpeckledAlder', name: 'Speckled Alder', latin: 'Alnus incana rugosa', fam: 'shrub', hab: 'swale', habit: 'woody', h: 128, w: 62, fol: '#456c34', lit: '#6d9342', spr: '#8ba547', fall: '#8d8436', fallLit: '#b2a24a', fall2: '#7a6a38', bark: '#75665a', winterBark: '#7d6e62', wind: WSHRUB,
-      p: { env: 'multi', R: 0.54, fill: 1.04, flat: 0.84, grain: 'round', stems: 6, depth: 0.6, stemR: 1.05, apart: 0.84, upright: true } },
+    { key: 'SpeckledAlder', name: 'Speckled Alder', latin: 'Alnus incana rugosa', fam: 'shrub', hab: 'swale', habit: 'woody', h: 128, w: 62, fol: '#34603c', lit: '#547f48', spr: '#7f9c48', fall: '#8d8436', fallLit: '#b2a24a', fall2: '#7a6a38', bark: '#75665a', winterBark: '#7d6e62', wind: WSHRUB,
+      p: { env: 'multi', R: 0.54, fill: 1.04, flat: 0.84, grain: 'round', stems: 6, depth: 0.6, stemR: 1.05, apart: 0.84, upright: true, under: 0.62 } },
     { key: 'PussyWillow', name: 'Pussy Willow', latin: 'Salix discolor', fam: 'shrub', hab: 'swale', habit: 'woody', h: 108, w: 58, fol: '#668650', lit: '#9bb07a', spr: '#99b066', fall: '#bfa23c', fallLit: '#e2c858', fall2: '#96904a', bark: '#8a7050', winterBark: '#96784c', wind: WSHRUB,
       p: { env: 'fan', R: 0.40, fill: 1.08, flat: 1.05, grain: 'lance', stems: 7, depth: 0.55, stemR: 0.9, upright: true } },
     { key: 'RedOsierDogwood', name: 'Red Osier Dogwood', latin: 'Cornus sericea', fam: 'shrub', hab: 'swale', habit: 'woody', h: 70, w: 52, fol: '#528b48', lit: '#84ad5b', spr: '#93b456', fall: '#94304a', fallLit: '#c45260', fall2: '#6c2a4a', bark: '#a04a38', winterBark: '#d03a2a', wind: WSHRUB,
@@ -368,7 +368,7 @@
       if (P.bare || keep < 0.8) { B.rnd = rng((B.sd + m.i * 977 + 11) | 0); twigCrown(B, m, a, P.twig, P.bare ? 1.15 * (a.twigs || 1) : 0.6); }
       if (!P.bare) {
         const rA = tw < late ? P.r2 : P.r, rB = tw < late ? P.r : P.r2; B.rnd = rng((B.sd * 3 + m.i * 7717) | 0);
-        m.q = B.mass(m.c, m.r, m.part, { rid: rA, core: keep < 0.8 ? 0.45 : 0.82, mat: a.dry && s === 'winter' ? M.STEM : M.LEAF }); B.lay(m.q, grain, rA, { mat: a.dry && s === 'winter' ? M.STEM : M.LEAF, rid2: rB, turn: s === 'autumn' ? 0.24 : 0.12, keep, bend: a.bend });
+        m.q = B.mass(m.c, m.r, m.part, { rid: rA, core: keep < 0.8 ? 0.45 : 0.82, mat: a.dry && s === 'winter' ? M.STEM : M.LEAF }); B.lay(m.q, grain, rA, { mat: a.dry && s === 'winter' ? M.STEM : M.LEAF, rid2: rB, turn: s === 'autumn' ? 0.24 : 0.12, keep, bend: a.bend, under: a.under });
       }
     }
     B.rnd = main;
@@ -640,9 +640,9 @@
 
   // ---- grass: locks of blades from a wide crown ------------------------------------------------------------------------------------------------------
   /* the ramps of a grass: foot (shaded), body, second body, tip, dry */
-  function grassP(B, sp) {
-    const s = B.o.season, P = { s, dead: s === 'winter' }, fol = s === 'spring' ? sp.spr : s === 'summer' ? sp.fol : s === 'autumn' ? sp.fall : '#978462', lit = s === 'spring' ? mix(sp.spr, '#d8e08c', 0.22) : s === 'summer' ? sp.lit : s === 'autumn' ? sp.fallLit : '#baa682';
-    const green = s === 'autumn' ? mix(sp.fall, sp.fol, 0.45) : s === 'winter' ? '#8c7850' : mix(fol, lit, 0.5);
+  function grassP(B, sp, cast) {
+    if (cast) sp = Object.assign({}, sp, cast); const s = B.o.season, P = { s, dead: s === 'winter' }, fol = s === 'spring' ? sp.spr : s === 'summer' ? sp.fol : s === 'autumn' ? sp.fall : '#93856c', lit = s === 'spring' ? mix(sp.spr, '#d8e08c', 0.22) : s === 'summer' ? sp.lit : s === 'autumn' ? sp.fallLit : '#b4a68c';
+    const green = s === 'autumn' ? mix(sp.fall, sp.fol, 0.45) : s === 'winter' ? '#877858' : mix(fol, lit, 0.5);
     P.r = B.ramp('fol', fol, lit); P.r2 = B.ramp('fol', green, mix(green, lit, 0.6)); P.foot = B.ramp('fol', mix(fol, s === 'winter' ? '#6f5c40' : '#2f5236', 0.42), fol); P.tip = B.ramp('fol', mix(fol, lit, 0.7), mix(lit, '#e8e09a', 0.16));
     P.stem = B.ramp('fol', s === 'summer' ? mix(lit, '#c8b070', 0.3) : s === 'spring' ? lit : s === 'autumn' ? mix(lit, '#a07840', 0.25) : '#9a7e50', s === 'winter' ? '#bfa472' : null);
     P.head = B.ramp('fol', s === 'summer' ? sp.head : s === 'autumn' ? mix(sp.head, '#c09858', 0.55) : '#94764c', s === 'summer' ? mix(sp.head, '#e8dcb0', 0.12) : null);
@@ -680,17 +680,24 @@
   /* standing grass over a footprint: rows of locks, the ends thin and low, the tops moving in soft waves.  The lean and the tone
      come in patches a hand or two wide, so the meadow is combed and not hatched */
   function meadow(B, sp, P, o) {
-    const { w, d, h } = o, rnd = B.rnd, hw = w / 2, hd = d / 2, sd = (B.sd & 1023) + 7, cx = o.cx || 0, skew = o.skew || 0, bow = o.bow || 0, tilt = o.tilt || 0, sx = o.sx || 2.3, sy = o.sy || 2.5, hK = P.s === 'spring' ? 0.70 : P.dead ? 0.60 : 1, dense = P.dead ? (h < 16 ? 0.26 : h < 26 ? 0.29 : 0.33) : 1, kind = sp.p.kind, spots = [];
+    const { w, d, h } = o, rnd = B.rnd, hw = w / 2, hd = d / 2, sd = (B.sd & 1023) + 7, cx = o.cx || 0, skew = o.skew || 0, bow = o.bow || 0, tilt = o.tilt || 0, sx = o.sx || 2.3, sy = o.sy || 2.5, hK = P.s === 'spring' ? 0.70 : P.dead ? 0.60 : 1, kind = sp.p.kind, spots = [];
     const inside = (x, y) => { const u = (x - cx) / hw, v = (y - u * skew - bow * (u * u - 0.35)) / hd, e = Math.pow(Math.abs(u), 3) + Math.pow(Math.abs(v), 2.4); return 1 - e + (vnoise(x / 6 + sd, y / 5 + 9, 3) - 0.5) * 0.7; };
+    const fade = o.fade;
     for (let y = -hd - Math.abs(skew) - Math.abs(bow) - 2; y <= hd + Math.abs(skew) + Math.abs(bow) + 2; y += sy) for (let x = cx - hw - 3; x <= cx + hw + 3; x += sx) {
-      const X = x + (rnd() - 0.5) * sx * 1.3, Y = y + (rnd() - 0.5) * sy, a = rnd(), b = rnd(), c = rnd(), f = inside(X, Y); if (f <= 0) continue; if (P.dead ? vnoise(X / 8 + sd + 50, Y / 6 + 7, 31) * 0.8 + c * 0.2 > dense : false) continue;
-      const wave = vnoise(X / 10 + sd, Y / 8, 11), fine = vnoise(X / 4 + 5, Y / 4 + sd, 13), len = h * hK * (0.62 + 0.42 * wave + 0.16 * (fine - 0.5) + (a - 0.5) * 0.16) * Math.min(1, 0.62 + f * 1.1) * (1 + tilt * clamp((X - cx) / hw, -1, 1)), comb = (vnoise(X / 17 + sd, Y / 13 + 3, 21) - 0.5) * 1.5 + 0.12;
+      const X = x + (rnd() - 0.5) * sx * 1.3, Y = y + (rnd() - 0.5) * sy, a = rnd(), b = rnd(), c = rnd(), f = inside(X, Y); if (f <= 0) continue;
+      /* an edge piece thins out toward one side: s = 0 where it leans on the meadow, 1 where the ground is bare */
+      const s = fade ? clamp(0.5 + 0.5 * (fade[0] * (X - cx) / hw + fade[1] * Y / hd), 0, 1) : 0, broken = vnoise(X / 6 + sd + 9, Y / 5 + 2, 41); if (fade && broken * 0.8 + a * 0.2 < 0.16 + s * 0.62) continue;
+      const wave = vnoise(X / 10 + sd, Y / 8, 11), fine = vnoise(X / 4 + 5, Y / 4 + sd, 13), len = h * hK * (0.62 + 0.42 * wave + 0.16 * (fine - 0.5) + (a - 0.5) * 0.16) * Math.min(1, 0.62 + f * 1.1) * (1 + tilt * clamp((X - cx) / hw, -1, 1)) * (1 - 0.55 * s), comb = (vnoise(X / 17 + sd, Y / 13 + 3, 21) - 0.5) * 1.5 + 0.12;
       const t = vnoise(X / 9 + 31, Y / 7 + sd, 23);
-      spots.push([X, Y]); lock(B, P, X, Y, len, clamp(comb + (b - 0.5) * 0.5, -0.8, 0.8) * (o.lean || 0.62) * (P.dead ? 1.35 : 1), (a - 0.5) * 0.5, 1.9 + (c < 0.3 ? 0.6 : 0), spots.length % 7, { bend: 0.6 * (P.dead ? 1.5 : 1), second: t < 0.44, foot: o.foot == null ? 0.30 : o.foot, tip: 0.70 + (t - 0.5) * 0.3, mat: P.dead && a < 0.6 ? M.STEM : M.BLADE, n: sNrm(comb * 0.55 - 0.18, 0.42 + (wave - 0.5) * 0.8, 0.72) });
+      if (P.dead) {                                             // winter: three parts in four are beaten down and lie in swathes under and between the snow; the rest stand in loose groups
+        const up = vnoise(X / 7 + sd + 50, Y / 5 + 7, 31) * 0.75 + c * 0.25;
+        if (up < 0.63) { if (up > 0.25 || a > 0.45) continue; const sg = comb > 0.12 ? 1 : -1, L = 4 + a * 5; spots.push([X, Y]); B.blade(curve([X, Y, 0.6], [X + sg * L * 0.5, Y + (b - 0.5) * 2, 2.2], [X + sg * L, Y + (b - 0.5) * 4, 0.8], 3), 2, 1, () => t < 0.5 ? P.r2 : P.r, spots.length % 7, { mat: M.BLADE, n: UPN }); continue; }
+      }
+      spots.push([X, Y]); lock(B, P, X, Y, len, clamp(comb + (b - 0.5) * 0.5, -0.8, 0.8) * (o.lean || 0.62) * (P.dead ? 1.2 : 1), (a - 0.5) * 0.5, 1.9 + (c < 0.3 ? 0.6 : 0), spots.length % 7, { bend: 0.6 * (P.dead ? 1.3 : 1), second: t < 0.44, foot: o.foot == null ? 0.30 : o.foot, tip: 0.70 + (t - 0.5) * 0.3, mat: P.dead ? M.STEM : M.BLADE, n: sNrm(comb * 0.55 - 0.18, 0.42 + (wave - 0.5) * 0.8, 0.72) });
     }
     /* seed heads in loose groups, never in a row */
     const nh = P.s === 'spring' ? 0 : Math.round((o.heads || 0) * (P.dead ? 0.35 : 1));
-    for (let j = 0, t = 0; j < nh && t < nh * 8 && spots.length; t++) { const p = spots[Math.floor(rnd() * spots.length)], a = rnd(), b = rnd(), g = vnoise(p[0] / 13 + 3, p[1] / 9 + sd, 27); if (g < 0.42 || Math.abs(p[0] - cx) > hw * 0.86) continue; j++; culm(B, P, o.head || kind, p[0], p[1], h * (P.dead ? 0.86 : 1) * (0.98 + a * 0.26), (b - 0.5) * 0.24 + 0.05, 7 + j % 5); }
+    for (let j = 0, t = 0; j < nh && t < nh * 8 && spots.length; t++) { const p = spots[Math.floor(rnd() * spots.length)], a = rnd(), b = rnd(), g = vnoise(p[0] / 13 + 3, p[1] / 9 + sd, 27); if (g < 0.42 || Math.abs(p[0] - cx) > hw * 0.86) continue; j++; culm(B, P, o.head || kind, p[0], p[1], (o.hh || h) * (P.dead ? 0.86 : 1) * (0.98 + a * 0.26), (b - 0.5) * 0.24 + 0.05, 7 + j % 5); }
     return spots;
   }
 
@@ -715,31 +722,38 @@
   const G = (key, name, w, x, d, build, o) => { const [main, piece] = key.split('.'); return Object.assign({ key, main, piece, name, w, x, d, build }, o); };
   const drift = (B, sp, g, n, fn, leaf) => {                // stems over a leafy floor: closer in the middle, looser and lower at the ends
     const v = B.o.variant, w = g.w[v] * PPU, x0 = g.x[v] * PPU, d = g.d * PPU, P = herbP(B, sp); leaf(P, w, x0, d);
-    herbSpots(B, n[v], w * 0.46, d * 0.44).forEach((p, j) => { const u = Math.abs(p[0]) / (w * 0.46), k = 1 - 0.36 * u * u; fn(P, p[0] + x0, p[1], k * (0.62 + 0.40 * ((j * 0.618034 + B.rnd() * 0.25) % 1)) * (1 - 0.14 * p[1] / (d * 0.44)), j, u); });
+    herbSpots(B, n[v], w * 0.46, d * 0.44).forEach((p, j) => { const u = Math.abs(p[0]) / (w * 0.46), k = 1 - 0.36 * u * u; if (P.dead && (j * 0.381966 + 0.1) % 1 < 0.38) return; fn(P, p[0] + x0, p[1], k * (0.62 + 0.40 * ((j * 0.618034 + B.rnd() * 0.25) % 1)) * (1 - 0.14 * p[1] / (d * 0.44)), j, u); });
   };
   const floor = (B, P, w, x0, d, h, S, step, k) => { const n = Math.max(2, Math.round(w / step)); for (let j = 0; j < n; j++) { const u = (j + 0.5) / n * 2 - 1, y = ((j * 0.618 + B.rnd() * 0.3) % 1 - 0.5) * d * 0.66; mound(B, x0 + u * w * 0.42 + (B.rnd() - 0.5) * 4, y, step * (0.72 + B.rnd() * 0.3), d * (0.26 + B.rnd() * 0.10), h * (1 - 0.35 * u * u) * (0.8 + B.rnd() * 0.35), S, P.r, P.r2, j % 7, k); } };
+  /* the three heights are three greens, and in autumn three stages of drying: short stays greenish, tall goes tawny */
+  const LOW = { fol: '#53793a', lit: '#78984a', fall: '#80803e', fallLit: '#a5a055' }, HIGH = { fol: '#4b6c38', lit: '#6b8842', fall: '#8c6838', fallLit: '#b0884c' };
   /* how a meadow piece lies: slanted, bowed, and higher at one end; no two looks the same */
   const LIE = [{ skew: 6, bow: 0, tilt: 0.16 }, { skew: -4, bow: 7, tilt: -0.14 }, { skew: -7, bow: -3, tilt: 0.20 }, { skew: 3, bow: -8, tilt: -0.20 }];
+  const rim = (B, sp, w, x, d, fx, fy) => meadow(B, sp, grassP(B, sp, LOW), { w, cx: x, d, h: 9, heads: 0, fade: [fx, fy], ...LIE[(B.o.variant + (fx ? 1 : 0) + (fx + fy > 0 ? 2 : 0)) % 4], tilt: 0 });
   const GROUPS = [
     G('SpeckledAlder.thicket', 'Alder thicket', [2.3, 3.5, 2.7, 3.1], [-0.25, 0, 0.38, -0.44], 1.1, (B, sp, w, x, d) => thicket(B, sp, w, x, d, { hs: [[0.80, 1.0, 0.7], [0.72, 0.94, 0.82, 1.0], [1.0, 0.74, 0.90], [0.86, 0.66, 1.0, 0.78]], low: 0.42, bears: 0.8 })),
     G('RedOsierDogwood.thicket', 'Dogwood thicket', [2.0, 3.5, 2.4, 2.9], [0.19, -0.13, -0.31, 0.44], 1.0, (B, sp, w, x, d) => thicket(B, sp, w, x, d, { hs: [[0.8, 1.0], [0.84, 1.0, 0.76, 0.92], [1.0, 0.78, 0.88], [0.72, 0.96, 0.84]], low: 0.55 })),
-    G('WildRose.thicket', 'Wild rose thicket', [1.8, 3.2, 2.2, 2.7], [0, -0.13, -0.31, 0.38], 1.0, (B, sp, w, x, d) => thicket(B, sp, w, x, d, { hs: [[0.86, 1.06], [0.80, 1.04, 0.90, 1.0], [1.06, 0.82, 0.94], [0.78, 1.0, 0.9]], low: 0.62, skirt: 1 })),
-    G('Raspberry.thicket', 'Raspberry thicket', [2.1, 3.1, 2.5, 2.8], [-0.31, 0.44, 0.06, -0.19], 1.0, (B, sp, w, x, d) => thicket(B, sp, w, x, d, { hs: [[1.0, 0.82], [0.84, 1.0, 0.92], [0.94, 1.05, 0.8], [0.8, 1.04, 0.9]], low: 0.6, step: 0.5 })),
+    G('WildRose.thicket', 'Wild rose thicket', [1.8, 3.2, 2.2, 2.7], [0.06, -0.13, -0.31, 0.38], 1.0, (B, sp, w, x, d) => thicket(B, sp, w, x, d, { hs: [[0.86, 1.06], [0.80, 1.04, 0.90, 1.0], [1.06, 0.82, 0.94], [0.78, 1.0, 0.9]], low: 0.62, skirt: 1 })),
+    G('Raspberry.thicket', 'Raspberry thicket', [2.1, 3.1, 2.5, 2.8], [-0.31, 0.44, 0.06, -0.13], 1.0, (B, sp, w, x, d) => thicket(B, sp, w, x, d, { hs: [[1.0, 0.82], [0.84, 1.0, 0.92], [0.94, 1.05, 0.8], [0.8, 1.04, 0.9]], low: 0.6, step: 0.5 })),
     G('Bayberry.thicket', 'Bayberry thicket', [2.2, 3.4, 2.7, 3.0], [0.06, -0.25, -0.38, 0.44], 1.1, (B, sp, w, x, d) => thicket(B, sp, w, x, d, { hs: [[0.84, 1.0], [0.8, 1.02, 0.88], [1.0, 0.8, 0.92], [0.76, 0.96, 1.02]], low: 0.55, step: 0.5 })),
     G('LowbushBlueberry.mat', 'Blueberry mat', [1.6, 3.0, 2.2, 2.6], [-0.06, -0.06, -0.31, 0.38], 0.9, (B, sp, w, x, d) => cushions(B, sp, w, x, d, { H: 14, W: 46, step: 0.44, k: 0.5 })),
     G('CommonJuniper.mat', 'Juniper mat', [1.8, 3.0, 2.3, 2.7], [-0.13, -0.06, 0.31, -0.38], 0.9, (B, sp, w, x, d) => cushions(B, sp, w, x, d, { H: 21, W: 44, step: 0.62, k: 0.7 })),
     G('OstrichFern.bed', 'Fern bed', [1.7, 2.8, 2.1, 2.5], [-0.13, -0.44, 0.31, -0.06], 0.9, (B, sp, w, x, d) => crowns(B, sp, w, x, d, 0.40)),
-    G('Lupin.drift', 'Lupin drift', [1.6, 2.7, 2.1, 2.4], [-0.06, -0.38, 0, 0.38], 0.9, (B, sp, w, x, d, g) => drift(B, sp, g, [20, 40, 28, 35], (P, X, y, k, j) => HERB.lupin(B, P, X, y, 42 * k, 2 + j % 9, { morph: MORPHS[(j * 5 + B.o.variant * 7) % MORPHS.length], age: B.rnd() }), (P, W, X, D) => { if (!P.dead) floor(B, P, W, X, D, B.o.season === 'spring' ? 10 : 13, F.star, 15, 1); else litter(B, P, W, X, D); })),
+    G('Lupin.drift', 'Lupin drift', [1.6, 2.7, 2.1, 2.4], [0.19, -0.38, 0, 0.38], 0.9, (B, sp, w, x, d, g) => drift(B, sp, g, [20, 40, 28, 35], (P, X, y, k, j) => HERB.lupin(B, P, X, y, 42 * k, 2 + j % 9, { morph: MORPHS[(j * 5 + B.o.variant * 7) % MORPHS.length], age: B.rnd() }), (P, W, X, D) => { if (!P.dead) floor(B, P, W, X, D, B.o.season === 'spring' ? 10 : 13, F.star, 15, 1); else litter(B, P, W, X, D); })),
     G('Fireweed.drift', 'Fireweed drift', [1.6, 2.8, 2.1, 2.5], [-0.25, 0.44, 0, -0.38], 0.8, (B, sp, w, x, d, g) => drift(B, sp, g, [18, 36, 25, 31], (P, X, y, k, j) => HERB.fireweed(B, P, X, y, 44 * k, j % 9, {}), (P, W, X, D) => { if (!P.dead) floor(B, P, W, X, D, 9, GRAIN.lance.S, 16, 1.3); else litter(B, P, W, X, D); })),
     G('Goldenrod.drift', 'Goldenrod drift', [1.7, 2.9, 2.2, 2.6], [0.13, -0.44, -0.25, 0.31], 0.8, (B, sp, w, x, d, g) => drift(B, sp, g, [17, 33, 23, 28], (P, X, y, k, j) => HERB.goldenrod(B, P, X, y, 42 * k, j % 9, {}), (P, W, X, D) => { if (!P.dead) floor(B, P, W, X, D, 10, GRAIN.lance.S, 16, 1.3); else litter(B, P, W, X, D); })),
-    G('OxeyeDaisy.drift', 'Daisy drift', [1.5, 2.7, 2.0, 2.4], [-0.19, 0.38, 0.06, -0.38], 0.8, (B, sp, w, x, d, g) => drift(B, sp, g, [20, 40, 28, 34], (P, X, y, k, j) => HERB.daisy(B, P, X, y, 31 * k, j % 9, {}), (P, W, X, D) => turf(B, W, X, D, 11))),
+    G('OxeyeDaisy.drift', 'Daisy drift', [1.5, 2.7, 2.0, 2.4], [-0.19, 0.38, 0.06, -0.31], 0.8, (B, sp, w, x, d, g) => drift(B, sp, g, [20, 40, 28, 34], (P, X, y, k, j) => HERB.daisy(B, P, X, y, 31 * k, j % 9, {}), (P, W, X, D) => turf(B, W, X, D, 11))),
     G('Buttercup.drift', 'Buttercup drift', [1.5, 2.6, 1.9, 2.3], [-0.13, 0.38, 0.13, -0.31], 0.8, (B, sp, w, x, d, g) => { const cl = B.ramp('petal', sp.clover); drift(B, sp, g, [20, 38, 27, 33], (P, X, y, k, j) => { HERB.buttercup(B, P, X, y, 23 * k, j % 9, {}); if (P.s === 'summer' && j % 4 === 1) B.petal([X + 4, y + 2, 9], F.clover, cl, j % 9); }, (P, W, X, D) => turf(B, W, X, D, 9)); }),
-    G('QueenAnne.drift', "Queen Anne's lace drift", [1.6, 2.8, 2.1, 2.5], [-0.25, 0.44, 0.13, -0.31], 0.8, (B, sp, w, x, d, g) => drift(B, sp, g, [12, 24, 16, 20], (P, X, y, k, j) => HERB.lace(B, P, X, y, 40 * k, j % 9, {}), (P, W, X, D) => turf(B, W, X, D, 13))),
-    G('MeadowGrass.short', 'Short meadow', [1.4, 2.35, 1.8, 2.05], [-0.13, -0.38, -0.06, 0.31], 0.85, (B, sp, w, x, d) => meadow(B, sp, grassP(B, sp), { w, cx: x, d, h: 12, heads: 0, ...LIE[B.o.variant] })),
-    G('MeadowGrass.shortflowers', 'Short meadow in flower', [1.4, 2.35, 1.8, 2.05], [0.19, 0.38, -0.25, 0.13], 0.85, (B, sp, w, x, d) => { const sp2 = meadow(B, sp, grassP(B, sp), { w, cx: x, d, h: 12, heads: 0, ...LIE[(B.o.variant + 2) % 4] }); sprinkle(B, sp2, [['Buttercup', 'buttercup', 10.5], ['OxeyeDaisy', 'daisy', 11.5]], Math.round(w / 9)); }),
-    G('MeadowGrass.middle', 'Middle meadow', [1.4, 2.35, 1.8, 2.05], [0, -0.13, -0.25, 0.31], 0.75, (B, sp, w, x, d) => meadow(B, sp, grassP(B, sp), { w, cx: x, d, h: 17.5, heads: w / 7, ...LIE[(B.o.variant + 1) % 4] })),
-    G('MeadowGrass.middleflowers', 'Middle meadow in flower', [1.4, 2.2, 1.7, 1.95], [0, 0.31, -0.25, 0.06], 0.75, (B, sp, w, x, d) => { const s2 = meadow(B, sp, grassP(B, sp), { w, cx: x, d, h: 16.5, heads: w / 12, ...LIE[(B.o.variant + 3) % 4] }); sprinkle(B, s2, [['OxeyeDaisy', 'daisy', 20], ['OxeyeDaisy', 'daisy', 22], ['Buttercup', 'buttercup', 18.5], ['QueenAnne', 'laceS', 20]], Math.round(w / 8)); }),
-    G('Timothy.tall', 'Tall meadow', [1.4, 2.3, 1.7, 2.0], [-0.06, 0.06, 0.25, -0.31], 0.8, (B, sp, w, x, d) => meadow(B, sp, grassP(B, sp), { w, cx: x, d, h: 24.5, heads: w / 6, ...LIE[B.o.variant], lean: 0.5 })),
+    G('QueenAnne.drift', "Queen Anne's lace drift", [1.6, 2.8, 2.1, 2.5], [-0.25, 0.44, 0.13, -0.38], 0.8, (B, sp, w, x, d, g) => drift(B, sp, g, [12, 24, 16, 20], (P, X, y, k, j) => HERB.lace(B, P, X, y, 40 * k, j % 9, {}), (P, W, X, D) => turf(B, W, X, D, 13))),
+    G('MeadowGrass.short', 'Short meadow', [1.4, 2.35, 1.8, 2.05], [-0.13, -0.38, 0, 0.31], 0.95, (B, sp, w, x, d) => meadow(B, sp, grassP(B, sp, LOW), { w, cx: x, d, h: 9.5, heads: 0, ...LIE[B.o.variant] })),
+    G('MeadowGrass.shortflowers', 'Short meadow in flower', [1.4, 2.25, 1.75, 2.0], [0.13, 0.38, -0.25, 0], 0.95, (B, sp, w, x, d) => { const sp2 = meadow(B, sp, grassP(B, sp, LOW), { w, cx: x, d, h: 9.5, heads: 0, ...LIE[(B.o.variant + 2) % 4] }); sprinkle(B, sp2, [['Buttercup', 'buttercup', 10], ['OxeyeDaisy', 'daisy', 11]], Math.round(w / 9)); }),
+    G('MeadowGrass.middle', 'Middle meadow', [1.4, 2.35, 1.8, 2.05], [0.19, 0.38, -0.25, 0.13], 0.58, (B, sp, w, x, d) => meadow(B, sp, grassP(B, sp), { w, cx: x, d, h: 13.5, hh: 18, heads: w / 7, ...LIE[(B.o.variant + 1) % 4] })),
+    G('MeadowGrass.middleflowers', 'Middle meadow in flower', [1.4, 2.2, 1.7, 1.95], [0, 0.31, -0.25, 0.06], 0.58, (B, sp, w, x, d) => { const s2 = meadow(B, sp, grassP(B, sp), { w, cx: x, d, h: 13, hh: 17, heads: w / 12, ...LIE[(B.o.variant + 3) % 4] }); sprinkle(B, s2, [['OxeyeDaisy', 'daisy', 17], ['OxeyeDaisy', 'daisy', 19], ['Buttercup', 'buttercup', 16], ['QueenAnne', 'laceS', 20]], Math.round(w / 8)); }),
+    G('Timothy.tall', 'Tall meadow', [1.4, 2.3, 1.7, 2.0], [0, 0.06, 0.25, -0.31], 0.42, (B, sp, w, x, d) => meadow(B, sp, grassP(B, sp, HIGH), { w, cx: x, d, h: 15.5, hh: 22.5, heads: w / 7, ...LIE[B.o.variant], lean: 0.5 })),
+    G('MeadowGrass.edgeback', 'Meadow running out, far side', [1.4, 2.3, 1.7, 2.0], [0, 0.19, -0.19, 0], 1.0, (B, sp, w, x, d) => rim(B, sp, w, x, d, 0, -1)),
+    G('MeadowGrass.edgefront', 'Meadow running out, near side', [1.4, 2.3, 1.7, 2.0], [0.13, 0.31, -0.25, -0.13], 1.0, (B, sp, w, x, d) => rim(B, sp, w, x, d, 0, 1)),
+    G('MeadowGrass.edgeleft', 'Meadow running out, left side', [1.4, 2.0, 1.6, 1.8], [0, -0.31, -0.06, 0.25], 1.0, (B, sp, w, x, d) => rim(B, sp, w, x, d, -1, 0)),
+    G('MeadowGrass.edgeright', 'Meadow running out, right side', [1.4, 2.0, 1.6, 1.8], [0, -0.06, 0.25, -0.19], 1.0, (B, sp, w, x, d) => rim(B, sp, w, x, d, 1, 0)),
     G('Bracken.bed', 'Bracken bed', [1.7, 2.7, 2.1, 2.4], [-0.06, 0, 0.31, -0.38], 1.0, (B, sp, w, x, d) => FORMS.bracken(B, sp, phen(B, sp), { W: w, H: sp.h, x, y: 0, k: w / sp.w * 1.1, L: sp.w })),
     G('Bunchberry.carpet', 'Bunchberry carpet', [1.4, 2.4, 1.8, 2.1], [-0.19, -0.38, 0, 0.31], 0.9, (B, sp, w, x, d) => bunch(B, sp, herbP(B, sp), x, w * 0.5, d * 0.5, Math.round(w * d / 46))),
     G('BogCranberry.mat', 'Cranberry mat', [1.4, 2.7, 1.8, 2.3], [-0.19, 0, 0, 0.31], 0.9, (B, sp, w, x, d) => cushions(B, sp, w, x, d, { H: 7, W: 46, step: 0.44, k: 0.5 })),

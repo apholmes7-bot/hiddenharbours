@@ -1,5 +1,5 @@
 'use strict';
-/* The checks.   node checks/run.js [part ...]      parts: look groups sizes cover catalog same      (none = all, in separate processes)
+/* The checks.   node checks/run.js [part ...]      parts: look groups sizes walk cover catalog same      (none = all, in separate processes)
    Every check is also run on something broken, and must fail there: rig 5.1 where the fault was rig 5.1's, else a spoiled copy. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), { fork } = require('child_process');
 const KIT = path.join(__dirname, '..'), OLD = path.join(KIT, '..', 'plants');
@@ -57,17 +57,26 @@ function sizes() {
   const RULE = [[/thicket/, 2, 4], [/mat|bed|carpet/, 1, 3], [/drift/, 1.5, 3], [/Meadow|tall/, 1, 2.5], [/stand/, 1, 3]], UP = [[/short/, 0.5, 'knee'], [/middle/, 0.8, 'middle of the thigh'], [/tall/, 1, 'waist']], bad = (grow, up) => R.GROUPS.flatMap(g => V4.flatMap(v => { const f = R.frame(g.key, { season: 'summer', variant: v }), w = K.cut(f).w / R.PPU * grow, r = RULE.find(q => q[0].test(g.key)), h = UP.find(q => q[0].test(g.key)), H = f.mdl.hmax / R.PPU * up; return [w < r[1] - 0.05 || w > r[2] + 0.05 ? g.key + ' look ' + v + ' is ' + w.toFixed(2) + ' m wide' : '', h && H > h[1] ? g.key + ' look ' + v + ' stands ' + H.toFixed(2) + ' m, over the ' + h[2] : ''].filter(Boolean); }));
   check('groups: thickets 2 to 4 m wide, mats 1 to 3, drifts 1.5 to 3, meadow 1 to 2.5; short grass under the knee, tall under the waist', bad(1, 1)); breaks('everything a third bigger', bad(1.34, 1.34));
 }
+/* a villager in the meadow: a field of one height, a person put down in 60 places, and how much of them above the belt is hidden */
+function walk() {
+  const S = require('./scene.js'), W = 420, H = 260, WAIST = 24, mask = (it) => { const im = require('./lib.js').img(120, 140); it.draw(im, S.SKY.noon); return im.rgba; }, body = mask(S.man(60, 110, 4)), tall = []; for (let i = 0; i < 120 * 140; i++) if (body[i * 4 + 3] >= 128 && ((i / 120) | 0) <= 110 - WAIST) tall.push([i % 120 - 60, ((i / 120) | 0) - 110]);
+  const worst = (keys, grow) => { const r = S.rng(5), looks = keys.flatMap(k => V4.map(v => { const q = px(R, k, { variant: v }); return grow ? { c: q.c, w: q.w, h: q.h, piv: { x: q.piv.x, y: q.piv.y + grow } } : q; })), put = [], sy = Math.max(9, R.groupByKey[keys[0]].d * 32 * R.SE * 0.8); for (let y = 0; y < H + 30; y += sy) for (let x = r() * 40 - 20; x < W + 20; x += 42 + r() * 12) put.push([x, y + (r() - 0.5) * 4, looks[Math.floor(r() * looks.length)]]);
+    let bad = 0; for (let n = 0; n < 60; n++) { const mx = 60 + Math.floor(r() * 300), my = 90 + Math.floor(r() * 130); let hid = 0; for (const [dx, dy] of tall) { const X = mx + dx, Y = my + dy; if (put.some(([x, y, q]) => { if (y <= my) return false; const a = X - Math.round(x) + q.piv.x, b = Y - Math.round(y) + q.piv.y; return a >= 0 && b >= 0 && a < q.w && b < q.h && q.c[b * q.w + a] >= 0; })) hid++; } bad = Math.max(bad, hid / tall.length); } return bad; };
+  const F = [['short', ['MeadowGrass.short', 'MeadowGrass.shortflowers']], ['middle', ['MeadowGrass.middle', 'MeadowGrass.middleflowers']], ['tall', ['Timothy.tall']]], run = (grow) => F.map(([n, k]) => [n, worst(k, grow)]), over = (l) => l.filter(q => q[1] > 0.10).map(q => 'in ' + q[0] + ' meadow ' + (q[1] * 100).toFixed(0) + ' % of a villager above the belt is hidden'), now = run(0);
+  check('a villager in the meadow is seen from the belt up (at most 10 % of that hidden, the worst of 60 places)', over(now), now.map(q => q[0] + ' ' + (q[1] * 100).toFixed(0) + ' %').join(', ')); breaks('grass 10 px higher', over(run(10)));
+}
 /* 20 x 20 m of short meadow from a seeded scatter: the rule the intake document gives the game */
 function scatter(o) {
-  const looks = ['MeadowGrass.short', 'MeadowGrass.shortflowers'].flatMap(k => V4.map(v => ({ k, v, q: px(R, k, { variant: v }) }))), W = 640, H = Math.round(640 * R.SE), map = new Uint8Array(W * H), put = []; let s = 77; const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const sx = o.sx, sy = o.sy; for (let r = 0, y = -4; y < 640 + 30; y += sy, r++) for (let x = (r % 2) * sx / 2 - sx / 2; x < W + sx; x += sx) {
-    let X, Y, use = null; for (let go = 0; go < 12 && use == null; go++) { X = x + (rnd() - 0.5) * sx * (0.3 + go * 0.06); Y = y + (rnd() - 0.5) * sy * (0.3 + go * 0.06); const start = Math.floor(rnd() * 8); let bd = 1e9; if (o.careless) use = start; else for (let t = 0; t < 8; t++) { const c = (start + t) % 8; let near = 1e6; for (const p of put) if (p.c === c) near = Math.min(near, Math.hypot(p.X - X, p.Y - Y)); if (near >= 96 && near < bd) { bd = near; use = c; } } } if (use == null) { put.skipped = (put.skipped || 0) + 1; continue; }
+  const looks = (o.keys || ['MeadowGrass.short', 'MeadowGrass.shortflowers']).flatMap(k => V4.map(v => ({ k, v, q: px(R, k, { variant: v, season: o.season || 'summer' }) }))), W = 640, H = Math.round(640 * R.SE), map = new Uint8Array(W * H), put = []; let s = 77; const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const gap = o.gap || 96, sx = o.sx, sy = o.sy; for (let r = 0, y = -4; y < 640 + 30; y += sy, r++) for (let x = (r % 2) * sx / 2 - sx / 2; x < W + sx; x += sx) {
+    let X, Y, use = null; for (let go = 0; go < 12 && use == null; go++) { X = x + (rnd() - 0.5) * sx * (0.3 + go * 0.06); Y = y + (rnd() - 0.5) * sy * (0.3 + go * 0.06); const start = Math.floor(rnd() * looks.length); let bd = 1e9; if (o.careless) use = start; else for (let t = 0; t < looks.length; t++) { const c = (start + t) % looks.length; let near = 1e6; for (const p of put) if (p.c === c) near = Math.min(near, Math.hypot(p.X - X, p.Y - Y)); if (near >= gap && near < bd) { bd = near; use = c; } } } if (use == null) { put.skipped = (put.skipped || 0) + 1; continue; }
     put.push({ c: use, X, Y }); const q = looks[use].q, x0 = Math.round(X) - q.piv.x, y0 = Math.round(Y * R.SE) - q.piv.y; for (let i = 0; i < q.c.length; i++) if (q.c[i] >= 0) { const a = x0 + i % q.w, b = y0 + ((i / q.w) | 0); if (a >= 0 && b >= 0 && a < W && b < H) map[b * W + a] = 1; }
   }
-  let n = 0; for (const m of map) n += m; let close = 0; for (let i = 0; i < put.length; i++) for (let j = 0; j < i; j++) if (put[i].c === put[j].c && Math.hypot(put[i].X - put[j].X, put[i].Y - put[j].Y) < 96) close++; return { cover: n / map.length, close, pieces: put.length, skipped: put.skipped || 0 };
+  let n = 0; for (const m of map) n += m; let close = 0; for (let i = 0; i < put.length; i++) for (let j = 0; j < i; j++) if (put[i].c === put[j].c && Math.hypot(put[i].X - put[j].X, put[i].Y - put[j].Y) < gap) close++; return { cover: n / map.length, close, pieces: put.length, skipped: put.skipped || 0 };
 }
 function cover() {
   const judge = (r) => [r.cover < 0.9 ? 'covers only ' + (r.cover * 100).toFixed(0) + ' %' : '', r.close ? r.close + ' pairs of one look within 3 m' : ''].filter(Boolean), r = scatter({ sx: 58, sy: 25 });
+  const snow = (s) => { const v = 1 - scatter({ sx: 58, sy: 25, season: s }).cover; return [v, v < 0.5 ? ['only ' + (v * 100).toFixed(0) + ' % open snow'] : []]; }, win = snow('winter'); check('winter: at least half of the same field is open snow', win[1], (win[0] * 100).toFixed(0) + ' % open'); breaks('grass left standing as in autumn', snow('autumn')[1]);
   check('cover: short meadow over 20 x 20 m', judge(r), (r.cover * 100).toFixed(1) + ' % covered with ' + r.pieces + ' pieces, ' + r.skipped + ' places left empty by the 3 m rule'); breaks('half the pieces', judge(scatter({ sx: 116, sy: 25 }))); breaks('looks picked without the 3 m rule', judge(scatter({ sx: 58, sy: 25, careless: true })));
 }
 const MB = (sp) => sp.pages.reduce((s, p) => s + p.w * p.h * 11, 0) / 1e6, TODAY = ['LowbushBlueberry', 'SheepLaurel'];
@@ -90,7 +99,7 @@ function same(share) {
   check('same seed, same plant: two bakes are byte for byte equal [' + (share[0] + 1) + ' of ' + share[1] + ']', bad, keys.length + ' sets'); if (process.send) process.send({ hashes });
   if (share[0] === 0) { const o = { stage: 'mature', season: 'summer', variant: 0 }, a = sha(R.view(R.frame('Lupin', o), 'unlit')), q = R.frame('Lupin', o).v.tone; for (let i = 0; i < q.length; i += 5) q[i]--; breaks('one leaf tone nudged', sha(R.view(R.frame('Lupin', o), 'unlit')) !== a ? ['Lupin differs between two bakes'] : []); R.clearCache(); }
 }
-const PARTS = { look, groups, sizes, cover, catalog }, args = process.argv.slice(2).filter(a => !a.startsWith('--')), SPLIT = 4;
+const PARTS = { look, groups, sizes, walk, cover, catalog }, args = process.argv.slice(2).filter(a => !a.startsWith('--')), SPLIT = 4;
 if (args.length) { for (const a of args) { const m = /^same(?::(\d+))?$/.exec(a); m ? same(m[1] == null ? [0, 1] : [+m[1], SPLIT]) : PARTS[a](); } console.log(results.filter(x => x).length + ' of ' + results.length + ' as they should be'); process.exitCode = results.every(x => x) ? 0 : 1; }
 else {
   const jobs = [...Object.keys(PARTS), ...Array.from({ length: SPLIT }, (_, i) => 'same:' + i)], all = {}; let left = jobs.length, bad = 0;
