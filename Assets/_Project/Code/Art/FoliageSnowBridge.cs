@@ -103,6 +103,8 @@ namespace HiddenHarbours.Art
         private static readonly int BankRect = Shader.PropertyToID("_SnowBankRect");
 
         private static bool StreetFoot(string sheet) =>
+            sheet.StartsWith("nmTown_", System.StringComparison.Ordinal) ||
+            sheet.StartsWith("nmShed_", System.StringComparison.Ordinal) ||
             sheet.StartsWith("msBlock_", System.StringComparison.Ordinal) ||
             sheet.StartsWith("nmc_boardwalkLamp", System.StringComparison.Ordinal) ||
             sheet.StartsWith("NmcWharf_", System.StringComparison.Ordinal) ||
@@ -140,7 +142,8 @@ namespace HiddenHarbours.Art
                     centre.y = sr.transform.position.y;
                     // Wharf sheets pad every facing to the broadest view.
                     // The footprint follows the actual wall at this heading.
-                    if (sr.sprite.texture.name.StartsWith("NmcWharf_", System.StringComparison.Ordinal)
+                    if ((sr.sprite.texture.name.StartsWith("NmcWharf_", System.StringComparison.Ordinal) ||
+                         sr.sprite.texture.name.StartsWith("nmShed_", System.StringComparison.Ordinal))
                         && sr.TryGetComponent<PolygonCollider2D>(out var wall) && wall.bounds.size.x > 0)
                     {
                         b = wall.bounds;

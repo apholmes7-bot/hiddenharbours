@@ -108,6 +108,7 @@ namespace HiddenHarbours.App.Editor
 
         public static LayerPatch PlaceWaterSide(SceneYaml scene, bool crib)
         {
+            var moves = NmcTownLayer.Wharf.moved.ToDictionary(p => p.id, p => new Vector2(p.to[0], p.to[1]));
             var writer=new WaterWriter(scene);
             var root=writer.Node("root",NineMileCreekWharfWaterSide.RootName,Vector2.zero,null);
             var today=NineMileCreekWharfWaterSide.ReadToday();
@@ -116,7 +117,7 @@ namespace HiddenHarbours.App.Editor
             // Alma was absent from the inherited scene; the other seven resident objects are moved in place.
             foreach(var row in NineMileCreekWharfWaterSide.PlacementRows().Where(r=>r.Kind!="boat"||r.Id=="boat.nmc_alma"))
             {
-                var rowNode=writer.Node(row.Id,row.Id,row.At,root);
+                var rowNode=writer.Node(row.Id,row.Id,moves.TryGetValue(row.Id, out var moved) ? moved : row.At,root);
                 if(row.Kind=="harbour")
                 {
                     string key=row.Id.Substring("harbour.".Length);var def=NineMileCreekWharfWaterSide.Definition(key);
@@ -249,7 +250,7 @@ namespace HiddenHarbours.App.Editor
                     }
                     else if(row.Kit=="wharfDecor")sprite=IsoPackSprites.Facing(row.Kit,row.Piece,IsoPackSprites.FacingForHeading(row.Kit,KitDirHeading(row.Dir)));
                     else throw new Refusal("H5 has no placement route for "+row.Id+" / "+row.Kit);
-                    writer.Picture(rowNode,sprite,YSortSprite.OrderFor(row.At.y,SortingBands.DecorBase,SortingBands.OrdersPerMetre,SortingBands.DecorFloor,SortingBands.DecorCeiling));writer.Sort(rowNode);
+                    writer.Picture(rowNode,sprite,YSortSprite.OrderFor(rowNode.At.y,SortingBands.DecorBase,SortingBands.OrdersPerMetre,SortingBands.DecorFloor,SortingBands.DecorCeiling));writer.Sort(rowNode);
                     if(row.Piece=="wharfCrane")writer.Mono(rowNode,"day-night","Assets/_Project/Code/App/NmcWharfCraneVisual.cs","HiddenHarbours.App","HiddenHarbours.App.NmcWharfCraneVisual",
                         new[]{"  _day: "+SpriteAsset(sprite).Sprite.Yaml,"  _night: "+SpriteAsset(WaterSprite(def,"stowed",SetPieceDef.FrameForRigDir(row.Dir))).Sprite.Yaml});
                     if(row.Piece=="harbourLight")

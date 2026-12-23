@@ -35,17 +35,36 @@ module.exports = function bake({read, writeMask, retention, scatter, WharfBuildi
         sheets.add(sheet); bytes+=w*h;
         writeMask({sheet:sheet+'.png'},w,h,rows);
     }
+    // The single-facing kit trims each day/night pair to the ink in its day frame.
+    // Match the published ground point, including padding at the edges.
+    const kit = '../../docs/art/rigs/nine-mile-creek-1/';
+    const ctxTown = require(kit+'lib/host.cjs').load();
+    const R = require(kit+'lib/render.cjs'), C = require(kit+'lib/catalog.cjs');
+    const pictures = require(kit+'manifest.json').pictures;
+    function roof(name, pose) {
+        const p = pictures.find(p=>p.name===name);
+        const step = p.w*p.h > 280000 ? 2 : 1;
+        bakeSheet(name,p.w,p.h,step,frame=>frame(pose.fr,0,0,
+            pose.day.px-p.pivotPx[0],pose.day.py-p.pivotPx[1],p.w,p.h,.7));
+    }
+    for (const b of C.blocks()) roof('nmTown_'+b.id,R.block(ctxTown,b.opts,'none'));
+    for (const k of Object.keys(R.SHEDS)) roof('nmShed_'+k,R.shed(ctxTown,k));
+    const frontsOnly = process.argv.includes('--town-fronts-only');
     const host=require('../../docs/art/rigs/nmc-main-street-plaza-kit/lib/host.cjs').load();
     const plan=require('../../docs/art/rigs/nmc-main-street-plaza-kit/lib/plan.cjs').plan(host);
     for(const v of plan.variants.values()){
         if(/msCar|forklift/.test(v.kind))continue;
+        const retired = v.name.startsWith('msBlock_');
+        if (frontsOnly && !retired) continue;
         const fr=host.NmcStores.frame(v.kind,v.dir,v.opts);
-        bakeSheet(v.name,fr.W,fr.H,fr.W*fr.H>280000?2:1,frame=>frame(fr));
+        bakeSheet(v.name,fr.W,fr.H,retired?6:fr.W*fr.H>280000?2:1,frame=>frame(fr));
     }
     for(const s of JSON.parse(read(buildings+'Buildings.json')).buildings){
+        const retired = pictures.some(p=>p.replaces===s.key);
+        if (frontsOnly && !retired) continue;
         const c=JSON.parse(read(buildings+s.sheet.replace('.png','.json')));
         const opts=vm.runInNewContext(s.optionsJs,{WharfBuilding2});
-        bakeSheet(s.sheet.slice(0,-4),c.cellW*c.cols,c.cellH*c.rows,3,frame=>{
+        bakeSheet(s.sheet.slice(0,-4),c.cellW*c.cols,c.cellH*c.rows,retired?9:3,frame=>{
             for(let d=0;d<c.facings;d++){
                 const fr=WharfBuilding2.frame((c.facings-d)%c.facings,opts);
                 frame(fr,d%c.cols*c.cellW,Math.floor(d/c.cols)*c.cellH,
@@ -53,6 +72,7 @@ module.exports = function bake({read, writeMask, retention, scatter, WharfBuildi
             }
         });
     }
+    if (frontsOnly) return;
     const ctx=vm.createContext({console});
     for(const f of ['nmc-set-pieces-kit/lib/weatherSky.js','nmc-set-pieces-kit/lib/coastalPass.js',
         'nmc-set-pieces-kit/nmcSetPieces.js','nmc-fish-plant-kit/nmcFishPlant.js',
