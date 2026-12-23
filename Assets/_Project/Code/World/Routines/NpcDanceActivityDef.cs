@@ -1,3 +1,4 @@
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.World
@@ -53,7 +54,27 @@ namespace HiddenHarbours.World
 
         public void WaltzAt(double seconds, out Vector2 anchor, out Vector2 drawStep, out float heading, out float scrub)
         {
-            double loops = seconds * Band.BeatsPerLoop / (Band.LoopSeconds * WaltzBeats);
+            WaltzLoop(seconds * Band.BeatsPerLoop / (Band.LoopSeconds * WaltzBeats),
+                out anchor, out drawStep, out heading, out scrub);
+        }
+
+        // Presentation only. One full turn spans four clips, so keep the completed
+        // quarters as well as the beat within this clip when the listener arrives late.
+        public void WaltzPresentation(IMusicClock music, double since, float ease, float depthScale,
+            out Vector2 offset, out Vector2 step, out float heading, out float scrub)
+        {
+            double loops = music != null && music.Playing && music.VenueId == Band.VenueId
+                ? music.BeatsSinceStart / WaltzBeats
+                : since * Band.BeatsPerLoop / (Band.LoopSeconds * WaltzBeats);
+            WaltzLoop(loops, out var anchor, out step, out heading, out scrub);
+            var on = Band.Circuit.CentreFromStation + new Vector2(anchor.x, anchor.y * depthScale);
+            offset = Vector2.Lerp(OffsetFromStation, on, ease);
+            step *= ease;
+            heading = Mathf.Repeat(Mathf.LerpAngle(FacingDegrees, heading, ease), 360f);
+        }
+
+        void WaltzLoop(double loops, out Vector2 anchor, out Vector2 drawStep, out float heading, out float scrub)
+        {
             int lap = (int)System.Math.Floor(loops);
             int quarter = Mathf.RoundToInt(LapStart01 * 4f) + lap;
             int n = WaltzMiddle.Length;

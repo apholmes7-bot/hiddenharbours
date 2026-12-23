@@ -246,6 +246,7 @@ namespace HiddenHarbours.World
 
         private Vector2 _danceStep;
         private bool _danceActive;
+        private float _danceScrub;
 
         private void Dance(NpcDanceActivityDef dancer)
         {
@@ -267,7 +268,15 @@ namespace HiddenHarbours.World
             if (!(ease > 0)) return;
             if (dancer.TravelsInHold)
             {
-                dancer.WaltzAt(since, out _, out _danceStep, out float bearing, out _);
+                // The routine keeps its hour-only answer. Place the free dancer for this
+                // frame before Y sorting, using the same sample as the figure and hands.
+                var plan = _routine.Today;
+                int block = _routine.Pose.BlockIndex;
+                var spot = plan.Waypoints[plan.RouteStart[block] + plan.RouteCount[block] - 1];
+                dancer.WaltzPresentation(MusicClocks.Current, since, ease, IsoGround.GroundDepthScale,
+                    out var offset, out _danceStep, out float bearing, out _danceScrub);
+                var feet = spot - dancer.OffsetFromStation + offset;
+                transform.position = new Vector3(feet.x, feet.y, transform.position.z);
                 _danceActive = true;
                 _character.HoldHeading(bearing);
                 return;
@@ -475,10 +484,8 @@ namespace HiddenHarbours.World
                     return free && TavernClipSchedule.TryKeeperStep(keeper.Tasks, keeper.RestSeconds, flow, _keyHash,
                                                                     in lengths, out stateKey, out scrub01);
                 case NpcDanceActivityDef waltz when waltz.TravelsInHold:
-                    if (!free || clock == null || !waltz.DrawsOn(skin) || !waltz.Band.PlaysAt(hour)) return false;
-                    double since = RoutineSchedule.ElapsedHours(hour, waltz.Band.PlaysFromHour)
-                        * (double)(GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay);
-                    waltz.WaltzAt(since, out _, out _, out _, out scrub01);
+                    if (!free || !_danceActive || !waltz.DrawsOn(skin)) return false;
+                    scrub01 = _danceScrub;
                     stateKey = waltz.StateKey;
                     return true;
                 case NpcBeatLoopActivityDef part:
