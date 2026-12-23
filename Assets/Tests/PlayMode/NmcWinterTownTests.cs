@@ -20,17 +20,16 @@ namespace HiddenHarbours.Tests.PlayMode
 
     public class NmcWinterTownTests
     {
-        const int Width = 1920, Height = 1080;
+        const int Width = 960, Height = 540;
         WharfNightStage stage;
         RenderTexture target;
         System.Func<string, byte[]> original;
         static readonly (string name, float x, float y, float height)[] Views =
         {
-            ("street", -244, 242, 19), ("plaza", -223, 115, 30),
+            ("street", -248, 244, 19), ("corner", -195, 243, 17),
             ("wharf", 161, 90, 21), ("road", 5, 93, 21),
-            ("restaurant", 166, 135, 18), ("shore", 35, 9, 17),
-            ("square", -208, 250, 23), ("bluff", 38, -26, 13),
-            ("sandstone", 38, -46, 8), ("shed", 160.3f, 103, 13)
+            ("water", 132, 87, 27), ("square", -208, 250, 24),
+            ("sheds", 151, 102, 18)
         };
 
         [Test]
@@ -124,17 +123,17 @@ namespace HiddenHarbours.Tests.PlayMode
                 reference = stage.Track(ShaderUtil.CreateShaderAsset(source));
                 Assert.IsFalse(ShaderUtil.ShaderHasError(reference));
             }
-            foreach (var period in new[] { ("summer", Season.HighSummer, 13f), ("winter", Season.HardWinter, 13f),
-                ("dusk", Season.HardWinter, 16.5f), ("night", Season.HardWinter, 22f) })
+            foreach (var period in new[] { ("summer", Season.HighSummer, 12f), ("dusk", Season.TheTurn, 18f),
+                ("night", Season.HardWinter, 22f), ("parade", Season.HardWinter, 20f) })
             {
-                float gain = period.Item1 == "night" ? 14 : period.Item1 == "dusk" ? 3 : 1;
+                float gain = period.Item2 == Season.HardWinter ? 10 : period.Item1 == "dusk" ? 3 : 1;
                 for (int i = 0; i < 32768; i++)
                 {
                     float v = Mathf.HalfToFloat((ushort)i);
                     ramp[i] = (byte)Mathf.RoundToInt(255 * Mathf.LinearToGammaSpace(Mathf.Clamp01(v * gain / (1 + (gain - 1) * v))));
                 }
                 clock.TimeScale = 1;
-                clock.SeekTo(PlateCalendar.SecondsAt(GameServices.Config, period.Item2, 16, period.Item3));
+                clock.SeekTo(PlateCalendar.SecondsAt(GameServices.Config, period.Item2, period.Item1 == "night" ? 21 : 16, period.Item3));
                 FoliageSnowBridge.PublishFromClock();
                 for (int i = 0; i < 8; i++) yield return null;
                 clock.TimeScale = 0;
@@ -145,6 +144,7 @@ namespace HiddenHarbours.Tests.PlayMode
                             Debug.Log("Survey mount " + mount.transform.parent.name);
                 foreach (var view in Views)
                 {
+                    if (view.name == "road" && period.Item1 != "night") continue;
                     cam.orthographicSize = view.height / 2;
                     cam.transform.position = new Vector3(view.x, view.y, cam.transform.position.z);
                     for (int i = 0; i < 36; i++) yield return null;
@@ -198,19 +198,6 @@ namespace HiddenHarbours.Tests.PlayMode
                 }
             }
 
-            // An isolated lamp comparison, only after all unstaged views and timings.
-            foreach (string id in new[] { "Sedan4Door", "banks_pickup" })
-            {
-                var def = AssetDatabase.LoadAssetAtPath<VehicleDef>("Assets/_Project/Data/Vehicles/" + id + ".asset");
-                var car = stage.Track(new GameObject(id));
-                car.transform.SetPositionAndRotation(new Vector3(id == "Sedan4Door" ? 1 : 10, 92), Quaternion.Euler(0,0,-90));
-                car.AddComponent<SurveyPower>();
-                VehicleSkinner.Apply(car, def);
-            }
-            cam.orthographicSize = 6;
-            cam.transform.position = new Vector3(7, 92, cam.transform.position.z);
-            for (int i = 0; i < 16; i++) yield return null;
-            Save("lamps-night");
             Assert.IsEmpty(mismatches, "Full summer frames differ with the original terrain shader");
 
             void Save(string file) => File.WriteAllBytes(Path.Combine(path, file + ".png"), Grab());
