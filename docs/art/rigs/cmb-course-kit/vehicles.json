@@ -1,0 +1,103 @@
+{
+ "schema": "hidden-harbours/cmb-vehicles@1",
+ "ruling": "Round 8 (2026-12-05): every vehicle is a driveable mesh built from the vehicle rigs, like the working trucks. The pictures named here are reference only: they do not ship as sprites, and no more facings or variants are drawn.",
+ "units": "metres. Positions are the key-scene rows’ own (x east, y north, in the region’s frame); groundZ is the ground the vehicle stands on; facing is the row’s (0 to 7, 45 degrees a step; at 0 the front points south, toward the camera).",
+ "vehicles": [
+  {
+   "id": "golf_cart",
+   "label": "a golf cart of the club’s fleet",
+   "bodyStyle": "two-seat golf cart: an open bench seat with a back, a sloped cowl with two lamps, a canopy on four posts over a tinted windscreen, a well behind the seat with a bag standing in it",
+   "modelEra": "late 1980s, like the village’s cars",
+   "lengthM": 2.4,
+   "widthM": 1.2,
+   "heightM": 1.8,
+   "wheelbaseM": 1.6,
+   "trackM": 1,
+   "wheelDiameterM": 0.4,
+   "seatHeightM": 0.66,
+   "canopyHeightM": 1.74,
+   "paints": [
+    {
+     "name": "cream and green",
+     "body": "#c9bea1",
+     "seat": "#2e5e3d",
+     "canopy": "#ccd0c9",
+     "tyres": "#2a2d2f",
+     "bag": "navy"
+    }
+   ],
+   "referencePictures": {
+    "front": "CmbCourse_GolfCart_d0",
+    "back": "CmbCourse_GolfCart_d4",
+    "sides": [
+     "CmbCourse_GolfCart_d2",
+     "CmbCourse_GolfCart_d6"
+    ],
+    "threeQuarter": "none drawn (round 8: no more facings)"
+   },
+   "source": "cmb-course-kit/cmbCoursePieces.js, B.cmbGolfCart (the numbers are the builder’s; paints are the middle of each material’s six-tone ramp)",
+   "parked": [
+    {
+     "row": "vehicle.cmb_golf_cart_1",
+     "scene": "keyscene.cmb_clubhouse",
+     "at": [
+      211.5,
+      55.5
+     ],
+     "groundZ": 6,
+     "facing": 6
+    },
+    {
+     "row": "vehicle.cmb_golf_cart_2",
+     "scene": "keyscene.cmb_clubhouse",
+     "at": [
+      211.5,
+      58.5
+     ],
+     "groundZ": 6,
+     "facing": 6
+    },
+    {
+     "row": "vehicle.cmb_golf_cart_3",
+     "scene": "keyscene.cmb_clubhouse",
+     "at": [
+      211.5,
+      61.5
+     ],
+     "groundZ": 6,
+     "facing": 2
+    },
+    {
+     "row": "vehicle.cmb_golf_cart_4",
+     "scene": "keyscene.cmb_clubhouse",
+     "at": [
+      211.5,
+      64.5
+     ],
+     "groundZ": 6,
+     "facing": 4
+    },
+    {
+     "row": "vehicle.cmb_golf_cart_5",
+     "scene": "keyscene.cmb_clubhouse",
+     "at": [
+      236,
+      49
+     ],
+     "groundZ": 6,
+     "facing": 4
+    },
+    {
+     "row": "vehicle.cmb_golf_cart_6",
+     "scene": "keyscene.cmb_clubhouse",
+     "at": [
+      244,
+      49
+     ],
+     "groundZ": 6,
+     "facing": 4
+    }
+   ]
+  }
+ ]
+}
