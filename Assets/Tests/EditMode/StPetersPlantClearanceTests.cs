@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using HiddenHarbours.App.Editor;
 using HiddenHarbours.Art;
@@ -12,6 +13,39 @@ namespace HiddenHarbours.Tests.EditMode
 {
     public class StPetersPlantClearanceTests
     {
+        [Test]
+        public void EveryStandingBuildingHasAClearFloorInTheCommittedMask()
+        {
+            var d = StPetersGrassFieldTests.Definition();
+            var mask = d.Clearance.Decode(d.Width * d.Height);
+            var scene = StPetersLayerRefresh.SceneYaml.Parse(File.ReadAllText(StPetersLayerRefresh.ScenePath));
+            var roots = StPetersLayerRefresh.CommittedPlantSites(scene);
+            var rooms = StPetersBuildingClearance.ReadZones(scene);
+            Assert.IsNotEmpty(rooms);
+            foreach (var room in rooms)
+            {
+                Assert.IsFalse(roots.Any(p => room.DistanceTo(p) == 0), room.Path);
+                foreach (var corner in room.Corners) AssertClear(corner, room.Path);
+                AssertClear(room.Corners.Aggregate(Vector2.zero, (sum, p) => sum + p) / room.Corners.Length, room.Path);
+            }
+
+            var assets = new StPetersLayerRefresh.EditorKeySceneAssets();
+            foreach (var ks in StPetersLayerRefresh.LoadStPetersKeyScenes())
+            foreach (var piece in ks.Pieces.Where(p => p.Kind == KeySceneDef.KindBuilding && StPetersLayerRefresh.Places(ks, p)))
+            {
+                Assert.IsTrue(assets.TryBuilding(piece, out _, out var size), piece.Id);
+                Assert.Zero(StPetersLayerRefresh.GrassInsideBuilding(roots, piece.At, size, piece.Dir), piece.Id);
+                AssertClear(piece.At, piece.Id);
+            }
+
+            void AssertClear(Vector2 p, string name)
+            {
+                var cell = (p - d.Origin) / d.CellSize;
+                int index = Mathf.FloorToInt(cell.y) * d.Width + Mathf.FloorToInt(cell.x);
+                Assert.AreNotEqual(0, mask[index] & (byte)PlantZone.Clear, $"{name} floor at {p}");
+            }
+        }
+
         [Test]
         public void FieldProtectsEveryPathDoorAndRouteAcrossSeasons()
         {
