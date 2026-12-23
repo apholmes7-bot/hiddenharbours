@@ -378,9 +378,15 @@
   for(let i=0;i<16;i++){
     const x=(i-7.5)*.32, split=-4+(i*3%7);
     for(const [a,b] of [[-7.8,split],[split,split+5],[split+5,7.8]]){
-      const tone=((i*7+Math.round(a))%5)*.23-.87;
-      pZ(F,1,DECK,x-.154,x+.154,a+.009,b-.009,'deck',tone,0);
-      if((i+Math.round(a))%3===0) pZ(F,1,DECK+.004,x-.09,x-.04,a+.2,a+.7,'deck',tone-.65,0);
+      // Closed seams. Subpixel gaps alias into rows of pinholes on the diagonal.
+      const tone=[-.15,-.85,.3,-1.25,-.55][(i*7+Math.round(a)+10)%5];
+      pZ(F,1,DECK,x-.16,x+.16,a,b,'deck',tone,0);
+      pZ(F,1,DECK+.005,x-.16,x+.16,a,a+.046,'deck',tone-1.6,0);
+      if((i+Math.round(a))%3===0){
+        const start=a+.18;
+        pZ(F,1,DECK+.006,x-.09,x-.04,start,start+.65,'deck',tone-1,0);
+        pZ(F,1,DECK+.006,x+.03,x+.09,start+.2,start+.82,'deck',tone+.95,0);
+      }
     }
   }
   TAG('main_deck','fit');
@@ -416,6 +422,13 @@
         fo([P(.44,k),P(.44,k,.18),P(.44,k+1,.18),P(.44,k+1)],'iron',0,0,[0,Math.cos((k+.5)*Math.PI/6),Math.sin((k+.5)*Math.PI/6)]);
       }
       for(const dy of [-.15,.15]) tubeF([x,y+dy,z+.31],[s*2.92,y+dy,DECK+.14],.035,'rope',.4);
+    }
+    // Flush inspection lids outside the load bay. Inset dogs on either side.
+    for(const side of [-1,1]){
+      const x=side*1.26, y=s*7;
+      boxF([x,y,DECK+.012],[.47,.43,.012],'iron');
+      boxF([x,y,DECK+.026],[.41,.38,.012],'hull',-.8);
+      for(const k of [-1,1]) boxF([x+k*.33,y,DECK+.05],[.042,.11,.012],'steel',-.6);
     }
     // Forged towing eyes on doubler plates, one at each end.
     const p=s>0?tow.bowBridle:tow.sternEye;

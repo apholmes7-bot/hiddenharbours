@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f8e963cec94c290ca72be0cf932b826b, type: 3}
-  m_Name: DeckBargeIso
+  m_Name: 
   m_EditorClassIdentifier: HiddenHarbours.Boats::HiddenHarbours.Boats.BoatDeckDef
   Id: deck.deck_barge_iso
   SourceSidecar: docs/art/rigs/gameplay/deckBargeIsoRig.deck_barge.walk.json
   SourceRig: docs/art/rigs/deckBargeIsoRig.js
-  DerivedFromRigSha256: d72a448e6f308633c3fd55fc2f5edec4199a70d710db650a0210a450fb757a56
+  DerivedFromRigSha256: e327a1db15aaac52aea0ab067ce1ae1aa6ea52e514ac12cbdb8946323f4b4d50
   LoaMeters: 18
   Areas:
   - Id: cargo_deck

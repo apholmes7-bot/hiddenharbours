@@ -23,6 +23,12 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Greater(budget.foreignFolderPrefixes.Length, 0, "DemoContent.NoForeignFolders");
             var index = RegionSceneTileRefsTests.IndexMetas(RegionSceneTileRefsTests.MetaRoots);
             var report = DemoContentClosure.Build(Directory.GetCurrentDirectory(), budget, index);
+            var serviceAssets = report.Assets.Keys.Where(path =>
+                Path.GetFileName(path).StartsWith("DeckBarge", StringComparison.Ordinal) ||
+                Path.GetFileName(path).StartsWith("DeckMortar", StringComparison.Ordinal)).ToList();
+            Assert.That(serviceAssets.Count, Is.GreaterThanOrEqualTo(9), "Expected the barge and both rack prefabs and meshes in the source index.");
+            CollectionAssert.IsEmpty(serviceAssets.Where(report.Parent.ContainsKey).ToList(),
+                "Harbour service hulls and parade loads must stay outside the island demo.");
             var problems = DemoContentClosure.Violations(report, budget);
             Assert.That(problems, Is.Empty, string.Join("\n", problems));
             Assert.That(report.Parent.ContainsKey("Assets/_Project/Resources/BoatInteriorCells/interior_tanker_iso.asset"), Is.True,
