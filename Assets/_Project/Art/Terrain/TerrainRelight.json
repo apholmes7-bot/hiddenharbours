@@ -12,7 +12,7 @@
   "lib/pxKit8.js": "87b607ed2317d5cc32981c330cf6d9e5126cc2e4c1efac12f331284b0daeadf3",
   "terrainLight5.js": "7a2999ce088182560b8bafbae85bd13a95fdb2fb32d8f824269d7214a9797385",
   "terrainLight6.js": "f1fd93c0eeb85385182e3ed545dcd6a430f8a33341c52f729f58e6519bcc80f1",
-  "groundRig10.js": "42b20afb34d003a9aa6dbbc9cc5cd44e43b04c39a68ccf717d73755aee63a51e"
+  "groundRig10.js": "56dc3d8234543df5818dbcd207d18b861b3afd352da1d0b8dbe3095ea3778aae"
  },
  "size": 256,
  "ladder": [
@@ -349,10 +349,10 @@
    "heightRange": 0.1768255978822708,
    "pondMax": 0.11994963884353638,
    "sha256": {
-    "albedo": "fe205dfae843f2570ea3523f1395c58a8246fef49f5679064287aebb2efe62e4",
+    "albedo": "0667ce2688a28283a92c7fc4e059101d0c2b893c68506a00d560306020c7cd31",
     "normal": "e5a5c4f75d7f394b92367c61d9224054baad5525c0041d30c39ec799a87dc3fe",
-    "light": "d66268c70e1c71b350dbef2f3cf4c4e0ca1d4d527ab31143bacf7fbe349a30bf",
-    "detail": "715557aae2e7c3ba7f72e75640ba3b3293f2d71c9d23da3c8d0f5259c503ab57"
+    "light": "f5d60709b630231c943e9b36b7a5e83976ac788c4f7dc9ce9efc32bb65921d06",
+    "detail": "ef3e7b9df889d083413939fffe41d853c4e794ed43bbb4dd83014713622c282c"
    }
   },
   {
@@ -380,11 +380,11 @@
     "#5f703a",
     "#6d763f",
     "#82854f",
-    "#6f6236",
-    "#8a763c",
-    "#a78c43",
-    "#ac8f46",
-    "#b59752",
+    "#8a7130",
+    "#ac8834",
+    "#d1a339",
+    "#d3a43d",
+    "#d7aa4b",
     "#564e5e",
     "#6a5c6f",
     "#806c81",
@@ -401,10 +401,10 @@
    "heightRange": 0.2085247989743948,
    "pondMax": 0.13919085264205933,
    "sha256": {
-    "albedo": "07b32896c60941b1a3d6a6cab60e449ae2ff0e2c786e9888abf34683a4b0103c",
+    "albedo": "129da942edc4fec08ecf00fe23467fc1afee594e815963d234c45b1fffd58e1a",
     "normal": "308ccdf44a337e5dc8227245f3d0addbee1b0ec64e8cdeb3e924c295642b8f76",
-    "light": "27ae284e04ba48c0a31e2f7f70697303412b8f97f83e409d14d0524dfaaad382",
-    "detail": "4ad323a7dcbfefb9aa5fa70d74e1459bcabbe093cc0634a063f08d46d6f0c20d"
+    "light": "fcad7e3520ea49622b01136ebc3be07781b02965c54aa65f36fedd7f528d6bea",
+    "detail": "63cda3a51cf1403f5f256f27e39405b15ffc0cda61d6bbb5201fd7fe5ee83504"
    }
   },
   {
@@ -442,11 +442,11 @@
     "#4a5c2e",
     "#596434",
     "#717545",
-    "#6f6236",
-    "#8a763c",
-    "#a78c43",
-    "#ac8f46",
-    "#b59752",
+    "#8a7130",
+    "#ac8834",
+    "#d1a339",
+    "#d3a43d",
+    "#d7aa4b",
     "#564e5e",
     "#6a5c6f",
     "#806c81",
@@ -463,10 +463,10 @@
    "heightRange": 0.43868158757686615,
    "pondMax": 0.20601671934127808,
    "sha256": {
-    "albedo": "c70c0351931ca29bea9a653749aea690342195ab39def9e64007ca24138f31d7",
+    "albedo": "7209731c6253fb70eb850e7ee0dd62d1d45bb990c58ec70d86eec13b02412738",
     "normal": "d11c41d6b4d3fda5dce96cc24f5c690a991a21b28dd777bc3758ecd0c19b99ff",
-    "light": "46373283237243271b0b59143213b395902fac16c2aeac3df5342dcd12406f47",
-    "detail": "5c93b499e22685417d11a5ab9c90ea1fcae83ce0234d0921992502a17baa866e"
+    "light": "111c5580429b457060e7c89180fc7ff0eaa3c6da93b3dee0215f07dc8fae29fb",
+    "detail": "f3b1f495645b3aa953eba2b8f1656be54f46137321201b6f7a88b69f2a115d1a"
    }
   },
   {
@@ -2743,10 +2743,10 @@
    "heightRange": 0.17484799772500992,
    "pondMax": 0.11767244338989258,
    "sha256": {
-    "albedo": "8baa41de1163b7ec09c28c10a86041a108b0ac7b2b610647e0f5c30c46dfb8fd",
+    "albedo": "a2919668527671e9f4fd0ed947571d6b9dd504f1260cc01046b39faa8d92516c",
     "normal": "33b1cfc0bed722f813e7d0a32142a700b1b5e50ced9cdc8d7b6d2466cba04d0e",
-    "light": "373e367c82e14b607385a85f7381493c798d0cf851408d8f89614f741db5ebc1",
-    "detail": "ff7abc77ef544354ec903b33ba61a63f0e5652a6539895a079dc726882f20b0f"
+    "light": "043433b91785986a8fac869c1b3c95dd9e0395cd4b0f44d86b6ac70de35fedfe",
+    "detail": "825e0f00ad5e1b6b9b7fc69bda5eb0b97bfc9305b65242603359bfeffafcf259"
    }
   },
   {
@@ -2785,10 +2785,10 @@
    "heightRange": 0.17830399796366692,
    "pondMax": 0.11775319278240204,
    "sha256": {
-    "albedo": "18bb1dfa2883aae8e31bd61bde14facb989ce1ab81fb4906063242ef7b6cbeef",
+    "albedo": "38f6905fb5a4a9cd2b2f744355c3449b70cc078346e3c64ff5741d16beedf3c0",
     "normal": "232266fbfd13d7b2f6f297ae495ca4f55d7d42ce5d4deeb5d9dc3ebd888fa573",
-    "light": "cb095b0f03d4715b433a2c0f8fa0de1bb535f6af05ce584053ee7791b2c31ac5",
-    "detail": "3bc6449aecd6319f997c3a0276b85f704d02f77183da0eb3a34c73153a77a4cd"
+    "light": "98efab262ef2e34f18cccaa3855f3191e017f2d6a8ab217c50388af28347e64b",
+    "detail": "93074b2328679bf878a3216fdd836049bf82c1be3da3d66d6f8a891c670aa087"
    }
   },
   {
@@ -2816,11 +2816,11 @@
     "#5f703a",
     "#6d763f",
     "#82854f",
-    "#6f6236",
-    "#8a763c",
-    "#a78c43",
-    "#ac8f46",
-    "#b59752",
+    "#8a7130",
+    "#ac8834",
+    "#d1a339",
+    "#d3a43d",
+    "#d7aa4b",
     "#564e5e",
     "#6a5c6f",
     "#806c81",
@@ -2837,10 +2837,10 @@
    "heightRange": 0.2085247989743948,
    "pondMax": 0.13288773596286774,
    "sha256": {
-    "albedo": "490d6a254913d1a84f8f8f09f6caf2f4001f9cc43485d0ce04698ece02c51bca",
+    "albedo": "99ead1838774213e5b06bb165da689927c2f26fd14e3cb7129430e4beda10fcb",
     "normal": "b860f94c60ab2f46e1fd755dce4134ed38ed6696ec7b4c2f0bd6dad94c816d67",
-    "light": "e67deabbdb81fb8882712f919fba776f40f93ea15683253cdad3edacad7505c3",
-    "detail": "4c5ca52c1a41315f0bbdc9ae445d002e8e8e8776b538741d873ff461b7419f8f"
+    "light": "6a87f69cf1a8a9149a4bbf33e4ec2f8572368bbcc6e2ae3df1157a8951d16974",
+    "detail": "789dcab5a5747f03753e4551c0197cd6402fa01911808a8d0a5251780b2e4a5f"
    }
   },
   {
@@ -2868,11 +2868,11 @@
     "#5f703a",
     "#6d763f",
     "#82854f",
-    "#6f6236",
-    "#8a763c",
-    "#a78c43",
-    "#ac8f46",
-    "#b59752",
+    "#8a7130",
+    "#ac8834",
+    "#d1a339",
+    "#d3a43d",
+    "#d7aa4b",
     "#564e5e",
     "#6a5c6f",
     "#806c81",
@@ -2889,10 +2889,10 @@
    "heightRange": 0.20873599871993065,
    "pondMax": 0.1416005790233612,
    "sha256": {
-    "albedo": "d87514d6b7bb010d2d96dfee4af722327fc9b0a7293f1cefc2aca18296223357",
+    "albedo": "f40ea8baf6bc66ae8d70655d96a94a44622af304c43bd2e747d2fa3d0410d3e3",
     "normal": "e278777fdef1fef87c31a10c385aeaf194bb288ce6eaf6883f5ab83c427a4b12",
-    "light": "9428d00c585b269f358c27f7d27d1e9fc80140baccf826310e1062920677afdf",
-    "detail": "a733ccad0e13351bd45b9994c265d6a76cf25cf669e37c4f8c1535829fa0bbd9"
+    "light": "b7f8ea05152269f20141c212e2ae73a701590b427de756bacb59ca5392951bfa",
+    "detail": "9f868718905a28a69467f704e7a102e8fa77f76d6f1b165507e9f778468c0c25"
    }
   },
   {
@@ -2930,11 +2930,11 @@
     "#4a5c2e",
     "#596434",
     "#717545",
-    "#6f6236",
-    "#8a763c",
-    "#a78c43",
-    "#ac8f46",
-    "#b59752",
+    "#8a7130",
+    "#ac8834",
+    "#d1a339",
+    "#d3a43d",
+    "#d7aa4b",
     "#564e5e",
     "#6a5c6f",
     "#806c81",
@@ -2951,10 +2951,10 @@
    "heightRange": 0.4125695899128914,
    "pondMax": 0.21014824509620667,
    "sha256": {
-    "albedo": "4b0e7e23c5717309412c431c525c691f46e5edf24e3d7d7996ce7aac387ea026",
+    "albedo": "3075ac7208f03db5a08cf8c1b841094ba5d5fda4e5ba73adaec5af4af352aa32",
     "normal": "cce79c81f3aa4564a7931d819782d4da0cf7ff39f690768090b2e8200d0e1753",
-    "light": "cccd2ba7de32e8550607808df8c81cc1a8d6d344a68d7b3ab2e623486c4b14ba",
-    "detail": "5a3fc9b5ca8afb46caa0e42577751b90e230c7b3ce7e57a5d18f40721fc7a75c"
+    "light": "9a5bbfd5a50a5a0cea21bbf8a72bb8d8a8edd4392e5eb32a0c0ef515c909c306",
+    "detail": "672850d514787e232cc8e07fc91e5d52874c45e9ac992171080830997d5652ae"
    }
   },
   {
@@ -2992,11 +2992,11 @@
     "#4a5c2e",
     "#596434",
     "#717545",
-    "#6f6236",
-    "#8a763c",
-    "#a78c43",
-    "#ac8f46",
-    "#b59752",
+    "#8a7130",
+    "#ac8834",
+    "#d1a339",
+    "#d3a43d",
+    "#d7aa4b",
     "#564e5e",
     "#6a5c6f",
     "#806c81",
@@ -3013,10 +3013,10 @@
    "heightRange": 0.41589758545160294,
    "pondMax": 0.18763208389282227,
    "sha256": {
-    "albedo": "7ed52504a7f3c27f4f2830135eae81fa2840863bcc0dfe016e86633751cb1f1b",
+    "albedo": "4174dc67ee5e4a3dc4d5ed0ac2cdf315c783873740b56e5a00882eb111c826da",
     "normal": "8f8c89ff14195571cb0e31921b7beb48805a907afd43be2f7aa777558944e46f",
-    "light": "eb46de704d29a586ababbae09e2cd06eb6e0292b9a95648e531f6431f9dedad8",
-    "detail": "2357e8e97cf59104001c0d7379e2a84a472d7f50e79241918ed7fe7cfb9be6ee"
+    "light": "968ec28ebce3bc22b6b1d2152f72e2df011fcdd62b9cf11c6160b2c73cf5b3d7",
+    "detail": "350ea6d576bc39b23f26e8514a19889944641155bae843a297cc734f0c66c7eb"
    }
   },
   {

@@ -1831,7 +1831,7 @@
     },
     {
       "path": "Assets/_Project/Art/Terrain/TerrainRelight.json",
-      "sha256": "a7cc814a9f5b1a0f5f00cd734308b949687582d2572463a1cd3c0e638004fbb3"
+      "sha256": "b00c2fae7b17ba5548668c78c73cb7bc01a7ef08be74de0999559157bab201a5"
     },
     {
       "path": "Packages/manifest.json",
@@ -1851,7 +1851,7 @@
     },
     {
       "path": "Assets/_Project/Art/Terrain/GroundSeasons.json",
-      "sha256": "fb7a252d800d14faefe44547c15a56e24458b0947676206e29c46c0cfcc4bd20"
+      "sha256": "c45da48d8ac984371a005c694f1cc4466897e16c432f36b2dca1912a673ead03"
     }
   ]
 }

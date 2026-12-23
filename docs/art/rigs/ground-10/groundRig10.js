@@ -42,7 +42,7 @@
     rankA: [CL.VEG, .66, '#4e5e2f', '#39512f', '#6f6640', '#716644'], rankB: [CL.VEG, .66, '#5b6832', '#435933', '#7f7247', '#7f734d'], rankC: [CL.VEG, .66, '#44562d', '#334a2c', '#5d5e3a', '#61583d'],
     rankD: [CL.VEG, .66, '#6a6f39', '#4d6031', '#8b7d4e', '#8a7e57'],
     straw: [CL.LITTER, .6, '#837c49', '#556335', '#948651', '#968b64'], seed: [CL.LITTER, .6, '#73723f', '#4a5c2e', '#85784a', '#8c815b'],
-    buttercup: [CL.VEG, .5, '#898144', '#a78c43', '#88743e', '#887957'],
+    buttercup: [CL.VEG, .5, '#898144', '#d1a339', '#88743e', '#887957'],
     vetch: [CL.VEG, .5, '#757352', '#806c81', '#796241', '#7c7359'],
     flint: [CL.ROCK, .55, '#736e60'],
     // mown grass
@@ -387,13 +387,16 @@
   // Keep the existing relief: a root darkens its own texels without casting a second shadow.
   function grain(c, key) {
     const t = c.t, meadow = key === 'grass', lawn = key === 'lawn';
-    const density = lawn ? .105 : meadow ? .19 : .12;
+    const density = lawn ? .105 : meadow ? .098 : .12;
     const flowers = meadow && c.step > 0 ? [c.pal('buttercup'), c.pal('vetch')] : null;
     const stone = lawn ? null : c.pal('flint');
-    const gust = c.field(19, 820);
+    // Group the full-strength strokes into broader patches, leaving gaps between them.
+    const gust = meadow ? c.field(10, 825) : c.field(19, 820);
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const seed = c.seed + 8042 + (c.near(x, y) > EDGE + 3 ? c.variant * VSEED : 0);
-      if (hash2(x, y, seed) > density * (1 + .24 * gust(x, y))) continue;
+      const g = gust(x, y);
+      const weight = meadow ? clamp(1 + 1.85 * g, .08, 3.4) : 1 + .24 * g;
+      if (hash2(x, y, seed) > density * weight) continue;
       const i = t.i(x, y), p = t.pal[i], cls = ROLES[c.roles[p]][0];
       if (cls !== CL.VEG && cls !== CL.SOIL) continue;
       const h = k => hash2(x, y, seed + 73 * k);
@@ -408,13 +411,7 @@
         const tip = t.i(x + (up ? (h(5) < .5 ? -1 : 1) : 2), y - (up ? 2 : 0));
         t.band[tip] = blade ? 3 : band;
       }
-      // Small paired flecks held against a darker lip. No isolated white highlights.
-      const accent = h(6);
-      if (flowers && blade && accent < .018) {
-        t.pal[end] = t.pal[t.i(x + 1, y - 1)] = flowers[h(7) < .65 ? 0 : 1];
-        t.band[end] = t.band[t.i(x + 1, y - 1)] = 2;
-        t.band[i] = 1;
-      } else if (stone != null && !up && accent > .994) {
+      if (stone != null && !up && h(6) > .994) {
         t.pal[i] = t.pal[end] = stone;
         t.band[i] = t.band[end] = 2;
         t.band[t.i(x, y + 1)] = 1;
@@ -433,6 +430,22 @@
       if (ROLES[c.roles[pal[i]]][0] !== ROLES[c.roles[pal[j]]][0]) continue;
       t.pal[i] = pal[j];
       t.band[i] = band[j];
+    }
+    if (flowers) scatterFlowers(c, flowers, .0018);
+  }
+
+  // Scatter after the strokes so a crossing blade cannot split a flower.
+  // The two pixels share a colour in every season and dry to straw together.
+  function scatterFlowers(c, flowers, chance) {
+    const t = c.t;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const seed = c.seed + 8603 + (c.near(x, y) > EDGE + 3 ? c.variant * VSEED : 0);
+      if (hash2(x, y, seed) >= chance) continue;
+      const left = t.i(x, y), right = t.i(x + 1, y);
+      if (ROLES[c.roles[t.pal[left]]][0] !== CL.VEG || ROLES[c.roles[t.pal[right]]][0] !== CL.VEG) continue;
+      t.pal[left] = t.pal[right] = flowers[hash2(x, y, seed + 73) < .8 ? 0 : 1];
+      t.band[left] = t.band[right] = 2;
+      t.band[t.i(x, y + 1)] = 1;
     }
   }
 
