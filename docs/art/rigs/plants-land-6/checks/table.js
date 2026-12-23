@@ -1,0 +1,12 @@
+'use strict';
+/* node checks/table.js [plants | memory]     the two tables of the intake document, made from catalog.json */
+const fs = require('fs'), path = require('path'), at = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, f), 'utf8')), cat = at('../catalog.json'), old = at('../../plants/catalog.json'), sum = (l, f) => l.reduce((s, q) => s + f(q), 0), mb = (s) => sum(s.pages, p => p.w * p.h * 11) / 1e6, avg = (l) => sum(l, q => q) / l.length;
+const page = (s) => s.pages[0].w + ' x ' + s.pages[0].h, full = (s) => s.cells.filter(c => c.stage === 'mature' && c.season === 'summer' && c.tide === 0), top = (s) => Math.max(...full(s).map(c => c.heightM)), wide = (s) => full(s).map(c => c.w / 32);
+/* how many fit on 100 square metres where they stand thickest: seven tenths of the ground under them; tall ones get more depth, so
+   that one row does not hide the next.  A suggestion worked out from the footprints; only the meadow rows are measured (run.js cover) */
+const fit = (w, d, h) => Math.max(1, Math.round(70 / (w * Math.max(d, 0.35 * h)))), MEADOW = { 'MeadowGrass.short': 71, 'MeadowGrass.shortflowers': 71, 'MeadowGrass.middle': 88, 'MeadowGrass.middleflowers': 88, 'Timothy.tall': 88 };
+if (process.argv[2] === 'memory') { console.log('| key | page | MB | MB today |\n|---|---|---:|---:|'); for (const s of cat.species) { const o = old.species.find(q => q.key === s.key); console.log('| ' + [s.key, page(s), mb(s).toFixed(2), o ? mb(o).toFixed(2) : s.main ? 'new piece' : 'new'].join(' | ') + ' |'); } console.log('\ntotal ' + sum(cat.species, mb).toFixed(1) + '   36 species ' + sum(cat.species.filter(s => !s.main && !s.added), mb).toFixed(1) + '   new three ' + sum(cat.species.filter(s => s.added), mb).toFixed(1) + '   pieces ' + sum(cat.species.filter(s => s.main), mb).toFixed(1)); }
+else {
+  console.log('| plant | seasons | clump sizes, m wide | height, m | sheet, px | most on 100 m² |\n|---|---|---|---|---|---|');
+  for (const s of cat.species) { const ws = wide(s).map(w => w.toFixed(1)).sort().join(' / '), h = top(s).toFixed(1), yr = s.dormant.length ? '4, no seedling in winter' : '4'; if (!s.main) console.log('| ' + [s.key, yr, 'single', s.standingHeightM.toFixed(1), page(s), fit(avg(wide(s)), avg(wide(s)) * 0.55, s.standingHeightM)].join(' | ') + ' |'); else console.log('| ' + ['`' + s.key + '`', '4', ws, h, page(s), MEADOW[s.key] || (/\.edge/.test(s.key) ? 'one row, 55 on 100 m of rim' : fit(avg(s.widthM), s.depthM, top(s)))].join(' | ') + ' |'); }
+}
