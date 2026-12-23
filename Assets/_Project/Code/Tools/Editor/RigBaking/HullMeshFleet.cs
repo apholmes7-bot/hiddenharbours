@@ -515,6 +515,10 @@ namespace HiddenHarbours.Tools.RigBaking
                 "Assets/_Project/Data/Boats/HullMeshes/ScallopDraggerIsoHullMesh.asset", "hullmesh.scallop_dragger_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/ScallopDraggerIso.asset" }, new[] { "visual.scallop_dragger_iso" },
                 false, "Scallop dragger", extraction: new RigHullExtraction { HullScope = "byId('scallop_dragger')" }),
+            new FleetHull("lobsterCarrier", "docs/art/rigs/lobsterCarrierIsoRig.js", "LobsterCarrierIso",
+                "Assets/_Project/Data/Boats/HullMeshes/LobsterCarrierIsoHullMesh.asset", "hullmesh.lobster_carrier_iso",
+                new[] { "Assets/_Project/Data/Boats/Visuals/LobsterCarrierIso.asset" }, new[] { "visual.lobster_carrier_iso" },
+                false, "Lobster carrier", extraction: new RigHullExtraction { HullScope = "byId('lobster_carrier')" }),
             new FleetHull("musselBoat", "docs/art/rigs/musselBoatIsoRig.js", "MusselBoatIso",
                 "Assets/_Project/Data/Boats/HullMeshes/MusselBoatIsoHullMesh.asset", "hullmesh.mussel_boat_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/MusselBoatIso.asset" }, new[] { "visual.mussel_boat_iso" },
@@ -576,8 +580,6 @@ namespace HiddenHarbours.Tools.RigBaking
                     "banks_schooner (#1775), scenery: blocked also on the spars ruling (mesh or strip atlas).",
                 ["docs/art/rigs/landingCraftIsoRig.js"] = Waits +
                     "island_landing_craft (#1778): mesh, visual, deck, rooms.",
-                ["docs/art/rigs/lobsterCarrierIsoRig.js"] = Waits +
-                    "lobster_carrier (#1778): mesh, visual, deck, rooms.",
             };
 
         /// <summary>The shared opening of every batch-1 reason: the art is accepted, the bake has

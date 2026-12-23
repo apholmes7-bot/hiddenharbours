@@ -186,8 +186,35 @@ namespace HiddenHarbours.Tools.RigBaking
             interior.Anchors = HullLayoutJson.Array(walk.Fields, "interact").Select(raw =>
             {
                 var i = HullLayoutJson.Object(raw, "interact");
-                return new BoatInteriorAnchor { Id = HullLayoutJson.Text(i, "id"), Action = HullLayoutJson.Text(i, "action"),
+                var anchor = new BoatInteriorAnchor { Id = HullLayoutJson.Text(i, "id"), Action = HullLayoutJson.Text(i, "action"),
                     ReachPoint = HullLayoutJson.Point(i["reach"], "interact.reach") };
+                // Only a walk that supplies a mattress for this interaction opts into a sleeping pose.
+                if (i.TryGetValue("mattress", out object enabled) && enabled is true)
+                {
+                    var berth = HullLayoutJson.Array(walk.Anchors, "berths")
+                        .Select(b => HullLayoutJson.Object(b, "berth"))
+                        .Single(b => HullLayoutJson.Text(b, "interact") == anchor.Id);
+                    var floor = interior.Level(levelForArea[HullLayoutJson.Text(i, "area")]);
+                    Vector2[] corners = HullLayoutJson.Polygon(berth["poly"], "berth.poly", false);
+                    float top = HullLayoutJson.Number(berth, "topZ");
+                    var pillow = HullLayoutJson.Text(berth, "head") switch
+                    {
+                        "port" => corners.OrderBy(p => p.x),
+                        "aft" => corners.OrderBy(p => p.y),
+                        _ => throw new FormatException(anchor.Id + ": unknown pillow edge")
+                    };
+                    Vector2 mid = (pillow.First() + pillow.ElementAt(1)) * 0.5f;
+                    anchor.BunkLevel = floor.Id;
+                    anchor.BunkObstruction = HullLayoutJson.Text(berth, "id");
+                    anchor.MattressCentre = HullLayoutJson.Point(i["at"], "interact.at");
+                    anchor.PillowEnd = new Vector3(mid.x, mid.y, top);
+                    floor.Obstructions = floor.Obstructions.Append(new BoatInteriorObstruction
+                    {
+                        Id = anchor.BunkObstruction, Footprint = corners, Treatment = "waist_block",
+                        HeightAboveSoleMeters = top - floor.SoleZMeters
+                    }).ToArray();
+                }
+                return anchor;
             }).ToArray();
             interior.Routes = walk.Areas.Where(a => a.IsClimb).Select(a => Route(a, walk, cuts, levelForArea, deck, interior)).ToArray();
             EmitEntryLandings(walk, interior);

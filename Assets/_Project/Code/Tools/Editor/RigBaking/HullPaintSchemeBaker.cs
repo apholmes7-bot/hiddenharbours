@@ -351,6 +351,8 @@ namespace HiddenHarbours.Tools.RigBaking
                 "paint.coast_guard_lifeboat_", "coast_guard_lifeboat"),
             DefaultSchemesPaint("scallopDragger", "hullmesh.scallop_dragger_iso", "ScallopDraggerIso",
                 "paint.scallop_dragger_", "scallop_dragger"),
+            DefaultSchemesPaint("lobsterCarrier", "hullmesh.lobster_carrier_iso", "LobsterCarrierIso",
+                "paint.lobster_carrier_", "lobster_carrier"),
             DefaultSchemesPaint("deckBarge", "hullmesh.deck_barge_iso", "DeckBargeIso",
                 "paint.deck_barge_", "deck_barge"),
             DefaultSchemesPaint("harbourTug", "hullmesh.harbour_tug_iso", "HarbourTugIso",

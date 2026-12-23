@@ -308,7 +308,8 @@
   const WHEEL_GEO = { rad:0.19, rimIn:0.158, rake:-20, seg:16, hubR:0.05, spokes:[0,180,270], col:0.10 };
   const HELM  = { x:-0.35, y:CONSOLE_Y-0.60, z:BR_F+0.51 };
   const PILOT = { x:-0.35, y:CONSOLE_Y-0.16, z:BR_F };
-  const CHART = { x1:-0.95, y0:0.36, y1:1.00 };           // the slip table, in the wheelhouse's port after corner
+  // Leave a path between the table and the chair after both get foot clearance.
+  const CHART = { x1:-1.21, y0:0.36, y1:1.00 };           // the slip table, in the wheelhouse's port after corner
   const GZ0 = WZ0+1.15, GZ1 = WZ0+1.95;
   const W_FRONT = [[-1.55,-0.60],[-0.45,0.45],[0.60,1.55]];
   const W_SIDE  = [[0.50,1.20],[1.40,2.10]];
@@ -1078,9 +1079,9 @@
       // the slip table in the port after corner: the day's slips on their spike, the tally book, the cash box, drawers under
       const zc2=z0+0.95, C=CHART;
       rbox(ft,-R.x,C.x1,C.y0,C.y1,z0,zc2,'rm_join',0.5,0);
-      pZ(ft,1,zc2+0.004,-R.x+0.10,-R.x+0.40,C.y0+0.08,C.y1-0.14,'rm_linen',0.6); pZ(ft,1,zc2+0.008,-R.x+0.14,-R.x+0.36,C.y0+0.20,C.y0+0.26,'iron',0.6);   // the tally book, a pencil across it
-      rbox(ft,C.x1-0.30,C.x1-0.08,C.y0+0.08,C.y0+0.30,zc2,zc2+0.12,'steel',0.4,0);                              // the cash box
-      rbox(ft,C.x1-0.26,C.x1-0.10,C.y1-0.24,C.y1-0.08,zc2,zc2+0.04,'rm_linen',1.0,0); rtube(ft,[C.x1-0.18,C.y1-0.16,zc2+0.04],[C.x1-0.18,C.y1-0.16,zc2+0.22],0.015,'steel',0.4);   // the slips on their spike
+      pZ(ft,1,zc2+0.004,-R.x+0.02,-R.x+0.15,C.y0+0.08,C.y1-0.14,'rm_linen',0.6); pZ(ft,1,zc2+0.008,-R.x+0.04,-R.x+0.13,C.y0+0.20,C.y0+0.24,'iron',0.6);   // the tally book, a pencil across it
+      rbox(ft,C.x1-0.23,C.x1-0.03,C.y0+0.08,C.y0+0.30,zc2,zc2+0.12,'steel',0.4,0);                              // the cash box
+      rbox(ft,C.x1-0.23,C.x1-0.07,C.y1-0.24,C.y1-0.08,zc2,zc2+0.04,'rm_linen',1.0,0); rtube(ft,[C.x1-0.15,C.y1-0.16,zc2+0.04],[C.x1-0.15,C.y1-0.16,zc2+0.22],0.015,'steel',0.4);   // the slips on their spike
       for(const z of [0.30,0.60]) pX(ft,1,C.x1+0.004,C.y0+0.05,C.y1-0.05,z0+z-0.012,z0+z+0.012,'rm_join',-1.6);
       // the radio on the aft wall to port of the door, the extinguisher by the door
       rbox(ft,-0.90,-0.35,R.y0,R.y0+0.16,z0+1.25,z0+1.55,'iron',0.6,0.4); pY(ft,1,R.y0+0.164,-0.85,-0.40,z0+1.29,z0+1.51,'steel',-0.4,0.01);
@@ -1237,8 +1238,10 @@
     // -- the working deck: stern to the wheelhouse's after wall --
     const yS=q3(YS+TH+0.06+R), yF=q3(WYa-R-0.02);
     const tankHoles=TANKS.map(Tk=>grow(Tk.x0,TANK.y0,Tk.x1,TANK.y1));
+    // Only the empty crates permanently drawn into the hull block the walk.
+    const crateHoles=STACKS.flatMap(([x,y],i)=>KEPT[i] ? [grow(x-CRATE.hw,y-CRATE.hl,x+CRATE.hw,y+CRATE.hl)] : []);
     areas.push({ id:'working_deck', cut:'deck', z:DECK, poly:nlSimplify(nlSide(half, yS, yF, 12)),
-      holes:tankHoles.concat([ grow(PUMP.x0,PUMP.y0,PUMP.x1,PUMP.y1), grow(SCALE.x0,SCALE.y0,SCALE.post.x+0.07,SCALE.y1) ]),
+      holes:tankHoles.concat(crateHoles, [ grow(PUMP.x0,PUMP.y0,PUMP.x1,PUMP.y1), grow(SCALE.x0,SCALE.y0,SCALE.post.x+0.07,SCALE.y1) ]),
       note:'the working deck inside its bulwarks, from the transom to the wheelhouse: the aisle between the tank chests ('+q3(TANKS[1].x0-TANKS[0].x1)+' m of deck, '+q3(TANKS[1].x0-TANKS[0].x1-2*R)+' m for the walker’s centre), the crates’ ground abaft them, '+
         'the pump and the weighing station under the wheelhouse’s after windows. The holes are the two chests, the pump and the weighing bench with its gallows, grown by the walker’s radius. The crate stacks are the game’s own props and colliders (anchors.cargo.stacks).' });
     // -- the wheelhouse --
@@ -1270,11 +1273,11 @@
     const Q0=derrickPose(0), Q1=derrickPose(1), stacks=cargoStacks(), Tp=TANKS[0], Ts=TANKS[1], tm=(TANK.y0+TANK.y1)/2;
     const interact=[
       { id:'helm', action:'helm', label:'Helm', prompt:'Take the wheel', at:nlPt(HELM), reach:{ x:q3(ch[1][0]+0.10), y:q3(HELM.y), z:BR.z0 }, area:'wheelhouse',
-        note:'seated in the helm chair: anchors.helm is the seat, anchors.wheel the hub, anchors.pilot the feet' },
+        note:'seated in the helm chair: anchors.helm is the standing reach, anchors.helmSeat is the seat, anchors.wheel the hub, anchors.pilot the feet' },
       { id:'wheelhouse_door', action:'open_close', label:'Wheelhouse door', prompt:'Open · shut', state:'doorOpen', clearAt:DOOR_SPECS[0].clearAt,
         at:nlPt({ x:(WDOOR.x0+WDOOR.x1)/2, y:WYa, z:(WDOOR.z0+WDOOR.z1)/2 }), reach:{ x:q3((WDOOR.x0+WDOOR.x1)/2), y:q3(WYa-R-0.20), z:DECK }, area:'working_deck' },
-      { id:A.id, action:'sleep', label:'Berth', prompt:'Turn in', at:{ x:q3((A.x0+A.x1)/2), y:q3((A.y0+A.y1)/2), z:q3(A.top) }, reach:{ x:q3((cs[0][0]+cs[1][0])/2), y:q3(cs[0][1]+0.03), z:CU.z0 }, area:'cuddy_sole' },
-      { id:V.id, action:'sleep', label:'V-berth', prompt:'Turn in', at:{ x:0, y:q3((V.y0+V.y1)/2), z:q3(V.top) }, reach:{ x:q3(cs[0][0]+0.03), y:q3(cs[3][1]-0.03), z:CU.z0 }, area:'cuddy_sole' },
+      { id:A.id, action:'sleep', mattress:true, label:'Berth', prompt:'Turn in', at:{ x:q3((A.x0+A.x1)/2), y:q3((A.y0+A.y1)/2), z:q3(A.top) }, reach:{ x:q3((cs[0][0]+cs[1][0])/2), y:q3(cs[0][1]+0.03), z:CU.z0 }, area:'cuddy_sole' },
+      { id:V.id, action:'sleep', mattress:true, label:'V-berth', prompt:'Turn in', at:{ x:0, y:q3((V.y0+V.y1)/2), z:q3(V.top) }, reach:{ x:q3(cs[0][0]+0.03), y:q3(cs[3][1]-0.03), z:CU.z0 }, area:'cuddy_sole' },
       { id:'tank_port', action:'open_close', label:'Port tank', prompt:'Open · shut the lids', state:'lids', at:nlPt({ x:(Tp.x0+Tp.x1)/2, y:tm, z:DECK+TANK.h }), reach:{ x:q3(Tp.x1+R+0.05), y:q3(tm), z:DECK }, area:'working_deck',
         note:'the lids are thrown back outboard from the aisle; lobsters go in and come out in their crates' },
       { id:'tank_star', action:'open_close', label:'Starboard tank', prompt:'Open · shut the lids', state:'lids', at:nlPt({ x:(Ts.x0+Ts.x1)/2, y:tm, z:DECK+TANK.h }), reach:{ x:q3(Ts.x0-R-0.05), y:q3(tm), z:DECK }, area:'working_deck' },
@@ -1310,7 +1313,7 @@
       walk:{ radius:R, stepTol:NL_WALK.stepTol, rule:NL_RULE, spawn:{ x:0, y:q3(WYa-R-0.60), area:'working_deck', note:'on the working deck, abaft the wheelhouse door' }, areas },
       house:Object.assign({ door:DOOR_SPECS[0], doors:DOOR_SPECS.slice(),
         rooms:[ { level:'bridge', name:'the wheelhouse', soleZ:BR.z0, ceilingZ:q3(BR.zt) }, { level:'below', name:'the cuddy: two berths', soleZ:CU.z0, ceilingZ:CU.zt } ], fitCheck:'qa.fitCheck' }, nlHouseDecks(G.levels)),
-      anchors:{ helm:nlPt(HELM), wheel:nlPt(WHEEL_HUB), pilot:nlPt(PILOT), berths,
+      anchors:{ helm:interact.find(i=>i.id==='helm').reach, helmSeat:nlPt(HELM), wheel:nlPt(WHEEL_HUB), pilot:nlPt(PILOT), berths,
         nav:{ port:nlPt(NAV.port), star:nlPt(NAV.star), stern:nlPt(NAV.stern), mast:nlPt(NAV.mast) },
         lamps:{ deckFloods:[-1.05,1.05].map(x=>nlPt({ x, y:WYa-0.26, z:ROOFZ+0.09 })), searchlight:nlPt({ x:0.95, y:2.45, z:ROOFZ+0.40 }), cabin:nlPt({ x:0, y:1.4, z:BR.zt-0.05 }), cuddy:nlPt({ x:0, y:CU.y1-0.10, z:CU.zb+0.65 }) },
         tanks:TANKS.map(tankSpec), pump:nlPt({ x:(PUMP.x0+PUMP.x1)/2, y:(PUMP.y0+PUMP.y1)/2, z:DECK+0.35 }),

@@ -5,7 +5,7 @@
  "hull": "lobster_carrier",
  "label": "Lobster collector boat · 14 m",
  "kind": "cabin",
- "derivedFromRigSha256": "dba1a3cc82c1f88959fd8e729d21fdc3c0a5ebaa1c80fb63f0c99c3517b7f914",
+ "derivedFromRigSha256": "30c2860d1173fc95b81304b7d443ca8026ad7bed4c19f952b09f26acaffd6e1d",
  "authoring": "Written by the rig: LobsterCarrierIso.byId('lobster_carrier').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -175,6 +175,60 @@
      ],
      [
       [
+       -2.185,
+       -6.835
+      ],
+      [
+       -0.915,
+       -6.835
+      ],
+      [
+       -0.915,
+       -5.865
+      ],
+      [
+       -2.185,
+       -5.865
+      ]
+     ],
+     [
+      [
+       -1.335,
+       -6.835
+      ],
+      [
+       -0.065,
+       -6.835
+      ],
+      [
+       -0.065,
+       -5.865
+      ],
+      [
+       -1.335,
+       -5.865
+      ]
+     ],
+     [
+      [
+       0.915,
+       -6.835
+      ],
+      [
+       2.185,
+       -6.835
+      ],
+      [
+       2.185,
+       -5.865
+      ],
+      [
+       0.915,
+       -5.865
+      ]
+     ],
+     [
+      [
        -2.18,
        -0.98
       ],
@@ -245,7 +299,7 @@
     "headroom": 2.22,
     "poly": [
      [
-      -0.72,
+      -0.98,
       0.51
      ],
      [
@@ -289,7 +343,7 @@
       1.23
      ],
      [
-      -0.72,
+      -0.98,
       1.23
      ]
     ],
@@ -564,6 +618,11 @@
  },
  "anchors": {
   "helm": {
+   "x": 0.23,
+   "y": 1.6,
+   "z": 1.27
+  },
+  "helmSeat": {
    "x": -0.35,
    "y": 1.6,
    "z": 1.78
@@ -986,7 +1045,7 @@
     "z": 1.27
    },
    "area": "wheelhouse",
-   "note": "seated in the helm chair: anchors.helm is the seat, anchors.wheel the hub, anchors.pilot the feet"
+   "note": "seated in the helm chair: anchors.helm is the standing reach, anchors.helmSeat is the seat, anchors.wheel the hub, anchors.pilot the feet"
   },
   {
    "id": "wheelhouse_door",
@@ -1010,6 +1069,7 @@
   {
    "id": "berth_aft",
    "action": "sleep",
+   "mattress": true,
    "label": "Berth",
    "prompt": "Turn in",
    "at": {
@@ -1027,6 +1087,7 @@
   {
    "id": "berth_v",
    "action": "sleep",
+   "mattress": true,
    "label": "V-berth",
    "prompt": "Turn in",
    "at": {
@@ -1175,12 +1236,12 @@
    "label": "Slip table",
    "prompt": "Write the slip",
    "at": {
-    "x": -1.285,
+    "x": -1.415,
     "y": 0.68,
     "z": 2.22
    },
    "reach": {
-    "x": -0.67,
+    "x": -0.93,
     "y": 0.68,
     "z": 1.27
    },
