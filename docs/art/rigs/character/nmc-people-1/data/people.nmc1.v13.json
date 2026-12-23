@@ -73,7 +73,7 @@
     "build": {"shape": 0, "age": "adult", "height": -2, "weight": 2, "head": "wide", "skin": "porcelain", "hair": "ginger_g1", "hairStyle": "receding", "beard": "mutton", "eyes": "sea", "eyeShape": "round", "garment": "longsleeve", "outfit": "teal", "shirt": "sky", "hat": "watchcap", "hatCol": "navy", "apronCol": "canvas", "bottom": "trousers", "sex": "m", "frame": "heavy"},
     "person": {"headSize": "big", "stance": "plain", "footwear": "work", "eyeHeight": "mid", "eyeSpacing": "mid", "mouthHeight": "mid"},
     "fidgets": ["idleCap", "idleScratch"],
-    "wool": ["teal", "navy", "cream", true], "woolWinter": ["teal", "navy", "navy"] },
+    "wool": ["orange", "sky", "teal"], "woolWinter": ["teal", "navy", "navy"] },
   { "key": "ana_magsino", "id": "npc.ana_magsino", "name": "Ana Magsino",
     "where": "Nine Mile Creek", "role": "the engine mechanic", "core": "cutter",
     "build": {"shape": 0.75, "age": "adult", "height": -2, "weight": 0, "head": "round", "skin": "bronze", "hair": "jet", "hairStyle": "ponytail", "beard": "none", "eyes": "bark", "eyeShape": "round", "garment": "tee", "outfit": "khaki", "shirt": "black", "hat": "ballcap", "hatCol": "teal", "apronCol": "canvas", "bottom": "trousers", "sex": "f", "frame": "slender"},
@@ -97,6 +97,6 @@
     "build": {"shape": 0, "age": "elder", "height": 0, "weight": 2, "head": "round", "skin": "fair", "hair": "grey", "hairStyle": "bald", "beard": "curtain", "eyes": "bark", "eyeShape": "round", "garment": "vest", "outfit": "black", "shirt": "red", "hat": "none", "hatCol": "char", "apronCol": "canvas", "bottom": "trousers", "sex": "m", "frame": "heavy"},
     "person": {"headSize": "big", "stance": "easy", "footwear": "shoes", "eyeHeight": "low", "eyeSpacing": "mid", "mouthHeight": "mid"},
     "fidgets": ["idleStretch", "idleScratch"],
-    "wool": ["rust", "teal", "char"], "woolWinter": ["black", "rose", "navy"] }
+    "wool": ["rust", "teal", "rust"], "woolWinter": ["black", "rose", "navy"] }
  ]
 }

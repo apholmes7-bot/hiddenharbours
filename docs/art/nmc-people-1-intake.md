@@ -10,8 +10,10 @@ pull request 1938 at `2103f08f`; check them against what is merged.
 1. Add the 16 rows of `data/people.nmc1.v13.json` to the end of `rig13/data/people.v13.json`, in their order, **without** `wool` and `woolWinter`.
 2. In `rig13/Art/characterIsoRig13.weather.js` add each `wool` after `pell_wickett` in the table `wool`, and each `woolWinter` after `yvette_doiron` in `winterColours`, in the same order. The order matters: the slicker's four backs are
    dealt out by position, and a name put in between changes the backs of people already baked.
-3. Make the kit's written files and sums again, in `rig13/`: `node tools/likeness.cjs`, then `node tools/check.cjs --write` (it writes the sums, so it comes last).
-4. For each person a row in `docs/art/rigs/villager-outfits-kit/outfits.json` and in `CharacterOutfits.cs`, a build file (`CharacterBuildDef`) and a visual (`CharacterVisualDef`), and the link from the person's `NpcDef`.
+3. In the table `wool` replace the rows of `wendell_arsenault` and `lionel_cormier` with those in `data/agreed-rain.v13.json` (agreed with the owner). They lose the `true`, so the slicker's backs are dealt again: **most people in a slicker,
+   at St Peters too, get another back.** Their rain clothes have to be baked again if they were baked before this. Wendell, Lionel and Hughie also change from floater to parka in winter.
+4. Make the kit's written files and sums again, in `rig13/`: `node tools/likeness.cjs`, then `node tools/check.cjs --write` (it writes the sums, so it comes last).
+5. For each person a row in `docs/art/rigs/villager-outfits-kit/outfits.json` and in `CharacterOutfits.cs`, a build file (`CharacterBuildDef`) and a visual (`CharacterVisualDef`), and the link from the person's `NpcDef`.
 
 Two of the ids are in the game already without a figure: Georgina is `npc.nmc_harbourmaster`, Clarence `npc.nmc_yard`.
 
@@ -28,7 +30,8 @@ Claudette, Celeste, Dan and Alma are in 1938. `BakeCast13Cli` takes the keys:
 -outfitKeys georgina_denny,toby_denny,clarence_penney,hughie_campbell,ana_magsino,innis_beaton,duncan_macphee,gerard_muise
 ```
 
-The first line is the street and can go in alone; with Claudette it is nine people.
+**The street first** (agreed with the owner): the first line, which with Claudette makes nine people. Measure the memory, then bake the wharf. Add `wendell_arsenault,lionel_cormier` to the first run for their new raincoats, and everyone
+whose slicker back has changed.
 
 - **Bake winter and rain clothes in the same run.** `BakeCast13Cli` does. Clothes left from another bake come out broken on the new skin, and no test notices.
 - A run with a list of keys does **not** bake the activity clips: `BakeActivities13Cli` runs only when the list is the whole cast. The work each person is shown at needs it (`stackShelf`, `lineCatch`, `lineMakeFast`, `sweep`, `displayIdle`,
@@ -63,4 +66,4 @@ Hughie, Celeste, Dan and Alma also stand on their boats. The figure ashore and t
 1. **Colette under a street lamp.** She is the palest edge on brick at night (0.66 against a bar of 0.65), and only a stand-in lamp was tried here.
 2. **Eyes under caps:** Alphonse from the front, then Duncan, Ana and Hughie.
 3. **Everyone in snow**, in winter clothes, with the game's own snow and light.
-4. **Rain on the wharf.** Eleven of the town are in yellow, and from behind they can hardly be told apart.
+4. **Rain on the wharf.** Eight of the town are in yellow, and from behind they can hardly be told apart.

@@ -1,17 +1,20 @@
-/* Copied from rig13/tools/load.cjs (see README.md) and changed in three places: the kit is the folder beside this one, the rows of
+/* Copied from rig13/tools/load.cjs (see README.md) and changed in four places: the kit is the folder beside this one, the rows of
    data/people.nmc1.v13.json join PEOPLE (NEW names them), and their weather colours go into the weather add-on's text before it runs.
+   data/agreed-rain.v13.json replaces the rain colours of two people drawn before.
    Rig 13 kit: the one load order. require('./load.cjs') gives { C (rig 13, every add-on, poses last), rig12() (the accepted rig 12 with its own
    add-ons, for before-and-after sheets and the nothing-lost check), rig10() (rig 10.3's palettes, for the skins), PEOPLE and dress(key, set) (data/people.v13.json: set none, 'winter' or 'rain'),
    person(rig, preset), K (kit.js) }. */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const HERE = path.resolve(__dirname, '..'), CHAR = path.resolve(HERE, '..'), KIT = path.join(CHAR, 'rig13');
-const ROWS = JSON.parse(fs.readFileSync(path.join(HERE, 'data', 'people.nmc1.v13.json'), 'utf8')).people, NEW = ROWS.map((r) => r.key);
+const ROWS = JSON.parse(fs.readFileSync(path.join(HERE, 'data', 'people.nmc1.v13.json'), 'utf8')).people, NEW = ROWS.map((r) => r.key), AGREED = JSON.parse(fs.readFileSync(path.join(HERE, 'data', 'agreed-rain.v13.json'), 'utf8')).wool;
 const ORDER = ['characterIsoRig13.js', 'characterIsoRig13.castPalette.js', 'characterIsoRig13.keyed.js', 'characterIsoRig13.stow.js', 'characterIsoRig13.tavern.js', 'characterIsoRig13.tavernHold.js', 'characterIsoRig13.closing.js',
   'characterIsoRig13.life.js', 'characterIsoRig13.helm.js', 'characterIsoRig13.dance.js', 'characterIsoRig13.work.js', 'characterIsoRig13.poses.js', 'characterIsoRig13.weather.js'];
 /* the add-on keeps its two colour tables to itself: ours are written in after the last name of each, in our order */
 const js = (v) => JSON.stringify(v);
 function dyed(text) { const put = (t, re, add) => { if (!re.test(t)) throw Error('the weather add-on no longer ends its table with ' + re); return t.replace(re, (m) => m + add); };
+  /* two people drawn before, who give up the yellow slicker for a raincoat of their own: their row in `wool` is replaced */
+  for (const k of Object.keys(AGREED)) { const re = new RegExp('(\\b' + k + '\\s*:\\s*)\\[[^\\]]*,\\s*true\\s*\\]'); if (re.test(text)) text = text.replace(re, (m, a) => a + js(AGREED[k])); else if (!text.includes(k + ': ' + js(AGREED[k]).replace(/"/g, "'"))) throw Error('no slicker row for ' + k); }
   text = put(text, /pell_wickett\s*:\s*\[[^\]]*\]/, ROWS.map((r) => ',\n    ' + r.key + ': ' + js(r.wool)).join(''));
   return put(text, /yvette_doiron\s*:\s*\[[^\]]*\](?=\s*\})/, ROWS.map((r) => ',\n    ' + r.key + ': ' + js(r.woolWinter)).join('')); }
 const run = (f) => vm.runInThisContext(/characterIsoRig13\.weather\.js$/.test(f) ? dyed(fs.readFileSync(f, 'utf8')) : fs.readFileSync(f, 'utf8'), { filename: f });
