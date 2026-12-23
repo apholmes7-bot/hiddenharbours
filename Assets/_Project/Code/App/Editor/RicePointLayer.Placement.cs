@@ -1,0 +1,128 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using HiddenHarbours.Art;
+using HiddenHarbours.Core;
+using HiddenHarbours.World;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using Json = HiddenHarbours.App.Editor.KeySceneImport.Json;
+
+namespace HiddenHarbours.App.Editor
+{
+    public static partial class RicePointLayer
+    {
+        [MenuItem("Hidden Harbours/Rice Point/Refresh working coast")]
+        public static void Apply()
+        {
+            var plan = RicePointBuilder.LoadPlan();
+            var scene = EditorSceneManager.OpenScene(plan.ScenePath);
+            var root = Child(scene.GetRootGameObjects().Single(o => o.name == "LandRegion").transform,
+                Root, Vector2.zero).transform;
+            Place(root, "Harbour", "wharf");
+            if (!EditorSceneManager.SaveScene(scene)) throw new IOException(plan.ScenePath);
+            AssetDatabase.SaveAssets();
+            Debug.Log("RPT: refreshed " + root.GetComponentsInChildren<SpriteRenderer>(true).Length + " pictures");
+        }
+
+        static void Place(Transform root, string group, string key)
+        {
+            var record = AssetDatabase.LoadAssetAtPath<KeySceneDef>(Records + key + ".asset");
+            var parent = Child(root, record.Id, Vector2.zero).transform;
+            var pieces = Load(group, out var rows);
+            var placed = new HashSet<string>();
+            foreach (var row in rows.Where(r => r.Get("scene").Text == record.Id))
+            {
+                string id = row.Get("id").Text;
+                var source = record.Pieces.Single(p => p.Id == id);
+                if (Vector2.Distance(source.At, At(row)) > .002f || !placed.Add(id))
+                    throw new InvalidDataException("Stale placement " + id);
+                var go = Child(parent, id, At(row));
+                if (row.Get("run")?.Kind == Json.Of.Object)
+                    Run(go, row, pieces);
+                else
+                {
+                    var piece = pieces[row.Get("sprite").Text];
+                    if (piece.Layer == "overhead")
+                        go.transform.localPosition += Vector3.up * (source.Z -
+                            record.Pieces.Single(p => p.Id == source.MountHost).Z) * IsoGround.HeightScale;
+                    Draw(go, piece, Number(piece.Info.Get("sort").Get("southEdgeM")));
+                }
+            }
+            foreach (var p in record.Pieces)
+                if (!placed.Contains(p.Id) && Reference(parent, p)) placed.Add(p.Id);
+            record.Placed = true;
+            record.PlacementIds = record.Pieces.Where(p => placed.Contains(p.Id)).Select(p => p.Id).ToArray();
+            EditorUtility.SetDirty(record);
+        }
+
+        static void Run(GameObject go, Json row, Dictionary<string, Piece> pieces)
+        {
+            var run = row.Get("run");
+            var tiles = row.Get("tiles").Items;
+            bool deck = row.Get("layer").Text == "deck";
+            if (tiles.Count != (int)(Number(run.Get("tiles")) / Number(run.Get("every"))) || tiles.Count < 2)
+                throw new InvalidDataException("Incomplete " + go.name);
+            for (int i = 0; i < tiles.Count; i++)
+            {
+                Json tile = tiles[i];
+                if (Number(tile.Get("k")) != i) throw new InvalidDataException(go.name);
+                var piece = pieces[tile.Get("sprite").Text];
+                Vector2 at = At(tile);
+                var part = Child(go.transform, "tile_" + i, at - At(row));
+                Draw(part, piece, 0);
+                if (deck) continue;
+                var face = Ensure<TidalFaceWaterline>(part);
+                face.Configure(at.y, Number(tile.Get("z")));
+                var lip = tile.Get("lip").Items;
+                if (lip.Count == 2)
+                {
+                    Vector2 d = XY(lip[1]) - XY(lip[0]);
+                    face.ConfigureLine(at.x, d.y / d.x);
+                }
+                else part.GetComponent<SpriteRenderer>().sortingOrder = Deck - 1;
+            }
+            if (!deck) return;
+            Vector2 a = At(tiles.First()), b = At(tiles.Last());
+            Vector2 axis = (b - a).normalized;
+            var w = XY(run.Get("w"));
+            Vector2 half = axis * (Number(run.Get("L")) / 2);
+            Vector2 side = Vector2.Perpendicular(axis);
+            var polygon = new[] { a - half + w.x * side, b + half + w.x * side,
+                b + half + w.y * side, a - half + w.y * side };
+            Ensure<NmcWharfWalkSurface>(go).ConfigureAtGrade(go.name, polygon, a, b,
+                Number(tiles.First().Get("z")), Number(tiles.Last().Get("z")));
+        }
+
+        static bool Reference(Transform parent, KeyScenePiece p)
+        {
+            string path;
+            switch (p.Piece)
+            {
+                case "prop.wharf_ladder_nmc": path = "Wharf/Fenders/SetPiece_wharfLadderNmc"; break;
+                case "standpipe": path = "Utility/standpipe"; break;
+                case "pump_sSingle_diesel": path = "FuelStorage/Iso/" + p.Piece; break;
+                case "toteStack": case "crateStack": case "trawlDoor": case "netPile":
+                    path = "Wharf/Decor/" + p.Piece; break;
+                default: return false;
+            }
+            var go = Child(parent, p.Id, p.At);
+            var sr = Ensure<SpriteRenderer>(go);
+            sr.sprite = Picture(Art + path + ".png", SetPieceDef.FrameForRigDir(p.Dir));
+            if (p.Piece == "prop.wharf_ladder_nmc")
+            {
+                sr.sortingOrder = Deck + 2;
+                Ensure<TidalFaceWaterline>(go).Configure(p.At.y, p.Z);
+                Ensure<WharfLadder>(go).Configure(p.Id, p.Z, Mathf.Repeat(-45f * p.Dir, 360));
+            }
+            else
+            {
+                Sort(go, 0);
+                Ensure<SpriteShadow>(go);
+            }
+            return true;
+        }
+    }
+}
