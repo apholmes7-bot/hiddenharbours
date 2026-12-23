@@ -702,7 +702,7 @@
   // snow lies on what nobody walks: house tops, rails, the rail caps, the rafts; the car deck is swept, its snow lies along the bulwarks
   function winterFaces(s, out){
     const put=(lv,ro,fn)=>{ const at=out.length; fn(); stampTags(out,at,out.length,lv,ro); };
-    const drift=(x0,x1,y0,y1,z,h,b)=>pushAll(out,slab([(x0+x1)/2,(y0+y1)/2,z+h/2],[(x1-x0)/2,(y1-y0)/2,h/2],'snow',b==null?-0.5:b-0.9,-1.3));
+    const drift=(x0,x1,y0,y1,z,h,b)=>pushAll(out,slab([(x0+x1)/2,(y0+y1)/2,z+h/2],[(x1-x0)/2,(y1-y0)/2,h/2],'snow',b==null?-1.6:b-2.0,-1.3));
     const heap=(pts,z,b)=>faceO(out,pts.map(p=>[p[0],p[1],z]),'snow',b,0.02,[0,0,1]);
     put('top','trim',()=>{ for(const e of [-1,1]){ const y0=Math.min(e*5.3,e*8.55), y1=Math.max(e*5.3,e*8.55); drift(-2.7,2.7,y0,y1,ROOFZ,0.10); heap([[-2.3,y0+0.3],[1.2,y0+0.2],[2.2,y0+1.1],[0.4,y0+1.7],[-1.9,y0+1.4]],ROOFZ+0.105,0.5); heap([[-1.2,y0+2.1],[1.9,y0+1.9],[2.5,y0+2.8],[-0.6,y0+3.0]],ROOFZ+0.105,-1.6); heap([[-2.6,y0+2.0],[-1.6,y0+2.2],[-1.9,y0+3.0],[-2.6,y0+3.1]],ROOFZ+0.106,0.5); } });
     put('foredeck','trim',()=>{ for(const e of [-1,1]) for(const [a,b,c,d] of [[-5.85,-3.0,2.2,9.0],[3.0,5.85,2.2,9.0],[-5.85,-1.0,1.0,2.2],[1.3,4.1,1.0,2.2]]) drift(a,b,Math.min(e*c,e*d),Math.max(e*c,e*d),RZ,0.08);

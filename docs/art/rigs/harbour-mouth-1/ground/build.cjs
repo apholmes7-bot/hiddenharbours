@@ -64,7 +64,7 @@ const nearHouse = (x, y) => L.HOUSES.some(o => Math.abs(x - o.at[0]) < 12 + 2 * 
 for (let r = 0; r < CH; r++) { const y = yOf(r); for (let c = 0; c < CW; c++) { const x = xOf(c), q = r * CW + c, z = h[q], d = sd[q], w = wob(x, y, 41), west = x < 0; let k;
   const gx = h[q + (c < CW - 1 ? 1 : 0)] - h[q - (c ? 1 : 0)], gy = h[q - (r ? CW : 0)] - h[q + (r < CH - 1 ? CW : 0)], steep = Math.hypot(gx, gy);          // metres of rise in a metre
   const beach = x > L.BEACH[0] - 14 + 9 * w && x < L.BEACH[1] + 14 + 9 * w && y < 100, hook = !west && x > 396 && inside(L.HOOK, x + 7 * w, y + 7 * wob(y, x, 63)), e = ledgeR(x, y);
-  if (e < 1.25 + .2 * w && z > -4.6) k = z > -2.5 + .5 * w ? (blot(x, y, 2.4, 42) > .58 ? 'ledge' : 'rockweed') : soft(x / 4, y / 3, 43) > .5 ? 'irishmoss' : 'ledge';
+  if (e < 1.25 + .2 * w && z > -4.6) k = z > -2.5 + .5 * w ? (blot(x, y, 2.4, 42) > .58 ? 'ledge' : 'rockweed') : blot(x, y, 4, 43) > .52 ? 'irishmoss' : 'ledge';
   else if (d <= 0 && z < -2.2 + .3 * w) { k = 'silt'; const f = L.FISH.find(f => Math.hypot((x - f.at[0]) / f.r[0], (y - f.at[1]) / f.r[1]) < 1 + .34 * w); if (f) k = f.kind === 'eelgrass' && soft(x / 5, y / 4, 44) < .3 ? 'sand' : f.kind === 'shingle' && soft(x / 6, y / 5, 45) < .22 ? 'silt' : f.kind; else if (Math.min(dShip[q] - 35, dFerry[q] - 25) < 0) k = 'mud'; else if (d > -44) k = west ? 'shelf' : 'ripple'; }
   else if (z < 0) k = west ? (blot(x, y, 4.4, 46) > .55 ? 'rockweed' : blot(x, y, 5, 47) > .5 ? 'shingle' : 'shelf') : beach || hook || x > 440 && x < 640 ? 'ripple' : blot(x, y, 4.4, 46) > .64 ? 'rockweed' : 'foreshore';
   else if (z < 1.45 + .25 * w && d < 34) k = west ? (z > .95 + .3 * w ? 'talus' : 'shingle') : beach || hook ? 'sand' : z > .8 + .3 * w ? 'sand' : 'shingle';

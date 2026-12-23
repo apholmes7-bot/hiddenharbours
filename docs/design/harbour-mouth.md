@@ -36,9 +36,13 @@ Two proposals go with it:
 
 She leaves west from her berth, makes one half circle of 115 m radius to the left and goes east along the fairway. She comes home the same way. She never turns round: one end leads the whole trip out, the other the whole trip home.
 
+**Her speed is a proposal: 6 m a real second, one round trip a day.** Out at seven, home at eight in the evening, and she sleeps at this berth. At the coastal packet's 3.2 m a second no whole trip fits between six in the morning and ten at night. `docs/art/rigs/harbour-mouth-1/day/README.md` has the steps, and where she is seen from St Peters and the East Water.
+
+On the straight she keeps 12 m to starboard of the middle, so she and a 108 m ship pass port side to port side.
+
 ## Who walks from where to where
 
-Walkers never cross a lane of cars at the shore end: bus, waiting room, foot way and ramp all lie on the north side. Cars come off by a way south of the waiting lanes.
+Walkers never cross a lane of cars at the shore end: bus, waiting room, foot way and ramp all lie on the north side. Cars come off by a way south of the waiting lanes. The longest lorry with its trailer drives in, aboard, off, out and round the drop-off loop without touching anything.
 
 ## The seams
 

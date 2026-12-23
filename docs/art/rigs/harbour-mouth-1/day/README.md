@@ -1,0 +1,73 @@
+# The ferry's day
+
+`ferryDay.cjs` gives `ferryAt(day, secondsOfDay, tide)`: her place, heading, speed, leading end, ramps, span, lights, and every car and walker, worked out from those three numbers. Nothing is kept or saved. A game day is 1800 real seconds, an hour by the clock 75.
+
+**Proposed speed: 6 m a real second, and one round trip a day.** Out at seven in the morning, home at eight in the evening, and she sleeps here. The 1442 m from berth to east edge take 4.4 minutes at the screen, 3.5 hours by the clock.
+
+| Speed | Berth to edge, real minutes | By the clock | Round trips in a day, 6 to 22 |
+|---|---|---|---|
+| 3.2 m/s, the coastal packet’s most | 8.3 | 6.6 h | 0 |
+| 4.5 m/s | 5.9 | 4.7 h | 0 |
+| 6 m/s, proposed | 4.4 | 3.5 h | 1 |
+| 8 m/s | 3.3 | 2.7 h | 1 |
+| 10 m/s | 2.7 | 2.1 h | 1 |
+
+The last column takes 1,000 m of strait beyond the edge there and back, and as long a call at each port as here (210 s).
+
+## Step by step (day 5, the Saturday boat)
+
+| Clock | Second | What | Where she is | m/s | Leading end |
+|---|---|---|---|---|---|
+| 00:00 | 0 | night at the berth | -9, 130 |  |  |
+| 05:27 | 409 | walkers on | -9, 130 |  |  |
+| 05:48 | 435 | cars on | -9, 130 |  |  |
+| 06:50 | 513 | the span lifts | -9, 130 |  |  |
+| 07:00 | 525 | leaving | -9, 130 |  | stern |
+| 07:40 | 575 | on the loop | -150, 97 | 6.0 | stern |
+| 08:24 | 630 | going out | -12, -100 | 6.0 | stern |
+| 10:33 | 791 | away | beyond the edge |  |  |
+| 16:30 | 1238 | coming in | 947, -88 | 6.0 | bow |
+| 18:46 | 1408 | on the loop | -73, -100 | 6.0 | bow |
+| 19:22 | 1453 | slowing for the dolphins | -150, 98 | 6.0 | bow |
+| 20:02 | 1503 | lines ashore | -9, 130 |  |  |
+| 20:10 | 1513 | the span comes down | -9, 130 |  |  |
+| 20:17 | 1521 | cars off | -9, 130 |  |  |
+| 21:06 | 1583 | walkers off | -9, 130 |  |  |
+| 21:18 | 1597 | evening at the berth | -9, 130 |  |  |
+| 22:00 | 1650 | night at the berth | -9, 130 |  |  |
+
+Cars come off in a file, each a length and 3.5 m after the one before; then the walkers. In the morning walkers board first, then the lanes in order. Coming in she keeps y -88 on the straight, going out y -112: 12 m to starboard of the middle, so a 108 m ship can pass her port side to port side.
+
+## Seen from the neighbours
+
+From St Peters' corner (-190, -219) and from the nearest point of the East Water's north edge. She passes that edge 107 m off. Bearings: 0 north, 90 east.
+
+| Clock | What | From the corner: metres, bearing | From the East Water: metres, bearing |
+|---|---|---|---|
+| 07:20 | leaving | 377, 22 | 349, 0 |
+| 07:40 | on the loop | 319, 7 | 316, 0 |
+| 08:00 | on the loop | 179, 6 | 178, 0 |
+| 08:20 | on the loop | 190, 51 | 119, 0 |
+| 08:40 | going out | 320, 69 | 116, 0 |
+| 09:00 | going out | 460, 77 | 107, 0 |
+| 09:20 | going out | 607, 80 | 107, 0 |
+| 09:40 | going out | 755, 82 | 107, 0 |
+| 10:00 | going out | 904, 83 | 174, 52 |
+| 10:20 | going out | 1053, 84 | 307, 70 |
+| 16:40 | coming in | 1073, 83 | 332, 67 |
+| 17:00 | coming in | 924, 82 | 203, 50 |
+| 17:20 | coming in | 776, 80 | 131, 2 |
+| 17:40 | coming in | 629, 78 | 131, 0 |
+| 18:00 | coming in | 483, 74 | 131, 0 |
+| 18:20 | coming in | 338, 69 | 123, 0 |
+| 18:40 | coming in | 203, 54 | 119, 0 |
+| 19:00 | on the loop | 166, 10 | 164, 0 |
+| 19:20 | on the loop | 305, 5 | 303, 0 |
+| 19:40 | slowing for the dolphins | 374, 21 | 349, 0 |
+| 20:00 | slowing for the dolphins | 393, 27 | 349, 0 |
+
+## Things to know
+
+- **At the berth she is drawn 2.6 m lower on the map than she lies** (`picture_dy`). The quay's ground at +3.4 is drawn flat, so all that floats beside it must sit lower in the picture. It eases in over her last 61 m.
+- The far berth and the strait beyond the edge are not worked out here. She is simply away.
+- `load` follows the day of the week and the call: Saturdays full, else empty, half or full.

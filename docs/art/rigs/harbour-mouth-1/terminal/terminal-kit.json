@@ -1640,7 +1640,7 @@
   {
    "id": "yard_5",
    "kind": "mast",
-   "at": [118, -1.5],
+   "at": [118, -9],
    "h": 7.5,
    "colour": "warm",
    "reach": 14
@@ -1920,5 +1920,8 @@
   "waiting_room": [15, -32],
   "note": "red and green lamps keep their hand for a ship coming in: at the far shore she comes in heading east as here, so red stays north and green south"
  },
+ "changed": [
+  "lamp yard_5 moved from (118, -1.5) to (118, -9): it stood in the way of the longest lorry coming off"
+ ],
  "ways_note": "the ways past x 120 follow this region’s road; the far shore joins them to its own"
 }
