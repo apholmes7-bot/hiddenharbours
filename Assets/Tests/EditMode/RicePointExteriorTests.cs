@@ -30,6 +30,14 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That(Vector2.Distance(post.position, other.position), Is.GreaterThan(reach), post.name);
             }
             Assert.That(layer.GetComponentsInChildren<NightGlass>(true).Length, Is.EqualTo(11));
+            var shore = layer.Find("keyscene.rpt_beached_trawler");
+            foreach (string part in new[] { "ladder", "mast", "plates" })
+            {
+                var debris = shore.Find("prop.rpt_wreck_" + part + "_1");
+                var cut = debris.GetComponent<TidalFaceWaterline>();
+                Assert.That(cut && cut.IsConfigured, Is.True, part);
+                Assert.That(cut.LipWorldY, Is.EqualTo(debris.position.y).Within(.001f), part);
+            }
             var boarded = layer.Find("keyscene.rpt_road_in/structure.rpt_wharf_house");
             Assert.That(boarded.GetComponentInChildren<NightGlass>(true), Is.Null);
             Assert.That(boarded.GetComponent<SpriteRenderer>().sprite.texture.name, Is.EqualTo("RptRoad_wharfHouse"));

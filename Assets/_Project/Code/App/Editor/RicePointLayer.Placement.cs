@@ -77,8 +77,14 @@ namespace HiddenHarbours.App.Editor
                             record.Pieces.Single(p => p.Id == source.MountHost).Z) * IsoGround.HeightScale;
                     Draw(go, piece, Number(piece.Info.Get("sort").Get("southEdgeM")));
                     Fit(go, piece, settings);
-                    if (group == "Shore" && piece.Layer == "ground")
-                        CutAtWater(go, source.Z);
+                    if (group == "Shore")
+                    {
+                        if (piece.Layer == "ground") CutAtWater(go, source.Z);
+                        // The fallen mast, plates and ladder have a ground-contact
+                        // pivot. The non-solid sand bank keeps its snow material.
+                        else if (piece.Layer == "raised" && piece.Info.Get("walk").Text == "solid")
+                            Ensure<TidalFaceWaterline>(go).Configure(go.transform.position.y, source.Z);
+                    }
                 }
             }
             if (key == "wharf")

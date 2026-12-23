@@ -80,7 +80,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         public void BakedMasksMatchTheSpriteGridAndImportAsLinearBytes()
         {
             var masks = Resources.LoadAll<Texture2D>("HouseSnow");
-            int original = 0, town = 0, townBytes = 0;
+            int original = 0, town = 0, townBytes = 0, ricePoint = 0;
             foreach (string name in new[] { "Village_stPetersTavern", "Village_ginnyWoodshed",
                          "Yard_barrelPlanter", "TavernStreet_flowerBedWall", "TavernStreet_hedge100RunEwA" })
                 Assert.IsTrue(System.Array.Exists(masks, m => m.name == name), name);
@@ -91,7 +91,15 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 string path = System.Array.Find(System.Array.ConvertAll(paths, id => UnityEditor.AssetDatabase.GUIDToAssetPath(id)),
                     p => p.EndsWith("/" + mask.name + ".png", System.StringComparison.Ordinal));
                 Assert.IsNotNull(path, mask.name);
-                if (mask.name.StartsWith("Village_") || mask.name.StartsWith("Yard_") ||
+                if (mask.name.StartsWith("Rpt"))
+                {
+                    ricePoint++;
+                    Assert.That(path, Does.Contain("/RicePoint/"));
+                    var sprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+                    Assert.AreEqual(sprite.width, mask.width, mask.name);
+                    Assert.AreEqual(sprite.height, mask.height, mask.name);
+                }
+                else if (mask.name.StartsWith("Village_") || mask.name.StartsWith("Yard_") ||
                     mask.name.StartsWith("TavernStreet_") || mask.name.StartsWith("NmcCreek_creekHouse_"))
                 {
                     original++;
@@ -115,6 +123,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 Assert.AreEqual(FilterMode.Point, mask.filterMode, mask.name);
                 Assert.AreEqual(1, mask.mipmapCount, mask.name);
             }
+            Assert.AreEqual(15, ricePoint, "Fourteen building masks and the sand bank");
             Assert.AreEqual(58, original);
             Assert.AreEqual(253, town);
             Assert.Less(townBytes + 1024 * 1024 * 2, 12000000, "R8 masks plus the RG16 bank map");

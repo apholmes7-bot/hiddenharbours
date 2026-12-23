@@ -113,9 +113,11 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TheSceneHoldsHerOnce_WhereTheDefSays_SolidWithAPlaceToLookFromEachSide()
         {
+            // Opening a single scene may unload assets retained only by test locals.
+            var scene = EditorSceneManager.OpenScene(RicePointBuilder.LoadPlan().ScenePath, OpenSceneMode.Single);
             var plan = RicePointBuilder.LoadPlan();
             var wreck = Wreck();
-            var scene = EditorSceneManager.OpenScene(plan.ScenePath, OpenSceneMode.Single);
+            Physics2D.SyncTransforms();
             var placed = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<BeachedWreck>(true)).ToArray();
             Assert.That(placed.Length, Is.EqualTo(1));
             var she = placed[0];
