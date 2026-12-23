@@ -205,18 +205,31 @@ namespace HiddenHarbours.Core
             FinishSkin(world, bindposes, skin);
         }
 
+        // Interpolate bone locals so a tool and the hand that holds it travel together.
+        static CharacterSkinDef.BoneKey Sample(in CharacterSkinDef.SkinClip clip, int frame, int b, int n, float fraction)
+        {
+            var key = clip.KeyOf(frame, b, n);
+            if (fraction > 0f && frame + 1 < clip.FrameCount)
+            {
+                var next = clip.KeyOf(frame + 1, b, n);
+                key.Position = Vector3.Lerp(key.Position, next.Position, fraction);
+                key.Rotation = Quaternion.Slerp(key.Rotation, next.Rotation, fraction);
+            }
+            return key;
+        }
+
         /// <summary>
         /// The first half of <see cref="ComposeSkinMatrices"/>: one frame's bone locals composed into
         /// figure-space matrices, <c>world[b] = parent &lt; 0 ? local : world[parent] * local</c>. What
         /// the look measures from (<see cref="LookAtFrame"/>) before it turns anything.
         /// </summary>
         public static void ComposeWorld(in CharacterSkinDef.SkinClip clip, int frame,
-                                        CharacterSkinDef.Bone[] bones, Matrix4x4[] world, float deckWeight = 1f)
+                                        CharacterSkinDef.Bone[] bones, Matrix4x4[] world, float deckWeight = 1f, float fraction = 0f)
         {
             int n = bones.Length;
             for (int b = 0; b < n; b++)
             {
-                CharacterSkinDef.BoneKey k = clip.KeyOf(frame, b, n);
+                CharacterSkinDef.BoneKey k = Sample(clip, frame, b, n, fraction);
                 if (deckWeight < 1f)
                 {
                     // Frame zero is level in every deck clip. Blend bone locals
@@ -252,13 +265,13 @@ namespace HiddenHarbours.Core
         /// </summary>
         public static void ApplyTurn(in CharacterSkinDef.SkinClip clip, int frame,
                                      CharacterSkinDef.Bone[] bones, Matrix4x4[] world,
-                                     int neck, Quaternion neckTurn, int head, Quaternion headTurn)
+                                     int neck, Quaternion neckTurn, int head, Quaternion headTurn, float fraction = 0f)
         {
             int n = bones.Length;
             if (neck < 0 || neck >= n) return;
             for (int b = neck; b < n; b++)
             {
-                CharacterSkinDef.BoneKey k = clip.KeyOf(frame, b, n);
+                CharacterSkinDef.BoneKey k = Sample(clip, frame, b, n, fraction);
                 Quaternion r = b == neck ? k.Rotation * neckTurn : b == head ? k.Rotation * headTurn : k.Rotation;
                 var local = Matrix4x4.TRS(k.Position, r, Vector3.one);
                 int p = bones[b].Parent;
