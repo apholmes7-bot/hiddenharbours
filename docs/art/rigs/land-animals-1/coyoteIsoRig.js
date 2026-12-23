@@ -3,8 +3,8 @@
 (function (root) {
   const Q = root.Quadruped;
   const MATS = {
-    coat: ['#4c453c', '#655b4e', '#857866', '#9f917b', '#b7a98f'],
-    saddle: ['#37332f', '#49443d', '#5f584e', '#756c5f', '#8b8171'],
+    coat: ['#4c453c', '#655b4e', '#857866', '#9f917b', '#b7a98f', '#cfc3ab'],
+    saddle: ['#37332f', '#49443d', '#5f584e', '#756c5f', '#8b8171', '#a89d8b'],
     tan: ['#604a34', '#7b6044', '#9c7d59', '#b5966e', '#caad85'],
     cream: ['#80745f', '#9d9079', '#bdb096', '#d2c7ae', '#e2d9c4'],
     dark: ['#1d1a18', '#25211e', '#2e2925', '#38322d', '#433c36'],
@@ -22,7 +22,7 @@
     neck: (h) => h.n[2] < -0.15 && h.n[1] > 0.1 ? 'cream' : 'coat', head: (h) => h.z < -0.022 ? 'cream' : 'coat', cheek: (h) => h.z < -0.006 ? 'cream' : 'coat',
     muzzle: (h) => h.z < -0.024 ? 'cream' : 'tan', ear: (e) => e.front ? 'cream' : 'tan',
     fore: () => 'tan', hind: (k) => k === 0 ? 'coat' : 'tan', tail: (t) => t > 0.76 ? 'dark' : t < 0.12 ? 'coat' : 'coat' };
-  const D = { W: 64, H: 64, pivot: [32, 46], BODY, MATS, matOf, EYE: '#191410' };
+  const D = { EDGE: { foot: 0.16, rows: 7, least: 4, skip: ['dark', 'eye'] }, W: 64, H: 64, pivot: [32, 46], BODY, MATS, matOf, EYE: '#191410' };
   /* the head by hand where the solids gave a square post: from straight behind and straight before.  Two pricked ears with a gap
      between them, the round back of the head, and a dark step where it stands before the neck.  Every other view keeps the solids. */
   D.HEAD = { el: -0.05, key: { T: ['tan', 3], t: ['tan', 2], u: ['tan', 1], C: ['cream', 4], c: ['cream', 3], d: ['cream', 2], G: ['coat', 4], g: ['coat', 3], h: ['coat', 2], k: ['coat', 1], N: ['dark', 1], e: ['eye', 0] },

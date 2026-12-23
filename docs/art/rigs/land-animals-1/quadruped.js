@@ -87,7 +87,7 @@
 
   /* the export every animal shares; D: { W,H,pivot,BODY,MATS,matOf,EYE,ANIMS,AORDER,MOTION,POSE,TRANSITIONS } */
   function animal(D) {
-    const M = { W: D.W, H: D.H, pivot: D.pivot, mats: D.MATS };
+    const M = { W: D.W, H: D.H, pivot: D.pivot, mats: D.MATS, edge: D.EDGE };
     const poseOf = (o) => { const a = D.POSE[o.anim] ? o.anim : D.AORDER[0]; return D.POSE[a][P.mod(o.frame || 0, D.POSE[a].length)]; };
     const model = (o) => { const p = poseOf(o || {}); const q = build(D, p); if (D.extra) D.extra(q, p); if (p.yaw || p.lift) turn(q, p); return Object.assign(q, { pose: p }); };
     function turn(q, p) { const c = Math.cos(p.yaw || 0), s = Math.sin(p.yaw || 0), f = (v) => [v[0] * c + v[1] * s, -v[0] * s + v[1] * c, v[2] + (p.lift || 0)]; for (const g of q.Q) { const mt = g.mat, i = (v) => [v[0] * c - v[1] * s, v[0] * s + v[1] * c, v[2] - (p.lift || 0)]; g.a = f(g.a); g.b = f(g.b); if (g.squash) { const u = g.squash[0]; g.squash = [[u[0] * c + u[1] * s, -u[0] * s + u[1] * c, u[2]], g.squash[1]]; } if (typeof mt === 'function') g.mat = (h) => { const n = h.n; return mt({ t: h.t, p: i(h.p), n: [n[0] * c - n[1] * s, n[0] * s + n[1] * c, n[2]] }); }; } for (const e of q.eyes) { e.p = f(e.p); const n = e.n; e.n = [n[0] * c + n[1] * s, -n[0] * s + n[1] * c, n[2]]; } for (const k in q.A) q.A[k] = f(q.A[k]); if (q.stamp) { q.stamp.p = f(q.stamp.p); q.stamp.yaw += p.yaw || 0; } for (const k in q.feet) q.feet[k] = f(q.feet[k]); }

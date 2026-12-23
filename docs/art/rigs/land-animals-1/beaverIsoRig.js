@@ -3,7 +3,7 @@
 (function (root) {
   const Q = root.Quadruped;
   const MATS = {
-    coat: ['#33231a', '#483224', '#624532', '#7c5a42', '#957156'],
+    coat: ['#33231a', '#483224', '#624532', '#7c5a42', '#957156', '#bf9d7f'],
     belly: ['#4a382a', '#614b39', '#7c624c', '#947a61', '#aa9077'],
     tail: ['#1b1a1b', '#262425', '#333031', '#423e3e', '#534e4c'],
     paw: ['#191616', '#231f1e', '#2f2928', '#3b3432', '#48403d'],
@@ -22,7 +22,7 @@
     tail: { at: [0.08, -0.080], len: 0.31, r: [0.050, 0.068, 0.086, 0.088, 0.060], flat: 0.22, el: [-0.55, 0.0] } };
   const matOf = { trunk: (h) => h.n[2] < -0.5 ? 'belly' : 'coat', neck: 'coat', head: (h) => 'coat', muzzle: (h) => h.y > 0.095 && h.z < -0.02 ? 'belly' : 'coat', ear: () => 'dark',
     fore: (k) => k < 1 ? 'coat' : 'paw', hind: (k) => k < 2 ? 'coat' : 'paw', tail: (t) => t < 0.10 ? 'coat' : 'tail' };
-  const D = { W: 64, H: 64, pivot: [32, 46], BODY, MATS, matOf, EYE: '#0f0c0b' };
+  const D = { EDGE: { foot: 0.09, rows: 6, least: 5, second: 4, skip: ['dark', 'tail', 'paw', 'wood', 'pale', 'leaf', 'foam'] }, W: 64, H: 64, pivot: [32, 46], BODY, MATS, matOf, EYE: '#0f0c0b' };
   // ---- states ------------------------------------------------------------------------------------------------------
   D.ANIMS = { stand: { n: 2, ms: 700 }, walk: { n: 8, ms: 110 }, run: { n: 6, ms: 80 }, alert: { n: 2, ms: 560 }, sitdown: { n: 2, ms: 160 }, sit: { n: 2, ms: 760 }, liedown: { n: 2, ms: 180 }, sleep: { n: 2, ms: 1200 }, feed: { n: 4, ms: 180 }, gnaw: { n: 4, ms: 130 }, drag: { n: 8, ms: 130 },
     swim: { n: 6, ms: 130 }, haul: { n: 6, ms: 150 }, float: { n: 2, ms: 640 }, surface: { n: 4, ms: 140 }, dive: { n: 5, ms: 120 }, slap: { n: 6, ms: 90 } };

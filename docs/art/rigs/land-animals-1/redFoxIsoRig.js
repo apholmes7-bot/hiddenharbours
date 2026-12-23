@@ -3,7 +3,7 @@
 (function (root) {
   const Q = root.Quadruped;
   const MATS = {
-    coat: ['#6f3626', '#8f4833', '#b25e3e', '#cb7750', '#dd936a'],
+    coat: ['#6f3626', '#8f4833', '#b25e3e', '#cb7750', '#dd936a', '#eeae88'],
     cream: ['#947a56', '#b39b74', '#cdb890', '#dfd0b0', '#ece0c8'],
     sock: ['#241a18', '#30241f', '#3d2f29', '#4b3b33', '#5b493f'],
     dark: ['#1e1614', '#241a18', '#2b201d', '#352825', '#40312c'],
@@ -12,7 +12,7 @@
   /* the silver fox: the same animal in a black coat frosted grey.  Lighter than life in the back, so that it still shows at night.
      Face and breast are dark; only the tip of the brush stays white. */
   const SILVER = {
-    coat: ['#2b2e34', '#41464e', '#626872', '#8f96a0', '#bcc2c9'], cream: ['#3a3e45', '#4f545c', '#686e77', '#828892', '#9ca2ab'], tip: ['#8d9298', '#aeb3b7', '#cdd1d3', '#e2e5e5', '#f3f4f2'],
+    coat: ['#2b2e34', '#41464e', '#626872', '#8f96a0', '#bcc2c9', '#d6dbdf'], cream: ['#3a3e45', '#4f545c', '#686e77', '#828892', '#9ca2ab'], tip: ['#8d9298', '#aeb3b7', '#cdd1d3', '#e2e5e5', '#f3f4f2'],
     rear: ['#2b2e34', '#2b2e34', '#41464e', '#626872', '#8f96a0'], eye: ['#d9a13c', '#d9a13c', '#d9a13c', '#d9a13c', '#d9a13c'],
     sock: ['#17181b', '#1e2023', '#27292d', '#313439', '#3d4046'], dark: ['#121316', '#17181b', '#1e2023', '#27292d', '#313439'],
   };
@@ -31,7 +31,7 @@
     ear: (e) => e.front ? (e.t > 0.72 ? 'dark' : 'cream') : (e.t > 0.18 ? 'dark' : 'coat'),
     fore: (k) => k === 0 ? 'coat' : k === 1 ? (h) => h.t > 0.12 ? 'sock' : 'coat' : 'sock', hind: (k) => k < 1 ? 'coat' : k === 1 ? (h) => h.t > 0.62 ? 'sock' : 'coat' : 'sock',
     tail: (t) => t > 0.70 ? 'tip' : t < 0.16 ? 'rear' : 'coat' };
-  const D = { W: 64, H: 64, pivot: [32, 46], BODY, MATS, matOf, EYE: '#140f0e' };
+  const D = { EDGE: { foot: 0.10, rows: 5, least: 4, skip: ['dark', 'sock', 'grass', 'eye', 'rear'] }, W: 64, H: 64, pivot: [32, 46], BODY, MATS, matOf, EYE: '#140f0e' };
   /* the head by hand from straight behind and straight before, where the solids gave an orange stick: two black ears with a gap, the head
      wider than the neck, white cheeks over a white chest, and a dark step where it stands before the body.  Every other view keeps the solids. */
   D.HEAD = { el: -0.05, up: 9, bib: { 4: 2 }, key: { D: ['dark', 1], d: ['dark', 3], O: ['coat', 4], o: ['coat', 3], q: ['coat', 2], k: ['coat', 0], C: ['cream', 4], c: ['cream', 3], b: ['cream', 2], N: ['dark', 0], e: ['eye', 0] },

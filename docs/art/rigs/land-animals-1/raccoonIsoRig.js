@@ -3,7 +3,7 @@
 (function (root) {
   const Q = root.Quadruped;
   const MATS = {
-    coat: ['#37353a', '#4b494d', '#656265', '#807c7c', '#9b9692'],
+    coat: ['#37353a', '#4b494d', '#656265', '#807c7c', '#9b9692', '#b9b4ae'],
     pale: ['#7c776f', '#9b958b', '#bbb5a9', '#d2cdc1', '#e4e0d5'],
     face: ['#a39d91', '#bdb7ab', '#d3cdc1', '#e4dfd4', '#f0ece3'],
     mask: ['#151417', '#19181b', '#201e21', '#272528', '#2f2d30'],
@@ -26,7 +26,7 @@
     trunk: 'coat', neck: 'coat',
     head: face, cheek: face, muzzle: () => 'face', ear: (e) => e.t > 0.35 || e.front ? 'pale' : 'coat',
     fore: (k) => k < 1 ? 'coat' : 'paw', hind: (k) => k < 2 ? 'coat' : 'paw', tail: (t) => Math.floor(Math.min(0.99, t) * 5) % 2 === 0 ? 'ring' : 'pale' };
-  const D = { W: 64, H: 64, pivot: [32, 46], BODY, MATS, matOf, EYE: '#0d0c0e' };
+  const D = { EDGE: { foot: 0.09, rows: 5, least: 4, skip: ['dark', 'mask', 'ring', 'paw'] }, W: 64, H: 64, pivot: [32, 46], BODY, MATS, matOf, EYE: '#0d0c0e' };
   /* the head, by hand, for the eight ways it can face: light brow, dark band from cheek to cheek over both eyes, light muzzle, dark nose.
      The light comes from the upper left, so the left and right views are not each other's mirror. */
   D.HEAD = { el: -0.10, key: { G: ['coat', 4], g: ['coat', 3], h: ['coat', 2], k: ['coat', 1], E: ['face', 3], e: ['face', 1], W: ['face', 4], w: ['face', 3], u: ['face', 2], M: ['mask', 1], m: ['mask', 3], N: ['dark', 1] },
