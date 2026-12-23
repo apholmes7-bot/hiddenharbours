@@ -184,18 +184,22 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheChandlerysDoorLamp_IsLitInItsOverlay_AndThePostOfficesPendants_AreOnTheirPaintedShades()
+        public void BothShopfronts_HavePairedLightsOnTheirIronShades()
         {
-            NmcMainStreetShops.Dressing ch = NmcMainStreetShops.ChandleryArt, po = NmcMainStreetShops.PostOfficeArt;
-            Texture2D overlay = Png(ch.Night);
-            foreach ((string id, Vector2 px) in ch.LampsPx())
-                Assert.That(overlay.GetPixel((int)px.x, overlay.height - 1 - (int)px.y).a, Is.EqualTo(1f), id + " glows in the overlay");
-            Texture2D block = Png(po.Exterior);
-            foreach (Vector2 px in NmcMainStreetShops.PostOfficePendantsPx)
+            foreach (var shop in NmcMainStreetShops.All)
             {
-                Color c = block.GetPixel((int)px.x, block.height - 1 - (int)px.y);
-                Assert.That(c.a, Is.EqualTo(1f), $"{px}: painted");
-                Assert.That(c.r + c.g + c.b, Is.LessThan(0.75f), $"{px}: on a pendant's dark iron shade, not the board or the brick");
+                // Both now have projected goosenecks. The glass overlay carries panes only.
+                var lamps = shop.LampsPx();
+                Assert.AreEqual(2, lamps.Count);
+                Assert.Greater(Mathf.Abs(lamps[0].px.x - lamps[1].px.x), 100);
+                Texture2D block = Png(shop.Exterior);
+                foreach (var lamp in lamps)
+                {
+                    var px = lamp.px;
+                    Color c = block.GetPixel((int)px.x, block.height - 1 - (int)px.y);
+                    Assert.AreEqual(1f, c.a, lamp.id);
+                    Assert.Less(c.r + c.g + c.b, .75f, lamp.id + " must sit on the iron shade");
+                }
             }
         }
 

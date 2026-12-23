@@ -143,7 +143,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.IsFalse(ShaderUtil.ShaderHasError(reference));
             }
             foreach (var period in new[] { ("summer", Season.HighSummer, 12f), ("dusk", Season.TheTurn, 18f),
-                ("night", Season.HardWinter, 22f), ("parade", Season.HardWinter, 20f) })
+                ("night", Season.HardWinter, 22f), ("parade", Season.HardWinter, 20f),
+                ("festive", Season.HardWinter, 22f) })
             {
                 float gain = period.Item2 == Season.HardWinter ? 10 : period.Item1 == "dusk" ? 3 : 1;
                 for (int i = 0; i < 32768; i++)
