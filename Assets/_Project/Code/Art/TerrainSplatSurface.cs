@@ -386,7 +386,6 @@ namespace HiddenHarbours.Art
 
         // A single byte per cell instead of another six RGBA maps. Only the surface draws
         // this layer. ShoreLineDerivation, the sea and gameplay retain the original maps.
-        [System.Serializable] sealed class PaintRoads { public string folder; public int chunks; }
         Texture2D _groundPaint;
         static readonly int IdGroundPaint = Shader.PropertyToID("_GroundPaint");
 
@@ -425,22 +424,6 @@ namespace HiddenHarbours.Art
 
         private void Start()
         {
-            // Attach only the small village bake. Existing authored road floors take precedence.
-            if (_groundPaint != null && GetComponent<RoadFloorStreamer>() == null)
-            {
-                var plan = Resources.Load<TextAsset>("GroundPaint/" + _splatA.name + "Roads");
-                if (plan != null)
-                {
-                    var roads = JsonUtility.FromJson<PaintRoads>(plan.text);
-                    var host = new GameObject("Village road floor") { hideFlags = HideFlags.DontSave };
-                    host.SetActive(false);
-                    host.transform.SetParent(transform, false);
-                    host.AddComponent<RoadFloorStreamer>().Configure(this, roads.folder, roads.chunks,
-                        RoadFloorStreamer.DefaultUploadsPerFrame, RoadFloorStreamer.DefaultDecodesInFlight,
-                        RoadFloorStreamer.DefaultRingChunks, null);
-                    host.SetActive(true);
-                }
-            }
             // seat ruling s12, 11-07: all wall meshes must exist before the load-only footprint
             // qualifies the cliff coast. Start follows every scene component's OnEnable.
             if (_shoreLines == null)

@@ -16,4 +16,4 @@ The resource is a base64-encoded gzip stream of one byte per half-metre cell, so
 | Wetness | TSA_Wet still uses true elevation and live water level after lighting. |
 | Snow | Foliage snow amount and threshold are unchanged. All three new kinds accept field snow. Seasonal ramps replace the second brown tint. Road floor coverage uses the existing road treatment. |
 
-The two road runs use `node tools/nmc-roads/bake-chunks.cjs Assets/StreamingAssets/RoadFloor/StPeters --village`. Keep the capacity in StPetersSplatARoads.json equal to the number of chunks. The existing Nine Mile Creek road bake uses its ordinary command without the flag.
+The shop and tavern paths in St Peters use plain dirt. Nine Mile Creek keeps its own streamed road floor. Bake it separately with `node tools/nmc-roads/bake-chunks.cjs Assets/StreamingAssets/RoadFloor/NineMileCreek`.

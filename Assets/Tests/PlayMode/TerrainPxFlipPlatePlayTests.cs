@@ -453,7 +453,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         }
                         Assert.AreEqual(1f, look.GetFloat("_RelightLoaded"));
                         if (place == "square" || place == "tavern")
-                            Assert.AreEqual(pass == "old" ? 0f : 1f, look.GetFloat("_RoadLoaded"), place);
+                            Assert.AreEqual(0f, look.GetFloat("_RoadLoaded"), place);
                         if (place == "cottage" && light != "night")
                         {
                             Assert.IsTrue(SunCasterInstaller.Instance.Installed.Any(s =>
