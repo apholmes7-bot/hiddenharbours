@@ -82,6 +82,19 @@ function fillHoles(day, face, faces, mats, dep, Z, W, H, C, spec) { if (!spec.pa
     for (const k of hole) { day.set([c[0], c[1], c[2], 255], k * 4); face[k] = f; Z[k] = 99; n++; } }
   return n; }
 
+/* The rigs leave thin gaps in the shell where a plate stands edge on (a punt's transom) or two plates do not meet (the stem, seen from ahead),
+   and the water finds its way in. So a patch of under-water pixels on faces that look INTO the boat, with dry boat round most of its edge, is
+   her own dry inside. Where it lies between the port and the starboard plates it is the open stem, and each half takes the plate beside it. */
+function inward(faces, C) { let B = 0, L = 0; for (const f of faces) for (const p of f.v) { B = Math.max(B, Math.abs(p[0])); L = Math.max(L, Math.abs(p[1])); }
+  return faces.map(f => { const v = f.v, n = [0, 0, 0]; let x = 0, y = 0; for (let i = 0; i < v.length; i++) { const a = v[i], b = v[(i + 1) % v.length]; n[0] += (a[1] - b[1]) * (a[2] + b[2]); n[1] += (a[2] - b[2]) * (a[0] + b[0]); n[2] += (a[0] - b[0]) * (a[1] + b[1]); x += a[0] / v.length; y += a[1] / v.length; }
+    const q = (n[2] * SE < (n[0] * C.st + n[1] * C.ct) * CE ? -1 : 1) / (Math.hypot(...n) || 1); return n[2] * q > .77 || q * (n[0] * x / B + n[1] * y / L) < -.02; }); }
+function dryInside(day, face, faces, below, Z, W, N, C) { const into = inward(faces, C), on = (i) => below[i] && face[i] >= 0 && into[face[i]], dry = (i) => day[i * 4 + 3] && !below[i], seen = new Uint8Array(N), clear = [], fill = [];
+  for (let s = 0; s < N; s++) { if (seen[s] || !on(s)) continue; const st = [s], set = []; seen[s] = 1; let d = 0, e = 0; while (st.length) { const i = st.pop(); set.push(i); for (const j of [i - 1, i + 1, i - W, i + W]) if (!on(j)) { e++; if (dry(j)) d++; } else if (!seen[j]) { seen[j] = 1; st.push(j); } }
+    if (set.length < 12 || d < e * .6) continue; const has = new Set(set);
+    for (const i of set) if (!has.has(i - 1)) { let r = i; while (has.has(r + 1)) r++; const l = i - 1, k = r + 1; if (!dry(l) && !dry(k)) continue; for (let j = i; j <= r; j++) clear.push(j);
+      if (dry(l) && dry(k) && face[l] >= 0 && face[k] >= 0 && !into[face[l]] && !into[face[k]]) for (let j = i; j <= r; j++) fill.push([j, j - l <= k - j ? l : k]); } }
+  for (const i of clear) below[i] = 0; for (const [i, j] of fill) { day.copyWithin(i * 4, j * 4, j * 4 + 4); face[i] = face[j]; Z[i] = Z[j]; } return clear.length; }
+
 /* THE DUSK. The hull rigs carry one authored day key and no sky. The kits' light (CoastalPass.light, the same law as
    WharfRig2 and NmcSetPieces) is run on the hull's own faces under both skies; what comes back per pixel is only the
    BAND the law puts there. dusk tone = the rig's own ramp, moved by (dusk band - day band), then the dusk sky's grade.
@@ -118,7 +131,8 @@ function render(spec) {
     const open = new Uint8Array(N), q = []; for (let x = 0; x < W; x++) q.push(x, (H - 1) * W + x); for (let y = 0; y < H; y++) q.push(y * W, y * W + W - 1);
     while (q.length) { const i = q.pop(); if (open[i] || day[i * 4 + 3]) continue; open[i] = 1; const x = i % W, y = i / W | 0; if (x) q.push(i - 1); if (x < W - 1) q.push(i + 1); if (y) q.push(i - W); if (y < H - 1) q.push(i + W); }
     for (let i = 0; i < N; i++) if (ok(i)) { const x = i % W; if ((x && open[i - 1]) || (x < W - 1 && open[i + 1]) || (i >= W && open[i - W]) || (i + W < N && open[i + W])) { below[i] = 1; st.push(i); } }
-    while (st.length) { const i = st.pop(), x = i % W; nb++; for (const j of [x ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < N && ok(j)) { below[j] = 1; st.push(j); } } }
+    while (st.length) { const i = st.pop(), x = i % W; nb++; for (const j of [x ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < N && ok(j)) { below[j] = 1; st.push(j); } }
+    nb -= dryInside(day, face, faces, below, Z, W, N, C); }
   // ---- dusk
   const L = kit().CoastalPass.light, sk = skies(), enc = { x: { ramp: Array(8).fill('#000000') } }, mdl = L.model(faces.map(f => ({ v: f.v, mat: 'x', b: 0, db: f.db || 0 })), enc);
   const bd = bands(L, mdl, C, W, H, sk.day), bn = bands(L, mdl, C, W, H, sk.dusk), dusk = new Uint8ClampedArray(N * 4), tones = new Map(), where = new Map(), sky = sk.dusk;

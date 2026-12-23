@@ -94,12 +94,12 @@ function tractor(name, dir) { const T = TRACTOR(), o = { forks: 0 }, day = new U
 /* ---- the light and its oil house ------------------------------------------------------------------------------------------------------ */
 const STATION = lazy(() => { const c = vm.createContext({ console }), f = 'lighthouse-rig-kit-v2/lighthouseRig2.js', s = read(f), t = s.replace('root.LightStation2 = {', 'root.LightStation2 = { __build: build, __mats: makeMats, __cam: camOf, __b: (o) => resolve(expand(o)),'); if (s === t) throw new Error(f);
   for (const g of ['weatherSky.js', 'lighthouse-rig-kit-v2/stationLight2.js']) vm.runInContext(read(g), c, { filename: g }); vm.runInContext(t, c, { filename: f }); return c; });
-const LENS = [[198, 180, 142], [170, 152, 116]];                                               // two steps, both under the town clock's cream
-const TOWER = { preset: 'coastTower', clad: 'clapboard', dwelling: false, shed: false, oilHouse: false };
-/* The keeper's oil shelf stands through the wall on this tower's width and is left out. Each course keeps one tone, but the rock it stands on
+const LENS = [[246, 234, 196], [228, 196, 128]], BRASS = [196, 154, 88];                       // two steps of lit glass under the town clock's cream, and the brass that holds it
+const TOWER = { preset: 'coastTower', plinth: 'concrete', clad: 'clapboard', dwelling: false, shed: false, oilHouse: false };
+/* The keeper's oil shelf stands through the wall on this tower's width and is left out. Each course keeps one tone, but the base it stands on
    keeps the tower's shadow. The rig's maps of open sky are coarse and their grain shows at dusk as dark squares on the boards, so the wall, the
    dome and the gallery each take one measure of sky. The brackets stand in the shade under the gallery; the finish inside shows at no window,
-   the wall not between the door and its frame, and no joint runs along the rock's top edge */
+   the wall not between the door and its frame, and no joint runs along the base's top edge */
 const SKY = { 'wall.out': 246, lantern: 236, gallery: 205 };
 function towerFaces(fr) { const { gb, W, H, mdl: { TAGS, MI } } = fr, N = W * H, tag = (i) => TAGS[gb.tg[i]], size = new Map(), take = (i, j) => { for (const k of ['mi', 'tg', 'em', 'nx', 'ny', 'nz', 'fid']) gb[k][i] = gb[k][j]; gb.sb[i] = -1; };
   for (let i = 0; i < N; i++) if (gb.a[i]) size.set(gb.fid[i], (size.get(gb.fid[i]) || 0) + 1);
@@ -107,7 +107,7 @@ function towerFaces(fr) { const { gb, W, H, mdl: { TAGS, MI } } = fr, N = W * H,
     if (t === 'wall.in' && gb.Z[i] < fr.b.zDeck - 1) { gb.mi[i] = MI.trim; gb.sb[i] = -2; }
     if (t === 'wall.out') for (let n = 1; n < 3; n++) if (gb.a[i - n] && tag(i - n) === 'door.leaf' && (tag(i + 1) === 'door.leaf' || tag(i + 2) === 'door.leaf')) { take(i, i - n); break; }
     if (t === 'plinth' && gb.nz[i] < .5) { if (size.get(gb.fid[i]) < 320) { gb.sb[i] = gb.nx[i] = 0; gb.ny[i] = -1; } for (let n = 1; n < 3; n++) if (tag(i - n * W) === 'plinth' && gb.nz[i - n * W] > .9) gb.sb[i] = 0; } } return fr; }
-/* on the flats (the rock's tops and the gallery's deck) a shadow keeps its shape and loses its crumbs: each pixel takes the tone most of its neighbours have */
+/* on the flats (the base's top and the gallery's deck) a shadow keeps its shape and loses its crumbs: each pixel takes the tone most of its neighbours have */
 function flats(fr, px) { const { gb, W, H } = fr, on = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) on[i] = gb.a[i] && gb.nz[i] > .9 && /^(plinth|entry|gallery\.deck)/.test(fr.mdl.TAGS[gb.tg[i]]) ? 1 : 0; const was = px.slice(); tidy(fr, px); for (let i = 0; i < W * H; i++) if (on[i]) px.set(was.subarray(i * 4, i * 4 + 3), i * 4);
   for (let k = 0; k < 3; k++) { const src = px.slice(); for (let y = 3; y < H - 3; y++) for (let x = 3; x < W - 3; x++) { const i = y * W + x; if (!on[i]) continue; const q = new Map(); let best = 0, n = 0; for (let v = -3; v < 4; v++) for (let u = -3; u < 4; u++) { const j = i + v * W + u; if (!on[j] || gb.Z[j] - gb.Z[i] > .02 || gb.Z[i] - gb.Z[j] > .02) continue; const c = src[j * 4] << 16 | src[j * 4 + 1] << 8 | src[j * 4 + 2], m = (q.get(c) || 0) + 1; q.set(c, m); if (m > n) { n = m; best = c; } } px[i * 4] = best >> 16; px[i * 4 + 1] = best >> 8 & 255; px[i * 4 + 2] = best & 255; } }
   for (let i = W; i < W * H - W; i++) if (on[i] && [i - 1, i + 1, i + W].some(j => on[j] && gb.Z[j] - gb.Z[i] > .1)) for (let k = 0; k < 3; k++) px[i * 4 + k] *= .84; return px; }     // a line where one ledge lies on the next
@@ -116,6 +116,7 @@ function ribs(fr) { const { gb } = fr; for (let i = 0; i < gb.a.length; i++) if 
 function light(name) { const c = STATION(), R = c.LightStation2, fr = towerFaces(R.frame(0, TOWER, { only: (f) => f.src.tag !== 'goods.oil' && !(f.src.glaze && f.src.glaze[1] < -.12) })), day = flats(fr, new Uint8ClampedArray(R.relight(fr, at(c, DAY)))), dusk = flats(fr, new Uint8ClampedArray(R.relight(ribs(fr), at(c, DUSK), { emit: () => 0, lights: [] })));
   const glow = new Uint8ClampedArray(day.length), EM = fr.mdl.EM, N = fr.W * fr.H; let n = 0, x = 0, y = 0;
   for (let i = 0; i < N; i++) if (fr.gb.a[i] && /^lens/.test(EM[fr.gb.em[i]] || '')) { const v = LENS[day[i * 4 + 1] > 170 ? 0 : 1]; glow.set([v[0], v[1], v[2], 255], i * 4); n++; x += i % fr.W; y += i / fr.W | 0; }
+    else if (fr.gb.a[i] && fr.mdl.TAGS[fr.gb.tg[i]] === 'lens.frame') glow.set([BRASS[0], BRASS[1], BRASS[2], 255], i * 4);
   return trim({ name, w: fr.W, h: fr.H, px: Math.round(fr.px), py: Math.round(fr.py), front: Math.round(fr.py + fr.b.rB * 32 * SE), day, dusk, glow, lamps: [{ x: Math.round(x / n), y: Math.round(y / n), kind: 'lens' }], shadow: cast(fr), rig: 'lighthouse-rig-kit-v2/lighthouseRig2.js', version: R.revision, metres: Object.assign(METRES(fr.mdl.faces.filter(f => f.src.tag === 'plinth').flatMap(f => f.v), 0), { H: +fr.b.zApex.toFixed(2), tower: +(2 * fr.b.rB).toFixed(2), lens: +fr.b.focal.toFixed(2) }) }); }
 /* its brick is laid in the scene's own courses (the rig lays the tower's stone blocks), and its footing stands flush with the end walls, or its
    top shows beside them as a dark frame */

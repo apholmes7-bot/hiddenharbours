@@ -26,14 +26,16 @@ const onBank = (X, Y, no) => { for (const s of shores) { const x = X - s.x, y = 
 const T = { key: '', v: 0, e: 0 }, put = (k, v, e) => { T.key = k; T.v = v; T.e = e; };
 function terrain(X, Y, r) {
   const x = X / M, y = Y / M, d = L.sd(x, y); if (d < -30) { const e = Math.max(-6, L.bars(x, y)); return e > -.3 ? put('ripple', .4, e) : put('mud', .5, e); } if (d > 24) { const g = P.ground(x + r * 14 / M, y + r * 10 / M); return put(g[0], g[1], 2.3); }
-  const f = L.fall(x, y), m = L.marsh(x, y) * (1 - f), w0 = L.wave(x, y, f) + r * .3 * (1 - f);
-  if (f > 0 ? onBank(X, Y, d > 0) : d + w0 > 0) {
-    const D = Math.max(0, d + w0), g = P.ground(x + r * 14 / M, y + r * 10 / M); if (f > 0) return put(g[0], g[1], 2.3);
-    const wm = 3 + 13 * m; if (m > .12 && D < wm) return put('marsh', .08 + .9 * D / wm + .2 * (L.soft(x / 3, y / 3, 84) - .5), .37 + .8 * D / wm);
+  const f = L.fall(x, y), m = L.marsh(x, y) * (1 - f), w0 = L.wave(x, y, f) + r * .3 * (1 - f); let fr = 0, n = 0;
+  /* where a bank gives way to marsh both are read a few metres off their place, so that they fray into each other */
+  if (f || m) { const u = x + (L.soft(x / 6, y / 5, 86) - .5) * 9 + (L.soft(x / 1.9, y / 1.6, 88) - .5) * 3.4 + r * .5, v = y + (L.soft(x / 5, y / 6, 87) - .5) * 9 + (L.soft(x / 1.7, y / 1.8, 90) - .5) * 3.4 + r * .5; fr = L.fall(u, v); n = m && L.marsh(u, v) * (1 - fr); }
+  if (f > L.STAND ? onBank(X, Y, d > 0) : d + w0 > 0) {
+    const D = Math.max(0, d + w0), g = P.ground(x + r * 14 / M, y + r * 10 / M); if (f > .35 || (f > 0 && fr > .1)) return put(g[0], g[1], 2.3);
+    const wm = (3 + 13 * m) * L.ss(.08, .6, n) * (.75 + .5 * L.soft(x / 6, y / 5, 89)); if (D < wm) return put('marsh', .08 + .9 * D / wm + .2 * (L.soft(x / 3, y / 3, 84) - .5), .37 + .8 * D / wm);
     return D < 1.6 ? put('grass', .1 + .2 * D, .4 + D * .4) : put(g[0], g[1], 1.2 + Math.min(1.1, D * .1)); }
-  const south = f > 0 ? Math.max(0, L.sd(x, y - .5) - L.sd(x, y + .5)) : 0, q = Math.max(.01, -(d + w0)), w = 2.8 + 3.6 * L.soft(x / 13, y / 11, 83) + 4.5 * m + f * P.bankAt(x, y) * .766 * south, k = q - w, a = P.apron ? P.apron(x, y) : 1;
-  let e = k < -.15 ? .36 - .3 * q / (w - .15) : k < .15 ? -.4 * k : k < 5 ? -.06 - .74 * (k - .15) / 4.85 : Math.max(-6, -.8 - .7 * (k - 5)); if (a < 1) e = Math.min(e, .5 - 6.5 * (1 - a)); if (e < -.1) { const b = L.bars(x, y); if (b > e) { e = b; if (e > -.3) return put('ripple', .4, e); } }
-  return e < -.3 ? put('mud', .5, e) : m > .45 && q < w * .4 ? put('marsh', .12, e) : put(m > .3 && q > w * .45 ? 'ripple' : 'foreshore', .22 + .5 * L.soft(x / 5, y / 4, 85), e);
+  const south = f > 0 ? Math.max(0, L.sd(x, y - .5) - L.sd(x, y + .5)) : 0, a = P.apron ? P.apron(x, y) : 1, q = Math.max(.01, -(d + w0)) / a, w = 2.8 + 3.6 * L.soft(x / 13, y / 11, 83) + 4.5 * m + f * P.bankAt(x, y) * .766 * south, k = q - w;          // apron: the beach is drawn in to nothing where the waterfront's own picture begins
+  let e = k < -.15 ? .36 - .3 * q / (w - .15) : k < .15 ? -.4 * k : k < 5 ? -.06 - .74 * (k - .15) / 4.85 : Math.max(-6, -.8 - .7 * (k - 5)); if (e < .16) { const b = L.bars(x, y); if (b > e && (b > 0 || e < -.1)) { e = b; if (e > -.3) return put('ripple', .4, e); } }
+  return e < -.3 ? put('mud', .5, e) : q < w * .4 * L.ss(.3, .9, n) ? put('marsh', .12, e) : put(n > .15 && q > w * (1 - .55 * L.ss(.15, .85, n)) ? 'ripple' : 'foreshore', .22 + .5 * L.soft(x / 5, y / 4, 85), e);
 }
 const rag = (x, y) => (vn(x / 9, y / 7, 43) - .5) * 1.3 + (vn(x / 3.2, y / 2.6, 53) - .5) * .9, stepOf = (v, r) => { const f = v + r * .16; return f < .28 ? 0 : f < .75 ? 1 : 2; };
 const tile = (key, step, X, Y) => material(key, key === 'mud' || key === 'sand' ? 1 : step, key === 'grass' ? Math.floor(PxLang.hash2(Math.floor(X / S), Math.floor(Y / S), 77) * 3) : 0);

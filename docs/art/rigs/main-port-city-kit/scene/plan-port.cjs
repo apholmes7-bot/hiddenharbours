@@ -23,7 +23,7 @@ module.exports = (plans, { DROP, BRICK, SLAB, street, setts, paving, promenade, 
   const TREES = { t_maple_a: 'y_redmaple_st_a', t_maple_b: 'y_sugarmaple_st_b', t_maple_young: 'y_ash_a', t_oak_a: 'y_oak_st_b', t_oak_young: 'y_ash_b', t_birch_a: 'y_birch_st_a', t_birch_young: 'y_birch_st_b', t_cedar_a: 'y_cedar_a', t_cedar_small: 'y_cedar_st_b', t_spruce: 'y_spruce_a', t_apple: 'y_apple_a', t_apple_small: 'y_apple_b' };
   const out = { sheets: [], items: [], water: [], sky: [], lines: [] };
   const NUDGE = { 'fish:coldstore': [-3, 0], 'quay:portcontrol': [1.5, 0], 'fish:seiner_e': [-3, 0], 'fish:lifeboat_e': [-7, 2],
-    'fish:tallcrane_b': [4.8, 0], 'fish:boxes_c': [4.8, 0] };          // where two scenes met too closely
+    'fish:tallcrane_b': [4.8, -1.4], 'fish:boxes_c': [4.8, -2.4] };          // where two scenes met too closely, and the four cranes on one track
   const SWAP = { 'fish:netLoft': 'nettleHardware', 'marina:cornerGrocer': 'cornerTeas' };          // the same shop front never twice on one screen
   const newer = (j) => { if (/^p_/.test(j.c)) j.c = 'q_' + j.c.slice(2); else if (/^t_/.test(j.c)) j.c = j.y > 58 && j.y < 62.5 ? PROM[Math.round(j.x / 10) % 8] : TREES[j.c]; return j; };
   const put = (k, ...L) => out[k].push(...L.map(newer));
@@ -47,6 +47,8 @@ module.exports = (plans, { DROP, BRICK, SLAB, street, setts, paving, promenade, 
   take(quay, 'quay', X.quay, (i, k) => (k === 'items' && i.y === 11.4) || k === 'sheets' ? null : k === 'items' && i.y < 24 ? 16.6 : k === 'items' && i.y < 26.6 ? 17.8 : 18.4);
   put('items', ...lay(ROW2, 555.8, ['saltWarehouse', 'netLoft', 'doubleShop', 'harbourPrint', 5, 'brickTerrace', 'pilotFlats', 'dryGoods', 'canneryLofts', 5, 'lampWick', 'chandlersRow', 'cornerGrocer', 'taylorFlats', 'rowNavy', 'rowOchre', 'rowTeal']), ...lay(ROW3, 557, ['ropeWarehouse', 3, 'cornerPilot']));
   put('sheets', ...many(13, k => ({ c: ['quay_concrete', 'quay_concrete_lamps', 'quay_concrete_plain'][k % 3], x: STEP + 9 + 18 * k, y: EDGE_E })));
+  /* one track under all four cranes. It lies among the sheets, so their shade falls on it, and what stood on the rails stands clear of them */
+  put('sheets', I('crane_rail', X.quay + 30.9, 70.25)); { const mast = out.items.find(i => i.id === 'quay:floodmast' && i.y === 67.8); mast.y = 65.8; for (const i of out.items) if (/^(c_|q_by_docker)/.test(i.c) && i.x > 520 && i.x < 632 && i.y > 75.2 && i.y < 76.6) i.y = 75.2; }
   /* ---- THE PASSENGER MOLE */
   take(mole, 'mole', MOLE[0], () => MOLE[1]);
 
