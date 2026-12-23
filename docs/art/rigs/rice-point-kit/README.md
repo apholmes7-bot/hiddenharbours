@@ -38,6 +38,37 @@ Sprites land in `Assets/_Project/Art/Sprites/RicePoint/Harbour/` with `rptHarbou
 manifest (every row, its sprite, its place, its sort offset, every file's size and sha256, and the rows
 of the same scenes that other kits draw).
 
+## The second pass
+
+The first pass gave every piece its shape, place and foot. The second gives it a surface and a life: roofs in shingles and sheets, windows
+with rooms behind them, a deck that has been worked on, things standing about, and the wreck as a wreck. What the game side needs is in
+`docs/art/rice-point-2-intake.md`. Where a section below still says a roof is a flat colour, a window a single blue pane, or a deck a repeated tile, this section wins.
+
+| Path | What |
+|---|---|
+| `lib/rptFinish.js` | Roofs (cedar, asphalt shingle, standing seam, corrugated tin, tarred), walls in three ages, windows, and what a roof carries. A finish may give each shingle or sheet its own **material**, not only its tone, and a window its own night: `bake.cjs` calls `skin` and `nightOn` for it. |
+| `rptGear.js` | Thirteen groups for the deck, two flat stains on it, four groups and three flat pieces for the yard (`RptHarbour`). |
+| `rptYards.js` | A yard group a household, a woodpile, a trodden path (`RptRoad`, `RptPoint`). |
+| `rptShore.js` | also: the drifts, scour pool, mast, ladder, plates and tide line round the wreck. |
+| `rptWreck.js`, `wreck-sheet.cjs` | The stern trawler's faces as a wreck, her sidecar and her reference sheet. |
+| `scenes.cjs` | Seven windows of the game's size, before and after, by the hour: `review/scenes/`. |
+| `snow.cjs`, `snow/` | A snow mask a building. |
+| `checks/check-look.cjs` | Holds the pictures to the brief; `--before` runs it on the first pass, which fails the five marked checks. |
+| `lib/before.cjs` | The first pass, drawn from git's history, for the comparisons. |
+
+    node docs/art/rigs/rice-point-kit/checks/check-look.cjs [--before]
+    node docs/art/rigs/rice-point-kit/scenes.cjs [scene ...]
+    node docs/art/rigs/rice-point-kit/snow.cjs [--check]
+    node docs/design/rpt-key-scenes/clear.cjs          # nothing new stands in a lane, a door or on the trap yard pad
+
+**Rules it adds.** No roof has more than 45 % in one tone, and a slope over 6 m carries something. A window has a shadow under its head, something
+in it, and four tones; at night rooms differ and some are dark. House windows have one meeting rail, the works' marine windows none; still no
+cross. A deck tile has variants (`KINDS.deck.variants`), so no 16 m repeats. Tone patches down to 12 pixels are kept (it was 24), and the light is
+taken flat (`fr.flatLight`), so shadows have one clean edge; a board's letters are lit without that pass, which ate them.
+
+**The households.** Strand house: a sun porch full of seedlings. Cove house: a red seam roof, a chair on the deck, a skiff in the yard. Brook house: a net-mender's lean-to
+inside the same footprint. Marsh cottage: half its shingles new, the ladder still up. Wharf house: boarded, one plank hanging, tall grass at the step.
+
 ## Bake, check, sheets
 
     node docs/art/rigs/rice-point-kit/bake.cjs [--group A..E]
