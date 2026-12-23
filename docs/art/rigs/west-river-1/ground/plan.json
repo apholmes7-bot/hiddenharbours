@@ -413,7 +413,7 @@
           "bed": -4.5,
           "water_at_spring_low": 2.3,
           "bank_to_bank": 110.25,
-          "low_water_width": 64.75
+          "low_water_width": 68.75
         },
         {
           "at": [
@@ -423,8 +423,8 @@
           "s": 139.14,
           "bed": -4.4,
           "water_at_spring_low": 2.2,
-          "bank_to_bank": 109.25,
-          "low_water_width": 57
+          "bank_to_bank": 109.5,
+          "low_water_width": 62
         },
         {
           "at": [
@@ -456,7 +456,7 @@
           "s": 357.72,
           "bed": -3.8,
           "water_at_spring_low": 1.6,
-          "bank_to_bank": 75.75,
+          "bank_to_bank": 69,
           "low_water_width": 25.25
         },
         {
@@ -467,7 +467,7 @@
           "s": 413.24,
           "bed": -3.7,
           "water_at_spring_low": 1.5,
-          "bank_to_bank": 127.5,
+          "bank_to_bank": 122,
           "low_water_width": 21.75
         },
         {
@@ -1112,12 +1112,12 @@
         "kind": "mill pond",
         "outline": [
           [
-            37,
-            -35
+            35.6,
+            -38.4
           ],
           [
-            51,
-            -35
+            52.4,
+            -38.4
           ],
           [
             60,
@@ -1136,12 +1136,12 @@
             22
           ],
           [
-            56,
-            30
+            57.4,
+            34.6
           ],
           [
-            50,
-            30
+            52.6,
+            34.6
           ],
           [
             42,
@@ -2254,20 +2254,24 @@
       "surface": "gravel",
       "outline": [
         [
-          18,
-          -46
+          17,
+          -40.6
         ],
         [
-          32,
-          -46
+          33,
+          -40.6
         ],
         [
-          32,
-          -54
+          33,
+          -49
         ],
         [
-          16,
-          -54
+          30,
+          -57
+        ],
+        [
+          14,
+          -55
         ]
       ],
       "z": 3.3
@@ -2420,18 +2424,22 @@
         ],
         [
           -49.94,
-          -116.44
+          -115.94
         ],
         [
-          -51.14,
-          -128.54
+          -51.13,
+          -128.04
+        ],
+        [
+          -51.01,
+          -139.85
         ],
         [
           -51,
-          -133
+          -141
         ]
       ],
-      "length_m": 41.18
+      "length_m": 49.18
     },
     {
       "id": "path.wsr_bank_walk",
@@ -2797,8 +2805,8 @@
           108
         ],
         "size": [
-          10,
-          8
+          8.4,
+          9
         ],
         "faces": "S",
         "use": "farm",
@@ -2810,13 +2818,13 @@
       {
         "id": "lot.wsr_river_barn",
         "name": "the river barn",
-        "z": 4.23,
+        "z": 4.32,
         "at": [
-          276,
-          124
+          288,
+          128
         ],
         "size": [
-          14,
+          25,
           10
         ],
         "faces": "S",
@@ -2848,14 +2856,14 @@
       {
         "id": "lot.wsr_upper_farmhouse",
         "name": "the upper farmhouse",
-        "z": 4.05,
+        "z": 4.14,
         "at": [
-          -58,
-          134
+          -62,
+          136
         ],
         "size": [
-          9,
-          8
+          8.4,
+          9
         ],
         "faces": "S",
         "use": "farm",
@@ -2867,14 +2875,14 @@
       {
         "id": "lot.wsr_upper_barn",
         "name": "the upper barn",
-        "z": 3.97,
+        "z": 4,
         "at": [
-          -36,
-          136
+          -34,
+          140
         ],
         "size": [
-          12,
-          9
+          23,
+          10
         ],
         "faces": "S",
         "use": "farm",
@@ -2892,8 +2900,8 @@
           2
         ],
         "size": [
-          8.5,
-          7
+          11,
+          8
         ],
         "faces": "S",
         "use": "house",
@@ -2905,14 +2913,14 @@
       {
         "id": "lot.wsr_house_b",
         "name": "the second house",
-        "z": 3,
+        "z": 3.01,
         "at": [
-          -128,
+          -126,
           6
         ],
         "size": [
-          8,
-          7
+          11,
+          8
         ],
         "faces": "S",
         "use": "house",
@@ -2926,12 +2934,12 @@
         "name": "the lease keeper's house",
         "z": 3,
         "at": [
-          160,
+          158,
           -2
         ],
         "size": [
-          9,
-          7
+          11,
+          8
         ],
         "faces": "S",
         "use": "house",
@@ -4658,7 +4666,7 @@
         49,
         45.8
       ],
-      "stands_on": 3.41,
+      "stands_on": 3.42,
       "height": 5.2,
       "colour": "#f6d68b",
       "reach_m": 11,
@@ -5240,11 +5248,11 @@
     {
       "id": "lot.wsr_river_barn.pad",
       "at": [
-        276,
-        124
+        288,
+        128
       ],
-      "plan": 4.23,
-      "texture": 4.23,
+      "plan": 4.32,
+      "texture": 4.32,
       "tol": 0.12,
       "what": "the pad under the building"
     },
@@ -5262,22 +5270,22 @@
     {
       "id": "lot.wsr_upper_farmhouse.pad",
       "at": [
-        -58,
-        134
+        -62,
+        136
       ],
-      "plan": 4.05,
-      "texture": 4.05,
+      "plan": 4.14,
+      "texture": 4.14,
       "tol": 0.12,
       "what": "the pad under the building"
     },
     {
       "id": "lot.wsr_upper_barn.pad",
       "at": [
-        -36,
-        136
+        -34,
+        140
       ],
-      "plan": 3.97,
-      "texture": 3.97,
+      "plan": 4,
+      "texture": 4,
       "tol": 0.12,
       "what": "the pad under the building"
     },
@@ -5295,18 +5303,18 @@
     {
       "id": "lot.wsr_house_b.pad",
       "at": [
-        -128,
+        -126,
         6
       ],
-      "plan": 3,
-      "texture": 3,
+      "plan": 3.01,
+      "texture": 3.01,
       "tol": 0.12,
       "what": "the pad under the building"
     },
     {
       "id": "lot.wsr_keeper_house.pad",
       "at": [
-        160,
+        158,
         -2
       ],
       "plan": 3,
@@ -5372,11 +5380,11 @@
     {
       "id": "yard.wsr_mill.middle",
       "at": [
-        24.5,
-        -50
+        25.4,
+        -48.44
       ],
       "plan": 3.3,
-      "texture": 3.3,
+      "texture": 3.35,
       "tol": 0.12,
       "what": "the yard at its middle"
     },
@@ -5495,8 +5503,8 @@
     {
       "id": "pond.wsr_mill_pond.middle",
       "at": [
-        49,
-        -2.33
+        49.33,
+        -2.13
       ],
       "plan": 3,
       "texture": 3,
@@ -5543,32 +5551,32 @@
       -4.899,
       6
     ],
-    "stillTexels": 14986,
+    "stillTexels": 15337,
     "dryM2": {
-      "spring_low": 396117.25,
-      "neap_low": 379922.5,
-      "mean": 368136.5,
-      "neap_high": 360230.25,
-      "spring_high": 334875.75
+      "spring_low": 395363,
+      "neap_low": 379580.5,
+      "mean": 367834.75,
+      "neap_high": 360108,
+      "spring_high": 335022.5
     },
     "paintM2": {
-      "grass": 257962,
+      "grass": 257454,
       "marram": 97,
       "sand": 269,
-      "shingle": 59,
-      "ripple": 23100,
-      "silt": 11960,
-      "dirt": 289,
-      "marsh": 23715,
+      "shingle": 46,
+      "ripple": 23080,
+      "silt": 12540,
+      "dirt": 297,
+      "marsh": 23725,
       "sedge": 1605,
-      "foreshore": 850,
-      "rockweed": 300,
-      "musselbed": 145,
+      "foreshore": 732,
+      "rockweed": 296,
+      "musselbed": 142,
       "oysterreef": 600,
-      "eelgrass": 4841,
-      "lawn": 3787,
-      "mud": 25360,
-      "path": 2263,
+      "eelgrass": 4752,
+      "lawn": 4292,
+      "mud": 24889,
+      "path": 2386,
       "woodsfloor": 34449,
       "heath": 1069,
       "tilled": 32882
@@ -5580,17 +5588,17 @@
       "file": "ground/WestRiverSeabed_HeightTex_plan.png",
       "format": "16-bit grey PNG (IHDR, one IDAT, IEND), 1520 x 1120, codes big-endian, filter 0, deflate 9",
       "decode": "height = -6 + 12 x code / 65535",
-      "fileBytes": 2638159,
-      "fileSha256": "2db2cb71223c7e37f717de85c9f3c80cf531ced6dd930d8ec14f8801e1287145",
-      "pixelsSha256": "93a78254afc1862d16917c7dc40200340d20c8c6bd39a34064b66fdfa0881a60"
+      "fileBytes": 2626345,
+      "fileSha256": "157addd8ed0e2bed39c48e63bb0fcd3132e256f9e98254f38bf6977152f30204",
+      "pixelsSha256": "7877d2a914f474ce136bb09d13e9eeec0f01a82681343a26adb1c6da8e3a5259"
     },
     "still": {
       "file": "ground/WestRiverSeabed_StillTex_plan.png",
       "format": "16-bit grey PNG (IHDR, one IDAT, IEND), 1520 x 1120, codes big-endian, filter 0, deflate 9",
       "decode": "code 0 = no still water; else level = -6 + 12 x code / 65535 (filter the codes, then decode: ADR 0046 s5)",
-      "fileBytes": 16107,
-      "fileSha256": "643073e5dc7b2b23af10826fca941fb7f11e99631f1e09e8a18df849a4ca0a54",
-      "pixelsSha256": "9d74ae086ec3ce9e06b61038ef71bfba580ae313b08f3b641df0f83a0e62e3fd"
+      "fileBytes": 15889,
+      "fileSha256": "4588015e4c858b63cb5f10c084c7e4cf9f278acf1f3f1ad73c0c84fc34622e04",
+      "pixelsSha256": "84169cb26a520b0fbd87c8e110d678646dbc98cf4fa540e9fb59b8bf9496033e"
     },
     "splatA": {
       "file": "ground/WestRiverSplatA.png",
@@ -5601,9 +5609,9 @@
         "sand",
         "shingle"
       ],
-      "fileBytes": 41646,
-      "fileSha256": "f6a58c3f828b54548ebbb4253032affec1bd75d1509a9f82ac5b1d36fc555ef5",
-      "pixelsSha256": "e668dcdb26be5953322820844d966292ee5cae98268b7e97d0516ce93c19c76a"
+      "fileBytes": 41499,
+      "fileSha256": "c7d5e01dc41035f51313d882e1088ab1e9feeb1456c430ec2f51f26ffd25bf8f",
+      "pixelsSha256": "416fe10c922da7c52a686b5c648bbf39020248c5d87dcb4b6d70c434f0a3418b"
     },
     "splatB": {
       "file": "ground/WestRiverSplatB.png",
@@ -5614,9 +5622,9 @@
         "silt",
         "dirt"
       ],
-      "fileBytes": 61201,
-      "fileSha256": "546283b210d130beccab4e1c8c9c1ffd3286ea365a792737db29927b21705925",
-      "pixelsSha256": "d69940446775964c5dd712b14af3c16ea50084fe7dccb8fc61aeda7f1ae27715"
+      "fileBytes": 60887,
+      "fileSha256": "5f2ea6ad0d1e2e2caf98751dbdaad17a4074f1024d6088708b678f256f045caf",
+      "pixelsSha256": "7528376572838d808b227ffb34cc00028f9a1f7df36cf620be13043efaa60405"
     },
     "splatC": {
       "file": "ground/WestRiverSplatC.png",
@@ -5627,9 +5635,9 @@
         "foreshore",
         "talus"
       ],
-      "fileBytes": 26702,
-      "fileSha256": "f9aabf548cabbcfaa80ad2608bf3fc1b91c7d41577d6e297ba2b7ca28977370e",
-      "pixelsSha256": "74baa8fb1632a855690dee10295801245cb23b8e0a7826a619c040a4cd462a02"
+      "fileBytes": 26344,
+      "fileSha256": "4c403cc993c2090e1c7c3fd1b72cac8b5b28c286cf3ab064db3ce8abd36ca748",
+      "pixelsSha256": "89365b17eb54bc1db72ba49ba6f8c468bb517dba0cdbf4665e09da8a0ab1a48d"
     },
     "splatD": {
       "file": "ground/WestRiverSplatD.png",
@@ -5640,9 +5648,9 @@
         "musselbed",
         "oysterreef"
       ],
-      "fileBytes": 15044,
-      "fileSha256": "a9c7a8ac0019bf7a68d504c44d00dc6a5b292785cb4e9708d1476a0827c01a53",
-      "pixelsSha256": "43c3ee5848e3c2a6164b6674611da05ac5dd64f9400ab751741fe9466c3f5019"
+      "fileBytes": 14991,
+      "fileSha256": "a1686d527683a078a5fece373b3541fb9e05b7bf3b9821e3d16589413d8cad7f",
+      "pixelsSha256": "e8474bf85499a0f9aac87e1d4ff26c07088c8d98c37a78ed0984a9806e8bc32f"
     },
     "splatE": {
       "file": "ground/WestRiverSplatE.png",
@@ -5653,9 +5661,9 @@
         "lawn",
         "mud"
       ],
-      "fileBytes": 69118,
-      "fileSha256": "3e45a04de481ac3b3d398c48ab395e037d5f1d113558c7c68b0f82ecda129007",
-      "pixelsSha256": "7530c7dc78417d311040892d4ae259fa769b1e6dd1bbeb3ac7d97f40b0a12959"
+      "fileBytes": 68138,
+      "fileSha256": "2af6d2b9a199db6b34b5984f52e7ebd57fc43f5cd2fc336c1b5b9377be906019",
+      "pixelsSha256": "f10d52775a6122887200f480878e959ded5e76a10c8d0c92a598f58f54586f43"
     },
     "splatF": {
       "file": "ground/WestRiverSplatF.png",
@@ -5666,9 +5674,9 @@
         "heath",
         "tilled"
       ],
-      "fileBytes": 31745,
-      "fileSha256": "ec0c269188a07c82fb3a56f02e03b4fb72340428af1303281e04dfc62d413f17",
-      "pixelsSha256": "6086f423f32c5e7a5a670ad6395f3a14cfd92a1bca54b8e9b782c84bd3a17670"
+      "fileBytes": 31844,
+      "fileSha256": "60847dbf7e9e9e0e472f5ada4ecf503622d4356bdaec0d4616758f743eb2dbba",
+      "pixelsSha256": "2063089a6e3f27b9f85dadb80f3edcd14113654956c1f7c2a9434496cd2a95f7"
     }
   }
 }

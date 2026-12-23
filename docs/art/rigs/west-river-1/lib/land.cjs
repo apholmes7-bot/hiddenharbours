@@ -33,7 +33,7 @@ const S = DEEP.map(([x, y]) => sOf(x, y)), SW = S[14];
 const SIZE = table([[S[0], 38.75, 48.75, 6, 12, -1.5], [S[0] + 45, 55, 56, 7, 14, -1.6], [S[1], 55, 59, 8, 15, -1.65], [S[2], 53, 60, 8, 15, -1.65], [S[3], 44, 50, 8, 14, -1.65], [S[4], 27, 51, 7, 13, -1.45], [S[5], 36, 47, 6, 13, -1.0],
   [S[6], 38, 38, 6, 12.6, -.77], [S[7], 35, 34, 6, 12.4, -.77], [S[8], 31, 31, 6, 12.2, -.77], [S[9], 27, 27, 5.6, 12, -.7], [S[10], 24, 25, 4.4, 10.5, -.4], [S[11], 21, 23, 3.8, 9.4, -.33], [S[12], 15, 17, 3.6, 7.6, -.33], [S[13], 12.4, 13, 3.4, 6.6, -.33], [SW, 8, 8, 3.2, 5.6, -.33]]);
 /* where the bank is not a red bank: [x, y, radius] of graded shore on the north side; all of the south side is graded, for it looks north */
-const SOFT = [[-50, -137, 34], [36, -86, 15], [139, -52, 4], [-228, 116, 13], [-190, -68, 6], [-236, -40, 6], [-345, 205, 30], [-262, 172, 20], [-305, 190, 30], [84, -58, 12]];
+const SOFT = [[-50, -137, 34], [36, -86, 24], [64, -76, 14], [139, -52, 4], [-228, 116, 13], [-190, -68, 6], [-236, -40, 6], [-345, 205, 30], [-262, 172, 20], [-305, 190, 30], [84, -58, 12]];
 const HARD_L = [[-268, 104, 18]];                                             // the west bank of the head looks east and may stand
 const BARS = [[-118, -140, 13, 5, .28, -40], [6, -166, 12, 5, .22, 20], [-176, -100, 10, 4, .18, -30], [160, -134, 14, 5, -.55, -32], [196, -158, 12, 5, -.7, -40], [-250, -58, 9, 3.4, .3, -25], [-287, 44, 8, 3, .34, 60], [-255, 84, 7, 2.6, .3, 55], [340, -238, 16, 5, .1, 0], [62, -70, 10, 4, -.35, 40], [-96, -122, 9, 4, .12, -40]];
 const REEF = [[52, -152, 11], [22, -170, 9], [-86, -186, 10], [-128, -146, 8], [128, -122, 10]];
@@ -50,7 +50,7 @@ const BROOKS = [
   { id: 'stream.wsr_beaver_brook', name: 'the beaver brook', pts: [[-168, 183], [-184, 170], [-196, 150], [-212, 134], [-228, 116], [-238, 113]], z: [3.35, 3, 2.6, 1.7, .2, -1], w: [2, 2.2, 2.4, 2.8, 3.6, 4], depth: .25, from: 'pond.wsr_beaver_pond', to: 'the river' },
   { id: 'stream.wsr_marsh_brook', name: 'the marsh brook', pts: [[204, -262], [196, -246], [184, -226], [172, -206], [160, -186], [150, -166]], z: [4.4, 3.4, 2.3, 1, .1, -.6], w: [1.6, 1.8, 2, 2.4, 3, 4], depth: .22, from: 'a spring under the wood', to: 'stream.wsr_marsh_creek' }];
 const PONDS = [
-  { id: 'pond.wsr_mill_pond', name: 'the mill pond', kind: 'mill pond', poly: [[37, -35], [51, -35], [60, -26], [66, -10], [66, 8], [61, 22], [56, 30], [50, 30], [42, 20], [34, 6], [32, -12], [33, -26]], level: 3, bed: 1.7 },
+  { id: 'pond.wsr_mill_pond', name: 'the mill pond', kind: 'mill pond', poly: [[35.6, -38.4], [52.4, -38.4], [60, -26], [66, -10], [66, 8], [61, 22], [57.4, 34.6], [52.6, 34.6], [42, 20], [34, 6], [32, -12], [33, -26]], level: 3, bed: 1.7 },
   { id: 'pond.wsr_beaver_pond', name: 'the beaver pond', kind: 'beaver pond', poly: [[-172, 184], [-166, 199], [-150, 203], [-134, 200], [-128, 190], [-136, 179], [-152, 177], [-166, 178]], level: 4.1, bed: 3 }];
 const DAMS = [{ id: 'dam.wsr_mill', a: [35, -38], b: [53, -38], half: 1.1, z: 3.45 }, { id: 'dam.wsr_beaver', a: [-174, 178], b: [-168, 190], half: 1, z: 4.35 }];
 const MARSH = [
@@ -70,7 +70,7 @@ const LANE = [
   { id: 'lane.wsr_river_farm_lane', name: 'the river farm\'s lane', width: 3.4, surface: 'gravel', pts: [[262, 34], [263, 56], [262, 82], [266, 100]], z: null, leaves: 'road.wsr.route_91', to: 'lot.wsr_river_farmhouse' }];
 const PATH = [
   { id: 'path.wsr_beaver_path', name: 'the beaver path', width: 1.4, pts: [[-72, 74], [-96, 92], [-118, 122], [-130, 150], [-134, 171]], surface: 'trodden' },
-  { id: 'path.wsr_beach_path', name: 'the beach path', width: 1.4, pts: [[-50, -92], [-49, -108], [-51, -124], [-51, -133]], surface: 'trodden' },
+  { id: 'path.wsr_beach_path', name: 'the beach path', width: 1.4, pts: [[-50, -92], [-49, -108], [-51, -124], [-51, -141]], surface: 'trodden' },
   { id: 'path.wsr_bank_walk', name: 'the bank walk', width: 1.3, pts: [[-207, -96], [-198, -104], [-184, -118], [-160, -142], [-130, -176], [-98, -204], [-60, -222], [-20, -226], [20, -226], [70, -240], [120, -243], [152, -238], [152, -214]], surface: 'trodden' },
   { id: 'path.wsr_plank_way', name: 'the plank way', width: 1.1, pts: [[152, -238], [151, -214], [153, -192], [150, -171]], surface: 'planks' },
   { id: 'path.wsr_pull_off_path', name: 'down to the bridge\'s south bank', width: 1.3, pts: [[-222, -108], [-226, -98], [-224, -92]], surface: 'trodden' },
@@ -79,7 +79,7 @@ const YARD = [
   { id: 'yard.wsr_landing', name: 'the landing yard', surface: 'gravel', poly: [[96, -20], [146, -20], [148, -43], [133, -45], [110, -45], [96, -42]], z: 3.2 },
   { id: 'yard.wsr_pull_off', name: 'the pull-off', surface: 'gravel', poly: [[-228, -122], [-216.5, -128], [-216.5, -100], [-228, -104]], z: 6 },
   { id: 'yard.wsr_camp', name: 'the camp', surface: 'gravel', poly: [[-60, -82], [-40, -82], [-40, -91], [-60, -91]], z: null },
-  { id: 'yard.wsr_mill', name: 'the mill yard', surface: 'gravel', poly: [[18, -46], [32, -46], [32, -54], [16, -54]], z: 3.3 },
+  { id: 'yard.wsr_mill', name: 'the mill yard', surface: 'gravel', poly: [[17, -40.6], [33, -40.6], [33, -49], [30, -57], [14, -55]], z: 3.3 },
   { id: 'yard.wsr_stand', name: 'the stand\'s lay-by', surface: 'gravel', poly: [[238, 35], [258, 35], [258, 42], [238, 42]], z: 3.25 },
   { id: 'yard.wsr_river_farm', name: 'the farm yard', surface: 'gravel', poly: [[254, 98], [284, 98], [286, 116], [256, 116]], z: null },
   { id: 'yard.wsr_upper_farm', name: 'the upper farm\'s yard', surface: 'gravel', poly: [[-68, 116], [-46, 116], [-44, 128], [-68, 128]], z: null }];
@@ -114,9 +114,9 @@ const WOOD = [
 /* a lot is its building's footprint [w across, d deep] about `at`, its facing and its pad */
 const LOT = [
   ['lot.wsr_grading_shed', 'the grading shed', [104.5, -34], [10, 7], 'S', 3.2, 'landing', 'the shellfish grading shed: its wide door to the yard'], ['lot.wsr_mill', 'the old mill', [27, -36], [9, 7], 'S', 3.3, 'mill', 'a shut grist mill of two storeys, its wheel race dry'],
-  ['lot.wsr_river_farmhouse', 'the river farmhouse', [248, 108], [10, 8], 'S', null, 'farm', 'a farmhouse'], ['lot.wsr_river_barn', 'the river barn', [276, 124], [14, 10], 'S', null, 'farm', 'a hay and cattle barn'], ['lot.wsr_stand', 'the farm stand', [248, 43.6], [3.2, 2], 'S', 3.25, 'farm', 'a roadside stand: eggs and vegetables'],
-  ['lot.wsr_upper_farmhouse', 'the upper farmhouse', [-58, 134], [9, 8], 'S', null, 'farm', 'a farmhouse'], ['lot.wsr_upper_barn', 'the upper barn', [-36, 136], [12, 9], 'S', null, 'farm', 'a barn'],
-  ['lot.wsr_house_a', 'the first house', [-150, 2], [8.5, 7], 'S', null, 'house', 'a small house'], ['lot.wsr_house_b', 'the second house', [-128, 6], [8, 7], 'S', null, 'house', 'a small house'], ['lot.wsr_keeper_house', 'the lease keeper\'s house', [160, -2], [9, 7], 'S', null, 'house', 'the lease keeper\'s house, over the landing'],
+  ['lot.wsr_river_farmhouse', 'the river farmhouse', [248, 108], [8.4, 9], 'S', null, 'farm', 'a farmhouse'], ['lot.wsr_river_barn', 'the river barn', [288, 128], [25, 10], 'S', null, 'farm', 'a hay and cattle barn'], ['lot.wsr_stand', 'the farm stand', [248, 43.6], [3.2, 2], 'S', 3.25, 'farm', 'a roadside stand: eggs and vegetables'],
+  ['lot.wsr_upper_farmhouse', 'the upper farmhouse', [-62, 136], [8.4, 9], 'S', null, 'farm', 'a farmhouse'], ['lot.wsr_upper_barn', 'the upper barn', [-34, 140], [23, 10], 'S', null, 'farm', 'a barn'],
+  ['lot.wsr_house_a', 'the first house', [-150, 2], [11, 8], 'S', null, 'house', 'a small house'], ['lot.wsr_house_b', 'the second house', [-126, 6], [11, 8], 'S', null, 'house', 'a small house'], ['lot.wsr_keeper_house', 'the lease keeper\'s house', [158, -2], [11, 8], 'S', null, 'house', 'the lease keeper\'s house, over the landing'],
   ['lot.wsr_camp_privy', 'the privy', [-68, -86], [1.8, 1.8], 'S', null, 'camp', 'a privy'], ['lot.wsr_hide', 'the plank hide', [-134, 174], [3.2, 2.2], 'N', null, 'hide', 'a plank hide on the pond\'s south side']].map(([id, name, at, size, faces, z, use, kind]) => ({ id, name, at, size, faces, z, use, kind }));
 
 /* ==================================================================== THE SEAMS */
@@ -166,7 +166,7 @@ function build() {
   const cutTo = (x0, y0, x1, y1, f) => { for (let j = Math.max(0, Math.floor((Y1 - y1) * PM)); j < Math.min(H, Math.ceil((Y1 - y0) * PM)); j++) for (let i = Math.max(0, Math.floor((x0 - X0) * PM)); i < Math.min(W, Math.ceil((x1 - X0) * PM)); i++) f(j * W + i, xs(i), ys(j)); };
   /* f(q, x, y, distance, where along) for every texel within `reach` of a line, each segment stamped once */
   const near = (line, reach, f) => { const D = new Map(); for (let k = 0; k + 1 < line.length; k++) { const a = line[k], b = line[k + 1]; cutTo(Math.min(a[0], b[0]) - reach, Math.min(a[1], b[1]) - reach, Math.max(a[0], b[0]) + reach, Math.max(a[1], b[1]) + reach, (q, x, y) => { const [e, t] = segD(x, y, a, b); if (e > reach) return; const o = D.get(q); if (!o) D.set(q, [e, k + t, x, y]); else if (e < o[0]) { o[0] = e; o[1] = k + t; } }); } for (const [q, [e, k, x, y]] of D) f(q, x, y, e, k); };
-  cutTo(244, -212, 340, -126, (q, x, y) => { const v = ss(-9, -1.4, polyD(x, y, LEASE.mussels) + (soft(x / 5, y / 4, 79) - .5) * 1.4); if (v > 0) h[q] = Math.min(h[q], lerp(h[q], -3.98, v)); });
+  cutTo(244, -212, 340, -126, (q, x, y) => { const v = ss(-9, -1.4, polyD(x, y, LEASE.mussels) + soft(x / 13, y / 11, 79) * 9 + (soft(x / 4, y / 3, 80) - .5) * 1.6 + 1); if (v > 0) h[q] = Math.min(h[q], lerp(h[q], -3.98, v)); });
   /* the bench the oyster rows stand on */
   cutTo(82, -144, 164, -94, (q, x, y) => { const v = ss(-6, 0, polyD(x, y, LEASE.oysters) + (soft(x / 4, y / 3, 70) - .5) * 1.6); if (v > 0) h[q] = Math.min(h[q], lerp(h[q], -.92 + (patch(x / 7, y / 6, 71) - .5) * .24, v)); });
   cutTo(96, -86, 144, -50, (q, x, y) => { const e = Math.max(BERTH[0] - x, x - BERTH[2], y - BERTH[3], 0); if (y < BERTH[3] + 8) h[q] = Math.min(h[q], lerp(-3.9, h[q], ss(.1, 7, e))); });
@@ -220,10 +220,10 @@ const BEACH = [[-50, -139, 26, 8], [-32, -141, 12, 6]];
 /* z is the ground's height there; the reader passes it so that a picture and the paint agree on the shore */
 function kindAt(x, y, z) {
   const b = bankAt(x, y), mm = sample(build().marsh, x, y), hd = hardAt(x, y) * (1 - mm), n1 = patch(x / 9, y / 7, 136), n2 = patch(x / 3.4, y / 2.9, 137); const st = stillAt(x, y); if (st != null) return put('mud', .5);
-  if (z < 2.45 + (n2 - .5) * .3 && !(mm > .35 && b > -4 && z > .95) && (b < 3 || z < 2.2)) { const deep = deepD(x, y), up = sOf2(x, y);
+  if (z < 2.45 + (n2 - .5) * .3 && !(mm > .35 && b > -4 && z > .95 + ss(330, 362, x) * .4) && (b < 3 || z < 2.2)) { const deep = deepD(x, y), up = sOf2(x, y);
     for (const [a, c, r, w] of BEACH) { const e = Math.hypot((x - a) / r, (y - c) / w) + (n2 - .5) * .35; if (e < 1 && z > -.7) return z > 1.8 ? put('marram', .3 + n1 * .5) : put('sand', .3 + n1 * .4); }
     if (hd > .45 && z > .75) return z > 2.2 ? put('grass', .5) : n2 > .8 && n1 > .5 ? put('shingle', .4) : n1 > .6 ? put('foreshore', .1 + .3 * n2) : n1 > .36 ? put('mud', .2 + .5 * n2) : put('silt', .3 + n2 * .5);
-    if (z > .78 + (n1 - .5) * .7 && hd < .6) return up > 900 && n1 > .5 ? put('sedge', .3 + n2 * .6) : put('marsh', clamp((z - .6) / 1.3, .05, .95) + (n2 - .5) * .3);
+    if (z > .78 + (n1 - .5) * .7 + ss(330, 362, x) * .55 && hd < .6) return up > 900 && n1 > .5 ? put('sedge', .3 + n2 * .6) : put('marsh', clamp((z - .6) / 1.3, .05, .95) + (n2 - .5) * .3);
     if (z > .3 + (n2 - .5) * .5) return put(n1 > .55 ? 'mud' : 'silt', .4 + n2 * .4);
     for (const [a, c, r] of REEF) if (Math.hypot(x - a, y - c) + (n2 - .5) * 9 < r * .72) return put('oysterreef', .3 + n1 * .6);
     if (up > 330 && up < 760 && z > -1.1 && n1 > .7 && n2 > .42) return put(n2 > .62 ? 'musselbed' : 'rockweed', .3 + n2 * .5);
@@ -244,4 +244,6 @@ function kindAt(x, y, z) {
   return put('grass', .28 + .6 * n1); }
 let SG = null; function sOf2(x, y) { const g = build(), q = clamp(Math.floor((Y1 - y) * PM), 0, H - 1) * W + clamp(Math.floor((x - X0) * PM), 0, W - 1); return g.d[q] >= 199 ? 9999 : LINE[g.at[q]].s; }
 
-module.exports = { X0, Y1, W, H, PM, clamp, lerp, ss, hash, soft, patch, bend, segD, lineD, inPoly, polyD, DEEP, LINE, S, SIZE, sOf, CREEK, GULLIES, BROOKS, PONDS, DAMS, MARSH, ROAD, LANE, PATH, YARD, BRIDGE, COVERED, SLIP, BERTH, LEASE, REEF, BARS, POOL, FIELD, WOOD, LOT, SEAM_EAST, seamEast, code, decode, build, sample, heightAt, stillAt, bankAt, hardAt, deepD, sideAt, sOf2, KINDS, kindAt, SOFT };
+/* no ice here: the bridge, the landing with its berth, float and slip, and the moorings */
+const openInWinter = (x, y) => (x > -228 && x < -198 && y > -96 && y < -28) || (x > 100 && x < 144 && y < -40 && y > -90) || (x > -66 && x < -2 && y < -138 && y > -166);
+module.exports = { openInWinter, X0, Y1, W, H, PM, clamp, lerp, ss, hash, soft, patch, bend, segD, lineD, inPoly, polyD, DEEP, LINE, S, SIZE, sOf, CREEK, GULLIES, BROOKS, PONDS, DAMS, MARSH, ROAD, LANE, PATH, YARD, BRIDGE, COVERED, SLIP, BERTH, LEASE, REEF, BARS, POOL, FIELD, WOOD, LOT, SEAM_EAST, seamEast, code, decode, build, sample, heightAt, stillAt, bankAt, hardAt, deepD, sideAt, sOf2, KINDS, kindAt, SOFT };
