@@ -28,7 +28,8 @@
    walk and ids. New: a livery on the funnels, wear in two ages, rails on both casing stairs, bulwarks raised at the ends, winter and
    December. Gone: the vehicles (pieces of their own now, ferry/loads.json) and the boxes that stood for lamps (the lamp kit's bodies stand
    on the same points, ferry/lamps.json).
-   New state keys: age 'kept' (default) | 'tired' | 'new'; season 'none' (default) | 'winter' | 'december'. festive() gives the lights' points. */
+   TWO SHIPS stand here: byId('island_ferry') and her sister byId('island_ferry_2'), one hull, one walk, told apart above the car deck and by paint.
+   New state keys: ship 'a' | 'b'; age 'kept' (default) | 'light' (the sister's) | 'tired' | 'new'; season 'none' (default) | 'winter' | 'december'. festive() gives the lights' points. */
 (function (root) {
   const PX = 32, S = 32;
   const W = 2112, H = 1760, cx = 1056, cy = 1000;        // the coastal packet's cell; pivot (projection of ship origin)
@@ -123,6 +124,8 @@
     'north-grey':   { name:'North Grey',   hull:'#565c5f', house:'#cdc7b6', cove:'#cdc7b6', gear:'#cf7a35', bottom:'#2b3338',
                       note:'a grey hull, stone upperworks and band, ochre funnels, a black boot' },
   };
+  SCHEMES['shell-white'] = { name:'Shell White', hull:'#cfcabb', house:'#e4decd', cove:'#27424c', gear:'#d29a34', bottom:'#2b3338',
+                      note:'the sister: a pale hull under a dark slate band, ochre funnels, a black boot. Light where the first ship is dark, so no colour has to be told from another' };
   const DEFAULT_SCHEME = 'coal-black';
   // ---- the paint table (sideDraggerIsoRig.js's palette(), its dither set to 0 on every paint: flat stepped tones) ----
   const SLOTS = ['hull','house','cove','gear','bottom'];
@@ -371,6 +374,8 @@
     _tagAt=F.length; _tagCur=lv ? [lv, ro, byMat] : null;
   }
 
+  // what the two sisters do not share carries a group name (f.grp); SIS holds the second ship's own faces for those groups
+  const SIS=[], GR=(name,from)=>{ for(let i=from;i<F.length;i++) F[i].grp=name; };
   (function build(){
     const glaze=(mk,want,ua,ub,va,vb,gb,cut)=>{ cut=cut||0.08;
       fo(rrect(ua-0.06,ub+0.06,va-0.055,vb+0.055,cut+0.03).map(([u,v])=>mk(0.03)(u,v)),'iron',-0.15,0.05,want);
@@ -384,6 +389,8 @@
           tubeF([p[0],p[1],p[2]+h],[q[0],q[1],q[2]+h],0.028,mat,0.15); tubeF([p[0],p[1],p[2]+h*0.5],[q[0],q[1],q[2]+h*0.5],0.018,mat,-0.1); } } };
     const bollard=(x,y,z,mat)=>{ boxF([x,y,z+0.03],[0.14,0.30,0.03],mat||'iron',0.1,-0.02);
       for(const dy of [-0.16,0.16]) cylF([x,y+dy,z+0.05],[x,y+dy,z+0.42],0.075,6,mat||'iron',0.3,0,1,0.09); };
+    // a name plate's board, 3.2 x 0.62 m, laid to the plating
+    const namePlate=(side,y,edge,board,b)=>{ for(const [hw,z0,z1,m,bb,off,db] of [[1.66,4.24,4.98,edge,1.2,0.016,0.03],[1.60,4.30,4.92,board,b,0.024,0.045]]){ const n=4; for(let k=0;k<n;k++){ const a=y-hw+2*hw*k/n, c=y-hw+2*hw*(k+1)/n; fo([onHull(side,uOf(a),z0,off),onHull(side,uOf(c),z0,off),onHull(side,uOf(c),z1,off),onHull(side,uOf(a),z1,off)],m,bb,db,[side,0,0]); } } };
     // everything pushed since `from`, again at the other end (y -> -y)
     const mirY=(from)=>{ const n=F.length; for(let i=from;i<n;i++){ const f=F[i]; F.push(Object.assign({}, f, { v:f.v.map(p=>[p[0],-p[1],p[2]]).reverse() })); } };
 
@@ -428,8 +435,7 @@
       // draft marks at each end; her name in blocks at each end; the hull's portlights along the crew's quarters; freeing ports
       for(const uc of [0.035,0.965]) for(let k=0;k<4;k++){ const z0=2.95+k*0.42, du=0.16/L;
         fo([onHull(side,uc-du,z0,0.012),onHull(side,uc+du,z0,0.012),onHull(side,uc+du,z0+0.20,0.012),onHull(side,uc-du,z0+0.20,0.012)],'cove',0.2,0.03,[side,0,0]); }
-      for(const uc of [0.105,0.122,0.139,0.156,0.844,0.861,0.878,0.895]){ const du=0.30/L, z=4.60;
-        fo([onHull(side,uc-du,z-0.32,0.012),onHull(side,uc+du,z-0.32,0.012),onHull(side,uc+du,z+0.32,0.012),onHull(side,uc-du,z+0.32,0.012)],'cove',0.4,0.03,[side,0,0]); }
+      { const g0=F.length; for(const y of [-21.5,21.5]) namePlate(side,y,'blk','cream',0.4); GR('plate',g0); }                       // a blank plate each end, each side: ferry/plates.json
       for(let y=-10; y<=10+1e-6; y+=2.5){ const u=uOf(y);
         fo(ngon(8,0.24,(a,b)=>onHull(side,u+a/L,3.25+b,0.012)),'steel',-0.2,0.03,[side,0,0]);
         fo(ngon(8,0.16,(a,b)=>onHull(side,u+a/L,3.25+b,0.02)),'glas',-0.3,0.04,[side,0,0]); }
@@ -459,9 +465,9 @@
       pX(F,-s,s*(C.x0+0.02),l0,l1,DECK,DECK+2.10,'dark',0.4);                                               // the doorway
       for(const yy of [-C.y,C.y]) pY(F,yy<0?-1:1,yy,Math.min(s*C.x0,s*C.x1),Math.max(s*C.x0,s*C.x1),DECK,PD-0.20,'cream',yy<0?-0.3:0.2);
       pX(F,s,s*C.x1,-C.y,C.y,SD,PD-0.20,'cream',0);                                                         // the outboard wall, over the bulwark
-      for(let y=-11.5; y<=11.5+1e-6; y+=2.3){                                                              // its portlights
+      const gP=F.length; for(let y=-11.5; y<=11.5+1e-6; y+=2.3){                                                              // its portlights
         fo(ngon(8,0.30,(a,b)=>[s*(C.x1+0.03),y+a,7.55+b]),'steel',-0.2,0.05,[s,0,0]);
-        fo(ngon(8,0.21,(a,b)=>[s*(C.x1+0.06),y+a,7.55+b]),'glas',-0.3,0.05,[s,0,0]); }
+        fo(ngon(8,0.21,(a,b)=>[s*(C.x1+0.06),y+a,7.55+b]),'glas',-0.3,0.05,[s,0,0]); } GR('ports',gP);
       pZ(F,1,SD+0.01,Math.min(s*C.x1,s*7.42),Math.max(s*C.x1,s*7.42),-C.y,C.y,'cream',0.8); }
     // the port casing's stair up to the passenger deck; the starboard's well down to the crew
     { const A=ST_UP, run=(A.y1-A.y0)/A.n, rise=(A.z1-A.z0)/A.n, xm=(A.x0+A.x1)/2, hx=(A.x1-A.x0)/2;
@@ -489,15 +495,15 @@
       P.push([X,-Y,PD]); rail(P,1.05,'steel');
       const A=ST_UP; rail([[A.x1+0.02,A.y0,PD],[A.x1+0.02,-6.2,PD],[A.x1+0.02,-4.4,PD],[A.x1+0.02,-2.6,PD],[A.x1+0.02,A.y1,PD]],1.0,'steel');   // (inside the lounge's wall line: drawn for the cut)
       rail([[A.x0,A.y0,PD],[A.x1,A.y0,PD]],1.0,'steel');
-      for(const [x,y] of RAFTS){ for(const dx of [-0.30,0.30]) boxF([x+dx,y,PD+0.10],[0.05,0.26,0.10],'iron',0.3);    // the liferaft canisters in their cradles
+      const gR=F.length; for(const [x,y] of RAFTS){ for(const dx of [-0.30,0.30]) boxF([x+dx,y,PD+0.10],[0.05,0.26,0.10],'iron',0.3);    // the liferaft canisters in their cradles
         cylF([x-0.62,y,PD+0.50],[x+0.62,y,PD+0.50],0.32,8,'cream',0.2,0,2,null,0.5); cylF([x-0.08,y,PD+0.50],[x+0.08,y,PD+0.50],0.335,8,'safe',0,0,0); }
-      for(const e of [-1,1]) for(const x of [-3.6,-6.0]){ F.push.apply(F, slab([x+1.0,e*11.3,PD+0.42],[0.9,0.22,0.04],'wood',0.6,-0.3));   // benches on the end decks, to port of the stairs
+      GR('rafts',gR); for(const e of [-1,1]) for(const x of [-3.6,-6.0]){ F.push.apply(F, slab([x+1.0,e*11.3,PD+0.42],[0.9,0.22,0.04],'wood',0.6,-0.3));   // benches on the end decks, to port of the stairs
         for(const dx of [0.3,1.7]) boxF([x+dx,e*11.3,PD+0.19],[0.05,0.20,0.19],'iron',0.3); } }
     // ---- the lounge's walls: big windows down each side, a door in each end ----------------------------------
     TAG('house','wall',{ glas:'trim', iron:'trim', steel:'trim', safe:'fit' });
     { const z0=PD, z1=LZ1, gz0=PD+0.95, gz1=PD+2.05;
       for(const s of [-1,1]){ pX(F,s,s*LX,-LY,LY,z0,z1,'cream',-0.1);
-        for(let y=-8.0; y<7.9; y+=2.0) glaze((pr)=>((yy,z)=>[s*(LX+pr),yy,z]), [s,0,0], y+0.15,y+1.85, gz0,gz1, -0.3, 0.10); }
+        const g0=F.length; for(let y=-8.0; y<7.9; y+=2.0) glaze((pr)=>((yy,z)=>[s*(LX+pr),yy,z]), [s,0,0], y+0.15,y+1.85, gz0,gz1, -0.3, 0.10); GR('lounge',g0); }
       for(const e of [-1,1]){ const D=LDOOR, y=e*LY;
         pY(F,e,y,-LX,D.x0,z0,z1,'cream',e<0?-0.3:0.2); pY(F,e,y,D.x1,LX,z0,z1,'cream',e<0?-0.3:0.2); pY(F,e,y,D.x0,D.x1,D.z1,z1,'cream',e<0?-0.3:0.2);
         for(const [xa,xb,za,zb] of [[D.x0-0.06,D.x0,z0,D.z1+0.06],[D.x1,D.x1+0.06,z0,D.z1+0.06],[D.x0,D.x1,D.z1,D.z1+0.06],[D.x0,D.x1,z0,D.z0]])
@@ -529,18 +535,18 @@
       for(let x=B.xh+0.05; x<X-0.5; x+=1.95) P.push([x,Y,RZ]); for(let y=Y; y>-Y+0.5; y-=2.02) P.push([X,y,RZ]); for(let x=X; x>-B.tab+1.0; x-=1.95) P.push([x,-Y,RZ]);
       P.push([-B.tab+0.05,-Y,RZ]); rail(P,1.0,'steel');
       // the funnels, one each side amidships: the paint, a black top, the band
-      for(const s of [-1,1]){ const Fn=FUNNEL, x=s*Fn.x;
+      const gF=F.length; for(const s of [-1,1]){ const Fn=FUNNEL, x=s*Fn.x;
         cylF([x,Fn.y,RZ],[x,Fn.y,Fn.zt-0.55],Fn.r,10,'buff',0,0,0); cylF([x,Fn.y,Fn.zt-0.55],[x,Fn.y,Fn.zt],Fn.r+0.02,10,'blk',1.4,0,1,null,0.2);
         cylF([x,Fn.y,RZ+1.05],[x,Fn.y,RZ+2.05],Fn.r+0.015,10,'cream',0.2,0,0);
         for(let k=0;k<4;k++){ const a=k*Math.PI/2, c=Math.cos(a), q=Math.sin(a), R=Fn.r+0.045, P=(u,z)=>[x+c*R-q*u,Fn.y+q*R+c*u,RZ+1.55+z];   // the livery: one white band, one diamond in the funnel's own paint
           fo([P(0,-0.42),P(0.36,0),P(0,0.42),P(-0.36,0)],'buff',-0.3,0.12,[c,q,0]); }
         cylF([x,Fn.y,Fn.zt],[x,Fn.y-0.10,Fn.zt+0.35],0.22,8,'iron',0.6,0,1,null,0.2); boxF([x,Fn.y,RZ+0.06],[Fn.r+0.12,Fn.r+0.12,0.06],'iron',0.3); }
       // the mast amidships: a pole, its crosstree, the radar, the masthead lights; a searchlight and a horn by each wheelhouse
-      cylF([0,MAST.y,RZ],[0,MAST.y,MAST.zt],0.11,6,'buff',0,0,1,0.07);
+      GR('funnel',gF); const gM=F.length; cylF([0,MAST.y,RZ],[0,MAST.y,MAST.zt],0.11,6,'buff',0,0,1,0.07);
       tubeF([-1.4,MAST.y,MAST.xtree],[1.4,MAST.y,MAST.xtree],0.045,'buff',0.1);
       for(const s of [-1,1]) tubeF([s*1.4,MAST.y,MAST.xtree],[s*2.6,MAST.y,RZ],0.018,'steel',-0.3);
       for(const e of [-1,1]){ boxF([0,e*0.36,RZ+2.80],[0.08,0.36,0.04],'steel',0.2); cylF([0,e*0.62,RZ+2.84],[0,e*0.62,RZ+3.00],0.12,6,'steel',0,0,1);
-        boxF([0,e*0.62,RZ+3.08],[0.80,0.08,0.07],'cream',0.6); boxF([0,e*0.14,MAST.zt-0.46],[0.06,0.10,0.02],'steel',0.4); }
+        boxF([0,e*0.62,RZ+3.08],[0.80,0.08,0.07],'cream',0.6); boxF([0,e*0.14,MAST.zt-0.46],[0.06,0.10,0.02],'steel',0.4); } GR('mast',gM);
       for(const s of [-1,1]) boxF([s*4.2,0,RZ+0.30],[0.45,0.60,0.30],'cream',0.5);                           // ventilators
     }
 
@@ -554,10 +560,11 @@
       for(const [xa,xb,za,zb] of [[D.x0-0.06,D.x0,WZ0,D.z1+0.06],[D.x1,D.x1+0.06,WZ0,D.z1+0.06],[D.x0,D.x1,D.z1,D.z1+0.06],[D.x0,D.x1,WZ0,D.z0]])
         pY(F,-1,WYa-0.012,xa,xb,za,zb,'steel',-0.4,0.03);
       const ry=(WZ1-WZ0), rz=(FYb-FYt), rn=Math.hypot(ry,rz), nY=ry/rn, nZ=rz/rn;
-      for(const [xa,xb] of W_FRONT)
+      const gW=F.length; for(const [xa,xb] of W_FRONT)
         glaze((pr)=>((x,z)=>[x, yFront(z)+nY*pr, z+nZ*pr]), [0,nY,nZ], xa,xb, GZ0,GZ1, 0.3, 0.06);
       for(const side of [-1,1]) for(const [ya,yb] of W_SIDE)
         glaze((pr)=>((y,z)=>[side*(HXw+pr),y,z]), [side,0,0], ya,yb, GZ0,GZ1, -0.3);
+      GR('house',gW);
       for(const [xa,xb] of W_AFT)
         glaze((pr)=>((x,z)=>[x,WYa-pr,z]), [0,-1,0], xa,xb, GZ0,GZ1, -0.3);
       mirY(g);
@@ -580,6 +587,45 @@
       for(const side of [-1,1]){ boxF([side*(HXw+0.02),7.0,z+0.02],[0.16,0.32,0.02],'iron',0.3); pX(F,-side,side*(HXw-0.12),6.68,7.32,z+0.02,z+0.30,'iron',0.6,0.03); }
       mirY(g); }
     TAG();
+
+    // ================= THE SECOND SHIP'S OWN: all of it over the car deck, inside the first ship's walk ======
+    const at=F.length, both=(fn)=>{ const g=F.length; fn(); mirY(g); };
+    TAG('hull','trim');
+    for(const side of [-1,1]) for(const y of [-21.5,21.5]) namePlate(side,y,'cream','cove',-0.2);
+    TAG('house','wall',{ glas:'trim', iron:'trim' });                                                         // the lounge: three long windows and a square one between, each side
+    for(const s of [-1,1]) for(const [a,b] of [[-7.9,-4.1],[-3.3,-2.1],[-1.6,1.6],[2.1,3.3],[4.1,7.9]]) glaze((pr)=>((y,z)=>[s*(LX+pr),y,z]), [s,0,0], a,b, PD+0.95,PD+2.05, -0.3, 0.10);
+    for(let i=at;i<F.length;i++) if(F[i].mat==='glas') F[i].lit=1;                                            // the lounge's glass: what shines at night
+    TAG('house','fit',{ cream:'tall', cove:'tall', steel:'tall' });
+    for(const [x,y] of RAFTS){ boxF([x,y,PD+0.40],[0.60,0.30,0.40],'wood',0); boxF([x,y,PD+0.80],[0.64,0.34,0.03],'wood',1.2); boxF([x,y-0.31,PD+0.5],[0.10,0.02,0.05],'iron',0.8,0.03); }   // deck lockers where the first has raft canisters
+    both(()=>{ const x0=-7.15, x1=-2.35, ya=9.12, yb=12.86, za=PD+2.45, zb=PD+2.15, n=8;                      // a striped awning over the benches, on the port side of each end deck
+      for(let k=0;k<n;k++){ const a=lerp(x0,x1,k/n), b=lerp(x0,x1,(k+1)/n), m=k%2?'cream':'cove'; fo([[a,ya,za],[b,ya,za],[b,yb,zb],[a,yb,zb]],m,k%2?0:0.2,0,[0,0.1,1]); fo([[a,yb,zb-0.22],[b,yb,zb-0.22],[b,yb,zb],[a,yb,zb]],m,0.2,0.01,[0,1,0]); fo([[a,ya,za-0.02],[b,ya,za-0.02],[b,yb,zb-0.02],[a,yb,zb-0.02]],'dark',-0.2,0,[0,0,-1]); }
+      for(const x of [x0,x1]){ fo([[x,ya,za],[x,yb,zb],[x,yb,zb-0.22],[x,ya,za-0.22]],'cove',0.2,0,[x<-5?-1:1,0,0]); tubeF([x,yb,PD],[x,yb,zb],0.035,'steel',0.2); } });
+    TAG('foredeck','fit',{ buff:'tall', blk:'tall', cove:'tall', cream:'tall', safe:'tall', steel:'tall' });
+    for(const s of [-1,1]){ const x=s*5.02, z0=RZ, z1=RZ+2.35, hx=0.62, hy=0.78, wing=1.95;                   // the funnels: square, short, under a broad smoke wing that starts above head height
+      boxF([x,0,RZ+0.05],[0.74,0.81,0.05],'iron',0.3); boxF([x,0,(z0+z1)/2],[hx,hy,(z1-z0)/2],'buff',0); boxF([x,0,RZ+1.35],[hx+0.015,hy+0.015,0.42],'cream',0.2,0.02);
+      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const P=(u,z)=>[x+dx*(hx+0.05)-dy*u,dy*(hy+0.05)+dx*u,RZ+1.35+z]; fo([P(0,-0.36),P(0.31,0),P(0,0.36),P(-0.31,0)],'buff',-0.3,0.12,[dx,dy,0]); }
+      boxF([x,0,z1+0.12],[hx+0.08,wing,0.12],'blk',1.6); for(const e of [-1,1]) fo([[x-hx,e*hy,z1-0.55],[x+hx,e*hy,z1-0.55],[x+hx,e*wing,z1],[x-hx,e*wing,z1]],'blk',1.0,0,[0,e,-0.6]);
+      for(const e of [-1,1]) cylF([x,e*0.36,z1+0.24],[x,e*0.36,z1+0.62],0.17,8,'iron',0.7,0,1,null,0.4); }
+    cylF([0,0,RZ],[0,0,MAST.zt],0.09,6,'steel',0.2,0,1,0.07);                                                // the mast: four long legs off the wheelhouse roofs, a double yard, the radars high
+    for(const e of [-1,1]) for(const sx of [-1,1]) tubeF([sx*1.95,e*5.55,ROOFZ],[sx*0.12,e*0.20,MAST.zt-0.75],0.075,'buff',0.1);
+    for(const e of [-1,1]){ tubeF([-1.28,e*3.56,ROOFZ+0.70],[1.28,e*3.56,ROOFZ+0.70],0.045,'buff',0.2); boxF([0,e*3.56,ROOFZ+0.84],[0.62,0.07,0.07],'cream',0.6); boxF([0,e*0.14,MAST.zt-0.46],[0.06,0.10,0.02],'steel',0.4); }
+    for(const z of [MAST.zt-0.95,MAST.zt-1.45]) tubeF([-0.9,0,z],[0.9,0,z],0.035,'steel',0.2);
+    for(const s of [-1,1]){ const yc=s*4.35, xc=s*7.56, L2=2.65, Z=RZ+0.42;                                   // a lifeboat a side in its davits, swung out 0.7 m past her side, 8 m over the water, so she shows from dead ahead too: to starboard toward the bow, to port toward the stern
+      const R=[[-1,0.10,0.30],[-0.80,0.48,0.08],[-0.4,0.64,0],[0.4,0.64,0],[0.80,0.48,0.08],[1,0.10,0.30]];
+      for(let k=0;k+1<R.length;k++){ const [a,wa,ka]=R[k], [b,wb,kb]=R[k+1], ya=yc+a*L2, yb=yc+b*L2;
+        for(const t of [-1,1]){ fo([[xc+t*wa,ya,Z+0.62],[xc+t*wb,yb,Z+0.62],[xc+t*wb*0.45,yb,Z+kb],[xc+t*wa*0.45,ya,Z+ka]],'cream',0.4,0,[t,0,-0.3]); fo([[xc+t*wa,ya,Z+0.50],[xc+t*wb,yb,Z+0.50],[xc+t*wb,yb,Z+0.62],[xc+t*wa,ya,Z+0.62]],'cove',0.4,0.02,[t,0,0]); }
+        fo([[xc-wa,ya,Z+0.62],[xc+wa,ya,Z+0.62],[xc,ya,Z+1.02-0.5*ka],[xc,ya,Z+1.02-0.5*ka]].slice(0,3),'safe',0,0,[0,a<0?-1:1,0.2]);
+        for(const t of [-1,1]) fo([[xc+t*wa,ya,Z+0.62],[xc+t*wb,yb,Z+0.62],[xc,yb,Z+1.02-0.5*kb],[xc,ya,Z+1.02-0.5*ka]],'safe',t<0?0.6:0.2,0,[t,0,1]); }
+      for(const e of [-1,1]){ const y=yc+e*1.95, xi=s*5.94; tubeF([xi,y,RZ],[xi,y,RZ+1.65],0.075,'steel',0.4); tubeF([xi,y,RZ+1.65],[xc,y,RZ+2.05],0.07,'steel',0.5); tubeF([xc,y,RZ+2.05],[xc,y,Z+0.95],0.02,'iron',0.6); } }
+    TAG('bridge','wall',{ glas:'trim', iron:'trim' });                                                        // three wide windows ahead, two long ones a side
+    both(()=>{ const ry=WZ1-WZ0, rz=FYb-FYt, rn=Math.hypot(ry,rz), nY=ry/rn, nZ=rz/rn;
+      for(const [xa,xb] of [[-2.40,-1.0],[-0.80,0.80],[1.0,2.40]]) glaze((pr)=>((x,z)=>[x,yFront(z)+nY*pr,z+nZ*pr]), [0,nY,nZ], xa,xb, GZ0,GZ1, 0.3, 0.06);
+      for(const side of [-1,1]) for(const [ya,yb] of [[5.65,6.75],[6.95,8.12]]) glaze((pr)=>((y,z)=>[side*(HXw+pr),y,z]), [side,0,0], ya,yb, GZ0,GZ1, -0.3); });
+    TAG('top','fit',{ cream:'tall', cove:'tall', glas:'trim' });
+    both(()=>{ boxF([0,6.95,ROOFZ+0.30],[0.85,0.95,0.30],'cream',0.2); boxF([0,6.95,ROOFZ+0.63],[0.95,1.05,0.04],'cove',0.6); pY(F,1,7.905,-0.65,0.65,ROOFZ+0.16,ROOFZ+0.46,'glas',0.2,0.03); for(const s of [-1,1]) pX(F,s,s*0.855,6.3,7.6,ROOFZ+0.16,ROOFZ+0.46,'glas',-0.2,0.03); });   // a lookout's box on each roof
+    TAG();
+    for(let i=at;i<F.length;i++) if(!F[i].grp) F[i].grp='sister';
+    SIS.push.apply(SIS, F.splice(at));
   })();
 
   // ================= THE PARTS THAT MOVE =================================================================
@@ -635,7 +681,7 @@
   // a small even spread from whole numbers: no clock, no hidden seed
   const h01=(a,b)=>{ let h=(Math.imul(a|0,374761393)+Math.imul(b|0,668265263))|0; h=Math.imul(h^(h>>>13),1274126177); return ((h^(h>>>16))>>>0&0xffff)/65536; };
   function wearFaces(age, out){
-    const tired=age==='tired', O=[], put=(lv,ro,fn)=>{ const at=out.length; fn(); stampTags(out,at,out.length,lv,ro); };
+    const tired=age==='tired', light=age==='light', O=[], put=(lv,ro,fn)=>{ const at=out.length; fn(); stampTags(out,at,out.length,lv,ro); };
     // a mark on her side between two y and two z, its lower edge narrowed by `taper`
     const side=(sd,y0,y1,z0,z1,mat,b,off,db,taper)=>{ const m=(y0+y1)/2, t=taper==null?1:taper, a=m+(y0-m)*t, c=m+(y1-m)*t, H=(y,z)=>onHull(sd,uOf(y),z,off);
       faceO(out,[H(a,z0),H(c,z0),H(y1,z1),H(y0,z1)],mat,b,db,[sd,0,0]); };
@@ -648,17 +694,17 @@
         // plates painted at different times: a step lighter or darker, whole plates only
         for(const [k,i,b] of [[0,2,0.1],[1,4,1.9],[2,9,0.1],[1,10,0.1],[0,7,1.9],[2,1,1.9]]){ const y=-26+k*1.4+i*4.2, z=[[2.72,3.60],[3.64,4.54],[4.58,5.43]][k]; if((sd>0)===(i%2===0)) side(sd,y+0.03,y+4.17,z[0],z[1],'hull',b,0.004,0.006); }
         // the mended plate: new steel, fresh paint, its weld showing
-        { const y=sd>0?8.9:-19.4; side(sd,y-0.05,y+2.65,3.52,4.68,'hull',-0.5,0.008,0.014); side(sd,y,y+2.6,3.58,4.62,'hull',2.0,0.012,0.018); }
+        if(!light){ const y=sd>0?8.9:-19.4; side(sd,y-0.05,y+2.65,3.52,4.68,'hull',-0.5,0.008,0.014); side(sd,y,y+2.6,3.58,4.62,'hull',2.0,0.012,0.018); }
         // rust from the freeing ports, longest at the ends where the water leaves her
-        for(const y of [-24,-19,-15,15,19,24]) for(let k=0;k<(tired?3:2);k++){ const o=(h01(y,k+sd)-0.5)*0.6, w=0.07+0.09*h01(k,y+sd), l=(tired?0.9:0.45)+0.7*h01(y+k,sd+7); side(sd,y+o-w,y+o+w,DECK+0.04-l,DECK+0.05,'rust',0.9,0.014,0.02,0.35); }
+        for(const y of [-24,-19,-15,15,19,24]) for(let k=0;k<(tired?3:light?1:2);k++){ const o=(h01(y,k+sd)-0.5)*0.6, w=0.07+0.09*h01(k,y+sd), l=(tired?0.9:0.45)+0.7*h01(y+k,sd+7); side(sd,y+o-w,y+o+w,DECK+0.04-l,DECK+0.05,'rust',0.9,0.014,0.02,0.35); }
         // the scuffed strake under the rubber: long bare streaks where she lies on the dolphins
-        for(let k=0;k<(tired?22:13);k++){ const y=-21+42*h01(k,sd+3), l=0.7+3.4*h01(k,sd+5), z=4.72+0.62*h01(k,sd+9); side(sd,y,y+l,z,z+0.05,'steel',-1.7,0.014,0.02); }
-        for(let k=0;k<(tired?9:4);k++){ const y=-20+40*h01(k,sd+13), z=4.9; side(sd,y,y+0.5,z,z+0.22,'rust',0.4,0.016,0.024,0.6); }
+        for(let k=0;k<(tired?22:light?7:13);k++){ const y=-21+42*h01(k,sd+3), l=0.7+3.4*h01(k,sd+5), z=4.72+0.62*h01(k,sd+9); side(sd,y,y+l,z,z+0.05,'steel',-1.7,0.014,0.02); }
+        for(let k=0;k<(tired?9:light?1:4);k++){ const y=-20+40*h01(k,sd+13), z=4.9; side(sd,y,y+0.5,z,z+0.22,'rust',0.4,0.016,0.024,0.6); }
         // the waterline: a green rim over the boot
         for(let y=-28; y<28; y+=2) side(sd,y,y+2,2.50,2.56+0.10*h01(y,sd+21),'green',0.2,0.010,0.015);
         if(tired){ for(let k=0;k<12;k++){ const y=-25+50*h01(k,sd+31), l=0.5+1.4*h01(k,sd+33); side(sd,y-0.12,y+0.12,3.0,3.0+l,'rust',0.3,0.013,0.018,0.4); } }
         // rust weeps from the casing's portlights and scupper lips
-        for(let y=-11.5; y<=11.5; y+=2.3) if(tired||h01(y*10,sd+41)<0.4) faceO(out,[[sd*7.42,y-0.05,6.30],[sd*7.42,y+0.03,6.30],[sd*7.42,y+0.10,7.22],[sd*7.42,y-0.12,7.22]],'rust',tired?1.2:2.0,0.02,[sd,0,0]);
+        for(let y=-11.5; y<=11.5; y+=2.3) if(tired||h01(y*10,sd+41)<(light?0.12:0.4)) faceO(out,[[sd*7.42,y-0.05,6.30],[sd*7.42,y+0.03,6.30],[sd*7.42,y+0.10,7.22],[sd*7.42,y-0.12,7.22]],'rust',tired?1.2:2.0,0.02,[sd,0,0]);
         // the casing's plates
         for(let y=-10.35; y<11; y+=2.3) faceO(out,[[sd*7.41,y-0.02,6.14],[sd*7.41,y+0.02,6.14],[sd*7.41,y+0.02,8.78],[sd*7.41,y-0.02,8.78]],'cream',-1.0,0.012,[sd,0,0]);
         for(const y of [-10.33,3.47]) faceO(out,[[sd*7.408,y,6.14],[sd*7.408,y+2.26,6.14],[sd*7.408,y+2.26,8.78],[sd*7.408,y,8.78]],'cream',-1.0,0.008,[sd,0,0]);
@@ -672,7 +718,7 @@
         for(let y=-ye; y<ye; y+=6.5) flat(m-w,m+w,y,Math.min(ye,y+6.5),z+0.0005,'deck',inner?-1.4:-1.2,0.012);
         if(!inner) for(const e of [-1,1]){ const tx=Math.sign(x)*(1.5)+s, q=[[m-w,e*ye,z+0.0005],[m+w,e*ye,z+0.0005],[tx+w,e*26,z+0.0005],[tx-w,e*26,z+0.0005]]; faceO(out,q,'deck',-1.2,0.012,[0,0,1]); } }
       for(const e of [-1,1]) for(const x of [-1.9,-0.7,0.9,2.1]) flat(x-0.22,x+0.22,Math.min(e*26.2,e*28.9),Math.max(e*26.2,e*28.9),z+0.001,'deck',1.4,0.014);
-      for(let k=0;k<(tired?16:9);k++){ const li=k%4, x=LANES[li]+(h01(k,51)-0.5)*0.4, y=-17+34*h01(k,53), r=0.14+0.16*h01(k,55); faceO(out,ngon(7,r,(a,b)=>[x+a,y+b*1.3,z+0.0015]),'iron',0.2,0.015,[0,0,1]); }
+      for(let k=0;k<(tired?16:light?4:9);k++){ const li=k%4, x=LANES[li]+(h01(k,51)-0.5)*0.4, y=-17+34*h01(k,53), r=0.14+0.16*h01(k,55); faceO(out,ngon(7,r,(a,b)=>[x+a,y+b*1.3,z+0.0015]),'iron',0.2,0.015,[0,0,1]); }
       if(tired) for(let k=0;k<10;k++){ const x=-6+12*h01(k,61), y=-24+48*h01(k,63); if(Math.abs(x)<dwY(y)-0.5) flat(x-0.3,x+0.3,y-0.2,y+0.25,z+0.001,'rust',-0.2,0.014); }
     });
     put('house','trim',()=>{
@@ -736,19 +782,19 @@
 
   function stateOf(o){
     o=o||{};
-    return { age:o.age||'kept', season:o.season||'none', rampBow:clamp01(+o.rampBow||0), rampStern:clamp01(+o.rampStern||0), vehicles:clamp01(+o.vehicles||0),
+    return { ship:o.ship==='b'?'b':'a', age:o.age||(o.ship==='b'?'light':'kept'), season:o.season||'none', rampBow:clamp01(+o.rampBow||0), rampStern:clamp01(+o.rampStern||0), vehicles:clamp01(+o.vehicles||0),
              door:clamp01(+(o.doorOpen!=null?o.doorOpen:o.door)||0) };
   }
   const _asm=new Map();
   function assemble(s){
-    const key=[r3(s.rampBow),r3(s.rampStern),s.age,s.season].join('|');
+    const key=[r3(s.rampBow),r3(s.rampStern),s.age,s.season,s.ship].join('|');
     if(_asm.has(key)) return _asm.get(key);
     const dyn=[], SH=[];
     rampFaces(s.rampBow, 1, 2, dyn);
     rampFaces(s.rampStern, -1, 3, dyn);
     if(s.age!=='new') wearFaces(s.age, dyn);
     if(s.season!=='none') winterFaces(s, dyn);
-    const A={ F:F.concat(dyn), SH };
+    const own=new Set(['plate','rafts','lounge','funnel','mast','house']), A={ F:(s.ship==='b' ? F.filter(f=>!own.has(f.grp)).concat(SIS) : F).concat(dyn), SH };
     _asm.set(key,A); if(_asm.size>16) _asm.delete(_asm.keys().next().value);
     return A;
   }
@@ -1500,7 +1546,11 @@
     GAIN, BIAS, LN, BAYER, PX, W, H, pivot:{ x:cx, y:cy }, defaultElev:DEFAULT_ELEV, KEY, cell:{ W, H, pivot:{ x:cx, y:cy }, PX, defaultElev:DEFAULT_ELEV },
     schemeIds:Object.keys(SCHEMES), defaultScheme:DEFAULT_SCHEME, DWL, cockpitZ:DECK, loa:L, lengthOverRamps:LOA,
     DIRS:8, navMounts, station };
-  const HULLS={ island_ferry:HULL_OBJ };
+  // the sister: the same hull, decks, lanes, ramps, doors, rooms and walk; her own funnels, mast, boats, windows, plates and paint
+  const SISTER_ID='island_ferry_2', SISTER_LABEL='Island car ferry · 58 m, the second ship', asB=(o)=>Object.assign({}, o&&typeof o==='object'?o:{}, { ship:'b' }), P2=(o)=>Object.assign({ scheme:'shell-white' }, asB(o));
+  function walkB(){ const w=walk(); w.hull=SISTER_ID; w.label=SISTER_LABEL; w.anchors.funnels=[-1,1].map(s=>({ x:q3(s*5.02), y:0, z0:RZ, z1:q3(RZ+2.59), hx:0.62, hy:0.78, wing:1.95 })); w.anchors.liferafts=[]; w.anchors.lifeboats=[-1,1].map(s=>({ x:q3(s*7.56), y:q3(s*4.35), z:q3(RZ+0.42), l:5.3, w:1.28 })); return w; }
+  const SISTER_OBJ=Object.assign({}, HULL_OBJ, { id:SISTER_ID, label:SISTER_LABEL, faceList:(s)=>faceList(asB(s)), geometry:()=>Object.assign({}, geometry(), { hull:SISTER_ID }), matsFor:(id)=>matsFor(id||'shell-white'), walk:walkB, render:(d,o)=>render(d,P2(o)), renderCut:(d,k,o)=>renderCut(d,k,P2(o)), defaultScheme:'shell-white' });
+  const HULLS={ island_ferry:HULL_OBJ, island_ferry_2:SISTER_OBJ };
   function byId(id){ return HULLS[id]||null; }
 
   root.IslandFerryIso = { W, H, PX, DIRS:8, pivot:{x:cx,y:cy}, defaultElev:DEFAULT_ELEV, KEYLINE_DEFAULT,
@@ -1514,7 +1564,7 @@
     SCHEMES, schemeIds:Object.keys(SCHEMES), defaultScheme:DEFAULT_SCHEME, SLOTS,
     PAINTS:Object.keys(SCHEMES).map(id=>({ id, name:SCHEMES[id].name })),
     // the hull layout (ADR 0048 §8 A): one hull, through byId('island_ferry'); the same names for the default hull
-    festive, AGES:['kept','tired','new'], SEASONS:['none','winter','december'],
+    festive, AGES:['kept','light','tired','new'], SHIPS:['a','b'], SEASONS:['none','winter','december'],
     byId, HULLS, hullIds:Object.keys(HULLS), defaultHull:HULL_ID, id:HULL_ID, label:HULL_LABEL, LV, RO, GHOST_ROLES, kind:'ship',
     faceList, partFaces, interiorFaces, matsFor, walk, fitCheck, DWL, cockpitZ:DECK, loa:L, lengthOverRamps:LOA,
     GAIN, BIAS, LN, BAYER, cell:{ W, H, pivot:{ x:cx, y:cy }, PX, defaultElev:DEFAULT_ELEV } };

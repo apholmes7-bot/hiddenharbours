@@ -31,6 +31,7 @@ export const SCHEMA = 'hidden-harbours/hull-walk@1';
 export const WRITER = 'tools/rig-recipes/hull-walk.mjs';
 export const BOATS = [
   { rig: 'islandFerryIsoRig.js', sym: 'IslandFerryIso', hull: 'island_ferry' },
+  { rig: 'islandFerryIsoRig.js', sym: 'IslandFerryIso', hull: 'island_ferry_2' },
 ];
 export const CHARACTER = {
   rig: 'docs/art/rigs/character/rig10/Art/characterIsoRig10.js',

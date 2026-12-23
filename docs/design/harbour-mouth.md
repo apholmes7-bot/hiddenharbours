@@ -32,11 +32,17 @@ Two proposals go with it:
 7. **The red cliff and the landing,** x -880 to -560: a stony beach with room for one boat, steps up to the links, the range marks above.
 8. **Four fishing marks:** a mussel bank, a gravel hump inside the ferry's loop, eelgrass off the beach, a soft mud hole.
 
+## The two ferries
+
+Two sisters of one company. Each morning one leaves each shore, and each sleeps at the far berth. So on day 1 the first ship leaves here and the second comes in that evening; on day 2 it is the other way about. They pass at sea, port side to port side.
+
+You can tell which one it is before you can read a plate: by her funnels and lifeboats, then by her paint, and at night by the row of her windows. Their names are still to choose.
+
 ## The ferry's way
 
 She leaves west from her berth, makes one half circle of 115 m radius to the left and goes east along the fairway. She comes home the same way. She never turns round: one end leads the whole trip out, the other the whole trip home.
 
-**Her speed is a proposal: 6 m a real second, one round trip a day.** Out at seven, home at eight in the evening, and she sleeps at this berth. At the coastal packet's 3.2 m a second no whole trip fits between six in the morning and ten at night. `docs/art/rigs/harbour-mouth-1/day/README.md` has the steps, and where she is seen from St Peters and the East Water.
+**Her speed is a proposal: 6 m a real second, one crossing a day for each ship.** One goes out at seven, her sister comes in at eight in the evening. These times wait for the checked length of the strait. At the coastal packet's 3.2 m a second no whole trip fits between six in the morning and ten at night. `docs/art/rigs/harbour-mouth-1/day/README.md` has the steps, and where she is seen from St Peters and the East Water.
 
 On the straight she keeps 12 m to starboard of the middle, so she and a 108 m ship pass port side to port side.
 

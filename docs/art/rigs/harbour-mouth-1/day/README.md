@@ -2,7 +2,7 @@
 
 `ferryDay.cjs` gives `ferryAt(day, secondsOfDay, tide)`: her place, heading, speed, leading end, ramps, span, lights, and every car and walker, worked out from those three numbers. Nothing is kept or saved. A game day is 1800 real seconds, an hour by the clock 75.
 
-**Proposed speed: 6 m a real second, and one round trip a day.** Out at seven in the morning, home at eight in the evening, and she sleeps here. The 1442 m from berth to east edge take 4.4 minutes at the screen, 3.5 hours by the clock.
+**Proposed speed: 6 m a real second, and one sailing each way a day.** One ship goes out at seven in the morning; her sister comes in at eight in the evening and sleeps here. The 1442 m from berth to east edge take 4.4 minutes at the screen, 3.5 hours by the clock.
 
 | Speed | Berth to edge, real minutes | By the clock | Round trips in a day, 6 to 22 |
 |---|---|---|---|
@@ -14,27 +14,39 @@
 
 The last column takes 1,000 m of strait beyond the edge there and back, and as long a call at each port as here (210 s).
 
+## Two ships
+
+Two sisters, the first (`island_ferry`) and the second (`island_ferry_2`). One leaves each shore every morning and sleeps at the far berth. So the ship that came in last evening leaves this morning, and tonight the other comes in. `ferryAt` gives `ship` (`a` or `b`) and `hull`. On odd days the first ship goes out from here and the second comes in; on even days the other way about.
+
+| Day | Leaves here in the morning | Comes in in the evening |
+|---|---|---|
+| 1 | first | second |
+| 2 | second | first |
+| 3 | first | second |
+
+The clock times below are the old ones: they wait for the checked length of the strait. The table of speeds above was worked out for one ship going there and back in a day.
+
 ## Step by step (day 5, the Saturday boat)
 
-| Clock | Second | What | Where she is | m/s | Leading end |
-|---|---|---|---|---|---|
-| 00:00 | 0 | night at the berth | -9, 130 |  |  |
-| 05:27 | 409 | walkers on | -9, 130 |  |  |
-| 05:48 | 435 | cars on | -9, 130 |  |  |
-| 06:50 | 513 | the span lifts | -9, 130 |  |  |
-| 07:00 | 525 | leaving | -9, 130 |  | stern |
-| 07:40 | 575 | on the loop | -150, 97 | 6.0 | stern |
-| 08:24 | 630 | going out | -12, -100 | 6.0 | stern |
-| 10:33 | 791 | away | beyond the edge |  |  |
-| 16:30 | 1238 | coming in | 947, -88 | 6.0 | bow |
-| 18:46 | 1408 | on the loop | -73, -100 | 6.0 | bow |
-| 19:22 | 1453 | slowing for the dolphins | -150, 98 | 6.0 | bow |
-| 20:02 | 1503 | lines ashore | -9, 130 |  |  |
-| 20:10 | 1513 | the span comes down | -9, 130 |  |  |
-| 20:17 | 1521 | cars off | -9, 130 |  |  |
-| 21:06 | 1583 | walkers off | -9, 130 |  |  |
-| 21:18 | 1597 | evening at the berth | -9, 130 |  |  |
-| 22:00 | 1650 | night at the berth | -9, 130 |  |  |
+| Clock | Second | What | Ship | Where she is | m/s | Leading end |
+|---|---|---|---|---|---|---|
+| 00:00 | 0 | night at the berth | first | -9, 130 |  |  |
+| 05:27 | 409 | walkers on | first | -9, 130 |  |  |
+| 05:48 | 435 | cars on | first | -9, 130 |  |  |
+| 06:50 | 513 | the span lifts | first | -9, 130 |  |  |
+| 07:00 | 525 | leaving | first | -9, 130 |  | stern |
+| 07:40 | 575 | on the loop | first | -150, 97 | 6.0 | stern |
+| 08:24 | 630 | going out | first | -12, -100 | 6.0 | stern |
+| 10:33 | 791 | away |  | beyond the edge |  |  |
+| 16:30 | 1238 | coming in | second | 947, -88 | 6.0 | bow |
+| 18:46 | 1408 | on the loop | second | -73, -100 | 6.0 | bow |
+| 19:22 | 1453 | slowing for the dolphins | second | -150, 98 | 6.0 | bow |
+| 20:02 | 1503 | lines ashore | second | -9, 130 |  |  |
+| 20:10 | 1513 | the span comes down | second | -9, 130 |  |  |
+| 20:17 | 1521 | cars off | second | -9, 130 |  |  |
+| 21:06 | 1583 | walkers off | second | -9, 130 |  |  |
+| 21:18 | 1597 | evening at the berth | second | -9, 130 |  |  |
+| 22:00 | 1650 | night at the berth | second | -9, 130 |  |  |
 
 Cars come off in a file, each a length and 3.5 m after the one before; then the walkers. In the morning walkers board first, then the lanes in order. Coming in she keeps y -88 on the straight, going out y -112: 12 m to starboard of the middle, so a 108 m ship can pass her port side to port side.
 

@@ -9,6 +9,7 @@ For the game side. Everything lies in `docs/art/rigs/harbour-mouth-1/`. Nothing 
 | The region | not there | `region.harbour_mouth`, origin (1330, 279), 1900 x 438 m |
 | The city's place | not in the frame | origin (1020, 858) |
 | The East Water | (1520, -160) | (1520, -200). The scripted opening from St Peters to it needs a look |
+| A second ferry | not there | hull id `island_ferry_2`, a new row beside `island_ferry` |
 | Her draught in the game | 6.6 m by the fleet's rule | 2.5 m, as drawn. The bed is dug for either |
 
 `ground/seams.json` holds the rows for `docs/architecture/world-frame.md` and, as a fallback, doors and arrivals in the form of `docs/design/region-seam-audit.md`.
@@ -28,12 +29,19 @@ The south-west corner cannot suit both neighbours (-6 and -4). The south wins; t
 ## 3. The ferry
 
 - **Hull id `island_ferry`, unchanged.** Use `ferry/islandFerryIsoRig.js` and its walk file. The game builds her from the rig's faces; the pictures are proofs.
-- **New state keys:** `age` (`kept`, `tired`, `new`) and `season` (`none`, `winter`, `december`). The key `vehicles` still exists and draws nothing.
+- **New state keys:** `ship` (`a`, `b`), `age` (`kept`, `light`, `tired`, `new`) and `season` (`none`, `winter`, `december`). The key `vehicles` still exists and draws nothing.
 - **`ferry/lamps.json`:** one fitting of the boat lamp kit at every lamp point. Running lights are marked `going +y` or `going -y`: light only the set for the end that leads.
 - **`festive` in the same file:** December's bulbs as points, by `docs/art/festive-lights.md`.
 - **`ferry/loads.json`:** empty, half, full, in her own frame. Tractor and trailer are two pieces with `coupled` set.
 - **Count her again:** 34 cars only if every one is a 4.5 m sedan. The mixed full load is 26 vehicles, one of them a tractor with a 53 ft trailer, 22.15 m at the coupling points with the sleeper cab.
-- Triangles: 10,277 outside at most, 2,457 for the rooms.
+- Triangles: 10,277 outside at most, 2,457 for the rooms. The second ship is about the same.
+
+### Her sister
+
+- **Hull id `island_ferry_2`, from the same rig file** with `ship: 'b'`, and her own walk file. Hull, decks, lanes, ramps, doors and room ids are the same faces, so either ship fits either berth with no new number. `loads.json` and `lamps.json` serve both.
+- **Lifeboats** in place of raft drums. Hung out, they reach 8.2 m from her centre line, 0.7 m past her side, about 8 m over the water: clear above the dolphins. No collider is needed at sea level.
+- **At night** light the faces marked `lit`. The first ship's row is even; the second's runs long, short, long, short, long, with round lights under it.
+- **Name plates:** four on each ship, 3.2 x 0.62 m, blank. `ferry/plates.json` has the places and three proposed pairs. Names are data to choose, not paint. One plain web search found no ferry by any of the six; no ship register was searched.
 
 ## 4. The terminal
 
@@ -66,7 +74,7 @@ The south-west corner cannot suit both neighbours (-6 and -4). The south wins; t
 
 ## 6. Her day
 
-`day/ferryDay.cjs`. Real seconds, 1800 a day. It reads `src/lines.cjs`, `src/terminal.cjs` and `ferry/loads.json`. Her place is region metres; `heading` is where her +y end points; `leading` is the end that goes first.
+`day/ferryDay.cjs`. Real seconds, 1800 a day. It reads `src/lines.cjs`, `src/terminal.cjs` and `ferry/loads.json`. `ship` (`a` or `b`) and `hull` (the hull id) say which sister it is, both `null` while no ship is in the region; the first ship leaves on odd days. Clock times wait for the strait's checked length. Her place is region metres; `heading` is where her +y end points; `leading` is the end that goes first.
 
 ## 7. Order of placing
 

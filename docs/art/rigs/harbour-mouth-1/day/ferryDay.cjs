@@ -1,5 +1,5 @@
 'use strict';
-/* THE FERRY'S DAY. ferryAt(day, secondsOfDay, tide) -> everything about her at that moment, worked out from the three numbers alone: nothing is kept, saved, or left to chance.
+/* THE FERRIES' DAY. ferryAt(day, secondsOfDay, tide) -> everything about her at that moment, worked out from the three numbers alone: nothing is kept, saved, or left to chance.
    day: a whole number. secondsOfDay: 0 .. 1800 real seconds, 75 to the hour by the clock. tide: metres over mean water.
    Places are region metres (docs/design/harbour-mouth.md). heading is the compass way her +y end (the "bow") points; `leading` names the end that goes first.
    picture_dy: while she lies in the picture of the berth she is drawn 2.6 m lower than she lies, because the quay's ground at +3.4 is drawn flat; it eases in over her last 61 m. */
@@ -14,6 +14,9 @@ const PH = { arrive: TOUT, lines: 10, span: 8, offCars: 62, offFoot: 14, onFoot:
 /* one round trip a day at this speed: out at seven, home by eight in the evening. Between the two she crosses the strait, lies at the far berth and comes back, some six hours by the clock. She spends the night here */
 const CALLS = [{ id: 'morning', out: 7 }, { id: 'evening', in: 16.5 }], leaveAt = c => c.out * HOUR, SAIL = seq.leave[0] - seq.arrive[1];
 const NIGHT = [22, 6];
+/* TWO SISTERS, one from each shore every morning, each sleeping at the far berth. The one that came in last evening goes out this morning, and the other comes in tonight.
+   shipAt(day, 'out' | 'in') -> 'a' or 'b': on odd days the first ship leaves here and the second arrives, on even days the other way about */
+const HULL = { a: 'island_ferry', b: 'island_ferry_2' }, shipAt = (day, way) => ((((Math.floor(day) % 2) + 2) % 2 === 1) === (way === 'out')) ? 'a' : 'b';
 const loadOf = (day, k) => { const w = ((day % 7) + 7) % 7; return w === 5 ? 'full' : hash(day, k, 401) < .25 ? 'empty' : hash(day, k, 402) < .4 ? 'full' : 'half'; };
 const lane = s => OFF * L.ss(L.lengthOf(WAY.slice(0, 2)) + 491, L.lengthOf(WAY.slice(0, 2)) + 650, s);          // eased in after the loop
 function pose(s, out) { const p = L.along(WAY, clamp(s, 0, LEN)), e = .75, a = L.along(WAY, clamp(s - e, 0, LEN)), b = L.along(WAY, clamp(s + e, 0, LEN)), brg = s < 62 ? 270 : (Math.atan2(b.x - a.x, b.y - a.y) / RAD + 360) % 360, k = lane(s) * (out ? 1 : -1), r = brg * RAD; return { x: p.x + k * Math.cos(r), y: p.y - k * Math.sin(r), brg }; }
@@ -35,7 +38,7 @@ const goneAshore = (load, t) => { const o = ORDER[load]; return o.off.map((i, k)
 const WHO = ['sam_landry', 'lucie_landry', 'rose_macisaac', 'eileen_doiron', 'angus_gillis', 'theresa_gillis', 'dougie_macneil', 'odile_marchand', 'hubert', 'claudette_boudreau', 'lionel_cormier', 'alban_doucet'];
 const footLine = L.bend(T.FOOT, 2), footLen = L.lengthOf(footLine);
 function ferryAt(day, sec, tide = 0) {
-  const s0 = ((sec % DAY) + DAY) % DAY, hour = s0 / HOUR, out = { day, seconds: s0, hour, tide, here: false, phase: 'away', x: null, y: null, z: tide, heading: null, speed: 0, leading: null, picture_dy: 0, ramps: { bow: 0, stern: 0 }, span: { lip: T.spanAt(tide).lip + .25, down: false }, load: null, vehicles: [], walkers: [] };
+  const s0 = ((sec % DAY) + DAY) % DAY, hour = s0 / HOUR, out = { day, seconds: s0, hour, tide, here: false, phase: 'away', ship: null, hull: null, x: null, y: null, z: tide, heading: null, speed: 0, leading: null, picture_dy: 0, ramps: { bow: 0, stern: 0 }, span: { lip: T.spanAt(tide).lip + .25, down: false }, load: null, vehicles: [], walkers: [] };
   const lit = hour < 7 || hour > 18.5, atBerth = (ph) => { Object.assign(out, { here: true, phase: ph, x: WAY[0][0], y: WAY[0][1], heading: 90, picture_dy: -2.6 }); }, spanDown = (k) => { out.ramps.bow = k; out.span = { lip: T.spanAt(tide).lip + .25 * (1 - k), down: k >= 1 }; };
   /* which call is it */
   let c = null, t = 0; for (const [k, q] of CALLS.entries()) { if (q.out != null) { if (s0 < leaveAt(q) + PH.onFoot + PH.onCars + PH.clear + TOUT - (seq.onCars[1] - seq.onFoot[0])) { /* the first sailing: she lay here all night, loads and goes */ c = k; t = seq.leave[0] + (s0 - leaveAt(q)); break; } } else { const a = q.in * HOUR; if (s0 >= a) { c = k; t = s0 - a; break; } } }
@@ -49,6 +52,7 @@ function ferryAt(day, sec, tide = 0) {
       const nw = 3 + Math.floor(hash(day, c, 403) * 8), off = t < seq.onFoot[0], f0 = off ? seq.offFoot[0] : seq.onFoot[0], dur = off ? PH.offFoot + 24 : PH.onFoot + 22, w0 = footLen; for (let k = 0; k < nw; k++) { const q = (t - f0 - k * 1.3) * 3.4; if (q <= 0 && off) continue; if (q > 60 + (off ? 60 : 40)) continue; const along = off ? w0 - q : w0 - 72 + Math.max(0, q); if (along > w0 || along < 0) continue; const p = L.along(footLine, along), h = off ? (p.brg + 180) % 360 : p.brg; out.walkers.push({ who: WHO[(k + day * 3 + c * 5) % 12], x: p.x, y: p.y, h, z: p.x < 0 ? T.spanAt(tide).z(p.x) : 3.4, state: q <= 0 ? 'waiting' : 'walking' }); } }
     else if (t < seq.total) { const s = sOut(t - seq.leave[0]), p = pose(s, true); Object.assign(out, { here: true, phase: s < SLOW ? 'leaving' : s < 480 ? 'on the loop' : 'going out', x: p.x, y: p.y, heading: (p.brg + 180) % 360, speed: vOut(t - seq.leave[0]), leading: 'stern', load: loadOut, picture_dy: -2.6 * (1 - L.ss(0, 61, s)), s }); }
     for (const l of [out.vehicles, out.walkers]) for (const v of l) { v.x = +(v.x + T.HINGE[0]).toFixed(3); v.y = +(v.y + T.HINGE[1]).toFixed(3); v.h = +v.h.toFixed(2); } }
+  if (out.here) { out.ship = shipAt(day, c === CALLS.length - 1 ? 'in' : 'out'); out.hull = HULL[out.ship]; }
   if (!out.here) { out.span = { lip: T.spanAt(tide).lip + .25, down: false }; }
   out.lights = !out.here ? [] : [...(out.speed > 0 || /leaving|coming/.test(out.phase) ? (out.leading === 'bow' ? ['nav_port', 'nav_star', 'nav_stern', 'nav_mast'] : ['rev_port', 'rev_star', 'rev_stern', 'rev_mast']) : []), ...(lit ? ['car_deck_1', 'car_deck_2', 'car_deck_3', 'car_deck_4', 'lounge_1', 'lounge_2', 'lounge_3', 'lounge_4'] : []), ...(lit && /cars|walkers|span|lines/.test(out.phase) ? ['ramp_flood_1', 'ramp_flood_2'] : [])];
   return out; }
@@ -56,5 +60,5 @@ const ashoreHold = v => ({ x: T.SHIP.x + v.y, y: -v.x, h: 90 });
 /* where she is from a watcher: metres and compass bearing */
 const from = (p, x, y) => ({ distance: Math.hypot(p.x - x, p.y - y), bearing: (Math.atan2(p.x - x, p.y - y) / RAD + 360) % 360 });
 const TABLE = { DAY, HOUR, V, LEN, TOUT, TA, seq, PH, CALLS };
-module.exports = { ferryAt, from, TABLE, loadOf };
+module.exports = { ferryAt, from, TABLE, loadOf, shipAt, HULL };
 if (require.main === module) { const clock = s => { const m = Math.round(s / 75 * 60); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }; let last = ''; for (let s = 0; s < 1800; s += 1) { const f = ferryAt(+process.argv[2] || 1, s, 0); if (f.phase !== last) { console.log(clock(s), String(s).padStart(5), f.phase.padEnd(26), f.here ? `${f.x.toFixed(0)}, ${f.y.toFixed(0)}  ${f.speed.toFixed(1)} m/s ${f.leading || ''} ${f.load}` : ''); last = f.phase; } } console.log(JSON.stringify(TABLE.PH), 'berth to edge', LEN.toFixed(0), 'm in', TOUT.toFixed(0), 's'); }
