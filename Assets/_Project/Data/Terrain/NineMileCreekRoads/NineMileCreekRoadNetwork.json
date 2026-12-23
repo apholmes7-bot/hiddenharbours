@@ -403,7 +403,7 @@
    "id": "road.nmc_mill_road",
    "from": "roads[4]",
    "cls": "street",
-   "pri": 5,
+   "pri": 6,
    "w": 5,
    "pts": [
     [-177.3, 158],
@@ -417,7 +417,7 @@
    "id": "road.nmc_north_creek_lane",
    "from": "roads[5]",
    "cls": "street",
-   "pri": 5,
+   "pri": 6,
    "w": 4.2,
    "surf": "asphalt",
    "pts": [
@@ -436,7 +436,7 @@
    "id": "road.nmc_creek_lane_south",
    "from": "roads[6]",
    "cls": "street",
-   "pri": 5,
+   "pri": 6,
    "w": 4.2,
    "surf": "asphalt",
    "pts": [
@@ -4020,7 +4020,7 @@
    "from": "flares[87]",
    "on": "road.nmc_mill_road",
    "cls": "street",
-   "pri": 5,
+   "pri": 6,
    "w": 2.38,
    "for": [
     "access the plaza's apron out, by mill drive 1 and Mill Road to Route 91 northbound (AeroSemi+TrailerReefer53, ClassicSemi, ClassicSemi+TrailerFlatbed28, ClassicSemi+TrailerFlatbed53)"
@@ -4046,7 +4046,7 @@
    "from": "flares[88]",
    "on": "road.nmc_mill_road",
    "cls": "street",
-   "pri": 5,
+   "pri": 6,
    "w": 1,
    "for": [
     "junction drive.nmc_plaza_yard_out out onto road.nmc_mill_road reversed (ConvBox, Dually3500, HightopVan, Modern3500)"
@@ -4070,7 +4070,7 @@
    "from": "flares[89]",
    "on": "road.nmc_mill_road",
    "cls": "street",
-   "pri": 5,
+   "pri": 6,
    "w": 1,
    "for": [
     "access the plaza's apron in, from Route 91 southbound by Mill Road and mill drive 1 (ClassicSemi+TrailerFlatbed53)"
@@ -4086,7 +4086,7 @@
    "from": "flares[90]",
    "on": "road.nmc_mill_road",
    "cls": "street",
-   "pri": 5,
+   "pri": 6,
    "w": 1.165,
    "for": [
     "access the plaza's apron out, by mill drive 1 and Mill Road to Route 91 northbound (AeroSemi+TrailerReefer53, ClassicSemi+TrailerFlatbed53)"
@@ -4108,7 +4108,7 @@
    "from": "flares[91]",
    "on": "road.nmc_mill_road",
    "cls": "street",
-   "pri": 5,
+   "pri": 6,
    "w": 1.062,
    "for": [
     "junction drive.nmc_plaza_yard_out out onto road.nmc_mill_road reversed (ConvBox, Dually3500, HightopVan, Modern2500, Modern350, Modern3500)",
@@ -4127,7 +4127,7 @@
    "from": "flares[92]",
    "on": "road.nmc_north_creek_lane",
    "cls": "street",
-   "pri": 5,
+   "pri": 6,
    "w": 1.113,
    "surf": "asphalt",
    "for": [
@@ -4148,7 +4148,7 @@
    "from": "flares[93]",
    "on": "road.nmc_north_creek_lane",
    "cls": "street",
-   "pri": 5,
+   "pri": 6,
    "w": 1,
    "surf": "asphalt",
    "for": [
@@ -4172,7 +4172,7 @@
    "from": "flares[94]",
    "on": "road.nmc_north_creek_lane",
    "cls": "street",
-   "pri": 5,
+   "pri": 6,
    "w": 1,
    "surf": "asphalt",
    "for": [
@@ -4192,7 +4192,7 @@
    "from": "flares[95]",
    "on": "road.nmc_north_creek_lane",
    "cls": "street",
-   "pri": 5,
+   "pri": 6,
    "w": 1.033,
    "surf": "asphalt",
    "for": [
@@ -4218,7 +4218,7 @@
    "from": "flares[96]",
    "on": "road.nmc_north_creek_lane",
    "cls": "street",
-   "pri": 5,
+   "pri": 6,
    "w": 1,
    "surf": "asphalt",
    "for": [

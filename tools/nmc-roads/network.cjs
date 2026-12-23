@@ -187,9 +187,11 @@ function routeOf(RK, o, from, extra = {}) {
   r.from = from;
   r.cls = cls;
   // These public streets meet town kerbs at grade. Leave their original surface,
-  // width, verge and group intact. Equal priority suppresses the private-drive walk.
-  if (['road.nmc_north_creek_lane', 'road.nmc_creek_lane_south',
-       'road.nmc_mill_road', 'road.nmc_wharf_road'].includes(r.id)) r.pri = RK.CLASSES.town.pri;
+  // width, verge and group intact. Wharf already shares Route 91's group. On the
+  // other three, a tie would still let the town gutter draw across the carriage.
+  if (r.id === 'road.nmc_wharf_road') r.pri = RK.CLASSES.town.pri;
+  if (['road.nmc_north_creek_lane', 'road.nmc_creek_lane_south', 'road.nmc_mill_road'].includes(r.id))
+    r.pri = RK.CLASSES.town.pri + 1;
   r.w = +(extra.w || o.width || RK.CLASSES[cls].w);
   const surf = extra.surf !== undefined ? extra.surf : o.surface;
   if (surf) { if (!RK.SURF[surf]) throw new Error(`${o.id}: the kit has no surface ${surf}`); if (surf !== RK.CLASSES[cls].surf) r.surf = surf; }

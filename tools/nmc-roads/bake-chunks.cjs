@@ -106,9 +106,9 @@ const hex = (c) => '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
 function checkCarriageways(RK, net, routes, wx, wy) {
   const { W, N, groups, rid, role } = net;
   const roads = routes.map(r => r.id.startsWith('road.nmc_'));
-  const { kerb, walk } = RK.RI;
+  const { kerb, walk, gutter } = RK.RI;
   for (let i = 0; i < N; i++) {
-    if (role[i] !== kerb && role[i] !== walk) continue;
+    if (role[i] !== kerb && role[i] !== walk && role[i] !== gutter) continue;
     for (const g of groups) {
       if (g.E[i] <= 0 || !roads[g.R1[i]]) continue;
       const x = wx + (i % W + .5) / RK.PPM, y = wy - (Math.floor(i / W) + .5) / RK.PPM;
