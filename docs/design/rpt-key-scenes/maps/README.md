@@ -6,7 +6,7 @@ Drawn by `maps.cjs` from the plan. One map a scene, straight down, north up, 14 
 
 ![the trawler wharf](rpt_wharf.png)
 
-1. `prop.rpt_deck_wet_1`: the wet corner under the ice chute, at (-58.1, -108.0)
+1. `prop.rpt_deck_wet_1`: the wet corner under the ice chute, at (-59.0, -107.5)
 2. `prop.rpt_deck_scales_1`: slime and scales on the planks, at (-63.5, -111.9)
 3. `prop.rpt_gear_tubs_1`: insulated tubs, at (-65.5, -110.8)
 4. `prop.rpt_gear_boxes_1`: fish boxes in stacks, at (-67.6, -115.6)
@@ -14,7 +14,7 @@ Drawn by `maps.cjs` from the plan. One map a scene, straight down, north up, 14 
 6. `prop.rpt_gear_doors_1`: trawl doors leaning, with their chain, at (-66.2, -117.3)
 7. `prop.rpt_gear_warp_1`: warp on a drum stand, at (-67.7, -120.1)
 8. `prop.rpt_gear_fuel_1`: a fuel drum on its stand, at (-67.2, -122.2)
-9. `prop.rpt_gear_salt_1`: the salt bin, at (-66.9, -107.6)
+9. `prop.rpt_gear_salt_1`: the salt bin, at (-63.6, -109.4)
 10. `prop.rpt_gear_hose_1`: the wash-down hose, at (-58.6, -92.3)
 11. `prop.rpt_gear_pallets_1`: pallets, one of them broken, at (-68.9, -111.6)
 12. `prop.rpt_gear_bench_1`: a bench made of a plank, at (-59.0, -95.3)

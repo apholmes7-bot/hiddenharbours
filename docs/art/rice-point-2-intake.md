@@ -39,15 +39,15 @@ each the ground point is the same place on the building, only its pixel moved. A
 
 Footprints, doors, facings, colliders and rows did not change (`checks/check-look.cjs`, "place"), but for the two buildings below, the fuel pump and one net pile.
 
-**The gear store and the ice house are turned with the wharf** (the director's change of 12-23, to leave a vehicle room). Both keep their ground point and size and turn 27.9 degrees
-clockwise; the front, door and sign now look southwest and the east wall is seen as well. Rows carry `rpt.rotDeg` = -27.9; the pictures are already turned, so place them unturned.
-Between the ice house and the face there are now 3 m of deck all along (2.4 m to the bollards), where its corner left 1.8 m; between the two buildings 8.2 m, where it was 5.9 m
+**The gear store and the ice house are turned with the wharf** (the director's change of 12-23, to leave a vehicle room). Both keep their size and turn 27.9 degrees
+clockwise; the gear store keeps its ground point and the ice house stands 1 m further back from the face, at (24.5, -6.5) on the wharf's grid; the front, door and sign now look southwest and the east wall is seen as well. Rows carry `rpt.rotDeg` = -27.9; the pictures are already turned, so place them unturned.
+Between the ice house and the face there are now 4 m of deck all along (3.4 m to the bollards), where its corner left 1.8 m; between the two buildings 8.2 m, where it was 5.9 m
 (5.3 m past the bench). The game must take from the sidecars:
 
 - *Colliders*: turned rectangles, no longer square boxes. The doors and lamps moved with the walls (section 4 for the lamps).
 - *Sorting*: **one sort line does not work for a turned building.** Someone standing by the west part of the front would be drawn behind the wall. Each sidecar's `sort.southBoundary`
   gives the true foot line, west to east; cut the picture into upright strips (8 px does it, as `scenes.cjs` draws it) and sort each by that line.
-- *The chute* (`prop.rpt_ice_chute`) hangs from the turned wall: its row moved to (29, -6.5) on the wharf's grid and it runs straight out over the berth.
+- *The chute* (`prop.rpt_ice_chute`) hangs from the turned wall: its row moved to (28, -6.5) on the wharf's grid and it runs straight out over the berth.
 - *Moved out of the way*: four second-pass groups (trawl doors, tubs, hose, salt) and one first-pass net pile, `prop.rpt_head_net_pile`, 0.8 m.
 
 ## 3. New pictures
