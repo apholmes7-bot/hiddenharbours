@@ -10,6 +10,18 @@ An earlier choice kept today's big pot-deck animals, the laid lobster and rock c
 `CatchItem2_lobster`, `CatchItem2_crab` and `Crust2Held_lobster` from `sheets/`, with the rest. The cells, pivots and frame order are
 today's, so the slices stay as they are. Look at the deck in the game first thing: a lobster there is 13 pixels long and a green crab 5.
 
+## Decided: live crabs and lobsters can be picked up (2026-12-23)
+
+The answer to "only watched, or also picked up?" was "Picking up too". **The pictures are ready:** `Crust2Held_` and the mesh for the hand, `CatchItem2_` for
+laying it down, for all three. **The rules are not built, and are the game side's:**
+
+1. **One that is taken stays away.** `schedule` saves nothing, so by itself it would show the same animal again at once. Keep a small ledger of taken
+   animals, keyed by place and slot, and draw none that is in it: `ClamHoleLedger.cs` does this for dug clams. This adds to the save, so it needs the
+   save owner's yes. How long one stays away is his to say; we would try two days.
+2. **When it can be taken.** An animal leaves at 1.2 m, so with an arm shorter than that nobody ever catches one. We would allow the grab while it is rearing or
+   defending, and lower `leaveMetres` in `vectors/numbers.json` until a slow approach works and a rush does not. Not one that is dug in or under its stone.
+3. **Licence, size limit and nips** as for one from a pot: the same rules and the same gauge, or the pots lose their worth. Not ours to set.
+
 ## What the game side must do
 
 1. **Load the rigs in the order in the README** and bake from them. The shared bake (`tools/flat-tones/bake-catch-pictures.cjs`) refuses a changed
