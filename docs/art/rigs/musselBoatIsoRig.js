@@ -1084,7 +1084,7 @@
       { id: 'totes', action: 'stow', label: 'Mussel totes', prompt: 'Stow · take a tote', at: xyz([toteX, TOTES[1].y, DECK + TOTE.h * 2]), reach: on('deck', -0.95, TOTES[1].y), area: 'deck' },
       { id: 'hose', action: 'wash_down', label: 'Washdown hose', prompt: 'Wash down', at: xyz([REEL.x, HY0 - 0.13, REEL.z]), reach: on('deck', REEL.x, 0.55), area: 'deck' },
       { id: 'anchor', action: 'anchor', label: 'Anchor', prompt: 'Let go · weigh', at: xyz([0, POST.y, FDZ + POST.h]), reach: on('foredeck', 0, 3.75), area: 'foredeck' },
-      { id: 'locker', action: 'storage', label: 'Cuddy locker', prompt: 'Open the locker', at: xyz([0, (FHATCH.y0 + FHATCH.y1) / 2, FDZ + 0.08]), reach: on('foredeck', 0, 3.35), area: 'foredeck' },
+      { id: 'locker', action: 'storage', label: 'Cuddy locker', prompt: 'Open the locker', at: xyz([0, (FHATCH.y0 + FHATCH.y1) / 2, FDZ + 0.08]), reach: on('foredeck', -FHATCH.x-R, (FHATCH.y0+FHATCH.y1)/2), area: 'foredeck' },
       { id: 'seat_bench', action: 'enter_ride', label: 'Bench', prompt: 'Sit', at: xyz(benchSeat), reach: on('house', hx0 + 0.01, 2.10), area: 'house', waitsOn: ['sit'] },
     ];
     const cleats = CLEATS.map((c) => ({ id: c.id, type: 'cleat', pos: cleatPos(c), note: 'on the rail cap' }))

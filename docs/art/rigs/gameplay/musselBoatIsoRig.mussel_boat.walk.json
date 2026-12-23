@@ -5,7 +5,7 @@
  "hull": "mussel_boat",
  "label": "Mussel boat 34",
  "kind": "cabin",
- "derivedFromRigSha256": "1f124ab8f112899ce9bc40e911e84495da7565b034a02bd686ce6684a3eb9669",
+ "derivedFromRigSha256": "aacf3dac1526341694fd963e9d2d952436d10f7858e068829905579df9bc857b",
  "authoring": "Written by the rig: MusselBoatIso.byId('mussel_boat').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -1235,7 +1235,7 @@
     "z": 1.53
    },
    "reach": {
-    "x": 0,
+    "x": -0.58,
     "y": 3.35,
     "z": 1.45
    },
