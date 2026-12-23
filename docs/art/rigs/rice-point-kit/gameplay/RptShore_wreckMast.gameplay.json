@@ -1,0 +1,115 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptShore 1.0 (Rice Point group C, 12-05)",
+ "key": "RptShore_wreckMast",
+ "piece": "wreckMast",
+ "kit": "RptShore (rice-point-kit)",
+ "name": "Her mast on the sand",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_beached_trawler"
+ ],
+ "ids": [
+  "prop.rpt_wreck_mast_1"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptShore_wreckMast.png",
+  "w": 179,
+  "h": 56,
+  "pivotPx": [
+   98,
+   33
+  ],
+  "pivotUnity": [
+   0.547486,
+   0.410714
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": null
+ },
+ "sizeM": {
+  "e": 5.3,
+  "n": 1.7,
+  "h": 0.7
+ },
+ "bounds": {
+  "e": [
+   -3.056,
+   2.5
+  ],
+  "n": [
+   -1.077,
+   0.779
+  ],
+  "z": [
+   -0.05,
+   0.672
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": [
+  -2.5,
+  2.4,
+  -0.25,
+  0.45
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -2.5,
+     -0.25
+    ],
+    [
+     2.4,
+     -0.25
+    ],
+    [
+     2.4,
+     0.45
+    ],
+    [
+     -2.5,
+     0.45
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.25,
+  "pivotYOffsetUnits": -0.161,
+  "southBoundary": [
+   [
+    -2.5,
+    -0.25
+   ],
+   [
+    2.4,
+    -0.25
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}
