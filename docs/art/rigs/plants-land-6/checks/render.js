@@ -1,5 +1,5 @@
 'use strict';
-/* The proofs, drawn from source.   node checks/render.js <part> [<part> ...]      parts: audit gate lane year groups new
+/* The proofs, drawn from source.   node checks/render.js <part> [<part> ...]      parts: audit gate lane laneyear ground10 year groups new young
    Every sheet is at 1x; "-4x" is the same sheet with every pixel four times as big. */
 const path = require('path'), S = require('./scene.js'), { L, R, P, T, C, SKY, plant, tree, man, scene, laneScene, groundPx } = S, OUT = path.join(__dirname, '..', 'proofs');
 const SEASONS = R.SEASONS, WOODY = R.SPECIES.filter(s => s.habit === 'woody' && !s.added).map(s => s.key), REST = R.SPECIES.filter(s => s.habit !== 'woody' && !s.added).map(s => s.key), OLD36 = WOODY.concat(REST);
@@ -21,6 +21,7 @@ const PARTS = {
     for (const s of ['summer', 'autumn', 'winter']) save('2-gate-' + s + '-noon', pair(s, 'noon'), true); save('2-gate-summer-sunset', pair('summer', 'sunset')); save('2-gate-summer-night', pair('summer', 'night')); save('2-gate-autumn-night', pair('autumn', 'night')); save('2-gate-winter-sunset', pair('winter', 'sunset')); save('2-gate-autumn-sunset', pair('autumn', 'sunset')); save('2-gate-winter-night', pair('winter', 'night'));
   },
   lane() { for (const [n, w, s, k] of [['old-summer-noon', 'old', 'summer', 'noon'], ['new-summer-noon', 'new', 'summer', 'noon']]) save('3-lane-' + n, laneScene(w, s, k)); },
+  ground10() { if (!S.has10) throw new Error('ground pass 10 is not here; set GROUND10 to its groundRig10.js'); const g = 6, im = L.img(640, 400 * 3 + g * 2); ['summer', 'autumn', 'winter'].forEach((s, i) => L.blit(im, laneScene('new', s, 'noon', 10), 0, i * (400 + g))); save('3-lane-new-ground', im); },
   laneyear() { for (const s of ['spring', 'autumn', 'winter']) save('3-lane-new-' + s + '-noon', laneScene('new', s, 'noon')); for (const k of ['sunset', 'night']) save('3-lane-new-summer-' + k, laneScene('new', 'summer', k)); },
   year() { for (const s of SEASONS) { save('4-shrubs-' + s, shelf([MAN(), ...WOODY.flatMap(k => [P1(R, k, s, 0), P1(R, k, s, 2)])], { season: s, max: 620 }), s === 'summer'); save('5-flowers-grasses-' + s, shelf([MAN(), ...REST.flatMap(k => [P1(R, k, s, 0), P1(R, k, s, 1), P1(R, k, s, 2)])], { season: s, max: 480 }), s === 'summer'); } },
   groups() { for (const s of SEASONS) save('6-groups-' + s, shelf([MAN(), ...R.GROUPS.flatMap(g => [P1(R, g.key, s, 0), P1(R, g.key, s, 1)])], { season: s, max: 760 }), false); },

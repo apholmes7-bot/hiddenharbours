@@ -72,11 +72,20 @@ function scatter(o) {
     let X, Y, use = null; for (let go = 0; go < 12 && use == null; go++) { X = x + (rnd() - 0.5) * sx * (0.3 + go * 0.06); Y = y + (rnd() - 0.5) * sy * (0.3 + go * 0.06); const start = Math.floor(rnd() * looks.length); let bd = 1e9; if (o.careless) use = start; else for (let t = 0; t < looks.length; t++) { const c = (start + t) % looks.length; let near = 1e6; for (const p of put) if (p.c === c) near = Math.min(near, Math.hypot(p.X - X, p.Y - Y)); if (near >= gap && near < bd) { bd = near; use = c; } } } if (use == null) { put.skipped = (put.skipped || 0) + 1; continue; }
     put.push({ c: use, X, Y }); const q = looks[use].q, x0 = Math.round(X) - q.piv.x, y0 = Math.round(Y * R.SE) - q.piv.y; for (let i = 0; i < q.c.length; i++) if (q.c[i] >= 0) { const a = x0 + i % q.w, b = y0 + ((i / q.w) | 0); if (a >= 0 && b >= 0 && a < W && b < H) map[b * W + a] = 1; }
   }
-  let n = 0; for (const m of map) n += m; let close = 0; for (let i = 0; i < put.length; i++) for (let j = 0; j < i; j++) if (put[i].c === put[j].c && Math.hypot(put[i].X - put[j].X, put[i].Y - put[j].Y) < gap) close++; return { cover: n / map.length, close, pieces: put.length, skipped: put.skipped || 0 };
+  let n = 0; for (const m of map) n += m; let close = 0; for (let i = 0; i < put.length; i++) for (let j = 0; j < i; j++) if (put[i].c === put[j].c && Math.hypot(put[i].X - put[j].X, put[i].Y - put[j].Y) < gap) close++; return { map, W, H, cover: n / map.length, close, pieces: put.length, skipped: put.skipped || 0 };
+}
+/* how much of a field lies in clear patches: ovals a given number of metres wide on the ground with next to nothing standing in them */
+function clear(r, metres) {
+  const { W, H, map } = r, S = new Int32Array((W + 1) * (H + 1)), out = new Uint8Array(W * H), a = Math.round(metres * 16), b = Math.round(a * R.SE), hw = []; for (let y = -b; y <= b; y++) hw.push(Math.round(a * Math.sqrt(1 - (y / b) ** 2)));
+  for (let y = 0; y < H; y++) for (let x = 0, t = 0; x < W; x++) { t += map[y * W + x]; S[y * W + x] = t; }
+  let area = 0; for (const w of hw) area += 2 * w + 1; let n = 0; const run = (y, x0, x1) => S[y * W + x1] - (x0 > 0 ? S[y * W + x0 - 1] : 0);
+  for (let y = b; y < H - b; y += 2) for (let x = a; x < W - a; x += 2) { let t = 0; for (let j = -b; j <= b && t <= area * 0.06; j++) t += run(y + j, x - hw[j + b], x + hw[j + b]); if (t <= area * 0.06) for (let j = -b; j <= b; j++) out.fill(1, (y + j) * W + x - hw[j + b], (y + j) * W + x + hw[j + b] + 1); }
+  for (const o of out) n += o; return n / out.length;
 }
 function cover() {
   const judge = (r) => [r.cover < 0.9 ? 'covers only ' + (r.cover * 100).toFixed(0) + ' %' : '', r.close ? r.close + ' pairs of one look within 3 m' : ''].filter(Boolean), r = scatter({ sx: 58, sy: 25 });
-  const snow = (s) => { const v = 1 - scatter({ sx: 58, sy: 25, season: s }).cover; return [v, v < 0.5 ? ['only ' + (v * 100).toFixed(0) + ' % open snow'] : []]; }, win = snow('winter'); check('winter: at least half of the same field is open snow', win[1], (win[0] * 100).toFixed(0) + ' % open'); breaks('grass left standing as in autumn', snow('autumn')[1]);
+  const snow = (s) => { const f = scatter({ sx: 58, sy: 25, season: s }), v = 1 - f.cover, c = clear(f, 1); return [v, c, [v < 0.65 ? 'only ' + (v * 100).toFixed(0) + ' % open snow' : '', c < 0.15 ? 'clear patches a metre wide make up only ' + (c * 100).toFixed(0) + ' %' : ''].filter(Boolean)]; }, win = snow('winter');
+  check('winter: two thirds of the same field is open snow, some of it in clear patches a metre wide', win[2], (win[0] * 100).toFixed(0) + ' % open, ' + (win[1] * 100).toFixed(0) + ' % in clear patches'); breaks('grass left standing as in autumn', snow('autumn')[2]);
   check('cover: short meadow over 20 x 20 m', judge(r), (r.cover * 100).toFixed(1) + ' % covered with ' + r.pieces + ' pieces, ' + r.skipped + ' places left empty by the 3 m rule'); breaks('half the pieces', judge(scatter({ sx: 116, sy: 25 }))); breaks('looks picked without the 3 m rule', judge(scatter({ sx: 58, sy: 25, careless: true })));
 }
 const MB = (sp) => sp.pages.reduce((s, p) => s + p.w * p.h * 11, 0) / 1e6, TODAY = ['LowbushBlueberry', 'SheepLaurel'];

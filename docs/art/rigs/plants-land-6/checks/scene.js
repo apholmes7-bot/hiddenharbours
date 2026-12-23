@@ -6,6 +6,9 @@ const ROOT = path.join(__dirname, '..', '..', '..', '..', '..'), run = (f) => (0
 const RIGS = 'docs/art/rigs/', TD = RIGS + 'terrain/pass9/';
 for (const f of ['treeIsoRig4.js', 'treeMaps4.js', 'treeIsoRig6.js', 'plants/plantIsoRig5.js', 'character/rig12/Art/characterIsoRig12.js', 'character/rig12/Art/characterIsoRig12.poses.js']) run(RIGS + f);
 for (const f of ['lib/pixelLanguage.js', 'lib/pxKit.js', 'lib/pxKit2.js', 'lib/weatherSky.js', 'lib/terrainLight4.js', 'lib/pxKit8.js', 'terrainLight5.js', 'terrainLight6.js']) run(TD + f);
+/* the ground of pass 10 comes from its own kit; it is read, never copied here.  Until that kit is in the repository beside this one,
+   name its file:   GROUND10=/path/to/groundRig10.js node checks/render.js ground10 */
+const G10F = process.env.GROUND10 || path.join(ROOT, RIGS, 'ground-10', 'groundRig10.js'), has10 = fs.existsSync(G10F); if (has10) (0, eval)(fs.readFileSync(G10F, 'utf8'));
 run(RIGS + 'weatherSky.js'); run(RIGS + 'plants-land-6/landPlantRig6.js');
 const R = LandPlantRig6, P = PlantRig5, T = TreeRig6, C = CharacterIso12, WS = WeatherSky, TL = TerrainLight6;
 const SKY = { noon: WS.at({ time: 11.5 }), afternoon: WS.at({ time: 14 }), sunset: WS.at({ time: 19.2 }), night: WS.at({ time: 22.75 }) };
@@ -14,11 +17,14 @@ const rng = (a) => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>>
 // ---- the ground: the terrain kit's tiles, tinted for autumn, white in winter ----------------------------------
 const GB = {}, LIT = {};
 const tile = (key, step, id) => LIT[key + step + id] || (LIT[key + step + id] = TL.relight(GB[key + step] || (GB[key + step] = (() => { const b = PxKit8.build(key, step, { pass: 8 }); return TL.gbuf(b.tile, { relief: b.relief }); })()), SKY[id]));
+const tile10 = (step, v, season, id) => { const q = ['g10', step, v, season, id].join(); return LIT[q] || (LIT[q] = (() => { const G = globalThis.GroundRig10, b = G.build('grass', step, { variant: v }); b.tile.pals = b.roles.map(r => G.ramp(r, season).map(PxLang.h2r)); return TL.relight(TL.gbuf(b.tile, { relief: b.relief, cls: b.roles.map(r => G.ROLES[r][0]) }), SKY[id]); })()); };
+/* one pixel of the ground.  A key 'grass10' is the wild grass of ground pass 10, in its own colours for the season */
 function groundPx(key, step, id, season, x, y) {
-  const g = tile(key, step, id), i = ((y & 255) * 256 + (x & 255)) * 4, c = [g[i], g[i + 1], g[i + 2]], bare = key === 'dirt' || key === 'path', l = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2], s = SKY[id];
-  if (season === 'autumn' && !bare) return [l * 1.10 + 6, l, l * 0.60]; if (season !== 'winter') return c;
-  const m = Math.min(1, 0.30 + 0.52 * s.sunI + 0.30 * s.skyI) * (bare ? 0.92 : 1); return [(214 + l * 0.16) * m, (224 + l * 0.14) * m, (232 + l * 0.12) * m + 8 * (1 - m)];
+  if (key === 'grass10') { const g = tile10(step, ((x >> 8) + 2 * (y >> 8)) % 3, season, id), i = ((y & 255) * 256 + (x & 255)) * 4; if (season !== 'winter') return [g[i], g[i + 1], g[i + 2]]; return snowed(0.3 * g[i] + 0.59 * g[i + 1] + 0.11 * g[i + 2], false, id); }
+  const g = tile(key, step, id), i = ((y & 255) * 256 + (x & 255)) * 4, c = [g[i], g[i + 1], g[i + 2]], bare = key === 'dirt' || key === 'path', l = 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];
+  if (season === 'autumn' && !bare) return [l * 1.10 + 6, l, l * 0.60]; return season === 'winter' ? snowed(l, bare, id) : c;
 }
+function snowed(l, bare, id) { const s = SKY[id], m = Math.min(1, 0.30 + 0.52 * s.sunI + 0.30 * s.skyI) * (bare ? 0.92 : 1); return [(214 + l * 0.16) * m, (224 + l * 0.14) * m, (232 + l * 0.12) * m + 8 * (1 - m)]; }
 function scene(o) {
   const im = L.img(o.w, o.h), sh = new Uint8Array(o.w * o.h), sky = SKY[o.sky];
   for (let y = 0; y < o.h; y++) for (let x = 0; x < o.w; x++) { const [k, st] = o.mat(x, y), c = groundPx(k, st, o.sky, o.season, x, y), d = (y * o.w + x) * 4; im.rgba[d] = c[0]; im.rgba[d + 1] = c[1]; im.rgba[d + 2] = c[2]; im.rgba[d + 3] = 255; }
@@ -60,13 +66,13 @@ function spots() {
 }
 /* rig 5.1 on the same spots: a group spot gets that species' singles at the game's spacing, a grass spot now and then a tuft
    (most tufts were taken out of the game) */
-function laneScene(which, season, sky) {
+function laneScene(which, season, sky, ground) {
   const r = rng(7), snow = season === 'winter' ? 0.35 : 0, items = [tree('WhiteBirch', 520, 196, season, 1), man(300, Math.round(lane(300) + 4), 4), man(Math.round(pathX(236)), 236, 0), man(588, 168, 4)];
   for (const s of spots()) {
     if (which === 'new') { items.push(plant(R, s.g, s.x, s.y, { season, variant: s.v }, snow, toneAt(s.x, s.y))); continue; }
     const main = s.g.split('.')[0], w = R.groupByKey[s.g].w[s.v] * 32, one = (x, y, v) => items.push(plant(P, main, x, y, { season, stage: 'mature', variant: v % 4 }, snow, toneAt(x, y)));
     if (isGrass(s.g)) { if (r() < 0.13) one(s.x, s.y, s.v); continue; } const n = Math.max(2, Math.round(w / P.byKey[main].w / 1.25)); for (let j = 0; j < n; j++) one(s.x + ((j + 0.5) / n - 0.5) * w + (r() - 0.5) * 6, s.y - r() * 14, s.v + j);
   }
-  return scene({ w: W, h: H, sky, season, mat: (x, y) => onLane(x, y) ? ['dirt', 1] : onPath(x, y) ? ['path', 1] : ['grass', 1], items });
+  return scene({ w: W, h: H, sky, season, mat: (x, y) => onLane(x, y) ? ['dirt', 1] : onPath(x, y) ? ['path', 1] : ground === 10 ? ['grass10', onLane(x, y, 7) || onPath(x, y, 9) ? 0 : nz(x / 70 + 3, y / 46 + 8, 21) < 0.36 ? 2 : 1] : ['grass', 1], items });
 }
-module.exports = { toneAt, nz, L, R, P, T, C, SKY, rng, scene, plant, tree, man, laneScene, groundPx, ROOT };
+module.exports = { has10, toneAt, nz, L, R, P, T, C, SKY, rng, scene, plant, tree, man, laneScene, groundPx, ROOT };
