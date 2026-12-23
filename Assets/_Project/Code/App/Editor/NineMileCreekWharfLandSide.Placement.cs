@@ -152,6 +152,7 @@ namespace HiddenHarbours.App.Editor
             var children = new List<long>();
             var material = new EditorKeySceneAssets().SpriteMaterial;
             var buildings = NmcWharfBuildingBakeMenu.Load();
+            var sheds = NmcTownLayer.Wharf.pieces.Where(p => p.role == "building").ToDictionary(p => p.id);
             var ground = NineMileCreekGround.Load();
             // The eleven rows that waited for the fuel stop kit (H9) are placed here too, so a re-run keeps them.
             foreach (KeyScenePiece row in PlacementRows().Concat(FuelStopWharfRows()))
@@ -237,7 +238,12 @@ namespace HiddenHarbours.App.Editor
                     {
                         var entry = buildings.buildings.Single(b => b.key == row.Id);
                         string spriteName = VillageBuildingKit.SpriteNameFor(entry.key, SetPieceDef.FrameForRigDir(row.Dir));
-                        sprite = SpriteAsset(AssetDatabase.LoadAllAssetsAtPath(NmcWharfBuildingBakeMenu.Folder + "/" + entry.sheet)
+                        if (sheds.TryGetValue(row.Id, out var shed))
+                        {
+                            if (row.Dir != shed.dir || row.Dir != 4) throw new Refusal(row.Id + ": no single-facing art for this heading.");
+                            sprite = SpriteAsset(NmcTownLayer.Load(shed.picture));
+                        }
+                        else sprite = SpriteAsset(AssetDatabase.LoadAllAssetsAtPath(NmcWharfBuildingBakeMenu.Folder + "/" + entry.sheet)
                             .OfType<Sprite>().Single(s => s.name == spriteName));
                         float x = entry.footprintWidthMetres * 0.5f, y = entry.footprintLengthMetres * 0.5f;
                         Vector2[] points = { new Vector2(-x,-y), new Vector2(x,-y), new Vector2(x,y), new Vector2(-x,y) };

@@ -81,6 +81,7 @@ namespace HiddenHarbours.App.Editor
 
         public static IEnumerable<Piece> Furniture()
         {
+            foreach (var p in Read<Plan>("plan/town-extras").pieces) yield return p;
             foreach (var p in Street.pieces)
                 if (p.role == "thing" || p.role == "wall") yield return p;
         }
@@ -99,7 +100,8 @@ namespace HiddenHarbours.App.Editor
             {
                 long go = Id(p.id), t = Id(p.id + "/tr"), r = Id(p.id + "/sprite");
                 children.Add(t);
-                var components = new List<long> { t, r };
+                var components = new List<long> { t };
+                if (p.picture != null) components.Add(r);
                 if (p.blocks)
                 {
                     long wall = Id(p.id + "/wall");
@@ -112,7 +114,7 @@ namespace HiddenHarbours.App.Editor
                     SortingBands.DecorBase, SortingBands.OrdersPerMetre, SortingBands.DecorFloor, SortingBands.DecorCeiling);
                 docs.Add((p.id, W.GameObjectYaml(go, p.id, components)));
                 docs.Add((p.id + "/tr", W.TransformYaml(t, go, p.At + Vector2.up * (p.hookZ * IsoGround.HeightScale), Array.Empty<long>(), tr)));
-                docs.Add((p.id + "/sprite", W.SpriteRendererYaml(r, go, material, W.SpriteAsset(Load(p.picture)), order)));
+                if (p.picture != null) docs.Add((p.id + "/sprite", W.SpriteRendererYaml(r, go, material, W.SpriteAsset(Load(p.picture)), order)));
                 if (p.season != "always")
                 {
                     fields.Add("  - Target: {fileID: " + go + "}");
@@ -130,6 +132,9 @@ namespace HiddenHarbours.App.Editor
         {
             var scene = SceneYaml.Parse(text);
             scene = K.PlaceScene(scene, NineMileCreekMainStreet.PlanStreet(), NineMileCreekMainStreet.Step).Apply(scene);
+            scene = W.PlaceRows(scene).Apply(scene);
+            var glass = NineMileCreekWharfWarmGlass.PlanGlass(scene);
+            scene = NineMileCreekWharfWarmGlass.Place(scene, glass).Apply(scene);
             return Place(scene).Apply(scene).Render();
         }
 
