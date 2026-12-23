@@ -1,0 +1,4587 @@
+{
+ "schema": "hidden-harbours/nsc-ground-plan@1",
+ "id": "terrain_plan.nsc",
+ "name": "New Scotland, the ground",
+ "status": "proposed; no game file reads it yet",
+ "date": "2026-12-23",
+ "brief": "New Scotland, a whole new region: art and plan",
+ "units": {
+  "position": "New Scotland's own region metres: centre (0, 0), 960 x 560 m (x -480..480, y -280..280); x east, y north, both ground metres. No edge is shared with any region.",
+  "world": "on the map a metre is 32 px both ways; inside a picture depth is squashed to 0.643 and height to 0.766 (ADR 0042). A lot's footprint here is its place on the map: width by depth x 0.643.",
+  "height": "metres about mean sea level; spring low -2.20, mean 0, spring high +2.20",
+  "texture": "texel (col, row) from the top-left centred at x = -480 + (col + 0.5) / 2, y = 280 - (row + 0.5) / 2; height = -24 + 48 x code / 65535",
+  "faces": "quay, dock, wall and bluff faces are true steps; a face covers height x 0.766 metres of map south of its top, and those strips are kept free"
+ },
+ "tide": {
+  "mean": 0,
+  "amplitude": 2.2,
+  "levels": {
+   "spring_low": -2.2,
+   "neap_low": -0.99,
+   "mean": 0,
+   "neap_high": 0.99,
+   "spring_high": 2.2
+  },
+  "rule": "as everywhere",
+  "dock": {
+   "floor": -5.8,
+   "keel_blocks": 2.3,
+   "packet_draught": 5,
+   "needs_tide": 1.5,
+   "says": "floor -5.8 + blocks 2.3 + draught 5.0 = +1.5: she clears the blocks only while the tide stands above +1.5, near the top of the big tides (neap high is +0.99)"
+  }
+ },
+ "region": {
+  "id": "region.new_scotland",
+  "name": "New Scotland",
+  "centre": [
+   0,
+   0
+  ],
+  "size": [
+   960,
+   560
+  ],
+  "texels": [
+   1920,
+   1120
+  ],
+  "perMetre": 2,
+  "range": [
+   -24,
+   24
+  ],
+  "neighbours": "none yet; the strait, when it is drawn, meets the west edge at -20.0"
+ },
+ "coast": {
+  "line": [
+   [
+    -358,
+    300
+   ],
+   [
+    -358,
+    88
+   ],
+   [
+    -300,
+    88
+   ],
+   [
+    -297,
+    104
+   ],
+   [
+    -291,
+    118
+   ],
+   [
+    -290,
+    142
+   ],
+   [
+    -214,
+    142
+   ],
+   [
+    -212,
+    118
+   ],
+   [
+    -215,
+    96
+   ],
+   [
+    -209,
+    76
+   ],
+   [
+    -190,
+    71
+   ],
+   [
+    -168,
+    76
+   ],
+   [
+    -140,
+    73
+   ],
+   [
+    -112,
+    77
+   ],
+   [
+    -86,
+    72
+   ],
+   [
+    -60,
+    74
+   ],
+   [
+    -60,
+    5
+   ],
+   [
+    85,
+    5
+   ],
+   [
+    85,
+    0
+   ],
+   [
+    340,
+    0
+   ],
+   [
+    340,
+    -60
+   ],
+   [
+    441,
+    -60
+   ],
+   [
+    462,
+    -66
+   ],
+   [
+    473,
+    -92
+   ],
+   [
+    470,
+    -132
+   ],
+   [
+    444,
+    -160
+   ],
+   [
+    404,
+    -176
+   ],
+   [
+    352,
+    -186
+   ],
+   [
+    304,
+    -201
+   ],
+   [
+    252,
+    -224
+   ],
+   [
+    206,
+    -252
+   ],
+   [
+    168,
+    -300
+   ],
+   [
+    520,
+    -300
+   ],
+   [
+    520,
+    300
+   ]
+  ],
+  "steep_to": [
+   [
+    0,
+    0
+   ],
+   [
+    3,
+    -1.6
+   ],
+   [
+    7,
+    -3.6
+   ],
+   [
+    13,
+    -6.4
+   ],
+   [
+    22,
+    -10
+   ],
+   [
+    36,
+    -13
+   ],
+   [
+    60,
+    -15.5
+   ],
+   [
+    95,
+    -18.2
+   ],
+   [
+    130,
+    -20
+   ],
+   [
+    9999,
+    -20
+   ]
+  ],
+  "headland": {
+   "poly": [
+    [
+     -358,
+     300
+    ],
+    [
+     -358,
+     88
+    ],
+    [
+     -300,
+     88
+    ],
+    [
+     -300,
+     128
+    ],
+    [
+     -304,
+     170
+    ],
+    [
+     -296,
+     215
+    ],
+    [
+     -300,
+     300
+    ]
+   ],
+   "top": 12,
+   "cliffs": [
+    [
+     [
+      -358,
+      88
+     ],
+     [
+      -300,
+      88
+     ]
+    ],
+    [
+     [
+      -358,
+      300
+     ],
+     [
+      -358,
+      88
+     ]
+    ]
+   ]
+  },
+  "benches": [
+   {
+    "id": "terrace.nsc_lower",
+    "poly": [
+     [
+      -54,
+      146
+     ],
+     [
+      104,
+      146
+     ],
+     [
+      104,
+      196
+     ],
+     [
+      -54,
+      196
+     ]
+    ],
+    "z": 9,
+    "foot": 4,
+    "wall": [
+     [
+      -54,
+      146
+     ],
+     [
+      104,
+      146
+     ]
+    ]
+   },
+   {
+    "id": "terrace.nsc_upper",
+    "poly": [
+     [
+      -54,
+      196
+     ],
+     [
+      104,
+      196
+     ],
+     [
+      104,
+      242
+     ],
+     [
+      -54,
+      242
+     ]
+    ],
+    "z": 14,
+    "foot": 9,
+    "wall": [
+     [
+      -54,
+      196
+     ],
+     [
+      104,
+      196
+     ]
+    ]
+   },
+   {
+    "id": "court.nsc_street_head",
+    "poly": [
+     [
+      18,
+      228
+     ],
+     [
+      62,
+      228
+     ],
+     [
+      62,
+      256
+     ],
+     [
+      18,
+      256
+     ]
+    ],
+    "z": 16,
+    "foot": 14.5,
+    "wall": [
+     [
+      18,
+      228
+     ],
+     [
+      62,
+      228
+     ]
+    ]
+   },
+   {
+    "id": "shelf.nsc_step_1w",
+    "shelf": 1,
+    "poly": [
+     [
+      21,
+      126
+     ],
+     [
+      36,
+      126
+     ],
+     [
+      36,
+      146
+     ],
+     [
+      21,
+      146
+     ]
+    ],
+    "z": 7,
+    "foot": 4,
+    "wall": [
+     [
+      21,
+      126
+     ],
+     [
+      36,
+      126
+     ]
+    ]
+   },
+   {
+    "id": "shelf.nsc_step_1e",
+    "shelf": 1,
+    "poly": [
+     [
+      44,
+      126
+     ],
+     [
+      60,
+      126
+     ],
+     [
+      60,
+      146
+     ],
+     [
+      44,
+      146
+     ]
+    ],
+    "z": 7,
+    "foot": 4,
+    "wall": [
+     [
+      44,
+      126
+     ],
+     [
+      60,
+      126
+     ]
+    ]
+   },
+   {
+    "id": "shelf.nsc_step_2w",
+    "shelf": 1,
+    "poly": [
+     [
+      21,
+      176
+     ],
+     [
+      36,
+      176
+     ],
+     [
+      36,
+      196
+     ],
+     [
+      21,
+      196
+     ]
+    ],
+    "z": 12,
+    "foot": 9,
+    "wall": [
+     [
+      21,
+      176
+     ],
+     [
+      36,
+      176
+     ]
+    ]
+   },
+   {
+    "id": "shelf.nsc_step_2e",
+    "shelf": 1,
+    "poly": [
+     [
+      44,
+      176
+     ],
+     [
+      60,
+      176
+     ],
+     [
+      60,
+      196
+     ],
+     [
+      44,
+      196
+     ]
+    ],
+    "z": 12,
+    "foot": 9,
+    "wall": [
+     [
+      44,
+      176
+     ],
+     [
+      60,
+      176
+     ]
+    ]
+   },
+   {
+    "id": "shelf.nsc_market",
+    "poly": [
+     [
+      106,
+      108
+     ],
+     [
+      156,
+      108
+     ],
+     [
+      156,
+      140
+     ],
+     [
+      106,
+      140
+     ]
+    ],
+    "z": 4.4
+   },
+   {
+    "id": "shelf.nsc_rope",
+    "poly": [
+     [
+      208,
+      142
+     ],
+     [
+      292,
+      142
+     ],
+     [
+      292,
+      164
+     ],
+     [
+      208,
+      164
+     ]
+    ],
+    "z": 6,
+    "wall": [
+     [
+      208,
+      142
+     ],
+     [
+      292,
+      142
+     ]
+    ],
+    "foot": 4.5
+   }
+  ],
+  "bluffs": [
+   {
+    "id": "bluff.nsc_shore_road",
+    "line": [
+     [
+      -196,
+      118
+     ],
+     [
+      -168,
+      121
+     ],
+     [
+      -132,
+      117
+     ],
+     [
+      -100,
+      121
+     ],
+     [
+      -66,
+      118
+     ]
+    ],
+    "foot": 4.6,
+    "top": 9.1
+   },
+   {
+    "id": "bluff.nsc_hill",
+    "line": [
+     [
+      118,
+      226
+     ],
+     [
+      140,
+      229
+     ],
+     [
+      168,
+      227
+     ],
+     [
+      186,
+      231
+     ]
+    ],
+    "foot": 13.5,
+    "top": 18.5
+   },
+   {
+    "id": "bluff.nsc_rope",
+    "line": [
+     [
+      204,
+      176
+     ],
+     [
+      232,
+      179
+     ],
+     [
+      262,
+      176
+     ],
+     [
+      300,
+      180
+     ]
+    ],
+    "foot": 6.4,
+    "top": 10.4
+   },
+   {
+    "id": "bluff.nsc_east",
+    "line": [
+     [
+      338,
+      126
+     ],
+     [
+      372,
+      122
+     ],
+     [
+      404,
+      126
+     ]
+    ],
+    "foot": 5.4,
+    "top": 9.4
+   }
+  ],
+  "walls": [
+   {
+    "id": "wall.nsc_landing_west",
+    "a": [
+     -60,
+     74
+    ],
+    "b": [
+     -60,
+     5
+    ],
+    "top": 3.4
+   },
+   {
+    "id": "wall.nsc_landing_south",
+    "a": [
+     -60,
+     5
+    ],
+    "b": [
+     85,
+     5
+    ],
+    "top": 3.4
+   },
+   {
+    "id": "wall.nsc_quay_step",
+    "a": [
+     85,
+     5
+    ],
+    "b": [
+     85,
+     0
+    ],
+    "top": 3.4
+   },
+   {
+    "id": "wall.nsc_cargo_quay",
+    "a": [
+     85,
+     0
+    ],
+    "b": [
+     340,
+     0
+    ],
+    "top": 3.4
+   },
+   {
+    "id": "wall.nsc_yard_west",
+    "a": [
+     340,
+     0
+    ],
+    "b": [
+     340,
+     -60
+    ],
+    "top": 3.4
+   },
+   {
+    "id": "wall.nsc_yard_south",
+    "a": [
+     340,
+     -60
+    ],
+    "b": [
+     441,
+     -60
+    ],
+    "top": 3.4
+   },
+   {
+    "id": "wall.nsc_cove_wharf",
+    "a": [
+     -290,
+     142
+    ],
+    "b": [
+     -214,
+     142
+    ],
+    "top": 3.4
+   }
+  ],
+  "breakwater": {
+   "id": "breakwater.nsc",
+   "pts": [
+    [
+     -352,
+     88
+    ],
+    [
+     -351,
+     50
+    ],
+    [
+     -348,
+     14
+    ],
+    [
+     -345,
+     -18
+    ]
+   ],
+   "crest": 4.5,
+   "half": 3,
+   "side": 1.35,
+   "what": "granite armour; its head carries a light; closed in a blow"
+  },
+  "ledges": {
+   "id": "shoal.nsc_ledges",
+   "at": [
+    -330,
+    -190
+   ],
+   "across": 40,
+   "top": -1,
+   "what": "awash at half tide, hidden at high: the teeth",
+   "buoy": [
+    -326,
+    -158
+   ]
+  },
+  "lookout": {
+   "id": "lookout.nsc_whales",
+   "at": [
+    -357,
+    160
+   ],
+   "rail": [
+    [
+     -356.6,
+     152
+    ],
+    [
+     -356.6,
+     168
+    ]
+   ],
+   "window": [
+    25,
+    14
+   ]
+  }
+ },
+ "water": {
+  "fairway": {
+   "y": [
+    -125,
+    -55
+   ],
+   "x": [
+    -480,
+    -70
+   ],
+   "bed": -10.4
+  },
+  "circle": {
+   "at": [
+    40,
+    -135
+   ],
+   "r": 110,
+   "bed": -10.4
+  },
+  "dredges": [
+   {
+    "id": "dredge.nsc_ferry_pocket",
+    "poly": [
+     [
+      -196,
+      27
+     ],
+     [
+      -60,
+      27
+     ],
+     [
+      -60,
+      53
+     ],
+     [
+      -196,
+      53
+     ]
+    ],
+    "bed": -10.4
+   },
+   {
+    "id": "dredge.nsc_quay_berth",
+    "poly": [
+     [
+      85,
+      -40
+     ],
+     [
+      340,
+      -40
+     ],
+     [
+      340,
+      0
+     ],
+     [
+      85,
+      0
+     ]
+    ],
+    "bed": -10.4
+   },
+   {
+    "id": "dredge.nsc_quay_way",
+    "poly": [
+     [
+      60,
+      -150
+     ],
+     [
+      180,
+      -110
+     ],
+     [
+      336,
+      -52
+     ],
+     [
+      336,
+      -30
+     ],
+     [
+      85,
+      -20
+     ],
+     [
+      40,
+      -60
+     ]
+    ],
+    "bed": -10.4
+   },
+   {
+    "id": "dredge.nsc_dock_way",
+    "poly": [
+     [
+      250,
+      -80
+     ],
+     [
+      340,
+      -52
+     ],
+     [
+      340,
+      -22
+     ],
+     [
+      250,
+      -10
+     ]
+    ],
+    "bed": -10.4
+   },
+   {
+    "id": "dredge.nsc_cove",
+    "poly": [
+     [
+      -284,
+      60
+     ],
+     [
+      -221,
+      60
+     ],
+     [
+      -221,
+      137
+     ],
+     [
+      -284,
+      137
+     ]
+    ],
+    "bed": -5.2,
+    "side": 1.6
+   }
+  ],
+  "ponds": [
+   {
+    "id": "pond.nsc_heath",
+    "c": [
+     -128,
+     206
+    ],
+    "r": [
+     22,
+     13
+    ],
+    "surface": 9.8,
+    "bed": 8.4
+   },
+   {
+    "id": "pond.nsc_east",
+    "c": [
+     390,
+     196
+    ],
+    "r": [
+     18,
+     11
+    ],
+    "surface": 8.6,
+    "bed": 7.3
+   }
+  ],
+  "streams": [
+   {
+    "id": "stream.nsc_brook",
+    "pts": [
+     [
+      400,
+      188
+     ],
+     [
+      420,
+      160
+     ],
+     [
+      436,
+      124
+     ],
+     [
+      444,
+      92
+     ],
+     [
+      447,
+      60
+     ],
+     [
+      452,
+      20
+     ],
+     [
+      456,
+      -24
+     ],
+     [
+      458,
+      -62
+     ]
+    ],
+    "z": [
+     8.5,
+     7.4,
+     6,
+     4.6,
+     3.9,
+     3.2,
+     2.6,
+     1.4
+    ],
+    "half": 1.6,
+    "sea": [
+     [
+      458,
+      -62
+     ],
+     [
+      446,
+      -88
+     ],
+     [
+      420,
+      -104
+     ],
+     [
+      396,
+      -112
+     ]
+    ]
+   }
+  ],
+  "leading": [
+   {
+    "id": "mark.nsc_lead_front",
+    "at": [
+     395,
+     -90
+    ],
+    "h": 9
+   },
+   {
+    "id": "mark.nsc_lead_rear",
+    "at": [
+     455,
+     -90
+    ],
+    "h": 14
+   }
+  ],
+  "light": {
+   "id": "light.nsc",
+   "at": [
+    -338,
+    130
+   ],
+   "h": 17,
+   "flash": "two white flashes every ten seconds (proposed): her own, not used by any other light"
+  }
+ },
+ "ferry": {
+  "id": "berth.nsc_ferry",
+  "hull": {
+   "x": [
+    -158,
+    -100
+   ],
+   "y": 40,
+   "length": 58,
+   "overRamps": 64.34,
+   "beam": 15
+  },
+  "way": [
+   [
+    -480,
+    -90
+   ],
+   [
+    -377.35,
+    -90
+   ],
+   [
+    -369.775,
+    -89.713
+   ],
+   [
+    -362.243,
+    -88.852
+   ],
+   [
+    -354.798,
+    -87.424
+   ],
+   [
+    -347.482,
+    -85.435
+   ],
+   [
+    -340.338,
+    -82.899
+   ],
+   [
+    -333.407,
+    -79.828
+   ],
+   [
+    -326.729,
+    -76.241
+   ],
+   [
+    -320.341,
+    -72.158
+   ],
+   [
+    -314.281,
+    -67.604
+   ],
+   [
+    -308.584,
+    -62.603
+   ],
+   [
+    -303.281,
+    -57.185
+   ],
+   [
+    -298.405,
+    -51.381
+   ],
+   [
+    -293.982,
+    -45.224
+   ],
+   [
+    -290.038,
+    -38.75
+   ],
+   [
+    -286.596,
+    -31.996
+   ],
+   [
+    -283.675,
+    -25
+   ],
+   [
+    -280.754,
+    -18.004
+   ],
+   [
+    -277.312,
+    -11.25
+   ],
+   [
+    -273.368,
+    -4.776
+   ],
+   [
+    -268.945,
+    1.381
+   ],
+   [
+    -264.069,
+    7.185
+   ],
+   [
+    -258.766,
+    12.603
+   ],
+   [
+    -253.069,
+    17.604
+   ],
+   [
+    -247.009,
+    22.158
+   ],
+   [
+    -240.621,
+    26.241
+   ],
+   [
+    -233.943,
+    29.828
+   ],
+   [
+    -227.012,
+    32.899
+   ],
+   [
+    -219.868,
+    35.435
+   ],
+   [
+    -212.552,
+    37.424
+   ],
+   [
+    -205.107,
+    38.852
+   ],
+   [
+    -197.575,
+    39.713
+   ],
+   [
+    -190,
+    40
+   ],
+   [
+    -129,
+    40
+   ]
+  ],
+  "wayWidth": 50,
+  "radius": 100,
+  "pocket": [
+   -180,
+   -100,
+   27.5,
+   52.5
+  ],
+  "hinge": {
+   "x": -60,
+   "y": 40,
+   "z": 3.4
+  },
+  "bridge": {
+   "length": 37,
+   "x": [
+    -97,
+    -60
+   ],
+   "lane": 6.8,
+   "foot": 1.5,
+   "footSide": "north"
+  },
+  "ramp": {
+   "toeAboveWater": 1.055,
+   "fromMiddle": 32.17,
+   "width": 6.8
+  },
+  "deckAboveWater": 1.5,
+  "bed": -10.2,
+  "lanes": {
+   "cars": 6,
+   "carLane": [
+    3,
+    42
+   ],
+   "carBox": [
+    -32,
+    10,
+    45,
+    63
+   ],
+   "trucks": 1,
+   "truckLane": [
+    3.5,
+    50
+   ],
+   "truckBox": [
+    -40,
+    10,
+    63,
+    66.5
+   ],
+   "run": "west to the bridge; vehicles leaving her keep south of the lanes and turn up at x 62"
+  },
+  "dropOff": [
+   -13,
+   9,
+   84,
+   97
+  ],
+  "arrivals": [
+   {
+    "id": "ferry",
+    "at": [
+     -46,
+     47
+    ],
+    "what": "where the foot way comes ashore, north side of the bridge"
+   }
+  ],
+  "sides": "Bow and stern swap: the end that lay west at home lies east here, so the walkers' stair in her port casing is on the north side in one port and the south side in the other. The foot way here is on the north; if her stair comes to the south, mirror the bridge and use (-46, 33)."
+ },
+ "quay": {
+  "id": "quay.nsc_cargo",
+  "face": {
+   "y": 0,
+   "x": [
+    90,
+    315
+   ]
+  },
+  "length": 225,
+  "top": 3.4,
+  "bed": -10.4,
+  "berths": [
+   {
+    "id": "berth.nsc_cargo_west",
+    "x": [
+     92,
+     202
+    ],
+    "length": 110
+   },
+   {
+    "id": "berth.nsc_cargo_east",
+    "x": [
+     212,
+     302
+    ],
+    "length": 90
+   }
+  ],
+  "cranes": {
+   "track": [
+    [
+     96,
+     0
+    ],
+    [
+     312,
+     0
+    ]
+   ],
+   "y": [
+    3,
+    13.5
+   ],
+   "at": [
+    150,
+    262
+   ]
+  },
+  "sheds": 3,
+  "out": [
+   "granite blocks and kerbs",
+   "sawn spruce",
+   "rope and warp"
+  ],
+  "in": [
+   "salt fish and potatoes from home",
+   "fuel",
+   "flour and hardware"
+  ],
+  "trade": "Granite, spruce and rope leave; home sends potatoes, salt fish, flour and hardware."
+ },
+ "dock": {
+  "id": "dock.nsc_dry",
+  "inside": [
+   345,
+   416,
+   -47,
+   -27
+  ],
+  "length": 70.8,
+  "width": 19.8,
+  "floor": -5.8,
+  "gate": "west",
+  "keelBlocks": 2.3,
+  "sill": -5.8,
+  "ground": 3.4,
+  "takes": "the coastal packet (5.0 m): she clears the blocks only near the top of the big tides"
+ },
+ "roads": [
+  {
+   "id": "road.nsc.shore",
+   "name": "the shore road",
+   "cls": "route",
+   "surface": "asphalt",
+   "width": 5.8,
+   "pts": [
+    [
+     -252,
+     160
+    ],
+    [
+     -236,
+     156
+    ],
+    [
+     -222,
+     146
+    ],
+    [
+     -206,
+     122
+    ],
+    [
+     -190,
+     106
+    ],
+    [
+     -170,
+     100
+    ],
+    [
+     -60,
+     100
+    ],
+    [
+     320,
+     100
+    ],
+    [
+     372,
+     98
+    ],
+    [
+     420,
+     86
+    ],
+    [
+     452,
+     74
+    ],
+    [
+     480,
+     70
+    ]
+   ],
+   "z": [
+    5,
+    5,
+    4.6,
+    4.4,
+    4.2,
+    4,
+    4,
+    4,
+    4.6,
+    5.4,
+    6,
+    6
+   ]
+  },
+  {
+   "id": "road.nsc.main_street",
+   "name": "Main Street",
+   "cls": "town",
+   "surface": "setts",
+   "width": 5,
+   "pts": [
+    [
+     40,
+     100
+    ],
+    [
+     40,
+     226
+    ]
+   ],
+   "z": [
+    4,
+    16
+   ],
+   "grade": 0.1,
+   "steps": "a stair and a handrail on the east side; lorries stay below"
+  },
+  {
+   "id": "road.nsc.landing",
+   "name": "the way off the ferry",
+   "cls": "route",
+   "surface": "asphalt",
+   "width": 6.4,
+   "pts": [
+    [
+     -60,
+     38.2
+    ],
+    [
+     44,
+     38.2
+    ],
+    [
+     54,
+     40.5
+    ],
+    [
+     60,
+     46.5
+    ],
+    [
+     62,
+     56
+    ],
+    [
+     62,
+     100
+    ]
+   ],
+   "on": "the landing and quay ground"
+  },
+  {
+   "id": "road.nsc.landing_in",
+   "name": "the way to the lanes",
+   "cls": "route",
+   "surface": "asphalt",
+   "width": 6,
+   "pts": [
+    [
+     22,
+     100
+    ],
+    [
+     22,
+     72
+    ],
+    [
+     18,
+     66
+    ],
+    [
+     12,
+     62
+    ]
+   ],
+   "on": "the landing and quay ground"
+  },
+  {
+   "id": "road.nsc.quay",
+   "name": "the quay road",
+   "cls": "route",
+   "surface": "asphalt",
+   "width": 5.8,
+   "pts": [
+    [
+     204,
+     100
+    ],
+    [
+     204,
+     24
+    ]
+   ],
+   "on": "the landing and quay ground"
+  },
+  {
+   "id": "road.nsc.yard",
+   "name": "the dock road",
+   "cls": "route",
+   "surface": "asphalt",
+   "width": 5,
+   "pts": [
+    [
+     362,
+     98
+    ],
+    [
+     362,
+     4
+    ],
+    [
+     362,
+     -14
+    ]
+   ],
+   "z": [
+    4.4,
+    3.4,
+    3.4
+   ]
+  }
+ ],
+ "lanes": [
+  {
+   "id": "lane.nsc_lower",
+   "name": "the lower terrace",
+   "surface": "setts",
+   "width": 3.6,
+   "pts": [
+    [
+     -50,
+     151
+    ],
+    [
+     102,
+     151
+    ]
+   ],
+   "z": 9
+  },
+  {
+   "id": "lane.nsc_upper",
+   "name": "the upper terrace",
+   "surface": "setts",
+   "width": 3.6,
+   "pts": [
+    [
+     -50,
+     201
+    ],
+    [
+     102,
+     201
+    ]
+   ],
+   "z": 14
+  },
+  {
+   "id": "lane.nsc_rope",
+   "name": "Rope Walk",
+   "surface": "gravel",
+   "width": 3.5,
+   "pts": [
+    [
+     212,
+     100
+    ],
+    [
+     212,
+     146
+    ],
+    [
+     288,
+     146
+    ]
+   ],
+   "z": [
+    4,
+    6,
+    6
+   ]
+  },
+  {
+   "id": "lane.nsc_light",
+   "name": "the light's road",
+   "surface": "gravel",
+   "width": 3,
+   "pts": [
+    [
+     -252,
+     160
+    ],
+    [
+     -272,
+     166
+    ],
+    [
+     -296,
+     172
+    ],
+    [
+     -318,
+     156
+    ],
+    [
+     -332,
+     138
+    ]
+   ],
+   "z": [
+    5,
+    6.5,
+    10,
+    12,
+    12
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "path.nsc_lookout",
+   "name": "to the whale look-out",
+   "width": 1.5,
+   "pts": [
+    [
+     -332,
+     138
+    ],
+    [
+     -342,
+     150
+    ],
+    [
+     -354,
+     160
+    ]
+   ]
+  },
+  {
+   "id": "path.nsc_breakwater",
+   "name": "the breakwater walk",
+   "width": 2,
+   "pts": [
+    [
+     -338,
+     124
+    ],
+    [
+     -346,
+     100
+    ],
+    [
+     -351,
+     84
+    ],
+    [
+     -351,
+     50
+    ],
+    [
+     -348,
+     14
+    ],
+    [
+     -345,
+     -14
+    ]
+   ]
+  },
+  {
+   "id": "path.nsc_hill",
+   "name": "the hill steps",
+   "width": 1.8,
+   "pts": [
+    [
+     52,
+     236
+    ],
+    [
+     92,
+     240
+    ],
+    [
+     116,
+     240
+    ],
+    [
+     132,
+     244
+    ],
+    [
+     148,
+     249
+    ]
+   ]
+  },
+  {
+   "id": "path.nsc_quay_walk",
+   "name": "the walk off the ferry",
+   "width": 3,
+   "pts": [
+    [
+     -60,
+     46.4
+    ],
+    [
+     -52,
+     46.8
+    ],
+    [
+     -51,
+     62
+    ],
+    [
+     -48,
+     73.5
+    ],
+    [
+     -34,
+     75.5
+    ],
+    [
+     -18,
+     75.5
+    ],
+    [
+     -15.5,
+     80
+    ],
+    [
+     -15.5,
+     106
+    ]
+   ]
+  }
+ ],
+ "grading": [
+  {
+   "id": "road.nsc.shore.bed",
+   "road": "road.nsc.shore",
+   "bed": 7.8,
+   "side": 2.2
+  },
+  {
+   "id": "road.nsc.main_street.bed",
+   "road": "road.nsc.main_street",
+   "bed": 7,
+   "side": 2.2
+  },
+  {
+   "id": "road.nsc.landing.bed",
+   "road": "road.nsc.landing",
+   "bed": 8.4,
+   "side": 2.2
+  },
+  {
+   "id": "road.nsc.landing_in.bed",
+   "road": "road.nsc.landing_in",
+   "bed": 8,
+   "side": 2.2
+  },
+  {
+   "id": "road.nsc.quay.bed",
+   "road": "road.nsc.quay",
+   "bed": 7.8,
+   "side": 2.2
+  },
+  {
+   "id": "road.nsc.yard.bed",
+   "road": "road.nsc.yard",
+   "bed": 7,
+   "side": 2.2
+  }
+ ],
+ "lots": {
+  "rule": "at: the middle of the front wall's foot; every front looks south, to the player",
+  "list": [
+   {
+    "id": "lot.nsc_seafarers",
+    "what": "the seafarers' house: beds, a hot meal, a letter box",
+    "at": [
+     -46,
+     107
+    ],
+    "size": [
+     14,
+     9
+    ],
+    "z": 4,
+    "faces": "S",
+    "footprint": [
+     [
+      -53,
+      107
+     ],
+     [
+      -39,
+      107
+     ],
+     [
+      -39,
+      112.787
+     ],
+     [
+      -53,
+      112.787
+     ]
+    ],
+    "door": [
+     -46,
+     106.4
+    ]
+   },
+   {
+    "id": "lot.nsc_outfitter",
+    "what": "boots and oilskins",
+    "at": [
+     -31,
+     107
+    ],
+    "size": [
+     8,
+     9
+    ],
+    "z": 4,
+    "faces": "S",
+    "footprint": [
+     [
+      -35,
+      107
+     ],
+     [
+      -27,
+      107
+     ],
+     [
+      -27,
+      112.787
+     ],
+     [
+      -35,
+      112.787
+     ]
+    ],
+    "door": [
+     -31,
+     106.4
+    ]
+   },
+   {
+    "id": "lot.nsc_lunch",
+    "what": "the lunch counter, opened by somebody who came in on a ship",
+    "at": [
+     -18.5,
+     107
+    ],
+    "size": [
+     9,
+     9
+    ],
+    "z": 4,
+    "faces": "S",
+    "footprint": [
+     [
+      -23,
+      107
+     ],
+     [
+      -14,
+      107
+     ],
+     [
+      -14,
+      112.787
+     ],
+     [
+      -23,
+      112.787
+     ]
+    ],
+    "door": [
+     -18.5,
+     106.4
+    ]
+   },
+   {
+    "id": "lot.nsc_baker",
+    "what": "the baker",
+    "at": [
+     -6.5,
+     107
+    ],
+    "size": [
+     7.6,
+     9
+    ],
+    "z": 4,
+    "faces": "S",
+    "footprint": [
+     [
+      -10.3,
+      107
+     ],
+     [
+      -2.7,
+      107
+     ],
+     [
+      -2.7,
+      112.787
+     ],
+     [
+      -10.3,
+      112.787
+     ]
+    ],
+    "door": [
+     -6.5,
+     106.4
+    ]
+   },
+   {
+    "id": "lot.nsc_grocer",
+    "what": "the grocer",
+    "at": [
+     14,
+     107
+    ],
+    "size": [
+     9.5,
+     9
+    ],
+    "z": 4,
+    "faces": "S",
+    "footprint": [
+     [
+      9.25,
+      107
+     ],
+     [
+      18.75,
+      107
+     ],
+     [
+      18.75,
+      112.787
+     ],
+     [
+      9.25,
+      112.787
+     ]
+    ],
+    "door": [
+     14,
+     106.4
+    ]
+   },
+   {
+    "id": "lot.nsc_bank",
+    "what": "the savings bank on the corner",
+    "at": [
+     29,
+     107
+    ],
+    "size": [
+     10,
+     9.5
+    ],
+    "z": 4,
+    "faces": "S",
+    "footprint": [
+     [
+      24,
+      107
+     ],
+     [
+      34,
+      107
+     ],
+     [
+      34,
+      113.109
+     ],
+     [
+      24,
+      113.109
+     ]
+    ],
+    "door": [
+     29,
+     106.4
+    ]
+   },
+   {
+    "id": "lot.nsc_chandler",
+    "what": "the ship chandler",
+    "at": [
+     51.5,
+     107
+    ],
+    "size": [
+     10,
+     9.5
+    ],
+    "z": 4,
+    "faces": "S",
+    "footprint": [
+     [
+      46.5,
+      107
+     ],
+     [
+      56.5,
+      107
+     ],
+     [
+      56.5,
+      113.109
+     ],
+     [
+      46.5,
+      113.109
+     ]
+    ],
+    "door": [
+     51.5,
+     106.4
+    ]
+   },
+   {
+    "id": "lot.nsc_post",
+    "what": "the post office",
+    "at": [
+     64,
+     107
+    ],
+    "size": [
+     8.6,
+     9
+    ],
+    "z": 4,
+    "faces": "S",
+    "footprint": [
+     [
+      59.7,
+      107
+     ],
+     [
+      68.3,
+      107
+     ],
+     [
+      68.3,
+      112.787
+     ],
+     [
+      59.7,
+      112.787
+     ]
+    ],
+    "door": [
+     64,
+     106.4
+    ]
+   },
+   {
+    "id": "lot.nsc_pilots",
+    "what": "the pilots' and customs office",
+    "at": [
+     78,
+     107
+    ],
+    "size": [
+     11,
+     9
+    ],
+    "z": 4,
+    "faces": "S",
+    "footprint": [
+     [
+      72.5,
+      107
+     ],
+     [
+      83.5,
+      107
+     ],
+     [
+      83.5,
+      112.787
+     ],
+     [
+      72.5,
+      112.787
+     ]
+    ],
+    "door": [
+     78,
+     106.4
+    ]
+   },
+   {
+    "id": "lot.nsc_house_a",
+    "what": "a house",
+    "at": [
+     93,
+     107
+    ],
+    "size": [
+     8,
+     8.5
+    ],
+    "z": 4,
+    "faces": "S",
+    "footprint": [
+     [
+      89,
+      107
+     ],
+     [
+      97,
+      107
+     ],
+     [
+      97,
+      112.466
+     ],
+     [
+      89,
+      112.466
+     ]
+    ],
+    "door": [
+     93,
+     106.4
+    ]
+   },
+   {
+    "id": "lot.nsc_street_1w",
+    "what": "a house on the climb, its foot stepped",
+    "at": [
+     28.5,
+     130
+    ],
+    "size": [
+     8.4,
+     8.5
+    ],
+    "z": 7,
+    "faces": "S",
+    "stepped": 1,
+    "footprint": [
+     [
+      24.3,
+      130
+     ],
+     [
+      32.7,
+      130
+     ],
+     [
+      32.7,
+      135.466
+     ],
+     [
+      24.3,
+      135.466
+     ]
+    ],
+    "door": [
+     28.5,
+     129.4
+    ]
+   },
+   {
+    "id": "lot.nsc_street_1e",
+    "what": "the school over the street",
+    "at": [
+     52,
+     130
+    ],
+    "size": [
+     11,
+     9
+    ],
+    "z": 7,
+    "faces": "S",
+    "stepped": 1,
+    "footprint": [
+     [
+      46.5,
+      130
+     ],
+     [
+      57.5,
+      130
+     ],
+     [
+      57.5,
+      135.787
+     ],
+     [
+      46.5,
+      135.787
+     ]
+    ],
+    "door": [
+     52,
+     129.4
+    ]
+   },
+   {
+    "id": "lot.nsc_t1_a",
+    "what": "a house",
+    "at": [
+     -45,
+     157
+    ],
+    "size": [
+     8,
+     8.5
+    ],
+    "z": 9,
+    "faces": "S",
+    "footprint": [
+     [
+      -49,
+      157
+     ],
+     [
+      -41,
+      157
+     ],
+     [
+      -41,
+      162.466
+     ],
+     [
+      -49,
+      162.466
+     ]
+    ],
+    "door": [
+     -45,
+     156.4
+    ]
+   },
+   {
+    "id": "lot.nsc_t1_b",
+    "what": "a house",
+    "at": [
+     -30,
+     157
+    ],
+    "size": [
+     7.4,
+     8
+    ],
+    "z": 9,
+    "faces": "S",
+    "footprint": [
+     [
+      -33.7,
+      157
+     ],
+     [
+      -26.3,
+      157
+     ],
+     [
+      -26.3,
+      162.144
+     ],
+     [
+      -33.7,
+      162.144
+     ]
+    ],
+    "door": [
+     -30,
+     156.4
+    ]
+   },
+   {
+    "id": "lot.nsc_t1_c",
+    "what": "net and sail loft",
+    "at": [
+     -9,
+     157
+    ],
+    "size": [
+     10,
+     9
+    ],
+    "z": 9,
+    "faces": "S",
+    "footprint": [
+     [
+      -14,
+      157
+     ],
+     [
+      -4,
+      157
+     ],
+     [
+      -4,
+      162.787
+     ],
+     [
+      -14,
+      162.787
+     ]
+    ],
+    "door": [
+     -9,
+     156.4
+    ]
+   },
+   {
+    "id": "lot.nsc_t1_d",
+    "what": "a house",
+    "at": [
+     9,
+     157
+    ],
+    "size": [
+     8.6,
+     8.5
+    ],
+    "z": 9,
+    "faces": "S",
+    "footprint": [
+     [
+      4.7,
+      157
+     ],
+     [
+      13.3,
+      157
+     ],
+     [
+      13.3,
+      162.466
+     ],
+     [
+      4.7,
+      162.466
+     ]
+    ],
+    "door": [
+     9,
+     156.4
+    ]
+   },
+   {
+    "id": "lot.nsc_t1_e",
+    "what": "the barber and a flat",
+    "at": [
+     28.5,
+     157
+    ],
+    "size": [
+     9,
+     9
+    ],
+    "z": 9,
+    "faces": "S",
+    "footprint": [
+     [
+      24,
+      157
+     ],
+     [
+      33,
+      157
+     ],
+     [
+      33,
+      162.787
+     ],
+     [
+      24,
+      162.787
+     ]
+    ],
+    "door": [
+     28.5,
+     156.4
+    ]
+   },
+   {
+    "id": "lot.nsc_t1_f",
+    "what": "the hardware",
+    "at": [
+     52,
+     157
+    ],
+    "size": [
+     9.4,
+     9
+    ],
+    "z": 9,
+    "faces": "S",
+    "footprint": [
+     [
+      47.3,
+      157
+     ],
+     [
+      56.7,
+      157
+     ],
+     [
+      56.7,
+      162.787
+     ],
+     [
+      47.3,
+      162.787
+     ]
+    ],
+    "door": [
+     52,
+     156.4
+    ]
+   },
+   {
+    "id": "lot.nsc_t1_g",
+    "what": "a house",
+    "at": [
+     68,
+     157
+    ],
+    "size": [
+     8,
+     8.5
+    ],
+    "z": 9,
+    "faces": "S",
+    "footprint": [
+     [
+      64,
+      157
+     ],
+     [
+      72,
+      157
+     ],
+     [
+      72,
+      162.466
+     ],
+     [
+      64,
+      162.466
+     ]
+    ],
+    "door": [
+     68,
+     156.4
+    ]
+   },
+   {
+    "id": "lot.nsc_t1_h",
+    "what": "a house",
+    "at": [
+     90,
+     157
+    ],
+    "size": [
+     8.6,
+     8.5
+    ],
+    "z": 9,
+    "faces": "S",
+    "footprint": [
+     [
+      85.7,
+      157
+     ],
+     [
+      94.3,
+      157
+     ],
+     [
+      94.3,
+      162.466
+     ],
+     [
+      85.7,
+      162.466
+     ]
+    ],
+    "door": [
+     90,
+     156.4
+    ]
+   },
+   {
+    "id": "lot.nsc_street_2w",
+    "what": "a house on the climb",
+    "at": [
+     28.5,
+     180
+    ],
+    "size": [
+     8,
+     8.5
+    ],
+    "z": 12,
+    "faces": "S",
+    "stepped": 1,
+    "footprint": [
+     [
+      24.5,
+      180
+     ],
+     [
+      32.5,
+      180
+     ],
+     [
+      32.5,
+      185.466
+     ],
+     [
+      24.5,
+      185.466
+     ]
+    ],
+    "door": [
+     28.5,
+     179.4
+    ]
+   },
+   {
+    "id": "lot.nsc_street_2e",
+    "what": "a house on the climb",
+    "at": [
+     51.5,
+     180
+    ],
+    "size": [
+     8.4,
+     8.5
+    ],
+    "z": 12,
+    "faces": "S",
+    "stepped": 1,
+    "footprint": [
+     [
+      47.3,
+      180
+     ],
+     [
+      55.7,
+      180
+     ],
+     [
+      55.7,
+      185.466
+     ],
+     [
+      47.3,
+      185.466
+     ]
+    ],
+    "door": [
+     51.5,
+     179.4
+    ]
+   },
+   {
+    "id": "lot.nsc_t2_a",
+    "what": "a house",
+    "at": [
+     -36,
+     207
+    ],
+    "size": [
+     8,
+     8.5
+    ],
+    "z": 14,
+    "faces": "S",
+    "footprint": [
+     [
+      -40,
+      207
+     ],
+     [
+      -32,
+      207
+     ],
+     [
+      -32,
+      212.466
+     ],
+     [
+      -40,
+      212.466
+     ]
+    ],
+    "door": [
+     -36,
+     206.4
+    ]
+   },
+   {
+    "id": "lot.nsc_t2_b",
+    "what": "a house",
+    "at": [
+     -14,
+     207
+    ],
+    "size": [
+     8.6,
+     8.5
+    ],
+    "z": 14,
+    "faces": "S",
+    "footprint": [
+     [
+      -18.3,
+      207
+     ],
+     [
+      -9.7,
+      207
+     ],
+     [
+      -9.7,
+      212.466
+     ],
+     [
+      -18.3,
+      212.466
+     ]
+    ],
+    "door": [
+     -14,
+     206.4
+    ]
+   },
+   {
+    "id": "lot.nsc_t2_c",
+    "what": "the library room and a flat",
+    "at": [
+     27,
+     207
+    ],
+    "size": [
+     9,
+     9
+    ],
+    "z": 14,
+    "faces": "S",
+    "footprint": [
+     [
+      22.5,
+      207
+     ],
+     [
+      31.5,
+      207
+     ],
+     [
+      31.5,
+      212.787
+     ],
+     [
+      22.5,
+      212.787
+     ]
+    ],
+    "door": [
+     27,
+     206.4
+    ]
+   },
+   {
+    "id": "lot.nsc_t2_d",
+    "what": "a house",
+    "at": [
+     53,
+     207
+    ],
+    "size": [
+     8.4,
+     8.5
+    ],
+    "z": 14,
+    "faces": "S",
+    "footprint": [
+     [
+      48.8,
+      207
+     ],
+     [
+      57.2,
+      207
+     ],
+     [
+      57.2,
+      212.466
+     ],
+     [
+      48.8,
+      212.466
+     ]
+    ],
+    "door": [
+     53,
+     206.4
+    ]
+   },
+   {
+    "id": "lot.nsc_t2_e",
+    "what": "the clinic",
+    "at": [
+     72,
+     207
+    ],
+    "size": [
+     10,
+     9
+    ],
+    "z": 14,
+    "faces": "S",
+    "footprint": [
+     [
+      67,
+      207
+     ],
+     [
+      77,
+      207
+     ],
+     [
+      77,
+      212.787
+     ],
+     [
+      67,
+      212.787
+     ]
+    ],
+    "door": [
+     72,
+     206.4
+    ]
+   },
+   {
+    "id": "lot.nsc_meeting",
+    "what": "the meeting house at the street's head",
+    "at": [
+     40,
+     238
+    ],
+    "size": [
+     12,
+     14
+    ],
+    "z": 16,
+    "faces": "S",
+    "footprint": [
+     [
+      34,
+      238
+     ],
+     [
+      46,
+      238
+     ],
+     [
+      46,
+      247.002
+     ],
+     [
+      34,
+      247.002
+     ]
+    ],
+    "door": [
+     40,
+     237.4
+    ]
+   },
+   {
+    "id": "lot.nsc_market",
+    "what": "the market hall",
+    "at": [
+     130,
+     117
+    ],
+    "size": [
+     36,
+     16
+    ],
+    "z": 4.4,
+    "faces": "S",
+    "door": [
+     130,
+     116.4
+    ],
+    "footprint": [
+     [
+      112,
+      117
+     ],
+     [
+      148,
+      117
+     ],
+     [
+      148,
+      127.288
+     ],
+     [
+      112,
+      127.288
+     ]
+    ]
+   },
+   {
+    "id": "lot.nsc_ropeworks",
+    "what": "the rope works",
+    "at": [
+     250,
+     149
+    ],
+    "size": [
+     72,
+     8
+    ],
+    "z": 6,
+    "faces": "S",
+    "door": [
+     222,
+     148.4
+    ],
+    "footprint": [
+     [
+      214,
+      149
+     ],
+     [
+      286,
+      149
+     ],
+     [
+      286,
+      154.144
+     ],
+     [
+      214,
+      154.144
+     ]
+    ]
+   },
+   {
+    "id": "lot.nsc_shed_1",
+    "what": "the granite shed",
+    "at": [
+     112,
+     44
+    ],
+    "size": [
+     26,
+     14
+    ],
+    "z": 3.4,
+    "faces": "S",
+    "footprint": [
+     [
+      99,
+      44
+     ],
+     [
+      125,
+      44
+     ],
+     [
+      125,
+      53.002
+     ],
+     [
+      99,
+      53.002
+     ]
+    ],
+    "door": [
+     112,
+     43.4
+    ]
+   },
+   {
+    "id": "lot.nsc_shed_2",
+    "what": "the spruce shed",
+    "at": [
+     158,
+     44
+    ],
+    "size": [
+     30,
+     14
+    ],
+    "z": 3.4,
+    "faces": "S",
+    "footprint": [
+     [
+      143,
+      44
+     ],
+     [
+      173,
+      44
+     ],
+     [
+      173,
+      53.002
+     ],
+     [
+      143,
+      53.002
+     ]
+    ],
+    "door": [
+     158,
+     43.4
+    ]
+   },
+   {
+    "id": "lot.nsc_shed_3",
+    "what": "the transit shed",
+    "at": [
+     244,
+     44
+    ],
+    "size": [
+     30,
+     14
+    ],
+    "z": 3.4,
+    "faces": "S",
+    "footprint": [
+     [
+      229,
+      44
+     ],
+     [
+      259,
+      44
+     ],
+     [
+      259,
+      53.002
+     ],
+     [
+      229,
+      53.002
+     ]
+    ],
+    "door": [
+     244,
+     43.4
+    ]
+   },
+   {
+    "id": "lot.nsc_coldstore",
+    "what": "the cold store",
+    "at": [
+     290,
+     44
+    ],
+    "size": [
+     22,
+     14
+    ],
+    "z": 3.4,
+    "faces": "S",
+    "footprint": [
+     [
+      279,
+      44
+     ],
+     [
+      301,
+      44
+     ],
+     [
+      301,
+      53.002
+     ],
+     [
+      279,
+      53.002
+     ]
+    ],
+    "door": [
+     290,
+     43.4
+    ]
+   },
+   {
+    "id": "lot.nsc_pumphouse",
+    "what": "the dock's pump house",
+    "at": [
+     428,
+     -30
+    ],
+    "size": [
+     9,
+     8
+    ],
+    "z": 3.4,
+    "faces": "S",
+    "footprint": [
+     [
+      423.5,
+      -30
+     ],
+     [
+      432.5,
+      -30
+     ],
+     [
+      432.5,
+      -24.856
+     ],
+     [
+      423.5,
+      -24.856
+     ]
+    ],
+    "door": [
+     428,
+     -30.6
+    ]
+   },
+   {
+    "id": "lot.nsc_yardshed",
+    "what": "the yard's shop",
+    "at": [
+     386,
+     6
+    ],
+    "size": [
+     24,
+     12
+    ],
+    "z": 3.4,
+    "faces": "S",
+    "footprint": [
+     [
+      374,
+      6
+     ],
+     [
+      398,
+      6
+     ],
+     [
+      398,
+      13.716
+     ],
+     [
+      374,
+      13.716
+     ]
+    ],
+    "door": [
+     386,
+     5.4
+    ]
+   },
+   {
+    "id": "lot.nsc_waiting",
+    "what": "the waiting room and tickets",
+    "at": [
+     -34,
+     79
+    ],
+    "size": [
+     18,
+     10
+    ],
+    "z": 3.4,
+    "faces": "S",
+    "footprint": [
+     [
+      -43,
+      79
+     ],
+     [
+      -25,
+      79
+     ],
+     [
+      -25,
+      85.43
+     ],
+     [
+      -43,
+      85.43
+     ]
+    ],
+    "door": [
+     -34,
+     78.4
+    ]
+   },
+   {
+    "id": "lot.nsc_booth",
+    "what": "the lanes' ticket booth",
+    "at": [
+     26.8,
+     66
+    ],
+    "size": [
+     3,
+     3
+    ],
+    "z": 3.4,
+    "faces": "S",
+    "footprint": [
+     [
+      25.3,
+      66
+     ],
+     [
+      28.3,
+      66
+     ],
+     [
+      28.3,
+      67.929
+     ],
+     [
+      25.3,
+      67.929
+     ]
+    ],
+    "door": [
+     26.8,
+     65.4
+    ]
+   },
+   {
+    "id": "lot.nsc_cove_a",
+    "what": "one of the oldest houses",
+    "at": [
+     -276,
+     158
+    ],
+    "size": [
+     8,
+     7
+    ],
+    "z": 5.6,
+    "faces": "S",
+    "footprint": [
+     [
+      -280,
+      158
+     ],
+     [
+      -272,
+      158
+     ],
+     [
+      -272,
+      162.501
+     ],
+     [
+      -280,
+      162.501
+     ]
+    ],
+    "door": [
+     -276,
+     157.4
+    ]
+   },
+   {
+    "id": "lot.nsc_cove_b",
+    "what": "one of the oldest houses",
+    "at": [
+     -262,
+     170
+    ],
+    "size": [
+     7,
+     6.5
+    ],
+    "z": 6.6,
+    "faces": "S",
+    "footprint": [
+     [
+      -265.5,
+      170
+     ],
+     [
+      -258.5,
+      170
+     ],
+     [
+      -258.5,
+      174.179
+     ],
+     [
+      -265.5,
+      174.179
+     ]
+    ],
+    "door": [
+     -262,
+     169.4
+    ]
+   },
+   {
+    "id": "lot.nsc_cove_c",
+    "what": "one of the oldest houses",
+    "at": [
+     -240,
+     178
+    ],
+    "size": [
+     7.6,
+     7
+    ],
+    "z": 7,
+    "faces": "S",
+    "footprint": [
+     [
+      -243.8,
+      178
+     ],
+     [
+      -236.2,
+      178
+     ],
+     [
+      -236.2,
+      182.501
+     ],
+     [
+      -243.8,
+      182.501
+     ]
+    ],
+    "door": [
+     -240,
+     177.4
+    ]
+   },
+   {
+    "id": "lot.nsc_cove_d",
+    "what": "one of the oldest houses",
+    "at": [
+     -222,
+     158
+    ],
+    "size": [
+     7,
+     6.5
+    ],
+    "z": 5.6,
+    "faces": "S",
+    "footprint": [
+     [
+      -225.5,
+      158
+     ],
+     [
+      -218.5,
+      158
+     ],
+     [
+      -218.5,
+      162.179
+     ],
+     [
+      -225.5,
+      162.179
+     ]
+    ],
+    "door": [
+     -222,
+     157.4
+    ]
+   },
+   {
+    "id": "lot.nsc_cove_shed_a",
+    "what": "a gear shed on the wharf",
+    "at": [
+     -282,
+     144
+    ],
+    "size": [
+     5,
+     4
+    ],
+    "z": 3.5,
+    "faces": "S",
+    "footprint": [
+     [
+      -284.5,
+      144
+     ],
+     [
+      -279.5,
+      144
+     ],
+     [
+      -279.5,
+      146.572
+     ],
+     [
+      -284.5,
+      146.572
+     ]
+    ],
+    "door": [
+     -282,
+     143.4
+    ]
+   },
+   {
+    "id": "lot.nsc_cove_shed_b",
+    "what": "a gear shed",
+    "at": [
+     -230,
+     144.5
+    ],
+    "size": [
+     5.5,
+     4
+    ],
+    "z": 3.5,
+    "faces": "S",
+    "footprint": [
+     [
+      -232.75,
+      144.5
+     ],
+     [
+      -227.25,
+      144.5
+     ],
+     [
+      -227.25,
+      147.072
+     ],
+     [
+      -232.75,
+      147.072
+     ]
+    ],
+    "door": [
+     -230,
+     143.9
+    ]
+   },
+   {
+    "id": "lot.nsc_keeper",
+    "what": "the keeper's house",
+    "at": [
+     -322,
+     132
+    ],
+    "size": [
+     9,
+     7.5
+    ],
+    "z": 12,
+    "faces": "S",
+    "footprint": [
+     [
+      -326.5,
+      132
+     ],
+     [
+      -317.5,
+      132
+     ],
+     [
+      -317.5,
+      136.822
+     ],
+     [
+      -326.5,
+      136.822
+     ]
+    ],
+    "door": [
+     -322,
+     131.4
+    ]
+   },
+   {
+    "id": "lot.nsc_fog",
+    "what": "the fog signal house",
+    "at": [
+     -348,
+     116
+    ],
+    "size": [
+     5,
+     4
+    ],
+    "z": 12,
+    "faces": "S",
+    "footprint": [
+     [
+      -350.5,
+      116
+     ],
+     [
+      -345.5,
+      116
+     ],
+     [
+      -345.5,
+      118.572
+     ],
+     [
+      -350.5,
+      118.572
+     ]
+    ],
+    "door": [
+     -348,
+     115.4
+    ]
+   }
+  ]
+ },
+ "hill": {
+  "id": "hill.nsc",
+  "at": [
+   150,
+   250
+  ],
+  "top": 22,
+  "r": [
+   10,
+   34
+  ],
+  "at0": 14,
+  "what": "a bench, the storm mast, the way back seen over the roofs"
+ },
+ "fields": [
+  {
+   "id": "garden.nsc_cove",
+   "poly": [
+    [
+     -236,
+     166
+    ],
+    [
+     -222,
+     164
+    ],
+    [
+     -220,
+     174
+    ],
+    [
+     -234,
+     176
+    ]
+   ]
+  },
+  {
+   "id": "garden.nsc_terrace",
+   "poly": [
+    [
+     -50,
+     176
+    ],
+    [
+     -38,
+     176
+    ],
+    [
+     -38,
+     186
+    ],
+    [
+     -50,
+     186
+    ]
+   ]
+  }
+ ],
+ "hedges": {
+  "rule": "none: dry stone and railings",
+  "lines": []
+ },
+ "woods": [
+  {
+   "id": "wood.nsc_headland",
+   "kind": "spruce",
+   "poly": [
+    [
+     -340,
+     180
+    ],
+    [
+     -302,
+     190
+    ],
+    [
+     -306,
+     280
+    ],
+    [
+     -350,
+     280
+    ],
+    [
+     -350,
+     210
+    ]
+   ]
+  },
+  {
+   "id": "wood.nsc_west",
+   "kind": "spruce",
+   "poly": [
+    [
+     -296,
+     196
+    ],
+    [
+     -240,
+     186
+    ],
+    [
+     -200,
+     190
+    ],
+    [
+     -172,
+     236
+    ],
+    [
+     -160,
+     280
+    ],
+    [
+     -306,
+     280
+    ]
+   ]
+  },
+  {
+   "id": "wood.nsc_middle",
+   "kind": "spruce",
+   "poly": [
+    [
+     -96,
+     226
+    ],
+    [
+     -60,
+     214
+    ],
+    [
+     -60,
+     262
+    ],
+    [
+     14,
+     262
+    ],
+    [
+     14,
+     280
+    ],
+    [
+     -150,
+     280
+    ],
+    [
+     -124,
+     238
+    ]
+   ]
+  },
+  {
+   "id": "wood.nsc_north",
+   "kind": "spruce",
+   "poly": [
+    [
+     196,
+     232
+    ],
+    [
+     300,
+     200
+    ],
+    [
+     340,
+     180
+    ],
+    [
+     360,
+     222
+    ],
+    [
+     420,
+     210
+    ],
+    [
+     430,
+     150
+    ],
+    [
+     480,
+     140
+    ],
+    [
+     480,
+     280
+    ],
+    [
+     196,
+     280
+    ]
+   ]
+  },
+  {
+   "id": "wood.nsc_east",
+   "kind": "spruce",
+   "poly": [
+    [
+     464,
+     56
+    ],
+    [
+     480,
+     56
+    ],
+    [
+     480,
+     -280
+    ],
+    [
+     320,
+     -280
+    ],
+    [
+     250,
+     -262
+    ],
+    [
+     276,
+     -226
+    ],
+    [
+     330,
+     -204
+    ],
+    [
+     404,
+     -186
+    ],
+    [
+     452,
+     -168
+    ],
+    [
+     478,
+     -136
+    ],
+    [
+     478,
+     -88
+    ],
+    [
+     466,
+     -54
+    ]
+   ]
+  }
+ ],
+ "heaths": [
+  {
+   "id": "heath.nsc_west",
+   "poly": [
+    [
+     -196,
+     124
+    ],
+    [
+     -66,
+     122
+    ],
+    [
+     -60,
+     210
+    ],
+    [
+     -100,
+     226
+    ],
+    [
+     -176,
+     232
+    ],
+    [
+     -206,
+     186
+    ]
+   ]
+  },
+  {
+   "id": "heath.nsc_headland",
+   "poly": [
+    [
+     -354,
+     92
+    ],
+    [
+     -303,
+     92
+    ],
+    [
+     -304,
+     186
+    ],
+    [
+     -354,
+     200
+    ]
+   ]
+  },
+  {
+   "id": "heath.nsc_hill",
+   "poly": [
+    [
+     108,
+     232
+    ],
+    [
+     192,
+     234
+    ],
+    [
+     190,
+     276
+    ],
+    [
+     108,
+     276
+    ]
+   ]
+  },
+  {
+   "id": "heath.nsc_east",
+   "poly": [
+    [
+     330,
+     128
+    ],
+    [
+     424,
+     128
+    ],
+    [
+     420,
+     204
+    ],
+    [
+     360,
+     216
+    ],
+    [
+     320,
+     186
+    ]
+   ]
+  }
+ ],
+ "marsh": {
+  "rule": "none"
+ },
+ "ground10": {
+  "rule": "kinds 21 to 23 wait for ground-10: their channels are empty in SplatF, and these are the places to paint",
+  "Woodsfloor": [
+   "wood.nsc_headland",
+   "wood.nsc_west",
+   "wood.nsc_middle",
+   "wood.nsc_north",
+   "wood.nsc_east"
+  ],
+  "Heath": [
+   "heath.nsc_west",
+   "heath.nsc_headland",
+   "heath.nsc_hill",
+   "heath.nsc_east"
+  ],
+  "Tilled": [
+   "garden.nsc_cove",
+   "garden.nsc_terrace"
+  ]
+ },
+ "depths": {
+  "rule": "the texture's bed at the point, bilinear",
+  "soundings": [
+   {
+    "what": "the fairway",
+    "at": [
+     -300,
+     -90
+    ],
+    "bed": -20,
+    "water": {
+     "spring_low": 17.8,
+     "mean": 20,
+     "spring_high": 22.2
+    }
+   },
+   {
+    "what": "the fairway's end",
+    "at": [
+     -80,
+     -90
+    ],
+    "bed": -18.475,
+    "water": {
+     "spring_low": 16.275,
+     "mean": 18.475,
+     "spring_high": 20.675
+    }
+   },
+   {
+    "what": "the turning circle",
+    "at": [
+     40,
+     -135
+    ],
+    "bed": -20,
+    "water": {
+     "spring_low": 17.8,
+     "mean": 20,
+     "spring_high": 22.2
+    }
+   },
+   {
+    "what": "the ferry's berth",
+    "at": [
+     -129,
+     40
+    ],
+    "bed": -12.112,
+    "water": {
+     "spring_low": 9.912,
+     "mean": 12.112,
+     "spring_high": 14.312
+    }
+   },
+   {
+    "what": "the way to the dock",
+    "at": [
+     330,
+     -37
+    ],
+    "bed": -10.4,
+    "water": {
+     "spring_low": 8.2,
+     "mean": 10.4,
+     "spring_high": 12.6
+    }
+   },
+   {
+    "what": "the cove",
+    "at": [
+     -252,
+     100
+    ],
+    "bed": -5.2,
+    "water": {
+     "spring_low": 3,
+     "mean": 5.2,
+     "spring_high": 7.4
+    }
+   },
+   {
+    "what": "off the whale look-out",
+    "at": [
+     -368,
+     160
+    ],
+    "bed": -14.5,
+    "water": {
+     "spring_low": 12.3,
+     "mean": 14.5,
+     "spring_high": 16.7
+    }
+   },
+   {
+    "what": "the mud",
+    "at": [
+     440,
+     -110
+    ],
+    "bed": -0.943,
+    "water": {
+     "spring_low": -1.257,
+     "mean": 0.943,
+     "spring_high": 3.143
+    }
+   }
+  ]
+ },
+ "doors": [
+  {
+   "id": "door.nsc_strait",
+   "kind": "sea",
+   "edge": "west, the whole wall",
+   "centre": [
+    -456,
+    0
+   ],
+   "size": [
+    6,
+    560
+   ],
+   "targetArrival": "to be set when the strait is drawn",
+   "ownArrival": "strait",
+   "arrival": [
+    -416,
+    -90
+   ],
+   "onFootOnly": false,
+   "shut": false
+  },
+  {
+   "id": "door.nsc_east_road",
+   "kind": "road",
+   "centre": [
+    477,
+    70
+   ],
+   "size": [
+    6,
+    5.8
+   ],
+   "ownArrival": "east_road",
+   "arrival": [
+    466,
+    70
+   ],
+   "onFootOnly": true,
+   "shut": true,
+   "barrier": "a red and white bar across the road"
+  },
+  {
+   "id": "door.nsc_ferry",
+   "kind": "ferry",
+   "ownArrival": "ferry",
+   "arrival": [
+    -46,
+    47
+   ],
+   "disembark": [
+    -46,
+    47
+   ],
+   "onFootOnly": false,
+   "shut": false,
+   "note": "a crossing, not a trigger on the ground"
+  }
+ ],
+ "edges": {
+  "west": {
+   "ground": "open strait, -20.0 on every texel",
+   "closed": false,
+   "runs": [
+    {
+     "kind": "open water (below the spring low)",
+     "from": 279.75,
+     "to": -279.75,
+     "ground": [
+      -20,
+      -20
+     ]
+    }
+   ]
+  },
+  "north": {
+   "closed": true,
+   "runs": [
+    {
+     "kind": "open water (below the spring low)",
+     "from": -479.75,
+     "to": -358.25,
+     "ground": [
+      -20,
+      -5.167
+     ]
+    },
+    {
+     "kind": "land",
+     "from": -357.75,
+     "to": 479.75,
+     "ground": [
+      5.357,
+      16.071
+     ]
+    }
+   ]
+  },
+  "south": {
+   "closed": true,
+   "runs": [
+    {
+     "kind": "open water (below the spring low)",
+     "from": -479.75,
+     "to": 179.25,
+     "ground": [
+      -20,
+      -2.299
+     ]
+    },
+    {
+     "kind": "the shore (between the tides)",
+     "from": 179.75,
+     "to": 190.25,
+     "ground": [
+      -2.112,
+      2.121
+     ]
+    },
+    {
+     "kind": "land",
+     "from": 190.75,
+     "to": 479.75,
+     "ground": [
+      2.322,
+      5.32
+     ]
+    }
+   ]
+  },
+  "east": {
+   "closed": true,
+   "road_at": [
+    480,
+    70
+   ],
+   "road_height": 6,
+   "runs": [
+    {
+     "kind": "land",
+     "from": 279.75,
+     "to": -279.75,
+     "ground": [
+      2.97,
+      7.666
+     ]
+    }
+   ]
+  }
+ },
+ "keyscenes": {
+  "rule": "keyscene.nsc_<name>; box [x0, x1, y0, y1]",
+  "list": [
+   {
+    "id": "keyscene.nsc_ferry",
+    "name": "the ferry landing",
+    "box": [
+     -200,
+     80,
+     2,
+     96
+    ]
+   },
+   {
+    "id": "keyscene.nsc_main_street",
+    "name": "Main Street",
+    "box": [
+     10,
+     85,
+     96,
+     232
+    ]
+   },
+   {
+    "id": "keyscene.nsc_cargo_quay",
+    "name": "the cargo quay",
+    "box": [
+     88,
+     326,
+     -24,
+     92
+    ]
+   },
+   {
+    "id": "keyscene.nsc_cove",
+    "name": "the fishing cove",
+    "box": [
+     -335,
+     -186,
+     62,
+     176
+    ]
+   },
+   {
+    "id": "keyscene.nsc_light",
+    "name": "the light and the breakwater",
+    "box": [
+     -388,
+     -290,
+     -30,
+     168
+    ]
+   },
+   {
+    "id": "keyscene.nsc_market",
+    "name": "the market hall and the rope works",
+    "box": [
+     90,
+     300,
+     104,
+     170
+    ]
+   },
+   {
+    "id": "keyscene.nsc_hill",
+    "name": "the hill",
+    "box": [
+     100,
+     210,
+     215,
+     278
+    ]
+   },
+   {
+    "id": "keyscene.nsc_dry_dock",
+    "name": "the dry dock",
+    "box": [
+     328,
+     440,
+     -56,
+     60
+    ]
+   }
+  ]
+ },
+ "cells": {
+  "rule": "cells of 120 x 112 m, 3840 x 3584 px; rows A (north) to E, columns 1 (west) to 8",
+  "built": [
+   "A5",
+   "A6",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6",
+   "B7",
+   "B8",
+   "C2",
+   "C3",
+   "C4",
+   "C5",
+   "C6",
+   "C7",
+   "C8",
+   "D8"
+  ],
+  "strips": {
+   "B1e": [
+    -388,
+    56,
+    -360,
+    168
+   ],
+   "C1e": [
+    -388,
+    -56,
+    -360,
+    56
+   ]
+  }
+ },
+ "ids": {
+  "prefix": "nsc",
+  "rule": "type.nsc_snake_case; proposed, append-only once taken in"
+ },
+ "checkpoints": [
+  {
+   "id": "edge.nsc_west_mid",
+   "at": [
+    -479.75,
+    0
+   ],
+   "plan": -20,
+   "texture": -20,
+   "tol": 0.01,
+   "what": "the strait at the west door"
+  },
+  {
+   "id": "ferry.nsc_berth_mid",
+   "at": [
+    -129,
+    40
+   ],
+   "plan": -12.1,
+   "texture": -12.112,
+   "tol": 0.4,
+   "what": "the bed under the ferry's middle, deeper than the -10.2 it must have"
+  },
+  {
+   "id": "quay.nsc_berth_west",
+   "at": [
+    147,
+    -9
+   ],
+   "plan": -10.4,
+   "texture": -10.4,
+   "tol": 0.6,
+   "what": "the bed at the west berth"
+  },
+  {
+   "id": "quay.nsc_berth_east",
+   "at": [
+    257,
+    -9
+   ],
+   "plan": -10.4,
+   "texture": -10.4,
+   "tol": 0.6,
+   "what": "the bed at the east berth"
+  },
+  {
+   "id": "dock.nsc_floor",
+   "at": [
+    380,
+    -37
+   ],
+   "plan": -5.8,
+   "texture": -5.8,
+   "tol": 0.01,
+   "what": "the dock's floor"
+  },
+  {
+   "id": "quay.nsc_top",
+   "at": [
+    200,
+    20
+   ],
+   "plan": 3.4,
+   "texture": 3.4,
+   "tol": 0.01,
+   "what": "the quay"
+  },
+  {
+   "id": "landing.nsc_top",
+   "at": [
+    0,
+    30
+   ],
+   "plan": 3.4,
+   "texture": 3.4,
+   "tol": 0.01,
+   "what": "the landing"
+  },
+  {
+   "id": "street.nsc_foot",
+   "at": [
+    40,
+    104
+   ],
+   "plan": 4.4,
+   "texture": 4.381,
+   "tol": 0.1,
+   "what": "the foot of Main Street"
+  },
+  {
+   "id": "street.nsc_mid",
+   "at": [
+    40,
+    163
+   ],
+   "plan": 10,
+   "texture": 10,
+   "tol": 0.05,
+   "what": "half way up"
+  },
+  {
+   "id": "street.nsc_head",
+   "at": [
+    40,
+    226
+   ],
+   "plan": 16,
+   "texture": 16,
+   "tol": 0.01,
+   "what": "the head of the street"
+  },
+  {
+   "id": "terrace.nsc_lower",
+   "at": [
+    10,
+    165
+   ],
+   "plan": 9,
+   "texture": 9,
+   "tol": 0.01,
+   "what": "the lower terrace"
+  },
+  {
+   "id": "terrace.nsc_upper",
+   "at": [
+    -10,
+    203
+   ],
+   "plan": 14,
+   "texture": 14,
+   "tol": 0.01,
+   "what": "the upper terrace"
+  },
+  {
+   "id": "hill.nsc_top",
+   "at": [
+    150,
+    250
+   ],
+   "plan": 22,
+   "texture": 21.997,
+   "tol": 0.05,
+   "what": "the hill"
+  },
+  {
+   "id": "light.nsc_foot",
+   "at": [
+    -338,
+    130
+   ],
+   "plan": 12,
+   "texture": 12.139,
+   "tol": 0.8,
+   "what": "the light's ground"
+  },
+  {
+   "id": "road.nsc_east",
+   "at": [
+    479.75,
+    70
+   ],
+   "plan": 6,
+   "texture": 6,
+   "tol": 0.02,
+   "what": "the road at the east edge"
+  }
+ ],
+ "stillpoints": [
+  {
+   "id": "pond.nsc_heath",
+   "at": [
+    -128,
+    206
+   ],
+   "plan": 9.8,
+   "texture": 9.8,
+   "tol": 0.01
+  },
+  {
+   "id": "pond.nsc_east",
+   "at": [
+    390,
+    196
+   ],
+   "plan": 8.6,
+   "texture": 8.6,
+   "tol": 0.01
+  }
+ ],
+ "stats": {
+  "texels": 2150400,
+  "heightRange": [
+   -20,
+   21.997
+  ],
+  "stillTexels": 10413,
+  "dryM2": {
+   "spring_low": 244296.75,
+   "mean": 237135.75,
+   "spring_high": 233601
+  },
+  "waterShare": 0.554,
+  "paintM2": {
+   "Silt": 282570.75,
+   "Grass": 153406.75,
+   "Dirt": 47377,
+   "Shelf": 31204,
+   "Talus": 10078,
+   "Mud": 4079.25,
+   "Irishmoss": 3999.75,
+   "Rockweed": 2296,
+   "Ledge": 1578.25,
+   "Shingle": 528.25,
+   "Path": 482
+  }
+ },
+ "textures": {
+  "height": {
+   "file": "NewScotlandSeabed_HeightTex_plan.png",
+   "format": "16-bit grey PNG (IHDR, one IDAT, IEND), 1920 x 1120, codes big-endian, filter 0, deflate 9",
+   "decode": "height = -24 + 48 x code / 65535",
+   "fileBytes": 1943016,
+   "fileSha256": "ecb44cc091c6bb2e3213732ce58ac07263e56108f29a903cecbc7f96b39bf140",
+   "pixelsSha256": "295f1078e2aff2d61ee2203ddfd170cfef850737e5892b0d2600cb749d577b9d"
+  },
+  "still": {
+   "file": "NewScotlandSeabed_StillTex_plan.png",
+   "format": "the same",
+   "decode": "code 0 = no still water; else level = -24 + 48 x code / 65535 (filter the codes, then decode)",
+   "fileBytes": 14210,
+   "fileSha256": "f595d32d5295ffe60f733af85d3e0509f5e23e021ff6d22562acb1f7f731d2a6",
+   "pixelsSha256": "1e0f42410fc13f1f7977f295335667d80c6eb9d381e2ba59c2ea1f6973059d45"
+  },
+  "splatA": {
+   "file": "NewScotlandSplatA.png",
+   "format": "8-bit RGBA PNG, 1920 x 1120",
+   "decode": "channel c of map m is ground kind 4 x m + c",
+   "kinds": [
+    "Grass",
+    "Marram",
+    "Sand",
+    "Shingle"
+   ],
+   "fileBytes": 36032,
+   "fileSha256": "e800ed25c43b510920af974c3d708053361eaa2d87b76aa1b8af835650684126",
+   "pixelsSha256": "9d66df1597d97b76723bcb9fe5a91b2045928b562c3c6d2d8492f2d12fc78898"
+  },
+  "splatB": {
+   "file": "NewScotlandSplatB.png",
+   "format": "8-bit RGBA PNG, 1920 x 1120",
+   "decode": "channel c of map m is ground kind 4 x m + c",
+   "kinds": [
+    "Ripple",
+    "Shelf",
+    "Silt",
+    "Dirt"
+   ],
+   "fileBytes": 41416,
+   "fileSha256": "c3f7527d31c2d0735d964061e8c92e9e1f59b88173fcc5811dad44c56b00b35c",
+   "pixelsSha256": "fbeb3e682cb3378b9350f9add19f2b756c4add697100bf7c91dde03479a9522f"
+  },
+  "splatC": {
+   "file": "NewScotlandSplatC.png",
+   "format": "8-bit RGBA PNG, 1920 x 1120",
+   "decode": "channel c of map m is ground kind 4 x m + c",
+   "kinds": [
+    "Marsh",
+    "Sedge",
+    "Foreshore",
+    "Talus"
+   ],
+   "fileBytes": 19627,
+   "fileSha256": "5bd8b5aa4f43173ef07ee50dd3b9ef1c7fc106362334f7aa1b23fc7097319758",
+   "pixelsSha256": "617aeea31833bfd3ee231497c64b7a30f19429d43c552bd1ae3607dbde4808f7"
+  },
+  "splatD": {
+   "file": "NewScotlandSplatD.png",
+   "format": "8-bit RGBA PNG, 1920 x 1120",
+   "decode": "channel c of map m is ground kind 4 x m + c",
+   "kinds": [
+    "Ledge",
+    "Rockweed",
+    "Musselbed",
+    "Oysterreef"
+   ],
+   "fileBytes": 16384,
+   "fileSha256": "4e2711ce7cdf425ecdca3e83eb39bb139196a9d61f6351380b564eb2331cd70b",
+   "pixelsSha256": "b993a23c1ff94394eef9619df8a2045e1c842dfee46edf10656ed4fb1a78c185"
+  },
+  "splatE": {
+   "file": "NewScotlandSplatE.png",
+   "format": "8-bit RGBA PNG, 1920 x 1120",
+   "decode": "channel c of map m is ground kind 4 x m + c",
+   "kinds": [
+    "Eelgrass",
+    "Irishmoss",
+    "Lawn",
+    "Mud"
+   ],
+   "fileBytes": 15177,
+   "fileSha256": "34f9c09f53775c57fd929393724a472ea47cf03aaa5b43e5b79b09ed5be99af7",
+   "pixelsSha256": "4a8ab6cc43610cecce9dd293bccf5ca6c10c4ddd6d9d25e78ae02d355ef110f7"
+  },
+  "splatF": {
+   "file": "NewScotlandSplatF.png",
+   "format": "8-bit RGBA PNG, 1920 x 1120",
+   "decode": "channel c of map m is ground kind 4 x m + c",
+   "kinds": [
+    "Path",
+    "empty: waits for ground-10",
+    "empty: waits for ground-10",
+    "empty: waits for ground-10"
+   ],
+   "fileBytes": 11157,
+   "fileSha256": "2a4d6bfd5528d6d3c6e57ee1cbb183dab6c290e465a315aaf0e26e9cba92348b",
+   "pixelsSha256": "5a5e955ed97903213d6e21743884208f4bd97a5209bc1bdb67aaddcf540aed22"
+  }
+ }
+}
