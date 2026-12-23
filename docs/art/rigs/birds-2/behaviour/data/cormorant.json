@@ -1,0 +1,6 @@
+{
+  "species": "bird.double_crested_cormorant",
+  "sidecar": {
+    "FLOCK": { "note": "Loose company, not a wheeling flock. flee_radius_m is where the game looks: the careful distance.", "size": [1, 5], "spacing_m": 1.6, "alt_m": [0.5, 3], "flee_radius_m": 4, "flee_hasty_m": 8, "alert_margin_m": 4, "settle_after_s": 6, "return_after_s": 40, "relocate_m": [24, 40] }
+  }
+}
