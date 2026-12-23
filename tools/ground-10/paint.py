@@ -95,7 +95,35 @@ def paint(region, verify):
         doors[spot(u, v)] = True
     if "network" in cfg:
         path_cells(roads, json.loads((DATA / cfg["network"]).read_text())["routes"])
-    # PLAN
+    if "plan" in cfg:
+        plan = json.loads((DATA / cfg["plan"]).read_text())
+        for routes in ("roads", "lanes", "drives", "paths"):
+            path_cells(roads, plan[routes])
+        for lots in plan["lots"].values():
+            if not isinstance(lots, list):
+                continue
+            for lot in lots:
+                if "at" not in lot or lot.get("stage", 1) > 1:
+                    continue
+                u, v = lot["at"]
+                width, depth = lot.get("size", [0, 0])
+                du, dv = {"W":(-1, 0), "E":(1, 0), "S":(0,-1), "N":(0,1)}.get(lot.get("faces"), (0, 0))
+                row, col = spot(u + du*depth/2, v + dv*depth/2)
+                if 0 <= row < h and 0 <= col < w:
+                    doors[row, col] = True
+                if "farmhouse" in lot["id"] or "clubhouse" in lot["id"]:
+                    cfg["lawns"].append([u, v, width+8, depth+8, 128])
+        for stand in plan["woods"]:
+            if "poly" in stand:
+                poly = stand["poly"]
+                inside = np.zeros_like(woods)
+                for (u,v), (r,s) in zip(poly, poly[1:]+poly[:1]):
+                    if v != s:
+                        inside ^= ((y > v) != (y > s)) & (x < (r-u)*(y-v)/(s-v)+u)
+                woods |= inside
+            elif "at" in stand and "r" in stand:
+                u, v = stand["at"]
+                woods |= (x-u)**2 + (y-v)**2 < stand["r"]**2
     for mask, key in [(roads, "road"), (doors, "door")]:
         if not mask.any():
             raise ValueError(region + ": no " + key + " positions")
