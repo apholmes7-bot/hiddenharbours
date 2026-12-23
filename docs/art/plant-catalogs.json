@@ -1,0 +1,64 @@
+{
+  "catalogs": [
+    {
+      "source": "docs/art/rigs/plants",
+      "keys": [
+        "SugarKelp",
+        "IrishMoss",
+        "Eelgrass",
+        "KnottedWrack",
+        "Bladderwrack",
+        "SeaLettuce",
+        "Cordgrass",
+        "Glasswort",
+        "SaltmeadowHay",
+        "BlackRush",
+        "Cattail",
+        "Threesquare",
+        "MarramGrass",
+        "BeachPea"
+      ]
+    },
+    {
+      "source": "docs/art/rigs/plants-land-6",
+      "keys": [
+        "LowbushBlueberry",
+        "SheepLaurel",
+        "Rhodora",
+        "BlackHuckleberry",
+        "CommonJuniper",
+        "Leatherleaf",
+        "SweetGale",
+        "WinterberryHolly",
+        "SpeckledAlder",
+        "PussyWillow",
+        "RedOsierDogwood",
+        "Meadowsweet",
+        "Steeplebush",
+        "Raspberry",
+        "WildRose",
+        "StaghornSumac",
+        "Serviceberry",
+        "BeakedHazelnut",
+        "WildRaisin",
+        "RedElderberry",
+        "Bayberry",
+        "SweetFern",
+        "Lupin",
+        "LadySlipper",
+        "Fireweed",
+        "QueenAnne",
+        "Goldenrod",
+        "OxeyeDaisy",
+        "BlueFlag",
+        "Buttercup",
+        "MeadowGrass",
+        "Timothy",
+        "SoftRush",
+        "TussockSedge",
+        "OstrichFern",
+        "MarshMarigold"
+      ]
+    }
+  ]
+}

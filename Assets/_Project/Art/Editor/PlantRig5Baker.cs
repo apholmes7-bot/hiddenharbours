@@ -1,6 +1,8 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
@@ -18,7 +20,7 @@ namespace HiddenHarbours.Art.Editor
         [Serializable] public sealed class Catalog { public int ppu; public Species[] species; }
         [Serializable] public sealed class Species
         {
-            public string key;
+            public string key, main;
             public Page[] pages;
             public Cell[] cells;
             public Gap[] dormant;
@@ -33,29 +35,76 @@ namespace HiddenHarbours.Art.Editor
             public float heightM;
         }
 
-        [MenuItem("Hidden Harbours/Art/Bake Plant Rig 5")]
+        [Serializable] public sealed class Plan { public Kit[] catalogs; }
+        [Serializable] public sealed class Kit { public string source; public string[] keys; }
+        public static Kit[] Kits => JsonUtility.FromJson<Plan>(File.ReadAllText("docs/art/plant-catalogs.json")).catalogs;
+
+        public static Dictionary<string, Species> Resolve(Kit[] kits, IEnumerable<string> required)
+        {
+            var entries = new Dictionary<string, Species>(StringComparer.Ordinal);
+            foreach (var kit in kits)
+            {
+                var catalog = JsonUtility.FromJson<Catalog>(File.ReadAllText(kit.source + "/catalog.json"));
+                if (catalog.ppu != 32) throw new InvalidOperationException("Plant PPU changed in " + kit.source);
+                var available = new Dictionary<string, Species>(StringComparer.Ordinal);
+                foreach (var row in catalog.species)
+                    if (!available.TryAdd(row.key, row)) throw new InvalidOperationException("Duplicate plant " + row.key);
+                foreach (var key in kit.keys)
+                {
+                    if (!available.TryGetValue(key, out var row)) throw new InvalidOperationException("Missing plant " + key);
+                    if (!entries.TryAdd(key, row)) throw new InvalidOperationException("Duplicate plant " + key);
+                }
+            }
+            foreach (var key in required)
+                if (!entries.ContainsKey(key)) throw new InvalidOperationException("Missing plant " + key);
+            return entries;
+        }
+
+        static IEnumerable<string> RequiredKeys() =>
+            Directory.GetFiles(DefFolder, "Plant_*.asset").Select(p => Path.GetFileNameWithoutExtension(p).Substring("Plant_".Length));
+
+        [MenuItem("Hidden Harbours/Art/Bake Plant Catalogs")]
         public static void Bake()
         {
+            var kits = Kits;
+            var entries = Resolve(kits, RequiredKeys());
             string project = Directory.GetParent(Application.dataPath).FullName;
-            var start = new ProcessStartInfo("node", "\"" + Path.Combine(project, Source, "bake.cjs") + "\" \"" + Path.Combine(project, Destination) + "\"")
-            { WorkingDirectory = project, UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
-            using (var process = Process.Start(start))
+            // Older scripts always emit a whole kit. Keep their unselected sheets out of Assets.
+            foreach (var kit in kits)
             {
-                var output = process.StandardOutput.ReadToEndAsync(); var error = process.StandardError.ReadToEndAsync();
-                process.WaitForExit();
-                if (process.ExitCode != 0) throw new InvalidOperationException(error.Result);
-                Debug.Log(output.Result);
+                string stage = Path.Combine(project, "Library", "PlantBake", Guid.NewGuid().ToString("N"));
+                Directory.CreateDirectory(stage);
+                try
+                {
+                    var start = new ProcessStartInfo("node", "\"" + Path.Combine(project, kit.source, "bake.cjs") + "\" \"" + stage + "\"")
+                    { WorkingDirectory = project, UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true };
+                    using (var process = Process.Start(start))
+                    {
+                        var output = process.StandardOutput.ReadToEndAsync();
+                        var error = process.StandardError.ReadToEndAsync();
+                        process.WaitForExit();
+                        if (process.ExitCode != 0) throw new InvalidOperationException(error.Result);
+                        Debug.Log(output.Result);
+                    }
+                    foreach (string key in kit.keys)
+                        for (int i = 0; i < entries[key].pages.Length; i++)
+                            foreach (string channel in new[] { "unlit", "normal", "light", "detail" })
+                            {
+                                string file = $"{key}_{i}_{channel}.png";
+                                File.Copy(Path.Combine(stage, file), Path.Combine(Destination, file), true);
+                            }
+                }
+                finally { Directory.Delete(stage, true); }
             }
             Import();
         }
 
         public static void Import()
         {
-            var cat = JsonUtility.FromJson<Catalog>(File.ReadAllText(Source + "/catalog.json"));
-            if (cat.ppu != 32 || cat.species.Length != 50) throw new InvalidOperationException("Plant catalog changed");
+            var entries = Resolve(Kits, RequiredKeys());
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             int gaps = 0;
-            foreach (var sp in cat.species)
+            foreach (var sp in entries.Values)
             {
                 var def = AssetDatabase.LoadAssetAtPath<PlantSpeciesDef>(DefFolder + "/Plant_" + sp.key + ".asset");
                 if (def == null || def.SpeciesKey != sp.key) throw new InvalidOperationException("Missing plant Def " + sp.key);
@@ -96,7 +145,7 @@ namespace HiddenHarbours.Art.Editor
             if (AssetDatabase.LoadAssetAtPath<Material>(matPath) == null)
                 AssetDatabase.CreateAsset(new Material(shader), matPath);
             AssetDatabase.SaveAssets();
-            Debug.Log("Plant rig 5: imported 50 species. Dormant cells: " + gaps + ".");
+            Debug.Log("Imported " + entries.Count + " plant entries. Dormant cells: " + gaps + ".");
         }
         static Texture2D Load(string key, int page, string channel, Page spec)
         {
