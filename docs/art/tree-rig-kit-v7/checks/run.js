@@ -3,6 +3,7 @@
 //   node checks/run.js                 every check, every species → checks/out/<name>.txt; exit 1 on any failure
 //   node checks/run.js outlines feet   just those          ·  node checks/run.js --only RedMaple,WhiteSpruce [checks]
 //   node checks/run.js sidecars        (re)write docs/art/rigs/gameplay/trees/treeIsoRig7.<Key>.gameplay.json
+//   node checks/run.js table           the table for the game side, as markdown
 //   node checks/run.js sums            (re)write SHA256SUMS.txt
 //   node checks/run.js bake <dir>      a full bake to disk
 // Species run side by side in child processes (JOBS=4), each check reading the same drawn frames.
@@ -118,6 +119,13 @@ const PER = {
     const sp = R.byKey[k]; if (sp.evergreen && !sp.dead) return [[true, 'an evergreen: its snow lies on the leaf masses']];
     let lost = 0, caps = 0, wood = 0, white = 0; for (const h of sp.habits) for (let v = 0; v < R.variantsOf(k, h); v++) { const fr = frame(k, h, v, 'bare'), W = fr.w, N = W * fr.h; for (let i = 0; i < N; i++) { if (fr.part[i] >= 0 && fr.snow[i] <= 200) white++; if (!M.isW(fr, i)) continue; wood++; if (fr.snow[i] > 200) continue; caps++; let j = i; while (j < N && M.isW(fr, j) && fr.snow[j] <= 200) j += W; if (j >= N || !M.isW(fr, j)) lost++; } }
     return [[lost === 0, caps + ' px of snow on ' + wood + ' px of bare wood; ' + lost + ' in a column with no dark wood under it'], [caps + (sp.dead ? white : 0) > 0, 'snow lies on the bare tree']];
+  },
+  snowline(k) {  // a tree that drops its leaves: its thick bare limbs carry a broken white line under full snow
+    const sp = R.byKey[k]; if (sp.evergreen || sp.dead) return [[true, 'its snow is pass 6\'s']]; const o = []; let e = 0, w = 0, long = 0, bad = 0; for (const h of sp.habits) for (let v = 0; v < R.variantsOf(k, h); v++) { const s = M.snowLine(R, frame(k, h, v, 'bare')); e += s.edge; w += s.edge * s.share; long = Math.max(long, s.longest); if (s.edge >= 30 && (s.share < 0.6 || s.share > 0.95)) bad++; }
+    return e < 30 ? [[true, 'its limbs are too thin to hold a line (' + e + ' px of edge in all)']] : [[bad === 0 && long <= 22, pct(w / e) + ' of ' + e + ' px of upper edge is white on limbs 3 px thick or more (60 to 95 % on every drawing), the longest stretch ' + long + ' px (22 or less); ' + bad + ' drawings outside']];
+  },
+  southside(k) { // who may stand south of a path: a wood's broadleaves and white pine, whose bare trunks hide nobody
+    const sp = R.byKey[k]; if (sp.lying) return [[true, 'lies on the ground']]; const o = []; for (const h of sp.habits) { const d = Array.from({ length: R.variantsOf(k, h) }, (_, v) => M.southOf(R, frame(k, h, v, sp.dead ? 'bare' : 'full'))), must = h === 'mature' && (!sp.conifer || k === 'WhitePine'); o.push([!must || Math.min(...d) >= 4, h + ': nobody is hidden on a path up to ' + d.join(', ') + ' m north of it' + (must ? ' (4 or more)' : '')]); } return o;
   },
   fruit(k) {     // fruit: whole clusters, only on a species that bears, only where it belongs
     const sp = R.byKey[k]; let other = 0, small = 0, pieces = 0; const per = [];
@@ -239,11 +247,13 @@ const ALL = {
     tryIt('masses: every leaf mass of the maple one size', () => set(G('RedMaple', 'mature'), 'sizes', G('RedMaple', 'mature').sizes.map(() => 0.3)), () => PER.masses('RedMaple'));
     tryIt('feet: the maple\'s roots cut to stubs', () => set(G('RedMaple', 'yard'), 'roots', { n: 3, reach: -0.4, rise: 0.3 }), () => PER.feet('RedMaple'));
     { const ks = KEYS.filter(k => !R.byKey[k].dead); if (ks.length > 1) tryIt('greens: one species given another\'s summer', () => set(R.byKey[ks[1]].ramps, 'summer', R.byKey[ks[0]].ramps.summer), () => ALL.greens()); }
-    tryIt('leafsize: the broad leaf put on the small shore spruce', () => set(G('WhiteSpruce', 'coast'), 'grain', 'broad'), () => PER.leafsize('WhiteSpruce'));
+    tryIt('leafsize: the broad leaf put on the small apple', () => set(G('AppleTree', 'yard'), 'grain', 'broad'), () => PER.leafsize('AppleTree'));
     tryIt('memory: 70 MB more', () => { globalThis.__extraMB = 70; return () => { globalThis.__extraMB = 0; }; }, () => ALL.memory());
     tryIt('same: a tree that remembers how often it was drawn', () => { const f = R.frame; let n = 0; R.frame = (k, q) => { const fr = f(k, q); fr.snow[fr.pivot[1] * fr.w + fr.pivot[0]] = n++ & 63; fr.part[fr.pivot[1] * fr.w + fr.pivot[0]] = 0; return fr; }; return () => { R.frame = f; }; }, () => PER.same('WhiteSpruce'));
     tryIt('twopicture: the hold numbers scattered leaf by leaf', () => { const f = R.twoPicture; R.twoPicture = (k, q) => { const cut = R.leafStep(q.step).cut, full = R.frame(k, { habit: q.habit, variant: q.variant, shape: 'full' }), fr = R.frame(k, { habit: q.habit, variant: q.variant, shape: 'bare' }), off = fr.parts.length; fr.parts = fr.parts.concat(full.parts); for (let i = 0; i < fr.part.length; i++) { const n = full.leaf[i] >= 0 ? 1 + (full.leaf[i] * 7919) % 254 : full.order[i]; if (!full.order[i] || n <= cut) continue; fr.part[i] = full.part[i] + off; for (const c of ['face', 'mat', 'occ', 'brk', 'order', 'leaf', 'depth', 'snow', 'hz']) fr[c][i] = full[c][i]; for (let c = 0; c < 3; c++) fr.nv[i * 3 + c] = full.nv[i * 3 + c]; } return fr; }; return () => { R.twoPicture = f; }; }, () => PER.twopicture('MountainAsh'));
     tryIt('litter: the leaves on the ground cut to crumbs', () => { const f = R.litter; R.litter = (k) => { const fr = f(k); for (let i = 0; i < fr.leaf.length; i++) if (i % 3 || (i / fr.w | 0) % 2) { fr.leaf[i] = -1; fr.part[i] = -1; } return fr; }; return () => { R.litter = f; }; }, () => PER.litter('RedMaple'));
+    tryIt('snowline: the snow brushed off every limb', () => { const f = R.frame; R.frame = (k, q) => { const fr = f(k, q); fr.snow = fr.snow.map((s, i) => fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'limb' ? 255 : s); return fr; }; return () => { R.frame = f; }; }, () => PER.snowline('RedOak'));
+    tryIt('southside: the wood maple grown as the yard one', () => set(R.byKey.RedMaple.grow, 'mature', Object.assign({}, G('RedMaple', 'yard'), { v: [0, 1, 0, 1].map(i => G('RedMaple', 'yard').v[i]) })), () => PER.southside('RedMaple'));
     tryIt('footprints: a fallen trunk that lost its footprint', () => { const f = R.footprintOf; R.footprintOf = () => []; return () => { R.footprintOf = f; }; }, () => ALL.footprints());
     return o;
   },
@@ -275,6 +285,7 @@ module.exports = { PER, ALL, R, KEYS, frame, loosePieces };
 async function main() {
   const args = process.argv.slice(2), oi = args.indexOf('--only'); let keys = KEYS; if (oi >= 0) { keys = args[oi + 1].split(','); args.splice(oi, 2); }
   if (args[0] === '--child') { const job = JSON.parse(args[1]), out = []; for (const c of job.checks) { let r; try { r = await (job.key ? PER[c](job.key) : ALL[c]()); } catch (e) { r = [[false, 'threw: ' + (e.stack || e).split('\n').slice(0, 3).join(' | ')]]; } out.push([c, job.key, r]); } process.stdout.write(JSON.stringify(out)); return; }
+  if (args[0] === 'table') return console.log(require('./write.js').table());
   for (const cmd of ['sidecars', 'bake']) if (args[0] === cmd) return require('./write.js')[cmd](args[1]);
   if (args[0] === 'sums' && args.length === 1) return require('./write.js').sums();
   const want = args.length ? args : Object.keys(PER).concat(Object.keys(ALL)), per = want.filter(c => PER[c]), all = want.filter(c => ALL[c]), jobs = [];
