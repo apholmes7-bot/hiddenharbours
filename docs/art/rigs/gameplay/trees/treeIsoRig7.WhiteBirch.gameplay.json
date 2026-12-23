@@ -10,7 +10,7 @@
   ],
   "rig": "Art/treeIsoRig7.js",
   "exportSymbol": "TreeRig7",
-  "derivedFromRigSha256": "1400b0406e600963af664d13e0ccb9a548dba8ca3b4141269b7f0c84aeb9dec3",
+  "derivedFromRigSha256": "e82f1e2c4629cafb34069304a7a170cced682ff028878e4bfdda59d5b47b093b",
   "species": "WhiteBirch",
   "frame": {
     "units": "metres (scene)",
@@ -572,24 +572,24 @@
           {
             "plan_rect_m": [
               -1.791,
-              1.883,
+              1.909,
               -1.557,
               1.385
             ],
             "base_m": 5.95,
             "top_m": 10.794,
-            "parts": 701
+            "parts": 935
           },
           {
             "plan_rect_m": [
               -2.012,
               2.079,
               -1.35,
-              0.92
+              0.996
             ],
             "base_m": 5.161,
             "top_m": 10.344,
-            "parts": 771
+            "parts": 996
           },
           {
             "plan_rect_m": [
@@ -600,7 +600,7 @@
             ],
             "base_m": 7.003,
             "top_m": 11.148,
-            "parts": 875
+            "parts": 1101
           },
           {
             "plan_rect_m": [
@@ -610,8 +610,8 @@
               1.602
             ],
             "base_m": 3.67,
-            "top_m": 8.953,
-            "parts": 761
+            "top_m": 8.984,
+            "parts": 968
           }
         ]
       },
@@ -706,7 +706,7 @@
             ],
             "base_m": 2.096,
             "top_m": 9.061,
-            "parts": 1399
+            "parts": 1766
           },
           {
             "plan_rect_m": [
@@ -717,7 +717,7 @@
             ],
             "base_m": 2.035,
             "top_m": 8.291,
-            "parts": 1322
+            "parts": 1689
           }
         ]
       },
@@ -804,24 +804,24 @@
           {
             "plan_rect_m": [
               -0.563,
-              4.086,
+              4.115,
               -1.883,
               1.418
             ],
             "base_m": 0.253,
             "top_m": 5.017,
-            "parts": 673
+            "parts": 869
           },
           {
             "plan_rect_m": [
               -0.681,
-              3.766,
+              3.782,
               -1.721,
               1.105
             ],
             "base_m": 0.351,
             "top_m": 3.797,
-            "parts": 952
+            "parts": 1234
           }
         ]
       },

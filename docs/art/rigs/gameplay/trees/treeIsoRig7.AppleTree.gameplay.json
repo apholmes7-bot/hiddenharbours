@@ -10,7 +10,7 @@
   ],
   "rig": "Art/treeIsoRig7.js",
   "exportSymbol": "TreeRig7",
-  "derivedFromRigSha256": "1400b0406e600963af664d13e0ccb9a548dba8ca3b4141269b7f0c84aeb9dec3",
+  "derivedFromRigSha256": "e82f1e2c4629cafb34069304a7a170cced682ff028878e4bfdda59d5b47b093b",
   "species": "AppleTree",
   "frame": {
     "units": "metres (scene)",
@@ -523,13 +523,13 @@
           {
             "plan_rect_m": [
               -2.894,
-              2.225,
-              -1.693,
+              2.322,
+              -1.748,
               1.92
             ],
             "base_m": 1.542,
-            "top_m": 4.776,
-            "parts": 2266
+            "top_m": 4.847,
+            "parts": 3007
           },
           {
             "plan_rect_m": [
@@ -539,8 +539,8 @@
               2.161
             ],
             "base_m": 1.091,
-            "top_m": 4.566,
-            "parts": 1950
+            "top_m": 4.593,
+            "parts": 2479
           }
         ]
       },

@@ -10,7 +10,7 @@
   ],
   "rig": "Art/treeIsoRig7.js",
   "exportSymbol": "TreeRig7",
-  "derivedFromRigSha256": "1400b0406e600963af664d13e0ccb9a548dba8ca3b4141269b7f0c84aeb9dec3",
+  "derivedFromRigSha256": "e82f1e2c4629cafb34069304a7a170cced682ff028878e4bfdda59d5b47b093b",
   "species": "Tamarack",
   "frame": {
     "units": "metres (scene)",
@@ -448,8 +448,8 @@
               0.843
             ],
             "base_m": 1.172,
-            "top_m": 10.443,
-            "parts": 1513
+            "top_m": 10.405,
+            "parts": 958
           },
           {
             "plan_rect_m": [
@@ -459,30 +459,30 @@
               1.113
             ],
             "base_m": 0.683,
-            "top_m": 9.317,
-            "parts": 1375
+            "top_m": 9.312,
+            "parts": 676
           },
           {
             "plan_rect_m": [
-              -0.787,
-              1.152,
-              -0.268,
-              0.9
+              -0.888,
+              1.178,
+              -0.181,
+              0.939
             ],
             "base_m": 1.214,
-            "top_m": 10.273,
-            "parts": 1811
+            "top_m": 10.212,
+            "parts": 479
           },
           {
             "plan_rect_m": [
               -1.223,
-              0.854,
-              -0.404,
+              0.934,
+              -0.334,
               0.974
             ],
             "base_m": 0.951,
-            "top_m": 10.811,
-            "parts": 1240
+            "top_m": 10.848,
+            "parts": 544
           }
         ]
       },
@@ -576,8 +576,8 @@
               0.811
             ],
             "base_m": 0.485,
-            "top_m": 4.988,
-            "parts": 1301
+            "top_m": 5.025,
+            "parts": 1043
           },
           {
             "plan_rect_m": [
@@ -587,8 +587,8 @@
               0.728
             ],
             "base_m": 0.431,
-            "top_m": 3.927,
-            "parts": 901
+            "top_m": 3.868,
+            "parts": 793
           }
         ]
       },

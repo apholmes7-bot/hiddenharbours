@@ -10,7 +10,7 @@
   ],
   "rig": "Art/treeIsoRig7.js",
   "exportSymbol": "TreeRig7",
-  "derivedFromRigSha256": "1400b0406e600963af664d13e0ccb9a548dba8ca3b4141269b7f0c84aeb9dec3",
+  "derivedFromRigSha256": "e82f1e2c4629cafb34069304a7a170cced682ff028878e4bfdda59d5b47b093b",
   "species": "RedMaple",
   "frame": {
     "units": "metres (scene)",
@@ -613,22 +613,22 @@
               -2.261,
               2.425,
               -1.69,
-              1.848
+              1.832
             ],
             "base_m": 6.412,
             "top_m": 12.179,
-            "parts": 998
+            "parts": 1249
           },
           {
             "plan_rect_m": [
               -2.513,
-              2.176,
+              2.192,
               -1.071,
               1.244
             ],
             "base_m": 6.306,
             "top_m": 11.751,
-            "parts": 1084
+            "parts": 1344
           },
           {
             "plan_rect_m": [
@@ -639,18 +639,18 @@
             ],
             "base_m": 4.353,
             "top_m": 12.687,
-            "parts": 1111
+            "parts": 1366
           },
           {
             "plan_rect_m": [
               -1.918,
               2.434,
-              -1.418,
+              -1.432,
               1.652
             ],
             "base_m": 3.181,
             "top_m": 10.295,
-            "parts": 1019
+            "parts": 1273
           }
         ]
       },
@@ -745,18 +745,18 @@
             ],
             "base_m": 3.151,
             "top_m": 9.954,
-            "parts": 1986
+            "parts": 2522
           },
           {
             "plan_rect_m": [
               -3.757,
               4.057,
-              -2.284,
+              -2.448,
               2.837
             ],
             "base_m": 2.606,
-            "top_m": 9.043,
-            "parts": 1886
+            "top_m": 9.038,
+            "parts": 2358
           }
         ]
       },

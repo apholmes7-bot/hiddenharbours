@@ -10,7 +10,7 @@
   ],
   "rig": "Art/treeIsoRig7.js",
   "exportSymbol": "TreeRig7",
-  "derivedFromRigSha256": "1400b0406e600963af664d13e0ccb9a548dba8ca3b4141269b7f0c84aeb9dec3",
+  "derivedFromRigSha256": "e82f1e2c4629cafb34069304a7a170cced682ff028878e4bfdda59d5b47b093b",
   "species": "RedOak",
   "frame": {
     "units": "metres (scene)",
@@ -576,41 +576,41 @@
               2.348
             ],
             "base_m": 6.939,
-            "top_m": 13.302,
-            "parts": 407
+            "top_m": 13.514,
+            "parts": 1342
           },
           {
             "plan_rect_m": [
-              -3.057,
-              2.707,
-              -1.425,
+              -3.181,
+              2.747,
+              -1.582,
               2.047
             ],
             "base_m": 7.456,
-            "top_m": 12.655,
-            "parts": 440
+            "top_m": 12.831,
+            "parts": 1354
           },
           {
             "plan_rect_m": [
               -2.727,
-              2.161,
-              -2.58,
+              2.438,
+              -2.653,
               2.92
             ],
             "base_m": 5.564,
-            "top_m": 13.694,
-            "parts": 392
+            "top_m": 13.843,
+            "parts": 1283
           },
           {
             "plan_rect_m": [
               -2.434,
-              2.823,
+              2.9,
               -2.164,
-              2.301
+              2.402
             ],
             "base_m": 4.245,
-            "top_m": 10.892,
-            "parts": 412
+            "top_m": 11.109,
+            "parts": 1280
           }
         ]
       },
@@ -698,25 +698,25 @@
         "bare": [
           {
             "plan_rect_m": [
-              -4.735,
-              4.907,
+              -5.192,
+              5.024,
               -2.097,
               3.687
             ],
             "base_m": 3.325,
-            "top_m": 9.676,
-            "parts": 751
+            "top_m": 10.085,
+            "parts": 2280
           },
           {
             "plan_rect_m": [
-              -5.117,
-              3.802,
-              -1.813,
-              3.049
+              -5.196,
+              4.19,
+              -2.113,
+              3.195
             ],
             "base_m": 1.091,
-            "top_m": 9.326,
-            "parts": 659
+            "top_m": 9.681,
+            "parts": 2150
           }
         ]
       },
