@@ -1,6 +1,6 @@
 # Placeholder square census
 
-The Nine Mile Creek fish plant has released the layout squares, including disabled markers. The two wholesalers retain their disabled references. **66 explicit SpriteRenderer references in six prefabs** remain for `Assets/_Project/Art/Sprites/Square.png`, GUID `0c1634d5861312443ac89b42a97625b6`.
+The Nine Mile Creek plant and hall released 50 and 22 layout squares respectively, including disabled markers. The two wholesalers retain their disabled references. **44 explicit SpriteRenderer references in five prefabs** remain for `Assets/_Project/Art/Sprites/Square.png`, GUID `0c1634d5861312443ac89b42a97625b6`.
 
 ## Scope and maintenance
 
@@ -8,7 +8,7 @@ The Nine Mile Creek fish plant has released the layout squares, including disabl
 - Tint is the serialized `m_Color` RGBA value. Scale is the same object's serialized `m_LocalScale` XYZ, not accumulated parent/world scale or visible dimensions. Values retain their source precision.
 - Disabled renderers and inactive objects are included: they still carry the reference. Runtime reassignment and scene overrides are not measured.
 - This is a census of explicit references in each prefab file, not expanded nested/variant inheritance. A new explicit `m_Sprite` override referencing Square fails the guard for deliberate resolution, rather than disappearing from the scan.
-- `PlaceholderSquareCensusTests` holds the seven-prefab allowlist and reads the rows below as the per-renderer baseline. A new prefab or renderer fails. When a renderer stops using Square, **delete its row**. When the last one goes, **delete the prefab line from `KnownSquarePrefabs`** and remove its section/summary row here.
+- `PlaceholderSquareCensusTests` holds the five-prefab allowlist and reads the rows below as the per-renderer baseline. A new prefab or renderer fails. When a renderer stops using Square, **delete its row**. When the last one goes, **delete the prefab line from `KnownSquarePrefabs`** and remove its section/summary row here.
 - For an intentional object name, tint or local-scale change, update the corresponding row after reviewing the change. Do not add placeholders to make the test green.
 
 ## Prefabs
