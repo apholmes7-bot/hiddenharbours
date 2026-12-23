@@ -2,7 +2,7 @@
   "sheet": "docs/art/rigs/birds-2/birds/sheets/Eagle.png",
   "rig": "docs/art/rigs/birds-2/eagleIsoRig.js",
   "global": "EagleIso",
-  "derivedFromRigSha256": "e09ef3da9c4a1c40af929c7b8b127cf9b3939a15d3522b013cf67e12f21b87cf",
+  "derivedFromRigSha256": "8a89c785f32fa51d66eb964f2aefcc0181c6881259780b77f2314215f287017e",
   "engine": "V8 (Node, docs/art/rigs/birds-2/birds/tools/build.cjs)",
   "sheetRgbaSha256": "d3e7a318e3ee2cf6f394a8d59cbb83404d3bb2ec4e7c567e3e32bd39fa5562ad",
   "cell": {

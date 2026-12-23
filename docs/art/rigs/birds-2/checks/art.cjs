@@ -33,9 +33,10 @@ function feet(G){ const R=G.R, out=[]; for (const a of R.AORDER){ const m=R.MOTI
   return { faults:out }; }
 
 /* a mark is there in every frame of a clip or in none, as long as the head keeps its heading */
-function marks(G){ const R=G.R, out=[]; const mats=['eye','gular','cap','stripe','bill'].filter(m=>R.MATS[m]&&!(m==='stripe'));
+function marks(G){ const R=G.R, out=[]; const mats=['eye','gular','cap','stripe','bill'].filter(m=>R.MATS[m]&&!(m==='stripe')).concat(R.MARKMATS||[]);
   for (const a of R.AORDER){ const n=R.ANIMS[a].n; if (n<2) continue; const hy=frames(R,a).map(f=>(R.POSE[a][f].hy||0)), hp=frames(R,a).map(f=>(R.POSE[a][f].hp||0)); if (Math.max(...hy)-Math.min(...hy)>0.12||(R.HEADFREE||[]).includes(a)||/^(dive|surface|gulp|swallow|strike|tipup|plunge|rise)$/.test(a)||Math.max(...hp)-Math.min(...hp)>0.20) continue;
-    for (const d of D8) for (const m of mats){ const set=new Set(R.MATS[m].ramp.map(h=>rgbOf(h).join())); const c=frames(R,a).map(f=>{ const p=G.cell(a,f,d); let k=0; for (let i=0;i<p.length;i+=4) if (p[i+3]===255&&set.has([p[i],p[i+1],p[i+2]].join())) k++; return k; });
+    for (const d of D8) for (const m of mats){ if ((R.MARKMATS||[]).includes(m)&&!R.MOTION[a].loop) continue;   /* a wing patch goes out of sight when a wing opens or folds: held in the loops */
+      const set=new Set(R.MATS[m].ramp.map(h=>rgbOf(h).join())); const c=frames(R,a).map(f=>{ const p=G.cell(a,f,d); let k=0; for (let i=0;i<p.length;i+=4) if (p[i+3]===255&&set.has([p[i],p[i+1],p[i+2]].join())) k++; return k; });
       const on=c.filter(k=>k>0).length; if (on>0&&on<n) out.push(a+' d'+d+': '+m+' '+c.join(' ')); } }
   return { faults:out }; }
 

@@ -448,6 +448,89 @@
       }
      },
      "territory": "stp_eagle"
+    },
+    {
+     "id": "birdplace.stp_old_man",
+     "kind": "rock_ledge",
+     "centre": [70, -79.5],
+     "half": [6, 6],
+     "away": [0.406138, -0.913812],
+     "birds": {
+      "blackback": {
+       "cap": 3,
+       "typical": 2.2,
+       "perches": [
+        [69.2, -79.2],
+        [71.4, -79.8],
+        [70.4, -78.2]
+       ],
+       "water": [78, -92, 10, 6]
+      },
+      "guillemot": {
+       "cap": 6,
+       "typical": 4.6,
+       "perches": [
+        [67.4, -81.2],
+        [68.6, -81.8],
+        [70, -82],
+        [71.4, -81.8],
+        [72.5, -81],
+        [73, -79.8]
+       ],
+       "water": [72, -91, 12, 6]
+      }
+     }
+    },
+    {
+     "id": "birdplace.stp_sisters",
+     "kind": "rock_ledge",
+     "centre": [-49.5, -43],
+     "half": [7, 7],
+     "away": [-0.50702, -0.861934],
+     "birds": {
+      "blackback": {
+       "cap": 2,
+       "typical": 1.4,
+       "perches": [
+        [-52, -40],
+        [-47, -46]
+       ],
+       "water": [-52, -56, 9, 5]
+      },
+      "guillemot": {
+       "cap": 4,
+       "typical": 3,
+       "perches": [
+        [-53.5, -42],
+        [-50.4, -41.6],
+        [-48.4, -47.6],
+        [-45.6, -47.4]
+       ],
+       "water": [-46, -56, 10, 5]
+      }
+     }
+    },
+    {
+     "id": "birdplace.stp_mussel_bed",
+     "kind": "mussel_bed",
+     "centre": [-233, 0],
+     "half": [14, 16],
+     "away": [0.301131, 0.953583],
+     "birds": {
+      "crow": {
+       "cap": 5,
+       "typical": 4.4,
+       "perches": [
+        [-226, 9]
+       ],
+       "bed": [-233, 0, 11, 13],
+       "tide": {
+        "below": -0.4,
+        "ramp": 0.8,
+        "high_keep": 0
+       }
+      }
+     }
     }
    ]
   },
@@ -503,6 +586,27 @@
        "typical": 11,
        "water": [66, -52, 8, 6],
        "seasons": [0.6, 0.5, 0.8, 1]
+      },
+      "blackback": {
+       "cap": 2,
+       "typical": 1.5,
+       "perches": [
+        [36, -26],
+        [36.5, -40]
+       ],
+       "water": [56, -26, 8, 5]
+      },
+      "guillemot": {
+       "cap": 5,
+       "typical": 3.6,
+       "perches": [
+        [41, -30],
+        [41.4, -32],
+        [41.6, -35],
+        [41.8, -37],
+        [41.8, -40]
+       ],
+       "water": [54, -40, 9, 7]
       }
      }
     },
@@ -614,6 +718,19 @@
        "pond": [90, -166, 14, 4],
        "spread": 1.6,
        "seasons": [0, 0, 0.3, 1]
+      },
+      "crow": {
+       "cap": 3,
+       "typical": 2.2,
+       "perches": [
+        [70, -142]
+       ],
+       "bed": [74, -152, 10, 6],
+       "tide": {
+        "below": -0.4,
+        "ramp": 0.8,
+        "high_keep": 0
+       }
       }
      },
      "territory": "nmc_south"

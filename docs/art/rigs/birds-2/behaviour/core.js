@@ -120,7 +120,8 @@ function escape(ctx,from,away,n){ const R=ctx.sp.react, d=pick(ctx,R.relocate_m,
 /* ---- BOATS: the rule of GullFlush.cs, with its shipped numbers ---- */
 const BOAT={ slowLengths:1.25, fastLengths:3, fastMs:5, reactionS:2, marginM:2, movingMs:0.15 };
 const boatLead=(speed,length)=>speed<=BOAT.movingMs?0:length*lerp(BOAT.slowLengths,BOAT.fastLengths,clamp01(speed/BOAT.fastMs))+speed*BOAT.reactionS;
-/* boat: { x, y (middle), vx, vy, bx, by (bow, unit), length, beam }; is a bird at x, y in her way? scale 1 to get up, 1.5 to put down */
+/* A bird coming in asks with scale 1.5 before its water landing (land_water), a diver before it surfaces; where the answer is yes it goes
+   round again, or stays under. boat: { x, y (middle), vx, vy, bx, by (bow, unit), length, beam }; is a bird at x, y in her way? scale 1 to get up, 1.5 to put down */
 function boatThreatens(b,x,y,ring,scale){ const sp=hyp(b.vx,b.vy), hl=b.length/2, hb=b.beam/2, lx=x-b.x, ly=y-b.y; if (sp>BOAT.movingMs){ const vx=b.vx/sp, vy=b.vy/sp, a=lx*vx+ly*vy, l=Math.abs(lx*vy-ly*vx); if (l<=hb+BOAT.marginM*scale+ring*scale&&a>=-hl-ring*scale&&a<=hl+boatLead(sp,b.length)*scale) return true; }
   const al=Math.abs(lx*b.bx+ly*b.by), ac=Math.abs(lx*b.by-ly*b.bx); return hyp(Math.max(0,al-hl),Math.max(0,ac-hb))<ring*scale; }
 

@@ -7,7 +7,7 @@ const cache={};
 function load(file){ if (cache[file]) return cache[file]; let src=fs.readFileSync(file,'utf8');
   if (!/facesOf, camBasis/.test(src)) src=src.replace(/root\.(\w+Iso) = \{/, 'root.$1 = { facesOf, camBasis, projVert,');
   const box={ Math, Float32Array, Int16Array, Int8Array, Int32Array, Uint8Array, Uint8ClampedArray, Object, Array, Map, Set, JSON, Infinity, parseInt, console }; box.globalThis=box; vm.createContext(box); vm.runInContext(src,box,{filename:file});
-  const name=(src.match(/root\.(\w+Iso) =/)||src.match(/global:'(\w+)'/))[1], R=box[name]||box[src.match(/global:'(\w+)'/)[1]];
+  const R=Object.values(box).find(v=>v&&v.sheetOrder&&v.render);
   const G={ R, file, name:path.basename(file).replace('IsoRig.js',''), cells:{} };
   G.cell=(a,f,d)=>{ const k=a+f+'_'+d; return G.cells[k]||(G.cells[k]=R.render(d,{anim:a,frame:f})); };
   G.raw=(a,f,d)=>R.facesOf(R.resolve({anim:a,frame:f}),R.camBasis({dir:d}));

@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "eagleIsoRig.js",
   "exportSymbol": "EagleIso",
-  "derivedFromRigSha256": "e09ef3da9c4a1c40af929c7b8b127cf9b3939a15d3522b013cf67e12f21b87cf",
+  "derivedFromRigSha256": "8a89c785f32fa51d66eb964f2aefcc0181c6881259780b77f2314215f287017e",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",
@@ -591,7 +591,7 @@
       ]
     },
     "comes_every_s": 60,
-    "when": "by day, most of the time",
+    "when": "by day, while it sits",
     "scores_proposed": {
       "look_down": 1,
       "perch": 0.85,
@@ -609,7 +609,13 @@
       "alarm": 0.6,
       "settle": 0.75,
       "sleep": 0.7
-    }
+    },
+    "feeding": [
+      "perch",
+      "look_down",
+      "preen",
+      "call"
+    ]
   },
   "ANCHORS_PX": {
     "note": "screen offsets from the pivot at dir 0 (bill toward N); EagleIso.anchors(dir,{anim,frame}) for the rest",

@@ -1,6 +1,6 @@
 # Birds, second pass
 
-Seven birds, each with its pictures, its sidecar and (all but the gull, which the game already schedules) its behaviour as plain Node code that the game can copy number for number. Nothing here is
+Ten birds, each with its pictures, its sidecar and (all but the gull, which the game already schedules) its behaviour as plain Node code that the game can copy number for number. Nothing here is
 read by the game yet. Drawn and measured in Node only: no Unity, no C#, no game test was run.
 
 | Look at | For |
@@ -38,7 +38,7 @@ The brief's list was right on every point. Two additions from measuring: the old
 ## How a bird is made
 
 One file a bird in `birds/src/` (measures, ramps, clips), one shared `core.js` (geometry, painter, sidecar) and one `moves.js` (the wing beat, the walk). `assemble.cjs` copies them into one `<x>IsoRig.js` with one
-global, so the game still loads a single file. The painter is the gull's: same camera, same light from the upper left, five-step ramps, nearest step. Different are three things: a pixel is voted by 16
+global, so the game still loads a single file. The great black-backed gull is a look on the herring gull (`//@base seagull` in its source): 1.125 times the size, with its own colours, bill and wing. The painter is the gull's: same camera, same light from the upper left, five-step ramps, nearest step. Different are three things: a pixel is voted by 16
 samples, so edges do not break; bill, legs and stripes are drawn as whole-pixel lines; and the head's centre sits on a pixel, which is why eye, throat and stripe do not blink. `{flat:false}` and `{outline:true}` still work.
 
 A clip is a few key poses with the frames between worked out, so there are no jumps to hide. Bodies are lifted inside the cell in take-offs and landings; `baked_z` in the sidecar says how far, frame by frame.
@@ -54,6 +54,9 @@ A clip is a few key poses with the frames between worked out, so there are no ju
 | Black duck | 40 x 56 | 102 | 71 | fly 8, glide 2, splash 5, float 4, land 6, stand 3, walk 8, takeoff 4, dabble 4, tipup 8, preen_float 3, preen 3, stretch 3, sleep_float 1, sleep 1, alert_float 1, alert 1, crouch 1, alarm 3, settle 2 |
 | Eider | 40 x 56 | 102 | 100 | the drake: fly 8, glide 2, dive 4, surface 3, splash 5, float 4, patter 4, stand 3, walk 8, land 6, takeoff 4, preen_float 3, stretch 3, call 3, sleep_float 1, alert_float 1, alert 1, crouch 1, alarm 3, settle 2; the hen: float 4, dive 4, surface 3, fly 8, preen 3, sleep 1, alert 1, patter 4, splash 3 |
 | Eagle | 72 x 88 | 56 | 56 | fly 8, glide 2, perch 4, look_down 3, preen 3, call 3, stretch 2, launch 4, snatch 5, carry 8, land 6, alert 1, crouch 1, alarm 3, settle 2, sleep 1 |
+| Black-backed gull | 56 x 80 | 73 | 73 | the herring gull's, clip for clip |
+| Guillemot | 28 x 48 | 146 | 71 | fly 8, glide 2, dive 4, surface 3, splash 4, float 3, patter 4, land 6, stand 4, perch 2, takeoff 4, walk 8, preen 3, gulp 4, flap 3, alert 1, alert_float 1, crouch 1, alarm 3, settle 2, sleep 1 |
+| Crow | 40 x 64 | 102 | 68 | fly 8, glide 2, land 6, stand 4, walk 8, perch 2, takeoff 4, peck 3, pick 3, lift 3, carry 8, drop 3, preen 3, call 3, alert 1, crouch 1, alarm 3, settle 2, sleep 1 |
 
 Dropped for room: scratch (every bird), stretch and call on gull, cormorant and heron (the gull keeps its call), sleep on the heron (it has `roost`). The gull is full: a new clip there needs another to go.
 
@@ -65,6 +68,7 @@ Dropped for room: scratch (every bird), stretch and call on gull, cormorant and 
 - **A bird is here** while the expected number is above its slot's threshold, as with the gulls. Changes are looked for on a 10 s grid and narrowed to 0.01 s; the bird then flies in or out.
 - **What it does** is cut into rounds of fixed length, each hashed from its own number, so any round can be laid out without the one before.
 - **Arithmetic:** + - x /, min, max, floor and smoothstep. Lengths use four Newton steps in place of a square root. Sine and cosine only for the eagle's rings (`wheel()`).
+- **Night finds a bird at home:** an outing is begun only when all of it falls by day. The check that no bird jumps from one place to another looks at dawn, noon and dusk.
 - **Recorded answers** in `behaviour/recorded/`, numbers as big-endian hexadecimal doubles. They run on the stand-in weather in `world.js`, which the port's test has to copy too; its tide has a sine.
 - **Positions of perches, water and shore lines in `data/places.json` are read off the plan files, not off the scene.** The game side puts them on the real ground.
 
@@ -97,6 +101,7 @@ The working rule that hurt was the heron's 8 m: he never had the whole bird in v
 - `raptor`, `relocate` and boats are live rules: the code and numbers are here, but which spot a frightened bird picks is the game's to say on real ground.
 - The strips were looked at frame by frame; the moving pictures were judged from their frames and from the step sizes, not watched as film.
 - No field guide was opened. Sizes are the brief's. Still owed: title, edition, page.
-- **Not drawn:** great black-backed gull, black guillemot, American crow.
+- The crow is one dark tone with a darker wing: on the brown cliff of the shore scene it is hard to find. The guillemot is 11 pixels long: red feet, white patch and little more.
+- The guillemot's pale winter dress is not drawn, so it is away in Hard Winter.
 
 `birds/tools/build.cjs` is a copy of `docs/art/rigs/birds/tools/build.cjs` at `e8646a78`. It writes this folder's names into the contracts, knows no state without frames, and can hold a declared fault as WAITING.

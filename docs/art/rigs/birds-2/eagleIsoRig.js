@@ -74,13 +74,14 @@
     creature:{ label:BODY.label, species_id_proposed:'bird.bald_eagle', length_m:0.85, wingspan_m:2.0, mass_kg:4.6, body_centre_z:{ stand:0.296, perch:0.296 }, footprint_m:{ stand:[0.25,0.35], wings_open:[2.0,0.6] } },
     TRANSITIONS:[['perch','look_down'],['look_down','perch'],['perch','preen'],['preen','perch'],['perch','call'],['call','perch'],['perch','stretch'],['stretch','perch'],['perch','sleep'],['sleep','perch'],['perch','launch'],['look_down','launch'],['launch','fly'],['fly','glide'],['glide','fly'],['fly','snatch'],['glide','snatch'],['snatch','carry'],['snatch','fly'],['carry','glide'],['carry','land'],['fly','land'],['glide','land'],['land','perch'],
       ['perch','alert'],['look_down','alert'],['preen','alert'],['sleep','alert'],['alert','settle'],['settle','perch'],['alert','crouch'],['crouch','alarm'],['alarm','fly']],
-    anchorsAt:{ perch:{anim:'perch'}, look_down:{anim:'look_down'} }, SECTIONS:{ "FLOCK": { "note": "One bird to a region. The distances are from the foot of its tree. flee_radius_m is where the game looks: the careful distance on foot; flee_hasty_m the hasty one.", "size": [ 1, 1 ], "spacing_m": 500, "alt_m": [ 6, 20 ], "flee_radius_m": 8, "flee_hasty_m": 16, "alert_margin_m": 4, "settle_after_s": 6, "return_after_s": 40, "relocate_m": [ 24, 40 ] }, "PERCH": { "note": "A bough 5 to 7 m up, clear on the side it faces. Higher it would be off the screen from below.", "rules": { "min_width_m": 0.12, "max_slope_deg": 20, "clearance_above_m": 1.2, "height_m": [ 5, 7 ] }, "candidates": [ "pine_bough", "dead_tree" ], "exit": "launch" }, "HUNT": { "note": "seldom: rings over the water, one snatch at the surface, back to the bough. For show only.", "per_day": "0 to 2", "burst": { "state": "snatch", "frame": 2 }, "splash_rig": "splashRig.js" }, "RAPTOR": { "note": "While it flies within reach_m of other birds they lift (their alarm), and settle again after 40 calm seconds.", "reach_m": 18 }, "LAND": { "note": "Ends in perch on its bough.", "needs_clear_m": [ 2, 1 ], "approach_into_wind": true, "min_flat_m": 0.12 }, "PHOTO": { "picture": [ "look_down" ], "held_s": { "look_down": [ 2.1, 9 ] }, "comes_every_s": 60, "when": "by day, most of the time", "scores_proposed": { "look_down": 1, "perch": 0.85, "call": 0.95, "preen": 0.85, "stretch": 0.9, "launch": 0.9, "snatch": 1, "carry": 0.95, "fly": 0.85, "glide": 0.85, "land": 0.9, "alert": 0.65, "crouch": 0.55, "alarm": 0.6, "settle": 0.75, "sleep": 0.7 } } },
+    anchorsAt:{ perch:{anim:'perch'}, look_down:{anim:'look_down'} }, SECTIONS:{ "FLOCK": { "note": "One bird to a region. The distances are from the foot of its tree. flee_radius_m is where the game looks: the careful distance on foot; flee_hasty_m the hasty one.", "size": [ 1, 1 ], "spacing_m": 500, "alt_m": [ 6, 20 ], "flee_radius_m": 8, "flee_hasty_m": 16, "alert_margin_m": 4, "settle_after_s": 6, "return_after_s": 40, "relocate_m": [ 24, 40 ] }, "PERCH": { "note": "A bough 5 to 7 m up, clear on the side it faces. Higher it would be off the screen from below.", "rules": { "min_width_m": 0.12, "max_slope_deg": 20, "clearance_above_m": 1.2, "height_m": [ 5, 7 ] }, "candidates": [ "pine_bough", "dead_tree" ], "exit": "launch" }, "HUNT": { "note": "seldom: rings over the water, one snatch at the surface, back to the bough. For show only.", "per_day": "0 to 2", "burst": { "state": "snatch", "frame": 2 }, "splash_rig": "splashRig.js" }, "RAPTOR": { "note": "While it flies within reach_m of other birds they lift (their alarm), and settle again after 40 calm seconds.", "reach_m": 18 }, "LAND": { "note": "Ends in perch on its bough.", "needs_clear_m": [ 2, 1 ], "approach_into_wind": true, "min_flat_m": 0.12 }, "PHOTO": { "picture": [ "look_down" ], "held_s": { "look_down": [ 2.1, 9 ] }, "comes_every_s": 60, "when": "by day, while it sits", "scores_proposed": { "look_down": 1, "perch": 0.85, "call": 0.95, "preen": 0.85, "stretch": 0.9, "launch": 0.9, "snatch": 1, "carry": 0.95, "fly": 0.85, "glide": 0.85, "land": 0.9, "alert": 0.65, "crouch": 0.55, "alarm": 0.6, "settle": 0.75, "sleep": 0.7 }, "feeding": [ "perch", "look_down", "preen", "call" ] } },
   };
 
   // ==== the shared bird: pose sampling, geometry, painter. Written once in birds/src/core.js and copied into every rig by
   // ==== birds/tools/assemble.cjs, so each rig is still ONE file with ONE global. Edit the source, not the copy.
   const S = 32, DEG = Math.PI/180, DEFAULT_ELEV = 40;
   const W = SP.cell[0], H = SP.cell[1], cx = W/2, cy = SP.pivotY;
+  const SC = SP.scale||1;
   const KEY = '#101a19', WATER = '#123034', KEYLINE_DEFAULT = false;
   const GAIN = 3.0, BIAS = 2.7, EDGE = 0.10, SS = 4, COVER = 6;   // SS x SS samples a pixel; COVER of them make it solid
   const LN = (()=>{ const v=[-0.42,0.72,0.52]; const m=Math.hypot(...v); return v.map(c=>c/m); })();   // the light: upper left
@@ -167,7 +168,7 @@
     const off=(y,z,x)=>[root[0]+(x||0)*cy_-y*Math.sin(r.hy*HD.follow), root[1]+(x||0)*sy_+y*Math.cos(r.hy*HD.follow), root[2]+z];
     const hc=off(r.hdy,r.hdz,r.hx);
     if (B){   // the head's centre is set on a pixel, so eye, bill and stripes keep their pixels from frame to frame
-      const v=projVert(hc[0],hc[1],hc[2],B), dx=(Math.round(v.sx-0.5)+0.5-v.sx)/S, du=(v.sy-Math.round(v.sy-0.5)-0.5)/S, yr=du*B.se; hc[0]+=dx*B.ct+yr*B.stt; hc[1]+=-dx*B.stt+yr*B.ct; hc[2]+=du*B.ce; }
+      const v=projVert(hc[0]*SC,hc[1]*SC,hc[2]*SC,B), dx=(Math.round(v.sx-0.5)+0.5-v.sx)/S/SC, du=(v.sy-Math.round(v.sy-0.5)-0.5)/S/SC, yr=du*B.se; hc[0]+=dx*B.ct+yr*B.stt; hc[1]+=-dx*B.stt+yr*B.ct; hc[2]+=du*B.ce; }
     const hd=[-sy_*Math.cos(r.hp), cy_*Math.cos(r.hp), Math.sin(r.hp)], hu=[sy_*Math.sin(r.hp), -cy_*Math.sin(r.hp), Math.cos(r.hp)], hr=[cy_,sy_,0];
     const HP=(x,y,z)=>[hc[0]+hr[0]*x+hd[0]*y+hu[0]*z, hc[1]+hr[1]*x+hd[1]*y+hu[1]*z, hc[2]+hr[2]*x+hd[2]*y+hu[2]*z];
     const back=HP(0,-HD.r*0.35,-HD.r*0.25), len=Math.hypot(...sub(back,root)), k=len*0.42;
@@ -233,6 +234,7 @@
         if (toe && LG.foot){ const [fl,fw]=LG.foot; if (LG.web) F.push({v:[[foot[0]-fw*0.2,foot[1]-0.02,foot[2]+0.002],[foot[0]+fw*0.2,foot[1]-0.02,foot[2]+0.002],[foot[0]+fw/2,foot[1]+fl,foot[2]+0.002],[foot[0]-fw/2,foot[1]+fl,foot[2]+0.002]],mat:'leg',matBack:'leg',ds:1,part:'foot'+s,b:-9+LG.tone,db:0,fixed:LG.tone});
           L.push({a:[foot[0],foot[1]-0.01,foot[2]],b:[foot[0],foot[1]+fl,foot[2]],mat:'leg',tone:LG.tone,part:'leg'+s,bias:0.0}); }
         anchors[s<0?'footL':'footR']=foot; } }
+    if (SC!==1){ const z=(p)=>[p[0]*SC,p[1]*SC,p[2]*SC]; for (const f of F) f.v=f.v.map(z); for (const l of L.concat(marks)){ l.a=z(l.a); l.b=z(l.b); } for (const e of eyes) e.p=z(e.p); for (const k in anchors) anchors[k]=z(anchors[k]); }   // a bigger bird of the same build
     return { F, L, marks, eyes, anchors, hc, hd };
   }
 
@@ -306,7 +308,7 @@
 
   // ---- gameplay sidecar -----------------------------------------------------------------------------
   function gameplayGeometry(){
-    const STATES={}; for (const c of SP.CLIPS){ const e=A({ frames:c.n, ms:c.ms, v:0, vz:0, alt:[0,0], loop:!!c.loop }, c.motion); e.surface=c.surface; e.gull_fallback=c.gull; e.baked_z=POSE[c.id].map(p=>+p.z.toFixed(3)); STATES[c.id]=e; }
+    const STATES={}; for (const c of SP.CLIPS){ const e=A({ frames:c.n, ms:c.ms, v:0, vz:0, alt:[0,0], loop:!!c.loop }, c.motion); e.surface=c.surface; e.gull_fallback=c.gull; e.baked_z=POSE[c.id].map(p=>+(p.z*SC).toFixed(3)); STATES[c.id]=e; }
     const out={ schema:'hidden-harbours/creature-gameplay@1', rig:SP.file, exportSymbol:SP.global, units:'metres',
       frame:{ origin:'contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)', axes:'+x right wing, +y bill, +z up', scale_px_per_m:S, cell:[W,H], pivot:[cx,cy], dirs:8, dir0:'bill toward +y (N), 45deg steps CW' },
       authoring:'Generated by '+SP.global+'.gameplayGeometry() from the tables the picture uses. Do not hand-edit: birds/tools/build.cjs --write.',

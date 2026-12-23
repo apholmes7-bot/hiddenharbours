@@ -31,12 +31,14 @@ The same two files **from the branch's head** (first there in `fa9238bd`; the si
 
 ## 3. A species data file
 
-`BirdSpeciesDef`, one a bird (BP-02 in `backlog/birds-and-photography.md`). Everything in it is in `behaviour/data/<bird>.json`. Ids proposed: `bird.common_tern`, `bird.american_black_duck`, `bird.common_eider`, `bird.bald_eagle`. The three that exist keep theirs.
+`BirdSpeciesDef`, one a bird (BP-02 in `backlog/birds-and-photography.md`). Everything in it is in `behaviour/data/<bird>.json`. Ids proposed: `bird.common_tern`, `bird.american_black_duck`, `bird.common_eider`, `bird.bald_eagle`, `bird.great_black_backed_gull`, `bird.black_guillemot`, `bird.american_crow`. The three that exist keep theirs.
 
 - `Tools/Editor/RigBaking/SeagullBaker.cs`, `SeagullSidecarReader.cs`, `SeagullSheetSlicer.cs`, `RigCatalog.Seagull.cs`: cell, pivot and columns from the sidecar and the contract, not 64, 32 and 48. All sidecars here keep the reader's rules. New fields it may skip: `surface`, `gull_fallback`, `baked_z`, `ring_frame`, `hold`.
 - All rigs turn **clockwise**, row 0 bill north, as the gull. Measure it once per rig, as `SeagullRigAzimuthProbe` does.
 - Every sheet needs a maximum texture size of 4096.
 - `ArtFlatTonesTests` names the cormorant's old path. Point it at the new file; `{flat:false}` keeps the outline there too.
+
+- **The black-backed gull may already exist.** `backlog/birds-and-photography.md` (BP-01) speaks of an R1.1 gull kit with one, drawn but not in the repository, so it was not seen here. Take one of the two, not both. This one has the new motion and the herring gull's 22 states and 73 columns, in a cell of 56 x 80.
 
 ## 4. States
 
@@ -49,8 +51,8 @@ The same two files **from the branch's head** (first there in `fa9238bd`; the si
 
 ## 5. Places
 
-`Art/BirdHauntDef.cs` needs kinds: marsh and pond, tree line, sheltered water, rock ledge. A place also needs perches with a kind and a width, a box of water to fish in, salt pans or a pond, a shore line for the tide, a territory, and whether it freezes. The shape is in `behaviour/data/places.json`.
-**Its perches, boxes and shore lines were read off the terrain plan, not off the scene: every one has to be put on the real ground.** St Peters uses 12 places and 107 slots at most, Nine Mile Creek 7 and 95.
+`Art/BirdHauntDef.cs` needs kinds: marsh and pond, tree line, sheltered water, rock ledge, mussel bed. A place also needs perches with a kind and a width, a box of water to fish in, salt pans or a pond, a shore line for the tide, a territory, and whether it freezes. The shape is in `behaviour/data/places.json`.
+**Its perches, boxes and shore lines were read off the terrain plan, not off the scene: every one has to be put on the real ground.** St Peters uses 15 places and 127 slots at most, Nine Mile Creek 7 and 105.
 
 - **A bough 5 to 7 m up for the eagle,** clear on its south side, on a white pine at (134, 42) or (126, 46). At the top of the pine it would be off the screen: trees stand at 0.6 of true size, birds at full size.
 - The pine at Nine Mile Creek has no water box yet, so that eagle only sits.
@@ -65,7 +67,7 @@ The same two files **from the branch's head** (first there in `fa9238bd`; the si
 - `world` is tide, storm, fog, rain, wind and ice as functions of time. The game holds visibility at now; that is good enough for fog.
 - Decide on the slow tick (4 a second); only the position moves between.
 - A second flock beside `GullFlock`, from the shared pool: 32 drawn, never more than 48, one sheet a species. The reference counts the gulls as 16; the most in one view, with them, is 41.
-- `react()` is the only live part. Give it his speed towards the bird as the mean of the last 2 seconds. Distances of the eagle are from the tree's foot. A boat's threat goes in as distance 0; a diver under water comes up only where the way is clear 1.5 times as far. While the eagle flies within 18 m, `underEagle()` lifts the others.
+- `react()` is the only live part. Give it his speed towards the bird as the mean of the last 2 seconds. Distances of the eagle are from the tree's foot. A boat's threat goes in as distance 0; a diver under water comes up, and a bird on the wing comes down on the water, only where the way is clear 1.5 times as far. While the eagle flies within 18 m, `underEagle()` lifts the others.
 - A frightened bird comes down 24 to 40 m on (`escape()`), or at the next place of its kind where that spot is no good. On water, use `alert_float` and then the bird's water take-off (`alarm` for the black duck, `patter` for the eider, `dive` or `patter` for the cormorant).
 - Fish scatter on `strike`, `dip`, `dive` and `snatch`. How fish bite does not change, and nothing is taken from the player.
 
@@ -79,9 +81,11 @@ The same two files **from the branch's head** (first there in `fa9238bd`; the si
 - The frame's place ignores height: a bird 6 m up is drawn 4.6 m higher than where the frame looks for it. Test against the drawn bird.
 - **Crop the album picture round the bird.** At 48 x 34 for the whole 10 x 7 m, a tern is two or three pale pixels and a heron a smudge. The same 48 x 34 cut round the bird at full size shows both plainly (`review/album.png`, bottom row). The eagle and the raft want a cut twice as wide.
 
+The crow's falling mussel is the game's to draw: it leaves the bill at `drop` f1, 5 m up, and falls straight (`DROP` in its sidecar).
+
 ## 8. Sound
 
-Only the gull has a voice. States that want one: gull `call`; tern `call` and `hover`; heron `alarm` (one croak); black duck `alarm` and `takeoff`; eider `call`; eagle `call`. The cormorant is silent.
+Only the gull has a voice. States that want one: gull `call`; tern `call` and `hover`; heron `alarm` (one croak); black duck `alarm` and `takeoff`; eider `call`; eagle `call`; black-backed gull `call`, deeper than the herring gull's; crow `call`; guillemot `stand`, a thin whistle. The cormorant is silent.
 
 ## 9. The summer bait fish (allowed by the director, 2026-12-23)
 

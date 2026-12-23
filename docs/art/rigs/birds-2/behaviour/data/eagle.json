@@ -159,7 +159,7 @@
     ]
    },
    "comes_every_s": 60,
-   "when": "by day, most of the time",
+   "when": "by day, while it sits",
    "scores_proposed": {
     "look_down": 1.0,
     "perch": 0.85,
@@ -177,7 +177,13 @@
     "alarm": 0.6,
     "settle": 0.75,
     "sleep": 0.7
-   }
+   },
+   "feeding": [
+    "perch",
+    "look_down",
+    "preen",
+    "call"
+   ]
   }
  }
 }
