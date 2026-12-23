@@ -1,0 +1,408 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_plantColdStoreDoor
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: structure.nmc_plant_cold_store_door
+  DisplayName: Cold store door
+  RigKey: plantColdStoreDoor
+  SceneId: 
+  BakedOptionsJson: '{"open":false,"cut":1.1}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -1.574, y: -0.12, z: 0}
+  BoundsMax: {x: 1.574, y: 0.424, z: 1.1}
+  Frames:
+  - Sprite: {fileID: -2595748169756366851, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 108, y: 43}
+    NativePivot: {x: 54, y: 37}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 50, y: 33}
+  - Sprite: {fileID: 4792938711068865412, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back
+    NativeSize: {x: 84, y: 81}
+    NativePivot: {x: 36, y: 56}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 32, y: 53}
+  - Sprite: {fileID: -5157140050233648689, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 25, y: 97}
+    NativePivot: {x: 7, y: 60}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 4, y: 57}
+  - Sprite: {fileID: 7992806284863291391, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face
+    NativeSize: {x: 84, y: 84}
+    NativePivot: {x: 36, y: 51}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 32, y: 48}
+  - Sprite: {fileID: -6876031575912400924, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 108, y: 46}
+    NativePivot: {x: 54, y: 33}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 50, y: 29}
+  - Sprite: {fileID: 6073511070223364348, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face
+    NativeSize: {x: 84, y: 84}
+    NativePivot: {x: 48, y: 51}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 44, y: 48}
+  - Sprite: {fileID: -9083917897213354725, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 25, y: 97}
+    NativePivot: {x: 17, y: 60}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 14, y: 57}
+  - Sprite: {fileID: 3563234479532447181, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back
+    NativeSize: {x: 84, y: 81}
+    NativePivot: {x: 48, y: 56}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 44, y: 53}
+  CellSize: {x: 173, y: 176}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: -1.3, y: -0.12}
+    - {x: 1.3, y: -0.12}
+    - {x: 1.3, y: 0.2}
+    - {x: -1.3, y: 0.2}
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: -1.58, y: 0.28}
+    - {x: -1.42, y: 0.28}
+    - {x: -1.42, y: 0.42}
+    - {x: -1.58, y: 0.42}
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 1.42, y: 0.28}
+    - {x: 1.58, y: 0.28}
+    - {x: 1.58, y: 0.42}
+    - {x: 1.42, y: 0.42}
+  Anchors:
+  - Name: cold
+    Position: {x: 0, y: -1, z: 0}
+  - Name: through
+    Position: {x: 0, y: 1, z: 0}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: "{\"schema\":\"hidden-harbours/nmc-set-piece@1\",\"generatedBy\":\"NmcFishPlant
+    1.1.0\",\"key\":\"plantColdStoreDoor\",\"id\":\"structure.nmc_plant_cold_store_door\",\"name\":\"Cold
+    store door\",\"defType\":\"SetPieceDef\",\"scene\":null,\"units\":\"metres, the
+    piece\u2019s own frame: +x right, +y the show face, +z up from its ground point
+    (the pivot)\",\"bounds\":{\"x\":[-1.574,1.574],\"y\":[-0.12,0.424],\"z\":[0,1.1]},\"layer\":\"raised\",\"walk\":\"solid\",\"mount\":\"ground\",\"colliders\":[{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-1.3,-0.12],[1.3,-0.12],[1.3,0.2],[-1.3,0.2]]},{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-1.58,0.28],[-1.42,0.28],[-1.42,0.42],[-1.58,0.42]]},{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[1.42,0.28],[1.58,0.28],[1.58,0.42],[1.42,0.42]]}],\"facings\":[{\"dir\":0,\"showFaces\":\"N\",\"bearingDeg\":0,\"cameraSees\":\"its
+    back\"},{\"dir\":1,\"showFaces\":\"NW\",\"bearingDeg\":315,\"cameraSees\":\"its
+    back\"},{\"dir\":2,\"showFaces\":\"W\",\"bearingDeg\":270,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":3,\"showFaces\":\"SW\",\"bearingDeg\":225,\"cameraSees\":\"the
+    show face\"},{\"dir\":4,\"showFaces\":\"S\",\"bearingDeg\":180,\"cameraSees\":\"the
+    show face\"},{\"dir\":5,\"showFaces\":\"SE\",\"bearingDeg\":135,\"cameraSees\":\"the
+    show face\"},{\"dir\":6,\"showFaces\":\"E\",\"bearingDeg\":90,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":7,\"showFaces\":\"NE\",\"bearingDeg\":45,\"cameraSees\":\"its
+    back\"}],\"cells\":[{\"dir\":0,\"w\":108,\"h\":43,\"pivot\":[54,37]},{\"dir\":1,\"w\":84,\"h\":81,\"pivot\":[48,56]},{\"dir\":2,\"w\":25,\"h\":97,\"pivot\":[17,60]},{\"dir\":3,\"w\":84,\"h\":84,\"pivot\":[48,51]},{\"dir\":4,\"w\":108,\"h\":46,\"pivot\":[54,33]},{\"dir\":5,\"w\":84,\"h\":84,\"pivot\":[36,51]},{\"dir\":6,\"w\":25,\"h\":97,\"pivot\":[7,60]},{\"dir\":7,\"w\":84,\"h\":81,\"pivot\":[36,56]}],\"anchors\":{\"through\":[0,1,0],\"cold\":[0,-1,0],\"px\":{\"through\":[54,53.6],\"cold\":[54,12.4]}},\"options\":{\"open\":false,\"cut\":1.1},\"light\":null,\"notes\":\"The
+    ColdStoreDoorA and B blocks (2.4 m openings in the cold store wall at shell x
+    -10): one each, dir 6, the working side (+y) on the lines. The wall itself is
+    the cutaway\u2019s, cut at 1.1 m; this piece stops there too unless o.cut is
+    0.\",\"bake\":{\"facings\":[0,1,2,3,4,5,6,7]}}"
+  State: 
+  Variants:
+  - Name: open=true
+    BakedOptionsJson: '{"open":true,"cut":1.1}'
+    GameplayJson: "{\"schema\":\"hidden-harbours/nmc-set-piece@1\",\"generatedBy\":\"NmcFishPlant
+      1.1.0\",\"key\":\"plantColdStoreDoor\",\"id\":\"structure.nmc_plant_cold_store_door\",\"name\":\"Cold
+      store door\",\"defType\":\"SetPieceDef\",\"scene\":null,\"units\":\"metres,
+      the piece\u2019s own frame: +x right, +y the show face, +z up from its ground
+      point (the pivot)\",\"bounds\":{\"x\":[-1.574,3.75],\"y\":[-0.12,0.424],\"z\":[0,1.1]},\"layer\":\"raised\",\"walk\":\"solid\",\"mount\":\"ground\",\"colliders\":[{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-1.3,-0.12],[3.8,-0.12],[3.8,0.2],[-1.3,0.2]]},{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-1.58,0.28],[-1.42,0.28],[-1.42,0.42],[-1.58,0.42]]},{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[1.42,0.28],[1.58,0.28],[1.58,0.42],[1.42,0.42]]}],\"facings\":[{\"dir\":0,\"showFaces\":\"N\",\"bearingDeg\":0,\"cameraSees\":\"its
+      back\"},{\"dir\":1,\"showFaces\":\"NW\",\"bearingDeg\":315,\"cameraSees\":\"its
+      back\"},{\"dir\":2,\"showFaces\":\"W\",\"bearingDeg\":270,\"cameraSees\":\"the
+      show face, edge-on or at a diagonal\"},{\"dir\":3,\"showFaces\":\"SW\",\"bearingDeg\":225,\"cameraSees\":\"the
+      show face\"},{\"dir\":4,\"showFaces\":\"S\",\"bearingDeg\":180,\"cameraSees\":\"the
+      show face\"},{\"dir\":5,\"showFaces\":\"SE\",\"bearingDeg\":135,\"cameraSees\":\"the
+      show face\"},{\"dir\":6,\"showFaces\":\"E\",\"bearingDeg\":90,\"cameraSees\":\"the
+      show face, edge-on or at a diagonal\"},{\"dir\":7,\"showFaces\":\"NE\",\"bearingDeg\":45,\"cameraSees\":\"its
+      back\"}],\"cells\":[{\"dir\":0,\"w\":178,\"h\":43,\"pivot\":[54,37]},{\"dir\":1,\"w\":135,\"h\":112,\"pivot\":[48,87]},{\"dir\":2,\"w\":25,\"h\":144,\"pivot\":[17,108]},{\"dir\":3,\"w\":128,\"h\":117,\"pivot\":[92,84]},{\"dir\":4,\"w\":178,\"h\":46,\"pivot\":[123,33]},{\"dir\":5,\"w\":135,\"h\":111,\"pivot\":[87,51]},{\"dir\":6,\"w\":25,\"h\":141,\"pivot\":[7,60]},{\"dir\":7,\"w\":128,\"h\":114,\"pivot\":[36,56]}],\"anchors\":{\"through\":[0,1,0],\"cold\":[0,-1,0],\"px\":{\"through\":[123,53.6],\"cold\":[123,12.4]}},\"options\":{\"open\":true,\"cut\":1.1},\"light\":null,\"notes\":\"The
+      ColdStoreDoorA and B blocks (2.4 m openings in the cold store wall at shell
+      x -10): one each, dir 6, the working side (+y) on the lines. The wall itself
+      is the cutaway\u2019s, cut at 1.1 m; this piece stops there too unless o.cut
+      is 0.\",\"bake\":{\"facings\":[0,1,2,3,4,5,6,7]}}"
+    BoundsMin: {x: -1.574, y: -0.12, z: 0}
+    BoundsMax: {x: 3.75, y: 0.424, z: 1.1}
+    Frames:
+    - Sprite: {fileID: -7635657976149874199, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: its back
+      NativeSize: {x: 178, y: 43}
+      NativePivot: {x: 54, y: 37}
+      Crop: {x: 4, y: 4}
+      Pivot: {x: 50, y: 33}
+    - Sprite: {fileID: 7714988783621634920, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+      RigDir: 7
+      ShowFaces: NE
+      BearingDeg: 45
+      CameraSees: its back
+      NativeSize: {x: 128, y: 114}
+      NativePivot: {x: 36, y: 56}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 32, y: 53}
+    - Sprite: {fileID: -537363688289407984, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+      RigDir: 6
+      ShowFaces: E
+      BearingDeg: 90
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 25, y: 141}
+      NativePivot: {x: 7, y: 60}
+      Crop: {x: 3, y: 3}
+      Pivot: {x: 4, y: 57}
+    - Sprite: {fileID: -212247709145861756, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+      RigDir: 5
+      ShowFaces: SE
+      BearingDeg: 135
+      CameraSees: the show face
+      NativeSize: {x: 135, y: 111}
+      NativePivot: {x: 87, y: 51}
+      Crop: {x: 3, y: 3}
+      Pivot: {x: 84, y: 48}
+    - Sprite: {fileID: 6017226066389380143, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+      RigDir: 4
+      ShowFaces: S
+      BearingDeg: 180
+      CameraSees: the show face
+      NativeSize: {x: 178, y: 46}
+      NativePivot: {x: 123, y: 33}
+      Crop: {x: 3, y: 4}
+      Pivot: {x: 120, y: 29}
+    - Sprite: {fileID: 1456135443844186687, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+      RigDir: 3
+      ShowFaces: SW
+      BearingDeg: 225
+      CameraSees: the show face
+      NativeSize: {x: 128, y: 117}
+      NativePivot: {x: 92, y: 84}
+      Crop: {x: 3, y: 3}
+      Pivot: {x: 89, y: 81}
+    - Sprite: {fileID: -877884372454912307, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+      RigDir: 2
+      ShowFaces: W
+      BearingDeg: 270
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 25, y: 144}
+      NativePivot: {x: 17, y: 108}
+      Crop: {x: 3, y: 4}
+      Pivot: {x: 14, y: 104}
+    - Sprite: {fileID: 5548790237659308354, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+      RigDir: 1
+      ShowFaces: NW
+      BearingDeg: 315
+      CameraSees: its back
+      NativeSize: {x: 135, y: 112}
+      NativePivot: {x: 48, y: 87}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 44, y: 84}
+    Anchors:
+    - Name: cold
+      Position: {x: 0, y: -1, z: 0}
+    - Name: through
+      Position: {x: 0, y: 1, z: 0}
+    Colliders:
+    - Type: polygon
+      Blocks: walk
+      Points:
+      - {x: -1.3, y: -0.12}
+      - {x: 3.8, y: -0.12}
+      - {x: 3.8, y: 0.2}
+      - {x: -1.3, y: 0.2}
+    - Type: polygon
+      Blocks: walk
+      Points:
+      - {x: -1.58, y: 0.28}
+      - {x: -1.42, y: 0.28}
+      - {x: -1.42, y: 0.42}
+      - {x: -1.58, y: 0.42}
+    - Type: polygon
+      Blocks: walk
+      Points:
+      - {x: 1.42, y: 0.28}
+      - {x: 1.58, y: 0.28}
+      - {x: 1.58, y: 0.42}
+      - {x: 1.42, y: 0.42}
+  - Name: cut=0
+    BakedOptionsJson: '{"open":false,"cut":0}'
+    GameplayJson: "{\"schema\":\"hidden-harbours/nmc-set-piece@1\",\"generatedBy\":\"NmcFishPlant
+      1.1.0\",\"key\":\"plantColdStoreDoor\",\"id\":\"structure.nmc_plant_cold_store_door\",\"name\":\"Cold
+      store door\",\"defType\":\"SetPieceDef\",\"scene\":null,\"units\":\"metres,
+      the piece\u2019s own frame: +x right, +y the show face, +z up from its ground
+      point (the pivot)\",\"bounds\":{\"x\":[-1.574,3.85],\"y\":[-0.12,0.424],\"z\":[0,2.62]},\"layer\":\"raised\",\"walk\":\"solid\",\"mount\":\"ground\",\"colliders\":[{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-1.3,-0.12],[1.3,-0.12],[1.3,0.2],[-1.3,0.2]]},{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-1.58,0.28],[-1.42,0.28],[-1.42,0.42],[-1.58,0.42]]},{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[1.42,0.28],[1.58,0.28],[1.58,0.42],[1.42,0.42]]}],\"facings\":[{\"dir\":0,\"showFaces\":\"N\",\"bearingDeg\":0,\"cameraSees\":\"its
+      back\"},{\"dir\":1,\"showFaces\":\"NW\",\"bearingDeg\":315,\"cameraSees\":\"its
+      back\"},{\"dir\":2,\"showFaces\":\"W\",\"bearingDeg\":270,\"cameraSees\":\"the
+      show face, edge-on or at a diagonal\"},{\"dir\":3,\"showFaces\":\"SW\",\"bearingDeg\":225,\"cameraSees\":\"the
+      show face\"},{\"dir\":4,\"showFaces\":\"S\",\"bearingDeg\":180,\"cameraSees\":\"the
+      show face\"},{\"dir\":5,\"showFaces\":\"SE\",\"bearingDeg\":135,\"cameraSees\":\"the
+      show face\"},{\"dir\":6,\"showFaces\":\"E\",\"bearingDeg\":90,\"cameraSees\":\"the
+      show face, edge-on or at a diagonal\"},{\"dir\":7,\"showFaces\":\"NE\",\"bearingDeg\":45,\"cameraSees\":\"its
+      back\"}],\"cells\":[{\"dir\":0,\"w\":181,\"h\":79,\"pivot\":[54,72]},{\"dir\":1,\"w\":138,\"h\":152,\"pivot\":[48,127]},{\"dir\":2,\"w\":25,\"h\":183,\"pivot\":[17,147]},{\"dir\":3,\"w\":132,\"h\":156,\"pivot\":[96,123]},{\"dir\":4,\"w\":181,\"h\":80,\"pivot\":[127,67]},{\"dir\":5,\"w\":138,\"h\":119,\"pivot\":[90,87]},{\"dir\":6,\"w\":25,\"h\":132,\"pivot\":[7,95]},{\"dir\":7,\"w\":132,\"h\":115,\"pivot\":[36,91]}],\"anchors\":{\"through\":[0,1,0],\"cold\":[0,-1,0],\"px\":{\"through\":[127,87.6],\"cold\":[127,46.4]}},\"options\":{\"open\":false,\"cut\":0},\"light\":null,\"notes\":\"The
+      ColdStoreDoorA and B blocks (2.4 m openings in the cold store wall at shell
+      x -10): one each, dir 6, the working side (+y) on the lines. The wall itself
+      is the cutaway\u2019s, cut at 1.1 m; this piece stops there too unless o.cut
+      is 0.\",\"bake\":{\"facings\":[0,1,2,3,4,5,6,7]}}"
+    BoundsMin: {x: -1.574, y: -0.12, z: 0}
+    BoundsMax: {x: 3.85, y: 0.424, z: 2.62}
+    Frames:
+    - Sprite: {fileID: -6538035691393601251, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: its back
+      NativeSize: {x: 181, y: 79}
+      NativePivot: {x: 54, y: 72}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 50, y: 69}
+    - Sprite: {fileID: -2461593151461183507, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+      RigDir: 7
+      ShowFaces: NE
+      BearingDeg: 45
+      CameraSees: its back
+      NativeSize: {x: 132, y: 115}
+      NativePivot: {x: 36, y: 91}
+      Crop: {x: 4, y: 4}
+      Pivot: {x: 32, y: 87}
+    - Sprite: {fileID: -8670550284775014454, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+      RigDir: 6
+      ShowFaces: E
+      BearingDeg: 90
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 25, y: 132}
+      NativePivot: {x: 7, y: 95}
+      Crop: {x: 3, y: 3}
+      Pivot: {x: 4, y: 92}
+    - Sprite: {fileID: -7151499008370634296, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+      RigDir: 5
+      ShowFaces: SE
+      BearingDeg: 135
+      CameraSees: the show face
+      NativeSize: {x: 138, y: 119}
+      NativePivot: {x: 90, y: 87}
+      Crop: {x: 4, y: 4}
+      Pivot: {x: 86, y: 83}
+    - Sprite: {fileID: -1252615661043077600, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+      RigDir: 4
+      ShowFaces: S
+      BearingDeg: 180
+      CameraSees: the show face
+      NativeSize: {x: 181, y: 80}
+      NativePivot: {x: 127, y: 67}
+      Crop: {x: 4, y: 4}
+      Pivot: {x: 123, y: 63}
+    - Sprite: {fileID: 8347507150663477208, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+      RigDir: 3
+      ShowFaces: SW
+      BearingDeg: 225
+      CameraSees: the show face
+      NativeSize: {x: 132, y: 156}
+      NativePivot: {x: 96, y: 123}
+      Crop: {x: 4, y: 4}
+      Pivot: {x: 92, y: 119}
+    - Sprite: {fileID: -5473554183647963805, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+      RigDir: 2
+      ShowFaces: W
+      BearingDeg: 270
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 25, y: 183}
+      NativePivot: {x: 17, y: 147}
+      Crop: {x: 3, y: 3}
+      Pivot: {x: 14, y: 144}
+    - Sprite: {fileID: 7212299294747257658, guid: 8e4969cc7b80fd14eb27fe1b27caf72e, type: 3}
+      RigDir: 1
+      ShowFaces: NW
+      BearingDeg: 315
+      CameraSees: its back
+      NativeSize: {x: 138, y: 152}
+      NativePivot: {x: 48, y: 127}
+      Crop: {x: 4, y: 4}
+      Pivot: {x: 44, y: 123}
+    Anchors:
+    - Name: cold
+      Position: {x: 0, y: -1, z: 0}
+    - Name: through
+      Position: {x: 0, y: 1, z: 0}
+    Colliders:
+    - Type: polygon
+      Blocks: walk
+      Points:
+      - {x: -1.3, y: -0.12}
+      - {x: 1.3, y: -0.12}
+      - {x: 1.3, y: 0.2}
+      - {x: -1.3, y: 0.2}
+    - Type: polygon
+      Blocks: walk
+      Points:
+      - {x: -1.58, y: 0.28}
+      - {x: -1.42, y: 0.28}
+      - {x: -1.42, y: 0.42}
+      - {x: -1.58, y: 0.42}
+    - Type: polygon
+      Blocks: walk
+      Points:
+      - {x: 1.42, y: 0.28}
+      - {x: 1.58, y: 0.28}
+      - {x: 1.58, y: 0.42}
+      - {x: 1.42, y: 0.42}
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}
