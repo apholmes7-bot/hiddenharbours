@@ -12,7 +12,9 @@ const GROUND = [86, 122, 72], SNOWG = [207, 221, 225];
 const SKIES = { dawn: WS.at({ time: 5.9 }), noon: WS.at({ time: 11.5 }), afternoon: WS.at({ time: 14 }), sunset: WS.at({ time: 19.2 }), storm: WS.at({ time: 14, cloud: 1, rain: 0.8 }), overcast: WS.at({ time: 13, cloud: 1 }), night: WS.at({ time: 22.75 }) };
 const lit = (sky, c) => { const m = R.lightColours(sky)[2]; return c.map((v, i) => Math.min(255, Math.round(v * m[i]))); };
 const shade = (g) => g.map((c, i) => Math.round(c * [0.50, 0.56, 0.66][i]));
-const frameOf = (rig, key, o) => rig.PASS === 6 ? rig.frame(key, Object.assign({ stage: 'mature' }, o)) : rig.frame(key, o);
+const frameOf = (rig, key, o) => rig.PASS === 6 ? rig.frame(key, Object.assign({ stage: 'mature' }, o)) : o.step && !['full', 'none'].includes(o.step) ? rig.twoPicture(key, o) : rig.frame(key, o);
+// what casts: at a leaf step of the two-picture year, the full or the bare picture (the rig's LEAF_STEPS say which)
+const casterOf = (rig, key, o, fr) => o.step && !['full', 'none'].includes(o.step) ? rig.frame(key, { habit: o.habit, variant: o.variant, shape: rig.leafStep(o.step).shadow }) : fr;
 // the tree's shadow on flat ground, px that are already shaded stay as they are
 function shadow(im, rig, fr, sky, fx, fy, mask, over) {
   const c = rig.castShadow(fr, sky.sunI < 0.15 ? { sunW: [0, 0, -1] } : sky);
@@ -34,7 +36,7 @@ const NIGHTK = (sky) => { const m = R.lightColours(sky)[2]; return m; };
 function scene(o, sky) {
   const im = L.img(o.w, o.h, [0, 0, 0]); for (let y = 0; y < o.h; y++) for (let x = 0; x < o.w; x++) { const c = lit(sky, o.ground(x, y)), d = (y * o.w + x) * 4; im.rgba[d] = c[0]; im.rgba[d + 1] = c[1]; im.rgba[d + 2] = c[2]; im.rgba[d + 3] = 255; }
   const items = o.items.slice().sort((a, b) => a.y - b.y || a.x - b.x), mask = new Uint8Array(o.w * o.h);
-  for (const it of items) if (it.tree) { it.fr = frameOf(it.tree.rig || R, it.tree.key, it.tree); shadow(im, it.tree.rig || R, it.fr, sky, it.x, it.y, mask); }
+  for (const it of items) if (it.tree) { it.fr = frameOf(it.tree.rig || R, it.tree.key, it.tree); shadow(im, it.tree.rig || R, casterOf(it.tree.rig || R, it.tree.key, it.tree, it.fr), sky, it.x, it.y, mask); }
   for (const it of items) if (it.box && sky.sunI > 0.15) { const sh = R.shearOf(sky) || [0, 0], hh = it.box.h; for (let q = 0; q <= hh; q++) for (let k = 0; k <= it.box.n; k++) { const t = k / it.box.n, X = Math.round(it.x + it.box.x0 + (it.box.x1 - it.box.x0) * t + q * sh[0]), Y = Math.round(it.y + it.box.y0 + (it.box.y1 - it.box.y0) * t + q * sh[1]); if (X < 0 || Y < 0 || X >= o.w || Y >= o.h) continue; const i = Y * o.w + X; if (mask[i]) continue; mask[i] = 1; const d = i * 4, s = shade([im.rgba[d], im.rgba[d + 1], im.rgba[d + 2]]); for (let c = 0; c < 3; c++) im.rgba[d + c] = s[c]; } }
   for (const it of items) {
     if (it.tree) { const rig = it.tree.rig || R; L.blit(im, { w: it.fr.w, h: it.fr.h, rgba: rig.light(it.fr, sky, { state: it.tree.state, snow: it.tree.snow || 0, u: it.tree.u }) }, it.x - it.fr.pivot[0], it.y - it.fr.pivot[1]); }

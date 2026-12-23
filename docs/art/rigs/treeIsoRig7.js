@@ -337,7 +337,7 @@
       grow: { dead: { form: 'stump', h: 1, w: 1, d: 1, tall: 1.55, roots: { n: 7, reach: 1.0, rise: 1.0, big: true }, v: [{}] } } },
     { key: 'StumpOld', name: 'Stump, old', latin: 'Picea, dead', form: 'dead', evergreen: true, dead: true, paleBark: true, pieces: true,
       real: 0.9, crown: 1, dbh: 0.86, wind: [0, 0], ramps: { bare: { folA: MOSS, folB: CUT_OLD, bark: DEAD_BARK, twig: DEAD_TWIG } }, year: [['bare', 0]], turnDays: 1, stagger: 0,
-      grow: { dead: { form: 'stump', h: 1, w: 1, d: 1, tall: 1.25, hollow: true, moss: 0.20, roots: { n: 6, reach: 0.95, rise: 0.62 }, v: [{}] } } },
+      grow: { dead: { form: 'stump', h: 1, w: 1, d: 1, tall: 1.30, hollow: true, moss: 0.16, roots: { n: 6, reach: 0.95, rise: 0.62 }, v: [{}] } } },
     { key: 'FallenTrunk', name: 'Fallen trunk', latin: 'Picea, dead', form: 'dead', evergreen: true, dead: true, paleBark: true, pieces: true, lying: true,
       real: 12, crown: 1, dbh: 0.60, wind: [0, 0], ramps: { bare: { folA: MOSS, folB: CUT_OLD, bark: DEAD_BARK, twig: DEAD_TWIG } }, year: [['bare', 0]], turnDays: 1, stagger: 0,
       grow: { dead: { form: 'log', h: 1, w: 1, d: 1, v: [{ turn: 13, stubs: 9, moss: 0.10 }, { turn: 38, h: 0.76, stubs: 4, moss: 0.30, sunk: 0.45, sawn: true }] } } },
@@ -666,10 +666,10 @@
   // A STUMP: the foot of a tree and nothing over it. Fresh: sawn level, a pale face with its rings. Old: rotted to a ragged
   // rim round a hollow, with moss.
   function stump(T) {
-    const { F, rng, trunkR: r0 } = T, h = r0 * F.tall, zc = F.hollow ? h * 0.72 : h, n = norm3(F.hollow ? [-0.16, 0.30, 1] : [0.05, 0.07, 1]), at0 = T.limbs.length;
+    const { F, rng, trunkR: r0 } = T, h = r0 * F.tall, zc = F.hollow ? h * 0.80 : h, n = norm3(F.hollow ? [-0.10, 0.16, 1] : [0.05, 0.07, 1]), at0 = T.limbs.length;
     stem(T, rng, { a: [0, 0, 0], b: [0, 0, h], r0, r1: r0 * 0.94, wob: 0, ground: true, pow: 1, flare: F.hollow ? 0.22 : 0.45 }); for (const L of T.limbs.slice(at0)) L.clip = { c: [0, 0, zc], n };
-    T.discs.push({ c: [0, 0, zc], n, r: r0 * (F.hollow ? 0.74 : 0.98), mat: F.hollow ? MAT.BARK : MAT.FOL_B, rings: !F.hollow, step: F.hollow ? STEP.DEEP : STEP.NONE });
-    if (F.hollow) for (let k = 0, N = 8; k < N; k++) { const a = Math.PI * (0.97 + 1.06 * k / (N - 1)), x = Math.cos(a) * r0 * 0.84, y = Math.sin(a) * r0 * 0.84, z = zc + h * (0.30 + (k === 2 ? 0.85 : 0.40 * rng())); limb(T, [x, y, zc - h * 0.2], [x, y, zc], [x * 1.04, y * 1.04, z], r0 * 0.23, r0 * 0.11, MAT.BARK, 0, 1); }   // the ragged rim, standing at the back
+    T.discs.push({ c: [0, 0, zc], n, r: r0 * 0.98, mat: F.hollow ? MAT.BARK : MAT.FOL_B, rings: !F.hollow, heart: F.hollow ? 0.66 : 0, step: STEP.NONE });
+    if (F.hollow) for (let k = 0, N = 5; k < N; k++) { const a = Math.PI * (1.10 + 0.62 * k / (N - 1)), x = Math.cos(a) * r0 * 0.80, y = Math.sin(a) * r0 * 0.80, z = zc + h * [0.18, 0.62, 0.40, 0.24, 0.10][k]; limb(T, [x, y, zc - h * 0.3], [x, y, zc], [x * 1.02, y * 1.02, z], r0 * 0.27, r0 * 0.15, MAT.BARK, 0, 1).torn = true; }   // a torn edge left standing at the back
     roots(T, rng, [0, 0, 0], r0, F.roots);
     T.foot = [{ kind: 'circle', at: [0, 0], r: r0 * 1.25, h: zc }]; T.env = { c: [0, 0, h / 2], r: [r0, r0, h / 2], cone: true };
   }
@@ -827,7 +827,7 @@
   }
   // order: 0 = the first mass to change (top and outside), 1 = the last. A stable sort, so it is the tree's own.
   function rankClumps(T) {
-    const e = T.env; for (const C of T.clumps) { const q = [(C.c[0] - e.c[0]) / e.r[0], (C.c[1] - e.c[1]) / e.r[1]]; C.rank = C.heart ? 2 : clamp(C.c[2] / T.H, 0, 1) * 0.6 + clamp(Math.hypot(q[0], q[1]), 0, 1.2) * 0.3 + 0.1 * ((C.m * 0.618) % 1); }
+    const e = T.env; for (const C of T.clumps) { const q = [(C.c[0] - e.c[0]) / e.r[0], (C.c[1] - e.c[1]) / e.r[1], Math.max(0, (C.c[2] - e.c[2]) / e.r[2])]; C.rank = C.heart ? 2 : clamp(C.c[2] / T.H, 0, 1) * 0.6 + clamp(Math.hypot(q[0], q[1], q[2] * 1.15), 0, 1.2) * 0.3 + 0.1 * ((C.m * 0.618) % 1); }
     const s = T.clumps.slice().sort((a, b) => b.rank - a.rank || a.idx - b.idx), n = Math.max(1, s.length - 1);
     s.forEach((c, i) => { c.order = i / n; c.orderByte = 1 + Math.round(c.order * 253); });
   }
@@ -1347,15 +1347,15 @@
       for (let Y = Math.floor(sy - q); Y <= sy + q; Y++) for (let X = Math.floor(sx - q); X <= sx + q; X++) { if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue;
         const gx = X - px, gy = Y - py, d = -(n[0] * (gx - D.c[0]) + n[1] * (gy * SE - D.c[1]) + n[2] * (-gy * CE - D.c[2])) / k, P = [gx, gy * SE + d * CE, -gy * CE + d * SE], v = sub(P, D.c), a = v[0] * u[0] + v[1] * u[1] + v[2] * u[2], b = v[0] * w[0] + v[1] * w[1] + v[2] * w[2], R = Math.hypot(a, b), an = Math.atan2(b, a);
         if (R > (D.rim ? D.rim(an) : D.r) || P[2] < 0) continue; const i = Y * W + X; if (d <= fr.depth[i] - (D.rim ? 0 : 1.5)) continue;
-        fr.depth[i] = d; fr.part[i] = pid; fr.mat[i] = D.mat; fr.face[i] = FACE.TOP; fr.hz[i] = P[2]; fr.wr[i] = 0; fr.occ[i] = 0; fr.leaf[i] = wood ? -1 : FACE_ID + di; fr.order[i] = 0; if (wood) fr.chain[i] = 9000 + di;
+        fr.depth[i] = d; fr.part[i] = pid; fr.mat[i] = D.mat; fr.face[i] = FACE.TOP; fr.hz[i] = P[2]; fr.wr[i] = D.heart && R >= D.r * D.heart ? D.r : 0; fr.occ[i] = 0; fr.leaf[i] = wood ? -1 : FACE_ID + di; fr.order[i] = 0; if (wood) fr.chain[i] = 9000 + di + (fr.wr[i] > 0 ? 500 : 0);
         fr.nv[i * 3] = vn[0]; fr.nv[i * 3 + 1] = vn[1]; fr.nv[i * 3 + 2] = vn[2];
-        fr.brk[i] = D.rings ? (D.r > 5 && ((R > D.r * 0.46 && R < D.r * 0.64) || R < D.r * 0.13) ? STEP.DARK : STEP.NONE) : D.clods && lh(Math.floor((a + 90) / 7), Math.floor((b + 90 + lh(Math.floor((a + 90) / 7), 1, 5) * 5) / 5), 977) < 0.42 ? STEP.DARK : D.step; } });
+        fr.brk[i] = D.heart ? (R < D.r * D.heart ? STEP.DEEP : STEP.NONE) : D.rings ? (D.r > 5 && ((R > D.r * 0.46 && R < D.r * 0.64) || R < D.r * 0.13) ? STEP.DARK : STEP.NONE) : D.clods && lh(Math.floor((a + 90) / 7), Math.floor((b + 90 + lh(Math.floor((a + 90) / 7), 1, 5) * 5) / 5), 977) < 0.42 ? STEP.DARK : D.step; } });
     // moss: flat patches, wider than deep, on thick wood that faces up; a stump's and a standing trunk's also low on the bole
     const share = T.ev.moss == null ? T.F.moss || 0 : T.ev.moss; if (!share) return; const cand = []; let area = 0;
-    for (let i = 0; i < N; i++) { if (fr.part[i] < 0 || parts[fr.part[i]].kind !== 'limb' || fr.wr[i] < 2.4) continue; area++; const low = -(((i / W) | 0) - py) < T.trunkR * 2.4; if (fr.nv[i * 3 + 1] < -0.45 || (low && !T.sp.lying && fr.nv[i * 3] < 0.2)) cand.push(i); }
+    for (let i = 0; i < N; i++) { if (fr.part[i] < 0 || parts[fr.part[i]].kind !== 'limb' || fr.wr[i] < 2.4 || (T.F.hollow && (fr.chain[i] >= 9000 || py - ((i / W) | 0) > T.trunkR * T.F.tall * 0.42))) continue; area++; const low = -(((i / W) | 0) - py) < T.trunkR * 2.4; if (fr.nv[i * 3 + 1] < -0.45 || (low && !T.sp.lying && fr.nv[i * 3] < 0.2)) cand.push(i); }
     cand.sort((a, b) => lh(a, T.variant, 811) - lh(b, T.variant, 811)); let done = 0, id = 0; const was = new Uint8Array(N);
     for (const c of cand) { if (done >= area * share) break; if (was[c]) continue; const cx = c % W, cy = (c / W) | 0, rx = 2.5 + lh(c, 5, 821) * 5, ry = 1.4 + lh(c, 6, 821) * 1.6, L = parts[fr.part[c]].limb, sx = L.b[0] - L.a[0], sy = -(L.b[2] - L.a[2]) * CE + (L.b[1] - L.a[1]) * SE, sl = Math.hypot(sx, sy) || 1, ux = sx / sl, uy = sy / sl, px2 = [];
-      for (let Y = cy - 8; Y <= cy + 8; Y++) for (let X = cx - 8; X <= cx + 8; X++) { if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue; const i = Y * W + X, dx = X - cx, dy = Y - cy, a = dx * ux + dy * uy, b = dy * ux - dx * uy; if ((a / rx) ** 2 + (b / ry) ** 2 > 1 || was[i] || fr.part[i] < 0 || parts[fr.part[i]].kind !== 'limb' || fr.wr[i] < 2.4) continue; px2.push(i); }
+      for (let Y = cy - 8; Y <= cy + 8; Y++) for (let X = cx - 8; X <= cx + 8; X++) { if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue; const i = Y * W + X, dx = X - cx, dy = Y - cy, a = dx * ux + dy * uy, b = dy * ux - dx * uy; if ((a / rx) ** 2 + (b / ry) ** 2 > 1 || was[i] || fr.part[i] < 0 || parts[fr.part[i]].kind !== 'limb' || fr.wr[i] < 2.4 || (T.F.hollow && (fr.chain[i] >= 9000 || py - ((i / W) | 0) > T.trunkR * T.F.tall * 0.42))) continue; px2.push(i); }
       if (px2.length < 6) continue; const z = fr.hz[c], m = FACE_ID + 100 + id, pid = one(MAT.FOL_A, [cx - px, 0, z], m), up = parts[pid].clump.shed = fr.nv[c * 3 + 1] < -0.45 ? 1 : 2, nn = [fr.nv[c * 3], fr.nv[c * 3 + 1], fr.nv[c * 3 + 2]]; id++;
       for (const i of px2) { was[i] = 1; done++; fr.part[i] = pid; fr.mat[i] = MAT.FOL_A; fr.leaf[i] = m; fr.brk[i] = STEP.NONE; fr.order[i] = 0; fr.nv[i * 3] = nn[0]; fr.nv[i * 3 + 1] = nn[1]; fr.nv[i * 3 + 2] = nn[2]; } }
   }
@@ -1399,6 +1399,7 @@
     for (const i of cand) { if (H.length >= want) break; const x = i % W, y = (i / W) | 0; if (put.some(([a, b]) => Math.abs(a - x) < BERRY_GAP[0] && Math.abs(b - y) < BERRY_GAP[1])) continue;
       const rows = BERRY[Math.floor(lh(i, 3, 739) * BERRY.length)], w = rows[0][1], x0 = x - (w >> 1), px = []; rows.forEach(([a, n], k) => { for (let c = 0; c < n; c++) px.push([x0 + a + c, y + k]); });
       const pid = full.part[i]; if (!px.every(([X, Y]) => X > 1 && Y > 1 && X < W - 2 && Y < full.h - 2 && full.part[Y * W + X] >= 0 && full.parts[full.part[Y * W + X]].kind === 'clump')) continue;
+      if (LEAF_STEPS.some(l => { const on = px.filter(([X, Y]) => full.order[Y * W + X] > l.cut).length; return on > 0 && on < px.length; })) continue;   // at every leaf step a head is behind the leaves altogether or out in the open altogether
       put.push([x, y]); H.push({ at: i, px, m: full.parts[pid].m }); }
     HEADS.set(T.id, H); if (HEADS.size > 24) HEADS.delete(HEADS.keys().next().value); return H;
   }
@@ -1603,6 +1604,7 @@
     // snowed 4-neighbour; and what a shelf leaves of a leaf is never one pixel: a bare foliage pixel beside the snow
     // with no bare 4-neighbour of its own leaf joins the shelf at that step
     const mine = (i, j) => isF(j) && fr.leaf[j] === fr.leaf[i] && (fr.leaf[i] >= 0 || parts[part[j]].m === parts[part[i]].m);
+    if (fr.T && fr.T.F.hollow) for (let i = 0; i < N; i++) { if (part[i] < 0 || parts[part[i]].kind !== 'limb') continue; const l = parts[part[i]].limb; if (l.torn) snow[i] = 255; else if (fr.chain[i] >= 9000) { let j = i + W; while (j < N && part[j] >= 0 && fr.chain[j] === fr.chain[i]) j += W; snow[i] = fr.wr[i] > 0 && j + 2 * W < N && part[j] >= 0 && part[j + W] >= 0 && parts[part[j]].kind === 'limb' && !(parts[part[j]].limb.torn) ? SNOW_STEPS[1] : 255; } }   // an old stump: white on its rim, none on the torn edge or in the hollow
     for (const cover of SNOW_STEPS) for (let pass = 0; pass < 6; pass++) {
       const S = (j) => j >= 0 && j < N && part[j] >= 0 && snow[j] <= cover, B = (j) => j >= 0 && j < N && isF(j) && snow[j] > cover;
       const nb = (i) => { const x = i % W; return [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]; };
