@@ -583,7 +583,7 @@ ENDHLSL
             string derive = File.ReadAllText("Assets/_Project/Code/Art/ShoreLineDerivation.cs");
             StringAssert.DoesNotContain("MonoBehaviour", derive);
             StringAssert.DoesNotContain("Time.", derive);
-            Assert.AreEqual(6, TerrainSplatBrush.TextureCount); Assert.AreEqual(21, TerrainSplatBrush.MaterialCount);
+            Assert.AreEqual(6, TerrainSplatBrush.TextureCount); Assert.AreEqual(24, TerrainSplatBrush.MaterialCount);
             string surface = File.ReadAllText("Assets/_Project/Code/Art/TerrainSplatSurface.cs");
             Assert.AreEqual(1, Regex.Matches(surface, @"TerrainShoreLineBinding.Create\(").Count);
         }

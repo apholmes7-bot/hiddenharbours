@@ -51,10 +51,10 @@ namespace HiddenHarbours.App.Editor
             // The px kit's mud (2026-09-17, owner ruling M1): E.a, the last channel of the five maps.
             "Mud",
             // Terrain pass 9's Path (2026-09-25): F.r, the first channel of a sixth map.
-            "Path",
+            "Path", "Woodsfloor", "Heath", "Tilled",
         };
 
-        public const int MaterialCount = 21;
+        public const int MaterialCount = 24;
 
         /// <summary>Six RGBA splat maps = 24 channels for 21 materials. The fifth (E) arrived with
         /// kit v3: the two slots D.b/D.a left free at v2 took Musselbed and Oysterreef, and the

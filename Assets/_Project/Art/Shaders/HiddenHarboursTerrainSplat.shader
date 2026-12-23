@@ -129,13 +129,13 @@ Shader "HiddenHarbours/TerrainSplat"
         _RoadOrigin ("Road floor grid origin xy in world metres and z px per metre", Vector) = (0, 0, 32, 0)
         _RoadGrid   ("Road floor grid in chunks", Vector) = (0, 0, 0, 0)
 
-        [Header(Painted splat maps. Twenty one channels across six textures)]
+        [Header(Painted splat maps. Twenty four channels across six textures)]
         [NoScaleOffset] _SplatA ("Splat A. Grass Marram Sand Shingle", 2D) = "black" {}
         [NoScaleOffset] _SplatB ("Splat B. Ripple Shelf Silt Dirt", 2D) = "black" {}
         [NoScaleOffset] _SplatC ("Splat C. Marsh Sedge Foreshore Talus", 2D) = "black" {}
         [NoScaleOffset] _SplatD ("Splat D. Ledge Rockweed Musselbed Oysterreef", 2D) = "black" {}
         [NoScaleOffset] _SplatE ("Splat E. Eelgrass Irishmoss Lawn Mud", 2D) = "black" {}
-        [NoScaleOffset] _SplatF ("Splat F. Path", 2D) = "black" {}
+        [NoScaleOffset] _SplatF ("Splat F. Path Woodsfloor Heath Tilled", 2D) = "black" {}
 
         [Header(Band floors in metres. Builder pushes StPetersShoreMap)]
         _FloorPaint   ("Paint floor", Float) = -1.95
@@ -368,15 +368,15 @@ Shader "HiddenHarbours/TerrainSplat"
             //  The relight's maps (terrain pass 9) are built in the albedo array's slice order, so
             //  MAT_SLICE addresses them too, and TSA_MatUV's offset moves a material's maps with its albedo.
             // =========================================================================================
-            static const float MAT_SLICE[21]  = { 0, 3, 6, 36, 39, 9, 42, 12, 15, 18, 45, 48, 21, 24, 51, 54, 27, 30, 33, 57, 60 };
-            static const float MAT_METRES[21] = { 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8 };
-            static const float MAT_OFFSET[21] = { 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1 };
+            static const float MAT_SLICE[24]  = { 0, 3, 6, 36, 39, 9, 42, 12, 15, 18, 45, 48, 21, 24, 51, 54, 27, 30, 33, 57, 60, 63, 66, 69 };
+            static const float MAT_METRES[24] = { 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8 };
+            static const float MAT_OFFSET[24] = { 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1 };
 
             // The one place the material count lives for the fragment's local arrays and loops. The
             // three tables above must stay LITERAL-sized (the pin test parses their declared length
             // out of this source), but an array declared 18 and walked to 14 renders nothing for the
             // beds and says nothing about it — so the loops read this instead of a repeated digit.
-            #define HH_MAT_COUNT 21
+            #define HH_MAT_COUNT 24
             // The shared include's copy of the tables stands down (W4-4): these, pinned literal here,
             // are the ones, and ShallowsFloorShaderTests hold that copy equal to them.
             #define TSA_TABLES_DEFINED
@@ -425,8 +425,8 @@ Shader "HiddenHarbours/TerrainSplat"
                 float f = saturate(intensity) * 2.0;
                 float a = floor(min(f, 1.999));
                 float k = f - a;
-                int s0 = (int)(MAT_SLICE[i] + a);
-                int s1 = (int)min(s0 + 1.0, MAT_SLICE[i] + 2.0);
+                int s0 = (int)(TSA_BaseSlice(i, wp) + a);
+                int s1 = (int)min(s0 + 1.0, TSA_BaseSlice(i, wp) + 2.0);
 
                 // One relight body, run once or twice: the relight is large, and two inlined copies
                 // would double the program for a step most texels never blend.
@@ -647,6 +647,10 @@ Shader "HiddenHarbours/TerrainSplat"
                     col += w[15] * lerp(_ShelfColA.rgb,   _ShingleColB.rgb, grain);   // oysterreef
                     col += w[16] * lerp(_MarramColA.rgb,  _GrassColB.rgb,   grain);   // eelgrass
                     col += w[17] * lerp(_RippleColA.rgb,  _ShelfColB.rgb,   grain);   // irishmoss
+                    col += w[18] * lerp(_GrassColA.rgb, _GrassColB.rgb, grain);
+                    col += w[21] * lerp(_ShelfColA.rgb, _GrassColA.rgb, grain);
+                    col += w[22] * lerp(_MarramColA.rgb, _GrassColB.rgb, grain);
+                    col += w[23] * lerp(_ShelfColA.rgb, _SandColB.rgb, grain);
                     col += w[19] * lerp(_ShelfColA.rgb,   _SandColB.rgb,    grain);   // mud, on dirt's pair
                     col += w[20] * lerp(_ShingleColA.rgb, _SandColB.rgb,    grain);   // path, stones on sand
                 }

@@ -37,10 +37,10 @@
 
 #ifndef TSA_TABLES_DEFINED
 #define TSA_TABLES_DEFINED
-static const float MAT_SLICE[21]  = { 0, 3, 6, 36, 39, 9, 42, 12, 15, 18, 45, 48, 21, 24, 51, 54, 27, 30, 33, 57, 60 };
-static const float MAT_METRES[21] = { 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8 };
-static const float MAT_OFFSET[21] = { 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1 };
-#define HH_MAT_COUNT 21
+static const float MAT_SLICE[24]  = { 0, 3, 6, 36, 39, 9, 42, 12, 15, 18, 45, 48, 21, 24, 51, 54, 27, 30, 33, 57, 60, 63, 66, 69 };
+static const float MAT_METRES[24] = { 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8 };
+static const float MAT_OFFSET[24] = { 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1 };
+#define HH_MAT_COUNT 24
 #endif
 
 // The ground's hash: the meander's lattice, the kit's per-cell offsets. Not the water's Hash21, whose
@@ -103,6 +103,14 @@ float TSA_Hem(float e)
 // applies per _DetailOffsetCellMetres cell, all steps together — offsetting steps apart
 // would cross-fade misaligned tiles (README §4). The albedo and the relight share it, so a
 // relit texel is the texel the albedo would have shown.
+// Albedo, normal, light and detail must agree across the aligned eight-metre cells.
+float TSA_BaseSlice(int i, float2 wp)
+{
+    if (i != 0) return MAT_SLICE[i];
+    float variant = floor(3.0 * TSA_Hash21(floor(wp / MAT_METRES[0])));
+    return variant == 0.0 ? 0.0 : 69.0 + variant * 3.0;
+}
+
 float2 TSA_MatUV(int i, float2 wp)
 {
     float2 uv = wp / MAT_METRES[i];
@@ -130,8 +138,8 @@ float3 TSA_SampleMat(int i, float2 wp, float intensity, float2 dwx, float2 dwy)
     float f = saturate(intensity) * 2.0;
     float a = floor(min(f, 1.999));
     float k = f - a;
-    float s0 = MAT_SLICE[i] + a;
-    float s1 = min(s0 + 1.0, MAT_SLICE[i] + 2.0);
+    float s0 = TSA_BaseSlice(i, wp) + a;
+    float s1 = min(s0 + 1.0, TSA_BaseSlice(i, wp) + 2.0);
 
     // One array since the px flip: the 512 branch retired with its array.
     float3 cA = TSA_SAMPLE_KIT(uv, s0, duvx, duvy).rgb;
@@ -239,7 +247,7 @@ void TSA_GroundWeights(float2 wp, float2 wpx, float2 uv, float e,
     w[19] = 0.0;
     // Path (20, terrain pass 9) is paint-only too: a track is where feet went, and no
     // elevation knows that either.
-    w[20] = 0.0;
+    w[20] = 0.0; w[21] = 0.0; w[22] = 0.0; w[23] = 0.0;
     {
         float keep = 1.0 - spineW;
         for (int bi = 0; bi < HH_MAT_COUNT; bi++) w[bi] *= keep;
@@ -259,7 +267,7 @@ void TSA_GroundWeights(float2 wp, float2 wpx, float2 uv, float e,
     p[8]  = pC.r; p[9]  = pC.g; p[10] = pC.b; p[11] = pC.a;
     p[12] = pD.r; p[13] = pD.g; p[14] = pD.b; p[15] = pD.a;
     p[16] = pE.r; p[17] = pE.g; p[18] = pE.b; p[19] = pE.a;
-    p[20] = pF.r;
+    p[20] = pF.r; p[21] = pF.g; p[22] = pF.b; p[23] = pF.a;
 
     // ⚠ D.a IS NOW READ. It was a free slot until v3, which means the Properties default
     // of "black" — opaque, ALPHA 1 — used to be harmless here and no longer is: a
@@ -279,7 +287,7 @@ void TSA_GroundWeights(float2 wp, float2 wpx, float2 uv, float e,
 
     float paintSum = p[0]  + p[1]  + p[2]  + p[3]  + p[4]  + p[5]  + p[6]
                    + p[7]  + p[8]  + p[9]  + p[10] + p[11] + p[12] + p[13]
-                   + p[14] + p[15] + p[16] + p[17] + p[18] + p[19] + p[20];
+                   + p[14] + p[15] + p[16] + p[17] + p[18] + p[19] + p[20] + p[21] + p[22] + p[23];
     float paintTotal = saturate(paintSum);
     // The painted share (paintTotal) is distributed by each channel's fraction of the
     // whole (p / paintSum) — in BOTH regimes, so the weights below always sum to 1.

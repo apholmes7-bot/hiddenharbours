@@ -21,7 +21,8 @@ namespace HiddenHarbours.Art.Editor
             "Grass", "Marram", "Sand", "Shelf", "Dirt", "Marsh", "Sedge", "Ledge", "Rockweed",
             "Eelgrass", "Irishmoss", "Lawn",
             "Shingle", "Ripple", "Silt", "Foreshore", "Talus", "Musselbed", "Oysterreef",
-            "Mud", "Path",
+            "Mud", "Path", "Woodsfloor", "Heath", "Tilled",
+            "Grass_v2", "Grass_v3",
         };
         public static readonly string[] LadderSteps = { "_Lo", "", "_Hi" };
         public static readonly string[] RelightMapSuffixes = { "_normal", "_light", "_detail" };

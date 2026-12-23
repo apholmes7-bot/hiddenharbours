@@ -66,7 +66,7 @@ namespace HiddenHarbours.Tests.PlayMode
         // ON the centre, not near it: far inside the 1/128 m step of the grid the camera snaps to at zoom 4.
         const float OnTheCentreMetres = 0.001f;
 
-        const int FullArmDepth = 63;   // since terrain pass 9 (2026-09-26): 21 materials x 3 steps, Path the 21st
+        const int FullArmDepth = 78;   // since terrain pass 9 (2026-09-26): 21 materials x 3 steps, Path the 21st
         const int BaseArmDepth = 36;   // main at 40f4656f: 12 materials x 3 steps (the other 7 in a 512 array)
 
         // Scored at -2.087 m on the play frame: deck 10%, water 2%; Grass 47, Shingle 25, Rockweed 7, Talus 5, Shelf 4.

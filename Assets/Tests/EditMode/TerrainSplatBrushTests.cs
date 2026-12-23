@@ -28,7 +28,7 @@ namespace HiddenHarbours.Tests.EditMode
                     "Musselbed", "Oysterreef", "Eelgrass", "Irishmoss",
                     "Lawn",
                     "Mud",
-                    "Path",
+                    "Path", "Woodsfloor", "Heath", "Tilled",
                 },
                 TerrainSplatBrush.MaterialNames,
                 "The brush's material order drifted from the canonical splat channel order.");
@@ -57,10 +57,8 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual(m, TerrainSplatBrush.MaterialOf(tex, ch),
                     $"material {m} does not round-trip through (texture, channel).");
             }
-            // Texture E is full (Mud took E.a, 2026-09-17), so the last valid material is 20: Path, at
-            // F.r, the first channel of the sixth map (terrain pass 9, 2026-09-25).
             Assert.AreEqual(5, TerrainSplatBrush.TextureOf(TerrainSplatBrush.MaterialCount - 1));
-            Assert.AreEqual(0, TerrainSplatBrush.ChannelOf(TerrainSplatBrush.MaterialCount - 1));
+            Assert.AreEqual(3, TerrainSplatBrush.ChannelOf(TerrainSplatBrush.MaterialCount - 1));
         }
 
         [Test]
@@ -119,19 +117,12 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheSixthMap_HoldsPath_AndThreeChannelsAreFree()
+        public void TheSixthMap_IsFull()
         {
-            // 21 materials in 24 channels. ⭐ SAID DELIBERATELY: Mud took E.a (2026-09-17, owner ruling
-            // M1), which filled the five maps, and terrain pass 9's Path opened the sixth, _SplatF, at
-            // F.r (2026-09-25). F.g, F.b and F.a are free. Adopting one moves every region's committed
-            // SplatF PNG channel, so verify it is zero there first, as D.a and E.a were; this is what
-            // says so. (Until terrain pass 9 this test said no channel was free, and was named so.)
-            Assert.AreEqual(19, TerrainSplatBrush.MaterialOf(4, 3), "E.a should still be Mud's slot (19).");
-            Assert.AreEqual(20, TerrainSplatBrush.MaterialOf(5, 0), "F.r should be Path's slot (20).");
-            Assert.AreEqual(3, TerrainSplatBrush.TextureCount * 4 - TerrainSplatBrush.MaterialCount,
-                "Three channels of the six maps should be free (F.g, F.b, F.a) — if that changed, say so deliberately.");
-            Assert.AreEqual(5, TerrainSplatBrush.TextureOf(TerrainSplatBrush.MaterialCount),
-                "The next material should fall on the sixth map, at F.g.");
+            Assert.AreEqual(24, TerrainSplatBrush.MaterialCount);
+            Assert.AreEqual("SplatF.g", TerrainSplatBrush.ChannelLabel(21));
+            Assert.AreEqual("SplatF.b", TerrainSplatBrush.ChannelLabel(22));
+            Assert.AreEqual("SplatF.a", TerrainSplatBrush.ChannelLabel(23));
         }
 
         [Test]

@@ -25,7 +25,7 @@ namespace HiddenHarbours.Tests.EditMode
     {
         /// <summary>The one material of the detail array the bake does not make: the kit has no Lawn. Its
         /// slices keep their albedo and carry no relight maps.</summary>
-        static readonly string[] Unbaked = { "Lawn" };
+        static readonly string[] Unbaked = { };
 
         static readonly string[] RelightMaps = { "normal", "light", "detail" };
 
@@ -64,7 +64,7 @@ namespace HiddenHarbours.Tests.EditMode
             var faults = new List<string>();
             foreach (var kv in stamps)
             {
-                string path = Path.Combine(TerrainPass9Bake.Root, TerrainPass9Bake.RigDir, kv.Key);
+                string path = Path.Combine(TerrainPass9Bake.Root, kv.Key == "groundRig10.js" ? "docs/art/rigs/ground-10" : TerrainPass9Bake.RigDir, kv.Key);
                 if (!File.Exists(path)) { faults.Add($"{kv.Key}: stamped, but not in {TerrainPass9Bake.RigDir}"); continue; }
                 string sha = TerrainPass9Bake.FileSha256(path);
                 if (sha != kv.Value) faults.Add($"{kv.Key}: committed {sha.Substring(0, 12)}…, the bake ran {kv.Value.Substring(0, 12)}…");

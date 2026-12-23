@@ -120,7 +120,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
             foreach (string before in new[]
                      {
                          "#define TSA_SAMPLE_SPLAT(", "#define TSA_SAMPLE_KIT(", "#define TSA_TABLES_DEFINED",
-                         "#define HH_MAT_COUNT 21", "static const float MAT_SLICE[21]",
+                         "#define HH_MAT_COUNT 24", "static const float MAT_SLICE[24]",
                      })
             {
                 int i = terrain.IndexOf(before, System.StringComparison.Ordinal);
@@ -171,8 +171,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 CollectionAssert.AreEqual(Table(terrain, table), Table(copy, table),
                     table + ": the include's copy is the terrain's, entry for entry");
             // Twenty-one materials, 0 grass .. 20 path (the terrain's material table comment).
-            Assert.AreEqual(21, Table(copy, "MAT_SLICE").Length);
-            StringAssert.Contains("#define HH_MAT_COUNT 21", copy);
+            Assert.AreEqual(24, Table(copy, "MAT_SLICE").Length);
+            StringAssert.Contains("#define HH_MAT_COUNT 24", copy);
         }
 
         /// <summary>
