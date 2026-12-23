@@ -12,7 +12,7 @@ can wade after it. The rest of the time it stands on the bank, preens and waits.
 **Where.** One bird to a territory, never two within 60 m. Which place it uses changes from day to day: Lagoon Flats, Lagoon Marsh, Bog Pond or the
 crossing flats in the west; Fen Pool or Ginny's Cove in the east; the north-east bar. At Nine Mile Creek the barachois, the marsh pool, the landing flats.
 
-**Fright.** The shyest but one. 8 m if you come step by step, 16 m if you hurry. With the wind at your back make that 12 and 24; with the wind in your
-face 6 and 11. Its neck goes up like a post well before.
+**Fright.** The shyest but one. 7.5 m if you come step by step, 16 m if you hurry. With the wind at your back make that 11 and 24; with the wind in your
+face 5 and 11. Its neck goes up like a post well before.
 
 **The photograph.** The strike, and the fish in the bill for a second and a half after it. While it feeds, at least once a minute.

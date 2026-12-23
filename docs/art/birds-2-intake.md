@@ -102,5 +102,5 @@ The game may have one small summer bait fish, so that tern, heron and cormorant 
 
 ## 11. Still open
 
-- The heron's careful distance on foot is 8 m, a shade more than the screen shows to the north and south. 7.5 m would mend it when there is no wind. The code and the sidecar still say 8.
+- The heron's careful distance on foot. The director set 7.5 m (it was 8), and the code and sidecar say so. Measured, that is still too far from the south; 6.5 m would do it in still air.
 - Whether the player can catch the bait fish.

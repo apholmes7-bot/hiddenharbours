@@ -80,14 +80,14 @@ These numbers were set so that today's faults fail and were then left alone, exc
 
 | Bird | From | Wind | It goes at | Whole in view from |
 |---|---|---|---|---|
-| Heron | S (all places), N (one place) | none | 8.0 m | S 7.7 m, N 8.3 m |
-| Heron | S, N, SW, SE, NW, NE | towards the bird | 12.0 m | S 7.7, N 8.3, SW and SE 10.9, NW and NE 11.7 m |
+| Heron | S (six of seven places), N (one place) | none | 7.5 m | S 7.7 m, N 8.3 m |
+| Heron | S, N at all places; SW, SE, NE, NW at some | towards the bird | 11.3 m | S 7.7, N 8.3, SW and SE 10.9, NW and NE 11.7 m |
 | Tern | S, N | towards the bird | 9.0 m | 8.3 m |
 | Black duck | S, N, and SE at one place | towards the bird | 10.5 m | S 8.2, N 8.3 m |
 | Eider | S, N | towards the bird | 10.5 m | S 8.2, N 8.3 m |
 | Eagle, 6 m up | S, SW, SE | any | 5.6, 8 or 12 m | S 3.2, SW and SE 4.6 m |
 
-The working rule that hurts: the heron's 8 m is just more than the screen shows to the north and south. 7.5 m would clear it without wind. The eagle cannot be seen from the south at any fair distance: photograph it from the other sides.
+The working rule that hurts is the heron's. The director brought it from 8 to 7.5 m (2026-12-23), and that is still not enough: the whole bird is in view from the south at 7.7 m, and a step of 1 m carries him past the gap. Tried at other distances, 7 m clears every side without wind, and 6.5 m also leaves only north and south with the wind towards the bird. The eagle cannot be seen from the south at any fair distance: photograph it from the other sides.
 
 ## Not true yet, or not good yet
 
