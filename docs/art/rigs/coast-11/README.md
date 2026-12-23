@@ -19,7 +19,7 @@ node bakeCoast11.js <outDir>   every picture the game would import (--only faces
 | `joins11.js` | part 3, the pieces that hide joins |
 | `floor11.js` | part 4, ground tiles in the pass 9 format |
 | `rocks11.js` | part 5, ten rock forms in sandstone and granite, on the rock kit's shapes |
-| `bank11.js` | the low bank scene. Its weed is drawn by the shore plant kit (`../plants-shore-6`), which is loaded and not copied. While that kit is on its own branch, name its `shorePlantRig6.js` in `PLANTS6`. Without it the scene has no weed |
+| `bank11.js` | the low bank scene. Its weed is drawn by the shore plant kit (`../plants-shore-6`), which is loaded and not copied. `PLANTS6` can name another copy of its `shorePlantRig6.js`. Without the kit the scene has no weed |
 | `light11.js` | the game's cliff relight, ported, for looking |
 | `today11.js`, `scene11.js`, `sheets11.js` | today's art, the test headland, the sheets |
 

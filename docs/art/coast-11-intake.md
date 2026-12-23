@@ -9,6 +9,15 @@ right, the same plan.
 `node docs/art/rigs/coast-11/bakeCoast11.js <outDir>` writes every picture named below, a `manifest.json` with sizes and hashes,
 and three ready-made painter scripts.
 
+## 0. Decided by the director, 2026-12-23
+
+1. **The two rock colourings meet on a hard line** under a `Gully` or a `Buttress`. No 6 m block blend (section 2).
+2. **The live effects that draw stripes are turned off or right down** (section 3). The numbers there are where to start. The last word on each
+   is how it looks in the game.
+3. **Each region loads only the join pieces it uses** (section 5). Not all 143.9 MB at once.
+4. **Rock faces go in first.** The soil face is judged in the game after that, with grass and joins over it, before any more is drawn.
+5. **No extra pieces for low banks yet.** `Buttress3` and the rockfalls do that work until the low banks have been seen in the game.
+
 ## 1. What replaces what
 
 | new, from the bake | replaces | notes |
@@ -68,21 +77,28 @@ so their light is right. **Never flip a piece.**
 - The grass strip goes over the pieces, as it goes over the wall.
 - One about every 10 to 14 m is enough. A face repeats every 12 m, and a piece on every second repeat hides it.
 - **A low bank has only `Buttress3` and the rockfalls.** The corners, gullies, run end and slump are 6 and 9 m pieces. In `bank-scene` a `Buttress3`
-  stands on the corner and that is enough there. If the game's low banks need their own corner, it is a new piece to ask for.
+  stands on the corner and that is enough there. Decided: no low corner is drawn until the low banks have been seen in the game.
 - `Slump` carries grass in its summer colours. `CoastRig11.join('Slump', {season: 'autumn'})` draws the other seasons. They are not in the bake.
 
 **Change of skin.** Today two skins swap 12 x 6 pixel squares over 6 m (`BlendMetres`, `BlendBlockTexels`). These two share their bed heights at every
-tile edge and step at the same places between, but their blocks differ, so they should meet on a line. Recommended: a hard change (`BlendMetres` 0) under a `Gully` or a `Buttress`.
+tile edge and step at the same places between, but their blocks differ, so they should meet on a line. **Decided: a hard change
+(`BlendMetres` 0), always with a `Gully` or a `Buttress` standing over it.**
+
+Read in the code, not run: `CliffFaceMixMath.VariantWeight` handles 0 and then gives each wall station all of one skin or all of the other. Between the two
+stations where it changes a strip of the old patchwork is left, as wide as the gap between them, so the piece has to cover that gap (not measured here). The change
+points come from the seed alone: walk the toe and note where `CliffFaceMixDef.VariantWeightAt` flips between 0 and 1. Those are the places to stand the
+pieces, and they move if `Seed`, `RunMetres` or `VariantShare` is changed. Below the grass a
+`Gully9` is at least 2.2 m wide, a `Buttress9` 1.9 m, a `Gully6` 2.0 m, a `Buttress6` 1.8 m and a `Buttress3` 2.2 m.
 
 ## 3. Live effects that would put the stripes back
 
-The old faces needed lines added to show their beds. These have beds. These are the
-names and numbers in `CliffFaceMix_StPeters.asset` today. The "try" column is a starting point to judge in the game, not measured there:
+The old faces needed lines added to show their beds. These have beds. **Decided: these go off or right down.**
+The names and the "today" numbers are from `CliffFaceMix_StPeters.asset`. The "start at" column is where to begin, not measured in the game:
 
-| setting | today | try | why |
+| setting | today | start at | why |
 | --- | --- | --- | --- |
-| `LedgeTierCount` | 3 | 0 or 1 | adds level lit and dark lines at heights the beds do not have |
-| `LedgeTierShadeRows`, `LedgeTierShadeTiers` | 4, 2 | 2, 1 | if one ledge line is kept |
+| `LedgeTierCount` | 3 | 0 | adds level lit and dark lines at heights the beds do not have |
+| `LedgeTierShadeRows`, `LedgeTierShadeTiers` | 4, 2 | 2, 1 | only if the wall needs one ledge line back (`LedgeTierCount` 1) |
 | `TideMarkTexels`, `TideZoneShare` | 2, .35 | 1, .2 | level lines every 9 px over the lowest third |
 | `ButtressPitchTexels` | 112 | 0 (off) | whole shaded columns, on a wall that now has shaded sides of its own |
 | `FaultCrackShare` | .35 | 0 | broken upright lines between fault blocks |
@@ -113,8 +129,8 @@ As RGBA32 with no compression, 1 MB = 1,048,576 bytes.
 | **join pieces, all new** | **143.9 MB** | nothing |
 
 The join pieces are the only new cost, and it is large if everything is loaded at once. Biggest: `RunEnd` 20.8, `Buttress9` 20.5, `Slump` 19.2, `Gully9` 15.5.
-Ways down, best first: load only the sheets a region uses; drop the wet and awash rows for pieces that stand above the tide (a third each);
-compress the mask and normal maps.
+**Decided: a region loads only the sheets it uses.** If that is still too much: drop the wet and awash rows for pieces that stand above the tide
+(a third each), then compress the mask and normal maps.
 
 ## 6. For `docs/art/rigs/README.md`
 
@@ -122,11 +138,14 @@ Not edited here, so the art branches do not collide. The line to add:
 
 > | `coast-11/` | `CoastRig11` | cliff faces (red-brown, tan, soil), grass edge and seasons, twelve join pieces, ten grounds, ten rocks. Loads `px-cliff-face-kit`, `px-cliff-styles`, `rock-px-kit` and the pass 9 terrain light and changes none. **Unbaked.** Intake: `docs/art/coast-11-intake.md` |
 
-## 7. With the shore plants (kit 6, its own branch)
+## 7. With the shore plants (kit 6) and the ground (pass 10)
 
 The weed of that kit sits on these ledges without a change to either: `bank-scene` has its wrack drapes over the step of a ledge, two beds on the flat
 and one patch of Irish moss. The `Rockweed`, `Eelgrass` and `Irishmoss` grounds and the weed on the rocks use tones close to its own, a step quieter, so
 a standing plant stands out from the ground of its own kind. A drape is drawn level: put it where a lip runs level for its length.
+
+Ground pass 10 redraws none of these ten grounds, so the two do not collide. Its import changes the same terrain importer tests and byte fixtures
+that these ten need changed, so bring these grounds in after it.
 
 ## 8. Not checked, or still open
 
