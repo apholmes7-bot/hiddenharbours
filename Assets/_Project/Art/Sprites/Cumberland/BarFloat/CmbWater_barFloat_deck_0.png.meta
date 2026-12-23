@@ -1,0 +1,351 @@
+fileFormatVersion: 2
+guid: 725aa5e2b9c02f3e7e9cb3405958189a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1446239906315706230
+    second: CmbWater_barFloat_deck_0_f0
+  - first:
+      213: 9096294176078120048
+    second: CmbWater_barFloat_deck_0_f1
+  - first:
+      213: -652590577825719942
+    second: CmbWater_barFloat_deck_0_f2
+  - first:
+      213: -8856819404306578676
+    second: CmbWater_barFloat_deck_0_f3
+  - first:
+      213: 1140609913303542574
+    second: CmbWater_barFloat_deck_0_f4
+  - first:
+      213: 2994688222863540855
+    second: CmbWater_barFloat_deck_0_f5
+  - first:
+      213: 830296297978762207
+    second: CmbWater_barFloat_deck_0_f6
+  - first:
+      213: 1692825105838966047
+    second: CmbWater_barFloat_deck_0_f7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CmbWater_barFloat_deck_0_f0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 592
+        width: 640
+        height: 592
+      alignment: 9
+      pivot: {x: 0.25, y: 0.62}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ed9a9749d7533284b3002ed10eeea94
+      internalID: 1446239906315706230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbWater_barFloat_deck_0_f1
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 592
+        width: 640
+        height: 592
+      alignment: 9
+      pivot: {x: 0.5, y: 0.591}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0441dd37eacaf1494a215d1f08627694
+      internalID: 9096294176078120048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbWater_barFloat_deck_0_f2
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 592
+        width: 640
+        height: 592
+      alignment: 9
+      pivot: {x: 0.481, y: 0.591}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 822d3a6b7f1973ccf3d33fab700f17e1
+      internalID: -652590577825719942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbWater_barFloat_deck_0_f3
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 592
+        width: 640
+        height: 592
+      alignment: 9
+      pivot: {x: 0.5, y: 0.405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be9cc35a2cb655146702ffd70e5ecc0f
+      internalID: -8856819404306578676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbWater_barFloat_deck_0_f4
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 592
+        width: 640
+        height: 592
+      alignment: 9
+      pivot: {x: 0.25, y: 0.419}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b80883b26df0c7b517290148351e156
+      internalID: 1140609913303542574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbWater_barFloat_deck_0_f5
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 592
+        width: 640
+        height: 592
+      alignment: 9
+      pivot: {x: 0.5, y: 0.405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 781de67644853bde2f731978cbbc40be
+      internalID: 2994688222863540855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbWater_barFloat_deck_0_f6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 640
+        height: 592
+      alignment: 9
+      pivot: {x: 0.456, y: 0.591}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd735ed187f0a1091bcc359d5e715a8a
+      internalID: 830296297978762207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CmbWater_barFloat_deck_0_f7
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 640
+        height: 592
+      alignment: 9
+      pivot: {x: 0.5, y: 0.591}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb4eec1d6a9a681e53d1591d8702600d
+      internalID: 1692825105838966047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a46c013e5dbb31c16e86cc041c0f9855
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CmbWater_barFloat_deck_0_f0: 1446239906315706230
+      CmbWater_barFloat_deck_0_f1: 9096294176078120048
+      CmbWater_barFloat_deck_0_f2: -652590577825719942
+      CmbWater_barFloat_deck_0_f3: -8856819404306578676
+      CmbWater_barFloat_deck_0_f4: 1140609913303542574
+      CmbWater_barFloat_deck_0_f5: 2994688222863540855
+      CmbWater_barFloat_deck_0_f6: 830296297978762207
+      CmbWater_barFloat_deck_0_f7: 1692825105838966047
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
