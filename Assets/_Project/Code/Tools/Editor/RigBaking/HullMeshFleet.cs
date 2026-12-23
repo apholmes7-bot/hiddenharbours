@@ -513,6 +513,11 @@ namespace HiddenHarbours.Tools.RigBaking
                 "Assets/_Project/Data/Boats/HullMeshes/ScallopDraggerIsoHullMesh.asset", "hullmesh.scallop_dragger_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/ScallopDraggerIso.asset" }, new[] { "visual.scallop_dragger_iso" },
                 false, "Scallop dragger", extraction: new RigHullExtraction { HullScope = "byId('scallop_dragger')" }),
+            new FleetHull("deckBarge", "docs/art/rigs/deckBargeIsoRig.js", "DeckBargeIso",
+                "Assets/_Project/Data/Boats/HullMeshes/DeckBargeIsoHullMesh.asset", "hullmesh.deck_barge_iso",
+                new[] { "Assets/_Project/Data/Boats/Visuals/DeckBargeIso.asset" }, new[] { "visual.deck_barge_iso" },
+                false, "Deck barge", extraction: new RigHullExtraction { HullScope = "byId('deck_barge')" }),
+
             new FleetHull("harbourTug", "docs/art/rigs/harbourTugIsoRig.js", "HarbourTugIso",
                 "Assets/_Project/Data/Boats/HullMeshes/HarbourTugIsoHullMesh.asset", "hullmesh.harbour_tug_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/HarbourTugIso.asset" }, new[] { "visual.harbour_tug_iso" },

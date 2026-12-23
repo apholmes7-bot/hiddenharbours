@@ -95,6 +95,7 @@ namespace HiddenHarbours.Tests.EditMode
             ("boat.purse_seiner",             Rule.AuditUnchangedKnots, 6.90f),
             ("boat.coast_guard_lifeboat",     Rule.AuditUnchangedKnots, 10.00f),
             ("boat.scallop_dragger",          Rule.AuditUnchangedKnots, 6.60f),
+            ("boat.deck_barge",               Rule.AuditUnchangedKnots, 0f), // no propulsion
             ("boat.harbour_tug",              Rule.AuditUnchangedKnots, 6.50f),
             ("boat.cape_islander",            Rule.AuditUnchangedKnots, 8.16f),
             ("boat.lobster_boat",             Rule.AuditUnchangedKnots, 8.45f),
