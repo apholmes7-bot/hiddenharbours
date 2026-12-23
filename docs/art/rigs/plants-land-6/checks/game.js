@@ -1,0 +1,23 @@
+'use strict';
+/* The plants lit by the game's own sum (Plant field shader: colour = unlit x light), worked out here in plain numbers from the four
+   baked maps.  It is NOT the game: no wind, no cast shadow, no fog, no other plants.   node checks/game.js [--save]
+   What it answers: does the clean picture stay clean once the game lights it from the baked normals? */
+const path = require('path'), { rig: R, bake: K } = require('../loadRig.cjs'); (0, eval)(require('fs').readFileSync(path.join(__dirname, '..', '..', 'plants', 'plantIsoRig5.js'), 'utf8')); const P = globalThis.PlantRig5;
+const L = require('./lib.js'), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), SUN = (() => { const v = [-0.62, 0.42, 0.66], l = Math.hypot(...v); return v.map(x => x / l); })(), SUN_AMT = 0.85;
+function lit(rig, key, o, snow) {
+  const f = rig.frame(key, o), u = rig.view(f, 'unlit'), n = rig.view(f, 'normal'), l = rig.view(f, 'light'), d = rig.view(f, 'detail'), out = new Uint8ClampedArray(u.length), UP = rig.UPV;
+  for (let i = 0; i < u.length; i += 4) { if (!u[i + 3]) continue; const N = [n[i] / 127.5 - 1, n[i + 1] / 127.5 - 1, n[i + 2] / 127.5 - 1], q = Math.hypot(...N) || 1, nx = N[0] / q, ny = N[1] / q, nz = N[2] / q, nl = nx * SUN[0] + ny * SUN[1] + nz * SUN[2], up = clamp(nx * UP[0] - ny * UP[1] + nz * UP[2], 0, 1), ao = l[i] / 255, thr = l[i + 1] / 255;
+    const k = clamp(0.8 * (0.3 + 0.7 * ao) * (0.45 + 0.55 * up) + 1.1 * SUN_AMT * Math.pow(Math.max(0, nl), 1.25) + thr * SUN_AMT * Math.pow(Math.max(0, -nl), 0.7) * 0.24 + 0.12 * (0.5 - 0.5 * up), 0.2, 1.6), w = snow && up >= 1.02 - snow * 0.95 && ao >= 0.2 && d[i + 2] / 255 >= 0.4;
+    for (let c = 0; c < 3; c++) out[i + c] = w ? 235 * clamp(k, 0.6, 1.05) : u[i + c] * k; out[i + 3] = 255; }
+  return { w: f.v.w, h: f.v.h, px: out, f };
+}
+/* a dot in the game's picture: a pixel at least 16 of 255 brighter or darker than every pixel round it */
+function dots(q) { const B = (i) => 0.299 * q.px[i * 4] + 0.587 * q.px[i * 4 + 1] + 0.114 * q.px[i * 4 + 2]; let n = 0, a = 0; for (let y = 1; y < q.h - 1; y++) for (let x = 1; x < q.w - 1; x++) { const i = y * q.w + x; if (!q.px[i * 4 + 3]) continue; n++; let up = true, dn = true, m = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const j = i + dy * q.w + dx; if (j === i || !q.px[j * 4 + 3]) continue; m++; const e = B(i) - B(j); if (e < 16) up = false; if (e > -16) dn = false; } if (m > 2 && (up || dn)) a++; } return a / Math.max(1, n); }
+module.exports = { lit, dots };
+if (require.main === module) {
+  const S = R.SPECIES.filter(s => !s.added).map(s => s.key), m = (rig, keys, season, snow) => keys.map(k => [k, [0, 1].reduce((t, v) => t + dots(lit(rig, k, { stage: 'mature', season, variant: v }, snow)), 0) / 2 * 100]), say = (n, l) => console.log(n.padEnd(34), 'mean ' + (l.reduce((t, q) => t + q[1], 0) / l.length).toFixed(1) + ' %   worst ' + l.sort((a, b) => b[1] - a[1]).slice(0, 4).map(q => q[0] + ' ' + q[1].toFixed(1)).join(', '));
+  say('dots, rig 5.1, summer', m(P, S, 'summer', 0)); say('dots, rig 6, summer', m(R, S, 'summer', 0)); say('dots, rig 6 groups, summer', m(R, R.GROUPS.map(g => g.key), 'summer', 0)); say('dots, rig 6, winter, snow 0.6', m(R, S, 'winter', 0.6)); say('dots, rig 5.1, winter, snow 0.6', m(P, S, 'winter', 0.6));
+  if (process.argv.includes('--save')) { const row = (rig, keys, season, snow, bg) => { const q = keys.map(([k, v]) => lit(rig, k, { stage: 'mature', season, variant: v }, snow)), H = Math.max(...q.map(a => a.f.mdl.pivot.y)) + 14, im = L.img(q.reduce((t, a) => t + a.w - 10, 20), H, bg); let x = 4; for (const a of q) { const y0 = H - 12 - a.f.mdl.pivot.y; for (let i = 0; i < a.w * a.h; i++) if (a.px[i * 4 + 3]) { const X = x + i % a.w, Y = y0 + ((i / a.w) | 0); if (X >= 0 && Y >= 0 && X < im.w && Y < im.h) im.rgba.set([a.px[i * 4], a.px[i * 4 + 1], a.px[i * 4 + 2], 255], (Y * im.w + X) * 4); } x += a.w - 10; } return im; };
+    const O = [['SpeckledAlder', 0], ['WildRose', 0], ['Lupin', 0], ['LowbushBlueberry', 0], ['MeadowGrass', 0]], N = [['SpeckledAlder.thicket', 0], ['WildRose.thicket', 0], ['Lupin.drift', 0], ['LowbushBlueberry.mat', 0], ['MeadowGrass.middleflowers', 1]], g = [104, 124, 74], s = [226, 230, 236], rows = [row(P, O, 'summer', 0, g), row(R, N, 'summer', 0, g), row(R, N, 'autumn', 0, [128, 116, 72]), row(R, N, 'winter', 0.5, s)], W = Math.max(...rows.map(r => r.w));
+    L.save(path.join(__dirname, '..', 'proofs', '9-game-light.png'), L.stack(rows.map((r, i) => { const o = L.img(W, r.h, [g, g, [128, 116, 72], s][i]); for (let y = 0; y < r.h; y++) o.rgba.set(r.rgba.subarray(y * r.w * 4, (y + 1) * r.w * 4), y * W * 4); return o; }))); }
+}
