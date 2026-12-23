@@ -419,6 +419,7 @@
     }
     // Join singletons left where two strokes crossed to a neighbour of the
     // same material. Keep a few broken tips so the blades don't read as stripes.
+    if (lawn && c.step === 1) scatterFlowers(c, [c.pal('buttercup'), c.pal('vetch')], .0008);
     if (!meadow) return;
     const pal = t.pal.slice(), band = t.band.slice();
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {

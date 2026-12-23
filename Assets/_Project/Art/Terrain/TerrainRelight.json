@@ -12,7 +12,7 @@
   "lib/pxKit8.js": "87b607ed2317d5cc32981c330cf6d9e5126cc2e4c1efac12f331284b0daeadf3",
   "terrainLight5.js": "7a2999ce088182560b8bafbae85bd13a95fdb2fb32d8f824269d7214a9797385",
   "terrainLight6.js": "f1fd93c0eeb85385182e3ed545dcd6a430f8a33341c52f729f58e6519bcc80f1",
-  "groundRig10.js": "56dc3d8234543df5818dbcd207d18b861b3afd352da1d0b8dbe3095ea3778aae"
+  "groundRig10.js": "a3d3d947653fda1c09e1668f9553ceb55e738bc1e9c80f44d67f743f6a16b232"
  },
  "size": 256,
  "ladder": [
@@ -3085,16 +3085,26 @@
     "#66804a",
     "#7d9459",
     "#8da267",
-    "#9bad74"
+    "#9bad74",
+    "#8a7130",
+    "#ac8834",
+    "#d1a339",
+    "#d3a43d",
+    "#d7aa4b",
+    "#564e5e",
+    "#6a5c6f",
+    "#806c81",
+    "#88717f",
+    "#967e84"
    ],
    "heightMin": 0.0363520011305809,
    "heightMax": 0.32349440455436707,
    "heightRange": 0.28714240342378616,
    "pondMax": 0.1121288537979126,
    "sha256": {
-    "albedo": "f0a439e8bfd57f8b6cda50192734eb1ae7d4acb290d3a7c233cf1bc8df109477",
+    "albedo": "1c86504c674bbf62e852499bb5d024d2e98c706117e4076de830b0ef31854ea3",
     "normal": "44cdfe6f9e5d275bb9099bc0b40ec794a528c12f0b4a1fc1d05a3c89f301c199",
-    "light": "da7ce28c9d29cc2b40becc00f4f3bb9ef6164807d0f305c2000819d27ef093a1",
+    "light": "7eb96e915a222a8e8da35249149be2cf7b03880806e89c80451c16862c06e5a7",
     "detail": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
    }
   },
