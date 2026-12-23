@@ -4,7 +4,7 @@ const K = require('../lib/core.cjs'), F = require('../lib/finish.cjs'), T = requ
 module.exports = { name: 'NmcOutskirts_creekCanopy', today: 'SetPiece_canopy', era: 'contemporary', front: 2.06, roofs: [[4, 4, 804, 158]], draw() { const L = new K.Layers(808, 586), d = L.day;
   // ---- islands first: the canopy's edge falls over their far ends
   for (const [k, X] of [148, 404, 660].entries()) { d.rect(X - 19, 186, 38, 103, c('conc', 4)); d.rect(X - 19, 186, 2, 103, c('conc', 6)); d.rect(X + 17, 186, 2, 103, c('conc', 2)); L.shadow([[X - 17, 190], [X + 17, 190], [X + 17, 204], [X - 17, 204]], -2);
-    d.rect(X - 19, 282, 38, 6, c('yell', 3)); d.rect(X - 19, 288, 38, 6, c('yell', 1)); for (let x = X - 13; x < X + 16; x += 12) { d.rect(x, 282, 5, 12, c('ink', 3)); } L.snow.rect(X - 18, 236, 36, 48, c('snow', 4)); L.snow.rect(X - 18, 284, 36, 2, c('snow', 2)); L.snow.shade(K.lobe(X, 262, 11, 8, K.rng('is' + k)), 1);
+    d.rect(X - 19, 282, 38, 6, c('yell', 3)); d.rect(X - 19, 288, 38, 6, c('yell', 1)); for (let x = X - 13; x < X + 16; x += 12) { d.rect(x, 282, 5, 12, c('ink', 3)); } L.snow.rect(X - 18, 236, 36, 48, c('snow', 4)); L.snow.rect(X - 18, 284, 36, 2, c('snow', 2)); 
     // the pump: cap, header, screen, three grades, a nozzle and its hose each side
     L.shadow([[X + 11, 214], [X + 21, 222], [X + 21, 266], [X + 11, 263]], -2); d.rect(X - 11, 196, 22, 14, c('red', 4)); d.rect(X - 11, 196, 22, 1, c('red', 5)); d.rect(X - 11, 210, 22, 11, c('red', 2)); d.rect(X - 7, 213, 14, 5, c('cream', 5)); L.sign.rect(X - 7, 213, 14, 5, c('sign', 2));
     d.rect(X - 11, 221, 22, 42, c('white', 4)); d.rect(X + 9, 221, 2, 42, c('white', 2)); d.rect(X - 11, 221, 22, 2, c('white', 1)); d.rect(X - 8, 225, 16, 9, c('ink', 1)); d.rect(X - 6, 227, 8, 2, c('green', 5)); d.rect(X - 6, 230, 5, 2, c('green', 5)); L.night.rect(X - 8, 225, 16, 9, c('tube', 1)); L.night.rect(X - 6, 227, 8, 2, c('tube', 5)); L.night.rect(X - 6, 230, 5, 2, c('tube', 5));
@@ -17,7 +17,7 @@ module.exports = { name: 'NmcOutskirts_creekCanopy', today: 'SetPiece_canopy', e
     for (const s of [-1, 1]) T.bollard(L, X + s * 11 - 3, 298, 28, 7); }
   // ---- the deck: pale sheet draining to three outlets over the posts
   const R = { x0: 0, y0: 2, x1: 808, y1: 163 }; d.rect(0, 0, 808, 167, c('white', 4)); F.membrane(L, { x0: 4, y0: 3, x1: 804, y1: 161 }, { key: 'canopy', ramp: 'galv', step: 5, per: 15000, gravel: 'galv', gstep: 4 }); F.snowOn(L, { x0: 3, y0: 2, x1: 805, y1: 163 }, { key: 'canopy', flat: true, edge: 9 });
-  for (const X of [148, 404, 660]) L.flush(() => { d.shade(K.lobe(X + 6, 96, 38, 18, K.rng('dr' + X)), -1); d.ell(X, 96, 8, 5, c('galv', 1)); d.ell(X, 96, 5, 3, c('ink', 3)); });
+  for (const X of [148, 404, 660]) F.sump(L, X, 96, 58, 26, 'galv');
   F.patch(L, 232, 38, 74, 34, { ramp: 'galv', step: 6 }); F.patch(L, 566, 104, 48, 26, { ramp: 'galv', step: 3 }); F.curb(L, 498, 62, 26, 9, 14, 'galv', 5); d.rect(420, 57, 78, 2, c('galv', 1)); d.rect(420, 59, 78, 1, c('galv', 3)); d.rect(420, 57, 2, 12, c('galv', 1));
   d.rect(0, 0, 808, 2, c('white', 5)); d.rect(0, 161, 808, 5, c('white', 5)); d.rect(0, 165, 808, 1, c('white', 3)); L.snow.rect(1, 160, 806, 4, c('snow', 5)); L.snow.rect(1, 164, 806, 1, c('snow', 3));
   // ---- the edge: a lit cream face with a red line, the name in the middle

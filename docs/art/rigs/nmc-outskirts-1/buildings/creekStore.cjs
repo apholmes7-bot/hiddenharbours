@@ -12,7 +12,7 @@ module.exports = { name: 'NmcOutskirts_creekStore', today: 'SetPiece_store', era
   for (const [x, y] of [[258, 128], [232, 134], [206, 138], [288, 126], [318, 124], [346, 122]]) L.flush(() => { d.rect(x, y, 22, 11, c('tar', 2)); d.rect(x, y + 10, 22, 1, c('tar', 1)); });
   F.patch(L, 436, 186, 58, 30, { ramp: 'tar', step: 5, screws: false }); F.patch(L, 60, 214, 40, 22, { ramp: 'tar', step: 4, screws: false });
   F.hatch(L, 262, 118, 28); F.fanUnit(L, 125, 146, 70, 32, 37, { pipe: true }); F.fanUnit(L, 374, 121, 52, 26, 29); F.stack(L, 496, 102, 8, 24, { run: 34 }); F.stack(L, 522, 158, 5, 13, { hot: true, iron: false, run: 18 });
-  d.ell(300, 246, 9, 5, c('tar', 0)); d.ell(300, 246, 5, 3, c('ink', 3)); d.shade(K.lobe(300, 244, 40, 17, K.rng('drain')), -1);
+  F.sump(L, 300, 244, 64, 26, 'tar');
   for (const x of [492, 501, 511]) { d.rect(x, 4, 3, 26, c('ink', 3)); d.rect(x - 1, 2, 5, 3, c('ink', 4)); L.snow.rect(x - 1, 0, 5, 2, c('snow', 4)); }
   // ---- the red sheet band under the parapet, and the wall
   d.rect(0, 280, 582, 113, c('white', 3)); F.sheet(L, 6, 280, 570, 38, 'red', 3, { pitch: 13, under: 2, damp: 4, key: 'band' }); d.rect(6, 316, 570, 2, c('red', 1));

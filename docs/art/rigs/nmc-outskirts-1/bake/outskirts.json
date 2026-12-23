@@ -21,7 +21,7 @@
      0.263
     ],
     "bytes": 683928,
-    "rgbaSha256": "ff5087d19cd1c1526ae94a2c4708f838b1cfc84362878202f4df4cb46fecc77d"
+    "rgbaSha256": "f5986532e136f8bfdb4b70bcd30c3103b61e50d1347d22f6b2e5d333add1f68d"
    },
    "overlays": {
     "snow": {
@@ -37,7 +37,7 @@
       0.273
      ],
      "bytes": 591456,
-     "rgbaSha256": "a2ca1dd0277e11dad2c30edfe58c06d5498ea7d6ba86efa58467f25e562d9f5c"
+     "rgbaSha256": "e5aa512a65fe414b3e5a570849cfa27ea2c82ed4b669c172bb967976982b3da1"
     },
     "night": {
      "file": "buildings/boatGear_night.png",
@@ -173,7 +173,7 @@
      0.353
     ],
     "bytes": 905080,
-    "rgbaSha256": "940e057c077750840c873b17e6bb29d21aeaee078c420415b1aca48a7f0fa3bd"
+    "rgbaSha256": "661f3859e8ccd504799658d13a36f584c6bba9a6f60c0459bc173d3103d4cc6e"
    },
    "overlays": {
     "night": {
@@ -273,7 +273,7 @@
      0.353
     ],
     "bytes": 905080,
-    "rgbaSha256": "e6a560dca86ee4f1b75189344646369b108da464101de0a40ba1d7449d01c7e1"
+    "rgbaSha256": "3cd4c1eb6846b6978c762252bb75fa2e06a4cc28bfb83aed0f1a1efa6b5e1526"
    },
    "overlays": {
     "snow": {
@@ -289,7 +289,7 @@
       0.29
      ],
      "bytes": 766584,
-     "rgbaSha256": "f99177cbeceddc7f87e73825808729ddcbc9929166228f999ef66db2815a1442"
+     "rgbaSha256": "53d5b65235d9ae6297adda2383f63af33a88708db0dd389e6e83f8b20ab763ec"
     }
    },
    "frontM": 3.9,
@@ -314,7 +314,7 @@
      0.336
     ],
     "bytes": 1076012,
-    "rgbaSha256": "4ace4f0ea67d852905c814d07ecc1ce64a09631336d11866738405c2f8c10f5c"
+    "rgbaSha256": "9f177e5c50ab34f343bb3afe0a6553490783f0ed824aa6d4b0df74bc23f20a16"
    },
    "overlays": {
     "snow": {
@@ -330,7 +330,7 @@
       0.292
      ],
      "bytes": 973044,
-     "rgbaSha256": "fe85478e13d996652de32c9c28749f926183b7409eca04408073644fb286b943"
+     "rgbaSha256": "37b212038c0bfbe3307a3baa7593353d3499da771a407251f69713f005bd1d13"
     },
     "night": {
      "file": "buildings/communityHall_night.png",
@@ -500,7 +500,7 @@
      0.604
     ],
     "bytes": 1893952,
-    "rgbaSha256": "074922a4fa8525f1ffc98d87fefcc60bb610a33d0fd6a987d0f6718bb009ab15"
+    "rgbaSha256": "e981c8cf8ce15ee9c5d786a9d4de44e934069ac59e1173b98bbbbe3b0236aeeb"
    },
    "overlays": {
     "snow": {
@@ -516,7 +516,7 @@
       0.191
      ],
      "bytes": 912392,
-     "rgbaSha256": "962b83d49581375a045eb81a9986246e8afb0765517925b359eec854826366e6"
+     "rgbaSha256": "b92df1b3b2b4050791285f10d40ab28bf8d3345120bd322674e98d48501bbfda"
     },
     "night": {
      "file": "buildings/creekCanopy_night.png",
@@ -767,7 +767,7 @@
      0.517
     ],
     "bytes": 1527360,
-    "rgbaSha256": "5cd6e5e4491ef77dfa2e36c1f62c1a533d65b8fac09bcb7e743d5137248f7206"
+    "rgbaSha256": "5770e4fb25769e0bc105a4ad0eb37cc42b6c3487c5ca33f4245987f41585ce97"
    },
    "overlays": {
     "snow": {
@@ -783,7 +783,7 @@
       0.374
      ],
      "bytes": 992960,
-     "rgbaSha256": "75035ee875508cdbf78177b9942629e871e2cc338267d0011abac14c5622ffc7"
+     "rgbaSha256": "6f8d4b65c9d06c8abf82421b0c8286016ea4e61be1637e9fbdfb6423aacf6969"
     },
     "night": {
      "file": "buildings/creekStore_night.png",
@@ -937,7 +937,7 @@
      0.402
     ],
     "bytes": 5210256,
-    "rgbaSha256": "c2c781c386d679d3e163ed01860c7a56c1a777235e7e442194dc479647e84d41"
+    "rgbaSha256": "6aeb6292dfb42cb9e5ab75e5424295b6e04b75b8fd1cc051cc33f9cb9c5a1e4e"
    },
    "overlays": {
     "snow": {
@@ -953,22 +953,22 @@
       0.396
      ],
      "bytes": 5099872,
-     "rgbaSha256": "688b8d7d62fcf3bf97deaf254f652f3f0b25f826033fc43f8ee10e4754fac86f"
+     "rgbaSha256": "9c99eeb908f0e68bb7f7bd962f67f52cb3572d6146d55194189bbf9562260972"
     },
     "night": {
      "file": "buildings/fishPlant_night.png",
      "w": 1492,
-     "h": 670,
+     "h": 482,
      "pivotPx": [
       746,
-      404
+      216
      ],
      "pivotUnity": [
       0.5,
-      0.397
+      0.552
      ],
-     "bytes": 3998560,
-     "rgbaSha256": "05066f3a145a678b1aae5c6f5587ffbbbc5e6e6bae4b2880bae82c534e078923"
+     "bytes": 2876576,
+     "rgbaSha256": "1dfc05d12fe32bbb11f159b365d3a79ab693b0c190351ea9ba90e977ffeb6fe1"
     },
     "sign": {
      "file": "buildings/fishPlant_sign.png",
@@ -1217,7 +1217,7 @@
      0.326
     ],
     "bytes": 1356640,
-    "rgbaSha256": "d7d9a49f95914b2d348d7b4eec8f12c966b7aa61ef023a959db4aef1ff427037"
+    "rgbaSha256": "42b979fcf668d937f72eb2bc4467add7b09b3d9ca123af7bc81e15a099468b3e"
    },
    "overlays": {
     "snow": {
@@ -1233,22 +1233,22 @@
       0.322
      ],
      "bytes": 1314768,
-     "rgbaSha256": "7aca5b5c2388c1b58bf1c2d39d794bd210798f1164080f96de9c8d690acd6d38"
+     "rgbaSha256": "bb9c25470e1625d9aefb6a62aade5edc2738f0a4cdb3fad1629e8f95c89c816f"
     },
     "night": {
      "file": "buildings/fishingGear_night.png",
      "w": 482,
-     "h": 373,
+     "h": 372,
      "pivotPx": [
       229,
-      255
+      254
      ],
      "pivotUnity": [
       0.475,
-      0.316
+      0.317
      ],
-     "bytes": 719144,
-     "rgbaSha256": "acbcae9fb489936a28a5757bcf8e5dc2a760d874005efe6869bf67e10e203a68"
+     "bytes": 717216,
+     "rgbaSha256": "2d5e0f4e7081a98a51bb7063b34665ce114be8ca9ffb71b4cb1acc6b3d0db341"
     },
     "fest": {
      "file": "buildings/fishingGear_fest.png",
@@ -1415,7 +1415,7 @@
      0.399
     ],
     "bytes": 891620,
-    "rgbaSha256": "34908cc9dd12b811c7883cc87b0a05c01c9744cddfb2b0208ce3eb65fc960874"
+    "rgbaSha256": "e73cd1978b7bdad01cb74d1ea30b210a2c0fb95fbee0c9760226c1596601bb57"
    },
    "overlays": {
     "snow": {
@@ -1431,22 +1431,22 @@
       0.385
      ],
      "bytes": 843584,
-     "rgbaSha256": "9f4dcaa841c80e2b6dbefaa8ba38be9d26ec5f06eef76b3d5e7adb3eca5600a0"
+     "rgbaSha256": "fd1e3916aca781b8bbd81eb112bcc7f3a41470519b697208f93b9e85dcb16015"
     },
     "night": {
      "file": "buildings/gymHall_night.png",
      "w": 356,
-     "h": 198,
+     "h": 197,
      "pivotPx": [
       180,
-      111
+      110
      ],
      "pivotUnity": [
       0.506,
-      0.439
+      0.442
      ],
-     "bytes": 281952,
-     "rgbaSha256": "cfd151c7a8bac10329cb99d26a45528f264680226020d82f65aad98397e66685"
+     "bytes": 280528,
+     "rgbaSha256": "bddb35480b3912d0e9719a9f0010d7a0d1a5794ee552e9d553be14e2ce93e66e"
     },
     "fest": {
      "file": "buildings/gymHall_fest.png",
@@ -1550,7 +1550,7 @@
      0.416
     ],
     "bytes": 1386380,
-    "rgbaSha256": "234871e1d377c45ca638fc1588abf526ba38640f87e155d08c7d71aca150993a"
+    "rgbaSha256": "9d07827d0d879f3f0d0b14f4242af00cfbc843c4a5b5bf8f922b3ec8db6dc77d"
    },
    "overlays": {
     "snow": {
@@ -1566,22 +1566,22 @@
       0.407
      ],
      "bytes": 1329336,
-     "rgbaSha256": "76093878e75dd85956d8de32bb855877c1622d405e41aa275dfcd6edada03f59"
+     "rgbaSha256": "a9f9fc8feefdf66e4d14c98770f9425e41456fceaa3b0cbd9ec94e207e7b60a8"
     },
     "night": {
      "file": "buildings/industrialShed_night.png",
-     "w": 503,
-     "h": 292,
+     "w": 502,
+     "h": 291,
      "pivotPx": [
-      215,
-      150
+      214,
+      149
      ],
      "pivotUnity": [
-      0.427,
-      0.486
+      0.426,
+      0.488
      ],
-     "bytes": 587504,
-     "rgbaSha256": "cfc884880dddd652413b27e509ad1e071e2396e5a7780e4b84dd92e8a8e5a703"
+     "bytes": 584328,
+     "rgbaSha256": "6a7b5b47c6cae4f14804b467222647d2ec0e1d4906798fcd324ba22c3cfb82bb"
     },
     "fest": {
      "file": "buildings/industrialShed_fest.png",
@@ -1709,7 +1709,7 @@
      0.391
     ],
     "bytes": 869804,
-    "rgbaSha256": "d58dbbe30eb519b6cbd9a4a9c1e3d25d15a1e27b44bffd9323ce6ff6ab35c658"
+    "rgbaSha256": "738f56a8d9375f1d2cb650c0e5432f2c8651f31c50c3943aaa0f8717c7fe1e24"
    },
    "overlays": {
     "snow": {
@@ -1725,7 +1725,7 @@
       0.389
      ],
      "bytes": 823584,
-     "rgbaSha256": "215948ce97607e7523891f49a84a92212210dd3f46da881ee75ff7780f75aec5"
+     "rgbaSha256": "40765979598f69442810c8edc29bf2c4fb9415e48dfa45fd331e191fdb45fe60"
     },
     "night": {
      "file": "buildings/vehicleDealer_night.png",
@@ -7144,22 +7144,22 @@
    },
    "fishPlant": {
     "day": 5210256,
-    "overlays": 9337104,
+    "overlays": 8215120,
     "replacesDay": 5210256
    },
    "fishingGear": {
     "day": 1356640,
-    "overlays": 2097152,
+    "overlays": 2095224,
     "replacesDay": 1356640
    },
    "gymHall": {
     "day": 891620,
-    "overlays": 1139732,
+    "overlays": 1138308,
     "replacesDay": 891620
    },
    "industrialShed": {
     "day": 1386380,
-    "overlays": 2032760,
+    "overlays": 2029584,
     "replacesDay": 1386380
    },
    "vehicleDealer": {
@@ -7168,7 +7168,7 @@
     "replacesDay": 869804
    }
   },
-  "addedBytes": 25587364,
+  "addedBytes": 24458852,
   "groupsBytes": 1259872,
   "groundBytes": 2096808
  }

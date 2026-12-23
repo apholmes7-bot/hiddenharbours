@@ -38,7 +38,7 @@ building's own position and it lands on the right pixel.
 | Overlay | Show it |
 |---|---|
 | `snow` | when snow lies. The groups have one each too. |
-| `night` | from dusk. Window glass only, unlit by the scene, in lamp-warm or tube-cool tones. Windows left dark are meant to be. |
+| `night` | from dusk. Window glass only (two roof windows are lit on the plant, one each on the barn, the shed and the gym), unlit by the scene, in lamp-warm or tube-cool tones. Windows left dark are meant to be. |
 | `sign` | from dusk. The lit box signs. `litSigns` in the JSON follows `docs/art/lit-sign-sidecar.md`. |
 | `fest` | Hard Winter 10 to 18, as `docs/art/festive-lights.md` has it. Spruce rope and wreaths. No bulbs are painted: they are `stringLights`, for the game to hang. |
 | `festNight` | with `fest`, over `night`. The hall's paper chains. |
@@ -229,18 +229,19 @@ Add to these the ones today's buildings already have (`lampsUnchanged`).
 | creekCanopy | 1.81 MB, in place of the same | 1.10 MB |
 | creekPylon | 0.13 MB, in place of the same | 0.14 MB |
 | creekStore | 1.46 MB, in place of the same | 1.41 MB |
-| fishPlant | 4.97 MB, in place of the same | 8.90 MB |
+| fishPlant | 4.97 MB, in place of the same | 7.83 MB |
 | fishingGear | 1.29 MB, in place of the same | 2.00 MB |
 | gymHall | 0.85 MB, in place of the same | 1.09 MB |
 | industrialShed | 1.32 MB, in place of the same | 1.94 MB |
 | vehicleDealer | 0.83 MB, in place of the same | 0.94 MB |
 
-Groups 1.2 MB, ground 2.0 MB. **Added in all: 24.4 MB** of the 45 MB asked for, at 4 bytes a pixel.
+Groups 1.2 MB, ground 2.0 MB. **Added in all: 23.3 MB** of the 45 MB asked for, at 4 bytes a pixel.
 
 ## What still reads wrong
 
 - The finish turns up everywhere at the same strength. Seen side by side, the plant, the shed and the fishing gear roofs are plainly by one hand.
 - The hall and the fishing gear roof have larger one-tone patches than before (the old ones were broken up by dotted lines, which is what was wrong with them).
+- The flat roofs (the store, the canopy, the dealer) have a larger one-tone patch than before, where two sheets of one tone meet. The share of the commonest tone fell on all three.
 - The gym hall's roof is the nearest to repeating itself: its two roof windows match. It passes, but only just.
 - The pool's depth still changes in five steps, with uneven edges instead of three ruled ones. It is water by bands, not by blend.
 - The pool at night is dark. The record has a lamp in the water; the game's light has to do that work.
