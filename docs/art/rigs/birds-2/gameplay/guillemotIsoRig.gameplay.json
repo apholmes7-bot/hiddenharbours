@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "guillemotIsoRig.js",
   "exportSymbol": "GuillemotIso",
-  "derivedFromRigSha256": "b783c1d42197c62b76cc76dbf4b03b76313ed0a64cf0131f86e1d56077aff138",
+  "derivedFromRigSha256": "8f1c0d4666d125f1884d82d49fb6d0b59cc15c0fb4610ccd8c7b0c38ee4fc518",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",

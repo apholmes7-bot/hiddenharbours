@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "cormorantIsoRig.js",
   "exportSymbol": "CormorantIso",
-  "derivedFromRigSha256": "801afa038407b92dd3045e2d785d00dbed4a3a064a5f74b13157decf9873edc4",
+  "derivedFromRigSha256": "6ecaf7358867428535f0b55a2c7099be999e0fd9e2f1c4695e73656a788213b5",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",

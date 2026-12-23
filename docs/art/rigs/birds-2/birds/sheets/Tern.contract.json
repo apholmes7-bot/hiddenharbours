@@ -2,7 +2,7 @@
   "sheet": "docs/art/rigs/birds-2/birds/sheets/Tern.png",
   "rig": "docs/art/rigs/birds-2/ternIsoRig.js",
   "global": "TernIso",
-  "derivedFromRigSha256": "4d4828365ce953cdc23245af9818f898a39ada7c7b2a9bcfb82e7950b014f9d9",
+  "derivedFromRigSha256": "a6c95cb6b9d5cd3eca750d9d7d9a0509723a180aef3002773d1e788cf6410b72",
   "engine": "V8 (Node, docs/art/rigs/birds-2/birds/tools/build.cjs)",
   "sheetRgbaSha256": "ec4b19325c3e0dc674e91973ad6965751cb2e16a9c14a520919ff76e4a430af6",
   "cell": {

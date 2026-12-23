@@ -130,6 +130,8 @@
   // trunk pitches), hy its yaw, hp the bill's rise, na/ne the angle at which the neck leaves the trunk and reaches the head.
   // WINGS: f = 1 is the folded wing (a shell on the flank); below that the wing is open: dh/eh/ph the rise of arm, forearm
   // and hand, sw/es/hs their sweep back, ck the chord, lk the length, wp the wing's own pitch (null = the trunk's).
+  // WING.bend adds to sw/es/hs of every open wing (the arm forward, the hand back: the bend at the wrist). WING.rows cuts the wing into
+  // more rows of feathers than two; WING.fingers opens the tip into separate feathers.
   // wL/wR override one side. TAIL: tl spread, ta bend up. LEGS: lm 0 tucked, 1 planted (fl/fr = [y, z] of each sole on the
   // contact plane), 2 hanging (ha swing, he reach), 3 trailing. fish: a small plain silver fish across the bill.
   const BASE = { pitch:0, roll:0, z:0, hdy:0.1, hdz:0.1, hx:0, hy:0, hp:0, na:0.6, ne:0.6, f:1, dh:0, eh:0, ph:0, sw:0.1, es:0.1, hs:0.2, ck:1, lk:1, wp:null,
@@ -236,16 +238,20 @@
       const pitch=w.wp==null?r.pitch:w.wp, sh=T(sh0), lk=w.lk*(1-0.35*clamp(w.f,0,1));
       const dirOf3=(sw,dh)=>rot([s*Math.cos(sw)*Math.cos(dh), -Math.sin(sw)*Math.cos(dh), Math.sin(dh)],pitch,r.roll), chd=(sw)=>rot([s*Math.sin(sw),Math.cos(sw),0],pitch,r.roll);
       const add=(p,d,l)=>[p[0]+d[0]*l,p[1]+d[1]*l,p[2]+d[2]*l], fd=clamp(w.f,0,1);
-      const swA=lerp(w.sw,1.15,fd), swE=lerp(w.es,-0.75,fd), swH=lerp(w.hs,1.45,fd);
+      const bd=WG.bend||[0,0,0], swA=lerp(w.sw+bd[0],1.15,fd), swE=lerp(w.es+bd[1],-0.75,fd), swH=lerp(w.hs+bd[2],1.45,fd);
       const el=add(sh,dirOf3(swA,w.dh),WG.arm*lk), wr=add(el,dirOf3(swE,w.eh),WG.fore*lk), mh=add(wr,dirOf3((swE+swH*2)/3,(w.eh+w.ph*2)/3),WG.hand*0.5*lk), tp=add(mh,dirOf3(swH,w.ph),WG.hand*0.5*lk);
       const pts=[sh,el,wr,mh,tp], cds=[chd(lerp(swA,0,0.6)),chd((swA*0.4+swE*0.6)*0.7),chd((swE+swH)/2*0.8),chd(swH*0.9),chd(swH)], C=WG.chord.map(c=>c*w.ck);
       const at=(i,t)=>{ const c=C[i]; return add(pts[i],cds[i],lerp(c*WG.lead,-c*(1-WG.lead),t)); };   // t 0 leading edge .. 1 trailing edge
-      const rowsT=[0,WG.covert,1];
-      for (let i=0;i<4;i++) for (let j=0;j<2;j++){ const v=[at(i,rowsT[j]),at(i+1,rowsT[j]),at(i+1,rowsT[j+1]),at(i,rowsT[j+1])];
-        F.push({v:s>0?v:v.slice().reverse(),mat:WG.under(i,j),matBack:WG.upper(i,j),ds:1,part:'wing'+s,b:0,db:-0.01}); }
-      for (let i=0;i<4;i++) L.push({a:at(i,0.3),b:at(i+1,0.3),mat:WG.upper(i,0),tone:1,part:'spar',fill:true});   // a wing seen edge on stays one unbroken line
+      const rowsT=WG.rows||[0,WG.covert,1], FG=WG.fingers, NS=FG?3:4;
+      const sheet=(v,i,j)=>F.push({v:s>0?v:v.slice().reverse(),mat:WG.under(i,j),matBack:WG.upper(i,j),ds:1,part:'wing'+s,b:0,db:-0.01});
+      for (let i=0;i<NS;i++) for (let j=0;j+1<rowsT.length;j++) sheet([at(i,rowsT[j]),at(i+1,rowsT[j]),at(i+1,rowsT[j+1]),at(i,rowsT[j+1])],i,j);
+      let lead=null, far=tp; if (FG) for (let k=0;k<FG.n;k++){   // the tip: single feathers fanned back from the hand, the first the longest but one
+        const a0=at(3,k/FG.n), a1=at(3,(k+1)/FG.n), a=swH+(k-0.5)*FG.fan*(1-fd), l=WG.hand*0.5*lk*FG.len[k], d=dirOf3(a,w.ph), c=chd(a), m=add([0,1,2].map(q=>(a0[q]+a1[q])/2),d,l), h=FG.w/2;
+        sheet([a0,add(m,c,h),add(m,c,-h),a1],3,k); if (!lead) lead=[a0,m]; if (k===1) far=m; }
+      for (let i=0;i<NS;i++) L.push({a:at(i,0.3),b:at(i+1,0.3),mat:WG.upper(i,0),tone:1,part:'spar',fill:true});   // a wing seen edge on stays one unbroken line
+      if (lead) L.push({a:lead[0],b:lead[1],mat:WG.upper(3,0),tone:1,part:'spar',fill:true});
       if (WG.spot){ const [t0,t1]=WG.spot; const a=[0,1,2].map(m=>lerp(mh[m],tp[m],t0)), b=[0,1,2].map(m=>lerp(mh[m],tp[m],t1)); marks.push({a,b,mat:WG.spotMat,tone:3,part:'spot',only:WG.spotOn,bias:0.03}); }
-      anchors[s<0?'wingL':'wingR']=tp; anchors[s<0?'wristL':'wristR']=wr; }
+      anchors[s<0?'wingL':'wingR']=far; anchors[s<0?'wristL':'wristR']=wr; }
 
     // tail
     const TL=SP.TAIL, ct=Math.cos(r.ta), st=Math.sin(r.ta), tp=(x,d)=>T([x,TL.y-d*ct,TL.z+d*st]);

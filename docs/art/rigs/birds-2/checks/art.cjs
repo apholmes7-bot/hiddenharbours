@@ -76,3 +76,19 @@ function dark(G,states){ const R=G.R,{W,H}=R,out=[]; let min={}; for (const [bg,
     min[bg+(night?' night':' day')]=+m.toFixed(1); if (bad/n>0.03) out.push(bg+(night?' by night':' by day')+': '+(bad/n*100).toFixed(1)+' % of the edge within '+lim+' of the ground\'s colour ('+where+')'); }
   return { min,faults:out }; }
 module.exports={ LIMIT, dots, faces, feet, marks, twins, snaps, sidecar, size, apart, dark, diff, frames };
+
+/* ---- third pass ---- */
+const layered=(G,a,f,d)=>{ const px=G.R.render(d,{anim:a,frame:f}); return A3({ px },G.R.layers()); }, A3=Object.assign;
+/* a wing seen from the side: from the body out it must get narrower (feathers counted, gaps not), and show three tones or more.
+   Only a wing that stands at least 20 px long on the screen is measured; a shorter one is foreshortened. */
+const WING={ taper:0.72, tones:3, share:0.06, long:20 };
+function wing(G,states){ const R=G.R,{W,H}=R,out=[]; let worst=0,least=9,n=0;
+  for (const a of states) for (const f of frames(R,a)) for (const d of [2,6]){ const q=layered(G,a,f,d);
+    for (const s of ['wing-1','wing1']){ const id=q.parts.indexOf(s), rows=[], col=new Map(); let all=0;
+      for (let y=0;y<H;y++){ let k=0; for (let x=0;x<W;x++){ const i=y*W+x; if (q.prt[i]!==id||!q.px[i*4+3]) continue; k++; all++; const c=[q.px[i*4],q.px[i*4+1],q.px[i*4+2]].join(); col.set(c,(col.get(c)||0)+1); } if (k) rows.push([y,k]); }
+      if (rows.length<WING.long) continue; n++; if (Math.abs(rows[0][0]-R.pivot.y)<Math.abs(rows[rows.length-1][0]-R.pivot.y)) rows.reverse();   // rows[0] is the tip
+      const m=(p,q2)=>{ const l=rows.slice(Math.floor(p*rows.length),Math.ceil(q2*rows.length)); return l.reduce((t,r)=>t+r[1],0)/l.length; }, ratio=m(0,0.25)/m(0.4,0.8), tones=[...col.values()].filter(v=>v/all>=WING.share).length;
+      worst=Math.max(worst,ratio); least=Math.min(least,tones); const at=a+' f'+f+' d'+d;
+      if (ratio>WING.taper) out.push(at+': the outer quarter of the wing is '+(ratio*100).toFixed(0)+' % as wide as its middle (limit '+WING.taper*100+' %)'); if (tones<WING.tones) out.push(at+': the wing shows '+tones+' tones, '+WING.tones+' wanted'); } }
+  if (!n) out.push('no wing long enough to measure'); return { faults:out, note:n+' wings, tip at most '+(worst*100).toFixed(0)+' % of the middle, at least '+least+' tones' }; }
+Object.assign(module.exports,{ wing, layered });
