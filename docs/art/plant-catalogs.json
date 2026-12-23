@@ -82,7 +82,13 @@
         "MeadowGrass.edgeleft",
         "MeadowGrass.edgeright",
         "SoftRush.stand",
-        "TussockSedge.stand"
+        "TussockSedge.stand",
+        "Bracken",
+        "Bunchberry",
+        "BogCranberry",
+        "Bracken.bed",
+        "Bunchberry.carpet",
+        "BogCranberry.mat"
       ]
     }
   ]

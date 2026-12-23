@@ -200,6 +200,13 @@ namespace HiddenHarbours.Art
                 if (g.Recipe >= Recipes.Length || Recipes[g.Recipe] == null) throw new InvalidOperationException("Unknown biome recipe");
                 var recipe = Recipes[g.Recipe];
                 var row = recipe.ForMaterial(g.Material);
+                var meadow = Definition?.Meadow;
+                if (meadow != null && recipe == meadow.Recipe && g.Material == meadow.Material)
+                {
+                    var zone = Zone(x,y);
+                    if ((zone & PlantZone.Wood) != 0) row = meadow.Shade ?? row;
+                    else if ((zone & PlantZone.Edge) != 0) row = meadow.Bank ?? row;
+                }
                 double clump = clumped && row != null ? PlantClumpLaw.Field(px, py, Seed, Clump) : 0;
                 byte code = PlantFieldScatter.Choose(row, g.Elevation,
                     CellSize * CellSize * GroundMetresPerY, x, y, Seed, recipe.YoungChance,

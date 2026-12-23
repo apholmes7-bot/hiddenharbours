@@ -57,6 +57,7 @@ namespace HiddenHarbours.Art
     public sealed class MeadowSettings
     {
         public BiomeRecipeDef Recipe;
+        public PlantMaterialRecipe Shade, Bank;
         public int Material, Salt = 92;
         public Vector2 Step = new Vector2(1.81f,.65f);
         [Range(0,.4f)] public float Jitter = .15f;

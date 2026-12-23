@@ -82,6 +82,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3a8c0fcbccdb261df2b311e775432fc4, type: 2}
   - {fileID: 11400000, guid: 39d73788229e4da9a6748abe55d7b90b, type: 2}
   - {fileID: 11400000, guid: 5b784ab2609d4120b1110f8e97e1ce9d, type: 2}
+  - {fileID: 11400000, guid: 0fd33be5377d46c985ad5eb530468208, type: 2}
+  - {fileID: 11400000, guid: 27512309e4c04456b0e43b76be593b34, type: 2}
+  - {fileID: 11400000, guid: 777c4a7696f1421c9cc13194c6494667, type: 2}
   Groups:
   - {fileID: 11400000, guid: c3768463208746fc86c93155823df33e, type: 2}
   - {fileID: 11400000, guid: 8be244f073ed49dd87fc82f9fe346b5d, type: 2}
@@ -108,6 +111,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 77662d90f0164a79895dbfff50eed730, type: 2}
   - {fileID: 11400000, guid: b6ae3d5812f84275bde44c2abd7f8cc0, type: 2}
   - {fileID: 11400000, guid: 1e4b3958fdde406f88a69532f46998c6, type: 2}
+  - {fileID: 11400000, guid: b50272d9061646d1baa0907f891b7906, type: 2}
+  - {fileID: 11400000, guid: 0196f62054c04ab6a7787d94bda24234, type: 2}
+  - {fileID: 11400000, guid: ad34f449811a41a396e6a9219312452b, type: 2}
   Material: {fileID: 2100000, guid: ba6f0d1c062051c4e911529644faa18b, type: 2}
   Authored:
   - Id: plant.stp_alder_fall_46
@@ -44969,3 +44975,27 @@ MonoBehaviour:
     FlowersAbove: 0.72
     RimGaps: 0.25
     SingleFlowers: 0.15
+    Shade:
+      Material: 0
+      Density: 0.72
+      Choices:
+      - Species: 52
+        Weight: 4
+        MinElevation: 2
+        MaxElevation: 100
+      - Species: 49
+        Weight: 1
+        MinElevation: 2
+        MaxElevation: 100
+    Bank:
+      Material: 0
+      Density: 0.55
+      Choices:
+      - Species: 51
+        Weight: 2
+        MinElevation: 2
+        MaxElevation: 100
+      - Species: 14
+        Weight: 1
+        MinElevation: 2
+        MaxElevation: 100

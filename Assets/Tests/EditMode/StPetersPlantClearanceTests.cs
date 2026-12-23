@@ -42,6 +42,20 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.IsTrue(group.Cells.All(cell => cell.Stage == 0 && cell.Page < group.Pages.Length), group.Key);
                     if (group.Role != PlantRole.Patch) Assert.IsTrue(counts.ContainsKey(group.Key), group.Key);
                 }
+                foreach (int code in new[] { 51, 52, 53 })
+                {
+                    var plants = sites.Where(s => s.species.Code == code).ToArray();
+                    Assert.IsNotEmpty(plants,"Missing new plant " + code);
+                    TestContext.WriteLine("Code " + code + " sites " + plants.Length);
+                    foreach (var plant in plants)
+                    {
+                        var root = (plant.root - d.Origin) / d.CellSize;
+                        var zone = (PlantZone)mask[Mathf.FloorToInt(root.y)*d.Width+Mathf.FloorToInt(root.x)];
+                        if (code == 52) Assert.IsTrue((zone & PlantZone.Wood) != 0);
+                        if (code == 51) Assert.IsTrue((zone & (PlantZone.Wood | PlantZone.Edge)) != 0);
+                        if (code == 53) Assert.AreEqual(9, ground.Sample(plant.root.x,plant.root.y).Material);
+                    }
+                }
                 foreach (var site in sites)
                 {
                     var cells = site.group ? site.group.Cells : site.species.Cells;
