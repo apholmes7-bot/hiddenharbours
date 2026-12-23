@@ -34,6 +34,9 @@ namespace HiddenHarbours.App.Editor
                 yield return (p.Name, (float)p.Value["frontM"], Load(NameOf(p.Value["day"])));
         }
 
+        internal static List<(string id, Vector2 offset)> ShopLamps(string key) =>
+            Plan["buildings"][key]["lamps"].Select(l => ((string)l["id"], Pair(l["atM"]))).ToList();
+
         public static IEnumerable<(string id, Vector2 drawn, Vector2 offset, float height)> Lamps()
         {
             foreach (var b in ((JObject)Plan["buildings"]).Properties().Select(p => p.Value))

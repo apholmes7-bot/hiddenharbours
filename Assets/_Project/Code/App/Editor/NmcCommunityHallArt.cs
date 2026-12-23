@@ -13,7 +13,7 @@ namespace HiddenHarbours.App.Editor
     {
         const string Gym = "Assets/_Project/Art/Sprites/NineMileCreek/Gym";
         public const string FrontPath = NmcBuildingArt.FrontFolder + "/NmcCommunityHallFront.asset";
-        const string Exterior = "NmcCommunityHall_exterior";
+        const string Exterior = "communityHall_day";
 
         // Rig directions in the committed eight-facing sheet. The long machines run east-west.
         public static readonly (string block, string key, int direction)[] Equipment =
@@ -44,7 +44,8 @@ namespace HiddenHarbours.App.Editor
             {
                 var fp = FootprintAt(s, Vector2.zero);
                 var shell = root.transform.Find("Shell");
-                Picture(shell, NmcFishPlantArt.LoadSprite(Exterior), Vector2.zero);
+                Picture(shell, NmcOutskirtsLayer.Load(Exterior), Vector2.zero);
+                NmcOutskirtsLayer.Dress(shell.GetComponent<SpriteRenderer>(), "communityHall");
                 shell.GetComponent<YSortSprite>().SortPivotYOffset = -s.WidthMetres * .5f * IsoGround.GroundDepthScale;
                 var room = root.transform.Find(BuildingInteriorStander.RoomChildName);
                 Picture(room, NmcFishPlantArt.LoadSprite("NmcCommunityHall_cutaway"), Vector2.zero);
@@ -81,10 +82,10 @@ namespace HiddenHarbours.App.Editor
             def.BuildingName = s.Name;
             def.Material = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(NmcBuildingArt.VillagePropsMaterialGuid));
             // Door lens, incandescent, from NmcCommunityHall_exterior_lamps.json.
-            var lens = NmcBuildingArt.PixelOffset(NmcFishPlantArt.LoadSprite(Exterior), 54.2f, 300.9f);
+            var lens = NmcBuildingArt.PixelOffset(NmcOutskirtsLayer.Load(Exterior), 54.2f, 300.9f);
             def.Pieces = new System.Collections.Generic.List<StoreFrontPiece>
             {
-                new StoreFrontPiece { Id = "front.glass", HideWhileInside = true, NightSprite = NmcFishPlantArt.LoadSprite(Exterior + "_glow") },
+                new StoreFrontPiece { Id = "front.glass", HideWhileInside = true, NightSprite = NmcOutskirtsLayer.Load("communityHall_night") },
                 new StoreFrontPiece { Id = "front.hall_door", HideWhileInside = true, Glows = true,
                     GlowColor = new Color32(255, 189, 110, 255), Offset = lens },
             };

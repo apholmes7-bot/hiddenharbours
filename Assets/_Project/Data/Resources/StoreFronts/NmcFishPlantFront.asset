@@ -24,7 +24,7 @@ MonoBehaviour:
   Keeper: {fileID: 0}
   Pieces:
   - Id: front.glass
-    Sprite: {fileID: 8453488674828127182, guid: b41a263779c0eb5540e93fccf66242bd, type: 3}
+    Sprite: {fileID: 21300000, guid: 828031c22e6fd5099988a2938491e864, type: 3}
     Opacity: 0.39215687
     Offset: {x: 0, y: 0}
     SortingOrder: 32765
@@ -55,7 +55,7 @@ MonoBehaviour:
     GlowColor: {r: 1, g: 0.9411765, b: 0.84705883, a: 1}
     GlowRangeMetres: 2
     GlowIntensity: 0.45
-    NightSprite: {fileID: 6947460576859945129, guid: 2fc1587c17db6cf73fcc9ea845ceee43, type: 3}
+    NightSprite: {fileID: 21300000, guid: 5a353cbda8f13487bb3d9d3860ef4638, type: 3}
     GlowsOnlyWhileOpen: 0
     NightOnlyWhileOpen: 0
     NightUntilHour: 0

@@ -9,6 +9,7 @@ using Newtonsoft.Json.Linq;
 using UnityEditor;
 using UnityEngine;
 using static HiddenHarbours.App.Editor.StPetersLayerRefresh;
+using K = HiddenHarbours.App.Editor.NineMileCreekKeyScenePieces;
 using W = HiddenHarbours.App.Editor.NineMileCreekWharfLandSide;
 
 namespace HiddenHarbours.App.Editor
@@ -42,20 +43,47 @@ namespace HiddenHarbours.App.Editor
         public static string Build(string text)
         {
             var scene = SceneYaml.Parse(text);
+            var shop = scene.RootNamed("GeneralStore");
+            var counter = scene.Docs.Single(d => d.ClassId == 212 && !d.Stripped && d.FieldRef("m_GameObject") == shop.FileId);
+            var patch = new LayerPatch(Step, "GeneralStore", shop.FileId);
+            patch.Edit(counter, counter.Text.Replace(counter.Field("m_Sprite"), W.SpriteAsset(Load("rodCounter")).Sprite.Yaml), "Rod counter");
+            scene = patch.Seal(scene).Apply(scene);
             scene = W.PlaceForecourt(scene).Apply(scene);
             scene = NineMileCreekFuelStopLitSigns.Place(scene, NineMileCreekFuelStopLitSigns.PlanSigns(scene)).Apply(scene);
+            var camp = K.PlanScenes(K.ScenesById(new[] { "keyscene.nmc_campground" })).Single();
+            scene = K.PlaceScene(scene, camp).Apply(scene);
+            scene = NmcTownLayer.Place(scene).Apply(scene);
             return Place(scene).Apply(scene).Render();
         }
 
         [MenuItem("Hidden Harbours/Nine Mile Creek Layers/Apply outskirts")]
         public static void Apply()
         {
+            NmcCommunityHallArt.DressPlantAndHall();
+            NmcBuildingArt.DressShops();
             string path = NineMileCreekLayerRefresh.ScenePath;
             string before = File.ReadAllText(path);
             string result = Build(before);
             if (result != Build(result)) throw new Refusal(Step + " changed on a second plan");
             if (result != before) File.WriteAllText(path, result, new UTF8Encoding(false));
             Debug.Log(Step + " second plan empty");
+        }
+
+        internal static float BoardRange => (float)JObject.Parse(File.ReadAllText(Rig + "game.json"))["boardRange"];
+
+        // Cutaways and lamps built by the original shop writers still follow their opening hours.
+        internal static void Dress(SpriteRenderer shell, string name)
+        {
+            var b = Plan["buildings"][name];
+            var f = ReadFace(b, JObject.Parse(File.ReadAllText(Rig + "game.json")));
+            f.Surface = shell;
+            f.Glass = f.Sign = null;
+            // The wholesalers have one storefront light per painted fitting already.
+            if (name == "boatGear" || name == "fishingGear") f.Lamps = Array.Empty<NmcOutskirtsView.Fitting>();
+            var view = shell.GetComponent<NmcOutskirtsView>();
+            if (!view) view = shell.gameObject.AddComponent<NmcOutskirtsView>();
+            view.Faces = new[] { f };
+            view.Winter = view.Bare = Array.Empty<GameObject>();
         }
 
         static NmcOutskirtsView.Face ReadFace(JToken b, JObject settings)
@@ -74,6 +102,8 @@ namespace HiddenHarbours.App.Editor
             }
             return new NmcOutskirtsView.Face {
                 Snow = Cut("snow"), Trim = Cut("fest"), Glass = Cut("night"), Sign = Cut("sign"),
+                Bulbs = b["stringLights"] is JArray lines && lines.Count > 0
+                    ? Load(NameOf(b["day"]).Replace("_day", "_bulbs")) : null,
                 Chains = Cut("festNight"), Lamps = lamps.ToArray()
             };
         }
@@ -160,9 +190,26 @@ namespace HiddenHarbours.App.Editor
                 Face(Renderer("station.nmc_" + (string)pair.Value), face);
             }
 
+            Face(Renderer("structure.nmc_fish_market"), new NmcOutskirtsView.Face { Roof = Load("fishMarketBoard") });
+            var pool = ReadFace(data["buildings"]["campPool"], settings);
+            pool.Closed = Load("campPoolClosed_day");
+            pool.ClosedSnow = Load("campPoolClosed_snow");
+            pool.Water = Enumerable.Range(0, 4).Select(i => Load("campPool_light" + i)).ToArray();
+            pool.RippleSeconds = (float)settings["waterStep"];
+            Face(Renderer("structure.nmc_camp_pool"), pool);
+            foreach (var item in ((JObject)data["camperRoofs"]).Properties())
+                Face(Renderer((string)item.Value["row"]), new NmcOutskirtsView.Face { Roof = Load(NameOf(item.Value)) });
+
             foreach (var site in ((JObject)settings["sites"]).Properties())
             {
                 var plan = data["plans"][site.Name];
+                if (settings["fit"][site.Name] is JObject revised)
+                    foreach (var list in revised.Properties())
+                    {
+                        if (list.Name == "heaps")
+                            plan["winter"] = new JArray(plan["winter"].Where(r => !(bool)data["ground"][(string)r[0]]["blocks"]).Concat(list.Value));
+                        else plan[list.Name] = list.Value;
+                    }
                 var origin = Pair(site.Value);
                 var skip = new HashSet<string>((plan["skipWherePaved"] ?? new JArray()).Values<string>());
                 int index = 0;

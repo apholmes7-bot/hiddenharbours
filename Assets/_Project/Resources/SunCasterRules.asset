@@ -35,6 +35,10 @@ MonoBehaviour:
   - '*Floor*'
   - 'TavernStreet_walk_*'
   - '*GroundPatch*'
+  - fishPlant_day
+  - campPool_day
+  - campPoolClosed_day
+  - creekCanopy_day
   - '*ClamHole*'
   - '*Foam*'
   - '*Wake*'

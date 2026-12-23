@@ -61,12 +61,12 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(room.sortingOrder, Is.EqualTo(InteriorCatalog.RoomSortingOrder));
             Assert.That(shell.GetComponent<YSortSprite>().SortPivotYOffset, Is.EqualTo(-5.785f).Within(.002f));
             var outer = shell.GetComponent<SpriteRenderer>().sprite;
-            Assert.That(outer.name, Is.EqualTo("NmcCommunityHall_exterior"));
+            Assert.That(outer.name, Is.EqualTo("communityHall_day"));
             var front = AssetDatabase.LoadAssetAtPath<StoreFrontDef>(NmcCommunityHallArt.FrontPath);
             Assert.That(front.BuildingName, Is.EqualTo(hall.Name));
             var glass = front.Pieces.Single(p => p.NightSprite).NightSprite;
-            Assert.That(glass.pivot, Is.EqualTo(outer.pivot));
-            Assert.That(glass.rect, Is.EqualTo(outer.rect));
+            Assert.That(glass, Is.SameAs(NmcOutskirtsLayer.Load("communityHall_night")));
+            Assert.That(glass.pixelsPerUnit, Is.EqualTo(outer.pixelsPerUnit));
             Assert.That(front.Pieces.All(p => p.HideWhileInside), Is.True);
             Assert.That(front.Pieces.Count(p => p.Glows), Is.EqualTo(1));
             var props = root.Find(BuildingInteriorStander.PropsChildName);

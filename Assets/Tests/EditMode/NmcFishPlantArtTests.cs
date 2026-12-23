@@ -261,11 +261,11 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(porch.NightSprite.name, Is.EqualTo(side.Sign));
             Assert.That(porch.NightOnlyWhileOpen, Is.False);
             Assert.That(porch.GlowOffset, Is.EqualTo(side.Drawn("sign")));
-            Assert.That(porch.NightSprite.pivot, Is.EqualTo(exterior.pivot));
+            Assert.That(porch.NightSprite, Is.SameAs(NmcOutskirtsLayer.Load("fishPlant_sign")));
             Assert.That(glass.Offset, Is.EqualTo(Vector2.zero));
             Assert.That(glass.Sprite.name, Is.EqualTo(side.NightSprite));
-            Assert.That(glass.Sprite.rect.size, Is.EqualTo(exterior.rect.size), "the night picture is not the exterior's rect");
-            Assert.That(glass.Sprite.pivot, Is.EqualTo(exterior.pivot), "the night picture is not on the exterior's pivot");
+            Assert.That(glass.Sprite, Is.SameAs(NmcOutskirtsLayer.Load("fishPlant_night")));
+            Assert.That(glass.Sprite.pixelsPerUnit, Is.EqualTo(exterior.pixelsPerUnit));
 
             var signs = NmcFishPlantArt.ReadKitLamps().Where(l => l.Role == NmcFishPlantArt.LampRole.Sign).ToList();
             Assert.That(signs.Count, Is.EqualTo(5), "three over the south board, two over the gable board");

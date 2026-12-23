@@ -303,11 +303,11 @@ namespace HiddenHarbours.App.Editor
                 SortPivotYOffset = DeckSidecarJson.Float(DeckSidecarJson.Member(root, "sortPivotYOffsetUnits"), float.NaN),
                 Ppu = DeckSidecarJson.Float(DeckSidecarJson.Member(root, "ppu"), 0f),
                 ExteriorPivotPx = new Vector2Int(Mathf.RoundToInt(DeckSidecarJson.Float(pivot[0])), Mathf.RoundToInt(DeckSidecarJson.Float(pivot[1]))),
-                ExteriorSprite = DeckSidecarJson.String(DeckSidecarJson.Member(ext, "sprite")),
+                ExteriorSprite = "fishPlant_day",
                 CutawaySprite = DeckSidecarJson.String(DeckSidecarJson.Member(cut, "sprite")),
-                Sign = DeckSidecarJson.String(DeckSidecarJson.Member(DeckSidecarJson.Member(ext, "signGlow"), "sprite")),
+                Sign = "fishPlant_sign",
             };
-            s.NightSprite = s.ExteriorSprite + "_glow";
+            s.NightSprite = "fishPlant_night";
             if (float.IsNaN(s.SortPivotYOffset) || s.Ppu <= 0f) throw new Refusal($"{SidecarPath}: no sort offset or ppu.");
             foreach (object l in DeckSidecarJson.AsArray(DeckSidecarJson.Member(ext, "lightsPx")) ?? new List<object>())
             {
@@ -332,6 +332,7 @@ namespace HiddenHarbours.App.Editor
 
         public static Sprite LoadSprite(string name)
         {
+            if (name.StartsWith("fishPlant_", StringComparison.Ordinal)) return NmcOutskirtsLayer.Load(name);
             string path = SpriteFolder + "/" + name + ".png";
             return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().FirstOrDefault(sp => sp.name == name)
                    ?? throw new Refusal($"no sprite '{name}' in {path}.");
@@ -409,6 +410,7 @@ namespace HiddenHarbours.App.Editor
             shell.localScale = Vector3.one;
             var sort = GetOrAdd<YSortSprite>(shell);
             sort.SortPivotYOffset = side.SortPivotYOffset;
+            NmcOutskirtsLayer.Dress(sr, "fishPlant");
 
             Transform room = root.transform.Find(BuildingInteriorStander.RoomChildName) ?? throw new Refusal("the plant has no room.");
             if (!room.TryGetComponent(out SpriteRenderer rr)) throw new Refusal("the plant's room draws nothing.");
