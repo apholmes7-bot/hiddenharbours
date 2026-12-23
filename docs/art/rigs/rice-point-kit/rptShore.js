@@ -14,7 +14,7 @@
 (function (root) {
   'use strict';
   const NS = root.NmcStores, RH = root.RptHarbour; if (!NS || !RH) throw new Error('rptShore.js: load plaza-stores/nmcStores.js and rice-point-kit/rptHarbour.js first');
-  const { F } = NS.lib, B = NS.B, { turn } = RH.lib;
+  const { F, box, stick, hsh } = NS.lib, B = NS.B, { turn } = RH.lib;
   const begin = (C) => [C.out.length, C.lamps.length, C.st.length];
   const end = (C, mark) => turn(C, mark[0], mark[1], mark[2], C.s.o.rot != null ? +C.s.o.rot : 0);
   Object.assign(NS.RAMP, {
@@ -93,11 +93,43 @@
       for (let i = 0; i + 1 < prof.length; i++) F(C, [P(c0, prof[i]), P(c1, prof[i]), P(c1, prof[i + 1]), P(c0, prof[i + 1])], mat, { tag, b: i === 2 ? 1 : 0 }); }
     end(C, mk); };
 
+  // ---- round the wreck (second pass): what the sand, the sea and other people have done ---------------------------------------------------
+  /* These lie against her or near her: the drifts cover the edge where her bottom goes into the beach, so each sorts by its own south
+     edge, in front of her. The sand is the beach's own colour, a step or two about it, its wind ripples broad flat bands. */
+  const RF = root.RptFinish, fl = Math.floor, { heap, patch, ropeCoil } = RH.lib;
+  Object.assign(NS.RAMP, { rsSand: ['#7d7159', '#8f8268', '#a19378', '#b2a489', '#c2b59a', '#d1c5ab'], rsSandW: ['#5f5644', '#6f6551', '#7f745e', '#8f846c', '#9f947b', '#aea48b'], rsWeed: ['#2c2a18', '#3a3720', '#494529', '#585333', '#67613e', '#76704b'] });
+  const RIP = (seed) => RF.make((u, v) => { const q = v + Math.sin(u * 1.3 + seed) * 0.12 + Math.sin(u * 0.47 + seed * 2) * 0.2, k = fl(q / 0.27); return [hsh(k, seed, 5) < 0.34 ? -1 : hsh(k, seed, 6) > 0.78 ? 1 : 0, null]; });
+  /* a drift L long by 2.4 deep, h high at its back, its toe ragged, its back edge standing against whatever stopped it */
+  function drift(C, L, dp, h, seed) { const K = 16, prof = (t) => Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, t))), 0.6), toe = [], sh = [], cr = []; for (let i = 0; i <= K; i++) { const t = i / K, e = (t - 0.5) * L, q = prof(t); toe.push([e, -dp * (0.35 + 0.65 * q) * (0.86 + 0.28 * hsh(i, seed, 3)), 0]); sh.push([e * 0.97, -dp * 0.42 * q, h * 0.62 * q * (0.85 + 0.3 * hsh(i, seed, 4))]); cr.push([e * 0.94, 0.05, h * q * (0.8 + 0.35 * hsh(i, seed, 5))]); }
+    const uv = (p) => [p[0], p[1] - p[2]], T = RIP(seed); for (let i = 0; i < K; i++) { F(C, [toe[i], toe[i + 1], sh[i + 1], sh[i]], 'rsSand', { tag: 'sand.toe', tex: T, uv: [toe[i], toe[i + 1], sh[i + 1], sh[i]].map(uv) }); F(C, [sh[i], sh[i + 1], cr[i + 1], cr[i]], 'rsSand', { tag: 'sand.crest', tex: T, uv: [sh[i], sh[i + 1], cr[i + 1], cr[i]].map(uv) }); } }
+  B.wreckDrift = function (C) { const mk = begin(C), v = +(C.s.o.variant || 1); drift(C, v === 1 ? 13.5 : v === 2 ? 9.5 : 11.5, v === 2 ? 1.9 : 2.3, v === 2 ? 0.8 : 1.15, 60 + v * 3); end(C, mk); };
+  /* the scour: where the ebb runs round her stern it has dug a pool, wet sand round it */
+  B.wreckScour = function (C) { const mk = begin(C); patch(C, 0, 0, 3.7, 1.9, 0.003, 'rsSandW', 71, { K: 22, tag: 'sand.wet' }); patch(C, 0.2, 0.05, 2.7, 1.2, 0.006, 'rgDamp', 73, { K: 20, b: 1, tag: 'pool.edge' }); patch(C, 0.25, 0.08, 2.4, 1.0, 0.009, 'rgWater', 75, { K: 20, b: -1, tag: 'pool.water' }); patch(C, 0.9, 0.3, 1.0, 0.3, 0.012, 'rgWater', 77, { b: 1, tag: 'pool.shine' }); end(C, mk); };
+  /* her mast, where it came down: the pole with its crosstree and a light bracket, half sunk, its stay in a loop */
+  B.wreckMast = function (C) { const mk = begin(C); stick(C, [-2.6, 0.5, 0.05], [2.3, -0.2, 0.42], 0.2, 'rfTinR', { tag: 'mast.pole' }); stick(C, [0.9, -0.75, 0.12], [1.25, 0.75, 0.62], 0.11, 'rfTinR', { tag: 'mast.tree', b: -1 }); box(C, 2.2, 2.5, -0.36, -0.06, 0.3, 0.58, 'rptIron', { tag: 'mast.head', topB: 1 });
+    const ps = []; for (let i = 0; i <= 14; i++) { const a = 0.4 + i / 14 * 4.6; ps.push([-0.9 + Math.cos(a) * 1.15, -0.62 + Math.sin(a) * 0.42, 0.05]); } for (let i = 0; i < 14; i++) stick(C, ps[i], ps[i + 1], 0.075, 'rfTinR', { tag: 'mast.stay', b: -1 }); patch(C, -2.45, 0.42, 0.6, 0.32, 0.14, 'rsSand', 81, { tag: 'sand.lap' }); end(C, mk); };
+  /* a ladder somebody left leaning on her, and the box they stood on; its head rests 3 m up her side */
+  B.wreckLadder = function (C) { const mk = begin(C), a = [0, -0.7, 0], b = [0.15, 0.55, 3.1], w = 0.24; for (const s of [-w, w]) stick(C, [a[0] + s, a[1], a[2]], [b[0] + s, b[1], b[2]], 0.08, 'rfNew', { tag: 'ladder.rail' }); for (let i = 1; i < 9; i++) { const t = i / 9.4, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 3.1 * t]; if (i !== 6) stick(C, [p[0] - w, p[1], p[2]], [p[0] + w, p[1], p[2]], 0.075, 'rfNew', { tag: 'ladder.rung', b: -1 }); } RH.lib.crate(C, 0.55, -0.7, 0, 0.55, 0.4, 0.3, 'rfBare', 4); end(C, mk); };
+  /* plates she has shed, fallen on each other, one on edge in the sand; a frame of hers; a coil of warp gone to rust */
+  B.wreckPlates = function (C) { const mk = begin(C), T = RF.make((u, v) => { const h = hsh(fl(u / 0.42), fl(v / 0.36), 91); return [h < 0.35 ? -1 : h > 0.8 ? 1 : 0, h > 0.45 && h < 0.7 ? 'rsLead' : null]; }); const q = (P, b) => F(C, P, 'rfTinR', { tag: 'plate.top', b: b || 0, tex: T, uv: P.map(p => [p[0], p[1] + p[2]]) });
+    q([[-1.7, -0.45, 0.06], [0.1, -0.65, 0.1], [0.3, 0.35, 0.16], [-1.0, 0.5, 0.1], [-1.55, 0.25, 0.1]]); q([[-0.5, -0.2, 0.14], [1.35, -0.42, 0.34], [1.5, 0.45, 0.5], [0.4, 0.62, 0.3], [-0.35, 0.5, 0.2]], 1); q([[-1.35, 0.42, 0], [-0.2, 0.55, 0], [-0.05, 0.75, 0.72], [-0.6, 0.72, 1.0], [-1.25, 0.6, 0.62]], -1);
+    for (const e of [1.75, 2.1]) { stick(C, [e, 0.5, 0], [e + 0.1, 0.2, 0.75], 0.11, 'rfTinR', { tag: 'plate.frame' }); stick(C, [e + 0.1, 0.2, 0.75], [e + 0.05, -0.35, 1.0], 0.11, 'rfTinR', { tag: 'plate.frame' }); } ropeCoil(C, -2.1, -0.15, 0.36, 2, 'rfTinR'); end(C, mk); };
+  NS.RAMP.rsLead = ['#4a3630', '#5d453d', '#71554b', '#86665a', '#9a786a', '#ad8a7b'];
+  /* the tide's line against her: weed in a long thin windrow, a float in it, a boot, splintered board */
+  B.wreckWrack = function (C) { const mk = begin(C); for (let i = 0; i < 9; i++) { const e = -2.7 + i * 0.66; heap(C, e, Math.sin(i * 0.8) * 0.22, 0.52, 0.2 + 0.08 * hsh(i, 3, 5), 0.12, 'rsWeed', 100 + i, { tag: 'wrack.weed', tex: RF.make((u, v) => [hsh(fl(u / 0.4), fl(v / 0.2), 7) < 0.4 ? -1 : 0, null]) }); } RH.lib.float(C, -1.1, -0.3, 0.02); box(C, 0.85, 1.55, -0.34, -0.22, 0.02, 0.1, 'rfBare', { tag: 'wrack.board', topB: 1 }); box(C, 1.95, 2.13, -0.35, -0.2, 0, 0.3, 'rptIron', { tag: 'wrack.boot' }); box(C, 1.95, 2.13, -0.5, -0.35, 0, 0.11, 'rptIron', { tag: 'wrack.boot', topB: 1 }); end(C, mk); };
+
   // ---- sizes and feet (metres about the ground point; a walker steps over them, so no collider) ---------------------------------
   const KINDS = {
     rustedPlate: { label: 'A torn sheet of hull plate', size: [1.6, 1, 0.1], foot: null, walk: 'none', layer: 'ground' },
     wireCable: { label: 'A loop of rusted trawl warp, half in the sand', size: [2.7, 1.2, 0.1], foot: null, walk: 'none', layer: 'ground' },
     lifebuoy: { label: 'The trawler’s lifebuoy, faded, its name worn off', size: [0.75, 0.75, 0.12], foot: null, walk: 'none', layer: 'ground' },
+    // round the wreck, second pass
+    wreckDrift: { label: 'Sand drifted against the wreck', size: [13.5, 2.6, 1.4], foot: null, walk: 'none', layer: 'raised' },
+    wreckScour: { label: 'The scour pool at her stern', size: [7.4, 3.8, 0], foot: null, walk: 'none', layer: 'ground' },
+    wreckMast: { label: 'Her mast on the sand', size: [5.3, 1.7, 0.7], foot: [-2.5, 2.4, -0.25, 0.45] },
+    wreckLadder: { label: 'A ladder left against her', size: [1.6, 1.4, 3.2], foot: [-0.35, 1.1, -0.75, 0.0] },
+    wreckPlates: { label: 'Plates fallen on each other', size: [4.7, 1.6, 1.1], foot: [-2.3, 2.3, -0.5, 0.7] },
+    wreckWrack: { label: 'The tide line against her', size: [6.0, 1.1, 0.3], foot: null, walk: 'none', layer: 'ground' },
   };
   for (const k in KINDS) NS.KINDS[k] = { label: KINDS[k].label, foot: KINDS[k].foot || [0, 0, 0, 0] };
   root.RptShore = { revision: '1.0 (Rice Point group C, 12-05)', kinds: Object.keys(KINDS), KINDS, PLATE, WIRE, RING };
