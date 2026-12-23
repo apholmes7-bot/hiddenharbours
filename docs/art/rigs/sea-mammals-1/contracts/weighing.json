@@ -10,9 +10,9 @@
   "filesMB": 2.17
  },
  "allPictures": {
-  "sheets": 26,
-  "unpackedMiB": 719.4,
-  "filesMB": 3.87
+  "sheets": 25,
+  "unpackedMiB": 685.3,
+  "filesMB": 3.73
  },
  "mesh": {
   "points": 2924,
@@ -21,6 +21,6 @@
   "bodyKB": 159.6,
   "threeClipsKB": 7.4,
   "allClipsKB": 13.8,
-  "asFileKB": 41.9
+  "asFileKB": 42
  }
 }

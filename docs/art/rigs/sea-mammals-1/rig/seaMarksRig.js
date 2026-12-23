@@ -19,9 +19,9 @@
     return finish(ix, w, h, px, py, FOAM, o.faint ? [70, 110, 150] : [95, 150, 205]); }
   /* the splash of a roll: a low lip of foam either side that opens and breaks */
   function splash(o, i) { const S = 32, w = Math.ceil(o.size * S * 1.7) | 1, h = Math.ceil(o.size * S * 1.25) | 1, px = w >> 1, py = Math.round(h * 0.62), ix = new Int16Array(w * h).fill(-1), t = i / (o.frames - 1), R = o.size * S * (0.30 + 0.42 * t), lip = o.size * S * 0.17 * Math.sin(Math.PI * Math.min(1, 0.25 + t * 0.85));
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = x - px, dy = (y - py) / 0.643, a = Math.atan2(dy, dx), n = Math.sin(a * 3 + o.seed) * 0.5 + Math.sin(a * 7 + o.seed * 2 + t * 2) * 0.32, r = Math.hypot(dx, dy), th = o.size * S * (0.13 - 0.09 * t) * (1 + n * 0.9);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = x - px, dy = (y - py) / 0.643, a = Math.atan2(dy, dx), n = Math.sin(a * 3 + o.seed) * 0.5 + Math.sin(a * 7 + o.seed * 2 + t * 2) * 0.32, r = Math.hypot(dx, dy), th = o.size * S * (0.075 - 0.05 * t) * (1 + n * 0.9);
       if (Math.abs(r - R) < th && n > -0.55 + t * 0.95) ix[y * w + x] = Math.abs(r - R) < th * 0.55 ? 2 : 1; }
-    for (let k = 0; k < o.drops; k++) { const a = h1(k * 3 + o.seed) * TAU, X = px + Math.cos(a) * R, Y = py + Math.sin(a) * R * 0.643 - lip * (0.5 + 0.9 * h1(k + 40)), r = o.size * S * 0.055 * (1.4 - t) * (0.8 + h1(k + 9)); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (Math.hypot(x - X, (y - Y) * 1.1) < Math.max(1.3, r) && t < 0.85) ix[y * w + x] = 2; }
+    for (let k = 0; k < o.drops; k++) { const a = h1(k * 3 + o.seed) * TAU, X = px + Math.cos(a) * R, Y = py + Math.sin(a) * R * 0.643 - lip * (0.5 + 0.9 * h1(k + 40)), r = o.size * S * 0.024 * (1.5 - t) * (0.8 + h1(k + 9)); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (Math.hypot(x - X, (y - Y) * 1.1) < Math.max(1.3, r) && t < 0.85) ix[y * w + x] = 2; }
     return finish(ix, w, h, px, py, FOAM, [120, 185, 235]); }
   /* rings: 2 pixel arcs, solid, opening and breaking up */
   function rings(o, i) { const S = 32, w = Math.ceil(o.size * S * 1.08) | 1, h = Math.ceil(o.size * S * 0.643 * 1.12) | 1, px = w >> 1, py = h >> 1, ix = new Int16Array(w * h).fill(-1), t = i / (o.frames - 1);
@@ -30,7 +30,7 @@
     return finish(ix, w, h, px, py, o.pale ? RIM : FOAM, null); }
   /* a fin's wake: two short arms and a broken tail behind it, drawn in eight headings */
   function wake(o, i, dir) { const S = 32, n = Math.ceil(o.size * S * 2.1) | 1, w = n, h = Math.ceil(n * 0.72) | 1, px = w >> 1, py = h >> 1, ix = new Int16Array(w * h).fill(-1), th = -dir * Math.PI / 4, c = Math.cos(th), s = Math.sin(th), L = o.size * S;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const X = x - px, Y = (py - y) / 0.643, ax = X * c + Y * s, ay = -X * s + Y * c, b = -ay; if (b < -1 || b > L) continue; const u = b / L, arm = 1.6 + b * 0.34, k = Math.sin(b * 0.42 * 16 / L * 2 - i * TAU / o.frames);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const X = x - px, Y = (py - y) / 0.643, ax = X * c + Y * s, ay = -X * s + Y * c, b = -ay; if (b < -1 || b > L * 0.72) continue; const u = b / L, arm = 1.6 + b * 0.34, k = Math.sin(b * 0.42 * 16 / L * 2 - i * TAU / o.frames);
       if (Math.abs(Math.abs(ax) - arm) < (o.arm || 1.35) + 0.5 * (1 - u) && b > (o.gap || 0) && (u < 0.5 || k > -0.2 + u * 0.7)) ix[y * w + x] = u < (o.bright || 0.35) ? 2 : u < 0.62 ? 1 : 0; }
     return finish(ix, w, h, px, py, FOAM, null); }
   const M = {

@@ -56,7 +56,7 @@
 
     /* depth while travelling: down from the last surfacing, up to the next, deeper on a long stretch, never into the ground */
     const T0 = (S) => S.states.travel.depth[0];
-    function under(S, prev, next, seg, t, floor) { const want = seg.long ? S.deep : T0(S), a = prev ? prev : want, b = next ? next : want, r = S.sink; return Math.max(0, Math.min(want, floor, Math.min(a + r * (t - seg.t0), b + r * (seg.t1 - t)))); }
+    function under(S, prev, next, seg, t, floor) { const want = seg.long ? S.deep : T0(S), a = prev ? prev : want, b = next ? next : want, r = S.sink, d = a > want ? Math.max(want, a - r * (t - seg.t0)) : Math.min(want, a + r * (t - seg.t0)); return Math.max(0, Math.min(d, floor, b + r * (seg.t1 - t))); }
     const runEnd = (O, j) => { while (j < O.length - 1 && O[j + 1].state !== 'travel') j++; return j; };      // the last piece of this whole surfacing
     const seaShare = (S, sea) => 1 - ramp(0.25, 0.65, sea);
 
@@ -71,7 +71,7 @@
         if (state !== 'travel') { shown = q.used && !(L.gate && where(L, m, q.s0 + slots[i][0] * S.length, levelAgo(place, tide, at)).held) && here && unit(seed, ph, gh, k * 1024 + q.mark * 8 + i, SALT.sea) < seaShare(S, weather.sea01);
           if (state === 'log' && S.rest && S.rest.spyhop) { const sp = secs(S, 'spyhop'); if (unit(seed, ph, gh, k, SALT.spy) < S.rest.spyhop && Math.floor(unit(seed, ph, gh, k, SALT.spyWho) * size) === i && q.t1 - tau <= sp) { name = 'spyhop'; } } }
         if (state !== 'travel' && shown) { state = name; const st = stateOf(S, state), a = name === 'spyhop' ? at - (q.t1 - q.t0 - secs(S, 'spyhop')) : at; f = st.loop ? Math.floor(a * 1000 / st.ms) % st.frames : Math.min(st.frames - 1, Math.floor(a * 1000 / st.ms)); depth = st.depth[f]; moment = here && st.moment.indexOf(f) >= 0; }
-        else { if (state !== 'travel') depth = Math.min(floor, T0(S)); else { let p = null, n = null; for (let z = j - 1; z >= 0; z--) if (O[z].state !== 'travel') { p = O[z]; break; } for (let z = j + 1; z < O.length; z++) if (O[z].state !== 'travel') { n = O[z]; break; } const D = (e, end) => { if (!e) return null; const st = stateOf(S, e.state); return Math.min(T0(S), st.depth[end ? st.frames - 1 : 0]); }; depth = under(S, D(p, true), D(n, false), q, tau, floor); }
+        else { if (state !== 'travel') depth = Math.min(floor, T0(S)); else { let p = null, n = null; for (let z = j - 1; z >= 0; z--) if (O[z].state !== 'travel') { p = O[z]; break; } for (let z = j + 1; z < O.length; z++) if (O[z].state !== 'travel') { n = O[z]; break; } const D = (e, end) => { if (!e) return null; const st = stateOf(S, e.state); return end ? Math.min(S.deep, st.depth[st.frames - 1]) : Math.min(T0(S), st.depth[0]); }; depth = under(S, D(p, true), D(n, false), q, tau, floor); }
           state = 'travel'; const st = stateOf(S, 'travel'); f = Math.floor(fmod(tt * 1000 / st.ms, st.frames)); }
         rows.push({ present: here, changing: !!w.changing, x, y, heading: heading < 0 ? heading + TAU : heading, depth, state, frame: f, moment, speed: Math.abs(q.s1 - q.s0) / (q.t1 - q.t0), left: state === 'travel' ? 0 : O[runEnd(O, j)].t1 - tau, run: state === 'travel' ? 0 : O[runEnd(O, j)].s1 - lerp(q.s0, q.s1, u), animal: i }); }
       return rows; }

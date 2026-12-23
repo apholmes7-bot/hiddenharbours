@@ -1,6 +1,6 @@
 {
  "rig": "docs/art/rigs/sea-mammals-1/rig/seaMarksRig.js",
- "derivedFromRigSha256": "d2cb4907f737dc66f970190651f3b4b009af9d53baa35c511b3898a3e81d0f69",
+ "derivedFromRigSha256": "bec08d4573c4a45a21968140a688e159c73b3d154eea1382e78d8157a43f5ddb",
  "derivedFromCoreSha256": "ad3530a2f6a819889f6b9216f2f25709210f631a1e8c534f2ae8caa3d4c16545",
  "pixelsPerUnit": 32,
  "sheets": [
@@ -89,79 +89,79 @@
    "sheet": "SeaMark_splash_small.png",
    "look": "mark",
    "cell": {
-    "w": 42,
-    "h": 28
+    "w": 40,
+    "h": 27
    },
    "pivotTopLeft": {
-    "x": 19,
+    "x": 18,
     "y": 14
    },
    "rows": 1,
    "columns": 5,
-   "width": 210,
-   "height": 28,
+   "width": 200,
+   "height": 27,
    "requiredMaxTextureSize": 256,
    "msPerFrame": 110,
    "seconds": 0.55,
    "loop": false,
    "metres": {
-    "wide": 1.31
+    "wide": 1.25
    },
    "placeAt": "fin_foot",
    "usedBy": "porpoise: hardly a splash at all; a hasty roll only",
-   "rgbaSha256": "f8322687a513d2717c9724666a35ac5f5722e057f14417f73a5ad7931495c598"
+   "rgbaSha256": "703f8da0a1fcbbf69e1fef985bbc9b7762105dcc57e6e9a4944170bee5e0f15f"
   },
   {
    "sheet": "SeaMark_splash_middle.png",
    "look": "mark",
    "cell": {
-    "w": 94,
-    "h": 67
+    "w": 92,
+    "h": 65
    },
    "pivotTopLeft": {
-    "x": 43,
-    "y": 35
+    "x": 42,
+    "y": 33
    },
    "rows": 1,
    "columns": 6,
-   "width": 564,
-   "height": 67,
+   "width": 552,
+   "height": 65,
    "requiredMaxTextureSize": 1024,
    "msPerFrame": 130,
    "seconds": 0.78,
    "loop": false,
    "metres": {
-    "wide": 2.94
+    "wide": 2.88
    },
    "placeAt": "fin_foot",
    "usedBy": "pilot whale, minke, a seal slipping in",
-   "rgbaSha256": "577a1cc18aabb049ee23f3549494daab1850faf57b220e56c1496e086bacb1c5"
+   "rgbaSha256": "89e2aff68c13b8a3f8c2e5630eb42f707442329647ad2ea9dab9b89b5c4eb9c0"
   },
   {
    "sheet": "SeaMark_splash_large.png",
    "look": "mark",
    "cell": {
-    "w": 205,
-    "h": 138
+    "w": 199,
+    "h": 134
    },
    "pivotTopLeft": {
-    "x": 106,
-    "y": 73
+    "x": 103,
+    "y": 69
    },
    "rows": 1,
    "columns": 7,
-   "width": 1435,
-   "height": 138,
+   "width": 1393,
+   "height": 134,
    "requiredMaxTextureSize": 2048,
    "msPerFrame": 170,
    "seconds": 1.19,
    "loop": false,
    "metres": {
-    "wide": 6.41
+    "wide": 6.22
    },
    "placeAt": "tail_root",
    "usedBy": "humpback: as the tail goes under",
-   "rgbaSha256": "e1a0adccc5958cee2d08746d6791e9d696de2b1eb436aab08f71dc5e4b919ca1"
+   "rgbaSha256": "90b6605790f1c4a6c32b28a4b7e8e87677a28d0434499cf34b8201337cad9302"
   },
   {
    "sheet": "SeaMark_ring_small.png",
@@ -245,53 +245,53 @@
    "sheet": "SeaMark_wake_small.png",
    "look": "mark",
    "cell": {
-    "w": 53,
-    "h": 35
+    "w": 39,
+    "h": 27
    },
    "pivotTopLeft": {
-    "x": 26,
-    "y": 17
+    "x": 19,
+    "y": 13
    },
    "rows": 8,
    "columns": 4,
-   "width": 212,
-   "height": 280,
-   "requiredMaxTextureSize": 512,
+   "width": 156,
+   "height": 216,
+   "requiredMaxTextureSize": 256,
    "msPerFrame": 130,
    "seconds": 0.52,
    "loop": true,
    "metres": {
-    "wide": 1.66
+    "wide": 1.22
    },
    "placeAt": "fin_foot",
    "usedBy": "porpoise fin",
-   "rgbaSha256": "4b7942a4d0241d3032eee48252f978716f62b2c6f908f1cb0eaaa761113d6507"
+   "rgbaSha256": "061392af43f5a2a208963d15a9225e3c218135b516724520694730b4dcacc3b4"
   },
   {
    "sheet": "SeaMark_wake_large.png",
    "look": "mark",
    "cell": {
-    "w": 155,
-    "h": 101
+    "w": 113,
+    "h": 73
    },
    "pivotTopLeft": {
-    "x": 77,
-    "y": 50
+    "x": 56,
+    "y": 36
    },
    "rows": 8,
    "columns": 4,
-   "width": 620,
-   "height": 808,
+   "width": 452,
+   "height": 584,
    "requiredMaxTextureSize": 1024,
    "msPerFrame": 170,
    "seconds": 0.68,
    "loop": true,
    "metres": {
-    "wide": 4.84
+    "wide": 3.53
    },
    "placeAt": "fin_foot",
    "usedBy": "a whale's fin",
-   "rgbaSha256": "cdeed51fcb655e0792a9dac468d69e99c428ea5db891cee9ff019d414de5697b"
+   "rgbaSha256": "f750296197979777f75d43a87c172d12055db3dfaed58761838dd8a46552202a"
   }
  ]
 }

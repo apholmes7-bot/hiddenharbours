@@ -18,7 +18,7 @@ const ANIMALS = {
     { name: 'dive', anims: ['dive'], looks: ['under', 'deep'] }, { name: 'travel', anims: ['travel'], looks: ['under', 'deep'] }, { name: 'veer', anims: ['veer_left', 'veer_right'], looks: ['under', 'deep'] }] },
   humpbackWhale: { rig: 'humpbackWhaleRig.js', global: 'HumpbackWhaleIso', stem: 'HumpbackWhale', height: { zero: -1.2, range: 5.6 }, drop: -1.0, underDrop: -3.4, sheets: [
     { name: 'rise', anims: ['rise'], looks: ['above', 'height', 'under'] }, { name: 'roll', anims: ['roll'], looks: ['above', 'height', 'under'] }, { name: 'arch', anims: ['arch'], looks: ['above', 'height', 'under'] }, { name: 'tail_up', anims: ['tail_up'], looks: ['above', 'height', 'under'] },
-    { name: 'dive', anims: ['dive'], looks: ['under', 'deep'] }, { name: 'travel', anims: ['travel'], looks: ['under', 'deep'] }, { name: 'veer', anims: ['veer_left', 'veer_right'], looks: ['under', 'deep'] }] },
+    { name: 'dive', anims: ['dive'], looks: ['deep'] }, { name: 'travel', anims: ['travel'], looks: ['under', 'deep'] }, { name: 'veer', anims: ['veer_left', 'veer_right'], looks: ['under', 'deep'] }] },
 };
 const MAX_SIDE = 4096;
 module.exports = { ANIMALS, MAX_SIDE };

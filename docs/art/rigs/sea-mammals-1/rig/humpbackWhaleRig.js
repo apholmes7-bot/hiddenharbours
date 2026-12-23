@@ -52,7 +52,8 @@
     roll: { ms: ROLL[2], frames: K.N(ROLL[1], (i) => C.along(bones, S, roll, sAt(ROLL, i), fp(0.05, 0.4 + 0.02 * i, 0.1))) },
     arch: { ms: ARCH[2], frames: K.N(ARCH[1], (i) => C.along(bones, S, last, sAt(ARCH, i), fp(0.1, 0.5, 0.2))) },
     tail_up: { ms: 400, frames: K.N(10, tailUp) },
-    dive: { ms: 350, frames: K.N(6, (i) => Object.assign(K.deg({ at: [0, 0, -DEPTH - 0.4 * i], chest: -10 - 3 * i, head: -5, loin: 4, stock: 6, fluke: [-10, 0, 10, 4, -6, 0][i] }), fp(0.1, 0.6, 0.1))) },
+    // on down out of the tail's pose: upright and out of sight, tail beating
+    dive: { ms: 350, frames: K.N(6, (i) => Object.assign(K.deg({ at: [0, [-3.5, -3.3, -3.0, -2.6, -2.2, -1.8][i], -7.9 - 0.06 * i], chest: [-74, -72, -69, -66, -63, -60][i], head: -3, loin: [-2, 0, 2, 4, 5, 5][i], stock: [-2, 0, 3, 5, 6, 6][i], fluke: [2, 8, 10, 4, -4, -2][i] }), fp(0.2, 0.6, 0.15))) },
     veer_left: { ms: 450, frames: K.N(4, (i) => Object.assign({ at: [0, 0, -DEPTH - 0.25 * i] }, K.turn(i, 1), fp(0, 0.2, -0.2))) },
     veer_right: { ms: 450, frames: K.N(4, (i) => Object.assign({ at: [0, 0, -DEPTH - 0.25 * i] }, K.turn(i, -1), fp(0, 0.2, -0.2))) },
   };

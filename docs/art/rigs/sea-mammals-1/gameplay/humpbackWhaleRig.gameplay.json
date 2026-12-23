@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/creature-gameplay@1",
  "rig": "humpbackWhaleRig.js",
  "exportSymbol": "HumpbackWhaleIso",
- "derivedFromRigSha256": "c245f94cb57c2dcd31485ca3a2a37e73f4b0fb797668a30a2b4a6f802a3ae53e",
+ "derivedFromRigSha256": "cb27be351589181b865be93f2bb3f51dfb508b36dd44339bcdf38ea59d2083e3",
  "units": "metres",
  "frame": {
   "origin": "the pivot: the still water line under the middle of the animal",
@@ -222,12 +222,12 @@
    "picture_frames": [],
    "counted_point": "none: no picture in this state; if one is needed use the pivot",
    "body_axis_depth_m": [
-    2.9,
-    3.3,
-    3.7,
-    4.1,
-    4.5,
-    4.9
+    7.9,
+    7.96,
+    8.02,
+    8.08,
+    8.14,
+    8.2
    ],
    "sea_marks": [
     "footprint"
