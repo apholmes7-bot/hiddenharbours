@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using HiddenHarbours.Art;
 using HiddenHarbours.Core;
@@ -106,12 +107,52 @@ namespace HiddenHarbours.App.Editor
                 Road(p,p,halfDiagonal);
             }
 
+            // These places already close the ground to their own outline. A fixture disc
+            // also rejects every seasonal silhouette touching it, shaving off the ragged rim.
+            var beds = StPetersPickingBedClearance.KeepOuts();
+            var trolley = StPetersTrolleyStageClearance.Read();
+            void Fixture(Vector2 p)
+            {
+                if (StPetersFlatsHeadClearance.Distance(p) <= 0 || trolley.Contains(p) ||
+                    beds.Any(b => b.KeepOut.Contains(p))) return;
+                Stroke(p,p,c.Fixture,PlantZone.Clear);
+            }
             foreach (string root in new[] { "Yards","ClamHoles","Dory","IslandShops","Tools","GinnyPlot","StPetersWharf" })
-                foreach (var item in src.ItemsOf(root)) Stroke(Point(item),Point(item),c.Fixture,PlantZone.Clear);
-            foreach (var building in src.Buildings) Stroke(Point(building.At),Point(building.At),c.Yard,PlantZone.Yard);
+                foreach (var item in src.ItemsOf(root)) Fixture(Point(item));
+
+            // Read standing rooms (including prefab overrides) and the keepers' cottages.
+            // Key-scene shells have no room. Their rig direction turns opposite to a room frame.
+            var yaml = StPetersLayerRefresh.SceneYaml.Parse(File.ReadAllText(StPetersLayerRefresh.ScenePath));
+            var buildings = StPetersBuildingClearance.ReadZones(yaml);
+            var assets = new StPetersLayerRefresh.EditorKeySceneAssets();
+            foreach (var ks in StPetersLayerRefresh.LoadStPetersKeyScenes())
+            foreach (var piece in ks.Pieces)
+            {
+                if (piece.Kind != KeySceneDef.KindBuilding || !StPetersLayerRefresh.Places(ks, piece)) continue;
+                if (!assets.TryBuilding(piece, out _, out var size))
+                    throw new InvalidDataException("Missing building footprint " + piece.Id);
+                var floor = new InteriorFootprint(piece.At, size.x, size.y, SetPieceDef.FrameForRigDir(piece.Dir),
+                    SetPieceDef.Facings, IsoGround.GroundDepthScale);
+                buildings.Add(new StPetersBuildingClearance.Zone { Path = piece.Id, Corners = floor.Corners() });
+            }
+            foreach (var building in buildings)
+            {
+                var lo = building.Corners.Aggregate(Vector2.Min);
+                var hi = building.Corners.Aggregate(Vector2.Max);
+                var centre = (lo + hi) * .5f;
+                Stroke(centre,centre,c.Yard,PlantZone.Yard);
+                lo = (lo - Vector2.one * halfDiagonal - d.Origin) / d.CellSize;
+                hi = (hi + Vector2.one * halfDiagonal - d.Origin) / d.CellSize;
+                for (int y = Mathf.Max(0,Mathf.FloorToInt(lo.y)); y <= hi.y && y < d.Height; y++)
+                for (int x = Mathf.Max(0,Mathf.FloorToInt(lo.x)); x <= hi.x && x < d.Width; x++)
+                {
+                    var p = d.Origin + new Vector2(x+.5f,y+.5f)*d.CellSize;
+                    if (building.DistanceTo(p) <= halfDiagonal) result[y*d.Width+x] |= (byte)PlantZone.Clear;
+                }
+            }
 
             int doors = 0, trees = 0, fixtures = 0;
-            var prop = new Regex("bench|sign|step|workplace|dory|pick(ing)?bed|digspot|door|stair|noticeboard",RegexOptions.IgnoreCase);
+            var prop = new Regex("bench|sign|step|workplace|dory|digspot|door|stair|noticeboard",RegexOptions.IgnoreCase);
             var scene = EditorSceneManager.OpenPreviewScene(StPetersTerrainPlan.ScenePath);
             try
             {
@@ -128,12 +169,14 @@ namespace HiddenHarbours.App.Editor
                     if (t.TryGetComponent<BuildingInterior>(out var room))
                     {
                         Road(room.DoorWorld,room.DoorWorld,c.Fixture);
-                        Stroke(p,p,c.Yard,PlantZone.Yard);
                         doors++;
                     }
+                    // The picking host is at the scene origin. Tavern street has per-piece margins.
+                    if (root.name == StPetersLayerRefresh.PickingBedsRootName ||
+                        root.name == StPetersLayerRefresh.TavernStreetRootName) continue;
                     if (prop.IsMatch(t.name) || t.GetComponent<IInteractable>() != null)
                     {
-                        Stroke(p,p,c.Fixture,PlantZone.Clear);
+                        Fixture(p);
                         fixtures++;
                     }
                 }
