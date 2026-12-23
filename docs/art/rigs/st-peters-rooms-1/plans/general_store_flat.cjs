@@ -1,0 +1,16 @@
+'use strict';
+/* OVER THE GENERAL STORE. The shop's room is drawn already (ShopLevel_generalStore_ground) with a ladder stair in its north-west corner; this is what
+   is missing: the stock room, the flat and its bathroom, one floor up on the shop's own 8 x 10 m. The shop rig draws no upper storey, so the roof's
+   line and the two back windows here are this kit's own and need the game side's eye. */
+module.exports = { id: 'general_store_flat', name: 'over the general store', who: 'Marguerite LeBlanc and Fernand Comeau', shop: true, only: ['the stock for the shelves below', 'the account books on the desk', 'the best view of the green'],
+  shell: { foot: [8, 10], door: [0, -5], storeyRise: 2.71, ceiling: 2.47, upperPlate: 1.5, upperPeak: 3.9, shape: 'gable', ridge: 'north-south', windows: [{ wall: 'n', e: -1.68, n: 5, storey: 'upper', z0: 0.6, z1: 1.6 }, { wall: 'n', e: 1.68, n: 5, storey: 'upper', z0: 0.6, z1: 1.6 }], assumed: 'the roof’s line and the back windows' },
+  levels: { upper: { rooms: [{ id: 'landing', rect: [-3.8, 3.8, 3.5, 4.8], floor: 'wide', wall: 'greenBoard' }, { id: 'living room and kitchen', rect: [-3.8, 0.45, -4.8, 3.5], floor: 'honey', wall: 'butter' }, { id: 'stock room', rect: [0.45, 3.8, 0.9, 3.5], floor: 'grey', wall: 'barn' }, { id: 'bathroom', rect: [0.45, 3.8, -1.3, 0.9], floor: 'tileBlue', wall: 'whiteBoard' }, { id: 'bedroom', rect: [0.45, 3.8, -4.8, -1.3], floor: 'honey', wall: 'skyStripe' }],
+    parts: [{ axis: 'ew', at: 3.5, from: -2.8, to: 3.8, doors: [[-1.2, 1.1], [1.6, 1.1]] }, { axis: 'ns', at: 0.45, from: -4.8, to: 3.5, doors: [[-2.6, 1.0], [-0.4, 1.0]] }, { axis: 'ew', at: 0.9, from: 0.45, to: 3.8 }, { axis: 'ew', at: -1.3, from: 0.45, to: 3.8 }], well: { dir: 'n', e0: -3.8, e1: -2.88, n0: 0.6, n1: 3.45, rails: ['s', 'e'] },
+    items: [
+      ['wallShelf', 'tins', 0, 4.8, 'S', { z: 0.2 }], ['curtains', 'butter', -1.68, 4.8, 'S', { z: -0.4 }], ['curtains', 'butter', 1.68, 4.8, 'S', { z: -0.4 }],
+      ['fishCrates', 'grey', 3.3, 3.15, 'S'], ['oilDrum', 'red', 3.3, 1.45, 'W'], ['flourBin', 'white', 0.8, 1.3, 'S'], ['flourBin', 'white', 1.32, 1.3, 'S'], ['chairStack', 'green', 2.5, 1.45, 'S'],
+      ['ap:cookStove', null, 0.08, 2.3, 'W'], ['ap:kitchenSink', null, 0.08, 1.25, 'W'], ['icebox', 'oak', -2.3, 3.15, 'S'], ['tableRound', 'oak', -1.9, 1.0, 'S'], ['kitchenChair', 'red', -1.9, 1.78, 'S'], ['kitchenChair', 'red', -1.9, 0.22, 'N'], ['oilLamp', 'red', -1.9, 1.0, 'S', { z: 0.75, id: 'table lamp' }],
+      ['writingDesk', 'oak', -3.45, -1.0, 'E'], ['daybed', 'stripe', -2.3, -4.35, 'N'], ['armchair', 'navy', -3.3, -2.9, 'E'], ['rugWoven', 'blue', -1.6, -3.0, 'S'], ['floorLamp', 'rose', -0.1, -4.4, 'S', { id: 'reading lamp' }], ['radio', 'cream', -3.48, -2.08, 'S'],
+      ['ap:bath', null, 2.95, 0.45, 'S'], ['ap:toilet', null, 3.38, -0.8, 'W'], ['ap:basin', null, 1.45, 0.62, 'S'],
+      ['bedIronDouble', 'stripe', 2.65, -4.0, 'W'], ['nightTable', 'walnut', 1.25, -4.5, 'S'], ['oilLamp', 'blue', 1.25, -4.5, 'S', { z: 0.62, id: 'bedside lamp' }], ['wardrobe', 'blue', 3.4, -2.2, 'W'], ['chestDrawers', 'blue', 1.9, -1.62, 'S']] } },
+  lampsAt8: { upper: ['table lamp', 'reading lamp'] }, festive: { upper: [['garlandRail', 'fir', -2.85, 2.0, 'S', { z: 0.86 }]] } };
