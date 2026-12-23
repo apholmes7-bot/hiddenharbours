@@ -39,16 +39,16 @@
    "stair": null,
    "stairwell": null,
    "furniture": [
-    { "key": "organ", "colourway": "walnut", "x": 0, "y": -3.82, "faces": "south", "frame": 4, "blocks": { "x0": -0.62, "x1": 0.62, "y0": -4.12, "y1": -3.52 } },
-    { "key": "stool", "colourway": "red", "x": 0, "y": -3.1, "faces": "south", "frame": 4, "blocks": { "x0": -0.17, "x1": 0.17, "y0": -3.27, "y1": -2.93 } },
+    { "key": "organ", "colourway": "walnut", "x": -2.6, "y": -3.82, "faces": "south", "frame": 4, "blocks": { "x0": -3.22, "x1": -1.98, "y0": -4.12, "y1": -3.52 } },
+    { "key": "stool", "colourway": "red", "x": -2.6, "y": -3.1, "faces": "south", "frame": 4, "blocks": { "x0": -2.77, "x1": -2.43, "y0": -3.27, "y1": -2.93 } },
     { "key": "plantStand", "colourway": "white", "x": -1.46, "y": -3.86, "faces": "south", "frame": 4, "blocks": { "x0": -1.91, "x1": -1.01, "y0": -4.11, "y1": -3.61 } },
     { "key": "curtains", "colourway": "rose", "x": -1.462, "y": -4.14, "faces": "south", "frame": 4 },
-    { "key": "pic_flowers", "colourway": "plain", "x": 0.3, "y": -4.14, "z": 0.12, "faces": "south", "frame": 4 },
-    { "key": "crochet", "colourway": "cream", "x": -0.32, "y": -4.14, "z": 0.38, "faces": "south", "frame": 4 },
-    { "key": "plantStand", "colourway": "green", "x": -2.6, "y": -3.86, "faces": "south", "frame": 4, "blocks": { "x0": -3.05, "x1": -2.15, "y0": -4.11, "y1": -3.61 } },
+    { "key": "pic_flowers", "colourway": "plain", "x": -2.3, "y": -4.14, "z": 0.12, "faces": "south", "frame": 4 },
+    { "key": "crochet", "colourway": "cream", "x": -2.9, "y": -4.14, "z": 0.38, "faces": "south", "frame": 4 },
+    { "key": "plantStand", "colourway": "green", "x": -3, "y": -2.2, "faces": "west", "frame": 6, "blocks": { "x0": -3.25, "x1": -2.75, "y0": -2.65, "y1": -1.75 } },
     { "key": "sofaCamel", "colourway": "rose", "x": -1.3, "y": -1.35, "faces": "south", "frame": 4, "blocks": { "x0": -2.25, "x1": -0.35, "y0": -1.77, "y1": -0.93 } },
     { "key": "rugBraided", "colourway": "warm", "x": -1.35, "y": -0.2, "faces": "south", "frame": 4 },
-    { "key": "parlourStove", "colourway": "iron", "x": -2.95, "y": -2.15, "faces": "west", "frame": 6, "blocks": { "x0": -3.23, "x1": -2.67, "y0": -2.45, "y1": -1.85 } },
+    { "key": "parlourStove", "colourway": "iron", "x": 0, "y": -3.86, "faces": "south", "frame": 4, "blocks": { "x0": -0.3, "x1": 0.3, "y0": -4.14, "y1": -3.58 } },
     { "key": "armchair", "colourway": "rose", "x": -2.7, "y": 0.15, "faces": "west", "frame": 6, "blocks": { "x0": -3.12, "x1": -2.28, "y0": -0.27, "y1": 0.57 } },
     { "key": "sideTable", "colourway": "walnut", "x": -2.62, "y": -1.35, "faces": "south", "frame": 4, "blocks": { "x0": -2.86, "x1": -2.38, "y0": -1.59, "y1": -1.11 } },
     { "key": "tableLamp", "colourway": "rose", "x": -2.62, "y": -1.35, "z": 0.58, "faces": "south", "frame": 4, "name": "parlour lamp" },
@@ -80,7 +80,7 @@
      { "of": "bedside lamp", "at": [ 3.02, 2.38, 0.88 ] }
     ],
     "seats": [
-     { "on": "stool", "at": [ 0, -3.1, 0.42 ], "faces": "south" },
+     { "on": "stool", "at": [ -2.6, -3.1, 0.42 ], "faces": "south" },
      { "on": "sofaCamel", "at": [ -0.85, -1.25, 0.44 ], "faces": "south" },
      { "on": "sofaCamel", "at": [ -1.75, -1.25, 0.44 ], "faces": "south" },
      { "on": "armchair", "at": [ -2.62, 0.15, 0.44 ], "faces": "west" },
@@ -96,7 +96,7 @@
      { "on": "basin", "stand": [ 1.22, -0.01 ] }
     ],
     "cook": [
-     { "on": "parlourStove", "stand": [ -2.35, -2.15 ] },
+     { "on": "parlourStove", "stand": [ 0, -3.26 ] },
      { "on": "cookStove", "stand": [ 2.37, -2.2 ] },
      { "on": "breadTable", "stand": [ 2.2, -1.89 ] }
     ],
@@ -109,7 +109,7 @@
    ],
    "festive": [
     { "key": "festiveTree", "colourway": "dressed", "x": -2.31, "y": 3.72, "faces": "south", "frame": 4, "blocks": { "x0": -2.73, "x1": -1.89, "y0": 3.3, "y1": 4.14 } },
-    { "key": "garlandWall", "colourway": "fir", "x": -2.45, "y": -4.13, "faces": "south", "frame": 4 }
+    { "key": "garlandWall", "colourway": "fir", "x": 0, "y": -4.13, "faces": "south", "frame": 4 }
    ]
   }
  }

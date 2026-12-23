@@ -30,15 +30,15 @@
    "baked": {
     "teal": {
      "sheet": "sheets/Home_sofaCamel_teal.png",
-     "cell": [ 64, 57 ],
-     "pivot": [ 32, 38 ],
-     "bytes": 116736
+     "cell": [ 64, 59 ],
+     "pivot": [ 32, 40 ],
+     "bytes": 120832
     },
     "rose": {
      "sheet": "sheets/Home_sofaCamel_rose.png",
-     "cell": [ 64, 57 ],
-     "pivot": [ 32, 38 ],
-     "bytes": 116736
+     "cell": [ 64, 59 ],
+     "pivot": [ 32, 40 ],
+     "bytes": 120832
     }
    },
    "notes": "The parlour sofa nobody puts their feet on."
@@ -1691,27 +1691,27 @@
    "baked": {
     "blue": {
      "sheet": "sheets/Home_wardrobe_blue.png",
-     "cell": [ 40, 70 ],
-     "pivot": [ 20, 58 ],
-     "bytes": 89600
+     "cell": [ 40, 71 ],
+     "pivot": [ 20, 59 ],
+     "bytes": 90880
     },
     "pine": {
      "sheet": "sheets/Home_wardrobe_pine.png",
-     "cell": [ 40, 70 ],
-     "pivot": [ 20, 58 ],
-     "bytes": 89600
+     "cell": [ 40, 71 ],
+     "pivot": [ 20, 59 ],
+     "bytes": 90880
     },
     "walnut": {
      "sheet": "sheets/Home_wardrobe_walnut.png",
-     "cell": [ 40, 70 ],
-     "pivot": [ 20, 58 ],
-     "bytes": 89600
+     "cell": [ 40, 71 ],
+     "pivot": [ 20, 59 ],
+     "bytes": 90880
     },
     "mirror": {
      "sheet": "sheets/Home_wardrobe_mirror.png",
-     "cell": [ 40, 70 ],
-     "pivot": [ 20, 58 ],
-     "bytes": 89600
+     "cell": [ 40, 71 ],
+     "pivot": [ 20, 59 ],
+     "bytes": 90880
     }
    },
    "notes": "Arched head and one deep drawer below, so it is not the tavern’s."
@@ -3896,5 +3896,5 @@
    }
   }
  },
- "bytes": 13539968
+ "bytes": 13553280
 }

@@ -61,13 +61,30 @@ Partitions are cut at 0.9 m with a pale cap, so the room behind is seen over the
 
 The cape's stair was drawn in the middle there; the director's rule moved it to the west wall.
 
+## Stoves and chimneys
+
+The house rig stands its chimney on the ridge: over the middle of the back wall in the houses that show a gable, toward the west end in the cape and
+the harbour gable.
+
+| home | the stove | |
+|---|---|---|
+| nurse's ell, sage cottage, cream saltbox, white gable, harbour gable | kitchen stove | within 0.1 to 0.6 m of the chimney's line: under it |
+| red saltbox | parlour stove | moved to the back wall, right under it. The kitchen stove cannot follow: a partition stands between |
+| island hall | hall stove | right under its pipe. The kitchen range cannot follow: the kitchen is at the other end |
+| teacher's cape | kitchen stove | **cannot**: the chimney is over the stair and the study, the kitchen is across the partition |
+| white farmhouse | kitchen stove | **cannot**: the chimney is over the hall |
+| Basil's gambrel | both stoves | **cannot**: the pipe comes out over the skiff |
+| school | schoolroom stove | **cannot**: the chimney is over the blackboard |
+| Aunt Ginny's | kitchen stove | **left**: her plan stays as it is |
+
+The second stoves in the front rooms of the ell, the cream saltbox and the harbour gable have no chimney of their own outside.
+
 ## What still reads wrong
 
-- **Tall pieces against a side wall are blank boxes**: a wardrobe or dresser seen from its end. The side walls are seen edge on, so nothing hangs there.
-- **A sofa or bed with its back to the camera** shows only its back (Dougie and René's sofa, Ginny's settee and beds, which had to stay).
 - **Every kitchen has the same sink, stove and cupboard**, because the appliance kit has one of each. Floors, curtains and tables tell them apart.
-- **Stoves do not stand under the chimneys** seen outside, except in the hall.
+- **A dresser, desk or press against a side wall** is still a plain box. Sofas and wardrobes have framed ends and backs; the side walls themselves are
+  seen edge on, so nothing hangs there.
+- **Some stoves do not stand under a chimney**: the table above.
 - **Behind a 0.9 m partition about a metre of floor is hidden.** Stove fronts and low chairs there lose their feet.
 - The nurse's cabinet hides part of her parlour. The post office's book press is seen from its end.
-- The runner on a stair seen head on reads as stripes before it reads as steps.
 - The sheds are small and plain; the ice house most of all.

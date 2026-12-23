@@ -85,7 +85,7 @@ House metres. The player's bed and Ginny's keep their ends and move 0.1 m at mos
 | the island hall | - | -4, -3.39 | sink -5, -3.36; basin -4.9, 0.06 | -6.02, -0.2; -6.02, 0.75 | 5 |
 | the school | - | -2.06, -1.95 | basin 2.15, 2.94 | 2.6, 3.1 | 11 |
 | the white gable | bedWoodDouble 2.1, 3.25 west (up); cot 0.1, 3.3 north (up); bedIronSingle -1.43, 3.5 west (up); bedIronSingle -2.72, 0.85 north (up) | -0.62, -3.11 | sink 1.436, -3.1; bath -2.4, -2.91; basin -2.45, -2.2 | -1.63, -2.72 | 12 |
-| the red saltbox | bedWoodDouble 2.2, 3.36 west | -2.35, -2.15; 2.37, -2.2 | sink 1.462, -3.21; bath 2.42, 0.29; basin 1.22, -0.01 | 2.92, 0.75 | 6 |
+| the red saltbox | bedWoodDouble 2.2, 3.36 west | 0, -3.26; 2.37, -2.2 | sink 1.462, -3.21; bath 2.42, 0.29; basin 1.22, -0.01 | 2.92, 0.75 | 6 |
 | the cream saltbox | bedIronDouble 2.12, 3.28 west (up); bedWoodSingle -2.12, 3.45 east (up) | 0.6, -3.11; -2.32, 2.1 | sink 1.5, -3.1; bath 2.38, 2.91; basin 1.82, 2.79; washstand 1.02, -0.9 (up) | 2.82, 2.48 | 8 |
 | the harbour gable | bunk 2.86, 2.7 west (up); bedIronSingle -1, 2.65 east (up) | 1.75, -2.24; -2.1, -1.75 | sink 2.753, -2.23; shower 3.45, 1.935; basin 3.14, 1.65 | 2.6, 2.78 | 12 |
 | the sage cottage | bunk -2.05, -3.36 west | 0.42, -2.91 | sink 1.386, -2.9; shower -2.66, 2.145; basin -2.5, 3.04 | -1.6, 3.42 | 4 |
