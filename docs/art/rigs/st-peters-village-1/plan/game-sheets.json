@@ -2213,6 +2213,20 @@
       "building": false,
       "footprintMetres": null,
       "litPixels": 0
+    },
+    {
+      "name": "Yard_garden_bare_d4",
+      "facing": 4,
+      "cellW": 130,
+      "cellH": 68,
+      "pivotUnity": [
+        0.5,
+        0.470588
+      ],
+      "gpuBytes": 44200,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
     }
   ]
 }

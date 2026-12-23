@@ -169,13 +169,13 @@ namespace HiddenHarbours.Tests.EditMode
             var d = Load();
             var ids = new[] { d.Plan.Id }.Concat(d.Lots.Select(x => x.Id)).Concat(d.Yards.Select(x => x.Id))
                 .Concat(d.Routes.Select(x => x.Id)).Concat(d.Commons.Select(x => x.Id)).Concat(d.Lights.Select(x => x.Id)).ToArray();
-            // One east post and eight new doorway lights belong to both lists.
-            Check(ids.Length == 70 && ids.Distinct().Count() == 70, 10, d.Plan.Id, "70 distinct Def ids");
+            // The east post, eight door lights and seventeen walk lanterns belong to both lists.
+            Check(ids.Length == 87 && ids.Distinct().Count() == 87, 10, d.Plan.Id, "87 distinct Def ids");
             // 120: the general store's yard chalk sign left the approach when the store got its own sign on the
             // building (prop.stp_vl_general_store_chalk_sign, retired; its id is not reused). 121: Basil's house on the
             // tavern street (2026-12-15), the seventh home, listed so the house list is whole.
-            Check(d.Plan.Pieces.Length == 130 && d.Plan.Pieces.Select(p => p.Id).Distinct().Count() == 130,
-                10, d.Plan.Id, "130 distinct package pieces");
+            Check(d.Plan.Pieces.Length == 147 && d.Plan.Pieces.Select(p => p.Id).Distinct().Count() == 147,
+                10, d.Plan.Id, "147 distinct package pieces");
             foreach (var id in ids.Concat(d.Plan.Pieces.Select(p => p.Id)))
                 Check(id != null && Regex.IsMatch(id, "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"), 10, id, "type.snake_case, no coordinate suffix");
         }

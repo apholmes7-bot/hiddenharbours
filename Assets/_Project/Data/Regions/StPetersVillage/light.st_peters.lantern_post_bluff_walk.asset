@@ -20,5 +20,6 @@ MonoBehaviour:
   Position: {x: -16.2, y: 26.6}
   Preset: "HungLantern"
   LitBy: "dusk, by Junior"
-  Reach: 3.6
+  Reach: 12
+  IntensityScale: 1.7
   CastsShadow: 1

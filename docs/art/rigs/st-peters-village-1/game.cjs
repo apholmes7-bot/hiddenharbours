@@ -48,5 +48,7 @@ for (const {art:a} of plan.things) {
   if (a.piece === 'kitchenGarden') bake({name:'Yard_'+a.o.crop+'_'+a.o.stage,
     kind:a.piece, garden:true, o:a.o, cells:8},4);
 }
+// A winter bed uses the same board edge and snow mask as the summer crop.
+bake({name:'Yard_garden_bare',kind:'kitchenGarden',garden:true,o:{crop:'potato',stage:'bare'},cells:8},4);
 fs.writeFileSync(path.join(__dirname,'plan/game-sheets.json'),JSON.stringify({sheets},null,2)+'\n');
 console.log(sheets.length,'sheets',sheets.reduce((n,s)=>n+s.gpuBytes,0),'bytes');

@@ -182,6 +182,23 @@ MonoBehaviour:
   - "light.st_peters_doorstep_lantern_teachers_cape"
   - "light.st_peters_doorstep_lantern_island_hall"
   - "light.st_peters_doorstep_lantern_basil_house"
+  - "light.st_peters_lantern_post_oars"
+  - "light.st_peters_lantern_post_trap"
+  - "light.st_peters_lantern_post_cart"
+  - "light.st_peters_lantern_post_pine"
+  - "light.st_peters_lantern_post_barrel"
+  - "light.st_peters_lantern_post_meadow"
+  - "light.st_peters_lantern_post_hollow"
+  - "light.st_peters_lantern_post_bend"
+  - "light.st_peters_lantern_post_wood"
+  - "light.st_peters_lantern_post_rise"
+  - "light.st_peters_lantern_post_loft"
+  - "light.st_peters_lantern_post_rail"
+  - "light.st_peters_lantern_post_green_crossing"
+  - "light.st_peters_lantern_post_east_walk"
+  - "light.st_peters_lantern_post_lane"
+  - "light.st_peters_lantern_post_tavern"
+  - "light.st_peters_lantern_post_garden"
   - "light.st_peters_lantern_post_square_e"
   - "light.st_peters.doorstep_lantern_school"
   - "light.st_peters.doorstep_lantern_general_store"
@@ -1417,7 +1434,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4},\"of\":\"building.stp_school\",\"art\":\"the house’s own: HouseIso’s camera-first portico (the live look) carries a lantern by its steps, faces tagged entry.lantern, lit by the house’s schedule (lightsOn: dusk to bedtime)\",\"drawnBy\":\"building.stp_school\",\"from\":\"the quick look’s placeholder (kind pending), given its art in the package\"}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":8},\"of\":\"building.stp_school\",\"art\":\"the house’s own: HouseIso’s camera-first portico (the live look) carries a lantern by its steps, faces tagged entry.lantern, lit by the house’s schedule (lightsOn: dusk to bedtime)\",\"drawnBy\":\"building.stp_school\",\"from\":\"the quick look’s placeholder (kind pending), given its art in the package\"}"
   - Id: "light.st_peters.doorstep_lantern_general_store"
     Kit: "pending"
     Piece: "doorstep lantern on a bracket"
@@ -1427,7 +1444,7 @@ MonoBehaviour:
     Pending: 1
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4},\"art\":\"pending: a kit ask\",\"ask\":{\"kit\":\"shopfront\",\"what\":\"a lantern on a bracket by the door (an emitter, lit dusk to bedtime by the household), as HouseIso’s portico has, for general_store\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10},\"art\":\"pending: a kit ask\",\"ask\":{\"kit\":\"shopfront\",\"what\":\"a lantern on a bracket by the door (an emitter, lit dusk to bedtime by the household), as HouseIso’s portico has, for general_store\"}}"
   - Id: "light.st_peters.doorstep_lantern_post_office"
     Kit: "pending"
     Piece: "doorstep lantern on a bracket"
@@ -1437,7 +1454,7 @@ MonoBehaviour:
     Pending: 1
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4},\"art\":\"pending: a kit ask\",\"ask\":{\"kit\":\"shopfront\",\"what\":\"a lantern on a bracket by the door (an emitter, lit dusk to bedtime by the household), as HouseIso’s portico has, for post_office\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10},\"art\":\"pending: a kit ask\",\"ask\":{\"kit\":\"shopfront\",\"what\":\"a lantern on a bracket by the door (an emitter, lit dusk to bedtime by the household), as HouseIso’s portico has, for post_office\"}}"
   - Id: "light.st_peters.doorstep_lantern_cream_saltbox"
     Kit: "houseIso"
     Piece: "entry.lantern"
@@ -1447,7 +1464,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4},\"of\":\"building.stp_cream_saltbox\",\"art\":\"the house’s own: HouseIso’s camera-first portico (the live look) carries a lantern by its steps, faces tagged entry.lantern, lit by the house’s schedule (lightsOn: dusk to bedtime)\",\"drawnBy\":\"building.stp_cream_saltbox\",\"from\":\"the quick look’s placeholder (kind pending), given its art in the package\"}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10},\"of\":\"building.stp_cream_saltbox\",\"art\":\"the house’s own: HouseIso’s camera-first portico (the live look) carries a lantern by its steps, faces tagged entry.lantern, lit by the house’s schedule (lightsOn: dusk to bedtime)\",\"drawnBy\":\"building.stp_cream_saltbox\",\"from\":\"the quick look’s placeholder (kind pending), given its art in the package\"}"
   - Id: "light.st_peters.doorstep_lantern_white_gable"
     Kit: "houseIso"
     Piece: "entry.lantern"
@@ -1457,7 +1474,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4},\"of\":\"building.stp_white_gable\",\"art\":\"the house’s own: HouseIso’s camera-first portico (the live look) carries a lantern by its steps, faces tagged entry.lantern, lit by the house’s schedule (lightsOn: dusk to bedtime)\",\"drawnBy\":\"building.stp_white_gable\",\"from\":\"the quick look’s placeholder (kind pending), given its art in the package\"}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10},\"of\":\"building.stp_white_gable\",\"art\":\"the house’s own: HouseIso’s camera-first portico (the live look) carries a lantern by its steps, faces tagged entry.lantern, lit by the house’s schedule (lightsOn: dusk to bedtime)\",\"drawnBy\":\"building.stp_white_gable\",\"from\":\"the quick look’s placeholder (kind pending), given its art in the package\"}"
   - Id: "light.st_peters.doorstep_lantern_red_saltbox"
     Kit: "houseIso"
     Piece: "entry.lantern"
@@ -1467,7 +1484,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4},\"of\":\"building.stp_red_saltbox\",\"art\":\"the house’s own: HouseIso’s camera-first portico (the live look) carries a lantern by its steps, faces tagged entry.lantern, lit by the house’s schedule (lightsOn: dusk to bedtime)\",\"drawnBy\":\"building.stp_red_saltbox\",\"from\":\"the quick look’s placeholder (kind pending), given its art in the package\"}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10},\"of\":\"building.stp_red_saltbox\",\"art\":\"the house’s own: HouseIso’s camera-first portico (the live look) carries a lantern by its steps, faces tagged entry.lantern, lit by the house’s schedule (lightsOn: dusk to bedtime)\",\"drawnBy\":\"building.stp_red_saltbox\",\"from\":\"the quick look’s placeholder (kind pending), given its art in the package\"}"
   - Id: "light.st_peters.doorstep_lantern_white_farmhouse"
     Kit: "houseIso"
     Piece: "entry.lantern"
@@ -1477,7 +1494,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4},\"of\":\"building.stp_white_farmhouse\",\"art\":\"the house’s own: HouseIso’s camera-first portico (the live look) carries a lantern by its steps, faces tagged entry.lantern, lit by the house’s schedule (lightsOn: dusk to bedtime)\",\"drawnBy\":\"building.stp_white_farmhouse\",\"from\":\"the quick look’s placeholder (kind pending), given its art in the package\"}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10},\"of\":\"building.stp_white_farmhouse\",\"art\":\"the house’s own: HouseIso’s camera-first portico (the live look) carries a lantern by its steps, faces tagged entry.lantern, lit by the house’s schedule (lightsOn: dusk to bedtime)\",\"drawnBy\":\"building.stp_white_farmhouse\",\"from\":\"the quick look’s placeholder (kind pending), given its art in the package\"}"
   - Id: "light.st_peters.doorstep_lantern_sage_cottage"
     Kit: "houseIso"
     Piece: "entry.lantern"
@@ -1487,7 +1504,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4},\"of\":\"building.stp_sage_cottage\",\"art\":\"the house’s own: HouseIso’s camera-first portico (the live look) carries a lantern by its steps, faces tagged entry.lantern, lit by the house’s schedule (lightsOn: dusk to bedtime)\",\"drawnBy\":\"building.stp_sage_cottage\",\"from\":\"the quick look’s placeholder (kind pending), given its art in the package\"}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10},\"of\":\"building.stp_sage_cottage\",\"art\":\"the house’s own: HouseIso’s camera-first portico (the live look) carries a lantern by its steps, faces tagged entry.lantern, lit by the house’s schedule (lightsOn: dusk to bedtime)\",\"drawnBy\":\"building.stp_sage_cottage\",\"from\":\"the quick look’s placeholder (kind pending), given its art in the package\"}"
   - Id: "light.st_peters.doorstep_lantern_harbour_gable"
     Kit: "houseIso"
     Piece: "entry.lantern"
@@ -1497,7 +1514,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4},\"of\":\"building.stp_harbour_gable\",\"art\":\"the house’s own: HouseIso’s camera-first portico (the live look) carries a lantern by its steps, faces tagged entry.lantern, lit by the house’s schedule (lightsOn: dusk to bedtime)\",\"drawnBy\":\"building.stp_harbour_gable\",\"from\":\"the quick look’s placeholder (kind pending), given its art in the package\"}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10},\"of\":\"building.stp_harbour_gable\",\"art\":\"the house’s own: HouseIso’s camera-first portico (the live look) carries a lantern by its steps, faces tagged entry.lantern, lit by the house’s schedule (lightsOn: dusk to bedtime)\",\"drawnBy\":\"building.stp_harbour_gable\",\"from\":\"the quick look’s placeholder (kind pending), given its art in the package\"}"
   - Id: "light.st_peters.lantern_post_green_walk"
     Kit: "wharfDecor"
     Piece: "lanternPost"
@@ -1507,7 +1524,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.6,\"when\":\"dusk\",\"whoLights\":\"lit at dusk by Marguerite, closing up (a routine block)\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":12,\"when\":\"dusk\",\"whoLights\":\"lit at dusk by Marguerite, closing up (a routine block)\"}}"
   - Id: "light.st_peters.lantern_post_green"
     Kit: "wharfDecor"
     Piece: "lanternPost"
@@ -1517,7 +1534,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.6,\"when\":\"dusk\",\"whoLights\":\"lit at dusk by whoever is last up from the slip\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":12,\"when\":\"dusk\",\"whoLights\":\"lit at dusk by whoever is last up from the slip\"}}"
   - Id: "light.st_peters.lantern_post_farm_walk"
     Kit: "wharfDecor"
     Piece: "lanternPost"
@@ -1527,7 +1544,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.6,\"when\":\"dusk\",\"whoLights\":\"lit at dusk by Eileen, home from the school\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":12,\"when\":\"dusk\",\"whoLights\":\"lit at dusk by Eileen, home from the school\"}}"
   - Id: "light.st_peters.lantern_post_barren_gap"
     Kit: "wharfDecor"
     Piece: "lanternPost"
@@ -1537,7 +1554,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.6,\"when\":\"dusk\",\"whoLights\":\"lit at dusk by the cannery hands at the cream saltbox\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":12,\"when\":\"dusk\",\"whoLights\":\"lit at dusk by the cannery hands at the cream saltbox\"}}"
   - Id: "light.st_peters.lantern_post_bluff_walk"
     Kit: "wharfDecor"
     Piece: "lanternPost"
@@ -1547,7 +1564,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.6,\"when\":\"dusk\",\"whoLights\":\"lit at dusk by Junior on his way home\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":12,\"when\":\"dusk\",\"whoLights\":\"lit at dusk by Junior on his way home\"}}"
   - Id: "light.st_peters.fire_pit_square"
     Kit: "yardIso"
     Piece: "firePit"
@@ -1557,7 +1574,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":5.4,\"when\":\"a hall night or a warm evening\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":8,\"when\":\"a hall night or a warm evening\"}}"
   - Id: "light.st_peters.battery_shed_light_sage_cottage"
     Kit: "pending"
     Piece: "battery shed worklight"
@@ -1568,6 +1585,176 @@ MonoBehaviour:
     OptionsJson: "{}"
     CasterAnchors: []
     MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":5.2},\"art\":\"pending: a kit ask\",\"ask\":{\"kit\":\"yardIso or wharfDecor\",\"what\":\"a battery work light on the shed’s door post, a caged bulb on a bracket with a box battery under it (an emitter, lit on a gear night only), for the sage cottage’s shed\"}}"
+  - Id: "light.st_peters_lantern_post_oars"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 10.4, y: 29.9}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":8,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_trap"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 29, y: 4.3}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":11,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_cart"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 42, y: 2.4}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":13,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_pine"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 55, y: 1.2}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":13,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_barrel"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 68, y: 0.3}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":13,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_meadow"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 81, y: -0.5}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":13,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_hollow"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 94, y: -1.3}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":13,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_bend"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 107, y: 0.1}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":13,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_wood"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 120, y: 1.8}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":13,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_rise"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 133, y: 3.5}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":13,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_loft"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 146, y: 4.7}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":13,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_rail"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 168, y: 3.25}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":13,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_green_crossing"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: -8.5, y: 19.3}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_east_walk"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 16.1, y: 24}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":13,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_lane"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: 30, y: 9.6}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":13,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_tavern"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: -10, y: 2}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":13,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+  - Id: "light.st_peters_lantern_post_garden"
+    Kit: "wharfDecor"
+    Piece: "lanternPost"
+    Position: {x: -16, y: 15.5}
+    Z: 6
+    Dir: 4
+    Pending: 0
+    OptionsJson: "{}"
+    CasterAnchors: []
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
   - Id: "light.st_peters_lantern_post_square_e"
     Kit: "wharfDecor"
     Piece: "lanternPost"
@@ -1577,7 +1764,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.6,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
   - Id: "light.st_peters_doorstep_lantern_basil_house"
     Kit: "houseIso"
     Piece: "entry.lantern"
@@ -1587,7 +1774,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
   - Id: "light.st_peters_doorstep_lantern_island_hall"
     Kit: "houseIso"
     Piece: "entry.lantern"
@@ -1597,7 +1784,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
   - Id: "light.st_peters_doorstep_lantern_teachers_cape"
     Kit: "houseIso"
     Piece: "entry.lantern"
@@ -1607,7 +1794,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
   - Id: "light.st_peters_doorstep_lantern_nurses_ell"
     Kit: "houseIso"
     Piece: "entry.lantern"
@@ -1617,7 +1804,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":15,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
   - Id: "light.st_peters_doorstep_lantern_root_cellar"
     Kit: "houseIso"
     Piece: "entry.lantern"
@@ -1627,7 +1814,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
   - Id: "light.st_peters_doorstep_lantern_fuel_shed"
     Kit: "houseIso"
     Piece: "entry.lantern"
@@ -1637,7 +1824,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":15,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
   - Id: "light.st_peters_doorstep_lantern_ice_house"
     Kit: "houseIso"
     Piece: "entry.lantern"
@@ -1647,7 +1834,7 @@ MonoBehaviour:
     Pending: 0
     OptionsJson: "{}"
     CasterAnchors: []
-    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
+    MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":10,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
   - Id: "light.st_peters_doorstep_lantern_fog_bell"
     Kit: "houseIso"
     Piece: "entry.lantern"

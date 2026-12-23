@@ -20,5 +20,6 @@ MonoBehaviour:
   Position: {x: -23.1, y: 6.178}
   Preset: "HungLantern"
   LitBy: "dusk to bedtime, by the household"
-  Reach: 3.4
+  Reach: 10
+  IntensityScale: 1
   CastsShadow: 1

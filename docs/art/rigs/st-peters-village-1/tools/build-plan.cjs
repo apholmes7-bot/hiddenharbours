@@ -92,7 +92,7 @@ P.lights.push({ id: 'hearth_fire', kind: 'fire', at: [5.6, 13.6], lit: 'a hall n
 P.clusters = []; const cluster = (id, name, at, parts, why) => { P.clusters.push({ id, name, at, parts, why }); parts.forEach((q, i) => put('cluster:' + id, id + '_' + (i + 1), q[0], [r3(at[0] + q[1]), r3(at[1] + q[2])], q[3] ? { sortY: r3(at[1] + q[2] + q[3]) } : {})); };
 const YR = (n, o, cell) => ({ yard: n, o: o || {}, cell: cell == null ? 4 : cell }), IY = (o) => ({ piece: 'kitchenGarden', o });
 const GP = 'Assets/_Project/Art/Sprites/StPeters/Yards/IslandYard_';
-cluster('chopping_basil', 'a chopping corner', [-28.3, 6.4], [[pc('woodRow'), 0.4, 0.6], [pc('choppingBlock'), -0.55, -0.3], [pc('splitHeap'), 0.55, -0.55]], 'Basil’s stove burns wood; it is the only fire he has');
+cluster('chopping_basil', 'a chopping corner', [-32.2, 4.05], [[pc('woodRow'), 0, 0]], 'Basil’s stove burns wood; it is the only fire he has');
 cluster('flowers_rose', 'a flower corner', [28.0, 13.5], [[pc('flowerBorder'), 0.0, 0.7], [YR('hydrangea'), 1.0, -0.2], [YR('trellisVine'), -0.9, 1.0], [gm(WD + 'wheelbarrow', '_5'), -0.7, -0.35]], 'Rose keeps the island’s best garden, and everybody passes it');
 cluster('wash_farm', 'a wash corner', [45.4, 18.6], [[pc('washPulley'), -0.3, 1.0], [pc('washTub'), -1.2, -0.2], [pc('buckets'), 0.2, -0.5], [pc('basket', { crop: 'linen' }), 1.1, -0.2]], 'the farmhouse washes for four, in sight of the lane');
 cluster('wash_harbour', 'a wash corner', [-10.6, 44.2], [[pc('washTub'), 0.2, 0.5], [pc('buckets'), -0.8, 0.1], [pc('stool'), 1.2, 0.0]], 'two men and one tub, in the lee of the house');
@@ -105,7 +105,7 @@ cluster('potting', 'a potting corner', [-15.1, 17.6], [[pc('pottingBench'), 0, 0
 cluster('children_gable', 'a children’s corner', [50.4, 31.2], [[YR('sandbox'), 0, 0], [YR('doghouse'), -1.2, 1.6], [pc('stool'), 1.0, 0.4]], 'Lucie and Sam Landry, in sight of the kitchen window');
 cluster('hens_flakes', 'a hen corner', [45.6, 38.6], [[{ game: GP + 'henHouse.png', cell: null }, -0.95, 0.48], [{ game: GP + 'henRunBack.png', cell: null }, 0, 0, 0.75], [{ game: GP + 'henRunFront.png', cell: null }, 0, 0, -0.77], [pc('basket'), 1.0, -1.2]], 'the Gillises keep the hens and sell the eggs to the store');
 cluster('gate_nurse', 'a gate corner', [63.0, 28.5], [[YR('mailbox'), 0.9, -0.4], [YR('roseBush'), -0.1, 0.3], [gm(WD + 'bench', '_4'), -1.6, 0.5]], 'somewhere to wait for the nurse');
-cluster('drums', 'a drum corner', [183.6, 4.6], [[pc('drumRack'), 0, 0], [gm(WD + 'jerryCans', '_4'), 1.6, -0.2], [gm(WD + 'handTruck', '_4'), -1.6, 0.3]], 'beside the fuel shed, a roll from the wharf');
+cluster('drums', 'a drum corner', [184.95, 4.5], [[pc('drumRack'), 0, 0], [gm(WD + 'jerryCans', '_4'), 1.55, -0.2], [gm(WD + 'handTruck', '_4'), -1.4, -0.1]], 'beside the fuel shed, a roll from the wharf');
 cluster('porch_teacher', 'a dooryard corner', [38.9, 40.8], [[YR('adirondack'), -0.7, 0.0], [gm(WD + 'bicycle', '_4'), 0.6, 0.75], [YR('birdbath'), -4.7, -0.7]], 'the teacher’s bicycle, and a chair to read in')
 ;
 

@@ -20,5 +20,6 @@ MonoBehaviour:
   Position: {x: 42.42, y: 30.085}
   Preset: "HungLantern"
   LitBy: "dusk, by the cannery hands"
-  Reach: 3.6
-  CastsShadow: 1
+  Reach: 12
+  IntensityScale: 1.7
+  CastsShadow: 0

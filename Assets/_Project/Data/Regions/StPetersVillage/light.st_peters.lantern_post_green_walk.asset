@@ -20,5 +20,6 @@ MonoBehaviour:
   Position: {x: -0.3, y: 26.55}
   Preset: "HungLantern"
   LitBy: "dusk, by Marguerite, closing up"
-  Reach: 3.6
-  CastsShadow: 1
+  Reach: 12
+  IntensityScale: 1
+  CastsShadow: 0

@@ -18,7 +18,8 @@ MonoBehaviour:
   RouteId: ""
   KitPiece: "firePit"
   Position: {x: 5.6, y: 13.6}
-  Preset: "WindowGlow"
+  Preset: "Lantern"
   LitBy: "a hall night or a warm evening"
-  Reach: 3.4
+  Reach: 8
+  IntensityScale: 1.3
   CastsShadow: 1

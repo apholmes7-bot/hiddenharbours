@@ -2040,30 +2040,8 @@
     "piece": "woodRow"
    },
    "at": [
-    -27.9,
-    7
-   ]
-  },
-  {
-   "id": "chopping_basil_2",
-   "group": "cluster:chopping_basil",
-   "art": {
-    "piece": "choppingBlock"
-   },
-   "at": [
-    -28.85,
-    6.1
-   ]
-  },
-  {
-   "id": "chopping_basil_3",
-   "group": "cluster:chopping_basil",
-   "art": {
-    "piece": "splitHeap"
-   },
-   "at": [
-    -27.75,
-    5.85
+    -32.2,
+    4.05
    ]
   },
   {
@@ -2575,8 +2553,8 @@
     "piece": "drumRack"
    },
    "at": [
-    183.6,
-    4.6
+    184.95,
+    4.5
    ]
   },
   {
@@ -2587,8 +2565,8 @@
     "cell": "_4"
    },
    "at": [
-    185.2,
-    4.4
+    186.5,
+    4.3
    ]
   },
   {
@@ -2599,8 +2577,8 @@
     "cell": "_4"
    },
    "at": [
-    182,
-    4.9
+    183.55,
+    4.4
    ]
   },
   {
@@ -3611,30 +3589,16 @@
    "id": "chopping_basil",
    "name": "a chopping corner",
    "at": [
-    -28.3,
-    6.4
+    -32.2,
+    4.05
    ],
    "parts": [
     [
      {
       "piece": "woodRow"
      },
-     0.4,
-     0.6
-    ],
-    [
-     {
-      "piece": "choppingBlock"
-     },
-     -0.55,
-     -0.3
-    ],
-    [
-     {
-      "piece": "splitHeap"
-     },
-     0.55,
-     -0.55
+     0,
+     0
     ]
    ],
    "why": "Basil’s stove burns wood; it is the only fire he has"
@@ -4109,8 +4073,8 @@
    "id": "drums",
    "name": "a drum corner",
    "at": [
-    183.6,
-    4.6
+    184.95,
+    4.5
    ],
    "parts": [
     [
@@ -4125,7 +4089,7 @@
       "game": "Assets/_Project/Art/Sprites/Wharf/Decor/jerryCans.png",
       "cell": "_4"
      },
-     1.6,
+     1.55,
      -0.2
     ],
     [
@@ -4133,8 +4097,8 @@
       "game": "Assets/_Project/Art/Sprites/Wharf/Decor/handTruck.png",
       "cell": "_4"
      },
-     -1.6,
-     0.3
+     -1.4,
+     -0.1
     ]
    ],
    "why": "beside the fuel shed, a roll from the wharf"

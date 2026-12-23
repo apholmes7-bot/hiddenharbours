@@ -32,6 +32,10 @@ namespace HiddenHarbours.App.Editor
             : id == "light.st_peters.doorstep_lantern_post_office" ? PostOfficeGlassHeight
             : HouseGlassHeight;
 
+        // Bloom on the bright central tongue in hearthRing (0.16 m on either side).
+        public static float FittingWidth(string piece) => piece == LampPosts.LanternPost
+            ? LampPosts.LanternPostFittingWidthMetres : piece == "firePit" ? .32f : 0f;
+
         public static Vector2 PostSpriteOffset => new Vector2(0,-.31f * IsoGround.GroundDepthScale);
         public static float BloomLift(string id,string piece) => FittingHeight(id,piece) * IsoGround.HeightScale;
 
@@ -41,16 +45,17 @@ namespace HiddenHarbours.App.Editor
             if (float.IsNaN(def.Reach) || float.IsInfinity(def.Reach) || def.Reach <= 0f)
                 throw new InvalidOperationException("Invalid village light reach: " + def.Id);
             LightPresets.Kind kind = Preset(def.Preset);
-            bool post = def.KitPiece == LampPosts.LanternPost;
-            float width = post ? LampPosts.LanternPostFittingWidthMetres : 0f;
+            float width = FittingWidth(def.KitPiece);
             var light = go.AddComponent<SceneLight>();
             LightPresets.ApplyFitting(light, kind, width);
+            light.Intensity *= def.IntensityScale;
             light.ReachMetres = def.Reach;
             light.CastsShadows = def.CastsShadow;
             light.LampHeightMeters = FittingHeight(def.Id, def.KitPiece);
             light.BloomLiftMetres = BloomLift(def.Id, def.KitPiece);
             var preset = go.AddComponent<PreconfiguredLight>();
             preset.Preset = kind;
+            preset.IntensityScale = def.IntensityScale;
             preset.FittingWidthMetres = width;
             preset.ReachOverrideMetres = def.Reach;
         }

@@ -1,5 +1,6 @@
 [
   { "id": "tree_10", "at": [-4.6, 35.2], "why": "Keep three metres from the store and leave the bluff path clear." },
   { "id": "tree_12", "at": [29.4, 42.25], "why": "Leave three metres behind the teacher's cape." },
-  { "id": "tree_13", "at": [-14.65, 40.1], "why": "Keep three metres from both the school and the sage cottage." }
+  { "id": "tree_13", "at": [-14.65, 40.1], "why": "Keep three metres from both the school and the sage cottage." },
+  { "id": "cellar_spruce", "name": "RedSpruce_2", "from": [48.877525, 8.115218], "at": [47.3, 4.9], "why": "Move the crown west of the cellar walk, below the lane." }
 ]

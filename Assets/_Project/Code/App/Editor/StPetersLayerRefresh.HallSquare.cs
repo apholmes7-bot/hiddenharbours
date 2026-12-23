@@ -86,6 +86,7 @@ namespace HiddenHarbours.App.Editor
             scene = berth.Seal(scene).Apply(scene);
             foreach (var patch in MoveVillageBuildings(scene, ReadVillageMoves(true), true))
                 scene = patch.Apply(scene);
+            scene = VillageYardBoundaries(scene, ReadVillageYards(), new EditorVillageBoundaryAssets()).Apply(scene);
             scene = HomesteadYardBoundaries(scene, ReadHomesteadYards(), new EditorVillageBoundaryAssets()).Apply(scene);
             var data = StPetersVillageYards.Read<VillagePlanDef>("village_plan.st_peters");
             scene = VillageLights(scene, data.LightIds.Select(StPetersVillageYards.Read<LightPostDef>).ToArray(),
@@ -102,6 +103,7 @@ namespace HiddenHarbours.App.Editor
             scene = bellPatch.Seal(scene).Apply(scene);
             foreach (var patch in VillageDressing(scene, StPetersVillageDressing.ReadPlan(), new EditorVillageDressingAssets()))
                 scene = patch.Apply(scene);
+            scene = CellarSpruce(scene);
             scene = StandSquare(scene, plan).Apply(scene);
             scene = VillageInhabitants(scene, new Dictionary<string, Vector2> {
                 ["RoseMacIsaac"] = HallSquarePlan.At(HallSquarePlan.Stations.Single(station =>
@@ -109,6 +111,26 @@ namespace HiddenHarbours.App.Editor
             }).Apply(scene);
             scene = SquareRoutes(scene).Apply(scene);
             return PlanFamiliesVillagers(scene, new EditorTavernKeeperAssets()).Apply(scene);
+        }
+
+        // This is a planted IslandWoods tree, outside the square's generated subtree.
+        // Accept only the surveyed site and the fitted site so a later woods pass is visible.
+        static SceneYaml CellarSpruce(SceneYaml scene)
+        {
+            var row = KeySceneImport.Json.Parse(File.ReadAllText(HallSquareSheets.Source +
+                "ground-fit.json"), "Tree setbacks").Items.Single(t => t.Get("id").Text == "cellar_spruce");
+            var old = Point(row.Get("from"));
+            var at = HallSquarePlan.At(row);
+            var woods = scene.TransformOf(scene.RootNamed("IslandWoods"));
+            var tree = woods.FieldRefs("m_Children").Select(scene.Get)
+                .Where(t => !t.Stripped && scene.Get(t.FieldRef("m_GameObject")).Field("m_Name") == row.Get("name").Text)
+                .Single(t => {
+                    Vector2 p = ParseVec3(t.Field("m_LocalPosition"));
+                    return Vector2.Distance(p,old) < .001f || Vector2.Distance(p,at) < .001f;
+                });
+            var patch = new LayerPatch("CellarSpruce","IslandWoods",woods.FieldRef("m_GameObject"));
+            patch.Edit(tree,SetField(tree.Text,"m_LocalPosition",Vec3Yaml(at.x,at.y,0)), "Clear the cellar door");
+            return patch.Seal(scene).Apply(scene);
         }
 
         static LayerPatch StandSquare(SceneYaml scene, HallSquarePlan plan)
@@ -203,13 +225,14 @@ namespace HiddenHarbours.App.Editor
                     "  _minOrder: " + Int(SortingBands.DecorFloor), "  _maxOrder: " + Int(SortingBands.DecorCeiling),
                     "  _pivotYOffset: " + F(sortY-at.y)
                 }), key, "YSortSprite"));
-                if (key == "hearth" || key == "long_table" || sprite.name.Contains("_summer_d4"))
+                bool crop = sprite.name is "Yard_potato_grown_d4" or "Yard_carrot_grown_d4" or "Yard_cabbage_ready_d4";
+                if (crop || key == "hearth" || key == "long_table" || sprite.name.Contains("_summer_d4"))
                 {
                     long cycle = Next(key,"VillageSeasonSprite");
                     parts.Add(cycle);
                     var fields = new List<string>{"  _season:"};
                     foreach (string season in new[] {"spring","summer","fall","winter"})
-                        fields.Add("  - " + Asset(HallSquarePlan.Load(sprite.name.Replace("_summer_", "_" + season + "_"))).Yaml);
+                        fields.Add("  - " + Asset(HallSquarePlan.Load(crop && season == "winter" ? "Yard_garden_bare_d4" : sprite.name.Replace("_summer_", "_" + season + "_"))).Yaml);
                     string evening = key == "hearth" ? "Yard_hearthRing_burning_d4" : key == "long_table" ? "Yard_longTable_set_d4" : null;
                     fields.Add("  _evening: " + (evening == null ? "{fileID: 0}" : Asset(HallSquarePlan.Load(evening)).Yaml));
                     fields.Add("  _summerFire: " + (key == "hearth" ? "1" : "0"));

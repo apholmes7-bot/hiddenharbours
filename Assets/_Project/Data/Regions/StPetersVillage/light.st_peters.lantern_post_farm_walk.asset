@@ -20,5 +20,6 @@ MonoBehaviour:
   Position: {x: 32.6, y: 26.5}
   Preset: "HungLantern"
   LitBy: "dusk, by Eileen, home from the school"
-  Reach: 3.6
-  CastsShadow: 1
+  Reach: 12
+  IntensityScale: 1
+  CastsShadow: 0

@@ -118,6 +118,12 @@ namespace HiddenHarbours.Art
             set { _fittingWidthMetres = Mathf.Max(0f, value); ConfigureLight(); }
         }
 
+        public float IntensityScale
+        {
+            get => _intensityScale;
+            set { _intensityScale = Mathf.Max(0f, value); ConfigureLight(); }
+        }
+
         private void Awake()
         {
             _light = GetComponent<SceneLight>();

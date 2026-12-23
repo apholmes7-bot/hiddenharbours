@@ -20,5 +20,6 @@ MonoBehaviour:
   Position: {x: 4.4, y: 8.15}
   Preset: "HungLantern"
   LitBy: "dusk, by whoever is last up from the slip"
-  Reach: 3.6
+  Reach: 12
+  IntensityScale: 1
   CastsShadow: 1

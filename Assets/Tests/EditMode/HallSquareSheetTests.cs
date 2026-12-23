@@ -30,7 +30,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void BakedCells_KeepTheirPivotsAndMatchingMaps()
         {
             var rows = HallSquareSheets.Read();
-            Assert.AreEqual(81, rows.Length, "One sheet per used facing, including state and season variants");
+            Assert.AreEqual(82, rows.Length, "One sheet per used facing, including the shared bare winter crop bed");
             Assert.AreEqual(rows.Length, rows.Select(r => r.name).Distinct().Count());
             Assert.LessOrEqual(rows.Sum(r => r.gpuBytes), 22 * 1024 * 1024);
             foreach (var row in rows)
