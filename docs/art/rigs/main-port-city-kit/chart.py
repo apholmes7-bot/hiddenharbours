@@ -1,8 +1,11 @@
-"""North-up layout, authored in local metres, independent of the game camera."""
-import math
+"""North-up region plan, 1,280 × 720 m, one map pixel to the metre. The waterfront on it is read from scene/plan-port.cjs, so it is
+the one the pictures show; the shores, rivers and streets behind it are authored here in local metres."""
+import sys
 from random import Random
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
+sys.path.insert(0, str(Path(__file__).parent / 'scene'))
+import port_map as M
 
 OUT = Path(__file__).parent / 'proofs'
 FONTS = Path('/usr/share/fonts/truetype/dejavu')
@@ -14,34 +17,24 @@ ink, cream, paper, slate = '#19262b', '#dedfd4', '#cfc3a2', '#394f5a'
 sea, shelf, channel = '#516566', '#687d79', '#293e48'
 grass, trees, field, street = '#849071', '#4f5a47', '#9fab89', '#bfbfb2'
 brick, stone, roof, gold = '#a05741', '#a09776', '#61686c', '#dcb94f'
-size = (960,720)
+size = (1280,720)
+P = M.plan(); PX,PY = 220,262          # where the drawn waterfront's own corner lies in the region
 chart = Image.new('RGB',size,sea)
 d = ImageDraw.Draw(chart)
 rng = Random(91)
-city = [(208,-10),(692,-10),(680,39),(704,78),(690,126),(719,175),(712,220),(698,257),(687,301),(668,336),(637,360),(610,378),(580,399),(543,416),(518,429),(482,435),(455,451),(425,450),(402,438),(379,445),(351,456),(324,451),(295,467),(267,494),(239,506),(212,497),(197,477),(203,447),(216,414),(218,386),(212,360),(224,326),(216,297),(200,262),(205,227),(191,194),(178,143),(188,96),(211,60)]
-west = [(-1,-1),(123,-1),(116,67),(91,98),(83,133),(102,168),(108,202),(115,233),(98,269),(111,300),(119,333),(110,372),(132,409),(128,448),(143,493),(113,540),(103,563),(140,590),(181,606),(199,633),(224,651),(253,663),(286,684),(343,685),(372,697),(380,720),(-1,721)]
-east = [(847,-1),(834,52),(861,91),(847,119),(873,163),(858,218),(831,266),(826,302),(793,344),(776,380),(750,422),(767,454),(800,481),(830,496),(835,531),(811,564),(803,592),(776,627),(754,659),(708,682),(690,720),(961,721),(961,-1)]
-# West River cuts the western land into a north bank and the Rocky Point peninsula.
-west = west[:14] + [(116,475),(91,488),(51,485),(20,474),(-1,470)]
-rocky = [(-1,553),(34,541),(75,546),(112,557),(146,557),(167,546),
-         (187,548),(197,563),(189,577),(205,588),(248,590),(277,604),
-         (302,625),(331,627),(360,637),(386,648),(403,659),(381,669),
-         (350,672),(324,688),(309,720),(-1,721)]
+front = [(x+PX,y+PY) for x,y in M.land(P)]          # the drawn quays, Battery Wood and the mole, from the east end round to the west
+city = [(196,60),(211,30),(208,-10),(1012,-10),(1000,39),(1024,78),(1010,126),(1039,175),(1034,220),(1026,257),(1016,290),(996,318),(980,336)]+front+[
+        (206,519),(196,507),(200,488),(190,470),(186,446),(194,424),(188,400),(196,378),(190,352),(200,330),(194,306),(206,284),(200,262),(205,227),(191,194),(178,143),(188,96)]
+west = [(-1,-1),(123,-1),(116,67),(91,98),(83,133),(102,168),(108,202),(115,233),(98,269),(111,300),(113,333),(104,372),(118,409),(112,448),(116,475),(91,488),(51,485),(20,474),(-1,470)]
+east = [(x+320,y) for x,y in [(847,-1),(834,52),(861,91),(847,119),(873,163),(858,218),(831,266),(826,302),(793,344),(776,380),(750,422),(767,454),(800,481),(830,496),(835,531),(811,564),(803,592),(776,627),(754,659),(708,682),(690,720)]]+[(1281,721),(1281,-1)]
+# Rocky Point runs further east than it did, so the mouth stays sheltered in the wider region.
+rocky = [(-1,553),(34,541),(75,546),(112,557),(146,557),(167,556),(187,560),(197,573),(189,587),(210,598),(286,600),(338,610),(390,627),(446,631),(503,639),(552,650),(589,661),(560,671),(500,674),(448,690),(414,720),(-1,721)]
 for coast in [city,west,rocky,east]:
     d.line(coast+[coast[0]],fill=shelf,width=28,joint='curve')
+m = M.Map(d,PX,PY,1)
 # Dredged approaches and a clear turning circle, all physical widths in plan metres.
-d.line([(513,730),(527,648),(549,570),(613,496),(651,439)],fill=channel,width=76,joint='curve')
-d.ellipse((457,491,677,711),fill=channel)
-d.line([(552,574),(504,495),(480,465)],fill=slate,width=52,joint='curve')
-d.line([(577,558),(563,470),(565,426)],fill=slate,width=48)
-d.line([(511,513),(431,475)],fill=sea,width=36)
-d.polygon([(593,536),(605,484),(607,357),(676,334),(682,476),(635,521)],fill=channel)
-d.polygon([(478,514),(461,473),(464,426),(516,414),(525,466),(536,490)],fill=slate)
-d.polygon([(539,504),(538,397),(582,379),(588,484),(567,519)],fill=slate)
-# Keep the tanker swing clear where the working and yacht fairways join it.
-d.ellipse((457,491,677,711),fill=channel)
-d.polygon([(315,447),(370,437),(370,474),(320,474)],fill=shelf)
-d.polygon([(386,432),(455,428),(457,497),(385,494)],fill='#4e656e')
+d.line([(664,730),(672,664),(690,600),(704,508)],fill=channel,width=76,joint='curve')
+m.water()
 for poly in (west,rocky,east,city):
     d.polygon(poly,fill=grass)
     d.line(poly+[poly[0]],fill=paper,width=3,joint='curve')
@@ -49,155 +42,100 @@ for poly in (west,rocky,east,city):
 land_mask=Image.new('1',size)
 for poly in (west,rocky,east):ImageDraw.Draw(land_mask).polygon(poly,fill=1)
 unplanted=chart.copy()
-for x,y in [(25,90),(57,220),(40,340),(28,460),(34,580),(916,95),(891,394),(918,524),(852,646)]:
+for x,y in [(25,90),(57,220),(40,340),(28,460),(34,580),(110,600),(1236,95),(1211,394),(1238,524),(1172,646)]:
     d.polygon([(x-34,y+10),(x+5,y-23),(x+42,y+10),(x+1,y+43)],fill=field)
     for i in range(3): d.line((x-18+i*8,y+21+i*5,x+12+i*8,y-5+i*6),fill=grass,width=2)
 chart=Image.composite(chart,unplanted,land_mask);d=ImageDraw.Draw(chart)
 d.line([(25,-5),(46,137),(51,258),(64,396),(75,481)],fill=street,width=6)
-d.line([(-2,640),(89,624),(187,625),(240,624),(323,649),(390,657)],fill=street,width=5)
-d.ellipse((387,652,397,662),fill=cream)
-d.rectangle((390,652,395,657),fill=brick)
-d.line([(920,-5),(901,131),(878,213),(908,329),(871,447),(891,561),(804,719)],fill=street,width=7)
+d.line([(-2,640),(89,630),(187,640),(280,640),(420,655),(574,661)],fill=street,width=5)
+d.ellipse((570,656,580,666),fill=cream)
+d.rectangle((573,656,578,661),fill=brick)
+d.line([(1240,-5),(1221,131),(1198,213),(1228,329),(1191,447),(1211,561),(1124,719)],fill=street,width=7)
 for i in range(20):
-    x=rng.randrange(870,948);y=rng.randrange(150,294)
+    x=rng.randrange(1190,1268);y=rng.randrange(150,294)
     d.rectangle((x,y,x+8,y+5),fill=rng.choice([roof,brick,stone]))
-# Draw urban parcels on a separate layer clipped to the peninsula.
-base=chart.copy()
-urban=ImageDraw.Draw(base)
-def xy(u,v):
-    return round(472+u),round(235+v)
-def block(u,v,w,h,fill):
-    urban.polygon([xy(u,v),xy(u+w,v),xy(u+w,v+h),xy(u,v+h)],fill=fill)
-# Regular survey blocks at the core. Tree lots and service yards occupy whole blocks
-# towards the edge. Footprints describe land use at chart scale.
-roadblocks=[]
-for u in range(-520,521,52):
-    for v in range(-540,541,60):
-        x,y=xy(u+26,v+30)
-        block(u,v,47,54,field)
-        if 0<x<960 and 0<y<500:roadblocks.append((u,v,x,y))
-    urban.line([xy(u-3,-650),xy(u-3,650)],fill=street,width=5)
-for v in range(-540,541,60):
-    urban.line([xy(-640,v-3),xy(640,v-3)],fill=street,width=5)
-urban.line([xy(-3,-540),xy(-3,560)],fill=paper,width=9)
-for u,v,x,y in roadblocks:
-    if (435<x<520 and 186<y<261) or (382<x<458 and 376<y<430):continue
-    if y>290 and x>530:
-        block(u+3,v+5,34,21,roof);block(u+4,v+6,31,4,stone)
-        for j in range(3):block(u+6+j*11,v+38,8,4,[brick,roof,stone][j])
-    elif 293<x<571 and 225<y<415:
-        for j in range(3):
-            wid=[12,13,14][j];depth=[17,14,18][j];c=[brick,roof,stone][(j+int(x))%3]
-            block(u+3+j*14,v+3,wid,depth,c)
-            block(u+3+j*14,v+2,wid,2,paper)
-        block(u+5,v+35,23,13,roof)
-    elif rng.random()<.73:
-        for du,dv in [(5,6),(27,32)]:
-            bw,bh=rng.randrange(11,16),rng.randrange(10,15)
-            block(u+du,v+dv,bw,bh,rng.choice([brick,stone,roof,'#7e7768']))
-            urban.line((xy(u+du,v+dv+bh/2),xy(u+du+bw,v+dv+bh/2)),fill=paper,width=1)
-        for du,dv in [(34,9),(12,40),(23,29)]:
-            xx,yy=xy(u+du,v+dv)
-            urban.ellipse((xx-4,yy-4,xx+4,yy+4),fill=trees)
-    else:
-        block(u+7,v+9,26,21,stone)
-        block(u+10,v+12,19,4,paper)
-        for du,dv in [(8,38),(29,44)]:
-            xx,yy=xy(u+du,v+dv);urban.ellipse((xx-5,yy-5,xx+5,yy+5),fill=grass)
-mask=Image.new('1',size); ImageDraw.Draw(mask).polygon(city,fill=1)
-chart.paste(base,(0,0),mask); d=ImageDraw.Draw(chart)
-# Public green, battery wood, park road, paved cargo yards and covered walks.
-park=[(218,380),(250,357),(274,374),(284,407),(311,453),(292,465),(264,491),(239,502),(216,493),(201,475)]
-d.polygon(park,fill=trees)
-d.line([(214,405),(214,460),(226,482),(242,490),(267,474),(289,452),(327,438),(375,427),(409,419),(451,428),(510,413),(582,383),(656,328)],fill=paper,width=5,joint='curve')
-for x,y in [(233,408),(248,433),(231,454),(263,448),(245,391),(270,429),(239,477)]:
-    d.polygon([(x-7,y+5),(x-5,y-4),(x,y-8),(x+6,y-4),(x+8,y+3),(x+2,y+7)],fill=grass)
-d.line([(226,469),(231,464),(242,468),(244,475)],fill=stone,width=5)
-d.polygon([(391,405),(437,377),(469,409),(447,428),(413,426)],fill=grass)
-d.line([(396,410),(434,387),(451,409),(432,419)],fill=paper,width=3)
-def polygon(vertices,colour): d.polygon([xy(*p) for p in vertices],fill=colour)
-polygon([(-37,-33),(3,-33),(3,16),(-37,16)],grass)
-for u,v,w,h in [(-34,-27,17,10),(-17,-11,13,19)]:
-    polygon([(u,v),(u+w,v),(u+w,v+h),(u,v+h)],stone)
-d.line([(29,68),(115,75),(197,75),(261,75),(261,112),(313,112)],fill=street,width=10)
-d.line([(678,198),(719,215),(813,218),(873,208),(900,196)],fill=stone,width=14)
-d.line([(678,198),(719,215),(813,218),(873,208),(900,196)],fill=street,width=8)
-d.rounded_rectangle((569,73,642,111),radius=19,fill=brick)
-d.rounded_rectangle((578,81,633,103),radius=11,fill=grass)
-d.polygon([(659,172),(694,151),(710,178),(702,207),(676,197)],fill=stone)
-for x,y in [(675,174),(687,168),(688,183)]:d.ellipse((x-5,y-5,x+5,y+5),fill=cream)
-d.polygon([(536,373),(647,307),(664,333),(582,390),(550,405)],fill=stone)
-for x,y in [(559,377),(578,366),(597,354),(616,342)]:d.rectangle((x-6,y-4,x+6,y+3),fill=roof)
-# Public, yacht and commercial berths. All dimensions here are local metres.
-def pier(x,y,length,width):
-    d.rectangle((x-width//2,y,x+width//2,y+length),fill=stone)
-    d.line((x-width//2,y+length,x+width//2,y+length),fill=cream,width=2)
-for x,y in [(334,448),(348,449),(362,447)]:
-    pier(x,y,22,3)
-    for j in [7,15,22]:d.line((x,y+j,x+8,y+j),fill=paper,width=2)
-pier(380,438,26,6)
-for x,y in [(405,437),(430,446)]:
-    pier(x,y,41,3)
-    for j in [12,25,38]:d.line((x,y+j,x+20,y+j),fill=paper,width=2)
-pier(476,432,48,5);pier(507,426,36,5)
-d.line([(386,442),(377,475),(385,499),(460,503)],fill=stone,width=5,joint='curve')
-pier(562,400,107,14);pier(640,350,135,19)
-d.line([(649,404),(660,404),(660,479)],fill=paper,width=4)
-def ship(x,y,length,beam,colour):
-    pts=[(x,y),(x-beam/2,y+length*.15),(x-beam/2,y+length*.93),(x+beam/2,y+length*.93),(x+beam/2,y+length*.15)]
-    d.polygon(pts,fill=colour)
-    d.rectangle((x-beam*.31,y+length*.33,x+beam*.31,y+length*.65),fill=roof)
+# Streets behind the waterfront. The four that climb from it run on north; the rest fill the blocks between.
+base = chart.copy(); urban = ImageDraw.Draw(base)
+NS = [152,196,240,287,334,387,454,521,577,633,702,771,832,893,954,1010,1060]
+EW = [-22,38,98,158,218,276]
+urban.rectangle((0,0,1280,262),fill=field)
+for a,b in zip(EW,EW[1:]):
+    for x0,x1 in zip(NS,NS[1:]):
+        w = x1-x0
+        if 454<=x0<577 and a==158: urban.rectangle((x0+4,a+4,x1-4,b-4),fill=grass); continue
+        if 702<=x0<893 and a==38: continue
+        for y in (a+6,a+34):
+            if rng.random()<.12: continue
+            u = x0+6
+            while u < x1-14:
+                bw = rng.randrange(9,15); bh = rng.randrange(9,14)
+                if u+bw > x1-5: break
+                if rng.random()<.82:
+                    c = rng.choice([brick,stone,roof,'#7e7768',roof]); urban.rectangle((u,y,u+bw,y+bh),fill=c); urban.line((u,y+bh/2,u+bw,y+bh/2),fill=paper,width=1)
+                else: urban.ellipse((u+2,y+2,u+9,y+9),fill=trees)
+                u += bw+rng.randrange(3,9)
+        for k in range(int(w/14)): q = (x0+8+rng.random()*(w-16),a+22+rng.random()*7); urban.ellipse((q[0]-3,q[1]-3,q[0]+3,q[1]+3),fill=trees)
+for x in NS: urban.line([(x,-5),(x,278)],fill=street,width=5)
+for y in EW: urban.line([(0,y),(1280,y)],fill=street,width=5)
+urban.line([(521,-5),(521,278)],fill=paper,width=7)
+# the racetrack on the inland edge
+urban.rectangle((706,42,890,94),fill=field); urban.rounded_rectangle((760,48,840,88),radius=20,fill=brick); urban.rounded_rectangle((770,57,830,79),radius=11,fill=grass)
+mask = Image.new('1',size); ImageDraw.Draw(mask).polygon(city,fill=1)
+chart.paste(base,(0,0),mask); d = ImageDraw.Draw(chart)
+# the town ends at a green edge along both rivers
+# Assembly Green behind the Exchange, and Battery Wood behind the headland road
+d.line([(470,240),(470,190),(560,190),(560,240)],fill=paper,width=3); d.rectangle((486,196,508,208),fill=stone); d.rectangle((532,200,548,222),fill=roof)
+d.polygon([(206,262),(268,262),(268,276),(286,276),(286,290),(268,330),(262,362),(262,466),(247,503),(196,516),(190,470),(186,446),(194,424),(188,400),(196,378),(190,352),(200,330),(194,306),(206,284)],fill='#66744f')
+m = M.Map(d,PX,PY,1)
+d.rectangle((283,264,961,328),fill=grass); d.rectangle((739,314,961,342),fill=stone); d.rectangle((264,465,444,499),fill=stone)
+m.streets(P); count = m.town(P); m.afloat(P,moving=False)
+for x,y in [(214,300),(226,318),(216,340),(230,360),(212,378),(222,402),(214,430),(226,448),(212,472),(224,488)]: d.ellipse((x-6,y-5,x+6,y+5),fill=trees)
+# The main street runs on past the freight yard to the low bridge and the far bank.
+d.line([(958,296),(984,290),(1000,268),(1006,226),(1000,204)],fill=street,width=7,joint='curve')
+d.line([(998,198),(1039,215),(1133,218),(1193,208),(1220,196)],fill=stone,width=14)
+d.line([(998,198),(1039,215),(1133,218),(1193,208),(1220,196)],fill=street,width=8)
+d.polygon([(966,226),(996,232),(990,262),(964,276)],fill=stone)
+for x,y in [(975,240),(985,250),(974,260)]: d.ellipse((x-5,y-5,x+5,y+5),fill=cream)
+# Route 91 comes in over the North River.
+d.line([(29,68),(115,75),(197,75),(240,75),(240,98)],fill=street,width=10)
 # Range towers and the head light are shore fixtures distinct from floating marks.
-for x,y in [(661,324),(670,300),(458,503)]:
+for x,y in [(976,330),(990,306),(440,495)]:
     d.rectangle((x-2,y-2,x+2,y+2),fill=cream)
     d.line([(x,y-5),(x,y-2)],fill=gold,width=2)
-for x,y,l,b in [(341,454,6,3),(354,456,6,3),(412,453,13,4),(438,465,14,4),(484,440,37,8),(514,434,26,6),(548,447,38,9),(577,436,22,6),(620,367,110,15),(670,409,60,10)]:ship(x,y,l,b,cream)
-def dashed(points, colour, step=16):
-    for (x,y),(xx,yy) in zip(points,points[1:]):
-        length=math.hypot(xx-x,yy-y)
-        for i in range(0,int(length),step):
-            j=min(length,i+step*.5);d.line([(x+(xx-x)*i/length,y+(yy-y)*i/length),(x+(xx-x)*j/length,y+(yy-y)*j/length)],fill=colour,width=2)
-dashed([(514,717),(529,650),(554,593),(582,552),(610,510)],cream)
-for x,y in [(519,655),(544,594),(582,539)]:
-    d.rectangle((x-22,y-5,x-17,y),fill='#4b8963');d.polygon([(x+14,y),(x+21,y),(x+17,y-7)],fill='#b96b51')
+def dashed(points,colour): M.Map(d,0,0,1).dashed(points,16,colour)
+dashed([(660,717),(672,664),(690,600),(704,508)],cream); dashed([(704,508),(760,420),(840,366)],cream); dashed([(704,508),(600,516),(470,518)],cream); dashed([(704,508),(700,420),(690,372)],cream); dashed([(640,470),(560,430),(400,424)],cream)
+m.circle()
+for x,y in [(640,684),(652,632),(668,586)]:
+    d.rectangle((x-6,y-3,x,y+3),fill='#4b8963');d.polygon([(x+46,y+3),(x+54,y+3),(x+50,y-5)],fill='#b96b51')
+# What is drawn at the game's scale: the whole waterfront, and the eight mini regions it is cut into.
+for b in P['regions'].values(): d.rectangle((b[0]+PX,b[1]+PY,b[2]+PX,b[3]+PY),outline='#b9a96b')
+d.rectangle((PX,PY,PX+P['w'],PY+P['h']),outline=gold,width=2)
 def label(pos,text,fill=ink,fs=13):
     d.text(pos,text,font=font(fs,'SansCondensed-Bold'),fill=fill,stroke_width=2,stroke_fill=sea if fill==cream else street,anchor='mm')
-for x,y,t in [(76,513,'WEST RIVER'),(156,183,'NORTH RIVER'),(779,119,'EAST RIVER'),(361,584,'INNER HARBOUR'),(475,703,'MOUTH')]:label((x,y),t,cream)
-# Civic and hotel roofs, set in public ground with room for a footpath.
-d.rectangle((426,181,501,245),fill=grass)
-d.line([(435,237),(435,226),(489,226),(489,200)],fill=paper,width=3)
-d.rectangle((436,193,456,205),fill=stone)
-d.rectangle((467,196,481,218),fill=roof)
-d.rectangle((321,407,345,421),fill=brick)
-d.rectangle((325,409,340,416),fill=paper)
-label((320,674),'ROCKY POINT');label((79,59),'ROUTE 91');label((602,61),'RACETRACK');label((870,307),'FAR BANK')
-d.line([(562,506),(550,525),(506,525)],fill=cream,width=1)
-label((473,525),'FISH PIER',cream,11)
-d.line([(659,487),(690,503),(725,503)],fill=cream,width=1)
-label((748,503),'TERMINAL',cream,11)
+for x,y,t in [(68,516,'WEST RIVER'),(148,183,'NORTH RIVER'),(1099,119,'EAST RIVER'),(330,574,'INNER HARBOUR'),(728,703,'MOUTH')]:label((x,y),t,cream)
+label((470,686),'ROCKY POINT');label((79,59),'ROUTE 91');label((800,36),'RACETRACK');label((1190,307),'FAR BANK')
+label((742,548),'220 m TURNING CIRCLE',cream,11)
 def badge(draw,x,y,t,fill=ink,r=12):
     draw.ellipse((x-r,y-r,x+r,y+r),fill=fill,outline=cream,width=1)
     draw.text((x,y),t,font=font(r,'Sans-Bold'),fill=cream,anchor='mm')
-for code,x,y in [('1',555,389),('2',429,409),('3',427,301),('4',459,248),('5',334,169),('6',251,421),('7',714,206),('A',347,481),('B',415,489),('C',493,488),('T',643,494)]:badge(d,x,y,code,brick if code.isalpha() else ink)
+for code,x,y in [('1',748,304),('2',486,318),('3',411,279),('4',566,282),('5',334,128),('6',230,420),('7',1018,204),('A',320,402),('B',560,344),('C',462,402),('F',700,368),('T',900,374),('M',340,524)]:badge(d,x,y,code,brick if code.isalpha() else ink)
 # Page furniture lives outside the drawing and does not obscure fairways.
-W,H=1384,884
+W,H=1704,884
 page=Image.new('RGB',(W,H),cream);v=ImageDraw.Draw(page)
 def text(x,y,s,sz=16,face='Sans',color=ink):v.text((x,y),s,font=font(sz,face),fill=color)
 text(32,16,'HARBOUR ATLAS    /    CAPITAL REGION',13,'SansCondensed-Bold')
 text(28,32,'Finnigan’s Landing',50,'Serif')
-text(841,57,'REGION PLAN   /   01',14,'SansCondensed-Bold')
-v.line((30,102,1352,102),fill=ink,width=2)
+text(1161,57,'REGION PLAN   /   01',14,'SansCondensed-Bold')
+v.line((30,102,1672,102),fill=ink,width=2)
 page.paste(chart,(30,119))
-x=1016
+x=1336
 text(x,118,'ASHORE',14,'SansCondensed-Bold',brick)
-for i,(title,sub) in enumerate([('Working waterfront','Buyer, yard and freight apron'),('Park & hotel wharves','Marina office, beds and supper'),('Spindle Row','Outfitter, shops and public house'),('Assembly Green','Exchange, chapel and permits'),('Old streets','Clapboard houses and rentals'),('Battery Wood','Boardwalk and fishing stand'),('Bridgehead','Tank yard and eastern crossing')]):
+for i,(title,sub) in enumerate([('Working waterfront','Fish hall, cold stores, cranes, box park'),('Park & hotel wharves','Landing steps, boat yard, beds, supper'),('Spindle Row','Outfitter, shops and public house'),('Assembly Green','Exchange, chapel and permits'),('Old streets','Clapboard houses and rentals'),('Battery Wood','Boardwalk and fishing stand'),('Bridgehead','Tank yard and eastern crossing')]):
     y=153+i*52;badge(v,x+12,y+13,str(i+1),ink,11);text(x+34,y-3,title,18,'Serif');text(x+34,y+21,sub,12)
-v.line((x,521,1352,521),fill=stone)
-text(x,536,'ALONGSIDE AT LOW WATER',14,'SansCondensed-Bold',brick)
-for i,(key,title,info) in enumerate([('A','Headland slips','8 m fingers  /  1.4 m depth'),('B','Park basin','20 m fingers  /  2.5 m depth'),('C','Outer yacht basin','36–48 m faces  /  5.5 m depth'),('T','Freight terminal','75–135 m faces  /  8 m depth')]):
-    y=573+i*48;badge(v,x+12,y+11,key,brick,11);text(x+34,y-3,title,17,'Serif');text(x+34,y+19,info,12)
-text(x,764,'Commercial fish & service faces',15,'Serif')
-text(x,784,'18–48 m faces  /  5.5 m depth',12)
+v.line((x,508,1672,508),fill=stone)
+text(x,521,'ALONGSIDE AT LOW WATER',14,'SansCondensed-Bold',brick)
+for i,(key,title,info) in enumerate([('A','Small marina','22 slips to 12 m  /  2.5 m depth'),('B','Park basin','Landing steps and floats  /  5.5 m'),('C','Great marina','Yachts to 75 m  /  5.5 m depth'),('F','Fish Quay','Three jetties, hulls to 38 m  /  5.5 m'),('T','Long Quay','222 m face  /  8 m depth'),('M','Passenger Mole','Liner face 176 m, 8 m  /  yachts to 50 m')]):
+    y=552+i*41;badge(v,x+12,y+11,key,brick,11);text(x+34,y-3,title,16,'Serif');text(x+34,y+17,info,12)
 text(x,805,'N',15,'Sans-Bold');v.polygon([(x+25,811),(x+19,827),(x+25,823),(x+31,827)],fill=ink)
 v.rectangle((x+58,826,x+108,831),fill=ink);v.rectangle((x+108,826,x+158,831),outline=ink)
 text(x+58,804,'0                100 m',13)
@@ -205,7 +143,9 @@ text(x+58,804,'0                100 m',13)
 text(420,848,'LOW-WATER DEPTH',11,'SansCondensed-Bold')
 for i,(c,label_) in enumerate([(shelf,'1.4 m'),('#4e656e','2.5 m'),(slate,'5.5 m'),(channel,'8 m')]):
     xx=558+i*93;v.rectangle((xx,849,xx+18,859),fill=c);text(xx+24,845,label_,12)
-text(30,851,'NORTH UP     /     960 × 720 m     /     1 MAP PIXEL = 1 m',13,'SansCondensed-Bold')
-text(1016,851,'FINNIGAN’S LANDING  •  PILOTAGE STUDY',12,'SansCondensed-Bold')
+text(30,851,'NORTH UP   /   1,280 × 720 m   /   1 MAP PIXEL = 1 m',13,'SansCondensed-Bold')
+v.rectangle((950,848,978,860),outline=gold,width=2);text(986,845,'Drawn at the game’s scale, in eight mini regions',12)
+text(1336,851,'FINNIGAN’S LANDING  •  PILOTAGE STUDY',12,'SansCondensed-Bold')
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT
 OUT.mkdir(exist_ok=True);page.save(OUT/'region.png')
 page.resize((4*W,4*H),Image.Resampling.NEAREST).save(OUT/'region-4x.png')
