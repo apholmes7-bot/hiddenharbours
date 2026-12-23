@@ -415,12 +415,14 @@ namespace HiddenHarbours.Tests.PlayMode
                         if (compare)
                         {
                             if (tide && place != "flats" && place != "shore") continue;
-                            if (!tide && place != "square" && place != "farm" && place != "field" &&
+                            bool noon = light == "summer" &&
+                                (place == "tavern" || place == "saltbox-north" || place == "market");
+                            if (!tide && !noon && place != "square" && place != "farm" && place != "field" &&
                                 place != "flats" && place != "cottage" && place != "pasture") continue;
                             if ((light == "winter" || light == "autumn") && place != "farm" && place != "field") continue;
                         }
                         _cam.transform.position = new Vector3(x, y, _cam.transform.position.z);
-                        for (int i = 0; i < 4; i++) yield return null;
+                        yield return SettleAfterMove();
                         FindTheGround(new Vector2(x, y));
                         if (place == (compare ? "farm" : "saltbox") && light == "summer")
                         {
@@ -450,18 +452,31 @@ namespace HiddenHarbours.Tests.PlayMode
                             Debug.Log($"GroundMatch {region} {place} {light} at={x},{y} height={2*_cam.orthographicSize} day={day} seed={env.WorldSeed} wind={weather.WindVector} vis={weather.Visibility} water={env.WaterLevelAt(clock.TotalSeconds)} ramp={ramp.width}x{ramp.height} year={look.GetVector("_GroundYear")} relit={look.GetFloat("_RelightLoaded")}");
                         }
                         Assert.AreEqual(1f, look.GetFloat("_RelightLoaded"));
-                        if (pass != "old" && place == "square" && light == "summer")
+                        if (place == "square" || place == "tavern")
+                            Assert.AreEqual(pass == "old" ? 0f : 1f, look.GetFloat("_RoadLoaded"), place);
+                        if (place == "cottage" && light != "night")
                         {
-                            for (int i = 0; i < 20; i++) yield return null;
-                            _ground.GetPropertyBlock(look);
-                            Assert.AreEqual(1f, look.GetFloat("_RoadLoaded"));
+                            Assert.IsTrue(SunCasterInstaller.Instance.Installed.Any(s =>
+                                s != null && s.name == "sageCottage" && s.IsDrawing),
+                                "The cottage must cast a visible shadow before the shutter opens.");
+                            if (compare) Assert.AreEqual(1f, look.GetFloat("_RoadLoaded"), place);
                         }
-                        for (int i = 0; i < 4; i++) yield return null;
-                        var picture = new Texture2D(_w, _h, TextureFormat.RGBA32, false);
-                        picture.LoadRawTextureData(Capture());
-                        picture.Apply();
-                        File.WriteAllBytes(Path.Combine(dir, $"{region}-{place}-{light}.png"), picture.EncodeToPNG());
-                        Object.DestroyImmediate(picture);
+                        SaveGroundView(dir, $"{region}-{place}-{light}");
+                        if (pass == "final" && place == "cottage" && light == "summer")
+                        {
+                            // Record the same lawn unobstructed for comparison with the original survey.
+                            var roads = _surface.GetComponentInChildren<RoadFloorStreamer>();
+                            Assert.IsNotNull(roads);
+                            roads.enabled = false;
+                            try
+                            {
+                                for (int i = 0; i < 4; i++) yield return null;
+                                _ground.GetPropertyBlock(look);
+                                Assert.AreEqual(0f, look.GetFloat("_RoadLoaded"));
+                                SaveGroundView(dir, $"{region}-{place}-{light}-without-roads");
+                            }
+                            finally { roads.enabled = true; }
+                        }
                     }
                 }
                 follow.enabled = true;
@@ -473,11 +488,41 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
+        static IEnumerator SettleAfterMove()
+        {
+            // A survey jump can outrun the distance scan. Wait for the new road plan too.
+            SunCasterInstaller.Instance.ScanLoadedScenes();
+            for (int i = 0; i < 4; i++) yield return null;
+            foreach (var root in SceneManager.GetActiveScene().GetRootGameObjects())
+            foreach (var roads in root.GetComponentsInChildren<RoadFloorStreamer>())
+            {
+                if (!roads.Open) continue;
+                // Held includes pending decodes. Give uploads 120 more frames after the last increase.
+                int held = roads.Held;
+                for (int quiet = 0; quiet < 120;)
+                {
+                    yield return null;
+                    quiet = roads.Held > held ? 0 : quiet + 1;
+                    held = roads.Held;
+                }
+                Debug.Log($"Ground roads settled with {held} chunks.");
+            }
+        }
+
+        void SaveGroundView(string directory, string name)
+        {
+            var picture = new Texture2D(_w, _h, TextureFormat.RGBA32, false);
+            picture.LoadRawTextureData(Capture());
+            picture.Apply();
+            File.WriteAllBytes(Path.Combine(directory, name + ".png"), picture.EncodeToPNG());
+            Object.DestroyImmediate(picture);
+        }
+
         static (string, int, int)[] Stations(string region)
         {
             switch (region)
             {
-                case StPeters: return new[] { ("saltbox",25,6), ("farm",21,23), ("square",3,30),
+                case StPeters: return new[] { ("saltbox",25,6), ("farm",21,23), ("square",3,30), ("tavern",-16,4),
                     ("garden",-16,19), ("school",-11,32), ("sage",84,26), ("wharf",189,-6),
                     ("field",57,4), ("flats",-74,31), ("west",-40,-25) };
                 case NineMileCreek: return new[] { ("cottage",-208,58), ("saltbox-north",-148,194),
@@ -647,6 +692,7 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 8; i++) yield return null;
             yield return SettleCamera(_cam);
             yield return EaseOntoTheCentre(at);
+            yield return SettleAfterMove();
 
             Time.timeScale = 0f;
             for (int i = 0; i < 2; i++) yield return null;
