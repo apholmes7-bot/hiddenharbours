@@ -50,5 +50,18 @@
   "legs":[["door","pool","swim"],["door","land","swim"],["pool","pool2","swim"],["pool2","land","swim"],["pool2","down","swim"],["pool","up","swim"],["door","up","swim"],["land","cut","bank"],["land","grass","bank"]],
   "lookouts":[{"id":"lodge_pool","nodes":["cut","door"]}],"carry":{"from":"cut","to":"door"},"swimNodes":["door","pool","pool2","up","down","land"],"book":{"cut":"cut","door":"door"},
   "roam":[{"node":"pool2","kind":"water plants"},{"node":"up","kind":"water plants"},{"node":"down","kind":"water plants"},{"node":"pool","kind":"water plants"}],
-  "cover":["land","door","pool","up","down"],"waterEntries":["land"],"note":"The lodge stands on the north bank with its foot in the pool; its door is under the water at the point door. The pool is 0.74 m deep at most: it slips under rather than dives."}
+  "cover":["land","door","pool","up","down"],"waterEntries":["land"],"note":"The lodge stands on the north bank with its foot in the pool; its door is under the water at the point door. The pool is 0.74 m deep at most: it slips under rather than dives."},
+ {"id":"den.nmc_west_fields_coyote","region":"nine_mile_creek","species":"wildlife.coyote","home":"The west fields","den":{"node":"hedge","heading":4,"prop":null},"slots":["a"],
+  "clear":{"half":0.35,"low":2,"keepOff":[[-311,115,-291,135,20,"the wholesaler"],[-280,-55,-250,-25,30,"the fish plant"]]},
+  "entries":[[-300,30],[-290,60],[-300,85],[-330,30],[-355,35],[-360,60],[-345,82],[-318,84],[-372,75],[-366,45],[-345,20],[-310,20],[-375,52],[-300,45],[-355,90],[-330,8],[-350,8],[-292,72],[-365,18]],
+  "nodes":{"hedge":[-345,95],"h1":[-343,88],"a1":[-343,69],"a2":[-338,66],"b1":[-327,72],"b2":[-323,68],"c1":[-335,45],"c2":[-331,41],"m":[-338,55],"r1":[-352,48],"r2":[-318,57],"r3":[-347,32],"gapE":[-318,95],"gapW":[-368,95],"w1":[-378,58],"w2":[-378,30],"south":[-341.5,2.5],"s1":[-342,14]},
+  "legs":[["hedge","h1"],["h1","a1"],["h1","b1"],["a1","a2"],["b1","b2"],["a2","m"],["a2","b1"],["b2","r2"],["m","c1"],["c1","c2"],["m","r1"],["r2","c2"],["c1","r3"],["r1","r3"],["b1","gapE"],["a1","gapW"],["a1","w1"],["r1","w1"],["r3","w2"],["r3","s1"],["s1","south"],["c2","s1"]],
+  "lookouts":[{"id":"north_field","nodes":["a1","a2"]},{"id":"middle_field","nodes":["b1","b2"]},{"id":"south_field","nodes":["c1","c2"]}],
+  "roam":[{"node":"r1","kind":"beetles, berries"},{"node":"r2","kind":"beetles, berries"},{"node":"r3","kind":"beetles, berries"}],"cover":["hedge","gapE","gapW","w1","w2","south"],"note":"It lives elsewhere and comes through the hedge. w1 and w2 are the edge of the map: it leaves over it."},
+ {"id":"den.nmc_fields_fox","region":"nine_mile_creek","species":"wildlife.red_fox","home":"The fields east of the coyote's","den":{"node":"den","heading":4,"prop":"foxDen","second":{"node":"hole","heading":4,"prop":"foxDen"}},"slots":["a"],
+  "clear":{"half":0.3,"low":3,"keepOff":[[-216.5,49,-193,71,4,"the sage cottage's yard"]]},"entries":[[-222,30],[-250,30],[-262,45],[-262,70],[-222,84],[-245,88],[-235,20],[-215,40],[-270,58],[-256,84],[-215,82],[-226,12],[-246,12]],
+  "nodes":{"den":[-240,66],"d1":[-240,62],"a1":[-245,54],"a2":[-241,51.5],"b1":[-232,42],"b2":[-229,39],"m":[-236,48],"r1":[-251,46],"r2":[-228,58],"r3":[-240,34],"hole":[-226,24.5],"n1":[-248,74],"brush":[-257,58]},
+  "legs":[["den","d1"],["d1","a1"],["d1","a2"],["a1","a2"],["a2","m"],["m","b1"],["b1","b2"],["a1","r1"],["d1","r2"],["r2","b1"],["b1","r3"],["b2","hole"],["r3","hole"],["den","n1"],["n1","brush"],["r1","brush"],["a1","brush"]],
+  "lookouts":[{"id":"upper_field","nodes":["a1","a2"]},{"id":"lower_field","nodes":["b1","b2"]}],
+  "roam":[{"node":"r1","kind":"beetles"},{"node":"r2","kind":"beetles, berries"},{"node":"r3","kind":"beetles"}],"bask":["a1"],"cover":["den","hole","brush"],"plant":[{"key":"WildRose","x":-257,"y":59}],"note":"Never within 45 m of the coyote's ways. Cover: two holes and one clump of wild rose to be planted at -257,59."}
 ]
