@@ -216,6 +216,15 @@ namespace HiddenHarbours.App
                 alongside = true;
             }
             else if (boat != null && arrivalPoint != null) boat.position = arrivalPoint.position;
+            if (boat != null && (anchor.HasAuthoredBoatBerth || arrivalPoint == anchor.ArrivalPoint))
+            {
+                var controller = boat.GetComponent<BoatController>();
+                if (controller != null && controller.Hull != null)
+                {
+                    if (!controller.Berths.FitAtMark(boat, controller.Hull, false, anchor.RegionId))
+                        alongside = false;
+                }
+            }
             if (player != null && landingPoint != null) player.position = landingPoint.position;
             if (switcher != null)
             {
@@ -307,8 +316,15 @@ namespace HiddenHarbours.App
                 _alongside = null;
                 return;
             }
-            if (LiveHalfBeam(_boat, _alongside.AlongsideHalfBeamMetres) == _alongsideHalfBeam) return;
-            _alongsideHalfBeam = LayAlongside(_boat, _alongside);
+            float beam = LiveHalfBeam(_boat, _alongside.AlongsideHalfBeamMetres);
+            if (beam == _alongsideHalfBeam) return;
+            if (_boat.TryGetComponent<BoatController>(out var boat) && boat.Hull != null &&
+                boat.Berths.At(_alongside.RegionId, _boat.position) != null)
+            {
+                if (!boat.Berths.FitAtMark(_boat, boat.Hull, false, _alongside.RegionId)) _alongside = null;
+            }
+            else beam = LayAlongside(_boat, _alongside);
+            _alongsideHalfBeam = beam;
             _alongsideAt = _boat.position;
         }
 
@@ -898,9 +914,18 @@ namespace HiddenHarbours.App
         void ApplyBoatWithhold()
         {
             bool withheld = SlipDoryStory.WithholdsPlayersBoat(GameServices.Save);
+            string region = GameServices.CurrentRegionId;
+            // A direct region launch can bypass activeSceneChanged entirely. Bind
+            // the authored mark even if the story already has the right visibility.
+            if (_boat != null && _boat.TryGetComponent<BoatController>(out var boat) &&
+                string.IsNullOrEmpty(boat.BerthRegionId) && !string.IsNullOrEmpty(region))
+            {
+                boat.BerthRegionId = region;
+                boat.Berths.FitAtMark(_boat, boat.Hull, false, region);
+            }
             if (withheld == _boatWithheld) return;
             _boatWithheld = withheld;
-            UpdateBoatPresence(GameServices.CurrentRegionId);
+            UpdateBoatPresence(region);
         }
 
         void ShowBoat(bool present)
@@ -910,9 +935,13 @@ namespace HiddenHarbours.App
         }
 
         /// <summary>The boat is present only in her own region (or while her region is not yet known).</summary>
-        void UpdateBoatPresence(string currentRegionId) =>
+        void UpdateBoatPresence(string currentRegionId)
+        {
+            if (_boat != null && _boat.TryGetComponent<BoatController>(out var boat))
+                boat.BerthRegionId = string.IsNullOrEmpty(_boatRegionId) ? currentRegionId : _boatRegionId;
             ShowBoat(string.IsNullOrEmpty(_boatRegionId) ||
                      string.Equals(_boatRegionId, currentRegionId, System.StringComparison.Ordinal));
+        }
 
         // ---- IWorldWhereabouts ------------------------------------------------------------------
 
@@ -931,8 +960,10 @@ namespace HiddenHarbours.App
             _boatRegionId = boat.RegionId;
             _boat.SetPositionAndRotation(new Vector3(boat.X, boat.Y, _boat.position.z),
                                          Quaternion.Euler(0f, 0f, boat.HeadingDegrees));
+            if (_boat.TryGetComponent<BoatController>(out var controller))
+                controller.Berths.FitAtMark(_boat, controller.Hull, false, boat.RegionId);
             var body = _boat.GetComponent<Rigidbody2D>();
-            if (body != null) { body.position = _boat.position; body.rotation = boat.HeadingDegrees; }
+            if (body != null) { body.position = _boat.position; body.rotation = _boat.eulerAngles.z; }
             UpdateBoatPresence(GameServices.CurrentRegionId);
         }
 

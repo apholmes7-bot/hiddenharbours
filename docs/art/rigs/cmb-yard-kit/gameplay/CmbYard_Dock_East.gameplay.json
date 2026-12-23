@@ -1,0 +1,98 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Dock_East",
+ "kind": "cmbDockGroup",
+ "name": "On the east pier: a hose, a bucket, a gull",
+ "defType": "SetPieceDef",
+ "near": "float.cmb_east_pier",
+ "scene": "keyscene.cmb_marina",
+ "at": [
+  252.65,
+  -144.9
+ ],
+ "z": 0.5,
+ "standsOn": "water",
+ "rows": "one new row in keyscene.cmb_marina, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Dock_East.png",
+  "w": 32,
+  "h": 52,
+  "pivotPx": [
+   10,
+   23
+  ],
+  "pivotUnity": [
+   0.3125,
+   0.557692
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 0.7,
+  "d": 1.33
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "hose",
+   "pts": [
+    [
+     -0.3,
+     0.15
+    ],
+    [
+     0.4,
+     0.15
+    ],
+    [
+     0.4,
+     0.85
+    ],
+    [
+     -0.3,
+     0.85
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bucket",
+   "pts": [
+    [
+     -0.03,
+     -0.48
+    ],
+    [
+     0.33,
+     -0.48
+    ],
+    [
+     0.33,
+     -0.12
+    ],
+    [
+     -0.03,
+     -0.12
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.48,
+  "pivotYOffsetUnits": -0.309,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

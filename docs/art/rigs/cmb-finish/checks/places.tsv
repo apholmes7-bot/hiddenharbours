@@ -1,0 +1,41 @@
+# where every building stood before the second pass: name, walls’ edges (m), ground covered (m2), door, facing, foot, rows; written by check-finish.cjs --write-places
+CmbHouses_Garage_1	-2.50,2.50,-3.50,3.50	35.00	0,-3.5,0.12,S	0	0,0	structure.cmb_garage_1@-110.5/-80/6/d0
+CmbHouses_Garage_2	-2.50,2.50,-3.50,3.50	35.00	0,-3.5,0.12,S	0	0,0	structure.cmb_garage_2@-60.5/-64/6/d0
+CmbHouses_Garage_3	-2.50,2.50,-3.50,3.50	35.00	0,-3.5,0.12,S	4	0,0	structure.cmb_garage_3@-30.5/-16/6/d4
+CmbHouses_Garage_4	-2.50,2.50,-3.50,3.50	35.00	0,-3.5,0.12,S	0	0,0	structure.cmb_garage_4@-0.5/-58/6/d0
+CmbHouses_Garage_5	-2.50,2.50,-3.50,3.50	35.00	0,-3.5,0.12,S	4	0,0	structure.cmb_garage_5@29.5/-12/6/d4
+CmbHouses_Garage_6	-2.50,2.50,-3.50,3.50	35.00	0,-3.5,0.12,S	2	0,0	structure.cmb_route_garage_1@-172/-241.5/6/d2
+CmbHouses_Garage_7	-2.50,2.50,-3.50,3.50	35.00	0,-3.5,0.12,S	6	0,0	structure.cmb_route_garage_2@-222/-207.5/6/d6
+CmbHouses_House_1	-5.20,5.20,-4.00,8.40	104.32	0,-4,0.5,S	0	0,0	structure.cmb_house_1@-120/-80/6/d0
+CmbHouses_House_2	-5.00,7.80,-4.50,4.50	104.00	0,-4.5,0.5,S	0	0,0	structure.cmb_house_2@-70/-64/6/d0
+CmbHouses_House_3	-6.00,6.00,-4.20,4.20	100.80	6.6,-4.2,0.5,S	4	0,0	structure.cmb_house_3@-40/-16/6/d4
+CmbHouses_House_4	-5.00,5.00,-4.50,7.60	107.98	0,-4.5,0.5,S	0	0,0	structure.cmb_house_4@-10/-58/6/d0
+CmbHouses_House_5	-5.50,5.50,-4.35,4.00	88.10	0,-4,0.5,S	4	0,0	structure.cmb_house_5@20/-12/6/d4
+CmbHouses_House_6	-6.00,4.60,-6.60,3.60	87.72	-0.6,-3.6,0.5,S	2	0,0	structure.cmb_route_house_1@-172/-232/6/d2
+CmbHouses_House_7	-5.20,5.20,-4.00,8.40	104.32	0,-4,0.5,S	6	0,0	structure.cmb_route_house_2@-222/-198/6/d6
+CmbVillage_Store	-8.00,8.00,-3.00,5.00	128.00	0,-3,0.5,S	2	0,0	structure.cmb_store@-180/-122/6/d2
+CmbVillage_Hall	-10.00,10.00,-6.80,5.00	207.20	0,-6.8,0.5,S	4	0,0	structure.cmb_hall@-150/-50/6/d4
+CmbVillage_Church	-4.50,4.50,-8.60,9.00	143.32	0,-8.6,0.5,S	4	0,0	structure.cmb_church@-98/-30/6/d4
+CmbVillage_Farmhouse_South	-5.50,5.50,-2.50,4.00	71.50	0,-2.5,0.5,S	6	0,0	structure.cmb_south_farmhouse@-262/-150/6/d6
+CmbVillage_Farmhouse_North	-5.50,5.50,-2.90,4.00	70.26	-1.5,-2.9,0.5,S	6	0,0	structure.cmb_north_farmhouse@-240/122/6/d6
+CmbVillage_Barn_South	-13.00,13.00,-6.50,6.50	338.00	0,-6.5,0.15,S	4	0,0	structure.cmb_south_farm_barn@-296/-168/6/d4
+CmbVillage_Barn_North	-12.00,11.81,-6.00,6.00	247.54	0,-6,0.15,S	4	0,0	structure.cmb_north_farm_barn@-272/146/6/d4
+CmbResort_Lodge	-32.10,32.10,-11.10,11.10	1290.88	0,-8,0.6,S	4	0,0	structure.cmb_resort_lodge@225/-58/6/d4
+CmbResort_Cottage_a	-3.85,3.85,-1.65,3.25	37.73	0,-1.6,0.35,S	4	0,0	structure.cmb_resort_cottage_1@298/-98/5.1/d4
+CmbResort_Cottage_b	-3.25,3.25,-3.25,3.45	43.55	0,-3.2,0.4,S	4	0,0	structure.cmb_resort_cottage_2@318/-84/5.95/d4
+CmbResort_Cottage_c	-4.05,4.05,-2.85,3.25	40.05	-1.5,-0.6,0.35,S	4	0,0	structure.cmb_resort_cottage_3@300/-68/6/d4
+CmbResort_Cottage_aTurned	-3.85,3.85,-1.65,3.25	37.73	0,-1.6,0.35,S	4	0,0	structure.cmb_resort_cottage_4@326/-54/6/d4
+CmbMarina_Office	-7.05,7.05,-4.50,4.55	104.66	-2.9,-2.9,0.3,S	4	0,0	structure.cmb_marina_office@196/-112/3.4/d4
+CmbMarina_Washrooms	-3.05,3.05,-2.55,2.55	31.11	-2.2,-2.5,0.15,S	4	0,0	structure.cmb_marina_washrooms@185.8/-120.5/3.4/d4
+CmbMarina_BoatShed	-12.10,12.10,-7.05,7.05	341.22	0,-7,0,S	4	0,0	structure.cmb_marina_shed@248/-112/3.4/d4
+CmbCourse_CartShed	-6.10,6.10,-3.10,3.10	4.96	-	6	0,0	structure.cmb_cart_shed@203/60/6/d6
+CmbCourse_Clubhouse	-17.10,16.00,-10.51,7.10	429.16	0,-9,0.5,S	4	0,0	structure.cmb_clubhouse@240/62/6/d4
+CmbShore_Canteen	-3.05,3.05,-2.05,2.05	25.01	-1.05,2,0.15,N	4	0,0	structure.cmb_beach_canteen@31/-240/6/d6
+CmbShore_ChangeHut_1	-2.05,2.05,-1.55,1.55	12.71	-1.275,-1.5,0.12,S	4	0,0	structure.cmb_change_hut_1@32/-251/6/d6
+CmbShore_ChangeHut_2	-2.05,2.05,-1.55,1.55	12.71	-1.275,-1.5,0.12,S	4	0,0	structure.cmb_change_hut_2@32/-256/6/d6
+memory	houses	18487492
+memory	village	10541736
+memory	resort	16971028
+memory	marina	5674408
+memory	course	7716484
+memory	shore	1777692

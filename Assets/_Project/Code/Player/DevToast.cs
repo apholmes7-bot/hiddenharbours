@@ -14,6 +14,7 @@ namespace HiddenHarbours.Player
     /// cross-module talk through Core). Scaffolding only: the diegetic-UI direction replaces it wholesale.
     ///
     /// One reusable label shows notices in arrival order. Only the visible message ages.
+    /// A new boat selection supersedes the previous one, even if it was still waiting.
     /// A dialogue or chooser may cover its position, so leave its time intact until control returns.
     /// </summary>
     public sealed class DevToast : MonoBehaviour
@@ -30,10 +31,11 @@ namespace HiddenHarbours.Player
         [Tooltip("Anchored Y (px at the 1280×720 reference) of the lowest toast line — above the E-hint.")]
         [SerializeField] private float _baseY = 230f;
 
-        private Queue<string> _pending;
+        private Queue<DevNotice> _pending;
         private Text _label;
         private float _age;
         private bool _showing;
+        private bool _showingBoat;
 
         private float _lift;
         private HelmFootprintArea _liftFor;
@@ -51,41 +53,67 @@ namespace HiddenHarbours.Player
         private void OnEnable()
         {
             EventBus.Subscribe<DevNotice>(OnNotice);
+            EventBus.Subscribe<ControlModeChanged>(OnControl);
+            EventBus.Subscribe<ActiveBoatChanged>(OnHull);
             EventBus.Subscribe<FishCaught>(OnFishCaught);
         }
 
         private void OnDisable()
         {
             EventBus.Unsubscribe<DevNotice>(OnNotice);
+            EventBus.Unsubscribe<ControlModeChanged>(OnControl);
+            EventBus.Unsubscribe<ActiveBoatChanged>(OnHull);
             EventBus.Unsubscribe<FishCaught>(OnFishCaught);
             _pending?.Clear();
-            _showing = false;
+            _showing = _showingBoat = false;
             if (_label != null) _label.enabled = false;
         }
 
-        /// <summary>Queue a message (also the <see cref="DevNotice"/> handler). Public so a
-        /// test/tool can drive it without the bus.</summary>
-        public void Show(string message)
+        /// <summary>Queue an ordinary message without going through the bus.</summary>
+        public void Show(string message) => OnNotice(new DevNotice(message));
+
+        private void OnNotice(DevNotice notice)
         {
-            if (_pending == null || string.IsNullOrEmpty(message)) return;
-            _pending.Enqueue(message);
+            if (_pending == null || string.IsNullOrEmpty(notice.Text)) return;
+            if (notice.ReplacesBoatNotice) ClearBoatNotice();
+            _pending.Enqueue(notice);
             if (!_showing) Next();
         }
 
         private void Next()
         {
             _showing = _pending.Count > 0;
+            _showingBoat = false;
             _label.enabled = _showing && !InteractionGate.IsBlocked;
             if (!_showing) return;
 
             _age = 0f;
-            _label.text = _pending.Dequeue();
+            DevNotice notice = _pending.Dequeue();
+            _showingBoat = notice.ReplacesBoatNotice;
+            _label.text = notice.Text;
+            PlaceLabel();
             var ink = _label.color;
             ink.a = 1f;
             _label.color = ink;
         }
 
-        private void OnNotice(DevNotice e) => Show(e.Text);
+        private void OnHull(ActiveBoatChanged _) => ClearBoatNotice();
+
+        private void OnControl(ControlModeChanged e)
+        {
+            if (e.Mode != ControlMode.Aboard) ClearBoatNotice();
+        }
+
+        private void ClearBoatNotice()
+        {
+            // Rotate the queue once, keeping ordinary notices in their original order.
+            for (int i = _pending.Count; i > 0; --i)
+            {
+                DevNotice waiting = _pending.Dequeue();
+                if (!waiting.ReplacesBoatNotice) _pending.Enqueue(waiting);
+            }
+            if (_showingBoat) Next();
+        }
 
         // Name the landed catch (the haul/rod land path both raise FishCaught through Core) — event-time
         // string build only, never per frame.
@@ -120,10 +148,20 @@ namespace HiddenHarbours.Player
             _liftFor = covered;
             _liftW = w;
             _liftH = h;
-            float lift = LiftRef(in covered, w, h, _baseY, 0f, 1);
-            if (lift == _lift) return;
-            _lift = lift;
-            _label.rectTransform.anchoredPosition = new Vector2(0f, _baseY + _lift);
+            _lift = LiftRef(in covered, w, h, _baseY, 0f, 1);
+            PlaceLabel();
+        }
+
+        private void PlaceLabel()
+        {
+            float bottom = _baseY + _lift;
+            // A northbound stern can occupy the ordinary row. Mirror the boat caption above it.
+            if (_showingBoat)
+            {
+                float view = HudScreen.Height / CanvasScale(HudScreen.Width, HudScreen.Height);
+                bottom = Mathf.Max(bottom, view - _baseY);
+            }
+            _label.rectTransform.anchoredPosition = new Vector2(0f, bottom);
         }
 
         /// <summary>A toast line's anchored y (reference units): its slot above the stack's base, the
@@ -166,7 +204,7 @@ namespace HiddenHarbours.Player
                  * Mathf.Pow(screenH / RefH, MatchWidthOrHeight);
         }
 
-        // ---- the pre-allocated pool (built once; nothing is created per message) ----------------
+        // ---- one reusable label ---------------------------------------------------------------
 
         private void BuildLabel()
         {
@@ -179,7 +217,7 @@ namespace HiddenHarbours.Player
             scaler.referenceResolution = new Vector2(RefW, RefH);
             scaler.matchWidthOrHeight = MatchWidthOrHeight;
 
-            _pending = new Queue<string>(Mathf.Max(1, _maxMessages));
+            _pending = new Queue<DevNotice>(Mathf.Max(1, _maxMessages));
             var go = new GameObject("Toast_0", typeof(RectTransform), typeof(Text), typeof(Outline));
             go.transform.SetParent(canvasGo.transform, false);
             var rt = go.GetComponent<RectTransform>();

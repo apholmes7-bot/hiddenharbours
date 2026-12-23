@@ -274,6 +274,14 @@ namespace HiddenHarbours.Boats
         /// </summary>
         public static WakeTrailConfig ForStyle(in WakeTrailConfig c, WakeStyle style)
         {
+            if (style == WakeStyle.Displacement)
+            {
+                // The shoulders still displace water, but there is no screw wash.
+                WakeTrailConfig passive = c;
+                passive.ChurnPuffsPerDeposit = 0;
+                passive.CenterChurnFraction = 0f;
+                return passive;
+            }
             if (style != WakeStyle.Jet) return c;
             JetWashConfig j = c.JetWash.IsSet ? c.JetWash : JetWashConfig.Default;
             WakeTrailConfig t = c;
@@ -691,6 +699,7 @@ namespace HiddenHarbours.Boats
         Propeller = 0,
         /// <summary>A jet pump: one narrow stream thrown hard astern from a nozzle on the centreline.</summary>
         Jet = 1,
+        Displacement = 2,
     }
 
     /// <summary>The tunables of a jet wash, applied over the shared trail by <see cref="WakeTrailMath.ForStyle"/>.</summary>

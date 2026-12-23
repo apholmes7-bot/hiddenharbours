@@ -1,0 +1,121 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_BoatShed_b",
+ "kind": "cmbYard",
+ "name": "A sail out to dry, fenders on a line",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_marina_shed",
+ "scene": "keyscene.cmb_marina_ashore",
+ "at": [
+  262.2,
+  -119.7
+ ],
+ "z": 3.4,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_marina_ashore, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_BoatShed_b.png",
+  "w": 125,
+  "h": 71,
+  "pivotPx": [
+   55,
+   54
+  ],
+  "pivotUnity": [
+   0.44,
+   0.239437
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 3.93,
+  "d": 1.85
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "sail",
+   "pts": [
+    [
+     -1.6,
+     0.4
+    ],
+    [
+     2.2,
+     0.4
+    ],
+    [
+     2.2,
+     1
+    ],
+    [
+     -1.6,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "fenders",
+   "pts": [
+    [
+     -1.2,
+     -0.85
+    ],
+    [
+     1.6,
+     -0.85
+    ],
+    [
+     1.6,
+     -0.55
+    ],
+    [
+     -1.2,
+     -0.55
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bucket",
+   "pts": [
+    [
+     -1.73,
+     -0.73
+    ],
+    [
+     -1.37,
+     -0.73
+    ],
+    [
+     -1.37,
+     -0.37
+    ],
+    [
+     -1.73,
+     -0.37
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.85,
+  "pivotYOffsetUnits": -0.546,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

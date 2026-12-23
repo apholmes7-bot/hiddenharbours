@@ -32,6 +32,7 @@ namespace HiddenHarbours.Tests.PlayMode
     /// <para><b>⚠ Every wait is on a STATE with a wall-clock ceiling.</b> Frames are not time; a fixture
     /// that yields sixty times has waited for whatever sixty frames cost on that machine.</para>
     /// </summary>
+    [CheckPlayModeState]
     public class IntroCabinPassagePlayTests
     {
         /// <summary>Sized as <c>ArrivalOpeningPlayTests</c>' is, plus the cabin beat: she enters at 5 m/s
@@ -53,6 +54,8 @@ namespace HiddenHarbours.Tests.PlayMode
         private GameObject _player;
         private ArrivalOpening _opening;
         private BoatOwnerDef _skipper;
+        private float _previousCaptureStep;
+        private const int CrossingFramesPerSecond = 60;
 
         private readonly List<CabinEntered> _entered = new List<CabinEntered>();
         private readonly List<CabinLeft> _left = new List<CabinLeft>();
@@ -80,6 +83,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [SetUp]
         public void SetUp()
         {
+            _previousCaptureStep = Time.captureDeltaTime;
             _entered.Clear();
             _left.Clear();
             // ⚠ Subscribed BEFORE anything is built: the arrival goes below inside its own spawn, so the
@@ -116,6 +120,7 @@ namespace HiddenHarbours.Tests.PlayMode
             EventBus.Unsubscribe<CabinEntered>(OnEntered);
             EventBus.Unsubscribe<CabinLeft>(OnLeft);
 
+            Time.captureDeltaTime = _previousCaptureStep;
             if (_root != null) UnityEngine.Object.DestroyImmediate(_root);
             MooringCleats.Clear();
             Interactables.Clear();
@@ -543,6 +548,10 @@ namespace HiddenHarbours.Tests.PlayMode
             // her key that decides.
             yield return StepClearOfHisDoorway(opening);
 
+            // The 0.5 m limit is per frame, including normal travel of the hull. Give both
+            // walkers and the pilot the same frame length, even when the editor stalls.
+            Time.captureFramerate = CrossingFramesPerSecond;
+            yield return null;
             bool startedBelow = opening.IsBelowDecks;
             Vector3 last = _player.transform.position;
             float deadline = Time.realtimeSinceStartup + 20f;
@@ -560,6 +569,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             yield return null;
             jump(Vector3.Distance(_player.transform.position, last));
+            Time.captureDeltaTime = _previousCaptureStep;
         }
 
         // =============================================================================================

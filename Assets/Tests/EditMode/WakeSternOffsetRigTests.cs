@@ -67,6 +67,7 @@ namespace HiddenHarbours.Tests.EditMode
             ("PurseSeinerIsoHullMesh",   "purseSeinerIsoRig.js",   @"\bconst L\s*=\s*([0-9.]+)"),
             ("CoastGuardLifeboatIsoHullMesh", "lifeboatIsoRig.js", @"\bconst L\s*=\s*([0-9.]+)"),
             ("ScallopDraggerIsoHullMesh", "scallopDraggerIsoRig.js", @"\bconst L\s*=\s*([0-9.]+)"),
+            ("DeckBargeIsoHullMesh", "deckBargeIsoRig.js", @"\bconst LOA\s*=\s*([0-9.]+)"),
             ("HarbourTugIsoHullMesh",    "harbourTugIsoRig.js",    @"\bconst L\s*=\s*([0-9.]+)"),
             ("SideDraggerIsoHullMesh",   "sideDraggerIsoRig.js",   @"\bconst L\s*=\s*([0-9.]+)"),
             ("SportSkiffIsoHullMesh",    "sportSkiffIsoRig.js",    @"\bconst L\s*=\s*([0-9.]+)"),
@@ -142,12 +143,15 @@ namespace HiddenHarbours.Tests.EditMode
                     amidships = Regex.IsMatch(src, @"yT\s*=\s*-L\s*/\s*2,\s*yB\s*=\s*L\s*/\s*2") &&
                         Regex.IsMatch(src, @"yS\s*=\s*(?:\(s\)\s*=>\s*)?yT\s*\+\s*s\s*\*\s*\(yB\s*-\s*yT\)");
                 }
+
                 if (hull.Def == "YachtTenderIsoHullMesh")
                 {
                     var ends = Regex.Match(src, @"yT\s*=\s*(-[0-9.]+),\s*yBow\s*=\s*([0-9.]+)");
                     amidships = ends.Success && Mathf.Abs(float.Parse(ends.Groups[1].Value, CultureInfo.InvariantCulture) +
                         float.Parse(ends.Groups[2].Value, CultureInfo.InvariantCulture)) < 0.001f;
                 }
+                if (hull.Def == "DeckBargeIsoHullMesh")
+                    amidships = src.Contains("Y=LOA/2") && src.Contains("a=-Y+r*1.3, b=Y-r*2");
                 if (!amidships)
                     failures.AppendLine(
                         $"  {hull.Rig}: no station law of the form y = -L/2 + u*L. If this rig has " +
@@ -183,8 +187,11 @@ namespace HiddenHarbours.Tests.EditMode
                     continue;
                 }
                 float loft = float.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture);
+
                 if (hull.Def == "YachtTenderIsoHullMesh") loft *= -2f; // measured station span, not overall fittings
                 float want = loft * 0.5f;
+                if (hull.Def == "DeckBargeIsoHullMesh")
+                    want -= (1f - def.RestingDraftMeters / 1.48f) * 1.3f; // raked stern at DWL
                 if (hull.Def == "MotorYacht84IsoHullMesh") want = MotorYachtSternAtDwl(src);
                 checkedHulls++;
                 report.AppendLine($"  {hull.Def,-46} rig {loft,7:0.00} m  transom {want,6:0.00} m  " +
@@ -198,7 +205,7 @@ namespace HiddenHarbours.Tests.EditMode
             }
 
             TestContext.WriteLine(report.ToString());
-            Assert.AreEqual(51, checkedHulls, "39 fleet hulls plus the expedition yacht, her tender, the motor yacht 84, the jetski, the lease scow, the sea kayak, the oyster skiff, the canoe, the purse seiner, the rescue lifeboat, the scallop dragger and the harbour tug; this table must cover every mesh.");
+            Assert.AreEqual(52, checkedHulls, "39 fleet hulls plus the expedition yacht, her tender, the motor yacht 84, the jetski, the lease scow, the sea kayak, the oyster skiff, the canoe, the purse seiner, the rescue lifeboat, the scallop dragger, the harbour tug and the deck barge; this table must cover every mesh.");
             Assert.IsEmpty(failures.ToString(), "\n" + failures);
         }
 

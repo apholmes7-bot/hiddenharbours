@@ -1,0 +1,137 @@
+{
+ "schema": "hidden-harbours/cmb-houses-piece@1",
+ "generatedBy": "cmb-houses-kit/bake.cjs, CmbHousesPieces 1.0 (2026-12-05: Group E)",
+ "key": "CmbHouses_Hedgerow_W1_1",
+ "piece": "hedgeRun",
+ "kind": "cmbHedgerow",
+ "name": "A hedgerow on its bank",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_route_91"
+ ],
+ "ids": [
+  "plant.cmb_route_west_1"
+ ],
+ "kitPiece": false,
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbHouses_Hedgerow_W1_1.png",
+  "w": 122,
+  "h": 338,
+  "pivotPx": [
+   61,
+   193
+  ],
+  "pivotUnity": [
+   0.5,
+   0.428994
+  ],
+  "ppu": 32,
+  "dir": 6,
+  "glow": null,
+  "rowFacings": [
+   6
+  ],
+  "drawnAt": "the rows’ own facing"
+ },
+ "size": {
+  "w": 2,
+  "d": 13.87,
+  "h": 2.2,
+  "floor": 0
+ },
+ "bounds": {
+  "e": [
+   -7.008,
+   7.004
+  ],
+  "n": [
+   -1.882,
+   1.882
+  ],
+  "z": [
+   0,
+   2.15
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -1,
+  1,
+  -1,
+  1
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the hedgerow’s bank",
+   "pts": [
+    [
+     -6.752,
+     -1.882
+    ],
+    [
+     7.004,
+     -0.102
+    ],
+    [
+     6.756,
+     1.882
+    ],
+    [
+     -7.008,
+     0.102
+    ]
+   ]
+  }
+ ],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -1.882,
+  "pivotYOffsetUnits": -1.21,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [],
+ "options": {
+  "pts": [
+   [
+    -6.88,
+    -0.89
+   ],
+   [
+    6.88,
+    0.89
+   ]
+  ],
+  "d": 2,
+  "seed": 11,
+  "row": "W1",
+  "run": 1,
+  "cut1": [
+   -0.124,
+   0.992
+  ],
+  "open1": true
+ },
+ "boards": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "run": {
+  "lengthM": 13.875,
+  "openEnds": [
+   "end"
+  ],
+  "note": "One straight run of the row’s line. An open end is cut on the mitre with the next run and has no end face or edge step: the next run carries on."
+ }
+}

@@ -65,6 +65,7 @@ namespace HiddenHarbours.Boats
         private float _litres;
         private bool _primed;
         private string _bankedHullId;
+        private float _bankedCapacity;
         private BoatFuelState _state = BoatFuelState.Running;
 
         // The memo behind HeldVessel() — the resolver reads Priority/IsAvailable on every offer
@@ -206,7 +207,8 @@ namespace HiddenHarbours.Boats
         {
             _primed = true;
             _bankedHullId = HullId;
-            float capacity = CapacityLitres;
+            _bankedCapacity = CapacityLitres;
+            float capacity = _bankedCapacity;
             _litres = capacity <= 0f ? 0f : Mathf.Clamp(litres, 0f, capacity);
             SyncToSave();
             ResetStateQuietly();
@@ -227,7 +229,8 @@ namespace HiddenHarbours.Boats
             if (_primed) return;
             _primed = true;
             _bankedHullId = HullId;
-            _litres = LevelFromSave(_bankedHullId, CapacityLitres);
+            _bankedCapacity = CapacityLitres;
+            _litres = LevelFromSave(_bankedHullId, _bankedCapacity);
             ResetStateQuietly();
         }
 
@@ -290,7 +293,9 @@ namespace HiddenHarbours.Boats
             if (string.IsNullOrEmpty(hullId)) return;
 
             var rows = save.Current.HullFuel ??= new System.Collections.Generic.List<HullFuelDto>();
-            float capacity = CapacityLitres;
+            // On the first swap the controller may already report the incoming hull. Its zero
+            // capacity would erase the outgoing hull's partial tank as if it were full.
+            float capacity = hullId == HullId ? CapacityLitres : _bankedCapacity;
             // A hull with no tank has nothing to record; she is not "full", she simply has no tank, and
             // the row would be a fiction that a later authoring pass would silently inherit.
             bool full = capacity <= 0f || _litres >= capacity - FuelVolumes.MinLitres;
