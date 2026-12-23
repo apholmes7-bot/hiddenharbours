@@ -19,7 +19,10 @@ namespace HiddenHarbours.App.Editor
             var grid = terrain.Grid;
             var zone = (byte[])terrain.Zone.Clone();
             var weight = (double[])terrain.PathWeight.Clone();
+            // The tavern kit lays its own stone landing across the grass at the road edge.
+            // Keep its route in the plan for clearance, without painting a second road under it.
             var paths = plan.Rows("paths")
+                .Where(row => row.Get("id").Text != "walk_tavern")
                 .Select(row => (Line: Line(row.Get("pts")), Width: row.Get("widthMetres").Float("width"),
                     Surface: row.Get("surface").Text)).ToArray();
             var spur = plan.Row("paths","walk_boathouse");
