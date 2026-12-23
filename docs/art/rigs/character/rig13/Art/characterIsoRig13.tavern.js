@@ -584,6 +584,8 @@
   function listen(u, I, K, seatedListen) { const Ls = SO.listen; copyIntent(I, seatedListen ? seated(K) : base(K, 'idle', 0));
     const nod = Math.max(0, Math.sin(2 * Math.PI * u * 2)) ** 2;
     I.head.pitch += Ls.nod * nod; I.neck.pitch += Ls.nod * 0.3 * nod; I.head.roll += Ls.tilt; I.head.yaw += Ls.yaw;
+    /* 13.0: a standing listener shifts his weight across and back while he listens; the feet stay */
+    if (!seatedListen) { const x = Math.sin(2 * Math.PI * u); I.pelvis.p[0] += 0.026 * x * K.k.f; I.pelvis.roll = (I.pelvis.roll || 0) - 2 * x; I.spine.roll = (I.spine.roll || 0) + 2.4 * x; I.chest.roll = (I.chest.roll || 0) + 0.7 * x; }
     const k = Math.floor(u * CLIPS[seatedListen ? 'listenNodSeated' : 'listenNod'].frames + 1e-6);
     face(I, k === Ls.blink ? 'shut' : 'open', nod > 0.5 ? 'up' : 'flat', 'smile');
     pin(I, { phase: nod > 0.5 ? 'nod' : 'listen', progress: +u.toFixed(3) }); }

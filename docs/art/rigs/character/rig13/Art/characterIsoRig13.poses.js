@@ -185,7 +185,7 @@
           pitch = t<0.16 ? g.toeOff+g.trail*sm(t/0.16) : t<0.62 ? (g.toeOff+g.trail)*(1-sm((t-0.16)/0.46)) : -g.strike*sm((t-0.62)/0.38); }
         I.legs[s]={ p:(g.run?footPivot:rollFoot)([sg*width,y,z],pitch,D.ankle,D.footK,sg*g.toeOut), yaw:sg*g.toeOut, pitch }; I.plant[s]=planted; }
       const c2=Math.cos(TAU*2*(u-beta/2)), c1=Math.cos(TAU*(u-beta/2)), py=g.hipYaw*Math.cos(TAU*u);
-      I.pelvis.p=[-g.sway*k.f*c1, 0, D.pelvisZ-g.drop*k.l+(g.run?-g.bob*c2:g.bob*c2)*k.l]; I.pelvis.yaw=py;
+      I.pelvis.p=[-g.sway*k.f*c1, 0, D.pelvisZ-g.drop*k.l-(!g.run && D.kl<0.6 ? 0.0045 : 0)+(g.run?-g.bob*c2:g.bob*c2)*k.l]; I.pelvis.yaw=py;
       if(g.run){ I.pelvis.roll=g.hipRoll*c1; I.spine.yaw=-0.8*py; I.chest.yaw=-0.8*py; I.neck.yaw=0.3*py; I.head.yaw=0.3*py;
         I.spine.pitch=g.lean*0.55; I.chest.pitch=g.lean*0.45; I.spine.roll=-0.6*g.hipRoll*c1; I.head.pitch=-g.lean*0.6+1.5*c2;
         for(const s of ['L','R']){ const sg=G(s), sw=(s==='L'?-1:1)*Math.cos(TAU*u); I.arms[s]={ c:[sg*(D.shX+0.035), (0.07+0.15*sw)*k.a, (D.shZ-D.chestZ)+(-0.27+0.05*Math.max(0,sw))*k.a], el:[sg*0.25,-1,-0.25] }; } }
@@ -371,7 +371,7 @@
        (the feet stay where idle has them), the pelvis tipped back and the spine and chest that set the back upright, the lean forward that
        carries his weight over his feet as he lowers and as he rises, the palms on the thighs (out, ahead of the pelvis, over the seat) and
        their elbow pole, the seated breath, and the clocks of the sit and the stand */
-    const SIT={ seatZ:0.44, over:0.061, back:-0.225, tilt:-12, spine:7, chest:2, lean:30, hand:[0.14,0.146,0.091], el:[0.5,-0.9,-0.3], breath:1.2,
+    const SIT={ straight:0.988, seatZ:0.44, over:0.061, back:-0.225, tilt:-12, spine:7, chest:2, lean:30, hand:[0.14,0.146,0.091], el:[0.5,-0.9,-0.3], breath:1.2,
       down:{ drop:[0.10,0.85], lean:[0,0.9], hands:[0.45,0.95] }, up:{ rise:[0.20,0.90], lean:[0.05,1], hands:[0.05,0.55] } };
     /* the carry hold on any intent */
     function hold2(I,K){ const D=K.D; I.chest.pitch=(I.chest.pitch||0)-HOLD2.leanBack;
@@ -385,6 +385,9 @@
     function seatPose(I,K){ const D=K.D, k=K.k;
       I.pelvis.p=[0, SIT.back*k.l, SIT.seatZ+SIT.over*k.l]; I.pelvis.pitch=SIT.tilt; I.spine.pitch=SIT.spine; I.chest.pitch=SIT.chest;
       I.legs.L={ p:K.ft(-0.100,0.024), yaw:-8 }; I.legs.R={ p:K.ft(0.092,-0.012), yaw:7 };
+      /* 13.0: a short leg cannot reach the floor as far out as the pose puts the foot (a child's left foot hung 15 mm over it): the foot comes in under
+         the knee until it stands. A leg that already reaches is not moved. */
+      const Wp=bodyOf(stooped(I,K),K.B).Wp, lg=(D.thigh+D.shin)*SIT.straight; for(const s of ['L','R']){ const h=fkp(Wp, K.B.sk.rest[K.B.sk.ix['hip_'+s]]), f=I.legs[s].p, dz=h[2]-f[2], hd=Math.hypot(f[0]-h[0],f[1]-h[1]), mx=Math.sqrt(Math.max(1e-6,lg*lg-dz*dz)); if(hd>mx){ const q=mx/hd; I.legs[s].p=[h[0]+(f[0]-h[0])*q, h[1]+(f[1]-h[1])*q, f[2]]; } }
       for(const s of ['L','R']){ const g=G(s); I.arms[s]={ w:thighHand(K,s), el:[g*SIT.el[0],SIT.el[1],SIT.el[2]] }; } }
     const thighHand=(K,s)=>[G(s)*SIT.hand[0]*K.k.x, (SIT.back+SIT.hand[1])*K.k.l, SIT.seatZ+SIT.hand[2]*K.k.l];
     function seatPins(I,K,seated,phase,t){ I.pins.seat={ seatZ:SIT.seatZ, at:[0,+(SIT.back*K.k.l).toFixed(4),SIT.seatZ], seated:+seated.toFixed(3), phase, progress:+t.toFixed(3) }; }

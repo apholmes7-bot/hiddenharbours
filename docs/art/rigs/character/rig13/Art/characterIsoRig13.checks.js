@@ -16,7 +16,7 @@
   const mdiff=(A,B)=>{ let m=0; for(let i=0;i<9;i++) m=Math.max(m,Math.abs(A[i]-B[i])); return m; };
   const e=(x)=>x.toFixed(7), GATE=C8.TOL ? C8.TOL.gate_m : 1e-6, R7=C8.R7 || ((k,v)=>typeof v==='number' ? +v.toFixed(7) : v);
   let FISH=null; const fisherH=()=>{ if(!FISH){ const F=C8.buildOf('fisher'), S=C8.evalClip('idle',0,F); FISH={ want:(F.D.headZ+F.D.crown[2]).toFixed(3), idle:C8.pinsOf(Object.assign(S,{ B:F })).head[2].toFixed(3) }; } return FISH; };
-  function frames(){ const o=[]; for(const n of C8.clipNames()){ const cd=C8.clipDef(n), A=C8.ANIMS[cd.anim]; for(let k=0;k<A.frames;k++) o.push({ n, cd, k, u:C8.uOf(cd.anim,k) }); } return o; }
+  function frames(){ const o=[]; for(const n of C8.clipNames()){ const cd=C8.clipDef(n), A=C8.ANIMS[cd.row||cd.anim]; for(let k=0;k<A.frames;k++) o.push({ n, cd, k, u:C8.uOf(cd.row||cd.anim,k) }); } return o; }
   /* the bind mesh skinned by a set of world frames — every face, groups included */
   function skin(B, W){ const M=W.map((w,i)=>({ R:w.R, t:sub(w.p, mV(w.R, B.sk.bones[i].p)) })), out=[];
     for(const f of B.mesh.faces) for(let k=0;k<f.v.length;k++){ const sk=f.bone[k], p=f.v[k];
@@ -95,7 +95,7 @@
       let worst=0, at='', n=0;
       for(const name of C8.clipNames()){ const cl=C8.clip(name,B.key), cd=C8.clipDef(name);
         for(const tr of cl.tracks){ const L=B.sk.bones.map(b=>{ const x=tr.bones[b.id]; return { p:x.pos, R:C8.matOf(x.rot) }; });
-          const d=maxDelta(skin(B, worldsFromLocals(B,L)), skin(B, C8.evalClip(name,C8.uOf(cd.anim,tr.frame),B).W)); if(d>worst){ worst=d; at=name+' f'+tr.frame; } n++; }
+          const d=maxDelta(skin(B, worldsFromLocals(B,L)), skin(B, C8.evalClip(name,C8.uOf(cd.row||cd.anim,tr.frame),B).W)); if(d>worst){ worst=d; at=name+' f'+tr.frame; } n++; }
         yield n; }
       return { pass:worst<GATE, value:e(worst)+' m', detail:n+' frames through clip() → quaternion → matrix → FK → linear-blend skin, against the solver\'s own worlds. Worst '+e(worst)+' m'+(at?' at '+at:'')+'; gate '+GATE+' m.' }; } },
     { id:'continuity', title:'Quaternion tracks stay in one hemisphere frame to frame', *run(B){
@@ -120,7 +120,7 @@
         detail:n+' rocked frames (every clip, every frame, four sea states). Bones touched: '+[...touched].join(', ')+'. Every other bone unchanged to '+e(other)+'. Deltas equal the table (keyed on the rock alone) to '+e(tabl)+'; clip + table through quaternions skins to the rocked solve within '+e(exp)+' m. Table: '+T.rows.length+' rows. Rig 7 part 2 measured 21 of 45 bones and 176° of arm spread for one rock.' }; } },
     { id:'loops', title:'Loops close: u = 1 is u = 0, the ladder included (it is body-anchored)', *run(B){
       let worst=0, at='', n=0;
-      for(const name of C8.clipNames()){ const cd=C8.clipDef(name), A=C8.ANIMS[cd.anim]; if(A.oneShot) continue;
+      for(const name of C8.clipNames()){ const cd=C8.clipDef(name), A=C8.ANIMS[cd.row||cd.anim]; if(A.oneShot) continue;
         const d=maxDelta(skin(B,C8.evalClip(name,0,B).W), skin(B,C8.evalClip(name,1,B).W)); if(d>worst){ worst=d; at=name; } n++; yield n; }
       return { pass:worst<GATE, value:e(worst)+' m', detail:n+' looping clips. Worst seam '+e(worst)+' m'+(at?' ('+at+')':'')+'.' }; } },
     { id:'handoffs', title:'One-shots meet the clips they hand to, to the micron', *run(B){
@@ -172,8 +172,8 @@
     { id:'travel', title:'No limb teleports: every vertex moves ≤ 0.35 m between frames (scaled by limb length)', *run(B){
       let worst=0, at='', n=0, cl=0, clA='', tr=0, trA=''; const fast={ reach:0, boardDown:0 }, kk=C8.kOf(B.D), gate=0.35*Math.max(1,kk.a,kk.l,kk.x), P=PARTS(B);
       const mvd=(A2,B2)=>{ let m=0, mc=0; for(let i=0;i<A2.length;i++){ const d=dist(A2[i],B2[i]); if(CLOTH[P[i]]) mc=Math.max(mc,d); else m=Math.max(m,d); } return [m,mc]; };
-      for(const name of C8.clipNames()){ const cd=C8.clipDef(name), A=C8.ANIMS[cd.anim]; let prev=null, first=null;
-        for(let k=0;k<A.frames;k++){ const V=skin(B,C8.evalClip(name,C8.uOf(cd.anim,k),B).W); if(!first) first=V;
+      for(const name of C8.clipNames()){ const cd=C8.clipDef(name), A=C8.ANIMS[cd.row||cd.anim]; let prev=null, first=null;
+        for(let k=0;k<A.frames;k++){ const V=skin(B,C8.evalClip(name,C8.uOf(cd.row||cd.anim,k),B).W); if(!first) first=V;
           if(prev){ const [d,dc]=mvd(prev,V); if(dc>cl){ cl=dc; clA=name+' f'+(k-1)+'→'+k; } if(fast[cd.anim]!=null) fast[cd.anim]=Math.max(fast[cd.anim],d); else if(REPORT_ONLY[cd.anim]==='transition' || (small(B) && WORLD[cd.anim])){ if(d>tr){ tr=d; trA=name+' f'+(k-1)+'→'+k; } } else if(d>worst){ worst=d; at=name+' f'+(k-1)+'→'+k; } } prev=V; }
         if(!A.oneShot && !C8.SEGMENTS[cd.anim]){ const d=mvd(prev,first)[0]; if(d>worst){ worst=d; at=name+' wrap'; } }
         n++; yield n; }

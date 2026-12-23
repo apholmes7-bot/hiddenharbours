@@ -234,7 +234,12 @@
   /* the four stances rig 7 part 1 named — same frames and ms as the clip they ride */
   const CARRY_CLIPS = { helm_idle:{ anim:'idle', carry:'helm' }, helm_walk:{ anim:'walk', carry:'helm' },
                         oars_idle:{ anim:'idle', carry:'oars' }, oars_row:{ anim:'walk', carry:'oars' } };
+  /* 13.0 CALIBRATED CLIPS: one of the rig's own clips held to one boat's seat, wheel, grips and footwells (or read at a finer step). A row is
+     { anim, carry, opts, uScale }: the clip it is, the world opts it is always called with, and the share of the source's loop it plays. Its
+     frames and ms are its own row in ANIMS. Filled by characterIsoRig13.helm.js from the seated-helm and row-stroke contracts. */
+  const CALIBRATED = {};
   function clipDef(name){
+    if(CALIBRATED[name]) return Object.assign({ name, stance:name, row:name }, CALIBRATED[name]);
     if(ANIMS[name]) return { name, anim:name, carry:null };
     if(CARRY_CLIPS[name]) return Object.assign({ name, stance:name }, CARRY_CLIPS[name]);
     const m=/^(\w+)\+(\w+)$/.exec(name||'');
@@ -1541,7 +1546,7 @@
   function intentOf(name, u, B, opts){
     const cd=clipDef(name); if(!cd) throw new Error('characterIsoRig13: no clip "'+name+'"');
     if(!POSES) throw new Error('characterIsoRig13: load characterIsoRig13.poses.js');
-    const K=ctxOf(cd, opts, B), I=baseIntent(B.D);
+    const K=ctxOf(cd, cd.opts ? Object.assign({}, opts, cd.opts) : opts, B), I=baseIntent(B.D); if(cd.uScale) u*=cd.uScale;   // 13.0: a calibrated clip always sits at its own boat's seat
     POSES[cd.anim](u, I, K); if(cd.carry && CARRY_STYLE[cd.carry]) CARRY_STYLE[cd.carry](u, I, K);
     const SW=cd.anim==='walkStooped' ? STANCES[B.b.stance] : null, so=(NO_STOOP[cd.anim] ? 0 : B.D.stoop)+(SW && SW.walk ? SW.stoop*STANCE_WALK.stoop : 0); if(so){ I.spine.pitch=(I.spine.pitch||0)+so*0.5; I.chest.pitch=(I.chest.pitch||0)+so*0.5; I.neck.pitch=(I.neck.pitch||0)-so*0.6; I.head.pitch=(I.head.pitch||0)-so*0.25; }
     if(REACH_HELD[cd.anim]) holdInReach(I,B);
@@ -1562,8 +1567,8 @@
       out[id]={ pos:l.p.slice(), rot:q, rotEuler:eulerZYX(l.R) }; }); return out; }
   const toolTrack=(I)=>I.tool ? { held:!!I.tool.held, kind:I.tool.kind||null, pitch:+(+I.tool.pitch||0).toFixed(3), yaw:+(+I.tool.yaw||0).toFixed(3), bend:+(+I.tool.bend||0).toFixed(4), len:I.tool.len||null, advisory:!!I.tool.advisory } : { held:false };
   function clip(name, build, opts){
-    const cd=clipDef(name); if(!cd) return null; const A=ANIMS[cd.anim], B=buildOf(build), tracks=[]; let prev=null;
-    for(let k=0;k<A.frames;k++){ const u=uOf(cd.anim,k), S=evalClip(name,u,B,opts), bones=exportLocals(S.loc,B.sk,prev); prev=bones;
+    const cd=clipDef(name); if(!cd) return null; const A=ANIMS[cd.row||cd.anim], B=buildOf(build), tracks=[]; let prev=null;
+    for(let k=0;k<A.frames;k++){ const u=uOf(cd.row||cd.anim,k), S=evalClip(name,u,B,opts), bones=exportLocals(S.loc,B.sk,prev); prev=bones;
       tracks.push({ frame:k, u:+u.toFixed(6), ms:k*A.ms, bones, face:Object.assign({},S.I.face), tool:toolTrack(S.I) }); }
     return { name, anim:cd.anim, carry:cd.carry||null, stance:cd.stance||null, build:B.key, frames:A.frames, ms:A.ms, duration:A.frames*A.ms,
       loop:!A.oneShot, settle:!!A.settle, mount:ANIM_MOUNT[cd.anim], pin: cd.carry ? CARRIES[cd.carry].pin : null, bones:B.sk.bones.map(b=>b.id), tracks };
@@ -1605,8 +1610,8 @@
     aimBar:{ deg:AIM.bar_deg, share:AIM.share, distance_m:AIM.distance_m, bearings_deg:AIM.bearings_deg, dz_m:AIM.dz_m, targets:AIM.targets, measure:AIM.measure },
     headShare:LOOK.headShare, eyes:{ left:'eyes.left', centre:'eyes.open', right:'eyes.right', beyond_deg:LOOK.eyesBeyond_deg, rule:'eyes.right when need.yaw - turn.yaw > beyond_deg, eyes.left when < -beyond_deg, else eyes.open; only in place of eyes.open (half, shut and wide stay as the clip has them); vertical gaze is the head pitch' } }; }
   function gameplay(build, opts){ const B=buildOf(build), out={};
-    for(const name of clipNames()){ const cd=clipDef(name), A=ANIMS[cd.anim], fr=[];
-      for(let k=0;k<A.frames;k++){ const u=uOf(cd.anim,k), S=evalClip(name,u,B,opts); fr.push(Object.assign({ frame:k, u:+u.toFixed(6) }, pinsOf(S))); }
+    for(const name of clipNames()){ const cd=clipDef(name), A=ANIMS[cd.row||cd.anim], fr=[];
+      for(let k=0;k<A.frames;k++){ const u=uOf(cd.row||cd.anim,k), S=evalClip(name,u,B,opts); fr.push(Object.assign({ frame:k, u:+u.toFixed(6) }, pinsOf(S))); }
       const S0=evalClip(name,0,B,opts);
       out[name]={ anim:cd.anim, carry:cd.carry||null, mount:ANIM_MOUNT[cd.anim], frames:A.frames, ms:A.ms, loop:!A.oneShot, settle:!!A.settle,
         speed_mps:S0.I.meta.speed!=null ? S0.I.meta.speed : null, handoff:S0.I.meta.handoff||null, pins:fr }; }
@@ -1635,7 +1640,7 @@
     for(const [k,v] of Object.entries(B.mats)) m[k]=v.fixed ? { color:v.ramp[0], fixed:true } : { ramp:v.ramp, gain:v.gain, bias:v.bias, lo:v.lo, hi:v.hi, off:v.off };
     return Object.assign({}, SHADING, { materials:m }); }
   function sizes(build){ const B=buildOf(build), f=B.mesh.faces, tris=f.reduce((s,x)=>s+x.v.length-2,0), verts=f.reduce((s,x)=>s+x.v.length,0);
-    const frames=clipNames().reduce((s,n)=>s+ANIMS[clipDef(n).anim].frames,0);
+    const frames=clipNames().reduce((s,n)=>s+ANIMS[clipDef(n).row||clipDef(n).anim].frames,0);
     /* 10.3: counted at 7 decimals, as the builds print it, so every engine counts the same bytes */
     return { bones:B.sk.bones.length, deform:B.sk.deform, faces:f.length, tris, verts, clipCount:clipNames().length, frames, bindBytes:JSON.stringify(f, R7).length }; }
   function exportBuild(build, opts){ const B=buildOf(build);
@@ -1754,14 +1759,14 @@
       if(src) out[i]=mixHex(SHADING.keyline, src, SHADING.keylineMix); }
     const rgba=new Uint8ClampedArray(N*4);
     for(let i=0;i<N;i++){ const c=out[i]; if(!c) continue; rgba[i*4]=parseInt(c.slice(1,3),16); rgba[i*4+1]=parseInt(c.slice(3,5),16); rgba[i*4+2]=parseInt(c.slice(5,7),16); rgba[i*4+3]=255; }
-    return { rgba, W:Wd, H:Hd, mat, step:stp, lit, face:fid, mats:keysM, faces, specks, speckAt, islands }; }
+    return { rgba, W:Wd, H:Hd, mat, dep, step:stp, lit, face:fid, mats:keysM, faces, specks, speckAt, islands }; }
   function paintSolved(S, B, o){ o=o||{}; const C=camOf(o), faces=posed(S,B,o.face); let snap=null;
     if(o.snapHead!==false){ const hq=proj(fkp(S.W[B.sk.ix.head], B.D.headMid), C); snap=[Math.round(hq.sx-0.5)+0.5-hq.sx, Math.round(hq.sy-0.5)+0.5-hq.sy]; }
     const GR=o.sky ? skyGrade(o.sky) : null, R=paint(faces, C, B.mats, { snap, keyline:o.keyline, edges:o.edges, countSpecks:o.countSpecks, grade:GR, flat:(S.I && S.I.meta && S.I.meta.folded) ? FOLD_FLAT : null }); R.cam=C; R.snap=snap; R.grade=GR; return R; }
   function rockOf(o){ if(o.rock) return o.rock; if(!(o.roll||o.pitch)) return null; const c=o.counter==null?1:+o.counter; return c ? { roll:o.roll||0, pitch:o.pitch||0, counter:c } : null; }
   /* render({clip, frame | u, dir | yaw, build, opts, roll, pitch, counter, face, keyline, edges, px}) */
   function render(o){ o=o||{}; const B=buildOf(o.build), name=o.clip||'idle', cd=clipDef(name); if(!cd) throw new Error('characterIsoRig13: no clip "'+name+'"');
-    const A=ANIMS[cd.anim], u = o.u!=null ? o.u : uOf(cd.anim, (((o.frame||0)%A.frames)+A.frames)%A.frames);
+    const A=ANIMS[cd.row||cd.anim], u = o.u!=null ? o.u : uOf(cd.row||cd.anim, (((o.frame||0)%A.frames)+A.frames)%A.frames);
     const S=evalClip(name, u, B, o.opts, rockOf(o), o.look), R=paintSolved(S, B, o); R.S=S; return R; }
   /* ============================ 10.0: the terrain's light ============================
      sky = WeatherSky.at(...) or WeatherSky's preset result: sunF (east, south, up), sunI, skyI, expo, kc ka, ac aa amb, wash wa, fog fogC.
@@ -1782,7 +1787,7 @@
      mask: 1 the sun's shadow, 2 the contact patch; cell pixels from (x0, y0), which may be negative (a low sun throws it far; maxLen m caps
      each point's throw). The engine sets the masked texels' sun visibility to 0 (TerrainLight5's vis), as a tree's cast shadow does. */
   function shadow(o){ o=o||{}; const B=buildOf(o.build), name=o.clip||'idle', cd=clipDef(name); if(!cd) throw new Error('characterIsoRig13: no clip "'+name+'"');
-    const A=ANIMS[cd.anim], u = o.u!=null ? o.u : uOf(cd.anim, (((o.frame||0)%A.frames)+A.frames)%A.frames);
+    const A=ANIMS[cd.row||cd.anim], u = o.u!=null ? o.u : uOf(cd.row||cd.anim, (((o.frame||0)%A.frames)+A.frames)%A.frames);
     const S=o.S||evalClip(name, u, B, o.opts, rockOf(o), o.look), C=camOf(o), faces=posed(S,B,o.face), sky=o.sky||null;
     const sun=!!(sky && (sky.sunI||0)>0.08 && sky.sunF && sky.sunF[2]>0.02), L=sun ? [sky.sunF[0],-sky.sunF[1],sky.sunF[2]] : null, tris=[];
     let x0=Infinity, x1=-Infinity, y0=Infinity, y1=-Infinity;
@@ -1808,7 +1813,7 @@
   const zcOfBuild=(B,z)=>1.31+((B.D.headZ+(z-B.D.headZ)/B.D.kH)-B.D.eyeZ)/B.D.zs;   /* 10.0: undo the head's scale first */
 
   const API = {
-    rig:'characterIsoRig13', pass:13, revision:'13.0', PX, W, H, pivot:PIVOT, ELEV, order:ORDER, SHADING, DITHER, TOL, INK, INK_ROLES, SKIRT_FIT:SKIRT, EYE_WHITE, EYE_ON_DARK, FACE_VALUE, BRIM_BEARD, AIM, R7, BOTTOMS, garmentOf, BEARDS, randomBuild, CAST10, NPCS,
+    rig:'characterIsoRig13', pass:13, revision:'13.0', PX, W, H, pivot:PIVOT, ELEV, order:ORDER, SHADING, DITHER, TOL, INK, INK_ROLES, CALIBRATED, SKIRT_FIT:SKIRT, EYE_WHITE, EYE_ON_DARK, FACE_VALUE, BRIM_BEARD, AIM, R7, BOTTOMS, garmentOf, BEARDS, randomBuild, CAST10, NPCS,
     ANIMS, ANIMS_SHIPPED, SEGMENTS, GROUPS, ANIM_MOUNT, CARRIES, CARRY_ORDER, CARRY_CLIPS, CONTRACT, BUILDS, CAST, READY, SOCKETS, HUMANOID,
     OPTIONS, FIELDS, PERSON_FIELDS, PERSON_OPTIONS, PERSON_DEFAULT, RETIRED, withPerson, STANCES, STANCE_CLIPS, STANCE_WALK, FOLD_FLAT, LONE, LONE_SKIN, LONE_TONE, STUBBLE, HAT_BAND, clearCache:()=>{ for(const k in _cache) delete _cache[k]; }, GREYING, SPECKS, HEAD_SIZES, PROPORTIONS, AGES, SHAPE, SEX, FRAMES, frameOf, HEADS, GARMENTS, HATS, EYE_SHAPES, ROLES, PT_UNDER, FACE_EMPTY, HSTEP, normBuild, buildKey, dimsOf, kOf, zmOf,
     palettes:{ SKINS, HAIRS, OUTFITS, SHIRTS, HATCOLS, APRONS, EYES },
