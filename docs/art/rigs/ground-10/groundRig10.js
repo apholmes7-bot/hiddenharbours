@@ -60,7 +60,7 @@
     grit: [CL.SOIL, .62, '#7f7461', '#7c715e', '#7b6f5c', '#7c7262'], gritB: [CL.ROCK, .7, '#8d8576', '#8a8273', '#898071', '#8a8377'],
     lichen: [CL.ROCK, .5, '#87856c', '#838268', '#858268', '#898571'], thrift: [CL.VEG, .62, '#6e6a44', '#666343', '#6c5a43', '#726550'],
     matA: [CL.VEG, .62, '#666437', '#5a5a34', '#67503a', '#6d6047'], matB: [CL.VEG, .62, '#73703d', '#66633a', '#74593f', '#786a4f'], matC: [CL.VEG, .62, '#5b5a32', '#525231', '#5c4935', '#625741'], turfy: [CL.VEG, .62, '#77734a', '#6e6b45', '#7a644a', '#7b7056'],
-    wine: [CL.VEG, .66, '#6d5a3a', '#5f5535', '#7a343a', '#6b4a41'], wineB: [CL.VEG, .66, '#7b6440', '#6b5c39', '#8d4042', '#785448'],
+    wine: [CL.VEG, .66, '#6d5a3a', '#5f5535', '#6d3f38', '#685044'], wineB: [CL.VEG, .66, '#7b6440', '#6b5c39', '#7b4a3e', '#735a4a'],
     peat: [CL.MUD, .62, '#493c2d', '#46392c', '#48392c', '#4e4338'], peatB: [CL.MUD, .62, '#524435', '#4f4133', '#524134', '#574b3f'],
     wetA: [CL.VEG, .66, '#575a30', '#4e5430', '#5e5531', '#5b543d'], wetB: [CL.VEG, .66, '#636533', '#596034', '#6c5c35', '#655e44'], wetC: [CL.VEG, .66, '#4d502d', '#474b2d', '#53482e', '#524b38'],
     // the plots
@@ -205,7 +205,7 @@
 
   // ---- the materials ---------------------------------------------------------------------------------------------
   const MATS = {
-    grass: { name: 'Grass', variants: 3, relief: 2, round: [2, 2, 1], chunkOffset: true, seeds: [1114, 2244, 3738],
+    grass: { name: 'Grass', variants: 3, relief: 2, round: [2, 2, 1], chunkOffset: true, seeds: [1388, 2440, 3856],
       steps: ['thin turf: short, worn, soil showing evenly', 'sward: calm and full', 'rank meadow: deep and coarse, straw and seed heads lying in it'],
       paint(c, st) {
         const t = c.t;
@@ -213,16 +213,16 @@
           const A = c.pal('thinA'), B = c.pal('thinB'), C = c.pal('thinC'), S = c.pal('soil');
           t.fill(A, 2, 0);
           const bare = c.sites(21, .85, 5, 12); for (const q of bare) { q.rx = 3 + q.r * 3; q.ry = 2 + q.r2 * 1.8; pad(c, q, q.rx + 1.5, q.ry + 1.5, S, { z: -20, h: -.02 }); } const G = gaps(bare);
-          sward(c, { cells: 21, salt: 10, pitch: 4.2, reach: 12, cut: [-.8, .8], ragged: 1, skip: s => G(s.x, s.y - 1) < 1, w: [5, 8], b: 2.6, L: 1.8, teeth: .5, lean: 0, tones: [C, A, B], blades: [A, B, B], litP: .4, run: 3, h: .07 });
+          sward(c, { cells: 21, salt: 10, pitch: 4.2, reach: 8, cut: [-.8, .8], ragged: 1, skip: s => G(s.x, s.y - 1) < 1, w: [5, 8], b: 2.6, L: 1.8, teeth: .5, lean: 0, tones: [C, A, B], blades: [A, B, B], litP: .4, run: 3, h: .07 });
         } else if (st === 1) {
           const A = c.pal('turfA'), B = c.pal('turfB'), C = c.pal('turfC'), D = c.pal('turfD'); t.fill(A, 2, 0);
-          sward(c, { cells: 17, salt: 20, pitch: 7, reach: 16, cut: [-.7, .8], ragged: .9, w: [8, 12], b: 4, L: 3, teeth: .55, lean: 1, tones: [C, A, B], blades: [A, B, D], litP: .5, run: 4, h: .11 });
+          sward(c, { cells: 17, salt: 20, pitch: 7, reach: 11, cut: [-.7, .8], ragged: .9, w: [8, 12], b: 4, L: 3, teeth: .55, lean: 1, tones: [C, A, B], blades: [A, B, D], litP: .5, run: 4, h: .11 });
         } else {
           const A = c.pal('rankA'), B = c.pal('rankB'), C = c.pal('rankC'), D = c.pal('rankD'), S = c.pal('straw'), H = c.pal('seed'); t.fill(A, 2, 0);
-          sward(c, { cells: 15, salt: 30, pitch: 8, reach: 24, cut: [-.75, .75], ragged: 1.2, w: [10, 16], b: 5, L: 7, teeth: .55, lean: 2, tones: [C, A, B], blades: [A, B, D], alt: H, altP: .14, litP: .5, run: 7, h: .3 });
+          sward(c, { cells: 15, salt: 30, pitch: 8, reach: 17, cut: [-.75, .75], ragged: 1.2, w: [10, 16], b: 5, L: 7, teeth: .55, lean: 2, tones: [C, A, B], blades: [A, B, D], alt: H, altP: .14, litP: .5, run: 7, h: .3 });
           /* the long grass that has gone over: a lock of it lodged one way, laid blade against blade so it reads as one soft shape,
              with a blade or two of it paler and one of them straw, some still carrying a head */
-          for (const s of c.sites(19, .95, 40, 30)) {
+          for (const s of c.sites(19, .95, 40, 13)) {
             const left = s.r3 < .5, a = (left ? 0 : Math.PI) + (s.r2 - .5) * 1.3, bend = (left ? 1 : -1) * (.03 + s.h(6) * .05), n = 4 + Math.floor(s.h(8) * 4), dry = Math.floor(s.h(7) * n * 1.15), L0 = 9 + s.h(9) * 7;
             for (let q = 0; q < n; q++) {
               const u = (q + .5) / n * 2 - 1, L = L0 * (1 - .45 * u * u) * (.8 + .4 * s.h(40 + q)), edge = s.h(50 + q), p = q === dry ? S : edge > .72 ? D : edge > .55 ? H : B;
@@ -286,41 +286,43 @@
         const t = c.t;
         if (st === 0) {
           const A = c.pal('grit'), B = c.pal('gritB'), L = c.pal('lichen'), M = c.pal('thrift'), D = c.pal('turfy'), W = c.pal('wine'); t.fill(A, 2, 0);
-          for (const s of c.sites(17, .9, 3, 6, s => s.r < .7)) lump(c, s.x, s.y, 3 + Math.floor(s.r2 * 2), 2 + Math.floor(s.r3 * 2), B, { h: .4, z: 3 });
+          for (const s of c.sites(26, .9, 3, 6, s => s.r < .6)) pad(c, s, 2 + s.r2 * 1.2, 1.4 + s.r3 * .8, B, { h: .2, dome: .3, z: 3 });
           for (const s of c.sites(10, .9, 4, 14, s => s.r < .8)) pad(c, s, 3.4 + s.r2 * 5, 2.4 + s.r2 * 3, L, { z: 2, h: .1 });
-          const F = c.field(23, 9);
-          for (const s of c.sites(5, .9, 10, 10)) { const f = F(s.x, s.y) + (s.r - .5) * .5; if (f < .72) continue; clump(c, s, { w: 5 + Math.floor(s.r2 * 4), b: 2.6, L: 1.3, teeth: .4, p: s.h(6) < .15 ? W : M, blade: D, litP: .4, run: 2, h: .24, z: 10 }); }
+          const F = c.field(23, 9), R = c.field(11, 8);
+          for (const s of c.sites(5, .9, 10, 10)) { const f = F(s.x, s.y) + (s.r - .5) * .5; if (f < .72) continue; clump(c, s, { w: 5 + Math.floor(s.r2 * 4), b: 2.6, L: 1.3, teeth: .4, p: R(s.x, s.y) + (s.h(6) - .5) * .8 > .8 ? W : M, blade: D, litP: .4, run: 2, h: .24, z: 10 }); }
         } else if (st === 1) {
           const A = c.pal('matA'), B = c.pal('matB'), C = c.pal('matC'), W = c.pal('wine'), X = c.pal('wineB'); t.fill(A, 2, 0);
           const F = c.field(17, 10), R = c.field(12, 11);
           for (const s of c.sites(5.2, .9, 12, 11)) {
-            const f = F(s.x, s.y) + (s.r - .5), k = f > .75 ? 2 : f < -.7 ? 0 : 1, red = R(s.x, s.y) + (s.h(7) - .5) * .5 > .75;
-            clump(c, s, { w: 6 + Math.floor(s.r2 * 4), b: 3, L: 1.3, teeth: .4, p: red ? (k === 2 ? X : W) : [C, A, B][k], blade: red ? X : [A, B, B][k], litP: .4, run: 2, h: .2 });
+            const f = F(s.x, s.y) + (s.r - .5), k = f > .75 ? 2 : f < -.7 ? 0 : 1, red = R(s.x, s.y) + (s.h(7) - .5) * 1.5 > .7;
+            clump(c, s, { w: 6 + Math.floor(s.r2 * 4), b: 3, L: 1.3, teeth: .4, p: red ? (k === 2 ? X : W) : [C, A, B][k], blade: red ? X : [A, B, B][k], litP: .4, run: 2, h: .13 });
           }
         } else {
           const A = c.pal('peat'), B = c.pal('peatB'), M = c.pal('wetA'), O = c.pal('wetB'), Q = c.pal('wetC'), W = c.pal('wine'); t.fill(A, 2, 0);
           for (const s of c.sites(10, .9, 3, 9, s => s.r < .7)) pad(c, s, 3 + s.r2 * 3, 1.8 + s.r2 * 1.4, B, { z: 1, h: .1 });
-          const F = c.field(19, 10);
-          for (const s of c.sites(5, .9, 11, 12)) { const f = F(s.x, s.y) + (s.r - .5) * .9; if (f < .55) continue; pad(c, s, 3 + s.r2 * 2.6, 2.2 + s.r2 * 1.5, s.h(6) < .1 ? W : f > 1.1 ? M : Q, { z: 4, h: .2, dome: .2, crown: f > 1.2 ? O : M }); }
+          const F = c.field(29, 10);
+          for (const s of c.sites(5, .9, 11, 9)) { const f = F(s.x, s.y) + (s.r - .5) * 1.5; if (f < .45) continue; pad(c, s, 3 + s.r2 * 2.6, 2.2 + s.r2 * 1.5, s.h(6) < .07 ? W : f > 1.1 ? M : Q, { z: 4, h: .2, dome: .2, crown: f > 1.35 ? O : f > .9 ? M : null }); }
         }
       } },
     tilled: { name: 'Tilled', variants: 1, relief: 2, chunkOffset: true, seeds: [5063, 6193, 7050],
       steps: ['scattered clods and stubble', 'raked red soil', 'fresh dark turned earth'],
       paint(c, st) {
         const t = c.t;
-        const crumbs = (pitch, salt, keep, w, p, h, z) => { for (const s of c.sites(pitch, .95, salt, 8, s => s.r < keep)) lump(c, s.x, s.y, w[0] + Math.floor(s.r2 * (w[1] - w[0] + 1)), Math.max(2, w[0] - 1 + Math.floor(s.r3 * (w[1] - w[0]))), typeof p === 'function' ? p(s) : p, { h: h * (.7 + .6 * s.h(6)), z: z + s.h(7) }); };
         if (st === 0) {
           const A = c.pal('dryA'), B = c.pal('dryB'), C = c.pal('rakeB'), S = c.pal('stubble'); t.fill(A, 2, 0);
           for (const s of c.sites(13, .9, 3, 10, s => s.r < .8)) pad(c, s, 4 + s.r2 * 4, 2.4 + s.r2 * 2, B, { z: 1, h: .05 });
-          crumbs(13, 10, .7, [3, 5], C, .8, 4);
+          for (const s of c.sites(14, .9, 10, 8, s => s.r < .7)) pad(c, s, 1.8 + s.r2 * 1.6, 1.4 + s.r3, C, { z: 4, h: .3, dome: .5 });
           for (const s of c.sites(15, .9, 20, 8, s => s.r < .85)) { const n = 2 + Math.floor(s.r2 * 2.5); for (let q = 0; q < n; q++) { const x = s.x + q * 2 + Math.round((s.h(20 + q) - .5) * 1), y = s.y + Math.round((s.h(30 + q) - .5) * 4), L = 3 + Math.floor(s.h(40 + q) * 2); for (let r = 0; r < L; r++) c.lay(x, y - r, S, 2, .3, 30); } }
         } else if (st === 1) {
           const A = c.pal('rakeA'), B = c.pal('rakeB'), C = c.pal('rakeC'); t.fill(A, 2, 0);
-          const F = c.field(27, 9); for (const s of c.sites(4.6, .95, 5, 8)) { const f = F(s.x, s.y) + (s.r - .5) * 1.2; if (Math.abs(f) < .75) continue; pad(c, s, 2.6 + s.r2 * 2, 1.7 + s.r2, f > 0 ? B : C, { z: 1, h: f > 0 ? .2 : -.1 }); }
-          crumbs(7.5, 10, .7, [2, 4], s => s.r2 < .6 ? B : A, .5, 6);
+          const F = c.field(27, 9); for (const s of c.sites(4.6, .95, 5, 8)) { const f = F(s.x, s.y) + (s.r - .5) * 1.2; if (Math.abs(f) < .75) continue; pad(c, s, 2.6 + s.r2 * 2, 1.7 + s.r2, f > 0 ? B : C, { z: 1, h: f > 0 ? .1 : -.06 }); }
+          for (const s of c.sites(9, .95, 10, 7, s => s.r < .6)) pad(c, s, 1.6 + s.r2 * 1.4, 1.2 + s.r3 * .8, s.h(6) < .5 ? B : A, { z: 6, h: .15, dome: .3 });
         } else {
-          const A = c.pal('turnA'), B = c.pal('turnB'), C = c.pal('turnC'); t.fill(C, 2, -.2);
-          crumbs(8, 10, .95, [8, 12], A, 1.1, 2); crumbs(12, 11, .85, [7, 11], s => s.r2 < .6 ? B : A, 1.3, 12); crumbs(13, 12, .5, [3, 4], B, .7, 24);
+          const A = c.pal('turnA'), B = c.pal('turnB'), C = c.pal('turnC'); t.fill(A, 2, 0);
+          /* slabs the spade has turned, broken-edged, with dark hollows left between them; not lumps, or it reads as cobbles */
+          const F = c.field(25, 9);
+          for (const s of c.sites(6.4, .95, 10, 12)) { const f = F(s.x, s.y) + (s.r - .5) * 1.6; if (f < -.35) pad(c, s, 2.6 + s.r2 * 3.2, 1.6 + s.r3 * 1.5, C, { z: 1, h: -.24 }); else if (f > .5) pad(c, s, 2.8 + s.r2 * 3.4, 1.9 + s.r3 * 1.5, B, { z: 2, h: .26, dome: .35 }); }
+          for (const s of c.sites(15, .95, 12, 9, s => s.r < .7)) pad(c, s, 2.4 + s.r2 * 1.8, 1.8 + s.r3, B, { z: 6, h: .4, dome: .6 });
         }
       } },
     marsh: { name: 'Marsh', variants: 1, relief: 2, chunkOffset: true, seeds: [6281, 7255, 8268],
