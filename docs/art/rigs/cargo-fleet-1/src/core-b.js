@@ -1,5 +1,5 @@
   // ==== SHIPYARD CORE, part B: fittings ====================================================================
-  const R_=0.23, WALL=0.08;
+  const R_=0.23, WALL=0.08, BIG=L>80;                      // on the longest ships the smallest trims are left off: nobody sees them at that size
   // a rail along points [x,y,z] (their feet): stanchions, a top rail and a middle rail. skip: stretches left open (a gate)
   function rail(pts,h,m,o){ o=o||{}; m=m||'house'; h=h||1.0; for(let i=0;i<pts.length;i++){ const p=pts[i]; if(!(o.noPost&&o.noPost.includes(i))) add(tube(p,[p[0],p[1],p[2]+h-0.03],0.031,m,-0.2));
       if(i+1<pts.length&&!(o.skip&&o.skip.includes(i))){ const q=pts[i+1]; add(tube([p[0],p[1],p[2]+h],[q[0],q[1],q[2]+h],0.036,m,0.3)); add(tube([p[0],p[1],p[2]+h*0.52],[q[0],q[1],q[2]+h*0.52],0.024,m,0)); } } }
@@ -8,7 +8,7 @@
   function hullRail(s,y0,y1,step,m,o){ const gs=GATES.filter(g=>g.s===s&&g.y>y0&&g.y<y1).sort((a,b)=>a.y-b.y), P=(y)=>{ const z=sheerAt(y); return [s*(half(y,z)-0.13),y,z+0.05]; }; let a=y0;
     const run=(p,q)=>{ if(q-p<0.4) return; const n=Math.max(1,Math.round((q-p)/step)), v=[]; for(let i=0;i<=n;i++) v.push(P(lerp(p,q,i/n))); rail(v,(o&&o.h)||0.95,m,o); };
     for(const g of gs){ run(a,g.y-g.w/2); a=g.y+g.w/2; } run(a,y1); }
-  const chainRun=(A,B,m)=>{ const d=vs(B,A), n=Math.max(2,Math.round(Math.hypot(...d)/0.26)), f=[]; for(let i=0;i<n;i++){ const p=va(A,vm(d,(i+0.12)/n)), q=va(A,vm(d,(i+0.88)/n)); f.push(...beam(p,q,i&1?0.16:0.07,i&1?0.07:0.14,m||'iron',i&1?0.9:0.2,{caps:0})); } add(f); };
+  const chainRun=(A,B,m)=>{ const d=vs(B,A), n=Math.max(2,Math.round(Math.hypot(...d)/(BIG?0.34:0.26))), f=[]; for(let i=0;i<n;i++){ const p=va(A,vm(d,(i+0.12)/n)), q=va(A,vm(d,(i+0.88)/n)); f.push(...beam(p,q,i&1?0.16:0.07,i&1?0.07:0.14,m||'iron',i&1?0.9:0.2,{caps:0})); } add(f); };
   function bitts(dk,x,y,z,ax){ add(box(x-(ax?0.16:0.42),x+(ax?0.16:0.42),y-(ax?0.42:0.16),y+(ax?0.42:0.16),z,z+0.07,'iron',{bt:0.4}));
     for(const e of [-0.26,0.26]){ const px=x+(ax?0:e), py=y+(ax?e:0); add(cyl([px,py,z+0.07],[px,py,z+0.55],0.115,0.115,8,'iron',0.6,{caps:0})); add(cyl([px,py,z+0.50],[px,py,z+0.62],0.135,0.17,8,'iron',1.0)); }
     ob(dk,x-(ax?0.17:0.43),x+(ax?0.17:0.43),y-(ax?0.43:0.17),y+(ax?0.43:0.17)); MOOR.push({ type:'bollard', pos:[x,y,z+0.62], dk }); }
@@ -42,7 +42,7 @@
   const ringF=(c,n,r,rt,m,b)=>{ const Fm=frame(c,va(c,n)), f=[]; for(let k=0;k<8;k++){ const a=k*Math.PI/4+Math.PI/8, e=a+Math.PI/4, P=(q,rr,z)=>va(va(c,vm(va(vm(Fm.r,Math.cos(q)),vm(Fm.u,Math.sin(q))),rr)),vm(n,z)); fc(f,[P(a,r-rt,0.05),P(a,r+rt,0.05),P(e,r+rt,0.05),P(e,r-rt,0.05)],(k&1)?m:'house',b,0.04,n); } return f; };
   const buoy=(c,n)=>add(ringF(c,n,0.27,0.09,'safe',0.6));
   function raft(dk,x,y,z,ax){ const d=ax==='y'?[0,1,0]:[1,0,0], A=va([x,y,z+0.46],vm(d,-0.62)), B=va([x,y,z+0.46],vm(d,0.62)); add(box(x-(ax==='y'?0.26:0.5),x+(ax==='y'?0.26:0.5),y-(ax==='y'?0.5:0.26),y+(ax==='y'?0.5:0.26),z,z+0.16,'iron',{bt:0.4})); add(cyl(A,B,0.31,0.31,8,'house',0.4,{caps:2})); for(const t of [0.22,0.5,0.78]){ const p=va(A,vm(vs(B,A),t)); add(cyl(va(p,vm(d,-0.045)),va(p,vm(d,0.045)),0.33,0.33,8,t===0.5?'safe':'iron',0.6,{caps:0})); } if(dk) ob(dk,x-(ax==='y'?0.33:0.64),x+(ax==='y'?0.33:0.64),y-(ax==='y'?0.64:0.33),y+(ax==='y'?0.64:0.33)); }
-  function ladderV(x,y,z0,z1,n,m){ const t=[n[1],-n[0],0], o=vm([n[0],n[1],0],0.12); for(const s of [-1,1]) add(tube(va(va([x,y,z0],o),vm(t,s*0.23)),va(va([x,y,z1],o),vm(t,s*0.23)),0.035,m||'steel',0.2)); for(let z=z0+0.26;z<z1-0.06;z+=0.34){ const p=va(va([x,y,z],o),vm(t,-0.23)), q=va(va([x,y,z],o),vm(t,0.23)); add(fc([],[p,q,va(q,[0,0,0.07]),va(p,[0,0,0.07])],m||'steel',0.7,0,[n[0],n[1],0.01])); } }
+  function ladderV(x,y,z0,z1,n,m){ const t=[n[1],-n[0],0], o=vm([n[0],n[1],0],0.12); for(const s of [-1,1]) add(tube(va(va([x,y,z0],o),vm(t,s*0.23)),va(va([x,y,z1],o),vm(t,s*0.23)),0.035,m||'steel',0.2)); for(let z=z0+0.26;z<z1-0.06;z+=BIG?0.44:0.34){ const p=va(va([x,y,z],o),vm(t,-0.23)), q=va(va([x,y,z],o),vm(t,0.23)); add(fc([],[p,q,va(q,[0,0,0.07]),va(p,[0,0,0.07])],m||'steel',0.7,0,[n[0],n[1],0.01])); } }
 
   // ---- lamps: every light is a drawn lamp on something ----------------------------------------------------
   const LAMPS=[];
@@ -64,7 +64,7 @@
     out.push(...tube(P(w-0.14,z0+0.80,0.07),P(w-0.14,z0+1.14,0.07),0.03,'steel',0.6)); for(const z of [z0+0.30,z1-0.30]) out.push(...tube(P(0.0,z,0.03),P(0.20,z,0.03),0.035,'iron',0.4)); return stamp(out,d.lv,'wall',false); }
   // a storey: four walls with real openings for its doors, a kick strip, a shade line under the deck above, plate seams,
   // windows in frames. hx half breadth, lean: the front's head leans out over its foot. win: { side, port, star, fwd, aft }
-  function block(b){ b.lean=b.lean||0; BLOCKS.push(b); const m=b.mat||'house', H=b.z1-b.z0; at(b.lv,'wall'); const Yf=(z)=>b.y1+b.lean*(z-b.z0)/H;
+  function block(b){ b.lean=b.lean||0; if(BIG&&b.eyebrow==null) b.eyebrow=0; BLOCKS.push(b); const m=b.mat||'house', H=b.z1-b.z0; at(b.lv,'wall'); const Yf=(z)=>b.y1+b.lean*(z-b.z0)/H;
     const wall=(face)=>{ const xw=face==='aft'||face==='fwd', n=DN[face], ds=DOORS.filter(d=>d.blk===b.id&&d.face===face).sort((p,q)=>p.a-q.a), a0=xw?-b.hx:b.y0, a1=xw?b.hx:b.y1, at0=xw?(face==='aft'?b.y0:b.y1):n[0]*b.hx;
       const Q=(s,z,e)=>{ if(face==='fwd') return [s,Yf(z)+e,z]; if(face==='aft') return [s,b.y0-e,z]; return [n[0]*(b.hx+e),s,z]; };
       const quad=(s0,s1,z0,z1,k,mm,e,db)=>{ if(s1-s0<0.01||z1-z0<0.01) return; const end=(s,z)=>(!xw&&s===a1)?Yf(z):s; add(fc([],[Q(end(s0,z0),z0,e||0),Q(end(s1,z0),z0,e||0),Q(end(s1,z1),z1,e||0),Q(end(s0,z1),z1,e||0)],mm||m,k||0,db||0,n)); };
@@ -74,8 +74,8 @@
       quad(s,a1,b.z0,b.z1); const spans=(z0,z1,k,mm,e,db)=>{ let u=a0+0.02; for(const d of ds){ if(z1>d.z0-0.08&&z0<d.z1+0.1){ quad(u,d.a-0.10,z0,z1,k,mm,e,db); u=d.b+0.10; } } quad(u,a1-0.02,z0,z1,k,mm,e,db); };
       if(b.kick!==0) spans(b.z0,b.z0+0.13,-1.4,b.trim||m,0.008,0.01); if(b.shade!==0) spans(b.z1-0.20,b.z1,-1.0,m,0.008,0.01);
       const ws=((b.win||{})[face]||[]).concat(!xw?((b.win||{}).side||[]):[]), taken=ws.map(w=>w[2]==='o'?[w[0]-w[3],w[0]+w[3]]:[w[0],w[1]]).concat(ds.map(d=>[d.a-0.15,d.b+0.15]));
-      for(const w of ws){ if(w[2]==='o'){ const [c,z,,r]=w; add(fc([],ngon(8,r+0.09,(p,q)=>Q(c+p,z+q,0.03)),'steel',0.1,0.03,n)); add(fc([],ngon(8,r,(p,q)=>Q(c+p,z+q,0.055)),'glas',0.2,0.05,n)); if(b.eyebrow!==0) quad(c-r-0.06,c+r+0.06,z+r+0.10,z+r+0.16,0.6,m,0.07,0.04); if((ws.indexOf(w)&1)===0) quad(c-0.07,c+0.08,Math.max(b.z0+0.14,z-r-0.85),z-r-0.10,0,'houseE',0.006,0.012); }
-        else { const [c0,c1,z0,z1]=w, k=Math.min(0.12,(c1-c0)*0.2); add(fc([],rrect(c0-0.09,c1+0.09,z0-0.09,z1+0.09,k+0.04).map(([p,q])=>Q(p,q,0.03)),'iron',0.3,0.03,n)); add(fc([],rrect(c0,c1,z0,z1,k).map(([p,q])=>Q(p,q,0.055)),'glas',w[4]||0.2,0.05,n)); if(b.eyebrow!==0) quad(c0-0.1,c1+0.1,z1+0.12,z1+0.18,0.6,m,0.09,0.04); quad(c0+0.05,c0+0.17,Math.max(b.z0+0.14,z0-0.7),z0-0.10,0,'houseE',0.006,0.012); } }
+      for(const w of ws){ if(w[2]==='o'){ const [c,z,,r]=w; add(fc([],ngon(8,r+0.09,(p,q)=>Q(c+p,z+q,0.03)),'steel',0.1,0.03,n)); add(fc([],ngon(8,r,(p,q)=>Q(c+p,z+q,0.055)),'glas',0.2,0.05,n)); if(b.eyebrow!==0) quad(c-r-0.06,c+r+0.06,z+r+0.10,z+r+0.16,0.6,m,0.07,0.04); if(ws.indexOf(w)%(BIG?3:2)===0) quad(c-0.07,c+0.08,Math.max(b.z0+0.14,z-r-0.85),z-r-0.10,0,'houseE',0.006,0.012); }
+        else { const [c0,c1,z0,z1]=w, k=Math.min(0.12,(c1-c0)*0.2); add(fc([],rrect(c0-0.09,c1+0.09,z0-0.09,z1+0.09,k+0.04).map(([p,q])=>Q(p,q,0.03)),'iron',0.3,0.03,n)); add(fc([],rrect(c0,c1,z0,z1,k).map(([p,q])=>Q(p,q,0.055)),'glas',w[4]||0.2,0.05,n)); if(b.eyebrow!==0) quad(c0-0.1,c1+0.1,z1+0.12,z1+0.18,0.6,m,0.09,0.04); if(!BIG||ws.indexOf(w)%2===0) quad(c0+0.05,c0+0.17,Math.max(b.z0+0.14,z0-0.7),z0-0.10,0,'houseE',0.006,0.012); } }
       const L0=a0+0.4, n0=Math.max(1,Math.round((a1-a0)/2.6)); if(b.seams!==0) for(let i=1;i<n0;i++){ const c=lerp(a0,a1,i/n0); if(c>L0&&!taken.some(([p,q])=>c>p-0.16&&c<q+0.16)) quad(c-0.03,c+0.03,b.z0+0.13,b.z1-0.20,-1.0,m,0.006,0.01); }
       if(H>2&&b.seams!==0){ let u=null; const z=b.z0+(b.belt||0.55); for(let c=a0+0.05;c<=a1;c+=0.25){ const ok=!ds.some(d=>c>d.a-0.35&&c<d.b+0.35)&&!ws.some(w=>{ const lo=w[2]==='o'?w[1]-w[3]:w[2], hi=w[2]==='o'?w[1]+w[3]:w[3], q0=w[2]==='o'?w[0]-w[3]:w[0], q1=w[2]==='o'?w[0]+w[3]:w[1]; return z>lo-0.12&&z<hi+0.12&&c>q0-0.3&&c<q1+0.3; }); if(ok&&u==null) u=c; if((!ok||c+0.25>a1)&&u!=null){ if(c-u>0.8) quad(u,Math.min(c,a1-0.05)-0.02,z,z+0.055,-1.0,m,0.006,0.01); u=null; } } } };
     for(const f of b.faces||['aft','fwd','port','star']) wall(f); }
@@ -123,7 +123,7 @@
     g.pivot=[g.x,g.y,g.z]; g.axis=[0,0,1]; return part(g); }
   function pedestal(dk,x,y,z0,z1,r,m){ add(cyl([x,y,z0],[x,y,z0+0.16],r+0.24,r+0.24,10,'iron',0.4)); add(cyl([x,y,z0+0.16],[x,y,z1],r,r*0.92,10,m||'house',0,{caps:0})); add(cyl([x,y,z1-0.24],[x,y,z1],r+0.10,r+0.10,10,'iron',0.6)); ladderV(x-r*0.9,y,z0+0.1,z1-0.3,[-1,0],'steel'); ob(dk,x-r-0.26,x+r+0.26,y-r-0.26,y+r+0.26); }
   // where a boom rests: a post with a fork
-  function crutch(dk,x,y,z0,z1){ add(box(x-0.12,x+0.12,y-0.12,y+0.12,z0,z1-0.25,'gear',{bs:-0.2,bt:0.4})); add(box(x-0.42,x+0.42,y-0.12,y+0.12,z1-0.25,z1-0.10,'gear',{bot:1,bt:0.6})); for(const s of [-1,1]) add(box(x+s*0.36-0.06,x+s*0.36+0.06,y-0.12,y+0.12,z1-0.10,z1+0.30,'gear',{bt:0.6})); for(const s of [-1,1]) add(beam([x,y+s*0.8,z0],[x,y,z0+(z1-z0)*0.6],0.10,0.12,'gear',-0.4)); if(dk) ob(dk,x-0.2,x+0.2,y-0.8,y+0.8); }
+  function crutch(dk,x,y,z0,z1){ add(box(x-0.12,x+0.12,y-0.12,y+0.12,z0,z1-0.25,'gear',{bs:-0.2,bt:0.4})); add(box(x-0.42,x+0.42,y-0.12,y+0.12,z1-0.25,z1-0.10,'gear',{bot:1,bt:0.6})); for(const s of [-1,1]) add(box(x+s*0.36-0.06,x+s*0.36+0.06,y-0.12,y+0.12,z1-0.10,z1+0.30,'gear',{bt:0.6})); if(!BIG||z1-z0>5) for(const s of [-1,1]) add(beam([x,y+s*0.8,z0],[x,y,z0+(z1-z0)*0.6],0.10,0.12,'gear',-0.4)); if(dk) ob(dk,x-0.2,x+0.2,y-0.8,y+0.8); }
 
   // a hold: a real opening in the deck, a coaming, a well with a floor; its covers are pulled to one end and tipped on edge there
   const HOLDS=[], HATCH_HOLES=[];

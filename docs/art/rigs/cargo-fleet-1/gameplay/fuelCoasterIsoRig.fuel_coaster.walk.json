@@ -5,7 +5,7 @@
  "hull": "fuel_coaster",
  "label": "Fuel coaster · 42 m",
  "kind": "ship",
- "derivedFromRigSha256": "ab1daf4c8e3e95a50d67d2e9a9e289b995fb6cd94a599dc653761d2e5254bcec",
+ "derivedFromRigSha256": "d9b9daa698b23a5b9b6cffec48915d2907ec6dab08c3c00a72169eb800863305",
  "authoring": "Written by the rig: FuelCoasterIso.byId('fuel_coaster').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -3947,7 +3947,7 @@
     "x0": -3.7,
     "x1": 3.7,
     "y0": -8,
-    "y1": -4.4,
+    "y1": -4.8,
     "z": 0.5,
     "stand": {
      "x": 3.25,
@@ -3960,7 +3960,7 @@
     "kind": "tank",
     "x0": -3.7,
     "x1": 3.7,
-    "y0": -5.05,
+    "y0": -4.65,
     "y1": -1.45,
     "z": 0.5,
     "stand": {
@@ -3975,7 +3975,7 @@
     "x0": -3.7,
     "x1": 3.7,
     "y0": 2.6,
-    "y1": 6.2,
+    "y1": 6.02,
     "z": 0.5,
     "stand": {
      "x": 3.25,
@@ -3988,7 +3988,7 @@
     "kind": "tank",
     "x0": -3.7,
     "x1": 3.7,
-    "y0": 6,
+    "y0": 6.17,
     "y1": 9.6,
     "z": 0.5,
     "stand": {

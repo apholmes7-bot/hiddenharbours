@@ -5,7 +5,7 @@
  "hull": "tanker",
  "label": "Gas tanker · 110 m",
  "kind": "ship",
- "derivedFromRigSha256": "c08c207ca555f4ae275c0684e0cc9cc119f16d274d5651e41cc947ec19f8ad94",
+ "derivedFromRigSha256": "564f04f28c50b6c5c55dd4e3afb9510449d8d4ff8849a38ab8925f6f745ea9f0",
  "authoring": "Written by the rig: TankerIso.byId('tanker').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

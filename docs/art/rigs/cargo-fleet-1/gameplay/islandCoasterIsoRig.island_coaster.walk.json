@@ -5,7 +5,7 @@
  "hull": "island_coaster",
  "label": "Island coaster · 36 m",
  "kind": "ship",
- "derivedFromRigSha256": "a86e4dbe86fa1137e5338ccdf9fc2e08aaa0dd3ffc50cd703aa2a9818a3c8168",
+ "derivedFromRigSha256": "4ba74e4eada007c05b494af3f8d3b096beceb9201bf5adf29f5e7a0ccec4bbba",
  "authoring": "Written by the rig: IslandCoasterIso.byId('island_coaster').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

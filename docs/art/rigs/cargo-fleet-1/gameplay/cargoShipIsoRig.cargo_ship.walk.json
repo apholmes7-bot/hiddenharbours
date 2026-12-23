@@ -5,7 +5,7 @@
  "hull": "cargo_ship",
  "label": "Dry cargo ship · 108 m",
  "kind": "ship",
- "derivedFromRigSha256": "d17f0fac8dc5b35c6ecae22c3fae5596b1f86289456bb7406bc44bfe508854f0",
+ "derivedFromRigSha256": "c2ec94306d674b7cc531c462d4589df35b58b6cbb804dc3a86c9333bfafc002e",
  "authoring": "Written by the rig: CargoShipIso.byId('cargo_ship').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

@@ -3,7 +3,7 @@
 
    The same ship as before: signal orange with a white line, a raised bow and stern with the rail sweeping down
    between them, two great grey tank covers under a long catwalk, a white house aft with a raked bridge front, a navy
-   funnel, yellow gear, "LPG" on her sides. New: a full stern the house stands inside, closed decks, covers buried
+   funnel, yellow gear, a white flame over a wave on her sides (a picture where letters were). New: a full stern the house stands inside, closed decks, covers buried
    in pipework with domes, relief stacks and ladders, a manifold with trays and valves, stairs to the catwalk, a hose
    crane that reaches the quay, two real lifeboats, fourteen single cabins, a cargo control room and a pump room.
    Her worded sign is now a picture sign.
@@ -24,7 +24,9 @@
   GATES.push({ s:-1, y:-13.0, w:1.0 },{ s:1, y:-13.0, w:1.0 });
   buildHull({ seams:[0.22,0.45,0.68], butt:8.2, belts:[[(u)=>8.22,-51,36]], bulwarks:[[-55,-15.6],[21.5,58]], deckZ, bulb:[1.05,2.2,'boot'], scup:7.4, knee:3.0,
     patches:[[-1,-22.2,-14.6,1],[1,8.0,16.2,2],[1,-38.4,-31.0,1],[-1,22.4,28.6,2]], ticks:[-51,1.0,45], board:[42.0,47.4,11.2], sternBoard:10.1, sternW:2.6 });
-  sideMark(['100011100111','100010100100','100011100101','100010000101','111010000111'],1,-6,7.55,0.58,'house',1.0); sideMark(['100011100111','100010100100','100011100101','100010000101','111010000111'],-1,-6,7.55,0.58,'house',1.0);
+  for(const s of [-1,1]){ sideShape([[0,-0.42,0.42],[0.22,-0.74,0.74],[0.60,-0.90,0.90],[0.95,-0.82,0.86],[1.30,-0.56,0.72],[1.65,-0.26,0.50],[2.00,-0.08,0.26],[2.32,-0.05,0.02]],s,-6,5.26,'house',1.0,0.02); sideShape([[0.80,-0.88,-0.60],[1.15,-0.86,-0.62],[1.48,-0.74,-0.70]],s,-6,5.26,'house',1.0,0.02);
+    sideShape([[0.14,-0.20,0.20],[0.36,-0.36,0.36],[0.66,-0.34,0.32],[0.96,-0.12,0.20],[1.24,0.04,0.08]],s,-6,5.26,'hull',0,0.035);
+    for(let i=0;i<8;i++){ const y=-7.6+i*0.4, a=i&1?0.24:0, b=i&1?0:0.24, P=(d,z)=>[s*(half(y+d,4.62+z)+0.02),y+d,4.62+z]; add(fc([],[P(0,a),P(0.4,b),P(0.4,b+0.24),P(0,a+0.24)],'house',1.0,0.02,[s,0,0])); } }
   at('main_deck','floor'); deckPlate(PB,BRK+0.05,DECK,{ sx:[2.4,7.2], sy:3.6, dy:4.4, fine:1 }); at('main_deck','floor'); deckPlate(-54.3,PB,POOP,{ b:-0.2, sx:[2.4,6.2], sy:3.4, dy:3.4, fine:1 }); at('foredeck','floor'); deckPlate(BRK,57.0,FZ,{ b:-0.1, sx:[2.2,5.0], sy:3.0, dy:3.0, fine:1 });
   breakWall('main_deck',PB,DECK,POOP,1,{ doors:[[-4.42,-3.58,DECK+2.02],[3.58,4.42,DECK+2.02]], skip:[[-7.9,-7.0],[7.0,7.9]] }); breakWall('foredeck',BRK,DECK,12.05,-1,{ skip:[[4.4,5.6]] });
   // ---- moorings at the stern ----
@@ -115,4 +117,5 @@
     anchors:{ manifold:[-1,1].map(s=>({ side:s<0?'port':'starboard', x:s*7.92, y:MY, z:MZ })), funnel:{ x:0, y:-44.4, z:27.0 }, tubs:[{x:-7.3,y:-14,z:DECK},{x:7.3,y:-14,z:DECK},{x:-7.3,y:16,z:DECK},{x:7.3,y:16,z:DECK},{x:0,y:-49,z:POOP}] }, named:[{ id:'wing_port', x0:-8.9, x1:-5.5, y0:-35, y1:-30 },{ id:'wing_star', x0:5.5, x1:8.9, y0:-35, y1:-30 }], deckNote:'the weather deck: sky. The poop, 3.0 m higher, is an outdoor floor of the same level (area poop): the layout has no poop level' };
   const CR=()=>{ const g=PARTS.find(p=>p.id==='crane'); return [{ x:4.9, y:-23.1, z:14.0 },(([x,y,z])=>({ x, y, z }))(g.tip(g.stow[0],g.stow[1]))]; }, pts=(d,o,l)=>l.map(p=>scr(d,o,[p.x,p.y,p.z]));
   finish({ CRANE:CR(), craneMounts:(d,o)=>pts(d,o,CR()), MANIF:{ x:0, y:MY, z:MZ }, manifoldMount:(d,o)=>pts(d,o,[{ x:0, y:MY, z:MZ }])[0], FUNL:META.anchors.funnel, funnelMount:(d,o)=>pts(d,o,[META.anchors.funnel])[0], TUBS:META.anchors.tubs, tubMounts:(d,o)=>pts(d,o,META.anchors.tubs) });
+  { const hull=root.TankerIso, now=hull.navMounts; hull.navMounts=(d,o)=>{ const r=now(d,o); r.range=r.mast_aft; return r; }; }   // the after masthead light under its old name too
 })(typeof window !== 'undefined' ? window : globalThis);

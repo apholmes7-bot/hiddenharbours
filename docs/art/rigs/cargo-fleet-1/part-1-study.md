@@ -4,7 +4,7 @@ Drawn at one scale beside the stern trawler Mk2 (`proofs/gate-*.png`) and measur
 
 | | Coastal packet | Gas tanker |
 |---|---|---|
-| **Keep** | low blue hull, lime line, white rail cap, seven mint covers, house aft, wings, foremast with derrick, blue crane | orange hull, white line, two grey covers, raised bow and stern, raked bridge front, catwalk, navy funnel, yellow gear, "LPG" |
+| **Keep** | low blue hull, lime line, white rail cap, seven mint covers, house aft, wings, foremast with derrick, blue crane | orange hull, white line, two grey covers, raised bow and stern, raked bridge front, catwalk, navy funnel, yellow gear (the letters on her sides give way to a picture mark) |
 | **Mend** | house up to 0.46 m outside the deck edge; the sea shows through at the transom; the lime and red bands sink under water amidships | house up to 0.59 m outside; the sea shows at the transom and the forecastle break; 16 px a metre |
 | **Missing** | funnel, anchors, chain, scuppers, moorings amidships, open hold, gear that reaches it, second masthead light, drawn sidelights, rooms, eight bunks | anchors, chain, pipework on the covers, moorings, real lifeboats, drawn sidelights, rooms, eleven bunks |
 | Outside faces a metre | 21.9 | 17.7 |

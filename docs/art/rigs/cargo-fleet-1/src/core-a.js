@@ -111,7 +111,7 @@
       add(box(-S0.ws,S0.ws,y-0.04,y+TH+0.16,S0.sh-0.03,S0.sh+0.06,o.cap||'hull',{bt:o.capB==null?0.4:o.capB,bs:-0.3,db:0.03})); }
     at('hull','trim'); add(box(-0.16,0.16,yAtU(1,BOWZ)-0.10,yAtU(1,BOWZ)+0.10,station(1).sh-0.6,station(1).sh+0.10,o.cap||'hull',{bs:-0.2,bt:0.4,db:0.03}));
     // scuppers and freeing ports; the streaks below the scuppers are the edge paint, so they only show on a tired ship
-    for(const s of [-1,1]){ for(let y=-L/2+5;y<L*0.36;y+=o.scup||5.4){ const z=dz(y)-0.10; if(z>Z_LINE+0.5){ add(decal(s,y-0.16,y+0.16,z-0.20,z-0.06,0.012,'iron',-0.6,0.03)); add(decal(s,y-0.11,y+0.09,Math.max(Z_LINE+0.05,z-1.30),z-0.21,0.008,'hullE',HB,0.015)); } }
+    for(const s of [-1,1]){ for(let y=-L/2+5;y<L*0.36;y+=o.scup||5.4){ const z=dz(y)-0.10; if(z>Z_LINE+0.5){ add(decal(s,y-0.16,y+0.16,z-0.20,z-0.06,0.012,'iron',-0.6,0.03)); if(L<80||Math.round(y*10)%2===0) add(decal(s,y-0.11,y+0.09,Math.max(Z_LINE+0.05,z-1.30),z-0.21,0.008,'hullE',HB,0.015)); } }
       for(let y=-L/2+2.6;y<L*0.46;y+=2.7){ const z=dz(y), sh=sheerAt(y); if(inB(y)&&sh-z>0.7){ add(decal(s,y-0.36,y+0.36,z+0.10,z+0.34,0.010,'iron',-0.8,0.03));
           const x=(zz)=>s*(half(y,zz)-TH-0.012); add(fc([],[[x(z+0.1),y-0.36,z+0.10],[x(z+0.1),y+0.36,z+0.10],[x(z+0.34),y+0.36,z+0.34],[x(z+0.34),y-0.36,z+0.34]],'iron',-0.6,0.03,[-s,0,0])); } } }
     // two or three mended plates a side (their own paint, the hull's in every scheme but the tired one)

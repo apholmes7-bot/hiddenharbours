@@ -5,7 +5,7 @@
  "hull": "oil_products_ship",
  "label": "Oil products ship · 92 m",
  "kind": "ship",
- "derivedFromRigSha256": "d8f1ba724293c8e42406a51f8569dd868df984d45ce341b4cd939d8083ab18fd",
+ "derivedFromRigSha256": "1cae0860f255abb94eeb87e0a3b9235e6359f590a427c04bafb2cfc9afd4382a",
  "authoring": "Written by the rig: OilProductsShipIso.byId('oil_products_ship').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
