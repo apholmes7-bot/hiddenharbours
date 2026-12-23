@@ -1,0 +1,171 @@
+{
+ "id": "boat_shed",
+ "name": "the boat shed",
+ "record": "structure.cmb_marina_shed",
+ "use": "work",
+ "who": "whoever is under the hull",
+ "theOneBigThing": "the hull on her props, bow to the open doors, as they show her",
+ "outside": "CmbMarina_BoatShed.png",
+ "facing": 4,
+ "axes": "house metres: origin the floor’s centre, +y toward the building’s own front door, +x to your left as you come in",
+ "centreInOutsideMetres": { "e0": 0, "n0": 0 },
+ "onScreen": "+x is left, +y is down",
+ "floorAboveGround": 0,
+ "groundPoint": "the pictures’ pivot is the building’s own ground point, lifted by the floor’s height",
+ "notes": [
+  "The hull stands where the outside shows her: e 0, bow at n -6.2, 7.4 m long, 3.7 m wide."
+ ],
+ "storeys": {
+  "ground": {
+   "picture": [
+    "sheets/CmbRoom_boat_shed.png"
+   ],
+   "floorAboveGroundFloor": 0,
+   "rooms": [
+    { "name": "the boat shed", "areas": [ { "x0": -11.9, "x1": 6.6, "y0": -6.85, "y1": 6.85 } ], "floor": "concDark", "wall": "slateBoard" },
+    { "name": "the workshop", "areas": [ { "x0": 6.6, "x1": 11.9, "y0": -6.85, "y1": 6.85 } ], "floor": "driftE", "wall": "pineBoard" }
+   ],
+   "partitions": [
+    { "x0": 6.54, "x1": 6.66, "y0": 5.35, "y1": 6.85 },
+    { "x0": 6.54, "x1": 6.66, "y0": -2.25, "y1": 3.85 },
+    { "x0": 6.54, "x1": 6.66, "y0": -6.85, "y1": -3.75 }
+   ],
+   "doorways": [
+    { "at": [ 6.6, 4.6 ], "clear": 1.5, "kind": "doorway" },
+    { "at": [ 6.6, -3 ], "clear": 1.5, "kind": "doorway" }
+   ],
+   "outsideDoors": [
+    { "wall": "south", "onScreen": "south", "at": [ 8.9, 7.05 ], "drawnWidth": 1, "clear": 1 },
+    { "wall": "south", "onScreen": "south", "at": [ 0, 7.05 ], "drawnWidth": 14.2, "clear": 5.2 },
+    { "wall": "south", "onScreen": "south", "at": [ -8.9, 7.05 ], "drawnWidth": 1, "clear": 1 }
+   ],
+   "windows": [],
+   "stairs": [],
+   "stairwells": [],
+   "fixed": [],
+   "furniture": [
+    { "kit": "resort-and-harbour-fittings-1", "key": "hullOnProps", "picture": "rf_hullOnProps_S", "x": 0, "y": 2.5, "faces": "south", "blocks": { "x0": -1.85, "x1": 1.85, "y0": -1.2, "y1": 6.2 }, "sortsAt": -6.2 },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "mastRack",
+     "picture": "rf_mastRack_78e14_S",
+     "options": { "w": 5.6 },
+     "x": 3.2,
+     "y": -6.4,
+     "faces": "south",
+     "blocks": { "x0": 0.4, "x1": 6, "y0": -6.775, "y1": -6.025 },
+     "sortsAt": 6.025
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "mastRack",
+     "picture": "rf_mastRack_4bea2_S",
+     "options": { "w": 4.6, "seed": 3 },
+     "x": -2.4,
+     "y": -6.4,
+     "faces": "south",
+     "blocks": { "x0": -4.7, "x1": -0.1, "y0": -6.775, "y1": -6.025 },
+     "sortsAt": 6.025
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "chainHoist", "picture": "rf_chainHoist_S", "x": -7.2, "y": -1.6, "faces": "south", "blocks": { "x0": -8.5, "x1": -5.9, "y0": -2.1, "y1": -1.1 }, "sortsAt": 1.1 },
+    { "kit": "shop-fittings-1", "key": "engine", "x": -7.2, "y": -1.1, "faces": "south", "blocks": { "x0": -7.7, "x1": -6.7, "y0": -1.45, "y1": -0.75 }, "sortsAt": 0.75 },
+    {
+     "kit": "shop-fittings-1",
+     "key": "outboards",
+     "options": { "w": 1.8 },
+     "x": -10.8,
+     "y": -6.35,
+     "faces": "south",
+     "blocks": { "x0": -11.725, "x1": -9.875, "y0": -6.625, "y1": -6.075 },
+     "sortsAt": 6.075
+    },
+    {
+     "kit": "shop-fittings-1",
+     "key": "outboards",
+     "options": { "w": 1.8 },
+     "x": -8.4,
+     "y": -6.35,
+     "faces": "south",
+     "blocks": { "x0": -9.325, "x1": -7.475, "y0": -6.625, "y1": -6.075 },
+     "sortsAt": 6.075
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "lampWallM", "picture": "rf_lampWallM_S", "x": -5.4, "y": -6.85, "z": 0.8, "faces": "south", "sortsAt": "wall", "name": "shed lamp" },
+    {
+     "kit": "shop-fittings-1",
+     "key": "tallRack",
+     "options": { "w": 4.2 },
+     "x": -11.3,
+     "y": 1.4,
+     "faces": "west",
+     "blocks": { "x0": -11.8, "x1": -10.8, "y0": -0.7, "y1": 3.5 },
+     "sortsAt": -3.5
+    },
+    { "kit": "home-furniture-1", "key": "oilDrum", "colourway": "blue", "x": -11.3, "y": -2.2, "faces": "west", "frame": 6, "blocks": { "x0": -11.62, "x1": -10.98, "y0": -2.65, "y1": -1.75 }, "sortsAt": 1.75 },
+    { "kit": "home-furniture-1", "key": "oilDrum", "colourway": "red", "x": -11.3, "y": -3.4, "faces": "west", "frame": 6, "blocks": { "x0": -11.62, "x1": -10.98, "y0": -3.85, "y1": -2.95 }, "sortsAt": 2.95 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "ropeCoils", "picture": "rf_ropeCoils_S", "x": -5.6, "y": 6.2, "faces": "south", "blocks": { "x0": -6.35, "x1": -4.85, "y0": 5.8, "y1": 6.6 }, "sortsAt": -6.6 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "workLight", "picture": "rf_workLight_S", "x": -6.2, "y": 2.6, "faces": "south", "blocks": { "x0": -7.2, "x1": -5.2, "y0": 2.2, "y1": 3 }, "sortsAt": -3 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "ropeCoils", "picture": "rf_ropeCoils_S", "x": 5.7, "y": 6.2, "faces": "south", "blocks": { "x0": 4.95, "x1": 6.45, "y0": 5.8, "y1": 6.6 }, "sortsAt": -6.6 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "potStove", "picture": "rf_potStove_S", "x": 10.2, "y": 2.5, "faces": "south", "blocks": { "x0": 9.825, "x1": 10.575, "y0": 2.125, "y1": 2.875 }, "sortsAt": -2.875, "name": "workshop stove" },
+    { "kit": "home-furniture-1", "key": "toolBoard", "colourway": "full", "x": 10.4, "y": -6.85, "faces": "south", "frame": 4, "sortsAt": "wall" },
+    { "kit": "home-furniture-1", "key": "toolBoard", "colourway": "full", "x": 8.4, "y": -6.85, "faces": "south", "frame": 4, "sortsAt": "wall" },
+    { "kit": "home-furniture-1", "key": "workBench", "colourway": "boat", "x": 10.6, "y": -6.45, "faces": "south", "frame": 4, "blocks": { "x0": 9.8, "x1": 11.4, "y0": -6.77, "y1": -6.13 }, "sortsAt": 6.13 },
+    { "kit": "home-furniture-1", "key": "workBench", "colourway": "plain", "x": 8.2, "y": -6.45, "faces": "south", "frame": 4, "blocks": { "x0": 7.4, "x1": 9, "y0": -6.77, "y1": -6.13 }, "sortsAt": 6.13 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "paintLocker", "picture": "rf_paintLocker_E", "x": 11.6, "y": -3.4, "faces": "east", "blocks": { "x0": 11.375, "x1": 11.825, "y0": -4.1, "y1": -2.7 }, "sortsAt": 2.7 },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "paintLocker",
+     "picture": "rf_paintLocker_d53d8_E",
+     "options": { "seed": 4 },
+     "x": 11.6,
+     "y": -1.7,
+     "faces": "east",
+     "blocks": { "x0": 11.375, "x1": 11.825, "y0": -2.4, "y1": -1 },
+     "sortsAt": 1
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "workLight", "picture": "rf_workLight_S", "x": 9.4, "y": -1.6, "faces": "south", "blocks": { "x0": 8.4, "x1": 10.4, "y0": -2, "y1": -1.2 }, "sortsAt": 1.2 },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "woodStack",
+     "picture": "rf_woodStack_381aa_E",
+     "options": { "w": 1.6 },
+     "x": 11.6,
+     "y": 0.6,
+     "faces": "east",
+     "blocks": { "x0": 11.35, "x1": 11.85, "y0": -0.2, "y1": 1.4 },
+     "sortsAt": -1.4
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "lampFloorM", "picture": "rf_lampFloorM_S", "x": 7, "y": -5.6, "faces": "south", "blocks": { "x0": 6.79, "x1": 7.21, "y0": -5.81, "y1": -5.39 }, "sortsAt": 5.39, "name": "bench lamp" },
+    { "kit": "home-furniture-1", "key": "oilDrum", "colourway": "blue", "x": 11.3, "y": 5.9, "faces": "east", "frame": 2, "blocks": { "x0": 10.98, "x1": 11.62, "y0": 5.45, "y1": 6.35 }, "sortsAt": -6.35 },
+    { "kit": "shop-fittings-1", "key": "engine", "x": 7.3, "y": 0.6, "faces": "west", "blocks": { "x0": 6.95, "x1": 7.65, "y0": 0.1, "y1": 1.1 }, "sortsAt": -1.1 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "canoeRack", "picture": "rf_canoeRack_7f5f6_S", "options": { "mat": "rfSea" }, "x": -6.3, "y": -6.85, "z": 1.2, "faces": "south", "sortsAt": "wall" }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "shed lamp", "at": [ -5.4, -6.73, 2.8 ] },
+     { "of": "workshop stove", "at": [ 10.2, 2.8, 0.5 ] },
+     { "of": "bench lamp", "at": [ 7, -5.6, 1.38 ] }
+    ],
+    "stand": [
+     { "on": "rf:hullOnProps", "at": [ 2.35, 4 ] },
+     { "on": "rf:hullOnProps", "at": [ -2.35, 4 ] },
+     { "on": "shop:engine", "at": [ -7.2, -0.3 ] },
+     { "on": "rf:workLight", "at": [ -6.2, 3.55 ] },
+     { "on": "rf:potStove", "at": [ 10.2, 3.35 ] },
+     { "on": "home:workBench", "at": [ 10.6, -5.75 ] },
+     { "on": "home:workBench", "at": [ 8.2, -5.75 ] },
+     { "on": "rf:paintLocker", "at": [ 10.8, -3.4 ] },
+     { "on": "rf:paintLocker", "at": [ 10.8, -1.7 ] },
+     { "on": "rf:workLight", "at": [ 9.4, -0.65 ] },
+     { "on": "shop:engine", "at": [ 8.1, 0.6 ] }
+    ],
+    "browse": [
+     { "on": "shop:outboards", "at": [ -10.8, -5.6 ] },
+     { "on": "shop:outboards", "at": [ -8.4, -5.6 ] }
+    ]
+   },
+   "lampsLit": { "evening": [ "shed lamp", "workshop stove", "bench lamp" ], "night": [ "shed lamp" ] },
+   "festive": [],
+   "sets": {}
+  }
+ }
+}
