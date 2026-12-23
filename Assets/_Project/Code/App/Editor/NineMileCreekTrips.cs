@@ -135,25 +135,30 @@ namespace HiddenHarbours.App.Editor
             {
                 // Cut across the opposing half only inside the spur mouth. Straighten
                 // before the tail leaves the asphalt on the north side of the junction.
-                float half = NineMileCreekRoads.ParkedVehicleWidthMetres / 2;
-                int corner = System.Array.FindIndex(travel, p => p.x <= parkX + 2 * half);
+                float throat = parkX + NineMileCreekRoads.CarriagewayHalfWidthMetres;
+                int corner = System.Array.FindIndex(travel, p => p.x <= throat);
                 System.Array.Resize(ref travel, corner + 2);
+                // Ease in gently at first. A linear taper would swing the rear corner
+                // over the edge stripe while the truck was still at full offset.
+                const float edgeMargin = .05f;
+                float cut = road.Width / 2 - NineMileCreekRoads.ParkedVehicleLengthMetres / 2 - edgeMargin;
+                float approach = NineMileCreekRoads.ParkedVehicleLengthMetres;
                 for (int i = 0; i < corner; i++)
                 {
-                    float away = travel[i].x - parkX;
-                    float shift = Mathf.Lerp(0, road.Width / 4, away / (3 * NineMileCreekRoads.ParkedVehicleLengthMetres));
-                    travel[i].y = Mathf.Min(travel[i].y, Junction.y + shift);
+                    float distance = travel[i].x - throat;
+                    if (distance >= 6 * approach) continue;
+                    float offset = Mathf.Lerp(road.Width / 4, edgeMargin, Mathf.Exp(-distance / approach));
+                    travel[i].y = Junction.y + offset;
                 }
-                // The last diagonal begins on the near edge of the spur.
-                travel[corner] = new Vector2(parkX + 2 * half, Junction.y + half / 8);
-                travel[corner + 1] = new Vector2(parkX, Junction.y - half / 2);
+                travel[corner] = new Vector2(throat, Junction.y + edgeMargin);
+                travel[corner + 1] = new Vector2(parkX, Junction.y + cut);
             }
             return travel;
         }
 
-        // Leave ten centimetres at the outside wheel on the five-metre gravel stub.
+        // Leave thirty centimetres for tail swing on the five-metre gravel stub.
         static float StubShift => NineMileCreekRoads.CarriagewayHalfWidthMetres -
-            NineMileCreekRoads.ParkedVehicleWidthMetres / 2 - .1f;
+            NineMileCreekRoads.ParkedVehicleWidthMetres / 2 - .3f;
 
         // The market counter projects into the north verge. Leave its full clearance on
         // both sides and ease back into the parking aisle for the turn into the stall.

@@ -441,8 +441,9 @@ namespace HiddenHarbours.App.Editor
             for (int i = 0; i < count; i++)
             {
                 // The old alignment crosses the new yard road at the penultimate pole.
-                // Set it half a span back, keeping the line's five-metre verge offset.
-                float along = (i == count - 2 ? i - .5f : i) * spacing;
+                // Keep its foot south of the yard but north of the old road.
+                float along = i * spacing;
+                if (i == count - 2) along -= 18f; // between the yard road's south lip and the ice shed
                 Vector2 on = MainlandCoast.PositionAt(road, along);
                 Vector2 north = NorthNormalAt(road, along);
 

@@ -13,14 +13,24 @@ namespace HiddenHarbours.Core
         public static Vector2[] KeepRight(IReadOnlyList<Vector2> line, float width, float bodyLength,
             float bodyWidth, bool startAtBay = true, bool endAtBay = true)
         {
-            var result = new Vector2[line.Count];
             if (line.Count < 2 || bodyLength <= 0 || bodyWidth <= 0) throw new ArgumentException();
+            float ease = 2 * bodyLength;
+            // A single long straight between two bays needs points to carry its offset.
+            if (line.Count == 2 && startAtBay && endAtBay && width >= MinimumTwoWayWidth)
+            {
+                var a = line[0];
+                var b = line[1];
+                var d = (b - a).normalized * ease;
+                line = Vector2.Distance(a, b) > 2 * ease
+                    ? new[] { a, a + d, b - d, b }
+                    : new[] { a, (a + b) / 2, b };
+            }
+            var result = new Vector2[line.Count];
             var run = new float[line.Count];
             for (int i = 1; i < line.Count; i++)
                 run[i] = run[i - 1] + Vector2.Distance(line[i - 1], line[i]);
             float nominal = width < MinimumTwoWayWidth ? 0 : Mathf.Min(width / 4, (width - bodyWidth) / 2);
             nominal = Mathf.Max(0, nominal);
-            float ease = 2 * bodyLength;
             var normal = new Vector2[line.Count];
             var outside = new float[line.Count];
             for (int i = 0; i < line.Count; i++)
