@@ -134,9 +134,9 @@ The steps are chosen by the day, so a tree changes between days, not while the p
 
 `TreeSheetCleanup` runs after the rig. Three things to know before it runs on pass 7:
 
-- It adds snow caps to limbs at high cover. **Leave that step out for pass 7's leaf-dropping trees:** their
-  limbs and twigs carry their own broken white lines and their forks their own heaps, in the snow byte. A second set would
-  close the gaps and could cut twigs loose.
+- It adds snow caps to limbs at high cover. **Leave that step out for every pass 7 tree:** bare limbs
+  and twigs, a conifer's dead ones and the dead spruces' too, carry their own broken white lines, and forks their own heaps,
+  in the snow byte. A second set would close the gaps and could cut twigs loose.
 - It clears lone pixels sheet by sheet. Pass 7 has none in the sheets, so it should report 0; anything else is a fault.
 - It must leave `_form` alpha alone. As far as reading it can tell, it does.
 

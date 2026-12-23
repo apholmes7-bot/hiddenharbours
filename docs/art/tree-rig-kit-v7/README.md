@@ -136,20 +136,21 @@ every mass by itself. `thin` and `fall` are still drawn on request (`shape: 'thi
 
 ## Snow on bare limbs and twigs
 
-One exception to pass 6's snow rules, for trees that drop their leaves only. Under pass 6's rule a tree's nine thickest limbs
-held a few caps, and a bare wood hardly read as snowy.
+One exception to pass 6's snow rules, for trees that drop their leaves and for dead limbs. Under pass 6's rule a tree's
+nine thickest limbs held a few caps, and a bare wood hardly read as snowy.
 
 - **Limbs** about 2 px thick or more carry a **broken white line** along the upper side: one row on a thin limb, two or three on
   a thick one, more gaps the steeper it stands, none on one that is nearly upright, and always dark wood under it. On limbs
   3 px thick or more, 73 to 82 % of the upper edge is white at full cover, by species (it was about half).
 - **Forks** hold a small heap.
 - **Twigs** 2 px deep or more are white along the top, in short lines. A twig one pixel deep stays wood. At full cover
-  14 to 39 % of a tree's twig pixels are white. They whiten after the
-  limbs, half the bunches at the second step of cover and half at the third.
+  14 to 39 % of a tree's twig pixels are white. They whiten after the limbs, half the bunches at the second step of cover and half at the third.
 - **The wood stays whole.** Snow can only recolour what is drawn, and on snowy ground white wood is gone. So at every cover the
   dark wood of a tree is one piece: no twig is ever cut loose to hang as a crumb.
+- **Dead limbs and twigs** wear the same: those under a conifer's skirt (17 to 44 % of their twig pixels white) and those of
+  the dead spruces and the broken trunk (17 to 23 %, for they are finer and hang steeper).
 
-Conifers, dead wood, and the ground at a tree's foot are unchanged.
+The snow on a conifer's leaves, on stumps, on the fallen trunks and the root plate, and at a tree's foot is unchanged.
 
 ## Shadow
 
@@ -202,8 +203,8 @@ Looked at at 1x, sheet by sheet.
   Mix species along a shore.
 - **Bare crowns in snow are busy where many overlap.** The white lies in short lines, and a dense wood is a net of twigs, so
   its far crowns sparkle a little. One tree alone, or a yard, does not.
-- **Snow stops at the leaf-dropping trees.** The dead spruce and the dead twigs under a wood conifer carry none, as in pass 6,
-  and look bare beside a frosted birch.
+- **Snow is faint on dead twigs, and thins them.** They are 2 px deep, so half of each turns to snow, and under a conifer's
+  crown that snow lies in shade and is grey-blue. On a dead spruce the pale grey wood hides it further. It reads as frost.
 - **The broken trunk's one stub** is small and easily lost at 1x.
 - **The apple** bears few apples: a fruit may not leave a scrap of leaf beside it, and small leaves leave few places.
 - **The leaves on the ground** are one drawing a species, sized to its wood form: under a yard tree one patch is too small, and
