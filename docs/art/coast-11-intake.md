@@ -137,8 +137,9 @@ new face is drawn over it).
 **The drops that face away** (340 m: the north shore, the back of the light's head, the hollow under it, the cove's far side, the marsh). Seen from here such a drop has no face. Today it
 is a soft brown strip, or a thin fringe where turf ends. It now has one unbroken lip, `TurfLip_Away`, and `TurfLip_Side` where the edge runs up the screen. The game already lays
 a strip this way (`ShoreBrowLipMath`, `Facing.Up` turned over, `Facing.Right` a quarter round, `Facing.Left` its mirror) and both are kept for that: laid so, grass and stones stand upright.
-Each entry of `lips` has the strip, the way it faces, the line, `thin` (metres over which each end thins out, left or lower end first) and `foot`. `rises` are the five stairs
-through them. A check fails if a path of the island plan meets a lip with neither a stair nor a gap.
+Each entry of `lips` has the strip, the way it faces, the line, `thin` (metres over which each end thins out, left or lower end first) and `foot`, where the drawn
+bank ends: 2 m out, 1.7 m at the sides, running out at the ends. The ground past it goes on down, gently, and stays open. `rises` are the five stairs through them. A check walks
+every path of the island plan and fails if one goes between line and foot anywhere but on a stair.
 
 **The brook mouth.** The Gap Brook drops from 4.9 to 0.3 m while it drifts 6 m to the right, so one tall ledge never sat on it. It now falls twice, with a grass shelf
 at 2.9 m between: `Brook2` and `Brook4`, each within 0.4 m of the brook's own line. The path goes down beside it in two flights, `Steps2` and `Steps4`. `repaint` moves the last few
@@ -174,7 +175,7 @@ over the corner, its top under the grass strip.
 5. **Lay the lips.** `TurfLip_Away` goes in as the region's `ShoreBrowEdgeTurfLip` (2048 x 128, `LineRow` 26). By itself the game finds a brow only where turf ends at it. On the north
    shore grass lies on both sides, so it has to take the line from `lips`: one column for each texel, as `Runs` makes them. `TurfLip_Side` needs a place of its own beside it, and
    `ShoreBrowEdgeAcross` on. Lay the sides first and the others over them. At an end, keep fewer rows column by column over `thin` metres. The game's own crumble leaves loose columns there.
-   Block walking from the line to `foot`, open at the `rises`. No lip needs an inset or a jag: the line is where the crest goes.
+   Block walking from the line to `foot`, open at the `rises` for their whole length. No lip needs an inset or a jag: the line is where the crest goes.
 6. **Sort by the foot point**, as the rocks do: someone on the beach is in front, someone on top is behind. `ground` pieces go under everybody.
 7. **Import like the join pieces** (section 1), with the new names and a stones list that has `soil` in it.
 
@@ -184,7 +185,9 @@ the dry row alone. **Pack the used cells.** Everything in the bake is 308.2 MB a
 **Not solved by these pieces:**
 
 - **The west point** has room for three steps only, so they are big ones.
-- **Paths to move in the island plan.** `repaint` shows where. `Path_ShorePath` between x 86 and 98 runs on the slope itself; it goes 1 to 2 m inland, above the lip. At x -37 it goes down the stair.
+- **Paths to move in the island plan.** `pathsMoved` says which parts, `repaint` has the new lines. `Path_ShorePath` runs on the slope itself in three places: x -38 to -33 (now down a stair),
+  x -10 to 3 (about 1 m further out, along the foot) and x 86 to 98 (1 to 2 m inland, above the lip). `Path_CliffWalk` shifts under a metre at the foot of the marsh stair.
+- **Two things stand on a lip**: a fence corner at (-25.5, 45.5) and a bollard at (185, 3). The fence can come a metre inland. The bollard needs a look in the game.
 - **How deep.** A lip is the same width over a 2 m bank and over the 11 m head.
 - About 10 m2 of steep ground in three small spots has nothing: a corner of the north-east cove, and beside the ways up at the woods track and at x 6 on the shore path. `checks11.js` names them and
   fails on any other.

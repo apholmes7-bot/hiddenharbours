@@ -181,7 +181,7 @@
      Kept the way the game lays them (ShoreBrowLipMath): u runs along the brow, the rows run OUT over the drop, and `line` is the row of the brow.
      It turns the first over (Facing.Up) and the second a quarter round (Facing.Right), so what stands up here, grass and stones, is drawn through
      `up`, which knows which way up will be. Nothing is lying on its side on the screen */
-  const FAR = { TurfLip_Away: { w: 2048, h: 128, line: 26, seed: 9203 }, TurfLip_Side: { w: 2048, h: 128, line: 26, seed: 9241, side: true } };
+  const FAR = { TurfLip_Away: { w: 2048, h: 128, line: 26, seed: 9203, deep: 2 }, TurfLip_Side: { w: 2048, h: 128, line: 26, seed: 9241, side: true, deep: 1.7 } };
   function far(name) {
     const o = FAR[name], { w: W, h: H, line, seed: R, side } = o, px = new Uint8Array(W * H), wx = (x) => ((x % W) + W) % W, rng = (a, b, s) => hash2(a, b, R + s);
     const put = (u, k, v) => { const y = line + k; if (y >= 0 && y < H) px[y * W + wx(u)] = v; }, get = (x, y) => y < 0 || y >= H ? 0 : px[y * W + wx(x)];      /* k: pixels out over the drop */
