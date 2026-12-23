@@ -1,0 +1,28 @@
+'use strict';
+/* The proofs, drawn from source.   node checks/render.js <part> ...    parts: audit outlines gate   (see PARTS) */
+const path = require('path'), fs = require('fs'), S = require('./scene.js'), { A, KIT, ROOT, old, L } = require('../tools/load.cjs'), { beast, man, scene, laneScene, plant, P, R } = S, OUT = path.join(KIT, 'proofs'), O = old();
+A.hareW = globalThis.SnowshoeHareWinterIso;
+const PNG = require(path.join(ROOT, 'tools/flat-tones/png.cjs')), henIm = PNG.decode(fs.readFileSync(path.join(ROOT, 'Assets/_Project/Art/Sprites/Creatures/Hen_red.png')));
+const cellRig = (im, W, H, pv, col) => ({ W, H, pivot: pv, render: (d, o) => { const px = new Uint8ClampedArray(W * H * 4); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) for (let c = 0; c < 4; c++) px[(y * W + x) * 4 + c] = im.rgba[(((d * H + y) * im.w) + (o.col || 0) * W + x) * 4 + c]; return px; } });
+const HEN = cellRig(henIm, 32, 32, { x: 16, y: 24 }), OLDFOX = { W: 32, H: 32, pivot: { x: 16, y: 24 }, render: (d, o) => O.fox.renderFrame(o.name) }, GULL = O.gull, CORM = O.cormorant;
+const save = (n, im, k) => { if (Math.max(im.w, im.h) * (k || 1) > 4096) throw new Error(n + ' is too large'); L.save(path.join(OUT, n + '.png'), k ? L.up(im, k) : im); console.log(n, im.w * (k || 1) + 'x' + im.h * (k || 1)); };
+const crop = (im, x, y, w, h) => { const o = L.img(w, h); for (let j = 0; j < h; j++) o.rgba.set(im.rgba.subarray(((y + j) * im.w + x) * 4, ((y + j) * im.w + x + w) * 4), j * w * 4); return o; };
+const ground = (g) => (g === 10 ? () => ['grass10', 0] : () => ['grass', 1]);
+const field = (w, h, items, sky, season, g) => scene({ w, h, sky, season, mat: ground(g), items });
+const PARTS = {
+  /* today's four side by side, 1x and 4x */
+  audit() { const it = [], y = 40; ['idle_d0', 'idle_u0', 'idle_l0', 'idle_r0'].forEach((n, i) => it.push(beast(OLDFOX, 2, { name: n }, 24 + i * 34, y, 0))); for (let d = 0; d < 8; d++) { it.push(beast(HEN, d, { col: 0 }, 24 + d * 34, y + 44, 0), beast(GULL, d, { anim: 'stand', frame: 0 }, 24 + d * 34, y + 86, 0), beast(CORM, d, { anim: 'stand', frame: 0 }, 24 + d * 34, y + 134, 0)); } const im = field(290, 184, it, 'noon', 'summer'); save('1-audit', im); save('1-audit-4x', im, 4); },
+  /* every animal as a black shape at true scale, beside the hen, the gull and a 1.8 m villager */
+  outlines() { const K = ['fox', 'hare', 'raccoon', 'beaver', 'coyote'], im = L.img(560, 7 * 46 + 8, [214, 214, 206]), black = (px) => { for (let i = 0; i < px.length; i += 4) { px[i] = px[i + 1] = px[i + 2] = 18; px[i + 3] = px[i + 3] > 100 ? 255 : 0; } return px; }, put = (r, d, o, x, y) => L.blit(im, { w: r.W, h: r.H, rgba: black(new Uint8ClampedArray(r.render(d, o))) }, x - r.pivot.x, y - r.pivot.y);
+    [...K.map(k => [A[k], { anim: 'stand', frame: 0 }]), [HEN, { col: 0 }], [GULL, { anim: 'stand', frame: 0 }]].forEach(([r, o], i) => { for (let d = 0; d < 8; d++) put(r, d, o, 34 + d * 58, 36 + i * 46); });
+    const m = S.C.render({ build: 'fisher', clip: 'idle', frame: 0, dir: 4, sky: S.SKY.noon }); for (let i = 0; i < 3; i++) L.blit(im, { w: S.C.W, h: S.C.H, rgba: black(new Uint8ClampedArray(m.rgba)) }, 516 - 40, 70 + i * 110 - 90); save('1-outlines', im); save('1-outlines-4x', im, 4); },
+  gate() {
+    const line = (sky, season, g) => { const it = [], w = season === 'winter', hr = w ? A.hareW : A.hare; let y = 60; it.push(man(22, y, 4), beast(HEN, 2, { col: 0 }, 52, y, 5), beast(GULL, 2, { anim: 'stand', frame: 0 }, 84, y, 6)); ['idle_d0', 'idle_u0', 'idle_l0', 'idle_r0'].forEach((n, i) => it.push(beast(OLDFOX, 2, { name: n }, 124 + i * 36, y, 0)));
+      const rows = [[A.fox, { anim: 'stand', frame: 0 }, 44], [A.fox, { anim: 'walk', frame: 2 }, 44], [A.fox, { anim: 'listen', frame: 0 }, 42], [A.fox, { anim: 'pounce', frame: 4 }, 60], [hr, { anim: 'stand', frame: 0 }, 36], [hr, { anim: 'hop', frame: 2 }, 32], [hr, { anim: 'upright', frame: 1 }, 34]]; for (const [r, o, h] of rows) { y += h; for (let d = 0; d < 8; d++) it.push(beast(r, d, o, 34 + d * 56, y, r === A.fox ? 9 : 5)); } return field(470, y + 14, it, sky, season, g); };
+    for (const [n, sky, se, g] of [['day', 'noon', 'summer', 0], ['dusk', 'sunset', 'summer', 0], ['snow', 'noon', 'winter', 0], ['new-ground-day', 'noon', 'summer', 10], ['new-ground-dusk', 'sunset', 'summer', 10]]) { const im = line(sky, se, g); save('2-gate-' + n, im); if (n === 'day' || n === 'snow') save('2-gate-' + n + '-4x', im, 4); }
+    const all = L.img(640 * 2 + 6, 400 * 3 + 12); [['old', 9], ['new', 10]].forEach(([w, g], c) => [['summer', 'noon'], ['summer', 'sunset'], ['winter', 'noon']].forEach(([se, sky], r) => { const im = laneScene(w, se, sky, g, wild(se)); L.blit(all, im, c * 646, r * 406); if (sky === 'noon') save('2-gate-lane-' + (c ? 'new' : 'today') + '-' + se + '-4x', crop(im, 170, 230, 330, 130), 4); })); save('2-gate-lanes', all); },
+};
+/* the animals where they would stand along the lane: open ground, the lane's edge, the verge */
+function wild(se) { const h = se === 'winter' ? A.hareW : A.hare; return [beast(A.fox, 2, { anim: 'stand', frame: 0 }, 214, 320, 9), beast(A.fox, 5, { anim: 'walk', frame: 2 }, 396, 268, 9), beast(A.fox, 3, { anim: 'pounce', frame: 4 }, 356, 356, 9), beast(h, 6, { anim: 'upright', frame: 0 }, 250, 340, 5), beast(h, 2, { anim: 'stand', frame: 0 }, 440, 330, 5), beast(h, 3, { anim: 'feed', frame: 1 }, 470, 356, 5), beast(HEN, 6, { col: 0 }, 330, 318, 5), beast(GULL, 2, { anim: 'stand', frame: 0 }, 276, 312, 6)]; }
+module.exports = { PARTS, beast, field, save, HEN, GULL, crop, S, A, L };
+if (require.main === module) for (const p of process.argv.slice(2)) PARTS[p]();

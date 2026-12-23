@@ -1,0 +1,580 @@
+{
+ "schema": "hidden-harbours/land-animal@1",
+ "sheet": "RedFox.png",
+ "rig": "redFoxIsoRig.js",
+ "global": "RedFoxIso",
+ "speciesIdProposed": "wildlife.red_fox",
+ "rigSha256": "a2c9212156704ab53ae839a9b52c92123acd9ec5780282777942765ec8a94bd9",
+ "sheetRgbaSha256": "022cc51d8530a4db8ca3caf896fa9197ad4783755e46de381473a75ce39b1fcb",
+ "cell": {
+  "w": 64,
+  "h": 64
+ },
+ "pivotTopLeft": {
+  "x": 32,
+  "y": 46
+ },
+ "pivotNormalisedBottomLeft": {
+  "x": 0.5,
+  "y": 0.28125
+ },
+ "rows": 8,
+ "columns": 54,
+ "size": [
+  3456,
+  512
+ ],
+ "pixelsPerUnit": 32,
+ "facingsAreCounterClockwise": false,
+ "rowNote": "Row r is heading r: 0 north (away from the camera), 45 degrees a row, clockwise. All eight are drawn; none is a mirror. The pivot is the ground (or the water line) under the body.",
+ "spriteName": "redfox_<state>_<frame>_d<row>",
+ "groundShadow": false,
+ "bodyMetres": {
+  "length": 0.8,
+  "withTail": 1.05,
+  "shoulder": 0.38
+ },
+ "states": {
+  "stand": {
+   "firstColumn": 0,
+   "frames": 2,
+   "ms": 640,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting"
+  },
+  "walk": {
+   "firstColumn": 2,
+   "frames": 8,
+   "ms": 90,
+   "v": 0.7,
+   "loop": true,
+   "camera": "Resting",
+   "strideMetresPerLoop": 0.504
+  },
+  "trot": {
+   "firstColumn": 10,
+   "frames": 8,
+   "ms": 60,
+   "v": 1.9,
+   "loop": true,
+   "camera": "Resting",
+   "note": "on its way somewhere; also walks to cover",
+   "strideMetresPerLoop": 0.912
+  },
+  "run": {
+   "firstColumn": 18,
+   "frames": 6,
+   "ms": 50,
+   "v": 6.5,
+   "loop": true,
+   "camera": "Sliding",
+   "note": "the flight: faster than a sprinting player (5.5)",
+   "strideMetresPerLoop": 1.95
+  },
+  "alert": {
+   "firstColumn": 24,
+   "frames": 2,
+   "ms": 520,
+   "v": 0,
+   "loop": true,
+   "camera": "Alert"
+  },
+  "sitdown": {
+   "firstColumn": 26,
+   "frames": 2,
+   "ms": 130,
+   "v": 0,
+   "loop": false,
+   "next": "sit",
+   "reverse": "stand",
+   "camera": "Resting",
+   "note": "played backwards it stands up"
+  },
+  "sit": {
+   "firstColumn": 28,
+   "frames": 2,
+   "ms": 700,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting"
+  },
+  "liedown": {
+   "firstColumn": 30,
+   "frames": 2,
+   "ms": 160,
+   "v": 0,
+   "loop": false,
+   "next": "sleep",
+   "reverse": "sit",
+   "camera": "Resting",
+   "note": "played backwards it sits up"
+  },
+  "sleep": {
+   "firstColumn": 32,
+   "frames": 2,
+   "ms": 1100,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting"
+  },
+  "feed": {
+   "firstColumn": 34,
+   "frames": 4,
+   "ms": 150,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting",
+   "note": "berries, beetles, grass; never a catch"
+  },
+  "listen": {
+   "firstColumn": 38,
+   "frames": 2,
+   "ms": 560,
+   "v": 0,
+   "loop": true,
+   "hold_s": [
+    4,
+    7
+   ],
+   "next": "pounce",
+   "camera": "Resting",
+   "moment": "the pounce",
+   "part": "hold"
+  },
+  "pounce": {
+   "firstColumn": 40,
+   "frames": 14,
+   "ms": 95,
+   "v": 0,
+   "loop": false,
+   "next": "stand",
+   "travel": 1.2,
+   "travelFrames": [
+    2,
+    7
+   ],
+   "camera": "Resting",
+   "moment": "the pounce",
+   "part": "act",
+   "note": "comes up with grass, shakes; no catch is ever drawn"
+  }
+ },
+ "transitions": [
+  [
+   "stand",
+   "walk"
+  ],
+  [
+   "walk",
+   "stand"
+  ],
+  [
+   "walk",
+   "trot"
+  ],
+  [
+   "trot",
+   "walk"
+  ],
+  [
+   "trot",
+   "stand"
+  ],
+  [
+   "stand",
+   "trot"
+  ],
+  [
+   "trot",
+   "run"
+  ],
+  [
+   "run",
+   "trot"
+  ],
+  [
+   "alert",
+   "run"
+  ],
+  [
+   "stand",
+   "alert"
+  ],
+  [
+   "alert",
+   "stand"
+  ],
+  [
+   "alert",
+   "trot"
+  ],
+  [
+   "walk",
+   "alert"
+  ],
+  [
+   "trot",
+   "alert"
+  ],
+  [
+   "feed",
+   "alert"
+  ],
+  [
+   "listen",
+   "alert"
+  ],
+  [
+   "sit",
+   "alert"
+  ],
+  [
+   "stand",
+   "sitdown"
+  ],
+  [
+   "sitdown",
+   "sit"
+  ],
+  [
+   "sit",
+   "stand"
+  ],
+  [
+   "sit",
+   "liedown"
+  ],
+  [
+   "liedown",
+   "sleep"
+  ],
+  [
+   "sleep",
+   "sit"
+  ],
+  [
+   "sleep",
+   "alert"
+  ],
+  [
+   "stand",
+   "feed"
+  ],
+  [
+   "feed",
+   "stand"
+  ],
+  [
+   "stand",
+   "listen"
+  ],
+  [
+   "listen",
+   "stand"
+  ],
+  [
+   "listen",
+   "pounce"
+  ],
+  [
+   "pounce",
+   "stand"
+  ],
+  [
+   "pounce",
+   "alert"
+  ]
+ ],
+ "moments": {
+  "the pounce": {
+   "states": [
+    "listen",
+    "pounce"
+   ],
+   "hours": [
+    [
+     5,
+     8
+    ],
+    [
+     18,
+     22
+    ]
+   ],
+   "hold_min_s": 4
+  }
+ },
+ "order": [
+  {
+   "col": 0,
+   "state": "stand",
+   "frame": 0
+  },
+  {
+   "col": 1,
+   "state": "stand",
+   "frame": 1
+  },
+  {
+   "col": 2,
+   "state": "walk",
+   "frame": 0
+  },
+  {
+   "col": 3,
+   "state": "walk",
+   "frame": 1
+  },
+  {
+   "col": 4,
+   "state": "walk",
+   "frame": 2
+  },
+  {
+   "col": 5,
+   "state": "walk",
+   "frame": 3
+  },
+  {
+   "col": 6,
+   "state": "walk",
+   "frame": 4
+  },
+  {
+   "col": 7,
+   "state": "walk",
+   "frame": 5
+  },
+  {
+   "col": 8,
+   "state": "walk",
+   "frame": 6
+  },
+  {
+   "col": 9,
+   "state": "walk",
+   "frame": 7
+  },
+  {
+   "col": 10,
+   "state": "trot",
+   "frame": 0
+  },
+  {
+   "col": 11,
+   "state": "trot",
+   "frame": 1
+  },
+  {
+   "col": 12,
+   "state": "trot",
+   "frame": 2
+  },
+  {
+   "col": 13,
+   "state": "trot",
+   "frame": 3
+  },
+  {
+   "col": 14,
+   "state": "trot",
+   "frame": 4
+  },
+  {
+   "col": 15,
+   "state": "trot",
+   "frame": 5
+  },
+  {
+   "col": 16,
+   "state": "trot",
+   "frame": 6
+  },
+  {
+   "col": 17,
+   "state": "trot",
+   "frame": 7
+  },
+  {
+   "col": 18,
+   "state": "run",
+   "frame": 0
+  },
+  {
+   "col": 19,
+   "state": "run",
+   "frame": 1
+  },
+  {
+   "col": 20,
+   "state": "run",
+   "frame": 2
+  },
+  {
+   "col": 21,
+   "state": "run",
+   "frame": 3
+  },
+  {
+   "col": 22,
+   "state": "run",
+   "frame": 4
+  },
+  {
+   "col": 23,
+   "state": "run",
+   "frame": 5
+  },
+  {
+   "col": 24,
+   "state": "alert",
+   "frame": 0
+  },
+  {
+   "col": 25,
+   "state": "alert",
+   "frame": 1
+  },
+  {
+   "col": 26,
+   "state": "sitdown",
+   "frame": 0
+  },
+  {
+   "col": 27,
+   "state": "sitdown",
+   "frame": 1
+  },
+  {
+   "col": 28,
+   "state": "sit",
+   "frame": 0
+  },
+  {
+   "col": 29,
+   "state": "sit",
+   "frame": 1
+  },
+  {
+   "col": 30,
+   "state": "liedown",
+   "frame": 0
+  },
+  {
+   "col": 31,
+   "state": "liedown",
+   "frame": 1
+  },
+  {
+   "col": 32,
+   "state": "sleep",
+   "frame": 0
+  },
+  {
+   "col": 33,
+   "state": "sleep",
+   "frame": 1
+  },
+  {
+   "col": 34,
+   "state": "feed",
+   "frame": 0
+  },
+  {
+   "col": 35,
+   "state": "feed",
+   "frame": 1
+  },
+  {
+   "col": 36,
+   "state": "feed",
+   "frame": 2
+  },
+  {
+   "col": 37,
+   "state": "feed",
+   "frame": 3
+  },
+  {
+   "col": 38,
+   "state": "listen",
+   "frame": 0
+  },
+  {
+   "col": 39,
+   "state": "listen",
+   "frame": 1
+  },
+  {
+   "col": 40,
+   "state": "pounce",
+   "frame": 0
+  },
+  {
+   "col": 41,
+   "state": "pounce",
+   "frame": 1
+  },
+  {
+   "col": 42,
+   "state": "pounce",
+   "frame": 2
+  },
+  {
+   "col": 43,
+   "state": "pounce",
+   "frame": 3
+  },
+  {
+   "col": 44,
+   "state": "pounce",
+   "frame": 4
+  },
+  {
+   "col": 45,
+   "state": "pounce",
+   "frame": 5
+  },
+  {
+   "col": 46,
+   "state": "pounce",
+   "frame": 6
+  },
+  {
+   "col": 47,
+   "state": "pounce",
+   "frame": 7
+  },
+  {
+   "col": 48,
+   "state": "pounce",
+   "frame": 8
+  },
+  {
+   "col": 49,
+   "state": "pounce",
+   "frame": 9
+  },
+  {
+   "col": 50,
+   "state": "pounce",
+   "frame": 10
+  },
+  {
+   "col": 51,
+   "state": "pounce",
+   "frame": 11
+  },
+  {
+   "col": 52,
+   "state": "pounce",
+   "frame": 12
+  },
+  {
+   "col": 53,
+   "state": "pounce",
+   "frame": 13
+  }
+ ]
+}
