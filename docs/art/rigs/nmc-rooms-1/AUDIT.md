@@ -49,9 +49,9 @@ Flats over the shops: outfitter 1, flowers 1, antiques 1, west block 4, corner b
 | Fish plant | 48 x 28 | yes | bare floors, machines as blocks | front office and canteen (staff room) filled, walls kept |
 | Community hall with gym | 12 x 18 as it stands | yes | bare floors, a stage | hall, gym, kitchen, washroom filled |
 | Fishing gear wholesaler | 18 x 14 | yes | racks at the back, nothing in front | filled, walls kept |
-| Gym hall | about 16 x 12 | no | bare | later: W |
-| Vehicle dealer | about 16 x 12 | no | bare | later: W |
-| Industrial shed | about 20 x 13 | no | bare, a pit and a bench | later: W |
+| Gym hall | 16 x 12 | no | bare | later: W |
+| Vehicle dealer | 16 x 11 | no | bare | later: W |
+| Industrial shed | 20 x 14 | no | bare, a pit and a bench | later: W |
 | Creek Service store (fuel stop) | the kit's own | yes, with its own inside | drawn by its own kit | left alone |
 | Old general store | no such building stands in the Nine Mile Creek records | - | - | nothing to draw |
 

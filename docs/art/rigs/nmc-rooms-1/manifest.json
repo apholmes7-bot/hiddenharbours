@@ -1,0 +1,962 @@
+{
+ "schema": "hidden-harbours/nmc-rooms@1",
+ "ppu": 32,
+ "elevDeg": 40,
+ "note": "pivotPx is the building’s ground point (rooms) or the floor centre of the footprint, the wall foot for wall pieces (pieces). bytes is the size when loaded, uncompressed.",
+ "rooms": [
+  {
+   "name": "nmRoom_corner_block",
+   "building": "structure.nmc_main_street_corner_block",
+   "w": 366,
+   "h": 346,
+   "pivotPx": [
+    183,
+    349
+   ],
+   "bytes": 506544,
+   "sha256": "2688368fa7cf565ad56a9e63f91005331e46fbe4ceb1a559cb64a90b01415279"
+  },
+  {
+   "name": "nmRoom_west_block",
+   "building": "structure.nmc_main_street_west_block",
+   "w": 418,
+   "h": 325,
+   "pivotPx": [
+    209,
+    328
+   ],
+   "bytes": 543400,
+   "sha256": "886a2546d82d2f46eaa7d13b92f8cc609dc0c10a40984c3bc4787ec934547a29"
+  }
+ ],
+ "pieces": [
+  {
+   "name": "sf_bookBoxes_4ee14_S",
+   "key": "bookBoxes",
+   "face": "S",
+   "options": {
+    "k": 1
+   },
+   "footprintM": [
+    0.48,
+    0.55
+   ],
+   "heightM": 0.55,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 16,
+   "h": 18,
+   "pivotPx": [
+    8,
+    19
+   ],
+   "bytes": 1152,
+   "usedBy": [
+    "west_block"
+   ],
+   "lamps": [],
+   "sha256": "5342136a4614eaf2c827d28ec1045354d9e11ab8c6c7dca8faebba0a8b0efe08"
+  },
+  {
+   "name": "sf_bookWall_2e5f5_S",
+   "key": "bookWall",
+   "face": "S",
+   "options": {
+    "w": 3,
+    "ladder": 0.75
+   },
+   "footprintM": [
+    3,
+    0.87
+   ],
+   "heightM": 2.62,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 102,
+   "h": 83,
+   "pivotPx": [
+    51,
+    74
+   ],
+   "bytes": 33864,
+   "usedBy": [
+    "west_block"
+   ],
+   "lamps": [],
+   "sha256": "a16e96ad11a7230a08b0565e6852b79b7d3ac3b9e7f339ddb099f0944811e49e"
+  },
+  {
+   "name": "sf_chair_E",
+   "key": "chair",
+   "face": "E",
+   "options": {},
+   "footprintM": [
+    0.42,
+    0.42
+   ],
+   "heightM": 0.9,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 14,
+   "h": 32,
+   "pivotPx": [
+    7,
+    27
+   ],
+   "bytes": 1792,
+   "usedBy": [
+    "corner_block"
+   ],
+   "lamps": [],
+   "sha256": "1a7eae6324d7c11514d32843483140bf7540c335124fcc603155426250a3b2c9"
+  },
+  {
+   "name": "sf_chair_N",
+   "key": "chair",
+   "face": "N",
+   "options": {},
+   "footprintM": [
+    0.42,
+    0.42
+   ],
+   "heightM": 0.9,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 14,
+   "h": 25,
+   "pivotPx": [
+    7,
+    20
+   ],
+   "bytes": 1400,
+   "usedBy": [
+    "corner_block"
+   ],
+   "lamps": [],
+   "sha256": "4d067f822fc21ae9888d19154d74579c3d15373a01665723a31e61193b0bacf2"
+  },
+  {
+   "name": "sf_chair_S",
+   "key": "chair",
+   "face": "S",
+   "options": {},
+   "footprintM": [
+    0.42,
+    0.42
+   ],
+   "heightM": 0.9,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 14,
+   "h": 32,
+   "pivotPx": [
+    7,
+    27
+   ],
+   "bytes": 1792,
+   "usedBy": [
+    "corner_block"
+   ],
+   "lamps": [],
+   "sha256": "fcba098f1ad92d53e7720eb88a03548e946131c82a5b4f6160adb50f036449cf"
+  },
+  {
+   "name": "sf_chair_W",
+   "key": "chair",
+   "face": "W",
+   "options": {},
+   "footprintM": [
+    0.42,
+    0.42
+   ],
+   "heightM": 0.9,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 14,
+   "h": 32,
+   "pivotPx": [
+    7,
+    27
+   ],
+   "bytes": 1792,
+   "usedBy": [
+    "corner_block"
+   ],
+   "lamps": [],
+   "sha256": "1d5f635e86b20e83efc7111235aa10610809e02d3fd5278251c8d24be225e4a8"
+  },
+  {
+   "name": "sf_coffeeMachine_S",
+   "key": "coffeeMachine",
+   "face": "S",
+   "options": {},
+   "footprintM": [
+    0.72,
+    0.45
+   ],
+   "heightM": 0.6,
+   "mount": "table",
+   "walk": "behind",
+   "w": 26,
+   "h": 25,
+   "pivotPx": [
+    13,
+    20
+   ],
+   "bytes": 2600,
+   "usedBy": [
+    "corner_block"
+   ],
+   "lamps": [],
+   "sha256": "8130f69eaefea36087cf422d355e0cd1931e2de93d02575ea73a678f5b3fb3f6"
+  },
+  {
+   "name": "sf_counter_d0042_S",
+   "key": "counter",
+   "face": "S",
+   "options": {
+    "w": 2,
+    "d": 0.6,
+    "mat": "tvWalnut",
+    "topMat": "tvOak"
+   },
+   "footprintM": [
+    2,
+    0.6
+   ],
+   "heightM": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 68,
+   "h": 37,
+   "pivotPx": [
+    34,
+    31
+   ],
+   "bytes": 10064,
+   "usedBy": [
+    "west_block"
+   ],
+   "lamps": [],
+   "sha256": "58e8e2d86385145fbafc9009c5859f75e5e4898958f385b2a30f3e7ffaa6c103"
+  },
+  {
+   "name": "sf_deskLamp_S",
+   "key": "deskLamp",
+   "face": "S",
+   "options": {},
+   "footprintM": [
+    0.3,
+    0.2
+   ],
+   "heightM": 0.33,
+   "mount": "table",
+   "walk": "behind",
+   "w": 10,
+   "h": 10,
+   "pivotPx": [
+    5,
+    9
+   ],
+   "bytes": 400,
+   "usedBy": [
+    "west_block"
+   ],
+   "lamps": [
+    {
+     "atM": [
+      0,
+      0,
+      0.2
+     ],
+     "colour": "#ffd9a0",
+     "reachM": 3
+    }
+   ],
+   "sha256": "106a509ac98afd679a8a7dfe723b91dda670c0a35bee1d50a3d4468b5b672576"
+  },
+  {
+   "name": "sf_doormat_2b5c5_S",
+   "key": "doormat",
+   "face": "S",
+   "options": {
+    "w": 0.95,
+    "d": 0.6
+   },
+   "footprintM": [
+    0.95,
+    0.6
+   ],
+   "heightM": 0.02,
+   "mount": "ground",
+   "walk": "on",
+   "w": 32,
+   "h": 14,
+   "pivotPx": [
+    16,
+    7
+   ],
+   "bytes": 1792,
+   "usedBy": [
+    "corner_block",
+    "west_block"
+   ],
+   "lamps": [],
+   "sha256": "8665196f2d7815939a4383c67db08957739ace0b7ce420dba9a06ca069681f58"
+  },
+  {
+   "name": "sf_doughTable_0fc0e_S",
+   "key": "doughTable",
+   "face": "S",
+   "options": {
+    "w": 1.6,
+    "d": 0.8
+   },
+   "footprintM": [
+    1.6,
+    0.8
+   ],
+   "heightM": 0.85,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 54,
+   "h": 39,
+   "pivotPx": [
+    27,
+    30
+   ],
+   "bytes": 8424,
+   "usedBy": [
+    "corner_block"
+   ],
+   "lamps": [],
+   "sha256": "0c48a214ae7e06e452d4876d4e503e247f82b0f615c8aa454f3bf8a4fd2c7bdc"
+  },
+  {
+   "name": "sf_glassCounter_cakes_98155_S",
+   "key": "glassCounter",
+   "face": "S",
+   "options": {
+    "w": 1.9,
+    "d": 0.7,
+    "mat": "awnG",
+    "goods": "cakes"
+   },
+   "footprintM": [
+    1.9,
+    0.7
+   ],
+   "heightM": 1.2,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 64,
+   "h": 46,
+   "pivotPx": [
+    32,
+    38
+   ],
+   "bytes": 11776,
+   "usedBy": [
+    "corner_block"
+   ],
+   "lamps": [],
+   "sha256": "fcc04a57999b5c566179f4a0dd5e91e7cc79574a83ce359426781668ecf4d3bf"
+  },
+  {
+   "name": "sf_globe_S",
+   "key": "globe",
+   "face": "S",
+   "options": {},
+   "footprintM": [
+    0.4,
+    0.4
+   ],
+   "heightM": 1,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 12,
+   "h": 28,
+   "pivotPx": [
+    6,
+    24
+   ],
+   "bytes": 1344,
+   "usedBy": [
+    "west_block"
+   ],
+   "lamps": [],
+   "sha256": "c841a777d0d2fd0357bfff698e8f173b2ee45894f4d33066f7df3ca7de546140"
+  },
+  {
+   "name": "sf_island_4acbe_S",
+   "key": "island",
+   "face": "S",
+   "options": {
+    "w": 2.1,
+    "d": 0.7,
+    "mat": "tvWalnut",
+    "seed": 3
+   },
+   "footprintM": [
+    2.1,
+    0.7
+   ],
+   "heightM": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 72,
+   "h": 44,
+   "pivotPx": [
+    36,
+    36
+   ],
+   "bytes": 12672,
+   "usedBy": [
+    "west_block"
+   ],
+   "lamps": [],
+   "sha256": "0cbefc26c815256246c6853429fa656308efbd947a4785e3476acc0c9261bec4"
+  },
+  {
+   "name": "sf_island_929cd_S",
+   "key": "island",
+   "face": "S",
+   "options": {
+    "w": 2.1,
+    "d": 0.7,
+    "mat": "tvWalnut"
+   },
+   "footprintM": [
+    2.1,
+    0.7
+   ],
+   "heightM": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 72,
+   "h": 44,
+   "pivotPx": [
+    36,
+    36
+   ],
+   "bytes": 12672,
+   "usedBy": [
+    "west_block"
+   ],
+   "lamps": [],
+   "sha256": "3928acdc1a384a025a88d7f86564d0236baf595811a090689f1a5ed868c6ebcc"
+  },
+  {
+   "name": "sf_oven_bf681_S",
+   "key": "oven",
+   "face": "S",
+   "options": {
+    "w": 2.5,
+    "d": 1.3,
+    "of": "bakery"
+   },
+   "footprintM": [
+    2.5,
+    1.3
+   ],
+   "heightM": 2.6,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 84,
+   "h": 93,
+   "pivotPx": [
+    42,
+    79
+   ],
+   "bytes": 31248,
+   "usedBy": [
+    "corner_block"
+   ],
+   "lamps": [
+    {
+     "atM": [
+      0,
+      -0.85,
+      1
+     ],
+     "colour": "#ff9a4a",
+     "reachM": 3.2
+    }
+   ],
+   "sha256": "3e3a56e811dcd55fab6ad8f8ec1cd79c7396f19ae824a0958d7bbaa975f5a5ea"
+  },
+  {
+   "name": "sf_peels_S",
+   "key": "peels",
+   "face": "S",
+   "options": {},
+   "footprintM": [
+    0.6,
+    0.12
+   ],
+   "heightM": 1.7,
+   "mount": "wall",
+   "walk": "behind",
+   "w": 20,
+   "h": 36,
+   "pivotPx": [
+    10,
+    36
+   ],
+   "bytes": 2880,
+   "usedBy": [
+    "corner_block"
+   ],
+   "lamps": [],
+   "sha256": "a38fabf3ae255a2e7438e45c19d4f6af2f9f52cfead781ed919ab02e80804882"
+  },
+  {
+   "name": "sf_readingBench_a0ad9_E",
+   "key": "readingBench",
+   "face": "E",
+   "options": {
+    "w": 1.3
+   },
+   "footprintM": [
+    0.5,
+    1.3
+   ],
+   "heightM": 0.95,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 18,
+   "h": 52,
+   "pivotPx": [
+    9,
+    38
+   ],
+   "bytes": 3744,
+   "usedBy": [
+    "west_block"
+   ],
+   "lamps": [],
+   "sha256": "b25b223ad0cb64a4ce961b82ffd4c3f1ee72bb5dbefdfe3fec708ab38c6b3024"
+  },
+  {
+   "name": "sf_rug_f43fd_S",
+   "key": "rug",
+   "face": "S",
+   "options": {
+    "w": 1.1,
+    "d": 5.4,
+    "mat": "tvRed"
+   },
+   "footprintM": [
+    1.1,
+    5.4
+   ],
+   "heightM": 0.02,
+   "mount": "ground",
+   "walk": "on",
+   "w": 38,
+   "h": 114,
+   "pivotPx": [
+    19,
+    57
+   ],
+   "bytes": 17328,
+   "usedBy": [
+    "west_block"
+   ],
+   "lamps": [],
+   "sha256": "1bca0ac8f570be0fdd0f209b14784dcba71567a9ee860e4d31c181608413140c"
+  },
+  {
+   "name": "sf_sacks_S",
+   "key": "sacks",
+   "face": "S",
+   "options": {},
+   "footprintM": [
+    1,
+    0.55
+   ],
+   "heightM": 0.7,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 26,
+   "h": 21,
+   "pivotPx": [
+    14,
+    22
+   ],
+   "bytes": 2184,
+   "usedBy": [
+    "corner_block"
+   ],
+   "lamps": [],
+   "sha256": "0264ec6f736d42cb38e02f9ca2371d1d0a9ad40ffe8cf626bf9876c1eeb9d697"
+  },
+  {
+   "name": "sf_sconce_S",
+   "key": "sconce",
+   "face": "S",
+   "options": {},
+   "footprintM": [
+    0.2,
+    0.14
+   ],
+   "heightM": 2.1,
+   "mount": "wall",
+   "walk": "behind",
+   "w": 8,
+   "h": 10,
+   "pivotPx": [
+    4,
+    52
+   ],
+   "bytes": 320,
+   "usedBy": [
+    "corner_block",
+    "west_block"
+   ],
+   "lamps": [
+    {
+     "atM": [
+      0,
+      -0.16,
+      2.1
+     ],
+     "colour": "#ffd9a0",
+     "reachM": 4
+    }
+   ],
+   "sha256": "c608df66eff01a76e346d3e2a9bfc67b861f3431ee4f348ded038ec348c5b1e9"
+  },
+  {
+   "name": "sf_stage_233e0_S",
+   "key": "stage",
+   "face": "S",
+   "options": {
+    "w": 4.6,
+    "d": 0.55,
+    "mat": "awnG",
+    "show": [
+     [
+      "openBookBig",
+      -0.9
+     ],
+     [
+      "stackTall",
+      1
+     ],
+     [
+      "faceBook",
+      -2,
+      [
+       "sfPlum"
+      ]
+     ],
+     [
+      "faceBook",
+      0.05,
+      [
+       "sfBlue"
+      ]
+     ],
+     [
+      "stackBooks",
+      1.85,
+      [
+       "sfGreen",
+       "tvGold"
+      ]
+     ]
+    ]
+   },
+   "footprintM": [
+    4.6,
+    0.55
+   ],
+   "heightM": 0.5,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 150,
+   "h": 31,
+   "pivotPx": [
+    75,
+    24
+   ],
+   "bytes": 18600,
+   "usedBy": [
+    "west_block"
+   ],
+   "lamps": [],
+   "sha256": "39510512630ba1313fd2bdcd17eec5870773062989b5d3e09d9ff99578c41aa4"
+  },
+  {
+   "name": "sf_stage_30288_S",
+   "key": "stage",
+   "face": "S",
+   "options": {
+    "w": 2.8,
+    "d": 0.5,
+    "mat": "awnG",
+    "topMat": "tvOak",
+    "show": [
+     [
+      "loaf",
+      -1.05,
+      null,
+      0.16
+     ],
+     [
+      "loaf",
+      -0.6,
+      null,
+      0.16
+     ],
+     [
+      "loaf",
+      -1.05,
+      null,
+      -0.12
+     ],
+     [
+      "loaf",
+      -0.6,
+      null,
+      -0.12
+     ],
+     [
+      "basketBread",
+      0
+     ],
+     [
+      "cakeWhite",
+      0.6
+     ],
+     [
+      "cakePink",
+      1.05
+     ]
+    ]
+   },
+   "footprintM": [
+    2.8,
+    0.5
+   ],
+   "heightM": 0.5,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 92,
+   "h": 30,
+   "pivotPx": [
+    46,
+    24
+   ],
+   "bytes": 11040,
+   "usedBy": [
+    "corner_block"
+   ],
+   "lamps": [],
+   "sha256": "f3b2cf51525e8ec1c3c14193f81d1f0e99ab79a24d19be39ce9664cdba9eb98a"
+  },
+  {
+   "name": "sf_stepShelf_04bba_E",
+   "key": "stepShelf",
+   "face": "E",
+   "options": {
+    "w": 2.2,
+    "d": 0.72,
+    "mat": "tvWalnut"
+   },
+   "footprintM": [
+    0.72,
+    2.2
+   ],
+   "heightM": 1.2,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 28,
+   "h": 79,
+   "pivotPx": [
+    14,
+    55
+   ],
+   "bytes": 8848,
+   "usedBy": [
+    "west_block"
+   ],
+   "lamps": [],
+   "sha256": "124b4e1b71b87611d6ed97127c9b3342351cadb8fb357d406b724650cecfecc1"
+  },
+  {
+   "name": "sf_stepShelf_add13_E",
+   "key": "stepShelf",
+   "face": "E",
+   "options": {
+    "w": 2.2,
+    "d": 0.72,
+    "mat": "tvWalnut",
+    "seed": 4
+   },
+   "footprintM": [
+    0.72,
+    2.2
+   ],
+   "heightM": 1.2,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 28,
+   "h": 79,
+   "pivotPx": [
+    14,
+    55
+   ],
+   "bytes": 8848,
+   "usedBy": [
+    "west_block"
+   ],
+   "lamps": [],
+   "sha256": "124b4e1b71b87611d6ed97127c9b3342351cadb8fb357d406b724650cecfecc1"
+  },
+  {
+   "name": "sf_tableTwo_2561b_S",
+   "key": "tableTwo",
+   "face": "S",
+   "options": {
+    "w": 0.62,
+    "cloth": null
+   },
+   "footprintM": [
+    0.62,
+    0.7
+   ],
+   "heightM": 0.75,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 22,
+   "h": 31,
+   "pivotPx": [
+    11,
+    29
+   ],
+   "bytes": 2728,
+   "usedBy": [
+    "corner_block"
+   ],
+   "lamps": [],
+   "sha256": "5fd90fcd03a414070f7e1ddbf2fce79bb22bde8005377f4b33b9a0c85c71672c"
+  },
+  {
+   "name": "sf_tableTwo_bdbb1_S",
+   "key": "tableTwo",
+   "face": "S",
+   "options": {
+    "w": 0.62
+   },
+   "footprintM": [
+    0.62,
+    0.7
+   ],
+   "heightM": 0.75,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 22,
+   "h": 31,
+   "pivotPx": [
+    11,
+    29
+   ],
+   "bytes": 2728,
+   "usedBy": [
+    "corner_block"
+   ],
+   "lamps": [],
+   "sha256": "5fd90fcd03a414070f7e1ddbf2fce79bb22bde8005377f4b33b9a0c85c71672c"
+  },
+  {
+   "name": "sf_till_S",
+   "key": "till",
+   "face": "S",
+   "options": {},
+   "footprintM": [
+    0.42,
+    0.4
+   ],
+   "heightM": 0.4,
+   "mount": "table",
+   "walk": "behind",
+   "w": 14,
+   "h": 17,
+   "pivotPx": [
+    7,
+    13
+   ],
+   "bytes": 952,
+   "usedBy": [
+    "corner_block",
+    "west_block"
+   ],
+   "lamps": [],
+   "sha256": "b63dd56bce967ad595193dd96864ee67c8a12523f9ffd3ca17c846c0f52da2af"
+  },
+  {
+   "name": "sf_trayRack_S",
+   "key": "trayRack",
+   "face": "S",
+   "options": {},
+   "footprintM": [
+    0.8,
+    0.6
+   ],
+   "heightM": 1.8,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 28,
+   "h": 56,
+   "pivotPx": [
+    14,
+    51
+   ],
+   "bytes": 6272,
+   "usedBy": [
+    "corner_block"
+   ],
+   "lamps": [],
+   "sha256": "3fb211fac1213443d7c15a26cbdbcfff3628fff14bd9d042fe7856fed2bffa24"
+  },
+  {
+   "name": "sf_wallShelf_bread_1b7f4_S",
+   "key": "wallShelf",
+   "face": "S",
+   "options": {
+    "w": 1.7,
+    "d": 0.34,
+    "h": 1.75,
+    "mat": "tvOak",
+    "goods": "bread"
+   },
+   "footprintM": [
+    1.7,
+    0.34
+   ],
+   "heightM": 1.75,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 58,
+   "h": 51,
+   "pivotPx": [
+    29,
+    47
+   ],
+   "bytes": 11832,
+   "usedBy": [
+    "corner_block"
+   ],
+   "lamps": [],
+   "sha256": "fffad5fc39b32ef5ed0dc4987662652338f87a6a3d58260eb6dcf78a63c6715d"
+  }
+ ],
+ "totals": {
+  "roomsBytes": 1049944,
+  "piecesBytes": 233088,
+  "rooms": 2,
+  "pieces": 30
+ }
+}

@@ -1,0 +1,585 @@
+{
+ "schema": "hidden-harbours/nmc-room-plan@1",
+ "building": "structure.nmc_main_street_west_block",
+ "picture": "nmRoom_west_block",
+ "units": "metres from the building’s ground point: +e east (picture right), +n north (away from the camera), z above the ground; angles none, facings are the side a piece shows",
+ "sizeM": [13, 12.5],
+ "floorM": 0.15,
+ "outline": [
+  [-6.5, 0],
+  [6.5, 0],
+  [6.5, 12.5],
+  [-6.5, 12.5]
+ ],
+ "frontDoors": [
+  {
+   "id": "front.0",
+   "from": [-1.35, 0.26],
+   "to": [-0.35, 0.26],
+   "room": "books"
+  },
+  {
+   "id": "front.1",
+   "from": [0.35, 0.26],
+   "to": [1.35, 0.26],
+   "room": "gifts"
+  }
+ ],
+ "frontWindows": [
+  {
+   "from": [-6.2, 0.06],
+   "to": [-1.42, 0.06]
+  },
+  {
+   "from": [1.42, 0.06],
+   "to": [6.2, 0.06]
+  }
+ ],
+ "rooms": [
+  {
+   "id": "books",
+   "name": "The bookshop",
+   "kind": "shop",
+   "areas": [
+    [-6.3, 0, 0, 8.9],
+    [-6.3, -3, 8.9, 12.3]
+   ]
+  },
+  {
+   "id": "books_back",
+   "name": "The bookshop’s back room",
+   "kind": "back",
+   "areas": [
+    [-3, -1.3, 8.9, 12.3]
+   ]
+  },
+  {
+   "id": "gifts",
+   "name": "The gift and souvenir shop",
+   "kind": "shop",
+   "areas": [
+    [0, 6.3, 0, 8.9],
+    [3, 6.3, 8.9, 12.3]
+   ]
+  },
+  {
+   "id": "gifts_back",
+   "name": "The gift shop’s back room",
+   "kind": "back",
+   "areas": [
+    [1.3, 3, 8.9, 12.3]
+   ]
+  },
+  {
+   "id": "hall",
+   "name": "The flats’ stair, from the back lane",
+   "kind": "hall",
+   "areas": [
+    [-1.3, 1.3, 8.9, 12.3]
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "e": 0,
+   "n0": 0.2,
+   "n1": 8.9,
+   "heightM": 2.7,
+   "doors": []
+  },
+  {
+   "n": 8.9,
+   "e0": -3.07,
+   "e1": 0,
+   "heightM": 0.9,
+   "doors": [
+    [-2.35, -1.4]
+   ]
+  },
+  {
+   "n": 8.9,
+   "e0": 0,
+   "e1": 3.07,
+   "heightM": 0.9,
+   "doors": [
+    [1.75, 2.75]
+   ]
+  },
+  {
+   "e": -3,
+   "n0": 8.9,
+   "n1": 12.3,
+   "heightM": 0.9,
+   "doors": []
+  },
+  {
+   "e": 3,
+   "n0": 8.9,
+   "n1": 12.3,
+   "heightM": 0.9,
+   "doors": []
+  },
+  {
+   "e": -1.3,
+   "n0": 8.9,
+   "n1": 12.3,
+   "heightM": 2.7,
+   "doors": []
+  },
+  {
+   "e": 1.3,
+   "n0": 8.9,
+   "n1": 12.3,
+   "heightM": 2.7,
+   "doors": [
+    [9.05, 9.97]
+   ]
+  },
+  {
+   "n": 10.7,
+   "e0": -3,
+   "e1": -1.3,
+   "heightM": 0.9,
+   "doors": [
+    [-2.32, -1.4]
+   ]
+  },
+  {
+   "n": 10.7,
+   "e0": 1.3,
+   "e1": 3,
+   "heightM": 0.9,
+   "doors": [
+    [1.4, 2.32]
+   ]
+  }
+ ],
+ "stairs": [
+  {
+   "e": -1.2,
+   "n0": 9.6,
+   "n1": 12.3,
+   "w": 0.95
+  }
+ ],
+ "backDoors": [
+  {
+   "e0": 0.1,
+   "e1": 1,
+   "mat": "sfGreen"
+  }
+ ],
+ "rows": [
+  {
+   "id": "stage.0",
+   "piece": "stage",
+   "picture": "sf_stage_233e0_S",
+   "from": "shop-fittings-1",
+   "at": [-3.82, 0.5],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [4.6, 0.55],
+   "topM": 0.5,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.22
+  },
+  {
+   "id": "doormat.1",
+   "piece": "doormat",
+   "picture": "sf_doormat_2b5c5_S",
+   "from": "shop-fittings-1",
+   "at": [-0.85, 0.75],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.95, 0.6],
+   "topM": 0.02,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": true,
+   "sortN": 0.45
+  },
+  {
+   "id": "rug.2",
+   "piece": "rug",
+   "picture": "sf_rug_f43fd_S",
+   "from": "shop-fittings-1",
+   "at": [-1.1, 4.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.1, 5.4],
+   "topM": 0.02,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": true,
+   "sortN": 1.6
+  },
+  {
+   "id": "stepShelf.3",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_04bba_E",
+   "from": "shop-fittings-1",
+   "at": [-5.93, 2.9],
+   "z": 0,
+   "face": "E",
+   "goods": null,
+   "footprint": [0.72, 2.2],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.8
+  },
+  {
+   "id": "stepShelf.4",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_add13_E",
+   "from": "shop-fittings-1",
+   "at": [-5.93, 5.6],
+   "z": 0,
+   "face": "E",
+   "goods": null,
+   "footprint": [0.72, 2.2],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 4.5
+  },
+  {
+   "id": "island.5",
+   "piece": "island",
+   "picture": "sf_island_929cd_S",
+   "from": "shop-fittings-1",
+   "at": [-3.45, 2.75],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2.1, 0.7],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.4
+  },
+  {
+   "id": "island.6",
+   "piece": "island",
+   "picture": "sf_island_4acbe_S",
+   "from": "shop-fittings-1",
+   "at": [-3.45, 4.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2.1, 0.7],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 4.45
+  },
+  {
+   "id": "counter.7",
+   "piece": "counter",
+   "picture": "sf_counter_d0042_S",
+   "from": "shop-fittings-1",
+   "at": [-2.75, 7.35],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2, 0.6],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 7.05
+  },
+  {
+   "id": "till.8",
+   "piece": "till",
+   "picture": "sf_till_S",
+   "from": "shop-fittings-1",
+   "at": [-3.45, 7.35],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.42, 0.4],
+   "topM": 1.35,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 7.15
+  },
+  {
+   "id": "bookWall.9",
+   "piece": "bookWall",
+   "picture": "sf_bookWall_2e5f5_S",
+   "from": "shop-fittings-1",
+   "at": [-4.68, 11.86],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [3, 0.87],
+   "topM": 2.62,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 11.43
+  },
+  {
+   "id": "readingBench.10",
+   "piece": "readingBench",
+   "picture": "sf_readingBench_a0ad9_E",
+   "from": "shop-fittings-1",
+   "at": [-5.9, 9.7],
+   "z": 0,
+   "face": "E",
+   "goods": null,
+   "footprint": [0.5, 1.3],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 9.05
+  },
+  {
+   "id": "globe.11",
+   "piece": "globe",
+   "picture": "sf_globe_S",
+   "from": "shop-fittings-1",
+   "at": [-3.4, 9.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.4, 0.4],
+   "topM": 1,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 9.1
+  },
+  {
+   "id": "deskLamp.12",
+   "piece": "deskLamp",
+   "picture": "sf_deskLamp_S",
+   "from": "shop-fittings-1",
+   "at": [-1.98, 7.4],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.3, 0.2],
+   "topM": 1.28,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 7.3
+  },
+  {
+   "id": "floorLamp.13",
+   "piece": "tavern:floorLamp",
+   "picture": "SetPiece_tavern_floorLamp",
+   "from": "tavern-flat-and-bar-kit",
+   "at": [-6, 11.1],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.44, 0.44],
+   "topM": 1.56,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 10.88
+  },
+  {
+   "id": "sconce.14",
+   "piece": "sconce",
+   "picture": "sf_sconce_S",
+   "from": "shop-fittings-1",
+   "at": [-2.2, 12.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 12.3
+  },
+  {
+   "id": "bookBoxes.15",
+   "piece": "bookBoxes",
+   "picture": "sf_bookBoxes_4ee14_S",
+   "from": "shop-fittings-1",
+   "at": [-2.65, 10.1],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.48, 0.55],
+   "topM": 0.55,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 9.82
+  },
+  {
+   "id": "toilet.16",
+   "piece": "appliance:toilet",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [-2.6, 11.9],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.46, 0.7],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 11.55
+  },
+  {
+   "id": "basin.17",
+   "piece": "appliance:basin",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [-1.75, 12.05],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.58, 0.44],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 11.83
+  }
+ ],
+ "keepers": [
+  {
+   "room": "books",
+   "at": [-2.55, 8.1],
+   "face": "S"
+  }
+ ],
+ "customers": {
+  "books": [
+   [-1.5, 5.9],
+   [-4.2, 10.4],
+   [-2.35, 2]
+  ]
+ },
+ "places": {
+  "stand": [
+   {
+    "row": "counter.7",
+    "at": [-2.75, 6.55],
+    "face": "N"
+   }
+  ],
+  "serve": [
+   {
+    "row": "counter.7",
+    "at": [-2.75, 8.1],
+    "face": "S"
+   }
+  ],
+  "browse": [
+   {
+    "row": "stage.0",
+    "at": [-3.82, 1.27],
+    "face": "S"
+   },
+   {
+    "row": "stepShelf.3",
+    "at": [-5.07, 2.9],
+    "face": "W"
+   },
+   {
+    "row": "stepShelf.4",
+    "at": [-5.07, 5.6],
+    "face": "W"
+   },
+   {
+    "row": "island.5",
+    "at": [-3.45, 1.9],
+    "face": "N"
+   },
+   {
+    "row": "island.5",
+    "at": [-3.45, 3.6],
+    "face": "S"
+   },
+   {
+    "row": "island.6",
+    "at": [-3.45, 3.95],
+    "face": "N"
+   },
+   {
+    "row": "island.6",
+    "at": [-3.45, 5.65],
+    "face": "S"
+   },
+   {
+    "row": "bookWall.9",
+    "at": [-5.38, 10.86],
+    "face": "N"
+   }
+  ],
+  "sit": [
+   {
+    "row": "readingBench.10",
+    "at": [-5.9, 9.38],
+    "face": "E"
+   },
+   {
+    "row": "readingBench.10",
+    "at": [-5.9, 10.02],
+    "face": "E"
+   }
+  ],
+  "cook": [],
+  "wash": [
+   {
+    "row": "toilet.16",
+    "use": "toilet",
+    "at": [-2.6, 11.2],
+    "face": "N"
+   },
+   {
+    "row": "basin.17",
+    "use": "basin",
+    "at": [-1.75, 11.48],
+    "face": "N"
+   }
+  ]
+ },
+ "lamps": [
+  {
+   "row": "deskLamp.12",
+   "at": [-1.98, 7.4, 1.3],
+   "colour": "#ffd9a0",
+   "reachM": 3,
+   "night": false
+  },
+  {
+   "row": "floorLamp.13",
+   "at": [-6, 11.1, 1.51],
+   "colour": "#ffd9a0",
+   "reachM": 1.6,
+   "night": false
+  },
+  {
+   "row": "sconce.14",
+   "at": [-2.2, 12.14, 2.25],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": false
+  }
+ ]
+}
