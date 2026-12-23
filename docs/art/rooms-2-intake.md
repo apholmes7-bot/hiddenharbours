@@ -22,7 +22,7 @@ Import settings as for the town: 32 pixels a metre, point filter, no compression
 its ground point outside the picture** (above it), because the building's ground point is the middle of the plant.
 
 **Three kinds of row are named in the plans but not drawn here:** `home-furniture-1` (the other room session, branch `art/rooms-1`; read at commit
-`bdc0c9cb`), `appliance-kit` and the tavern's `SetPiece_tavern_*`. The home pieces have to be in the game before the rooms that name them are complete.
+`52b0a94b`), `appliance-kit` and the tavern's `SetPiece_tavern_*`. The home pieces have to be in the game before the rooms that name them are complete.
 
 ## A plan file
 
