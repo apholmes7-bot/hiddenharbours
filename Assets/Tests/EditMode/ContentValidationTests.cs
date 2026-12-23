@@ -173,7 +173,8 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var lights = LoadAll<LightPostDef>(); var lots = LoadAll<LotDef>();
             var commons = LoadAll<CommonsDef>(); var routes = LoadAll<RouteDef>();
-            Assert.That(lights.Count, Is.EqualTo(16), "V1 guard 24: lights");
+            // Hall Square adds an east post and eight door lights.
+            Assert.That(lights.Count, Is.EqualTo(25), "V1 guard 24: lights");
             var seen = new Dictionary<string, string>();
             foreach (var light in lights)
             {

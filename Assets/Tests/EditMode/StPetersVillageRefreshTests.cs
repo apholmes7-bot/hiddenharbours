@@ -109,7 +109,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void LightsPatch_EqualsAllSixteenDefs_LeavesTwoUnlit_AndReplansToNothing()
+        public void LightsPatch_EqualsAllTwentyFiveDefs_LeavesBatteryShedUnlit_AndReplansToNothing()
         {
             var scene = SceneYaml.Parse(File.ReadAllText("Assets/_Project/Scenes/StPeters.unity"));
             var defs = Directory.GetFiles("Assets/_Project/Data/Regions/StPetersVillage", "light.*.asset")
@@ -126,7 +126,8 @@ namespace HiddenHarbours.Tests.EditMode
                     def.CastsShadow = doc.Field("CastsShadow") == "1";
                     return def;
                 }).ToArray();
-            Assert.That(defs.Length, Is.EqualTo(16));
+            // Six posts and eighteen active local lights. Only the battery shed awaits a fitting.
+            Assert.That(defs.Length, Is.EqualTo(25));
             var assets = new EditorVillageLightAssets();
             var patch = VillageLights(scene, defs, assets);
             var after = patch.Apply(scene);
@@ -134,8 +135,8 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(after.Get(doc.FileId).Text, Is.EqualTo(doc.Text));
             var root = after.RootNamed(StPetersVillageLights.RootName);
             var owned = after.SubtreeOf(root.FileId);
-            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SceneLight).FullName)), Is.EqualTo(14));
-            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SpriteShadow).FullName)), Is.EqualTo(5));
+            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SceneLight).FullName)), Is.EqualTo(24));
+            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SpriteShadow).FullName)), Is.EqualTo(6));
             foreach (var def in defs)
             {
                 var go = after.ChildNamed(after.TransformOf(root), def.Id);
@@ -144,7 +145,7 @@ namespace HiddenHarbours.Tests.EditMode
                 var components = go.FieldRefs("m_Component").Select(after.Get).ToArray();
                 var light = components.SingleOrDefault(d => d.IsScript(typeof(SceneLight).FullName));
                 var preset = components.SingleOrDefault(d => d.IsScript(typeof(PreconfiguredLight).FullName));
-                if (def.Id == "light.st_peters.fire_pit_square" || def.Id == "light.st_peters.battery_shed_light_sage_cottage")
+                if (def.Id == "light.st_peters.battery_shed_light_sage_cottage")
                 {
                     Assert.That(light, Is.Null); Assert.That(preset, Is.Null);
                     continue;
@@ -153,7 +154,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(ParseFloat(preset.Field("_reachOverrideMetres")), Is.EqualTo(def.Reach));
                 Assert.That(ParseInt(preset.Field("_preset")), Is.EqualTo((int)Enum.Parse(typeof(LightPresets.Kind), def.Preset)));
                 Assert.That(light.Field("_castsShadows"), Is.EqualTo(def.CastsShadow ? "1" : "0"));
-                float modelHeight = def.KitPiece == LampPosts.LanternPost ? 2.09f :
+                float modelHeight = def.KitPiece == "firePit" ? .35f : def.KitPiece == LampPosts.LanternPost ? 2.09f :
                     def.Id == "light.st_peters.doorstep_lantern_general_store" ? 2.7f :
                     def.Id == "light.st_peters.doorstep_lantern_post_office" ? 2.75f : 2.462f;
                 Assert.That(ParseFloat(light.Field("_lampHeightMeters")),Is.EqualTo(modelHeight));
@@ -452,7 +453,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void LightsPatch_EqualsAllSixteenDefs_LeavesTwoUnlit_AndReplansToNothing_FirstApplicationOnSmallScene()
+        public void LightsPatch_EqualsAllTwentyFiveDefs_LeavesBatteryShedUnlit_AndReplansToNothing_FirstApplicationOnSmallScene()
         {
             var scene = SmallScene();
             var defs = Directory.GetFiles("Assets/_Project/Data/Regions/StPetersVillage", "light.*.asset")
@@ -469,7 +470,8 @@ namespace HiddenHarbours.Tests.EditMode
                     def.CastsShadow = doc.Field("CastsShadow") == "1";
                     return def;
                 }).ToArray();
-            Assert.That(defs.Length, Is.EqualTo(16));
+            // Six posts and eighteen active local lights. Only the battery shed awaits a fitting.
+            Assert.That(defs.Length, Is.EqualTo(25));
             var assets = new Assets();
             var patch = VillageLights(scene, defs, assets);
             var after = patch.Apply(scene);
@@ -477,8 +479,8 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(after.Get(doc.FileId).Text, Is.EqualTo(doc.Text));
             var root = after.RootNamed(StPetersVillageLights.RootName);
             var owned = after.SubtreeOf(root.FileId);
-            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SceneLight).FullName)), Is.EqualTo(14));
-            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SpriteShadow).FullName)), Is.EqualTo(5));
+            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SceneLight).FullName)), Is.EqualTo(24));
+            Assert.That(after.Docs.Count(d => owned.Contains(d.FileId) && d.IsScript(typeof(SpriteShadow).FullName)), Is.EqualTo(6));
             foreach (var def in defs)
             {
                 var go = after.Docs.Single(d => d.ClassId == 1 && d.Field("m_Name") == def.Id);
@@ -487,7 +489,7 @@ namespace HiddenHarbours.Tests.EditMode
                 var components = go.FieldRefs("m_Component").Select(after.Get).ToArray();
                 var light = components.SingleOrDefault(d => d.IsScript(typeof(SceneLight).FullName));
                 var preset = components.SingleOrDefault(d => d.IsScript(typeof(PreconfiguredLight).FullName));
-                if (def.Id == "light.st_peters.fire_pit_square" || def.Id == "light.st_peters.battery_shed_light_sage_cottage")
+                if (def.Id == "light.st_peters.battery_shed_light_sage_cottage")
                 {
                     Assert.That(light, Is.Null); Assert.That(preset, Is.Null);
                     continue;
@@ -496,7 +498,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(ParseFloat(preset.Field("_reachOverrideMetres")), Is.EqualTo(def.Reach));
                 Assert.That(ParseInt(preset.Field("_preset")), Is.EqualTo((int)Enum.Parse(typeof(LightPresets.Kind), def.Preset)));
                 Assert.That(light.Field("_castsShadows"), Is.EqualTo(def.CastsShadow ? "1" : "0"));
-                float modelHeight = def.KitPiece == LampPosts.LanternPost ? 2.09f :
+                float modelHeight = def.KitPiece == "firePit" ? .35f : def.KitPiece == LampPosts.LanternPost ? 2.09f :
                     def.Id == "light.st_peters.doorstep_lantern_general_store" ? 2.7f :
                     def.Id == "light.st_peters.doorstep_lantern_post_office" ? 2.75f : 2.462f;
                 Assert.That(ParseFloat(light.Field("_lampHeightMeters")),Is.EqualTo(modelHeight));

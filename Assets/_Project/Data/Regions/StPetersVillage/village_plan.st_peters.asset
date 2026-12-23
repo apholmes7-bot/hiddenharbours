@@ -174,15 +174,15 @@ MonoBehaviour:
   - "commons.st_peters.west_garden"
   - "commons.st_peters.flake_yard"
   LightIds:
-  - "light.st_peters.doorstep_lantern_fog_bell"
-  - "light.st_peters.doorstep_lantern_ice_house"
-  - "light.st_peters.doorstep_lantern_fuel_shed"
-  - "light.st_peters.doorstep_lantern_root_cellar"
-  - "light.st_peters.doorstep_lantern_nurses_ell"
-  - "light.st_peters.doorstep_lantern_teachers_cape"
-  - "light.st_peters.doorstep_lantern_island_hall"
-  - "light.st_peters.doorstep_lantern_basil_house"
-  - "light.st_peters.lantern_post_square_e"
+  - "light.st_peters_doorstep_lantern_fog_bell"
+  - "light.st_peters_doorstep_lantern_ice_house"
+  - "light.st_peters_doorstep_lantern_fuel_shed"
+  - "light.st_peters_doorstep_lantern_root_cellar"
+  - "light.st_peters_doorstep_lantern_nurses_ell"
+  - "light.st_peters_doorstep_lantern_teachers_cape"
+  - "light.st_peters_doorstep_lantern_island_hall"
+  - "light.st_peters_doorstep_lantern_basil_house"
+  - "light.st_peters_lantern_post_square_e"
   - "light.st_peters.doorstep_lantern_school"
   - "light.st_peters.doorstep_lantern_general_store"
   - "light.st_peters.doorstep_lantern_post_office"
@@ -1371,7 +1371,7 @@ MonoBehaviour:
   - Id: "prop.stp_vl_road_harbour_sign_01"
     Kit: "wharfDecor"
     Piece: "harbourSign"
-    Position: {x: 9.5, y: 7.37}
+    Position: {x: 18, y: 6.6}
     Z: 6
     Dir: 4
     Pending: 0
@@ -1568,7 +1568,7 @@ MonoBehaviour:
     OptionsJson: "{}"
     CasterAnchors: []
     MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":5.2},\"art\":\"pending: a kit ask\",\"ask\":{\"kit\":\"yardIso or wharfDecor\",\"what\":\"a battery work light on the shed’s door post, a caged bulb on a bracket with a box battery under it (an emitter, lit on a gear night only), for the sage cottage’s shed\"}}"
-  - Id: "light.st_peters.lantern_post_square_e"
+  - Id: "light.st_peters_lantern_post_square_e"
     Kit: "wharfDecor"
     Piece: "lanternPost"
     Position: {x: 16, y: 10}
@@ -1578,7 +1578,7 @@ MonoBehaviour:
     OptionsJson: "{}"
     CasterAnchors: []
     MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.6,\"when\":\"dusk\",\"whoLights\":\"Rose\"}}"
-  - Id: "light.st_peters.doorstep_lantern_basil_house"
+  - Id: "light.st_peters_doorstep_lantern_basil_house"
     Kit: "houseIso"
     Piece: "entry.lantern"
     Position: {x: -23.1, y: 6.178}
@@ -1588,7 +1588,7 @@ MonoBehaviour:
     OptionsJson: "{}"
     CasterAnchors: []
     MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
-  - Id: "light.st_peters.doorstep_lantern_island_hall"
+  - Id: "light.st_peters_doorstep_lantern_island_hall"
     Kit: "houseIso"
     Piece: "entry.lantern"
     Position: {x: 10.2, y: 18.107}
@@ -1598,7 +1598,7 @@ MonoBehaviour:
     OptionsJson: "{}"
     CasterAnchors: []
     MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
-  - Id: "light.st_peters.doorstep_lantern_teachers_cape"
+  - Id: "light.st_peters_doorstep_lantern_teachers_cape"
     Kit: "houseIso"
     Piece: "entry.lantern"
     Position: {x: 37.2, y: 41.333}
@@ -1608,7 +1608,7 @@ MonoBehaviour:
     OptionsJson: "{}"
     CasterAnchors: []
     MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
-  - Id: "light.st_peters.doorstep_lantern_nurses_ell"
+  - Id: "light.st_peters_doorstep_lantern_nurses_ell"
     Kit: "houseIso"
     Piece: "entry.lantern"
     Position: {x: 66.19, y: 30.36}
@@ -1618,7 +1618,7 @@ MonoBehaviour:
     OptionsJson: "{}"
     CasterAnchors: []
     MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
-  - Id: "light.st_peters.doorstep_lantern_root_cellar"
+  - Id: "light.st_peters_doorstep_lantern_root_cellar"
     Kit: "houseIso"
     Piece: "entry.lantern"
     Position: {x: 51.3, y: 13.562}
@@ -1628,7 +1628,7 @@ MonoBehaviour:
     OptionsJson: "{}"
     CasterAnchors: []
     MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
-  - Id: "light.st_peters.doorstep_lantern_fuel_shed"
+  - Id: "light.st_peters_doorstep_lantern_fuel_shed"
     Kit: "houseIso"
     Piece: "entry.lantern"
     Position: {x: 180.55, y: 3.793}
@@ -1638,7 +1638,7 @@ MonoBehaviour:
     OptionsJson: "{}"
     CasterAnchors: []
     MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
-  - Id: "light.st_peters.doorstep_lantern_ice_house"
+  - Id: "light.st_peters_doorstep_lantern_ice_house"
     Kit: "houseIso"
     Piece: "entry.lantern"
     Position: {x: 158.4, y: 6.988}
@@ -1648,7 +1648,7 @@ MonoBehaviour:
     OptionsJson: "{}"
     CasterAnchors: []
     MetadataJson: "{\"light\":{\"pool\":true,\"reachM\":3.4,\"when\":\"dusk to bedtime\",\"whoLights\":\"the household\"}}"
-  - Id: "light.st_peters.doorstep_lantern_fog_bell"
+  - Id: "light.st_peters_doorstep_lantern_fog_bell"
     Kit: "houseIso"
     Piece: "entry.lantern"
     Position: {x: 216.3, y: 61.618}
@@ -1697,7 +1697,7 @@ MonoBehaviour:
     MetadataJson: "{\"rig\":\"YardIso\",\"road\":\"bar_head_road\",\"why\":\"\"}"
   - PieceId: "prop.stp_vl_road_harbour_sign_01"
     Kind: "harbourSign"
-    Position: {x: 9.5, y: 7.372}
+    Position: {x: 18, y: 6.6}
     RouteId: ""
     Road: "slip_road"
     MetadataJson: "{\"rig\":\"WharfDecor\",\"road\":\"slip_road\",\"why\":\"the harbour sign where the slip road leaves the green\"}"
@@ -2025,6 +2025,12 @@ MonoBehaviour:
     Bounds: {x: 0.0, y: 9.0, z: 16.0, w: 18.0}
     Focal: "the hearth and its fire pit"
     Wide: 0
+  - Key: "E1"
+    Bounds: {x: 16.0, y: 9.0, z: 32.0, w: 18.0}
+    Focal: "red_saltbox's door"
+  - Key: "G1"
+    Bounds: {x: 48.0, y: 9.0, z: 64.0, w: 18.0}
+    Focal: "the root cellar at the end of the road"
   - Key: "F1"
     Bounds: {x: 32.0, y: 9.0, z: 48.0, w: 18.0}
     Focal: "white_farmhouse's yard dressing"

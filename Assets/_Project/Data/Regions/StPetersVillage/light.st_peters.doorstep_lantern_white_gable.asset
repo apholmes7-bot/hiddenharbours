@@ -17,7 +17,7 @@ MonoBehaviour:
   CommonsId: ""
   RouteId: ""
   KitPiece: "entry.lantern"
-  Position: {x: 54.03, y: 32.333953}
+  Position: {x: 53.9, y: 32.782}
   Preset: "HungLantern"
   LitBy: "dusk to bedtime, by the household"
   Reach: 3.4

@@ -16,8 +16,7 @@ namespace HiddenHarbours.App.Editor
         public const float StoreGlassHeight = 2.7f;
         public const float PostOfficeGlassHeight = 2.75f;
 
-        public static bool IsLit(string id) => id != "light.st_peters.fire_pit_square" &&
-            id != "light.st_peters.battery_shed_light_sage_cottage";
+        public static bool IsLit(string id) => id != "light.st_peters.battery_shed_light_sage_cottage";
 
         public static LightPresets.Kind Preset(string value)
         {
@@ -28,6 +27,7 @@ namespace HiddenHarbours.App.Editor
 
         public static float FittingHeight(string id, string piece) => piece == LampPosts.LanternPost
             ? LampPosts.LanternPostFittingHeightMetres
+            : piece == "firePit" ? .35f
             : id == "light.st_peters.doorstep_lantern_general_store" ? StoreGlassHeight
             : id == "light.st_peters.doorstep_lantern_post_office" ? PostOfficeGlassHeight
             : HouseGlassHeight;

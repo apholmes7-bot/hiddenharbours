@@ -116,6 +116,13 @@ namespace HiddenHarbours.App.Editor
                 {
                     if (float.IsNaN(def.Reach) || float.IsInfinity(def.Reach) || def.Reach <= 0f)
                         throw new Refusal("Village light has invalid reach: " + name);
+                    if (def.KitPiece == "firePit")
+                    {
+                        long hours = Next(name,"VillageHearthHours");
+                        components.Add(hours);
+                        wanted.Add(Want(MonoBehaviourYaml(hours,go,assets.ScriptFor(typeof(VillageHearthHours)),
+                            new[] { "  _supperHour: 18" }),name,"VillageHearthHours"));
+                    }
                     var kind = StPetersVillageLights.Preset(def.Preset);
                     var look = LightPresets.For(kind);
                     float width = post ? LampPosts.LanternPostFittingWidthMetres : 0f;
@@ -220,7 +227,12 @@ namespace HiddenHarbours.App.Editor
             var wanted = new List<Wanted>();
             foreach (string group in groups)
             {
-                var places = rows.Where(r => r.Group == group && StPetersVillageDressing.Places(r))
+                // The old commons pieces are superseded by the square and west garden.
+                var places = rows.Where(r => r.Group == group && StPetersVillageDressing.Places(r) &&
+                    !(group == "commons.st_peters.square" && (r.Piece.Id.StartsWith("prop.stp_vl_common_") ||
+                        r.Piece.Id == "light.st_peters.fire_pit_square")) && !(group == "commons.st_peters.west_garden" &&
+                    (r.Piece.Id.Contains("garden_beds") || r.Piece.Id.Contains("tool_shed") ||
+                    r.Piece.Id.EndsWith("bench_03") || r.Piece.Id.EndsWith("bench_04"))))
                     .OrderBy(r => r.Piece.Id, StringComparer.Ordinal).ToArray();
                 if (places.Length == 0) continue;
                 long groupGo = Next(group, "", "GameObject"), groupTr = Next(group, "", "Transform");
