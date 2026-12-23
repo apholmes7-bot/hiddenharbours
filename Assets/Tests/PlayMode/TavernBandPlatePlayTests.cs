@@ -76,23 +76,23 @@ namespace HiddenHarbours.Tests.PlayMode
         /// <summary>A loop "playing" in no venue: the audio takes up the tavern's loop only while the published clock is
         /// absent or stopped, so this holds the tavern's loop off the band for the run and the band keeps the waltz's
         /// tempo on the paused game clock.</summary>
-        static readonly IMusicClock Elsewhere = new ElsewhereClock();
+        static readonly IMusicClock Elsewhere = new PlateClock();
 
-        sealed class ElsewhereClock : IMusicClock
+        sealed class PlateClock : IMusicClock
         {
             public string MusicId => "music.plate_elsewhere";
-            public string VenueId => "venue.plate_elsewhere";
+            public string VenueId { get; set; } = "venue.plate_elsewhere";
             public bool Playing => true;
             public float Bpm => 0f;
             public int BeatsPerBar => 0;
             public int LoopBeats => 0;
-            public double Beat => 0d;
-            public double BeatsSinceStart => 0d;
+            public double Beat { get; set; }
+            public double BeatsSinceStart => Beat;
             public int BeatInBar => 0;
             public int Bar => 0;
             public long Passes => 0;
             public bool Captured => false;
-            public double PhaseOver(double cycleBeats) => 0d;
+            public double PhaseOver(double cycleBeats) => MusicClockMath.Phase(Beat, cycleBeats);
         }
 
         sealed class PlateSave : ISaveService
@@ -224,6 +224,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 var pair = Array.FindAll(Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None),
                     v => v.Routine && (v.Routine.Id == "routine.lionel_cormier" || v.Routine.Id == "routine.bernadette_pitre"));
                 Assert.AreEqual(2, pair.Length);
+                yield return CheckTravellingHold(pair, band, clock, evening);
+                MusicClocks.Current = Elsewhere;
                 for (int i = 0; i < 3; i++)
                 {
                     double when = downbeat + i * secondsPerBeat;
@@ -517,6 +519,38 @@ namespace HiddenHarbours.Tests.PlayMode
             v.Configure(copy, stations, v.Lanes, v.GetComponent<SpriteRenderer>());
             _lent.Add((v, original, copy));
             lent.Add((v, null));
+        }
+
+        static Vector2 DrawnOrigin(VillagerRoutine routine)
+        {
+            var step = routine.GetComponent<NpcFigureStand>().FigureStepMetres;
+            return (Vector2)routine.transform.position + new Vector2(step.x, step.y * IsoGround.GroundDepthScale);
+        }
+
+        static IEnumerator CheckTravellingHold(VillagerRoutine[] pair, TavernBandDef band,
+                                               HiddenHarbours.Environment.GameClock clock, double evening)
+        {
+            // Walk in at 22:00 with the music starting at its top. Read what actually reached
+            // the ashore meshes, including the transform the routine wrote this frame.
+            var music = new PlateClock { VenueId = band.VenueId };
+            for (int beat = 0; beat < 12; beat++)
+            {
+                music.Beat = beat + 0.125;
+                clock.SeekTo(evening + music.Beat * 60d / band.FallbackBpm);
+                for (int j = 0; j < 5; j++)
+                {
+                    MusicClocks.Current = music;
+                    yield return null;
+                }
+                Assert.Less(Vector2.Distance(DrawnOrigin(pair[0]), DrawnOrigin(pair[1])), 0.0001f,
+                            $"The hold opens on beat {beat}");
+                foreach (var v in pair)
+                {
+                    var mesh = v.GetComponent<CharacterFigurePresenter>().AshoreFigure;
+                    StringAssert.StartsWith("waltz", mesh.DrawnStateKey);
+                    Assert.AreEqual(beat * 4, mesh.DrawnFrame, v.name);
+                }
+            }
         }
 
         static Vector2 Centre(List<(VillagerRoutine villager, NpcBandActivityDef part)> group)

@@ -290,12 +290,15 @@ namespace HiddenHarbours.World
             double since = RoutineSchedule.ElapsedHours(clock.HourOfDay, band.PlaysFromHour) * (double)sph;
             NpcChoreographyActivityDef.Window(_routine.Today, _routine.Pose.BlockIndex, clock.HourOfDay, sph,
                 out double arrived, out double window);
+            float windowEase = DanceCircuitMath.Ease(arrived, c.EaseSeconds)
+                * DanceCircuitMath.Ease(window - arrived, c.EaseSeconds);
+            if (dancer.TravelsInHold)
+                windowEase = Mathf.Min(windowEase, PartnerEase(dancer, clock.HourOfDay, sph));
             float ease = DanceCircuitMath.Ease(since, c.EaseSeconds)
                 * DanceCircuitMath.Ease(DanceCircuitMath.EveningSeconds(band, sph) - since, c.EaseSeconds)
-                * DanceCircuitMath.Ease(arrived, c.EaseSeconds) * DanceCircuitMath.Ease(window - arrived, c.EaseSeconds);
+                * windowEase;
             if (dancer.TravelsInHold)
             {
-                ease = Mathf.Min(ease, PartnerEase(dancer, clock.HourOfDay, sph));
                 // The routine keeps its hour-only answer. Place the free dancer for this
                 // frame before Y sorting, using the same sample as the figure and hands.
                 var plan = _routine.Today;
