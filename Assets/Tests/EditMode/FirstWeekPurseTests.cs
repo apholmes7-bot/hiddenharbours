@@ -29,13 +29,6 @@ namespace HiddenHarbours.Tests.EditMode
         const int HoursPerDay = 24;
         const double RationTolerance = 0.0000001;
 
-        // Proposed prices only: PR 1539 (hull); PR 1508 (one of each material).
-        const int ProposedDoryPrice = 80;
-        const int ProposedPlankPrice = 24;
-        const int ProposedNailsPrice = 8;
-        const int ProposedOakumPrice = 12;
-        const int ProposedPaintPrice = 16;
-
         // Observed shortfalls, not relaxed targets. A change requires reviewing the generated report.
         const int KnownOrdinaryRodShortfall = 0;
         const int KnownCarefulWeekShortfall = 0;
@@ -59,6 +52,13 @@ namespace HiddenHarbours.Tests.EditMode
             { Name = name; Price = price; Availability = availability; }
         }
 
+        sealed class RepairGift
+        {
+            public SupplyDef Supply;
+            public SupplyGiftDef Gift;
+            public int Needed, Given;
+        }
+
         sealed class Inputs
         {
             public GameConfig Config;
@@ -68,6 +68,7 @@ namespace HiddenHarbours.Tests.EditMode
             public IslandStoreShelvesDef Shelves;
             public Food[] Foods;
             public Purchase[] Purchases;
+            public RepairGift[] RepairGifts;
             public float[] HoleElevations;
             public int Seed, StartingMoney, Capacity, BaitLotSize;
             public float SupplyPerSale, Demand, PriceLevel;
@@ -163,6 +164,28 @@ namespace HiddenHarbours.Tests.EditMode
             var codLicence = Asset<LicenseDef>("Resources/Catalog/Licenses/CodLicense.asset");
             var rod = Asset<GearOffer>("Resources/Catalog/Gear/Rod.asset");
             var bait = Asset<BaitDef>("Resources/Catalog/Bait/Capelin.asset");
+            var dory = Asset<SlipBoatSaleDef>("Regions/StPetersVillage/slipsale.basils_dory.asset");
+            var station = Asset<DoryMendingStationDef>("Regions/StPetersVillage/slipmend.basils_dory.asset");
+            var mending = station.Mending;
+            Assert.That(mending, Is.Not.Null);
+            Assert.That(dory.BoatId, Is.EqualTo(mending.BoatId));
+            Assert.That(dory.RegionId, Is.EqualTo(region.Id));
+            Assert.That(mending.PlaceId, Is.EqualTo(region.Id));
+            mending.Validate();
+            var gifts = new[] { "GiftPlankAndNails", "GiftOakum", "GiftPaint" }
+                .Select(name => Asset<SupplyGiftDef>("Resources/NpcSupplies/" + name + ".asset")).ToArray();
+            var materials = new[] { "PatchPlank", "CopperNails", "Oakum", "LinseedPaint" }
+                .Select(name => Asset<SupplyDef>("Resources/DoryMending/Supplies/" + name + ".asset")).ToArray();
+            var needed = mending.Jobs.SelectMany(job => job.Materials).GroupBy(material => material.ItemId)
+                .ToDictionary(group => group.Key, group => group.Sum(material => material.Count));
+            CollectionAssert.AreEquivalent(needed.Keys, materials.Select(material => material.Id));
+            CollectionAssert.AreEquivalent(needed.Keys, gifts.SelectMany(gift => gift.ItemIds).Distinct());
+            var repairGifts = materials.Select(material =>
+            {
+                var gift = gifts.Single(source => source.ItemIds.Contains(material.Id));
+                return new RepairGift { Supply = material, Gift = gift, Needed = needed[material.Id],
+                    Given = gift.ItemIds.Count(id => id == material.Id) };
+            }).ToArray();
             var clam = Asset<FishSpeciesDef>("Fish/SoftShellClam.asset");
             Assert.That(clamLicence.PermittedSpeciesIds, Does.Contain(clam.Id));
             Assert.That(clamLicence.Catalog.IsStockedBy(seller.Id), Is.True);
@@ -190,7 +213,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(Reference<FishSpeciesDef>(h.Field("_clamSpecies")), Is.EqualTo(clam));
                 return map.Field.ElevationAt(Position(scene, scene.Require(h.FieldRef("_spot"), "clam spot")));
             }).ToArray();
-            var pail = scene.Docs.Single(d => d.IsScript("HiddenHarbours.Player.CarriableBucket") &&
+            var bucket = scene.Docs.Single(d => d.IsScript("HiddenHarbours.Player.CarriableBucket") &&
                 d.Field("_id") == "container.st_peters.bucket");
             var market = One("HiddenHarbours.Economy.Market");
             Assert.That(Integer(market, "_marketId"), Is.EqualTo((int)MarketId.StPetersStore));
@@ -206,7 +229,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Config = cfg, Region = region, Shelves = shelf, Foods = foods, Clam = clam,
                 Seed = Integer(env, "_worldSeed"),
                 StartingMoney = Integer(One("HiddenHarbours.Player.PlayerWallet"), "_money") + cfg.FrontedLicenceFee,
-                Capacity = Integer(pail, "_capacity"), HoleElevations = elevations,
+                Capacity = Integer(bucket, "_capacity"), HoleElevations = elevations,
                 Tide = new TideProfile { MeanLevel = region.TideMeanLevel, Amplitude = region.TideAmplitude, PhaseHours = region.TidePhaseHours },
                 SupplyPerSale = Scalar(market, "_supplyPerSale"), Demand = cfg.MarketDemandStPetersStore,
                 PriceLevel = cfg.MarketPriceLevelStPetersStore, BaitLotSize = BaitShop.LotSizeOf(bait),
@@ -216,13 +239,10 @@ namespace HiddenHarbours.Tests.EditMode
                     new Purchase("Shellfish licence", clamLicence.Price, Availability(clamLicence.Catalog)),
                     new Purchase("Rod", rod.Price, Availability(rod.Catalog)),
                     new Purchase("Bait lot", BaitShop.LotPriceOf(bait), "Island shelf"),
-                    new Purchase("Dory (proposal)", ProposedDoryPrice, "PR 1539"),
-                    new Purchase("Patch plank (proposal)", ProposedPlankPrice, "PR 1508"),
-                    new Purchase("Copper nails (proposal)", ProposedNailsPrice, "PR 1508"),
-                    new Purchase("Oakum (proposal)", ProposedOakumPrice, "PR 1508"),
-                    new Purchase("Paint (proposal)", ProposedPaintPrice, "PR 1508"),
+                    new Purchase("Broken dory", dory.Price, "Island slip (" + dory.Id + ")"),
                     new Purchase("Cod licence", codLicence.Price, Availability(codLicence.Catalog))
-                }
+                },
+                RepairGifts = repairGifts
             };
         }
 
@@ -456,9 +476,9 @@ namespace HiddenHarbours.Tests.EditMode
                 $"The shellfish licence is funded on day {ordinary.BoughtOn[0]}. All three cash ledgers stay nonnegative; " +
                 $"the careless player leaves {careless.MissingFood} coins of planned food unfunded.");
             Line();
-            Line("These are conditional cash budgets for one carried pail per visited tide, not a maximum harvest or a successful playthrough. " +
-                "Finite shelf stock, travel and eating access can make the week harder. Proposed hull and repair prices are included; " +
-                "a cash milestone does not create an island seller for an unavailable item.");
+            Line("These are conditional cash budgets for one carried bucket per visited tide, not a maximum harvest or a successful playthrough. " +
+                "Finite shelf stock, travel and eating access can make the week harder. The shipped broken-dory sale is included; " +
+                "repair materials are given in kind and carry no purchase charge or cash credit. A funded purchase does not prove collection, mending or launch.");
             Line();
             foreach (var week in weeks)
             {
@@ -487,22 +507,33 @@ namespace HiddenHarbours.Tests.EditMode
             Line();
             Line($"Purchase list: {data.Purchases.Sum(p => p.Price)} coins. Starting purse plus the one-time fronted fee: {data.StartingMoney}. " +
                 $"Seven-day full ration budget: {Enumerable.Range(0, Days).Sum(day => CheapestRation(data, day).Cost)}. " +
-                $"The careful route needs {careful.Remaining(data)} more coins at day 7; at the current one-coin clam price, " +
-                "that is the same number of additional saleable clams. Repeated trips within a tide could change this result; this model does not claim they are impossible.");
+                $"The careful route needs {careful.Remaining(data)} more coins at day 7. " +
+                "Repeated trips within a tide could change this result; this model does not claim they are impossible.");
+            Line();
+            Line("## Repair materials given in kind"); Line();
+            Line("These are authored gifts, not zero-price shop purchases. Each giving supplies one of each listed item. " +
+                "The quantities below cover the mending plan, but no collection day or completed repair is credited by the cash model. " +
+                "Follow the clues, ask the giver with room in the carried bag, and carry the materials to the slip. " +
+                "The SupplyDef price is not charged and is not income or a resale allowance."); Line();
+            Line("| Material | Needed | Given | Giver | Gift data | Coins charged |");
+            Line("|---|---:|---:|---|---|---:|");
+            foreach (var gift in data.RepairGifts)
+                Line($"| {gift.Supply.DisplayName} ({gift.Supply.Id}) | {gift.Needed} | {gift.Given} | {gift.Gift.GiverNpcId} | {gift.Gift.Id} | 0 |");
             Line();
             Line("## The three written strategies"); Line();
             Line($"All start at {Clock(data.Config.StartHour)}, then wake at {Clock(data.Config.WakeHour)} and turn in at {Clock(data.BedHour)} " +
                 $"(the configured maximum {Number(data.Config.SleepMaxHours)}-hour sleep). The licence is paid before retaining any clams. " +
-                "The placed shovel and pail are collected for free. Setup, walking, hand transfers and selling time are not simulated.");
+                "The placed shovel and bucket are collected for free. Setup, walking, hand transfers and selling time are not simulated.");
             Line();
             Line($"- Careful: visit every low-water cycle overlapping waking time, with one load of at most {data.Capacity} clams per visit.");
             Line("- Ordinary: visit the first such window each day, with one load.");
             Line("- Careless: follow the ordinary route, miss days 2 and 5, and spend on one unnecessary bait lot before food as soon as he can. Buy the affordable units of the planned ration; show every unpaid unit as a food shortfall.");
             Line();
-            Line("Each visit uses the greatest exposed-hole count sampled during that awake window, capped by one pail. " +
+            Line("Each visit uses the greatest exposed-hole count sampled during that awake window, capped by one bucket. " +
                 "A hole yields one clam per tide. Tide cycle ids prevent counting a midnight tail as a fresh tide. " +
                 "The player carries and sells each load before the next visit; income is booked on that day. " +
-                "This assumes fresh, saleable catch and ordinary price factors. No fish income, gifts beyond the first fee, off-island trade, free working boat or resale windfall is credited.");
+                "This assumes fresh, saleable catch and ordinary price factors. No fish income, cash gifts beyond the first fee, off-island trade, free working boat or resale windfall is credited. " +
+                "The repair gifts supply materials only; they do not increase the purse or finish a mending job.");
             Line();
             Line("Hunger and tiredness advance minute by minute. Food is bought from available cash at waking and after a sale; " +
                 "a held food unit is eaten while awake once hunger can use its full relief. Sleep reduces tiredness but hunger keeps rising. " +
@@ -514,7 +545,7 @@ namespace HiddenHarbours.Tests.EditMode
                 $"{Number(data.Config.SecondsPerDay)} seconds per game day. The tide is seed-independent; the seed is read and recorded, never randomly replaced. " +
                 $"Mean {Number(data.Tide.MeanLevel)} m, amplitude {Number(data.Tide.Amplitude)} m, phase {Number(data.Tide.PhaseHours)} h, " +
                 $"period {data.Config.TidalPeriodHours.ToString("0.0000", Invariant)} h, lunar month {Number(data.Config.LunarMonthDays)} days, " +
-                $"neap fraction {Number(data.Config.NeapAmplitudeFraction)}. Read {data.HoleElevations.Length} placed holes and the carried pail's {data.Capacity}-unit capacity.");
+                $"neap fraction {Number(data.Config.NeapAmplitudeFraction)}. Read {data.HoleElevations.Length} placed holes and the carried bucket's {data.Capacity}-unit capacity.");
             Line();
             Line("Low water here means at or below the region's mean level, not a safe bar crossing. Times are rounded to minutes. " +
                 "Hole exposure uses the shipped painted terrain and TidalExposure; awake counts use one-minute samples. " +
@@ -550,13 +581,15 @@ namespace HiddenHarbours.Tests.EditMode
             Line();
             Line("## Scope and regeneration"); Line();
             Line("This is a price-and-carry budget. It assumes the listed food and bait can be supplied; it does not promise shelf replenishment or subtract islanders' purchases. " +
-                "The cod licence has no island listing on this baseline. The dory and material offers are proposals, and physical pail sales and eating still have separate work in progress. " +
+                "The cod licence has an island counter listing. The rod's counter listing funds its price here; the missing shelf route is tracked separately. " +
+                "The broken dory has an island slip sale, and repair materials come from the three authored gift conversations. " +
                 "Travel reach, safe routes, late sales, tide-window throughput, repairs, launch and the complete week need execution proof. " +
                 "The deficits above already exist under these optimistic access assumptions. No gameplay, asset, tuning or save change is made or required by this report.");
             Line();
-            Line("The inputs are GameConfig, StPeters RegionDef, the scene's wallet/fee/market/pail/holes, the referenced PaintedHeightMap, " +
+            Line("The inputs are GameConfig, StPeters RegionDef, the scene's wallet/fee/market/bucket/holes, the referenced PaintedHeightMap, " +
                 "the island seller and shelf definitions, catalogue licence/rod/bait/supply definitions, and FoodDefs. " +
-                "Only proposed prices are constants: PR 1539 for the hull and PR 1508 for one plank, one nail packet, one oakum and one paint tin.");
+                "The hull price comes from SlipBoatSaleDef; SupplyGiftDefs and the station's DoryMendingDef supply the gift identities and required quantities. " +
+                "No hull or repair price is invented in the fixture.");
             Line();
             Line("[FirstWeekPurseTests](../../Assets/Tests/EditMode/FirstWeekPurseTests.cs) renders this entire page and compares it byte-for-byte after newline normalization. " +
                 "Run its `WriteDocument` editor entry point to regenerate after reviewing changed data. The fixture reuses TideModel, TidalExposure, PaintedHeightMap, " +
@@ -643,7 +676,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void Awake_windows_use_distinct_tides_and_do_not_exceed_one_pail()
+        public void Awake_windows_use_distinct_tides_and_do_not_exceed_one_bucket()
         {
             var data = ReadInputs(); var windows = Enumerable.Range(0, Days).SelectMany(d => Windows(data, d)).ToArray();
             Assert.That(windows.Select(w => w.Cycle).Distinct().Count(), Is.EqualTo(windows.Length));
@@ -663,6 +696,38 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(ration.Cost, Is.EqualTo(day == 0 ? 9 : 14));
                 CollectionAssert.AreEqual(day == 0 ? new[] { 0, 0, 3 } : new[] { 0, 1, 4 }, ration.Counts);
             }
+        }
+
+        [Test]
+        public void Given_repair_materials_cover_every_job_without_a_shop_purchase()
+        {
+            var data = ReadInputs();
+            CollectionAssert.AreEquivalent(new[] { "supply.patch_plank", "supply.copper_nails", "supply.oakum", "supply.linseed_paint" },
+                data.RepairGifts.Select(gift => gift.Supply.Id));
+            CollectionAssert.AreEqual(new[] { "npc.odile_marchand", "npc.odile_marchand", "npc.rose_macisaac", "npc.alban_doucet" },
+                data.RepairGifts.Select(gift => gift.Gift.GiverNpcId));
+            foreach (var gift in data.RepairGifts)
+            {
+                Assert.That(gift.Needed, Is.EqualTo(1), gift.Supply.Id);
+                Assert.That(gift.Given, Is.EqualTo(gift.Needed), gift.Supply.Id);
+                Assert.That(gift.Supply.Catalog.Listed, Is.False, gift.Supply.Id + " is given, never sold");
+            }
+            CollectionAssert.AreEqual(new[] { "Shellfish licence", "Rod", "Bait lot", "Broken dory", "Cod licence" },
+                data.Purchases.Select(purchase => purchase.Name));
+        }
+
+        [TestCase(Strategy.Careful, 532, 93, 224, 0)]
+        [TestCase(Strategy.Ordinary, 292, 93, 44, 16)]
+        [TestCase(Strategy.Careless, 132, 57, 0, 196)]
+        public void Gift_economy_keeps_income_and_food_but_removes_material_spending(
+            Strategy strategy, int income, int food, int finalPurse, int shortfall)
+        {
+            var data = ReadInputs(); var week = Play(data, strategy);
+            Assert.That(data.Purchases.Sum(purchase => purchase.Price), Is.EqualTo(235));
+            Assert.That(week.Days.Sum(day => day.Income), Is.EqualTo(income));
+            Assert.That(week.Days.Sum(day => day.FoodPaid), Is.EqualTo(food));
+            Assert.That(week.Days.Last().Purse, Is.EqualTo(finalPurse));
+            Assert.That(week.Remaining(data), Is.EqualTo(shortfall));
         }
 
         [Test]
