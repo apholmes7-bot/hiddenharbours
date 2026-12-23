@@ -194,7 +194,7 @@
      "blocks": { "x0": -1.4, "x1": -0.1, "y0": -4.91, "y1": -4.69 },
      "sortsAt": 4.89
     },
-    { "kit": "resort-and-harbour-fittings-1", "key": "pulpit", "picture": "rf_pulpit_S", "x": -2.7, "y": -4.4, "faces": "south", "blocks": { "x0": -3.2, "x1": -2.2, "y0": -4.9, "y1": -3.9 }, "sortsAt": 4.1 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "pulpit", "picture": "rf_pulpit_S", "x": -3.72, "y": -5, "faces": "south", "blocks": { "x0": -4.22, "x1": -3.22, "y0": -5.5, "y1": -4.5 }, "sortsAt": 4.7 },
     { "kit": "resort-and-harbour-fittings-1", "key": "font", "picture": "rf_font_S", "x": 3.9, "y": -3.1, "faces": "south", "blocks": { "x0": 3.55, "x1": 4.25, "y0": -3.45, "y1": -2.75 }, "sortsAt": 2.95 },
     { "kit": "home-furniture-1", "key": "organ", "colourway": "walnut", "x": -3.9, "y": -2.7, "faces": "west", "frame": 6, "blocks": { "x0": -4.2, "x1": -3.6, "y0": -3.32, "y1": -2.08 }, "sortsAt": 2.28 },
     { "kit": "resort-and-harbour-fittings-1", "key": "bellRope", "picture": "rf_bellRope_S", "x": -0.9, "y": 7.4, "faces": "south", "blocks": { "x0": -1.05, "x1": -0.75, "y0": 7.25, "y1": 7.55 }, "sortsAt": -7.35 },

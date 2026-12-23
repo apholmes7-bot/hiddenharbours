@@ -1,8 +1,8 @@
 {
  "note": "Footprints, heights and places of borrowed pieces, metres, show face south. The drawings stay in their own kits.",
  "from": {
-  "home-furniture-1": { "branch": "art/rooms-1", "commit": "52b0a94bc3ca49db1dbe84fac2dd5253dc573f26" },
-  "shop-fittings-1": { "branch": "art/rooms-2-nine-mile-creek", "commit": "2b7f8362578ae14684a0a53f297bf924dcd89fd6" },
+  "home-furniture-1": { "branch": "art/rooms-1", "commit": "12b010634e3fcc6791fd8c64dd75ce88787fd006" },
+  "shop-fittings-1": { "branch": "art/rooms-2-nine-mile-creek", "commit": "d390b2514b25f1c6f46ec7ec1cc82619c4523550" },
   "appliance-kit": "on main",
   "tavern-flat-and-bar-kit": "on main"
  },
