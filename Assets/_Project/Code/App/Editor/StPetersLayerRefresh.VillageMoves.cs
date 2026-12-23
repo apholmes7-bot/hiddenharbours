@@ -30,7 +30,9 @@ namespace HiddenHarbours.App.Editor
             public VillageRoomProp[] Props = Array.Empty<VillageRoomProp>();
         }
 
-        public static VillageMove[] ReadVillageMoves()
+        public static VillageMove[] ReadVillageMoves() => ReadVillageMoves(false);
+
+        static VillageMove[] ReadVillageMoves(bool square)
         {
             SpriteRef Sprite(Sprite sprite, string key)
             {
@@ -38,7 +40,7 @@ namespace HiddenHarbours.App.Editor
                 return EditorShoreRockSprites.RefOf(sprite);
             }
             var rows = new List<VillageMove>();
-            foreach (var site in StPetersVillage.Sites.Where(s => s.Key == "school" || s.Key == "sageCottage"))
+            foreach (var site in StPetersVillage.Sites.Where(s => square ? s.Key == "whiteFarmhouse" || s.Key == "redSaltbox" : s.Key == "school" || s.Key == "sageCottage"))
             {
                 var shell = VillageBuildingCatalog.Find(site.Key);
                 var room = InteriorCatalog.FindRoom(site.Key);
@@ -69,7 +71,7 @@ namespace HiddenHarbours.App.Editor
                     Shell = Sprite(VillageBuildingCatalog.LoadFacing(shell, facing), site.Key),
                     Room = Sprite(InteriorCatalog.LoadFacing(room, inside), site.Key), Footprint = footprint, Props = props.ToArray() });
             }
-            var store = StPetersShops.Sites.Single(s => s.Key == "generalStore");
+            var store = StPetersShops.Sites.Single(s => s.Key == (square ? "postOffice" : "generalStore"));
             var shop = ShopCatalog.FindShell(store.Key);
             var level = ShopCatalog.FindLevel(store.Key, ShopKit.GroundLevel);
             if (!shop.IsValid || !level.IsValid) throw new Refusal("Missing store shell or room.");
@@ -97,9 +99,15 @@ namespace HiddenHarbours.App.Editor
 
         public static List<LayerPatch> MoveVillageBuildings(SceneYaml scene, IReadOnlyList<VillageMove> moves)
         {
-            if (!moves.Select(m => m.Root + "/" + m.Key).OrderBy(s => s, StringComparer.Ordinal).SequenceEqual(new[]
+            return MoveVillageBuildings(scene, moves, false);
+        }
+
+        static List<LayerPatch> MoveVillageBuildings(SceneYaml scene, IReadOnlyList<VillageMove> moves, bool square)
+        {
+            if (!moves.Select(m => m.Root + "/" + m.Key).OrderBy(s => s, StringComparer.Ordinal).SequenceEqual(square ?
+                new[] { "IslandShops/postOffice", "IslandVillage/redSaltbox", "IslandVillage/whiteFarmhouse" } : new[]
                 { "IslandShops/generalStore", "IslandVillage/sageCottage", "IslandVillage/school" }))
-                throw new Refusal("Building moves must be the store, school and sage cottage only.");
+                throw new Refusal("Unexpected building set in village move.");
             var result = new List<LayerPatch>();
             foreach (var group in moves.GroupBy(m => m.Root).OrderBy(g => g.Key, StringComparer.Ordinal))
             {

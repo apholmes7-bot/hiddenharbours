@@ -122,18 +122,8 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return null;
         }
 
-        [UnityTest]
-        public IEnumerator TheKeepersHouseAndTheTower_AsTheSceneStandsThem_AreWalkedIntoAtNoon_ByTheSideDoor()
+        IEnumerator LoadIslandWalker()
         {
-#if !UNITY_EDITOR
-            Assert.Ignore("the prefabs are checked against the project: editor only");
-            yield break;
-#else
-            var housePrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(HousePrefab);
-            var towerPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(TowerPrefab);
-            Assert.That(housePrefab, Is.Not.Null, HousePrefab + " is built");
-            Assert.That(towerPrefab, Is.Not.Null, TowerPrefab + " is built");
-
             LogAssert.ignoreFailingMessages = true;
             _loaded = true;
             yield return HiddenHarbours.Tests.Support.SceneSettle.Load(Region, LoadSceneMode.Single);
@@ -151,6 +141,84 @@ namespace HiddenHarbours.Tests.PlayMode
             _held = new HeldWalkIntents();
             _walker.ConfigureWalkInput(_held);
             yield return SetHour(DayHour);
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator RoseLane_FourCompleteDaysKeepClearOfTheHall()
+        {
+            yield return LoadIslandWalker();
+            var hall = GameObject.Find("StPetersHallSquare/island_hall").GetComponents<PolygonCollider2D>();
+            Assert.IsNotEmpty(hall);
+            var roster = Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None);
+            foreach (string name in new[] { "RoseMacIsaac", "EileenDoiron", "GiselePoirier", "RaymondPoirier" })
+            {
+                var person = roster.Single(v => v.Routine != null && v.Routine.name == name + "Routine");
+                var plan = person.Today;
+                Assert.NotNull(plan,name);
+                float rate = GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay;
+                int moving = 0;
+                int previous = -1;
+                // One game second resolves even the fastest walk down to a few centimetres.
+                for (int t=0; t<86400; t++)
+                {
+                    var pose = plan.SampleAt(t / 3600f,rate);
+                    if (pose.BlockIndex != previous)
+                    {
+                        Debug.Log($"Village day {name} {t/3600f:F2} {pose.Activity} {pose.Position} {pose.Shelter}");
+                        previous = pose.BlockIndex;
+                    }
+                    if (pose.Walking) moving++;
+                    foreach (var wall in hall)
+                        if (wall.OverlapPoint(pose.Position))
+                            Assert.Fail($"{name} inside hall at {t/3600f:F3} {pose.Position}");
+                }
+                Assert.Greater(moving,0,name);
+            }
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator RoseLane_BothTurnedHouses_EnterVisitBothSidesAndLeave()
+        {
+            yield return LoadIslandWalker();
+            foreach (string key in new[] { "redSaltbox", "whiteFarmhouse" })
+            {
+                var house = Object.FindObjectsByType<BuildingInterior>(FindObjectsSortMode.None)
+                    .Single(h => h.name == key && h.gameObject.scene.name == Region);
+                Assert.That(house.DoorWorld.x, Is.EqualTo(house.transform.position.x).Within(.1f), key);
+                Assert.Less(house.DoorWorld.y,house.transform.position.y,key);
+                DoorPoints(house,out Vector2 outside,out Vector2 inside);
+                Vector2 lane = new Vector2(outside.x,11f);
+                yield return Place(lane);
+                yield return Walk(outside,key + " through gate");
+                yield return Walk(inside,key + " through doorway");
+                Assert.IsTrue(house.IsInside,key);
+                var centre = (Vector2)house.transform.position;
+                foreach (int side in new[] {-1,1})
+                {
+                    yield return Follow(FindPath(house,at => (at.x-centre.x)*side > 1f && at.y > centre.y),
+                        key + " around furniture");
+                    Assert.IsTrue(house.IsInside,key);
+                }
+                yield return Follow(PathToDoor(house,inside),key + " back to door");
+                yield return Walk(outside,key + " outside");
+                yield return Walk(lane,key + " through gate to lane");
+                Assert.IsFalse(house.IsInside,key);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator TheKeepersHouseAndTheTower_AsTheSceneStandsThem_AreWalkedIntoAtNoon_ByTheSideDoor()
+        {
+#if !UNITY_EDITOR
+            Assert.Ignore("the prefabs are checked against the project: editor only");
+            yield break;
+#else
+            var housePrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(HousePrefab);
+            var towerPrefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(TowerPrefab);
+            Assert.That(housePrefab, Is.Not.Null, HousePrefab + " is built");
+            Assert.That(towerPrefab, Is.Not.Null, TowerPrefab + " is built");
+
+            yield return LoadIslandWalker();
 
             // ---- the rooms as the scene stands them: the prefabs in place of the solid parts ----
             LightStationLamp station = Object.FindObjectsByType<LightStationLamp>(FindObjectsSortMode.None).Single(l => l.gameObject.scene.name == Region);
