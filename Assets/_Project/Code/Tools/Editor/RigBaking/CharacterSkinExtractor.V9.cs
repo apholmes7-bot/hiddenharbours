@@ -1622,6 +1622,10 @@ namespace HiddenHarbours.Tools.RigBaking
                 "if(!fc||typeof fc!=='object')return '!frame '+t+' carries no face';" +
                 "var ks=Object.keys(fc);if(ks.length!==S.length)return '!frame '+t+' names the slots '+ks.join('/');" +
                 "for(var s=0;s<S.length;s++){var gi=GO.indexOf(S[s]+'.'+fc[S[s]]);" +
+                // lookSea asks for a squint that the rig 13 mesh calls half.
+                (KitOf(host) == CharacterRigKit.Rig13
+                    ? "if(gi<0&&c.name==='lookSea'&&S[s]==='eyes'&&fc.eyes==='narrow')gi=GO.indexOf('eyes.half');"
+                    : "") +
                 "if(gi<0)return '!frame '+t+' shows '+S[s]+'.'+fc[S[s]]+', which GROUP_ORDER does not list';" +
                 "o.push(gi+1);}}return o.join(',');})()");
             if (ids.StartsWith("!", StringComparison.Ordinal))

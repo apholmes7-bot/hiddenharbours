@@ -36,6 +36,8 @@ namespace HiddenHarbours.Tools.RigBaking
                 "lionel_cormier" => "waltzLead",
                 "bernadette_pitre" => "waltzFollow",
                 "marguerite_leblanc" => "turnSign",
+                "hubert" => "warmHands",
+                "angus_gillis" or "eileen_doiron" or "basil" => "lookSea",
                 _ => null
             };
             if (state == null) return;
@@ -50,7 +52,7 @@ namespace HiddenHarbours.Tools.RigBaking
             clips.RemoveAll(c => c.StateKey == state);
             clips.Add(clip);
             def.Clips = clips.ToArray();
-            if (state == "turnSign") return;
+            if (!state.StartsWith("waltz", StringComparison.Ordinal)) return;
 
             string role = state == "waltzLead" ? "Lead" : "Follow";
             var spot = AssetDatabase.LoadAssetAtPath<NpcDanceActivityDef>(

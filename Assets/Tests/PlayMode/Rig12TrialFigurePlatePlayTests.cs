@@ -29,7 +29,8 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return LoadRegion(StPeters);
             EnsureTheFollow();
             HoldTheMood();
-            string folder = Path.GetFullPath("Evidence~/character-rig-13-walk");
+            bool live = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-castActivities") >= 0;
+            string folder = Path.GetFullPath(live ? "Evidence~/character-rig-13-live" : "Evidence~/character-rig-13-walk");
             Directory.CreateDirectory(folder);
             var tyres = Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None)
                 .Where(x => x.name == "Fitting_tyre" && x.gameObject.scene.name == StPeters)
@@ -44,7 +45,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return LandingPropsTide(held, 1f);
                 yield return PinTheHour(12f, ClearRunSeconds);
                 int column = 0;
-                foreach (string preset in new[] { "fisher", "nan", "boy" })
+                var subjects = live ? new[] { "fisher", "bernadette_pitre", "lionel_cormier" }
+                                    : new[] { "fisher", "nan", "boy" };
+                foreach (string preset in subjects)
                 foreach (int rig in new[] { 12, 13 })
                 {
                     var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(
@@ -64,7 +67,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         Vector3 direction = Quaternion.AngleAxis(angle, Vector3.forward) * Vector3.up;
                         direction.y *= IsoGround.GroundDepthScale;
                         Vector3 origin = mid + new Vector3((i % 4 - 1.5f) * 6f + (column - 2.5f) * .82f,
-                            (i < 4 ? 1 : -1) * 1.17f, 0);
+                            (i < 4 ? 1 : -1) * .9f + .36f, 0);
                         figures.Add((body, origin, direction, cycle.StepMetres));
                     }
                     column++;

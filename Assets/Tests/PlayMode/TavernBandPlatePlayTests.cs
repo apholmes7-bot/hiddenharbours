@@ -217,6 +217,31 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Still(clock, output, "02-band-close-half-a-bar-later", bandAt + Vector2.up * CloseLookLift, halfBar, report);
             Report(report, "the band half a bar later", players, clock, band);
 
+            // An occupied hold has two different bodies baked around one
+            // moving origin. Photograph its own dancers, without lending the spots.
+            if (Array.Exists(band.Dancers, spot => spot.TravelsInHold))
+            {
+                var pair = Array.FindAll(Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None),
+                    v => v.Routine && (v.Routine.Id == "routine.lionel_cormier" || v.Routine.Id == "routine.bernadette_pitre"));
+                Assert.AreEqual(2, pair.Length);
+                for (int i = 0; i < 3; i++)
+                {
+                    double when = downbeat + i * secondsPerBeat;
+                    clock.SeekTo(when);
+                    for (int j = 0; j < 4; j++) yield return null;
+                    Vector2 centre = (pair[0].transform.position + pair[1].transform.position) * .5f;
+                    yield return Still(clock, output, "04-waltz-" + i, centre + Vector2.up * CloseLookLift, when, report);
+                    foreach (var v in pair)
+                    {
+                        Assert.IsTrue(v.GetComponent<NpcFigureStand>().TryGetFigureBeat(out string key, out _, out _, out _));
+                        StringAssert.StartsWith("waltz", key);
+                        report.AppendLine(v.Routine.Id + " " + key);
+                    }
+                }
+                File.WriteAllText(Path.Combine(output, "tavern-band.txt"), report.ToString());
+                yield break;
+            }
+
             // The floor: four players lent the dance spots, in memory.
             var dancers = new List<(VillagerRoutine villager, NpcBandActivityDef part)>();
             foreach ((string lead, string follow2) in BorrowedCouples)
@@ -553,6 +578,22 @@ namespace HiddenHarbours.Tests.PlayMode
             texture.Apply();
             File.WriteAllBytes(Path.Combine(output, name + ".png"), texture.EncodeToPNG());
             Object.DestroyImmediate(texture);
+            if (name.StartsWith("01-taproom", StringComparison.Ordinal) && Arg("-rig13Budget") != null)
+            {
+                var samples = new float[60];
+                Time.timeScale = 1f;
+                for (int i = -8; i < samples.Length; i++)
+                {
+                    clock.SeekTo(flow + (i + 8) / 60d);
+                    yield return null;
+                    if (i >= 0) samples[i] = Time.unscaledDeltaTime * 1000f;
+                }
+                Time.timeScale = 0f;
+                clock.SeekTo(flow);
+                for (int i = 0; i < 4; i++) yield return null;
+                Array.Sort(samples);
+                Debug.Log($"[tavern-cost] medianMs={samples[30]} p95Ms={samples[56]}");
+            }
             report.Append(name).Append(": hour ").Append(clock.HourOfDay.ToString("F3", CultureInfo.InvariantCulture)).Append('\n');
         }
 

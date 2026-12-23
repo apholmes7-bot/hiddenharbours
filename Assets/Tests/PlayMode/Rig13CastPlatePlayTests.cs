@@ -97,6 +97,35 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return LandingPropsTide(old, 1f);
                 yield return PinTheHour(12f, ClearRunSeconds);
                 yield return ShadersReady();
+                if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-castActivities") >= 0)
+                {
+                    var moments = new[] { ("basil", "idle", "lookSea"), ("hubert", "barWipe", "warmHands"),
+                        ("marguerite_leblanc", "place", "turnSign"), ("lucie_landry", "idle", "idleBounce"),
+                        ("dougie_macneil", "idle", "idleCap") };
+                    for (int i = 0; i < moments.Length; i++)
+                    {
+                        var m = moments[i];
+                        var visual = people.Single(v => v.Skin.Preset == m.Item1);
+                        for (int side = 0; side < 2; side++)
+                        {
+                            Add(visual, side == 0, 2*i+side, moments.Length*2, WeatherOutfit.Ordinary);
+                            figures[^1].SetAshoreYaw(135);
+                        }
+                    }
+                    for (int k = 1; k <= 3; k++)
+                    {
+                        for (int i = 0; i < figures.Count; i++)
+                        {
+                            var m = moments[i/2];
+                            string state = i%2 == 0 ? m.Item2 : m.Item3;
+                            var skin = people.Single(v => v.Skin.Preset == m.Item1).Skin;
+                            Assert.IsTrue(skin.TryGetClip(state, out var clip), state);
+                            Assert.IsTrue(figures[i].SetPose(state, k * clip.FrameCount / 4), state);
+                        }
+                        yield return Save("work-" + k, 5.6f);
+                    }
+                    yield break;
+                }
                 File.WriteAllLines(Path.Combine(folder, "order.txt"), people.Select(v => v.Skin.Preset));
                 for (int i = 0; i < people.Length; i += 6)
                 {

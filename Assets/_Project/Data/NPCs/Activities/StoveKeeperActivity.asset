@@ -19,6 +19,10 @@ MonoBehaviour:
     Loop: barWipe
     LoopCycles: 4
     PutDown: barPutDownCloth
+  - PickUp: 
+    Loop: warmHands
+    LoopCycles: 1
+    PutDown: 
   CounterStepMetres: 0.16
   SetDownSortRungs: 0
   SetDown: 2
