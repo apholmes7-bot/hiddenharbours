@@ -12584,27 +12584,27 @@
      "heightM": 1.35,
      "blocks": true
     },
-    "lensCounter": {
+    "out_mowers": {
      "picture": {
-      "file": "rooms/pieces/lensCounter.png",
-      "w": 64,
-      "h": 52,
+      "file": "rooms/pieces/out_mowers.png",
+      "w": 104,
+      "h": 30,
       "pivotPx": [
-       32,
-       52
+       53,
+       30
       ],
       "pivot01": [
-       0.5,
+       0.51,
        0
       ],
-      "bytes": 13312,
-      "rgbaSha256": "566a8dba0c7680078a08b20ca717391dbe13a5d23c4d91944baba0d41f71b0bd"
+      "bytes": 12480,
+      "rgbaSha256": "7db341c9d271fc5d7104f4de3086d5bc74c6cb50588d798e8e65068e1f809733"
      },
      "footM": [
-      2,
+      3.3,
       1
      ],
-     "heightM": 1,
+     "heightM": 1.632,
      "blocks": true
     },
     "out_barrows": {
@@ -13955,17 +13955,17 @@
      "blocks": true
     },
     {
-     "piece": "lensCounter",
+     "piece": "out_mowers",
      "atM": [
-      9.4,
+      9.1,
       1.9
      ],
      "raisedM": 0,
      "sortN": 1.9,
      "boxM": [
-      8.4,
+      7.45,
       1.9,
-      10.4,
+      10.75,
       2.9
      ],
      "blocks": true
@@ -15033,10 +15033,10 @@
      ]
     },
     {
-     "id": "lens counter",
-     "kind": "counter",
+     "id": "mowers",
+     "kind": "browse",
      "standM": [
-      9.4,
+      9.1,
       1.3
      ]
     },
@@ -15227,8 +15227,8 @@
      ]
     },
     {
-     "listing": "place.paint",
-     "note": "no good defined yet: a place kept for one",
+     "listing": "supply.linseed_paint",
+     "note": "",
      "shelfRow": 23,
      "standM": [
       1.88,
@@ -15275,8 +15275,8 @@
      ]
     },
     {
-     "listing": "place.nails",
-     "note": "no good defined yet: a place kept for one",
+     "listing": "supply.copper_nails",
+     "note": "",
      "shelfRow": 26,
      "standM": [
       -3.6,
@@ -20305,6 +20305,6 @@
  "memory": {
   "outsideMB": 38.248,
   "ofWhichTakesTheOldPicturesPlaceMB": 8.663,
-  "roomsMB": 7.221
+  "roomsMB": 7.233
  }
 }

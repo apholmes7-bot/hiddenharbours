@@ -36,6 +36,11 @@ The painter and the roof finish are the outskirts pass's own (`../nmc-outskirts-
 - **Grocery.** Keep: brick, cream, green, the gabled tower, all openings. Mend: the roof, the holes, the side boards. Missing until now: anything behind the glass, a night, a winter, an inside with aisles you can walk.
 - **Hardware.** Keep: white ribbed panel, block, green gable, timber truss. Mend: HARDWARE, the posts, the roof. Missing until now: goods at the wall, words you can read under the truss, a canopy you can walk behind.
 
+## Decided by the director on 23 December
+
+The counter for lenses and frames stands in the grocery (`lensCounter`); mowers stand where the hardware store kept a place for it. The planted walk keeps its one stall.
+Nails and paint are the hardware store's first goods. The road sign's top line stays NINE MILE CREEK until the plaza has a name.
+
 ## Everything asked for, and where it stands
 
 All of it is drawn. Weakest, in this order: the yard's empty middle, the shelves on side walls (seen end on), the closed state (blinds, chained trolleys and dark tills only).

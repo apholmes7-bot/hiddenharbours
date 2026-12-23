@@ -45,7 +45,7 @@ Its east drive must be measured again against the buildings: the court's east ed
 - **Snow masks** in `HouseSnow/` for both stores, the shed and the gatehouse no longer fit. Use the `snow` overlays.
 - **Colliders:** stores as today. New: the canopy's four posts, the four bollards, the cart return's rails, every group's box (`colliderWorld`, its depth already squashed).
 - **Rooms:** a floor collider, the doors, the walls and every row with `blocks`. Partitions also come as strips, each sorting on its own south line. Openings to the dock wings are kept.
-- **Sellers:** none exists for either store. The grocery's five listings are on main; the hardware store's six places wait for goods.
+- **Sellers:** none exists for either store. The grocery's five listings are on main; in the hardware store nails and paint come first, both on main, and four places wait for goods.
 - **Tests that will change:** the ones that pin today's plaza pictures and `nmcPlaza.today.json`, and the one that counts stall rows if it reads the old islands. This was read, not run.
 
 **An order that is whole at each step:** 1 the road rows and the ground; 2 both stores with their front pieces and new sorting lines; 3 the walks' goods, strips and trees; 4 night and lamps; 5 yard and docks; 6 the grocery's room, then the hardware's; 7 snow; 8 December and closing.
@@ -61,12 +61,12 @@ Its east drive must be measured again against the buildings: the court's east ed
 - The asphalt's darker spots are all of one kind. They read as wear, but seen from high up they look scattered.
 - The drive to the yard gate keeps the road kit's plain asphalt beside the new sheets.
 
-## Questions for the director
+## Decided by the director on 23 December
 
-1. **Which store gets the counter for lenses and frames?** A place is kept in both rooms (`lensCounter`). Recommended: the grocery. More people pass it, and the hardware store already has three counters.
-2. **Is one stall for the planted walk right?** Recommended: yes. It is the only way from the flats to the shops that does not cross open tarmac, and 19 stalls remain in that row, 15 in the other beside the cart return.
-3. **Goods for the hardware store.** Six places wait: tools, paint, nails, rope, propane, seed. Recommended: start with nails and paint, which island repairs already use.
-4. **Can the road sign carry the plaza's own name later?** Its top line says NINE MILE CREEK. Recommended: leave it so until the plaza has a name.
+1. **The counter for lenses and frames stands in the grocery.** The hardware store's place for it has mowers now.
+2. **The planted walk keeps its one stall.** 19 stalls stay open in the north row, and 15 in the south row beside the cart return.
+3. **Nails and paint are the hardware store's first goods.** Its two places name the goods on main, `supply.copper_nails` and `supply.linseed_paint`. The other four (tools, rope, propane, seed) wait for goods.
+4. **The road sign's top line stays NINE MILE CREEK** until the plaza has a name.
 
 ## Tables
 
@@ -227,8 +227,8 @@ Its east drive must be measured again against the buildings: the court's east ed
 | grocery | `supply.soap_bar` | 6.83, -4.65 | `cover_grocery_soap.png` | on main |
 | grocery | `supply.ice` | 11.9, -4.695 | `cover_grocery_ice.png` | on main |
 | hardware | `place.tools` | 6.15, 9.73 | `cover_hardware_tools.png` | no good defined yet: a place kept for one |
-| hardware | `place.paint` | 1.88, -3.65 | `cover_hardware_paint.png` | no good defined yet: a place kept for one |
-| hardware | `place.nails` | -3.6, 3.255 | `cover_hardware_nails.png` | no good defined yet: a place kept for one |
+| hardware | `supply.linseed_paint` | 1.88, -3.65 | `cover_hardware_paint.png` | on main |
+| hardware | `supply.copper_nails` | -3.6, 3.255 | `cover_hardware_nails.png` | on main |
 | hardware | `place.rope` | -3.72, -3.65 | `cover_hardware_rope.png` | no good defined yet: a place kept for one |
 | hardware | `place.propane` | 10.4, -9.22 | `cover_hardware_propane.png` | no good defined yet: a place kept for one |
 | hardware | `place.seed` | 0.6, 3.33 | `cover_hardware_seed.png` | no good defined yet: a place kept for one |
@@ -239,6 +239,6 @@ Its east drive must be measured again against the buildings: the court's east ed
 | --- | --- |
 | Outside, all | 38.248 |
 | of which takes the old pictures’ place | 8.663 |
-| Both rooms | 7.221 |
+| Both rooms | 7.233 |
 
 <!-- end of tables -->
