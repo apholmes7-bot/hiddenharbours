@@ -83,7 +83,17 @@ The same two files **from the branch's head** (first there in `fa9238bd`; the si
 
 Only the gull has a voice. States that want one: gull `call`; tern `call` and `hover`; heron `alarm` (one croak); black duck `alarm` and `takeoff`; eider `call`; eagle `call`. The cormorant is silent.
 
-## 9. For the director
+## 9. The summer bait fish (allowed by the director, 2026-12-23)
 
-1. One small summer bait fish, so that tern, heron and cormorant have something to catch at St Peters? The bill holds a plain silver fish with no id.
-2. The heron's 8 m on foot is a shade more than the screen shows to the north and south. 7.5 m would mend it.
+The game may have one small summer bait fish, so that tern, heron and cormorant have something to catch at St Peters. The game side makes it; the art here needs no change.
+
+- **Size 8 to 12 cm.** The fish drawn in the bill is 7.5 cm (tern), 12 cm (cormorant) and 13 cm (heron), plain silver.
+- **Suggested kind:** Atlantic silverside, a small silver schooling fish of warm shallows. The name and the id are the game side's; none is written into the sidecars.
+- **It fills one gap only.** `fish.rainbow_smelt` is already at St Peters, small enough, in every season but High Summer: use it for heron and cormorant in Early Spring and The Turn, and for the first terns.
+- **Where and when:** High Summer, in the top half metre and the shallows, at the Lagoon Flats, the crossing flats, the north-east bar and off Reef Point.
+- It goes into the diet of tern, heron and cormorant (`BirdSpeciesDef`, step 3), and its schools scatter when they strike. How other fish bite does not change, and the birds take nothing from the player.
+- Whether the player can catch it as well is not decided.
+
+## 10. For the director
+
+The heron's 8 m on foot is a shade more than the screen shows to the north and south. 7.5 m would mend it when there is no wind.
