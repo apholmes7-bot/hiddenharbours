@@ -67,6 +67,27 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 Transform ground = go.transform.Find(BuildingInteriorStander.PropsChildName);
                 Assert.That(ground, Is.Not.Null);
+                var platform = ground.Find("band platform");
+                Assert.IsNotNull(platform);
+                var stop = platform.GetComponent<BoxCollider2D>();
+                Assert.IsTrue(stop.enabled && !stop.isTrigger);
+                Assert.Less(Vector2.Distance((Vector2)platform.localPosition + stop.offset, (s0 + s1) / 2f), .001f);
+                Assert.Less(Vector2.Distance(stop.size, s1 - s0), .001f);
+                Assert.AreEqual(.30f, band.StageHeightMetres, .001f);
+                foreach (var chair in StPetersTavern.StageStoolNames)
+                {
+                    var old = ground.Find(chair);
+                    Assert.IsFalse(old.GetComponent<SpriteRenderer>().enabled);
+                    var picture = ground.Find(chair + " chair").GetComponent<SpriteRenderer>();
+                    Assert.That(picture.sprite.name, Does.EndWith("stageChair"));
+                    var foot = picture.transform.localPosition.y - (27f - picture.sprite.rect.height * .5f) / 32f;
+                    Assert.AreEqual(old.localPosition.y + band.StageLift, foot, .001f);
+                }
+                var lamps = go.GetComponent<TavernLamps>();
+                lamps.ApplyHour(12, false);
+                Assert.IsFalse(ground.Find("music tonight").gameObject.activeSelf);
+                lamps.ApplyHour(22, true);
+                Assert.IsTrue(ground.Find("music tonight").gameObject.activeSelf);
                 int looked = 0;
                 foreach (Transform t in ground)
                 {

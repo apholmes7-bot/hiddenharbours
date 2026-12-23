@@ -26,6 +26,7 @@ MonoBehaviour:
     y: 0
     width: 5.3
     height: 1.28
+  StageHeightMetres: 0.3
   DanceFloor:
     serializedVersion: 2
     x: -1.95

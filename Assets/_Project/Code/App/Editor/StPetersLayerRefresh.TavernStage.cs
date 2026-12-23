@@ -12,35 +12,7 @@ using Object = UnityEngine.Object;
 
 namespace HiddenHarbours.App.Editor
 {
-    /// <summary>
-    /// <b>The tavern's stage and dance floor</b>: the barroom rearranged for the band. The two booths on the north
-    /// wall give way to a stage (5.3 m along the wall, 2.0 m deep) with three of the room's own stools on it for the
-    /// seated players; the round table by the door and its two stools move south-east, out of the dance floor in
-    /// front of the stage (3.9 m by 4.0 m), which is kept clear. The stage and the floor are the band's data
-    /// (<see cref="TavernBandDef.StageArea"/>, <see cref="TavernBandDef.DanceFloor"/>); nothing is drawn for the
-    /// stage yet, its floor is bare. ONE named step, the smallest change that stands it:
-    ///
-    /// <para><b>The prefab</b> (<see cref="StPetersTavern.PrefabPath"/>): the retired kit booths taken out
-    /// (<see cref="StPetersTavernKit.RetiredKit"/>), the door table and its stools moved, and the stage stools stood
-    /// (each a copy of the room's own bar stool, as <see cref="StPetersTavern.BuildPrefab"/> stands every stool), all
-    /// where <see cref="StPetersTavern.Furniture"/> says. Refused unless <see cref="StPetersTavern.CheckTheStage"/>
-    /// passes. The scene holds an instance of the prefab, so it is not touched for this.</para>
-    ///
-    /// <para><b>The scene</b>: the island's <see cref="RoutineStations"/> gains the stage's row
-    /// (<see cref="StPetersRoutines.StationTavernStage"/>) and the three table seats' rows move with their stools.
-    /// The rows are the ones every tavern step writes (<see cref="PlanTavernRoutines"/>); any other row, or the lane
-    /// table, coming out different is refused.</para>
-    ///
-    /// <para><b>The placement pass</b> (the same step): the stage's west player 0.3 m east, clear of the hearth's
-    /// chimney, the band evenly spaced (<see cref="StPetersTavern.StagePlayerX"/>; the stage stools move with it); the
-    /// tool shelf off the stair's top and clear of its foot landing, into the backroom's south-east corner, its back
-    /// on the front wall
-    /// (<see cref="TavernStagePlacedPieces"/>, refused unless <see cref="StPetersTavern.CheckTheShelf"/> passes); and
-    /// the three table seats' rows moved to where the sitters' feet are, ahead of their stools
-    /// (<see cref="StPetersTavern.SeatBehindFeetMetres"/>), with ways that come down beside the table to the stool.</para>
-    ///
-    /// <para>A second run on what the first wrote changes nothing.</para>
-    /// </summary>
+    /// <summary>The stage and its furniture live in the prefab. Only station rows belong in the scene.</summary>
     public static partial class StPetersLayerRefresh
     {
         public const string TavernStageStep = "TavernStage";
@@ -156,6 +128,7 @@ namespace HiddenHarbours.App.Editor
                     log.Append($"{TavernStageLog}   {change,-9} the tavern's own {name} at {p.Offset.x:0.###}, {p.Offset.y:0.###}\n");
                     if (change != "Unchanged") n++;
                 }
+                n += StPetersTavernKit.DressRoom(ground, apply);
                 if (apply && n > 0)
                 {
                     PrefabUtility.SaveAsPrefabAsset(root, StPetersTavern.PrefabPath, out bool saved);
@@ -185,6 +158,14 @@ namespace HiddenHarbours.App.Editor
                 go.transform.localPosition = new Vector3(own.Offset.x, own.Offset.y, template.localPosition.z);
             }
             return "Added";
+        }
+
+        // For overlapping scene work: update only the prefab, then prove both halves by planning.
+        public static void DressTavernBatch()
+        {
+            StPetersTavernKit.ImportRoomSprites();
+            RunTavernStagePrefab(true, new StringBuilder());
+            if (RunTavernStage(false) != 0) throw new Refusal("Inspect the remaining tavern stage plan.");
         }
 
         // ---- running it ------------------------------------------------------------------------------

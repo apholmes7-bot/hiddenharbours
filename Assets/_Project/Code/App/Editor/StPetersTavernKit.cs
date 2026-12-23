@@ -2,6 +2,9 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
+using HiddenHarbours.Core;
+using HiddenHarbours.World;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -429,6 +432,122 @@ namespace HiddenHarbours.App.Editor
         }
 
         /// <summary>The component, added when missing (a Unity object's missing component is not a C# null, so ?? cannot be used).</summary>
+        const string RoomArt = StPetersTavern.InteriorArtFolder + "/SetPiece_tavern_";
+
+        // Import only the displayed cell. Keep pivots in the source's top-left pixel convention.
+        [Serializable] sealed class Manifest { public Cell[] pieces; }
+        [Serializable] sealed class Cell { public string key; public string sheet; public int[] cell; }
+
+        internal static void ImportRoomSprites()
+        {
+            const string source = "docs/art/rigs/tavern-stage-and-kitchen-kit/sheets/";
+            var manifest = JsonUtility.FromJson<Manifest>(File.ReadAllText(source + "TavernStageKitchen.json"));
+            foreach (var piece in manifest.pieces)
+            {
+                if (piece.key is not ("stage" or "stageChair" or "musicBoard")) continue;
+                var sheet = new Texture2D(2, 2);
+                int w = piece.cell[0], h = piece.cell[1];
+                var face = new Texture2D(w, h, TextureFormat.RGBA32, false);
+                string path = RoomArt + piece.key + ".png";
+                try
+                {
+                    if (!sheet.LoadImage(File.ReadAllBytes(source + piece.sheet)) || sheet.width != 8 * w || sheet.height != h)
+                        throw new Refusal("Bad sheet: " + piece.sheet);
+                    face.SetPixels(sheet.GetPixels(FacingCamera * w, 0, w, h));
+                    face.Apply();
+                    var bytes = face.EncodeToPNG();
+                    if (!File.Exists(path) || !File.ReadAllBytes(path).SequenceEqual(bytes)) File.WriteAllBytes(path, bytes);
+                }
+                finally { Object.DestroyImmediate(face); Object.DestroyImmediate(sheet); }
+                AssetDatabase.ImportAsset(path);
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.spritePixelsPerUnit = 32;
+                importer.filterMode = FilterMode.Point;
+                importer.mipmapEnabled = false;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.npotScale = TextureImporterNPOTScale.None;
+                importer.SaveAndReimport();
+            }
+        }
+
+        internal static int DressRoom(Transform ground, bool apply)
+        {
+            int edits = 0;
+            var band = StPetersTavern.LoadBand();
+            var (lo, hi) = StPetersTavern.StageBox(band);
+            var stage = Picture("stage", "band platform", (lo + hi) * .5f, 86, 63, hi.y);
+            if (stage)
+            {
+                var stop = stage.GetComponent<BoxCollider2D>();
+                if (!stop || stop.size != hi - lo || stop.offset != (lo + hi) * .5f - (Vector2)stage.localPosition)
+                {
+                    edits++;
+                    if (apply)
+                    {
+                        stop = Ensure<BoxCollider2D>(stage.gameObject);
+                        stop.size = hi - lo;
+                        stop.offset = (lo + hi) * .5f - (Vector2)stage.localPosition;
+                    }
+                }
+            }
+            foreach (string name in StPetersTavern.StageStoolNames)
+            {
+                var seat = ground.Find(name);
+                if (!seat) { if (apply) throw new Refusal(name); continue; }
+                Replace(seat);
+                Picture("stageChair", name + " chair", (Vector2)seat.localPosition + Vector2.up * band.StageLift,
+                        10, 27, seat.localPosition.y + OverRankMetres);
+            }
+            var board = Picture("musicBoard", "music tonight", new Vector2(hi.x + .58f, hi.y + 2.08f * IsoGround.HeightScale),
+                                18, 12, hi.y - OverRankMetres);
+            var lamps = new SerializedObject(ground.GetComponentInParent<TavernLamps>(true));
+            Reference("_band", band);
+            if (board) Reference("_musicBoard", board.gameObject);
+            if (apply) lamps.ApplyModifiedPropertiesWithoutUndo();
+
+            return edits;
+
+            void Reference(string field, Object target)
+            {
+                var property = lamps.FindProperty(field);
+                if (property.objectReferenceValue == target) return;
+                edits++;
+                if (apply) property.objectReferenceValue = target;
+            }
+
+            void Replace(Transform old)
+            {
+                var renderer = old.GetComponent<SpriteRenderer>();
+                if (!renderer.enabled) return;
+                edits++;
+                if (apply) renderer.enabled = false;
+            }
+
+            Transform Picture(string key, string name, Vector2 foot, int px, int py, float sortY)
+            {
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(RoomArt + key + ".png");
+                if (!sprite) throw new Refusal("Missing tavern art: " + key);
+                Vector2 centre = foot + (sprite.pivot - new Vector2(px, sprite.rect.height - py)) / sprite.pixelsPerUnit;
+                var at = ground.Find(name);
+                if (at && at.GetComponent<SpriteRenderer>().sprite == sprite &&
+                    ((Vector2)at.localPosition - centre).sqrMagnitude < 1e-8f &&
+                    Mathf.Abs(at.GetComponent<YSortSprite>().SortPivotYOffset - (sortY - centre.y)) < 1e-4f) return at;
+                edits++;
+                if (!apply) return at;
+                if (!at)
+                {
+                    at = new GameObject(name).transform;
+                    at.SetParent(ground, false);
+                }
+                at.localPosition = centre;
+                Ensure<SpriteRenderer>(at.gameObject).sprite = sprite;
+                Ensure<YSortSprite>(at.gameObject).SortPivotYOffset = sortY - centre.y;
+                return at;
+            }
+        }
+
         static T Ensure<T>(GameObject go) where T : Component
         {
             T c = go.GetComponent<T>();

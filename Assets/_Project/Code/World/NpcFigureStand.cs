@@ -445,6 +445,13 @@ namespace HiddenHarbours.World
                 // A seated band part, while she plays it (talking, she stands at her stool).
                 // The balance clip already raises the pelvis. Keep the boots on the floor.
                 if (_danceActive) return 0f;
+                // Conversation interrupts playing but the platform remains under the speaker.
+                if (TryAtStation(out var doing, out _, out _) && doing is NpcBandActivityDef player && player.Band)
+                {
+                    var skin = _character != null && _character.Visual != null ? _character.Visual.Skin : null;
+                    float lift = skin ? player.Band.StageLift * skin.PxPerMetre : 0f;
+                    return lift + (player.Seated && TryBeatLoop(out _, out _) ? player.SeatLiftPx : 0f);
+                }
                 return TryBeatLoop(out NpcBeatLoopActivityDef part, out _) && part.Seated ? part.SeatLiftPx : 0f;
             }
         }

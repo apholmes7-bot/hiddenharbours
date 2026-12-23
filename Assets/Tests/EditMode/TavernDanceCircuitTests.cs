@@ -204,6 +204,34 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TravellingHold_ClearsThePlatformChairsAndOccupiedPlacesForTheWholeLap()
+        {
+            var band = Band();
+            var (lo, hi) = StPetersTavern.StageBox(band);
+            float clearance = band.Circuit.ClearanceMetres;
+            var seats = StPetersTavern.Seats.Select(s => s.Offset).ToList();
+            seats.Add(StPetersTavern.KeeperPostOffset);
+            seats.AddRange(band.Players.Select(p => StPetersTavern.StageStationOffset + p.OffsetFromStation));
+            foreach (var dancer in band.Dancers.Where(d => d.TravelsInHold))
+            {
+                int n = dancer.WaltzMiddle.Length;
+                double duration = band.LoopSeconds * dancer.WaltzBeats / band.BeatsPerLoop;
+                // Four quarters. Include every baked pose and three interpolation points per frame.
+                for (int sample = 0; sample < 16 * n; sample++)
+                {
+                    dancer.WaltzPresentation(null, duration * sample / (4 * n), 1f, K,
+                        out var offset, out _, out _, out _);
+                    var feet = StPetersTavern.StageStationOffset + offset;
+                    Assert.Greater(StPetersTavernKit.GapToBox(feet, lo, hi), clearance * K);
+                    foreach (var seat in seats)
+                        Assert.Greater(Ground(feet - seat).magnitude, clearance * 2);
+                    foreach (var chair in StPetersTavern.Furniture.Where(f => StPetersTavern.StageStoolNames.Contains(f.Name)))
+                        Assert.Greater(Ground(feet - chair.Offset).magnitude, clearance + .21f);
+                }
+            }
+        }
+
+        [Test]
         public void Waltz_BothPartnersShareOneDrawnOriginAndKeepTheirOwnDepth()
         {
             var band = Band();
