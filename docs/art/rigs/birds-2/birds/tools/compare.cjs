@@ -9,6 +9,8 @@ const fs=require('fs'), path=require('path'), X=require('./picture.cjs'), L=requ
 const SHOW={
   eagle:{ stills:[['sea','fly',0],['sea','fly',4],['sand','fly',6],['rock','glide',0],['sea','snatch',2],['rock','land',3],['rock','launch',1],['sand','perch',0]], flight:[['fly'],['glide'],['snatch']] },
   heron:{ stills:[['sea','fly',0],['sea','fly',4],['rock','fly',6],['sand','glide',0],['sea','takeoff',2],['sand','land',1],['sand','stand_dry',0],['sea','swallow',0]], flight:[['fly'],['glide'],['swallow']] },
+  crow:{ stills:[['rock','stand',0],['sand','walk',2],['grass','peck',0],['sand','perch',0],['rock','alert',0],['sea','fly',4],['sea','glide',0],['sea','carry',3]], flight:[['fly'],['glide'],['carry']] },
+  tern:{ stills:[['sea','plunge',0],['sea','plunge',1],['sea','plunge',2],['sea','plunge',3],['rock','stand',0],['sand','stand',0]], flight:[['fly'],['plunge']] },
   eider:{ stills:[['sea','float',0],['rock','stand',0],['sand','walk',2],['sea','float_hen',0],['sea','fly',4],['sea','glide',0]], flight:[['fly'],['glide'],['fly_hen']] },
   blackduck:{ stills:[['sea','float',0],['rock','stand',0],['sand','walk',2],['sand','stand',0],['sea','fly',4],['sea','glide',0]], flight:[['fly'],['glide']] },
   seagull:{ stills:[['sea','float',0],['rock','stand',0],['sand','walk',2],['sand','call',1],['sea','fly',4],['sea','glide',0]], flight:[['fly'],['glide'],['dive']] },

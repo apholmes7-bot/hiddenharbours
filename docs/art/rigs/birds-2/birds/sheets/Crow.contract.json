@@ -2,9 +2,9 @@
   "sheet": "docs/art/rigs/birds-2/birds/sheets/Crow.png",
   "rig": "docs/art/rigs/birds-2/crowIsoRig.js",
   "global": "CrowIso",
-  "derivedFromRigSha256": "c696d5e6796f5fba7f4170b7982c0cc74c1acd4cf36c7065daaa9563380e04a9",
+  "derivedFromRigSha256": "6cc674ca5e6888d3bed3fc964009d8a3db5ee5c2d6eaaf7af3862fc32e4420a5",
   "engine": "V8 (Node, docs/art/rigs/birds-2/birds/tools/build.cjs)",
-  "sheetRgbaSha256": "18d2d8f5b9b717d4bc780a751d1fb6298de46e70b755f440551d25bfc4df77f7",
+  "sheetRgbaSha256": "79c243d2123145a2ae8c7c61e9a2576df608cef98888ce9500af2a4199739a80",
   "cell": {
     "w": 40,
     "h": 64
