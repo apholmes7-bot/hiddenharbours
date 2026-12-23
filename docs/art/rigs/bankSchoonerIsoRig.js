@@ -584,7 +584,9 @@
       const dz = (s0.y + s1.y) / 2 < BREAK_Y ? DECK : FDECK; if (Math.max(s0.kz, s1.kz) > dz - 0.15) continue;
       const h0 = deckHalf(s0.y, dz), h1 = deckHalf(s1.y, dz);
       B.sec = 'bulwark';
-      B.face([[side * h0, s0.y, dz], [side * h1, s1.y, dz], X.skin(side, u1, 1, 1), X.skin(side, u0, 1, 1)], 'bulwark', -0.4, 0.004, [-side, 0, 0.1]);
+      // at the taffrail the bulwark's inside stops 0.03 m short of the transom's plane, so it never lies against it
+      { const off = i === 0 ? 0.03 : 0, t0 = X.skin(side, u0, 1, 1);
+        B.face([[side * h0, s0.y + off, dz], [side * h1, s1.y, dz], X.skin(side, u1, 1, 1), [t0[0], t0[1] + off, t0[2]]], 'bulwark', -0.4, 0.004, [-side, 0, 0.1]); }
       B.sec = dz === DECK ? 'deck' : 'fdeck';
       for (let k = 0; k < NPL; k++) { const a = k / NPL, b = (k + 1) / NPL;   // the planks run with her sides; every other strake a tone apart
         B.face([[side * h0 * a, s0.y, dz], [side * h0 * b, s0.y, dz], [side * h1 * b, s1.y, dz], [side * h1 * a, s1.y, dz]], (k % 2) ? 'deck' : 'deck2', 0, 0, [0, 0, 1]); } }

@@ -5,7 +5,7 @@
  "hull": "banks_schooner",
  "label": "BANKS SCHOONER",
  "kind": "ship",
- "derivedFromRigSha256": "53a58af4cb956a8ee6b40703c65a3ae5afc5a4a1679499009ed81701f97f94bf",
+ "derivedFromRigSha256": "1305ca50e0d7ca844440ecb75a2783b8d22b590f154ba522b419b294b642214f",
  "authoring": "Written by the rig: BankSchoonerIso.byId('banks_schooner').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
