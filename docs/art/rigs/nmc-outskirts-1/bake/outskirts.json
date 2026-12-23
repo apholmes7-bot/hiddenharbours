@@ -27,17 +27,17 @@
     "snow": {
      "file": "buildings/boatGear_snow.png",
      "w": 404,
-     "h": 365,
+     "h": 364,
      "pivotPx": [
       202,
       266
      ],
      "pivotUnity": [
       0.5,
-      0.271
+      0.269
      ],
-     "bytes": 589840,
-     "rgbaSha256": "41a444deb920020dee2710738957d4700e28c3122408cf0b2b0752058511a4c9"
+     "bytes": 588224,
+     "rgbaSha256": "110b6034c0bd6425f83ea4518a11cbe6360942d8dd9be0ba650a4b18f0112079"
     },
     "night": {
      "file": "buildings/boatGear_night.png",
@@ -953,7 +953,7 @@
       0.395
      ],
      "bytes": 5093300,
-     "rgbaSha256": "131fbdcbcc2bd4bd81315db5c5a6ef2a21e001f33c2278009d1a67ae430e16ef"
+     "rgbaSha256": "c77cf3aa6b0bd63e341881c7b7e664f6a01b727e5bc8b782dce65af23aaf753b"
     },
     "night": {
      "file": "buildings/fishPlant_night.png",
@@ -1233,7 +1233,7 @@
       0.321
      ],
      "bytes": 1312360,
-     "rgbaSha256": "db8b5afe7a0a2d975c65c546e70f84b88d46c19312adbf3866affe595e2ac811"
+     "rgbaSha256": "122b4e2825fc344b5995af7217bdc30630ac9f728f6104880fbb9c45c2133dd2"
     },
     "night": {
      "file": "buildings/fishingGear_night.png",
@@ -1431,7 +1431,7 @@
       0.384
      ],
      "bytes": 841432,
-     "rgbaSha256": "2ef00c24155550ea8c92e086c6f72a1043f508ee7f647f82f0b3fcbeb0e761de"
+     "rgbaSha256": "649dee6507112c30d6a918717ee1912ceb77a89b1caa855f3769a92874dddbfe"
     },
     "night": {
      "file": "buildings/gymHall_night.png",
@@ -1566,7 +1566,7 @@
       0.407
      ],
      "bytes": 1329336,
-     "rgbaSha256": "ce8ea1df46e9a1cf60b878a3c29efa8287653cfe334c317bc451a294ded63b89"
+     "rgbaSha256": "1114225ef37c8b7384512af99257061c4700ab691062a299262421f02923d694"
     },
     "night": {
      "file": "buildings/industrialShed_night.png",
@@ -1725,7 +1725,7 @@
       0.384
      ],
      "bytes": 816960,
-     "rgbaSha256": "4ce5d135ff4724bc8c0cbb178d24d2a0d0365e8c6d3996ae3d55cb54da576cc1"
+     "rgbaSha256": "439e890090e8c66cece75738162d7ed5848772143e5b2cefc92a32c2d5d2246e"
     },
     "night": {
      "file": "buildings/vehicleDealer_night.png",
@@ -7247,7 +7247,7 @@
   "buildings": {
    "boatGear": {
     "day": 683928,
-    "overlays": 762060,
+    "overlays": 760444,
     "replacesDay": 683928
    },
    "campPool": {
@@ -7306,7 +7306,7 @@
     "replacesDay": 869804
    }
   },
-  "addedBytes": 24871204,
+  "addedBytes": 24869588,
   "groupsBytes": 1259872,
   "groundBytes": 2096808,
   "camperRoofsBytes": 431724
