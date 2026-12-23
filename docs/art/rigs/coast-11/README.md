@@ -12,7 +12,8 @@ node bakeCoast11.js <outDir>   every picture the game would import
 | file | what |
 | --- | --- |
 | `coastRig11.js` | the loader. Global `CoastRig11` |
-| `stone11.js` | part 1, the faces: red-brown, tan, soil |
+| `stone11.js` | part 1, the rock faces: red-brown and tan |
+| `soil11.js` | part 1, the soil face |
 | `lip11.js`, `LipSeasons.json` | part 2, the grass edge and its four seasons |
 | `block11.js` | one loose block, shared by rubble, rockfall and talus |
 | `joins11.js` | part 3, the pieces that hide joins |

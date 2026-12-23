@@ -26,7 +26,7 @@
     'rock-px-kit/bake/pxKit.js', 'rock-px-kit/bake/pxKit2.js', 'rock-px-kit/bake/pxRockIso2.js',
     'terrain/pass9/lib/weatherSky.js', 'terrain/pass9/lib/terrainLight4.js', 'terrain/pass9/lib/pxKit8.js',
     'terrain/pass9/terrainLight5.js', 'terrain/pass9/terrainLight6.js'];
-  C.PARTS = ['stone11.js', 'block11.js', 'lip11.js', 'joins11.js', 'floor11.js', 'rocks11.js'];
+  C.PARTS = ['stone11.js', 'block11.js', 'soil11.js', 'lip11.js', 'joins11.js', 'floor11.js', 'rocks11.js'];
 
   if (typeof module === 'object' && module.exports) {
     const fs = require('fs'), path = require('path'), vm = require('vm');

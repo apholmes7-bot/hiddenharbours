@@ -59,7 +59,8 @@ const PARTS = {
       const { f, im } = newFace(k, a, s), t = faceTests(measure(im, true), k), who = `${k} ${a} ${s}`;
       for (const [n, [ok, v]] of Object.entries(t)) { if (!ok) say(false, 'faces', `${n}: ${who} ${v}`); (worst[n] = worst[n] || []).push(parseFloat(v)); }
       for (const [r, n] of [[false, 'left to right'], [true, 'top to bottom']]) { const q = seam(im, r); if (!q.ok) say(false, 'seams', `${who} ${n}: ${f2(q.edge)} against ${f2(q.most)} inside`); }
-      const pl = f.b.tile.coast11.pl; for (const x of [0, pl.n - 1]) { const r = bedRows(pl, x); beds.push(r); const e = Math.max(...r.map((y, i) => Math.abs(y - main[i]))); if (e > 1) say(false, 'beds carry through', `${who} column ${x}: ${r} against ${main}`); }
+      const pl = f.b.tile.coast11.pl;
+      for (const x of [0, pl.n - 1]) { const r = bedRows(pl, x); beds.push(r); const e = Math.max(...r.map((y, i) => Math.abs(y - main[i]))); if (e > 1) say(false, 'beds carry through', `${who} column ${x}: ${r} against ${main}`); }
     }
     for (const [n, v] of Object.entries(worst)) say(true, 'faces', `${arg || 'all'}: ${n}: ${v.length} faces, ${Math.min(...v)} to ${Math.max(...v)}`);
     say(true, 'beds carry through', `${arg || 'all'}: ${beds.length} edges, main beds at rows ${main.join(', ')}, all within 1 px`); say(true, 'seams', `${arg || 'all'} faces wrap both ways`);

@@ -42,7 +42,7 @@
   const SKINS = {
     red: { rock: 'sandstone', tier: .25, seed: 31, lo: -1, hi: 1, crown: 1, lit: 4 },
     tan: { rock: 'sandstone', tier: -.9, seed: 69, lo: -2, hi: -1, crown: -1, lit: 3 },
-    soil: { rock: 'till', tier: 0, seed: 97, lo: -1, hi: 1, crown: 1, lit: 4 },
+    soil: { rock: 'till', tier: .1, seed: 97, lo: -1, hi: 1, crown: 1, lit: 4 },
   };
   const DEFAULTS = { skin: 'red', slab: .22, tall: 2, reach: .62, crack: .5, half: .62, loose: 3, mass: 3.1, seed: 1100 };
   const ASP = ['W', 'SW', 'S', 'SE', 'E'];
@@ -310,18 +310,22 @@
       for (let x = 5; x < w + 4; x++) put(wy(foot) * n + wx(x0 + x), UNDER, tier - 1, 1, .05, .3, .34, under.depth);
       got++;
     }
-    /* no crumbs: a patch of tone smaller than nine pixels takes the look of the largest thing it touches */
-    const key = (i) => (tr[i] + 4) * 8 + bd[i], seen = new Uint8Array(N), all = [];
+    crumbs({ n, m, tr, bd, ac, nx, ny, cv, ht, kind, wx, wy });
+    return { tr, bd, ac, nx, ny, cv, ht, kind };
+  }
+
+  /* no crumbs: a patch of tone smaller than nine pixels takes the look of the largest thing it touches */
+  function crumbs({ n, m, tr, bd, ac, nx, ny, cv, ht, kind, wx, wy }) {
+    const N = n * m, key = (i) => ac[i] * 64 + (tr[i] + 4) * 8 + bd[i], seen = new Uint8Array(N), all = [];
     for (let i0 = 0; i0 < N; i0++) {
       if (seen[i0]) continue; const c = [i0], k0 = key(i0), nb = new Map(); seen[i0] = 1;
       for (let q = 0; q < c.length; q++) { const i = c[q], x = i % n, y = FL(i / n); for (const j of [y * n + wx(x + 1), y * n + wx(x - 1), wy(y + 1) * n + x, wy(y - 1) * n + x]) { if (key(j) === k0) { if (!seen[j]) { seen[j] = 1; c.push(j); } } else { const e = nb.get(key(j)); if (e) e[0]++; else nb.set(key(j), [1, j]); } } }
       if (c.length < 9) all.push([c, nb]);
     }
-    for (const [c, nb] of all) { let best = null; for (const e of nb.values()) if (!best || e[0] > best[0]) best = e; if (!best) continue; const j = best[1]; for (const i of c) { tr[i] = tr[j]; bd[i] = bd[j]; nx[i] = nx[j]; ny[i] = ny[j]; cv[i] = cv[j]; ht[i] = ht[j]; kind[i] = kind[j]; } }
-    return { tr, bd, ac, nx, ny, cv, ht, kind };
+    for (const [c, nb] of all) { let best = null; for (const e of nb.values()) if (!best || e[0] > best[0]) best = e; if (!best) continue; const j = best[1]; for (const i of c) { tr[i] = tr[j]; bd[i] = bd[j]; nx[i] = nx[j]; ny[i] = ny[j]; cv[i] = cv[j]; ht[i] = ht[j]; kind[i] = kind[j]; ac[i] = ac[j]; } }
   }
 
-  C.STONE = { BEDS, SKINS, DEFAULTS, ASP, bedLines, planes, makePlan, toneFace, jag, KIND: { TOP, UNDER, SIDE, EDGE, CRACK, HALF, LOOSE }, PLANE: { SLOT, FRONT, LEFT, RIGHT } };
+  C.STONE = { BEDS, SKINS, DEFAULTS, ASP, bedLines, planes, makePlan, toneFace, crumbs, jag, KIND: { TOP, UNDER, SIDE, EDGE, CRACK, HALF, LOOSE }, PLANE: { SLOT, FRONT, LEFT, RIGHT } };
 
   /* ----------------------------------------------------------------------------------------- the painter */
   function painter(opts) {
@@ -330,8 +334,9 @@
     return function paintCoast11(c) {
       const { t, n, m, R, pal } = c, aspect = Object.keys(PF.ASPECT).find(k => PF.ASPECT[k] === c.A) || 'S';
       const mf = PF.formField(R, n, m).mb;
-      const pl = makePlan({ n, m, aspect, skin: o.skin, seed: o.seed, slab: o.slab, tall: o.tall, reach: o.reach, form: (x, y) => mf[y * n + x] });
-      const f = toneFace(pl, { crack: o.crack, half: o.half, loose: o.loose, mass: o.mass, ledge: 1 + PF.SL.tf * .9 });
+      const soil = SKINS[o.skin].rock === 'till';
+      const pl = soil ? C.SOIL.soilPlan({ n, m, aspect, seed: o.seed, slab: o.slab, tall: o.tall, reach: o.reach, form: (x, y) => mf[y * n + x] }) : makePlan({ n, m, aspect, skin: o.skin, seed: o.seed, slab: o.slab, tall: o.tall, reach: o.reach, form: (x, y) => mf[y * n + x] });
+      const f = soil ? C.SOIL.soilFace(pl, { mass: o.mass }) : toneFace(pl, { crack: o.crack, half: o.half, loose: o.loose, mass: o.mass, ledge: 1 + PF.SL.tf * .9 });
       const ACC = [pal.rock, pal.silt, pal.moss, pal.dust, pal.peb, pal.turf, pal.grit];
       for (let i = 0; i < n * m; i++) t.set(i % n, FL(i / n), ACC[f.ac[i]], f.bd[i], f.ht[i], 1);
       t.coast11 = { f, pl, pal: new Uint8Array(t.pal), band: new Int8Array(t.band), h: new Float32Array(t.h) };
@@ -351,7 +356,7 @@
     const id = pl.pl.id, nb = pl.pl.blocks.length, sum = new Float32Array(nb), cnt = new Float32Array(nb);
     for (let i = 0; i < N; i++) { sum[id[i]] += b.shd[i] > .45 ? 1 : 0; cnt[id[i]]++; }
     for (let i = 0; i < N; i++) {
-      b.tierU[i] = f.tr[i];
+      b.tierU[i] = f.ac[i] ? 0 : f.tr[i];
       const sh = cnt[id[i]] && sum[id[i]] / cnt[id[i]] > .5 ? .6 : 0; b.shd[i] = sh;
       b.tierA[i] = clamp(f.tr[i] + b.A.shift - (sh ? 1 : 0), -3, 2);
       const L = Math.hypot(f.nx[i], f.ny[i], 1), q = 1 / L;
