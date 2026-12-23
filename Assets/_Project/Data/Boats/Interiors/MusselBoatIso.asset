@@ -1,0 +1,219 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e72940bfdac646969b26b2e0ba3cb020, type: 3}
+  m_Name: MusselBoatIso
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.BoatInteriorDef
+  Id: interior.mussel_boat_iso
+  FitsHulls:
+  - MusselBoatIso
+  SourceSidecar: docs/art/rigs/gameplay/musselBoatIsoRig.mussel_boat.walk.json
+  SourceInteriorRig: docs/art/rigs/musselBoatIsoRig.js
+  SourceHullRig: docs/art/rigs/musselBoatIsoRig.js
+  InteriorRigSha256: 1d0ff10b950add8ee4581bfc764ebbd51a5210dc66b87e4419b92e7807111209
+  HullRigSha256: 1d0ff10b950add8ee4581bfc764ebbd51a5210dc66b87e4419b92e7807111209
+  PixelsPerMetre: 32
+  CellPixels: {x: 380, y: 300}
+  PivotPixels: {x: 190, y: 180}
+  FootprintOutline:
+  - {x: -0.82, y: 1.23}
+  - {x: 0.100000024, y: 1.23}
+  - {x: 0.1, y: 1.87}
+  - {x: -0.13, y: 1.87}
+  - {x: -0.13, y: 2.47}
+  - {x: -0.32, y: 2.47}
+  - {x: -0.32, y: 1.47}
+  - {x: -0.82, y: 1.47}
+  Levels:
+  - Id: wheelhouse
+    SoleZMeters: 0.8
+    Outline:
+    - {x: -0.82, y: 1.23}
+    - {x: 0.100000024, y: 1.23}
+    - {x: 0.1, y: 1.87}
+    - {x: -0.13, y: 1.87}
+    - {x: -0.13, y: 2.47}
+    - {x: -0.32, y: 2.47}
+    - {x: -0.32, y: 1.47}
+    - {x: -0.82, y: 1.47}
+    Obstructions: []
+  Door:
+    EntryLanding:
+      OpeningStart: {x: 0, y: 0}
+      OpeningEnd: {x: 0, y: 0}
+      UpperPlateau: []
+      HeightMetres: 0
+      RouteId: 
+    OpeningMode: 0
+    OpeningReason: 
+    Id: wheelhouse_door
+    Side: aft
+    ClearWidthMeters: 0.7
+    ClearHeightMeters: 1.98
+    PullConeDegrees: 30
+    PullReachClearWidths: 1
+    CrossingConeDegrees: 60
+    CrossingSettleSeconds: 0.16
+    ThresholdPoint: {x: -0.57, y: 0.95, z: 0.8}
+    Mechanism: 1
+    KeepClear:
+    - {x: -0.92, y: 0.95}
+    - {x: -0.22, y: 0.95}
+    - {x: -0.268, y: 0.696}
+    - {x: -0.404, y: 0.477}
+    - {x: -0.61, y: 0.322}
+    - {x: -0.859, y: 0.253}
+    - {x: -1.116, y: 0.278}
+    - {x: -1.346, y: 0.395}
+    - {x: -1.518, y: 0.587}
+    - {x: -1.609, y: 0.828}
+    CueFrames: 0
+    CueMillisecondsPerFrame: 0
+    CueReversedOnExit: 1
+  AdditionalDoors: []
+  InternalPassages: []
+  Anchors:
+  - Id: helm
+    Action: helm
+    ReachPoint: {x: 0.05, y: 1.7, z: 0.8}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: wheelhouse_door
+    Action: open_close
+    ReachPoint: {x: -0.57, y: 0.4, z: 0.8}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: boom
+    Action: boom
+    ReachPoint: {x: 1.15, y: -0.55, z: 0.8}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: working_rail
+    Action: haul_backbone
+    ReachPoint: {x: 1.7, y: -1.025, z: 0.8}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: declumper
+    Action: strip_socks
+    ReachPoint: {x: 0.9, y: -0.95, z: 0.8}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: grader
+    Action: grade_bag
+    ReachPoint: {x: 0.85, y: -3.6, z: 0.8}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: totes
+    Action: stow
+    ReachPoint: {x: -0.95, y: -2.16, z: 0.8}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: hose
+    Action: wash_down
+    ReachPoint: {x: 0.55, y: 0.55, z: 0.8}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: anchor
+    Action: anchor
+    ReachPoint: {x: 0, y: 3.75, z: 1.45}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: locker
+    Action: storage
+    ReachPoint: {x: -0.58, y: 3.35, z: 1.45}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: seat_bench
+    Action: enter_ride
+    ReachPoint: {x: -0.31, y: 2.1, z: 0.8}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  Routes: []
+  FloorToleranceMetres: 0.1
+  RouteEndReachMetres: 0.3
+  RidesHullRock: 1
