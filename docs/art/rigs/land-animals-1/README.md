@@ -34,7 +34,7 @@ After a change to a rig: vectors, bake, checks, in that order.
 
 | | Length on its sheet, side on | States (columns) | Its moment |
 |---|---|---|---|
-| Red fox | 31 px with brush | 12 (54) | the pounce: `listen`, then `pounce` |
+| Red fox, and one silver | 31 px with brush | 12 (54) | the pounce: `listen`, then `pounce` |
 | Snowshoe hare, brown and white | 15 to 16 px | 12 (43) | sitting up, ears high: `rise`, `upright` |
 | Raccoon | 27 px | 13 (54) | paws in the bin: `climb`, `look`, `reach` |
 | Beaver | 32 px | 11 on land (42), 6 in water (29) | dragging a branch to the lodge: `drag`, `haul` |
@@ -90,10 +90,16 @@ it, the host should walk it to the cover `coverFor` gives, and only then stop dr
 - The howl is 3 seconds with 8 frames of 375 ms, so it is the slowest clip of all.
 - The fox stays in its own fields at Nine Mile Creek, 45 m or more from every way of the coyote.
 
+## The silver fox
+
+One fox, the one in the fields of Nine Mile Creek, wears a silver coat (`coat` in its place file; `schedule` returns it). Same frames,
+same habits, same species. Its back is drawn lighter than life, so that it still shows on dark ground.
+
 ## What still reads wrong
 
 - Due south the hare's ears lie over its back: it reads by the black tips, less by its outline.
 - Due north the legs of raccoon and beaver are only a foot at each side.
 - A leg crossing at an odd angle is drawn in the nearest of eight headings, as for the hens, so the feet drift sideways a little.
 - The fox in mid-pounce hangs well above its pivot. Without the game's shadow on the ground it looks like flying.
+- The silver fox is faint on dark grass at night: mostly its white brush tip shows. By day, at dusk and on snow it is clear.
 - The swimming beaver's wake is part of its frames: it ends with the cell.

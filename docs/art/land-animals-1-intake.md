@@ -5,6 +5,13 @@ reading main at `e8646a78`, and no game test was run.
 
 **Each animal stands alone.** Take the fox and the hare first; they are the ones the first week on St Peters needs.
 
+## Decided by the director, 2026-12-23
+
+1. **A beaver dam may raise the river pool later,** as its own piece of work. Not in this kit; nothing here waits for it.
+2. **The coyote comes every third night, and now and then in between,** as `habits/coyote.json` has it.
+3. **A photo request shall be able to ask for a moment by name.** See "The camera", point 4: that is game-side work.
+4. **One fox is silver,** the one at Nine Mile Creek. It is drawn and placed.
+
 ## Sheets
 
 Rows are headings, clockwise from north; columns are in the contract beside each sheet. 32 px to the metre, point filter, no mip maps.
@@ -13,6 +20,7 @@ No sheet carries a ground shadow: the game casts it.
 | Sheet | Cell, pivot from top left | Columns | Size |
 |---|---|---|---|
 | `RedFox` | 64, (32,46) | 54 | 3456 x 512 |
+| `RedFox_silver`: a **second sheet**, same frames, for the one fox at Nine Mile Creek | 64, (32,46) | 54 | 3456 x 512 |
 | `SnowshoeHare` | 48, (24,35) | 43 | 2064 x 384 |
 | `SnowshoeHare_winter`: a **second sheet**, same frames, for Hard Winter | 48, (24,35) | 43 | 2064 x 384 |
 | `Raccoon` | 64, (32,46) | 54 | 3456 x 512 |
@@ -21,6 +29,7 @@ No sheet carries a ground shadow: the game casts it.
 | `Coyote` | 64, (32,46) | 51 | 3264 x 512 |
 
 - The white coat is a sheet, **not a tint** (`Coats` on the seal's asset will not do). `schedule` says which with `coat`.
+- The silver fox is the same species id as the red one. `schedule` answers `coat: "silver"` for its place.
 - `drag` moves tail first: its position goes against its heading (`backward` in the contract).
 - `pounce` and `climb` carry `travel`: how far the pivot moves, and between which frames. `schedule` already does it.
 - On a bin the pivot is the surface under the raccoon's feet. `perch` in the place file gives point and height; add the height (times
@@ -47,7 +56,7 @@ Alert, running or climbing is Sliding, swimming is Swimming, going under is Divi
    - `SaveMigration` turns any number above Diving into Diving: an old limit there would spoil new photographs.
 4. **The moments.** `PhotoRequestDef` asks for a kind and a count. It cannot ask for a place, an hour or an act. "The pounce" needs the
    name of the moment (`schedule` returns it) carried from the sighting into the photograph's row and matched by the request. It is
-   one new field on each. We suggest a string id such as `moment.fox_pounce`, not a pose.
+   one new field on each. This is decided; the form is yours. We suggest a string id such as `moment.fox_pounce`, not a pose.
 
 ## The habits
 

@@ -4,6 +4,7 @@
  "region": "nine_mile_creek",
  "species": "wildlife.red_fox",
  "home": "The fields east of the coyote's",
+ "coat": "silver",
  "den": {
   "node": "den",
   "heading": 4,

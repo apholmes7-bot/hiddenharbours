@@ -6,7 +6,7 @@ const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 /* [file, rig, states (null = all), note] */
 function list() {
   const o = [], add = (file, rig, id, states, note) => { if (rig) o.push({ file, rig, id, states, note }); }, B = A.beaver;
-  add('RedFox', A.fox, 'wildlife.red_fox', null); add('SnowshoeHare', A.hare, 'wildlife.snowshoe_hare', null); if (A.hare) add('SnowshoeHare_winter', Object.assign({}, globalThis.SnowshoeHareWinterIso, { file: A.hare.file, global: 'SnowshoeHareWinterIso' }), 'wildlife.snowshoe_hare', null, 'The same frames in the white coat, for Hard Winter. A second sheet, not a tint.');
+  add('RedFox', A.fox, 'wildlife.red_fox', null); add('RedFox_silver', Object.assign({}, globalThis.SilverFoxIso, { file: A.fox.file, global: 'SilverFoxIso' }), 'wildlife.red_fox', null, 'The same frames in the silver coat. One fox wears it, the one in the fields of Nine Mile Creek. A second sheet, not a tint.'); add('SnowshoeHare', A.hare, 'wildlife.snowshoe_hare', null); if (A.hare) add('SnowshoeHare_winter', Object.assign({}, globalThis.SnowshoeHareWinterIso, { file: A.hare.file, global: 'SnowshoeHareWinterIso' }), 'wildlife.snowshoe_hare', null, 'The same frames in the white coat, for Hard Winter. A second sheet, not a tint.');
   if (A.raccoon && A.raccoon.MOTION) add('Raccoon', A.raccoon, 'wildlife.raccoon', null);
   if (B && B.MOTION) { add('Beaver', B, 'wildlife.beaver', B.AORDER.filter(a => !B.MOTION[a].water)); add('Beaver_water', B, 'wildlife.beaver', B.AORDER.filter(a => B.MOTION[a].water), 'The swimming states. Baked wet: what is under the water line is tinted and half clear.'); }
   if (A.coyote && A.coyote.MOTION) add('Coyote', A.coyote, 'wildlife.coyote', null); return o;

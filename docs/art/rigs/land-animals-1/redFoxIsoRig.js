@@ -8,6 +8,13 @@
     sock: ['#241a18', '#30241f', '#3d2f29', '#4b3b33', '#5b493f'],
     dark: ['#1e1614', '#241a18', '#2b201d', '#352825', '#40312c'],
   };
+  MATS.tip = MATS.cream;
+  /* the silver fox: the same animal in a black coat frosted grey.  Lighter than life in the back, so that it still shows at night.
+     Face and breast are dark; only the tip of the brush stays white. */
+  const SILVER = {
+    coat: ['#26282d', '#363a41', '#4b5059', '#676d77', '#8a909a'], cream: ['#3a3e45', '#4f545c', '#686e77', '#828892', '#9ca2ab'], tip: ['#8d9298', '#aeb3b7', '#cdd1d3', '#e2e5e5', '#f3f4f2'],
+    sock: ['#17181b', '#1e2023', '#27292d', '#313439', '#3d4046'], dark: ['#121316', '#17181b', '#1e2023', '#27292d', '#313439'],
+  };
   const BODY = { label: 'Red fox', length_m: 0.80, total_m: 1.05, height_m: 0.38, side_px: [26, 34], mass_kg: 5, width_m: 0.17,
     sh: [0.125, 0.330], hip: [-0.215, 0.332], chest: 0.086, waist: 0.070, haunch: 0.080, wide: 0.92, arch: 0.002, breast: [0.045, 0.066], rump: [0.05, 0.055],
     neckAt: [0.03, 0.025], neck: 0.125, neckR: [0.068, 0.054], headR: 0.064, headW: 1.16, skull: [0.45, 0.80], muz: [0.150, 0.034, 0.018, 0.30], nose: 0.017, cheek: [0.048, 0.010, -0.024, 0.036],
@@ -22,7 +29,7 @@
     muzzle: (h) => h.z < -0.010 || Math.abs(h.x) > 0.015 ? 'cream' : 'coat',
     ear: (e) => e.front ? (e.t > 0.72 ? 'dark' : 'cream') : (e.t > 0.18 ? 'dark' : 'coat'),
     fore: (k) => k === 0 ? 'coat' : k === 1 ? (h) => h.t > 0.12 ? 'sock' : 'coat' : 'sock', hind: (k) => k < 1 ? 'coat' : k === 1 ? (h) => h.t > 0.62 ? 'sock' : 'coat' : 'sock',
-    tail: (t) => t > 0.70 ? 'cream' : 'coat' };
+    tail: (t) => t > 0.70 ? 'tip' : 'coat' };
   const D = { W: 64, H: 64, pivot: [32, 46], BODY, MATS, matOf, EYE: '#140f0e' };
   // ---- states ------------------------------------------------------------------------------------------------------
   D.ANIMS = { stand: { n: 2, ms: 640 }, walk: { n: 8, ms: 90 }, trot: { n: 8, ms: 60 }, run: { n: 6, ms: 50 }, alert: { n: 2, ms: 520 }, sitdown: { n: 2, ms: 130 }, sit: { n: 2, ms: 700 },
@@ -75,5 +82,7 @@
   };
   MATS.grass = ['#3d5a2b', '#4d7035', '#618743', '#7a9f55', '#94b56d'];
   D.extra = (q, p) => { if (!p.grass) return; const m = q.A.mouth, c = root.AnimalPainter.cone; for (const s of [-1, 1]) q.Q.push(c(m, Q.add(m, [s * 0.055, 0.010, -0.030 + 0.012 * s]), 0.014, 0.009, 'grass', { thin: 1, db: 0.03 })); };
+  SILVER.grass = MATS.grass;
   root.RedFoxIso = Q.animal(D);
+  root.SilverFoxIso = Q.animal(Object.assign({}, D, { MATS: SILVER, coat: 'silver', EYE: '#d9a13c' }));
 })(globalThis);

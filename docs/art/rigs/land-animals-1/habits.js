@@ -59,7 +59,7 @@ function actsOf(cx, k, plan, room) {
 function schedule(kit, seed, speciesId, placeId, slotId, time, tide, weather) {
   const H = kit.species[speciesId], P = kit.places[placeId], M = kit.motion[speciesId], sh = hashId(speciesId), ph = hashId(placeId), id = mix((sh ^ hashId(slotId)) >>> 0), slot = Math.max(0, P.slots.indexOf(slotId));
   const cx = { H, P, M, slot, total: time.totalSeconds, flow: time.flowSeconds, day: time.dayIndex, season: time.season, u: (b, s) => unit(seed, ph, id, b, s), shared: (b, s) => unit(seed, ph, sh, b, s) }; cx.phase = cx.u(0, SALT.phase) * H.beatSeconds;
-  const B = H.beatSeconds, k = Math.floor((cx.flow - cx.phase) / B), t = cx.flow - cx.phase - k * B, plan = planOf(cx, k), before = planOf(cx, k - 1), coat = H.winterCoat && plan.season === 3 ? 'winter' : 'summer', w = weather || {}, T = H.staysHome;
+  const B = H.beatSeconds, k = Math.floor((cx.flow - cx.phase) / B), t = cx.flow - cx.phase - k * B, plan = planOf(cx, k), before = planOf(cx, k - 1), coat = P.coat || (H.winterCoat && plan.season === 3 ? 'winter' : 'summer'), w = weather || {}, T = H.staysHome;
   const den = P.nodes[P.den.node], away = { present: false, x: den[0], y: den[1], heading: P.den.heading, state: H.idle, frame: 0, moment: null, coat };
   // now, not at the beat's start: a gale or the tide sends it in.  The host walks it to cover (README, "When it is called home")
   if ((w.wind || 0) >= T.wind || (w.sea01 || 0) >= T.sea01 || (w.rain || 0) >= T.rain || (w.snow || 0) >= T.snow || (w.visibility != null && w.visibility < T.visibility)) return away;
