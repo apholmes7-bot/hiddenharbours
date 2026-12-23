@@ -62,60 +62,60 @@
   {
    "id": "keyscene.rpt_wharf",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
-   "sha256Lf": "e4afbc169838b5e63b937310fb58fa0278bdb981b03936bd59936262e3fc54eb",
+   "sha256Lf": "389f7aff0bba3c8a2b73c12331e2e5d7a2cef497e9b774ca7718263a8adf58d3",
    "placed": false,
    "rows": 53
   },
   {
    "id": "keyscene.rpt_harbour_works",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
-   "sha256Lf": "a45da7bca2fa5c55591ad7ab2a62892ebf70d29a5ab7a6e6615e419595dd7b83",
+   "sha256Lf": "4bfa1ae7e5d7e292cb7e4411a15872567fd7a025242f909ce6fb471689c40786",
    "placed": false,
    "rows": 28
   },
   {
    "id": "keyscene.rpt_fish_landing",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
-   "sha256Lf": "c20f3fe7fe07399848b715db982ec60b3a721d1ffaf38fd066ef20719c0823f2",
+   "sha256Lf": "114402e0b7f80bf0f58343ad508040a8073c73148dcd49e31a2207c20722d067",
    "placed": false,
-   "rows": 14
+   "rows": 15
   }
  ],
  "recordsRead": [
   {
    "id": "keyscene.rpt_wharf",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
-   "sha256Lf": "e4afbc169838b5e63b937310fb58fa0278bdb981b03936bd59936262e3fc54eb"
+   "sha256Lf": "389f7aff0bba3c8a2b73c12331e2e5d7a2cef497e9b774ca7718263a8adf58d3"
   },
   {
    "id": "keyscene.rpt_harbour_works",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
-   "sha256Lf": "a45da7bca2fa5c55591ad7ab2a62892ebf70d29a5ab7a6e6615e419595dd7b83"
+   "sha256Lf": "4bfa1ae7e5d7e292cb7e4411a15872567fd7a025242f909ce6fb471689c40786"
   },
   {
    "id": "keyscene.rpt_fish_landing",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
-   "sha256Lf": "c20f3fe7fe07399848b715db982ec60b3a721d1ffaf38fd066ef20719c0823f2"
+   "sha256Lf": "114402e0b7f80bf0f58343ad508040a8073c73148dcd49e31a2207c20722d067"
   },
   {
    "id": "keyscene.rpt_beached_trawler",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_beached_trawler.asset",
-   "sha256Lf": "bde0b405ef9fe7d97066d83daea022c0360162900469984b54dff698d665cc84"
+   "sha256Lf": "6a3ec973c64be6ab951b5a05ccd163cc0e3e43317efee60476ece24faf62c1d7"
   },
   {
    "id": "keyscene.rpt_cove_marsh",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_cove_marsh.asset",
-   "sha256Lf": "ab66e40974e582de4c1187309a08ddc32ae81cfe57e280a492e2ebc9c50760a7"
+   "sha256Lf": "1cee95826030babaa8a5bf38cfd6c346d59892de732b82490e9af532f686bcfb"
   },
   {
    "id": "keyscene.rpt_road_in",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_road_in.asset",
-   "sha256Lf": "abe856a4df262fef622abc6298c39c9f3447c8de83e5719bb44a085e2d1a93a3"
+   "sha256Lf": "65d9a973264dc83d45439ffe84fd9e7d60a2775e397cf5b9e45f161d735718ba"
   },
   {
    "id": "keyscene.rpt_point_ledges",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_point_ledges.asset",
-   "sha256Lf": "3c92cc5fc4e34f217eeb6045c6f83e9a303ab2abbbe92bdb3e5ff44c3d86d2cf"
+   "sha256Lf": "97093fb1f620bddcf4894fb7ba94db9f8c653d50d2e7db6b8930b6e89696ef82"
   }
  ],
  "sprites": [
@@ -999,8 +999,8 @@
    ],
    "night": null,
    "sidecar": "gameplay/RptHarbour_gearBench.gameplay.json",
-   "rows": 2,
-   "places": 2,
+   "rows": 3,
+   "places": 3,
    "opaque": 1277
   },
   {
@@ -3317,10 +3317,10 @@
    "scene": "keyscene.rpt_harbour_works",
    "sprite": "RptHarbour_yardCribbing",
    "at": [
-    -97.4,
-    -82.6
+    -93.2,
+    -74.4
    ],
-   "z": 3.988,
+   "z": 3.676,
    "dir": 4,
    "turnDeg": 0,
    "standsOn": "ground",
@@ -3413,8 +3413,8 @@
    "scene": "keyscene.rpt_harbour_works",
    "sprite": "RptHarbour_yardMud",
    "at": [
-    -106.6,
-    -89.6
+    -104.8,
+    -89.2
    ],
    "z": 4,
    "dir": 4,
@@ -3478,9 +3478,9 @@
    "sprite": "RptHarbour_yardTracks",
    "at": [
     -107.4,
-    -78.9
+    -77.9
    ],
-   "z": 4,
+   "z": 4.05,
    "dir": 4,
    "turnDeg": 0,
    "standsOn": "ground",
@@ -3494,9 +3494,9 @@
    "sprite": "RptHarbour_yardTracks",
    "at": [
     -103.2,
-    -78.4
+    -77.7
    ],
-   "z": 4,
+   "z": 4.05,
    "dir": 4,
    "turnDeg": 0,
    "standsOn": "ground",
@@ -3510,7 +3510,7 @@
    "sprite": "RptHarbour_yardTracks",
    "at": [
     -111.6,
-    -79.2
+    -78
    ],
    "z": 4,
    "dir": 4,
@@ -3526,7 +3526,7 @@
    "sprite": "RptHarbour_yardTracks",
    "at": [
     -99,
-    -77.4
+    -77.5
    ],
    "z": 4,
    "dir": 4,
@@ -3569,6 +3569,22 @@
    "nightLit": false
   },
   {
+   "id": "prop.rpt_gear_bench_3",
+   "scene": "keyscene.rpt_fish_landing",
+   "sprite": "RptHarbour_gearBench",
+   "at": [
+    -122.1,
+    -76.3
+   ],
+   "z": 4.05,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.193,
+   "nightLit": false
+  },
+  {
    "id": "prop.rpt_gear_cart_2",
    "scene": "keyscene.rpt_fish_landing",
    "sprite": "RptHarbour_gearCart",
@@ -3589,10 +3605,10 @@
    "scene": "keyscene.rpt_fish_landing",
    "sprite": "RptHarbour_yardMud",
    "at": [
-    -118.2,
-    -85.6
+    -123.6,
+    -79.4
    ],
-   "z": 4.036,
+   "z": 4.02,
    "dir": 4,
    "turnDeg": 0,
    "standsOn": "ground",
@@ -4292,7 +4308,7 @@
   "RptHarbour_gearSalt.gameplay.json": "a4f2cccd38541a179be1c6f2b9d83565ba817d09f87d812b125e609781208f70",
   "RptHarbour_gearHose.gameplay.json": "8b0bdfc3ada3edfce529f4269f99a047ebbdf4c9399bff584bb0fcfaf1f3500a",
   "RptHarbour_gearPallets.gameplay.json": "cf4b3f4767c7eb9c48881c4edac06dd6972f56ff1d1114f5ed5e601bbcaa3566",
-  "RptHarbour_gearBench.gameplay.json": "40532c0b7cc850dbe2b497b07d7b0a00cec7abed56be042ef9bcab75ae2516ac",
+  "RptHarbour_gearBench.gameplay.json": "7e18f8140fa4ea0ecedb14330a2a2a5468dab7e89f85503e1ae875315068748c",
   "RptHarbour_gearRing.gameplay.json": "07f87427b5b0e0fc523610b81054d944cfde71f702e9f237fa9b6d9c9c8cef8a",
   "RptHarbour_gearBobbins.gameplay.json": "f988f3083d91ffcce615dc26e7f69180700f9831821186b1cc415a18780b5982",
   "RptHarbour_gearCart.gameplay.json": "46bddfb57bc6107433f0677fa9a9e75b4108e5c96617971b2f76a222a7c410a8",

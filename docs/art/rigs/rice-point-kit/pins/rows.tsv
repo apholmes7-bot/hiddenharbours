@@ -57,6 +57,7 @@ prop.rpt_yard_tracks_3	keyscene.rpt_harbour_works	RptHarbour_yardTracks
 prop.rpt_yard_tracks_4	keyscene.rpt_harbour_works	RptHarbour_yardTracks
 prop.rpt_gear_boxes_3	keyscene.rpt_fish_landing	RptHarbour_gearBoxes
 prop.rpt_gear_pallets_2	keyscene.rpt_fish_landing	RptHarbour_gearPallets
+prop.rpt_gear_bench_3	keyscene.rpt_fish_landing	RptHarbour_gearBench
 prop.rpt_gear_cart_2	keyscene.rpt_fish_landing	RptHarbour_gearCart
 prop.rpt_yard_mud_3	keyscene.rpt_fish_landing	RptHarbour_yardMud
 ladder.rpt_face_north	keyscene.rpt_wharf	-

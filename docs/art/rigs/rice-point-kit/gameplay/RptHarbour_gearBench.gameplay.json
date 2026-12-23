@@ -8,11 +8,13 @@
  "defType": "SetPieceDef",
  "scenes": [
   "keyscene.rpt_wharf",
-  "keyscene.rpt_harbour_works"
+  "keyscene.rpt_harbour_works",
+  "keyscene.rpt_fish_landing"
  ],
  "ids": [
   "prop.rpt_gear_bench_1",
-  "prop.rpt_gear_bench_2"
+  "prop.rpt_gear_bench_2",
+  "prop.rpt_gear_bench_3"
  ],
  "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
  "sprite": {

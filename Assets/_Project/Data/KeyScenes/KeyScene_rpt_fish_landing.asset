@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_fish_landing
   DisplayName: the fish landing
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48716 bytes, sha256 44c3531644631db170e2eb4bd3c5f5219b3e4a3f2b1b21f71d07beca0527d45a, scene keyscene.rpt_fish_landing
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48994 bytes, sha256 ad16c3fa9e9a48b216bb1c5de1612a0f314aa0a7a5246b5aff3113dda515d361, scene keyscene.rpt_fish_landing
   Placed: 0
   Pieces:
   - Id: structure.rpt_truck_dock
@@ -406,6 +406,40 @@ MonoBehaviour:
       Value: A
     - Key: rpt.groundZ
       Value: 3.652
+  - Id: prop.rpt_gear_bench_3
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearBench
+    State: 
+    At: {x: -122.1, y: -76.3}
+    Z: 4.05
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[2.4,0.8,0.8]'
+    - Key: rpt.note
+      Value: where the crew waits to punch in
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 4.05
   - Id: prop.rpt_gear_cart_2
     Kind: setPiece
     Owner: 
@@ -444,8 +478,8 @@ MonoBehaviour:
     Kit: RptHarbour (rice-point-kit/rptGear.js)
     Piece: yardMud
     State: 
-    At: {x: -118.2, y: -85.6}
-    Z: 4.036
+    At: {x: -123.6, y: -79.4}
+    Z: 4.02
     StandsOn: ground
     MountHost: 
     MountAnchor: 
@@ -469,7 +503,7 @@ MonoBehaviour:
     - Key: rpt.group
       Value: A
     - Key: rpt.groundZ
-      Value: 4.036
+      Value: 4.02
   Lights: []
   RetiredIds: []
   PlacementIds: []

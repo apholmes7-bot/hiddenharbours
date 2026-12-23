@@ -52,7 +52,7 @@
     const W = walls(C, -hw, hw, -hd, hd, 0, eave, { mat: 'rptWhite', tex: RF.WALL.vboard({ seed: 8, age: 1, foot: 0.4 }), gable: ['E', 'W'], ridge, cornerMat: 'rptGreen', t: 0.12,
       holes: { S: [hole(0.12, 0.88, 0.02, 1.98), hole(1.08, 1.62, 1.0, 1.65)] } });
     door(C, W.S, 0.12, 0.88, 0.02, 1.98, { mat: 'rptGreen', frame: 'rptGreen', tex: PLK(4) }); marine(C, W.S, 1.08, 1.62, 1.0, 1.65, { frame: 'rptGreen', dress: 'things', room: 'low', seed: 6 });
-    roof(C, -hw, hw, -hd, hd, eave, ridge, 'e', 'rfAsph', RF.ROOF.tar({ seed: 3, c: 0.36, patches: [{ u0: 0.1, u1: 0.62, v0: 0.1, v1: 0.5 }] }), 0.18, { fascia: 'rptGreen', cap: 'rfTinO' }); RF.pipe(C, 0.45, 0.3, 2.3, 3.0);
+    roof(C, -hw, hw, -hd, hd, eave, ridge, 'e', 'rfAsph', RF.ROOF.asphalt({ seed: 6, c: 0.27, w: 0.7, moss: 0.4, mossTop: 0.7, patches: [{ u0: 0.1, u1: 0.62, v0: 0.1, v1: 0.5, mat: 'rfTar' }] }), 0.18, { fascia: 'rptGreen', cap: 'rfTinO' }); RF.pipe(C, 0.45, 0.3, 2.3, 3.0);
     box(C, -hw - 0.05, hw + 0.05, -hd - 0.35, -hd, 0, 0.12, 'rptConc', { tag: 'clock.pad', top: 'rptConc' });
     C.door = { e: -hw + 0.5, n: -hd, z: 0.02, facing: 'S' };
     end(C, mk); };

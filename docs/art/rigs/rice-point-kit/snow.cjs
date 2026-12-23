@@ -1,0 +1,30 @@
+'use strict';
+/* snow.cjs: one snow picture per Rice Point building, by the method of tools/rig-recipes/house-snow.cjs (Resources/HouseSnow).
+     node docs/art/rigs/rice-point-kit/snow.cjs            writes snow/<Sprite>.png
+     node docs/art/rigs/rice-point-kit/snow.cjs --check    says whether any would change; exits 1 if so
+   A mask is 8-bit grey, the size of its building's day picture, laid over it pixel for pixel. The low six bits say at how much cover a pixel
+   first turns white (1 early to 63 late; 0 never), the top two its relief (0 lit, 1 soft, 2 shaded, 3 a lip or a joint). Snow lies where a
+   face looks up and the sky reaches it: roofs, sills, steps, ridge things; it lets go first at lips and joints and round a warm chimney.
+   Glass and lamps never take it. The marks are blocks of two pixels or more. The game reads its masks from Resources/HouseSnow, which this
+   kit does not write: see docs/art/rice-point-2-intake.md. */
+const fs = require('fs'), path = require('path'), zlib = require('zlib'), H = require('./lib/host.cjs'); const fl = Math.floor;
+const rnd = (x, y) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+const keep = (x, y) => { const a = fl(x), b = fl(y), u = x - a, v = y - b, m = (l, r, t) => l + t * (r - l); return m(m(rnd(a, b), rnd(a + 1, b), u), m(rnd(a, b + 1), rnd(a + 1, b + 1), u), v); };
+/* the mask of one picture (sp) of a kit, cropped as its finished picture f: d as BK.draw gave it */
+function mask(ctx, sp, d, f) { const o = Object.assign(JSON.parse(JSON.stringify(sp.options)), { rot: sp.rot }), fr = ctx.NmcStores.frame(sp.piece, sp.dir, o), g = fr.gb, W = fr.W, m = fr.mdl, out = new Uint8Array(f.w * f.h), dx = d.px - f.px, dy = d.py - f.py; if (ctx.RptFinish) ctx.RptFinish.skin(fr);
+  const stacks = []; for (const q of m.faces) if (/chimney$|stovepipe$/.test(m.TAGS[q.ti])) { const X = q.v.map(p => p[0]), Y = q.v.map(p => p[1]); stacks.push([Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y), Math.max(...q.v.map(p => p[2]))]); }
+  const up = (j) => g.a[j] && g.nz[j] > 0.3;
+  for (let y = 0; y < f.h; y++) for (let x = 0; x < f.w; x++) { if (f.day[(y * f.w + x) * 4 + 3] !== 255) continue; const i = (y + dy) * W + x + dx; if (!g.a[i] || g.em[i] || !up(i) || fr.sv[i] < 60) continue; const tag = m.TAGS[g.tg[i]]; if (/^(win\.(glass|cloth|dark)|flat\.water|pool\.water|sign\.lamp)/.test(tag)) continue;
+    if (stacks.some(([l, r, b, t, z]) => g.X[i] > l - 0.17 && g.X[i] < r + 0.17 && g.Y[i] > b - 0.17 && g.Y[i] < t + 0.17 && g.Z[i] < z - 0.02)) continue;
+    const bx = x >> 1, by = y >> 1, grain = rnd(bx, by >> 1), run = rnd(x >> 3, y >> 2), edge = 1 + fl(3 * rnd(x >> 2, 7)), lip = !up(i + W * edge) || !up(i - W) || !up(i + 1) || !up(i - 1); if (lip && run < 0.5) continue; const joint = g.sb[i] <= -2, shade = g.ny[i] - g.nx[i] * 0.7; let tone = shade > 0.12 ? 2 : shade < -0.45 ? 1 : 0; if (fr.sv[i] < 175) tone = 2; if (lip || (joint && run > 0.59)) tone = 3; else if (joint) tone = 1;
+    out[y * f.w + x] = tone * 64 + Math.max(1, Math.min(63, Math.round(4 + 13 * (1 - g.nz[i]) + 10 * (1 - fr.sv[i] / 255) + 25 * keep(x / 34, y / 16) + 8 * run + 3 * grain + (lip || joint ? 12 : 0)))); }
+  return out; }
+/* a picture's day pixels with the snow of a cover (0..1) on them: for the review sheets only */
+const SNOW = [[232, 239, 240], [206, 219, 224], [178, 196, 205], [150, 171, 183]];
+function lay(day, mk, cover) { const px = Uint8Array.from(day), lim = cover * 63; for (let i = 0; i < mk.length; i++) { const v = mk[i] & 63; if (v && v <= lim) { const c = SNOW[mk[i] >> 6]; px[i * 4] = c[0]; px[i * 4 + 1] = c[1]; px[i * 4 + 2] = c[2]; } } return px; }
+function grey(w, h, a) { const raw = Buffer.alloc((w + 1) * h); for (let y = 0; y < h; y++) Buffer.from(a.buffer, a.byteOffset + y * w, w).copy(raw, y * (w + 1) + 1); const ck = (t, dt) => { const b = Buffer.concat([Buffer.from(t), dt]), o = Buffer.alloc(8 + b.length); o.writeUInt32BE(dt.length); b.copy(o, 4); o.writeUInt32BE(zlib.crc32(b) >>> 0, 4 + b.length); return o; }, hd = Buffer.alloc(13); hd.writeUInt32BE(w); hd.writeUInt32BE(h, 4); hd[8] = 8; return Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), ck('IHDR', hd), ck('IDAT', zlib.deflateSync(raw, { level: 9 })), ck('IEND', Buffer.alloc(0))]); }
+function run() { const chk = process.argv.includes('--check'), BK = require('./bake.cjs'), GR = require('./lib/groups.cjs'), dir = path.join(H.KIT, 'snow'); fs.mkdirSync(dir, { recursive: true }); let n = 0, diff = 0; const show = [];
+  for (const g of 'ABDE') { BK.use(g); const ctx = H.load(GR.GROUPS[g]), K = ctx[GR.GROUPS[g].lib].KINDS; for (const sp of BK.plan(ctx).sprites) { if (!(K[sp.piece].building || K[sp.piece].sign || sp.piece === 'truckDock')) continue; const d = BK.draw(ctx, sp), f = BK.finish(d), mk = mask(ctx, sp, d, f), png = grey(f.w, f.h, mk), file = path.join(dir, sp.name + '.png'); n++; if (!fs.existsSync(file) || !fs.readFileSync(file).equals(png)) { diff++; if (!chk) fs.writeFileSync(file, png); } show.push([f, mk]); } }
+  if (!chk) { const pad = 10, W = show.reduce((s, [f]) => s + f.w + pad, pad), T = Math.max(...show.map(([f]) => f.h)) + 2 * pad, px = new Uint8Array(W * T * 2 * 4); for (let i = 0; i < W * T * 2; i++) { px[i * 4] = 150; px[i * 4 + 1] = 160; px[i * 4 + 2] = 160; px[i * 4 + 3] = 255; } [0.4, 0.9].forEach((cv, k) => { let x0 = pad; for (const [f, mk] of show) { const q = lay(f.day, mk, cv), y0 = T * (k + 1) - pad - f.h; for (let y = 0; y < f.h; y++) for (let x = 0; x < f.w; x++) { const i = (y * f.w + x) * 4; if (q[i + 3]) px.set(q.subarray(i, i + 4), ((y0 + y) * W + x0 + x) * 4); } x0 += f.w + pad; } }); fs.writeFileSync(path.join(H.KIT, 'review/rpt_snow.png'), H.png(W, T * 2, px)); }
+  console.log((chk ? 'CHECKED ' : 'WROTE ') + n + ' snow pictures, ' + diff + (chk ? ' would change' : ' changed')); if (chk && diff) process.exit(1); }
+if (require.main === module) run(); module.exports = { mask, lay };
