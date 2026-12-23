@@ -27,12 +27,18 @@ namespace HiddenHarbours.UI
         private const float TraitRowHeight = RowHeight + TraitLineHeight * 2f;
         private const float TraitPitch = TraitRowHeight + NotebookKit.Edge * Scale * 2;
         private const float TraitGroupWidth = SelectorWidth + NotebookKit.CellWidth * Scale * 8;
+        // The buttons under the figure, and the strip that shows every colour of the chosen row.
+        private const float ActionsLeft = 670f;
+        private const float PaletteTop = RowHeight + NotebookKit.Edge * Scale * 4;
+        private const float PaletteCell = RowHeight + NotebookKit.Edge * Scale * 4;
+        // The swatches lie this far under the strip's top row: on a very wide window the figure's buttons come down that far.
+        private const float PaletteSwatchTop = RowHeight + NotebookKit.Pitch * Scale + NotebookKit.Edge * Scale * 4;
         [SerializeField] private bool _nameGridGamepadOnly = true;
         private static readonly int FigureTexture = Shader.PropertyToID("_HHFigureScreenTex");
         private static readonly int FigureMap = Shader.PropertyToID("_HHFigurePixelMap");
         private CharacterCreatorModel _model;
         private GameObject _root;
-        private RectTransform _book, _keyboardRoot, _rotateLeft, _rotateRight, _animationButton, _randomize;
+        private RectTransform _book, _keyboardRoot, _rotateLeft, _rotateRight, _animationButton, _randomize, _undo, _palette;
         private RectTransform _youGroup, _clothesGroup, _nameGroup, _traitGroup, _readyGroup, _actions, _nameDone;
         private Image[] _traitChecks;
         private Text[] _traitDescriptions;
@@ -42,7 +48,13 @@ namespace HiddenHarbours.UI
         private Image[] _swatches;
         private Text[] _rowLabels, _keyLabels;
         private Text _hint, _summary, _animationLabel;
-        private Text _nameInstructions;
+        private Text _nameInstructions, _paletteLabel, _randomizeLabel;
+        private RectTransform[] _paletteRects;
+        private Image[] _paletteFrames, _paletteImages;
+        private IReadOnlyList<string> _paletteValues = Array.Empty<string>();
+        private string _paletteField;
+        private const string RowKeys = "wWsS";
+        private bool _steering, _walkedToName, _stickHeld, _stickUpright;
         private CharacterRampsDef _ramps;
         private string[] _colourFields;
         private int[] _focusOrder;
@@ -200,7 +212,13 @@ namespace HiddenHarbours.UI
         private void UnbindKeyboard()
         { if (_keyboard != null) _keyboard.onTextInput -= Type; _keyboard = null; }
         private void Type(char character)
-        { SetInputMode(false); _model?.Type(character); }
+        {
+            SetInputMode(false);
+            if (_model == null) return;
+            // A key that brought the player here is still a step between rows, not the start of a name.
+            if (!_model.NameEditing && (_steering || _walkedToName && RowKeys.IndexOf(character) >= 0)) return;
+            _model.Type(character);
+        }
 
         private void SetInputMode(bool gamepad)
         {
@@ -248,11 +266,18 @@ namespace HiddenHarbours.UI
             Keyboard kb = _keyboard; Gamepad pad = Gamepad.current;
             ReadInputMode(kb, pad);
             if ((kb != null && kb.tabKey.wasPressedThisFrame) || (pad != null && pad.rightShoulder.wasPressedThisFrame))
-            { ChoosePage((Page + 1) % PageCount); return; }
+            { ChoosePage((Page + (kb != null && kb.shiftKey.isPressed ? PageCount - 1 : 1)) % PageCount); return; }
             if (pad != null && pad.leftShoulder.wasPressedThisFrame)
             { ChoosePage((Page + PageCount - 1) % PageCount); return; }
+            // The stick turns the figure sideways and moves between the rows up and down. Which of the two a push means is
+            // settled once, as it starts: a stick held near the diagonal would otherwise do both, over and over.
+            Vector2 stick = pad != null ? pad.leftStick.ReadValue() : Vector2.zero;
+            bool pushed = Mathf.Max(Mathf.Abs(stick.x), Mathf.Abs(stick.y)) >= WardrobePickerModel.AxisThreshold;
+            if (pushed && !_stickHeld) _stickUpright = Mathf.Abs(stick.y) > Mathf.Abs(stick.x);
+            _stickHeld = pushed;
             if (_model.NameEditing)
             {
+                _walkedToName = true; // once a name is done, W and S move on from it
                 if (kb != null && kb.backspaceKey.wasPressedThisFrame) _model.Backspace();
                 if ((kb != null && kb.enterKey.wasPressedThisFrame) || (pad != null && pad.startButton.wasPressedThisFrame))
                 { _model.Back(); return; }
@@ -265,18 +290,28 @@ namespace HiddenHarbours.UI
             }
             else
             {
-                float turn = pad != null ? pad.leftStick.x.ReadValue() : 0f;
+                float turn = _stickUpright ? 0f : stick.x;
                 if (kb != null) turn += (kb.rightArrowKey.isPressed ? 1 : 0) - (kb.leftArrowKey.isPressed ? 1 : 0);
                 bool held = Mathf.Abs(turn) >= WardrobePickerModel.AxisThreshold;
                 if (held && !_turnHeld) Rotate(turn > 0f ? 1 : -1);
                 _turnHeld = held;
                 if ((kb != null && kb.spaceKey.wasPressedThisFrame) || (pad != null && pad.buttonNorth.wasPressedThisFrame)) CycleAnimation();
-                if ((kb != null && kb.rKey.wasPressedThisFrame) || (pad != null && pad.buttonWest.wasPressedThisFrame)) _model.Randomize();
+                // On the name row a letter is the start of a name, never a command. Only W and S go on moving between the
+                // rows there, for a player who came that way or has just finished a name.
+                bool onName = _model.FocusRow == _model.NameRow, letters = kb != null && !onName;
+                if (!onName) _walkedToName = false;
+                bool rowKey = kb != null && (kb.wKey.isPressed || kb.sKey.isPressed);
+                _steering = (!onName || _steering) && (rowKey || kb != null && (kb.aKey.isPressed || kb.dKey.isPressed));
+                if ((letters && kb.rKey.wasPressedThisFrame) || (pad != null && pad.buttonWest.wasPressedThisFrame)) Randomize();
+                if ((letters && kb.zKey.wasPressedThisFrame) || (pad != null && pad.leftTrigger.wasPressedThisFrame)) _model.Undo();
                 Vector2 axis = pad != null ? pad.dpad.ReadValue() : Vector2.zero;
-                if (kb != null) axis += new Vector2((kb.dKey.isPressed ? 1 : 0) - (kb.aKey.isPressed ? 1 : 0),
-                    (kb.upArrowKey.isPressed ? 1 : 0) - (kb.downArrowKey.isPressed ? 1 : 0));
+                if (_stickUpright && axis == Vector2.zero) axis.y = stick.y;
+                if (letters) axis.x += (kb.dKey.isPressed ? 1 : 0) - (kb.aKey.isPressed ? 1 : 0);
+                if (letters || kb != null && _walkedToName) axis.y += (kb.wKey.isPressed ? 1 : 0) - (kb.sKey.isPressed ? 1 : 0);
+                if (kb != null) axis.y += (kb.upArrowKey.isPressed ? 1 : 0) - (kb.downArrowKey.isPressed ? 1 : 0);
                 InputChoices(axis.x, axis.y, (kb != null && kb.enterKey.wasPressedThisFrame) || (pad != null && pad.buttonSouth.wasPressedThisFrame),
                     (kb != null && kb.escapeKey.wasPressedThisFrame) || (pad != null && pad.buttonEast.wasPressedThisFrame));
+                if (!onName && rowKey && _model.FocusRow == _model.NameRow) _walkedToName = true;
             }
             ReadMouse();
         }
@@ -290,7 +325,9 @@ namespace HiddenHarbours.UI
                 || Mathf.Abs(y) <= Mathf.Abs(x) || _model.FocusRow == before) return;
             int index = Array.IndexOf(_focusOrder, before);
             int direction = y > 0f ? -1 : 1;
-            _model.Focus(_focusOrder[(index + direction + _focusOrder.Length) % _focusOrder.Length]);
+            do index = (index + direction + _focusOrder.Length) % _focusOrder.Length;
+            while (!_model.IsRowOffered(_focusOrder[index]));
+            _model.Focus(_focusOrder[index]);
         }
 
         private void LateUpdate()
@@ -516,6 +553,9 @@ namespace HiddenHarbours.UI
         }
         private void CycleAnimation()
         { _animationIndex = (_animationIndex + 1) % CharacterCreatorViewStrings.Animations.Length; _animationLabel.text = CharacterCreatorViewStrings.Pose + AnimationName; }
+        // On the body page a roll makes a whole new person; beside the colours it keeps the body the player chose.
+        private void Randomize()
+        { if (_model.CanRandomize) _model.Randomize(keepBody: Page != 0); }
         private void ChoosePage(int page)
         { if (_model.NameEditing) _model.Back(); _model.Focus(FirstRow(page)); }
         private static bool Hit(RectTransform rect, Vector2 point) => rect != null && rect.gameObject.activeInHierarchy
@@ -529,13 +569,16 @@ namespace HiddenHarbours.UI
             if (Hit(_rotateLeft, point)) { Rotate(-1); return; }
             if (Hit(_rotateRight, point)) { Rotate(1); return; }
             if (Hit(_animationButton, point)) { CycleAnimation(); return; }
-            if (Hit(_randomize, point) && !_model.NameEditing) { _model.Randomize(); return; }
+            if (Hit(_randomize, point)) { Randomize(); return; }
+            if (Hit(_undo, point)) { _model.Undo(); return; }
             if (_model.NameEditing)
             {
                 if (Hit(_nameDone, point)) { _model.Back(); return; }
                 for (int i = 0; i < _keyRects.Length; i++) if (Hit(_keyRects[i], point)) { _model.PressKey(i); return; }
                 return;
             }
+            for (int i = 0; i < _paletteValues.Count; i++) if (Hit(_paletteRects[i], point))
+            { _model.SelectColour(_paletteField, _paletteValues[i]); return; }
             for (int i = 0; i < _rows.Length; i++) if (Hit(_rows[i], point))
             {
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(_rows[i], point, null, out Vector2 local);
@@ -561,9 +604,16 @@ namespace HiddenHarbours.UI
             _traitGroup.gameObject.SetActive(Page == TraitPage);
             _readyGroup.gameObject.SetActive(Page == ReadyPage);
             for (int i = 0; i < _tabs.Length; i++) _tabImages[i].color = i == Page ? NotebookInk.Gold : NotebookInk.Paper;
+            _randomize.gameObject.SetActive(_model.CanRandomize);
+            _randomizeLabel.text = Page == 0 ? CharacterCreatorViewStrings.Randomize : CharacterCreatorViewStrings.RandomizeColours;
+            _undo.gameObject.SetActive(appearance && _model.CanUndo);
+            // The trait cards are wide and tall enough to reach the figure's buttons, so there the buttons move clear.
+            _actions.anchoredPosition = new Vector2(Page == TraitPage ? Margin * 5f + TraitGroupWidth - ActionsLeft : 0f, 0f);
+            if (appearance) PlaceSelectors();
+            RefreshPalette(appearance);
             for (int i = 0; i < _rows.Length; i++)
             {
-                bool show = i <= _model.OutfitRow ? appearance : i == _model.NameRow ? Page == 3
+                bool show = i <= _model.OutfitRow ? appearance && _model.IsRowOffered(i) : i == _model.NameRow ? Page == 3
                     : _model.IsTraitRow(i) ? Page == TraitPage : Page == ReadyPage;
                 _rows[i].gameObject.SetActive(show);
                 if (!show) continue;
@@ -580,10 +630,10 @@ namespace HiddenHarbours.UI
                 {
                     CharacterRamp ramp = RampFor(i);
                     _swatches[i].transform.parent.gameObject.SetActive(ramp != null && ramp.IsUsable);
-                    if (ramp != null && ramp.IsUsable) _swatches[i].color = ramp.Shades[ramp.Shades.Length / 2];
+                    if (ramp != null && ramp.IsUsable) _swatches[i].color = CharacterCreatorColours.Swatch(ramp);
                 }
             }
-            if (Page == ReadyPage) _summary.text = _model.RowLabel(0) + "\n" + _model.RowLabel(_model.OutfitRow) + "\n"
+            if (Page == ReadyPage) _summary.text = _model.RowLabel(0) + "\n" + RowCopy(_model.OutfitRow) + "\n"
                 + _model.RowLabel(_model.NameRow) + "\n" + _model.TraitSummary();
             if (Page == TraitPage)
                 _traitStatus.text = _model.TraitPicks.Why ?? CharacterCreatorStrings.TraitsPicked(
@@ -600,30 +650,65 @@ namespace HiddenHarbours.UI
             for (int i = 0; i < _keyLabels.Length; i++)
             { _keyLabels[i].text = _model.KeyLabel(i); _keyImages[i].color = i == _model.KeyboardIndex ? NotebookInk.Gold : NotebookInk.Paper; }
             _hint.text = _model.Refusal ?? (_model.NameEditing ? (grid ? CharacterCreatorViewStrings.NameHint : CharacterCreatorViewStrings.TypedNameHint)
-                : Page == TraitPage ? CharacterCreatorViewStrings.TraitHint : CharacterCreatorViewStrings.Hint);
-            _hint.color = _model.Refusal != null ? NotebookInk.InkStrong : NotebookInk.Ink;
+                : _model.LeaveAsked ? CharacterCreatorViewStrings.LeaveQuestion
+                : Page == TraitPage ? CharacterCreatorViewStrings.TraitHint
+                : Page == ReadyPage && !_model.TraitPicks.IsComplete ? _model.TraitPicks.Why + "\n" + CharacterCreatorViewStrings.ReadyHint
+                : appearance ? CharacterCreatorViewStrings.Hint : CharacterCreatorViewStrings.ReadyHint);
+            _hint.color = _model.Refusal != null || _model.LeaveAsked ? NotebookInk.InkStrong : NotebookInk.Ink;
+        }
+
+        // The rows that do something on this body, closed up so none leaves a gap.
+        private void PlaceSelectors()
+        {
+            int you = 0, clothes = 0;
+            foreach (int row in _focusOrder)
+            {
+                if (row > _model.OutfitRow || !_model.IsRowOffered(row)) continue;
+                SelectorIndex(row, out bool worn);
+                int slot = worn ? clothes++ : you++;
+                _rows[row].anchoredPosition = new Vector2(0f, -(SelectorTop + slot * SelectorPitch));
+            }
+        }
+
+        // The chosen row's place among its choices, and for a colour every choice at once, to click.
+        private void RefreshPalette(bool appearance)
+        {
+            int row = _model.FocusRow, position = 0, count = 0;
+            bool show = appearance && _model.TryPosition(row, out position, out count);
+            _palette.gameObject.SetActive(show);
+            _paletteField = show && row > 0 && row < _model.OutfitRow ? _colourFields[row - 1] : null;
+            _paletteValues = _paletteField != null ? _model.ColourOptions(_paletteField) : Array.Empty<string>();
+            if (!show) return;
+            _paletteLabel.text = RowCopy(row) + KeyNames.Gap + CharacterCreatorStrings.Position(position, count);
+            for (int i = 0; i < _paletteRects.Length; i++)
+            {
+                CharacterRamp ramp = i < _paletteValues.Count ? _ramps?.Ramp(_paletteField, _paletteValues[i]) : null;
+                bool usable = ramp != null && ramp.IsUsable;
+                _paletteRects[i].gameObject.SetActive(usable);
+                if (!usable) continue;
+                _paletteFrames[i].color = i + 1 == position ? NotebookInk.Gold : NotebookInk.InkStrong;
+                _paletteImages[i].color = CharacterCreatorColours.Swatch(ramp);
+            }
         }
 
         private CharacterRamp RampFor(int row)
         {
             if (_ramps == null || row <= 0 || row >= _model.OutfitRow) return null;
-            string copy = _model.RowLabel(row);
-            int colon = copy.IndexOf(':');
-            return colon < 0 ? null : _ramps.Ramp(_colourFields[row - 1], copy.Substring(colon + 1).Trim());
+            return _ramps.Ramp(_colourFields[row - 1], _model.ColourValue(_colourFields[row - 1]));
         }
 
         private string RowCopy(int row)
         {
             if (row == _model.NameRow && _model.NameEditing) return CharacterCreatorStrings.Name + _model.Name;
-            string copy = _model.RowLabel(row);
+            // The traits still owed are said in the hint line, where they fit.
+            if (row == _model.ConfirmRow) return CharacterCreatorStrings.Confirm;
             if (row > 0 && row < _model.OutfitRow)
             {
-                int colon = copy.IndexOf(':');
-                string value = colon < 0 ? copy : copy.Substring(colon + 1).Trim();
-                CharacterRamp ramp = RampFor(row);
-                if (!string.IsNullOrEmpty(ramp?.Label)) value = ramp.Label;
-                return CharacterCreatorViewStrings.FieldName(_colourFields[row - 1]) + ": " + value;
+                string field = _colourFields[row - 1];
+                return CharacterCreatorViewStrings.FieldName(field) + ": "
+                    + CharacterCreatorColours.Name(_model.ColourValue(field), RampFor(row)?.Label);
             }
+            string copy = _model.RowLabel(row);
             return row == _model.OutfitRow && copy.StartsWith(CharacterCreatorStrings.Outfit, StringComparison.Ordinal)
                 ? CharacterCreatorViewStrings.Wear + copy.Substring(CharacterCreatorStrings.Outfit.Length) : copy;
         }
@@ -678,13 +763,16 @@ namespace HiddenHarbours.UI
             _actions = new GameObject("FigureActions", typeof(RectTransform)).GetComponent<RectTransform>();
             _actions.SetParent(_root.transform, false); Stretch(_actions);
             float actionTop = Height - StripHeight - RowHeight * 2f + NotebookKit.Edge * Scale * 2f;
-            _rotateLeft=Button(_actions,"TurnLeft","",670f,actionTop,60f);
-            _rotateRight=Button(_actions,"TurnRight","",742f,actionTop,60f);
+            _rotateLeft=Button(_actions,"TurnLeft","",ActionsLeft,actionTop,60f);
+            _rotateRight=Button(_actions,"TurnRight","",ActionsLeft+72f,actionTop,60f);
             Mark(_rotateLeft,"Direction",_previousMark,60f);
             Mark(_rotateRight,"Direction",_nextMark,60f);
-            _animationButton=Button(_actions,"Animation",CharacterCreatorViewStrings.Pose + AnimationName,826f,actionTop,180f);
+            _animationButton=Button(_actions,"Animation",CharacterCreatorViewStrings.Pose + AnimationName,ActionsLeft+156f,actionTop,180f);
             _animationLabel=_animationButton.GetComponentInChildren<Text>();
-            _randomize=Button(_actions,"Randomize",CharacterCreatorViewStrings.Randomize,1030f,actionTop,220f);
+            _randomize=Button(_actions,"Randomize",CharacterCreatorViewStrings.Randomize,ActionsLeft+360f,actionTop,220f);
+            _randomizeLabel=_randomize.GetComponentInChildren<Text>();
+            _undo=Button(_actions,"Undo",CharacterCreatorViewStrings.Undo,ActionsLeft+592f,actionTop,90f);
+            BuildPalette();
             _hint=Label(_book,"Hint","",Margin,StripHeight-NotebookKit.CellHeight*Scale*2f,Width-Margin*2f,NotebookKit.CellHeight*Scale*2f);
             _hint.horizontalOverflow = HorizontalWrapMode.Wrap;
             _youGroup = Group("You", CharacterCreatorViewStrings.You, Margin*4f, GroupTop, SelectorWidth, SelectorPitch*5f);
@@ -754,6 +842,28 @@ namespace HiddenHarbours.UI
             { _keyRects[i]=Button(_keyboardRoot,"Key"+i,"",(i%CharacterCreatorModel.KeyboardColumns)*keyWidth,(i/CharacterCreatorModel.KeyboardColumns)*RowHeight,keyWidth-NotebookKit.Edge*Scale);
                 _keyImages[i]=_keyRects[i].GetComponent<Image>(); _keyLabels[i]=_keyRects[i].GetComponentInChildren<Text>(); }
         }
+        // One line of words and one row of swatches in the control strip, made once and reused for every colour row.
+        private void BuildPalette()
+        {
+            float width=Width-Margin*2f;
+            _palette=Image(_book,"Palette",NotebookInk.Paper);
+            Place(_palette,Margin,PaletteTop,width,PaletteSwatchTop+RowHeight);
+            _paletteLabel=Label(_palette,"PaletteLabel","",0f,0f,width,RowHeight);
+            _paletteLabel.color=NotebookInk.InkStrong;
+            int most=0;
+            foreach (string field in _colourFields) most=Mathf.Max(most,_ramps?.Axis(field)?.Ramps.Length ?? 0);
+            float pitch=most>0?Mathf.Min(PaletteCell,Mathf.Floor(width/most)):PaletteCell, edge=NotebookKit.Edge*Scale;
+            _paletteRects=new RectTransform[most]; _paletteFrames=new Image[most]; _paletteImages=new Image[most];
+            for (int i=0;i<most;i++)
+            {
+                RectTransform frame=Image(_palette,"Colour"+i,NotebookInk.InkStrong);
+                Place(frame,i*pitch,PaletteSwatchTop,pitch-edge*2f,RowHeight);
+                RectTransform swatch=Image(frame,"Fill",Color.clear);
+                Place(swatch,edge,edge,pitch-edge*4f,RowHeight-edge*2f);
+                _paletteRects[i]=frame; _paletteFrames[i]=frame.GetComponent<Image>(); _paletteImages[i]=swatch.GetComponent<Image>();
+            }
+        }
+
         // A trait card: an ink box (filled when picked), the plain name, and its one-line description.
         private void BuildTraitCard(int row,float width)
         {
@@ -818,7 +928,7 @@ namespace HiddenHarbours.UI
     {
         public static readonly string[] Tabs={"BODY","COLOURS","OUTFIT","NAME","TRAITS","READY"};
         public static readonly string[] Animations={"Idle","Walk"};
-        public const string Hint=KeyNames.ArrowsEither+KeyNames.Says+"turn"+KeyNames.Gap+KeyNames.Space+"/"+KeyNames.PadY+KeyNames.Says+"pose"+KeyNames.Gap+KeyNames.Randomise+"/"+KeyNames.PadX+KeyNames.Says+"randomise"
+        public const string Hint=KeyNames.ArrowsEither+KeyNames.Says+"turn"+KeyNames.Gap+KeyNames.Space+"/"+KeyNames.PadY+KeyNames.Says+"pose"+KeyNames.Gap+KeyNames.Randomise+"/"+KeyNames.PadX+KeyNames.Says+"randomise"+KeyNames.Gap+KeyNames.Undo+"/"+KeyNames.PadLeftTrigger+KeyNames.Says+"undo"
             +"\n"+KeyNames.UpDown+KeyNames.Says+"select"+KeyNames.Gap+KeyNames.WalkLeftRight+" or "+KeyNames.PadDpad+KeyNames.Says+"change"+KeyNames.Gap+KeyNames.Tab+"/"+KeyNames.PadShoulders+KeyNames.Says+"step"+KeyNames.Gap+KeyNames.ConfirmEither+KeyNames.Says+"choose"+KeyNames.Gap+KeyNames.BackEither+KeyNames.Says+"leave";
         public const string NameHint="D-pad/"+KeyNames.PadStick+KeyNames.Says+"pick a key"+KeyNames.Gap+KeyNames.PadConfirm+KeyNames.Says+"type"+KeyNames.Gap+KeyNames.PadStart+"/Done"+KeyNames.Says+"finish"+KeyNames.Gap+KeyNames.PadBack+KeyNames.Says+"back";
         public const string TypedNameHint="Type a name"+KeyNames.Gap+KeyNames.Confirm+"/Done"+KeyNames.Says+"finish"+KeyNames.Gap+KeyNames.BackEither+KeyNames.Says+"back";
@@ -826,7 +936,9 @@ namespace HiddenHarbours.UI
         public const string PadNameInstructions="Use the letter grid below.\n"+KeyNames.PadStart+"/Done"+KeyNames.Says+"finish";
         public const string You="YOU", Clothes="CLOTHES", YourName="YOUR NAME (OPTIONAL)", Ready="READY";
         public const string Pose="Pose: ", Wear="Wear: ", Done="Done";
-        public const string Randomize="Randomise";
+        public const string Randomize="Randomise", RandomizeColours="New colours", Undo="Undo";
+        public const string ReadyHint=KeyNames.UpDown+KeyNames.Says+"select"+KeyNames.Gap+KeyNames.ConfirmEither+KeyNames.Says+"choose"+KeyNames.Gap+KeyNames.Tab+"/"+KeyNames.PadShoulders+KeyNames.Says+"step"+KeyNames.Gap+KeyNames.BackEither+KeyNames.Says+"leave";
+        public const string LeaveQuestion="Leave without keeping these choices?\n"+KeyNames.BackEither+KeyNames.Says+"leave"+KeyNames.Gap+KeyNames.ConfirmEither+KeyNames.Says+"stay";
         public const string TraitHint=KeyNames.UpDown+KeyNames.Says+"select"+KeyNames.Gap+KeyNames.ConfirmEither+" or click"+KeyNames.Says+"pick or unpick"+KeyNames.Gap+KeyNames.Tab+"/"+KeyNames.PadShoulders+KeyNames.Says+"step"+KeyNames.Gap+KeyNames.BackEither+KeyNames.Says+"leave";
         public static string PickTraits(int required) => required == 1 ? "PICK 1 TRAIT" : "PICK " + required + " TRAITS";
         public static string FieldName(string field) => field == "skin" ? "Skin" : field == "hair" ? "Hair"

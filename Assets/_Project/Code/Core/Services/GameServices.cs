@@ -1156,6 +1156,12 @@ namespace HiddenHarbours.Core
         public static UnityEngine.Color CreatorBackdropColor => Config != null ? Config.CreatorBackdropColor : NotebookInk.Paper;
         public static float CreatorFigureHeightFraction => Config != null
             ? UnityEngine.Mathf.Clamp(Config.CreatorFigureHeightFraction, 0.1f, 0.7f) : GameConfig.DefaultCreatorFigureHeightFraction;
+        public static float CreatorGreyHairChanceAdult => Config != null
+            ? UnityEngine.Mathf.Clamp01(Config.CreatorGreyHairChanceAdult) : GameConfig.DefaultCreatorGreyHairChanceAdult;
+        public static float CreatorGreyHairChanceElder => Config != null
+            ? UnityEngine.Mathf.Clamp01(Config.CreatorGreyHairChanceElder) : GameConfig.DefaultCreatorGreyHairChanceElder;
+        public static float CreatorMinColourContrast => Config != null
+            ? UnityEngine.Mathf.Clamp01(Config.CreatorMinColourContrast) : GameConfig.DefaultCreatorMinColourContrast;
 
         /// <summary>
         /// The ONE wind → wave-train derivation every consumer reads (ADR 0018 §(5)): the shader

@@ -82,10 +82,22 @@ namespace HiddenHarbours.Core
         public KitchenSettings Kitchen = KitchenSettings.Default;
 
         public const float DefaultCreatorFigureHeightFraction = 0.6f;
+        public const float DefaultCreatorGreyHairChanceAdult = 0.15f;
+        public const float DefaultCreatorGreyHairChanceElder = 0.7f;
+        public const float DefaultCreatorMinColourContrast = 0.1f;
 
         [Header("Character creator view")]
         public Color CreatorBackdropColor = NotebookInk.Paper;
         [Range(0.1f, 0.7f)] public float CreatorFigureHeightFraction = DefaultCreatorFigureHeightFraction;
+        [Tooltip("Randomise only: how often an adult body rolls grey, white or greying hair. A young body never " +
+                 "does. The player can still choose any colour by hand.")]
+        [Range(0f, 1f)] public float CreatorGreyHairChanceAdult = DefaultCreatorGreyHairChanceAdult;
+        [Tooltip("Randomise only: how often an elder body rolls grey, white or greying hair.")]
+        [Range(0f, 1f)] public float CreatorGreyHairChanceElder = DefaultCreatorGreyHairChanceElder;
+        [Tooltip("Randomise only: how far hair must stand from the skin, a shirt from the overalls, an apron from " +
+                 "the shirt and a hat from the hair, from 0 (the same colour is allowed) to 1 (black on white). " +
+                 "Where nothing on offer is that far, the roll takes any.")]
+        [Range(0f, 0.4f)] public float CreatorMinColourContrast = DefaultCreatorMinColourContrast;
 
         public const float DefaultMeshArmClearancePx = 1f;
 

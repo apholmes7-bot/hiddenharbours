@@ -254,7 +254,8 @@ namespace HiddenHarbours.Tests.UI.EditMode
             {
                 Assert.IsTrue(_model.Randomize(random), _model.Refusal);
                 Assert.IsNull(CharacterBuilder.Refuse(_builder, _model.Recipe, CharacterAudience.Player));
-                foreach (string field in _model.ColourFields) Assert.IsNotEmpty(_model.Recipe.Get(field), field);
+                foreach (string field in _model.ColourFields)
+                    Assert.AreEqual(_model.IsRowOffered(Row(field)), _model.Recipe.Get(field).Length > 0, field);
                 CollectionAssert.Contains(_model.Outfits, _model.OutfitId);
                 Assert.AreEqual("My name", _model.Name);
             }
@@ -363,6 +364,286 @@ namespace HiddenHarbours.Tests.UI.EditMode
             CollectionAssert.AreEqual(new[] { "trait.b", "trait.a" }, reopened.TraitPicks.Picked);
             Assert.IsTrue(reopened.TraitPicks.IsComplete);
             reopened.Cancel();
+        }
+
+        [Test]
+        public void AnotherBodyKeepsTheColoursChosen_AndOnlyThose()
+        {
+            Assert.IsTrue(_model.SelectColour("hair", "black"), _model.Refusal);
+            Assert.IsTrue(_model.SelectBody("char_build.packer"), _model.Refusal);
+            foreach (string field in CharacterRecipe.Fields)
+                Assert.AreEqual(field == "hair" ? "black" : "", _model.Recipe.Get(field), field);
+            // Fisher shows no apron, and a colour chosen on the packer still waits for the next body that does.
+            Assert.IsTrue(_model.SelectColour("apronCol", "red"), _model.Refusal);
+            Assert.IsTrue(_model.SelectBody("char_build.fisher"), _model.Refusal);
+            Assert.IsTrue(_model.SelectBody("char_build.cutter"), _model.Refusal);
+            Assert.AreEqual("red", _model.Recipe.Get("apronCol"));
+            Assert.AreEqual("black", _model.Recipe.Get("hair"));
+        }
+
+        [Test]
+        public void AChosenColour_OutlastsABodyThatHidesIt_EvenOneOfThatColour()
+        {
+            foreach (string body in _model.Bodies)
+                foreach (string between in _model.Bodies)
+                    foreach (string field in new[] { "hatCol", "apronCol" })
+                        foreach (string value in _model.ColourOptions(field))
+                        {
+                            Assert.IsTrue(_model.SelectBody(body));
+                            Assert.IsTrue(_model.SelectColour(field, value));
+                            Assert.IsTrue(_model.SelectBody(between));
+                            Assert.IsTrue(_model.SelectBody(body));
+                            Assert.AreEqual(value, _model.Recipe.Get(field), body + " by way of " + between);
+                        }
+        }
+
+        [Test]
+        public void AColourTheBodyHidWhenRolled_IsNotCarriedToTheNextBody()
+        {
+            Assert.IsTrue(_model.SelectBody("char_build.fisher"));
+            Assert.IsTrue(_model.Randomize(new System.Random(7), keepBody: true));
+            Assert.IsTrue(_model.SelectBody("char_build.packer"));
+            Assert.AreEqual("", _model.Recipe.Get("apronCol"));
+            Assert.IsNotEmpty(_model.Recipe.Get("skin"));
+        }
+
+        [Test]
+        public void EveryColourRowOffered_PaintsAMaterialTheBodyHas()
+        {
+            foreach (string body in _model.Bodies)
+            {
+                Assert.IsTrue(_model.SelectBody(body), _model.Refusal);
+                Assert.IsTrue(CharacterBuilder.TryBuild(_builder, new CharacterRecipe { BuildId = body },
+                    CharacterAudience.Player, out CharacterLook look, out string why), why);
+                for (int row = 1; row < _model.OutfitRow; row++)
+                {
+                    string field = _model.ColourFields[row - 1];
+                    bool painted = false;
+                    foreach (CharacterSkinDef.Material material in look.Skin.Materials)
+                    {
+                        CharacterPaintRule rule = _builder.Contract.Rule(material.Name);
+                        painted |= rule != null && (rule.Source == CharacterPaintSource.Axis && rule.Field == field
+                            || rule.Source == CharacterPaintSource.Table && Array.IndexOf(rule.TableFields, field) >= 0);
+                    }
+                    Assert.AreEqual(painted, _model.IsRowOffered(row), body + " " + field);
+                }
+                Assert.IsTrue(_model.IsRowOffered(0) && _model.IsRowOffered(_model.OutfitRow) && _model.IsRowOffered(_model.ConfirmRow));
+            }
+        }
+
+        [Test]
+        public void ARowThatDoesNothing_IsNeverStoppedOn()
+        {
+            int apron = Row("apronCol");
+            Assert.IsTrue(_model.SelectBody("char_build.packer"));
+            _model.Focus(apron);
+            Assert.AreEqual(apron, _model.FocusRow);
+            Assert.IsTrue(_model.SelectBody("char_build.fisher"));
+            Assert.AreEqual(0, _model.FocusRow, "the row under the focus went, so the focus went to the body");
+            _model.Focus(apron);
+            Assert.AreEqual(0, _model.FocusRow);
+            foreach (float direction in new[] { -1f, 1f })
+                for (int i = 0; i < _model.RowCount * 2; i++)
+                {
+                    _model.Input(0f, direction, false, false);
+                    _model.Input(0f, 0f, false, false);
+                    Assert.IsTrue(_model.IsRowOffered(_model.FocusRow), _model.FocusRow.ToString());
+                }
+        }
+
+        [Test]
+        public void ARollIsAPersonOfThatAge_InColoursThatCanBeToldApart()
+        {
+            var random = new System.Random(90210);
+            int age = _builder.Contract.FieldIndex("age");
+            var greying = new Dictionary<string, int[]>();
+            for (int i = 0; i < 400; i++)
+            {
+                Assert.IsTrue(_model.Randomize(random), _model.Refusal);
+                Assert.IsTrue(CharacterBuilder.TryBuild(_builder, _model.Recipe, CharacterAudience.Player, out CharacterLook look, out _));
+                Assert.IsTrue(CharacterBuilder.TryBuild(_builder, new CharacterRecipe { BuildId = _model.Recipe.BuildId },
+                    CharacterAudience.Player, out CharacterLook own, out _));
+                foreach (string field in _model.ColourFields)
+                {
+                    int index = _builder.Contract.FieldIndex(field);
+                    if (!_model.IsRowOffered(Row(field))) { Assert.AreEqual(own.Values[index], look.Values[index], field); continue; }
+                    string behind = CharacterCreatorColours.SeenAgainst(field);
+                    if (behind == null || !_model.IsRowOffered(Row(behind))) continue;
+                    Assert.GreaterOrEqual(CharacterCreatorColours.Contrast(
+                        _builder.Ramps.Ramp(field, look.Values[index]), _builder.Ramps.Ramp(behind, _model.ColourValue(behind))),
+                        GameServices.CreatorMinColourContrast, _model.Recipe.BuildId + " " + field);
+                }
+                if (!_model.IsRowOffered(Row("hair"))) continue;
+                if (!greying.TryGetValue(look.Values[age], out int[] count)) greying[look.Values[age]] = count = new int[2];
+                count[CharacterCreatorColours.IsGreying(_model.ColourValue("hair")) ? 1 : 0]++;
+            }
+            Assert.AreEqual(0, greying["youth"][1], "no young body rolls grey hair");
+            Assert.Greater(greying["elder"][1], greying["elder"][0], "most elders do");
+            Assert.Greater(greying["adult"][0], greying["adult"][1], "most adults do not");
+        }
+
+        [Test]
+        public void ARollBesideTheColours_KeepsTheBody()
+        {
+            Assert.IsTrue(_model.SelectBody("char_build.nan"));
+            for (int seed = 0; seed < 20; seed++)
+            {
+                Assert.IsTrue(_model.Randomize(new System.Random(seed), keepBody: true), _model.Refusal);
+                Assert.AreEqual("char_build.nan", _model.Recipe.BuildId);
+            }
+        }
+
+        [Test]
+        public void UndoStepsBackThroughEveryChoice_AndARollIsOneStep()
+        {
+            Assert.IsFalse(_model.CanUndo);
+            Assert.IsFalse(_model.Undo());
+            Assert.IsTrue(_model.SelectBody(Body));
+            Assert.IsTrue(_model.SelectColour("shirt", "red"), _model.Refusal);
+            Assert.IsTrue(_model.SelectOutfit(Outfit));
+            Assert.IsTrue(_model.SetName("Skipper"));
+            CharacterRecipe chosen = _model.Recipe;
+            int redraws = 0;
+            _model.Changed += () => redraws++;
+            Assert.IsTrue(_model.Randomize(new System.Random(3)), _model.Refusal);
+            Assert.AreEqual(1, redraws, "one roll, one redraw");
+            Assert.IsTrue(_model.Undo());
+            Assert.IsTrue(_model.Recipe.SameAs(chosen));
+            Assert.AreEqual(Outfit, _model.OutfitId);
+            Assert.AreEqual(Outfit, _outfitPreviews[_outfitPreviews.Count - 1]);
+            Assert.AreEqual("Skipper", _model.Name, "the name is not a step");
+            _model.Reset();
+            Assert.IsTrue(_model.Undo());
+            Assert.IsTrue(_model.Recipe.SameAs(chosen));
+            Assert.IsTrue(_model.Undo());
+            Assert.AreEqual("", _model.OutfitId);
+            Assert.IsTrue(_model.Undo());
+            Assert.AreEqual("", _model.Recipe.Get("shirt"));
+            Assert.IsTrue(_model.Undo());
+            Assert.IsTrue(_model.Recipe.IsEmpty);
+            Assert.IsFalse(_model.CanUndo);
+            Assert.AreEqual(0, _writes);
+        }
+
+        [Test]
+        public void ChoosingWhatIsAlreadyChosen_IsNoStep()
+        {
+            Assert.IsTrue(_model.SelectColour("hair", _model.ColourValue("hair")));
+            Assert.IsFalse(_model.CanUndo, "the swatch already showing");
+            Assert.IsTrue(_model.SelectBody(Body));
+            Assert.IsTrue(_model.SelectBody(Body));
+            Assert.IsTrue(_model.SelectOutfit(""));
+            Assert.IsTrue(_model.Undo());
+            Assert.IsFalse(_model.CanUndo);
+        }
+
+        [Test]
+        public void RollAndUndoAreOfferedOnlyBesideTheLook()
+        {
+            Assert.IsTrue(_model.SelectBody(Body));
+            Assert.IsTrue(_model.CanRandomize && _model.CanUndo);
+            _model.Focus(_model.OutfitRow);
+            Assert.IsTrue(_model.CanRandomize && _model.CanUndo);
+            foreach (int row in new[] { _model.NameRow, _model.ResetRow, _model.CancelRow, _model.ConfirmRow })
+            {
+                _model.Focus(row);
+                Assert.IsFalse(_model.CanRandomize || _model.CanUndo, row.ToString());
+            }
+        }
+
+        [Test]
+        public void TheFirstLetterOnTheNameRow_StartsTheName()
+        {
+            _model.Type('r');
+            Assert.AreEqual("", _model.Name, "no other row takes letters");
+            _model.Focus(_model.NameRow);
+            _model.Type(' ');
+            _model.Type('\t');
+            Assert.IsFalse(_model.NameEditing);
+            foreach (char letter in "Rory W") _model.Type(letter);
+            Assert.IsTrue(_model.NameEditing);
+            Assert.AreEqual("Rory W", _model.Name);
+        }
+
+        [Test]
+        public void BackAsksOnceBeforeLosingAChoice()
+        {
+            Assert.IsTrue(_model.SelectBody(Body));
+            _model.Back();
+            Assert.IsTrue(_model.IsOpen && _model.LeaveAsked);
+            _model.Input(0f, 0f, false, false);
+            _model.Input(0f, 0f, true, false);
+            Assert.IsTrue(_model.IsOpen);
+            Assert.IsFalse(_model.LeaveAsked, "confirm stays");
+            Assert.AreEqual(Body, _model.Recipe.BuildId, "and chooses nothing");
+            _model.Back();
+            _model.Focus(_model.NameRow);
+            Assert.IsFalse(_model.LeaveAsked, "going on with the choices is an answer too");
+            _model.Back();
+            _model.Back();
+            Assert.IsFalse(_model.IsOpen);
+            Assert.IsFalse(GameServices.Appearance.IsPreviewing);
+            Assert.AreEqual(0, _writes);
+        }
+
+        [Test]
+        public void BackWithNothingChanged_AndTheCancelRow_LeaveAtOnce()
+        {
+            _model.Back();
+            Assert.IsFalse(_model.IsOpen);
+            var again = new CharacterCreatorModel(_builder, _wardrobe);
+            Assert.IsTrue(again.SelectBody(Body));
+            again.Focus(again.CancelRow);
+            again.Activate();
+            Assert.IsFalse(again.IsOpen);
+        }
+
+        [TestCase("blond", "Blond", "Blond")]
+        [TestCase("blond_g1", "Blond_g1", "Blond, greying")]
+        [TestCase("ash_g2", "Ash_g2", "Ash brown, mostly grey")]
+        [TestCase("salt", "Salt", "Salt and pepper")]
+        [TestCase("oil", "Oil", "Oilskin yellow")]
+        [TestCase("deep_light", "", "Deep light")]
+        [TestCase("", "", "")]
+        public void AColourReadsInPlainWords(string key, string label, string expected)
+            => Assert.AreEqual(expected, CharacterCreatorColours.Name(key, label));
+
+        [Test]
+        public void EveryColourOffered_HasItsOwnNameInTheFacesLetters()
+        {
+            foreach (string field in _model.ColourFields)
+            {
+                var names = new HashSet<string>();
+                foreach (string value in _model.ColourOptions(field))
+                {
+                    string name = CharacterCreatorColours.Name(value, _builder.Ramps.Ramp(field, value)?.Label);
+                    Assert.IsTrue(names.Add(name), field + " has two called " + name);
+                    foreach (char letter in name)
+                        Assert.IsTrue(char.IsLetter(letter) || letter == ' ' || letter == ',', field + " " + name);
+                }
+            }
+        }
+
+        [Test]
+        public void AChoicesPlaceIsCountedFromOne()
+        {
+            Assert.IsTrue(_model.SelectBody(_model.Bodies[2]));
+            Assert.IsTrue(_model.TryPosition(0, out int position, out int count));
+            Assert.AreEqual(3, position);
+            Assert.AreEqual(_model.Bodies.Count, count);
+            IReadOnlyList<string> skins = _model.ColourOptions("skin");
+            Assert.IsTrue(_model.SelectColour("skin", skins[skins.Count - 1]));
+            Assert.IsTrue(_model.TryPosition(Row("skin"), out position, out count));
+            Assert.AreEqual(skins.Count, position);
+            Assert.AreEqual(skins.Count, count);
+            Assert.IsFalse(_model.TryPosition(_model.NameRow, out _, out _));
+        }
+
+        private int Row(string field)
+        {
+            for (int i = 0; i < _model.ColourFields.Count; i++) if (_model.ColourFields[i] == field) return i + 1;
+            Assert.Fail(field + " is no colour row");
+            return -1;
         }
 
         private const string CharacterCreatorConfirmCopy = "Keep these choices";

@@ -922,6 +922,9 @@ MonoBehaviour:
     FrameRate: 60
   CreatorBackdropColor: {r: 0.921, g: 0.886, b: 0.8, a: 1}
   CreatorFigureHeightFraction: 0.6
+  CreatorGreyHairChanceAdult: 0.15
+  CreatorGreyHairChanceElder: 0.7
+  CreatorMinColourContrast: 0.1
   MeshArmClearancePx: 1
   HullFoam:
     TrailFlipSpeed: 0.15
