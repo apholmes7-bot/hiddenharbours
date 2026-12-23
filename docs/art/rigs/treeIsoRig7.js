@@ -773,6 +773,7 @@
   // its last bend it forks, a second thinner twig running to a point FEED_FORK of the mass's smallest radius off its
   // centre, square to the bend, so it meets the mass as two crooked twigs from one.
   const FEED_MIN = 6, FEED_BEND2 = 24, FEED_KINK = 0.14, FEED_FORK = 0.35;
+  const SMALL_PX = 5.4;                                  // a tamarack's bough shorter than this carries a twig or none: its top is a thin spire, not a brush
   const TAPER = [0.7, 0.05];                             // px of radius at a limb's tip, and per px of its run back from there
   function bareCrown(T, sp) {
     const f = TWIG_FORM[sp.key]; if (!f) return;
@@ -816,7 +817,7 @@
           if (K) { const a = pts[K], e = add(c, mul(rot(ax, d, Math.PI / 2 * (rnd(M.m * 5 + 3, 23) > 0 ? 1 : -1)), Math.min(M.R0[0], M.R0[1], M.R0[2]) * FEED_FORK)), pl = Math.hypot(e[0] - a[0], e[1] - a[1], e[2] - a[2]), rf = rAt(K / (K + 1)) * 0.8;   // the fork
             limb(T, a, add(mul(add(a, e), 0.5), [0, 0, (f.arc + FEED_ARC) * pl]), e, Math.max(0.6, rf), Math.max(0.5, rf * 0.7), MAT.TWIG, 1 + M.m, 2).spray = true; } } }
       const out = norm3([c[0], c[1], Math.max(0.2, 0.6 + f.up * 0.3) * Math.hypot(c[0], c[1]) + 1]);
-      for (let j = 0; j < f.n; j++) { const ax = rot(perp(out), out, j * Math.PI * 2 / f.n + rnd(M.m * 3 + j, 9)), dir = rot(out, ax, (0.5 + 0.3 * (rnd(M.m * 3 + j, 8) + 0.5)) * f.ang * 1.6 * D2R); grow(c, dir, size * f.len, 0.9, 0, 1 + M.m); }
+      const few = sp.conifer && size < SMALL_PX; for (let j = 0; j < (few ? (M.m % 3 ? 1 : 0) : f.n); j++) { const ax = rot(perp(out), out, j * Math.PI * 2 / f.n + rnd(M.m * 3 + j, 9)), dir = rot(out, ax, (0.5 + 0.3 * (rnd(M.m * 3 + j, 8) + 0.5)) * f.ang * 1.6 * D2R); grow(c, dir, size * f.len * (few ? 1.25 : 1), 0.9, few ? f.depth - 2 : 0, 1 + M.m); }
     }
     // A LIMB RUNS OUT IN TWIGS, NEVER IN A BLUNT END: a grown limb is no thicker than its run to its own farthest tip allows
     // (TAPER), and each tip carries two twigs more. (The stub of a lost limb, outside the crown, stays blunt.)
@@ -832,7 +833,7 @@
     for (let li = 0; li < n0; li++) { const L = T.limbs[li]; if (L.spray || L.level < 1) continue;
       const len = Math.hypot(L.b[0] - L.a[0], L.b[1] - L.a[1], L.b[2] - L.a[2]), steps = Math.floor(len / (f.shoot || SHOOT_EVERY));
       for (let q = 1; q <= steps; q++) { const t = q / (steps + 1), P = bez(L.a, L.c, L.b, t); if (!inside(P)) continue;
-        const d = norm3(sub(bez(L.a, L.c, L.b, Math.min(1, t + 0.05)), P)), ax = rot(perp(d), d, rnd(li * 37 + q, 5) * Math.PI * 2), M = near(P);
+        const d = norm3(sub(bez(L.a, L.c, L.b, Math.min(1, t + 0.05)), P)), ax = rot(perp(d), d, rnd(li * 37 + q, 5) * Math.PI * 2), M = near(P); if (sp.conifer && (Math.cbrt(M.R0[0] * M.R0[1] * M.R0[2]) < SMALL_PX)) continue;
         grow(P, rot(d, ax, f.ang * 1.3 * D2R), Math.cbrt(M.R0[0] * M.R0[1] * M.R0[2]) * f.len * 0.8, 0.7, 1, 1 + M.m); } }
   }
   // order: 0 = the first mass to change (top and outside), 1 = the last. A stable sort, so it is the tree's own.
