@@ -20,11 +20,11 @@
   function build(D, r) {
     const b = D.BODY, Q = [], eyes = [], feet = {}, m = D.matOf, A = {}, back = D.back || 0, dy = r.dy || 0;
     const sh = r.SH ? r.SH.slice() : add([0, b.sh[0], b.sh[1]], r.sh || [0, 0, 0]), hip = r.HIP ? r.HIP.slice() : add([0, b.hip[0], b.hip[1]], r.hip || [0, 0, 0]); sh[1] += dy; hip[1] += dy;
-    const mid = add(mix(sh, hip, 0.5), [r.bend || 0, 0, (r.arch != null ? r.arch : b.arch || 0)]), w = b.wide || 0.9, sq = { squash: [X, w] };
+    const mid = add(mix(sh, hip, 0.5), [r.bend || 0, 0, (r.arch != null ? r.arch : b.arch || 0)]), w = b.wide || 0.9, sq = { squash: [X, w] }, sf = { squash: [X, b.wideF || w] };
     const spineDir = unit(sub(sh, hip));
     // trunk: chest, waist, haunch
-    Q.push(cone(sh, mid, b.chest, b.waist, m.trunk, Object.assign({ part: 'trunk' }, sq)), cone(mid, hip, b.waist, b.haunch, m.trunk, Object.assign({ part: 'trunk' }, sq)));
-    if (b.breast) Q.push(cone(add(sh, mul(spineDir, b.breast[0])), sh, b.breast[1], b.chest * 0.9, m.breast || m.trunk, sq));
+    Q.push(cone(sh, mid, b.chest, b.waist, m.trunk, Object.assign({ part: 'trunk' }, sf)), cone(mid, hip, b.waist, b.haunch, m.trunk, Object.assign({ part: 'trunk' }, sq)));
+    if (b.breast) Q.push(cone(add(sh, mul(spineDir, b.breast[0])), sh, b.breast[1], b.chest * 0.9, m.breast || m.trunk, sf));
     if (b.rump) Q.push(cone(hip, sub(hip, mul(spineDir, b.rump[0])), b.haunch * 0.96, b.rump[1], m.rump || m.trunk, sq));
     // neck and head
     const nk = r.neck || [0.7, 0, 1], nd = dirOf(nk[1] || 0, nk[0]), n0 = add(sh, add(mul(spineDir, b.neckAt[0]), [0, 0, b.neckAt[1]])), n1 = add(n0, mul(nd, b.neck * (nk[2] != null ? nk[2] : 1)));
@@ -97,10 +97,11 @@
       const wz = o.waterZ !== undefined ? o.waterZ : (q.pose.waterZ !== undefined ? q.pose.waterZ : null); const st = q.stamp && headPx(q.stamp, dir); return P.paint(M, st ? q.Q.filter(g => !g.head) : q.Q, st ? [] : q.eyes, dir, { waterZ: wz, stamps: st ? [st] : [] });
     }
     /* D.HEAD: { key: letter -> [material, step], views: { 0..7: rows of letters }, at: { view: [column, row] of the head's middle } }.  The view is
-       the way the head faces, 0 north and clockwise as the headings are; a view that is not given keeps the solids.  A nod slides the
+       the way the head faces, 0 north and clockwise as the headings are; a view that is not given keeps the solids; `bib` rows at the foot of a view are the chest
+       under the chin and go when the head is down.  A nod slides the
        columns of a head seen from the side, a pixel at a time. */
     function headPx(h, dir) {
-      const V = P.mod(Math.round(dir + h.yaw / (Math.PI / 4)), 8), rows = D.HEAD.views[V]; if (!rows || h.el > (D.HEAD.up || 0.8)) return null; const [ax, ay] = D.HEAD.at[V], fx = [0, 1, 1, 1, 0, -1, -1, -1][V], el0 = h.el - (D.HEAD.el || 0), el = el0 > 0 ? el0 * 0.45 : el0, px = [];
+      const V = P.mod(Math.round(dir + h.yaw / (Math.PI / 4)), 8); let rows = D.HEAD.views[V]; if (!rows || h.el > (D.HEAD.up || 0.8)) return null; const bib = (D.HEAD.bib || {})[V]; if (bib && h.el < -0.4) rows = rows.slice(0, -bib); const [ax, ay] = D.HEAD.at[V], fx = [0, 1, 1, 1, 0, -1, -1, -1][V], el0 = h.el - (D.HEAD.el || 0), el = el0 > 0 ? el0 * 0.45 : el0, px = [];
       rows.forEach((row, y) => [...row].forEach((c, x) => { if (c === '.' || c === ' ') return; const k = D.HEAD.key[c], dx = x - ax; px.push([dx, y - ay - (fx ? Math.round(Math.sin(el) * dx * fx * 0.8) : 0), k[0], k[1], 0]); })); return { p: h.p, r: h.r, px };
     }
     const sheetOrder = () => { const o = []; for (const a of D.AORDER) for (let f = 0; f < D.ANIMS[a].n; f++) o.push({ anim: a, f }); return o; };

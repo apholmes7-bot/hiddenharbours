@@ -4,8 +4,8 @@
  "rig": "coyoteIsoRig.js",
  "global": "CoyoteIso",
  "speciesIdProposed": "wildlife.coyote",
- "rigSha256": "c21e5047832b07b4328f6ae06e37b93a253ed9a264a83cdca6fba61135509bae",
- "sheetRgbaSha256": "ac9e39ef9c09ffc741ffd8052160322f4884aa64733c7ba9fe0dc8e83d0486d1",
+ "rigSha256": "994902ccaf4eaa361f355ca95c0071c86a64ea04b1631e903b5dd540e9a357a5",
+ "sheetRgbaSha256": "df6fe2c7524fd16066c30d511d22bb38f7a31ecb06bed1d48c8a893fe888a61a",
  "cell": {
   "w": 64,
   "h": 64

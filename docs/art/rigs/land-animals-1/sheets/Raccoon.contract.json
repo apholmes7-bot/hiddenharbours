@@ -4,7 +4,7 @@
  "rig": "raccoonIsoRig.js",
  "global": "RaccoonIso",
  "speciesIdProposed": "wildlife.raccoon",
- "rigSha256": "be2b2a9b4042746f0242a16065ffd80b0749524072363b7f79861db71dff80cd",
+ "rigSha256": "086ab41fbbb2793f3e78ad552d03592b4bb60fe0cab0230d7ea472853c4d5dfb",
  "sheetRgbaSha256": "0c64ed5fc6573b5f20f76c2e9a1dbd7a492cbf8d31c15186e9c48e1e63482f97",
  "cell": {
   "w": 64,
