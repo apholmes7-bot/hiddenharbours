@@ -74,7 +74,7 @@
    "doors": []
   },
   {
-   "n": 7.9,
+   "n": 7.4,
    "e0": 4.55,
    "e1": 5.8,
    "heightM": 0.9,
@@ -84,7 +84,7 @@
   },
   {
    "e": 4.55,
-   "n0": 7.83,
+   "n0": 7.33,
    "n1": 9.4,
    "heightM": 0.9,
    "doors": []
@@ -339,7 +339,7 @@
    "piece": "table",
    "picture": "sf_table_pottery_f8775_S",
    "from": "shop-fittings-1",
-   "at": [3.3, 2.45],
+   "at": [3.3, 2.6],
    "z": 0,
    "face": "S",
    "goods": "pottery",
@@ -348,7 +348,7 @@
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 2.1
+   "sortN": 2.25
   },
   {
    "id": "classTable.16",
@@ -499,7 +499,7 @@
    "piece": "potteryWheel",
    "picture": "sf_potteryWheel_W",
    "from": "shop-fittings-1",
-   "at": [5.35, 6.4],
+   "at": [5.35, 5.55],
    "z": 0,
    "face": "W",
    "goods": null,
@@ -508,7 +508,7 @@
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 6
+   "sortN": 5.15
   },
   {
    "id": "easel.26",
@@ -601,7 +601,7 @@
  "customers": {
   "gallery": [
    [-3.6, 3.2],
-   [-1.9, 7.2],
+   [-1.9, 7.6],
    [3.3, 3.4]
   ]
  },
@@ -638,7 +638,7 @@
    },
    {
     "row": "table.15",
-    "at": [3.3, 1.6],
+    "at": [3.3, 1.75],
     "face": "N"
    },
    {
@@ -731,7 +731,7 @@
     "piece": "dustCloth",
     "picture": "sf_dustCloth_949f2_S",
     "from": "shop-fittings-1",
-    "at": [3.3, 2.45],
+    "at": [3.3, 2.6],
     "z": 0.78,
     "face": "S"
    }

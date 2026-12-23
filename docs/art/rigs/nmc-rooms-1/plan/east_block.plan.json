@@ -87,7 +87,7 @@
    "n1": 12.2,
    "heightM": 2.7,
    "doors": [
-    [3, 3.95]
+    [3, 4.2]
    ]
   },
   {
@@ -100,7 +100,7 @@
    ]
   },
   {
-   "n": 10.6,
+   "n": 10.2,
    "e0": -1.3,
    "e1": 0.03,
    "heightM": 0.9,
@@ -110,7 +110,7 @@
   },
   {
    "e": -1.3,
-   "n0": 10.53,
+   "n0": 10.13,
    "n1": 12.2,
    "heightM": 0.9,
    "doors": []
@@ -232,18 +232,18 @@
   {
    "id": "stepShelf.6",
    "piece": "stepShelf",
-   "picture": "sf_stepShelf_preserves_3ecc1_E",
+   "picture": "sf_stepShelf_preserves_86284_E",
    "from": "shop-fittings-1",
-   "at": [-5.75, 2.9],
+   "at": [-5.75, 2.4],
    "z": 0,
    "face": "E",
    "goods": "preserves",
-   "footprint": [0.6, 1.8],
+   "footprint": [0.6, 1.6],
    "topM": 1.2,
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 2
+   "sortN": 1.6
   },
   {
    "id": "chowderPot.7",
@@ -479,7 +479,7 @@
    },
    {
     "row": "stepShelf.6",
-    "at": [-4.95, 2.9],
+    "at": [-4.95, 2.4],
     "face": "W"
    }
   ],

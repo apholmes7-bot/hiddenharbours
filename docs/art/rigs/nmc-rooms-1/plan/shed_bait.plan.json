@@ -72,7 +72,7 @@
    "piece": "iceBin",
    "picture": "sf_iceBin_99c09_S",
    "from": "shop-fittings-1",
-   "at": [2.2, 1.9],
+   "at": [2.2, 1.5],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -81,7 +81,7 @@
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 1.42
+   "sortN": 1.02
   },
   {
    "id": "pallet.3",
@@ -223,7 +223,7 @@
    },
    {
     "row": "iceBin.2",
-    "at": [2.2, 1],
+    "at": [2.2, 0.6],
     "face": "N"
    }
   ],

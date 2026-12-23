@@ -128,7 +128,7 @@
    "sortN": -2.9
   },
   {
-   "id": "wallShelf.2",
+   "id": "keepershelf",
    "piece": "wallShelf",
    "picture": "sf_wallShelf_gear_e192b_S",
    "from": "shop-fittings-1",
@@ -534,7 +534,7 @@
    "piece": "tableFour",
    "picture": "sf_tableFour_a37f0_S",
    "from": "shop-fittings-1",
-   "at": [6.6, 1],
+   "at": [6.6, 0.7],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -543,14 +543,14 @@
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 0.57
+   "sortN": 0.27
   },
   {
    "id": "chair.28",
    "piece": "chair",
    "picture": "sf_chair_S",
    "from": "shop-fittings-1",
-   "at": [6.3, 1.7],
+   "at": [6.3, 1.38],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -559,14 +559,14 @@
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 1.49
+   "sortN": 1.17
   },
   {
    "id": "chair.29",
    "piece": "chair",
    "picture": "sf_chair_S",
    "from": "shop-fittings-1",
-   "at": [6.9, 1.7],
+   "at": [6.9, 1.38],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -575,14 +575,14 @@
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 1.49
+   "sortN": 1.17
   },
   {
    "id": "chair.30",
    "piece": "chair",
    "picture": "sf_chair_N",
    "from": "shop-fittings-1",
-   "at": [6.3, 0.35],
+   "at": [6.3, 0.05],
    "z": 0,
    "face": "N",
    "goods": null,
@@ -591,7 +591,7 @@
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 0.14
+   "sortN": -0.16
   },
   {
    "id": "lockers.31",
@@ -637,7 +637,7 @@
    "footprint": [0.58, 0.44],
    "topM": 0.9,
    "mount": "ground",
-   "blocks": true,
+   "blocks": false,
    "walkedOn": false,
    "sortN": 6.26
   },
@@ -653,7 +653,7 @@
    "footprint": [0.46, 0.7],
    "topM": 0.9,
    "mount": "ground",
-   "blocks": true,
+   "blocks": false,
    "walkedOn": false,
    "sortN": 6
   },
@@ -726,7 +726,7 @@
   ],
   "browse": [
    {
-    "row": "wallShelf.2",
+    "row": "keepershelf",
     "at": [7.9, -2],
     "face": "N"
    },
@@ -764,17 +764,17 @@
   "sit": [
    {
     "row": "chair.28",
-    "at": [6.3, 1.7],
+    "at": [6.3, 1.38],
     "face": "S"
    },
    {
     "row": "chair.29",
-    "at": [6.9, 1.7],
+    "at": [6.9, 1.38],
     "face": "S"
    },
    {
     "row": "chair.30",
-    "at": [6.3, 0.35],
+    "at": [6.3, 0.05],
     "face": "N"
    }
   ],

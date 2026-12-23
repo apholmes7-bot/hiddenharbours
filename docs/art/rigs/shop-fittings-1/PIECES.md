@@ -45,8 +45,8 @@ edge; of a wall piece the wall; a table piece goes just after what it stands on.
 | `counterCorner` | Corner counter | 1.6 x 1.6 | 0.95 | on the floor | yes | 1 | serve (-0.3, 0.3) |
 | `till` | Till | 0.42 x 0.4 | 0.4 | on another piece | no | 1 | - |
 | `wallShelf` | Wall shelving | 1.7 x 0.34 | 1.75 | on the floor | yes | 5 | browse (0, -0.67) |
-| `stepShelf` | Stepped shelving | 2.2 x 0.72 | 1.2 | on the floor | yes | 28 | browse (0, -0.86) |
-| `island` | Low island shelf | 2.1 x 0.7 | 0.95 | on the floor | yes | 12 | browse (0, -0.85) (0, 0.85) |
+| `stepShelf` | Stepped shelving | 2.2 x 0.72 | 1.2 | on the floor | yes | 29 | browse (0, -0.86) |
+| `island` | Low island shelf | 2.1 x 0.7 | 0.95 | on the floor | yes | 11 | browse (0, -0.85) (0, 0.85) |
 | `table` | Display table | 1.3 x 0.75 | 0.78 | on the floor | yes | 6 | browse (0, -0.88) |
 | `stage` | Window stage | 4.6 x 0.55 | 0.5 | on the floor | yes | 16 | browse (0, 0.78) |
 | `pegBoard` | Peg board | 1.5 x 0.12 | 2.1 | on the wall | no | 1 | - |
@@ -107,7 +107,7 @@ edge; of a wall piece the wall; a table piece goes just after what it stands on.
 | `oven` | Brick bread oven (big thing) | 2.3 x 1.3 | 2.6 | on the floor | yes | 1 | cook (0, -1.15) |
 | `doughTable` | Dough table | 1.5 x 0.8 | 0.85 | on the floor | yes | 1 | cook (0, -0.85) |
 | `trayRack` | Rack of trays | 0.78 x 0.55 | 1.8 | on the floor | yes | 1 | - |
-| `sacks` | Flour sacks | 1 x 0.55 | 0.7 | on the floor | yes | 2 | - |
+| `sacks` | Flour sacks | 1 x 0.55 | 0.7 | on the floor | yes | 1 | - |
 | `coffeeMachine` | Coffee machine | 0.72 x 0.45 | 0.6 | on another piece | no | 1 | - |
 | `cuttingTable` | Cutting table with cloth | 1.3 x 0.7 | 0.9 | on the floor | yes | 1 | - |
 | `classTable` | Class table with paints | 1.6 x 0.85 | 0.76 | on the floor | yes | 1 | seatSpots (-0.5, -0.72) (0.5, -0.72) |
@@ -196,7 +196,7 @@ edge; of a wall piece the wall; a table piece goes just after what it stands on.
 | `deli` | deli | `glassCounter` |
 | `preserves` | deli | `stepShelf` |
 | `fish` | seafood | inside other pieces |
-| `chandlery` | chandlery | `island` |
+| `chandlery` | chandlery | `island`, `stepShelf` |
 | `gear` | gear | `island`, `stepShelf`, `wallShelf` |
 | `marine` | marine | `island`, `stockRack` |
 | `stock` | stock | `stockRack` |

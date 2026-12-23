@@ -14,7 +14,7 @@
     297
    ],
    "bytes": 228144,
-   "sha256": "05fab4c0c32e5a43105a07f1aa5bf9465b0fb7e7bf8a7c0a1ad79f7a87f198f4"
+   "sha256": "6806224204fa6a01fb5b4662bc815645318f397875897263a49dc8af74033e19"
   },
   {
    "name": "nmRoom_chandlery",
@@ -38,7 +38,7 @@
     349
    ],
    "bytes": 506544,
-   "sha256": "cd3e32c10eb7faef2ff3e03c2abac9408a44724a215e60ab467778a53baed533"
+   "sha256": "54ea62ebfa5c64321dbf9c2c2416f3720dec8cd89593deb1ea299ab157bdabb6"
   },
   {
    "name": "nmRoom_east_block",
@@ -50,7 +50,7 @@
     326
    ],
    "bytes": 524552,
-   "sha256": "9a373389504eb6ff2a0abdf39050a68f5ff3f8f7a2c25b4056826c2daf2103d1"
+   "sha256": "48a7030bcc0744a59b604d2610199c657fccf7e7c50f886212ed6e58a19952e1"
   },
   {
    "name": "nmRoom_east_corner",
@@ -62,7 +62,7 @@
     330
    ],
    "bytes": 345312,
-   "sha256": "b0ef95cc88a62dbbd38549b750eb61fabc6d1d57cbcd513dbeabc4d237088c56"
+   "sha256": "bc02d3e23d4bb6d832a6a095ef257fb1dec73f82021c32cbbf1da5643bfb020a"
   },
   {
    "name": "nmRoom_flowers",
@@ -74,7 +74,7 @@
     287
    ],
    "bytes": 220384,
-   "sha256": "51b1415348bab16ced191105d6ae703f16656f549d152db68e6ebda502cd1e52"
+   "sha256": "8db5477bf7899efb7a658b05cb1ad98d7cc7b68080993be1db502996e5023066"
   },
   {
    "name": "nmRoom_gallery",
@@ -86,7 +86,7 @@
     268
    ],
    "bytes": 409160,
-   "sha256": "ffb73a3ff28f48c178cad039d672e41613a2db9ed05eac375af61ea856355fdf"
+   "sha256": "49b53c1df380a07e54de25dca45fdd07cc4463d91024845089f74d4f1c449a83"
   },
   {
    "name": "nmRoom_hall",
@@ -110,7 +110,7 @@
     297
    ],
    "bytes": 303408,
-   "sha256": "7b3ac8356521c4ac19a15c7a57a17d09e8c3e29a315206bfc11dbd582e93d24d"
+   "sha256": "73bd93ff9439e4ce84f5b435d9db589527ba392baac038bcf1d79ae33631e697"
   },
   {
    "name": "nmRoom_pharmacy",
@@ -122,7 +122,7 @@
     268
    ],
    "bytes": 341320,
-   "sha256": "097cb1f4ee201420f8c72d02155ba5647be19113fbc104b58402d8d6831e1dcb"
+   "sha256": "9c5d94100803dc318ac8681a796b210fc9eef3e412d07dfca89ae7e0e1b9360c"
   },
   {
    "name": "nmRoom_plant_front",
@@ -146,7 +146,7 @@
     268
    ],
    "bytes": 298920,
-   "sha256": "0f88015b4dd3e770635af8a6e10fb707580a97fe1328e665761c504f15c02f78"
+   "sha256": "927232646e8991e8772d938f710533305645b33dc59401d0d704ba04b0ab340f"
   },
   {
    "name": "nmRoom_restaurant",
@@ -290,7 +290,7 @@
     276
    ],
    "bytes": 410704,
-   "sha256": "957e38d5d852aa717f724e5a921684b75afe403ed17c42eee056b3730d209211"
+   "sha256": "5cded364033a6c69be79723a1edce143f79f6fd20d98d8b9717560db9dcd842a"
   },
   {
    "name": "nmRoom_west_block",
@@ -302,7 +302,7 @@
     328
    ],
    "bytes": 543400,
-   "sha256": "b10089bb65d83c46dc08712126c7417e518bd5fa7cd381d8f2c24ef916ffe55c"
+   "sha256": "f134f2e9c0d893c701a832c53717c9436cc5d7d0f18d844fe06e340484a0e6f7"
   },
   {
    "name": "nmRoom_wholesale_boat",
@@ -338,7 +338,7 @@
     268
    ],
    "bytes": 273480,
-   "sha256": "2ee3d21811f87cc68baae682d6e86edc425824e0311887885b2ac53ffca95aef"
+   "sha256": "01540a133cb46f2a6fc523b3fab58a3d33c84604f9df7fa14038ac4e10e1ef8a"
   }
  ],
  "pieces": [
@@ -2609,11 +2609,11 @@
    "sha256": "e0661a65d4d2819230cfbfe533d0ad3d0c8a60277253bfe2665285852eb8ddfc"
   },
   {
-   "name": "sf_counter_chocolates_74001_E",
+   "name": "sf_counter_chocolates_02846_E",
    "key": "counter",
    "face": "E",
    "options": {
-    "w": 1.8,
+    "w": 1.7,
     "d": 0.6,
     "mat": "sfChoc",
     "topMat": "sfTile",
@@ -2621,23 +2621,23 @@
    },
    "footprintM": [
     0.6,
-    1.8
+    1.7
    ],
    "heightM": 0.95,
    "mount": "ground",
    "walk": "solid",
    "w": 23,
-   "h": 62,
+   "h": 60,
    "pivotPx": [
     11,
-    43
+    42
    ],
-   "bytes": 5704,
+   "bytes": 5520,
    "usedBy": [
     "corner_block"
    ],
    "lamps": [],
-   "sha256": "f0748ec89409a13266aea434b3397b97b8dbb026fe4170038116ea743b4ff11b"
+   "sha256": "862d4a2ebc25fc9a6ca210906ba02b8460947b95a6508be245910b71e36d71a8"
   },
   {
    "name": "sf_counter_d0042_S",
@@ -4431,6 +4431,36 @@
    "sha256": "7b1de3a98e94129ba3208905f1070bd0fb94552da8166a3345e5e5b3deec713a"
   },
   {
+   "name": "sf_dustCloth_56eaf_E",
+   "key": "dustCloth",
+   "face": "E",
+   "options": {
+    "w": 1.7,
+    "d": 0.6,
+    "fall": 0.22,
+    "mat": "sfTaupe"
+   },
+   "footprintM": [
+    0.6,
+    1.7
+   ],
+   "heightM": 0.16,
+   "mount": "over",
+   "walk": "behind",
+   "w": 22,
+   "h": 38,
+   "pivotPx": [
+    11,
+    20
+   ],
+   "bytes": 3344,
+   "usedBy": [
+    "corner_block"
+   ],
+   "lamps": [],
+   "sha256": "0aac77116a8d1cba3198b1bd0411517e9a9d90db721a31c123e58564ec9b44c1"
+  },
+  {
    "name": "sf_dustCloth_5cfb7_S",
    "key": "dustCloth",
    "face": "S",
@@ -4609,36 +4639,6 @@
    ],
    "lamps": [],
    "sha256": "4b042df067c58c38d01376356580fd626243ab19d5569e08cd33981d311a1dba"
-  },
-  {
-   "name": "sf_dustCloth_8fb49_E",
-   "key": "dustCloth",
-   "face": "E",
-   "options": {
-    "w": 1.8,
-    "d": 0.6,
-    "fall": 0.22,
-    "mat": "sfTaupe"
-   },
-   "footprintM": [
-    0.6,
-    1.8
-   ],
-   "heightM": 0.16,
-   "mount": "over",
-   "walk": "behind",
-   "w": 22,
-   "h": 41,
-   "pivotPx": [
-    11,
-    21
-   ],
-   "bytes": 3608,
-   "usedBy": [
-    "corner_block"
-   ],
-   "lamps": [],
-   "sha256": "905b18880e0f1b0ce75734fb9c9bfb99d05d45fec9cf81ba41d6eb7921e9450b"
   },
   {
    "name": "sf_dustCloth_949f2_S",
@@ -6108,37 +6108,6 @@
    "sha256": "82c0e3af4bd74be7fbc8b11e5d435c16e5ba3b0ced2d920558047750067b8fab"
   },
   {
-   "name": "sf_island_chandlery_d3d9f_S",
-   "key": "island",
-   "face": "S",
-   "options": {
-    "w": 2,
-    "d": 0.6,
-    "mat": "tvOak",
-    "goods": "chandlery",
-    "seed": 5
-   },
-   "footprintM": [
-    2,
-    0.6
-   ],
-   "heightM": 0.95,
-   "mount": "ground",
-   "walk": "solid",
-   "w": 68,
-   "h": 38,
-   "pivotPx": [
-    34,
-    31
-   ],
-   "bytes": 10336,
-   "usedBy": [
-    "chandlery"
-   ],
-   "lamps": [],
-   "sha256": "82c0e3af4bd74be7fbc8b11e5d435c16e5ba3b0ced2d920558047750067b8fab"
-  },
-  {
    "name": "sf_island_gear_d7ac7_S",
    "key": "island",
    "face": "S",
@@ -6714,6 +6683,7 @@
    ],
    "bytes": 2236,
    "usedBy": [
+    "corner_block",
     "east_block",
     "flowers",
     "shed_bait",
@@ -8493,33 +8463,6 @@
    "sha256": "1bca0ac8f570be0fdd0f209b14784dcba71567a9ee860e4d31c181608413140c"
   },
   {
-   "name": "sf_sacks_4ee14_S",
-   "key": "sacks",
-   "face": "S",
-   "options": {
-    "k": 1
-   },
-   "footprintM": [
-    1,
-    0.55
-   ],
-   "heightM": 0.7,
-   "mount": "ground",
-   "walk": "solid",
-   "w": 26,
-   "h": 21,
-   "pivotPx": [
-    14,
-    22
-   ],
-   "bytes": 2184,
-   "usedBy": [
-    "corner_block"
-   ],
-   "lamps": [],
-   "sha256": "0264ec6f736d42cb38e02f9ca2371d1d0a9ad40ffe8cf626bf9876c1eeb9d697"
-  },
-  {
    "name": "sf_sacks_S",
    "key": "sacks",
    "face": "S",
@@ -8539,7 +8482,6 @@
    ],
    "bytes": 2184,
    "usedBy": [
-    "corner_block",
     "east_corner",
     "shed_bait"
    ],
@@ -9740,6 +9682,38 @@
    "sha256": "9524545bd3ec0d191a2d86ac9cfb32e173ee1c66b06c93769f331944c6bbaabd"
   },
   {
+   "name": "sf_stepShelf_chandlery_5bf98_E",
+   "key": "stepShelf",
+   "face": "E",
+   "options": {
+    "w": 2,
+    "d": 0.65,
+    "h": 1.05,
+    "mat": "tvOak",
+    "goods": "chandlery",
+    "seed": 5
+   },
+   "footprintM": [
+    0.65,
+    2
+   ],
+   "heightM": 1.05,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 23,
+   "h": 69,
+   "pivotPx": [
+    11,
+    47
+   ],
+   "bytes": 6348,
+   "usedBy": [
+    "chandlery"
+   ],
+   "lamps": [],
+   "sha256": "89bf47078a4eefa7791625875f62f57ece80f3212b3c6fa1afc267a55dadf7a7"
+  },
+  {
    "name": "sf_stepShelf_china_5b189_W",
    "key": "stepShelf",
    "face": "W",
@@ -9831,11 +9805,11 @@
    "sha256": "5eeceb5b99b739703cdd7c50aed5bd28cec325eb6a847e2770a4e32817eb2fcc"
   },
   {
-   "name": "sf_stepShelf_fudge_6dbef_E",
+   "name": "sf_stepShelf_fudge_2a7e3_E",
    "key": "stepShelf",
    "face": "E",
    "options": {
-    "w": 1.6,
+    "w": 1,
     "d": 0.6,
     "h": 1.05,
     "mat": "tvWhite",
@@ -9843,23 +9817,23 @@
    },
    "footprintM": [
     0.6,
-    1.6
+    1
    ],
    "heightM": 1.05,
    "mount": "ground",
    "walk": "solid",
    "w": 26,
-   "h": 60,
+   "h": 48,
    "pivotPx": [
     13,
-    43
+    37
    ],
-   "bytes": 6240,
+   "bytes": 4992,
    "usedBy": [
     "corner_block"
    ],
    "lamps": [],
-   "sha256": "3b792312e790935998a440f10b7485ba7d3e560c63974867ed37dd3fdc95ef6e"
+   "sha256": "408d7c88ff96d82b80cc511bb77723fdacd2014c767fcf28bb90048cb86ce1cd"
   },
   {
    "name": "sf_stepShelf_gear_19c09_E",
@@ -10230,36 +10204,6 @@
    "sha256": "1e2c4cdeb39466d3f7e559e6193e3c829170e157134840563a9b4696912089cf"
   },
   {
-   "name": "sf_stepShelf_preserves_3ecc1_E",
-   "key": "stepShelf",
-   "face": "E",
-   "options": {
-    "w": 1.8,
-    "d": 0.6,
-    "mat": "tvWhite",
-    "goods": "preserves"
-   },
-   "footprintM": [
-    0.6,
-    1.8
-   ],
-   "heightM": 1.2,
-   "mount": "ground",
-   "walk": "solid",
-   "w": 22,
-   "h": 69,
-   "pivotPx": [
-    11,
-    49
-   ],
-   "bytes": 6072,
-   "usedBy": [
-    "east_block"
-   ],
-   "lamps": [],
-   "sha256": "ae4953afea72bc9a62476f80b6ba309a82ae884c941365a3a3b3ca8a07807848"
-  },
-  {
    "name": "sf_stepShelf_preserves_3ee57_E",
    "key": "stepShelf",
    "face": "E",
@@ -10289,6 +10233,36 @@
    ],
    "lamps": [],
    "sha256": "9537f78fb6a8d371956cbc0688088f8664753a8bdefb4eb8170b864200e282e5"
+  },
+  {
+   "name": "sf_stepShelf_preserves_86284_E",
+   "key": "stepShelf",
+   "face": "E",
+   "options": {
+    "w": 1.6,
+    "d": 0.6,
+    "mat": "tvWhite",
+    "goods": "preserves"
+   },
+   "footprintM": [
+    0.6,
+    1.6
+   ],
+   "heightM": 1.2,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 22,
+   "h": 64,
+   "pivotPx": [
+    11,
+    47
+   ],
+   "bytes": 5632,
+   "usedBy": [
+    "east_block"
+   ],
+   "lamps": [],
+   "sha256": "6c0f04b3743e7181a6aae12cc6fb92a70cff49ca3bf3a32518d300d00bc09d74"
   },
   {
    "name": "sf_stepShelf_shipbits_572c1_W",
@@ -12019,8 +11993,8 @@
  ],
  "totals": {
   "roomsBytes": 9594020,
-  "piecesBytes": 3143816,
+  "piecesBytes": 3135508,
   "rooms": 28,
-  "pieces": 387
+  "pieces": 386
  }
 }

@@ -132,11 +132,11 @@
    "n1": 12.3,
    "heightM": 2.7,
    "doors": [
-    [9.05, 9.97]
+    [9, 10.2]
    ]
   },
   {
-   "n": 10.7,
+   "n": 10.35,
    "e0": -3,
    "e1": -1.3,
    "heightM": 0.9,
@@ -148,7 +148,7 @@
  "stairs": [
   {
    "e": -1.2,
-   "n0": 9.6,
+   "n0": 10.12,
    "n1": 12.3,
    "w": 0.95
   }
@@ -407,7 +407,7 @@
    "piece": "bookBoxes",
    "picture": "sf_bookBoxes_4ee14_S",
    "from": "shop-fittings-1",
-   "at": [-2.65, 10.1],
+   "at": [-2.65, 9.28],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -416,7 +416,7 @@
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 9.82
+   "sortN": 9
   },
   {
    "id": "toilet.16",
@@ -729,7 +729,7 @@
   "books": [
    [-1.5, 5.9],
    [-4.2, 10.4],
-   [-2.35, 2]
+   [-2.35, 1.6]
   ]
  },
  "places": {

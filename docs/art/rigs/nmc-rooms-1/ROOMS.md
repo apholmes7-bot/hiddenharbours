@@ -7,7 +7,7 @@ included; a picture shared by two buildings is counted in both.
 |---|---|---|---|---|---|---|---|---|
 | `nmRoom_antiques` | `structure.nmc_main_street_antiques` | 194 x 294 | 97, 297 | 0.22 | 0.07 | 17 | 3 + 6 | The antiques shop; The mending room |
 | `nmRoom_chandlery` | `structure.nmc_chandlery` | 290 x 212 | 145, 142 | 0.23 | 0.16 | 18 | 2 + 4 | The chandlery; The back store |
-| `nmRoom_corner_block` | `structure.nmc_main_street_corner_block` | 366 x 346 | 183, 349 | 0.48 | 0.33 | 50 | 8 + 15 | The bakery and its café corner; The bakehouse; The clothing boutique; The sewing room; The flats’ stair and the shops’ washroom; The ice cream and fudge shop; The ice cream shop’s cold store; The chocolates and candy; The chocolatier’s store |
+| `nmRoom_corner_block` | `structure.nmc_main_street_corner_block` | 366 x 346 | 183, 349 | 0.48 | 0.33 | 49 | 8 + 16 | The bakery and its café corner; The bakehouse; The clothing boutique; The sewing room; The flats’ stair and the shops’ washroom; The ice cream and fudge shop; The ice cream shop’s cold store; The chocolates and candy; The chocolatier’s store |
 | `nmRoom_east_block` | `structure.nmc_main_street_east_block` | 406 x 323 | 203, 326 | 0.50 | 0.12 | 18 | 2 + 9 | The fish market; The cutting room; The flats’ hall; The ground floor flat (a home: for a later pass) |
 | `nmRoom_east_corner` | `structure.nmc_main_street_east_corner` | 264 x 327 | 132, 330 | 0.33 | 0.11 | 25 | 4 + 12 | The deli; The barber; The back room the deli and the barber share; The flats’ stair, from the back lane |
 | `nmRoom_flowers` | `structure.nmc_main_street_flowers` | 194 x 284 | 97, 287 | 0.21 | 0.09 | 15 | 2 + 6 | The flower shop; The potting room |

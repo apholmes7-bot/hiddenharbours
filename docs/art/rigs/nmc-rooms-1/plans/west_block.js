@@ -11,9 +11,9 @@
       { id: 'gifts_back', name: 'The gift shop’s back room', back: true, areas: [[1.3, 3.0, 8.9, 12.3]], floor: F.boards('tvPine', { lo: 1 }), wall: plain },
       { id: 'hall', name: 'The flats’ stair, from the back lane', hall: true, areas: [[-1.3, 1.3, 8.9, 12.3]], floor: F.tiles('sfStone', { lo: 2 }), wall: plain }],
     walls: [{ e: 0, n0: 0.2, n1: 8.9, kind: 'party' }, { n: 8.9, e0: -3.07, e1: 0, of: 'books', doors: [[-2.35, -1.4]] }, { n: 8.9, e0: 0, e1: 3.07, of: 'gifts', doors: [[1.75, 2.75]] },
-      { e: -3.0, n0: 8.9, n1: 12.3 }, { e: 3.0, n0: 8.9, n1: 12.3 }, { e: -1.3, n0: 8.9, n1: 12.3, kind: 'party' }, { e: 1.3, n0: 8.9, n1: 12.3, kind: 'party', doors: [[9.05, 9.97]] }, { n: 10.7, e0: -3.0, e1: -1.3, of: 'books_back', doors: [[-2.32, -1.4]] }],
-    stairs: [{ e: -1.2, n0: 9.6, n1: 12.3, w: 0.95 }], backDoors: [{ e0: 0.1, e1: 1.0, mat: 'sfGreen' }],
-    keepers: [{ room: 'gifts', at: [4.9, 8.7], face: 'S' }, { room: 'books', at: [-2.55, 8.1], face: 'S' }], customers: { gifts: [[4.6, 7.0], [1.7, 2.6], [4.6, 4.2]], books: [[-1.5, 5.9], [-4.2, 10.4], [-2.35, 2.0]] },
+      { e: -3.0, n0: 8.9, n1: 12.3 }, { e: 3.0, n0: 8.9, n1: 12.3 }, { e: -1.3, n0: 8.9, n1: 12.3, kind: 'party' }, { e: 1.3, n0: 8.9, n1: 12.3, kind: 'party', doors: [[9.0, 10.2]] }, { n: 10.35, e0: -3.0, e1: -1.3, of: 'books_back', doors: [[-2.32, -1.4]] }],
+    stairs: [{ e: -1.2, n0: 10.12, n1: 12.3, w: 0.95 }], backDoors: [{ e0: 0.1, e1: 1.0, mat: 'sfGreen' }],
+    keepers: [{ room: 'gifts', at: [4.9, 8.7], face: 'S' }, { room: 'books', at: [-2.55, 8.1], face: 'S' }], customers: { gifts: [[4.6, 7.0], [1.7, 2.6], [4.6, 4.2]], books: [[-1.5, 5.9], [-4.2, 10.4], [-2.35, 1.6]] },
     rows: [
       ['stage', -3.82, 0.5, 'S', { w: 4.6, d: 0.55, mat: 'awnG', show: [['bookOpenBig', -0.95], ['stackTall', 1.0], ['faceBook', -2.0, ['sfPlum']], ['faceBook', 0.05, ['sfBlue']], ['stackBooks', 1.85, ['sfGreen', 'tvGold']]] }],
       ['doormat', -0.85, 0.75, 'S', { w: 0.95, d: 0.6 }], ['rug', -1.1, 4.3, 'S', { w: 1.1, d: 5.4, mat: 'tvRed' }],
@@ -22,7 +22,7 @@
       ['counter', -2.75, 7.35, 'S', { w: 2.0, d: 0.6, mat: 'tvWalnut', topMat: 'tvOak' }], ['till', -3.45, 7.35, 'S', { z: 0.95 }], 
       ['bookWall', -4.68, 11.86, 'S', { w: 3.0, ladder: 0.75 }], ['home:armchair', -5.75, 9.75, 'E', {}], ['home:globe', -3.4, 9.35, 'S', {}],
       ['deskLamp', -1.98, 7.4, 'S', { z: 0.95 }], ['tavern:floorLamp', -6.0, 11.1, 'S', {}], ['sconce', -2.2, 12.3, 'S', {}],
-      ['bookBoxes', -2.65, 10.1, 'S', { k: 1 }], ['appliance:toilet', -2.6, 11.9, 'S'], ['appliance:basin', -1.75, 12.05, 'S'],
+      ['bookBoxes', -2.65, 9.28, 'S', { k: 1 }], ['appliance:toilet', -2.6, 11.9, 'S'], ['appliance:basin', -1.75, 12.05, 'S'],
       // the gift shop
       ['stage', 3.82, 0.5, 'S', { w: 4.6, d: 0.55, mat: 'navy', show: [['miniLight', -1.9], ['lightBig', -0.95], ['miniBoat', 0.1, ['sfBlue']], ['boatBig', 1.05], ['lobsterToy', 1.95]] }], ['doormat', 0.85, 0.75, 'S', { w: 0.95, d: 0.6, mat: 'sfNavy' }],
       ['stepShelf', 5.93, 4.9, 'W', { w: 2.6, d: 0.72, mat: 'tvWhite', goods: 'gifts' }], ['table', 3.25, 2.75, 'S', { w: 1.6, d: 0.85, goods: 'gifts', cloth: 'sfNavy', mat: 'tvPine' }], ['table', 3.25, 5.3, 'S', { w: 1.6, d: 0.85, goods: 'pottery', cloth: 'sfTeal', mat: 'tvPine', seed: 5 }], ['cardSpinner', 5.6, 2.2, 'S', {}],

@@ -43,7 +43,7 @@ above that floor.
 
 | Today | New | Notes |
 |---|---|---|
-| `MainStreetShops/NmcMainStreet_chandlery_room.png` | `nmRoom_chandlery` | Same plan. **The back store is now an open room** behind a 0.9 m wall, so the block `BackStoreWall` becomes a wall with a doorway |
+| `MainStreetShops/NmcMainStreet_chandlery_room.png` | `nmRoom_chandlery` | Same plan, but the counter stands 0.3 m further south, so that somebody fits behind it, and the west floor shelf now stands against the west wall. **The back store is now an open room** behind a 0.9 m wall, so the block `BackStoreWall` becomes a wall with a doorway |
 | `MainStreetShops/NmcMainStreet_post_office_room.png` | `nmRoom_post_office` | Same plan. The ground point is now the middle of the **front**, as for every street block. The sorting room is open: `StaffWall` gets its doorway |
 | `Buildings/NineMileCreek/NmcCommunityHall_cutaway.png` | `nmRoom_hall` | Same walls and doorways. The stoop outside the west door is not in the picture |
 | `NmcBoatGearWholesaler_cutaway.png`, `NmcFishingGearWholesaler_cutaway.png` | `nmRoom_wholesale_boat`, `nmRoom_wholesale_fish` | Same walls. The racks are now loose pieces on their old blocks |
@@ -59,10 +59,13 @@ wall is drawn over it**, not behind it. If that looks wrong, cut the walls' face
 
 ## What blocks walking
 
-Rows with `blocks: true` (box = `at` and `footprint`), every wall outside its doorways, the stairs, and the street wall outside its doors. The checks walked a
-0.6 m person to every place, with 1.0 m clear from door to counter, on these boxes. Two things to look at:
+Rows with `blocks: true` (box = `at` and `footprint`), every wall outside its doorways, the stairs, and the street wall outside its doors. The checks walk the
+game's own foot (round, 0.70 m, on a floor whose depth counts 0.64) to every place, with 1.0 m clear from door to counter, on these boxes. Look at:
 
-- **Street doors are 1.0 m wide.** The game's doorway for walk-in shells is 1.4 m. The plans were checked at the doors' own widths.
+- **The street doors of the ice cream shop and the chocolates are too narrow to walk through.** They are 1.0 m wide in the east wall, which runs up the screen, so
+  only 0.64 m is left for a 0.70 m foot. The fronts are finished, so I did not change them: the gap in the wall's collider has to be 1.15 m or more there. The game's
+  usual 1.4 m does it. The checks start just inside each street door, so they do not test the door itself.
+- **The other street doors are 1.0 m wide or more** and lie across the screen, where that is enough.
 - **The stair up** is a full flight. What is above is not drawn, so the stair has to stop the player at its foot or lead to a flat when one exists.
 
 ## Things I would move, and drew without moving

@@ -82,7 +82,7 @@
    "piece": "counter",
    "picture": "sf_counter_5cc03_S",
    "from": "shop-fittings-1",
-   "at": [-1, 0.23],
+   "at": [-1, -0.07],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -91,14 +91,14 @@
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": -0.07
+   "sortN": -0.37
   },
   {
    "id": "till.2",
    "piece": "till",
    "picture": "sf_till_S",
    "from": "shop-fittings-1",
-   "at": [0.15, 0.23],
+   "at": [0.15, -0.07],
    "z": 0.95,
    "face": "S",
    "goods": null,
@@ -107,14 +107,14 @@
    "mount": "table",
    "blocks": false,
    "walkedOn": false,
-   "sortN": 0.03
+   "sortN": -0.27
   },
   {
    "id": "tableLampBrass.3",
    "piece": "tavern:tableLampBrass",
    "picture": "SetPiece_tavern_tableLampBrass",
    "from": "tavern-flat-and-bar-kit",
-   "at": [-2.25, 0.28],
+   "at": [-2.25, -0.02],
    "z": 0.95,
    "face": "S",
    "goods": null,
@@ -123,7 +123,7 @@
    "mount": "table",
    "blocks": false,
    "walkedOn": false,
-   "sortN": 0.14
+   "sortN": -0.16
   },
   {
    "id": "island.4",
@@ -142,20 +142,20 @@
    "sortN": -1.42
   },
   {
-   "id": "island.5",
-   "piece": "island",
-   "picture": "sf_island_chandlery_d3d9f_S",
+   "id": "stepShelf.5",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_chandlery_5bf98_E",
    "from": "shop-fittings-1",
-   "at": [-2.4, -1.52],
+   "at": [-3.95, -1.45],
    "z": 0,
-   "face": "S",
+   "face": "E",
    "goods": "chandlery",
-   "footprint": [2, 0.6],
-   "topM": 0.95,
+   "footprint": [0.65, 2],
+   "topM": 1.05,
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": -1.82
+   "sortN": -2.45
   },
   {
    "id": "ropeWall.6",
@@ -354,13 +354,13 @@
  "keepers": [
   {
    "room": "chandlery",
-   "at": [-1, 0.98],
+   "at": [-1, 0.8],
    "face": "S"
   }
  ],
  "customers": {
   "chandlery": [
-   [-1, -0.75],
+   [-1, -0.95],
    [2.6, 0.3],
    [0.6, -2.2]
   ]
@@ -369,14 +369,14 @@
   "stand": [
    {
     "row": "counter.1",
-    "at": [-1, -0.57],
+    "at": [-1, -0.87],
     "face": "N"
    }
   ],
   "serve": [
    {
     "row": "counter.1",
-    "at": [-1, 0.98],
+    "at": [-1, 0.68],
     "face": "S"
    }
   ],
@@ -397,14 +397,9 @@
     "face": "S"
    },
    {
-    "row": "island.5",
-    "at": [-2.4, -2.32],
-    "face": "N"
-   },
-   {
-    "row": "island.5",
-    "at": [-2.4, -0.72],
-    "face": "S"
+    "row": "stepShelf.5",
+    "at": [-3.12, -1.45],
+    "face": "W"
    },
    {
     "row": "ropeWall.6",
@@ -434,7 +429,7 @@
  "lamps": [
   {
    "row": "tableLampBrass.3",
-   "at": [-2.25, 0.28, 1.45],
+   "at": [-2.25, -0.02, 1.45],
    "colour": "#ffd9a0",
    "reachM": 0.9,
    "night": true
@@ -502,7 +497,7 @@
    "piece": "counterGreen",
    "picture": "sf_counterGreen_371b4_S",
    "from": "shop-fittings-1",
-   "at": [-1, 0.23],
+   "at": [-1, -0.07],
    "z": 0.9,
    "face": "S"
   },
