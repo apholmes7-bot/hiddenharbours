@@ -757,7 +757,7 @@ namespace HiddenHarbours.Tests.EditMode
             var dig = Resources.Load<ActionTimingDef>(LiftFeedback.DigTimingResource);
             Assert.IsNotNull(dig);
             Assert.Greater(dig.ImpactDelaySeconds, 0f, "the dig's dirt waits for the blade");
-            var skin = UnityEditor.AssetDatabase.LoadAssetAtPath<CharacterSkinDef>("Assets/_Project/Data/Characters/Skin/fisher.asset");
+            var skin = ShippedCharacterSkin.Fisher;
             Assert.IsNotNull(skin);
             Assert.IsTrue(skin.TryGetClip(PlayerFishingAnimMath.DigStateKey, out var clip));
             ActionTiming t = dig.Timing;

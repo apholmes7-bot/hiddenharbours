@@ -165,14 +165,14 @@ MonoBehaviour:
     Walk: 0
     At: {x: -2.625, y: 0.2}
     FacingDegrees: 90
-    Seconds: 0.88
-    State: place
-    ClipSeconds: 0.88
+    Seconds: 1.33
+    State: turnSign
+    ClipSeconds: 1.33
     Stretch: 0
     HeldProp: {fileID: 0}
     Piece: front.aframe_closed
     Action: 1
-    ActAtSeconds: 0.44
+    ActAtSeconds: 0.665
     PlaceAt: {x: 0, y: 0}
   - Note: "to the buoy rack"
     Walk: 1

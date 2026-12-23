@@ -31,6 +31,25 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.Contains("row_oars", skin.MeshStates, preset + ": row_oars");
             foreach (string fidget in new[] { "idleShift", "idleScratch", "idleHips", "showCatch", "stowCatch", "landBeside", "walkCarry", "idleLook", "idlePockets", "idleSky", "pickShell", "twoHandLift", "twoHandIdle", "twoHandWalk", "twoHandSet", "carryStow_N", "carryStow_NE", "carryStow_E", "carryStow_SE", "carryStow_S", "carryStow_SW", "carryStow_W", "carryStow_NW" })
                 Assert.Contains(fidget, skin.MeshStates, preset + ": " + fidget);
+            CheckWorkClips(skin, preset);
+        }
+
+        [TestCaseSource(nameof(Presets))]
+        public void EveryLinkedBodyDrawsTheFishingAndDigClips(string preset)
+        {
+            var skin = ShippedCharacterSkin.For(preset);
+            Assert.AreEqual("13.0", skin.SourceRigRevision, preset);
+            Assert.IsTrue(skin.IsUsable(), preset);
+            CheckWorkClips(skin, preset);
+            if (preset is "boy" or "girl") return; // Cast-only, no seated or landing jobs.
+            var original = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(
+                $"Assets/_Project/Data/Characters/Skin/{preset}.asset");
+            CollectionAssert.IsSubsetOf(original.MeshStates, skin.MeshStates, preset);
+            CollectionAssert.AllItemsAreUnique(skin.MeshStates, preset);
+        }
+
+        static void CheckWorkClips(CharacterSkinDef skin, string preset)
+        {
             foreach (string key in Required)
             {
                 Assert.IsTrue(skin.DrawsAsMesh(key), preset + ": " + key);

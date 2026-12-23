@@ -51,8 +51,7 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCaseSource(nameof(Presets))]
         public void OnTheBakedBodies_TheSeaSitsWhereTheRigPutsIt(string preset)
         {
-            var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(
-                $"Assets/_Project/Data/Characters/Skin/{preset}.asset");
+            var skin = ShippedCharacterSkin.For(preset);
             Assert.IsNotNull(skin, preset);
             var world = new Matrix4x4[skin.BoneCount];
             int head = skin.IndexOfBone("head");
@@ -146,7 +145,7 @@ namespace HiddenHarbours.Tests.EditMode
             // height is metres x the skin's pixels per metre x cos(elevation). The swim band's 0.03 m
             // came to 0.74 px on the shipped bodies and the line at the surface did not draw.
             var shipped = AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");
-            var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>($"Assets/_Project/Data/Characters/Skin/{preset}.asset");
+            var skin = ShippedCharacterSkin.For(preset);
             Assert.IsNotNull(shipped, "the shipped GameConfig");
             Assert.IsNotNull(skin, preset);
             FigureWaterLook wade = FigureWaterLook.FromConfig(shipped, FigureWater.Wade);

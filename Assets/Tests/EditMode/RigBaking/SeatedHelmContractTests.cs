@@ -17,10 +17,13 @@ namespace HiddenHarbours.Tests.RigBaking
         [Serializable] class AnchorPins { public Vector3 helm, pilot, wheel; public SidePin[] feet, grips; }
         [Serializable] class SidePin { public string id; public float x, y, z; public Vector3 V => new Vector3(x, y, z); }
         static Vector3 Side(SidePin[] pins, string id) => pins.Single(p => p.id == id).V;
-        [Test]
-        public void TenCommittedSkins_ReplayEveryCalibratedFrameAndContactFromTheSourceRig()
+        [TestCase(false)]
+        [TestCase(true)]
+        public void CommittedSkins_ReplayEveryCalibratedFrameAndContactFromTheSourceRig(bool current)
         {
-            var contract = CharacterSkinAssetBaker.ReadSeatedHelmContract();
+            var kit = current ? CharacterRigKit.Rig13 : CharacterRigKit.Rig10;
+            string path = current ? CharacterSkinAssetBaker.SeatedHelmContractPath13 : CharacterSkinAssetBaker.SeatedHelmContractPath;
+            var contract = CharacterSkinAssetBaker.ReadSeatedHelmContract(path);
             Assert.AreEqual(4, contract.rows.Length);
             foreach (var row in contract.rows)
             {
@@ -46,12 +49,11 @@ namespace HiddenHarbours.Tests.RigBaking
                 Assert.AreEqual(a.wheel.z-a.pilot.z,row.wheelZ,.00001f);
                 Assert.AreEqual(a.wheel.y-row.floorOrigin.y,row.wheelY,.00001f);
             }
-            string hash = CharacterSkinExtractor.LfSha256File(Path.Combine(RigCatalog.RepoRoot,
-                CharacterSkinAssetBaker.SeatedHelmContractPath));
+            string hash = CharacterSkinExtractor.LfSha256File(Path.Combine(RigCatalog.RepoRoot, path));
             int skins = 0, frames = 0;
             using var host = RigScriptHostFactory.Create();
-            CharacterSkinExtractor.Load9(host, CharacterRigKit.Rig10);
-            foreach (string file in Directory.GetFiles("Assets/_Project/Data/Characters/Skin", "*.asset"))
+            CharacterSkinExtractor.Load9(host, kit);
+            foreach (string file in Files(current))
             {
                 var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(file.Replace('\\', '/'));
                 Assert.AreEqual(contract.rigSha256, skin.SourceRigSha256, file);
@@ -84,7 +86,7 @@ namespace HiddenHarbours.Tests.RigBaking
                     for (int f = 0; f < 6; f++)
                     {
                         string u = (f / 6d).ToString("R", CultureInfo.InvariantCulture);
-                        string packed = host.EvaluateString("(function(){var C=CharacterIso10,P=C.pinsOf(C.evalClip('" + row.Clip + "'," +
+                        string packed = host.EvaluateString("(function(){var C=" + kit.GlobalName + ",P=C.pinsOf(C.evalClip('" + row.Clip + "'," +
                             u + ",__hhClip.build," + row.OptionsJson + "));return P.handL.concat(P.handR,P.footL,P.footR).join(',');})()");
                         var p = packed.Split(',').Select(v => float.Parse(v, CultureInfo.InvariantCulture)).ToArray();
                         Vector3[] actual = { clip.HandLeftPins[f], clip.HandRightPins[f], clip.FootLeftPins[f], clip.FootRightPins[f] };
@@ -97,7 +99,16 @@ namespace HiddenHarbours.Tests.RigBaking
             }
             // The ten rig presets plus charskin.basil, charskin.hubert and the twenty-nine villagers' outfits:
             // 41 skins x 4 rows x 6 frames (re-counted from the skin folder, 2026-12-19, after the St Peters households' three).
-            Assert.AreEqual(41, skins); Assert.AreEqual(984, frames);
+            Assert.AreEqual(current ? 8 : 41, skins);
+            Assert.AreEqual(current ? 192 : 984, frames);
+        }
+
+        internal static string[] Files(bool current)
+        {
+            if (!current) return Directory.GetFiles("Assets/_Project/Data/Characters/Skin", "*.asset");
+            return CharacterBuilderDef.LoadShipped().Builds
+                .Where(b => CharacterBuilder.RefusePreset(CharacterBuilderDef.LoadShipped(), b.Preset, CharacterAudience.Player) == null)
+                .Select(b => AssetDatabase.GetAssetPath(b.Visual.Skin)).ToArray();
         }
 
         [Test]
