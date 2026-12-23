@@ -105,7 +105,7 @@ manifest and the named placement step. Each row also carries `rpt.uv` (its wharf
 `rpt.sizeM`, `rpt.note`, `rpt.reference` (where an existing piece is), `rpt.group` and
 `rpt.groundZ` in its Options. Every building and piece drawn for Rice Point stands square to the
 grid, its front to the south (`Dir` 4), as the Nine Mile Creek buildings do: the owner's ruling of
-12-05. Two follow the wharf since 12-23, so a vehicle can get by: the gear store and the ice house, with its chute (`rpt.rotDeg` -27.9). Otherwise only the wharf deck, the crib faces and the fender run follow the wharf's 28 degree face, as
+12-05. Two follow the wharf since 12-23, set in its corners so a truck can turn between them: the gear store and the ice house, with its chute (`rpt.rotDeg` -27.9). Otherwise only the wharf deck, the crib faces and the fender run follow the wharf's 28 degree face, as
 tiling pieces drawn along it. Each of those is a run row: `run` in the plan names the frame axis it
 runs on, its two ends, its tile count and, for a face, which way it looks (`E` out along u, `S` along
 -v); the row stands at the run's middle and turns its piece with `rpt.rotDeg` (counterclockwise
@@ -223,7 +223,7 @@ rulings do not answer are still open.
 ## 6b. The second pass
 
 60 rows were added, each with the option `rpt.pass` = 2 and each unplaced: 18 on the wharf, 16 at the works, 5 at the landing, 7 round the wreck, 12 on the
-road in, 2 on the point. Twenty-eight first-pass rows then changed their kit and piece, not their place (the diesel pump alone also moved, 0.95 m): the net racks, office bench, net piles, net reel, tote stacks, trawl doors, fish crates, pallets, wood stacks, the scale, the four ladders, the four lamp poles and the diesel pump, which are now drawn here. No other first-pass row changed. `clear.cjs` checks that no new piece stands in a road, a drive, a door, the forklift's lane, a ladder's
+road in, 2 on the point. Twenty-eight first-pass rows then changed their kit and piece, not their place (until the director's changes of 12-23: see the intake note, section 2): the net racks, office bench, net piles, net reel, tote stacks, trawl doors, fish crates, pallets, wood stacks, the scale, the four ladders, the four lamp poles and the diesel pump, which are now drawn here. No other first-pass row changed. `clear.cjs` checks that no new piece stands in a road, a drive, a door, the forklift's lane, a ladder's
 head, the turning circle, the berth's edge or on the trap yard pad; `maps.cjs` draws `maps/`, one plan a scene with its list. The deck runs' tiles now take one of four
 pictures each (the kit's table, not the record).
 

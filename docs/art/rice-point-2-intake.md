@@ -37,21 +37,25 @@ each the ground point is the same place on the building, only its pixel moved. A
 | RptRoad_wharfHouse | 246 x 389 at 123, 287 | 246 x 390 | 123, 288 |
 | RptRoad_wharfHouse_bunkhouse | 246 x 389 at 123, 287 | 246 x 390 | 123, 288 |
 
-Footprints, doors, facings, colliders and rows did not change (`checks/check-look.cjs`, "place"), but for the two buildings below, the fuel pump and one net pile.
+Footprints, doors, facings, colliders and rows did not change (`checks/check-look.cjs`, "place"), but for the two buildings, the derrick and the small pieces below, and the fuel pump.
 
-**The gear store and the ice house are turned with the wharf** (the director's change of 12-23, to leave a vehicle room). Both keep their size and turn 27.9 degrees
-clockwise; the gear store keeps its ground point and the ice house stands 1 m further back from the face, at (24.5, -6.5) on the wharf's grid; the front, door and sign now look southwest and the east wall is seen as well. Rows carry `rpt.rotDeg` = -27.9; the pictures are already turned, so place them unturned.
-Between the ice house and the face there are now 4 m of deck all along (3.3 m to the bollards), from the approach to the fuel pump, where its corner left 1.8 m; between the two buildings 8.2 m, where it was 5.9 m
-(5.3 m past the bench). The game must take from the sidecars:
+**The gear store and the ice house are turned with the wharf and moved to its corners** (the director's changes of 12-23, so a truck can get down the wharf and turn). Both keep
+their size and turn 27.9 degrees clockwise; the front, door and sign now look southwest and the east wall is seen as well. Rows carry `rpt.rotDeg` = -27.9; the pictures are already
+turned, so place them unturned. On the wharf's own grid (metres out along it, metres across) the gear store went from (26, 7.75) to (23.2, 9.2) and the ice house from (25.5, -6.5) to
+(23.7, -7.5). Between them lies a clear space of 12 by 10.7 m, and beside the ice house 4.8 m of deck to the edge (4.1 m to the bollards), down to the fuel pump.
+
+*The truck.* The space was worked out from `Dually3500`'s own collider (2.48 x 6.64 m), wheelbase and full lock, a turning radius of about 8.4 m, keeping 0.2 m clear all round. It can drive on,
+turn and leave with one spell of backing (about 10 m), or drive to the pump, back about 19 m into the open space and drive off. That is a sum, not a drive: try it in the game. It is slow
+driving at full lock, with no trailer. `clear.cjs` keeps the turning space and the lane free of gear. The game must take from the sidecars:
 
 - *Colliders*: turned rectangles, no longer square boxes. The doors and lamps moved with the walls (section 4 for the lamps).
 - *Sorting*: **one sort line does not work for a turned building.** Someone standing by the west part of the front would be drawn behind the wall. Each sidecar's `sort.southBoundary`
   gives the true foot line, west to east; cut the picture into upright strips (8 px does it, as `scenes.cjs` draws it) and sort each by that line.
-- *The chute* (`prop.rpt_ice_chute`) hangs from the turned wall: its row moved to (28, -6.5) on the wharf's grid and it runs straight out over the berth.
+- *The chute* (`prop.rpt_ice_chute`) hangs from the turned wall: its row moved to (27.2, -7.5) on the wharf's grid and it runs straight out over the berth.
 - *The derrick* (`prop.rpt_head_derrick`) stands 3.6 m back from its old place, at (26, -17.25), so a vehicle can reach the fuel pump. Its boom is 10 m (it was 8), swung square to
   the face and hung 1.6 m up the mast: it still ends over the berth, and is 2.7 m or more above the lane. Picture 348 x 198, pivot 100, 183. Colliders are the same about its ground point.
-- *Moved for the derrick*: one pallet group, the lifebuoy post, the trawl doors (0.5 m) and one tote stack, `prop.rpt_head_totes_3` (0.1 m).
-- *Moved out of the way*: four second-pass groups (trawl doors, tubs, hose, salt) and one first-pass net pile, `prop.rpt_head_net_pile`, 0.8 m.
+- *Moved out of the way*, first pass: a net pile (now by the south end), two tote stacks and the water standpipe (now at the north corner, (31.4, 11.2)); second pass: trawl doors, tubs, hose,
+  salt, pallets, bench, hand cart, lifebuoy post and the wet patch under the chute.
 
 ## 3. New pictures
 
