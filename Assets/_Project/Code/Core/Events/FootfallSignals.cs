@@ -65,10 +65,12 @@ namespace HiddenHarbours.Core
         /// separator or a capital after the stem (<c>walk_buckets</c>, <c>run_buckets</c>, <c>walk+tray</c>,
         /// <c>walkCarry</c>, <c>walkStooped</c>). Idle, balance, work and seated clips do not, and neither does a
         /// longer word on the same stem (<c>walkway</c>).</summary>
-        public static bool IsStepClip(string stateKey) => IsKey(stateKey, WalkKey) || IsKey(stateKey, RunKey);
+        public static bool IsStepClip(string stateKey) => IsKey(stateKey, WalkKey) || IsRun(stateKey) ||
+            stateKey is "hungryWalk" or "wornWalk" or "schoolWalk" or "displayCarryWalk" or "crewCarryWalk" or
+                "crewCarryBack" or "skip" or "carryBucketWalk" or "carryParcelWalk" or "carryCrateWalk" or "twoHandWalk";
 
         /// <summary>True when <paramref name="stateKey"/> is a run.</summary>
-        public static bool IsRun(string stateKey) => IsKey(stateKey, RunKey);
+        public static bool IsRun(string stateKey) => IsKey(stateKey, RunKey) || stateKey is "chaseRun" or "chaseFlee";
 
         private static bool IsKey(string stateKey, string anim)
         {
@@ -80,11 +82,16 @@ namespace HiddenHarbours.Core
 
         /// <summary>True when <paramref name="frame"/> of an <paramref name="frameCount"/>-frame step clip plants
         /// a foot; <paramref name="left"/> says which.</summary>
-        public static bool IsPlantFrame(int frame, int frameCount, out bool left)
+        public static bool IsPlantFrame(int frame, int frameCount, out bool left) =>
+            IsPlantFrame(null, frame, frameCount, out left);
+
+        public static bool IsPlantFrame(string clip, int frame, int frameCount, out bool left)
         {
             left = false;
             if (frameCount < 2) return false;
             int f = ((frame % frameCount) + frameCount) % frameCount;
+            // A skip lands a second time on the same foot after the hop.
+            if (clip == "skip" && (f == 3 || f == 8)) { left = f == 3; return true; }
             if (f == 0) { left = true; return true; }
             return f == frameCount / 2;
         }
@@ -94,7 +101,10 @@ namespace HiddenHarbours.Core
         /// wrapping): the LAST one crossed when a long frame skipped several (a hitch is one step, never a burst).
         /// False when the frame did not move or no plant frame lies in (previous, current].
         /// </summary>
-        public static bool PlantCrossed(int previous, int current, int frameCount, out bool left)
+        public static bool PlantCrossed(int previous, int current, int frameCount, out bool left) =>
+            PlantCrossed(null, previous, current, frameCount, out left);
+
+        public static bool PlantCrossed(string clip, int previous, int current, int frameCount, out bool left)
         {
             left = false;
             if (frameCount < 2) return false;
@@ -103,7 +113,7 @@ namespace HiddenHarbours.Core
             int steps = (to - from + frameCount) % frameCount;
             bool found = false;
             for (int k = 1; k <= steps; k++)
-                if (IsPlantFrame(from + k, frameCount, out bool l)) { found = true; left = l; }
+                if (IsPlantFrame(clip, from + k, frameCount, out bool l)) { found = true; left = l; }
             return found;
         }
     }
@@ -139,8 +149,8 @@ namespace HiddenHarbours.Core
             bool sameClip = _frame >= 0 && string.Equals(_key, stateKey, StringComparison.Ordinal);
             bool left = false;
             bool plant = sameClip
-                ? frame != _frame && FootPlants.PlantCrossed(_frame, frame, frameCount, out left)
-                : FootPlants.IsPlantFrame(frame, frameCount, out left);
+                ? frame != _frame && FootPlants.PlantCrossed(stateKey, _frame, frame, frameCount, out left)
+                : FootPlants.IsPlantFrame(stateKey, frame, frameCount, out left);
             _key = stateKey;
             _frame = frame;
             if (!plant) return false;

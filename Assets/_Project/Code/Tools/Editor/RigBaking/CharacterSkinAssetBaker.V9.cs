@@ -168,6 +168,16 @@ namespace HiddenHarbours.Tools.RigBaking
                         "finds a clip by its key, so one of them could never be played.");
                 keys.Add(state, clipNames[i]);
                 CharacterSkinDef.SkinClip sc = ToClip(rc, state, rigBones.Length, ref worstStepDeg, ref worstStepAt);
+                if (kit == CharacterRigKit.Rig13 && FootPlants.IsStepClip(state))
+                {
+                    // Each body has its own stride. In particular the keyed carry's
+                    // fixed travel is for a different build: ask its evaluated pins.
+                    double speed = host.EvaluateNumber(
+                        $"(function(C){{var s=C.evalClip('{clipNames[i]}',0,C.buildOf('{preset}')),p=C.pinsOf(s);" +
+                        "return (p.travel&&p.travel.speed_mps)||(p.life&&p.life.speed_mps)||(s.I.meta&&s.I.meta.speed)||0;" +
+                        $"}})({g})");
+                    sc.StepMetres = Mathf.Abs((float)speed) * sc.FrameCount / (2f * sc.FramesPerSecond);
+                }
                 if (packed.Contains(clipNames[i])) sc.PackKeys();
                 sc.Face = rc.Face ?? Array.Empty<byte>();
                 sc.Tool = rc.Tool ?? Array.Empty<CharacterSkinDef.ToolKey>();

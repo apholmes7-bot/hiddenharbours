@@ -23,6 +23,79 @@ namespace HiddenHarbours.Tests.PlayMode
     public partial class WharfBuildingPass2PlatePlayTests
     {
 #if UNITY_EDITOR
+        [UnityTest] public IEnumerator StPeters_Rig13DistanceWalk()
+        {
+            RequireAGraphicsDevice();
+            yield return LoadRegion(StPeters);
+            EnsureTheFollow();
+            HoldTheMood();
+            string folder = Path.GetFullPath("Evidence~/character-rig-13-walk");
+            Directory.CreateDirectory(folder);
+            var tyres = Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None)
+                .Where(x => x.name == "Fitting_tyre" && x.gameObject.scene.name == StPeters)
+                .OrderBy(x => x.transform.position.x).ToArray();
+            Assert.GreaterOrEqual(tyres.Length, 2);
+            Vector3 mid = (tyres[0].transform.position + tyres[^1].transform.position) * .5f;
+            mid.y += HiddenHarbours.App.Editor.StPetersLandingLayout.StandingInset;
+            var held = GameServices.Environment;
+            var figures = new List<(IsoCharacterFigureRenderer body, Vector3 origin, Vector3 direction, float step)>();
+            try
+            {
+                yield return LandingPropsTide(held, 1f);
+                yield return PinTheHour(12f, ClearRunSeconds);
+                int column = 0;
+                foreach (string preset in new[] { "fisher", "nan", "boy" })
+                foreach (int rig in new[] { 12, 13 })
+                {
+                    var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(
+                        $"Assets/_Project/Data/Characters/SkinNext/{preset}_rig{rig}.asset");
+                    var cycle = new WalkCycle(skin, new RowingPoseSolver(skin.Bones), new Matrix4x4[skin.BoneCount]);
+                    for (int i = 0; i < 8; i++)
+                    {
+                        var go = new GameObject("Stride " + skin.Id);
+                        _spawned.Add(go);
+                        var sprite = go.AddComponent<SpriteRenderer>();
+                        sprite.sortingOrder = tyres[0].sortingOrder + 1;
+                        var body = go.AddComponent<IsoCharacterFigureRenderer>();
+                        body.Configure(skin);
+                        Assert.IsTrue(body.EnterAshore(sprite));
+                        float angle = i * 45f;
+                        body.SetAshoreYaw(angle);
+                        Vector3 direction = Quaternion.AngleAxis(angle, Vector3.forward) * Vector3.up;
+                        direction.y *= IsoGround.GroundDepthScale;
+                        Vector3 origin = mid + new Vector3((i % 4 - 1.5f) * 6f + (column - 2.5f) * .82f,
+                            (i < 4 ? 1 : -1) * 1.17f, 0);
+                        figures.Add((body, origin, direction, cycle.StepMetres));
+                    }
+                    column++;
+                }
+                yield return ShadersReady();
+                LandingPropsCamera(mid + Vector3.up * .8f, 14f);
+                // Enter on the half step. Advance by one eighth of the loop per sample.
+                for (int tick = 0; tick < 7; tick++)
+                {
+                    foreach (var f in figures)
+                    {
+                        f.body.transform.position = f.origin + f.direction * (f.step * ((tick - 4) / 4f));
+                        int frame = 0;
+                        Assert.IsTrue(f.body.SetLocomotionPose("walk", ref frame, default, tick * .11d));
+                    }
+                    yield return null; yield return null; yield return null;
+                    if (tick < 2) continue;
+                    var image = new Texture2D(_w, _h, TextureFormat.RGBA32, false);
+                    image.LoadRawTextureData(Capture()); image.Apply();
+                    File.WriteAllBytes(Path.Combine(folder, $"stride-{tick - 2}.png"), image.EncodeToPNG());
+                    Object.DestroyImmediate(image);
+                }
+            }
+            finally
+            {
+                foreach (var f in figures) f.body.LeaveAshore();
+                GameServices.Environment = held;
+                LandingPropsReleaseCamera();
+            }
+        }
+
         [UnityTest] public IEnumerator StPeters_Rig13TrialFigures_BesideRig12() =>
             TrialFigures(true);
 

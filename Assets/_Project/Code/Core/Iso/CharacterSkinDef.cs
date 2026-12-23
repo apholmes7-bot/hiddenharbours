@@ -386,6 +386,9 @@ namespace HiddenHarbours.Core
             [Tooltip("Playback rate, from the rig's own ANIMS.ms (fps = 1000/ms).")]
             public float FramesPerSecond;
 
+            [Tooltip("Ground metres per half cycle at the authored speed, zero for stationary or legacy clips.")]
+            public float StepMetres;
+
             [Tooltip("True when the rig marks this clip 'settle' — it spans its frames INCLUSIVELY " +
                      "(u = f/(frames−1)) rather than cyclically. A player that loops a settle clip " +
                      "plays a different pose on the last frame than the bake did.")]
