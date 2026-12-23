@@ -99,7 +99,7 @@
   function painter(t, step, variant, seed) {
     const key = new Float32Array(N * N).fill(-1e9), pals = {}, fields = {}, roles = [];
     const near = (x, y) => Math.min(x, N - 1 - x, y, N - 1 - y);
-    const c = {
+    const c = { seed,
       t, step, variant, seed, near, roles,
       pal(role) {
         if (pals[role] != null) return pals[role];
@@ -325,12 +325,12 @@
           for (const s of c.sites(15, .95, 12, 9, s => s.r < .7)) pad(c, s, 2.4 + s.r2 * 1.8, 1.8 + s.r3, B, { z: 6, h: .4, dome: .6 });
         }
       } },
-    marsh: { name: 'Marsh', variants: 1, relief: 2, chunkOffset: true, seeds: [6281, 7255, 8268],
+    marsh: { name: 'Marsh', variants: 1, relief: 2, round: [0, 1, 1], chunkOffset: true, seeds: [6281, 7255, 8268],
       steps: ['pioneer clumps on open creek mud', 'cordgrass in clumps, gaps between', 'high marsh: closed sod, thatch and wrack in it'],
       paint(c, st) {
         const t = c.t, A = c.pal('cordA'), B = c.pal('cordB'), C = c.pal('cordC'), D = c.pal('cordD'), M = c.pal('creek'), O = c.pal('creekB'); t.fill(M, 2, -.3);
         for (const s of c.sites(12, .9, 3, 12, s => s.r < .7)) pad(c, s, 4 + s.r2 * 4, 2.2 + s.r2 * 1.6, O, { z: -30, h: -.24 });
-        const T = c.field(16, 11), blades = (s, f, w, L) => { const k = f > .75 ? 2 : f < -.7 ? 0 : 1; clump(c, s, { w, b: 3.4, L, teeth: .55, lean: (s.r3 - .5) * 1.6, p: [C, A, B][k], blade: [A, B, D][k], litP: .55, run: 5, h: .4 }); };
+        const T = c.field(16, 11), blades = (s, f, w, L) => { const k = f > .75 ? 2 : f < -.7 ? 0 : 1; clump(c, s, { w, b: 3.4, L, teeth: .55, lean: (s.r3 - .5) * 1.6, p: [C, A, B][k], blade: [A, B, D][k], litP: .55, run: 5, h: .3 }); };
         if (st === 0) {
           /* the first plants: little stools of three to six clumps, one to every square metre or so */
           for (const s of c.sites(26, .8, 12, 26, s => s.r < .92)) { const n = 2 + Math.floor(s.r2 * 5); for (let q = 0; q < n; q++) blades({ x: s.x + Math.round((s.h(20 + q) - .5) * 15), y: s.y + Math.round((s.h(30 + q) - .5) * 9), r3: s.h(40 + q), id: s.id * 7 + q }, (s.h(50 + q) - .5) * 2.4, 5 + Math.floor(s.h(60 + q) * 4), 4.6); }
@@ -345,34 +345,30 @@
           for (const s of c.sites(34, .85, 21, 9, s => s.r < .7)) pad(c, s, 3.4 + s.r2 * 2, 2, W, { z: 50, h: .55 });
         }
       } },
-    ripple: { name: 'Ripple', variants: 1, relief: 2, chunkOffset: false, seeds: [7304, 8344, 9448],
+    ripple: { name: 'Ripple', variants: 1, relief: 2, round: [1, 1, 1], chunkOffset: false, seeds: [10814, 11185, 12111],
       steps: ['nearly planed off, a few low backs left', 'short crescents, calm sand between', 'crescents crowded, gravel in the hollows'],
-      paint(c, st) { flats(c, st, { A: 'flatA', B: 'flatB', C: 'flatC', pitch: [26, 34, 27], train: [[1, 3], [3, 7], [4, 8]], len: [15, 21, 22], gap: [9, 8.5, 7.5], lag: [0, 0, .3] }); } },
-    foreshore: { name: 'Foreshore', variants: 1, relief: 2, chunkOffset: false, seeds: [8145, 9327, 10275],
+      paint(c, st) { flats(c, st, { A: 'flatA', B: 'flatB', C: 'flatC', wander: 1.5, lie: .22, cells: 9, pitch: [[30, 15], [26, 9.2], [25, 7.6]], cut: [-.1, -.15, -.7], len: [15, 25, 29], lag: [0, 0, .16] }); } },
+    foreshore: { name: 'Foreshore', variants: 1, relief: 2, round: [1, 1, 1], chunkOffset: false, seeds: [12092, 12611, 13685],
       steps: ['planed, firm and quiet', 'low broken crescents, wide calm sand', 'long low crescents, gravel in the hollows'],
-      paint(c, st) { flats(c, st, { A: 'foreA', B: 'foreB', C: 'foreC', pitch: [32, 40, 34], train: [[1, 2], [2, 5], [3, 7]], len: [18, 27, 32], gap: [11, 11, 10], lag: [0, 0, .22] }); } },
+      paint(c, st) { flats(c, st, { A: 'foreA', B: 'foreB', C: 'foreC', wander: 1.3, lie: -.2, cells: 9, pitch: [[40, 19], [40, 13], [38, 11]], cut: [-.1, .0, -.5], len: [20, 37, 43], lag: [0, 0, .12] }); } },
   };
-  /* The tidal flats. A ripple is one short crescent: a broad pale back with its hollow close under it, both tapering to
-     nothing. A few of them follow each other in a train, each a little off the line of the last, and the train dies out;
-     then calm sand, then another train going its own way. No crest runs on into a rule and no row of them lines up. The
-     tones are close: it is the height that a low sun picks out. */
+  /* The tidal flats. A ripple is one short crest: a low pale back with its hollow close under it, both tapering to nothing. It
+     follows the way the water last ran there, which wanders, so neighbours lie nearly alongside one another and no line goes on
+     across the beach. Where the water ran smooth there are none, and the sand is calm. */
   function flats(c, st, o) {
     const t = c.t, A = c.pal(o.A), B = c.pal(o.B), C = st ? c.pal(o.C) : null, G = o.lag[st] ? c.pal('lag') : null; t.fill(A, 2, 0);
-    const crescent = (x0, y0, L, a, sag, h, r, wide) => {
-      const ca = Math.cos(a), sa = Math.sin(a);
-      for (let u = -L / 2; u <= L / 2; u += .4) {
-        const e = 1 - Math.abs(u) / (L / 2), v = sag * (u * u) / (L * L / 4), back = e > .5 ? wide : e > .22 ? 2 : 1, dip = C == null || e < .2 ? 0 : e > .6 ? 2 : 1;
-        for (let q = 0; q < back + dip; q++) { const d = v + q - back, x = Math.round(x0 + ca * u - sa * d), y = Math.round(y0 + sa * u + ca * d); if (q < back) c.lay(x, y, B, 2, h * (.6 + .4 * q / back), 2 + r); else c.lay(x, y, C, 2, -h * .7, 1 + r); }
-      }
-    };
-    for (const s of c.sites(o.pitch[st], .95, 10 + st, 90)) {
-      const n = o.train[st][0] + Math.floor(s.r2 * (o.train[st][1] - o.train[st][0] + 1)), to = Math.PI / 2 + (s.r3 - .5) * 1.5, veer = (s.h(6) - .5) * .34, W = o.len[st] * (.75 + .5 * s.h(7)); let x = s.x, y = s.y, a = to;
-      for (let q = 0; q < n; q++) {
-        const e = n > 1 ? Math.sin((q + .8) / (n + .6) * Math.PI) : .8, L = W * (.45 + .55 * e) * (.8 + .4 * s.h(20 + q)), f = a - Math.PI / 2 + (s.h(30 + q) - .5) * .35;
-        crescent(x + (s.h(40 + q) - .5) * W * .5, y, L, f, L * (.16 + .1 * s.h(50 + q)), .14 + .1 * e, s.h(60 + q) * .5, L > 13 ? 3 : 2);
-        if (G != null && s.h(70 + q) < o.lag[st]) for (let k = 0; k < 2 + (s.h(80 + q) * 3 | 0); k++) lump(c, Math.round(x + (s.h(90 + q * 5 + k) - .5) * L * .7), Math.round(y + 4 + s.h(120 + q * 5 + k) * 2), 2 + (s.h(150 + q * 5 + k) * 2 | 0), 2, G, { h: .4, z: 5 + k });
-        a += veer + (s.h(170 + q) - .5) * .3; const gap = o.gap[st] * (.85 + .4 * s.h(180 + q)); x += Math.cos(a) * gap; y += Math.sin(a) * gap;
-      }
+    const run = (x, y) => ((P.vnP(x / N, y / N, 3, 3, c.seed + 7) - .5) * 1.5 + (P.vnP(x / N, y / N, 7, 7, c.seed + 8) - .5) * .9) * o.wander + o.lie, calm = c.field(o.cells, 9), wrap = (v) => ((v % N) + N) % N;
+    const [px, py] = o.pitch[st], nx = Math.round(N / px), ny = Math.round(N / py);
+    for (let gy = 0; gy < ny; gy++) for (let gx = 0; gx < nx; gx++) {
+      const h = (k) => hash2(gx, gy, c.seed + 300 + k * 13), x0 = (gx + (gy & 1 ? .5 : 0) + .5 + (h(1) - .5) * .9) * N / nx, y0 = (gy + .5 + (h(2) - .5) * .7) * N / ny;
+      if (calm(Math.floor(wrap(x0)), Math.floor(wrap(y0))) + (h(3) - .5) * .5 < o.cut[st]) continue;
+      const L = o.len[st] * (.55 + .8 * h(4)), bow = (h(5) - .5) * .03, back = L > 20 ? 3 : 2, up = .24 + .12 * h(6);
+      for (const way of [-1, 1]) { let x = x0, y = y0; for (let u = 0; u < L / 2; u += .5) {
+        const e = 1 - u / (L / 2), a = run(wrap(x), wrap(y)) + way * bow * u, wide = e > .45 ? back : e > .18 ? 2 : 1, dip = C == null || e < .25 ? 0 : 1; x += Math.cos(a) * way * .5; y += Math.sin(a) * way * .5;
+        for (let q = 0; q < wide + dip; q++) { const X = Math.floor(x), Y = Math.floor(y) - wide + q + 1; if (q < wide) c.lay(X, Y, B, 2, up * (.5 + .5 * q / wide), 2 + h(7) * .5); else c.lay(X, Y, C, 2, -up * .7, 1 + h(7) * .5); }
+      } }
+      /* what the tide left: a little fine gravel lying in the hollow */
+      if (G != null && h(8) < o.lag[st]) for (let k = 0; k < 2 + (h(9) * 3 | 0); k++) pad(c, { x: Math.floor(x0 + (h(20 + k) - .5) * L * .6), y: Math.floor(y0 + 2 + h(30 + k) * 2), r: h(40 + k), r2: h(50 + k), r3: h(60 + k) }, 1.7 + h(70 + k), 1.3, G, { h: .2, dome: .2, z: 5 });
     }
   }
 
