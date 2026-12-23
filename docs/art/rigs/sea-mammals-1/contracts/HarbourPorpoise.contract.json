@@ -1,0 +1,242 @@
+{
+ "rig": "docs/art/rigs/sea-mammals-1/rig/harbourPorpoiseRig.js",
+ "global": "HarbourPorpoiseIso",
+ "id": "wildlife.harbour_porpoise",
+ "derivedFromRigSha256": "56f20ac9fe47703b69bb9ef62dc506e2a61eea81e1264da514e85ed15ad54d90",
+ "derivedFromCoreSha256": "fb0c153b8b6a8ab293ff296861a981ec1d432dc06db4a7a7f1ee92d5032ba47d",
+ "pixelsPerUnit": 32,
+ "rowOrder": [
+  "N",
+  "NE",
+  "E",
+  "SE",
+  "S",
+  "SW",
+  "W",
+  "NW"
+ ],
+ "rigConvention": "Clockwise",
+ "mirrored": false,
+ "spriteName": "<sheet>_<anim>_<frame>_d<row>",
+ "note": "The pivot is the ground under the belly on land and the still water line at sea. The water line is not painted: cut the above look with the height picture, draw the under look below it, and fade the under look as the game likes (the previews use 160 of 255).",
+ "sheets": [
+  {
+   "sheet": "HarbourPorpoise_surface.png",
+   "look": "above",
+   "coat": "wet",
+   "cell": {
+    "w": 60,
+    "h": 58
+   },
+   "pivotTopLeft": {
+    "x": 30,
+    "y": 17
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.706897
+   },
+   "rows": 8,
+   "columns": 16,
+   "width": 960,
+   "height": 464,
+   "requiredMaxTextureSize": 1024,
+   "columnOrder": [
+    {
+     "anim": "roll",
+     "from": 0,
+     "frames": 8,
+     "ms": 175,
+     "loop": false
+    },
+    {
+     "anim": "dive",
+     "from": 8,
+     "frames": 8,
+     "ms": 175,
+     "loop": false
+    }
+   ],
+   "eyePixels": 91,
+   "rgbaSha256": "db9e31521bd7f7fcc0ec489ccb953469c572eb29275f851d62881f3fa487667b"
+  },
+  {
+   "sheet": "HarbourPorpoise_surface_height.png",
+   "look": "height",
+   "coat": "wet",
+   "cell": {
+    "w": 60,
+    "h": 58
+   },
+   "pivotTopLeft": {
+    "x": 30,
+    "y": 17
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.706897
+   },
+   "rows": 8,
+   "columns": 16,
+   "width": 960,
+   "height": 464,
+   "requiredMaxTextureSize": 1024,
+   "columnOrder": [
+    {
+     "anim": "roll",
+     "from": 0,
+     "frames": 8,
+     "ms": 175,
+     "loop": false
+    },
+    {
+     "anim": "dive",
+     "from": 8,
+     "frames": 8,
+     "ms": 175,
+     "loop": false
+    }
+   ],
+   "heightScale": {
+    "channel": "red",
+    "zeroMetres": -1,
+    "rangeMetres": 1.6,
+    "reads": "metres above the pivot = zero + range x red / 255"
+   },
+   "rgbaSha256": "04257068b9f8ee4386f863425610e805c5f70803e7418fedf213420d41b79393"
+  },
+  {
+   "sheet": "HarbourPorpoise_surface_under.png",
+   "look": "under",
+   "coat": "wet",
+   "cell": {
+    "w": 60,
+    "h": 58
+   },
+   "pivotTopLeft": {
+    "x": 30,
+    "y": 17
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.706897
+   },
+   "rows": 8,
+   "columns": 16,
+   "width": 960,
+   "height": 464,
+   "requiredMaxTextureSize": 1024,
+   "columnOrder": [
+    {
+     "anim": "roll",
+     "from": 0,
+     "frames": 8,
+     "ms": 175,
+     "loop": false
+    },
+    {
+     "anim": "dive",
+     "from": 8,
+     "frames": 8,
+     "ms": 175,
+     "loop": false
+    }
+   ],
+   "eyePixels": 91,
+   "rgbaSha256": "b6993f375bb8d19e6d80d85e1b3d4ab6e29c6e1befbc375f2d6c9cb548f7beca"
+  },
+  {
+   "sheet": "HarbourPorpoise_swim_under.png",
+   "look": "under",
+   "coat": "wet",
+   "cell": {
+    "w": 66,
+    "h": 56
+   },
+   "pivotTopLeft": {
+    "x": 33,
+    "y": 10
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.821429
+   },
+   "rows": 8,
+   "columns": 14,
+   "width": 924,
+   "height": 448,
+   "requiredMaxTextureSize": 1024,
+   "columnOrder": [
+    {
+     "anim": "travel",
+     "from": 0,
+     "frames": 6,
+     "ms": 140,
+     "loop": true
+    },
+    {
+     "anim": "veer_left",
+     "from": 6,
+     "frames": 4,
+     "ms": 160,
+     "loop": false
+    },
+    {
+     "anim": "veer_right",
+     "from": 10,
+     "frames": 4,
+     "ms": 160,
+     "loop": false
+    }
+   ],
+   "eyePixels": 84,
+   "rgbaSha256": "45539fc28694cc3d6c21a1ee737c02e936e1c35fec242499ba90dcb0a9e6f961"
+  },
+  {
+   "sheet": "HarbourPorpoise_swim_deep.png",
+   "look": "deep",
+   "coat": "wet",
+   "cell": {
+    "w": 66,
+    "h": 56
+   },
+   "pivotTopLeft": {
+    "x": 33,
+    "y": 10
+   },
+   "pivotNormalisedBottomLeft": {
+    "x": 0.5,
+    "y": 0.821429
+   },
+   "rows": 8,
+   "columns": 14,
+   "width": 924,
+   "height": 448,
+   "requiredMaxTextureSize": 1024,
+   "columnOrder": [
+    {
+     "anim": "travel",
+     "from": 0,
+     "frames": 6,
+     "ms": 140,
+     "loop": true
+    },
+    {
+     "anim": "veer_left",
+     "from": 6,
+     "frames": 4,
+     "ms": 160,
+     "loop": false
+    },
+    {
+     "anim": "veer_right",
+     "from": 10,
+     "frames": 4,
+     "ms": 160,
+     "loop": false
+    }
+   ],
+   "rgbaSha256": "05b6d9dc0b6243e58d3eaa2fbe602612b8457389e9313f7e42838e59a42e30e6"
+  }
+ ]
+}

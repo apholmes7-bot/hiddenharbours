@@ -1,0 +1,297 @@
+{
+ "rig": "docs/art/rigs/sea-mammals-1/rig/seaMarksRig.js",
+ "derivedFromRigSha256": "d2cb4907f737dc66f970190651f3b4b009af9d53baa35c511b3898a3e81d0f69",
+ "derivedFromCoreSha256": "fb0c153b8b6a8ab293ff296861a981ec1d432dc06db4a7a7f1ee92d5032ba47d",
+ "pixelsPerUnit": 32,
+ "sheets": [
+  {
+   "sheet": "SeaMark_blow_pilot.png",
+   "look": "mark",
+   "cell": {
+    "w": 32,
+    "h": 28
+   },
+   "pivotTopLeft": {
+    "x": 15,
+    "y": 26
+   },
+   "rows": 1,
+   "columns": 7,
+   "width": 224,
+   "height": 28,
+   "requiredMaxTextureSize": 256,
+   "msPerFrame": 150,
+   "seconds": 1.05,
+   "loop": false,
+   "metres": {
+    "wide": 1,
+    "high": 1
+   },
+   "placeAt": "blowhole",
+   "usedBy": "pilot whale: low, round, soon gone",
+   "rgbaSha256": "36621fc92d0c5c3749f969d7724a6d2a05839ced8b5446816aed8f313ea31108"
+  },
+  {
+   "sheet": "SeaMark_blow_minke.png",
+   "look": "mark",
+   "cell": {
+    "w": 37,
+    "h": 54
+   },
+   "pivotTopLeft": {
+    "x": 18,
+    "y": 52
+   },
+   "rows": 1,
+   "columns": 8,
+   "width": 296,
+   "height": 54,
+   "requiredMaxTextureSize": 512,
+   "msPerFrame": 170,
+   "seconds": 1.36,
+   "loop": false,
+   "metres": {
+    "wide": 1.16,
+    "high": 2
+   },
+   "placeAt": "blowhole",
+   "usedBy": "minke: thin and faint, easy to miss",
+   "rgbaSha256": "7c77a468744934f424c6eb0445f0cc05cefef333056f2a137c8c7c195467e8c9"
+  },
+  {
+   "sheet": "SeaMark_blow_humpback.png",
+   "look": "mark",
+   "cell": {
+    "w": 88,
+    "h": 75
+   },
+   "pivotTopLeft": {
+    "x": 42,
+    "y": 73
+   },
+   "rows": 1,
+   "columns": 12,
+   "width": 1056,
+   "height": 75,
+   "requiredMaxTextureSize": 2048,
+   "msPerFrame": 340,
+   "seconds": 4.08,
+   "loop": false,
+   "metres": {
+    "wide": 2.75,
+    "high": 2.8
+   },
+   "placeAt": "blowhole",
+   "usedBy": "humpback: wide and bushy, hangs about 4 s",
+   "rgbaSha256": "aa6ac744c417144b181303f9d2f5f5418c65f68574c0c44482374562e6db878d"
+  },
+  {
+   "sheet": "SeaMark_splash_small.png",
+   "look": "mark",
+   "cell": {
+    "w": 42,
+    "h": 28
+   },
+   "pivotTopLeft": {
+    "x": 19,
+    "y": 14
+   },
+   "rows": 1,
+   "columns": 5,
+   "width": 210,
+   "height": 28,
+   "requiredMaxTextureSize": 256,
+   "msPerFrame": 110,
+   "seconds": 0.55,
+   "loop": false,
+   "metres": {
+    "wide": 1.31
+   },
+   "placeAt": "fin_foot",
+   "usedBy": "porpoise: hardly a splash at all; a hasty roll only",
+   "rgbaSha256": "f8322687a513d2717c9724666a35ac5f5722e057f14417f73a5ad7931495c598"
+  },
+  {
+   "sheet": "SeaMark_splash_middle.png",
+   "look": "mark",
+   "cell": {
+    "w": 94,
+    "h": 67
+   },
+   "pivotTopLeft": {
+    "x": 43,
+    "y": 35
+   },
+   "rows": 1,
+   "columns": 6,
+   "width": 564,
+   "height": 67,
+   "requiredMaxTextureSize": 1024,
+   "msPerFrame": 130,
+   "seconds": 0.78,
+   "loop": false,
+   "metres": {
+    "wide": 2.94
+   },
+   "placeAt": "fin_foot",
+   "usedBy": "pilot whale, minke, a seal slipping in",
+   "rgbaSha256": "577a1cc18aabb049ee23f3549494daab1850faf57b220e56c1496e086bacb1c5"
+  },
+  {
+   "sheet": "SeaMark_splash_large.png",
+   "look": "mark",
+   "cell": {
+    "w": 205,
+    "h": 138
+   },
+   "pivotTopLeft": {
+    "x": 106,
+    "y": 73
+   },
+   "rows": 1,
+   "columns": 7,
+   "width": 1435,
+   "height": 138,
+   "requiredMaxTextureSize": 2048,
+   "msPerFrame": 170,
+   "seconds": 1.19,
+   "loop": false,
+   "metres": {
+    "wide": 6.41
+   },
+   "placeAt": "tail_root",
+   "usedBy": "humpback: as the tail goes under",
+   "rgbaSha256": "e1a0adccc5958cee2d08746d6791e9d696de2b1eb436aab08f71dc5e4b919ca1"
+  },
+  {
+   "sheet": "SeaMark_ring_small.png",
+   "look": "mark",
+   "cell": {
+    "w": 54,
+    "h": 38
+   },
+   "pivotTopLeft": {
+    "x": 24,
+    "y": 19
+   },
+   "rows": 1,
+   "columns": 6,
+   "width": 324,
+   "height": 38,
+   "requiredMaxTextureSize": 512,
+   "msPerFrame": 200,
+   "seconds": 1.2,
+   "loop": false,
+   "metres": {
+    "wide": 1.69
+   },
+   "placeAt": "pivot",
+   "usedBy": "seal head, porpoise roll",
+   "rgbaSha256": "c7690421686ca1476d914bf4085f73eb8299bb14d5ad9ff0f14b8b25251b26c7"
+  },
+  {
+   "sheet": "SeaMark_ring_large.png",
+   "look": "mark",
+   "cell": {
+    "w": 142,
+    "h": 101
+   },
+   "pivotTopLeft": {
+    "x": 62,
+    "y": 49
+   },
+   "rows": 1,
+   "columns": 7,
+   "width": 994,
+   "height": 101,
+   "requiredMaxTextureSize": 1024,
+   "msPerFrame": 260,
+   "seconds": 1.82,
+   "loop": false,
+   "metres": {
+    "wide": 4.44
+   },
+   "placeAt": "pivot",
+   "usedBy": "a whale's back",
+   "rgbaSha256": "8ba01570aca1802de413525601c800d0b3b64bef6728eb58955bd6d6509c9d49"
+  },
+  {
+   "sheet": "SeaMark_footprint.png",
+   "look": "mark",
+   "cell": {
+    "w": 157,
+    "h": 112
+   },
+   "pivotTopLeft": {
+    "x": 68,
+    "y": 54
+   },
+   "rows": 1,
+   "columns": 8,
+   "width": 1256,
+   "height": 112,
+   "requiredMaxTextureSize": 2048,
+   "msPerFrame": 1500,
+   "seconds": 12,
+   "loop": false,
+   "metres": {
+    "wide": 4.91
+   },
+   "placeAt": "flukes",
+   "usedBy": "the smooth patch a tail leaves: humpback; at the minke's dive use ring_large",
+   "rgbaSha256": "b9b8b2492aa33d623f5268b26a812f0683462ba3c955772db5ad24f67c3972ba"
+  },
+  {
+   "sheet": "SeaMark_wake_small.png",
+   "look": "mark",
+   "cell": {
+    "w": 53,
+    "h": 35
+   },
+   "pivotTopLeft": {
+    "x": 26,
+    "y": 17
+   },
+   "rows": 8,
+   "columns": 4,
+   "width": 212,
+   "height": 280,
+   "requiredMaxTextureSize": 512,
+   "msPerFrame": 130,
+   "seconds": 0.52,
+   "loop": true,
+   "metres": {
+    "wide": 1.66
+   },
+   "placeAt": "fin_foot",
+   "usedBy": "porpoise fin",
+   "rgbaSha256": "4b7942a4d0241d3032eee48252f978716f62b2c6f908f1cb0eaaa761113d6507"
+  },
+  {
+   "sheet": "SeaMark_wake_large.png",
+   "look": "mark",
+   "cell": {
+    "w": 155,
+    "h": 101
+   },
+   "pivotTopLeft": {
+    "x": 77,
+    "y": 50
+   },
+   "rows": 8,
+   "columns": 4,
+   "width": 620,
+   "height": 808,
+   "requiredMaxTextureSize": 1024,
+   "msPerFrame": 170,
+   "seconds": 0.68,
+   "loop": true,
+   "metres": {
+    "wide": 4.84
+   },
+   "placeAt": "fin_foot",
+   "usedBy": "a whale's fin",
+   "rgbaSha256": "cdeed51fcb655e0792a9dac468d69e99c428ea5db891cee9ff019d414de5697b"
+  }
+ ]
+}
