@@ -31,14 +31,14 @@
  "sprite": {
   "file": "CmbVillage_Store.png",
   "w": 358,
-  "h": 565,
+  "h": 564,
   "pivotPx": [
    179,
-   396
+   395
   ],
   "pivotUnity": [
    0.5,
-   0.299115
+   0.299645
   ],
   "ppu": 32,
   "dir": 2,
@@ -48,7 +48,7 @@
  "size": {
   "w": 16,
   "d": 10,
-  "h": 10.85,
+  "h": 11.05,
   "floor": 0.5,
   "basement": null,
   "foot": [
@@ -61,7 +61,7 @@
  "bounds": {
   "e": [
    -8.465,
-   8.465
+   9
   ],
   "n": [
    -5.56,
@@ -69,7 +69,7 @@
   ],
   "z": [
    -0.18,
-   10.25
+   10.45
   ]
  },
  "foot": [
@@ -165,7 +165,7 @@
    ],
    "px": [
     83,
-    383.743
+    382.743
    ]
   }
  ],
@@ -174,8 +174,8 @@
  "era": "rustic",
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "glow",
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
@@ -187,7 +187,7 @@
     ],
     "px": [
      348.6,
-     363.298
+     362.298
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -204,7 +204,7 @@
     ],
     "px": [
      23.8,
-     238.957
+     237.957
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -221,7 +221,7 @@
     ],
     "px": [
      23.8,
-     403.511
+     402.511
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -238,7 +238,7 @@
     ],
     "px": [
      343.8,
-     286.224
+     285.224
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -259,7 +259,7 @@
    "facing": "S",
    "px": [
     83,
-    383.743
+    382.743
    ]
   },
   "glowingWindows": 27,

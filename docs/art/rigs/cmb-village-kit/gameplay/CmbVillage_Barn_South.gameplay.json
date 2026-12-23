@@ -28,15 +28,15 @@
  "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
  "sprite": {
   "file": "CmbVillage_Barn_South.png",
-  "w": 866,
-  "h": 435,
+  "w": 863,
+  "h": 481,
   "pivotPx": [
    433,
-   297
+   312
   ],
   "pivotUnity": [
-   0.5,
-   0.317241
+   0.501738,
+   0.351351
   ],
   "ppu": 32,
   "dir": 4,
@@ -46,7 +46,7 @@
  "size": {
   "w": 26,
   "d": 13,
-  "h": 10.72,
+  "h": 11.62,
   "floor": 0.15,
   "basement": null,
   "foot": [
@@ -59,15 +59,15 @@
  "bounds": {
   "e": [
    -13.515,
-   13.515
+   13.415
   ],
   "n": [
-   -7.035,
+   -8.2,
    7.035
   ],
   "z": [
    -0.15,
-   10.23
+   12.441
   ]
  },
  "foot": [
@@ -104,6 +104,29 @@
      -6.5
     ],
     [
+     8.2,
+     -6.5
+    ],
+    [
+     8.2,
+     6.5
+    ],
+    [
+     -13,
+     6.5
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the cowhouse’s walls",
+   "pts": [
+    [
+     8.2,
+     -6.5
+    ],
+    [
      13,
      -6.5
     ],
@@ -112,7 +135,7 @@
      6.5
     ],
     [
-     -13,
+     8.2,
      6.5
     ]
    ]
@@ -139,7 +162,7 @@
    ],
    "px": [
     433,
-    427.023
+    442.023
    ]
   }
  ],
@@ -163,7 +186,7 @@
     ],
     "px": [
      858.6,
-     231.739
+     246.739
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -180,7 +203,7 @@
     ],
     "px": [
      433,
-     333.914
+     348.914
     ],
     "lampKind": "high-pressure sodium",
     "colour": "#ff9a3c",
@@ -201,7 +224,7 @@
    "facing": "S",
    "px": [
     433,
-    427.023
+    442.023
    ]
   },
   "glowingWindows": 0,

@@ -29,14 +29,14 @@
  "sprite": {
   "file": "CmbVillage_Farmhouse_North.png",
   "w": 290,
-  "h": 391,
+  "h": 406,
   "pivotPx": [
    143,
-   274
+   289
   ],
   "pivotUnity": [
    0.493103,
-   0.299233
+   0.288177
   ],
   "ppu": 32,
   "dir": 6,
@@ -46,7 +46,7 @@
  "size": {
   "w": 11,
   "d": 8,
-  "h": 10.05,
+  "h": 10.45,
   "floor": 0.5,
   "basement": null,
   "foot": [
@@ -67,7 +67,7 @@
   ],
   "z": [
    -0.18,
-   9.45
+   10.7
   ]
  },
  "foot": [
@@ -209,7 +209,7 @@
    ],
    "px": [
     235.8,
-    292.597
+    307.597
    ]
   }
  ],
@@ -220,8 +220,8 @@
  "era": "rustic",
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "glow",
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
@@ -233,7 +233,7 @@
     ],
     "px": [
      245.4,
-     231.013
+     246.013
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -250,7 +250,7 @@
     ],
     "px": [
      49.4,
-     97.827
+     112.827
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -267,7 +267,7 @@
     ],
     "px": [
      240.6,
-     217.704
+     232.704
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -284,7 +284,7 @@
     ],
     "px": [
      123.8,
-     91.598
+     106.598
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -305,10 +305,10 @@
    "facing": "S",
    "px": [
     235.8,
-    292.597
+    307.597
    ]
   },
-  "glowingWindows": 19,
+  "glowingWindows": 15,
   "floor": 0.5,
   "form": "The north farmhouse: two storeys of cedar shingle, a steep centre gable, a kitchen wing",
   "storeys": 2,

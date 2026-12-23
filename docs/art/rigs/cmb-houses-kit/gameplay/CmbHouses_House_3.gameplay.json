@@ -18,14 +18,14 @@
  "sprite": {
   "file": "CmbHouses_House_3.png",
   "w": 466,
-  "h": 317,
+  "h": 342,
   "pivotPx": [
    213,
-   177
+   202
   ],
   "pivotUnity": [
    0.457082,
-   0.44164
+   0.409357
   ],
   "ppu": 32,
   "dir": 4,
@@ -59,7 +59,7 @@
   ],
   "z": [
    -0.18,
-   6.05
+   7.3
   ]
  },
  "foot": [
@@ -145,7 +145,7 @@
    ],
    "px": [
     424.2,
-    251.134
+    276.134
    ]
   }
  ],
@@ -156,8 +156,8 @@
  "era": "rustic",
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "glow",
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
@@ -169,7 +169,7 @@
     ],
     "px": [
      258.6,
-     212.69
+     237.69
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -186,7 +186,7 @@
     ],
     "px": [
      173.8,
-     27.567
+     52.567
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -207,10 +207,10 @@
    "facing": "S",
    "px": [
     424.2,
-    251.134
+    276.134
    ]
   },
-  "glowingWindows": 13,
+  "glowingWindows": 11,
   "floor": 0.5,
   "form": "A hip-roofed bungalow, long and low",
   "storeys": 1,

@@ -18,19 +18,27 @@
    },
    {
     "path": "nmc-shore-kit/lib/shoreLaneLib.js",
-    "sha256Lf": "18a9423dec9b2858c7c2fce5193d5a89b76d3538539fe5ddbc5fd77c5d45c7a5"
+    "sha256Lf": "439e3c535a6e169c0af496e28b982c3cd66c636b259c537ac6510a273715cba1"
+   },
+   {
+    "path": "cmb-finish/cmbFinish.js",
+    "sha256Lf": "0d6d16362e36bb75bb4c6cf15ea8ae200b75c34df124d045f6521a08995bde94"
+   },
+   {
+    "path": "cmb-finish/cmbDetails.js",
+    "sha256Lf": "bb13b7cc2598b01861db00fdac89d201389fde8e3d61dadbedc50db713d7aaf2"
    },
    {
     "path": "cmb-marina-kit/cmbMarinaPieces.js",
-    "sha256Lf": "3d1578ae56b257e6ef881cff5861c83ae496e66bdd10112186dc1337ee6e5886"
+    "sha256Lf": "a026cc801c51bd2f67c7f27e49b21e687e1fea80f0210e22ea79158933a38fef"
    },
    {
     "path": "cmb-resort-kit/cmbResortPieces.js",
-    "sha256Lf": "60b1f7a443655dc5c61e7f0de9f87bccdbd31bec19a359113ec377cdb4f84c1d"
+    "sha256Lf": "ff06fb946a4eb827af69907c9a3e4ea48ee615351e7e10040c530932a14a2f9c"
    },
    {
     "path": "cmb-course-kit/cmbCoursePieces.js",
-    "sha256Lf": "0412d4c6c3303bcddf18b2f248abb699cd4240ffe24919c8905984ed5c153c0a"
+    "sha256Lf": "c5970b62fc68e56417ff61e3eaf5bd1cfcb943ba6fdc381b77c41905995fcf7b"
    },
    {
     "path": "north-creek/nmcCreekHouses.js",
@@ -42,7 +50,7 @@
    },
    {
     "path": "nmc-shore-kit/nmcShorePieces.js",
-    "sha256Lf": "f435cfd1cc15dede2c7fe93c2f84fea90e7aa85e9d1feeeeaf10faadb2694530"
+    "sha256Lf": "f9eae7fa2b27564053a6f808e6428de7840076a4a852e1797e751337dd023f42"
    },
    {
     "path": "main-street/nmcMainStreet.js",
@@ -50,7 +58,7 @@
    },
    {
     "path": "cmb-houses-kit/cmbHousesPieces.js",
-    "sha256Lf": "cb4ebea8baff1eae0e812c1326eca09a0400a908146844ea0e97b430541235f0"
+    "sha256Lf": "2fc03cf9d49aa9cbabe827b939f2abf23f6a70da4daeb6299a766f210f3d937b"
    }
   ],
   "revisions": {
@@ -84,7 +92,7 @@
   {
    "id": "keyscene.cmb_village",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_village.asset",
-   "sha256Lf": "ca90d711b23564dc8e6c63ab5b5a7f5e4e02f07d72c5458096e6182b60015f58",
+   "sha256Lf": "01cbe9ff4d8877daddfaf36c0a8c8bec6f901692a35098937966a7d657c2239e",
    "placed": false,
    "rows": 33,
    "groupE": 31
@@ -92,7 +100,7 @@
   {
    "id": "keyscene.cmb_route_91",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_route_91.asset",
-   "sha256Lf": "a54836a33c5ec1cdfc33515c57f1ae919b8bd81c36016a4059369c9df933e34c",
+   "sha256Lf": "83eeb3ba7560e71a42e85f1e6076f4b5362e55c8c7121d00d8f6cf195db2ad75",
    "placed": false,
    "rows": 9,
    "groupE": 9
@@ -100,7 +108,7 @@
   {
    "id": "keyscene.cmb_fork",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_fork.asset",
-   "sha256Lf": "ff9b237abfbd5a739dbf3d7f00a4fa77704c50f79f6e89728d32f710f0696419",
+   "sha256Lf": "1c0126841b9af9b42e8e5b3593a3cdf878bbe3645f99e4af6bc228c55c09fb98",
    "placed": false,
    "rows": 11,
    "groupE": 7
@@ -108,7 +116,7 @@
   {
    "id": "keyscene.cmb_marina_ashore",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_marina_ashore.asset",
-   "sha256Lf": "562427274cc5e9fec719494025ada2d67d45e27903a47178a7515af85031d6f2",
+   "sha256Lf": "4472eeae0806343cba57ef87d2edfd7d443442ee436219a11cd95db9c11d48ba",
    "placed": false,
    "rows": 30,
    "groupE": 4
@@ -499,17 +507,17 @@
    "kind": "cmbGarage",
    "dir": 0,
    "file": "CmbHouses_Garage_1.png",
-   "w": 186,
-   "h": 262,
+   "w": 190,
+   "h": 232,
    "pivotPx": [
-    93,
-    185
+    95,
+    155
    ],
    "glow": "CmbHouses_Garage_1_glow.png",
    "sidecar": "gameplay/CmbHouses_Garage_1.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 42792
+   "opaque": 40030
   },
   {
    "name": "CmbHouses_Garage_2",
@@ -517,17 +525,17 @@
    "kind": "cmbGarage",
    "dir": 0,
    "file": "CmbHouses_Garage_2.png",
-   "w": 186,
-   "h": 262,
+   "w": 208,
+   "h": 252,
    "pivotPx": [
-    93,
-    185
+    115,
+    175
    ],
    "glow": "CmbHouses_Garage_2_glow.png",
    "sidecar": "gameplay/CmbHouses_Garage_2.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 42792
+   "opaque": 48206
   },
   {
    "name": "CmbHouses_Garage_3",
@@ -535,17 +543,17 @@
    "kind": "cmbGarage",
    "dir": 4,
    "file": "CmbHouses_Garage_3.png",
-   "w": 186,
-   "h": 262,
+   "w": 208,
+   "h": 238,
    "pivotPx": [
     93,
-    185
+    161
    ],
    "glow": "CmbHouses_Garage_3_glow.png",
    "sidecar": "gameplay/CmbHouses_Garage_3.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 42792
+   "opaque": 45544
   },
   {
    "name": "CmbHouses_Garage_4",
@@ -553,17 +561,17 @@
    "kind": "cmbGarage",
    "dir": 0,
    "file": "CmbHouses_Garage_4.png",
-   "w": 186,
-   "h": 262,
+   "w": 190,
+   "h": 312,
    "pivotPx": [
-    93,
-    185
+    95,
+    235
    ],
    "glow": "CmbHouses_Garage_4_glow.png",
    "sidecar": "gameplay/CmbHouses_Garage_4.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 42792
+   "opaque": 47948
   },
   {
    "name": "CmbHouses_Garage_5",
@@ -571,17 +579,17 @@
    "kind": "cmbGarage",
    "dir": 4,
    "file": "CmbHouses_Garage_5.png",
-   "w": 186,
-   "h": 262,
+   "w": 188,
+   "h": 267,
    "pivotPx": [
-    93,
-    185
+    94,
+    190
    ],
    "glow": "CmbHouses_Garage_5_glow.png",
    "sidecar": "gameplay/CmbHouses_Garage_5.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 42792
+   "opaque": 44830
   },
   {
    "name": "CmbHouses_Garage_6",
@@ -589,17 +597,17 @@
    "kind": "cmbGarage",
    "dir": 2,
    "file": "CmbHouses_Garage_6.png",
-   "w": 250,
-   "h": 178,
+   "w": 252,
+   "h": 202,
    "pivotPx": [
-    125,
-    121
+    126,
+    145
    ],
    "glow": "CmbHouses_Garage_6_glow.png",
    "sidecar": "gameplay/CmbHouses_Garage_6.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 42748
+   "opaque": 48598
   },
   {
    "name": "CmbHouses_Garage_7",
@@ -607,17 +615,17 @@
    "kind": "cmbGarage",
    "dir": 6,
    "file": "CmbHouses_Garage_7.png",
-   "w": 250,
-   "h": 178,
+   "w": 252,
+   "h": 176,
    "pivotPx": [
-    125,
-    121
+    126,
+    119
    ],
    "glow": "CmbHouses_Garage_7_glow.png",
    "sidecar": "gameplay/CmbHouses_Garage_7.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 42748
+   "opaque": 42570
   },
   {
    "name": "CmbHouses_Hedgerow_End_d2",
@@ -824,16 +832,16 @@
    "dir": 0,
    "file": "CmbHouses_House_1.png",
    "w": 362,
-   "h": 402,
+   "h": 404,
    "pivotPx": [
     181,
-    212
+    214
    ],
    "glow": "CmbHouses_House_1_glow.png",
    "sidecar": "gameplay/CmbHouses_House_1.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 112776
+   "opaque": 112934
   },
   {
    "name": "CmbHouses_House_2",
@@ -851,7 +859,7 @@
    "sidecar": "gameplay/CmbHouses_House_2.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 125808
+   "opaque": 126063
   },
   {
    "name": "CmbHouses_House_3",
@@ -860,16 +868,16 @@
    "dir": 4,
    "file": "CmbHouses_House_3.png",
    "w": 466,
-   "h": 317,
+   "h": 342,
    "pivotPx": [
     213,
-    177
+    202
    ],
    "glow": "CmbHouses_House_3_glow.png",
    "sidecar": "gameplay/CmbHouses_House_3.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 115013
+   "opaque": 115358
   },
   {
    "name": "CmbHouses_House_4",
@@ -878,16 +886,16 @@
    "dir": 0,
    "file": "CmbHouses_House_4.png",
    "w": 356,
-   "h": 420,
+   "h": 441,
    "pivotPx": [
     178,
-    247
+    268
    ],
    "glow": "CmbHouses_House_4_glow.png",
    "sidecar": "gameplay/CmbHouses_House_4.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 129789
+   "opaque": 131095
   },
   {
    "name": "CmbHouses_House_5",
@@ -896,16 +904,16 @@
    "dir": 4,
    "file": "CmbHouses_House_5.png",
    "w": 380,
-   "h": 387,
+   "h": 389,
    "pivotPx": [
     190,
-    243
+    245
    ],
    "glow": "CmbHouses_House_5_glow.png",
    "sidecar": "gameplay/CmbHouses_House_5.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 110244
+   "opaque": 110164
   },
   {
    "name": "CmbHouses_House_6",
@@ -914,7 +922,7 @@
    "dir": 2,
    "file": "CmbHouses_House_6.png",
    "w": 427,
-   "h": 356,
+   "h": 357,
    "pivotPx": [
     229,
     257
@@ -923,7 +931,7 @@
    "sidecar": "gameplay/CmbHouses_House_6.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 109994
+   "opaque": 110000
   },
   {
    "name": "CmbHouses_House_7",
@@ -932,16 +940,16 @@
    "dir": 6,
    "file": "CmbHouses_House_7.png",
    "w": 435,
-   "h": 404,
+   "h": 403,
    "pivotPx": [
     288,
-    293
+    292
    ],
    "glow": "CmbHouses_House_7_glow.png",
    "sidecar": "gameplay/CmbHouses_House_7.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 122646
+   "opaque": 122639
   },
   {
    "name": "CmbHouses_Mailbox_d0",
@@ -2985,74 +2993,74 @@
    "sha256": "434121e2efcf7849e93fcd49501e6d5cea0062d215143da53ff208de7e47b474"
   },
   "CmbHouses_Garage_1.png": {
-   "w": 186,
-   "h": 262,
-   "sha256": "27a133661c35dd9be183a5e2819c03ac265e466e59717372aebb200820db5560"
+   "w": 190,
+   "h": 232,
+   "sha256": "9b52c341d83e38ec2188c0ee70a15e8952f2d9cfbb1fd2bf402f92410ba28e49"
   },
   "CmbHouses_Garage_1_glow.png": {
-   "w": 186,
-   "h": 262,
-   "sha256": "97aeb8120bc11bdb19f4b8554e629f523d19e2d25ca5a46ac4b482a9234c571d"
+   "w": 190,
+   "h": 232,
+   "sha256": "42d75f4ddf10b8edc60f24bb9115a396c122ec4efd5fa2a3b58a6eec38719515"
   },
   "CmbHouses_Garage_2.png": {
-   "w": 186,
-   "h": 262,
-   "sha256": "40381db2ef582ab80a3d31fece2e60887103768b7bbcb4c2f213f7ff44d79bcf"
+   "w": 208,
+   "h": 252,
+   "sha256": "6b7b85b4657cd119dfca3d84040ab68d45152c2da0048186ddd323b36a646f15"
   },
   "CmbHouses_Garage_2_glow.png": {
-   "w": 186,
-   "h": 262,
-   "sha256": "97aeb8120bc11bdb19f4b8554e629f523d19e2d25ca5a46ac4b482a9234c571d"
+   "w": 208,
+   "h": 252,
+   "sha256": "110706fadf46a584302d210e383d3c57f33960a67a36f81f5b4ddf15e41e980c"
   },
   "CmbHouses_Garage_3.png": {
-   "w": 186,
-   "h": 262,
-   "sha256": "89f80ca75de204d0aa396afdc7f02ac2b2da710d428f6da6eea1894e9cc6639e"
+   "w": 208,
+   "h": 238,
+   "sha256": "4dad4c1ce7f7f6f6460620f43106e89c3bdb06e4411aeb7e92ead158b512711e"
   },
   "CmbHouses_Garage_3_glow.png": {
-   "w": 186,
-   "h": 262,
-   "sha256": "2db84dba752e3bed935992f3d3dbd84fc48a061bce15870c8e0c437e185d5b14"
+   "w": 208,
+   "h": 238,
+   "sha256": "19dc47e5480ab54f7f296c0333af3816f0ce518ea40e272b8ac247b357ff3da8"
   },
   "CmbHouses_Garage_4.png": {
-   "w": 186,
-   "h": 262,
-   "sha256": "a1ac06fbd163af5338cacda982c57006ae1caa9cbf82c681982363aaef99498b"
+   "w": 190,
+   "h": 312,
+   "sha256": "13eb055af96b8cf3946282af2d5b58e350330b77e7513180f4fe6b6c680d0f91"
   },
   "CmbHouses_Garage_4_glow.png": {
-   "w": 186,
-   "h": 262,
-   "sha256": "97aeb8120bc11bdb19f4b8554e629f523d19e2d25ca5a46ac4b482a9234c571d"
+   "w": 190,
+   "h": 312,
+   "sha256": "3f137c7e5def444412714628e71ddb0153a29834acbcbca317fd8d2494f53980"
   },
   "CmbHouses_Garage_5.png": {
-   "w": 186,
-   "h": 262,
-   "sha256": "1eecfe62f4ae39055bffe27626781ec2d3937f25660410d92593e668b804f7b6"
+   "w": 188,
+   "h": 267,
+   "sha256": "af53fe7e5e18dcf27279ced9239e89203dfe042cd88fec74bc1f5425150f689a"
   },
   "CmbHouses_Garage_5_glow.png": {
-   "w": 186,
-   "h": 262,
-   "sha256": "2db84dba752e3bed935992f3d3dbd84fc48a061bce15870c8e0c437e185d5b14"
+   "w": 188,
+   "h": 267,
+   "sha256": "f17ecf89e042ea2d8d0505a60a8699b9e681fbd182ae76586ed376237750512f"
   },
   "CmbHouses_Garage_6.png": {
-   "w": 250,
-   "h": 178,
-   "sha256": "7eebb2f0200c3f7deafb92c1cc258c61977dab992ccbf07dd0799a8353e9bd78"
+   "w": 252,
+   "h": 202,
+   "sha256": "265da584630475d953b0941af915eb173b94c0a85a090c3ffb5d5bac0de7475e"
   },
   "CmbHouses_Garage_6_glow.png": {
-   "w": 250,
-   "h": 178,
-   "sha256": "9c37fdbc339b62edc6eb1d9e66531a4b9a73690fe4ca5f1c83174979705e1e31"
+   "w": 252,
+   "h": 202,
+   "sha256": "190e00d3cc0d2142964bf263f4e7243a4df40d1588288c6f16d2196094280a0d"
   },
   "CmbHouses_Garage_7.png": {
-   "w": 250,
-   "h": 178,
-   "sha256": "80d8fa79a5d2f937171dd50cfcd88b23a3c7ac3a10915864bb5edb2b106cf5a6"
+   "w": 252,
+   "h": 176,
+   "sha256": "a563d7fea3bdbbf7b8904094e40cfc251638c68d8759d6cc7e471311086e3ada"
   },
   "CmbHouses_Garage_7_glow.png": {
-   "w": 250,
-   "h": 178,
-   "sha256": "f563f70050c26323ad2b5da4ef04624259d31a405483cb91248dc3b8d5aee01e"
+   "w": 252,
+   "h": 176,
+   "sha256": "7260075526ba4bd0baccadf94be9407d7562ae519bf0f255a825877e0c19b37e"
   },
   "CmbHouses_Hedgerow_End_d2.png": {
    "w": 66,
@@ -3111,73 +3119,73 @@
   },
   "CmbHouses_House_1.png": {
    "w": 362,
-   "h": 402,
-   "sha256": "e61b6aa3b5f1e2849e292de59dd104693257d0386863d5d8a45a8b2fd2c83218"
+   "h": 404,
+   "sha256": "90891d08e8549f8ae942bf39d11af581f335646f728fa23e67780472c52d64dd"
   },
   "CmbHouses_House_1_glow.png": {
    "w": 362,
-   "h": 402,
-   "sha256": "fce76aefd6f38f2bd8990a503e2dd43e4b9ab593369d4bc53f3dcf35dd54454a"
+   "h": 404,
+   "sha256": "ab3fd07a8aaefaedc30ffc92e63c2ed4e70c2eb489707883365da8744230547e"
   },
   "CmbHouses_House_2.png": {
    "w": 435,
    "h": 378,
-   "sha256": "55580465f47c81e7ee34f61f6722da9896e07be4e115c64318288b5e124ab877"
+   "sha256": "544745ac50972f6d895664ddc47f2f1a015f7954a5ad7827131db7a904001d6c"
   },
   "CmbHouses_House_2_glow.png": {
    "w": 435,
    "h": 378,
-   "sha256": "15cdc3b2ee8b9dc51cc4fedbf7dab617bf7da7c3e2ce0c2fd9c8812b5212c346"
+   "sha256": "d0adb00e328e87455055fa9c2d60ad6d20fa85764cdd86cb376883d2972e7fed"
   },
   "CmbHouses_House_3.png": {
    "w": 466,
-   "h": 317,
-   "sha256": "9a1ea55175c6fd64ce50d6534ba13e718b0bbd7a89d68d58abe3431c04f6fd35"
+   "h": 342,
+   "sha256": "e41a9ee6eaae3792319fde12c4f2c3a551323473bc35225f9db13aab2a583da6"
   },
   "CmbHouses_House_3_glow.png": {
    "w": 466,
-   "h": 317,
-   "sha256": "7548d697051cea4c4b52ddae9aeab29a87a7e25aa5bfbcc56696c8eff6b686a7"
+   "h": 342,
+   "sha256": "a09007e29575d16a7a1d5ad12fe5fab437ea08acfb1b8784f0a68b43fbde3cca"
   },
   "CmbHouses_House_4.png": {
    "w": 356,
-   "h": 420,
-   "sha256": "7e2f37792e8dccff613d3d93c5ccb9e10734a818a5a32d07e2cda7a1be796dea"
+   "h": 441,
+   "sha256": "91cf6c2604872de3e4eccc3fe193efd7b241191202f223758acf3a5f4b730de4"
   },
   "CmbHouses_House_4_glow.png": {
    "w": 356,
-   "h": 420,
-   "sha256": "9a4301bb23901a6de7c4ea2363139fc3217a28ada1e080ae84d06fefdfbfdaba"
+   "h": 441,
+   "sha256": "9b20837b8403a654da360f356eb80879c02c658312f1a7770f0c096dd4ea3ea0"
   },
   "CmbHouses_House_5.png": {
    "w": 380,
-   "h": 387,
-   "sha256": "a06538d759b65b75ed5c364f4a30930acb650f0f02160cde647ad5f8f46e6a02"
+   "h": 389,
+   "sha256": "be2dab5666ef9959768824cc86b8f05e21a1b96d304c1c9c012fb2ce87cc7e4e"
   },
   "CmbHouses_House_5_glow.png": {
    "w": 380,
-   "h": 387,
-   "sha256": "91226ca552652303c4ca29646a4247bcaea4fc47434c6d4aa81efa1fcbfad400"
+   "h": 389,
+   "sha256": "beecaf668eb1953e1cd3a6b55a02a7ddbabb492b289556a4b8ea92c35faea3d1"
   },
   "CmbHouses_House_6.png": {
    "w": 427,
-   "h": 356,
-   "sha256": "7b12df8b4eb21e0a0e80cb6de34bda751f25d07d11711318bc843288443f8c65"
+   "h": 357,
+   "sha256": "dd477bba17abfc69be49c736e3c221448298ec2542594560964b2cfed83a136e"
   },
   "CmbHouses_House_6_glow.png": {
    "w": 427,
-   "h": 356,
-   "sha256": "0a544ffbcd669fe60b55fd74a90fe9c55e388b000c2427a77365fd70c712464b"
+   "h": 357,
+   "sha256": "845994d56f26d69073d2706ed53475988fea2d685d84030d09e5d97028d86adb"
   },
   "CmbHouses_House_7.png": {
    "w": 435,
-   "h": 404,
-   "sha256": "439b5acaeaecd0724ea1e875ed3cfe4d8d5e4e58b52f9df2c2ce82a08b9d52e5"
+   "h": 403,
+   "sha256": "a1087f35591e3a4836c6f7a4ce3a011dd5bf083bb0ec1c375c2a11fb4a9cf5e4"
   },
   "CmbHouses_House_7_glow.png": {
    "w": 435,
-   "h": 404,
-   "sha256": "2ed38f9bd88607d8a35d8e5fc2c07520b0f734352e382ac32b731ab7f549ca41"
+   "h": 403,
+   "sha256": "c18b9452b48d65adccfb209a0a4f93555203f0fad52bff05d752640bb0edd49e"
   },
   "CmbHouses_Mailbox_d0.png": {
    "w": 10,
@@ -3442,17 +3450,17 @@
   "CmbHouses_StoneWall_d0.png": {
    "w": 194,
    "h": 39,
-   "sha256": "0547a0e44606d58e01997d812692709552ebe824a23386b8c567cd72dba75d00"
+   "sha256": "86573064eba86d5e6e3fd64040bc9ecfccb75310a9035319e03333a354936b42"
   },
   "CmbHouses_StoneWall_d2.png": {
    "w": 16,
    "h": 154,
-   "sha256": "72c6fda2bb6b4478f07c2718479ff34676f8479a97b104ec8d523710bf945de7"
+   "sha256": "df423f99f8981a74f2ddf9f0709060e2a371b2fbc15b094c5e355fb49d5fd60e"
   },
   "CmbHouses_StoneWall_d4.png": {
    "w": 194,
    "h": 39,
-   "sha256": "986e355506aeb72d20fcb249ee0f7399b6f51ceed3852d5628889630e4d9c71e"
+   "sha256": "7fc4bb1c302ad6c4cbbbdae1bf423ea3218edc6945aba68ca71f2f09f5cddc30"
   },
   "CmbHouses_StreetLamp_d0.png": {
    "w": 14,
@@ -3497,13 +3505,13 @@
   "CmbHouses_FarmGate_Shut_d4.gameplay.json": "0306c1d93241b02e15e319bb7a79a2b0651a960a546c326e85e4999187a70ebf",
   "CmbHouses_FarmGate_Shut_d6.gameplay.json": "d6206720267ca71125655b933fdec88fca3ff2cac100c9dbb904bc2a6a2ea76e",
   "CmbHouses_ForkSign.gameplay.json": "556785a06bfeade015d1e1059372635c009b8aa743d40aecafe7486e1c970251",
-  "CmbHouses_Garage_1.gameplay.json": "5cfd234089d0a4d3ef61cec6c46410e5c71306f6dd1c9ea8141cec956be925fc",
-  "CmbHouses_Garage_2.gameplay.json": "e1da5e6ab086f756bdaca3d847c9571fdeb3110d1d3b2c3b08e628d43717e822",
-  "CmbHouses_Garage_3.gameplay.json": "c088252a3f82c7f56788eb58396fa7bf50f3e948e79054fcf665414dac7293ca",
-  "CmbHouses_Garage_4.gameplay.json": "f1e10eb77a4d54ed9c60fc6b8d026b3108e621a77cfdbe65b062e885f2cef82d",
-  "CmbHouses_Garage_5.gameplay.json": "7f249b8976617a42200a603687fa63157230fbf831874da8e9a917e4390761e4",
-  "CmbHouses_Garage_6.gameplay.json": "f0949573a4c5e7d1df0f6240581134eec21e03a39dba601bcf37da374e479d47",
-  "CmbHouses_Garage_7.gameplay.json": "970313bd41390b8bfc92ee2b8d5bba5c398e46006901288dcfd42ab5b647449a",
+  "CmbHouses_Garage_1.gameplay.json": "c9458c15ea94bda03e67465b8ade4a33aeeebe9aa5cd7d0390a078021116ca9b",
+  "CmbHouses_Garage_2.gameplay.json": "3c70820724a39770d73b984064f61cc6264d07c32745f174503bad0b9574963d",
+  "CmbHouses_Garage_3.gameplay.json": "e00c7e703980b1e064345b25b9c2abe64a5eb21332c30c965b604adb85523dee",
+  "CmbHouses_Garage_4.gameplay.json": "0a5d3c9a230f9607bb6323c1d8c914ee4a7520c94f1fe68ddc6bb04c8fe92fa8",
+  "CmbHouses_Garage_5.gameplay.json": "21859602a87a41d9775905e18b21e74d33c51be371579f7928c20e71c0c7bafc",
+  "CmbHouses_Garage_6.gameplay.json": "1262c9ddf82810999640a2d385320d7533ba19340fa33bcba4de4441ab7ef18f",
+  "CmbHouses_Garage_7.gameplay.json": "8c8bd8505a730b1f4b284863d2257141e8d9c4ad1b2ab2657b59928fe9ff6355",
   "CmbHouses_Hedgerow_End_d2.gameplay.json": "11293186e8cb092194469e0871f4e2dbe5c95ed6db8b678f0653285921f416d5",
   "CmbHouses_Hedgerow_End_d4.gameplay.json": "3fe45e3bcd6419b7f25cffc772d02165ca172b692ca879fc16c9ed5f353af3b1",
   "CmbHouses_Hedgerow_Run_d2.gameplay.json": "1a0aec001823de1091af89c169b2972d7dbcbba8c375eb25d769ac38d65f11ee",
@@ -3515,13 +3523,13 @@
   "CmbHouses_Hedgerow_W2_1.gameplay.json": "23b853f07d230113b26c0b86657b75f19b9e1e4c6f07939d2712901b89cea2cc",
   "CmbHouses_Hedgerow_W2_2.gameplay.json": "7fcbf3d16501371d768b31e086705fd73bcb789218989fa1ab1a9c6603380398",
   "CmbHouses_Hedgerow_W2_3.gameplay.json": "be44ddb32f3d910fcf4fdf95e374c254d55b8072a18487f36d9ff4b80dc86d6c",
-  "CmbHouses_House_1.gameplay.json": "a2ff7bd0a4c8f43516dc3e1e6d3a85267d87e8f2279d83943e9d378a9cb4a9e4",
-  "CmbHouses_House_2.gameplay.json": "21d139ce692ffaa9803c118ffd4c396551ce95bf71a32f76a2bf21a56a347a20",
-  "CmbHouses_House_3.gameplay.json": "7bcb862da4acb40fffda79f7f73f69d80be018c4ba55f2b91722e0b4b844eaf2",
-  "CmbHouses_House_4.gameplay.json": "b450546030ce788d74a56f55c04c13fc237f558d881c0e8d4148c93c3f127f5b",
-  "CmbHouses_House_5.gameplay.json": "11ddd919d23b9cab7162c61e912822bb3d0ed33e9eebd2171ba6e49532f2c3fa",
-  "CmbHouses_House_6.gameplay.json": "5049e8debc4ffe64bc293413276f4e3a9c072be5dc0bb0ecf39c13077622c696",
-  "CmbHouses_House_7.gameplay.json": "56b15cd16c97fdb5e276004cb10ea6d13aa4c21172c519ca9b4eeb2cf9f1f885",
+  "CmbHouses_House_1.gameplay.json": "d1bb04888293922e6bcd6ac6b150f5f23694164b668500a8faf7396245f21db5",
+  "CmbHouses_House_2.gameplay.json": "5c382ee3b994a2da0989a4feb5624421495b33381bf15319583b5458e07d0dc3",
+  "CmbHouses_House_3.gameplay.json": "e8fbf181b433338ba8aa4489f553a30d937fbd9fb0d09fca73c480b57487b469",
+  "CmbHouses_House_4.gameplay.json": "b295f1fe61cf209ccba86fa801fc4fdae571adfbf582e33676cf58c456a62ba4",
+  "CmbHouses_House_5.gameplay.json": "0122304092afe25282b975bbcf120054e9dd09242c706796a377795c319b4c4a",
+  "CmbHouses_House_6.gameplay.json": "17e7830ed1cade9a5a4df81343947252516a0b27fb065c619055fa107b214f0a",
+  "CmbHouses_House_7.gameplay.json": "225d0967d14c5287f880b5647711ab4aaf92a93652a7bb3635467b4dfddeba96",
   "CmbHouses_Mailbox_d0.gameplay.json": "e22ffe5c6f4e337e3590af6a65da508eafc00a06c58e38c8f6833773a9341ca8",
   "CmbHouses_Mailbox_d2.gameplay.json": "aac47a169aaa29fbcd10e659a9a2a0787e15df7cd287d8aa38a600309f75fb3b",
   "CmbHouses_Mailbox_d4.gameplay.json": "e0980254640c377974d788dd4274222e053eb74ccdd430ae3feb79a049a5305f",

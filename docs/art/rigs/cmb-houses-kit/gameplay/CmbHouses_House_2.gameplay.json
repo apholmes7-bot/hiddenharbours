@@ -38,7 +38,7 @@
  "size": {
   "w": 12.8,
   "d": 11.1,
-  "h": 9.05,
+  "h": 9.15,
   "floor": 0.5,
   "basement": null,
   "foot": [
@@ -59,7 +59,7 @@
   ],
   "z": [
    -0.18,
-   8.45
+   8.6
   ]
  },
  "foot": [
@@ -179,8 +179,8 @@
  "era": "rustic",
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "glow",
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
@@ -216,7 +216,7 @@
     120.182
    ]
   },
-  "glowingWindows": 22,
+  "glowingWindows": 21,
   "floor": 0.5,
   "form": "A gambrel-roofed storey and a half with a sunroom wing",
   "storeys": 1.5,

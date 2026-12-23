@@ -18,14 +18,14 @@
  "sprite": {
   "file": "CmbHouses_House_4.png",
   "w": 356,
-  "h": 420,
+  "h": 441,
   "pivotPx": [
    178,
-   247
+   268
   ],
   "pivotUnity": [
    0.5,
-   0.411905
+   0.39229
   ],
   "ppu": 32,
   "dir": 0,
@@ -38,7 +38,7 @@
  "size": {
   "w": 10,
   "d": 14.4,
-  "h": 10.45,
+  "h": 10.75,
   "floor": 0.5,
   "basement": null,
   "foot": [
@@ -59,7 +59,7 @@
   ],
   "z": [
    -0.18,
-   9.85
+   10.15
   ]
  },
  "foot": [
@@ -168,7 +168,7 @@
    ],
    "px": [
     178,
-    142.182
+    163.182
    ]
   }
  ],
@@ -179,8 +179,8 @@
  "era": "rustic",
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "glow",
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
@@ -192,7 +192,7 @@
     ],
     "px": [
      151.6,
-     91.397
+     112.397
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -209,7 +209,7 @@
     ],
     "px": [
      220.4,
-     352.626
+     373.626
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -230,10 +230,10 @@
    "facing": "S",
    "px": [
     178,
-    142.182
+    163.182
    ]
   },
-  "glowingWindows": 29,
+  "glowingWindows": 3,
   "floor": 0.5,
   "form": "A two-storey house under a hip roof, a porch across its front",
   "storeys": 2,

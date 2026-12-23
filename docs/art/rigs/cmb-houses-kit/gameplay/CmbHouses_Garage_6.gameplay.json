@@ -17,15 +17,15 @@
  "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
  "sprite": {
   "file": "CmbHouses_Garage_6.png",
-  "w": 250,
-  "h": 178,
+  "w": 252,
+  "h": 202,
   "pivotPx": [
-   125,
-   121
+   126,
+   145
   ],
   "pivotUnity": [
    0.5,
-   0.320225
+   0.282178
   ],
   "ppu": 32,
   "dir": 2,
@@ -38,7 +38,7 @@
  "size": {
   "w": 5,
   "d": 7,
-  "h": 4.77,
+  "h": 5.6,
   "floor": 0.12,
   "basement": null,
   "foot": [
@@ -50,16 +50,16 @@
  },
  "bounds": {
   "e": [
-   -2.885,
-   2.885
+   -2.935,
+   2.935
   ],
   "n": [
-   -3.865,
-   3.865
+   -3.915,
+   3.915
   ],
   "z": [
    -0.18,
-   4.285
+   5.12
   ]
  },
  "foot": [
@@ -143,8 +143,8 @@
     -5
    ],
    "px": [
-    13,
-    118.058
+    14,
+    142.058
    ]
   }
  ],
@@ -155,8 +155,8 @@
  "era": "rustic",
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "glow",
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
@@ -167,8 +167,8 @@
      1.94
     ],
     "px": [
-     146.6,
-     15.85
+     147.6,
+     39.85
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -188,11 +188,11 @@
    ],
    "facing": "S",
    "px": [
-    13,
-    118.058
+    14,
+    142.058
    ]
   },
-  "glowingWindows": 5,
+  "glowingWindows": 2,
   "floor": 0.12,
   "form": "a one-bay garage, clad as its house",
   "storeys": 1,

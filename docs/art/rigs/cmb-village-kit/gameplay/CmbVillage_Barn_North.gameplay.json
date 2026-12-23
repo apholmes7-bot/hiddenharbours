@@ -28,15 +28,15 @@
  "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
  "sprite": {
   "file": "CmbVillage_Barn_North.png",
-  "w": 785,
-  "h": 484,
+  "w": 786,
+  "h": 521,
   "pivotPx": [
    401,
-   356
+   365
   ],
   "pivotUnity": [
-   0.510828,
-   0.264463
+   0.510178,
+   0.299424
   ],
   "ppu": 32,
   "dir": 4,
@@ -59,15 +59,15 @@
  "bounds": {
   "e": [
    -12.515,
-   11.957
+   11.986
   ],
   "n": [
-   -6.535,
+   -7.6,
    6.535
   ],
   "z": [
    -0.15,
-   14.5
+   14.68
   ]
  },
  "foot": [
@@ -210,7 +210,7 @@
    ],
    "px": [
     401,
-    475.738
+    484.738
    ]
   }
  ],
@@ -234,7 +234,7 @@
     ],
     "px": [
      7.4,
-     324.678
+     333.678
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -251,7 +251,7 @@
     ],
     "px": [
      313,
-     377.727
+     386.727
     ],
     "lampKind": "high-pressure sodium",
     "colour": "#ff9a3c",
@@ -272,7 +272,7 @@
    "facing": "S",
    "px": [
     401,
-    475.738
+    484.738
    ]
   },
   "glowingWindows": 0,

@@ -24,7 +24,7 @@
    A .meta is written once (fresh GUID) and on a re-bake only its rects and pivots change. The default outDir is
    Assets/_Project/Art/Sprites/Cumberland/Houses; with another outDir no meta, sidecar or pin is written. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
-const LK = require('../cmb-marina-kit/lib/lampKinds.cjs'), MB = require('../cmb-marina-kit/bake.cjs'), RB = require('../cmb-resort-kit/bake.cjs'), CB = require('../cmb-course-kit/bake.cjs'), H = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs'), META = require('../cmb-marina-kit/lib/meta.cjs'), DS = require('../cmb-marina-kit/lib/despeckle.cjs');
+const LK = require('../cmb-marina-kit/lib/lampKinds.cjs'), MB = require('../cmb-marina-kit/bake.cjs'), RB = require('../cmb-resort-kit/bake.cjs'), CB = require('../cmb-course-kit/bake.cjs'), H = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../cmb-finish/records.cjs'), META = require('../cmb-marina-kit/lib/meta.cjs'), DS = require('../cmb-marina-kit/lib/despeckle.cjs');
 const KIT = __dirname, RIGS = path.resolve(KIT, '..'), ROOT = path.resolve(RIGS, '../../..');
 const ART = 'Assets/_Project/Art/Sprites/Cumberland/Houses', DATA = 'Assets/_Project/Data/KeyScenes/';
 const SCENES = ['village', 'route_91', 'fork', 'marina_ashore'].map(s => ({ id: 'keyscene.cmb_' + s, file: DATA + 'KeyScene_cmb_' + s + '.asset' }));

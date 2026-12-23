@@ -18,6 +18,22 @@ browser here, and no new pipeline:
 - The bake is the shore's bake (`cmb-shore-kit/bake.cjs`). It uses the marina's crop, edge step, despeckle, night picture and
   meta writer, the resort's flat sky share and dash clean-up, and the course's unstep, all read through `require`, not copied.
 
+## The second pass
+
+Every building here now wears the shared finish ([`cmb-finish/`](../cmb-finish/README.md)): roofs of single shingles and sheets, walls
+that have aged, windows with something behind them, rooms that light differently at night. Where the text below says a roof is one flat
+tone in courses, or a wall is freshly painted, this section is the newer word. No footprint, door, ground point or facing moved.
+
+- **House 1**, the neat one: blue-grey under weathered cedar, a red door, two dormers over the yard, flowers at every sill.
+- **House 2**, the sociable one: the red gambrel, a long shed dormer over the back porch, cream trim, an aerial.
+- **House 3**, the retired couple's: sage, a brick base, a bay hung on the front, a little gable over the door.
+- **House 4**, the summer people's: white under a slate hip with a widow's walk; boarded for the winter, a lamp in the kitchen.
+- **House 5**, the widow's: butter, a red metal roof, a rocker on the porch.
+- **House 6**, the one he is painting: new teal as far as the ladder reached, grey primer past it, an old tin roof.
+- **House 7**, the oldest: silver shingle, a mossy roof that hangs in its middle, three dormers, a cupola with a vane, green trim.
+- **Garages**: a hip with a cupola, a gambrel and a flat shed with a lean-to roof on brackets each, a tall steep gable, a red metal roof with a dormer, a boat shed
+  with buoys on its wall, a silver shingle shed. The doors stand where they did.
+
 ## What is here
 
 | Path | What |
@@ -57,13 +73,13 @@ and the floors the player stands on are its `decks`.
 
 | Sprite | Rows | Size (m) | Picture (px) | Pivot (px) | Drawn at | Sort line | Blocks walking | Decks |
 |---|---|---|---|---|---|---|---|---|
-| `CmbHouses_House_1` | 1 | 11.2 x 13.5 x 8.25 | 362 x 402 | 181, 212 | 0 | -4 | the body's and the ell's walls | - |
+| `CmbHouses_House_1` | 1 | 11.2 x 13.5 x 8.25 | 362 x 404 | 181, 214 | 0 | -4 | the body's and the ell's walls | - |
 | `CmbHouses_House_2` | 1 | 13.5 x 12.2 x 8.45 | 435 x 378 | 261, 225 | 0 | -4.5 | the body's and the sunroom's walls | the back porch +0.5 |
-| `CmbHouses_House_3` | 1 | 14.5 x 11.4 x 6.05 | 466 x 317 | 213, 177 | 4 | -4.2 | the walls | the porch +0.5 |
-| `CmbHouses_House_4` | 1 | 11.1 x 15.5 x 9.85 | 356 x 420 | 178, 247 | 0 | -4.5 | the body's and the kitchen's walls | the front porch +0.5 |
-| `CmbHouses_House_5` | 1 | 11.8 x 11.3 x 9.25 | 380 x 387 | 190, 243 | 4 | -4 | the body's and the gable's walls | the porch +0.5 |
-| `CmbHouses_House_6` | 1 | 11.7 x 13.3 x 6.0 | 427 x 356 | 229, 257 | 2 | -3.6 | the body's and the wing's walls | the back porch +0.5 |
-| `CmbHouses_House_7` | 1 | 11.2 x 13.5 x 8.25 | 435 x 404 | 288, 293 | 6 | -4 | the body's and the ell's walls | - |
+| `CmbHouses_House_3` | 1 | 14.5 x 11.4 x 6.05 | 466 x 342 | 213, 202 | 4 | -4.2 | the walls | the porch +0.5 |
+| `CmbHouses_House_4` | 1 | 11.1 x 15.5 x 9.85 | 356 x 441 | 178, 268 | 0 | -4.5 | the body's and the kitchen's walls | the front porch +0.5 |
+| `CmbHouses_House_5` | 1 | 11.8 x 11.3 x 9.25 | 380 x 389 | 190, 245 | 4 | -4 | the body's and the gable's walls | the porch +0.5 |
+| `CmbHouses_House_6` | 1 | 11.7 x 13.3 x 6.0 | 427 x 357 | 229, 257 | 2 | -3.6 | the body's and the wing's walls | the back porch +0.5 |
+| `CmbHouses_House_7` | 1 | 11.2 x 13.5 x 8.25 | 435 x 403 | 288, 292 | 6 | -4 | the body's and the ell's walls | - |
 | `CmbHouses_Garage_1` .. `_7` | 1 each | 5.8 x 7.7 x 4.3 | 186 x 262 (facing 0, 4); 250 x 178 (facing 2, 6) | 93, 185; 125, 121 | each its house's | -3.5 | the walls | the slab +0.12 |
 | `CmbHouses_Car_Sedan_Red` / `_Grey`, `_d0` `_d2` `_d4` `_d6` | 5 in all | 1.76 x 4.77 x 1.36 | 58 x 111 (d0), 154 x 68 (d2, d6), 58 x 114 (d4) | 29, 67; 77, 50; 29, 70 | 0, 2, 4, 6 | -2.39 | the car | - |
 | `CmbHouses_Car_Wagon_Blue` / `_White`, `_d0` `_d2` `_d4` `_d6` | 4 in all | 1.76 x 4.87 x 1.36 | 58 x 113 (d0), 158 x 68 (d2, d6), 58 x 126 (d4) | 29, 68; 79, 50; 29, 81 | 0, 2, 4, 6 | -2.44 | the car | - |

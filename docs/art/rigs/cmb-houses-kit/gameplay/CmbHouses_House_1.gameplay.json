@@ -18,14 +18,14 @@
  "sprite": {
   "file": "CmbHouses_House_1.png",
   "w": 362,
-  "h": 402,
+  "h": 404,
   "pivotPx": [
    181,
-   212
+   214
   ],
   "pivotUnity": [
    0.5,
-   0.472637
+   0.470297
   ],
   "ppu": 32,
   "dir": 0,
@@ -38,7 +38,7 @@
  "size": {
   "w": 10.4,
   "d": 12.4,
-  "h": 8.85,
+  "h": 9.05,
   "floor": 0.5,
   "basement": null,
   "foot": [
@@ -59,7 +59,7 @@
   ],
   "z": [
    -0.18,
-   8.25
+   8.45
   ]
  },
  "foot": [
@@ -144,7 +144,7 @@
    ],
    "px": [
     181,
-    117.466
+    119.466
    ]
   }
  ],
@@ -155,8 +155,8 @@
  "era": "rustic",
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "glow",
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
@@ -168,7 +168,7 @@
     ],
     "px": [
      154.6,
-     66.681
+     68.681
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -185,7 +185,7 @@
     ],
     "px": [
      207.4,
-     334.081
+     336.081
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -206,10 +206,10 @@
    "facing": "S",
    "px": [
     181,
-    117.466
+    119.466
    ]
   },
-  "glowingWindows": 21,
+  "glowingWindows": 16,
   "floor": 0.5,
   "form": "A storey-and-a-half Cape with a kitchen ell",
   "storeys": 1.5,

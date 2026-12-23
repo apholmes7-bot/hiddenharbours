@@ -46,7 +46,7 @@
  "size": {
   "w": 11,
   "d": 8,
-  "h": 10.45,
+  "h": 10.75,
   "floor": 0.5,
   "basement": null,
   "foot": [
@@ -58,7 +58,7 @@
  },
  "bounds": {
   "e": [
-   -5.915,
+   -6.22,
    5.915
   ],
   "n": [
@@ -67,7 +67,7 @@
   ],
   "z": [
    -0.18,
-   9.85
+   10.15
   ]
  },
  "foot": [
@@ -174,8 +174,8 @@
  "era": "rustic",
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "glow",
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
@@ -262,7 +262,7 @@
     316.743
    ]
   },
-  "glowingWindows": 24,
+  "glowingWindows": 14,
   "floor": 0.5,
   "form": "The south farmhouse: two storeys of white clapboard under a gable, a porch at its door",
   "storeys": 2,

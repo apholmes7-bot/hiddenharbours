@@ -10,7 +10,7 @@
    courses (CmbResortPieces roofC). The mailbox, the picket fence, the hedge and the stone wall are Nine Mile Creek's own builders, used as
    they are (NmcShorePieces mailbox, picketFence, hedge; NmcShoreEstates stoneWall). Kinds drawn here:
      cmbHouse        a house { v }: v 1..6, six recipes (CMB_HOUSES), each its own footprint, roof line and colour; v 7 is recipe 1 in
-                     cedar shingle with its chimney moved
+                     cedar shingle, the oldest of them
      cmbGarage       a one-bay garage, 5 x 7 m { c }: a gable to the drive, an overhead door with a row of lights, a window each side and
                      at the back, clad as its house (c the house's recipe)
      cmbCar          a parked car of the late 1980s { body, paint }: body sedan | wagon, nose south; boxy, its wheels tucked under the
@@ -46,94 +46,142 @@
      the resort's flat courses (a line every 6 px along its eave; a slope whose eave runs up the picture stands plain) */
   function house(C, rec, fl) { const o0 = C.s.o, f0 = C.out.length, l0 = C.lamps.length, s0 = C.st.length, z = -fl;
     C.s.o = Object.assign({}, rec, { g: { e0: -20, n0: -20, s: 40, w: 2, h: 2, z: [z, z, z, z] } }); B.creekHouse(C); C.s.o = o0;
+    if (rec.before) rec.before(C);   // dormers, bays and gables, finished with the rest
+    if (rec.finish && root.CmbFinish) root.CmbFinish.apply(C, f0, rec.finish);   // the shared finish: roofs, walls and windows (cmb-finish/cmbFinish.js)
+    else {
     const roofs = []; for (let i = C.out.length - 1; i >= f0; i--) { const f = C.out[i]; if (f.tag === 'roof' && f.v.length === 4) roofs.push(C.out.splice(i, 1)[0]); }
-    for (const f of roofs.reverse()) { const q = f.v.map(p => [-p[0], -p[1], p[2]]); roofC(C, q[0], q[1], q[2], q[3], f.mat); }
+    for (const f of roofs.reverse()) { const q = f.v.map(p => [-p[0], -p[1], p[2]]); roofC(C, q[0], q[1], q[2], q[3], f.mat); } }
+    if (rec.extras) rec.extras(C); root.CmbFinish.known(C, f0);
     for (let i = f0; i < C.out.length; i++) for (const p of C.out[i].v) p[2] += fl;
     for (let i = l0; i < C.lamps.length; i++) C.lamps[i].p[2] += fl;
     for (let i = s0; i < C.st.length; i++) { const s = C.st[i]; if (s.at) s.at = [s.at[0], s.at[1], r2((s.at[2] || 0) + fl)]; }
     C.floor = fl; if (C.door) C.door.z = r2((C.door.z || 0) + fl); if (C.dims) { C.dims.floor = fl; C.dims.h = r2(C.dims.h + fl); } }
-  const FOUND = { mat: 'conc', tex: 'form' }, RF = (t, r, p, mat, o) => Object.assign({ t, r, p, ov: 0.35, mat, tex: 'cmbFlat', fascia: 'trimW' }, o || {});
-  const clad = (mat) => ({ mat, tex: 'clap' });
-  /* the six recipes: the front (the door to the road) on the south face of the piece's frame; a row at facing 0 shows the back, so every
-     back has its windows, its kitchen door and its steps. Footprints within 12 m across, so the garage 9.5 m off stands clear */
+  const D = root.CmbDetails; if (!D) throw new Error('cmbHousesPieces.js: load cmb-finish/cmbFinish.js and cmbDetails.js first');
+  const RF = (t, r, p, mat, o) => Object.assign({ t, r, p, ov: 0.35, mat, tex: 'cmbFlat', fascia: 'trimW' }, o || {});
+  const CONC = { mat: 'conc', tex: 'cmbConc' }, STONE = { mat: 'stoneW', tex: 'cmbStone' }, BRICK = { mat: 'brickO', tex: 'cmbBrick' }, clad = (mat, tex) => ({ mat, tex: tex || 'clap' });
+  const LAT = { skirt: 'lattice', skirtTex: 'cmbLattice', floor: 'deck', floorTex: 'boardsN' }, SKIRT = { skirt: 'stoneW', skirtTex: 'cmbStone', floor: 'deck', floorTex: 'boardsN' };
+  const stepC = (top, dir, w) => ({ top, dir, w, mat: 'conc', tex: 'cmbConc' }), stepS = (top, dir, w) => ({ top, dir, w, mat: 'stoneW', tex: 'cmbStone' }), stepW = (top, dir, w) => ({ top, dir, w, mat: 'deck', tex: 'boardsE' });
+  const chim = (e, n, z0, z1, x) => Object.assign({ e0: e - 0.42, e1: e + 0.42, n0: n - 0.38, n1: n + 0.38, z0, z1, mat: 'brick', tex: 'cmbBrick', capMat: 'conc', flue: true }, x || {});
+  /* seven houses, seven owners. The front (the door to the road) is on the south face of the piece's frame; a row at facing 0 shows the back, so every
+     back has its windows, its kitchen door and its steps. Footprints within 12 m across, so the garage 9.5 m off stands clear; the walls, doors
+     and porches stand where they always have, and what makes a house its owner's is over them: roof, dormers, paint, glass (cmb-finish/) */
   const CMB_HOUSES = {
-    // 1. a storey-and-a-half Cape: a steep gable, its kitchen ell to the back in a T, a centre chimney; blue-grey, a red door
-    1: { label: 'A storey-and-a-half Cape with a kitchen ell', side: 'clapB', door: 'red', roof: 'roofT', chimneyE: 0, rec: (s) => ({ frame: 'trimW', trim: 'trimW', door: s.door, lites: [2, 2], shutters: s.shutters, found: FOUND,
+    // 1. the neat one: a storey-and-a-half Cape, its kitchen ell to the back in a T; blue-grey under weathered cedar, a red door, flowers at every sill
+    1: { label: 'A storey-and-a-half Cape with a kitchen ell', side: 'clapB', door: 'red', roof: 'roofT', rec: (s) => ({ frame: 'trimW', trim: 'trimW', door: s.door, lites: [2, 2], shutters: 'navy', found: STONE,
+      finish: { seed: 11, age: 'tired', wear: 0.22, roof: 'cedar', patch: 2, win: { cur: ['cuW', 'cuR'], drapes: 6, half: 3 } },
       parts: [
         { id: 'body', e0: -5.2, e1: 5.2, n0: -4, n1: 4, H: 2.6, up: 2.95, roof: RF('gable', 'e', 1.0, s.roof), side: clad(s.side),
           S: { g: 'w:1.4 w:3.3 D:5.2 w:7.1 w:9' }, N: { g: 'w:1.4 w:3.3 . . w:9' }, E: { g: 'w:2.6 w:5.4', u: 'w:4' }, W: { g: 'w:2.6 w:5.4', u: 'w:4' } },
         { id: 'ell', e0: -2.4, e1: 2.4, n0: 4, n1: 8.4, H: 2.5, up: 9, roof: RF('gable', 'n', 0.9, s.roof), side: clad(s.side), skip: ['S'],
           N: { g: 'w:1.2 D:2.4 w:3.6' }, E: { g: 'w:2.2' }, W: { g: 'w:2.2' } }],
       dormers: [{ e: -2.6, w: 1.4 }, { e: 2.6, w: 1.4 }],
-      chimneys: [{ e0: s.chimneyE - 0.45, e1: s.chimneyE + 0.45, n0: -0.4, n1: 0.4, z0: 5.4, z1: 7.4, mat: 'brick', tex: 'brick', capMat: 'conc', flue: true }],
-      steps: [{ top: [0, -4, 0], dir: [0, -1], w: 1.4, mat: 'conc', tex: 'form' }, { top: [0, 8.4, 0], dir: [0, 1], w: 1.1, mat: 'conc', tex: 'form' }],
+      before: (C) => { for (const x of [-3.85, 3.85]) D.dormer(C, { e0: -5.2, e1: 5.2, n0: -4, n1: 4, H: 2.6, roof: RF('gable', 'e', 1.0), side: clad(s.side) }, { side: 'N', x, in: 0.75, w: 1.5, h: 1.25 }); },
+      extras: (C) => { for (const e of [1.2, -1.2]) D.flowerBox(C, 'N', e, 8.42, 1.05, 0.78, 'trimW'); for (const e of [3.8, -3.8]) { D.flowerBox(C, 'N', e, 4.02, 1.05, 0.78, 'trimW'); D.shutters(C, 'N', e, 4, 0.9, 0.82, 2.28, 'navy'); } D.stove(C, 0.9, 6.2, 3.5, 5.3); },
+      chimneys: [chim(0, 0, 5.4, 7.6)], steps: [stepS([0, -4, 0], [0, -1], 1.4), stepS([0, 8.4, 0], [0, 1], 1.4)],
       entry: { e: 0, n: -4, facing: 'S' } }) },
-    // 2. a gambrel: a storey and a half under a barn roof, a sunroom wing to the east, a back porch; barn red, white trim
-    2: { label: 'A gambrel-roofed storey and a half with a sunroom wing', side: 'clapR', door: 'navy', roof: 'slateK', rec: (s) => ({ frame: 'trimW', trim: 'trimW', door: s.door, lites: [2, 2], found: FOUND,
+    // 2. the sociable one: a gambrel, a long shed dormer over its back porch, a sunroom of glass to the east; barn red, cream trim
+    2: { label: 'A gambrel-roofed storey and a half with a sunroom wing', side: 'clapR', door: 'navy', roof: 'slateK', rec: (s) => ({ frame: 'trimC', trim: 'trimC', door: s.door, lites: [2, 2], found: CONC,
+      finish: { seed: 22, age: 'tired', wear: 0.3, roof: 'asphalt', roofMat: 'rfAsphK', patch: 2, win: { cur: ['cuW', 'cuG'], plant: 4, lamp: 0.5 } },
       parts: [
-        { id: 'body', e0: -5, e1: 5, n0: -4.5, n1: 4.5, H: 2.5, up: 2.95, roof: RF('gambrel', 'e', 2.1, s.roof, { bk: 1.2, pu: 0.45 }), side: clad(s.side),
+        { id: 'body', e0: -5, e1: 5, n0: -4.5, n1: 4.5, H: 2.5, up: 2.95, roof: RF('gambrel', 'e', 2.1, s.roof, { bk: 1.2, pu: 0.45, fascia: 'trimC' }), side: clad(s.side),
           S: { g: 'w:1.5 w:3.4 D:5 w:6.6 w:8.5' }, N: { g: 'w:1.5 F:4.2 w:7 w:8.5' }, E: { u: 'w:3 w:6' }, W: { g: 'w:2.5 w:6.5', u: 'w:3 w:6' } },
-        { id: 'sunroom', e0: 5, e1: 7.8, n0: -2.4, n1: 2.6, H: 2.4, up: 9, roof: RF('shed', null, 0.3, s.roof, { hi: 'N', ov: 0.25 }), side: { mat: 'trimW', tex: null }, skip: ['W'],
+        { id: 'sunroom', e0: 5, e1: 7.8, n0: -2.4, n1: 2.6, H: 2.4, up: 9, roof: RF('shed', null, 0.3, s.roof, { hi: 'N', ov: 0.25, fascia: 'trimC' }), side: { mat: 'trimC', tex: null }, skip: ['W'],
           S: { g: 'Q:1.4' }, E: { g: 'Q:1.3 Q:3.7' }, N: { g: 'Q:1.4' } }],
       dormers: [{ e: 0, w: 2.6, t: 'shed', h: 1.3, win: 'w w' }],
-      chimneys: [{ e0: -4.4, e1: -3.6, n0: 1.2, n1: 2, z0: 5.6, z1: 7.6, mat: 'brick', tex: 'brick', capMat: 'conc', flue: true }],
-      porches: [{ side: 'N', e0: -0.6, e1: 3.6, n0: 4.5, n1: 6.6, z: 0, floor: 'deck', floorTex: 'cmbFlat', cols: { n: 3, mat: 'trimW' }, roof: { z0: 2.45, p: 0.3, mat: s.roof, ov: 0.2 } }],
-      steps: [{ top: [0, -4.5, 0], dir: [0, -1], w: 1.4, mat: 'conc', tex: 'form' }, { top: [1.5, 6.6, 0], dir: [0, 1], w: 1.2, mat: 'deck', tex: 'cmbFlat' }],
+      before: (C) => D.dormer(C, { e0: -5, e1: 5, n0: -4.5, n1: 4.5, H: 2.5, roof: RF('gambrel', 'e', 2.1, null, { bk: 1.2, pu: 0.45, fascia: 'trimC' }), side: clad(s.side) }, { side: 'N', x: 0, in: 0.4, w: 6.2, h: 1.35, t: 'shed', win: 4, ps: 0.16 }),
+      extras: (C) => { D.aerial(C, 2.6, 0.2, 6.0); D.rocker(C, 2.7, 5.35, 0, 'N', 'barn'); D.basket(C, -0.2, 6.3, 2.2, 0.9, 'red'); D.basket(C, 3.1, 6.3, 2.2, 0.9, 'red'); D.vent(C, -1.8, 1.6, 5.75); },
+      chimneys: [chim(-4, 1.6, 5.4, 7.7)],
+      porches: [Object.assign({ side: 'N', e0: -0.6, e1: 3.6, n0: 4.5, n1: 6.6, z: 0, cols: { n: 3, mat: 'trimC' }, roof: { z0: 2.45, p: 0.3, mat: s.roof, ov: 0.2, fascia: 'trimC' } }, LAT)],
+      steps: [stepC([0, -4.5, 0], [0, -1], 1.4), stepW([1.5, 6.6, 0], [0, 1], 1.4)],
       entry: { e: 0, n: -4.5, facing: 'S' } }) },
-    // 3. a hip-roofed bungalow, long and low: a picture window, a stoop, a brick chimney on the west end; sage, a black door
-    3: { label: 'A hip-roofed bungalow, long and low', side: 'clapG', door: 'char', roof: 'roofT', rec: (s) => ({ frame: 'trimW', trim: 'trimW', door: s.door, lites: [2, 2], found: FOUND,
-      parts: [{ id: 'body', e0: -6, e1: 6, n0: -4.2, n1: 4.2, H: 2.7, up: 9, roof: RF('hip', null, 0.5, s.roof, { ov: 0.5 }), side: clad(s.side),
-        S: { g: 'w:1.5 P:4.2 D:6.6 w:8.6 w:10.6' }, N: { g: 'w:1.5 w:3.6 D:6.4 w:8.6 w:10.5' }, E: { g: 'w:2.6 w:5.8' }, W: { g: 'w:5.8' } }],
-      chimneys: [{ e0: -6.55, e1: -6, n0: 0.6, n1: 1.6, z0: 0, z1: 5.2, ground: true, mat: 'brick', tex: 'brick', capMat: 'conc', flue: true }],
-      porches: [{ e0: 5.7, e1: 7.6, n0: -6, n1: -4.2, z: 0, floor: 'conc', floorTex: 'cmbFlat', skirt: 'conc', skirtTex: 'form', cols: { n: 2, mat: 'trimW' }, roof: { z0: 2.55, p: 0.3, mat: s.roof, ov: 0.2 } }],
-      steps: [{ top: [6.65, -6, 0], dir: [0, -1], w: 1.3, mat: 'conc', tex: 'form' }, { top: [6.4, 4.2, 0], dir: [0, 1], w: 1.1, mat: 'conc', tex: 'form' }],
+    // 3. the retired couple's: a hip-roofed bungalow, long and low, a bay hung on its front, a little gable over the door; sage, a black door
+    3: { label: 'A hip-roofed bungalow, long and low', side: 'clapG', door: 'char', roof: 'roofT', rec: (s) => ({ frame: 'trimC', trim: 'trimC', door: s.door, lites: [2, 1], found: BRICK,
+      finish: { seed: 33, age: 'kept', wear: 0.12, roof: 'asphalt', roofMat: 'rfAsphB', patchMat: 'rfAsphW', patch: 1, win: { cur: ['cuY', 'cuW'], blind: 5, lamp: 0.6 } },
+      parts: [{ id: 'body', e0: -6, e1: 6, n0: -4.2, n1: 4.2, H: 2.7, up: 9, roof: RF('hip', null, 0.5, s.roof, { ov: 0.5, fascia: 'trimC' }), side: clad(s.side),
+        S: { g: 'w:1.5 D:6.6 w:8.6 w:10.6' }, N: { g: 'w:1.5 w:3.6 D:6.4 w:8.6 w:10.5' }, E: { g: 'w:2.6 w:5.8' }, W: { g: 'w:5.8' } }],
+      before: (C) => { D.bay(C, 'S', -1.85, -4.2, 2.7, { mat: 'trimC', z0: 0.3, z1: 2.32 }); D.crossGable(C, { e0: -6, e1: 6, n0: -4.2, n1: 4.2, H: 2.7, roof: RF('hip', null, 0.5, null, { fascia: 'trimC' }), side: clad(s.side) }, { side: 'S', x: 0.6, w: 3.0, H: 2.75, p: 0.8 }); },
+      extras: (C) => { D.aerial(C, 2.7, 0.6, 4.7); D.vent(C, -2.2, -1.5, 4.0, 'rfAsphB'); D.flowerBox(C, 'S', 2.6, -4.22, 1.0, 0.78, 'trimC', ['yel', 'leaf', 'yel', 'leaf']); D.flowerBox(C, 'S', 4.6, -4.22, 1.0, 0.78, 'trimC', ['yel', 'leaf', 'yel', 'leaf']); },
+      chimneys: [{ e0: -6.55, e1: -6, n0: 0.6, n1: 1.6, z0: 0, z1: 5.2, ground: true, mat: 'brickO', tex: 'cmbBrick', capMat: 'conc', flue: true }],
+      porches: [{ e0: 5.7, e1: 7.6, n0: -6, n1: -4.2, z: 0, floor: 'conc', floorTex: 'cmbConc', skirt: 'brickO', skirtTex: 'cmbBrick', cols: { n: 2, mat: 'trimC' }, roof: { z0: 2.55, p: 0.3, mat: s.roof, ov: 0.2, fascia: 'trimC' } }],
+      steps: [stepC([6.65, -6, 0], [0, -1], 1.3), stepC([6.4, 4.2, 0], [0, 1], 1.1)],
       entry: { e: 6.6, n: -4.2, facing: 'S' } }) },
-    // 4. a two-storey house, square under a hip roof: a hipped dormer, a porch across the front, a kitchen to the back; white, navy door
-    4: { label: 'A two-storey house under a hip roof, a porch across its front', side: 'clapW', door: 'navy', roof: 'slateK', rec: (s) => ({ frame: 'trimW', trim: 'trimW', door: s.door, lites: [2, 2], shutters: 'navy', found: FOUND,
+    // 4. the summer people's: two storeys, square under a slate hip with a widow's walk on top; white, shut for the winter, a lamp in the kitchen
+    4: { label: 'A two-storey house under a hip roof, a porch across its front', side: 'clapW', door: 'navy', roof: 'slateK', rec: (s) => ({ frame: 'trimW', trim: 'trimW', door: s.door, lites: [2, 2], shutters: 'navy', found: STONE,
+      finish: { seed: 44, age: 'kept', wear: 0.1, roof: 'slate', patch: 2, moss: 0.15, winMode: (q) => q.c[1] > 7 ? { what: q.c[0] > 0 ? 'half' : 'drapes', room: q.c[0] > 0 ? 'A' : 'C', lamp: q.c[0] < -0.8 } : { what: 'shut', room: '-' } },
       parts: [
         { id: 'body', e0: -5, e1: 5, n0: -4.5, n1: 4.5, H: 5.5, up: 2.85, roof: RF('hip', null, 0.55, s.roof, { ov: 0.45 }), side: clad(s.side),
           S: { g: 'W:1.9 D:5 W:8.1', u: 'w:1.6 w:3.8 w:6.2 w:8.4' }, N: { g: 'w:1.6 w:3.8 w:8.4', u: 'w:1.6 w:3.8 w:6.2 w:8.4' }, E: { g: 'w:2.4 w:6.6', u: 'w:2.4 w:6.6' }, W: { g: 'w:2.4 w:6.6', u: 'w:2.4 w:6.6' } },
         { id: 'kitchen', e0: -3.2, e1: 2.6, n0: 4.5, n1: 7.6, H: 2.6, up: 9, roof: RF('shed', null, 0.35, s.roof, { hi: 'S', ov: 0.25 }), side: clad(s.side), skip: ['S'],
           N: { g: 'w:1.4 D:3.1 w:4.6' }, E: { g: 'w:1.6' }, W: { g: 'w:1.6' } }],
-      porches: [{ e0: -5, e1: 5, n0: -6.8, n1: -4.5, z: 0, floor: 'deck', floorTex: 'cmbFlat', cols: { n: 5, mat: 'trimW' }, roof: { z0: 2.75, p: 0.3, mat: s.roof, ov: 0.25 } }],
-      chimneys: [{ e0: 3.1, e1: 3.9, n0: 0.4, n1: 1.2, z0: 7.4, z1: 9.0, mat: 'brick', tex: 'brick', capMat: 'conc', flue: true }],
-      steps: [{ top: [0, -6.8, 0], dir: [0, -1], w: 1.6, mat: 'deck', tex: 'cmbFlat' }, { top: [0.2, 7.6, 0], dir: [0, 1], w: 1.1, mat: 'conc', tex: 'form' }],
+      extras: (C) => { D.widowsWalk(C, -1.9, 1.9, -1.5, 1.5, 7.95, { skirt: 1.1 }); for (const e of [3.4, 1.2, -1.2, -3.4]) D.shutters(C, 'N', e, 4.5, 0.9, 3.68, 5.12, 'navy'); },
+      porches: [Object.assign({ e0: -5, e1: 5, n0: -6.8, n1: -4.5, z: 0, cols: { n: 5, mat: 'trimW' }, roof: { z0: 2.75, p: 0.3, mat: s.roof, ov: 0.25 } }, LAT)],
+      chimneys: [chim(3.5, 0.8, 7.2, 9.3), chim(-3.5, 0.8, 7.2, 9.3)], steps: [stepW([0, -6.8, 0], [0, -1], 1.6), stepS([0.2, 7.6, 0], [0, 1], 1.4)],
       entry: { e: 0, n: -4.5, facing: 'S' } }) },
-    // 5. a centre-gable storey and a half, the island's farmhouse form: a steep gable over the door with its arched window, a porch; butter
-    5: { label: 'A storey and a half with a steep centre gable over its door', side: 'butter', door: 'green', roof: 'roofT', rec: (s) => ({ frame: 'trimW', trim: 'trimW', door: s.door, lites: [2, 2], shutters: 'green', found: FOUND,
+    // 5. the widow's: the island's farmhouse form, a steep gable over the door with its arched window, a porch she sits on; butter, a red metal roof
+    5: { label: 'A storey and a half with a steep centre gable over its door', side: 'butter', door: 'green', roof: 'roofT', rec: (s) => ({ frame: 'trimW', trim: 'trimW', door: s.door, lites: [2, 2], shutters: 'green', boxes: 'trimW', found: STONE,
+      finish: { seed: 55, age: 'tired', wear: 0.35, roof: 'seam', roofMat: 'rfSeamR', patch: 2, patchMat: 'rfRust', rust: 0.4, win: { cur: ['cuW'], drapes: 8, half: 4, bare: 0.5, lamp: 0.7, dark: 0.35 } },
       parts: [
         { id: 'body', e0: -5.5, e1: 5.5, n0: -4, n1: 4, H: 3.1, up: 3.0, roof: RF('gable', 'e', 0.95, s.roof), side: clad(s.side),
           S: { g: 'w:1.6 w:3.6 D:5.5 w:7.4 w:9.4' }, N: { g: 'w:1.6 w:3.6 D:7.2 w:9.4' }, E: { g: 'w:2.6 w:5.4', u: 'w:4' }, W: { g: 'w:2.6 w:5.4', u: 'w:4' } },
         { id: 'gable', e0: -1.5, e1: 1.5, n0: -4.35, n1: -4, H: 3.1, up: 3.0, roof: RF('gable', 'n', 2.4, s.roof, { ov: 0.2 }), side: clad(s.side), skip: ['N', 'E', 'W'], corners: false,
           S: { a: 'T:1.5' } }],
-      porches: [{ e0: -2.4, e1: 2.4, n0: -6.2, n1: -4.35, z: 0, floor: 'deck', floorTex: 'cmbFlat', cols: { n: 3, mat: 'trimW' }, roof: { z0: 2.6, p: 0.3, mat: s.roof, ov: 0.2 } }],
-      chimneys: [{ e0: 3.6, e1: 4.4, n0: 0.2, n1: 1, z0: 6.4, z1: 8.4, mat: 'brick', tex: 'brick', capMat: 'conc', flue: true }],
-      steps: [{ top: [0, -6.2, 0], dir: [0, -1], w: 1.4, mat: 'deck', tex: 'cmbFlat' }, { top: [1.8, 4, 0], dir: [0, 1], w: 1.1, mat: 'conc', tex: 'form' }],
+      extras: (C) => { D.rocker(C, -1.6, -5.15, 0, 'S', 'trimW'); D.bench(C, 1.55, -4.75, 0, 'S', 1.2, 'green'); D.basket(C, -1.2, -5.95, 2.3, 1, 'pink'); D.basket(C, 1.2, -5.95, 2.3, 1, 'pink'); D.stove(C, -3.4, 0.6, 5.9, 7.6); },
+      porches: [Object.assign({ e0: -2.4, e1: 2.4, n0: -6.2, n1: -4.35, z: 0, cols: { n: 3, mat: 'trimW' }, roof: { z0: 2.6, p: 0.3, mat: s.roof, ov: 0.2 } }, LAT)],
+      chimneys: [chim(4, 0.6, 6.2, 8.5)], steps: [stepW([0, -6.2, 0], [0, -1], 1.4), stepC([1.8, 4, 0], [0, 1], 1.1)],
       entry: { e: 0, n: -4, facing: 'S' } }) },
-    // 6. a bungalow in an L, a low gable with a gabled wing forward at its east end, a back porch; teal, white trim
-    6: { label: 'A low bungalow in an L, a gabled wing to the front', side: 'clapT', door: 'trimW', roof: 'seamD', rec: (s) => ({ frame: 'trimW', trim: 'trimW', door: s.door, lites: [2, 2], found: FOUND,
+    // 6. the one he is painting: a bungalow in an L under an old tin roof; new teal as far as the ladder reached, grey primer past it
+    6: { label: 'A low bungalow in an L, a gabled wing to the front', side: 'clapT', door: 'trimW', roof: 'seamD', rec: (s) => ({ frame: 'trimW', trim: 'trimO', door: s.door, lites: [2, 2], found: CONC,
+      finish: { seed: 66, age: 'old', wear: 0.3, sag: 0.08, roof: 'tin', half: { from: 0.44, to: 1.02, mat: 'primer' }, win: { cur: ['cuB', 'cuW'], bare: 5, blind: 3, dark: 0.3 } },
       parts: [
-        { id: 'body', e0: -6, e1: 4.6, n0: -3.6, n1: 3.6, H: 2.6, up: 9, roof: RF('gable', 'e', 0.5, s.roof, { ov: 0.45 }), side: clad(s.side),
-          S: { g: 'w:1.4 w:3.4 D:5.4 w:7.4' }, N: { g: 'w:1.6 S:4.2 w:7.4 w:9.2' }, W: { g: 'w:2.2 w:5' }, E: { g: 'w:5.6' } },
-        { id: 'wing', e0: 0.8, e1: 4.6, n0: -6.6, n1: -3.6, H: 2.6, up: 9, roof: RF('gable', 'n', 0.5, s.roof, { ov: 0.45 }), side: clad(s.side), skip: ['N'],
+        { id: 'body', e0: -6, e1: 4.6, n0: -3.6, n1: 3.6, H: 2.6, up: 9, roof: RF('gable', 'e', 0.5, s.roof, { ov: 0.45, fascia: 'trimO' }), side: clad(s.side),
+          S: { g: 'w:1.4 w:3.4 D:5.4 w:7.4' }, N: { g: 'w:1.6 S:4.2 w:7.4 w:9.2' }, W: { g: 'w:2.2 w:5' }, E: { g: 'w:2.2 w:5.6' } },
+        { id: 'wing', e0: 0.8, e1: 4.6, n0: -6.6, n1: -3.6, H: 2.6, up: 9, roof: RF('gable', 'n', 0.5, s.roof, { ov: 0.45, fascia: 'trimO' }), side: clad(s.side), skip: ['N'],
           S: { g: 'W:1.9' }, E: { g: 'w:1.5' }, W: { g: 'w:1.5' } }],
-      porches: [{ side: 'N', e0: -3.4, e1: 0.6, n0: 3.6, n1: 5.6, z: 0, floor: 'deck', floorTex: 'cmbFlat', cols: { n: 3, mat: 'trimW' }, roof: { z0: 2.45, p: 0.25, mat: s.roof, ov: 0.2 } }],
-      chimneys: [{ e0: -3.2, e1: -2.6, n0: 0.6, n1: 1.2, z0: 4.0, z1: 5.4, mat: 'steel', capMat: 'iron' }],
-      steps: [{ top: [-0.6, -3.6, 0], dir: [0, -1], w: 1.3, mat: 'conc', tex: 'form' }, { top: [-1.4, 5.6, 0], dir: [0, 1], w: 1.2, mat: 'deck', tex: 'cmbFlat' }],
+      extras: (C) => { D.stove(C, -2.9, 0.9, 3.8, 5.7); D.aerial(C, 0.6, 0, 4.4); D.ladder(C, [4.95, -1.0, -0.45], [4.68, -1.0, 2.75], 0.46, 'steel'); },
+      porches: [Object.assign({ side: 'N', e0: -3.4, e1: 0.6, n0: 3.6, n1: 5.6, z: 0, cols: { n: 3, mat: 'trimO' }, roof: { z0: 2.45, p: 0.25, mat: s.roof, ov: 0.2, fascia: 'trimO' } }, SKIRT)],
+      steps: [stepC([-0.6, -3.6, 0], [0, -1], 1.3), stepW([-1.4, 5.6, 0], [0, 1], 1.2)],
       entry: { e: -0.6, n: -3.6, facing: 'S' } }) },
+    // 7. the oldest: a Cape in cedar shingle gone silver, moss on its roof, a cupola and a vane; a green door and green trim
+    7: { label: 'A storey-and-a-half Cape in cedar shingle with a kitchen ell', side: 'cedarN', door: 'green', roof: 'slateK', rec: (s) => ({ frame: 'trimW', trim: 'trimG', door: s.door, lites: [2, 2], found: STONE,
+      finish: { seed: 77, age: 'old', sag: 0.12, roof: 'cedar', roofMat: 'rfCedarD', moss: 0.9, patch: 2, win: { cur: ['cuG', 'cuW'], plant: 3, dark: 0.35 } },
+      parts: [
+        { id: 'body', e0: -5.2, e1: 5.2, n0: -4, n1: 4, H: 2.6, up: 2.95, roof: RF('gable', 'e', 1.0, s.roof, { fascia: 'trimG' }), side: clad('wSilver', 'shingle'),
+          S: { g: 'w:1.4 w:3.3 D:5.2 w:7.1 w:9' }, N: { g: 'w:1.4 w:3.3 . . w:9' }, E: { g: 'w:2.6 w:5.4', u: 'w:4' }, W: { g: 'w:2.6 w:5.4', u: 'w:3.45 w:4.55' } },
+        { id: 'ell', e0: -2.4, e1: 2.4, n0: 4, n1: 8.4, H: 2.5, up: 9, roof: RF('gable', 'n', 0.9, s.roof, { fascia: 'trimG' }), side: clad('wSilver', 'shingle'), skip: ['S'],
+          N: { g: 'w:1.2 D:2.4 w:3.6' }, E: { g: 'w:2.2' }, W: { g: 'w:2.2' } }],
+      dormers: [{ e: -2.9, w: 1.5 }, { e: 0, w: 1.5 }, { e: 2.9, w: 1.5 }],
+      extras: (C) => { D.cupola(C, 1.2, 0, 6.6, 1.15, 1.1, { mat: 'trimG', roof: 'rfCedarD', vane: true }); D.flowerBox(C, 'W', -5.22, 1.4, 1.05, 0.78, 'trimG', ['white', 'leaf', 'red', 'leaf']); D.flowerBox(C, 'W', -5.22, -1.4, 1.05, 0.78, 'trimG', ['white', 'leaf', 'red', 'leaf']); },
+      chimneys: [chim(-2.6, 0, 5.4, 7.8, { mat: 'stoneW', tex: 'cmbStone' })], steps: [stepS([0, -4, 0], [0, -1], 1.4), stepS([0, 8.4, 0], [0, 1], 1.1)],
+      entry: { e: 0, n: -4, facing: 'S' } }) },
   };
-  // 7. the first recipe again, for the other Cape on the route: natural cedar shingle, a green door, its chimney to the west
-  CMB_HOUSES[7] = Object.assign({}, CMB_HOUSES[1], { label: 'A storey-and-a-half Cape in cedar shingle with a kitchen ell', side: 'cedarN', door: 'green', roof: 'slateK', chimneyE: -2.2 });
   const FLOOR = 0.5;
   B.cmbHouse = function (C) { const v = C.s.o.v || 1, H = CMB_HOUSES[v]; house(C, H.rec(H), FLOOR); C.st.length = 0;
     C.st.push({ id: 'frontDoor', verb: 'enter', at: [C.door.e, C.door.n, C.door.z], stand: [C.door.e, C.door.n - 1.3] }); };
 
-  /* the garage: one bay, a gable to the drive, clad as its house, an overhead door with a row of lights; a window on each other face
-     (a light left on inside shows after dark from any facing) */
-  B.cmbGarage = function (C) { const H = CMB_HOUSES[C.s.o.c || 1];
-    house(C, { frame: 'trimW', trim: 'trimW', door: H.door, lites: [2, 2], found: FOUND, gdoor: { mat: 'trimW', tex: 'carriage', lites: true, trim: 'trimW' },
-      parts: [{ id: 'body', e0: -2.5, e1: 2.5, n0: -3.5, n1: 3.5, H: 2.55, up: 9, roof: RF('gable', 'n', 0.6, H.roof, { ov: 0.3 }), side: clad(H.side),
-        S: { g: 'g:2.5' }, E: { g: 'w:3.5' }, W: { g: 'D:2 w:4.6' }, N: { g: 'w:2.5' } }],
+  /* the garages: one bay each, 5 x 7 m, the door to the drive where it was, a window on each other face; no two alike. 1 a hip roof with a louvred cupola;
+     2 a gambrel with a loft; 3 a flat-fronted shed with a pair of hung doors; 4 a tall steep gable; 5 its ridge across, carriage doors; 6 a boat shed, tall
+     and open to the rafters, buoys on its wall; 7 a lean roof, its woodshed end in slats */
+  /* a pent roof on brackets along a garage's side, the snow kept off what stands under it: dir 1 east, -1 west; nothing of it reaches the ground */
+  const pent = (C, dir, o) => { const a = 2.5, b = a + o.out, zh = o.z, zl = o.z - o.out * 0.42, P = (e, n, z) => [dir * e, n, z], Q = (pts) => dir > 0 ? pts : pts.slice().reverse();
+    F(C, Q([P(b, o.n0, zl), P(b, o.n1, zl), P(a, o.n1, zh), P(a, o.n0, zh)]), 'roofT', { tag: 'roof' });
+    F(C, Q([P(b, o.n0, zl - 0.12), P(b, o.n1, zl - 0.12), P(b, o.n1, zl), P(b, o.n0, zl)]), 'trimC', { tag: 'garage.pentEdge' });
+    F(C, Q([P(a, o.n0, zh - 0.12), P(b, o.n0, zl - 0.12), P(b, o.n0, zl), P(a, o.n0, zh)]), 'trimC', { tag: 'garage.pentEdge' }); F(C, Q([P(b, o.n1, zl - 0.12), P(a, o.n1, zh - 0.12), P(a, o.n1, zh), P(b, o.n1, zl)]), 'trimC', { tag: 'garage.pentEdge' });
+    for (const n of [o.n0 + 0.25, (o.n0 + o.n1) / 2, o.n1 - 0.25]) stick(C, P(a, n, zh - 1.0), P(b - 0.12, n, zl - 0.14), 0.09, 'cedarN', { tag: 'garage.bracket' }); };
+  const GARAGES = {
+    1: { H: 2.5, roof: RF('hip', null, 0.8, 'roofT', { ov: 0.35 }), door: 'gdoor', extras: (C) => D.cupola(C, 0, 0, 4.6, 1.05, 0.95, { roof: 'rfCedar', p: 0.7 }) },
+    2: { H: 2.6, roof: RF('gambrel', 'e', 2.1, 'roofT', { bk: 1.1, pu: 0.5, ov: 0.3, fascia: 'trimC' }), door: 'carriage', before: (C) => pent(C, 1, { out: 1.05, z: 2.55, n0: -3.3, n1: 3.3 }), extras: (C) => D.vent(C, 1.2, 1.2, 5.6) },
+    3: { H: 2.5, roof: RF('shed', null, 0.09, 'roofT', { hi: 'N', ov: 0.3, fascia: 'trimC' }), door: 'hung', before: (C) => pent(C, 1, { out: 1.05, z: 2.3, n0: -3.2, n1: 3.2 }), extras: (C) => D.stove(C, 1.5, 1.9, 2.5, 4.1) },
+    4: { H: 2.6, up: 2.5, roof: RF('gable', 'n', 1.4, 'roofT', { ov: 0.35 }), loft: 'v:2.5', door: 'gdoor', extras: (C) => { D.shutters(C, 'N', 0, 3.5, 0.9, 0.82, 2.28, 'navy'); } },
+    5: { H: 2.6, roof: RF('gable', 'e', 1.15, 'roofT', { ov: 0.35 }), door: 'carriage', before: (C) => D.dormer(C, { e0: -2.5, e1: 2.5, n0: -3.5, n1: 3.5, H: 2.6, roof: RF('gable', 'e', 1.15), side: clad('butter') }, { side: 'S', x: 0, in: 0.9, w: 1.5, h: 1.1 }), extras: (C) => D.vane(C, 1.4, 0, 6.6) },
+    6: { H: 3.5, roof: RF('gable', 'n', 0.55, 'roofT', { ov: 0.35, fascia: 'trimO' }), door: 'plank', side: clad('clapW', 'vboard'), pat: { E: { g: 'w:1.6 w:5.4' } }, extras: (C) => D.buoys(C, 'E', 2.5, -0.55, 1.85, [['buoyO', 'trimW'], ['trimW', 'red'], ['yel', 'navy'], ['buoyO', 'trimW'], ['signG', 'trimW']]) },
+    7: { H: 2.45, roof: RF('gable', 'n', 0.6, 'roofT', { ov: 0.35, fascia: 'trimG' }), door: 'plank', side: clad('wSilver', 'shingle'), extras: (C) => { D.vent(C, 0, 1.6, 4.0); } },
+  };
+  const GDOOR = { gdoor: { mat: 'trimW', tex: 'gdoor', lites: true }, carriage: { mat: 'trimC', tex: 'carriage', lites: true }, plank: { mat: 'cedarN', tex: 'plankV', lites: false }, hung: { mat: 'clapG', tex: 'plankV', lites: true } };
+  B.cmbGarage = function (C) { const c = C.s.o.c || 1, H = CMB_HOUSES[c], G = GARAGES[c], hr = H.rec(H), fin = Object.assign({}, hr.finish, { seed: 200 + c, winMode: null, win: Object.assign({}, hr.finish.win, c === 5 ? { dark: 0 } : {}), half: c === 6 ? { from: 0.6, to: 1.02, mat: 'primer' } : null, patch: 1 });
+    house(C, { frame: hr.frame, trim: hr.trim, door: H.door, lites: [2, 2], found: hr.found, finish: fin, gdoor: Object.assign({ trim: hr.trim }, GDOOR[G.door]),
+      parts: [{ id: 'body', e0: -2.5, e1: 2.5, n0: -3.5, n1: 3.5, H: G.H, up: G.up || 9, roof: Object.assign({}, G.roof), side: G.side || clad(H.side),
+        S: { g: 'g:2.5', u: G.loft }, E: { g: 'w:3.5' }, W: { g: 'D:2 w:4.6' }, N: { g: 'w:2.5', u: G.loft } }].map(p => Object.assign(p, G.pat || {})), before: G.before,
+      extras: (C2) => { if (G.door === 'hung' || G.door === 'carriage') for (const e of [-1.12, 1.12]) for (const z of [0.4, 1.75]) box(C2, e - 0.22, e + 0.22, -3.47, -3.43, z, z + 0.075, 'iron', { tag: 'garage.hinge' }); if (G.extras) G.extras(C2); },
       entry: { e: 0, n: -3.5, facing: 'S' } }, 0.12);
     C.st.length = 0; C.st.push({ id: 'bay', verb: 'park', at: [0, -3.5, 0.12], stand: [0, -5] }); };
 

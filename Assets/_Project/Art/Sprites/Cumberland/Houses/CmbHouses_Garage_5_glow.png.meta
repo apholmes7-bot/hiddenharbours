@@ -3,7 +3,7 @@ guid: 8a5b9542ffe46a515e00186506ff5604
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2436541282327142065
+      213: 8361447668041493214
     second: CmbHouses_Garage_5_glow
   externalObjects: {}
   serializedVersion: 13
@@ -131,18 +131,18 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 186
-        height: 262
+        width: 188
+        height: 267
       alignment: 9
-      pivot: {x: 0.5, y: 0.293893}
+      pivot: {x: 0.5, y: 0.28839}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: da876819dea31873812da5858100578a
-      internalID: -2436541282327142065
+      spriteID: f3c116bdb190abca412a88efe5999ee9
+      internalID: 8361447668041493214
       vertices: []
       indices: 
       edges: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: afd42ba279ccbbb080efc8e159a8e12b
+    spriteID: edc2ab3b426c2d82a34af38bfd76af0f
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      CmbHouses_Garage_5_glow: -2436541282327142065
+      CmbHouses_Garage_5_glow: 8361447668041493214
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

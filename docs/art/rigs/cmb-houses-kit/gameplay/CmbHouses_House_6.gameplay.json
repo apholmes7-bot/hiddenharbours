@@ -18,14 +18,14 @@
  "sprite": {
   "file": "CmbHouses_House_6.png",
   "w": 427,
-  "h": 356,
+  "h": 357,
   "pivotPx": [
    229,
    257
   ],
   "pivotUnity": [
    0.5363,
-   0.27809
+   0.280112
   ],
   "ppu": 32,
   "dir": 2,
@@ -38,7 +38,7 @@
  "size": {
   "w": 10.6,
   "d": 12.2,
-  "h": 6.85,
+  "h": 5.5,
   "floor": 0.5,
   "basement": null,
   "foot": [
@@ -59,7 +59,7 @@
   ],
   "z": [
    -0.18,
-   6
+   7
   ]
  },
  "foot": [
@@ -179,8 +179,8 @@
  "era": "rustic",
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "glow",
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
@@ -216,7 +216,7 @@
     232.402
    ]
   },
-  "glowingWindows": 16,
+  "glowingWindows": 11,
   "floor": 0.5,
   "form": "A low bungalow in an L, a gabled wing to the front",
   "storeys": 1,

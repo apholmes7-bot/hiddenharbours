@@ -18,14 +18,14 @@
  "sprite": {
   "file": "CmbHouses_House_7.png",
   "w": 435,
-  "h": 404,
+  "h": 403,
   "pivotPx": [
    288,
-   293
+   292
   ],
   "pivotUnity": [
    0.662069,
-   0.274752
+   0.275434
   ],
   "ppu": 32,
   "dir": 6,
@@ -38,7 +38,7 @@
  "size": {
   "w": 10.4,
   "d": 12.4,
-  "h": 8.85,
+  "h": 9.25,
   "floor": 0.5,
   "basement": null,
   "foot": [
@@ -59,7 +59,7 @@
   ],
   "z": [
    -0.18,
-   8.25
+   9.787
   ]
  },
  "foot": [
@@ -144,7 +144,7 @@
    ],
    "px": [
     416,
-    280.743
+    279.743
    ]
   }
  ],
@@ -155,8 +155,8 @@
  "era": "rustic",
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "glow",
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
@@ -168,7 +168,7 @@
     ],
     "px": [
      425.6,
-     219.159
+     218.159
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -185,7 +185,7 @@
     ],
     "px": [
      9.6,
-     253.098
+     252.098
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -206,10 +206,10 @@
    "facing": "S",
    "px": [
     416,
-    280.743
+    279.743
    ]
   },
-  "glowingWindows": 21,
+  "glowingWindows": 14,
   "floor": 0.5,
   "form": "A storey-and-a-half Cape in cedar shingle with a kitchen ell",
   "storeys": 1.5,
