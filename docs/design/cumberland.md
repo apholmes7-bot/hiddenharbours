@@ -275,3 +275,23 @@ The village's, Route 91's and the fork's key scenes now have their pictures, bak
 
 The roads are not laid along the plan's lines yet. The direction board stays blank. The records stay unplaced, and no
 scene, save code or test gate changed.
+
+## Cumberland exteriors (2026-12-23)
+
+Use **Hidden Harbours / Regions / Cumberland / Apply Exterior Layer** on the saved region.
+The batch entry point is `HiddenHarbours.App.Editor.CumberlandExteriors.Apply`.
+It opens Cumberland, builds the nine groups in order, replaces only the
+`CumberlandExteriors` root and saves once. Run it again after changing the base region.
+Start with saved work, since this opens the region on its own.
+
+- [exteriors.json](../../Assets/_Project/Data/Terrain/CumberlandGround/exteriors.json) selects the records and kits.
+  It lists reused pictures, omissions and small moves for clearance. The original baked records stay pinned.
+  The two farmhouses and barns use the village manifest's four lot entries under the fork.
+- The ground plan supplies the road and path lines. The step applies the same endpoint adjustments to pictures
+  and footstep queries. The beach boardwalk uses its own planks. The marina uses the existing tide and platform systems.
+- Cumberland Cove Marina, The Cumberland Inn and Cumberland Links have exterior scenery only.
+  No new prompts or sellers. The beach canteen shows its open front in High Summer and shutters in the other seasons.
+  The snow masks live in `Art/Resources/HouseSnow` alongside the other buildings.
+- Run `CumberlandExteriorTests` in EditMode and `CumberlandExteriorPlayTests` in PlayMode.
+  For pictures set `CMB_OUT` to a local output directory and `CMB_RUN` to a subdirectory name.
+  The camera tour needs graphics and takes 14 views at each of four clock settings.
