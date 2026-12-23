@@ -36,8 +36,11 @@ def do_map(out):
     for s in K['depths']['soundings']: x, y = s['at']; T(x, y + (0 if s['what'] != 'the turning circle' else -12), f"{s['bed']:.1f}", 13, (190, 226, 240))
     im.save(out, optimize=True); print(out, im.size)
 def do_tenth(pics, sc, out, hour):
-    z = Z(); s = tone(z); im = Image.fromarray(s).resize((3072, 1792), Image.NEAREST); d = ImageDraw.Draw(im); T = lambda x, y: ((x + 480) * 3.2, (280 - y) * 3.2)
-    for w in K['heaths']: d.polygon([T(*p) for p in w['poly']], fill=(104, 104, 76))
+    z = Z(); s = np.zeros(z.shape + (3,), np.uint8)   # what is not drawn yet, in the drawn part's own tones: sea, shallows, shore, heath
+    for lo, c in ((-30, (56, 91, 99)), (-2.2, (66, 104, 108)), (1.1, (120, 124, 122)), (2.8, (102, 103, 71)), (15, (110, 110, 80))): s[z >= lo] = c
+    im = Image.fromarray(s).resize((3072, 1792), Image.NEAREST); d = ImageDraw.Draw(im); T = lambda x, y: ((x + 480) * 3.2, (280 - y) * 3.2)
+    for w in K['heaths']: d.polygon([T(*p) for p in w['poly']], fill=(98, 98, 66))
+    for w in K['woods']: d.polygon([T(*p) for p in w['poly']], fill=(92, 78, 62))
     for r in K['roads']: d.line([T(*p) for p in r['pts']], fill=(82, 86, 90), width=round(r['width'] * 3.2))
     for i in json.load(open(sc))['items']:
         c = i['c']; X, Y = i['X'] * 3.2, i['Y'] * 3.2
