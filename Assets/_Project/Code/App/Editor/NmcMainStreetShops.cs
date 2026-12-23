@@ -164,28 +164,25 @@ namespace HiddenHarbours.App.Editor
             public Func<List<(string id, Vector2 px)>> LampsPx;
         }
 
-        /// <summary>The post office block's two pendant lamps over POST OFFICE, where the town bake painted their
-        /// shades in <c>Town/msBlock_1471e2.png</c> (pixels from the top-left; the bake wrote no lamp anchors for its
-        /// blocks, so these are read off the picture, and a test holds them to the shades' dark iron).</summary>
-        public static readonly Vector2[] PostOfficePendantsPx = { new Vector2(54f, 254.5f), new Vector2(245f, 254.5f) };
+        public static Vector2[] PostOfficePendantsPx => NmcTownLayer.Sockets("nmTown_post_office");
 
         public static readonly Dressing ChandleryArt = new Dressing
         {
             Shell = Chandlery, RecordId = ChandleryId,
-            Exterior = ArtFolder + "/NmcMainStreet_chandlery.png",
+            Exterior = NmcTownLayer.Art + "nmTown_chandlery.png",
             Room = ArtFolder + "/NmcMainStreet_chandlery_room.png",
             RoomSidecar = ArtFolder + "/NmcMainStreet_chandlery_room.json",
             // the building's picture is pivoted at its ground point, the middle of its footprint
             Placement = () => (Vector2.zero, SidecarFootprint(ArtFolder + "/NmcMainStreet_chandlery.json").yMin),
             FrontId = "storefront.nmc_chandlery", FrontAsset = "NmcChandleryStoreFront",
-            Night = ArtFolder + "/NmcMainStreet_chandlery_night.png",
-            LampsPx = () => SidecarLamps(ArtFolder + "/NmcMainStreet_chandlery.json"),
+            Night = NmcTownLayer.Art + "nmTown_chandlery_night.png",
+            LampsPx = () => NmcTownLayer.Sockets("nmTown_chandlery").Select((p, i) => ("lamp.shade" + i, p)).ToList(),
         };
 
         public static readonly Dressing PostOfficeArt = new Dressing
         {
             Shell = PostOffice, RecordId = PostOfficeId,
-            Exterior = TownArtFolder + "/msBlock_1471e2.png",
+            Exterior = NmcTownLayer.Art + "nmTown_post_office.png",
             Room = ArtFolder + "/NmcMainStreet_post_office_room.png",
             RoomSidecar = ArtFolder + "/NmcMainStreet_post_office_room.json",
             // the town bake's block is pivoted at its front wall's foot and runs north from it (its wall polygon)
@@ -196,7 +193,7 @@ namespace HiddenHarbours.App.Editor
                 return (-centre, wall.yMin - centre.y);
             },
             FrontId = "storefront.nmc_main_street_post_office", FrontAsset = "NmcPostOfficeStoreFront",
-            Night = TownArtFolder + "/msBlock_1471e2_night.png",
+            Night = NmcTownLayer.Art + "nmTown_post_office_night.png",
             LampsPx = () => PostOfficePendantsPx.Select((p, i) => ("lamp.pendant" + i, p)).ToList(),
         };
 

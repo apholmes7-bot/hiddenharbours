@@ -1,0 +1,245 @@
+{
+ "schema": "hidden-harbours/nmc-room-plan@1",
+ "building": "structure.nmc_shed_yvette",
+ "picture": "nmRoom_shed_yvette",
+ "units": "metres from the building’s ground point: +e east (picture right), +n north (away from the camera), z above the ground; angles none, facings are the side a piece shows",
+ "sizeM": [4.96, 7.3],
+ "floorM": 0.42,
+ "outline": [
+  [-2.48, -3.65],
+  [2.48, -3.65],
+  [2.48, 3.65],
+  [-2.48, 3.65]
+ ],
+ "frontDoors": [
+  {
+   "id": "front.0",
+   "from": [-1.5, -3.65],
+   "to": [1.5, -3.65],
+   "room": "shed_yvette"
+  }
+ ],
+ "frontWindows": [],
+ "rooms": [
+  {
+   "id": "shed_yvette",
+   "name": "Yvette’s net shed: nets to mend",
+   "kind": "shop",
+   "areas": [
+    [-2.28, 2.28, -3.65, 3.45]
+   ]
+  }
+ ],
+ "walls": [],
+ "stairs": [],
+ "backDoors": [],
+ "rows": [
+  {
+   "id": "stackStove.0",
+   "piece": "home:stackStove",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-1.82, 3.05],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.84, 0.72],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.69
+  },
+  {
+   "id": "netHeap.1",
+   "piece": "netHeap",
+   "picture": "sf_netHeap_bf2d9_S",
+   "from": "shop-fittings-1",
+   "at": [-1.43, 1.6],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.6, 1],
+   "topM": 0.7,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 1.1
+  },
+  {
+   "id": "netFrame.2",
+   "piece": "home:netFrame",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [1.1, 3.1],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.6, 0.56],
+   "topM": 1.6,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.82
+  },
+  {
+   "id": "netHeap.3",
+   "piece": "netHeap",
+   "picture": "sf_netHeap_e77cb_E",
+   "from": "shop-fittings-1",
+   "at": [1.68, 0.2],
+   "z": 0,
+   "face": "E",
+   "goods": null,
+   "footprint": [0.9, 1.4],
+   "topM": 0.7,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": -0.5
+  },
+  {
+   "id": "stool.4",
+   "piece": "home:stool",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [0.9, 1.9],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.34, 0.34],
+   "topM": 0.42,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.73
+  },
+  {
+   "id": "woolBasket.5",
+   "piece": "home:woolBasket",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-0.2, 3.15],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.44, 0.36],
+   "topM": 0.38,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.97
+  },
+  {
+   "id": "stepShelf.6",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_gear_89735_E",
+   "from": "shop-fittings-1",
+   "at": [-1.95, -0.6],
+   "z": 0,
+   "face": "E",
+   "goods": "gear",
+   "footprint": [0.6, 1.8],
+   "topM": 1,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -1.5
+  },
+  {
+   "id": "coatPegs.7",
+   "piece": "coatPegs",
+   "picture": "sf_coatPegs_5e765_S",
+   "from": "shop-fittings-1",
+   "at": [-0.75, 3.45],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.9, 0.2],
+   "topM": 1.75,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 3.45
+  },
+  {
+   "id": "sconce.8",
+   "piece": "sconce",
+   "picture": "sf_sconce_S",
+   "from": "shop-fittings-1",
+   "at": [-2.08, 3.45],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 3.45
+  }
+ ],
+ "keepers": [
+  {
+   "room": "shed_yvette",
+   "at": [0.3, 0.3],
+   "face": "S"
+  }
+ ],
+ "customers": {
+  "shed_yvette": [
+   [0, -1.9],
+   [0.4, 1.2]
+  ]
+ },
+ "places": {
+  "stand": [],
+  "serve": [],
+  "browse": [
+   {
+    "row": "stepShelf.6",
+    "at": [-1.15, -0.6],
+    "face": "W"
+   }
+  ],
+  "sit": [],
+  "cook": [],
+  "wash": []
+ },
+ "lamps": [
+  {
+   "row": "sconce.8",
+   "at": [-2.08, 3.29, 2.52],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": false,
+   "flicker": false
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 2.97,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "shed_yvette",
+    "at": [0, -1.875],
+    "night": false
+   },
+   {
+    "room": "shed_yvette",
+    "at": [0, 1.6749999999999994],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [],
+  "add": []
+ },
+ "festive": []
+}

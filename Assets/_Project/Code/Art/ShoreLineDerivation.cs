@@ -317,7 +317,9 @@ namespace HiddenHarbours.Art
             var addresses = new Color[KindCount][];
             var all = new List<Segment> { default };
             var ids = new List<int>();
-            var foot = new bool[width * height];
+            // Most cells have no shore candidates. Sample the six painted maps only when
+            // a segment reaches a cell, sharing the answer across all five strips.
+            var foot = new bool?[width * height];
             var wallOwned = new bool[width * height];
             for (int y = 0; y < height; y++)
             for (int x = 0; x < width; x++)
@@ -325,8 +327,7 @@ namespace HiddenHarbours.Art
                 int cell = y * width + x;
                 Vector2 point = grid.Min + Vector2.Scale(new Vector2((x + .5f) / width, (y + .5f) / height), grid.Size);
                 wallOwned[cell] = grid.CliffCoast(point, def);
-                // Keep partial-cell candidates on a loaded wall strand; elsewhere retain S11.
-                foot[cell] = !wallOwned[cell] && grid.CoverAt(point).ProtectedFoot;
+                if (wallOwned[cell]) foot[cell] = false;
             }
             for (int kind = 0; kind < KindCount; kind++)
             {
@@ -589,19 +590,18 @@ namespace HiddenHarbours.Art
             return new Color(signed, segment.Arc + t * ab.magnitude, segment.RepeatScale, distance);
         }
 
-        static Color[] Raster(Grid grid, Segment[] segments, int width, int height, int firstId, bool[] foot, List<int> ids)
+        static Color[] Raster(Grid grid, Segment[] segments, int width, int height, int firstId, bool?[] foot, List<int> ids)
         {
             Vector2 texel = new Vector2(grid.Size.x / width, grid.Size.y / height);
             float padding = StripMetres + texel.magnitude;
             var distance = new float[width * height];
             var result = new Color[distance.Length];
-            for (int i = 0; i < result.Length; i++)
-            { distance[i] = padding * padding; result[i] = Color.clear; }
+            Array.Fill(distance, padding * padding);
             for (int si = 0; si < segments.Length; si++)
             {
                 Segment segment = segments[si];
                 Vector2 delta = segment.B - segment.A;
-                float len2 = delta.sqrMagnitude, len = Mathf.Sqrt(len2);
+                float len2 = delta.sqrMagnitude;
                 int x0 = Mathf.Clamp(Mathf.FloorToInt((Mathf.Min(segment.A.x, segment.B.x) - padding - grid.Min.x) / texel.x), 0, width - 1);
                 int x1 = Mathf.Clamp(Mathf.CeilToInt((Mathf.Max(segment.A.x, segment.B.x) + padding - grid.Min.x) / texel.x), 0, width - 1);
                 int y0 = Mathf.Clamp(Mathf.FloorToInt((Mathf.Min(segment.A.y, segment.B.y) - padding - grid.Min.y) / texel.y), 0, height - 1);
@@ -610,16 +610,11 @@ namespace HiddenHarbours.Art
                 for (int x = x0; x <= x1; x++)
                 {
                     Vector2 q = grid.Min + Vector2.Scale(new Vector2(x + .5f, y + .5f), texel);
-                    if (foot[y * width + x]) continue;
                     float t = Mathf.Clamp01(Vector2.Dot(q - segment.A, delta) / len2);
                     Vector2 across = q - (segment.A + delta * t);
                     float d2 = across.sqrMagnitude; int index = y * width + x;
                     if (d2 >= distance[index]) continue;
                     distance[index] = d2;
-                    // Integers split at ten bits remain exact in RGBAHalf. Curve geometry is
-                    // loaded separately as floats, then projected at the fragment, not quantised.
-                    int id = firstId + si;
-                    result[index] = new Color(id % 1024, id / 1024, 0, 1);
                 }
             }
             // Distance is 1-Lipschitz. Any segment that wins anywhere within a cell must be
@@ -634,10 +629,18 @@ namespace HiddenHarbours.Art
                 int y1 = Mathf.Clamp(Mathf.CeilToInt((Mathf.Max(s.A.y,s.B.y)+padding-grid.Min.y)/texel.y),0,height-1);
                 for (int y=y0;y<=y1;y++) for(int x=x0;x<=x1;x++)
                 {
-                    int i=y*width+x;if(foot[i])continue;
+                    int i = y * width + x;
+                    if (foot[i] == true) continue;
                     Vector2 p=grid.Min+Vector2.Scale(new Vector2(x+.5f,y+.5f),texel);
                     float t=Mathf.Clamp01(Vector2.Dot(p-s.A,ab)/ab.sqrMagnitude);
                     if(Vector2.Distance(p,s.A+ab*t)>Mathf.Sqrt(distance[i])+texel.magnitude)continue;
+                    // Use the original normalized centre, not the rounded raster position.
+                    if (!foot[i].HasValue)
+                    {
+                        Vector2 centre = grid.Min + Vector2.Scale(new Vector2((x + .5f) / width, (y + .5f) / height), grid.Size);
+                        foot[i] = grid.CoverAt(centre).ProtectedFoot;
+                        if (foot[i] == true) continue;
+                    }
                     (buckets[i]??=new List<int>()).Add(firstId+si);
                 }
             }

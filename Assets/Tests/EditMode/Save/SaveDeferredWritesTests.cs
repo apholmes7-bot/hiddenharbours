@@ -45,6 +45,37 @@ namespace HiddenHarbours.Tests.EditMode
             System.Environment.SetEnvironmentVariable(SaveStore.TestRunSaveVariable, _previousPath);
         }
 
+        // Keep this fixture inactive so Awake cannot replace the isolated save service.
+        private void Quit()
+        {
+            typeof(SaveService).GetMethod("OnApplicationQuit",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .Invoke(_service, null);
+        }
+
+        [Test]
+        public void Quit_CompletesReplacementBeforeServiceTeardown()
+        {
+            _service.Current.PlayerName = "Homeward";
+            Quit();
+            Assert.AreEqual(1, _writes);
+            Assert.IsFalse(File.Exists(_path + ".tmp"));
+            Assert.AreEqual("Homeward", SaveStore.Read(_path).PlayerName);
+            Object.DestroyImmediate(_host);
+            Assert.AreEqual(1, _writes);
+        }
+
+        [Test]
+        public void QuitAtTitle_LeavesTheExistingSlotAlone()
+        {
+            byte[] before = File.ReadAllBytes(_path);
+            ShellFlow.EnterTitle();
+            _service.Current.PlayerName = "Unapplied";
+            Quit();
+            Assert.AreEqual(0, _writes);
+            CollectionAssert.AreEqual(before, File.ReadAllBytes(_path));
+        }
+
         [Test]
         public void TwoSaveCalls_WriteNothingInsideScope_AndWriteOnceOnDispose()
         {

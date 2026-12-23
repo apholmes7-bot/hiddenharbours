@@ -114,7 +114,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         public void AllFieldSpeciesDeclareFourSeasons()
         {
             var defs = AssetDatabase.FindAssets("t:PlantSpeciesDef", new[] {"Assets/_Project/Data/Plants5"});
-            Assert.AreEqual(50, defs.Length);
+            Assert.AreEqual(53, defs.Length);
             foreach (string guid in defs)
             {
                 var def = AssetDatabase.LoadAssetAtPath<PlantSpeciesDef>(AssetDatabase.GUIDToAssetPath(guid));

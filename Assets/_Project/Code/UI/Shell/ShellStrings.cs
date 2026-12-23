@@ -24,6 +24,7 @@ namespace HiddenHarbours.UI
         /// <summary>The wordmark: the game's title, the same words the built player's window and
         /// executable carry (the player build's product name).</summary>
         public const string GameTitle = "Red Skies At Night";
+        public const string Loading = GameTitle + " Loading...";
 
         public const string Continue = "Continue";
         public const string NewGame  = "New game";
@@ -171,6 +172,7 @@ namespace HiddenHarbours.UI
         public const string DemoEndLine1  = "You mended a boat, earned your licence and found your feet on the island.";
         public const string DemoEndLine2  = "The rest of the coast is still out there. Thank you for playing.";
         public const string DemoEndLeave  = "Back to the title";
+        public const string DemoReturning = "Returning to the title...";
         public const string DemoEndSaved  = "Your island week is saved. Come back and fish whenever you like.";
     }
 }

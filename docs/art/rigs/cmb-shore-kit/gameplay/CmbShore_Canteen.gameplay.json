@@ -30,9 +30,9 @@
   "dir": 4,
   "glow": "CmbShore_Canteen_glow.png",
   "rowFacings": [
-   6
+   4
   ],
-  "drawnAt": "facing the camera, not the rows’ facing: this camera never shows an east wall, and the front (the hatch, the board, the doors) would stand edge on; square on the record’s footprint"
+  "drawnAt": "the rows’ own facing"
  },
  "size": {
   "w": 6,

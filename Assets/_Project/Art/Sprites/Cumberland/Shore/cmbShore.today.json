@@ -74,7 +74,7 @@
   {
    "id": "keyscene.cmb_north_beach",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_north_beach.asset",
-   "sha256Lf": "a2b2c27ed737362bb30161a03b889495fc04eec5a9bafe6c9b2abb980ce99e1a",
+   "sha256Lf": "ba56b71da9354f8f23671e13feb02bb22f532da143e000003d1732f178117125",
    "placed": false,
    "rows": 29
   },
@@ -399,13 +399,12 @@
    "id": "structure.cmb_beach_canteen",
    "scene": "keyscene.cmb_north_beach",
    "sprite": "CmbShore_Canteen",
-   "drawnAt": 4,
    "at": [
     31,
     -240
    ],
    "z": 6,
-   "dir": 6,
+   "dir": 4,
    "standsOn": "ground",
    "sortY": -243
   },
@@ -413,13 +412,12 @@
    "id": "structure.cmb_change_hut_1",
    "scene": "keyscene.cmb_north_beach",
    "sprite": "CmbShore_ChangeHut_1",
-   "drawnAt": 4,
    "at": [
     32,
     -251
    ],
    "z": 6,
-   "dir": 6,
+   "dir": 4,
    "standsOn": "ground",
    "sortY": -252.5
   },
@@ -427,13 +425,12 @@
    "id": "structure.cmb_change_hut_2",
    "scene": "keyscene.cmb_north_beach",
    "sprite": "CmbShore_ChangeHut_2",
-   "drawnAt": 4,
    "at": [
     32,
     -256
    ],
    "z": 6,
-   "dir": 6,
+   "dir": 4,
    "standsOn": "ground",
    "sortY": -257.5
   },
@@ -996,9 +993,9 @@
   "CmbShore_BeachTowel_B.gameplay.json": "3a3879ea3deb01353ab9fcc499dc3f63bb2e3fbd91dde407a5946c9166120221",
   "CmbShore_BeachUmbrella_A.gameplay.json": "41305c0d2676fe5f23c3c37e7590837493b15ef6a7cf262d0f608a9457834b14",
   "CmbShore_BeachUmbrella_B.gameplay.json": "6401d85481a90f888524ace0f914421c52a7b63ae6ed7cbed92a1b5e58adc621",
-  "CmbShore_Canteen.gameplay.json": "8816a1791c0b29135767f29eefa8d82f3ed0c583c74493ca6d9640f9b43668f7",
-  "CmbShore_ChangeHut_1.gameplay.json": "d2bce6559171bc367196fcbeaaea8eb9a0e5e195c3d9a84dcf8e1a6d61e8ac3f",
-  "CmbShore_ChangeHut_2.gameplay.json": "c3ebaa3ffcd5aed6048afc50fbbd991b184b28d7003f08014a6523eab2d22d37",
+  "CmbShore_Canteen.gameplay.json": "e10f73ff53693f74371db40bb941c1f7a0788b3467b50f8b3fafce26fb665be4",
+  "CmbShore_ChangeHut_1.gameplay.json": "b1c131d44416456d7982ddbaa719f0a6eace2337b05c238ea01e678ca8110a48",
+  "CmbShore_ChangeHut_2.gameplay.json": "d0f93743de32be5863090e42673b4b6bf97b9f310c99c32eb1016d31adeb9b5b",
   "CmbShore_DuneFence.gameplay.json": "53c47ef005a7d0478594b73ae81a3c1636bd6c934e44c2d1f621177be0fc3d6a",
   "CmbShore_Ledge_0.gameplay.json": "7dddf9164c596c35bcbfe71ff3e498533113bba72aaa6e8815cf63a21eb8ae09",
   "CmbShore_Ledge_1.gameplay.json": "90a814768e1670239043444a1336ee49ea716c4e1deefe039508d1c87a9a9b7b",

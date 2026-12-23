@@ -31,7 +31,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 6
+    Dir: 4
     HasSortY: 1
     SortY: -243
     Layer: raised
@@ -62,14 +62,14 @@ MonoBehaviour:
     Kit: 'CmbShore (docs/art/rigs/cmb-shore-kit, Group D)'
     Piece: signBoard
     State: 
-    At: {x: 34.1, y: -240}
+    At: {x: 31, y: -242.1}
     Z: 8.4
     StandsOn: mount
     MountHost: structure.cmb_beach_canteen
     MountAnchor: over the hatch
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 6
+    Dir: 4
     HasSortY: 0
     SortY: 0
     Layer: raised
@@ -105,7 +105,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 6
+    Dir: 4
     HasSortY: 1
     SortY: -252.5
     Layer: raised
@@ -139,7 +139,7 @@ MonoBehaviour:
     MountAnchor: 
     HasFoot: 0
     Foot: {x: 0, y: 0}
-    Dir: 6
+    Dir: 4
     HasSortY: 1
     SortY: -257.5
     Layer: raised
