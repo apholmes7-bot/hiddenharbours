@@ -740,6 +740,17 @@ namespace HiddenHarbours.App
             // that never changes is invisible. The softness this exists to cure is the offset
             // CHANGING frame to frame, which only happens while the view is free to move — which is
             // exactly the case the snap does land on.
+            // Close the remaining gap during a zoom or lead, even before the band ease settles.
+            var covered = HelmFootprint.Current;
+            if (_mode == ControlMode.Aboard && covered.SpansFullWidth && _cam != null)
+            {
+                var screen = FramingScreenPixels;
+                if (HelmHullView.TryScreenRect(Target, _cam, screen.x, screen.y, out Rect hull))
+                {
+                    float extra = covered.TopPx + 1f - hull.yMin;
+                    if (extra > 0) transform.position -= Vector3.up * (extra * MetersPerScreenPixelNow());
+                }
+            }
             ApplyPixelGrid();
             // ⚠️ The clamp runs after the zoom has settled for this frame. Its allowance is a
             // function of the half-extents, so clamping before TickZoom/TickFramingTween would size
@@ -1348,6 +1359,11 @@ namespace HiddenHarbours.App
                                       1f - Mathf.Exp(-_lookaheadSmooth * dt));
 
             Vector3 goal = tp + (Vector3)_lookahead;
+            // The camera follows the visible boat at the helm, including the difference
+            // between the baked and live waterline. Never move the simulation root.
+            if (_mode == ControlMode.Aboard && Target == _boatTarget &&
+                Target.TryGetComponent<IHullPresence>(out var hull))
+                goal.y += hull.PictureRise;
             // ADR 0050: with a full-width helm band up, the goal stands below her by the band's shift,
             // so she sits higher on screen — added with the look-ahead, ahead of the feel, the snap
             // and the clamp. Exactly 0, and the old goal untouched, whenever no band is covered.

@@ -1,0 +1,132 @@
+{
+ "schema": "hidden-harbours/cmb-resort-piece@1",
+ "generatedBy": "cmb-resort-kit/bake.cjs, CmbResortPieces 1.0 (2026-12-05: Group B)",
+ "key": "CmbResort_Walk_02",
+ "piece": "boardwalk",
+ "kind": "cmbWalk",
+ "name": "The beach walk, a length",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_resort"
+ ],
+ "ids": [
+  "structure.cmb_boardwalk_02"
+ ],
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbResort_Walk_02.png",
+  "w": 246,
+  "h": 127,
+  "pivotPx": [
+   120,
+   60
+  ],
+  "pivotUnity": [
+   0.487805,
+   0.527559
+  ],
+  "ppu": 32,
+  "dir": 3,
+  "glow": null
+ },
+ "size": {
+  "w": 1.8,
+  "d": 7.93,
+  "h": 0.2,
+  "floor": 0.2
+ },
+ "bounds": {
+  "e": [
+   -1.387,
+   2.014
+  ],
+  "n": [
+   -4.142,
+   4.039
+  ],
+  "z": [
+   0,
+   0.2
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -1,
+  1,
+  -4.1,
+  4.1
+ ],
+ "layer": "ground",
+ "walk": "deck",
+ "mount": "ground",
+ "colliders": [],
+ "decks": [
+  {
+   "id": "walk",
+   "floor": 0.2,
+   "pts": [
+    [
+     0.292,
+     4.039
+    ],
+    [
+     -1.387,
+     -3.842
+    ],
+    [
+     0.389,
+     -4.142
+    ],
+    [
+     2.014,
+     3.485
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -4.142,
+  "pivotYOffsetUnits": -2.662,
+  "note": "A deck on the ground: it sorts under anything standing on or beside it (layer ground)."
+ },
+ "stations": [],
+ "options": {
+  "a": [
+   1.153,
+   3.762
+  ],
+  "b": [
+   -0.499,
+   -3.992
+  ],
+  "inDir": [
+   -0.4008,
+   -0.9162
+  ],
+  "outDir": [
+   -0.124,
+   -0.9923
+  ],
+  "end": ""
+ },
+ "map": {
+  "a": [
+   177.875,
+   -66.955
+  ],
+  "b": [
+   171.225,
+   -71.27
+  ]
+ },
+ "boards": [],
+ "fronts": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

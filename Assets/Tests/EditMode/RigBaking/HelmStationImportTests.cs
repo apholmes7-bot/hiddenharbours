@@ -44,6 +44,10 @@ namespace HiddenHarbours.Tests.RigBaking
         {
             var listed = new StringBuilder();
             int withStation = 0;
+            var towedDecks = UnityEditor.AssetDatabase.FindAssets("t:BoatHullDef", new[] { "Assets/_Project/Data/Boats" })
+                .Select(g => UnityEditor.AssetDatabase.LoadAssetAtPath<BoatHullDef>(UnityEditor.AssetDatabase.GUIDToAssetPath(g)))
+                .Where(h => h.Propulsion.IsTowed() && h.Visual != null)
+                .Select(h => h.Visual.Deck).ToList();
 
             foreach ((string stem, string path, BoatDeckDef def) in ShippedDecks())
             {
@@ -52,6 +56,15 @@ namespace HiddenHarbours.Tests.RigBaking
                 {
                     var walk = HullWalkSidecarReader.Read(File.ReadAllText(sidecar), sidecar, RigBytesFor(sidecar));
                     Assert.IsTrue(walk.Ok, string.Join(" | ", walk.Errors));
+                    if (towedDecks.Contains(def))
+                    {
+                        Assert.AreEqual("open", walk.Kind, stem);
+                        Assert.IsFalse(walk.Anchors.ContainsKey("helm"), stem);
+                        Assert.IsFalse(def.HasHelmStation, stem);
+                        Assert.AreEqual(Vector3.zero, def.HelmStationLocalMeters, stem);
+                        Assert.IsEmpty(def.HelmStationSource ?? "", stem);
+                        continue;
+                    }
                     Assert.IsTrue(def.HasHelmStation, stem);
                     Assert.AreEqual(HullLayoutJson.Point(walk.Anchors["helm"], "anchors.helm"), def.HelmStationLocalMeters, stem);
                     Assert.AreEqual("anchors.helm", def.HelmStationSource, stem);

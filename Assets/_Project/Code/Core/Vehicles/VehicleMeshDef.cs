@@ -147,6 +147,13 @@ namespace HiddenHarbours.Core
         public float HeadlightRange = 8f;
         public float HeadlightHalfAngle = 19f;
         public float TailGlowRange = 0.45f;
+        [Header("Road lighting")]
+        public Color HeadlightColour = new Color(1f, .82f, .56f);
+        public float LensGlowMetres = .23f;
+        public float RoadPoolIntensity = .88f;
+        public float ThrowFullMetres = 3.6f;
+        public float TailPoolMetres = 1.25f;
+        public float TailPoolGain = .55f;
         public float HeadlightIntensity = 0.24f;
         public float TailIntensity = 0.6f;
 

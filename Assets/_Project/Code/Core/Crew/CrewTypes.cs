@@ -130,6 +130,8 @@ namespace HiddenHarbours.Core
         /// <summary>No boat is registered for this boat owner (<see cref="IBoatOwnerHulls"/>), so there is
         /// no boat to sign on to. The detail names the owner id.</summary>
         UnknownBoatOwner = 23,
+        /// <summary>Deck crew can ride along, but only the towing vessel can lead a voyage.</summary>
+        RequiresTow = 24,
     }
 
     /// <summary>

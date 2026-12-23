@@ -1,0 +1,13 @@
+{
+ "schema": "hidden-harbours/coast-11-lip-seasons@1",
+ "strips": ["TurfLip", "TurfLip_Bank", "TurfLip_Edge", "TurfLip_Ledge"],
+ "order": "five grass colours, darkest to lightest, then the dead-blade colour. summer is the asset's own ramp on main, unchanged",
+ "use": "lay a season's five over summer's five, colour for colour. Soil, stone, rock and shade do not change with the season",
+ "winter": "dead grass with no snow on it. The snow is the game's",
+ "seasons": {
+  "spring": { "grass": ["#22382f", "#335039", "#4c683d", "#698245", "#8c9c55"], "straw": "#a89a62" },
+  "summer": { "grass": ["#253832", "#334333", "#445338", "#565f40", "#707959"], "straw": "#9a8d58" },
+  "autumn": { "grass": ["#2f322b", "#4a4630", "#6a5c36", "#8a733f", "#ab8f52"], "straw": "#b99a5c" },
+  "winter": { "grass": ["#333331", "#4f4a3e", "#6e664f", "#8d8264", "#aea27f"], "straw": "#b9ab88" }
+ }
+}

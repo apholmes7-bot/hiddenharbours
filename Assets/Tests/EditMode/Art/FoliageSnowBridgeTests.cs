@@ -80,7 +80,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         public void BakedMasksMatchTheSpriteGridAndImportAsLinearBytes()
         {
             var masks = Resources.LoadAll<Texture2D>("HouseSnow");
-            Assert.AreEqual(58, masks.Length);
+            int original = 0, town = 0, townBytes = 0;
             foreach (string name in new[] { "Village_stPetersTavern", "Village_ginnyWoodshed",
                          "Yard_barrelPlanter", "TavernStreet_flowerBedWall", "TavernStreet_hedge100RunEwA" })
                 Assert.IsTrue(System.Array.Exists(masks, m => m.name == name), name);
@@ -91,13 +91,43 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 string path = System.Array.Find(System.Array.ConvertAll(paths, id => UnityEditor.AssetDatabase.GUIDToAssetPath(id)),
                     p => p.EndsWith("/" + mask.name + ".png", System.StringComparison.Ordinal));
                 Assert.IsNotNull(path, mask.name);
-                var sprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(path);
-                Assert.AreEqual(sprite.width, mask.width, mask.name);
-                Assert.AreEqual(sprite.height, mask.height, mask.name);
+                if (mask.name.StartsWith("Village_") || mask.name.StartsWith("Yard_") ||
+                    mask.name.StartsWith("TavernStreet_") || mask.name.StartsWith("NmcCreek_creekHouse_"))
+                {
+                    original++;
+                    var sprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+                    Assert.AreEqual(sprite.width, mask.width, mask.name);
+                    Assert.AreEqual(sprite.height, mask.height, mask.name);
+                }
+                else
+                {
+                    town++;
+                    Assert.That(path, Does.Contain("/NineMileCreek"));
+                    // The town recipe divides the complete source grid, including padding.
+                    var importer = (UnityEditor.TextureImporter)UnityEditor.AssetImporter.GetAtPath(path);
+                    importer.GetSourceTextureWidthAndHeight(out int w, out int h);
+                    int step = TownMaskStep(path, mask.name, w * h);
+                    Assert.AreEqual((w + step - 1) / step, mask.width, mask.name);
+                    Assert.AreEqual((h + step - 1) / step, mask.height, mask.name);
+                    townBytes += mask.width * mask.height;
+                }
                 Assert.AreEqual(TextureFormat.R8, mask.format, mask.name);
                 Assert.AreEqual(FilterMode.Point, mask.filterMode, mask.name);
                 Assert.AreEqual(1, mask.mipmapCount, mask.name);
             }
+            Assert.AreEqual(58, original);
+            Assert.AreEqual(253, town);
+            Assert.Less(townBytes + 1024 * 1024 * 2, 12000000, "R8 masks plus the RG16 bank map");
+        }
+
+        private static int TownMaskStep(string path, string name, int pixels)
+        {
+            if (path.Contains("/NineMileCreek/Town/")) return pixels > 280000 ? 2 : 1;
+            if (path.Contains("/NineMileCreek/SetPieces/") || name.StartsWith("NmcMissing_") ||
+                name.StartsWith("NmcWharf_") || name.StartsWith("NmcCamp_CamperIso_") ||
+                name.StartsWith("NmcCamp_comfortStation_") || name.StartsWith("NmcCamp_tennisCourt_") ||
+                name == "NmcCommunityHall_exterior" || name == "NmcFishPlant_exterior") return 3;
+            return pixels > 500000 ? 5 : pixels > 45000 ? 2 : 1;
         }
 
         [Test]

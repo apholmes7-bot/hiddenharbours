@@ -210,6 +210,10 @@ namespace HiddenHarbours.Boats
         public bool AutoTrim => _autoTrim;
 
         public BoatHullDef Hull => _hull;
+
+        /// <summary>The region carrying this hull. It can stay behind when its owner walks away.</summary>
+        public string BerthRegionId { get; set; }
+        public BerthChart Berths { get; } = new BerthChart();
         public bool IsAground { get; private set; }
 
         // True once a physics tick has measured the water under her (IsAground is then a reading, not a
@@ -1037,7 +1041,7 @@ namespace HiddenHarbours.Boats
                 ApplySailDrive(fwd, vel, env, unmanned);
             else if (UsesEngineHelm(_hull.Propulsion))
                 ApplyEngineDrive(fwd, vel, env);
-            else
+            else if (!_hull.Propulsion.IsTowed())
                 ApplyOarDrive(fwd, vel, env);
 
             // --- Hull drag RELATIVE TO THE WATER (tidal current is the ambient water velocity) ---

@@ -286,12 +286,14 @@ namespace HiddenHarbours.Tests.EditMode
             InteriorFootprint fp = NmcBuildingShells.FootprintAt(s, Vector2.zero);
             var quads = props.Cast<Transform>()
                 .Where(t => !PrefabUtility.IsAnyPrefabInstanceRoot(t.gameObject) && t.GetComponent<YSortSprite>() != null)
+                // Cleared markers retain their colliders but no longer draw. Use the art pivot for replacements.
+                .Where(t => t.GetComponent<SpriteRenderer>().sprite != null)
                 .Select(t =>
                 {
                     var sr = t.GetComponent<SpriteRenderer>();
                     Vector2 size = Vector2.Scale(sr.sprite.bounds.size, t.lossyScale);
                     Vector2 c = (Vector2)t.position - origin;
-                    return (t.name, rect: new Rect(c - size * 0.5f, size), sortY: c.y + t.GetComponent<YSortSprite>().SortPivotYOffset);
+                    return (t.name, rect: new Rect((Vector2)t.TransformPoint(sr.sprite.bounds.min) - origin, size), sortY: c.y + t.GetComponent<YSortSprite>().SortPivotYOffset);
                 }).ToList();
             // the wholesalers back onto the outer north wall, drawn as a face; the hall's pieces back onto its
             // inner partitions, which draw themselves
