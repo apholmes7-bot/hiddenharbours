@@ -30,15 +30,16 @@ namespace HiddenHarbours.Tests.EditMode
                 {
                     var d = AssetDatabase.LoadAssetAtPath<VehicleMeshDef>(AssetDatabase.GUIDToAssetPath(guid));
                     lamps.Fit(root.transform, d);
+                    var heads = d.HeadLenses ?? Array.Empty<Vector3>();
                     var lights = lamps.GetComponentsInChildren<SceneLight>();
                     var glows = lights.Where(l => l.DrawsBloom && l.transform.position.y > 0);
-                    CollectionAssert.AreEquivalent(d.HeadLenses, glows.Select(Socket).ToArray(), d.Id);
+                    CollectionAssert.AreEquivalent(heads, glows.Select(Socket).ToArray(), d.Id);
                     var beams = lights.Where(l => l.Shape == SceneLight.LightShape.Cone).ToArray();
-                    var sides = d.HeadLenses.Select(p => Math.Sign(p.x)).Distinct().ToArray();
+                    var sides = heads.Select(p => Math.Sign(p.x)).Distinct().ToArray();
                     Assert.AreEqual(sides.Length, beams.Length, d.Id);
                     foreach (int side in sides)
                     {
-                        var points = d.HeadLenses.Where(p => Math.Sign(p.x) == side).ToArray();
+                        var points = heads.Where(p => Math.Sign(p.x) == side).ToArray();
                         var beam = beams.Single(l => Math.Sign(l.transform.position.x) == side);
                         var centre = new Vector3(points.Average(p => p.x), points.Average(p => p.y), points.Average(p => p.z));
                         Assert.AreEqual(centre, Socket(beam), d.Id);
@@ -47,7 +48,7 @@ namespace HiddenHarbours.Tests.EditMode
                         Assert.AreEqual(d.HeadlightHalfAngle, beam.ConeHalfAngle, d.Id);
                         Assert.AreEqual(d.RoadPoolIntensity, beam.Intensity, d.Id);
                     }
-                    CollectionAssert.AreEquivalent(d.TailLenses,
+                    CollectionAssert.AreEquivalent(d.TailLenses ?? Array.Empty<Vector3>(),
                         lights.Where(l => l.transform.position.y < 0).Select(Socket).ToArray(), d.Id);
                 }
             }
