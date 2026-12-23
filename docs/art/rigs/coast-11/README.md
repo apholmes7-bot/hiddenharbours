@@ -1,0 +1,76 @@
+# Coast rig 11: cliffs and shore
+
+A cliff made of a few big blocks, with soil and grass hanging over the top, standing on a floor you can tell from the wall.
+Painters and pieces only. It loads the kits it builds on and changes none of them. No Unity, no packages, no clock, no unseeded numbers.
+
+```
+node checks11.js               every check, about 30 s (--part joins for one)
+node sheets11.js               the review sheets, into review/
+node bakeCoast11.js <outDir>   every picture the game would import (--only faces,lips,floor,joins,rocks)
+```
+
+| file | what |
+| --- | --- |
+| `coastRig11.js` | the loader. Global `CoastRig11` |
+| `stone11.js` | part 1, the rock faces: red-brown and tan |
+| `soil11.js` | part 1, the soil face |
+| `lip11.js`, `LipSeasons.json` | part 2, the grass edge and its four seasons |
+| `block11.js` | one loose block, shared by rubble, rockfall and talus |
+| `joins11.js` | part 3, the pieces that hide joins |
+| `floor11.js` | part 4, ground tiles in the pass 9 format |
+| `rocks11.js` | part 5, ten rock forms in sandstone and granite, on the rock kit's shapes |
+| `bank11.js` | the low bank scene. Its weed is drawn by the shore plant kit (`../plants-shore-6`), which is loaded and not copied. While that kit is on its own branch, name its `shorePlantRig6.js` in `PLANTS6`. Without it the scene has no weed |
+| `light11.js` | the game's cliff relight, ported, for looking |
+| `today11.js`, `scene11.js`, `sheets11.js` | today's art, the test headland, the sheets |
+
+How it goes into the game: [`docs/art/coast-11-intake.md`](../../coast-11-intake.md).
+
+## Rules it is drawn by
+
+- **Masses, then blocks, then a few cracks.** Six thick beds and two thin ones in 9 m, at the same heights in both skins at every left and
+  right edge. Between the edges they never run level for long: at three to five cracks the stack drops or lifts, each bed by its own
+  amount, thin beds pinch out, and some blocks fill two beds. A block has a side to the light, a front and a shaded side.
+- **Soil is not rock.** It has no beds and no blocks: crumbling lips, the earth that came down under them, roots, small stones.
+- **Grass falls, it is not a fringe.** Locks spring from the edge, bend over and hang, each its own length, width and way, lit on the bend.
+  Between tufts there is bare soil, and here and there the turf folds over in one soft mat.
+- **Pale means lit.** The palest tone is only on tops that would catch the sun.
+- **A wall stands and a floor lies.** The floor is paler, greyer and nearly empty. Loose things on it have a lit and a shaded side.
+- **Weed and shells are known by shape**, in clumps with calm ground between.
+- **Every edge is a stair of whole pixels.** No dots, no dither, no outline, nothing stretched, slanted or turned.
+- **What the game does live is not painted in**: shadow, wet foot, tide marks, foam, snow.
+
+## The sheets, all at 1x
+
+| sheet | shows |
+| --- | --- |
+| `gate-scene` | the headland, today and new, at noon, sunset and night |
+| `shore-scene` | the same with weed, shellfish, rocks, a slump and a rockfall |
+| `bank-scene` | a low bank, 2 to 3 m, whose corner comes toward the camera, with a stepped ledge and the shore plant kit's weed on it |
+| `faces-24m` | a 24 m run of each skin, and a change of skin |
+| `faces-red-all`, `-tan-all`, `-soil-all` | five directions, three slopes |
+| `grass-edge`, `grass-edge-seasons` | the four strips, the four seasons |
+| `join-pieces` | the bare join, then each piece standing over it |
+| `ground-tiles`, `rocks` | today and new |
+
+## What today's art does wrong (measured on main, S and SE walls)
+
+- **Red-brown face.** The tone changes every 2 pixels going down, and 16 % of the face is a thin dark line. It repeats every 6 m
+  along and every 4.5 m up, so a 9 m wall shows the same picture twice, one above the other. From a step back it is brown noise.
+- **Tan face.** Straight dark lines run up to 381 pixels, nearly the whole 12 m. Over half the face is in its palest tones, so
+  nothing looks lit. One blue-grey band rules a line along the whole coast. It reads as planks.
+- **Soil face.** The calmest of the three. It already passes the thick-bed and thin-line limits. What fails is that every square
+  metre is alike, and the same gullies come round every 6 m.
+- **Skin change.** Six metres of 12 x 6 pixel squares swapping between two pictures that share no bed.
+- **Grass edge.** Single blades one pixel wide. 12 to 17 % of its pixels match none of their neighbours. The bank strip has ruled lines.
+- **Floor.** Ledge is 14 away from the red-brown wall in colour, so floor and wall are one surface. Bundles of scratches everywhere.
+  Talus is crazy paving. Shingle lies on near black. Rockweed, mussels, oysters and moss are grain.
+- **Rocks.** 13 to 23 % lone pixels. The shapes are good and the noise hides them.
+
+## What still reads wrong
+
+- The soil face's slow light and dark patches have clear edges. In a bare 24 m run they look a little like a map.
+- A bare 24 m run of rock still shows its 12 m repeat to someone looking for it. It is harder to find than before.
+- The slimmer tall buttress (B and D) is still rather upright. The outside corner is plain for its height.
+- There is no corner, gully or slump for a 2 to 3 m bank. `Buttress3` and the rockfalls do that work in `bank-scene`.
+- Full eelgrass is the busiest ground of the ten (4.9 % lone pixels, limit 5).
+- The tan and the red-brown sit close together. They read as one coast, but the change of skin is quieter than it was.

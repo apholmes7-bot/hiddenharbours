@@ -84,6 +84,7 @@ namespace HiddenHarbours.Boats
         [SerializeField] private SpriteRenderer _hullRenderer;
 
         private int _index;
+        private int _cursor;
 
         // The A/B override for the hull currently worn (null = the asset's own Variant). Reset on every
         // roster hop, so F always shows a boat as her data says and V is an explicit, per-hull act.
@@ -113,10 +114,10 @@ namespace HiddenHarbours.Boats
             _boat = boat;
             _hold = hold;
             _hullRenderer = hullRenderer;
-            _index = StartIndex();
+            _cursor = _index = StartIndex();
         }
 
-        private void Awake() => _index = StartIndex();
+        private void Awake() => _cursor = _index = StartIndex();
 
         /// <summary>
         /// Start the cycle ON the hull the boat is already wearing, so the FIRST press of F moves to the
@@ -185,10 +186,11 @@ namespace HiddenHarbours.Boats
             // means a single valid entry re-shows itself rather than the picker appearing to jam.
             for (int step = 1; step <= _roster.Length; step++)
             {
-                int candidate = (((_index + step) % _roster.Length) + _roster.Length) % _roster.Length;
+                int candidate = (((_cursor + step) % _roster.Length) + _roster.Length) % _roster.Length;
                 if (_roster[candidate] == null) continue;
-                _index = candidate;
-                Show(_roster[candidate]);
+                // A declined hull must not trap F on the same entry, or change Current.
+                _cursor = candidate;
+                if (TryShow(_roster[candidate])) _index = candidate;
                 return;
             }
         }
@@ -198,11 +200,13 @@ namespace HiddenHarbours.Boats
         /// together or not at all (see the class note on #208). Public so tests can assert the lockstep
         /// without the input loop. A null hull is a no-op.
         /// </summary>
-        public void Show(BoatHullDef hull)
-        {
-            if (!DemoBuild.DevShortcutsAllowed) return;
-            if (hull == null) return;
+        public void Show(BoatHullDef hull) => TryShow(hull);
 
+        private bool TryShow(BoatHullDef hull)
+        {
+            if (!DemoBuild.DevShortcutsAllowed || hull == null) return false;
+
+            if (_boat != null && !_boat.Berths.FitAtMark(_boat.transform, hull, true, _boat.BerthRegionId)) return false;
             _variantOverride = null;   // a roster hop always shows the hull as her DATA says (V re-forces)
 
             if (_boat != null) _boat.SetHull(hull);   // FEEL: mass, thrust, drag, propulsion branch
@@ -223,9 +227,10 @@ namespace HiddenHarbours.Boats
             // The owner's read that the swap landed. Toasts go through the Core DevNotice signal the
             // greybox DevToast already listens to — no HUD reach-in (ui-ux owns the HUD, rule 4), no new
             // on-screen widget of my own.
-            EventBus.Publish(new DevNotice($"Now piloting: {hull.DisplayName}"));
+            EventBus.Publish(new DevNotice($"Now piloting: {hull.DisplayName}", replacesBoatNotice: true));
             Debug.Log($"[DevBoatPicker] Hull → {hull.Id} ({hull.DisplayName}) — " +
                       $"{hull.LengthMeters} m, {hull.MassKg} kg, hold {hull.HoldUnits}. Press {_nextHullKey} for the next.");
+            return true;
         }
 
         private bool Valid(int i) => _roster != null && i >= 0 && i < _roster.Length && _roster[i] != null;

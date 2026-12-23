@@ -436832,6 +436832,9 @@ Transform:
   - {fileID: 132658963}
   - {fileID: 1188034821}
   - {fileID: 167773236}
+  - {fileID: 1194754033}
+  - {fileID: 1159738799}
+  - {fileID: 370819619}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &858449455
@@ -437002,6 +437005,7 @@ MonoBehaviour:
   _reachMetres: 7.5
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
+  _poolMaxGain: 15
 --- !u!114 &1086258737
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -437186,6 +437190,7 @@ MonoBehaviour:
   _reachMetres: 7.5
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
+  _poolMaxGain: 15
 --- !u!114 &1039612014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -437370,6 +437375,7 @@ MonoBehaviour:
   _reachMetres: 7.5
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
+  _poolMaxGain: 15
 --- !u!114 &1710426610
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -437554,6 +437560,7 @@ MonoBehaviour:
   _reachMetres: 7.5
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
+  _poolMaxGain: 15
 --- !u!114 &2029609732
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -437738,6 +437745,7 @@ MonoBehaviour:
   _reachMetres: 7.5
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
+  _poolMaxGain: 15
 --- !u!114 &506759674
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -437922,6 +437930,7 @@ MonoBehaviour:
   _reachMetres: 7.5
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
+  _poolMaxGain: 15
 --- !u!114 &1300073856
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -438106,6 +438115,7 @@ MonoBehaviour:
   _reachMetres: 7.5
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
+  _poolMaxGain: 15
 --- !u!114 &1657466153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -438290,6 +438300,7 @@ MonoBehaviour:
   _reachMetres: 7.5
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
+  _poolMaxGain: 15
 --- !u!114 &1979129757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -438474,6 +438485,7 @@ MonoBehaviour:
   _reachMetres: 7.5
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
+  _poolMaxGain: 15
 --- !u!114 &129878429
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -438538,7 +438550,7 @@ MonoBehaviour:
   _coneHalfAngle: 30
   _range: 0.68
   _color: {r: 1, g: 0.93837404, b: 0.88348985, a: 1}
-  _intensity: 2.3200002
+  _intensity: 0.66700006
   _edgeSoftness: 0.72
   _drawsBloom: 1
   _angularSoftness: 0.4
@@ -438553,9 +438565,10 @@ MonoBehaviour:
   _castsShadows: 1
   _lampHeightMeters: 7.62
   _bloomLiftMetres: 5.8372583
-  _reachMetres: 9
+  _reachMetres: 6.25
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
+  _poolMaxGain: 6
 --- !u!1 &1844148238
 GameObject:
   m_ObjectHideFlags: 0
@@ -438604,7 +438617,7 @@ MonoBehaviour:
   _coneHalfAngle: 30
   _range: 0.68
   _color: {r: 1, g: 0.93837404, b: 0.88348985, a: 1}
-  _intensity: 2.3200002
+  _intensity: 0.66700006
   _edgeSoftness: 0.72
   _drawsBloom: 1
   _angularSoftness: 0.4
@@ -438619,9 +438632,10 @@ MonoBehaviour:
   _castsShadows: 1
   _lampHeightMeters: 7.62
   _bloomLiftMetres: 5.8372583
-  _reachMetres: 9
+  _reachMetres: 6.25
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
+  _poolMaxGain: 6
 --- !u!1 &1855492037
 GameObject:
   m_ObjectHideFlags: 0
@@ -438670,7 +438684,7 @@ MonoBehaviour:
   _coneHalfAngle: 30
   _range: 0.68
   _color: {r: 1, g: 0.93837404, b: 0.88348985, a: 1}
-  _intensity: 2.3200002
+  _intensity: 0.66700006
   _edgeSoftness: 0.72
   _drawsBloom: 1
   _angularSoftness: 0.4
@@ -438685,9 +438699,10 @@ MonoBehaviour:
   _castsShadows: 1
   _lampHeightMeters: 7.62
   _bloomLiftMetres: 5.8372583
-  _reachMetres: 9
+  _reachMetres: 6.25
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
+  _poolMaxGain: 6
 --- !u!1 &1393022042
 GameObject:
   m_ObjectHideFlags: 0
@@ -438736,7 +438751,7 @@ MonoBehaviour:
   _coneHalfAngle: 30
   _range: 0.68
   _color: {r: 1, g: 0.93837404, b: 0.88348985, a: 1}
-  _intensity: 2.3200002
+  _intensity: 0.66700006
   _edgeSoftness: 0.72
   _drawsBloom: 1
   _angularSoftness: 0.4
@@ -438751,9 +438766,10 @@ MonoBehaviour:
   _castsShadows: 1
   _lampHeightMeters: 7.62
   _bloomLiftMetres: 5.8372583
-  _reachMetres: 9
+  _reachMetres: 6.25
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
+  _poolMaxGain: 6
 --- !u!1 &1268637083
 GameObject:
   m_ObjectHideFlags: 0
@@ -438802,7 +438818,7 @@ MonoBehaviour:
   _coneHalfAngle: 30
   _range: 0.68
   _color: {r: 1, g: 0.93837404, b: 0.88348985, a: 1}
-  _intensity: 2.3200002
+  _intensity: 0.66700006
   _edgeSoftness: 0.72
   _drawsBloom: 1
   _angularSoftness: 0.4
@@ -438817,9 +438833,10 @@ MonoBehaviour:
   _castsShadows: 1
   _lampHeightMeters: 7.62
   _bloomLiftMetres: 5.8372583
-  _reachMetres: 9
+  _reachMetres: 6.25
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
+  _poolMaxGain: 6
 --- !u!1 &601594379
 GameObject:
   m_ObjectHideFlags: 0
@@ -438868,7 +438885,7 @@ MonoBehaviour:
   _coneHalfAngle: 30
   _range: 0.68
   _color: {r: 1, g: 0.93837404, b: 0.88348985, a: 1}
-  _intensity: 2.3200002
+  _intensity: 0.66700006
   _edgeSoftness: 0.72
   _drawsBloom: 1
   _angularSoftness: 0.4
@@ -438883,9 +438900,10 @@ MonoBehaviour:
   _castsShadows: 1
   _lampHeightMeters: 7.62
   _bloomLiftMetres: 5.8372583
-  _reachMetres: 9
+  _reachMetres: 6.25
   _originOffset: {x: 0, y: 0}
   _refreshHz: 20
+  _poolMaxGain: 6
 --- !u!1 &173114681
 GameObject:
   m_ObjectHideFlags: 0
@@ -531383,6 +531401,204 @@ MonoBehaviour:
   _intensityScale: 1.4545455
   _fittingWidthMetres: 0.300000012
   _reachOverrideMetres: 5.5
+--- !u!1 &579997546
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1194754033}
+  - component: {fileID: 1163826634}
+  m_Layer: 0
+  m_Name: restaurantSpill_0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1194754033
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579997546}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 163.399994, y: 132.550003, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 187566842}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1163826634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579997546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
+  _shape: 1
+  _coneHalfAngle: 30
+  _range: 3.5
+  _color: {r: 1, g: 0.49563932, b: 0, a: 1}
+  _intensity: 0.54599994
+  _edgeSoftness: 0.9
+  _drawsBloom: 0
+  _angularSoftness: 0.4
+  _coreBoost: 1
+  _gateThreshold: 0.12
+  _gateSoftness: 0.35
+  _gateFallback: 1
+  _flickerAmount: 0.34
+  _flickerSpeed: 1
+  _sortingOrder: 32767
+  _cameraDepthOffset: 0.1
+  _castsShadows: 0
+  _lampHeightMeters: 1.8
+  _bloomLiftMetres: 0
+  _reachMetres: 3.5
+  _originOffset: {x: 0, y: 0}
+  _refreshHz: 20
+--- !u!1 &846959177
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1159738799}
+  - component: {fileID: 2038835859}
+  m_Layer: 0
+  m_Name: restaurantSpill_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1159738799
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 846959177}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 167.550003, y: 132.300003, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 187566842}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2038835859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 846959177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
+  _shape: 1
+  _coneHalfAngle: 30
+  _range: 3.5
+  _color: {r: 1, g: 0.49563932, b: 0, a: 1}
+  _intensity: 0.54599994
+  _edgeSoftness: 0.9
+  _drawsBloom: 0
+  _angularSoftness: 0.4
+  _coreBoost: 1
+  _gateThreshold: 0.12
+  _gateSoftness: 0.35
+  _gateFallback: 1
+  _flickerAmount: 0.34
+  _flickerSpeed: 1
+  _sortingOrder: 32767
+  _cameraDepthOffset: 0.1
+  _castsShadows: 0
+  _lampHeightMeters: 1.8
+  _bloomLiftMetres: 0
+  _reachMetres: 3.5
+  _originOffset: {x: 0, y: 0}
+  _refreshHz: 20
+--- !u!1 &890155593
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 370819619}
+  - component: {fileID: 1324333441}
+  m_Layer: 0
+  m_Name: restaurantSpill_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &370819619
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 890155593}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 171.449997, y: 132.550003, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 187566842}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1324333441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 890155593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79bc3af035544a15bfdadf3862ffcf93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SceneLight
+  _shape: 1
+  _coneHalfAngle: 30
+  _range: 3.5
+  _color: {r: 1, g: 0.49563932, b: 0, a: 1}
+  _intensity: 0.54599994
+  _edgeSoftness: 0.9
+  _drawsBloom: 0
+  _angularSoftness: 0.4
+  _coreBoost: 1
+  _gateThreshold: 0.12
+  _gateSoftness: 0.35
+  _gateFallback: 1
+  _flickerAmount: 0.34
+  _flickerSpeed: 1
+  _sortingOrder: 32767
+  _cameraDepthOffset: 0.1
+  _castsShadows: 0
+  _lampHeightMeters: 1.8
+  _bloomLiftMetres: 0
+  _reachMetres: 3.5
+  _originOffset: {x: 0, y: 0}
+  _refreshHz: 20
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

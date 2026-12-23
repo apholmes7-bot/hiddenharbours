@@ -1,0 +1,123 @@
+using HiddenHarbours.Core;
+using UnityEngine;
+
+namespace HiddenHarbours.Boats
+{
+    /// <summary>One player slot, in region metres. The scene's mark is a reference for the
+    /// design boat. Only the gunwale (or bow at the head) belongs on the fender line.</summary>
+    public sealed class PlayerBerth : ScriptableObject
+    {
+        public string Id;
+        public string RegionId;
+        public Rect Approach;
+        public Vector2 Face;
+        public float Gap;
+        public bool NorthHead;
+        public float Heading;
+        public float Length, HalfBeam, Draught;
+        public Vector2 Roads;
+        [Tooltip("Physical deck limits, including the working berths. One record per wharf supplies them.")]
+        public Rect Deck;
+        [Tooltip("Water already allocated to the local fleet.")]
+        public Rect Working;
+
+        public bool Fits(BoatHullDef hull) => hull != null && hull.LengthMeters <= Length
+            && HullPresence.HalfBeamOf(hull) <= HalfBeam && hull.DraughtMeters <= Draught;
+
+        public Vector2 Centre(BoatHullDef hull)
+        {
+            float side = Gap + HullPresence.HalfBeamOf(hull);
+            return NorthHead
+                ? Face + Vector2.right * (Gap + hull.LengthMeters * .5f)
+                : Face + Vector2.down * side;
+        }
+
+        public static void Refuse() => EventBus.Publish(new DevNotice("Too big for this berth. Try open water.", true));
+
+        // Arrival and save restoration cannot discard a player's hull. Leave it outside
+        // the harbour if there is no suitable slot. A picker swap can simply be declined.
+        public bool Place(Transform boat, BoatHullDef hull, bool canDecline)
+        {
+            bool fits = Fits(hull);
+            if (!fits)
+            {
+                Refuse();
+                if (canDecline) return false;
+            }
+            boat.SetPositionAndRotation(fits ? Centre(hull) : Roads, Quaternion.Euler(0, 0, -Heading));
+            return fits;
+        }
+
+        // The mooring line can go slack. Keep the live rotated outline on the water side
+        // without cancelling drift along the wall or changing the water simulation.
+        public Vector2 FenderOffset(in HullFootprint footprint)
+        {
+            float minX = float.PositiveInfinity, maxY = float.NegativeInfinity;
+            for (int i = 0; i < 4; i++)
+            {
+                var corner = footprint.Corner(i);
+                minX = Mathf.Min(minX, corner.x);
+                maxY = Mathf.Max(maxY, corner.y);
+            }
+            return NorthHead
+                ? Vector2.right * Mathf.Max(0, Face.x + Gap - minX)
+                : Vector2.down * Mathf.Max(0, maxY - (Face.y - Gap));
+        }
+    }
+
+    /// <summary>The hull's local berth lookup. No global player or selected harbour.</summary>
+    public sealed class BerthChart
+    {
+        private PlayerBerth[] _slots;
+        private PlayerBerth[] Slots => _slots ??= Resources.LoadAll<PlayerBerth>("PlayerBerths");
+
+        public PlayerBerth At(string region, Vector2 position)
+        {
+            if (string.IsNullOrEmpty(region)) return null;
+            foreach (var slot in Slots)
+                if (slot.RegionId == region && slot.Approach.Contains(position)) return slot;
+            return null;
+        }
+
+        public bool IntersectsDeck(string region, Transform boat, BoatHullDef hull)
+        {
+            if (string.IsNullOrEmpty(region) || hull == null) return false;
+            var outline = HullFootprint.FromBowDirection(boat.position, boat.up, hull.LengthMeters, HullPresence.HalfBeamOf(hull));
+            return IntersectsDeck(region, outline);
+        }
+
+        internal bool IntersectsDeck(string region, in HullFootprint outline)
+        {
+            // A hull exactly on the fender line can lose a few float ulps in world coordinates.
+            const float tolerance = 1e-4f;
+            foreach (var slot in Slots)
+            {
+                if (slot.RegionId != region || slot.Deck.width <= 0) continue;
+                if (slot.Working.width > 0)
+                {
+                    var reserved = HullFootprint.FromHeading(slot.Working.center, 90f,
+                        slot.Working.width, slot.Working.height * .5f);
+                    if (outline.SignedGapTo(reserved) < slot.Gap - tolerance) return true;
+                }
+                var deck = HullFootprint.FromHeading(slot.Deck.center, 90f, slot.Deck.width, slot.Deck.height * .5f);
+                if (outline.SignedGapTo(deck) < slot.Gap - tolerance) return true;
+            }
+            return false;
+        }
+
+        public bool FitAtMark(Transform boat, BoatHullDef hull, bool canDecline, string region)
+        {
+            var slot = At(region, boat.position);
+            if (hull == null) return true;
+            if (slot == null)
+            {
+                if (!canDecline || !IntersectsDeck(region, boat, hull)) return true;
+                PlayerBerth.Refuse();
+                return false;
+            }
+            // The approach also covers other safe moorings. Preserve their position and heading.
+            if (slot.Fits(hull) && !IntersectsDeck(region, boat, hull)) return true;
+            return slot.Place(boat, hull, canDecline);
+        }
+    }
+}

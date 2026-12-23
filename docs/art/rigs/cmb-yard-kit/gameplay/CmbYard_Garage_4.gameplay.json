@@ -1,0 +1,98 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Garage_4",
+ "kind": "cmbYard",
+ "name": "Lobster traps and a dory put up for the winter",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_garage_4",
+ "scene": "keyscene.cmb_village",
+ "at": [
+  -0.4,
+  -62.9
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_village, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Garage_4.png",
+  "w": 215,
+  "h": 72,
+  "pivotPx": [
+   83,
+   53
+  ],
+  "pivotUnity": [
+   0.386047,
+   0.263889
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 6.8,
+  "d": 1.65
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "trapStack",
+   "pts": [
+    [
+     -2.6,
+     -0.05
+    ],
+    [
+     0,
+     -0.05
+    ],
+    [
+     0,
+     0.65
+    ],
+    [
+     -2.6,
+     0.65
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "dory",
+   "pts": [
+    [
+     -0.2,
+     -1
+    ],
+    [
+     4.2,
+     -1
+    ],
+    [
+     4.2,
+     0.5
+    ],
+    [
+     -0.2,
+     0.5
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -1,
+  "pivotYOffsetUnits": -0.643,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

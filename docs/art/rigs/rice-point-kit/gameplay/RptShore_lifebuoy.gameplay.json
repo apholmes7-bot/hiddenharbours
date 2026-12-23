@@ -1,0 +1,78 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptShore 1.0 (Rice Point group C, 12-05)",
+ "key": "RptShore_lifebuoy",
+ "piece": "lifebuoy",
+ "kit": "RptShore (rice-point-kit)",
+ "name": "The trawler’s lifebuoy, faded, its name worn off",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_beached_trawler"
+ ],
+ "ids": [
+  "prop.rpt_wreck_lifebuoy"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptShore_lifebuoy.png",
+  "w": 26,
+  "h": 20,
+  "pivotPx": [
+   13,
+   11
+  ],
+  "pivotUnity": [
+   0.5,
+   0.45
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": null
+ },
+ "sizeM": {
+  "e": 0.75,
+  "n": 0.75,
+  "h": 0.12
+ },
+ "bounds": {
+  "e": [
+   -0.372,
+   0.372
+  ],
+  "n": [
+   -0.372,
+   0.372
+  ],
+  "z": [
+   0,
+   0.12
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": null,
+ "layer": "ground",
+ "walk": "none",
+ "mount": "ground",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": -0.372,
+  "pivotYOffsetUnits": -0.239,
+  "southBoundary": [],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}

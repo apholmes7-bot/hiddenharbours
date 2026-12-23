@@ -1,0 +1,106 @@
+{
+ "schema": "hidden-harbours/cmb-shore-piece@1",
+ "generatedBy": "cmb-shore-kit/bake.cjs, CmbShorePieces 1.0 (2026-12-05: Group D)",
+ "key": "CmbShore_BeachTowel_B",
+ "piece": "beachTowel",
+ "kind": "cmbBeachTowel",
+ "name": "A towel",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_north_beach"
+ ],
+ "ids": [
+  "prop.cmb_beach_towel_2",
+  "prop.cmb_beach_towel_4"
+ ],
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbShore_BeachTowel_B.png",
+  "w": 28,
+  "h": 39,
+  "pivotPx": [
+   14,
+   20
+  ],
+  "pivotUnity": [
+   0.5,
+   0.487179
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null,
+  "rowFacings": [
+   4
+  ],
+  "drawnAt": "the rows’ own facing"
+ },
+ "size": {
+  "w": 0.8,
+  "d": 1.8,
+  "h": 0.012,
+  "floor": 0
+ },
+ "bounds": {
+  "e": [
+   -0.4,
+   0.4
+  ],
+  "n": [
+   -0.9,
+   0.9
+  ],
+  "z": [
+   0.012,
+   0.012
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -0.4,
+  0.4,
+  -0.9,
+  0.9
+ ],
+ "layer": "floor",
+ "walk": "on",
+ "mount": "ground",
+ "colliders": [],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -0.9,
+  "pivotYOffsetUnits": -0.579,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "lie",
+   "verb": "lie",
+   "at": [
+    0,
+    0,
+    0.012
+   ],
+   "stand": [
+    0.75,
+    0
+   ],
+   "px": [
+    14,
+    19.706
+   ]
+  }
+ ],
+ "options": {
+  "c": "B"
+ },
+ "boards": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

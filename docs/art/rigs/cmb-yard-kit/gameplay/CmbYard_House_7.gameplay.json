@@ -1,0 +1,144 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_House_7",
+ "kind": "cmbYard",
+ "name": "The winter’s wood: a covered pile, the chopping block, the dog’s house",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_route_house_2",
+ "scene": "keyscene.cmb_route_91",
+ "at": [
+  -229,
+  -203.3
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_route_91, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_House_7.png",
+  "w": 181,
+  "h": 91,
+  "pivotPx": [
+   82,
+   67
+  ],
+  "pivotUnity": [
+   0.453039,
+   0.263736
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 4.93,
+  "d": 2.47
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "woodpile",
+   "pts": [
+    [
+     -1.4,
+     0.25
+    ],
+    [
+     2.45,
+     0.25
+    ],
+    [
+     2.45,
+     1.3
+    ],
+    [
+     -1.4,
+     1.3
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "stump",
+   "pts": [
+    [
+     0.28,
+     -1.17
+    ],
+    [
+     0.92,
+     -1.17
+    ],
+    [
+     0.92,
+     -0.53
+    ],
+    [
+     0.28,
+     -0.53
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "doghouse",
+   "pts": [
+    [
+     -2.47,
+     -1.1
+    ],
+    [
+     -1.23,
+     -1.1
+    ],
+    [
+     -1.23,
+     0.25
+    ],
+    [
+     -2.47,
+     0.25
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "milkCans",
+   "pts": [
+    [
+     1.58,
+     -1
+    ],
+    [
+     2.46,
+     -1
+    ],
+    [
+     2.46,
+     -0.4
+    ],
+    [
+     1.58,
+     -0.4
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -1.17,
+  "pivotYOffsetUnits": -0.752,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

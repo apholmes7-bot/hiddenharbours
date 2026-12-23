@@ -1,0 +1,121 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Huts",
+ "kind": "cmbYard",
+ "name": "Towels on the line, a bench to lace a shoe",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_beach_hut_1",
+ "scene": "keyscene.cmb_north_beach",
+ "at": [
+  32,
+  -260
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_north_beach, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Huts.png",
+  "w": 130,
+  "h": 90,
+  "pivotPx": [
+   73,
+   70
+  ],
+  "pivotUnity": [
+   0.561538,
+   0.222222
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 4.4,
+  "d": 2.05
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "clothesline",
+   "pts": [
+    [
+     -2.6,
+     -0.25
+    ],
+    [
+     1.8,
+     -0.25
+    ],
+    [
+     1.8,
+     1.05
+    ],
+    [
+     -2.6,
+     1.05
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bench",
+   "pts": [
+    [
+     -0.65,
+     -1
+    ],
+    [
+     1.05,
+     -1
+    ],
+    [
+     1.05,
+     -0.4
+    ],
+    [
+     -0.65,
+     -0.4
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bucket",
+   "pts": [
+    [
+     1.42,
+     -0.78
+    ],
+    [
+     1.78,
+     -0.78
+    ],
+    [
+     1.78,
+     -0.42
+    ],
+    [
+     1.42,
+     -0.42
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -1,
+  "pivotYOffsetUnits": -0.643,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

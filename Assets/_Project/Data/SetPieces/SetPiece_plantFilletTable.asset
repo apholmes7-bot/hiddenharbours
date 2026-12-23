@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_plantFilletTable
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.nmc_plant_fillet_table
+  DisplayName: Fillet table
+  RigKey: plantFilletTable
+  SceneId: 
+  BakedOptionsJson: '{"len":3,"stations":3}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -1.52, y: -0.6, z: 0}
+  BoundsMax: {x: 1.52, y: 0.6, z: 1.683}
+  Frames:
+  - Sprite: {fileID: 3558485143788222632, guid: b47a77418a98255489aa4038b783e798, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 105, y: 60}
+    NativePivot: {x: 52, y: 45}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 49, y: 42}
+  - Sprite: {fileID: -4095569250298900891, guid: b47a77418a98255489aa4038b783e798, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back
+    NativeSize: {x: 103, y: 100}
+    NativePivot: {x: 51, y: 67}
+    Crop: {x: 3, y: 4}
+    Pivot: {x: 48, y: 63}
+  - Sprite: {fileID: -4308303359970399044, guid: b47a77418a98255489aa4038b783e798, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 46, y: 109}
+    NativePivot: {x: 23, y: 75}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 19, y: 72}
+  - Sprite: {fileID: 6604725403166492040, guid: b47a77418a98255489aa4038b783e798, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face
+    NativeSize: {x: 103, y: 100}
+    NativePivot: {x: 51, y: 67}
+    Crop: {x: 3, y: 4}
+    Pivot: {x: 48, y: 63}
+  - Sprite: {fileID: 2771886479556512393, guid: b47a77418a98255489aa4038b783e798, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 105, y: 60}
+    NativePivot: {x: 52, y: 45}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 49, y: 42}
+  - Sprite: {fileID: -7578505913481105229, guid: b47a77418a98255489aa4038b783e798, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face
+    NativeSize: {x: 103, y: 100}
+    NativePivot: {x: 51, y: 67}
+    Crop: {x: 3, y: 4}
+    Pivot: {x: 48, y: 63}
+  - Sprite: {fileID: 3442846976481888101, guid: b47a77418a98255489aa4038b783e798, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 46, y: 109}
+    NativePivot: {x: 23, y: 75}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 19, y: 72}
+  - Sprite: {fileID: -981371705, guid: b47a77418a98255489aa4038b783e798, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back
+    NativeSize: {x: 103, y: 100}
+    NativePivot: {x: 51, y: 67}
+    Crop: {x: 3, y: 4}
+    Pivot: {x: 48, y: 63}
+  CellSize: {x: 98, y: 102}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: -1.55, y: -0.65}
+    - {x: 1.55, y: -0.65}
+    - {x: 1.55, y: 0.65}
+    - {x: -1.55, y: 0.65}
+  Anchors:
+  - Name: beltIn
+    Position: {x: -1.5, y: 0, z: 0.9}
+  - Name: beltOut
+    Position: {x: 1.5, y: 0, z: 0.9}
+  - Name: stationBack
+    Position: {x: -1, y: -0.9, z: 0}
+  - Name: stationFront
+    Position: {x: -1, y: 0.9, z: 0}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: "{\"schema\":\"hidden-harbours/nmc-set-piece@1\",\"generatedBy\":\"NmcFishPlant
+    1.1.0\",\"key\":\"plantFilletTable\",\"id\":\"prop.nmc_plant_fillet_table\",\"name\":\"Fillet
+    table\",\"defType\":\"SetPieceDef\",\"scene\":null,\"units\":\"metres, the piece\u2019s
+    own frame: +x right, +y the show face, +z up from its ground point (the pivot)\",\"bounds\":{\"x\":[-1.52,1.52],\"y\":[-0.6,0.6],\"z\":[0,1.683]},\"layer\":\"raised\",\"walk\":\"solid\",\"mount\":\"ground\",\"colliders\":[{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-1.55,-0.65],[1.55,-0.65],[1.55,0.65],[-1.55,0.65]]}],\"facings\":[{\"dir\":0,\"showFaces\":\"N\",\"bearingDeg\":0,\"cameraSees\":\"its
+    back\"},{\"dir\":1,\"showFaces\":\"NW\",\"bearingDeg\":315,\"cameraSees\":\"its
+    back\"},{\"dir\":2,\"showFaces\":\"W\",\"bearingDeg\":270,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":3,\"showFaces\":\"SW\",\"bearingDeg\":225,\"cameraSees\":\"the
+    show face\"},{\"dir\":4,\"showFaces\":\"S\",\"bearingDeg\":180,\"cameraSees\":\"the
+    show face\"},{\"dir\":5,\"showFaces\":\"SE\",\"bearingDeg\":135,\"cameraSees\":\"the
+    show face\"},{\"dir\":6,\"showFaces\":\"E\",\"bearingDeg\":90,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":7,\"showFaces\":\"NE\",\"bearingDeg\":45,\"cameraSees\":\"its
+    back\"}],\"cells\":[{\"dir\":0,\"w\":105,\"h\":60,\"pivot\":[52,45]},{\"dir\":1,\"w\":103,\"h\":100,\"pivot\":[51,67]},{\"dir\":2,\"w\":46,\"h\":109,\"pivot\":[23,75]},{\"dir\":3,\"w\":103,\"h\":100,\"pivot\":[51,67]},{\"dir\":4,\"w\":105,\"h\":60,\"pivot\":[52,45]},{\"dir\":5,\"w\":103,\"h\":100,\"pivot\":[51,67]},{\"dir\":6,\"w\":46,\"h\":109,\"pivot\":[23,75]},{\"dir\":7,\"w\":103,\"h\":100,\"pivot\":[51,67]}],\"anchors\":{\"stationFront\":[-1,0.9,0],\"stationBack\":[-1,-0.9,0],\"beltIn\":[-1.5,0,0.9],\"beltOut\":[1.5,0,0.9],\"px\":{\"stationFront\":[84,63.5],\"stationBack\":[84,26.5],\"beltIn\":[100,22.9],\"beltOut\":[4,22.9]}},\"options\":{\"len\":3,\"stations\":3},\"light\":null,\"notes\":\"Workers
+    stand both long sides; the belt runs west to east (local -x to +x) toward packing.
+    Keep the brief\u2019s 1.5 m aisle clear along each side.\",\"bake\":{\"facings\":[0,1,2,3,4,5,6,7]}}"
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}
