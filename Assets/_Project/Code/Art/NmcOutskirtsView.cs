@@ -64,6 +64,7 @@ namespace HiddenHarbours.Art
                     fitting.transform.localPosition = f.Lens - new Vector2(0, lift);
                     var l = fitting.AddComponent<SceneLight>();
                     l.Shape = SceneLight.LightShape.Radial;
+                    l.CastsShadows = false;
                     l.LampHeightMeters = f.Height;
                     l.BloomLiftMetres = lift;
                     l.Range = LightPresets.BloomForFitting(f.Width);

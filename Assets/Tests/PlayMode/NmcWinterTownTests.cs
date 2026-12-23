@@ -93,6 +93,46 @@ namespace HiddenHarbours.Tests.PlayMode
             stage = null;
         }
 
+        [UnityTest]
+        public IEnumerator PoolAndLaundryFollowTheSeasonWithoutReloading()
+        {
+            Assert.AreNotEqual(Path.GetFullPath(SaveStore.DefaultPath), Path.GetFullPath(SaveStore.ActivePath));
+            original = RoadFloorStreamer.ReadBytes;
+            stage = new WharfNightStage("NineMileCreek", "pool", Height);
+            yield return stage.Load();
+            var view = GameObject.Find("NmcOutskirts").GetComponent<NmcOutskirtsView>();
+            var pool = System.Array.Find(view.Faces, f => f.Closed);
+            Assert.NotNull(pool);
+            Assert.AreEqual(8, System.Array.FindAll(view.Faces, f => f.Roof && f.Roof.name.StartsWith("roof_")).Length);
+            var water = pool.Surface.transform.Find("Decal " + pool.Water[0].name).GetComponent<SpriteRenderer>();
+            var clock = GameServices.Clock;
+            clock.TimeScale = 0;
+            double noon = PlateCalendar.SecondsAt(GameServices.Config, Season.HighSummer, 16, 12);
+            IEnumerator Seek(double at)
+            {
+                clock.SeekTo(at);
+                FoliageSnowBridge.PublishFromClock();
+                for (int i = 0; i < 5; i++) yield return null;
+            }
+            var ripples = new System.Collections.Generic.HashSet<Sprite>();
+            for (int i = 0; i < 4; i++)
+            {
+                yield return Seek(noon + (i + .25) * pool.RippleSeconds);
+                Assert.IsTrue(water.enabled);
+                ripples.Add(water.sprite);
+            }
+            Assert.AreEqual(4, ripples.Count);
+            yield return Seek(PlateCalendar.SecondsAt(GameServices.Config, Season.HardWinter, 16, 12));
+            Assert.AreSame(pool.Closed, pool.Surface.sprite);
+            Assert.IsFalse(water.enabled);
+            Assert.IsFalse(view.Bare[0].activeSelf);
+            Assert.IsTrue(view.Winter[0].activeSelf);
+            yield return Seek(noon);
+            Assert.AreNotSame(pool.Closed, pool.Surface.sprite);
+            Assert.IsTrue(view.Bare[0].activeSelf);
+            Assert.IsFalse(view.Winter[0].activeSelf);
+        }
+
         [UnityTest, Timeout(900000)]
         public IEnumerator Survey()
         {
@@ -202,6 +242,18 @@ namespace HiddenHarbours.Tests.PlayMode
                         Debug.Log($"Survey ms {view.name} {watch.Elapsed.TotalMilliseconds / 120:F3}");
                     }
                     Save(view.name + "-" + period.Item1);
+                    if (outskirts && view.name == "plant" && period.Item1 == "summer")
+                    {
+                        // Isolate the projected shadow fix from the new court surfaces.
+                        var layer = GameObject.Find("NmcOutskirts");
+                        if (layer)
+                        {
+                            layer.SetActive(false);
+                            for (int i = 0; i < 5; i++) yield return null;
+                            Save("plant-bare");
+                            layer.SetActive(true);
+                        }
+                    }
                     if (period.Item2 == Season.HighSummer && reference && view.name != "bluff" && view.name != "sandstone")
                     {
                         // Compare actual terrain pixels with the base revision at the same
