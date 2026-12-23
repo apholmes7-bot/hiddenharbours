@@ -25,8 +25,25 @@ namespace HiddenHarbours.Tests.PlayMode
             if (string.IsNullOrEmpty(dir)) Assert.Ignore("Set HH_VILLAGE_SURVEY to a capture directory.");
             RequireAGraphicsDevice();
             Directory.CreateDirectory(dir);
-            yield return LoadRegion(region);
-            EnsureTheFollow();
+            if (region == StPeters)
+            {
+                yield return LoadRegion(region);
+                EnsureTheFollow();
+            }
+            else
+            {
+                // The mainland development scenes boot their own camera, as in ShoreSurvey.
+                Assert.IsNotEmpty(System.Environment.GetEnvironmentVariable("HH_TEST_RUN_SAVE"));
+                _introOnEntry = GameServices.OpeningCinematicRunning;
+                _loadedAny = true;
+                LogAssert.ignoreFailingMessages = true;
+                yield return SceneSettle.Load(region, UnityEngine.SceneManagement.LoadSceneMode.Single);
+                for (int i = 0; i < 12; i++) yield return null;
+                _cam = Camera.main;
+                Assert.NotNull(_cam);
+                _follow = _cam.GetComponent<HiddenHarbours.App.CameraFollow>();
+                Assert.NotNull(_follow);
+            }
             HoldTheMood();
             var field = UnityEngine.Object.FindAnyObjectByType<PlantField>();
             var pixel = _cam.GetComponents<Behaviour>().FirstOrDefault(b => b.GetType().Name == "PixelPerfectCamera");
