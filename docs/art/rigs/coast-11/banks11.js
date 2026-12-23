@@ -100,7 +100,9 @@
     }
     }
     for (let y = 0; y < H + 2; y++) for (const k of [0, 1]) { const e = RD(at(y, k)), v = clamp(1 - y / H, 0, 1), t = RD(5 + 7 * Math.min(1, v * 2.2)) + RD((hash2(FL(y / 6), k, s + 8) - .5) * 3); for (let q = 0; q < t; q++) { const x = k ? e - 2 + q : e + 1 - q; rgb(x, TOP + y, soil[k ? (q < 2 ? 1 : q > t - 4 ? 4 : 3) : q < 3 ? 0 : 1], k ? -.4 : .4, 0); } }
-    for (const k of [0, 1]) fringe((x, y, c) => rgb(x, TOP + y, c, -.05, -.34), (y) => RD(at(clamp(y, 0, H), k)) + (k ? 6 : -6), -8, RD(H * .72), k ? -1 : 1, G, s + 90 + k);
+    /* grass comes over the cheeks at the top and again in a clump or two, with bare soil between: a roll all the way down reads as a post */
+    for (const k of [0, 1]) { const g = k ? G : [G[0], G[1], G[2], G[3], G[4]].map((c, i, a) => a[Math.min(4, i + (i < 4 && i ? 1 : 0))]), run = (a, b, q) => fringe((x, y, c) => rgb(x, TOP + y, c, -.05, -.34), (y) => RD(at(clamp(y, 0, H), k)) + (k ? 6 : -6), RD(a), RD(b), k ? -1 : 1, g, s + 90 + k + q * 7);
+      run(-7, 6 + H * (.1 + .1 * r(k, 31)), 0); for (let i = 1; i < 2 + H / 60; i++) { const y = H * (.18 + .3 * i + .16 * r(k * 5 + i, 32)); if (y < H * .85) run(y, y + 9 + 9 * r(k * 5 + i, 33), i); } }
   }
 
   let last = {};
@@ -119,9 +121,12 @@
        -> {pieces: [{form, skin, variant, mirror, x, y, ground, join}], brow: [[x, y] ...], foot: [[x, y] ...]}        metres, y up the screen
 
      brow(x) is the front-most edge of the high ground in that column, floor(x, y) the ground's height there (under `sea` it counts as `sea`: the
-     foot stands in the water). The edge is never cut back: where it runs up the screen more steeply than `steep`, the pieces stand out in front of it.
+     foot stands in the water). high is the height of the ground on top, a number or high(x).
+     drop(x): the height of the face, where a long slope below it would make the measured drop too tall. The edge is never cut back: where it runs up the screen more steeply than `steep`, the pieces stand out in front of it. lengths: the runs' lengths
+     in pixels, in turn, for a small point that should come down in more and smaller steps.
      joinLeft, joinRight: a wall goes on from that end, drawn so many metres high; the pieces grow to that height over the last `blend`
-     metres. openLeft, openRight: the high ground ends there. A cut is a path, or with brook: true a brook. A drop under `least`, or one
+     metres. openLeft, openRight: the high ground ends there. A cut is a path, or with brook: true a brook;
+     front: true keeps it level with the bank beside it where the ground's own edge is notched there. A drop under `least`, or one
      that falls less than `gentle` metres in a metre, gets no piece: that is a slope, and a way up.
      In the answer `brow` is where the grass must now reach and `foot` where the drop ends; between them nobody walks. A piece with
      ground: true lies on the ground, under people. One with join: true is a piece of joins11.js */
@@ -131,17 +136,17 @@
     for (let i = 0; i < N; i++) { const y = o.brow((X0 + i + .5) / 32); b[i] = y == null ? -1e6 : -y * 32; } const own = b.slice();
     for (let i = 1; i < N; i++) b[i] = Math.max(b[i], b[i - 1] - o.steep); for (let i = N - 2; i >= 0; i--) b[i] = Math.max(b[i], b[i + 1] - o.steep);
     /* runs, each a length its pieces can fill: narrow where the edge climbs the screen, wide where it lies across. A cut is a run of its own */
-    const runs = []; for (let i = 0, q = 0; i < N; q++) { const c = cutAt(i); let l = 1; if (c) while (i + l < N && cutAt(i + l) === c) l++; else { const sl = Math.abs(b[Math.min(N - 1, i + 40)] - b[i]) / 40, z = h01(q, 1); l = sl > .95 ? 46 : sl > .40 ? (z < .5 ? 46 : 68) : 88 + FL(z * 60); for (let k = 1; k < l + 46 && i + k <= N; k++) if (i + k === N || cutAt(i + k)) { l = k; break; } }
-      runs.push({ i, l, c, b: (c && b[i + (l >> 1)] - own[i + (l >> 1)] < 48 ? own : b)[i + (l >> 1)] + (c ? 0 : (h01(q, 2) - .5) * 6) }); i += l; }
+    const runs = []; for (let i = 0, q = 0; i < N; q++) { const c = cutAt(i); let l = 1; if (c) while (i + l < N && cutAt(i + l) === c) l++; else { const sl = Math.abs(b[Math.min(N - 1, i + 40)] - b[i]) / 40, z = h01(q, 1); l = o.lengths ? o.lengths[q % o.lengths.length] : sl > .95 ? 46 : sl > .40 ? (z < .5 ? 46 : 68) : 88 + FL(z * 60); for (let k = 1; k < l + 46 && i + k <= N; k++) if (i + k === N || cutAt(i + k)) { l = k; break; } }
+      runs.push({ i, l, c, b: (c && c.front ? Math.max(b[Math.max(0, i - 40)], b[Math.min(N - 1, i + l + 40)]) : (c && b[i + (l >> 1)] - own[i + (l >> 1)] < 48 ? own : b)[i + (l >> 1)]) + (c ? 0 : (h01(q, 2) - .5) * 6) }); i += l; }
     const at = (x, y) => Math.max(o.sea, o.floor(x, y)), ease = (u) => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
-    for (const r of runs) { const x = r.x = (X0 + r.i + r.l / 2) / 32, y = -r.b / 32; let lo = at(x, y), run = 0; for (let k = 1; k <= 12; k++) { const v = Math.min(...[-1.2, 0, 1.2].map(u => at(x + u * Math.min(1, k / 4), y - k * .5))); if (v < lo - .07) { lo = v; run = k * .5; } else break; } r.d = o.high - lo; r.run = run; }
-    { const d = runs.map(r => r.d); for (let t = 0; t < 2; t++) { const c = d.slice(); c.forEach((_, k) => { const a = c.slice(Math.max(0, k - 2), k + 3); d[k] = a.reduce((p, q) => p + q, 0) / a.length; }); } runs.forEach((r, k) => { r.d = d[k]; }); }
+    for (const r of runs) { const x = r.x = (X0 + r.i + r.l / 2) / 32, y = -r.b / 32; let lo = at(x, y), run = 0; for (let k = 1; k <= 12; k++) { const v = Math.min(...[-1.2, 0, 1.2].map(u => at(x + u * Math.min(1, k / 4), y - k * .5))); if (v < lo - .07) { lo = v; run = k * .5; } else break; } r.d = (typeof o.high === 'function' ? o.high(x) : o.high) - lo; r.run = run; }
+    if (o.drop) for (const r of runs) r.d = o.drop(r.x); else { const d = runs.map(r => r.d); for (let t = 0; t < 2; t++) { const c = d.slice(); c.forEach((_, k) => { const a = c.slice(Math.max(0, k - 2), k + 3); d[k] = a.reduce((p, q) => p + q, 0) / a.length; }); } runs.forEach((r, k) => { r.d = d[k]; }); }
     for (const r of runs) r.on = r.d >= o.least && (r.d > 4 || r.d >= r.run * o.gentle); runs.forEach((r, k) => { const L = runs[k - 1], R = runs[k + 1]; if (!r.on && r.l < 80 && L && R && L.on && R.on) r.on = true; if (!r.c && r.l < 24) r.on = false; });      /* a slope too narrow to be a way up is bank */
     let last = null; for (const r of runs) {
       r.skin = r.c && !r.c.brook ? 'soil' : o.skin(r.x); if (r.c && r.c.brook && r.skin === 'soil') r.skin = 'red'; let tall = r.d + .3 * 32 / PXM;
       for (const [j, e] of [[o.joinLeft, o.x0], [o.joinRight, o.x1]]) if (j) tall += (j - tall) * ease(1 - Math.abs(r.x - e) / o.blend);
       const ds = (f) => Math.abs(FORMS[f].metres - tall); r.form = kind(r.c ? (r.c.brook ? 2 : 1) : 0).filter(f => FORMS[f].skins.includes(r.skin)).reduce((p, q) => ds(q) < ds(p) ? q : p);
-      r.y = RD(r.b + tall * PXM); if (last != null && Math.abs(r.y - last) < 9) r.y = last; last = r.y; r.top = r.y - FORMS[r.form].px;          /* the foot holds a level, then steps */
+      r.y = RD(r.b + tall * PXM); if (last != null && Math.abs(r.y - last) < 9 && Math.abs(last - FORMS[r.form].px - r.b) < 18) r.y = last; last = r.y; r.top = r.y - FORMS[r.form].px;          /* the foot holds a level, then steps */
     }
     const was = ['', ''], pieces = [], put = (r, variant, m, x, dy) => pieces.push({ form: r.form, skin: r.skin, variant, mirror: !!m, x: (X0 + x) / 32, y: -(r.y + dy) / 32, ground: !!r.c });
     runs.forEach((r, k) => { if (!r.on) return; const L = runs[k - 1], R = runs[k + 1], z = h01(k, 7); if (r.c) return put(r, (r.l > 74 ? 2 : 0) + (z < .5), false, r.i + r.l / 2, 0);

@@ -4,7 +4,8 @@ Art source: [`docs/art/rigs/coast-11/`](rigs/coast-11/README.md). Nothing here i
 this was made without an engine or a GPU. The checks are Node checks and the light on the sheets is a port of the cliff relight.
 
 Look first at `rigs/coast-11/review/shore-scene.png` (a 9 m headland) and `bank-scene.png` (a 2 to 3 m bank): today on the left, this on the
-right, the same plan. Then `low-to-high.png`: four places on St Peters where a beach meets a cliff, drawn from the island's own data.
+right, the same plan. Then `low-to-high.png`: six places on St Peters where low ground
+meets a cliff, drawn from the island's own data, and `light-head.png`: the 11 m head under the lighthouse.
 
 `node docs/art/rigs/coast-11/bakeCoast11.js <outDir>` writes every picture named below, a `manifest.json` with sizes and hashes,
 and three ready-made painter scripts.
@@ -104,7 +105,7 @@ pieces, and they move if `Seed`, `RunMetres` or `VariantShare` is changed. Below
 
 **What was wrong.** Between a beach and a clifftop the ground rises 3 to 7 m, and most of that rise has no face. A soft brown strip lies along it, the
 walls beside it are cut from the foot and faded out, and nothing says how high it is. Measured on St Peters: about 75 m of the main beach, both sides of
-the brook mouth, the west point and the north-east cove.
+the brook mouth, the west point, the north-east cove, and all of the light's head, which is 11 m high with no wall.
 
 **What is drawn.** Every drop gets a face at the walls' own scale (24.5 px a metre), foot on the floor. All pieces are cut out of the same faces as the
 walls, so the beds run on.
@@ -119,12 +120,30 @@ walls, so the beds run on.
 Sheets are 8 columns and 3 rows (dry, wet, awash), foot point at the bottom centre. A and B have plain ends. C and D are open on the left. The second four
 are drawn mirrored and lit for it, open on the right. **Never flip a piece.** `Banks.json` gives cell, foot point, brow row, width and open side.
 
-**Where they stand: `rigs/coast-11/StPetersBanks.json`**, made by `places11.js` from the height map, the ground weights and the walls in `StPeters.unity`.
-59 pieces in five stretches, in metres. A check fails if the island has changed and the list has not. For each stretch:
+**Where they stand: `rigs/coast-11/StPetersBanks.json`**, made by `places11.js` from the height map, the ground weights, the walls in `StPeters.unity` and the
+island plan's brooks and head. 81 pieces in eight stretches, in metres. A check fails if the island has changed and the list has not. For each stretch:
 
 - `pieces`: form, skin, variant, mirror, foot point. `join: true` is a rockfall from `joins/`, at a change of stone. `ground: true` lies under people.
 - `brow` and `foot`: the edge on top and the line on the floor.
 - `wallStops`: where the wall beside it has to end.
+
+And for the island: `walls` (two new walls), `stands` (a join piece on a wall), `repaint` (ground, half width, line, in order) and `inTheWay` (what stands today where a
+new face is drawn over it).
+
+**The brook mouth.** The Gap Brook drops from 4.9 to 0.3 m while it drifts 6 m to the right, so one tall ledge never sat on it. It now falls twice, with a grass shelf
+at 2.9 m between: `Brook2` and `Brook4`, each within 0.4 m of the brook's own line. The path goes down beside it in two flights, `Steps2` and `Steps4`. `repaint` moves the last few
+metres of bed and path to match. In the game that is `Stream_GapBrook` (points and bed from (161.1, -48.1) down) and `Path_EastGapPath`, with the bed kept level on the shelf. The falling
+water itself is not drawn here.
+
+**The light's head** (x 169 to 218). The island plan has its outline at +11 m (`Form_NeHead.asset`) and says its face is still to come. `walls` has that face: 42 m of brow, 170
+stations a quarter metre apart, right to left, each `brow x, y, toe x, y, drop`, in the order and sense of `CliffWallDef`. Red-brown. The neck beside it is nine bank pieces and a
+rockfall: 2 m high at the west, where the neck is a ramp people walk up, and growing to the wall's own height. Pieces were not used for the head itself: a wall is what the game already knows how to build, block and wet.
+**An 11 m face covers 8.4 m of the shore below it, as every wall on the island does.** That hides six of the fourteen rock pools (01 to 06), five of the six beach finds (`prop.stp_ne_find_0`,
+`_1`, `_3`, `_4`, `_5`), a rock and a kelp plant. They need new places before the wall goes in. **Not decided.** The lean: the finds go to the open beach just south (x 190 to 197, y 28 to
+33), and those six pools are dropped, leaving the eight round the north and east.
+
+**The slit at (124, -61).** `walls` has the 0.9 m piece that joins the two runs, from the last station of one to the first of the other, so they become one wall. `stands` puts a tan `Gully9`
+over the corner, its top under the grass strip.
 
 **What the game has to do.** Read in the code, not run:
 
@@ -140,14 +159,13 @@ are drawn mirrored and lit for it, open on the right. **Never flip a piece.** `B
 5. **Sort by the foot point**, as the rocks do: someone on the beach is in front, someone on top is behind. `ground` pieces go under everybody.
 6. **Import like the join pieces** (section 1), with the new names and a stones list that has `soil` in it.
 
-**Memory.** The 59 pieces are 40 different cells, 16.6 MB as RGBA32 with four maps, if only those are packed. As whole sheets they are 150.0 MB, or 50.0 MB with
-the dry row alone. **Pack the used cells.** Everything in the bake is 281.3 MB and should never be loaded together.
+**Memory.** The pieces are 56 different cells, 23.1 MB as RGBA32 with four maps, if only those are packed. As whole sheets they are 179.9 MB, or 60.0 MB with
+the dry row alone. **Pack the used cells.** Everything in the bake is 281.3 MB and should never be loaded together. The two new walls use the red-brown and tan faces that are loaded anyway.
 
 **Not solved by these pieces:**
 
-- **The north-east headland** (x 157 to 218, y 36 to 67) is 11 m high and has **no wall at all**. That is a job for real walls, from the game's own wall builder.
-- **Two walls meet with a slit** near (124, -61). Closing it means moving a wall's end point.
-- **The brook mouth.** The brook runs slantwise and the ledge is square to the camera, so the mud comes out beside the ledge's foot. Repaint the brook to fall over it.
+- **The west point** has room for three steps only, so they are big ones.
+- **The hidden side of the head** (north and west) has no face, which is right from this camera, and no other sign of its height.
 - Other islands and the mainland were not looked at. `bankLine` in `banks11.js` picks the pieces for any edge, given its brow, its floor and its crossings.
 
 ## 4. Live effects that would put the stripes back
@@ -187,7 +205,7 @@ As RGBA32 with no compression, 1 MB = 1,048,576 bytes.
 | ten grounds, three steps, four maps | 30.00 MB | 30.00 MB |
 | ten rock forms, two stones, three dressings, four maps | 72.77 MB | 72.77 MB |
 | **join pieces, all new** | **143.9 MB** | nothing |
-| **bank pieces, all new** | **16.6 MB** for St Peters, packed (281.3 MB for every one) | nothing |
+| **bank pieces, all new** | **23.1 MB** for St Peters, packed (281.3 MB for every one) | nothing |
 
 For the bank pieces see section 3. The join pieces are the larger new cost, and it is large if everything is loaded at once. Biggest: `RunEnd` 20.8, `Buttress9` 20.5, `Slump` 19.2, `Gully9` 15.5.
 **Decided: a region loads only the sheets it uses.** If that is still too much: drop the wet and awash rows for pieces that stand above the tide
@@ -211,6 +229,8 @@ that these ten need changed, so bring these grounds in after it.
 ## 9. Not checked, or still open
 
 - Nothing has been seen in the game: scale, live effects, sorting of the pieces against the player, walking against the banks, or frame time.
+- Open for the director: what happens to the pools and beach finds that the light's head would hide (section 3).
+- The new brook line at the Gap Brook moves points that `StPetersBrookRunOutTests` pins. Those tests change with it, or the line stays and the ledges move.
 - A bare 24 m run shows its 12 m repeat to someone looking for it.
 - `TurfLip_Ledge` is redrawn, but St Peters does not use it (`ShearedTurfLip` is empty there).
 - Rocks: the kit's shapes had pinholes that its grain hid. They are filled. No rock reaches further than before, so colliders need no change.

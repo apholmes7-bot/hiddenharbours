@@ -1,12 +1,13 @@
 /* coast-11: REAL PLACES on St Peters, redrawn from the island's own data, today beside new, and the list of bank pieces for the island.
 
-     node places11.js            writes StPetersBanks.json (what stands where, for the game to place) and review/low-to-high.png
+     node places11.js            writes StPetersBanks.json (what stands where, for the game to place), review/low-to-high.png and review/light-head.png
      node places11.js --list     only the list, to the screen
 
    Read from main: the height map, the six ground weights and the walls in StPeters.unity. Drawn the way the game draws them, as far as a still picture can:
    grounds by the strongest weight, a wall's foot at toe.y - drop x 0.766, the wall cut and faded at an open end, the soft strip down a bank without
    a wall, the hanging grass on a bank that faces the screen. It is a picture for judging, not the game: no live light, shadow, wet foot or foam.
-   BANKS below is the one hand-made part: which stretches of edge get pieces, and where paths and brooks cross them. */
+   BANKS below is the hand-made part: which stretches of edge get pieces, and where paths and brooks cross them. After it come WALLS, the walls the
+   island does not have yet, and REPAINT, the ground that has to follow. */
 'use strict';
 const fs = require('fs'), path = require('path');
 const PNG = require('./png11.js'), C = require('./coastRig11.js'), T = require('./today11.js'), L = require('./light11.js'), SC = require('./scene11.js');
@@ -21,8 +22,9 @@ const at = (x, y, f) => { const c = (x + 380) * 2 - .5, r = (260 - y) * 2 - .5, 
 const height = (x, y) => at(x, y, i => HM[i]);
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 /* the walls, joined into runs. One station: brow, toe, drop, name, keep (how much of the wall the game leaves near an open end) */
+const SRC = fs.readFileSync(path.join(D, 'Scenes/StPeters.unity'), 'utf8').split('\n--- ');
 const RUNS = (() => {
-  const src = fs.readFileSync(path.join(D, 'Scenes/StPeters.unity'), 'utf8').split('\n--- '), names = {}, W = [];
+  const src = SRC, names = {}, W = [];
   for (const d of src) { const m = /^!u!1 &(\d+)/.exec(d); if (m) names[m[1]] = (/m_Name: (.*)/.exec(d) || [])[1]; }
   for (const d of src) { if (!d.includes('\n  _browPlan:')) continue; const pts = (k) => { const m = new RegExp('\\n  ' + k + ':[^\\n]*\\n((?:  - .*\\n)+)').exec(d); return m ? m[1].trim().split('\n').map(l => (l.replace(/^\s*- /, '').match(/-?\d+\.?\d*(?:e-?\d+)?/g) || []).map(Number)) : []; };
     const b = pts('_browPlan'), t = pts('_toePlan'), h = pts('_dropMetres'); if (b.length > 1) W.push(b.map((v, i) => ({ b: v, t: t[i], d: h[i][0], name: names[(/m_GameObject: \{fileID: (\d+)/.exec(d) || [])[1]] || '' }))); }
@@ -36,15 +38,51 @@ const RUNS = (() => {
    from, to: metres along x. look: the rows of y searched for the front-most edge. stop: the wall that meets this stretch ends here instead (a box; stations inside
    it go), because its last metres are the part the game cuts and fades today, and the pieces take their place */
 const BANKS = {
-  'main beach': { from: -5.2, to: 69.6, look: [-85, -40], skin: (x) => x < 5 ? 'red' : x < 61 ? 'soil' : 'tan', cuts: [{ x: 11.2, half: .97 }, { x: 15.6, half: 1.31, brook: true }], joinLeft: 9.5, joinRight: 10.4, stop: [[-4.7, 4, -70, -45], [60, 69.3, -90, -60]] },
-  'brook mouth, west side': { from: 153.4, to: 164.8, lead: 4.7, look: [-60, -40], skin: () => 'red', cuts: [{ x: 163.8, half: .97, brook: true }], joinLeft: 7.5, stop: [[154, 163, -60, -45]] },
-  'brook mouth, east side': { from: 165.2, to: 168.6, look: [-60, -30], skin: () => 'tan', openLeft: true, joinRight: 7, stop: [[163, 168.2, -60, -39]] },
-  'west point': { from: -49.6, to: -43.4, look: [-32, -14], skin: () => 'red', openLeft: true, joinRight: 8.8, blend: 4, stop: [[-50, -43.5, -24, -10]] },
+  'main beach': { from: -5.2, to: 69.6, look: [-85, -40], skin: (x) => x < 5 ? 'red' : x < 61 ? 'soil' : 'tan', cuts: [{ x: 11.2, half: .97 }, { x: 14.9, half: .97, brook: true, front: true }], joinLeft: 9.5, joinRight: 10.4, stop: [[-4.7, 4, -70, -45], [60, 69.3, -90, -60]] },
+  /* the brook comes down in two falls on its own line, with a shelf between them at 2.9 m: one tall ledge cannot follow a brook that drifts 6 m sideways as it drops */
+  'brook mouth, west side': { from: 153.4, to: 160.6, lead: 4.7, look: [-60, -40], skin: () => 'red', joinLeft: 7.5, openRight: true, stop: [[154, 163, -60, -45]] },
+  'brook mouth, upper fall': { from: 160.3, to: 165.2, lead: 4.2, look: [-60, -40], brow: () => -48.4, high: 4.95, floor: () => 2.9, skin: () => 'red', cuts: [{ x: 161.6, half: .97, brook: true }, { x: 164.1, half: .97 }], openRight: true },
+  'brook mouth, lower fall': { from: 160.3, to: 168.57, lead: 2.2, look: [-60, -40], brow: (x) => x < 164.6 ? -51.4 : -51.1, high: 2.9, skin: () => 'red', cuts: [{ x: 163.7, half: .97, brook: true }, { x: 167.6, half: .97 }], openRight: true, least: 1, gentle: 0 },
+  'brook mouth, east side': { from: 165, to: 168.6, look: [-60, -30], skin: () => 'tan', openLeft: true, joinRight: 7, stop: [[163, 168.2, -60, -39]] },
+  'west point': { from: -50.2, to: -42.9, look: [-32, -14], lengths: [68, 40, 46, 80], skin: () => 'red', openLeft: true, joinRight: 8.8, blend: 3, stop: [[-50, -42.75, -24.4, -10]] },
   'north-east cove': { from: 186.4, to: 191.8, look: [0, 14], skin: () => 'red', openLeft: true, openRight: true },
 };
-const browOf = (q) => (x) => { for (let y = q.look[0]; y < q.look[1]; y += 1 / 32) if (height(x, y) >= (q.lead || LEAD)) return y; return null; };
-const LINES = Object.fromEntries(Object.entries(BANKS).map(([k, q]) => [k, C.bankLine(Object.assign({ x0: q.from, x1: q.to, brow: browOf(q), floor: height }, q))]));
+BANKS["the light's head, neck"] = (() => { const top = (x) => { const k = [[166, 6.6], [168, 7.2], [172, 8.8], [176, 10.6], [179, 11], [999, 11]]; let i = 1; while (k[i][0] < x) i++; const [a, b] = [k[i - 1], k[i]]; return a[1] + (b[1] - a[1]) * clamp((x - a[0]) / (b[0] - a[0]), 0, 1); }; /* the steep part only: it starts at nothing where the neck is a ramp and grows to the head's own height */
+  const drop = (x) => { const k = [[168, 1.4], [170, 2.2], [172, 3.9], [174, 5.2], [176, 6.7], [180, 7.5], [184, 8]]; let i = 1; while (i < k.length - 1 && k[i][0] < x) i++; const [a, b] = [k[i - 1], k[i]]; return a[1] + (b[1] - a[1]) * clamp((x - a[0]) / (b[0] - a[0]), 0, 1); };
+  return { from: 168.6, to: 183.6, look: [30, 46], drop, lengths: [58, 52, 60, 56, 66, 88, 100], brow: (x) => { for (let y = 36.5; y < 46; y += 1 / 32) if (height(x, y) >= top(x) - .8) return y; return null; }, high: top, lead: 5.6, skin: (x) => x < 175 ? 'soil' : 'red', joinRight: 10, blend: 4 }; })();
+const browOf = (q) => q.brow || ((x) => { for (let y = q.look[0]; y < q.look[1]; y += 1 / 32) if (height(x, y) >= (q.lead || LEAD)) return y; return null; });
+const LINES = Object.fromEntries(Object.entries(BANKS).map(([k, q]) => [k, C.bankLine(Object.assign({ x0: q.from, x1: q.to, floor: height }, q, { brow: browOf(q) }))]));
 const stopped = (p) => Object.values(BANKS).some(q => (q.stop || []).some(s => p[0] > s[0] && p[0] < s[1] && p[1] > s[2] && p[1] < s[3]));
+
+/* ------------------------------------------------------------------------------- walls that are not there yet
+   In the walls' own form: a station every quarter metre of brow, right to left, land on the right hand. brow and toe in plan, drop in metres.
+     the light's head     the brow is the island plan's own (Form_NeHead.asset, "its face is still to come"), from its east end to the neck
+     the slit             one short piece from the last station of one run to the first of the next */
+const WALLS = (() => {
+  const src = fs.readFileSync(path.join(D, 'Data/Terrain/StPetersPlan/Form_NeHead.asset'), 'utf8'), P = [...src.slice(src.indexOf('  Brow:'), src.indexOf('  TopInset:')).matchAll(/x: ([-\d.]+), y: ([-\d.]+)/g)].map(m => [+m[1], +m[2]]), TOPZ = +/\n  Top: ([\d.]+)/.exec(src)[1];
+  const line = P.slice(0, P.reduce((k, p, i) => p[0] > P[k][0] ? i : k, 0) + 1), L = [0]; for (let i = 1; i < line.length; i++) L.push(L[i - 1] + dist(line[i], line[i - 1])); const on = (s) => { let i = 1; while (i < line.length - 1 && L[i] < s) i++; const u = (s - L[i - 1]) / (L[i] - L[i - 1]); return [0, 1].map(k => line[i - 1][k] + (line[i][k] - line[i - 1][k]) * u); };
+  const head = []; for (let s = L[L.length - 1]; s >= 0; s -= .25) { const b = on(s); if (b[0] < 183.2) break; const p = on(Math.max(0, s - 1.5)), q = on(Math.min(L[L.length - 1], s + 1.5)), l = dist(p, q), n = [(q[1] - p[1]) / l, -(q[0] - p[0]) / l]; let o = .8; while (o < 2.4 && height(b[0] + n[0] * o, b[1] + n[1] * o) > 1.5) o += .1; const t = [b[0] + n[0] * o, b[1] + n[1] * o], z = Math.max(-1, height(t[0] + n[0] * .4, t[1] + n[1] * .4)); head.push({ b, t, n, d: TOPZ - z, keep: 1 }); }
+  for (let k = 0; k < 3; k++) { const c = head.map(q => [q.d, ...q.t]); head.forEach((q, i) => { const a = c.slice(Math.max(0, i - 4), i + 5), m = [0, 1, 2].map(j => a.reduce((v, r) => v + r[j], 0) / a.length); q.d = m[0]; if (i > 4 && i < head.length - 5) q.t = [m[1], m[2]]; }); }
+  const asp = (n) => { const a = Math.atan2(n[1], n[0]) * 180 / Math.PI; return a > -22.5 ? 'E' : a > -67.5 ? 'SE' : a > -112.5 ? 'S' : 'SW'; }; head.forEach(q => { q.name = `Cliff_${asp(q.n)}_steep`; q.skin = 'red'; });
+  const a = RUNS.find(r => dist(r[r.length - 1].b, [124.21, -60.78]) < .1), b = RUNS.find(r => dist(r[0].b, [123.97, -61.69]) < .1), A = a && a[a.length - 1], B = b && b[0], mix = (p, q, u) => p.map((v, i) => v + (q[i] - v) * u), slit = A && B ? [0, .25, .5, .75, 1].map(u => ({ b: mix(A.b, B.b, u), t: mix(A.t, B.t, u), d: A.d + (B.d - A.d) * u, keep: 1, name: 'Cliff_E_steep', skin: 'tan' })) : [];
+  return { "the light's head": head, 'the slit': slit };
+})();
+/* join pieces that stand on walls. Where the slit was, two walls meet at a corner: a gully is what the sea makes there */
+const STANDS = [{ form: 'Gully9', skin: 'tan', variant: 2, mirror: false, x: 125.4, y: -71.3 }];
+/* ground to paint again, in order: name, half width, line. The Gap Brook leaves its old line for a few metres only, the Heath Brook not at all.
+   WATER: where the thread of fresh water runs. In the game that is the still water's; here it is laid flat, for the picture */
+const BED = [[[160.2, -46.6], [161.4, -48.1], [161.6, -49]], [[161.6, -50], [161.7, -50.5], [162.3, -50.8], [163.4, -50.9], [163.7, -51.8]], [[163.7, -53.3], [163.8, -54.2], [164.8, -54.8], [167, -55.1], [170, -56], [171.6, -57.6]]];
+const HEATH = [[16.03, -56.5], [15.6, -57.9], [15.1, -59.25], [14.9, -60.8]], HEATH0 = [[16.5, -55], [16.03, -56.53], [15.6, -57.9], [15.1, -59.25]], HEATH1 = [[13.8, -63.6], [13.75, -64.98], [13.7, -66.2], [13.1, -67.4], [12.5, -68.6], [12.9, -69.8], [13.3, -71], [12.67, -72.38], [12.1, -73.6], [12.4, -74.95], [12.55, -76.25], [12.2, -77.4], [11.62, -78.4], [11.75, -82.45]];
+const REPAINT = {
+  'brook mouth': [
+    ['Sedge', 1.1, [[161.6, -45.4], [162.4, -46.6], [163.8, -47.8]]], ['Grass', 1.2, [[162.6, -47.4], [165, -49.4]]], ['Grass', 1.4, [[161, -50.4], [164.6, -50.7], [168, -50.4]]], ['Shingle', 1.3, [[165, -53.8], [168.6, -54.2]]],
+    ['Path', .5, [[160.6, -43.2], [162.3, -45.4], [163.9, -46.9], [164.1, -49]]], ['Path', .5, [[164.1, -50.1], [165, -50.5], [167, -50.6], [167.6, -51.4]]], ['Path', .5, [[167.6, -52.8], [168, -53.4], [169, -53.8]]],
+    ...BED.map((l, i) => ['Mud', [1, .8, 1][i], l]), ...BED.map((l, i) => ['Silt', [.45, .4, .5][i], l])],
+  'main beach': [['Mud', 1, HEATH], ['Silt', .45, HEATH]],
+  "the light's head": [['Grass', .8, WALLS["the light's head"].filter((c, i, a) => i % 6 === 0 || i === a.length - 1).map(c => [+(c.b[0] - c.n[0] * .4).toFixed(2), +(c.b[1] - c.n[1] * .4).toFixed(2)])]],
+};
+const WATER = { today: [[[154, -36], [155.5, -39], [156.6, -41.2], [158.1, -43.5], [159.9, -46.2], [161.1, -48.1], [163.5, -50.5], [167, -53.5], [170, -55.5]], [...HEATH0, [14.6, -60.6], [14.18, -62.18], ...HEATH1]], new: [[[154, -36], [155.5, -39], [156.6, -41.2], [158.1, -43.5], [159.9, -46.2], [161.4, -48.1], [161.6, -48.6]], [...BED[1].slice(0, 4), [163.7, -51.4]], BED[2], [...HEATH0, [14.9, -60.4]], [[14.9, -63], [14.7, -64.2], ...HEATH1.slice(1)]] };
+const FALLS = Object.values(LINES).flatMap(l => l.runs.filter(r => r.c && r.c.brook && r.on).map(r => [r.x, -r.top / 32, -r.y / 32]));
 
 /* ---------------------------------------------------------------------------------------- the picture */
 function place(which, cx, cy, wm, hm, o) {
@@ -57,7 +95,16 @@ function place(which, cx, cy, wm, hm, o) {
     mat[y * W + x] = k; const t = ground(NAMES[k]); px(x, y, t, md(gx + x, t.w), md(gy + y, t.h));
   }
   if (!isNew) softBanks(W, H, x0, y1, gx, px, mat, hour);
-  for (const run of RUNS) drawWall(isNew ? run.filter(c => !stopped(c.b)) : run, which, hour, W, H, x0, y1, gx, px);
+  const segD = (p, a, b) => { const v = [b[0] - a[0], b[1] - a[1]], u = clamp(((p[0] - a[0]) * v[0] + (p[1] - a[1]) * v[1]) / (v[0] * v[0] + v[1] * v[1]), 0, 1); return Math.hypot(p[0] - a[0] - v[0] * u, p[1] - a[1] - v[1] * u); }, near = (p, l) => { let d = 1e9; for (let i = 1; i < l.length; i++) d = Math.min(d, segD(p, l[i - 1], l[i])); return d; };
+  const span = (l, m) => { const c = (v, n) => clamp(v, 0, n), xs = l.map(p => (p[0] - x0) * 32), ys = l.map(p => (y1 - p[1]) * 32); return [c(FL(Math.min(...xs) - m * 32), W), c(FL(Math.max(...xs) + m * 32), W), c(FL(Math.min(...ys) - m * 32), H), c(FL(Math.max(...ys) + m * 32), H)]; };
+  const paint = () => { for (const S of Object.values(REPAINT)) for (const [n, half, l] of S) { const [xa, xb, ya, yb] = span(l, half + 1); for (let y = ya; y < yb; y++) for (let x = xa; x < xb; x++) { const X = wx(x), Y = wy(y); if (height(X, Y) < o.tide || near([X, Y], l) > half + (hash2((gx + x) >> 3, (gy + y) >> 2, 7) - .5) * .3) continue; const t = ground(n); mat[y * W + x] = NAMES.indexOf(n); px(x, y, t, md(gx + x, t.w), md(gy + y, t.h)); } } };
+  if (isNew) paint();
+  const wet = (x, y, k) => { if (x < 0 || y < 0 || x >= W || y >= H) return; const j = (y * W + x) * 4; for (let c = 0; c < 3; c++) im.d[j + c] = sea[c] * k + (k > 1 ? 14 : 0); };
+  for (const l of WATER[which]) for (let [xa, xb, y, yb] = span(l, 1); y < yb; y++) for (let x = xa; x < xb; x++) { const X = wx(x), Y = wy(y); if (height(X, Y) >= o.tide && near([X, Y], l) < .24 + (hash2((gx + x) >> 3, (gy + y) >> 2, 9) - .5) * .14) wet(x, y, 1.08); }
+  const lips = [], put = (b, x, y) => { const S = L.grade({ w: b.w, h: b.h, d: hour === 'night' ? b.unlit : b.albedo }, hour), X = RD(x * 32) - gx - b.pivot[0], Y = RD(-y * 32) - gy - b.pivot[1]; for (let v = 0; v < b.h; v++) for (let u = 0; u < b.w; u++) px(X + u, Y + v, S, u, v); };
+  for (const run of isNew ? [...RUNS, ...Object.values(WALLS)] : RUNS) if (run.length) lips.push(drawWall(isNew ? run.filter(c => !stopped(c.b)) : run, which, hour, W, H, x0, y1, gx, px));
+  if (isNew) for (const p of STANDS) put(C.join(p.form, { variant: p.variant, mirror: p.mirror, tide: 'awash' }), p.x, p.y);
+  lips.forEach(f => f());                              /* the grass hangs over the walls and over what stands on them */
   const all = [];
   if (isNew) for (const [name, r] of Object.entries(LINES)) {
     /* grass up to the new edge and a third of a metre under it. A brook bed or a path keeps its own ground */
@@ -65,21 +112,23 @@ function place(which, cx, cy, wm, hm, o) {
     for (const q of r.runs) if (q.on && !q.c) for (let X = X0 + q.i - gx; X < X0 + q.i + q.l - gx; X++) { if (X < 0 || X >= W) continue; const b = brow(wx(X)), yb = q.top - gy; let seen = false; for (let Y = yb + 10; Y > yb - 200; Y--) { const e = height(wx(X), wy(Y)), m = Y >= 0 && Y < H ? mat[Y * W + X] : 0; if (e >= lead + .3) seen = true; if ((seen || b == null || wy(Y) > b + .4) && (e < lead || Y < yb - 6 && ![1, 2, 3, 11].includes(m))) break; if (![6, 7, 10, 19, 20].includes(m)) px(X, Y, g, md(gx + X, g.w), md(gy + Y, g.h)); } }
     for (const p of r.pieces) { const w = height(p.x, p.y) < o.tide ? 'awash' : 'dry'; all.push({ y: p.ground ? 1e4 : p.y, f: () => put(p.join ? C.join(p.form, { variant: p.variant, mirror: p.mirror, tide: w }) : C.bank(p.form, Object.assign({ tide: w }, p)), p.x, p.y) }); }
   }
-  const put = (b, x, y) => { const S = L.grade({ w: b.w, h: b.h, d: hour === 'night' ? b.unlit : b.albedo }, hour), X = RD(x * 32) - gx - b.pivot[0], Y = RD(-y * 32) - gy - b.pivot[1]; for (let v = 0; v < b.h; v++) for (let u = 0; u < b.w; u++) px(X + u, Y + v, S, u, v); };
   for (const [a, b] of o.who || []) all.push({ y: b, f: () => { const v = L.grade(SC.villager(3), hour), X = RD(a * 32) - gx - 40, Y = RD(-b * 32) - gy - 90; for (let y = 0; y < v.h; y++) for (let x = 0; x < v.w; x++) px(X + x, Y + y, v, x, y); } });
-  all.sort((a, b) => b.y - a.y).forEach(a => a.f()); return im;
+  all.sort((a, b) => b.y - a.y).forEach(a => a.f());
+  /* the falls, for the picture only: a thread of the same flat water over the ledges, pale where it breaks on a lit edge */
+  if (isNew) for (const [x, ya, yb] of FALLS) for (let Y = RD((y1 - ya) * 32); Y < RD((y1 - yb) * 32); Y++) for (let X = RD((x - x0) * 32) - 9; X < RD((x - x0) * 32) + 9; X++) { if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const e = Math.abs(X + .5 - RD((x - x0) * 32)), j = (Y * W + X) * 4, v = im.d[j]; if (e > 6 + hash2((gy + Y) >> 2, X < (x - x0) * 32 ? 1 : 2, 11) * 3) continue; wet(X, Y, v > 178 ? 1.75 : v < 90 ? .85 : 1.12); }
+  return im;
 }
 /* a wall: columns between the stations, with today's cut and fade at an open end, or whole to its end in the new half */
 function drawWall(run, which, hour, W, H, x0, y1, gx, px) {
   const isNew = which === 'new', md = (v, n) => ((v % n) + n) % n, sx = (p) => (p[0] - x0) * 32, sy = (p) => (y1 - p[1]) * 32, toe = (c) => [c.t[0], c.t[1] - c.d * DY];
   for (let i = 1; i < run.length; i++) {
     const a = run[i - 1], b = run[i], ka = isNew ? 1 : a.keep, kb = isNew ? 1 : b.keep, q = [a.b, toe(a), b.b, toe(b)], X = q.map(sx), Y = q.map(sy); if (Math.max(...X) < 0 || Math.min(...X) > W || Math.max(...Y) < 0 || Math.min(...Y) > H) continue;
-    const asp = (/_(\w+?)_(?:steep|ramp)/.exec(a.name.replace(/.*Cliff_/, '_')) || [0, 'S'])[1], f = SC.wallOf(which, hash2(FL(a.b[0] / 10), 3, 6) < .5 ? 'tan' : 'red', asp, hour), keep = (ka + kb) / 2, surf = Math.hypot(dist(a.b, a.t), a.d), seen = new Set();
+    const asp = (/_(\w+?)_(?:steep|ramp)/.exec(a.name.replace(/.*Cliff_/, '_')) || [0, 'S'])[1], f = SC.wallOf(which, a.skin || (hash2(FL(a.b[0] / 10), 3, 6) < .5 ? 'tan' : 'red'), asp, hour), keep = (ka + kb) / 2, surf = Math.hypot(dist(a.b, a.t), a.d), seen = new Set();
     const fade = (t, k) => { const s = clamp((.5 - k) / .42, 0, 1); if (s <= 0) return 1; const band = Math.min(3, .4 * k * surf), u = band > 1e-4 ? clamp((k - t) * surf / band, 0, 1) : 0; return 1 - s * (1 - u * u * (3 - 2 * u)); };
     const nu = Math.ceil(Math.max(Math.abs(X[2] - X[0]), Math.abs(X[3] - X[1]), Math.abs(Y[2] - Y[0]))) * 2 + 1, nt = Math.ceil(Math.max(Math.hypot(X[1] - X[0], Y[1] - Y[0]), Math.hypot(X[3] - X[2], Y[3] - Y[2]))) * 2 + 1;
     for (let u = 0; u <= nu; u++) for (let k = 0; k <= nt; k++) { const t = k / nt, p = u / nu, kp = ka + (kb - ka) * p; if (t > kp) break; const x = FL((X[0] + (X[2] - X[0]) * p) * (1 - t) + (X[1] + (X[3] - X[1]) * p) * t), top = Y[0] + (Y[2] - Y[0]) * p, y = FL(top * (1 - t) + (Y[1] + (Y[3] - Y[1]) * p) * t); if (x < 0 || y < 0 || x >= W || y >= H || seen.has(y * W + x)) continue; seen.add(y * W + x); px(x, y, f, md(gx + x, f.w), FL(Math.max(0, y - top)) % f.h, fade(t, kp)); }
   }
-  const lip = L.grade(SC.lipOf(which), hour); for (let i = 1; i < run.length; i++) { const xa = sx(run[i - 1].b), xb = sx(run[i].b); for (let x = Math.ceil(Math.min(xa, xb)); x < Math.max(xa, xb); x++) { const p = (x - xa) / (xb - xa || 1), y = RD(sy(run[i - 1].b) + (sy(run[i].b) - sy(run[i - 1].b)) * p) - 10; for (let v = 0; v < lip.h; v++) px(x, y + v, lip, md(gx + x, lip.w), v); } }
+  return () => { const lip = L.grade(SC.lipOf(which), hour); for (let i = 1; i < run.length; i++) { const xa = sx(run[i - 1].b), xb = sx(run[i].b); for (let x = Math.ceil(Math.min(xa, xb)); x < Math.max(xa, xb); x++) { const p = (x - xa) / (xb - xa || 1), y = RD(sy(run[i - 1].b) + (sy(run[i].b) - sy(run[i - 1].b)) * p) - 10; for (let v = 0; v < lip.h; v++) px(x, y + v, lip, md(gx + x, lip.w), v); } } };
 }
 /* today's banks: the soft strip down from the traced brow, on turf only, and the bank grass where turf ends down the screen */
 function softBanks(W, H, x0, y1, gx, px, mat, hour) {
@@ -96,23 +145,40 @@ function softBanks(W, H, x0, y1, gx, px, mat, hour) {
 }
 
 const VIEWS = {
-  'main beach, west end': [1, -62, 24, 17, { who: [[9, -68.4]] }],
+  'main beach, west end': [5, -63, 24, 17, { who: [[8.4, -67.6]] }],
   'main beach, east end': [65, -72, 24, 17, { who: [[56.5, -78.5]] }],
-  'brook mouth': [161, -48, 24, 17, { who: [[158, -55.3]] }],
+  'brook mouth': [163, -49, 24, 17, { who: [[165.8, -56.4]] }],
   'west point': [-46, -21, 24, 17, { who: [[-53, -15]] }],
+  "the light's head, seen from the beach below it": [189, 38, 24, 17, { who: [[193.5, 32.6]] }],
+  'where two walls meet, x 124': [124, -66, 24, 17, {}],
 };
 /* the list the game can place from: metres, y up the screen; brow is where grass must reach, foot where the drop ends, and nobody walks between them except on a ground piece */
 function list() {
-  const m = (v) => +v.toFixed(3), out = { schema: 'hidden-harbours/coast-11-banks@1', region: 'StPeters', note: 'Made by places11.js. Metres, y up the screen. x, y is the foot point. ground: lies under people. join: a piece of joins/, the rest are banks/.', stretches: {} };
+  const m = (v) => +v.toFixed(3), out = { schema: 'hidden-harbours/coast-11-banks@1', region: 'StPeters', note: 'Made by places11.js. Metres, y up the screen. x, y is the foot point. ground: lies under people. join: a piece of joins/, the rest are banks/. walls: new walls in the walls\' own form, a station every quarter metre, right to left: brow x, y, toe x, y in plan, drop. stands: join pieces on walls. repaint: ground, half width, line, in order. inTheWay: what stands today where a new face is drawn over it.', stretches: {} };
   for (const [k, r] of Object.entries(LINES)) out.stretches[k] = { wallStops: (BANKS[k].stop || []).map(s => { const run = RUNS.find(c => c.some(q => q.b[0] > s[0] && q.b[0] < s[1] && q.b[1] > s[2] && q.b[1] < s[3])); if (!run) return null; const i = run.map((q, j) => j).filter(j => !stopped(run[j].b)), e = stopped(run[0].b) && dist(run[0].b, run[i[0]].b) < 12 && s[0] < run[0].b[0] && s[1] > run[0].b[0] ? run[i[0]].b : run[i[i.length - 1]].b; return e.map(m); }).filter(Boolean), brow: r.brow.map(p => p.map(m)), foot: r.foot.map(p => p.map(m)), pieces: r.pieces.map(p => Object.assign({ form: p.form, skin: p.skin, variant: 'ABCD'[p.variant], mirror: p.mirror, x: m(p.x), y: m(p.y) }, p.ground ? { ground: true } : {}, p.join ? { join: true } : {})) };
-  return out;
+  const q = (v) => +v.toFixed(2); out.walls = Object.fromEntries(Object.entries(WALLS).map(([k, w]) => [k, { skin: w[0].skin, stations: w.map(c => [...c.b, ...c.t, c.d].map(q)) }]));
+  out.stands = STANDS.map(s => ({ form: s.form, skin: s.skin, variant: 'ABCD'[s.variant], mirror: s.mirror, x: s.x, y: s.y, on: 'wall' })); out.repaint = REPAINT; out.inTheWay = inTheWay(); return out;
 }
-module.exports = { height, RUNS, BANKS, LINES, VIEWS, place, list };
-if (require.main === module) {
+/* what stands in the scene today where a new face will be drawn over it: scene objects and rock pools, by place */
+function inTheWay() {
+  const N = {}, Tr = {}, res = {}; for (const d of SRC) { let m = /^!u!1 &(\d+)/.exec(d); if (m) N[m[1]] = (/m_Name: (.*)/.exec(d) || [])[1]; m = /^!u!4 &(\d+)/.exec(d); if (!m) continue; const p = /m_LocalPosition: \{x: ([-\d.e]+), y: ([-\d.e]+)/.exec(d), g = /m_GameObject: \{fileID: (\d+)/.exec(d), f = /m_Father: \{fileID: (\d+)/.exec(d); if (p && g) Tr[m[1]] = { x: +p[1], y: +p[2], g: g[1], f: f && f[1] }; }
+  const seen = new Set(SRC.filter(d => d.startsWith('!u!212 ')).map(d => (/m_GameObject: \{fileID: (\d+)/.exec(d) || [])[1])), things = []; for (const k in Tr) { if (!seen.has(Tr[k].g)) continue; let x = 0, y = 0, q = k, root = ''; while (q && Tr[q]) { x += Tr[q].x; y += Tr[q].y; root = N[Tr[q].g] || ''; q = Tr[q].f; } if (!/^(CliffWalls|Terrain|Ground)/.test(root)) things.push([`${root}/${N[Tr[k].g]}`, x, y]); }
+  const dir = path.join(D, 'Data/Terrain/StPetersPlan'); for (const f of fs.readdirSync(dir)) if (/^Pool_.*\.asset$/.test(f)) { const m = /\n  Centre: \{x: ([-\d.]+), y: ([-\d.]+)/.exec(fs.readFileSync(path.join(dir, f), 'utf8')); if (m) things.push(['rock pool/' + f.slice(0, -6), +m[1], +m[2]]); }
+  const add = (k, hit) => { const v = things.filter(([, x, y]) => hit(x, y)).map(([n, x, y]) => [n, +x.toFixed(1), +y.toFixed(1)]).sort((a, b) => a[1] - b[1]); if (v.length) res[k] = v; };
+  for (const [k, r] of Object.entries(LINES)) add(k, (x, y) => { const n = RD((x - BANKS[k].from) * 32), g = r.runs.find(v => v.on && !v.c && n >= v.i && n < v.i + v.l); return g && -y * 32 > g.top + 6 && -y * 32 < g.y - 2; });
+  for (const [k, w] of Object.entries(WALLS)) add(k, (x, y) => w.some((c, i) => { if (!i) return false; const a = w[i - 1], T = (s) => [s.t[0], s.t[1] - s.d * DY], P = [a.b, c.b, T(c), T(a)]; let s = 0; for (let e = 0; e < 4; e++) { const u = P[e], v = P[(e + 1) % 4], z = (v[0] - u[0]) * (y - u[1]) - (v[1] - u[1]) * (x - u[0]); if (Math.abs(z) < 1e-9) continue; if (!s) s = Math.sign(z); else if (Math.sign(z) !== s) return false; } return true; }));
+  return res;
+}
+module.exports = { height, RUNS, WALLS, STANDS, REPAINT, BANKS, LINES, VIEWS, place, list };
+const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
+if (!isMainThread && workerData && workerData.places11) { const { jobs } = workerData; parentPort.on('message', i => { if (i < 0) return process.exit(0); const m = place(...jobs[i]); parentPort.postMessage([i, m.w, m.h, m.d]); }); }
+/* every picture in its own thread, as many at once as there are processors */
+function places(jobs) { return new Promise((ok, no) => { const res = []; let at = 0, left = jobs.length; for (let k = 0; k < Math.min(jobs.length, Math.max(1, require('os').cpus().length)); k++) { const w = new Worker(__filename, { workerData: { places11: true, jobs } }), next = () => w.postMessage(at < jobs.length ? at++ : -1); w.on('error', no); w.on('message', ([i, W, H, d]) => { res[i] = { w: W, h: H, d }; next(); if (!--left) ok(res); }); next(); } }); }
+if (isMainThread && require.main === module) {
   const l = list(), row = (o) => JSON.stringify(o), n = Object.values(l.stretches).reduce((v, s) => v + s.pieces.length, 0);
   if (process.argv.includes('--list')) { console.log(row(l)); process.exit(0); }
-  fs.writeFileSync(path.join(__dirname, 'StPetersBanks.json'), `{\n "schema": ${row(l.schema)},\n "region": ${row(l.region)},\n "note": ${row(l.note)},\n "stretches": {\n` + Object.entries(l.stretches).map(([k, s]) => `  ${row(k)}: {\n   "wallStops": ${row(s.wallStops)},\n   "brow": ${row(s.brow)},\n   "foot": ${row(s.foot)},\n   "pieces": [\n${s.pieces.map(p => '    ' + row(p)).join(',\n')}\n   ]\n  }`).join(',\n') + '\n }\n}\n');
-  const V = Object.entries(VIEWS), w = V[0][1][2] * 32, h = V[0][1][3] * 32, S = PNG.image(w * 2 + 12, V.length * (h + 26), '#23272b');
-  V.forEach(([k, v], r) => ['today', 'new'].forEach((q, c) => { PNG.text(S, `${q} - ${k}`, c * (w + 12) + 4, r * (h + 26) + 7); PNG.blit(S, place(q, ...v), c * (w + 12), r * (h + 26) + 24); }));
-  PNG.write(path.join(__dirname, 'review/low-to-high.png'), S); console.log(n + ' pieces; low-to-high.png ' + S.w + 'x' + S.h);
+  fs.writeFileSync(path.join(__dirname, 'StPetersBanks.json'), `{\n "schema": ${row(l.schema)},\n "region": ${row(l.region)},\n "note": ${row(l.note)},\n "stretches": {\n` + Object.entries(l.stretches).map(([k, s]) => `  ${row(k)}: {\n   "wallStops": ${row(s.wallStops)},\n   "brow": ${row(s.brow)},\n   "foot": ${row(s.foot)},\n   "pieces": [\n${s.pieces.map(p => '    ' + row(p)).join(',\n')}\n   ]\n  }`).join(',\n') + '\n },\n "walls": {\n' + Object.entries(l.walls).map(([k, w]) => `  ${row(k)}: { "skin": ${row(w.skin)}, "stations": ${row(w.stations)} }`).join(',\n') + `\n },\n "stands": ${row(l.stands)},\n "repaint": {\n` + Object.entries(l.repaint).map(([k, v]) => `  ${row(k)}: [\n${v.map(s => '   ' + row(s)).join(',\n')}\n  ]`).join(',\n') + '\n },\n "inTheWay": {\n' + Object.entries(l.inTheWay).map(([k, v]) => `  ${row(k)}: ${row(v)}`).join(',\n') + '\n }\n}\n');
+  const V = Object.entries(VIEWS), w = V[0][1][2] * 32, h = V[0][1][3] * 32, S = PNG.image(w * 2 + 12, V.length * (h + 26), '#23272b'), HEAD = [196, 43, 52, 35, { who: [[193.5, 32.6]] }];
+  const A = PNG.image(HEAD[2] * 32, (HEAD[3] * 32 + 26) * 2, '#23272b'), Q = ['today', 'new'], keys = V.flatMap(([k, v], r) => Q.map((q, c) => [q, v, c * (w + 12), r * (h + 26), k, S])).concat(Q.map((q, r) => [q, HEAD, 0, r * (HEAD[3] * 32 + 26), "the light's head, 11 m", A]));
+  places(keys.map(([q, v]) => [q, ...v])).then(ims => { keys.forEach(([q, , x, y, k, to], i) => { PNG.text(to, `${q} - ${k}`, x + 4, y + 7); PNG.blit(to, ims[i], x, y + 24); }); PNG.write(path.join(__dirname, 'review/light-head.png'), A); PNG.write(path.join(__dirname, 'review/low-to-high.png'), S); console.log(n + ' pieces; low-to-high.png ' + S.w + 'x' + S.h); });
 }

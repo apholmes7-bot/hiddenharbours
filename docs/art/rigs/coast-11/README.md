@@ -7,7 +7,7 @@ Painters and pieces only. It loads the kits it builds on and changes none of the
 node checks11.js               every check, about 45 s (--part joins for one)
 node sheets11.js               the review sheets, into review/
 node bakeCoast11.js <outDir>   every picture the game would import (--only faces,lips,floor,joins,rocks,banks)
-node places11.js               what stands where on St Peters, and the picture of it, about 15 s
+node places11.js               what stands where on St Peters, and the pictures of it, about 20 s
 ```
 
 | file | what |
@@ -44,6 +44,7 @@ How it goes into the game: [`docs/art/coast-11-intake.md`](../../coast-11-intake
   beach in steps you can count, and a 3 m bank is half a 6 m one.
 - **A bank that runs up the screen is a flight of short faces**, each standing out in front of the last. Never a smear, a slant or a ruled upright.
 - **A way up looks like one.** A path climbs in visible steps, a brook comes down over ledges. Everything else is a face.
+- **A brook that runs slantwise falls twice.** Each ledge is square to you and stands on the brook's own line, with a shelf between.
 - **What the game does live is not painted in**: shadow, wet foot, tide marks, foam, snow.
 
 ## The sheets, all at 1x
@@ -56,7 +57,8 @@ How it goes into the game: [`docs/art/coast-11-intake.md`](../../coast-11-intake
 | `faces-24m` | a 24 m run of each skin, and a change of skin |
 | `faces-red-all`, `-tan-all`, `-soil-all` | five directions, three slopes |
 | `grass-edge`, `grass-edge-seasons` | the four strips, the four seasons |
-| `low-to-high` | four real places on St Peters where low ground meets high, today and new |
+| `low-to-high` | six real places on St Peters where low ground meets high, today and new. The brooks' water is laid flat, for the picture only |
+| `light-head` | the 11 m head the lighthouse stands on, today and new. The buildings are not drawn |
 | `bank-pieces` | every bank, path step and brook piece |
 | `join-pieces` | the bare join, then each piece standing over it |
 | `ground-tiles`, `rocks` | today and new |
@@ -81,7 +83,7 @@ How it goes into the game: [`docs/art/coast-11-intake.md`](../../coast-11-intake
 - A bare 24 m run of rock still shows its 12 m repeat to someone looking for it. It is harder to find than before.
 - The slimmer tall buttress (B and D) is still rather upright. The outside corner is plain for its height.
 - A bank that turns away from you is steps of 1.7 to 3.5 m. Close up you can tell that they are pieces.
-- The brook mouth is the weakest of the four places. The brook runs slantwise there and the ledge is square to you, so the mud comes out beside
-  the ledge's foot and not straight under it. The brook would have to be repainted to fall over it.
+- The west point has room for three steps only, so they are big ones. It is the weakest of the six places.
+- The foot of the light's head is a clean line in the picture. The rough outline of a foot is the game's work.
 - Full eelgrass is the busiest ground of the ten (4.9 % lone pixels, limit 5).
 - The tan and the red-brown sit close together. They read as one coast, but the change of skin is quieter than it was.
