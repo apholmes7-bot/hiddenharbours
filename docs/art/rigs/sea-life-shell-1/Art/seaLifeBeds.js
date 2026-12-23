@@ -18,7 +18,7 @@
     // a shell goes down where every one of its pixels and the gap round it are free: first in a scattered order, then wherever one still fits
     const used = new Uint8Array(W * H), order = cand.map(([x, y]) => [x, y, Math.floor(y / 3) + hash(x, y, seed) * 1.6 + x * 0.004]).sort((a, b) => a[2] - b[2]);
     const lay = (x, y, s, k) => { const px = []; s.forEach((r, j) => r.split('').forEach((ch, i) => { if (ch !== '.') px.push([x + i, y + j, ch]); }));
-      for (const [a, b] of px) { if (a < 0 || b < 0 || a >= W || b >= H || !free[b * W + a] || used[b * W + a]) return; for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = a + u, Y = b + v; if (X >= 0 && Y >= 0 && X < W && Y < H && used[Y * W + X]) return; } }
+      for (const [a, b] of px) { if (a < 0 || b < 0 || a >= W || b >= H || !free[b * W + a] || used[b * W + a]) return; for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) { const X = a + u, Y = b + v; if (X >= 0 && Y >= 0 && X < W && Y < H && used[Y * W + X]) return; } }
       for (const [a, b, ch] of px) { used[b * W + a] = 1; c[b * W + a] = tone(ch, k); } shells++; };
     const S = SHELLS[kind];
     for (const [x, y] of order) lay(x, y, S[Math.floor(hash(x, y, seed + 3) * S.length)], hash(x, y, seed + 5));

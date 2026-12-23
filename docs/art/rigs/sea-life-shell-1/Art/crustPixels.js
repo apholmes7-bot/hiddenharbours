@@ -127,8 +127,8 @@
         legsR: [[[2, -2], [3, -2], [4, -2]], [[2, -1], [3, -1], [4, 0]], [[1, 0], [2, 1], [3, 1]], [[-1, 0], [-1, 1], [0, 2]]],
         legsL: [[[-3, -5], [-4, -6], [-4, -7]], [[-4, -4], [-5, -5], [-6, -5]], [[-4, -3], [-5, -3], [-6, -3]], [[-4, -2], [-5, -1], [-6, -1]]] },
       E: { map: parse(['.BB.', 'bbbb', 'bbbb', 'bbbd', '.dd.'], 2, 4), back: [-1, 0], right: { sh: [1, 0], wr: [2, 0], way: 'E' }, left: { sh: [1, -4], wr: [2, -3], way: 'E' },
-        legsR: [[[1, 1], [2, 2], [2, 3]], [[0, 1], [0, 2], [1, 3]], [[-1, 1], [-1, 2], [-2, 3]], [[-2, 0], [-3, 1], [-3, 2]]],
-        legsL: [[[1, -5], [2, -6], [2, -7]], [[0, -5], [0, -6], [1, -7]], [[-1, -5], [-1, -6], [-2, -7]], [[-2, -4], [-3, -5], [-3, -6]]] },
+        legsR: [[[1, 1], [1, 2], [2, 3]], [[0, 1], [0, 2], [1, 3]], [[-1, 1], [-1, 2], [-2, 3]], [[-2, 0], [-3, 1], [-3, 2]]],
+        legsL: [[[1, -5], [1, -6], [2, -7]], [[0, -5], [0, -6], [1, -7]], [[-1, -5], [-1, -6], [-2, -7]], [[-2, -4], [-3, -5], [-3, -6]]] },
       SE: { map: parse(['..BBB', 'bbbbb', 'bbbbb', 'dddd.'], 3, 4), back: [-1, -0.7], right: { sh: [0, -1], wr: [0, 0], way: 'S' }, left: { sh: [1, -2], wr: [2, -2], way: 'E' },
         legsR: [[[-2, 0], [-2, 1], [-2, 2]], [[-3, 0], [-4, 1], [-4, 2]], [[-4, -1], [-5, 0], [-6, 0]], [[-4, -2], [-5, -2], [-6, -2]]],
         legsL: [[[2, -4], [3, -4], [4, -4]], [[2, -5], [3, -6], [4, -6]], [[1, -5], [1, -6], [2, -7]], [[-1, -5], [-1, -6], [-1, -7]]] },
@@ -167,7 +167,7 @@
     if (A.up) { const s = [...P.px].map(([k, v]) => [...k.split(',').map(Number), v]); for (const [x, y] of s) P.put(x, y, 1, 'shell', true); for (const [x, y, v] of s) P.put(x, y - 1, v.t, v.part, true); }
     const n = f || 0;
     for (const [L, o, lead] of [[D.legsR, 0, 1], [D.legsL, 1, 0]]) gait(state, n, o, state === 'sidle' ? (n & 1) * 2 : o * 2).forEach((i) => {
-      let reach = small ? 9 : state === 'sidle' ? (lead ? REACH[n] : 4 - REACH[n]) : state === 'rest' ? 1 : 2; if (small && state === 'sidle' && (lead ? n === 2 : n === 0) && i !== 0) return;
+      let reach = small ? 9 : state === 'sidle' ? (lead ? REACH[n] : 4 - REACH[n]) : state === 'rest' ? 1 : 2; if (small && state === 'sidle' && (lead ? n === 2 : n === 0)) return;
       if (state === 'burrow') reach = 3; if (small && state === 'rest' && i > 0) return;
       L[i].slice(0, reach).forEach(([x, y]) => P.put(x, y, 1, 'leg', false)); });
     [['right', 'big', 'claw+'], ['left', 'fine', 'claw-']].forEach(([side, size, part], i) => {

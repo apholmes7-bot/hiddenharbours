@@ -9,7 +9,8 @@
      Crustacean2.heldFaces(kind)       the mesh in the hand (see held())
      Crustacean2.deckSheet(kind)       eight cells of 48 x 48: crawl 0 to 5, rear, defend
    What was copied: nothing of the old rig's drawing.  Its numbers kept (commit e8646a78): the cell, the pivots, SIZES, the
-   frame times.  Changed in MOTION: a crab walks forward at 0.075 m/s (0.05 before) so that its feet do not slide. */
+   frame times.  Changed in MOTION: a crab walks forward at 0.075 m/s (0.05 before) so that its feet do not slide;
+   the green crab, whose legs reach one pixel and not two, sidles at 0.085 m/s where the rock crab does 0.16. */
 (function (root) {
   'use strict';
   const C = root.Crustacean2, P = root.CrustPixels, B = root.CrustBodies, D = root.PixelDraw, K = root.SeaLifeColours;
@@ -81,6 +82,6 @@
   Object.assign(C, { render, heldFaces: (kind) => { if (KINDS.indexOf(kind) < 0) throw new Error(`heldFaces: no animal '${kind}'`); return held(kind, 0); }, deckSheet, paintParts: paint, LAY });
   C.KINDS = KINDS.slice(); C.POSES = Object.assign({}, POSES.lobster, POSES.crab); delete C.POSES.lay; delete C.POSES.crawl; C.posesOf = (k) => Object.keys(POSES[k]);
   C.hpivot = HPIV;
-  C.MOTION.lobster.rest = C.MOTION.lobster.feed = { v: 0 }; C.MOTION.crab.walk = { v: 0.075 }; C.MOTION.greencrab = C.MOTION.crab;
+  C.MOTION.lobster.rest = C.MOTION.lobster.feed = { v: 0 }; C.MOTION.crab.walk = { v: 0.075 }; C.MOTION.greencrab = Object.assign({}, C.MOTION.crab, { sidle: { v: 0.085, axis: 'x' } });
   root.SeaLifeCrust = { old, KINDS, POSES, LAY, DECK, CELL };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

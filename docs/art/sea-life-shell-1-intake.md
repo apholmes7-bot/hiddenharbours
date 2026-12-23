@@ -1,0 +1,94 @@
+# Sea life, lobster, crabs and shellfish: what the game needs to take it in
+
+The art is in `docs/art/rigs/sea-life-shell-1/`. Nothing in the game has been changed, and **nothing here has been run in the game**: it was
+drawn and checked in Node, on a machine without Unity. Old rigs as at commit `e8646a78`.
+
+## His to pick first: not settled
+
+An earlier choice kept today's big pot-deck animals, the laid lobster and rock crab, and the held lobster. New ones are drawn for all of them, at
+true size, and stand beside today's in `review/gate.png`. Until he picks, **do not swap** `LobsterDeck`, `RockCrabDeck`, `GreenCrabDeck`,
+`CatchItem2_lobster`, `CatchItem2_crab`, `Crust2Held_lobster`. At true size a lobster on the deck is 13 pixels long and a green crab 5: honest, and much quieter.
+
+## What the game side must do
+
+1. **Load the rigs in the order in the README** and bake from them. The shared bake (`tools/flat-tones/bake-catch-pictures.cjs`) refuses a changed
+   outline, so either its list of sheets that may move grows, or the sheets are copied from `sheets/`.
+2. **The slicer** (`Assets/_Project/Art/Editor/CatchStorageSheetSlicer.cs`): add rows for `Crust2Held_greencrab`, `CatchItem2_greencrab`, `CatchItem2_quahog`,
+   `CatchItem2_surfclam`; also `Crust2_greencrab_*`, `Crust2_*_rest`, `Crust2_*_feed`, `Shell2_quahog`, `Shell2_surfclam`, `Shell2Hand_quahog`, `Shell2Hand_surfclam`.
+   A test turns red for any new file in `Fishing/Storage/`: add a test row for each.
+3. **The bakers.** `Crustacean2.KINDS` now has a third animal, `greencrab`, and `POSES` has `rest` and `feed`: the storage baker reads both and will bake
+   more files. `Shellfish2.KINDS` is unchanged on purpose, because the held-mesh baker would list quahog and surf clam twice. `hold('greencrab')`
+   still answers with the lobster's weight, as today: the rig has no weight for a green crab.
+4. **The mesh in the hand** (`RigMeshExtractor.cs`): read `Crustacean2.heldFaces(kind)` or `held/<kind>.json` in place of the old rig's private parts.
+   170 faces for the lobster, 136 for the rock crab, 134 for the green crab. Then bake meshes and icons again.
+5. **Lays.** `CatchKit2.item` asks for a walk with an angle; ours answers with a lay in the nearest heading, so it needs no change.
+   For the four lays of a sheet ask for `pose: 'lay'`, `frame` 0 to 3.
+6. **Place** live animals, den stones, clam holes, squirt, sink and beds. The live sheets are drawn over the sea picture at alpha 210, blended in linear light.
+   The sink plays at 120 ms a frame; its last frame is empty.
+7. **Port `schedule` and `react`** and test them against `vectors/`. `BenthicMovement.cs` has the words and the hash; nothing calls it yet.
+8. **Plates:** no screen shows them yet. `FieldGuidePlate` finds all nine once `seaLifePlates.js` is loaded.
+9. **The green crab on the pot deck faces the camera now,** like the rock crab. Today it alone looks away.
+
+## Every sheet whose outline changed
+
+Same cell, pivot, rows, columns and file name; different covered pixels.
+
+- **Crustaceans:** `Crust2_lobster_` walk, rear, defend, flip; `Crust2_crab_` walk, rear, defend, sidle, burrow; `Crust2Held_lobster`, `Crust2Held_crab`;
+  `CatchItem2_lobster`, `CatchItem2_crab`; `LobsterDeck`, `RockCrabDeck`, `GreenCrabDeck`
+- **Shellfish:** `Shell2_`, `CatchItem2_` and `Shell2Hand_` for clam, mussel, oyster and scallop; `ClamHole`, `ClamSquirt`
+- **Icons:** `ShellIcon_` green_crab, blue_mussel, american_oyster, sea_scallop, northern_quahog, atlantic_surf_clam
+
+**Colours only, outline to the pixel as today:** `ShellIcon_lobster`, `ShellIcon_rock_crab`, `ShellIcon_soft_shell_clam`, and all 18 beds.
+
+## Corrections to the brief
+
+- The shell plate for the clam existed; it is drawn again in the new colours, its siphon half as long again.
+- A green crab is 2 pixels of shell with 1 of leg a side. It is told from a rock crab by size and colour first, by shape on icon and plate.
+- **A working rule that hurt:** a crab at rest has no feelers, so "only the feelers move" cannot hold. Its small claw stirs instead.
+- **Another:** below 12 pixels an eye would be a dot, so no animal in the world has one. Plates and icons do.
+- **Speeds.** 0.05 m/s for a crab walking forward and 0.16 for a green crab sidling made their feet slide. They are 0.075 and 0.085 now.
+
+## Numbers that are ours
+
+Every number of the behaviour is in one table, `vectors/numbers.json`, with its unit in its name. The tide, the clock, the lobster's 0.07 m/s and the 0.3 m
+of water come from the brief. **Ours, to tune:** how often each goes out by day, dusk, night and winter; how long it stays; the claw display; and all
+of the reaction (it notices at 2.5 m, defends at 1.8, leaves at 1.2, comes back after 20 seconds of quiet and is calm 15 later).
+
+## Data proposals: a list, not a change
+
+**How far the facts were checked.** This machine could not open any of the source pages: the network refuses them. *Extract* means that a web search showed
+the page's words, but the page itself was not read. *Game file* means that the source is in this repository. *Not checked* means just that.
+
+| Animal | Latin name (game file) | Size | Depth and ground | Hour |
+|---|---|---|---|---|
+| American lobster | *Homarus americanus* | 110 mm back shell: not checked | to 50 m inshore, rock (game file) | shelters by day, feeds at night (game file) |
+| Rock crab | *Cancer irroratus* | males to 140 to 150 mm, females about 100: extract [1] | tide line to 20 m, commonly (game file; extract [2]); small ones on sand and mud, large on rock: extract | not checked |
+| Green crab | *Carcinus maenas* | 65 mm: not checked | shore to 10 m (game file) | day and night (game file) |
+| Soft-shell clam | *Mya arenaria* | to 90 mm, milky white, oval: extract [3] | to 15 m, buried (game file) | no hour |
+| Blue mussel | *Mytilus edulis* | 60 mm: not checked | to 10 m (game file) | no hour |
+| American oyster | *Crassostrea virginica* | 100 mm: not checked | to 8 m (game file) | no hour |
+| Northern quahog | *Mercenaria mercenaria* | 100 mm: not checked | to 15 m, sand and mud (game file) | no hour |
+| Atlantic surf clam | *Spisula solidissima* | to nearly 9 inches: extract [4], so 160 mm is a middling one | to 30 m, clean sand (game file) | no hour |
+| Sea scallop | *Placopecten magellanicus* | 100 mm: not checked | 15 to 110 m, sand and gravel (game file) | no hour |
+
+Checked by extract: nine teeth a side on the rock crab [1, 2], five on the green crab with three lobes between the eyes [2]. **To correct:** the crusher claw is
+not always on the right; lobsters go either way, and most accounts found say the left is commoner [5]. Ours is on the right in every picture, as asked.
+
+[1] <https://www.dfo-mpo.gc.ca/species-especes/profiles-profils/atl-rock-crab-crabe-commun-eng.html>
+[2] <https://www.dfo-mpo.gc.ca/species-especes/publications/ais-eae/identification-crabs-crabes-ec/index-eng.html>
+[3] <https://dfo-mpo.gc.ca/shellfish-mollusques/identification-eng.htm>
+[4] <https://www.mass.gov/doc/mimic-bivalves-identification-card/download>
+[5] <https://njscuba.net/marine-biology/marine-shellfish/american-lobster>
+
+**Weights against the gauge.** `Data/Fish/*.asset` gives the weights, `Data/Traps/PotDeckWork.asset` the gauge, and `SIZES` in `crustaceanRig2.js` ties one to the other
+(weight grows with the cube of the length: a lobster of 110 mm is 0.7 kg, a rock crab of 130 mm is 0.4 kg).
+
+| Animal | Weights | What the rig says they measure | The gauge | They disagree by |
+|---|---|---|---|---|
+| Lobster | 0.4 to 4 kg | 91 to 197 mm | 62 to 140 mm, keep from 83 | a 140 mm lobster is 1.4 kg, so nothing over that can be gauged; one of 83 mm is 0.3 kg, below the lightest |
+| Rock crab | 0.1 to 0.4 kg | 82 to 130 mm | 70 to 150 mm, keep from 102 | 150 mm would be 0.6 kg, 70 mm only 0.06 |
+| Green crab | 0.02 to 0.1 kg | the rig has no weight for it | 35 to 90 mm, keep from 36 | cannot be told: propose a weight for the rig first |
+
+**Proposals, each needs his yes:** (a) let the gauge read the animal's own weight by the rig's rule, or cap an ordinary lobster at 1.4 kg and make the 4 kg one a rare find that is over
+the gauge; (b) lightest lobster 0.2 kg, so that a short one under 83 mm can come up and go back; (c) rock crab 0.06 to 0.6 kg; (d) add a green crab to `SIZES`. The rock crab's 102 mm agrees
+with the smallest legal size in extract [1].

@@ -35,8 +35,8 @@
     return D.tidy(c, W, H);
   }
   // nine blunt teeth a side, from the eye to the widest point: a short dark notch between each two, on the shell's own edge
-  function nineTeeth(c, R, scale) { const own = new Set(R.shell), k = 32 * scale; let cx = 0, cy = 0, best = 0;
-    for (let y = 0; y < H; y++) { let run = 0; for (let x = 0; x <= W; x++) { if (x < W && own.has(c[y * W + x])) run++; else { if (run > best) { best = run; cy = y + 0.5; cx = x - run / 2; } run = 0; } } }
+  function nineTeeth(c, R, scale) { const own = new Set(R.shell), k = 32 * scale, xs = c.map((h, i) => (h ? i % W : -1)).filter((x) => x >= 0), cx = (Math.min(...xs) + Math.max(...xs) + 1) / 2;
+    let low = 0; for (let y = 0; y < H; y++) if (c[y * W + Math.floor(cx)]) low = y + 1; const cy = low - 0.045 * k;           // the shell is an oval, 65 x 45 mm in half-lengths, its lower edge the lowest pixel in the middle
     for (const s of [-1, 1]) for (let i = 1; i <= 9; i++) { const f = (74 - 70 * i / 9) * DEG; for (let q = 0; q < 3; q++) { const r = 1.0 - q * 0.05, x = Math.floor(cx + s * Math.cos(f) * 0.065 * k * r), y = Math.floor(cy - Math.sin(f) * 0.045 * k * r); if (own.has(c[y * W + x])) c[y * W + x] = R.shell[1]; } } }
   // the old plate's mottle and speckle taken off: a small patch of a shell or claw tone, wholly inside the animal, takes the tone round it
   function calm(c, R, min) { const own = new Set(R.shell.concat(R.claw)), seen = new Uint8Array(W * H);

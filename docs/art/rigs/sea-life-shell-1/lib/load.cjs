@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), { KIT, ROO
 const RIGS = path.join(ROOT, 'docs/art/rigs');
 const OLD = ['deck-loop-kit/Art/isoSolid.js', 'catch-pass-2-kit/Art/fishIsoRig2.js', 'catch-pass-2-kit/Art/shellfishRig2.js', 'catch-pass-2-kit/Art/crustaceanRig2.js', '#shim',
   'catch-pass-2-kit/Art/catchKit2.js', 'coast-species-kit/Art/coastSpeciesRig.js', 'carry-shellfish-kit/shellfishBeds.js', 'notebook-kit/Art/dialogueBubbleRig.js', 'notebook-kit/Art/notebookRig3.js', 'catch-pass-2-kit/Art/fieldGuidePlateRig.js'];
-const OURS = ['seaLifeColours.js', 'crustBodies.js', 'pixelDraw.js', 'crustPixels.js', 'seaLifeCrust.js', 'seaLifePlates.js', 'seaLifeBeds.js', 'seaLifeShells.js', 'seaLifeBehaviour.js'];
+const OURS = ['seaLifeColours.js', 'crustBodies.js', 'pixelDraw.js', 'crustPixels.js', 'seaLifeCrust.js', 'seaLifePlates.js', 'seaLifeBeds.js', 'seaLifeShells.js', 'seaLifeDen.js', 'seaLifeBehaviour.js'];
 const SHIM = `if (typeof ImageData === 'undefined') globalThis.ImageData = function (d, w, h) { this.data = d; this.width = w; this.height = h; };
 if (typeof document === 'undefined') globalThis.document = { createElement: function () { var c = { width: 0, height: 0, __img: null }; c.getContext = function () { return { putImageData: function (i) { c.__img = i; } }; }; return c; } };`;
 function load(o) {

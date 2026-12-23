@@ -35,7 +35,7 @@
   const centre = (v) => { const c = [0, 0, 0]; for (const p of v) { c[0] += p[0]; c[1] += p[1]; c[2] += p[2]; } return c.map((k) => k / v.length); };
   function face(F, v, ref, mat, part, off, db) {           // wound away from ref
     if (v.length === 3) v = [v[0], v[1], v[2], v[2]];
-    const n = normal(v), c = centre(v);
+    const n = normal(v), c = centre(v); if (!(Math.hypot(...n) > 0.5)) return;            // three points in a line: no face
     if (dot(n, sub(c, ref)) < 0) v = v[2] === v[3] ? [v[0], v[2], v[1], v[1]] : [v[0], v[3], v[2], v[1]];
     F.push({ v, mat, part, off: off || 0, db: db || 0 });
   }
