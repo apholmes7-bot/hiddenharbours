@@ -108,6 +108,10 @@ function roofMask(frame) {
     };
 }
 
+// --nmc-only avoids re-baking the island when updating just the town.
+require('./nmc-house-snow.cjs')({read, writeMask, retention, scatter, WharfBuilding2});
+if (process.argv.includes('--nmc-only')) return;
+
 for (const s of houses.concat(yard.pieces.filter(s => ['fence','bed','hedge','planter'].includes(s.cat) || s.piece === 'doryPlanter'))) {
     const landscaping = !!s.cat;
     const cols = s.cols ?? s.columns;

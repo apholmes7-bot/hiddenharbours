@@ -187,6 +187,7 @@ namespace HiddenHarbours.Art
 
         private static void BindMasks(Scene scene)
         {
+            bool creek = scene.name == "NineMileCreek";
             var masks = new Dictionary<Texture2D, Texture2D>();
             var sprites = new List<SpriteRenderer>();
             var block = new MaterialPropertyBlock();
@@ -203,16 +204,18 @@ namespace HiddenHarbours.Art
                     if (!masks.TryGetValue(source, out var mask))
                     {
                         string sheet = source.name;
-                        if (sheet.StartsWith("Village_", System.StringComparison.Ordinal) ||
+                        if (creek || sheet.StartsWith("Village_", System.StringComparison.Ordinal) ||
                             sheet.StartsWith("Yard_", System.StringComparison.Ordinal) ||
                             sheet.StartsWith("NmcCreek_creekHouse_", System.StringComparison.Ordinal) ||
                             sheet.StartsWith("TavernStreet_", System.StringComparison.Ordinal))
                             mask = Resources.Load<Texture2D>("HouseSnow/" + sheet);
                         masks.Add(source, mask);
                     }
-                    if (mask == null || mask.width != source.width || mask.height != source.height) continue;
+                    // Town masks span the entire sheet in normalized UV space,
+                    // including padding. Large, multi-facing sheets use fewer texels.
+                    if (mask == null || (!creek && (mask.width != source.width || mask.height != source.height))) continue;
                     bool yard = !sr.TryGetComponent<SpriteLightBinder>(out _);
-                    if (yard && !sr.TryGetComponent<YSortSprite>(out _))
+                    if (!creek && yard && !sr.TryGetComponent<YSortSprite>(out _))
                         continue;
                     if (yard && !SurfaceMaterials.ContainsKey(sr))
                     {
