@@ -34,7 +34,7 @@ Two proposals go with it:
 
 ## The two ferries
 
-Two sisters of one company. Each morning one leaves each shore, and each sleeps at the far berth. So on day 1 the first ship leaves here and the second comes in that evening; on day 2 it is the other way about. They pass at sea, port side to port side.
+Two sisters of one company. Each morning one leaves each shore, and each sleeps at the far berth. So on day 1 the first ship leaves here and the second comes in that same day; on day 2 it is the other way about. They pass out in the strait, port side to port side, some 700 m past this region's east edge: here you see one go out in the morning and the other come in after 13:41.
 
 You can tell which one it is before you can read a plate: by her funnels and lifeboats, then by her paint, and at night by the row of her windows. Their names are still to choose.
 
@@ -42,7 +42,7 @@ You can tell which one it is before you can read a plate: by her funnels and lif
 
 She leaves west from her berth, makes one half circle of 115 m radius to the left and goes east along the fairway. She comes home the same way. She never turns round: one end leads the whole trip out, the other the whole trip home.
 
-**Her speed is a proposal: 6 m a real second, one crossing a day for each ship.** One goes out at seven, her sister comes in at eight in the evening. These times wait for the checked length of the strait. At the coastal packet's 3.2 m a second no whole trip fits between six in the morning and ten at night. `docs/art/rigs/harbour-mouth-1/day/README.md` has the steps, and where she is seen from St Peters and the East Water.
+**Her speed is a proposal: 6 m a real second, one crossing a day for each ship.** Both leave at seven. The one from here is over the east edge at 10:32; her sister comes over it at 13:41 and is berthed at 17:14. The hours are still to be approved and stand in one small table, `day/hours.json`; a later homecoming at 20:02 is one number away. At the coastal packet's 3.2 m a second the crossing would take twice as long. `docs/art/rigs/harbour-mouth-1/day/README.md` has the steps, and where she is seen from St Peters and the East Water.
 
 On the straight she keeps 12 m to starboard of the middle, so she and a 108 m ship pass port side to port side.
 

@@ -74,10 +74,11 @@ The south-west corner cannot suit both neighbours (-6 and -4). The south wins; t
 
 ## 6. Her day
 
-`day/ferryDay.cjs`. Real seconds, 1800 a day. It reads `src/lines.cjs`, `src/terminal.cjs` and `ferry/loads.json`. `ship` (`a` or `b`) and `hull` (the hull id) say which sister it is, both `null` while no ship is in the region; the first ship leaves on odd days. Clock times wait for the strait's checked length. Her place is region metres; `heading` is where her +y end points; `leading` is the end that goes first.
+`day/ferryDay.cjs`. Real seconds, 1800 a day. It reads `src/lines.cjs`, `src/terminal.cjs` and `ferry/loads.json`. `ship` (`a` or `b`) and `hull` (the hull id) say which sister it is, both `null` while no ship is in the region; the first ship leaves on odd days. Every clock time comes from one small table, `day/hours.json`, still to be approved; set `leaves_far_shore` to 9.8 for a homecoming at 20:02. Her place is region metres; `heading` is where her +y end points; `leading` is the end that goes first.
 
 ## 7. Order of placing
 
+0. North edge: 84 m of it, east of the city, faces nothing in the world plan and is closed on the game side by standing bad weather. No mark or mooring stands there.
 1. Rule on section 1, then the region, its ground and its seams.
 2. Marks and ways: they work without the terminal.
 3. Quay, span, dolphins, wall, catwalk, then the ferry lying still.

@@ -15,7 +15,7 @@ The water between the home islands and the city: its ground, its marks, the car 
 | `ferry/` | one rig for both sisters, a walk for each, `loads.json`, `lamps.json`, `plates.json` |
 | `terminal/` | `terminal-kit.json` (the numbers both shores use), `rig.cjs` (the pieces), `yard.cjs` (the painted ground) |
 | `marks/` | the bell buoy and the two range marks |
-| `day/` | `ferryDay.cjs` and her day as one page |
+| `day/` | `ferryDay.cjs`, `hours.json` (every clock time) and the day as one page |
 | `scenes/` | what draws the chart, the region, the mini regions and the sheets |
 | `keyscenes/` | five key scenes: a map each, and `rows.tsv` |
 | `checks/` | plain Node; `--prove` breaks each subject and shows the check catch it |
@@ -59,7 +59,7 @@ sh checks/all.sh --city <main-port-city-kit at b8e84ec6>
 | `ferry.cjs` | her decks, lanes, ramps, doors and ids are the delivered ferry's; rails, lamps, loads, triangles. The sister: same hull, own shape, blank plates. `--today <rig>` shows the starred ones fail on her as delivered |
 | `hull-layout-check.mjs` | her own 34 layout checks, copied, on both ships |
 | `terminal.cjs` | the span at nine tides, the longest lorry, the walker, the lamps, clean pictures |
-| `day.cjs` | same input same output, no jumps, which ship it is, never through a pier, the bed, a buoy or a ship |
+| `day.cjs` | same input same output, no jumps, which ship it is, the hours table, never through a pier, the bed, a buoy or a ship |
 | `pictures.cjs` | the ground's tones, memory, two bakes |
 
 ## The two sisters

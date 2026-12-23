@@ -9,7 +9,7 @@ You see where every car goes, and you can stand and watch her come in.
 | | |
 |---|---|
 | Box | x -52 to 204, y 96 to 210 |
-| Its hour | 20:02, the tide half up, a light rain clearing |
+| Its hour | 17:14, the tide half up, a light rain clearing |
 | People | the ticket man in his booth, the lane man, five or six walkers, a bus driver |
 | Vehicles | ten to twenty cars, one tractor with its trailer, a van at the kerb |
 | Boats | the ferry; now and then a small boat waits outside |
