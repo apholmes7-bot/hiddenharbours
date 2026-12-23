@@ -29,6 +29,7 @@ Shader "HiddenHarbours/PlantShadow"
         {
             Tags { "LightMode"="Universal2D" }
             HLSLPROGRAM
+            #include "Include/SunReceiver.hlsl"
             #pragma vertex Vert
             #pragma fragment Frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
@@ -67,6 +68,7 @@ Shader "HiddenHarbours/PlantShadow"
                     SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uvSelf).a > 0.5) discard;
                 half a = _ShadowColor.a * mask;
                 if (a <= 0.0) discard;
+                HHCheckSunReceiver(i.vertex.xy, i.height);
                 return half4(lerp(half3(1.0,1.0,1.0), _ShadowColor.rgb, a), 1.0);
             }
             ENDHLSL
