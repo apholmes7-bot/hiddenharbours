@@ -80,7 +80,7 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.IsFalse(old.GetComponent<SpriteRenderer>().enabled);
                     var picture = ground.Find(chair + " chair").GetComponent<SpriteRenderer>();
                     Assert.That(picture.sprite.name, Does.EndWith("stageChair"));
-                    var foot = picture.transform.localPosition.y - (27f - picture.sprite.rect.height * .5f) / 32f;
+                    var foot = picture.transform.localPosition.y + (picture.sprite.rect.height - 27f - picture.sprite.pivot.y) / picture.sprite.pixelsPerUnit;
                     Assert.AreEqual(old.localPosition.y + band.StageLift, foot, .001f);
                 }
                 var lamps = go.GetComponent<TavernLamps>();

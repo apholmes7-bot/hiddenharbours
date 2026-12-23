@@ -92,10 +92,7 @@ namespace HiddenHarbours.Tools.RigBaking
 
         static void BakeSpoon()
         {
-            var source = HeldPropFleet.FamilyNamed(HeldPropMeshDef.TavernFamily);
-            var kitchen = new HeldPropFamily(source.Family, "tavernStageProps", source.CellPath,
-                "the keeper's spoon", extraSymbols: source.ExtraSymbols, materialsBuilder: source.MaterialsBuilder);
-            var spoon = RigPropMeshBaker.BakeHeld(HeldPropFleet.Make(kitchen, "spoon"));
+            var spoon = RigPropMeshBaker.BakeHeld(HeldPropFleet.KitchenSpoon());
             spoon.FlatTones = true;
             EditorUtility.SetDirty(spoon);
         }
