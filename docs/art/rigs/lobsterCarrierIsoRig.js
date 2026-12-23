@@ -128,7 +128,10 @@
     if(_pal[key]) return _pal[key];
     const hullR=fixed.hull || rampFrom(hex('hull'),7), houseR=fixed.house || rampFrom(hex('house'),6,{anchor:0.70});
     const coveR=fixed.cove || (hex('cove')===hex('house') ? houseR : rampFrom(hex('cove'),6,{anchor:0.70}));
-    const gearR=fixed.gear || (hex('gear')===hex('cove') ? coveR : rampFrom(hex('gear'),6,{anchor:0.62}));
+    // Buyer yellow uses the mussel boat's warm machinery shadows. The generated
+    // ramp turns green on the shaded ends of the tanks and the underside of the boom.
+    const gearR=fixed.gear || (hex('gear')==='#d8b548' ?
+      ['#5c4a1e','#7a6228','#987c34','#d0b359','#dec374','#e9d18d'] : hex('gear')===hex('cove') ? coveR : rampFrom(hex('gear'),6,{anchor:0.62}));
     const botR=fixed.bottom || (hex('bottom')==='#2b3338' ? BOOT : rampFrom(hex('bottom'),7,{anchor:0.86, floor:0.50}));
     const mats = { hull:{ramp:hullR,off:0,dith:0},     boot:{ramp:botR,off:0,dith:0},
                    cream:{ramp:houseR,off:0,dith:0},   cove:{ramp:coveR,off:0,dith:0},
