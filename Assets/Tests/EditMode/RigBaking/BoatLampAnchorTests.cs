@@ -408,7 +408,7 @@ namespace HiddenHarbours.Tests.RigBaking
                 {
                     if (hull.Key == "deckBarge")
                     {
-                        // Towed, without a mast or an anchor. Only the sidelights and stern light.
+                        // Towed, with emergency ground tackle but no mast. Only the sidelights and stern light.
                         Assert.AreEqual(3, def.Lamps.Length);
                         LampOf(def, HullLampKind.PortSidelight);
                         LampOf(def, HullLampKind.StarboardSidelight);

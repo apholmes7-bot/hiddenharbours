@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.deck_barge_iso
   SourceSidecar: docs/art/rigs/gameplay/deckBargeIsoRig.deck_barge.walk.json
   SourceRig: docs/art/rigs/deckBargeIsoRig.js
-  DerivedFromRigSha256: 7ae8525508a887c51d08823e80e37d906ffa00d71c320a068dbbf1869776b4e9
+  DerivedFromRigSha256: d72a448e6f308633c3fd55fc2f5edec4199a70d710db650a0210a450fb757a56
   LoaMeters: 18
   Areas:
   - Id: cargo_deck

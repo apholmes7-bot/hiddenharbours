@@ -5,7 +5,7 @@
  "hull": "deck_barge",
  "label": "Harbour deck barge",
  "kind": "open",
- "derivedFromRigSha256": "7ae8525508a887c51d08823e80e37d906ffa00d71c320a068dbbf1869776b4e9",
+ "derivedFromRigSha256": "d72a448e6f308633c3fd55fc2f5edec4199a70d710db650a0210a450fb757a56",
  "authoring": "Written by the rig: DeckBargeIso.byId('deck_barge').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",

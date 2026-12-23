@@ -474,10 +474,10 @@
         {id:'deck_edge',of:'climb',kind:'ladder',z:DECK,waitsOn:['ladderOn'],reason:'No fixed swim ladder.'}],
       rock:ROCK,qa:{fitCheck:fitCheck()}};
   }
-  const barge={walk,...cell,cell,id:HULL_ID,label:HULL_LABEL,kind:'open',faceList:()=>F,partFaces:()=>[],
+  const barge={walk,DIRS:8,...cell,cell,id:HULL_ID,label:HULL_LABEL,kind:'open',faceList:()=>F,partFaces:()=>[],
     interiorFaces:()=>[],doorFaces:()=>[],geometry,matsFor,fitCheck,render,renderCut:(dir,key,o)=>render(dir,o),
     GAIN,BIAS,LN,BAYER,KEY,schemeIds:Object.keys(SCHEMES),defaultScheme:DEFAULT_SCHEME,DWL,cockpitZ:DECK,loa:LOA,navMounts};
   const HULLS={[HULL_ID]:barge};
-  root.DeckBargeIso={...barge,DIRS:8,KEYLINE_DEFAULT,ROCK,rockMotion,F,MATS:palette().mats,
+  root.DeckBargeIso={...barge,KEYLINE_DEFAULT,ROCK,rockMotion,F,MATS:palette().mats,
     palette,SCHEMES,SLOTS,LV,RO,GHOST_ROLES,HULLS,hullIds:[HULL_ID],defaultHull:HULL_ID,byId:id=>HULLS[id]||null};
 })(typeof window !== 'undefined' ? window : globalThis);

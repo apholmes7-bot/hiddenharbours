@@ -205,7 +205,7 @@ namespace HiddenHarbours.Tests.EditMode
             }
 
             TestContext.WriteLine(report.ToString());
-            Assert.AreEqual(51, checkedHulls, "39 fleet hulls plus the expedition yacht, her tender, the motor yacht 84, the jetski, the lease scow, the sea kayak, the oyster skiff, the canoe, the purse seiner, the rescue lifeboat, the scallop dragger and the harbour tug; this table must cover every mesh.");
+            Assert.AreEqual(52, checkedHulls, "39 fleet hulls plus the expedition yacht, her tender, the motor yacht 84, the jetski, the lease scow, the sea kayak, the oyster skiff, the canoe, the purse seiner, the rescue lifeboat, the scallop dragger, the harbour tug and the deck barge; this table must cover every mesh.");
             Assert.IsEmpty(failures.ToString(), "\n" + failures);
         }
 

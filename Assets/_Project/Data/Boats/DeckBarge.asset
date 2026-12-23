@@ -17,7 +17,7 @@ MonoBehaviour:
   Visual: {fileID: 11400000, guid: 4ff8be707ddd30142bb1246a446b4e08, type: 2}
   Sprite: {fileID: 0}
   LengthMeters: 18
-  DraughtMeters: 0.8
+  DraughtMeters: 2.1
   MassKg: 62000
   HoldUnits: 120
   CrewSlots: 3
@@ -33,9 +33,9 @@ MonoBehaviour:
   WindExposure: 0.18
   MaxSafeSeaState: 4
   PainterLengthMeters: 4
-  HasAnchor: 0
-  AnchorMassKg: 0
-  RodeMeters: 0
+  HasAnchor: 1
+  AnchorMassKg: 90
+  RodeMeters: 45
   SeakeepingMassFactor: 4
   SeakeepingLiveliness: 0.24
   SeakeepingDamping: 0.78
