@@ -634,6 +634,14 @@ namespace HiddenHarbours.Tests.RigBaking
                 }
                 if (cabinSole) continue;
 
+                if (hull.Key == "deckBarge")
+                {
+                    // The inboard face of the embedded rub rail is inside the sealed side plate.
+                    // Its bottom is below the sole. Pin both, independently of the classifier.
+                    Assert.AreEqual(1.47f - .095f, lowest, Tight, "scow rub rail underside");
+                    Assert.AreEqual(1.68f, def.WatertightDeckHeightMeters, Tight, "cargo deck sole");
+                    continue;
+                }
                 float delta = lowest - def.WatertightDeckHeightMeters;
                 if (Mathf.Abs(delta) <= Tight) agreeTightly++;
                 if (Mathf.Abs(delta) > Loose)

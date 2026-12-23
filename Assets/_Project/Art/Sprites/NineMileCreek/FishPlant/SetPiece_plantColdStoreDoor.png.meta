@@ -1,0 +1,838 @@
+fileFormatVersion: 2
+guid: 8e4969cc7b80fd14eb27fe1b27caf72e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2595748169756366851
+    second: SetPiece_plantColdStoreDoor_0
+  - first:
+      213: 4792938711068865412
+    second: SetPiece_plantColdStoreDoor_1
+  - first:
+      213: -5157140050233648689
+    second: SetPiece_plantColdStoreDoor_2
+  - first:
+      213: 7992806284863291391
+    second: SetPiece_plantColdStoreDoor_3
+  - first:
+      213: -6876031575912400924
+    second: SetPiece_plantColdStoreDoor_4
+  - first:
+      213: 6073511070223364348
+    second: SetPiece_plantColdStoreDoor_5
+  - first:
+      213: -9083917897213354725
+    second: SetPiece_plantColdStoreDoor_6
+  - first:
+      213: 3563234479532447181
+    second: SetPiece_plantColdStoreDoor_7
+  - first:
+      213: -7635657976149874199
+    second: SetPiece_plantColdStoreDoor_8
+  - first:
+      213: 7714988783621634920
+    second: SetPiece_plantColdStoreDoor_9
+  - first:
+      213: -537363688289407984
+    second: SetPiece_plantColdStoreDoor_10
+  - first:
+      213: -212247709145861756
+    second: SetPiece_plantColdStoreDoor_11
+  - first:
+      213: 6017226066389380143
+    second: SetPiece_plantColdStoreDoor_12
+  - first:
+      213: 1456135443844186687
+    second: SetPiece_plantColdStoreDoor_13
+  - first:
+      213: -877884372454912307
+    second: SetPiece_plantColdStoreDoor_14
+  - first:
+      213: 5548790237659308354
+    second: SetPiece_plantColdStoreDoor_15
+  - first:
+      213: -6538035691393601251
+    second: SetPiece_plantColdStoreDoor_16
+  - first:
+      213: -2461593151461183507
+    second: SetPiece_plantColdStoreDoor_17
+  - first:
+      213: -8670550284775014454
+    second: SetPiece_plantColdStoreDoor_18
+  - first:
+      213: -7151499008370634296
+    second: SetPiece_plantColdStoreDoor_19
+  - first:
+      213: -1252615661043077600
+    second: SetPiece_plantColdStoreDoor_20
+  - first:
+      213: 8347507150663477208
+    second: SetPiece_plantColdStoreDoor_21
+  - first:
+      213: -5473554183647963805
+    second: SetPiece_plantColdStoreDoor_22
+  - first:
+      213: 7212299294747257658
+    second: SetPiece_plantColdStoreDoor_23
+  - first:
+      213: 8258722081471331318
+    second: SetPiece_plantColdStoreDoor_24
+  - first:
+      213: -699879718865784115
+    second: SetPiece_plantColdStoreDoor_25
+  - first:
+      213: -3414152986244998744
+    second: SetPiece_plantColdStoreDoor_26
+  - first:
+      213: -5328859531855324092
+    second: SetPiece_plantColdStoreDoor_27
+  - first:
+      213: -5656688487838974205
+    second: SetPiece_plantColdStoreDoor_28
+  - first:
+      213: -1078019305225349960
+    second: SetPiece_plantColdStoreDoor_29
+  - first:
+      213: -2448100773439317844
+    second: SetPiece_plantColdStoreDoor_30
+  - first:
+      213: -9107373956290548749
+    second: SetPiece_plantColdStoreDoor_31
+  - first:
+      213: 907753272828149777
+    second: SetPiece_plantColdStoreDoor_32
+  - first:
+      213: -2126288686241356545
+    second: SetPiece_plantColdStoreDoor_33
+  - first:
+      213: -6276594411425340207
+    second: SetPiece_plantColdStoreDoor_34
+  - first:
+      213: 1014100441524157696
+    second: SetPiece_plantColdStoreDoor_35
+  - first:
+      213: 2102591511189694002
+    second: SetPiece_plantColdStoreDoor_36
+  - first:
+      213: -6916618385060787254
+    second: SetPiece_plantColdStoreDoor_37
+  - first:
+      213: 2182936021561418095
+    second: SetPiece_plantColdStoreDoor_38
+  - first:
+      213: -1968444017820864002
+    second: SetPiece_plantColdStoreDoor_39
+  - first:
+      213: 8461014262949733160
+    second: SetPiece_plantColdStoreDoor_40
+  - first:
+      213: -2841344805563848278
+    second: SetPiece_plantColdStoreDoor_41
+  - first:
+      213: 6658697118020469590
+    second: SetPiece_plantColdStoreDoor_42
+  - first:
+      213: 4246537514848111874
+    second: SetPiece_plantColdStoreDoor_43
+  - first:
+      213: -3838570306819155506
+    second: SetPiece_plantColdStoreDoor_44
+  - first:
+      213: -1645445645339861106
+    second: SetPiece_plantColdStoreDoor_45
+  - first:
+      213: -830674400212565500
+    second: SetPiece_plantColdStoreDoor_46
+  - first:
+      213: 540013655299677445
+    second: SetPiece_plantColdStoreDoor_47
+  - first:
+      213: -8604781916355779855
+    second: SetPiece_plantColdStoreDoor_48
+  - first:
+      213: -5580175829304758645
+    second: SetPiece_plantColdStoreDoor_49
+  - first:
+      213: -4579832565511687115
+    second: SetPiece_plantColdStoreDoor_50
+  - first:
+      213: -6814107815151827455
+    second: SetPiece_plantColdStoreDoor_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 176
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.28901735, y: 0.8125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df72d4fdacc0afbd0800000000000000
+      internalID: -2595748169756366851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_1
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 176
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.1849711, y: 0.6988636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4837a771d50f38240800000000000000
+      internalID: 4792938711068865412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_2
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 176
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.023121387, y: 0.6761364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc912e0b2782e68b0800000000000000
+      internalID: -5157140050233648689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_3
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 176
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.1849711, y: 0.72727275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fff39c7e7f62cee60800000000000000
+      internalID: 7992806284863291391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_4
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 176
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.28901735, y: 0.83522725}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e73f5566bd6390a0800000000000000
+      internalID: -6876031575912400924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_5
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 176
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.25433525, y: 0.72727275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf0f018b322794450800000000000000
+      internalID: 6073511070223364348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_6
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 176
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.08092485, y: 0.6761364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1dd8c71dc07fe180800000000000000
+      internalID: -9083917897213354725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_7
+      rect:
+        serializedVersion: 2
+        x: 1211
+        y: 176
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.25433525, y: 0.6988636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc594fb51e6237130800000000000000
+      internalID: 3563234479532447181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_8
+      rect:
+        serializedVersion: 2
+        x: 1384
+        y: 176
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.28901735, y: 0.8125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e96531b681b80690800000000000000
+      internalID: -7635657976149874199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_9
+      rect:
+        serializedVersion: 2
+        x: 1557
+        y: 176
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.1849711, y: 0.6988636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86bf3e54c65211b60800000000000000
+      internalID: 7714988783621634920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_10
+      rect:
+        serializedVersion: 2
+        x: 1730
+        y: 176
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.023121387, y: 0.6761364}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01ce0549296ea88f0800000000000000
+      internalID: -537363688289407984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_11
+      rect:
+        serializedVersion: 2
+        x: 1903
+        y: 176
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.48554912, y: 0.72727275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48178f345d1fd0df0800000000000000
+      internalID: -212247709145861756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.6936416, y: 0.83522725}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2c2c5c0a3b718350800000000000000
+      internalID: 6017226066389380143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_13
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 0
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.51445085, y: 0.53977275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f324033a87b353410800000000000000
+      internalID: 1456135443844186687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_14
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 0
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.08092485, y: 0.4090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dce45f180d021d3f0800000000000000
+      internalID: -877884372454912307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_15
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 0
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.25433525, y: 0.52272725}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 241a6d88253410d40800000000000000
+      internalID: 5548790237659308354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_16
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 0
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.28901735, y: 0.60795456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d11b8adbd2b3445a0800000000000000
+      internalID: -6538035691393601251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_17
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 0
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.1849711, y: 0.5056818}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def2f91221aa6ddd0800000000000000
+      internalID: -2461593151461183507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_18
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 0
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.023121387, y: 0.47727272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acfb2dc54740ca780800000000000000
+      internalID: -8670550284775014454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_19
+      rect:
+        serializedVersion: 2
+        x: 1211
+        y: 0
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.49710983, y: 0.52840906}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c1928aca85c0cc90800000000000000
+      internalID: -7151499008370634296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_20
+      rect:
+        serializedVersion: 2
+        x: 1384
+        y: 0
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.7109827, y: 0.64204544}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02eaf6361b0dd9ee0800000000000000
+      internalID: -1252615661043077600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_21
+      rect:
+        serializedVersion: 2
+        x: 1557
+        y: 0
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5317919, y: 0.32386363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d7645bc68d48d370800000000000000
+      internalID: 8347507150663477208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_22
+      rect:
+        serializedVersion: 2
+        x: 1730
+        y: 0
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.08092485, y: 0.18181819}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3655fc858770a04b0800000000000000
+      internalID: -5473554183647963805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SetPiece_plantColdStoreDoor_23
+      rect:
+        serializedVersion: 2
+        x: 1903
+        y: 0
+        width: 173
+        height: 176
+      alignment: 9
+      pivot: {x: 0.25433525, y: 0.30113637}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3be5350ffb371460800000000000000
+      internalID: 7212299294747257658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a1aa2c034a7a14848a8ba45f954401aa
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SetPiece_plantColdStoreDoor_0: -2595748169756366851
+      SetPiece_plantColdStoreDoor_1: 4792938711068865412
+      SetPiece_plantColdStoreDoor_10: -537363688289407984
+      SetPiece_plantColdStoreDoor_11: -212247709145861756
+      SetPiece_plantColdStoreDoor_12: 6017226066389380143
+      SetPiece_plantColdStoreDoor_13: 1456135443844186687
+      SetPiece_plantColdStoreDoor_14: -877884372454912307
+      SetPiece_plantColdStoreDoor_15: 5548790237659308354
+      SetPiece_plantColdStoreDoor_16: -6538035691393601251
+      SetPiece_plantColdStoreDoor_17: -2461593151461183507
+      SetPiece_plantColdStoreDoor_18: -8670550284775014454
+      SetPiece_plantColdStoreDoor_19: -7151499008370634296
+      SetPiece_plantColdStoreDoor_2: -5157140050233648689
+      SetPiece_plantColdStoreDoor_20: -1252615661043077600
+      SetPiece_plantColdStoreDoor_21: 8347507150663477208
+      SetPiece_plantColdStoreDoor_22: -5473554183647963805
+      SetPiece_plantColdStoreDoor_23: 7212299294747257658
+      SetPiece_plantColdStoreDoor_3: 7992806284863291391
+      SetPiece_plantColdStoreDoor_4: -6876031575912400924
+      SetPiece_plantColdStoreDoor_5: 6073511070223364348
+      SetPiece_plantColdStoreDoor_6: -9083917897213354725
+      SetPiece_plantColdStoreDoor_7: 3563234479532447181
+      SetPiece_plantColdStoreDoor_8: -7635657976149874199
+      SetPiece_plantColdStoreDoor_9: 7714988783621634920
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

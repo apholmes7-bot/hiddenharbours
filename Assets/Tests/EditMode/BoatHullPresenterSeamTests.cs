@@ -179,6 +179,7 @@ namespace HiddenHarbours.Tests.EditMode
             "visual.purse_seiner_iso",
             "visual.coast_guard_lifeboat_iso",
             "visual.scallop_dragger_iso",
+            "visual.deck_barge_iso",
             "visual.harbour_tug_iso",
 
             // ---- S1 — the sail rig kit's two sloops (feat/sloops-on-the-dev-key), mesh-only ------------
