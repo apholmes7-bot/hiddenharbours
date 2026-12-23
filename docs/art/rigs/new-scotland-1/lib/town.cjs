@@ -66,9 +66,9 @@ function finish(ctx, fr, day, o) { const L = ctx.CoastalPass.light, dusk = L.rel
   const im = { w: fr.W, h: fr.H, rgba: dusk }; plaza.flatten(im, plaza.wordMask(fr), fr); for (let i = 0; i < fr.W * fr.H; i++) dusk[i * 4 + 3] = day[i * 4 + 3]; 
   for (let i = 0; i < fr.W * fr.H; i++) if (day[i * 4 + 3] && !fr.gb.a[i]) { dusk[i * 4] = day[i * 4] * .4; dusk[i * 4 + 1] = day[i * 4 + 1] * .42; dusk[i * 4 + 2] = day[i * 4 + 2] * .55; } return dusk; }
 
-function fromStores(ctx, def, fr, day, o, geo) { const { ec, nc, d, w, zG } = geo, ax = fr.C.ox + ec * S, ay = fr.C.oy - (nc * SE + zG * CE) * S, dusk = finish(ctx, fr, day, o), g = glow(fr, o), sh = shadowOf(ctx, fr, ctx.WeatherSky.at(DAY), zG, ax, ay), c = cut(fr, [day, dusk, g], ax, ay);
+function fromStores(ctx, def, fr, day, o, geo) { const { ec, nc, d, w, zG } = geo, ax = fr.C.ox + ec * S, ay = fr.C.oy - (nc * SE + zG * CE) * S, dusk = finish(ctx, fr, day, o), g = glow(fr, o), sh = shadowOf(ctx, fr, ctx.WeatherSky.at(DAY), zG, ax, ay), c = cut(fr, [day, dusk, g, require('./snowOn.cjs')(fr, day, /shop\.|step/)], ax, ay);
   const lamps = (fr.mdl.lamps || []).map(l => ({ x: Math.round(fr.C.ox - l.p[0] * S - c.x0), y: Math.round(fr.C.oy - (-l.p[1] * SE + l.p[2] * CE) * S - c.y0), kind: def.lampKind || (Math.abs(l.r - 3) < .01 ? 'gooseneck' : 'porch') }));
-  return { name: def.name, w: c.w, h: c.h, px: c.px, py: c.py, front: Math.round(ay + d / 2 * SE * S - c.y0), day: c.o[0], dusk: c.o[1], glow: c.o[2], shadow: sh, rig: def.rig, version: def.version, metres: { w, d, h: geo.h }, storeys: geo.storeys, lamps, note: def.note }; }
+  return { name: def.name, w: c.w, h: c.h, px: c.px, py: c.py, front: Math.round(ay + d / 2 * SE * S - c.y0), day: c.o[0], dusk: c.o[1], glow: c.o[2], winter: c.o[3], shadow: sh, rig: def.rig, version: def.version, metres: { w, d, h: geo.h }, storeys: geo.storeys, lamps, note: def.note }; }
 
 /* slivers of trim that show through a roof (a fascia's top edge, a wall's head): the shingles beside them run on */
 const POKE = /^(roof\.(fascia|rake|soffit)|wall\.|ms\.wall|face\.|house\.|gable\.barge)/, PLANE = /^(roof(\.(plane|membrane))?|gable\.barge)$/;

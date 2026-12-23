@@ -29,9 +29,9 @@ function glowOf(fr, state) { const gb = fr.gb, EM = fr.mdl.EM, N = fr.W * fr.H, 
   return any ? g : null; }
 function trim(c) { const { w, h } = c; let x0 = w, x1 = -1, y0 = h, y1 = -1; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (c.day[(y * w + x) * 4 + 3]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   const W = x1 - x0 + 1, H = y1 - y0 + 1, cut = (b) => { if (!b) return null; const o = new Uint8ClampedArray(W * H * 4); for (let y = 0; y < H; y++) o.set(b.subarray(((y + y0) * w + x0) * 4, ((y + y0) * w + x0 + W) * 4), y * W * 4); return o; };
-  return Object.assign(c, { w: W, h: H, px: c.px - x0, py: c.py - y0, front: (c.front == null ? c.py : c.front) - y0, day: cut(c.day), dusk: cut(c.dusk), glow: cut(c.glow), lamps: (c.lamps || []).map(l => ({ ...l, x: l.x - x0, y: l.y - y0 })) }); }
+  return Object.assign(c, { w: W, h: H, px: c.px - x0, py: c.py - y0, front: (c.front == null ? c.py : c.front) - y0, day: cut(c.day), dusk: cut(c.dusk), glow: cut(c.glow), winter: cut(c.winter), lamps: (c.lamps || []).map(l => ({ ...l, x: l.x - x0, y: l.y - y0 })) }); }
 function write(out, c) { const f = path.join(out, c.name), at = (n, b) => fs.writeFileSync(f + n + '.png', png(c.w, c.h, b)); at('', c.day); at('-dusk', c.dusk); if (c.glow) at('-glow', c.glow); let sh = null;
   if (c.shadow) { const s = c.shadow, a = new Uint8ClampedArray(s.w * s.h * 4); for (let i = 0; i < s.mask.length; i++) if (s.mask[i]) a[i * 4 + 3] = s.mask[i]; fs.writeFileSync(f + '-shadow.png', png(s.w, s.h, a)); sh = { w: s.w, h: s.h, px: s.px, py: s.py }; }
   if (c.below) { const a = new Uint8ClampedArray(c.w * c.h * 4); for (let i = 0; i < c.below.length; i++) if (c.below[i]) a[i * 4 + 3] = 255; at('-below', a); }
-  fs.writeFileSync(f + '.json', JSON.stringify(Object.assign({}, c, { day: undefined, dusk: undefined, glow: !!c.glow, below: !!c.below, shadow: sh }), null, 1)); }
+  fs.writeFileSync(f + '.json', JSON.stringify(Object.assign({}, c, { day: undefined, dusk: undefined, winter: undefined, glow: !!c.glow, below: !!c.below, shadow: sh }), null, 1)); }
 module.exports = { RIGS, D, png, DAY, DUSK, steady, shadowOf, glowOf, trim, write };

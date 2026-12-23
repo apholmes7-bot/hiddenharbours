@@ -675,6 +675,428 @@
     "top": 9.4
    }
   ],
+  "outcrops": [
+   {
+    "id": "outcrop.nsc_1",
+    "line": [
+     [
+      -51,
+      131
+     ],
+     [
+      -42,
+      134
+     ],
+     [
+      -31,
+      132
+     ]
+    ],
+    "h": 2.2
+   },
+   {
+    "id": "outcrop.nsc_2",
+    "line": [
+     [
+      -10,
+      133
+     ],
+     [
+      2,
+      136
+     ],
+     [
+      15,
+      133
+     ]
+    ],
+    "h": 2.4
+   },
+   {
+    "id": "outcrop.nsc_3",
+    "line": [
+     [
+      66,
+      133
+     ],
+     [
+      78,
+      136
+     ],
+     [
+      92,
+      134
+     ]
+    ],
+    "h": 2.2
+   },
+   {
+    "id": "outcrop.nsc_4",
+    "line": [
+     [
+      -46,
+      173
+     ],
+     [
+      -34,
+      177
+     ],
+     [
+      -18,
+      174
+     ]
+    ],
+    "h": 2.6
+   },
+   {
+    "id": "outcrop.nsc_5",
+    "line": [
+     [
+      -4,
+      180
+     ],
+     [
+      8,
+      182
+     ],
+     [
+      19,
+      179
+     ]
+    ],
+    "h": 2.2
+   },
+   {
+    "id": "outcrop.nsc_6",
+    "line": [
+     [
+      63,
+      178
+     ],
+     [
+      78,
+      181
+     ],
+     [
+      97,
+      177
+     ]
+    ],
+    "h": 2.8
+   },
+   {
+    "id": "outcrop.nsc_7",
+    "line": [
+     [
+      -50,
+      222
+     ],
+     [
+      -36,
+      226
+     ],
+     [
+      -22,
+      223
+     ]
+    ],
+    "h": 3
+   },
+   {
+    "id": "outcrop.nsc_8",
+    "line": [
+     [
+      -10,
+      224
+     ],
+     [
+      2,
+      228
+     ],
+     [
+      14,
+      225
+     ]
+    ],
+    "h": 2.8
+   },
+   {
+    "id": "outcrop.nsc_9",
+    "line": [
+     [
+      66,
+      222
+     ],
+     [
+      80,
+      226
+     ],
+     [
+      100,
+      222
+     ]
+    ],
+    "h": 3
+   },
+   {
+    "id": "outcrop.nsc_10",
+    "line": [
+     [
+      28,
+      73
+     ],
+     [
+      40,
+      76
+     ],
+     [
+      55,
+      74
+     ]
+    ],
+    "h": 2
+   },
+   {
+    "id": "outcrop.nsc_11",
+    "line": [
+     [
+      -178,
+      156
+     ],
+     [
+      -160,
+      160
+     ],
+     [
+      -140,
+      157
+     ]
+    ],
+    "h": 3
+   },
+   {
+    "id": "outcrop.nsc_12",
+    "line": [
+     [
+      -104,
+      158
+     ],
+     [
+      -88,
+      162
+     ],
+     [
+      -72,
+      158
+     ]
+    ],
+    "h": 2.8
+   },
+   {
+    "id": "outcrop.nsc_13",
+    "line": [
+     [
+      -196,
+      196
+     ],
+     [
+      -180,
+      200
+     ],
+     [
+      -166,
+      196
+     ]
+    ],
+    "h": 3
+   },
+   {
+    "id": "outcrop.nsc_14",
+    "line": [
+     [
+      -94,
+      204
+     ],
+     [
+      -80,
+      208
+     ],
+     [
+      -68,
+      204
+     ]
+    ],
+    "h": 3
+   },
+   {
+    "id": "outcrop.nsc_15",
+    "line": [
+     [
+      -346,
+      146
+     ],
+     [
+      -336,
+      149
+     ],
+     [
+      -324,
+      146
+     ]
+    ],
+    "h": 2.2
+   },
+   {
+    "id": "outcrop.nsc_16",
+    "line": [
+     [
+      -268,
+      184
+     ],
+     [
+      -254,
+      188
+     ],
+     [
+      -240,
+      185
+     ]
+    ],
+    "h": 2.6
+   },
+   {
+    "id": "outcrop.nsc_17",
+    "line": [
+     [
+      116,
+      142
+     ],
+     [
+      134,
+      146
+     ],
+     [
+      154,
+      143
+     ]
+    ],
+    "h": 2.6
+   },
+   {
+    "id": "outcrop.nsc_18",
+    "line": [
+     [
+      160,
+      128
+     ],
+     [
+      176,
+      132
+     ],
+     [
+      194,
+      128
+     ]
+    ],
+    "h": 2.6
+   },
+   {
+    "id": "outcrop.nsc_19",
+    "line": [
+     [
+      306,
+      122
+     ],
+     [
+      318,
+      126
+     ],
+     [
+      332,
+      122
+     ]
+    ],
+    "h": 2.6
+   },
+   {
+    "id": "outcrop.nsc_20",
+    "line": [
+     [
+      352,
+      152
+     ],
+     [
+      370,
+      156
+     ],
+     [
+      390,
+      152
+     ]
+    ],
+    "h": 3
+   },
+   {
+    "id": "outcrop.nsc_21",
+    "line": [
+     [
+      112,
+      168
+     ],
+     [
+      128,
+      172
+     ],
+     [
+      150,
+      169
+     ]
+    ],
+    "h": 3
+   },
+   {
+    "id": "outcrop.nsc_22",
+    "line": [
+     [
+      166,
+      186
+     ],
+     [
+      184,
+      190
+     ],
+     [
+      202,
+      186
+     ]
+    ],
+    "h": 3
+   }
+  ],
+  "islands": [
+   {
+    "id": "island.nsc_landing",
+    "poly": [
+     [
+      26,
+      47
+     ],
+     [
+      57.5,
+      47
+     ],
+     [
+      57.5,
+      93
+     ],
+     [
+      26,
+      93
+     ]
+    ],
+    "what": "bedrock left standing between the way in and the way off"
+   }
+  ],
   "walls": [
    {
     "id": "wall.nsc_landing_west",
@@ -3189,8 +3611,8 @@
     "id": "lot.nsc_booth",
     "what": "the lanes' ticket booth",
     "at": [
-     26.8,
-     66
+     27.4,
+     63
     ],
     "size": [
      3,
@@ -3200,25 +3622,25 @@
     "faces": "S",
     "footprint": [
      [
-      25.3,
-      66
+      25.9,
+      63
      ],
      [
-      28.3,
-      66
+      28.9,
+      63
      ],
      [
-      28.3,
-      67.929
+      28.9,
+      64.929
      ],
      [
-      25.3,
-      67.929
+      25.9,
+      64.929
      ]
     ],
     "door": [
-     26.8,
-     65.4
+     27.4,
+     62.4
     ]
    },
    {
@@ -3763,6 +4185,31 @@
  ],
  "heaths": [
   {
+   "id": "heath.nsc_shore",
+   "poly": [
+    [
+     -206,
+     78
+    ],
+    [
+     -62,
+     77
+    ],
+    [
+     -62,
+     96
+    ],
+    [
+     -172,
+     96
+    ],
+    [
+     -196,
+     102
+    ]
+   ]
+  },
+  {
    "id": "heath.nsc_west",
    "poly": [
     [
@@ -3872,6 +4319,7 @@
    "wood.nsc_east"
   ],
   "Heath": [
+   "heath.nsc_shore",
    "heath.nsc_west",
    "heath.nsc_headland",
    "heath.nsc_hill",
@@ -4470,14 +4918,14 @@
   "waterShare": 0.554,
   "paintM2": {
    "Silt": 282570.75,
-   "Grass": 153406.75,
+   "Grass": 152639.5,
    "Dirt": 47377,
-   "Shelf": 31204,
-   "Talus": 10078,
+   "Shelf": 31721,
+   "Talus": 9998.75,
    "Mud": 4079.25,
    "Irishmoss": 3999.75,
    "Rockweed": 2296,
-   "Ledge": 1578.25,
+   "Ledge": 1907.75,
    "Shingle": 528.25,
    "Path": 482
   }
@@ -4487,9 +4935,9 @@
    "file": "NewScotlandSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG (IHDR, one IDAT, IEND), 1920 x 1120, codes big-endian, filter 0, deflate 9",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 1943016,
-   "fileSha256": "ecb44cc091c6bb2e3213732ce58ac07263e56108f29a903cecbc7f96b39bf140",
-   "pixelsSha256": "295f1078e2aff2d61ee2203ddfd170cfef850737e5892b0d2600cb749d577b9d"
+   "fileBytes": 1961184,
+   "fileSha256": "3215d76930ee9500a957b9c45de59216d666dfedc22b605adfdd5ed2b179ddab",
+   "pixelsSha256": "853f0047bd7988246d089e19033b35506caa4da00205759ddc60dde7309dc049"
   },
   "still": {
    "file": "NewScotlandSeabed_StillTex_plan.png",
@@ -4509,9 +4957,9 @@
     "Sand",
     "Shingle"
    ],
-   "fileBytes": 36032,
-   "fileSha256": "e800ed25c43b510920af974c3d708053361eaa2d87b76aa1b8af835650684126",
-   "pixelsSha256": "9d66df1597d97b76723bcb9fe5a91b2045928b562c3c6d2d8492f2d12fc78898"
+   "fileBytes": 36938,
+   "fileSha256": "530a67d8ecced528196ebbe31f2239b7abd25c6fb50ac6cdf980bccd9a2ab72a",
+   "pixelsSha256": "ff03afec0ec1c8a4a1720adc69efdd36a8ed03d624e276777440f71a6ec1e1a3"
   },
   "splatB": {
    "file": "NewScotlandSplatB.png",
@@ -4523,9 +4971,9 @@
     "Silt",
     "Dirt"
    ],
-   "fileBytes": 41416,
-   "fileSha256": "c3f7527d31c2d0735d964061e8c92e9e1f59b88173fcc5811dad44c56b00b35c",
-   "pixelsSha256": "fbeb3e682cb3378b9350f9add19f2b756c4add697100bf7c91dde03479a9522f"
+   "fileBytes": 42032,
+   "fileSha256": "3ad63a93cdcb1f87c9242bdabd1199bc23f3cb9637f1533ee5837022295bc42b",
+   "pixelsSha256": "68a00d9fd42c073f456c17d3eec303ccfaad7dbcd01242152add0123794f0019"
   },
   "splatC": {
    "file": "NewScotlandSplatC.png",
@@ -4537,9 +4985,9 @@
     "Foreshore",
     "Talus"
    ],
-   "fileBytes": 19627,
-   "fileSha256": "5bd8b5aa4f43173ef07ee50dd3b9ef1c7fc106362334f7aa1b23fc7097319758",
-   "pixelsSha256": "617aeea31833bfd3ee231497c64b7a30f19429d43c552bd1ae3607dbde4808f7"
+   "fileBytes": 19524,
+   "fileSha256": "61ca6902e1b5188e3c393d62fa13f49aa4b30add494e852373c97f9d782207c9",
+   "pixelsSha256": "1579672eebf632ae736aaf76cfb02cc4d08b09c0cd667924ce4aa9a358533137"
   },
   "splatD": {
    "file": "NewScotlandSplatD.png",
@@ -4551,9 +4999,9 @@
     "Musselbed",
     "Oysterreef"
    ],
-   "fileBytes": 16384,
-   "fileSha256": "4e2711ce7cdf425ecdca3e83eb39bb139196a9d61f6351380b564eb2331cd70b",
-   "pixelsSha256": "b993a23c1ff94394eef9619df8a2045e1c842dfee46edf10656ed4fb1a78c185"
+   "fileBytes": 17758,
+   "fileSha256": "83e6e54a72638962c3d7d556f92255c33c02d22e537b5aa3026f0bc3e3adac46",
+   "pixelsSha256": "1491ba40301cd1d9abb1add051a55707c57c80ba78de07ca755f95f59dd27291"
   },
   "splatE": {
    "file": "NewScotlandSplatE.png",

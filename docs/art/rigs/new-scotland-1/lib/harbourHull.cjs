@@ -16,6 +16,8 @@ const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const readRig = (f) => fs.readFileSync(path.isAbsolute(f) ? f : path.join(RIGS, f), 'utf8').replace(/^\uFEFF/, '');
 
 function patch(src, name) {
+  /* New Scotland: the ships of cargo-fleet-1 have a painter of their own; the same three taps are set into it, in memory only */
+  if (src.includes('for(const [faces,push,front] of lists) for(const f of faces){')) return src.replace('for(const [faces,push,front] of lists) for(const f of faces){', 'for(const [faces,push,front] of lists) for(const f of (globalThis.__HG?globalThis.__HG.with(faces):faces)){').replace('m=M[f.mat], i=', 'm=f.__M||M[f.mat], i=').replace('db=(f.db||0)+push;', 'db=(f.db||0)+push; if(globalThis.__HG&&f!==globalThis.__HG.last)globalThis.__HG.see(f,m);').replace('if(d<Z[j]){ Z[j]=d;', 'if(d<Z[j]){ if(globalThis.__HG)globalThis.__HG.hit(j,d,f); Z[j]=d;');
   const re = /if\s*\(\s*deff\s*<\s*zbuf\[i\]\s*\)\s*\{/g; let m, out = '', at = 0, n = 0;
   while ((m = re.exec(src))) {
     let seg = src.slice(at, m.index);

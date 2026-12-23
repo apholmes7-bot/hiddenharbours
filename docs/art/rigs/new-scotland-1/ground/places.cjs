@@ -3,6 +3,7 @@
    build.cjs makes the ground files and plan.json from this; the scenes, the pictures and the checks read the same numbers. */
 const P = module.exports = {};
 P.SIZE = [960, 560]; P.X0 = -480; P.Y1 = 280; P.PER = 2; P.RANGE = [-24, 24]; P.TIDE = 2.2; P.PICTURE_TIDE = 1.1;
+P.setting = { word: 'New Scotland lies south-east of the home region, across a large ocean strait (the director, 2026-12-23).', means: ['home lies to the north-west, out of sight: no shore of home is drawn, and none is seen from the hill', 'the west edge is open ocean along its whole length, and every ship comes in from there', 'the crossing is a voyage of its own and is not in this region'] };
 /* the shore at mean water, the land on its left hand going round; walls are steps, the rest is boulders and ledge */
 P.coast = [[-358, 300], [-358, 88], [-300, 88], [-297, 104], [-291, 118], [-290, 142], [-214, 142], [-212, 118], [-215, 96], [-209, 76], [-190, 71], [-168, 76], [-140, 73], [-112, 77], [-86, 72], [-60, 74], [-60, 5], [85, 5], [85, 0], [340, 0], [340, -60], [441, -60],
   [462, -66], [473, -92], [470, -132], [444, -160], [404, -176], [352, -186], [304, -201], [252, -224], [206, -252], [168, -300], [520, -300], [520, 300]];
@@ -53,7 +54,11 @@ P.bluffs = [
   { id: 'bluff.nsc_hill', line: [[118, 226], [140, 229], [168, 227], [186, 231]], foot: 13.5, top: 18.5 },
   { id: 'bluff.nsc_rope', line: [[204, 176], [232, 179], [262, 176], [300, 180]], foot: 6.4, top: 10.4 },
   { id: 'bluff.nsc_east', line: [[338, 126], [372, 122], [404, 126]], foot: 5.4, top: 9.4 }];
-P.hill = { id: 'hill.nsc', at: [150, 250], top: 22, r: [10, 34], at0: 14, what: 'a bench, the storm mast, the way back seen over the roofs' };
+/* outcrops: the bedrock left standing in yards and heath, a step of one to three metres that faces the player and runs back level behind. line, height */
+P.outcrops = [[[-51, 131], [-42, 134], [-31, 132], 2.2], [[-10, 133], [2, 136], [15, 133], 2.4], [[66, 133], [78, 136], [92, 134], 2.2], [[-46, 173], [-34, 177], [-18, 174], 2.6], [[-4, 180], [8, 182], [19, 179], 2.2], [[63, 178], [78, 181], [97, 177], 2.8], [[-50, 222], [-36, 226], [-22, 223], 3], [[-10, 224], [2, 228], [14, 225], 2.8], [[66, 222], [80, 226], [100, 222], 3],
+  [[28, 73], [40, 76], [55, 74], 2.0], [[-178, 156], [-160, 160], [-140, 157], 3], [[-104, 158], [-88, 162], [-72, 158], 2.8], [[-196, 196], [-180, 200], [-166, 196], 3], [[-94, 204], [-80, 208], [-68, 204], 3], [[-346, 146], [-336, 149], [-324, 146], 2.2], [[-268, 184], [-254, 188], [-240, 185], 2.6], [[116, 142], [134, 146], [154, 143], 2.6], [[160, 128], [176, 132], [194, 128], 2.6], [[306, 122], [318, 126], [332, 122], 2.6], [[352, 152], [370, 156], [390, 152], 3], [[112, 168], [128, 172], [150, 169], 3], [[166, 186], [184, 190], [202, 186], 3]].map((o, i) => ({ id: 'outcrop.nsc_' + (i + 1), line: o.slice(0, 3), h: o[3] }));
+P.islands = [{ id: 'island.nsc_landing', poly: [[26, 47], [57.5, 47], [57.5, 93], [26, 93]], what: 'bedrock left standing between the way in and the way off' }];
+P.hill = { id: 'hill.nsc', at: [150, 250], top: 22, r: [10, 34], at0: 14, what: 'a bench, the storm mast, and over the roofs the open ocean she came across; home is too far off to be seen' };
 P.roads = [
   { id: 'road.nsc.shore', name: 'the shore road', cls: 'route', surface: 'asphalt', width: 5.8, pts: [[-252, 160], [-236, 156], [-222, 146], [-206, 122], [-190, 106], [-170, 100], [-60, 100], [320, 100], [372, 98], [420, 86], [452, 74], [480, 70]], z: [5, 5, 4.6, 4.4, 4.2, 4, 4, 4, 4.6, 5.4, 6, 6] },
   { id: 'road.nsc.main_street', name: 'Main Street', cls: 'town', surface: 'setts', width: 5, pts: [[40, 100], [40, 226]], z: [4, 16], grade: 0.1, steps: 'a stair and a handrail on the east side; lorries stay below' },
@@ -80,7 +85,7 @@ P.woods = [
   { id: 'wood.nsc_headland', kind: 'spruce', poly: [[-340, 180], [-302, 190], [-306, 280], [-350, 280], [-350, 210]] }, { id: 'wood.nsc_west', kind: 'spruce', poly: [[-296, 196], [-240, 186], [-200, 190], [-172, 236], [-160, 280], [-306, 280]] },
   { id: 'wood.nsc_middle', kind: 'spruce', poly: [[-96, 226], [-60, 214], [-60, 262], [14, 262], [14, 280], [-150, 280], [-124, 238]] }, { id: 'wood.nsc_north', kind: 'spruce', poly: [[196, 232], [300, 200], [340, 180], [360, 222], [420, 210], [430, 150], [480, 140], [480, 280], [196, 280]] },
   { id: 'wood.nsc_east', kind: 'spruce', poly: [[464, 56], [480, 56], [480, -280], [320, -280], [250, -262], [276, -226], [330, -204], [404, -186], [452, -168], [478, -136], [478, -88], [466, -54]] }];
-P.heaths = [{ id: 'heath.nsc_west', poly: [[-196, 124], [-66, 122], [-60, 210], [-100, 226], [-176, 232], [-206, 186]] }, { id: 'heath.nsc_headland', poly: [[-354, 92], [-303, 92], [-304, 186], [-354, 200]] }, { id: 'heath.nsc_hill', poly: [[108, 232], [192, 234], [190, 276], [108, 276]] }, { id: 'heath.nsc_east', poly: [[330, 128], [424, 128], [420, 204], [360, 216], [320, 186]] }];
+P.heaths = [{ id: 'heath.nsc_shore', poly: [[-206, 78], [-62, 77], [-62, 96], [-172, 96], [-196, 102]] }, { id: 'heath.nsc_west', poly: [[-196, 124], [-66, 122], [-60, 210], [-100, 226], [-176, 232], [-206, 186]] }, { id: 'heath.nsc_headland', poly: [[-354, 92], [-303, 92], [-304, 186], [-354, 200]] }, { id: 'heath.nsc_hill', poly: [[108, 232], [192, 234], [190, 276], [108, 276]] }, { id: 'heath.nsc_east', poly: [[330, 128], [424, 128], [420, 204], [360, 216], [320, 186]] }];
 P.gardens = [{ id: 'garden.nsc_cove', poly: [[-236, 166], [-222, 164], [-220, 174], [-234, 176]] }, { id: 'garden.nsc_terrace', poly: [[-50, 176], [-38, 176], [-38, 186], [-50, 186]] }];
 /* buildings. at: the middle of the front wall's foot. size: true metres, width and depth; the footprint on the map is width by depth x 0.643 (ADR 0042) */
 const L = (id, what, x, y, w, d, z, o) => Object.assign({ id: 'lot.nsc_' + id, what, at: [x, y], size: [w, d], z, faces: 'S' }, o);
@@ -97,7 +102,7 @@ P.lots = [
   L('market', 'the market hall', 130, 117, 36, 16, 4.4, { door: [130, 116.4] }), L('ropeworks', 'the rope works', 250, 149, 72, 8, 6, { door: [222, 148.4] }),
   L('shed_1', 'the granite shed', 112, 44, 26, 14, 3.4), L('shed_2', 'the spruce shed', 158, 44, 30, 14, 3.4), L('shed_3', 'the transit shed', 244, 44, 30, 14, 3.4), L('coldstore', 'the cold store', 290, 44, 22, 14, 3.4),
   L('pumphouse', 'the dock\'s pump house', 428, -30, 9, 8, 3.4), L('yardshed', 'the yard\'s shop', 386, 6, 24, 12, 3.4),
-  L('waiting', 'the waiting room and tickets', -34, 79, 18, 10, 3.4), L('booth', 'the lanes\' ticket booth', 26.8, 66, 3, 3, 3.4),
+  L('waiting', 'the waiting room and tickets', -34, 79, 18, 10, 3.4), L('booth', 'the lanes\' ticket booth', 27.4, 63, 3, 3, 3.4),
   L('cove_a', 'one of the oldest houses', -276, 158, 8, 7, 5.6), L('cove_b', 'one of the oldest houses', -262, 170, 7, 6.5, 6.6), L('cove_c', 'one of the oldest houses', -240, 178, 7.6, 7, 7), L('cove_d', 'one of the oldest houses', -222, 158, 7, 6.5, 5.6), L('cove_shed_a', 'a gear shed on the wharf', -282, 144, 5, 4, 3.5), L('cove_shed_b', 'a gear shed', -230, 144.5, 5.5, 4, 3.5),
   L('keeper', 'the keeper\'s house', -322, 132, 9, 7.5, 12), L('fog', 'the fog signal house', -348, 116, 5, 4, 12)];
 /* seventeen mini regions, and the last 28 m of B1 and C1 */

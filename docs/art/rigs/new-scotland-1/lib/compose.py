@@ -75,8 +75,11 @@ def draw(i, x, y):
     j = cell(i['c'])['j']; k = clip(x - j['px'], y - j['py'], j['w'], j['h'])
     if k is None: return
     if i.get('wake'): wake(i, x, y)
-    c = full(i['c']); s = c['img'][k[2], k[3]]; on = s[..., 3] > 0; dst = img[k[0], k[1]]; g = glow[k[0], k[1]]
-    if c['depth'] is not None:
+    lim = i.get('clip')
+    c = full(i['c']); s = c['img'][k[2], k[3]]; on = (s[..., 3] > 0).copy(); dst = img[k[0], k[1]]; g = glow[k[0], k[1]]
+    if lim is not None:                                  # a pit's own opening, or the edge that hides what stands in it
+        a, b, e, f = [round(v * M) for v in lim]; xs = np.arange(k[1].start, k[1].stop) + OX; ys = np.arange(k[0].start, k[0].stop) + OY; on &= (xs >= a) & (xs < e); on &= ((ys >= b) & (ys < f))[:, None]
+    if c['depth'] is not None and not i.get('dry'):
         d = c['depth'][k[2], k[3]]; b = (d > 0) & on
         for lo, hi, t in ((1, 2, .34), (3, 5, .62), (6, 9, .84)): m = b & (d >= lo) & (d <= hi); dst[m] = (s[..., :3][m] * (1 - t) + dst[m] * t).astype(np.uint8)
         r, q = np.nonzero(b & (d <= 1)); lace(r + k[0].start, q + k[1].start); on = on & ~b
