@@ -15,13 +15,13 @@ node places11.js               what stands where on St Peters, and the pictures 
 | `coastRig11.js` | the loader. Global `CoastRig11` |
 | `stone11.js` | part 1, the rock faces: red-brown and tan |
 | `soil11.js` | part 1, the soil face |
-| `lip11.js`, `LipSeasons.json` | part 2, the grass edge and its four seasons |
+| `lip11.js`, `LipSeasons.json` | part 2, the grass edge, the lip of a drop whose face is hidden, and the four seasons |
 | `block11.js` | one loose block, shared by rubble, rockfall and talus |
 | `joins11.js` | part 3, the pieces that hide joins |
 | `floor11.js` | part 4, ground tiles in the pass 9 format |
 | `rocks11.js` | part 5, ten rock forms in sandstone and granite, on the rock kit's shapes |
-| `banks11.js` | part 6, low ground to high ground: banks 2 to 9.5 m high, a path's steps, a brook's ledges, the edge and the steps of a drop that faces away, and `bankLine` and `edgeLine`, which pick the pieces for a stretch |
-| `places11.js`, `StPetersBanks.json` | real places on St Peters, today and new, and the list of pieces for the island |
+| `banks11.js` | part 6, low ground to high ground: banks 2 to 9.5 m high, a path's steps, a brook's ledges, a path's steps up a drop that faces away, and `bankLine`, which picks the pieces for a stretch |
+| `places11.js`, `StPetersBanks.json` | real places on St Peters, today and new, and the list for the island: pieces, lips, stairs, walls, ground to paint again |
 | `bank11.js` | the low bank scene. Its weed is drawn by the shore plant kit (`../plants-shore-6`), which is loaded and not copied. `PLANTS6` can name another copy of its `shorePlantRig6.js`. Without the kit the scene has no weed |
 | `light11.js` | the game's cliff relight, ported, for looking |
 | `today11.js`, `scene11.js`, `sheets11.js` | today's art, the test headland, the sheets |
@@ -44,9 +44,12 @@ How it goes into the game: [`docs/art/coast-11-intake.md`](../../coast-11-intake
   beach in steps you can count, and a 3 m bank is half a 6 m one.
 - **A bank that runs up the screen is a flight of short faces**, each standing out in front of the last. Never a smear, a slant or a ruled upright.
 - **A way up looks like one.** A path climbs in visible steps, a brook comes down over ledges. Everything else is a face.
-- **A drop that faces away is told by what it hides.** Its face cannot be seen, so the edge stands up instead: long grass on the brow, a dark hollow past it, and the
-  heads of bushes that come up out of it and are cut off by the turf. A path that climbs toward you is a sunken stair, darker the lower it lies.
-- **Low ground and high ground are never the same colour at an edge.** Wet peat and mud stay at the foot, grass runs to the brow.
+- **A drop that faces away has a lip, and the lip never breaks.** Its face cannot be seen, so one line says it all: a thick roll of turf with a lit crest, long grass standing on it,
+  the soil's cut edge, then the dark. Past the dark the bank goes down in broken steps, paler toward a ragged foot. No bushes: they make a hedge of it. No dark line at the foot:
+  it makes a ditch of it.
+- **A lip that runs up the screen is drawn for it.** Its grass and stones stand upright. It is not the other one laid on its side.
+- **A path that climbs toward you is a sunken stair**, darker the lower it lies, cut through the lip.
+- **Wet ground stays low.** Peat and mud at the foot, grass to the brow.
 - **A brook that runs slantwise falls twice.** Each ledge is square to you and stands on the brook's own line, with a shelf between.
 - **What the game does live is not painted in**: shadow, wet foot, tide marks, foam, snow.
 
@@ -60,10 +63,12 @@ How it goes into the game: [`docs/art/coast-11-intake.md`](../../coast-11-intake
 | `faces-24m` | a 24 m run of each skin, and a change of skin |
 | `faces-red-all`, `-tan-all`, `-soil-all` | five directions, three slopes |
 | `grass-edge`, `grass-edge-seasons` | the four strips, the four seasons |
-| `west-point` | the west point and the marsh valley behind it, today and new: a bank that faces you, an edge that faces away, and a path over both |
-| `low-to-high` | six real places on St Peters where low ground meets high, today and new. The brooks' water is laid flat, and the sea is drawn up the rock, for the picture only |
+| `north-shore` | the point on the north shore, today and new: a lip round three sides, and two stairs through it |
+| `lip-hidden-drop` | the two lips of a hidden drop: four seasons, along a slope, round a point, up both sides |
+| `west-point` | the west point and the marsh valley behind it, today and new: a bank that faces you, a lip that faces away, and a path over both |
+| `low-to-high` | eight real places on St Peters where low ground meets high, today and new. The brooks' water is laid flat, and the sea is drawn up the rock, for the picture only |
 | `light-head` | the 11 m head the lighthouse stands on, today and new. The buildings are not drawn |
-| `bank-pieces` | every bank, path step, brook piece, and the pieces that face away |
+| `bank-pieces` | every bank, path step and brook piece, and the stairs through a lip |
 | `join-pieces` | the bare join, then each piece standing over it |
 | `ground-tiles`, `rocks` | today and new |
 
@@ -88,7 +93,7 @@ How it goes into the game: [`docs/art/coast-11-intake.md`](../../coast-11-intake
 - The slimmer tall buttress (B and D) is still rather upright. The outside corner is plain for its height.
 - A bank that turns away from you is steps of 1.7 to 3.5 m. Close up you can tell that they are pieces.
 - The west point's cliff has room for three steps only, so they are big ones.
-- The edge seen from behind reads as a drop because of what lies past it. Green against green it is only a hedge: the low ground has to be another colour.
+- The lip of a hidden drop is the same width over a 2 m bank and an 11 m cliff. It says that there is a drop, not how deep it is.
 - The foot of the light's head is a clean line in the picture. The rough outline of a foot is the game's work.
 - Full eelgrass is the busiest ground of the ten (4.9 % lone pixels, limit 5).
 - The tan and the red-brown sit close together. They read as one coast, but the change of skin is quieter than it was.

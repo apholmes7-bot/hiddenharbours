@@ -5,7 +5,7 @@
    faces/  Sandstone_<dir>[_S76|_S62]_{index,normal,mask}.png    red-brown, 384 x 288
            SandstoneTan_<dir>...                                 tan, same places, same beds
            Till_<dir>...                                         the soil face
-   lips/   TurfLip.png, TurfLip_Bank.png, TurfLip_Edge.png, TurfLip_Ledge.png and LipSeasons.json
+   lips/   TurfLip.png, TurfLip_Bank.png, TurfLip_Edge.png, TurfLip_Ledge.png, the two new ones TurfLip_Away.png and TurfLip_Side.png, and LipSeasons.json
    floor/  <Name><_Lo||_Hi>.png + _normal, _light, _detail, and TerrainRelight.json, as pass9/bakePass9.js writes them
    joins/  <Form>_sandstone.png + _unlit, _mask, _normal: 8 columns (A, B red-brown, C, D tan, then the four mirrored),
            3 rows (dry, wet, awash), and Joins.json
@@ -42,7 +42,7 @@ function sheet(make) {
 function bake(emit, only) {
   const want = (k) => !only || only.includes(k), side = {};
   if (want('faces')) for (const skin of ['red', 'tan', 'soil']) for (const sl of Object.keys(SLOPES)) for (const a of DIRS) { const { ch } = C.face(skin, a, sl); for (const k of ['_index', '_normal', '_mask']) emit(`faces/${NAMES[skin]}_${a}${SLOPES[sl]}${k}`, 384, 288, ch[k]); }
-  if (want('lips')) for (const n of Object.keys(C.LIP.STRIPS)) { const s = C.lip(n, 'summer'); emit('lips/' + n, s.W, s.H, s.rgba); }
+  if (want('lips')) for (const n of [...Object.keys(C.LIP.STRIPS), ...Object.keys(C.LIP.FAR)]) { const s = C.lip(n, 'summer'); emit('lips/' + n, s.W, s.H, s.rgba); }
   if (want('floor') && C.FLOOR) { side.floor = []; for (const key of Object.keys(C.FLOOR.MAKE)) for (let q = 0; q < 3; q++) { const name = key[0].toUpperCase() + key.slice(1) + STEP[q], m = tileMaps(C.floor(key, q), name); side.floor.push(m.row); for (const k of Object.keys(m.maps)) emit('floor/' + name + k, 256, 256, m.maps[k]); } }
   if (want('joins') && C.JOINS) { side.joins = {}; for (const f of Object.keys(C.JOINS.FORMS)) { const s = sheet((variant, tide, mirror) => C.join(f, { variant, tide, mirror })); side.joins[f] = { cell: C.JOINS.FORMS[f].cell, pivot: s.pivot, role: C.JOINS.FORMS[f].role, height: C.JOINS.FORMS[f].height }; for (const k of Object.keys(s.maps)) emit(`joins/${f}_sandstone${k === 'albedo' ? '' : '_' + k}`, s.w, s.h, s.maps[k]); } }
   if (want('rocks') && C.ROCKS) for (const f of C.ROCKS.FORMS) for (const stone of C.ROCKS.STONES) { for (let dress = 0; dress < 3; dress++) { const s = sheet((variant, tide, mirror) => C.rock(f, { variant, tide, mirror, stone, dress })); for (const k of Object.keys(s.maps)) emit(`rocks/${C.ROCKS.NAME[f]}_${stone}${['', '_barnacled', '_weeded'][dress]}${k === 'albedo' ? '' : '_' + k}`, s.w, s.h, s.maps[k]); } }
@@ -50,7 +50,7 @@ function bake(emit, only) {
   return side;
 }
 /* what the placer needs to know of a bank piece: where its foot and brow are in the cell, how wide each variant stands, and whether it lies on the ground */
-function bankCard(f, pivot) { const F = C.BANKS.FORMS[f], v = [0, 1, 2, 3]; return { role: F.role, skins: F.skins, cell: F.cell, pivot, browRow: C.BANKS.TOP, metres: F.metres, ground: !!F.steps && F.steps !== 3, faces: F.back ? 'away' : 'you', widthM: v.map(q => +(C.bank(f, { variant: q, skin: F.skins[0] }).half / 16).toFixed(2)), openSide: v.map(q => F.steps && F.steps !== 3 ? 'none' : C.BANKS.SHAPE[q].open ? 'left, mirrored right' : 'none') }; }
+function bankCard(f, pivot) { const F = C.BANKS.FORMS[f], v = [0, 1, 2, 3]; return { role: F.role, skins: F.skins, cell: F.cell, pivot, browRow: C.BANKS.TOP, metres: F.metres, ground: !!F.steps, faces: F.back ? 'away' : 'you', widthM: v.map(q => +(C.bank(f, { variant: q, skin: F.skins[0] }).half / 16).toFixed(2)), openSide: v.map(q => F.steps ? 'none' : C.BANKS.SHAPE[q].open ? 'left, mirrored right' : 'none') }; }
 /* a join piece described the way the rock importer reads a rock: a row for RockPx.json and a sidecar with its foot point and size */
 function joinCard(form) {
   const F = C.JOINS.FORMS[form], key = form[0].toLowerCase() + form.slice(1), m = (v) => +(v / 32).toFixed(2), variants = [0, 1, 2, 3].map(v => {

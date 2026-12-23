@@ -4,9 +4,9 @@ Art source: [`docs/art/rigs/coast-11/`](rigs/coast-11/README.md). Nothing here i
 this was made without an engine or a GPU. The checks are Node checks and the light on the sheets is a port of the cliff relight.
 
 Look first at `rigs/coast-11/review/shore-scene.png` (a 9 m headland) and `bank-scene.png` (a 2 to 3 m bank): today on the left, this on the
-right, the same plan. Then `low-to-high.png`: six places on St Peters where low ground
-meets a cliff, drawn from the island's own data, `west-point.png`: a valley between two
-fields, and `light-head.png`: the 11 m head under the lighthouse.
+right, the same plan. Then `low-to-high.png`: eight places on St Peters where low ground
+meets a cliff, drawn from the island's own data, `north-shore.png`: a lip on
+the drops that face away, `west-point.png`: a valley between two fields, and `light-head.png`: the 11 m head under the lighthouse.
 
 `node docs/art/rigs/coast-11/bakeCoast11.js <outDir>` writes every picture named below, a `manifest.json` with sizes and hashes,
 and three ready-made painter scripts.
@@ -31,6 +31,7 @@ and three ready-made painter scripts.
 | `faces/SandstoneTan_*` | `Art/Terrain/CliffStyles/Coursed/SandstoneCoursed_*` | tan |
 | `faces/Till_*` | `Art/Terrain/Cliffs/Faces/Till_*` | soil |
 | `lips/TurfLip`, `_Bank`, `_Edge`, `_Ledge` | `Art/Terrain/CliffStyles/TurfLip/*` | same sizes, same edge rows, same four alpha levels |
+| `lips/TurfLip_Away`, `lips/TurfLip_Side` | nothing | 2048 x 128, edge on row 26, alpha 0 or 255. The lip of a drop whose face is hidden, section 3 |
 | `lips/LipSeasons.json` | nothing | five grass colours for each of four seasons |
 | `floor/<Name>{_Lo,,_Hi}` with four maps, `TerrainRelight.json` | the ten pass 9 grounds of those names | same format |
 | `rocks/<Form>_<stone>[_barnacled\|_weeded]` with four maps | the same sheets of the rock kit, for ten forms in sandstone and granite | same cells and foot points |
@@ -116,24 +117,28 @@ walls, so the beds run on.
 | `Bank2`, `3`, `4`, `5`, `65` | 2, 3, 4, 5, 6.5 m | red-brown, tan, soil | the bank |
 | `Bank8`, `Bank95` | 8, 9.5 m | red-brown, tan | the last steps up to a tall wall |
 | `Steps2` to `Steps5` | 2 to 5 m | soil | a path climbing a bank. Lies on the ground, under people |
-| `Edge2`, `Edge4` | under and over 3 m | soil | a brow that faces away, seen from behind. **Foot point on the brow**, not at the bottom |
-| `Rise2` to `Rise4` | 2 to 4 m | soil | a path that climbs toward the viewer. Lies on the ground. Foot point at its near, high end |
+| `Rise2` to `Rise4` | 2 to 4 m | soil | a path that climbs toward the viewer, up through a lip. Lies on the ground. Foot point at its near, high end |
 | `Brook2` to `Brook5` | 2 to 5 m | red-brown, tan | the ledges a brook comes down. Lies on the ground. No water is painted |
 
 Sheets are 8 columns and 3 rows (dry, wet, awash), foot point at the bottom centre. A and B have plain ends. C and D are open on the left. The second four
 are drawn mirrored and lit for it, open on the right. **Never flip a piece.** `Banks.json` gives cell, foot point, brow row, width and open side.
 
 **Where they stand: `rigs/coast-11/StPetersBanks.json`**, made by `places11.js` from the height map, the ground weights, the walls in `StPeters.unity` and the
-island plan's brooks and head. 136 pieces in eleven stretches, in metres. A check fails if the island has changed and the list has not. For each stretch:
+island plan's brooks and head. 94 pieces in nine stretches, 16 lips and 5 stairs, in metres. A check fails if the island has changed and the list has not. For each stretch:
 
 - `pieces`: form, skin, variant, mirror, foot point. `join: true` is a rockfall from `joins/`, at a change of stone. `ground: true` lies under people.
 - `brow` and `foot`: the edge on top and the line on the floor.
 - `wallStops`: where the wall beside it has to end.
 - `top` on a piece: the height of the grass on it. The sea's line on a piece that stands in water is counted from there, 24.5 px a metre, as the walls do it.
-- `faces: "away"`: a drop on the far side. `brow` is where the pieces stand and `foot` where the slope behind them ends.
 
-And for the island: `walls` (two new walls), `stands` (a join piece on a wall), `repaint` (ground, half width, line, in order) and `inTheWay` (what stands today where a
+And for the island: `lips` and `rises` (next paragraph), `walls` (two new walls), `stands` (a join piece on a wall), `repaint` (ground, half width, line, in order) and `inTheWay` (what stands today where a
 new face is drawn over it).
+
+**The drops that face away** (340 m: the north shore, the back of the light's head, the hollow under it, the cove's far side, the marsh). Seen from here such a drop has no face. Today it
+is a soft brown strip, or a thin fringe where turf ends. It now has one unbroken lip, `TurfLip_Away`, and `TurfLip_Side` where the edge runs up the screen. The game already lays
+a strip this way (`ShoreBrowLipMath`, `Facing.Up` turned over, `Facing.Right` a quarter round, `Facing.Left` its mirror) and both are kept for that: laid so, grass and stones stand upright.
+Each entry of `lips` has the strip, the way it faces, the line, `thin` (metres over which each end thins out, left or lower end first) and `foot`. `rises` are the five stairs
+through them. A check fails if a path of the island plan meets a lip with neither a stair nor a gap.
 
 **The brook mouth.** The Gap Brook drops from 4.9 to 0.3 m while it drifts 6 m to the right, so one tall ledge never sat on it. It now falls twice, with a grass shelf
 at 2.9 m between: `Brook2` and `Brook4`, each within 0.4 m of the brook's own line. The path goes down beside it in two flights, `Steps2` and `Steps4`. `repaint` moves the last few
@@ -142,7 +147,7 @@ water itself is not drawn here.
 
 **The west point and the marsh behind it** (x -57 to -34, y -20 to -8). The Storm Brook runs out through a valley 3 m deep between two fields at 6 m, and nothing said so: the
 marsh, both fields and the clifftop read as one flat piece. Its north side now has a soil bank with `Steps3` where the cliff walk goes down. Its south side faces away, so it gets
-`Edge` pieces, and the walk comes up through them by `Rise3`. `repaint` matters as much as the pieces: wet peat lay on the high side of both edges. Peat and mud stay low, grass
+a lip, and the walk comes up through it by `Rise3`. `repaint` matters as much as the pieces: wet peat lay on the high side of both edges. Peat and mud stay low, grass
 runs to both brows. The brook keeps its line. The cliff on the point shows 6 m of dry rock, because the sea covers the rest.
 
 **The light's head** (x 169 to 218). The island plan has its outline at +11 m (`Form_NeHead.asset`) and says its face is still to come. `walls` has that face: 42 m of brow, 170
@@ -159,26 +164,30 @@ over the corner, its top under the grass strip.
 
 1. **End the wall at `wallStops`, at full height.** The taper and the fade must be off at that end. They are constants (`RunEndKeep`, `RunEndTaperPerDropMetre`,
    `RunEndFadeMetres` in `CliffWallGeometry`), so this needs a switch for each end. Without it the wall still melts away beside the new piece.
-2. **No soft strip where pieces stand.** `Scarp` in `StPetersShoreLines.asset` is one switch for the whole island. Off is the simple choice, but the drops on
-   the north shore then have nothing until they get `Edge` pieces (below). `TurfLip_Bank` must not hang over the pieces either: they carry their own grass.
+2. **No soft strip where pieces stand.** `Scarp` in `StPetersShoreLines.asset` is one switch for the whole island. Off is the simple choice: every
+   drop it lies on now has a wall, a bank or a lip. `TurfLip_Bank` must not hang over the pieces either: they carry their own grass.
 3. **Paint grass out to the `brow` line and a third of a metre past it**, over sand, marram, shingle and talus. Leave paths and brook beds as they are.
    Without this a strip of sand shows on top of the bank.
 4. **Block walking between `brow` and `foot`** where the drop is over about 1.5 m. Walls already do this: `CliffWallSurface.BuildFaceBlocker` fills the drawn
    face from brow to foot. The same shape fits here. Leave it open at every `ground` piece, which are the ways up. A drop
    under 1.5 m, or one up to 4 m that falls less than 0.6 m for each metre along, gets no piece and stays open.
-5. **An `Edge` piece hides the legs of someone who stands behind it, on the low ground.** That is most of what makes it read. Block walking from its brow to its `foot`, open at the `Rise`.
+5. **Lay the lips.** `TurfLip_Away` goes in as the region's `ShoreBrowEdgeTurfLip` (2048 x 128, `LineRow` 26). By itself the game finds a brow only where turf ends at it. On the north
+   shore grass lies on both sides, so it has to take the line from `lips`: one column for each texel, as `Runs` makes them. `TurfLip_Side` needs a place of its own beside it, and
+   `ShoreBrowEdgeAcross` on. Lay the sides first and the others over them. At an end, keep fewer rows column by column over `thin` metres. The game's own crumble leaves loose columns there.
+   Block walking from the line to `foot`, open at the `rises`. No lip needs an inset or a jag: the line is where the crest goes.
 6. **Sort by the foot point**, as the rocks do: someone on the beach is in front, someone on top is behind. `ground` pieces go under everybody.
 7. **Import like the join pieces** (section 1), with the new names and a stones list that has `soil` in it.
 
-**Memory.** The pieces are 71 different cells, 26.9 MB as RGBA32 with four maps, if only those are packed. As whole sheets they are 208.0 MB, or 69.3 MB with
-the dry row alone. **Pack the used cells.** Everything in the bake is 320.0 MB and should never be loaded together. The two new walls use the red-brown and tan faces that are loaded anyway.
+**Memory.** The pieces are 64 different cells, 25.7 MB as RGBA32 with four maps, if only those are packed. As whole sheets they are 206.9 MB, or 69.0 MB with
+the dry row alone. **Pack the used cells.** Everything in the bake is 308.2 MB and should never be loaded together. The two new walls use the red-brown and tan faces that are loaded anyway.
 
 **Not solved by these pieces:**
 
 - **The west point** has room for three steps only, so they are big ones.
-- **The north shore** (about 140 m, x -46 to 136) faces away and has nothing yet. The drop is 1.5 to 5 m and the shore path runs along that edge for most of it, so the ground has to be
-  painted again with it. The same goes for the woods track (150 to 163, 41 to 54), the start of the head's back (155 to 172, 50 to 63), the hollow south of the head (177 to 186, 23 to 31) and the far side of the
-  north-east cove (182 to 190, -8 to 0). `checks11.js` lists them and fails if any other steep ground on the island has neither wall, bank nor edge.
+- **Paths to move in the island plan.** `repaint` shows where. `Path_ShorePath` between x 86 and 98 runs on the slope itself; it goes 1 to 2 m inland, above the lip. At x -37 it goes down the stair.
+- **How deep.** A lip is the same width over a 2 m bank and over the 11 m head.
+- About 10 m2 of steep ground in three small spots has nothing: a corner of the north-east cove, and beside the ways up at the woods track and at x 6 on the shore path. `checks11.js` names them and
+  fails on any other.
 - Other islands and the mainland were not looked at. `bankLine` in `banks11.js` picks the pieces for any edge, given its brow, its floor and its crossings.
 
 ## 4. Live effects that would put the stripes back
@@ -215,10 +224,11 @@ As RGBA32 with no compression, 1 MB = 1,048,576 bytes.
 | --- | --- | --- |
 | faces, each skin | 18.98 MB | 18.98 MB |
 | grass strips | 2.75 MB | 2.75 MB |
+| two lips for hidden drops, new | 2.00 MB | nothing |
 | ten grounds, three steps, four maps | 30.00 MB | 30.00 MB |
 | ten rock forms, two stones, three dressings, four maps | 72.77 MB | 72.77 MB |
 | **join pieces, all new** | **143.9 MB** | nothing |
-| **bank pieces, all new** | **26.9 MB** for St Peters, packed (320.0 MB for every one) | nothing |
+| **bank pieces, all new** | **25.7 MB** for St Peters, packed (308.2 MB for every one) | nothing |
 
 For the bank pieces see section 3. The join pieces are the larger new cost, and it is large if everything is loaded at once. Biggest: `RunEnd` 20.8, `Buttress9` 20.5, `Slump` 19.2, `Gully9` 15.5.
 **Decided: a region loads only the sheets it uses.** If that is still too much: drop the wet and awash rows for pieces that stand above the tide
