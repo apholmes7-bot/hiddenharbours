@@ -18,7 +18,7 @@ if [ "$plan" = region ]; then g="$work/ground-region"; for step in $steps; do ca
   cells) seq 0 3 | xargs -P 4 -I{} node scene.cjs region "$work/cells" {}/4 ;;
   ground) node shore.cjs port "$g"; node shore.cjs region "$g"; seq 0 3 | xargs -P 4 -I{} node groundRegion.cjs "$g" {}/4
     seq 0 $(($(node -p "const p = require('./plan.cjs').region; p.floors.length + p.waters.length") - 1)) | xargs -P 4 -I{} node ground.cjs region "$g" block {} ;;
-  compose) node plan.cjs region > "$work/region.json"; mkdir -p "$work/out"; python3 sheets.py "$work/out" - windows | xargs -0 -P 4 -n 3 sh -c 'WINDOW="$4" python3 compose.py "$1/region.json" "$1/ground-region" "$1/out" "region-$3-$5" "$5" "$1/cells"' sh "$work" ;;
+  compose) node plan.cjs region > "$work/region.json"; mkdir -p "$work/out"; python3 sheets.py "$work/out" - windows | xargs -0 -P 4 -n 3 sh -c 'WINDOW="$4" python3 compose.py "$1/region.json" "$1/ground-region" "$1/out" "region-$3-$5" "$5" "$1/cells"' sh "$work" - ;;
 esac; done; exit; fi
 read -r strips seas < <(node -p "const p = require('./plan.cjs')['$plan']; (p.strips ? p.strips.length - 1 : 2) + ' ' + (p.seas ? p.seas.length : 1)")
 for step in $steps; do case $step in

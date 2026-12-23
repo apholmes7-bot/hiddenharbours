@@ -18,8 +18,8 @@ module.exports = (port, { DROP, SLAB, street, setts, paving, I, W }) => {
   const BEND = L.bend([[744, 34.2], [747, 34.2], [760, 32], [771, 24], [778, 11], [781.6, -6], [782.6, -22], [784.6, -36], [790, -45], [796.6, -49.2], [LB - RAMP + 1, LOW]]);
   const more = [
     route('route_91', 'route', [[-236, -196], [-196, -194], [-176, -189.4], [-164, -187.3], [NB - RAMP + 1, R91]], { ends: 'flat' }), route('route_91_e', 'route', [[NB + RAMP - 1, R91], [22, -187.2], [48, -189], [96, -189], [140, R91 - .6], [X4.boatyard - 2.4, R91]], { ends: 'flat', str: 9 }),
-    street('old_street_a', [[168, YA], [781, YA]], { w: 4.8, bands: SLAB }), street('old_street_b', [[X4.boatyard, YB], [X4.cold, YB]], { w: 4.8, bands: SLAB }), street('old_street_c', [[X4.boatyard, YC], [X4.cooper, YC]], { w: 4.8, bands: SLAB }),
-    street('shore_bend', BEND.slice(0, 22), { w: 5.2, bands: SLAB, ends: 'flat', group: 'bend', str: 9 }), street('bridge_road', BEND.slice(20), { w: 5.2, bands: SLAB, ends: 'flat' }),
+    street('old_street_a', [[168, YA], [781, YA]], { w: 4.8, bands: SLAB }), street('old_street_b', [[168, YB], [X4.cold, YB]], { w: 4.8, bands: SLAB }), street('old_street_c', [[168, YC], [X4.cooper, YC]], { w: 4.8, bands: SLAB }),
+    street('shore_bend', BEND.slice(0, 22), { w: 5.2, bands: SLAB, ends: 'flat', group: 'bend', str: 9 }), street('bridge_road', BEND.slice(20), { w: 5.2, bands: SLAB, ends: 'flat', str: 4 }),
     route('bridge_road_e', 'paved', [[LB + RAMP - 1, LOW], [988, LOW]], { w: 5.2, ends: 'flat' }), route('far_road', 'paved', FAR), route('station_road', 'paved', [[988, LOW], [1066, LOW]], { w: 5.2 }), route('far_lane', 'street', [[991, -8], [1066, -8]], { w: 4.6 }),
     route('point_road', 'paved', POINT), foot('light_path', [[326, 398], [337, 396.6], [346, 397.4]], 1.4),
     gravel('farm_lane_w', [[-166, -187.6], [-162, -168], [-156, -146], [-156, -90], [-160, -40], [-166, -12], [-169, 10]]), gravel('spindle_lane', [[X4.spindle, YC], [299, -130], [306, -180], [302, -268]]), gravel('farm_lane_c', [[X4.boatyard, YC], [110, -95], [40, -93], [4, -96]]), gravel('north_lane', [[X4.boatyard, R91], [170, -224], [164, -268]]),
