@@ -35,12 +35,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 214
-      y: 33
-      width: 54
-      height: 29
-    Pivot: {x: 27, y: 13}
-    HeightM: 0.17182411
+      x: 0
+      y: 30
+      width: 25
+      height: 16
+    Pivot: {x: 11, y: 5}
+    HeightM: 0.27782282
   - Stage: 2
     Season: 0
     Variant: 1
@@ -49,12 +49,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 171
-      y: 2
-      width: 51
-      height: 28
-    Pivot: {x: 27, y: 12}
-    HeightM: 0.17300269
+      x: 92
+      y: 16
+      width: 31
+      height: 14
+    Pivot: {x: 16, y: 4}
+    HeightM: 0.2747246
   - Stage: 2
     Season: 0
     Variant: 2
@@ -63,12 +63,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 1
-      y: 1
-      width: 51
-      height: 29
-    Pivot: {x: 25, y: 12}
-    HeightM: 0.16787562
+      x: 62
+      y: 31
+      width: 32
+      height: 15
+    Pivot: {x: 16, y: 7}
+    HeightM: 0.31134924
   - Stage: 2
     Season: 0
     Variant: 3
@@ -77,12 +77,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 105
-      y: 32
-      width: 49
-      height: 30
-    Pivot: {x: 25, y: 13}
-    HeightM: 0.17054506
+      x: 38
+      y: 47
+      width: 32
+      height: 17
+    Pivot: {x: 16, y: 8}
+    HeightM: 0.27060968
   - Stage: 2
     Season: 1
     Variant: 0
@@ -91,12 +91,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 270
-      y: 33
-      width: 54
-      height: 29
-    Pivot: {x: 27, y: 13}
-    HeightM: 0.17767382
+      x: 137
+      y: 31
+      width: 27
+      height: 16
+    Pivot: {x: 12, y: 5}
+    HeightM: 0.27782282
   - Stage: 2
     Season: 1
     Variant: 1
@@ -105,12 +105,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 224
-      y: 2
-      width: 51
-      height: 28
-    Pivot: {x: 26, y: 12}
-    HeightM: 0.17302051
+      x: 124
+      y: 16
+      width: 31
+      height: 14
+    Pivot: {x: 16, y: 4}
+    HeightM: 0.2747246
   - Stage: 2
     Season: 1
     Variant: 2
@@ -119,12 +119,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 382
-      y: 33
-      width: 52
-      height: 29
-    Pivot: {x: 26, y: 12}
-    HeightM: 0.17088649
+      x: 95
+      y: 31
+      width: 32
+      height: 15
+    Pivot: {x: 16, y: 7}
+    HeightM: 0.2714426
   - Stage: 2
     Season: 1
     Variant: 3
@@ -133,12 +133,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 1
-      y: 32
-      width: 50
-      height: 30
-    Pivot: {x: 25, y: 13}
-    HeightM: 0.17161033
+      x: 71
+      y: 47
+      width: 32
+      height: 17
+    Pivot: {x: 16, y: 8}
+    HeightM: 0.26431173
   - Stage: 2
     Season: 2
     Variant: 0
@@ -147,334 +147,334 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 326
-      y: 33
-      width: 54
-      height: 29
-    Pivot: {x: 27, y: 13}
-    HeightM: 0.17767382
+      x: 165
+      y: 31
+      width: 27
+      height: 16
+    Pivot: {x: 12, y: 5}
+    HeightM: 0.27782282
   - Stage: 2
     Season: 2
     Variant: 1
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 277
-      y: 2
-      width: 51
-      height: 28
-    Pivot: {x: 26, y: 12}
-    HeightM: 0.17302051
-  - Stage: 2
-    Season: 2
-    Variant: 2
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 436
-      y: 33
-      width: 52
-      height: 29
-    Pivot: {x: 26, y: 12}
-    HeightM: 0.17088649
-  - Stage: 2
-    Season: 2
-    Variant: 3
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 53
-      y: 32
-      width: 50
-      height: 30
-    Pivot: {x: 25, y: 13}
-    HeightM: 0.17161033
-  - Stage: 2
-    Season: 3
-    Variant: 0
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 384
-      y: 4
-      width: 49
-      height: 26
-    Pivot: {x: 25, y: 9}
-    HeightM: 0.2392129
-  - Stage: 2
-    Season: 3
-    Variant: 1
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 113
-      y: 2
-      width: 56
-      height: 28
-    Pivot: {x: 27, y: 10}
-    HeightM: 0.22637671
-  - Stage: 2
-    Season: 3
-    Variant: 2
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 330
-      y: 4
-      width: 52
-      height: 26
-    Pivot: {x: 27, y: 10}
-    HeightM: 0.20707604
-  - Stage: 2
-    Season: 3
-    Variant: 3
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 435
-      y: 4
-      width: 47
-      height: 26
-    Pivot: {x: 23, y: 10}
-    HeightM: 0.22378242
-  - Stage: 1
-    Season: 0
-    Variant: 0
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 175
-      y: 99
-      width: 56
-      height: 33
-    Pivot: {x: 27, y: 11}
-    HeightM: 0.27444026
-  - Stage: 1
-    Season: 0
-    Variant: 1
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 349
-      y: 100
-      width: 53
-      height: 32
-    Pivot: {x: 28, y: 12}
-    HeightM: 0.26169425
-  - Stage: 1
-    Season: 0
-    Variant: 2
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 1
-      y: 98
-      width: 56
-      height: 34
-    Pivot: {x: 27, y: 13}
-    HeightM: 0.26842007
-  - Stage: 1
-    Season: 0
-    Variant: 3
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 243
-      y: 66
-      width: 57
-      height: 30
-    Pivot: {x: 30, y: 11}
-    HeightM: 0.27264655
-  - Stage: 1
-    Season: 1
-    Variant: 0
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 233
-      y: 100
-      width: 56
-      height: 32
-    Pivot: {x: 27, y: 12}
-    HeightM: 0.26559234
-  - Stage: 1
-    Season: 1
-    Variant: 1
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 404
-      y: 100
-      width: 53
-      height: 32
-    Pivot: {x: 28, y: 12}
-    HeightM: 0.25705808
-  - Stage: 1
-    Season: 1
-    Variant: 2
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 59
-      y: 98
-      width: 56
-      height: 34
-    Pivot: {x: 27, y: 13}
-    HeightM: 0.270075
-  - Stage: 1
-    Season: 1
-    Variant: 3
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 302
-      y: 66
-      width: 57
-      height: 30
-    Pivot: {x: 30, y: 11}
-    HeightM: 0.27385637
-  - Stage: 1
-    Season: 2
-    Variant: 0
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 291
-      y: 100
-      width: 56
-      height: 32
-    Pivot: {x: 27, y: 12}
-    HeightM: 0.26559234
-  - Stage: 1
-    Season: 2
-    Variant: 1
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 1
-      y: 64
-      width: 53
-      height: 32
-    Pivot: {x: 28, y: 12}
-    HeightM: 0.25705808
-  - Stage: 1
-    Season: 2
-    Variant: 2
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 117
-      y: 98
-      width: 56
-      height: 34
-    Pivot: {x: 27, y: 13}
-    HeightM: 0.270075
-  - Stage: 1
-    Season: 2
-    Variant: 3
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 361
-      y: 66
-      width: 57
-      height: 30
-    Pivot: {x: 30, y: 11}
-    HeightM: 0.27385637
-  - Stage: 1
-    Season: 3
-    Variant: 0
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 420
-      y: 66
-      width: 57
-      height: 30
-    Pivot: {x: 30, y: 10}
-    HeightM: 0.29259345
-  - Stage: 1
-    Season: 3
-    Variant: 1
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 188
-      y: 65
-      width: 53
-      height: 31
-    Pivot: {x: 26, y: 11}
-    HeightM: 0.324157
-  - Stage: 1
-    Season: 3
-    Variant: 2
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 54
-      y: 2
-      width: 57
-      height: 28
-    Pivot: {x: 27, y: 10}
-    HeightM: 0.27368143
-  - Stage: 1
-    Season: 3
-    Variant: 3
     Tide: 0
     Page: 0
     Dormant: 0
     Rect:
       serializedVersion: 2
       x: 156
-      y: 33
-      width: 56
-      height: 29
-    Pivot: {x: 27, y: 10}
-    HeightM: 0.31234705
+      y: 16
+      width: 31
+      height: 14
+    Pivot: {x: 16, y: 4}
+    HeightM: 0.2747246
+  - Stage: 2
+    Season: 2
+    Variant: 2
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 26
+      y: 15
+      width: 32
+      height: 15
+    Pivot: {x: 16, y: 7}
+    HeightM: 0.2714426
+  - Stage: 2
+    Season: 2
+    Variant: 3
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 104
+      y: 47
+      width: 32
+      height: 17
+    Pivot: {x: 16, y: 8}
+    HeightM: 0.26431173
+  - Stage: 2
+    Season: 3
+    Variant: 0
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 188
+      y: 18
+      width: 19
+      height: 12
+    Pivot: {x: 9, y: 2}
+    HeightM: 0.26902455
+  - Stage: 2
+    Season: 3
+    Variant: 1
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 0
+      y: 17
+      width: 25
+      height: 12
+    Pivot: {x: 14, y: 2}
+    HeightM: 0.31872082
+  - Stage: 2
+    Season: 3
+    Variant: 2
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 0
+      y: 3
+      width: 26
+      height: 11
+    Pivot: {x: 13, y: 3}
+    HeightM: 0.33802044
+  - Stage: 2
+    Season: 3
+    Variant: 3
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 159
+      y: 3
+      width: 26
+      height: 12
+    Pivot: {x: 13, y: 4}
+    HeightM: 0.31055185
+  - Stage: 1
+    Season: 0
+    Variant: 0
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 84
+      y: 85
+      width: 40
+      height: 19
+    Pivot: {x: 21, y: 5}
+    HeightM: 0.3771237
+  - Stage: 1
+    Season: 0
+    Variant: 1
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 125
+      y: 85
+      width: 40
+      height: 19
+    Pivot: {x: 20, y: 6}
+    HeightM: 0.3786756
+  - Stage: 1
+    Season: 0
+    Variant: 2
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 166
+      y: 85
+      width: 40
+      height: 19
+    Pivot: {x: 22, y: 7}
+    HeightM: 0.39631912
+  - Stage: 1
+    Season: 0
+    Variant: 3
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 0
+      y: 105
+      width: 43
+      height: 19
+    Pivot: {x: 21, y: 9}
+    HeightM: 0.3430583
+  - Stage: 1
+    Season: 1
+    Variant: 0
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 0
+      y: 85
+      width: 41
+      height: 19
+    Pivot: {x: 21, y: 5}
+    HeightM: 0.36951372
+  - Stage: 1
+    Season: 1
+    Variant: 1
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 0
+      y: 65
+      width: 40
+      height: 19
+    Pivot: {x: 20, y: 6}
+    HeightM: 0.38906065
+  - Stage: 1
+    Season: 1
+    Variant: 2
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 144
+      y: 105
+      width: 40
+      height: 20
+    Pivot: {x: 22, y: 8}
+    HeightM: 0.35642746
+  - Stage: 1
+    Season: 1
+    Variant: 3
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 44
+      y: 105
+      width: 43
+      height: 19
+    Pivot: {x: 21, y: 9}
+    HeightM: 0.36950448
+  - Stage: 1
+    Season: 2
+    Variant: 0
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 42
+      y: 85
+      width: 41
+      height: 19
+    Pivot: {x: 21, y: 5}
+    HeightM: 0.3537026
+  - Stage: 1
+    Season: 2
+    Variant: 1
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 41
+      y: 65
+      width: 40
+      height: 19
+    Pivot: {x: 20, y: 6}
+    HeightM: 0.35689718
+  - Stage: 1
+    Season: 2
+    Variant: 2
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 82
+      y: 65
+      width: 40
+      height: 19
+    Pivot: {x: 22, y: 7}
+    HeightM: 0.34751666
+  - Stage: 1
+    Season: 2
+    Variant: 3
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 88
+      y: 105
+      width: 43
+      height: 19
+    Pivot: {x: 21, y: 9}
+    HeightM: 0.33541447
+  - Stage: 1
+    Season: 3
+    Variant: 0
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 124
+      y: 2
+      width: 34
+      height: 13
+    Pivot: {x: 18, y: 2}
+    HeightM: 0.33299324
+  - Stage: 1
+    Season: 3
+    Variant: 1
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 59
+      y: 15
+      width: 32
+      height: 15
+    Pivot: {x: 16, y: 3}
+    HeightM: 0.4137683
+  - Stage: 1
+    Season: 3
+    Variant: 2
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 92
+      y: 1
+      width: 31
+      height: 14
+    Pivot: {x: 17, y: 3}
+    HeightM: 0.4220355
+  - Stage: 1
+    Season: 3
+    Variant: 3
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 26
+      y: 31
+      width: 35
+      height: 15
+    Pivot: {x: 18, y: 5}
+    HeightM: 0.4127514
   - Stage: 0
     Season: 0
     Variant: 0
@@ -483,12 +483,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 202
-      y: 175
-      width: 66
-      height: 36
-    Pivot: {x: 33, y: 12}
-    HeightM: 0.36131236
+      x: 0
+      y: 125
+      width: 45
+      height: 23
+    Pivot: {x: 23, y: 9}
+    HeightM: 0.4827221
   - Stage: 0
     Season: 0
     Variant: 1
@@ -497,12 +497,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 406
+      x: 153
       y: 175
-      width: 64
-      height: 36
-    Pivot: {x: 32, y: 12}
-    HeightM: 0.35952502
+      width: 46
+      height: 25
+    Pivot: {x: 24, y: 9}
+    HeightM: 0.43943682
   - Stage: 0
     Season: 0
     Variant: 2
@@ -511,12 +511,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 1
-      y: 172
-      width: 65
-      height: 39
-    Pivot: {x: 31, y: 14}
-    HeightM: 0.39513257
+      x: 0
+      y: 175
+      width: 50
+      height: 25
+    Pivot: {x: 25, y: 8}
+    HeightM: 0.44483194
   - Stage: 0
     Season: 0
     Variant: 3
@@ -525,12 +525,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 133
-      y: 135
-      width: 69
-      height: 35
-    Pivot: {x: 34, y: 11}
-    HeightM: 0.40073925
+      x: 94
+      y: 150
+      width: 49
+      height: 24
+    Pivot: {x: 24, y: 8}
+    HeightM: 0.43088484
   - Stage: 0
     Season: 1
     Variant: 0
@@ -539,12 +539,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 270
-      y: 175
-      width: 66
-      height: 36
-    Pivot: {x: 33, y: 12}
-    HeightM: 0.36420718
+      x: 144
+      y: 126
+      width: 46
+      height: 23
+    Pivot: {x: 24, y: 9}
+    HeightM: 0.50064725
   - Stage: 0
     Season: 1
     Variant: 1
@@ -553,12 +553,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 1
-      y: 134
-      width: 64
-      height: 36
-    Pivot: {x: 32, y: 12}
-    HeightM: 0.3497995
+      x: 0
+      y: 149
+      width: 46
+      height: 25
+    Pivot: {x: 24, y: 9}
+    HeightM: 0.4435207
   - Stage: 0
     Season: 1
     Variant: 2
@@ -567,12 +567,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 68
-      y: 172
-      width: 65
-      height: 39
-    Pivot: {x: 32, y: 14}
-    HeightM: 0.39513257
+      x: 51
+      y: 175
+      width: 50
+      height: 25
+    Pivot: {x: 25, y: 8}
+    HeightM: 0.47727662
   - Stage: 0
     Season: 1
     Variant: 3
@@ -581,12 +581,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 204
-      y: 135
-      width: 68
-      height: 35
-    Pivot: {x: 34, y: 11}
-    HeightM: 0.40073925
+      x: 144
+      y: 150
+      width: 49
+      height: 24
+    Pivot: {x: 24, y: 8}
+    HeightM: 0.41938543
   - Stage: 0
     Season: 2
     Variant: 0
@@ -595,12 +595,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 338
-      y: 175
-      width: 66
-      height: 36
-    Pivot: {x: 33, y: 12}
-    HeightM: 0.36420718
+      x: 46
+      y: 125
+      width: 45
+      height: 23
+    Pivot: {x: 23, y: 9}
+    HeightM: 0.4476134
   - Stage: 0
     Season: 2
     Variant: 1
@@ -609,12 +609,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 67
-      y: 134
-      width: 64
-      height: 36
-    Pivot: {x: 32, y: 12}
-    HeightM: 0.3497995
+      x: 47
+      y: 149
+      width: 46
+      height: 25
+    Pivot: {x: 24, y: 9}
+    HeightM: 0.4163212
   - Stage: 0
     Season: 2
     Variant: 2
@@ -623,12 +623,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 135
-      y: 172
-      width: 65
-      height: 39
-    Pivot: {x: 32, y: 14}
-    HeightM: 0.39513257
+      x: 102
+      y: 175
+      width: 50
+      height: 25
+    Pivot: {x: 25, y: 8}
+    HeightM: 0.4018023
   - Stage: 0
     Season: 2
     Variant: 3
@@ -637,15 +637,29 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 274
-      y: 135
-      width: 68
-      height: 35
-    Pivot: {x: 34, y: 11}
-    HeightM: 0.40073925
+      x: 94
+      y: 125
+      width: 49
+      height: 24
+    Pivot: {x: 24, y: 8}
+    HeightM: 0.39913347
   - Stage: 0
     Season: 3
     Variant: 0
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 0
+      y: 47
+      width: 37
+      height: 17
+    Pivot: {x: 20, y: 5}
+    HeightM: 0.45680338
+  - Stage: 0
+    Season: 3
+    Variant: 1
     Tide: 0
     Page: 0
     Dormant: 0
@@ -653,24 +667,10 @@ MonoBehaviour:
       serializedVersion: 2
       x: 123
       y: 65
-      width: 63
-      height: 31
-    Pivot: {x: 34, y: 9}
-    HeightM: 0.38057873
-  - Stage: 0
-    Season: 3
-    Variant: 1
-    Tide: 0
-    Page: 0
-    Dormant: 0
-    Rect:
-      serializedVersion: 2
-      x: 344
-      y: 136
-      width: 68
-      height: 34
-    Pivot: {x: 33, y: 12}
-    HeightM: 0.3832804
+      width: 39
+      height: 19
+    Pivot: {x: 21, y: 5}
+    HeightM: 0.4754412
   - Stage: 0
     Season: 3
     Variant: 2
@@ -679,12 +679,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 414
-      y: 136
-      width: 64
-      height: 34
-    Pivot: {x: 32, y: 10}
-    HeightM: 0.38899824
+      x: 163
+      y: 48
+      width: 41
+      height: 17
+    Pivot: {x: 21, y: 3}
+    HeightM: 0.47216904
   - Stage: 0
     Season: 3
     Variant: 3
@@ -693,9 +693,12 @@ MonoBehaviour:
     Dormant: 0
     Rect:
       serializedVersion: 2
-      x: 56
-      y: 65
-      width: 65
-      height: 31
-    Pivot: {x: 31, y: 10}
-    HeightM: 0.39219537
+      x: 163
+      y: 66
+      width: 43
+      height: 18
+    Pivot: {x: 21, y: 4}
+    HeightM: 0.43756083
+  UnderWaterTint: {r: 0.4, g: 0.38, b: 0.16, a: 1}
+  UnderWaterTintAmount: 0
+  UnderWaterShade: 1

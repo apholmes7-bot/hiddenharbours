@@ -1,0 +1,94 @@
+{
+ "id": "gear_store",
+ "name": "the gear store",
+ "record": "shed.rpt_head_shed",
+ "use": "public",
+ "who": "whoever keeps the gear",
+ "theOneBigThing": "oilskins, orange and yellow, on a rail across the back",
+ "outside": "RptHarbour_gearStore.png",
+ "facing": 4,
+ "axes": "house metres: origin the floor’s centre, +y toward the building’s own front door, +x to your left as you come in",
+ "centreInOutsideMetres": { "e0": 0, "n0": 0 },
+ "onScreen": "+x is left, +y is down",
+ "floorAboveGround": 0.02,
+ "groundPoint": "the pictures’ pivot is the building’s own ground point, lifted by the floor’s height",
+ "notes": [],
+ "storeys": {
+  "ground": {
+   "picture": [
+    "sheets/RptRoom_gear_store.png"
+   ],
+   "floorAboveGroundFloor": 0,
+   "rooms": [
+    { "name": "the gear store", "areas": [ { "x0": -2.8, "x1": 2.8, "y0": -2.3, "y1": 2.3 } ], "floor": "drift", "wall": "studOld" }
+   ],
+   "partitions": [],
+   "doorways": [],
+   "outsideDoors": [
+    { "wall": "south", "onScreen": "south", "at": [ 0, 2.5 ], "drawnWidth": 1.36, "clear": 1.36 }
+   ],
+   "windows": [
+    { "wall": "south", "onScreen": "south", "at": 2.05, "width": 0.8, "sill": 0.93, "head": 1.83, "drawn": false }
+   ],
+   "stairs": [],
+   "stairwells": [],
+   "fixed": [],
+   "furniture": [
+    {
+     "kit": "shop-fittings-1",
+     "key": "oilskinRail",
+     "options": { "w": 2 },
+     "x": 1.6,
+     "y": -1.95,
+     "faces": "south",
+     "blocks": { "x0": 0.6, "x1": 2.6, "y0": -2.225, "y1": -1.675 },
+     "sortsAt": 1.675
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "potStove", "picture": "rf_potStove_S", "x": -1.35, "y": -1.2, "faces": "south", "blocks": { "x0": -1.725, "x1": -0.975, "y0": -1.575, "y1": -0.825 }, "sortsAt": 0.825, "name": "stove" },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "shopShelf",
+     "picture": "rf_shopShelf_ef4f2_W",
+     "options": { "w": 1.5, "tiers": 3, "mat": "tvBark", "back": "rfGrey" },
+     "x": -2.5,
+     "y": 0.5,
+     "faces": "west",
+     "blocks": { "x0": -2.71, "x1": -2.29, "y0": -0.25, "y1": 1.25 },
+     "sortsAt": -1.25
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_4b7f0_W", "options": { "kind": "rope", "w": 0.65 }, "x": -2.48, "y": 0.9, "z": 0.62, "faces": "west", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_a9ada_W", "options": { "kind": "floats", "w": 0.65 }, "x": -2.48, "y": 0.1, "z": 0.62, "faces": "west", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_99f7b_W", "options": { "kind": "shackles", "w": 0.65 }, "x": -2.48, "y": 0.9, "z": 1.12, "faces": "west", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_c0f82_W", "options": { "kind": "paint", "w": 0.65 }, "x": -2.48, "y": 0.1, "z": 1.12, "faces": "west", "sortsAt": "just after what it stands on" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_a3da6_W", "options": { "kind": "lamps", "w": 1.3 }, "x": -2.48, "y": 0.5, "z": 0.12, "faces": "west", "sortsAt": "just after what it stands on" },
+    { "kit": "home-furniture-1", "key": "barrelRope", "colourway": "oak", "x": -2.4, "y": -1.95, "faces": "south", "frame": 4, "blocks": { "x0": -2.66, "x1": -2.14, "y0": -2.21, "y1": -1.69 }, "sortsAt": 1.69 },
+    { "kit": "home-furniture-1", "key": "buoyString", "colourway": "own", "x": -0.35, "y": -2.3, "faces": "south", "frame": 4, "sortsAt": "wall" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "lampBulb", "picture": "rf_lampBulb_S", "x": 0.4, "y": -2.3, "z": 0.2, "faces": "south", "sortsAt": "wall", "name": "store bulb" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "ropeCoils", "picture": "rf_ropeCoils_S", "x": 1.95, "y": 1.8, "faces": "south", "blocks": { "x0": 1.2, "x1": 2.7, "y0": 1.4, "y1": 2.2 }, "sortsAt": -2.2 },
+    { "kit": "home-furniture-1", "key": "bench", "colourway": "grey", "x": 2.55, "y": -0.1, "faces": "east", "frame": 2, "blocks": { "x0": 2.39, "x1": 2.71, "y0": -0.9, "y1": 0.7 }, "sortsAt": -0.7 },
+    { "kit": "shop-fittings-1", "key": "floatBin", "x": -2.35, "y": 1.95, "faces": "south", "blocks": { "x0": -2.7, "x1": -2, "y0": 1.65, "y1": 2.25 }, "sortsAt": -2.25 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "floatLine", "picture": "rf_floatLine_5f678_S", "options": { "w": 1.8 }, "x": 0, "y": -2.3, "z": 1.6, "faces": "south", "sortsAt": "wall" }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "stove", "at": [ -1.35, -0.9, 0.5 ] },
+     { "of": "store bulb", "at": [ 0.4, -1.98, 2.14 ] }
+    ],
+    "seats": [
+     { "on": "home:bench", "at": [ 2.55, 0.35, 0.45 ], "faces": "east" },
+     { "on": "home:bench", "at": [ 2.55, -0.55, 0.45 ], "faces": "east" }
+    ],
+    "stand": [
+     { "on": "rf:potStove", "at": [ -1.35, -0.35 ] }
+    ],
+    "browse": [
+     { "on": "shop:oilskinRail", "at": [ 1.6, -1.175 ] },
+     { "on": "rf:shopShelf", "at": [ -1.72, 0.5 ] }
+    ]
+   },
+   "lampsLit": { "evening": [ "stove", "store bulb" ], "night": [ "store bulb" ] },
+   "festive": [],
+   "sets": {}
+  }
+ }
+}

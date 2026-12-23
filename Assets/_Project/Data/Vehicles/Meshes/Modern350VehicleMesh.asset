@@ -245,11 +245,11 @@ MonoBehaviour:
   FrontAxleY: 2.52
   RearAxleY: -2
   HeadLenses:
-  - {x: -0.82, y: 3.297, z: 0.9825}
-  - {x: 0.82, y: 3.297, z: 0.9825}
+  - {x: -0.8, y: 3.26503, z: 1.29}
+  - {x: 0.8, y: 3.26503, z: 1.29}
   TailLenses:
-  - {x: -0.956, y: -3.183, z: 1.185}
-  - {x: 0.956, y: -3.183, z: 1.185}
+  - {x: -0.956, y: -3.246, z: 1.3025}
+  - {x: 0.956, y: -3.246, z: 1.3025}
   MaxInnerSteerDegrees: 30
   MaxOuterSteerDegrees: 30
   SuspensionTravelFrontMeters: 0.11

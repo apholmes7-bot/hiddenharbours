@@ -30,9 +30,9 @@ CmbMarina_Washrooms	-3.05,3.05,-2.55,2.55	31.11	-2.2,-2.5,0.15,S	4	0,0	structure
 CmbMarina_BoatShed	-12.10,12.10,-7.05,7.05	341.22	0,-7,0,S	4	0,0	structure.cmb_marina_shed@248/-112/3.4/d4
 CmbCourse_CartShed	-6.10,6.10,-3.10,3.10	4.96	-	6	0,0	structure.cmb_cart_shed@203/60/6/d6
 CmbCourse_Clubhouse	-17.10,16.00,-10.51,7.10	429.16	0,-9,0.5,S	4	0,0	structure.cmb_clubhouse@240/62/6/d4
-CmbShore_Canteen	-3.05,3.05,-2.05,2.05	25.01	-1.05,2,0.15,N	4	0,0	structure.cmb_beach_canteen@31/-240/6/d6
-CmbShore_ChangeHut_1	-2.05,2.05,-1.55,1.55	12.71	-1.275,-1.5,0.12,S	4	0,0	structure.cmb_change_hut_1@32/-251/6/d6
-CmbShore_ChangeHut_2	-2.05,2.05,-1.55,1.55	12.71	-1.275,-1.5,0.12,S	4	0,0	structure.cmb_change_hut_2@32/-256/6/d6
+CmbShore_Canteen	-3.05,3.05,-2.05,2.05	25.01	-1.05,2,0.15,N	4	0,0	structure.cmb_beach_canteen@31/-240/6/d4
+CmbShore_ChangeHut_1	-2.05,2.05,-1.55,1.55	12.71	-1.275,-1.5,0.12,S	4	0,0	structure.cmb_change_hut_1@32/-251/6/d4
+CmbShore_ChangeHut_2	-2.05,2.05,-1.55,1.55	12.71	-1.275,-1.5,0.12,S	4	0,0	structure.cmb_change_hut_2@32/-256/6/d4
 memory	houses	18487492
 memory	village	10541736
 memory	resort	16971028

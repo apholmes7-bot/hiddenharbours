@@ -482,12 +482,12 @@ b = scene('north_beach', 'The north beach: the bank top, the stairs, the sand an
           [20, 110, -280, -180],
           'The plan’s north beach on Cumberland’s side of the seam: the shore wood’s path ends on the bank top at (40, -246).',
           'CMB3 (the beach), CMB1 (the bank)')
-b.row('structure.cmb_beach_canteen', 'building', 'canteen', KIT['D'], (31, -240), 'D', 'missing', z=6, dir_=6, sort_y=-243,
+b.row('structure.cmb_beach_canteen', 'building', 'canteen', KIT['D'], (31, -240), 'D', 'missing', z=6, dir_=4, sort_y=-243,
       name='the beach canteen: a hatch, a counter, shutters', size=[6, 4],
       collider='the footprint [[28, -242], [34, -242], [34, -238], [28, -238]]', extra={'kitchen': 'a fryer and a grill behind the hatch', 'bathroom': 'none: the change huts’ toilet'})
-sign_row(b, 'prop.cmb_canteen_sign', 'structure.cmb_beach_canteen', 'over the hatch', (34.1, -240), 6 + 2.4, lettering='CANTEEN', dir_=6, group='D')
+sign_row(b, 'prop.cmb_canteen_sign', 'structure.cmb_beach_canteen', 'over the hatch', (31, -242.1), 6 + 2.4, lettering='CANTEEN', dir_=4, group='D')
 for k, y in enumerate((-251, -256)):
-    b.row('structure.cmb_change_hut_%d' % (k + 1), 'building', 'changeHut', KIT['D'], (32, y), 'D', 'missing', z=6, dir_=6, sort_y=y - 1.5,
+    b.row('structure.cmb_change_hut_%d' % (k + 1), 'building', 'changeHut', KIT['D'], (32, y), 'D', 'missing', z=6, dir_=4, sort_y=y - 1.5,
           name='a change hut: two cubicles, %s' % ('and a toilet' if k == 0 else 'and a cold shower outside'), size=[4, 3])
 b.row('structure.cmb_beach_stairs', 'setPiece', 'beachStairs', KIT['D'], (45.5, -246), 'D', 'missing', z=ground(45.5, -246), dir_=6,
       walk='stairs', name='the stairs down the bank from the path’s end to the sand', size=[1.4, 9],

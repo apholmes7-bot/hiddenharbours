@@ -77,7 +77,12 @@
   /* The old loose gear below the bar is below it for one reason: the rig dithers. 'clean:' draws the same model through the same rig with every
      face flat (the rig's own per-face switch) and no weather specks, then tidied. The kit file is not touched: the switch is set on the faces
      its build returns, for the length of one call. */
-  N.cleanDecor = (key, dir, o) => { const D = root.WharfDecor, P = D.PROPS[key], own = P.build; P.build = (out, s) => { own.call(P, out, s); for (const f of out) f.flat = true; }; let px; try { px = D.render(key, dir == null ? 4 : dir, Object.assign({}, o, { weather: 0 })); } finally { P.build = own; } const im = { w: D.W, h: D.H, px: D.pivot.x, py: D.pivot.y, rgba: px }; return N.tidy(im, 3); };
+  N.cleanDecor = (key, dir, o, preserveMask) => { const D = root.WharfDecor, P = D.PROPS[key], own = P.build; P.build = (out, s) => { own.call(P, out, s); for (const f of out) f.flat = true; }; let px; try { px = D.render(key, dir == null ? 4 : dir, Object.assign({}, o, { weather: 0 })); } finally { P.build = own; } const im = { w: D.W, h: D.H, px: D.pivot.x, py: D.pivot.y, rgba: px };
+    // The repeating wires on shared gear are model detail. Merging their little
+    // gaps into the bars turns the lower traps into solid panels.
+    if (preserveMask && (key === 'trapStack' || key === 'trapSingle' || key === 'netReel')) return im;
+    return N.tidy(im, 3, null, preserveMask);
+  };
   /* ten working corners: [piece, e, n, dir?] about the group's middle; 'decor:' is a picture that already stands in Sprites/Wharf/Decor */
   N.GROUPS = {
     netMending: ['Net mending', [['nmNetRack', 0, 0.6], ['mound:netHeap', -2.5, -0.2], ['nmCrateUp', 0.6, -0.55], ['clean:bushelBaskets', 1.9, -0.1]]],

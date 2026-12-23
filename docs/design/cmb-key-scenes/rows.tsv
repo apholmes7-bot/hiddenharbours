@@ -252,10 +252,10 @@ structure.cmb_cart_bridge	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs
 structure.cmb_fairway_footbridge	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C)	44.0	106.0	4.07	ground	2	[1.6, 7]		
 prop.cmb_pond_bench_1	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C)	-96	228	4.44	ground	0	[1.6, 0.6, 0.8]		
 prop.cmb_pond_bench_2	keyscene.cmb_course	setPiece	C	missing	CmbCourse (docs/art/rigs/cmb-course-kit, Group C)	340	158	5.58	ground	2	[1.6, 0.6, 0.8]		
-structure.cmb_beach_canteen	keyscene.cmb_north_beach	building	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D)	31	-240	6	ground	6	[6, 4]		
-prop.cmb_canteen_sign	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D)	34.1	-240	8.4	mount	6	""		
-structure.cmb_change_hut_1	keyscene.cmb_north_beach	building	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D)	32	-251	6	ground	6	[4, 3]		
-structure.cmb_change_hut_2	keyscene.cmb_north_beach	building	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D)	32	-256	6	ground	6	[4, 3]		
+structure.cmb_beach_canteen	keyscene.cmb_north_beach	building	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D)	31	-240	6	ground	4	[6, 4]		
+prop.cmb_canteen_sign	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D)	31	-242.1	8.4	mount	4	""		
+structure.cmb_change_hut_1	keyscene.cmb_north_beach	building	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D)	32	-251	6	ground	4	[4, 3]		
+structure.cmb_change_hut_2	keyscene.cmb_north_beach	building	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D)	32	-256	6	ground	4	[4, 3]		
 structure.cmb_beach_stairs	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D)	45.5	-246	5.16	ground	6	[1.4, 9]		
 prop.cmb_lifeguard_chair	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D)	51	-238	3.8	ground	6	[1.4, 1.4, 2.8]		
 prop.cmb_beach_umbrella_1	keyscene.cmb_north_beach	setPiece	D	missing	CmbShore (docs/art/rigs/cmb-shore-kit, Group D)	51.5	-252	2.37	ground	4	[2, 2, 2]		
