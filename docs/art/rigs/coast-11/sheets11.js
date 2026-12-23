@@ -54,6 +54,14 @@ const SHEETS = {
     const { bank } = require('./bank11.js'), S = PNG.image(1548, 3 * 536, BG);
     ['noon', 'sunset', 'night'].forEach((h, r) => ['today', 'new'].forEach((w, c) => { PNG.text(S, `${w} - ${h}, a low bank, 2 to 3 m`, c * 780 + 4, r * 536 + 6); PNG.blit(S, bank(w, h), c * 780, r * 536 + 24); })); save('bank-scene', S);
   },
+  banks() {
+    /* every size on the beach, A to D and mirrored: red-brown and soil side by side, then the taller ones, then what lies on the ground */
+    const F = C.BANKS.FORMS, rows = [], S0 = ['Bank2', 'Bank3', 'Bank4', 'Bank5', 'Bank65'], add = (f, a, b) => rows.push([f, a, b]); S0.forEach(f => add(f, 'red', 'soil')); ['Bank8', 'Bank95'].forEach(f => add(f, 'red', 'tan')); [2, 3, 4, 5].forEach(m => rows.push([['Steps' + m, 'soil'], ['Brook' + m, 'red']]));
+    const h = (r) => F[Array.isArray(r[0]) ? r[0][0] : r[0]].cell[1] - 30, S = PNG.image(8 * 118 * 2 + 12, rows.reduce((v, r) => v + h(r) + 22, 0), BG), G = opaque(tile('new', 'Sand', 1)); let y = 0;
+    for (const r of rows) { const two = Array.isArray(r[0]) ? r : [[r[0], r[1]], [r[0], r[2]]]; two.forEach(([f, skin], c) => { const x0 = c * (8 * 118 + 12); PNG.text(S, `${f} ${skin}, ${F[f].metres} m - A B C D, then mirrored`, x0 + 4, y + 5); fill(S, G, x0, y + 20, 8 * 118, h(r)); for (let v = 0; v < 8; v++) { const b = C.bank(f, { skin, variant: v % 4, mirror: v > 3 }); PNG.blit(S, { w: b.w, h: b.h, d: b.albedo }, x0 + v * 118 - 7, y + 20 - 28); } }); y += h(r) + 22; }
+    save('bank-pieces', S);
+  },
+  places() { cp.execFileSync(process.execPath, [path.join(__dirname, 'places11.js')], { stdio: 'inherit' }); },
   rocks() {
     const F = C.ROCKS.FORMS, K = globalThis.PxRockIso2, hs = F.map(f => K.build(f, {}).h + 4), S = PNG.image(1560, hs.reduce((a, b) => a + 2 * b + 14, 0), '#a68f7b'); let y = 0;
     F.forEach((f, i) => { PNG.text(S, `${f}  -  today: sandstone, granite`, 4, y + 2, '#23272b'); PNG.text(S, `new: dry A to D, A mirrored, wet, awash, barnacled, weeded`, 700, y + 2, '#23272b'); y += 14;

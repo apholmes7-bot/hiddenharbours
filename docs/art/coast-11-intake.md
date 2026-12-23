@@ -4,7 +4,7 @@ Art source: [`docs/art/rigs/coast-11/`](rigs/coast-11/README.md). Nothing here i
 this was made without an engine or a GPU. The checks are Node checks and the light on the sheets is a port of the cliff relight.
 
 Look first at `rigs/coast-11/review/shore-scene.png` (a 9 m headland) and `bank-scene.png` (a 2 to 3 m bank): today on the left, this on the
-right, the same plan.
+right, the same plan. Then `low-to-high.png`: four places on St Peters where a beach meets a cliff, drawn from the island's own data.
 
 `node docs/art/rigs/coast-11/bakeCoast11.js <outDir>` writes every picture named below, a `manifest.json` with sizes and hashes,
 and three ready-made painter scripts.
@@ -12,11 +12,14 @@ and three ready-made painter scripts.
 ## 0. Decided by the director, 2026-12-23
 
 1. **The two rock colourings meet on a hard line** under a `Gully` or a `Buttress`. No 6 m block blend (section 2).
-2. **The live effects that draw stripes are turned off or right down** (section 3). The numbers there are where to start. The last word on each
+2. **The live effects that draw stripes are turned off or right down** (section 4). The numbers there are where to start. The last word on each
    is how it looks in the game.
-3. **Each region loads only the join pieces it uses** (section 5). Not all 143.9 MB at once.
+3. **Each region loads only the join pieces it uses** (section 6). Not all 143.9 MB at once.
 4. **Rock faces go in first.** The soil face is judged in the game after that, with grass and joins over it, before any more is drawn.
-5. **No extra pieces for low banks yet.** `Buttress3` and the rockfalls do that work until the low banks have been seen in the game.
+5. **No extra pieces for low banks yet.** Overtaken the same day by the next two.
+6. **The way from low ground to high ground is redrawn** (section 3). The director found these places blurry, with no sense of height, and approved
+   the direction from two before and after sketches.
+7. **Banks over about 1.5 m block walking.** Paths and gentle slopes are the ways up (section 3).
 
 ## 1. What replaces what
 
@@ -30,6 +33,7 @@ and three ready-made painter scripts.
 | `floor/<Name>{_Lo,,_Hi}` with four maps, `TerrainRelight.json` | the ten pass 9 grounds of those names | same format |
 | `rocks/<Form>_<stone>[_barnacled\|_weeded]` with four maps | the same sheets of the rock kit, for ten forms in sandstone and granite | same cells and foot points |
 | `joins/<Form>_sandstone` with four maps, `Joins.json` | nothing, these are new | laid out like the rock sheets |
+| `banks/<Form>_<skin>` with four maps, `Banks.json` | the soft strip `Edges/Scarp.png` and the bank strip, where the pieces stand | laid out the same way. Section 3 |
 
 The other rock forms (six) and stones (three) are not redrawn. Basalt cliffs are not redrawn.
 
@@ -76,8 +80,7 @@ so their light is right. **Never flip a piece.**
   the brow**, as the game counts a face's rows. Where the foot is cut short, line the piece up with the brow and let the floor cover its foot.
 - The grass strip goes over the pieces, as it goes over the wall.
 - One about every 10 to 14 m is enough. A face repeats every 12 m, and a piece on every second repeat hides it.
-- **A low bank has only `Buttress3` and the rockfalls.** The corners, gullies, run end and slump are 6 and 9 m pieces. In `bank-scene` a `Buttress3`
-  stands on the corner and that is enough there. Decided: no low corner is drawn until the low banks have been seen in the game.
+- The corners, gullies, run end and slump are 6 and 9 m pieces. Lower than that, use the bank pieces of section 3.
 - `Slump` carries grass in its summer colours. `CoastRig11.join('Slump', {season: 'autumn'})` draws the other seasons. They are not in the bake.
 
 **Ends of a wall: two things in the way.** Found on 2026-12-23 by laying the pieces on St Peters' own heights; not seen in the game.
@@ -85,8 +88,7 @@ so their light is right. **Never flip a piece.**
 - The game shortens a wall from its foot over the last 3 to 12 m of a run and fades the rock out (`RunEndKeep`, `RunEndTaper...` and `RunEndFade...` in
   `CliffWallGeometry`). These are constants in the code, not settings, and they stay on beside a `RunEnd`: the foot would still lift off the floor next
   to it. The wall has to keep its full height where a piece stands on its end.
-- `RunEnd` is 9 m high. St Peters' six open ends drop 1.4, 3.1, 3.5, 4.0, 4.5 and 6.6 m, so it fits none of them. **Do not place it there.** Lower
-  ends are still to be drawn.
+- `RunEnd` is 9 m high and fits none of St Peters' open ends. **Do not place it there.** The bank pieces take the ends down (section 3).
 
 **Change of skin.** Today two skins swap 12 x 6 pixel squares over 6 m (`BlendMetres`, `BlendBlockTexels`). These two share their bed heights at every
 tile edge and step at the same places between, but their blocks differ, so they should meet on a line. **Decided: a hard change
@@ -98,7 +100,57 @@ points come from the seed alone: walk the toe and note where `CliffFaceMixDef.Va
 pieces, and they move if `Seed`, `RunMetres` or `VariantShare` is changed. Below the grass a
 `Gully9` is at least 2.2 m wide, a `Buttress9` 1.9 m, a `Gully6` 2.0 m, a `Buttress6` 1.8 m and a `Buttress3` 2.2 m.
 
-## 3. Live effects that would put the stripes back
+## 3. From low ground to high ground
+
+**What was wrong.** Between a beach and a clifftop the ground rises 3 to 7 m, and most of that rise has no face. A soft brown strip lies along it, the
+walls beside it are cut from the foot and faded out, and nothing says how high it is. Measured on St Peters: about 75 m of the main beach, both sides of
+the brook mouth, the west point and the north-east cove.
+
+**What is drawn.** Every drop gets a face at the walls' own scale (24.5 px a metre), foot on the floor. All pieces are cut out of the same faces as the
+walls, so the beds run on.
+
+| piece | drop | stones | use |
+| --- | --- | --- | --- |
+| `Bank2`, `3`, `4`, `5`, `65` | 2, 3, 4, 5, 6.5 m | red-brown, tan, soil | the bank |
+| `Bank8`, `Bank95` | 8, 9.5 m | red-brown, tan | the last steps up to a tall wall |
+| `Steps2` to `Steps5` | 2 to 5 m | soil | a path climbing a bank. Lies on the ground, under people |
+| `Brook2` to `Brook5` | 2 to 5 m | red-brown, tan | the ledges a brook comes down. Lies on the ground. No water is painted |
+
+Sheets are 8 columns and 3 rows (dry, wet, awash), foot point at the bottom centre. A and B have plain ends. C and D are open on the left. The second four
+are drawn mirrored and lit for it, open on the right. **Never flip a piece.** `Banks.json` gives cell, foot point, brow row, width and open side.
+
+**Where they stand: `rigs/coast-11/StPetersBanks.json`**, made by `places11.js` from the height map, the ground weights and the walls in `StPeters.unity`.
+59 pieces in five stretches, in metres. A check fails if the island has changed and the list has not. For each stretch:
+
+- `pieces`: form, skin, variant, mirror, foot point. `join: true` is a rockfall from `joins/`, at a change of stone. `ground: true` lies under people.
+- `brow` and `foot`: the edge on top and the line on the floor.
+- `wallStops`: where the wall beside it has to end.
+
+**What the game has to do.** Read in the code, not run:
+
+1. **End the wall at `wallStops`, at full height.** The taper and the fade must be off at that end. They are constants (`RunEndKeep`, `RunEndTaperPerDropMetre`,
+   `RunEndFadeMetres` in `CliffWallGeometry`), so this needs a switch for each end. Without it the wall still melts away beside the new piece.
+2. **No soft strip where pieces stand.** `Scarp` in `StPetersShoreLines.asset` is one switch for the whole island. Off is the simple choice; banks on the hidden
+   north side then have no line at all, which is right from this camera. `TurfLip_Bank` must not hang over the pieces either: they carry their own grass.
+3. **Paint grass out to the `brow` line and a third of a metre past it**, over sand, marram, shingle and talus. Leave paths and brook beds as they are.
+   Without this a strip of sand shows on top of the bank.
+4. **Block walking between `brow` and `foot`** where the drop is over about 1.5 m. Walls already do this: `CliffWallSurface.BuildFaceBlocker` fills the drawn
+   face from brow to foot. The same shape fits here. Leave it open at every `ground` piece, which are the ways up. A drop
+   under 1.5 m, or one up to 4 m that falls less than 0.6 m for each metre along, gets no piece and stays open.
+5. **Sort by the foot point**, as the rocks do: someone on the beach is in front, someone on top is behind. `ground` pieces go under everybody.
+6. **Import like the join pieces** (section 1), with the new names and a stones list that has `soil` in it.
+
+**Memory.** The 59 pieces are 40 different cells, 16.6 MB as RGBA32 with four maps, if only those are packed. As whole sheets they are 150.0 MB, or 50.0 MB with
+the dry row alone. **Pack the used cells.** Everything in the bake is 281.3 MB and should never be loaded together.
+
+**Not solved by these pieces:**
+
+- **The north-east headland** (x 157 to 218, y 36 to 67) is 11 m high and has **no wall at all**. That is a job for real walls, from the game's own wall builder.
+- **Two walls meet with a slit** near (124, -61). Closing it means moving a wall's end point.
+- **The brook mouth.** The brook runs slantwise and the ledge is square to the camera, so the mud comes out beside the ledge's foot. Repaint the brook to fall over it.
+- Other islands and the mainland were not looked at. `bankLine` in `banks11.js` picks the pieces for any edge, given its brow, its floor and its crossings.
+
+## 4. Live effects that would put the stripes back
 
 The old faces needed lines added to show their beds. These have beds. **Decided: these go off or right down.**
 The names and the "today" numbers are from `CliffFaceMix_StPeters.asset`. The "start at" column is where to begin, not measured in the game:
@@ -117,14 +169,14 @@ The names and the "today" numbers are from `CliffFaceMix_StPeters.asset`. The "s
 
 Keep as they are: sun and shadow, the wet foot, weed on the foot, foam, the rough outline of brow and foot.
 
-## 4. Snow on the ledges
+## 5. Snow on the ledges
 
 The flat tops can be found from the normal map alone. A pixel of a face is a ledge top where **`_normal` green is over 136** (of 255). Measured on the
 S and E faces at wall and ramp slope, that finds every top pixel in all three skins and wrongly takes about one in a hundred on rock and none on soil.
 Tops are 3.5 to 5.6 % of a rock face and about 1 % of a soil face, so on their own they give thin white lines. One or two pixels up from each reads
-as lying snow. The join pieces and rocks use the same rule. Nothing white is painted in.
+as lying snow. The join pieces, bank pieces and rocks use the same rule. Nothing white is painted in.
 
-## 5. Memory
+## 6. Memory
 
 As RGBA32 with no compression, 1 MB = 1,048,576 bytes.
 
@@ -135,18 +187,19 @@ As RGBA32 with no compression, 1 MB = 1,048,576 bytes.
 | ten grounds, three steps, four maps | 30.00 MB | 30.00 MB |
 | ten rock forms, two stones, three dressings, four maps | 72.77 MB | 72.77 MB |
 | **join pieces, all new** | **143.9 MB** | nothing |
+| **bank pieces, all new** | **16.6 MB** for St Peters, packed (281.3 MB for every one) | nothing |
 
-The join pieces are the only new cost, and it is large if everything is loaded at once. Biggest: `RunEnd` 20.8, `Buttress9` 20.5, `Slump` 19.2, `Gully9` 15.5.
+For the bank pieces see section 3. The join pieces are the larger new cost, and it is large if everything is loaded at once. Biggest: `RunEnd` 20.8, `Buttress9` 20.5, `Slump` 19.2, `Gully9` 15.5.
 **Decided: a region loads only the sheets it uses.** If that is still too much: drop the wet and awash rows for pieces that stand above the tide
 (a third each), then compress the mask and normal maps.
 
-## 6. For `docs/art/rigs/README.md`
+## 7. For `docs/art/rigs/README.md`
 
 Not edited here, so the art branches do not collide. The line to add:
 
-> | `coast-11/` | `CoastRig11` | cliff faces (red-brown, tan, soil), grass edge and seasons, twelve join pieces, ten grounds, ten rocks. Loads `px-cliff-face-kit`, `px-cliff-styles`, `rock-px-kit` and the pass 9 terrain light and changes none. **Unbaked.** Intake: `docs/art/coast-11-intake.md` |
+> | `coast-11/` | `CoastRig11` | cliff faces (red-brown, tan, soil), grass edge and seasons, twelve join pieces, banks and path steps from 2 to 9.5 m, ten grounds, ten rocks. Loads `px-cliff-face-kit`, `px-cliff-styles`, `rock-px-kit` and the pass 9 terrain light and changes none. **Unbaked.** Intake: `docs/art/coast-11-intake.md` |
 
-## 7. With the shore plants (kit 6) and the ground (pass 10)
+## 8. With the shore plants (kit 6) and the ground (pass 10)
 
 The weed of that kit sits on these ledges without a change to either: `bank-scene` has its wrack drapes over the step of a ledge, two beds on the flat
 and one patch of Irish moss. The `Rockweed`, `Eelgrass` and `Irishmoss` grounds and the weed on the rocks use tones close to its own, a step quieter, so
@@ -155,9 +208,9 @@ a standing plant stands out from the ground of its own kind. A drape is drawn le
 Ground pass 10 redraws none of these ten grounds, so the two do not collide. Its import changes the same terrain importer tests and byte fixtures
 that these ten need changed, so bring these grounds in after it.
 
-## 8. Not checked, or still open
+## 9. Not checked, or still open
 
-- Nothing has been seen in the game: scale, live effects, sorting of the pieces against the player, or frame time.
+- Nothing has been seen in the game: scale, live effects, sorting of the pieces against the player, walking against the banks, or frame time.
 - A bare 24 m run shows its 12 m repeat to someone looking for it.
 - `TurfLip_Ledge` is redrawn, but St Peters does not use it (`ShearedTurfLip` is empty there).
 - Rocks: the kit's shapes had pinholes that its grain hid. They are filled. No rock reaches further than before, so colliders need no change.

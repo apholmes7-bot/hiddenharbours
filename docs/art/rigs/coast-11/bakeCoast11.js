@@ -1,6 +1,6 @@
 /* COAST RIG 11: the bake. Makes every picture the game would import, in the layouts and names it already has.
 
-     node bakeCoast11.js <outDir> [--only faces,lips,floor,joins,rocks] [--list]      --list writes nothing, prints names and sha256
+     node bakeCoast11.js <outDir> [--only faces,lips,floor,joins,rocks,banks] [--list]      --list writes nothing, prints names and sha256
 
    faces/  Sandstone_<dir>[_S76|_S62]_{index,normal,mask}.png    red-brown, 384 x 288
            SandstoneTan_<dir>...                                 tan, same places, same beds
@@ -10,6 +10,7 @@
    joins/  <Form>_sandstone.png + _unlit, _mask, _normal: 8 columns (A, B red-brown, C, D tan, then the four mirrored),
            3 rows (dry, wet, awash), and Joins.json
    rocks/  <Form>_<stone>.png + _unlit, _mask, _normal, as the rock kit's sheets (when rocks11.js is present)
+   banks/  <Form>_<skin>.png + _unlit, _mask, _normal, laid out like joins/: 8 columns (A to D, then the four mirrored), 3 rows, and Banks.json
    manifest.json  every file with its size and sha256 (of the raw RGBA). No clock, no randomness: two bakes are equal. */
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -45,8 +46,11 @@ function bake(emit, only) {
   if (want('floor') && C.FLOOR) { side.floor = []; for (const key of Object.keys(C.FLOOR.MAKE)) for (let q = 0; q < 3; q++) { const name = key[0].toUpperCase() + key.slice(1) + STEP[q], m = tileMaps(C.floor(key, q), name); side.floor.push(m.row); for (const k of Object.keys(m.maps)) emit('floor/' + name + k, 256, 256, m.maps[k]); } }
   if (want('joins') && C.JOINS) { side.joins = {}; for (const f of Object.keys(C.JOINS.FORMS)) { const s = sheet((variant, tide, mirror) => C.join(f, { variant, tide, mirror })); side.joins[f] = { cell: C.JOINS.FORMS[f].cell, pivot: s.pivot, role: C.JOINS.FORMS[f].role, height: C.JOINS.FORMS[f].height }; for (const k of Object.keys(s.maps)) emit(`joins/${f}_sandstone${k === 'albedo' ? '' : '_' + k}`, s.w, s.h, s.maps[k]); } }
   if (want('rocks') && C.ROCKS) for (const f of C.ROCKS.FORMS) for (const stone of C.ROCKS.STONES) { for (let dress = 0; dress < 3; dress++) { const s = sheet((variant, tide, mirror) => C.rock(f, { variant, tide, mirror, stone, dress })); for (const k of Object.keys(s.maps)) emit(`rocks/${C.ROCKS.NAME[f]}_${stone}${['', '_barnacled', '_weeded'][dress]}${k === 'albedo' ? '' : '_' + k}`, s.w, s.h, s.maps[k]); } }
+  if (want('banks') && C.BANKS) { side.banks = {}; for (const f of Object.keys(C.BANKS.FORMS)) { const F = C.BANKS.FORMS[f]; for (const skin of F.skins) { const s = sheet((variant, tide, mirror) => C.bank(f, { skin, variant, tide, mirror })); side.banks[f] = bankCard(f, s.pivot); for (const k of Object.keys(s.maps)) emit(`banks/${f}_${skin}${k === 'albedo' ? '' : '_' + k}`, s.w, s.h, s.maps[k]); } } }
   return side;
 }
+/* what the placer needs to know of a bank piece: where its foot and brow are in the cell, how wide each variant stands, and whether it lies on the ground */
+function bankCard(f, pivot) { const F = C.BANKS.FORMS[f], v = [0, 1, 2, 3]; return { role: F.role, skins: F.skins, cell: F.cell, pivot, browRow: C.BANKS.TOP, metres: F.metres, ground: !!F.steps, widthM: v.map(q => +(C.bank(f, { variant: q, skin: F.skins[0] }).half / 16).toFixed(2)), openSide: v.map(q => F.steps ? 'none' : C.BANKS.SHAPE[q].open ? 'left, mirrored right' : 'none') }; }
 /* a join piece described the way the rock importer reads a rock: a row for RockPx.json and a sidecar with its foot point and size */
 function joinCard(form) {
   const F = C.JOINS.FORMS[form], key = form[0].toLowerCase() + form.slice(1), m = (v) => +(v / 32).toFixed(2), variants = [0, 1, 2, 3].map(v => {
@@ -58,10 +62,10 @@ function joinCard(form) {
 /* the painter as ONE script a skin, for a baker that loads a single file and asks it for PxCliffCoursed.painter(options):
    the three parts in order, then that name, with the skin already chosen */
 function painterFile(skin) { return ['stone11.js', 'block11.js', 'soil11.js'].map(f => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n') + `\nglobalThis.PxCliffCoursed = { painter: function () { return CoastRig11.painter({ skin: '${skin}' }); } };\n`; }
-module.exports = { painterFile, joinCard, bake, sheet, tileMaps, sha, DIRS, SLOPES, NAMES, STEP };
+module.exports = { painterFile, joinCard, bankCard, bake, sheet, tileMaps, sha, DIRS, SLOPES, NAMES, STEP };
 if (require.main === module) {
   const a = process.argv.slice(2), list = a.includes('--list'), only = a.includes('--only') ? a[a.indexOf('--only') + 1].split(',') : null, out = a.find((v, i) => !v.startsWith('--') && a[i - 1] !== '--only');
   if (!out && !list) { console.error('usage: node bakeCoast11.js <outDir> [--only faces,lips,floor,joins,rocks] [--list]'); process.exit(2); }
   const files = {}; const side = bake((name, w, h, d) => { files[name + '.png'] = { w, h, sha256: sha(d) }; if (list) console.log(name + '.png', w, h, sha(d)); else { const f = path.join(out, name + '.png'); fs.mkdirSync(path.dirname(f), { recursive: true }); PNG.write(f, { w, h, d }); } }, only);
-  if (!list) { const J = (f, o) => fs.writeFileSync(path.join(out, f), JSON.stringify(o, null, 1) + '\n'); J('manifest.json', { schema: 'hidden-harbours/coast-11@1', files }); if (side.joins) J('joins/Joins.json', { schema: 'hidden-harbours/coast-11-joins@1', sheet: { cols: 8, rows: 3, colAxis: 'A B red-brown, C D tan, then the same four mirrored', rowAxis: ['dry', 'wet', 'awash'] }, forms: side.joins }); if (side.joins) { fs.mkdirSync(path.join(out, 'joins/sidecar'), { recursive: true }); const cards = Object.keys(C.JOINS.FORMS).map(joinCard); J('joins/RockPx.forms.json', cards.map(q => q.row)); for (const q of cards) J('joins/' + q.row.sidecar, q.card); } if (side.floor) J('floor/TerrainRelight.json', { kit: 'coast-11 ground', version: 1, light: 'terrainLight6.js', driver: 'bakeCoast11.js', size: 256, ladder: STEP, tiles: side.floor }); if (!only || only.includes('faces')) { fs.mkdirSync(path.join(out, 'painter'), { recursive: true }); for (const k of ['red', 'tan', 'soil']) fs.writeFileSync(path.join(out, 'painter', `coast11Painter.${k}.js`), painterFile(k)); } if (!only || only.includes('lips')) fs.copyFileSync(path.join(__dirname, 'LipSeasons.json'), path.join(out, 'lips/LipSeasons.json')); console.log(Object.keys(files).length + ' pictures'); }
+  if (!list) { const J = (f, o) => fs.writeFileSync(path.join(out, f), JSON.stringify(o, null, 1) + '\n'); J('manifest.json', { schema: 'hidden-harbours/coast-11@1', files }); if (side.joins) J('joins/Joins.json', { schema: 'hidden-harbours/coast-11-joins@1', sheet: { cols: 8, rows: 3, colAxis: 'A B red-brown, C D tan, then the same four mirrored', rowAxis: ['dry', 'wet', 'awash'] }, forms: side.joins }); if (side.joins) { fs.mkdirSync(path.join(out, 'joins/sidecar'), { recursive: true }); const cards = Object.keys(C.JOINS.FORMS).map(joinCard); J('joins/RockPx.forms.json', cards.map(q => q.row)); for (const q of cards) J('joins/' + q.row.sidecar, q.card); } if (side.banks) J('banks/Banks.json', { schema: 'hidden-harbours/coast-11-bank-pieces@1', sheet: { cols: 8, rows: 3, colAxis: 'A B plain ends, C D open on the left, then the four mirrored', rowAxis: ['dry', 'wet', 'awash'] }, pxPerMetreOfHeight: +C.BANKS.PXM.toFixed(3), forms: side.banks }); if (side.floor) J('floor/TerrainRelight.json', { kit: 'coast-11 ground', version: 1, light: 'terrainLight6.js', driver: 'bakeCoast11.js', size: 256, ladder: STEP, tiles: side.floor }); if (!only || only.includes('faces')) { fs.mkdirSync(path.join(out, 'painter'), { recursive: true }); for (const k of ['red', 'tan', 'soil']) fs.writeFileSync(path.join(out, 'painter', `coast11Painter.${k}.js`), painterFile(k)); } if (!only || only.includes('lips')) fs.copyFileSync(path.join(__dirname, 'LipSeasons.json'), path.join(out, 'lips/LipSeasons.json')); console.log(Object.keys(files).length + ' pictures'); }
 }

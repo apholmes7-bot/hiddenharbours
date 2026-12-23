@@ -4,9 +4,10 @@ A cliff made of a few big blocks, with soil and grass hanging over the top, stan
 Painters and pieces only. It loads the kits it builds on and changes none of them. No Unity, no packages, no clock, no unseeded numbers.
 
 ```
-node checks11.js               every check, about 30 s (--part joins for one)
+node checks11.js               every check, about 45 s (--part joins for one)
 node sheets11.js               the review sheets, into review/
-node bakeCoast11.js <outDir>   every picture the game would import (--only faces,lips,floor,joins,rocks)
+node bakeCoast11.js <outDir>   every picture the game would import (--only faces,lips,floor,joins,rocks,banks)
+node places11.js               what stands where on St Peters, and the picture of it, about 15 s
 ```
 
 | file | what |
@@ -19,6 +20,8 @@ node bakeCoast11.js <outDir>   every picture the game would import (--only faces
 | `joins11.js` | part 3, the pieces that hide joins |
 | `floor11.js` | part 4, ground tiles in the pass 9 format |
 | `rocks11.js` | part 5, ten rock forms in sandstone and granite, on the rock kit's shapes |
+| `banks11.js` | part 6, low ground to high ground: banks 2 to 9.5 m high, a path's steps, a brook's ledges, and `bankLine`, which picks the pieces for a stretch of edge |
+| `places11.js`, `StPetersBanks.json` | real places on St Peters, today and new, and the list of pieces for the island |
 | `bank11.js` | the low bank scene. Its weed is drawn by the shore plant kit (`../plants-shore-6`), which is loaded and not copied. `PLANTS6` can name another copy of its `shorePlantRig6.js`. Without the kit the scene has no weed |
 | `light11.js` | the game's cliff relight, ported, for looking |
 | `today11.js`, `scene11.js`, `sheets11.js` | today's art, the test headland, the sheets |
@@ -37,6 +40,10 @@ How it goes into the game: [`docs/art/coast-11-intake.md`](../../coast-11-intake
 - **A wall stands and a floor lies.** The floor is paler, greyer and nearly empty. Loose things on it have a lit and a shaded side.
 - **Weed and shells are known by shape**, in clumps with calm ground between.
 - **Every edge is a stair of whole pixels.** No dots, no dither, no outline, nothing stretched, slanted or turned.
+- **Every drop has a face, and one scale.** 24.5 pixels a metre, foot on the floor, brow where the height puts it. So a cliff comes down to a
+  beach in steps you can count, and a 3 m bank is half a 6 m one.
+- **A bank that runs up the screen is a flight of short faces**, each standing out in front of the last. Never a smear, a slant or a ruled upright.
+- **A way up looks like one.** A path climbs in visible steps, a brook comes down over ledges. Everything else is a face.
 - **What the game does live is not painted in**: shadow, wet foot, tide marks, foam, snow.
 
 ## The sheets, all at 1x
@@ -49,6 +56,8 @@ How it goes into the game: [`docs/art/coast-11-intake.md`](../../coast-11-intake
 | `faces-24m` | a 24 m run of each skin, and a change of skin |
 | `faces-red-all`, `-tan-all`, `-soil-all` | five directions, three slopes |
 | `grass-edge`, `grass-edge-seasons` | the four strips, the four seasons |
+| `low-to-high` | four real places on St Peters where low ground meets high, today and new |
+| `bank-pieces` | every bank, path step and brook piece |
 | `join-pieces` | the bare join, then each piece standing over it |
 | `ground-tiles`, `rocks` | today and new |
 
@@ -71,6 +80,8 @@ How it goes into the game: [`docs/art/coast-11-intake.md`](../../coast-11-intake
 - The soil face's slow light and dark patches have clear edges. In a bare 24 m run they look a little like a map.
 - A bare 24 m run of rock still shows its 12 m repeat to someone looking for it. It is harder to find than before.
 - The slimmer tall buttress (B and D) is still rather upright. The outside corner is plain for its height.
-- There is no corner, gully or slump for a 2 to 3 m bank. `Buttress3` and the rockfalls do that work in `bank-scene`.
+- A bank that turns away from you is steps of 1.7 to 3.5 m. Close up you can tell that they are pieces.
+- The brook mouth is the weakest of the four places. The brook runs slantwise there and the ledge is square to you, so the mud comes out beside
+  the ledge's foot and not straight under it. The brook would have to be repainted to fall over it.
 - Full eelgrass is the busiest ground of the ten (4.9 % lone pixels, limit 5).
 - The tan and the red-brown sit close together. They read as one coast, but the change of skin is quieter than it was.

@@ -1,5 +1,5 @@
 /* COAST RIG 11: the checks.   node checks11.js            every part at once, in child processes; exit 1 if anything fails
-                               node checks11.js --part X   faces | lips | floor | joins | rocks | contract | same | today | prove
+                               node checks11.js --part X   faces | lips | floor | joins | rocks | banks | places | contract | same | today | prove
    Brightness is 0 to 100, 0.2126 R + 0.7152 G + 0.0722 B. A face is measured in the colours its index names (no live
    light); today's kit faces at every second pixel, which is their own texel.
    today   runs the starred checks on the art on main. Every starred check must FAIL there.
@@ -83,6 +83,27 @@ const PARTS = {
       say(!e && Math.max(...v) <= LIMIT.speck.rock, 'joins', `${n}: speckle to ${f2(Math.max(...v))} % ${e}`); }
     out.push(`      joins  ${(px * 4 / 1048576).toFixed(1)} MB as RGBA32, four maps, both colourings`);
   },
+  /* bank pieces: cells, alpha, the foot on its row, the drop at the walls' scale, no speckle, and no side that runs straight for long */
+  banks() {
+    let px = 0; const mb = {}; for (const [n, F] of Object.entries(C.BANKS.FORMS)) for (const skin of F.skins) { let e = '', sp = 0, rule = 0; px = F.cell[0] * F.cell[1] * 24 * 16; mb[skin] = (mb[skin] || 0) + px;
+      for (let q = 0; q < 4; q++) for (const mirror of [false, true]) for (const tide of ['dry', 'awash']) { const b = C.bank(n, { variant: q, mirror, skin, tide }), at = (x, y) => b.albedo[(y * b.w + x) * 4 + 3];
+        if (b.w !== F.cell[0] || b.h !== F.cell[1]) e = 'cell size'; for (const k of ['albedo', 'unlit', 'mask', 'normal']) for (let i = 3; i < b[k].length; i += 4) if (b[k][i] !== 0 && b[k][i] !== 255 || b[k][i] !== b.albedo[i]) { e = k + ' alpha'; break; }
+        for (let i = 0; i < b.w * b.h; i++) { const x = i % b.w, y = i / b.w | 0; if (b.albedo[i * 4 + 3] && (x < 1 || x > b.w - 2 || y < 1 || y > b.h - 2)) { e = 'touches its cell'; break; } }
+        if (tide !== 'dry') continue; sp = Math.max(sp, measure({ w: b.w, h: b.h, d: b.albedo }).speck);
+        let low = 0, brow = 0; for (let y = 0; y < b.h; y++) for (let x = b.w / 2 - 12; x < b.w / 2 + 12; x++) if (at(x, y)) { low = y; if (!brow) brow = y; } if (Math.abs(low + 1 - b.pivot[1]) > 14 || Math.abs(b.pivot[1] - brow - F.metres * C.BANKS.PXM) > 12) e = `foot at row ${low}, brow at ${brow}, foot point at ${b.pivot[1]}`;
+        if (!F.steps) for (const sd of [0, 1]) { let run = 0, was = -1; for (let y = C.BANKS.TOP + 6; y < b.pivot[1] - 6; y++) { let x = sd ? b.w - 1 : 0; while (!at(x, y)) x += sd ? -1 : 1; run = x === was ? run + 1 : 1; was = x; rule = Math.max(rule, run); } } }
+      say(!e && sp <= LIMIT.speck.rock && rule <= 48, 'banks', `${n} ${skin}: speckle to ${f2(sp)} %, a side runs straight for ${rule} px at most ${e}`); }
+    out.push(`      banks  as RGBA32, all sizes, three rows, four maps: ${Object.entries(mb).map(([k, v]) => k + ' ' + (v / 1048576).toFixed(1) + ' MB').join(', ')}`);
+  },
+  /* the list for St Peters: up to date, every drop within .8 m of its piece, feet on the floor, and no hole in a bank */
+  places() {
+    const Q = require('./places11.js'), fresh = JSON.stringify(Q.list()); say(fresh === JSON.stringify(JSON.parse(fs.readFileSync(path.join(__dirname, 'StPetersBanks.json'), 'utf8'))), 'places', 'StPetersBanks.json is what places11.js makes from the island on this branch');
+    const test = (L, B) => { let off = 0, hole = 0, up = 0; const X0 = Math.round(B.from * 32); for (const r of L.runs) { if (!r.on || r.c) continue; const mine = L.pieces.filter(p => !p.join && !p.ground).map(p => [(p.x * 32 - X0) - C.BANKS.SHAPE[p.variant].w / 2 - 2, (p.x * 32 - X0) + C.BANKS.SHAPE[p.variant].w / 2 + 2, -p.y * 32 - C.BANKS.FORMS[p.form].px, -p.y * 32]);
+      off = Math.max(off, Math.abs(r.y - r.b - (r.y - r.top)) / C.BANKS.PXM); for (let x = r.i + 2; x < r.i + r.l - 2; x++) if (!mine.some(m => x >= m[0] && x <= m[1] && m[2] <= r.top + 14 && m[3] >= r.y - 14)) hole++; }
+      for (const p of L.pieces) if (!p.ground && !p.join && Q.height(p.x, p.y - .3) > 4.4) up++; return { off, hole, up }; };
+    for (const [k, L] of Object.entries(Q.LINES)) { const t = test(L, Q.BANKS[k]); say(t.off <= .8 && t.hole === 0 && t.up === 0, 'places', `${k}: ${L.pieces.length} pieces, brow within ${f2(t.off)} m of the drop, ${t.hole} open columns, ${t.up} feet on high ground`); }
+    { const k = 'main beach', L = Q.LINES[k], cut = Object.assign({}, L, { pieces: L.pieces.filter((p, i) => i !== 9) }); say(test(cut, Q.BANKS[k]).hole > 0, 'fails when broken', 'a bank with one piece taken out has a hole'); }
+  },
   rocks() { if (!C.ROCKS) return; for (const f of C.ROCKS.FORMS) for (const stone of C.ROCKS.STONES) { const v = []; let e = ''; const ims = []; for (let q = 0; q < 4; q++) { const b = C.rock(f, { variant: q, stone, tide: 'dry' }), o = globalThis.PxRockIso2.build(f, { variant: q, stone, tide: 'dry' }); v.push(measure({ w: b.w, h: b.h, d: b.albedo }).speck); ims.push(b); const al = globalThis.PxRockIso2.albedo(o); if (b.w !== o.w || b.h !== o.h) e = 'cell size'; const ext = (d) => { const r = [1e9, 1e9, -1, -1]; for (let i = 3; i < d.length; i += 4) if (d[i]) { const x = (i >> 2) % o.w, y = Math.floor((i >> 2) / o.w); r[0] = Math.min(r[0], x); r[1] = Math.min(r[1], y); r[2] = Math.max(r[2], x); r[3] = Math.max(r[3], y); } return r.join(); }; if (ext(al) !== ext(b.albedo)) e = 'the shape reaches further than the kit\'s'; for (let i = 3; i < al.length; i += 4) if (al[i] && !b.albedo[i]) { e = 'part of the kit\'s shape is gone'; break; } } say(!e && Math.max(...v) <= LIMIT.speck.rock, 'rocks', `${f} ${stone}: speckle to ${f2(Math.max(...v))} % ${e}`); } },
   contract() {
     /* faces: rows, bands, flags and vectors the shader reads */
@@ -129,7 +150,7 @@ module.exports = { measure, seam, apart, bedRows, faceTests, LIMIT };
 if (require.main === module) {
   const i = process.argv.indexOf('--part');
   if (i > 0) { const [p, arg] = process.argv[i + 1].split(':'); Promise.resolve(PARTS[p](arg)).then(() => { console.log(out.join('\n')); process.exit(bad ? 1 : 0); }); }
-  else { const jobs = ['same:faces', 'same:rocks', 'same:joins', 'same:lips,floor', 'faces:red', 'faces:tan', 'faces:soil', 'floor', 'joins', 'rocks', 'contract', 'today', 'prove', 'lips'], done = []; let at = 0;
+  else { const jobs = ['same:faces', 'same:rocks', 'same:joins', 'same:lips,floor', 'same:banks', 'faces:red', 'faces:tan', 'faces:soil', 'floor', 'joins', 'rocks', 'banks', 'places', 'contract', 'today', 'prove', 'lips'], done = []; let at = 0;
     const one = () => { if (at >= jobs.length) return; const k0 = at++, p = jobs[k0]; return new Promise(r => { const c = cp.spawn(process.execPath, [__filename, '--part', p]); let s = ''; c.stdout.on('data', d => s += d); c.stderr.on('data', d => s += d); c.on('close', k => { done[k0] = [p, k, s]; r(); }); }).then(one); };
     Promise.all(Array.from({ length: Math.max(2, require('os').cpus().length) }, one)).then(() => { const r = done; for (const [p, k, s] of r) console.log(`== ${p}\n${s.trim()}`); const n = r.filter(q => q[1]); console.log(n.length ? 'FAILED: ' + n.map(q => q[0]).join(', ') : 'all checks pass'); process.exit(n.length ? 1 : 0); }); }
 }
