@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_fish_landing
   DisplayName: the fish landing
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 53002 bytes, sha256 16e167592537f954cb08ac2f79769a5bb90b0117973bc6b2238e11215d4bd1f3, scene keyscene.rpt_fish_landing
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 53044 bytes, sha256 d3e71b5d6bbab0530765845a562a12cbedcd14894f3efeb8b3bf474ba537dcb4, scene keyscene.rpt_fish_landing
   Placed: 0
   Pieces:
   - Id: structure.rpt_truck_dock

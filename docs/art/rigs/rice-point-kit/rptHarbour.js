@@ -341,11 +341,11 @@
 
   /* derrick: a 1970s steel stiff-leg derrick for the wharf head, red-oxide paint. The mast stands on the piece's ground point; its
      two stiff legs run back 4 m to the north-west and the north-east on creosoted sills, so the camera sees both and the mast foot
-     is the southmost part (one sort line holds); the boom rises east at 38 degrees, 8 m, out over the berth, with its topping
-     lift, fall and hook, and swings through the south between the legs' feet; the winch house sits between the legs. Members are
+     is the southmost part (one sort line holds); the boom is hung 1.6 m up the mast, so a truck passes under it, and rises at 33 degrees,
+     10 m, swung square to the wharf's face (boomTurn) out over the berth, with its topping lift, fall and hook; the winch house sits between the legs. Members are
      thick enough to keep their shadows whole. */
-  const DK = { leg: 4, legZ: 0.45, boomLen: 8, boomDeg: 38, mastZ: 7.0, sill: 0.3, shoe: 0.25 };
-  B.derrick = function (C) { const mk = begin(C), mz = DK.mastZ, ba = DK.boomDeg * DEG, p0 = [0.25, 0, 0.8], tip = [p0[0] + DK.boomLen * Math.cos(ba), 0, p0[2] + DK.boomLen * Math.sin(ba)], q = DK.leg / Math.SQRT2;
+  const DK = { leg: 4, legZ: 0.45, boomLen: 10, boomDeg: 33, boomZ: 1.6, boomTurn: -27.9, mastZ: 7.0, sill: 0.3, shoe: 0.25 };
+  B.derrick = function (C) { const mk = begin(C), mz = DK.mastZ, ba = DK.boomDeg * DEG, az = DK.boomTurn * DEG, out = (r, z) => [r * Math.cos(az), r * Math.sin(az), z], reach = 0.25 + DK.boomLen * Math.cos(ba), p0 = out(0.25, DK.boomZ), tip = out(reach, DK.boomZ + DK.boomLen * Math.sin(ba)), q = DK.leg / Math.SQRT2;
     box(C, -0.35, 0.35, -0.35, 0.35, 0, 0.25, 'rptIron', { tag: 'derrick.foot' });
     box(C, -0.17, 0.17, -0.17, 0.17, 0.25, mz, 'rptRust', { tag: 'derrick.mast' }); box(C, -0.25, 0.25, -0.25, 0.25, mz, mz + 0.2, 'rptIron', { tag: 'derrick.cap' });
     for (const sg of [-1, 1]) { const ft = [sg * q, q];
@@ -353,8 +353,8 @@
       box(C, ft[0] - DK.shoe, ft[0] + DK.shoe, ft[1] - DK.shoe, ft[1] + DK.shoe, 0, 0.5, 'rptIron', { tag: 'derrick.shoe' });
       stick(C, [sg * 0.08, 0.08, mz - 0.1], [ft[0], ft[1], DK.legZ], 0.12, 'rptRust', { tag: 'derrick.leg' }); }
     stick(C, p0, tip, 0.14, 'rptRust', { tag: 'derrick.boom' });
-    stick(C, [0.1, 0, mz - 0.05], [tip[0] - 0.1, 0, tip[2] + 0.12], 0.035, 'rptIron', { tag: 'derrick.topping' });
-    stick(C, [tip[0], 0, tip[2] - 0.1], [tip[0], 0, 3.2], 0.03, 'rptIron', { tag: 'derrick.fall' }); box(C, tip[0] - 0.1, tip[0] + 0.1, -0.1, 0.1, 2.9, 3.2, 'rptIron', { tag: 'derrick.hook' });
+    box(C, -0.24, 0.24, -0.24, 0.24, DK.boomZ - 0.2, DK.boomZ + 0.05, 'rptIron', { tag: 'derrick.heel' }); stick(C, out(0.1, mz - 0.05), out(reach - 0.1, tip[2] + 0.12), 0.035, 'rptIron', { tag: 'derrick.topping' });
+    stick(C, [tip[0], tip[1], tip[2] - 0.1], [tip[0], tip[1], 3.2], 0.03, 'rptIron', { tag: 'derrick.fall' }); box(C, tip[0] - 0.1, tip[0] + 0.1, tip[1] - 0.1, tip[1] + 0.1, 2.9, 3.2, 'rptIron', { tag: 'derrick.hook' });
     box(C, -0.6, 0.6, 1.1, 1.9, 0, 0.9, 'rptGreen', { tag: 'derrick.winch', top: 'rptGreen' }); drumE(C, -0.5, 0.5, 0.92, 0.55, 0.18, 10, 'rptIron', { tag: 'derrick.drum' });
     end(C, mk); };
   // ---- the wharf's tiling pieces: deck, crib face and fender ------------------------------------------------------------------------------
@@ -464,7 +464,7 @@
     iceChute: { label: 'The ice chute', size: [6.8, 0.6, 2.0], foot: null, mount: { host: 'iceHouse', anchor: 'chute' } },
     harbourOffice: { label: 'The harbour office', size: [12, 8, 7.2], foot: [-6, 6, -4, 4], sign: 'HARBOUR OFFICE', era: 'rustic' },
     netLoft: { label: 'The net loft', size: [8, 14, 8.5], foot: [-4, 4, -7, 7], sign: 'NET LOFT', era: 'rustic' },
-    derrick: { label: 'The derrick (1970s, stiff-leg)', size: [9.75, 3.45, 7.2], foot: [-0.35, 0.35, -0.35, 0.35],
+    derrick: { label: 'The derrick (1970s, stiff-leg)', size: [10.8, 7.35, 7.2], foot: [-0.35, 0.35, -0.35, 0.35],
       colliders: [[-0.35, 0.35, -0.35, 0.35], strip([-0.25, 0.25], [-3.08, 3.08], 0.25), strip([0.25, 0.25], [3.08, 3.08], 0.25), [-0.6, 0.6, 1.1, 1.9]] },
     weighShed: { label: 'The weigh shed', size: [3.6, 4.4, 4.3], foot: [-1.8, 1.8, -2.2, 2.2], sign: 'WEIGH SCALE', era: 'rustic' },
     deck: { label: 'The wharf deck, a tile of its run', foot: null, tile: 'deck', variants: VARIANTS.deck },

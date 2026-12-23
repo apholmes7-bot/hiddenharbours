@@ -22,7 +22,7 @@
    },
    {
     "path": "rice-point-kit/rptHarbour.js",
-    "sha256Lf": "a57996215bf135aa8e1a8251268c1b7623d9b8717491d0f3c7c2e5a512295610"
+    "sha256Lf": "f981f1ea4d67cb5fcbcaa2d0f44c879f097111505eb94e33f910b7e77e7e2bf1"
    },
    {
     "path": "rice-point-kit/rptGear.js",
@@ -62,35 +62,35 @@
   {
    "id": "keyscene.rpt_wharf",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
-   "sha256Lf": "45856d91580be9804521b242ec305f8009139feb9f0ba538475de92fcd805d13",
+   "sha256Lf": "bcab62611a16c3468b4d66ed5b84d958fe677bd579904dd474a4734848423919",
    "placed": false,
    "rows": 53
   },
   {
    "id": "keyscene.rpt_harbour_works",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
-   "sha256Lf": "ec210e8fbc615e0d01679c54d99d4b48aaae548c329c9ba190277967040f7ef0",
+   "sha256Lf": "347ee6f1546304419aad52f0be867927450be34bbb480e1a71d67b1913a0d616",
    "placed": false,
    "rows": 28
   },
   {
    "id": "keyscene.rpt_fish_landing",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
-   "sha256Lf": "71046e72fa6f56879d6557143477a47b4865489e4de7675c3d2f084a9b6dee09",
+   "sha256Lf": "8cfb44a8370e05eea9c68844488f10cccfaa8e34090620ad4fff9d88c266815f",
    "placed": false,
    "rows": 15
   },
   {
    "id": "keyscene.rpt_road_in",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_road_in.asset",
-   "sha256Lf": "f1b16bc9153a7671b7e7bca05bfb56d287f577acfefb0e68b5e93e06f22ea2f5",
+   "sha256Lf": "8bb2230995aa3e6e5771908496a66ec940c54edd67a9a1cb0833fbcc355db180",
    "placed": false,
    "rows": 26
   },
   {
    "id": "keyscene.rpt_point_ledges",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_point_ledges.asset",
-   "sha256Lf": "28f6f50c292033d38de47fa2f3b3cee586aa6e3eb171fb2e5a28f8651af4694b",
+   "sha256Lf": "f21a17967f4e13fd98a272d40d9b96cfced079b77b8a5d0e9458fe7a343e0a1a",
    "placed": false,
    "rows": 19
   }
@@ -99,37 +99,37 @@
   {
    "id": "keyscene.rpt_wharf",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
-   "sha256Lf": "45856d91580be9804521b242ec305f8009139feb9f0ba538475de92fcd805d13"
+   "sha256Lf": "bcab62611a16c3468b4d66ed5b84d958fe677bd579904dd474a4734848423919"
   },
   {
    "id": "keyscene.rpt_harbour_works",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
-   "sha256Lf": "ec210e8fbc615e0d01679c54d99d4b48aaae548c329c9ba190277967040f7ef0"
+   "sha256Lf": "347ee6f1546304419aad52f0be867927450be34bbb480e1a71d67b1913a0d616"
   },
   {
    "id": "keyscene.rpt_fish_landing",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
-   "sha256Lf": "71046e72fa6f56879d6557143477a47b4865489e4de7675c3d2f084a9b6dee09"
+   "sha256Lf": "8cfb44a8370e05eea9c68844488f10cccfaa8e34090620ad4fff9d88c266815f"
   },
   {
    "id": "keyscene.rpt_beached_trawler",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_beached_trawler.asset",
-   "sha256Lf": "8d4d11c62f9ad84b3e715e2b1808f5fea57534562a9f0e6c306116ecee5e2668"
+   "sha256Lf": "9cf58836c335a85fcaf04f6810b45783a54dd32c6f0a00b56bc462065f61d94e"
   },
   {
    "id": "keyscene.rpt_cove_marsh",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_cove_marsh.asset",
-   "sha256Lf": "434a13580107170663eab73b5284ec3d0d9bf8dd797f0220d76b7b3008b9c412"
+   "sha256Lf": "1ba6f0146dd11b00732ad62c2ab019f2addaf4830e09fc25960852f68bfb54dd"
   },
   {
    "id": "keyscene.rpt_road_in",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_road_in.asset",
-   "sha256Lf": "f1b16bc9153a7671b7e7bca05bfb56d287f577acfefb0e68b5e93e06f22ea2f5"
+   "sha256Lf": "8bb2230995aa3e6e5771908496a66ec940c54edd67a9a1cb0833fbcc355db180"
   },
   {
    "id": "keyscene.rpt_point_ledges",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_point_ledges.asset",
-   "sha256Lf": "28f6f50c292033d38de47fa2f3b3cee586aa6e3eb171fb2e5a28f8651af4694b"
+   "sha256Lf": "f21a17967f4e13fd98a272d40d9b96cfced079b77b8a5d0e9458fe7a343e0a1a"
   }
  ],
  "sprites": [
@@ -869,8 +869,8 @@
    "piece": "derrick",
    "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
    "file": "RptHarbour_derrick.png",
-   "w": 314,
-   "h": 191,
+   "w": 348,
+   "h": 198,
    "pivotPx": [
     100,
     183
@@ -879,7 +879,7 @@
    "sidecar": "gameplay/RptHarbour_derrick.gameplay.json",
    "rows": 1,
    "places": 1,
-   "opaque": 9101
+   "opaque": 9206
   },
   {
    "name": "RptHarbour_gearStore",
@@ -3455,8 +3455,8 @@
    "scene": "keyscene.rpt_wharf",
    "sprite": "RptHarbour_derrick",
    "at": [
-    -62.85,
-    -117.211
+    -65.592,
+    -114.911
    ],
    "z": 3.4,
    "dir": 4,
@@ -3551,8 +3551,8 @@
    "scene": "keyscene.rpt_wharf",
    "sprite": "RptHarbour_toteTower_3",
    "at": [
-    -63.682,
-    -114.508
+    -63.817,
+    -114.55
    ],
    "z": 3.4,
    "dir": 4,
@@ -3711,8 +3711,8 @@
    "scene": "keyscene.rpt_wharf",
    "sprite": "RptHarbour_gearDoors",
    "at": [
-    -66.162,
-    -117.269
+    -66.697,
+    -117.211
    ],
    "z": 3.4,
    "dir": 4,
@@ -3791,8 +3791,8 @@
    "scene": "keyscene.rpt_wharf",
    "sprite": "RptHarbour_gearPallets",
    "at": [
-    -68.899,
-    -111.631
+    -70.576,
+    -114.706
    ],
    "z": 3.4,
    "dir": 4,
@@ -3823,8 +3823,8 @@
    "scene": "keyscene.rpt_wharf",
    "sprite": "RptHarbour_gearRing",
    "at": [
-    -61.959,
-    -113.611
+    -63.386,
+    -111.384
    ],
    "z": 3.4,
    "dir": 4,
@@ -5190,9 +5190,9 @@
    "sha256": "2a540c77f1ccf42619b6d5c550f5c31c8b52860858a08f9fd6d512c9737b7d7e"
   },
   "RptHarbour_derrick.png": {
-   "w": 314,
-   "h": 191,
-   "sha256": "ef1e4571b2596ac9142ffd9e33eb3d27ac040f423dccf1b8fb21cd14eede6259"
+   "w": 348,
+   "h": 198,
+   "sha256": "e45567da20cecec1fd139cd640135db5e6f7c623696991590464b147b3c396f6"
   },
   "RptHarbour_gearStore.png": {
    "w": 268,
@@ -5514,7 +5514,7 @@
   "RptHarbour_wharfLamp_1.gameplay.json": "754ce073c51ae2a281f01075a3875ba5263e74c2ffa62f34cef74c6faf4c0cae",
   "RptHarbour_wharfLamp_2.gameplay.json": "520d3595e4772bc8eb022d4daabea73421000062882b07e69ce0dfabe76f3451",
   "RptHarbour_wharfLamp_3.gameplay.json": "56c9e844fb273b7bc633d6bb949e0e658cbd74c9003b82464b3d54c1368a9ee3",
-  "RptHarbour_derrick.gameplay.json": "b817bfc51a592c73913b355e25d983a319064edcfe440bc0fa9e30d646653da9",
+  "RptHarbour_derrick.gameplay.json": "6e48b531338b4ce779df399b3afde6f0b3b012a18d84456289447b5aa1f2d094",
   "RptHarbour_gearStore.gameplay.json": "473396b214760fa981590f58f066b87dde06588226eca71d251d4dd9cccf9315",
   "RptHarbour_iceHouse.gameplay.json": "0be2a4e415cb3b53e4d4e27aab82b93679b5cbe170f964d47439328446a726f1",
   "RptHarbour_iceChute.gameplay.json": "4698b033114de6f8405a9385eb6dcbbd04ac2c5f9c959013a2166b8678f76d3b",

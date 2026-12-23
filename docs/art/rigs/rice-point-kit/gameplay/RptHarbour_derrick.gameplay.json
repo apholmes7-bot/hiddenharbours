@@ -15,15 +15,15 @@
  "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
  "sprite": {
   "file": "RptHarbour_derrick.png",
-  "w": 314,
-  "h": 191,
+  "w": 348,
+  "h": 198,
   "pivotPx": [
    100,
    183
   ],
   "pivotUnity": [
-   0.318471,
-   0.041885
+   0.287356,
+   0.075758
   ],
   "ppu": 32,
   "dir": 4,
@@ -31,17 +31,17 @@
   "night": null
  },
  "sizeM": {
-  "e": 9.75,
-  "n": 3.45,
+  "e": 10.8,
+  "n": 7.35,
   "h": 7.2
  },
  "bounds": {
   "e": [
    -3.078,
-   6.654
+   7.733
   ],
   "n": [
-   -0.35,
+   -4.141,
    3.078
   ],
   "z": [

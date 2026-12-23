@@ -152,7 +152,7 @@ NMC shore kit does it.
 | A | harbourOffice | `shed.rpt_store` | 12 x 8 x 7.2 | the old store reopened; word sign over the door on its south front |
 | A | netLoft | `structure.rpt_net_loft` | 8 x 14 x 8.5 | two storeys, loading door and beam |
 | A | weighShed | `structure.rpt_weigh_shed` | 3.6 x 4.4 x 4.3 | over the platform scale; board WEIGH SCALE |
-| A | derrick | `prop.rpt_head_derrick` | 9.75 x 3.45 x 7.2 | a 1970s steel stiff-leg derrick, red oxide, its boom out over the berth |
+| A | derrick | `prop.rpt_head_derrick` | 10.8 x 7.35 x 7.2 | a 1970s steel stiff-leg derrick, red oxide, set back 3.6 m on 12-23 so vehicles can pass, its boom out over the berth |
 | A | deck (tiles) | `crib.rpt_head`, `crib.rpt_approach` | 17 tiles of 2.24 m each | the head's deck (12 m wide, +3.4) and the approach deck (8 m wide, +4.0 to +3.4), planks laid across |
 | A | cribFace (tiles) | `crib.rpt_face`, `crib.rpt_end`, `crib.rpt_approach_side` | 17, 5 and 17 tiles | cap log over the stacked logs, banded by tide: crib, barnacle, rockweed; down to the bed |
 | A | fender | `fender.rpt_face` | 0.34 x 0.32 x 6.2, 8 of them | a creosoted pile on every second joint of the face, clear of both ladders |
