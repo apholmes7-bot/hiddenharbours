@@ -104,6 +104,7 @@
    "id": "road.nmc_wharf_road",
    "from": "roads[1]",
    "cls": "paved",
+   "pri": 5,
    "w": 5.8,
    "ends": "flat",
    "clip": "ends at (40, 118), where the wharf's own stub of Wharf Road takes over",
@@ -402,6 +403,7 @@
    "id": "road.nmc_mill_road",
    "from": "roads[4]",
    "cls": "street",
+   "pri": 5,
    "w": 5,
    "pts": [
     [-177.3, 158],
@@ -415,6 +417,7 @@
    "id": "road.nmc_north_creek_lane",
    "from": "roads[5]",
    "cls": "street",
+   "pri": 5,
    "w": 4.2,
    "surf": "asphalt",
    "pts": [
@@ -433,6 +436,7 @@
    "id": "road.nmc_creek_lane_south",
    "from": "roads[6]",
    "cls": "street",
+   "pri": 5,
    "w": 4.2,
    "surf": "asphalt",
    "pts": [
@@ -3646,6 +3650,7 @@
    "from": "flares[87]",
    "on": "road.nmc_mill_road",
    "cls": "street",
+   "pri": 5,
    "w": 2.38,
    "for": [
     "access the plaza's apron out, by mill drive 1 and Mill Road to Route 91 northbound (AeroSemi+TrailerReefer53, ClassicSemi, ClassicSemi+TrailerFlatbed28, ClassicSemi+TrailerFlatbed53)"
@@ -3671,6 +3676,7 @@
    "from": "flares[88]",
    "on": "road.nmc_mill_road",
    "cls": "street",
+   "pri": 5,
    "w": 1,
    "for": [
     "junction drive.nmc_plaza_yard_out out onto road.nmc_mill_road reversed (ConvBox, Dually3500, HightopVan, Modern3500)"
@@ -3694,6 +3700,7 @@
    "from": "flares[89]",
    "on": "road.nmc_mill_road",
    "cls": "street",
+   "pri": 5,
    "w": 1,
    "for": [
     "access the plaza's apron in, from Route 91 southbound by Mill Road and mill drive 1 (ClassicSemi+TrailerFlatbed53)"
@@ -3709,6 +3716,7 @@
    "from": "flares[90]",
    "on": "road.nmc_mill_road",
    "cls": "street",
+   "pri": 5,
    "w": 1.165,
    "for": [
     "access the plaza's apron out, by mill drive 1 and Mill Road to Route 91 northbound (AeroSemi+TrailerReefer53, ClassicSemi+TrailerFlatbed53)"
@@ -3730,6 +3738,7 @@
    "from": "flares[91]",
    "on": "road.nmc_mill_road",
    "cls": "street",
+   "pri": 5,
    "w": 1.062,
    "for": [
     "junction drive.nmc_plaza_yard_out out onto road.nmc_mill_road reversed (ConvBox, Dually3500, HightopVan, Modern2500, Modern350, Modern3500)",
@@ -3748,6 +3757,7 @@
    "from": "flares[92]",
    "on": "road.nmc_north_creek_lane",
    "cls": "street",
+   "pri": 5,
    "w": 1.113,
    "surf": "asphalt",
    "for": [
@@ -3768,6 +3778,7 @@
    "from": "flares[93]",
    "on": "road.nmc_north_creek_lane",
    "cls": "street",
+   "pri": 5,
    "w": 1,
    "surf": "asphalt",
    "for": [
@@ -3791,6 +3802,7 @@
    "from": "flares[94]",
    "on": "road.nmc_north_creek_lane",
    "cls": "street",
+   "pri": 5,
    "w": 1,
    "surf": "asphalt",
    "for": [
@@ -3810,6 +3822,7 @@
    "from": "flares[95]",
    "on": "road.nmc_north_creek_lane",
    "cls": "street",
+   "pri": 5,
    "w": 1.033,
    "surf": "asphalt",
    "for": [
@@ -3835,6 +3848,7 @@
    "from": "flares[96]",
    "on": "road.nmc_north_creek_lane",
    "cls": "street",
+   "pri": 5,
    "w": 1,
    "surf": "asphalt",
    "for": [
@@ -4783,6 +4797,7 @@
    "from": "flares[133]",
    "on": "road.nmc_wharf_road",
    "cls": "paved",
+   "pri": 5,
    "w": 1.825,
    "for": [
     "access truck park in, from Wharf Road eastbound (AeroSemi+TrailerReefer53, ClassicSemi+TrailerFlatbed53)"
@@ -4801,6 +4816,7 @@
    "from": "flares[134]",
    "on": "road.nmc_wharf_road",
    "cls": "paved",
+   "pri": 5,
    "w": 1,
    "for": [
     "access truck park in, from Wharf Road eastbound (AeroSemi, ClassicSemi+TrailerFlatbed28)",
@@ -4819,6 +4835,7 @@
    "from": "flares[135]",
    "on": "road.nmc_wharf_road",
    "cls": "paved",
+   "pri": 5,
    "w": 1.269,
    "for": [
     "access truck park in, from Wharf Road eastbound (ClassicSemi+TrailerFlatbed53)",
@@ -4839,6 +4856,7 @@
    "from": "flares[136]",
    "on": "road.nmc_wharf_road",
    "cls": "paved",
+   "pri": 5,
    "w": 1,
    "for": [
     "access truck park in, from Wharf Road eastbound (AeroSemi+TrailerReefer53, ClassicSemi+TrailerFlatbed53)",
@@ -4864,6 +4882,7 @@
    "from": "flares[137]",
    "on": "road.nmc_wharf_road",
    "cls": "paved",
+   "pri": 5,
    "w": 1,
    "for": [
     "junction drive.nmc_truck_park_spur out onto road.nmc_wharf_road forward (HightopVan)"
@@ -4884,6 +4903,7 @@
    "from": "flares[138]",
    "on": "road.nmc_wharf_road",
    "cls": "paved",
+   "pri": 5,
    "w": 1,
    "for": [
     "junction road.nmc_bar_road out onto road.nmc_wharf_road forward (Modern3500)"
@@ -4900,6 +4920,7 @@
    "from": "flares[139]",
    "on": "road.nmc_wharf_road",
    "cls": "paved",
+   "pri": 5,
    "w": 1,
    "for": [
     "junction road.nmc_bar_road out onto road.nmc_wharf_road forward (Modern3500)"

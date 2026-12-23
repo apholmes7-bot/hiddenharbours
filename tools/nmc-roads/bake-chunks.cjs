@@ -101,6 +101,22 @@ function png(rgba, w, h) {
 const sha = (a) => crypto.createHash('sha256').update(Buffer.from(a.buffer, a.byteOffset, a.byteLength)).digest('hex');
 const hex = (c) => '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
 
+// Check the winning *painted* roles, after the kit's cross-group kerb rule.
+// E > 0 is inside a group's carriageway. Private drives may cross walks.
+function checkCarriageways(RK, net, routes, wx, wy) {
+  const { W, N, groups, rid, role } = net;
+  const roads = routes.map(r => r.id.startsWith('road.nmc_'));
+  const { kerb, walk } = RK.RI;
+  for (let i = 0; i < N; i++) {
+    if (role[i] !== kerb && role[i] !== walk) continue;
+    for (const g of groups) {
+      if (g.E[i] <= 0 || !roads[g.R1[i]]) continue;
+      const x = wx + (i % W + .5) / RK.PPM, y = wy - (Math.floor(i / W) + .5) / RK.PPM;
+      throw Error(`${routes[g.R1[i]].id} under ${routes[rid[i]].id} ${RK.ROLES[role[i]]} at ${x}, ${y}`);
+    }
+  }
+}
+
 // ---- the routes, in world metres ----------------------------------------------------------------------------
 // the network's own fields the kit reads; part, from and clip are the network's notes. The corner flares (the owner's
 // Q4, 10-24) follow the routes, so a route's index in the kit, and with it its seed, is the same with or without them
@@ -263,6 +279,7 @@ function bakeWindow(kit, routes, win, opts) {
   });
   // roadScenes4.build: the zones (the base is grass: only the routes' own roles ship), the floor, the paint
   const net = RK.network(kr, { w: W, h: H, seed: SEED });
+  checkCarriageways(RK, net, routes, wx, wy);
   const Z = ['grass', 'dirt', 'path', 'sedge', 'sand', 'marram', 'mud'], zi = {}; Z.forEach((k, i) => { zi[k] = i; });
   const zone = new Uint8Array(N); RK.zones(net, zone, zi);
   const seen = new Uint8Array(Z.length); for (let j = 0; j < N; j++) seen[zone[j]] = 1;

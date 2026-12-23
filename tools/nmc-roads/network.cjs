@@ -186,6 +186,10 @@ function routeOf(RK, o, from, extra = {}) {
   if (extra.part) r.part = extra.part;
   r.from = from;
   r.cls = cls;
+  // These public streets meet town kerbs at grade. Leave their original surface,
+  // width, verge and group intact. Equal priority suppresses the private-drive walk.
+  if (['road.nmc_north_creek_lane', 'road.nmc_creek_lane_south',
+       'road.nmc_mill_road', 'road.nmc_wharf_road'].includes(r.id)) r.pri = RK.CLASSES.town.pri;
   r.w = +(extra.w || o.width || RK.CLASSES[cls].w);
   const surf = extra.surf !== undefined ? extra.surf : o.surface;
   if (surf) { if (!RK.SURF[surf]) throw new Error(`${o.id}: the kit has no surface ${surf}`); if (surf !== RK.CLASSES[cls].surf) r.surf = surf; }
@@ -385,6 +389,7 @@ function layFlares(RK, G, high, plan, routes, bridges, opts) {
     const r = { id: f.id, from: `flares[${i}]`, on: on.id };
     if (on.part) r.onPart = on.part;
     r.cls = cls;
+    if (on.pri !== undefined) r.pri = on.pri;
     r.w = r3(f.w);
     if (surf !== RK.CLASSES[cls].surf) r.surf = surf;
     if (on.cls === 'lane') r.bands = []; else if (on.bands) r.bands = on.bands;
