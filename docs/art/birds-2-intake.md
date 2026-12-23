@@ -99,8 +99,8 @@ The game may have one small summer bait fish, so that tern, heron and cormorant 
 - **Ducks:** black duck and eider are the two. The merganser may come later.
 - **Sheets, not mesh.** The birds stay drawn sheets.
 - **The eagle sits in a white pine,** on a clear bough 5 to 7 m up (step 5). A dead standing tree may come later.
+- **The heron's careful distance on foot is 6.5 m** (the brief had 8), so that the whole bird is in view from every side in still air. The hasty distance stays 16 m.
 
 ## 11. Still open
 
-- The heron's careful distance on foot. The director set 7.5 m (it was 8), and the code and sidecar say so. Measured, that is still too far from the south; 6.5 m would do it in still air.
 - Whether the player can catch the bait fish.

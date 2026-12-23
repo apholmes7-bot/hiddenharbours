@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "heronIsoRig.js",
   "exportSymbol": "HeronIso",
-  "derivedFromRigSha256": "566b25aeb395c95d5e85f4bc7c28baa42c93a39c2c6944af2221dc0a8076c44d",
+  "derivedFromRigSha256": "323a13ae618d0425f694c2332691210ad9912f50b6a974c8dd3cd894dcbc1556",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",
@@ -625,7 +625,7 @@
       3,
       12
     ],
-    "flee_radius_m": 7.5,
+    "flee_radius_m": 6.5,
     "flee_hasty_m": 16,
     "alert_margin_m": 4,
     "settle_after_s": 6,
