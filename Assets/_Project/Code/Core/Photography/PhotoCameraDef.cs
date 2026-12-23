@@ -4,6 +4,13 @@ using UnityEngine;
 
 namespace HiddenHarbours.Core
 {
+    [Serializable]
+    public sealed class PhotoMomentEntry
+    {
+        public string Id = "";
+        [Range(0f, 1f)] public float Quality;
+    }
+
     /// <summary>
     /// One kind of animal the camera knows how to name in the album. Keyed by the species def id the
     /// wildlife seam reports (<see cref="WildlifeSighting.SubjectId"/>, <c>wildlife.grey_seal</c>).
@@ -19,6 +26,9 @@ namespace HiddenHarbours.Core
 
         [Tooltip("What the album calls several (\"grey seals\").")]
         public string PluralName = "";
+
+        [Tooltip("Named moments (moment.snake_case) replace the pose quality for this subject only.")]
+        public List<PhotoMomentEntry> Moments = new List<PhotoMomentEntry>();
     }
 
     /// <summary>What the album calls one region.</summary>
@@ -254,7 +264,21 @@ namespace HiddenHarbours.Core
             return count.ToString(System.Globalization.CultureInfo.InvariantCulture) + " " + plural;
         }
 
-        /// <summary>How good a picture <paramref name="pose"/> makes (0..1); 0 for a pose the table lacks.</summary>
+        /// <summary>A named moment can replace pose quality only while the animal is visible.</summary>
+        public float QualityOf(in WildlifeSighting sighting)
+        {
+            if (!sighting.Visible) return 0f;
+            if (!string.IsNullOrEmpty(sighting.MomentId))
+            {
+                var moments = Subject(sighting.SubjectId)?.Moments;
+                if (moments != null)
+                    for (int i = 0; i < moments.Count; i++)
+                        if (moments[i]?.Id == sighting.MomentId) return Mathf.Clamp01(moments[i].Quality);
+            }
+            return QualityOf(sighting.Pose);
+        }
+
+        /// <summary>How good a picture the pose makes (0..1), or zero for a pose the table lacks.</summary>
         public float QualityOf(WildlifePose pose)
         {
             int i = (int)pose;
@@ -311,6 +335,19 @@ namespace HiddenHarbours.Core
                 PhotoSubjectEntry s = Subjects[i];
                 if (s == null || string.IsNullOrWhiteSpace(s.SubjectId)) return "A subject has no id.";
                 if (string.IsNullOrWhiteSpace(s.DisplayName)) return "Subject " + s.SubjectId + " has no name.";
+                if (s.Moments != null)
+                {
+                    var ids = new HashSet<string>(StringComparer.Ordinal);
+                    foreach (var moment in s.Moments)
+                    {
+                        if (string.IsNullOrEmpty(moment?.Id) ||
+                            !System.Text.RegularExpressions.Regex.IsMatch(moment.Id, @"^moment\.[a-z][a-z0-9]*(_[a-z0-9]+)*\z"))
+                            return s.SubjectId + " needs a moment.snake_case id.";
+                        if (!ids.Add(moment.Id)) return s.SubjectId + " repeats " + moment.Id;
+                        if (!(moment.Quality >= 0f && moment.Quality <= 1f))
+                            return moment.Id + " quality must be between 0 and 1.";
+                    }
+                }
                 for (int j = 0; j < i; j++)
                     if (Subjects[j] != null && Subjects[j].SubjectId == s.SubjectId)
                         return "Subject " + s.SubjectId + " is listed twice.";

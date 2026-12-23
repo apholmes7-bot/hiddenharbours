@@ -57,6 +57,90 @@ namespace HiddenHarbours.Tests.EditMode
         static WildlifeSighting S(string id, float x, float y, WildlifePose pose, int key = 0)
             => new WildlifeSighting(id, new Vector2(x, y), pose, key);
 
+
+        [Test]
+        public void OnlyVisibleNamedMomentsOverrideThePoseAndOnlyForTheirOwnSpecies()
+        {
+            const string whale = "wildlife.humpback", tail = "moment.humpback_tail_up";
+            var entry = new PhotoSubjectEntry { SubjectId = whale, DisplayName = "humpback" };
+            entry.Moments.Add(new PhotoMomentEntry { Id = tail, Quality = 1f });
+            _def.Subjects.Add(entry);
+            Assert.IsNull(_def.ValidationError());
+            var results = new PhotoSubjectResult[2];
+            var frame = PhotoScoring.FrameAt(_def, Vector2.zero);
+            var back = S(whale, 0, 0, WildlifePose.Swimming);
+            Assert.AreEqual("", back.MomentId);
+            int Judge(params WildlifeSighting[] sightings)
+                => PhotoScoring.Evaluate(_def, Vector2.zero, frame, sightings, sightings.Length, results);
+
+            Assert.AreEqual(1, Judge(back));
+            Assert.AreEqual(55, results[0].Score);
+            Assert.AreEqual(_def.FairWord, _def.QualityWord(results[0].Score));
+            Judge(back, back, back, back, back);
+            Assert.AreEqual(67, results[0].Score);
+            Assert.AreEqual(_def.FairWord, _def.QualityWord(results[0].Score));
+            Judge(new WildlifeSighting(whale, Vector2.zero, WildlifePose.Swimming, 0, "moment.descending"));
+            Assert.AreEqual(55, results[0].Score);
+            Judge(new WildlifeSighting(Seal, Vector2.zero, WildlifePose.Swimming, 0, tail));
+            Assert.AreEqual(55, results[0].Score);
+            Assert.AreEqual(0, Judge(new WildlifeSighting(whale, Vector2.zero, WildlifePose.Diving, 0, tail)));
+            Judge(new WildlifeSighting(whale, Vector2.zero, WildlifePose.Swimming, 0, tail));
+            Assert.AreEqual(100, results[0].Score);
+            Assert.AreEqual(_def.GoodWord, _def.QualityWord(results[0].Score));
+            Assert.AreEqual(tail, results[0].MomentId);
+            var row = PhotoAlbumRows.Add(new SaveData(), Local, 0d, Region, results, 1, _def.AlbumCapacity);
+            Assert.AreEqual(33, SaveMigration.CurrentVersion);
+            CollectionAssert.AreEquivalent(new[] { "SubjectId", "Count", "Pose", "Score" },
+                typeof(PhotoSubjectDto).GetFields().Select(f => f.Name));
+            var saved = JsonUtility.FromJson<PhotoSubjectDto>(JsonUtility.ToJson(row.Subjects.Single()));
+            Assert.AreEqual(whale, saved.SubjectId);
+            Assert.AreEqual(1, saved.Count);
+            Assert.AreEqual((int)WildlifePose.Swimming, saved.Pose);
+            Assert.AreEqual(100, saved.Score);
+        }
+
+        [Test]
+        public void EqualQualityChoosesPoseThenKeyThenPositionRegardlessOfOrder()
+        {
+            _def.CentreWeight = 0f;
+            _def.Subject(Seal).Moments.Add(new PhotoMomentEntry { Id = "moment.test", Quality = 1f });
+            var sightings = new[]
+            {
+                new WildlifeSighting(Seal, Vector2.zero, WildlifePose.Alert, 0, "moment.test"),
+                S(Seal, -3, 0, WildlifePose.Resting, 2),
+                S(Seal, 2, 0, WildlifePose.Resting, 1),
+                S(Seal, 1, 1, WildlifePose.Resting, 1),
+                S(Seal, 1, -1, WildlifePose.Resting, 1)
+            };
+            foreach (var list in new[] { sightings, sightings.Reverse().ToArray() })
+            {
+                var results = new PhotoSubjectResult[1];
+                PhotoScoring.Evaluate(_def, Vector2.zero, PhotoScoring.FrameAt(_def, Vector2.zero),
+                                      list, list.Length, results);
+                Assert.AreEqual(WildlifePose.Resting, results[0].Pose);
+                Assert.AreEqual(new Vector2(1, -1), results[0].WorldPosition);
+                Assert.AreEqual("", results[0].MomentId);
+            }
+        }
+
+        [Test]
+        public void MomentIdsAreUniqueAndQualitiesAreFractions()
+        {
+            var moments = _def.Subject(Seal).Moments;
+            var m = new PhotoMomentEntry { Id = "moment.Bad", Quality = 0f };
+            moments.Add(m);
+            Assert.NotNull(_def.ValidationError());
+            m.Id = "moment.good";
+            Assert.IsNull(_def.ValidationError());
+            m.Quality = 1.01f;
+            Assert.NotNull(_def.ValidationError());
+            m.Quality = -0.1f;
+            Assert.NotNull(_def.ValidationError());
+            m.Quality = 1f;
+            moments.Add(m);
+            Assert.NotNull(_def.ValidationError());
+        }
+
         // ---- scoring ------------------------------------------------------------------------------
 
         [Test]
