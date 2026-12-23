@@ -10,13 +10,57 @@ namespace HiddenHarbours.Tools.RigBaking
 {
     public static partial class CharacterSkinAssetBaker
     {
-        public static void BakeActivities13Cli()
+        // A weekend shift can require different tools from the ordinary day.
+        public static IEnumerable<(NpcDef npc, NpcActivityDef activity)> RoutineActivities()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:RoutineDef", new[] { "Assets/_Project/Data" }))
+            {
+                var routine = AssetDatabase.LoadAssetAtPath<RoutineDef>(AssetDatabase.GUIDToAssetPath(guid));
+                foreach (var entry in routine.Entries)
+                    if (entry.Doing) yield return (routine.Npc, entry.Doing);
+                foreach (var day in routine.WeeklyDays ?? Array.Empty<RoutineWeeklyDay>())
+                    foreach (var entry in day.Entries)
+                        if (entry.Doing) yield return (routine.Npc, entry.Doing);
+            }
+        }
+
+        static HashSet<string> RoutineStows(string preset)
+        {
+            var keys = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var (npc, activity) in RoutineActivities())
+            {
+                if (activity is not NpcAnglingActivityDef angling || npc.Build?.Visual?.Skin?.Preset != preset)
+                    continue;
+                var show = angling.Script.ShowCatch;
+                keys.Add(show.StowClipKey);
+                if (show.StowClipKeysByFacing != null) keys.UnionWith(show.StowClipKeysByFacing);
+            }
+            return keys;
+        }
+
+        // Refresh only the requested skins. Keep the existing weather meshes and visual links.
+        public static void BakeActivitySkins13Cli()
+        {
+            string[] args = Environment.GetCommandLineArgs();
+            int index = Array.IndexOf(args, "-outfitKeys");
+            if (index < 0) throw new ArgumentException("Specify -outfitKeys");
+            var kit = CharacterRigKit.Rig13;
+            var keys = args[index + 1].Split(',');
+            foreach (string key in keys) BakeVariant(kit, key, true);
+            Debug.Log(WriteTavernTracks(false, kit, keys));
+            BakeActivities13(keys);
+        }
+
+        public static void BakeActivities13Cli() => BakeActivities13(null);
+
+        static void BakeActivities13(string[] keys)
         {
             var kit = CharacterRigKit.Rig13;
             using var host = RigScriptHostFactory.Create();
             CharacterSkinExtractor.Load9ForSkins(host, kit);
             foreach (var outfit in CharacterOutfits.Rig13Villagers)
             {
+                if (keys != null && Array.IndexOf(keys, outfit.Key) < 0) continue;
                 var def = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(VariantPathFor(kit, outfit.Key));
                 if (!def) throw new InvalidOperationException(outfit.Key);
                 SelectPersonalIdles(def);

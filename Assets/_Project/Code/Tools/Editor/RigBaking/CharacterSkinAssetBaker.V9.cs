@@ -153,9 +153,10 @@ namespace HiddenHarbours.Tools.RigBaking
                 var keep = villager ? new HashSet<string>(TavernStatesFor(host, preset)) : new HashSet<string>();
                 var tavern = new HashSet<string>(host.EvaluateString($"{g}.TAVERN.clips.join(',')").Split(','));
                 bool child = host.EvaluateBool($"{g}.BUILDS['{preset}'].age==='child'");
+                var stows = villager || child ? RoutineStows(preset) : null;
                 clipNames = Array.FindAll(clipNames, name =>
                     (!tavern.Contains(name) || keep.Contains(name)) &&
-                    (!(villager || child) || !name.StartsWith("carryStow_", StringComparison.Ordinal)) &&
+                    (stows == null || !name.StartsWith("carryStow_", StringComparison.Ordinal) || stows.Contains(name)) &&
                     (!child || (!name.Contains("ladder", StringComparison.OrdinalIgnoreCase) &&
                                 !name.Contains("bucket", StringComparison.OrdinalIgnoreCase))));
             }

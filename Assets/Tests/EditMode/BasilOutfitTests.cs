@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
@@ -37,6 +38,76 @@ namespace HiddenHarbours.Tests.EditMode
             var npc = AssetDatabase.LoadAssetAtPath<NpcDef>($"{Npcs}/{asset}.asset");
             Assert.IsNotNull(npc, $"no NpcDef at {Npcs}/{asset}.asset");
             return npc;
+        }
+
+        static IEnumerable<string> ActivityClips(NpcActivityDef activity)
+        {
+            NpcClipRotation rotation;
+            switch (activity)
+            {
+                case NpcAnglingActivityDef angling:
+                    yield return angling.Script.LandClipKey;
+                    var show = angling.Script.ShowCatch;
+                    yield return show.TurnClipKey;
+                    yield return show.ClipKey;
+                    yield return show.StowClipKey;
+                    foreach (var key in show.StowClipKeysByFacing ?? Array.Empty<string>()) yield return key;
+                    yield break;
+                case NpcChoreographyActivityDef job:
+                    yield return job.CarryWalkState;
+                    foreach (var step in job.Opening.Concat(job.Loop).Concat(job.Closing)) yield return step.State;
+                    yield break;
+                case NpcBeatLoopActivityDef part:
+                    yield return part.StateKey;
+                    yield break;
+                case NpcStoreBoardActivityDef board:
+                    yield return board.ReachState;
+                    yield break;
+                case NpcBarKeeperActivityDef bar:
+                    foreach (var task in bar.Tasks)
+                    {
+                        yield return task.PickUp;
+                        yield return task.Loop;
+                        yield return task.PutDown;
+                    }
+                    yield break;
+                case NpcSeatedActivityDef seat:
+                    yield return seat.PoseState;
+                    yield return seat.SitDownState;
+                    yield return seat.StandUpState;
+                    yield return seat.DrinkRestState;
+                    rotation = seat.Rotation;
+                    break;
+                case NpcStandingActivityDef standing:
+                    yield return standing.DrinkRestState;
+                    rotation = standing.Rotation;
+                    break;
+                default:
+                    throw new NotSupportedException(activity.GetType().Name);
+            }
+            if (rotation == null) yield break;
+            yield return rotation.SipState;
+            foreach (var choice in rotation.Clips) yield return choice.StateKey;
+        }
+
+        [Test]
+        public void EveryVillagerDrawsTheClipsNamedByTheirActivities()
+        {
+            int checkedClips = 0;
+            foreach (var (npc, activity) in CharacterSkinAssetBaker.RoutineActivities())
+            {
+                var skin = npc.Build.Visual.Skin;
+                foreach (string key in ActivityClips(activity).Where(k => !string.IsNullOrEmpty(k)))
+                {
+                    // The counter rotation skips unavailable fidgets. Marguerite has her own pair.
+                    if (npc.Id == "npc.marguerite_leblanc" && activity.Id == "npc_activity.store_counter_tending"
+                        && key == "idleScratch") continue;
+                    Assert.IsTrue(skin.TryGetClip(key, out _) && skin.DrawsAsMesh(key),
+                        $"{npc.Id} / {activity.Id} needs {key} on {skin.Id}");
+                    checkedClips++;
+                }
+            }
+            Assert.Positive(checkedClips);
         }
 
         [Test]
