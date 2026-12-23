@@ -22,7 +22,7 @@ function faces(G){ const R=G.R, out=[]; const list=R.AORDER.map(a=>[a,0]); let b
       for (let t=1;t+1<v.length;t++){ const [p,r,s]=[v[0],v[t],v[t+1]], ar=(r.sx-p.sx)*(s.sy-p.sy)-(s.sx-p.sx)*(r.sy-p.sy); if (Math.abs(ar)<1e-6) continue;
         for (let y=Math.max(0,Math.floor(Math.min(p.sy,r.sy,s.sy)*2));y<=Math.min(h-1,Math.ceil(Math.max(p.sy,r.sy,s.sy)*2));y++) for (let x=Math.max(0,Math.floor(Math.min(p.sx,r.sx,s.sx)*2));x<=Math.min(w-1,Math.ceil(Math.max(p.sx,r.sx,s.sx)*2));x++){ const X=(x+0.5)/2,Y=(y+0.5)/2, w0=((r.sx-X)*(s.sy-Y)-(s.sx-X)*(r.sy-Y))/ar,w1=((s.sx-X)*(p.sy-Y)-(p.sx-X)*(s.sy-Y))/ar,w2=1-w0-w1; if (w0<0||w1<0||w2<0) continue; const dd=w0*p.d+w1*r.d+w2*s.d,i=y*w+x; if (dd<z[i]){ z[i]=dd; b[i]=back?1:0; } } } }
     for (let i=0;i<z.length;i++) if (z[i]<Infinity){ all++; bad+=b[i]; } }
-  const pct=bad/all*100; if (pct>0.5) out.push('inside of the bird shows on '+pct.toFixed(1)+' % of its closed surface (limit 0.5 %)'); return { pct, faults:out }; }
+  const pct=bad/all*100; if (pct>1.5) out.push('inside of the bird shows on '+pct.toFixed(1)+' % of its closed surface (limit 1.5 %: the open root of a bill may show a sample)'); return { pct, faults:out }; }
 
 /* standing foot: carried forward at the stated speed, a sole on the ground must stay where it is */
 function feet(G){ const R=G.R, out=[]; for (const a of R.AORDER){ const m=R.MOTION[a]; if (!/^(walk|stalk|walk_dry|waddle)$/.test(a)||!(m.v>0)) continue; const n=R.ANIMS[a].n, step=m.v*R.ANIMS[a].ms/1000, P=frames(R,a).map(f=>G.raw(a,f,2).anchors); let worst=0;

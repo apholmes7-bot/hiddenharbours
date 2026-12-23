@@ -1,0 +1,135 @@
+{
+ "note": "Places for the reference schedule, metres, x east, y north. Centres follow the brief and the game's own haunt and terrain files; perches, water boxes and shore lines inside them are reviewed on paper only: the game side puts perches and water on the real ground.",
+ "regions": [
+  {
+   "id": "region.st_peters",
+   "places": [
+    {
+     "id": "birdplace.stp_reef_point",
+     "kind": "rock_ledge",
+     "centre": [75, 83],
+     "half": [14, 12],
+     "away": [0.262948, 0.96481],
+     "birds": {
+      "cormorant": {
+       "cap": 5,
+       "typical": 3.6,
+       "perches": [
+        [68, 74.5],
+        [70.5, 74],
+        [73, 73.2],
+        [76.5, 72.2],
+        [80, 71.4]
+       ],
+       "water": [79, 92, 14, 7]
+      }
+     }
+    },
+    {
+     "id": "birdplace.stp_wharf",
+     "kind": "wharf",
+     "centre": [206, 6],
+     "half": [12, 8],
+     "away": [0.6, -0.8],
+     "birds": {
+      "cormorant": {
+       "cap": 2,
+       "typical": 1.4,
+       "perches": [
+        [215, -1],
+        [215, 3],
+        [212, -1.6]
+       ],
+       "water": [222, -10, 12, 8]
+      }
+     },
+     "sheltered": true
+    },
+    {
+     "id": "birdplace.stp_lantern_stack",
+     "kind": "rock_ledge",
+     "centre": [224, 58],
+     "half": [4, 4],
+     "away": [0.957826, 0.287348],
+     "birds": {
+      "cormorant": {
+       "cap": 3,
+       "typical": 2.2,
+       "perches": [
+        [223, 57.5],
+        [224.6, 58.6],
+        [225.4, 57]
+       ],
+       "water": [240, 54, 12, 9]
+      }
+     }
+    },
+    {
+     "id": "birdplace.stp_harbour_stack",
+     "kind": "rock_ledge",
+     "centre": [192, -38],
+     "half": [4, 4],
+     "away": [0.8, -0.6],
+     "birds": {
+      "cormorant": {
+       "cap": 3,
+       "typical": 2.0,
+       "perches": [
+        [191.3, -38.4],
+        [192.6, -37.4],
+        [193, -39]
+       ],
+       "water": [203, -52, 12, 9]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "region.nine_mile_creek",
+   "places": [
+    {
+     "id": "birdplace.nmc_breakwater",
+     "kind": "rock_ledge",
+     "centre": [109, -2],
+     "half": [50, 5],
+     "away": [0.980581, -0.196116],
+     "birds": {
+      "cormorant": {
+       "cap": 5,
+       "typical": 3.4,
+       "perches": [
+        [96, -1.5],
+        [101, -2.2],
+        [107, -1.8],
+        [113, -2.4],
+        [120, -1.9]
+       ],
+       "water": [112, -14, 18, 7]
+      }
+     }
+    },
+    {
+     "id": "birdplace.nmc_weather_ledges",
+     "kind": "rock_ledge",
+     "centre": [37, -34],
+     "half": [7, 14],
+     "away": [0.913812, -0.406138],
+     "birds": {
+      "cormorant": {
+       "cap": 4,
+       "typical": 2.6,
+       "perches": [
+        [39, -28],
+        [40, -33],
+        [39.5, -38],
+        [41, -43]
+       ],
+       "water": [56, -38, 12, 10]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "cormorantIsoRig.js",
   "exportSymbol": "CormorantIso",
-  "derivedFromRigSha256": "7448c15ee27a47bb6466f56a14a3406cccdcbed24f1daf9fd909ba19e5c58e47",
+  "derivedFromRigSha256": "0322043b4c4c6b157b75d605409a342bb77296e186a875eb0ce468446df3a1a7",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",
@@ -609,7 +609,7 @@
     ]
   ],
   "FLOCK": {
-    "note": "Loose company, not a wheeling flock. flee_radius_m is where the game looks: the careful distance.",
+    "note": "Loose company, never a wheeling flock. flee_radius_m is where the game looks: the careful distance on foot; flee_hasty_m the hasty one.",
     "size": [
       1,
       5
@@ -628,6 +628,148 @@
       24,
       40
     ]
+  },
+  "UNDER": {
+    "note": "Between dive and surface the bird is not drawn: hide it for spell_s, move it travel_m, play surface there. This is not a state.",
+    "after": "dive",
+    "before": "surface",
+    "spell_s": [
+      18,
+      40
+    ],
+    "travel_m": [
+      6,
+      25
+    ],
+    "between_dives_s": [
+      8,
+      20
+    ],
+    "dives_before_drying": [
+      4,
+      10
+    ]
+  },
+  "DRY": {
+    "note": "Wings hung out. Only on a perch or flat rock clear of the water, not in rain, not at night.",
+    "entered_from": [
+      "stand",
+      "perch"
+    ],
+    "hold_s": [
+      20,
+      90
+    ],
+    "needs_clear_m": [
+      1,
+      0.35
+    ],
+    "prefers": [
+      "rock_ledge",
+      "piling",
+      "buoy_top",
+      "breakwater",
+      "wharf_edge"
+    ],
+    "not_in": [
+      "rain",
+      "night"
+    ]
+  },
+  "LAND": {
+    "note": "Ends in stand (rock, ledge, breakwater) or perch (a pile or buoy top).",
+    "needs_clear_m": [
+      1.2,
+      0.7
+    ],
+    "approach_into_wind": true,
+    "min_flat_m": 0.25
+  },
+  "PERCH": {
+    "note": "The pivot is the top of the perch. It wants room for the tail behind it.",
+    "rules": {
+      "min_width_m": 0.12,
+      "flat_ok_min_m": 0.25,
+      "max_slope_deg": 30,
+      "clearance_above_m": 0.8,
+      "tail_room_behind_m": 0.2
+    },
+    "candidates": [
+      "piling",
+      "mooring_post",
+      "buoy_top",
+      "rock_ledge",
+      "breakwater_rock",
+      "wharf_edge"
+    ],
+    "exit": "takeoff",
+    "feet_px": {
+      "dir0": {
+        "L": {
+          "dx": -1,
+          "dy": 0,
+          "z": 0
+        },
+        "R": {
+          "dx": 1,
+          "dy": 0,
+          "z": 0
+        }
+      }
+    }
+  },
+  "WATER": {
+    "note": "float has the body centre at the surface: the back is awash. It leaves the water by patter (a run), never in one jump.",
+    "float_body_z": -0.008,
+    "splash_burst_frame": 1,
+    "splash_rig": "splashRig.js",
+    "patter_burst_frames": [
+      0,
+      2
+    ],
+    "drift_with_current": false,
+    "dive_yield": {
+      "note": "for show only: nothing is taken from the player and no bite changes. The fish drawn is a plain silver one, no species.",
+      "catch_p": 0.5
+    }
+  },
+  "PHOTO": {
+    "picture": [
+      "dry"
+    ],
+    "held_s": {
+      "dry": [
+        20,
+        90
+      ]
+    },
+    "comes_every_s": 560,
+    "when": "a dry day",
+    "scores_proposed": {
+      "dry": 1,
+      "gulp": 0.95,
+      "walk": 0.8,
+      "stand": 0.75,
+      "perch": 0.75,
+      "preen": 0.8,
+      "float": 0.7,
+      "surface": 0.8,
+      "takeoff": 0.7,
+      "land": 0.8,
+      "fly": 0.6,
+      "glide": 0.6,
+      "splash": 0.75,
+      "patter": 0.8,
+      "shake": 0.85,
+      "alert": 0.6,
+      "alert_float": 0.55,
+      "crouch": 0.5,
+      "alarm": 0.5,
+      "settle": 0.7,
+      "sleep": 0.7,
+      "dive": 0.9,
+      "under": 0
+    }
   },
   "ANCHORS_PX": {
     "note": "screen offsets from the pivot at dir 0 (bill toward N); CormorantIso.anchors(dir,{anim,frame}) for the rest",
