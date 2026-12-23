@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""The proofs, from build.sh's pictures. sheets.py <workDir>/out <proofsDir> <plates|marked|scale|check>
+plates: each scene at 1x and at exactly 4x (nearest neighbour). marked: the dusk scene with a ring at every lamp's own pixel.
+scale: the gate's front row at 2x with rulers in metres. check: what a program can tell about the plates."""
+import json, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+Image.MAX_IMAGE_PIXELS = None
+src, dst, what = sys.argv[1:4]
+PLATES = [('gate-day', 'gate-block-day'), ('gate-dusk', 'gate-block-dusk'), ('key-day', 'key-scene-day'), ('key-dusk', 'key-scene-dusk')]
+def font(n):
+    for f in ('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',):
+        try: return ImageFont.truetype(f, n)
+        except OSError: pass
+    return ImageFont.load_default()
+GROUP = [('street lamp', (120, 235, 255), ('s_lamp', 'promenade_lamp', 'quay_concrete_lamps', 's_power')), ('building', (255, 150, 90), ('hotel', 'exchange', 'chapel', 'shed', 'latch', 'kettle', 'bolt', 'nmc_')), ('crane', (255, 235, 90), ('crane',)), ('boat', (150, 255, 150), ('tug', 'barge', 'cape', 'lobster', 'dragger', 'sloop', 'skiff', 'cruiser', 'tender', 'dory', 'punt')), ('float and quay', (190, 170, 255), ('marina', 'piece', 'landing')), ('stall and string', (255, 150, 230), ('m_', 's_')), ('vehicle', (235, 235, 235), ('v_',))]
+def group(c):
+    for i, (n, col, pre) in enumerate(GROUP):
+        if c.startswith(pre): return i
+    return 1
+if what == 'plates':
+    from concurrent.futures import ThreadPoolExecutor
+    def one(p):
+        i = Image.open(f'{src}/{p[0]}.png').convert('RGB'); i.save(f'{dst}/{p[1]}.png', optimize=True)
+        i.resize((i.width * 4, i.height * 4), Image.NEAREST).save(f'{dst}/{p[1]}-4x.png', compress_level=9)
+    with ThreadPoolExecutor(4) as ex: list(ex.map(one, PLATES))
+elif what == 'marked':
+    i = Image.open(f'{src}/key-dusk.png').convert('RGB'); d = ImageDraw.Draw(i); L = json.load(open(f'{src}/key-dusk-lamps.json')); n = [0] * len(GROUP)
+    for l in L:
+        g = group(l['cell']); n[g] += 1; x, y = l['x'], l['y']
+        for r, c in ((8, (12, 16, 26)), (7, GROUP[g][1]), (6, GROUP[g][1]), (5, (12, 16, 26))): d.ellipse((x - r, y - r, x + r, y + r), outline=c)
+    f = font(22); x = 20; d.rectangle((0, i.height - 50, i.width, i.height), fill=(12, 16, 26))
+    for (nm, c, _), k in zip(GROUP, n):
+        if not k: continue
+        d.ellipse((x, i.height - 34, x + 16, i.height - 18), outline=c, width=2); t = f'{nm} {k}'; d.text((x + 24, i.height - 40), t, font=f, fill=(220, 224, 230)); x += 60 + int(d.textlength(t, font=f))
+    i.save(f'{dst}/key-scene-dusk-lamps.png', optimize=True); print(sum(n), 'lamps', n)
+elif what == 'scale':
+    C = 24.5; Z = 2; box = (0, 600, 1984, 1190); i = Image.open(f'{src}/gate-day.png').convert('RGB').crop(box); foot = round(31.6 * 32) - box[1]; i = i.resize((i.width * Z, i.height * Z), Image.NEAREST); o = Image.new('RGB', (i.width, i.height + 150), (18, 24, 34)); o.paste(i, (0, 0)); d = ImageDraw.Draw(o); f = font(24); g = font(20)
+    def bar(x, z0, z1, t, base=foot, side=1):
+        a, b = (base - z0 * C) * Z, (base - z1 * C) * Z; X = x * Z
+        for w, c in ((7, (12, 16, 26)), (3, (255, 236, 150))): d.line((X, a, X, b), fill=c, width=w); d.line((X - 9, a, X + 9, a), fill=c, width=w); d.line((X - 9, b, X + 9, b), fill=c, width=w)
+        tw = d.textlength(t, font=g); q = X + 12 if side > 0 else X - 12 - tw; d.rectangle((q - 4, (a + b) / 2 - 14, q + tw + 4, (a + b) / 2 + 14), fill=(12, 16, 26)); d.text((q, (a + b) / 2 - 12), t, font=g, fill=(255, 240, 180))
+    for x, nm, fl in ((20, 'Latch & Keg', (4.25, 3.05)), (330, 'Kettle Stores', (4.2, 2.7)), (892, 'Bolt House', (4.2, 2.85)), (1212, 'Post Office (Nine Mile Creek)', (4.6,))):
+        z = 0
+        for h in fl: bar(x + (0 if x != 892 else -6), z, z + h, f'{h:.2f} m', side=1 if x != 892 else -1); z += h
+    for x, w in ((291, 2.33), (485, 2.33), (662, 2.33)): bar(x - 24, .15, .15 + w, 'door 2.33', side=-1)
+    for n, X, Y in (('p_theresa_sweep', 13.4, 33.3), ('p_odile_parcel', 43.6, 33.5), ('p_hector_paper', 38.9, 33.6)): bar(X * 32 + 24, 0, 1.8, '1.80 m', base=round(Y * 32) - box[1])
+    d.text((16, i.height + 14), 'The gate block, front row, at 2x. 1 m = 32 px along the ground, 24.5 px up a wall. Bars are true metres laid on the picture.', font=f, fill=(225, 230, 236))
+    d.text((16, i.height + 50), 'Latch & Keg, Kettle Stores and Bolt House are the port\'s. The Post Office and the Chandlery are Nine Mile Creek\'s own, drawn by their own kits and unchanged.', font=f, fill=(225, 230, 236))
+    d.text((16, i.height + 86), 'Stake truck 8.0 m, pickup with traps 5.4 m, both from the road fleet. People are rig 12 at their own heights; the bars beside them are 1.80 m.', font=f, fill=(225, 230, 236)); o.save(f'{dst}/gate-block-scale.png', optimize=True)
+else:
+    def lum(a): return a[..., 0] * .2126 + a[..., 1] * .7152 + a[..., 2] * .0722
+    for a, b in PLATES:
+        i = np.asarray(Image.open(f'{dst}/{b}.png').convert('RGB'))
+        assert (i == np.asarray(Image.open(f'{src}/{a}.png').convert('RGB'))).all(), b
+        k = np.asarray(Image.open(f'{dst}/{b}-4x.png').convert('RGB')); assert k.shape[0] == i.shape[0] * 4 and all((k[y::4, x::4] == i).all() for y in range(4) for x in range(4)), b; print(b, i.shape[1], 'x', i.shape[0], '; 4x is exact')
+    g = np.asarray(Image.open(f'{src}/key-dusk-glow.png').convert('RGBA')); on = g[..., 3] > 0; l = lum(g.astype(float)) * on; from_top = np.argsort(-l, axis=None)[:1]; print('glow pixels', int(on.sum()), 'brightest', g[np.unravel_index(from_top[0], l.shape)].tolist(), 'at', [int(v) for v in np.unravel_index(from_top[0], l.shape)[::-1]])
+    c, n = np.unique(g[on][:, :3], axis=0, return_counts=True); order = np.argsort(-lum(c.astype(float)))[:8]; print('brightest colours (count):', [(c[o].tolist(), int(n[o])) for o in order])
+    col = np.asarray(Image.open(f'{src}/key-dusk-colour.png').convert('RGB')).astype(float); print('colour picture alone: 99.9th percentile of brightness', round(float(np.percentile(lum(col), 99.9)), 1), 'of 255; the clock', round(float(lum(np.array([255., 246, 224]))), 1))
