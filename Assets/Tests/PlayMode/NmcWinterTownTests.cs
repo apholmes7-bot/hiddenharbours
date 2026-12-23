@@ -29,7 +29,8 @@ namespace HiddenHarbours.Tests.PlayMode
             ("street", -244, 242, 19), ("plaza", -223, 115, 30),
             ("wharf", 161, 90, 21), ("road", 5, 93, 21),
             ("restaurant", 166, 135, 18), ("shore", 35, 9, 17),
-            ("square", -208, 250, 23), ("bluff", 38, -26, 13)
+            ("square", -208, 250, 23), ("bluff", 38, -26, 13),
+            ("sandstone", 38, -46, 8), ("shed", 160.3f, 103, 13)
         };
 
         [Test]
@@ -153,7 +154,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         Debug.Log($"Survey ms {view.name} {watch.Elapsed.TotalMilliseconds / 120:F3}");
                     }
                     Save(view.name + "-" + period.Item1);
-                    if (period.Item2 == Season.HighSummer && reference && view.name != "bluff")
+                    if (period.Item2 == Season.HighSummer && reference && view.name != "bluff" && view.name != "sandstone")
                     {
                         // Compare actual terrain pixels with the base revision at the same
                         // instant. Exclude moving actors, particles and animated water.

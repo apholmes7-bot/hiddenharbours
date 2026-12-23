@@ -138,6 +138,14 @@ namespace HiddenHarbours.Art
                 if (foot)
                 {
                     centre.y = sr.transform.position.y;
+                    // Wharf sheets pad every facing to the broadest view.
+                    // The footprint follows the actual wall at this heading.
+                    if (sr.sprite.texture.name.StartsWith("NmcWharf_", System.StringComparison.Ordinal)
+                        && sr.TryGetComponent<PolygonCollider2D>(out var wall) && wall.bounds.size.x > 0)
+                    {
+                        b = wall.bounds;
+                        centre = new Vector2(b.center.x, b.min.y);
+                    }
                     radius = new Vector2(b.extents.x + .4f, .9f);
                 }
                 centre = Vector2.Scale(centre - (Vector2)bounds.min, scale);
