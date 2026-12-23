@@ -1,0 +1,121 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Barn_South",
+ "kind": "cmbYard",
+ "name": "Haying: the wagon loaded, bales still to go up",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_south_farm_barn",
+ "scene": "keyscene.cmb_fork",
+ "at": [
+  -313.6,
+  -171.8
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_fork, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Barn_South.png",
+  "w": 202,
+  "h": 124,
+  "pivotPx": [
+   96,
+   87
+  ],
+  "pivotUnity": [
+   0.475248,
+   0.298387
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 6.32,
+  "d": 3.45
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "hayWagon",
+   "pts": [
+    [
+     -3,
+     -0.5
+    ],
+    [
+     2.7,
+     -0.5
+    ],
+    [
+     2.7,
+     1.6
+    ],
+    [
+     -3,
+     1.6
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bales",
+   "pts": [
+    [
+     -2.7,
+     -1.85
+    ],
+    [
+     -0.5,
+     -1.85
+    ],
+    [
+     -0.5,
+     -0.85
+    ],
+    [
+     -2.7,
+     -0.85
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "barrel",
+   "pts": [
+    [
+     2.68,
+     -0.92
+    ],
+    [
+     3.32,
+     -0.92
+    ],
+    [
+     3.32,
+     -0.28
+    ],
+    [
+     2.68,
+     -0.28
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -1.85,
+  "pivotYOffsetUnits": -1.189,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

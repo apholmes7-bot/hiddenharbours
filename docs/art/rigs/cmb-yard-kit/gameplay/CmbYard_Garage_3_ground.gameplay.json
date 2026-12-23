@@ -1,0 +1,51 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Garage_3_ground",
+ "kind": "cmbYardGround",
+ "name": "Kindling and an old barrow beside the garage",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_garage_3",
+ "scene": "keyscene.cmb_village",
+ "at": [
+  -25.7,
+  -17.6
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_village, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Garage_3_ground.png",
+  "w": 148,
+  "h": 37,
+  "pivotPx": [
+   73,
+   12
+  ],
+  "pivotUnity": [
+   0.493243,
+   0.675676
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 3.92,
+  "d": 2.25
+ },
+ "layer": "floor",
+ "walk": "on",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": null,
+  "pivotYOffsetUnits": null,
+  "note": "lies on the ground, under everything"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

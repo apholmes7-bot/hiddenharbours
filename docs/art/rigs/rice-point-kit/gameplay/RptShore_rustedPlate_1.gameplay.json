@@ -1,0 +1,80 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptShore 1.0 (Rice Point group C, 12-05)",
+ "key": "RptShore_rustedPlate_1",
+ "piece": "rustedPlate",
+ "kit": "RptShore (rice-point-kit)",
+ "name": "A torn sheet of hull plate",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_beached_trawler"
+ ],
+ "ids": [
+  "prop.rpt_wreck_plate_1"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptShore_rustedPlate_1.png",
+  "w": 54,
+  "h": 23,
+  "pivotPx": [
+   27,
+   12
+  ],
+  "pivotUnity": [
+   0.5,
+   0.478261
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": null
+ },
+ "sizeM": {
+  "e": 1.6,
+  "n": 1,
+  "h": 0.1
+ },
+ "bounds": {
+  "e": [
+   -0.8,
+   0.8
+  ],
+  "n": [
+   -0.5,
+   0.5
+  ],
+  "z": [
+   0.01,
+   0.096
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": null,
+ "layer": "ground",
+ "walk": "none",
+ "mount": "ground",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": -0.5,
+  "pivotYOffsetUnits": -0.321,
+  "southBoundary": [],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {
+  "variant": 1
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}

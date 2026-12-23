@@ -1,0 +1,166 @@
+{
+ "schema": "hidden-harbours/cmb-shore-piece@1",
+ "generatedBy": "cmb-shore-kit/bake.cjs, CmbShorePieces 1.0 (2026-12-05: Group D)",
+ "key": "CmbShore_Ledge_2",
+ "piece": "ledge",
+ "kind": "cmbLedge",
+ "name": "A sandstone ledge",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_marina"
+ ],
+ "ids": [
+  "rock.cmb_point_ledge_3"
+ ],
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbShore_Ledge_2.png",
+  "w": 130,
+  "h": 62,
+  "pivotPx": [
+   65,
+   39
+  ],
+  "pivotUnity": [
+   0.5,
+   0.370968
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null,
+  "rowFacings": [
+   4
+  ],
+  "drawnAt": "the rows’ own facing"
+ },
+ "size": {
+  "w": 4.3,
+  "d": 2.3,
+  "h": 0.95,
+  "floor": 0
+ },
+ "bounds": {
+  "e": [
+   -2.016,
+   2.015
+  ],
+  "n": [
+   -1.073,
+   0.98
+  ],
+  "z": [
+   0,
+   0.95
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -2.4,
+  2.4,
+  -1.4,
+  1.4
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the ledge",
+   "pts": [
+    [
+     -2.016,
+     -0.302
+    ],
+    [
+     -1.464,
+     -0.722
+    ],
+    [
+     -0.702,
+     -0.721
+    ],
+    [
+     0.058,
+     -0.276
+    ],
+    [
+     0.227,
+     0.401
+    ],
+    [
+     -0.376,
+     0.923
+    ],
+    [
+     -1.21,
+     0.98
+    ],
+    [
+     -1.889,
+     0.49
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the ledge",
+   "pts": [
+    [
+     -0.326,
+     0.059
+    ],
+    [
+     -0.135,
+     -0.655
+    ],
+    [
+     0.681,
+     -1.073
+    ],
+    [
+     1.612,
+     -0.934
+    ],
+    [
+     2.015,
+     -0.389
+    ],
+    [
+     1.878,
+     0.331
+    ],
+    [
+     1.055,
+     0.749
+    ],
+    [
+     0.066,
+     0.696
+    ]
+   ]
+  }
+ ],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -1.073,
+  "pivotYOffsetUnits": -0.69,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [],
+ "options": {
+  "v": 2
+ },
+ "boards": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}
