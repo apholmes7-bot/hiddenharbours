@@ -41,7 +41,7 @@ namespace HiddenHarbours.App.Editor
             public Vector2 At;
             public List<long> Components = new List<long>(), Children = new List<long>();
             public string Rotation;
-            public float PictureScaleY=1f;
+            public float PictureScaleX=1f, PictureScaleY=1f;
         }
         sealed class WaterWriter
         {
@@ -86,7 +86,7 @@ namespace HiddenHarbours.App.Editor
             {
                 foreach(var n in Nodes){Docs.Add((n.Name,GameObjectYaml(n.Go,n.Name,n.Components)));
                     string text=TransformYaml(n.Tr,n.Go,n.At,n.Children,n.Parent);if(n.Rotation!=null)text=SetField(text,"m_LocalRotation",n.Rotation);
-                    if(n.PictureScaleY!=1f)text=SetField(text,"m_LocalScale","{x: 1, y: "+F(n.PictureScaleY)+", z: 1}");
+                    if(n.PictureScaleY!=1f)text=SetField(text,"m_LocalScale","{x: "+F(n.PictureScaleX)+", y: "+F(n.PictureScaleY)+", z: 1}");
                     Docs.Add((n.Name+"/transform",text));}
                 return WriteRoot(scene,root.Name,root.Go,Docs,WaterStep);
             }
@@ -108,6 +108,7 @@ namespace HiddenHarbours.App.Editor
 
         public static LayerPatch PlaceWaterSide(SceneYaml scene, bool crib)
         {
+            var moves = NmcTownLayer.Wharf.moved.ToDictionary(p => p.id, p => new Vector2(p.to[0], p.to[1]));
             var writer=new WaterWriter(scene);
             var root=writer.Node("root",NineMileCreekWharfWaterSide.RootName,Vector2.zero,null);
             var today=NineMileCreekWharfWaterSide.ReadToday();
@@ -116,7 +117,7 @@ namespace HiddenHarbours.App.Editor
             // Alma was absent from the inherited scene; the other seven resident objects are moved in place.
             foreach(var row in NineMileCreekWharfWaterSide.PlacementRows().Where(r=>r.Kind!="boat"||r.Id=="boat.nmc_alma"))
             {
-                var rowNode=writer.Node(row.Id,row.Id,row.At,root);
+                var rowNode=writer.Node(row.Id,row.Id,moves.TryGetValue(row.Id, out var moved) ? moved : row.At,root);
                 if(row.Kind=="harbour")
                 {
                     string key=row.Id.Substring("harbour.".Length);var def=NineMileCreekWharfWaterSide.Definition(key);
@@ -191,6 +192,22 @@ namespace HiddenHarbours.App.Editor
                         {
                             var surface=writer.Node(row.Id+"/surface/"+name,name+".walk",Vector2.zero,root);
                             var poly=WA(WM(p,"walkPolygon")).Select(WP).ToArray();float toe=elevation;
+                            // The fleet slab stops at 162 while the east return begins at 162.5.
+                            // Keep its west end on the crib and join the two equal-height decks.
+                            if (partKey == "fleet_conc")
+                            {
+                                var east = parts.Single(q => WS(WM(q,"key")) == "east_east");
+                                var edge = WA(WM(east,"walkPolygon")).Select(WP).ToArray();
+                                float west = poly.Min(q => q.x), right = poly.Max(q => q.x);
+                                float join = edge.Min(q => q.x);
+                                if (join < right || WN(WM(east,"elevation")) != elevation ||
+                                    edge.Min(q => q.y) != poly.Min(q => q.y) || edge.Max(q => q.y) != poly.Max(q => q.y))
+                                    throw new Refusal("The east return no longer aligns with the fleet slab.");
+                                node.PictureScaleX = (join - west) / (right - west);
+                                node.At.x += (join - right) * .5f;
+                                for (int j = 0; j < poly.Length; j++)
+                                    if (poly[j].x == right) poly[j].x = join;
+                            }
                             object module=WM(p,"module"),options=WM(module,"o");object toeRaw=WM(options,"toeZ");
                             if(toeRaw!=null)toe=WN(toeRaw)-2.2f;
                             Vector2 from=new Vector2(at.x,poly.Max(q=>q.y)),to=new Vector2(at.x,poly.Min(q=>q.y));
@@ -249,7 +266,7 @@ namespace HiddenHarbours.App.Editor
                     }
                     else if(row.Kit=="wharfDecor")sprite=IsoPackSprites.Facing(row.Kit,row.Piece,IsoPackSprites.FacingForHeading(row.Kit,KitDirHeading(row.Dir)));
                     else throw new Refusal("H5 has no placement route for "+row.Id+" / "+row.Kit);
-                    writer.Picture(rowNode,sprite,YSortSprite.OrderFor(row.At.y,SortingBands.DecorBase,SortingBands.OrdersPerMetre,SortingBands.DecorFloor,SortingBands.DecorCeiling));writer.Sort(rowNode);
+                    writer.Picture(rowNode,sprite,YSortSprite.OrderFor(rowNode.At.y,SortingBands.DecorBase,SortingBands.OrdersPerMetre,SortingBands.DecorFloor,SortingBands.DecorCeiling));writer.Sort(rowNode);
                     if(row.Piece=="wharfCrane")writer.Mono(rowNode,"day-night","Assets/_Project/Code/App/NmcWharfCraneVisual.cs","HiddenHarbours.App","HiddenHarbours.App.NmcWharfCraneVisual",
                         new[]{"  _day: "+SpriteAsset(sprite).Sprite.Yaml,"  _night: "+SpriteAsset(WaterSprite(def,"stowed",SetPieceDef.FrameForRigDir(row.Dir))).Sprite.Yaml});
                     if(row.Piece=="harbourLight")

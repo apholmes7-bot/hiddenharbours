@@ -1,0 +1,59 @@
+{
+ "id": "weigh_shed",
+ "name": "the weigh shed",
+ "record": "structure.rpt_weigh_shed",
+ "use": "work",
+ "who": "the tallyman",
+ "theOneBigThing": "the red scale and its white face",
+ "outside": "RptHarbour_weighShed.png",
+ "facing": 4,
+ "axes": "house metres: origin the floor’s centre, +y toward the building’s own front door, +x to your left as you come in",
+ "centreInOutsideMetres": { "e0": 0, "n0": 0 },
+ "onScreen": "+x is left, +y is down",
+ "floorAboveGround": 0.02,
+ "groundPoint": "the pictures’ pivot is the building’s own ground point, lifted by the floor’s height",
+ "notes": [],
+ "storeys": {
+  "ground": {
+   "picture": [
+    "sheets/RptRoom_weigh_shed.png"
+   ],
+   "floorAboveGroundFloor": 0,
+   "rooms": [
+    { "name": "the weigh shed", "areas": [ { "x0": -1.6, "x1": 1.6, "y0": -2, "y1": 2 } ], "floor": "conc", "wall": "patchGreen" }
+   ],
+   "partitions": [],
+   "doorways": [],
+   "outsideDoors": [
+    { "wall": "south", "onScreen": "south", "at": [ 1.1, 2.2 ], "drawnWidth": 1.06, "clear": 1.06 }
+   ],
+   "windows": [
+    { "wall": "south", "onScreen": "south", "at": -0.65, "width": 1.4, "sill": 0.88, "head": 1.73, "drawn": false }
+   ],
+   "stairs": [],
+   "stairwells": [],
+   "fixed": [],
+   "furniture": [
+    { "kit": "resort-and-harbour-fittings-1", "key": "platformScale", "picture": "rf_platformScale_S", "x": -0.95, "y": -0.35, "faces": "south", "blocks": { "x0": -1.5, "x1": -0.4, "y0": -1, "y1": 0.3 }, "sortsAt": -0.3 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "tallyDesk", "picture": "rf_tallyDesk_S", "x": 1, "y": -1.6, "faces": "south", "blocks": { "x0": 0.45, "x1": 1.55, "y0": -1.95, "y1": -1.25 }, "sortsAt": 1.25 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "sawsAndTongs", "picture": "rf_sawsAndTongs_S", "x": -0.6, "y": -2, "z": 0.4, "faces": "south", "sortsAt": "wall" },
+    { "kit": "home-furniture-1", "key": "fishCrates", "colourway": "grey", "x": -0.9, "y": -1.65, "faces": "south", "frame": 4, "blocks": { "x0": -1.3, "x1": -0.5, "y0": -1.92, "y1": -1.38 }, "sortsAt": 1.38 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "lampBulb", "picture": "rf_lampBulb_S", "x": 0.35, "y": -2, "faces": "south", "sortsAt": "wall", "name": "scale bulb" },
+    { "kit": "home-furniture-1", "key": "fishCrates", "colourway": "grey", "x": -1.15, "y": 1.65, "faces": "north", "frame": 0, "blocks": { "x0": -1.55, "x1": -0.75, "y0": 1.38, "y1": 1.92 }, "sortsAt": -1.92 },
+    { "kit": "home-furniture-1", "key": "broom", "colourway": "corn", "x": 1.35, "y": -0.5, "faces": "east", "frame": 2, "blocks": { "x0": 1.23, "x1": 1.47, "y0": -0.7, "y1": -0.3 }, "sortsAt": 0.3 }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "scale bulb", "at": [ 0.35, -1.68, 1.94 ] }
+    ],
+    "stand": [
+     { "on": "rf:platformScale", "at": [ -0.75, 0.65 ] },
+     { "on": "rf:tallyDesk", "at": [ 1, -0.7 ] }
+    ]
+   },
+   "lampsLit": { "evening": [ "scale bulb" ], "night": [ "scale bulb" ] },
+   "festive": [],
+   "sets": {}
+  }
+ }
+}

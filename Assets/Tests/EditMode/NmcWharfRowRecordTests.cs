@@ -244,7 +244,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheH6HundredKeepTheirTransforms_ToAMillimetre_InTheCandidate()
+        public void RetainedWharfRowsAndReplacementStacksKeepTheirTransforms_ToAMillimetre_InTheCandidate()
         {
             var frozen = new (long id, float x, float y, float z)[]
             {
@@ -254,75 +254,11 @@ namespace HiddenHarbours.Tests.EditMode
                 (1579098230L, 166f, 141.117905f, 0f), // gull.nmc_restaurant
                 (165648399L, 116.199997f, 108.460098f, 0f), // gull.nmc_shed
                 (850060642L, 0f, 0f, 0f), // harbour.yard
-                (965868784L, 146.399994f, 98.5999985f, 0f), // prop.nmc_barrow
-                (1833422571L, 134.399994f, 98.1999969f, 0f), // prop.nmc_baskets
-                (675617427L, 104f, 97.5999985f, 0f), // prop.nmc_buoys_leo
-                (319329213L, 119.400002f, 97.5999985f, 0f), // prop.nmc_buoys_marie
-                (285807629L, 113f, 98.1999969f, 0f), // prop.nmc_nets_a
+                (965868784L, 156.8f, 98.9f, 0f), // prop.nmc_barrow
+                (675617427L, 106.2f, 97.4f, 0f), // prop.nmc_buoys_leo
                 (1648887692L, 81.1999969f, 110.199997f, 0f), // prop.nmc_notice
-                (135959219L, 84f, 94.1999969f, 0f), // prop.nmc_quay_traps_0
-                (401828063L, 127.5f, 94.5999985f, 0f), // prop.nmc_quay_traps_1
-                (1032932238L, 150.5f, 94.4000015f, 0f), // prop.nmc_quay_traps_2
                 (1451962453L, 158.800003f, 87f, 0f), // prop.nmc_ring_e
                 (102011642L, 80.5999985f, 87f, 0f), // prop.nmc_ring_w
-                (1177207442L, 94.5999985f, 99f, 0f), // prop.nmc_traps_0
-                (263502863L, 95.3000031f, 100.400002f, 0f), // prop.nmc_traps_1
-                (1766699788L, 110.199997f, 99.4000015f, 0f), // prop.nmc_traps_10
-                (1731684554L, 110.900002f, 100.800003f, 0f), // prop.nmc_traps_11
-                (1842003101L, 108f, 99.1999969f, 0f), // prop.nmc_traps_2
-                (1103159823L, 108.699997f, 100.599998f, 0f), // prop.nmc_traps_3
-                (1490207739L, 124.199997f, 99f, 0f), // prop.nmc_traps_4
-                (989615864L, 139.600006f, 99.4000015f, 0f), // prop.nmc_traps_5
-                (1435590276L, 140.300003f, 100.800003f, 0f), // prop.nmc_traps_6
-                (1713710121L, 154.399994f, 99.1999969f, 0f), // prop.nmc_traps_7
-                (764044812L, 165.199997f, 99.5999985f, 0f), // prop.nmc_traps_8
-                (192806135L, 165.899994f, 101f, 0f), // prop.nmc_traps_9
-                (1148982813L, 82f, 144f, 0f), // prop.nmc_traps_court_0_0
-                (1734488556L, 83.3199997f, 144f, 0f), // prop.nmc_traps_court_0_1
-                (1873077070L, 84.6399994f, 144f, 0f), // prop.nmc_traps_court_0_2
-                (1594957225L, 85.9599991f, 144f, 0f), // prop.nmc_traps_court_0_3
-                (422869812L, 87.2799988f, 144f, 0f), // prop.nmc_traps_court_0_4
-                (1336574391L, 88.5999985f, 144f, 0f), // prop.nmc_traps_court_0_5
-                (1262526772L, 89.9199982f, 144f, 0f), // prop.nmc_traps_court_0_6
-                (2001370050L, 91.2399979f, 144f, 0f), // prop.nmc_traps_court_0_7
-                (276343498L, 92.5599976f, 144f, 0f), // prop.nmc_traps_court_0_8
-                (1499145910L, 82f, 142.880005f, 0f), // prop.nmc_traps_court_1_0
-                (1362176250L, 83.3199997f, 142.880005f, 0f), // prop.nmc_traps_court_1_1
-                (392128594L, 84.6399994f, 142.880005f, 0f), // prop.nmc_traps_court_1_2
-                (620771301L, 85.9599991f, 142.880005f, 0f), // prop.nmc_traps_court_1_3
-                (1219178851L, 87.2799988f, 142.880005f, 0f), // prop.nmc_traps_court_1_4
-                (1311510144L, 88.5999985f, 142.880005f, 0f), // prop.nmc_traps_court_1_5
-                (1298002133L, 89.9199982f, 142.880005f, 0f), // prop.nmc_traps_court_1_6
-                (614071422L, 91.2399979f, 142.880005f, 0f), // prop.nmc_traps_court_1_7
-                (561428101L, 92.5599976f, 142.880005f, 0f), // prop.nmc_traps_court_1_8
-                (373961753L, 106.400002f, 109.599998f, 0f), // prop.nmc_traps_lot_0_0
-                (832971804L, 107.720001f, 109.599998f, 0f), // prop.nmc_traps_lot_0_1
-                (414411019L, 106.400002f, 108.480003f, 0f), // prop.nmc_traps_lot_1_0
-                (1534859344L, 107.720001f, 108.480003f, 0f), // prop.nmc_traps_lot_1_1
-                (1244577787L, 43.5999985f, 100.800003f, 0f), // prop.nmc_traps_ramp_0_0
-                (2107072214L, 44.9199982f, 100.800003f, 0f), // prop.nmc_traps_ramp_0_1
-                (976326378L, 43.5999985f, 99.6800003f, 0f), // prop.nmc_traps_ramp_1_0
-                (909616093L, 44.9199982f, 99.6800003f, 0f), // prop.nmc_traps_ramp_1_1
-                (745192767L, 174.800003f, 110.5f, 0f), // prop.nmc_traps_yard_w_0_0
-                (316184017L, 176.119995f, 110.5f, 0f), // prop.nmc_traps_yard_w_0_1
-                (1035425609L, 177.440002f, 110.5f, 0f), // prop.nmc_traps_yard_w_0_2
-                (167683147L, 178.759995f, 110.5f, 0f), // prop.nmc_traps_yard_w_0_3
-                (1899806786L, 174.800003f, 109.379997f, 0f), // prop.nmc_traps_yard_w_1_0
-                (823343777L, 176.119995f, 109.379997f, 0f), // prop.nmc_traps_yard_w_1_1
-                (1298234010L, 177.440002f, 109.379997f, 0f), // prop.nmc_traps_yard_w_1_2
-                (1430823377L, 178.759995f, 109.379997f, 0f), // prop.nmc_traps_yard_w_1_3
-                (2146105513L, 174.800003f, 108.260002f, 0f), // prop.nmc_traps_yard_w_2_0
-                (876202425L, 176.119995f, 108.260002f, 0f), // prop.nmc_traps_yard_w_2_1
-                (1205639182L, 177.440002f, 108.260002f, 0f), // prop.nmc_traps_yard_w_2_2
-                (363517728L, 178.759995f, 108.260002f, 0f), // prop.nmc_traps_yard_w_2_3
-                (175185111L, 174.800003f, 107.139999f, 0f), // prop.nmc_traps_yard_w_3_0
-                (1944548913L, 176.119995f, 107.139999f, 0f), // prop.nmc_traps_yard_w_3_1
-                (1498574501L, 177.440002f, 107.139999f, 0f), // prop.nmc_traps_yard_w_3_2
-                (1999166376L, 178.759995f, 107.139999f, 0f), // prop.nmc_traps_yard_w_3_3
-                (145290156L, 174.800003f, 106.019997f, 0f), // prop.nmc_traps_yard_w_4_0
-                (1293336290L, 176.119995f, 106.019997f, 0f), // prop.nmc_traps_yard_w_4_1
-                (1028440428L, 177.440002f, 106.019997f, 0f), // prop.nmc_traps_yard_w_4_2
-                (1257083135L, 178.759995f, 106.019997f, 0f), // prop.nmc_traps_yard_w_4_3
                 (1595963769L, 136.5f, 131.199997f, 0f), // structure.nmc_bait_shed
                 (1658062942L, 64f, 99.1999969f, 0f), // structure.nmc_cold_store
                 (171148209L, 91.1999969f, 127.599998f, 0f), // structure.nmc_fish_market
@@ -348,6 +284,41 @@ namespace HiddenHarbours.Tests.EditMode
                 (2125258142L, 141.5f, 91.5999985f, 0f), // vehicle.nmc_pickup_ross
                 (1556425803L, 65.5749969f, 133f, 0f), // vehicle.nmc_reefer_tractor
                 (2077148380L, 56f, 133f, 0f), // vehicle.nmc_reefer_trailer
+                (1094944929L, 83.4f, 144f, 0f), // prop.nmc1_wharf_stack_wall_1
+                (746890904L, 85.9f, 144f, 0f), // prop.nmc1_wharf_stack_full_1
+                (794790536L, 87.7f, 144.05f, 0f), // prop.nmc1_wharf_stack_lean_1
+                (1820670521L, 90.6f, 144f, 0f), // prop.nmc1_wharf_stack_tarp_1
+                (1944457768L, 92.6f, 143.9f, 0f), // prop.nmc1_wharf_stack_buoys_1
+                (364139375L, 82.2f, 142.7f, 0f), // prop.nmc1_wharf_stack_full_2
+                (867885255L, 84.3f, 142.5f, 0f), // prop.nmc1_wharf_stack_half_1
+                (1438456564L, 89.6f, 142.5f, 0f), // prop.nmc1_wharf_stack_row_1
+                (1437918992L, 175.6f, 110.5f, 0f), // prop.nmc1_wharf_stack_tarp_2
+                (2076187118L, 177.7f, 110.5f, 0f), // prop.nmc1_wharf_stack_full_3
+                (1425439748L, 178.9f, 110.45f, 0f), // prop.nmc1_wharf_stack_full_4
+                (1314984097L, 175f, 109.2f, 0f), // prop.nmc1_wharf_stack_lean_2
+                (1297885994L, 178.3f, 109.2f, 0f), // prop.nmc1_wharf_stack_wall_2
+                (1342775488L, 175.8f, 107.6f, 0f), // prop.nmc1_wharf_stack_half_2
+                (342948533L, 178.6f, 107.7f, 0f), // prop.nmc1_wharf_stack_buoys_2
+                (1774838374L, 176.8f, 106f, 0f), // prop.nmc1_wharf_stack_row_2
+                (1691308592L, 106.3f, 109.6f, 0f), // prop.nmc1_wharf_stack_full_5
+                (1492229258L, 107.7f, 109.55f, 0f), // prop.nmc1_wharf_stack_lean_3
+                (2135895286L, 107.4f, 108.3f, 0f), // prop.nmc1_wharf_stack_row_3
+                (370850672L, 43.4f, 100.8f, 0f), // prop.nmc1_wharf_stack_wall_3
+                (2081618766L, 43.9f, 99.4f, 0f), // prop.nmc1_wharf_stack_half_3
+                (621068378L, 94.5f, 99.4f, 0f), // prop.nmc1_wharf_stack_buoys_3
+                (274929120L, 95.7f, 99.9f, 0f), // prop.nmc1_wharf_stack_full_6
+                (487933840L, 108f, 99.4f, 0f), // prop.nmc1_wharf_stack_lean_4
+                (1440641089L, 109.9f, 100.1f, 0f), // prop.nmc1_wharf_stack_half_4
+                (2132049346L, 124.6f, 99.2f, 0f), // prop.nmc1_wharf_stack_buoys_4
+                (1102483088L, 140.4f, 99.6f, 0f), // prop.nmc1_wharf_stack_tarp_3
+                (1041370207L, 154.6f, 99.4f, 0f), // prop.nmc1_wharf_stack_full_7
+                (1218344767L, 164.9f, 99.6f, 0f), // prop.nmc1_wharf_stack_buoys_5
+                (757573391L, 166.2f, 99.9f, 0f), // prop.nmc1_wharf_stack_full_8
+                (1308151777L, 84.6f, 94.4f, 0f), // prop.nmc1_wharf_stack_wall_4
+                (1315411619L, 123.1f, 94.8f, 0f), // prop.nmc1_wharf_stack_row_4
+                (536649586L, 165.3f, 95.4f, 0f), // prop.nmc1_wharf_stack_tarp_4
+                (1814737272L, 161.3f, 95.4f, 0f), // prop.nmc1_wharf_stack_half_5
+                (956449801L, 58.6f, 87.4f, 0f), // prop.nmc_totes_2
             };
             var yaml = WaterSideCandidate();
             foreach (var at in frozen)

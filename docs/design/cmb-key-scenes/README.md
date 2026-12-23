@@ -283,8 +283,8 @@ The north beach's pictures and the marina point's rock are baked: [`docs/art/rig
   counter, two shutters folded back, and the CANTEEN board over the hatch with two goosenecks.
 - **The change huts**, 4 × 3 m each. One has two cubicles and a toilet. The other has two cubicles and a cold shower
   outside, with a duckboard. Each door has a frosted light over it.
-- The canteen and the huts face east in the records (facing 6). This camera never shows an east wall, so they are drawn
-  facing the camera, each square on its record's footprint, and the rows keep facing 6.
+- The canteen and the huts face the camera in the records and in the pictures (facing 4), each square on its record's
+  footprint. The records said facing 6, east to the beach, until the director settled it: this camera never shows an east wall.
 - **The stairs down the bank** follow the bank's own profile from the plan's height texture: a boardwalk, a flight, a
   landing, then a flight to the sand.
 - **On the sand:** the lifeguard chair, beach umbrellas and towels (each in two colourways), the snow fence on the crest,

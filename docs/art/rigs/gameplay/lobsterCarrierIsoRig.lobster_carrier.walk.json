@@ -5,7 +5,7 @@
  "hull": "lobster_carrier",
  "label": "Lobster collector boat · 14 m",
  "kind": "cabin",
- "derivedFromRigSha256": "80b1772ce3f8852a27587478550a6182720c806dbbab060ca65d1ffd161069b5",
+ "derivedFromRigSha256": "8152e816e6c3e82bb17ecb8994ca9fe6850d3f75ce2fe875fcc3a4a2e035d6a8",
  "authoring": "Written by the rig: LobsterCarrierIso.byId('lobster_carrier').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -1018,8 +1018,8 @@
     "z": 1.3
    },
    "reach": {
-    "x": 1.07,
-    "y": 3.44,
+    "x": 1.166,
+    "y": 3.24,
     "z": 0.75
    },
    "area": "cuddy_sole"
@@ -1164,7 +1164,7 @@
    },
    "reach": {
     "x": 0,
-    "y": -4.93,
+    "y": -5.8,
     "z": 1.25
    },
    "area": "working_deck"

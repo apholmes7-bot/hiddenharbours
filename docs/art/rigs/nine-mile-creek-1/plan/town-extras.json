@@ -1,0 +1,1011 @@
+{
+  "pieces": [
+    {
+      "id": "structure.nmc_shed_leo.side",
+      "role": "side",
+      "season": "always",
+      "blocks": true,
+      "at": [
+        105.3,
+        100.277
+      ],
+      "foot": [
+        1.1,
+        3.381
+      ]
+    },
+    {
+      "id": "structure.nmc_shed_yvette.side",
+      "role": "side",
+      "season": "always",
+      "blocks": true,
+      "at": [
+        130.32,
+        99.422
+      ],
+      "foot": [
+        1.6,
+        0.141
+      ]
+    },
+    {
+      "id": "structure.nmc_shed_ross.side",
+      "role": "side",
+      "season": "always",
+      "blocks": true,
+      "at": [
+        152.58,
+        101.768
+      ],
+      "foot": [
+        1.6,
+        3.15
+      ]
+    },
+    {
+      "id": "structure.nmc_shed_dan.side",
+      "role": "side",
+      "season": "always",
+      "blocks": true,
+      "at": [
+        122.845,
+        129.345
+      ],
+      "foot": [
+        1.6,
+        0.141
+      ]
+    },
+    {
+      "id": "structure.nmc_trap_store.side",
+      "role": "side",
+      "season": "always",
+      "blocks": true,
+      "at": [
+        147.56,
+        131.368
+      ],
+      "foot": [
+        1.6,
+        5.303
+      ]
+    },
+    {
+      "id": "prop.nmc_swept_1",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        84.6,
+        87.13
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_HeapS"
+    },
+    {
+      "id": "prop.nmc_swept_2",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        97.2,
+        87.13
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_HeapS"
+    },
+    {
+      "id": "prop.nmc_swept_3",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        115.5,
+        87.13
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_HeapS"
+    },
+    {
+      "id": "prop.nmc_swept_4",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        132,
+        87.13
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_HeapS"
+    },
+    {
+      "id": "prop.nmc_swept_5",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        147.7,
+        87.13
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_HeapS"
+    },
+    {
+      "id": "prop.nmc_swept_6",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        163.5,
+        87.13
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_HeapS"
+    },
+    {
+      "id": "prop.nmc_swept_7",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        176,
+        87.13
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_HeapS"
+    },
+    {
+      "id": "prop.nmc_swept_8",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        88,
+        89.55
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndL"
+    },
+    {
+      "id": "prop.nmc_swept_9",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        93,
+        89.55
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Bank2"
+    },
+    {
+      "id": "prop.nmc_swept_10",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        102.8,
+        89.55
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Bank2"
+    },
+    {
+      "id": "prop.nmc_swept_11",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        106.6,
+        89.55
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Bank2"
+    },
+    {
+      "id": "prop.nmc_swept_12",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        112,
+        89.55
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndL"
+    },
+    {
+      "id": "prop.nmc_swept_13",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        119.5,
+        89.55
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Bank2"
+    },
+    {
+      "id": "prop.nmc_swept_14",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        124,
+        89.55
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndL"
+    },
+    {
+      "id": "prop.nmc_swept_15",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        128,
+        89.55
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndL"
+    },
+    {
+      "id": "prop.nmc_swept_16",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        137,
+        89.55
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Bank2"
+    },
+    {
+      "id": "prop.nmc_swept_17",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        141.4,
+        89.55
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Bank2"
+    },
+    {
+      "id": "prop.nmc_swept_18",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        145,
+        89.55
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Bank2"
+    },
+    {
+      "id": "prop.nmc_swept_19",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        152.5,
+        89.55
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Bank2"
+    },
+    {
+      "id": "prop.nmc_swept_20",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        155.7,
+        89.55
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Bank2"
+    },
+    {
+      "id": "prop.nmc_swept_21",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        165.6,
+        89.55
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Bank2"
+    },
+    {
+      "id": "prop.nmc_swept_22",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        83.58,
+        143.78
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_23",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        86.08,
+        143.78
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_swept_24",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        87.88,
+        143.83
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_25",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        90.78,
+        143.78
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_swept_26",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        92.78,
+        143.68
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_27",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        82.38,
+        142.48
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_swept_28",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        84.48,
+        142.28
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_29",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        89.78,
+        142.28
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_swept_30",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        175.78,
+        110.28
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_31",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        177.88,
+        110.28
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_swept_32",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        179.08,
+        110.23
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_33",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        175.18,
+        108.98
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_swept_34",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        178.48,
+        108.98
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_35",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        175.98,
+        107.38
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_swept_36",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        178.78,
+        107.48
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_37",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        176.98,
+        105.78
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_swept_38",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        106.48,
+        109.38
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_39",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        107.88,
+        109.33
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_swept_40",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        107.58,
+        108.08
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_41",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        43.58,
+        100.58
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_swept_42",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        44.08,
+        99.18
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_43",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        94.68,
+        99.18
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_swept_44",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        95.88,
+        99.68
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_45",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        108.18,
+        99.18
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_swept_46",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        110.08,
+        99.88
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_47",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        124.78,
+        98.98
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_swept_48",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        140.58,
+        99.38
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_49",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        154.78,
+        99.18
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_swept_50",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        165.08,
+        99.38
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_51",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        166.38,
+        99.68
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_swept_52",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        84.78,
+        94.18
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_53",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        123.28,
+        94.58
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    },
+    {
+      "id": "prop.nmc_swept_54",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        165.48,
+        95.18
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_Slush2"
+    },
+    {
+      "id": "prop.nmc_swept_55",
+      "role": "drift",
+      "season": "winter",
+      "at": [
+        161.48,
+        95.18
+      ],
+      "foot": [
+        0,
+        0
+      ],
+      "flat": true,
+      "blocks": false,
+      "picture": "nm_BankEndR"
+    }
+  ],
+  "windowMin": 0.68,
+  "windowMax": 0.94,
+  "darkEvery": 3,
+  "lampScale": 0.32,
+  "brazierFlicker": 0.12,
+  "fittingWidth": 0.24,
+  "frontPoolLimit": 1.25,
+  "postPoolLimit": 4,
+  "deckMarks": {
+    "wall": 86.22,
+    "lip": 89.23,
+    "lane": 90.2
+  },
+  "moved": [
+    {
+      "id": "prop.nmc1_wharf_lean_rail_1",
+      "to": [
+        169.6,
+        89.22
+      ]
+    },
+    {
+      "id": "prop.nmc1_wharf_lean_rail_2",
+      "to": [
+        172.6,
+        89.22
+      ]
+    },
+    {
+      "id": "prop.nmc1_wharf_lean_rail_3",
+      "to": [
+        175.6,
+        89.22
+      ]
+    },
+    {
+      "id": "prop.nmc1_wharf_plank_seat_3",
+      "to": [
+        172,
+        89.9
+      ]
+    },
+    {
+      "id": "prop.nmc1_wharf_stool_1",
+      "to": [
+        168.6,
+        90
+      ]
+    },
+    {
+      "id": "prop.nmc1_wharf_stool_2",
+      "to": [
+        169.6,
+        90.15
+      ]
+    }
+  ]
+}

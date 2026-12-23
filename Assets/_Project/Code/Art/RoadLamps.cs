@@ -1,3 +1,4 @@
+using System.Linq;
 using HiddenHarbours.Core;
 using UnityEngine;
 
@@ -10,7 +11,7 @@ namespace HiddenHarbours.Art
         Transform _pose;
         IRoadLightSwitch _power;
         IRoadEngine _engine;
-        VehicleMeshDef _def;
+        Vector3[] _sockets;
         SceneLight[] _lights;
 
         public void Clear()
@@ -24,21 +25,30 @@ namespace HiddenHarbours.Art
                     else DestroyImmediate(light.gameObject);
                 }
             _lights = null;
+            _sockets = null;
         }
 
         public void Fit(Transform pose, VehicleMeshDef def)
         {
             Clear();
+            // Older trailer meshes omit the lens arrays entirely.
+            var heads = def.HeadLenses ?? System.Array.Empty<Vector3>();
+            var tails = def.TailLenses ?? System.Array.Empty<Vector3>();
+            if (heads.Length == 0 && tails.Length == 0) return;
             _power = transform.parent.GetComponent<IRoadLightSwitch>();
             _engine = transform.parent.GetComponent<IRoadEngine>();
             _pose = pose;
-            _def = def;
-            _lights = new SceneLight[def.HeadLenses.Length * 2 + def.TailLenses.Length];
+            // Overlapping pools multiply. Keep every lens visible, but share a
+            // throw per side (or one on the centreline for a single headlamp).
+            var beams = heads.GroupBy(p => System.Math.Sign(p.x))
+                .Select(side => side.Aggregate((a, b) => a + b) / side.Count());
+            _sockets = heads.Concat(beams).Concat(tails).ToArray();
+            int firstTail = _sockets.Length - tails.Length;
+            _lights = new SceneLight[_sockets.Length];
             for (int i = 0; i < _lights.Length; i++)
             {
-                int heads = def.HeadLenses.Length;
-                bool beam = i >= heads && i < heads * 2;
-                bool head = i < heads * 2;
+                bool head = i < firstTail;
+                bool beam = head && i >= heads.Length;
                 var lamp = new GameObject(beam ? "Road pool" : head ? "Headlamp" : "Tail lamp");
                 lamp.transform.SetParent(transform, false);
                 var light = lamp.AddComponent<SceneLight>();
@@ -74,13 +84,11 @@ namespace HiddenHarbours.Art
         {
             if (_lights == null || _pose == null) return;
             bool on = _engine != null ? _engine.Running : _power != null && _power.RunningLights;
-            int heads = _def.HeadLenses.Length;
             for (int i = 0; i < _lights.Length; i++)
             {
                 if (_lights[i].gameObject.activeSelf != on) _lights[i].gameObject.SetActive(on);
                 if (!on) continue;
-                int tail = i - 2 * heads;
-                var lens = tail < 0 ? _def.HeadLenses[i % heads] : _def.TailLenses[tail];
+                var lens = _sockets[i];
                 // Project the lamp and its foot separately. Only the lens rises
                 // above the road, even on a pitched or rolled body.
                 var foot = _pose.TransformPoint(new Vector3(lens.x, lens.y, 0));
