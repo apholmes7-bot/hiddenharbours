@@ -672,7 +672,13 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TheLaunchBerth_IsHerMooring_WhichFloatsHerAtEveryTideOfTheFirstWeek()
         {
-            Vector3 mooring = StPetersBuilder.DoryMooredPos;
+            // New launches lie bow-to at the pier head. Keep the
+            // north pocket intact for saves made before the move.
+            var head = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Boats.PlayerBerth>("Assets/_Project/Data/Resources/PlayerBerths/StPetersHead.asset");
+            Vector2 mooring = head.Centre(AssetDatabase.LoadAssetAtPath<HiddenHarbours.Boats.BoatHullDef>(DoryHull));
+            var scene = StPetersLayerRefresh.SceneYaml.Parse(System.IO.File.ReadAllText(StPetersLayerRefresh.ScenePath));
+            var fallback = scene.TransformOf(scene.RootNamed("Dory"));
+            Assert.Less(Vector2.Distance(mooring,StPetersLayerRefresh.ParseVec3(fallback.Field("m_LocalPosition"))),1e-3f);
             Assert.AreEqual(mooring.x, _station.LaunchBerth.x, 1e-3, "she is launched to the dory's own mooring");
             Assert.AreEqual(mooring.y, _station.LaunchBerth.y, 1e-3,
                 "the rig puts her there after every load, so any other spot would not survive one");

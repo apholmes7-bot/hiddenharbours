@@ -80,6 +80,10 @@ namespace HiddenHarbours.App.Editor
 
         static SceneYaml HallSquare(SceneYaml scene, HallSquarePlan plan)
         {
+            var dory = scene.RootNamed("Dory");
+            var berth = new LayerPatch("LaunchBerth", "Dory", dory.FileId);
+            DockMove(scene, berth, dory, LaunchMark());
+            scene = berth.Seal(scene).Apply(scene);
             foreach (var patch in MoveVillageBuildings(scene, ReadVillageMoves(true), true))
                 scene = patch.Apply(scene);
             scene = HomesteadYardBoundaries(scene, ReadHomesteadYards(), new EditorVillageBoundaryAssets()).Apply(scene);
