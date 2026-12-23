@@ -1,0 +1,19 @@
+#!/usr/bin/env node
+/* Three sheets for the whole kit:  node .../birds/tools/shapes.cjs
+   review/shapes.1x.png and .4x.png    every bird as a black shape at one scale, standing and flying, beside a hen and a 1.8 m figure
+   review/today.png                    today's three birds at 1x and 4x on sand, rock and sea (the audit)
+   review/album.png                    each bird's picture as the camera frames it, then as the album keeps it (48 x 34), then cropped round the bird */
+'use strict';
+const path=require('path'), X=require('./picture.cjs'), L=require('../../checks/lib.cjs'); const { P }=X, OUT=path.join(L.RIGS2,'review');
+const N=L.NEW(), by=(n)=>N.find(g=>g.name===n).R, INK=[26,30,34], BG=[214,210,198];
+{ const w=70*N.length+90, rows=[['STANDING',d=>2],['TOWARDS US',d=>4],['FLYING',d=>2],['GLIDING AWAY',d=>1]], h=84, im=P.image(w,rows.length*h,X.hex(BG)); rows.forEach(([t,df],r)=>{ const y=r*h+62; P.text(im,t,3,r*h+3,'#5a564c',1); N.forEach((g,i)=>{ const R=g.R, d=df(), a=r<2?(R.POSE.stand_dry?'stand_dry':R.POSE.stand?'stand':'perch'):r===2?'fly':'glide', f=r===2?3:0; P.blit(im,X.black(R,d,a,f,INK),40+i*70-R.pivot.x,y-(r<2?0:10)-R.pivot.y); if (!r) P.text(im,g.name.slice(0,9),40+i*70-18,r*h+72,'#5a564c',1); });
+    const hen=P.image(40,40); X.hen(hen,16,30,r%2?4:2); for (let i=0;i<hen.d.length;i+=4) if (hen.d[i+3]){ hen.d[i]=INK[0];hen.d[i+1]=INK[1];hen.d[i+2]=INK[2]; } if (r<2) P.blit(im,hen,w-84,y-30); X.person(im,w-24,y,INK); });
+  P.write(path.join(OUT,'shapes.1x.png'),im); P.write(path.join(OUT,'shapes.4x.png'),P.zoom(im,4)); }
+{ const O=L.OLD(), list=[[0,'stand',0],[0,'fly',1],[0,'float',0],[1,'stand',0],[1,'dry',0],[1,'fly',1],[1,'float',0],[2,'stand',0],[2,'fly',1],[2,'strike',2]], cw=84, rh=80, one=P.image(cw*list.length,rh*3,'#000000'); ['sand','rock','sea'].forEach((g,r)=>{ X.rect(one,0,r*rh,one.w,rh,X.GROUND[g]); list.forEach(([b,a,f],i)=>X.put(one,O[b].R,i%2?3:2,a,f,i*cw+42,r*rh+58)); });
+  const im=P.image(one.w*4,one.h*4+one.h+8,'#000000'); P.blit(im,one,0,0); P.blit(im,P.zoom(one,4),0,one.h+8); P.write(path.join(OUT,'today.png'),im); }
+{ const T=[['seagull','call',1,2,'rock',0],['cormorant','dry',1,3,'rock',0],['heron','swallow',0,2,'sea',0],['tern','hover',2,2,'air',70],['blackduck','tipup',3,2,'sea',0],['eider','float',0,2,'sea',0],['eagle','look_down',0,3,'grass',0]], fw=320, fh=224, z=1; const im=P.image(4+T.length*(fw/2+6)+0,0+fh/2+20+34*3+20+34*3+24,'#26282a'); T.forEach(([n,a,f,d,g,alt],i)=>{ const R=by(n), fr=P.image(fw,fh,X.hex(X.GROUND[g])); const px=(k,dx,dy)=>X.put(fr,R,d,k,f,fw/2+dx,fh/2+dy-(alt?0:0)); if (alt) X.shadow(fr,fw/2,fh/2+alt,5);
+      if (n==='eider') for (let k=0;k<11;k++) X.put(fr,R,2,k%3===1?'float_hen':'float',k%4,fw/2+((k%6)-2.5)*48+(k>5?20:0),fh/2-20+Math.floor(k/6)*40+(k%2)*6); else if (n==='blackduck'){ px(a,0,0); X.put(fr,R,2,'dabble',1,fw/2-46,fh/2+12); X.put(fr,R,6,'float',0,fw/2+44,fh/2-14); } else px(a,0,n==='eagle'?10:14);
+      const x=6+i*(fw/2+6), small=(src,w,h)=>{ const o=P.image(w,h), sx=src.w/w, sy=src.h/h; for (let y=0;y<h;y++) for (let q=0;q<w;q++){ const c=[0,0,0]; let k=0; for (let v=Math.floor(y*sy);v<Math.max(Math.floor(y*sy)+1,(y+1)*sy);v++) for (let u=Math.floor(q*sx);u<Math.max(Math.floor(q*sx)+1,(q+1)*sx);u++){ const j=(Math.min(src.h-1,v)*src.w+Math.min(src.w-1,u))*4; for (let e=0;e<3;e++) c[e]+=src.d[j+e]; k++; } const j=(y*w+q)*4; for (let e=0;e<3;e++) o.d[j+e]=c[e]/k; o.d[j+3]=255; } return o; };
+      P.text(im,n,x,4,'#e8e2d2',1); P.blit(im,P.crop(fr,fw/4,fh/4,fw/2,fh/2),x,14); const t=small(fr,48,34); P.blit(im,P.zoom(t,3),x,fh/2+22); const m=n==='eagle'||n==='eider'?2:1; P.blit(im,P.zoom(m===1?P.crop(fr,fw/2-24,fh/2-(n==="tern"?17:14),48,34):small(P.crop(fr,fw/2-48,fh/2-34-(n==='eagle'?10:0),96,68),48,34),3),x,fh/2+22+34*3+8); });
+  P.write(path.join(OUT,'album.png'),im); }
+console.log('shapes, today, album written');

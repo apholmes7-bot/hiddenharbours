@@ -95,7 +95,7 @@
   const GAIN = 3.0, BIAS = 2.7, EDGE = 0.10, SS = 4, COVER = 6;   // SS x SS samples a pixel; COVER of them make it solid
   const LN = (()=>{ const v=[-0.42,0.72,0.52]; const m=Math.hypot(...v); return v.map(c=>c/m); })();   // the light: upper left
   const BAYER = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]].map(r=>r.map(v=>(v+0.5)/16));
-  const FLAT_TONES = { on:true, cleanPasses:6, waterStep:0.14, rimStep:1 };
+  const FLAT_TONES = { on:true, cleanPasses:12, waterStep:0.14, rimStep:1 };
   const ANIMS = {}, POSE = {}, MOTION = {}, AORDER = SP.CLIPS.map(c=>c.id);
   const A = Object.assign, mod = (a,n)=>((a%n)+n)%n, lerp = (a,b,t)=>a+(b-a)*t, clamp = (v,a,b)=>v<a?a:v>b?b:v;
   const hex2rgb=(h)=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
