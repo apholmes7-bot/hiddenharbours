@@ -5652,20 +5652,20 @@
    "spring_high": 106014.25
   },
   "kindsM2": {
-   "grass": 82670.75,
-   "dirt": 11877.75,
-   "lawn": 9425,
-   "talus": 1645,
-   "shingle": 11685.25,
-   "rockweed": 7865.5,
-   "shelf": 13914.75,
+   "grass": 85344.5,
+   "dirt": 12779.25,
+   "lawn": 9320,
+   "talus": 1640,
+   "shingle": 11796.5,
+   "shelf": 14481.25,
+   "rockweed": 7498,
    "silt": 498228.75,
    "mud": 123494,
    "ripple": 39095,
-   "foreshore": 12269,
+   "foreshore": 11909.25,
    "sand": 5921,
-   "marram": 7823.25,
-   "ledge": 1258.75,
+   "marram": 4379.25,
+   "ledge": 1287,
    "musselbed": 1779.5,
    "eelgrass": 2345.5,
    "irishmoss": 901.25
@@ -5693,41 +5693,41 @@
    "file": "ground/HarbourMouthSplatA.png",
    "format": "8-bit RGBA PNG, 3800 x 876, filter 0",
    "decode": "channels r g b a = grass, marram, sand, shingle",
-   "fileBytes": 32998,
-   "fileSha256": "360d37c3a8b011d8bb5262d616038a704f30b9a22e92ed0456a277679e0f4de8",
-   "pixelsSha256": "7758fb2f1e398f1adf6bceb0698061e3c31af92307050d963e13fe2d720574b6"
+   "fileBytes": 37332,
+   "fileSha256": "9be63509db75ef05c26b729c501e0ddd85c56098ddb09218154a39e65b030afe",
+   "pixelsSha256": "fd817ace01270079d058b40dbe4017aa974bfa6f729f01d0e2e3881abc7474a4"
   },
   "splatB": {
    "file": "ground/HarbourMouthSplatB.png",
    "format": "8-bit RGBA PNG, 3800 x 876, filter 0",
    "decode": "channels r g b a = ripple, shelf, silt, dirt",
-   "fileBytes": 36117,
-   "fileSha256": "198f783bc7dbb74b58bba27656f6fdce7f8e91e501fc70bc9be15988b919d0ed",
-   "pixelsSha256": "779d50bfd1bcf8351c789634bffe8d5a5f213e6f4a38a7d45d6c7543e0ce2d4a"
+   "fileBytes": 40581,
+   "fileSha256": "65b8c3b774155916b6749e1bd14516f211e23c3955ea049c4832d89d23296665",
+   "pixelsSha256": "538c10c5f31a33ed26a06d74b5a24f09887b6143ac339d2cf48a0262e11b6c15"
   },
   "splatC": {
    "file": "ground/HarbourMouthSplatC.png",
    "format": "8-bit RGBA PNG, 3800 x 876, filter 0",
    "decode": "channels r g b a = marsh, sedge, foreshore, talus",
-   "fileBytes": 19021,
-   "fileSha256": "992c34dad9c752bfa1bffe301b18f5ddd755c9af9d2fd59a49ac6555ffa7f1db",
-   "pixelsSha256": "571baf52913579c094e1aa69360cb2572d2557e16ad1affd63d05cca1b77afe9"
+   "fileBytes": 20579,
+   "fileSha256": "664315c6fb89c59e21cd049094257ca073d7979ca5568955cd37e6f9ecb54662",
+   "pixelsSha256": "750eb98ae06cd9d90f6b74e72b59caa5cf42f81ced5280d9901eef15ab3bc132"
   },
   "splatD": {
    "file": "ground/HarbourMouthSplatD.png",
    "format": "8-bit RGBA PNG, 3800 x 876, filter 0",
    "decode": "channels r g b a = ledge, rockweed, musselbed, oysterreef",
-   "fileBytes": 21578,
-   "fileSha256": "db78e8cef91c4818c73159d6181032375434433cfa0017fcdf446df66ddc5626",
-   "pixelsSha256": "9cd7738f0d0d9892f183948798d07a04b4e3835c1c62bfacaf6991d778bdbab9"
+   "fileBytes": 24804,
+   "fileSha256": "2a814d4f67e5d4ec4659d3c6ca4396b2a436283cb0cf16f3fd2364cf8371db6b",
+   "pixelsSha256": "8ec2b78b78d7989934a5c5d3843c96875254d2d3c6485c5e1cccfc06b4250b38"
   },
   "splatE": {
    "file": "ground/HarbourMouthSplatE.png",
    "format": "8-bit RGBA PNG, 3800 x 876, filter 0",
    "decode": "channels r g b a = eelgrass, irishmoss, lawn, mud",
-   "fileBytes": 21704,
-   "fileSha256": "6dd77216cadc5958f7589ed6833ff02333fd4ddb2559b2ecc10bd1565ad58f8c",
-   "pixelsSha256": "a5c6e3d37ac692495859e15d8ed409c44698f5b374818b6c94189e5af51d4ff1"
+   "fileBytes": 21719,
+   "fileSha256": "9e23b7ef4fef2fe7cb82e7af2310bd185b95df65ebb0b3df72372242e6032a33",
+   "pixelsSha256": "1efc124d10bdaad62f33cbf2bd15b4acc8334721067a14c7d8f7c2c8c9670549"
   },
   "splatF": {
    "file": "ground/HarbourMouthSplatF.png",

@@ -57,23 +57,27 @@ for (let r = CH - 20; r < CH; r++) { const q0 = r * CW, d0 = lerp(-4, -6, ss(-21
 /* ---- the ground kinds, one a texel, in the splat order (TerrainSplatSurface.cs) */
 const KIND = ['grass', 'marram', 'sand', 'shingle', 'ripple', 'shelf', 'silt', 'dirt', 'marsh', 'sedge', 'foreshore', 'talus', 'ledge', 'rockweed', 'musselbed', 'oysterreef', 'eelgrass', 'irishmoss', 'lawn', 'mud', 'path'], K = Object.fromEntries(KIND.map((k, i) => [k, i]));
 const kind = new Uint8Array(N), wob = (x, y, s) => (soft(x / 7, y / 6, s) - .5) * 1.0 + (soft(x / 2.1, y / 1.8, s + 1) - .5) * .5;
+const TM = require('../src/terminal.cjs'), nearYard = (x, y, r) => { if (r <= 0) return false; for (let a = 0; a < 8; a++) if (TM.surface(x - 60 + r * Math.cos(a * Math.PI / 4), y - 130 + r * Math.sin(a * Math.PI / 4))) return true; return !!TM.surface(x - 60, y - 130); };
+/* two layers of noise laid across each other, so no patch keeps the grid's lines */
+const blot = (x, y, sz, s) => { const u = x * .81 + y * .58, v = y * .81 - x * .58; return .6 * soft(u / sz, v / sz, s) + .4 * soft((v * 1.7 + 9) / sz, (u * 1.9) / sz, s + 40); };
 const nearHouse = (x, y) => L.HOUSES.some(o => Math.abs(x - o.at[0]) < 12 + 2 * wob(x, y, 61) && Math.abs(y - o.at[1]) < 10 + 2 * wob(y, x, 62));
 for (let r = 0; r < CH; r++) { const y = yOf(r); for (let c = 0; c < CW; c++) { const x = xOf(c), q = r * CW + c, z = h[q], d = sd[q], w = wob(x, y, 41), west = x < 0; let k;
   const gx = h[q + (c < CW - 1 ? 1 : 0)] - h[q - (c ? 1 : 0)], gy = h[q - (r ? CW : 0)] - h[q + (r < CH - 1 ? CW : 0)], steep = Math.hypot(gx, gy);          // metres of rise in a metre
   const beach = x > L.BEACH[0] - 14 + 9 * w && x < L.BEACH[1] + 14 + 9 * w && y < 100, hook = !west && x > 396 && inside(L.HOOK, x + 7 * w, y + 7 * wob(y, x, 63)), e = ledgeR(x, y);
-  if (e < 1.25 + .2 * w && z > -4.6) k = z > -2.5 + .5 * w ? (soft(x / 2.6, y / 2.1, 42) > .62 ? 'ledge' : 'rockweed') : soft(x / 4, y / 3, 43) > .5 ? 'irishmoss' : 'ledge';
+  if (e < 1.25 + .2 * w && z > -4.6) k = z > -2.5 + .5 * w ? (blot(x, y, 2.4, 42) > .58 ? 'ledge' : 'rockweed') : soft(x / 4, y / 3, 43) > .5 ? 'irishmoss' : 'ledge';
   else if (d <= 0 && z < -2.2 + .3 * w) { k = 'silt'; const f = L.FISH.find(f => Math.hypot((x - f.at[0]) / f.r[0], (y - f.at[1]) / f.r[1]) < 1 + .34 * w); if (f) k = f.kind === 'eelgrass' && soft(x / 5, y / 4, 44) < .3 ? 'sand' : f.kind === 'shingle' && soft(x / 6, y / 5, 45) < .22 ? 'silt' : f.kind; else if (Math.min(dShip[q] - 35, dFerry[q] - 25) < 0) k = 'mud'; else if (d > -44) k = west ? 'shelf' : 'ripple'; }
-  else if (z < 0) k = west ? (soft(x / 5, y / 3.4, 46) > .56 ? 'rockweed' : soft(x / 6, y / 4, 47) > .5 ? 'shingle' : 'shelf') : beach || hook || x > 440 && x < 640 ? 'ripple' : soft(x / 5, y / 3.4, 46) > .7 ? 'rockweed' : 'foreshore';
+  else if (z < 0) k = west ? (blot(x, y, 4.4, 46) > .55 ? 'rockweed' : blot(x, y, 5, 47) > .5 ? 'shingle' : 'shelf') : beach || hook || x > 440 && x < 640 ? 'ripple' : blot(x, y, 4.4, 46) > .64 ? 'rockweed' : 'foreshore';
   else if (z < 1.45 + .25 * w && d < 34) k = west ? (z > .95 + .3 * w ? 'talus' : 'shingle') : beach || hook ? 'sand' : z > .8 + .3 * w ? 'sand' : 'shingle';
+  else if (west && Math.abs(x + 700) < 4.5 && y > 171 && y < 189) k = Math.abs(x + 700) < 1.4 + .5 * w ? 'dirt' : 'grass';
   else if (steep > .75 && west) k = 'ledge';
   else if (hook) k = z > 1.1 + .4 * w ? 'marram' : 'sand';
-  else if (beach && d < 30 + 6 * w) k = 'marram';
-  else if (west ? steep > .3 : d < 13 + 5 * w) k = west ? 'talus' : soft(x / 5, y / 4, 48) > .4 ? 'marram' : 'grass';
+  else if (beach && d < 14 + 6 * w + 13 * ss(L.BEACH[0] - 14, L.BEACH[0] + 34, x) * (1 - ss(L.BEACH[1] - 34, L.BEACH[1] + 14, x))) k = 'marram';
+  else if (west ? steep > .3 : d < 9 + 5 * w) k = west ? 'talus' : blot(x, y, 5, 48) > .5 ? 'marram' : 'grass';
   else if (nearHouse(x, y)) k = 'lawn';
-  else if (!west && x < 180 && y > 100 && yardIn(x, y) > -2 + w) k = yardIn(x, y) > 2 + 2 * w && y > 160 && x > 100 ? 'grass' : 'dirt';
+  else if (!west && x < 210 && y > 100 && nearYard(x, y, 1.1 + .8 * w)) k = 'dirt';
   else if (west && y > 176 && soft(x / 34, y / 16, 49) > .56) k = 'lawn';
   else if (L.FIELDS.some(f => inside(f.poly, x + 2 * w, y + 2 * w))) k = 'grass';
-  else k = L.WOODS.some(f => inside(f.poly, x + 4 * w, y + 4 * w)) && soft(x / 4, y / 3.6, 50) > .74 ? 'dirt' : 'grass';
+  else k = L.WOODS.some(f => inside(f.poly, x + 4 * w, y + 4 * w)) && blot(x, y, 5, 50) > .62 ? 'dirt' : 'grass';
   kind[q] = K[k]; } }
 
 /* ---- the files */

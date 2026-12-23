@@ -24,6 +24,7 @@ function ground(o) {
   const { x0, y1, w, h, ppm = 32, tide = 0, over, waves = true } = o, im = P.image(w, h, [0, 0, 0]), D = im.d, small = ppm < 8, S = load(), HH = S.hh, T = KIND.map(() => [null, null, null]), get = (k, s) => T[k][s] || (T[k][s] = tile(KIND[k], s));
   for (let py = 0; py < h; py++) { const y = y1 - (py + .5) / ppm, Y = Math.round(-y * 32); for (let px = 0; px < w; px++) { const x = x0 + (px + .5) / ppm, X = Math.round(x * 32);
     /* the edge between two kinds wanders at full size, so the sheet's 16 px squares never show */
+    const z0 = height(x, y); if (tide - z0 > 3.9) { const d = tide - z0 + (soft(x / 6, y / 4, 75) - .5) * .5, b = (d < SEA[4][0] ? SEA[4] : SEA[5])[1], j = (py * w + px) * 4; let up = 0; if (waves && !small) { const row = Math.floor(Y / 11), X2 = X + Math.floor(hash(row, 0, 76) * 900), cell = Math.floor(X2 / 90), u = X2 - cell * 90, len = 10 + hash(cell, row, 77) * 26; if (hash(cell, row, 78) > .72 && u < len && Y - row * 11 === 4 + (u > len * .3 && u < len * .7 ? 0 : 1)) up = 9; } D[j] = b[0] + up; D[j + 1] = b[1] + up; D[j + 2] = b[2] + up; continue; }
     const ux = small ? 0 : (soft(X / 5, Y / 4, 71) - .5) * .9, uy = small ? 0 : (soft(X / 5, Y / 4, 72) - .5) * .9, z = height(x + ux * .5, y + uy * .5), wet = z < tide, q = (py * w + px) * 4; let d = 0, s = null, c0, c1, c2;
     if (wet) { d = tide - z + (soft(x / 6, y / 4, 75) - .5) * .5; for (s of SEA) if (d < s[0]) break; }
     const o_ = !wet && over ? over(x, y, z, X, Y) : null;
