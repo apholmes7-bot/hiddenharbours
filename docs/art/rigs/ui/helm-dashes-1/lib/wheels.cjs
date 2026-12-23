@@ -19,9 +19,10 @@ const WHEELS = {
   schooner8: { what: "the schooner's: oak felloes, eight turned spokes and handles, brass hub", n: 8, R: 88, t: 11, rim: M.OAK, spoke: M.OAK, sp: [6, 5], hub: 25, hubRamp: P.BRASS, cap: P.BRASS, king: 'turk', knobs: 24, turned: 1 },
   ship4: { what: "the ships': dark rim, four flat spokes, small handles", n: 4, R: 90, t: 9, rim: M.BLACKG, spoke: M.ALLOY, sp: [9, 6], hub: 24, hubRamp: M.ALLOY, cap: M.BLACKG, king: 'band', knobs: 14 },
 };
+const split = (w) => !w.knobs;      // a plain rim looks the same at every angle: it stands in the body, only the spokes turn
 function reach(w) { return w.R + w.t + (w.knobs || 0) + 2; }
 function cellOf(w) { const r = reach(w); return { w: 2 * r + 1, h: r, ox: 128 - r, oy: 144 - r }; }
-function paint(w, deg, king) {
+function paint(w, deg, king, only) {
   const r = reach(w), W = 2 * r + 1, H = r, c = new Canvas(W, H), a0 = deg * Math.PI / 180, n = w.n;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const dx = x - r, dy = y - r + 0.5, d = Math.hypot(dx, dy); if (d > r + 1) continue; const ux = dx / (d || 1), uy = dy / (d || 1);
@@ -32,6 +33,7 @@ function paint(w, deg, king) {
     if (w.knobs && best < 1e8 && al > w.R + w.t - 2 && al <= w.R + w.t + w.knobs) { const u = (al - w.R - w.t) / w.knobs, hw = 2.8 + 4.2 * Math.sin(Math.min(1, u * 1.08) * Math.PI * 0.86); if (Math.abs(best) <= hw) col = step(w.spoke, cyl(best / (hw + 0.6), ax, ay)); }
     if (Math.abs(d - w.R) <= w.t) { const q = (d - w.R) / (w.t + 0.4); col = step(w.rim, cyl(q, ux, uy)); if (w.n === 8 && Math.abs(q) < 0.16) col = step(w.rim, 0.36); if (w.what && w.rim === M.LEATH && Math.abs(d - w.R) < 1) col = col; }
     if (d <= w.hub) { const q = d / (w.hub + 0.6), t = cyl(q, ux, uy); col = step(w.hubRamp, t); if (d <= w.hub * 0.52) col = step(w.cap, cyl(d / (w.hub * 0.56), ux, uy)); else if (d <= w.hub * 0.52 + 2) col = step(w.hubRamp, 0.25); }
+    if (only === 'spokes' && d > w.R - w.t - 0.5) col = null; if (only === 'rim' && Math.abs(d - w.R) > w.t) col = null;
     if (king) { col = null; if (isK && best < 1e8) {
       if (w.king === 'knob') { const q = Math.hypot(al - w.R + 1, best); if (q <= 12) col = step(M.KNOBW, cyl(q / 12.6, (dx - Math.sin(a0) * (w.R - 1)) / (q || 1), (dy + Math.cos(a0) * (w.R - 1)) / (q || 1))); }
       else if (Math.abs(d - w.R) <= w.t + 1 && al > 0) { const half = w.king === 'turk' ? 9 : w.king === 'cord' ? 7 : 5, ramp = w.king === 'band' ? P.BRASS : M.ROPE; if (Math.abs(best) <= half) { col = step(ramp, cyl((d - w.R) / (w.t + 1.4), ux, uy)); if (w.king !== 'band' && ((Math.floor((best + half) / 3)) & 1)) col = step(ramp, cyl((d - w.R) / (w.t + 1.4), ux, uy) - 0.22); } } } }
@@ -41,10 +43,10 @@ function paint(w, deg, king) {
 }
 // the sheets of one wheel: spokes (a day block, then a night block) and the king's stamps
 function sheets(id) {
-  const w = WHEELS[id], cell = cellOf(w), nf = Math.round(360 / w.n / (w.n === 8 ? 1.875 : STEP)), st = 360 / w.n / nf, turn = Math.round(360 / st), cols = Math.min(nf, Math.floor(2048 / cell.w)), lines = Math.ceil(nf / cols);
+  const w = WHEELS[id], full = cellOf(w), sp = split(w), cut = sp ? 2 * w.t + 1 : 0, cell = sp ? { w: full.w - 2 * cut, h: full.h - cut, ox: full.ox + cut, oy: full.oy + cut } : full, nf = Math.round(360 / w.n / (w.n === 8 ? 1.875 : STEP)), st = 360 / w.n / nf, turn = Math.round(360 / st), cols = Math.min(nf, Math.floor(2048 / cell.w)), lines = Math.ceil(nf / cols);
   const S = new Canvas(cols * cell.w, lines * 2 * cell.h), K = 34, kc = Math.floor(2048 / K), kl = Math.ceil(turn / kc), KS = new Canvas(kc * K, kl * 2 * K), each = [];
-  for (let i = 0; i < nf; i++) { const f = paint(w, i * st), x = (i % cols) * cell.w, y = Math.floor(i / cols) * cell.h; S.blit(f, x, y); S.blit(f.map((q) => NIGHT.get(q)), x, y + lines * cell.h); }
-  for (let j = 0; j < turn; j++) { const f = paint(w, j * st, true), a = j * st * Math.PI / 180, r = cell.h, cx = rs(r + Math.sin(a) * w.R) - (K >> 1), cy = rs(r - Math.cos(a) * w.R) - (K >> 1), g = f.crop(cx, cy, K, K), x = (j % kc) * K, y = Math.floor(j / kc) * K; KS.blit(g, x, y); KS.blit(g.map((q) => NIGHT.get(q)), x, y + kl * K); each.push([cx + cell.ox, cy + cell.oy]); }
-  return { w, cell, nf, turn, st, cols, lines, S, K, kc, kl, KS, each };
+  for (let i = 0; i < nf; i++) { const f = sp ? paint(w, i * st, false, 'spokes').crop(cut, cut, cell.w, cell.h) : paint(w, i * st), x = (i % cols) * cell.w, y = Math.floor(i / cols) * cell.h; S.blit(f, x, y); S.blit(f.map((q) => NIGHT.get(q)), x, y + lines * cell.h); }
+  for (let j = 0; j < turn; j++) { const f = paint(w, j * st, true), a = j * st * Math.PI / 180, r = full.h, cx = rs(r + Math.sin(a) * w.R) - (K >> 1), cy = rs(r - Math.cos(a) * w.R) - (K >> 1), g = f.crop(cx, cy, K, K), x = (j % kc) * K, y = Math.floor(j / kc) * K; KS.blit(g, x, y); KS.blit(g.map((q) => NIGHT.get(q)), x, y + kl * K); each.push([cx + full.ox, cy + full.oy]); }
+  return { w, cell, full, rim: sp ? paint(w, 0, false, 'rim') : null, nf, turn, st, cols, lines, S, K, kc, kl, KS, each };
 }
 module.exports = { WHEELS, sheets, paint, cellOf, cyl };

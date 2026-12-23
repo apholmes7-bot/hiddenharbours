@@ -32,8 +32,8 @@
  "parts": [
   {
    "name": "spokes",
-   "at": [4, 20],
-   "cell": [249, 124],
+   "at": [13, 29],
+   "cell": [231, 115],
    "drive": "frame = round(deg / 3.75) % 16: rim, spokes and hub drawn at each angle; 6 spokes repeat every 60 degrees",
    "value": "the wheel angle",
    "sheet": "sheets/pieces/wheel_ring6_spokes.png",

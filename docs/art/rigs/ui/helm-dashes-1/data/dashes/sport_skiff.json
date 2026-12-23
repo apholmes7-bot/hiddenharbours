@@ -1,0 +1,846 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.sport_skiff",
+ "no": 6,
+ "name": "Sport skiff",
+ "kind": "band",
+ "hulls": [
+  "boat.sport_skiff",
+  "boat.sport_skiff_twin"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": 1,
+  "spokes": 3,
+  "spokesFrom": "the older dash",
+  "lever": "right"
+ },
+ "tells": "one smooth grey face, leaning in at the shoulders, chrome legs at each side, a drilled chrome wheel; two levers on the twin",
+ "trim": {
+  "default": "gelcoat-white",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "gelcoat-white": {
+    "day": [
+     "#14554e",
+     "#1c7367",
+     "#2ba39a",
+     "#49b8aa"
+    ],
+    "night": [
+     "#091f25",
+     "#0c282e",
+     "#103640",
+     "#183c46"
+    ],
+    "lamp1": [
+     "#263f20",
+     "#2c5129",
+     "#386f3d",
+     "#507c43"
+    ],
+    "lamp2": [
+     "#172e22",
+     "#1b3c2b",
+     "#24533f",
+     "#345c45"
+    ]
+   },
+   "atlantic-navy": {
+    "day": [
+     "#8f7235",
+     "#b08f48",
+     "#c9a45a",
+     "#dcbd7c"
+    ],
+    "night": [
+     "#2b271c",
+     "#343023",
+     "#3a3629",
+     "#3f3e36"
+    ],
+    "lamp1": [
+     "#885116",
+     "#a3631d",
+     "#b77024",
+     "#c67f31"
+    ],
+    "lamp2": [
+     "#5b3c18",
+     "#6d491f",
+     "#7b5326",
+     "#855f33"
+    ]
+   },
+   "cranberry": {
+    "day": [
+     "#1f2428",
+     "#2a2f33",
+     "#3b4147",
+     "#4e555c"
+    ],
+    "night": [
+     "#0c1017",
+     "#0f131b",
+     "#141923",
+     "#191f2a"
+    ],
+    "lamp1": [
+     "#2f2011",
+     "#382715",
+     "#45321d",
+     "#543f25"
+    ],
+    "lamp2": [
+     "#1d1713",
+     "#231c17",
+     "#2c251f",
+     "#372e27"
+    ]
+   },
+   "squall-grey": {
+    "day": [
+     "#963c24",
+     "#b24c2e",
+     "#cc6240",
+     "#de8260"
+    ],
+    "night": [
+     "#2d1716",
+     "#341c1a",
+     "#3b2220",
+     "#402c2c"
+    ],
+    "lamp1": [
+     "#8e2f10",
+     "#a43913",
+     "#b9471a",
+     "#c85b26"
+    ],
+    "lamp2": [
+     "#5f2212",
+     "#6e2a15",
+     "#7c341c",
+     "#864328"
+    ]
+   },
+   "tar-black": {
+    "day": [
+     "#9c873a",
+     "#b9a24c",
+     "#d1bb66",
+     "#e2d08a"
+    ],
+    "night": [
+     "#2e2e1e",
+     "#363624",
+     "#3c3d2e",
+     "#41433b"
+    ],
+    "lamp1": [
+     "#935e18",
+     "#aa6e1f",
+     "#bd7e29",
+     "#cb8b36"
+    ],
+    "lamp2": [
+     "#62451a",
+     "#725221",
+     "#7f5e2b",
+     "#886838"
+    ]
+   }
+  }
+ },
+ "variants": [
+  {
+   "id": "single",
+   "hulls": [
+    "boat.sport_skiff"
+   ],
+   "panes": 1,
+   "panel": {
+    "sheet": "sheets/dashes/06_sport_skiff_panel.png",
+    "cell": [1280, 144],
+    "states": [
+     "day",
+     "night",
+     "off",
+     "broken",
+     "wet",
+     "wet_night"
+    ],
+    "trim": {
+     "sheet": "sheets/dashes/06_sport_skiff_trim.png",
+     "cell": [916, 4],
+     "at": [198, 20],
+     "states": [
+      "day",
+      "night"
+     ]
+    }
+   },
+   "lists": {
+    "now": {
+     "left": [
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false,
+       "switches": [
+        "anchor",
+        "nav",
+        "bilge",
+        "horn"
+       ]
+      },
+      {
+       "kind": "Fuel",
+       "piece": "fuel_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false
+      },
+      {
+       "kind": "Tach",
+       "piece": "tach_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false
+      }
+     ],
+     "right": [
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Compass",
+       "piece": "compass_white_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Drive",
+       "piece": "lever_bare",
+       "w": 120,
+       "plate": 120,
+       "touch": true,
+       "gear": "gear_bare"
+      },
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      }
+     ]
+    },
+    "full": {
+     "left": [
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false,
+       "switches": [
+        "anchor",
+        "nav",
+        "bilge",
+        "horn"
+       ]
+      },
+      {
+       "kind": "Fuel",
+       "piece": "fuel_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false
+      },
+      {
+       "kind": "Tach",
+       "piece": "tach_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false
+      }
+     ],
+     "right": [
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Compass",
+       "piece": "compass_white_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "new:TempOil",
+       "piece": "temp_oil_bare",
+       "w": 64,
+       "plate": 64,
+       "touch": false
+      },
+      {
+       "kind": "Drive",
+       "piece": "lever_bare",
+       "w": 120,
+       "plate": 120,
+       "touch": true,
+       "gear": "gear_bare"
+      },
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      }
+     ]
+    },
+    "phone": {
+     "left": [
+      {
+       "kind": "Switches",
+       "piece": "switches_phone",
+       "w": 144,
+       "plate": 0,
+       "touch": true,
+       "switches": [
+        "anchor",
+        "nav",
+        "bilge",
+        "horn"
+       ]
+      },
+      {
+       "kind": "Tach",
+       "piece": "tach_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false
+      }
+     ],
+     "right": [
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Compass",
+       "piece": "compass_white_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Drive",
+       "piece": "lever_bare",
+       "w": 120,
+       "plate": 120,
+       "touch": true,
+       "gear": "gear_bare"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "twin",
+   "hulls": [
+    "boat.sport_skiff_twin"
+   ],
+   "panes": 1,
+   "panel": {
+    "sheet": "sheets/dashes/06_sport_skiff_panel.png",
+    "cell": [1280, 144],
+    "states": [
+     "day",
+     "night",
+     "off",
+     "broken",
+     "wet",
+     "wet_night"
+    ],
+    "trim": {
+     "sheet": "sheets/dashes/06_sport_skiff_trim.png",
+     "cell": [916, 4],
+     "at": [198, 20],
+     "states": [
+      "day",
+      "night"
+     ]
+    }
+   },
+   "lists": {
+    "now": {
+     "left": [
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false,
+       "switches": [
+        "anchor",
+        "nav",
+        "bilge",
+        "horn"
+       ]
+      },
+      {
+       "kind": "Fuel",
+       "piece": "fuel_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false
+      },
+      {
+       "kind": "Tach",
+       "piece": "tach_twin_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false
+      }
+     ],
+     "right": [
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Compass",
+       "piece": "compass_white_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Drive",
+       "piece": "twin_levers_bare",
+       "w": 120,
+       "plate": 120,
+       "touch": true
+      },
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      }
+     ]
+    },
+    "full": {
+     "left": [
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false,
+       "switches": [
+        "anchor",
+        "nav",
+        "bilge",
+        "horn"
+       ]
+      },
+      {
+       "kind": "Fuel",
+       "piece": "fuel_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false
+      },
+      {
+       "kind": "Tach",
+       "piece": "tach_twin_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false
+      }
+     ],
+     "right": [
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Compass",
+       "piece": "compass_white_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "new:TempOil",
+       "piece": "temp_oil_bare",
+       "w": 64,
+       "plate": 64,
+       "touch": false
+      },
+      {
+       "kind": "Drive",
+       "piece": "twin_levers_bare",
+       "w": 120,
+       "plate": 120,
+       "touch": true
+      },
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      }
+     ]
+    },
+    "phone": {
+     "left": [
+      {
+       "kind": "Switches",
+       "piece": "switches_phone",
+       "w": 144,
+       "plate": 0,
+       "touch": true,
+       "switches": [
+        "anchor",
+        "nav",
+        "bilge",
+        "horn"
+       ]
+      },
+      {
+       "kind": "Tach",
+       "piece": "tach_twin_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false
+      }
+     ],
+     "right": [
+      {
+       "kind": "SounderPlate",
+       "piece": "sounder_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Compass",
+       "piece": "compass_white_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Drive",
+       "piece": "twin_levers_bare",
+       "w": 120,
+       "plate": 120,
+       "touch": true
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "panel": {
+  "sheet": "sheets/dashes/06_sport_skiff_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/06_sport_skiff_trim.png",
+   "cell": [916, 4],
+   "at": [198, 20],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/06_sport_skiff_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/06_sport_skiff_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/06_sport_skiff_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_sport3",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false
+    }
+   ],
+   "right": [
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true,
+     "gear": "gear_bare"
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false
+    }
+   ],
+   "right": [
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "new:TempOil",
+     "piece": "temp_oil_bare",
+     "w": 64,
+     "plate": 64,
+     "touch": false
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true,
+     "gear": "gear_bare"
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false
+    }
+   ],
+   "right": [
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true,
+     "gear": "gear_bare"
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "fuel_bare",
+  "temp_oil_bare",
+  "sounder_bare"
+ ],
+ "damage": "a long crack from the wheel to the shoulder",
+ "memory_mb": 11
+}

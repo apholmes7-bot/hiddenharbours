@@ -20,10 +20,11 @@ function beside(d, W, Ht) {
 function phone(d, o, hits) {   // 844 x 390 at three art px to two: 1266 art px across, the strip along the foot
   const c = s.dash(d, Object.assign({ state: 'day', list: 'phone', caps: false }, o)).crop(7, 0, 1266, 144); if (hits) for (const t of touches(d)) { c.rect(t.x - 7, t.y, t.w, 2, P.ECHO[3]); c.rect(t.x - 7, t.y + t.h - 2, t.w, 2, P.ECHO[3]); c.rect(t.x - 7, t.y, 2, t.h, P.ECHO[3]); c.rect(t.x - 9 + t.w, t.y, 2, t.h, P.ECHO[3]); } return c; }
 function touches(d, v) { const l = (d.variants && d.variants[v || 0].lists.phone) || d.lists.phone, o = []; if (!l.left) return o; for (const q of C.layout(l)) { if (!q.touch || !q.piece) continue; if (q.piece === 'switches_phone') { for (let i = 0; i < 4; i++) o.push({ name: 'key' + i, x: q.x + (i & 1) * 72, y: (i >> 1) * 72, w: 72, h: 72 }); } else o.push({ name: q.piece, x: q.x, y: 0, w: q.w, h: 144 }); } if (d.wheel) o.push({ name: 'wheel', x: 512, y: 0, w: 256, h: 144 }); return o; }
+const key = (q) => q.length + (q.sill ? q.sill.sheet : '') + JSON.stringify(q.lists.now);
 function sheet(d) {
   const rows = [], st = d.kind === 'stern' ? d.stern.states : d.kind === 'card' ? d.card.states : d.panel.states, t = tag(d);
   if (d.kind !== 'band') { const im = st.map((q) => s.dash(d, { state: q })), w = im[0].w + 8, h = im[0].h + 8; const items = im.map((c, i) => [c, i * w, 0]); items.push([s.dash(d, { state: 'day', list: 'full' }), im.length * w, 0]); save(t + '_1x.png', onto(SEA, (im.length + 1) * w, h, items)); save(t + '_4x_a.png', big(onto(SEA, im[0].w, im[0].h * 2 + 4, [[im[0], 0, 0], [im[1], 0, im[0].h + 4]]), 4)); return; }
-  const vs = d.variants ? d.variants.map((v, i) => i).filter((i) => d.variants.findIndex((q) => q.length === d.variants[i].length && q.sill.sheet === d.variants[i].sill.sheet) === i) : [0];
+  const vs = d.variants ? d.variants.map((v, i) => i).filter((i) => d.variants.findIndex((q) => key(q) === key(d.variants[i])) === i) : [0];
   for (const q of st) rows.push(s.dash(d, { state: q })); rows.push(s.dash(d, { state: 'day', blanks: true })); rows.push(s.dash(d, { state: 'day', list: 'full' })); for (const v of vs.slice(1)) rows.push(s.dash(d, { state: 'day', variant: v }));
   rows.push(phone(d, {}, false)); rows.push(phone(d, { state: 'night' }, true)); if (d.no <= 4) rows.push(s.dash(d, { state: 'day', list: 'phone', caps: false }).crop(218, 0, 844, 144));
   save(t + '_1x.png', onto(SEA, 1280, rows.length * 150, rows.map((c, i) => [c, (1280 - c.w) >> 1, i * 150])));
@@ -32,5 +33,5 @@ function sheet(d) {
 }
 function fleet(st, name, grey, list) { const ds = b.dashes, W = 300, items = [], Ht = 146; let y = 0; const c = new Canvas(W + 8 + 1280, 10); const im = []; for (const d of ds) { let q = s.dash(d, { state: st, list: list || 'now' }); const h = Math.max(Ht, q.h) + 6, a = tiles[d.id] || (tiles[d.id] = beside(d, W, Ht)); im.push([a, 0, y]); im.push([q, W + 8 + ((1280 - q.w) >> 1), y]); y += h; } let o = onto(GREY, W + 8 + 1280, y, im); if (grey) o = o.map((v) => { const [r, g, bb] = rgb(v), l = Math.round(0.3 * r + 0.59 * g + 0.11 * bb); return mk(l, l, l); }); save(name, o); }
 const tiles = {};
-module.exports = { touches };
+module.exports = { touches, beside, tag };
 if (require.main === module) { fs.mkdirSync(out, { recursive: true }); for (const d of b.dashes) if (!only || only.includes(String(d.no))) sheet(d); if (!only || process.argv[3]) { fleet('day', 'fleet_day.png'); fleet('night', 'fleet_night.png'); fleet('day', 'fleet_grey.png', true); fleet('day', 'fleet_full.png', false, 'full'); } console.log('contact sheets written'); }

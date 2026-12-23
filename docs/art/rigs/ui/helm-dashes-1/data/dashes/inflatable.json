@@ -1,0 +1,614 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.inflatable",
+ "no": 8,
+ "name": "Inflatables",
+ "kind": "band",
+ "hulls": [
+  "boat.zodiac_hurricane",
+  "boat.zodiac_frc"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": 1,
+  "spokes": 3,
+  "lever": "right"
+ },
+ "tells": "a narrow pod between two great soft tubes, a small fat-gripped wheel, the lever to starboard",
+ "variants": [
+  {
+   "id": "twin",
+   "hulls": [
+    "boat.zodiac_hurricane"
+   ],
+   "panes": 1,
+   "panel": {
+    "sheet": "sheets/dashes/08_inflatable_panel.png",
+    "cell": [1280, 144],
+    "states": [
+     "day",
+     "night",
+     "off",
+     "broken",
+     "wet",
+     "wet_night"
+    ]
+   },
+   "lists": {
+    "now": {
+     "left": [
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false,
+       "switches": [
+        "anchor",
+        "nav",
+        "bilge",
+        "horn"
+       ]
+      },
+      {
+       "kind": "Tach",
+       "piece": "tach_twin_bare",
+       "w": 100,
+       "plate": 88,
+       "touch": false
+      }
+     ],
+     "right": [
+      {
+       "kind": "Fuel",
+       "piece": "fuel_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false
+      },
+      {
+       "kind": "Compass",
+       "piece": "compass_white_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Drive",
+       "piece": "levers_chrome2",
+       "w": 88,
+       "plate": 88,
+       "touch": true
+      },
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      }
+     ]
+    },
+    "full": {
+     "left": [
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false,
+       "switches": [
+        "anchor",
+        "nav",
+        "bilge",
+        "horn"
+       ]
+      },
+      {
+       "kind": "Tach",
+       "piece": "tach_twin_bare",
+       "w": 100,
+       "plate": 88,
+       "touch": false
+      }
+     ],
+     "right": [
+      {
+       "kind": "Fuel",
+       "piece": "fuel_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false
+      },
+      {
+       "kind": "Compass",
+       "piece": "compass_white_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Drive",
+       "piece": "levers_chrome2",
+       "w": 88,
+       "plate": 88,
+       "touch": true
+      },
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      }
+     ]
+    },
+    "phone": {
+     "left": [
+      {
+       "kind": "Switches",
+       "piece": "switches_phone",
+       "w": 144,
+       "plate": 0,
+       "touch": true,
+       "switches": [
+        "anchor",
+        "nav",
+        "bilge",
+        "horn"
+       ]
+      },
+      {
+       "kind": "Tach",
+       "piece": "tach_twin_bare",
+       "w": 100,
+       "plate": 88,
+       "touch": false
+      }
+     ],
+     "right": [
+      {
+       "kind": "Fuel",
+       "piece": "fuel_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false
+      },
+      {
+       "kind": "Compass",
+       "piece": "compass_white_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Drive",
+       "piece": "levers_chrome2",
+       "w": 88,
+       "plate": 88,
+       "touch": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "single",
+   "hulls": [
+    "boat.zodiac_frc"
+   ],
+   "panes": 1,
+   "panel": {
+    "sheet": "sheets/dashes/08_inflatable_panel.png",
+    "cell": [1280, 144],
+    "states": [
+     "day",
+     "night",
+     "off",
+     "broken",
+     "wet",
+     "wet_night"
+    ]
+   },
+   "lists": {
+    "now": {
+     "left": [
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false,
+       "switches": [
+        "anchor",
+        "nav",
+        "bilge",
+        "horn"
+       ]
+      },
+      {
+       "kind": "Tach",
+       "piece": "tach_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false
+      }
+     ],
+     "right": [
+      {
+       "kind": "Fuel",
+       "piece": "fuel_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false
+      },
+      {
+       "kind": "Compass",
+       "piece": "compass_white_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Drive",
+       "piece": "lever_side",
+       "w": 88,
+       "plate": 88,
+       "touch": true
+      },
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      }
+     ]
+    },
+    "full": {
+     "left": [
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      },
+      {
+       "kind": "Switches",
+       "piece": "switches_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false,
+       "switches": [
+        "anchor",
+        "nav",
+        "bilge",
+        "horn"
+       ]
+      },
+      {
+       "kind": "Tach",
+       "piece": "tach_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false
+      }
+     ],
+     "right": [
+      {
+       "kind": "Fuel",
+       "piece": "fuel_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false
+      },
+      {
+       "kind": "Compass",
+       "piece": "compass_white_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Drive",
+       "piece": "lever_side",
+       "w": 88,
+       "plate": 88,
+       "touch": true
+      },
+      {
+       "kind": "Cap",
+       "piece": null,
+       "w": 16
+      }
+     ]
+    },
+    "phone": {
+     "left": [
+      {
+       "kind": "Switches",
+       "piece": "switches_phone",
+       "w": 144,
+       "plate": 0,
+       "touch": true,
+       "switches": [
+        "anchor",
+        "nav",
+        "bilge",
+        "horn"
+       ]
+      },
+      {
+       "kind": "Tach",
+       "piece": "tach_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": false
+      }
+     ],
+     "right": [
+      {
+       "kind": "Fuel",
+       "piece": "fuel_bare",
+       "w": 88,
+       "plate": 88,
+       "touch": false
+      },
+      {
+       "kind": "Compass",
+       "piece": "compass_white_bare",
+       "w": 112,
+       "plate": 112,
+       "touch": true
+      },
+      {
+       "kind": "Drive",
+       "piece": "lever_side",
+       "w": 88,
+       "plate": 88,
+       "touch": true
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "panel": {
+  "sheet": "sheets/dashes/08_inflatable_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ]
+ },
+ "tile": {
+  "sheet": "sheets/dashes/08_inflatable_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/08_inflatable_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/08_inflatable_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_grip3",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_twin_bare",
+     "w": 100,
+     "plate": 88,
+     "touch": false
+    }
+   ],
+   "right": [
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_chrome2",
+     "w": 88,
+     "plate": 88,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_twin_bare",
+     "w": 100,
+     "plate": 88,
+     "touch": false
+    }
+   ],
+   "right": [
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_chrome2",
+     "w": 88,
+     "plate": 88,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_twin_bare",
+     "w": 100,
+     "plate": 88,
+     "touch": false
+    }
+   ],
+   "right": [
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_chrome2",
+     "w": 88,
+     "plate": 88,
+     "touch": true
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "fuel_bare",
+  "tach_bare",
+  "tach_twin_bare"
+ ],
+ "damage": "a tube gone soft with a patch lifting, the pod cracked",
+ "note": "the rig gives them one livery, so no paint table",
+ "memory_mb": 8.8
+}

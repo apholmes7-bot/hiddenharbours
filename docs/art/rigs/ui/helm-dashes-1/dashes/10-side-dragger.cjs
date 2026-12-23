@@ -1,0 +1,17 @@
+'use strict';
+const { P, M } = require('../lib/px.cjs'), m = require('../lib/mat.cjs'), H = require('../lib/house.cjs'), { S, drive } = require('../lib/dash.cjs'), { load } = require('../lib/rigs.cjs');
+const CAP = { kind: 'Cap', piece: null, w: 16 }, W = M.OILED, L = { wall: M.SAGE, wb: 3, wood: W, sill: M.CREAMH, tongue: 16, dado: 80 }, br = { piece: 'breakers_red', switches: ['anchor', 'nav', 'deck', 'cabin', 'bilge', 'wipe', 'horn', 'inst'] };
+const PANES = [[-1.38, -0.52], [-0.40, 0.40], [0.52, 1.38]];
+module.exports = {
+  no: 10, id: 'side_dragger', name: 'Side dragger', hulls: ['boat.side_dragger'], view: { files: ['sideDraggerIsoRig.js'], sym: 'SideDraggerIso', cut: 'bridge' }, wheel: 'wheel_brown3', panes: PANES,
+  tells: 'green tongue-and-groove and tired brown boards, three wide panes, the oldest gear in the fleet, the stair to port, a chart always out', facts: { panes: 3, spokes: 3, lever: 'right' }, damage: 'a board stove in, a door hanging',
+  side(c, x, w) { H.lining(c, x, w, L); },
+  panel(c) { H.room(c, { panes: PANES, hub: 0.30, s: 330, sill: M.CREAMH, pr: M.SAGE, pb: 3, pmin: 30, x0: 168, x1: 1190, top: W, topB: 2, lip: 110, front: W, fb: 2, doors: 7, fit: [['stair', 24, 128, { wood: W }], ['chart', 1202, 78, { y: 66, wood: W }]] });
+    m.boards(c, 168, 12, 1022, 98, W, { ph: 24, base: 3, seed: 51, grain: 1.2, butt: 300 }); c.rect(168, 8, 1022, 5, W[1]); for (const [x, w, h] of [[300, 70, 8], [860, 90, 7], [560, 60, 5]]) m.blob(c, x, 100 - h, w, h + 8, W[4], x); c.rect(1000, 14, 60, 22, M.SAGE[2]); c.rect(1000, 14, 60, 2, M.SAGE[4]); for (const x of [1003, 1054]) c.rect(x, 23, 3, 3, W[0]); },
+  lamps: [{ x: 540, y: 14, k: 'hood', ramp: P.BRASS, rx: 220, ry: 122 }, { x: 1236, y: 20, k: 'hood', ramp: P.BRASS, rx: 100, ry: 90 }], broken(c) { m.torn(c, 514, 44, 40, 24, 9, W[5], M.IRON[0]); m.splinter(c, 690, 104, 100, 5, W); },
+  trim(c, T) { c.rect(168, 104, 1022, 4, T[2]); c.rect(168, 104, 1022, 1, T[3]); }, paints() { const r = load(['sideDraggerIsoRig.js'], 'SideDraggerIso'), o = {}; for (const id of r.schemeIds) { const q = r.SCHEMES[id]; o[id] = (q.ramps && q.ramps.hull) || r.matsFor({ scheme: id }).MATS.hull.ramp; } return o; },
+  plate(c, w, t) { if (t === 'seat') { c.disc(w >> 1, w > 100 ? 73 : 64, Math.min(54, (w >> 1) - 1), W, { lo: 0.15, hi: 0.9 }); return; } m.boards(c, 6, 34, w - 12, 76, M.PLANK, { ph: 19, base: 2, seed: w + 3 }); for (const x of [12, w - 16]) for (const y of [40, 100]) c.rect(x, y, 4, 4, M.PLANK[0]); }, plateBroken(c, w) { m.splinter(c, 10, 66, w - 24, w, M.PLANK); }, cap(c) { H.lining(c, 0, 16, L); },
+  lists: { now: { left: [CAP, S.radar({ w: 120 }), S.sound({ w: 120 }), S.fuel({ seat: 1, w: 92 })], right: [S.comp({ seat: 1 }), drive('levers_red2', 100), S.tach({ seat: 1, w: 116 }), CAP] }, full: { left: [CAP, S.radar(), S.sound(), S.sw(br), S.fuel({ seat: 1 })], right: [S.comp({ seat: 1 }), drive('levers_red2', 88), S.chart(), S.winch(), CAP] }, phone: { left: [S.radar(), S.sound()], right: [S.comp({ seat: 1 }), drive('levers_red2', 88), S.keys({ switches: ['anchor', 'nav', 'deck', 'bilge'] })] } }, drops: ['tach_bare', 'fuel_bare', 'radar_bare'],
+};
+// the anchor switch lives in the breakers: they take the outer end to port
+module.exports.lists.now.right.splice(3, 0); module.exports.lists.now.left[3] = S.sw(Object.assign({ w: 116 }, br)); module.exports.lists.now.right.splice(2, 1, S.fuel({ seat: 1, w: 92 }), S.tach({ seat: 1 })); module.exports.lists.now.right = module.exports.lists.now.right.slice(0, 4).concat([CAP]);

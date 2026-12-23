@@ -1,0 +1,433 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.mussel_boat",
+ "no": 9,
+ "name": "Mussel boat",
+ "kind": "band",
+ "hulls": [
+  "boat.mussel_boat"
+ ],
+ "places": null,
+ "open": false,
+ "facts": {
+  "panes": 3,
+  "spokes": 3,
+  "spokesFrom": "none drawn in the rig: proposed",
+  "lever": "right, proposed: the rig draws none"
+ },
+ "tells": "the console jammed in the starboard corner, a blue-cushioned bench running away to port, a teal screen beside a small wheel",
+ "trim": {
+  "default": "island-white",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "island-white": {
+    "day": [
+     "#194d84",
+     "#2668a9",
+     "#3a81c6",
+     "#579ad9"
+    ],
+    "night": [
+     "#0b1c39",
+     "#0e2446",
+     "#142c50",
+     "#1b3357"
+    ],
+    "lamp1": [
+     "#2a3a34",
+     "#344a42",
+     "#445a4d",
+     "#5c6954"
+    ],
+    "lamp2": [
+     "#1a2a36",
+     "#213744",
+     "#2c434f",
+     "#3c4e56"
+    ]
+   },
+   "strait-blue": {
+    "day": [
+     "#9aa2a6",
+     "#b7bfbf",
+     "#e4e9e3",
+     "#f0f3ed"
+    ],
+    "night": [
+     "#2e3645",
+     "#353e4e",
+     "#424b5b",
+     "#454e5e"
+    ],
+    "lamp1": [
+     "#916e41",
+     "#a8804b",
+     "#cc9a58",
+     "#d6a15c"
+    ],
+    "lamp2": [
+     "#615243",
+     "#71604d",
+     "#89745a",
+     "#90785e"
+    ]
+   },
+   "island-red": {
+    "day": [
+     "#9aa2a6",
+     "#b7bfbf",
+     "#e4e9e3",
+     "#f0f3ed"
+    ],
+    "night": [
+     "#2e3645",
+     "#353e4e",
+     "#424b5b",
+     "#454e5e"
+    ],
+    "lamp1": [
+     "#916e41",
+     "#a8804b",
+     "#cc9a58",
+     "#d6a15c"
+    ],
+    "lamp2": [
+     "#615243",
+     "#71604d",
+     "#89745a",
+     "#90785e"
+    ]
+   },
+   "spruce-green": {
+    "day": [
+     "#7e652c",
+     "#9d8038",
+     "#d0b35e",
+     "#e0c779"
+    ],
+    "night": [
+     "#262319",
+     "#2e2b1d",
+     "#3c3b2b",
+     "#404135"
+    ],
+    "lamp1": [
+     "#7b4913",
+     "#945917",
+     "#bc7926",
+     "#c98530"
+    ],
+    "lamp2": [
+     "#513515",
+     "#624219",
+     "#7e5a28",
+     "#876432"
+    ]
+   },
+   "squall-grey": {
+    "day": [
+     "#7c1a15",
+     "#a8241b",
+     "#cf3626",
+     "#e2573c"
+    ],
+    "night": [
+     "#250d11",
+     "#311013",
+     "#3c1517",
+     "#411f1f"
+    ],
+    "lamp1": [
+     "#791a0a",
+     "#9c200c",
+     "#bc2b10",
+     "#cb4019"
+    ],
+    "lamp2": [
+     "#50120c",
+     "#68170e",
+     "#7e1f12",
+     "#882f1b"
+    ]
+   },
+   "buoy-teal": {
+    "day": [
+     "#9aa2a6",
+     "#b7bfbf",
+     "#e4e9e3",
+     "#f0f3ed"
+    ],
+    "night": [
+     "#2e3645",
+     "#353e4e",
+     "#424b5b",
+     "#454e5e"
+    ],
+    "lamp1": [
+     "#916e41",
+     "#a8804b",
+     "#cc9a58",
+     "#d6a15c"
+    ],
+    "lamp2": [
+     "#615243",
+     "#71604d",
+     "#89745a",
+     "#90785e"
+    ]
+   }
+  }
+ },
+ "panel": {
+  "sheet": "sheets/dashes/09_mussel_boat_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/09_mussel_boat_trim.png",
+   "cell": [916, 5],
+   "at": [278, 112],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/09_mussel_boat_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/09_mussel_boat_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/09_mussel_boat_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_grip3",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    }
+   ],
+   "right": [
+    {
+     "kind": "Drive",
+     "piece": "lever_side",
+     "w": 80,
+     "plate": 64,
+     "touch": true
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    }
+   ],
+   "right": [
+    {
+     "kind": "Drive",
+     "piece": "lever_side",
+     "w": 80,
+     "plate": 64,
+     "touch": true
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "new:Hauler",
+     "piece": "hauler_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": true
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    }
+   ],
+   "right": [
+    {
+     "kind": "Drive",
+     "piece": "lever_side",
+     "w": 80,
+     "plate": 64,
+     "touch": true
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "bilge"
+     ]
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "fuel_bare",
+  "hauler_bare",
+  "tach_bare"
+ ],
+ "damage": "the console face torn, a cushion split",
+ "memory_mb": 7.3
+}

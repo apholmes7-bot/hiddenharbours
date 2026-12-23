@@ -24,6 +24,7 @@ class Piece {
 }
 function strip(frames, cell, rows) { const n = frames.length, cols = Math.min(n, Math.floor(2048 / cell[0])), lines = Math.ceil(n / cols), S = new Canvas(cols * cell[0], lines * rows * cell[1]); for (let r = 0; r < rows; r++) frames.forEach((f, i) => { const c = (Array.isArray(f) ? f[r] : r ? night(f) : f); S.blit(c, (i % cols) * cell[0], (r * lines + Math.floor(i / cols)) * cell[1]); }); return { S, cols, lines }; }
 function record(p, emit) {
+  for (const s of STATES) p.over[s].clean();
   const row = (t) => { const S = new Canvas(p.w * 4, p.h); STATES.forEach((s, i) => S.blit(t[s], i * p.w, 0)); return S; };
   const J = { schema: 'hh.helm-piece/1', id: 'helm_piece.' + p.id, name: p.name, size: [p.w, p.h], scale: 'drawn at 1 art px; shown at the strip\'s whole-number scale on a desktop, three art px to two on a phone; never rotated', kind: p.o.kind || 'band piece, no plate of its own', proposal: !!p.o.proposal, class: p.o.cls || 'housing', stack: 'body, then each part in the order listed, then overlay', frame_at: 'frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h' };
   J.body = { sheet: emit(p.id + '_body', row(p.body)), cell: [p.w, p.h], cells: STATES }; J.overlay = { sheet: emit(p.id + '_overlay', row(p.over)), cell: [p.w, p.h], cells: STATES };
@@ -59,9 +60,10 @@ function bare(id, emit) {
 // ---- wheels -------------------------------------------------------------------------------------------------
 function wheelPiece(id, emit) {
   const g = W.sheets(id), p = new Piece('wheel_' + id, g.w.what, 256, { cls: 'wheel', kind: 'the centre piece: the top half, hub on the bottom edge, nothing behind it' });
+  if (g.rim) for (const s of STATES) p.body[s].blit(s === 'night' ? night(g.rim) : g.rim, g.full.ox, g.full.oy);
   p.part('spokes', null, [g.cell.w, g.cell.h], { sheet: g.S, n: g.nf, cols: g.cols, lines: g.lines, at: [g.cell.ox, g.cell.oy], drive: `frame = round(deg / ${g.st}) % ${g.nf}: rim, spokes and hub drawn at each angle; ${g.w.n} spokes repeat every ${360 / g.w.n} degrees`, value: 'the wheel angle' });
   p.part('king', null, [g.K, g.K], { sheet: g.KS, n: g.turn, cols: g.kc, lines: g.kl, each: g.each, drive: `stamp j = round(deg / ${g.st}) % ${g.turn} at at_each[j], over spokes frame j % ${g.nf}: the king spoke's mark`, value: 'the wheel angle' });
-  p.hit('wheel', g.cell.ox, g.cell.oy, g.cell.w, g.cell.h); p.meta.spokes = g.w.n; p.meta.stamps = g.turn; p.meta.half_angle_note = 'the shared eight-spoke keeps its own 24 and 192'; return record(p, emit);
+  p.hit('wheel', g.full.ox, g.full.oy, g.full.w, g.full.h); p.meta.spokes = g.w.n; p.meta.stamps = g.turn; p.meta.half_angle_note = 'the shared eight-spoke keeps its own 24 and 192'; return record(p, emit);
 }
 
 // ---- levers -------------------------------------------------------------------------------------------------

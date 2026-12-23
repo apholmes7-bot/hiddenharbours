@@ -32,13 +32,13 @@
  "parts": [
   {
    "name": "spokes",
-   "at": [37, 53],
-   "cell": [183, 91],
+   "at": [56, 72],
+   "cell": [145, 72],
    "drive": "frame = round(deg / 3.75) % 32: rim, spokes and hub drawn at each angle; 3 spokes repeat every 120 degrees",
    "value": "the wheel angle",
    "sheet": "sheets/pieces/wheel_brown3_spokes.png",
    "frames": 32,
-   "columns": 11,
+   "columns": 14,
    "lines_per_state": 3,
    "rows": [
     "day",
