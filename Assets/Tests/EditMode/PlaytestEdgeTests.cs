@@ -1,0 +1,122 @@
+using System.Collections.Generic;
+using HiddenHarbours.App.Editor;
+using HiddenHarbours.Boats;
+using HiddenHarbours.Core;
+using HiddenHarbours.UI;
+using HiddenHarbours.World;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+namespace HiddenHarbours.Tests.EditMode
+{
+    public class PlaytestEdgeTests
+    {
+        static IEnumerable<BoatHullDef> Hulls()
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:BoatHullDef", new[] {"Assets/_Project/Data/Boats"}))
+                yield return AssetDatabase.LoadAssetAtPath<BoatHullDef>(AssetDatabase.GUIDToAssetPath(guid));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void EveryHullAtEveryPlayerBerth(bool high)
+        {
+            var island = new GameObject();
+            var town = new GameObject();
+            try
+            {
+                var st = island.AddComponent<TidalTerrain>();
+                var creek = town.AddComponent<PaintedTidalTerrain>();
+                StPetersBuilder.ConfigureTidalTerrain(st);
+                creek.Map = NineMileCreekBuilder.LoadGround();
+                var painted = StPetersNorthPocketTests.PaintedBed();
+                var slots = Resources.LoadAll<PlayerBerth>("PlayerBerths");
+                Assert.AreEqual(3, slots.Length);
+                var chart = new BerthChart();
+                int total = 0;
+                var faults = new List<string>();
+                foreach (var slot in slots)
+                {
+                    bool home = slot.RegionId == "region.st_peters";
+                    Rect planks = home ? StPetersWharf.WholeFootprint() : slot.Deck;
+                    var deck = HullFootprint.FromHeading(planks.center, 90, planks.width, planks.height * .5f);
+                    float water = home ? StPetersBuilder.TideMean + (high ? 1 : -1) * StPetersBuilder.TideAmplitude
+                        : high ? NineMileCreekMainland.SpringHighWater : NineMileCreekMainland.SpringLowWater;
+                    foreach (var hull in Hulls())
+                    {
+                        total++;
+                        float beam = HullPresence.HalfBeamOf(hull);
+                        if (!slot.Fits(hull))
+                        {
+                            Assert.IsTrue(hull.LengthMeters > slot.Length || hull.DraughtMeters > slot.Draught ||
+                                          beam > slot.HalfBeam, hull.Id);
+                            continue;
+                        }
+                        var centre = slot.Centre(hull);
+                        Assert.AreSame(slot, chart.At(slot.RegionId, centre));
+                        var outline = HullFootprint.FromHeading(centre, slot.Heading, hull.LengthMeters, beam);
+                        Assert.GreaterOrEqual(outline.SignedGapTo(deck), slot.Gap - .001f, hull.Id);
+                        float depth = float.PositiveInfinity;
+                        for (int i = 0; i <= 32; i++)
+                        for (int j = 0; j <= 8; j++)
+                        {
+                            var p = Vector2.Lerp(outline.SternPoint, outline.BowPoint, i / 32f)
+                                    + outline.StarboardDirection * (beam * (j / 4f - 1));
+                            depth = Mathf.Min(depth, water - (home ? Mathf.Max(st.ElevationAt(p), painted.ElevationAt(p)) : creek.ElevationAt(p)));
+                        }
+                        if (depth < hull.DraughtMeters - .001f)
+                            faults.Add($"{slot.Id} {hull.Id} depth {depth:F2} needs {hull.DraughtMeters}");
+                    }
+                }
+                Assert.GreaterOrEqual(total, 3 * 29);
+                Assert.IsEmpty(faults, string.Join("\n", faults));
+            }
+            finally
+            {
+                Object.DestroyImmediate(island);
+                Object.DestroyImmediate(town);
+            }
+        }
+
+        [Test]
+        public void WorkingBerthsStayReservedForTheLocalFleet()
+        {
+            var chart = new BerthChart();
+            var boat = new GameObject();
+            try
+            {
+                boat.transform.rotation = Quaternion.Euler(0, 0, -90);
+                var wall = NineMileCreekWharfWaterSide.WallCentres();
+                foreach (var hull in Hulls())
+                {
+                    boat.transform.position = StPetersWharf.LandingBerth().position;
+                    Assert.IsTrue(chart.IntersectsDeck("region.st_peters", boat.transform, hull), hull.Id);
+                    for (int i = 1; i < wall.Length; i++)
+                    {
+                        boat.transform.position = new Vector2(wall[i], NineMileCreekGroundPlan.ArrivalPos.y);
+                        Assert.IsTrue(chart.IntersectsDeck("region.nine_mile_creek", boat.transform, hull), hull.Id);
+                    }
+                }
+            }
+            finally { Object.DestroyImmediate(boat); }
+        }
+
+        [TestCase(800, 450)]
+        [TestCase(1280, 720)]
+        [TestCase(1920, 1080)]
+        public void CardClearsHullEvenWithLittleWaterBelow(int w, int h)
+        {
+            foreach (float y in new[] { 0f, .2f, .5f })
+            {
+                var hull = new Rect(.35f * w, y * h, .30f * w, .15f * h);
+                var card = new Rect(.45f * w, 0, .1f * w, .32f * h);
+                var clear = HelmOverlayLayout.ClearHull(card, hull, w);
+                Assert.IsFalse(clear.Overlaps(hull));
+                Assert.Greater(clear.width, 0);
+                Assert.GreaterOrEqual(clear.xMin, 0);
+                Assert.LessOrEqual(clear.xMax, w);
+            }
+        }
+    }
+}

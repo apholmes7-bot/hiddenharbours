@@ -314,6 +314,8 @@ namespace HiddenHarbours.UI
             int rigH = style == HelmControlStyle.Lever ? LeverRigRender.H : TillerRigRender.H;
 
             Rect card = HelmOverlayLayout.CardRect(rigW, rigH, in cfg, HudScreen.Width, HudScreen.Height);
+            if (HelmHullView.TryScreenRect(helm as Component, Camera.main, HudScreen.Width, HudScreen.Height, out Rect hull))
+                card = HelmOverlayLayout.ClearHull(card, hull, HudScreen.Width);
             PublishFootprint(FootprintOf(CardKind, card, HudScreen.Height));
 
             LayoutCard(style, card, helm.Steer);
@@ -584,7 +586,7 @@ namespace HiddenHarbours.UI
                     {
                         // The drag is measured in the card's own px, so it divides by the scale the
                         // card is DRAWN at, HUD factor included.
-                        float scale = cfg.SmallScale * HudBandLayout.ScaleFactor(HudScreen.Width, HudScreen.Height);
+                        float scale = card.height / TillerRigRender.H;
                         helm.DragDrive(HelmOverlayLayout.TillerDragDrive(
                             _dragStartDrive, pos.y - _dragStartScreenY, scale, cfg.TillerDragFullDrivePx));
                     }

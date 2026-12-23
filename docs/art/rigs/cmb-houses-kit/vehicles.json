@@ -1,0 +1,213 @@
+{
+ "schema": "hidden-harbours/cmb-vehicles@1",
+ "ruling": "Round 8 (2026-12-05): every vehicle is a driveable mesh built from the vehicle rigs, like the working trucks. The pictures named here are reference only: they do not ship as sprites, and no more facings or variants are drawn.",
+ "units": "metres. Positions are the key-scene rows’ own (x east, y north, in the region’s frame); groundZ is the ground the car stands on; facing is the row’s (0 to 7, 45 degrees a step; at 0 the nose points south, toward the camera).",
+ "vehicles": [
+  {
+   "id": "car_sedan",
+   "label": "a family sedan",
+   "bodyStyle": "boxy four-door mid-size sedan: a long hood, a near-flat roof, a sloped rear screen over a short trunk, grey bumpers and a grey rub strip",
+   "modelEra": "late 1980s",
+   "widthM": 1.72,
+   "heightM": 1.36,
+   "trackM": 1.44,
+   "wheelDiameterM": 0.6,
+   "wheelNote": "the picture draws the tyre 0.55 m tall, tucked under the sill; a 14-inch wheel on its tyre is about 0.6 m, which the mesh should use",
+   "trim": {
+    "bumpersAndRubStrip": "#9ea6a9",
+    "grille": "charcoal",
+    "tyres": "#26282a",
+    "glass": "flat, untinted",
+    "headlamps": "square",
+    "taillamps": "red, across the tail"
+   },
+   "lengthM": 4.65,
+   "wheelbaseM": 2.78,
+   "paints": [
+    {
+     "name": "Red",
+     "body": "#93242b"
+    },
+    {
+     "name": "Grey",
+     "body": "#7a8287"
+    }
+   ],
+   "referencePictures": {
+    "threeQuarter": "none drawn (round 8: no more facings)",
+    "Red": {
+     "front": "CmbHouses_Car_Sedan_Red_d0",
+     "back": "CmbHouses_Car_Sedan_Red_d4",
+     "sides": [
+      "CmbHouses_Car_Sedan_Red_d2",
+      "CmbHouses_Car_Sedan_Red_d6"
+     ]
+    },
+    "Grey": {
+     "front": "CmbHouses_Car_Sedan_Grey_d0",
+     "back": "CmbHouses_Car_Sedan_Grey_d4",
+     "sides": [
+      "CmbHouses_Car_Sedan_Grey_d2",
+      "CmbHouses_Car_Sedan_Grey_d6"
+     ]
+    }
+   },
+   "parked": [
+    {
+     "row": "vehicle.cmb_house_car_1",
+     "scene": "keyscene.cmb_village",
+     "at": [
+      -120,
+      -71
+     ],
+     "groundZ": 6,
+     "facing": 0,
+     "paint": "Red"
+    },
+    {
+     "row": "vehicle.cmb_house_car_3",
+     "scene": "keyscene.cmb_village",
+     "at": [
+      -40,
+      -25
+     ],
+     "groundZ": 6,
+     "facing": 4,
+     "paint": "Grey"
+    },
+    {
+     "row": "vehicle.cmb_house_car_5",
+     "scene": "keyscene.cmb_village",
+     "at": [
+      20,
+      -21
+     ],
+     "groundZ": 6,
+     "facing": 4,
+     "paint": "Red"
+    },
+    {
+     "row": "vehicle.cmb_marina_car_1",
+     "scene": "keyscene.cmb_marina_ashore",
+     "at": [
+      210,
+      -110
+     ],
+     "groundZ": 3.4,
+     "facing": 0,
+     "paint": "Red"
+    },
+    {
+     "row": "vehicle.cmb_marina_car_3",
+     "scene": "keyscene.cmb_marina_ashore",
+     "at": [
+      222,
+      -118
+     ],
+     "groundZ": 3.4,
+     "facing": 4,
+     "paint": "Grey"
+    }
+   ]
+  },
+  {
+   "id": "car_wagon",
+   "label": "a family station wagon",
+   "bodyStyle": "boxy five-door mid-size station wagon: the roof runs back to a near-upright tailgate, wood-grain panels along the sides, grey bumpers and rub strip, no roof rails",
+   "modelEra": "late 1980s",
+   "widthM": 1.72,
+   "heightM": 1.36,
+   "trackM": 1.44,
+   "wheelDiameterM": 0.6,
+   "wheelNote": "the picture draws the tyre 0.55 m tall, tucked under the sill; a 14-inch wheel on its tyre is about 0.6 m, which the mesh should use",
+   "trim": {
+    "bumpersAndRubStrip": "#9ea6a9",
+    "grille": "charcoal",
+    "tyres": "#26282a",
+    "glass": "flat, untinted",
+    "headlamps": "square",
+    "taillamps": "red, across the tail"
+   },
+   "lengthM": 4.75,
+   "wheelbaseM": 2.83,
+   "paints": [
+    {
+     "name": "Blue",
+     "body": "#2a4a76",
+     "sidePanels": "#744829"
+    },
+    {
+     "name": "White",
+     "body": "#ccd0c9",
+     "sidePanels": "#744829"
+    }
+   ],
+   "referencePictures": {
+    "threeQuarter": "none drawn (round 8: no more facings)",
+    "Blue": {
+     "front": "CmbHouses_Car_Wagon_Blue_d0",
+     "back": "CmbHouses_Car_Wagon_Blue_d4",
+     "sides": [
+      "CmbHouses_Car_Wagon_Blue_d2",
+      "CmbHouses_Car_Wagon_Blue_d6"
+     ]
+    },
+    "White": {
+     "front": "CmbHouses_Car_Wagon_White_d0",
+     "back": "CmbHouses_Car_Wagon_White_d4",
+     "sides": [
+      "CmbHouses_Car_Wagon_White_d2",
+      "CmbHouses_Car_Wagon_White_d6"
+     ]
+    }
+   },
+   "parked": [
+    {
+     "row": "vehicle.cmb_house_car_2",
+     "scene": "keyscene.cmb_village",
+     "at": [
+      -70,
+      -55
+     ],
+     "groundZ": 6,
+     "facing": 0,
+     "paint": "Blue"
+    },
+    {
+     "row": "vehicle.cmb_house_car_4",
+     "scene": "keyscene.cmb_village",
+     "at": [
+      -10,
+      -49
+     ],
+     "groundZ": 6,
+     "facing": 0,
+     "paint": "White"
+    },
+    {
+     "row": "vehicle.cmb_marina_car_2",
+     "scene": "keyscene.cmb_marina_ashore",
+     "at": [
+      216,
+      -110
+     ],
+     "groundZ": 3.4,
+     "facing": 0,
+     "paint": "Blue"
+    },
+    {
+     "row": "vehicle.cmb_marina_car_4",
+     "scene": "keyscene.cmb_marina_ashore",
+     "at": [
+      228,
+      -118
+     ],
+     "groundZ": 3.4,
+     "facing": 4,
+     "paint": "White"
+    }
+   ]
+  }
+ ],
+ "source": "cmb-houses-kit/cmbHousesPieces.js, B.cmbCar, and the bake’s paints (the numbers are the builder’s; each paint is the middle of its six-tone ramp in main-street/nmcMainStreet.js)"
+}

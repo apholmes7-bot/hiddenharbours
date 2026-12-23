@@ -75,7 +75,7 @@ namespace HiddenHarbours.Boats
         public static VoyageSpec SpecFor(BoatHullDef hull, BoatVoyageDef voyage)
         {
             if (hull == null || voyage == null) return null;
-            return voyage.ToSpec(hull.CrewSlots, HullBunks.Of(hull));
+            return voyage.ToSpec(hull.CrewSlots, HullBunks.Of(hull), hull.Propulsion.IsTowed());
         }
     }
 
