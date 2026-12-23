@@ -5,7 +5,7 @@
  "hull": "tanker",
  "label": "Gas tanker · 110 m",
  "kind": "ship",
- "derivedFromRigSha256": "50f12d84d81d39b728f45a25e4a72f74315d513fd1d204b06ca25c57ff3762d7",
+ "derivedFromRigSha256": "c08c207ca555f4ae275c0684e0cc9cc119f16d274d5651e41cc947ec19f8ad94",
  "authoring": "Written by the rig: TankerIso.byId('tanker').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -2500,7 +2500,26 @@
       -35.83
      ]
     ],
-    "holes": [],
+    "holes": [
+     [
+      [
+       1.02,
+       -38.002
+      ],
+      [
+       2.38,
+       -38.002
+      ],
+      [
+       2.38,
+       -35.97
+      ],
+      [
+       1.02,
+       -35.97
+      ]
+     ]
+    ],
     "room": "lobby",
     "note": "the lower lobby"
    },
@@ -5178,6 +5197,24 @@
        1.02,
        -35.97
       ]
+     ],
+     [
+      [
+       -2.18,
+       -37.479
+      ],
+      [
+       -0.82,
+       -37.479
+      ],
+      [
+       -0.82,
+       -34.77
+      ],
+      [
+       -2.18,
+       -34.77
+      ]
      ]
     ],
     "room": "hall",
@@ -6460,7 +6497,7 @@
      "z1": 17.703
     },
     "zMid": 16.689,
-    "cutHi": "bridge",
+    "cutHi": "house",
     "cutLo": "house",
     "poly": [
      [
@@ -6485,7 +6522,7 @@
    },
    {
     "id": "stair_up_4",
-    "cut": "bridge",
+    "cut": "house",
     "kind": "stair",
     "ramp": {
      "axis": "y",
@@ -6496,7 +6533,7 @@
     },
     "zMid": 18.716,
     "cutHi": "bridge",
-    "cutLo": "bridge",
+    "cutLo": "house",
     "poly": [
      [
       -0.7,
@@ -6570,7 +6607,7 @@
    },
    {
     "id": "stair_up_landing_3",
-    "cut": "bridge",
+    "cut": "house",
     "z": 17.703,
     "poly": [
      [
@@ -10907,8 +10944,8 @@
  "qa": {
   "fitCheck": {
    "tol": 0.01,
-   "faces": 3814,
-   "vertices": 15898,
+   "faces": 3833,
+   "vertices": 15974,
    "outside": 0,
    "worst": 0,
    "worstAt": null

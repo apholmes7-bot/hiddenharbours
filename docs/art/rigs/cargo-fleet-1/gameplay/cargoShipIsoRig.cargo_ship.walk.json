@@ -5,7 +5,7 @@
  "hull": "cargo_ship",
  "label": "Dry cargo ship · 108 m",
  "kind": "ship",
- "derivedFromRigSha256": "759097e5eabcecf91f14856f09a2eb1f5ae178367f17e990bbf97168917381c7",
+ "derivedFromRigSha256": "d17f0fac8dc5b35c6ecae22c3fae5596b1f86289456bb7406bc44bfe508854f0",
  "authoring": "Written by the rig: CargoShipIso.byId('cargo_ship').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -5796,7 +5796,7 @@
      "z1": 13.302
     },
     "zMid": 12.289,
-    "cutHi": "bridge",
+    "cutHi": "house",
     "cutLo": "house",
     "poly": [
      [
@@ -5821,7 +5821,7 @@
    },
    {
     "id": "stair_up_4",
-    "cut": "bridge",
+    "cut": "house",
     "kind": "stair",
     "ramp": {
      "axis": "y",
@@ -5832,7 +5832,7 @@
     },
     "zMid": 14.316,
     "cutHi": "bridge",
-    "cutLo": "bridge",
+    "cutLo": "house",
     "poly": [
      [
       -0.7,
@@ -5906,7 +5906,7 @@
    },
    {
     "id": "stair_up_landing_3",
-    "cut": "bridge",
+    "cut": "house",
     "z": 13.302,
     "poly": [
      [
@@ -9750,8 +9750,8 @@
  "qa": {
   "fitCheck": {
    "tol": 0.01,
-   "faces": 3133,
-   "vertices": 13034,
+   "faces": 3152,
+   "vertices": 13110,
    "outside": 0,
    "worst": 0,
    "worstAt": null

@@ -5,7 +5,7 @@
  "hull": "coastal_packet",
  "label": "Coastal packet · 60 m",
  "kind": "ship",
- "derivedFromRigSha256": "9c14c70e68182fd444336e0ab70d620d0ef2a628200c23977823cf9463fce10e",
+ "derivedFromRigSha256": "65118ad78d20c0df6ee4622994fd2ea071243a5031fc55dd1af39b36607239cd",
  "authoring": "Written by the rig: CoastalPacketIso.byId('coastal_packet').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -1520,7 +1520,26 @@
       -21.23
      ]
     ],
-    "holes": [],
+    "holes": [
+     [
+      [
+       0.49,
+       -23.567
+      ],
+      [
+       1.85,
+       -23.567
+      ],
+      [
+       1.85,
+       -21.47
+      ],
+      [
+       0.49,
+       -21.47
+      ]
+     ]
+    ],
     "room": "stair_lobby",
     "note": "the stair lobby"
    },
@@ -2515,6 +2534,24 @@
       ],
       [
        0.49,
+       -21.47
+      ]
+     ],
+     [
+      [
+       -1.85,
+       -23.678
+      ],
+      [
+       -0.49,
+       -23.678
+      ],
+      [
+       -0.49,
+       -21.47
+      ],
+      [
+       -1.85,
        -21.47
       ]
      ]
@@ -6088,8 +6125,8 @@
  "qa": {
   "fitCheck": {
    "tol": 0.01,
-   "faces": 1882,
-   "vertices": 7857,
+   "faces": 1901,
+   "vertices": 7933,
    "outside": 0,
    "worst": 0,
    "worstAt": null
