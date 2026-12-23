@@ -12,7 +12,7 @@
   ],
   "rig": "Art/treeIsoRig7.js",
   "exportSymbol": "TreeRig7",
-  "derivedFromRigSha256": "ea4b01f7a2eefc2a34a09101f137f3f31a67d76e03f040a3049f52f781d9aabb",
+  "derivedFromRigSha256": "57a604e728998f92a34a68552a71e6c82b24cdf78196c1ca39fbee508d768905",
   "species": "BalsamFir",
   "frame": {
     "units": "metres (scene)",
