@@ -1,0 +1,296 @@
+{
+ "schema": "hidden-harbours/nmc-room-plan@1",
+ "building": "structure.nmc_shed_leo",
+ "picture": "nmRoom_shed_leo",
+ "units": "metres from the building’s ground point: +e east (picture right), +n north (away from the camera), z above the ground; angles none, facings are the side a piece shows",
+ "sizeM": [7.5, 11.1],
+ "floorM": 0.42,
+ "outline": [
+  [-3.75, -5.55],
+  [3.75, -5.55],
+  [3.75, 5.55],
+  [-3.75, 5.55]
+ ],
+ "frontDoors": [
+  {
+   "id": "front.0",
+   "from": [-1.55, -5.55],
+   "to": [1.55, -5.55],
+   "room": "shed_leo"
+  }
+ ],
+ "frontWindows": [
+  {
+   "from": [-2.96, -5.55],
+   "to": [-1.94, -5.55]
+  }
+ ],
+ "rooms": [
+  {
+   "id": "shed_leo",
+   "name": "Leo’s barn: lobster traps, a truck’s worth",
+   "kind": "shop",
+   "areas": [
+    [-3.55, 3.55, -5.55, 5.35]
+   ]
+  }
+ ],
+ "walls": [],
+ "stairs": [],
+ "backDoors": [],
+ "rows": [
+  {
+   "id": "potPile.0",
+   "piece": "potPile",
+   "picture": "sf_potPile_3c82d_S",
+   "from": "shop-fittings-1",
+   "at": [-2.55, 4.4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2, 1.8],
+   "topM": 1.65,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 3.5
+  },
+  {
+   "id": "workBench.1",
+   "piece": "home:workBench",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [1.9, 5],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.6, 0.64],
+   "topM": 0.92,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 4.68
+  },
+  {
+   "id": "toolBoard.2",
+   "piece": "home:toolBoard",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [0, 5.35],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.1, 0.12],
+   "topM": 1.8,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 5.35
+  },
+  {
+   "id": "potPile.3",
+   "piece": "potPile",
+   "picture": "sf_potPile_debbd_S",
+   "from": "shop-fittings-1",
+   "at": [-2.55, 1.2],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2, 1.2],
+   "topM": 1.65,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 0.6
+  },
+  {
+   "id": "buoyWall.4",
+   "piece": "buoyWall",
+   "picture": "sf_buoyWall_52d56_S",
+   "from": "shop-fittings-1",
+   "at": [2.6, 5.35],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.2, 0.14],
+   "topM": 1.9,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 5.35
+  },
+  {
+   "id": "trapHalf.5",
+   "piece": "home:trapHalf",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [2.2, 2.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.9, 0.54],
+   "topM": 0.5,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.03
+  },
+  {
+   "id": "pallet.6",
+   "piece": "pallet",
+   "picture": "sf_pallet_e4569_S",
+   "from": "shop-fittings-1",
+   "at": [2.93, 0.4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.2, 1],
+   "topM": 0.85,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -0.1
+  },
+  {
+   "id": "barrelRope.7",
+   "piece": "home:barrelRope",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-3.15, -2],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.52, 0.52],
+   "topM": 0.82,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -2.26
+  },
+  {
+   "id": "oilDrum.8",
+   "piece": "home:oilDrum",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [3.05, -2.2],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.9, 0.64],
+   "topM": 0.92,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -2.52
+  },
+  {
+   "id": "fishCrates.9",
+   "piece": "fishCrates",
+   "picture": "sf_fishCrates_W",
+   "from": "shop-fittings-1",
+   "at": [3.2, -3.6],
+   "z": 0,
+   "face": "W",
+   "goods": null,
+   "footprint": [0.6, 0.95],
+   "topM": 1,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -4.07
+  },
+  {
+   "id": "sconce.10",
+   "piece": "sconce",
+   "picture": "sf_sconce_S",
+   "from": "shop-fittings-1",
+   "at": [-3.35, 5.35],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 5.35
+  }
+ ],
+ "keepers": [
+  {
+   "room": "shed_leo",
+   "at": [1.2, 0.2],
+   "face": "S"
+  }
+ ],
+ "customers": {
+  "shed_leo": [
+   [0.6, -3.4],
+   [-1, 2.4]
+  ]
+ },
+ "places": {
+  "stand": [],
+  "serve": [],
+  "browse": [],
+  "sit": [],
+  "cook": [],
+  "wash": []
+ },
+ "lamps": [
+  {
+   "row": "sconce.10",
+   "at": [-3.35, 5.19, 2.52],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": false,
+   "flicker": false
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 2.97,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "shed_leo",
+    "at": [-1.775, -3.7333333333333334],
+    "night": false
+   },
+   {
+    "room": "shed_leo",
+    "at": [-1.775, -0.10000000000000053],
+    "night": false
+   },
+   {
+    "room": "shed_leo",
+    "at": [-1.775, 3.5333333333333323],
+    "night": false
+   },
+   {
+    "room": "shed_leo",
+    "at": [1.7749999999999995, -3.7333333333333334],
+    "night": false
+   },
+   {
+    "room": "shed_leo",
+    "at": [1.7749999999999995, -0.10000000000000053],
+    "night": false
+   },
+   {
+    "room": "shed_leo",
+    "at": [1.7749999999999995, 3.5333333333333323],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [],
+  "add": []
+ },
+ "festive": []
+}
