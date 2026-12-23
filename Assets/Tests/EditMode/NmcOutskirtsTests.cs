@@ -53,6 +53,15 @@ namespace HiddenHarbours.Tests.EditMode
             Lane("store", new[] { store, store + Vector2.down * 3 }, 1.2f);
             var stands = W.FuelPumps.Select(p => (Vector2)W.FuelStopRowAnchor(p.Row, p.Anchor + ".stand")).ToArray();
             var all = scene.Docs.Where(d => d.ClassId == 1 && !d.Stripped).ToDictionary(d => d.FileId);
+            var pieces = all.Values.Select(d => d.Field("m_Name")).Where(n =>
+                n.StartsWith("GroundPatch.") || n.StartsWith("Group.") || n.StartsWith("Heap.") ||
+                n == "NmcTownFurniture" || n == "NmcOutskirts").ToArray();
+            CollectionAssert.AllItemsAreUnique(pieces);
+            foreach (var ridge in all.Values.Where(d => d.Field("m_Name").StartsWith("GroundPatch.station.snowEdgeW.")))
+            {
+                float y = ParseVec3(scene.TransformOf(ridge).Field("m_LocalPosition")).y;
+                Assert.GreaterOrEqual(Mathf.Abs(y - 121.3f), 2.25f + 1.6f, "Keep the fuel aisle clear of snow");
+            }
             var walls = new List<(string name, Rect rect)>();
             foreach (var c in scene.Docs.Where(d => d.ClassId == 60 && !d.Stripped))
             {

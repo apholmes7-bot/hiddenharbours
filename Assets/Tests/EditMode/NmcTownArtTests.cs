@@ -85,11 +85,11 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsTrue(text == NmcTownLayer.Build(text), "Reapply the named town step.");
             var wharf = NmcTownLayer.Wharf;
             var names = Regex.Matches(text, @"(?m)^  m_Name: (.+?)\r?$").Cast<Match>()
-                .Select(m => m.Groups[1].Value).ToHashSet();
+                .Select(m => m.Groups[1].Value).ToLookup(n => n);
             var old = wharf.pieces.Where(p => p.role == "traps").SelectMany(p => p.replaces).Concat(wharf.removed).ToArray();
             Assert.AreEqual(64, old.Distinct().Count());
             foreach (string id in old) Assert.False(names.Contains(id), id);
-            foreach (var p in NmcTownLayer.Furniture()) Assert.True(names.Contains(p.id), p.id);
+            foreach (var p in NmcTownLayer.Furniture()) Assert.AreEqual(1, names[p.id].Count(), p.id);
         }
 
         [Test]
