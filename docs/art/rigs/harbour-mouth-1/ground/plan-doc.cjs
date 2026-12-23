@@ -17,7 +17,7 @@ module.exports = ({ L, tex, stats, at, file, code, CW, CH, LO, RG, cumCol }) => 
     seam: { rule: 'west: Cumberland’s and Nine Mile Creek’s last columns; south: -4.00 flat, which wins the south-west corner; north: this row is the first, the city follows it. The rows stand in seams.json', blend: { west: 45, south: 18, corner: 10 } },
     coast: { line: rp(every(pt, 3)), line_east: rp(every(bk, 3)), quay: L.QUAY, sections: [
       section('coast.hbm_point_graded_west', 'the bank from Cumberland', 'shingle under a graded red bank', L.POINT, sAt(L.POINT, -950, 155), sAt(L.POINT, -880, 155), 9, 'Cumberland’s peninsula shore, carried on; the wall starts where it ends.'),
-      section('coast.hbm_red_cliff', 'the red cliff', 'a sandstone wall over a stony beach', L.POINT, sAt(L.POINT, -850, 149), sAt(L.POINT, -610, 149), 9, 'The one cliff of the region; it runs out to nothing at each end.'),
+      section('coast.hbm_red_cliff', 'the red cliff', 'a sandstone wall over a stony beach', L.POINT, sAt(L.POINT, -850, 149), sAt(L.POINT, -610, 149), 9, 'The one cliff of the region; its crest stands 1.8 m over the links behind, and it runs out to nothing at each end.'),
       section('coast.hbm_point_graded_east', 'the bank to the light', 'shingle under a graded red bank', L.POINT, sAt(L.POINT, -560, 174), sAt(L.POINT, -505, 219), 9, 'The city’s south shore of Rocky Point starts here.'),
       section('coast.hbm_east_bank', 'the quiet shore', 'sand and shingle under a low grass bank', L.BANK, sAt(L.BANK, 66, 97), sAt(L.BANK, 260, 55), 6, 'The road’s end and the shore houses.'),
       section('coast.hbm_small_beach', 'the small beach', 'sand', L.BANK, sAt(L.BANK, 290, 57), sAt(L.BANK, 380, 56), 17, 'Shells, and the ships go past.'),

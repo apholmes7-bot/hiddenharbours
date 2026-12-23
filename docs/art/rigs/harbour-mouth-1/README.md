@@ -67,14 +67,12 @@ One white band and one diamond in the funnel's own paint, on both funnels and on
 ## What still reads wrong
 
 - **The berth is drawn 2.6 m lower than it lies.** The quay's ground at +3.4 is drawn flat, so all that floats beside it sits lower in the picture. See the intake.
-- **The waiting room's doors are in its end walls,** which this camera never shows. Canopies mark them.
-- **The booth shows its back.** Its window looks north, on the entry lane.
+- **The booth shows its back,** with its door, a lamp and a striped awning. Its ticket window looks north, on the entry lane.
 - **The bus is a crew van.** No kit has a bus.
 - **On the far shore the fender wall stands in front of her** and hides part of her side.
 - **Snow on the shore houses is a stand-in** laid over their pictures. The yard's cars carry none.
-- **The hay is a tint on the grass tile** with ruled swaths, a little too even.
+- **The hay is a tint on the grass tile,** not a crop that stands up.
 - **The lobster boats are cut on a straight line at the water:** their rigs give pictures, not faces.
-- **The red cliff is low:** the plateau there is 3.5 to 5 m, which draws as a wall of about 2.5 m.
 - **The deep water is quiet to the point of flat.** The game's own water is meant to lie here.
 
 Not made: a fog day, a day too rough to sail, rooms for the waiting room and the houses.

@@ -98,13 +98,13 @@ mark.hbm_spar_2	keyscene.hbm_bell_and_ledge	mark	M	reused	nav-buoy-kit, Spar	-49
 place.hbm_ledge	keyscene.hbm_bell_and_ledge	ground	G	ground	HarbourMouth (docs/art/rigs/harbour-mouth-1)	-450.00	-40.00	-1.6	seabed	4	[60,30,1.6]		the break and the weed: the game’s own water, or a piece?	-40.00
 boat.hbm_first_lobster	keyscene.hbm_bell_and_ledge	boat	B	reused	lobsterBoatIsoRig.js	-424.00	-76.00	0	water	6	[12,4,5]			-76.00
 place.hbm_cormorants	keyscene.hbm_bell_and_ledge	spot	X	others draw it	the bird session	-452.00	-38.00	-1.7	the ledge, when dry	4	[10,4,0]			-38.00
-mark.hbm_range_front	keyscene.hbm_landing	mark	M	drawn	HarbourMouth (docs/art/rigs/harbour-mouth-1)	-720.00	191.80	4.57	ground	4	[4.4,2.7,8.4]			191.80
+mark.hbm_range_front	keyscene.hbm_landing	mark	M	drawn	HarbourMouth (docs/art/rigs/harbour-mouth-1)	-720.00	191.80	5.65	ground	4	[4.4,2.7,8.4]			191.80
 mark.hbm_range_rear	keyscene.hbm_landing	mark	M	drawn	HarbourMouth (docs/art/rigs/harbour-mouth-1)	-782.00	214.30	4.99	ground	4	[4.4,2.7,13.4]			214.30
 structure.hbm_red_cliff	keyscene.hbm_landing	cliff	C	stand-in	today’s red face and turf lip (coast-11/today11.js)	-720.00	174.00	1.45	beach	4	[320,1.1,4]		today’s face or coast-11’s: not decided	174.00
 structure.hbm_cliff_steps	keyscene.hbm_landing	structure	T	drawn	HarbourMouth (docs/art/rigs/harbour-mouth-1)	-700.00	168.40	1.45	beach	4	[1.8,12,3.4]			168.00
 boat.hbm_landed_dory	keyscene.hbm_landing	boat	B	reused	doryIsoRig.js	-711.00	154.40	0	water	4	[4.5,1.5,0.8]			154.40
 npc.hbm_landing_sam_landry	keyscene.hbm_landing	person	P	stand-in	character/rig13	-706.40	160.00	0.13	ground	4	[0.7,0.5,1.8]			160.00
-npc.hbm_landing_orrin_vale	keyscene.hbm_landing	person	P	stand-in	character/rig13	-696.00	190.00	4.32	ground	4	[0.7,0.5,1.8]			190.00
+npc.hbm_landing_orrin_vale	keyscene.hbm_landing	person	P	stand-in	character/rig13	-696.00	190.00	5.46	ground	4	[0.7,0.5,1.8]			190.00
 mark.hbm_mooring_1	keyscene.hbm_bight	mark	M	reused	nav-buoy-kit, Mooring	516.00	62.00	0	water	4	[1.2,1.2,0.5]	Mooring		62.00
 mark.hbm_mooring_2	keyscene.hbm_bight	mark	M	reused	nav-buoy-kit, Mooring	552.00	76.00	0	water	4	[1.2,1.2,0.5]	Mooring		76.00
 structure.hbm_landing_stage	keyscene.hbm_bight	structure	T	drawn	HarbourMouth (docs/art/rigs/harbour-mouth-1)	484.00	111.00	2.5	piles	3	[26.4,1.8,2.5]			88.00

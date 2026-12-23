@@ -888,15 +888,15 @@
     "profile": [
      [
       40,
-      4.73
+      5.19
      ],
      [
       25,
-      4.68
+      6.35
      ],
      [
       16,
-      4.67
+      6.47
      ],
      [
       12,
@@ -931,7 +931,7 @@
       -4.85
      ]
     ],
-    "why": "The one cliff of the region; it runs out to nothing at each end.",
+    "why": "The one cliff of the region; its crest stands 1.8 m over the links behind, and it runs out to nothing at each end.",
     "from_s": 160.9,
     "to_s": 406.9,
     "length_m": 246
@@ -3971,7 +3971,7 @@
     "way": "ship",
     "top": 7.5,
     "lamp": "white",
-    "bed": 4.574
+    "bed": 5.651
    },
    {
     "id": "mark.hbm_range_rear",
@@ -5643,19 +5643,19 @@
   "texels": 3328800,
   "heightRange": [
    -10.3,
-   6.083
+   7.499
   ],
   "stillTexels": 0,
   "dryM2": {
    "spring_low": 163736.75,
    "mean": 124623.5,
-   "spring_high": 106014.25
+   "spring_high": 106059.75
   },
   "kindsM2": {
-   "grass": 84227.75,
+   "grass": 84169,
    "dirt": 13896,
-   "lawn": 9320,
-   "talus": 1640,
+   "lawn": 9311.75,
+   "talus": 1662.25,
    "shingle": 11796.5,
    "shelf": 14481.25,
    "rockweed": 7498,
@@ -5665,7 +5665,7 @@
    "foreshore": 11909.25,
    "sand": 5921,
    "marram": 4379.25,
-   "ledge": 1477.5,
+   "ledge": 1522.25,
    "musselbed": 1779.5,
    "eelgrass": 2345.5,
    "irishmoss": 710.75
@@ -5677,9 +5677,9 @@
    "file": "ground/HarbourMouthSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG (IHDR, one IDAT, IEND), 3800 x 876, codes big-endian, filter 0, deflate 9",
    "decode": "height = -13 + 25 x code / 65535",
-   "fileBytes": 3042597,
-   "fileSha256": "a0b7260d67ab60a4a92aeee9db8f7cb5e6af251ba2ec9ccc817dc612415c2954",
-   "pixelsSha256": "d83923eb6aa1775c936335c165e9320ccfa3f20c17ca8decb65e205529c38427"
+   "fileBytes": 3055926,
+   "fileSha256": "1e8b4a127615ed125debfd2342df8488f126a6fe5158e36e4c199b634907fe89",
+   "pixelsSha256": "4bd9a074c60dd5a43139fc19c033f4fbb531d639538239007da512bb9bbdd5d1"
   },
   "still": {
    "file": "ground/HarbourMouthSeabed_StillTex_plan.png",
@@ -5693,9 +5693,9 @@
    "file": "ground/HarbourMouthSplatA.png",
    "format": "8-bit RGBA PNG, 3800 x 876, filter 0",
    "decode": "channels r g b a = grass, marram, sand, shingle",
-   "fileBytes": 37409,
-   "fileSha256": "54a76081953236ac252898aa06d3993d4316308535d50870e383692a0c40a942",
-   "pixelsSha256": "97e1e93c2b45692d5046befba8bca1caf048ed3ee0cbc958bc7637cf68ac110f"
+   "fileBytes": 37433,
+   "fileSha256": "58dfe3d70fc108445b44f38910ed32e4d3ff8491a89ee357bded18f6050b6959",
+   "pixelsSha256": "8fcdc735df85f23c24604e6ac148470376074330dfe84f340b9163de70062bd7"
   },
   "splatB": {
    "file": "ground/HarbourMouthSplatB.png",
@@ -5709,25 +5709,25 @@
    "file": "ground/HarbourMouthSplatC.png",
    "format": "8-bit RGBA PNG, 3800 x 876, filter 0",
    "decode": "channels r g b a = marsh, sedge, foreshore, talus",
-   "fileBytes": 20579,
-   "fileSha256": "664315c6fb89c59e21cd049094257ca073d7979ca5568955cd37e6f9ecb54662",
-   "pixelsSha256": "750eb98ae06cd9d90f6b74e72b59caa5cf42f81ced5280d9901eef15ab3bc132"
+   "fileBytes": 20607,
+   "fileSha256": "45c62fd22884a74c6c68d8430cd5ee4b6c072da5fb7d5005e0f38a0b6e82dfea",
+   "pixelsSha256": "99345fb6c12ebed58e6c763e3a35f8f8a17d19e7d9f26f79e587808a9f041e7d"
   },
   "splatD": {
    "file": "ground/HarbourMouthSplatD.png",
    "format": "8-bit RGBA PNG, 3800 x 876, filter 0",
    "decode": "channels r g b a = ledge, rockweed, musselbed, oysterreef",
-   "fileBytes": 24975,
-   "fileSha256": "225bed499ea9cb0ea2cd04e7d6bc3a965ae4db2dd719ac76f18c2627b9003f29",
-   "pixelsSha256": "e281789b946e8af1b53f817236d46cb613598efd875d6459f5ce0e4dff481a9e"
+   "fileBytes": 25009,
+   "fileSha256": "73e9d16cabcd5054ed27a22a0313e332cdbffdb97baef616113032e5c2ffbebf",
+   "pixelsSha256": "ff5fc9357b0414c17d2e89c76857e3de85cd4ec40da0a2740fed82e94d831ed4"
   },
   "splatE": {
    "file": "ground/HarbourMouthSplatE.png",
    "format": "8-bit RGBA PNG, 3800 x 876, filter 0",
    "decode": "channels r g b a = eelgrass, irishmoss, lawn, mud",
-   "fileBytes": 21833,
-   "fileSha256": "4b2f5651c9fff7f46a195202747b4c558872c31871c74121b30f4760008c812c",
-   "pixelsSha256": "074673f97cb1634b590189680edfcb92f787924dd880c6fe77d40ac4ed5403ee"
+   "fileBytes": 21838,
+   "fileSha256": "d3dccb26950fa1660c39d75b8653fb9cd86abe2397ee7401cf39a243cab5f8b4",
+   "pixelsSha256": "79baa93a1bd31650109b95fe6c8e770c3a409c3cb309f7960de1680ae232edcd"
   },
   "splatF": {
    "file": "ground/HarbourMouthSplatF.png",

@@ -46,7 +46,7 @@ The south-west corner cannot suit both neighbours (-6 and -4). The south wins; t
 | Fender wall | the same | 7 | boats |
 | Catwalk | the same | 11 | rails |
 | Dolphin | its middle, mean water | its y + 1.5 or - 1.5, whichever faces away from her | boats, 1.5 m round |
-| Waiting room | middle of its footprint | 27 | 18 x 10 m |
+| Waiting room | middle of its footprint | 27 | 18 x 10 m, and a porch at each end, 1.9 x 2.4 m, its door in the south side |
 | Booth | middle of its footprint | 0.45 | 3.2 x 2.2 m |
 | Lane head | stop line at the lane's middle | the lane's south edge | the barrier when down |
 | Poles, masts, small pieces | the foot | the foot | the foot |

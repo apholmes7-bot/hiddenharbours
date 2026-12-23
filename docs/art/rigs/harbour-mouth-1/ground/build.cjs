@@ -19,8 +19,10 @@ for (let q = 0; q < N; q++) if (!land[q]) sd[q] = -sd[q];
 const prof = [[0, 0], [8, -.7], [20, -1.8], [34, -3.3], [48, -4.7], [58, -5.6], [65, -6], [90, -6.6]], under = d => { for (let i = 1; i < prof.length; i++) if (d <= prof[i][0]) return lerp(prof[i - 1][1], prof[i][1], (d - prof[i - 1][0]) / (prof[i][0] - prof[i - 1][0])); return -6.6; };
 const cliffAt = x => ss(-884, -846, x) * (1 - ss(-610, -560, x)), bay = (x, y) => Math.exp(-(((x - 536) / 52) ** 2 + ((y - 66) / 34) ** 2));
 const top = (x) => x < 0 ? lerp(6, 3.2, ss(-930, -520, x)) : 0;
+/* the cliff's crest stands 1.8 m over the plateau behind it and falls back to it by 50 m inland, so no seam feels it */
+const crest = (x, y, d) => 1.8 * cliffAt(x) * (1 - ss(20, 50, d)) * (1 - ss(203, 216, y));
 function ashore(x, y, d) {
-  if (x < 0) { const c = cliffAt(x), foot = 9 + 5 * Math.exp(-(((x + 708) / 26) ** 2)) + (soft(x / 13, 3, 11) - .5) * 4 * c, w = lerp(24, 1.1, ss(0, .7, c)), bz = lerp(1.7, 1.45, c), T = top(x) + (soft(x / 60, y / 50, 12) - .5) * .5 * ss(20, 60, d); return d < foot ? bz * (d / foot) ** 1.05 : lerp(bz, T, ss(foot, foot + w, d)); }
+  if (x < 0) { const c = cliffAt(x), foot = 9 + 5 * Math.exp(-(((x + 708) / 26) ** 2)) + (soft(x / 13, 3, 11) - .5) * 4 * c, w = lerp(24, 1.1, ss(0, .7, c)), bz = lerp(1.7, 1.45, c), T = top(x) + crest(x, y, d) + (soft(x / 60, y / 50, 12) - .5) * .5 * ss(20, 60, d); return d < foot ? bz * (d / foot) ** 1.05 : lerp(bz, T, ss(foot, foot + w, d)); }
   const b = ss(L.BEACH[0] - 26, L.BEACH[0] + 8, x) * (1 - ss(L.BEACH[1] - 8, L.BEACH[1] + 26, x)) * ss(90, 60, y), foot = lerp(6, 17, b), T = 2.3 + Math.min(2, d * .016) + (soft(x / 46, y / 40, 13) - .5) * .5 * ss(16, 50, d), hook = inside(L.HOOK, x, y);
   if (hook) return Math.min(2.5, .16 * d) + (soft(x / 7, y / 6, 14) - .5) * .3 * ss(3, 9, d);
   return d < foot ? 1.45 * (d / foot) : lerp(1.45, T, ss(foot, foot + lerp(8, 11, b), d)); }
@@ -47,7 +49,7 @@ for (let r = 0; r < CH; r++) { const y = yOf(r); for (let c = 0; c < CW; c++) { 
 for (const [S, dd, w] of [[L.ROAD.line, dRoad, 3.4], [L.LANE.line, dLane, 2.4]]) { const raw = []; const len = L.lengthOf(S); for (let s = 0; s <= len; s += 2) { const p = L.along(S, s), c = clamp(Math.round((p.x + 950) * 2 - .5), 0, CW - 1), r = clamp(Math.round((219 - p.y) * 2 - .5), 0, CH - 1); raw.push(h[r * CW + c]); } const sm = raw.map((_, i) => { let a = 0, n = 0; for (let k = -9; k <= 9; k++) if (raw[i + k] !== undefined) { a += raw[i + k]; n++; } return a / n; });
   for (let r = 0; r < CH; r++) for (let c = 0; c < CW; c++) { const q = r * CW + c; if (dd[q] < w + 6) { const n = near(S, xOf(c), yOf(r)), z = sm[Math.min(sm.length - 1, Math.round(n.s / 2))]; if (sd[q] > 0) h[q] = lerp(z, h[q], ss(w, w + 6, dd[q])); } } }
 /* the steps' cutting up the red cliff from the landing */
-for (let r = 0; r < CH; r++) for (let c = 0; c < CW; c++) { const x = xOf(c), y = yOf(r); if (Math.abs(x + 700) < 1.6 && y > 169 && y < 186) { const q = r * CW + c; h[q] = Math.min(h[q], lerp(1.45, top(-700), clamp((y - 171) / 12, 0, 1))); } }
+for (let r = 0; r < CH; r++) for (let c = 0; c < CW; c++) { const x = xOf(c), y = yOf(r); if (Math.abs(x + 700) < 1.6 && y > 169 && y < 186) { const q = r * CW + c; h[q] = Math.min(h[q], lerp(1.45, top(-700) + 1.8, clamp((y - 171) / 12, 0, 1))); } }
 /* the seams. West: Cumberland's last column, eased out over 45 m; Nine Mile Creek's flat -6 likewise. South: St Peters' and the East Water's -4, which wins the corner */
 const west = () => { for (let r = 0; r < CH; r++) { const y = yOf(r), want = y > 1 ? cumCol(y) : -6, q0 = r * CW, d0 = want - h[q0]; if (y > -209) for (let c = 0; c < 100; c++) h[q0 + c] += d0 * (1 - ss(0, 90, c)); } }; west();
 for (let c = 0; c < CW; c++) { const q0 = (CH - 1) * CW + c, d0 = -4 - h[q0]; for (let k = 0; k < 40; k++) h[q0 - k * CW] += d0 * (1 - ss(0, 36, k)); }
