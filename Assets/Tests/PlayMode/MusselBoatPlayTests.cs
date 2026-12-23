@@ -143,6 +143,11 @@ namespace HiddenHarbours.Tests.PlayMode
             var boat = picker.GetComponent<BoatController>();
             var hull = Hull("MusselBoat");
             Vector2 sea = NewHullsPlatePlayTests.FindSea(boat.transform.position, 3f, out _);
+            // The St Peters starter dory was placed against the high pier's
+            // picture datum. FindSea returns a plan point at mean sea level.
+            var ride = boat.GetComponent<HullTideRide>();
+            Debug.Log($"[mussel] {sea} pier datum {ride.BakedWaterlineElevation} rise {ride.ScreenRiseNow()}");
+            ride.Configure(0f);
             boat.transform.position = sea;
             Physics2D.SyncTransforms();
             picker.Show(hull);
@@ -171,6 +176,15 @@ namespace HiddenHarbours.Tests.PlayMode
             var rider = player.GetComponent<DeckRiderVisual>();
             var presence = boat.GetComponent<IHullPresence>();
             var camera = _stage.Camera;
+            Assert.IsTrue(presenter.DrawsInsteadOfSprite, presenter.NotDrawingReason);
+            // The room faces carry their depth shift in UV0.z. UV1.y marks
+            // those faces. Compare the pilot to the actual bake at each heading.
+            var mesh = hull.Visual.HullMesh.Mesh;
+            var attrs = new List<Vector4>();
+            var tags = new List<Vector3>();
+            mesh.GetUVs(0, attrs);
+            mesh.GetUVs(1, tags);
+            float roomShift = attrs.Where((_, i) => tags[i].y > .5f).Min(a => a.z);
             follow.enabled = false;
             foreach (int angle in new[] { 0, 45, 315, 270 })
             {
@@ -183,6 +197,11 @@ namespace HiddenHarbours.Tests.PlayMode
                 Time.timeScale = 0;
                 for (int i = 0; i < 3; i++) yield return null;
                 _stage.SavePlate($"wheelhouse-{angle:000}.png", _stage.Capture());
+                Assert.AreEqual(hull.Visual.SeatedHelmState, presenter.DrawnStateKey);
+                Assert.AreEqual(hull.Visual.SeatedHelmFloorOrigin, rider.DeckStandRigLocal);
+                var root = presenter.PresentationRoot;
+                Vector3 stand = root.parent.TransformPoint(presenter.DrawnFigureLocalMetres);
+                Assert.That(stand.z - root.position.z, Is.EqualTo(roomShift).Within(.001f), "Pilot behind room");
                 Debug.Log($"[mussel] helm {angle} at {rider.DeckStandRigLocal} state {presenter.DrawnStateKey} mesh {presenter.DrawsInsteadOfSprite} reason {presenter.NotDrawingReason} mode {sw.Mode}");
             }
             follow.enabled = true;

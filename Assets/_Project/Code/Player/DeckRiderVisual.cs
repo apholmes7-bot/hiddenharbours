@@ -789,6 +789,21 @@ namespace HiddenHarbours.Player
 
         public string SeatedHelmStateKey => TrySeatedHelm(out string state, out _) ? state : null;
 
+        // HullWalkRigExtractor moves the room's faces forward in depth by the diagonal
+        // of the shell bounds. On a hull enclosing the whole room, the mesh has those
+        // same bounds. Keep this independent of the stand point used for interaction.
+        internal float HelmRoomDepth
+        {
+            get
+            {
+                if (_carried || _mode != ControlMode.Aboard || _boat == null || _boat.Hull == null) return 0f;
+                var visual = _boat.Hull.Visual;
+                if (visual == null || !visual.HelmUsesRoomDepth || visual.HullMesh == null) return 0f;
+                var mesh = visual.HullMesh.Mesh;
+                return mesh != null ? mesh.bounds.size.magnitude : 0f;
+            }
+        }
+
         /// <summary>Present the character for the current mode. Idempotent and cheap — safe to call from
         /// the mode switch and from every LateUpdate.</summary>
         private void Apply()

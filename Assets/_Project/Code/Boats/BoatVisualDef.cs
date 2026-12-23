@@ -337,6 +337,10 @@ namespace HiddenHarbours.Boats
                  "This is not the cushion point and does not replace the standing helm anchor.")]
         public Vector3 SeatedHelmFloorOrigin;
 
+        [Tooltip("The helm stands in an enclosed room baked forward by the shell diagonal. " +
+                 "Draw the pilot in that depth plane only while the cutaway is open.")]
+        public bool HelmUsesRoomDepth;
+
         [Header("Interior (ADR 0038 — the cabin, if she has been measured)")]
         [Tooltip("This hull's imported BoatInteriorDef, or none. Wired here for the same reason " +
                  "HullMesh is: the hull poses her and Art draws her, so the LINK belongs on the asset " +

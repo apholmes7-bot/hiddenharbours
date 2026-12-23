@@ -173,8 +173,9 @@ MonoBehaviour:
   MotorMountLocalMeters: {x: 0, y: -3.53, z: 0.72}
   PilotStance: 0
   OarsPilotDeckBearingDegrees: 180
-  SeatedHelmState: 
-  SeatedHelmFloorOrigin: {x: 0, y: 0, z: 0}
+  SeatedHelmState: drive_helm_express_cruiser
+  SeatedHelmFloorOrigin: {x: 0.55, y: 1.64, z: 0.8}
+  HelmUsesRoomDepth: 1
   Interior: {fileID: 11400000, guid: 43f220e66f4d05a489adafc6e9961c68, type: 2}
   CabinLightSwitches:
   - Id: helm
