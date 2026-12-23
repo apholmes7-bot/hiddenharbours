@@ -88,7 +88,7 @@
     // step from that stride into hold's stance in the turn's out windows (`steps.out`), one foot off the ground at a time.
     // A facing in carry.facings replaces those keys of `facings` below for carryStow_<F> only (the hand starts lower and
     // further back than at the end of the landing, so its path can need another swing-out point).
-    carry: { from: 'walkCarry', frame: 0, facings: { NE: { out: { deg: -134, r_m: 0.50, z_m: 0.98 } } } },
+    carry: { from: 'walkCarry', frame: 0, facings: { NE: { out: { deg: -138, r_m: 0.53, z_m: 1.00 } }, N: { out: { deg: -120, r_m: 0.44, z_m: 0.98 } } } },
     steps: { out: [[1, 3], [2, 4]], back: [[8, 10], [9, 11]], lift_m: 0.05 },   // [leading foot, other foot] windows, frames
     body: [[0, 0], [3, 0.55], [END, 1]],                   // land f11 -> hold f0 for the trunk and the stance
     twist: { keys: [[0, 0], [1.5, 0.4], [4, 1], [7, 1], [10, 0.2], [END, 0]], pelvis: 0.35, spine: 0.35, chest: 0.30 },

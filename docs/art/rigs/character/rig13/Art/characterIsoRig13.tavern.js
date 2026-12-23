@@ -269,8 +269,11 @@
     L.blendIntent(I, J1, sm(st));
     const pR = W.toeOff * sm((0.5 / W.beta - 0.6) / 0.4) * seg(st, 0.35, 1);
     I.legs.R = { p: footPivot([R0.p[0], R0.p[1] - travel, K.D.ankle], pR, K.D.ankle, K.D.footK), yaw: lerp(R0.yaw, W.toeOut, sm(st)), pitch: pR };
+    const pE = W.toeOff * sm((0.5 / W.beta - 0.6) / 0.4), endR = footPivot([R0.p[0], yR1, K.D.ankle], pE, K.D.ankle, K.D.footK), endL = footPivot([-W.width * k.f, Dst / 2, K.D.ankle], -W.strike, K.D.ankle, K.D.footK);
     const a = sm(clamp01((st - 0.10) / 0.90)), pL = -W.strike * seg(st, 0.55, 1), w = W.width * k.f;
     I.legs.L = { p: footPivot([lerp(L0.p[0], -w, a), lerp(L0.p[1], Dst / 2, a), K.D.ankle + W.lift * k.l * Math.sin(Math.PI * a)], pL, K.D.ankle, K.D.footK), yaw: lerp(L0.yaw, -W.toeOut, a), pitch: pL };
+    /* 13.0: the last of the step settles onto the walk's own frame 0 to the millimetre (its feet are set a hair off the straight line) */
+    { const q = sm(clamp01((st - 0.55) / 0.45)); for (const f of ['L', 'R']) { const E = J1.legs[f], X = I.legs[f], c = [E.p[0] - (f === 'L' ? endL : endR)[0], E.p[1] - (f === 'L' ? endL : endR)[1], E.p[2] - (f === 'L' ? endL : endR)[2]]; X.p = [X.p[0] + c[0] * q, X.p[1] + c[1] * q, X.p[2] + c[2] * q]; } }
     I.plant = { L: a <= 0 || st >= 1, R: true };
     /* the door is fixed in the room: in the figure frame it comes back by the travel */
     const back = [0, -travel, 0];

@@ -510,7 +510,9 @@
         I.tool = null;
         for (const k of ['pelvis', 'spine', 'chest', 'neck', 'head', 'legs', 'arms', 'face', 'plant']) I[k] = J[k];
         if (spec.travel != null) I.pins.travel = { forward: spec.travel * t, perLoop: spec.travel };
-        I.meta = Object.assign({}, I.meta, { keyed: spec.name, t }); if (spec.rise != null) I.pins.climb = { rise: +(spec.rise * t).toFixed(4), perLoop: spec.rise };
+        I.meta = Object.assign({}, I.meta, { keyed: spec.name, t });
+        /* 13.0 the speed the feet are set down at on THIS body. `travel` is one number for everyone; a clip that walks on the walk's own legs strides as far as the body does */
+        if (spec.travel != null) { const own = Object.keys(spec.tracks).some((q) => /^legs\..\.p$/.test(q)), v = own ? spec.travel / (spec.frames * spec.ms / 1000) : C.intentOf('walk', 0, K.B, {}).I.meta.speed; I.meta.speed = v; I.pins.travel.speed_mps = v; } if (spec.rise != null) I.pins.climb = { rise: +(spec.rise * t).toFixed(4), perLoop: spec.rise };
       };
     }
     function build(spec, t, K) {
@@ -525,6 +527,8 @@
           else if (parts[0] === 'legs') { const Lg = J.legs[parts[1]]; if (parts[2] === 'p') Lg.p = mode === 'set' ? v.slice() : vadd(Lg.p, v); else Lg[parts[2]] = mode === 'set' ? v : ((Lg[parts[2]] == null && parts[2] === 'splay' ? 0.10 : Lg[parts[2]]) || 0) + v; }
           else if (parts[0] === 'arms') { const A = J.arms[parts[1]]; if (parts[2] === 'c') A.c = mode === 'set' ? v.slice() : vadd(A.c, v); else if (parts[2] === 'el') A.el = mode === 'set' ? v.slice() : vadd(A.el || [0, -1, 0], v); else if (parts[2] === 'w') A.w = v.slice(); else A.k = v; } }
         for (const s of ['L', 'R']) { const A = J.arms[s]; if (A.w && A.k == null) A.k = 1; if (!A.w) delete A.k; }
+        /* 13.0 a foot set by hand was set at the Fisher's ankle (0.075 m), so a smaller foot hung a centimetre off the floor: it stands at its own ankle now. A rung stays a rung */
+        if (spec.rise == null) for (const s of ['L', 'R']) { const T = (spec.tracks || {})['legs.' + s + '.p']; if (T && T.mode === 'set') J.legs[s].p = [J.legs[s].p[0], J.legs[s].p[1], J.legs[s].p[2] + K.D.ankle - 0.075]; }
         const air = spec.air || {}; J.plant = { L: J.plant.L, R: J.plant.R }; for (const s of ['L', 'R']) if (air[s]) J.plant[s] = !air[s].some((iv) => t > iv[0] + 1e-9 && t < iv[1] - 1e-9);
         if (spec.face && spec.face.length) { let f = null; for (const k of spec.face) if (t >= k[0] - 1e-9) f = k[1]; if (f) J.face = Object.assign({}, J.face, f); }
         return J;

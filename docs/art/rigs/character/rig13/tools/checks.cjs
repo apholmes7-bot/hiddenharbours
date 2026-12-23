@@ -2,7 +2,7 @@
    broken in the one way it is there to catch; `node tools/check.cjs --prove` runs every check both ways and wants a pass, then a fail. */
 'use strict';
 const path = require('path');
-const WALKS = ['walk', 'walkSlow', 'walkStooped', 'walkCarry', 'twoHandWalk', 'displayCarryWalk', 'run'];
+const WALKS = ['walk', 'walkSlow', 'walkStooped', 'walkCarry', 'twoHandWalk', 'displayCarryWalk', 'carryCrateWalk', 'carryBucketWalk', 'carryParcelWalk', 'run'];
 const LEG = /^(thigh|shin|boot|foot)_/;
 const out = [];
 const add = (id, title, run) => out.push({ id, title, run });
