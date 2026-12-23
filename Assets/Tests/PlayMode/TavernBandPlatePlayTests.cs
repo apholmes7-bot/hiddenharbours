@@ -218,11 +218,11 @@ namespace HiddenHarbours.Tests.PlayMode
                     Hide(v.transform);
                 double noon = 1.5 * perDay;
                 Vector2 kitchen = ground + new Vector2(4.1f, 1.12f);
-                Vector2 platform = ground + new Vector2(-2.75f, 2.5f);
+                Vector2 platform = ground + new Vector2(-2.75f, 2.85f);
                 try
                 {
                     yield return Still(clock, output, "room-noon", ground, noon, report);
-                    yield return Lens(0.36f);
+                    yield return Lens(0.405f);
                     yield return Still(clock, output, "stage-noon", platform, noon, report);
                     yield return Lens(0.56f);
                 yield return Still(clock, output, "kitchen-noon", kitchen, noon, report);
@@ -232,7 +232,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return Still(clock, output, "kitchen-cook", ground + new Vector2(4f, 2.9f), (1d + StoveHour / 24d) * perDay, report);
                 yield return Lens(1f);
                 yield return Still(clock, output, "01-taproom-night", ground, downbeat, report);
-                yield return Lens(0.36f);
+                yield return Lens(0.405f);
                 yield return Still(clock, output, "stage-night", platform, downbeat, report);
                 yield return Lens(0.56f);
                 yield return Still(clock, output, "kitchen-night", kitchen, downbeat, report);
