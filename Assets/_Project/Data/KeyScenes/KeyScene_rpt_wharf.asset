@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_wharf
   DisplayName: the trawler wharf
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48878 bytes, sha256 0c620778c5a0e44208eca048979ad697a1561356da0785ce270b00c6b25e5ec8, scene keyscene.rpt_wharf
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 50368 bytes, sha256 4930269575dff6034cca8ecc82bba54ff083fb758d855397fd70ca2b749ef7e2, scene keyscene.rpt_wharf
   Placed: 0
   Pieces:
   - Id: crib.rpt_head
@@ -857,8 +857,8 @@ MonoBehaviour:
   - Id: prop.rpt_head_totes_1
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: toteStack
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: toteTower
     State: 
     At: {x: -62.252, y: -110.739}
     Z: 3.4
@@ -878,19 +878,23 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 1
     - Key: rpt.uv
       Value: '[27,-12]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.sizeM
+      Value: '[0.85,0.55,1.3]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s toteStack, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 3.4
   - Id: prop.rpt_head_totes_2
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: toteStack
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: toteTower
     State: 
     At: {x: -64.748, y: -112.247}
     Z: 3.4
@@ -910,19 +914,23 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 2
     - Key: rpt.uv
       Value: '[25.5,-14.5]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.sizeM
+      Value: '[0.85,0.55,1.3]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s toteStack, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 3.4
   - Id: prop.rpt_head_totes_3
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: toteStack
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: toteTower
     State: 
     At: {x: -63.682, y: -114.508}
     Z: 3.4
@@ -942,12 +950,16 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 3
     - Key: rpt.uv
       Value: '[27.5,-16]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.sizeM
+      Value: '[0.85,0.55,1.3]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s toteStack, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 3.4
   - Id: prop.rpt_head_fish_boxes
@@ -985,8 +997,8 @@ MonoBehaviour:
   - Id: prop.rpt_head_trawl_doors
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: trawlDoor
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: oneDoor
     State: 
     At: {x: -71.376, y: -118.355}
     Z: 3.4
@@ -1006,19 +1018,23 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 1
     - Key: rpt.uv
       Value: '[22.5,-23]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.sizeM
+      Value: '[1.8,0.6,1.1]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s trawlDoor, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 3.4
   - Id: prop.rpt_head_net_pile
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: netPile
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: netHeap
     State: 
     At: {x: -58.275, y: -93.609}
     Z: 3.4
@@ -1038,12 +1054,16 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 1
     - Key: rpt.uv
       Value: '[22.5,5]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.sizeM
+      Value: '[2.3,1.4,0.6]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s netPile, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 3.4
   - Id: prop.rpt_fuel_bowser

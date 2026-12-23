@@ -223,7 +223,7 @@ rulings do not answer are still open.
 ## 6b. The second pass
 
 60 rows were added, each with the option `rpt.pass` = 2 and each unplaced: 18 on the wharf, 16 at the works, 5 at the landing, 7 round the wreck, 12 on the
-road in, 2 on the point. Three first-pass rows then changed their kit and piece, not their place: the two net racks and the office bench, which are now drawn here. No other first-pass row changed. `clear.cjs` checks that no new piece stands in a road, a drive, a door, the forklift's lane, a ladder's
+road in, 2 on the point. Twelve first-pass rows then changed their kit and piece, not their place: the net racks, office bench, net piles, net reel, tote stacks and trawl doors, which are now drawn here. No other first-pass row changed. `clear.cjs` checks that no new piece stands in a road, a drive, a door, the forklift's lane, a ladder's
 head, the turning circle, the berth's edge or on the trap yard pad; `maps.cjs` draws `maps/`, one plan a scene with its list. The deck runs' tiles now take one of four
 pictures each (the kit's table, not the record).
 

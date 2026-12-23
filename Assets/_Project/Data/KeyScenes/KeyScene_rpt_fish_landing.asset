@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_fish_landing
   DisplayName: the fish landing
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48878 bytes, sha256 0c620778c5a0e44208eca048979ad697a1561356da0785ce270b00c6b25e5ec8, scene keyscene.rpt_fish_landing
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 50368 bytes, sha256 4930269575dff6034cca8ecc82bba54ff083fb758d855397fd70ca2b749ef7e2, scene keyscene.rpt_fish_landing
   Placed: 0
   Pieces:
   - Id: structure.rpt_truck_dock
@@ -219,8 +219,8 @@ MonoBehaviour:
   - Id: prop.rpt_landing_totes
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: toteStack
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: toteTower
     State: 
     At: {x: -114.841, y: -84.51}
     Z: 4
@@ -240,12 +240,16 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 4
     - Key: rpt.uv
       Value: '[-31.749,-13.425]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.sizeM
+      Value: '[0.85,0.55,1.3]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s toteStack, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 4
   - Id: prop.rpt_landing_scale

@@ -77,6 +77,15 @@ Layers: `raised` sorts with people; `ground` lies under them; `deckFlat` lies on
 | RptHarbour_mendRack_1 | 88 x 64 | 44, 53 | blocks [-1.3, 1.3, -0.5, 0.5] | raised | -0.5 |
 | RptHarbour_mendRack_2 | 88 x 63 | 44, 53 | blocks [-1.3, 1.3, -0.5, 0.5] | raised | -0.5 |
 | RptHarbour_officeBench | 62 x 31 | 31, 26 | blocks [-0.9, 0.9, -0.25, 0.25] | raised | -0.25 |
+| RptHarbour_netHeap_1 | 69 x 34 | 34, 20 | blocks [-1.05, 1.05, -0.6, 0.6] | raised | -0.6 |
+| RptHarbour_netHeap_2 | 73 x 33 | 38, 19 | blocks [-1.05, 1.05, -0.6, 0.6] | raised | -0.6 |
+| RptHarbour_oneDoor_1 | 60 x 42 | 30, 34 | blocks [-0.9, 0.9, -0.12, 0.45] | raised | -0.12 |
+| RptHarbour_oneDoor_2 | 60 x 42 | 30, 34 | blocks [-0.9, 0.9, -0.12, 0.45] | raised | -0.12 |
+| RptHarbour_toteTower_1 | 29 x 42 | 15, 36 | blocks [-0.42, 0.42, -0.28, 0.28] | raised | -0.28 |
+| RptHarbour_toteTower_2 | 28 x 41 | 13, 36 | blocks [-0.42, 0.42, -0.28, 0.28] | raised | -0.28 |
+| RptHarbour_toteTower_3 | 29 x 44 | 14, 38 | blocks [-0.42, 0.42, -0.28, 0.28] | raised | -0.28 |
+| RptHarbour_toteTower_4 | 28 x 42 | 14, 36 | blocks [-0.42, 0.42, -0.28, 0.28] | raised | -0.28 |
+| RptHarbour_windReel | 67 x 54 | 36, 43 | blocks [-1, 1, -0.5, 0.5] | raised | -0.5 |
 | RptHarbour_yardBoat | 175 x 78 | 88, 53 | blocks [-2.8, 2.8, -1, 1] | raised | -1 |
 | RptHarbour_yardCribbing | 96 x 66 | 47, 48 | blocks [-1.6, 1.6, -0.85, 0.85] | raised | -0.85 |
 | RptHarbour_yardMud | 149 x 56 | 75, 28 | none | ground | -1.34 |
@@ -105,8 +114,9 @@ are as before; the manifest (`rptHarbour.today.json`, each run row's `tiles[].sp
 `_d` has a short length of plank gone with the dark below: paint only, walk on it as on the rest. The face pictures `_d` / `_e` / the end's `_c`
 carry the ladder recesses.
 
-**The mending racks and the office bench** (`prop.rpt_net_rack_1`, `_2`, `prop.rpt_office_bench`) used the shared wharf dressing's `netFrame` and `bench`. They now have
-this kit's own pictures, at the same places, size and ground point. The shared sheets are untouched, because St Peters and Nine Mile Creek use them too.
+**The shared wharf dressing.** Twelve rows used pictures from the shared wharf dressing: the two net racks, the office bench, both net piles, the net reel, the four tote stacks and both
+trawl doors. They now have this kit's own (`mendRack`, `officeBench`, `netHeap`, `windReel`, `toteTower`, `oneDoor`), at the same places, size and ground point. The shared sheets are
+untouched, because St Peters and Nine Mile Creek use them too.
 
 **The sand drift** (`wreckDrift`) is one picture 35 m long. It blocks nothing and sorts in front of the wreck: it covers the edge where her bottom meets the
 beach, and she blocks what is behind them.
@@ -151,13 +161,13 @@ the size of the day picture. That folder is outside this kit's reach: copy them 
 
 ## 7. Memory
 
-Four bytes a pixel, night pictures counted: 9.64 MB before, 12.37 MB after. Wharf and works 4.51 to 6.34, landing 0.17 to 0.18, shore 0.02 to 0.63, road
+Four bytes a pixel, night pictures counted: 9.64 MB before, 12.44 MB after. Wharf and works 4.51 to 6.41, landing 0.17 to 0.18, shore 0.02 to 0.63, road
 3.87 to 4.11, point 1.07 to 1.11. The snow masks, one byte a pixel, add about 1.1 MB when loaded.
 
 ## 8. Still a stand-in
 
 - The ground, water, cast shadows and lamp pools in the review scenes are made up for the sheets. The painted ground, coast and plants are other sessions'.
-- The ladders, lamp poles, totes, net piles, net reel and the fuel pump are other kits' pieces and keep their old finish.
+- The ladders, lamp poles, fish crate, pallets, wood stacks, scale and the fuel pump are other kits' pieces and keep their old finish.
 - The forklift and the truck have no picture; their places and lanes are kept clear.
 - Snow lies on the buildings only. The deck and gear in the snow sheet wear it for the picture.
 - The finish library `lib/rptFinish.js` is this kit's own, because the shared `cmb-finish` did not exist when it was drawn. Same kinds, so it can be swapped.

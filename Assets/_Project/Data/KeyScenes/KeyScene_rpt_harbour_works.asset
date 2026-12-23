@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_harbour_works
   DisplayName: the harbour works
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48878 bytes, sha256 0c620778c5a0e44208eca048979ad697a1561356da0785ce270b00c6b25e5ec8, scene keyscene.rpt_harbour_works
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 50368 bytes, sha256 4930269575dff6034cca8ecc82bba54ff083fb758d855397fd70ca2b749ef7e2, scene keyscene.rpt_harbour_works
   Placed: 0
   Pieces:
   - Id: shed.rpt_store
@@ -195,8 +195,8 @@ MonoBehaviour:
   - Id: prop.rpt_yard_net_pile
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: netPile
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: netHeap
     State: 
     At: {x: -120.219, y: -64.209}
     Z: 5.018
@@ -216,19 +216,23 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 2
     - Key: rpt.uv
       Value: '[-46,2]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.sizeM
+      Value: '[2.3,1.4,0.6]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s netPile, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 5.018
   - Id: prop.rpt_yard_trawl_doors
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: trawlDoor
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: oneDoor
     State: 
     At: {x: -117.23, y: -60.7}
     Z: 5.012
@@ -248,19 +252,23 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 2
     - Key: rpt.uv
       Value: '[-45,6.5]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.sizeM
+      Value: '[1.8,0.6,1.1]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s trawlDoor, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 5.012
   - Id: prop.rpt_net_reel
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: netReel
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: windReel
     State: 
     At: {x: -129.889, y: -76.062}
     Z: 5.058
@@ -282,10 +290,12 @@ MonoBehaviour:
     Options:
     - Key: rpt.uv
       Value: '[-49,-13]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.sizeM
+      Value: '[2.2,1,1.55]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s netReel, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 5.058
   - Id: prop.rpt_wire_reel_1
