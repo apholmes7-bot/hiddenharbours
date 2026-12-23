@@ -93,6 +93,8 @@ namespace HiddenHarbours.Tools.RigBaking
         /// </summary>
         public readonly RigHullExtraction Extraction;
         public readonly bool AllowSearchlight;
+        /// <summary>The walk gives the actual roof lamp and cabin positions. The rig draws the lamp body.</summary>
+        public readonly bool HasRigLamps;
 
         public bool FlipsToMesh => OverlayBlockedReason == null;
 
@@ -103,10 +105,11 @@ namespace HiddenHarbours.Tools.RigBaking
         public FleetHull(string key, string scriptPath, string globalName, string meshAssetPath,
                          string meshId, string[] visualAssetPaths, string[] visualIds,
                          bool hasBakedSheet, string label, string overlayBlockedReason = null,
-                         RigHullExtraction extraction = null, bool allowSearchlight = true)
+                         RigHullExtraction extraction = null, bool allowSearchlight = true, bool hasRigLamps = false)
         {
             Extraction = extraction;
             AllowSearchlight = allowSearchlight;
+            HasRigLamps = hasRigLamps;
             Key = key;
             ScriptPath = scriptPath;
             GlobalName = globalName;
@@ -518,7 +521,8 @@ namespace HiddenHarbours.Tools.RigBaking
             new FleetHull("lobsterCarrier", "docs/art/rigs/lobsterCarrierIsoRig.js", "LobsterCarrierIso",
                 "Assets/_Project/Data/Boats/HullMeshes/LobsterCarrierIsoHullMesh.asset", "hullmesh.lobster_carrier_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/LobsterCarrierIso.asset" }, new[] { "visual.lobster_carrier_iso" },
-                false, "Lobster carrier", extraction: new RigHullExtraction { HullScope = "byId('lobster_carrier')" }),
+                false, "Lobster carrier", extraction: new RigHullExtraction { HullScope = "byId('lobster_carrier')" },
+                hasRigLamps: true),
             new FleetHull("musselBoat", "docs/art/rigs/musselBoatIsoRig.js", "MusselBoatIso",
                 "Assets/_Project/Data/Boats/HullMeshes/MusselBoatIsoHullMesh.asset", "hullmesh.mussel_boat_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/MusselBoatIso.asset" }, new[] { "visual.mussel_boat_iso" },

@@ -815,8 +815,65 @@ MonoBehaviour:
   WatertightDeckHeightMeters: 1.25
   WatertightHalfBeamMeters: 2.82
   WakeSternOffsetMeters: 6.85
-  Lamps: []
-  Panes: []
+  Lamps:
+  - Kind: 0
+    RigLocalMetres: {x: -1.72, y: 1.6, z: 3.73}
+    IntensityScale: 1
+  - Kind: 1
+    RigLocalMetres: {x: 1.72, y: 1.6, z: 3.73}
+    IntensityScale: 1
+  - Kind: 2
+    RigLocalMetres: {x: 3.7317075e-17, y: -0.1, z: 3.68}
+    IntensityScale: 1
+  - Kind: 3
+    RigLocalMetres: {x: -1.4376895e-16, y: 0.68, z: 6.21}
+    IntensityScale: 1
+  - Kind: 4
+    RigLocalMetres: {x: 0, y: 1.4, z: 3.44}
+    IntensityScale: 1
+  - Kind: 6
+    RigLocalMetres: {x: -1.4376895e-16, y: 0.68, z: 6.21}
+    IntensityScale: 1
+  - Kind: 5
+    RigLocalMetres: {x: 0.95, y: 2.45, z: 4.01}
+    IntensityScale: 1
+  Panes:
+  - Wall: 0
+    CentreMetres: {x: -1.075, y: 2.738261, z: 2.8000002}
+    HalfAcrossMetres: {x: 0.47499996, y: 0, z: 0}
+    HalfUpMetres: {x: 0, y: -0.04173913, z: 0.39999998}
+  - Wall: 0
+    CentreMetres: {x: 0, y: 2.738261, z: 2.8000002}
+    HalfAcrossMetres: {x: 0.45, y: 0, z: 0}
+    HalfUpMetres: {x: 0, y: -0.04173913, z: 0.39999998}
+  - Wall: 0
+    CentreMetres: {x: 1.075, y: 2.738261, z: 2.8000002}
+    HalfAcrossMetres: {x: 0.47499996, y: 0, z: 0}
+    HalfUpMetres: {x: 0, y: -0.04173913, z: 0.39999998}
+  - Wall: 2
+    CentreMetres: {x: 1.7, y: 0.85, z: 2.8000002}
+    HalfAcrossMetres: {x: 0, y: -0.35000002, z: 0}
+    HalfUpMetres: {x: 0, y: 0, z: 0.39999998}
+  - Wall: 1
+    CentreMetres: {x: -1.7, y: 0.85, z: 2.8000002}
+    HalfAcrossMetres: {x: 0, y: 0.35000002, z: 0}
+    HalfUpMetres: {x: 0, y: 0, z: 0.39999998}
+  - Wall: 2
+    CentreMetres: {x: 1.7, y: 1.75, z: 2.8000002}
+    HalfAcrossMetres: {x: 0, y: -0.34999996, z: 0}
+    HalfUpMetres: {x: 0, y: 0, z: 0.39999998}
+  - Wall: 1
+    CentreMetres: {x: -1.7, y: 1.75, z: 2.8000002}
+    HalfAcrossMetres: {x: 0, y: 0.34999996, z: 0}
+    HalfUpMetres: {x: 0, y: 0, z: 0.39999998}
+  - Wall: 3
+    CentreMetres: {x: -0.95, y: 0.2, z: 2.8000002}
+    HalfAcrossMetres: {x: -0.55, y: 0, z: 0}
+    HalfUpMetres: {x: 0, y: 0, z: 0.39999998}
+  - Wall: 3
+    CentreMetres: {x: 1.2, y: 0.2, z: 2.8000002}
+    HalfAcrossMetres: {x: -0.3, y: 0, z: 0}
+    HalfUpMetres: {x: 0, y: 0, z: 0.39999998}
 --- !u!43 &2514076701829670176
 Mesh:
   m_ObjectHideFlags: 0
