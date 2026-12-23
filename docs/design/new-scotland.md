@@ -13,7 +13,8 @@ sandstone, fields and shallow bays. The camera, the scale, the people and the li
 ## Where it lies
 
 **South-east of the home region, across a large ocean strait** (the director, 2026-12-23). Home lies far to the north-west and is out of
-sight: no shore of home is drawn, and from the hill you see open ocean. The crossing is a voyage of its own and is nobody's job yet.
+sight: no shore of home is drawn, and from the hill you see open ocean. The crossing is a voyage of its own, over open water with a buoyed ship lane, and is drawn elsewhere.
+**The first thing a sailor sees of New Scotland is its light**: alone, before the town.
 This region stops at its west edge, which is open ocean 20 m deep along its whole length, so a later strait can meet it anywhere.
 
 | Edge | What | Door |
@@ -22,7 +23,7 @@ This region stops at its west edge, which is open ocean 20 m deep along its whol
 | North | strait to x -358, then the headland and spruce wood | closed |
 | South | strait to about x 170, then a low spruce point | closed |
 | East | land; the road leaves at (480, 70), +6.0 | a road on foot only, **shut**, a barrier across; arrival (466, 70) |
-| The ferry | the way in | foot arrival `ferry` at (-46, 47), where the foot way comes ashore on the bridge's north side |
+| The ferry | the way in | foot arrival `ferry` at (-46, 33), where the foot way comes ashore on the bridge's south side |
 
 The frame is 960 x 560 m with its own centre at (0, 0). 55 % of it is water.
 
@@ -31,7 +32,7 @@ The frame is 960 x 560 m with its own centre at (0, 0). 55 % of it is water.
 - **By ship.** A straight run in on two leading lights, along y -90, 70 m wide, green cans to port and red nuns to starboard. The **ledges**
   lie south of it: awash at half tide, hidden at high. A turning circle of 220 m lies before the quay.
 - **By ferry.** She follows the same run, rounds the breakwater's head in two bends of 100 m, climbs 130 m north and lies east and west,
-  her bow to the shore. She has at least 10.2 m under the lowest datum the whole way, and 10 m clear on each side until her pocket.
+  her stern to the shore: she does not turn. There are two sisters, one leaving each shore every morning; one of them sleeps here every night. She has at least 10.2 m under the lowest datum the whole way, and 10 m clear on each side until her pocket.
 - **Tide** as everywhere: 2.2 m up and down. The quay and landing stand at +3.4. The bridge is never steeper than 1 in 8.
 
 ## The places
@@ -42,7 +43,7 @@ The frame is 960 x 560 m with its own centre at (0, 0). 55 % of it is water.
 | Whale look-out | rail at (-357, 160) | deep water comes close in under the west cliff |
 | Breakwater | (-352, 88) to (-345, -18), crest +4.5 | shelters cove and ferry; its walk is closed in a blow |
 | Fishing cove | x -290 to -215, y 72 to 142 | a timber wharf, two crews, the four oldest houses |
-| Ferry landing | x -60 to 80, y 5 to 95 | six lanes for cars, one for trucks, waiting room, booth, drop-off; a knob of bedrock is left standing in it |
+| Ferry landing | x -60 to 80, y 5 to 95 | six lanes for cars, one for trucks, waiting room, booth, drop-off, laid out by the kit both shores share; a knob of bedrock is left standing in it. Vehicles keep right on the ramp and in the lanes too |
 | Shore road | y 100, cove to quay, then east | lorries both ways, on the right |
 | Main Street | x 40, y 100 to 226, 1 in 10 | shops below, terraces at +9 and +14, meeting house at +16 |
 | Cargo quay | face on y 0, x 90 to 315 | a 110 m and a 90 m ship together; two cranes, three sheds, a cold store |

@@ -19,8 +19,10 @@ checked in Node and Python on a machine without Unity. Nothing under `Assets/` o
 | A ground reader for the wider range | heights run -24 to 24, not -6 to 6: `height = -24 + 48 x code / 65535`. The range is data |
 | The strait door | the whole west edge, 6 x 560 m at (-456, 0). A fallback until the strait is drawn: then the edge is a crossing along its length. **The strait is a wide ocean**, so the sail across is content of its own |
 | Water edges that hold the boat | north (x -480 to -358) and south (x -480 to 170) are closed water |
-| The ferry | timetable, tickets, foot passengers first. Her draught: drawn 2.5 m, but `FleetHullDefLadderTests.cs` divides by 0.38 and makes 6.6 m. The bed is at -10.2 or lower, so she floats by either |
+| The ferry | two sister ships, one leaving each shore every morning; one sleeps at this berth every night, and they are never here together. Tickets, foot passengers first. Her draught: drawn 2.5 m, but `FleetHullDefLadderTests.cs` divides by 0.38 and makes 6.6 m. The bed is at -10.2 or lower, so she floats by either |
 | The bridge that follows the tide | hinge (-60, 40) at +3.4, 37 m; its outer end is the tide + 1.055 m, from -1.15 to +3.26, 108 px on the screen |
+| The terminal kit's far shore | the kit turns the whole plan over for this shore. **Only the foot way may turn.** Inland is east at both ends, so with the lanes and the way off turned over too, vehicles would come ashore on the left of the waiting lanes. Here the lanes, the booth, the way off, the fender wall and the dolphins keep the kit's own sides. `terminal-kit.json` should say so |
+| The light from far out | the first thing a sailor sees. It stands on the headland's bare west brow, clear from the south round by west to north-west; the game has to show it over the water before the town |
 | Things on the water beside things on the land | the pictures stand at tide +1.1: a piece whose foot is on the water is set 56 px lower than the land beside it. In the game that number follows the tide |
 | The dock that opens on a big tide | above +1.5 for the packet |
 | Faces | quay, dock, walls, bluffs and outcrops are true steps in the height file. Their lines and heights are in `plan.json` (`coast`) |

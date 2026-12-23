@@ -26,6 +26,7 @@ The pictures show the game's own view with the game's own light and the pieces' 
 - **Grey ground ramps**, `ground/GraniteSeasons.json`: Ledge, Talus, Rockweed and Shelf in four seasons.
 - **Sixteen houses and shops**, `lib/nscHouses.cjs`, recipes for the creek-house and main-street builders: granite ground floors, dark boards in ochre, bottle green, slate blue and tar black, steep
   slate, deep dormers with slanted sides. A meeting house and a gear shed beside them.
+- **The landing**, `lib/nscTerminal.cjs`: the shared terminal kit in this shore's paint, bottle green and grey stone.
 - **Works**, `lib/nscWorks.js`: retaining walls of 5, 3, 2 and 1.5 m with corners and rails, wall stairs, market hall, rope works, quay sheds, dry dock, pump house, storm mast, leading lights, stacks of
   squared granite and spruce logs.
 - **The light**, `lib/nscLight.cjs`: the lighthouse kit's conical tower in bare grey stone with a black lantern.
@@ -40,14 +41,15 @@ plants (`plants-land-6`), people (`character/rig13`), vehicles (`road-fleet-kit-
 | Files in `lib/` | From |
 |---|---|
 | `cells`, `life`, `harbour`, `harbourHull`, `harbourWharf`, `port`, `front`, `frontages`, `town`, `townExt` (`.cjs`), `cityHarbour.js`, `cityLandmarks.js` | home's city, commit `b8e84ec6657ceaaf9d760390f3db75aa5ff56b3c`. Drawing code only: none of its houses, shops or landmarks is used. Its crane and cold store stand here in another paint |
-| `ferry/` | the car ferry, commit `962ff14cdcc8e05bfbdb4819b83d8566e331ae6b`, unchanged |
+| `hbm/` | the ferry and the terminal kit both shores share, `docs/art/rigs/harbour-mouth-1/` on draft pull request 1961, commit `880bb24ced024087a5f45c5c241cd4f19a949424`. Its own ferry and terminal checks passed. Two paths changed, nothing else |
+| `ferry/` | the ferry as first drawn, commit `962ff14cdcc8e05bfbdb4819b83d8566e331ae6b`. **Not used any more**; it can be deleted |
 
 Changed in the copies: paths; `town.cjs` reads this shore's recipes; `harbourHull.cjs` can read the cargo fleet's painter; `cells`, `front`, `town` and `life` also make a winter picture.
 
 ## Stand-ins
 
-- **The ferry's pieces**: shore bridge, waiting room, ticket booth, departures board, barrier. Plain grey, true sizes. The branch `art/harbour-mouth-1` did not exist when this was drawn, and no open pull request held its folder.
-- The ferry herself is as her own branch left her.
+- **The second ferry's livery.** The boat that sleeps here is the kit's hull in its default paint; the home artist is making the two sisters different.
+- The departures board with NEW SCOTLAND on it is drawn here, because the kit's boards say only FERRY.
 - `docs/art/rigs/new-scotland-1/lib/scene.cjs` puts the people in summer clothes in every season.
 
 ## Checks

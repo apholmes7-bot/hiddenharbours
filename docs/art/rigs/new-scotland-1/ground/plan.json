@@ -1086,19 +1086,19 @@
     "id": "island.nsc_landing",
     "poly": [
      [
-      26,
-      47
+      24,
+      67
      ],
      [
-      57.5,
-      47
+      57,
+      67
      ],
      [
-      57.5,
+      57,
       93
      ],
      [
-      26,
+      24,
       93
      ]
     ],
@@ -1508,6 +1508,7 @@
    }
   ],
   "light": {
+   "seen": "the first thing a sailor sees: alone, before the town. Clear over open water from the south round by west to north-west; nothing on the headland stands between it and the strait",
    "id": "light.nsc",
    "at": [
     -338,
@@ -1692,7 +1693,15 @@
    ],
    "lane": 6.8,
    "foot": 1.5,
-   "footSide": "north"
+   "footSide": "south"
+  },
+  "kit": {
+   "from": "docs/art/rigs/harbour-mouth-1/terminal/terminal-kit.json, commit 880bb24ced024087a5f45c5c241cd4f19a949424",
+   "hinge": [
+    -60,
+    40
+   ],
+   "rule": "the kit's frame: region point = (-60, 40) + (x, y). Only the foot way turns to the south side. The lanes, the booth, the way off, the fender wall and the dolphins keep the kit's own sides: turned over with the rest, vehicles would come ashore on the left"
   },
   "ramp": {
    "toeAboveWater": 1.055,
@@ -1708,8 +1717,8 @@
     42
    ],
    "carBox": [
-    -32,
-    10,
+    -24,
+    18,
     45,
     63
    ],
@@ -1719,13 +1728,15 @@
     50
    ],
    "truckBox": [
-    -40,
-    10,
-    63,
-    66.5
+    -24,
+    26,
+    41.5,
+    45
    ],
-   "run": "west to the bridge; vehicles leaving her keep south of the lanes and turn up at x 62"
+   "stopLine": -24,
+   "run": "west to the bridge; vehicles leaving her keep south of the lanes and turn up at x 64.6, outside the way in"
   },
+  "sisters": "two sister ships, one leaving each shore every morning; one sleeps here every night, comes in towards evening and leaves in the morning, and the two are never here together: one berth",
   "dropOff": [
    -13,
    9,
@@ -1737,12 +1748,12 @@
     "id": "ferry",
     "at": [
      -46,
-     47
+     33
     ],
-    "what": "where the foot way comes ashore, north side of the bridge"
+    "what": "where the foot way comes ashore, south side of the bridge"
    }
   ],
-  "sides": "Bow and stern swap: the end that lay west at home lies east here, so the walkers' stair in her port casing is on the north side in one port and the south side in the other. The foot way here is on the north; if her stair comes to the south, mirror the bridge and use (-46, 33)."
+  "sides": "She does not turn: her stern lies to the land here, so the walkers' stair in her port casing is on the south side, and so is the foot way."
  },
  "quay": {
   "id": "quay.nsc_cargo",
@@ -1924,57 +1935,81 @@
    "name": "the way off the ferry",
    "cls": "route",
    "surface": "asphalt",
-   "width": 6.4,
+   "width": 6,
    "pts": [
     [
      -60,
-     38.2
+     39
     ],
     [
-     44,
-     38.2
+     -40,
+     36.6
+    ],
+    [
+     -28,
+     35.5
+    ],
+    [
+     46,
+     35.5
     ],
     [
      54,
-     40.5
+     37.2
     ],
     [
      60,
-     46.5
+     42
     ],
     [
-     62,
+     63.8,
+     49
+    ],
+    [
+     64.6,
      56
     ],
     [
-     62,
-     100
+     64.6,
+     97
     ]
    ],
    "on": "the landing and quay ground"
   },
   {
    "id": "road.nsc.landing_in",
-   "name": "the way to the lanes",
+   "name": "the way to the lanes, past the booth",
    "cls": "route",
    "surface": "asphalt",
-   "width": 6,
+   "width": 4.6,
    "pts": [
     [
-     22,
-     100
+     60.6,
+     97
     ],
     [
-     22,
-     72
+     60.6,
+     60
     ],
     [
-     18,
-     66
+     59.4,
+     53.6
     ],
     [
-     12,
-     62
+     55.6,
+     48.6
+    ],
+    [
+     50,
+     46
+    ],
+    [
+     44,
+     45.5
+    ],
+    [
+     32,
+     45.5
     ]
    ],
    "on": "the landing and quay ground"
@@ -2205,35 +2240,66 @@
    "pts": [
     [
      -60,
-     46.4
+     35
     ],
     [
-     -52,
-     46.8
+     -57.8,
+     34.4
     ],
     [
-     -51,
-     62
+     -57.8,
+     66.4
     ],
     [
-     -48,
-     73.5
+     -45,
+     66.6
     ],
     [
-     -34,
-     75.5
-    ],
-    [
-     -18,
-     75.5
+     -32,
+     67
     ],
     [
      -15.5,
-     80
+     74
     ],
     [
      -15.5,
      106
+    ]
+   ]
+  },
+  {
+   "id": "path.nsc_harbour_walk",
+   "name": "the dry way round, crossing no traffic",
+   "width": 2.4,
+   "pts": [
+    [
+     -57.8,
+     33
+    ],
+    [
+     -46,
+     31.4
+    ],
+    [
+     48,
+     31.2
+    ],
+    [
+     58,
+     33.6
+    ],
+    [
+     66,
+     40.6
+    ],
+    [
+     69.4,
+     50
+    ],
+    [
+     69.4,
+     97.4
     ]
    ]
   }
@@ -2254,13 +2320,13 @@
   {
    "id": "road.nsc.landing.bed",
    "road": "road.nsc.landing",
-   "bed": 8.4,
+   "bed": 8,
    "side": 2.2
   },
   {
    "id": "road.nsc.landing_in.bed",
    "road": "road.nsc.landing_in",
-   "bed": 8,
+   "bed": 6.6,
    "side": 2.2
   },
   {
@@ -3583,8 +3649,8 @@
     "id": "lot.nsc_waiting",
     "what": "the waiting room and tickets",
     "at": [
-     -34,
-     79
+     -45,
+     69
     ],
     "size": [
      18,
@@ -3594,61 +3660,61 @@
     "faces": "S",
     "footprint": [
      [
-      -43,
-      79
+      -54,
+      69
      ],
      [
-      -25,
-      79
+      -36,
+      69
      ],
      [
-      -25,
-      85.43
+      -36,
+      75.43
      ],
      [
-      -43,
-      85.43
+      -54,
+      75.43
      ]
     ],
     "door": [
-     -34,
-     78.4
+     -45,
+     68.4
     ]
    },
    {
     "id": "lot.nsc_booth",
     "what": "the lanes' ticket booth",
     "at": [
-     27.4,
-     63
+     39,
+     40.8
     ],
     "size": [
-     3,
-     3
+     3.2,
+     2.2
     ],
     "z": 3.4,
     "faces": "S",
     "footprint": [
      [
-      25.9,
-      63
+      37.4,
+      40.8
      ],
      [
-      28.9,
-      63
+      40.6,
+      40.8
      ],
      [
-      28.9,
-      64.929
+      40.6,
+      42.215
      ],
      [
-      25.9,
-      64.929
+      37.4,
+      42.215
      ]
     ],
     "door": [
-     27.4,
-     62.4
+     39,
+     40.2
     ]
    },
    {
@@ -4495,11 +4561,11 @@
    "ownArrival": "ferry",
    "arrival": [
     -46,
-    47
+    33
    ],
    "disembark": [
     -46,
-    47
+    33
    ],
    "onFootOnly": false,
    "shut": false,
@@ -4943,9 +5009,9 @@
    "file": "NewScotlandSeabed_HeightTex_plan.png",
    "format": "16-bit grey PNG (IHDR, one IDAT, IEND), 1920 x 1120, codes big-endian, filter 0, deflate 9",
    "decode": "height = -24 + 48 x code / 65535",
-   "fileBytes": 1961184,
-   "fileSha256": "3215d76930ee9500a957b9c45de59216d666dfedc22b605adfdd5ed2b179ddab",
-   "pixelsSha256": "853f0047bd7988246d089e19033b35506caa4da00205759ddc60dde7309dc049"
+   "fileBytes": 1960717,
+   "fileSha256": "5e56ecd878bf6422a3925eb3832e3422e2d1df0e8b62e5d8cf2e6d831dc65615",
+   "pixelsSha256": "de85253426a861cb3309c51e86af6fe1e0b3fe55d2517870f89427e6b38907d9"
   },
   "still": {
    "file": "NewScotlandSeabed_StillTex_plan.png",
