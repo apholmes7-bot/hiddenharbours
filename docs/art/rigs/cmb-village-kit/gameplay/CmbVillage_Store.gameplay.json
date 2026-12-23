@@ -1,0 +1,272 @@
+{
+ "schema": "hidden-harbours/cmb-village-piece@1",
+ "generatedBy": "cmb-village-kit/bake.cjs, CmbVillagePieces 1.0 (2026-12-05: round 11, the village and the farms)",
+ "key": "CmbVillage_Store",
+ "piece": "cmbStore",
+ "kind": "cmbStore",
+ "name": "The general store and gas bar",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_fork"
+ ],
+ "ids": [
+  "structure.cmb_store"
+ ],
+ "record": "a row of keyscene.cmb_fork",
+ "lot": {
+  "id": "lot.cmb_store",
+  "at": [
+   -180,
+   -122
+  ],
+  "z": 6,
+  "size": [
+   16,
+   10
+  ],
+  "faces": "W",
+  "kind": "a general store and gas bar, its porch to Route 91"
+ },
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbVillage_Store.png",
+  "w": 358,
+  "h": 565,
+  "pivotPx": [
+   179,
+   396
+  ],
+  "pivotUnity": [
+   0.5,
+   0.299115
+  ],
+  "ppu": 32,
+  "dir": 2,
+  "glow": "CmbVillage_Store_glow.png",
+  "drawnAt": "the row’s own facing"
+ },
+ "size": {
+  "w": 16,
+  "d": 10,
+  "h": 10.85,
+  "floor": 0.5,
+  "basement": null,
+  "foot": [
+   -8,
+   8,
+   -5,
+   5
+  ]
+ },
+ "bounds": {
+  "e": [
+   -8.465,
+   8.465
+  ],
+  "n": [
+   -5.56,
+   5.56
+  ],
+  "z": [
+   -0.18,
+   10.25
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -8,
+  8,
+  -5,
+  5
+ ],
+ "walled": {
+  "e": [
+   -8,
+   8
+  ],
+  "n": [
+   -5,
+   5
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the body’s walls",
+   "pts": [
+    [
+     -8,
+     -3
+    ],
+    [
+     8,
+     -3
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     -8,
+     5
+    ]
+   ]
+  }
+ ],
+ "decks": [
+  {
+   "id": "porch1",
+   "floor": 0.5,
+   "side": "S",
+   "pts": [
+    [
+     -8,
+     -5
+    ],
+    [
+     8,
+     -5
+    ],
+    [
+     8,
+     -3
+    ],
+    [
+     -8,
+     -3
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -3,
+  "pivotYOffsetUnits": -1.928,
+  "note": "YSortSprite.SortPivotYOffset: the foot of the building’s south wall (porches and steps are in front of it), in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "frontDoor",
+   "verb": "enter",
+   "at": [
+    0,
+    -3,
+    0.5
+   ],
+   "stand": [
+    0,
+    -4.3
+   ],
+   "px": [
+    83,
+    383.743
+   ]
+  }
+ ],
+ "options": {},
+ "boards": [],
+ "era": "rustic",
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     1.175,
+     5.3,
+     2.32
+    ],
+    "px": [
+     348.6,
+     363.298
+    ],
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -4,
+     -4.85,
+     3.05
+    ],
+    "px": [
+     23.8,
+     238.957
+    ],
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     4,
+     -4.85,
+     3.05
+    ],
+    "px": [
+     23.8,
+     403.511
+    ],
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -2,
+     5.15,
+     2.8
+    ],
+    "px": [
+     343.8,
+     286.224
+    ],
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "building": {
+  "door": {
+   "at": [
+    0,
+    -3,
+    0.5
+   ],
+   "facing": "S",
+   "px": [
+    83,
+    383.743
+   ]
+  },
+  "glowingWindows": 27,
+  "floor": 0.5,
+  "form": "The general store and gas bar",
+  "storeys": 2,
+  "names": "none: the plan gives it no name, so it has no name board",
+  "interiorNote": "Exteriors only in this lane: the interior is not drawn."
+ }
+}

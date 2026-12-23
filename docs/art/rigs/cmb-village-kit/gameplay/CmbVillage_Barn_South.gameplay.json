@@ -1,0 +1,214 @@
+{
+ "schema": "hidden-harbours/cmb-village-piece@1",
+ "generatedBy": "cmb-village-kit/bake.cjs, CmbVillagePieces 1.0 (2026-12-05: round 11, the village and the farms)",
+ "key": "CmbVillage_Barn_South",
+ "piece": "cmbBarn",
+ "kind": "cmbBarn",
+ "name": "The south farm’s gambrel barn: barn red vertical boards, three board doors",
+ "defType": "SetPieceDef",
+ "scenes": [],
+ "ids": [
+  "structure.cmb_south_farm_barn"
+ ],
+ "record": "none yet: a lot of the ground plan (lot.cmb_south_farm_barn), no key-scene row",
+ "lot": {
+  "id": "lot.cmb_south_farm_barn",
+  "at": [
+   -296,
+   -168
+  ],
+  "z": 6,
+  "size": [
+   26,
+   13
+  ],
+  "faces": "S",
+  "kind": "a gambrel barn"
+ },
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbVillage_Barn_South.png",
+  "w": 866,
+  "h": 435,
+  "pivotPx": [
+   433,
+   297
+  ],
+  "pivotUnity": [
+   0.5,
+   0.317241
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null,
+  "drawnAt": "the lot’s facing"
+ },
+ "size": {
+  "w": 26,
+  "d": 13,
+  "h": 10.72,
+  "floor": 0.15,
+  "basement": null,
+  "foot": [
+   -13,
+   13,
+   -6.5,
+   6.5
+  ]
+ },
+ "bounds": {
+  "e": [
+   -13.515,
+   13.515
+  ],
+  "n": [
+   -7.035,
+   7.035
+  ],
+  "z": [
+   -0.15,
+   10.23
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -13,
+  13,
+  -6.5,
+  6.5
+ ],
+ "walled": {
+  "e": [
+   -13,
+   13
+  ],
+  "n": [
+   -6.5,
+   6.5
+  ]
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the body’s walls",
+   "pts": [
+    [
+     -13,
+     -6.5
+    ],
+    [
+     13,
+     -6.5
+    ],
+    [
+     13,
+     6.5
+    ],
+    [
+     -13,
+     6.5
+    ]
+   ]
+  }
+ ],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -6.5,
+  "pivotYOffsetUnits": -4.178,
+  "note": "YSortSprite.SortPivotYOffset: the foot of the building’s south wall (porches and steps are in front of it), in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "frontDoor",
+   "verb": "enter",
+   "at": [
+    0,
+    -6.5,
+    0.15
+   ],
+   "stand": [
+    0,
+    -7.8
+   ],
+   "px": [
+    433,
+    427.023
+   ]
+  }
+ ],
+ "options": {
+  "v": 1
+ },
+ "boards": [],
+ "era": "rustic",
+ "light": {
+  "emitters": [
+   "glow"
+  ],
+  "dark": "a barn: no night picture, its windows stay unlit",
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     13.3,
+     0.825,
+     1.97
+    ],
+    "px": [
+     858.6,
+     231.739
+    ],
+    "lampKind": "incandescent",
+    "colour": "#ffc774",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     0,
+     -6.8,
+     4.2
+    ],
+    "px": [
+     433,
+     333.914
+    ],
+    "lampKind": "high-pressure sodium",
+    "colour": "#ff9a3c",
+    "intensity": 0.8,
+    "reachM": 9,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "building": {
+  "door": {
+   "at": [
+    0,
+    -6.5,
+    0.15
+   ],
+   "facing": "S",
+   "px": [
+    433,
+    427.023
+   ]
+  },
+  "glowingWindows": 0,
+  "floor": 0.15,
+  "form": "The south farm’s gambrel barn: barn red vertical boards, three board doors",
+  "storeys": 2,
+  "names": "none: the plan gives it no name, so it has no name board",
+  "interiorNote": "Exteriors only in this lane: the interior is not drawn."
+ }
+}

@@ -1,0 +1,757 @@
+{
+ "schema": "hidden-harbours/cmb-course-piece@1",
+ "generatedBy": "cmb-course-kit/bake.cjs, CmbCoursePieces 1.0 (2026-12-05: Group C)",
+ "key": "CmbCourse_Clubhouse",
+ "piece": "clubhouse",
+ "kind": "cmbClubhouse",
+ "name": "The clubhouse",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_clubhouse"
+ ],
+ "ids": [
+  "structure.cmb_clubhouse"
+ ],
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbCourse_Clubhouse.png",
+  "w": 1108,
+  "h": 478,
+  "pivotPx": [
+   561,
+   250
+  ],
+  "pivotUnity": [
+   0.506318,
+   0.476987
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": "CmbCourse_Clubhouse_glow.png",
+  "rowFacings": [
+   4
+  ],
+  "drawnAt": "the rows’ own facing"
+ },
+ "size": {
+  "w": 34,
+  "d": 18,
+  "h": 8.33,
+  "floor": 0.5
+ },
+ "bounds": {
+  "e": [
+   -17.5,
+   17.05
+  ],
+  "n": [
+   -11.05,
+   7.5
+  ],
+  "z": [
+   0,
+   8.353
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -17,
+  17.1,
+  -11.05,
+  7
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the clubhouse",
+   "pts": [
+    [
+     -17.1,
+     -9.1
+    ],
+    [
+     9.1,
+     -9.1
+    ],
+    [
+     9.1,
+     7.1
+    ],
+    [
+     -17.1,
+     7.1
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "a porch post",
+   "pts": [
+    [
+     -2.86,
+     -10.51
+    ],
+    [
+     -2.64,
+     -10.51
+    ],
+    [
+     -2.64,
+     -10.29
+    ],
+    [
+     -2.86,
+     -10.29
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "a porch post",
+   "pts": [
+    [
+     2.64,
+     -10.51
+    ],
+    [
+     2.86,
+     -10.51
+    ],
+    [
+     2.86,
+     -10.29
+    ],
+    [
+     2.64,
+     -10.29
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the deck rail",
+   "pts": [
+    [
+     9.1,
+     -6
+    ],
+    [
+     16,
+     -6
+    ],
+    [
+     16,
+     -5.8
+    ],
+    [
+     9.1,
+     -5.8
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the deck rail",
+   "pts": [
+    [
+     9.1,
+     5.8
+    ],
+    [
+     16,
+     5.8
+    ],
+    [
+     16,
+     6
+    ],
+    [
+     9.1,
+     6
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the deck rail",
+   "pts": [
+    [
+     15.8,
+     -5.8
+    ],
+    [
+     16,
+     -5.8
+    ],
+    [
+     16,
+     -1.2
+    ],
+    [
+     15.8,
+     -1.2
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the deck rail",
+   "pts": [
+    [
+     15.8,
+     1.2
+    ],
+    [
+     16,
+     1.2
+    ],
+    [
+     16,
+     5.8
+    ],
+    [
+     15.8,
+     5.8
+    ]
+   ]
+  }
+ ],
+ "decks": [
+  {
+   "id": "porch",
+   "floor": 0.5,
+   "pts": [
+    [
+     -3.2,
+     -10.7
+    ],
+    [
+     3.2,
+     -10.7
+    ],
+    [
+     3.2,
+     -9
+    ],
+    [
+     -3.2,
+     -9
+    ]
+   ]
+  },
+  {
+   "id": "porchStep",
+   "floor": [
+    0,
+    0.5
+   ],
+   "pts": [
+    [
+     -1.2,
+     -11.05
+    ],
+    [
+     1.2,
+     -11.05
+    ],
+    [
+     1.2,
+     -10.7
+    ],
+    [
+     -1.2,
+     -10.7
+    ]
+   ]
+  },
+  {
+   "id": "shopLanding",
+   "floor": 0.5,
+   "pts": [
+    [
+     -11.2,
+     -9.8
+    ],
+    [
+     -8.8,
+     -9.8
+    ],
+    [
+     -8.8,
+     -9
+    ],
+    [
+     -11.2,
+     -9
+    ]
+   ]
+  },
+  {
+   "id": "shopStep",
+   "floor": [
+    0,
+    0.5
+   ],
+   "pts": [
+    [
+     -10.6,
+     -10.1
+    ],
+    [
+     -9.4,
+     -10.1
+    ],
+    [
+     -9.4,
+     -9.8
+    ],
+    [
+     -10.6,
+     -9.8
+    ]
+   ]
+  },
+  {
+   "id": "deck",
+   "floor": 0.5,
+   "pts": [
+    [
+     9,
+     -6
+    ],
+    [
+     16,
+     -6
+    ],
+    [
+     16,
+     6
+    ],
+    [
+     9,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "deckSteps",
+   "floor": [
+    0,
+    0.5
+   ],
+   "pts": [
+    [
+     16,
+     -1.2
+    ],
+    [
+     17.05,
+     -1.2
+    ],
+    [
+     17.05,
+     1.2
+    ],
+    [
+     16,
+     1.2
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -10.51,
+  "pivotYOffsetUnits": -6.756,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "seat",
+   "verb": "sit",
+   "at": [
+    12.6,
+    -3.68,
+    0.95
+   ],
+   "stand": [
+    12.6,
+    -4.1
+   ],
+   "px": [
+    964.2,
+    302.407
+   ]
+  },
+  {
+   "id": "seat",
+   "verb": "sit",
+   "at": [
+    12.6,
+    2.22,
+    0.95
+   ],
+   "stand": [
+    12.6,
+    1.8
+   ],
+   "px": [
+    964.2,
+    181.049
+   ]
+  },
+  {
+   "id": "clubDoor",
+   "verb": "enter",
+   "at": [
+    0,
+    -9,
+    0.5
+   ],
+   "stand": [
+    0,
+    -11.4
+   ],
+   "px": [
+    561,
+    422.866
+   ]
+  },
+  {
+   "id": "proShopDoor",
+   "verb": "enter",
+   "at": [
+    -10,
+    -9,
+    0.5
+   ],
+   "stand": [
+    -10,
+    -10.5
+   ],
+   "px": [
+    241,
+    422.866
+   ]
+  },
+  {
+   "id": "deckDoor",
+   "verb": "enter",
+   "at": [
+    9,
+    0,
+    0.5
+   ],
+   "stand": [
+    10.2,
+    0
+   ],
+   "px": [
+    849,
+    237.743
+   ]
+  }
+ ],
+ "options": {},
+ "boards": [
+  {
+   "id": "proShop",
+   "rows": [
+    "prop.cmb_pro_shop_sign"
+   ],
+   "face": "S",
+   "seen": true,
+   "words": "PRO SHOP",
+   "waitingFor": null,
+   "lettering": "painted on the board in this sprite, one art pixel a pixel",
+   "cornersM": [
+    [
+     -11.6,
+     -9.06,
+     2.62
+    ],
+    [
+     -8.4,
+     -9.06,
+     2.62
+    ],
+    [
+     -8.4,
+     -9.06,
+     3.05
+    ],
+    [
+     -11.6,
+     -9.06,
+     3.05
+    ]
+   ],
+   "cornersPx": [
+    [
+     189.8,
+     372.132
+    ],
+    [
+     292.2,
+     372.132
+    ],
+    [
+     292.2,
+     361.591
+    ],
+    [
+     189.8,
+     361.591
+    ]
+   ]
+  },
+  {
+   "id": "name",
+   "rows": [
+    "prop.cmb_club_name_board"
+   ],
+   "face": "S",
+   "seen": true,
+   "words": "CUMBERLAND LINKS",
+   "waitingFor": null,
+   "lettering": "painted on the board in this sprite, one art pixel a pixel",
+   "cornersM": [
+    [
+     -2.3,
+     -10.56,
+     3.17
+    ],
+    [
+     2.3,
+     -10.56,
+     3.17
+    ],
+    [
+     2.3,
+     -10.56,
+     3.58
+    ],
+    [
+     -2.3,
+     -10.56,
+     3.58
+    ]
+   ],
+   "cornersPx": [
+    [
+     487.4,
+     389.503
+    ],
+    [
+     634.6,
+     389.503
+    ],
+    [
+     634.6,
+     379.453
+    ],
+    [
+     487.4,
+     379.453
+    ]
+   ]
+  }
+ ],
+ "era": "contemporary",
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     -11.05,
+     -9.3,
+     2.2
+    ],
+    "px": [
+     207.4,
+     387.364
+    ],
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -8.95,
+     -9.3,
+     2.2
+    ],
+    "px": [
+     274.6,
+     387.364
+    ],
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -10.896,
+     -9.34,
+     3.41
+    ],
+    "px": [
+     212.328,
+     358.526
+    ],
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -9.104,
+     -9.34,
+     3.41
+    ],
+    "px": [
+     269.672,
+     358.526
+    ],
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     9.3,
+     -1.45,
+     2.2
+    ],
+    "px": [
+     858.6,
+     225.896
+    ],
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     9.3,
+     1.45,
+     2.2
+    ],
+    "px": [
+     858.6,
+     166.245
+    ],
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "intensity": 0.5,
+    "reachM": 4.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     -1.288,
+     -10.86,
+     3.94
+    ],
+    "px": [
+     519.784,
+     376.799
+    ],
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     1.288,
+     -10.86,
+     3.94
+    ],
+    "px": [
+     602.216,
+     376.799
+    ],
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     0,
+     -9.3,
+     3
+    ],
+    "px": [
+     561,
+     367.753
+    ],
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "intensity": 0.5,
+    "reachM": 4.5,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "building": {
+  "door": {
+   "at": [
+    0,
+    -9,
+    0.5
+   ],
+   "facing": "S",
+   "px": [
+    561,
+    422.866
+   ]
+  },
+  "glowingWindows": 13,
+  "storeys": 1,
+  "kitchen": "a grill kitchen",
+  "bathroom": "locker rooms with toilets and showers",
+  "holds": "the club room, the pro shop, the locker rooms",
+  "windows": "the shop window, the club room’s picture windows and the glazed doors one pane a leaf; the locker rooms’ high lights frosted",
+  "interiorNote": "Exteriors only in this lane: the interior is not drawn."
+ }
+}

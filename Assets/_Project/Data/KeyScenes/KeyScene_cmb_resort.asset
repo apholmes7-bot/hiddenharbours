@@ -1,0 +1,2346 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5d4ebc05de4cf6957872faaf3cb719, type: 3}
+  m_Name: KeyScene_cmb_resort
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef
+  Id: keyscene.cmb_resort
+  DisplayName: 'The resort: the lodge, its cottages, the lawns, the terrace and the walk to the beach'
+  RegionId: region.cumberland
+  Source: 'Assets/_Project/Data/Terrain/CumberlandGround/plan.json, sha256 26e65c680ea99c24dab713eb3654bd85820077a4787988b0d8473deb1bab3db1; Assets/_Project/Data/Terrain/CumberlandGround/CumberlandSeabed_HeightTex_plan.png, sha256 649a864b7b55a6449f66a91db9194aaafbd4a883a5e1b9dd6f65181e9dd06718; written by docs/design/cmb-key-scenes/tools/cmb_key_scenes.py'
+  Placed: 0
+  Pieces:
+  - Id: structure.cmb_resort_lodge
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: resortLodge
+    State: 
+    At: {x: 225, y: -58}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -69
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[193, -69], [257, -69], [257, -47], [193, -47]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the resort''s lodge: the resort''s main building: three storeys, a verandah to the bay"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[64, 22]'
+    - Key: cmb.source
+      Value: '"lot.cmb_resort_lodge (plan.json lots)"'
+    - Key: cmb.storeys
+      Value: '3'
+    - Key: cmb.verandah
+      Value: '"the whole south front, to the bay"'
+    - Key: cmb.kitchen
+      Value: '"commercial kitchen"'
+    - Key: cmb.bathroom
+      Value: '"guest washrooms; a bath in every room"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_resort_dining_front
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: diningFront
+    State: 
+    At: {x: 201, y: -69.3}
+    Z: 6
+    StandsOn: mount
+    MountHost: structure.cmb_resort_lodge
+    MountAnchor: 'the west wing, ground floor'
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the dining room and the bar’s front onto the terrace"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[16, 0.6, 4]'
+    - Key: cmb.question
+      Value: '"Q8"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_lodge_name_board
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: signBoard
+    State: 
+    At: {x: 225, y: -69.4}
+    Z: 10.2
+    StandsOn: mount
+    MountHost: structure.cmb_resort_lodge
+    MountAnchor: over the verandah steps
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: on the wall'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the lodge’s name board with two gooseneck lamps"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.lettering
+      Value: '"THE CUMBERLAND INN"'
+    - Key: cmb.lamps
+      Value: '"two goosenecks over the board, lit dusk to dawn"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_dining_sign
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: signBoard
+    State: 
+    At: {x: 201, y: -69.6}
+    Z: 9
+    StandsOn: mount
+    MountHost: structure.cmb_resort_lodge
+    MountAnchor: over the dining room’s doors
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'none: on the wall'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a sign board with two gooseneck lamps"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.lettering
+      Value: '"DINING ROOM"'
+    - Key: cmb.lamps
+      Value: '"two goosenecks over the board, lit dusk to dawn"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_resort_cottage_1
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: guestCottage
+    State: 
+    At: {x: 298, y: -98}
+    Z: 5.1
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -101.5
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[293.5, -101.5], [302.5, -101.5], [302.5, -94.5], [293.5, -94.5]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"cottage 1: a guest cottage"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[9, 7]'
+    - Key: cmb.source
+      Value: '"lot.cmb_resort_cottage_1 (plan.json lots)"'
+    - Key: cmb.question
+      Value: '"Q8"'
+    - Key: cmb.design
+      Value: '"a"'
+    - Key: cmb.kitchen
+      Value: '"a kitchenette"'
+    - Key: cmb.bathroom
+      Value: '"a bathroom with a shower"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_resort_cottage_2
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: guestCottage
+    State: 
+    At: {x: 318, y: -84}
+    Z: 5.95
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -87.5
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[313.5, -87.5], [322.5, -87.5], [322.5, -80.5], [313.5, -80.5]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"cottage 2: a guest cottage"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[9, 7]'
+    - Key: cmb.source
+      Value: '"lot.cmb_resort_cottage_2 (plan.json lots)"'
+    - Key: cmb.question
+      Value: '"Q8"'
+    - Key: cmb.design
+      Value: '"b"'
+    - Key: cmb.kitchen
+      Value: '"a kitchenette"'
+    - Key: cmb.bathroom
+      Value: '"a bathroom with a shower"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_resort_cottage_3
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: guestCottage
+    State: 
+    At: {x: 300, y: -68}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -71.5
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[295.5, -71.5], [304.5, -71.5], [304.5, -64.5], [295.5, -64.5]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"cottage 3: a guest cottage"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[9, 7]'
+    - Key: cmb.source
+      Value: '"lot.cmb_resort_cottage_3 (plan.json lots)"'
+    - Key: cmb.question
+      Value: '"Q8"'
+    - Key: cmb.design
+      Value: '"c"'
+    - Key: cmb.kitchen
+      Value: '"a kitchenette"'
+    - Key: cmb.bathroom
+      Value: '"a bathroom with a shower"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_resort_cottage_4
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: guestCottage
+    State: 
+    At: {x: 326, y: -54}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -57.5
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[321.5, -57.5], [330.5, -57.5], [330.5, -50.5], [321.5, -50.5]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"cottage 4: a guest cottage"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[9, 7]'
+    - Key: cmb.source
+      Value: '"lot.cmb_resort_cottage_4 (plan.json lots)"'
+    - Key: cmb.question
+      Value: '"Q8"'
+    - Key: cmb.design
+      Value: '"a"'
+    - Key: cmb.kitchen
+      Value: '"a kitchenette"'
+    - Key: cmb.bathroom
+      Value: '"a bathroom with a shower"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_terrace_table_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: terraceTable
+    State: 
+    At: {x: 200, y: -76}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a round terrace table and four chairs"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.2, 2.2, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_terrace_umbrella_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: umbrella
+    State: 
+    At: {x: 200, y: -76}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a market umbrella over the table"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.6, 2.6, 2.5]'
+    - Key: cmb.states
+      Value: '"open by day, closed at dusk"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_terrace_table_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: terraceTable
+    State: 
+    At: {x: 210, y: -76}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a round terrace table and four chairs"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.2, 2.2, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_terrace_umbrella_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: umbrella
+    State: 
+    At: {x: 210, y: -76}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a market umbrella over the table"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.6, 2.6, 2.5]'
+    - Key: cmb.states
+      Value: '"open by day, closed at dusk"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_terrace_table_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: terraceTable
+    State: 
+    At: {x: 220, y: -76}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a round terrace table and four chairs"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.2, 2.2, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_terrace_umbrella_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: umbrella
+    State: 
+    At: {x: 220, y: -76}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a market umbrella over the table"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.6, 2.6, 2.5]'
+    - Key: cmb.states
+      Value: '"open by day, closed at dusk"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_terrace_table_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: terraceTable
+    State: 
+    At: {x: 230, y: -76}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a round terrace table and four chairs"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.2, 2.2, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_terrace_umbrella_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: umbrella
+    State: 
+    At: {x: 230, y: -76}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a market umbrella over the table"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.6, 2.6, 2.5]'
+    - Key: cmb.states
+      Value: '"open by day, closed at dusk"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_terrace_table_5
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: terraceTable
+    State: 
+    At: {x: 240, y: -76}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a round terrace table and four chairs"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.2, 2.2, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_terrace_umbrella_5
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: umbrella
+    State: 
+    At: {x: 240, y: -76}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a market umbrella over the table"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.6, 2.6, 2.5]'
+    - Key: cmb.states
+      Value: '"open by day, closed at dusk"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_terrace_table_6
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: terraceTable
+    State: 
+    At: {x: 250, y: -76}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a round terrace table and four chairs"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.2, 2.2, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_terrace_umbrella_6
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: umbrella
+    State: 
+    At: {x: 250, y: -76}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a market umbrella over the table"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.6, 2.6, 2.5]'
+    - Key: cmb.states
+      Value: '"open by day, closed at dusk"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_lounger_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: lounger
+    State: 
+    At: {x: 204, y: -80.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a wooden lounger on the lawn’s brow"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.7, 1.9, 0.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_lounger_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: lounger
+    State: 
+    At: {x: 214, y: -80.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a wooden lounger on the lawn’s brow"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.7, 1.9, 0.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_lounger_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: lounger
+    State: 
+    At: {x: 236, y: -80.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a wooden lounger on the lawn’s brow"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.7, 1.9, 0.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_lounger_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: lounger
+    State: 
+    At: {x: 246, y: -80.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a wooden lounger on the lawn’s brow"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.7, 1.9, 0.5]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_planter_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: planter
+    State: 
+    At: {x: 196, y: -70.6}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a painted timber planter at the verandah’s foot"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.2, 0.6, 0.6]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_planter_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: planter
+    State: 
+    At: {x: 210, y: -70.6}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a painted timber planter at the verandah’s foot"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.2, 0.6, 0.6]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_planter_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: planter
+    State: 
+    At: {x: 240, y: -70.6}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a painted timber planter at the verandah’s foot"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.2, 0.6, 0.6]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_planter_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: planter
+    State: 
+    At: {x: 254, y: -70.6}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a painted timber planter at the verandah’s foot"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.2, 0.6, 0.6]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_lawn_bench_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: bench
+    State: 
+    At: {x: 206, y: -81.6}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a bench on the brow over the marina"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_lawn_bench_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: bench
+    State: 
+    At: {x: 225, y: -81.6}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a bench on the brow over the marina"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_lawn_bench_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: bench
+    State: 
+    At: {x: 244, y: -81.6}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a bench on the brow over the marina"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"Art/Sprites/NineMileCreek/Landing/SetPiece_nmc_bench.png"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_croquet_set
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: croquetSet
+    State: 
+    At: {x: 160, y: -55}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"croquet hoops and a stake on the west lawn"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[14, 8, 0.4]'
+    - Key: cmb.source
+      Value: '"lawn.cmb_resort_west_lawn (plan.json resort.grounds)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_boardwalk_00
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: boardwalk
+    State: 
+    At: {x: 189.12, y: -63.04}
+    Z: 5.95
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the boardwalk to the beach, a 8.0 m piece"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.8, 8.04]'
+    - Key: cmb.source
+      Value: '"path.cmb_beach_walk (plan.json paths)"'
+    - Key: cmb.run
+      Value: '[-0.966, -0.258]'
+    - Key: cmb.pieces
+      Value: '"straight, bend, steps, end: they tile both ways"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_boardwalk_01
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: boardwalk
+    State: 
+    At: {x: 181.35, y: -65.11}
+    Z: 5.93
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the boardwalk to the beach, a 8.0 m piece"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.8, 8.04]'
+    - Key: cmb.source
+      Value: '"path.cmb_beach_walk (plan.json paths)"'
+    - Key: cmb.run
+      Value: '[-0.966, -0.258]'
+    - Key: cmb.pieces
+      Value: '"straight, bend, steps, end: they tile both ways"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_boardwalk_02
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: boardwalk
+    State: 
+    At: {x: 174.4, y: -68.8}
+    Z: 5.88
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 3
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the boardwalk to the beach, a 8.0 m piece"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.8, 8.04]'
+    - Key: cmb.source
+      Value: '"path.cmb_beach_walk (plan.json paths)"'
+    - Key: cmb.run
+      Value: '[-0.789, -0.614]'
+    - Key: cmb.pieces
+      Value: '"straight, bend, steps, end: they tile both ways"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_boardwalk_03
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: boardwalk
+    State: 
+    At: {x: 168.05, y: -73.74}
+    Z: 5.77
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 3
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the boardwalk to the beach, a 8.0 m piece"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.8, 8.04]'
+    - Key: cmb.source
+      Value: '"path.cmb_beach_walk (plan.json paths)"'
+    - Key: cmb.run
+      Value: '[-0.789, -0.614]'
+    - Key: cmb.pieces
+      Value: '"straight, bend, steps, end: they tile both ways"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_boardwalk_04
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: boardwalk
+    State: 
+    At: {x: 161.71, y: -78.67}
+    Z: 5.67
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 3
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the boardwalk to the beach, a 8.0 m piece"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.8, 8.04]'
+    - Key: cmb.source
+      Value: '"path.cmb_beach_walk (plan.json paths)"'
+    - Key: cmb.run
+      Value: '[-0.789, -0.614]'
+    - Key: cmb.pieces
+      Value: '"straight, bend, steps, end: they tile both ways"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_boardwalk_05
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: boardwalk
+    State: 
+    At: {x: 155.85, y: -84.15}
+    Z: 5.53
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 3
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the boardwalk to the beach, a 8.0 m piece"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.8, 8.04]'
+    - Key: cmb.source
+      Value: '"path.cmb_beach_walk (plan.json paths)"'
+    - Key: cmb.run
+      Value: '[-0.707, -0.707]'
+    - Key: cmb.pieces
+      Value: '"straight, bend, steps, end: they tile both ways"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_boardwalk_06
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: boardwalk
+    State: 
+    At: {x: 150.17, y: -89.83}
+    Z: 5.35
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 3
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the boardwalk to the beach, a 8.0 m piece"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.8, 8.04]'
+    - Key: cmb.source
+      Value: '"path.cmb_beach_walk (plan.json paths)"'
+    - Key: cmb.run
+      Value: '[-0.707, -0.707]'
+    - Key: cmb.pieces
+      Value: '"straight, bend, steps, end: they tile both ways"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_boardwalk_07
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: boardwalk
+    State: 
+    At: {x: 144.48, y: -95.52}
+    Z: 5.15
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 3
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the boardwalk to the beach, a 8.0 m piece"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.8, 8.04]'
+    - Key: cmb.source
+      Value: '"path.cmb_beach_walk (plan.json paths)"'
+    - Key: cmb.run
+      Value: '[-0.707, -0.707]'
+    - Key: cmb.pieces
+      Value: '"straight, bend, steps, end: they tile both ways"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_boardwalk_08
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: boardwalk
+    State: 
+    At: {x: 139.29, y: -101.62}
+    Z: 4.91
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 3
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the boardwalk to the beach, a 8.0 m piece"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.8, 8.04]'
+    - Key: cmb.source
+      Value: '"path.cmb_beach_walk (plan.json paths)"'
+    - Key: cmb.run
+      Value: '[-0.6, -0.8]'
+    - Key: cmb.pieces
+      Value: '"straight, bend, steps, end: they tile both ways"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_boardwalk_09
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: boardwalk
+    State: 
+    At: {x: 134.46, y: -108.05}
+    Z: 4.6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 3
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the boardwalk to the beach, a 8.0 m piece"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.8, 8.04]'
+    - Key: cmb.source
+      Value: '"path.cmb_beach_walk (plan.json paths)"'
+    - Key: cmb.run
+      Value: '[-0.6, -0.8]'
+    - Key: cmb.pieces
+      Value: '"straight, bend, steps, end: they tile both ways"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_boardwalk_10
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: boardwalk
+    State: 
+    At: {x: 129.81, y: -114.56}
+    Z: 4.12
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the boardwalk to the beach, a 8.0 m piece"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.8, 8.04]'
+    - Key: cmb.source
+      Value: '"path.cmb_beach_walk (plan.json paths)"'
+    - Key: cmb.run
+      Value: '[-0.316, -0.949]'
+    - Key: cmb.pieces
+      Value: '"straight, bend, steps, end: they tile both ways"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_boardwalk_11
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: boardwalk
+    State: 
+    At: {x: 127.27, y: -122.19}
+    Z: 3.13
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the boardwalk to the beach, a 8.0 m piece"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.8, 8.04]'
+    - Key: cmb.source
+      Value: '"path.cmb_beach_walk (plan.json paths)"'
+    - Key: cmb.run
+      Value: '[-0.316, -0.949]'
+    - Key: cmb.pieces
+      Value: '"straight, bend, steps, end: they tile both ways"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: structure.cmb_marina_steps
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: bankSteps
+    State: 
+    At: {x: 223, y: -93}
+    Z: 5.01
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: stairs
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the steps down the bank from the lodge to the apron"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.8, 24]'
+    - Key: cmb.source
+      Value: '"path.cmb_marina_steps (plan.json paths)"'
+    - Key: cmb.from
+      Value: '[225, -69, 6]'
+    - Key: cmb.to
+      Value: '[222, -104, 3.4]'
+    - Key: cmb.landings
+      Value: '2'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_resort_path_lamp_01
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: pathLamp
+    State: 
+    At: {x: 184.09, y: -66.03}
+    Z: 5.93
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a resort path lamp: a low post with a lantern"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.25, 0.25, 1.4]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_resort_path_lamp_02
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: pathLamp
+    State: 
+    At: {x: 168.4, y: -75.49}
+    Z: 5.73
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a resort path lamp: a low post with a lantern"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.25, 0.25, 1.4]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_resort_path_lamp_03
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: pathLamp
+    State: 
+    At: {x: 154.14, y: -88.12}
+    Z: 5.39
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a resort path lamp: a low post with a lantern"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.25, 0.25, 1.4]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_resort_path_lamp_04
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: pathLamp
+    State: 
+    At: {x: 141.05, y: -101.94}
+    Z: 4.85
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a resort path lamp: a low post with a lantern"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.25, 0.25, 1.4]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_resort_path_lamp_05
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: pathLamp
+    State: 
+    At: {x: 130.57, y: -117.36}
+    Z: 3.67
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a resort path lamp: a low post with a lantern"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.25, 0.25, 1.4]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_resort_path_lamp_06
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: pathLamp
+    State: 
+    At: {x: 267.22, y: -74.15}
+    Z: 5.8
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a resort path lamp: a low post with a lantern"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.25, 0.25, 1.4]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_resort_path_lamp_07
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: pathLamp
+    State: 
+    At: {x: 286.69, y: -75.55}
+    Z: 5.81
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a resort path lamp: a low post with a lantern"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.25, 0.25, 1.4]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_resort_path_lamp_08
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: pathLamp
+    State: 
+    At: {x: 305.68, y: -71.14}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a resort path lamp: a low post with a lantern"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.25, 0.25, 1.4]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_resort_path_lamp_09
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: pathLamp
+    State: 
+    At: {x: 321.46, y: -59.68}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a resort path lamp: a low post with a lantern"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.25, 0.25, 1.4]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_resort_path_lamp_10
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: pathLamp
+    State: 
+    At: {x: 329.92, y: -76.1}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a resort path lamp: a low post with a lantern"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.25, 0.25, 1.4]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_resort_path_lamp_11
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: pathLamp
+    State: 
+    At: {x: 319.91, y: -92.95}
+    Z: 5.87
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a resort path lamp: a low post with a lantern"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.25, 0.25, 1.4]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_resort_path_lamp_12
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: pathLamp
+    State: 
+    At: {x: 306.46, y: -103.2}
+    Z: 5.13
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a resort path lamp: a low post with a lantern"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.25, 0.25, 1.4]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_resort_gate_sign
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbResort (docs/art/rigs/cmb-resort-kit, Group B)'
+    Piece: gateSign
+    State: 
+    At: {x: 238.5, y: 1.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the resort’s sign at its gate on the road, on two posts with two lamps"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[3.5, 0.4, 2.4]'
+    - Key: cmb.lettering
+      Value: '"THE CUMBERLAND INN"'
+    - Key: cmb.question
+      Value: '"Q1"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  - Id: prop.cmb_resort_flagpole
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbMarina (docs/art/rigs/cmb-marina-kit, Group A)'
+    Piece: flagpole
+    State: 
+    At: {x: 190, y: -74}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a flagpole on the front lawn"'
+    - Key: cmb.artGroup
+      Value: '"B"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_resort"'
+  Lights:
+  - PieceId: prop.cmb_lodge_name_board
+    Preset: gooseneck
+    Pool: 1
+    ReachMetres: 3
+    At: {x: 0, y: -0.3, z: 0.4}
+    Colour: '#ffcf86'
+    Intensity: 0.6
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_dining_sign
+    Preset: gooseneck
+    Pool: 1
+    ReachMetres: 3
+    At: {x: 0, y: -0.3, z: 0.4}
+    Colour: '#ffcf86'
+    Intensity: 0.6
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_resort_path_lamp_01
+    Preset: 
+    Pool: 1
+    ReachMetres: 4
+    At: {x: 0, y: 0, z: 1.3}
+    Colour: '#ffcf86'
+    Intensity: 0.55
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_resort_path_lamp_02
+    Preset: 
+    Pool: 1
+    ReachMetres: 4
+    At: {x: 0, y: 0, z: 1.3}
+    Colour: '#ffcf86'
+    Intensity: 0.55
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_resort_path_lamp_03
+    Preset: 
+    Pool: 1
+    ReachMetres: 4
+    At: {x: 0, y: 0, z: 1.3}
+    Colour: '#ffcf86'
+    Intensity: 0.55
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_resort_path_lamp_04
+    Preset: 
+    Pool: 1
+    ReachMetres: 4
+    At: {x: 0, y: 0, z: 1.3}
+    Colour: '#ffcf86'
+    Intensity: 0.55
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_resort_path_lamp_05
+    Preset: 
+    Pool: 1
+    ReachMetres: 4
+    At: {x: 0, y: 0, z: 1.3}
+    Colour: '#ffcf86'
+    Intensity: 0.55
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_resort_path_lamp_06
+    Preset: 
+    Pool: 1
+    ReachMetres: 4
+    At: {x: 0, y: 0, z: 1.3}
+    Colour: '#ffcf86'
+    Intensity: 0.55
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_resort_path_lamp_07
+    Preset: 
+    Pool: 1
+    ReachMetres: 4
+    At: {x: 0, y: 0, z: 1.3}
+    Colour: '#ffcf86'
+    Intensity: 0.55
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_resort_path_lamp_08
+    Preset: 
+    Pool: 1
+    ReachMetres: 4
+    At: {x: 0, y: 0, z: 1.3}
+    Colour: '#ffcf86'
+    Intensity: 0.55
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_resort_path_lamp_09
+    Preset: 
+    Pool: 1
+    ReachMetres: 4
+    At: {x: 0, y: 0, z: 1.3}
+    Colour: '#ffcf86'
+    Intensity: 0.55
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_resort_path_lamp_10
+    Preset: 
+    Pool: 1
+    ReachMetres: 4
+    At: {x: 0, y: 0, z: 1.3}
+    Colour: '#ffcf86'
+    Intensity: 0.55
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_resort_path_lamp_11
+    Preset: 
+    Pool: 1
+    ReachMetres: 4
+    At: {x: 0, y: 0, z: 1.3}
+    Colour: '#ffcf86'
+    Intensity: 0.55
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_resort_path_lamp_12
+    Preset: 
+    Pool: 1
+    ReachMetres: 4
+    At: {x: 0, y: 0, z: 1.3}
+    Colour: '#ffcf86'
+    Intensity: 0.55
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  - PieceId: prop.cmb_resort_gate_sign
+    Preset: gooseneck
+    Pool: 1
+    ReachMetres: 3
+    At: {x: 0, y: 0.3, z: 2.4}
+    Colour: '#ffcf86'
+    Intensity: 0.6
+    When: dusk
+    WhoLights: 
+    Budget: 1
+    Note: 
+  RetiredIds: []
+  PlacementIds: []
