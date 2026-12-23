@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System.Collections;
 using System.IO;
 using HiddenHarbours.App;
@@ -20,7 +20,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
     public class NmcWinterTownTests
     {
-        const int Width = 960, Height = 540;
+        static readonly int Width = System.Environment.GetEnvironmentVariable("HH_OUTSKIRTS") == "1" ? 704 : 960, Height = Width * 9 / 16;
         WharfNightStage stage;
         RenderTexture target;
         System.Func<string, byte[]> original;
@@ -127,6 +127,23 @@ namespace HiddenHarbours.Tests.PlayMode
             var photo = stage.Track(new Texture2D(Width, Height, TextureFormat.RGB24, false));
             var raw = stage.Track(new Texture2D(Width, Height, TextureFormat.RGBAHalf, false, true));
             // Identical fixed print exposure on both sides. No extra lights or weather.
+            bool outskirts = System.Environment.GetEnvironmentVariable("HH_OUTSKIRTS") == "1";
+            var places = outskirts ? new (string name, float x, float y, float height)[] {
+                ("station", -154, 122, 51), ("store", -155, 138, 17), ("pumps", -155, 111, 26),
+                ("plant", -262, -41, 41), ("hall", -157, 64, 22), ("boat", -144, 239, 19),
+                ("fishing", -301, 126, 24), ("pool", -37, -78, 16), ("camp", -6, -58, 24),
+                ("market", 91, 130, 16), ("teal", -206, 118, 16),
+                ("water", 132, 87, 27), ("square", -208, 250, 24)
+            } : Views;
+            if (outskirts)
+            {
+                var textures = new System.Collections.Generic.HashSet<Texture>();
+                long bytes = 0;
+                foreach (var r in Object.FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include))
+                    if (r.sprite && textures.Add(r.sprite.texture))
+                        bytes += (long)r.sprite.texture.width * r.sprite.texture.height * 4;
+                Debug.Log($"Survey sheets {textures.Count} RGBA {bytes}");
+            }
             var ramp = new byte[65536];
             var clock = GameServices.Clock;
             Time.timeScale = 1;
@@ -143,10 +160,10 @@ namespace HiddenHarbours.Tests.PlayMode
                 Assert.IsFalse(ShaderUtil.ShaderHasError(reference));
             }
             foreach (var period in new[] { ("summer", Season.HighSummer, 12f), ("dusk", Season.TheTurn, 18f),
-                ("night", Season.HardWinter, 22f), ("parade", Season.HardWinter, 20f),
+                ("night", Season.HardWinter, 22f), ("parade", Season.HardWinter, outskirts ? 12f : 20f),
                 ("festive", Season.HardWinter, 22f) })
             {
-                float gain = period.Item2 == Season.HardWinter ? 10 : period.Item1 == "dusk" ? 3 : 1;
+                float gain = outskirts && period.Item1 == "parade" ? 1 : period.Item2 == Season.HardWinter ? 10 : period.Item1 == "dusk" ? 3 : 1;
                 for (int i = 0; i < 32768; i++)
                 {
                     float v = Mathf.HalfToFloat((ushort)i);
@@ -162,13 +179,23 @@ namespace HiddenHarbours.Tests.PlayMode
                     foreach (var mount in Object.FindObjectsByType<UnityEngine.Rendering.SortingGroup>())
                         if (mount.name.StartsWith("Midwinter "))
                             Debug.Log("Survey mount " + mount.transform.parent.name);
-                foreach (var view in Views)
+                foreach (var view in places)
                 {
+                    if (outskirts)
+                    {
+                        bool paradeView = view.name == "square" || view.name == "water";
+                        if (paradeView && period.Item1 != "night" && period.Item1 != "festive") continue;
+                        if (!paradeView && period.Item1 == "night" && view.name != "store" && view.name != "pool") continue;
+                        if (period.Item1 == "dusk" && view.name != "plant" && view.name != "hall") continue;
+                        if (period.Item1 == "festive" && !paradeView && view.name != "hall" && view.name != "pumps" && view.name != "boat" && view.name != "store") continue;
+                        if (period.Item1 == "parade" && view.name != "plant" && view.name != "pool" && view.name != "fishing") continue;
+                        if (period.Item1 == "summer" && view.name == "store") continue;
+                    }
                     if (view.name == "road" && period.Item1 != "night") continue;
                     cam.orthographicSize = view.height / 2;
                     cam.transform.position = new Vector3(view.x, view.y, cam.transform.position.z);
                     for (int i = 0; i < 36; i++) yield return null;
-                    if (period.Item1 == "night" && (view.name == "street" || view.name == "wharf"))
+                    if (outskirts ? period.Item1 == "summer" && (view.name == "station" || view.name == "plant") : period.Item1 == "night" && (view.name == "street" || view.name == "wharf"))
                     {
                         var watch = System.Diagnostics.Stopwatch.StartNew();
                         for (int i = 0; i < 120; i++) yield return null;
@@ -242,3 +269,4 @@ namespace HiddenHarbours.Tests.PlayMode
     }
 }
 #endif
+
