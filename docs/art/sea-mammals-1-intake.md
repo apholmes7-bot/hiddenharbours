@@ -2,6 +2,16 @@
 
 Everything is in `docs/art/rigs/sea-mammals-1/` (start with its `README.md`). Nothing there has been run in the game.
 
+## Ruled by the director, 2026-12-23
+"i go with your leans", on the four questions of pull request 1954:
+1. **The big whales are a bending mesh,** the humpback and the minke. Their sheets stay as the picture the mesh must
+   match, and need not be imported. Seal, porpoise and pilot whale stay pictures.
+2. **The camera frame is not widened** for a whole humpback. Her picture is the tail.
+3. **Porpoises pass the cliff walk as they do now,** about every 72 s while the tide is above -0.1.
+4. **Small animals get a closer album picture.** Our proposal: crop the middle 5 x 3.5 m of the frame for the porpoise,
+   which draws it twice as long in the same 48 x 34 pixels. The size and which animals count as small are the game
+   side's to settle, as data. What counts as in the frame stays 10 x 7 m.
+
 ## The seal, two ways
 - **Sheet A, `sheets/Seal.png`, fits today's code frame for frame:** 480 x 200, same cells, pivot, facing and spare
   cells, coats by multiplying. **The game must cast a shadow first:** the old sheet had one painted, this has none.
@@ -18,7 +28,7 @@ Everything is in `docs/art/rigs/sea-mammals-1/` (start with its `README.md`). No
   drawn at, `body_axis_depth_m`) x 0.766 x 32 pixels.
 - **Habits.** Copy `habits/seaMammalHabits.js`; `vectors/` holds 240 schedule rows or more a species and three boat
   runs each. Ask it from `totalSeconds`; save nothing.
-- **Mesh.** `bodyMesh()` and `clips()` are ready. For the humpback, 421 MiB of pictures against 167 KB: we advise a mesh.
+- **Mesh.** `bodyMesh()` and `clips()` are ready. For the humpback, 421 MiB of pictures against 167 KB. **Ruled: a mesh** (below).
 
 ## Camera (`Photography/PhotoCamera.asset`)
 - A **Subjects** row for each animal (names in `WORDS.md`), and a **Places** row for `region.south_water`.

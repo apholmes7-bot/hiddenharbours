@@ -87,7 +87,7 @@ Sources, and what no source could be found for, are in `FACTS.md`.
 
 ## Pictures or a mesh for the big whales?
 The humpback, three clips (travel under, roll, tail up): **421 MiB unpacked as pictures (2.2 MB of files), 167 KB as a
-bending mesh.** All its clips: 685 MiB against 174 KB. **Advice: mesh for the humpback and the minke.** Seal and
+bending mesh.** All its clips: 685 MiB against 174 KB. **Ruled 2026-12-23: a mesh for the humpback and the minke.** Seal and
 porpoise stay pictures (0.8 MB of files together).
 
 ## Known weak spots
