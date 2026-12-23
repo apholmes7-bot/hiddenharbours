@@ -83,6 +83,12 @@ namespace HiddenHarbours.App.Editor
             }
         }
 
+        // Walk-in shops remove their walls when entered. Mount the trim on the
+        // shell itself so it goes away with the wall, including the emissive pass.
+        public static IEnumerable<Piece> ShopTrim() => Street.pieces.Where(p =>
+            p.role == "dressing" && p.season != "closed hours" &&
+            NmcMainStreetShops.All.Any(shop => p.id.StartsWith(shop.RecordId + ".", StringComparison.Ordinal)));
+
         public static IEnumerable<Piece> Furniture()
         {
             foreach (var p in Street.pieces.Concat(Wharf.pieces))
@@ -102,8 +108,11 @@ namespace HiddenHarbours.App.Editor
                     p.picture = "nm_clean_" + Path.GetFileName(p.picture);
                 yield return p;
             }
+            var trim = ShopTrim().Select(p => p.id).ToHashSet();
             foreach (var p in Street.pieces)
             {
+                // FestiveLights owns the garlands on the working lamp posts.
+                if (p.picture == "nm_PostGarland" || trim.Contains(p.id)) continue;
                 // The east block was replaced by a working wholesaler with a different door.
                 if (p.role == "dressing" && p.building != "east_block" && p.season != "closed hours") yield return p;
                 if (p.role == "square" && p.season != "winter" && p.season != "parade" && p.season != "shoulder"
@@ -137,6 +146,20 @@ namespace HiddenHarbours.App.Editor
             {
                 var host = scene.Docs.Single(d => d.ClassId == 1 && !d.Stripped && d.Field("m_Name") == p.id);
                 fields.Add("  - {fileID: " + host.FileId + "}");
+            }
+            fields.Add("  _shopTrim:");
+            foreach (var p in ShopTrim())
+            {
+                var shop = NmcMainStreetShops.All.Single(s => p.id.StartsWith(s.RecordId + ".", StringComparison.Ordinal));
+                string guid = AssetDatabase.AssetPathToGUID(shop.Shell.PrefabPath);
+                var instance = scene.Docs.Single(d => d.ClassId == 4 && d.Stripped &&
+                    ObjRef.Parse(d.Field("m_CorrespondingSourceObject")).Guid == guid);
+                fields.Add("  - Shop: {fileID: " + instance.FileId + "}");
+                fields.Add("    Id: " + p.id);
+                fields.Add("    Season: " + p.season);
+                fields.Add("    Trim: " + W.SpriteAsset(Load(p.picture)).Sprite.Yaml);
+                if (File.Exists(Art + p.picture + "_night.png"))
+                    fields.Add("    Glass: " + W.SpriteAsset(Load(p.picture + "_night")).Sprite.Yaml);
             }
             fields.Add("  _mounts:");
             void Existing(string name, string period)
