@@ -30,11 +30,12 @@
     const p=ring(A,w,h), q=ring(B,w2,h2), nn=[vm(F.u,-1),F.r,F.u,vm(F.r,-1)];
     for(let k=0;k<4;k++){ const j=(k+1)%4; fc(f,[p[k],p[j],q[j],q[k]],m,b,o.db,nn[k]); }
     if(o.caps!==0){ fc(f,p,m,b,o.db,vm(F.ax,-1)); fc(f,q,m,b,o.db,F.ax); } return f; }
-  function cyl(A,B,r0,r1,n,m,b,o){ o=o||{}; const F=frame(A,B), f=[], d=(a)=>va(vm(F.r,Math.cos(a)),vm(F.u,Math.sin(a))), p=[], q=[];
+  function cyl(A,B,r0,r1,n,m,b,o){ o=o||{}; { const R=Math.max(r0,r1); n=R<0.13?Math.min(n,5):R<0.30?Math.min(n,6):R<0.60?Math.min(n,8):n; } const F=frame(A,B), f=[], d=(a)=>va(vm(F.r,Math.cos(a)),vm(F.u,Math.sin(a))), p=[], q=[];
     for(let k=0;k<n;k++){ const e=d(2*Math.PI*(k+0.5)/n); p.push(va(A,vm(e,r0))); q.push(va(B,vm(e,r1))); }
     for(let k=0;k<n;k++){ const j=(k+1)%n; fc(f,[p[k],p[j],q[j],q[k]],m,b,o.db,d(2*Math.PI*(k+1)/n)); }
     const c=o.caps==null?1:o.caps; if(c) fc(f,q,o.mc||m,o.bc==null?b:o.bc,o.db,F.ax); if(c>1) fc(f,p,o.mc||m,o.bc==null?b:o.bc,o.db,vm(F.ax,-1)); return f; }
-  const tube=(A,B,r,m,b)=>beam(A,B,r*2,r*2,m,b,{caps:0});
+  // a thin bar is three-sided with a flat top; a thick one square
+  const tube=(A,B,r,m,b)=>{ if(r>0.065) return beam(A,B,r*2,r*2,m,b,{caps:0}); const K=frame(A,B), f=[], d=[Math.PI/2+1.047,Math.PI/2-1.047,-Math.PI/2].map(a=>va(vm(K.r,Math.cos(a)*r*1.3),vm(K.u,Math.sin(a)*r*1.3))); for(let k=0;k<3;k++){ const j=(k+1)%3; fc(f,[va(A,d[k]),va(A,d[j]),va(B,d[j]),va(B,d[k])],m,b,0,va(d[k],d[j])); } return f; };
   const ngon=(n,r,map)=>{ const p=[]; for(let k=0;k<n;k++){ const a=2*Math.PI*(k+0.5)/n; p.push(map(r*Math.cos(a),r*Math.sin(a))); } return p; };
   const rrect=(a,b,c,d,k)=>[[a+k,c],[b-k,c],[b,c+k],[b,d-k],[b-k,d],[a+k,d],[a,d-k],[a,c+k]];
   const moved=(fs,fn)=>fs.map(f=>Object.assign({},f,{ v:f.v.map(fn) }));
@@ -77,8 +78,8 @@
   function buildHull(o){
     // rows of the shell at a station: bottom, bilge, boot, line, then plate strakes to the rail with their seams between
     const S=o.seams, w=0.045, HB=o.hullB==null?0.85:o.hullB, PL=(i)=>HB+((i&1)?-0.30:0.0);
-    const rows=(u)=>{ const s=station(u), k=s.kz, r=[k,lerp(k,DWL,0.30),lerp(k,DWL,0.68),Z_BOOT,Z_LINE]; for(const f of S){ const z=Z_LINE+f*(s.sh-Z_LINE); r.push(z-w,z+w); } r.push(s.sh-0.16,s.sh); return r; };
-    const paint=[['boot',-0.4],['boot',-0.2],['boot',0],['line',0]]; S.forEach((f,i)=>{ paint.push(['hull',PL(i)],['hull',HB-1.0]); }); paint.push(['hull',PL(S.length)],['hullE',HB+0.55]);
+    const rows=(u)=>{ const s=station(u), k=s.kz, r=[k,lerp(k,DWL,0.36),Z_BOOT,Z_LINE]; for(const f of S){ const z=Z_LINE+f*(s.sh-Z_LINE); r.push(z-w,z+w); } r.push(s.sh-0.16,s.sh); return r; };
+    const paint=[['boot',-0.3],['boot',0],['line',0]]; S.forEach((f,i)=>{ paint.push(['hull',PL(i)],['hull',HB-1.0]); }); paint.push(['hull',PL(S.length)],['hullE',HB+0.55]);
     for(const s of [-1,1]) for(let i=0;i+1<COLS.length;i++){ const a=COLS[i], b=COLS[i+1], ra=rows(a), rb=rows(b); at('hull','shell');
       for(let k=0;k<paint.length;k++) add(fc([],[hp(s,a,ra[k]),hp(s,b,rb[k]),hp(s,b,rb[k+1]),hp(s,a,ra[k+1])],paint[k][0],paint[k][1],0,[s,0,0.001])); }
     at('hull','shell');
@@ -103,7 +104,7 @@
         at('hull','trim'); const wide=inB(mid)?0.16:0.06, cm=o.cap||'hull', T=(u,x,z)=>{ const p=hp(s,u,station(u).sh); return [p[0]+s*x,p[1],p[2]+z]; };
         add(fc([],[T(a,0.04,0.06),T(b,0.04,0.06),T(b,-TH-wide,0.06),T(a,-TH-wide,0.06)],cm,o.capB==null?0.4:o.capB,0.02,[0,0,1]));
         add(fc([],[T(a,0.04,0.06),T(b,0.04,0.06),T(b,0.04,-0.03),T(a,0.04,-0.03)],cm,-0.2,0.02,[s,0,0])); add(fc([],[T(a,-TH-wide,0.06),T(b,-TH-wide,0.06),T(b,-TH-wide,-0.03),T(a,-TH-wide,-0.03)],cm,-0.9,0.02,[-s,0,0]));
-        acc+=yb-ya; if(inB(mid)&&A.sh-za>0.5&&acc>1.5&&yb-ya>0.4){ acc=0; const x=xAt(a,za)-TH, x1=xAt(a,A.sh)-TH, y=ya; at('hull','lining');
+        acc+=yb-ya; if(inB(mid)&&A.sh-za>0.5&&acc>(o.knee||1.5)&&yb-ya>0.4){ acc=0; const x=xAt(a,za)-TH, x1=xAt(a,A.sh)-TH, y=ya; at('hull','lining');
           for(const e of [-0.03,0.03]) add(fc([],[[s*x1,y+e,A.sh-0.05],[s*(x1-0.12),y+e,A.sh-0.05],[s*(x-0.34),y+e,za],[s*x,y+e,za]],'deck',-0.6,0,[0,e,0]));
           add(fc([],[[s*(x1-0.12),y-0.03,A.sh-0.05],[s*(x1-0.12),y+0.03,A.sh-0.05],[s*(x-0.34),y+0.03,za],[s*(x-0.34),y-0.03,za]],'deck',0.2,0,[-s,0,0.2])); } } }
     { const S0=station(0), y=yAtU(0,S0.sh), z=dz(y); at('hull','lining'); add(pY([],1,y+TH,-(S0.ws-TH),S0.ws-TH,z-0.02,S0.sh,'deck',-1.0)); at('hull','trim');

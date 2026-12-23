@@ -5,7 +5,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { KIT } from './draw.mjs';
 export const SHIPS = [['coastalPacketIsoRig', 'CoastalPacketIso', 'coastal_packet'], ['tankerIsoRig', 'TankerIso', 'tanker'], ['cargoShipIsoRig', 'CargoShipIso', 'cargo_ship'], ['oilProductsShipIsoRig', 'OilProductsShipIso', 'oil_products_ship'], ['islandCoasterIsoRig', 'IslandCoasterIso', 'island_coaster'], ['containerCoasterIsoRig', 'ContainerCoasterIso', 'container_coaster'], ['reeferShipIsoRig', 'ReeferShipIso', 'reefer_ship'], ['fuelCoasterIsoRig', 'FuelCoasterIso', 'fuel_coaster']];
 const S = (f) => fs.readFileSync(path.join(KIT, 'src', f), 'utf8').replace(/\r\n/g, '\n');
-export const coreText = () => ['core-a.js', 'core-b.js', 'core-c.js', 'core-d.js'].map(S).join('');
+export const coreText = () => ['core-a.js', 'core-b.js', 'core-c.js', 'core-d.js', 'core-e.js'].map(S).join('');
 const A = '  // >>>> shipyard core\n', B = '  // <<<< shipyard core\n';
 export function rigText(stem) { const s = S(stem + '.js'), k = s.indexOf('//@@CORE\n'); if (k < 0) throw new Error(stem + ': no //@@CORE'); return s.slice(0, k).replace(/ +$/, '') + A + coreText() + B + s.slice(k + 9); }
 if (process.argv[1] && path.basename(process.argv[1]) === 'build.mjs') { const check = process.argv.includes('--check'); let bad = 0; const cores = new Set();

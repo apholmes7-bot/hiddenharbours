@@ -5,7 +5,7 @@
  "hull": "coastal_packet",
  "label": "Coastal packet · 60 m",
  "kind": "ship",
- "derivedFromRigSha256": "5454abae627d732d459570459aa5203b418f459617299dc7216f48b28e5778a9",
+ "derivedFromRigSha256": "9c14c70e68182fd444336e0ab70d620d0ef2a628200c23977823cf9463fce10e",
  "authoring": "Written by the rig: CoastalPacketIso.byId('coastal_packet').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -6088,8 +6088,8 @@
  "qa": {
   "fitCheck": {
    "tol": 0.01,
-   "faces": 2136,
-   "vertices": 8970,
+   "faces": 1882,
+   "vertices": 7857,
    "outside": 0,
    "worst": 0,
    "worstAt": null
