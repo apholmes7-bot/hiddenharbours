@@ -1,0 +1,138 @@
+{
+ "schema": "hh.vehicle-dash/1",
+ "id": "vehicle_dash.utility_quad",
+ "title": "Utility quad",
+ "shape": "pod",
+ "size": [600, 144],
+ "vehicles": [
+  {
+   "id": "vehicle.utility_quad",
+   "top_speed": 9,
+   "reverse": 3
+  }
+ ],
+ "speed_full_scale": 10,
+ "stack": [
+  {
+   "piece": "dash_piece.utility_quad_frame",
+   "at": [154, 0],
+   "layer": "body"
+  },
+  {
+   "piece": "dash_piece.utility_quad_paint",
+   "at": [210, 12],
+   "layer": "paint"
+  },
+  {
+   "piece": "dash_piece.utility_quad_speed",
+   "at": [262, 7],
+   "layer": "instrument",
+   "slot": "speed"
+  },
+  {
+   "piece": "dash_piece.utility_quad_lamps",
+   "at": [256, 84],
+   "layer": "lamps"
+  },
+  {
+   "piece": "dash_piece.utility_quad_bars_left",
+   "at": [10, 17],
+   "layer": "wheel"
+  },
+  {
+   "piece": "dash_piece.utility_quad_bars_right",
+   "at": [300, 17],
+   "layer": "wheel"
+  },
+  {
+   "piece": "dash_piece.utility_quad_thumb",
+   "at": [478, 34],
+   "layer": "over",
+   "at_steer": [
+    [478, 34],
+    [479, 36],
+    [480, 38],
+    [481, 40],
+    [482, 43],
+    [482, 45],
+    [482, 47],
+    [482, 49],
+    [482, 52],
+    [482, 54],
+    [481, 56],
+    [480, 58],
+    [479, 60],
+    [478, 63],
+    [476, 65],
+    [475, 67],
+    [473, 69]
+   ]
+  },
+  {
+   "piece": "dash_piece.utility_quad_wet",
+   "at": [154, 0],
+   "layer": "wet"
+  }
+ ],
+ "slots": [
+  {
+   "name": "speed",
+   "rect": [262, 7, 76, 70],
+   "holds": "dash_piece.utility_quad_speed",
+   "blank": "dash_piece.utility_quad_blank"
+  }
+ ],
+ "tile": null,
+ "phone": {
+  "rows": 104,
+  "x": null,
+  "width": 600,
+  "pedals_from": null,
+  "note": "centred"
+ },
+ "touch": [
+  {
+   "what": "steer left",
+   "rect": [18, 40, 150, 60],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "steer right",
+   "rect": [432, 40, 150, 60],
+   "control": "steer",
+   "status": "proposal",
+   "how": "hold"
+  },
+  {
+   "what": "lamps",
+   "rect": [278, 60, 44, 44],
+   "control": "lamp_switch",
+   "status": "proposal",
+   "how": "press"
+  }
+ ],
+ "cab": {
+  "px_per_m": 32,
+  "size": [24, 6],
+  "rows": [
+   "......llllllllllll......",
+   ".wwwwwwwwdddfddwwwwwwww.",
+   "w.....dddwwwwwwddd.l...w",
+   "......dddddddddddd.d....",
+   "......dddddddddddd.d....",
+   "......dddddddddddd.d...."
+  ],
+  "key": {
+   ".": null,
+   "l": "#474e55",
+   "d": "#2e3338",
+   "w": "#191c20",
+   "f": "#e8eef0",
+   "s": "#2f6079"
+  },
+  "note": "seen from the driver's side; left is the driver's door"
+ },
+ "bytes": 10531684
+}
