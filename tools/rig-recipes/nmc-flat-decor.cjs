@@ -12,9 +12,12 @@ for (const key of ctx.WharfDecor.list()) {
     const {sheetW, sheetH, cellW, cellH, pivotX, pivotY} = recipe.pack;
     const rgba = Buffer.alloc(sheetW * sheetH * 4);
     recipe.grid.axes[0].values.forEach((dir, i) => {
-        const im = ctx.NineMileCreek1.cleanDecor(key, dir, recipe.call.opts);
+        // Never erase thin ropes or slats when removing dither on the shared sheets.
+        const im = ctx.NineMileCreek1.cleanDecor(key, dir, recipe.call.opts, true);
+        const original = ctx.WharfDecor.render(key, dir, recipe.call.opts);
         for (let y = 0; y < im.h; y++) for (let x = 0; x < im.w; x++) {
             const from = 4 * (y * im.w + x);
+            if (im.rgba[from + 3] !== original[from + 3]) throw Error(key + ' changed silhouette ' + dir);
             if (!im.rgba[from + 3]) continue;
             const u = x - im.px + pivotX, v = y - im.py + pivotY;
             if (u < 0 || v < 0 || u >= cellW || v >= cellH) throw Error(key + ' outside cell ' + dir);
