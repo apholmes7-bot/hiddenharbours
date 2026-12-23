@@ -967,8 +967,18 @@
       qa: { fitCheck: fc, flotation: Object.assign({ designKg: 358000, note: 'the loft under DWL, sea water: a deep, heavy-displacement banker, loaded' }, X.hydro(DWL)) } };
   };
 
+  // Project the three drawn boxes with the same camera and rock as render.
+  // There is no masthead lamp on this rig.
+  function navMounts(dir, opts) {
+    const basis = camBasis(Object.assign(poseOf(opts || {}), { dir }));
+    const at = ([x, y, z]) => {
+      const p = projVert(x, y, z, basis, CELL);
+      return { x:p.sx, y:p.sy };
+    };
+    return { port:at(LAMPS.port), star:at(LAMPS.starboard), stern:at(LAMPS.stern) };
+  }
   const H = { W: CELL.W, H: CELL.H, PX, DIRS: 8, pivot: { x: CELL.cx, y: CELL.cy }, defaultElev: DEFAULT_ELEV, KEYLINE_DEFAULT, order: ORDER.slice(),
-    id: HULL_ID, label: LABEL, kind: 'ship', LV, RO, GHOST_ROLES, ROCK, rock: rockMotion,
+    id: HULL_ID, label: LABEL, kind: 'ship', LV, RO, GHOST_ROLES, ROCK, rock: rockMotion, navMounts,
     PAINTS, matsFor, schemeIds: PAINTS.map((p) => p.id), defaultScheme: DEFAULT_SCHEME,
     faceList, partFaces, interiorFaces, doorFaces, geometry, walk: walkOf, fitCheck, render, renderCut,
     DWL, cockpitZ: COCKPIT_Z, loa: L, L, GAIN, BIAS, LN, BAYER, loft: X, hydro: X.hydro, HOUSE: { trunk: TRUNK, rooms: ROOM }, TAGS: { dory: TAG_DORY }, RAMPS: ALL_RAMPS,
