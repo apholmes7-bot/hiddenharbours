@@ -18,8 +18,8 @@ MonoBehaviour:
   SourceSidecar: docs/art/rigs/gameplay/musselBoatIsoRig.mussel_boat.walk.json
   SourceInteriorRig: docs/art/rigs/musselBoatIsoRig.js
   SourceHullRig: docs/art/rigs/musselBoatIsoRig.js
-  InteriorRigSha256: 1d0ff10b950add8ee4581bfc764ebbd51a5210dc66b87e4419b92e7807111209
-  HullRigSha256: 1d0ff10b950add8ee4581bfc764ebbd51a5210dc66b87e4419b92e7807111209
+  InteriorRigSha256: ff379bb87728b3b8bbfda61981ca470495dd1a3d280a86e88166b15c3e2c23f7
+  HullRigSha256: ff379bb87728b3b8bbfda61981ca470495dd1a3d280a86e88166b15c3e2c23f7
   PixelsPerMetre: 32
   CellPixels: {x: 380, y: 300}
   PivotPixels: {x: 190, y: 180}

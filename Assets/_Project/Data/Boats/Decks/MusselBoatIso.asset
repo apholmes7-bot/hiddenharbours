@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.mussel_boat_iso
   SourceSidecar: docs/art/rigs/gameplay/musselBoatIsoRig.mussel_boat.walk.json
   SourceRig: docs/art/rigs/musselBoatIsoRig.js
-  DerivedFromRigSha256: 1d0ff10b950add8ee4581bfc764ebbd51a5210dc66b87e4419b92e7807111209
+  DerivedFromRigSha256: ff379bb87728b3b8bbfda61981ca470495dd1a3d280a86e88166b15c3e2c23f7
   LoaMeters: 10.5
   Areas:
   - Id: deck
@@ -142,7 +142,7 @@ MonoBehaviour:
     Kind: 0
     Outline:
     - {x: 1.33, y: 2.75}
-    - {x: -0.002, y: 2.75}
+    - {x: 1.441, y: 2.75}
     - {x: 1.552, y: 2.98}
     - {x: 1.442, y: 3.23}
     - {x: 1.293, y: 3.48}
@@ -157,7 +157,7 @@ MonoBehaviour:
     - {x: -1.293, y: 3.48}
     - {x: -1.442, y: 3.23}
     - {x: -1.552, y: 2.98}
-    - {x: 0.002, y: 2.75}
+    - {x: -1.441, y: 2.75}
     - {x: -1.33, y: 2.75}
     - {x: -1.33, y: 2.98}
     - {x: 1.33, y: 2.98}
@@ -172,7 +172,7 @@ MonoBehaviour:
       - {x: 0.85, y: 3.83}
       - {x: 0.85, y: 5.01}
       - {x: -0.01, y: 5.01}
-    HeightPlane: {x: 9.619963e-18, y: 0, z: 1.45}
+    HeightPlane: {x: 0, y: 0, z: 1.45}
     HeightResidualMax: 0
     Bounds: {x: -1.552, y: 2.75, z: 1.552, w: 4.33}
   - Id: doorway
@@ -237,7 +237,7 @@ MonoBehaviour:
     Type: cleat
     PositionMeters: {x: 0, y: 4.3, z: 1.76}
   HasHelmStation: 1
-  HelmStationLocalMeters: {x: 0.55, y: 1.62, z: 1.31}
+  HelmStationLocalMeters: {x: 0.05, y: 1.7, z: 0.8}
   HelmStationSource: anchors.helm
   WalkCenter: {x: 0, y: -0.31500006}
   WalkHalfExtents: {x: 1.881, y: 4.645}
