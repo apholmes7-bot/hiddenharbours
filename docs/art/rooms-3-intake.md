@@ -147,10 +147,9 @@ House 1 (centre), house 4 (east), the store (chimney), the hall, cottage 3 and c
 1. **The inn's upstairs corridor stays in the middle** of the house, between the guest rooms and the service rooms.
 2. **Rooms are loaded when the player comes near their door**, not all at once. Cumberland's fill their whole allowance.
 3. **The barns' haylofts stay shut.** The ladders end at a closed hatch.
-4. **The canteen and the two change huts: the records are to say facing 4**, as their pictures and rooms are drawn. For the game side, not done here: `Dir: 6` to `Dir: 4` in
-   `Assets/_Project/Data/KeyScenes/KeyScene_cmb_north_beach.asset` for `structure.cmb_beach_canteen`, `structure.cmb_change_hut_1` and `structure.cmb_change_hut_2`, and for the row mounted on the
-   canteen (over the hatch); and the same rows in `docs/design/cmb-key-scenes/rows.tsv`. The 6 was kept on purpose (`cmb-shore-kit/README.md`: the buildings face the beach, and the camera
-   never shows an east wall), so look for anything that reads it: stations, sort lines, pins and tests.
+4. **The canteen and the two change huts face 4 in the records too**, as their pictures and rooms are drawn. The records said 6 (east, to the beach). Changed here, at the director's word:
+   the three buildings and the canteen's sign in `KeyScene_cmb_north_beach.asset`, in the script that writes it and in `rows.tsv`; the sign's point, from the east end wall to the front wall over
+   the hatch (31, -242.1); and what repeats the facing (the shore kit's words, check, manifest, sidecars and pins; the finish kit's `places.tsv`). No building picture changed.
 
 ## Still a stand-in, or left out
 

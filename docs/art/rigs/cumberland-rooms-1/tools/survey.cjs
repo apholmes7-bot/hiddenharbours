@@ -35,7 +35,7 @@ Nothing outside was changed. The picture decides where a door is; the sidecar de
 | building | one says | the other says | used |
 |---|---|---|---|
 | house 3 | sidecar: front door at e 6.6, past the wall's end at 6 | the picture: e 0.6, under the little gable | 0.6 |
-| canteen, both change huts | records: facing 6 | pictures and sidecars: drawn at 4 | 4 |
+| canteen, both change huts | records: facing 6 until the director settled it, now 4 | pictures and sidecars: drawn at 4 | 4 |
 | cove and point houses | words: bathroom window on the east | drawn bathroom vent on the west (e -3.0, -3.4) | the words; the vents are listed, not moved |
 | brook house | words: bathroom at the north end | drawn vent at n -1 | the words |
 | boat shed | sidecar: two doors | the picture: a second man door at e 8.9 | both are kept |

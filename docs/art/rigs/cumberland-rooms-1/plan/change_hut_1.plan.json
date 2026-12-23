@@ -13,7 +13,7 @@
  "floorAboveGround": 0.12,
  "groundPoint": "the pictures’ pivot is the building’s own ground point, lifted by the floor’s height",
  "notes": [
-  "The record says facing 6; the picture is drawn at 4 and so is this.",
+  "Record, picture and room all face 4.",
   "Two cubicles and the toilet between them."
  ],
  "storeys": {
