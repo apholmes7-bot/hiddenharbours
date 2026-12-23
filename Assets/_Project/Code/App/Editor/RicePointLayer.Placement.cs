@@ -22,6 +22,8 @@ namespace HiddenHarbours.App.Editor
             var root = Child(scene.GetRootGameObjects().Single(o => o.name == "LandRegion").transform,
                 Root, Vector2.zero).transform;
             Place(root, "Harbour", "wharf");
+            Place(root, "Harbour", "harbour_works");
+            Place(root, "Landing", "fish_landing");
             if (!EditorSceneManager.SaveScene(scene)) throw new IOException(plan.ScenePath);
             AssetDatabase.SaveAssets();
             Debug.Log("RPT: refreshed " + root.GetComponentsInChildren<SpriteRenderer>(true).Length + " pictures");
@@ -32,6 +34,12 @@ namespace HiddenHarbours.App.Editor
             var record = AssetDatabase.LoadAssetAtPath<KeySceneDef>(Records + key + ".asset");
             var parent = Child(root, record.Id, Vector2.zero).transform;
             var pieces = Load(group, out var rows);
+            if (group == "Landing")
+            {
+                // The yard gear shares the works' bake, but belongs to the landing record.
+                foreach (var item in Load("Harbour", out var shared)) pieces.Add(item.Key, item.Value);
+                rows.AddRange(shared);
+            }
             var placed = new HashSet<string>();
             foreach (var row in rows.Where(r => r.Get("scene").Text == record.Id))
             {
@@ -104,6 +112,8 @@ namespace HiddenHarbours.App.Editor
                 case "prop.wharf_ladder_nmc": path = "Wharf/Fenders/SetPiece_wharfLadderNmc"; break;
                 case "standpipe": path = "Utility/standpipe"; break;
                 case "pump_sSingle_diesel": path = "FuelStorage/Iso/" + p.Piece; break;
+                case "netFrame": case "netReel": case "woodStack": case "bench":
+                case "pallet": case "weighScale":
                 case "toteStack": case "crateStack": case "trawlDoor": case "netPile":
                     path = "Wharf/Decor/" + p.Piece; break;
                 default: return false;
