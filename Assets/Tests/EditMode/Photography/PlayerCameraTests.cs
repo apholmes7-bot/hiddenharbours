@@ -177,6 +177,38 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.NotNull(_def.ValidationError());
         }
 
+
+        [Test]
+        public void LandAnimalsCanRunAndOnlyTheFoxHasAPounce()
+        {
+            const string fox = "wildlife.red_fox", hare = "wildlife.snowshoe_hare";
+            _def.Subjects.Add(new PhotoSubjectEntry
+            {
+                SubjectId = fox, DisplayName = "red fox", PluralName = "red foxes",
+                PoseWords = new[] { "", "", "running", "", "" },
+                Moments = { new PhotoMomentEntry { Id = "moment.fox_pounce", Quality = 1f } }
+            });
+            _def.Subjects.Add(new PhotoSubjectEntry
+            {
+                SubjectId = hare, DisplayName = "snowshoe hare", PluralName = "snowshoe hares",
+                PoseWords = new[] { "", "", "bounding", "", "" }
+            });
+            Assert.IsNull(_def.ValidationError());
+            Assert.AreEqual("resting", _def.PoseWord(fox, WildlifePose.Resting));
+            Assert.AreEqual("sliding in", _def.PoseWord(Seal, WildlifePose.Sliding));
+            var save = new SaveData();
+            var model = new PhotoCameraModel(_def);
+            model.Raise();
+            var list = new[] { fox, hare }.Select(id =>
+                new WildlifeSighting(id, model.Aim, WildlifePose.Sliding, 0, "moment.fox_pounce")).ToArray();
+            Assert.AreEqual(PhotoShotOutcome.Kept, model.Shoot(save, Local, Vector2.zero, 0d, Region, 1f, list, 2));
+            Assert.AreEqual(100, model.LastResults[0].Score);
+            Assert.AreEqual(45, model.LastResults[1].Score);
+            var lines = NotebookPhotoPage.Entries(save, Local, _def, 1800f).Single().Lines;
+            Assert.AreEqual("Red fox, running", lines[0]);
+            Assert.AreEqual("Snowshoe hare, bounding", lines[1]);
+        }
+
         // ---- scoring ------------------------------------------------------------------------------
 
         [Test]

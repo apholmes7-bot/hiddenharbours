@@ -27,6 +27,9 @@ namespace HiddenHarbours.Core
         [Tooltip("What the album calls several (\"grey seals\").")]
         public string PluralName = "";
 
+        [Tooltip("Optional in WildlifePose order. Blank entries use the camera's shared words.")]
+        public string[] PoseWords = Array.Empty<string>();
+
         [Tooltip("Album only. Leave both dimensions at zero for the full viewfinder.")]
         [Min(0f)] public float CropWidthMetres;
         [Min(0f)] public float CropHeightMetres;
@@ -291,6 +294,14 @@ namespace HiddenHarbours.Core
         }
 
         /// <summary>The pose word; empty for a pose the table lacks.</summary>
+        public string PoseWord(string subjectId, WildlifePose pose)
+        {
+            var words = Subject(subjectId)?.PoseWords;
+            int i = (int)pose;
+            return words != null && i < words.Length && !string.IsNullOrWhiteSpace(words[i])
+                ? words[i] : PoseWord(pose);
+        }
+
         public string PoseWord(WildlifePose pose)
         {
             int i = (int)pose;
