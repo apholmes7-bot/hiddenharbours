@@ -134,15 +134,22 @@ every mass by itself. `thin` and `fall` are still drawn on request (`shape: 'thi
 - **A clump of snow sliding off a bough**, four frames: it leans, slides, falls in two, breaks up. Plain snow white,
   with no painted shade. `snowBit(frame)`.
 
-## Snow on bare limbs
+## Snow on bare limbs and twigs
 
 One exception to pass 6's snow rules, for trees that drop their leaves only. Under pass 6's rule a tree's nine thickest limbs
-held a few caps, and a bare wood hardly read as snowy. Now every limb about 2 px thick or more carries a **broken white line**
-along its upper side: one row on a thin limb, two or three on a thick one, more gaps the steeper it stands, none on one that
-is nearly upright, and always dark wood under it. Each fork holds a small heap. Thick limbs whiten first. On limbs 3 px thick
-or more, 73 to 82 % of the upper edge is white at full cover, by species (it was about half).
+held a few caps, and a bare wood hardly read as snowy.
 
-Twigs stay bare, as in pass 6. Conifers, dead wood, and the ground at a tree's foot are unchanged.
+- **Limbs** about 2 px thick or more carry a **broken white line** along the upper side: one row on a thin limb, two or three on
+  a thick one, more gaps the steeper it stands, none on one that is nearly upright, and always dark wood under it. On limbs
+  3 px thick or more, 73 to 82 % of the upper edge is white at full cover, by species (it was about half).
+- **Forks** hold a small heap.
+- **Twigs** 2 px deep or more are white along the top, in short lines. A twig one pixel deep stays wood. At full cover
+  14 to 39 % of a tree's twig pixels are white. They whiten after the
+  limbs, half the bunches at the second step of cover and half at the third.
+- **The wood stays whole.** Snow can only recolour what is drawn, and on snowy ground white wood is gone. So at every cover the
+  dark wood of a tree is one piece: no twig is ever cut loose to hang as a crumb.
+
+Conifers, dead wood, and the ground at a tree's foot are unchanged.
 
 ## Shadow
 
@@ -165,7 +172,7 @@ Pass 6's carried forward: `contract` (what the game depends on is pass 6's, word
 `lit`, `hue`, `bark`, `joined`, `pivot`, `seasons`, `lamp`, `shadow`, `snowedge`, `fruit`, `bakes`, `sums`.
 
 New: `outlines`, `trunks`, `headroom`, `coast`, `masses`, `feet`, `greens`, `leafsize`, `memory`, `same`, `twopicture`,
-`footprints`, `litter`, `snowline`, `southside`; and `light`, which only measures.
+`footprints`, `litter`, `snowline`, `twigsnow`, `southside`; and `light`, which only measures.
 `broken` breaks each new rule on purpose, in memory, and passes only if its check then fails.
 
 Where a check bends, and why:
@@ -193,11 +200,10 @@ Looked at at 1x, sheet by sheet.
 - **The yard white pine** reads as shelves on a pole. True to the tree, but plain beside the spruce.
 - **The shore drawings of a species lean alike**, but for the white spruce's third. Ten of one kind in a row read as one gust.
   Mix species along a shore.
-- **A bare crown in snow is still brown at its edge.** The limbs carry snow now, the fine twigs do not, and a wood tree is
-  mostly twigs. The tamarack and the mountain ash have hardly a limb thick enough for a line.
-  And against white ground the line makes a limb look thinner before it looks white; it shows best over trunks, roofs and
-  dark trees behind. Side by side, pass 6's bare maple and apple still look snowier: their limbs are long and open, and
-  pass 7's are thinner and half hidden by twigs.
+- **Bare crowns in snow are busy where many overlap.** The white lies in short lines, and a dense wood is a net of twigs, so
+  its far crowns sparkle a little. One tree alone, or a yard, does not.
+- **Snow stops at the leaf-dropping trees.** The dead spruce and the dead twigs under a wood conifer carry none, as in pass 6,
+  and look bare beside a frosted birch.
 - **The broken trunk's one stub** is small and easily lost at 1x.
 - **The apple** bears few apples: a fruit may not leave a scrap of leaf beside it, and small leaves leave few places.
 - **The leaves on the ground** are one drawing a species, sized to its wood form: under a yard tree one patch is too small, and
