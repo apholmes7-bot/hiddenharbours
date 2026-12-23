@@ -1,0 +1,121 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Washrooms",
+ "kind": "cmbYard",
+ "name": "A bench to wait on, a hose, a bucket",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_marina_washrooms",
+ "scene": "keyscene.cmb_marina_ashore",
+ "at": [
+  190.9,
+  -121.6
+ ],
+ "z": 3.4,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_marina_ashore, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Washrooms.png",
+  "w": 53,
+  "h": 59,
+  "pivotPx": [
+   28,
+   40
+  ],
+  "pivotUnity": [
+   0.528302,
+   0.322034
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 1.7,
+  "d": 1.7
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bench",
+   "pts": [
+    [
+     -0.85,
+     0.2
+    ],
+    [
+     0.85,
+     0.2
+    ],
+    [
+     0.85,
+     0.8
+    ],
+    [
+     -0.85,
+     0.8
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "hose",
+   "pts": [
+    [
+     -0.85,
+     -0.9
+    ],
+    [
+     -0.15,
+     -0.9
+    ],
+    [
+     -0.15,
+     -0.2
+    ],
+    [
+     -0.85,
+     -0.2
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bucket",
+   "pts": [
+    [
+     0.37,
+     -0.68
+    ],
+    [
+     0.73,
+     -0.68
+    ],
+    [
+     0.73,
+     -0.32
+    ],
+    [
+     0.37,
+     -0.32
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.9,
+  "pivotYOffsetUnits": -0.579,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

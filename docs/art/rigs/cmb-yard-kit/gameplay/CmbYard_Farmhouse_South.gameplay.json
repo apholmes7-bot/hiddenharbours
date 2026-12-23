@@ -1,0 +1,121 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Farmhouse_South",
+ "kind": "cmbYard",
+ "name": "The farm kitchen’s yard: the wash out, the hens let loose, a tub",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_south_farmhouse",
+ "scene": "keyscene.cmb_fork",
+ "at": [
+  -262.4,
+  -158
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_fork, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Farmhouse_South.png",
+  "w": 234,
+  "h": 91,
+  "pivotPx": [
+   136,
+   69
+  ],
+  "pivotUnity": [
+   0.581197,
+   0.241758
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 7.25,
+  "d": 1.3
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "clothesline",
+   "pts": [
+    [
+     -2.2,
+     -0.3
+    ],
+    [
+     2.2,
+     -0.3
+    ],
+    [
+     2.2,
+     1
+    ],
+    [
+     -2.2,
+     1
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "henHouse",
+   "pts": [
+    [
+     -4.18,
+     0.05
+    ],
+    [
+     -2.55,
+     0.05
+    ],
+    [
+     -2.55,
+     0.95
+    ],
+    [
+     -4.18,
+     0.95
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "barrel",
+   "pts": [
+    [
+     2.43,
+     0.23
+    ],
+    [
+     3.07,
+     0.23
+    ],
+    [
+     3.07,
+     0.87
+    ],
+    [
+     2.43,
+     0.87
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.3,
+  "pivotYOffsetUnits": -0.193,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

@@ -90,6 +90,14 @@ namespace HiddenHarbours.Tests.PlayMode
                 if (!roster.Contains(hull)) roster.Add(hull);
                 field.SetValue(picker, roster.ToArray());
             }
+            // The head only accepts small boats. Start the real picker in open
+            // water so an eight-heading sweep can turn clear of the pier.
+            var boat = picker.GetComponent<BoatController>();
+            var head = boat.Berths.At("region.st_peters", HiddenHarbours.App.Editor.StPetersBuilder.DoryMooredPos);
+            Assert.IsNotNull(head);
+            boat.transform.position = head.Roads;
+            Physics2D.SyncTransforms();
+            Assert.IsFalse(boat.Berths.IntersectsDeck(head.RegionId, boat.transform, hull));
             bool found = false;
             for (int i = 0; i < picker.RosterCount; i++)
             {
@@ -98,9 +106,9 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Assert.IsTrue(found, "Actual scene roster contains " + file);
             yield return null;
-            var boat = picker.GetComponent<BoatController>();
+            Assert.AreSame(hull, boat.Hull);
             RepairLedger.MarkRepaired(GameServices.Save?.Current, hull.Id);
-            // Setup boards her dry-shod from the scene's dock. Since 2026-11-13 a hull this tall is
+            // Setup emulates a dry-shod boarding. Since 2026-11-13 a hull this tall is
             // climbed from the WATER only at her ladder (BoardingRuleMath); this test is about the helm,
             // not that rule (BoardingRuleTests owns it), so the teleport is pinned as the dockside
             // boarding it stands for instead of inheriting whatever water band the last tick read.
@@ -130,16 +138,16 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(rider); Assert.IsNotNull(presenter);
             var input = boat.GetComponent<DevBoatInput>(); if (input != null) input.enabled = false;
             boat.Stop();
+            // The dory rows through the sweep, so her controller stays on. She is
+            // already in open water, clear of the pier, where the picker put her.
             bool rowing = file == "Dory";
             if (!rowing) boat.enabled = false;
-            // The pier sorts over a boat turned broadside at its berth. Move out
-            // into open water after boarding so the hull and driver are visible.
-            boat.transform.position += Vector3.right * 15f;
-            Physics2D.SyncTransforms();
             for (int i = 0; i < 4; i++) yield return null;
-            yield return _stage.FrameOn(player.transform.position, 600);
+            yield return _stage.FrameOn(player.transform.position);
             var follow = _stage.Camera.GetComponent<CameraFollow>();
             if (follow != null) follow.enabled = false;
+            var presence = boat.GetComponent<IHullPresence>();
+            Assert.IsNotNull(presence);
             if (rowing) Time.timeScale = 1f;
             var csv = new StringBuilder("hull,heading,state,origin_x,origin_y,origin_z,mesh_drawn\n");
             for (int heading = 0; heading < 8; heading++)
@@ -166,10 +174,12 @@ namespace HiddenHarbours.Tests.PlayMode
                     .Append(',').Append(p.x.ToString("R",System.Globalization.CultureInfo.InvariantCulture))
                     .Append(',').Append(p.y.ToString("R",System.Globalization.CultureInfo.InvariantCulture))
                     .Append(',').Append(p.z.ToString("R",System.Globalization.CultureInfo.InvariantCulture)).Append(",true\n");
-                // Zoom the scene's own camera for a readable helm plate; no stand-in hull or figure.
+                // The seated sprite moves relative to the root with heading and
+                // waterline. Centre each view on the hull that actually draws it.
                 var cam = _stage.Camera;
-                cam.orthographicSize = 2.3f;
-                cam.transform.position = new Vector3(player.transform.position.x,player.transform.position.y - (file == "GoFast" || file == "ExpressCruiser" ? 2.7f : .5f),cam.transform.position.z);
+                Rect picture = HelmHullView.Outline(presence);
+                cam.orthographicSize = Mathf.Max(2.8f, Mathf.Max(picture.height, picture.width / cam.aspect) * .65f);
+                cam.transform.position = new Vector3(picture.center.x, picture.center.y, cam.transform.position.z);
                 for (int i = 0; i < 3; i++) yield return null;
                 if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-helmProfile") >= 0 && heading != 2)
                     continue;
