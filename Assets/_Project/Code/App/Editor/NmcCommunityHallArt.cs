@@ -18,7 +18,7 @@ namespace HiddenHarbours.App.Editor
         // Rig directions in the committed eight-facing sheet. The long machines run east-west.
         public static readonly (string block, string key, int direction)[] Equipment =
         {
-            ("GymBench", "gymBench", 6),
+            ("GymBench", "gymBench", 4),
             ("gym_equipment.squat_rack", "gymSquatRack", 4),
             ("gym_equipment.bench_press", "gymBenchPress", 6),
             ("gym_equipment.treadmill", "gymTreadmill", 6),
@@ -27,6 +27,12 @@ namespace HiddenHarbours.App.Editor
             ("gym_equipment.grip_trainer", "gymGripTrainer", 4),
             ("gym_equipment.skipping_rope", "gymSkippingRope", 4),
         };
+
+        public static void DressPlantAndHall()
+        {
+            NmcFishPlantArt.Dress();
+            Dress();
+        }
 
         [MenuItem("Hidden Harbours/World/Nine Mile Creek Buildings/Dress the Community Hall")]
         public static void Dress()

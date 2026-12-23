@@ -320,7 +320,7 @@ namespace HiddenHarbours.App.Editor
                 new Block("ReturnsRail", 16.15f, 24f, 1.85f, 2.15f, 1.1f, Rail, true),
                 new Block("OfficeCounter", 16.15f, 16.85f, -13f, -10f, 1.05f, Wood, true),
                 new Block("ReceptionBench", 21.5f, 23.5f, -13.7f, -13.2f, 0.45f, Wood, true),
-                new Block("IntakeTotes", 21.5f, 23f, -1.2f, 0.2f, 0.9f, ToteBlue, true),
+                new Block("IntakeTotes", 21.5f, 23f, -1.2f, 0.2f, 0.9f, ToteBlue, false),
                 // the production floor, seen over the rail
                 new Block("IntakeScale", 12.5f, 14.5f, -7f, -5f, 0.4f, DarkSteel, false),
                 new Block("GradingTable", 8f, 14f, -3f, -1.8f, 0.9f, Steel, false),
@@ -431,7 +431,7 @@ namespace HiddenHarbours.App.Editor
                 new Fitting("gym_equipment.squat_rack", -8.8f, 3.8f, 2.2f, true),
                 new Fitting("gym_equipment.bench_press", -6.2f, 3.8f, 0.5f, true),
                 new Fitting("gym_equipment.treadmill", -8.8f, 1.0f, 1.3f, true),
-                new Fitting("gym_equipment.rowing_machine", -2.2f, 2.6f, 0.6f, true),
+                new Fitting("gym_equipment.rowing_machine", -3.6f, 2.6f, 0.6f, true),
                 new Fitting("gym_equipment.pull_up_bar", -4.0f, 0.3f, 2.3f, false),
                 new Fitting("gym_equipment.grip_trainer", -2.6f, 0.3f, 0.9f, false),
                 new Fitting("gym_equipment.skipping_rope", -5.5f, 2.4f, 0.05f, false),

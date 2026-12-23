@@ -127,7 +127,7 @@ namespace HiddenHarbours.App.Editor
             new Piece("PlantCases3", "plantCases", 12f, 12f),
             new Piece("PlantCases4", "plantCases", 13.5f, 12f),
             new Piece("PlantCases5", "plantCases", 15f, 12f),
-            // the dry store: cases and pallets of empty cans along its north wall, where the greybox rack stood
+            // Stocked racks against the dry store north wall.
             new Piece("RackWest", "plantDryRack", -5.1f, 12.25f),
             new Piece("RackEast", "plantDryRack", 1.1f, 12.25f),
             new Piece("PackingWest", "plantPackingTable", 9.5f, 5.25f),
@@ -145,7 +145,7 @@ namespace HiddenHarbours.App.Editor
             new Piece("Counter", "plantOfficeCounter", 16.5f, -11.5f, 6, true),
             new Piece("WaitingBench", "plantReceptionBench", 22.5f, -13.45f, 0, true),
             // intake I1: the empties waiting by the returns rail, clear of the way from the aisle to the dock door
-            new Piece("IntakeToteStack", "toteStack", 22.25f, -0.5f, 4, true),
+            new Piece("IntakeToteStack", "toteStack", 22.25f, -0.5f),
             // the cold stores (behind their closed doors, seen from the floor): iced totes of raw fish in the
             // chilled buffer, cased product in the finished store, each row stood clear of the band the cutaway draws
             // for the room's north wall (on it they read as standing in the wall)
@@ -163,7 +163,7 @@ namespace HiddenHarbours.App.Editor
             new Piece("PlantLockers", "plantLockers", -9.5f, -8.4f),
             new Piece("PlantFloorDrainWash", "plantFloorDrain", -8f, -11.5f),
             // the staff room
-            new Piece("PlantLunchTable", "plantLunchTable", 1f, -12.6f),
+            new Piece("PlantLunchTable", "plantLunchTable", 1f, -12.15f),
         };
 
         /// <summary>Outside: the truck dock on the east apron, its pivot on intake I1's threshold; the plant's own
@@ -540,7 +540,10 @@ namespace HiddenHarbours.App.Editor
                 go.transform.SetParent(parent.transform, false);
                 go.transform.localPosition = new Vector3(l.Ground.x, l.Ground.y, 0f);
 
-                Light(go, PresetOf(l.Role), FittingOf(l.Role), l.At.z, 0f);
+                // The three under-canopy pools sit inside the gable flood's reach.
+                // Trim their overlap locally so the apron stripes stay visible.
+                float reach = l.Role == LampRole.Door ? 2.6f : l.Role == LampRole.Dock ? 3.2f : 4.5f;
+                Light(go, PresetOf(l.Role), FittingOf(l.Role), l.At.z, reach);
             }
             foreach (Transform c in parent.transform.Cast<Transform>().ToList())
                 if (!wanted.Contains(c.name)) Object.DestroyImmediate(c.gameObject);
@@ -560,6 +563,9 @@ namespace HiddenHarbours.App.Editor
             carried.LampType = preset == LightPresets.Kind.Worklight ? LampType.Fluorescent : LampType.HighPressureSodium;
             carried.FittingWidthMetres = fitting;
             carried.ReachOverrideMetres = reachMetres;
+            using var settings = new SerializedObject(carried);
+            settings.FindProperty("_intensityScale").floatValue = preset == LightPresets.Kind.HungLantern ? 1f : .24f;
+            settings.ApplyModifiedPropertiesWithoutUndo();
         }
 
         // ---- the front -----------------------------------------------------------------------------------

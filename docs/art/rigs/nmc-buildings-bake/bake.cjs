@@ -36,6 +36,30 @@ function load() {
     }
     return model;
   };
+  // The playable public aisle is continuous up to the rails. The old brief split
+  // that aisle and shut off the staff row. Use the shell's actual passages instead.
+  const plant = kit.PIECES.fishPlant, buildPlant = plant.build;
+  plant.build = function (options) {
+    const model = buildPlant.call(this, options);
+    if (options.cutaway) {
+      // In this rig the model axes point west and south. Keep the production
+      // partitions behind the rail. Replace the south row and receiving stalls.
+      model.faces = model.faces.filter(f => {
+        if (f.tag !== 'partition') return true;
+        const x = f.v.reduce((a, v) => a + v[0], 0) / f.v.length;
+        const y = f.v.reduce((a, v) => a + v[1], 0) / f.v.length;
+        return !(y > 7.8 || (x < -17 && y > -1.9) || (Math.abs(x + 6) < .1));
+      });
+      const wall = (x, a, b) => kit.helpers.box(model.faces, x - .07, x + .07, a, b, .11, 1.1, 'trim', 'partition');
+      const back = (a, b) => kit.helpers.box(model.faces, a, b, 7.93, 8.07, .11, 1.1, 'trim', 'partition');
+      back(-20.4, 24); back(-24, -21.6);
+      wall(14, 8, 14);
+      wall(-16, 10, 14);
+      for (const x of [4, -6]) { wall(x, 8, 10.3); wall(x, 11.7, 14); }
+      wall(-6, -14, 8);
+    }
+    return model;
+  };
   return ctx;
 }
 

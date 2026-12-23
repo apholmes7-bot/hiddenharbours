@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 using System.Collections;
 using HiddenHarbours.App;
+using HiddenHarbours.Art;
 using HiddenHarbours.Core;
 using HiddenHarbours.Player;
 using HiddenHarbours.World;
@@ -57,6 +58,69 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 4; i++) yield return null;
         }
 
+
+        [UnityTest]
+        public IEnumerator WalkTheDoorsAndCheckBothSides()
+        {
+            yield return Load(12f);
+            var held = new HeldWalkIntents();
+            var foot = System.Array.Find(_player.GetComponentsInChildren<Collider2D>(true), c => !c.isTrigger);
+            Vector2 Feet() => foot.transform.TransformPoint(foot.offset);
+            Vector2 AtFeet(Vector2 at) => at - (Feet() - (Vector2)_player.transform.position);
+            _player.ConfigureWalkInput(held);
+            var hall = GameObject.Find("NmcCommunityHall").GetComponent<BuildingInterior>();
+            foreach (var b in new[] { _plant, hall })
+            {
+                var shell = b.transform.Find("Shell").GetComponent<SpriteRenderer>();
+                var room = b.transform.Find("Interior").GetComponent<SpriteRenderer>();
+                var inward = b == hall ? Vector2.right : Vector2.up;
+                var front = (Vector2)b.transform.position + Vector2.down *
+                    (b == hall ? 6.6f : 10f);
+                var back = 2 * (Vector2)b.transform.position - front;
+                foreach (Vector2 at in new[] { front, back })
+                {
+                    yield return Put(AtFeet(at));
+                    Assert.IsFalse(b.IsInside);
+                    Assert.IsTrue(shell.enabled);
+                    Assert.IsFalse(room.enabled);
+                    int actor = YSortSprite.OrderFor(Feet().y, SortingBands.DecorBase,
+                        SortingBands.OrdersPerMetre, SortingBands.DecorFloor, SortingBands.DecorCeiling);
+                    Assert.That(actor > shell.sortingOrder, Is.EqualTo(at == front), b.name + " at " + at);
+                }
+
+                Vector2 start = b.DoorWorld - inward * 1.1f;
+                yield return Put(AtFeet(start));
+                held.Walk(inward);
+                for (float budget = 4; budget > 0 && !b.IsInside; budget -= Time.deltaTime)
+                    yield return null;
+                held.Release();
+                Assert.IsTrue(b.IsInside, b.name + " stopped at " + _body.position);
+                // The pivot can lift the roof before the feet have cleared the threshold.
+                held.Walk(inward);
+                for (float budget = 2; budget > 0 && Vector2.Dot(Feet() - b.DoorWorld, inward) < .5f; budget -= Time.deltaTime)
+                    yield return null;
+                held.Release();
+                Assert.Greater(Vector2.Dot(Feet() - b.DoorWorld, inward), .3f, b.name + " blocked the entrance");
+                Assert.IsFalse(shell.enabled);
+                Assert.IsTrue(room.enabled);
+                held.Walk(-inward);
+                for (float budget = 4; budget > 0 && b.IsInside; budget -= Time.deltaTime)
+                    yield return null;
+                held.Release();
+                Assert.IsFalse(b.IsInside);
+                Assert.IsTrue(shell.enabled);
+
+                // Same approach two metres along the wall must stop outside.
+                yield return Put(AtFeet(start + new Vector2(inward.y, inward.x) * 2f));
+                held.Walk(inward);
+                for (float budget = 1; budget > 0; budget -= Time.deltaTime)
+                    yield return null;
+                held.Release();
+                float depth = Vector2.Dot(Feet() - b.DoorWorld, inward);
+                Debug.Log($"{b.name} wall contact feet {Feet()} depth {depth:F3}, revealed {b.IsInside}");
+                Assert.That(depth, Is.InRange(-.6f, 0f), b.name + " must stop the feet on the outside face");
+            }
+        }
 
         [UnityTest, Timeout(900000)]
         public IEnumerator FrontBackAndRooms()
