@@ -111,7 +111,8 @@
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const q = G(x, y); if (q > 1) continue; const [u, v] = uv(x, y); let t = 2.35 - 0.95 * u + 1.0 * v - 0.45 * (u * u + v * v), mark = null;
       const line = lines.find((L) => q >= L && [[-1, 0], [0, -1], [1, 0], [0, 1]].some(([a, b]) => G(x + a, y + b) < L)), low = G(x, y + 1) > 1 || G(x + 1, y) > 1;
       if (s.sheen) { t = 1.5 - 0.5 * u + 1.3 * v; const back = v - (0.30 - 0.55 * (u - 0.1) ** 2); if (Math.abs(back + 0.04) < 0.085 && u > -0.72 && u < 0.62) mark = M.light; else if (u < -0.86) mark = M.beak; }
-      if (s.ribs) { const ear = v > 0.74 && Math.abs(u) > 0.10; if (ear) t = u < 0 ? 2.2 : 1.4; else { const a = Math.atan2(u, 1.06 - v), w = (1.06 - v) * r, cnt = Math.max(5, Math.round(1.9 * r / 5)); const z = (a / 1.25 + 1) * cnt; t += w > 0.35 * r ? (Math.floor(z * 2) % 2 ? -0.5 : 0.45) : 0; } }
+      if (s.ribs) { const ear = v > 0.74 && Math.abs(u) > 0.10; if (ear) t = u < 0 ? 2.2 : 1.4; else { const a = Math.atan2(u, 1.06 - v), w = (1.06 - v) * r, cnt = Math.max(5, Math.round(r / (o.icon ? 4 : 3))), z = (a / 1.25 + 1) * cnt, wide = 1.15 / (w * 1.25 / cnt);   // a smooth shell: fine lines, only toward its edge
+        t = 2.5 - 0.6 * u + 0.8 * v; if (q > (o.icon ? 0.80 : 0.74) && z - Math.floor(z) < wide) t = Math.round(t) - 1; } }
       if (s.frill) { const nx = lines.findIndex((L) => q >= L); t = 2.5 - 0.6 * u + 0.8 * v + (nx % 2 ? 0.5 : -0.35); const rim = Math.max(0.05, 2.2 / r), wide = u > -0.55; if (wide && q > 1 - rim && v < 0.30 - 0.5 * (u < 0 ? 0 : u)) mark = M.edge; else if (wide && q > 1 - 2.4 * rim) mark = M.frill; }
       if (line && !mark) t = Math.round(t) - 1; if (low && !mark) t -= 1;
       if (s.skin && q > 1 - Math.max(0.045, 1.6 / (r * 1.4)) && v < -0.1) mark = M.edge; if (s.skin && !mark && q > 0.90 && v < 0) t = Math.min(t, 1);

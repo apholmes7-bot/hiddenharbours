@@ -69,29 +69,40 @@ of the reaction (it notices at 2.5 m, defends at 1.8, leaves at 1.2, comes back 
 
 ## Data proposals: a list, not a change
 
-**How far the facts were checked.** This machine could not open any of the source pages: the network refuses them. *Extract* means that a web search showed
-the page's words, but the page itself was not read. *Game file* means that the source is in this repository. *Not checked* means just that.
+**How far the facts were checked (2026-12-23).** A number in brackets means that the page itself was opened and read. *Game file* means that the claim stands in
+`Assets/_Project/Data/FishEcology/` and was not read at its source. *Not checked* means just that.
 
 | Animal | Latin name (game file) | Size | Depth and ground | Hour |
 |---|---|---|---|---|
-| American lobster | *Homarus americanus* | 110 mm back shell: not checked | to 50 m inshore, rock (game file) | shelters by day, feeds at night (game file) |
-| Rock crab | *Cancer irroratus* | males to 140 to 150 mm, females about 100: extract [1] | tide line to 20 m, commonly (game file; extract [2]); small ones on sand and mud, large on rock: extract | not checked |
-| Green crab | *Carcinus maenas* | 65 mm: not checked | shore to 10 m (game file) | day and night (game file) |
-| Soft-shell clam | *Mya arenaria* | to 90 mm, milky white, oval: extract [3] | to 15 m, buried (game file) | no hour |
-| Blue mussel | *Mytilus edulis* | 60 mm: not checked | to 10 m (game file) | no hour |
-| American oyster | *Crassostrea virginica* | 100 mm: not checked | to 8 m (game file) | no hour |
-| Northern quahog | *Mercenaria mercenaria* | 100 mm: not checked | to 15 m, sand and mud (game file) | no hour |
-| Atlantic surf clam | *Spisula solidissima* | to nearly 9 inches: extract [4], so 160 mm is a middling one | to 30 m, clean sand (game file) | no hour |
-| Sea scallop | *Placopecten magellanicus* | 100 mm: not checked | 15 to 110 m, sand and gravel (game file) | no hour |
+| American lobster | *Homarus americanus* | 110 mm back shell: not checked. Up to 44 pounds [1] | rock, with shelter; now and then mud [1] | shelters by day, feeds at night (game file) |
+| Rock crab | *Cancer irroratus* | males to 140 to 150 mm, females about 100 [2] | in the north mostly 0 to 20 m; sand, gravel and rock [2] | not checked |
+| Green crab | *Carcinus maenas* | to 100 mm [3], so 65 is a middling one | under 6 m; sand, mud, pebbles, sheltered [3, 4] | day and night (game file) |
+| Soft-shell clam | *Mya arenaria* | to 90 mm [5] | in holes under tidal beaches [5] | no hour |
+| Blue mussel | *Mytilus edulis* | 2 to 4 inches grown [6], to 100 mm [5] | inshore [5] | no hour |
+| American oyster | *Crassostrea virginica* | 3 to 5 inches on average [7], to 150 mm [5] | 2 to 10 m, brackish and salt [5] | no hour |
+| Northern quahog | *Mercenaria mercenaria* | 100 mm: not checked. The quahaug in [5] is another clam, *Arctica islandica* | to 15 m, sand and mud (game file) | no hour |
+| Atlantic surf clam | *Spisula solidissima* | to 175 mm [5] | sand bars, to 75 m [5] | no hour |
+| Sea scallop | *Placopecten magellanicus* | seldom over 6 inches [8] | about 100 to 300 feet, sand and gravel [8] | no hour |
 
-Checked by extract: nine teeth a side on the rock crab [1, 2], five on the green crab with three lobes between the eyes [2]. **To correct:** the crusher claw is
-not always on the right; lobsters go either way, and most accounts found say the left is commoner [5]. Ours is on the right in every picture, as asked.
+**What agrees with the drawings:** a live lobster is olive green or greenish brown [1]; the rock crab's nine points a side and smooth oval shell [2]; the green crab's five sharp spines a
+side and three round lobes between the eyes [3, 4]; the milky white clam and the yellowish white, V-shaped surf clam [5]; the scallop red brown above, white below [8].
 
-[1] <https://www.dfo-mpo.gc.ca/species-especes/profiles-profils/atl-rock-crab-crabe-commun-eng.html>
-[2] <https://www.dfo-mpo.gc.ca/species-especes/publications/ais-eae/identification-crabs-crabes-ec/index-eng.html>
-[3] <https://dfo-mpo.gc.ca/shellfish-mollusques/identification-eng.htm>
-[4] <https://www.mass.gov/doc/mimic-bivalves-identification-card/download>
-[5] <https://njscuba.net/marine-biology/marine-shellfish/american-lobster>
+**What corrects the brief:**
+- **The sea scallop is smooth.** It "lacks the prominent ribbing" of other scallops [8]. The first drawing had strong ribs; plate and icon now have fine lines at the edge only.
+- **The crusher claw has no fixed side.** Not read at a source: a web search found that it goes either way, more often left. Ours is on the right in every picture, as asked.
+- **Oysters here lie at 2 to 10 m** [5], and dry out between tides only in warmer places [7]. The game's band starts at 0 and its text has them picked at low water. A choice, not a mistake,
+  but he should know.
+- **An oyster is given as "reddish-brown or purple"** in [5]; ours is grey white with a brown edge, as asked. Not changed.
+- **The green crab's band** in the game goes to 10 m; [3] and [4] say under 6.
+
+[1] <https://www.fisheries.noaa.gov/species/american-lobster>
+[2] <https://www.dfo-mpo.gc.ca/species-especes/profiles-profils/atl-rock-crab-crabe-commun-eng.html>
+[3] <https://www.dfo-mpo.gc.ca/species-especes/publications/ais-eae/identification-crabs-crabes-ec/index-eng.html>
+[4] <https://www.dfo-mpo.gc.ca/species-especes/profiles-profils/europeangreencrab-crabevert-eng.html>
+[5] <https://www.dfo-mpo.gc.ca/shellfish-mollusques/identification-eng.htm>
+[6] <https://www.fisheries.noaa.gov/species/blue-mussel>
+[7] <https://www.fisheries.noaa.gov/species/eastern-oyster>
+[8] <https://www.fisheries.noaa.gov/species/atlantic-sea-scallop>
 
 **Weights against the gauge.** `Data/Fish/*.asset` gives the weights, `Data/Traps/PotDeckWork.asset` the gauge, and `SIZES` in `crustaceanRig2.js` ties one to the other
 (weight grows with the cube of the length: a lobster of 110 mm is 0.7 kg, a rock crab of 130 mm is 0.4 kg).
@@ -106,4 +117,4 @@ not always on the right; lobsters go either way, and most accounts found say the
 How rare is not said yet.
 
 **Still proposals, each needs his yes:** (b) lightest lobster 0.2 kg, so that a short one under 83 mm can come up and go back; (c) rock crab 0.06 to 0.6 kg; (d) add a green crab to `SIZES`. The rock crab's 102 mm agrees
-with the smallest legal size in extract [1].
+with the smallest legal size in most areas [2].
