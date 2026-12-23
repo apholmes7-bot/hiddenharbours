@@ -4940,13 +4940,53 @@
     "prefix": "wsr",
     "rule": "type.wsr_snake_case, roads road.wsr.<name>; append-only once taken in"
   },
-  "calls": [],
+  "calls": [
+    {
+      "id": "call.wsr_covered_bridge",
+      "n": 1,
+      "state": "RULED",
+      "ask": "which bridge is the covered one",
+      "ruled": {
+        "at": "2026-12-23",
+        "answer": "the small one on the mill lane; Route 91's stays plain"
+      }
+    },
+    {
+      "id": "call.wsr_marsh_creek",
+      "n": 2,
+      "state": "RULED",
+      "ask": "whether the marsh creek may strand a dory",
+      "ruled": {
+        "at": "2026-12-23",
+        "answer": "yes: the stakes warn and the plank way leads out"
+      }
+    },
+    {
+      "id": "call.wsr_first_new_fish",
+      "n": 3,
+      "state": "RULED",
+      "ask": "which new river fish comes first",
+      "ruled": {
+        "at": "2026-12-23",
+        "answer": "gaspereau"
+      }
+    },
+    {
+      "id": "call.wsr_eel",
+      "n": 4,
+      "state": "RULED",
+      "ask": "whether the American eel can be caught",
+      "ruled": {
+        "at": "2026-12-23",
+        "answer": "no: seen at night, never caught"
+      }
+    }
+  ],
   "later_calls": {
     "state": "OPEN",
     "list": [
-      "which bridge is the covered one",
-      "whether the marsh creek may strand a dory",
-      "which new river fish come first"
+      "lease play, prices and licences: not released",
+      "brook trout above the tide"
     ]
   },
   "keyscenes": {

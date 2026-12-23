@@ -15,6 +15,15 @@ Nothing here has been run in the game. What is not in the first table is a propo
 | Winter is white, paths trodden dark, every berth open, nobody walks on ice | Snow, dark ways, ice along the edges, ponds frozen, the middle open |
 | "we drive on right side of the road." | Every vehicle keeps right |
 
+Ruled on 2026-12-23, when the director went with the recommendations below ("i go with your leans"):
+
+| Question | Ruling |
+|---|---|
+| Which bridge is covered? | The small one on the farm lane. Route 91's stays plain, for lorries must pass and a roof would hide the player |
+| May the marsh creek strand a dory? | Yes. White-headed stakes warn in time and the plank way leads out on foot |
+| Which new river fish comes first? | Gaspereau: its spring run ends at the mill dam |
+| Can the American eel be caught? | No. It is seen at night and never caught |
+
 ## The frame
 
 | | |
@@ -76,7 +85,7 @@ are visitors. Two more, with lanterns, come only for the smelt run in Early Spri
 | `art/sea-life-shell-1` | wild oysters at the marsh creek's head and on the reefs (22, -170) (-86, -186), clams in the mouth's mud (330, -240), green crab |
 | `art/sea-life-finfish-1` | smelt in Mill Brook on spring night tides, striped bass at the bridge piers, tomcod and winter flounder in the mouth |
 
-**River fish that would be new** (proposals, none drawn, sources not re-checked for this document): gaspereau, spring run to the mill dam
+**River fish that would be new** (none drawn; gaspereau first, the eel to be seen and not caught, brook trout still a proposal; sources not re-checked for this document): gaspereau, spring run to the mill dam
 (fisheries.noaa.gov/species/river-herring); American eel, by night (fws.gov/species/american-eel-anguilla-rostrata); brook trout above the tide
 (fws.gov/species/brook-trout-salvelinus-fontinalis).
 
