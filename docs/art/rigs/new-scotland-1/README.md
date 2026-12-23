@@ -13,7 +13,7 @@ water and a town that climbs. The plan in plain words is [`docs/design/new-scotl
 | [`review/region-tenth-day.png`](review/region-tenth-day.png), [`-dusk`](review/region-tenth-dusk.png) | the whole region at one tenth |
 | [`review/gate/`](review/gate) | the ferry, the landing and Main Street at full size, day and dusk, and each beside home's city |
 | [`review/gate/granite-beside-red.png`](review/gate/granite-beside-red.png) | 24 m of the granite face, 9 m high, beside home's red one and today's basalt |
-| [`review/regions/`](review/regions) | the mini regions at 1x: 120 x 112 m each, cut from one drawing |
+| [`review/regions/`](review/regions) | the seventeen mini regions at 1x, 120 x 112 m each, and two strips at the west edge, by day, at dusk and in winter, cut from one drawing |
 | [`review/scenes/`](review/scenes) | the eight key scenes at 1x, by day and at dusk |
 | [`review/pieces-1.png`](review/pieces-1.png) and on | every new piece by day, at dusk and in winter |
 | [`review/plan-map.png`](review/plan-map.png) | the plan, north up |
@@ -29,6 +29,7 @@ The pictures show the game's own view with the game's own light and the pieces' 
 - **The landing**, `lib/nscTerminal.cjs`: the shared terminal kit in this shore's paint, bottle green and grey stone.
 - **Works**, `lib/nscWorks.js`: retaining walls of 5, 3, 2 and 1.5 m with corners and rails, wall stairs, market hall, rope works, quay sheds, dry dock, pump house, storm mast, leading lights, stacks of
   squared granite and spruce logs.
+- **Eight more cars** nose west for the waiting lanes, `lib/nscCars.cjs`: the car kits in paints they already have.
 - **The light**, `lib/nscLight.cjs`: the lighthouse kit's conical tower in bare grey stone with a black lantern.
 
 ## Reused, loaded and not edited
@@ -50,7 +51,18 @@ Changed in the copies: paths; `town.cjs` reads this shore's recipes; `harbourHul
 
 - **The second ferry's livery.** The boat that sleeps here is the kit's hull in its default paint; the home artist is making the two sisters different.
 - The departures board with NEW SCOTLAND on it is drawn here, because the kit's boards say only FERRY.
-- `docs/art/rigs/new-scotland-1/lib/scene.cjs` puts the people in summer clothes in every season.
+- **What lies outside the mini regions** is plain tones on the one-tenth picture: the country north of the cove and the shore road, the wood east of the hill, the south point, the ledges and open water.
+- People wear summer clothes in every season. Vehicles, goods and the pieces taken from the city or the terminal kit have no winter picture of their own, so they stand there without snow.
+
+## What still reads wrong
+
+- The headland's south cliff is one straight face, 58 m long, and its corner is square.
+- The bare setts north of the waiting room are a large plain field.
+- Dusk is dark, because the pools of lamp light are laid by the game and are not painted in.
+- The brook goes under the shore road without a culvert.
+- Some goods and vehicles repeat within one look.
+- A faint line shows in the shallows where the painted sea bed stops.
+- The hidden ledges, their buoy and the south part of the ships' turning circle lie in the water where bad weather turns people back. See the plan.
 
 ## Checks
 
