@@ -74,6 +74,15 @@ module.exports = function bake({read, writeMask, retention, scatter, WharfBuildi
         });
     }
 
+    const missing=require('../../docs/art/rigs/nmc-missing-buildings-kit/lib/host.cjs').load();
+    const {P}=require('../../docs/art/rigs/nmc-missing-buildings-kit/pieces.cjs');
+    for(const s of JSON.parse(read(town+'MissingBuildings/NmcMissingBuildings.sprites.json')).sprites){
+        const p=P.find(p=>p.key===s.key);
+        const fr=missing.NmcStores.frame('mb_'+p.kind,p.dir,p.opts);
+        bakeSheet(s.file.slice(0,-4),s.w,s.h,3,frame=>
+            frame(fr,0,0,fr.C.ox-s.pivotPx[0],fr.C.oy-s.pivotPx[1]));
+    }
+
     // Older baked pieces without a common normals contract get the narrow
     // exposed cap only. Test the silhouette in each slice independently, so
     // sky behind a seat back or the arm of a post can receive a second lip.
@@ -107,5 +116,5 @@ module.exports = function bake({read, writeMask, retention, scatter, WharfBuildi
         });
     }
     console.log(sheets.size+' sheets, '+bytes+' bytes R8');
-    if(bytes>=12000000) throw Error('town snow budget exceeded');
+    if(bytes+1024*1024*2>=12000000) throw Error('town snow budget exceeded');
 };
