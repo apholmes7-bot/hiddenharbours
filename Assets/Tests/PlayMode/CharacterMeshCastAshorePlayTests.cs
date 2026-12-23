@@ -209,6 +209,7 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (IsoCharacterSprite villager in villagers.Except(atAStationClip)) BringHerOut(villager);
             foreach (IsoCharacterSprite villager in atAStationClip)
             {
+                yield return AtNoon();
                 yield return WalkHerOffHerStation(villager);
                 BringHerOut(villager);
             }
