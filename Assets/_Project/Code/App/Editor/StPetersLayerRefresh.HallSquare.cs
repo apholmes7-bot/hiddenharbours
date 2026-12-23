@@ -144,6 +144,10 @@ namespace HiddenHarbours.App.Editor
             var patch = new LayerPatch("HallSquare", SquareRoot, parent);
             var wanted = new List<Wanted>();
             var children = new List<long>();
+            // The hall stays a direct child for its door and shelter queries. The surrounding
+            // scenery moves together as one prefab, with the same plan keys and local positions.
+            var grounds = new List<long>();
+            long groundsGo = Next("Grounds","GameObject"), groundsTr = Next("Grounds","Transform");
             var assets = new EditorVillageDressingAssets();
             var scripts = new EditorVillageLightAssets();
             var shadow = scripts.ScriptFor(typeof(SpriteShadow));
@@ -166,10 +170,11 @@ namespace HiddenHarbours.App.Editor
                 long go = Next(key,"GameObject"), tr = Next(key,"Transform"), sr = Next(key,"SpriteRenderer"),
                     sort = Next(key,"YSortSprite");
                 var parts = new List<long>{tr,sr,sort};
-                children.Add(tr);
+                bool hall = key == "island_hall";
+                (hall ? children : grounds).Add(tr);
                 int order = YSortSprite.OrderFor(sortY,SortingBands.DecorBase,SortingBands.OrdersPerMetre,
                     SortingBands.DecorFloor,SortingBands.DecorCeiling);
-                string placement = TransformYaml(tr,go,at,new List<long>(),transform);
+                string placement = TransformYaml(tr,go,at,new List<long>(),hall ? transform : groundsTr);
                 var material = assets.Material;
                 if (tree.IsValid)
                 {
@@ -362,6 +367,24 @@ namespace HiddenHarbours.App.Editor
                 Stand(row.Get("id").Text,p,AcadianTreeCatalog.LoadVariant(tree,row.Get("variant").Int("variant")),p.y,
                     new Vector4(-radius,-radius,radius,radius));
             }
+            const string path = "Assets/_Project/Prefabs/Decor/IslandYard/StPetersHallGrounds.prefab";
+            var prefabDocs = new List<string> {
+                GameObjectYaml(groundsGo,"Grounds",new[]{groundsTr}),
+                TransformYaml(groundsTr,groundsGo,Vector2.zero,grounds,0)
+            };
+            prefabDocs.AddRange(wanted.Where(w => w.Owner != "island_hall").Select(w => w.Text));
+            wanted.RemoveAll(w => w.Owner != "island_hall");
+            string yaml = "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n" + string.Join("\n",prefabDocs) + "\n";
+            if (!File.Exists(path) || File.ReadAllText(path).Replace("\r\n","\n") != yaml)
+            {
+                File.WriteAllText(path,yaml,new UTF8Encoding(false));
+                AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
+            }
+            var prefab = PrefabRef.Read(path);
+            long instance = Next("Grounds","PrefabInstance"), stripped = Next("Grounds","PrefabTransform");
+            children.Add(stripped);
+            wanted.Add(Want(PrefabInstanceYaml(instance,transform,prefab,"Grounds",Vector2.zero),"Grounds","PrefabInstance"));
+            wanted.Add(Want(StrippedTransformYaml(stripped,instance,prefab),"Grounds","PrefabTransform"));
             long clearance = Next("", "WakeClearance");
             wanted.Add(Want(MonoBehaviourYaml(clearance,parent,scripts.ScriptFor(typeof(WakeClearance)),Array.Empty<string>()),SquareRoot,"WakeClearance"));
             wanted.Insert(0,Want(GameObjectYaml(parent,SquareRoot,new[]{transform,clearance}),SquareRoot,"GameObject"));
