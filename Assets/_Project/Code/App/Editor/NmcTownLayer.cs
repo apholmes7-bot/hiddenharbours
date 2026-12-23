@@ -61,6 +61,9 @@ namespace HiddenHarbours.App.Editor
         internal static void Dress(K.ScenePlan plan)
         {
             var pictures = Pictures;
+            foreach (var p in Street.pieces.Where(p => p.role == "square" && p.replaces != null &&
+                         p.replaces.Length > 0 && (p.season == "bare" || p.season == "summer")))
+                plan.Placed.Single(x => x.row.Id == p.id.Substring(0, p.id.LastIndexOf('.'))).art.Sprite = Load(p.picture);
             foreach (var p in Street.pieces.Where(p => p.role == "building"))
             {
                 if (NineMileCreekMainStreet.OwnedByOtherSteps.Contains(p.id)) continue;
@@ -90,7 +93,11 @@ namespace HiddenHarbours.App.Editor
                 yield return p;
             }
             foreach (var p in Street.pieces)
-                if (p.role == "thing" || p.role == "wall") yield return p;
+            {
+                if (p.role == "square" && p.season != "winter" && p.season != "parade" && p.season != "shoulder"
+                    && p.replaces?.Length > 0) continue;
+                if (p.role == "thing" || p.role == "wall" || p.role == "kerb" || p.role == "square") yield return p;
+            }
         }
 
         public static LayerPatch Place(SceneYaml scene)
@@ -102,6 +109,14 @@ namespace HiddenHarbours.App.Editor
             var docs = new List<(string, string)>();
             var children = new List<long>();
             var fields = new List<string> { "  _mounts:" };
+            void Existing(string name, string period)
+            {
+                var target = scene.Docs.Single(d => d.ClassId == 1 && !d.Stripped && d.Field("m_Name") == name);
+                fields.Add("  - Target: {fileID: " + target.FileId + "}");
+                fields.Add("    Season: " + period);
+            }
+            Existing("structure.nmc_bandstand", "summer");
+            Existing("structure.nmc_square_fountain", "bare");
             var material = new EditorKeySceneAssets().SpriteMaterial;
             foreach (var p in Furniture())
             {
