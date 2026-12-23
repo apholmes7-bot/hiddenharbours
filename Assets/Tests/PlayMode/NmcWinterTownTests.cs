@@ -115,6 +115,7 @@ namespace HiddenHarbours.Tests.PlayMode
             clock.IsPaused = clock.IsHeld = false;
             string baseline = System.Environment.GetEnvironmentVariable("HH_NMC_TERRAIN_BASELINE");
             Shader reference = null;
+            var mismatches = new System.Collections.Generic.List<string>();
             if (!string.IsNullOrEmpty(baseline))
             {
                 string source = File.ReadAllText(baseline)
@@ -165,6 +166,16 @@ namespace HiddenHarbours.Tests.PlayMode
                         Time.timeScale = 0;
                         try
                         {
+                            // Render the whole view twice within the same settled frame.
+                            // Water, actors and birds see the same simulation and shader time.
+                            cam.Render();
+                            byte[] full = Grab();
+                            ground.sharedMaterial = previous;
+                            cam.Render();
+                            byte[] control = Grab();
+                            if (!System.Linq.Enumerable.SequenceEqual(full, control)) mismatches.Add(view.name);
+                            else Debug.Log("Full summer bytes match " + view.name);
+                            ground.sharedMaterial = current;
                             ground.gameObject.layer = 31;
                             cam.cullingMask = 1 << 31;
                             for (int i = 0; i < 4; i++) yield return null;
@@ -200,6 +211,7 @@ namespace HiddenHarbours.Tests.PlayMode
             cam.transform.position = new Vector3(7, 92, cam.transform.position.z);
             for (int i = 0; i < 16; i++) yield return null;
             Save("lamps-night");
+            Assert.IsEmpty(mismatches, "Full summer frames differ with the original terrain shader");
 
             void Save(string file) => File.WriteAllBytes(Path.Combine(path, file + ".png"), Grab());
 
