@@ -37,7 +37,7 @@ The frame is 960 x 560 m with its own centre at (0, 0). 55 % of it is water.
 
 ### The way in from the strait, in numbers
 
-**A proposal, not yet approved. Worked out, never sailed.** This is the only place these numbers stand.
+**Agreed by the director, as passed on by the coordinator on 2026-12-23. Worked out, never sailed.** Names, fares and freight pay are still open. This is the only place these numbers stand.
 
 | What | Number |
 |---|---|
