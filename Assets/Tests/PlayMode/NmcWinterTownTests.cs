@@ -57,6 +57,25 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [Test]
+        public void CoverAndCalendarGateTheParadeAndWindowsRepeat()
+        {
+            Assert.False(NmcTownSeason.Visible("parade", Season.HardWinter, true, false, true));
+            Assert.False(NmcTownSeason.Visible("parade", Season.HardWinter, true, true, false));
+            Assert.True(NmcTownSeason.Visible("parade", Season.HardWinter, true, true, true));
+            Assert.False(NmcTownSeason.Visible("winter", Season.HardWinter, false, true, true));
+            Assert.False(NmcTownSeason.Visible("summer", Season.HighSummer, true, false, false));
+            int dark = 0;
+            for (int i = 0; i < 12; i++)
+            {
+                var range = new Vector2(.68f, .94f);
+                float gain = NmcTownSeason.GlassGain(12345, i, 3, range);
+                Assert.AreEqual(gain, NmcTownSeason.GlassGain(12345, i, 3, range));
+                if (gain == 0) dark++;
+            }
+            Assert.AreEqual(4, dark);
+        }
+
+        [Test]
         public void SurveyFramesAreDistinct()
         {
             var names = new System.Collections.Generic.HashSet<string>();

@@ -1,6 +1,11 @@
 #if UNITY_EDITOR
 using System;
 using System.IO;
+using System.Globalization;
+using System.Text.RegularExpressions;
+using HiddenHarbours.App.Editor;
+using HiddenHarbours.Art;
+using HiddenHarbours.Core;
 using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
@@ -24,8 +29,63 @@ namespace HiddenHarbours.Tests.EditMode
         [Serializable] class Manifest { public Picture[] pictures; }
         [Serializable] class Piece { public string role, picture; public float[] foot; public int dir; }
         [Serializable] class Plan { public Piece[] pieces; }
+        [Serializable] class Corridor { public string id; public float[] box, centre; public float radius; }
+        [Serializable] class Clearance { public Corridor[] zones; }
 #pragma warning restore CS0649
         static Picture[] Pictures => JsonUtility.FromJson<Manifest>(File.ReadAllText(Rig + "manifest.json")).pictures;
+
+        [Test]
+        public void NewFootprintsLeaveDoorsRoutesLaddersAndBerthsClear()
+        {
+            var zones = JsonUtility.FromJson<Clearance>(File.ReadAllText(Rig + "plan/clearance.json")).zones;
+            Assert.AreEqual(288, zones.Length);
+            var plan = NmcTownLayer.Furniture().ToArray();
+            Assert.AreEqual(34, plan.Count(p => p.picture?.StartsWith("nm_Stack") == true));
+            Assert.AreEqual(77, plan.Count(p => p.role == "deck"));
+            Assert.False(plan.Any(p => p.blocks && (p.flat || p.role == "deck")));
+            Assert.AreEqual(5, plan.Count(p => p.role == "side" && p.blocks));
+            var scene = File.ReadAllText(NineMileCreekLayerRefresh.ScenePath);
+            var route = Regex.Match(scene, @"HiddenHarbours\.Vehicles\.ScheduledTrip[\s\S]*?_outbound:([\s\S]*?)_return:").Groups[1].Value;
+            float Read(Group g) => float.Parse(g.Value, CultureInfo.InvariantCulture);
+            var road = Regex.Matches(route, @"\{x: ([-.\d]+), y: ([-.\d]+)\}").Cast<Match>()
+                .Select(m => new Vector2(Read(m.Groups[1]), Read(m.Groups[2]))).ToArray();
+            Assert.GreaterOrEqual(road.Length, 15);
+            foreach (var p in plan.Where(p => p.blocks))
+            {
+                var rect = new Rect(p.At - p.Size / 2, p.Size);
+                foreach (var zone in zones)
+                {
+                    var b = zone.box;
+                    bool cut = zone.radius > 0 ?
+                        Vector2.Distance(new Vector2(zone.centre[0], zone.centre[1]), new Vector2(
+                            Mathf.Clamp(zone.centre[0], rect.xMin, rect.xMax), Mathf.Clamp(zone.centre[1], rect.yMin, rect.yMax))) < zone.radius :
+                        rect.Overlaps(Rect.MinMaxRect(b[0]+.01f,b[2]+.01f,b[1]-.01f,b[3]-.01f));
+                    if (cut) Assert.Fail(p.id + " obstructs " + zone.id);
+                }
+                // Sweep the buyer's lane in both directions, allowing a half-width of 1.1 metres.
+                var bounds = new Bounds(rect.center, new Vector3(rect.width + 2.2f, rect.height + 2.2f, 1));
+                for (int i = 1; i < road.Length; i++)
+                {
+                    var delta = road[i] - road[i-1];
+                    if (bounds.IntersectRay(new Ray(road[i-1], delta), out float distance) && distance <= delta.magnitude)
+                        Assert.Fail(p.id + " cuts the fish truck route");
+                }
+            }
+        }
+
+        [Test]
+        public void AppliedTownIsStableAndNoRetiredStackSurvives()
+        {
+            var text = File.ReadAllText(NineMileCreekLayerRefresh.ScenePath);
+            Assert.IsTrue(text == NmcTownLayer.Build(text), "Reapply the named town step.");
+            var wharf = NmcTownLayer.Wharf;
+            var names = Regex.Matches(text, @"(?m)^  m_Name: (.+?)\r?$").Cast<Match>()
+                .Select(m => m.Groups[1].Value).ToHashSet();
+            var old = wharf.pieces.Where(p => p.role == "traps").SelectMany(p => p.replaces).Concat(wharf.removed).ToArray();
+            Assert.AreEqual(64, old.Distinct().Count());
+            foreach (string id in old) Assert.False(names.Contains(id), id);
+            foreach (var p in NmcTownLayer.Furniture()) Assert.True(names.Contains(p.id), p.id);
+        }
 
         [Test]
         public void WholeKitKeepsItsPixelGridAndGroundPoints()
