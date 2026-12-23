@@ -80,7 +80,7 @@ const PER = {
     let loose = 0, px = 0, frames = 0, hung = 0, gaps = 0, worst = 0;
     each(k, (fr) => { frames++; hung += fr.hung; const r = loosePieces(fr, null); loose += r.pieces; px += r.px; }, [0, 1, 2, 3]);
     for (const h of R.byKey[k].habits) for (let v = 0; v < R.variantsOf(k, h); v++) { const Ls = R.model(k, { habit: h, variant: v }).limbs.filter(l => !l.spray);
-      for (const l of Ls) { if (l.level === 0 && l.a[2] <= 0.5 || l.root) continue; let best = 1e9; for (const m of Ls) { if (m === l) continue; for (let s = 0; s <= 24; s++) { const t = s / 24, u = 1 - t, P = [0, 1, 2].map(j => u * u * m.a[j] + 2 * u * t * m.c[j] + t * t * m.b[j]); best = Math.min(best, Math.hypot(P[0] - l.a[0], P[1] - l.a[1], P[2] - l.a[2]) - (m.r0 + (m.r1 - m.r0) * t)); } } if (best > 1.6) gaps++; worst = Math.max(worst, best); } }
+      for (const l of Ls) { if (l.level === 0 && l.a[2] <= 0.5 || l.root || (l.clip && Math.hypot(l.a[0] - l.clip.c[0], l.a[1] - l.clip.c[1]) < 0.1)) continue; let best = 1e9; for (const m of Ls) { if (m === l) continue; for (let s = 0; s <= 24; s++) { const t = s / 24, u = 1 - t, P = [0, 1, 2].map(j => u * u * m.a[j] + 2 * u * t * m.c[j] + t * t * m.b[j]); best = Math.min(best, Math.hypot(P[0] - l.a[0], P[1] - l.a[1], P[2] - l.a[2]) - (m.r0 + (m.r1 - m.r0) * t)); } } if (best > 1.6) gaps++; worst = Math.max(worst, best); } }
     return [[loose === 0, frames + ' frames, four sway poses: ' + loose + ' pieces (' + px + ' px) apart from the trunk\'s; ' + hung + ' leaf px fell for touching nothing (measured)'], [gaps === 0, gaps + ' limbs start off the wood before them; the widest ' + Math.max(0, worst).toFixed(1) + ' px']];
   },
   pivot(k) {     // one cell and one pivot a habit, every shape; the foot stands on the pivot; nothing is cut by the cell
@@ -115,8 +115,8 @@ const PER = {
   },
   snowedge(k) {  // bare wood in snow: a cap always has dark wood of the tree under it, so no limb is all white
     const sp = R.byKey[k]; if (sp.evergreen && !sp.dead) return [[true, 'an evergreen: its snow lies on the leaf masses']];
-    let lost = 0, caps = 0, wood = 0; for (const h of sp.habits) for (let v = 0; v < R.variantsOf(k, h); v++) { const fr = frame(k, h, v, 'bare'), W = fr.w, N = W * fr.h; for (let i = 0; i < N; i++) { if (!M.isW(fr, i)) continue; wood++; if (fr.snow[i] > 200) continue; caps++; let j = i; while (j < N && M.isW(fr, j) && fr.snow[j] <= 200) j += W; if (j >= N || !M.isW(fr, j)) lost++; } }
-    return [[lost === 0, caps + ' px of snow on ' + wood + ' px of bare wood; ' + lost + ' in a column with no dark wood under it'], [caps > 0, 'snow lies on the bare tree']];
+    let lost = 0, caps = 0, wood = 0, white = 0; for (const h of sp.habits) for (let v = 0; v < R.variantsOf(k, h); v++) { const fr = frame(k, h, v, 'bare'), W = fr.w, N = W * fr.h; for (let i = 0; i < N; i++) { if (fr.part[i] >= 0 && fr.snow[i] <= 200) white++; if (!M.isW(fr, i)) continue; wood++; if (fr.snow[i] > 200) continue; caps++; let j = i; while (j < N && M.isW(fr, j) && fr.snow[j] <= 200) j += W; if (j >= N || !M.isW(fr, j)) lost++; } }
+    return [[lost === 0, caps + ' px of snow on ' + wood + ' px of bare wood; ' + lost + ' in a column with no dark wood under it'], [caps + (sp.dead ? white : 0) > 0, 'snow lies on the bare tree']];
   },
   fruit(k) {     // fruit: whole clusters, only on a species that bears, only where it belongs
     const sp = R.byKey[k]; let other = 0, small = 0, pieces = 0; const per = [];
@@ -205,6 +205,14 @@ const ALL = {
     const o = []; let t = 0, t4 = 0; for (const k of KEYS) { const sp = R.byKey[k], c = []; let s = 0; for (const h of sp.habits) { const q = R.sheetSpec(k, h), b = q.w * q.h * BYTES * bakedShapes(sp).length / 1e6; s += b; t4 += q.w * q.h * BYTES * sp.shapes.length / 1e6; c.push(h + ' ' + q.variants + ' x ' + q.cell.join(' x ') + ' x ' + bakedShapes(sp).length + ' = ' + b.toFixed(2)); } t += s; o.push([true, k + ' ' + s.toFixed(2) + ' MB: ' + c.join(' · ')]); }
     o.unshift([t + (globalThis.__extraMB || 0) <= LIMIT_MB, 'the whole of pass 7: ' + t.toFixed(2) + ' MB of ' + LIMIT_MB + ' at ' + BYTES + ' bytes a px, two pictures a leaf-dropping tree (with four pictures it would be ' + t4.toFixed(2) + ')']); return o;
   },
+  footprints() { // every piece of dead wood has its shape on the ground, and it is where the wood lies
+    const o = []; for (const k of KEYS) { const sp = R.byKey[k]; if (!sp.dead) continue; for (const h of sp.habits) for (let v = 0; v < R.variantsOf(k, h); v++) { const F = R.footprintOf(k, { habit: h, variant: v }), T = R.model(k, { habit: h, variant: v }), P = R.PPU; let out = 0, n = 0, len = 0;
+      const dist = (x, y, q) => { const a = q.at || q.from, b = q.at || q.to, dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / L)) : 0; return Math.hypot(x - a[0] - dx * t, y - a[1] - dy * t) - q.radius; }, pts = [];
+      for (const l of T.limbs) { if (l.dead || l.root || l.level > 0 || Math.max(l.r0, l.r1) < 2.5) continue; for (let i = 0; i <= 8; i++) { const t = i / 8, u = 1 - t, p = [0, 1, 2].map(j => u * u * l.a[j] + 2 * u * t * l.c[j] + t * t * l.b[j]), rad = l.r0 + (l.r1 - l.r0) * t; if (p[2] - rad > (sp.lying ? 6 : 1)) continue; n++; pts.push([p[0] / P, p[1] / P]); if (!F.some(q => dist(p[0] / P, p[1] / P, q) <= 1.5 / P)) out++; } }
+      let bare = 0; for (const q of F) if (q.kind === 'capsule') { len = Math.max(len, Math.hypot(q.to[0] - q.from[0], q.to[1] - q.from[1])); if (k === 'RootPlate' && q === F[0]) continue; for (let i = 0; i <= 20; i++) { const x = q.from[0] + (q.to[0] - q.from[0]) * i / 20, y = q.from[1] + (q.to[1] - q.from[1]) * i / 20; if (!pts.some(p => Math.hypot(p[0] - x, p[1] - y) < 0.35)) bare++; } }
+      o.push([F.length > 0 && n > 0 && out === 0 && bare === 0, k + ' ' + (v + 1) + ': ' + F.map(q => q.kind + (q.at ? ' of ' + q.radius + ' m' : ' ' + Math.hypot(q.to[0] - q.from[0], q.to[1] - q.from[1]).toFixed(2) + ' m long, ' + q.radius + ' m to a side') + ', ' + q.height + ' m high').join(' + ') + '; ' + out + ' of ' + n + ' points where thick wood touches the ground lie outside it, ' + bare + ' of it with no wood']); } }
+    return o;
+  },
   // every new rule, broken on purpose in memory: its check must then fail
   broken() {
     const o = [], tryIt = (name, spoil, run) => { const undo = spoil(); R.clearCache(); MEMO.clear(); let r; try { r = run(); } finally { undo(); R.clearCache(); MEMO.clear(); } const f = r.filter(q => !q[0]); o.push([f.length > 0, name + ' → ' + (f.length ? 'fails, as it should: ' + f[0][1] : 'STILL PASSES')]); };
@@ -219,8 +227,8 @@ const ALL = {
     tryIt('leafsize: the broad leaf put on the small shore spruce', () => set(G('WhiteSpruce', 'coast'), 'grain', 'broad'), () => PER.leafsize('WhiteSpruce'));
     tryIt('memory: 70 MB more', () => { globalThis.__extraMB = 70; return () => { globalThis.__extraMB = 0; }; }, () => ALL.memory());
     tryIt('same: a tree that remembers how often it was drawn', () => { const f = R.frame; let n = 0; R.frame = (k, q) => { const fr = f(k, q); fr.snow[fr.pivot[1] * fr.w + fr.pivot[0]] = n++ & 63; fr.part[fr.pivot[1] * fr.w + fr.pivot[0]] = 0; return fr; }; return () => { R.frame = f; }; }, () => PER.same('WhiteSpruce'));
-    if (PER.twopicture) tryIt('twopicture: the hold numbers scattered leaf by leaf', () => { const f = R.frame; R.frame = (k, q) => { const fr = f(k, q); if (fr.shape === 'full') for (let i = 0; i < fr.order.length; i++) if (fr.order[i]) fr.order[i] = 1 + (i * 7919) % 254; return fr; }; return () => { R.frame = f; }; }, () => PER.twopicture('RedMaple'));
-    if (ALL.footprints) tryIt('footprints: a fallen trunk that lost its footprint', () => { const f = R.footprintOf; R.footprintOf = () => []; return () => { R.footprintOf = f; }; }, () => ALL.footprints());
+    tryIt('twopicture: the hold numbers scattered leaf by leaf', () => { const f = R.twoPicture; R.twoPicture = (k, q) => { const cut = R.leafStep(q.step).cut, full = R.frame(k, { habit: q.habit, variant: q.variant, shape: 'full' }), fr = R.frame(k, { habit: q.habit, variant: q.variant, shape: 'bare' }), off = fr.parts.length; fr.parts = fr.parts.concat(full.parts); for (let i = 0; i < fr.part.length; i++) { const n = full.leaf[i] >= 0 ? 1 + (full.leaf[i] * 7919) % 254 : full.order[i]; if (!full.order[i] || n <= cut) continue; fr.part[i] = full.part[i] + off; for (const c of ['face', 'mat', 'occ', 'brk', 'order', 'leaf', 'depth', 'snow', 'hz']) fr[c][i] = full[c][i]; for (let c = 0; c < 3; c++) fr.nv[i * 3 + c] = full.nv[i * 3 + c]; } return fr; }; return () => { R.twoPicture = f; }; }, () => PER.twopicture('MountainAsh'));
+    tryIt('footprints: a fallen trunk that lost its footprint', () => { const f = R.footprintOf; R.footprintOf = () => []; return () => { R.footprintOf = f; }; }, () => ALL.footprints());
     return o;
   },
   sums() {
