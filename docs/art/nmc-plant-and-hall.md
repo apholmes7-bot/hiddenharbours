@@ -33,3 +33,7 @@ renderer and material. Main has no separate roof snow mask for these four shells
 - `NmcGymHall` has no separate lot. The gym occupies the 8 × 6 m back room on the wharf plan’s parish lot. A standalone gym needs a siting decision and a new entrance and interior plan.
 
 See [dealer lot](../world/nmc-dealer-lot.md), [gym](../world/nmc-gym.md) and `KeyScene_nmc_wharf`.
+
+## The old store
+
+The teal `GeneralStore` at (-206, 116) still sells the player `gear.rod` through `GearShop` and `seller.nmc_chandlery`. Claudette Boudreau keeps the shop, stands on its step and starts and ends her van’s fuel run there. The existing walk-in `NmcChandlery` on Water Street (`NmcMainStreet_chandlery`, planned lot at -160, 237.26) is the drawn replacement. The wharf plan marks the teal site as the old location. The Water Street shell already stands, with trade still at the teal house. Move the offer, keeper, van bay and routes together and update the arrival check before retiring the old store.
