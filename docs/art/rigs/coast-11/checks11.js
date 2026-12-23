@@ -60,10 +60,10 @@ const PARTS = {
       for (const [n, [ok, v]] of Object.entries(t)) { if (!ok) say(false, 'faces', `${n}: ${who} ${v}`); (worst[n] = worst[n] || []).push(parseFloat(v)); }
       for (const [r, n] of [[false, 'left to right'], [true, 'top to bottom']]) { const q = seam(im, r); if (!q.ok) say(false, 'seams', `${who} ${n}: ${f2(q.edge)} against ${f2(q.most)} inside`); }
       const pl = f.b.tile.coast11.pl;
-      for (const x of [0, pl.n - 1]) { const r = bedRows(pl, x); beds.push(r); const e = Math.max(...r.map((y, i) => Math.abs(y - main[i]))); if (e > 1) say(false, 'beds carry through', `${who} column ${x}: ${r} against ${main}`); }
+      if (!pl.soil) for (const x of [0, pl.n - 1]) { const r = bedRows(pl, x); beds.push(r); const e = Math.max(...r.map((y, i) => Math.abs(y - main[i]))); if (e > 1) say(false, 'beds carry through', `${who} column ${x}: ${r} against ${main}`); }
     }
     for (const [n, v] of Object.entries(worst)) say(true, 'faces', `${arg || 'all'}: ${n}: ${v.length} faces, ${Math.min(...v)} to ${Math.max(...v)}`);
-    say(true, 'beds carry through', `${arg || 'all'}: ${beds.length} edges, main beds at rows ${main.join(', ')}, all within 1 px`); say(true, 'seams', `${arg || 'all'} faces wrap both ways`);
+    if (beds.length) say(true, 'beds carry through', `${arg || 'all'}: ${beds.length} edges, main beds at rows ${main.join(', ')}, all within 1 px`); say(true, 'seams', `${arg || 'all'} faces wrap both ways`);
   },
   lips() { for (const n of Object.keys(C.LIP.STRIPS)) { const s = C.lip(n, 'summer'), im = { w: s.W, h: s.H, d: s.rgba }, m = measure(im), q = seam(im); say(m.speck <= LIMIT.speck.lip, 'lips', `${n} speckle ${f2(m.speck)} %`); say(q.ok, 'seams', `${n} ${f2(q.edge)} against ${f2(q.most)} inside`); } },
   floor() {

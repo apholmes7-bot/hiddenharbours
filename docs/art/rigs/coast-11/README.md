@@ -19,6 +19,7 @@ node bakeCoast11.js <outDir>   every picture the game would import (--only faces
 | `joins11.js` | part 3, the pieces that hide joins |
 | `floor11.js` | part 4, ground tiles in the pass 9 format |
 | `rocks11.js` | part 5, ten rock forms in sandstone and granite, on the rock kit's shapes |
+| `bank11.js` | the low bank scene. Its weed is drawn by the shore plant kit (`../plants-shore-6`), which is loaded and not copied. While that kit is on its own branch, name its `shorePlantRig6.js` in `PLANTS6`. Without it the scene has no weed |
 | `light11.js` | the game's cliff relight, ported, for looking |
 | `today11.js`, `scene11.js`, `sheets11.js` | today's art, the test headland, the sheets |
 
@@ -26,8 +27,12 @@ How it goes into the game: [`docs/art/coast-11-intake.md`](../../coast-11-intake
 
 ## Rules it is drawn by
 
-- **Masses, then blocks, then a few cracks.** Five main beds in 9 m, at the same heights in both skins and at every edge, cut into blocks one
-  to three metres wide. A block has a side to the light, a front and a shaded side. Two thin beds, no more.
+- **Masses, then blocks, then a few cracks.** Six thick beds and two thin ones in 9 m, at the same heights in both skins at every left and
+  right edge. Between the edges they never run level for long: at three to five cracks the stack drops or lifts, each bed by its own
+  amount, thin beds pinch out, and some blocks fill two beds. A block has a side to the light, a front and a shaded side.
+- **Soil is not rock.** It has no beds and no blocks: crumbling lips, the earth that came down under them, roots, small stones.
+- **Grass falls, it is not a fringe.** Locks spring from the edge, bend over and hang, each its own length, width and way, lit on the bend.
+  Between tufts there is bare soil, and here and there the turf folds over in one soft mat.
 - **Pale means lit.** The palest tone is only on tops that would catch the sun.
 - **A wall stands and a floor lies.** The floor is paler, greyer and nearly empty. Loose things on it have a lit and a shaded side.
 - **Weed and shells are known by shape**, in clumps with calm ground between.
@@ -40,6 +45,7 @@ How it goes into the game: [`docs/art/coast-11-intake.md`](../../coast-11-intake
 | --- | --- |
 | `gate-scene` | the headland, today and new, at noon, sunset and night |
 | `shore-scene` | the same with weed, shellfish, rocks, a slump and a rockfall |
+| `bank-scene` | a low bank, 2 to 3 m, whose corner comes toward the camera, with a stepped ledge and the shore plant kit's weed on it |
 | `faces-24m` | a 24 m run of each skin, and a change of skin |
 | `faces-red-all`, `-tan-all`, `-soil-all` | five directions, three slopes |
 | `grass-edge`, `grass-edge-seasons` | the four strips, the four seasons |
@@ -62,8 +68,9 @@ How it goes into the game: [`docs/art/coast-11-intake.md`](../../coast-11-intake
 
 ## What still reads wrong
 
-- The tallest buttress is plain and a little tower-like. The outside corner still looks like two columns side by side.
-- The soil face is soft patches more than form: in a bare run it can look like camouflage.
-- A bare 24 m run shows its 12 m repeat to someone looking for it.
-- Full rockweed (`_Hi`) hangs in rows like a curtain. Full eelgrass is the busiest ground of the ten (4.9 % lone pixels, limit 5).
-- The tan and the red-brown now sit close together. They read as one coast, but the change of skin is quieter than it was.
+- The soil face's slow light and dark patches have clear edges. In a bare 24 m run they look a little like a map.
+- A bare 24 m run of rock still shows its 12 m repeat to someone looking for it. It is harder to find than before.
+- The slimmer tall buttress (B and D) is still rather upright. The outside corner is plain for its height.
+- There is no corner, gully or slump for a 2 to 3 m bank. `Buttress3` and the rockfalls do that work in `bank-scene`.
+- Full eelgrass is the busiest ground of the ten (4.9 % lone pixels, limit 5).
+- The tan and the red-brown sit close together. They read as one coast, but the change of skin is quieter than it was.

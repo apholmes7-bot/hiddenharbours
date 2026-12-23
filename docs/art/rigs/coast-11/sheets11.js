@@ -50,6 +50,10 @@ const SHEETS = {
       y0 += h + 10; });
     save('join-pieces', S);
   },
+  bank() {
+    const { bank } = require('./bank11.js'), S = PNG.image(1548, 3 * 536, BG);
+    ['noon', 'sunset', 'night'].forEach((h, r) => ['today', 'new'].forEach((w, c) => { PNG.text(S, `${w} - ${h}, a low bank, 2 to 3 m`, c * 780 + 4, r * 536 + 6); PNG.blit(S, bank(w, h), c * 780, r * 536 + 24); })); save('bank-scene', S);
+  },
   rocks() {
     const F = C.ROCKS.FORMS, K = globalThis.PxRockIso2, hs = F.map(f => K.build(f, {}).h + 4), S = PNG.image(1560, hs.reduce((a, b) => a + 2 * b + 14, 0), '#a68f7b'); let y = 0;
     F.forEach((f, i) => { PNG.text(S, `${f}  -  today: sandstone, granite`, 4, y + 2, '#23272b'); PNG.text(S, `new: dry A to D, A mirrored, wet, awash, barnacled, weeded`, 700, y + 2, '#23272b'); y += 14;

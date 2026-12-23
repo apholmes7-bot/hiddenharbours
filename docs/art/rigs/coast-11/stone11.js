@@ -44,7 +44,7 @@
     tan: { rock: 'sandstone', tier: -.9, seed: 69, lo: -2, hi: -1, crown: -1, lit: 3 },
     soil: { rock: 'till', tier: .1, seed: 97, lo: -1, hi: 1, crown: 1, lit: 4 },
   };
-  const DEFAULTS = { skin: 'red', slab: .22, tall: 2, reach: .62, crack: .5, half: .62, loose: 3, mass: 3.1, seed: 1100 };
+  const DEFAULTS = { skin: 'red', slab: .22, tall: 4, reach: .62, crack: .5, half: .62, loose: 3, mass: 5.4, seed: 1100 };
   const ASP = ['W', 'SW', 'S', 'SE', 'E'];
 
   /* ------------------------------------------------------------------------------------------ the shapes
@@ -53,7 +53,7 @@
      buttress (a lit side, a front, a shaded side) or a wedge (lit side, shaded side); between them, now and then,
      a slot. joins11.js cuts its pieces with the same maker, so a buttress wears the wall's beds. */
   const SLOT = 0, FRONT = 1, LEFT = 2, RIGHT = 3;
-  function bedLines(n, aspect, seed) {
+  function bedLines(n, aspect, seed, flat) {
     const lines = [], a = Math.max(0, ASP.indexOf(aspect));
     for (let k = 0; k < BEDS.length; k++) {
       const L = new Int16Array(n), s = seed + a * 71 + k * 13, amp = BEDS[k].main ? 7 : 4;
@@ -67,6 +67,19 @@
       }
       for (let i = 0; i < n; i++) { const e = Math.min(i, n - 1 - i); if (e < 7) L[i] = 0; else if (e < 13) L[i] = clamp(L[i], -1, 1); }
       lines.push(L);
+    }
+    /* THE BIG STEPS: at three or four cracks the whole stack drops or lifts, each bed by its own amount and a little aside of the
+       others, so no row runs level for long and a bed is thick here and thin there. Level again well before the tile's edges */
+    const S = seed + a * 71 + 900, cuts = [], beds = BEDS.length, off = lines.map(() => new Int16Array(n)); lines.cuts = BEDS.map(() => []);
+    if (!flat) {
+      let x = 30 + FL(hash2(0, 1, S) * 26); for (let q = 1; x < n - 34 && q < 9; q++) { cuts.push(x); x += 48 + FL(hash2(q, 1, S) * 46); } if (n - cuts[cuts.length - 1] > 72) cuts.push(n - 34 - FL(hash2(9, 1, S) * 20));
+      const lv = cuts.map((c, g) => g === cuts.length - 1 ? 0 : (g % 2 === (hash2(1, 2, S) < .5 ? 0 : 1) ? 1 : -1) * (5 + hash2(g, 3, S) * 9));
+      for (let k = 1; k < beds; k++) {
+        const own = BEDS[k].main && !BEDS[k - 1].main ? k - 1 : k, at = cuts.map((c, g) => clamp(c + RD((hash2(g, own + 10, S) - .5) * 26), 26, n - 26));
+        lines.cuts[k] = at;
+        for (let g = 0; g < cuts.length - 1; g++) { const d = RD((lv[g] + (hash2(g, own + 30, S) - .5) * 20) * (own > 4 ? .55 : 1)), pinch = !BEDS[k].main && hash2(g, k + 50, S) < .42 ? BEDS[k + 1].y - BEDS[k].y : 0; for (let i = at[g]; i < at[g + 1]; i++) off[k][i] = d + pinch; }
+      }
+      for (let i = 0; i < n; i++) for (let k = 1; k < beds; k++) { lines[k][i] += off[k][i]; const up = BEDS[k - 1].y + lines[k - 1][i]; if (BEDS[k].y + lines[k][i] < up + (BEDS[k - 1].main ? 24 : 0)) lines[k][i] = up + (BEDS[k - 1].main ? 24 : 0) - BEDS[k].y; }
     }
     return lines;
   }
@@ -116,8 +129,16 @@
       const parts = long ? [RD(w * (.34 + .32 * R(i, 6)))] : []; if (long) parts.push(w - parts[0]); else parts.push(w);
       let X = x; parts.forEach((pw, q) => { let sum = 0; for (let d = 0; d < pw; d++) sum += g[wx(X + d)]; out.push({ t: r.t, x: X, w: pw, g: sum / Math.max(1, pw), cut: q }); X += pw; });
     });
+    /* a step in the bed line is a crack: the nearest edge moves there, or the plane is cut there */
+    for (const c of (o.cuts && o.cuts[k]) || []) {
+      let bi = -1, bd = 1e9; out.forEach((r, i) => { const d = wx(r.x - c + (n >> 1)) - (n >> 1); if (ABS(d) < ABS(bd)) { bd = d; bi = i; } });
+      const r = out[bi], pv = out[(bi + out.length - 1) % out.length];
+      if (ABS(bd) < 20 && r.w + bd > 7 && pv.w - bd > 7) { r.x -= bd; r.w += bd; pv.w -= bd; r.cut = 1; r.fault = 1; continue; }
+      const i = out.findIndex(r => { const d = wx(c - r.x); return d > 8 && d < r.w - 8; }); if (i < 0) continue;
+      const h = out[i], d = wx(c - h.x); out.splice(i + 1, 0, { t: h.t, x: h.x + d, w: h.w - d, g: h.g - .08, cut: 1, fault: 1 }); h.w = d;
+    }
     /* no plane ends right on the tile's edge: it would draw a line up the wall every twelve metres */
-    out.forEach((r, i) => { const e = wx(r.x); if (e > 8 && e < n - 8) return; const by = e <= 8 ? 15 - e : 15 + n - e, pv = out[(i + out.length - 1) % out.length]; if (r.w - by < 8) return; r.x += by; r.w -= by; pv.w += by; });
+    out.forEach((r, i) => { const e = wx(r.x); if (e > 12 && e < n - 12) return; const by = e <= 12 ? 19 - e : 19 + n - e, pv = out[(i + out.length - 1) % out.length]; if (r.w - by >= 8) { r.x += by; r.w -= by; pv.w += by; return; } const back = e <= 12 ? e + 19 : e - n + 19; if (pv.w - back >= 8) { r.x -= back; r.w += back; pv.w -= back; } });
     return out;
   }
 
@@ -130,20 +151,20 @@
     const form = o.form || (() => 0);
     for (let k = 0; k < BEDS.length; k++) {
       const B = BEDS[k], y0 = B.y, y1 = k + 1 < BEDS.length ? BEDS[k + 1].y : H0, h = y1 - y0, first = blocks.length;
-      const ps = planes(n, k, S, form, o); let ni = 0;
+      const ps = planes(n, k, S, form, Object.assign({ cuts: lines.cuts }, o)); let ni = 0;
       ps.forEach((p, i) => {
         const j = blocks.length - first, s = S + k * 211 + j * 37;
         if (i && (p.t === SLOT || ps[i - 1].t === SLOT || ps[i - 1].t === RIGHT || (p.t === LEFT && ps[i - 1].t !== RIGHT) || p.cut)) ni++;
         const r = hash2(ni, k + 60, S);
         /* an edge leans out toward the foot on a nose's sides, so a nose is a broken wedge, never a post */
         const lean = !B.main ? 0 : p.t === LEFT ? -(2 + hash2(1, 3, s) * 11) : p.t === RIGHT ? 2 + hash2(1, 3, s) * 10 : (hash2(1, 3, s) - .5) * 12;
-        blocks.push({ k, j, nose: k * 100 + ni, kind: p.t, xa: p.x, w: p.w, y0, y1, main: B.main, f: p.g, s, lean, run: 5 + FL(hash2(2, 3, s) * 9),
-          depth: (B.main ? B.depth * .8 : B.depth) + p.g * (B.main ? 9 : 5) + (r - .5) * (B.main ? 4 : 2) + (p.t === SLOT ? -3.5 : p.t === FRONT ? .6 : -.6), nr: r });
+        blocks.push({ k, j, nose: k * 100 + ni, kind: p.t, xa: p.x, w: p.w, y0: y0 + lines[k][wx(p.x + (p.w >> 1))], y1: y1 + (k + 1 < BEDS.length ? lines[k + 1][wx(p.x + (p.w >> 1))] : 0), main: B.main, f: p.g, s, lean, run: 5 + FL(hash2(2, 3, s) * 9),
+          fault: p.fault || 0, depth: (B.main ? B.depth * .8 : B.depth) + p.g * (B.main ? 9 : 5) + (r - .5) * (B.main ? 4 : 2) + (p.t === SLOT ? -3.5 : p.t === FRONT ? .6 : -.6), nr: r });
       });
       const cnt = blocks.length - first;
       const edge = (j, y) => { const b = blocks[first + j]; return b.xa + RD(b.lean * ((y - y0) / h - .5)) + jag(y, b.s, b.run, B.main ? 2 : 1); };
       const E = new Int16Array(cnt);
-      for (let y = y0 - 8; y < y1 + 8; y++) {
+      for (let y = y0 - 34; y < y1 + 34; y++) {
         for (let j = 0; j < cnt; j++) E[j] = edge(j, y);
         for (let j = 1; j < cnt; j++) if (E[j] < E[j - 1] + 3) E[j] = E[j - 1] + 3;
         for (let j = 0; j < cnt; j++) { const e1 = j + 1 < cnt ? E[j + 1] : E[0] + n;
@@ -158,15 +179,15 @@
       const keys = Object.keys(NS), nn = NS[keys[FL(hash2(t, 5, S) * keys.length)]], b0 = blocks[nn[0]], bz = blocks[nn[nn.length - 1]];
       const xa = b0.xa, w = bz.xa + bz.w - xa, kk = b0.k + 1;
       if (!b0.main || b0.kind === SLOT || w < 34 || w > 96 || !BEDS[kk] || !BEDS[kk].main || xa < 22 || xa + w > n - 22) continue;
-      if (done.some(q => ABS(q - xa) < 120)) continue;
+      if (done.some(q => ABS(q - xa) < 78)) continue;
       const h = BEDS[kk + 1].y - BEDS[kk].y;
-      for (let y = BEDS[kk].y - 8; y < BEDS[kk + 1].y + 8; y++) for (let g = 0; g < nn.length; g++) {
+      for (let y = BEDS[kk].y - 34; y < BEDS[kk + 1].y + 34; y++) for (let g = 0; g < nn.length; g++) {
         const b = blocks[nn[g]], nxt = g + 1 < nn.length ? blocks[nn[g + 1]] : null, v = (y - BEDS[kk].y) / h;
         const L = (q) => q.xa + RD(q.lean * .5 + (q.kind === RIGHT ? 6 : q.kind === LEFT ? -5 : 0) * v) + jag(y, q.s + 1, q.run, 2);
         const e0 = L(b), e1 = nxt ? L(nxt) : bz.xa + bz.w + RD(4 * v) + jag(y, bz.s + 9, 8, 2);
         for (let X = e0; X < e1; X++) { const xx = wx(X); if (y >= top(kk, xx) - 1 && y < top(kk + 1, xx)) id[wy(y) * n + xx] = nn[g]; }
       }
-      for (const g of nn) { blocks[g].depth = Math.max(blocks[g].depth, 3.4); blocks[g].y1 = BEDS[kk + 1].y; blocks[g].tall = 1; }
+      for (const g of nn) { blocks[g].depth = Math.max(blocks[g].depth, 3.4); blocks[g].y1 = top(kk + 1, wx(xa + (w >> 1))); blocks[g].tall = 1; }
       done.push(xa); nt++;
     }
     /* a thin band is never one long line: here and there the bed above it comes down over it */
@@ -174,7 +195,7 @@
       const nn = NS[key], b0 = blocks[nn[0]], kk = b0.k + 1;
       if (!b0.main || b0.kind === SLOT || !BEDS[kk] || BEDS[kk].main || b0.tall || hash2(b0.nose, 7, S) > o.reach) continue;
       for (const g of nn) { const b = blocks[g]; if (b.xa < 14 || b.xa + b.w > n - 14) continue;
-        for (let y = BEDS[kk].y - 8; y < BEDS[kk + 1].y + 8; y++) { const e0 = b.xa + RD(b.lean * .5) + jag(y, b.s + 1, b.run, 2), e1 = e0 + b.w;
+        for (let y = BEDS[kk].y - 34; y < BEDS[kk + 1].y + 34; y++) { const e0 = b.xa + RD(b.lean * .5) + jag(y, b.s + 1, b.run, 2), e1 = e0 + b.w;
           for (let X = e0; X < e1; X++) { const xx = wx(X); if (y >= top(kk, xx) - 1 && y < top(kk + 1, xx) && blocks[id[wy(y) * n + xx]].k === kk) id[wy(y) * n + xx] = g; } } }
     }
     /* broken shoulders: a stepped bite out of the top of a nose goes to the bed above, so a ledge ends in teeth */
@@ -186,7 +207,7 @@
         const bw = 7 + FL(hash2(c, 2, b.s) * Math.min(26, b.w * .5)), bh = 4 + FL(hash2(c, 3, b.s) * 13), st = 3 + FL(hash2(c, 4, b.s) * 5);
         for (let dx = 0; dx < bw; dx++) {
           const xx = c ? b.xa + b.w - 1 - dx : b.xa + dx, reach = RD(bh * (1 - FL(dx / st) * st / bw));
-          let y = b.y0 - 8; for (let g = 0; g < 20 && s2[wy(y) * n + wx(xx)] !== i; g++) y++;
+          let y = b.y0 - 14; for (let g = 0; g < 32 && s2[wy(y) * n + wx(xx)] !== i; g++) y++;
           if (s2[wy(y) * n + wx(xx)] !== i || Math.min(wx(xx), n - 1 - wx(xx)) < 7) continue;   /* the tile's own edges keep their beds */
           const to = s2[wy(y - 1) * n + wx(xx)]; if (blocks[to].k === b.k) continue;
           for (let q = 0; q < reach; q++) { const p = wy(y + q) * n + wx(xx); if (s2[p] !== i) break; id[p] = to; }
@@ -209,7 +230,7 @@
     for (const key of Object.keys(pl.NS)) {
       const nn = pl.NS[key].map(i => blocks[i]), b0 = nn[0], w = nn.reduce((v, b) => v + b.w, 0), f = nn.reduce((v, b) => v + b.f * b.w, 0) / w;
       /* and the big masses first: a slow field, three metres wide, that neighbouring noses share */
-      const broad = pl.near ? .5 : P.fbmP(((b0.xa + w / 2) % n + n) % n / n, (b0.y0 + b0.y1) / 2 / H0, 4, 3, S + 77, 1);
+      const broad = pl.near ? .5 : P.fbmP(((b0.xa + w / 2) % n + n) % n / n, (b0.y0 + b0.y1) / 2 / H0, 4, 3, S + 84, 1);
       const tone = BEDS[b0.k].tone * .4 + (broad - .5) * o.mass + f * 2.4 + (hash2(b0.nose * 7 + 3, 9, S) - .5) * 1.2, mass = clamp(RD(sk.tier + clamp(tone, -1.3, 1.3)), sk.lo, sk.hi);
       for (const b of nn) {
         const lit = b.kind === LEFT && mass === sk.hi && b.w < 34 && hash2(4, 9, b.s) < .45;   /* the palest stone only on a crown's narrow sunny side */
@@ -234,11 +255,11 @@
     }
     /* the angle where shade meets the next lit side: a short crack that follows the edge and stops */
     for (let i = 0; i < blocks.length; i++) {
-      const b = blocks[i]; if (!b.main || b.kind === SLOT || hash2(5, 8, b.s) > .75) continue;
-      const v0 = b.y0 + RD((b.y1 - b.y0) * hash2(6, 8, b.s) * .5), len = 10 + FL(hash2(7, 8, b.s) * 20); let last = null;
+      const b = blocks[i]; if (!b.main || b.kind === SLOT || !b.fault && hash2(5, 8, b.s) > .75) continue;
+      const v0 = b.y0 + (b.fault ? 2 : RD((b.y1 - b.y0) * hash2(6, 8, b.s) * .5)), len = b.fault ? RD((b.y1 - b.y0) * (.35 + .4 * hash2(7, 8, b.s))) : 10 + FL(hash2(7, 8, b.s) * 20); let last = null;
       for (let y = v0; y < v0 + len; y++) {
         let x = null; for (let d = -16; d <= 16; d++) if (id[wy(y) * n + wx(b.xa + d)] === i && id[wy(y) * n + wx(b.xa + d - 1)] !== i) { x = b.xa + d; break; }
-        if (x === null || blocks[id[wy(y) * n + wx(x - 1)]].kind !== RIGHT) break;
+        if (x === null || !b.fault && blocks[id[wy(y) * n + wx(x - 1)]].kind !== RIGHT) break;
         const lo = last === null ? x : Math.min(x, last), hi = last === null ? x : Math.max(x, last);
         for (let X = lo; X <= hi; X++) put(wy(y) * n + wx(X), CRACK, b.mass - 1, 0, .3, .1, .3, b.depth - 1);
         last = x;
@@ -247,7 +268,7 @@
     /* a crack or two down a big front: it starts at the bed line, steps aside as it goes, and stops */
     for (let i = 0; i < blocks.length; i++) {
       const b = blocks[i]; if (!b.main || b.kind !== FRONT || b.w < 34 || hash2(11, 1, b.s) > o.crack) continue;
-      let x = b.xa + RD(b.w * (.25 + .5 * hash2(12, 1, b.s))), dir = hash2(13, 1, b.s) < .5 ? -1 : 1, y = b.y0 - 8;
+      let x = b.xa + RD(b.w * (.25 + .5 * hash2(12, 1, b.s))), dir = hash2(13, 1, b.s) < .5 ? -1 : 1, y = b.y0 - 14;
       while (y < b.y1 && id[wy(y) * n + wx(x)] !== i) y++;
       const len = 10 + FL(hash2(14, 1, b.s) * 22);
       for (let q = 0; q < len; q++, y++) {
@@ -335,8 +356,8 @@
       const { t, n, m, R, pal } = c, aspect = Object.keys(PF.ASPECT).find(k => PF.ASPECT[k] === c.A) || 'S';
       const mf = PF.formField(R, n, m).mb;
       const soil = SKINS[o.skin].rock === 'till';
-      const pl = soil ? C.SOIL.soilPlan({ n, m, aspect, seed: o.seed, slab: o.slab, tall: o.tall, reach: o.reach, form: (x, y) => mf[y * n + x] }) : makePlan({ n, m, aspect, skin: o.skin, seed: o.seed, slab: o.slab, tall: o.tall, reach: o.reach, form: (x, y) => mf[y * n + x] });
-      const f = soil ? C.SOIL.soilFace(pl, { mass: o.mass }) : toneFace(pl, { crack: o.crack, half: o.half, loose: o.loose, mass: o.mass, ledge: 1 + PF.SL.tf * .9 });
+      const pl = soil ? C.SOIL.soilPlan({ n, m, aspect, seed: o.seed }) : makePlan({ n, m, aspect, skin: o.skin, seed: o.seed, slab: o.slab, tall: o.tall, reach: o.reach, form: (x, y) => mf[y * n + x] });
+      const f = soil ? C.SOIL.soilFace(pl) : toneFace(pl, { crack: o.crack, half: o.half, loose: o.loose, mass: o.mass, ledge: 1 + PF.SL.tf * .9 });
       const ACC = [pal.rock, pal.silt, pal.moss, pal.dust, pal.peb, pal.turf, pal.grit];
       for (let i = 0; i < n * m; i++) t.set(i % n, FL(i / n), ACC[f.ac[i]], f.bd[i], f.ht[i], 1);
       t.coast11 = { f, pl, pal: new Uint8Array(t.pal), band: new Int8Array(t.band), h: new Float32Array(t.h) };
@@ -357,7 +378,7 @@
     for (let i = 0; i < N; i++) { sum[id[i]] += b.shd[i] > .45 ? 1 : 0; cnt[id[i]]++; }
     for (let i = 0; i < N; i++) {
       b.tierU[i] = f.ac[i] ? 0 : f.tr[i];
-      const sh = cnt[id[i]] && sum[id[i]] / cnt[id[i]] > .5 ? .6 : 0; b.shd[i] = sh;
+      const sh = !pl.pl.soil && cnt[id[i]] && sum[id[i]] / cnt[id[i]] > .5 ? .6 : 0; b.shd[i] = sh;
       b.tierA[i] = clamp(f.tr[i] + b.A.shift - (sh ? 1 : 0), -3, 2);
       const L = Math.hypot(f.nx[i], f.ny[i], 1), q = 1 / L;
       b.nx[i] = f.nx[i] * q; b.ny[i] = f.ny[i] * q; b.nz[i] = q;

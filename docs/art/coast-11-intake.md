@@ -3,7 +3,8 @@
 Art source: [`docs/art/rigs/coast-11/`](rigs/coast-11/README.md). Nothing here is imported yet. **No game test was run**:
 this was made without an engine or a GPU. The checks are Node checks and the light on the sheets is a port of the cliff relight.
 
-Look first at `rigs/coast-11/review/shore-scene.png`: today on the left, this on the right, the same plan.
+Look first at `rigs/coast-11/review/shore-scene.png` (a 9 m headland) and `bank-scene.png` (a 2 to 3 m bank): today on the left, this on the
+right, the same plan.
 
 `node docs/art/rigs/coast-11/bakeCoast11.js <outDir>` writes every picture named below, a `manifest.json` with sizes and hashes,
 and three ready-made painter scripts.
@@ -66,10 +67,12 @@ so their light is right. **Never flip a piece.**
   the brow**, as the game counts a face's rows. Where the foot is cut short, line the piece up with the brow and let the floor cover its foot.
 - The grass strip goes over the pieces, as it goes over the wall.
 - One about every 10 to 14 m is enough. A face repeats every 12 m, and a piece on every second repeat hides it.
+- **A low bank has only `Buttress3` and the rockfalls.** The corners, gullies, run end and slump are 6 and 9 m pieces. In `bank-scene` a `Buttress3`
+  stands on the corner and that is enough there. If the game's low banks need their own corner, it is a new piece to ask for.
 - `Slump` carries grass in its summer colours. `CoastRig11.join('Slump', {season: 'autumn'})` draws the other seasons. They are not in the bake.
 
-**Change of skin.** Today two skins swap 12 x 6 pixel squares over 6 m (`BlendMetres`, `BlendBlockTexels`). These two share their beds, so
-they can meet on a line. Recommended: a hard change (`BlendMetres` 0) under a `Gully` or a `Buttress`.
+**Change of skin.** Today two skins swap 12 x 6 pixel squares over 6 m (`BlendMetres`, `BlendBlockTexels`). These two share their bed heights at every
+tile edge and step at the same places between, but their blocks differ, so they should meet on a line. Recommended: a hard change (`BlendMetres` 0) under a `Gully` or a `Buttress`.
 
 ## 3. Live effects that would put the stripes back
 
@@ -92,10 +95,10 @@ Keep as they are: sun and shadow, the wet foot, weed on the foot, foam, the roug
 
 ## 4. Snow on the ledges
 
-The flat tops can be found from the normal map alone. A pixel of a face is a ledge top where **`_normal` green is over 136** (of 255). On the red and
-tan S faces I tried, that finds every top pixel and wrongly takes about one in a thousand. On soil it takes three in a thousand. Tops are
-4 to 7 % of a rock face and under 1 % of a soil face, so on their own they give thin white lines. One or two pixels up from each reads as lying snow.
-The join pieces and rocks use the same rule. Nothing white is painted in.
+The flat tops can be found from the normal map alone. A pixel of a face is a ledge top where **`_normal` green is over 136** (of 255). Measured on the
+S and E faces at wall and ramp slope, that finds every top pixel in all three skins and wrongly takes about one in a hundred on rock and none on soil.
+Tops are 3.5 to 5.6 % of a rock face and about 1 % of a soil face, so on their own they give thin white lines. One or two pixels up from each reads
+as lying snow. The join pieces and rocks use the same rule. Nothing white is painted in.
 
 ## 5. Memory
 
@@ -119,7 +122,13 @@ Not edited here, so the art branches do not collide. The line to add:
 
 > | `coast-11/` | `CoastRig11` | cliff faces (red-brown, tan, soil), grass edge and seasons, twelve join pieces, ten grounds, ten rocks. Loads `px-cliff-face-kit`, `px-cliff-styles`, `rock-px-kit` and the pass 9 terrain light and changes none. **Unbaked.** Intake: `docs/art/coast-11-intake.md` |
 
-## 7. Not checked, or still open
+## 7. With the shore plants (kit 6, its own branch)
+
+The weed of that kit sits on these ledges without a change to either: `bank-scene` has its wrack drapes over the step of a ledge, two beds on the flat
+and one patch of Irish moss. The `Rockweed`, `Eelgrass` and `Irishmoss` grounds and the weed on the rocks use tones close to its own, a step quieter, so
+a standing plant stands out from the ground of its own kind. A drape is drawn level: put it where a lip runs level for its length.
+
+## 8. Not checked, or still open
 
 - Nothing has been seen in the game: scale, live effects, sorting of the pieces against the player, or frame time.
 - A bare 24 m run shows its 12 m repeat to someone looking for it.

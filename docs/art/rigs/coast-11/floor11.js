@@ -28,11 +28,11 @@
   Object.assign(R, {
     weedrock: ['#4b423a', '#695c51', '#85766a', '#93847a', '#a3958a'], weedrock2: ['#473e37', '#61554b', '#7a6c61', '#887a70', '#988a80'],
     mud: ['#332c25', '#463d34', '#594e43', '#655a4e', '#73675a'], mud2: ['#302923', '#40372f', '#51473d', '#5d5348', '#6b6054'],
-    kelpA: ['#2f2c1e', '#463d20', '#5e5122', '#70602e', '#84713c'], kelpB: ['#292b1f', '#3e3b20', '#514921', '#63572a', '#766737'],
+    kelpA: ['#2a2a1f', '#3d3620', '#524722', '#655729', '#7d6a3a'], kelpB: ['#28281f', '#37311e', '#483d20', '#594b25', '#6d5c33'],
     musA: ['#1c2730', '#28303b', '#363b49', '#49536b', '#66738c'], musB: ['#211f24', '#2f2b30', '#3f3a44', '#524f60', '#6f7082'],
     oysA: ['#4a463a', '#69634f', '#858069', '#9d9680', '#b8b097'], oysB: ['#423d2e', '#5c563f', '#746e50', '#8b8365', '#a59c7c'],
-    eelA: ['#2c4029', '#3a522b', '#466228', '#577434', '#6b8640'], eelB: ['#333c25', '#454d29', '#56602d', '#676f35', '#7a7f42'], eelsand: ['#77654d', '#92805f', '#a89471', '#b4a07d', '#c2af8c'], eelsand2: ['#726049', '#8a7859', '#9e8b69', '#aa9775', '#b8a583'],
-    mossA: ['#2c1c21', '#40242c', '#543039', '#673e47', '#7d5058'], mossB: ['#2e2220', '#432e28', '#583c33', '#6b4c3e', '#806050'],
+    eelA: ['#243b28', '#2f4d2c', '#3e6332', '#4f773a', '#66873f'], eelB: ['#333c25', '#454d29', '#56602d', '#676f35', '#7a7f42'], eelsand: ['#77654d', '#92805f', '#a89471', '#b4a07d', '#c2af8c'], eelsand2: ['#726049', '#8a7859', '#9e8b69', '#aa9775', '#b8a583'],
+    mossA: ['#2a1c23', '#3e222d', '#542c3a', '#6a3a46', '#815055'], mossB: ['#2e2220', '#432e28', '#583c33', '#6b4c3e', '#806050'],
   });
   const CLS = { weedrock: 3, weedrock2: 3, mud: 4, mud2: 4, kelpA: 6, kelpB: 6, musA: 7, musB: 7, oysA: 7, oysB: 7, eelA: 6, eelB: 6, eelsand: 2, eelsand2: 2, mossA: 6, mossB: 6, ledge: 3, ledge2: 3, ledge3: 3, gap: 3, rubA: 3, rubB: 3, rubC: 3, red: 3, tan: 3, grey: 3, shelf: 3, shelf2: 3, sand: 2, sand2: 2, wetgrit: 3, wetgrit2: 3, pebGrey: 3, pebBrown: 3, pebRed: 3, pebPale: 3 };
 
@@ -142,17 +142,17 @@
   /* spots on a jittered grid, kept where a slow field is high: that is what makes clumps and gaps */
   function spots(cx, cy, s, sx, sy, keep, f) { const n = RD(N / cx), m = RD(N / cy); for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const x = RD((i + .5 * (j % 2) + (hash2(i, j, s) - .5) * .7) * N / n), y = RD((j + (hash2(i, j, s + 2) - .5) * .7) * N / m), v = noise(x, y, sx, sy, s + 4); if (v > keep) f(x, y, clamp((v - keep) * 6, 0, 1), hash2(i, j, s + 6), s + j * 97 + i * 13); } }
   const thing = (x, y, m, draw) => [x, y, (ox, oy) => { if (near(x + ox, y + oy, m)) draw(x + ox, y + oy); }];
-  /* rockweed: a holdfast at the top and a heavy drape below it, in broad straps that end round, all lying downhill */
+  /* rockweed: long straps that spring from one hold, bend over it and lie downhill, combed one way by the ebb (down and a little
+     east, as the standing weed of the shore plant kit lies). The same soft tussock as the grass edge's, in the weed's own tones */
   function drape(S, x, y, ww, hh, name, s) {
-    return thing(x, y, 70, (X, Y) => { const n = Math.max(3, RD(ww / 8)), x0 = X - (ww >> 1), top = Y - hh; let a = 0;
-      for (let d = 2; d < ww; d++) { const e = Math.abs(d / ww * 2 - 1); for (let k = 0; k < 3; k++) { const py = Y - RD(hh * .42 * e * e) + k - 1, px = x0 + d + 1; if (inside(px, py)) S.band(px, py, k < 2 ? 0 : 1); } }
-      for (let j = 0; j < n; j++) { const wl = j === n - 1 ? ww - a : clamp(RD(ww / n + (hash2(j, 1, s) - .5) * 5), 5, 13), mid = (j + .5) / n * 2 - 1, len = hh * (1 - .36 * mid * mid) * (.72 + .34 * hash2(j, 2, s)), up = RD(hh * .16 * (1 - mid * mid)), lit = hash2(j, 3, s) < .5 && mid < .55, sw = mid * 5 + (hash2(1, 4, s) - .5) * 8;
-        for (let q = 0; q < wl; q++) { const u = Math.abs((q + .5) / wl * 2 - 1), L = len * (1 - .30 * u * u * u); for (let k = -up; k < L; k++) { const t = clamp(k / len, 0, 1), px = x0 + a + q + RD(sw * t * t), py = top + k; if (!inside(px, py)) continue; let b = k < 3 - up ? 3 : t < .72 ? 2 : 1; if (lit && q > 0 && q < 4 && t < .58) b = t < .16 ? 4 : 3; if (q === wl - 1 && k > 1) b = t > .3 ? 0 : 1; if (mid > .6) b = Math.min(b, 2); S.put(px, py, name, b, 2.6 - t * 1.4); } } a += wl; } });
+    return thing(x, y, 70, (X, Y) => { const x0 = X - (ww >> 1), top = Y - hh, px = new Map(); C.LIP.tussock((a, b, k) => px.set((b + 512) * 4096 + a + 1024, k), x0, top, ww, hh, 4, (a, b) => a === 0 && b === 1 ? 1.15 : hash2(a, b, s));
+      for (const c of px.keys()) { const a = c % 4096 - 1024, b = FL(c / 4096) - 512; if (inside(a + 1, b + 2)) S.band(a + 1, b + 2, 1); }
+      for (const [c, k] of px) { const a = c % 4096 - 1024, b = FL(c / 4096) - 512; if (inside(a, b)) S.put(a, b, name, k); } });
   }
   function rockweed(step) {
     const S = sheet(), s = 7100 + step * 43, list = []; ground(S, 'weedrock', 'weedrock2', 60, 40, s + 1);
     spots([34, 30, 27][step], [21, 18, 16][step], s, 74, 56, [.53, .40, .22][step], (x, y, v, z, q) => { const ww = RD([18, 26, 30][step] + 24 * z * (.4 + .6 * v)); list.push(drape(S, x, y, ww, RD(ww * (.52 + .16 * hash2(1, 9, q))), hash2(2, 9, q) < .6 ? 'kelpA' : 'kelpB', q)); });
-    pile(list); return { S, relief: 1.8 };
+    pile(list); calm(S, 2); return { S, relief: 1.8 };
   }
   /* one mussel: a dark drop, blunt at one end, with one long pale glint; they sit shoulder to shoulder, tipped two ways */
   function mussel(S, x, y, ww, name, s) {

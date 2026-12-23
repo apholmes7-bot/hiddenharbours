@@ -24,11 +24,38 @@
   /* slots: 1-5 grass · 6-10 soil · 11-13 stone · 14-18 rock · 19 straw · 20 near shade (190) · 21 far shade (110) */
   const G = (k) => 1 + k, S = (k) => 6 + k, ST = (k) => 11 + k, K = (k) => 14 + k, STRAW = 19, SH1 = 20, SH2 = 21;
   const STRIPS = {
-    TurfLip: { w: 2048, h: 96, line: 10, seed: 9127, gap: [5, 34], wide: [15, 78], hang: [15, 38], rise: [2, 7], sod: [3, 8], apron: [30, 55], stones: 30, roots: 26, slumps: 7 },
-    TurfLip_Bank: { w: 2048, h: 128, line: 10, seed: 9137, gap: [5, 34], wide: [15, 78], hang: [14, 34], rise: [2, 7], sod: [3, 8], apron: [22, 38], stones: 22, roots: 22, slumps: 5, riser: [40, 50] },
-    TurfLip_Edge: { w: 2048, h: 32, line: 8, seed: 9131, gap: [8, 36], wide: [13, 58], hang: [7, 15], rise: [2, 5], sod: [3, 5], apron: [0, 0], stones: 0, roots: 0, slumps: 0 },
-    TurfLip_Ledge: { w: 2048, h: 96, line: 10, seed: 9151, gap: [12, 52], wide: [14, 44], hang: [8, 18], rise: [1, 4], sod: [3, 5], apron: [0, 0], stones: 0, roots: 0, slumps: 0, tread: [38, 52] },
+    TurfLip: { w: 2048, h: 96, line: 10, seed: 9127, gap: [8, 52], wide: [15, 66], hang: [10, 42], rise: [2, 7], mat: [44, 110], sod: [1, 5], apron: [30, 55], stones: 30, roots: 26, slumps: 7 },
+    TurfLip_Bank: { w: 2048, h: 128, line: 10, seed: 9137, gap: [8, 52], wide: [15, 66], hang: [10, 38], rise: [2, 7], mat: [44, 110], sod: [1, 5], apron: [22, 38], stones: 22, roots: 22, slumps: 5, riser: [40, 50] },
+    TurfLip_Edge: { w: 2048, h: 32, line: 8, seed: 9131, gap: [8, 44], wide: [13, 50], hang: [6, 17], rise: [2, 5], mat: [30, 76], sod: [1, 4], apron: [0, 0], stones: 0, roots: 0, slumps: 0 },
+    TurfLip_Ledge: { w: 2048, h: 96, line: 10, seed: 9151, gap: [12, 52], wide: [14, 44], hang: [8, 18], rise: [1, 4], mat: [30, 70], sod: [1, 4], apron: [0, 0], stones: 0, roots: 0, slumps: 0, tread: [38, 52] },
   };
+
+  /* A TUSSOCK: locks of long grass that spring from the edge, bend over and fall, each its own length, width and way. The outer
+     locks lean outward, all of them lean a little with the wind. A lock is lit on its TOP BEND, where it turns over; it darkens as it
+     falls. Short locks lie in front of long ones. Every row of a lock is a whole run of pixels, so nothing is slanted or thin */
+  function tussock(put, x0, y0, w, h, rise, r) {
+    const wind = (r(0, 1) - .40) * .55, locks = [], lay = (n, back) => { for (let j = 0; j < n; j++) {
+      const id = j + back * 40, c = n > 1 ? j / (n - 1) * 2 - 1 : 0, lean = clamp(c * .85 + wind + (r(id, 2) - .5) * .7, -1.2, 1.2), dome = 1 - .50 * c * c;
+      const len = Math.max(5, h * dome * (back ? .62 + .44 * r(id, 3) : .26 + .46 * r(id, 3))), wd = back ? 4 + r(id, 4) * 3 : 4.5 + r(id, 4) * 4;
+      locks.push({ x: x0 + w * .5 + c * (w * .5 - 7) + (r(id, 5) - .5) * 5, len, wd, reach: lean * (5 + len * .42), up: rise * (.5 + .8 * r(id, 6)) * dome, dim: back || r(id, 8) < .25 ? 1 : 0, back }); } };
+    lay(clamp(RD(w / 6), 3, 14), 1); lay(clamp(RD(w / 7.5), 2, 11), 0);
+    locks.sort((a, b) => b.back - a.back || b.len - a.len);
+    for (const L of locks) {                                           /* out over the edge first, then down */
+      const d = L.reach < 0 ? -1 : 1, rows = new Map(), N = RD(L.len * 3) + 16;
+      for (let i = 0; i <= N; i++) {
+        const u = i / N, x = L.x + L.reach * (1 - Math.pow(1 - u, 1.9)), y = y0 - L.up * (1 - u) * (1 - u) - L.up * 1.2 * u * (1 - u) + L.len * Math.pow(u, 1.8), wd = Math.max(2, L.wd * (.70 + .42 * Math.sin(Math.PI * clamp(u * 1.35 + .08, 0, 1))) * (1 - .5 * Math.pow(u, 3)));
+        const a = RD(x - wd / 2), Y = RD(y), e = rows.get(Y); if (e) { e[0] = Math.min(e[0], a); e[1] = Math.max(e[1], a + RD(wd)); } else rows.set(Y, [a, a + RD(wd)]);
+      }
+      const ys = [...rows.keys()], y1 = Math.max(...ys), yt = Math.min(...ys), bend = 2 + RD(L.len * .10 + rise * .2);
+      for (const [Y, [a, b]] of rows) for (let X = a; X < b; X++) {
+        const k = Y - yt, t = k / Math.max(1, y1 - yt), sh = d > 0 && t < .5 ? X < a + 1 : X >= b - 1 - (b - a > 5 && t > .3 ? 1 : 0);     /* the side that turns under */
+        let v = L.back ? (k < bend ? 2 : t < .6 ? 2 : 1) : k < 1 ? 3 : k <= bend ? (L.dim ? 3 : 4) : t < .66 ? 3 : 2;
+        if (L.dim && !L.back) v = Math.min(v, k <= bend ? 3 : 2);
+        if (sh && k > 1) v = L.back ? (t > .45 ? 0 : 1) : Math.max(1, v - 2);
+        put(X, Y, v);
+      }
+    }
+  }
 
   function draw(name) {
     const o = STRIPS[name]; if (!o) throw new Error('coast-11: no strip ' + name);
@@ -100,10 +127,11 @@
 
     /* 4 the turf. First where the clumps stand; the sod between them; then the clumps, back to front */
     const clumps = []; for (let x = FL(rng(0, 1, 60) * 20), q = 0; x < W - 14; q++) {
-      const big = rng(q, 8, 60) < .34, w = big ? pick([o.wide[0] + (o.wide[1] - o.wide[0]) * .5 | 0, o.wide[1]], rng(q, 2, 60)) : pick([o.wide[0], o.wide[0] + (o.wide[1] - o.wide[0]) * .38 | 0], rng(q, 2, 60));
+      const kd = rng(q, 8, 60), big = kd < .30, fold = kd > .80, w = fold ? pick(o.mat, rng(q, 2, 60)) : big ? pick([(o.wide[0] + o.wide[1]) >> 1, o.wide[1]], rng(q, 2, 60)) : pick([o.wide[0], o.wide[0] + (o.wide[1] - o.wide[0]) * .4 | 0], rng(q, 2, 60));
       if (x + w > W + 6) break;
-      clumps.push({ x, w, h: pick(o.hang, clamp(rng(q, 3, 60) * .7 + (big ? .3 : 0), 0, .999)), r: pick(o.rise, rng(q, 4, 60)), q });
-      const g = rng(q, 5, 60); x += w + (g < .30 ? -FL(w * .22) : pick(o.gap, (g - .30) / .7));
+      clumps.push({ x, w, h: fold ? pick([o.hang[0], (o.hang[0] + o.hang[1]) >> 1], rng(q, 3, 60)) : pick(o.hang, clamp(Math.pow(rng(q, 3, 60), 1.3) * .75 + (big ? .25 : 0), 0, .999)), r: pick(o.rise, rng(q, 4, 60)), q, mat: fold });
+      if (fold && rng(q, 6, 60) < .8) clumps.push({ x: x + FL(w * (.15 + .5 * rng(q, 7, 60))), w: pick(o.wide, .2), h: pick(o.hang, .3 + .5 * rng(q, 9, 60)), r: o.rise[1], q: q + 400 });
+      const g = rng(q, 5, 60); x += w + (g < .22 ? -FL(w * .2) : pick(o.gap, Math.pow((g - .22) / .78, 1.2)));
     }
     const sod = steps(7, 22, 61), sodUp = steps(6, 17, 62);
     for (let x = 0; x < W; x++) {
@@ -112,36 +140,23 @@
       const sh = 3 + RD(sod[x] * 3 + (H > 40 ? 2 : 0));
       for (let k = 0; k < sh; k++) { const y = line + d + k, under = get(x, y); put(x, y, under && under < SH1 ? (k < sh * .55 ? S(0) : S(1)) : k < sh * .55 ? SH1 : SH2, 1); }
     }
-    /* a clump: one heavy mass with a rolled, lit crown and a ragged hem of three to nine pointed locks. The locks
-       touch; only the lower part of the hem opens between them, so it reads as a mat of long grass, not as fingers */
     const mass = (x0, y0, w, h, rise, q, z, full) => {
-      const n = clamp(RD(w / 7.5), 2, 12), edge = [0]; for (let j = 0; j < n; j++) edge.push(edge[j] + 1 + rng(q, j, 64) * .9); const E = edge.map(v => v / edge[n] * w);
-      const hem = [], crown = [], own = [];
-      for (let x = 0; x < w; x++) {
-        let j = 0; while (j < n - 1 && x + .5 >= E[j + 1]) j++;
-        const mid = (j + .5) / n * 2 - 1, wl = E[j + 1] - E[j], u = clamp(((x + .5 - E[j]) / wl - (.5 + mid * .28)) / .62, -1, 1), len = h * (1 - .52 * Math.pow(Math.abs(mid), 2.4)) * (.62 + .46 * rng(q, j, 65));
-        hem.push(Math.max(4, RD(len * (1 - .50 * Math.pow(Math.abs(u), 1.25))))); own.push(j);
-        const e = 1 - Math.pow((x + .5 - w / 2) / (w / 2), 2); crown.push(RD(rise * Math.pow(e, .55) * (.45 + .8 * rng(own[x], q, 63))));
-      }
-      for (let x = 2; x < w + 3; x++) { const d = (hem[Math.min(w - 1, x - 2)] || 0) + 3; for (let k = full ? 0 : 3; k < d; k++) { const v = get(x0 + x, y0 + k); if (v >= S(1) && v <= S(4)) put(x0 + x, y0 + k, S(0), 1); } }
-      /* rows are read through a small lean, so the hem sways and the outer locks turn away; whole pixels only */
-      const sway = (rng(q, 1, 71) - .5) * 5, up = Math.max(...crown);
-      for (let k = -up; k < h * 1.1; k++) for (let X = -7; X < w + 7; X++) {
-        const c = X / w * 2 - 1, t0 = clamp(k / h, 0, 1), x = X - RD((c * 3.2 + sway) * t0 * t0);
-        if (x < 0 || x >= w || k < -crown[x] || k >= hem[x]) continue;
-        const j = own[x], in0 = x - FL(E[j]), wl = FL(E[j + 1]) - FL(E[j]), t = k / hem[x], tone = rng(q, j, 68), roll = 2 + FL(rng(q, j, 72) * 5), streak = FL(rng(q, j, 73) * Math.max(1, wl - 3)), lit = tone < .62 && c < .75;
-        let v = k < roll ? G(3) : t < .74 ? G(2) : G(1);
-        if (lit && in0 >= streak && in0 < streak + 2 && t < .30 + tone * .55) v = k < roll + 3 ? G(4) : G(3);
-        else if (k < -crown[x] + 1 && lit) v = G(4);
-        if (in0 >= wl - 1 && j < n - 1 && k > roll) v = t > .38 ? G(0) : G(1);
-        else if (in0 >= wl - 2 && j < n - 1 && t > .45) v = G(1);
-        if (x > w * .88 && k >= 0) v = Math.min(v, G(1));
-        if (t > .70 && in0 < 2 && rng(q, j, 69) < .12) v = STRAW;
-        put(x0 + X, y0 + k, v, z);
+      const sh = new Map(), gp = new Map(); tussock((x, y, v) => { if (y < y0 + h + 14) gp.set(y * 8192 + x + 4096, v); }, x0, y0, w, h, rise, (k, s) => rng(q * 31 + k, s, 64));
+      for (const c of gp.keys()) { const x = c % 8192 - 4096, y = FL(c / 8192); sh.set(x, Math.max(sh.has(x) ? sh.get(x) : -99, y)); }
+      for (const [x, y] of sh) for (let k = full ? y0 : y0 + 2; k < y + 3; k++) { const v = get(x + 2, k); if (v >= S(1) && v <= S(4)) put(x + 2, k, S(0), 1); }
+      for (const [c, v] of gp) put(c % 8192 - 4096, FL(c / 8192), G(v), z);
+    };
+    /* turf that folds over the lip in one soft mat: a rolled top, a calm front, a low uneven hem */
+    const mat = (x0, w, h, q, z) => {
+      const lobes = []; for (let x = 0, j = 0; x < w; j++) { let l = 12 + FL(rng(q, j, 91) * 22); if (w - x - l < 12) l = w - x; lobes.push([x, l, .55 + .45 * rng(q, j, 92)]); x += l; }
+      for (const [lx, l, f] of lobes) for (let x = 0; x < l; x++) {
+        const u = (x + .5) / l * 2 - 1, e = clamp(Math.min(lx + x, w - 1 - lx - x) / 9, 0, 1), d = RD(h * f * (.35 + .65 * Math.sqrt(1 - u * u * .94)) * (.35 + .65 * Math.sqrt(e)) + (rng(FL((lx + x) / 3), q, 93) - .5) * 3), up = RD(3 * e * (1 - u * u * .5)), X = x0 + lx + x;
+        for (let k = 0; k < 4; k++) { const v = get(X + 2, line + d + k); if (v >= S(1) && v <= S(4)) put(X + 2, line + d + k, S(0), 1); }
+        for (let k = -up; k < d; k++) { const t = (k + up) / (d + up); put(X, line + k, G(t < .30 ? (u < .1 && f > .7 && t > .06 ? 4 : 3) : t < .72 - .2 * Math.max(0, u) ? 2 : k > d - 3 ? 0 : 1), z); }
       }
     };
     clumps.sort((a, b) => a.h - b.h || a.x - b.x);
-    clumps.forEach((c, ci) => mass(c.x, line, c.w, c.h, c.r, c.q, 10 + FL(ci * 200 / clumps.length)));
+    clumps.forEach((c, ci) => c.mat ? mat(c.x, c.w, c.h, c.q, 8) : mass(c.x, line, c.w, c.h, c.r, c.q, 10 + FL(ci * 200 / clumps.length)));
     /* 5 slumps: a clod of turf that slid and caught lower down */
     if (o.slumps) place(o.slumps, 80, (x0, q, s) => {
       const w = 14 + FL(rng(q, 2, s) * 13), y0 = line + 22 + FL(rng(q, 3, s) * 16);
@@ -163,11 +178,7 @@
     for (let i = 0; i < d.idx.length; i++) { const v = d.idx[i]; if (!v) continue; const c = pal[v]; rgba[i * 4] = c[0]; rgba[i * 4 + 1] = c[1]; rgba[i * 4 + 2] = c[2]; rgba[i * 4 + 3] = v === SH1 ? 190 : v === SH2 ? 110 : 255; }
     return { W: d.W, H: d.H, line: d.line, rgba, idx: d.idx };
   }
-  /* one tuft on its own, for the pieces: the same heavy mass. put(x, y, k) with k the grass colour, 0 darkest to 4 */
-  function tuft(put, y0, w, h, seed) {
-    const n = Math.max(3, Math.round(w / 7)), r = (a, b) => hash2(a, b, seed); let x = 0;
-    for (let j = 0; j < n; j++) { const wl = j === n - 1 ? w - x : Math.max(4, Math.round(w / n + (r(j, 1) - .5) * 4)), mid = (j + .5) / n * 2 - 1, len = h * (1 - .5 * mid * mid) * (.66 + .4 * r(j, 2)), up = Math.round((1 - mid * mid) * 5 * (.5 + .7 * r(j, 3))), lit = r(j, 4) < .55 && mid < .6;
-      for (let q = 0; q < wl && x + q < w; q++) { const u = Math.abs((q + .5) / wl * 2 - 1), d = Math.max(3, Math.round(len * (1 - .5 * Math.pow(u, 1.3)))); for (let k = -up; k < d; k++) { const t = k / d; let v = k < 3 ? 3 : t < .7 ? 2 : 1; if (lit && q > 0 && q < 3 && t < .45) v = k < 4 ? 4 : 3; if (q >= wl - 1 && j < n - 1 && k > 2) v = t > .4 ? 0 : 1; if (mid > .7) v = Math.min(v, 1); put(x + q, y0 + k, v); } } x += wl; }
-  }
-  C.LIP = { STRIPS, SUMMER, SOIL, ROCK, STONE, tuft }; C.lip = lip;
+  /* one tuft on its own, for the pieces. put(x, y, k) with k the grass colour, 0 darkest to 4 */
+  function tuft(put, y0, w, h, seed) { tussock((x, y, k) => put(x, y, k), 0, y0, w, h, 5, (a, b) => hash2(a, b, seed)); }
+  C.LIP = { STRIPS, SUMMER, SOIL, ROCK, STONE, tuft, tussock }; C.lip = lip;
 })(typeof globalThis !== 'undefined' ? globalThis : window);

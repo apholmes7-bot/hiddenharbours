@@ -60,4 +60,4 @@ function scene(which, hour, o) {
   if (o.villager) { const v = L.grade(villager(3), hour); put(v, 300 - 40, 442 - 90); }
   return im;
 }
-module.exports = { scene, W, H, BROW, LINE, villager, SKIN, BEND, END };
+module.exports = { scene, W, H, BROW, LINE, villager, SKIN, BEND, END, wallOf, tileOf, lipOf, step, memo };

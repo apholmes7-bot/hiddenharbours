@@ -59,28 +59,36 @@
   const mirrorX = (pl, x, w) => pl.mirror ? pl.n - PAD - x - w : x + PAD;
   const addNose = (pl, q) => { const w = q.planes.reduce((v, p) => v + p[1], 0); return nose(pl, Object.assign({}, q, { x: mirrorX(pl, q.x, w), planes: pl.mirror ? q.planes.slice().reverse() : q.planes })); };
 
-  /* a nose of rock standing out from the wall: a CLUSTER of two or three columns of unlike height and width, the way
-     the wall's own noses stack. The tallest comes furthest forward. Each column is cut at its own few bed lines, and
-     each piece of it slides a little aside and comes a little forward toward the foot, so no line rings the whole nose */
+  /* a nose of rock standing out from the wall, and BROKEN: never one post. The tall part is two masses side by side, one of which
+     has lost its shoulder and starts a good way down; lower stumps lean on the sides. Each mass is cut at its own heights, each
+     piece slides aside and comes forward toward the foot, and what came off lies in a heap on one side */
   function buttress(H, shape) {
     return function (pl, o) {
       const s = o.seed, r = (a, b) => hash2(a, b, s), n = pl.n - 2 * PAD, r0 = H0 - H, prow = shape(o.variant), out = Math.min(38, RD(12 + H * .09)), lines = BEDS.filter(b => b.main && b.y > r0 + 26).map(b => b.y - r0);
-      const midW = n * (prow ? .56 : .62), cx = n * (.5 + (r(1, 1) - .5) * .12), cols = [], tallSide = r(2, 2) < .5 ? 0 : 1;
-      for (const sd of [0, 1]) { const w = n * (.30 + .12 * r(sd, 3)), hh = (sd === tallSide ? .60 + .2 * r(sd, 4) : .26 + .24 * r(sd, 4)); cols.push({ w, x: sd ? cx + midW * .5 - w * .42 : cx - midW * .5 - w * .58, top: lines.concat(0).reduce((v, y) => Math.abs(y - H * (1 - hh)) < Math.abs(v - H * (1 - hh)) ? y : v, H * .5), out: out - 6 - FL(r(sd, 5) * 6), sd, s: s + 300 + sd * 40 }); }
-      cols.push({ w: midW, x: cx - midW / 2, top: 0, out, sd: 2, s });
+      const tall = H > 150, hi = o.variant % 2, midW = n * (prow ? .60 : .66), cx = n * (.5 + (hi ? -.03 : .03)), cols = [], near = (y) => lines.concat(0).reduce((v, q) => Math.abs(q - y) < Math.abs(v - y) ? q : v, 1e4);
+      const stump = (sd, hh, w) => cols.push({ w, x: sd ? cx + midW * .5 - w * .46 : cx - midW * .5 - w * .54, top: near(H * (1 - hh)), out: out - 7 - FL(r(sd, 5) * 5), sd, s: s + 300 + sd * 40 });
+      stump(hi, tall ? .52 + .14 * r(1, 4) : .55, n * (.30 + .08 * r(0, 3))); stump(1 - hi, tall ? .20 + .12 * r(2, 4) : .34, n * (.34 + .08 * r(1, 3)));
+      const a0 = cx - midW / 2, wa = midW * (.62 + .08 * r(3, 3)), wb = midW * (.60 + .06 * r(4, 3));
+      /* the broken half first, the whole half before it; which side is which goes by variant */
+      cols.push({ w: wb, x: hi ? a0 : a0 + midW - wb, top: tall ? Math.max(34, near(H * (.12 + .16 * r(5, 3)))) : RD(H * .22), out: out - 3, sd: hi ? 0 : 1, big: 1, s: s + 17 });
+      cols.push({ w: wa, x: hi ? a0 + midW - wa : a0, top: 0, out, sd: hi ? 3 : 2, big: 1, s });
       cols.forEach((c, ci) => {
-        const R = (a, b) => hash2(a, b, c.s), cuts = [c.top]; for (const y of lines) if (y > c.top + 34 && y < H - 24 && (R(y, 1) < .56 || y - cuts[cuts.length - 1] > 98)) cuts.push(y); cuts.push(H);
-        const T0 = cuts.length - 1; let prev = RD(c.out * (c.top / H) * .8);
+        const R = (a, b) => hash2(a, b, c.s), cuts = [c.top], own = lines.map(y => y + RD((R(y, 14) - .5) * 26)); for (const y of own) if (y > c.top + 30 && y < H - 22 && (R(y, 1) < .62 || y - cuts[cuts.length - 1] > 84)) cuts.push(y); cuts.push(H);
+        const T0 = cuts.length - 1; let prev = RD(c.out * (c.top / H) * .8), px = null, pw = 0;
         for (let i = 0; i < T0; i++) {
-          const v = T0 > 1 ? (i + 1) / T0 : 1, last = i === T0 - 1, D = Math.max(prev + (i ? 4 : 0), RD(c.out * (.12 + .88 * v))), grow = c.sd === 2 ? .56 + .44 * v : .74 + .26 * v, w = RD(c.w * grow + (R(i, 6) - .5) * 12), x = clamp(RD(c.x + (c.w - w) * (.5 + (R(i, 7) - .5) * 1.1) + (R(i, 11) - .5) * 9), 4, n - 9 - w);
-          const kk = Math.max(0, BEDS.findIndex(b => b.main && b.y - r0 >= cuts[i])), a = R(i, 8), e = R(i, 9);
-          const planes = c.sd === 0 ? [[LEFT, RD(w * (.35 + .25 * a))], [FRONT, w - RD(w * (.35 + .25 * a))]] : c.sd === 1 ? [[FRONT, RD(w * (.4 + .2 * a))], [RIGHT, w - RD(w * (.4 + .2 * a))]]
-            : prow ? [[LEFT, RD(w * (.40 + .2 * a))], [RIGHT, w - RD(w * (.40 + .2 * a))]] : [[LEFT, RD(w * (.16 + .2 * a))], [FRONT, w - RD(w * (.16 + .2 * a)) - RD(w * (.18 + .16 * e))], [RIGHT, RD(w * (.18 + .16 * e))]];
-          addNose(pl, { k: kk, tier: ci * 10 + i, main: 1, x, y0: cuts[i] + prev, y1: cuts[i + 1] + D, planes, depth: (c.sd === 2 ? 5 : 1.5) + i * .4, step: i ? Math.max(4, D - prev) : 9, tops: 1, f: (c.sd === 2 ? .14 : -.10) + .5 * (R(i, 10) - .5), seed: c.s + i * 211, lean: 4, last, cut: i ? 1 : 1.8 });
+          const v = T0 > 1 ? (i + 1) / T0 : 1, last = i === T0 - 1, D = Math.max(prev + (i ? 5 : 0), RD(c.out * (.12 + .88 * v))), grow = c.big ? .80 + .20 * v : .74 + .26 * v, w = RD(c.w * grow * (.90 + .20 * R(i, 6))), way = (i % 2 ? 1 : -1) * (R(1, 13) < .5 ? 1 : -1);
+          let x = clamp(RD(c.x + (c.w - w) * (.5 + (R(i, 7) - .5) * .8) + way * (2 + R(i, 11) * 6)), 4, n - 9 - w); if (px !== null) { x = clamp(x, px - 15, px + 15); } px = x; pw = w;
+          const kk = Math.max(0, BEDS.findIndex(b => b.main && b.y - r0 >= cuts[i] - 13)), a = R(i, 8), e = R(i, 9), lw = RD(w * (.22 + .30 * a)), rw = RD(w * (.24 + .28 * e));
+          const planes = c.sd === 0 ? [[LEFT, lw], [FRONT, w - lw]] : c.sd === 1 ? [[FRONT, w - rw], [RIGHT, rw]] : prow && R(i, 12) < .7 ? [[LEFT, RD(w * (.40 + .2 * a))], [RIGHT, w - RD(w * (.40 + .2 * a))]] : c.sd === 3 && R(i, 12) < .5 ? [[LEFT, lw], [FRONT, w - lw]] : [[LEFT, lw], [FRONT, w - lw - RD(rw * .8)], [RIGHT, RD(rw * .8)]];
+          addNose(pl, { k: kk, tier: ci * 10 + i, main: 1, x, y0: cuts[i] + prev, y1: cuts[i + 1] + D, planes, depth: (c.big ? 5 : 1.5) + i * .4, step: i ? Math.max(4, D - prev) : 9, tops: 1, f: (c.big ? .14 : -.10) + .6 * (R(i, 10) - .5), seed: c.s + i * 211, lean: 3 + R(i, 15) * 7, last, cut: i ? 1 + R(i, 16) * 1.4 : 2.8 });
           prev = D;
         }
       });
-      return { foot: H + out };
+      return { foot: H + out, dress(im) {                                   /* what fell: a low heap under the broken side, a block or two apart from it */
+        const sd = hi ? 0 : 1, fx = RD(sd ? cx + midW * .5 + n * .02 : cx - midW * .5 - n * .02), big = RD(n * (tall ? .17 : .15));
+        im.heap(mirrorX(pl, fx, 0), H + out + 3, RD(n * (tall ? .42 : .38)), RD(H * .06) + 9, { big, min: 13, seed: s + 70 });
+        if (tall) im.boulder(mirrorX(pl, RD(sd ? cx - midW * .34 : cx + midW * .34), 0), H + out + 4, 15 + FL(r(1, 30) * 8), 10 + FL(r(1, 31) * 4), s + 81);
+      } };
     };
   }
   /* a cut in the wall: two flanks turned to each other, a dark throat, washed soil down it, rubble in its mouth */
@@ -127,18 +135,21 @@
     return { foot: H0 + 6, dress(im) { const e = ends[7]; im.heap(mirrorX(pl, e + 4, 0), H0 + 6, 64, 18, { big: 34, min: 12, seed: s + 70 }); for (let k = 2; k < 7; k += 2) im.boulder(mirrorX(pl, ends[k - 1] + 9, 0), BEDS[k].y + 5, 13 + FL(r(k, 80) * 8), 9 + FL(r(k, 81) * 5), s + 90 + k); } };
   }
 
-  /* an outside corner: the two walls meet in one broken arris. Each wall keeps its own cuts, so a lit top on one side
-     never runs on round the corner, and each side ends raggedly where it goes back into its wall */
+  /* an outside corner: two walls that meet, and the arris between them has broken again and again. Every bed-high piece sits a little
+     out or back of the one above it, the arris steps left and right with it, one shoulder is gone near the top, and what fell lies at
+     the foot. Each wall keeps its own cuts, so no line rings the corner */
   function cornerOut(pl, o) {
-    const s = o.seed, r = (a, b) => hash2(a, b, s), n = pl.n - 2 * PAD, out = 20, ends = BEDS.filter(b => b.main && b.y).map(b => b.y), ar = (y) => n * .5 + (r(1, 1) - .5) * 10 + (hash2(FL(y / 61), 9, s) - .5) * 13, used = {};
-    for (const sd of [1, 0]) {
-      const R = (a, b) => hash2(a, b + sd * 50, s), cuts = [0]; for (const y of ends) if (!used[y] && y - cuts[cuts.length - 1] > 40 && H0 - y > 30 && (R(y, 1) < .6 || y - cuts[cuts.length - 1] > 92)) { cuts.push(y); used[y] = 1; } cuts.push(H0); let prev = 0;
-      for (let i = 0; i < cuts.length - 1; i++) {
-        const ya = cuts[i], yb = cuts[i + 1], last = yb === H0, v = yb / H0, D = last ? out : Math.max(prev + 1, RD(out * v * .85 + (R(i, 2) - .5) * 6)), A = RD(ar((ya + yb) / 2)), w = RD(n * (.20 + .20 * R(i, 3) + .06 * v)), a = RD(w * (.34 + .3 * R(i, 4))), k = Math.max(0, BEDS.findIndex(b => b.y >= ya));
-        addNose(pl, { k, x: sd ? A : A - w, y0: ya + prev, y1: yb + D, planes: sd ? (R(i, 5) < .6 ? [[RIGHT, a], [FRONT, w - a]] : [[RIGHT, w]]) : (R(i, 5) < .5 ? [[LEFT, a], [FRONT, w - a]] : [[FRONT, w]]), tier: i + sd * 10, main: 1, depth: 4 + i * .3 - sd * .2, step: i ? Math.max(3, D - prev) : 7, tops: 1, f: .5 * (R(i, 6) - .5), seed: s + 300 * sd + i * 131, lean: 5, last, cut: i ? .5 : 1.2 }); prev = D;
+    const s = o.seed, r = (a, b) => hash2(a, b, s), n = pl.n - 2 * PAD, out = 20, ends = BEDS.filter(b => b.main && b.y).map(b => b.y), used = [], ar = (y) => n * .50 + (r(FL(y / 58), 9) - .5) * 15;
+    for (const sd of [1, 0]) {                                              /* the wall that looks away from the light first, then the lit one over it */
+      const R = (a, b) => hash2(a, b, s + 40 + sd * 90), cuts = [sd === o.variant % 2 ? RD(H0 * (.10 + .06 * R(1, 1))) : 0]; for (const y of ends) { const Y = RD(y + (R(y, 2) - .5) * 26); if (Y - cuts[cuts.length - 1] > 30 && Y < H0 - 24 && (R(y, 3) < .72 || Y - cuts[cuts.length - 1] > 70) && used.every(q => Math.abs(q - Y) > 9)) { cuts.push(Y); used.push(Y); } } cuts.push(H0);
+      const T0 = cuts.length - 1; let prev = RD(out * cuts[0] / H0 * .8);
+      for (let i = 0; i < T0; i++) {
+        const ya = cuts[i], yb = cuts[i + 1], v = yb / H0, last = i === T0 - 1, D = last ? out : Math.max(prev + 2, RD(out * v * .9)), A = RD(ar((ya + yb) / 2)), w = RD(n * (.36 + .12 * R(i, 5) + .05 * v)), c = RD(w * (.34 + .26 * R(i, 6))), k = Math.max(0, BEDS.findIndex(q => q.main && q.y >= ya - 13));
+        const planes = sd ? (R(i, 7) < .55 ? [[RIGHT, w - c], [FRONT, c]] : [[FRONT, RD(c * .6)], [RIGHT, w - RD(c * .6)]]) : (R(i, 7) < .5 ? [[LEFT, c], [FRONT, w - c]] : [[FRONT, w - c], [LEFT, c]]);
+        addNose(pl, { k, x: clamp(sd ? A - 4 : A - w + 4, 3, n - 6 - w), y0: ya + prev, y1: yb + D, planes, tier: i + sd * 10, main: 1, depth: 4 + i * .3 - sd * .2, step: i ? Math.max(4, D - prev + 2) : 8, tops: 1, f: .7 * (R(i, 8) - .5), seed: s + 300 * sd + i * 131, lean: 3 + R(i, 9) * 6, last, cut: i ? .5 + R(i, 10) : 1.8 }); prev = D;
       }
     }
-    return { foot: H0 + out, dress(im) { im.heap(mirrorX(pl, RD(n * .70), 0), H0 + out + 1, 40, 12, { big: 24, min: 10, seed: s + 41 }); } };
+    return { foot: H0 + out, dress(im) { im.heap(mirrorX(pl, RD(n * .66), 0), H0 + out + 2, RD(n * .56), 18, { big: 27, min: 12, seed: s + 41 }); } };
   }
   /* an inside corner: two walls turned to each other over one narrow dark cleft that closes here and there */
   function cornerIn(pl, o) {
