@@ -39,6 +39,7 @@ namespace HiddenHarbours.Tests.EditMode
             { "HiddenHarbours.Art.LaidToolDef", new[] { "laidtool" } },
             { "HiddenHarbours.Art.LitSignDef", new[] { "sign" } },
             { "HiddenHarbours.Art.NavLightLookDef", new[] { "navlight_look" } },
+            { "HiddenHarbours.Art.PlantGroupDef", new[] { "plant_group" } },
             { "HiddenHarbours.Art.PlantClumpDef", new[] { "plant_clump" } },
             { "HiddenHarbours.Art.PlantSpeciesDef", new[] { "plant", "shoreplant" } },
             { "HiddenHarbours.Art.SeaweedDef", new[] { "decor" } },

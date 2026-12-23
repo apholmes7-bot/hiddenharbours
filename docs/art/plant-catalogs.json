@@ -57,7 +57,32 @@
         "SoftRush",
         "TussockSedge",
         "OstrichFern",
-        "MarshMarigold"
+        "MarshMarigold",
+        "SpeckledAlder.thicket",
+        "RedOsierDogwood.thicket",
+        "WildRose.thicket",
+        "Raspberry.thicket",
+        "Bayberry.thicket",
+        "LowbushBlueberry.mat",
+        "CommonJuniper.mat",
+        "OstrichFern.bed",
+        "Lupin.drift",
+        "Fireweed.drift",
+        "Goldenrod.drift",
+        "OxeyeDaisy.drift",
+        "Buttercup.drift",
+        "QueenAnne.drift",
+        "MeadowGrass.short",
+        "MeadowGrass.shortflowers",
+        "MeadowGrass.middle",
+        "MeadowGrass.middleflowers",
+        "Timothy.tall",
+        "MeadowGrass.edgeback",
+        "MeadowGrass.edgefront",
+        "MeadowGrass.edgeleft",
+        "MeadowGrass.edgeright",
+        "SoftRush.stand",
+        "TussockSedge.stand"
       ]
     }
   ]

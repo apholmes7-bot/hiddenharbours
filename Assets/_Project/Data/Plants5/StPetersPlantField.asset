@@ -82,6 +82,32 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3a8c0fcbccdb261df2b311e775432fc4, type: 2}
   - {fileID: 11400000, guid: 39d73788229e4da9a6748abe55d7b90b, type: 2}
   - {fileID: 11400000, guid: 5b784ab2609d4120b1110f8e97e1ce9d, type: 2}
+  Groups:
+  - {fileID: 11400000, guid: c3768463208746fc86c93155823df33e, type: 2}
+  - {fileID: 11400000, guid: 8be244f073ed49dd87fc82f9fe346b5d, type: 2}
+  - {fileID: 11400000, guid: 6c1e0ec088dc47ef8555470bf65d3110, type: 2}
+  - {fileID: 11400000, guid: 7e4ccd43cbb74beb9a9e637c09d3a3ce, type: 2}
+  - {fileID: 11400000, guid: f889a2e47b754f47a618304dac47595a, type: 2}
+  - {fileID: 11400000, guid: 98173297d04b4da9b9f09039d39a0d53, type: 2}
+  - {fileID: 11400000, guid: 8686bc67605045e98fc93e7fca1caee8, type: 2}
+  - {fileID: 11400000, guid: 8f2364cf4d06412b96dec21cea45a1d5, type: 2}
+  - {fileID: 11400000, guid: 1a53c447bea04126baad8a2cf3e0ce83, type: 2}
+  - {fileID: 11400000, guid: cc4e7066733b443386f8143600678ccb, type: 2}
+  - {fileID: 11400000, guid: 8072044a761a434087c7c3446e6aaa65, type: 2}
+  - {fileID: 11400000, guid: f1d0e175d96f472eb1fe25a65e52a629, type: 2}
+  - {fileID: 11400000, guid: 680faec3d5624ace8251b06c3fb26b8f, type: 2}
+  - {fileID: 11400000, guid: 90a4dc62378e436fbfcedbe3fbd82b47, type: 2}
+  - {fileID: 11400000, guid: 207ae4323e0545f38e5396812d94affd, type: 2}
+  - {fileID: 11400000, guid: 986fa19e3eb5489ca195f77c22c92887, type: 2}
+  - {fileID: 11400000, guid: ebeb596296ac4beeaafe8c8caf4e805a, type: 2}
+  - {fileID: 11400000, guid: cd03b4fd7cde48089ff843d6ffb097dd, type: 2}
+  - {fileID: 11400000, guid: 0529230fadfd43a485a1f0adbd264e95, type: 2}
+  - {fileID: 11400000, guid: 52697b9331ca4279a789656c8197f802, type: 2}
+  - {fileID: 11400000, guid: bca701ad628c4cb1bde9865fddca4236, type: 2}
+  - {fileID: 11400000, guid: 3d5ae2a6314b4a559385d2fe2bddd98e, type: 2}
+  - {fileID: 11400000, guid: 77662d90f0164a79895dbfff50eed730, type: 2}
+  - {fileID: 11400000, guid: b6ae3d5812f84275bde44c2abd7f8cc0, type: 2}
+  - {fileID: 11400000, guid: 1e4b3958fdde406f88a69532f46998c6, type: 2}
   Material: {fileID: 2100000, guid: ba6f0d1c062051c4e911529644faa18b, type: 2}
   Authored:
   - Id: plant.stp_alder_fall_46

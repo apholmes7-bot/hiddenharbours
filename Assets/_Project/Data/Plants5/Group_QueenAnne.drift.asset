@@ -1,0 +1,257 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 327ab8cb8e57432091593d7b31faf6cc, type: 3}
+  m_Name: Group_QueenAnne.drift
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.PlantGroupDef
+  Id: plant_group.queen_anne_drift
+  Key: QueenAnne.drift
+  Main: {fileID: 11400000, guid: 31f40d276a158f7b085eb74147c15c63, type: 2}
+  Role: 0
+  MinimumCore: 0.8
+  Share: 0.65
+  Salt: 81
+  WidthM:
+  - 1.6
+  - 2.8
+  - 2.1
+  - 2.5
+  DepthM: 0.8
+  Pages:
+  - Albedo: {fileID: 2800000, guid: 8f94c3690fe14fa482b288fc1ea16a88, type: 3}
+    Normal: {fileID: 2800000, guid: 04e368aaacea4e518b3583ceb3b99ad5, type: 3}
+    Light: {fileID: 2800000, guid: 563f1976515b4748b7b615a5a02f5ec3, type: 3}
+    Detail: {fileID: 2800000, guid: 70268bea559a4548a0f24acd88d16296, type: 3}
+  Cells:
+  - Stage: 0
+    Season: 0
+    Variant: 0
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 0
+      y: 1
+      width: 52
+      height: 24
+    Pivot: {x: 34, y: 2}
+    HeightM: 0.2643510447125016
+  - Stage: 0
+    Season: 0
+    Variant: 1
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 135
+      y: 1
+      width: 87
+      height: 24
+    Pivot: {x: 27, y: 2}
+    HeightM: 0.2902824935591888
+  - Stage: 0
+    Season: 0
+    Variant: 2
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 53
+      y: 1
+      width: 67
+      height: 23
+    Pivot: {x: 31, y: 1}
+    HeightM: 0.26025206364740033
+  - Stage: 0
+    Season: 0
+    Variant: 3
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 223
+      y: 1
+      width: 81
+      height: 24
+    Pivot: {x: 53, y: 1}
+    HeightM: 0.2939703408852296
+  - Stage: 0
+    Season: 1
+    Variant: 0
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 73
+      y: 25
+      width: 61
+      height: 46
+    Pivot: {x: 39, y: 2}
+    HeightM: 1.2584640028303455
+  - Stage: 0
+    Season: 1
+    Variant: 1
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 77
+      y: 121
+      width: 94
+      height: 49
+    Pivot: {x: 32, y: 2}
+    HeightM: 1.3808908566877753
+  - Stage: 0
+    Season: 1
+    Variant: 2
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 0
+      y: 26
+      width: 72
+      height: 46
+    Pivot: {x: 33, y: 1}
+    HeightM: 1.321098649278544
+  - Stage: 0
+    Season: 1
+    Variant: 3
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 138
+      y: 26
+      width: 85
+      height: 46
+    Pivot: {x: 55, y: 1}
+    HeightM: 1.3335990939856996
+  - Stage: 0
+    Season: 2
+    Variant: 0
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 77
+      y: 72
+      width: 60
+      height: 48
+    Pivot: {x: 38, y: 2}
+    HeightM: 1.3419331824302054
+  - Stage: 0
+    Season: 2
+    Variant: 1
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 224
+      y: 122
+      width: 93
+      height: 48
+    Pivot: {x: 31, y: 2}
+    HeightM: 1.3774462441916144
+  - Stage: 0
+    Season: 2
+    Variant: 2
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 0
+      y: 73
+      width: 74
+      height: 46
+    Pivot: {x: 34, y: 1}
+    HeightM: 1.2889086564941135
+  - Stage: 0
+    Season: 2
+    Variant: 3
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 224
+      y: 73
+      width: 84
+      height: 48
+    Pivot: {x: 55, y: 1}
+    HeightM: 1.3897384333289833
+  - Stage: 0
+    Season: 3
+    Variant: 0
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 172
+      y: 121
+      width: 51
+      height: 49
+    Pivot: {x: 34, y: 2}
+    HeightM: 1.363557565570881
+  - Stage: 0
+    Season: 3
+    Variant: 1
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 138
+      y: 73
+      width: 79
+      height: 47
+    Pivot: {x: 20, y: 1}
+    HeightM: 1.3542556462605486
+  - Stage: 0
+    Season: 3
+    Variant: 2
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 224
+      y: 26
+      width: 70
+      height: 46
+    Pivot: {x: 30, y: 1}
+    HeightM: 1.3192319134889818
+  - Stage: 0
+    Season: 3
+    Variant: 3
+    Tide: 0
+    Page: 0
+    Dormant: 0
+    Rect:
+      serializedVersion: 2
+      x: 0
+      y: 120
+      width: 76
+      height: 50
+    Pivot: {x: 50, y: 1}
+    HeightM: 1.4300761154751567

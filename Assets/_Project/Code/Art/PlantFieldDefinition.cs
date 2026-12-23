@@ -15,6 +15,7 @@ namespace HiddenHarbours.Art
         public int SubmergedOrder;
         public BiomeRecipeDef[] Recipes = Array.Empty<BiomeRecipeDef>();
         public PlantSpeciesDef[] Species = Array.Empty<PlantSpeciesDef>();
+        public PlantGroupDef[] Groups = Array.Empty<PlantGroupDef>();
         public Material Material;
         public PlantFieldSite[] Authored = Array.Empty<PlantFieldSite>();
         // The clump law the recipe scatter grows under. None = the scatter as it shipped. Declared after

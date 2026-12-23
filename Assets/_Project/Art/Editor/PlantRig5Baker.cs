@@ -21,6 +21,8 @@ namespace HiddenHarbours.Art.Editor
         [Serializable] public sealed class Species
         {
             public string key, main;
+            public float[] widthM;
+            public float depthM;
             public Page[] pages;
             public Cell[] cells;
             public Gap[] dormant;
@@ -61,7 +63,8 @@ namespace HiddenHarbours.Art.Editor
         }
 
         static IEnumerable<string> RequiredKeys() =>
-            Directory.GetFiles(DefFolder, "Plant_*.asset").Select(p => Path.GetFileNameWithoutExtension(p).Substring("Plant_".Length));
+            Directory.GetFiles(DefFolder, "Plant_*.asset").Select(p => Path.GetFileNameWithoutExtension(p).Substring("Plant_".Length))
+                .Concat(Directory.GetFiles(DefFolder, "Group_*.asset").Select(p => Path.GetFileNameWithoutExtension(p).Substring("Group_".Length)));
 
         [MenuItem("Hidden Harbours/Art/Bake Plant Catalogs")]
         public static void Bake()
@@ -106,24 +109,26 @@ namespace HiddenHarbours.Art.Editor
             int gaps = 0;
             foreach (var sp in entries.Values)
             {
-                var def = AssetDatabase.LoadAssetAtPath<PlantSpeciesDef>(DefFolder + "/Plant_" + sp.key + ".asset");
-                if (def == null || def.SpeciesKey != sp.key) throw new InvalidOperationException("Missing plant Def " + sp.key);
-                def.Pages = new PlantSheetPage[sp.pages.Length];
+                bool piece = !string.IsNullOrEmpty(sp.main);
+                string key = piece ? sp.main : sp.key;
+                var def = AssetDatabase.LoadAssetAtPath<PlantSpeciesDef>(DefFolder + "/Plant_" + key + ".asset");
+                if (def == null || def.SpeciesKey != key) throw new InvalidOperationException("Missing plant Def " + key);
+                var pages = new PlantSheetPage[sp.pages.Length];
                 for (int p = 0; p < sp.pages.Length; p++)
                 {
                     if (sp.pages[p].w > MaxPageSize || sp.pages[p].h > MaxPageSize) throw new InvalidOperationException("Plant atlas too large");
-                    def.Pages[p] = new PlantSheetPage { Albedo = Load(sp.key, p, "unlit", sp.pages[p]),
+                    pages[p] = new PlantSheetPage { Albedo = Load(sp.key, p, "unlit", sp.pages[p]),
                         Normal = Load(sp.key, p, "normal", sp.pages[p]), Light = Load(sp.key, p, "light", sp.pages[p]),
                         Detail = Load(sp.key, p, "detail", sp.pages[p]) };
                 }
-                def.Cells = new PlantCell[sp.cells.Length + sp.dormant.Length];
+                var cells = new PlantCell[sp.cells.Length + sp.dormant.Length];
                 for (int i = 0; i < sp.cells.Length; i++)
                 {
                     var c = sp.cells[i];
                     int stage = Array.IndexOf(new[] { "mature", "young", "seedling" }, c.stage);
                     int season = Array.IndexOf(new[] { "spring", "summer", "autumn", "winter" }, c.season);
                     if (stage < 0 || season < 0) throw new InvalidOperationException("Unknown plant state");
-                    def.Cells[i] = new PlantCell { Stage = stage, Season = season, Variant = c.variant, Tide = c.tide, Page = c.page,
+                    cells[i] = new PlantCell { Stage = stage, Season = season, Variant = c.variant, Tide = c.tide, Page = c.page,
                         Rect = new Rect(c.x, sp.pages[c.page].h - c.y - c.h, c.w, c.h),
                         Pivot = new Vector2(c.pivot[0], c.h - c.pivot[1]), HeightM = c.heightM };
                 }
@@ -131,13 +136,29 @@ namespace HiddenHarbours.Art.Editor
                 {
                     var d = sp.dormant[i];
                     if (d.state != "DORMANT") throw new InvalidOperationException("Unknown dormant state");
-                    def.Cells[sp.cells.Length + i] = new PlantCell { Dormant = true,
+                    cells[sp.cells.Length + i] = new PlantCell { Dormant = true,
                         Stage = Array.IndexOf(new[] { "mature", "young", "seedling" }, d.stage),
                         Season = Array.IndexOf(new[] { "spring", "summer", "autumn", "winter" }, d.season),
                         Variant = d.variant, Tide = d.tide };
                 }
                 gaps += sp.dormant.Length;
-                EditorUtility.SetDirty(def);
+                if (piece)
+                {
+                    var group = AssetDatabase.LoadAssetAtPath<PlantGroupDef>(DefFolder + "/Group_" + sp.key + ".asset");
+                    if (!group || group.Key != sp.key || group.Main != def || sp.widthM?.Length != 4 || sp.depthM <= 0)
+                        throw new InvalidOperationException("Invalid plant group " + sp.key);
+                    group.WidthM = sp.widthM;
+                    group.DepthM = sp.depthM;
+                    group.Pages = pages;
+                    group.Cells = cells;
+                    EditorUtility.SetDirty(group);
+                }
+                else
+                {
+                    def.Pages = pages;
+                    def.Cells = cells;
+                    EditorUtility.SetDirty(def);
+                }
             }
             var shader = Shader.Find("HiddenHarbours/Plant");
             if (shader == null || ShaderUtil.ShaderHasError(shader)) throw new InvalidOperationException("Plant shader did not compile");
