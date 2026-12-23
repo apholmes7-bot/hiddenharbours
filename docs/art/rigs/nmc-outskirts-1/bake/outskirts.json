@@ -1,0 +1,5232 @@
+{
+ "schema": "nmc-outskirts@1",
+ "ppu": 32,
+ "dir": 4,
+ "note": "pivotPx from the top left; pivotUnity from the bottom left, 0 to 1. Every overlay sits at the same place as its day picture.",
+ "buildings": {
+  "creekCanopy": {
+   "replaces": "SetPiece_canopy",
+   "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_canopy.png (cell 4)",
+   "era": "contemporary",
+   "day": {
+    "file": "buildings/creekCanopy_day.png",
+    "w": 808,
+    "h": 586,
+    "pivotPx": [
+     404,
+     232
+    ],
+    "pivotUnity": [
+     0.5,
+     0.604
+    ],
+    "bytes": 1893952,
+    "rgbaSha256": "074922a4fa8525f1ffc98d87fefcc60bb610a33d0fd6a987d0f6718bb009ab15"
+   },
+   "overlays": {
+    "snow": {
+     "file": "buildings/creekCanopy_snow.png",
+     "w": 806,
+     "h": 283,
+     "pivotPx": [
+      403,
+      229
+     ],
+     "pivotUnity": [
+      0.5,
+      0.191
+     ],
+     "bytes": 912392,
+     "rgbaSha256": "962b83d49581375a045eb81a9986246e8afb0765517925b359eec854826366e6"
+    },
+    "night": {
+     "file": "buildings/creekCanopy_night.png",
+     "w": 528,
+     "h": 9,
+     "pivotPx": [
+      264,
+      7
+     ],
+     "pivotUnity": [
+      0.5,
+      0.222
+     ],
+     "bytes": 19008,
+     "rgbaSha256": "af2f3265107723467926f737ba1d59b1f1ddcfae7f7b11b95e930a1ad4ce5f88"
+    },
+    "sign": {
+     "file": "buildings/creekCanopy_sign.png",
+     "w": 802,
+     "h": 53,
+     "pivotPx": [
+      401,
+      67
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.264
+     ],
+     "bytes": 170024,
+     "rgbaSha256": "61c8e63aa67447d3d5ff03bd1e9faf5499a6540ad4ae51b541ae012fa825ef0f"
+    },
+    "fest": {
+     "file": "buildings/creekCanopy_fest.png",
+     "w": 803,
+     "h": 15,
+     "pivotPx": [
+      402,
+      50
+     ],
+     "pivotUnity": [
+      0.501,
+      -2.333
+     ],
+     "bytes": 48180,
+     "rgbaSha256": "e1ee0acda72c78b1deb2cf844bc6bdc480f764fd8f4098f0e49e904db591cd53"
+    }
+   },
+   "frontM": 2.06,
+   "lamps": [
+    {
+     "id": "lamp.nmc_canopy_w",
+     "type": "led",
+     "px": [
+      148,
+      192
+     ],
+     "atM": [
+      -8,
+      1.25
+     ],
+     "heightM": 4.4
+    },
+    {
+     "id": "lamp.nmc_canopy_c",
+     "type": "led",
+     "px": [
+      404,
+      192
+     ],
+     "atM": [
+      0,
+      1.25
+     ],
+     "heightM": 4.4
+    },
+    {
+     "id": "lamp.nmc_canopy_e",
+     "type": "led",
+     "px": [
+      660,
+      192
+     ],
+     "atM": [
+      8,
+      1.25
+     ],
+     "heightM": 4.4
+    }
+   ],
+   "sign": {
+    "boxPx": [
+     3,
+     165,
+     805,
+     218
+    ],
+    "atM": [
+     0,
+     1.266
+    ]
+   },
+   "stringLights": [
+    {
+     "id": "lights.nmc_canopy_edge",
+     "fromPx": [
+      2,
+      192
+     ],
+     "toPx": [
+      806,
+      192
+     ],
+     "bulbs": 50,
+     "colours": [
+      "#ffd9a0"
+     ],
+     "sagM": 0.12
+    }
+   ]
+  },
+  "creekPylon": {
+   "replaces": "SetPiece_pylon",
+   "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_pylon.png (cell 4)",
+   "era": "contemporary",
+   "day": {
+    "file": "buildings/creekPylon_day.png",
+    "w": 128,
+    "h": 266,
+    "pivotPx": [
+     64,
+     194
+    ],
+    "pivotUnity": [
+     0.5,
+     0.271
+    ],
+    "bytes": 136192,
+    "rgbaSha256": "848bae35d84cd1e2ecac36de36e770d090e4117c27c6a733d0bfc5bdc856b11e"
+   },
+   "overlays": {
+    "snow": {
+     "file": "buildings/creekPylon_snow.png",
+     "w": 125,
+     "h": 199,
+     "pivotPx": [
+      63,
+      194
+     ],
+     "pivotUnity": [
+      0.504,
+      0.025
+     ],
+     "bytes": 99500,
+     "rgbaSha256": "1664ade99e36b0c92fc3ca46184a1b748a666c38c55a7d8ecaa4f1f19495cf1c"
+    },
+    "sign": {
+     "file": "buildings/creekPylon_sign.png",
+     "w": 108,
+     "h": 96,
+     "pivotPx": [
+      54,
+      177
+     ],
+     "pivotUnity": [
+      0.5,
+      -0.844
+     ],
+     "bytes": 41472,
+     "rgbaSha256": "ce46e1fe525b5e95d089f3deb8b12e453713d6e407ff55cf124683315c2c3a6b"
+    },
+    "fest": {
+     "file": "buildings/creekPylon_fest.png",
+     "w": 16,
+     "h": 18,
+     "pivotPx": [
+      8,
+      145
+     ],
+     "pivotUnity": [
+      0.5,
+      -7.056
+     ],
+     "bytes": 1152,
+     "rgbaSha256": "6a93dd296c19c1fe2d7d84ba192f47465986232045c5bd4a4a3abef722086151"
+    }
+   },
+   "frontM": 0.6,
+   "lamps": [],
+   "sign": {
+    "boxPx": [
+     10,
+     17,
+     118,
+     113
+    ],
+    "atM": [
+     0,
+     4.031
+    ]
+   },
+   "stringLights": []
+  },
+  "creekStore": {
+   "replaces": "SetPiece_store",
+   "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_store.png (cell 4)",
+   "era": "contemporary",
+   "day": {
+    "file": "buildings/creekStore_day.png",
+    "w": 688,
+    "h": 555,
+    "pivotPx": [
+     291,
+     268
+    ],
+    "pivotUnity": [
+     0.423,
+     0.517
+    ],
+    "bytes": 1527360,
+    "rgbaSha256": "5cd6e5e4491ef77dfa2e36c1f62c1a533d65b8fac09bcb7e743d5137248f7206"
+   },
+   "overlays": {
+    "snow": {
+     "file": "buildings/creekStore_snow.png",
+     "w": 580,
+     "h": 428,
+     "pivotPx": [
+      290,
+      268
+     ],
+     "pivotUnity": [
+      0.5,
+      0.374
+     ],
+     "bytes": 992960,
+     "rgbaSha256": "75035ee875508cdbf78177b9942629e871e2cc338267d0011abac14c5622ffc7"
+    },
+    "night": {
+     "file": "buildings/creekStore_night.png",
+     "w": 555,
+     "h": 63,
+     "pivotPx": [
+      277,
+      -55
+     ],
+     "pivotUnity": [
+      0.499,
+      1.873
+     ],
+     "bytes": 139860,
+     "rgbaSha256": "ed70e2fc631e2e2898246e8d285aa09e874223201ee02892eecf7948d54d35d0"
+    },
+    "sign": {
+     "file": "buildings/creekStore_sign.png",
+     "w": 348,
+     "h": 79,
+     "pivotPx": [
+      201,
+      -4
+     ],
+     "pivotUnity": [
+      0.578,
+      1.051
+     ],
+     "bytes": 109968,
+     "rgbaSha256": "c93003d61a921882f28036f1c39fe23f3128a4fd78d742ab467c478ad4bb51cc"
+    },
+    "fest": {
+     "file": "buildings/creekStore_fest.png",
+     "w": 575,
+     "h": 101,
+     "pivotPx": [
+      287,
+      -13
+     ],
+     "pivotUnity": [
+      0.499,
+      1.129
+     ],
+     "bytes": 232300,
+     "rgbaSha256": "126726eb358e96e0b58f91d6fc9ea569fa9133d465329d53fd4d02f27619da34"
+    }
+   },
+   "frontM": 3.9,
+   "doors": [
+    [
+     251,
+     362,
+     81,
+     28
+    ]
+   ],
+   "lamps": [
+    {
+     "id": "lamp.nmc_store_wall_w",
+     "type": "led",
+     "px": [
+      16,
+      336
+     ],
+     "atM": [
+      -8.594,
+      -2.125
+     ],
+     "heightM": 2.3
+    },
+    {
+     "id": "lamp.nmc_store_wall_e",
+     "type": "led",
+     "px": [
+      566,
+      336
+     ],
+     "atM": [
+      8.594,
+      -2.125
+     ],
+     "heightM": 2.3
+    }
+   ],
+   "sign": {
+    "boxPx": [
+     90,
+     272,
+     438,
+     351
+    ],
+    "atM": [
+     -0.844,
+     -1.359
+    ]
+   },
+   "stringLights": [
+    {
+     "id": "lights.nmc_store_band",
+     "fromPx": [
+      6,
+      319
+     ],
+     "toPx": [
+      576,
+      319
+     ],
+     "bulbs": 38,
+     "colours": [
+      "#ffd9a0"
+     ],
+     "sagM": 0.12
+    }
+   ]
+  },
+  "fishPlant": {
+   "replaces": "NmcFishPlant_exterior",
+   "source": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior.png",
+   "era": "mid",
+   "day": {
+    "file": "buildings/fishPlant_day.png",
+    "w": 1653,
+    "h": 788,
+    "pivotPx": [
+     785,
+     471
+    ],
+    "pivotUnity": [
+     0.475,
+     0.402
+    ],
+    "bytes": 5210256,
+    "rgbaSha256": "c2c781c386d679d3e163ed01860c7a56c1a777235e7e442194dc479647e84d41"
+   },
+   "overlays": {
+    "snow": {
+     "file": "buildings/fishPlant_snow.png",
+     "w": 1643,
+     "h": 776,
+     "pivotPx": [
+      781,
+      469
+     ],
+     "pivotUnity": [
+      0.475,
+      0.396
+     ],
+     "bytes": 5099872,
+     "rgbaSha256": "688b8d7d62fcf3bf97deaf254f652f3f0b25f826033fc43f8ee10e4754fac86f"
+    },
+    "night": {
+     "file": "buildings/fishPlant_night.png",
+     "w": 1492,
+     "h": 670,
+     "pivotPx": [
+      746,
+      404
+     ],
+     "pivotUnity": [
+      0.5,
+      0.397
+     ],
+     "bytes": 3998560,
+     "rgbaSha256": "05066f3a145a678b1aae5c6f5587ffbbbc5e6e6bae4b2880bae82c534e078923"
+    },
+    "sign": {
+     "file": "buildings/fishPlant_sign.png",
+     "w": 72,
+     "h": 19,
+     "pivotPx": [
+      -604,
+      -225
+     ],
+     "pivotUnity": [
+      -8.389,
+      12.842
+     ],
+     "bytes": 5472,
+     "rgbaSha256": "ba50008f435fc933eaa6c01aa2d64b662517b483026a5bb8d5f57cb36115cb24"
+    },
+    "fest": {
+     "file": "buildings/fishPlant_fest.png",
+     "w": 1060,
+     "h": 55,
+     "pivotPx": [
+      302,
+      -217
+     ],
+     "pivotUnity": [
+      0.285,
+      4.945
+     ],
+     "bytes": 233200,
+     "rgbaSha256": "a9dc95a38dce27c9fb3164df2d403e5a6fdd238c0e699e5ef5f4c51a1717b1d5"
+    }
+   },
+   "frontM": 9.28,
+   "footprintMetres": {
+    "eastWest": 48,
+    "northSouth": 28
+   },
+   "doors": [
+    [
+     1402,
+     716,
+     46,
+     41
+    ],
+    [
+     476,
+     703,
+     42,
+     54
+    ],
+    [
+     141,
+     700,
+     72,
+     57
+    ]
+   ],
+   "lamps": [],
+   "lampsUnchanged": [
+    {
+     "id": "light.public_door",
+     "atPx": [
+      1425,
+      702.1
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
+    },
+    {
+     "id": "light.staff_door",
+     "atPx": [
+      497,
+      702.1
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
+    },
+    {
+     "id": "light.service_door",
+     "atPx": [
+      177,
+      699.7
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
+    },
+    {
+     "id": "light.intake1",
+     "atPx": [
+      1557.8,
+      376.4
+     ],
+     "lamp": "fluorescent",
+     "colour": "#e4f5e1",
+     "era": "mid"
+    },
+    {
+     "id": "light.intake2",
+     "atPx": [
+      1557.8,
+      211.8
+     ],
+     "lamp": "fluorescent",
+     "colour": "#e4f5e1",
+     "era": "mid"
+    },
+    {
+     "id": "light.outbound",
+     "atPx": [
+      1557.8,
+      129.5
+     ],
+     "lamp": "fluorescent",
+     "colour": "#e4f5e1",
+     "era": "mid"
+    },
+    {
+     "id": "light.gable_flood",
+     "atPx": [
+      1557.8,
+      237
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
+    },
+    {
+     "id": "light.sign_1",
+     "atPx": [
+      1332.2,
+      670
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
+    },
+    {
+     "id": "light.sign_2",
+     "atPx": [
+      1421.8,
+      670
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
+    },
+    {
+     "id": "light.sign_3",
+     "atPx": [
+      1511.4,
+      670
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
+    },
+    {
+     "id": "light.gable_sign_1",
+     "atPx": [
+      1566.1,
+      189.6
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
+    },
+    {
+     "id": "light.gable_sign_2",
+     "atPx": [
+      1566.1,
+      276
+     ],
+     "lamp": "high-pressure sodium",
+     "colour": "#ff9330",
+     "era": "mid"
+    }
+   ],
+   "sign": {
+    "boxPx": [
+     1389,
+     696,
+     1461,
+     715
+    ],
+    "atM": [
+     20,
+     -7.328
+    ]
+   },
+   "stringLights": [
+    {
+     "id": "lights.nmc_plant_eave",
+     "fromPx": [
+      560,
+      690
+     ],
+     "toPx": [
+      1300,
+      690
+     ],
+     "bulbs": 46,
+     "colours": [
+      "#ffd9a0"
+     ],
+     "sagM": 0.12
+    }
+   ]
+  }
+ },
+ "groups": {
+  "iceAndJugs": {
+   "name": "ice box, water jugs, a crate of oil",
+   "trade": "station",
+   "holds": [
+    "ice box",
+    "three water jugs",
+    "oil crate",
+    "snow shovel"
+   ],
+   "footprintMetres": [
+    3.2,
+    1
+   ],
+   "colliderWorld": [
+    [
+     -1.6,
+     0
+    ],
+    [
+     1.6,
+     0.643
+    ]
+   ],
+   "day": {
+    "file": "groups/iceAndJugs.png",
+    "w": 102,
+    "h": 64,
+    "pivotPx": [
+     50,
+     63
+    ],
+    "pivotUnity": [
+     0.49,
+     0.016
+    ],
+    "bytes": 26112,
+    "rgbaSha256": "2517a136d3a8e78caf17f71ff370ed75377ed7df62715ddf0823e51b8105693a"
+   },
+   "snow": {
+    "file": "groups/iceAndJugs_snow.png",
+    "w": 101,
+    "h": 51,
+    "pivotPx": [
+     50,
+     63
+    ],
+    "pivotUnity": [
+     0.495,
+     -0.235
+    ],
+    "bytes": 20604,
+    "rgbaSha256": "274e61f34d935071d854597e2fe4caf3de0e11135bf8dc67d05b82ff62aa4f24"
+   },
+   "sign": {
+    "file": "groups/iceAndJugs_sign.png",
+    "w": 50,
+    "h": 13,
+    "pivotPx": [
+     47,
+     43
+    ],
+    "pivotUnity": [
+     0.94,
+     -2.308
+    ],
+    "bytes": 2600,
+    "rgbaSha256": "cd47057e94f26ff1bdcdd1466f33916cb6cf3b4d029f28d718734bbd3e66cf5d"
+   }
+  },
+  "propaneCage": {
+   "name": "propane exchange with its bottles",
+   "trade": "station",
+   "holds": [
+    "cage",
+    "eight bottles",
+    "extinguisher",
+    "sand pail"
+   ],
+   "footprintMetres": [
+    2.6,
+    0.9
+   ],
+   "colliderWorld": [
+    [
+     -1.3,
+     0
+    ],
+    [
+     1.3,
+     0.579
+    ]
+   ],
+   "day": {
+    "file": "groups/propaneCage.png",
+    "w": 80,
+    "h": 63,
+    "pivotPx": [
+     40,
+     63
+    ],
+    "pivotUnity": [
+     0.5,
+     0
+    ],
+    "bytes": 20160,
+    "rgbaSha256": "76deee7aca16a6ea6aef3bdc3322f450063ae2568cc21a40b42fcfd4db831a6a"
+   },
+   "snow": {
+    "file": "groups/propaneCage_snow.png",
+    "w": 79,
+    "h": 53,
+    "pivotPx": [
+     40,
+     63
+    ],
+    "pivotUnity": [
+     0.506,
+     -0.189
+    ],
+    "bytes": 16748,
+    "rgbaSha256": "fa6fa5f52468ce262dc3b18ba95b15c0de9f1d3cfef88a51ad92693af4f730b6"
+   }
+  },
+  "airCorner": {
+   "name": "air line, hose, bin and pail",
+   "trade": "station",
+   "holds": [
+    "air post",
+    "hose reel",
+    "bin",
+    "squeegee pail"
+   ],
+   "footprintMetres": [
+    2.6,
+    0.9
+   ],
+   "colliderWorld": [
+    [
+     -1.3,
+     0
+    ],
+    [
+     1.3,
+     0.579
+    ]
+   ],
+   "day": {
+    "file": "groups/airCorner.png",
+    "w": 77,
+    "h": 56,
+    "pivotPx": [
+     38,
+     55
+    ],
+    "pivotUnity": [
+     0.494,
+     0.018
+    ],
+    "bytes": 17248,
+    "rgbaSha256": "eeadca327d97d26e951eb02df6a7b54ba0774cda83abb65aa72ae288eebaca36"
+   },
+   "snow": {
+    "file": "groups/airCorner_snow.png",
+    "w": 77,
+    "h": 46,
+    "pivotPx": [
+     38,
+     55
+    ],
+    "pivotUnity": [
+     0.494,
+     -0.196
+    ],
+    "bytes": 14168,
+    "rgbaSha256": "2cf0755b7314e630afc47361b930118fc7baff6e7068b129876299242b9c4798"
+   }
+  },
+  "firewood": {
+   "name": "firewood by the armful",
+   "trade": "station",
+   "holds": [
+    "rack",
+    "bundles",
+    "salt sacks",
+    "broom"
+   ],
+   "footprintMetres": [
+    2.8,
+    0.9
+   ],
+   "colliderWorld": [
+    [
+     -1.4,
+     0
+    ],
+    [
+     1.4,
+     0.579
+    ]
+   ],
+   "day": {
+    "file": "groups/firewood.png",
+    "w": 90,
+    "h": 58,
+    "pivotPx": [
+     49,
+     58
+    ],
+    "pivotUnity": [
+     0.544,
+     0
+    ],
+    "bytes": 20880,
+    "rgbaSha256": "e40aa99b38b0b3cc840f6b7e2dfa72e05d4bff0d8435d438267cdb1a76fba222"
+   },
+   "snow": {
+    "file": "groups/firewood_snow.png",
+    "w": 88,
+    "h": 48,
+    "pivotPx": [
+     49,
+     58
+    ],
+    "pivotUnity": [
+     0.557,
+     -0.208
+    ],
+    "bytes": 16896,
+    "rgbaSha256": "17c367f1c442d7ea0a78d099649e45452e70b0d61189fbc553701222957324d0"
+   }
+  },
+  "toteStacks": {
+   "name": "fish tubs, washed and stacked",
+   "trade": "plant",
+   "holds": [
+    "six tubs",
+    "pallet jack",
+    "pail"
+   ],
+   "footprintMetres": [
+    3.6,
+    1.5
+   ],
+   "colliderWorld": [
+    [
+     -1.8,
+     0
+    ],
+    [
+     1.8,
+     0.964
+    ]
+   ],
+   "day": {
+    "file": "groups/toteStacks.png",
+    "w": 114,
+    "h": 89,
+    "pivotPx": [
+     56,
+     88
+    ],
+    "pivotUnity": [
+     0.491,
+     0.011
+    ],
+    "bytes": 40584,
+    "rgbaSha256": "bb3a816ea45a34b22f4e5d2fa60c263dcb44dfb95d8cb297536d799e0880e7b7"
+   },
+   "snow": {
+    "file": "groups/toteStacks_snow.png",
+    "w": 109,
+    "h": 79,
+    "pivotPx": [
+     56,
+     88
+    ],
+    "pivotUnity": [
+     0.514,
+     -0.114
+    ],
+    "bytes": 34444,
+    "rgbaSha256": "8408df30e628e5eda4584e40d1132ceff2883a29c73c2d08ec1b2eee7974b65a"
+   }
+  },
+  "palletCorner": {
+   "name": "pallets, flat and leaning",
+   "trade": "plant",
+   "holds": [
+    "flat stack",
+    "two leaning",
+    "broken boards",
+    "strapping coil"
+   ],
+   "footprintMetres": [
+    3.4,
+    1.4
+   ],
+   "colliderWorld": [
+    [
+     -1.7,
+     0
+    ],
+    [
+     1.7,
+     0.9
+    ]
+   ],
+   "day": {
+    "file": "groups/palletCorner.png",
+    "w": 105,
+    "h": 54,
+    "pivotPx": [
+     51,
+     48
+    ],
+    "pivotUnity": [
+     0.486,
+     0.111
+    ],
+    "bytes": 22680,
+    "rgbaSha256": "8902b7d3b62b793c316bb0de64595abe6be6e115bcdc1cb61c01f31c05662069"
+   },
+   "snow": {
+    "file": "groups/palletCorner_snow.png",
+    "w": 104,
+    "h": 45,
+    "pivotPx": [
+     51,
+     48
+    ],
+    "pivotUnity": [
+     0.49,
+     -0.067
+    ],
+    "bytes": 18720,
+    "rgbaSha256": "f4d5382705ff31c5a4a86f39fabe5ddfcfaab622ba9100a9aaaefc53f9e08718"
+   }
+  },
+  "smokeBreak": {
+   "name": "the smoke-break bench",
+   "trade": "plant",
+   "holds": [
+    "bench",
+    "butt can",
+    "upturned tub",
+    "mug",
+    "boots"
+   ],
+   "footprintMetres": [
+    3,
+    0.9
+   ],
+   "colliderWorld": [
+    [
+     -1.5,
+     0
+    ],
+    [
+     1.5,
+     0.579
+    ]
+   ],
+   "day": {
+    "file": "groups/smokeBreak.png",
+    "w": 91,
+    "h": 35,
+    "pivotPx": [
+     47,
+     32
+    ],
+    "pivotUnity": [
+     0.516,
+     0.086
+    ],
+    "bytes": 12740,
+    "rgbaSha256": "7d85c5b055a8c1ec731f3eadd68c4e53d25c340b3f242cbe84a73a1c88ed2a7d"
+   },
+   "snow": {
+    "file": "groups/smokeBreak_snow.png",
+    "w": 91,
+    "h": 22,
+    "pivotPx": [
+     47,
+     32
+    ],
+    "pivotUnity": [
+     0.516,
+     -0.455
+    ],
+    "bytes": 8008,
+    "rgbaSha256": "d010cf3211f2c6c68632339823202636799d4b66783d7fe8d3ec9fee46823a25"
+   }
+  },
+  "washDown": {
+   "name": "hose, brushes and boots by the drain",
+   "trade": "plant",
+   "holds": [
+    "hose reel",
+    "boot rack",
+    "brushes",
+    "pail"
+   ],
+   "footprintMetres": [
+    3,
+    0.8
+   ],
+   "colliderWorld": [
+    [
+     -1.5,
+     0
+    ],
+    [
+     1.5,
+     0.514
+    ]
+   ],
+   "day": {
+    "file": "groups/washDown.png",
+    "w": 95,
+    "h": 41,
+    "pivotPx": [
+     43,
+     40
+    ],
+    "pivotUnity": [
+     0.453,
+     0.024
+    ],
+    "bytes": 15580,
+    "rgbaSha256": "1c4e6bddf0752da1b544de13bce399dd64a5b2f8b2100d4d89570cafe7780d34"
+   },
+   "snow": {
+    "file": "groups/washDown_snow.png",
+    "w": 73,
+    "h": 29,
+    "pivotPx": [
+     43,
+     38
+    ],
+    "pivotUnity": [
+     0.589,
+     -0.31
+    ],
+    "bytes": 8468,
+    "rgbaSha256": "7c3d4476822102d70aeff670a4bec416627d1e7face9dd407889ed6342772116"
+   }
+  },
+  "bottleCage": {
+   "name": "gas bottles chained to a rail",
+   "trade": "plant",
+   "holds": [
+    "four bottles",
+    "chain",
+    "drum",
+    "funnel"
+   ],
+   "footprintMetres": [
+    2.4,
+    0.8
+   ],
+   "colliderWorld": [
+    [
+     -1.2,
+     0
+    ],
+    [
+     1.2,
+     0.514
+    ]
+   ],
+   "day": {
+    "file": "groups/bottleCage.png",
+    "w": 72,
+    "h": 50,
+    "pivotPx": [
+     38,
+     48
+    ],
+    "pivotUnity": [
+     0.528,
+     0.04
+    ],
+    "bytes": 14400,
+    "rgbaSha256": "77ded6bb5eb1f32200a159eddde4acece131186a06a69d69955f1581a10dbc5d"
+   },
+   "snow": {
+    "file": "groups/bottleCage_snow.png",
+    "w": 67,
+    "h": 25,
+    "pivotPx": [
+     33,
+     46
+    ],
+    "pivotUnity": [
+     0.493,
+     -0.84
+    ],
+    "bytes": 6700,
+    "rgbaSha256": "8bb86921dd0b3ae08548acdf4ed69f2caa2301c2106bfbe4a0339cdbd0897dd5"
+   }
+  },
+  "fenceRun": {
+   "name": "rail fence along the yard, 8 m",
+   "trade": "plant",
+   "holds": [
+    "fence"
+   ],
+   "footprintMetres": [
+    8,
+    0.3
+   ],
+   "colliderWorld": [
+    [
+     -4,
+     0
+    ],
+    [
+     4,
+     0.2
+    ]
+   ],
+   "day": {
+    "file": "groups/fenceRun.png",
+    "w": 257,
+    "h": 49,
+    "pivotPx": [
+     129,
+     49
+    ],
+    "pivotUnity": [
+     0.502,
+     0
+    ],
+    "bytes": 50372,
+    "rgbaSha256": "a56f3a632173c243e930ad9e40578790ff721530cd7eb3b71776edc6eb340e56"
+   },
+   "snow": {
+    "file": "groups/fenceRun_snow.png",
+    "w": 257,
+    "h": 6,
+    "pivotPx": [
+     129,
+     49
+    ],
+    "pivotUnity": [
+     0.502,
+     -7.167
+    ],
+    "bytes": 6168,
+    "rgbaSha256": "012023e0724f66442462426227811fa85cd62ac5bf959197d25bc8fe4ac65f0e"
+   }
+  },
+  "fenceHung": {
+   "name": "post and wire along the yard, a coil and a float hung on it",
+   "trade": "plant",
+   "holds": [
+    "fence",
+    "rope coil",
+    "float",
+    "notice"
+   ],
+   "footprintMetres": [
+    8,
+    0.3
+   ],
+   "colliderWorld": [
+    [
+     -4,
+     0
+    ],
+    [
+     4,
+     0.2
+    ]
+   ],
+   "day": {
+    "file": "groups/fenceHung.png",
+    "w": 257,
+    "h": 49,
+    "pivotPx": [
+     129,
+     49
+    ],
+    "pivotUnity": [
+     0.502,
+     0
+    ],
+    "bytes": 50372,
+    "rgbaSha256": "9f3d681deaf755db7ad8494eead89c13d84da9a0b50fc21f5b612d6e961cb3eb"
+   },
+   "snow": {
+    "file": "groups/fenceHung_snow.png",
+    "w": 257,
+    "h": 21,
+    "pivotPx": [
+     129,
+     49
+    ],
+    "pivotUnity": [
+     0.502,
+     -1.333
+    ],
+    "bytes": 21588,
+    "rgbaSha256": "d65553da55168f6abbf0d861acfed9b31371d4af353522bb5790b40ed27d66a5"
+   }
+  },
+  "hallChairs": {
+   "name": "folding chairs and a table under the porch",
+   "trade": "hall",
+   "holds": [
+    "two stacks of chairs",
+    "folded table",
+    "crate of cups"
+   ],
+   "footprintMetres": [
+    2.8,
+    1
+   ],
+   "colliderWorld": [
+    [
+     -1.4,
+     0
+    ],
+    [
+     1.4,
+     0.643
+    ]
+   ],
+   "day": {
+    "file": "groups/hallChairs.png",
+    "w": 84,
+    "h": 53,
+    "pivotPx": [
+     44,
+     52
+    ],
+    "pivotUnity": [
+     0.524,
+     0.019
+    ],
+    "bytes": 17808,
+    "rgbaSha256": "1100b01d02773ab9ce986a0481e4392a24cf72d2cd0b3642d9ce9c0c50c95d38"
+   },
+   "snow": {
+    "file": "groups/hallChairs_snow.png",
+    "w": 22,
+    "h": 12,
+    "pivotPx": [
+     -18,
+     20
+    ],
+    "pivotUnity": [
+     -0.818,
+     -0.667
+    ],
+    "bytes": 1056,
+    "rgbaSha256": "dff9de174a24968793423540e0c53755f7e865322c95952e949b3abc829ad1d2"
+   }
+  },
+  "hallBikes": {
+   "name": "bicycles left at the rack",
+   "trade": "hall",
+   "holds": [
+    "rack",
+    "three bicycles",
+    "satchel"
+   ],
+   "footprintMetres": [
+    3.4,
+    1
+   ],
+   "colliderWorld": [
+    [
+     -1.7,
+     0
+    ],
+    [
+     1.7,
+     0.643
+    ]
+   ],
+   "day": {
+    "file": "groups/hallBikes.png",
+    "w": 110,
+    "h": 35,
+    "pivotPx": [
+     52,
+     33
+    ],
+    "pivotUnity": [
+     0.473,
+     0.057
+    ],
+    "bytes": 15400,
+    "rgbaSha256": "97f9549e6be61fcb586d75e6c369db7cdd75328618b5cbe189b4aec8280d3a89"
+   },
+   "snow": {
+    "file": "groups/hallBikes_snow.png",
+    "w": 69,
+    "h": 5,
+    "pivotPx": [
+     41,
+     28
+    ],
+    "pivotUnity": [
+     0.594,
+     -4.6
+    ],
+    "bytes": 1380,
+    "rgbaSha256": "077b2325aab59818b6a7154456655cc39c5655bbe380a44f228c4b75ef6f81f9"
+   }
+  },
+  "hallFlowers": {
+   "name": "a flower bed someone minds",
+   "trade": "hall",
+   "holds": [
+    "bed",
+    "three kinds of flowers",
+    "watering can",
+    "kneeling pad"
+   ],
+   "footprintMetres": [
+    3.8,
+    1
+   ],
+   "colliderWorld": [
+    [
+     -1.9,
+     0
+    ],
+    [
+     1.9,
+     0.643
+    ]
+   ],
+   "day": {
+    "file": "groups/hallFlowers.png",
+    "w": 115,
+    "h": 34,
+    "pivotPx": [
+     61,
+     29
+    ],
+    "pivotUnity": [
+     0.53,
+     0.147
+    ],
+    "bytes": 15640,
+    "rgbaSha256": "a3c2a9d4212b3453b1fc875de81c41dc86fee25599bc617010ab6fa3a29e3f53"
+   },
+   "snow": {
+    "file": "groups/hallFlowers_snow.png",
+    "w": 106,
+    "h": 29,
+    "pivotPx": [
+     59,
+     29
+    ],
+    "pivotUnity": [
+     0.557,
+     0
+    ],
+    "bytes": 12296,
+    "rgbaSha256": "df18dd8f1ea0bd96470f11a20d0bc8ad678dff425ed565f919f67812718eac32"
+   }
+  },
+  "hallFlowersB": {
+   "name": "the same hand: a second bed, another plan",
+   "trade": "hall",
+   "holds": [
+    "bed",
+    "tall flowers",
+    "trowel",
+    "pot"
+   ],
+   "footprintMetres": [
+    3.4,
+    0.9
+   ],
+   "colliderWorld": [
+    [
+     -1.7,
+     0
+    ],
+    [
+     1.7,
+     0.579
+    ]
+   ],
+   "day": {
+    "file": "groups/hallFlowersB.png",
+    "w": 97,
+    "h": 41,
+    "pivotPx": [
+     47,
+     37
+    ],
+    "pivotUnity": [
+     0.485,
+     0.098
+    ],
+    "bytes": 15908,
+    "rgbaSha256": "a93195dc636cdafa5c03548a9418b79a98d4c06ff382a5e3602d0a0029c9240c"
+   },
+   "snow": {
+    "file": "groups/hallFlowersB_snow.png",
+    "w": 91,
+    "h": 40,
+    "pivotPx": [
+     42,
+     36
+    ],
+    "pivotUnity": [
+     0.462,
+     0.1
+    ],
+    "bytes": 14560,
+    "rgbaSha256": "6b5b2a2babab2acf079de2f9e1c09ca0d8e8caaad2f5d032b37060228e828e1f"
+   }
+  },
+  "hallNotice": {
+   "name": "notice board, mailbox and newspaper box",
+   "trade": "hall",
+   "holds": [
+    "notice board",
+    "mailbox",
+    "newspaper box"
+   ],
+   "footprintMetres": [
+    2.8,
+    0.7
+   ],
+   "colliderWorld": [
+    [
+     -1.4,
+     0
+    ],
+    [
+     1.4,
+     0.45
+    ]
+   ],
+   "day": {
+    "file": "groups/hallNotice.png",
+    "w": 94,
+    "h": 62,
+    "pivotPx": [
+     44,
+     62
+    ],
+    "pivotUnity": [
+     0.468,
+     0
+    ],
+    "bytes": 23312,
+    "rgbaSha256": "cdb8e3c8bcbf6c4eed477879b79bfb0a5ba2964da82793faacfa6d5c7b2cca65"
+   },
+   "snow": {
+    "file": "groups/hallNotice_snow.png",
+    "w": 93,
+    "h": 39,
+    "pivotPx": [
+     44,
+     62
+    ],
+    "pivotUnity": [
+     0.473,
+     -0.59
+    ],
+    "bytes": 14508,
+    "rgbaSha256": "a5c9b650c352a906f60954dcf007a37109fb2220fe1372c00d0e47609414d065"
+   }
+  },
+  "skiffOnTrailer": {
+   "name": "a skiff on her trailer",
+   "trade": "boatGear",
+   "holds": [
+    "trailer",
+    "skiff",
+    "outboard",
+    "fenders",
+    "chock"
+   ],
+   "footprintMetres": [
+    4,
+    1.7
+   ],
+   "colliderWorld": [
+    [
+     -2,
+     0
+    ],
+    [
+     2,
+     1.093
+    ]
+   ],
+   "day": {
+    "file": "groups/skiffOnTrailer.png",
+    "w": 128,
+    "h": 58,
+    "pivotPx": [
+     64,
+     58
+    ],
+    "pivotUnity": [
+     0.5,
+     0
+    ],
+    "bytes": 29696,
+    "rgbaSha256": "693de09b2a5b0b208d6f77205530341a6ef08de56e7c6155917bf416ad9b02d8"
+   },
+   "snow": {
+    "file": "groups/skiffOnTrailer_snow.png",
+    "w": 110,
+    "h": 15,
+    "pivotPx": [
+     64,
+     58
+    ],
+    "pivotUnity": [
+     0.582,
+     -2.867
+    ],
+    "bytes": 6600,
+    "rgbaSha256": "2c026f8102add959c62b00ecbc1a75da082e70433f695b7ff97a693ca91fec7a"
+   }
+  },
+  "outboardStand": {
+   "name": "outboards on a stand",
+   "trade": "boatGear",
+   "holds": [
+    "stand",
+    "two motors",
+    "fuel cans",
+    "propeller"
+   ],
+   "footprintMetres": [
+    2.8,
+    0.9
+   ],
+   "colliderWorld": [
+    [
+     -1.4,
+     0
+    ],
+    [
+     1.4,
+     0.579
+    ]
+   ],
+   "day": {
+    "file": "groups/outboardStand.png",
+    "w": 90,
+    "h": 54,
+    "pivotPx": [
+     42,
+     54
+    ],
+    "pivotUnity": [
+     0.467,
+     0
+    ],
+    "bytes": 19440,
+    "rgbaSha256": "5e5e1a53978864c214e888fc7c4d5f3090401e44dc3d1b26001b4b717e70cb0c"
+   },
+   "snow": {
+    "file": "groups/outboardStand_snow.png",
+    "w": 77,
+    "h": 39,
+    "pivotPx": [
+     32,
+     54
+    ],
+    "pivotUnity": [
+     0.416,
+     -0.385
+    ],
+    "bytes": 12012,
+    "rgbaSha256": "d2ef7faf94520ce628c288807ecf9ba580516df64e8892f2a01927400bf85b3d"
+   }
+  },
+  "mooringGear": {
+   "name": "buoys, chain and an anchor",
+   "trade": "boatGear",
+   "holds": [
+    "three floats",
+    "anchor",
+    "chain",
+    "rope"
+   ],
+   "footprintMetres": [
+    3,
+    1
+   ],
+   "colliderWorld": [
+    [
+     -1.5,
+     0
+    ],
+    [
+     1.5,
+     0.643
+    ]
+   ],
+   "day": {
+    "file": "groups/mooringGear.png",
+    "w": 96,
+    "h": 38,
+    "pivotPx": [
+     48,
+     36
+    ],
+    "pivotUnity": [
+     0.5,
+     0.053
+    ],
+    "bytes": 14592,
+    "rgbaSha256": "08df020d0b6e1f67d8e4cf2b7af9754fb9976eeb41c1f412135a346525ad6572"
+   },
+   "snow": {
+    "file": "groups/mooringGear_snow.png",
+    "w": 90,
+    "h": 18,
+    "pivotPx": [
+     43,
+     29
+    ],
+    "pivotUnity": [
+     0.478,
+     -0.611
+    ],
+    "bytes": 6480,
+    "rgbaSha256": "c501ebc8cd38c7db938b271966d4e516b0620da217f11f5e537384a76ea63123"
+   }
+  },
+  "potPile": {
+   "name": "pots, buoys and warp",
+   "trade": "fishingGear",
+   "holds": [
+    "six pots",
+    "three buoys",
+    "two coils"
+   ],
+   "footprintMetres": [
+    3.8,
+    1.3
+   ],
+   "colliderWorld": [
+    [
+     -1.9,
+     0
+    ],
+    [
+     1.9,
+     0.836
+    ]
+   ],
+   "day": {
+    "file": "groups/potPile.png",
+    "w": 116,
+    "h": 74,
+    "pivotPx": [
+     58,
+     72
+    ],
+    "pivotUnity": [
+     0.5,
+     0.027
+    ],
+    "bytes": 34336,
+    "rgbaSha256": "d9d1b4b0ef198876e6030ca5e482e57bbfa01d740eee3b7c1236eb3fc136eb78"
+   },
+   "snow": {
+    "file": "groups/potPile_snow.png",
+    "w": 115,
+    "h": 65,
+    "pivotPx": [
+     58,
+     72
+    ],
+    "pivotUnity": [
+     0.504,
+     -0.108
+    ],
+    "bytes": 29900,
+    "rgbaSha256": "194b8c1fc1e1815f981552b6e6fb3c02e045da998f0f70017e3841d2a33c77ec"
+   }
+  },
+  "ropeAndHooks": {
+   "name": "rope by the coil, gaffs and tubs",
+   "trade": "fishingGear",
+   "holds": [
+    "rack",
+    "four coils",
+    "gaffs",
+    "bait tubs"
+   ],
+   "footprintMetres": [
+    3.2,
+    1
+   ],
+   "colliderWorld": [
+    [
+     -1.6,
+     0
+    ],
+    [
+     1.6,
+     0.643
+    ]
+   ],
+   "day": {
+    "file": "groups/ropeAndHooks.png",
+    "w": 95,
+    "h": 54,
+    "pivotPx": [
+     48,
+     52
+    ],
+    "pivotUnity": [
+     0.505,
+     0.037
+    ],
+    "bytes": 20520,
+    "rgbaSha256": "0d98430f72dcb0e929aeff75d88ac8d94aec4cdd9904b140ca1c110de6d32b8f"
+   },
+   "snow": {
+    "file": "groups/ropeAndHooks_snow.png",
+    "w": 95,
+    "h": 42,
+    "pivotPx": [
+     48,
+     50
+    ],
+    "pivotUnity": [
+     0.505,
+     -0.19
+    ],
+    "bytes": 15960,
+    "rgbaSha256": "4b5717ee369c9abceb5ad5130fa806c4a5a0075ea141f06c3441c8dc5625831d"
+   }
+  },
+  "dealerFront": {
+   "name": "planters and tyres set out to be seen",
+   "trade": "dealer",
+   "holds": [
+    "two planters",
+    "tyre display",
+    "floor jack"
+   ],
+   "footprintMetres": [
+    3.4,
+    0.9
+   ],
+   "colliderWorld": [
+    [
+     -1.7,
+     0
+    ],
+    [
+     1.7,
+     0.579
+    ]
+   ],
+   "day": {
+    "file": "groups/dealerFront.png",
+    "w": 110,
+    "h": 42,
+    "pivotPx": [
+     56,
+     41
+    ],
+    "pivotUnity": [
+     0.509,
+     0.024
+    ],
+    "bytes": 18480,
+    "rgbaSha256": "106f725262dc75d3aa9a5a663712eed95df6a8e817610903d61422ecb91edff6"
+   },
+   "snow": {
+    "file": "groups/dealerFront_snow.png",
+    "w": 108,
+    "h": 23,
+    "pivotPx": [
+     54,
+     41
+    ],
+    "pivotUnity": [
+     0.5,
+     -0.783
+    ],
+    "bytes": 9936,
+    "rgbaSha256": "c2ce81d6efbe985bfe2c417516e613ef86ba3a33d94d8ff3eb175417da1cd984"
+   }
+  },
+  "truckInPieces": {
+   "name": "a truck in pieces",
+   "trade": "shed",
+   "holds": [
+    "cab on stands",
+    "bonnet",
+    "engine on a stand",
+    "wheels",
+    "tool chest"
+   ],
+   "footprintMetres": [
+    4,
+    1.6
+   ],
+   "colliderWorld": [
+    [
+     -2,
+     0
+    ],
+    [
+     2,
+     1.028
+    ]
+   ],
+   "day": {
+    "file": "groups/truckInPieces.png",
+    "w": 126,
+    "h": 68,
+    "pivotPx": [
+     62,
+     66
+    ],
+    "pivotUnity": [
+     0.492,
+     0.029
+    ],
+    "bytes": 34272,
+    "rgbaSha256": "d04163de65f7b239fe080b02ecd0819aae5cbd318d5699702eea0c1b28cf0b44"
+   },
+   "snow": {
+    "file": "groups/truckInPieces_snow.png",
+    "w": 126,
+    "h": 57,
+    "pivotPx": [
+     62,
+     66
+    ],
+    "pivotUnity": [
+     0.492,
+     -0.158
+    ],
+    "bytes": 28728,
+    "rgbaSha256": "748d48aebe18d17a0b1f29e38a31453e4eff727df7588d00e3969da3095a9d66"
+   }
+  },
+  "drumsAndScrap": {
+   "name": "drums, tyres and a scrap bin",
+   "trade": "shed",
+   "holds": [
+    "three drums",
+    "tyre stack",
+    "scrap bin",
+    "springs"
+   ],
+   "footprintMetres": [
+    3.6,
+    1.2
+   ],
+   "colliderWorld": [
+    [
+     -1.8,
+     0
+    ],
+    [
+     1.8,
+     0.771
+    ]
+   ],
+   "day": {
+    "file": "groups/drumsAndScrap.png",
+    "w": 110,
+    "h": 42,
+    "pivotPx": [
+     54,
+     41
+    ],
+    "pivotUnity": [
+     0.491,
+     0.024
+    ],
+    "bytes": 18480,
+    "rgbaSha256": "59417d74079a39675617e0cc1e5c1d51623df46e8eadd9b40fd85383e5d71f66"
+   },
+   "snow": {
+    "file": "groups/drumsAndScrap_snow.png",
+    "w": 108,
+    "h": 24,
+    "pivotPx": [
+     54,
+     41
+    ],
+    "pivotUnity": [
+     0.5,
+     -0.708
+    ],
+    "bytes": 10368,
+    "rgbaSha256": "0b6c4315d8452bb5c3cd103573b0923d42e0f9da8284709f7a35e5f327947ada"
+   }
+  },
+  "campBoater": {
+   "name": "the paddlers: a canoe on trestles",
+   "trade": "camp",
+   "holds": [
+    "canoe",
+    "trestles",
+    "paddles",
+    "boots",
+    "cooler"
+   ],
+   "footprintMetres": [
+    4,
+    1.5
+   ],
+   "colliderWorld": [
+    [
+     -2,
+     0
+    ],
+    [
+     2,
+     0.964
+    ]
+   ],
+   "day": {
+    "file": "groups/campBoater.png",
+    "w": 119,
+    "h": 39,
+    "pivotPx": [
+     62,
+     38
+    ],
+    "pivotUnity": [
+     0.521,
+     0.026
+    ],
+    "bytes": 18564,
+    "rgbaSha256": "186c72ebce14e215d9cc2fc25f5683301f61af76b40d258ab7fff0f20f14b270"
+   },
+   "snow": {
+    "file": "groups/campBoater_snow.png",
+    "w": 109,
+    "h": 33,
+    "pivotPx": [
+     57,
+     38
+    ],
+    "pivotUnity": [
+     0.523,
+     -0.152
+    ],
+    "bytes": 14388,
+    "rgbaSha256": "c216d58f7f8e47528cb9793ae0646f7038eda3854756937ea77892af1756e52b"
+   }
+  },
+  "campWash": {
+   "name": "the family: a clothes line and small boots",
+   "trade": "camp",
+   "holds": [
+    "line",
+    "five things drying",
+    "basket",
+    "three pairs of boots"
+   ],
+   "footprintMetres": [
+    4,
+    0.8
+   ],
+   "colliderWorld": [
+    [
+     -2,
+     0
+    ],
+    [
+     2,
+     0.514
+    ]
+   ],
+   "day": {
+    "file": "groups/campWash.png",
+    "w": 126,
+    "h": 57,
+    "pivotPx": [
+     63,
+     56
+    ],
+    "pivotUnity": [
+     0.5,
+     0.018
+    ],
+    "bytes": 28728,
+    "rgbaSha256": "04f565b0c4753ee5e6353270fa6324dddbd7279f392166983ad8c8f91d29a55a"
+   },
+   "snow": {
+    "file": "groups/campWash_snow.png",
+    "w": 126,
+    "h": 49,
+    "pivotPx": [
+     63,
+     56
+    ],
+    "pivotUnity": [
+     0.5,
+     -0.143
+    ],
+    "bytes": 24696,
+    "rgbaSha256": "a6934a1a65d04923ec03f0327288f5c5c1e2b1ccc2bcc3b100e500566c0974d0"
+   },
+   "note": "the line comes in for the winter: do not place it with the snow"
+  },
+  "campTable": {
+   "name": "the old couple: a laid table and geraniums",
+   "trade": "camp",
+   "holds": [
+    "table",
+    "two chairs",
+    "pots",
+    "lantern"
+   ],
+   "footprintMetres": [
+    3,
+    1.2
+   ],
+   "colliderWorld": [
+    [
+     -1.5,
+     0
+    ],
+    [
+     1.5,
+     0.771
+    ]
+   ],
+   "day": {
+    "file": "groups/campTable.png",
+    "w": 92,
+    "h": 45,
+    "pivotPx": [
+     46,
+     44
+    ],
+    "pivotUnity": [
+     0.5,
+     0.022
+    ],
+    "bytes": 16560,
+    "rgbaSha256": "e5095e66e2eab2b8bdf8666dbcbda702e70fdd06b5311fae23829b6ba49fab6c"
+   },
+   "snow": {
+    "file": "groups/campTable_snow.png",
+    "w": 92,
+    "h": 21,
+    "pivotPx": [
+     46,
+     35
+    ],
+    "pivotUnity": [
+     0.5,
+     -0.667
+    ],
+    "bytes": 7728,
+    "rgbaSha256": "8b927e30353a386a1d0cdff12d188ce94143dd76ac7d001473aa29192a1c47aa"
+   },
+   "night": {
+    "file": "groups/campTable_night.png",
+    "w": 7,
+    "h": 8,
+    "pivotPx": [
+     4,
+     41
+    ],
+    "pivotUnity": [
+     0.571,
+     -4.125
+    ],
+    "bytes": 224,
+    "rgbaSha256": "1de06d378a5ea47b99e7130643f7d3a5c8c3a62098dfe6950ccec8b2cf136685"
+   }
+  },
+  "campAnglers": {
+   "name": "the anglers: rods, a tub and a fire box",
+   "trade": "camp",
+   "holds": [
+    "rod rack",
+    "four rods",
+    "tub",
+    "stove"
+   ],
+   "footprintMetres": [
+    2.8,
+    0.9
+   ],
+   "colliderWorld": [
+    [
+     -1.4,
+     0
+    ],
+    [
+     1.4,
+     0.579
+    ]
+   ],
+   "day": {
+    "file": "groups/campAnglers.png",
+    "w": 86,
+    "h": 59,
+    "pivotPx": [
+     40,
+     58
+    ],
+    "pivotUnity": [
+     0.465,
+     0.017
+    ],
+    "bytes": 20296,
+    "rgbaSha256": "82fd2d0de11d8f1a4904e9e62666fc7532bcdda26bf8c532fdc6f63c553dd9e7"
+   },
+   "snow": {
+    "file": "groups/campAnglers_snow.png",
+    "w": 86,
+    "h": 17,
+    "pivotPx": [
+     40,
+     32
+    ],
+    "pivotUnity": [
+     0.465,
+     -0.882
+    ],
+    "bytes": 5848,
+    "rgbaSha256": "8e3b6826d60828bf70c86b1e677089b6994097dc03938d8160a8f9373c84bbc3"
+   },
+   "night": {
+    "file": "groups/campAnglers_night.png",
+    "w": 8,
+    "h": 5,
+    "pivotPx": [
+     -35,
+     10
+    ],
+    "pivotUnity": [
+     -4.375,
+     -1
+    ],
+    "bytes": 160,
+    "rgbaSha256": "01e4941296f975fa52a50626af9c74afdbc1e56fbd298cac0be6e75a1dee91f0"
+   }
+  }
+ },
+ "ground": {
+  "slabP": {
+   "name": "concrete bay, clean",
+   "lay": 0,
+   "coversMapM": [
+    4,
+    2.25
+   ],
+   "blocks": false,
+   "file": "ground/slabP.png",
+   "w": 128,
+   "h": 72,
+   "pivotPx": [
+    64,
+    36
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 36864,
+   "rgbaSha256": "2753aaf833ee74f42a8fef50d815da596119f9768ef80ba285dac0a730e392cd"
+  },
+  "slabA": {
+   "name": "concrete bay, weathered",
+   "lay": 0,
+   "coversMapM": [
+    4,
+    2.25
+   ],
+   "blocks": false,
+   "file": "ground/slabA.png",
+   "w": 128,
+   "h": 72,
+   "pivotPx": [
+    64,
+    36
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 36864,
+   "rgbaSha256": "9d69f7c4a4748f83c21eddc819f8d575a90ce45fe5255a0aff97980b2e8148c3"
+  },
+  "slabB": {
+   "name": "concrete bay, cracked corner",
+   "lay": 0,
+   "coversMapM": [
+    4,
+    2.25
+   ],
+   "blocks": false,
+   "file": "ground/slabB.png",
+   "w": 128,
+   "h": 72,
+   "pivotPx": [
+    64,
+    36
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 36864,
+   "rgbaSha256": "c9a09c13f9f062f41588ad68bfb54dbcf20fc2ddef21d1c2651bb6b4eff3c9c1"
+  },
+  "slabC": {
+   "name": "concrete bay, a square cut out and refilled",
+   "lay": 0,
+   "coversMapM": [
+    4,
+    2.25
+   ],
+   "blocks": false,
+   "file": "ground/slabC.png",
+   "w": 128,
+   "h": 72,
+   "pivotPx": [
+    64,
+    36
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 36864,
+   "rgbaSha256": "b705dd3e4dcaa50965635e4d969bbf5d477cb7543f2d06bba309ce4d65b79ae9"
+  },
+  "asphaltA": {
+   "name": "asphalt, plain",
+   "lay": 0,
+   "coversMapM": [
+    8,
+    4.5
+   ],
+   "blocks": false,
+   "file": "ground/asphaltA.png",
+   "w": 256,
+   "h": 144,
+   "pivotPx": [
+    128,
+    72
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 147456,
+   "rgbaSha256": "711fc287a988bfd51e8bd70b683536c62b6722a8968e235ed9895d7af96ab0e8"
+  },
+  "asphaltC": {
+   "name": "asphalt, plain, a second one",
+   "lay": 0,
+   "coversMapM": [
+    8,
+    4.5
+   ],
+   "blocks": false,
+   "file": "ground/asphaltC.png",
+   "w": 256,
+   "h": 144,
+   "pivotPx": [
+    128,
+    72
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 147456,
+   "rgbaSha256": "59a338d243e7e70901c4283e1bc0ffe85d06ff61f32438144dbf839f55f1a5be"
+  },
+  "asphaltD": {
+   "name": "asphalt, plain, a third one",
+   "lay": 0,
+   "coversMapM": [
+    8,
+    4.5
+   ],
+   "blocks": false,
+   "file": "ground/asphaltD.png",
+   "w": 256,
+   "h": 144,
+   "pivotPx": [
+    128,
+    72
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 147456,
+   "rgbaSha256": "e558d22b395d5a744a95a4023b01bf6e4c1bc4d1e642139be55c7e76de84e6ad"
+  },
+  "asphaltB": {
+   "name": "asphalt with two patches and a sealed crack",
+   "lay": 0,
+   "coversMapM": [
+    8,
+    4.5
+   ],
+   "blocks": false,
+   "file": "ground/asphaltB.png",
+   "w": 256,
+   "h": 144,
+   "pivotPx": [
+    128,
+    72
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 147456,
+   "rgbaSha256": "51c587fedf90e0c84999e6f438abc2224b8b9b6ba4526271e1f7a457cad13b7e"
+  },
+  "gravelA": {
+   "name": "packed gravel",
+   "lay": 0,
+   "coversMapM": [
+    8,
+    4.5
+   ],
+   "blocks": false,
+   "file": "ground/gravelA.png",
+   "w": 256,
+   "h": 144,
+   "pivotPx": [
+    128,
+    72
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 147456,
+   "rgbaSha256": "3eedc388ce4640c20e4201503c4c9b553abc763ff42fd9b580d0fdc5e0ca6087"
+  },
+  "asphaltEdgeN": {
+   "name": "asphalt breaking up to the north",
+   "lay": 0,
+   "coversMapM": [
+    8,
+    0.5625
+   ],
+   "blocks": false,
+   "file": "ground/asphaltEdgeN.png",
+   "w": 256,
+   "h": 18,
+   "pivotPx": [
+    128,
+    9
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 18432,
+   "rgbaSha256": "1b1c09ca7fea745bb8837687bf3fa62357f5a0cf3a903cb881bb584d80d7a23d"
+  },
+  "asphaltEdgeS": {
+   "name": "asphalt breaking up to the south",
+   "lay": 0,
+   "coversMapM": [
+    8,
+    0.5625
+   ],
+   "blocks": false,
+   "file": "ground/asphaltEdgeS.png",
+   "w": 256,
+   "h": 18,
+   "pivotPx": [
+    128,
+    9
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 18432,
+   "rgbaSha256": "0956e49599cea305691c0b9cbefbdc4fb7886bafd3d8405d8a2e7ba6ffcb55cd"
+  },
+  "asphaltEdgeW": {
+   "name": "asphalt breaking up to the west",
+   "lay": 0,
+   "coversMapM": [
+    0.8125,
+    4.5
+   ],
+   "blocks": false,
+   "file": "ground/asphaltEdgeW.png",
+   "w": 26,
+   "h": 144,
+   "pivotPx": [
+    13,
+    72
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 14976,
+   "rgbaSha256": "fcf9bef95e8950e9c45ca0f6666b0b6dd8fb98487fed31bc7ce344eb369e0c13"
+  },
+  "asphaltEdgeE": {
+   "name": "asphalt breaking up to the east",
+   "lay": 0,
+   "coversMapM": [
+    0.8125,
+    4.5
+   ],
+   "blocks": false,
+   "file": "ground/asphaltEdgeE.png",
+   "w": 26,
+   "h": 144,
+   "pivotPx": [
+    13,
+    72
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 14976,
+   "rgbaSha256": "9020ffef12c19a6930769ab0ae1cbede47ca3b8a1cafb99492b145fd25e7696b"
+  },
+  "gravelEdgeN": {
+   "name": "gravel breaking up to the north",
+   "lay": 0,
+   "coversMapM": [
+    8,
+    0.5625
+   ],
+   "blocks": false,
+   "file": "ground/gravelEdgeN.png",
+   "w": 256,
+   "h": 18,
+   "pivotPx": [
+    128,
+    9
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 18432,
+   "rgbaSha256": "39935972fd8bdd24ff09ae2893e4f3ed49ed9cac84356a22c79bd0d8e9419b8f"
+  },
+  "gravelEdgeS": {
+   "name": "gravel breaking up to the south",
+   "lay": 0,
+   "coversMapM": [
+    8,
+    0.5625
+   ],
+   "blocks": false,
+   "file": "ground/gravelEdgeS.png",
+   "w": 256,
+   "h": 18,
+   "pivotPx": [
+    128,
+    9
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 18432,
+   "rgbaSha256": "2e7082f1949c8444d11d795d5c06d232823b6974e75972e98cb3c8551f1b1b99"
+  },
+  "gravelEdgeW": {
+   "name": "gravel breaking up to the west",
+   "lay": 0,
+   "coversMapM": [
+    0.8125,
+    4.5
+   ],
+   "blocks": false,
+   "file": "ground/gravelEdgeW.png",
+   "w": 26,
+   "h": 144,
+   "pivotPx": [
+    13,
+    72
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 14976,
+   "rgbaSha256": "8c5a43a5586db054641ea5b3b9f7412da4e13629e65d9ad2aa2627594e4f67be"
+  },
+  "gravelEdgeE": {
+   "name": "gravel breaking up to the east",
+   "lay": 0,
+   "coversMapM": [
+    0.8125,
+    4.5
+   ],
+   "blocks": false,
+   "file": "ground/gravelEdgeE.png",
+   "w": 26,
+   "h": 144,
+   "pivotPx": [
+    13,
+    72
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 14976,
+   "rgbaSha256": "372dd28b3948888b10693a854fae67483a20b55fad081e6c374e2f4ff553a7e9"
+  },
+  "gravelApron": {
+   "name": "gravel that thins out into the grass",
+   "lay": 0,
+   "coversMapM": [
+    8,
+    3.5
+   ],
+   "blocks": false,
+   "file": "ground/gravelApron.png",
+   "w": 256,
+   "h": 112,
+   "pivotPx": [
+    128,
+    56
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 114688,
+   "rgbaSha256": "fbaecdb8bdb62b8b0557a049e0c216019ca85366eb33e78ca2ef7f2d2092a462"
+  },
+  "earthTrack": {
+   "name": "a way worn by feet, 4 m of it",
+   "lay": 0,
+   "coversMapM": [
+    4,
+    0.8125
+   ],
+   "blocks": false,
+   "file": "ground/earthTrack.png",
+   "w": 128,
+   "h": 26,
+   "pivotPx": [
+    64,
+    13
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 13312,
+   "rgbaSha256": "731b2c438dda025d3aa489d5f88e94762a57572098a9f880d1394dce9890fe1a"
+  },
+  "flagWalk": {
+   "name": "a walk of cast flags running north",
+   "lay": 0,
+   "coversMapM": [
+    1.8125,
+    2.25
+   ],
+   "blocks": false,
+   "file": "ground/flagWalk.png",
+   "w": 58,
+   "h": 72,
+   "pivotPx": [
+    29,
+    36
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 16704,
+   "rgbaSha256": "c39c3bdd8d58b2c00a28088260daaac0413eb3222e544b80e4830a39749f841e"
+  },
+  "pathFlags": {
+   "name": "a walk of cast flags running east, 2.4 m",
+   "lay": 0,
+   "coversMapM": [
+    2.40625,
+    1.1875
+   ],
+   "blocks": false,
+   "file": "ground/pathFlags.png",
+   "w": 77,
+   "h": 38,
+   "pivotPx": [
+    38.5,
+    19
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 11704,
+   "rgbaSha256": "6c4782af55730dd95e51e338241eaf88aa7c3d3ab648a81f8d300f634d85058f"
+  },
+  "wetConcrete": {
+   "name": "concrete kept wet by the hose",
+   "lay": 2,
+   "coversMapM": [
+    7,
+    3
+   ],
+   "blocks": false,
+   "file": "ground/wetConcrete.png",
+   "w": 224,
+   "h": 96,
+   "pivotPx": [
+    112,
+    48
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 86016,
+   "rgbaSha256": "fc86d165148f3f8ece0ac53694d72688d692c91bf26360ba27fc930a90b6d091"
+  },
+  "kerb": {
+   "name": "kerb, 4 m, its face to the south",
+   "lay": 1,
+   "coversMapM": [
+    4,
+    0.375
+   ],
+   "blocks": false,
+   "file": "ground/kerb.png",
+   "w": 128,
+   "h": 12,
+   "pivotPx": [
+    64,
+    6
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 6144,
+   "rgbaSha256": "9e7173a8c4086ed2fd1895f4fadf318dd21af9af149585224bd084d8adbfd866"
+  },
+  "kerbRed": {
+   "name": "kerb, painted: no stopping",
+   "lay": 1,
+   "coversMapM": [
+    4,
+    0.375
+   ],
+   "blocks": false,
+   "file": "ground/kerbRed.png",
+   "w": 128,
+   "h": 12,
+   "pivotPx": [
+    64,
+    6
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 6144,
+   "rgbaSha256": "6a22c32cde0e4e2df90fefff8695b9df03f8044c0a7247bc8d421eeca3852b2f"
+  },
+  "kerbRamp": {
+   "name": "kerb dropped for wheels",
+   "lay": 1,
+   "coversMapM": [
+    4,
+    0.8125
+   ],
+   "blocks": false,
+   "file": "ground/kerbRamp.png",
+   "w": 128,
+   "h": 26,
+   "pivotPx": [
+    64,
+    13
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 13312,
+   "rgbaSha256": "a61fd4342c1d249f1a89015793f1b1546fe69aab837797fad5ec047f43395772"
+  },
+  "kerbSide": {
+   "name": "kerb running north, 2.25 m of the map",
+   "lay": 1,
+   "coversMapM": [
+    0.25,
+    2.25
+   ],
+   "blocks": false,
+   "file": "ground/kerbSide.png",
+   "w": 8,
+   "h": 72,
+   "pivotPx": [
+    4,
+    36
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 2304,
+   "rgbaSha256": "b6beb8eeee8ae3827c18ca03fde3c4e086ac4938f3d29a6b569090f42fe043cf"
+  },
+  "trenchDrain": {
+   "name": "slot drain, 4 m",
+   "lay": 1,
+   "coversMapM": [
+    4,
+    0.28125
+   ],
+   "blocks": false,
+   "file": "ground/trenchDrain.png",
+   "w": 128,
+   "h": 9,
+   "pivotPx": [
+    64,
+    4.5
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 4608,
+   "rgbaSha256": "5c9523ededda9f0305166d1136e150f2216c34ebe6dff71bcc1036368ee3e69b"
+  },
+  "drain": {
+   "name": "square drain in its wet hollow",
+   "lay": 1,
+   "coversMapM": [
+    2,
+    1.3125
+   ],
+   "blocks": false,
+   "file": "ground/drain.png",
+   "w": 64,
+   "h": 42,
+   "pivotPx": [
+    32,
+    21
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 10752,
+   "rgbaSha256": "9fdebbb2dd08f8f3910998d65fecb80a0e303737e81423d494fbcdff33de3501"
+  },
+  "manhole": {
+   "name": "cast cover",
+   "lay": 1,
+   "coversMapM": [
+    1.0625,
+    0.75
+   ],
+   "blocks": false,
+   "file": "ground/manhole.png",
+   "w": 34,
+   "h": 24,
+   "pivotPx": [
+    17,
+    12
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 3264,
+   "rgbaSha256": "f021bf1b5c055c4babbeffad0aa258b70d52dd9a600fcc5f5b1373e134830df5"
+  },
+  "baysPaint": {
+   "name": "four parking bays, paint only",
+   "lay": 1,
+   "coversMapM": [
+    10.625,
+    3.25
+   ],
+   "blocks": false,
+   "file": "ground/baysPaint.png",
+   "w": 340,
+   "h": 104,
+   "pivotPx": [
+    170,
+    52
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 141440,
+   "rgbaSha256": "b3a33274cc9094e159f73371402e887921d14e508bc1108a02cb05dafcda96f7"
+  },
+  "hatchPaint": {
+   "name": "keep-clear box, yellow",
+   "lay": 1,
+   "coversMapM": [
+    6,
+    2.25
+   ],
+   "blocks": false,
+   "file": "ground/hatchPaint.png",
+   "w": 192,
+   "h": 72,
+   "pivotPx": [
+    96,
+    36
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 55296,
+   "rgbaSha256": "5e840c227934865a685ebd06a89df076dfb5978e46e32cf1e0772304e1bb5a23"
+  },
+  "edgePaint": {
+   "name": "painted edge line, 8 m",
+   "lay": 1,
+   "coversMapM": [
+    8,
+    0.125
+   ],
+   "blocks": false,
+   "file": "ground/edgePaint.png",
+   "w": 256,
+   "h": 4,
+   "pivotPx": [
+    128,
+    2
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 4096,
+   "rgbaSha256": "e0fcddb5da9b58c57a5ae49b4f6000618462ad2b111e285577a89502fee9db3e"
+  },
+  "arrowPaint": {
+   "name": "the way in",
+   "lay": 1,
+   "coversMapM": [
+    1.25,
+    2.625
+   ],
+   "blocks": false,
+   "file": "ground/arrowPaint.png",
+   "w": 40,
+   "h": 84,
+   "pivotPx": [
+    20,
+    42
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 13440,
+   "rgbaSha256": "c38d3241272a866f15cac66eb351283edc3a14bc092f853037d64392d16a2f97"
+  },
+  "forkliftBay": {
+   "name": "the fork truck’s bay: red box, charger mark",
+   "lay": 1,
+   "coversMapM": [
+    4,
+    3.125
+   ],
+   "blocks": false,
+   "file": "ground/forkliftBay.png",
+   "w": 128,
+   "h": 100,
+   "pivotPx": [
+    64,
+    50
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 51200,
+   "rgbaSha256": "f1925e0f70285c74bb3cc226e9bd27e7818ffa29e2753b492d57e0dc846a2c73"
+  },
+  "oilA": {
+   "name": "oil at a pump",
+   "lay": 2,
+   "coversMapM": [
+    2.625,
+    1.375
+   ],
+   "blocks": false,
+   "file": "ground/oilA.png",
+   "w": 84,
+   "h": 44,
+   "pivotPx": [
+    42,
+    22
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 14784,
+   "rgbaSha256": "c867f1b407e985eb316ed130c974de28384db5ceda1b8d9dbec23777b639aea6"
+  },
+  "oilB": {
+   "name": "a drip, long since",
+   "lay": 2,
+   "coversMapM": [
+    1.4375,
+    0.8125
+   ],
+   "blocks": false,
+   "file": "ground/oilB.png",
+   "w": 46,
+   "h": 26,
+   "pivotPx": [
+    23,
+    13
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 4784,
+   "rgbaSha256": "f7333be7fdce0d0960f803ec3d23c8e6010f10a78a0feab070ddc3edbb9656cb"
+  },
+  "tyresTurn": {
+   "name": "tyre wear, a turn",
+   "lay": 2,
+   "coversMapM": [
+    6.25,
+    3.75
+   ],
+   "blocks": false,
+   "file": "ground/tyresTurn.png",
+   "w": 200,
+   "h": 120,
+   "pivotPx": [
+    100,
+    60
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 96000,
+   "rgbaSha256": "7a98694c26121caea6269452a532e4daf0320af456e30379b6f9f188a9fed224"
+  },
+  "tyresStraight": {
+   "name": "tyre wear, straight up the yard",
+   "lay": 2,
+   "coversMapM": [
+    2,
+    4.5
+   ],
+   "blocks": false,
+   "file": "ground/tyresStraight.png",
+   "w": 64,
+   "h": 144,
+   "pivotPx": [
+    32,
+    72
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 36864,
+   "rgbaSha256": "5e8d09b5c549f3856395c5dc1859fff79c714e2f45f7fde0b8806f1f82b70b29"
+  },
+  "puddleA": {
+   "name": "standing water",
+   "lay": 2,
+   "coversMapM": [
+    3.75,
+    1.5625
+   ],
+   "blocks": false,
+   "file": "ground/puddleA.png",
+   "w": 120,
+   "h": 50,
+   "pivotPx": [
+    60,
+    25
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 24000,
+   "rgbaSha256": "0356a26ec8ded9941a40843e2f540c7d6384b844007bef59ef5ed8295953d483"
+  },
+  "puddleB": {
+   "name": "standing water, small",
+   "lay": 2,
+   "coversMapM": [
+    1.875,
+    0.875
+   ],
+   "blocks": false,
+   "file": "ground/puddleB.png",
+   "w": 60,
+   "h": 28,
+   "pivotPx": [
+    30,
+    14
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 6720,
+   "rgbaSha256": "19490cd279af4b61e2e75bd833b2b100e8557b820e0ecb00915797894d61c194"
+  },
+  "wetPrints": {
+   "name": "wet footprints on a pool deck",
+   "lay": 2,
+   "coversMapM": [
+    3,
+    1.25
+   ],
+   "blocks": false,
+   "file": "ground/wetPrints.png",
+   "w": 96,
+   "h": 40,
+   "pivotPx": [
+    48,
+    20
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 15360,
+   "rgbaSha256": "1323ca0feb57e69eec4434fb3571786449c94c9e3a83313d10e01160845cc620"
+  },
+  "ploughHeapL": {
+   "name": "ploughed heap, 6 m",
+   "lay": 3,
+   "coversMapM": [
+    6,
+    1.25
+   ],
+   "blocks": true,
+   "footprintMetres": [
+    5.6,
+    1.4
+   ],
+   "file": "ground/ploughHeapL.png",
+   "w": 192,
+   "h": 40,
+   "pivotPx": [
+    96,
+    36
+   ],
+   "pivotUnity": [
+    0.5,
+    0.1
+   ],
+   "bytes": 30720,
+   "rgbaSha256": "7443dc6267f63db9442272964e6902e09fd444d2b18f1b7999362dae43fc9901"
+  },
+  "ploughHeapS": {
+   "name": "ploughed heap, 2.5 m",
+   "lay": 3,
+   "coversMapM": [
+    2.5,
+    0.875
+   ],
+   "blocks": true,
+   "footprintMetres": [
+    2.2,
+    0.9
+   ],
+   "file": "ground/ploughHeapS.png",
+   "w": 80,
+   "h": 28,
+   "pivotPx": [
+    40,
+    24
+   ],
+   "pivotUnity": [
+    0.5,
+    0.143
+   ],
+   "bytes": 8960,
+   "rgbaSha256": "67722eab561b555edf40c35bb73151308e6dedd260fbd3d043efb9d53416c560"
+  },
+  "shovelledPath": {
+   "name": "a shovelled way running north: banks each side, the path itself clear",
+   "lay": 3,
+   "coversMapM": [
+    2.375,
+    2.25
+   ],
+   "blocks": false,
+   "file": "ground/shovelledPath.png",
+   "w": 76,
+   "h": 72,
+   "pivotPx": [
+    38,
+    36
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 21888,
+   "rgbaSha256": "1790107588995ebb866737b4db53576139da17cf42a95eeb01990fe2a0efd782"
+  },
+  "snowTracks": {
+   "name": "tyre tracks pressed in snow",
+   "lay": 3,
+   "coversMapM": [
+    2.625,
+    4.5
+   ],
+   "blocks": false,
+   "file": "ground/snowTracks.png",
+   "w": 84,
+   "h": 144,
+   "pivotPx": [
+    42,
+    72
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 48384,
+   "rgbaSha256": "81dc0e676efac95090654d3c77bc2c2f72ffc91eae0d701bdc1819ed618deefd"
+  },
+  "snowEdgeN": {
+   "name": "ploughed snow, thinning to the north",
+   "lay": 3,
+   "coversMapM": [
+    8,
+    1.3125
+   ],
+   "blocks": false,
+   "file": "ground/snowEdgeN.png",
+   "w": 256,
+   "h": 42,
+   "pivotPx": [
+    128,
+    21
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 43008,
+   "rgbaSha256": "6a0cd7df72cf85e8238944cecaf0fa7476cd1e060f72fde21b0a51a9ed7ae1b1"
+  },
+  "snowEdgeS": {
+   "name": "ploughed snow, thinning to the south",
+   "lay": 3,
+   "coversMapM": [
+    8,
+    1.3125
+   ],
+   "blocks": false,
+   "file": "ground/snowEdgeS.png",
+   "w": 256,
+   "h": 42,
+   "pivotPx": [
+    128,
+    21
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 43008,
+   "rgbaSha256": "bb3b64f0d5d1de03afe1e3468e58bfc43bde713c5e70421a55396c9d1e3ec9b2"
+  },
+  "snowEdgeW": {
+   "name": "ploughed snow, thinning to the west",
+   "lay": 3,
+   "coversMapM": [
+    1.75,
+    4.5
+   ],
+   "blocks": false,
+   "file": "ground/snowEdgeW.png",
+   "w": 56,
+   "h": 144,
+   "pivotPx": [
+    28,
+    72
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 32256,
+   "rgbaSha256": "5788668769925821591c0e46a922a2080489b7c66ebde666817395e044e6dddb"
+  },
+  "snowEdgeE": {
+   "name": "ploughed snow, thinning to the east",
+   "lay": 3,
+   "coversMapM": [
+    1.75,
+    4.5
+   ],
+   "blocks": false,
+   "file": "ground/snowEdgeE.png",
+   "w": 56,
+   "h": 144,
+   "pivotPx": [
+    28,
+    72
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 32256,
+   "rgbaSha256": "b2d9a3f39c9e2fa28476ab3599b4e9b818143ca77393d55312a3164b7ff73ffb"
+  },
+  "snowPatchA": {
+   "name": "snow the plough went round, 5 m",
+   "lay": 3,
+   "coversMapM": [
+    5,
+    2.3125
+   ],
+   "blocks": false,
+   "file": "ground/snowPatchA.png",
+   "w": 160,
+   "h": 74,
+   "pivotPx": [
+    80,
+    37
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 47360,
+   "rgbaSha256": "55a36e1e66a8239541bff316c7c91159f2ed68c083ec36232bbab4d015e0ac8b"
+  },
+  "snowPatchB": {
+   "name": "snow the plough went round, 3 m",
+   "lay": 3,
+   "coversMapM": [
+    3,
+    1.4375
+   ],
+   "blocks": false,
+   "file": "ground/snowPatchB.png",
+   "w": 96,
+   "h": 46,
+   "pivotPx": [
+    48,
+    23
+   ],
+   "pivotUnity": [
+    0.5,
+    0.5
+   ],
+   "bytes": 17664,
+   "rgbaSha256": "cf30b33d27951fd848b283c2ac8b932f84947f3ce80c9b543bf0caa710b16fd5"
+  }
+ },
+ "plans": {
+  "station": {
+   "skipWherePaved": [
+    "asphaltA",
+    "asphaltB",
+    "asphaltC",
+    "asphaltD",
+    "slabP",
+    "slabA",
+    "slabB",
+    "slabC",
+    "asphaltEdgeW",
+    "asphaltEdgeE",
+    "baysPaint"
+   ],
+   "name": "Creek Service",
+   "buildings": [
+    [
+     "creekStore",
+     -155,
+     139
+    ],
+    [
+     "creekCanopy",
+     -154,
+     111
+    ],
+    [
+     "creekPylon",
+     -168.8,
+     98.6
+    ]
+   ],
+   "roads": [
+    {
+     "y": 92,
+     "half": 2.9
+    },
+    {
+     "x": -177.4,
+     "half": 2.9
+    }
+   ],
+   "ground": [
+    [
+     "asphaltD",
+     -166,
+     97.65
+    ],
+    [
+     "asphaltC",
+     -158,
+     97.65
+    ],
+    [
+     "asphaltD",
+     -150,
+     97.65
+    ],
+    [
+     "asphaltA",
+     -142,
+     97.65
+    ],
+    [
+     "asphaltA",
+     -166,
+     102.15
+    ],
+    [
+     "asphaltD",
+     -158,
+     102.15
+    ],
+    [
+     "asphaltD",
+     -150,
+     102.15
+    ],
+    [
+     "asphaltC",
+     -142,
+     102.15
+    ],
+    [
+     "asphaltC",
+     -166,
+     106.65
+    ],
+    [
+     "asphaltB",
+     -158,
+     106.65
+    ],
+    [
+     "asphaltA",
+     -150,
+     106.65
+    ],
+    [
+     "asphaltD",
+     -142,
+     106.65
+    ],
+    [
+     "asphaltD",
+     -166,
+     111.15
+    ],
+    [
+     "asphaltD",
+     -158,
+     111.15
+    ],
+    [
+     "asphaltC",
+     -150,
+     111.15
+    ],
+    [
+     "asphaltD",
+     -142,
+     111.15
+    ],
+    [
+     "asphaltD",
+     -166,
+     115.65
+    ],
+    [
+     "asphaltA",
+     -158,
+     115.65
+    ],
+    [
+     "asphaltD",
+     -150,
+     115.65
+    ],
+    [
+     "asphaltD",
+     -142,
+     115.65
+    ],
+    [
+     "asphaltD",
+     -166,
+     120.15
+    ],
+    [
+     "asphaltC",
+     -158,
+     120.15
+    ],
+    [
+     "asphaltD",
+     -150,
+     120.15
+    ],
+    [
+     "asphaltA",
+     -142,
+     120.15
+    ],
+    [
+     "asphaltA",
+     -166,
+     124.65
+    ],
+    [
+     "asphaltD",
+     -158,
+     124.65
+    ],
+    [
+     "asphaltD",
+     -150,
+     124.65
+    ],
+    [
+     "asphaltC",
+     -142,
+     124.65
+    ],
+    [
+     "asphaltB",
+     -166,
+     129.15
+    ],
+    [
+     "asphaltD",
+     -158,
+     129.15
+    ],
+    [
+     "asphaltA",
+     -150,
+     129.15
+    ],
+    [
+     "asphaltD",
+     -142,
+     129.15
+    ],
+    [
+     "slabP",
+     -166,
+     101.425
+    ],
+    [
+     "slabP",
+     -162,
+     101.425
+    ],
+    [
+     "slabP",
+     -158,
+     101.425
+    ],
+    [
+     "slabP",
+     -154,
+     101.425
+    ],
+    [
+     "slabC",
+     -150,
+     101.425
+    ],
+    [
+     "slabP",
+     -146,
+     101.425
+    ],
+    [
+     "slabP",
+     -142,
+     101.425
+    ],
+    [
+     "slabP",
+     -166,
+     103.675
+    ],
+    [
+     "slabP",
+     -162,
+     103.675
+    ],
+    [
+     "slabP",
+     -158,
+     103.675
+    ],
+    [
+     "slabP",
+     -154,
+     103.675
+    ],
+    [
+     "slabP",
+     -150,
+     103.675
+    ],
+    [
+     "slabA",
+     -146,
+     103.675
+    ],
+    [
+     "slabP",
+     -142,
+     103.675
+    ],
+    [
+     "slabP",
+     -166,
+     105.925
+    ],
+    [
+     "slabP",
+     -162,
+     105.925
+    ],
+    [
+     "slabP",
+     -158,
+     105.925
+    ],
+    [
+     "slabP",
+     -154,
+     105.925
+    ],
+    [
+     "slabP",
+     -150,
+     105.925
+    ],
+    [
+     "slabP",
+     -146,
+     105.925
+    ],
+    [
+     "slabB",
+     -142,
+     105.925
+    ],
+    [
+     "slabP",
+     -166,
+     108.175
+    ],
+    [
+     "slabP",
+     -162,
+     108.175
+    ],
+    [
+     "slabA",
+     -158,
+     108.175
+    ],
+    [
+     "slabP",
+     -154,
+     108.175
+    ],
+    [
+     "slabP",
+     -150,
+     108.175
+    ],
+    [
+     "slabP",
+     -146,
+     108.175
+    ],
+    [
+     "slabP",
+     -142,
+     108.175
+    ],
+    [
+     "slabP",
+     -166,
+     110.425
+    ],
+    [
+     "slabP",
+     -162,
+     110.425
+    ],
+    [
+     "slabP",
+     -158,
+     110.425
+    ],
+    [
+     "slabP",
+     -154,
+     110.425
+    ],
+    [
+     "slabP",
+     -150,
+     110.425
+    ],
+    [
+     "slabA",
+     -146,
+     110.425
+    ],
+    [
+     "slabP",
+     -142,
+     110.425
+    ],
+    [
+     "slabP",
+     -166,
+     112.675
+    ],
+    [
+     "slabP",
+     -162,
+     112.675
+    ],
+    [
+     "slabP",
+     -158,
+     112.675
+    ],
+    [
+     "slabC",
+     -154,
+     112.675
+    ],
+    [
+     "slabP",
+     -150,
+     112.675
+    ],
+    [
+     "slabP",
+     -146,
+     112.675
+    ],
+    [
+     "slabP",
+     -142,
+     112.675
+    ],
+    [
+     "slabP",
+     -166,
+     114.925
+    ],
+    [
+     "slabP",
+     -162,
+     114.925
+    ],
+    [
+     "slabP",
+     -158,
+     114.925
+    ],
+    [
+     "slabP",
+     -154,
+     114.925
+    ],
+    [
+     "slabP",
+     -150,
+     114.925
+    ],
+    [
+     "slabP",
+     -146,
+     114.925
+    ],
+    [
+     "slabP",
+     -142,
+     114.925
+    ],
+    [
+     "slabP",
+     -166,
+     117.175
+    ],
+    [
+     "slabP",
+     -162,
+     117.175
+    ],
+    [
+     "slabP",
+     -158,
+     117.175
+    ],
+    [
+     "slabP",
+     -154,
+     117.175
+    ],
+    [
+     "slabP",
+     -150,
+     117.175
+    ],
+    [
+     "slabP",
+     -146,
+     117.175
+    ],
+    [
+     "slabP",
+     -142,
+     117.175
+    ],
+    [
+     "slabP",
+     -168,
+     132.325
+    ],
+    [
+     "slabA",
+     -164,
+     132.325
+    ],
+    [
+     "slabP",
+     -160,
+     132.325
+    ],
+    [
+     "slabP",
+     -156,
+     132.325
+    ],
+    [
+     "slabP",
+     -152,
+     132.325
+    ],
+    [
+     "slabP",
+     -148,
+     132.325
+    ],
+    [
+     "slabB",
+     -144,
+     132.325
+    ],
+    [
+     "slabP",
+     -140,
+     132.325
+    ],
+    [
+     "slabP",
+     -168,
+     134.575
+    ],
+    [
+     "slabP",
+     -164,
+     134.575
+    ],
+    [
+     "slabA",
+     -160,
+     134.575
+    ],
+    [
+     "slabP",
+     -156,
+     134.575
+    ],
+    [
+     "slabP",
+     -152,
+     134.575
+    ],
+    [
+     "slabP",
+     -148,
+     134.575
+    ],
+    [
+     "slabP",
+     -144,
+     134.575
+    ],
+    [
+     "slabP",
+     -140,
+     134.575
+    ],
+    [
+     "asphaltEdgeW",
+     -170.4,
+     97.65
+    ],
+    [
+     "asphaltEdgeE",
+     -137.6,
+     97.65
+    ],
+    [
+     "asphaltEdgeW",
+     -170.4,
+     102.15
+    ],
+    [
+     "asphaltEdgeE",
+     -137.6,
+     102.15
+    ],
+    [
+     "asphaltEdgeW",
+     -170.4,
+     106.65
+    ],
+    [
+     "asphaltEdgeE",
+     -137.6,
+     106.65
+    ],
+    [
+     "asphaltEdgeW",
+     -170.4,
+     111.15
+    ],
+    [
+     "asphaltEdgeE",
+     -137.6,
+     111.15
+    ],
+    [
+     "asphaltEdgeW",
+     -170.4,
+     115.65
+    ],
+    [
+     "asphaltEdgeE",
+     -137.6,
+     115.65
+    ],
+    [
+     "asphaltEdgeW",
+     -170.4,
+     120.15
+    ],
+    [
+     "asphaltEdgeE",
+     -137.6,
+     120.15
+    ],
+    [
+     "asphaltEdgeW",
+     -170.4,
+     124.65
+    ],
+    [
+     "asphaltEdgeE",
+     -137.6,
+     124.65
+    ],
+    [
+     "asphaltEdgeW",
+     -170.4,
+     129.15
+    ],
+    [
+     "asphaltEdgeE",
+     -137.6,
+     129.15
+    ],
+    [
+     "kerb",
+     -168,
+     131.1
+    ],
+    [
+     "kerb",
+     -164,
+     131.1
+    ],
+    [
+     "kerb",
+     -160,
+     131.1
+    ],
+    [
+     "kerb",
+     -156,
+     131.1
+    ],
+    [
+     "kerb",
+     -152,
+     131.1
+    ],
+    [
+     "kerb",
+     -148,
+     131.1
+    ],
+    [
+     "kerb",
+     -144,
+     131.1
+    ],
+    [
+     "kerb",
+     -140,
+     131.1
+    ],
+    [
+     "kerb",
+     -168,
+     95.4
+    ],
+    [
+     "kerbRamp",
+     -164,
+     95.2
+    ],
+    [
+     "kerbRamp",
+     -160,
+     95.2
+    ],
+    [
+     "kerbRed",
+     -156,
+     95.4
+    ],
+    [
+     "kerbRed",
+     -152,
+     95.4
+    ],
+    [
+     "kerbRamp",
+     -148,
+     95.2
+    ],
+    [
+     "kerbRamp",
+     -144,
+     95.2
+    ],
+    [
+     "kerb",
+     -140,
+     95.4
+    ],
+    [
+     "baysPaint",
+     -160.2,
+     129.4
+    ],
+    [
+     "baysPaint",
+     -149.7,
+     129.4
+    ],
+    [
+     "trenchDrain",
+     -164,
+     125.6
+    ],
+    [
+     "trenchDrain",
+     -160,
+     125.6
+    ],
+    [
+     "trenchDrain",
+     -156,
+     125.6
+    ],
+    [
+     "trenchDrain",
+     -152,
+     125.6
+    ],
+    [
+     "trenchDrain",
+     -148,
+     125.6
+    ],
+    [
+     "trenchDrain",
+     -144,
+     125.6
+    ],
+    [
+     "manhole",
+     -141.4,
+     122.4
+    ],
+    [
+     "drain",
+     -141.2,
+     101.2
+    ],
+    [
+     "arrowPaint",
+     -162,
+     98.2
+    ],
+    [
+     "oilA",
+     -158.4,
+     107.8
+    ],
+    [
+     "oilA",
+     -149.9,
+     109.6
+    ],
+    [
+     "oilB",
+     -160.3,
+     127.9
+    ],
+    [
+     "oilB",
+     -147.2,
+     128.4
+    ],
+    [
+     "tyresTurn",
+     -160.2,
+     100.2
+    ],
+    [
+     "tyresTurn",
+     -144.6,
+     100.4
+    ],
+    [
+     "tyresStraight",
+     -156.2,
+     100.4
+    ],
+    [
+     "puddleA",
+     -142.2,
+     127.4
+    ],
+    [
+     "puddleB",
+     -166.4,
+     102.8
+    ],
+    [
+     "earthTrack",
+     -171.4,
+     133.6
+    ],
+    [
+     "earthTrack",
+     -167.6,
+     134
+    ]
+   ],
+   "things": [
+    [
+     "iceAndJugs",
+     -162.3,
+     134.1
+    ],
+    [
+     "propaneCage",
+     -166.4,
+     134.3
+    ],
+    [
+     "SetPiece_bench",
+     -159.3,
+     134.3
+    ],
+    [
+     "SetPiece_bin",
+     -151.4,
+     134.3
+    ],
+    [
+     "firewood",
+     -147.4,
+     134.1
+    ],
+    [
+     "airCorner",
+     -142.2,
+     134.3
+    ],
+    [
+     "SetPiece_vacuum",
+     -140.4,
+     137.6
+    ],
+    [
+     "SetPiece_dumpster",
+     -140.8,
+     143.9
+    ],
+    [
+     "SetPiece_picnic",
+     -172.2,
+     137.5
+    ],
+    [
+     "SetPiece_lampPole",
+     -171.4,
+     118.2
+    ],
+    [
+     "SetPiece_lampPole",
+     -136.6,
+     118.6
+    ],
+    [
+     "SetPiece_wheelStop",
+     -164.1,
+     130.35
+    ],
+    [
+     "SetPiece_wheelStop",
+     -161.5,
+     130.35
+    ],
+    [
+     "SetPiece_wheelStop",
+     -158.9,
+     130.35
+    ],
+    [
+     "SetPiece_wheelStop",
+     -156.3,
+     130.35
+    ],
+    [
+     "SetPiece_wheelStop",
+     -153.7,
+     130.35
+    ],
+    [
+     "SetPiece_wheelStop",
+     -151.1,
+     130.35
+    ],
+    [
+     "SetPiece_wheelStop",
+     -148.5,
+     130.35
+    ],
+    [
+     "SetPiece_wheelStop",
+     -145.9,
+     130.35
+    ]
+   ],
+   "winter": [
+    [
+     "snowEdgeN",
+     -166,
+     130.7
+    ],
+    [
+     "snowEdgeN",
+     -158,
+     130.7
+    ],
+    [
+     "snowEdgeN",
+     -150,
+     130.7
+    ],
+    [
+     "snowEdgeN",
+     -142,
+     130.7
+    ],
+    [
+     "snowEdgeE",
+     -169.2,
+     97.65
+    ],
+    [
+     "snowEdgeW",
+     -138.8,
+     97.65
+    ],
+    [
+     "snowEdgeE",
+     -169.2,
+     102.15
+    ],
+    [
+     "snowEdgeW",
+     -138.8,
+     102.15
+    ],
+    [
+     "snowEdgeE",
+     -169.2,
+     106.65
+    ],
+    [
+     "snowEdgeW",
+     -138.8,
+     106.65
+    ],
+    [
+     "snowEdgeE",
+     -169.2,
+     111.15
+    ],
+    [
+     "snowEdgeW",
+     -138.8,
+     111.15
+    ],
+    [
+     "snowEdgeE",
+     -169.2,
+     115.65
+    ],
+    [
+     "snowEdgeW",
+     -138.8,
+     115.65
+    ],
+    [
+     "snowEdgeE",
+     -169.2,
+     120.15
+    ],
+    [
+     "snowEdgeW",
+     -138.8,
+     120.15
+    ],
+    [
+     "snowEdgeE",
+     -169.2,
+     124.65
+    ],
+    [
+     "snowEdgeW",
+     -138.8,
+     124.65
+    ],
+    [
+     "snowEdgeE",
+     -169.2,
+     129.15
+    ],
+    [
+     "snowEdgeW",
+     -138.8,
+     129.15
+    ],
+    [
+     "snowEdgeN",
+     -154,
+     96.1
+    ],
+    [
+     "snowEdgeS",
+     -166,
+     135.4
+    ],
+    [
+     "snowEdgeS",
+     -142,
+     135.4
+    ],
+    [
+     "snowPatchA",
+     -145.4,
+     126.8
+    ],
+    [
+     "snowPatchA",
+     -161,
+     125.4
+    ],
+    [
+     "snowPatchB",
+     -154.2,
+     101.4
+    ],
+    [
+     "snowPatchB",
+     -142.6,
+     109.2
+    ],
+    [
+     "snowPatchB",
+     -166,
+     108
+    ],
+    [
+     "snowTracks",
+     -161,
+     124.6
+    ],
+    [
+     "shovelledPath",
+     -155,
+     132.4
+    ],
+    [
+     "ploughHeapL",
+     -166.4,
+     127.4
+    ],
+    [
+     "ploughHeapL",
+     -141.4,
+     113.6
+    ],
+    [
+     "ploughHeapS",
+     -140.4,
+     97.6
+    ]
+   ]
+  },
+  "plant": {
+   "name": "North Shore Packers",
+   "buildings": [
+    [
+     "fishPlant",
+     -265,
+     -40
+    ]
+   ],
+   "roads": [],
+   "ground": [
+    [
+     "asphaltD",
+     -289,
+     -60.55
+    ],
+    [
+     "asphaltC",
+     -281,
+     -60.55
+    ],
+    [
+     "asphaltD",
+     -273,
+     -60.55
+    ],
+    [
+     "asphaltA",
+     -265,
+     -60.55
+    ],
+    [
+     "asphaltD",
+     -257,
+     -60.55
+    ],
+    [
+     "asphaltD",
+     -249,
+     -60.55
+    ],
+    [
+     "asphaltC",
+     -241,
+     -60.55
+    ],
+    [
+     "asphaltD",
+     -233,
+     -60.55
+    ],
+    [
+     "asphaltD",
+     -289,
+     -56.05
+    ],
+    [
+     "asphaltA",
+     -281,
+     -56.05
+    ],
+    [
+     "asphaltB",
+     -273,
+     -56.05
+    ],
+    [
+     "asphaltD",
+     -265,
+     -56.05
+    ],
+    [
+     "asphaltC",
+     -257,
+     -56.05
+    ],
+    [
+     "asphaltD",
+     -249,
+     -56.05
+    ],
+    [
+     "asphaltA",
+     -241,
+     -56.05
+    ],
+    [
+     "asphaltD",
+     -233,
+     -56.05
+    ],
+    [
+     "asphaltD",
+     -289,
+     -51.55
+    ],
+    [
+     "asphaltD",
+     -281,
+     -51.55
+    ],
+    [
+     "asphaltC",
+     -273,
+     -51.55
+    ],
+    [
+     "asphaltD",
+     -265,
+     -51.55
+    ],
+    [
+     "asphaltA",
+     -257,
+     -51.55
+    ],
+    [
+     "asphaltB",
+     -249,
+     -51.55
+    ],
+    [
+     "asphaltD",
+     -241,
+     -51.55
+    ],
+    [
+     "asphaltC",
+     -233,
+     -51.55
+    ],
+    [
+     "asphaltD",
+     -237.4,
+     -47.05
+    ],
+    [
+     "asphaltC",
+     -229.4,
+     -47.05
+    ],
+    [
+     "asphaltD",
+     -221.4,
+     -47.05
+    ],
+    [
+     "asphaltD",
+     -237.4,
+     -42.55
+    ],
+    [
+     "asphaltA",
+     -229.4,
+     -42.55
+    ],
+    [
+     "asphaltD",
+     -221.4,
+     -42.55
+    ],
+    [
+     "asphaltD",
+     -237.4,
+     -38.05
+    ],
+    [
+     "asphaltB",
+     -229.4,
+     -38.05
+    ],
+    [
+     "asphaltC",
+     -221.4,
+     -38.05
+    ],
+    [
+     "asphaltC",
+     -237.4,
+     -33.55
+    ],
+    [
+     "asphaltD",
+     -229.4,
+     -33.55
+    ],
+    [
+     "asphaltA",
+     -221.4,
+     -33.55
+    ],
+    [
+     "asphaltA",
+     -237.4,
+     -29.05
+    ],
+    [
+     "asphaltD",
+     -229.4,
+     -29.05
+    ],
+    [
+     "asphaltD",
+     -221.4,
+     -29.05
+    ],
+    [
+     "asphaltD",
+     -237.4,
+     -24.55
+    ],
+    [
+     "asphaltC",
+     -229.4,
+     -24.55
+    ],
+    [
+     "asphaltD",
+     -221.4,
+     -24.55
+    ],
+    [
+     "asphaltEdgeS",
+     -289,
+     -63
+    ],
+    [
+     "asphaltEdgeS",
+     -281,
+     -63
+    ],
+    [
+     "asphaltEdgeS",
+     -273,
+     -63
+    ],
+    [
+     "asphaltEdgeS",
+     -265,
+     -63
+    ],
+    [
+     "asphaltEdgeS",
+     -257,
+     -63
+    ],
+    [
+     "asphaltEdgeS",
+     -249,
+     -63
+    ],
+    [
+     "asphaltEdgeS",
+     -241,
+     -63
+    ],
+    [
+     "asphaltEdgeS",
+     -233,
+     -63
+    ],
+    [
+     "asphaltEdgeW",
+     -293.4,
+     -60.55
+    ],
+    [
+     "asphaltEdgeW",
+     -293.4,
+     -56.05
+    ],
+    [
+     "asphaltEdgeW",
+     -293.4,
+     -51.55
+    ],
+    [
+     "asphaltEdgeE",
+     -228.6,
+     -60.55
+    ],
+    [
+     "asphaltEdgeE",
+     -228.6,
+     -56.05
+    ],
+    [
+     "asphaltEdgeE",
+     -228.6,
+     -51.55
+    ],
+    [
+     "asphaltEdgeE",
+     -217,
+     -47.05
+    ],
+    [
+     "asphaltEdgeE",
+     -217,
+     -42.55
+    ],
+    [
+     "asphaltEdgeE",
+     -217,
+     -38.05
+    ],
+    [
+     "asphaltEdgeE",
+     -217,
+     -33.55
+    ],
+    [
+     "asphaltEdgeE",
+     -217,
+     -29.05
+    ],
+    [
+     "asphaltEdgeE",
+     -217,
+     -24.55
+    ],
+    [
+     "asphaltEdgeS",
+     -225.4,
+     -49.5
+    ],
+    [
+     "asphaltEdgeN",
+     -237.4,
+     -22.1
+    ],
+    [
+     "asphaltEdgeN",
+     -229.4,
+     -22.1
+    ],
+    [
+     "asphaltEdgeN",
+     -221.4,
+     -22.1
+    ],
+    [
+     "slabP",
+     -239.4,
+     -43.875
+    ],
+    [
+     "slabB",
+     -235.4,
+     -43.875
+    ],
+    [
+     "slabP",
+     -239.4,
+     -41.625
+    ],
+    [
+     "slabP",
+     -235.4,
+     -41.625
+    ],
+    [
+     "slabA",
+     -239.4,
+     -39.375
+    ],
+    [
+     "slabP",
+     -235.4,
+     -39.375
+    ],
+    [
+     "slabC",
+     -239.4,
+     -37.125
+    ],
+    [
+     "slabP",
+     -235.4,
+     -37.125
+    ],
+    [
+     "slabP",
+     -239.4,
+     -34.875
+    ],
+    [
+     "slabP",
+     -235.4,
+     -34.875
+    ],
+    [
+     "slabP",
+     -239.4,
+     -32.625
+    ],
+    [
+     "slabA",
+     -235.4,
+     -32.625
+    ],
+    [
+     "slabP",
+     -239.4,
+     -30.375
+    ],
+    [
+     "slabP",
+     -235.4,
+     -30.375
+    ],
+    [
+     "slabP",
+     -289,
+     -50.925
+    ],
+    [
+     "slabP",
+     -285,
+     -50.925
+    ],
+    [
+     "slabA",
+     -281,
+     -50.925
+    ],
+    [
+     "slabP",
+     -277,
+     -50.925
+    ],
+    [
+     "wetConcrete",
+     -276.4,
+     -51.8
+    ],
+    [
+     "drain",
+     -273.6,
+     -53
+    ],
+    [
+     "hatchPaint",
+     -285.9,
+     -54.4
+    ],
+    [
+     "forkliftBay",
+     -258,
+     -53.2
+    ],
+    [
+     "baysPaint",
+     -250,
+     -57.4
+    ],
+    [
+     "tyresTurn",
+     -270.4,
+     -57.2
+    ],
+    [
+     "tyresTurn",
+     -232,
+     -46.8
+    ],
+    [
+     "tyresStraight",
+     -285,
+     -58.6
+    ],
+    [
+     "tyresStraight",
+     -231.4,
+     -36
+    ],
+    [
+     "oilB",
+     -257.4,
+     -53
+    ],
+    [
+     "oilB",
+     -268,
+     -60
+    ],
+    [
+     "oilB",
+     -228.8,
+     -39
+    ],
+    [
+     "puddleA",
+     -259.4,
+     -60
+    ],
+    [
+     "puddleB",
+     -223,
+     -44
+    ],
+    [
+     "manhole",
+     -255,
+     -52.8
+    ]
+   ],
+   "things": [
+    [
+     "toteStacks",
+     -290.6,
+     -50.4
+    ],
+    [
+     "palletCorner",
+     -290.4,
+     -55.2
+    ],
+    [
+     "washDown",
+     -276.4,
+     -50.2
+    ],
+    [
+     "smokeBreak",
+     -267.8,
+     -50.3
+    ],
+    [
+     "bottleCage",
+     -262.6,
+     -50.2
+    ],
+    [
+     "palletCorner",
+     -235.8,
+     -44.2
+    ],
+    [
+     "toteStacks",
+     -235.6,
+     -30.2
+    ],
+    [
+     "fenceRun",
+     -289,
+     -62.7
+    ],
+    [
+     "fenceHung",
+     -281,
+     -62.7
+    ],
+    [
+     "fenceRun",
+     -273,
+     -62.7
+    ],
+    [
+     "fenceRun",
+     -265,
+     -62.7
+    ],
+    [
+     "fenceRun",
+     -257,
+     -62.7
+    ]
+   ],
+   "winter": [
+    [
+     "snowEdgeN",
+     -289,
+     -62.2
+    ],
+    [
+     "snowEdgeN",
+     -281,
+     -62.2
+    ],
+    [
+     "snowEdgeN",
+     -273,
+     -62.2
+    ],
+    [
+     "snowEdgeN",
+     -265,
+     -62.2
+    ],
+    [
+     "snowEdgeN",
+     -257,
+     -62.2
+    ],
+    [
+     "snowEdgeN",
+     -249,
+     -62.2
+    ],
+    [
+     "snowEdgeW",
+     -218,
+     -47.05
+    ],
+    [
+     "snowEdgeW",
+     -218,
+     -42.55
+    ],
+    [
+     "snowEdgeW",
+     -218,
+     -38.05
+    ],
+    [
+     "snowEdgeW",
+     -218,
+     -33.55
+    ],
+    [
+     "snowEdgeW",
+     -218,
+     -29.05
+    ],
+    [
+     "snowEdgeW",
+     -218,
+     -24.55
+    ],
+    [
+     "snowPatchA",
+     -277,
+     -57.6
+    ],
+    [
+     "snowPatchB",
+     -266.5,
+     -56.6
+    ],
+    [
+     "snowPatchA",
+     -246,
+     -54
+    ],
+    [
+     "snowPatchB",
+     -231,
+     -41
+    ],
+    [
+     "snowTracks",
+     -279,
+     -57.6
+    ],
+    [
+     "snowTracks",
+     -240,
+     -56
+    ],
+    [
+     "ploughHeapL",
+     -274,
+     -61
+    ],
+    [
+     "ploughHeapL",
+     -238,
+     -61.4
+    ],
+    [
+     "ploughHeapS",
+     -219.6,
+     -47.6
+    ],
+    [
+     "shovelledPath",
+     -245,
+     -51
+    ]
+   ]
+  },
+  "hall": {
+   "name": "the community hall",
+   "buildings": [
+    [
+     "communityHall",
+     -153,
+     62.5
+    ]
+   ],
+   "roads": [],
+   "ground": [
+    [
+     "gravelApron",
+     -166.4,
+     62.2
+    ],
+    [
+     "pathFlags",
+     -160.8,
+     62.8
+    ],
+    [
+     "pathFlags",
+     -163.2,
+     62.8
+    ],
+    [
+     "earthTrack",
+     -159.4,
+     55.2
+    ],
+    [
+     "earthTrack",
+     -155.4,
+     55
+    ]
+   ],
+   "things": [
+    [
+     "hallNotice",
+     -164.9,
+     65.2
+    ],
+    [
+     "hallBikes",
+     -164.7,
+     59.7
+    ],
+    [
+     "hallFlowers",
+     -156,
+     56
+    ],
+    [
+     "hallFlowersB",
+     -150.2,
+     56.1
+    ]
+   ],
+   "winter": [
+    [
+     "snowEdgeN",
+     -164.2,
+     61.6
+    ],
+    [
+     "ploughHeapS",
+     -167.6,
+     59.6
+    ],
+    [
+     "ploughHeapS",
+     -167.8,
+     65.2
+    ],
+    [
+     "snowPatchB",
+     -163.4,
+     63.6
+    ]
+   ]
+  }
+ },
+ "memory": {
+  "buildings": {
+   "creekCanopy": {
+    "day": 1893952,
+    "overlays": 1149604,
+    "replacesDay": 1893952
+   },
+   "creekPylon": {
+    "day": 136192,
+    "overlays": 142124,
+    "replacesDay": 136192
+   },
+   "creekStore": {
+    "day": 1527360,
+    "overlays": 1475088,
+    "replacesDay": 1527360
+   },
+   "fishPlant": {
+    "day": 5210256,
+    "overlays": 9337104,
+    "replacesDay": 5210256
+   }
+  },
+  "addedBytes": 15245828,
+  "groupsBytes": 1045100,
+  "groundBytes": 2096808
+ }
+}

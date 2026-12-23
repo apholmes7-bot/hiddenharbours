@@ -1,0 +1,919 @@
+{
+ "NmcFishPlant_exterior": {
+  "w": 1653,
+  "h": 788,
+  "pivotPx": [
+   785,
+   471
+  ],
+  "source": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishPlant_exterior.png",
+  "footprintMetres": {
+   "eastWest": 48,
+   "northSouth": 28
+  },
+  "doorPx": [
+   1425,
+   783.7
+  ],
+  "sortPivotYOffsetUnits": -8.999,
+  "words": [
+   {
+    "id": "words.nmc_fish_plant_box",
+    "text": "NORTH SHORE PACKERS",
+    "lines": [
+     "NORTH SHORE",
+     "PACKERS"
+    ],
+    "sign": "sign.nmc_fish_plant_box",
+    "cornersPx": [
+     [
+      1388.2,
+      697.6
+     ],
+     [
+      1461.8,
+      697.6
+     ],
+     [
+      1461.8,
+      716.2
+     ],
+     [
+      1388.2,
+      716.2
+     ]
+    ],
+    "era": "mid"
+   },
+   {
+    "id": "words.nmc_fish_plant",
+    "text": "NORTH SHORE PACKERS",
+    "cornersPx": [
+     [
+      1309.8,
+      674.9
+     ],
+     [
+      1533.8,
+      674.9
+     ],
+     [
+      1533.8,
+      689.6
+     ],
+     [
+      1309.8,
+      689.6
+     ]
+    ],
+    "era": "mid"
+   },
+   {
+    "id": "words.nmc_fish_plant_notice",
+    "text": "",
+    "cornersPx": [
+     [
+      1492.2,
+      711
+     ],
+     [
+      1524.2,
+      711
+     ],
+     [
+      1524.2,
+      730.6
+     ],
+     [
+      1492.2,
+      730.6
+     ]
+    ],
+    "era": "mid"
+   },
+   {
+    "id": "words.nmc_fish_plant_gable",
+    "text": "NORTH SHORE PACKERS",
+    "cornersPx": [
+     [
+      1555.2,
+      354.7
+     ],
+     [
+      1555.2,
+      181.9
+     ],
+     [
+      1555.2,
+      157.4
+     ],
+     [
+      1555.2,
+      330.2
+     ]
+    ],
+    "era": "mid"
+   }
+  ],
+  "lights": [
+   {
+    "id": "light.public_door",
+    "atPx": [
+     1425,
+     702.1
+    ],
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid"
+   },
+   {
+    "id": "light.staff_door",
+    "atPx": [
+     497,
+     702.1
+    ],
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid"
+   },
+   {
+    "id": "light.service_door",
+    "atPx": [
+     177,
+     699.7
+    ],
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid"
+   },
+   {
+    "id": "light.intake1",
+    "atPx": [
+     1557.8,
+     376.4
+    ],
+    "lamp": "fluorescent",
+    "colour": "#e4f5e1",
+    "era": "mid"
+   },
+   {
+    "id": "light.intake2",
+    "atPx": [
+     1557.8,
+     211.8
+    ],
+    "lamp": "fluorescent",
+    "colour": "#e4f5e1",
+    "era": "mid"
+   },
+   {
+    "id": "light.outbound",
+    "atPx": [
+     1557.8,
+     129.5
+    ],
+    "lamp": "fluorescent",
+    "colour": "#e4f5e1",
+    "era": "mid"
+   },
+   {
+    "id": "light.gable_flood",
+    "atPx": [
+     1557.8,
+     237
+    ],
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid"
+   },
+   {
+    "id": "light.sign_1",
+    "atPx": [
+     1332.2,
+     670
+    ],
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid"
+   },
+   {
+    "id": "light.sign_2",
+    "atPx": [
+     1421.8,
+     670
+    ],
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid"
+   },
+   {
+    "id": "light.sign_3",
+    "atPx": [
+     1511.4,
+     670
+    ],
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid"
+   },
+   {
+    "id": "light.gable_sign_1",
+    "atPx": [
+     1566.1,
+     189.6
+    ],
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid"
+   },
+   {
+    "id": "light.gable_sign_2",
+    "atPx": [
+     1566.1,
+     276
+    ],
+    "lamp": "high-pressure sodium",
+    "colour": "#ff9330",
+    "era": "mid"
+   }
+  ]
+ },
+ "NmcCommunityHall_exterior": {
+  "w": 463,
+  "h": 581,
+  "pivotPx": [
+   250,
+   386
+  ],
+  "source": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcCommunityHall_exterior.png",
+  "footprintMetres": {
+   "eastWest": 12,
+   "northSouth": 18
+  },
+  "doorPx": [
+   19.6,
+   375.7
+  ],
+  "sortPivotYOffsetUnits": -5.785,
+  "words": [
+   {
+    "id": "words.nmc_community_hall",
+    "text": "",
+    "cornersPx": [
+     [
+      189.2,
+      453.7
+     ],
+     [
+      310.8,
+      453.7
+     ],
+     [
+      310.8,
+      469.6
+     ],
+     [
+      189.2,
+      469.6
+     ]
+    ]
+   },
+   {
+    "id": "words.nmc_community_hall_notice",
+    "text": "",
+    "cornersPx": [
+     [
+      56.4,
+      367.2
+     ],
+     [
+      56.4,
+      385.7
+     ],
+     [
+      56.4,
+      366.1
+     ],
+     [
+      56.4,
+      347.5
+     ]
+    ]
+   }
+  ],
+  "lights": [
+   {
+    "id": "light.hall_door",
+    "atPx": [
+     54.2,
+     300.9
+    ]
+   }
+  ]
+ },
+ "NmcGymHall_exterior": {
+  "w": 545,
+  "h": 409,
+  "pivotPx": [
+   272,
+   246
+  ],
+  "source": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcGymHall_exterior.png",
+  "footprintMetres": {
+   "acrossScreen": 16,
+   "deep": 12
+  },
+  "doorPx": [
+   272,
+   394.1
+  ],
+  "sortPivotYOffsetUnits": -3.857,
+  "words": [
+   {
+    "id": "words.nmc_gym",
+    "cornersPx": [
+     [
+      192,
+      283.6
+     ],
+     [
+      352,
+      283.6
+     ],
+     [
+      352,
+      297.8
+     ],
+     [
+      192,
+      297.8
+     ]
+    ]
+   }
+  ],
+  "lights": [
+   {
+    "id": "light.gym_sign_w",
+    "atPx": [
+     220.8,
+     290
+    ],
+    "heightM": 3.76,
+    "castsShadows": true,
+    "fitting": "gooseneck over the wall sign and the door",
+    "kind": "LED",
+    "colour": "#f0f3f7"
+   },
+   {
+    "id": "light.gym_sign_e",
+    "atPx": [
+     323.2,
+     290
+    ],
+    "heightM": 3.76,
+    "castsShadows": true,
+    "fitting": "gooseneck over the wall sign and the door",
+    "kind": "LED",
+    "colour": "#f0f3f7"
+   }
+  ]
+ },
+ "NmcVehicleDealer_exterior": {
+  "w": 559,
+  "h": 389,
+  "pivotPx": [
+   279,
+   237
+  ],
+  "source": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcVehicleDealer_exterior.png",
+  "footprintMetres": {
+   "acrossScreen": 16,
+   "deep": 11
+  },
+  "doorPx": [
+   199,
+   374.8
+  ],
+  "sortPivotYOffsetUnits": -3.535,
+  "words": [
+   {
+    "id": "words.nmc_vehicle_dealer",
+    "cornersPx": [
+     [
+      64.6,
+      253
+     ],
+     [
+      333.4,
+      253
+     ],
+     [
+      333.4,
+      275.1
+     ],
+     [
+      64.6,
+      275.1
+     ]
+    ]
+   }
+  ],
+  "lights": [
+   {
+    "id": "light.dealer_bay",
+    "atPx": [
+     455,
+     267.7
+    ],
+    "heightM": 3.47,
+    "castsShadows": true,
+    "fitting": "wall pack over the handover bay door",
+    "kind": "metal halide",
+    "colour": "#e4ecff"
+   },
+   {
+    "id": "light.dealer_sign_w",
+    "atPx": [
+     99.8,
+     254.9
+    ],
+    "heightM": 4.85,
+    "castsShadows": true,
+    "fitting": "gooseneck over the name board",
+    "kind": "metal halide",
+    "colour": "#e4ecff"
+   },
+   {
+    "id": "light.dealer_sign_c",
+    "atPx": [
+     199,
+     254.9
+    ],
+    "heightM": 4.85,
+    "castsShadows": true,
+    "fitting": "gooseneck over the name board",
+    "kind": "metal halide",
+    "colour": "#e4ecff"
+   },
+   {
+    "id": "light.dealer_sign_e",
+    "atPx": [
+     298.2,
+     254.9
+    ],
+    "heightM": 4.85,
+    "castsShadows": true,
+    "fitting": "gooseneck over the name board",
+    "kind": "metal halide",
+    "colour": "#e4ecff"
+   }
+  ]
+ },
+ "NmcIndustrialShed_exterior": {
+  "w": 673,
+  "h": 515,
+  "pivotPx": [
+   336,
+   301
+  ],
+  "source": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcIndustrialShed_exterior.png",
+  "footprintMetres": {
+   "acrossScreen": 20,
+   "deep": 14
+  },
+  "doorPx": [
+   532.8,
+   469.7
+  ],
+  "sortPivotYOffsetUnits": -4.5,
+  "words": [
+   {
+    "id": "words.nmc_industrial_yard",
+    "cornersPx": [
+     [
+      198.4,
+      315.1
+     ],
+     [
+      460.8,
+      315.1
+     ],
+     [
+      460.8,
+      331.3
+     ],
+     [
+      198.4,
+      331.3
+     ]
+    ]
+   }
+  ],
+  "lights": [
+   {
+    "id": "light.industrial_office_door",
+    "atPx": [
+     532.8,
+     387.1
+    ],
+    "heightM": 2.47,
+    "castsShadows": true,
+    "fitting": "wall pack over the office door",
+    "kind": "high-pressure sodium",
+    "colour": "#ff9d4a"
+   },
+   {
+    "id": "light.industrial_sign_w",
+    "atPx": [
+     230.4,
+     323
+    ],
+    "heightM": 5.58,
+    "castsShadows": true,
+    "fitting": "gooseneck over the wall sign",
+    "kind": "high-pressure sodium",
+    "colour": "#ff9d4a"
+   },
+   {
+    "id": "light.industrial_sign_c",
+    "atPx": [
+     329.6,
+     323
+    ],
+    "heightM": 5.58,
+    "castsShadows": true,
+    "fitting": "gooseneck over the wall sign",
+    "kind": "high-pressure sodium",
+    "colour": "#ff9d4a"
+   },
+   {
+    "id": "light.industrial_sign_e",
+    "atPx": [
+     428.8,
+     323
+    ],
+    "heightM": 5.58,
+    "castsShadows": true,
+    "fitting": "gooseneck over the wall sign",
+    "kind": "high-pressure sodium",
+    "colour": "#ff9d4a"
+   }
+  ]
+ },
+ "NmcBoatGearWholesaler_exterior": {
+  "w": 413,
+  "h": 414,
+  "pivotPx": [
+   206,
+   305
+  ],
+  "source": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcBoatGearWholesaler_exterior.png",
+  "footprintMetres": {
+   "eastWest": 12,
+   "northSouth": 9
+  },
+  "doorPx": [
+   206,
+   422.2
+  ],
+  "sortPivotYOffsetUnits": -2.893,
+  "words": [
+   {
+    "id": "words.nmc_boat_gear_wholesaler",
+    "cornersPx": [
+     [
+      298.8,
+      298.4
+     ],
+     [
+      113.2,
+      298.4
+     ],
+     [
+      113.2,
+      315.6
+     ],
+     [
+      298.8,
+      315.6
+     ]
+    ]
+   }
+  ],
+  "lights": [
+   {
+    "id": "lamp.sign0",
+    "atPx": [
+     271.6,
+     295.4
+    ]
+   },
+   {
+    "id": "lamp.sign1",
+    "atPx": [
+     140.4,
+     295.4
+    ]
+   }
+  ]
+ },
+ "NmcFishingGearWholesaler_exterior": {
+  "w": 610,
+  "h": 556,
+  "pivotPx": [
+   305,
+   375
+  ],
+  "source": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishingGearWholesaler_exterior.png",
+  "footprintMetres": {
+   "eastWest": 18,
+   "northSouth": 14
+  },
+  "doorPx": [
+   369,
+   543.7
+  ],
+  "sortPivotYOffsetUnits": -4.5,
+  "words": [
+   {
+    "id": "words.nmc_fishing_gear_wholesaler",
+    "cornersPx": [
+     [
+      423.4,
+      390.4
+     ],
+     [
+      186.6,
+      390.4
+     ],
+     [
+      186.6,
+      407.6
+     ],
+     [
+      423.4,
+      407.6
+     ]
+    ]
+   }
+  ],
+  "lights": [
+   {
+    "id": "lamp.sign0",
+    "atPx": [
+     389.8,
+     388.4
+    ]
+   },
+   {
+    "id": "lamp.sign1",
+    "atPx": [
+     305,
+     388.4
+    ]
+   },
+   {
+    "id": "lamp.sign2",
+    "atPx": [
+     220.2,
+     388.4
+    ]
+   }
+  ]
+ },
+ "SetPiece_store": {
+  "w": 688,
+  "h": 555,
+  "pivotPx": [
+   291,
+   268
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_store.png (cell 4)",
+  "sheet": [
+   2752,
+   1110
+  ],
+  "glow": "SetPiece_store_glow"
+ },
+ "SetPiece_canopy": {
+  "w": 808,
+  "h": 586,
+  "pivotPx": [
+   404,
+   232
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_canopy.png (cell 4)",
+  "sheet": [
+   3232,
+   1172
+  ],
+  "glow": "SetPiece_canopy_glow"
+ },
+ "SetPiece_truck": {
+  "w": 418,
+  "h": 420,
+  "pivotPx": [
+   148,
+   257
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_truck.png (cell 4)",
+  "sheet": [
+   3344,
+   420
+  ],
+  "glow": "SetPiece_truck_glow"
+ },
+ "SetPiece_pylon": {
+  "w": 128,
+  "h": 266,
+  "pivotPx": [
+   64,
+   194
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_pylon.png (cell 4)",
+  "sheet": [
+   1024,
+   266
+  ],
+  "glow": "SetPiece_pylon_glow"
+ },
+ "SetPiece_iceBox": {
+  "w": 58,
+  "h": 70,
+  "pivotPx": [
+   26,
+   42
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_iceBox.png (cell 4)",
+  "sheet": [
+   464,
+   70
+  ],
+  "glow": "SetPiece_iceBox_glow"
+ },
+ "SetPiece_propane": {
+  "w": 59,
+  "h": 82,
+  "pivotPx": [
+   27,
+   47
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_propane.png (cell 4)",
+  "sheet": [
+   472,
+   82
+  ]
+ },
+ "SetPiece_air": {
+  "w": 26,
+  "h": 48,
+  "pivotPx": [
+   10,
+   40
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_air.png (cell 4)",
+  "sheet": [
+   208,
+   48
+  ]
+ },
+ "SetPiece_vacuum": {
+  "w": 41,
+  "h": 89,
+  "pivotPx": [
+   10,
+   65
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_vacuum.png (cell 4)",
+  "sheet": [
+   328,
+   89
+  ]
+ },
+ "SetPiece_dumpster": {
+  "w": 144,
+  "h": 139,
+  "pivotPx": [
+   61,
+   72
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_dumpster.png (cell 4)",
+  "sheet": [
+   1152,
+   139
+  ]
+ },
+ "SetPiece_bench": {
+  "w": 52,
+  "h": 53,
+  "pivotPx": [
+   26,
+   27
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_bench.png (cell 4)",
+  "sheet": [
+   416,
+   53
+  ]
+ },
+ "SetPiece_firewood": {
+  "w": 69,
+  "h": 82,
+  "pivotPx": [
+   32,
+   52
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_firewood.png (cell 4)",
+  "sheet": [
+   552,
+   82
+  ]
+ },
+ "SetPiece_lampPole": {
+  "w": 67,
+  "h": 235,
+  "pivotPx": [
+   11,
+   198
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_lampPole.png (cell 4)",
+  "sheet": [
+   536,
+   235
+  ]
+ },
+ "SetPiece_barSign": {
+  "w": 90,
+  "h": 117,
+  "pivotPx": [
+   45,
+   64
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_barSign.png (cell 4)",
+  "sheet": [
+   720,
+   117
+  ]
+ },
+ "SetPiece_stopSign": {
+  "w": 22,
+  "h": 60,
+  "pivotPx": [
+   11,
+   55
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_stopSign.png (cell 4)",
+  "sheet": [
+   176,
+   60
+  ]
+ },
+ "SetPiece_picnic": {
+  "w": 78,
+  "h": 60,
+  "pivotPx": [
+   29,
+   28
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_picnic.png (cell 4)",
+  "sheet": [
+   624,
+   60
+  ]
+ },
+ "SetPiece_wheelStop": {
+  "w": 58,
+  "h": 40,
+  "pivotPx": [
+   29,
+   5
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_wheelStop.png (cell 4)",
+  "sheet": [
+   464,
+   40
+  ]
+ },
+ "SetPiece_bin": {
+  "w": 18,
+  "h": 35,
+  "pivotPx": [
+   9,
+   30
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_bin.png (cell 4)",
+  "sheet": [
+   144,
+   35
+  ]
+ },
+ "NmcCamp_poolArea": {
+  "w": 605,
+  "h": 374,
+  "pivotPx": [
+   288,
+   242
+  ],
+  "source": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_poolArea_d4_4f53cda1.png"
+ }
+}
