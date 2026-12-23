@@ -440,7 +440,9 @@ namespace HiddenHarbours.App.Editor
             int count = Mathf.FloorToInt(length / spacing) + 1;
             for (int i = 0; i < count; i++)
             {
-                float along = i * spacing;
+                // The old alignment crosses the new yard road at the penultimate pole.
+                // Set it half a span back, keeping the line's five-metre verge offset.
+                float along = (i == count - 2 ? i - .5f : i) * spacing;
                 Vector2 on = MainlandCoast.PositionAt(road, along);
                 Vector2 north = NorthNormalAt(road, along);
 

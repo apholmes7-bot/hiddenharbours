@@ -197,6 +197,16 @@ function routeOf(RK, o, from, extra = {}) {
   if (extra.clip) r.clip = extra.clip;
   if (extra.stalls) r.stalls = extra.stalls;
   r.pts = (extra.pts || o.pts).map((p) => [r3(p[0]), r3(p[1])]);
+  if (r.id === 'road.nmc_wharf_road') {
+    // Publish the same centripetal spline the carriage uses. The long straight before
+    // the ramp bows well away from a chord through the authored knots.
+    const curve = RK.spline(r.pts.map(([x, y]) => [x * RK.PPM, y * RK.PPM]), r.w);
+    const stride = Math.round(RK.PPM / curve.ds); // about one metre
+    r.travel = [];
+    for (let i = curve.n - 1; i >= 0; i -= stride)
+      r.travel.unshift([r3(curve.x[i] / RK.PPM), r3(curve.y[i] / RK.PPM)]);
+    if (r.travel[0][0] !== r.pts[0][0]) r.travel.unshift(r.pts[0]);
+  }
   return r;
 }
 
