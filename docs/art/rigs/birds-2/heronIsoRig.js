@@ -39,7 +39,7 @@
     bill:  { ramp:['#7d5c14','#ad8220','#d9a93a','#e8bf58','#f3d583'] },
     leg:   { ramp:['#29261f','#3d392f','#545041','#6b6654','#837d69'] },
     eye:   { ramp:['#8c7a12','#c9b021','#f0d23c','#f7e27a','#fcf0b0'] },
-    fish:  { ramp:['#5d6b73','#8795a0','#b3c0c8','#d5dfe4','#eef3f5'] },
+    fish:  { ramp:['#46606f','#6d8796','#9db4c0','#d3e0e6','#eef3f5'] },
   };
   const WET={ waterZ:BODY.wade }, DEPTH=BODY.wade;
   // necks: na/ne are absolute, so the S is the same whatever the trunk does
@@ -64,12 +64,12 @@
     { id:'poise', n:2, ms:800, loop:1, surface:'wading', gull:'stand', motion:{ v:0, vz:0, alt:[0,0], cycles:[2,6], note:'frozen over a fish, neck drawn back like a spring' },
       pose:i=>hunt({ hdy:0.190-0.016*i, hdz:0.160-0.012*i, hp:-0.42-0.12*i }) },
     { id:'strike', n:4, ms:90, surface:'wading', gull:'peck', motion:{ v:0, vz:0, alt:[0,0], next:'swallow', ring_frame:2, note:'f1 the lunge, f2 the bill under the water (smallest burst of splashRig.js at the bill), f3 out again with the fish' },
-      keys:[[0,hunt({ hdy:0.150, hdz:0.170, hp:-0.60 })],[1,hunt({ pitch:0.06, hdy:0.390, hdz:-0.090, na:0.05, ne:-0.80, hp:-0.85, z:0.480 })],[2,hunt({ pitch:-0.08, hdy:0.420, hdz:-0.245, na:-0.10, ne:-1.00, hp:-1.00, z:0.470 })],[3,hunt({ pitch:0.26, hdy:0.260, hdz:0.190, na:0.30, ne:0.35, hp:-0.12, fish:1, z:0.500 })]] },
+      keys:[[0,hunt({ hdy:0.150, hdz:0.170, hp:-0.60 })],[1,hunt({ pitch:0.06, hdy:0.390, hdz:-0.090, na:0.05, ne:-0.80, hp:-0.85, z:0.480 })],[2,hunt({ pitch:-0.08, hdy:0.420, hdz:-0.245, na:-0.10, ne:-1.00, hp:-1.00, z:0.470 })],[3,hunt({ pitch:0.24, hdy:0.272, hdz:0.165, na:0.30, ne:0.35, hp:-0.12, fish:1, z:0.500 })]] },
     { id:'roost', n:2, ms:1100, loop:1, surface:'perch', gull:'perch', motion:{ v:0, vz:0, alt:[0,0], note:'dry and hunched, neck sunk between the shoulders' },
       pose:i=>mk(STAND,N.hunch,{ pitch:0.62, z:0.515, fl:[0.012,0], fr:[0.012,0], hy:[0,0.40][i], hdz:[0.115,0.122][i], puff:0.3 }) },
     // ---- new states ----
-    { id:'swallow', n:4, ms:420, surface:'wading', gull:'stand', motion:{ v:0, vz:0, alt:[0,0], next:'stand', hold_frame:1, note:'THE PICTURE goes on: the fish held crosswise (f0, f1), bill up, down it goes' },
-      keys:[[0,st({ hdy:0.200, hdz:0.290, hp:-0.05, fish:1 })],[1,st({ hdy:0.190, hdz:0.310, hp:0.10, fish:1 })],[2,st({ hdy:0.120, hdz:0.380, na:0.8, ne:1.2, hp:1.00 })],[3,st({ hdy:0.135, hdz:0.345, na:0.5, ne:0.75, hp:0.30, puff:0.5, hy:0.2 })]] },
+    { id:'swallow', n:4, ms:420, surface:'wading', gull:'stand', motion:{ v:0, vz:0, alt:[0,0], next:'stand', hold_frame:1, note:'THE PICTURE goes on: the fish held crosswise (f0, f1), then bill up and down it goes, head first (f2)' },
+      keys:[[0,st({ hdy:0.200, hdz:0.290, hp:-0.05, fish:1 })],[1,st({ hdy:0.190, hdz:0.310, hp:0.10, fish:1 })],[2,st({ hdy:0.120, hdz:0.380, na:0.8, ne:1.2, hp:1.00, fish:2 })],[3,st({ hdy:0.135, hdz:0.345, na:0.5, ne:0.75, hp:0.30, puff:0.5, hy:0.2 })]] },
     { id:'stand_dry', n:2, ms:900, loop:1, surface:'ground', gull:'stand', motion:{ v:0, vz:0, alt:[0,0], note:'on sand, mud or grass' },
       pose:i=>dryst({ hy:[0,-0.45][i], hdz:[0.330,0.338][i] }) },
     { id:'walk_dry', n:8, ms:190, loop:1, surface:'ground', gull:'walk', motion:{ v:0.42, vz:0, alt:[0,0], note:'long slow strides on dry ground; the head waits, then thrusts' },
@@ -88,7 +88,7 @@
       keys:[[0,st({ hdy:0.135, hdz:0.400, na:0.7, ne:0.95 })],[1,st({ hdy:0.155, hdz:0.350, na:0.38, ne:0.68, puff:0.9 })]] },
   ];
   const SP={
-    file:'heronIsoRig.js', global:'HeronIso', cell:[64,96], pivotY:72, rest:'stand', BODY, MATS, CLIPS, edgeDrop:1,
+    file:'heronIsoRig.js', global:'HeronIso', cell:[64,96], pivotY:72, rest:'stand', BODY, MATS, CLIPS, edgeDrop:1, billEdge:1,
     TRUNK:{ nose:0.030, rump:0.05, st:[[0.200,0.044,0.050,-0.055],[0.140,0.072,0.078,-0.085],[0.050,0.088,0.090,-0.100],[-0.050,0.080,0.084,-0.090],[-0.150,0.056,0.062,-0.058],[-0.220,0.034,0.036,-0.030]], mat:(i,s)=> i===0?'neck':s>-0.35?'grey':'slate' },
     NECK:{ seg:9, r:t=>t<0.35?0.050-0.048*t:0.0332-0.010*(t-0.35), mat:(t,s)=>'neck' },
     HEAD:{ root:[0,0.185,0.020], follow:0.55, r:0.046, l:1.30, w:0.95, mat:()=>'white', eye:[0.026,-0.004], eyeSee:0.16, eyeTone:2, tip:[0,0.195,-0.008],
@@ -102,7 +102,7 @@
       shell:[[0.170,0.030,0.066,0.072,0.044,0.080,0.000],[0.090,0.012,0.098,0.092,0.062,0.102,-0.030],[-0.030,0.008,0.098,0.092,0.058,0.100,-0.040],[-0.150,0.006,0.080,0.070,0.048,0.078,-0.030],[-0.250,0.005,0.054,0.040,0.034,0.046,-0.014],[-0.310,0.003,0.036,0.014,0.024,0.016,0.004]],
       shellMat:(i,j)=> i>=4||(i>=2&&j===3)?'slate':'grey' },
     TAIL:{ y:-0.200, z:0.010, len:0.120, quads:(t)=>{ const w=0.034+0.050*t; return [{ p:[[-0.028,0],[0.028,0],[w,0.12],[-w,0.12]], mat:'grey' }]; } },
-    LEG:{ hip:[0.036,-0.040,-0.060], up:0.250, low:0.250, track:0.042, foot:[0.060,0.05], tone:2, trail:1 }, fish:0.13,
+    LEG:{ hip:[0.036,-0.040,-0.060], up:0.250, low:0.250, track:0.042, foot:[0.060,0.05], tone:2, trail:1 }, fishAt:[0.186,0.180],
     creature:{ label:BODY.label, species_id:'bird.great_blue_heron', length_m:1.17, wingspan_m:1.83, mass_kg:2.4, stands_m:1.1, body_centre_z:{ stand:0.52 }, footprint_m:{ stand:[0.25,0.45], wings_open:[1.83,0.6] } },
     TRANSITIONS:[['stand','stalk'],['stalk','stand'],['stand','poise'],['stalk','poise'],['poise','strike'],['poise','stalk'],['poise','stand'],['strike','swallow'],['strike','stand'],['swallow','stand'],['stand','takeoff'],['stalk','takeoff'],['poise','takeoff'],['roost','takeoff'],['stand_dry','takeoff'],['takeoff','fly'],
       ['fly','glide'],['glide','fly'],['fly','land'],['glide','land'],['land','stand'],['land','roost'],['land','stand_dry'],['stand','stand_dry'],['stand_dry','stand'],['stand_dry','walk_dry'],['walk_dry','stand_dry'],['walk_dry','stalk'],['stalk','walk_dry'],['stand_dry','preen'],['preen','stand_dry'],['stand_dry','roost'],['roost','stand_dry'],
@@ -172,6 +172,11 @@
     r.anim=anim; r.outline=opts.outline===true||(opts.outline==null&&KEYLINE_DEFAULT); r.flat=opts.flat!=null?!!opts.flat:FLAT_TONES.on;
     r.waterZ=opts.waterZ!==undefined?opts.waterZ:(p.waterZ!==undefined?p.waterZ:null); return r; }
 
+  // the small fish, [right, down, tone] in pixels from where the bill holds it: a dark back, a pale belly, a forked tail
+  const FISH={ side:[[1,-1,2],[0,-1,3],[0,0,3],[1,0,3],[2,0,2],[0,1,3],[1,1,2],[0,2,2],[-1,3,2],[0,3,2],[-2,4,2],[0,4,2]],
+    end:[[-3,0,3],[-2,-1,1],[-2,0,3],[-1,-1,1],[-1,0,3],[-1,1,3],[0,-1,1],[0,0,3],[1,0,1],[2,-1,1],[2,0,1],[3,-1,1],[3,1,1],[2,1,1]],
+    down:[[0,0,3],[1,0,2],[0,-1,3],[1,-1,2],[0,-2,2],[-1,-3,2],[0,-3,2],[1,-3,2],[-1,-4,2],[1,-4,2]] };
+
   // ---- geometry -------------------------------------------------------------------------------------
   // F: faces { v, n (one normal a corner, or none = flat), mat, matBack, ds (seen from both sides), part }.
   // L: drawn lines { a, b, mat, tone, part, bias }: legs, bill, stripes. One pixel wide, never lost between pixel centres.
@@ -203,6 +208,8 @@
     const HD=SP.HEAD, root=T(HD.root), cy_=Math.cos(r.hy), sy_=Math.sin(r.hy);
     const off=(y,z,x)=>[root[0]+(x||0)*cy_-y*Math.sin(r.hy*HD.follow), root[1]+(x||0)*sy_+y*Math.cos(r.hy*HD.follow), root[2]+z];
     const hc=off(r.hdy,r.hdz,r.hx);
+    // coming at us, a sitting bird's head falls right on its breast from this high camera: HEAD.front lifts it (metres) by as much as it faces us
+    if (B&&HD.front) hc[2]+=HD.front*r.f*Math.pow(Math.max(0,sy_*B.stt-cy_*B.ct),3)*Math.max(0,Math.cos(r.pitch))*clamp(r.hdz/0.06,0,1);
     if (B){   // the head's centre is set on a pixel, so eye, bill and stripes keep their pixels from frame to frame
       const v=projVert(hc[0]*SC,hc[1]*SC,hc[2]*SC,B), dx=(Math.round(v.sx-0.5)+0.5-v.sx)/S/SC, du=(v.sy-Math.round(v.sy-0.5)-0.5)/S/SC, yr=du*B.se; hc[0]+=dx*B.ct+yr*B.stt; hc[1]+=-dx*B.stt+yr*B.ct; hc[2]+=du*B.ce; }
     const hd=[-sy_*Math.cos(r.hp), cy_*Math.cos(r.hp), Math.sin(r.hp)], hu=[sy_*Math.sin(r.hp), -cy_*Math.sin(r.hp), Math.cos(r.hp)], hr=[cy_,sy_,0];
@@ -223,7 +230,11 @@
     bl(HD.bill(r)); anchors.bill=HP(...HD.tip);
     for (const o of (HD.lines||[])) if (!o.side || true) marks.push(A({},o,{a:HP(...o.a),b:HP(...o.b),nrm:o.n?[0,1,2].map(m=>hr[m]*o.n[0]+hd[m]*o.n[1]+hu[m]*o.n[2]):null}));
     const eyes=[1,-1].map(s=>({ p:HP(s*HD.r*HD.w*0.95, HD.eye[0], HD.eye[1]), n:[0,1,2].map(m=>hr[m]*s*0.94+hd[m]*0.34+hu[m]*0.10) }));
-    if (r.fish>0.5){ const fl=SP.fish||0.11, t=HP(0,HD.tip[1]*0.82,HD.tip[2]-0.005); const a=[t[0]-hr[0]*fl*0.5,t[1]-hr[1]*fl*0.5,t[2]-0.012], b=[t[0]+hr[0]*fl*0.5,t[1]+hr[1]*fl*0.5,t[2]-0.012];
+    if (r.fish>0.5&&SP.fishAt){   // a fish drawn pixel by pixel, so that its tail is there from every side: 1 = held across the bill, 2 = going down head first
+      const b0=B||camBasis({}), at2=(p,x,y)=>[p[0]+(x*b0.ct-y*b0.se*b0.stt)/S/SC,p[1]+(-x*b0.stt-y*b0.se*b0.ct)/S/SC,p[2]-y*b0.ce/S/SC], bx=hd[0]*b0.ct-hd[1]*b0.stt, down=r.fish>1.5, end=Math.abs(bx)<0.2;
+      const p=down?HP(...HD.tip):HP(0,SP.fishAt[end?1:0],-0.004), sx=bx<-0.2?-1:1;
+      for (const [x,y,t] of FISH[down?'down':end?'end':'side']){ const q=at2(p,x*sx,y); L.push({a:q,b:q,mat:'fish',tone:t,part:'fish',bias:0.09}); } }
+    else if (r.fish>0.5){ const fl=SP.fish||0.11, t=HP(0,HD.tip[1]*0.82,HD.tip[2]-0.005); const a=[t[0]-hr[0]*fl*0.5,t[1]-hr[1]*fl*0.5,t[2]-0.012], b=[t[0]+hr[0]*fl*0.5,t[1]+hr[1]*fl*0.5,t[2]-0.012];
       L.push({a,b,mat:'fish',tone:3,part:'fish',bias:0.09}); L.push({a:[a[0],a[1],a[2]-0.02],b:[t[0],t[1],t[2]-0.032],mat:'fish',tone:1,part:'fish',bias:0.085}); }
 
     // wings
@@ -312,6 +323,11 @@
     for (const l of G.L.filter(l=>l.fill)) line(l);
     for (const l of G.L.filter(l=>/leg/.test(l.part))) line(l);
     for (const l of G.L.filter(l=>!l.fill&&!/leg/.test(l.part))) line(l);
+    // the bill's shaded edge: where it stands free over the ground, one row of its darkest step goes under it (beside it, away from
+    // the light, when it points up or down), or a yellow bill is lost on sand
+    if (SP.billEdge&&seen.bill){ const q=seen.bill, X=q.map(p=>p[0]), Y=q.map(p=>p[1]), up=Math.max(...Y)-Math.min(...Y)>Math.max(...X)-Math.min(...X), e=[];
+      for (const side of [up,!up]) if (!e.length&&(side===up||Math.max(...X)>Math.min(...X))) for (const [x,y] of q){ const i=y*W+x, j=side?i+1:i+W; if ((side?x+1<W:y+1<H)&&!mat[j]&&/bill/.test(mat[i])&&!e.some(k=>k[1]===j)) e.push([i,j]); }
+      for (const [i,j] of e){ mat[j]=mat[i]; tone[j]=0; dep[j]=dep[i]; zw[j]=zw[i]; prt[j]=-2; lock[j]=1; } if (e.length===1) tone[e[0][0]]=0; }
     for (const m of G.marks) if (!m.nrm || vis(m.nrm)>(m.see||0.05)) line(m,m.only);
     for (const e of G.eyes){ if (vis(e.n)<=SP.HEAD.eyeSee || (r.waterZ!=null&&e.p[2]<r.waterZ)) continue; const v=projVert(e.p[0],e.p[1],e.p[2],B), x=Math.round(v.sx-0.5), y=Math.round(v.sy-0.5), i=y*W+x; if (x<0||x>=W||y<0||y>=H||!mat[i]||v.d-0.045>=dep[i]) continue;
       mat[i]='eye'; tone[i]=SP.HEAD.eyeTone; lock[i]=2; note('eye',x,y); }
@@ -332,7 +348,7 @@
     const at=(x,y)=>(x<0||x>=W||y<0||y>=H)?-1:pack[y*W+x], cp=(i,j)=>{ for (let c=0;c<3;c++) rgba[i*4+c]=rgba[j*4+c]; const a=rgba[i*4+3]; pack[i]=a<<24|rgba[i*4]<<16|rgba[i*4+1]<<8|rgba[i*4+2]; };
     for (let pass=0;pass<FLAT_TONES.cleanPasses;pass++){ let ch=0;
       for (let y=0;y<H;y++) for (let x=0;x<W;x++){ const i=y*W+x, c=pack[i]; if (c===-1||lock[i]===2) continue;
-        let twin=false; const near=new Map(); for (let dy=-1;dy<=1;dy++) for (let dx=-1;dx<=1;dx++){ if (!dx&&!dy) continue; const n=at(x+dx,y+dy); if (n===-1) continue; const j=(y+dy)*W+x+dx; if (n===c){ if (lock[j]!==2) twin=true; } else if (lock[j]!==2){ const e=near.get(n)||{n:0,j}; e.n+=(dx&&dy)?1:2; if (!lock[j]) e.n+=0.5; near.set(n,e); } }
+        let twin=false; const near=new Map(); for (let dy=-1;dy<=1;dy++) for (let dx=-1;dx<=1;dx++){ if (!dx&&!dy) continue; const n=at(x+dx,y+dy); if (n===-1) continue; const j=(y+dy)*W+x+dx; if (n===c){ if (lock[j]!==2) twin=true; } else if (lock[j]!==2){ const e=near.get(n)||{n:0,j}; e.n+=((dx&&dy)?1:2)*(lock[j]&&SP.lineWeight||1); if (!lock[j]) e.n+=0.5; near.set(n,e); } }
         let chk=false; if (!lock[i]||pass>=2) for (const [dx,dy] of [[1,1],[-1,1],[1,-1],[-1,-1]]){ const a=at(x+dx,y+dy),b=at(x+dx,y),d=at(x,y+dy); if (a===c&&b!==-1&&b===d&&b!==c) chk=true; }
         // a small island of one tone (one or two pixels) is a dot at 1x too
         if (twin&&!chk&&!lock[i]){ let four=0; for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) if (at(x+dx,y+dy)===c||at(x+dx,y+dy)===-1) four++; if (four===0&&pass<2) chk=true; }

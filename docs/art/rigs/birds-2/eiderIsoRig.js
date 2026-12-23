@@ -33,13 +33,16 @@
     white: { ramp:['#8a9292','#b0b7b6','#d5dad8','#e8ecea','#f6f8f7'] },
     black: { ramp:['#07090b','#0c0f12','#13181c','#1b2126','#262e34'] },
     cap:   { ramp:['#07090b','#0c0f12','#13181c','#1b2126','#262e34'] },
+    breast:{ ramp:['#93807a','#b39d95','#d3beb5','#e2d1c9','#eee1da'] },   // the drake's breast, a pale rose buff
+    back:  { ramp:['#78858a','#98a5a9','#b4c0c2','#c9d3d3','#dde4e3'] },   // the white back, a cool step under the head
     green: { ramp:['#5c7a63','#7a9a80','#9ab89e','#b1cab4','#c8dbca'] },
     bill:  { ramp:['#4f5a48','#6c7a60','#8d9b7c','#a6b296','#bfc9b2'] },
     leg:   { ramp:['#4c4d24','#686a32','#878a44','#a0a35e','#b9bb7e'] },
     brown: { ramp:['#2c1e14','#3c2a1c','#503826','#614632','#735540'] },
+    fawn:  { ramp:['#3f2d1f','#553d2b','#6e503a','#846349','#977559'] },   // the hen's head
     barred:{ ramp:['#22170f','#2f2016','#3f2c1e','#4d3727','#5c4432'] },
   };
-  const HEN={ white:'brown', black:'barred', cap:'barred', green:'brown' };
+  const HEN={ white:'fawn', black:'barred', cap:'brown', green:'brown', breast:'barred', back:'brown' };
   const N={ swim:{ hdy:0.062, hdz:0.098, na:0.7, ne:0.8, hp:-0.10 }, stand:{ hdy:0.070, hdz:0.120, na:0.7, ne:0.9, hp:-0.06 }, out:{ hdy:0.112, hdz:0.012, na:0.05, ne:0.0, hp:-0.10 }, tall:{ hdy:0.050, hdz:0.168, na:1.2, ne:1.3, hp:-0.02 }, low:{ hdy:0.115, hdz:0.060, na:0.4, ne:0.2, hp:-0.05 } };
   const W0={ waterZ:0 }, sw=(...o)=>mk({ f:1, pitch:0.02, z:0.020, tl:0.1, ta:0.12 },W0,N.swim,...o), ST=mk({ f:1, pitch:0.26, z:0.170, tl:0.1, ta:0.10, lm:1, fl:[0.012,0], fr:[-0.012,0] },N.stand), st=(...o)=>mk(ST,...o), AIR={ pitch:0.03, tl:0.35 };
   const DIVE=[[0,sw({ pitch:0.12, f:0.60, dh:0.30, eh:0.35, ph:0, ck:0.8, lk:0.8, hdz:0.090, hp:-0.3 })],[1,sw({ pitch:-0.40, z:0.030, f:0.50, dh:0.35, eh:0.35, ph:0, ck:0.8, lk:0.8, hdy:0.120, hdz:-0.050, na:-0.3, ne:-0.9, hp:-0.95, tl:0.5 })],[2,sw({ pitch:-0.90, z:0.000, f:0.55, dh:0.30, eh:0.30, ph:0, ck:0.8, lk:0.8, hdy:0.070, hdz:-0.100, na:-0.9, ne:-1.2, hp:-1.2, tl:0.7 })],[3,sw({ pitch:-1.20, z:-0.110, hdy:0.040, hdz:-0.090, na:-1.1, ne:-1.3, hp:-1.3, tl:0.8 })]];
@@ -87,15 +90,15 @@
       keys:[[0,mk(W0,N.low,{ f:0, dh:-0.10,eh:-0.12,ph:-0.12,sw:-0.05,es:-0.05,hs:0.3, wp:0.35, pitch:0.35, tl:1, lm:2, ha:0.8, z:0.17 })],[1,mk(W0,N.low,{ f:0, dh:0.60,eh:0.52,ph:0.35,sw:0.05,es:-0.05,hs:0.45, pitch:0.22, tl:0.9, lm:2, ha:1.0, z:0.06 })],[2,sw({ f:0.55, dh:0.32,eh:0.38,ph:0.1,ck:0.8,lk:0.85, pitch:0.08, z:0.025, tl:0.4 })]] },
   ];
   const SP={
-    file:'eiderIsoRig.js', global:'EiderIso', cell:[40,56], pivotY:40, rest:'stand', BODY, MATS, CLIPS, LOOKS:{ hen:HEN }, edgeDrop:1,
+    file:'eiderIsoRig.js', global:'EiderIso', cell:[40,56], pivotY:40, rest:'stand', BODY, MATS, CLIPS, LOOKS:{ hen:HEN }, edgeDrop:1, lineWeight:0.3,
     // white breast and back, black flanks, belly and stern
-    TRUNK:{ nose:0.035, rump:0.03, st:[[0.130,0.052,0.044,-0.050],[0.080,0.083,0.068,-0.078],[0.005,0.096,0.078,-0.092],[-0.080,0.084,0.070,-0.078],[-0.145,0.054,0.050,-0.046],[-0.185,0.028,0.034,-0.018]], mat:(i,s)=> i===0?'white':i===1?(s>-0.05?'white':'black'):i>=3?'black':s>0.3?'white':'black' },
-    NECK:{ seg:4, r:t=>0.046-0.008*t, mat:(t,s)=>t>0.55?(s<-0.2?'white':'white'):'white' },
-    HEAD:{ root:[0,0.115,0.030], follow:0.4, r:0.048, l:1.35, w:0.84, mat:(i,s)=>s>0.28&&i<4?'cap':'white', eye:[0.016,0.012], eyeSee:9, eyeTone:2, tip:[0,0.115,-0.022],
+    TRUNK:{ nose:0.035, rump:0.03, st:[[0.130,0.052,0.044,-0.050],[0.080,0.083,0.068,-0.078],[0.005,0.096,0.078,-0.092],[-0.080,0.084,0.070,-0.078],[-0.145,0.054,0.050,-0.046],[-0.185,0.028,0.034,-0.018]], mat:(i,s)=> i===0?'breast':i===1?(s>0.55?'white':s>-0.35?'breast':'black'):i>=3?'black':s>0.3?'white':'black' },
+    NECK:{ seg:4, r:t=>0.046-0.008*t, mat:(t,s)=>t>0.5?'white':'breast' },
+    HEAD:{ root:[0,0.115,0.030], follow:0.4, front:0.200, r:0.048, l:1.35, w:0.84, mat:(i,s)=>s>0.28&&i<4?'cap':'white', eye:[0.016,0.012], eyeSee:9, eyeTone:2, tip:[0,0.115,-0.022],
       bill:(r)=>[{ a:[0.010,0.048,0.006],b:[0.010,0.108,-0.022],mat:'bill',tone:2 },{ a:[-0.010,0.048,0.006],b:[-0.010,0.108,-0.022],mat:'bill',tone:2 }],
       lines:[{ a:[0.040,-0.050,0.000],b:[0.034,-0.064,-0.024],n:[0.9,-0.4,0],mat:'green',tone:2,part:'green',bias:0.02,see:0.1,only:['white'] },{ a:[-0.040,-0.050,0.000],b:[-0.034,-0.064,-0.024],n:[-0.9,-0.4,0],mat:'green',tone:2,part:'green',bias:0.02,see:0.1,only:['white'] }] },
     WING:{ root:[0.058,0.050,0.042], arm:0.130, fore:0.155, hand:0.180, chord:[0.185,0.195,0.180,0.135,0.055], lead:0.32, covert:0.58, under:(i,j)=>i>=3||j===1?'black':'white', upper:(i,j)=>j===0&&i<2?'white':'black',
-      shell:[[0.105,0.028,0.058,0.072,0.042,0.082,0.010],[0.045,0.010,0.086,0.092,0.058,0.102,0.000],[-0.040,0.006,0.084,0.092,0.054,0.100,-0.002],[-0.120,0.005,0.068,0.066,0.046,0.072,0.008],[-0.180,0.004,0.050,0.036,0.038,0.038,0.018],[-0.210,0.002,0.040,0.012,0.034,0.012,0.028]], shellMat:(i,j)=>i<3&&j<2?'white':'black' },
+      shell:[[0.105,0.028,0.058,0.072,0.042,0.082,0.010],[0.045,0.010,0.086,0.092,0.058,0.102,0.000],[-0.040,0.006,0.084,0.092,0.054,0.100,-0.002],[-0.120,0.005,0.068,0.066,0.046,0.072,0.008],[-0.180,0.004,0.050,0.036,0.038,0.038,0.018],[-0.210,0.002,0.040,0.012,0.034,0.012,0.028]], shellMat:(i,j)=>i<3&&j<2&&!(i===0&&j===1)?'back':'black' },
     TAIL:{ y:-0.170, z:0.014, len:0.080, quads:(t)=>{ const w=0.026+0.036*t; return [{ p:[[-0.022,0],[0.022,0],[w,0.055],[-w,0.055]], mat:'black' },{ p:[[-w,0.055],[w,0.055],[0.010,0.080],[-0.010,0.080]], mat:'black' }]; } },
     LEG:{ hip:[0.036,-0.036,-0.055], up:0.062, low:0.064, track:0.040, foot:[0.050,0.050], web:1, tone:2 },
     creature:{ label:BODY.label, species_id_proposed:'bird.common_eider', length_m:0.60, wingspan_m:0.95, mass_kg:2.1, body_centre_z:{ stand:0.170, float:0.020 }, draft_m:0.09, footprint_m:{ stand:[0.20,0.30], wings_open:[0.95,0.42] } },
@@ -166,6 +169,11 @@
     r.anim=anim; r.outline=opts.outline===true||(opts.outline==null&&KEYLINE_DEFAULT); r.flat=opts.flat!=null?!!opts.flat:FLAT_TONES.on;
     r.waterZ=opts.waterZ!==undefined?opts.waterZ:(p.waterZ!==undefined?p.waterZ:null); return r; }
 
+  // the small fish, [right, down, tone] in pixels from where the bill holds it: a dark back, a pale belly, a forked tail
+  const FISH={ side:[[1,-1,2],[0,-1,3],[0,0,3],[1,0,3],[2,0,2],[0,1,3],[1,1,2],[0,2,2],[-1,3,2],[0,3,2],[-2,4,2],[0,4,2]],
+    end:[[-3,0,3],[-2,-1,1],[-2,0,3],[-1,-1,1],[-1,0,3],[-1,1,3],[0,-1,1],[0,0,3],[1,0,1],[2,-1,1],[2,0,1],[3,-1,1],[3,1,1],[2,1,1]],
+    down:[[0,0,3],[1,0,2],[0,-1,3],[1,-1,2],[0,-2,2],[-1,-3,2],[0,-3,2],[1,-3,2],[-1,-4,2],[1,-4,2]] };
+
   // ---- geometry -------------------------------------------------------------------------------------
   // F: faces { v, n (one normal a corner, or none = flat), mat, matBack, ds (seen from both sides), part }.
   // L: drawn lines { a, b, mat, tone, part, bias }: legs, bill, stripes. One pixel wide, never lost between pixel centres.
@@ -197,6 +205,8 @@
     const HD=SP.HEAD, root=T(HD.root), cy_=Math.cos(r.hy), sy_=Math.sin(r.hy);
     const off=(y,z,x)=>[root[0]+(x||0)*cy_-y*Math.sin(r.hy*HD.follow), root[1]+(x||0)*sy_+y*Math.cos(r.hy*HD.follow), root[2]+z];
     const hc=off(r.hdy,r.hdz,r.hx);
+    // coming at us, a sitting bird's head falls right on its breast from this high camera: HEAD.front lifts it (metres) by as much as it faces us
+    if (B&&HD.front) hc[2]+=HD.front*r.f*Math.pow(Math.max(0,sy_*B.stt-cy_*B.ct),3)*Math.max(0,Math.cos(r.pitch))*clamp(r.hdz/0.06,0,1);
     if (B){   // the head's centre is set on a pixel, so eye, bill and stripes keep their pixels from frame to frame
       const v=projVert(hc[0]*SC,hc[1]*SC,hc[2]*SC,B), dx=(Math.round(v.sx-0.5)+0.5-v.sx)/S/SC, du=(v.sy-Math.round(v.sy-0.5)-0.5)/S/SC, yr=du*B.se; hc[0]+=dx*B.ct+yr*B.stt; hc[1]+=-dx*B.stt+yr*B.ct; hc[2]+=du*B.ce; }
     const hd=[-sy_*Math.cos(r.hp), cy_*Math.cos(r.hp), Math.sin(r.hp)], hu=[sy_*Math.sin(r.hp), -cy_*Math.sin(r.hp), Math.cos(r.hp)], hr=[cy_,sy_,0];
@@ -217,7 +227,11 @@
     bl(HD.bill(r)); anchors.bill=HP(...HD.tip);
     for (const o of (HD.lines||[])) if (!o.side || true) marks.push(A({},o,{a:HP(...o.a),b:HP(...o.b),nrm:o.n?[0,1,2].map(m=>hr[m]*o.n[0]+hd[m]*o.n[1]+hu[m]*o.n[2]):null}));
     const eyes=[1,-1].map(s=>({ p:HP(s*HD.r*HD.w*0.95, HD.eye[0], HD.eye[1]), n:[0,1,2].map(m=>hr[m]*s*0.94+hd[m]*0.34+hu[m]*0.10) }));
-    if (r.fish>0.5){ const fl=SP.fish||0.11, t=HP(0,HD.tip[1]*0.82,HD.tip[2]-0.005); const a=[t[0]-hr[0]*fl*0.5,t[1]-hr[1]*fl*0.5,t[2]-0.012], b=[t[0]+hr[0]*fl*0.5,t[1]+hr[1]*fl*0.5,t[2]-0.012];
+    if (r.fish>0.5&&SP.fishAt){   // a fish drawn pixel by pixel, so that its tail is there from every side: 1 = held across the bill, 2 = going down head first
+      const b0=B||camBasis({}), at2=(p,x,y)=>[p[0]+(x*b0.ct-y*b0.se*b0.stt)/S/SC,p[1]+(-x*b0.stt-y*b0.se*b0.ct)/S/SC,p[2]-y*b0.ce/S/SC], bx=hd[0]*b0.ct-hd[1]*b0.stt, down=r.fish>1.5, end=Math.abs(bx)<0.2;
+      const p=down?HP(...HD.tip):HP(0,SP.fishAt[end?1:0],-0.004), sx=bx<-0.2?-1:1;
+      for (const [x,y,t] of FISH[down?'down':end?'end':'side']){ const q=at2(p,x*sx,y); L.push({a:q,b:q,mat:'fish',tone:t,part:'fish',bias:0.09}); } }
+    else if (r.fish>0.5){ const fl=SP.fish||0.11, t=HP(0,HD.tip[1]*0.82,HD.tip[2]-0.005); const a=[t[0]-hr[0]*fl*0.5,t[1]-hr[1]*fl*0.5,t[2]-0.012], b=[t[0]+hr[0]*fl*0.5,t[1]+hr[1]*fl*0.5,t[2]-0.012];
       L.push({a,b,mat:'fish',tone:3,part:'fish',bias:0.09}); L.push({a:[a[0],a[1],a[2]-0.02],b:[t[0],t[1],t[2]-0.032],mat:'fish',tone:1,part:'fish',bias:0.085}); }
 
     // wings
@@ -306,6 +320,11 @@
     for (const l of G.L.filter(l=>l.fill)) line(l);
     for (const l of G.L.filter(l=>/leg/.test(l.part))) line(l);
     for (const l of G.L.filter(l=>!l.fill&&!/leg/.test(l.part))) line(l);
+    // the bill's shaded edge: where it stands free over the ground, one row of its darkest step goes under it (beside it, away from
+    // the light, when it points up or down), or a yellow bill is lost on sand
+    if (SP.billEdge&&seen.bill){ const q=seen.bill, X=q.map(p=>p[0]), Y=q.map(p=>p[1]), up=Math.max(...Y)-Math.min(...Y)>Math.max(...X)-Math.min(...X), e=[];
+      for (const side of [up,!up]) if (!e.length&&(side===up||Math.max(...X)>Math.min(...X))) for (const [x,y] of q){ const i=y*W+x, j=side?i+1:i+W; if ((side?x+1<W:y+1<H)&&!mat[j]&&/bill/.test(mat[i])&&!e.some(k=>k[1]===j)) e.push([i,j]); }
+      for (const [i,j] of e){ mat[j]=mat[i]; tone[j]=0; dep[j]=dep[i]; zw[j]=zw[i]; prt[j]=-2; lock[j]=1; } if (e.length===1) tone[e[0][0]]=0; }
     for (const m of G.marks) if (!m.nrm || vis(m.nrm)>(m.see||0.05)) line(m,m.only);
     for (const e of G.eyes){ if (vis(e.n)<=SP.HEAD.eyeSee || (r.waterZ!=null&&e.p[2]<r.waterZ)) continue; const v=projVert(e.p[0],e.p[1],e.p[2],B), x=Math.round(v.sx-0.5), y=Math.round(v.sy-0.5), i=y*W+x; if (x<0||x>=W||y<0||y>=H||!mat[i]||v.d-0.045>=dep[i]) continue;
       mat[i]='eye'; tone[i]=SP.HEAD.eyeTone; lock[i]=2; note('eye',x,y); }
@@ -326,7 +345,7 @@
     const at=(x,y)=>(x<0||x>=W||y<0||y>=H)?-1:pack[y*W+x], cp=(i,j)=>{ for (let c=0;c<3;c++) rgba[i*4+c]=rgba[j*4+c]; const a=rgba[i*4+3]; pack[i]=a<<24|rgba[i*4]<<16|rgba[i*4+1]<<8|rgba[i*4+2]; };
     for (let pass=0;pass<FLAT_TONES.cleanPasses;pass++){ let ch=0;
       for (let y=0;y<H;y++) for (let x=0;x<W;x++){ const i=y*W+x, c=pack[i]; if (c===-1||lock[i]===2) continue;
-        let twin=false; const near=new Map(); for (let dy=-1;dy<=1;dy++) for (let dx=-1;dx<=1;dx++){ if (!dx&&!dy) continue; const n=at(x+dx,y+dy); if (n===-1) continue; const j=(y+dy)*W+x+dx; if (n===c){ if (lock[j]!==2) twin=true; } else if (lock[j]!==2){ const e=near.get(n)||{n:0,j}; e.n+=(dx&&dy)?1:2; if (!lock[j]) e.n+=0.5; near.set(n,e); } }
+        let twin=false; const near=new Map(); for (let dy=-1;dy<=1;dy++) for (let dx=-1;dx<=1;dx++){ if (!dx&&!dy) continue; const n=at(x+dx,y+dy); if (n===-1) continue; const j=(y+dy)*W+x+dx; if (n===c){ if (lock[j]!==2) twin=true; } else if (lock[j]!==2){ const e=near.get(n)||{n:0,j}; e.n+=((dx&&dy)?1:2)*(lock[j]&&SP.lineWeight||1); if (!lock[j]) e.n+=0.5; near.set(n,e); } }
         let chk=false; if (!lock[i]||pass>=2) for (const [dx,dy] of [[1,1],[-1,1],[1,-1],[-1,-1]]){ const a=at(x+dx,y+dy),b=at(x+dx,y),d=at(x,y+dy); if (a===c&&b!==-1&&b===d&&b!==c) chk=true; }
         // a small island of one tone (one or two pixels) is a dot at 1x too
         if (twin&&!chk&&!lock[i]){ let four=0; for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) if (at(x+dx,y+dy)===c||at(x+dx,y+dy)===-1) four++; if (four===0&&pass<2) chk=true; }

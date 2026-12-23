@@ -2,7 +2,7 @@
   "sheet": "docs/art/rigs/birds-2/birds/sheets/Guillemot.png",
   "rig": "docs/art/rigs/birds-2/guillemotIsoRig.js",
   "global": "GuillemotIso",
-  "derivedFromRigSha256": "4e60b7d991e9697f319e70c331cbcdd4eb79b316655886166669de50eb0bd7f2",
+  "derivedFromRigSha256": "3fc6327104d26a08548dc3e4d7226780b70cb8f218aac3033ce703881fffedba",
   "engine": "V8 (Node, docs/art/rigs/birds-2/birds/tools/build.cjs)",
   "sheetRgbaSha256": "838677424cdce1d057cb4a831fd040ad8ec3c49a25f7fa1e48a8c5995a58f041",
   "cell": {

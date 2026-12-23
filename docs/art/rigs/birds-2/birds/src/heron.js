@@ -15,7 +15,7 @@
     bill:  { ramp:['#7d5c14','#ad8220','#d9a93a','#e8bf58','#f3d583'] },
     leg:   { ramp:['#29261f','#3d392f','#545041','#6b6654','#837d69'] },
     eye:   { ramp:['#8c7a12','#c9b021','#f0d23c','#f7e27a','#fcf0b0'] },
-    fish:  { ramp:['#5d6b73','#8795a0','#b3c0c8','#d5dfe4','#eef3f5'] },
+    fish:  { ramp:['#46606f','#6d8796','#9db4c0','#d3e0e6','#eef3f5'] },
   };
   const WET={ waterZ:BODY.wade }, DEPTH=BODY.wade;
   // necks: na/ne are absolute, so the S is the same whatever the trunk does
@@ -40,12 +40,12 @@
     { id:'poise', n:2, ms:800, loop:1, surface:'wading', gull:'stand', motion:{ v:0, vz:0, alt:[0,0], cycles:[2,6], note:'frozen over a fish, neck drawn back like a spring' },
       pose:i=>hunt({ hdy:0.190-0.016*i, hdz:0.160-0.012*i, hp:-0.42-0.12*i }) },
     { id:'strike', n:4, ms:90, surface:'wading', gull:'peck', motion:{ v:0, vz:0, alt:[0,0], next:'swallow', ring_frame:2, note:'f1 the lunge, f2 the bill under the water (smallest burst of splashRig.js at the bill), f3 out again with the fish' },
-      keys:[[0,hunt({ hdy:0.150, hdz:0.170, hp:-0.60 })],[1,hunt({ pitch:0.06, hdy:0.390, hdz:-0.090, na:0.05, ne:-0.80, hp:-0.85, z:0.480 })],[2,hunt({ pitch:-0.08, hdy:0.420, hdz:-0.245, na:-0.10, ne:-1.00, hp:-1.00, z:0.470 })],[3,hunt({ pitch:0.26, hdy:0.260, hdz:0.190, na:0.30, ne:0.35, hp:-0.12, fish:1, z:0.500 })]] },
+      keys:[[0,hunt({ hdy:0.150, hdz:0.170, hp:-0.60 })],[1,hunt({ pitch:0.06, hdy:0.390, hdz:-0.090, na:0.05, ne:-0.80, hp:-0.85, z:0.480 })],[2,hunt({ pitch:-0.08, hdy:0.420, hdz:-0.245, na:-0.10, ne:-1.00, hp:-1.00, z:0.470 })],[3,hunt({ pitch:0.24, hdy:0.272, hdz:0.165, na:0.30, ne:0.35, hp:-0.12, fish:1, z:0.500 })]] },
     { id:'roost', n:2, ms:1100, loop:1, surface:'perch', gull:'perch', motion:{ v:0, vz:0, alt:[0,0], note:'dry and hunched, neck sunk between the shoulders' },
       pose:i=>mk(STAND,N.hunch,{ pitch:0.62, z:0.515, fl:[0.012,0], fr:[0.012,0], hy:[0,0.40][i], hdz:[0.115,0.122][i], puff:0.3 }) },
     // ---- new states ----
-    { id:'swallow', n:4, ms:420, surface:'wading', gull:'stand', motion:{ v:0, vz:0, alt:[0,0], next:'stand', hold_frame:1, note:'THE PICTURE goes on: the fish held crosswise (f0, f1), bill up, down it goes' },
-      keys:[[0,st({ hdy:0.200, hdz:0.290, hp:-0.05, fish:1 })],[1,st({ hdy:0.190, hdz:0.310, hp:0.10, fish:1 })],[2,st({ hdy:0.120, hdz:0.380, na:0.8, ne:1.2, hp:1.00 })],[3,st({ hdy:0.135, hdz:0.345, na:0.5, ne:0.75, hp:0.30, puff:0.5, hy:0.2 })]] },
+    { id:'swallow', n:4, ms:420, surface:'wading', gull:'stand', motion:{ v:0, vz:0, alt:[0,0], next:'stand', hold_frame:1, note:'THE PICTURE goes on: the fish held crosswise (f0, f1), then bill up and down it goes, head first (f2)' },
+      keys:[[0,st({ hdy:0.200, hdz:0.290, hp:-0.05, fish:1 })],[1,st({ hdy:0.190, hdz:0.310, hp:0.10, fish:1 })],[2,st({ hdy:0.120, hdz:0.380, na:0.8, ne:1.2, hp:1.00, fish:2 })],[3,st({ hdy:0.135, hdz:0.345, na:0.5, ne:0.75, hp:0.30, puff:0.5, hy:0.2 })]] },
     { id:'stand_dry', n:2, ms:900, loop:1, surface:'ground', gull:'stand', motion:{ v:0, vz:0, alt:[0,0], note:'on sand, mud or grass' },
       pose:i=>dryst({ hy:[0,-0.45][i], hdz:[0.330,0.338][i] }) },
     { id:'walk_dry', n:8, ms:190, loop:1, surface:'ground', gull:'walk', motion:{ v:0.42, vz:0, alt:[0,0], note:'long slow strides on dry ground; the head waits, then thrusts' },
@@ -64,7 +64,7 @@
       keys:[[0,st({ hdy:0.135, hdz:0.400, na:0.7, ne:0.95 })],[1,st({ hdy:0.155, hdz:0.350, na:0.38, ne:0.68, puff:0.9 })]] },
   ];
   const SP={
-    file:'heronIsoRig.js', global:'HeronIso', cell:[64,96], pivotY:72, rest:'stand', BODY, MATS, CLIPS, edgeDrop:1,
+    file:'heronIsoRig.js', global:'HeronIso', cell:[64,96], pivotY:72, rest:'stand', BODY, MATS, CLIPS, edgeDrop:1, billEdge:1,
     TRUNK:{ nose:0.030, rump:0.05, st:[[0.200,0.044,0.050,-0.055],[0.140,0.072,0.078,-0.085],[0.050,0.088,0.090,-0.100],[-0.050,0.080,0.084,-0.090],[-0.150,0.056,0.062,-0.058],[-0.220,0.034,0.036,-0.030]], mat:(i,s)=> i===0?'neck':s>-0.35?'grey':'slate' },
     NECK:{ seg:9, r:t=>t<0.35?0.050-0.048*t:0.0332-0.010*(t-0.35), mat:(t,s)=>'neck' },
     HEAD:{ root:[0,0.185,0.020], follow:0.55, r:0.046, l:1.30, w:0.95, mat:()=>'white', eye:[0.026,-0.004], eyeSee:0.16, eyeTone:2, tip:[0,0.195,-0.008],
@@ -78,7 +78,7 @@
       shell:[[0.170,0.030,0.066,0.072,0.044,0.080,0.000],[0.090,0.012,0.098,0.092,0.062,0.102,-0.030],[-0.030,0.008,0.098,0.092,0.058,0.100,-0.040],[-0.150,0.006,0.080,0.070,0.048,0.078,-0.030],[-0.250,0.005,0.054,0.040,0.034,0.046,-0.014],[-0.310,0.003,0.036,0.014,0.024,0.016,0.004]],
       shellMat:(i,j)=> i>=4||(i>=2&&j===3)?'slate':'grey' },
     TAIL:{ y:-0.200, z:0.010, len:0.120, quads:(t)=>{ const w=0.034+0.050*t; return [{ p:[[-0.028,0],[0.028,0],[w,0.12],[-w,0.12]], mat:'grey' }]; } },
-    LEG:{ hip:[0.036,-0.040,-0.060], up:0.250, low:0.250, track:0.042, foot:[0.060,0.05], tone:2, trail:1 }, fish:0.13,
+    LEG:{ hip:[0.036,-0.040,-0.060], up:0.250, low:0.250, track:0.042, foot:[0.060,0.05], tone:2, trail:1 }, fishAt:[0.186,0.180],
     creature:{ label:BODY.label, species_id:'bird.great_blue_heron', length_m:1.17, wingspan_m:1.83, mass_kg:2.4, stands_m:1.1, body_centre_z:{ stand:0.52 }, footprint_m:{ stand:[0.25,0.45], wings_open:[1.83,0.6] } },
     TRANSITIONS:[['stand','stalk'],['stalk','stand'],['stand','poise'],['stalk','poise'],['poise','strike'],['poise','stalk'],['poise','stand'],['strike','swallow'],['strike','stand'],['swallow','stand'],['stand','takeoff'],['stalk','takeoff'],['poise','takeoff'],['roost','takeoff'],['stand_dry','takeoff'],['takeoff','fly'],
       ['fly','glide'],['glide','fly'],['fly','land'],['glide','land'],['land','stand'],['land','roost'],['land','stand_dry'],['stand','stand_dry'],['stand_dry','stand'],['stand_dry','walk_dry'],['walk_dry','stand_dry'],['walk_dry','stalk'],['stalk','walk_dry'],['stand_dry','preen'],['preen','stand_dry'],['stand_dry','roost'],['roost','stand_dry'],

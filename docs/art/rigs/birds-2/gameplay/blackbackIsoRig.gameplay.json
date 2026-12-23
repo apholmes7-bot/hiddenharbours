@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "blackbackIsoRig.js",
   "exportSymbol": "BlackBackIso",
-  "derivedFromRigSha256": "2823c6f94aa9a03f8b46dc84a1d2e5727ebeb380c3cab2936648e52d2a2fb70c",
+  "derivedFromRigSha256": "58e1ede5fa8e59a76ec11e0c866e08c926ccdc0776c95471c81712794c98b634",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",

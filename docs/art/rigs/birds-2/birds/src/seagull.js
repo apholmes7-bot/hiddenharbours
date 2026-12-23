@@ -7,6 +7,7 @@
   const BODY={ label:'HERRING GULL', length_m:0.60, wingspan_m:1.40, mass_kg:1.0, standZ:0.200, perchZ:0.190, floatZ:0.040, draft:0.05 };
   const MATS={
     white: { ramp:['#8e979c','#b0b8ba','#d9dcd8','#e8eae7','#f4f5f3'] },
+    breast:{ ramp:['#7b868c','#98a2a6','#bac1c1','#cdd2d0','#dfe2df'] },   // white in its own shade: breast and belly, one step under the head
     mantle:{ ramp:['#565f66','#6f7980','#8a9298','#9da5aa','#b0b7bb'] },
     tip:   { ramp:['#0f1214','#15191b','#1c2124','#252b2f','#2f363b'] },
     bill:  { ramp:['#7a5f1c','#ab862c','#d4a83a','#e2bd5e','#ecd088'] },
@@ -69,10 +70,10 @@
     return out;
   }
   const SP={
-    file:'seagullIsoRig.js', global:'SeagullIso', cell:[56,64], pivotY:46, rest:'stand', BODY, MATS, CLIPS, edgeDrop:1, exports:{ FLOCK, flock },
-    TRUNK:{ nose:0.030, rump:0.03, st:[[0.140,0.042,0.042,-0.042],[0.090,0.070,0.062,-0.070],[0.010,0.080,0.070,-0.080],[-0.075,0.066,0.060,-0.062],[-0.145,0.040,0.044,-0.034],[-0.185,0.024,0.032,-0.014]], mat:(i,s)=>s>0.5&&i>0&&i<4?'mantle':'white' },
-    NECK:{ seg:4, r:t=>0.043-0.008*t, mat:()=>'white' },
-    HEAD:{ root:[0,0.120,0.026], follow:0.4, r:0.046, l:1.28, w:0.90, mat:()=>'white', eye:[0.018,0.010], eyeSee:0.26, eyeTone:2, tip:[0,0.118,-0.012],
+    file:'seagullIsoRig.js', global:'SeagullIso', cell:[56,64], pivotY:46, rest:'stand', BODY, MATS, CLIPS, edgeDrop:1, billEdge:1, lineWeight:0.6, exports:{ FLOCK, flock },
+    TRUNK:{ nose:0.030, rump:0.03, st:[[0.140,0.042,0.042,-0.042],[0.090,0.070,0.062,-0.070],[0.010,0.080,0.070,-0.080],[-0.075,0.066,0.060,-0.062],[-0.145,0.040,0.044,-0.034],[-0.185,0.024,0.032,-0.014]], mat:(i,s)=>s>0.5&&i>0&&i<4?'mantle':i<2&&s<0.5?'breast':'white' },
+    NECK:{ seg:4, r:t=>0.043-0.008*t, mat:t=>t<0.35?'breast':'white' },
+    HEAD:{ root:[0,0.120,0.026], follow:0.4, front:0.190, r:0.046, l:1.28, w:0.90, mat:()=>'white', eye:[0.018,0.010], eyeSee:0.26, eyeTone:2, tip:[0,0.118,-0.012],
       bill:(r)=>[{ a:[0,0.052,-0.004],b:[0,0.116,-0.010],mat:'bill',tone:2 }], lines:[] },
     WING:{ root:[0.050,0.062,0.040], arm:0.195, fore:0.215, hand:0.250, chord:[0.155,0.160,0.138,0.090,0.022], lead:0.34, covert:0.72, under:(i,j)=>i===3||(i===2&&j===1)?'tip':'white', upper:(i,j)=>i===3||(i===2&&j===1)?'tip':j===1?'white':'mantle',
       spot:[0.62,0.84], spotMat:'white', spotOn:['tip'],

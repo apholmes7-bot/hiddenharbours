@@ -2,9 +2,9 @@
   "sheet": "docs/art/rigs/birds-2/birds/sheets/Heron.png",
   "rig": "docs/art/rigs/birds-2/heronIsoRig.js",
   "global": "HeronIso",
-  "derivedFromRigSha256": "3e56531f36a03c76d7bdf4036c34b12dd2153ef657cd78654466b9eddf8b5010",
+  "derivedFromRigSha256": "d4ddb7246f3d1a0219539a71f3ab24f5233c9ad268f0cc42ed592f2c3792a12b",
   "engine": "V8 (Node, docs/art/rigs/birds-2/birds/tools/build.cjs)",
-  "sheetRgbaSha256": "835d78135d3b63e5084bfcb192036c1cc58bbf0ce3e111232722616c2a2bd68d",
+  "sheetRgbaSha256": "9478814fb1519f6395737530dd042890c3ae71c601150a2fafcbeb6ead4ae763",
   "cell": {
     "w": 64,
     "h": 96

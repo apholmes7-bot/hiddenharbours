@@ -9,6 +9,10 @@ const fs=require('fs'), path=require('path'), X=require('./picture.cjs'), L=requ
 const SHOW={
   eagle:{ stills:[['sea','fly',0],['sea','fly',4],['sand','fly',6],['rock','glide',0],['sea','snatch',2],['rock','land',3],['rock','launch',1],['sand','perch',0]], flight:[['fly'],['glide'],['snatch']] },
   heron:{ stills:[['sea','fly',0],['sea','fly',4],['rock','fly',6],['sand','glide',0],['sea','takeoff',2],['sand','land',1],['sand','stand_dry',0],['sea','swallow',0]], flight:[['fly'],['glide'],['swallow']] },
+  eider:{ stills:[['sea','float',0],['rock','stand',0],['sand','walk',2],['sea','float_hen',0],['sea','fly',4],['sea','glide',0]], flight:[['fly'],['glide'],['fly_hen']] },
+  blackduck:{ stills:[['sea','float',0],['rock','stand',0],['sand','walk',2],['sand','stand',0],['sea','fly',4],['sea','glide',0]], flight:[['fly'],['glide']] },
+  seagull:{ stills:[['sea','float',0],['rock','stand',0],['sand','walk',2],['sand','call',1],['sea','fly',4],['sea','glide',0]], flight:[['fly'],['glide'],['dive']] },
+  blackback:{ stills:[['sea','float',0],['rock','stand',0],['sand','walk',2],['sand','call',1],['sea','fly',4],['sea','glide',0]], flight:[['fly'],['glide'],['dive']] },
 };
 const name=process.argv[2], OUT=path.resolve(process.argv[3]||path.join(__dirname,'..','..','review',name)); fs.mkdirSync(OUT,{recursive:true});
 const N=L.load(path.join(L.RIGS2,name+'IsoRig.js')).R, O=L.BEFORE(name).R, T=SHOW[name];

@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "heronIsoRig.js",
   "exportSymbol": "HeronIso",
-  "derivedFromRigSha256": "3e56531f36a03c76d7bdf4036c34b12dd2153ef657cd78654466b9eddf8b5010",
+  "derivedFromRigSha256": "d4ddb7246f3d1a0219539a71f3ab24f5233c9ad268f0cc42ed592f2c3792a12b",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",
@@ -248,7 +248,7 @@
       "loop": false,
       "next": "stand",
       "hold_frame": 1,
-      "note": "THE PICTURE goes on: the fish held crosswise (f0, f1), bill up, down it goes",
+      "note": "THE PICTURE goes on: the fish held crosswise (f0, f1), then bill up and down it goes, head first (f2)",
       "surface": "wading",
       "gull_fallback": "stand",
       "baked_z": [

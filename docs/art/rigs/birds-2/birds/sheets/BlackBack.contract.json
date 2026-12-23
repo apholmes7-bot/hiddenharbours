@@ -2,9 +2,9 @@
   "sheet": "docs/art/rigs/birds-2/birds/sheets/BlackBack.png",
   "rig": "docs/art/rigs/birds-2/blackbackIsoRig.js",
   "global": "BlackBackIso",
-  "derivedFromRigSha256": "2823c6f94aa9a03f8b46dc84a1d2e5727ebeb380c3cab2936648e52d2a2fb70c",
+  "derivedFromRigSha256": "58e1ede5fa8e59a76ec11e0c866e08c926ccdc0776c95471c81712794c98b634",
   "engine": "V8 (Node, docs/art/rigs/birds-2/birds/tools/build.cjs)",
-  "sheetRgbaSha256": "85537b01666c3a4a69bef6a84e8a6c3d9c9b3a6c86a74f6da0e667c9e52fe98f",
+  "sheetRgbaSha256": "839b0232099f4fc5eedc88247c79bdb6f092409e6a2105a73eac97ef3986b4a7",
   "cell": {
     "w": 56,
     "h": 80
