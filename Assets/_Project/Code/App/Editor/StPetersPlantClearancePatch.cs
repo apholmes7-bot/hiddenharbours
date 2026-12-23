@@ -1,0 +1,135 @@
+using System;
+using System.IO;
+using System.Text.RegularExpressions;
+using HiddenHarbours.Art;
+using HiddenHarbours.Core;
+using HiddenHarbours.World;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+namespace HiddenHarbours.App.Editor
+{
+    // Only the field asset referenced by the existing St Peters layer is written.
+    public static class StPetersPlantClearancePatch
+    {
+        public const string Path = "Assets/_Project/Data/Plants5/StPetersPlantField.asset";
+        public static void DryRun() => Apply(false);
+        public static void Write() => Apply(true);
+
+        static void Apply(bool write)
+        {
+            var def = AssetDatabase.LoadAssetAtPath<PlantFieldDefinition>(Path);
+            string next = PlantClearance.Encode(Build(def));
+            bool changed = next != def.Clearance.Mask;
+            if (write && changed)
+            {
+                def.Clearance.Mask = next;
+                EditorUtility.SetDirty(def);
+                AssetDatabase.SaveAssetIfDirty(def);
+            }
+            Debug.Log($"Plant clearance write={write} changed={changed} characters={next.Length}");
+        }
+
+        public static byte[] Build(PlantFieldDefinition d)
+        {
+            var c = d.Clearance;
+            var result = new byte[d.Width*d.Height];
+            var plan = StPetersTerrainPlan.LoadPlan();
+            var src = StPetersTerrainPlan.LoadFrozen();
+            float halfDiagonal = d.CellSize * Mathf.Sqrt(.5f);
+
+            void Stroke(Vector2 a, Vector2 b, float radius, PlantZone zone)
+            {
+                float reach = radius + halfDiagonal;
+                Vector2 lo = (Vector2.Min(a,b) - Vector2.one*reach - d.Origin) / d.CellSize;
+                Vector2 hi = (Vector2.Max(a,b) + Vector2.one*reach - d.Origin) / d.CellSize;
+                Vector2 delta = b-a;
+                for (int y = Mathf.Max(0,Mathf.FloorToInt(lo.y)); y <= hi.y && y < d.Height; y++)
+                for (int x = Mathf.Max(0,Mathf.FloorToInt(lo.x)); x <= hi.x && x < d.Width; x++)
+                {
+                    Vector2 p = d.Origin + new Vector2(x+.5f,y+.5f)*d.CellSize;
+                    float t = delta.sqrMagnitude == 0 ? 0 : Mathf.Clamp01(Vector2.Dot(p-a,delta)/delta.sqrMagnitude);
+                    if ((p-a-t*delta).sqrMagnitude <= reach*reach) result[y*d.Width+x] |= (byte)zone;
+                }
+            }
+            void Road(Vector2 a, Vector2 b, float radius)
+            {
+                Stroke(a,b,radius,PlantZone.Clear);
+                Stroke(a,b,radius+c.Verge,PlantZone.Verge);
+            }
+            Vector2 Point(PlanPoint p) => new Vector2((float)p.X,(float)p.Y);
+            foreach (var path in plan.Paths)
+            {
+                var line = TerrainPlanDerivation.PathLineOf(plan,src,path).R;
+                for (int i = 1; i < line.Length; i++) Road(Point(line[i-1]),Point(line[i]),path.Width/2);
+            }
+            var lanes = StPetersRoutines.BuildLaneTable();
+            for (int i = 0; i < lanes.Count; i++)
+            {
+                if (lanes.Parents[i] < 0) continue;
+                Vector2 a = lanes.Positions[i];
+                for (int v = 0; v < lanes.ViaCount[i]; v++)
+                {
+                    Vector2 b = lanes.Via[lanes.ViaStart[i]+v];
+                    Road(a,b,c.Route);
+                    a = b;
+                }
+                Road(a,lanes.Positions[lanes.Parents[i]],c.Route);
+            }
+
+            Color32[] Paint(string suffix)
+            {
+                var tex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Project/Data/Terrain/StPetersSplat"+suffix+".png");
+                if (tex.width != d.Width || tex.height != d.Height) throw new InvalidDataException("Plant grid differs from terrain");
+                return tex.GetPixels32();
+            }
+            var paths = Paint("F");
+            var lawns = Paint("E");
+            for (int i = 0; i < paths.Length; i++)
+            {
+                if (lawns[i].b > byte.MaxValue/2) result[i] |= (byte)PlantZone.Yard;
+                if (paths[i].r <= byte.MaxValue/2) continue;
+                var p = d.Origin + new Vector2(i%d.Width+.5f,i/d.Width+.5f)*d.CellSize;
+                Road(p,p,halfDiagonal);
+            }
+
+            foreach (string root in new[] { "Yards","ClamHoles","Dory","IslandShops","Tools","GinnyPlot","StPetersWharf" })
+                foreach (var item in src.ItemsOf(root)) Stroke(Point(item),Point(item),c.Fixture,PlantZone.Clear);
+            foreach (var building in src.Buildings) Stroke(Point(building.At),Point(building.At),c.Yard,PlantZone.Yard);
+
+            int doors = 0, trees = 0, fixtures = 0;
+            var prop = new Regex("bench|sign|step|workplace|dory|pick(ing)?bed|digspot|door|stair|noticeboard",RegexOptions.IgnoreCase);
+            var scene = EditorSceneManager.OpenPreviewScene(StPetersTerrainPlan.ScenePath);
+            try
+            {
+                foreach (var root in scene.GetRootGameObjects())
+                foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                {
+                    Vector2 p = t.position;
+                    if (t.parent != null && t.parent.name == "IslandWoods")
+                    {
+                        Stroke(p,p,c.Canopy,PlantZone.Wood);
+                        Stroke(p,p,c.Edge,PlantZone.Edge);
+                        trees++;
+                    }
+                    if (t.TryGetComponent<BuildingInterior>(out var room))
+                    {
+                        Road(room.DoorWorld,room.DoorWorld,c.Fixture);
+                        Stroke(p,p,c.Yard,PlantZone.Yard);
+                        doors++;
+                    }
+                    if (prop.IsMatch(t.name) || t.GetComponent<IInteractable>() != null)
+                    {
+                        Stroke(p,p,c.Fixture,PlantZone.Clear);
+                        fixtures++;
+                    }
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+            if (doors == 0 || trees < src.ItemsOf("IslandWoods").Count || fixtures == 0) throw new InvalidDataException("Incomplete St Peters census");
+            Debug.Log($"Plant clearance paths={plan.Paths.Length} route nodes={lanes.Count} doors={doors} trees={trees} fixtures={fixtures}");
+            return result;
+        }
+    }
+}

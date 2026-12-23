@@ -17,6 +17,7 @@ namespace HiddenHarbours.Art
         public PlantSpeciesDef[] Species = Array.Empty<PlantSpeciesDef>();
         public PlantGroupDef[] Groups = Array.Empty<PlantGroupDef>();
         public MeadowSettings Meadow;
+        public PlantClearance Clearance = new PlantClearance();
         public Material Material;
         public PlantFieldSite[] Authored = Array.Empty<PlantFieldSite>();
         // The clump law the recipe scatter grows under. None = the scatter as it shipped. Declared after

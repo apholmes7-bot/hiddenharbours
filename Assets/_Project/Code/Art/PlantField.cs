@@ -181,6 +181,7 @@ namespace HiddenHarbours.Art
                 foreach (var cell in sp.Cells)
                     _cells.Add((sp.Code, cell.Stage, cell.Season, cell.Variant, cell.Tide), cell);
             }
+            _zones = Definition?.Clearance?.Decode(Width * Height);
             RegisterGroups();
             _sites.Clear(); _plane = new byte[Width * Height];
             ReadCalendar(); MissingCells = 0; DormantCells = 0;
@@ -232,6 +233,7 @@ namespace HiddenHarbours.Art
                     RefreshSite(site); _sites.Add(site);
                 }
             }
+            ClearSightLines();
             if (createMeshes) BuildChunks(); else ClearChunks();
             if (createMeshes && SunShadowStrength > 0) BuildShadows();
             _nextTick = Time.unscaledTime + SlowTickSeconds;

@@ -75,6 +75,7 @@ namespace HiddenHarbours.Art
 
             bool Open(float x, float y)
             {
+                if ((Zone(Column(x),Row(y)) & (PlantZone.Clear | PlantZone.Wood | PlantZone.Yard)) != 0) return false;
                 var g = _ground.Sample(x,y);
                 return !g.Excluded && g.Recipe >= 0 && Recipes[g.Recipe] == m.Recipe && g.Material == m.Material;
             }
