@@ -396,7 +396,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 int low = noons.OrderBy(Water).First();
                 int mid = noons.OrderBy(d => Mathf.Abs(Water(d) - env.ActiveTideProfile.MeanLevel)).First();
                 foreach (var (hour, day, light) in compare
-                    ? new[] { (12, low, "low"), (12, mid, "middle"), (12, 9, "summer"), (18, 9, "sunset"),
+                    ? new[] { (12, low, "low"), (12, mid, "middle"), (12, 8, "summer"), (18, 8, "sunset"),
                               (12, 41, "autumn"), (12, 69, "winter") }
                     : new[] { (12, 9, "summer"), (18, 41, "sunset"), (12, 69, "winter"), (23, 9, "night") })
                 {
@@ -406,8 +406,12 @@ namespace HiddenHarbours.Tests.PlayMode
                     yield return new WaitForSeconds(0.45f);
                     for (int i = 0; i < 8; i++) yield return null;
                     Debug.Log($"GroundYear {region} {light} {clock.Season} {clock.HourOfDay} {Shader.GetGlobalColor("_DayNightTint")}");
-                    foreach (var (place, x, y) in Stations(region))
+                    foreach (var (place, px, py) in Stations(region))
                     {
+                        // The field survey point is now woodland. Use the open meadow and the
+                        // sandward side of the flats so the flood still leaves ground in view.
+                        var (x, y) = compare && region == StPeters && place == "field" ? (-15, -27)
+                            : compare && !tide && place == "flats" ? (-53, 31) : (px, py);
                         if (compare)
                         {
                             if (tide && place != "flats" && place != "shore") continue;
@@ -431,7 +435,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         var look = new MaterialPropertyBlock();
                         _ground.GetPropertyBlock(look);
                         var cover = look.GetTexture("_GroundPaint");
-                        if (pass != "old")
+                        if (pass != "old" && pass != "before")
                         {
                             Assert.IsNotNull(cover);
                             Assert.AreEqual(1520, cover.width);
