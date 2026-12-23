@@ -736,8 +736,8 @@
     "o": {}
    },
    "at": [
-    -36.4,
-    40.2
+    172,
+    -10.4
    ],
    "cell": 4,
    "footMetres": [
@@ -745,23 +745,22 @@
     6.6
    ],
    "footprint": [
-    -38.8,
-    38.079,
-    -34,
-    42.321
+    169.6,
+    -12.521,
+    174.4,
+    -8.279
    ],
    "door": {
     "at": [
-     -36.4,
-     38.079
+     172,
+     -12.521
     ],
     "wall": "s"
    },
-   "sortY": 38.079,
+   "sortY": -12.521,
    "isNew": true,
    "open": "s",
-   "proposed": true,
-   "why": "At the shore end of the Shore Walk, for a boat a boy could own. The ground there was not checked in the scene."
+   "why": "On level ground across the shore trail from the bait shed. Boats go by cart to the slip."
   },
   {
    "id": "root_cellar",
@@ -1496,12 +1495,20 @@
    "surface": "dirt",
    "pts": [
     [
-     -36.4,
-     34.5
+     177.9,
+     -14.1
     ],
     [
-     -36.4,
-     38.08
+     175,
+     -14.45
+    ],
+    [
+     172,
+     -14
+    ],
+    [
+     172,
+     -12.521
     ]
    ],
    "ends": [
@@ -2238,8 +2245,8 @@
     "cell": "_d4"
    },
    "at": [
-    -32.4,
-    36.9
+    168.9,
+    -13.5
    ]
   },
   {
@@ -2250,8 +2257,8 @@
     "cell": "_4"
    },
    "at": [
-    -33.4,
-    37.7
+    167.9,
+    -12.7
    ]
   },
   {
@@ -2261,8 +2268,8 @@
     "piece": "buckets"
    },
    "at": [
-    -31.7,
-    36.1
+    169.6,
+    -14.3
    ]
   },
   {
@@ -3528,8 +3535,8 @@
    "id": "door_boathouse",
    "kind": "doorLantern",
    "at": [
-    -35.5,
-    38.379
+    172.9,
+    -12.221
    ],
    "lit": "dusk to bedtime",
    "by": "the household"
@@ -3773,8 +3780,8 @@
    "id": "mending_boathouse",
    "name": "a boat corner",
    "at": [
-    -32.4,
-    36.6
+    168.9,
+    -13.8
    ],
    "parts": [
     [

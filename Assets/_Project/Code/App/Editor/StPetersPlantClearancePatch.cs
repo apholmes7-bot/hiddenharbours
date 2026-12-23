@@ -78,7 +78,6 @@ namespace HiddenHarbours.App.Editor
             var village = new HallSquarePlan();
             foreach (var path in village.Rows("paths"))
             {
-                if (path.Get("id").Text == "walk_boathouse") continue;
                 var line = HallSquarePlan.Line(path.Get("pts"));
                 for (int i = 1; i < line.Length; i++) Road(line[i-1],line[i],path.Get("widthMetres").Float("width")/2);
             }
@@ -86,7 +85,7 @@ namespace HiddenHarbours.App.Editor
             // including the front edge where tall flowers can project through the steps.
             foreach (var row in village.Rows("buildings"))
             {
-                if (row.Get("id").Text == "boathouse" || row.Get("id").Text == "fog_bell") continue;
+                if (row.Get("id").Text == "fog_bell") continue;
                 var bounds = row.Get("footprint")?.Items;
                 if (bounds == null) continue;
                 float x0 = bounds[0].Float("west"), x1 = bounds[2].Float("east");

@@ -258,7 +258,7 @@ namespace HiddenHarbours.App.Editor
                 wanted.Add(Want(GameObjectYaml(go,key,parts.ToArray()),key,"GameObject"));
             }
 
-            foreach (var row in plan.Rows("buildings").Where(r => r.Has("isNew") && !r.Has("replaces") && r.Get("id").Text != "boathouse" && r.Get("id").Text != "fog_bell" || r.Get("id").Text == "ice_house"))
+            foreach (var row in plan.Rows("buildings").Where(r => r.Has("isNew") && !r.Has("replaces") && r.Get("id").Text != "fog_bell" || r.Get("id").Text == "ice_house"))
             {
                 string key = row.Get("id").Text;
                 var p = HallSquarePlan.At(row);
@@ -278,7 +278,7 @@ namespace HiddenHarbours.App.Editor
                 Stand(key,p,HallSquarePlan.SpriteFor(row),row.Get("sortY").Float("sort"),blocks.ToArray());
             }
 
-            foreach (var row in plan.Rows("things").Where(t => t.Get("group").Text != "light" && t.Get("group").Text != "cluster:mending_boathouse"))
+            foreach (var row in plan.Rows("things").Where(t => t.Get("group").Text != "light"))
             {
                 string key = row.Get("id").Text;
                 var p = HallSquarePlan.At(row);

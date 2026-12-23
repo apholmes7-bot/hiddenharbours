@@ -561,12 +561,12 @@
   ],
   "maps": [
     {"role": "height", "path": "Assets/_Project/Data/Terrain/StPetersSeabed_HeightTex.png", "values": "def33a0468ec564a70b6f2734dcd8322d3d517f5b2c9e8631d76e4f70e67b360", "file": "a809816f04ea1fa90400d7f3b11b74ad045f7e44c9c8395e8796b50ef4281dd0"},
-    {"role": "splatA", "path": "Assets/_Project/Data/Terrain/StPetersSplatA.png", "values": "ebf21d449a8baada2c3d5681e8f469dee70a8d48c1b01e15327c6c1a811a5ef8", "file": "0ae57d1a41e20fc9c628d66c62d9878c41ee55b406d1545e60c07d7779789514"},
-    {"role": "splatB", "path": "Assets/_Project/Data/Terrain/StPetersSplatB.png", "values": "376c801316c9d9b72b785eb6da70ae457a7436521e83049eba179d216030e1ac", "file": "847f5e8dee5c998473c8a6aaf445f05f017ffb0a07e9b4953b60eebd15c17f56"},
+    {"role": "splatA", "path": "Assets/_Project/Data/Terrain/StPetersSplatA.png", "values": "c8bc76b61ec5e96c6e741416d9b53bedb008c65c9ae4193ba7b1826381ab9122", "file": "afb6f82fb589e6807aada6af612050aba174fdf633bdadf052a7bc0c168de477"},
+    {"role": "splatB", "path": "Assets/_Project/Data/Terrain/StPetersSplatB.png", "values": "c55205a2d42f0549a7a41c0a41beee9a33a435c3d69c25ec1870014ec8b87ee1", "file": "55aea006f3cdb661fbcf26006b9edb1df00b61b82223e6fd1ef980f59d1c4dad"},
     {"role": "splatC", "path": "Assets/_Project/Data/Terrain/StPetersSplatC.png", "values": "1446191c35aec7efdee981599eb49c248bea3c95dba9e193e91ae59a0465542d", "file": "fa20ee24ece3cbd049b3d0cbfa9f6d57f189d580c4870d5f2975c01a4b0e2dce"},
     {"role": "splatD", "path": "Assets/_Project/Data/Terrain/StPetersSplatD.png", "values": "2f6bb920f8514b908272a43794419210b63fc5339359d6fb4d06a0b44e125c92", "file": "129779a8bd77dadcd0d8c38b35274a7099e4dab79d7066c4e11af8673a245150"},
     {"role": "splatE", "path": "Assets/_Project/Data/Terrain/StPetersSplatE.png", "values": "55fde9aeb795575267f42b3f67cf57d5e1b4a76d2ab56882bd2ddc2233b15657", "file": "4b84542ff4f90401bb9b8194508a7fba5d952709e01878c5057da43a930ad502"},
-    {"role": "splatF", "path": "Assets/_Project/Data/Terrain/StPetersSplatF.png", "values": "7482d62d8bafdf694c6ae4e31473d976826e8f6fbdba22e614fa530925b80a7a", "file": "43f3b57f65fe918e5106010f53f4c7769fc572e6394bb04338750e24150c49ed"},
+    {"role": "splatF", "path": "Assets/_Project/Data/Terrain/StPetersSplatF.png", "values": "584527300c7c1feec6576b6526a910cbc148a33b8e606724863c02bd45d29be8", "file": "26c9768c1755e2b03c9f90f77700449e627867375d02584361a5ff4f1972e2e8"},
     {"role": "still", "path": "Assets/_Project/Data/Terrain/StPetersStillWater.png", "values": "38df5c2b28d2504fda1e654e80c1e2fdfe325031ee93135597729285f25930e2", "file": "42fa97df3f4087e39c36ff18abcc9a6dceb3f3e55d601137be7a30cfd2334f3f"}
   ]
 }
