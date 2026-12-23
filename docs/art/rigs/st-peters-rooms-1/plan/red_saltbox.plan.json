@@ -56,8 +56,8 @@
     { "key": "vaseFlowers", "colourway": "mixed", "x": -2.4, "y": 1.75, "z": 0.75, "faces": "south", "frame": 4 },
     { "key": "kitchenChair", "colourway": "cream", "x": -2.4, "y": 0.98, "faces": "south", "frame": 4, "blocks": { "x0": -2.62, "x1": -2.18, "y0": 0.76, "y1": 1.2 } },
     { "key": "kitchenChair", "colourway": "cream", "x": -2.4, "y": 2.52, "faces": "north", "frame": 0, "blocks": { "x0": -2.62, "x1": -2.18, "y0": 2.3, "y1": 2.74 } },
-    { "key": "potPlant", "colourway": "bloom", "x": -2.95, "y": 3.75, "faces": "south", "frame": 4, "blocks": { "x0": -3.13, "x1": -2.77, "y0": 3.57, "y1": 3.93 } },
-    { "key": "potPlant", "colourway": "green", "x": -2.5, "y": 3.85, "faces": "south", "frame": 4, "blocks": { "x0": -2.68, "x1": -2.32, "y0": 3.67, "y1": 4.03 } },
+    { "key": "potPlant", "colourway": "bloom", "x": -3.06, "y": 3, "faces": "south", "frame": 4, "blocks": { "x0": -3.24, "x1": -2.88, "y0": 2.82, "y1": 3.18 } },
+    { "key": "potPlant", "colourway": "green", "x": -3.06, "y": -0.62, "faces": "south", "frame": 4, "blocks": { "x0": -3.24, "x1": -2.88, "y0": -0.8, "y1": -0.44 } },
     { "key": "sewingMachine", "colourway": "red", "x": -1.3, "y": 3.8, "faces": "north", "frame": 0, "blocks": { "x0": -1.75, "x1": -0.85, "y0": 3.56, "y1": 4.04 } },
     { "key": "doorMat", "colourway": "rope", "x": 0, "y": 3.75, "faces": "south", "frame": 4 },
     { "key": "jarShelf", "colourway": "full", "x": 2.72, "y": -3.96, "faces": "south", "frame": 4, "blocks": { "x0": 2.22, "x1": 3.22, "y0": -4.13, "y1": -3.79 } },
@@ -108,7 +108,7 @@
     "parlour lamp"
    ],
    "festive": [
-    { "key": "festiveTree", "colourway": "dressed", "x": -1.25, "y": 2.75, "faces": "south", "frame": 4, "blocks": { "x0": -1.67, "x1": -0.83, "y0": 2.33, "y1": 3.17 } },
+    { "key": "festiveTree", "colourway": "dressed", "x": -2.31, "y": 3.72, "faces": "south", "frame": 4, "blocks": { "x0": -2.73, "x1": -1.89, "y0": 3.3, "y1": 4.14 } },
     { "key": "garlandWall", "colourway": "fir", "x": -2.45, "y": -4.13, "faces": "south", "frame": 4 }
    ]
   }
