@@ -50,7 +50,13 @@ namespace HiddenHarbours.Art
                 light.DrawsBloom = !beam;
                 light.Range = head ? def.LensGlowMetres : Mathf.Min(def.TailGlowRange, def.LensGlowMetres);
                 light.EdgeSoftness = 1;
-                light.CoreBoost = def.LensBoost;
+                if (!beam)
+                {
+                    var glass = GlassLook.Current;
+                    var lens = glass.NavLens;
+                    lens.Bands = 0;
+                    light.SetGlass(lens, !head, glass.PixelsPerMetre);
+                }
                 light.Intensity = beam ? def.RoadPoolIntensity : head ? def.HeadlightIntensity : def.TailIntensity;
                 light.ReachMetres = beam ? def.HeadlightRange : head ? 0 : def.TailPoolMetres;
                 if (beam)
