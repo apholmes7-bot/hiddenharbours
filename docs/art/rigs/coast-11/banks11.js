@@ -21,7 +21,7 @@
   const { hash2, clamp } = P, FL = Math.floor, RD = Math.round, PXM = .766 * 32;
   const TOP = 62, UNDER = 16, W = 132, hx = (h) => parseInt(h.slice(1), 16);
   /* w: width at the brow. open: the left side stands free. rim: rows of grass rim up its open side */
-  const SHAPE = [{ w: 112 }, { w: 84 }, { w: 78, open: 1, rim: 16 }, { w: 54, open: 1, rim: 40 }];
+  const SHAPE = [{ w: 112 }, { w: 84 }, { w: 78, open: 1, rim: 14 }, { w: 54, open: 1, rim: 26 }];
   const FORMS = {};
   [2, 3, 4, 5, 6.5, 8, 9.5].forEach((m, i) => { const px = RD(m * PXM); FORMS['Bank' + String(m).replace('.', '')] = { metres: m, px, cell: [W, TOP + px + UNDER], seed: 3001 + i * 97, role: 'bank', skins: m > 7 ? ['red', 'tan'] : ['red', 'tan', 'soil'] }; });
   [2, 3, 4, 5].forEach((m, i) => { const px = RD(m * PXM); FORMS['Steps' + m] = { metres: m, px, cell: [W, TOP + px + UNDER], seed: 3701 + i * 89, role: 'path steps', steps: 1, skins: ['soil'] }; });
@@ -30,6 +30,9 @@
   /* a path that climbs toward you, up through the lip of a drop that faces away (lip11.js, TurfLip_Away). Foot point at its near, high end; it is as long as
      the ground it crosses, not as tall as the drop */
   [2, 3, 4].forEach((m, i) => { const px = RD(m * 36); FORMS['Rise' + m] = { metres: m, px, cell: [W, TOP + px + UNDER], seed: 4457 + i * 73, role: 'path steps from behind', steps: 3, back: 1, skins: ['soil'] }; });
+
+  /* a slip: a road that goes down to the water across the screen, from left to right (mirrored, right to left), with logs sunk in it to haul boats over. Foot point under its middle */
+  FORMS.Slip4 = { metres: 4, px: 54, cell: [W, TOP + 54 + UNDER], seed: 4733, role: 'slip', steps: 4, back: 1, skins: ['soil'] };
 
   /* the wall's own face, kept: colour row and band, and the way each texel looks */
   const faces = {}, faceOf = (skin, a) => { const k = skin + a; if (!faces[k]) { const ch = C.face(skin, a, 'wall').ch; faces[k] = { i: ch._index, n: ch._normal }; } return faces[k]; };
@@ -44,21 +47,42 @@
     for (let y = y0 + 6 + FL(hash2(1, 4, s) * 8), i = 0; y < y1 - 4; i++) { const h = 7 + FL(hash2(i, 5, s) * 7), r = 4 + FL(hash2(i, 6, s) * 4), w = 3 + FL(hash2(i, 7, s) * 2); for (let k = 0; k < h; k++) { const u = k / (h - 1), c = RD(r * Math.sqrt(u)), wd = Math.max(2, RD(w * (1.1 - .5 * u))); for (let q = 0; q < wd; q++) put(y + k, c - q + 1, k < 3 ? (lit ? 4 : 3) : u > .75 ? 1 : q === 0 ? (lit ? 3 : 1) : 2); } y += h + 4 + FL(hash2(i, 8, s) * 14); }
   }
 
+  /* A LOW BANK OF EARTH, drawn for its own height (the wall's soil tile is 9 m of calm: a 3 m piece of it is a blank panel). Three bands, broken like stairs:
+     SHADE under the overhang, the BARE EARTH, and the SKIRT of what came down, which leans out at the foot and takes the light. In the bare earth the crust hangs over in
+     one to three places and the earth under it has crumbled out. At both ends of a piece every band comes back to one height and one tone, so neighbours join without a seam.
+     Returns the tone per pixel: [row's tier, step, looks x, looks y] */
+  const EARTH = [[-1, 1, .06, .30], [-1, 2, .16, .06], [-1, 3, .04, 0], [0, 2, -.02, -.02], [0, 3, -.24, -.02], [0, 4, -.08, -.46]];
+  function earth(H, x0, x1, s, over) {
+    const v = new Uint8Array(W * (H + 4)).fill(3), J = (x, len, c) => hash2(FL(x / len), c, s), put = (x, y, t) => { if (x > x0 + 6 && x < x1 - 7 && y >= 0 && y < H + 4) v[y * W + x] = t; }, w1 = x1 - x0 - 20;
+    const e = (x) => { const u = clamp(Math.min(x - x0 - 4, x1 - 5 - x) / 13, 0, 1); return u * u * (3 - 2 * u); }, shade = (x) => RD(H * .30 + e(x) * ((P.fbmP(x / 150, .3, 3, 1, s + 21, 2) - .5) * H * .36 + (J(x, 11, 1) - .5) * 9 + (J(x, 4, 2) - .5) * 3));
+    for (let x = 0; x < W; x++) for (let y = 0, k = Math.max(shade(x), over(x) + 4); y < H + 4; y++) if (y < k) v[y * W + x] = 2; else if (y > H - 4 - FL(e(x) * 3 * J(x, 6, 3))) v[y * W + x] = 4;
+    /* the crust: one long lip, on a higher bank two or three, each below and beside the last. Its top takes the light, the earth under it has crumbled out */
+    const n = H < 84 ? 1 : H < 130 ? 2 : 3, from = H * .40, to = H * .74; let side = J(0, 1, 5) < .5 ? 0 : 1;
+    for (let q = 0; q < n; q++, side ^= 1) { const w = RD(w1 * (.52 + .26 * J(q, 1, 6))), a = RD(x0 + 10 + (side ? w1 - w : 0)), y = RD(from + (to - from) * (n === 1 ? .2 + .3 * J(q, 1, 7) : (q + .5) / n)), slope = (J(q, 1, 8) - .5) * w * .13; let bend = 0;
+      for (let d = 0; d < w; d++) { if (d % 9 === 0) bend = RD((J(d, 9, 9 + q) - .5) * 8); const u = (d + .5) / w * 2 - 1, k = Math.pow(1 - u * u, .55), Y = y + RD(slope * u) + bend + (J(d, 4, 19 + q) < .3 ? 1 : 0), th = RD(k * (3 + H / 60 + 2.4 * J(d, 9, 29 + q))), fall = RD(k * (H * .07 + H * .10 * J(d, 7, 39 + q) + 3 * J(d, 3, 49 + q))), crown = J(d, 13, 59 + q) < .76 ? RD(k * (2 + 3 * J(d, 9, 69 + q))) : 0, X = a + d;
+        if (th < 2) continue; for (let i = 1; i <= crown; i++) put(X, Y - i, i < 3 && J(d, 13, 79 + q) < .6 ? 5 : 4); for (let i = 0; i < th; i++) put(X, Y + i, i < th * .5 && th > 4 ? 0 : 1); for (let i = th; i < th + fall; i++) put(X, Y + i, 2); } }
+    /* the skirt: heaps of what came down, steep on the left and long on the right, one before the other: lit, then the bank's own tone, then a flank in shade */
+    const m = Math.max(1, RD(w1 / 42)), heap = []; for (let q = 0; q < m; q++) heap.push([x0 + 12 + (q + .2 + .6 * J(q, 1, 81)) * w1 / m, H * (.16 + .17 * J(q, 1, 82)), 12 + 8 * J(q, 1, 83) + H * .05, 20 + 15 * J(q, 1, 84) + H * .10, q]); heap.sort((a, b) => b[1] - a[1]);
+    for (const [c, h, l, r, q] of heap) for (let x = RD(c - l); x < c + r; x++) { const u = x < c ? (c - x) / l : (x - c) / r, top = RD(H - h * Math.pow(Math.max(0, 1 - Math.pow(u, 1.5)), .8) + (J(x, 5, 91 + q) - .5) * 4), z = (x - c) / r; for (let y = top; y < H + 4; y++) { const f = (y - top) / Math.max(1, H - top), cut = .10 + .34 * f + (J(y, 5, 95 + q) - .5) * .16; put(x, y, z < cut - .30 - .22 * J(x, 7, 99) && f < .72 ? 5 : z < cut ? 4 : z < cut + .34 ? 3 : 2); } }
+    return v;
+  }
+
   function paint(im, F, o) {
     const S = SHAPE[o.variant], s = o.seed, H = F.px, m = o.mirror, X = (x) => m ? W - 1 - x : x, r = (a, b) => hash2(a, b, s), soilSkin = o.skin === 'soil';
     const x0 = (W - S.w) >> 1, x1 = x0 + S.w, eL = breaks(s + 1, 9, H), eR = breaks(s + 2, 9, H), eT = breaks(s + 3, 7, H), f = faceOf(o.skin, S.open ? (m ? 'SE' : 'SW') : 'S'), at0 = FL(r(1, 1) * 384);
     const crest = (x) => RD((hash2(FL(x / 9), 5, s) - .5) * 3), toe = (x) => H + RD((hash2(FL(x / 7), 6, s) - .6) * 4) - (x < x0 + 4 || x > x1 - 5 ? 2 : 0);
     const A = (y) => x0 + eL[y] - (S.open ? RD(5 * y / H) : 0), Z = (y) => x1 + eR[y], side = (y) => S.open ? clamp(5 + RD(H / 26), 7, 11) + RD(eT[y] * .8) : 0;
+    const wide = P.fbmP, deep = clamp(H * .27, 13, 34), ap = (x) => RD(deep * (.62 + .7 * wide(x / 132, .5, 2, 1, s + 9, 2)) + (hash2(FL(x / 11), 8, s) - .5) * 9 + (hash2(FL(x / 5), 9, s) - .5) * 4), own = soilSkin && earth(H, x0, x1, s, ap);
     /* 1 the face, and its open side: the same stone a step lighter where it turns to the light, two darker where it turns away */
     for (let y = 0; y < H + 3; y++) { const v = Math.min(y, H - 1); for (let x = A(v); x < Z(v); x++) { if (y < crest(x) || y >= toe(x)) continue;
-      const q = (y * 384 + ((at0 + (m ? -x : x)) % 384 + 384) % 384) * 4, row = f.i[q], fam = row < 6 ? 0 : row < 12 ? 6 : -1, sd = x < A(v) + side(v); let tr = fam < 0 ? 0 : row - fam - 3, bs = row - tr - 3, bd = f.i[q + 1], nx = f.n[q] / 127.5 - 1, ny = 1 - f.n[q + 1] / 127.5; const nz = Math.max(.3, f.n[q + 2] / 127.5 - 1); nx /= nz; ny /= nz;
+      const q = (y * 384 + ((at0 + (m ? -x : x)) % 384 + 384) % 384) * 4, row = f.i[q]; let fam = row < 6 ? 0 : row < 12 ? 6 : -1; const sd = x < A(v) + side(v); let tr = fam < 0 ? 0 : row - fam - 3, bs = row - tr - 3, bd = f.i[q + 1], nx = f.n[q] / 127.5 - 1, ny = 1 - f.n[q + 1] / 127.5; const nz = Math.max(.3, f.n[q + 2] / 127.5 - 1); nx /= nz; ny /= nz;
+      if (own) { const t = EARTH[own[v * W + clamp(x, 0, W - 1)]]; fam = 6; bs = 6; tr = t[0]; bd = t[1]; nx = t[2]; ny = t[3]; if (sd) { im.set(X(x), TOP + y, 6, m ? -1 : 0, m ? 2 : 3, m ? .5 : -.35, 0, .5, 1); continue; } }
       if (sd && m) { if (fam < 0) bd = Math.max(0, bd - 1); else tr -= 2; nx = .5; ny = .05; } else if (sd) { if (fam < 0) bd = Math.min(4, bd + 1); else tr += 1; nx = -.35; ny = -.06; }
       im.set(X(x), TOP + y, bs, tr, bd, nx, ny, .5, sd ? 1 : 3); } }
     /* 2 the soil under the turf, as the wall's grass edge has it: thinner on a low bank, with a broken foot and a shade under it */
-    const G = C.LIP_SEASONS ? C.LIP_SEASONS[o.season].grass : C.LIP.SUMMER, grass = G.map(hx), soil = C.LIP.SOIL.map(hx), stone = C.LIP.STONE.map(hx), deep = clamp(H * .27, 13, 34), n = im.n;
+    const G = C.LIP_SEASONS ? C.LIP_SEASONS[o.season].grass : C.LIP.SUMMER, grass = G.map(hx), soil = C.LIP.SOIL.map(hx), stone = C.LIP.STONE.map(hx), n = im.n;
     const rgb = (x, y, c, up) => { const u = X(x); if (!im.inb(u, y)) return; im.set(u, y, 6, 0, 2, up ? -.05 : -.02, up ? -.34 : 0, .55, up ? 6 : 4); im.rgb[y * n + u] = c; };
     const on = (x, y) => im.inb(X(x), y) && im.a[y * n + X(x)], dark = (x, y, k) => { const i = y * n + X(x); if (!on(x, y)) return; if (im.rgb[i] >= 0) im.rgb[i] = soil[0]; else { im.f.tr[i] = clamp(im.f.tr[i] - k, -3, 2); im.f.bd[i] = Math.max(1, im.f.bd[i] - 1); im.f.nx[i] = .1; im.f.ny[i] = .2; } };
-    const wide = P.fbmP, ap = (x) => RD(deep * (.62 + .7 * wide(x / 132, .5, 2, 1, s + 9, 2)) + (hash2(FL(x / 11), 8, s) - .5) * 9 + (hash2(FL(x / 5), 9, s) - .5) * 4);
     for (let x = x0 - 8; x < x1 + 6; x++) { const d = Math.max(7, ap(x)); for (let k = 0; k < d; k++) if (on(x, TOP + k)) { const v = wide((x + 40) / 132, k / 60, 4, 3, s + 11, 2); rgb(x, TOP + k, soil[k > d - 3 ? 1 : k > d * .3 && v > .56 ? 3 : k < d * .3 && v < .44 ? 1 : 2]); } dark(x, TOP + d, 2); dark(x, TOP + d + 1, 2); dark(x, TOP + d + 2, 1); }
     /* the open side's soil is lit or shaded with it */
     if (S.open) for (let y = 0; y < H; y++) for (let x = A(y); x < A(y) + side(y); x++) { const i = (TOP + y) * n + X(x), c = im.rgb[i]; const k = soil.indexOf(c); if (on(x, TOP + y) && k > 0) im.rgb[i] = soil[clamp(k + (m ? -1 : 1), 0, 4)]; }
@@ -72,7 +96,8 @@
       for (const [c, k] of px) { const x = c % 512 - 128, Y = FL(c / 512); rgb(m ? 2 * a + w - x : x, Y, grass[k], Y < y); } };
     const hang = clamp(H * .24, 11, 34), cl = []; let cx = x0 + 4 + r(1, 30) * 10, q = 0; while (cx < x1 - 12) { const big = r(q, 31) < .42, w = RD(big ? 32 + r(q, 32) * 22 : 15 + r(q, 32) * 12), ww = Math.min(w, x1 + 3 - cx); if (ww > 11) cl.push([cx + ww / 2, ww, RD(hang * (big ? .75 + .45 * r(q, 33) : .4 + .4 * r(q, 33))), 3 + FL(r(q, 34) * 4), q]); cx += ww + 5 + Math.pow(r(q, 35), 1.4) * 34; q++; }
     /* the rim: the same long grass along the side that runs back up the screen */
-    if (S.open) fringe((x, y, c) => rgb(x, TOP + y, c, 1), (y) => A(0) + 1 + RD((hash2(FL((y + 200) / 9), 41, s) - .5) * 3), -S.rim, 3, -1, m ? [grass[0], grass[1], grass[1], grass[2], grass[3]] : grass, s + 42);
+    if (S.open) { const G5 = m ? [grass[0], grass[1], grass[1], grass[2], grass[3]] : grass, run = (a, b, q) => fringe((x, y, c) => rgb(x, TOP + y, c, 1), (y) => A(0) + 1 + RD((hash2(FL((y + 200) / 9), 41, s) - .5) * 3) + q, a, b, -1, G5, s + 42 + q * 5);
+      run(-11, RD(clamp(H * .3, 12, 30)), 0); }      /* one lock over the corner: never a post, and nothing that stands apart from the brow */
     cl.sort((a, b) => a[2] - b[2]).forEach(c => clump(c[0], TOP, c[1], c[2], c[3], c[4]));
     /* 4 the foot: dark where it stands on the floor, and what came down lying against it */
     for (let x = 1; x < W - 1; x++) { let y = im.m - 1; while (y > TOP && !im.a[y * n + x]) y--; if (y <= TOP) continue; for (let k = 0; k < 2; k++) { const i = (y - k) * n + x; if (im.rgb[i] < 0) { im.f.bd[i] = k ? 1 : 0; im.f.nx[i] = .1; im.f.ny[i] = .2; im.f.cv[i] = .3; } } }
@@ -87,7 +112,7 @@
     const s = o.seed, H = F.px, n = im.n, w0 = o.variant < 2 ? 62 : 84, N = Math.max(3, RD(H / 15)), rgb = (x, y, c, nx, ny) => { if (!im.inb(x, y)) return; im.set(x, y, 6, 0, 2, nx, ny, .55, 2); im.rgb[y * n + x] = c; }, soil = C.LIP.SOIL.map(hx), stone = C.LIP.STONE.map(hx), r = (a, b) => hash2(a, b, s);
     const eL = breaks(s + 1, 7, H + 30), eR = breaks(s + 2, 7, H + 30), G = (C.LIP_SEASONS ? C.LIP_SEASONS[o.season].grass : C.LIP.SUMMER).map(hx), at = (y, k) => W / 2 + (k ? 1 : -1) * (w0 / 2 + 3 * y / H) + (k ? eR : eL)[clamp(RD(y) + 8, 0, H + 29)] * .6;
     if (F.steps === 2) {                                                      /* a brook's way down: ledges of broken stone, back to front. The water is the game's */
-      for (let y = -4; y < H; y++) for (let x = RD(at(y, 0)); x < at(y, 1); x++) im.set(x, TOP + y, 0, -2, 1, .05, .1, .3, 0);
+      for (let y = 3; y < H; y++) for (let x = RD(at(y, 0)); x < at(y, 1); x++) im.set(x, TOP + y, 0, -2, 1, .05, .1, .3, 0);
       const M = Math.max(2, RD(H / 27)), cut = [0]; for (let i = 1; i < M; i++) cut.push(RD((i + (r(i, 11) - .5) * .5) * H / M)); cut.push(H);
       for (let i = 0; i < M; i++) {                                           /* one ledge: a lit top that tips and breaks, and a front of two to four rough planes in different tones */
         const y0 = cut[i], y1 = cut[i + 1], a = RD(at(y0, 0)) - 2, z = RD(at(y0, 1)) + 2, tone = im.tier(s + i * 7), tip = (r(i, 12) - .5) * 9; let x = a, q = 0;
@@ -95,6 +120,8 @@
           for (let X2 = 0; X2 < w + 2; X2++) { const yt = y0 + RD(tip * ((x + X2 - a) / (z - a) - .5)) + RD((hash2(FL((x + X2) / 6), i, s + 3) - .5) * 3); for (let y = yt; y < y1 + 5 + out - back * 3 && y < H; y++) { const d = X2 + e[clamp(y - yt, 0, 89)] * (X2 < 3 || X2 > w - 4 ? 1 : 0), k = y - yt, edge = X2 > w - 4; im.set(x + (d < 0 ? 0 : d), TOP + y, 0, k < top ? t0 + 1 : t0 - (edge ? 1 : 0) - back, k < top ? (k < 2 ? 4 : 3) : k === top || k === top + 1 ? 1 : 2, edge ? .3 : -.03, k < top ? -.5 : .05, .5, k < top ? 5 : 2); } }
           x += w; q++; } }
       for (let i = 0; i < 3 + M; i++) { const y = RD(H * (.2 + .8 * (i + r(i, 21)) / (3 + M))), k = r(i, 22) < .5 ? 0 : 1, w = 11 + FL(r(i, 23) * 12); im.boulder(RD(at(y, k) + (k ? -1 : 1) * r(i, 24) * 9), TOP + Math.min(H + 4, y + 6), w, RD(w * .66), s + 60 + i); }
+      /* what the brook brought down lies over both lower corners: beside a higher bank the cut's dark cheek would stand there alone, like a post */
+      for (const k of [0, 1]) for (let i = 0; i < 4; i++) { const w = [24, 19, 15, 12][i] + FL(r(k * 5 + i, 25) * 6); im.boulder(RD(at(H, k)) + (k ? 1 : -1) * RD([3, 9, -9, 2][i] + r(k * 5 + i, 26) * 5), TOP + H + [-9, 2, 4, 9][i], w, RD(w * .7), s + 90 + k * 7 + i); }
     } else {
     for (let y = -10; y < H + 8; y++) { const a = RD(at(y, 0)), z = RD(at(y, 1)); for (let x = a; x < z; x++) { const e = Math.min(x - a, z - 1 - x); if ((y < -5 || y > H + 3) && e < 5 + hash2(FL(x / 4), 3, s) * 6) continue; rgb(x, TOP + y, PATH[3], 0, -.05); } }
     for (let i = 0; i < N; i++) {                                             /* from the top down: tread, then what holds it: a few set stones, bare earth between */
@@ -109,16 +136,39 @@
       run(-7, 6 + H * (.1 + .1 * r(k, 31)), 0); for (let i = 1; i < 2 + H / 60; i++) { const y = H * (.18 + .3 * i + .16 * r(k * 5 + i, 32)); if (y < H * .85) run(y, y + 9 + 9 * r(k * 5 + i, 33), i); } }
   }
 
-  /* A PATH THAT CLIMBS TOWARD YOU. Of each step you see only the tread, and past its far edge the dark of the drop to the next one down. The lane is sunk: turf
-     stands along both sides of it, and it is darker and narrower the lower it lies */
+  /* A PATH THAT GOES DOWN AWAY FROM YOU. Of each step you see only the tread, and past its far edge the dark of the drop to the next one. It is told apart from a
+     flight that faces you by how it runs out: every tread is shorter, narrower and darker than the one before it, and the walls of the cut close in on both sides */
   function rise(im, F, o) {
-    const s = o.seed, H = F.px, n = im.n, w0 = o.variant < 2 ? 46 : 62, N = Math.max(4, RD(H / 13)), r = (a, b) => hash2(a, b, s), rgb = (x, y, c, up) => { if (!im.inb(x, y)) return; im.set(x, y, 6, 0, 2, 0, up ? -.3 : .1, .55, 2); im.rgb[y * n + x] = c; }, soil = C.LIP.SOIL.map(hx), stone = C.LIP.STONE.map(hx), G = (C.LIP_SEASONS ? C.LIP_SEASONS[o.season].grass : C.LIP.SUMMER).map(hx);
-    const e = [breaks(s + 1, 7, H + 30), breaks(s + 2, 7, H + 30)], at = (y, k) => RD(W / 2 + (k ? 1 : -1) * (w0 / 2 + 7 * y / H) + e[k][clamp(RD(y) + 8, 0, H + 29)] * .6);
-    /* treads, far to near: 0 is the low end */
-    for (let i = 0; i < N; i++) { const ya = RD(i * H / N) + RD((r(i, 9) - .5) * 4), low = i / (N - 1), tip = (r(i, 10) - .5) * 5, t = low < .3 ? 1 : low < .65 ? 2 : 3, far = (x) => ya + RD(tip * (x - W / 2) / w0) + RD((hash2(FL(x / 8), i, s + 4) - .5) * 3);
-      for (let x = at(ya, 0) - 2; x < at(ya, 1) + 2; x++) { const y0 = far(x); for (let y = y0 - 5; y < H + 6; y++) rgb(x, TOP + y, y < y0 ? PATH[0] : PATH[y < y0 + 2 ? Math.min(4, t + 1) : t], y >= y0); }
-      for (let x = at(ya, 0) + FL(r(i, 11) * 12), q = 0; x < at(ya, 1) - 6; q++) { const w = Math.min(at(ya, 1) - x + 1, 9 + FL(hash2(q, i, s + 5) * 13)), h = 5, y0 = far(x + (w >> 1)) - 1; if (w > 7) for (let a = 0; a < w; a++) for (let k = 0; k < h; k++) if (Math.min(a, w - 1 - a) + Math.min(k, h - 1 - k) > 0) rgb(x + a, TOP + y0 + k, stone[k < 3 ? (low < .3 ? 1 : 2) : 1], 1); x += w + 1 + FL(Math.pow(hash2(q, i, s + 7), 1.5) * 24); } }
-    for (const k of [0, 1]) { for (let y = -3; y < H + 2; y++) { const x = at(clamp(y, 0, H), k), d = RD(5 * (1 - y / H)) + 2; for (let q = 0; q < d + 4; q++) rgb(k ? x + 1 - d + q : x + d - 1 - q, TOP + y, soil[q < d ? 0 : 1]); } fringe((x, y, c) => rgb(x, TOP + y, c, 1), (y) => at(clamp(y, 0, H), k) + (k ? 2 : -2), -4, H + 4, k ? -1 : 1, k ? G : [G[0], G[1], G[2], G[3], G[4]], s + 90 + k); }
+    const s = o.seed, H = F.px, n = im.n, w0 = o.variant < 2 ? 46 : 62, r = (a, b) => hash2(a, b, s), rgb = (x, y, c, up) => { if (!im.inb(x, y)) return; im.set(x, y, 6, 0, 2, 0, up ? -.3 : .1, .55, 2); im.rgb[y * n + x] = c; }, soil = C.LIP.SOIL.map(hx), wood = ['#33291f', '#5a4937', '#7d6a50', '#9c8768'].map(hx), G = (C.LIP_SEASONS ? C.LIP_SEASONS[o.season].grass : C.LIP.SUMMER).map(hx);
+    const TONE = [soil[0], hx('#3a2c21'), hx('#54412f'), PATH[1], PATH[2], PATH[3]], B0 = H - 6, foot = 6, wob = [breaks(s + 1, 6, H + 30), breaks(s + 2, 6, H + 30)], out = (y) => clamp((B0 - y) / (B0 - foot), 0, 1);      /* 0 at the brow, 1 at the foot */
+    /* the way down, seen from above: no upright shows, so no dark bar lies between two steps. Black under the brow, then each step paler as it comes out of the shade */
+    const half = (y) => w0 / 2 - 5 * out(y) + (out(y) > .86 ? (out(y) - .86) * 14 : 0), at = (y, k) => RD(W / 2 + (k ? 1 : -1) * half(y)) + RD(wob[k][clamp(RD(y) + 8, 0, H + 29)] * (.35 + .5 * out(y))), cut = [B0 - 13]; for (let d = 12; cut[cut.length - 1] - d > foot + 6; d *= 1.03) cut.push(RD(cut[cut.length - 1] - d)); cut.push(foot);
+    const shade = []; for (let y = cut[0]; y < H; y++) for (let x = at(y, 0); x <= at(y, 1); x++) rgb(x, TOP + y, TONE[0]);
+    for (let i = 0; i + 1 < cut.length; i++) { const u = (i + .6) / (cut.length - 1), t = clamp(1 + FL(u * 5.2), 1, 5), last = i + 2 === cut.length, end = (x) => cut[i + 1] + RD((hash2(FL(x / 9), i, s + 4) - .5) * (last ? 7 : 3)), log = [0, 1].map(k => at(cut[i + 1], k) + (k ? -1 : 1) * FL(r(i, 5 + k) * 9));
+      for (let y = cut[i + 1] - 5; y <= cut[i] + 3; y++) for (let x = at(y, 0); x <= at(y, 1); x++) { const e = end(x), from = cut[i] + (i ? RD((hash2(FL(x / 9), i - 1, s + 4) - .5) * 3) : 0); if (y < e || y >= from) continue; rgb(x, TOP + y, !last && y < e + 2 && x >= log[0] && x <= log[1] ? wood[t > 2 ? 3 : t > 1 ? 2 : 1] : TONE[t], 1); }
+      /* a log lies along each far edge, pale on top; its shade falls past it, on the lower step. A dark line on the near side would be an upright facing you */
+      if (!last) for (let x = log[0]; x <= log[1]; x++) for (let k = 1; k < 3; k++) shade.push([x, end(x) - k, TONE[Math.max(0, t - 1)]]); }
+    for (const [x, y, c] of shade) rgb(x, TOP + y, c);
+    /* the lawn's end of it: trodden earth to the brow, palest where it bends over */
+    const crest = (x) => B0 + RD((hash2(FL(x / 9), 1, s + 3) - .5) * 3.4); for (let x = at(H, 0) - 1; x <= at(H, 1) + 1; x++) { const c = crest(x); for (let y = c - 1; y < H + 6 + RD((hash2(FL(x / 7), 2, s + 3) - .5) * 4); y++) rgb(x, TOP + y, PATH[y < c + 2 ? 4 : 3], 1); }
+    /* the way starts a stride inside the lip. Up to there the turf bends over its two sides as it does along the lip, with the same grass standing on it */
+    const Y1 = B0 - 44, tuft = (x, y, m, tall, k, q) => { for (let i = 0; i < m; i++) { const c = m > 1 ? i / (m - 1) * 2 - 1 : 0, h = RD(tall * (1 - .42 * c * c) * (.72 + .5 * hash2(i, q, s + 33))), lean = c * .34 + (k ? -.22 : .22); for (let v = 0; v < h; v++) { const X = x + i * 2 + RD(lean * v); rgb(X, TOP + y - v, G[v > h - 4 ? 4 : v > h * .4 ? 3 : 2], 1); if (v < h * .72) rgb(X + 1, TOP + y - v, G[v > h * .4 ? 2 : 1], 1); } } };
+    for (const k of [0, 1]) { const d = k ? 1 : -1; for (let y = Math.max(Y1, 4); y < B0 + 7; y++) { const e = at(y, k) - d, w = 6 + RD(hash2(FL(y / 9), k, s + 21) * 4) - (y > B0 + 2 ? (y - B0 - 2) * 2 : 0); for (let a = 0; a < w; a++) rgb(e + d * a, TOP + y, G[a < 2 || (a < 3 && hash2(FL(y / 6), k, s + 22) > .5) ? 4 : 3], 1); }
+      for (let y = B0 + 2, q = 0; y > Y1 + 4; q++) { const m = 3 + FL(r(k * 9 + q, 41) * 5); tuft(k ? at(y, 1) + 1 : at(y, 0) - m * 2 + 1, y, m, 7 + r(k * 9 + q, 42) * 11, k, k * 9 + q); y -= 11 + FL(r(k * 9 + q, 43) * 14); } }
+  }
+
+  /* A ROAD THAT GOES DOWN ACROSS THE SCREEN, to the right: the stair above turned a quarter round. It goes over a pale crest into the shade of the bank and comes out paler, step
+     by step, toward the water. A boat is hauled over the logs, one along the far edge of each step */
+  function slip(im, F, o) {
+    const s = o.seed, H = F.px, n = im.n, X = (x) => o.mirror ? W - 1 - x : x, r = (a, b) => hash2(a, b, s), rgb = (x, y, c, nx) => { x = X(x); if (!im.inb(x, y)) return; im.set(x, y, 6, 0, 2, (o.mirror ? -1 : 1) * (nx || 0), -.05, .55, 2); im.rgb[y * n + x] = c; }, soil = C.LIP.SOIL.map(hx), wood = ['#33291f', '#5a4937', '#7d6a50', '#9c8768'].map(hx), G = (C.LIP_SEASONS ? C.LIP_SEASONS[o.season].grass : C.LIP.SUMMER).map(hx);
+    const TONE = [soil[0], hx('#3a2c21'), hx('#54412f'), PATH[1], PATH[2], PATH[3]], B0 = 16, foot = W - 7, wob = [breaks(s + 1, 5, W + 40), breaks(s + 2, 5, W + 40)], out = (x) => clamp((x - B0) / (foot - B0), 0, 1), at = (x, k) => (k ? H - 2 - RD(3 * out(x)) : 2 + RD(3 * out(x))) + RD(wob[k][clamp(RD(x) + 8, 0, W + 39)] * .5), wig = (y, i) => RD((hash2(FL(y / 8), i, s + 4) - .5) * 3);
+    const cut = [B0 + 11]; for (let d = 15; cut[cut.length - 1] + d < foot - 8; d *= 1.04) cut.push(RD(cut[cut.length - 1] + d)); cut.push(foot); const M = cut.length - 1;
+    for (let x = B0 - 2; x < cut[0] + 3; x++) for (let y = at(x, 0); y <= at(x, 1); y++) rgb(x, TOP + y, TONE[0]);
+    const shade = [], logs = []; for (let i = 0; i < M; i++) { const t = clamp(1 + FL((i + .6) / M * 5.2), 1, 5), last = i === M - 1; for (let x = cut[i] - 3; x <= cut[i + 1] + 4; x++) for (let y = at(x, 0); y <= at(x, 1); y++) { const e = cut[i + 1] + (last ? RD((hash2(FL(y / 7), i, s + 4) - .5) * 8) : wig(y, i)), from = cut[i] + (i ? wig(y, i - 1) : 0); if (x >= from && x < e) rgb(x, TOP + y, TONE[t], .1); } if (!last) logs.push([i, t]); }
+    for (const [i, t] of logs) { const a = at(cut[i + 1], 0) - 2 + FL(r(i, 5) * 5), z = at(cut[i + 1], 1) + 2 - FL(r(i, 6) * 5); for (let y = a; y <= z; y++) { const x = cut[i + 1] + wig(y, i), e = y < a + 2 || y > z - 2; for (let k = 0; k < 3; k++) rgb(x - 3 + k, TOP + y, wood[e ? 1 : k ? (t > 2 ? 2 : 1) : (t > 2 ? 3 : 2)], -.2); for (let k = 0; k < 2; k++) shade.push([x + k, y, TONE[Math.max(0, t - 1)]]); } } for (const [x, y, c] of shade) rgb(x, TOP + y, c, .2);
+    const crest = (y) => B0 + RD((hash2(FL(y / 9), 1, s + 3) - .5) * 3); for (let y = at(0, 0) - 1; y <= at(0, 1) + 1; y++) { const c = crest(y); for (let x = c + 1; x > 1 + RD(hash2(FL(y / 7), 2, s + 3) * 5); x--) rgb(x, TOP + y, PATH[x > c - 2 ? 4 : 3], -.1); }
+    for (const k of [0, 1]) { const d = k ? 1 : -1, end = B0 + 46; for (let x = B0 - 8; x < end; x++) { const e = at(x, k) + d, w = 5 + RD(hash2(FL(x / 9), k, s + 21) * 3) - (x > end - 8 ? RD((x - end + 8) * .6) : 0); for (let a = 0; a < w; a++) rgb(x, TOP + e + d * a, G[a < 2 ? 4 : 3], 0); }
+      for (let x = B0 - 4, q = 0; x < end - 10; q++) { const m = 3 + FL(r(k * 9 + q, 41) * 4), tall = 7 + r(k * 9 + q, 42) * 7, y = k ? at(x, 1) + 5 : at(x, 0) + 1; for (let i = 0; i < m; i++) { const c = i / (m - 1) * 2 - 1, h = RD(tall * (1 - .42 * c * c) * (.72 + .5 * hash2(i, q, s + 33))); for (let v = 0; v < h; v++) { const u = x + i * 2 + RD(c * .34 * v); rgb(u, TOP + y - v, G[v > h - 4 ? 4 : v > h * .4 ? 3 : 2], 0); if (v < h * .72) rgb(u + 1, TOP + y - v, G[v > h * .4 ? 2 : 1], 0); } } x += 13 + FL(r(k * 9 + q, 43) * 14); } }
   }
 
   let last = {};
@@ -127,7 +177,7 @@
     o = Object.assign({ variant: 0, tide: 'dry', mirror: false, season: 'summer', skin: F.steps ? 'soil' : 'red' }, o || {}); if (!T.SKINS[o.skin]) throw new Error('coast-11: no skin ' + o.skin);
     o.mirror = !!o.mirror; o.seed = F.seed + o.variant * 389 + (o.mirror ? 53 : 0) + T.SKINS[o.skin].seed;
     const [w, h] = F.cell, key = [form, o.skin, o.variant, o.mirror, o.season].join(), foot = TOP + F.px;
-    if (last.key !== key) { const im = J.image(J.blank(w, h, o), o); [paint, climb, climb, rise][F.steps || 0](im, F, o); last = { key, im }; }
+    if (last.key !== key) { const im = J.image(J.blank(w, h, o), o); [paint, climb, climb, rise, slip][F.steps || 0](im, F, o); last = { key, im }; }
     const S = SHAPE[o.variant]; return Object.assign({ form, w, h, pivot: [w / 2, foot], top: TOP, half: F.steps ? (o.variant < 2 ? 31 : 42) : S.w / 2, skin: o.skin }, J.maps(last.im, o, foot));
   }
   /* ------------------------------------------------------------------------------------------------ where they stand
@@ -155,7 +205,7 @@
     const runs = []; for (let i = 0, q = 0; i < N; q++) { const c = cutAt(i); let l = 1; if (c) while (i + l < N && cutAt(i + l) === c) l++; else { const sl = Math.abs(b[Math.min(N - 1, i + 40)] - b[i]) / 40, z = h01(q, 1); l = o.lengths ? o.lengths[q % o.lengths.length] : sl > .95 ? 46 : sl > .40 ? (z < .5 ? 46 : 68) : 88 + FL(z * 60); for (let k = 1; k < l + 46 && i + k <= N; k++) if (i + k === N || cutAt(i + k)) { l = k; break; } }
       runs.push({ i, l, c, b: (c && c.front ? Math.max(b[Math.max(0, i - 40)], b[Math.min(N - 1, i + l + 40)]) : (c && b[i + (l >> 1)] - own[i + (l >> 1)] < 48 ? own : b)[i + (l >> 1)]) + (c ? 0 : (h01(q, 2) - .5) * 6) }); i += l; }
     const at = (x, y) => Math.max(o.sea, o.floor(x, y)), ease = (u) => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
-    for (const r of runs) { const x = r.x = (X0 + r.i + r.l / 2) / 32, y = -r.b / 32; let lo = at(x, y), run = 0; for (let k = 1; k <= 12; k++) { const v = Math.min(...[-1.2, 0, 1.2].map(u => at(x + u * Math.min(1, k / 4), y - k * .5))); if (v < lo - .07) { lo = v; run = k * .5; } else break; } r.d = (typeof o.high === 'function' ? o.high(x) : o.high) - lo; r.run = run; }
+    for (const r of runs) { const x = r.x = (X0 + r.i + r.l / 2) / 32, y = -r.b / 32; let lo = at(x, y), run = 0; for (let k = 1; k <= 12; k++) { const v = Math.min(...[-1.2, 0, 1.2].map(u => at(x + u * Math.min(1, k / 4), y - k * .5))); if (v < lo - .17) { lo = v; run = k * .5; } else break; } r.d = (typeof o.high === 'function' ? o.high(x) : o.high) - lo; r.run = run; }
     if (o.drop) for (const r of runs) r.d = o.drop(r.x); else { const d = runs.map(r => r.d); for (let t = 0; t < 2; t++) { const c = d.slice(); c.forEach((_, k) => { const a = c.slice(Math.max(0, k - 2), k + 3); d[k] = a.reduce((p, q) => p + q, 0) / a.length; }); } runs.forEach((r, k) => { r.d = d[k]; }); }
     for (const r of runs) r.on = r.d >= o.least && (r.d > 4 || r.d >= r.run * o.gentle); runs.forEach((r, k) => { const L = runs[k - 1], R = runs[k + 1]; if (!r.on && r.l < 80 && L && R && L.on && R.on) r.on = true; if (!r.c && r.l < 24) r.on = false; });      /* a slope too narrow to be a way up is bank */
     let last = null; for (const r of runs) {
