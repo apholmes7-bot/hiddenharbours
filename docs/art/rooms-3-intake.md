@@ -142,6 +142,16 @@ together; 5. the homes for sale; 6. Rice Point's homes; 7. store, hall, church; 
 
 House 1 (centre), house 4 (east), the store (chimney), the hall, cottage 3 and cottage 4 (their pipes), the beach canteen (its pipe). Everything that burns stands within 0.6 m of a flue.
 
+## Settled by the director
+
+1. **The inn's upstairs corridor stays in the middle** of the house, between the guest rooms and the service rooms.
+2. **Rooms are loaded when the player comes near their door**, not all at once. Cumberland's fill their whole allowance.
+3. **The barns' haylofts stay shut.** The ladders end at a closed hatch.
+4. **The canteen and the two change huts: the records are to say facing 4**, as their pictures and rooms are drawn. For the game side, not done here: `Dir: 6` to `Dir: 4` in
+   `Assets/_Project/Data/KeyScenes/KeyScene_cmb_north_beach.asset` for `structure.cmb_beach_canteen`, `structure.cmb_change_hut_1` and `structure.cmb_change_hut_2`, and for the row mounted on the
+   canteen (over the hatch); and the same rows in `docs/design/cmb-key-scenes/rows.tsv`. The 6 was kept on purpose (`cmb-shore-kit/README.md`: the buildings face the beach, and the camera
+   never shows an east wall), so look for anything that reads it: stations, sort lines, pins and tests.
+
 ## Still a stand-in, or left out
 
 - **Third floors, attics, haylofts** end at a closed door or hatch. The barns are one picture each, with a ladder.
@@ -149,6 +159,5 @@ House 1 (centre), house 4 (east), the store (chimney), the hall, cottage 3 and c
 - **The cart shed's carts** are the course kit's outdoor pictures.
 - **The floating bar** has a plan file and no room picture. Where its two pieces stand was read from the bar's builder, not seen in place.
 - **Glass is day blue** in every picture: at night the game must darken it.
-- **The records of the canteen and the huts say facing 6**; the pictures, and these rooms, are drawn at 4.
 - **Doors in the outsides:** see the table in `cumberland-rooms-1/SURVEY.md`. No outside was changed.
 - **Tests that may object** (read, not run): anything that expects eight facings a room, or counts interiors.
