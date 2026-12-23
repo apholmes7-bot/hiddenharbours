@@ -83,6 +83,13 @@ namespace HiddenHarbours.Boats
         {
             if (string.IsNullOrEmpty(region) || hull == null) return false;
             var outline = HullFootprint.FromBowDirection(boat.position, boat.up, hull.LengthMeters, HullPresence.HalfBeamOf(hull));
+            return IntersectsDeck(region, outline);
+        }
+
+        internal bool IntersectsDeck(string region, in HullFootprint outline)
+        {
+            // A hull exactly on the fender line can lose a few float ulps in world coordinates.
+            const float tolerance = 1e-4f;
             foreach (var slot in Slots)
             {
                 if (slot.RegionId != region || slot.Deck.width <= 0) continue;
@@ -90,10 +97,10 @@ namespace HiddenHarbours.Boats
                 {
                     var reserved = HullFootprint.FromHeading(slot.Working.center, 90f,
                         slot.Working.width, slot.Working.height * .5f);
-                    if (outline.SignedGapTo(reserved) < 0f) return true;
+                    if (outline.SignedGapTo(reserved) < slot.Gap - tolerance) return true;
                 }
                 var deck = HullFootprint.FromHeading(slot.Deck.center, 90f, slot.Deck.width, slot.Deck.height * .5f);
-                if (outline.SignedGapTo(deck) < slot.Gap) return true;
+                if (outline.SignedGapTo(deck) < slot.Gap - tolerance) return true;
             }
             return false;
         }
@@ -108,6 +115,8 @@ namespace HiddenHarbours.Boats
                 PlayerBerth.Refuse();
                 return false;
             }
+            // The approach also covers other safe moorings. Preserve their position and heading.
+            if (slot.Fits(hull) && !IntersectsDeck(region, boat, hull)) return true;
             return slot.Place(boat, hull, canDecline);
         }
     }

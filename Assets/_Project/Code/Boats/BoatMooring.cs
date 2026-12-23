@@ -304,7 +304,7 @@ namespace HiddenHarbours.Boats
                     var outline = HullFootprint.FromBowDirection(_rb.position, transform.up,
                         _boat.Hull.LengthMeters, HullPresence.HalfBeamOf(_boat.Hull));
                     Vector2 offset = slot.FenderOffset(outline);
-                    if (offset.sqrMagnitude > 0f)
+                    if (offset.sqrMagnitude > 0f && _boat.Berths.IntersectsDeck(_boat.BerthRegionId, outline))
                     {
                         _rb.position += offset;
                         var normal = offset.normalized;

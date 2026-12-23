@@ -221,11 +221,8 @@ namespace HiddenHarbours.App
                 var controller = boat.GetComponent<BoatController>();
                 if (controller != null && controller.Hull != null)
                 {
-                    // LayAlongside already uses the live beam. Without a registered
-                    // hull presence the authored design beam must stand in for it.
-                    var slot = controller.Berths.At(anchor.RegionId, boat.position);
-                    if (slot != null && (!alongside || !slot.Fits(controller.Hull)) &&
-                        !slot.Place(boat, controller.Hull, false)) alongside = false;
+                    if (!controller.Berths.FitAtMark(boat, controller.Hull, false, anchor.RegionId))
+                        alongside = false;
                 }
             }
             if (player != null && landingPoint != null) player.position = landingPoint.position;
@@ -319,8 +316,15 @@ namespace HiddenHarbours.App
                 _alongside = null;
                 return;
             }
-            if (LiveHalfBeam(_boat, _alongside.AlongsideHalfBeamMetres) == _alongsideHalfBeam) return;
-            _alongsideHalfBeam = LayAlongside(_boat, _alongside);
+            float beam = LiveHalfBeam(_boat, _alongside.AlongsideHalfBeamMetres);
+            if (beam == _alongsideHalfBeam) return;
+            if (_boat.TryGetComponent<BoatController>(out var boat) && boat.Hull != null &&
+                boat.Berths.At(_alongside.RegionId, _boat.position) != null)
+            {
+                if (!boat.Berths.FitAtMark(_boat, boat.Hull, false, _alongside.RegionId)) _alongside = null;
+            }
+            else beam = LayAlongside(_boat, _alongside);
+            _alongsideHalfBeam = beam;
             _alongsideAt = _boat.position;
         }
 
@@ -956,8 +960,10 @@ namespace HiddenHarbours.App
             _boatRegionId = boat.RegionId;
             _boat.SetPositionAndRotation(new Vector3(boat.X, boat.Y, _boat.position.z),
                                          Quaternion.Euler(0f, 0f, boat.HeadingDegrees));
+            if (_boat.TryGetComponent<BoatController>(out var controller))
+                controller.Berths.FitAtMark(_boat, controller.Hull, false, boat.RegionId);
             var body = _boat.GetComponent<Rigidbody2D>();
-            if (body != null) { body.position = _boat.position; body.rotation = boat.HeadingDegrees; }
+            if (body != null) { body.position = _boat.position; body.rotation = _boat.eulerAngles.z; }
             UpdateBoatPresence(GameServices.CurrentRegionId);
         }
 
