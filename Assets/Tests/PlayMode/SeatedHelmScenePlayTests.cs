@@ -65,6 +65,8 @@ namespace HiddenHarbours.Tests.PlayMode
         /// picker first. Everything after that is the scene's: the boarding press, the helm press, the camera.</summary>
         [UnityTest] public IEnumerator JetSki_RealHelm_EightHeadings_HandedToThePicker() => Plate("JetSki", handToPicker: true);
 
+        [UnityTest] public IEnumerator Dory_RowsFromTheThwart() => Plate("Dory", handToPicker: true);
+
         IEnumerator Plate(string file, bool handToPicker = false)
         {
             WharfNightStage.RequireAGraphicsDevice();
@@ -127,18 +129,38 @@ namespace HiddenHarbours.Tests.PlayMode
             var presenter = player.GetComponent<DeckRiderMeshPresenter>();
             Assert.IsNotNull(rider); Assert.IsNotNull(presenter);
             var input = boat.GetComponent<DevBoatInput>(); if (input != null) input.enabled = false;
-            boat.Stop(); boat.enabled = false;
-            yield return _stage.FrameOn(player.transform.position);
-            var follow = Object.FindFirstObjectByType<CameraFollow>(); if (follow != null) follow.enabled = false;
+            boat.Stop();
+            bool rowing = file == "Dory";
+            if (!rowing) boat.enabled = false;
+            // The pier sorts over a boat turned broadside at its berth. Move out
+            // into open water after boarding so the hull and driver are visible.
+            boat.transform.position += Vector3.right * 15f;
+            Physics2D.SyncTransforms();
+            for (int i = 0; i < 4; i++) yield return null;
+            yield return _stage.FrameOn(player.transform.position, 600);
+            var follow = _stage.Camera.GetComponent<CameraFollow>();
+            if (follow != null) follow.enabled = false;
+            if (rowing) Time.timeScale = 1f;
             var csv = new StringBuilder("hull,heading,state,origin_x,origin_y,origin_z,mesh_drawn\n");
             for (int heading = 0; heading < 8; heading++)
             {
                 boat.transform.rotation = Quaternion.Euler(0,0,-heading*45f);
-                for (int i = 0; i < 6; i++) yield return null;
-                Assert.AreEqual(hull.Visual.SeatedHelmState, presenter.DrawnStateKey,
-                    presenter.NotDrawingReason);
+                for (int i = 0; i < 6; i++)
+                {
+                    if (rowing) boat.SetOarInput(1f, 1f, false);
+                    yield return null;
+                }
+                if (rowing)
+                {
+                    Assert.IsTrue(presenter.Rowing, presenter.NotDrawingReason);
+                    Assert.AreEqual("row_oars", presenter.DrawnStateKey);
+                }
+                else
+                {
+                    Assert.AreEqual(hull.Visual.SeatedHelmState, presenter.DrawnStateKey, presenter.NotDrawingReason);
+                    Assert.Less(Vector3.Distance(hull.Visual.SeatedHelmFloorOrigin, rider.DeckStandRigLocal), .0001f);
+                }
                 Assert.IsTrue(presenter.DrawsInsteadOfSprite, presenter.NotDrawingReason);
-                Assert.Less(Vector3.Distance(hull.Visual.SeatedHelmFloorOrigin, rider.DeckStandRigLocal), .0001f);
                 var p = rider.DeckStandRigLocal;
                 csv.Append(hull.Id).Append(',').Append(heading*45).Append(',').Append(presenter.DrawnStateKey)
                     .Append(',').Append(p.x.ToString("R",System.Globalization.CultureInfo.InvariantCulture))
@@ -146,8 +168,8 @@ namespace HiddenHarbours.Tests.PlayMode
                     .Append(',').Append(p.z.ToString("R",System.Globalization.CultureInfo.InvariantCulture)).Append(",true\n");
                 // Zoom the scene's own camera for a readable helm plate; no stand-in hull or figure.
                 var cam = _stage.Camera;
-                cam.orthographicSize = 2.8f;
-                cam.transform.position = new Vector3(player.transform.position.x,player.transform.position.y+.7f,cam.transform.position.z);
+                cam.orthographicSize = 2.3f;
+                cam.transform.position = new Vector3(player.transform.position.x,player.transform.position.y - (file == "GoFast" || file == "ExpressCruiser" ? 2.7f : .5f),cam.transform.position.z);
                 for (int i = 0; i < 3; i++) yield return null;
                 if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-helmProfile") >= 0 && heading != 2)
                     continue;

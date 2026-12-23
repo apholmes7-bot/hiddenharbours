@@ -11,6 +11,38 @@ namespace HiddenHarbours.Tools.RigBaking
         static CharacterVisualDef Visual(string stem) =>
             AssetDatabase.LoadAssetAtPath<CharacterVisualDef>($"{CastFolder}/{stem}Iso.asset");
 
+        // Keep old assets for regression comparisons. Switch the catalog only when
+        // every eligible build has a calibrated stroke and all four helm clips.
+        public static void BakePlayer13Cli()
+        {
+            var kit = CharacterRigKit.Rig13;
+            using var host = RigScriptHostFactory.Create();
+            CharacterSkinExtractor.Load9ForSkins(host, kit);
+            var builds = CharacterBuilderDef.LoadShipped().Builds;
+            var skins = new CharacterSkinDef[builds.Length];
+            for (int i = 0; i < builds.Length; i++)
+            {
+                string key = builds[i].Preset;
+                var def = skins[i] = BakeVariant(kit, key, true);
+                def.MeshStates = Array.ConvertAll(def.Clips, x => x.StateKey);
+                if (key != "boy" && key != "girl")
+                {
+                    var bones = CharacterSkinExtractor.ReadSkeleton9(host, key);
+                    AppendSeatedHelms(host, def, bones, true);
+                    AppendRowStroke(host, def, bones, true);
+                }
+                def.ReachPx = CharacterSkinPose.MeasureReach(def);
+                EditorUtility.SetDirty(def);
+            }
+            for (int i = 0; i < builds.Length; i++)
+            {
+                builds[i].Visual.Skin = skins[i];
+                EditorUtility.SetDirty(builds[i].Visual);
+            }
+            Debug.Log(CharacterBuilderContractBaker.Bake());
+            AssetDatabase.SaveAssets();
+        }
+
         public static void BakeCast13Cli()
         {
             string[] args = System.Environment.GetCommandLineArgs();

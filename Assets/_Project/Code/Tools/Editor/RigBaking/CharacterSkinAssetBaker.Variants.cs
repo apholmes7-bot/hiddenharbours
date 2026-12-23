@@ -136,9 +136,9 @@ namespace HiddenHarbours.Tools.RigBaking
         /// the closing marker; a fresh worktree's first run skips <c>-executeMethod</c>.</summary>
         public static void BakeNextVariantsCli() => BakeNextVariantsOf(null);
 
-        /// <summary>Headless entry (<c>-executeMethod</c>): only rig 12's proposal skins of
-        /// <see cref="NextVariants"/>, so the rig 11 assets are not rewritten by the same run.</summary>
-        public static void BakeRig13VariantsCli() => BakeNextVariantsOf(CharacterRigKit.Rig13);
+        // The three trial skins have been promoted. Refresh the entire catalog
+        // so the trial entry point cannot erase the calibrated player states.
+        public static void BakeRig13VariantsCli() => BakePlayer13Cli();
 
         public static void BakeRig12VariantsCli() => BakeNextVariantsOf(CharacterRigKit.Rig12);
 
@@ -178,7 +178,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 int baked = 0;
                 foreach ((CharacterRigKit kit, string preset) in NextVariants())
                 {
-                    if (only != null && kit != only) continue;
+                    if (kit == CharacterRigKit.Rig13 || (only != null && kit != only)) continue;
                     current = VariantStem(kit, preset);
                     BakeVariant(kit, preset);
                     baked++;
