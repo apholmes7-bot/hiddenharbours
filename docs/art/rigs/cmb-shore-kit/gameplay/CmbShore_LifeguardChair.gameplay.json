@@ -1,0 +1,127 @@
+{
+ "schema": "hidden-harbours/cmb-shore-piece@1",
+ "generatedBy": "cmb-shore-kit/bake.cjs, CmbShorePieces 1.0 (2026-12-05: Group D)",
+ "key": "CmbShore_LifeguardChair",
+ "piece": "lifeguardChair",
+ "kind": "cmbLifeguardChair",
+ "name": "The lifeguard chair",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_north_beach"
+ ],
+ "ids": [
+  "prop.cmb_lifeguard_chair"
+ ],
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbShore_LifeguardChair.png",
+  "w": 48,
+  "h": 96,
+  "pivotPx": [
+   24,
+   80
+  ],
+  "pivotUnity": [
+   0.5,
+   0.166667
+  ],
+  "ppu": 32,
+  "dir": 6,
+  "glow": null,
+  "rowFacings": [
+   6
+  ],
+  "drawnAt": "the rows’ own facing"
+ },
+ "size": {
+  "w": 1.4,
+  "d": 1.4,
+  "h": 2.8,
+  "floor": 1.9
+ },
+ "bounds": {
+  "e": [
+   -0.724,
+   0.724
+  ],
+  "n": [
+   -0.726,
+   0.726
+  ],
+  "z": [
+   -0.015,
+   2.825
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -0.72,
+  0.72,
+  -0.72,
+  0.72
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the lifeguard chair",
+   "pts": [
+    [
+     -0.72,
+     -0.72
+    ],
+    [
+     0.72,
+     -0.72
+    ],
+    [
+     0.72,
+     0.72
+    ],
+    [
+     -0.72,
+     0.72
+    ]
+   ]
+  }
+ ],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -0.72,
+  "pivotYOffsetUnits": -0.463,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "lookout",
+   "verb": "sit",
+   "at": [
+    0,
+    0,
+    1.96
+   ],
+   "stand": [
+    0,
+    -1.1
+   ],
+   "px": [
+    24,
+    31.954
+   ]
+  }
+ ],
+ "options": {},
+ "boards": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

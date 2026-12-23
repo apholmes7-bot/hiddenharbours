@@ -79,6 +79,19 @@ namespace HiddenHarbours.Tests.Audio
             return (float)System.Math.Sqrt(sum / buffer.Length);
         }
 
+        // The mixer advances independently, including while NUnit formats a message or a frame yields.
+        // Bracket the live tick with source reads, then check its beat against that exact observation.
+        private static void AssertLiveBeat(VenueMusicPlayer player, AudioSource src, TestVenue venue, VenueMusicDef def)
+        {
+            int before = src.timeSamples;
+            player.Tick(venue, Vector2.zero, 0f, 0f, 1f);
+            double sample = player.Clock.SamplePosition;
+            int after = src.timeSamples;
+            Assert.That(sample, Is.InRange((double)before, (double)after), "the clock reads the live source");
+            double expectBeat = sample / def.Loop.samples * def.LoopBeats;
+            Assert.That(player.Clock.Beat, Is.EqualTo(expectBeat).Within(0.05), "the clock reads the source");
+        }
+
         [UnityTest]
         public IEnumerator TheWaltz_Loops_TheClockTracksIt_AndOutsideIsQuieter()
         {
@@ -108,8 +121,7 @@ namespace HiddenHarbours.Tests.Audio
             Assert.That(src.volume, Is.EqualTo(def.Volume * VenueMusicLogic.RoomGain(def)).Within(1e-4f),
                 "inside: full presence at the def's level less its room trim");
             Assert.That(player.Clock.Playing, Is.True);
-            double expectBeat = (double)src.timeSamples / loopSamples * def.LoopBeats;
-            Assert.That(player.Clock.Beat, Is.EqualTo(expectBeat).Within(0.05), "the clock reads the source");
+            AssertLiveBeat(player, src, venue, def);
 
             // 2. Levels in the mix: inside, then outside by the walls (quieter, low-passed).
             var buffer = new float[2048];
@@ -197,7 +209,7 @@ namespace HiddenHarbours.Tests.Audio
             Assert.That(player.Clock.Passes - passesBefore, Is.EqualTo(1), "the clock counted the pass");
             Assert.That(sampleSeconds, Is.EqualTo(dspSeconds).Within(0.1),
                 "the source's position ran at the DSP clock's pace straight through the join: no gap, no skip");
-            Assert.That(player.Clock.Beat, Is.EqualTo((double)src.timeSamples / loopSamples * def.LoopBeats).Within(0.05));
+            AssertLiveBeat(player, src, venue, def);
 
             // 4. Closed: it fades out and stops.
             venue.MusicWanted = false;

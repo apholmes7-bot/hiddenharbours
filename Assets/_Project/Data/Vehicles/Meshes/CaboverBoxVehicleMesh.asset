@@ -276,6 +276,12 @@ MonoBehaviour:
   WheelRadiusMeters: 0.334
   FrontAxleY: 2.62
   RearAxleY: -1.5
+  HeadLenses:
+  - {x: -0.78, y: 3.406, z: 0.4625}
+  - {x: 0.78, y: 3.406, z: 0.4625}
+  TailLenses:
+  - {x: -0.895, y: -3.09, z: 0.69}
+  - {x: 0.895, y: -3.09, z: 0.69}
   MaxInnerSteerDegrees: 33
   MaxOuterSteerDegrees: 27.53
   SuspensionTravelFrontMeters: 0.09

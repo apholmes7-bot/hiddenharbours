@@ -1,0 +1,144 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Lodge",
+ "kind": "cmbYard",
+ "name": "Bicycles for the guests, a bench, tubs of flowers",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_resort_lodge",
+ "scene": "keyscene.cmb_resort",
+ "at": [
+  214.2,
+  -71.5
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_resort, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Lodge.png",
+  "w": 206,
+  "h": 56,
+  "pivotPx": [
+   98,
+   32
+  ],
+  "pivotUnity": [
+   0.475728,
+   0.428571
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 6.46,
+  "d": 2.8
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bikeRack",
+   "pts": [
+    [
+     0.4,
+     -1.7
+    ],
+    [
+     2.4,
+     -1.7
+    ],
+    [
+     2.4,
+     1.1
+    ],
+    [
+     0.4,
+     1.1
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bench",
+   "pts": [
+    [
+     -1.85,
+     -0.2
+    ],
+    [
+     -0.15,
+     -0.2
+    ],
+    [
+     -0.15,
+     0.4
+    ],
+    [
+     -1.85,
+     0.4
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "planterTub",
+   "pts": [
+    [
+     -3.08,
+     -0.28
+    ],
+    [
+     -2.32,
+     -0.28
+    ],
+    [
+     -2.32,
+     0.48
+    ],
+    [
+     -3.08,
+     0.48
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "planterTub",
+   "pts": [
+    [
+     2.62,
+     -0.28
+    ],
+    [
+     3.38,
+     -0.28
+    ],
+    [
+     3.38,
+     0.48
+    ],
+    [
+     2.62,
+     0.48
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -1.7,
+  "pivotYOffsetUnits": -1.093,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

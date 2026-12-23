@@ -99,7 +99,7 @@ namespace HiddenHarbours.App.Editor
                 // fields are written to what it will stamp: the record's, never the shared preset edited.
                 wanted.Add((key + "/light", MonoBehaviourYaml(light, pg, lightScript, LightFields(lanternLook,
                     LightPresets.BloomForFitting(LampPosts.LanternPostFittingWidthMetres), drawsBloom: true, lighting.LanternsCastShadows,
-                    postHeight, LampPosts.LanternPostFittingHeightMetres, lighting.LanternReachMetres, lighting.LanternIntensityScale))));
+                    postHeight, LampPosts.LanternPostFittingHeightMetres, lighting.LanternReachMetres, lighting.LanternIntensityScale, lighting.LanternMaxGain))));
                 wanted.Add((key + "/preset", MonoBehaviourYaml(preset, pg, presetScript, new[] {
                     "  _preset: " + Int((int)lantern), "  _intensityScale: " + StPetersLayerRefresh.F(lighting.LanternIntensityScale),
                     "  _fittingWidthMetres: " + F(LampPosts.LanternPostFittingWidthMetres),
@@ -118,7 +118,21 @@ namespace HiddenHarbours.App.Editor
                 wanted.Add((key + "/tr", TransformYaml(pt, pg, at, Array.Empty<long>(), tr)));
                 wanted.Add((key + "/light", MonoBehaviourYaml(light, pg, lightScript, LightFields(poleLook,
                     LightPresets.BloomForFitting(rule.FittingWidth), drawsBloom: true, lighting.PolesCastShadows,
-                    rule.Height, rule.Height * IsoGround.HeightScale, lighting.PoleReachMetres, lighting.PoleIntensityScale))));
+                    rule.Height, rule.Height * IsoGround.HeightScale, lighting.PoleReachMetres, lighting.PoleIntensityScale, lighting.PoleMaxGain))));
+            }
+
+            // Warm light falling from the restaurant windows and entry.
+            // The glass is already emissive, so only draw the pools here.
+            for (int i = 0; i < lighting.RestaurantSites.Length; i++)
+            {
+                string key = "restaurantSpill_" + i;
+                long pg = Alloc(key + "/go"), pt = Alloc(key + "/tr"), light = Alloc(key + "/light");
+                children.Add(pt);
+                wanted.Add((key + "/go", GameObjectYaml(pg, key, new[] { pt, light })));
+                wanted.Add((key + "/tr", TransformYaml(pt, pg, lighting.RestaurantSites[i], Array.Empty<long>(), tr)));
+                wanted.Add((key + "/light", MonoBehaviourYaml(light, pg, lightScript, LightFields(lanternLook,
+                    lighting.RestaurantReachMetres, drawsBloom: false, castsShadows: false,
+                    lighting.RestaurantHeight, 0, lighting.RestaurantReachMetres, lighting.RestaurantIntensityScale))));
             }
 
             wanted.Insert(0, (name + "/go", GameObjectYaml(go, name, new[] { tr })));
@@ -132,19 +146,26 @@ namespace HiddenHarbours.App.Editor
         static string ColorYaml(Color c) => "{r: " + F(c.r) + ", g: " + F(c.g) + ", b: " + F(c.b) + ", a: " + F(c.a) + "}";
 
         internal static string[] LightFields(LightPresets.Config look, float bloomRadius, bool drawsBloom, bool castsShadows, float lampHeight,
-            float bloomLift, float reach, float intensityScale) => new[]
+            float bloomLift, float reach, float intensityScale, float maxGain = 0)
         {
-            "  _shape: " + Int((int)look.Shape), "  _coneHalfAngle: 30",
-            "  _range: " + StPetersLayerRefresh.F(bloomRadius),
-            "  _color: {r: " + StPetersLayerRefresh.F(look.Color.r) + ", g: " + StPetersLayerRefresh.F(look.Color.g) + ", b: " + StPetersLayerRefresh.F(look.Color.b) + ", a: " + StPetersLayerRefresh.F(look.Color.a) + "}",
-            "  _intensity: " + StPetersLayerRefresh.F(look.Intensity * intensityScale), "  _edgeSoftness: " + StPetersLayerRefresh.F(look.EdgeSoftness),
-            "  _drawsBloom: " + (drawsBloom ? "1" : "0"),
-            "  _angularSoftness: 0.4", "  _coreBoost: 1", "  _gateThreshold: 0.12", "  _gateSoftness: 0.35", "  _gateFallback: 1",
-            "  _flickerAmount: " + StPetersLayerRefresh.F(look.FlickerAmount), "  _flickerSpeed: 1", "  _sortingOrder: " + Int(SceneLight.MaxSortingOrder),
-            "  _cameraDepthOffset: " + StPetersLayerRefresh.F(SceneLight.DefaultCameraDepthOffset), "  _castsShadows: " + (castsShadows ? "1" : "0"),
-            "  _lampHeightMeters: " + StPetersLayerRefresh.F(lampHeight), "  _bloomLiftMetres: " + StPetersLayerRefresh.F(bloomLift),
-            "  _reachMetres: " + StPetersLayerRefresh.F(reach), "  _originOffset: " + Vec2Yaml(look.OriginOffset), "  _refreshHz: 20",
-        };
+            var fields = new[]
+            {
+                "  _shape: " + Int((int)look.Shape), "  _coneHalfAngle: 30",
+                "  _range: " + StPetersLayerRefresh.F(bloomRadius),
+                "  _color: {r: " + StPetersLayerRefresh.F(look.Color.r) + ", g: " + StPetersLayerRefresh.F(look.Color.g) + ", b: " + StPetersLayerRefresh.F(look.Color.b) + ", a: " + StPetersLayerRefresh.F(look.Color.a) + "}",
+                "  _intensity: " + StPetersLayerRefresh.F(look.Intensity * intensityScale), "  _edgeSoftness: " + StPetersLayerRefresh.F(look.EdgeSoftness),
+                "  _drawsBloom: " + (drawsBloom ? "1" : "0"),
+                "  _angularSoftness: 0.4", "  _coreBoost: 1", "  _gateThreshold: 0.12", "  _gateSoftness: 0.35", "  _gateFallback: 1",
+                "  _flickerAmount: " + StPetersLayerRefresh.F(look.FlickerAmount), "  _flickerSpeed: 1", "  _sortingOrder: " + Int(SceneLight.MaxSortingOrder),
+                "  _cameraDepthOffset: " + StPetersLayerRefresh.F(SceneLight.DefaultCameraDepthOffset), "  _castsShadows: " + (castsShadows ? "1" : "0"),
+                "  _lampHeightMeters: " + StPetersLayerRefresh.F(lampHeight), "  _bloomLiftMetres: " + StPetersLayerRefresh.F(bloomLift),
+                "  _reachMetres: " + StPetersLayerRefresh.F(reach), "  _originOffset: " + Vec2Yaml(look.OriginOffset), "  _refreshHz: 20",
+            };
+            if (maxGain <= 0) return fields;
+            Array.Resize(ref fields, fields.Length + 1);
+            fields[fields.Length - 1] = "  _poolMaxGain: " + StPetersLayerRefresh.F(maxGain);
+            return fields;
+        }
 
         // =====================================================================================================
         //  The menu and the bake
