@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: TobinRellBuild
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.tobin_rell
+  PlayerDisplayName: 
   Preset: hand
-  Visual: {fileID: 11400000, guid: c839d1e7133d76b48aa89106daa35530, type: 2}
+  Visual: {fileID: 11400000, guid: c3bac7a35339a3a49929e862fc92c3d4, type: 2}
   Skin: 
   Hair: black
   Outfit: slate

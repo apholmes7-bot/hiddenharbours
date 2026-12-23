@@ -149,6 +149,8 @@ namespace HiddenHarbours.Tests.PlayMode
                 cam.orthographicSize = 2.8f;
                 cam.transform.position = new Vector3(player.transform.position.x,player.transform.position.y+.7f,cam.transform.position.z);
                 for (int i = 0; i < 3; i++) yield return null;
+                if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-helmProfile") >= 0 && heading != 2)
+                    continue;
                 var bytes = _stage.Capture();
                 var texture = new Texture2D(_stage.Width,_stage.Height,TextureFormat.RGBA32,false);
                 texture.LoadRawTextureData(bytes); texture.Apply();

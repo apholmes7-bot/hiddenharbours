@@ -81,7 +81,10 @@ namespace HiddenHarbours.Tools.RigBaking
             Module13("tavernHold", "TAVERN_HOLD.clips.length===12", "CharacterIso13.TAVERN_HOLD.clips"),
             Module13("closing", "CLOSING.clips.length===5", "CharacterIso13.CLOSING.clips"),
             Module13("life", "LIFE!=null", "CharacterIso13.LIFE.names()"),
-            Module13("helm", "HELM!=null"),
+            // The calibrated bake stamps the hull keys with their seat and grip pins.
+            // General extraction would key all three drive rows as "drive".
+            Module13("helm", "HELM!=null",
+                "Object.keys(CharacterIso13.ANIMS).filter(n=>/^(drive_helm_|astride_helm_|row_oars$)/.test(n))"),
             Module13("dance", "DANCE!=null"),
             Module13("work", "WORK!=null"),
         };

@@ -17,6 +17,31 @@ namespace HiddenHarbours.Tests.RigBaking
         // when GARMENTS[g].top), the character creator offers it as a clothes choice with the garment and
         // hat, and the clothing schema has a 'bottom' slot beside the garment's. So an outfit may change it; every
         // other field below stays the base's.
+        [Test]
+        public void Rig13UsesIndividualFacesButKeepsClothesAndSkinRamps()
+        {
+            using var old = RigScriptHostFactory.Create();
+            using var current = RigScriptHostFactory.Create();
+            CharacterSkinExtractor.Load9(old, CharacterRigKit.Rig10);
+            CharacterSkinExtractor.Load9ForSkins(current, CharacterRigKit.Rig13);
+            var problems = new List<string>();
+            foreach (var person in CharacterOutfits.Rig13Villagers)
+            {
+                string key = person.Key;
+                string prior = CharacterOutfits.Has(CharacterRigKit.Rig10, key) ? key : person.BasePreset;
+                string before = $"CharacterIso10.normBuild('{prior}')";
+                string after = $"CharacterIso13.normBuild('{key}')";
+                foreach (string field in new[] { "garment", "bottom", "hat", "outfit", "shirt", "hatCol", "apronCol", "skin" })
+                    if (old.EvaluateString($"{before}.{field}") != current.EvaluateString($"{after}.{field}"))
+                        problems.Add($"{key}.{field}");
+                if (!current.EvaluateBool($"CharacterIso13.PERSON_FIELDS.every(k=>{after}[k]===__hhPeople.find(r=>r.key==='{key}').person[k])"))
+                    problems.Add($"{key} person");
+                Assert.AreEqual(old.EvaluateString($"CharacterIso10.palettes.SKINS[{before}.skin].join(',')"),
+                    current.EvaluateString($"CharacterIso13.palettes.SKINS[{after}.skin].join(',')"), key);
+            }
+            Assert.IsEmpty(problems, string.Join(", ", problems));
+        }
+
         static readonly string[] Structural =
         {
             "shape", "age", "height", "weight", "head", "skin", "hair", "hairStyle", "beard", "eyes",
@@ -64,8 +89,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 var visual = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterVisualDef>(
                     $"Assets/_Project/Data/Characters/{o10.Stem}Iso.asset");
                 Assert.IsNotNull(visual, key + "'s visual def");
-                Assert.AreEqual(CharacterSkinAssetBaker.VariantIdFor(CharacterRigKit.Rig12, key), visual.Skin != null ? visual.Skin.Id : null,
-                    key + "'s visual does not name its rig 12 skin");
+                Assert.AreEqual(CharacterSkinAssetBaker.VariantIdFor(CharacterRigKit.Rig13, key), visual.Skin != null ? visual.Skin.Id : null,
+                    key + "'s visual does not name its rig 13 skin");
                 Assert.IsNotNull(UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterSkinDef>(
                     $"{CharacterSkinAssetBaker.AssetFolder}/{key}.asset"), key + "'s rig 10 skin is gone");
             }
@@ -295,7 +320,7 @@ namespace HiddenHarbours.Tests.RigBaking
         [Test]
         public void CastRamps_PaintInTheHost_AndTheRigFileIsUntouched()
         {
-            foreach (CharacterRigKit kit in new[] { CharacterRigKit.Rig10, CharacterRigKit.Rig12 })
+            foreach (CharacterRigKit kit in new[] { CharacterRigKit.Rig10, CharacterRigKit.Rig12, CharacterRigKit.Rig13 })
             {
                 using var host = RigScriptHostFactory.Create();
                 CharacterSkinExtractor.Load9(host, kit);

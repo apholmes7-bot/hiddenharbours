@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: VeyCorrenBuild
   m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterBuildDef
   Id: char_build.vey_corren
+  PlayerDisplayName: 
   Preset: hand
-  Visual: {fileID: 11400000, guid: c839d1e7133d76b48aa89106daa35530, type: 2}
+  Visual: {fileID: 11400000, guid: 87d7413797460af40a9171c59061051d, type: 2}
   Skin: 
   Hair: black
   Outfit: char

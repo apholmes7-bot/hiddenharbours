@@ -157,6 +157,14 @@ namespace HiddenHarbours.Core
             for (int m = 0; m < mats.Length; m++)
             {
                 CharacterSkinDef.Material mat = mats[m];
+                // These roles belong to the new bind. The cap band uses
+                // the kit's boot ramp and the narrow eye uses its own skin mix.
+                if (skin.SourceRigRevision == "13.0" &&
+                    (mat.Name == "cap" || (mat.Name == "ink3" && !set.Contains("skin"))))
+                {
+                    result[m] = mat.Colors;
+                    continue;
+                }
                 CharacterPaintRule rule = contract.Rule(mat.Name);
                 if (rule == null)
                 {

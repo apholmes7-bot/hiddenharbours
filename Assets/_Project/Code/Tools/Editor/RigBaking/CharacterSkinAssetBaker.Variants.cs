@@ -88,9 +88,15 @@ namespace HiddenHarbours.Tools.RigBaking
 
             CharacterSkinDef def = bake.Def;
             def.Id = VariantIdFor(kit, preset);
+            if (kit == CharacterRigKit.Rig13 && CharacterOutfits.Has(kit, preset))
+            {
+                def.MeshStates = Array.ConvertAll(def.Clips, clip => clip.StateKey);
+                foreach (var clip in def.Clips)
+                    if (!clip.KeysWellFormed(def.BoneCount)) throw new InvalidOperationException(preset + "/" + clip.StateKey);
+            }
             def.ReachPx = CharacterSkinPose.MeasureReach(def);
 
-            if (created)
+            if (created && def.MeshStates.Length == 0)
             {
                 var states = new List<string>();
                 foreach (string state in CastMeshStates)

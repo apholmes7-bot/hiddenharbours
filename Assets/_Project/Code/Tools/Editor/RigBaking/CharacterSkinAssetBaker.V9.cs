@@ -147,6 +147,17 @@ namespace HiddenHarbours.Tools.RigBaking
             var (rigBones, faceGroups, skin, mats, bind, thresholds, built) = BindV9(host, preset, progress);
 
             string[] clipNames = CharacterSkinExtractor.ClipNames9(host);
+            if (kit == CharacterRigKit.Rig13 && CharacterOutfits.Has(kit, preset))
+            {
+                var keep = new HashSet<string>(TavernStatesFor(host, preset));
+                var tavern = new HashSet<string>(host.EvaluateString($"{g}.TAVERN.clips.join(',')").Split(','));
+                bool child = host.EvaluateBool($"{g}.BUILDS['{preset}'].age==='child'");
+                clipNames = Array.FindAll(clipNames, name =>
+                    (!tavern.Contains(name) || keep.Contains(name)) &&
+                    !name.StartsWith("carryStow_", StringComparison.Ordinal) &&
+                    (!child || (!name.Contains("ladder", StringComparison.OrdinalIgnoreCase) &&
+                                !name.Contains("bucket", StringComparison.OrdinalIgnoreCase))));
+            }
             var packed = new HashSet<string>(StringComparer.Ordinal);
             if (CharacterSkinExtractor.HoldsClipAddOns(host))
                 foreach (var addOn in kit.ClipAddOns)
