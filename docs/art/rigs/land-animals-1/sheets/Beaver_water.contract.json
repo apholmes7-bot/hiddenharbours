@@ -5,8 +5,8 @@
  "global": "BeaverIso",
  "speciesIdProposed": "wildlife.beaver",
  "note": "The swimming states. Baked wet: what is under the water line is tinted and half clear.",
- "rigSha256": "982c3490433711d283dbd9597a02addb7bd1cbb393210e4a556e8d54f7fadc53",
- "sheetRgbaSha256": "1914009427e33679e8f4014081958fd62e5dc5ea7072cbbfdf72e22f34bd143d",
+ "rigSha256": "fd0bf73aad36d6ad87cfb905720e36cff3076b1a079cc8db0ef3f41acaf025d1",
+ "sheetRgbaSha256": "4a4bd4814980e252ef99af1856b2fa17f6a9e99f621178e36388c1f4217b8d62",
  "cell": {
   "w": 64,
   "h": 64

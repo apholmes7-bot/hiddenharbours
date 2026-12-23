@@ -4,7 +4,7 @@
  "rig": "beaverIsoRig.js",
  "global": "BeaverIso",
  "speciesIdProposed": "wildlife.beaver",
- "rigSha256": "982c3490433711d283dbd9597a02addb7bd1cbb393210e4a556e8d54f7fadc53",
+ "rigSha256": "fd0bf73aad36d6ad87cfb905720e36cff3076b1a079cc8db0ef3f41acaf025d1",
  "sheetRgbaSha256": "bc39c2a7d6037e2f5a412b2b6b784b1e00dee19ff208c0e5e252af596b411715",
  "cell": {
   "w": 64,
