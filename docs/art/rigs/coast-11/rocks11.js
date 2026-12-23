@@ -24,10 +24,10 @@
 
   function rock(form, o) {
     o = Object.assign({ variant: 0, stone: 'sandstone', tide: 'dry', dress: 0, mirror: false }, o || {});
-    const b = R.build(form, o), { w: W, h: H } = b, N = W * H, a = new Uint8Array(b.tile.a), g = {}, seed = 9100 + FORMS.indexOf(form) * 97 + o.variant * 31, ramp = RAMP[o.stone]; if (!ramp) throw new Error('coast-11: no rock colours for ' + o.stone);
+    const b = R.build(form, o), { w: W, h: H } = b, N = W * H, a = new Uint8Array(b.tile.a), g = {}, km = new Uint8ClampedArray(R.mask(b)), seed = 9100 + FORMS.indexOf(form) * 97 + o.variant * 31, ramp = RAMP[o.stone]; if (!ramp) throw new Error('coast-11: no rock colours for ' + o.stone);
     for (const k of ['f', 'nx', 'ny', 'cap', 'wz', 'zb']) g[k] = b.geo[k].slice();
     /* the kit's shapes have pinholes and combed edges its grain used to hide: a gap with rock on most sides is closed */
-    for (let r = 0; r < 6; r++) { const was = new Uint8Array(a); for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (was[i]) continue; let n = 0, j = -1; for (const d of [-1, 1, -W, W, -W - 1, -W + 1, W - 1, W + 1]) if (was[i + d]) { n++; if (j < 0) j = i + d; } if (n < 5 || !(was[i - 1] && was[i + 1] || was[i - W] && was[i + W])) continue; a[i] = 1; for (const k of Object.keys(g)) g[k][i] = g[k][j]; } }
+    for (let r = 0; r < 6; r++) { const was = new Uint8Array(a); for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (was[i]) continue; let n = 0, j = -1; for (const d of [-1, 1, -W, W, -W - 1, -W + 1, W - 1, W + 1]) if (was[i + d]) { n++; if (j < 0) j = i + d; } if (n < 5 || !(was[i - 1] && was[i + 1] || was[i - W] && was[i + W])) continue; a[i] = 1; for (const k of Object.keys(g)) g[k][i] = g[k][j]; km[i * 4 + 1] = km[j * 4 + 1]; km[i * 4 + 2] = km[j * 4 + 2]; } }
     const ms = new Int16Array(N).fill(-1); let t = new Int8Array(N).fill(-1), many = 0; for (let i = 0; i < N; i++) if (a[i]) { ms[i] = g.f[i] >> 6; many = Math.max(many, ms[i]); const nx = g.nx[i], lf = g.f[i] & 63; t[i] = g.cap[i] ? (nx > .34 ? SIDE : nx > .12 || g.ny[i] > .25 ? FRONT : TOP) : nx > .30 ? SIDE : FRONT; }
     /* every stone has a lit top: where the kit tips all of a top away, the parts of it that look up most still take the light */
     const tops = {}; for (let i = 0; i < N; i++) if (t[i] >= 0) { const q = tops[ms[i]] || (tops[ms[i]] = { n: 0, top: 0, cap: {} }); q.n++; if (t[i] === TOP) q.top++; if (g.cap[i] && t[i] !== TOP) q.cap[g.f[i]] = g.nx[i]; }
@@ -60,7 +60,7 @@
       const wet = o.tide !== 'dry' && z < Math.max(tide, top * .30) * (o.tide === 'awash' ? 1.5 : 1.15) + 2 + jag(6, 25, 3); if (wet && !hang) c = mix(mix(c, [58, 74, 82], .24), [0, 0, 0], .16); else if (wet) c = mix(c, [0, 0, 0], .12);
       if (awash && sea > 0) { if (z < sea - 1) c = mix(c, WATER, .50); else if (z < sea + .6) c = mix(c, WATER, .72); }
       const [nx, ny] = NR[k], L = Math.hypot(nx, ny, 1); for (let q = 0; q < 3; q++) { res.albedo[p + q] = c[q]; res.unlit[p + q] = c[q] / b3; }
-      res.mask[p] = b3 > 1 ? 224 : b3 < 1 ? 56 : 144; res.mask[p + 1] = k >= TOP ? 150 : k === FRONT ? 60 : 30; res.mask[p + 2] = RD(40 + 200 * clamp(z / top, 0, 1));
+      res.mask[p] = b3 > 1 ? 224 : b3 < 1 ? 56 : 144; res.mask[p + 1] = km[p + 1]; res.mask[p + 2] = km[p + 2];   /* back rim and relief stay the kit's */
       res.normal[p] = RD(127.5 + nx / L * 127.5); res.normal[p + 1] = RD(127.5 - ny / L * 127.5); res.normal[p + 2] = RD(127.5 + 127.5 / L);
       for (const q of ['albedo', 'unlit', 'mask', 'normal']) res[q][p + 3] = 255;
     }

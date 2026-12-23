@@ -33,6 +33,17 @@ The other rock forms (six) and stones (three) are not redrawn. Basalt cliffs are
   holding only the kit's two scripts and gets the same bytes. The style's own course and joint numbers are ignored.
 - **The colour table is unchanged.** The rock faces use rows 0 to 5, the soil rows 6 to 11 and row 21 for its stones. No row was added.
 
+### Getting the join pieces in: one small list to extend
+
+They are placed like the rocks, but the rock importer keeps its form names in code, so this is not quite "no new code":
+
+1. Add the twelve names to `RockPxCatalog.FormKeys` (`buttress3` to `rockfall6`).
+2. Add the rows of `joins/RockPx.forms.json` to `RockPx.json`, and copy `joins/sidecar/*.json` (foot point, size, height) beside the others.
+3. They come bare only. The catalogue expects three dressings of every form, so it has to allow that, and the counts pinned in
+   `RockPxKitContractTests` (225 sheets, 900 pictures) have to follow.
+
+After that a piece is one more shore-rock placement. The ten repainted rocks need none of this: same names, same sidecars.
+
 ## 2. Where the join pieces stand
 
 Same sheet layout as the rocks: 8 columns, 3 rows (dry, wet, awash), foot point at the bottom centre. Columns A and B are two shapes in

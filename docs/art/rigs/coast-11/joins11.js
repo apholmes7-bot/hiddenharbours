@@ -229,11 +229,11 @@
     for (let x = 0; x < n; x++) { let y = m - 1; while (y > 0 && !a[y * n + x]) y--; if (y <= 0) continue; for (let q = 0; q < 2; q++) { const i = (y - q) * n + x; if (!a[i]) break; f.bd[i] = Math.max(0, f.bd[i] - (q ? 1 : 2)); f.cv[i] = .3; } }
   }
   const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const RIM = P.LIGHT.rim;
   function maps(im, o, foot) {
     const { n, m, a, f, base, rgb } = im, N = n * m, lut = LUTS()[o.skin], g = () => new Uint8ClampedArray(N * 4), out = { albedo: g(), unlit: g(), mask: g(), normal: g() };
     if (!lut) throw new Error('coast-11: no colour table for ' + o.skin);
     const wet = o.tide === 'dry' ? -1 : foot - 46, cut = o.tide === 'awash' ? foot - 13 : m;
-    let d0 = 1e9, d1 = -1e9; for (let i = 0; i < N; i++) if (a[i]) { d0 = Math.min(d0, f.ht[i]); d1 = Math.max(d1, f.ht[i]); }
     for (let i = 0; i < N; i++) {
       if (!a[i]) continue; const x = i % n, y = FL(i / n), p = i * 4, L = Math.hypot(f.nx[i], f.ny[i], 1), nx = f.nx[i] / L, ny = f.ny[i] / L, nz = 1 / L, nl = nx * K[0] + ny * K[1] + nz * K[2];
       const st = RD((hash2(FL(x / 9), 1, o.seed + 7) - .5) * 9), sea = cut + RD((hash2(FL(x / 11), 2, o.seed + 7) - .5) * 4);
@@ -242,7 +242,7 @@
       if (wet > 0 && y > wet + st) c = mix(mix(c, [58, 74, 82], .24), [0, 0, 0], .16);
       if (y >= sea - 2) c = mix(c, [24, 34, 40], .6);
       const b3 = nl > .74 ? 1.24 : nl < .40 ? .76 : 1; for (let k = 0; k < 3; k++) { out.albedo[p + k] = c[k]; out.unlit[p + k] = c[k] / b3; }
-      out.mask[p] = b3 > 1 ? 224 : b3 < 1 ? 56 : 144; out.mask[p + 1] = RD(clamp(-ny, 0, 1) * 160); out.mask[p + 2] = RD(40 + 200 * (f.ht[i] - d0) / Math.max(1, d1 - d0)); 
+      out.mask[p] = b3 > 1 ? 224 : b3 < 1 ? 56 : 144; out.mask[p + 1] = RD(clamp(nx * RIM[0] + ny * RIM[1] + nz * RIM[2], 0, 1) * 255); out.mask[p + 2] = RD(clamp((f.ht[i] + 5) / 12, 0, 1) * 255);
       out.normal[p] = RD(127.5 + nx * 127.5); out.normal[p + 1] = RD(127.5 - ny * 127.5); out.normal[p + 2] = RD(127.5 + nz * 127.5);
       out.albedo[p + 3] = out.unlit[p + 3] = out.mask[p + 3] = out.normal[p + 3] = 255;
     }
