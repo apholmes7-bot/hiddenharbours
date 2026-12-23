@@ -6,7 +6,7 @@
 
 ## The key scene
 
-One picture, 132 × 84 m, in the game’s own view: 4224 × 2688 px, a little over two screens wide at 1920 px. It runs west to east from Spindle Row to the freight apron and south to north from the harbour to the third row of roofs. The same placements are lit at 14.00 and at 20.45. A smaller block came first, to prove the view and the scale beside two Nine Mile Creek buildings.
+One picture, 143 × 84 m, in the game’s own view: 4576 × 2688 px, a little over two screens wide at 1920 px. It runs west to east from Spindle Row to the freight apron and south to north from the harbour to the third row of roofs. The same placements are lit at 14.00 and at 20.45. A smaller block came first, to prove the view and the scale beside two Nine Mile Creek buildings.
 
 | Plate | Native | Exact 4× |
 |---|---|---|
@@ -31,6 +31,9 @@ A metre is 32 px along the ground, both ways, and 24.5 px up a wall. A 1.80 m fi
 | Beacon Chapel | nave 9.50 to the eaves, spires 31.05 | 472 × 858 | 1.54 |
 | Freight shed | 5.60 to the eaves | 913 × 457 | 1.59 |
 | Quay crane | jib head 20.50 | 591 × 724 | 1.63 |
+| Post office | 4.40, 3.20 | 298 × 390 | 0.44 |
+| Chandlery | 4.20, 3.00 | 288 × 385 | 0.42 |
+| Nets & Twine | 4.20, 3.20 | 300 × 415 | 0.47 |
 | Corner grocer | 4.20, 3.20, 3.10 | 365 × 531 | 0.74 |
 | Sea Charts, corner shop | 4.20, 3.10, 3.00, 3.00 | 332 × 613 | 0.78 |
 | Customs House | 4.40, 3.40, 3.20 | 398 × 538 | 0.82 |
@@ -57,9 +60,9 @@ Nine Mile Creek’s own two- and three-storey shop blocks run 4.20 to 4.30 m on 
 | In the scene | Rig and pass | Changed here |
 |---|---|---|
 | Three front shops | `main-street/nmcMainStreet.js` msBlock, with this kit’s own fronts in `frontages.cjs` | Awning depth on Latch & Keg |
-| 22 town buildings | The same msBlock, extended in `scene/townExt.cjs` | Side-gable, hip and mansard roofs, dormers, bay windows, a fire stair, a portico, chimney pots, clotheslines, loft doors, corner fronts |
+| 25 town buildings, three of them in the shopping block only | The same msBlock, extended in `scene/townExt.cjs` | Wall and roof patterns that repeat every 4 m, side-gable, hip and mansard roofs, dormers, bay windows, a fire stair, a portico, chimney pots, clotheslines, loft doors, corner fronts |
 | Hotel, Exchange, chapel, shed, crane | New kinds in `scene/cityLandmarks.js`, added to the town builder `plaza-stores/nmcStores.js` | See the reasons below |
-| Post office and chandlery | Nine Mile Creek’s own, from the main street and set-piece kits | Nothing |
+| Post office and chandlery in the shopping block | Nine Mile Creek’s own, from the main street and set-piece kits. They are there for scale. The port has its own of each | Nothing |
 | Lean shed | `north-creek/nmcCreekHouses.js` | Nothing |
 | Streets, kerbs, crossings, brick, setts, slabs | `road-path-kit-v4`, class `town` | Two slab tones held down so none reads as a lit patch at dusk |
 | Grass and sea | `terrain/pass9` and TerrainLight6 | Nothing |
@@ -70,7 +73,7 @@ Nine Mile Creek’s own two- and three-storey shop blocks run 4.20 to 4.30 m on 
 | Deck barge | `deckBargeIsoRig.js`, still on its own open branch (`feat/barge-hull`) | Read from that branch; not copied here |
 | 61 villager cells | `character/rig12`, 12.4 | Passers-by use the creator’s own clothing options |
 | 23 vehicles | `road-fleet-kit-2`, `trailer-kit-2`, sedan, SUV, van, `modern2500-kit` and forklift kits | Dusk colours are matched, not relit |
-| Trees | `treeIsoRig6.js`, pass 6 | Nothing |
+| Trees | `treeIsoRig6.js`, pass 6 | Dusk colours are matched, not relit |
 | Beds and hedges | `plaza-stores` 1.1, `tavern-street-kit` 1.1.0 | Nothing |
 | Bandstand, fountain, benches, cafés, lamps, shelter, kiosk | `plaza-stores` 1.1, set pieces 1.4.0, `iso-rig-pack` | Nothing |
 | Market stalls, bunting, string lights | `plaza-stores` awning, counter and goods parts, arranged in `scene/life.cjs` | New arrangement |
@@ -90,26 +93,44 @@ RGBA32, unpacked, one facing, one frame, each cell once however often it is plac
 
 | Group | Cells | Placed | Colour, MiB | Glow, MiB |
 |---|---:|---:|---:|---:|
-| Port buildings and crane | 27 | 27 | 21.69 | 20.10 |
-| Nine Mile Creek buildings and the lean shed | 3 | 3 | 0.84 | 0.84 |
-| Boats, floats, quays | 23 | 33 | 7.55 | 5.09 |
+| Port buildings and crane | 30 | 32 | 23.03 | 21.44 |
+| Lean shed | 1 | 1 | 0.10 | 0.10 |
+| Boats, floats, quays | 24 | 35 | 7.58 | 5.09 |
 | Vehicles | 23 | 23 | 1.45 | 1.45 |
 | Street pieces, market, cargo | 54 | 89 | 1.20 | 0.32 |
-| Planting | 15 | 39 | 0.70 | |
-| People and birds | 75 | 76 | 0.35 | |
+| Planting | 15 | 40 | 0.70 | |
+| People and birds | 75 | 76 | 0.34 | |
 
-The first row is new to the game and so is 0.35 MiB of stalls and lights. Its glow pictures are as large as the colour ones and almost empty. As one-channel masks they fall from 20.10 to 5.03 MiB, and cut to the 32 px tiles that hold any light they fall to 2.80. With masks the new buildings cost about 26.7 MiB.
+The first row is new to the game and so is 0.35 MiB of stalls and lights. The glow pictures are as large as the colour ones and almost empty. As one-channel masks the new ones, stalls included, take 5.43 MiB. Keeping only the 32 px tiles that hold any light, they take 0.78.
+
+**The row buildings are planned as shared parts.** Their walls and roofs repeat every 4 m, so one swatch serves every building of the same material and roof shape. Windows, doors, chimneys, cornices and shopfronts are kept once and set down wherever they recur. `scene/parts.cjs` takes the 22 row buildings apart this way, puts them together again and compares them with the drawn cells:
+
+| 22 row buildings | Colour, MiB |
+|---|---:|
+| As whole pictures | 12.85 |
+| From 32 swatches and 11,246 parts, tiles of 8 px | 7.63 |
+| From 32 swatches and 5,728 parts, tiles of 16 px | 10.15 |
+
+No pixel differs after rebuilding, with either tile size. A repeated building adds no texture. A new design adds only the parts that no other building has, 0.19 MiB on average here and 0.08 to 0.42 across the 22. With shared parts and lit tiles, everything new in the scene comes to about 18.9 MiB, against 28.8 as whole pictures with full-size masks.
+
+The 8 px split places about 26,000 parts for the 22 buildings. The game would have to batch them, and that cost has not been measured. The script counts and checks the parts. It does not export them.
 
 ### What still reads wrong
 
-- Trees are darker and greener than everything else at dusk. The tree rig lights itself.
-- The crane reaches about 17 m from its post, and its jib passes over the end of the promenade. A working crane needs its rails further east, or that end of the walk closed while it swings.
-- Large flat roofs, the post office’s most of all, are plain grey from this height.
+- Large flat roofs are plain grey from this height.
 - The shadow under the front shops’ and the Exchange’s eaves has a ragged edge.
 - The hotel hides the ground floor of the Customs House, and the clock tower hides the door of Rope & Canvas.
 - The deck barge, skiff, cruiser, tenders, dory and punt have no glow picture, so they are dark at dusk.
+- Two row houses, the navy and the ochre, stand twice in the third row, about 90 and 100 m apart.
 - The landing steps look flat at dusk.
 - The far lanes are quieter than the front: 48 of the 61 villager cells stand south of Upper Street.
+
+### What changed after the first review
+
+- **Trees at dusk.** The tree rig was right and this scene was wrong. The rig keeps a tree’s own greens under a dim sky on purpose, because the game lays its day and night colour over the whole picture afterwards. The scene had left that last step off the trees alone. They now take the same day-to-dusk colours as the vehicles, hedges and cargo. The tree kit is unchanged.
+- **Crane.** It stands 8.4 m further east, with the barge. Its hook reaches 17.4 m, so a full turn stops 1.6 m short of the promenade’s end. The picture is 11 m wider to make room, with one more building on Upper Street and two row houses behind.
+- **Post office and chandlery.** The port has its own, in the same places on Upper Street.
+- **Shared parts.** The brick, stone, clapboard, shingle and slate patterns now repeat every 4 m, which moved single bricks and slates on most row buildings.
 
 ### Rebuild the scene
 
@@ -119,6 +140,7 @@ From this folder, with Node, Python, NumPy, Pillow, the repository’s LFS art, 
 scene/build.sh /tmp/landing gate
 scene/build.sh /tmp/landing key
 for w in plates marked scale check; do python3 scene/sheets.py /tmp/landing/out proofs $w; done
+node scene/parts.cjs key /tmp/landing/cells
 ```
 
 `plan.cjs` and `plan-key.cjs` hold every placement in metres. `scene.cjs` draws the cells, `ground.cjs` the ground and sea, `compose.py` lays them back to front with the rigs’ own shadow masks. After a change to a road or path, redraw every ground strip: the road kit reseeds its cracks and patches across the whole network. A build from an empty folder gives the same pixels each time.

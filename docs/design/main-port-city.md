@@ -53,11 +53,11 @@ P1 is sea and weather, P2 fleet progression, P3 the working community, P4 earned
 
 ![Finnigan’s Landing by day](../art/rigs/main-port-city-kit/proofs/key-scene-day.png)
 
-This is the waterfront a player sees after landing at the park basin, drawn in the game’s own view: 132 × 84 m, two screens wide. A Cape Islander comes in from the west with a hand on the boathook. A dragger lies at the fishing quay among traps, tubs and nets. Leisure craft sit on the park basin floats, below the landing steps. A tug waits at the block quay. The crane lowers a load to the deck barge.
+This is the waterfront a player sees after landing at the park basin, drawn in the game’s own view: 143 × 84 m, a little over two screens wide. A Cape Islander comes in from the west with a hand on the boathook. A dragger lies at the fishing quay among traps, tubs and nets. Leisure craft sit on the park basin floats, below the landing steps. A tug waits at the block quay. The crane lowers a load to the deck barge.
 
-Behind the quay come the promenade with its market, then Water Street, then the front row: Latch & Keg, Kettle Stores, Bolt House, Soundings House, Beacon Chapel, the Tide Exchange and the freight shed. Spindle Hill and Landing Street climb between them to Upper Street, the second row and the civic square with its bandstand and fountain. A sett lane and a third row close the view. It holds 28 buildings and a lean shed, 13 boats, 23 vehicles and 61 villager cells, each villager and vehicle placed once.
+Behind the quay come the promenade with its market, then Water Street, then the front row: Latch & Keg, Kettle Stores, Bolt House, Soundings House, Beacon Chapel, the Tide Exchange and the freight shed. Spindle Hill and Landing Street climb between them to Upper Street, the second row and the civic square with its bandstand and fountain. A sett lane and a third row close the view. It holds 31 buildings and a lean shed, 14 boats, 23 vehicles and 61 villager cells, each villager and vehicle placed once.
 
-The compact extent keeps its **96 buildings**. The scene shows 28 of them at the density the waterfront needs, not a new count. Two of the 28 are Nine Mile Creek’s post office and chandlery, standing in to prove the scale.
+The compact extent keeps its **96 buildings**. The scene shows 31 of them at the density the waterfront needs, not a new count. The post office and chandlery are the port’s own. Nine Mile Creek’s stand only in the smaller shopping block, to prove the scale.
 
 [The same scene at 20.45](../art/rigs/main-port-city-kit/proofs/key-scene-dusk.png) keeps every placement. The Exchange clock is the brightest fixed point. Rooms follow the warm-glass convention, with some dark. [Each lamp’s position is marked](../art/rigs/main-port-city-kit/proofs/key-scene-dusk-lamps.png). No light is painted on the ground, since the game casts it.
 
@@ -84,17 +84,16 @@ The counts and costs are for this scene, RGBA32 at native size, before packing. 
 | Front shops | 3 | 8–10 × 9–10 | 1.41 | 0.35 |
 | Landmarks: hotel, Exchange, chapel | 3 | 24 × 14, 20 × 12, 14 × 22 | 5.55 | 1.39 |
 | Freight shed and crane | 2 | 26 × 13, 10.8 × 9.4 | 3.22 | 0.41 |
-| Town buildings for the second and third rows | 19 | 5.4–20 wide, 8.5–12 deep | 11.51 | 2.88 |
+| Town buildings for the second and third rows | 22 | 5.4–20 wide, 8.5–12 deep | 12.85 | 3.21 |
 | Market stalls, bunting, string lights | 8 | 2–6 wide | 0.35 | 0.07 |
-| **Total** | **35** | | **22.04** | **5.10** |
+| **Total** | **38** | | **23.37** | **5.43** |
 
-That is about 27 MiB against the 32 MiB envelope below, which also has to hold the park, the bridge and the terminal. The row buildings alone pass their 8 MiB line, because the scene has 22 of them and the first plan had three. Either raise the envelope or build the back rows from shared bays.
+That is 28.8 MiB as whole pictures. The envelope stays at 32 MiB and also has to hold the park, the bridge, the terminal and the rest of the 96 buildings, so **the row buildings are built from shared parts**. One 4 m swatch of each wall and roof serves every building of that material and roof shape, and each window, door, cornice and chimney is kept once. Taken apart that way the 22 town buildings need 7.63 MiB of colour, not 12.85, and they go back together without a pixel’s difference. With light kept only where there is any, the scene’s new pieces come to 18.9 MiB.
 
 It also needs:
 
 - the deck barge hull merged, since it is still on its own branch;
-- a decision on the crane’s swing over the end of the promenade;
-- the tree rig’s dusk light brought in line with the buildings;
+- an import step that assembles a building from its swatches and parts, and a check of what about 26,000 small parts cost to draw;
 - glow pictures for the skiff, cruiser, tenders, dory, punt and barge;
 - colliders, doors, walk lanes, sort lines and berths, which a picture does not prove.
 
@@ -110,17 +109,19 @@ It also needs:
 
 Costs are **planning envelopes in MiB**, RGBA32, one south-camera facing, no mips. They cover unique packed cells and glass/sign masks where needed. Repeats use the same textures. Full 4× review sheets are never runtime textures. Budget the landmarks as sliced repeated bays. A single whole-hotel exterior and glow would cost more. The final atlas needs native profiling.
 
-| Group | Pieces, footprint in metres | Variants | Night | MiB |
-|---|---|---:|---|---:|
-| Block and street | Stone walk 4 × 4, kerb 4 × 1, loading cut 4 × 2 | 3 | Street lamps | 0.5 |
-| Row buildings | Public house 10 × 10, draper 8 × 9, grocer 9 × 9; share window, door and cornice geometry | 3 | Individual sash glass, hours on fascia | 8 |
-| Landmarks | Soundings House 24 × 14 with setback rooms; Exchange 20 × 12 with clock lantern; Beacon Chapel 14 × 22 with two spires | 3 | Hotel occupancy, office glass, muted lancets | 15 |
-| Pier and terminal | 12 × 8 quay module; 12 × 12 jib crane base; future 12 × 8 terminal shed bay | 3 | Typed quay lamps and isolated cab panes | 4 |
-| Park | Battery bank 8 × 5 and lookout pad 5 × 4 | 2 | Path lamps only | 1 |
-| Street furniture | Cast lamp 0.6 × 0.6; café table and shade 2.4 × 2.4 | 2 | Lamp emitter, table unlit | 0.5 |
-| Signs | Bar blade 1.2 × 0.25; fascia 4 × 0.2 | 2 | Same-pivot letter masks, hours | 0.5 |
-| Bridge | 12 × 10 repeat span, 10 × 8 abutment | 2 | Navigation lamps on outer faces | 2.5 |
-| **Total new** | Excludes reused assets, interiors and review sheets | **20** | | **32** |
+| Group | Pieces, footprint in metres | Night | In the key scene, MiB | Still to draw, MiB |
+|---|---|---|---:|---:|
+| Block and street | Stone walk 4 × 4, kerb 4 × 1, loading cut 4 × 2 | Street lamps | | 0.5 |
+| Row buildings | Three front shops as whole pictures; 22 town buildings from shared parts; the back rows still to come | Individual sash glass, hours on fascia | 9.56 | 5.7 |
+| Landmarks | Soundings House 24 × 14 with setback rooms; Exchange 20 × 12 with clock lantern; Beacon Chapel 14 × 22 with two spires | Hotel occupancy, office glass, muted lancets | 5.76 | |
+| Pier and terminal | Freight shed 26 × 13 and quay crane; 12 × 8 quay module; future 12 × 8 terminal shed bay | Typed quay lamps and isolated cab panes | 3.23 | 2.4 |
+| Park | Battery bank 8 × 5 and lookout pad 5 × 4 | Path lamps only | | 1 |
+| Street furniture | Market stalls and string lights; cast lamp 0.6 × 0.6; café table and shade 2.4 × 2.4 | Lamp emitter, table unlit | 0.37 | 0.5 |
+| Signs | Bar blade 1.2 × 0.25; fascia 4 × 0.2 | Same-pivot letter masks, hours | | 0.5 |
+| Bridge | 12 × 10 repeat span, 10 × 8 abutment | Navigation lamps on outer faces | | 2.5 |
+| **Total new, 32** | Excludes reused assets, interiors and review sheets | | **18.9** | **13.1** |
+
+The back rows have 65 buildings still to place. A repeat adds no texture, and a new design adds about 0.2 MiB of parts and light, going by the 22 already drawn. The 5.7 MiB line holds about 25 new designs, so the 65 would be those and repeats. Keep repeats out of the same screen, and give each street its own mix of cladding.
 
 ## Release order
 
@@ -134,5 +135,9 @@ Costs are **planning envelopes in MiB**, RGBA32, one south-camera facing, no mip
 - Open the park basin for the first landing.
 - Make the Tide Exchange clock the brightest fixed point at dusk.
 - Receive a visiting liner at the passenger terminal.
+- Hold the new art at 32 MiB and build the back rows from shared parts.
+- Keep the crane’s whole swing off the promenade. It stands at least its own reach, 17.4 m, east of the walk’s end.
+- Give the port its own post office and chandlery. Nine Mile Creek’s are scale references only.
+- Match the trees to the rest of the scene at dusk. The tree kit needed no change, since the game’s own day and night colour does this.
 
 [Proofs, rig sources and local import sequence](../art/rigs/main-port-city-kit/README.md)
