@@ -57,7 +57,8 @@ at the foot of a cliff is one plant.
 
 ## The pieces
 Each answers the same calls as a plant, by name: `ShorePlantRig6.frame('KnottedWrack.bed3', { variant, season, water })`.
-Four variants each. The pivot is the middle of the patch on the ground.
+Four variants each. The pivot is the middle of the patch on the ground. The near rim of a stand of tall grass is low and broken, so a
+marsh does not start as a wall.
 
 | Name | What | Looks a year |
 |---|---|---|
@@ -90,25 +91,25 @@ here is 1.8 %. Counted over the four sides only, thin grass reaches 22 %, becaus
 ## Memory, at 11 bytes a pixel
 | Plant | 5.1, MB | One plant, MB (pictures) | Its pieces, MB | Together |
 |---|---|---|---|---|
-| SugarKelp | 10.95 | 2.64 (144) | bed2 0.75, bed3 2.00, bed5 3.72 | 9.11 |
+| SugarKelp | 10.95 | 2.68 (144) | bed2 0.76, bed3 2.00, bed5 3.83 | 9.27 |
 | IrishMoss | 4.10 | 0.61 (96) | bed2 0.29, bed3 0.84, bed5 1.98, cut2 0.06, half2 0.10, cut3 0.17, half3 0.37, cut5 0.44, half5 0.89 | 5.74 |
 | Eelgrass | 5.49 | 1.46 (144) | bed2 0.76, bed3 1.73, bed5 3.61 | 7.55 |
 | KnottedWrack | 7.06 | 1.46 (144) | bed2 0.62, bed3 1.45, bed5 2.89, cut2 0.05, half2 0.10, cut3 0.19, half3 0.35, cut5 0.43, half5 0.74, drape2 0.47, drape3 0.88 | 9.61 |
 | Bladderwrack | 5.05 | 1.31 (144) | bed2 0.50, bed3 1.47, bed5 3.50, cut2 0.06, half2 0.12, cut3 0.19, half3 0.43, cut5 0.53, half5 1.06 | 9.16 |
 | SeaLettuce | 4.42 | 0.59 (96) | none | 0.59 |
-| Cordgrass | 10.85 | 2.12 (120) | stand2 1.69, stand3 3.89 | 7.71 |
+| Cordgrass | 10.85 | 2.12 (120) | stand2 1.60, stand3 3.70 | 7.42 |
 | Glasswort | 3.32 | 0.28 (48) | stand2 0.22, stand3 0.77 | 1.26 |
 | SaltmeadowHay | 4.58 | 0.41 (48) | stand2 0.34, stand3 0.92 | 1.67 |
-| BlackRush | 3.33 | 0.37 (72) | stand2 0.58, stand3 1.34 | 2.28 |
-| Cattail | 11.42 | 2.00 (124) | stand2 1.60, stand3 3.46 | 7.06 |
-| Threesquare | 5.32 | 0.71 (96) | stand2 0.86, stand3 2.07 | 3.64 |
+| BlackRush | 3.33 | 0.37 (72) | stand2 0.57, stand3 1.33 | 2.27 |
+| Cattail | 11.42 | 2.00 (124) | stand2 1.30, stand3 3.11 | 6.41 |
+| Threesquare | 5.32 | 0.71 (96) | stand2 0.74, stand3 2.06 | 3.51 |
 | MarramGrass | 6.38 | 0.49 (48) | stand2 0.34, stand3 0.88, line3 0.63 | 2.35 |
 | BeachPea | 5.89 | 0.83 (48) | stand3 0.92 | 1.75 |
-| HorsetailKelp | new | 1.93 (144) | bed2 0.77, bed3 1.80 | 4.50 |
+| HorsetailKelp | new | 1.92 (144) | bed2 0.79, bed3 1.79 | 4.50 |
 | Dulse | new | 0.40 (96) | none | 0.40 |
 | SeaLavender | new | 0.17 (48) | stand2 0.26, stand3 0.67 | 1.09 |
 | Loose weed | | | the wrack line and washed-up page 0.77, the floating sheets 0.31 | 1.08 |
-| **All** | **88.17** | **17.77** | **58.79** | **76.56** |
+| **All** | **88.17** | **17.80** | **57.84** | **75.64** |
 
 The 14 plants alone fall from 88.2 MB to 15.3 MB, because depths and seasons that look the same share a picture. The beds, stands,
 new plants and raked beds use the rest. To save more, drop the worn look of the 5 m beds first (about 8 MB), then `Cordgrass.stand3`
@@ -121,7 +122,8 @@ from four seasons to two (about 2 MB).
 - Raked stubs are small separate tufts. A raked bed reads as thin weed, not at once as cut.
 - A 3 m stand has one pivot in its middle, so a person walking through it goes in front of or behind all of it at once.
 - Horsetail kelp under water can look like a palm leaf when it stands alone. In a bed it reads as kelp.
-- Dry kelp's ruffled edge looks a little like rope at 4x, and at 1x its pale middle is faint.
+- Sugar kelp's pale middle is faint at 1x.
 - Marram and black rush are on the dark side. Winter hay still has dark hollows. Covered dulse is a small hedge.
 - Some holes in the 5 m wrack beds are too round.
-- At night dark weed nearly disappears into the water, as it does today.
+- At night dark weed is hard to see, as it is today. The beds now have more lit tips, but the wracks keep the cliff-foot rockweed's six
+  tones, so there is no lighter tone to give them. If it is too dark in the game, the night light is the thing to turn.

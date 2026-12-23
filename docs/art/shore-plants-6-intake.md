@@ -9,10 +9,36 @@ how it was checked, is in its `README.md`.
 - Three new plants. Codes to give: see below.
 - 55 pieces the game cannot place yet: beds, drapes, stands, a marram line, raked beds.
 - New floating sheets with a new `DriftWeed.json`; washed-up clumps and a wrack line, which the game cannot place yet.
-- 76.6 MB of texture for all of it at 11 bytes a pixel. Today's 14 plants alone take 88.2 MB. **The plants without any piece take 15.3 MB.**
+- 75.6 MB of texture for all of it at 11 bytes a pixel. Today's 14 plants alone take 88.2 MB. **The plants without any piece take 15.3 MB.**
 
 The order that gives the most for the least: **A** the 14 plants, **B** the kelp setting, **C** the floating weed, **D** the beds,
 **E** the wrack line. A, B and C need no new system.
+
+## Plant by plant
+**Ground** is where the planting recipes (`Data/Plants5/Recipes`) set the plant today, by the terrain's own names. It does not change; for the
+three new plants it is a proposal.
+
+| Plant | States drawn | Pieces | Its page, px | Largest piece page, px | Ground |
+|---|---|---|---|---|---|
+| `SugarKelp` | dry, awash, covered | beds 1.5, 3, 5 m | 448 x 544 | 618 x 563 (`.bed5`) | Irishmoss |
+| `IrishMoss` | dry, covered | beds 1.5, 3, 5 m; raked and half grown 1.5, 3, 5 m | 736 x 75 | 788 x 229 (`.bed5`) | Irishmoss |
+| `Eelgrass` | dry, awash, covered | beds 1.5, 3, 5 m | 432 x 307 | 1210 x 271 (`.bed5`) | Eelgrass, Ripple |
+| `KnottedWrack` | dry, awash, covered | beds 1.5, 3, 5 m; drapes 1.5, 3 m; raked and half grown 1.5, 3, 5 m | 330 x 401 | 812 x 323 (`.bed5`) | Musselbed, Rockweed |
+| `Bladderwrack` | dry, awash, covered | beds 1.5, 3, 5 m; raked and half grown 1.5, 3, 5 m | 542 x 219 | 532 x 598 (`.bed5`) | Rockweed, Silt, Talus |
+| `SeaLettuce` | dry, covered | none | 285 x 188 |  | Foreshore, Mud, Rockweed |
+| `Cordgrass` | dry, in 0.5 m, in 1 m | stands 1.5, 3 m | 516 x 374 | 1285 x 262 (`.stand3`) | Marsh, Silt |
+| `Glasswort` | one | stands 1.5, 3 m | 190 x 134 | 269 x 260 (`.stand3`) | Silt |
+| `SaltmeadowHay` | one | stands 1.5, 3 m | 140 x 267 | 302 x 276 (`.stand3`) | Marsh |
+| `BlackRush` | dry, in 0.5 m, in 1 m | stands 1.5, 3 m | 339 x 98 | 512 x 237 (`.stand3`) | Marsh |
+| `Cattail` | dry, in 0.5 m, in 1 m | stands 1.5, 3 m | 288 x 631 | 523 x 540 (`.stand3`) | Marsh, Mud, Sedge |
+| `Threesquare` | dry, in 0.5 m, in 1 m | stands 1.5, 3 m | 398 x 163 | 686 x 273 (`.stand3`) | Marsh |
+| `MarramGrass` | one | stands 1.5, 3 m; line 3 m | 247 x 180 | 175 x 458 (`.stand3`) | Marram, Sand |
+| `BeachPea` | one | stands 3 m | 343 x 221 | 377 x 221 (`.stand3`) | Marram |
+| `HorsetailKelp` | dry, awash, covered | beds 1.5, 3 m | 985 x 177 | 845 x 193 (`.bed3`) | (new) Irishmoss, Ledge |
+| `Dulse` | dry, covered | none | 266 x 135 |  | (new) Irishmoss, Rockweed |
+| `SeaLavender` | one | stands 1.5, 3 m | 207 x 75 | 703 x 86 (`.stand3`) | (new) Marsh |
+
+The young have the same states, except that a marsh plant too short to stand out of the water keeps its dry picture. Loose weed: one page of its own, and four floating sheets.
 
 ## A. The 14 plants
 The catalog has the form of `docs/art/rigs/plants/catalog.json`. What differs for a reader:
@@ -83,7 +109,8 @@ draw a plant that is already there. One way to do it, all derived at load, nothi
    hide the edge.
 6. A bed takes the water depth at its own middle. On steep ground use `.bed2` only, or one end will lie dry while the other should float.
 
-The same steps with `.stand3` and `.stand2` make a marsh. Marram: `.line3` along the dune's foot and crest, `.stand3` behind, bare sand
+The same steps with `.stand3` and `.stand2` make a marsh. Set seedling and young cordgrass out in front of the first stands, thinning onto
+the mud, or the marsh starts as a wall (`sheets.cjs`, `shorePlants`). Marram: `.line3` along the dune's foot and crest, `.stand3` behind, bare sand
 between. `KnottedWrack.drape3` and `.drape2` want a ledge: the pivot goes **on the lip**, the weed hangs down the screen from it. The cliff
 and rock kits know where their lips are; hand-placed is fine to begin with.
 
@@ -106,7 +133,8 @@ day of the raking is saved, the look follows from the date, so nothing else is s
 
 - **The line** is eight pieces. `from` and `to` are the pixels where each joins its neighbours. Walk the high-tide contour; set the next
   piece's `from` on the last one's `to`; of the pieces not used in the last four, take the one whose heading fits the contour best.
-  `sheets.cjs` (`wrackLine`) does exactly this. Leave a gap now and then and put a `scrap` near it.
+  `sheets.cjs` (`wrackLine`) does exactly this. Leave a gap now and then and put a `scrap` near it. Never stop it
+  dead: end on the thinnest length (piece 5), then three or four scraps further and further apart.
 - **Washed-up clumps**: `wisp`, `clump` and `mat`, four of each, in the old cell sizes. The old ones are in
   the game as `Sprites/Shore/SeaweedWisp.png`, `SeaweedClump.png` and `SeaweedMat.png`, but no scene or asset uses them, and
   `SeaweedLibrary.TierSprites` is empty. When a floating clump strands, the game keeps its floating picture. So these need a place to be
@@ -131,9 +159,9 @@ Per plant and per piece in the kit's `README.md`. In steps, at 11 bytes a pixel:
 | today, the 14 plants | 88.2 |
 | A: the 14 plants redrawn | 15.3 |
 | and the three new ones | 17.8 |
-| and the beds, drapes, stands and the line, without raking | 69.2 |
-| and the raked beds | 75.5 |
-| and the loose weed | 76.6 |
+| and the beds, drapes, stands and the line, without raking | 68.3 |
+| and the raked beds | 74.6 |
+| and the loose weed | 75.6 |
 
 Nothing had to be dropped to fit under 85 MB. Beds and drapes have two looks a year, as asked, and raked beds have one.
 

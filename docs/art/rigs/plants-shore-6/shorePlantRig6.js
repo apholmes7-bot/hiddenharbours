@@ -214,7 +214,7 @@
     const nu = Math.max(2, Math.round(T.under * dens)), nt = Math.max(3, Math.round(T.upper * dens)), rx = 4.2 * size, ry = 2.6 * size;
     for (let k = 0; k < nu; k++) { const q = nu < 2 ? 0 : (k + B.r(0.25, 0.75)) / nu - 0.5; strapDry(B, T, [at[0] - q * rx * 1.6, at[1] + B.r(-ry, ry * 0.4), 1.4], to + q * 2.5 * fan, to + q * 1.1 * fan, reach * B.r(0.55, 0.95) * (1 - 0.25 * q * q * 4), w * 1.45, o.rid, { under: 1, fork: 0, tone: o.dark ? 0 : q > 0.1 ? 0 : 1, lift: lvl + k * 0.05, part: o.part == null ? k % 6 : o.part, dip: o.dip }); }
     const ord = []; for (let k = 0; k < nt; k++) ord.push([(k + B.r(0.2, 0.8)) / nt - 0.5, B.rnd()]); ord.sort((a, b) => Math.abs(b[0]) + b[1] * 0.4 - Math.abs(a[0]) - a[1] * 0.4);
-    ord.forEach(([q, r], k) => strapDry(B, T, [at[0] - q * rx, at[1] + B.r(-ry, ry * 0.6), 2.2], to + q * 2.3 * fan, to + q * 1.0 * fan, reach * (0.36 + 0.24 * r) * (1 - 0.2 * Math.abs(q)), w, o.rid, { mute: o.mound && r < 0.62, fork: r > 0.75 ? 2 : 1, tone: clamp((o.mound ? (k % 2 === 0 ? 0 : 1) : k % 3 === 0 ? 1 : 2) + (o.mound || 0), 0, 3), lift: lvl + 0.8 + k * 0.45, part: o.part == null ? k % 6 : o.part, dip: o.dip }));
+    ord.forEach(([q, r], k) => strapDry(B, T, [at[0] - q * rx, at[1] + B.r(-ry, ry * 0.6), 2.2], to + q * 2.3 * fan, to + q * 1.0 * fan, reach * (0.36 + 0.24 * r) * (1 - 0.2 * Math.abs(q)), w, o.rid, { mute: o.mound && r < 0.36, fork: r > 0.75 ? 2 : 1, tone: clamp((o.mound ? (k % 3 === 0 ? 0 : 1) : k % 3 === 0 ? 1 : 2) + (o.mound || 0), 0, 3), lift: lvl + 0.8 + k * 0.45, part: o.part == null ? k % 6 : o.part, dip: o.dip }));
   }
   /* one frond standing in the water: an axis that rises and leans, with side shoots off it. top: where it must lie over */
   function frondUp(B, T, from, lean, side, L, w, top, rid, o) {
@@ -256,35 +256,36 @@
 
   /* SUGAR KELP.  A thin stalk, then a long ruffled ribbon with a pale middle. Dry, it folds over itself. */
   function kelpBlade(B, g, across, hw, rid, o) {
-    const ph = B.rnd() * TAU, fr = Math.max(2, Math.round(o.L / 7.5)), stalk = o.stalk == null ? 0.12 : o.stalk;
-    /* the ruffle: each edge swells and draws in by itself, and shows its light and its dark side in turn */
-    const ruf = (s, sg) => Math.sin(ph * (sg > 0 ? 1 : 1.7) + s * fr * TAU * (sg > 0 ? 1 : 0.86));
-    const body = (s) => s < stalk ? 0.75 : hw * Math.pow(Math.sin(Math.PI * clamp(0.20 + 0.80 * (s - stalk) / (1 - stalk), 0, 0.965)), 0.55);
-    B.ribbon(g.pts, (s) => Math.max(0.7, body(s) * (s < stalk ? 1 : 1.10)), across, rid, (s, u) => {
+    const ph = B.rnd() * TAU, fr = Math.max(1.5, o.L / 10), stalk = o.stalk == null ? 0.12 : o.stalk, lit = o.lit == null ? 0.5 : o.lit;
+    /* the ruffle: each edge swells and draws in slowly by itself. No line runs along it: the crests
+       catch the light and the rest of the strap is one flat tone, or it reads as rope */
+    const ruf = (s, sg) => Math.sin(ph * (sg > 0 ? 1 : 1.7) + s * fr * TAU * (sg > 0 ? 1 : 0.83));
+    const body = (s) => { if (s < stalk) return 0.75; const q = (s - stalk) / (1 - stalk); return hw * Math.min(1, 0.34 + q * 2.6) * (q > 0.55 ? 1 - 0.72 * Math.pow((q - 0.55) / 0.45, 1.5) : 1); };
+    B.ribbon(g.pts, (s) => Math.max(0.7, body(s) * (s < stalk ? 1 : 1.12)), across, rid, (s, u) => {
       if (s < stalk) return o.tone;
       const a = Math.abs(u), k = o.shade ? o.shade(s) : 0, r = ruf(s, u > 0 ? 1 : -1);
-      if (a > 0.80 + 0.22 * r && hw > 2.2) return -1;                                                       // the edge draws in: no pixel
-      if (a < 0.36 && s > stalk + 0.03 && s < 0.96) return o.tone + 3 + k;                                   // the pale middle
-      if (a > 0.62) return o.tone + (r > -0.35 ? 2 : 1) + k;
+      if (a > 0.78 + 0.25 * r && hw > 2.2) return -1;                                                       // the edge draws in: no pixel
+      if (a < 0.40 && Math.abs(s - lit) < 0.27) return o.tone + 3 + k;                                       // the pale middle, along one stretch
+      if (a > 0.60 && r > 0.35) return o.tone + 3 + k;                                                       // a crest of the ruffle, in the light
       return o.tone + 2 + k;
-    }, { part: o.part, lift: o.lift, tilt: 0.5, edge: 0 });
+    }, { part: o.part, lift: o.lift, tilt: 0.25, edge: 0 });
   }
   function kelpDry(B, at, size, o) {
-    const sp = byKey.SugarKelp, n = o.blades || Math.max(2, Math.round(6 * (0.35 + 0.65 * size))), hw = 4.3 * (0.5 + 0.5 * size), to = o.to == null ? EBB : o.to, fan = o.fan == null ? 1 : o.fan;
+    const sp = byKey.SugarKelp, n = o.blades || Math.max(2, Math.round(5 * (0.35 + 0.65 * size))), hw = 4.4 * (0.5 + 0.5 * size), to = o.to == null ? EBB : o.to, fan = o.fan == null ? 1 : o.fan;
     for (let k = 0; k < n; k++) {
-      /* the long ones lie at the bottom, the short ones on top. Two in three double back near the end: a heap, not a star */
-      const L = sp.h * size * lerp(0.92, 0.50, n < 2 ? 0 : k / (n - 1)) * B.r(0.88, 1.04) * (o.len || 1), side = ((k * 0.618 + 0.2) % 1 - 0.5) * 2, th = to + side * 1.05 * fan + B.r(-0.12, 0.12), st = 2.6, m = Math.max(6, Math.round(L / st)), ph = B.rnd() * TAU, wv = B.r(1.3, 1.9);
-      const f1 = o.folds != null ? (B.rnd() < o.folds ? B.r(0.62, 0.74) : 9) : k % 3 === 1 ? 9 : B.r(0.60, 0.72), sg = side > 0 ? -1 : 1, pts = [], hd = []; let p = [at[0] + B.r(-2.5, 2.5), at[1] + B.r(-2, 2), 1.6], h = th; pts.push(p.slice()); hd.push(h);
+      /* the long ones lie at the bottom, the short ones on top, all combed downhill. One in three is folded flat back on itself */
+      const L = sp.h * size * lerp(0.90, 0.50, n < 2 ? 0 : k / (n - 1)) * B.r(0.88, 1.04) * (o.len || 1), side = ((k * 0.618 + 0.2) % 1 - 0.5) * 2, th = to + side * 0.92 * fan + B.r(-0.12, 0.12), st = 2.6, m = Math.max(6, Math.round(L / st)), ph = B.rnd() * TAU, wv = B.r(0.7, 1.1);
+      const f1 = o.folds != null ? (B.rnd() < o.folds ? B.r(0.62, 0.74) : 9) : k % 3 !== 2 ? 9 : B.r(0.58, 0.68), sg = side > 0 ? -1 : 1, pts = [], hd = []; let p = [at[0] + B.r(-2.5, 2.5), at[1] + B.r(-2, 2), 1.6], h = th; pts.push(p.slice()); hd.push(h);
       for (let i = 1; i <= m; i++) {
-        const s = i / m, tgt = turn(th, to, Math.min(1, s * 1.3) * 0.55) + Math.sin(ph + s * TAU * wv) * (o.wave || 0.55) * Math.min(1, s * 3) + (s > f1 ? sg * 2.2 : 0);
-        h = turn(h, tgt, s > f1 ? 0.42 : 0.5); p = [p[0] + Math.cos(h) * st, p[1] + Math.sin(h) * st, 0.8 + 0.5 * Math.sin(ph + s * 9) + (s > f1 ? 1.2 : 0)]; pts.push(p.slice()); hd.push(h);
+        const s = i / m, tgt = turn(th, to, Math.min(1, s * 1.5) * 0.62) + Math.sin(ph + s * TAU * wv) * (o.wave || 0.42) * Math.min(1, s * 3) + (s > f1 ? sg * 2.7 : 0);
+        h = turn(h, tgt, s > f1 ? 0.92 : 0.5); p = [p[0] + Math.cos(h) * st, p[1] + Math.sin(h) * st, 0.8 + 0.5 * Math.sin(ph + s * 9) + (s > f1 ? 1.2 : 0)]; pts.push(p.slice()); hd.push(h);
       }
       const deep = k < n * 0.5 ? 0 : 1;
-      kelpBlade(B, { pts, hd }, (s, i) => flatAcross(hd[i]), hw * lerp(1.05, 0.82, k / Math.max(1, n - 1)), o.rid, { L, tone: deep, lift: (o.lvl || 0) + k * 1.1, part: o.part == null ? k % 6 : o.part, shade: (s) => s > f1 ? 1 : 0 });
+      kelpBlade(B, { pts, hd }, (s, i) => flatAcross(hd[i]), hw * lerp(1.05, 0.82, k / Math.max(1, n - 1)), o.rid, { L, tone: deep, lift: (o.lvl || 0) + k * 1.1, part: o.part == null ? k % 6 : o.part, shade: (s) => s > f1 ? 1 : 0, lit: 0.40 + 0.2 * ((k * 0.618) % 1) });
     }
   }
   function kelpWet(B, at, size, o) {
-    const sp = byKey.SugarKelp, awash = o.pose === 'awash', top = awash ? 16 : COVER_TOP - 1, n = o.blades || Math.max(2, Math.round(5 * (0.35 + 0.65 * size))), hw = 3.8 * (0.5 + 0.5 * size), room0 = sp.w * 0.86 * size + 8;
+    const sp = byKey.SugarKelp, awash = o.pose === 'awash', top = awash ? 16 : COVER_TOP - 1, n = o.blades || Math.max(2, Math.round(4 * (0.35 + 0.65 * size))), hw = 4.0 * (0.5 + 0.5 * size), room0 = sp.w * 0.86 * size + 8;
     for (let k = 0; k < n; k++) {
       const q = n < 2 ? 0 : k / (n - 1) - 0.5, L = Math.min(room0, sp.h * size * 0.80) * [0.82, 1, 0.68, 0.92, 0.58][k % 5] * B.r(0.92, 1.0), m = Math.max(6, Math.round(L / 2.6)), st = L / m, ph = B.rnd() * TAU, wv = B.r(1.0, 1.5);
       const h0 = FLOW + q * (awash ? 2.0 : 1.5), topK = awash ? top : top - 9 * ((k * 0.618) % 1), pts = [], hd = []; let p = [at[0] + q * 5, at[1] + q * 5, 0.5]; pts.push(p.slice()); hd.push(h0);
@@ -359,7 +360,7 @@
   /* HORSETAIL KELP.  A stiff stalk, and at the end of it a hand of long smooth straps. No ruffle and no pale middle: that is how
      it is told from sugar kelp. Dry, the stalk leans down and the hand lies over the rock */
   function horsetail(B, at, size, o) {
-    const sp = byKey.HorsetailKelp, pose = o.pose, dry = pose === 'dry', to = o.to == null ? EBB : o.to, n = o.blades || Math.max(3, Math.round(9 * (0.4 + 0.6 * size))), top = pose === 'awash' ? 16 : COVER_TOP - 1, sl = sp.h * 0.24 * size, hw = 1.9 * (0.6 + 0.4 * size), part0 = o.part == null ? 0 : o.part, lvl = o.lvl || 0, lean = B.r(-0.25, 0.25);
+    const sp = byKey.HorsetailKelp, pose = o.pose, dry = pose === 'dry', to = o.to == null ? EBB : o.to, n = o.blades || Math.max(3, Math.round(8 * (0.4 + 0.6 * size))), top = pose === 'awash' ? 16 : COVER_TOP - 1, sl = sp.h * 0.24 * size, hw = 2.1 * (0.6 + 0.4 * size), part0 = o.part == null ? 0 : o.part, lvl = o.lvl || 0, lean = B.r(-0.25, 0.25);
     const stem = []; for (let i = 0; i <= 5; i++) { const s = i / 5; stem.push(dry ? [at[0] + Math.cos(to + lean) * sl * s, at[1] + Math.sin(to + lean) * sl * s, 1 + 3.2 * Math.sin(s * Math.PI * 0.8)] : [at[0] + sl * (0.16 * s + 0.22 * s * s) + lean * 5 * s, at[1], 0.4 + Math.min(top - 4, sl * 0.86) * s]); }
     B.ribbon(stem, (s) => 1.25 - 0.25 * s, dry ? flatAcross(to + lean) : [1, 0, 0], o.rid, (s, u) => u < 0 ? 2 : 1, { part: part0, edge: 0, lift: lvl, mat: M.STEM });
     const hand = stem[5], ord = []; for (let k = 0; k < n; k++) ord.push(k); if (dry) ord.sort((a, b) => Math.abs(b - (n - 1) / 2) - Math.abs(a - (n - 1) / 2) || a - b);
@@ -374,7 +375,7 @@
       }
       const fa = faceAcross(pts), across = (s, i) => { const g = flatAcross(hd[Math.min(m, i)]); if (dry || (pose === 'awash' && pts[i][2] > top - 1.5)) return g; const f = fa(s, i), c = 0.75; return nrm([f[0] * c + g[0] * (1 - c), f[1] * c + g[1] * (1 - c), f[2] * c + g[2] * (1 - c)]); };
       const t0 = dry ? (j < n * 0.45 ? 0 : 1) : (j % 3 === 0 ? 0 : 1);
-      B.ribbon(pts, (s) => hw * (0.62 + 0.55 * Math.sin(Math.PI * clamp(s * 1.05, 0, 1))) * (s > 0.86 ? 1 - (s - 0.86) * 4 : 1), across, o.rid, (s, u) => t0 + (u < -0.15 && s > 0.10 && s < 0.94 ? 2 : 1) + (s > 0.12 && s < 0.45 && u < -0.15 && j % 2 ? 1 : 0), { part: o.part == null ? 1 + k % 6 : o.part, lift: lvl + 0.6 + (dry ? j * 0.5 : far * 0.4 + q), edge: 0, tilt: 0.3 });
+      B.ribbon(pts, (s) => hw * (0.62 + 0.55 * Math.sin(Math.PI * clamp(s * 1.05, 0, 1))) * (s > 0.86 ? 1 - (s - 0.86) * 4 : 1), across, o.rid, (s) => t0 + 1 + (k % 2 && s > 0.10 ? 1 : 0), { part: o.part == null ? 1 + k % 6 : o.part, lift: lvl + 0.6 + (dry ? j * 0.5 : far * 0.4 + q), edge: 0, tilt: 0.3 });
     });
   }
   /* DULSE.  Small flat hands, deep red, each cut into two or three broad fingers. Flat to the rock when dry, a fan when covered */
@@ -583,9 +584,9 @@
   const BED = {
     KnottedWrack: { gap: [13, 13], size: [0.62, 0.92], back: 14, swirl: 1.3, dry: { dens: 0.66, fan: 0.55, len: 1.25 }, up: { dens: 0.55 } },
     Bladderwrack: { gap: [10, 12], size: [0.68, 1.0], back: 10, swirl: 1.2, dry: { dens: 0.62, fan: 0.66 }, up: { dens: 0.55 } },
-    SugarKelp: { gap: [15, 19], size: [0.78, 1.0], back: 22, swirl: 1.7, dry: { blades: 3, fan: 0.70, folds: 0.25, wave: 0.42, len: 0.74 }, up: { blades: 3 } },
+    SugarKelp: { gap: [15, 19], size: [0.78, 1.0], back: 22, swirl: 1.7, dry: { blades: 3, fan: 0.70, folds: 0.25, wave: 0.42, len: 0.86 }, up: { blades: 3 } },
     Eelgrass: { gap: [10, 10], size: [0.6, 1.0], back: 10, swirl: 0.8, dry: { blades: 8, rx: 7 }, up: { blades: 8, rx: 7 } },
-    HorsetailKelp: { gap: [16, 18], size: [0.72, 1.0], back: 24, swirl: 1.4, dry: { blades: 6 }, up: { blades: 6 } },
+    HorsetailKelp: { gap: [16, 18], size: [0.72, 1.0], back: 24, swirl: 1.4, dry: { blades: 5 }, up: { blades: 5 } },
     IrishMoss: { gap: [9, 11], size: [0.60, 1.0], back: 3, swirl: 1.2, dry: { rx: 9.5, n: 15, inside: true }, up: { rx: 9, n: 8 } },
   };
   /* what a rake leaves: short stiff stumps with a pale cut end, and the bare rock between them */
@@ -628,8 +629,10 @@
     /* the foot: one dark ragged mat under the whole of it */
     roots.forEach((q, i) => B.mass([q[0], q[1] - 2.5, 0.3], [T.gap * 0.52, T.gap * 0.34, 1.4], Y.live, 0, { part: i % 11, amp: 1.5 }));
     roots.forEach((q, i) => {
-      const hill = noise(q[0] + 700, q[1] + 700, 26, sd + 3), tall = lerp(0.70, 1.02, clamp(hill * 0.75 + q[2] * 0.35, 0, 1)), lit = hill > 0.62 ? 1 : 0;
-      PLANT[P.species](B, [q[0], q[1], 0], 1, { inside: true, blades: Math.max(3, Math.round(T.inStand * lerp(0.7, 1.1, q[2]))), crown: 0.9, tall, lit, lean: ln + (noise(q[0] + 300, q[1] + 300, 40, sd + 8) - 0.5) * 0.5, year: Y, part: i % 11, culms: (i * 7 + v) % 5 < T.culms - 1 ? 1 : 0 });
+      const hill = noise(q[0] + 700, q[1] + 700, 26, sd + 3), lit = hill > 0.62 ? 1 : 0, front = F(q[0], q[1] + T.gap * 1.6) < 0.10, low = front && hsh(sd, i + 400) < 0.72;
+      /* the near rim is low and broken, or the marsh starts as a wall */
+      const tall = lerp(0.70, 1.02, clamp(hill * 0.75 + q[2] * 0.35, 0, 1)) * (low ? lerp(0.38, 0.70, hsh(sd, i + 500)) : 1), bent = low ? (hsh(sd, i + 600) - 0.5) * 1.3 : 0;
+      PLANT[P.species](B, [q[0], q[1], 0], 1, { inside: true, blades: Math.max(3, Math.round(T.inStand * lerp(0.7, 1.1, q[2]))), crown: 0.9, tall, lit, lean: ln + bent + (noise(q[0] + 300, q[1] + 300, 40, sd + 8) - 0.5) * 0.5, year: Y, part: i % 11, culms: !low && (i * 7 + v) % 5 < T.culms - 1 ? 1 : 0 });
     });
   }
 

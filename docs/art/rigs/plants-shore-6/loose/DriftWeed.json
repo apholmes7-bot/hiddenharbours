@@ -4,7 +4,7 @@
  "scale_px_per_m": 32,
  "y_foreshorten": 0.643,
  "conventions": "No outline, no dither, binary alpha, light from the upper left. Flat on the water, seen from the south at 40 degrees. The same straps, blades and tones as the growing plants of shorePlantRig6.js.",
- "derivedFromRigSha256": "d44d46cc2f6eeff0409838a16f268d39fda09e86dbd4dbcc486cfd8f0168247c",
+ "derivedFromRigSha256": "ba8614a919dce987ff1e3d00c771f4361ec98406a98e12926a7187d24927c9bb",
  "frame": {
   "px": "cell-local, origin top-left, +x right, +y down-screen",
   "m": "metres on the water from the buoy: mx=(x-buoy.x)/32, my=(y-buoy.y)/(32*0.643) (+y toward the south)",
@@ -330,7 +330,7 @@
      },
      "buoy": {
       "px": [
-       29,
+       30,
        18
       ]
      },
@@ -341,27 +341,27 @@
         21
        ],
        "m": [
-        -0.687,
+        -0.719,
         0.146
        ]
       },
       {
        "px": [
-        42,
+        44,
         15
        ],
        "m": [
-        0.406,
+        0.438,
         -0.146
        ]
       },
       {
        "px": [
-        28,
+        27,
         15
        ],
        "m": [
-        -0.031,
+        -0.094,
         -0.146
        ]
       }
@@ -372,7 +372,7 @@
        22
       ],
       "m": [
-       0.813,
+       0.781,
        0.194
       ]
      },
@@ -385,8 +385,8 @@
      },
      "buoy": {
       "px": [
-       27,
-       17
+       28,
+       18
       ]
      },
      "snags": [
@@ -396,28 +396,28 @@
         22
        ],
        "m": [
-        -0.75,
-        0.243
+        -0.781,
+        0.194
        ]
       },
       {
        "px": [
-        47,
+        45,
         22
        ],
        "m": [
-        0.625,
-        0.243
+        0.531,
+        0.194
        ]
       },
       {
        "px": [
-        18,
+        19,
         11
        ],
        "m": [
         -0.281,
-        -0.292
+        -0.34
        ]
       }
      ],
@@ -427,8 +427,8 @@
        14
       ],
       "m": [
-       1.031,
-       -0.146
+       1,
+       -0.194
       ]
      },
      "provenance": "measured from the drawn pixels: buoy = the ink pixel nearest the middle of the ink; snags = outer tips at least 60 degrees apart about it; dragTail = the blade tip"
@@ -440,7 +440,7 @@
      },
      "buoy": {
       "px": [
-       31,
+       32,
        17
       ]
      },
@@ -451,28 +451,28 @@
         12
        ],
        "m": [
-        -0.5,
+        -0.531,
         -0.243
        ]
       },
       {
        "px": [
-        39,
-        22
+        38,
+        21
        ],
        "m": [
-        0.25,
-        0.243
+        0.188,
+        0.194
        ]
       },
       {
        "px": [
-        32,
-        13
+        37,
+        16
        ],
        "m": [
-        0.031,
-        -0.194
+        0.156,
+        -0.049
        ]
       }
      ],
@@ -482,7 +482,7 @@
        20
       ],
       "m": [
-       0.531,
+       0.5,
        0.146
       ]
      },

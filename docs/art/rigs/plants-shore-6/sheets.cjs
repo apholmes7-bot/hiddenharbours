@@ -99,6 +99,8 @@ function shorePlants() {
   scatter(['HorsetailKelp.bed3', 'HorsetailKelp.bed2'], 26, 3, (x, y, h) => h < -2.35 && y < SH - 12); scatter(['HorsetailKelp'], 16, 4, (x, y, h) => h < -2.3);
   const st = (q) => ({ stage: q() < 0.35 ? 'mature' : q() < 0.6 ? 'young' : 'seedling' });
   scatter(['MarramGrass'], 13, 34, (x, y, h) => h > 2.45, st); scatter(['Cordgrass'], 12, 18, (x, y, h) => x > 415 && h > -0.1 && h < 1.2, st);
+  /* the marsh's near edge: low young tufts out in front of the stands, thinning onto the mud */
+  for (let x = 424; x < SW - 6; x += 9) for (let k = 0; k < 2; k++) { let y = 150; while (y < SH - 60 && height(x, y) > (k ? 0.02 : 0.20)) y++; if (r() < (k ? 0.45 : 0.75)) put('Cordgrass', x + r() * 8 - 4, y + r() * 9 - 3, { rad: 5, v: r() * 4 | 0, stage: r() < (k ? 0.75 : 0.45) ? 'seedling' : 'young' }); }
   scatter(['KnottedWrack', 'Bladderwrack'], 11, 30, (x, y, h) => (!mid(x) || r() < 0.10) && h < 0.05 && h > -1.7, st); scatter(['SugarKelp'], 18, 6, (x, y, h) => h < -1.95, st); scatter(['Eelgrass'], 12, 12, (x, y, h) => !rock(x) && h < -1.1, st);
   scatter(['IrishMoss.bed2'], 18, 4, (x, y, h) => rock(x) && h < -1.2 && h > -2.05); scatter(['Dulse'], 7, 9, (x, y, h) => rock(x) && h < -1.3 && h > -2.1, st); scatter(['IrishMoss', 'SeaLettuce'], 8, 20, (x, y, h) => !mid(x) && h < -0.9 && h > -2.0, st); scatter(['BeachPea'], 22, 3, (x, y, h) => h > 2.45 && x < 420); scatter(['Glasswort.stand2', 'Glasswort'], 14, 6, (x, y, h) => x > 415 && h > 0.0 && h < 0.8);
   return all.sort((a, b) => a.y - b.y);
@@ -109,9 +111,12 @@ function wrackLine() {
   const sm = mark.map((_, i) => { let s = 0, n = 0; for (let k = -10; k <= 10; k++) if (mark[i + k] != null) { s += mark[i + k]; n++; } return s / n; }), out2 = [], last = []; let x = -8, y = sm[0];
   while (x < 400) {
     let best = null, bs = 1e9; for (let i = 0; i < R6.LOOSE.line.length; i++) { if (last.includes(i)) continue; const f = R6.loose('line', i), X = x + f.to[0] - f.from[0], Y = y + f.to[1] - f.from[1], t = sm[Math.max(0, Math.min(432, Math.round(X)))], s = Math.abs(Y - t) + i * 0.01; if (s < bs) { bs = s; best = [i, f, X, Y]; } }
-    const [i, f, X, Y] = best; if (out2.length % 4 !== 3) out2.push({ line: i, f, x: Math.round(x), y: Math.round(y) }); else out2.push({ line: i, f, x: Math.round(x), y: Math.round(y), skip: false });
+    const [i, f, X, Y] = best; out2.push({ f, x: Math.round(x), y: Math.round(y) });
     last.push(i); if (last.length > 4) last.shift(); x = X - 4; y = Y * 0.6 + sm[Math.max(0, Math.min(432, Math.round(X)))] * 0.4;
   }
+  /* it does not stop dead: a thin length, then scraps further and further apart */
+  const thin = R6.loose('line', 5); out2.push({ f: thin, x: Math.round(x), y: Math.round(y) }); x += thin.to[0] - thin.from[0]; y += (thin.to[1] - thin.from[1]) * 0.5;
+  [[7, 1, 0], [19, -2, 3], [36, 2, 1], [58, -1, 4]].forEach(([dx, dy, v]) => { const f = R6.loose('scrap', v, { variant: v }); out2.push({ f, x: Math.round(x + dx), y: Math.round(y + dy), scrap: 1 }); });
   return out2;
 }
 function shore() {
@@ -126,7 +131,7 @@ function shore() {
     /* as the game does it: a plant whose top is under the water is drawn through it; the rest stand on top, sorted by their feet */
     const fr = plants.map(p => { const w = over(p), f = R6.frame(p.key, { water: w, season: 'summer', stage: p.stage, variant: p.v }), hM = R6.cellOf(p.key, { water: w, season: 'summer', stage: p.stage, variant: p.v }).metres; return { p, f, w, under: w >= hM }; });
     for (const q of fr) if (q.under) plant(c, R6, q.f, q.p.x, q.p.y, sky, q.w);
-    for (const q of line) { const f = q.f; if (over({ x: Math.max(0, q.x), y: q.y }) > 0.25) continue; c.blit(lit(R6, f, sky), f.v.w, f.v.h, q.x - f.from[0], q.y - f.from[1], 1, (k) => L.grade(k, sky)); }
+    for (const q of line) { const f = q.f; if (over({ x: Math.max(0, q.x), y: q.y }) > 0.25) continue; const at = q.scrap ? [f.v.w >> 1, f.v.h >> 1] : f.from; c.blit(lit(R6, f, sky), f.v.w, f.v.h, q.x - at[0], q.y - at[1], 1, (k) => L.grade(k, sky)); }
     const top = fr.filter(q => !q.under).map(q => ({ y: q.p.y, go: () => plant(c, R6, q.f, q.p.x, q.p.y, sky) })), mx = 330, my = name === 'high' ? 92 : name === 'half' ? 170 : 300;
     top.push({ y: my, go: () => c.blit(man.rgba, man.W || man.w || 80, man.H || man.h || 104, mx - 40, my - 90, 1, (k) => L.grade(k, sky)) });
     top.sort((a, q) => a.y - q.y).forEach(q => q.go());
