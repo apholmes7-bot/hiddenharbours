@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/character-options@2",
  "rig": "characterIsoRig13.js",
  "exportSymbol": "CharacterIso13",
- "derivedFromRigSha256": "3adae0372c72444d8e5f19d1c9bba95c7370fdf0259b8bbc4df72ca526003753",
+ "derivedFromRigSha256": "323c5c6557b59c1e298c06275e7122ed93ab183beaef14df700292e0c042f472",
  "posesDerivedFromRigSha256": "bca4449dbc9ab6ca93b001602759ca8f275a367d993c900b67dab12bf4f9ba21",
  "revision": "13.0",
  "authoring": "Generated from the rig's tables. Do not hand-edit.",
@@ -1238,9 +1238,9 @@
    "e": 0.02
   },
   "kerchief": {
-   "F": 1.462,
-   "S": 1.385,
-   "B": 1.28,
+   "F": 1.466,
+   "S": 1.392,
+   "B": 1.372,
    "e": 0.026
   },
   "flatcap": {
