@@ -52,7 +52,7 @@
   },
   {
    "file": "cmb-marina-kit/bakeWater.cjs",
-   "sha256Lf": "57e53af3d73061939d1b9f1ff8da74848b923bdb9cebbe831e8196a11974e230"
+   "sha256Lf": "818c579e8f92f1b285fc57ceff71c4ff749982f1792868b0252fcc16009a0b81"
   }
  ],
  "world": {
@@ -1358,7 +1358,7 @@
      1.5
     ]
    ],
-   "pivot": "the module origin on its deck (world z = elevation)",
+   "pivot": "the module origin at world z 0, the mean waterline, under its deck; the deck itself is at elevation",
    "cellSize": [
     503,
     560
@@ -1659,7 +1659,7 @@
      2
     ]
    ],
-   "pivot": "the module origin on its deck (world z = elevation)",
+   "pivot": "the module origin at world z 0, the mean waterline, under its deck; the deck itself is at elevation",
    "cellSize": [
     274,
     412
@@ -1903,7 +1903,7 @@
      "file": "CmbWater_bulkhead_8_0.png",
      "width": 2192,
      "height": 412,
-     "sha256": "ec4e5c17e0ec73965abbc441fc9d3ac4472eb8b50b29db6090363f4f3c35a5ee",
+     "sha256": "fcaf3020407720e3b847b445adc744dcfdc62d52a762065aa82214384e508da1",
      "glow": null,
      "glowSha256": null
     }
@@ -1960,7 +1960,7 @@
      2
     ]
    ],
-   "pivot": "the module origin on its deck (world z = elevation)",
+   "pivot": "the module origin at world z 0, the mean waterline, under its deck; the deck itself is at elevation",
    "cellSize": [
     184,
     354
@@ -2204,7 +2204,7 @@
      "file": "CmbWater_bulkhead_4_0.png",
      "width": 1472,
      "height": 354,
-     "sha256": "024279f57ea416b1a4e0836cbc600a8df052f2015fcc8ae3f756d7a1a3eacb5a",
+     "sha256": "15ebcb2c9aceb387bdfbe69f7980886618b677aa29120aecf7af7e4a83c3212e",
      "glow": null,
      "glowSha256": null
     }
@@ -2260,7 +2260,7 @@
      4
     ]
    ],
-   "pivot": "the module origin on its deck (world z = elevation)",
+   "pivot": "the module origin at world z 0, the mean waterline, under its deck; the deck itself is at elevation",
    "cellSize": [
     382,
     401
@@ -2560,7 +2560,7 @@
      4
     ]
    ],
-   "pivot": "the module origin on its deck (world z = elevation)",
+   "pivot": "the module origin at world z 0, the mean waterline, under its deck; the deck itself is at elevation",
    "cellSize": [
     364,
     396
@@ -2860,7 +2860,7 @@
      3
     ]
    ],
-   "pivot": "the module origin on its deck (world z = elevation)",
+   "pivot": "the module origin at world z 0, the mean waterline, under its deck; the deck itself is at elevation",
    "cellSize": [
     317,
     368
@@ -3163,7 +3163,7 @@
      1.2
     ]
    ],
-   "pivot": "the module origin on its deck (world z = elevation)",
+   "pivot": "the module origin at world z 0, the mean waterline, under its deck; the deck itself is at elevation",
    "cellSize": [
     235,
     207
@@ -3459,7 +3459,7 @@
      2.5
     ]
    ],
-   "pivot": "the module origin on its deck (world z = elevation)",
+   "pivot": "the module origin at world z 0, the mean waterline, under its deck; the deck itself is at elevation",
    "cellSize": [
     479,
     356
@@ -9536,12 +9536,12 @@
   "CmbWater_bulkhead_8_0.png": {
    "w": 2192,
    "h": 412,
-   "sha256": "ec4e5c17e0ec73965abbc441fc9d3ac4472eb8b50b29db6090363f4f3c35a5ee"
+   "sha256": "fcaf3020407720e3b847b445adc744dcfdc62d52a762065aa82214384e508da1"
   },
   "CmbWater_bulkhead_4_0.png": {
    "w": 1472,
    "h": 354,
-   "sha256": "024279f57ea416b1a4e0836cbc600a8df052f2015fcc8ae3f756d7a1a3eacb5a"
+   "sha256": "15ebcb2c9aceb387bdfbe69f7980886618b677aa29120aecf7af7e4a83c3212e"
   },
   "CmbWater_breakwater_8_0.png": {
    "w": 3056,

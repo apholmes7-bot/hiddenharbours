@@ -60,6 +60,10 @@ Other pictures of these kits that changed only because they were baked on main's
 - **The south barn** has two colliders where it had one (`the body`, `the cowhouse`): together they cover exactly the old ground.
 - **What hangs over a wall and does not block**: the bays on house 3 and the south farmhouse (0.5 m out, 0.3 m up), roof overhangs, the barns' hoist beams. **What one walks
   over**: the barns' ramps (1.7 m, 0.15 m high), the hall's stage-door steps.
+- **The bulkhead** (`CmbWater_bulkhead_8`, `_4`): its sea face has a wet line, patches of growth, weed and a little rust; sizes, heights and pivots are the same. It must
+  be drawn at the record's facing, 4 (frame 4): frame 0 is its back. Its pivot is at world z 0, under the middle of a deck 4 m wide (the row's z, 3.4, is the deck's
+  height, not the pivot's; the same holds for the fixed pier, and the manifest's note, which said otherwise, is corrected). For the face to stand on the record's line
+  (y -126) the picture goes at y -124. The deck is ground: sort it under everything that stands on the apron. The rows themselves are not changed.
 - **The boat shed's doors stand open** now. The door station is where it was; the way in is clear between the leaves (4.6 m).
 
 ## 3. New pictures
@@ -151,7 +155,7 @@ Uncompressed, day and night pictures together.
 | shore | 1.7 | 1.7 |
 | yard (new) | 0.0 | 3.2 |
 | snow masks (new, one byte a pixel) | 0 | 6.1 |
-| **all of these** | 58.4 | 68.7 |
+| **all** | 58.3 | 68.7 |
 
 The marina's water side and the bar float are not in the table: their pictures kept their sizes.
 
@@ -163,40 +167,40 @@ What the old pictures were, measured, and what these are. As black shapes the ol
 
 | Building | One tone fills (picture) | One tone fills (roof) | Windows with no depth | Tones its windows show at night |
 |---|---|---|---|---|
-| Barn North | 52 % -> 15 % | 81 % -> 26 % | 3 of 3 -> 0 of 4 | 1 -> 1 |
-| Barn South | 38 % -> 12 % | 47 % -> 17 % | 4 of 4 -> 0 of 6 | 1 -> 1 |
-| BoatShed | 32 % -> 16 % | 51 % -> 28 % | 8 of 8 -> 0 of 8 | 1 -> 4 |
-| Canteen | 43 % -> 14 % | 81 % -> 27 % | 1 of 1 -> 0 of 1 | 1 -> 1 |
-| CartShed | 40 % -> 16 % | 49 % -> 20 % | 0 of 0 -> 0 of 0 | 0 -> 0 |
-| ChangeHut 1 | 46 % -> 18 % | 82 % -> 32 % | 0 of 0 -> 0 of 0 | 0 -> 0 |
+| Barn North | 52 % -> 16 % | 81 % -> 28 % | 3 of 3 -> 0 of 4 | 1 -> 1 |
+| Barn South | 38 % -> 14 % | 47 % -> 19 % | 4 of 4 -> 0 of 6 | 1 -> 1 |
+| BoatShed | 32 % -> 17 % | 51 % -> 30 % | 8 of 8 -> 0 of 8 | 1 -> 4 |
+| Canteen | 43 % -> 17 % | 81 % -> 36 % | 1 of 1 -> 0 of 1 | 1 -> 1 |
+| CartShed | 40 % -> 19 % | 49 % -> 25 % | 0 of 0 -> 0 of 0 | 0 -> 0 |
+| ChangeHut 1 | 46 % -> 24 % | 82 % -> 44 % | 0 of 0 -> 0 of 0 | 0 -> 0 |
 | ChangeHut 2 | 45 % -> 20 % | 82 % -> 38 % | 0 of 0 -> 0 of 0 | 0 -> 0 |
-| Church | 26 % -> 12 % | 44 % -> 16 % | 7 of 7 -> 0 of 6 | 1 -> 2 |
-| Clubhouse | 49 % -> 23 % | 71 % -> 31 % | 8 of 8 -> 0 of 13 | 1 -> 9 |
-| Cottage a | 30 % -> 16 % | 53 % -> 28 % | 4 of 5 -> 0 of 5 | 1 -> 4 |
-| Cottage aTurned | 31 % -> 12 % | 54 % -> 23 % | 4 of 5 -> 0 of 5 | 1 -> 5 |
-| Cottage b | 28 % -> 13 % | 50 % -> 21 % | 1 of 1 -> 0 of 1 | 1 -> 1 |
-| Cottage c | 21 % -> 10 % | 41 % -> 20 % | 5 of 5 -> 0 of 6 | 1 -> 4 |
-| Farmhouse North | 21 % -> 10 % | 43 % -> 18 % | 4 of 4 -> 0 of 4 | 1 -> 4 |
-| Farmhouse South | 25 % -> 15 % | 45 % -> 27 % | 4 of 4 -> 0 of 5 | 1 -> 3 |
-| Garage 1 | 32 % -> 16 % | 50 % -> 22 % | 1 of 1 -> 0 of 1 | 1 -> 1 |
-| Garage 2 | 32 % -> 14 % | 50 % -> 18 % | 1 of 1 -> 0 of 1 | 1 -> 1 |
-| Garage 3 | 32 % -> 24 % | 50 % -> 34 % | 4 of 4 -> 0 of 4 | 1 -> 1 |
-| Garage 4 | 32 % -> 13 % | 50 % -> 14 % | 1 of 1 -> 0 of 2 | 1 -> 2 |
-| Garage 5 | 32 % -> 21 % | 50 % -> 30 % | 4 of 4 -> 0 of 1 | 1 -> 1 |
-| Garage 6 | 47 % -> 18 % | 74 % -> 31 % | 1 of 1 -> 0 of 2 | 1 -> 2 |
-| Garage 7 | 47 % -> 22 % | 74 % -> 33 % | 1 of 2 -> 0 of 2 | 1 -> 2 |
-| Hall | 54 % -> 24 % | 81 % -> 37 % | 8 of 8 -> 0 of 8 | 1 -> 7 |
-| House 1 | 44 % -> 22 % | 62 % -> 32 % | 4 of 5 -> 0 of 7 | 1 -> 4 |
-| House 2 | 38 % -> 18 % | 52 % -> 27 % | 3 of 3 -> 0 of 7 | 1 -> 5 |
-| House 3 | 49 % -> 21 % | 70 % -> 31 % | 4 of 5 -> 0 of 7 | 1 -> 6 |
-| House 4 | 43 % -> 14 % | 64 % -> 24 % | 6 of 8 -> 0 of 8 | 1 -> 4 |
-| House 5 | 48 % -> 19 % | 73 % -> 29 % | 3 of 3 -> 0 of 3 | 1 -> 3 |
-| House 6 | 33 % -> 20 % | 50 % -> 31 % | 2 of 2 -> 0 of 3 | 1 -> 2 |
-| House 7 | 23 % -> 13 % | 36 % -> 22 % | 4 of 4 -> 0 of 5 | 1 -> 4 |
-| Lodge | 40 % -> 10 % | 65 % -> 19 % | 52 of 52 -> 0 of 60 | 1 -> 9 |
-| Office | 26 % -> 19 % | 48 % -> 36 % | 6 of 6 -> 0 of 6 | 1 -> 3 |
-| Store | 39 % -> 20 % | 59 % -> 31 % | 4 of 4 -> 0 of 4 | 1 -> 2 |
-| Washrooms | 27 % -> 18 % | 52 % -> 34 % | 1 of 1 -> 0 of 1 | 1 -> 1 |
+| Church | 26 % -> 13 % | 44 % -> 24 % | 7 of 7 -> 0 of 6 | 1 -> 2 |
+| Clubhouse | 49 % -> 31 % | 71 % -> 44 % | 8 of 8 -> 0 of 13 | 1 -> 9 |
+| Cottage a | 30 % -> 19 % | 53 % -> 35 % | 4 of 5 -> 0 of 5 | 1 -> 4 |
+| Cottage aTurned | 31 % -> 15 % | 54 % -> 28 % | 4 of 5 -> 0 of 5 | 1 -> 5 |
+| Cottage b | 28 % -> 13 % | 50 % -> 23 % | 1 of 1 -> 0 of 1 | 1 -> 1 |
+| Cottage c | 21 % -> 12 % | 41 % -> 26 % | 5 of 5 -> 0 of 6 | 1 -> 4 |
+| Farmhouse North | 21 % -> 10 % | 43 % -> 20 % | 4 of 4 -> 0 of 4 | 1 -> 4 |
+| Farmhouse South | 25 % -> 21 % | 45 % -> 37 % | 4 of 4 -> 0 of 5 | 1 -> 3 |
+| Garage 1 | 32 % -> 21 % | 50 % -> 29 % | 1 of 1 -> 0 of 1 | 1 -> 1 |
+| Garage 2 | 32 % -> 18 % | 50 % -> 23 % | 1 of 1 -> 0 of 1 | 1 -> 1 |
+| Garage 3 | 32 % -> 29 % | 50 % -> 41 % | 4 of 4 -> 0 of 4 | 1 -> 1 |
+| Garage 4 | 32 % -> 13 % | 50 % -> 20 % | 1 of 1 -> 0 of 2 | 1 -> 2 |
+| Garage 5 | 32 % -> 21 % | 50 % -> 31 % | 4 of 4 -> 0 of 1 | 1 -> 1 |
+| Garage 6 | 47 % -> 18 % | 74 % -> 32 % | 1 of 1 -> 0 of 2 | 1 -> 2 |
+| Garage 7 | 47 % -> 26 % | 74 % -> 42 % | 1 of 2 -> 0 of 2 | 1 -> 2 |
+| Hall | 54 % -> 28 % | 81 % -> 42 % | 8 of 8 -> 0 of 8 | 1 -> 7 |
+| House 1 | 44 % -> 22 % | 62 % -> 33 % | 4 of 5 -> 0 of 7 | 1 -> 4 |
+| House 2 | 38 % -> 21 % | 52 % -> 31 % | 3 of 3 -> 0 of 7 | 1 -> 5 |
+| House 3 | 49 % -> 26 % | 70 % -> 39 % | 4 of 5 -> 0 of 7 | 1 -> 6 |
+| House 4 | 43 % -> 22 % | 64 % -> 39 % | 6 of 8 -> 0 of 8 | 1 -> 4 |
+| House 5 | 48 % -> 21 % | 73 % -> 31 % | 3 of 3 -> 0 of 3 | 1 -> 3 |
+| House 6 | 33 % -> 25 % | 50 % -> 38 % | 2 of 2 -> 0 of 3 | 1 -> 2 |
+| House 7 | 23 % -> 17 % | 36 % -> 29 % | 4 of 4 -> 0 of 5 | 1 -> 4 |
+| Lodge | 40 % -> 13 % | 65 % -> 25 % | 52 of 52 -> 0 of 60 | 1 -> 9 |
+| Office | 26 % -> 21 % | 48 % -> 40 % | 6 of 6 -> 0 of 6 | 1 -> 3 |
+| Store | 39 % -> 25 % | 59 % -> 40 % | 4 of 4 -> 0 of 4 | 1 -> 2 |
+| Washrooms | 27 % -> 23 % | 52 % -> 44 % | 1 of 1 -> 0 of 1 | 1 -> 1 |
 
 ## 8. Tests and lines for other files
 

@@ -80,7 +80,15 @@ const FIXTURES = [
   { key: 'oil_tank', label: 'the bunded waste-oil tank', pieces: ['oilTank'], item: { kind: 'oilTank' } },
 ];
 
-function load() { const ctx = vm.createContext({ console }); for (const f of SCRIPTS) vm.runInContext(fs.readFileSync(path.join(RIGS, f), 'utf8'), ctx, { filename: f }); return ctx; }
+/* the sea face of Cumberland's bulkhead as the tide leaves it, laid over the rig's own steel sheet: a wet line where high water stops, the pale growth in
+   patches rather than grain, weed reaching up from below, and rust under every other bolt of the wale. No size, height or fitting is changed */
+function seaWall(G) { const was = G.FAMILIES.quay.build; G.FAMILIES.quay.build = (out, s, T) => { was(out, s, T); if (s.face !== 'steelSheet') return; const hx = s.L / 2, hy = s.W / 2, base = s.age > 0.45 ? 'rust' : 'steel', top = s.deckZ, h = (i, j) => G.hash2(i * 17 + 5, j * 29 + 3);
+    const patch = (k) => (u, v) => { const j = Math.floor(v / 0.17), r = h(Math.floor(u / 0.38 + h(j, k) * 3), j + k); return r < 0.3 ? -1 : r > 0.9 ? 1 : 0; }, put = (a, b, z0, z1, m, t, tex, db) => { if (z1 - z0 > 0.03) G.decalY(out, hy, 1, a, b, z0, z1, m, t, tex, db); };
+    G.at('face', 0, 0); const n = Math.round(s.L / 0.5), w = s.L / n;
+    put(-hx, hx, T.barnBot, T.barnTop, base + 'B', 0.2, patch(11), 0.02); put(-hx, hx, T.weedBot, T.weedTop, base + 'G', -0.32, patch(23), 0.03);
+    for (let i = 0; i < n; i++) { const a = -hx + i * w, b = a + w, q = h(i >> 1, 1), p = h(i, 2); put(a, b, T.barnTop - 0.08 - 0.12 * Math.round(q * 2), T.barnTop + 0.1, base + 'S', -1.2, null, 0.03); if (p > 0.45) put(a, b, T.weedTop, T.weedTop + 0.14 + 0.16 * Math.round(p * 2), base + 'G', -0.5, null, 0.035); }
+    const k = Math.max(2, Math.round(s.L / 1.9)), z = top - 0.84; for (let i = 0; i < k; i += 2) { const x = -hx + s.L * (i + 0.5) / k, l = 0.7 + 0.5 * h(i, 7); put(x - 0.1, x + 0.1, z - l, z, 'rust', -0.1, null, 0.05); } }; }
+function load() { const ctx = vm.createContext({ console }); for (const f of SCRIPTS) vm.runInContext(fs.readFileSync(path.join(RIGS, f), 'utf8'), ctx, { filename: f }); seaWall(ctx.WharfGeo2); return ctx; }
 
 /* ---- one part's model --------------------------------------------------------------------------------------------------------- */
 function define(ctx, part) { const K = ctx.WharfRig2Kit, G = ctx.WharfGeo2, m = { id: part.key, key: part.mod.key, grp: 1, rot: 0, at: [0, 0], o: clone(part.mod.o) };
@@ -163,7 +171,7 @@ function bake(outDir, opts) { opts = opts || {}; const real = !!opts.real, ctx =
   for (const part of PARTS) { const d = define(ctx, part), cells = frames(ctx, d.modelKey), s = d.s, hx = s.L / 2, hy = s.W / 2;
     record(part.key, part.label, { pieces: part.pieces, module: { family: s.family, preset: part.mod.key, options: part.mod.o }, floating: d.floating, elevation: d.floating ? 0 : d.deck,
       freeboard: d.floating ? s.freeboard : 0, bedZ: d.bed, lengthM: r3(s.L), widthM: r3(s.W), ends: s.ends, walkPolygon: [[-hx, -hy], [hx, -hy], [hx, hy], [-hx, hy]].map(p => p.map(r3)),
-      pivot: d.floating ? 'the module origin on the mean waterline (z 0); its deck is freeboard above it' : 'the module origin on its deck (world z = elevation)' }, cells, 0); }
+      pivot: d.floating ? 'the module origin on the mean waterline (z 0); its deck is freeboard above it' : 'the module origin at world z 0, the mean waterline, under its deck; the deck itself is at elevation' }, cells, 0); }
   for (const fx of FIXTURES) { const d = defineFixture(ctx, fx), keep = fixtureKeep(ctx, d), cells = frames(ctx, d.modelKey, keep);
     record(fx.key, fx.label, { pieces: fx.pieces, fixture: fx.item ? fx.item.kind : fx.items.map(i => i.kind), source: 'nmc-marina-kit/marinaRig.js (MarinaGeo.BUILD)', standsOn: 'a deck or the apron (its pivot is its foot)',
       pivot: 'the fixture’s foot on the deck it stands on', ...(fx.lamp ? { lamp: Object.assign({ what: fx.lamp.what }, LK.kindOf({ kind: fx.lamp.kind, p: fx.key, c: null }), { when: 'night', painted: false, era: LK.eraOf('contemporary', [LK.kindOf({ kind: fx.lamp.kind, p: fx.key, c: null })], fx.key) }) } : {}) }, cells, FREEBOARD); }

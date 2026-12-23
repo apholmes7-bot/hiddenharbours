@@ -22,15 +22,15 @@
    },
    {
     "path": "cmb-finish/cmbFinish.js",
-    "sha256Lf": "0d6d16362e36bb75bb4c6cf15ea8ae200b75c34df124d045f6521a08995bde94"
+    "sha256Lf": "ecf528cc876e89e8baf1b60be6b8950e948d70f6967b932552f1802653d7c705"
    },
    {
     "path": "cmb-finish/cmbDetails.js",
-    "sha256Lf": "bb13b7cc2598b01861db00fdac89d201389fde8e3d61dadbedc50db713d7aaf2"
+    "sha256Lf": "96301f7e0450d5a004af03c9b9580e11d76f56939927d11db3a93f0f1bfb451d"
    },
    {
     "path": "cmb-marina-kit/cmbMarinaPieces.js",
-    "sha256Lf": "a026cc801c51bd2f67c7f27e49b21e687e1fea80f0210e22ea79158933a38fef"
+    "sha256Lf": "0e8eeb81ec5e02d6f3c17ce29fb8f3fce16cd7ea6cd463c47c7b61357dd23298"
    },
    {
     "path": "cmb-resort-kit/cmbResortPieces.js",
@@ -38,7 +38,7 @@
    },
    {
     "path": "cmb-course-kit/cmbCoursePieces.js",
-    "sha256Lf": "c5970b62fc68e56417ff61e3eaf5bd1cfcb943ba6fdc381b77c41905995fcf7b"
+    "sha256Lf": "93e44aba8c2b4ca6058a6a273448c8ab2332bcc49a22f7573c3279c676894f23"
    },
    {
     "path": "north-creek/nmcCreekHouses.js",
@@ -58,7 +58,7 @@
    },
    {
     "path": "cmb-houses-kit/cmbHousesPieces.js",
-    "sha256Lf": "2fc03cf9d49aa9cbabe827b939f2abf23f6a70da4daeb6299a766f210f3d937b"
+    "sha256Lf": "bafa46598a879483cbb1fb4acf81962964e131d4b90c8498e1d28688f3790621"
    },
    {
     "path": "cmb-village-kit/cmbVillagePieces.js",
@@ -313,7 +313,7 @@
   "CmbVillage_Store.png": {
    "w": 358,
    "h": 564,
-   "sha256": "4551d82e41a2bf23069be6c7dbd006892186d760e1074e9ec7b7ce9246802080"
+   "sha256": "82cee562c89f8f1a3338e41b991f420fb4e947b78100bb5b8674cc30070d9e91"
   },
   "CmbVillage_Store_glow.png": {
    "w": 358,
@@ -323,7 +323,7 @@
   "CmbVillage_Hall.png": {
    "w": 672,
    "h": 437,
-   "sha256": "7a26209e0cf70987ebf06409d40c1266219f9a9107a79b9faff66fc9c54d0a27"
+   "sha256": "880eca68d3a2d8764241b70eb0c8fb31d63bbfdf50d638c93ca42a8d7ee139d4"
   },
   "CmbVillage_Hall_glow.png": {
    "w": 672,
@@ -333,7 +333,7 @@
   "CmbVillage_Church.png": {
    "w": 314,
    "h": 639,
-   "sha256": "263b242dbbd45ef4d11169345f6176aba2b8decf11173a3e22c54e705f4f1caf"
+   "sha256": "b7aaff322ea24550eb49a86365cb8917ed6271506e95bb732e0ddf1a175ca915"
   },
   "CmbVillage_Church_glow.png": {
    "w": 314,
@@ -343,7 +343,7 @@
   "CmbVillage_Farmhouse_South.png": {
    "w": 294,
    "h": 446,
-   "sha256": "ae3233d04375c226210f00059e1891fbb803a5d8ce284ebc7142c7faac4ad630"
+   "sha256": "872775bfe3fdf0a846bcb3631314ef73298c8b5b594691d76e6f70fbae0f6ec6"
   },
   "CmbVillage_Farmhouse_South_glow.png": {
    "w": 294,
@@ -353,7 +353,7 @@
   "CmbVillage_Farmhouse_North.png": {
    "w": 290,
    "h": 406,
-   "sha256": "9f9adb27372bfa5426d250fbba2141d895999d5688aa582ed09a502af16a2a9e"
+   "sha256": "53b041ba38da40e3742e4ba57e60a11d1ba91ee416f9e7294ddca4e76173a250"
   },
   "CmbVillage_Farmhouse_North_glow.png": {
    "w": 290,
@@ -363,12 +363,12 @@
   "CmbVillage_Barn_South.png": {
    "w": 863,
    "h": 481,
-   "sha256": "e7abae3d3de506d1acd8910ed30a704443cb50f0a4fbb0eb07799b295fb34fda"
+   "sha256": "ba420ae47dc95c859a72073377ed9a4d879910a84bbf7b695a8aa9cdc6b700b0"
   },
   "CmbVillage_Barn_North.png": {
    "w": 786,
    "h": 521,
-   "sha256": "c7392ad0f2b12a228075d74ae6f4e5bb730bc10b05b748d4e3d7229fc829c961"
+   "sha256": "3ab084fe4cc579a73f9f834ca9d04059c05eed6287c7f6506bdce591bc1aa5bc"
   }
  },
  "sidecars": {

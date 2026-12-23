@@ -22,15 +22,15 @@
    },
    {
     "path": "cmb-finish/cmbFinish.js",
-    "sha256Lf": "0d6d16362e36bb75bb4c6cf15ea8ae200b75c34df124d045f6521a08995bde94"
+    "sha256Lf": "ecf528cc876e89e8baf1b60be6b8950e948d70f6967b932552f1802653d7c705"
    },
    {
     "path": "cmb-finish/cmbDetails.js",
-    "sha256Lf": "bb13b7cc2598b01861db00fdac89d201389fde8e3d61dadbedc50db713d7aaf2"
+    "sha256Lf": "96301f7e0450d5a004af03c9b9580e11d76f56939927d11db3a93f0f1bfb451d"
    },
    {
     "path": "cmb-marina-kit/cmbMarinaPieces.js",
-    "sha256Lf": "a026cc801c51bd2f67c7f27e49b21e687e1fea80f0210e22ea79158933a38fef"
+    "sha256Lf": "0e8eeb81ec5e02d6f3c17ce29fb8f3fce16cd7ea6cd463c47c7b61357dd23298"
    },
    {
     "path": "cmb-resort-kit/cmbResortPieces.js",
@@ -38,7 +38,7 @@
    },
    {
     "path": "cmb-course-kit/cmbCoursePieces.js",
-    "sha256Lf": "c5970b62fc68e56417ff61e3eaf5bd1cfcb943ba6fdc381b77c41905995fcf7b"
+    "sha256Lf": "93e44aba8c2b4ca6058a6a273448c8ab2332bcc49a22f7573c3279c676894f23"
    }
   ],
   "revisions": {
@@ -1878,12 +1878,12 @@
   "CmbCourse_CartShed.png": {
    "w": 216,
    "h": 355,
-   "sha256": "fe735fc0743663c4ace876ffb99a8f44908ee1b679ce5869665935f838570592"
+   "sha256": "9773497c7f494644d584207ffd7652a40a027bc674398332204f0742da5eace3"
   },
   "CmbCourse_Clubhouse.png": {
    "w": 1108,
    "h": 478,
-   "sha256": "5c6aeefec6959dc4e66768564444a5d54ab6f2d7298850e7aa7a166090db796e"
+   "sha256": "02dceca25d0671772cbc6c9f0cfc50df5d73ab1e220a43cf2b76b5fc3dac3405"
   },
   "CmbCourse_Clubhouse_glow.png": {
    "w": 1108,

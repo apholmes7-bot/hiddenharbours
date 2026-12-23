@@ -16,11 +16,11 @@ ground point is moved by it.
 
 ## How it draws
 
-- **Roofs**, six kinds: `cedar`, `asphalt`, `slate` (single shingles in four close tones), `seam`, `tin` (sheets, ribs, laps)
+- **Roofs**, six kinds: `cedar`, `asphalt`, `slate` (single shingles in two close tones and a rare third), `seam`, `tin` (sheets, ribs, laps)
   and `tar` (strips of felt). A course is counted in the picture's pixels, so a slope reads the same whichever way it is
-  turned. Every long slope has mended areas that follow its courses; old ones carry moss at the eave, or rust under a lap,
-  and a ridge that hangs up to 0.22 m in its middle. Valleys are leaded, ridges capped.
-- **Walls**: each clapboard, shingle or upright board has its own length and tone. A stain narrows down from each sill. Paint
+  turned. A roof has one or two mended areas, whole courses with a clean edge; old ones carry moss at the eave, or a few wide
+  runs of rust, each from a lap and none as long as its sheet, and a ridge that hangs up to 0.22 m in its middle. Valleys are leaded, ridges capped.
+- **Walls**: each clapboard, shingle or upright board has its own length and tone. One plain step of shade lies under each sill. Paint
   goes thin at the foot and at the west end, where the weather comes from. `half` leaves a stretch unpainted.
 - **Windows**: the frame's shadow, a darker upper sash, the sill thrown back in the foot of the glass, one glint, and what the
   owner hung: drapes, a half curtain, a blind, a plant, a lamp, shelves of goods, boards for the winter, coloured glass.

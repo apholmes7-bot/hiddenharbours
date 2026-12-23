@@ -8,7 +8,7 @@
      age    kept | tired | old
      roof   cedar | asphalt | slate | seam | tin | tar, or (face) => { kind, mat }
      roofMat                   the ramp of the roof (default: the kind's own)
-     patch  how many mended areas a long slope gets (default by age)   . patchMat
+     patch  how many mended areas the whole roof gets, 0 to 2 (default 1), on its widest slopes   . patchMat   . mendAt  [[e, n]]: one more on the slope nearest there
      sag    metres the ridge drops in its middle (default: 0.1 when old)
      moss   0..1               how much grows along the eaves
      walls  false to leave them
@@ -74,9 +74,9 @@
   // ---- roofs -------------------------------------------------------------------------------------------------------------------------------------
   /* the six kinds. px: a course's height, w: a shingle's width, in the picture's pixels, so a slope reads the same whichever way it is turned */
   const ROOFS = {
-    cedar: { mat: 'rfCedar', px: 5, w: 8, mend: 'rfCedarN', tones: [0.08, 0.36, 0.82] }, asphalt: { mat: 'rfAsphK', px: 5, w: 10, mend: 'rfAsphG', tones: [0.1, 0.4, 0.82] },
-    slate: { mat: 'rfSlate', px: 6, w: 8, mend: 'rfSlateP', tones: [0.13, 0.43, 0.8] }, seam: { mat: 'rfSeamS', panel: 14, sheet: 74, mend: 'rfRust' },
-    tin: { mat: 'rfTin', panel: 24, sheet: 56, rib: 8, mend: 'rfRust' }, tar: { mat: 'rfTar', px: 26, w: 150, mend: 'rfAsphG', tones: [0.2, 0.5, 0.8] } };
+    cedar: { mat: 'rfCedar', px: 5, w: 8, mend: 'rfCedarN', tones: [0.46, 0.94] }, asphalt: { mat: 'rfAsphK', px: 5, w: 10, mend: 'rfAsphG', tones: [0.46, 0.94] },
+    slate: { mat: 'rfSlate', px: 6, w: 8, mend: 'rfSlateP', tones: [0.47, 0.93] }, seam: { mat: 'rfSeamS', panel: 14, sheet: 74, mend: 'rfRust' },
+    tin: { mat: 'rfTin', panel: 24, sheet: 56, rib: 8, mend: 'rfRust' }, tar: { mat: 'rfTar', px: 26, w: 150, mend: 'rfAsphG', tones: [0.5, 0.9] } };
   /* a slope's own frame: u along its eave (its lowest level edge), v up it; per: metres to a pixel each way */
   function slopeOf(C, Q) { let k = -1, zl = 1e9; for (let i = 0; i < Q.length; i++) { const p = Q[i], q = Q[(i + 1) % Q.length]; if (Math.abs(p[2] - q[2]) < 0.02 && Math.hypot(q[0] - p[0], q[1] - p[1]) > 0.05 && p[2] < zl) { zl = p[2]; k = i; } }
     if (k < 0) return null; const p = Q[k], q = Q[(k + 1) % Q.length], ua = nrm([q[0] - p[0], q[1] - p[1], 0]); let va = null, far = 0;
@@ -88,9 +88,9 @@
     if (R.rib || R.panel) { const pw = R.panel * G.pu, sh = R.sheet * G.pv, rib = 1.6 * G.pu;
       if (kind === 'seam') return (u, v) => { const i = fl(u / pw), m = md(u, pw); if (m < rib) return 1; if (m < rib * 2) return -2; const j = fl((v + (hsh(i, 1, seed) - 0.5) * sh * 0.7) / sh), h = hsh(i, j, seed + 3), g = hsh(fl(i / 5), fl(v / sh * 0.8), seed + 5) < 0.3 ? -1 : 0; return Math.max(-2, (h < 0.36 ? -1 : h > 0.84 ? 1 : 0) + g); };
       const rw = R.rib * G.pu; return (u, v) => { const j = fl(v / sh), i = fl((u + (j & 1) * pw / 2) / pw), m = md(u, rw), h = hsh(i, j, seed + 7), t = h < 0.34 ? -1 : h > 0.8 ? 1 : 0; if (md(v, sh) < 1.7 * G.pv) return -2; return Math.max(-2, Math.min(1, (m < rw * 0.5 ? -1 : 0) + t)); }; }
-    const cv = R.px * G.pv, cw = R.w * G.pu, [a, b, c] = R.tones;
+    const cv = R.px * G.pv, cw = R.w * G.pu, [b, c] = R.tones;
     return (u, v) => { const j = fl(v / cv), uo = u / cw + hsh(j, 1, seed) * 3, i0 = fl(uo), i = hsh(i0 >> 1, j, seed + 1) < 0.45 ? (i0 >> 1) * 2 : i0, h = hsh(i, j, seed + 2);
-      const zone = hsh(fl((u / cw + hsh(j >> 1, 9, seed) * 4) / 11), fl(j / 5), seed + 4), g = zone < 0.22 ? 0.1 + 0.08 * old : zone > 0.84 ? -0.1 : 0, q = h - g; return q < a ? -2 : q < b ? -1 : q < c ? 0 : 1; }; }
+      const zone = hsh(fl((u / cw + hsh(j >> 1, 9, seed) * 4) / 11), fl(j / 5), seed + 4), g = zone < 0.22 ? 0.1 + 0.08 * old : zone > 0.84 ? -0.1 : 0, q = h - g; return q < b ? -1 : q < c ? 0 : 1; }; }   // two close tones and a rare third, as on the garden cape
   function roofSlope(C, f, o, k) { const Q0 = plan(f), G = slopeOf(C, Q0); if (!G) return; const kind = o.kind, R = ROOFS[kind], seed = o.seed * 31 + k * 7, tex = roofTex(G, kind, seed, o.age), mat = o.mat || R.mat, tag = f.tag === 'roof.plane' ? 'roof' : f.tag;
     const cv = (R.px || 8) * G.pv, cw = (R.w || R.panel) * G.pu, drop = (u, v) => { if (!G.sag) return 0; const t = Math.max(0, Math.min(1, (u - G.s0) / (G.s1 - G.s0))); return G.sag * 4 * t * (1 - t) * v / G.H; };
     const cuts = [-1e6, 1e6];
@@ -107,14 +107,14 @@
     const rows = fl(G.H / cv), aged = o.age === 'old' ? 1 : o.age === 'tired' ? 0.6 : 0.2;
     if (R.px) { // the starter course at the eave stands a tone down; mended areas; moss where the water sits
       mend(-1, G.L + 1, 0, 1, mat, 'roof.eave', 0, -1);
-      const np = o.patch != null ? o.patch : (G.L * G.H > 14 ? 1 + (G.L > 9 ? 1 : 0) : 0);
+      const np = o.patches || 0;
       for (let p = 0; p < np; p++) { const w = Math.min(G.L * 0.4, 1.4 + 2.2 * hsh(p, 3, seed)), hr = Math.max(3, Math.min(rows - 2, 4 + fl(6 * hsh(p, 4, seed)))), seg = G.L / np, u0 = seg * p + (seg - w) * hsh(p, 5, seed), j0 = 1 + fl((rows - hr - 2) * hsh(p, 6, seed));
-        mend(u0, u0 + w, j0, j0 + hr, p % 2 ? mat : (o.patchMat || R.mend), 'roof.patch', 2.6, p % 2 ? 1 : 0); G.what.push('a mended area'); }
+        mend(u0, u0 + w, j0, j0 + hr, o.patchMat || R.mend, 'roof.patch', 0, 0); G.what.push('a mended area'); }
       const ms = o.moss != null ? o.moss : aged * 0.5; if (ms > 0 && G.H > 1) { const step = 9 * cw; for (let u = 0, q = 0; u < G.L; u += step, q++) { if (hsh(q, 7, seed) > ms * 0.8) continue; const hm = 1 + fl(hsh(q, 8, seed) * (1 + 3 * ms)); for (let j = 0; j < hm; j++) { const a = u + j * cw * 1.2 + hsh(q, 9 + j, seed) * 2 * cw, b = u + step * (0.5 + 0.6 * hsh(q, 20 + j, seed)) - j * cw * 0.8; if (b - a > cw) { const P = cell(G.uv, a, b, j * cv, (j + 1) * cv); if (P) put(P, 'rfMoss', 'roof.moss', { tex, b: f.b, db: 0.02 }); } } } } }
-    else { // metal: sheets put back in another colour, and rust that runs down from a joint
-      const pw = R.panel * G.pu, sh = R.sheet * G.pv, np = o.patch != null ? o.patch : Math.round(aged * G.L / 5);
-      for (let p = 0; p < np; p++) { const i = fl(hsh(p, 3, seed) * G.L / pw), j = fl(hsh(p, 4, seed) * G.H / sh), P = cell(G.uv, i * pw, (i + 1 + (hsh(p, 5, seed) > 0.6 ? 1 : 0)) * pw, j * sh, (j + 1) * sh); if (P) { put(P, p % 3 === 0 && aged > 0.5 ? R.mend : (o.patchMat || 'rfLead'), 'roof.patch', { tex, b: f.b, db: 0.015 }); G.what.push('a sheet put back'); } }
-      const ns = Math.round(aged * (o.rust != null ? o.rust : 1) * G.L * 0.8); for (let p = 0; p < ns; p++) { const u = fl(hsh(p, 11, seed) * G.L / (2 * G.pu)) * 2 * G.pu, j = Math.ceil(hsh(p, 12, seed) * G.H / sh), l = sh * (0.25 + 0.6 * hsh(p, 13, seed)), w = (4 + 2 * fl(hsh(p, 14, seed) * 3)) * G.pu;
+    else { // metal: sheets put back in another colour, and a few wide runs of rust, each from a lap and none as long as its sheet
+      const pw = R.panel * G.pu, sh = R.sheet * G.pv, np = o.patches || 0;
+      for (let p = 0; p < np; p++) { const i = fl(hsh(p, 3, seed) * G.L / pw), j = fl(hsh(p, 4, seed) * G.H / sh), P = cell(G.uv, i * pw, (i + 1 + (hsh(p, 5, seed) > 0.6 ? 1 : 0)) * pw, j * sh, (j + 1) * sh); if (P) { put(P, o.patchMat || 'rfLead', 'roof.patch', { tex, b: f.b, db: 0.015 }); G.what.push('a sheet put back'); } }
+      const ns = Math.min(4, Math.round(aged * (o.rust != null ? o.rust : 1) * G.L * 0.22)); for (let p = 0; p < ns; p++) { const u = fl(hsh(p, 11, seed) * G.L / (2 * G.pu)) * 2 * G.pu, j = Math.ceil(hsh(p, 12, seed) * G.H / sh), l = sh * (0.24 + 0.24 * hsh(p, 13, seed)), w = (9 + 2 * fl(hsh(p, 14, seed) * 3)) * G.pu;
         for (const [a, b, z] of [[u, u + w, 1], [u, u + Math.max(3 * G.pu, w * 0.5), 1.7]]) { const P = cell(G.uv, a, b, j * sh - l * z, j * sh); if (P) put(P, R.mend, 'roof.rust', { tex: (x, y) => Math.min(0, tex(x, y)), b: f.b, db: 0.02 }); } } }
     return G; }
   /* where two slopes cross, the lead of the valley; where they share an edge at the top, the ridge's own row of caps */
@@ -131,8 +131,8 @@
       for (const [G, N] of [[A, B.n], [B, A.n]]) { let w = crs(G.n, d); if (dot(w, N) < 0) w = [-w[0], -w[1], -w[2]]; const q = (p, k) => [0, 1, 2].map(x => p[x] + w[x] * k + G.n[x] * 0.012); lay(C, [q(a, 0), q(b, 0), q(b, 0.09), q(a, 0.09)], 'rfLead', 'roof.valley', { b: -1, db: 0.03 }); } } }
 
   // ---- walls -------------------------------------------------------------------------------------------------------------------------------------
-  /* boards and shingles: each its own length and tone, a stain that narrows down from every sill. v is the height, in courses the camera draws three or four pixels tall */
-  function wallTex(kind, seed, sills, foot) { const under = (u, v) => { for (const s of sills) { const d = s.z - v; if (d < 0 || d > s.l) continue; const t = d / s.l; if (Math.abs(u - s.u) < s.w * (0.5 - 0.3 * t) && hsh(fl(u / 0.13), 1, seed + 11) > 0.3 * t) return true; } return false; };
+  /* boards and shingles: each its own length and tone, one plain step of shade under every sill. v is the height, in courses the camera draws three or four pixels tall */
+  function wallTex(kind, seed, sills, foot) { const under = (u, v) => { for (const s of sills) { const d = s.z - v; if (d >= 0 && d < 0.2 && Math.abs(u - s.u) < s.w * 0.5) return true; } return false; };
     if (kind === 'vboard') return (u, v) => { const w = 0.2, i = fl(u / w), h = hsh(i, fl((v + hsh(i, 2, seed) * 3) / 2.6), seed), t = h < 0.34 ? -1 : h > 0.84 ? 1 : 0; return under(u, v) ? t - 1 : t; };
     if (kind === 'shingle') return (u, v) => { const c = 0.163, j = fl(v / c), uo = u / 0.2 + hsh(j, 3, seed) * 3, i0 = fl(uo), i = hsh(i0 >> 1, j, seed + 1) < 0.4 ? (i0 >> 1) * 2 : i0, h = hsh(i, j, seed + 2), t = h < 0.12 ? -2 : h < 0.4 ? -1 : h > 0.8 ? 1 : 0; return under(u, v) ? Math.max(-3, t - 1) : t; };
     return (u, v) => { const c = 0.163, j = fl((v - foot) / c), i = fl((u + hsh(j, 4, seed) * 4) / 2.3), h = hsh(i, j, seed + 5), t = j & 1 ? (h < 0.16 ? 0 : -1) : (h < 0.2 ? -1 : h > 0.86 ? 1 : 0); return under(u, v) ? Math.max(-2, t - 1) : t; }; }
@@ -143,7 +143,7 @@
       // the wall's own frame from one of its faces, so the sills over it are found in it
       const { f: f0, P: P0 } = G.fs[0]; let ia = 0, ib = 1; for (let i = 0; i < P0.length; i++) for (let j = 0; j < P0.length; j++) if (Math.abs(f0.uv[i][0] - f0.uv[j][0]) > Math.abs(f0.uv[ia][0] - f0.uv[ib][0])) { ia = i; ib = j; } const du = f0.uv[ib][0] - f0.uv[ia][0]; if (Math.abs(du) < 0.02) continue;
       const ua = [(P0[ib][0] - P0[ia][0]) / du, (P0[ib][1] - P0[ia][1]) / du, 0], uOf = (p) => f0.uv[ia][0] + (p[0] - P0[ia][0]) * ua[0] + (p[1] - P0[ia][1]) * ua[1], dz = P0[ia][2] - f0.uv[ia][1], O = [P0[ia][0] - ua[0] * f0.uv[ia][0], P0[ia][1] - ua[1] * f0.uv[ia][0]], at = (u, v) => [O[0] + ua[0] * u, O[1] + ua[1] * u, v + dz];
-      const sills = glass.filter(q => Math.abs(dot(G.n, q.c) - G.d) < 0.2).map((q, i) => ({ u: uOf(q.c), z: q.z0 - dz - 0.05, w: q.w + 0.1, l: 0.35 + 0.75 * hsh(i, g, o.seed + 70) * (o.wear + 0.3) }));
+      const sills = glass.filter(q => Math.abs(dot(G.n, q.c) - G.d) < 0.2).map(q => ({ u: uOf(q.c), z: q.z0 - dz - 0.05, w: q.w + 0.1 }));
       const tex = wallTex(G.kind, seed, o.wear > 0.05 ? sills : [], foot), westEnd = ua[0] * W[0] + ua[1] * W[1], c = 0.163;
       for (const { f, P } of G.fs) { f.tex = tex;
         let over = 0; const run = (a, b, j, mat, t, dt) => { over++; const Q = cell(f.uv, a, b, foot + j * c, foot + (j + 1) * c); if (Q) lay(C, Q.map(q => at(q[0], q[1])), mat, t, { uv: Q, tex: dt || tex, b: f.b, db: 0.012 + 0.0004 * (over % 400) }); }; void P;
@@ -208,8 +208,14 @@
     for (const f of rest) C.out.push(f);
     // only a slope that ends at a ridge may hang: a gambrel's lower slope carries the upper one
     const isTop = (f) => { const P = plan(f), zt = Math.max(...P.map(p => p[2])), T = P.filter(p => p[2] > zt - 0.02); return !roofs.some(q => { if (q === f) return false; const R = plan(q), zb = Math.min(...R.map(p => p[2])); return Math.abs(zb - zt) < 0.05 && T.every(t => R.some(r => dist(r, t) < 0.1)); }); };
-    const L = []; roofs.forEach((f, k) => { const sp = typeof o.roof === 'function' ? o.roof(f, plan(f)) : { kind: o.roof, mat: o.roofMat }; if (!sp) { C.out.push(f); return; } const G = roofSlope(C, f, Object.assign({ seed: o.seed, age: o.age, sag, patch: o.patch, patchMat: o.patchMat, moss: o.moss, rust: o.rust, top: isTop(f) }, sp), k + 1); if (G) L.push(G); });
+    // one or two mended places on a whole roof, on its widest slopes, and none on some roofs
+    const room = roofs.map(f => { const G = slopeOf(C, plan(f)); return G && G.seen && !f.dormer ? G.L * G.H : 0; }), order = room.map((a, i) => i).filter(i => room[i] > 14).sort((a, b) => room[b] - room[a]), want = Math.min(2, o.patch != null ? o.patch : 1), patches = new Map(); for (let p = 0; p < want && order.length; p++) { const i = order[p % order.length]; patches.set(i, (patches.get(i) || 0) + 1); }
+    for (const [e, n] of o.mendAt || []) { let at = -1, near = 1e9; roofs.forEach((f, i) => { const P = plan(f), d = Math.hypot(P.reduce((a, p) => a + p[0], 0) / P.length - e, P.reduce((a, p) => a + p[1], 0) / P.length - n); if (d < near) { near = d; at = i; } }); if (at >= 0 && !patches.has(at)) patches.set(at, 1); }   // a lower roof's own repair, placed by hand
+    // of a dormer's two slopes the one turned from the light stands a step down
+    for (const f of roofs) if (f.dormer) { const G = slopeOf(C, plan(f)); if (!G) continue; const n = onScreen([G.n[0], G.n[1], 0], C.dir); if (n[1] - n[0] < -1) f.b = (f.b || 0) - 1; }
+    const L = []; roofs.forEach((f, k) => { const sp = typeof o.roof === 'function' ? o.roof(f, plan(f)) : { kind: o.roof, mat: o.roofMat }; if (!sp) { C.out.push(f); return; } const G = roofSlope(C, f, Object.assign({ seed: o.seed, age: o.age, sag, patches: patches.get(k) || 0, patchMat: o.patchMat, moss: o.moss, rust: o.rust, top: isTop(f) }, sp), k + 1); if (G) L.push(G); });
     edges(C, L, o);
+    if (L.length) { const big = L.reduce((m, G) => G.L * G.H > m.L * m.H ? G : m); for (const f of rest) if (f.tag === 'roof.dormerShade') { f.mat = big.mat; f.b = -2; } }   // the shade a dormer throws at its foot
     if (o.walls !== false) walls(C, rest, o, glass);
     if (o.win !== false) { const gone = windows(C, glass, o, rest); for (let i = C.out.length - 1; i >= from; i--) if (gone.has(C.out[i])) C.out.splice(i, 1); }
     if (o.trim) for (let i = from; i < C.out.length; i++) if (C.out[i].mat === 'trimW' && !/^(win|door|sign|[a-z]+\.letter)/.test(C.out[i].tag || '')) C.out[i].mat = o.trim;

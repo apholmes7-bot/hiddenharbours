@@ -16,7 +16,7 @@ tone in courses, or a wall is freshly painted, this section is the newer word. N
 - **The office and chandlery**: shelves of goods in its windows, buoys under the eave, a barrel of oars, an aerial, a mended roof.
 - **The boat shed**: its two doors run back, a hull on props in the light of them; skylights, ventilators, rusted sheets.
 - **The washroom block** is plain, as it should be; the fuel locker has a tin roof.
-- **The water side** is as it was: its piles already carried their wet and weed lines. What a dock is used for (hoses, a dock box, a sail, the
+- **The water side** keeps its shapes; its piles already carried their wet and weed lines, and the bulkhead's sea face now does too (`seaWall` in `bakeWater.cjs`). What a dock is used for (hoses, a dock box, a sail, the
   cleaning table) is the yard kit's (`cmb-yard-kit`).
 
 ## What is here

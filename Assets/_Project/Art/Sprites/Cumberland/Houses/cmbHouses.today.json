@@ -22,15 +22,15 @@
    },
    {
     "path": "cmb-finish/cmbFinish.js",
-    "sha256Lf": "0d6d16362e36bb75bb4c6cf15ea8ae200b75c34df124d045f6521a08995bde94"
+    "sha256Lf": "ecf528cc876e89e8baf1b60be6b8950e948d70f6967b932552f1802653d7c705"
    },
    {
     "path": "cmb-finish/cmbDetails.js",
-    "sha256Lf": "bb13b7cc2598b01861db00fdac89d201389fde8e3d61dadbedc50db713d7aaf2"
+    "sha256Lf": "96301f7e0450d5a004af03c9b9580e11d76f56939927d11db3a93f0f1bfb451d"
    },
    {
     "path": "cmb-marina-kit/cmbMarinaPieces.js",
-    "sha256Lf": "a026cc801c51bd2f67c7f27e49b21e687e1fea80f0210e22ea79158933a38fef"
+    "sha256Lf": "0e8eeb81ec5e02d6f3c17ce29fb8f3fce16cd7ea6cd463c47c7b61357dd23298"
    },
    {
     "path": "cmb-resort-kit/cmbResortPieces.js",
@@ -38,7 +38,7 @@
    },
    {
     "path": "cmb-course-kit/cmbCoursePieces.js",
-    "sha256Lf": "c5970b62fc68e56417ff61e3eaf5bd1cfcb943ba6fdc381b77c41905995fcf7b"
+    "sha256Lf": "93e44aba8c2b4ca6058a6a273448c8ab2332bcc49a22f7573c3279c676894f23"
    },
    {
     "path": "north-creek/nmcCreekHouses.js",
@@ -58,7 +58,7 @@
    },
    {
     "path": "cmb-houses-kit/cmbHousesPieces.js",
-    "sha256Lf": "2fc03cf9d49aa9cbabe827b939f2abf23f6a70da4daeb6299a766f210f3d937b"
+    "sha256Lf": "bafa46598a879483cbb1fb4acf81962964e131d4b90c8498e1d28688f3790621"
    }
   ],
   "revisions": {
@@ -535,7 +535,7 @@
    "sidecar": "gameplay/CmbHouses_Garage_2.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 48206
+   "opaque": 47842
   },
   {
    "name": "CmbHouses_Garage_3",
@@ -553,7 +553,7 @@
    "sidecar": "gameplay/CmbHouses_Garage_3.gameplay.json",
    "rows": 1,
    "kit": false,
-   "opaque": 45544
+   "opaque": 45237
   },
   {
    "name": "CmbHouses_Garage_4",
@@ -2995,7 +2995,7 @@
   "CmbHouses_Garage_1.png": {
    "w": 190,
    "h": 232,
-   "sha256": "9b52c341d83e38ec2188c0ee70a15e8952f2d9cfbb1fd2bf402f92410ba28e49"
+   "sha256": "a2deaf191288882bc4900ced5de3d1655ad9c419b6314fda4c038796a17235aa"
   },
   "CmbHouses_Garage_1_glow.png": {
    "w": 190,
@@ -3005,7 +3005,7 @@
   "CmbHouses_Garage_2.png": {
    "w": 208,
    "h": 252,
-   "sha256": "6b7b85b4657cd119dfca3d84040ab68d45152c2da0048186ddd323b36a646f15"
+   "sha256": "fb49d6cf12a5d688c908516d9956eea7c4df5e6c6c5d877ba27ddf0b86448aaf"
   },
   "CmbHouses_Garage_2_glow.png": {
    "w": 208,
@@ -3015,7 +3015,7 @@
   "CmbHouses_Garage_3.png": {
    "w": 208,
    "h": 238,
-   "sha256": "4dad4c1ce7f7f6f6460620f43106e89c3bdb06e4411aeb7e92ead158b512711e"
+   "sha256": "e8de6bcc91abf49e7e38da7b9b781a49d48cb9d743f4e3371443b07f2ece0cde"
   },
   "CmbHouses_Garage_3_glow.png": {
    "w": 208,
@@ -3025,7 +3025,7 @@
   "CmbHouses_Garage_4.png": {
    "w": 190,
    "h": 312,
-   "sha256": "13eb055af96b8cf3946282af2d5b58e350330b77e7513180f4fe6b6c680d0f91"
+   "sha256": "429674116319c8f2b22f609917ba05d74c9ba872953b428c73a8d7990db44c4f"
   },
   "CmbHouses_Garage_4_glow.png": {
    "w": 190,
@@ -3035,7 +3035,7 @@
   "CmbHouses_Garage_5.png": {
    "w": 188,
    "h": 267,
-   "sha256": "af53fe7e5e18dcf27279ced9239e89203dfe042cd88fec74bc1f5425150f689a"
+   "sha256": "2b1bbb16d634dd5c0ff085ecff138bed56a94d14052684c5aa5fd367b1d220d0"
   },
   "CmbHouses_Garage_5_glow.png": {
    "w": 188,
@@ -3045,7 +3045,7 @@
   "CmbHouses_Garage_6.png": {
    "w": 252,
    "h": 202,
-   "sha256": "265da584630475d953b0941af915eb173b94c0a85a090c3ffb5d5bac0de7475e"
+   "sha256": "c24c31d55d40bd45dd045056950eaf2d80690e12df8812d999dce98fad9012f5"
   },
   "CmbHouses_Garage_6_glow.png": {
    "w": 252,
@@ -3055,7 +3055,7 @@
   "CmbHouses_Garage_7.png": {
    "w": 252,
    "h": 176,
-   "sha256": "a563d7fea3bdbbf7b8904094e40cfc251638c68d8759d6cc7e471311086e3ada"
+   "sha256": "3256279a12101ad6d119c8e3d27be854aabce591f33bb3e3e2c57bf98765c76c"
   },
   "CmbHouses_Garage_7_glow.png": {
    "w": 252,
@@ -3120,7 +3120,7 @@
   "CmbHouses_House_1.png": {
    "w": 362,
    "h": 404,
-   "sha256": "90891d08e8549f8ae942bf39d11af581f335646f728fa23e67780472c52d64dd"
+   "sha256": "850ee49294f2277047965ca050c21408dfbb0070495095caf8347907e233c209"
   },
   "CmbHouses_House_1_glow.png": {
    "w": 362,
@@ -3130,7 +3130,7 @@
   "CmbHouses_House_2.png": {
    "w": 435,
    "h": 378,
-   "sha256": "544745ac50972f6d895664ddc47f2f1a015f7954a5ad7827131db7a904001d6c"
+   "sha256": "9227c38612357609b8a1331d34e9f6895c8d49749c6b2fe25c51f492573c9410"
   },
   "CmbHouses_House_2_glow.png": {
    "w": 435,
@@ -3140,7 +3140,7 @@
   "CmbHouses_House_3.png": {
    "w": 466,
    "h": 342,
-   "sha256": "e41a9ee6eaae3792319fde12c4f2c3a551323473bc35225f9db13aab2a583da6"
+   "sha256": "58b4f0a0bb1f82db0f782c5bc81e67af5e1a1f1b39f66ba66c831a69ca9cd6c4"
   },
   "CmbHouses_House_3_glow.png": {
    "w": 466,
@@ -3150,7 +3150,7 @@
   "CmbHouses_House_4.png": {
    "w": 356,
    "h": 441,
-   "sha256": "91cf6c2604872de3e4eccc3fe193efd7b241191202f223758acf3a5f4b730de4"
+   "sha256": "5aaf680afaaf3636caf725663ad34b9fe6e16f7afbacc779c8f445aa938afc76"
   },
   "CmbHouses_House_4_glow.png": {
    "w": 356,
@@ -3160,7 +3160,7 @@
   "CmbHouses_House_5.png": {
    "w": 380,
    "h": 389,
-   "sha256": "be2dab5666ef9959768824cc86b8f05e21a1b96d304c1c9c012fb2ce87cc7e4e"
+   "sha256": "c46eb423358e58733e158ec69f09ba8d6b6cf3a15ae701b0acf85639dd3ad457"
   },
   "CmbHouses_House_5_glow.png": {
    "w": 380,
@@ -3170,7 +3170,7 @@
   "CmbHouses_House_6.png": {
    "w": 427,
    "h": 357,
-   "sha256": "dd477bba17abfc69be49c736e3c221448298ec2542594560964b2cfed83a136e"
+   "sha256": "af1782ec946ca7d2af2221a3481acd9cd572caa93221455a8f72e3bdb165df51"
   },
   "CmbHouses_House_6_glow.png": {
    "w": 427,
@@ -3180,7 +3180,7 @@
   "CmbHouses_House_7.png": {
    "w": 435,
    "h": 403,
-   "sha256": "a1087f35591e3a4836c6f7a4ce3a011dd5bf083bb0ec1c375c2a11fb4a9cf5e4"
+   "sha256": "a5cbc638496ea07d47e0be95d497b0cb0830ad0a7ad41f887be0bdb89a5bbb4b"
   },
   "CmbHouses_House_7_glow.png": {
    "w": 435,

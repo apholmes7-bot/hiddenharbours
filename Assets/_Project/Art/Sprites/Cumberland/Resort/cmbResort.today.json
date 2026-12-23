@@ -22,15 +22,15 @@
    },
    {
     "path": "cmb-finish/cmbFinish.js",
-    "sha256Lf": "0d6d16362e36bb75bb4c6cf15ea8ae200b75c34df124d045f6521a08995bde94"
+    "sha256Lf": "ecf528cc876e89e8baf1b60be6b8950e948d70f6967b932552f1802653d7c705"
    },
    {
     "path": "cmb-finish/cmbDetails.js",
-    "sha256Lf": "bb13b7cc2598b01861db00fdac89d201389fde8e3d61dadbedc50db713d7aaf2"
+    "sha256Lf": "96301f7e0450d5a004af03c9b9580e11d76f56939927d11db3a93f0f1bfb451d"
    },
    {
     "path": "cmb-marina-kit/cmbMarinaPieces.js",
-    "sha256Lf": "a026cc801c51bd2f67c7f27e49b21e687e1fea80f0210e22ea79158933a38fef"
+    "sha256Lf": "0e8eeb81ec5e02d6f3c17ce29fb8f3fce16cd7ea6cd463c47c7b61357dd23298"
    },
    {
     "path": "cmb-resort-kit/cmbResortPieces.js",
@@ -1883,7 +1883,7 @@
   "CmbResort_Lodge.png": {
    "w": 2079,
    "h": 748,
-   "sha256": "5c46fcfc13c889e25240ce0d4f89589be814cefd764c0476a48ffe43f95e22c7"
+   "sha256": "6980d6d05e126cb200aa0c6c709876e01cbc7c1f197e4c21a7b6baed78adff07"
   },
   "CmbResort_Lodge_glow.png": {
    "w": 2079,
@@ -1893,7 +1893,7 @@
   "CmbResort_Cottage_a.png": {
    "w": 264,
    "h": 248,
-   "sha256": "d363a25f95b2c0159a2403831d18c27de8b177ebcd6b90cfe028bf0c491fb119"
+   "sha256": "cacc54fe226527bf5e545b09be7c9ff1aa49ac513f9423211735b86cc05e90b0"
   },
   "CmbResort_Cottage_a_glow.png": {
    "w": 264,
@@ -1903,7 +1903,7 @@
   "CmbResort_Cottage_b.png": {
    "w": 232,
    "h": 332,
-   "sha256": "f63d5c6d048196a6058e23d56c76a050604968f3a29557072210014823db1f66"
+   "sha256": "b59b47965c0cab852c517fcf444f9cbf587ecf42d72c5295d636267816c9925a"
   },
   "CmbResort_Cottage_b_glow.png": {
    "w": 232,
@@ -1913,7 +1913,7 @@
   "CmbResort_Cottage_c.png": {
    "w": 279,
    "h": 262,
-   "sha256": "70cc001ba1d6cc48e45ecf9dd8d1fed0e3e83e1acf020a014d6e381017594b8f"
+   "sha256": "6d75698a9b5ca00cbd8f6440b4b3045ba4955bb8c6024d0bff78174eb93126d8"
   },
   "CmbResort_Cottage_c_glow.png": {
    "w": 279,
@@ -1923,7 +1923,7 @@
   "CmbResort_Cottage_aTurned.png": {
    "w": 264,
    "h": 261,
-   "sha256": "56723a068308f486bac3120019eafdb3a8d5fac8cffab45692fd5c6997d3f623"
+   "sha256": "f46d21b8157a29006665ed3f373bd05f5c9a77bed3b58793dc64ab93b317ce9c"
   },
   "CmbResort_Cottage_aTurned_glow.png": {
    "w": 264,

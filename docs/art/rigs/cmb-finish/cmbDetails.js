@@ -15,6 +15,9 @@
   const frame = (side, e, n) => { const o = DIR[side], r = [-o[1], o[0]]; return (x, y, z) => [e + r[0] * x + o[0] * y, n + r[1] * x + o[1] * y, z]; };
   const lbox = (C, M, x0, x1, y0, y1, z0, z1, mat, o) => { const a = M(x0, y0, 0), b = M(x1, y1, 0); box(C, Math.min(a[0], b[0]), Math.max(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[1], b[1]), z0, z1, mat, o); };
   const roofF = (C, pts) => F(C, pts, 'roofT', { tag: 'roof' });
+  const slopeD = (C, pts) => { const f = roofF(C, pts); f.dormer = true; return f; };
+  /* the shade a dormer leaves on the main roof along one cheek: a strip that narrows up the slope (its tone and colour come with the finish) */
+  const shade = (C, M, zAt, x, s, y0, y1) => { const w = 0.26, q = (dx, y) => M(x + s * dx, y, zAt(y) + 0.02); F(C, [q(0, y0), q(w, y0), q(w * 0.5, y1), q(0, y1)], 'roofT', { tag: 'roof.dormerShade' }); };
   const inv = (g, z, a, b) => { for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (g(m) < z) a = m; else b = m; } return (a + b) / 2; };
 
   /* a dormer on a slope that falls to `side`. d: { side, x (along the wall, to the right as one faces it, from the part's middle), in (its front, metres up the
@@ -26,9 +29,10 @@
     const a = M(-hw, y0, 0), b = M(hw, y0, 0), W = wallX(C, { a: [a[0], a[1]], b: [b[0], b[1]], out: DIR[o], outline: shed ? [[0, zf], [d.w, zf], [d.w, ze], [0, ze]] : [[0, zf], [d.w, zf], [d.w, ze], [hw, zr], [0, ze]], holes, mat: sm, tex: tx, inMat: 'plaster', revMat: 'trimW', t: 0.12, tag: 'house.dormer' });
     for (const h of holes) sash(C, W, h, { lites: d.lites || [2, 2], trim: 'trimW' });
     const ps = d.ps || 0.25, yM = shed ? (() => { let p = y0, q = half; for (let i = 0; i < 40; i++) { const m = (p + q) / 2; if (zAt(m) < ze + ps * (m - y0)) p = m; else q = m; } return p; })() : 0;
-    for (const s of [-1, 1]) { const x = s * hw, top = shed ? [M(x, yM, zAt(yM))] : [M(x, inv(zAt, ze, y0, half), ze)], pts = [M(x, y0, zf + 0.04), top[0], M(x, y0, ze)]; F(C, pts, sm, { tag: 'house.dormerCheek', tex: tx, uv: pts.map(p => [Math.hypot(p[0] - pts[0][0], p[1] - pts[0][1]), p[2]]) }); }
+    for (const s of [-1, 1]) { const x = s * hw, top = shed ? [M(x, yM, zAt(yM))] : [M(x, inv(zAt, ze, y0, half), ze)], pts = [M(x, y0, zf + 0.04), top[0], M(x, y0, ze)]; F(C, pts, sm, { tag: 'house.dormerCheek', tex: TEX.clap, uv: pts.map(p => [Math.hypot(p[0] - pts[0][0], p[1] - pts[0][1]), p[2]]) }).b = tx === TEX.shingle ? 1 : 0;   // boarded, so it stands off a shingled roof
+      shade(C, M, zAt, x, s, y0, shed ? yM : inv(zAt, ze, y0, half)); }
     const ov = 0.14, yf = y0 - 0.16; if (shed) { const zl = ze - 0.05, zm = zAt(yM) + 0.02; roofF(C, [M(-hw - ov, yf, zl), M(hw + ov, yf, zl), M(hw + ov, yM, zm), M(-hw - ov, yM, zm)]); stick(C, M(-hw - ov, yf, zl - 0.06), M(hw + ov, yf, zl - 0.06), 0.13, fm, { tag: 'roof.fascia' }); }
-    else { const zb = ze - 0.05, yb = inv(zAt, zb, y0, half), yr = inv(zAt, zr, y0, half); for (const s of [-1, 1]) { roofF(C, [M(s * (hw + ov), yf, zb), M(s * (hw + ov), yb, zb), M(0, yr, zr + 0.02), M(0, yf, zr + 0.02)]); stick(C, M(s * (hw + ov), yf, zb - 0.03), M(0, yf, zr - 0.02), 0.1, fm, { tag: 'roof.rake' }); } } }
+    else { const zb = ze - 0.05, yb = inv(zAt, zb, y0, half), yr = inv(zAt, zr, y0, half); for (const s of [-1, 1]) { slopeD(C, [M(s * (hw + ov), yf, zb), M(s * (hw + ov), yb, zb), M(0, yr, zr + 0.02), M(0, yf, zr + 0.02)]); stick(C, M(s * (hw + ov), yf, zb - 0.05), M(s * (hw + ov), yb, zb - 0.05), 0.09, fm, { tag: 'roof.fascia' }); stick(C, M(s * (hw + ov), yf, zb - 0.03), M(0, yf, zr - 0.02), 0.13, fm, { tag: 'roof.rake' }); } } }
 
   /* a gable that breaks a long slope, its wall standing on the wall below: { side, x, w, H (its eave), p, tex .. , holes(uc) -> openings already placed } */
   function crossGable(C, P, g) { const o = g.side || 'S', ec = (P.e0 + P.e1) / 2, wall = o === 'S' ? P.n0 : P.n1, sg = o === 'S' ? 1 : -1, half = (P.n1 - P.n0) / 2, R = P.roof, bk = R.bk || 1, zAt = (y) => R.t === 'gambrel' ? P.H + (y <= bk ? R.p * y : R.p * bk + (R.pu || 0.42) * (y - bk)) : P.H + R.p * y;

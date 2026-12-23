@@ -22,15 +22,15 @@
    },
    {
     "path": "cmb-finish/cmbFinish.js",
-    "sha256Lf": "0d6d16362e36bb75bb4c6cf15ea8ae200b75c34df124d045f6521a08995bde94"
+    "sha256Lf": "ecf528cc876e89e8baf1b60be6b8950e948d70f6967b932552f1802653d7c705"
    },
    {
     "path": "cmb-finish/cmbDetails.js",
-    "sha256Lf": "bb13b7cc2598b01861db00fdac89d201389fde8e3d61dadbedc50db713d7aaf2"
+    "sha256Lf": "96301f7e0450d5a004af03c9b9580e11d76f56939927d11db3a93f0f1bfb451d"
    },
    {
     "path": "cmb-marina-kit/cmbMarinaPieces.js",
-    "sha256Lf": "a026cc801c51bd2f67c7f27e49b21e687e1fea80f0210e22ea79158933a38fef"
+    "sha256Lf": "0e8eeb81ec5e02d6f3c17ce29fb8f3fce16cd7ea6cd463c47c7b61357dd23298"
    }
   ],
   "revisions": {
@@ -1404,7 +1404,7 @@
   "CmbMarina_FuelLocker.png": {
    "w": 106,
    "h": 78,
-   "sha256": "c24a0f52a143e2f51c1bd43d6cc3158d2834191cad44ca6d45f15cacca22cd1c"
+   "sha256": "34a4fca6e0dfa8f10dd22e54a6e53a313c68f3d620c3ac8b5146ce85a03899e6"
   },
   "CmbMarina_FuelLocker_glow.png": {
    "w": 106,
@@ -1424,7 +1424,7 @@
   "CmbMarina_Office.png": {
    "w": 466,
    "h": 342,
-   "sha256": "1026c9ccc89b7e72b48be181a02f2f7f559346482634b62fcb463cfa456e2ecd"
+   "sha256": "f884f41a213f046d5c8a7787a7de213a08b8bac1160491ace8a053210058b4a2"
   },
   "CmbMarina_Office_glow.png": {
    "w": 466,
@@ -1434,7 +1434,7 @@
   "CmbMarina_Washrooms.png": {
    "w": 214,
    "h": 219,
-   "sha256": "56d7e80357f6ac15a7a75e753b3903991d914c90d6b9b6c2a8dcc34ace045d5e"
+   "sha256": "d9071c0b51a35b9e78f5be8438ae7160f910f1a8046f010753be26423223b8b1"
   },
   "CmbMarina_Washrooms_glow.png": {
    "w": 214,
@@ -1444,7 +1444,7 @@
   "CmbMarina_BoatShed.png": {
    "w": 798,
    "h": 551,
-   "sha256": "c905f8fc7b504089bab843ef715bcd6c5fa80c793abbb7d5e56d4802347c836b"
+   "sha256": "f423d01be90ea70d4aa716a9b6ff7991bae65af7927558365d0acf289909922b"
   },
   "CmbMarina_BoatShed_glow.png": {
    "w": 798,
