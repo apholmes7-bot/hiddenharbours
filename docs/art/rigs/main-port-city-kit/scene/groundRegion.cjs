@@ -30,7 +30,7 @@ function terrain(X, Y, r) {
   /* where a bank gives way to marsh both are read a few metres off their place, so that they fray into each other */
   if (f || m) { const u = x + (L.soft(x / 6, y / 5, 86) - .5) * 9 + (L.soft(x / 1.9, y / 1.6, 88) - .5) * 3.4 + r * .5, v = y + (L.soft(x / 5, y / 6, 87) - .5) * 9 + (L.soft(x / 1.7, y / 1.8, 90) - .5) * 3.4 + r * .5; fr = L.fall(u, v); n = m && L.marsh(u, v) * (1 - fr); }
   if (f > L.STAND ? onBank(X, Y, d > 0) : d + w0 > 0) {
-    const D = Math.max(0, d + w0), g = P.ground(x + r * 14 / M, y + r * 10 / M); if (f > .35 || (f > 0 && fr > .1)) return put(g[0], g[1], 2.3);
+    const D = Math.max(0, d + w0), g = P.ground(x + r * 14 / M, y + r * 10 / M); if (f > .35 || (fr > .1 && (f > 0 || D > 3))) return put(g[0], g[1], 2.3);
     const wm = (3 + 13 * m) * L.ss(.08, .6, n) * (.75 + .5 * L.soft(x / 6, y / 5, 89)); if (D < wm) return put('marsh', .08 + .9 * D / wm + .2 * (L.soft(x / 3, y / 3, 84) - .5), .37 + .8 * D / wm);
     return D < 1.6 ? put('grass', .1 + .2 * D, .4 + D * .4) : put(g[0], g[1], 1.2 + Math.min(1.1, D * .1)); }
   const south = f > 0 ? Math.max(0, L.sd(x, y - .5) - L.sd(x, y + .5)) : 0, a = P.apron ? P.apron(x, y) : 1, q = Math.max(.01, -(d + w0)) / a, w = 2.8 + 3.6 * L.soft(x / 13, y / 11, 83) + 4.5 * m + f * P.bankAt(x, y) * .766 * south, k = q - w;          // apron: the beach is drawn in to nothing where the waterfront's own picture begins
