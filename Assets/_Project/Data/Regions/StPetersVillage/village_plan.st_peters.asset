@@ -1995,7 +1995,7 @@ MonoBehaviour:
     Wide: 0
   - Key: "C2"
     Bounds: {x: -16.0, y: 18.0, z: 0.0, w: 27.0}
-    Focal: "the swing and seesaw by the school crossing"
+    Focal: "the swing and seesaw on the green"
   - Key: "D2"
     Bounds: {x: 0.0, y: 18.0, z: 16.0, w: 27.0}
     Focal: "the hall porch"

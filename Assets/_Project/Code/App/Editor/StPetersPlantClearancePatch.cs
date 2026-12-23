@@ -28,6 +28,8 @@ namespace HiddenHarbours.App.Editor
         {
             var def = AssetDatabase.LoadAssetAtPath<PlantFieldDefinition>(Path);
             string next = PlantClearance.Encode(Build(def));
+            // Closing the preview scene can unload an unreferenced definition.
+            def = AssetDatabase.LoadAssetAtPath<PlantFieldDefinition>(Path);
             bool changed = next != def.Clearance.Mask;
             if (write && changed)
             {

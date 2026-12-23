@@ -28,7 +28,8 @@ namespace HiddenHarbours.Tests.PlayMode
             var field = UnityEngine.Object.FindAnyObjectByType<PlantField>();
             var pixel = _cam.GetComponents<Behaviour>().FirstOrDefault(b => b.GetType().Name == "PixelPerfectCamera");
             bool pixelOn = pixel != null && pixel.enabled, follow = _follow.enabled;
-            var stations = new[] {
+            bool flats = System.Environment.GetEnvironmentVariable("HH_VILLAGE_FLATS_ONLY") == "1";
+            var stations = flats ? new[] { ("flats", -58, -5) } : new[] {
                 ("square",10,15), ("street",9,34), ("green",-9,23), ("lots",31,17),
                 ("Basil",-24,9), ("wharf",180,6), ("boathouse",-36,41), ("cape",36,43),
                 ("ell",64,34), ("ice-house",157,10), ("bell",206,57), ("cellar",50,14)
@@ -44,6 +45,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     ("night",Season.HighSummer,23f,14), ("snow",Season.HardWinter,13f,5),
                     ("festive",Season.HardWinter,19f,14) })
                 {
+                    if (flats && hour != 12) continue;
                     int day = PlateCalendar.ElapsedDay(GameServices.Config, season, date);
                     yield return PinTheHour((day - 1) * 24 + hour, ClearRunSeconds);
                     Assert.AreEqual(season, GameServices.Clock.Season);

@@ -17,6 +17,9 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var d = StPetersGrassFieldTests.Definition();
             var mask = StPetersPlantClearancePatch.Build(d);
+            // Closing the preview scene can unload the field. Check the persisted asset.
+            d = StPetersGrassFieldTests.Definition();
+            Assert.IsTrue(d != null);
             Assert.AreEqual(PlantClearance.Encode(mask), d.Clearance.Mask, "Refresh the St Peters plant clearance layer");
             Assert.GreaterOrEqual(d.Clearance.Verge,1);
             var host = new GameObject("Plant census");

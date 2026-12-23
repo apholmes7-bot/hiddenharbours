@@ -319,6 +319,8 @@ namespace HiddenHarbours.App.Editor
             }
 
             // Match the island woods' material and seasonal maps. Use pass six species sizes for poles.
+            var fit = KeySceneImport.Json.Parse(File.ReadAllText(HallSquareSheets.Source +
+                "ground-fit.json"), "Tree setbacks").Items.ToDictionary(row => row.Get("id").Text);
             var grove = AcadianTreeCatalog.Scan();
             // Yard habits belong to the next tree pass and their sites stay reserved.
             foreach (var row in plan.Rows("trees").Where(r => !r.Has("habit")))
@@ -329,7 +331,7 @@ namespace HiddenHarbours.App.Editor
                 var mature = def.Stage("mature");
                 treeScale = def.Stage(row.Get("stage").Text).Size / mature.Size;
                 float radius = mature.TrunkRadiusM;
-                var p = HallSquarePlan.At(row);
+                var p = HallSquarePlan.At(fit.TryGetValue(row.Get("id").Text, out var site) ? site : row);
                 Stand(row.Get("id").Text,p,AcadianTreeCatalog.LoadVariant(tree,row.Get("variant").Int("variant")),p.y,
                     new Vector4(-radius,-radius,radius,radius));
             }
