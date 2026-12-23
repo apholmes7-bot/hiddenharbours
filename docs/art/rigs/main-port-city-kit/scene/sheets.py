@@ -3,7 +3,7 @@
 plates: each scene at 1x and at exactly 4x (nearest neighbour). marked: the dusk scene with a ring at every lamp's own pixel.
 scale: the gate's front row at 2x with rulers in metres. check: what a program can tell about the plates.
 harbour: the four harbour scenes at 1x and a detail window of each at exactly 4x. fleet: every size of hull side by side, on one scale.
-port: the joined waterfront, each mini region at 1x, the whole at one sixth, and a window over each join at exactly 4x.
+port: the joined waterfront, each mini region at 1x, the whole at one sixth, and a window over each join at exactly 4x. After build.sh region it takes them from the region's pictures.
 joins: strips drawn across every cut, compared pixel by pixel with the mini regions on both sides.
 windows: every window build.sh has to lay for the region. region: the whole region at one tenth, each mini region at 1x, and a window of four of them at exactly 4x. region-joins: as joins."""
 import json, sys
@@ -40,7 +40,7 @@ elif what in ('port', 'joins'):
     import os, subprocess
     from concurrent.futures import ThreadPoolExecutor
     here = os.path.dirname(os.path.abspath(__file__)); R = json.loads(subprocess.check_output(['node', '-p', "JSON.stringify(require('./plan.cjs').port.regions)"], cwd=here)); M = 32
-    px = lambda b: [round(v * M) for v in b]; pic = lambda n, h: Image.open(f'{src}/port-{n}-{h}.png').convert('RGB')
+    px = lambda b: [round(v * M) for v in b]; pic = lambda n, h: Image.open(next(f for f in (f'{src}/port-{n}-{h}.png', f'{src}/region-{n}-{h}.png') if os.path.exists(f))).convert('RGB')
     def window(h, b, held={}):
         x0, y0, x1, y1 = b; o = Image.new('RGB', (x1 - x0, y1 - y0))
         for n, r in R.items():
