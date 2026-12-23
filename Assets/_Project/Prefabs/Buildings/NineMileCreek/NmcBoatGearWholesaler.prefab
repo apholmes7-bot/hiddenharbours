@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 6203600504877668175}
   - component: {fileID: 201697677304615530}
   - component: {fileID: 7876908541604517087}
+  - component: {fileID: 1712646821179130260}
   m_Layer: 0
   m_Name: Shell
   m_TagString: Untagged
@@ -174,7 +175,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1214
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4085779737075337311, guid: 52a541d144407581cd0a63889cdc9e9a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 79fcd92e441bb9d368a08f1fd584279c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -203,6 +204,34 @@ MonoBehaviour:
   _minOrder: 2
   _maxOrder: 2402
   _pivotYOffset: -2.893
+--- !u!114 &1712646821179130260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 234332550017766033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97d340393dc55924a98099708161a3cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.NmcOutskirtsView
+  Faces:
+  - Surface: {fileID: 201697677304615530}
+    Snow: {fileID: 21300000, guid: 3b0c02b0d4fc8ff1971370f089f08630, type: 3}
+    Trim: {fileID: 21300000, guid: 3c27b74ee52fa38483e1531a51b2422d, type: 3}
+    Glass: {fileID: 0}
+    Sign: {fileID: 0}
+    Chains: {fileID: 0}
+    Bulbs: {fileID: 21300000, guid: f685e973d7bfd239985145a40ec53e62, type: 3}
+    Roof: {fileID: 0}
+    Closed: {fileID: 0}
+    ClosedSnow: {fileID: 0}
+    Water: []
+    RippleSeconds: 0
+    Lamps: []
+  Winter: []
+  Bare: []
 --- !u!1 &954146937048636987
 GameObject:
   m_ObjectHideFlags: 0

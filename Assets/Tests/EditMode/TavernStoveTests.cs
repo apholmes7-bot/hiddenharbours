@@ -23,7 +23,7 @@ namespace HiddenHarbours.Tests.EditMode
     {
         const string ActivityFolder = "Assets/_Project/Data/NPCs/Activities";
         const string StoveActivityPath = ActivityFolder + "/StoveKeeperActivity.asset";
-        const string KeeperSkinPath = "Assets/_Project/Data/Characters/SkinNext/hubert_rig12.asset";
+        const string KeeperSkinPath = "Assets/_Project/Data/Characters/SkinNext/hubert_rig13.asset";
 
         static RoutineDef Hubert() => StPetersRoutines.LoadRoutines().Single(r => r.Id == "routine.hubert_gaudet");
 

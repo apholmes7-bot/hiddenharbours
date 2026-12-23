@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -79,13 +79,13 @@ namespace HiddenHarbours.Tools.Editor
                    path == "Resources/NpcTrawlFleet.asset" || OutsideFleet(path);
         }
 
-        internal static void Verify(string output, string product, BuildReport report)
+        internal static void Verify(string output, string playerDirectory, string product, BuildReport report)
         {
             var files = report.packedAssets.SelectMany(p => p.contents)
                 .Where(a => !string.IsNullOrEmpty(a.sourceAssetPath))
                 .GroupBy(a => a.sourceAssetPath)
                 .ToDictionary(g => g.Key, g => g.Aggregate(0UL, (sum, a) => sum + a.packedSize));
-            string streaming = Path.Combine(output, product + "_Data", "StreamingAssets");
+            string streaming = Path.Combine(playerDirectory, product + "_Data", "StreamingAssets");
             if (Directory.Exists(streaming))
                 foreach (string file in Directory.EnumerateFiles(streaming, "*", SearchOption.AllDirectories))
                     files["Assets/StreamingAssets/" + file.Substring(streaming.Length + 1).Replace('\\', '/')] =

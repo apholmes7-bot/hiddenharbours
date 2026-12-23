@@ -1,0 +1,428 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3521fbd9b2e4e5043aedefdb3e4feb3b, type: 3}
+  m_Name: dougie_macneil_rain
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.CharacterAttireDef
+  Id: attire.dougie_macneil_rain
+  Wearer: {fileID: 11400000, guid: 59d91976287088242ad1bf54e87c63cc, type: 2}
+  Materials:
+  - Name: skin
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279708234
+    - serializedVersion: 2
+      rgba: 4280236387
+    - serializedVersion: 2
+      rgba: 4281094272
+    - serializedVersion: 2
+      rgba: 4282215069
+    - serializedVersion: 2
+      rgba: 4283664057
+    - serializedVersion: 2
+      rgba: 4285637329
+    Offset: 0
+    Gain: 2.4
+    Bias: 2.7
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 2
+    ToneHi: 5
+  - Name: skinD
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279708234
+    - serializedVersion: 2
+      rgba: 4280236387
+    - serializedVersion: 2
+      rgba: 4281094272
+    - serializedVersion: 2
+      rgba: 4282215069
+    - serializedVersion: 2
+      rgba: 4283664057
+    - serializedVersion: 2
+      rgba: 4285637329
+    Offset: -1
+    Gain: 2.4
+    Bias: 2.7
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 2
+    ToneHi: 5
+  - Name: hair
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279969587
+    - serializedVersion: 2
+      rgba: 4280759879
+    - serializedVersion: 2
+      rgba: 4281353822
+    - serializedVersion: 2
+      rgba: 4281683819
+    - serializedVersion: 2
+      rgba: 4282935946
+    Offset: 0
+    Gain: 2.4
+    Bias: 1.8
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 1
+    ToneHi: 4
+  - Name: hairD
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279969587
+    - serializedVersion: 2
+      rgba: 4280759879
+    - serializedVersion: 2
+      rgba: 4281353822
+    - serializedVersion: 2
+      rgba: 4281683819
+    - serializedVersion: 2
+      rgba: 4282935946
+    Offset: -1
+    Gain: 2.4
+    Bias: 1.8
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 1
+    ToneHi: 4
+  - Name: beard
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279969587
+    - serializedVersion: 2
+      rgba: 4280759879
+    - serializedVersion: 2
+      rgba: 4281353822
+    - serializedVersion: 2
+      rgba: 4281683819
+    - serializedVersion: 2
+      rgba: 4282935946
+    Offset: 0
+    Gain: 2.4
+    Bias: 1.8
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 1
+    ToneHi: 4
+  - Name: over
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279788180
+    - serializedVersion: 2
+      rgba: 4280253872
+    - serializedVersion: 2
+      rgba: 4280589775
+    - serializedVersion: 2
+      rgba: 4282036704
+    - serializedVersion: 2
+      rgba: 4285190130
+    Offset: 0
+    Gain: 2.4
+    Bias: 1.8
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 1
+    ToneHi: 4
+  - Name: overD
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279788180
+    - serializedVersion: 2
+      rgba: 4280253872
+    - serializedVersion: 2
+      rgba: 4280589775
+    - serializedVersion: 2
+      rgba: 4282036704
+    - serializedVersion: 2
+      rgba: 4285190130
+    Offset: -1
+    Gain: 2.4
+    Bias: 1.8
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 1
+    ToneHi: 4
+  - Name: overL
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279788180
+    - serializedVersion: 2
+      rgba: 4280253872
+    - serializedVersion: 2
+      rgba: 4280589775
+    - serializedVersion: 2
+      rgba: 4282036704
+    - serializedVersion: 2
+      rgba: 4285190130
+    Offset: 1
+    Gain: 2.4
+    Bias: 1.8
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 1
+    ToneHi: 4
+  - Name: shirt
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279111754
+    - serializedVersion: 2
+      rgba: 4279573116
+    - serializedVersion: 2
+      rgba: 4279968936
+    - serializedVersion: 2
+      rgba: 4280694479
+    - serializedVersion: 2
+      rgba: 4282144738
+    - serializedVersion: 2
+      rgba: 4283792110
+    Offset: 0
+    Gain: 2.4
+    Bias: 2.7
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 2
+    ToneHi: 5
+  - Name: hat
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279788180
+    - serializedVersion: 2
+      rgba: 4280253872
+    - serializedVersion: 2
+      rgba: 4280589775
+    - serializedVersion: 2
+      rgba: 4282036704
+    - serializedVersion: 2
+      rgba: 4285190130
+    Offset: 0
+    Gain: 2.4
+    Bias: 1.8
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 1
+    ToneHi: 4
+  - Name: hatL
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279788180
+    - serializedVersion: 2
+      rgba: 4280253872
+    - serializedVersion: 2
+      rgba: 4280589775
+    - serializedVersion: 2
+      rgba: 4282036704
+    - serializedVersion: 2
+      rgba: 4285190130
+    Offset: 1
+    Gain: 2.4
+    Bias: 1.8
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 1
+    ToneHi: 4
+  - Name: hatD
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279788180
+    - serializedVersion: 2
+      rgba: 4280253872
+    - serializedVersion: 2
+      rgba: 4280589775
+    - serializedVersion: 2
+      rgba: 4282036704
+    - serializedVersion: 2
+      rgba: 4285190130
+    Offset: -1
+    Gain: 2.4
+    Bias: 1.8
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 1
+    ToneHi: 4
+  - Name: apron
+    Colors:
+    - serializedVersion: 2
+      rgba: 4280360476
+    - serializedVersion: 2
+      rgba: 4281412905
+    - serializedVersion: 2
+      rgba: 4282596664
+    - serializedVersion: 2
+      rgba: 4283912266
+    - serializedVersion: 2
+      rgba: 4285359454
+    Offset: 0
+    Gain: 2.4
+    Bias: 1.8
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 1
+    ToneHi: 4
+  - Name: apronD
+    Colors:
+    - serializedVersion: 2
+      rgba: 4280360476
+    - serializedVersion: 2
+      rgba: 4281412905
+    - serializedVersion: 2
+      rgba: 4282596664
+    - serializedVersion: 2
+      rgba: 4283912266
+    - serializedVersion: 2
+      rgba: 4285359454
+    Offset: -1
+    Gain: 2.4
+    Bias: 1.8
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 1
+    ToneHi: 4
+  - Name: boot
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279375119
+    - serializedVersion: 2
+      rgba: 4280165146
+    - serializedVersion: 2
+      rgba: 4281086759
+    - serializedVersion: 2
+      rgba: 4282205751
+    - serializedVersion: 2
+      rgba: 4283522123
+    Offset: 0
+    Gain: 2.4
+    Bias: 1.8
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 1
+    ToneHi: 4
+  - Name: sole
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279046155
+    - serializedVersion: 2
+      rgba: 4279704083
+    - serializedVersion: 2
+      rgba: 4280362268
+    - serializedVersion: 2
+      rgba: 4281086759
+    - serializedVersion: 2
+      rgba: 4282205751
+    Offset: 0
+    Gain: 2.4
+    Bias: 1.8
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 1
+    ToneHi: 4
+  - Name: brass
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279780186
+    - serializedVersion: 2
+      rgba: 4280574077
+    - serializedVersion: 2
+      rgba: 4281566118
+    - serializedVersion: 2
+      rgba: 4282951113
+    - serializedVersion: 2
+      rgba: 4285187299
+    Offset: 1
+    Gain: 2.4
+    Bias: 1.8
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 1
+    ToneHi: 4
+  - Name: ink
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279965714
+    Offset: 0
+    Gain: 1
+    Bias: 0
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 0
+    ToneHi: 0
+  - Name: ink2
+    Colors:
+    - serializedVersion: 2
+      rgba: 4281741348
+    Offset: 0
+    Gain: 1
+    Bias: 0
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 0
+    ToneHi: 0
+  - Name: white
+    Colors:
+    - serializedVersion: 2
+      rgba: 4293061094
+    Offset: 0
+    Gain: 1
+    Bias: 0
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 0
+    ToneHi: 0
+  - Name: lid
+    Colors:
+    - serializedVersion: 2
+      rgba: 4280236387
+    Offset: 0
+    Gain: 1
+    Bias: 0
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 0
+    ToneHi: 0
+  - Name: brow
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279968296
+    Offset: 0
+    Gain: 1
+    Bias: 0
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 0
+    ToneHi: 0
+  - Name: lip
+    Colors:
+    - serializedVersion: 2
+      rgba: 4280236387
+    Offset: 0
+    Gain: 1
+    Bias: 0
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 0
+    ToneHi: 0
+  - Name: mouth
+    Colors:
+    - serializedVersion: 2
+      rgba: 4279708234
+    Offset: 0
+    Gain: 1
+    Bias: 0
+    OrderedDither: 0
+    FixedIndex: -1
+    ToneLo: 0
+    ToneHi: 0
+  Patch: 7V0LnE1V317nzJmZ4z6UXKKEoQuaUL00a+1RylSSVFJRbkmiplxKbxmiSJTcKpfoZTRv+VAqfM7ae6TCiySTXKKki5JuX0VU8621955Z+zlnzpmzp/E61d5+25nnv57/87+syz6Hmd80reIn8hpaYxk9sm05bZvbVyMk0Iawt45eZiIfkX+SLQ5XHKeHHPeRSsT01Is90UOO+0g1xeElsXQVq5rg1FSxkMMtTk3Bqa1y5hDL5tQWnHqkpBIOOduceoJDCFYb7oFj2KUb6i6kOVvz6ZbQSIF+++QgnV7tYhshEzsn/LjyQxVkYjdFBK4ioAoyscPS79FgC16Sp0MFmdh1GeHLd+Y6/JQKMnEmZEXKD1WQib2WHVQRUCXWrGDnUQXHsNfYQewLVos1YGbOeNaaqk2sNVqNWGs+mVh7SF4jyUms2uwc2nvW9cJ3yGmbaZWMrSbyk24ELSbiarw7QYuppher+clNBC0WKppxE7fGbyFosdTGtXzbHu9L0GJlo8YHELRY1Sj9QQQtWK2PXCt6MIhYr93I5+RewX+zQSee8di7dHn9SYKfP5yEoZ3TN9J1w8ZrFlMhMUYVU4yFIWQq9MPmbvzdLbvo4btmCsRJ0IGG9PDz2wdup1U3PCVQWqUrHEgwqWIKFQcSTKqYQsWBjgV78QUN9tHMtfMFyplVPQxt8H9MuzacYzMVEmNUMcVYGEKmQvltz2VyTX87qb1Avl8O0I8a1WAWWjP2C9preBV2rOllAl22sAX7Jj2PWgiZAnHw48oPVZApousquoigqwiogkyJPr1vJld+fTdN5SV5OlSQKaPX+zFZV3k+ne3XlZ9SQaasFvyo8kMVZMruQp5MRUAVZOKsYOdRBcew16+ds5lOa/2hfeplnlGXPX/hvTZCJvZa+HHlhyrIxF6LCLqKgCrIxF5Lv2mte/KSPB0qyMReywjibHP4KRVkYq9lRcoPVZCJvZYdVBFQJdasYOdRZcOyZN0YW8Avy3nOQkyh/V9UYksuWM0ffzPfQrpCS1qk6o0L1/D6z862EFPotJGpbHCjtXz71vkW0hW69siT/FX+Cq1/eImFqEJXnd2fBhbupgNnLbAQj4EcTHndUnkLHTtqikBXdprkiCCQI4I8e5SfPM9ioLAIS1oW0jVfzRCo8oKJtN7ChnQwXyrQqevOpo/VHGcjaf/qHdHrJSsE+vr7XFpnTJqNkCkQBz+u/FAFmSI6V9FFBK4ioAoyJeq4+9uQ8rt58/5QSZ4OFWTK6HMG9+UqzzFtr+PKT6kgU1YLflT5oQoyZXchT6oioAoycVaw806VuiRfvLXpdP5RLmf1msaPivFJC6rrDY78kGmhU6pU0odkNaLMN0uuhG37TaaFkNnztfMcaOtVFzr8UAWZHdkl+oDQrMYWOvfuLvqZDTc1tpiogkxbJQTxuMVEFWTaWYegPg7xONRnM7FL2AlUKXXMrMFPdvnCu+Gs0U/2+sKrdtbiJ5/4ovSIW+Of+8KrcObmJ1/5YmXrI7t9PsGxXnf5GpAfBH9MDb++bsy69rWz5fvCow1r6pfV25NpobZvpOkH0z7JvP7kWwT66QafybQQMg+1P9eBls881+GHKsgccDlzRP+BaI4IqIJMqVLtrDdDKt4rjTaELCaqIFNmrZDMTPmhCjKxS9gJVIkcUzW8eUYVveb6mnT6rw8I1LzV1+bcWAiZWHvTC893+KEKMrH2wg5X6PuWrGpsMVElsteqBpvJLSaqIBNrtzPjEI+r+qJ1CTuBKqWOFXfi8up6w8LDmSvqTRTonHeOmEwLIRNrb1KjtcMPVZCJtb/3/SX6osK5jS0mqpTaaw7xQhYTVZCJtduZhSBeCOortUthnQAVXNe4OyL3mNqpuN+d++FMcpffPL+ZOkHFqczgecHgzGPqBEWmOJUZPJ8YnKUOhExxflP19BCnHlVnKKog01YJQTx1djpUkGlnHYL6OMTjUF+o5Hno6BJ2AlVKHbOfI8v84d1w1ugnr/rDq3bW4icr/VF6ZD9HQv7wKpy5+UmBP1a2PvKy3yc41usyfwOy3m+uLQZri8HzgsEZxuD8ZrAKGTyfGJyZDoRMsV4ZnN8MzmiHHzKlCjwvGJxhDJ6HDPYVg+cTgzPTgZCJXcJOoErkGDwvGJxhTJ0NyMTaxZnC4Mx0IGRi7eL0oersQ5XIXsPzgsEZ5lBBJtZuZ8YhHlf1ResSdgJVSh1TzwumTnpxfjN1uiITaxcnr8MPVZCJtYvzm6onBKqU2msO8UIlz0OnCjCxdjuzEMQLQX2ldgk7gSq4rnF3RO4xeCfJ4P1hCXMm6ZhEyCByC6+1pxPN6H6uiF1r/Uehu2slrZbIR3Ym+cgewZnZYI+D4/SQ4z6yT3D61a6sF3uihxz3kc9snVu1HtziOD3kuI98aeejOE4POe4jO5Iwy3CPyDGV+eW/XsWLGveme3fPFejJFfNMpoWQiRUvOu0zhx+qIBO7MLROLV1FQJXIfqkaJLPzIzncYqIKMrF2mZnyQ5VYXcJOoErkmKqBH+3ET504iDZ6ZLlAt7w83mRaCJlY++DTDzj8UAWZWHu7urV1FQFVInutapDMO75+gFtMVEEm1i4zU36oEqtL2AlUiRxTNWBFkdUqFafmMtIsYK4LCuuQqb31fkDs5YC5Biiscar26E7B2RMwV0Ym7B8HZ4/g7LN1YC1lqlj7BOczOx9Yp1Tt488EpzCAWYZ7RI7BfqSwRhjsDwpnFYX9T2FNOhAysQtidjNhDzj8IvsF+5HCGsmE84bCOUdh/1NYkw4Uq0vYCVSJHIP9SGHdMdgfFM4+Cvufwup1IGRi7WIPZMIecPhF9hr2I4WdlAnnDYWzj8L+p7B3HChWl7ATqBI5BicahXMxrFo4U0rQCF/jZPHOf8LnoZZDX6eztr4vPhk8m0LIP+6YHKq3JcA2sg80RD4yK8VHnhOcBT9+yxXHieS4j/xLcN5Y8DMvVkYkx31mLGd0yyq9Z9mjGAXzcnqGx9oaqMy2VF9C1yyWqq8IpUqHUtne57fSn7O3a4jkuI+8LjhdRrxNFceJrPHr9m2hxaqI5LgVxxk5XBFzQKZTrQ9ZL5SmrKyhV//PMt4qf4sYz7rjJP3Mqk9nduq+TQuQc1LFvty5iE8ekaZvWL1ZQ7aPtEr1kdYWhyqO00OO+8gFqaYnU3GcHj7SLtWMzIojIzuJZIrxf7avoVeqNJ7e7pN1vL1+Hn91zU90xhfbxWrqkIqZEzL/QC39vA1vZc54bJuG2j5yWao5zorHM0i2sKz6rKp+Vv159M6VctZ/61RTH528lFtqS3+prFd5/a3VgWmRY0O3VdPH37iYzxnyQQQTx5psLOI9P5hI12zZHcHEMcwlVvRmPy/k65+qrW8qelegycY+/k2PQ/zVCwojxlptXcCn5NTRG9d5P4KJY5g1MnEMc4kVXSAKuVAVD6MjU0RgEIGqCDgmMmOQNYWsHWMYHZk4hrnEii5mjMGMMTVjOCZmmsIqYLAKHGOYNTJxDHOJFf2XyTNp5dnJ7JQ3dwr05IjxtF/lr+ng3XsioiNTIA5+XPmhCjJxJeMqRxWMjpqrmo2lDzTeT/+d8pE8kXsdpJV2DLcRMlFT+HHlhyoR0R2ZiQhcRUAVZOJ+kH4bOk/lJXk6VJCJa75o1Ea+2L+Lj1u4K2JMRmdjj9qayMQxjI5MHMNcYkXH/SA7qOJhdGTi+hQRqIqAY3I2IWsKWTvGMDoycQxziRUdVx2uLIyOY7iWhvdKp11nP0w7N/9UoDXfT6HTlgVthExcS8KPKz9UQSauJRGBqwiogkycd+l3bHNHXpKnQwWZOLcyQuDF+Q4/pYJMnAdZkfJDFWRir2UHVQRUiTUr2HlUwTHsNXYQ+4LVYg2YGcar3e9LmnXPp3TqJTsiTlM8k5G5/Md8eu+3tdnDjXZG+CHz1NObsY9nrKYd79ke4YdMjId+5r/Gv1WNdb438pzH6MgU8TjkyWMwHZmhX0R0R7yIijhUpMNTjUOXOHRJV9WiHzIxM/RDJsZDvzd/a6Iv7XNSaNjN9rsEHd4lOKIjk714pd775p/4h4e2RPghEzNDP2RiPPRrvLayvuJYTb1Llv3+jMO7Lkd0ZA5nh/nCFr31bL4pwg+ZmBn6IRPjoZ+8LviovT5x7zta+DsyjI5MEY9CnjQG05EZ+kVEd8SLqIhBRQzepVPoEoMuMZh3Bp1n0HlHZuiHTIyHfmKFMFghDD71MFh1DFYdg33EYCUzWMmOzNAPmRjP6Tff/6P4THbMyNDk/V3tXrobJK8eLzyk9e9W2RUSCgZoxomqrhhpCKHRQx7u4wotOr+1Ie9uK9u4QvLa3jHXuPOlWdwNEgoaaMaJRNbmXiipIU5U7fq2mryXXPoKdYPkddvkXG1xo3tdIaFggGacaN2wUXJWyKDpH7tCix5tY8j7wMVJzA2S11ntRhlX7/2OukFCQQPNOJHIWs7K6JIa4kJpJEt8OWluG03eV0/9nbpB8ir4fZT2j+zXXCGhYIBmnCj47EPmzGz9vyrMDXpkcBtD3n1eSHWF5HXG66OM+9ttpm6QUNBAM04ksjZnpqSGuNABkkMCZLp9v2rfw8ybkLS5bTV5P1z9MeoGyWtNm1ztzinPu0JCwQDNOFHNObnmjD3YoK8rZKsYoBkHsrM2oIY4kN0lA3oWBxJZmzNWUkOcSD/SSpP3gcyxzA2S132F92ktrxntCgkFAzTjRMu+/Kc5K29rF7hCqw6da8h7VpN7XCF5LV480jjYrq8rJBQ00IwTiazNWSmpIU4kr657c40nuyZRt6jukVyjybhRIZdo9K41I7UFb/RmLhG5c32u9nn+mbxMVO4Ix3bmaq1GV+GxUcfz2mryvnn8WuoGyat7/VytbpeXXCGhYIBmnEgomCvZUokfdchta8i76vDZrpC8nn8216i3q78rJBQ00IwTyQ7JOSypIS5k/azBC1f00iY+WsQevngkd4MOnnlH+sRHczW3SKgYoOkO6W6RiJ4nohtukV2t7hZte7iXdvu6IvbAeWe7Qhd+k5F++7pczS0SKgZoukO6WySi54nohltkV6u7Q6eR78Qa9b/US9v8UxH797gpITdoT1Fq+uafcjW3SKgYoOkO6W7RnqLxeSK64RbZ1epu0eFKvbQdFxUx2v057gZNejSQ3r1nrjYzb4orJFQM0IwTnfOfnkbLH37XVyxa5QrVbz8uL7hhlDH/0nWukFDRQDNOtKh3L+27eUWs+cu9qBt0cu+L07+bl6u5RULFAE13SHeLRPQ8Ed1wi+xqdXcohWQT6+cTvGeT92xK5GfT237v2eQ9m7xn09/v2TSYDE4iZMJ1/bT9NxxkT5AuITcopU/D9AVFuVqftTde5Abde3U/Y163g2zE8BkhV6h9P2Nf5kF90+8B7galdZibt2hjrtF0aRNX6J1W/bTCjIN6/4wGrtAdwb5ajaxv2Vv727lCDfJPTt/9Rq729qcZrtCco32Moed9y6Z16OIKieiGiK6X5BInapA/PU9EN4pziReJ6JqIrpfkEhfaRIIBb416azSR12hvsUazff2TrX8Jmzx6PMv8aIQRP0oiy1JSyaspAXEul1ejt/m91+ckjTJaVjm92dev/c7Li64kLVMJaTfgfmPgyZtDVW8YwWKjgpGjjHGfVqZ1TimksVHbL+4zllX9LfPwhIdYbPTihLuMjtO3haoMXFUGon1bG1ffeqGx9YU6NDa69OJ2xjOPZxhNWu0OxUa//dre6P5EK6NapzNobHRNThvj8P+0NR54/L2YKEC+Szbz0SC7qEj4aqAUFYl8NMguKhI1alBxVCTmV4PZjorEXGgwM1GRmF8NZjsqEmtGgxUUBQVJUOyYk1OKX8Xny6+GGANWVm42yc+ZG9RlYyNjyqFWxt6n9TLQta+nG08uamFoO18rA13wS3ND3lfu1MtAt/90hpGTf7ZxdPOGMpC8CtKHGocz5rtCogYNKoqKRDwNokdFIn8NKoqKRF806FJUJGZFW7HzKTVHcaLu533C5L3tk06aGySvaRvStbVpl7hCQkEHzTjRJcktzFP7zqepK7ToxQO6vJc27ugKyeuM51oY2VWpKyQUGGjGiUTW5v/LlNQQFwqa3xWSd38eazb1Q3rKshwtNrq1xSLWcul+OmdEWei1YwvZ6MN76SuhstCcCQtZ54KddOT+spC8Vv74DGt/9bAyUDf97qbxIVeaC+NDomc6dDAqEvXpUG1UJHqmQwejIjEPOsxKVDTwhv/Vf53cXr9n+x1loF2HXtB33tBGH5w3pAx0YxNd3/PC6fo11wwqA03I2q/v33GqPrdm3zLQz1/+whdM2qi3eXdgGWg5O8KXD31dv6jFkDLQlq5n6/3pKj2jcFAZaPrQC/WnpmzShzUfUAaS14zVhfoVuwcmNBI9o9DBqEjUx6DaqEj0jEEHoyIxDxRmJSoSa5DBioyKxHphsHqiIrEGGazIqEisawarPAqS393aW/4fI3kl5i1P2rI4FXkPIPm+TNLaX0vcI8hd/kwSTKol7q6pHZNGkP7JQfGJJ567kcg7QN5LCsR4lVdWBxJ2eRbPEp8li5S9xlLEa4r59XtJ0me+dCpwqri3VKRWcX6l3X47zmiz6rtrjc0s9vIsiWop7RyUl7VyF83uWOJXPktBlvz74t63/UHLx6al8gdNToiFdAjP579pMbtaQBzXH7CQCrJ4+fwp8pHfvZhhf10R579n+WtaukasI8+SqJaMOHkVZZFnSJp3jniWOCyJtE88S2zLiTpH5NcFWd1WnmY4Rz2LZ/EsFWFJsb/LoyDrrJ5bwnieJZEtibOGPEs8FkJG/5csvSOerZ7Fs3gWz/I3thQcf0uAXGfe8sqJ4J44S3Fe8vbb+SXAjERaCv6iFuJZollO9Lsyz+JZ/qoW77P9n9WSOGvIs3if7T2LZ/EsniVhLQXH3+J9tv+DloK/qIV4ltIsAZLv6+4bmFyXLE4JkGfEvTjijjVWfPvEbf0MOCEZZoS7a429qDiKZ/EsniXRLGmexbN4Fs/iWTzL39jSqAMJuzyLZ/EsnsWzeJbEtgTIwOQ/cgdJ26DUmWCqXvrDjJKfUE4ES72b0mhFWBKtLs/iWTxLRVsCZE6lilSfH3GalM+SaLV5Wu61nLe0WbP80piRYfPuxhKuG+2uqDoqyhIkmY73DInxjA6SwQnXp0Sz4Lx5OcWyPGNa7tx2Fy2/JZCgtSWSBef/m2kLwngn1vLUvAdpRViczwD3lsTukWf5s1imROzF8lkSra6KfR+SaHV58x7b4nz+/hHLH8snUc/ofNNSf+2chLKMOn8YrQjLjjE9K8SSaP35q1q8ef9zWSpqvhKtLq8/0SzLTMvSm+rRv5ZlpWfxLJ7luFkSbb97lr+fRf4uxfridYe/f7L8PSE9/JnBLJM3NXt8OiGjNctrdIcTawn65M/7nzNrazP1U8OSdyItAVL6H9m/ADnZvtUfv/m3HMsWd9B+TbNf68LvH7BsBT5COp3/r7DelMcSJOstrTysqTyWICn0BcwKpCZv0DyMXx6LUzMof3WOtGo9bxubp3yOl8Xq84HhPzbFHpbHYvXkrh4rwuotj0X2hJDP9fvD5rY8Fiuvz/UjYTHLY8H5bzjxkTB+eSwBoVna7yNK8faBGI1Yv8fF4u2DxN4HOeZvkfel1Q2rsTyWIPlYaF3SeXZYPuWxBMnXQqugzmlhMctjCZIjQmt69hNhMctjEU9Y8bh9MGd12Fotj2U9SQt4vT8xve8hel/dH//vsDsed7b93jgQdgUjLG6v6AJJ4k8ZV0pcpvLwU8rgWKbkZBtFp7v0dXcFg0niirTHbF2yeaNbkn2pL5Q9ADGCSWVcETmWq7Ljfv0/
+  Palette: {fileID: 4900000, guid: e3d18fe6f729a604d8cb9152e94416e0, type: 3}
+  PaletteRow: 1725
+  PaletteWidth: 6
+  PersonRow: 1725

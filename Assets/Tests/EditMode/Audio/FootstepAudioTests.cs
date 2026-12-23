@@ -24,6 +24,29 @@ namespace HiddenHarbours.Tests.Audio
 
         // ---- where a foot lands -------------------------------------------------------------------
 
+        [TestCase(0, true)]
+        [TestCase(3, true)]
+        [TestCase(5, false)]
+        [TestCase(8, false)]
+        public void SkipLandsTwiceOnEachFoot(int frame, bool expected)
+        {
+            Assert.IsTrue(FootPlants.PlantCrossed("skip", frame - 1, frame, 10, out bool left));
+            Assert.AreEqual(expected, left);
+        }
+
+        [TestCase("hungryWalk", true)]
+        [TestCase("wornWalk", true)]
+        [TestCase("schoolWalk", true)]
+        [TestCase("displayCarryWalk", true)]
+        [TestCase("crewCarryWalk", true)]
+        [TestCase("crewCarryBack", true)]
+        [TestCase("skip", true)]
+        [TestCase("chaseRun", true)]
+        [TestCase("chaseFlee", true)]
+        [TestCase("carryBucketWalk", true)]
+        [TestCase("carryParcelWalk", true)]
+        [TestCase("carryCrateWalk", true)]
+        [TestCase("twoHandWalk", true)]
         [TestCase("walk", true)]
         [TestCase("run", true)]
         [TestCase("walk_buckets", true)]
@@ -51,10 +74,11 @@ namespace HiddenHarbours.Tests.Audio
 
         /// <summary>The rule above is read off the rigs: every rig 12 character's walk and run lands the left
         /// foot on frame 0 and the right on frame n/2 (a foot lands where its contact turns on).</summary>
-        [Test]
-        public void Rig12Contacts_LandWhereThePlantFramesSay()
+        [TestCase(Rig12)]
+        [TestCase("docs/art/rigs/character/rig13/gameplay")]
+        public void RigContacts_LandWhereThePlantFramesSay(string kit)
         {
-            string dir = Path.Combine(ProjectRoot, Rig12);
+            string dir = Path.Combine(ProjectRoot, kit);
             Assert.IsTrue(Directory.Exists(dir), dir);
             string[] files = Directory.GetFiles(dir, "*.gameplay.json");
             Assert.IsNotEmpty(files);

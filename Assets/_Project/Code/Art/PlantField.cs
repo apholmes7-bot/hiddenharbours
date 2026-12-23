@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 
 namespace HiddenHarbours.Art
 {
-    public sealed class PlantField : MonoBehaviour
+    public sealed partial class PlantField : MonoBehaviour
     {
         public PlantFieldDefinition Definition;
         public MonoBehaviour GroundSource;
@@ -119,6 +119,12 @@ namespace HiddenHarbours.Art
             public int Stage, Variant, Tide, Order;
             public int Tone; // 0 = as drawn; n = the clump law's tone step n - 1
             public PlantSpeciesDef Def;
+            public int Col, Row, DrawId;
+            public PlantGroupDef Group;
+            // Both vertex passes square the normalised height to bend from a fixed foot.
+            public float Bend => Group == null ? 1 : Mathf.Sqrt(Group.WindScale);
+            public int Sheet => Group == null ? Def.Code : DrawId;
+            public PlantSheetPage[] Pages => Group == null ? Def.Pages : Group.Pages;
             public PlantCell Cell;
             public bool CastsSun;
         }
@@ -177,6 +183,8 @@ namespace HiddenHarbours.Art
                 foreach (var cell in sp.Cells)
                     _cells.Add((sp.Code, cell.Stage, cell.Season, cell.Variant, cell.Tide), cell);
             }
+            _zones = Definition?.Clearance?.Decode(Width * Height);
+            RegisterGroups();
             _sites.Clear(); _plane = new byte[Width * Height];
             ReadCalendar(); MissingCells = 0; DormantCells = 0;
             // The clump law acts here, where the scatter is derived, and nowhere else: it scales a cell's
@@ -194,6 +202,13 @@ namespace HiddenHarbours.Art
                 if (g.Recipe >= Recipes.Length || Recipes[g.Recipe] == null) throw new InvalidOperationException("Unknown biome recipe");
                 var recipe = Recipes[g.Recipe];
                 var row = recipe.ForMaterial(g.Material);
+                var meadow = Definition?.Meadow;
+                if (meadow != null && IsMeadow(px,py,g,meadow))
+                {
+                    var zone = Zone(x,y);
+                    if ((zone & PlantZone.Wood) != 0) row = meadow.Shade ?? row;
+                    else if ((zone & PlantZone.Edge) != 0) row = meadow.Bank ?? row;
+                }
                 double clump = clumped && row != null ? PlantClumpLaw.Field(px, py, Seed, Clump) : 0;
                 byte code = PlantFieldScatter.Choose(row, g.Elevation,
                     CellSize * CellSize * GroundMetresPerY, x, y, Seed, recipe.YoungChance,
@@ -204,11 +219,14 @@ namespace HiddenHarbours.Art
                 _plane[y * Width + x] = code; if (code == 0) continue;
                 var def = _codes[PlantFieldScatter.Species(code)];
                 if (def == null) throw new InvalidOperationException("Unbound plant code");
-                var s = new Site { X = px, Y = py, Z = g.Elevation, Def = def,
+                var s = new Site { Col = x, Row = y, X = px, Y = py, Z = g.Elevation, Def = def,
                     Stage = PlantFieldScatter.Stage(code), Variant = PlantFieldScatter.Variant(x, y, Seed),
                     Tone = _toned ? PlantClumpLaw.ToneFor(clump, px, py, x, y, Seed, Clump) + 1 : 0 };
-                RefreshSite(s); _sites.Add(s);
+                _sites.Add(s);
             }
+            ComposePatches();
+            GrowMeadow();
+            foreach (var s in _sites) RefreshSite(s);
             if (Definition != null)
             {
                 var ids = new HashSet<string>();
@@ -224,6 +242,7 @@ namespace HiddenHarbours.Art
                     RefreshSite(site); _sites.Add(site);
                 }
             }
+            ClearSightLines();
             if (createMeshes) BuildChunks(); else ClearChunks();
             if (createMeshes && SunShadowStrength > 0) BuildShadows();
             _nextTick = Time.unscaledTime + SlowTickSeconds;
@@ -279,10 +298,14 @@ namespace HiddenHarbours.Art
                 season = PlantYear.FieldSeason(season, _seasonAge, PlantFieldScatter.Hash(
                     Mathf.RoundToInt(s.X * TreeSeasonClock.PlacementPixelsPerMetre),
                     Mathf.RoundToInt(s.Y * TreeSeasonClock.PlacementPixelsPerMetre), _yearSeed, s.Def.Code));
-            _cells.TryGetValue((s.Def.Code, s.Stage, season, s.Variant, tide), out var cell);
+            _cells.TryGetValue((s.Sheet, s.Stage, season, s.Variant, s.Group == null ? tide : 0), out var cell);
             bool under = s.Def.TideLadder.Length != 0 && ShorePlantTideMath.IsSubmerged(over, cell != null ? cell.HeightM : s.Def.StandingHeightM);
             // Under every hull if it lies flat; under a hull it stands behind (PlantHullSorting).
-            bool flat = PlantHullSorting.LiesFlat(s.Def, GroundCoverMaxHeightM, LyingHabitats);
+            // A mown-height strip has a much shorter silhouette than its parent species.
+            // Share the ground-cover order only for the low strip and rim art.
+            bool flat = s.Group != null && s.Group.Role != PlantRole.Patch
+                ? cell != null && cell.HeightM <= GroundCoverMaxHeightM
+                : PlantHullSorting.LiesFlat(s.Def, GroundCoverMaxHeightM, LyingHabitats);
             bool behind = !under && !flat &&
                 PlantHullSorting.BehindAHull(new Vector2(s.X, s.Y), HullPresences.Active, HullPictureRiseM);
             int order = PlantHullSorting.OrderFor(s.Y, under, SubmergedOrder, flat, behind);
@@ -290,8 +313,10 @@ namespace HiddenHarbours.Art
             s.CastsSun = CanCastSun(cell, over);
             s.Cell = cell; s.Tide = tide; s.Order = order; return changed;
         }
+        int ChunkColumn(Site s) => Mathf.FloorToInt(s.X /
+            (s.Group != null && s.Group.Role != PlantRole.Patch ? Definition.Meadow.DrawWidth : ChunkWidth));
         (int, int, int, int) Key(Site s) =>
-            (Mathf.FloorToInt(s.X / ChunkWidth), s.Order, s.Def.Code, s.Cell != null ? s.Cell.Page : -1);
+            (ChunkColumn(s), s.Order, s.Sheet, s.Cell != null ? s.Cell.Page : -1);
         void BuildChunks(HashSet<(int, int, int, int)> dirty = null)
         {
             if (dirty == null) ClearChunks();
@@ -314,7 +339,7 @@ namespace HiddenHarbours.Art
             // Growth under the hulls shares ONE order, so within its chunk it is drawn far rows first and
             // the nearer row covers the one behind it, as the band's Y-sort would have.
             if (sites[0].Order == SortingBands.UnderHulls) sites.Sort((a, b) => b.Y.CompareTo(a.Y));
-            var first = sites[0]; var page = first.Def.Pages[first.Cell.Page];
+            var first = sites[0]; var page = first.Pages[first.Cell.Page];
             if (Material == null || page.Albedo == null || page.Normal == null || page.Light == null || page.Detail == null)
                 throw new InvalidOperationException("Plant bake maps are incomplete");
             var verts = new List<Vector3>(); var uv = new List<Vector2>();
@@ -330,7 +355,7 @@ namespace HiddenHarbours.Art
                     verts.Add(new Vector3(s.X + (cx - c.Pivot.x) / 32, rootY + (cy - c.Pivot.y) / 32, 0));
                     uv.Add(new Vector2((c.Rect.x + cx) / page.Albedo.width, (c.Rect.y + cy) / page.Albedo.height));
                     // w: the foot-bend flag in the unit, the tone step in twos above it (HiddenHarboursPlant.shader).
-                    roots.Add(new Vector4(s.X, rootY, Mathf.Max(0, (cy - c.Pivot.y) / Math.Max(1, c.Rect.height - c.Pivot.y)), (s.Def.Family == "shrub" ? 0 : 1) + 2 * s.Tone));
+                    roots.Add(new Vector4(s.X, rootY, s.Bend * Mathf.Max(0, (cy - c.Pivot.y) / Math.Max(1, c.Rect.height - c.Pivot.y)), (s.Def.Family == "shrub" ? 0 : 1) + 2 * s.Tone));
                 }
                 for (int row = 0; row < strips; row++)
                 {
@@ -406,7 +431,8 @@ namespace HiddenHarbours.Art
         void ApplyUnderWater((int, int, int, int) key, MeshRenderer mr)
         {
             if (mr == null) return;
-            var species = key.Item3 > 0 && key.Item3 < _codes.Length ? _codes[key.Item3] : null;
+            var species = key.Item3 > 0 && key.Item3 < _codes.Length ? _codes[key.Item3] :
+                key.Item3 >= _codes.Length ? Definition.Groups[key.Item3 - _codes.Length].Main : null;
             bool tidal = species != null && species.TideLadder != null && species.TideLadder.Length > 0;
             bool under = JoinsUnderWater(key.Item2, SubmergedOrder, tidal, UnderWater, _propsOn);
             uint mask = ShorePlantTideMath.UnderWaterMask(mr.renderingLayerMask, under, true);
@@ -429,7 +455,7 @@ namespace HiddenHarbours.Art
         }
 
         (int, int, int) ShadowKey(Site site) =>
-            (Mathf.FloorToInt(site.X / ChunkWidth), site.Def.Code, site.Cell != null ? site.Cell.Page : -1);
+            (ChunkColumn(site), site.Sheet, site.Cell != null ? site.Cell.Page : -1);
 
         void BuildShadows()
         {
@@ -452,7 +478,7 @@ namespace HiddenHarbours.Art
         ShadowChunk ShadowGroup((int, int, int) key, Site site)
         {
             if (_shadowChunks.TryGetValue(key, out var found)) return found;
-            var page = site.Def.Pages[site.Cell.Page];
+            var page = site.Pages[site.Cell.Page];
             var go = new GameObject("PlantSunShadowChunk") { hideFlags = HideFlags.DontSave };
             go.transform.SetParent(_shadowRoot.transform, false);
             var mesh = new Mesh { name = "PlantSunShadowChunk", hideFlags = HideFlags.DontSave };
@@ -477,7 +503,7 @@ namespace HiddenHarbours.Art
             foreach (var site in chunk.Sites)
             {
                 if (!site.CastsSun) continue;
-                var cell = site.Cell; var page = site.Def.Pages[cell.Page]; int first = chunk.Vertices.Count;
+                var cell = site.Cell; var page = site.Pages[cell.Page]; int first = chunk.Vertices.Count;
                 float rootY = site.Y + site.Z * HeightProjection;
                 var rect = new Vector4(cell.Rect.x / page.Albedo.width, cell.Rect.y / page.Albedo.height,
                     cell.Rect.width / page.Albedo.width, cell.Rect.height / page.Albedo.height);
@@ -487,7 +513,7 @@ namespace HiddenHarbours.Art
                     float height = (cy - cell.Pivot.y) / PlantPixelsPerMetre;
                     chunk.Vertices.Add(new Vector3(site.X + (cx - cell.Pivot.x) / PlantPixelsPerMetre, rootY + height, 0));
                     chunk.Uv.Add(new Vector2((cell.Rect.x + cx) / page.Albedo.width, (cell.Rect.y + cy) / page.Albedo.height));
-                    chunk.Roots.Add(new Vector4(site.X, rootY, Mathf.Max(0, (cy - cell.Pivot.y) / Math.Max(1, cell.Rect.height - cell.Pivot.y)), site.Def.Family == "shrub" ? 0 : 1));
+                    chunk.Roots.Add(new Vector4(site.X, rootY, site.Bend * Mathf.Max(0, (cy - cell.Pivot.y) / Math.Max(1, cell.Rect.height - cell.Pivot.y)), site.Def.Family == "shrub" ? 0 : 1));
                     chunk.Cells.Add(rect); tallest = Mathf.Max(tallest, Mathf.Abs(height));
                 }
                 chunk.Triangles.Add(first); chunk.Triangles.Add(first + 2); chunk.Triangles.Add(first + 1);

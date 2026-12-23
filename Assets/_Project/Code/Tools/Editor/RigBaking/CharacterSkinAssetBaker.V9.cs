@@ -147,10 +147,25 @@ namespace HiddenHarbours.Tools.RigBaking
             var (rigBones, faceGroups, skin, mats, bind, thresholds, built) = BindV9(host, preset, progress);
 
             string[] clipNames = CharacterSkinExtractor.ClipNames9(host);
+            if (kit == CharacterRigKit.Rig13 && CharacterSkinExtractor.HoldsClipAddOns(host))
+            {
+                bool villager = CharacterOutfits.Has(kit, preset);
+                var keep = villager ? new HashSet<string>(TavernStatesFor(host, preset)) : new HashSet<string>();
+                var tavern = new HashSet<string>(host.EvaluateString($"{g}.TAVERN.clips.join(',')").Split(','));
+                bool child = host.EvaluateBool($"{g}.BUILDS['{preset}'].age==='child'");
+                var stows = villager || child ? RoutineStows(preset) : null;
+                clipNames = Array.FindAll(clipNames, name =>
+                    (!tavern.Contains(name) || keep.Contains(name)) &&
+                    (stows == null || !name.StartsWith("carryStow_", StringComparison.Ordinal) || stows.Contains(name)) &&
+                    (!child || (!name.Contains("ladder", StringComparison.OrdinalIgnoreCase) &&
+                                !name.Contains("bucket", StringComparison.OrdinalIgnoreCase))));
+            }
             var packed = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var addOn in kit.ClipAddOns)
-                if (addOn == CharacterClipAddOn.Keyed10 || addOn == CharacterClipAddOn.Keyed12)
-                    packed.UnionWith(host.EvaluateString(addOn.TakenClipsJs + ".join(',')").Split(','));
+            if (CharacterSkinExtractor.HoldsClipAddOns(host))
+                foreach (var addOn in kit.ClipAddOns)
+                    if (addOn == CharacterClipAddOn.Keyed10 || addOn == CharacterClipAddOn.Keyed12 ||
+                        addOn == CharacterClipAddOn.Keyed13)
+                        packed.UnionWith(host.EvaluateString(addOn.TakenClipsJs + ".join(',')").Split(','));
             var clips = new List<CharacterSkinDef.SkinClip>(clipNames.Length);
             var keys = new Dictionary<string, string>(StringComparer.Ordinal);
             int totalFrames = 0, faceClips = 0, toolClips = 0;
@@ -166,6 +181,16 @@ namespace HiddenHarbours.Tools.RigBaking
                         "finds a clip by its key, so one of them could never be played.");
                 keys.Add(state, clipNames[i]);
                 CharacterSkinDef.SkinClip sc = ToClip(rc, state, rigBones.Length, ref worstStepDeg, ref worstStepAt);
+                if (kit == CharacterRigKit.Rig13 && FootPlants.IsStepClip(state))
+                {
+                    // Each body has its own stride. In particular the keyed carry's
+                    // fixed travel is for a different build: ask its evaluated pins.
+                    double speed = host.EvaluateNumber(
+                        $"(function(C){{var s=C.evalClip('{clipNames[i]}',0,C.buildOf('{preset}')),p=C.pinsOf(s);" +
+                        "return (p.travel&&p.travel.speed_mps)||(p.life&&p.life.speed_mps)||(s.I.meta&&s.I.meta.speed)||0;" +
+                        $"}})({g})");
+                    sc.StepMetres = Mathf.Abs((float)speed) * sc.FrameCount / (2f * sc.FramesPerSecond);
+                }
                 if (packed.Contains(clipNames[i])) sc.PackKeys();
                 sc.Face = rc.Face ?? Array.Empty<byte>();
                 sc.Tool = rc.Tool ?? Array.Empty<CharacterSkinDef.ToolKey>();

@@ -15,8 +15,9 @@ MonoBehaviour:
   Id: keyscene.rpt_road_in
   DisplayName: the road in
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48431 bytes, sha256 7488e6b52cdd9c2e8aaa698d6b2901e00b4c7dfd88c96b6ec769e9757d1eca91, scene keyscene.rpt_road_in
-  Placed: 0
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48431 bytes, sha256 7488e6b52cdd9c2e8aaa698d6b2901e00b4c7dfd88c96b6ec769e9757d1eca91,
+    scene keyscene.rpt_road_in
+  Placed: 1
   Pieces:
   - Id: structure.rpt_strand_house
     Kind: building
@@ -45,7 +46,9 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[12,8,7.5]'
     - Key: rpt.note
-      Value: 'a storey-and-a-half Cape, white shingles, a glassed porch to the south; a residence: kitchen and bathroom (kitchen window by the back door, a small bathroom window, a plumbing vent through the roof)'
+      Value: 'a storey-and-a-half Cape, white shingles, a glassed porch to the south;
+        a residence: kitchen and bathroom (kitchen window by the back door, a small
+        bathroom window, a plumbing vent through the roof)'
     - Key: rpt.group
       Value: D
     - Key: rpt.groundZ
@@ -167,7 +170,8 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[9,7,5.1]'
     - Key: rpt.note
-      Value: 'a small bungalow with a deck over the cove; a residence: kitchen and bathroom'
+      Value: 'a small bungalow with a deck over the cove; a residence: kitchen and
+        bathroom'
     - Key: rpt.group
       Value: D
     - Key: rpt.groundZ
@@ -259,7 +263,9 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[7,10,7.5]'
     - Key: rpt.note
-      Value: 'a storey-and-a-half house, grey shingles, its gable end to the south (the lot is 7 wide and 10 deep): the door there, the kitchen''s back door to the brook''s wood (west); a residence: kitchen and bathroom'
+      Value: 'a storey-and-a-half house, grey shingles, its gable end to the south
+        (the lot is 7 wide and 10 deep): the door there, the kitchen''s back door
+        to the brook''s wood (west); a residence: kitchen and bathroom'
     - Key: rpt.group
       Value: D
     - Key: rpt.groundZ
@@ -319,7 +325,7 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.reference
-      Value: 'the yard kit''s vegetable rows'
+      Value: the yard kit's vegetable rows
     - Key: rpt.group
       Value: ref
     - Key: rpt.groundZ
@@ -351,7 +357,8 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[8,6,6]'
     - Key: rpt.note
-      Value: 'a fisherman''s cottage, shingled, its back to the road, its window over the marsh; a residence: kitchen and bathroom'
+      Value: 'a fisherman''s cottage, shingled, its back to the road, its window
+        over the marsh; a residence: kitchen and bathroom'
     - Key: rpt.group
       Value: D
     - Key: rpt.groundZ
@@ -443,7 +450,10 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[7,8,8.5]'
     - Key: rpt.note
-      Value: 'two storeys, pale yellow clapboard, its gable end to the south (the lot is 7 wide and 8 deep), the door there, facing the yard: the old buyer''s house at the slip''s head, the crew''s bunkhouse once the wharf works (the package''s stage 2); a residence: kitchen and bathroom'
+      Value: 'two storeys, pale yellow clapboard, its gable end to the south (the
+        lot is 7 wide and 8 deep), the door there, facing the yard: the old buyer''s
+        house at the slip''s head, the crew''s bunkhouse once the wharf works (the
+        package''s stage 2); a residence: kitchen and bathroom'
     - Key: rpt.group
       Value: D
     - Key: rpt.groundZ
@@ -834,4 +844,30 @@ MonoBehaviour:
       Value: 4.526
   Lights: []
   RetiredIds: []
-  PlacementIds: []
+  PlacementIds:
+  - structure.rpt_strand_house
+  - prop.rpt_strand_house_mailbox
+  - prop.rpt_strand_house_fence
+  - prop.rpt_strand_house_clothesline
+  - structure.rpt_cove_house
+  - prop.rpt_cove_house_mailbox
+  - prop.rpt_cove_house_wood
+  - structure.rpt_brook_house
+  - prop.rpt_brook_house_mailbox
+  - prop.rpt_brook_house_garden
+  - structure.rpt_marsh_cottage
+  - prop.rpt_marsh_cottage_mailbox
+  - prop.rpt_marsh_cottage_clothesline
+  - structure.rpt_wharf_house
+  - prop.rpt_yard_seed_1
+  - prop.rpt_yard_wood_1
+  - prop.rpt_yard_skiff_1
+  - prop.rpt_yard_wood_2
+  - prop.rpt_yard_poles_1
+  - prop.rpt_yard_wood_3
+  - prop.rpt_yard_shingles_1
+  - prop.rpt_yard_wood_4
+  - prop.rpt_yard_left_1
+  - prop.rpt_yard_path_1
+  - prop.rpt_yard_path_2
+  - prop.rpt_yard_path_3

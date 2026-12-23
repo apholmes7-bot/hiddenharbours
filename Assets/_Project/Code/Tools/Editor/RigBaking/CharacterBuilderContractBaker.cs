@@ -10,7 +10,7 @@ using UnityEngine;
 namespace HiddenHarbours.Tools.RigBaking
 {
     /// <summary>
-    /// <b>Lifts the character builder's tables from rig 10.3, run in V8</b> (character PR 2b, ADR 0051):
+    /// <b>Lifts the character builder's tables from rig 13, run in V8</b> (character PR 2b, ADR 0051):
     /// the offer (<see cref="CharacterRigContractDef"/>: fields, options, the ten presets, the NPC
     /// presets the builder refuses), the paint (a rule for every material role), the ramps (69 axis
     /// ramps and the fixed ones, <see cref="CharacterRampsDef"/>), the fit the bodies are rigged on
@@ -51,10 +51,11 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <para>Owner, 2026-12-05: Hector's olive drab oilskins are a colour the creator does not offer.
         /// The ramp is the cast's own (<see cref="CharacterOutfits.CastRamps"/>, installed in the host,
         /// never in the rig file), so it is cast-only too.</para>
-        public static readonly (string Field, string Value)[] CastOnly = { ("age", "child"), ("outfit", "drab") };
+        public static readonly (string Field, string Value)[] CastOnly = { ("age", "child"),
+            ("skin", "deep_light"), ("skin", "ebony_light"), ("skin", "deep10"), ("outfit", "drab") };
 
-        /// <summary>The kit the builder is lifted from: rig 10.3, the kit the cast is baked from.</summary>
-        public static CharacterRigKit Kit => CharacterRigKit.Rig10;
+        /// <summary>The kit the builder is lifted from: rig 13, the kit the cast is baked from.</summary>
+        public static CharacterRigKit Kit => CharacterRigKit.Rig13;
 
         // ---------------------------------------------------------------- menu + CLI
 
@@ -95,7 +96,7 @@ namespace HiddenHarbours.Tools.RigBaking
             public LiftJson Json;
         }
 
-        /// <summary>Read the tables off <paramref name="host"/> (rig 10.3 loaded with
+        /// <summary>Read the tables off <paramref name="host"/> (rig 13 loaded with
         /// <see cref="CharacterSkinExtractor.Load9(IRigScriptHost, CharacterRigKit)"/>). Refuses, listing
         /// them, if the rig paints anything the tables cannot say, or its fields are not the recipe's.</summary>
         public static Lift Read(IRigScriptHost host)
@@ -412,6 +413,8 @@ namespace HiddenHarbours.Tools.RigBaking
       if (!same(toneOf(rec.paint[r]), toneOf(t0))) problems.push(r + ': its tone changes with the build (' + toneOf(rec.paint[r]).join(',') + ' against ' + toneOf(t0).join(',') + ')');
     });
     var D = colourFields.filter(function (f) { return deps[r][f]; });
+    // Footwear is derived from the saved clothes. It is never a separate recipe field.
+    if (r==='boot'||r==='bootL'||r==='sole') D=['garment', 'bottom'];
     var rule = { role: r, source: 0, field: '', fixedKey: '', tableFields: [], rows: [], off: t0.off, gain: t0.gain, bias: t0.bias, lo: t0.lo, hi: t0.hi };
     if (D.length === 0) {
       records.forEach(function (rec) { if (!same(rec.paint[r].cols, t0.cols)) problems.push(r + ': its colours change between presets, with no colour field'); });

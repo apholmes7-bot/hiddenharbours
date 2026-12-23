@@ -1,0 +1,47 @@
+{
+ "marina_washrooms": [
+  [ "home:garlandWall", "fir", -1.43, 2.35, "S", { "z": 0.28 } ]
+ ],
+ "strand_house": [
+  [ "home:garlandWall", "fir", -3.6, 3.8, "S", { "z": 0.13 } ],
+  [ "home:festiveTree", "dressed", 1.1, 0.65 ]
+ ],
+ "cove_house": [
+  [ "home:garlandWall", "fir", -2.8, 3.3, "S", { "z": 0.03 } ]
+ ],
+ "brook_house": [
+  [ "home:garlandWall", "fir", -1.25, 4.8, "S", { "z": 0.18 } ],
+  [ "home:festiveTree", "dressed", -1.25, -4.3 ]
+ ],
+ "marsh_cottage": [
+  [ "home:garlandWall", "fir", 1.22, 2.8, "S", { "z": 0.03 } ]
+ ],
+ "wharf_house": [
+  [ "home:garlandWall", "fir", 1.05, 3.8, "S", { "z": 0.23 } ]
+ ],
+ "house_5": [
+  [ "home:garlandWall", "fir", -3.95, 3.8, "S", { "z": 0.18 } ],
+  [ "home:festiveTree", "dressed", 1.6, -3.3 ]
+ ],
+ "north_farmhouse": [
+  [ "home:garlandWall", "fir", -1.25, 5.3, "S", { "z": -0.02 } ],
+  [ "home:festiveTree", "dressed", -0.7, -2 ]
+ ],
+ "cottage_1": [
+  [ "home:garlandWall", "fir", 0, 3.05, "S", { "z": 0.03 } ]
+ ],
+ "cottage_2": [
+  [ "home:garlandWall", "fir", 1.15, 3.25, "S", { "z": 0.08 } ],
+  [ "home:festiveTree", "dressed", 2.55, 2.7 ]
+ ],
+ "cottage_3": [
+  [ "home:garlandWall", "fir", -1.63, 3.05, "S", { "z": 0.08 } ],
+  [ "home:festiveTree", "dressed", 0.1, 0.05 ]
+ ],
+ "cottage_4": [
+  [ "home:garlandWall", "fir", 0, 3.05, "S", { "z": 0.03 } ]
+ ],
+ "beach_canteen": [
+  [ "home:garlandWall", "fir", 0, 1.85, "S", { "z": 0.18 } ]
+ ]
+}

@@ -152,18 +152,23 @@ namespace HiddenHarbours.App.Editor
             var children = new List<long>();
             var material = new EditorKeySceneAssets().SpriteMaterial;
             var buildings = NmcWharfBuildingBakeMenu.Load();
+            var town = NmcTownLayer.Wharf;
+            var replaced = new HashSet<string>(town.pieces.Where(p => p.role == "traps")
+                .SelectMany(p => p.replaces).Concat(town.removed));
+            var moves = town.moved.ToDictionary(p => p.id, p => new Vector2(p.to[0], p.to[1]));
+            var sheds = town.pieces.Where(p => p.role == "building").ToDictionary(p => p.id);
             var ground = NineMileCreekGround.Load();
             // The eleven rows that waited for the fuel stop kit (H9) are placed here too, so a re-run keeps them.
             foreach (KeyScenePiece row in PlacementRows().Concat(FuelStopWharfRows()))
             {
                 // The existing drivable Dually occupies this row; PlaceBuyerTruck reads the same bay.
-                if (row.Id == BuyerTruckRowId) continue;
+                if (row.Id == BuyerTruckRowId || replaced.Contains(row.Id)) continue;
                 if (ground.ElevationAt(row.At) <= NineMileCreekBuilder.SpringHighWater)
                     throw new Refusal(row.Id + ": H6 support is submerged at spring high.");
                 long pieceGo = Allocate(ids, RootName, row.Id + "/go"), pieceTr = Allocate(ids, RootName, row.Id + "/tr");
                 var comps = new List<long> { pieceTr };
                 var parts = new List<(string name, string text)>();
-                Vector2 at = row.At;
+                Vector2 at = moves.TryGetValue(row.Id, out Vector2 moved) ? moved : row.At;
                 string rotation = null;
                 if (row.Kind == "vehicle")
                 {
@@ -237,7 +242,12 @@ namespace HiddenHarbours.App.Editor
                     {
                         var entry = buildings.buildings.Single(b => b.key == row.Id);
                         string spriteName = VillageBuildingKit.SpriteNameFor(entry.key, SetPieceDef.FrameForRigDir(row.Dir));
-                        sprite = SpriteAsset(AssetDatabase.LoadAllAssetsAtPath(NmcWharfBuildingBakeMenu.Folder + "/" + entry.sheet)
+                        if (sheds.TryGetValue(row.Id, out var shed))
+                        {
+                            if (row.Dir != shed.dir || row.Dir != 4) throw new Refusal(row.Id + ": no single-facing art for this heading.");
+                            sprite = SpriteAsset(NmcTownLayer.Load(shed.picture));
+                        }
+                        else sprite = SpriteAsset(AssetDatabase.LoadAllAssetsAtPath(NmcWharfBuildingBakeMenu.Folder + "/" + entry.sheet)
                             .OfType<Sprite>().Single(s => s.name == spriteName));
                         float x = entry.footprintWidthMetres * 0.5f, y = entry.footprintLengthMetres * 0.5f;
                         Vector2[] points = { new Vector2(-x,-y), new Vector2(x,-y), new Vector2(x,y), new Vector2(-x,y) };
@@ -248,7 +258,7 @@ namespace HiddenHarbours.App.Editor
                     else throw new Refusal(row.Id + ": no placement route for " + row.Kit);
                     long renderer = Allocate(ids, RootName, row.Id + "/sprite"), sort = Allocate(ids, RootName, row.Id + "/sort");
                     comps.Add(renderer); comps.Add(sort);
-                    int order = YSortSprite.OrderFor(row.At.y, SortingBands.DecorBase, SortingBands.OrdersPerMetre, SortingBands.DecorFloor, SortingBands.DecorCeiling);
+                    int order = YSortSprite.OrderFor(at.y, SortingBands.DecorBase, SortingBands.OrdersPerMetre, SortingBands.DecorFloor, SortingBands.DecorCeiling);
                     parts.Add((row.Id + "/sprite", SpriteRendererYaml(renderer, pieceGo, material, sprite, order)));
                     parts.Add((row.Id + "/sort", MonoBehaviourYaml(sort, pieceGo,
                         Script("Assets/_Project/Code/Art/YSortSprite.cs", "HiddenHarbours.Art", "HiddenHarbours.Art.YSortSprite"),

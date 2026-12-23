@@ -137,6 +137,28 @@ namespace HiddenHarbours.Tests.PlayMode
         // ------------------------------------------------------------------ every villager
 
         [UnityTest]
+        public IEnumerator Marguerite_WalksOffTheCounterForLunchAndAfterClosing()
+        {
+            yield return LoadTheIsland();
+            yield return AtNoon();
+            var person = Villagers().Single(v => v.name == "MargueriteLeBlanc");
+            var routine = person.GetComponent<VillagerRoutine>();
+            foreach (float scheduled in new[] { 13f, 17.7f })
+            {
+                int next = routine.Pose.BlockIndex + 1;
+                Assert.AreEqual(scheduled, routine.Routine.Entries[next].StartHour);
+                Debug.Log($"[counter] scheduled {scheduled:F3}, leaves {routine.Today.DepartureHours[next]:F3}, " +
+                          $"route {routine.Today.RouteLengthMetres[next]:F2} m");
+                yield return WalkHerOffHerStation(person);
+                if (scheduled == 13f)
+                {
+                    GameServices.Clock.SeekTo((1d + 17d / 24d) * GameServices.Config.SecondsPerDay);
+                    yield return Settle();
+                }
+            }
+        }
+
+        [UnityTest]
         public IEnumerator EveryVillagerAshore_IsTheirMesh_WithMeshCastAndMeshCastAshoreOn()
         {
             yield return LoadTheIsland();
@@ -187,6 +209,7 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (IsoCharacterSprite villager in villagers.Except(atAStationClip)) BringHerOut(villager);
             foreach (IsoCharacterSprite villager in atAStationClip)
             {
+                yield return AtNoon();
                 yield return WalkHerOffHerStation(villager);
                 BringHerOut(villager);
             }

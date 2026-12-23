@@ -133,8 +133,9 @@ namespace HiddenHarbours.App.Editor
             List<long> comps, List<(string name, string text)> parts)
         {
             int frame = SetPieceDef.FrameForRigDir(row.Dir);
-            SpriteRef sprite = SpriteAsset(def.SpriteFor(frame));
-            var walls = WallsOf(def.Colliders, frame, row.Id);
+            string picture = NmcOutskirtsLayer.StationPicture(row.Piece);
+            SpriteRef sprite = SpriteAsset(picture == null ? def.SpriteFor(frame) : NmcOutskirtsLayer.Load(picture));
+            var walls = NmcOutskirtsLayer.StationWalls(picture) ?? WallsOf(def.Colliders, frame, row.Id);
             walls.AddRange(WallsOf(AuthoredWalls(row, def), frame, row.Id));
             long source = allocate("source"), renderer = allocate("sprite"), sort = allocate("sort");
             comps.Add(source); comps.Add(renderer); comps.Add(sort);
@@ -182,7 +183,7 @@ namespace HiddenHarbours.App.Editor
             long ghostGo = allocate("seeThrough/ghostGo"), ghostTr = allocate("seeThrough/ghostTr");
             int frame = SetPieceDef.FrameForRigDir(row.Dir);
             int order = YSortSprite.OrderFor(row.At.y, SortingBands.DecorBase, SortingBands.OrdersPerMetre, SortingBands.DecorFloor, SortingBands.DecorCeiling);
-            string ghostYaml = SpriteRendererYaml(ghost, ghostGo, material, SpriteAsset(def.SpriteFor(frame)), order)
+            string ghostYaml = SpriteRendererYaml(ghost, ghostGo, material, SpriteAsset(NmcOutskirtsLayer.Load(NmcOutskirtsLayer.StationPicture(row.Piece))), order)
                 .Replace("  m_Enabled: 1", "  m_Enabled: 0")
                 .Replace("  m_Color: {r: 1, g: 1, b: 1, a: 1}", "  m_Color: {r: 1, g: 1, b: 1, a: " + F(lot.CanopyGhostAlpha) + "}");
             if (!ghostYaml.Contains("  m_Enabled: 0") || !ghostYaml.Contains("a: " + F(lot.CanopyGhostAlpha) + "}"))

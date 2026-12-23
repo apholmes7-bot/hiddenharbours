@@ -45,7 +45,7 @@
    "words": [
     {
      "id": "words.nmc_community_hall",
-     "text": "",
+     "text": "THE PARISH HALL",
      "cornersPx": [
       [
        189.2,
@@ -86,6 +86,22 @@
        347.5
       ]
      ]
+    }
+   ],
+   "lettered": [
+    {
+     "id": "words.nmc_community_hall",
+     "text": "THE PARISH HALL",
+     "at": [
+      205,
+      458
+     ],
+     "w": 89,
+     "h": 7,
+     "ink": "#16253a",
+     "field": "#7f7c65",
+     "boardPx": 1952,
+     "inkPx": 197
     }
    ],
    "lightsPx": [

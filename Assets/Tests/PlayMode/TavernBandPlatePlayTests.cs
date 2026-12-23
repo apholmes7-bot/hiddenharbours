@@ -76,23 +76,23 @@ namespace HiddenHarbours.Tests.PlayMode
         /// <summary>A loop "playing" in no venue: the audio takes up the tavern's loop only while the published clock is
         /// absent or stopped, so this holds the tavern's loop off the band for the run and the band keeps the waltz's
         /// tempo on the paused game clock.</summary>
-        static readonly IMusicClock Elsewhere = new ElsewhereClock();
+        static readonly IMusicClock Elsewhere = new PlateClock();
 
-        sealed class ElsewhereClock : IMusicClock
+        sealed class PlateClock : IMusicClock
         {
             public string MusicId => "music.plate_elsewhere";
-            public string VenueId => "venue.plate_elsewhere";
+            public string VenueId { get; set; } = "venue.plate_elsewhere";
             public bool Playing => true;
             public float Bpm => 0f;
             public int BeatsPerBar => 0;
             public int LoopBeats => 0;
-            public double Beat => 0d;
-            public double BeatsSinceStart => 0d;
+            public double Beat { get; set; }
+            public double BeatsSinceStart => Beat;
             public int BeatInBar => 0;
             public int Bar => 0;
             public long Passes => 0;
             public bool Captured => false;
-            public double PhaseOver(double cycleBeats) => 0d;
+            public double PhaseOver(double cycleBeats) => MusicClockMath.Phase(Beat, cycleBeats);
         }
 
         sealed class PlateSave : ISaveService
@@ -216,6 +216,33 @@ namespace HiddenHarbours.Tests.PlayMode
             double halfBar = downbeat + 1.5 * secondsPerBeat;
             yield return Still(clock, output, "02-band-close-half-a-bar-later", bandAt + Vector2.up * CloseLookLift, halfBar, report);
             Report(report, "the band half a bar later", players, clock, band);
+
+            // An occupied hold has two different bodies baked around one
+            // moving origin. Photograph its own dancers, without lending the spots.
+            if (Array.Exists(band.Dancers, spot => spot.TravelsInHold))
+            {
+                var pair = Array.FindAll(Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None),
+                    v => v.Routine && (v.Routine.Id == "routine.lionel_cormier" || v.Routine.Id == "routine.bernadette_pitre"));
+                Assert.AreEqual(2, pair.Length);
+                yield return CheckTravellingHold(pair, band, clock, evening);
+                MusicClocks.Current = Elsewhere;
+                for (int i = 0; i < 3; i++)
+                {
+                    double when = downbeat + i * secondsPerBeat;
+                    clock.SeekTo(when);
+                    for (int j = 0; j < 4; j++) yield return null;
+                    Vector2 centre = (pair[0].transform.position + pair[1].transform.position) * .5f;
+                    yield return Still(clock, output, "04-waltz-" + i, centre + Vector2.up * CloseLookLift, when, report);
+                    foreach (var v in pair)
+                    {
+                        Assert.IsTrue(v.GetComponent<NpcFigureStand>().TryGetFigureBeat(out string key, out _, out _, out _));
+                        StringAssert.StartsWith("waltz", key);
+                        report.AppendLine(v.Routine.Id + " " + key);
+                    }
+                }
+                File.WriteAllText(Path.Combine(output, "tavern-band.txt"), report.ToString());
+                yield break;
+            }
 
             // The floor: four players lent the dance spots, in memory.
             var dancers = new List<(VillagerRoutine villager, NpcBandActivityDef part)>();
@@ -494,6 +521,38 @@ namespace HiddenHarbours.Tests.PlayMode
             lent.Add((v, null));
         }
 
+        static Vector2 DrawnOrigin(VillagerRoutine routine)
+        {
+            var step = routine.GetComponent<NpcFigureStand>().FigureStepMetres;
+            return (Vector2)routine.transform.position + new Vector2(step.x, step.y * IsoGround.GroundDepthScale);
+        }
+
+        static IEnumerator CheckTravellingHold(VillagerRoutine[] pair, TavernBandDef band,
+                                               HiddenHarbours.Environment.GameClock clock, double evening)
+        {
+            // Walk in at 22:00 with the music starting at its top. Read what actually reached
+            // the ashore meshes, including the transform the routine wrote this frame.
+            var music = new PlateClock { VenueId = band.VenueId };
+            for (int beat = 0; beat < 12; beat++)
+            {
+                music.Beat = beat + 0.125;
+                clock.SeekTo(evening + music.Beat * 60d / band.FallbackBpm);
+                for (int j = 0; j < 5; j++)
+                {
+                    MusicClocks.Current = music;
+                    yield return null;
+                }
+                Assert.Less(Vector2.Distance(DrawnOrigin(pair[0]), DrawnOrigin(pair[1])), 0.0001f,
+                            $"The hold opens on beat {beat}");
+                foreach (var v in pair)
+                {
+                    var mesh = v.GetComponent<CharacterFigurePresenter>().AshoreFigure;
+                    StringAssert.StartsWith("waltz", mesh.DrawnStateKey);
+                    Assert.AreEqual(beat * 4, mesh.DrawnFrame, v.name);
+                }
+            }
+        }
+
         static Vector2 Centre(List<(VillagerRoutine villager, NpcBandActivityDef part)> group)
         {
             Vector2 sum = Vector2.zero;
@@ -553,6 +612,22 @@ namespace HiddenHarbours.Tests.PlayMode
             texture.Apply();
             File.WriteAllBytes(Path.Combine(output, name + ".png"), texture.EncodeToPNG());
             Object.DestroyImmediate(texture);
+            if (name.StartsWith("01-taproom", StringComparison.Ordinal) && Arg("-rig13Budget") != null)
+            {
+                var samples = new float[60];
+                Time.timeScale = 1f;
+                for (int i = -8; i < samples.Length; i++)
+                {
+                    clock.SeekTo(flow + (i + 8) / 60d);
+                    yield return null;
+                    if (i >= 0) samples[i] = Time.unscaledDeltaTime * 1000f;
+                }
+                Time.timeScale = 0f;
+                clock.SeekTo(flow);
+                for (int i = 0; i < 4; i++) yield return null;
+                Array.Sort(samples);
+                Debug.Log($"[tavern-cost] medianMs={samples[30]} p95Ms={samples[56]}");
+            }
             report.Append(name).Append(": hour ").Append(clock.HourOfDay.ToString("F3", CultureInfo.InvariantCulture)).Append('\n');
         }
 

@@ -56,9 +56,9 @@ canteen's does). The walk-blocking outline is each sidecar's `colliders`, and th
 
 | Sprite | Rows | Size (m) | Picture (px) | Pivot (px) | Drawn at | Sort line | Blocks walking | Decks |
 |---|---|---|---|---|---|---|---|---|
-| `CmbShore_Canteen` | 1 (+1 drawn on it) | 6 x 4 x 4.95, floor +0.15 | 214 x 222 | 107, 160 | 4 (row 6) | -2.05 | the walls | the paved pad before the hatch +0.03 |
-| `CmbShore_ChangeHut_1` | 1 | 4 x 3 x 3.47, floor +0.12 | 146 x 134 | 73, 101 | 4 (row 6) | -1.55 | the walls | - |
-| `CmbShore_ChangeHut_2` | 1 | 4 x 3 x 3.47, floor +0.12 | 146 x 152 | 73, 101 | 4 (row 6) | -1.55 | the walls | the shower's duckboard +0.07 |
+| `CmbShore_Canteen` | 1 (+1 drawn on it) | 6 x 4 x 4.95, floor +0.15 | 214 x 222 | 107, 160 | 4 | -2.05 | the walls | the paved pad before the hatch +0.03 |
+| `CmbShore_ChangeHut_1` | 1 | 4 x 3 x 3.47, floor +0.12 | 146 x 134 | 73, 101 | 4 | -1.55 | the walls | - |
+| `CmbShore_ChangeHut_2` | 1 | 4 x 3 x 3.47, floor +0.12 | 146 x 152 | 73, 101 | 4 | -1.55 | the walls | the shower's duckboard +0.07 |
 | `CmbShore_BeachStairs` | 1 | 1.62 x 9 x 3.48 (a fall of 2.48) | 295 x 125 | 147, 63 | 6 | -4.5 | the two rails | the boardwalk, two flights (stairs) and the landing, each with its heights |
 | `CmbShore_LifeguardChair` | 1 | 1.4 x 1.4 x 2.8, seat 1.9 | 48 x 96 | 24, 80 | 6 | -0.72 | the chair's legs | - |
 | `CmbShore_BeachUmbrella_A` / `_B` | 2 / 2 | 2 x 2 x 2.1 | 62 x 62 | 31, 60 | 4 | -0.05 | the pole | - |
@@ -71,15 +71,15 @@ canteen's does). The walk-blocking outline is each sidecar's `colliders`, and th
 | `CmbShore_Ledge_2` | 1 | 4.3 x 2.3 x 0.95 | 130 x 62 | 65, 39 | 4 | -1.07 | the beds' outlines | - |
 | `CmbShore_BankFace_1` / `_2` / `_3` | 1 each | 20 x 1 x 3 | 632 x 101 / 636 x 106 / 638 x 101 | 316, 95 / 318, 95 / 319, 95 | 4 | -0.45 | the run's face | - |
 
-- **The canteen and the change huts** face east to the beach in the record (facing 6). This camera never shows an east
-  wall, so they are drawn facing the camera (facing 4), each square on its record footprint, and the rows keep facing 6; the
-  manifest says `drawnAt`. The canteen is one storey of white clapboard under a gable roof. Its front has the serving hatch
+- **The canteen and the change huts** face the camera (facing 4), in the record and in the picture, each square on its
+  record footprint. The record said facing 6, east to the beach, until the director settled it: this camera never shows an
+  east wall. The canteen is one storey of white clapboard under a gable roof. Its front has the serving hatch
   (a sliding window of two panes, a counter on brackets, two blue shutters folded back) under the navy CANTEEN board and its two goosenecks, and a
   fryer's hood stands on the roof. Its staff door is in the back. Its stations are the hatch (buy) and the staff door. Hut 1
   has two cubicles and a toilet; hut 2 has two cubicles and a cold shower on its front's east end, over a duckboard. Each
   door has a frosted light over it.
-- **The CANTEEN board** (`prop.cmb_canteen_sign`) is drawn on the canteen, on its front wall over the hatch, not at the
-  row's own point on the east end, where the camera cannot see it. The row points at the canteen's sprite; the sidecar gives
+- **The CANTEEN board** (`prop.cmb_canteen_sign`) is drawn on the canteen, on its front wall over the hatch, where its
+  row stands. The row points at the canteen's sprite; the sidecar gives
   the board's corners.
 - **The stairs** go down the bank from its top at x 41 to the sand at x 50: a boardwalk on sleepers, a flight of four,
   a landing, a flight of eight, all on two stringers with open risers (0.155 m and 0.19 m), and a rail each side. They are laid

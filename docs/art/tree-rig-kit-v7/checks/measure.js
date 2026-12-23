@@ -53,4 +53,28 @@ function bands(R, fr, sky) { const B = R.light(fr, sky, {}).band, n = [0, 0, 0, 
 function leafSize(fr) { const m = new Map(); for (let i = 0; i < fr.w * fr.h; i++) if (isC(fr, i) && fr.leaf[i] >= 0) m.set(fr.leaf[i], (m.get(fr.leaf[i]) || 0) + 1); let s = 0; for (const v of m.values()) s += v; const px = s / Math.max(1, m.size); return { px, side: Math.sqrt(px), share: Math.sqrt(px) / box(fr, isC).w }; }
 // SKY: the share of the crown's hull (row by row, between its outermost leaves) that is open
 function open(fr) { const W = fr.w; let hole = 0, all = 0; for (let y = 0; y < fr.h; y++) { let l = -1, r = -1; for (let x = 0; x < W; x++) if (isC(fr, y * W + x)) { if (l < 0) l = x; r = x; } if (l < 0) continue; for (let x = l; x <= r; x++) { all++; if (fr.part[y * W + x] < 0) hole++; } } return all ? hole / all : 0; }
-module.exports = { isC, isW, box, shared, bareTrunk, lean, foot, masses, bands, leafSize, open };
+// bare wood under full snow: of the upper edge of every sloping or level limb 3 px thick or more, the share that is white,
+// and the longest white stretch without a break, px
+function snowLine(R, fr) {
+  const W = fr.w, N = W * fr.h, P = fr.parts, wood = (i) => i >= 0 && i < N && fr.part[i] >= 0 && P[fr.part[i]].kind === 'limb'; let edge = 0, white = 0, longest = 0;
+  for (let i = W; i < N; i++) { if (!wood(i) || fr.mat[i] !== R.MAT.BARK || P[fr.part[i]].level < 1 || fr.part[i - W] >= 0) continue; const c = fr.chain[i]; let h = 1; while (wood(i + h * W) && fr.chain[i + h * W] === c) h++;
+    const l = P[fr.part[i]].limb, ax = l.b[0] - l.a[0], ay = -(l.b[2] - l.a[2]) * R.CE + (l.b[1] - l.a[1]) * R.SE, hz = Math.abs(ax) / (Math.hypot(ax, ay) || 1); if (hz < 0.4 || h * hz < 3) continue;
+    edge++; if (fr.snow[i] <= 200) white++; }
+  const by = new Map(); for (let x = 0; x < W; x++) for (let y = 1; y < fr.h; y++) { const i = y * W + x; if (wood(i) && fr.part[i - W] < 0 && fr.mat[i] === R.MAT.BARK && P[fr.part[i]].level >= 1 && fr.snow[i] <= 200) { const c = fr.chain[i], b = by.get(c); by.set(c, b && b[0] === x - 1 ? [x, b[1] + 1] : b && b[0] === x ? b : [x, 1]); longest = Math.max(longest, by.get(c)[1]); } }
+  return { edge, share: edge ? white / edge : 0, longest };
+}
+// SOUTH OF A PATH: a person (16 x 46 px, as the villagers are drawn) walks east to west on a path d metres north of the
+// trunk foot. How long a stretch of the path, m, hides half of them or more behind the tree
+const PERSON = [16, 46];
+function hidden(R, fr, d) {
+  const W = fr.w, [pw, ph] = PERSON, foot = fr.pivot[1] - Math.round(d * R.PPU * R.SE), col = new Int32Array(W); let n = 0, c = 0;
+  for (let y = Math.max(0, foot - ph); y < Math.min(foot, fr.h); y++) for (let x = 0; x < W; x++) if (fr.part[y * W + x] >= 0) col[x]++;
+  for (let x = -pw; x < W; x++) { c += (col[x + pw - 1] || 0) - (col[x - 1] || 0); if (c * 2 >= pw * ph) n++; }   // a window as wide as the person slides along the path
+  return n / R.PPU;
+}
+// how far north of the foot a path may run and nobody on it be hidden for longer than SOUTH_M; 0: not even beside it
+const SOUTH_M = 0.75, SOUTH_STEP = 0.25;
+function southOf(R, fr) { let d = 0; for (let q = 0.75; q <= 6; q += SOUTH_STEP) { if (hidden(R, fr, q) > SOUTH_M) break; d = q; } return d; }
+// the tree's pixels that pass `on`, in pieces (a corner joins)
+function pieces(fr, on) { const W = fr.w, N = W * fr.h, seen = new Uint8Array(N), out = []; for (let i = 0; i < N; i++) { if (seen[i] || fr.part[i] < 0 || !on(i)) continue; const p = [i]; seen[i] = 1; for (let n = 0; n < p.length; n++) { const j = p[n], x = j % W; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const k = j + dy * W + dx; if (x + dx < 0 || x + dx >= W || k < 0 || k >= N || seen[k] || fr.part[k] < 0 || !on(k)) continue; seen[k] = 1; p.push(k); } } out.push(p.length); } return out; }
+module.exports = { snowLine, pieces, hidden, southOf, PERSON, SOUTH_M, isC, isW, box, shared, bareTrunk, lean, foot, masses, bands, leafSize, open };

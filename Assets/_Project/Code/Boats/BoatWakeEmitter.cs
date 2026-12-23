@@ -535,6 +535,16 @@ namespace HiddenHarbours.Boats
             {
                 if (_rigs[i].Gone)
                 {
+#if UNITY_EDITOR
+                    // A persistent wake can outlive its boat. At 0.9 the editor may still be
+                    // reading prefabs, so queuing this sprite pool's destruction in LateUpdate
+                    // can deadlock that very frame. Retry the scan as soon as the tracker drains.
+                    if (SceneLoadHold.InFlight > 0)
+                    {
+                        _rescanTimer = 0f;
+                        return;
+                    }
+#endif
                     if (_rigs[i].Source != null) _sourceRigs--;
                     _rigs[i].Dispose();
                     _rigs.RemoveAt(i);
@@ -2048,7 +2058,8 @@ namespace HiddenHarbours.Boats
                 // wake read to the deposited trail (which curves). 1 on a straight run.
                 float turnFade = WakeTrailMath.TurnFade01(turnRateDegPerSec, in trail);
                 Sprite sprite = TierSpriteOrFallback(_tierSprites, tier);
-                if (!grade.PlumeEnabled || aground || onset <= 0f || turnFade <= 0f || sprite == null)
+                if ((Boat != null && Boat.Hull != null && Boat.Hull.WakeStyle == WakeStyle.Displacement) ||
+                    !grade.PlumeEnabled || aground || onset <= 0f || turnFade <= 0f || sprite == null)
                 {
                     if (_plume.gameObject.activeSelf) _plume.gameObject.SetActive(false);
                     return;

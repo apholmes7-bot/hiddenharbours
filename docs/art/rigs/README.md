@@ -1165,3 +1165,11 @@ the bed and narrows the table's footprint from 2.315 m to 1.415 m (measured in
 
 Provenance, layout and the paths the move changed: [`multiunit-kit/README.md`](multiunit-kit/README.md).
 Guard: `MultiunitKitIntakeTests` (EditMode, RigBaking).
+
+## Land plants, rig 6 (2026-12-23): thickets, drifts and meadow
+
+**[`plants-land-6/`](plants-land-6/)** (`LandPlantRig6`) redraws the 36 land species of plant rig 5.1 under the same keys, and adds
+28 group pieces (thickets, mats, drifts, meadow and its rims, wet stands) and three new species. Same light, maps and catalog
+format as [`plants/`](plants/), which stays the source of the shore and water species. How it works:
+[`plants-land-6/README.md`](plants-land-6/README.md). What the game side needs to know:
+[`../land-plants-6-intake.md`](../land-plants-6-intake.md).

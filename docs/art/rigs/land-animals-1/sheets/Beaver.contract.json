@@ -1,0 +1,487 @@
+{
+ "schema": "hidden-harbours/land-animal@1",
+ "sheet": "Beaver.png",
+ "rig": "beaverIsoRig.js",
+ "global": "BeaverIso",
+ "speciesIdProposed": "wildlife.beaver",
+ "rigSha256": "2835577b2e57e4e8068ce530e8588c60829f833d6a96984ca19285a1da920704",
+ "sheetRgbaSha256": "e1a346d36303fe1d6650bbe72f5f3b471e03caa81baf7975a8ba18df389cea87",
+ "cell": {
+  "w": 64,
+  "h": 64
+ },
+ "pivotTopLeft": {
+  "x": 32,
+  "y": 46
+ },
+ "pivotNormalisedBottomLeft": {
+  "x": 0.5,
+  "y": 0.28125
+ },
+ "rows": 8,
+ "columns": 42,
+ "size": [
+  2688,
+  512
+ ],
+ "pixelsPerUnit": 32,
+ "facingsAreCounterClockwise": false,
+ "rowNote": "Row r is heading r: 0 north (away from the camera), 45 degrees a row, clockwise. All eight are drawn; none is a mirror. The pivot is the ground (or the water line) under the body.",
+ "spriteName": "beaver_<state>_<frame>_d<row>",
+ "groundShadow": false,
+ "bodyMetres": {
+  "length": 1,
+  "withTail": 1,
+  "shoulder": 0.32
+ },
+ "states": {
+  "stand": {
+   "firstColumn": 0,
+   "frames": 2,
+   "ms": 700,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting"
+  },
+  "walk": {
+   "firstColumn": 2,
+   "frames": 8,
+   "ms": 110,
+   "v": 0.42,
+   "loop": true,
+   "camera": "Resting",
+   "note": "the waddle",
+   "strideMetresPerLoop": 0.3696
+  },
+  "run": {
+   "firstColumn": 10,
+   "frames": 6,
+   "ms": 80,
+   "v": 3.2,
+   "loop": true,
+   "camera": "Sliding",
+   "note": "the scramble to the water: slower than a sprint, so it never feeds far from it",
+   "strideMetresPerLoop": 1.536
+  },
+  "alert": {
+   "firstColumn": 16,
+   "frames": 2,
+   "ms": 560,
+   "v": 0,
+   "loop": true,
+   "camera": "Alert"
+  },
+  "sitdown": {
+   "firstColumn": 18,
+   "frames": 2,
+   "ms": 160,
+   "v": 0,
+   "loop": false,
+   "next": "sit",
+   "reverse": "stand",
+   "camera": "Resting"
+  },
+  "sit": {
+   "firstColumn": 20,
+   "frames": 2,
+   "ms": 760,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting"
+  },
+  "liedown": {
+   "firstColumn": 22,
+   "frames": 2,
+   "ms": 180,
+   "v": 0,
+   "loop": false,
+   "next": "sleep",
+   "reverse": "stand",
+   "camera": "Resting"
+  },
+  "sleep": {
+   "firstColumn": 24,
+   "frames": 2,
+   "ms": 1200,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting"
+  },
+  "feed": {
+   "firstColumn": 26,
+   "frames": 4,
+   "ms": 180,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting",
+   "note": "sits up and turns a twig in its hands"
+  },
+  "gnaw": {
+   "firstColumn": 30,
+   "frames": 4,
+   "ms": 130,
+   "v": 0,
+   "loop": true,
+   "camera": "Resting",
+   "note": "at a stem or a stump"
+  },
+  "drag": {
+   "firstColumn": 34,
+   "frames": 8,
+   "ms": 130,
+   "v": 0.35,
+   "backward": true,
+   "loop": true,
+   "camera": "Resting",
+   "moment": "dragging a branch to the lodge",
+   "part": "act",
+   "note": "walks backwards: it moves tail first, against its heading",
+   "strideMetresPerLoop": 0.364
+  }
+ },
+ "transitions": [
+  [
+   "stand",
+   "walk"
+  ],
+  [
+   "walk",
+   "stand"
+  ],
+  [
+   "walk",
+   "run"
+  ],
+  [
+   "run",
+   "walk"
+  ],
+  [
+   "alert",
+   "run"
+  ],
+  [
+   "stand",
+   "alert"
+  ],
+  [
+   "alert",
+   "stand"
+  ],
+  [
+   "walk",
+   "alert"
+  ],
+  [
+   "gnaw",
+   "alert"
+  ],
+  [
+   "drag",
+   "alert"
+  ],
+  [
+   "drag",
+   "run"
+  ],
+  [
+   "stand",
+   "sitdown"
+  ],
+  [
+   "sitdown",
+   "sit"
+  ],
+  [
+   "sit",
+   "stand"
+  ],
+  [
+   "sit",
+   "feed"
+  ],
+  [
+   "feed",
+   "sit"
+  ],
+  [
+   "stand",
+   "liedown"
+  ],
+  [
+   "liedown",
+   "sleep"
+  ],
+  [
+   "sleep",
+   "stand"
+  ],
+  [
+   "stand",
+   "gnaw"
+  ],
+  [
+   "gnaw",
+   "stand"
+  ],
+  [
+   "gnaw",
+   "drag"
+  ],
+  [
+   "stand",
+   "drag"
+  ],
+  [
+   "drag",
+   "stand"
+  ],
+  [
+   "drag",
+   "haul"
+  ],
+  [
+   "walk",
+   "swim"
+  ],
+  [
+   "swim",
+   "walk"
+  ],
+  [
+   "run",
+   "dive"
+  ],
+  [
+   "run",
+   "swim"
+  ]
+ ],
+ "moments": {
+  "dragging a branch to the lodge": {
+   "states": [
+    "drag",
+    "haul"
+   ],
+   "hours": [
+    [
+     18,
+     5
+    ]
+   ],
+   "hold_min_s": 0
+  }
+ },
+ "order": [
+  {
+   "col": 0,
+   "state": "stand",
+   "frame": 0
+  },
+  {
+   "col": 1,
+   "state": "stand",
+   "frame": 1
+  },
+  {
+   "col": 2,
+   "state": "walk",
+   "frame": 0
+  },
+  {
+   "col": 3,
+   "state": "walk",
+   "frame": 1
+  },
+  {
+   "col": 4,
+   "state": "walk",
+   "frame": 2
+  },
+  {
+   "col": 5,
+   "state": "walk",
+   "frame": 3
+  },
+  {
+   "col": 6,
+   "state": "walk",
+   "frame": 4
+  },
+  {
+   "col": 7,
+   "state": "walk",
+   "frame": 5
+  },
+  {
+   "col": 8,
+   "state": "walk",
+   "frame": 6
+  },
+  {
+   "col": 9,
+   "state": "walk",
+   "frame": 7
+  },
+  {
+   "col": 10,
+   "state": "run",
+   "frame": 0
+  },
+  {
+   "col": 11,
+   "state": "run",
+   "frame": 1
+  },
+  {
+   "col": 12,
+   "state": "run",
+   "frame": 2
+  },
+  {
+   "col": 13,
+   "state": "run",
+   "frame": 3
+  },
+  {
+   "col": 14,
+   "state": "run",
+   "frame": 4
+  },
+  {
+   "col": 15,
+   "state": "run",
+   "frame": 5
+  },
+  {
+   "col": 16,
+   "state": "alert",
+   "frame": 0
+  },
+  {
+   "col": 17,
+   "state": "alert",
+   "frame": 1
+  },
+  {
+   "col": 18,
+   "state": "sitdown",
+   "frame": 0
+  },
+  {
+   "col": 19,
+   "state": "sitdown",
+   "frame": 1
+  },
+  {
+   "col": 20,
+   "state": "sit",
+   "frame": 0
+  },
+  {
+   "col": 21,
+   "state": "sit",
+   "frame": 1
+  },
+  {
+   "col": 22,
+   "state": "liedown",
+   "frame": 0
+  },
+  {
+   "col": 23,
+   "state": "liedown",
+   "frame": 1
+  },
+  {
+   "col": 24,
+   "state": "sleep",
+   "frame": 0
+  },
+  {
+   "col": 25,
+   "state": "sleep",
+   "frame": 1
+  },
+  {
+   "col": 26,
+   "state": "feed",
+   "frame": 0
+  },
+  {
+   "col": 27,
+   "state": "feed",
+   "frame": 1
+  },
+  {
+   "col": 28,
+   "state": "feed",
+   "frame": 2
+  },
+  {
+   "col": 29,
+   "state": "feed",
+   "frame": 3
+  },
+  {
+   "col": 30,
+   "state": "gnaw",
+   "frame": 0
+  },
+  {
+   "col": 31,
+   "state": "gnaw",
+   "frame": 1
+  },
+  {
+   "col": 32,
+   "state": "gnaw",
+   "frame": 2
+  },
+  {
+   "col": 33,
+   "state": "gnaw",
+   "frame": 3
+  },
+  {
+   "col": 34,
+   "state": "drag",
+   "frame": 0
+  },
+  {
+   "col": 35,
+   "state": "drag",
+   "frame": 1
+  },
+  {
+   "col": 36,
+   "state": "drag",
+   "frame": 2
+  },
+  {
+   "col": 37,
+   "state": "drag",
+   "frame": 3
+  },
+  {
+   "col": 38,
+   "state": "drag",
+   "frame": 4
+  },
+  {
+   "col": 39,
+   "state": "drag",
+   "frame": 5
+  },
+  {
+   "col": 40,
+   "state": "drag",
+   "frame": 6
+  },
+  {
+   "col": 41,
+   "state": "drag",
+   "frame": 7
+  }
+ ]
+}

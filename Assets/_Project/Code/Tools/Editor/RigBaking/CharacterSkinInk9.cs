@@ -536,6 +536,13 @@ namespace HiddenHarbours.Tools.RigBaking
                 double x = (double)a.x * w.weight0 + (double)b.x * w.weight1;
                 double y = (double)a.y * w.weight0 + (double)b.y * w.weight1;
                 double z = (double)a.z * w.weight0 + (double)b.z * w.weight1;
+                if (w.weight2 != 0f)
+                {
+                    Vector3 third = _skin[w.boneIndex2].MultiplyVector(n);
+                    x += (double)third.x * w.weight2;
+                    y += (double)third.y * w.weight2;
+                    z += (double)third.z * w.weight2;
+                }
                 double l = RigPaint9.HypotV8(x, y, z);
                 if (l == 0) l = 1;
                 return new[] { x / l, y / l, z / l };

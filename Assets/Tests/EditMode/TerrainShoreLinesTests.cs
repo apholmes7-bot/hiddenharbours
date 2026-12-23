@@ -50,6 +50,19 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreNotEqual(Hash(a), Hash(ShoreLineDerivation.Build(changed, _def)), "Height changes must invalidate the derivation.");
         }
 
+        [Test] public void NoCoast_NeverSamplesThePaintedMaps()
+        {
+            int reads = 0;
+            var dry = Fixture(p => _def.SpringHigh + 1f, p =>
+            {
+                reads++;
+                return new ShoreLineDerivation.Substrate(1);
+            });
+            var result = ShoreLineDerivation.Build(dry, _def);
+            Assert.IsEmpty(result.SegmentIds);
+            Assert.AreEqual(0, reads);
+        }
+
         [Test] public void BrowFollowsSlopeBreak_AboveSpringHigh()
         {
             var grid = Fixture(p => 6 - Mathf.Max(0, p.magnitude - 5) * 2);

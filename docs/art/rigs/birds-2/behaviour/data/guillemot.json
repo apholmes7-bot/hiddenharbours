@@ -1,0 +1,211 @@
+{
+ "species": "bird.black_guillemot",
+ "habit": "diver",
+ "night": [
+  21,
+  4.8
+ ],
+ "presence": {
+  "season": [
+   1,
+   1,
+   0.7,
+   0
+  ],
+  "day": [
+   [
+    4.6,
+    0.4
+   ],
+   [
+    5.5,
+    1
+   ],
+   [
+    19,
+    1
+   ],
+   [
+    21,
+    0.4
+   ]
+  ],
+  "storm": [
+   0.4,
+   0.8
+  ],
+  "shelter_keep": 0.34,
+  "fog_keep": 0.9,
+  "gale_tell_h": 1,
+  "day_jitter": 0.15
+ },
+ "flight": {
+  "cruise": 8.5,
+  "lift": 2.5,
+  "climb": 1.0,
+  "sink": 1.5,
+  "alt": [
+   1.2,
+   1.5
+  ],
+  "out_m": 90
+ },
+ "lift_water": "patter",
+ "land_water": "splash",
+ "idle": [
+  [
+   "perch",
+   0.62
+  ],
+  [
+   "preen",
+   0.38
+  ]
+ ],
+ "idle_s": 8,
+ "dive": {
+  "round_s": 400,
+  "dives": [
+   4,
+   8
+  ],
+  "between_s": [
+   6,
+   14
+  ],
+  "under_s": [
+   14,
+   28
+  ],
+  "travel_m": [
+   4,
+   12
+  ],
+  "catch_p": 0.4,
+  "first": "stand",
+  "dry_s": [
+   25,
+   60
+  ],
+  "rest_min_s": 80
+ },
+ "react": {
+  "slow_ms": 0.6,
+  "fast_ms": 1.4,
+  "still_ms": 0.05,
+  "warn_s": 0.4,
+  "crouch_s": 0.18,
+  "back_s": 3
+ },
+ "sidecar": {
+  "FLOCK": {
+   "note": "Pairs and small parties about one rock. flee_radius_m is where the game looks: the careful distance on foot; flee_hasty_m the hasty one.",
+   "size": [
+    1,
+    8
+   ],
+   "spacing_m": 1.0,
+   "alt_m": [
+    0.4,
+    1.5
+   ],
+   "flee_radius_m": 5,
+   "flee_hasty_m": 10,
+   "alert_margin_m": 4,
+   "settle_after_s": 6,
+   "return_after_s": 40,
+   "relocate_m": [
+    24,
+    40
+   ]
+  },
+  "UNDER": {
+   "note": "Between dive and surface the bird is not drawn: hide it for spell_s, move it travel_m, play surface there. This is not a state.",
+   "after": "dive",
+   "before": "surface",
+   "spell_s": [
+    14,
+    28
+   ],
+   "travel_m": [
+    4,
+    12
+   ],
+   "between_dives_s": [
+    6,
+    14
+   ]
+  },
+  "LAND": {
+   "note": "Swings up to a ledge from below.",
+   "needs_clear_m": [
+    0.55,
+    0.3
+   ],
+   "approach_into_wind": true,
+   "min_flat_m": 0.12
+  },
+  "PERCH": {
+   "note": "A ledge or a crack in a rock face, near the water.",
+   "rules": {
+    "min_width_m": 0.1,
+    "flat_ok_min_m": 0.12,
+    "max_slope_deg": 30,
+    "clearance_above_m": 0.3
+   },
+   "candidates": [
+    "rock_ledge",
+    "breakwater_rock"
+   ],
+   "exit": "takeoff"
+  },
+  "WATER": {
+   "note": "Leaves the water by a short patter. For show only: nothing is taken from the player.",
+   "float_body_z": 0.012,
+   "splash_burst_frame": 1,
+   "splash_rig": "splashRig.js",
+   "patter_burst_frames": [
+    0,
+    2
+   ],
+   "drift_with_current": true
+  },
+  "PHOTO": {
+   "picture": [
+    "stand"
+   ],
+   "held_s": {
+    "stand": [
+     25,
+     60
+    ]
+   },
+   "comes_every_s": 400,
+   "when": "by day, on its ledge between fishing trips",
+   "scores_proposed": {
+    "stand": 0.95,
+    "gulp": 1.0,
+    "flap": 0.95,
+    "dive": 0.9,
+    "surface": 0.85,
+    "float": 0.8,
+    "perch": 0.85,
+    "preen": 0.8,
+    "walk": 0.8,
+    "fly": 0.75,
+    "glide": 0.7,
+    "splash": 0.8,
+    "patter": 0.8,
+    "land": 0.8,
+    "takeoff": 0.75,
+    "alert": 0.65,
+    "alert_float": 0.6,
+    "crouch": 0.5,
+    "alarm": 0.5,
+    "settle": 0.7,
+    "sleep": 0.7,
+    "under": 0
+   }
+  }
+ }
+}

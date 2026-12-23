@@ -39,6 +39,7 @@ MonoBehaviour:
     Activity: 3
     Why: 'out the painted dirt path west to the head of the flats: the sun goes down
       over the bar, and this is the only place on the island you can watch it'
+    Doing: {fileID: 11400000, guid: c02281a60a4a4c85857e56d9ff67d5ff, type: 2}
   - StartHour: 19.75
     StationId: station.st_peters.tavern_table_b
     Activity: 3

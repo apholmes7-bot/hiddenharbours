@@ -23,7 +23,6 @@ namespace HiddenHarbours.Tests.EditMode
     public sealed class HeldPailMeshTests
     {
         private const string LibraryPath = "Assets/_Project/Data/Art/CatchItemLibrary.asset";
-        private const string FisherPath = "Assets/_Project/Data/Characters/Skin/fisher.asset";
         private const string CarryHandsPath = "Assets/_Project/Code/Player/CarryHands.cs";
         private const string BucketDefId = "container.bucket";
 
@@ -262,7 +261,7 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TheClipSocketVelocity_IsAFunctionOfTheFrame()
         {
-            CharacterSkinDef fisher = Load<CharacterSkinDef>(FisherPath);
+            CharacterSkinDef fisher = ShippedCharacterSkin.Fisher;
             Assert.IsTrue(fisher.TryGetClip("walk_buckets", out CharacterSkinDef.SkinClip clip));
             int bone = fisher.IndexOfBone("carry_R");
             var world = new Matrix4x4[fisher.BoneCount];
@@ -348,7 +347,7 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var figure = new GameObject("HeldPailMeshTestsFisher").AddComponent<IsoCharacterFigureRenderer>();
             _figures.Add(figure);
-            figure.Configure(Load<CharacterSkinDef>(FisherPath));
+            figure.Configure(ShippedCharacterSkin.Fisher);
             figure.Visible = true;
             Assert.IsTrue(figure.IsConfigured, "harness: the fisher figure did not configure");
             Assert.IsNotNull(figure.FacetTransform, "harness: the fisher figure has no facet child");

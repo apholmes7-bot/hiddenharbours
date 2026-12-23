@@ -6,6 +6,19 @@ using HiddenHarbours.Core;
 
 namespace HiddenHarbours.Tests.EditMode
 {
+    internal static class ShippedCharacterSkin
+    {
+        internal static CharacterSkinDef For(string preset)
+        {
+            var visual = CharacterBuilderDef.LoadShipped().BuildForPreset(preset).Visual;
+            Assert.IsNotNull(visual.Skin, visual.Id);
+            Assert.AreEqual(preset, visual.Skin.Preset, visual.Id);
+            return visual.Skin;
+        }
+
+        internal static CharacterSkinDef Fisher => For("fisher");
+    }
+
     /// <summary>
     /// <b>THE FENCE IS PROVED ON THE ALGORITHM ELSEWHERE; THIS PROVES IT ON THE SHIPPED DATA.</b>
     ///
@@ -32,18 +45,9 @@ namespace HiddenHarbours.Tests.EditMode
     /// </summary>
     public sealed class CharacterSkinDefContentTests
     {
-        const string AssetPath = "Assets/_Project/Data/Characters/Skin/fisher.asset";
-        const string ExpectedId = "charskin.fisher";
+        const string ExpectedId = "charskin.fisher_rig13";
 
-        static CharacterSkinDef Load()
-        {
-            var def = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(AssetPath);
-            Assert.IsNotNull(def,
-                $"no CharacterSkinDef at {AssetPath}. The player preset is BAKED by " +
-                "CharacterSkinAssetBaker and COMMITTED — it is content, not a build product, " +
-                "because a machine without the rig kit must still be able to draw her.");
-            return def;
-        }
+        static CharacterSkinDef Load() => ShippedCharacterSkin.Fisher;
 
         static SortedSet<string> StatesTheMapCanName()
         {
