@@ -32,7 +32,7 @@
   const PATCH = [[0.36, -0.13, 0.25, 0.20, 0.15], [-0.10, -0.30, 0.02, 0.15, 0.13], [-0.02, 0.22, 0.17, 0.24, 0.17], [-0.42, -0.10, 0.20, 0.21, 0.16], [0.46, 0.28, -0.02, 0.15, 0.13], [-0.56, 0.17, 0.02, 0.12, 0.12], [0.70, -0.17, 0.02, 0.09, 0.10]];
   function paint(part, r) {
     if (part !== 'body') return 'flipper';
-    const [x, y, z] = r; if (y > 1.085 && z > -0.02 && z < 0.09 && Math.abs(x) < 0.062) return 'nose'; if (y > 0.985 && z < 0.045) return 'muzzle';
+    const [x, y, z] = r; if (y > 1.085 && z > -0.02 && z < 0.09 && Math.abs(x) < 0.062) return 'nose'; if (y > 0.975 && z < 0.065) return 'muzzle';
     if (y < 0.80) for (const q of PATCH) { const dy = (y - q[0]) / q[3], dx = x - q[1], dz = z - q[2], a = Math.atan2(dz, dy * 0.12), d = Math.hypot(dy, Math.hypot(dx, dz) / q[4]); if (d < 1 + 0.22 * Math.sin(2 * a + q[0] * 9) + 0.12 * Math.sin(3 * a + q[1] * 20)) return 'patch'; }
     return z < -0.10 + 0.10 * C.smooth(0.3, 0.9, y) ? 'belly' : 'coat';
   }
@@ -40,12 +40,12 @@
   const dry = (coat, patch, belly, flip, muzzle) => ({ coat: { ramp: coat }, patch: { ramp: patch }, belly: { ramp: belly }, flipper: { ramp: flip }, muzzle: { ramp: muzzle }, nose: { ramp: ['#2a2b2e'] }, eye: { ramp: ['#0d0f12'] }, mouth: { ramp: ['#33292b'] } });
   const wet = (o, s1, s2) => { const r = {}; for (const k in o) { const m = o[k], shine = k === 'coat' || k === 'patch'; r[k] = shine ? { ramp: m.ramp.concat([s1, s2]), sheen: [0.79, 0.94] } : m; } return r; };
   const coats = {
-    pale_dry: dry(['#6b6d6d', '#8a8c89', '#a6a7a1', '#bdbdb4'], ['#474b4e', '#5b6062', '#707574', '#858984'], ['#7d7b74', '#9f9d93', '#bfbcaf', '#d3cfc1'], ['#5e6262', '#777a78', '#8f918d', '#a5a69f'], ['#8f8c84', '#b1aea3', '#c8c4b7', '#d6d2c5']),
-    pale_wet: wet(dry(['#41484d', '#586167', '#6e777b', '#838c8e'], ['#2a3136', '#384046', '#485157', '#5b656a'], ['#5a5d5c', '#767976', '#91938d', '#a5a69e'], ['#3a4147', '#4d555b', '#636c71', '#7d878a'], ['#6b6d6a', '#878984', '#a0a19a', '#b2b2aa']), '#aab4b6', '#d5dddd'),
+    pale_dry: dry(['#6b6d6d', '#8a8c89', '#a6a7a1', '#bdbdb4'], ['#474b4e', '#5b6062', '#707574', '#858984'], ['#7d7b74', '#9f9d93', '#bfbcaf', '#d3cfc1'], ['#5c6060', '#757876', '#8d8f8b', '#a3a49d'], ['#a19d93', '#b9b5a9', '#c8c4b7', '#dcd8cb']),
+    pale_wet: wet(dry(['#41484d', '#586167', '#6e777b', '#838c8e'], ['#2a3136', '#384046', '#485157', '#5b656a'], ['#5a5d5c', '#767976', '#91938d', '#a5a69e'], ['#3a4147', '#4d555b', '#636c71', '#7d878a'], ['#83847e', '#a2a39c', '#bbbbb2', '#cbcbc1']), '#aab4b6', '#d5dddd'),
     brown_dry: dry(['#5d5044', '#786857', '#94826c', '#a99780'], ['#352c27', '#453a32', '#574a3f', '#66584a'], ['#6e6152', '#8e7e69', '#ab9a81', '#bfae94'], ['#4f443a', '#665849', '#7d6d5a', '#917f69'], ['#7e705d', '#a08f77', '#b8a78d', '#c8b89d']),
-    brown_wet: wet(dry(['#382f29', '#4b4037', '#5f5245', '#716252'], ['#1f1a18', '#2a2320', '#362e29', '#423832'], ['#4d443a', '#655a4c', '#7d705e', '#90826d'], ['#312a26', '#433a32', '#564b40', '#6a5d4e'], ['#5d5346', '#776b5a', '#8f816c', '#a0927b']), '#a39b8e', '#d3cec3'),
-    dark_dry: dry(['#34373c', '#45494f', '#585c62', '#686c71'], ['#23262a', '#303338', '#3f4348', '#4d5156'], ['#4a4c50', '#5f6266', '#74777a', '#85888a'], ['#2f3337', '#404449', '#53575c', '#64686d'], ['#575a5d', '#6e7174', '#84878a', '#94979a']),
-    dark_wet: wet(dry(['#1c2025', '#282d33', '#353b42', '#424950'], ['#121519', '#1a1e23', '#23282e', '#2c3238'], ['#303439', '#41464b', '#53585d', '#62676b'], ['#191d22', '#242a30', '#31383f', '#3f474e'], ['#3b3f43', '#4d5256', '#60656a', '#70757a']), '#8896a0', '#c3ced3'),
+    brown_wet: wet(dry(['#382f29', '#4b4037', '#5f5245', '#716252'], ['#1f1a18', '#2a2320', '#362e29', '#423832'], ['#4d443a', '#655a4c', '#7d705e', '#90826d'], ['#312a26', '#433a32', '#564b40', '#6a5d4e'], ['#716553', '#8f816b', '#a7987f', '#b8a98e']), '#a39b8e', '#d3cec3'),
+    dark_dry: dry(['#34373c', '#45494f', '#585c62', '#686c71'], ['#23262a', '#303338', '#3f4348', '#4d5156'], ['#4a4c50', '#5f6266', '#74777a', '#85888a'], ['#2f3337', '#404449', '#53575c', '#64686d'], ['#6d7073', '#7a7d80', '#888b8e', '#a3a6a8']),
+    dark_wet: wet(dry(['#1c2025', '#282d33', '#353b42', '#424950'], ['#121519', '#1a1e23', '#23282e', '#2c3238'], ['#303439', '#41464b', '#53585d', '#62676b'], ['#191d22', '#242a30', '#31383f', '#3f474e'], ['#52575b', '#696e72', '#7e8388', '#8f9499']), '#8896a0', '#c3ced3'),
   };
 
   /* ---- poses. Angles in degrees; for the bones behind the chest, minus lifts the tail. ---- */
@@ -73,7 +73,7 @@
     swim: { ms: 400, loop: true, frames: [bottle({}), bottle({ z: -0.505, chest: 64, head: -60 }), look(62), look(-62)] },
     dive: { ms: 200, frames: [bottle({ z: -0.53, head: -46 }), bottle({ z: -0.72, head: -28 }), P({ free: true, chest: 20, neck: -10, head: -20, loin: 10, hip: 10, z: -0.75 }), P({ free: true, chest: -20, neck: -14, head: -10, loin: 12, hip: 12, z: -1.05 }), P({ free: true, chest: -34, neck: -10, head: -4, loin: 10, hip: 10, z: -1.45 })] },
   };
-  const eye = (s) => ({ at: [s * 0.122, 0.945, 0.085], n: [s, 0.45, 0.35], bone: 'head', mat: 'eye', size: [1, 2], min: 0.12 });
+  const eye = (s) => ({ at: [s * 0.122, 0.945, 0.085], n: [s, 0.45, 0.35], bone: 'head', mat: 'eye', size: [2, 2], min: 0.12 });
   root.GreySealIso = C.makeRig({ id: 'wildlife.grey_seal', label: 'GREY SEAL', body: BODY, bones, spine, shells, paint, coats, coat: 'pale_dry', fallback: 'coat', steps: [-0.12, 0.34, 0.74], edge: 0.10,
     anims, marks: [eye(1), eye(-1), { at: [0.092, 1.035, -0.045], n: [1, 0.3, -0.1], bone: 'head', mat: 'mouth', size: [2, 1], when: (p) => p.mouth > 0 }, { at: [-0.092, 1.035, -0.045], n: [-1, 0.3, -0.1], bone: 'head', mat: 'mouth', size: [2, 1], when: (p) => p.mouth > 0 }],
     anchors: { body_middle: { at: [0, 0.0, 0.10] }, head: { at: [0, 0.95, 0.03], bone: 'head' }, eye: { at: [0, 0.955, 0.07], bone: 'head' }, nose: { at: [0, 1.12, 0.02], bone: 'head' } } });

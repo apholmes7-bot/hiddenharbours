@@ -2,7 +2,7 @@
  "schema": "hidden-harbours/creature-gameplay@1",
  "rig": "humpbackWhaleRig.js",
  "exportSymbol": "HumpbackWhaleIso",
- "derivedFromRigSha256": "cb27be351589181b865be93f2bb3f51dfb508b36dd44339bcdf38ea59d2083e3",
+ "derivedFromRigSha256": "e42d11dd25bffc1d5704bfa9b6020b0583751b6085658785073ee19b5144cbd4",
  "units": "metres",
  "frame": {
   "origin": "the pivot: the still water line under the middle of the animal",
@@ -58,6 +58,7 @@
     "veer_right"
    ],
    "picture_frames": [],
+   "picture": "none",
    "counted_point": "none: no picture in this state; if one is needed use the pivot",
    "body_axis_depth_m": [
     2.9,
@@ -81,8 +82,30 @@
     "roll",
     "arch"
    ],
-   "picture_frames": [],
-   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "picture_frames": [
+    1,
+    2,
+    3
+   ],
+   "picture": {
+    "moment": "Swimming",
+    "grade": "ordinary"
+   },
+   "counted_point": {
+    "name": "back",
+    "metres_ahead_of_pivot": [
+     2.766,
+     2.766,
+     2.641,
+     2.484
+    ],
+    "metres_above_still_water": [
+     0,
+     0.23,
+     0.477,
+     0.664
+    ]
+   },
    "body_axis_depth_m": [
     2.084,
     1.833,
@@ -102,8 +125,55 @@
    "next": [
     "travel"
    ],
-   "picture_frames": [],
-   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "picture_frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "picture": {
+    "moment": "Swimming",
+    "grade": "ordinary"
+   },
+   "counted_point": {
+    "name": "back",
+    "metres_ahead_of_pivot": [
+     2.266,
+     2.047,
+     1.734,
+     1.359,
+     0.859,
+     0.453,
+     0.109,
+     -0.234,
+     -0.578,
+     -0.891,
+     -1.203,
+     -1.516
+    ],
+    "metres_above_still_water": [
+     0.766,
+     0.828,
+     0.859,
+     0.884,
+     0.887,
+     0.891,
+     0.922,
+     0.953,
+     0.984,
+     0.984,
+     0.891,
+     0.797
+    ]
+   },
    "body_axis_depth_m": [
     1.09,
     0.896,
@@ -121,7 +191,38 @@
    "sea_marks": [
     "wake_large",
     "ring_large"
-   ]
+   ],
+   "fin_foot": {
+    "use": "where the wake is placed, while it is above the water",
+    "metres_ahead_of_pivot": [
+     -2.629,
+     -2.67,
+     -2.701,
+     -2.723,
+     -2.731,
+     -2.724,
+     -2.7,
+     -2.659,
+     -2.601,
+     -2.528,
+     -2.442,
+     -2.347
+    ],
+    "metres_above_still_water": [
+     -0.909,
+     -0.692,
+     -0.466,
+     -0.239,
+     -0.021,
+     0.182,
+     0.359,
+     0.505,
+     0.612,
+     0.676,
+     0.695,
+     0.667
+    ]
+   }
   },
   "arch": {
    "frames": 8,
@@ -132,8 +233,43 @@
    "next": [
     "tail_up"
    ],
-   "picture_frames": [],
-   "counted_point": "none: no picture in this state; if one is needed use the pivot",
+   "picture_frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "picture": {
+    "moment": "Swimming",
+    "grade": "ordinary"
+   },
+   "counted_point": {
+    "name": "back",
+    "metres_ahead_of_pivot": [
+     1.578,
+     1.141,
+     0.797,
+     0.484,
+     0.203,
+     -0.109,
+     -0.453,
+     -0.797
+    ],
+    "metres_above_still_water": [
+     1.141,
+     1.168,
+     1.172,
+     1.199,
+     1.227,
+     1.234,
+     1.294,
+     1.324
+    ]
+   },
    "body_axis_depth_m": [
     0.43,
     0.294,
@@ -167,19 +303,23 @@
     6,
     7
    ],
+   "picture": {
+    "moment": "Tail up",
+    "grade": "fine"
+   },
    "counted_point": {
     "name": "tail_root",
     "metres_ahead_of_pivot": [
      -6.855,
-     -6.671,
-     -6.045,
-     -5.556,
-     -5.542,
-     -5.562,
-     -5.59,
-     -5.61,
-     -5.617,
-     -5.617
+     -6.713,
+     -6.173,
+     -5.742,
+     -5.729,
+     -5.722,
+     -5.711,
+     -5.694,
+     -5.666,
+     -5.638
     ],
     "metres_above_still_water": [
      0,
@@ -220,6 +360,7 @@
     "travel"
    ],
    "picture_frames": [],
+   "picture": "none",
    "counted_point": "none: no picture in this state; if one is needed use the pivot",
    "body_axis_depth_m": [
     7.9,
@@ -243,6 +384,7 @@
     "travel"
    ],
    "picture_frames": [],
+   "picture": "none",
    "counted_point": "none: no picture in this state; if one is needed use the pivot",
    "body_axis_depth_m": [
     2.9,
@@ -262,6 +404,7 @@
     "travel"
    ],
    "picture_frames": [],
+   "picture": "none",
    "counted_point": "none: no picture in this state; if one is needed use the pivot",
    "body_axis_depth_m": [
     2.9,

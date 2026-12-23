@@ -2,8 +2,8 @@
  "rig": "docs/art/rigs/sea-mammals-1/rig/greySealRig.js",
  "global": "GreySealIso",
  "id": "wildlife.grey_seal",
- "derivedFromRigSha256": "6a8630e5efdb2f944ab5faab998aa01c9c07d5c0fe54aec6afb7cb0060f5a842",
- "derivedFromCoreSha256": "ad3530a2f6a819889f6b9216f2f25709210f631a1e8c534f2ae8caa3d4c16545",
+ "derivedFromRigSha256": "22e3d3ea8dc3c2b6c3680a4519c1e5c4d0f3685b70046def89222feb2911914b",
+ "derivedFromCoreSha256": "d0a6006eb96ec21cb7041cc723ec47d4630941cdf7c509bbd17523f98a5b02af",
  "pixelsPerUnit": 32,
  "rowOrder": [
   "N",
@@ -75,8 +75,8 @@
      "loop": false
     }
    ],
-   "eyePixels": 359,
-   "rgbaSha256": "e577bca4389fdc9cb3b5b7897d5649f1a0e279ec3fa600e5501c060b31ebcf3e"
+   "eyePixels": 667,
+   "rgbaSha256": "bd4c0b0214c9b4b7b363837587b9a1fcb662d0f2448b9c49ac3dd7f8f765a828"
   },
   {
    "sheet": "GreySeal_rock_height.png",
@@ -139,7 +139,7 @@
     "rangeMetres": 2,
     "reads": "metres above the pivot = zero + range x red / 255"
    },
-   "rgbaSha256": "2442b3d3803a2a3573b18fd241baed63d4e81bba3b7962bfecbc270d84b3f5c1"
+   "rgbaSha256": "f4ce02e777d077d2a44419ca33f05c5ae821397991c56fb54b62e4663c2d420f"
   },
   {
    "sheet": "GreySeal_rock_under.png",
@@ -196,8 +196,8 @@
      "loop": false
     }
    ],
-   "eyePixels": 359,
-   "rgbaSha256": "d9e2bc6bade928c52975ef595948db3eb11b864e196c82646dbe109f037954ab"
+   "eyePixels": 667,
+   "rgbaSha256": "df36cd1aa6e9f204f9f8f7b7aed1361533ee786dd7195f4ccdf77db711521f6f"
   },
   {
    "sheet": "GreySeal_rock_wet.png",
@@ -254,8 +254,8 @@
      "loop": false
     }
    ],
-   "eyePixels": 359,
-   "rgbaSha256": "072eddbc02a81276b46e428106b3418f9dc58068772a114a087d24b8162e908d"
+   "eyePixels": 666,
+   "rgbaSha256": "d8a3589c342ea0ffde13200a97dc4ff4a926d724476a043d092d24d22c6f3d22"
   },
   {
    "sheet": "GreySeal_water_wet.png",
@@ -296,8 +296,8 @@
      "loop": false
     }
    ],
-   "eyePixels": 148,
-   "rgbaSha256": "0c27975a22c685632e892b969b54ea036997e9d357d8f9c0ed758bd209c87b8a"
+   "eyePixels": 264,
+   "rgbaSha256": "11b019c73184e2a24d4d4ff8ce016ea9463985bd51707adc342b5c55bf84c22d"
   },
   {
    "sheet": "GreySeal_water_height.png",
@@ -344,7 +344,7 @@
     "rangeMetres": 2,
     "reads": "metres above the pivot = zero + range x red / 255"
    },
-   "rgbaSha256": "25b61567e822db5e2fb48177c83a919b85766f3249b29fa7780da9a5315f095a"
+   "rgbaSha256": "5b73273bab58ac89827bd6edb3e553928dea1b06da9be516b28a03b2428ed3fa"
   },
   {
    "sheet": "GreySeal_water_under.png",
@@ -385,8 +385,8 @@
      "loop": false
     }
    ],
-   "eyePixels": 148,
-   "rgbaSha256": "59cbb2ee4fe8c6e349b6d0328067df3c6dfc2f375f0305f5ed41f8a9d4d2df49"
+   "eyePixels": 264,
+   "rgbaSha256": "d9538abceaf8e482005e12050e7787334b6a62d56227d8647572f4060c87f1f9"
   },
   {
    "sheet": "GreySeal_rock_brown_dry.png",
@@ -443,8 +443,8 @@
      "loop": false
     }
    ],
-   "eyePixels": 359,
-   "rgbaSha256": "1cab7ba0b1458fb56041ab0a860713f9d884312f24e900d9d3e3b74cabe729ea"
+   "eyePixels": 667,
+   "rgbaSha256": "00dea6cf2a47b84b43be27e65b5f9eec87fe1ee1ae21b92440db99417133a78a"
   },
   {
    "sheet": "GreySeal_rock_brown_wet.png",
@@ -501,8 +501,8 @@
      "loop": false
     }
    ],
-   "eyePixels": 359,
-   "rgbaSha256": "af4c090dc9be2e2206ec184bf9c4249eaf0646250d44a4759d5109fc8dc99e56"
+   "eyePixels": 666,
+   "rgbaSha256": "5ef193f7127c6d54c0ee1327a4963946e8f2b4609b1f00a9d1e22d05ba8a515e"
   },
   {
    "sheet": "GreySeal_rock_dark_dry.png",
@@ -559,8 +559,8 @@
      "loop": false
     }
    ],
-   "eyePixels": 359,
-   "rgbaSha256": "d48987c1480a6ab2d493f3d84d7cd0f306e02d24f08788b796a30d470fa043d3"
+   "eyePixels": 667,
+   "rgbaSha256": "d000daf3c2f749ba0f0d1e78c71b69d60e445d0bc3eef437d85101c9d634d863"
   },
   {
    "sheet": "GreySeal_rock_dark_wet.png",
@@ -617,8 +617,8 @@
      "loop": false
     }
    ],
-   "eyePixels": 359,
-   "rgbaSha256": "7e64470dd6e568505b53e4424cf37371d8e2914c7cd7874a6542d4e46dc44a3f"
+   "eyePixels": 666,
+   "rgbaSha256": "7be384d31ab1595973848c7b244ceed241ee07217e829d25883be7fdc3b8736e"
   },
   {
    "sheet": "GreySeal_water_brown_wet.png",
@@ -659,8 +659,8 @@
      "loop": false
     }
    ],
-   "eyePixels": 148,
-   "rgbaSha256": "bba4f718f405d28277cfa844826159d33ac963451a0e8714f7c7f9e338a99df9"
+   "eyePixels": 264,
+   "rgbaSha256": "6e1bce52c7e22476e1df36449f34e44583f0af77639de6bc5509c696f300d745"
   },
   {
    "sheet": "GreySeal_water_dark_wet.png",
@@ -701,8 +701,8 @@
      "loop": false
     }
    ],
-   "eyePixels": 148,
-   "rgbaSha256": "2efef6a5c2e13f6885f5c4a3839cddeb42bf0dd2e9576480b0a716e38d367e08"
+   "eyePixels": 264,
+   "rgbaSha256": "8f9e2324d6fa2e2c14f441573566bd72756dee1809ac81a3e3d32cc19654d0d0"
   }
  ]
 }

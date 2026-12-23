@@ -44,8 +44,9 @@
   const down = K.deg({ chest: -76, head: -4, loin: -4, stock: -4, fluke: 6, at: [0, 0, 0] });
   const tailZ = (i) => [-4.9, -4.55, -4.15, -4.05, -4.05, -4.2, -4.7, -5.5, -6.5, -7.6][i];
   const ARCH_END = C.along(bones, S, last, sAt(ARCH, ARCH[1] - 1), fp(0.1, 0.5, 0.2));
+  // the flukes are held tipped back: from behind and from either quarter both blades then show their white side
   const tailUp = (i) => { const t = [0.42, 0.68, 0.88, 1, 1, 1, 1, 1, 1, 1][i], p = K.mix(ARCH_END, down, t); p.at = [0, C.lerp(0.4, 0.0, t) - 5.2 * t + 0.4, C.lerp(ARCH_END.at[2], tailZ(i), t)];
-    p.fluke = { pitch: [-0.35, -0.25, -0.05, 0.12, 0.16, 0.10, 0.02, -0.04, -0.06, -0.06][i] }; p.stock = { pitch: C.lerp(p.stock.pitch, -0.02, t) }; return Object.assign(p, fp(0.2, 0.7, 0.2)); };
+    p.fluke = { pitch: [-0.35, -0.38, -0.42, -0.42, -0.38, -0.36, -0.33, -0.28, -0.20, -0.12][i] }; p.stock = { pitch: C.lerp(p.stock.pitch, -0.02, t) }; return Object.assign(p, fp(0.2, 0.7, 0.2)); };
   const anims = {
     travel: { ms: 420, loop: true, frames: K.N(8, (i, n) => Object.assign({ at: [0, 0, -DEPTH] }, K.beat(i, n, 0.20), fp(0, 0.35 + 0.10 * Math.sin(i / n * 2 * Math.PI), 0.10 * Math.cos(i / n * 2 * Math.PI)))) },
     rise: { ms: RISE[2], frames: K.N(RISE[1], (i) => C.along(bones, S, roll, sAt(RISE, i), fp(0.05, 0.4, 0.1))) },

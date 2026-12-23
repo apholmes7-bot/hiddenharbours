@@ -60,6 +60,7 @@
     "veer_right"
    ],
    "picture_frames": [],
+   "picture": "none",
    "counted_point": "none: no picture in this state; if one is needed use the pivot",
    "body_axis_depth_m": [
     0.62,
@@ -81,12 +82,54 @@
     "travel"
    ],
    "picture_frames": [
+    2,
     3,
     4,
     5
    ],
+   "picture": {
+    "moment": "Swimming",
+    "grade": "ordinary"
+   },
    "counted_point": {
-    "name": "fin_foot",
+    "name": "back",
+    "metres_ahead_of_pivot": [
+     0.203,
+     0.203,
+     0.203,
+     0.016,
+     -0.109,
+     -0.141,
+     -0.141,
+     -0.141
+    ],
+    "metres_above_still_water": [
+     0,
+     0,
+     0.138,
+     0.165,
+     0.299,
+     0.233,
+     0,
+     0
+    ]
+   },
+   "body_axis_depth_m": [
+    0.494,
+    0.288,
+    0.091,
+    -0.003,
+    0.05,
+    0.226,
+    0.441,
+    0.592
+   ],
+   "sea_marks": [
+    "wake_small",
+    "ring_small"
+   ],
+   "fin_foot": {
+    "use": "where the wake is placed, while it is above the water",
     "metres_ahead_of_pivot": [
      -0.145,
      -0.164,
@@ -107,21 +150,7 @@
      -0.188,
      -0.391
     ]
-   },
-   "body_axis_depth_m": [
-    0.494,
-    0.288,
-    0.091,
-    -0.003,
-    0.05,
-    0.226,
-    0.441,
-    0.592
-   ],
-   "sea_marks": [
-    "wake_small",
-    "ring_small"
-   ]
+   }
   },
   "dive": {
    "frames": 8,
@@ -133,12 +162,53 @@
     "travel"
    ],
    "picture_frames": [
+    2,
     3,
     4,
     5
    ],
+   "picture": {
+    "moment": "Swimming",
+    "grade": "ordinary"
+   },
    "counted_point": {
-    "name": "fin_foot",
+    "name": "back",
+    "metres_ahead_of_pivot": [
+     0.141,
+     0.141,
+     0.141,
+     -0.016,
+     -0.109,
+     -0.172,
+     -0.172,
+     -0.172
+    ],
+    "metres_above_still_water": [
+     0,
+     0,
+     0.141,
+     0.199,
+     0.298,
+     0.204,
+     0,
+     0
+    ]
+   },
+   "body_axis_depth_m": [
+    0.426,
+    0.211,
+    0.042,
+    -0.003,
+    0.059,
+    0.206,
+    0.441,
+    0.761
+   ],
+   "sea_marks": [
+    "wake_small"
+   ],
+   "fin_foot": {
+    "use": "where the wake is placed, while it is above the water",
     "metres_ahead_of_pivot": [
      -0.149,
      -0.171,
@@ -159,18 +229,7 @@
      -0.161,
      -0.478
     ]
-   },
-   "body_axis_depth_m": [
-    0.426,
-    0.211,
-    0.042,
-    -0.003,
-    0.059,
-    0.206,
-    0.441,
-    0.761
-   ],
-   "sea_marks": []
+   }
   },
   "veer_left": {
    "frames": 4,
@@ -182,6 +241,7 @@
     "travel"
    ],
    "picture_frames": [],
+   "picture": "none",
    "counted_point": "none: no picture in this state; if one is needed use the pivot",
    "body_axis_depth_m": [
     0.62,
@@ -201,6 +261,7 @@
     "travel"
    ],
    "picture_frames": [],
+   "picture": "none",
    "counted_point": "none: no picture in this state; if one is needed use the pivot",
    "body_axis_depth_m": [
     0.62,

@@ -2,8 +2,8 @@
  "rig": "docs/art/rigs/sea-mammals-1/rig/humpbackWhaleRig.js",
  "global": "HumpbackWhaleIso",
  "id": "wildlife.humpback_whale",
- "derivedFromRigSha256": "cb27be351589181b865be93f2bb3f51dfb508b36dd44339bcdf38ea59d2083e3",
- "derivedFromCoreSha256": "ad3530a2f6a819889f6b9216f2f25709210f631a1e8c534f2ae8caa3d4c16545",
+ "derivedFromRigSha256": "e42d11dd25bffc1d5704bfa9b6020b0583751b6085658785073ee19b5144cbd4",
+ "derivedFromCoreSha256": "d0a6006eb96ec21cb7041cc723ec47d4630941cdf7c509bbd17523f98a5b02af",
  "pixelsPerUnit": 32,
  "rowOrder": [
   "N",
@@ -466,20 +466,20 @@
    "coat": "wet",
    "cell": {
     "w": 522,
-    "h": 387
+    "h": 385
    },
    "pivotTopLeft": {
     "x": 261,
-    "y": 238
+    "y": 236
    },
    "pivotNormalisedBottomLeft": {
     "x": 0.5,
-    "y": 0.385013
+    "y": 0.387013
    },
    "rows": 8,
    "columns": 5,
    "width": 2610,
-   "height": 3096,
+   "height": 3080,
    "requiredMaxTextureSize": 4096,
    "columnOrder": [
     {
@@ -493,7 +493,7 @@
    ],
    "dropsBelowMetres": -1,
    "eyePixels": 0,
-   "rgbaSha256": "b8b330f5c4a4e397628651933ea43cba876c5d649ca44c32af981e67c36b9fd4"
+   "rgbaSha256": "eee5269976f7ebfcfb118b13bb5bb1ae13d8ffd4540fa0563d4186f2359f7c0f"
   },
   {
    "sheet": "HumpbackWhale_tail_up_b.png",
@@ -501,20 +501,20 @@
    "coat": "wet",
    "cell": {
     "w": 522,
-    "h": 387
+    "h": 385
    },
    "pivotTopLeft": {
     "x": 261,
-    "y": 238
+    "y": 236
    },
    "pivotNormalisedBottomLeft": {
     "x": 0.5,
-    "y": 0.385013
+    "y": 0.387013
    },
    "rows": 8,
    "columns": 5,
    "width": 2610,
-   "height": 3096,
+   "height": 3080,
    "requiredMaxTextureSize": 4096,
    "columnOrder": [
     {
@@ -528,7 +528,7 @@
    ],
    "dropsBelowMetres": -1,
    "eyePixels": 0,
-   "rgbaSha256": "c81ab2b07bacae2e5cb32c069d586f9008e71e1ced6fc8f536962c9fba2ae27f"
+   "rgbaSha256": "9477d77a8f3bcd89b100fee4dd35094e10e69d5ab061f9de59f25663f553e564"
   },
   {
    "sheet": "HumpbackWhale_tail_up_height_a.png",
@@ -536,20 +536,20 @@
    "coat": "wet",
    "cell": {
     "w": 522,
-    "h": 387
+    "h": 385
    },
    "pivotTopLeft": {
     "x": 261,
-    "y": 238
+    "y": 236
    },
    "pivotNormalisedBottomLeft": {
     "x": 0.5,
-    "y": 0.385013
+    "y": 0.387013
    },
    "rows": 8,
    "columns": 5,
    "width": 2610,
-   "height": 3096,
+   "height": 3080,
    "requiredMaxTextureSize": 4096,
    "columnOrder": [
     {
@@ -568,7 +568,7 @@
     "reads": "metres above the pivot = zero + range x red / 255"
    },
    "dropsBelowMetres": -1,
-   "rgbaSha256": "82c657f47ed7bed8d91742624f4eeab37d43a6d2ead3b74808e454fed6fa1c69"
+   "rgbaSha256": "3ea4139ad8e5a875a2b9dd4de3d75dcdf05202cd83d1de42cb54f009ba77d146"
   },
   {
    "sheet": "HumpbackWhale_tail_up_height_b.png",
@@ -576,20 +576,20 @@
    "coat": "wet",
    "cell": {
     "w": 522,
-    "h": 387
+    "h": 385
    },
    "pivotTopLeft": {
     "x": 261,
-    "y": 238
+    "y": 236
    },
    "pivotNormalisedBottomLeft": {
     "x": 0.5,
-    "y": 0.385013
+    "y": 0.387013
    },
    "rows": 8,
    "columns": 5,
    "width": 2610,
-   "height": 3096,
+   "height": 3080,
    "requiredMaxTextureSize": 4096,
    "columnOrder": [
     {
@@ -608,7 +608,7 @@
     "reads": "metres above the pivot = zero + range x red / 255"
    },
    "dropsBelowMetres": -1,
-   "rgbaSha256": "48ced1fee8a95cfe68f4ca675bd9b5a95206ed8c2e2e253e021d31a182e86447"
+   "rgbaSha256": "4557f767061cf60653e87e315b30ac99ef0e243617b8906d2d4ecbe80313f6c6"
   },
   {
    "sheet": "HumpbackWhale_tail_up_under_a.png",
@@ -616,20 +616,20 @@
    "coat": "wet",
    "cell": {
     "w": 522,
-    "h": 446
+    "h": 444
    },
    "pivotTopLeft": {
     "x": 261,
-    "y": 238
+    "y": 236
    },
    "pivotNormalisedBottomLeft": {
     "x": 0.5,
-    "y": 0.466368
+    "y": 0.468468
    },
    "rows": 8,
    "columns": 5,
    "width": 2610,
-   "height": 3568,
+   "height": 3552,
    "requiredMaxTextureSize": 4096,
    "columnOrder": [
     {
@@ -643,7 +643,7 @@
    ],
    "dropsBelowMetres": -3.4,
    "eyePixels": 0,
-   "rgbaSha256": "a73a8ab554379d351b24466d3ca9553cd35bbf9abf342f481bf849ba2219ef8e"
+   "rgbaSha256": "9bd69866e980ef1d58c972f35fc7ab1c860af69c069f0889b84991199171f362"
   },
   {
    "sheet": "HumpbackWhale_tail_up_under_b.png",
@@ -651,20 +651,20 @@
    "coat": "wet",
    "cell": {
     "w": 522,
-    "h": 446
+    "h": 444
    },
    "pivotTopLeft": {
     "x": 261,
-    "y": 238
+    "y": 236
    },
    "pivotNormalisedBottomLeft": {
     "x": 0.5,
-    "y": 0.466368
+    "y": 0.468468
    },
    "rows": 8,
    "columns": 5,
    "width": 2610,
-   "height": 3568,
+   "height": 3552,
    "requiredMaxTextureSize": 4096,
    "columnOrder": [
     {
@@ -678,7 +678,7 @@
    ],
    "dropsBelowMetres": -3.4,
    "eyePixels": 0,
-   "rgbaSha256": "1454203bbfc10842faf62b998576ac986639670be2b7d8cdd52ccc3324a81c4a"
+   "rgbaSha256": "fa46f86389a89310b15826952d1ebd276672ebc64c861659a82f9a794476a257"
   },
   {
    "sheet": "HumpbackWhale_dive_deep.png",

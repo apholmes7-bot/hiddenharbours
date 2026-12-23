@@ -3,7 +3,7 @@
  "global": "HarbourPorpoiseIso",
  "id": "wildlife.harbour_porpoise",
  "derivedFromRigSha256": "a5d00a9e1e682bdac2f54f2bae15b7522c9416a9f02fed5ce68f1942c431ae45",
- "derivedFromCoreSha256": "ad3530a2f6a819889f6b9216f2f25709210f631a1e8c534f2ae8caa3d4c16545",
+ "derivedFromCoreSha256": "d0a6006eb96ec21cb7041cc723ec47d4630941cdf7c509bbd17523f98a5b02af",
  "pixelsPerUnit": 32,
  "rowOrder": [
   "N",
@@ -45,6 +45,7 @@
     {
      "anim": "roll",
      "from": 0,
+     "firstFrame": 0,
      "frames": 8,
      "ms": 175,
      "loop": false
@@ -52,6 +53,7 @@
     {
      "anim": "dive",
      "from": 8,
+     "firstFrame": 0,
      "frames": 8,
      "ms": 175,
      "loop": false
@@ -85,6 +87,7 @@
     {
      "anim": "roll",
      "from": 0,
+     "firstFrame": 0,
      "frames": 8,
      "ms": 175,
      "loop": false
@@ -92,6 +95,7 @@
     {
      "anim": "dive",
      "from": 8,
+     "firstFrame": 0,
      "frames": 8,
      "ms": 175,
      "loop": false
@@ -130,6 +134,7 @@
     {
      "anim": "roll",
      "from": 0,
+     "firstFrame": 0,
      "frames": 8,
      "ms": 175,
      "loop": false
@@ -137,6 +142,7 @@
     {
      "anim": "dive",
      "from": 8,
+     "firstFrame": 0,
      "frames": 8,
      "ms": 175,
      "loop": false
@@ -170,6 +176,7 @@
     {
      "anim": "travel",
      "from": 0,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 140,
      "loop": true
@@ -177,6 +184,7 @@
     {
      "anim": "veer_left",
      "from": 6,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 160,
      "loop": false
@@ -184,6 +192,7 @@
     {
      "anim": "veer_right",
      "from": 10,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 160,
      "loop": false
@@ -217,6 +226,7 @@
     {
      "anim": "travel",
      "from": 0,
+     "firstFrame": 0,
      "frames": 6,
      "ms": 140,
      "loop": true
@@ -224,6 +234,7 @@
     {
      "anim": "veer_left",
      "from": 6,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 160,
      "loop": false
@@ -231,6 +242,7 @@
     {
      "anim": "veer_right",
      "from": 10,
+     "firstFrame": 0,
      "frames": 4,
      "ms": 160,
      "loop": false

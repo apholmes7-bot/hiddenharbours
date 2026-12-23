@@ -6,8 +6,8 @@
   "barMetres": 1,
   "barPixels": 60,
   "drawn": [
-   136,
-   37
+   135,
+   33
   ],
   "inStepsOf20": true,
   "small": {
@@ -20,8 +20,8 @@
    "barMetres": 1,
    "barPixels": 20,
    "drawn": [
-    45,
-    12
+    46,
+    11
    ],
    "inStepsOf20": true
   }

@@ -12,6 +12,21 @@ Everything is in `docs/art/rigs/sea-mammals-1/` (start with its `README.md`). No
    which draws it twice as long in the same 48 x 34 pixels. The size and which animals count as small are the game
    side's to settle, as data. What counts as in the frame stays 10 x 7 m.
 
+## Changed after the first look, 2026-12-23
+The four rulings above stand. These are new since the first version:
+- **The humpback's tail is seen from behind.** Her loop in `places/south-water.json` is turned, so she dives heading
+  north. Ten days of her schedule, sampled every 0.4 s: 50 tails, 400 samples with the tail up, **400 of 400 heading
+  north** (2 to 3 degrees west of it). Before, all came up north-east. `stand.humpback` moved with the loop. She still
+  comes within 360 s on every one of 1,283 visits in 30 days; longest wait 254 s, as before.
+- **The tail's pose:** the flukes are held tipped back, so both blades show their white from the north-west and the
+  north-east too. `HumpbackWhale_tail_up_*` changed size; so did the `tail_up` clip for the mesh.
+- **Fin wakes** are short, curved, torn shreds in softer tones. A resting pilot whale has none. Sizes changed.
+- **Splashes** are uneven torn foam, higher on one side. **The footprint** is one smooth patch in one quiet tone. It is
+  solid, as every mark but blow and splash; if the game can smooth its own water there instead, that will look better.
+- **What counts as a picture** is one rule now (see Camera, below). Sidecars and `habits/species.json` follow it.
+- **The seal:** bigger eyes, a paler muzzle on the pale and dark coats, no white dashes along the back in `Seal.png`, and a new plate with
+  whiskers, a clearer flipper and less belly.
+
 ## The seal, two ways
 - **Sheet A, `sheets/Seal.png`, fits today's code frame for frame:** 480 x 200, same cells, pivot, facing and spare
   cells, coats by multiplying. **The game must cast a shadow first:** the old sheet had one painted, this has none.
@@ -28,15 +43,26 @@ Everything is in `docs/art/rigs/sea-mammals-1/` (start with its `README.md`). No
   drawn at, `body_axis_depth_m`) x 0.766 x 32 pixels.
 - **Habits.** Copy `habits/seaMammalHabits.js`; `vectors/` holds 240 schedule rows or more a species and three boat
   runs each. Ask it from `totalSeconds`; save nothing.
-- **Mesh.** `bodyMesh()` and `clips()` are ready. For the humpback, 421 MiB of pictures against 167 KB. **Ruled: a mesh** (below).
+- **Mesh.** `bodyMesh()` and `clips()` are ready. For the humpback, 420 MiB of pictures against 167 KB. **Ruled: a mesh** (below).
 
 ## Camera (`Photography/PhotoCamera.asset`)
 - A **Subjects** row for each animal (names in `WORDS.md`), and a **Places** row for `region.south_water`.
-- **Poses are saved as numbers.** Diving counts as unseen, 0 to 2 as on land. So: roll, log, spyhop, rise and arch are
-  **Swimming**; travel, veer and dive are **Diving**. **"Tail up" needs a new pose at the end** (5), with
-  `PoseCount`, `PoseQuality`, `PoseWords` and `SaveMigration`.
+- **What counts as a picture.** A back at the surface is an ordinary picture, moment **Swimming**, for every animal:
+  every frame of rise, roll, arch or dive with at least 0.10 m of the animal out of still water, and the pilot whale's
+  resting and standing. The humpback's raised tail is the **fine** one. A frame with nothing above the water is no
+  picture: travel, veer, and the dives of the minke and the humpback.
+- **So the frames are** (`picture_frames`; `picture` gives moment and grade):
+
+  | | rise | roll | arch | dive | other |
+  |---|---|---|---|---|---|
+  | Porpoise | | 2 to 5 | | 2 to 5 | |
+  | Pilot whale | | 0 to 9 | | all | rest: all; standing 2 to 6 |
+  | Minke | 3 to 4 | all | all | none | |
+  | Humpback | 1 to 3 | all | all | none | tail up 0 to 7, fine |
+- **No new saved pose is asked for,** and no change to the save. The game side handles the tail's moment by its name.
 - **The counted point is not the pivot.** The sidecars give it per frame (`counted_point`, metres ahead of the pivot):
-  the foot of the fin, the eye, the water line under the root of the tail. The seal stays as today.
+  the middle of the back that is out, the foot of the fin when resting, the eye when standing, the water line under the
+  root of the tail. The seal stays as today. `fin_foot` is given apart, for placing the wake.
 
 ## Field guide
 Plates go in steps of 20 pixels a metre with a bar of 1 m at most. The minke (18) and humpback (11) are off those steps
@@ -86,12 +112,12 @@ Over 2048 a sheet is shrunk in silence unless its import size is raised: **use t
 | `HumpbackWhale_arch.png` | 3040 x 2016 | 380 x 252 | 190, 105 | 4096 |
 | `HumpbackWhale_arch_height.png` | 3040 x 2016 | 380 x 252 | 190, 105 | 4096 |
 | `HumpbackWhale_arch_under.png` | 3856 x 2568 | 482 x 321 | 241, 105 | 4096 |
-| `HumpbackWhale_tail_up_a.png` | 2610 x 3096 | 522 x 387 | 261, 238 | 4096 |
-| `HumpbackWhale_tail_up_b.png` | 2610 x 3096 | 522 x 387 | 261, 238 | 4096 |
-| `HumpbackWhale_tail_up_height_a.png` | 2610 x 3096 | 522 x 387 | 261, 238 | 4096 |
-| `HumpbackWhale_tail_up_height_b.png` | 2610 x 3096 | 522 x 387 | 261, 238 | 4096 |
-| `HumpbackWhale_tail_up_under_a.png` | 2610 x 3568 | 522 x 446 | 261, 238 | 4096 |
-| `HumpbackWhale_tail_up_under_b.png` | 2610 x 3568 | 522 x 446 | 261, 238 | 4096 |
+| `HumpbackWhale_tail_up_a.png` | 2610 x 3080 | 522 x 385 | 261, 236 | 4096 |
+| `HumpbackWhale_tail_up_b.png` | 2610 x 3080 | 522 x 385 | 261, 236 | 4096 |
+| `HumpbackWhale_tail_up_height_a.png` | 2610 x 3080 | 522 x 385 | 261, 236 | 4096 |
+| `HumpbackWhale_tail_up_height_b.png` | 2610 x 3080 | 522 x 385 | 261, 236 | 4096 |
+| `HumpbackWhale_tail_up_under_a.png` | 2610 x 3552 | 522 x 444 | 261, 236 | 4096 |
+| `HumpbackWhale_tail_up_under_b.png` | 2610 x 3552 | 522 x 444 | 261, 236 | 4096 |
 | `HumpbackWhale_dive_deep.png` | 2628 x 3944 | 438 x 493 | 219, 112 | 4096 |
 | `HumpbackWhale_travel_under.png` | 4016 x 2992 | 502 x 374 | 251, 116 | 4096 |
 | `HumpbackWhale_travel_deep.png` | 4016 x 2992 | 502 x 374 | 251, 116 | 4096 |
@@ -131,12 +157,12 @@ Over 2048 a sheet is shrunk in silence unless its import size is raised: **use t
 | `SeaMark_blow_pilot.png` | 224 x 28 | 32 x 28 | 15, 26 | 256 |
 | `SeaMark_blow_minke.png` | 296 x 54 | 37 x 54 | 18, 52 | 512 |
 | `SeaMark_blow_humpback.png` | 1056 x 75 | 88 x 75 | 42, 73 | 2048 |
-| `SeaMark_splash_small.png` | 200 x 27 | 40 x 27 | 18, 14 | 256 |
-| `SeaMark_splash_middle.png` | 552 x 65 | 92 x 65 | 42, 33 | 1024 |
-| `SeaMark_splash_large.png` | 1393 x 134 | 199 x 134 | 103, 69 | 2048 |
+| `SeaMark_splash_small.png` | 150 x 27 | 30 x 27 | 17, 10 | 256 |
+| `SeaMark_splash_middle.png` | 582 x 53 | 97 x 53 | 53, 30 | 1024 |
+| `SeaMark_splash_large.png` | 1169 x 122 | 167 x 122 | 66, 60 | 2048 |
 | `SeaMark_ring_small.png` | 324 x 38 | 54 x 38 | 24, 19 | 512 |
 | `SeaMark_ring_large.png` | 994 x 101 | 142 x 101 | 62, 49 | 1024 |
-| `SeaMark_footprint.png` | 1256 x 112 | 157 x 112 | 68, 54 | 2048 |
-| `SeaMark_wake_small.png` | 156 x 216 | 39 x 27 | 19, 13 | 256 |
-| `SeaMark_wake_large.png` | 452 x 584 | 113 x 73 | 56, 36 | 1024 |
+| `SeaMark_footprint.png` | 968 x 79 | 121 x 79 | 66, 41 | 1024 |
+| `SeaMark_wake_small.png` | 188 x 248 | 47 x 31 | 23, 15 | 256 |
+| `SeaMark_wake_large.png` | 492 x 632 | 123 x 79 | 61, 39 | 1024 |
 | `Seal.png` | 480 x 200 | 80 x 40 | 40, 32 | 512 |

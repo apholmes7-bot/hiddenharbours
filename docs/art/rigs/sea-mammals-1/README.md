@@ -10,7 +10,7 @@ places, plates and words. For watching and photographing only. Nothing here has 
 |---|---|
 | `rig/` | one rig an animal, on `mammalCore.js` (bones, body, painter); the whales also need `cetaceanKit.js`; `seaMarksRig.js` draws blows, splashes, rings, wakes, the footprint |
 | `sheets/`, `contracts/` | the pictures, and one contract an animal: cells, pivots, columns, height scale, hashes. `weighing.json`: pictures against mesh |
-| `gameplay/` | per state: speed, frame time, loop, ways out, picture frames, the counted point |
+| `gameplay/` | per state: speed, frame time, loop, ways out, picture frames with moment and grade, the counted point, the foot of the fin |
 | `habits/` | `seaMammalHabits.js` (the engine) and `species.json` (its numbers) |
 | `places/` | St Peters and South Water: loops, bed, rises, tide, standing places |
 | `vectors/` | recorded answers for the game side's copy |
@@ -72,7 +72,10 @@ Sources, and what no source could be found for, are in `FACTS.md`.
 
 - **Picture hours:** porpoise 5 to 20, whales 6 to 20. Present a little longer than that. Seasons: High Summer and The
   Turn; the minke also in Early Spring.
-- **Longest wait** in 30 calm days: porpoise 73 s (59 s in the south), minke 201 s, pilot whale 161 s, humpback 254 s.
+- **What is a picture:** any frame with 0.10 m or more of a back out of the water, an ordinary one; the humpback's raised
+  tail, the fine one. Nothing above the water, no picture.
+- **Longest wait** in 30 calm days: porpoise 72 s (58 s in the south), minke 200 s, pilot whale 161 s, the humpback's
+  tail 254 s. She always dives heading north, so the tail is seen from behind.
 
 ## Pictures at 48 x 34 (`previews/5-album-1x-and-3x.png`)
 | Picture | What can still be known |
@@ -82,17 +85,18 @@ Sources, and what no source could be found for, are in `FACTS.md`.
 | Pilot whales resting | dark backs in a row, and the broad fin |
 | Pilot whale standing | an upright dark shape |
 | Minke | long back and hooked fin |
-| Humpback tail | unmistakable from behind; weaker from the side; dark from the front |
+| Humpback tail | unmistakable from behind, which is how she dives; clear from the quarter behind; dark from the front |
 | Humpback back, side on | longer than the frame |
 
 ## Pictures or a mesh for the big whales?
-The humpback, three clips (travel under, roll, tail up): **421 MiB unpacked as pictures (2.2 MB of files), 167 KB as a
-bending mesh.** All its clips: 685 MiB against 174 KB. **Ruled 2026-12-23: a mesh for the humpback and the minke.** Seal and
+The humpback, three clips (travel under, roll, tail up): **420 MiB unpacked as pictures (2.2 MB of files), 167 KB as a
+bending mesh.** All its clips: 684 MiB against 174 KB. **Ruled 2026-12-23: a mesh for the humpback and the minke.** Seal and
 porpoise stay pictures (0.8 MB of files together).
 
 ## Known weak spots
 - The porpoise is truly small: 28 pixels of back. It reads by its roll, much less in a still.
 - A seal's head in the water is 15 pixels wide. True size; smaller than the old sheet's.
-- The humpback's tail is thin seen edge on, from due east or west.
+- The humpback's tail is narrow seen edge on, from due east or west. Her schedule never shows it so; a frightened one may.
+- The footprint is a solid patch of one tone. On a pale sea it reads darker than the water, not smoother.
 - Our pilot whale is 5 m, as asked. The sources say that is a small one.
 - The checks cover courses that run straight or curve gently, not a skipper who hunts an animal.

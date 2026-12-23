@@ -167,7 +167,7 @@
         let nx = u * A[0] + v * B2[0] + t * C2[0], ny = u * A[1] + v * B2[1] + t * C2[1], nz = u * A[2] + v * B2[2] + t * C2[2]; const nm = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1; nx /= nm; ny /= nm; nz /= nm;
         const mat = spec.paint(shells[pk].name, r, coat), m = MATS[mat] || MATS[spec.fallback], th = m.steps || spec.steps, sd = nx * L[0] + ny * L[1] + nz * L[2];
         let q = 0; while (q < th.length && sd > th[q]) q++;
-        if (m.sheen) { const sp = nx * HV[0] + ny * HV[1] + nz * HV[2]; for (let s = 0; s < m.sheen.length; s++) if (sp > m.sheen[s]) q = th.length + 1 + s; }
+        if (m.sheen) { const sp = nx * HV[0] + ny * HV[1] + nz * HV[2]; for (let s = 0; s < (opts.light === 'top' ? 1 : m.sheen.length); s++) if (sp > m.sheen[s]) q = th.length + 1 + s; }
         key[i] = tone(mat, q); }
       /* 4 x 4 samples to one pixel: solid when half covered (a thin fin when a quarter is) */
       const out = new Int16Array(w * h).fill(-1), Z = new Float32Array(w * h), dep = new Float32Array(w * h).fill(Infinity), pid = new Uint8Array(w * h), kn = new Int16Array(4096), ks = new Int16Array(16);
