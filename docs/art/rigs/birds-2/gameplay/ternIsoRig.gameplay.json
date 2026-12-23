@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "ternIsoRig.js",
   "exportSymbol": "TernIso",
-  "derivedFromRigSha256": "6cf4f78639c973fdcf2bf72f0bf0442d48917000176ef8e87257584e50c0613c",
+  "derivedFromRigSha256": "52101173a9c5348fdff2245ecde7d701a30302e9a1171699aa004aff9275a678",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",
@@ -123,7 +123,12 @@
       "loop": false,
       "next": "dip",
       "travel": 0.5,
-      "note": "tips over, half folds, falls bill first; hold f3 until the water",
+      "hold_frames": [
+        2,
+        3
+      ],
+      "hold_ms": 260,
+      "note": "tips over, half folds, falls bill first; then falls with f2 and f3 in turn (hold_frames, hold_ms each: wings let out a little, drawn in again) until the water",
       "surface": "air",
       "gull_fallback": "dive",
       "baked_z": [

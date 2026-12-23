@@ -107,4 +107,15 @@ function bill(G,states){ const R=G.R,{W,H}=R,out=[], sand=SANDS.map(h=>lab(rgbOf
   for (const a of states) for (const f of frames(R,a)) for (const d of [1,2,3,5,6,7]){ const p=G.cell(a,f,d); let n=0,k=0; for (let i=0;i<W*H*4;i+=4){ if (p[i+3]!==255) continue; const l=set.get([p[i],p[i+1],p[i+2]].join()); if (l===undefined||p[i-1]&&p[i+7]&&p[i+3-W*4]&&p[i+3+W*4]) continue; n++; if (sand.every(s=>Math.abs(s-l)>=BILL.L)) k++; }
     if (n<3) continue; least=Math.min(least,k/n); if (k/n<BILL.share) out.push(a+' f'+f+' d'+d+': only '+k+' of '+n+' bill pixels stand off the sand'); }
   return { faults:out, note:'at least '+(least*100).toFixed(0)+' % of the bill stands off every sand' }; }
-Object.assign(module.exports,{ wing, front, bill, layered });
+/* a dark bird needs a light side and an eye: three steps or more over at least 12 L, each on 6 % of the bird, in every heading, and
+   the eye in every heading from which the face shows */
+const SIDE={ steps:3, L:12, share:0.06 };
+function lightSide(G,states){ const R=G.R,out=[]; let least=99,fewest=99; for (const a of states) for (const d of D8){ const p=G.cell(a,0,d), c=new Map(); let all=0; for (let i=0;i<p.length;i+=4) if (p[i+3]===255){ all++; const k=[p[i],p[i+1],p[i+2]].join(); c.set(k,(c.get(k)||0)+1); }
+    const l=[...c].filter(([,n])=>n/all>=SIDE.share).map(([k])=>lab(k.split(',').map(Number))[0]), w=l.length?Math.max(...l)-Math.min(...l):0; least=Math.min(least,w); fewest=Math.min(fewest,l.length); if (l.length<SIDE.steps||w<SIDE.L) out.push(a+' d'+d+': '+l.length+' tones over '+w.toFixed(0)+' L ('+SIDE.steps+' over '+SIDE.L+' wanted)');
+    if (d>1&&d<7&&!(R.marksOf(d,{anim:a,frame:0}).eye||[]).length) out.push(a+' d'+d+': no eye'); }
+  return { faults:out, note:'at least '+fewest+' tones over '+least.toFixed(0)+' L, an eye in every heading that shows the face' }; }
+/* a fall that lasts longer than its clip must not freeze: from the clip's own height at its own speed, no picture stands over 0.5 s */
+const FALL={ still:0.5 };
+function falls(G,a){ const c=G.sidecar().STATES[a], T=Math.max(...c.alt)/-c.vz, clip=c.frames*c.ms/1000, hold=c.hold_frames?c.hold_ms/1000:T-clip+c.ms/1000, longest=Math.max(c.ms/1000,Math.min(hold,T)), n=c.hold_frames?new Set(c.hold_frames).size:1, note=a+': '+T.toFixed(1)+' s from '+Math.max(...c.alt)+' m, one picture stands at most '+longest.toFixed(2)+' s';
+  return { note, faults: longest>FALL.still?[note+' ('+FALL.still+' allowed)']:c.hold_frames&&(n<2||c.hold_frames.some(f=>f>=c.frames))?[a+': hold_frames are not two pictures of the clip']:[] }; }
+Object.assign(module.exports,{ wing, front, bill, lightSide, falls, layered });
