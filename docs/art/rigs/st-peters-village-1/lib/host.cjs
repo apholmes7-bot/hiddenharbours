@@ -45,15 +45,16 @@ function unpng(buf, what) { if (buf.readUInt32BE(0) !== 0x89504e47) throw new Er
 const cache = new Map(), pngs = new Map();
 const readPng = (rel) => { if (!pngs.has(rel)) pngs.set(rel, unpng(fs.readFileSync(path.join(ROOT, rel)), rel)); return pngs.get(rel); };
 /* one of the game's own sprites, cut and pivoted as its .meta says. `name` picks the cell of a sliced sheet (a number: its order) */
-function game(rel, name) { const key = rel + '|' + name; if (cache.has(key)) return cache.get(key);
+function game(rel, name) { const key = rel + '|' + (typeof name === 'object' ? JSON.stringify(name) : name); if (cache.has(key)) return cache.get(key);
   const meta = fs.readFileSync(path.join(ROOT, rel + '.meta'), 'utf8'), im = readPng(rel), cells = [];
   const re = /name: (\S+)\n\s+rect:\n\s+serializedVersion: 2\n\s+x: ([\d.]+)\n\s+y: ([\d.]+)\n\s+width: ([\d.]+)\n\s+height: ([\d.]+)\n\s+alignment: (\d+)\n\s+pivot: \{x: ([-\d.e]+), y: ([-\d.e]+)\}/g;
   let m; while ((m = re.exec(meta))) cells.push({ name: m[1], x: +m[2], y: +m[3], w: +m[4], h: +m[5], al: +m[6], pv: [+m[7], +m[8]] });
   if (!cells.length) { const q = /spritePivot: \{x: ([-\d.e]+), y: ([-\d.e]+)\}/.exec(meta), al = +(/\n\s+alignment: (\d+)/.exec(meta) || [0, 9])[1]; cells.push({ name: '', x: 0, y: 0, w: im.w, h: im.h, al, pv: q ? [+q[1], +q[2]] : [0.5, 0] }); }
-  const c = typeof name === 'number' ? cells[name] : name ? cells.find(k => k.name === name || k.name.endsWith(name)) : cells[0]; if (!c) throw new Error(rel + ': no sprite ' + name + ' in ' + cells.map(k => k.name));
+  const c = name && typeof name === 'object' ? { name: '', x: name.rect[0], y: name.rect[1], w: name.rect[2], h: name.rect[3], al: 9, pv: name.pivot } : typeof name === 'number' ? cells[name] : name ? cells.find(k => k.name === name || k.name.endsWith(name)) : cells[0]; if (!c) throw new Error(rel + ': no sprite ' + name + ' in ' + cells.map(k => k.name));
   const pv = c.al === 9 ? c.pv : c.al === 7 ? [0.5, 0] : c.al === 0 ? [0.5, 0.5] : c.pv, top = im.h - c.y - c.h, cut = (I) => { const r = new Uint8Array(c.w * c.h * 4); for (let y = 0; y < c.h; y++) r.set(I.rgba.subarray(((top + y) * im.w + c.x) * 4, ((top + y) * im.w + c.x + c.w) * 4), y * c.w * 4); return r; };
   const s = { w: c.w, h: c.h, px: Math.round(pv[0] * c.w), py: Math.round((1 - pv[1]) * c.h), rgba: cut(im), src: rel };
   const em = rel.replace(/\.png$/, '_emit.png'); if (fs.existsSync(path.join(ROOT, em))) { const e = readPng(em); if (e.w === im.w && e.h === im.h) { const r = cut(e); s.emit = new Uint8Array(c.w * c.h); for (let i = 0; i < s.emit.length; i++) s.emit[i] = r[i * 4]; } }
+  const sn = 'Assets/_Project/Art/Resources/HouseSnow/' + path.basename(rel); if (fs.existsSync(path.join(ROOT, sn))) { const e = readPng(sn); if (e.w === im.w && e.h === im.h) { const r = cut(e); s.snow = new Uint8Array(c.w * c.h); for (let i = 0; i < s.snow.length; i++) s.snow[i] = r[i * 4]; } }
   cache.set(key, s); return s; }
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 module.exports = { KIT, RIGS, ROOT, PARTS, HOUSE, TREE, yard, house, people, trees, png, grey, unpng, readPng, game, sha, SH };

@@ -15,6 +15,8 @@ git lfs pull --include="Assets/_Project/Art/Sprites/**,Assets/_Project/Art/Folia
 node docs/art/rigs/st-peters-village-1/tools/extract-today.cjs   # data/today.json, read from the scene
 node docs/art/rigs/st-peters-village-1/tools/build-plan.cjs      # plan/st-peters-village-1.plan.json
 node docs/art/rigs/st-peters-village-1/scenes.cjs [sheet ...]    # review/*.png
+node docs/art/rigs/st-peters-village-1/bake.cjs [--out folder]   # every sheet, _mask, _normal, _emit, snow, manifest.json (about 50 s)
+node docs/art/rigs/st-peters-village-1/checks/check.cjs          # every check, with two bakes (about two minutes)
 ```
 
 `SPV1_CACHE=<folder>` keeps rendered sprites between runs while you work. A picture's key holds the hash of every script it could
@@ -25,10 +27,11 @@ have been drawn by, so an edit is never served stale.
 `review/audit-1-houses-today.png` (every standing house at 1x, by day, by night and as a black shape) and
 `review/audit-2-map-today.png` (the village drawn from the scene).
 
-- **Told apart as black shapes: two of eight.** The harbour gable is itself, and the white farmhouse is the same shape, larger.
-  The school, the sage cottage, the cream saltbox, the white gable, the one-man house and the red saltbox are one shape: a tall
-  box with a peak and a porch. By day colour saves them; at night it does not. The one-man house is the white gable's picture.
-- **The middle is bare.** In the square's view 82 % of the picture is plain grass or dirt.
+- **As black shapes, only the harbour gable is really itself.** The others are one idea: a tall box with a peak and a porch. Five
+  pairs of the 28 differ in less than 12 % of their joined area: the white gable and the one-man house (0 %, the same picture), the
+  cream and red saltboxes (3.6 %), the sage cottage with the cream saltbox (8.2 %), with the school (8.3 %) and with the red
+  saltbox (10.0 %). By day colour saves them; at night it does not.
+- **The middle is bare.** In the square's view 83 % of the picture is plain grass or dirt.
 - **Three buildings never moved, not two.** The brief names the white farmhouse (21, 26) and the red saltbox (25, 8). The **post
   office** also still stands at its old place, (15, 43), behind the row, while its path runs to an empty lot at (18.2, 33).
 - **The white farmhouse stands on the street.** Its footprint reaches y 29; Green Row runs y 27.0 to 29.6.
@@ -39,3 +42,57 @@ have been drawn by, so an edit is never served stale.
 - The island already has a **fuel shed with a hand pump**, at (180.5, 4.2) by the wharf head, and a **hen house and run** in Aunt
   Ginny's yard (`island-yard-kit`). This kit draws what those do not: see the intake document.
 - The **ice house** is baked and has a prefab, and stands nowhere, as the brief says.
+
+## The plan
+
+`plan/st-peters-village-1.plan.json` holds it, in the village plan's own world units; `review/plan-2-map.png` draws it.
+`tools/build-plan.cjs` is where the numbers and their reasons are.
+
+**Three squares were drawn** (`review/plan-1-three-squares.png`), with the same pieces:
+
+- **A, the Hall Square: chosen.** East of the tavern, where both roads come in. The hall stands along its north side with its door to
+  the camera, the tavern's gable is its west side, Rose's red house its east, a low wall its south. One view holds the whole of it.
+- **B, the store court**, between the tavern and the street. The tavern's roof hides its south-west part, and no building's front is
+  in view: it reads as a car park between backs.
+- **C, the east court**, before the lots of the two moved houses. It is handsome, and nobody has a reason to go there.
+
+**The green** is apart from it, across the street from the school: a fence, two benches, a swing, a seesaw and two horseshoe pits
+round 7 x 6 m of grass with nothing on it. **The two lost houses** stand side by side on Rose's Lane, turned so their own front
+doors face it. **The hall stops short of the street**: its roof ends at y 27, so it hides nobody walking there.
+
+## The pieces
+
+| file | what |
+|---|---|
+| `parts/common.js` | paints, textures, windows, doors, roofs; global `SPV` |
+| `parts/houses.js` | the three new houses as dials on `houseIsoRig.js`, and the overlays that make six standing houses differ |
+| `parts/addons.js` | lean-to, back kitchen, storm porch, wall woodshed, cellar hatch, outside stair, wood box, wash line |
+| `parts/buildings.js` | the hall (two states), fuel shed (two), drum rack, fog bell (two), root cellar, boathouse, well |
+| `parts/square.js` | hearth, log bench, long table (set and bare), notice board, low wall, platform, horseshoe pit, seesaw, rope edge, bank steps, stile, plank bridge |
+| `parts/yards.js` | gate leaves, bean poles, flower border, chopping, washing, mending and potting pieces |
+| `stPetersVillage1.js` | the loader: global `StPetersVillage1` |
+
+**Drawn through the newest rig of its kind.** The houses are the village return's house rig. The rest is on `NmcStores`' builder, as the
+island's yard pieces are, lit by the same `CoastalPass.light`. The hall is not a house-rig house: that rig raises its eave with its
+size, and a hall is long and low.
+
+**The one-man house** keeps the white gable's footprint and door, so Basil's two rooms still fit under it. It has the wheelhouse of
+an old boat on its ridge for a lookout.
+
+**Overlays.** Each is only the pixels that differ from the sheet the game already has. The driver first redraws the committed sheet
+and stops if one pixel is different.
+
+**The eleven things the yard list asks for** (`review/yards-3-the-eleven-asked-for.png`): woodpile, rain barrel, birdbath, compost bin,
+doghouse, lilac, mailbox, raspberry row, rhubarb, rose bush and sandbox are **all good enough as `yardIsoRig.js` draws them**. The rain
+barrel carries a length of downpipe, so it must stand against a wall. One thing nobody asked about is not good enough: the dooryard
+clothesline reads as party bunting. `washPulley` replaces it.
+
+## What still reads wrong
+
+- The outside stair reads as a ladder from the front of the house. It needs a gable wall that faces the camera, and no standing house
+  has one free.
+- The freshly painted front of the cream saltbox is only a shade cleaner. The pail on its porch does more than the paint.
+- The school and the sage cottage differ by 12.2 %, a hair over the limit. The new houses are what make the row read as varied.
+- The well's trough and the wall's cap stones are pale and flat beside the houses.
+- The cobbles are my stand-in, one even tone from edge to edge. The ground kit's cobble will decide whether the square looks trodden.
+- The street between the Bluff Path and the store is still thin, and so is the grass between the flakes and the teacher’s cape.

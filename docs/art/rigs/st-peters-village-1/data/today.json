@@ -90,6 +90,7 @@
 {"id":"StPetersTavernStreet/walk_tavern>TavernStreet_walk_tavern","png":"Assets/_Project/Art/Sprites/TavernStreet/TavernStreet_walk_tavern.png","cell":null,"x":-8.313,"y":2.531},
 {"id":"StPetersTavernStreet/white_cedar>TavernStreet_white_cedar","png":"Assets/_Project/Art/Foliage/Trees/WhiteCedar_mature_summer.png","cell":"WhiteCedar_mature_summer_v2","x":-13.9,"y":8.2},
 {"id":"StPetersTavernStreet/woodpile>TavernStreet_woodpile","png":"Assets/_Project/Art/Sprites/Wharf/Decor/woodStack.png","cell":"woodStack_4","x":-19,"y":5.75},
+{"id":"StPetersTavernStreet/woodshed>TavernStreet_woodshed","png":"Assets/_Project/Art/Sprites/Buildings/Village/Village_ginnyWoodshed.png","cell":{"rect":[633,310,243,310],"pivot":[0.39917696,0.29032257]},"x":-17.3,"y":7.6},
 {"id":"StPetersVillageCommons/commons.st_peters.flake_yard/prop.stp_vl_common_bench_05","png":"Assets/_Project/Art/Sprites/Wharf/Decor/bench.png","cell":"bench_4","x":43.6,"y":30.7},
 {"id":"StPetersVillageCommons/commons.st_peters.flake_yard/prop.stp_vl_common_flake_01","png":"Assets/_Project/Art/Sprites/Wharf/Decor/codFlake.png","cell":"codFlake_4","x":36.6,"y":31.6},
 {"id":"StPetersVillageCommons/commons.st_peters.flake_yard/prop.stp_vl_common_flake_02","png":"Assets/_Project/Art/Sprites/Wharf/Decor/codFlake.png","cell":"codFlake_4","x":36.6,"y":34.2},

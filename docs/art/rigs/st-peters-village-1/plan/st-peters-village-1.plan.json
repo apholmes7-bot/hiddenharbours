@@ -131,9 +131,9 @@
    ]
   ],
   "clearMiddle": [
-   -12.2,
-   20.6,
-   -3.4,
+   -10.5,
+   21,
+   -3.3,
    24.8
   ],
   "why": "Open grass across the street from the school. South of it the tavern’s roof hides the ground up to y 18.8, so nothing is laid lower than that."
@@ -364,6 +364,50 @@
    "stays": true
   },
   {
+   "id": "tavern_woodshed",
+   "name": "the tavern’s woodshed",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Buildings/Village/Village_ginnyWoodshed.png",
+    "cell": {
+     "rect": [
+      633,
+      310,
+      243,
+      310
+     ],
+     "pivot": [
+      0.39917696,
+      0.29032257
+     ]
+    }
+   },
+   "at": [
+    -17.3,
+    7.6
+   ],
+   "cell": 2,
+   "footMetres": [
+    5.55,
+    4.09
+   ],
+   "footprint": [
+    -20.075,
+    6.285,
+    -14.525,
+    8.915
+   ],
+   "door": {
+    "at": [
+     -14.5,
+     7.6
+    ],
+    "wall": "s"
+   },
+   "sortY": 6.285,
+   "stays": true,
+   "shut": true
+  },
+  {
    "id": "net_loft",
    "name": "the red net loft",
    "art": {
@@ -440,7 +484,7 @@
     "cell": "_d4"
    },
    "at": [
-    22.6,
+    23.4,
     18
    ],
    "cell": 4,
@@ -449,14 +493,14 @@
     8.68
    ],
    "footprint": [
-    19.12,
+    19.92,
     15.21,
-    26.08,
+    26.88,
     20.79
    ],
    "door": {
     "at": [
-     22.6,
+     23.4,
      15.21
     ],
     "wall": "s"
@@ -477,7 +521,7 @@
     "cell": "_d4"
    },
    "at": [
-    38.2,
+    39.2,
     16.9
    ],
    "cell": 4,
@@ -486,14 +530,14 @@
     9.94
    ],
    "footprint": [
-    34.36,
+    35.36,
     13.705,
-    42.04,
+    43.04,
     20.095
    ],
    "door": {
     "at": [
-     38.2,
+     39.2,
      13.705
     ],
     "wall": "s"
@@ -577,6 +621,267 @@
     "mended"
    ],
    "why": "The weekly evening and the winter suppers. The north side of the square; its roof stops short of Green Row, so it hides nobody on the street."
+  },
+  {
+   "id": "teachers_cape",
+   "name": "the teacher’s cape",
+   "art": {
+    "house": "teachersCape"
+   },
+   "at": [
+    36.3,
+    43
+   ],
+   "cell": 2,
+   "footMetres": [
+    7,
+    6
+   ],
+   "footprint": [
+    32.8,
+    41.072,
+    39.8,
+    44.928
+   ],
+   "door": {
+    "at": [
+     36.3,
+     41.033
+    ],
+    "wall": "s"
+   },
+   "sortY": 41.072,
+   "isNew": true,
+   "why": "Eileen boards at the farmhouse; the school’s teacher gets a door of her own. Behind the flakes, off the Barren Gap. The ground this far north was not checked in the scene.",
+   "proposed": true
+  },
+  {
+   "id": "nurses_ell",
+   "name": "the nurse’s ell",
+   "art": {
+    "house": "nursesEll"
+   },
+   "at": [
+    64.4,
+    34.2
+   ],
+   "cell": 4,
+   "footMetres": [
+    6,
+    7
+   ],
+   "footprint": [
+    61.4,
+    30.06,
+    67.4,
+    36.45
+   ],
+   "door": {
+    "at": [
+     65.29,
+     30.06
+    ],
+    "wall": "s"
+   },
+   "sortY": 30.06,
+   "isNew": true,
+   "wing": {
+    "offMetres": [
+     0.89,
+     -4.97
+    ],
+    "sizeMetres": [
+     3.72,
+     2.94
+    ]
+   },
+   "why": "The empty twenty metres between the village and Aunt Ginny: the front wing is a surgery with its own door, so a patient never walks through the house."
+  },
+  {
+   "id": "boathouse",
+   "name": "the boathouse",
+   "art": {
+    "piece": "boathouse",
+    "o": {}
+   },
+   "at": [
+    -36.4,
+    40.2
+   ],
+   "cell": 4,
+   "footMetres": [
+    4.8,
+    6.6
+   ],
+   "footprint": [
+    -38.8,
+    38.079,
+    -34,
+    42.321
+   ],
+   "door": {
+    "at": [
+     -36.4,
+     38.079
+    ],
+    "wall": "s"
+   },
+   "sortY": 38.079,
+   "isNew": true,
+   "open": "s",
+   "proposed": true,
+   "why": "At the shore end of the Shore Walk, for a boat a boy could own. The ground there was not checked in the scene."
+  },
+  {
+   "id": "root_cellar",
+   "name": "the root cellar",
+   "art": {
+    "piece": "rootCellar",
+    "o": {}
+   },
+   "at": [
+    50.4,
+    14.2
+   ],
+   "cell": 4,
+   "footMetres": [
+    4.8,
+    3.6
+   ],
+   "footprint": [
+    48,
+    13.043,
+    52.8,
+    15.357
+   ],
+   "door": {
+    "at": [
+     50.4,
+     13.262
+    ],
+    "wall": "s"
+   },
+   "sortY": 13.043,
+   "isNew": true,
+   "why": "The island’s winter potatoes. It carries its own bank, so it can stand on the flat shelf, and it ends the lane."
+  },
+  {
+   "id": "fuel_shed",
+   "name": "the fuel shed",
+   "art": {
+    "piece": "fuelShedShut",
+    "o": {
+     "state": "painted"
+    }
+   },
+   "at": [
+    180.5,
+    4.2
+   ],
+   "cell": 4,
+   "footMetres": [
+    3.2,
+    2.2
+   ],
+   "footprint": [
+    178.9,
+    3.493,
+    182.1,
+    4.907
+   ],
+   "door": {
+    "at": [
+     179.65,
+     3.493
+    ],
+    "wall": "s"
+   },
+   "sortY": 3.493,
+   "isNew": true,
+   "far": true,
+   "states": [
+    "worn",
+    "painted"
+   ],
+   "replaces": "the open lean-to with a drum pump that stands on the same spot today",
+   "why": "What today’s lean-to becomes when it is put right."
+  },
+  {
+   "id": "ice_house",
+   "name": "the ice house",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Buildings/Village/Village_stPetersIceHouse.png",
+    "cell": "_d4"
+   },
+   "at": [
+    157.5,
+    9.5
+   ],
+   "cell": 4,
+   "footMetres": [
+    6.3,
+    8.75
+   ],
+   "footprint": [
+    154.35,
+    6.688,
+    160.65,
+    12.312
+   ],
+   "door": {
+    "at": [
+     157.5,
+     6.688
+    ],
+    "wall": "s"
+   },
+   "sortY": 6.688,
+   "far": true,
+   "proposed": true,
+   "shut": true,
+   "why": "On the slip road, one building west of the cannery it was built to feed."
+  },
+  {
+   "id": "fog_bell",
+   "name": "the fog bell",
+   "art": {
+    "piece": "fogBell",
+    "o": {
+     "state": "worn"
+    }
+   },
+   "at": [
+    205.6,
+    57.2
+   ],
+   "cell": 4,
+   "footMetres": [
+    2,
+    1.5
+   ],
+   "footprint": [
+    204.6,
+    56.718,
+    206.6,
+    57.682
+   ],
+   "door": {
+    "at": [
+     205.6,
+     56.718
+    ],
+    "wall": "s"
+   },
+   "sortY": 56.718,
+   "isNew": true,
+   "far": true,
+   "proposed": true,
+   "shut": true,
+   "states": [
+    "worn",
+    "painted"
+   ],
+   "why": "At the light, by the east end of the plank walk, where Alban can reach the rope."
   }
  ],
  "paths": [
@@ -588,7 +893,7 @@
    "surface": "gravel",
    "pts": [
     [
-     -19,
+     -17.5,
      28.3
     ],
     [
@@ -667,13 +972,13 @@
      11
     ],
     [
-     38.2,
+     50.4,
      11
     ]
    ],
    "ends": [
     "path:green_step",
-    "gate:white_farmhouse"
+    "path:walk_root_cellar"
    ],
    "route": "route.stpeters.cross_walk_east",
    "was": "y 12.5, stopping at the East Walk"
@@ -709,11 +1014,11 @@
    "surface": "dirt",
    "pts": [
     [
-     30.2,
+     31.2,
      28.3
     ],
     [
-     30.2,
+     31.2,
      11
     ]
    ],
@@ -803,12 +1108,12 @@
     ],
     [
      -17.5,
-     14.6
+     15.9
     ]
    ],
    "ends": [
     "path:green_row",
-    "gate:west_garden"
+    "seat:garden_bench"
    ],
    "route": "route.stpeters.garden_walk",
    "was": "joined to the Garden Path at y 12.5, which ran through the ground kept for the tavern"
@@ -1024,11 +1329,11 @@
    "surface": "flag",
    "pts": [
     [
-     22.6,
+     23.4,
      11
     ],
     [
-     22.6,
+     23.4,
      15.21
     ]
    ],
@@ -1046,11 +1351,11 @@
    "surface": "flag",
    "pts": [
     [
-     38.2,
+     39.2,
      11
     ],
     [
-     38.2,
+     39.2,
      13.7
     ]
    ],
@@ -1081,6 +1386,141 @@
     "door:island_hall"
    ],
    "route": "route.stpeters.island_hall_walk"
+  },
+  {
+   "id": "walk_root_cellar",
+   "name": "the walk to the root cellar",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "dirt",
+   "pts": [
+    [
+     50.4,
+     11
+    ],
+    [
+     50.4,
+     13.26
+    ]
+   ],
+   "ends": [
+    "path",
+    "door:root_cellar"
+   ],
+   "route": "route.stpeters.root_cellar_walk"
+  },
+  {
+   "id": "walk_teachers_cape",
+   "name": "the walk to the teacher’s cape",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "dirt",
+   "pts": [
+    [
+     41,
+     39.9
+    ],
+    [
+     36.3,
+     39.9
+    ],
+    [
+     36.3,
+     41.03
+    ]
+   ],
+   "ends": [
+    "path",
+    "door:teachers_cape"
+   ],
+   "route": "route.stpeters.teachers_cape_walk"
+  },
+  {
+   "id": "walk_nurses_ell",
+   "name": "the walk to the nurse’s ell",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "flag",
+   "pts": [
+    [
+     65.29,
+     26.8
+    ],
+    [
+     65.29,
+     30.06
+    ]
+   ],
+   "ends": [
+    "path",
+    "door:nurses_ell"
+   ],
+   "route": "route.stpeters.nurses_ell_walk"
+  },
+  {
+   "id": "walk_boathouse",
+   "name": "the walk to the boathouse",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "dirt",
+   "pts": [
+    [
+     -36.4,
+     34.5
+    ],
+    [
+     -36.4,
+     38.08
+    ]
+   ],
+   "ends": [
+    "path",
+    "door:boathouse"
+   ],
+   "route": "route.stpeters.boathouse_walk"
+  },
+  {
+   "id": "walk_basil_house",
+   "name": "the walk to Basil’s gambrel",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "dirt",
+   "pts": [
+    [
+     -24,
+     2
+    ],
+    [
+     -24,
+     5.88
+    ]
+   ],
+   "ends": [
+    "path",
+    "door:basil_house"
+   ],
+   "route": "route.stpeters.basil_house_walk"
+  },
+  {
+   "id": "walk_tavern",
+   "name": "the tavern’s landing",
+   "class": "footpath",
+   "widthMetres": 1.5,
+   "surface": "flag",
+   "pts": [
+    [
+     -7.25,
+     3.6
+    ],
+    [
+     -7.25,
+     5.83
+    ]
+   ],
+   "ends": [
+    "road",
+    "door:tavern"
+   ]
   },
   {
    "id": "green_crossing",
@@ -1122,51 +1562,51 @@
    "runs": [
     [
      [
-      18.7,
+      19.2,
       12.3
      ],
      [
-      21.700000000000003,
-      12.3
-     ]
-    ],
-    [
-     [
-      23.5,
-      12.3
-     ],
-     [
-      29.2,
+      22.5,
       12.3
      ]
     ],
     [
      [
-      29.2,
+      24.299999999999997,
       12.3
      ],
      [
-      29.2,
+      30.1,
+      12.3
+     ]
+    ],
+    [
+     [
+      30.1,
+      12.3
+     ],
+     [
+      30.1,
       22.4
      ]
     ],
     [
      [
-      29.2,
+      30.1,
       22.4
      ],
      [
-      18.7,
+      19.2,
       22.4
      ]
     ],
     [
      [
-      18.7,
+      19.2,
       22.4
      ],
      [
-      18.7,
+      19.2,
       12.3
      ]
     ]
@@ -1174,7 +1614,7 @@
    "gates": [
     {
      "at": [
-      22.6,
+      23.4,
       12.3
      ],
      "widthMetres": 1.8,
@@ -1190,51 +1630,51 @@
    "runs": [
     [
      [
-      31.6,
+      32.7,
       12.2
      ],
      [
-      37.300000000000004,
-      12.2
-     ]
-    ],
-    [
-     [
-      39.1,
-      12.2
-     ],
-     [
-      46.4,
+      38.300000000000004,
       12.2
      ]
     ],
     [
      [
-      46.4,
+      40.1,
       12.2
      ],
      [
-      46.4,
+      47.4,
+      12.2
+     ]
+    ],
+    [
+     [
+      47.4,
+      12.2
+     ],
+     [
+      47.4,
       21.8
      ]
     ],
     [
      [
-      46.4,
+      47.4,
       21.8
      ],
      [
-      31.6,
+      32.7,
       21.8
      ]
     ],
     [
      [
-      31.6,
+      32.7,
       21.8
      ],
      [
-      31.6,
+      32.7,
       12.2
      ]
     ]
@@ -1242,7 +1682,7 @@
    "gates": [
     {
      "at": [
-      38.2,
+      39.2,
       12.2
      ],
      "widthMetres": 1.8,
@@ -1448,24 +1888,22 @@
    "id": "hall_border_w",
    "group": "square",
    "art": {
-    "game": "Assets/_Project/Art/Sprites/Yard/Yard_borderBed.png",
-    "cell": "_d4"
+    "piece": "flowerBorder"
    },
    "at": [
-    4.9,
-    17.35
+    4.7,
+    17.3
    ]
   },
   {
    "id": "hall_border_e",
    "group": "square",
    "art": {
-    "game": "Assets/_Project/Art/Sprites/Yard/Yard_borderBed.png",
-    "cell": "_d4"
+    "piece": "flowerBorder"
    },
    "at": [
-    13.7,
-    17.35
+    13.9,
+    17.3
    ]
   },
   {
@@ -1500,8 +1938,8 @@
     "cell": "_4"
    },
    "at": [
-    3.7,
-    8.6
+    4.4,
+    8.15
    ]
   },
   {
@@ -1524,8 +1962,8 @@
     "cell": "_4"
    },
    "at": [
-    2.5,
-    26.4
+    -0.3,
+    26.55
    ]
   },
   {
@@ -1536,7 +1974,7 @@
     "cell": "_4"
    },
    "at": [
-    31.2,
+    32.6,
     26.5
    ]
   },
@@ -1560,8 +1998,8 @@
     "cell": "_4"
    },
    "at": [
-    -16.3,
-    27
+    -16.2,
+    26.6
    ]
   },
   {
@@ -1571,8 +2009,8 @@
     "piece": "woodRow"
    },
    "at": [
-    -27.8,
-    7.1
+    -27.9,
+    7
    ]
   },
   {
@@ -1582,8 +2020,8 @@
     "piece": "choppingBlock"
    },
    "at": [
-    -28.6,
-    6.2
+    -28.85,
+    6.1
    ]
   },
   {
@@ -1593,8 +2031,8 @@
     "piece": "splitHeap"
    },
    "at": [
-    -27.5,
-    6.05
+    -27.75,
+    5.85
    ]
   },
   {
@@ -1604,7 +2042,7 @@
     "piece": "woodRow"
    },
    "at": [
-    27.6,
+    28.4,
     14.3
    ]
   },
@@ -1615,7 +2053,7 @@
     "piece": "sawbuck"
    },
    "at": [
-    26.3,
+    27.1,
     13.4
    ]
   },
@@ -1626,7 +2064,7 @@
     "piece": "choppingBlock"
    },
    "at": [
-    27.8,
+    28.6,
     13.25
    ]
   },
@@ -1637,8 +2075,424 @@
     "piece": "splitHeap"
    },
    "at": [
-    28.3,
+    29.1,
     13.65
+   ]
+  },
+  {
+   "id": "wash_farm_1",
+   "group": "cluster:wash_farm",
+   "art": {
+    "piece": "washPulley"
+   },
+   "at": [
+    45.1,
+    19.6
+   ]
+  },
+  {
+   "id": "wash_farm_2",
+   "group": "cluster:wash_farm",
+   "art": {
+    "piece": "washTub"
+   },
+   "at": [
+    44.2,
+    18.4
+   ]
+  },
+  {
+   "id": "wash_farm_3",
+   "group": "cluster:wash_farm",
+   "art": {
+    "piece": "buckets"
+   },
+   "at": [
+    45.6,
+    18.1
+   ]
+  },
+  {
+   "id": "wash_farm_4",
+   "group": "cluster:wash_farm",
+   "art": {
+    "piece": "basket",
+    "o": {
+     "crop": "linen"
+    }
+   },
+   "at": [
+    46.5,
+    18.4
+   ]
+  },
+  {
+   "id": "wash_harbour_1",
+   "group": "cluster:wash_harbour",
+   "art": {
+    "piece": "washTub"
+   },
+   "at": [
+    -10.4,
+    44.7
+   ]
+  },
+  {
+   "id": "wash_harbour_2",
+   "group": "cluster:wash_harbour",
+   "art": {
+    "piece": "buckets"
+   },
+   "at": [
+    -11.4,
+    44.3
+   ]
+  },
+  {
+   "id": "wash_harbour_3",
+   "group": "cluster:wash_harbour",
+   "art": {
+    "piece": "stool"
+   },
+   "at": [
+    -9.4,
+    44.2
+   ]
+  },
+  {
+   "id": "mending_flakes_1",
+   "group": "cluster:mending_flakes",
+   "art": {
+    "piece": "meshHorse"
+   },
+   "at": [
+    37.6,
+    32.9
+   ]
+  },
+  {
+   "id": "mending_flakes_2",
+   "group": "cluster:mending_flakes",
+   "art": {
+    "piece": "stool"
+   },
+   "at": [
+    37.9,
+    32.1
+   ]
+  },
+  {
+   "id": "mending_flakes_3",
+   "group": "cluster:mending_flakes",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/buoyRack.png",
+    "cell": "_4"
+   },
+   "at": [
+    39.6,
+    33.2
+   ]
+  },
+  {
+   "id": "mending_flakes_4",
+   "group": "cluster:mending_flakes",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/netPile.png",
+    "cell": "_4"
+   },
+   "at": [
+    36.3,
+    32.1
+   ]
+  },
+  {
+   "id": "mending_flakes_5",
+   "group": "cluster:mending_flakes",
+   "art": {
+    "piece": "buckets"
+   },
+   "at": [
+    38.6,
+    31.8
+   ]
+  },
+  {
+   "id": "mending_boathouse_1",
+   "group": "cluster:mending_boathouse",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_sawhorses.png",
+    "cell": "_d4"
+   },
+   "at": [
+    -32.4,
+    36.9
+   ]
+  },
+  {
+   "id": "mending_boathouse_2",
+   "group": "cluster:mending_boathouse",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/crateStack.png",
+    "cell": "_4"
+   },
+   "at": [
+    -33.4,
+    37.7
+   ]
+  },
+  {
+   "id": "mending_boathouse_3",
+   "group": "cluster:mending_boathouse",
+   "art": {
+    "piece": "buckets"
+   },
+   "at": [
+    -31.7,
+    36.1
+   ]
+  },
+  {
+   "id": "potting_1",
+   "group": "cluster:potting",
+   "art": {
+    "piece": "pottingBench"
+   },
+   "at": [
+    -15.1,
+    18
+   ]
+  },
+  {
+   "id": "potting_2",
+   "group": "cluster:potting",
+   "art": {
+    "yard": "compostBin",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    -15.4,
+    16.7
+   ]
+  },
+  {
+   "id": "potting_3",
+   "group": "cluster:potting",
+   "art": {
+    "piece": "basket",
+    "o": {
+     "crop": "cabbage"
+    }
+   },
+   "at": [
+    -14.15,
+    17.6
+   ]
+  },
+  {
+   "id": "potting_4",
+   "group": "cluster:potting",
+   "art": {
+    "piece": "buckets"
+   },
+   "at": [
+    -14.7,
+    16.9
+   ]
+  },
+  {
+   "id": "children_gable_1",
+   "group": "cluster:children_gable",
+   "art": {
+    "yard": "sandbox",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    50.4,
+    31.2
+   ]
+  },
+  {
+   "id": "children_gable_2",
+   "group": "cluster:children_gable",
+   "art": {
+    "yard": "doghouse",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    49.2,
+    32.8
+   ]
+  },
+  {
+   "id": "children_gable_3",
+   "group": "cluster:children_gable",
+   "art": {
+    "piece": "stool"
+   },
+   "at": [
+    51.4,
+    31.6
+   ]
+  },
+  {
+   "id": "hens_flakes_1",
+   "group": "cluster:hens_flakes",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/StPeters/Yards/IslandYard_henHouse.png",
+    "cell": null
+   },
+   "at": [
+    44.65,
+    39.08
+   ]
+  },
+  {
+   "id": "hens_flakes_2",
+   "group": "cluster:hens_flakes",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/StPeters/Yards/IslandYard_henRunBack.png",
+    "cell": null
+   },
+   "at": [
+    45.6,
+    38.6
+   ],
+   "sortY": 39.35
+  },
+  {
+   "id": "hens_flakes_3",
+   "group": "cluster:hens_flakes",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/StPeters/Yards/IslandYard_henRunFront.png",
+    "cell": null
+   },
+   "at": [
+    45.6,
+    38.6
+   ],
+   "sortY": 37.83
+  },
+  {
+   "id": "hens_flakes_4",
+   "group": "cluster:hens_flakes",
+   "art": {
+    "piece": "basket"
+   },
+   "at": [
+    46.6,
+    37.4
+   ]
+  },
+  {
+   "id": "gate_nurse_1",
+   "group": "cluster:gate_nurse",
+   "art": {
+    "yard": "mailbox",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    63.9,
+    28.1
+   ]
+  },
+  {
+   "id": "gate_nurse_2",
+   "group": "cluster:gate_nurse",
+   "art": {
+    "yard": "roseBush",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    62.9,
+    28.8
+   ]
+  },
+  {
+   "id": "gate_nurse_3",
+   "group": "cluster:gate_nurse",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/bench.png",
+    "cell": "_4"
+   },
+   "at": [
+    61.4,
+    29
+   ]
+  },
+  {
+   "id": "drums_1",
+   "group": "cluster:drums",
+   "art": {
+    "piece": "drumRack"
+   },
+   "at": [
+    183.6,
+    4.6
+   ]
+  },
+  {
+   "id": "drums_2",
+   "group": "cluster:drums",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/jerryCans.png",
+    "cell": "_4"
+   },
+   "at": [
+    185.2,
+    4.4
+   ]
+  },
+  {
+   "id": "drums_3",
+   "group": "cluster:drums",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/handTruck.png",
+    "cell": "_4"
+   },
+   "at": [
+    182,
+    4.9
+   ]
+  },
+  {
+   "id": "porch_teacher_1",
+   "group": "cluster:porch_teacher",
+   "art": {
+    "piece": "flowerBorder"
+   },
+   "at": [
+    38.3,
+    40.8
+   ]
+  },
+  {
+   "id": "porch_teacher_2",
+   "group": "cluster:porch_teacher",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/bicycle.png",
+    "cell": "_4"
+   },
+   "at": [
+    39.4,
+    41.55
+   ]
+  },
+  {
+   "id": "porch_teacher_3",
+   "group": "cluster:porch_teacher",
+   "art": {
+    "yard": "birdbath",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    34.2,
+    40.1
    ]
   },
   {
@@ -1676,7 +2530,7 @@
    },
    "at": [
     -14.2,
-    24.2
+    23.5
    ]
   },
   {
@@ -1689,8 +2543,8 @@
     }
    },
    "at": [
-    -14,
-    22.2
+    -12.2,
+    22
    ]
   },
   {
@@ -1746,26 +2600,22 @@
    "id": "green_border_w",
    "group": "green",
    "art": {
-    "yard": "borderBed",
-    "o": {},
-    "cell": 4
+    "piece": "flowerBorder"
    },
    "at": [
-    -14.4,
-    26
+    -14.6,
+    25.85
    ]
   },
   {
    "id": "green_border_e",
    "group": "green",
    "art": {
-    "yard": "borderBed",
-    "o": {},
-    "cell": 4
+    "piece": "flowerBorder"
    },
    "at": [
-    -10.1,
-    25.95
+    -9,
+    25.85
    ]
   },
   {
@@ -1813,7 +2663,7 @@
    },
    "at": [
     -24,
-    14.6
+    19.6
    ]
   },
   {
@@ -1825,7 +2675,7 @@
    },
    "at": [
     -24,
-    16.12
+    21.12
    ]
   },
   {
@@ -1837,43 +2687,7 @@
    },
    "at": [
     -24,
-    17.64
-   ]
-  },
-  {
-   "id": "garden_hedge_3",
-   "group": "garden",
-   "art": {
-    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
-    "cell": "_d6"
-   },
-   "at": [
-    -24,
-    19.16
-   ]
-  },
-  {
-   "id": "garden_hedge_4",
-   "group": "garden",
-   "art": {
-    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
-    "cell": "_d6"
-   },
-   "at": [
-    -24,
-    20.68
-   ]
-  },
-  {
-   "id": "garden_hedge_5",
-   "group": "garden",
-   "art": {
-    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
-    "cell": "_d6"
-   },
-   "at": [
-    -24,
-    22.2
+    22.64
    ]
   },
   {
@@ -1881,13 +2695,13 @@
    "group": "garden",
    "art": {
     "game": "Assets/_Project/Art/Sprites/Wharf/Decor/bench.png",
-    "cell": "_4"
+    "cell": "_0"
    },
    "at": [
-    -20.6,
-    24.9
+    -17.5,
+    15.3
    ],
-   "faces": "s"
+   "faces": "n"
   },
   {
    "id": "garden_raspberry",
@@ -1898,47 +2712,19 @@
     "cell": 4
    },
    "at": [
-    -21.2,
-    23.4
-   ]
-  },
-  {
-   "id": "garden_barrel",
-   "group": "garden",
-   "art": {
-    "yard": "rainBarrel",
-    "o": {},
-    "cell": 4
-   },
-   "at": [
-    -18.7,
-    23.6
-   ]
-  },
-  {
-   "id": "garden_compost",
-   "group": "garden",
-   "art": {
-    "yard": "compostBin",
-    "o": {},
-    "cell": 4
-   },
-   "at": [
-    -15.4,
-    16.6
+    -24.6,
+    24
    ]
   },
   {
    "id": "garden_beans",
    "group": "garden",
    "art": {
-    "yard": "vegRows",
-    "o": {},
-    "cell": 4
+    "piece": "beanPoles"
    },
    "at": [
-    -15,
-    18
+    -14.95,
+    15.3
    ]
   },
   {
@@ -1953,7 +2739,7 @@
    },
    "at": [
     -21.2,
-    15.6
+    19.9
    ]
   },
   {
@@ -1968,7 +2754,7 @@
    },
    "at": [
     -21.2,
-    18.4
+    22.6
    ]
   },
   {
@@ -1983,19 +2769,18 @@
    },
    "at": [
     -21.2,
-    21.2
+    25.2
    ]
   },
   {
    "id": "rose_wash",
    "group": "yard:red_saltbox",
    "art": {
-    "game": "Assets/_Project/Art/Sprites/Yard/Yard_clothesline.png",
-    "cell": "_d4"
+    "piece": "washPulley"
    },
    "at": [
-    27,
-    19.2
+    24.9,
+    21.6
    ]
   },
   {
@@ -2007,7 +2792,7 @@
     "cell": 4
    },
    "at": [
-    20.4,
+    21,
     13.6
    ]
   },
@@ -2020,7 +2805,7 @@
     "cell": 4
    },
    "at": [
-    25,
+    25.7,
     13.4
    ]
   },
@@ -2035,20 +2820,8 @@
     }
    },
    "at": [
-    44,
+    45,
     14.6
-   ]
-  },
-  {
-   "id": "farm_wash",
-   "group": "yard:white_farmhouse",
-   "art": {
-    "game": "Assets/_Project/Art/Sprites/Yard/Yard_clothesline.png",
-    "cell": "_d4"
-   },
-   "at": [
-    44.2,
-    19.4
    ]
   },
   {
@@ -2060,8 +2833,320 @@
     "cell": 4
    },
    "at": [
-    33,
+    34,
     13.2
+   ]
+  },
+  {
+   "id": "store_border",
+   "group": "street",
+   "art": {
+    "piece": "flowerBorder"
+   },
+   "at": [
+    6.6,
+    31.6
+   ]
+  },
+  {
+   "id": "store_crates",
+   "group": "street",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/crateStack.png",
+    "cell": "_4"
+   },
+   "at": [
+    -0.6,
+    31.3
+   ]
+  },
+  {
+   "id": "post_border",
+   "group": "street",
+   "art": {
+    "piece": "flowerBorder"
+   },
+   "at": [
+    14.4,
+    32.4
+   ]
+  },
+  {
+   "id": "post_bench",
+   "group": "street",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/bench.png",
+    "cell": "_4"
+   },
+   "at": [
+    14.4,
+    31.2
+   ]
+  },
+  {
+   "id": "post_bicycle",
+   "group": "street",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/bicycle.png",
+    "cell": "_4"
+   },
+   "at": [
+    21.3,
+    32.4
+   ]
+  },
+  {
+   "id": "post_mailbox",
+   "group": "street",
+   "art": {
+    "yard": "mailbox",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    19.7,
+    30.4
+   ]
+  },
+  {
+   "id": "bluff_bench",
+   "group": "street",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/bench.png",
+    "cell": "_4"
+   },
+   "at": [
+    -4.6,
+    30.7
+   ]
+  },
+  {
+   "id": "bluff_rose",
+   "group": "street",
+   "art": {
+    "yard": "roseBush",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    -4.4,
+    33.4
+   ]
+  },
+  {
+   "id": "cream_rhubarb",
+   "group": "street",
+   "art": {
+    "yard": "rhubarb",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    25,
+    31.4
+   ]
+  },
+  {
+   "id": "gable_border",
+   "group": "street",
+   "art": {
+    "piece": "flowerBorder"
+   },
+   "at": [
+    55.6,
+    31.6
+   ]
+  },
+  {
+   "id": "cape_lilac",
+   "group": "street",
+   "art": {
+    "yard": "lilac",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    33.8,
+    40.2
+   ]
+  },
+  {
+   "id": "ell_border",
+   "group": "street",
+   "art": {
+    "piece": "flowerBorder"
+   },
+   "at": [
+    61.9,
+    29.7
+   ]
+  },
+  {
+   "id": "ell_lilac",
+   "group": "street",
+   "art": {
+    "yard": "lilac",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    68.6,
+    31.6
+   ]
+  },
+  {
+   "id": "farm_beans",
+   "group": "street",
+   "art": {
+    "piece": "beanPoles"
+   },
+   "at": [
+    44.6,
+    16.7
+   ]
+  },
+  {
+   "id": "farm_cabbage",
+   "group": "street",
+   "art": {
+    "piece": "kitchenGarden",
+    "o": {
+     "crop": "cabbage",
+     "stage": "ready"
+    }
+   },
+   "at": [
+    35,
+    24.4
+   ]
+  },
+  {
+   "id": "hedge_farm_a",
+   "group": "street",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d4"
+   },
+   "at": [
+    38,
+    24.9
+   ]
+  },
+  {
+   "id": "hedge_farm_b",
+   "group": "street",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d4"
+   },
+   "at": [
+    40.3,
+    24.9
+   ]
+  },
+  {
+   "id": "cellar_barrow",
+   "group": "street",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/wheelbarrow.png",
+    "cell": "_5"
+   },
+   "at": [
+    48.2,
+    12.6
+   ]
+  },
+  {
+   "id": "rose_hedge_13",
+   "group": "yard:red_saltbox",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d6"
+   },
+   "at": [
+    29.8,
+    13
+   ]
+  },
+  {
+   "id": "rose_hedge_14.52",
+   "group": "yard:red_saltbox",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d6"
+   },
+   "at": [
+    29.8,
+    14.52
+   ]
+  },
+  {
+   "id": "rose_hedge_16.04",
+   "group": "yard:red_saltbox",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d6"
+   },
+   "at": [
+    29.8,
+    16.04
+   ]
+  },
+  {
+   "id": "rose_hedge_17.56",
+   "group": "yard:red_saltbox",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Yard/Yard_hedgeRun.png",
+    "cell": "_d6"
+   },
+   "at": [
+    29.8,
+    17.56
+   ]
+  },
+  {
+   "id": "gate_rose",
+   "group": "gate",
+   "art": {
+    "piece": "gateLeaf",
+    "o": {
+     "kind": "postRail",
+     "open": 1
+    }
+   },
+   "at": [
+    23.4,
+    12.35
+   ]
+  },
+  {
+   "id": "gate_school",
+   "group": "gate",
+   "art": {
+    "piece": "gateLeaf",
+    "o": {
+     "kind": "postRail",
+     "open": 1
+    }
+   },
+   "at": [
+    -11.4,
+    30
+   ]
+  },
+  {
+   "id": "gate_harbour",
+   "group": "gate",
+   "art": {
+    "piece": "gateLeaf",
+    "o": {
+     "kind": "stone",
+     "open": 1
+    }
+   },
+   "at": [
+    -6.25,
+    41.55
    ]
   }
  ],
@@ -2084,8 +3169,8 @@
    "id": "post_green",
    "kind": "lanternPost",
    "at": [
-    3.7,
-    8.6
+    4.4,
+    8.15
    ],
    "lit": "dusk",
    "by": "whoever is last up from the slip"
@@ -2104,8 +3189,8 @@
    "id": "post_green_walk",
    "kind": "lanternPost",
    "at": [
-    2.5,
-    26.4
+    -0.3,
+    26.55
    ],
    "lit": "dusk",
    "by": "Marguerite, closing up"
@@ -2114,7 +3199,7 @@
    "id": "post_farm_walk",
    "kind": "lanternPost",
    "at": [
-    31.2,
+    32.6,
     26.5
    ],
    "lit": "dusk",
@@ -2134,8 +3219,8 @@
    "id": "post_bluff_walk",
    "kind": "lanternPost",
    "at": [
-    -16.3,
-    27
+    -16.2,
+    26.6
    ],
    "lit": "dusk",
    "by": "Junior"
@@ -2214,7 +3299,7 @@
    "id": "door_red_saltbox",
    "kind": "doorLantern",
    "at": [
-    23.5,
+    24.3,
     15.51
    ],
    "lit": "dusk to bedtime",
@@ -2224,7 +3309,7 @@
    "id": "door_white_farmhouse",
    "kind": "doorLantern",
    "at": [
-    39.1,
+    40.1,
     14.005
    ],
    "lit": "dusk to bedtime",
@@ -2251,6 +3336,76 @@
    "by": "the household"
   },
   {
+   "id": "door_teachers_cape",
+   "kind": "doorLantern",
+   "at": [
+    37.2,
+    41.333
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "door_nurses_ell",
+   "kind": "doorLantern",
+   "at": [
+    66.19,
+    30.36
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "door_boathouse",
+   "kind": "doorLantern",
+   "at": [
+    -35.5,
+    38.379
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "door_root_cellar",
+   "kind": "doorLantern",
+   "at": [
+    51.3,
+    13.562
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "door_fuel_shed",
+   "kind": "doorLantern",
+   "at": [
+    180.55,
+    3.793
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "door_ice_house",
+   "kind": "doorLantern",
+   "at": [
+    158.4,
+    6.988
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
+   "id": "door_fog_bell",
+   "kind": "doorLantern",
+   "at": [
+    206.5,
+    57.018
+   ],
+   "lit": "dusk to bedtime",
+   "by": "the household"
+  },
+  {
    "id": "hearth_fire",
    "kind": "fire",
    "at": [
@@ -2265,29 +3420,29 @@
    "id": "chopping_basil",
    "name": "a chopping corner",
    "at": [
-    -28,
-    6.6
+    -28.3,
+    6.4
    ],
    "parts": [
     [
      {
       "piece": "woodRow"
      },
-     0.2,
-     0.5
+     0.4,
+     0.6
     ],
     [
      {
       "piece": "choppingBlock"
      },
-     -0.6,
-     -0.4
+     -0.55,
+     -0.3
     ],
     [
      {
       "piece": "splitHeap"
      },
-     0.5,
+     0.55,
      -0.55
     ]
    ],
@@ -2297,7 +3452,7 @@
    "id": "chopping_rose",
    "name": "a chopping corner",
    "at": [
-    27.3,
+    28.1,
     13.6
    ],
    "parts": [
@@ -2331,6 +3486,392 @@
     ]
    ],
    "why": "by the east fence, seen from the lane"
+  },
+  {
+   "id": "wash_farm",
+   "name": "a wash corner",
+   "at": [
+    45.4,
+    18.6
+   ],
+   "parts": [
+    [
+     {
+      "piece": "washPulley"
+     },
+     -0.3,
+     1
+    ],
+    [
+     {
+      "piece": "washTub"
+     },
+     -1.2,
+     -0.2
+    ],
+    [
+     {
+      "piece": "buckets"
+     },
+     0.2,
+     -0.5
+    ],
+    [
+     {
+      "piece": "basket",
+      "o": {
+       "crop": "linen"
+      }
+     },
+     1.1,
+     -0.2
+    ]
+   ],
+   "why": "the farmhouse washes for four, in sight of the lane"
+  },
+  {
+   "id": "wash_harbour",
+   "name": "a wash corner",
+   "at": [
+    -10.6,
+    44.2
+   ],
+   "parts": [
+    [
+     {
+      "piece": "washTub"
+     },
+     0.2,
+     0.5
+    ],
+    [
+     {
+      "piece": "buckets"
+     },
+     -0.8,
+     0.1
+    ],
+    [
+     {
+      "piece": "stool"
+     },
+     1.2,
+     0
+    ]
+   ],
+   "why": "two men and one tub, in the lee of the house"
+  },
+  {
+   "id": "mending_flakes",
+   "name": "a mending corner",
+   "at": [
+    37.6,
+    32.6
+   ],
+   "parts": [
+    [
+     {
+      "piece": "meshHorse"
+     },
+     0,
+     0.3
+    ],
+    [
+     {
+      "piece": "stool"
+     },
+     0.3,
+     -0.5
+    ],
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/buoyRack.png",
+      "cell": "_4"
+     },
+     2,
+     0.6
+    ],
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/netPile.png",
+      "cell": "_4"
+     },
+     -1.3,
+     -0.5
+    ],
+    [
+     {
+      "piece": "buckets"
+     },
+     1,
+     -0.8
+    ]
+   ],
+   "why": "the cannery hands, between the flakes"
+  },
+  {
+   "id": "mending_boathouse",
+   "name": "a boat corner",
+   "at": [
+    -32.4,
+    36.6
+   ],
+   "parts": [
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Yard/Yard_sawhorses.png",
+      "cell": "_d4"
+     },
+     0,
+     0.3
+    ],
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/crateStack.png",
+      "cell": "_4"
+     },
+     -1,
+     1.1
+    ],
+    [
+     {
+      "piece": "buckets"
+     },
+     0.7,
+     -0.5
+    ]
+   ],
+   "why": "planks and paint for whatever lies in the boathouse"
+  },
+  {
+   "id": "potting",
+   "name": "a potting corner",
+   "at": [
+    -15.1,
+    17.6
+   ],
+   "parts": [
+    [
+     {
+      "piece": "pottingBench"
+     },
+     0,
+     0.4
+    ],
+    [
+     {
+      "yard": "compostBin",
+      "o": {},
+      "cell": 4
+     },
+     -0.3,
+     -0.9
+    ],
+    [
+     {
+      "piece": "basket",
+      "o": {
+       "crop": "cabbage"
+      }
+     },
+     0.95,
+     0
+    ],
+    [
+     {
+      "piece": "buckets"
+     },
+     0.4,
+     -0.7
+    ]
+   ],
+   "why": "the low bench the west garden was promised, off the Garden Walk"
+  },
+  {
+   "id": "children_gable",
+   "name": "a children’s corner",
+   "at": [
+    50.4,
+    31.2
+   ],
+   "parts": [
+    [
+     {
+      "yard": "sandbox",
+      "o": {},
+      "cell": 4
+     },
+     0,
+     0
+    ],
+    [
+     {
+      "yard": "doghouse",
+      "o": {},
+      "cell": 4
+     },
+     -1.2,
+     1.6
+    ],
+    [
+     {
+      "piece": "stool"
+     },
+     1,
+     0.4
+    ]
+   ],
+   "why": "Lucie and Sam Landry, in sight of the kitchen window"
+  },
+  {
+   "id": "hens_flakes",
+   "name": "a hen corner",
+   "at": [
+    45.6,
+    38.6
+   ],
+   "parts": [
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/StPeters/Yards/IslandYard_henHouse.png",
+      "cell": null
+     },
+     -0.95,
+     0.48
+    ],
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/StPeters/Yards/IslandYard_henRunBack.png",
+      "cell": null
+     },
+     0,
+     0,
+     0.75
+    ],
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/StPeters/Yards/IslandYard_henRunFront.png",
+      "cell": null
+     },
+     0,
+     0,
+     -0.77
+    ],
+    [
+     {
+      "piece": "basket"
+     },
+     1,
+     -1.2
+    ]
+   ],
+   "why": "the Gillises keep the hens and sell the eggs to the store"
+  },
+  {
+   "id": "gate_nurse",
+   "name": "a gate corner",
+   "at": [
+    63,
+    28.5
+   ],
+   "parts": [
+    [
+     {
+      "yard": "mailbox",
+      "o": {},
+      "cell": 4
+     },
+     0.9,
+     -0.4
+    ],
+    [
+     {
+      "yard": "roseBush",
+      "o": {},
+      "cell": 4
+     },
+     -0.1,
+     0.3
+    ],
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/bench.png",
+      "cell": "_4"
+     },
+     -1.6,
+     0.5
+    ]
+   ],
+   "why": "somewhere to wait for the nurse"
+  },
+  {
+   "id": "drums",
+   "name": "a drum corner",
+   "at": [
+    183.6,
+    4.6
+   ],
+   "parts": [
+    [
+     {
+      "piece": "drumRack"
+     },
+     0,
+     0
+    ],
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/jerryCans.png",
+      "cell": "_4"
+     },
+     1.6,
+     -0.2
+    ],
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/handTruck.png",
+      "cell": "_4"
+     },
+     -1.6,
+     0.3
+    ]
+   ],
+   "why": "beside the fuel shed, a roll from the wharf"
+  },
+  {
+   "id": "porch_teacher",
+   "name": "a dooryard corner",
+   "at": [
+    38.9,
+    40.8
+   ],
+   "parts": [
+    [
+     {
+      "piece": "flowerBorder"
+     },
+     -0.6,
+     0
+    ],
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/bicycle.png",
+      "cell": "_4"
+     },
+     0.5,
+     0.75
+    ],
+    [
+     {
+      "yard": "birdbath",
+      "o": {},
+      "cell": 4
+     },
+     -4.7,
+     -0.7
+    ]
+   ],
+   "why": "the teacher’s bicycle and what she plants"
   }
  ],
  "addons": [
@@ -2381,6 +3922,27 @@
    "why": "Two cannery hands: boots, oilskins and a place to gut a fish."
   },
   {
+   "id": "cream_saltbox_leanTo",
+   "of": "cream_saltbox",
+   "art": {
+    "piece": "leanTo",
+    "o": {
+     "body": "spCream",
+     "siding": "clapboard"
+    },
+    "cell": 6
+   },
+   "offMetres": [
+    -4.37,
+    1.2
+   ],
+   "at": [
+    24.13,
+    36.475
+   ],
+   "why": "A cold porch for the boots, on the side away from the sea."
+  },
+  {
    "id": "cream_saltbox_outsideStair",
    "of": "cream_saltbox",
    "art": {
@@ -2419,7 +3981,7 @@
     1.9
    ],
    "at": [
-    27.38,
+    28.18,
     19.221
    ],
    "why": "Rose bakes for the store; the oven came out of the house."
@@ -2437,7 +3999,7 @@
     2.2
    ],
    "at": [
-    42.74,
+    43.74,
     18.314
    ],
    "why": "Eileen’s wood, dry and a step from the door."
@@ -2481,6 +4043,274 @@
    "why": "The children bring a stick each, and it goes here."
   }
  ],
+ "households": [
+  {
+   "home": "red_saltbox",
+   "who": "Rose",
+   "wash": "the line behind the house",
+   "wood": "the chopping corner by the east fence",
+   "grows": "rhubarb, an apple tree",
+   "mends": null,
+   "sits": "the porch chair, the cat willing"
+  },
+  {
+   "home": "white_farmhouse",
+   "who": "Raymond and Gisèle Poirier",
+   "wash": "the wash corner in the east yard",
+   "wood": "the woodshed on the wall",
+   "grows": "potatoes, cabbages and beans",
+   "mends": null,
+   "sits": "the wrap porch"
+  },
+  {
+   "home": "teachers_cape",
+   "who": "Eileen Doiron",
+   "wash": "the farmhouse line, as now",
+   "wood": "its own woodpile",
+   "grows": "flowers",
+   "mends": null,
+   "sits": "the School Green’s bench, marking"
+  },
+  {
+   "home": "cream_saltbox",
+   "who": "Angus and Theresa Gillis",
+   "wash": "the farmhouse’s wash corner",
+   "wood": "its own woodpile",
+   "grows": "rhubarb, and hens",
+   "mends": "the mending corner at the flakes",
+   "sits": "the blue chair"
+  },
+  {
+   "home": "white_gable",
+   "who": "Paul and Monique Landry, Lucie and Sam",
+   "wash": "the swing yard",
+   "wood": "its own woodpile",
+   "grows": "a bed in the west garden",
+   "mends": null,
+   "sits": "the porch bench, over the sandbox"
+  },
+  {
+   "home": "harbour_gable",
+   "who": "Dougie MacNeil and René Chiasson",
+   "wash": "the tub in the west yard",
+   "wood": "the yard’s woodpile",
+   "grows": null,
+   "mends": "the trap bench",
+   "sits": "the stool by the tub"
+  },
+  {
+   "home": "sage_cottage",
+   "who": "Junior",
+   "wash": "the oilskin line",
+   "wood": "its own woodpile",
+   "grows": "the dory planter",
+   "mends": "the boat corner by the boathouse",
+   "sits": "the bench on the Shore Walk"
+  },
+  {
+   "home": "basil_house",
+   "who": "Basil Samson",
+   "wash": "the tavern’s, by arrangement",
+   "wood": "the chopping corner",
+   "grows": null,
+   "mends": "the sawhorses and the anchor by the road, as now",
+   "sits": "the wayside bench"
+  },
+  {
+   "home": "general_store",
+   "who": "Marguerite LeBlanc and Fernand Comeau",
+   "wash": "behind the store",
+   "wood": null,
+   "grows": "a bed in the west garden",
+   "mends": null,
+   "sits": "the store’s bench"
+  },
+  {
+   "home": "nurses_ell",
+   "who": "the nurse",
+   "wash": "behind the ell",
+   "wood": "its own woodpile",
+   "grows": "roses",
+   "mends": "people",
+   "sits": "the waiting bench"
+  }
+ ],
+ "supper": {
+  "table": "long_table",
+  "seats": 24,
+  "at": "the south side of the Hall Square",
+  "bare": "the table stands bare between suppers; the set picture is for the night",
+  "lane": "Rose’s Lane stays open north of it"
+ },
+ "lanes": {
+  "note": "the villagers’ lane tree: node, parent, at, via. Node names are kept; only positions and parents change",
+  "change": [
+   {
+    "node": "cross_walk",
+    "parent": "green",
+    "from": [
+     2.5,
+     12.5
+    ],
+    "to": [
+     2.5,
+     11
+    ]
+   },
+   {
+    "node": "green_walk_foot",
+    "parent": "cross_walk",
+    "from": [
+     2.5,
+     15.658
+    ],
+    "to": [
+     0.9,
+     13.6
+    ]
+   },
+   {
+    "node": "lane_store",
+    "parent": "green_walk_foot",
+    "at": [
+     2.5,
+     28.3
+    ],
+    "via": [
+     [
+      0.9,
+      25.4
+     ]
+    ]
+   },
+   {
+    "node": "yard_saltbox",
+    "parent": "cross_walk",
+    "wasParent": "east_walk_head",
+    "from": [
+     13.25,
+     20.3
+    ],
+    "to": [
+     23.4,
+     11
+    ]
+   },
+   {
+    "node": "lane_farmhouse",
+    "parent": "yard_saltbox",
+    "wasParent": "farm_walk_head",
+    "from": [
+     34,
+     18.9
+    ],
+    "to": [
+     39.2,
+     11
+    ]
+   },
+   {
+    "node": "east_walk_head",
+    "parent": "lane_store",
+    "from": [
+     13.25,
+     28.3
+    ],
+    "to": [
+     17.4,
+     28.3
+    ]
+   },
+   {
+    "node": "farm_walk_head",
+    "parent": "lane_cream_saltbox",
+    "from": [
+     34,
+     28.3
+    ],
+    "to": [
+     31.2,
+     28.3
+    ]
+   },
+   {
+    "node": "garden_gate",
+    "parent": "bluff_walk_foot",
+    "wasParent": "cross_walk",
+    "from": [
+     -17.5,
+     12.5
+    ],
+    "to": [
+     -17.5,
+     16.4
+    ]
+   }
+  ],
+  "add": [
+   {
+    "node": "lane_hall",
+    "parent": "cross_walk",
+    "at": [
+     9.3,
+     11
+    ]
+   },
+   {
+    "node": "hall_door",
+    "parent": "lane_hall",
+    "at": [
+     9.3,
+     15.6
+    ]
+   },
+   {
+    "node": "lane_barren",
+    "parent": "farm_walk_head",
+    "at": [
+     41,
+     28.3
+    ]
+   },
+   {
+    "node": "yard_teachers_cape",
+    "parent": "lane_barren",
+    "at": [
+     36.3,
+     39.9
+    ],
+    "via": [
+     [
+      41,
+      39.9
+     ]
+    ]
+   },
+   {
+    "node": "yard_nurses_ell",
+    "parent": "green_row_east",
+    "at": [
+     65.29,
+     26.8
+    ],
+    "via": [
+     [
+      62,
+      27
+     ]
+    ]
+   },
+   {
+    "node": "yard_root_cellar",
+    "parent": "lane_farmhouse",
+    "at": [
+     50.4,
+     11
+    ]
+   }
+  ],
+  "note2": "Rose, the Poiriers and everyone on the lane now reach the store through the Hall Square: that is the reason to cross it."
+ },
  "trees": [
   {
    "id": "tree_1",
@@ -2510,8 +4340,8 @@
    "stage": "mature",
    "variant": 1,
    "at": [
-    -24.6,
-    21.6
+    -26.8,
+    20.6
    ],
    "why": "the west end of the garden"
   },
@@ -2521,8 +4351,8 @@
    "stage": "pole",
    "variant": 1,
    "at": [
-    -2.6,
-    21.2
+    -2.7,
+    21.3
    ],
    "why": "the green’s east corner"
   },
@@ -2532,7 +4362,7 @@
    "stage": "pole",
    "variant": 2,
    "at": [
-    -14.9,
+    -15.5,
     19.7
    ],
    "why": "the green’s west corner"
@@ -2554,7 +4384,7 @@
    "stage": "pole",
    "variant": 0,
    "at": [
-    28,
+    28.7,
     16.3
    ],
    "why": "Rose’s apple"
@@ -2565,7 +4395,7 @@
    "stage": "pole",
    "variant": 0,
    "at": [
-    45,
+    46.2,
     16.9
    ],
    "why": "the farmhouse’s shade"
@@ -2583,6 +4413,17 @@
   },
   {
    "id": "tree_10",
+   "species": "WhiteBirch",
+   "stage": "pole",
+   "variant": 2,
+   "at": [
+    -3.7,
+    35.2
+   ],
+   "why": "between the Bluff Path and the store"
+  },
+  {
+   "id": "tree_11",
    "species": "RedSpruce",
    "stage": "mature",
    "variant": 0,
@@ -2593,18 +4434,18 @@
    "why": "behind the post office"
   },
   {
-   "id": "tree_11",
+   "id": "tree_12",
    "species": "WhiteCedar",
    "stage": "mature",
    "variant": 0,
    "at": [
-    33.2,
-    40.2
+    31,
+    41.8
    ],
    "why": "behind the cream saltbox"
   },
   {
-   "id": "tree_12",
+   "id": "tree_13",
    "species": "RedMaple",
    "stage": "pole",
    "variant": 0,
@@ -2615,7 +4456,7 @@
    "why": "behind the school"
   },
   {
-   "id": "tree_13",
+   "id": "tree_14",
    "species": "TremblingAspen",
    "stage": "mature",
    "variant": 0,
@@ -2638,6 +4479,7 @@
   "StPetersVillageLights/light.st_peters.lantern",
   "IslandVillage/",
   "IslandShops/",
-  "StPetersTavernStreet/net_loft"
+  "StPetersTavernStreet/net_loft",
+  "StPetersTavernStreet/woodshed"
  ]
 }
