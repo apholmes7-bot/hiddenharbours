@@ -144,6 +144,19 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest, Timeout(300000)]
+        public IEnumerator BasilYard_WalkFromTheLaneToTheChoppingStation()
+        {
+            yield return LoadIslandWalker();
+            var stations = Object.FindAnyObjectByType<RoutineStations>();
+            var lanes = Object.FindAnyObjectByType<RoutineLanes>();
+            Assert.IsTrue(stations.TryFind("station.st_peters.chopping", out var stop));
+            Vector2 from = lanes.NodePositions[lanes.IndexOfNode(stop.LaneNodeName)];
+            yield return Place(from);
+            yield return Follow(FindOutdoorPath(from, stop.Position), "to the chopping station");
+            Assert.That(Vector2.Distance(_body.position, stop.Position), Is.LessThanOrEqualTo(Arrive));
+        }
+
+        [UnityTest, Timeout(300000)]
         public IEnumerator RoseLane_FourCompleteDaysKeepClearOfTheHall()
         {
             yield return LoadIslandWalker();
@@ -369,8 +382,8 @@ namespace HiddenHarbours.Tests.PlayMode
                         queue.Enqueue(next);
                     }
             }
-            Assert.Fail($"no foot-clear way on the ground from {from} to the keepers' side door at {to} " +
-                        $"({previous.Count} points reached; at the door: " +
+            Assert.Fail($"no foot-clear way on the ground from {from} to {to} " +
+                        $"({previous.Count} points reached; at the destination: " +
                         string.Join(", ", Physics2D.OverlapCircleAll(to + _footOffset, _radius + GridMetres).Where(Solid).Select(c => c.name)) + ")");
             return null;
         }

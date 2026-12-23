@@ -51,13 +51,26 @@ namespace HiddenHarbours.App.Editor
                 var footprint = new InteriorFootprint(Vector2.zero, room.Entry.footprintWidthMetres, room.Entry.footprintLengthMetres,
                     inside, room.Entry.facings, SpriteLightMath.GroundDepthScale, door.y >= 0 ? 1 : -1, door.x);
                 var props = new List<VillageRoomProp>();
-                foreach (var furnishing in StPetersInteriors.FurnishingsFor(room.Entry.key))
+                var furnishings = StPetersInteriors.FurnishingsFor(room.Entry.key);
+                // At table corners both offsets can be equal on paper. Choose the side in
+                // the placed frame, including the precision of the final world coordinates.
+                Vector2 Placed(Vector2 model) =>
+                    footprint.WorldToModel((site.Position + footprint.ModelToWorld(model)) - site.Position);
+                var tables = furnishings.Where(f => f.PropKey == "table").Select(f => Placed(f.RoomMetres)).ToArray();
+                foreach (var furnishing in furnishings)
                 {
                     var prop = InteriorCatalog.FindProp(furnishing.PropKey);
                     if (!prop.IsValid) throw new Refusal("Missing room prop: " + furnishing.PropKey);
                     if (furnishing.Fixture != StPetersInteriors.InteriorFixture.None)
                         throw new Refusal("Moved village room has an unexpected interactive fixture.");
-                    int cell = ((inside + furnishing.FacingOffset) % room.Entry.facings + room.Entry.facings) % room.Entry.facings;
+                    int offset = furnishing.FacingOffset;
+                    if (furnishing.PropKey == "chair" && tables.Length > 0)
+                    {
+                        Vector2 chair = Placed(furnishing.RoomMetres);
+                        Vector2 table = tables.OrderBy(t => (t - chair).sqrMagnitude).First();
+                        offset = StPetersInteriors.ChairFacingOffset(chair * footprint.DoorSign, table * footprint.DoorSign);
+                    }
+                    int cell = ((inside + offset) % room.Entry.facings + room.Entry.facings) % room.Entry.facings;
                     Vector2 at = footprint.ModelToWorld(furnishing.RoomMetres);
                     props.Add(new VillageRoomProp
                     {
@@ -65,7 +78,7 @@ namespace HiddenHarbours.App.Editor
                         Label = prop.Entry.label, RoomMetres = furnishing.RoomMetres,
                         LocalPosition = at, Sprite = Sprite(InteriorCatalog.LoadFacing(prop, cell), furnishing.PropKey),
                         Quad = BuildingInteriorStander.ToLocal(footprint.PropQuad(furnishing.RoomMetres,
-                            prop.Entry.propFootprintWidth, prop.Entry.propFootprintDepth, furnishing.FacingOffset), at),
+                            prop.Entry.propFootprintWidth, prop.Entry.propFootprintDepth, offset), at),
                     });
                 }
                 rows.Add(new VillageMove { Root = StPetersVillage.RootName, Key = site.Key, Position = site.Position,

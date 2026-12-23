@@ -201,10 +201,10 @@
     "id": "chopping",
     "node": "yard_basil_house",
     "at": [
-      -28.85,
-      5.4
+      -30.85,
+      4.05
     ],
-    "heading": 0
+    "heading": 270
   },
   {
     "id": "horseshoe_w",

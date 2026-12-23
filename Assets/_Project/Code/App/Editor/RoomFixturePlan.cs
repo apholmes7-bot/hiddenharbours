@@ -327,9 +327,10 @@ namespace HiddenHarbours.App.Editor
         /// </summary>
         public static readonly IReadOnlyCollection<string> SouthWallExceptions = new HashSet<string>
         {
-            "fixture.st_peters.red_saltbox.shower",            // planned, not placed; re-plan north before placing
-            "fixture.st_peters.white_farmhouse.toilet",        // planned, not placed (SE wall); re-plan before placing
-            "fixture.st_peters.white_farmhouse.bathroom_sink", // planned, not placed (SE wall); re-plan before placing
+            // Both doors now face south. Only the unbuilt front closet backs onto that wall.
+            // Re-plan north before placing it. The shower and the farmhouse pair now face east.
+            "fixture.st_peters.red_saltbox.toilet",
+            "fixture.st_peters.red_saltbox.bathroom_sink",
         };
 
         /// <summary>Whether a kind belongs in a bathroom closet.</summary>

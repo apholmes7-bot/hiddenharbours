@@ -19,6 +19,57 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest, Timeout(900000)] public IEnumerator SunAndSnowCumberland() => SunAndSnow("Cumberland", -150, -49);
         [UnityTest, Timeout(900000)] public IEnumerator SunAndSnowVillage() => SunAndSnow(StPeters, 31, 17);
 
+        [UnityTest, Timeout(900000)]
+        public IEnumerator StPeters_Courtyards()
+        {
+            string dir = System.Environment.GetEnvironmentVariable("HH_VILLAGE_SURVEY");
+            if (string.IsNullOrEmpty(dir)) Assert.Ignore("Set HH_VILLAGE_SURVEY to a capture directory.");
+            RequireAGraphicsDevice();
+            Directory.CreateDirectory(dir);
+            yield return LoadRegion(StPeters);
+            EnsureTheFollow();
+            HoldTheMood();
+            var pixel = _cam.GetComponents<Behaviour>().FirstOrDefault(b => b.GetType().Name == "PixelPerfectCamera");
+            bool pixelOn = pixel != null && pixel.enabled;
+            try
+            {
+                _follow.enabled = false;
+                if (pixel != null) pixel.enabled = false;
+                int day = PlateCalendar.ElapsedDay(GameServices.Config, Season.HighSummer, 14);
+                yield return PinTheHour((day - 1) * 24 + 12f, ClearRunSeconds);
+                foreach (var (name, centre, room) in new[] {
+                    ("Picket-gate", new Vector2(187,58), ""),
+                    ("Basil-loft", new Vector2(-29,7), ""),
+                    ("Hall-grounds", new Vector2(10,15), ""),
+                    ("Saltbox-room", new Vector2(23.4f,18f), "redSaltbox"),
+                    ("Farmhouse-room", new Vector2(39.2f,16.9f), "whiteFarmhouse") })
+                {
+                    if (room.Length > 0)
+                    {
+                        var player = GameServices.PlayerTransform;
+                        player.position = new Vector3(centre.x,centre.y,player.position.z);
+                        if (player.TryGetComponent<Rigidbody2D>(out var body))
+                        {
+                            body.position = centre;
+                            body.linearVelocity = Vector2.zero;
+                        }
+                        Physics2D.SyncTransforms();
+                    }
+                    PlantFrame(centre,960,540,room.Length > 0 ? 64 : 32);
+                    yield return ShadersReady();
+                    for (int i=0; i<12; ++i) yield return null;
+                    PlantPng(Path.Combine(dir,name+".png"), Capture(), _w, _h);
+                    if (room.Length > 0)
+                        Assert.IsTrue(GameObject.Find("IslandVillage/" + room).GetComponent<World.BuildingInterior>().IsInside,room);
+                }
+            }
+            finally
+            {
+                _follow.enabled = true;
+                if (pixel != null) pixel.enabled = pixelOn;
+            }
+        }
+
         IEnumerator SunAndSnow(string region, int x, int y)
         {
             string dir = System.Environment.GetEnvironmentVariable("HH_VILLAGE_SURVEY");
