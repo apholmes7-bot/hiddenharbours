@@ -49,6 +49,55 @@ P1 is sea and weather, P2 fleet progression, P3 the working community, P4 earned
 | Battery Wood · 3 / 4 | Follow the boardwalk to a fishing stand, picnic shelter and old battery overlook. | Earthworks and trees. P1 watch the tide, P3 gathering place, P5 exposed steps. |
 | Bridgehead and far bank · 14 / 20 | Buy yard supplies, collect deliveries, drive the low bridge. Far bank has a small neighbourhood, service station and farm road. | Tank farm, rail siding and inland racetrack. P1 shoaling river, P2 logistics, P3 shift traffic, P4 dispatch. |
 
+## The key scene
+
+![Finnigan’s Landing by day](../art/rigs/main-port-city-kit/proofs/key-scene-day.png)
+
+This is the waterfront a player sees after landing at the park basin, drawn in the game’s own view: 132 × 84 m, two screens wide. A Cape Islander comes in from the west with a hand on the boathook. A dragger lies at the fishing quay among traps, tubs and nets. Leisure craft sit on the park basin floats, below the landing steps. A tug waits at the block quay. The crane lowers a load to the deck barge.
+
+Behind the quay come the promenade with its market, then Water Street, then the front row: Latch & Keg, Kettle Stores, Bolt House, Soundings House, Beacon Chapel, the Tide Exchange and the freight shed. Spindle Hill and Landing Street climb between them to Upper Street, the second row and the civic square with its bandstand and fountain. A sett lane and a third row close the view. It holds 28 buildings and a lean shed, 13 boats, 23 vehicles and 61 villager cells, each villager and vehicle placed once.
+
+The compact extent keeps its **96 buildings**. The scene shows 28 of them at the density the waterfront needs, not a new count. Two of the 28 are Nine Mile Creek’s post office and chandlery, standing in to prove the scale.
+
+[The same scene at 20.45](../art/rigs/main-port-city-kit/proofs/key-scene-dusk.png) keeps every placement. The Exchange clock is the brightest fixed point. Rooms follow the warm-glass convention, with some dark. [Each lamp’s position is marked](../art/rigs/main-port-city-kit/proofs/key-scene-dusk-lamps.png). No light is painted on the ground, since the game casts it.
+
+### Storey heights
+
+| Building | Metres, ground up |
+|---|---|
+| Shops | 4.20–4.25 ground floor, 2.70–3.45 above |
+| Soundings House | 3.45, 3.45, 3.90, 3.20 |
+| Tide Exchange | 3.90, 3.90, clock centre at 13.40 |
+| Beacon Chapel | 9.50 to the eaves, spires to 31.05 |
+| Customs House | 4.40, 3.40, 3.20 |
+| Library | 4.60, 3.80 |
+| Warehouses | 3.80 ground floor, 3.10–3.50 above |
+| Homes and flats | 3.20–3.60 ground floor, 2.80–3.10 above |
+| Freight shed | 5.60 to the eaves |
+
+### What the game needs to build it
+
+The counts and costs are for this scene, RGBA32 at native size, before packing. The kit README has the size of each cell and the rig each piece comes from.
+
+| New to the game | Count | Size in metres | Colour, MiB | Light as one-channel masks, MiB |
+|---|---:|---|---:|---:|
+| Front shops | 3 | 8–10 × 9–10 | 1.41 | 0.35 |
+| Landmarks: hotel, Exchange, chapel | 3 | 24 × 14, 20 × 12, 14 × 22 | 5.55 | 1.39 |
+| Freight shed and crane | 2 | 26 × 13, 10.8 × 9.4 | 3.22 | 0.41 |
+| Town buildings for the second and third rows | 19 | 5.4–20 wide, 8.5–12 deep | 11.51 | 2.88 |
+| Market stalls, bunting, string lights | 8 | 2–6 wide | 0.35 | 0.07 |
+| **Total** | **35** | | **22.04** | **5.10** |
+
+That is about 27 MiB against the 32 MiB envelope below, which also has to hold the park, the bridge and the terminal. The row buildings alone pass their 8 MiB line, because the scene has 22 of them and the first plan had three. Either raise the envelope or build the back rows from shared bays.
+
+It also needs:
+
+- the deck barge hull merged, since it is still on its own branch;
+- a decision on the crane’s swing over the end of the promenade;
+- the tree rig’s dusk light brought in line with the buildings;
+- glow pictures for the skiff, cruiser, tenders, dory, punt and barge;
+- colliders, doors, walk lanes, sort lines and berths, which a picture does not prove.
+
 ## Existing pieces to keep
 
 - Use the chandlery exterior and room, the post counter, shop shelving, till and food goods at their current size. Put the small freestanding shops on the side streets. A strip of detached cottages would leave the main shopping frontage too open.

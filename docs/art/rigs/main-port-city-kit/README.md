@@ -1,8 +1,131 @@
 # Finnigan’s Landing · exterior studies
 
-![South-east waterfront in daylight](proofs/waterfront-day.png)
+![The key scene by day](proofs/key-scene-day.png)
 
 [Region design, berth dimensions and piece budget](../../../design/main-port-city.md)
+
+## The key scene
+
+One picture, 132 × 84 m, in the game’s own view: 4224 × 2688 px, a little over two screens wide at 1920 px. It runs west to east from Spindle Row to the freight apron and south to north from the harbour to the third row of roofs. The same placements are lit at 14.00 and at 20.45. A smaller block came first, to prove the view and the scale beside two Nine Mile Creek buildings.
+
+| Plate | Native | Exact 4× |
+|---|---|---|
+| Key scene, 14.00 | [1×](proofs/key-scene-day.png) | [4×](proofs/key-scene-day-4x.png) |
+| Key scene, 20.45 | [1×](proofs/key-scene-dusk.png) | [4×](proofs/key-scene-dusk-4x.png) |
+| Key scene, 20.45, a ring at every lamp’s own pixel | [1×](proofs/key-scene-dusk-lamps.png) | |
+| Shopping block, 14.00 | [1×](proofs/gate-block-day.png) | [4×](proofs/gate-block-day-4x.png) |
+| Shopping block, 20.45 | [1×](proofs/gate-block-dusk.png) | [4×](proofs/gate-block-dusk-4x.png) |
+| Shopping block with rulers in metres | [2×](proofs/gate-block-scale.png) | |
+
+### Scale
+
+A metre is 32 px along the ground, both ways, and 24.5 px up a wall. A 1.80 m figure stands 44 px. The shop doors are the street builder’s own 1.24 × 2.33 m leaf, the size of the Nine Mile Creek chandlery’s door. Hotel doors are 2.85 m, Exchange doors 2.42 m.
+
+| Building | Storeys, ground up, in metres | Cell, px | Colour, MiB |
+|---|---|---:|---:|
+| Latch & Keg | 4.25, 3.05 | 336 × 400 | 0.51 |
+| Kettle Stores | 4.20, 2.70 | 305 × 387 | 0.45 |
+| Bolt House | 4.20, 2.85 | 284 × 413 | 0.45 |
+| Soundings House | 3.45, 3.45, 3.90, 3.20 | 776 × 731 | 2.16 |
+| Tide Exchange | 3.90, 3.90, clock centre 13.40 | 670 × 719 | 1.84 |
+| Beacon Chapel | nave 9.50 to the eaves, spires 31.05 | 472 × 858 | 1.54 |
+| Freight shed | 5.60 to the eaves | 913 × 457 | 1.59 |
+| Quay crane | jib head 20.50 | 591 × 724 | 1.63 |
+| Corner grocer | 4.20, 3.20, 3.10 | 365 × 531 | 0.74 |
+| Sea Charts, corner shop | 4.20, 3.10, 3.00, 3.00 | 332 × 613 | 0.78 |
+| Customs House | 4.40, 3.40, 3.20 | 398 × 538 | 0.82 |
+| Rope & Canvas | 3.80, 3.20, 3.10 | 436 × 576 | 0.96 |
+| Lamp & Wick | 4.20, 3.10, 3.00 | 202 × 508 | 0.39 |
+| Salt & Staves | 3.80, 3.50 | 492 × 420 | 0.79 |
+| Library | 4.60, 3.80 | 506 × 511 | 0.99 |
+| Brick terrace, four houses | 3.40, 3.10 | 662 × 370 | 0.93 |
+| Gable flats | 3.40, 2.90, 2.80 | 252 × 508 | 0.49 |
+| Row houses, four | 3.20 and 2.90 to 3.10, one with a third at 2.80 | 184–186 × 354–433 | 1.08 |
+| Flats with the fire stair | 3.60, 3.00, 3.00, 3.00 | 362 × 571 | 0.79 |
+| Dry goods | 4.20, 3.00 | 270 × 457 | 0.47 |
+| Druggist and boots | 4.20, 3.10, 3.00 | 426 × 507 | 0.82 |
+| Baker | 4.20, 3.10 | 268 × 398 | 0.41 |
+| Harbour Print | 4.20, 3.45 | 302 × 448 | 0.52 |
+| Ship stores | 4.20, 3.10, 3.20 | 304 × 464 | 0.54 |
+| Shopping block only: wool shop, savings bank, café | 4.20 and 2.90, 2.90; 4.20, 3.30; 4.20, 2.90 | | 1.47 |
+| *Nine Mile Creek post office, for comparison* | 4.60 | 288 × 376 | |
+
+Nine Mile Creek’s own two- and three-storey shop blocks run 4.20 to 4.30 m on the ground and 2.90 to 3.50 m above. The port’s shops stay in that range, with Kettle Stores and Bolt House a little lower upstairs.
+
+### Where each piece comes from
+
+| In the scene | Rig and pass | Changed here |
+|---|---|---|
+| Three front shops | `main-street/nmcMainStreet.js` msBlock, with this kit’s own fronts in `frontages.cjs` | Awning depth on Latch & Keg |
+| 22 town buildings | The same msBlock, extended in `scene/townExt.cjs` | Side-gable, hip and mansard roofs, dormers, bay windows, a fire stair, a portico, chimney pots, clotheslines, loft doors, corner fronts |
+| Hotel, Exchange, chapel, shed, crane | New kinds in `scene/cityLandmarks.js`, added to the town builder `plaza-stores/nmcStores.js` | See the reasons below |
+| Post office and chandlery | Nine Mile Creek’s own, from the main street and set-piece kits | Nothing |
+| Lean shed | `north-creek/nmcCreekHouses.js` | Nothing |
+| Streets, kerbs, crossings, brick, setts, slabs | `road-path-kit-v4`, class `town` | Two slab tones held down so none reads as a lit patch at dusk |
+| Grass and sea | `terrain/pass9` and TerrainLight6 | Nothing |
+| Quays, bollards, ladders, tyres, quay lamps | `wharf-rig-kit-v2`, concrete and block quays | Nothing |
+| Park basin wall and landing steps | `nmc-set-pieces-kit` 1.4.0, river wall and wall stairs | Nothing |
+| Floats, fingers, gangway | `nmc-marina-kit` on the wharf rig | Nothing |
+| Boats | Side dragger, Cape Islander, lobster boat, harbour tug, sloop, sport skiff, cruiser, yacht tender, dory, punt, each from its newest standalone rig | Nothing |
+| Deck barge | `deckBargeIsoRig.js`, still on its own open branch (`feat/barge-hull`) | Read from that branch; not copied here |
+| 61 villager cells | `character/rig12`, 12.4 | Passers-by use the creator’s own clothing options |
+| 23 vehicles | `road-fleet-kit-2`, `trailer-kit-2`, sedan, SUV, van, `modern2500-kit` and forklift kits | Dusk colours are matched, not relit |
+| Trees | `treeIsoRig6.js`, pass 6 | Nothing |
+| Beds and hedges | `plaza-stores` 1.1, `tavern-street-kit` 1.1.0 | Nothing |
+| Bandstand, fountain, benches, cafés, lamps, shelter, kiosk | `plaza-stores` 1.1, set pieces 1.4.0, `iso-rig-pack` | Nothing |
+| Market stalls, bunting, string lights | `plaza-stores` awning, counter and goods parts, arranged in `scene/life.cjs` | New arrangement |
+| Cargo and fishing gear | `fleet-cargo-kit`, `iso-rig-pack/wharf-decor-iso`, fish plant totes | Nothing |
+| Gulls and the cormorant | `seagullIsoRig.js`, `cormorantIsoRig.js` | Nothing |
+
+New pieces, and why nothing older could be extended:
+
+- **Hotel, Exchange, chapel, shed.** The first studies were drawn in the fish plant’s builder, which is why they read as another style. No street rig has a setback hotel, a clock tower, twin spires or a sheet-roofed shed, so they were redrawn as new kinds of the town builder with its own stone, brick, sashes and shingles. Massing and storey heights are the first study’s.
+- **Crane.** No crane exists in any kit. It uses the town builder’s timber, sheet and glass.
+- **Stalls.** No kit has a market stall. These are shop awnings and shop counters without the shop.
+- **Wake.** No boat kit paints one, and the game draws its own. The dashes behind the moving boats are a stand-in for the still picture.
+
+### Texture cost
+
+RGBA32, unpacked, one facing, one frame, each cell once however often it is placed.
+
+| Group | Cells | Placed | Colour, MiB | Glow, MiB |
+|---|---:|---:|---:|---:|
+| Port buildings and crane | 27 | 27 | 21.69 | 20.10 |
+| Nine Mile Creek buildings and the lean shed | 3 | 3 | 0.84 | 0.84 |
+| Boats, floats, quays | 23 | 33 | 7.55 | 5.09 |
+| Vehicles | 23 | 23 | 1.45 | 1.45 |
+| Street pieces, market, cargo | 54 | 89 | 1.20 | 0.32 |
+| Planting | 15 | 39 | 0.70 | |
+| People and birds | 75 | 76 | 0.35 | |
+
+The first row is new to the game and so is 0.35 MiB of stalls and lights. Its glow pictures are as large as the colour ones and almost empty. As one-channel masks they fall from 20.10 to 5.03 MiB, and cut to the 32 px tiles that hold any light they fall to 2.80. With masks the new buildings cost about 26.7 MiB.
+
+### What still reads wrong
+
+- Trees are darker and greener than everything else at dusk. The tree rig lights itself.
+- The crane reaches about 17 m from its post, and its jib passes over the end of the promenade. A working crane needs its rails further east, or that end of the walk closed while it swings.
+- Large flat roofs, the post office’s most of all, are plain grey from this height.
+- The shadow under the front shops’ and the Exchange’s eaves has a ragged edge.
+- The hotel hides the ground floor of the Customs House, and the clock tower hides the door of Rope & Canvas.
+- The deck barge, skiff, cruiser, tenders, dory and punt have no glow picture, so they are dark at dusk.
+- The landing steps look flat at dusk.
+- The far lanes are quieter than the front: 48 of the 61 villager cells stand south of Upper Street.
+
+### Rebuild the scene
+
+From this folder, with Node, Python, NumPy, Pillow, the repository’s LFS art, and the barge branch fetched (`git fetch origin feat/barge-hull`) until that hull is on main:
+
+```sh
+scene/build.sh /tmp/landing gate
+scene/build.sh /tmp/landing key
+for w in plates marked scale check; do python3 scene/sheets.py /tmp/landing/out proofs $w; done
+```
+
+`plan.cjs` and `plan-key.cjs` hold every placement in metres. `scene.cjs` draws the cells, `ground.cjs` the ground and sea, `compose.py` lays them back to front with the rigs’ own shadow masks. After a change to a road or path, redraw every ground strip: the road kit reseeds its cracks and patches across the whole network. A build from an empty folder gives the same pixels each time.
+
+## First studies
+
+The waterfront sheets below are superseded by the key scene. They are kept because the region note and the review refer to them. The chart is current.
 
 | Plate | Native | Nearest-neighbour enlargement |
 |---|---|---|
@@ -15,7 +138,7 @@
 
 The south camera sits at 40°. A metre across the picture is 32 native pixels. A metre away from the camera is foreshortened by sin(40°). The diagram above the port uses unsquashed plan metres. Its roofs indicate land use. The placement counts and walk lengths in the design note are proposals.
 
-## What is drawn
+### What was drawn
 
 In the supplied chandlery view, the roof spans about 304 screen pixels and the figure at its door is about 43 px tall. The baked comparison roof spans 304 opaque columns. The 44 px Ginny pose stands at the corresponding door in both exposures. The inn close-up supplies the roof reference: the light changes across whole shingles, and the dark lines continue in courses from chimney to eave. The brick corner and bookshop boards supply the city references for segmental and round arches, projecting sills, striped canvas and pools of warm light over the brick walk. The chandlery and post-office colour bakes and the main-street review boards opened as PNG images in this checkout.
 
@@ -38,7 +161,7 @@ All façades face south, with the same fixed 40° camera. The town parcels run n
 
 The shopping sheet shows 14.00 and 20.45 in one view. Lit glass uses stepped amber and cream tones, with dark sash bars and unoccupied rooms. Selected blinds obscure only the upper part of the glass. The two sign lamps on each shop light nearby surfaces according to distance in metres. Street lamps brighten the pavers and the kerb in the proof composite, allowing joints and brick colours to show through. The base colour cells carry no lamp pools. Bright hotel rooms, half-drawn blinds and dark guest rooms group by floor. At the plant, the lobby and active work areas stay lit, idle clerestory bays are dark and one office blind is drawn. The Exchange clock remains the brightest fixed point on the night approach.
 
-### Texture cost after the redraw
+### Texture cost of the first studies
 
 One uncompressed native RGBA32 colour cell uses four bytes per pixel. The table includes transparent padding as drawn. An equally sized RGBA overlay would double that column. Figure, plant and comparison-shop cells already belong to their source kits.
 
@@ -74,7 +197,7 @@ Inventory at main revision `bf8e8e2fa`. Where a kit has no numbered release, the
 
 The current key scenes supply three specific precedents. The bridge keeps the public boardwalk readable below a traffic crossing. The plaza puts deliveries behind the shops. The plant has a public door and a separate intake side. Those arrangements carry through to the far-bank bridge, Spindle Row and the terminal.
 
-## Reproduce the plates
+## Reproduce the first studies
 
 From the repository root, with Node, Python, Pillow, NumPy, DejaVu fonts and the repository’s LFS art available:
 
