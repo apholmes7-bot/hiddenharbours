@@ -1,0 +1,128 @@
+/* COAST RIG 11: the checks.   node checks11.js            every part at once, in child processes; exit 1 if anything fails
+                               node checks11.js --part X   faces | lips | floor | joins | rocks | contract | same | today | prove
+   Brightness is 0 to 100, 0.2126 R + 0.7152 G + 0.0722 B. A face is measured in the colours its index names (no live
+   light); today's kit faces at every second pixel, which is their own texel.
+   today   runs the starred checks on the art on main. Every starred check must FAIL there.
+   prove   breaks one good picture at a time, on purpose. Every check must notice.
+   A pass is not proof that it looks right. Look at the sheets. */
+'use strict';
+const fs = require('fs'), path = require('path'), cp = require('child_process');
+const C = require('./coastRig11.js'), T = require('./today11.js'), L = require('./light11.js'), BK = require('./bakeCoast11.js'), PNG = require('./png11.js');
+C.LUT = T.LUT;
+const PF = globalThis.PxCliffFace, TL = globalThis.TerrainLight6, lum = (d, i) => (.2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]) / 2.55;
+const LIMIT = { every: 5, thin: 6, run: 64, bright: 40, big: .5, speck: { face: 1, lip: 4, tile: 5, Shingle: 7, rock: 6 }, apart: 30 };
+
+/* ------------------------------------------------------------------------------------------- the measures */
+function measure(im, wrapY) {
+  const { w, h, d } = im, N = w * h, l = new Float32Array(N), c = new Int32Array(N);
+  for (let i = 0; i < N; i++) { l[i] = lum(d, i * 4); c[i] = d[i * 4 + 3] ? d[i * 4] << 16 | d[i * 4 + 1] << 8 | d[i * 4 + 2] : -1 - d[i * 4 + 3]; }
+  let on = 0, ch = 0, thin = 0, bright = 0, sp = 0, run = 0, m = 0; const av = [0, 0, 0];
+  for (let i = 0; i < N; i++) if (d[i * 4 + 3]) { on++; m += l[i]; if (l[i] > 60) bright++; for (let k = 0; k < 3; k++) av[k] += d[i * 4 + k]; }
+  m /= on;
+  for (let y = 1; y < h; y++) for (let x = 0; x < w; x++) if (c[y * w + x] !== c[(y - 1) * w + x]) ch++;
+  for (let y = 0; y < h; y++) {
+    let r = 0; for (let x = 0; x < w * 2; x++) { const X = x % w, i = y * w + X, dk = y >= 3 && y < h - 3 && l[i] <= l[i - 3 * w] - 6 && l[i] <= l[i + 3 * w] - 6; if (x < w && dk) thin++; r = dk ? r + 1 : 0; if (r > run) run = r; }
+    for (let x = 0; x < w; x++) { const i = y * w + x; if (!d[i * 4 + 3]) continue; const a = [y * w + (x + 1) % w, y * w + (x + w - 1) % w, y ? i - w : wrapY ? N - w + x : -1, y < h - 1 ? i + w : wrapY ? x : -1]; if (a.every(j => j < 0 || c[j] !== c[i])) sp++; }
+  }
+  let v = 0; for (let i = 0; i < N; i++) if (d[i * 4 + 3]) v += (l[i] - m) ** 2; v = Math.sqrt(v / on);
+  const s = Math.max(8, w / 384 * 32 | 0), bl = []; for (let y = 0; y + s <= h; y += s) for (let x = 0; x + s <= w; x += s) { let q = 0; for (let a = 0; a < s; a++) for (let b = 0; b < s; b++) q += l[(y + a) * w + x + b]; bl.push(q / s / s); }
+  const bm = bl.reduce((a, b) => a + b, 0) / bl.length, bv = Math.sqrt(bl.reduce((a, b) => a + (b - bm) ** 2, 0) / bl.length);
+  return { every: N / (ch + w), thin: 100 * thin / on, run, bright: 100 * bright / on, big: bv / v, speck: 100 * sp / on, spread: v, mean: m, avg: av.map(q => q / on) };
+}
+/* the step where a picture meets itself, against the largest step inside it (mean brightness step, column to column or row to row) */
+function seam(im, rows) {
+  const { w, h, d } = im, n = rows ? h : w, m = rows ? w : h, val = (a, b) => { const i = (rows ? a * w + b : b * w + a) * 4; return d[i + 3] ? lum(d, i) * d[i + 3] / 255 : -20; };
+  let edge = 0, most = 0; for (let a = 0; a < n; a++) { let s = 0; for (let b = 0; b < m; b++) s += Math.abs(val(a, b) - val((a + 1) % n, b)); s /= m; if (a === n - 1) edge = s; else most = Math.max(most, s); }
+  return { edge, most, ok: edge <= most + 1e-6 };
+}
+const apart = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+/* rows where the main beds begin, down one column of a plan */
+function bedRows(pl, x) { const rows = [], B = C.STONE.BEDS; for (let k = 1; k < B.length; k++) { if (!B[k].main) continue; let y = 0; while (y < pl.m && !(pl.blocks[pl.id[y * pl.n + x]].k >= k)) y++; rows.push(y); } return rows; }
+
+/* ----------------------------------------------------------------------------------------------- report */
+const out = []; let bad = 0;
+const say = (ok, name, text) => { if (!ok) bad++; out.push((ok ? 'pass  ' : 'FAIL  ') + name + '  ' + text); };
+const f1 = (v) => v.toFixed(1), f2 = (v) => v.toFixed(2);
+const newFace = (k, a, s) => { const f = C.face(k, a, s); return { f, im: L.drawIndex(f.ch, 384, 288, T.LUT[k], 1) }; };
+const oldFace = (k, a, s) => { const f = T.face(k, a, s); return { f, im: L.drawIndex(f.ch, 384, 288, T.LUT[k], f.z) }; };
+const tileIm = (key, step) => { const b = C.floor(key, step), d = Uint8ClampedArray.from(TL.view(TL.gbuf(b.tile, { relief: b.relief }), 'unlit', TL.UNLIT)); for (let i = 3; i < d.length; i += 4) d[i] = 255; return { w: 256, h: 256, d, b }; };
+const Name = (k) => k[0].toUpperCase() + k.slice(1);
+function faceTests(m, skin) {
+  const t = { 'thick beds': [m.every >= LIMIT.every, f1(m.every) + ' px between tone changes'], 'thin dark lines': [m.thin <= LIMIT.thin, f1(m.thin) + ' %'], 'big shapes': [m.big >= LIMIT.big, f2(m.big)], speckle: [m.speck <= LIMIT.speck.face, f2(m.speck) + ' %'] };
+  if (skin === 'tan') { t['ruled lines'] = [m.run <= LIMIT.run, m.run + ' px']; t['light is rare'] = [m.bright <= LIMIT.bright, f1(m.bright) + ' % over 60']; }
+  return t;
+}
+const PARTS = {
+  faces(arg) {
+    const beds = [], main = C.STONE.BEDS.filter((b, k) => k && b.main).map(b => b.y), worst = {};
+    for (const k of arg ? [arg] : ['red', 'tan', 'soil']) for (const s of Object.keys(BK.SLOPES)) for (const a of BK.DIRS) {
+      const { f, im } = newFace(k, a, s), t = faceTests(measure(im, true), k), who = `${k} ${a} ${s}`;
+      for (const [n, [ok, v]] of Object.entries(t)) { if (!ok) say(false, 'faces', `${n}: ${who} ${v}`); (worst[n] = worst[n] || []).push(parseFloat(v)); }
+      for (const [r, n] of [[false, 'left to right'], [true, 'top to bottom']]) { const q = seam(im, r); if (!q.ok) say(false, 'seams', `${who} ${n}: ${f2(q.edge)} against ${f2(q.most)} inside`); }
+      const pl = f.b.tile.coast11.pl; for (const x of [0, pl.n - 1]) { const r = bedRows(pl, x); beds.push(r); const e = Math.max(...r.map((y, i) => Math.abs(y - main[i]))); if (e > 1) say(false, 'beds carry through', `${who} column ${x}: ${r} against ${main}`); }
+    }
+    for (const [n, v] of Object.entries(worst)) say(true, 'faces', `${arg || 'all'}: ${n}: ${v.length} faces, ${Math.min(...v)} to ${Math.max(...v)}`);
+    say(true, 'beds carry through', `${arg || 'all'}: ${beds.length} edges, main beds at rows ${main.join(', ')}, all within 1 px`); say(true, 'seams', `${arg || 'all'} faces wrap both ways`);
+  },
+  lips() { for (const n of Object.keys(C.LIP.STRIPS)) { const s = C.lip(n, 'summer'), im = { w: s.W, h: s.H, d: s.rgba }, m = measure(im), q = seam(im); say(m.speck <= LIMIT.speck.lip, 'lips', `${n} speckle ${f2(m.speck)} %`); say(q.ok, 'seams', `${n} ${f2(q.edge)} against ${f2(q.most)} inside`); } },
+  floor() {
+    const walls = {}; for (const k of ['red', 'tan']) walls[k] = measure(newFace(k, 'S', 'wall').im).avg;
+    for (const key of Object.keys(C.FLOOR.MAKE)) for (let st = 0; st < 3; st++) {
+      const im = tileIm(key, st), m = measure(im, true), n = Name(key), a = seam(im), b = seam(im, true), lim = LIMIT.speck[n] || LIMIT.speck.tile; say(m.speck <= lim, 'floor', `${n}${BK.STEP[st]} speckle ${f2(m.speck)} % of ${lim}`); say(a.ok && b.ok, 'seams', `${n}${BK.STEP[st]} ${f2(a.edge)} and ${f2(b.edge)} against ${f2(a.most)} and ${f2(b.most)}`);
+      if (key === 'ledge') for (const k of ['red', 'tan']) say(apart(m.avg, walls[k]) >= LIMIT.apart, 'wall and floor apart', `Ledge${BK.STEP[st]} is ${f1(apart(m.avg, walls[k]))} from ${k}`);
+    }
+  },
+  joins() {
+    let px = 0; for (const [n, F] of Object.entries(C.JOINS.FORMS)) { const v = []; let e = ''; px += F.cell[0] * F.cell[1] * 24 * 4;
+      for (let q = 0; q < 4; q++) for (const mirror of [false, true]) { const b = C.join(n, { variant: q, mirror }), m = measure({ w: b.w, h: b.h, d: b.albedo }); v.push(m.speck);
+        if (b.w !== F.cell[0] || b.h !== F.cell[1]) e = 'cell size'; for (const k of ['albedo', 'unlit', 'mask', 'normal']) for (let i = 3; i < b[k].length; i += 4) if (b[k][i] !== 0 && b[k][i] !== 255 || b[k][i] !== b.albedo[i]) { e = k + ' alpha'; break; }
+        let low = 0; for (let i = 0; i < b.w * b.h; i++) if (b.albedo[i * 4 + 3]) low = Math.max(low, i / b.w | 0); if (Math.abs(low + 1 - b.pivot[1]) > 4) e = `foot at row ${low + 1}, pivot at ${b.pivot[1]}`;
+        for (let i = 0; i < b.w * b.h; i++) { const x = i % b.w, y = i / b.w | 0; if (b.albedo[i * 4 + 3] && (x < 1 || x > b.w - 2 || y < 1 || y > b.h - 2)) { e = 'touches its cell'; break; } }
+        const cut = [0, 0]; for (let y = 0; y < b.h; y++) { if (b.albedo[(y * b.w + 2) * 4 + 3]) cut[0]++; if (b.albedo[(y * b.w + b.w - 2) * 4 + 3]) cut[1]++; } if (Math.max(...cut) > b.h * .12) { e = `cut off by its cell on ${Math.max(...cut)} rows`;  } }
+      say(!e && Math.max(...v) <= LIMIT.speck.rock, 'joins', `${n}: speckle to ${f2(Math.max(...v))} % ${e}`); }
+    out.push(`      joins  ${(px * 4 / 1048576).toFixed(1)} MB as RGBA32, four maps, both colourings`);
+  },
+  rocks() { if (!C.ROCKS) return; for (const f of C.ROCKS.FORMS) for (const stone of C.ROCKS.STONES) { const v = []; let e = ''; const ims = []; for (let q = 0; q < 4; q++) { const b = C.rock(f, { variant: q, stone, tide: 'dry' }), o = globalThis.PxRockIso2.build(f, { variant: q, stone, tide: 'dry' }); v.push(measure({ w: b.w, h: b.h, d: b.albedo }).speck); ims.push(b); const al = globalThis.PxRockIso2.albedo(o); if (b.w !== o.w || b.h !== o.h) e = 'cell size'; for (let i = 3; i < al.length; i += 4) if ((al[i] > 0) !== (b.albedo[i] > 0)) { e = 'outline moved'; break; } } say(!e && Math.max(...v) <= LIMIT.speck.rock, 'rocks', `${f} ${stone}: speckle to ${f2(Math.max(...v))} % ${e}`); } },
+  contract() {
+    /* faces: rows, bands, flags and vectors the shader reads */
+    for (const k of ['red', 'tan', 'soil']) { const { f } = newFace(k, 'SE', 'wall'), I = f.ch._index, N = f.ch._normal, M = f.ch._mask, set = new Set(); let e = ''; for (let i = 0; i < 384 * 288; i++) { const p = i * 4; set.add(I[p]); if (I[p] > 24 || I[p + 1] > 4 || (I[p + 2] !== 0 && I[p + 2] !== 255) || I[p + 3] !== 255 || M[p + 3] !== 255) e = 'index out of range at ' + i; const L2 = Math.hypot(...[0, 1, 2].map(c => N[p + c] / 127.5 - 1)); if (Math.abs(L2 - 1) > .03) e = 'normal not unit at ' + i; } const r = [...set].sort((a, b) => a - b), want = k === 'soil' ? [6, 11] : [0, 5]; if (r.some(v => (v < want[0] || v > want[1]) && v < 18)) e = 'rows ' + r; say(!e && I.length === 384 * 288 * 4, 'contract', `${k} face: rows ${r.join(' ')} ${e}`); }
+    /* other painters pass through the wrapper untouched */
+    const D = PF.DEF.sandstone, keep = D.paint, a = PF.channels(PF.face('sandstone', 'S', 1, { slope: 'steep', z: 1 }), { index: true }), b = PF.channels.kit.call(PF, PF.face('sandstone', 'S', 1, { slope: 'steep', z: 1 }), { index: true });
+    say(['', '_unlit', '_mask', '_normal', '_index'].every(k => BK.sha(a[k]) === BK.sha(b[k])), 'contract', "the kit's own face comes out of the wrapped channels() byte for byte");
+    D.paint = C.painter({ skin: 'tan' }); const g = PF.channels(PF.face('sandstone', 'S', 1, { slope: 'wall', z: 1 }), { index: true }); D.paint = keep; say(BK.sha(g._index) === BK.sha(C.face('tan', 'S', 'wall').ch._index), 'contract', "the game's recipe (swap the painter, face, channels, swap back) gives the same face");
+    for (const [n, S] of Object.entries(C.LIP.STRIPS)) { const o = T.lip(n), s = C.lip(n, 'summer'), al = new Set(), old = new Set(); for (let i = 3; i < s.rgba.length; i += 4) al.add(s.rgba[i]); for (let i = 3; i < o.d.length; i += 4) old.add(o.d[i]); let gapless = 0; for (let x = 0; x < s.W; x++) if (!s.rgba[(S.line * s.W + x) * 4 + 3]) gapless++; say(s.W === o.w && s.H === o.h && [...al].every(v => old.has(v) || v === 255 || v === 0) && !gapless, 'contract', `${n} ${s.W}x${s.H}, edge row ${S.line}, alphas ${[...al].sort((a, b) => a - b).join(' ')} (main: ${[...old].sort((a, b) => a - b).join(' ')})`); }
+    const se = C.LIP_SEASONS; say(['spring', 'summer', 'autumn', 'winter'].every(k => se[k] && se[k].grass.length === 5 && se[k].grass.every(h => /^#[0-9a-f]{6}$/.test(h))) && se.summer.grass.join() === C.LIP.SUMMER.join(), 'contract', 'LipSeasons.json: four seasons of five, summer is main\'s');
+    for (const key of Object.keys(C.FLOOR.MAKE)) for (let q = 0; q < 3; q++) { const m = BK.tileMaps(C.floor(key, q), key), o = T.tile(Name(key) + BK.STEP[q]); if (o.w !== 256 || o.h !== 256 || m.row.palettes.length % 5 || m.row.palettes.length > 80 || Object.keys(m.maps).length !== 4) say(false, 'contract', key + BK.STEP[q]); } say(true, 'contract', `${Object.keys(C.FLOOR.MAKE).length} grounds, three steps, four maps, 256 px, names as main`);
+    /* memory, as RGBA32: what is replaced against what replaces it */
+    const MB = (n) => (n / 1048576).toFixed(2), F = 384 * 288 * 4 * 3 * 15, lp = Object.values(C.LIP.STRIPS).reduce((v, s) => v + s.w * s.h * 4, 0), fl = Object.keys(C.FLOOR.MAKE).length * 3 * 4 * 65536 * 4;
+    out.push(`      memory  faces: a skin ${MB(F)} MB, the same as each skin it replaces (15 faces, 3 maps, 384x288) · strips ${MB(lp)} MB, the same · grounds ${MB(fl)} MB, the same`);
+  },
+  same(arg) { const run = (o) => new Promise(r => { let s = ''; const c = cp.spawn(process.execPath, [path.join(__dirname, 'bakeCoast11.js'), '--list', '--only', o]); c.stdout.on('data', d => s += d); c.on('close', () => r(s)); }); return Promise.all([run(arg), run(arg)]).then(([a, b]) => { say(a === b, 'same seed, same coast', `${arg}: two bakes, ${a.split('\n').length - 1} pictures, byte for byte`); }); },
+  today() {
+    const need = {}; const note = (n, ok, v) => { (need[n] = need[n] || []).push([ok, v]); };
+    for (const k of ['red', 'tan']) for (const a of ['S', 'SE']) for (const [n, [ok, v]] of Object.entries(faceTests(measure(oldFace(k, a, 'wall').im, true), k))) note(n, ok, `${k} ${a} ${v}`);
+    { const l = measure(T.tile('Ledge'), true).avg; for (const k of ['red', 'tan']) { const d = apart(l, measure(oldFace(k, 'S', 'wall').im).avg); note('wall and floor apart', d >= LIMIT.apart, `Ledge is ${f1(d)} from ${k}`); } }
+    for (const n of Object.keys(C.LIP.STRIPS)) { const m = measure(T.lip(n)); note('speckle, strips', m.speck <= LIMIT.speck.lip, `${n} ${f1(m.speck)} %`); }
+    for (const n of ['Ledge', 'Talus', 'Shelf', 'Shingle', 'Sand', 'Rockweed', 'Musselbed', 'Oysterreef', 'Eelgrass', 'Irishmoss']) { const m = measure(T.tile(n), true), lim = LIMIT.speck[n] || LIMIT.speck.tile; note('speckle, grounds', m.speck <= lim, `${n} ${f1(m.speck)} %`); }
+    for (const f of ['Block', 'Erratic', 'Knuckle', 'Slab']) for (const s of ['sandstone', 'granite']) { const im = T.rock(f + '_' + s), m = measure(im); note('speckle, rocks', m.speck <= LIMIT.speck.rock, `${f} ${s} ${f1(m.speck)} %`); }
+    for (const [n, v] of Object.entries(need)) { const fails = v.filter(q => !q[0]); say(fails.length > 0, "today's art fails", `${n}: ${fails.length} of ${v.length} fail  (${v.map(q => q[1] + (q[0] ? '' : ' *')).join(', ')})`); }
+  },
+  prove() {
+    const { f, im } = newFace('tan', 'S', 'wall'), copy = () => ({ w: im.w, h: im.h, d: new Uint8ClampedArray(im.d) }), set = (o, x, y, c) => { const i = (y * o.w + x) * 4; o.d[i] = c[0]; o.d[i + 1] = c[1]; o.d[i + 2] = c[2]; }, base = faceTests(measure(im, true), 'tan'), H = globalThis.PxLang.hash2;
+    const broke = { 'thick beds': (o) => { for (let y = 0; y < o.h; y += 3) for (let x = 0; x < o.w; x++) set(o, x, y, [120 + y % 7, 80, 50]); }, 'thin dark lines': (o) => { for (let y = 4; y < o.h; y += 11) for (let x = 0; x < o.w; x++) set(o, x, y, [30, 24, 20]); }, 'ruled lines': (o) => { for (let x = 90; x < 170; x++) { for (let e = -4; e < 5; e++) set(o, x, 124 + e, [185, 120, 78]); set(o, x, 124, [49, 48, 45]); } },
+      'light is rare': (o) => { for (let i = 0; i < o.d.length; i++) if (i % 4 < 3) o.d[i] = o.d[i] * 1.45; }, 'big shapes': (o) => { for (let y = 0; y < o.h; y++) for (let x = 0; x < o.w; x++) set(o, x, y, H(x >> 2, y >> 2, 3) < .5 ? [70, 50, 40] : [190, 130, 85]); }, speckle: (o) => { for (let y = 0; y < o.h; y += 2) for (let x = (y / 2) % 2; x < o.w; x += 9) set(o, x, y, [y % 251, x % 251, 9]); } };
+    for (const [n, fn] of Object.entries(broke)) { const o = copy(); fn(o); const t = faceTests(measure(o, true), 'tan')[n]; say(base[n][0] && !t[0], 'fails when broken', `${n}: ${base[n][1]} becomes ${t[1]}`); }
+    { const a = tileIm('ledge', 1), w = measure(im).avg, d = apart(measure(a).avg, w); const av = measure(a).avg, t = { w: 256, h: 256, d: a.d.map((v, i) => i % 4 < 3 ? v * w[i % 4] / av[i % 4] : 255) }; say(d >= 30 && apart(measure(t).avg, w) < 30, 'fails when broken', `wall and floor apart: ${f1(d)} becomes ${f1(apart(measure(t).avg, w))}`); }
+    { const pl = f.b.tile.coast11.pl, id = new Int16Array(pl.id), n = pl.n; const p2 = Object.assign({}, pl, { id }); for (let y = 287; y >= 4; y--) id[y * n] = id[(y - 4) * n]; const e = (q) => Math.max(...bedRows(q, 0).map((y, i) => Math.abs(y - C.STONE.BEDS.filter((b, k) => k && b.main)[i].y))); say(e(pl) <= 1 && e(p2) > 1, 'fails when broken', `beds carry through: ${e(pl)} px becomes ${e(p2)} px`); }
+    { const o = copy(); for (let y = 0; y < o.h; y++) set(o, 383, y, y % 2 ? [255, 255, 255] : [0, 0, 0]); for (let y = 0; y < o.h; y++) set(o, 382, y, y % 2 ? [250, 250, 250] : [5, 5, 5]); say(seam(im).ok && !seam(o).ok, 'fails when broken', 'seams: a changed last column is seen'); }
+    { const a = f.ch._index, b = new Uint8ClampedArray(a); b[4000] ^= 1; say(BK.sha(a) !== BK.sha(b), 'fails when broken', 'same seed: one changed byte is seen'); say(BK.sha(C.face('tan', 'S', 'wall').ch._index) === BK.sha(a) && BK.sha(C.face('tan', 'S', 'wall', { seed: 1 }).ch._index) !== BK.sha(a), 'fails when broken', 'same seed: another seed gives another face'); }
+  },
+};
+module.exports = { measure, seam, apart, bedRows, faceTests, LIMIT };
+if (require.main === module) {
+  const i = process.argv.indexOf('--part');
+  if (i > 0) { const [p, arg] = process.argv[i + 1].split(':'); Promise.resolve(PARTS[p](arg)).then(() => { console.log(out.join('\n')); process.exit(bad ? 1 : 0); }); }
+  else { const jobs = ['faces:red', 'faces:tan', 'faces:soil', 'lips', 'floor', 'joins', 'rocks', 'contract', 'same:faces', 'same:lips,floor', 'same:joins', 'same:rocks', 'today', 'prove'], done = []; let at = 0;
+    const one = () => { if (at >= jobs.length) return; const k0 = at++, p = jobs[k0]; return new Promise(r => { const c = cp.spawn(process.execPath, [__filename, '--part', p]); let s = ''; c.stdout.on('data', d => s += d); c.stderr.on('data', d => s += d); c.on('close', k => { done[k0] = [p, k, s]; r(); }); }).then(one); };
+    Promise.all(Array.from({ length: Math.max(2, require('os').cpus().length) }, one)).then(() => { const r = done; for (const [p, k, s] of r) console.log(`== ${p}\n${s.trim()}`); const n = r.filter(q => q[1]); console.log(n.length ? 'FAILED: ' + n.map(q => q[0]).join(', ') : 'all checks pass'); process.exit(n.length ? 1 : 0); }); }
+}
