@@ -1,7 +1,7 @@
 # Character rig 13 intake: what the game side needs
 
 Rig 13 stands beside rig 12.4 and rig 10.3. This page lists everything the game has to do to take it in. The kit is `docs/art/rigs/character/rig13/`, five line-ending rules in
-`.gitattributes` and this page; nothing of it was baked or seen in Unity by the one who drew it. **Pull request 1938 is doing the intake.** Section 0 is what it needs to know since the kit was revised.
+`.gitattributes` and this page; nothing of it was baked or seen in Unity by the one who drew it. **Pull request 1938 did the intake and was merged on 2026-12-23, with the kit as it was before section 0.** Section 0 is what has to be made again before the revised kit can follow it.
 
 What the kit is and what still reads wrong: `docs/art/rigs/character/rig13/README.md`. Every new clip with its frames, holds and contacts: `CLIPS.md` there, and the same as data in `data/clips.v13.json`.
 
@@ -18,12 +18,12 @@ What the kit is and what still reads wrong: `docs/art/rigs/character/rig13/READM
 | Danielle's braids, Marc | left open until they can be judged in the game. Neither is in it yet: pull request 1938 skips both, and they have no NPC, build or place |
 
 **The rig script has a new hash, so every rig 13 skin baked before this is out of date.** The bake guard compares the hash of `characterIsoRig13.js` and `characterIsoRig13.poses.js` with the one in each skin. Once this kit and pull request 1938 meet,
-whichever goes first, these are red until they are made again: the 51 rig 13 skins, the creator's tables (`CharacterContract10`, `CharacterFit10`, `CharacterRamps10`), and the two files in `docs/art/rigs/character/contracts13/`. On main alone nothing
-reads this folder, so nothing is red there.
+whichever goes first, these are red until they are made again: the 51 rig 13 skins, the creator's tables (`CharacterContract10`, `CharacterFit10`, `CharacterRamps10`), and the two files in `docs/art/rigs/character/contracts13/`. Pull request 1938 went first, so
+on main these three tests stay red until it is done: `EveryCommittedSkinDef_PinsTheRigsAsTheyAreToday`, `TheCommittedTables_AreTheRigsOwn_AsLiftedToday` and `CommittedSkins_ReplayEveryCalibratedFrameAndContactFromTheSourceRig`.
 
 The order that works:
 
-1. Merge this kit into the branch of pull request 1938. Do not edit the rig after that.
+1. Take a branch from main and merge this kit into it. Do not edit the rig after that.
 2. Put the new hashes into `contracts13/row-stroke.contract.json` and `contracts13/seated-helm.contract.json`. No number in them moves: the hands, the seats and the feet are where they were (`helms`, 37 numbers).
 3. Change the two colours of clothes by hand (section 3 says where). Lionel's cap is part of his skin, so with this done first he is baked once.
 4. Switch the new clips on in `CharacterClipAddOn.Rig13`: `life` takes `CharacterIso13.LIFE.names()`, and `tavernHold` stays at `[]`. That list holds for every skin, so where a set belongs to some people only (the kit's README, "The cost") filter it by person in the
