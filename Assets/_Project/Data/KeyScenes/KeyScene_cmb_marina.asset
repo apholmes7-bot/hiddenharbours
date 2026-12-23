@@ -4248,6 +4248,196 @@ MonoBehaviour:
       Value: '"Q6"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_yard_dock_clean
+    Kind: setPiece
+    Owner: CMB4
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: dockGroup
+    State: 
+    At: {x: 247.8, y: -159}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -159.42
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The cleaning table and its gulls"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.43, 0.84]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Dock_Clean, beside float.cmb_t_head"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Dock_Clean"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_yard_dock_east
+    Kind: setPiece
+    Owner: CMB4
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: dockGroup
+    State: 
+    At: {x: 252.65, y: -144.9}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -145.38
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"On the east pier: a hose, a bucket, a gull"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.70, 1.33]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Dock_East, beside float.cmb_east_pier"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Dock_East"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_yard_dock_head_e
+    Kind: setPiece
+    Owner: CMB4
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: dockGroup
+    State: 
+    At: {x: 235, y: -159}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -159.36
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"On the T-head: a dock box in use, a sail drying on its boom"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5.47, 0.72]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Dock_Head_E, beside float.cmb_t_head"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Dock_Head_E"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_yard_dock_head_w
+    Kind: setPiece
+    Owner: CMB4
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: dockGroup
+    State: 
+    At: {x: 206.4, y: -159}
+    Z: 0.5
+    StandsOn: water
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -159.3
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"On the T-head: fenders on a line, a coiled hose"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[4.23, 0.70]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Dock_Head_W, beside float.cmb_t_head"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Dock_Head_W"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
+  - Id: prop.cmb_yard_dock_pier
+    Kind: setPiece
+    Owner: CMB4
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: dockGroup
+    State: 
+    At: {x: 226, y: -127.4}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -128.2
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"At the head of the pier: a tote of ice and fish, a coil of rope"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.80, 1.35]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Dock_Pier, beside pier.cmb_main_pier"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Dock_Pier"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina"'
   Lights:
   - PieceId: prop.cmb_fuel_sign
     Preset: gooseneck

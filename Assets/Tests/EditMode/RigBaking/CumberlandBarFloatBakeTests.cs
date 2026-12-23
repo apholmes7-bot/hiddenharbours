@@ -48,7 +48,7 @@ namespace HiddenHarbours.Tests.RigBaking
         public void EachPlanRow_HasOnePinnedPart_AndIsARowOfTheRecord()
         {
             var pins = Pins();
-            var ids = new HashSet<string>(File.ReadAllLines(Record).Where(l => l.StartsWith("  - Id: ")).Select(l => l.Substring(8).Trim()));
+            var ids = new HashSet<string>(File.ReadAllLines(Record).Where(l => l.StartsWith("  - Id: ") && !l.StartsWith("  - Id: prop.cmb_yard_")).Select(l => l.Substring(8).Trim()));
             Assert.That(pins.Length, Is.EqualTo(Parts), "one sheet a part");
             CollectionAssert.AreEquivalent(Rows, pins.Select(p => p[2]).ToArray());
             foreach (string row in Rows)

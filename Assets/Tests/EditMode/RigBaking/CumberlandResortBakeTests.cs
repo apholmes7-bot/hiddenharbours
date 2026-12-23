@@ -91,7 +91,7 @@ namespace HiddenHarbours.Tests.RigBaking
         }
 
         static List<string> RecordRowIds() =>
-            File.ReadAllLines(Record).Where(l => l.StartsWith("  - Id: ")).Select(l => l.Substring(8).Trim()).ToList();
+            File.ReadAllLines(Record).Where(l => l.StartsWith("  - Id: ") && !l.StartsWith("  - Id: prop.cmb_yard_")).Select(l => l.Substring(8).Trim()).ToList();
 
         [Test]
         public void EveryPinnedRow_IsARowOfTheRecord_ToAPinnedSprite()

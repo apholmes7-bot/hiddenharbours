@@ -1088,6 +1088,158 @@ MonoBehaviour:
       Value: '"MarinaGeo waste station (marinaRig.js)"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_yard_boatshed
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: 233.2, y: -118.2}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -119.7
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Work spilling out of the shed: planks on sawhorses, paint, a dory keel up"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[4.72, 3.00]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js BoatShed, beside structure.cmb_marina_shed"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_BoatShed"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_yard_boatshed_b
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: 262.2, y: -119.7}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -120.55
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"A sail out to dry, fenders on a line"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[3.93, 1.85]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js BoatShed_b, beside structure.cmb_marina_shed"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_BoatShed_b"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_yard_office
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: 198.8, y: -118.6}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -119.55
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Outside the chandlery: crab traps for sale, a coil of hose, a barrel of oars"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[4.85, 1.55]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Office, beside structure.cmb_marina_office"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Office"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
+  - Id: prop.cmb_yard_washrooms
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: 190.9, y: -121.6}
+    Z: 3.4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -122.5
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"A bench to wait on, a hose, a bucket"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.70, 1.70]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Washrooms, beside structure.cmb_marina_washrooms"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Washrooms"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_marina_ashore"'
   Lights:
   - PieceId: prop.cmb_marina_name_board
     Preset: gooseneck

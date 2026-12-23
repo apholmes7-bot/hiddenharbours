@@ -362,6 +362,234 @@ MonoBehaviour:
       Value: '"road.cmb.route_91 (plan.json roads)"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_route_91"'
+  - Id: prop.cmb_yard_house_6
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -171.6, y: -237.75}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -238.13
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Painting day: a door across two sawhorses, tins of teal, a bucket"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6.45, 1.05]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_6, beside structure.cmb_route_house_1"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_6"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_route_91"'
+  - Id: prop.cmb_yard_house_6_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -171.6, y: -237.75}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Painting day: a door across two sawhorses, tins of teal, a bucket: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6.45, 1.05]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_6, beside structure.cmb_route_house_1"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_6_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_route_91"'
+  - Id: prop.cmb_yard_house_6b
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -162.4, y: -238.8}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -240.95
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"His boat on her trailer, his crab traps, a dory for parts"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.15, 5.05]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_6b, beside structure.cmb_route_house_1"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_6b"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_route_91"'
+  - Id: prop.cmb_yard_house_6b_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -162.4, y: -238.8}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"His boat on her trailer, his crab traps, a dory for parts: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.15, 5.05]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_6b, beside structure.cmb_route_house_1"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_6b_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_route_91"'
+  - Id: prop.cmb_yard_house_7
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -229, y: -203.3}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -204.47
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The winter''s wood: a covered pile, the chopping block, the dog''s house"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[4.93, 2.47]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_7, beside structure.cmb_route_house_2"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_7"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_route_91"'
+  - Id: prop.cmb_yard_house_7_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -229, y: -203.3}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The winter''s wood: a covered pile, the chopping block, the dog''s house: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[4.93, 2.47]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_7, beside structure.cmb_route_house_2"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_7_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_route_91"'
   Lights: []
   RetiredIds: []
   PlacementIds: []

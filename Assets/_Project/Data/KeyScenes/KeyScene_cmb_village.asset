@@ -1218,6 +1218,994 @@ MonoBehaviour:
       Value: '"straight, bend, T, end, the Y at the fork: they tile both ways"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_church
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -105.4, y: -39.3}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -40.23
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"By the church walk: a bench under hydrangeas, a tub at the path"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5.63, 1.88]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Church, beside structure.cmb_church"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Church"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_church_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -105.4, y: -39.3}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"By the church walk: a bench under hydrangeas, a tub at the path: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5.63, 1.88]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Church, beside structure.cmb_church"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Church_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_garage_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -25.7, y: -17.6}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -18.8
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Kindling and an old barrow beside the garage"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[3.92, 2.25]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Garage_3, beside structure.cmb_garage_3"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Garage_3"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_garage_3_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -25.7, y: -17.6}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Kindling and an old barrow beside the garage: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[3.92, 2.25]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Garage_3, beside structure.cmb_garage_3"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Garage_3_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_garage_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -0.4, y: -62.9}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -63.9
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Lobster traps and a dory put up for the winter"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6.80, 1.65]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Garage_4, beside structure.cmb_garage_4"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Garage_4"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_garage_4_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -0.4, y: -62.9}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Lobster traps and a dory put up for the winter: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6.80, 1.65]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Garage_4, beside structure.cmb_garage_4"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Garage_4_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_garage_5
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: 34.3, y: -13.8}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -15
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"What her husband left: a mower, crab traps, a tub of flowers"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.60, 2.10]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Garage_5, beside structure.cmb_garage_5"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Garage_5"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_garage_5_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: 34.3, y: -13.8}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"What her husband left: a mower, crab traps, a tub of flowers: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.60, 2.10]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Garage_5, beside structure.cmb_garage_5"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Garage_5_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_hall
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -156.6, y: -58.7}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -59.45
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"After the supper: two picnic tables, tubs of flowers"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6.91, 1.95]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Hall, beside structure.cmb_hall"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Hall"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_hall_b
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -145.4, y: -57.3}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -58.8
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"By the stage door: a bench, a bicycle rack, a tub"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[4.68, 2.80]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Hall_b, beside structure.cmb_hall"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Hall_b"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_hall_b_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -145.4, y: -57.3}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"By the stage door: a bench, a bicycle rack, a tub: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[4.68, 2.80]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Hall_b, beside structure.cmb_hall"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Hall_b_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_hall_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -156.6, y: -58.7}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"After the supper: two picnic tables, tubs of flowers: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6.91, 1.95]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Hall, beside structure.cmb_hall"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Hall_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_house_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -125.9, y: -87}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -88.2
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The neat gardener''s beds: raised beds, bean poles, a barrow and a tub of flowers"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5.43, 2.55]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_1, beside structure.cmb_house_1"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_1"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_house_1_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -125.9, y: -87}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The neat gardener''s beds: raised beds, bean poles, a barrow and a tub of flowers: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5.43, 2.55]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_1, beside structure.cmb_house_1"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_1_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_house_1b
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -114.3, y: -86.9}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -87.96
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"A corner to sit in: a bench between hydrangeas, a bird bath"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[4.65, 2.06]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_1b, beside structure.cmb_house_1"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_1b"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_house_1b_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -114.3, y: -86.9}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"A corner to sit in: a bench between hydrangeas, a bird bath: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[4.65, 2.06]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_1b, beside structure.cmb_house_1"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_1b_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_house_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -64.9, y: -71.6}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -72.9
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The children''s end of the yard: a swing frame with a tyre, a laid picnic table, bikes"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.40, 2.80]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_2, beside structure.cmb_house_2"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_2"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_house_2_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -64.9, y: -71.6}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The children''s end of the yard: a swing frame with a tyre, a laid picnic table, bikes: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.40, 2.80]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_2, beside structure.cmb_house_2"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_2_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_house_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -50, y: -17.9}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -20.05
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Two chairs for the evening sun, a bird bath and hydrangeas"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[4.96, 4.00]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_3, beside structure.cmb_house_3"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_3"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_house_3_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -50, y: -17.9}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Two chairs for the evening sun, a bird bath and hydrangeas: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[4.96, 4.00]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_3, beside structure.cmb_house_3"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_3_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_house_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -17.9, y: -65.1}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -66.15
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Put away for the winter: a sloop''s launch under a tarpaulin, oars against a rail, stacked firewood"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5.20, 2.80]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_4, beside structure.cmb_house_4"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_4"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_house_4_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -17.9, y: -65.1}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Put away for the winter: a sloop''s launch under a tarpaulin, oars against a rail, stacked firewood: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5.20, 2.80]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_4, beside structure.cmb_house_4"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_4_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_house_5
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: 10.6, y: -11}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -11.45
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The widow''s wash line and her hens"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5.60, 1.45]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_5, beside structure.cmb_house_5"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_5"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_house_5_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: 10.6, y: -11}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The widow''s wash line and her hens: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5.60, 1.45]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_5, beside structure.cmb_house_5"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_5_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_house_5b
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: 10.4, y: -15.6}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -17.2
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The widow''s garden: a dug bed of cabbages, bean poles, a barrow"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5.20, 4.05]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_5b, beside structure.cmb_house_5"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_5b"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
+  - Id: prop.cmb_yard_house_5b_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: 10.4, y: -15.6}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The widow''s garden: a dug bed of cabbages, bean poles, a barrow: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5.20, 4.05]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js House_5b, beside structure.cmb_house_5"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_House_5b_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_village"'
   Lights:
   - PieceId: prop.cmb_street_lamp_01
     Preset: 

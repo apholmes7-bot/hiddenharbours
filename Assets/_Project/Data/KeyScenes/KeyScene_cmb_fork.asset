@@ -410,6 +410,614 @@ MonoBehaviour:
       Value: '"lane.cmb_south_farm_lane (plan.json lanes)"'
     - Key: cmb.ownerScene
       Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_yard_barn_north
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -287.6, y: 142}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: 140.93
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"By the barn''s blind end: an old hay rake rusting, a trough, a barrel"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5.30, 2.57]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Barn_North, beside structure.cmb_north_farm_barn"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Barn_North"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_yard_barn_north_b
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -266.3, y: 139}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: 137.65
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Milk cans on their way out, the chopping block, a mower"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[4.35, 2.25]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Barn_North_b, beside structure.cmb_north_farm_barn"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Barn_North_b"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_yard_barn_north_b_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -266.3, y: 139}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Milk cans on their way out, the chopping block, a mower: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[4.35, 2.25]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Barn_North_b, beside structure.cmb_north_farm_barn"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Barn_North_b_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_yard_barn_north_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -287.6, y: 142}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"By the barn''s blind end: an old hay rake rusting, a trough, a barrel: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5.30, 2.57]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Barn_North, beside structure.cmb_north_farm_barn"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Barn_North_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_yard_barn_south
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -313.6, y: -171.8}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -173.65
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Haying: the wagon loaded, bales still to go up"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6.32, 3.45]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Barn_South, beside structure.cmb_south_farm_barn"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Barn_South"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_yard_barn_south_b
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -299.5, y: -175.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -175.93
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Milk cans waiting at the barn door"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.83, 0.88]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Barn_South_b, beside structure.cmb_south_farm_barn"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Barn_South_b"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_yard_barn_south_b_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -299.5, y: -175.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Milk cans waiting at the barn door: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.83, 0.88]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Barn_South_b, beside structure.cmb_south_farm_barn"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Barn_South_b_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_yard_barn_south_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -313.6, y: -171.8}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Haying: the wagon loaded, bales still to go up: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[6.32, 3.45]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Barn_South, beside structure.cmb_south_farm_barn"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Barn_South_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_yard_farmhouse_north
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -240.7, y: 113.7}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: 113.3
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The north farm''s yard: a tyre swing, the dog''s house, beans"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8.30, 1.50]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Farmhouse_North, beside structure.cmb_north_farmhouse"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Farmhouse_North"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_yard_farmhouse_north_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -240.7, y: 113.7}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The north farm''s yard: a tyre swing, the dog''s house, beans: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[8.30, 1.50]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Farmhouse_North, beside structure.cmb_north_farmhouse"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Farmhouse_North_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_yard_farmhouse_south
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -262.4, y: -158}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -158.3
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The farm kitchen''s yard: the wash out, the hens let loose, a tub"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.25, 1.30]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Farmhouse_South, beside structure.cmb_south_farmhouse"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Farmhouse_South"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_yard_farmhouse_south_b
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -264.6, y: -162.4}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -163.9
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The farm''s kitchen beds: potatoes in their drills, beans on poles"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.40, 3.00]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Farmhouse_South_b, beside structure.cmb_south_farmhouse"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Farmhouse_South_b"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_yard_farmhouse_south_b_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -264.6, y: -162.4}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The farm''s kitchen beds: potatoes in their drills, beans on poles: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.40, 3.00]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Farmhouse_South_b, beside structure.cmb_south_farmhouse"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Farmhouse_South_b_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_yard_farmhouse_south_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -262.4, y: -158}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The farm kitchen''s yard: the wash out, the hens let loose, a tub: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.25, 1.30]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Farmhouse_South, beside structure.cmb_south_farmhouse"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Farmhouse_South_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_yard_store
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGroup
+    State: 
+    At: {x: -179.4, y: -131.9}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 1
+    SortY: -133.05
+    Layer: raised
+    Walk: solid
+    Collider: 'the polygons of its sidecar (docs/art/rigs/cmb-yard-kit/gameplay)'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The side of the store: gas bottles in their cage, crates and a barrel, bikes, a bench"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.55, 2.80]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Store, beside structure.cmb_store"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Store"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
+  - Id: prop.cmb_yard_store_ground
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbYard (docs/art/rigs/cmb-yard-kit)'
+    Piece: yardGround
+    State: 
+    At: {x: -179.4, y: -131.9}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"The side of the store: gas bottles in their cage, crates and a barrel, bikes, a bench: the ground worn under it"'
+    - Key: cmb.artGroup
+      Value: '"none"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7.55, 2.80]'
+    - Key: cmb.source
+      Value: '"cmb-yard-kit/cmbYardGroups.js Store, beside structure.cmb_store"'
+    - Key: cmb.sprite
+      Value: '"CmbYard_Store_ground"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_fork"'
   Lights:
   - PieceId: prop.cmb_fork_lamp_1
     Preset: 
