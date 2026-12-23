@@ -1,10 +1,7 @@
 # Nine Mile Creek fish plant: art import list
 
-This is for the team with the editor. It covers the plant's exterior, cutaway and lamp anchors, and the set pieces still
-drawn as greybox: the court and dock pieces and the interior working pieces. This change delivers the source art (the
-rigs), what Node can bake from it, and this list. **Nothing here has been imported, sliced, wired or seen in the game.**
-It was made without Unity, without a GPU and without a C# toolchain. No EditMode or PlayMode test, content validation,
-editor bake or slicer has run against it. The checks that did run are listed at the end.
+The original rig delivery notes follow. For the imported kit, prefab placement, lighting
+and unused pieces see [plant and hall placement](nmc-plant-and-hall.md).
 
 Rules this follows: one perspective (¾, camera dir 4, 32 px = 1 m), no mixels, flat stepped tones, no dither, no keyline.
 The palette is the set pieces kit's ramps. The south sign is lettered with the business name; the other boards bake blank. Signs sit on the building, lit by gooseneck lamps. Content is data:

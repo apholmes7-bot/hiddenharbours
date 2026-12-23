@@ -1,15 +1,14 @@
 # Nine Mile Creek building bakes: the fish plant and the community hall
 
-Exterior and walk-in sprites for the two greybox shells that `NmcBuildingShells` (PR 1276) places. This folder only
-bakes them. It writes no prefab, no scene and no Def. Wiring them onto the shells is a small later step, done after
-PR 1276 merges, and is described below.
+This bake supplies the exterior and walk-in sprites for the two existing prefabs.
+See [plant and hall placement](../../nmc-plant-and-hall.md) for dressing and verification.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `../nmc-fish-plant-kit/nmcFishPlant.js` | The fish plant model (#1203), baked exactly as drawn. |
-| `../nmc-community-hall-kit/nmcCommunityHall.js` | The parish hall model (new). It draws through the plant kit's rasteriser and light, using the set pieces kit's ramps. |
+| `../nmc-fish-plant-kit/nmcFishPlant.js` | The fish plant model (#1203), with staff door openings aligned in the bake. |
+| `../nmc-community-hall-kit/nmcCommunityHall.js` | The parish hall model with the parish lot name. It draws through the plant kit's rasteriser and light, using the set pieces kit's ramps. |
 | `bake.cjs` | Writes the sprites below, their `.meta` files and one sidecar per building. A re-bake keeps the GUIDs and sprite ids. |
 | `contact-sheet.cjs` | The review sheet: 1x and 2x, roof on and roof hidden, beside the wharf cold store. It also draws massing proposals for the two wholesalers. These are review props only, not kit pieces. |
 
@@ -40,31 +39,17 @@ Both prefabs are `Assets/_Project/Prefabs/Buildings/NineMileCreek/<Name>.prefab`
 `BuildingInterior` whose `_shell` is the `Shell` child's SpriteRenderer and whose room is the `Interior` child's.
 `BuildingInterior` hides the shell while the player is inside (ADR 0036) and shows the room in its place.
 
-For each building:
-
-1. **`Shell`**
-   - Set the SpriteRenderer's sprite to `<Name>_exterior`. Reset its colour to white; the greybox tints it.
-   - Set localPosition to (0, 0, 0) and localScale to (1, 1, 1); the greybox stretches `Square.png`.
-   - Set `YSortSprite.SortPivotYOffset` to the sidecar's `sortPivotYOffsetUnits`. That is the south wall's foot, where
-     the greybox sorts today: fish plant -9.000, hall -5.785.
-   - Add `SpriteShadow`. Its pivot is the building centre, as on the wharf buildings.
-2. **`Interior`**
-   - Set the sprite to `<Name>_cutaway`, colour white, position (0, 0, 0), scale (1, 1, 1).
-   - Keep `sortingOrder = InteriorCatalog.RoomSortingOrder`.
-   - The `Furniture` zone tints overlap the art's floors. Turn the `Zone_*` renderers off, or delete them.
-   - Keep the greybox blocks (machines, gym equipment): the cutaway draws floors and partitions only.
-3. **Leave alone:** footprint, colliders (`BuildWalls`, `InnerWalls`), door position, `Outside` set pieces, scene
-   patch. Every footprint, door and zone in the art was drawn from the shell's numbers:
+Both children use white tint, unit scale and the ground centre as the pivot.
+The exterior sorts at the south wall foot (plant -9.000, hall -5.785).
+The room uses `InteriorCatalog.RoomSortingOrder`. The dressing passes clear the markers
+and fit separate equipment sprites. Keep the working colliders and fixtures.
 
 | | Fish plant | Community hall |
 |---|---|---|
 | Centre (world) | (-265, -40) | (-153, 62.5) |
 | Footprint | 48 m east-west x 28 m north-south | 12 m east-west x 18 m north-south (the shell's facing 2) |
-| Door | South wall, world (-245, -49). The half-glazed door under the red porch roof, with the blank name board on the eave above it. | West wall, 0.5 m north of centre, world (-159, 62.82). Under the gabled entry hood, with the stoop, two steps and the door lamp. Square on to the lot's west gate. |
-| Landing / back side | East gable: intake I1 and I2 roller doors and the outbound door under the canopy; the ice plant penthouse and chute over the east end | The gym in the north-east, with its doorway at 5 m north in the back wall. The kitchen and washroom stay closed. |
-
-The best place to make this change is a step in `NmcBuildingShells.BuildPrefab` that loads the sprites by path, so a
-prefab rebuild keeps them.
+| Door | South wall, world (-245, -49). The half-glazed door under the red porch roof, with the name board on the eave above it. | West wall, 0.5 m north of centre, world (-159, 62.82). Under the gabled entry hood, with the stoop, two steps and the door lamp. Square on to the lot's west gate. |
+| Landing / back side | East gable: intake I1 and I2 roller doors and the outbound door under the canopy; the ice plant penthouse and chute over the east end | The gym in the north-east, with its doorway at 5 m north in the back wall. The kitchen and washroom open off the hall. |
 
 ## The fish plant at kit 1.1.0
 

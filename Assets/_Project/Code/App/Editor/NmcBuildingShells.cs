@@ -19,10 +19,8 @@ using Object = UnityEngine.Object;
 namespace HiddenHarbours.App.Editor
 {
     /// <summary>
-    /// <b>NINE MILE CREEK'S MISSING BUILDINGS, AS GREYBOX SHELLS</b> (owner, 2026-11-16: "Add the new proposed
-    /// buildings in NMC the gym, fish plant etc."). Each building is one prefab, built by
-    /// <see cref="BuildPrefabs"/> from the greybox kit (<c>Square.png</c>) and the region's existing set-piece art,
-    /// and one named text patch that stands an instance of it under <see cref="RootName"/>.
+    /// Nine Mile Creek building footprints, working fixtures and named instance patches.
+    /// <see cref="BuildPrefabs"/> creates missing shells. Existing prefabs carry their dressed art.
     ///
     /// <para><b>Seamless interiors (ADR 0036).</b> Every shell carries a <see cref="BuildingInterior"/>: the solid
     /// block yields to its floor and working layout as the player walks through the door, with no scene load and
@@ -30,11 +28,9 @@ namespace HiddenHarbours.App.Editor
     /// block from both sides with the doorway the one gap. The footprint follows the room convention: one metre
     /// north draws <see cref="IsoGround.GroundDepthScale"/> up the screen.</para>
     ///
-    /// <para><b>Greybox, said plainly.</b> No exterior or interior art exists for these buildings yet (the fish
-    /// plant's rig, #1203, is unbaked). The shell is one flat block, the floor and its working zones are tinted
-    /// quads, and the machines are plain blocks sized from the plans. Outside, the plant's yard lights, ice box,
-    /// totes, skip and wheel stops are the fuel stop's and landing's existing sliced set pieces. No new binary art.
-    /// The art lane replaces the block; the step keeps the footprint.</para>
+    /// <para>The square markers describe the working layout. After a fresh build, apply
+    /// <see cref="NmcBuildingArt.DressAll"/> for homes and wholesalers and
+    /// <see cref="NmcCommunityHallArt.DressPlantAndHall"/> for the plant and hall.</para>
     ///
     /// <para><b>Why a text patch.</b> Opening and re-saving the 13 MB scene rewrites most of it, so it is changed
     /// only by named patches (N1 decision 1(b), <see cref="StPetersLayerRefresh"/>). Each step plans from the
