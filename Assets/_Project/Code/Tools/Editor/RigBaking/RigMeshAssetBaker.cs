@@ -162,6 +162,27 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <summary>Headless entry (-executeMethod) for the cape's bake.</summary>
         public static void BakeCapeIslanderCli() => BakeOneCli("capeIslander");
 
+        /// <summary>Headless entry (-executeMethod) for the hulls named, comma-separated, by the
+        /// environment variable HH_HULL_KEYS (fleet keys: "dory", "punt", "consoleSkiff"...). Each is
+        /// baked exactly as its own menu item would; the rest of the fleet is not touched.</summary>
+        public static void BakeHullsCli()
+        {
+            try
+            {
+                string[] keys = (System.Environment.GetEnvironmentVariable("HH_HULL_KEYS") ?? "")
+                    .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                if (keys.Length == 0) throw new InvalidOperationException("HH_HULL_KEYS names no hull");
+                foreach (string key in keys) BakeOne(key.Trim());
+                Debug.Log("[rig-mesh] CLI bake OK: " + string.Join(",", keys));
+                EditorApplication.Exit(0);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[rig-mesh] CLI bake FAILED: {e}");
+                EditorApplication.Exit(1);
+            }
+        }
+
         /// <summary>
         /// <b>The hull that motivated the ADR (phase 5): the side dragger.</b> 25 m of riveted steel
         /// whose sheet set would have been <b>433.1 MiB</b> at 32 facings × 4 rock frames — against

@@ -212,6 +212,49 @@ namespace HiddenHarbours.App.Editor
         /// </summary>
         public static float MooringFaceY => DeckFootprint().yMin;
 
+        /// <summary>The island lobster boat that lies at the landing's own berth, under the landing ladder.</summary>
+        public const string LandingBerthPotDayPath = "Assets/_Project/Data/Traps/StpLandryMoniquePotDay.asset";
+
+        /// <summary>How far a hull lying at the landing may rise above her still waterline on the harbour's swell,
+        /// in metres: the berth's sheltered ride is about 0.12 m peak to peak (±0.06 m), with room for a breeze.</summary>
+        public const float FittingWaterlineHeaveAllowanceMetres = 0.1f;
+
+        /// <summary>
+        /// The datum a hung ladder or fender string at <paramref name="x"/> on this pier is cut from, metres above
+        /// chart datum (<see cref="StPetersLayerRefresh.FittingsWaterlineStep"/>).
+        ///
+        /// <para>Every hung fitting is cut at the live tide by its own height map, read down from a datum. Read from
+        /// the deck (<paramref name="deckElevation"/>) it runs down to the foot of the face, where the water meets
+        /// the piles. The island lobster boat at the landing lies on a line 2.4 rows below the lip and rides the tide
+        /// by the same rule, so behind her those last rows were drawn below her waterline: over the water and
+        /// through her cut hull, at every tide. A fitting within her length of her berth is read from her line
+        /// instead (less <see cref="FittingWaterlineHeaveAllowanceMetres"/>, so she may rise on the swell): it stops
+        /// where she meets the water. Every other fitting (the player's ladder and strings on the extension, whose
+        /// boats lie clear of the face) keeps the deck's datum, so it still reaches the water.</para>
+        /// </summary>
+        public static float HungFittingDatumMetres(float x, float deckElevation)
+        {
+            var berth = LandingBerth();
+            if (Mathf.Abs(x - berth.position.x) > berth.halfLength) return deckElevation;
+            return (MooringFaceY - berth.position.y) / IsoGround.HeightScale - FittingWaterlineHeaveAllowanceMetres;
+        }
+
+        /// <summary>The landing berth's hull: where she lies and half her length, read off her pot day and her boat.</summary>
+        public static (Vector2 position, float halfLength) LandingBerth()
+        {
+            var day = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Fishing.NpcPotDayDef>(LandingBerthPotDayPath)
+                      ?? throw new System.InvalidOperationException("[StPetersWharf] no landing pot day at " + LandingBerthPotDayPath);
+            HiddenHarbours.Boats.BoatOwnerDef owner = null;
+            foreach (string guid in AssetDatabase.FindAssets("t:BoatOwnerDef"))
+            {
+                var o = AssetDatabase.LoadAssetAtPath<HiddenHarbours.Boats.BoatOwnerDef>(AssetDatabase.GUIDToAssetPath(guid));
+                if (o != null && o.Id == day.OwnerId) { owner = o; break; }
+            }
+            if (owner == null || owner.Boat == null)
+                throw new System.InvalidOperationException($"[StPetersWharf] {day.Id}: no boat for owner {day.OwnerId}");
+            return (day.BerthPosition, owner.Boat.LengthMeters * 0.5f);
+        }
+
         /// <summary>
         /// The deck's other lip — the <b>NORTH</b> one, the back of the pier.
         ///
@@ -238,6 +281,78 @@ namespace HiddenHarbours.App.Editor
                            "derived from it, so it has nothing to be abreast of.");
             return new Vector2(HeadCellX + 0.5f, MinCellY);
         }
+
+        // --- THE EXTENSION -----------------------------------------------------------------------------
+        // The pier carried on east of the landing's head, from a second bake of the same rig recipe. Its south face
+        // is the player's berth; the landing's own ladder berth is the island lobster boat's. The landing's footprint
+        // and its ladder do not move; the dory moves with the head, to the extension's north face.
+
+        /// <summary>Stable id of the extension's standable surface.</summary>
+        public const string ExtensionSurfaceId = SurfaceId + ".extension";
+
+        /// <summary>The extension's walking top: the landing's own lips and width, from the landing's head for the
+        /// extension recipe's length. Read from data, never typed.</summary>
+        public static Rect ExtensionFootprint()
+        {
+            Rect deck = DeckFootprint();
+            float length = StPetersLandingDeckBaker.ReadRecipe(StPetersLandingDeckBaker.Extension).length;
+            return new Rect(deck.xMax, deck.yMin, length, deck.height);
+        }
+
+        /// <summary>Both decks as one walking rectangle (they share their lips): what a hull lying off either face
+        /// is sorted behind.</summary>
+        public static Rect WholeFootprint()
+        {
+            Rect deck = DeckFootprint(), ext = ExtensionFootprint();
+            return Rect.MinMaxRect(deck.xMin, deck.yMin, ext.xMax, deck.yMax);
+        }
+
+        /// <summary>The player's ladder: on the extension's south face, the landing's ladder inset back from its head.
+        /// The player's alongside berth lies abreast of it.</summary>
+        public static Vector2 PlayerLadderPosition()
+        {
+            foreach (var f in ExtensionFittings())
+                if (f.Name == "ladder") return f.Position;
+            throw new System.InvalidOperationException("[StPetersWharf] the extension carries no ladder.");
+        }
+
+        /// <summary>The extension's south face fender run: where its strings hang (data).</summary>
+        public const string ExtensionFenderRunPath = "Assets/_Project/Data/Regions/Fenders/FenderRun_StPetersExtensionSouth.asset";
+
+        public static HiddenHarbours.World.WharfFenderRunDef ExtensionFenderRun() =>
+            AssetDatabase.LoadAssetAtPath<HiddenHarbours.World.WharfFenderRunDef>(ExtensionFenderRunPath)
+            ?? throw new System.InvalidOperationException("[StPetersWharf] no fender run at " + ExtensionFenderRunPath);
+
+        /// <summary>The extension's fittings, on the landing's rules: bollards every <see cref="BollardSpacing"/> m
+        /// back from its head, its own fender strings, a ladder and a cleat by it, pileheads at the head corners.</summary>
+        public static List<Fitting> ExtensionFittings()
+        {
+            var list = new List<Fitting>();
+            Rect deck = ExtensionFootprint();
+            float southEdge = deck.yMin;
+            float inset = StPetersLandingLayout.StandingInset;
+            for (float x = deck.xMax - 1.5f; x > deck.xMin + 1f; x -= BollardSpacing)
+                list.Add(new Fitting { Name = "bollard", Position = new Vector2(x, southEdge + inset) });
+            foreach (float x in ExtensionFenderRun().HangerXs)
+                list.Add(new Fitting { Name = "tyre", Position = new Vector2(x, southEdge) });
+            list.Add(new Fitting { Name = "ladder", Position = new Vector2(deck.xMax - StPetersLandingLayout.LadderInset, southEdge) });
+            list.Add(new Fitting { Name = "pilehead", Position = new Vector2(deck.xMax - inset, southEdge + inset) });
+            list.Add(new Fitting { Name = "pilehead", Position = new Vector2(deck.xMax - inset, deck.yMax - inset) });
+            list.Add(new Fitting { Name = "cleat", Position = new Vector2(deck.xMax - StPetersLandingLayout.CleatInset, southEdge + inset) });
+            return list;
+        }
+
+        /// <summary>The extension's tie-offs, by the kit's own rule.</summary>
+        public static IEnumerable<Fitting> ExtensionMooringFittings()
+            => ExtensionFittings().Where(f => WharfKitCatalog.IsMooringFitting(f.Name));
+
+        /// <summary>The extension's lamp: on the lamp row, abreast of the player's ladder.</summary>
+        public static IReadOnlyList<LampPosts.Site> ExtensionLampPostSites() => new[]
+        {
+            LampPosts.OnDeck(LampPosts.DecorFamily, LampPosts.LanternPost,
+                new Vector2(PlayerLadderPosition().x, LampRowY), MooringFaceHeadingDegrees, ExtensionFootprint(),
+                "the extension's head: it lights the ladder the player climbs and the bollards abreast of it"),
+        };
 
         /// <summary>One placed fitting: which kit slice, and where on the deck it goes.</summary>
         public struct Fitting
@@ -448,9 +563,9 @@ namespace HiddenHarbours.App.Editor
                     sr.sortingOrder = SortingOrderMax + 1;
                     // The kit's ladder slice is 0.63 m long on a 5.35 m deck: draw the full-length landing
                     // ladder instead, cut at the waterline by the same rule as the pier face it hangs on.
-                    if (f.Name == "ladder") DressFullLengthLadder(go, sr, f.Position.y, deckElevation);
+                    if (f.Name == "ladder") DressFullLengthLadder(go, sr, f.Position.y, deckElevation, HungFittingDatumMetres(f.Position.x, deckElevation));
                     // The kit's tyre slice hangs at the lip, where no hull reaches: draw the fender string.
-                    if (f.Name == "tyre") DressFenderString(go, sr, f.Position.y, deckElevation);
+                    if (f.Name == "tyre") DressFenderString(go, sr, f.Position.y, deckElevation, HungFittingDatumMetres(f.Position.x, deckElevation));
                     // The STANDERS cast (ADR 0016, lights PR B — the searchlight raking the wharf wants
                     // pilings to throw). Their pivot is their base, which is where a shadow anchors
                     // (ADR 0026); the hangers (ladder, tyre) pivot at the TOP and would throw from the
@@ -564,7 +679,7 @@ namespace HiddenHarbours.App.Editor
             return art != null ? JsonUtility.FromJson<LadderBake>(art.BakedOptionsJson).height : 0f;
         }
 
-        static void DressFullLengthLadder(GameObject go, SpriteRenderer sr, float lipWorldY, float deckElevation)
+        static void DressFullLengthLadder(GameObject go, SpriteRenderer sr, float lipWorldY, float deckElevation, float datum)
         {
             var art = AssetDatabase.LoadAssetAtPath<SetPieceDef>(LandingLadderArtPath);
             Sprite frame = art != null ? art.SpriteFor(LandingLadderFacingFrame) : null;
@@ -580,7 +695,7 @@ namespace HiddenHarbours.App.Editor
             var face = go.AddComponent<TidalFaceWaterline>();
             face.Configure(lipWorldY, deckElevation);
             face.ConfigureHeight(AssetDatabase.LoadAssetAtPath<Texture2D>(map.path), map.minimumLocalZ,
-                                 map.maximumLocalZ - map.minimumLocalZ, -deckElevation);
+                                 map.maximumLocalZ - map.minimumLocalZ, -datum);
         }
 
         /// <summary>The pier's south (mooring) face fender run: where its strings hang.</summary>
@@ -590,13 +705,13 @@ namespace HiddenHarbours.App.Editor
             AssetDatabase.LoadAssetAtPath<HiddenHarbours.World.WharfFenderRunDef>(FenderRunPath)
             ?? throw new System.InvalidOperationException("[StPetersWharf] no fender run at " + FenderRunPath);
 
-        static void DressFenderString(GameObject go, SpriteRenderer sr, float lipWorldY, float deckElevation)
+        static void DressFenderString(GameObject go, SpriteRenderer sr, float lipWorldY, float deckElevation, float datum)
         {
             var art = HiddenHarbours.Tools.RigBaking.WharfFenderBaker.FaceArtFor(FenderRun().ArtKey);
             sr.sprite = art.Sprite;
             var face = go.AddComponent<TidalFaceWaterline>();
             face.Configure(lipWorldY, deckElevation);
-            face.ConfigureHeight(art.Height, art.MinimumLocalZ, art.HeightRange, -deckElevation);
+            face.ConfigureHeight(art.Height, art.MinimumLocalZ, art.HeightRange, -datum);
         }
 
         /// <summary>A sliced sheet's sub-sprites keyed by their trailing slice INDEX (the slicer names them

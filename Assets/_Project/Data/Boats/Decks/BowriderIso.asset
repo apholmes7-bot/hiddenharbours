@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.bowrider_iso
   SourceSidecar: docs/art/rigs/gameplay/bowriderIsoRig.bowrider.walk.json
   SourceRig: docs/art/rigs/bowriderIsoRig.js
-  DerivedFromRigSha256: 3ff3aa5fd49ef3609714e1713dd96b0078ddf4fecdbc07a817c9c83ce074f2b1
+  DerivedFromRigSha256: 872811652151b152c54d94fd1c7ee5e911b5bacb6e6f2e79258a1c0b8087e5df
   LoaMeters: 5.98
   Areas:
   - Id: cockpit

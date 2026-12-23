@@ -83,6 +83,11 @@ namespace HiddenHarbours.Tests.EditMode
             ["boat.stern_trawler_mk2"] = Form.Ship,
             ["boat.coastal_packet"] = Form.Ship,
             ["boat.tanker"] = Form.Ship,
+            // New hulls, bake 3: level for now (the lifeboat's semi-displacement rise is a later tune).
+            ["boat.purse_seiner"] = Form.Ship,
+            ["boat.coast_guard_lifeboat"] = Form.Ship,
+            ["boat.scallop_dragger"] = Form.Ship,
+            ["boat.harbour_tug"] = Form.Ship,
         };
 
         static List<BoatHullDef> Hulls()

@@ -47,6 +47,10 @@ namespace HiddenHarbours.Tests.RigBaking
             "docs/art/rigs/gameplay/sportFisherIsoRig2.skybridge.walk.json",
             "docs/art/rigs/gameplay/sternTrawlerIsoRig.stern_trawler.walk.json",
             "docs/art/rigs/gameplay/sternTrawlerMk2IsoRig.stern_trawler_mk2.walk.json",
+            "docs/art/rigs/gameplay/purseSeinerIsoRig.purse_seiner.walk.json",
+            "docs/art/rigs/gameplay/scallopDraggerIsoRig.scallop_dragger.walk.json",
+            "docs/art/rigs/gameplay/harbourTugIsoRig.harbour_tug.walk.json",
+            "docs/art/rigs/gameplay/lifeboatIsoRig.coast_guard_lifeboat.walk.json",
         };
 
         // ---- the reader, on one small sidecar -------------------------------------------------------

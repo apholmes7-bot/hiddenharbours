@@ -159,6 +159,9 @@
   const FORE = { u0:0.80, span:0.185, DROP:0.07 };                                    // the casting deck: its stations, its drop under the sheer
   const CLEAT = [0, 3.16];                                                            // the bow cleat, on the casting deck
   const TWIN_X = 0.34;                                                                // the twin's outboards, each side of the centreline
+  // running lights: red and green flush on the bow topsides just under the sheer, the all-round white on a short
+  // stainless pole on the bimini's crown at its after edge (the lamp kit's lantern stands on top of it, foot = its post)
+  const NAV = { sideU: 0.78, inset: 0.08, rise: 0.05, white: { x: 0, y: -0.86 }, crownZ: 1.99, pole: 0.22, poleHalf: 0.018, foot: 0.18 };
 
   // ---- face list. Each face carries the section build() drew it in; faceList() tags by section. ----
   const F = [];
@@ -314,6 +317,8 @@
       face([[-0.54,Ya,1.885],[-0.54,Yf,1.885],[-0.54,Yf,1.84],[-0.54,Ya,1.84]],'canv',-0.6);
       face([[0.54,Yf,1.885],[0.54,Ya,1.885],[0.54,Ya,1.84],[0.54,Yf,1.84]],'canv',-0.8);
     })();
+    // the all-round white's pole, standing on the bimini's crown (the lantern's own post meets its top)
+    boxF([NAV.white.x,NAV.white.y,NAV.crownZ+NAV.pole/2],[NAV.poleHalf,NAV.poleHalf,NAV.pole/2],'steel',0.3,0.02);
   })();
 
   // ---- rasterizer (shared recipe) ----
@@ -440,6 +445,16 @@
     opts = Object.assign({}, (typeof opts==='number'?{elev:opts}:opts||{}), {dir});
     const B=camBasis(opts), p=projVert(PILOT.x, PILOT.y, DECK, B);
     return { x:p.sx, y:p.sy };
+  }
+  // running lights, hull-cell px: red and green on the bow topsides, the all-round white on the bimini
+  function navLens(kind, side){
+    if(kind==='white') return [NAV.white.x, NAV.white.y, NAV.crownZ+NAV.pole+NAV.foot];
+    const st=station(NAV.sideU); return [side*(st.ws-NAV.inset), st.y, st.kz+st.dep+NAV.rise];
+  }
+  function navMounts(dir, opts){
+    opts = Object.assign({}, (typeof opts==='number'?{elev:opts}:opts||{}), {dir});
+    const B=camBasis(opts), pt=(v)=>{ const p=projVert(v[0],v[1],v[2],B); return {x:p.sx,y:p.sy}; };
+    return { port: pt(navLens('side',-1)), star: pt(navLens('side',1)), mast: pt(navLens('white')) };
   }
 
   // ==================================================================================================
@@ -634,7 +649,7 @@
 
   const API = { W, H, PX, DIRS:8, pivot:{x:cx,y:cy}, defaultElev:DEFAULT_ELEV,
     order:ORDER.slice(), PAINT, TRIM, STEEL, DECKF, CANV, GLAS, MOTO, KEY,
-    render, ROCK, rock:rockMotion, motorMount, MOUNT, helmSeat, HELM, TUBS, tubMounts, PILOT, pilotStand,
+    render, ROCK, rock:rockMotion, motorMount, MOUNT, helmSeat, HELM, TUBS, tubMounts, PILOT, pilotStand, NAV, navLens, navMounts,
     // the hull layout: the hull, through byId('sport_skiff_iso'); the global carries her members under the same names
     id: HULL_ID, label: LABEL, kind: 'open', hullIds: [HULL_ID], defaultHull: HULL_ID, LV, RO, GHOST_ROLES,
     PAINTS, matsFor, schemeIds: PAINTS.map((p) => p.id), defaultScheme: DEFAULT_SCHEME,

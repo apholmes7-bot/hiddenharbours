@@ -14,6 +14,24 @@ using Object = UnityEngine.Object;
 
 namespace HiddenHarbours.Tests.PlayMode
 {
+    public class MoodGradeTriptychIsolationTests
+    {
+        [Test]
+        public void SkippedBeforeRegionLoad_TearDownLeavesTheActiveSceneAlone()
+        {
+            // Unity still calls UnityTearDown after Assert.Ignore on a null device.
+            // Exercise that path on any device, before the fixture owns a region.
+            Scene active = SceneManager.GetActiveScene();
+            int count = SceneManager.sceneCount;
+            var plate = new MoodGradeTriptychPlatePlayTests();
+
+            Assert.IsFalse(plate.TearDownRegion().MoveNext(), "Nothing was loaded to unwind.");
+            Scene after = SceneManager.GetActiveScene();
+            Assert.AreEqual(active, after, $"Skipped capture switched from '{active.name}' to '{after.name}'.");
+            Assert.AreEqual(count, SceneManager.sceneCount);
+        }
+    }
+
     /// <summary>
     /// <b>THE OWNER RULES ON THE NUMBERS FROM THE PLATES</b> — the evidence for the grade tone-down
     /// (his 2026-09-09 playtest: <i>"a very blue filter at night and very noticeable yellow filter
@@ -133,6 +151,10 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTearDown]
         public IEnumerator TearDownRegion()
         {
+            // Assert.Ignore still runs teardown. LoadRegion takes this snapshot before
+            // starting its first load, so even a partial load still gets cleaned up.
+            if (!_residentTaken) yield break;
+
             LogAssert.ignoreFailingMessages = false;
 
             // ⚠ STATICS. Left where a plate wants them these stop, un-grade or mis-strength every later
@@ -156,10 +178,7 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (Object o in _runtimeCopies) if (o != null) Object.DestroyImmediate(o);
             _runtimeCopies.Clear();
 
-            // ⚠⚠ LOOK THE CLEANUP SCENE UP BEFORE CREATING IT — CreateScene THROWS on a name that already
-            // exists, and this teardown also runs after a case that SKIPPED before loading a region (on
-            // CI, with no graphics device, that is every case). A teardown that can throw turns a fixture
-            // that should have cost CI nothing into a red PR.
+            // Reuse an existing cleanup scene. CreateScene throws on a duplicate name.
             Scene clean = SceneManager.GetSceneByName(CleanupSceneName);
             if (!clean.IsValid() || !clean.isLoaded) clean = SceneManager.CreateScene(CleanupSceneName);
             if (clean.IsValid()) SceneManager.SetActiveScene(clean);
@@ -179,16 +198,13 @@ namespace HiddenHarbours.Tests.PlayMode
             // leaves them there. This fixture left three whole extra cores behind it: four players, four
             // dories and four live cameras and listeners for every class after it. Destroy exactly the
             // roots this case added, by identity, then clear the service slots that pointed into them.
-            if (_residentTaken)
-            {
-                foreach (GameObject go in PersistentRoots())
-                    if (go != null && !_residentBefore.Contains(go)) Object.DestroyImmediate(go);
-                _residentBefore.Clear();
-                _residentTaken = false;
-                GameServices.Reset();
-                if (configKept != null) GameServices.Config = configKept;   // the asset, not a core's
-                yield return null;
-            }
+            foreach (GameObject go in PersistentRoots())
+                if (go != null && !_residentBefore.Contains(go)) Object.DestroyImmediate(go);
+            _residentBefore.Clear();
+            _residentTaken = false;
+            GameServices.Reset();
+            if (configKept != null) GameServices.Config = configKept;   // the asset, not a core's
+            yield return null;
         }
 
         readonly HashSet<GameObject> _residentBefore = new HashSet<GameObject>();
@@ -216,6 +232,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             RequireAGraphicsDevice();
             yield return LoadRegion(StPeters);
+            AimAtLanding();
             yield return OpenTheLens();
 
             yield return Triptych("plate-1-stpeters-2300", StPeters, 23.0f, intro: false);
@@ -267,9 +284,22 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             RequireAGraphicsDevice();
             yield return LoadRegion(StPeters);
+            AimAtLanding();
             yield return OpenTheLens();
 
             yield return Triptych("plate-5-arrival-opening", StPeters, IntroHour(), intro: true);
+        }
+
+        static void AimAtLanding()
+        {
+            // The opening follows a moving subject. Pin the St Peters comparisons
+            // to the landing deck, as the creek comparison pins its dock zone.
+            var deck = GameObject.Find("WharfPass2Deck");
+            Assert.IsNotNull(deck, "the St Peters plate needs the authored landing deck");
+            var follow = Object.FindFirstObjectByType<CameraFollow>();
+            Assert.IsNotNull(follow);
+            follow.Target = deck.transform;
+            follow.Smooth = 1000f;
         }
 
         /// <summary>The hour the opening is played at: the shipped clock's own start hour.</summary>

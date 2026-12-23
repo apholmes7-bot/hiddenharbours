@@ -173,7 +173,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsNotNull(player, "no player");
 
             // The pier head, where the dory's crossing is offered: the deck's east end, abreast of her.
-            Rect deck = StPetersWharf.DeckFootprint();
+            Rect deck = StPetersWharf.WholeFootprint();
             Vector2 head = new Vector2(deck.xMax - StPetersLandingLayout.StandingInset,
                                        deck.yMax - StPetersLandingLayout.StandingInset);
             var body = player.GetComponent<Rigidbody2D>();

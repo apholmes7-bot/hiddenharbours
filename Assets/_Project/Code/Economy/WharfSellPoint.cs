@@ -39,7 +39,7 @@ namespace HiddenHarbours.Economy
         /// <summary>This counter's own seller id, or empty where vendors on the same GameObject name it.</summary>
         public string BuyOnlySellerId => _buyOnlySellerId;
 
-        /// <summary>True when the counter sale reads the carried container rather than the hold provider.</summary>
+        /// <summary>True for delivery-only counters that must never read the wired provider.</summary>
         public bool SellsWhatIsCarried => _sellsWhatIsCarried;
 
         private IHold _hold;
@@ -121,29 +121,29 @@ namespace HiddenHarbours.Economy
             return paid;
         }
 
-        /// <summary>
-        /// Sell the WIRED hold to the WIRED wallet, and answer with the payout.
-        ///
-        /// <para><b>This is what the clerk's sell row fronts</b> (owner ruling R7, 2026-08-27). It is the
-        /// existing <see cref="Sell(IHold, IWallet)"/> seam called with this counter's own providers — the
-        /// same <see cref="FishBuyer"/>, the same market, the same <c>SellPricing</c>. No new economics
-        /// are written here, and nothing is quoted twice.</para>
-        ///
-        /// <para><b>It exists because <see cref="Sell()"/> cannot serve.</b> The no-arg entrypoint opens
-        /// <c>SellScreen</c> and returns 0 by design, which is exactly what a sale spoken in a bubble must
-        /// not do: the row's whole point is that a sale at a counter is something a person tells you, with
-        /// them still standing there. <c>SellScreen</c> is untouched and keeps its own callers.</para>
-        ///
-        /// <para><b>A counter that sells what is carried</b> reads the container in the player's hands instead
-        /// (<see cref="CarriedHold.From"/>, through Core's <c>GameServices.Hands</c>): the delivered pail of the
-        /// 2026-11-11 ruling. Everything sellable in it is bought, the pail stays in her hands empty, and empty
-        /// hands sell nothing.</para>
-        /// </summary>
-        public int SellOverTheCounter()
+        /// <summary>The conversation sells everything brought to this buyer, in one transaction.</summary>
+        public int SellOverTheCounter() => SellOverTheCounter(false, out _);
+
+        public int QuoteOverTheCounter(out int units) => SellOverTheCounter(true, out units);
+
+        private int SellOverTheCounter(bool preview, out int units)
         {
-            LastUnitsSold = 0;
-            IHold hold = _sellsWhatIsCarried ? CarriedHold.From(GameServices.Hands) : _hold;
-            return Sell(hold, _wallet);
+            units = 0;
+            if (!preview) LastPayout = LastUnitsSold = 0;
+            if (_buyer == null || _wallet == null) return 0;
+
+            // HandSlots permits one container and one loose catch. Include the belt at the
+            // store, but never follow a delivery-only counter's proxy back to the boat.
+            ICarrier hands = GameServices.Hands;
+            using var deferred = preview ? null : GameServices.Save?.DeferWrites();
+            int total = _buyer.TradeDelivery(CarriedHold.From(hands), _sellsWhatIsCarried ? null : _hold,
+                                             hands as ICatchHands, _wallet, preview, out units);
+            if (preview) return total;
+
+            LastUnitsSold = units;
+            LastPayout = total;
+            if (total > 0) _onSold?.Invoke(total);
+            return total;
         }
     }
 }

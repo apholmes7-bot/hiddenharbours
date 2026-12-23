@@ -100,7 +100,9 @@ namespace HiddenHarbours.App.Editor
         }
 
         /// <summary>Lionel Cormier, Cormier Marine on Water Street. The door opens onto the frontage walk; home
-        /// is east along it.</summary>
+        /// is east along it. The decker next door stands forward of the doorstep's line (its front 1.2 m south
+        /// of it), so the walk home bears south off the doorstep and passes about 0.6 m in front of the decker's
+        /// corner, not through it; home is in front of the decker too.</summary>
         public static readonly Keeper BoatGear = new Keeper
         {
             AssetName = "LionelCormier", NpcId = "npc.lionel_cormier", RoutineId = "routine.lionel_cormier",
@@ -112,8 +114,8 @@ namespace HiddenHarbours.App.Editor
             HomeStationId = "station.nine_mile_creek.boat_gear_keeper_home",
             DoorstepNode = "boat_gear_doorstep", HomeWayNode = "boat_gear_home_way",
             DoorstepModel = new Vector2(0f, -5.5f),
-            HomeWayModel = new Vector2(10f, -5.5f),
-            HomeModel = new Vector2(12f, -5.5f),
+            HomeWayModel = new Vector2(10f, -8.5f),
+            HomeModel = new Vector2(12f, -8.5f),
             BrowseLabel = "What have you got for the boat?",
         };
 
@@ -276,6 +278,152 @@ namespace HiddenHarbours.App.Editor
             if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("NineMileCreek did not save.");
             Debug.Log("[NmcWholesalerKeepers] PLACED OK");
         });
+
+        /// <summary>The <c>-executeMethod</c> dry run: open the creek and log every lane node and station of each
+        /// keeper that <see cref="PlaceAndSaveBatch"/> would move, and the count. Writes nothing.</summary>
+        public static void DryRunBatch() => HeronViewRoutinesBuilder.RunCli(() =>
+        {
+            Scene scene = EditorSceneManager.OpenScene(StoreWiringPatch.NineMileCreekScenePath, OpenSceneMode.Single);
+            int changes = 0;
+            foreach (Keeper k in All)
+            {
+                InteriorFootprint room = ShellInterior(k).Footprint;
+                GameObject root = scene.GetRootGameObjects().SingleOrDefault(g => g.name == k.KeeperRoot);
+                RoutineLanes lanes = root != null ? root.GetComponent<RoutineLanes>() : null;
+                RoutineStations stations = root != null ? root.GetComponent<RoutineStations>() : null;
+                if (lanes == null || stations == null)
+                {
+                    changes++;
+                    Debug.Log($"[NmcWholesalerKeepers] DRY {k.KeeperRoot}: not placed yet; the step would place it");
+                    continue;
+                }
+                SerializedProperty placed = new SerializedObject(lanes).FindProperty("_nodePositions");
+                Lanes(k, room, out Vector2[] nodes, out _, out string[] names);
+                for (int i = 0; i < nodes.Length; i++)
+                {
+                    Vector2? now = i < placed.arraySize ? placed.GetArrayElementAtIndex(i).vector2Value : (Vector2?)null;
+                    if (now.HasValue && (now.Value - nodes[i]).sqrMagnitude <= 1e-8f) continue;
+                    changes++;
+                    Debug.Log($"[NmcWholesalerKeepers] DRY {k.KeeperRoot} lane node {names[i]}: {(now.HasValue ? now.Value.ToString("F3") : "none")} -> {nodes[i]:F3}");
+                }
+                foreach (RoutineStationEntry want in Stations(k, room, null))
+                {
+                    bool found = stations.Stations.Any(s => s.Id == want.Id);
+                    Vector2 have = found ? stations.Stations.First(s => s.Id == want.Id).Position : default;
+                    if (found && (have - want.Position).sqrMagnitude <= 1e-8f) continue;
+                    changes++;
+                    Debug.Log($"[NmcWholesalerKeepers] DRY {k.KeeperRoot} station {want.Id}: {(found ? have.ToString("F3") : "none")} -> {want.Position:F3}");
+                }
+            }
+            Debug.Log($"[NmcWholesalerKeepers] DRY RUN: {changes} change(s); nothing written");
+        });
+
+        /// <summary>The <c>-executeMethod</c> walks-only step, a text patch: for each placed keeper, rewrite the
+        /// <c>_nodePositions</c> of its <c>RoutineLanes</c> and the <c>Position</c> of its stations in the creek's
+        /// scene file from <see cref="Lanes"/> and <see cref="Stations"/>, nothing else (no counter, no body, no
+        /// catalogue rows, and no editor save, which would rewrite the whole file). The room comes from
+        /// <see cref="NmcBuildingShells.FootprintOf"/>, the frame <see cref="Place"/> checks the placed interior
+        /// against. A file already matching is not written, so applying twice is a no-op; <see cref="DryRunBatch"/>
+        /// is its dry run. Refuses a keeper whose lanes or stations it cannot find, or whose lane names differ.</summary>
+        public static void PlaceWalksBatch() => HeronViewRoutinesBuilder.RunCli(() =>
+        {
+            string path = StoreWiringPatch.NineMileCreekScenePath;
+            string before = System.IO.File.ReadAllText(path);
+            string after = PatchWalks(before, out int changed);
+            if (after == before) { Debug.Log("[NmcWholesalerKeepers] WALKS already in place; nothing written"); return; }
+            System.IO.File.WriteAllText(path, after, new System.Text.UTF8Encoding(false));
+            AssetDatabase.ImportAsset(path);
+            Debug.Log($"[NmcWholesalerKeepers] WALKS placed again: {changed} line(s) written");
+        });
+
+        /// <summary>The scene text with every keeper's lane nodes and station positions as the code places them.</summary>
+        public static string PatchWalks(string text, out int changed)
+        {
+            string nl = text.Contains("\r\n") ? "\r\n" : "\n";
+            var lines = new List<string>(text.Split(new[] { nl }, StringSplitOptions.None));
+            changed = 0;
+            foreach (Keeper k in All)
+            {
+                InteriorFootprint room = NmcBuildingShells.FootprintOf(k.Shell);
+                Lanes(k, room, out Vector2[] nodes, out _, out string[] names);
+
+                int lanesAt = DocWith(lines, "HiddenHarbours.World.RoutineLanes", "  - " + k.DoorstepNode);
+                int positions = Below(lines, lanesAt, "  _nodePositions:");
+                int nameAt = Below(lines, lanesAt, "  _nodeNames:");
+                for (int i = 0; i < names.Length; i++)
+                    if (lines[nameAt + 1 + i] != "  - " + names[i])
+                        throw new InvalidOperationException($"{k.KeeperRoot}'s lane node {i} is '{lines[nameAt + 1 + i]}', the code names '{names[i]}'.");
+                for (int i = 0; i < nodes.Length; i++)
+                    changed += Put(lines, positions + 1 + i, "  - " + Yaml(nodes[i]));
+
+                int stationsAt = DocWith(lines, "HiddenHarbours.World.RoutineStations", "  - Id: " + k.HomeStationId);
+                foreach (RoutineStationEntry want in Stations(k, room, null))
+                {
+                    int id = Below(lines, stationsAt, "  - Id: " + want.Id);
+                    if (!lines[id + 1].StartsWith("    Position: ", StringComparison.Ordinal))
+                        throw new InvalidOperationException($"{want.Id}: no Position line under its id.");
+                    changed += Put(lines, id + 1, "    Position: " + Yaml(want.Position));
+                }
+            }
+            return string.Join(nl, lines);
+        }
+
+        /// <summary>Writes <paramref name="line"/> over line <paramref name="at"/> unless the vector already there is
+        /// the same place to a tenth of a millimetre (a float the editor wrote keeps its own spelling).</summary>
+        static int Put(List<string> lines, int at, string line)
+        {
+            if (lines[at] == line || SamePlace(lines[at], line)) return 0;
+            lines[at] = line;
+            return 1;
+        }
+
+        static bool SamePlace(string a, string b)
+        {
+            Vector2? pa = VectorIn(a), pb = VectorIn(b);
+            return pa.HasValue && pb.HasValue && (pa.Value - pb.Value).sqrMagnitude <= 1e-8f;
+        }
+
+        static Vector2? VectorIn(string line)
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(line, @"\{x: ([-0-9.eE+]+), y: ([-0-9.eE+]+)\}");
+            if (!m.Success) return null;
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            return new Vector2(float.Parse(m.Groups[1].Value, inv), float.Parse(m.Groups[2].Value, inv));
+        }
+
+        static string Yaml(Vector2 v) =>
+            "{x: " + v.x.ToString("R", System.Globalization.CultureInfo.InvariantCulture) +
+            ", y: " + v.y.ToString("R", System.Globalization.CultureInfo.InvariantCulture) + "}";
+
+        /// <summary>The header line of the one scene document holding both <paramref name="marker"/> and
+        /// <paramref name="line"/>.</summary>
+        static int DocWith(List<string> lines, string marker, string line)
+        {
+            var hits = new List<int>();
+            int start = 0;
+            bool hasMarker = false, hasLine = false;
+            for (int i = 0; i <= lines.Count; i++)
+            {
+                if (i == lines.Count || lines[i].StartsWith("--- !u!", StringComparison.Ordinal))
+                {
+                    if (hasMarker && hasLine) hits.Add(start);
+                    start = i; hasMarker = hasLine = false;
+                    continue;
+                }
+                if (lines[i].Contains(marker)) hasMarker = true;
+                if (lines[i] == line) hasLine = true;
+            }
+            if (hits.Count != 1) throw new InvalidOperationException($"the creek holds {hits.Count} '{marker}' documents with '{line.Trim()}'; the step needs one.");
+            return hits[0];
+        }
+
+        /// <summary>The first line equal to <paramref name="line"/> inside the document starting at <paramref name="doc"/>.</summary>
+        static int Below(List<string> lines, int doc, string line)
+        {
+            for (int i = doc + 1; i < lines.Count && !lines[i].StartsWith("--- !u!", StringComparison.Ordinal); i++)
+                if (lines[i] == line) return i;
+            throw new InvalidOperationException($"no '{line.Trim()}' in the document at line {doc + 1}.");
+        }
 
         // ---- the pieces ----------------------------------------------------------------------------
 

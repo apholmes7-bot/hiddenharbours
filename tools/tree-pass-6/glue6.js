@@ -53,17 +53,19 @@ globalThis.TREE_GLUE6 = (function () {
     if (!contract) throw new Error('TREE_GLUE6: begin() first');
     const sp = R.byKey[key];
     if (!sp) throw new Error('TREE_GLUE6: unknown species "' + key + '"');
+    const mk = R.matKeysOf ? R.matKeysOf(key) : R.MAT_KEYS;   // the ramp table's columns: six, a seventh (fruit) for a species that bears
     const out = [];
     const put = (path, w, h, rgba) => { held[path] = rgba; out.push({ path, w, h }); };
     const rampRows = R.rampRows(key), ramps = {};
     for (const [row, st, v] of rampRows) {
       const r = R.rampOf(key, st, { variant: v }); ramps[row] = {};
-      for (const m of R.MAT_KEYS) if (r[m]) ramps[row][m] = r[m].map(t => R.PALETTE[t]);
+      for (const m of mk) if (r[m]) ramps[row][m] = r[m].map(t => R.PALETTE[t]);
     }
     contract.species[key] = { name: sp.name, latin: sp.latin, form: sp.form, evergreen: sp.evergreen, states: sp.states, shapes: sp.shapes, defaultState: DEFAULT_STATE, ramps, rampRows: rampRows.map(r => r[0]), peakVariants: 1 + (sp.peaks || []).length, peakPick: 'variant = floor(frac(u * 4.618) * peakVariants), u the per-tree number; rows named state/N are variant N', year: sp.year, turnDays: sp.turnDays, staggerDays: sp.stagger };
+    if (mk !== R.MAT_KEYS) contract.species[key].materials = mk;   // a species that bears fruit: a seventh ramp column, after the six
     {
-      const w = R.MAT_KEYS.length * 4, h = rampRows.length, px = new Uint8ClampedArray(w * h * 4);
-      rampRows.map(r => r[0]).forEach((st, y) => R.MAT_KEYS.forEach((m, mi) => {
+      const w = mk.length * 4, h = rampRows.length, px = new Uint8ClampedArray(w * h * 4);
+      rampRows.map(r => r[0]).forEach((st, y) => mk.forEach((m, mi) => {
         const tones = ramps[st][m]; if (!tones) return;
         tones.forEach((hexc, b) => { const q = (y * w + mi * 4 + b) * 4; px[q] = parseInt(hexc.slice(1, 3), 16); px[q + 1] = parseInt(hexc.slice(3, 5), 16); px[q + 2] = parseInt(hexc.slice(5, 7), 16); px[q + 3] = 255; });
       }));

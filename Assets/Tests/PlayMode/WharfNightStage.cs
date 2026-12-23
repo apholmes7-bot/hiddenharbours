@@ -67,8 +67,9 @@ namespace HiddenHarbours.Tests.PlayMode
 
         private RenderTexture _rt;
 
-        public WharfNightStage(string sceneName, string plateDir)
+        public WharfNightStage(string sceneName, string plateDir, int height = PlateHeightPx)
         {
+            Height = height;
             _sceneName = sceneName;
             _plateDir = plateDir;
         }
@@ -164,7 +165,9 @@ namespace HiddenHarbours.Tests.PlayMode
 
         /// <summary>Park the game's own camera on a place, take the game's own framing, and only then stop
         /// the world — laws 3 and 4.</summary>
-        public IEnumerator FrameOn(Vector2 at)
+        public IEnumerator FrameOn(Vector2 at) => FrameOn(at, Height);
+
+        public IEnumerator FrameOn(Vector2 at, int height)
         {
             // ⚠ The follow and the camera are taken from the SAME core, the one this load brought. A core an
             // earlier class left behind (#764) also has a CameraFollow and a Main Camera: picking the follow
@@ -216,7 +219,7 @@ namespace HiddenHarbours.Tests.PlayMode
                                      "be a frame behind every plate below");
 
             Camera = cam;
-            Height = PlateHeightPx;
+            Height = height;
             Width = Mathf.RoundToInt(Height * cam.aspect);
             _rt = new RenderTexture(Width, Height, 24, RenderTextureFormat.ARGBHalf);
             _rt.Create();
@@ -255,33 +258,78 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 2; i++) yield return null;
         }
 
+        // The camera target is ARGBHalf. Each possible channel value has one exact
+        // answer under the same clamped Color.gamma conversion, even over hundreds
+        // of paired full-frame captures. Build this once on the test thread.
+        static byte[] s_GammaBytes;
+
+        static byte[] GammaBytes()
+        {
+            var table = new byte[ushort.MaxValue + 1];
+            for (int i = 0; i < table.Length; i++)
+            {
+                float linear = Mathf.Clamp01(Mathf.HalfToFloat((ushort)i));
+                table[i] = (byte)Mathf.RoundToInt(new Color(linear, linear, linear).gamma.r * 255f);
+            }
+            return table;
+        }
+
         /// <summary>Render the game's camera as the player sees it and read it back, gamma-corrected — the
         /// project is LINEAR, so a raw float read-back saves far too dark.</summary>
         public byte[] Capture()
         {
+            AssertTheLensKeepsTheFigureGrid(Camera);
             Camera.Render();
 
             RenderTexture prev = RenderTexture.active;
             RenderTexture.active = _rt;
-            var tex = new Texture2D(Width, Height, TextureFormat.RGBAFloat, false, true);
-            tex.ReadPixels(new Rect(0, 0, Width, Height), 0, 0);
-            tex.Apply();
-            RenderTexture.active = prev;
-
-            Color[] px = tex.GetPixels();
-            var bytes = new byte[px.Length * 4];
-            for (int i = 0; i < px.Length; i++)
+            var tex = new Texture2D(Width, Height, TextureFormat.RGBAHalf, false, true);
+            ushort[] channels;
+            try
             {
-                Color c = px[i];
-                c.r = Mathf.Clamp01(c.r); c.g = Mathf.Clamp01(c.g); c.b = Mathf.Clamp01(c.b); c.a = 1f;
-                c = c.gamma;
-                bytes[i * 4 + 0] = (byte)Mathf.RoundToInt(c.r * 255f);
-                bytes[i * 4 + 1] = (byte)Mathf.RoundToInt(c.g * 255f);
-                bytes[i * 4 + 2] = (byte)Mathf.RoundToInt(c.b * 255f);
-                bytes[i * 4 + 3] = 255;
+                tex.ReadPixels(new Rect(0, 0, Width, Height), 0, 0);
+                // ReadPixels already filled the CPU buffer. No upload back to the GPU.
+                channels = tex.GetRawTextureData<ushort>().ToArray();
             }
-            Object.DestroyImmediate(tex);
+            finally
+            {
+                RenderTexture.active = prev;
+                Object.DestroyImmediate(tex);
+            }
+
+            byte[] gamma = s_GammaBytes ??= GammaBytes();
+            var bytes = new byte[channels.Length];
+            for (int i = 0; i < channels.Length; i += 4)
+            {
+                bytes[i] = gamma[channels[i]];
+                bytes[i + 1] = gamma[channels[i + 1]];
+                bytes[i + 2] = gamma[channels[i + 2]];
+                bytes[i + 3] = 255;
+            }
             return bytes;
+        }
+
+        /// <summary>
+        /// The figure pixel look draws figures on the art-pixel grid only through a camera whose pixel perfect
+        /// lens neither crops nor upscales through a texture (<c>IsoFacetFigureTarget</c>'s gate); the game ships
+        /// that lens with no crop. A plate taken through a cropping lens shows the figures at full screen
+        /// resolution, smooth next to blocky furniture, which is not how the game looks. Only checked where a
+        /// frame is actually drawn and a figure is live.
+        /// </summary>
+        public static void AssertTheLensKeepsTheFigureGrid(Camera camera)
+        {
+            if (camera == null || SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) return;
+            if (!GameServices.FigurePixelTarget || !HiddenHarbours.Art.IsoFacetFigureTarget.FiguresLive) return;
+            foreach (Behaviour lens in camera.GetComponents<Behaviour>())
+            {
+                if (lens == null || !lens.enabled || lens.GetType().Name != "PixelPerfectCamera") continue;
+                string crop = lens.GetType().GetProperty("cropFrame")?.GetValue(lens)?.ToString();
+                bool upscales = lens.GetType().GetProperty("upscaleRT")?.GetValue(lens) is bool on && on;
+                Assert.IsTrue((crop == null || crop == "None") && !upscales,
+                    $"the plate camera's pixel perfect lens has crop '{crop}' and upscales through a texture: {upscales}. The " +
+                    "figure pixel look refuses that lens, so the figures in this plate would not be on the pixel " +
+                    "grid the game draws them on. Leave the crop at None and do not upscale through a texture.");
+            }
         }
 
         public void SavePlate(string name, byte[] rgbaBottomLeft)

@@ -295,7 +295,9 @@
     b.doorPaint = b.live && PAINTS.includes(opts.doorPaint) ? opts.doorPaint : null;
     if(b.live){ if(opts.windowBoxes) b.windowBoxes=true; if(opts.wallBench) b.wallBench=true; if(opts.stovepipe) b.stovepipe=true;   // return 3: a home lived in
       if(opts.roofPatches) b.roofPatches=Math.max(0,Math.min(6,opts.roofPatches|0)); if(opts.roofLadder) b.roofLadder=true;
-      if(opts.upperWindows===false) b.upperWindows=false; }   // Ginny's enlarged cottage keeps the old one-row front (owner 2026-11-22)
+      if(opts.upperWindows===false) b.upperWindows=false;
+      if(opts.entrySteps==='planked') b.entrySteps='planked';   // the entry's deck and steps in boards (plankedEntry); absent: plain, as before
+      if(+opts.doorOpen>0) b.doorOpen=Math.min(1,+opts.doorOpen); }   // the door swung in (openDoor); absent or 0: shut, as before   // Ginny's enlarged cottage keeps the old one-row front (owner 2026-11-22)
     b.flat = b.live && opts.flat!==false;                             // 12-05: flat textures (FLAT_TEX); {flat:false} draws the old ones
     return b;
   }
@@ -411,6 +413,7 @@
     put(c-dw/2-ct-0.04, c+dw/2+ct+0.04, z0+dh+ct, z0+dh+ct+0.07, 'trim', 0.8, 0.05); // header cap
     }
     for(let i=t0;i<out.length;i++) out[i].tag='entry.frame';
+    if(LIVE && CUR && CUR.doorOpen>0){ openDoor(out, axis, plane, nrm, c, z0, dw, dh, CUR.doorOpen); return; }
     const t1=out.length;
     put(c-dw/2, c+dw/2, z0, z0+dh, 'door', 0.15, 0.10);                     // slab
     put(c-dw/2+0.13, c+dw/2-0.13, z0+0.22, z0+dh*0.46, 'door', -0.7, 0.12); // lower panel (recessed)
@@ -421,6 +424,38 @@
     } else put(c-dw/2+0.13, c+dw/2-0.13, z0+dh*0.54, z0+dh-0.15, 'door', -0.7, 0.12); // upper panel
     put(c+dw/2-0.18, c+dw/2-0.11, z0+dh*0.48, z0+dh*0.48+0.07, 'trim', 0.95, 0.14); // knob
     for(let i=t1;i<out.length;i++) out[i].tag='door.leaf';
+  }
+
+  /* THE DOOR SWUNG IN (live look; opts.doorOpen 0..1, 0 = shut, the picture above). The leaf hangs on the
+     jamb opposite its knob and swings INTO the house by DOOR_SWING x doorOpen. The doorway behind it is the dark
+     of the hall (em 'door', so the hall's night light warms it as it warms the door's glass). The leaf is seen
+     through the opening the way the camera sees it at the square-on facing: a point d metres inside the wall
+     stands d x tan(elev) higher on the wall plane, so the swung leaf narrows to cos(swing) and its free edge
+     rides up, and the lintel cuts what rises above it. Drawn as flat polygons on the wall plane, every colour a
+     step of the door's own ramp, the leaf a step darker the further it turns from the key. Tagged door.leaf. */
+  const DOOR_SWING = 80*DEG, DOOR_LEAF_T = 0.05;
+  function openDoor(out, axis, plane, nrm, c, z0, dw, dh, open){
+    const e=0.02*nrm, top=z0+dh, th=Math.min(1,Math.max(0,open))*DOOR_SWING, ct=Math.cos(th), st=Math.sin(th), rise=Math.tan(DEFAULT_ELEV*DEG);
+    const flip=(axis==='y'&&nrm<0)||(axis==='x'&&nrm>0);
+    const pt=(a,z)=> axis==='y' ? [a,plane+e,z] : [plane+e,a,z];
+    const poly=(P,mat,bias,db)=>{ if(P.length<3) return; const Q=(flip?P.slice().reverse():P).map(p=>pt(p[0],p[1])); out.push(F(Q,mat,bias,db,null,null,true)); return out[out.length-1]; };
+    const clip=(P)=>{ const R=[]; for(let i=0;i<P.length;i++){ const A=P[i], B=P[(i+1)%P.length], ai=A[1]<=top, bi=B[1]<=top;
+        if(ai) R.push(A); if(ai!==bi){ const t=(top-A[1])/(B[1]-A[1]); R.push([A[0]+(B[0]-A[0])*t, top]); } } return R; };
+    const h=c-dw/2;                                                    // the hinge jamb (the knob is on the other side)
+    const L=(u,z)=>[h+u*ct, z+u*st*rise];                              // a leaf point u metres from the hinge, z up
+    const quadL=(u0,u1,z0_,z1_)=>clip([L(u0,z0_),L(u1,z0_),L(u1,z1_),L(u0,z1_)]);
+    const t0=out.length;
+    const hall=poly([[c-dw/2,z0],[c+dw/2,z0],[c+dw/2,top],[c-dw/2,top]],'dark',0.0,0.10); if(hall) hall.em='door';
+    poly(clip([[c-dw/2,z0],[c+dw/2,z0],[c+dw/2,z0+0.08],[c-dw/2,z0+0.08]]),'wood',-0.2,0.11);   // the threshold board
+    const lean=0.15-0.9*st;                                            // the leaf turns away from the key as it opens
+    poly(quadL(0,dw,z0,top),'door',lean,0.12);                                                  // slab
+    poly(quadL(0.13,dw-0.13,z0+0.22,z0+dh*0.46),'door',lean-0.85,0.13);                         // lower panel
+    const gx0=0.15, gx1=dw-0.15, gz0=z0+dh*0.56, gz1=top-0.17, gm=(gz0+gz1)/2;
+    const pane=poly(quadL(gx0,gx1,gz0,gz1),'glass',-0.3*st,0.13); if(pane) pane.em='door';       // the four lights, the hall lamp behind them
+    poly(quadL(dw/2-0.025,dw/2+0.025,gz0,gz1),'door',lean+0.15,0.14); poly(quadL(gx0,gx1,gm-0.025,gm+0.025),'door',lean+0.15,0.14);
+    if(st>0.05){ const u=dw, f=L(u,z0), ft=L(u,top);                                             // the leaf's edge, square to the camera
+      poly(clip([[f[0],f[1]],[f[0]+DOOR_LEAF_T*st,f[1]],[ft[0]+DOOR_LEAF_T*st,ft[1]],[ft[0],ft[1]]]),'door',0.55,0.14); }
+    for(let i=t0;i<out.length;i++) out[i].tag='door.leaf';
   }
 
   // small wooden stoop / steps under a ground-level door on a wall
@@ -434,6 +469,50 @@
     }
     tagFrom(out,t0,'entry.steps');
   }
+  /* PLANKED ENTRY STEPS (opts.entrySteps:'planked', live look only; absent: the plain wooden deck and steps, face for
+     face as before). The same deck and treads, dressed in the flat stepped tones every other surface of the house wears:
+     boards running out from the door, the middle one on the door's centre line, a dark seam between them and a butt
+     joint across some; the boards weathered a step below the plain deck (a few a step darker again), a pale lip along
+     every tread's nosing, the risers and sides in the shade under it, and the boards down the middle worn back to the
+     plain deck's tone: three boards wide at the door, narrowing to one at the foot of the steps. Every mark is at least
+     two screen pixels across at the square-on facing (a seam across, a joint and a lip along the ground's 20.6 px/m),
+     the house's own FLAT_TEX law. The geometry is the plain entry's, box for box. Tunables here. */
+  const ENTRY_PLANKS={
+    board:0.25,                      // m across: a board and its seam (8 px at 32 px/m), the middle board on the door's centre line
+    seam:0.0625,                     // m across: the dark gap between two boards (2 px)
+    length:2.0,                      // m out from the door: a board's run between butt joints (about half the deck's boards show one)
+    joint:0.1,                       // m out: a butt joint (2 px of ground depth)
+    lip:0.1,                         // m out: the pale nosing along a tread's front edge (2 px)
+    dark:0.12,                       // the share of weathered boards a step darker again
+    wearHalf:0.3, wearNarrow:0.1,    // m either side of the centre line the bare boards reach: at the door, and at the foot
+    wearReach:1.8,                   // m out from the door over which the trodden band narrows
+    boardTone:-1, darkTone:-2, wornTone:0, seamTone:-2, jointTone:-2, lipTone:1, riserTone:-2,   // riser: every side of a tread
+  };
+  function plankedEntry(out, P, toAO, c, W2, D, run, n, dz){
+    const Q=ENTRY_PLANKS, t0=out.length;
+    const top=(u,v,o1)=>{
+      if(o1-v<Q.lip) return Q.lipTone;
+      const x=u+Q.board/2, bi=Math.floor(x/Q.board), fu=x-bi*Q.board;
+      if(fu<Q.seam) return Q.seamTone;
+      const sv=v+hash2(bi,11)*Q.length, si=Math.floor(sv/Q.length);
+      if(sv-si*Q.length<Q.joint) return Q.jointTone;
+      const uc=bi*Q.board, worn=Q.wearHalf-(Q.wearHalf-Q.wearNarrow)*Math.min(1,v/Q.wearReach);
+      if(Math.abs(uc)<=worn) return Q.wornTone;
+      return hash2(bi*7+si,5)<Q.dark?Q.darkTone:Q.boardTone;
+    };
+    // the plain entry's box (portico's bx and boxSolid, face for face and vertex for vertex), its faces dressed:
+    // the top in boards, measured across from the door's centre line (u) and out from the wall (v); every side in shade
+    const tread=(a0,a1,o0,o1,z1,tag)=>{ const p=P(a0,o0,0), q=P(a1,o1,0), t=out.length;
+      const x0=Math.min(p[0],q[0]), x1=Math.max(p[0],q[0]), y0=Math.min(p[1],q[1]), y1=Math.max(p[1],q[1]), side=()=>Q.riserTone;
+      wall(out, x0,y0, x1,y0, 0,z1, 'wood', side, 0); wall(out, x1,y1, x0,y1, 0,z1, 'wood', side, 0);
+      wall(out, x1,y0, x1,y1, 0,z1, 'wood', side, 0); wall(out, x0,y1, x0,y0, 0,z1, 'wood', side, 0);
+      const pts=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]], uv=pts.map(([x,y])=>{ const [a,o]=toAO(x,y); return [a-c,o]; });
+      out.push(F(pts.map(([x,y])=>[x,y,z1]),'wood',0.25,0,uv,(u,v)=>top(u,v,o1)));
+      tagFrom(out,t,tag); };
+    tread(c-W2,c+W2, 0,D, dz, 'entry.porch');
+    for(let k=0;k<n;k++) tread(c-W2+0.1,c+W2-0.1, D+k*run, D+(k+1)*run, dz*(n-k)/(n+1), 'entry.steps');
+    return out.length-t0;
+  }
   /* camera-first entry porch (live): a deck on its own footing, steps down along the door's normal, two posts and a
      gabled hood, and a lantern on a bracket off the post nearest the show face. For an eave door it is the front porch;
      for a side door it is what the camera sees of the way in at the square-on facing (the signpost). Tagged entry.* */
@@ -442,8 +521,11 @@
     const P=(a,o,z)=> axis==='x' ? [plane+nrm*o, a, z] : [a, plane+nrm*o, z];
     const bx=(a0,a1,o0,o1,z0,z1,mat,tg,bb)=>{ const p=P(a0,o0,0), q=P(a1,o1,0), t=out.length;
       boxSolid(out, Math.min(p[0],q[0]),Math.max(p[0],q[0]), Math.min(p[1],q[1]),Math.max(p[1],q[1]), z0,z1, mat, null, bb||0); tagFrom(out,t,tg); };
+    if(b.entrySteps==='planked') plankedEntry(out, P, (x,y)=> axis==='x' ? [y,(x-plane)*nrm] : [x,(y-plane)*nrm], c, W2, D, run, n, dz);
+    else {
     bx(c-W2,c+W2, 0,D, 0,dz, 'wood','entry.porch',0.1);
     for(let k=0;k<n;k++) bx(c-W2+0.1,c+W2-0.1, D+k*run, D+(k+1)*run, 0, dz*(n-k)/(n+1), 'wood','entry.steps',0.05);
+    }
     // the hood rides on knee brackets, no posts: at the diagonal facing the camera looks past the corner at the door
     const t0=out.length, ov=0.1, A=c-hwc-ov, B=c+hwc+ov, o1=0.95, ridge=rz+0.5;
     quad(out, P(A,-0.02,rz), P(A,o1,rz), P(c,o1,ridge), P(c,-0.02,ridge), 'roof', 0.1, null);

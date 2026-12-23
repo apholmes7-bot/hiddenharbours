@@ -308,12 +308,18 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(4, RowsShowing(), "the rows that came back are the rows that went down");
 
             // --- sell: the payout is spoken in HER bubble, and no screen opens ------------------
+            var rows = (List<UnityEngine.UI.Text>)typeof(DialoguePresenter)
+                .GetField("_optionRows", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(_bubble);
+            string offer = rows[1].text;
+            StringAssert.Contains("(2)", offer);
+            Assert.AreEqual(2, pail.UsedUnits, "asking for a price takes nothing");
             int purseBeforeSale = _wallet.Money;
             PickRow(1);
             yield return Settle();
 
             Assert.AreEqual(0, pail.UsedUnits, "she took the lot");
             int paid = _wallet.Money - purseBeforeSale;
+            StringAssert.Contains("₲" + paid, offer, "the offer matches the actual credit");
             Assert.Greater(paid, 0, "a sale that paid nothing is not a sale");
             Assert.AreEqual(1, _wallet.Credits, "paid out exactly once");
 
@@ -351,7 +357,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(0, _wallet.Credits, "nothing was paid");
             Assert.IsTrue(_bubble.IsShowing, "she still says something");
             for (int fill = 0; fill < 3 && _bubble.IsFilling; fill++) _bubble.Advance();
-            StringAssert.Contains("air", _bubble.VisibleText, "her empty-pail line, not her payout line");
+            StringAssert.Contains("bring it along", _bubble.VisibleText, "her empty-pail line, not her payout line");
         }
 
         // =========================================================================================
@@ -457,7 +463,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
             Assert.AreEqual(0, _wallet.Credits, "no payout was invented");
             for (int fill = 0; fill < 3 && _bubble.IsFilling; fill++) _bubble.Advance();
-            StringAssert.Contains("air", _bubble.VisibleText, "the empty-pail line");
+            StringAssert.Contains("bring it along", _bubble.VisibleText, "the empty-pail line");
         }
 
         // ---- helpers -------------------------------------------------------------------------------

@@ -93,7 +93,8 @@ namespace HiddenHarbours.Tests.RigBaking
         /// The rigs allowed to wait on <see cref="HullMeshFleet.BakeBlocked"/>, named one by one
         /// (new hulls intake, batch 1: twelve rig files, thirteen hulls; bake 1 took out the lease scow
         /// and the paddle craft, leaving ten; the oyster skiff's entry now carries her lining
-        /// refusal instead of "not run"). This is what keeps the
+        /// refusal instead of "not run"; bake 2 took her out, bake 3 the purse seiner, the rescue
+        /// lifeboat, the scallop dragger and the harbour tug, leaving five). This is what keeps the
         /// coverage test above as strict as it was: BakeBlocked must equal this list exactly, so a
         /// future rig cannot pass by being added to BakeBlocked alone. Somebody has to name her here
         /// too, in a reviewed test change. When a rig is baked, delete her from both.
@@ -103,12 +104,8 @@ namespace HiddenHarbours.Tests.RigBaking
             "docs/art/rigs/musselBoatIsoRig.js",
             "docs/art/rigs/dinghyIsoRig.js",
             "docs/art/rigs/bankSchoonerIsoRig.js",
-            "docs/art/rigs/lifeboatIsoRig.js",
-            "docs/art/rigs/harbourTugIsoRig.js",
             "docs/art/rigs/landingCraftIsoRig.js",
             "docs/art/rigs/lobsterCarrierIsoRig.js",
-            "docs/art/rigs/purseSeinerIsoRig.js",
-            "docs/art/rigs/scallopDraggerIsoRig.js",
         };
 
         [Test]

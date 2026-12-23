@@ -273,6 +273,17 @@ namespace HiddenHarbours.App.Editor
         public static bool Places(KeySceneDef scene, KeyScenePiece p) => scene.Placed && Places(p) &&
             (scene.PlacementIds == null || scene.PlacementIds.Length == 0 || scene.PlacementIds.Contains(p.Id));
 
+        /// <summary>The landing's decor rows drawn in their own recipe sheets (a SetPieceDef key each), in place of the
+        /// shared decor kit's cell: the cart, traps and totes (stpLandingProps) and the coiled line (stpLandingFittings,
+        /// which retires <c>ropeCoil_4</c> for this one row).</summary>
+        public static readonly IReadOnlyDictionary<string, string> LandingRecipeKeys = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            { "prop.stp_landing_cart", "landingCart" },
+            { "prop.stp_landing_traps", "landingTraps" },
+            { "prop.stp_landing_totes", "landingTotes" },
+            { "prop.stp_landing_rope", "landingRope" },
+        };
+
         static KeyScenePlacement Place(string scene, KeyScenePiece p, IKeySceneAssets assets)
         {
             string what = $"{KeyScenesStep}: '{p.Id}' ({p.Kit} {p.Piece})";
@@ -330,11 +341,8 @@ namespace HiddenHarbours.App.Editor
                 }
                 case DecorKit:
                 {
-                    // Only the three landing IDs opt into their own option-specific sheets.
-                    string landingKey = p.Id == "prop.stp_landing_cart" ? "landingCart" :
-                        p.Id == "prop.stp_landing_traps" ? "landingTraps" :
-                        p.Id == "prop.stp_landing_totes" ? "landingTotes" : null;
-                    if (landingKey != null)
+                    // Only the landing IDs in LandingRecipeKeys opt into their own option-specific sheets.
+                    if (LandingRecipeKeys.TryGetValue(p.Id, out string landingKey))
                     {
                         if (!assets.TrySetPiece(landingKey, out KeySceneSetPiece landing) || landing == null ||
                             landing.Id != p.Id || landing.Frames == null || landing.Frames.Length != SetPieceDef.Facings)

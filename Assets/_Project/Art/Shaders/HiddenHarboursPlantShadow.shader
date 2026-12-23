@@ -39,12 +39,14 @@ Shader "HiddenHarbours/PlantShadow"
             float _ShadowLen, _EdgeSoftness, _Sway;
             CBUFFER_END
             float4 _ShadowUVPerUnit, _WindWorld;
+            float4 _SnowGround;
             float _FoliageSnow;
             struct Input { float3 vertex : POSITION; float2 uv : TEXCOORD0; float4 root : TEXCOORD1; float4 cell : TEXCOORD2; };
-            struct Output { float4 vertex : SV_POSITION; float2 uv : TEXCOORD0; float2 shearUV : TEXCOORD1; float4 cell : TEXCOORD2; };
+            struct Output { float4 vertex : SV_POSITION; float height : TEXCOORD3; float2 uv : TEXCOORD0; float2 shearUV : TEXCOORD1; float4 cell : TEXCOORD2; };
             Output Vert(Input v)
             {
                 Output o;
+                o.height = TransformObjectToWorld(v.vertex).y - v.root.y;
                 float3 wp = TransformObjectToWorld(v.vertex);
                 float bend = v.root.z * v.root.z;
                 wp.xy += PlantWindOffset(v.root.xy, _Time.y, _WindWorld.xy, _Sway) * bend * (1 - saturate(_FoliageSnow) * 0.8);
@@ -55,6 +57,8 @@ Shader "HiddenHarbours/PlantShadow"
             }
             half4 Frag(Output i) : SV_Target
             {
+                // Bury the bottom of low plants and their matching shadow together.
+                if (_FoliageSnow > 0) clip(i.height - _SnowGround.w * _FoliageSnow);
                 half srcA = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv).a;
                 half mask = srcA;
                 if (_EdgeSoftness > 0.0) mask = smoothstep(0.0, max(_EdgeSoftness, 1e-3), srcA);

@@ -6,6 +6,7 @@ using UnityEngine;
 using HiddenHarbours.Core;
 using HiddenHarbours.Economy;
 using HiddenHarbours.World;
+using HiddenHarbours.App.Editor;
 
 namespace HiddenHarbours.Tests.EditMode
 {
@@ -370,10 +371,15 @@ namespace HiddenHarbours.Tests.EditMode
 
             Assert.AreEqual("station.st_peters.store_counter", StationAt(9f),
                             "mid-morning she is behind the counter");
-            // The evening she spends at the tavern's round table: the counter is still empty ground.
-            foreach (float hour in new[] { 21.5f, 23f })
+            // The evening she spends at the tavern, until the band stops at 23:00: at the round table by the door
+            // before the band strikes up, and listening from the same table while it plays. The counter is still
+            // empty ground.
+            foreach (float hour in new[] { 21f, 21.5f, 22.75f })
                 Assert.AreEqual("station.st_peters.tavern_table_a", StationAt(hour),
-                                $"at {hour:0.0} she is out at the tavern, and the counter is empty");
+                                $"at {hour:0.0} she is out at the tavern's door table, and the counter is empty");
+            foreach (float hour in new[] { 21f, 21.5f, 22.75f })
+                Assert.That(StPetersRoutines.TavernStationIds, Does.Contain(StationAt(hour)),
+                            $"at {hour:0.0} she is in the tavern, not behind her counter");
             foreach (float hour in new[] { 23.75f, 2f, 5f })
                 Assert.AreEqual("station.st_peters.home_store", StationAt(hour),
                                 $"at {hour:0.0} she is in, upstairs, and the storefront is dark");

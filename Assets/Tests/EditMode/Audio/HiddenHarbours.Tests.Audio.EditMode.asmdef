@@ -6,7 +6,8 @@
         "UnityEditor.TestRunner",
         "HiddenHarbours.Core",
         "HiddenHarbours.Audio",
-        "HiddenHarbours.Boats"
+        "HiddenHarbours.Boats",
+        "HiddenHarbours.World"
     ],
     "includePlatforms": ["Editor"],
     "precompiledReferences": ["nunit.framework.dll"],

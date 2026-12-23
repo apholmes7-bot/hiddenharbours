@@ -235,14 +235,16 @@ namespace HiddenHarbours.Tools.RigBaking
             }
         }
 
-        /// <summary>A sheet must be the rest-sheet size the Defs give for its stage; a ramp table 24 px by its rows.</summary>
+        /// <summary>A sheet must be the rest-sheet size the Defs give for its stage; a ramp table four px a column it has
+        /// (24, or 28 with the apple's fruit) by its rows.</summary>
         private static void AssertSize(TreeSpeciesDef def, string path, int w, int h)
         {
             string stem = Path.GetFileNameWithoutExtension(path);
             if (stem == TreeKit6Catalog.RampStem(def.SpeciesKey))
             {
-                if (w != TreeKit6Catalog.RampTableWidth || h != def.RampRows.Length)
-                    throw new InvalidOperationException($"{path} is {w}x{h}; the Def gives {TreeKit6Catalog.RampTableWidth}x{def.RampRows.Length}.");
+                int rampW = TreeKit6Catalog.RampTableWidthOf(def);
+                if (w != rampW || h != def.RampRows.Length)
+                    throw new InvalidOperationException($"{path} is {w}x{h}; the Def gives {rampW}x{def.RampRows.Length}.");
                 return;
             }
             TreeStageRow stage = def.Stages.FirstOrDefault(s => stem.StartsWith(def.SpeciesKey + "_" + s.Stage + "_", StringComparison.Ordinal));

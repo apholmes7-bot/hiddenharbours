@@ -34,7 +34,7 @@ namespace HiddenHarbours.Core
     /// so they cannot be recomputed from (world seed, game time) (rule 5). A pallet with no row stands where its
     /// scene put it, with its authored goods.</para>
     ///
-    /// <para><b>Always on the ground.</b> No lift and no support is kept: a pallet still on a machine's forks
+    /// <para>v33 adds vehicle support. Fork lift is transient: a pallet still on a machine's forks
     /// when the game is saved is written at the spot the forks held it, and it comes back standing on the
     /// ground there. <see cref="KindId"/> is the pallet's kind (<c>pallet.*</c>); a row whose kind no longer
     /// matches the pallet under that key is ignored by the pallet. Nothing about the tide, the wind or the
@@ -57,6 +57,14 @@ namespace HiddenHarbours.Core
 
         /// <summary>The goods on it, in its own line order.</summary>
         public List<PalletGoodsDto> Goods = new List<PalletGoodsDto>();
+
+        // v33. Ground (0) or VehicleBed (2). X/Y/Bearing remain a world fallback.
+        public int SupportKind;
+        public string VehicleInstanceId = "";
+        public string BayId = "";
+        public string SlotId = "";
+        public int Tier;
+        public float LocalBearingDegrees;
     }
 
     /// <summary>
@@ -113,6 +121,15 @@ namespace HiddenHarbours.Core
                 {
                     save.Pallets.RemoveAt(i--);
                     continue;
+                }
+                if (r.SupportKind != (int)LoadSupportKind.VehicleBed ||
+                    string.IsNullOrEmpty(r.VehicleInstanceId) || string.IsNullOrEmpty(r.BayId) ||
+                    string.IsNullOrEmpty(r.SlotId) || r.Tier < 0 || !Finite(r.LocalBearingDegrees))
+                {
+                    r.SupportKind = 0;
+                    r.VehicleInstanceId = r.BayId = r.SlotId = "";
+                    r.Tier = 0;
+                    r.LocalBearingDegrees = 0;
                 }
                 r.Goods ??= new List<PalletGoodsDto>();
                 for (int g = r.Goods.Count - 1; g >= 0; g--)

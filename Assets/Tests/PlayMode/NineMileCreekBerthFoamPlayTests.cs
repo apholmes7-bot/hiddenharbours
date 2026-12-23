@@ -15,10 +15,12 @@ namespace HiddenHarbours.Tests.PlayMode
 {
     public class NineMileCreekBerthFoamPlayTests : NineMileCreekBerthProof
     {
+        protected override bool NeedsCreek => SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
+
         [UnityTest]
         public IEnumerator NoPaleWakeDiscUnderAnyResidentHullAtThePlateTides()
         {
-            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+            if (!NeedsCreek)
                 Assert.Ignore("SKIPPED, NOT VERIFIED: pale-disc pixel proof requires a graphics device.");
             Camera cam = Camera.main;
             Assert.IsNotNull(cam);

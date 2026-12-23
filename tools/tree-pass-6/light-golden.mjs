@@ -19,6 +19,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const RIGS = path.join(ROOT, 'docs/art/rigs');
 const OUT = 'Assets/Tests/EditMode/Fixtures/TreePass6LightGolden.txt';
 const PER_FRAME = 24;
+const PER_FRUIT = 8;
 const check = process.argv.includes('--check');
 
 for (const f of ['weatherSky.js', 'treeIsoRig4.js', 'treeMaps4.js', 'treeIsoRig6.js'])
@@ -48,14 +49,18 @@ for (const sp of R.SPECIES.slice().sort((a, b) => a.key < b.key ? -1 : 1)) {
   for (const shape of sp.shapes) {
     const fr = R.frame(key, { stage: 'mature', shape, variant: 0, sway: 0 });
     const normal = R.channel(fr, 'normal'), form = R.channel(fr, 'form');
-    const cand = [];
+    const cand = [], fruit = [];
     for (let i = 0; i < fr.w * fr.h; i++) {
       if (fr.part[i] < 0) continue;
       const mat = fr.mat[i];
       if (mat === R.MAT.FOL_A || mat === R.MAT.FOL_B || mat === R.MAT.TWIG) cand.push(i);
+      else if (mat === R.MAT.FRUIT) fruit.push(i);
     }
     const stride = Math.max(1, Math.floor(cand.length / PER_FRAME));
     const picks = []; for (let k = 0; k < cand.length && picks.length < PER_FRAME; k += stride) picks.push(cand[k]);
+    // the apple's fruit, lit as the leaf mass it hangs in: a few of its pixels too (no other species has one)
+    const fStride = Math.max(1, Math.floor(fruit.length / PER_FRUIT));
+    for (let k = 0, n = 0; k < fruit.length && n < PER_FRUIT; k += fStride, n++) picks.push(fruit[k]);
     for (const s of SKIES) for (const snow of (s.snow ? [0, 0.8] : [0])) {
       const out = R.light(fr, s, { snow });
       for (const i of picks) {

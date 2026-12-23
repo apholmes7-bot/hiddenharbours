@@ -81,15 +81,35 @@ namespace HiddenHarbours.App.Editor
         // ---- where the row stands, DERIVED ------------------------------------------------------
 
         /// <summary>
-        /// How far inside the shop's forecourt the machine row stands, in ground metres.
+        /// ⭐ <b>The side lot, not the doorstep (promo clip 2, shot 6).</b> The row used to stand in the
+        /// forecourt along the frontage, two metres in from the gate — which put the quad a metre and a
+        /// half west of the door, on the walk line every customer and the player take to it. They
+        /// now stand as a column down the shop's EAST gable, in the open grass between the shop and the
+        /// post office: beside the shop, behind its front line, off every path, and still one short
+        /// walk from the gate.
+        ///
+        /// <para>How far each machine's centre stands out from the gable wall, in metres. Clears the
+        /// longest tail the three publish (the quad's 1.10 m) by 0.4 m, and keeps the longest nose
+        /// (the enduro's 1.16 m) short of the post office's lawn — both pinned in
+        /// <c>StPetersMachinesTests</c> against the published colliders, so a re-bake that lengthens
+        /// one fails there rather than parking her in a wall.</para>
         /// </summary>
-        public const float StandOffMetres = 2f;
+        public const float SideLotCentreOffWallMetres = 1.5f;
+
+        /// <summary>How far back from the shop's front line the first machine's body starts, in
+        /// ground metres — so the column stands BESIDE the building rather than poking out in front
+        /// of it.</summary>
+        public const float SideLotSetBackMetres = 0.5f;
 
         /// <summary>Clear ground between two machines, measured between their published bodies (m).
         /// Room to walk between them and swing a leg over: the mount reach points stand 1.15–1.19 m
         /// off each centreline, so this is what stops one machine's way on falling inside her
         /// neighbour.</summary>
         public const float GapMetres = 0.9f;
+
+        /// <summary>The shop building's world box (xMin, yMin, xMax, yMax): the village plan's own
+        /// footprint at the lot's position — the one statement of where its walls are.</summary>
+        public static Vector4 StoreHull => StPetersVillageYards.HullFor(StPetersYards.GeneralStoreYard);
 
         /// <summary>
         /// The yard's front boundary point the row is measured from — the store's own gate, the one
@@ -112,53 +132,40 @@ namespace HiddenHarbours.App.Editor
             }
         }
 
-        /// <summary>The way the shop FACES — toward the green, exactly as every door on this island
-        /// does (<see cref="StPetersYards"/>: no row carries an angle). Outward from the building.
-        /// </summary>
-        public static Vector2 Forward
-        {
-            get
-            {
-                var store = new Vector2(StPetersBuilder.GeneralStorePos.x,
-                                        StPetersBuilder.GeneralStorePos.y);
-                Vector2 d = StPetersBuilder.VillageGreen - store;
-                return d.sqrMagnitude < 1e-6f ? Vector2.down : d.normalized;
-            }
-        }
+        /// <summary>The way each machine points: straight out from the shop's EAST gable. Footprints on
+        /// this island are axis-aligned boxes (the village plan's <c>LocalBounds</c>), so the gable's
+        /// outward normal is +x.</summary>
+        public static Vector2 Forward => Vector2.right;
 
-        /// <summary>Across the frontage — the row's own axis. The right-hand perpendicular of
-        /// <see cref="Forward"/>, so the row runs along the shop's front rather than out into the
-        /// green.</summary>
-        public static Vector2 Across => new Vector2(Forward.y, -Forward.x);
+        /// <summary>The column's own axis — along the gable, from the front of the shop toward its
+        /// back (+y on the ground).</summary>
+        public static Vector2 Across => Vector2.up;
 
         /// <summary>
-        /// Where machine <paramref name="index"/> stands, in world XY — the row laid out from the
-        /// gate, along the frontage, at each machine's OWN published width.
+        /// Where machine <paramref name="index"/> stands, in world XY — the column laid out down the
+        /// shop's east gable from its front line, at each machine's OWN published width.
         ///
         /// <para><b>⭐ The spacing is the art's, not a number here.</b> Each beam comes off that
         /// machine's <c>VehicleMeshDef</c> collider box (the enduro measures 0.86 m over her grips,
         /// the trike 1.20 over her rear fender, the quad 1.28 over her fender aprons), so a re-bake
         /// that widens one machine widens the gaps either side of her instead of quietly overlapping
         /// her neighbour. <see cref="GapMetres"/> is the clear space BETWEEN bodies, which is the
-        /// number a person walking down the row actually experiences.</para>
-        ///
-        /// <para>The row starts clear of the gate itself — <see cref="YardPlan.GateWidthMetres"/>, so
-        /// the opening the fence data already publishes stays walkable — and runs along
-        /// <see cref="Across"/> away from it.</para>
+        /// number a person walking down the column actually experiences.</para>
         /// </summary>
         public static Vector2 StandFor(int index, IReadOnlyList<float> beamsMetres) =>
-            StandFromGate(Gate, Forward, index, beamsMetres);
+            StandBesideGable(StoreHull, index, beamsMetres);
 
-        public static Vector2 StandFromGate(Vector2 gate, Vector2 forward, int index, IReadOnlyList<float> beamsMetres)
+        /// <summary><see cref="StandFor"/> against any building box (xMin, yMin, xMax, yMax), so the
+        /// arithmetic is checkable without the village data. Ground metres along the gable are
+        /// foreshortened by <see cref="IsoGround.GroundDepthScale"/> into world y.</summary>
+        public static Vector2 StandBesideGable(Vector4 hull, int index, IReadOnlyList<float> beamsMetres)
         {
-            if (beamsMetres == null || index < 0 || index >= beamsMetres.Count) return gate;
-            float along = YardPlan.GateWidthMetres * .5f + beamsMetres[0] * .5f;
+            var corner = new Vector2(hull.z, hull.y);
+            if (beamsMetres == null || index < 0 || index >= beamsMetres.Count) return corner;
+            float along = SideLotSetBackMetres + beamsMetres[0] * .5f;
             for (int i = 1; i <= index; i++)
                 along += beamsMetres[i-1] * .5f + GapMetres + beamsMetres[i] * .5f;
-            Vector2 across = new Vector2(forward.y, -forward.x);
-            Vector2 delta = -forward * StandOffMetres + across * along;
-            delta.y *= IsoGround.GroundDepthScale;
-            return gate + delta;
+            return new Vector2(hull.z + SideLotCentreOffWallMetres, hull.y + along * IsoGround.GroundDepthScale);
         }
 
         /// <summary>Each machine's published beam (m), in row order — her collider box across, which
@@ -178,7 +185,7 @@ namespace HiddenHarbours.App.Editor
         }
 
         /// <summary>
-        /// Which way she points: NOSE OUT, toward the green.
+        /// Which way she points: NOSE OUT, away from the gable — ridden off forward onto open grass.
         ///
         /// <para><b>Not a taste — the enduro has no reverse worth the name</b> (1.2 m/s, a rider
         /// walking her backwards; her class has no reverse gear at all). A machine parked nose-in

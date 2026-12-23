@@ -1,17 +1,12 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using HiddenHarbours.Core;
 
 namespace HiddenHarbours.Art
 {
     /// <summary>
-    /// The SNOW bridge for the foliage shaders. It turns the calendar into one global float,
-    /// <c>_FoliageSnow</c> (0 bare .. 1 full cover), with <see cref="Shader.SetGlobalFloat(int, float)"/>,
-    /// and every tree reads that one number with no per-object wiring. The pass-4 tree sheets carry their
-    /// own snow map (the coverage at which each pixel turns white), so the shader only has to compare —
-    /// the curve that decides how much snow there is today lives here, in <see cref="FoliageSnowMath"/>.
-    ///
-    /// <para><b>Named for all foliage, used by trees first.</b> Shrubs and grass may read the same global
-    /// later (M2, with ground snow); nothing here is tree-specific, so they will need no second curve.</para>
+    /// Publishes the Core calendar's daily cover to trees, ground and exposed facets.
     ///
     /// <para><b>Self-installing</b>, like <see cref="GrassWindBridge"/>: a
     /// <see cref="RuntimeInitializeOnLoadMethod"/> spawns one hidden <c>[DontDestroyOnLoad]</c> host
@@ -41,6 +36,15 @@ namespace HiddenHarbours.Art
 
         private static readonly int CoverageId = Shader.PropertyToID(CoverageProperty);
 
+        private static readonly int Surfaces = Shader.PropertyToID("_SnowSurfaces");
+        private static readonly int Dusk = Shader.PropertyToID("_SnowDusk");
+        private static readonly int Coast = Shader.PropertyToID("_SnowCoast");
+        private static readonly int Ground = Shader.PropertyToID("_SnowGround");
+        private static readonly int EdgeGrade = Shader.PropertyToID("_SnowEdgeGrade");
+        private static readonly int Shade = Shader.PropertyToID("_SnowShade");
+        private static readonly int Middle = Shader.PropertyToID("_SnowMiddle");
+        private static readonly int Light = Shader.PropertyToID("_SnowLight");
+
         private static bool _installed;
         private static bool _listening;
         private static bool _overridden;
@@ -69,11 +73,146 @@ namespace HiddenHarbours.Art
 
         private void OnEnable()
         {
+            SceneManager.sceneLoaded += SceneLoaded;
+            SceneManager.sceneUnloaded += SceneUnloaded;
             Listen();
             PublishFromClock();
         }
 
-        private void OnDisable() => StopListening();
+        private void OnDisable()
+        {
+            SceneManager.sceneLoaded -= SceneLoaded;
+            SceneManager.sceneUnloaded -= SceneUnloaded;
+            StopListening();
+            RestoreSurfaceMaterials();
+            if (_snowMaterial != null) Destroy(_snowMaterial);
+        }
+
+        // The yard and wharf kits ship on the default sprite material. Only swap eligible panels
+        // while there is cover. Scan once at first snow, then only newly loaded scenes.
+        private static readonly Dictionary<SpriteRenderer, Material> SurfaceMaterials = new();
+        private static readonly int Mask = Shader.PropertyToID("_SnowMask");
+        private static Material _snowMaterial;
+        private static bool _snowing;
+
+        // A small, transient shelter map. Rasterize north banks and hedge
+        // footprints only on a scene change or first snow, never per frame.
+        private static readonly List<SpriteRenderer> Shelter = new();
+        private static Texture2D _banks;
+        private static readonly int Banks = Shader.PropertyToID("_SnowBanks");
+        private static readonly int BankRect = Shader.PropertyToID("_SnowBankRect");
+
+        private static void RebuildShelter()
+        {
+            if (_banks != null) Destroy(_banks);
+            Shader.SetGlobalVector(BankRect, Vector4.zero);
+            Shelter.RemoveAll(sr => sr == null || sr.sprite == null);
+            if (Shelter.Count == 0) return;
+            Bounds bounds = Shelter[0].bounds;
+            foreach (var sr in Shelter) bounds.Encapsulate(sr.bounds);
+            bounds.Expand(8);
+            const int size = 512;
+            _banks = new Texture2D(size, size, TextureFormat.R8, false, true)
+                { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var pixels = _banks.GetRawTextureData<byte>();
+            for (int i = 0; i < pixels.Length; i++) pixels[i] = 0;
+            Vector2 scale = new Vector2(size / bounds.size.x, size / bounds.size.y);
+            foreach (var sr in Shelter)
+            {
+                var b = sr.bounds;
+                bool hedge = sr.sprite.texture.name.IndexOf("hedge", System.StringComparison.OrdinalIgnoreCase) >= 0;
+                Vector2 centre = b.center;
+                if (!hedge) centre.y = b.max.y;
+                Vector2 radius = new Vector2(b.extents.x + .75f, hedge ? b.extents.y + .5f : 2f);
+                centre = Vector2.Scale(centre - (Vector2)bounds.min, scale);
+                radius = Vector2.Scale(radius, scale);
+                for (int y = Mathf.Max(0, Mathf.FloorToInt(centre.y-radius.y)); y < Mathf.Min(size, centre.y+radius.y); y++)
+                for (int x = Mathf.Max(0, Mathf.FloorToInt(centre.x-radius.x)); x < Mathf.Min(size, centre.x+radius.x); x++)
+                {
+                    float dx = (x + .5f - centre.x) / radius.x;
+                    float dy = (y + .5f - centre.y) / radius.y;
+                    int i = y * size + x;
+                    pixels[i] = (byte)Mathf.Max(pixels[i], 255 * Mathf.Clamp01(1 - dx*dx - dy*dy));
+                }
+            }
+            _banks.Apply(false,true);
+            Shader.SetGlobalTexture(Banks, _banks);
+            Shader.SetGlobalVector(BankRect, new Vector4(bounds.min.x,bounds.min.y,1/bounds.size.x,1/bounds.size.y));
+        }
+
+        private static void RestoreSurfaceMaterials()
+        {
+            foreach (var pair in SurfaceMaterials)
+                if (pair.Key != null && pair.Key.sharedMaterial == _snowMaterial)
+                    pair.Key.sharedMaterial = pair.Value;
+            SurfaceMaterials.Clear();
+            Shelter.Clear();
+            RebuildShelter();
+            _snowing = false;
+        }
+
+        private static void SceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (!_snowing) return;
+            BindMasks(scene);
+            RebuildShelter();
+        }
+
+        private static void SceneUnloaded(Scene scene)
+        {
+            if (Shelter.RemoveAll(sr => sr == null || sr.gameObject.scene == scene) > 0)
+                RebuildShelter();
+            if (SurfaceMaterials.Count == 0) return;
+            var gone = new List<SpriteRenderer>();
+            foreach (var sr in SurfaceMaterials.Keys)
+                if (sr == null || sr.gameObject.scene == scene) gone.Add(sr);
+            foreach (var sr in gone) SurfaceMaterials.Remove(sr);
+        }
+
+        private static void BindMasks(Scene scene)
+        {
+            var masks = new Dictionary<Texture2D, Texture2D>();
+            var sprites = new List<SpriteRenderer>();
+            var block = new MaterialPropertyBlock();
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                root.GetComponentsInChildren(true, sprites);
+                foreach (var sr in sprites)
+                {
+                    if (sr.sprite == null || sr.sprite.texture == null) continue;
+                    Texture2D source = sr.sprite.texture;
+                    if (!masks.TryGetValue(source, out var mask))
+                    {
+                        string sheet = source.name;
+                        if (sheet.StartsWith("Village_", System.StringComparison.Ordinal) ||
+                            sheet.StartsWith("Yard_", System.StringComparison.Ordinal) ||
+                            sheet.StartsWith("NmcCreek_creekHouse_", System.StringComparison.Ordinal) ||
+                            sheet.StartsWith("TavernStreet_", System.StringComparison.Ordinal))
+                            mask = Resources.Load<Texture2D>("HouseSnow/" + sheet);
+                        masks.Add(source, mask);
+                    }
+                    if (mask == null || mask.width != source.width || mask.height != source.height) continue;
+                    bool yard = !sr.TryGetComponent<SpriteLightBinder>(out _);
+                    if (yard && !sr.TryGetComponent<YSortSprite>(out _))
+                        continue;
+                    if (yard && !SurfaceMaterials.ContainsKey(sr))
+                    {
+                        if (_snowMaterial == null)
+                            _snowMaterial = new Material(Shader.Find("HiddenHarbours/LitSprite"));
+                        SurfaceMaterials.Add(sr, sr.sharedMaterial);
+                        sr.sharedMaterial = _snowMaterial;
+                    }
+                    if (mask.name.StartsWith("Village_", System.StringComparison.Ordinal) ||
+                        mask.name.StartsWith("NmcCreek_", System.StringComparison.Ordinal) ||
+                        mask.name.IndexOf("hedge", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        mask.name == "TavernStreet_smokehouse")
+                        Shelter.Add(sr);
+                    sr.GetPropertyBlock(block);
+                    block.SetTexture(Mask, mask);
+                    sr.SetPropertyBlock(block);
+                }
+            }
+        }
 
         /// <summary>Subscribe the day events, once. Internal so a test can drive the event path without a
         /// frame (EditMode never calls <c>OnEnable</c>).</summary>
@@ -95,7 +234,7 @@ namespace HiddenHarbours.Art
             EventBus.Unsubscribe<GameLoaded>(OnGameLoaded);
         }
 
-        private static void OnDayStarted(DayStarted e) => Publish(e.Season, e.DayOfSeason);
+        private static void OnDayStarted(DayStarted e) => Publish(e.Season, e.DayOfSeason, e.Year);
         private static void OnSeasonChanged(SeasonChanged _) => PublishFromClock();
         private static void OnGameLoaded(GameLoaded _) => PublishFromClock();
 
@@ -107,13 +246,68 @@ namespace HiddenHarbours.Art
         public static float CoverageFor(Season season, int dayOfSeason)
         {
             if (_overridden) return _override;
-            FoliageSnowSettings settings = GameServices.FoliageSnow;
-            return FoliageSnowMath.Coverage(season, dayOfSeason, GameServices.DaysPerSeason, settings);
+            return GameServices.SnowFor(season, dayOfSeason, GameServices.Clock?.Year ?? 1).Cover;
         }
 
         /// <summary>Publish the cover for a calendar day. What <see cref="DayStarted"/> calls, with its own payload.</summary>
         public static void Publish(Season season, int dayOfSeason)
-            => Shader.SetGlobalFloat(CoverageId, CoverageFor(season, dayOfSeason));
+            => Publish(season, dayOfSeason, GameServices.Clock?.Year ?? 1);
+
+        private static void Publish(Season season, int day, int year)
+            => SetCover(_overridden ? _override : GameServices.SnowFor(season, day, year).Cover);
+
+        private static void SetCover(float cover)
+        {
+            Shader.SetGlobalFloat(CoverageId, cover);
+            PlantYear.Apply();
+            if (Application.isPlaying && (cover > 0f) != _snowing)
+            {
+                if (cover <= 0f) RestoreSurfaceMaterials();
+                else
+                {
+                    _snowing = true;
+                    for (int i = 0; i < SceneManager.sceneCount; i++)
+                    {
+                        var scene = SceneManager.GetSceneAt(i);
+                        if (scene.isLoaded) BindMasks(scene);
+                    }
+                    RebuildShelter();
+                }
+            }
+            if (cover <= 0f)
+            {
+                Shader.SetGlobalVector(EdgeGrade, Vector4.zero);
+                return;
+            }
+            var s = GameServices.FoliageSnow;
+            Shader.SetGlobalVector(Coast, new Vector4(s.SpringHighWater, s.TideMargin, 1f / Mathf.Max(0.1f, s.DriftMetres), 0));
+            Shader.SetGlobalVector(Ground, new Vector4(s.SandCover, s.StoneCover, s.TrackWeight, s.BuriedPlantMetres));
+            Shader.SetGlobalVector(Surfaces, new Vector4(s.RoofOpacity, s.DeckOpacity, s.ClearedFraction, s.MinFacetUp));
+            Shader.SetGlobalVector(Dusk, s.DuskSnow.linear);
+            GradeSnow(Shader.GetGlobalColor("_DayNightTint"));
+        }
+
+        // The overlay multiplies after the snow has been drawn. Cancel its warm cast
+        // on snow alone, using the sky's brightest channel for the available light.
+        // Local lamp pools and the unmodified world tint still do their own work.
+        internal static void GradeSnow(Color tint)
+        {
+            if (Published <= 0f) return;
+            var s = GameServices.FoliageSnow;
+            Color gain = Color.white;
+            if (tint.r > tint.b && tint.b > 0f)
+            {
+                Color sky = Color.Lerp(Color.white, s.DuskSnow, (tint.r - tint.b) / tint.r);
+                Color linear = tint.linear;
+                gain = sky.linear * new Color(1f, linear.r / Mathf.Max(linear.g, 1e-4f),
+                                              linear.r / Mathf.Max(linear.b, 1e-4f));
+            }
+            // Preserve each rig's snow ramp. Zero is the identity before first publish.
+            Shader.SetGlobalVector(EdgeGrade, gain - Color.white);
+            Shader.SetGlobalVector(Shade, s.SnowShade.linear * gain);
+            Shader.SetGlobalVector(Middle, s.SnowMiddle.linear * gain);
+            Shader.SetGlobalVector(Light, s.SnowLight.linear * gain);
+        }
 
         /// <summary>
         /// Publish the cover for the day the clock is on. With no clock this publishes nothing (the global
@@ -123,7 +317,7 @@ namespace HiddenHarbours.Art
         {
             var clock = GameServices.Clock;
             if (clock != null) Publish(clock.Season, clock.DayOfSeason);
-            else if (_overridden) Shader.SetGlobalFloat(CoverageId, _override);
+            else if (_overridden) SetCover(_override);
         }
 
         /// <summary>
@@ -135,7 +329,7 @@ namespace HiddenHarbours.Art
         {
             _overridden = true;
             _override = Mathf.Clamp01(coverage01);
-            Shader.SetGlobalFloat(CoverageId, _override);
+            SetCover(_override);
         }
 
         /// <summary>
@@ -146,7 +340,7 @@ namespace HiddenHarbours.Art
         {
             _overridden = false;
             if (GameServices.Clock != null) PublishFromClock();
-            else Shader.SetGlobalFloat(CoverageId, 0f);
+            else SetCover(0f);
         }
 
         /// <summary>True while a plate has the cover pinned.</summary>

@@ -120,6 +120,7 @@ Shader "HiddenHarbours/TreeStepped"
         TEXTURE2D(_TreeNormalTex);
         TEXTURE2D(_TreeRampTex);
 
+        float4 _SnowEdgeGrade;
         // GLOBAL shared wind (GrassWindBridge), outside the CBUFFER.
         float4 _WindWorld;
 
@@ -169,7 +170,7 @@ Shader "HiddenHarbours/TreeStepped"
             uint toneStep = (fb >> 2) & 3u;
             uint selfShadow = fb & 3u;
             uint order = TreeStepByte(form.a);
-            bool foliage = material == TREE_STEP_MAT_FOL_A || material == TREE_STEP_MAT_FOL_B;
+            bool foliage = TreeStepIsFoliage(material);
             bool wood = material == TREE_STEP_MAT_BARK || material == TREE_STEP_MAT_TWIG;
             if (foliage || wood)
             {
@@ -211,6 +212,7 @@ Shader "HiddenHarbours/TreeStepped"
                                 : ((lift > 0 && material == TREE_STEP_MAT_TWIG) ? (uint)TREE_STEP_MAT_BARK : material);
                 int b = min(TREE_STEP_KEY_BAND, band + lift);
                 tone = LOAD_TEXTURE2D(_TreeRampTex, int2((int)m * TREE_STEP_BANDS + b, rowTexel)).rgb;
+                if (snowed && lift == 0) tone *= 1.0 + _SnowEdgeGrade.rgb;
                 if (lift > 0)
                 {
                     // warmed a little toward the lamp at the tone's own brightness, never its colour
@@ -349,7 +351,7 @@ Shader "HiddenHarbours/TreeStepped"
                     if (!TreeWindInCell(c)) continue;
                     float4 f = LOAD_TEXTURE2D(_TreeFormTex, c);
                     uint m = TreeStepByte(f.b) >> 4;
-                    if (m != TREE_STEP_MAT_FOL_A && m != TREE_STEP_MAT_FOL_B) continue;
+                    if (!TreeStepIsFoliage(m)) continue;   // a leaf mass, and the apples in it, flutter together
                     float ph = TreeWindHash(float2(TreeStepByte(f.r), TreeStepByte(f.g)) + u * 97.0);
                     int fk = (int)clamp(round(amp * sin(6.2831853 * (tq * _TreeWindFreq * 2.3 + ph))), -1.0, 1.0);
                     if (fk == k) return c;

@@ -48,7 +48,11 @@ namespace HiddenHarbours.Tests.Art.EditMode
             "Assets/_Project/Art/Shaders/HiddenHarboursSpriteShadow.shader",
             "Assets/_Project/Art/Shaders/HiddenHarboursHullSunShadow.shader",
             "Assets/_Project/Art/Shaders/HiddenHarboursPlantShadow.shader",
+            RoofShaderPath,
         };
+        // The roof (RoomRoofShade, RoomAmbient): it claims the shades' own bits with their own reference, ahead
+        // of every shade, so the sun's shade does not land on the room the player is in. Same ownership.
+        const string RoofShaderPath = "Assets/_Project/Art/Shaders/HiddenHarboursRoomAmbient.shader";
 
         readonly List<Object> _spawned = new List<Object>();
 
@@ -634,6 +638,8 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 // PlantFieldSunShadowTests.Material_UsesTheSameShadeStencilAndBlend pins its material state to SpriteShadowShade.
                 if (path.Replace('\\', '/') == "Assets/_Project/Art/Shaders/HiddenHarboursPlantShadow.shader") continue;
                 if (path.Replace('\\', '/') == FigureTargetShaderPath) continue;   // its own depth-stencil: the next test
+                // The roof claims the shades' bits on purpose, ahead of them: IndoorLampShadowTests.TheRoomAmbientShader_ClaimsTheSunShadesStencil.
+                if (path.Replace('\\', '/') == RoofShaderPath) continue;
                 // The roof mask's top bit, disjoint from the shades' low seven: TheRoofMask_IsTheTopBit_TheShadesNeverTouchIt.
                 if (path.Replace('\\', '/') == PoolMaskWriterPath || path.Replace('\\', '/') == PoolMaskReaderPath) continue;
                 if (Regex.IsMatch(File.ReadAllText(path), @"(?m)^\s*Stencil\s*$|(?m)^\s*Stencil\s*\{"))

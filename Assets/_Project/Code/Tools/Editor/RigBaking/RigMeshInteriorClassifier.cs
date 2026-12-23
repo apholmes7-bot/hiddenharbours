@@ -144,6 +144,31 @@ namespace HiddenHarbours.Tools.RigBaking
         /// interior faces against 85 correct ones. 4 mm fixed it.</summary>
         public const float CoplanarEpsMeters = 0.004f;
 
+        // ---- THE TRANSOM CORNER: the epsilon must not see through an end panel --------------------
+        //
+        // The epsilon is for paint lying ON a plank. It also lets through any face that merely
+        // TOUCHES the frontmost surface along an edge: where a hull's inner bulwark, cockpit sole or
+        // washboard runs aft and stops on the transom's plane, the pixels next to that shared edge
+        // lie within 4 mm of the transom panel even though the face itself is behind it. Seen from
+        // abaft, the panel wins every one of those pixels by depth, yet the epsilon marked the face
+        // behind it wettable. On the Cape Islander that coded her aftmost inner bulwark "wet both
+        // sides" (code 0) while the same skin one station forward is dry, and a squatting stern
+        // showed the sea through it as a small rectangle in the aft corner.
+        //
+        // So a face that is BEHIND the frontmost surface at a pixel is not let through by the epsilon
+        // when that surface is an end panel (its normal runs along the boat) and the two meet at a
+        // steep angle — paint on a transom is parallel to it and still passes. Scoped to end panels
+        // on purpose: the same edge effect elsewhere on the planking is part of the committed golden
+        // master, and moving it would re-code every hull.
+
+        /// <summary>A frontmost face counts as an END PANEL (transom, bulkhead) when the lengthwise
+        /// part of its unit normal is at least this.</summary>
+        public const float EndPanelNormalAlong = 0.9f;
+
+        /// <summary>Two faces are paint-on-plank when the cosine between their normals is at least
+        /// this (60 degrees); below it they only meet along an edge.</summary>
+        public const float ParallelCos = 0.5f;
+
         // ---- THE RAIL: the sea has a LEVEL, and that is what visibility could never express -----
         //
         // Visibility was always the wrong primitive. Light reaches places water cannot: in through
@@ -418,10 +443,13 @@ namespace HiddenHarbours.Tools.RigBaking
 
             var depth = new float[w * h];
             for (int i = 0; i < depth.Length; i++) depth[i] = float.MaxValue;
+            var owner = new int[w * h];   // the FACE that is frontmost at each pixel (-1 = none)
+            for (int i = 0; i < owner.Length; i++) owner[i] = -1;
 
             // ---- phase 1: nearest depth per pixel ----
             for (int i = 0; i < count; i++)
-                Raster(pu, mz, i, minU, minV, scaleU, scaleV, w, h, depth, null, 0, float.MaxValue, triFace, null);
+                Raster(pu, mz, i, minU, minV, scaleU, scaleV, w, h, depth, null, 0, float.MaxValue, triFace, null,
+                       owner, faceNormals);
 
             // ---- phase 2: mark everything frontmost within the coplanar epsilon AND below the
             // rail, on the side this eye is looking at. The dot is fixed per (face, eye) — a
@@ -431,7 +459,8 @@ namespace HiddenHarbours.Tools.RigBaking
             {
                 bool[] mark = Vector3.Dot(faceNormals[triFace[i]], eye) >= 0f ? extFront : extBack;
                 if (mark[triFace[i]]) continue;   // this side already proven visible from elsewhere
-                Raster(pu, mz, i, minU, minV, scaleU, scaleV, w, h, depth, depth, 1, railZ, triFace, mark);
+                Raster(pu, mz, i, minU, minV, scaleU, scaleV, w, h, depth, depth, 1, railZ, triFace, mark,
+                       owner, faceNormals);
             }
         }
 
@@ -444,8 +473,9 @@ namespace HiddenHarbours.Tools.RigBaking
         private static void Raster(Vector3[] pu, float[] mz, int tri, float minU, float minV,
                                    float scaleU, float scaleV, int w, int h,
                                    float[] depth, float[] read, int phase, float railZ,
-                                   List<int> triFace, bool[] mark)
+                                   List<int> triFace, bool[] mark, int[] owner, List<Vector3> faceNormals)
         {
+            int face = triFace[tri];
             // Exact gate before the interpolated one: a triangle whose EVERY corner sits at or
             // above the rail can have no legal pixel, and the per-pixel barycentric sum can round
             // a hair BELOW the corner minimum — measured on the tanker and trawler, whose decks
@@ -493,10 +523,19 @@ namespace HiddenHarbours.Tools.RigBaking
                     int idx = y * w + x;
                     if (phase == 0)
                     {
-                        if (d < depth[idx]) depth[idx] = d;
+                        if (d < depth[idx]) { depth[idx] = d; owner[idx] = face; }
                     }
                     else if (d <= read[idx] + CoplanarEpsMeters)
                     {
+                        // Behind an end panel it only touches: not seen (see EndPanelNormalAlong).
+                        int front = owner[idx];
+                        if (d > read[idx] && front >= 0 && front != face)
+                        {
+                            Vector3 fn = faceNormals[front];
+                            if (Mathf.Abs(fn.y) >= EndPanelNormalAlong &&
+                                Mathf.Abs(Vector3.Dot(fn, faceNormals[face])) < ParallelCos)
+                                continue;
+                        }
                         float zModel = w0 * mz[tri * 3 + 0] + w1 * mz[tri * 3 + 1] + w2 * mz[tri * 3 + 2];
                         if (zModel < railZ)
                         {

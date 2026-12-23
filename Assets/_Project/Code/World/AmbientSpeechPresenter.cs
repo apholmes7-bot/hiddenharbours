@@ -60,7 +60,7 @@ namespace HiddenHarbours.World
 
         /// <summary>One under the modal bubble (110). An overheard line never covers the conversation the
         /// player is in.</summary>
-        public const int SortingOrder = 109;
+        public const int SortingOrder = ReadingSurface.Ambient;
 
         /// <summary>
         /// <b>What the player's own thought looks like</b> — owner ruling 2026-09-06, asked before it was
@@ -441,8 +441,14 @@ namespace HiddenHarbours.World
                 {
                     if (s.Typewriter.Advance(dt) > 0) s.BodyText.text = s.Typewriter.VisibleText;
 
+                    // A bubble hidden because its speaker is off the screen is speech the player cannot
+                    // see: its ticks are taken (so the stride keeps its phase) but not published.
+                    bool seen = s.Root != null && s.Root.activeSelf;
+                    DialogueTickSource source = s.Kind == AmbientSpeechKind.InnerVoice
+                        ? DialogueTickSource.InnerVoice : DialogueTickSource.Overheard;
                     while (s.Typewriter.TryTakeTick(out int index, out char c))
-                        EventBus.Publish(new DialogueTypewriterTick(s.SpeakerId, s.Voice.TimbreId, index, c));
+                        if (seen)
+                            EventBus.Publish(new DialogueTypewriterTick(s.SpeakerId, s.Voice.TimbreId, index, c, source));
                 }
 
                 s.Elapsed += dt;
@@ -766,8 +772,7 @@ namespace HiddenHarbours.World
             var canvasGo = new GameObject("AmbientSpeech_Canvas", typeof(Canvas), typeof(PixelSnappedCanvasScaler));
             canvasGo.transform.SetParent(transform, false);
             _canvas = canvasGo.GetComponent<Canvas>();
-            _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            _canvas.sortingOrder = SortingOrder;
+            ReadingSurface.Configure(_canvas, SortingOrder);
 
             var scaler = canvasGo.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;

@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.oyster_skiff_iso
   SourceSidecar: docs/art/rigs/gameplay/oysterSkiffIsoRig.oyster_skiff.walk.json
   SourceRig: docs/art/rigs/oysterSkiffIsoRig.js
-  DerivedFromRigSha256: 37f14babbe7232cfe51110edd841d37df67b6d9ea6ec005c61af4ad6295ced4a
+  DerivedFromRigSha256: 5fcaecc64f91db4c91a679b7819e2219131f5022d6b16b114e2705a2f638cba6
   LoaMeters: 5.5
   Areas:
   - Id: floor

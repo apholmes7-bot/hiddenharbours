@@ -234,6 +234,14 @@ namespace HiddenHarbours.Tests.EditMode
                                                   StPetersBuilder.IslandRadius, StPetersBuilder.IslandRadiusY);
             Assert.Greater(d, StPetersBuilder.IslandRadius,
                 "the clam digger works the foreshore, not the village green — he should be off the plateau");
+
+            // ⭐ 2026-12-15: his spot is his own value, not the bucket's plus an offset (which stood him on the
+            // island's grass at +4.98 m), and it is on the upper beach: dry at the top of a spring tide, but within
+            // two metres of it — the band the terrain draws as sand, below the grass.
+            Assert.AreEqual((Vector2)StPetersBuilder.JuniorFlatsPos, junior.Position, "Junior's spot is JuniorFlatsPos");
+            float e = _terrain.ElevationAt(junior.Position);
+            Assert.Greater(e, SpringHighWater, $"Junior's spot is at {e:0.00} m: the tide would reach his feet");
+            Assert.Less(e, SpringHighWater + 2f, $"Junior's spot is at {e:0.00} m: up on the grass, not on the beach");
         }
 
         [Test]
@@ -279,6 +287,15 @@ namespace HiddenHarbours.Tests.EditMode
                 float radius = StPetersVillage.FootprintRadiusMetres(placement);
                 float d = Vector2.Distance(person.Position, site);
 
+                // The storekeeper serves from her store's own counter under its awning (2026-12-19), in front of
+                // its front wall but inside the shell's round radius, a coarse bound for a long building.
+                // NobodyStandsInsideAShop holds her to the front wall instead.
+                if (assetName == "MargueriteLeBlanc")
+                {
+                    Assert.Less(d, radius + 6f, $"{assetName} no longer reads as belonging to the {buildingKey}");
+                    continue;
+                }
+
                 Assert.Greater(d, radius,
                     $"{assetName} stands {d:0.00} m from the {buildingKey} centre, inside its " +
                     $"{radius:0.00} m footprint — they would be standing IN the building. Raise " +
@@ -317,6 +334,20 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 var shell = ShopCatalog.FindShell(site.Key);
                 if (!shell.IsValid) continue;
+
+                // The storekeeper serves from her own store's counter under its awning (2026-12-19), at the foot of
+                // its porch: inside the shell's round radius, which is a coarse bound, but in front of its front wall,
+                // which is the wall that matters. Held to that instead, and to staying out of its drawn bounds
+                // (NobodyStandsInsideAnyOfTheNineFullRigs).
+                if (person.AssetName == "MargueriteLeBlanc" && site.Key == "generalStore")
+                {
+                    var lot = UnityEditor.AssetDatabase.LoadAssetAtPath<LotDef>(
+                        "Assets/_Project/Data/Regions/StPetersVillage/lot.st_peters.general_store.asset");
+                    Assert.That(lot, Is.Not.Null);
+                    Assert.Less(person.Position.y, (lot.Position + lot.DoorOffset).y,
+                        "the storekeeper stands in front of her store's front wall, not inside it");
+                    continue;
+                }
 
                 float radius = ShopCatalog.FootprintRadiusMetres(shell);
                 float d = Vector2.Distance(person.Position, site.Position);
@@ -390,30 +421,24 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheStoreCounterIsOutsideTheStoresWalls_AndOnGroundThatNeverFloods()
+        public void TheStoreCounterIsOnGroundThatNeverFloods()
         {
             Vector2 counter = (Vector2)StPetersBuilder.GeneralStoreCounterPos;
-            Vector2 site = (Vector2)StPetersBuilder.GeneralStorePos;
 
-            // Against the CONTRACT's own footprint, like every other clearance on this island.
-            var placement = VillageBuildingCatalog.Find("generalStore");
-            if (placement.IsValid)
-            {
-                float radius = StPetersVillage.FootprintRadiusMetres(placement);
-                Assert.Greater(Vector2.Distance(counter, site), radius,
-                    $"the counter is inside the store's {radius:0.00} m footprint — it would be behind the " +
-                    "wall, and you cannot walk up to a counter you cannot reach");
-            }
-
-            // And against the AUTHORED TERRAIN, not against the constant that placed it (#345's lesson).
+            // Against the AUTHORED TERRAIN, not against the constant that placed it (#345's lesson).
             float ground = _terrain.ElevationAt(counter);
             Assert.Greater(ground, SpringHighWater,
                 $"the counter sits where the ground is {ground:0.00} m, at or below spring high water " +
                 $"({SpringHighWater:0.00} m) — a shop counter does not go under twice a day");
         }
 
+        /// <summary>
+        /// The counter is the store's own, under its awning on the side the door is on (2026-12-19: the detached
+        /// counter across the lane was taken away), and she stands in front of it, so the player walking up from the
+        /// lane meets her with her counter at her back.
+        /// </summary>
         [Test]
-        public void TheCounterIsOnTheGreenSideOfTheStore_OutItsDoorAndPastItsKeeper()
+        public void TheCounterIsOnTheDoorSideOfTheStore_AndSheStandsInFrontOfIt()
         {
             Vector2 site = (Vector2)StPetersBuilder.GeneralStorePos;
             Vector2 counter = (Vector2)StPetersBuilder.GeneralStoreCounterPos;
@@ -422,13 +447,11 @@ namespace HiddenHarbours.Tests.EditMode
             // #353 turns every door toward the green, so "out of the door" is "toward the green".
             Vector2 toGreen = StPetersBuilder.VillageGreen - site;
             Vector2 toCounter = counter - site;
-            Assert.Greater(Vector2.Dot(toGreen.normalized, toCounter.normalized), 0.99f,
+            Assert.Greater(Vector2.Dot(toGreen.normalized, toCounter.normalized), 0.9f,
                 "the counter is round the back of the store — it belongs on the side the door is on");
 
-            // …and a stride FURTHER out than she is, so the player meets the counter and then her behind
-            // it, rather than walking through the shopkeeper to reach the till.
-            Assert.Greater(Vector2.Distance(counter, site), Vector2.Distance(marguerite.Position, site),
-                "the storekeeper should stand behind her own counter, not in front of it");
+            Assert.Less(Vector2.Distance(counter, site), Vector2.Distance(marguerite.Position, site),
+                "the storekeeper stands in front of her counter, between it and the lane");
         }
 
         [Test]

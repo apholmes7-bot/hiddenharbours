@@ -131,7 +131,10 @@ namespace HiddenHarbours.Core
         public bool CanPlay(CharacterClip clip)
         {
             var def = ResolvedVisual();
-            return clip != CharacterClip.None && def != null && def.HasClip(clip);
+            return clip != CharacterClip.None && def != null && (def.HasClip(clip) ||
+                (clip == CharacterClip.LadderUp && def.Skin != null &&
+                 def.Skin.DrawsAsMesh(CharacterClipStateMap.LadderUp) &&
+                 def.Skin.TryGetClip(CharacterClipStateMap.LadderUp, out _)));
         }
 
         /// <summary>

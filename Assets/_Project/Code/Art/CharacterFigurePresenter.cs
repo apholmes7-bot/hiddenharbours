@@ -130,6 +130,8 @@ namespace HiddenHarbours.Art
         /// <summary>True on a frame this figure is drawn ROWING, its frame taken from the oar's phase.</summary>
         public bool Rowing { get; private set; }
         private readonly CharacterFigureLife _life = new CharacterFigureLife();
+        private readonly FootPlantTracker _feet = new FootPlantTracker();
+        private readonly FigureClipTracker _contacts = new FigureClipTracker();   // a mug set down, a toast, a pour
 
         // Who she is (ADR 0044 §9): the stand's one key, read in Configure, and its one hash, taken there
         // once. The hash moves her idle phase ashore and seeds her blink; the key names her to the look.
@@ -145,6 +147,8 @@ namespace HiddenHarbours.Art
         // Ashore (amendment 2026-09-27): a figure of her own under her sprite, and the latch that keeps a
         // refused id from being asked for again every frame. Her phase key is _keyHash above.
         private IsoCharacterFigureRenderer _ashoreFigure;
+        private bool _dressedIndoors;
+        private readonly Plane[] _attireFrustum = new Plane[6];
         private CharacterSkinDef _ashoreConfigured;
         private string _ashoreStateKey;
         private double _ashoreStateStartSeconds;
@@ -152,6 +156,8 @@ namespace HiddenHarbours.Art
 
         // At work (ADR 0053 §10): the tool of this frame's work, and the driver that holds it in her hand.
         private HeldPropMeshDef _workProp;
+        private int _previousDigFrame = -1;
+        private bool _releaseDirt;
         private bool _workInBeat;   // this frame's tool is a beat's (its clip may step him round with no tool track)
         private FigureHeldPropMesh _heldProp;
 
@@ -352,11 +358,23 @@ namespace HiddenHarbours.Art
         {
             _workProp = null;
             _workInBeat = false;
+            _releaseDirt = false;
             PoseStand(stand, aboard);
             SettleHeldProp();
+            if (_releaseDirt && WorkPropDrawn)
+            {
+                _heldProp.Renderer.TipOverGround(out Vector2 ground, out float lift);
+                Vector2 direction = IsoGround.ToGround(ground - (Vector2)transform.position).normalized;
+                // Only the visual toss. A player impact would create a second, session-only hole.
+                EventBus.Publish(new JuiceMomentCue(JuiceMoment.DigToss, ground, 0f, lift, direction));
+            }
+            SettleClipProps(stand);
             // Her shadow and foliage outline take the shape the mesh is drawn in (the player's rule).
-            _castShape.Sync(_sprite, !DrawsInsteadOfSprite ? null
-                                     : _ashoreFigure != null && _ashoreFigure.Visible ? _ashoreFigure : _figure);
+            // Aboard, the figure stands on her deck away from the body at her pivot: its shadow is cast from
+            // its own feet (the 12-17 sixth review).
+            bool ashoreDrawn = _ashoreFigure != null && _ashoreFigure.Visible;
+            _castShape.Sync(_sprite, !DrawsInsteadOfSprite ? null : ashoreDrawn ? _ashoreFigure : _figure,
+                            onFigureFeet: DrawsInsteadOfSprite && !ashoreDrawn);
         }
 
         private readonly MeshFigureCastShape _castShape = new MeshFigureCastShape();
@@ -433,6 +451,18 @@ namespace HiddenHarbours.Art
             }
             FellBackToGait = fellBack;
 
+            var load = character.FigureLoad;
+            if (load?.State != null) stateKey = load.State;
+            var stancePose = new DeckStancePose(config.DeckStances, hull.RollDegrees, hull.RollPeakDegrees,
+                hull.RollPhaseDegrees, stand.FigureDeckBearingDegrees, config.DeckStances.CrewFooting);
+            // A motionless berth has no wave clock. Let idle advance (including look samples).
+            // A rolling hull still owns the pose while passing through level.
+            bool onRoll = (character.WorkingOnDeck || hull.RollPeakDegrees != 0f || hull.RollDegrees != 0f)
+                && !Rowing && load?.State == null
+                && (stateKey == CharacterSkinStateMap.Balance || stateKey == CharacterSkinStateMap.Idle)
+                && skin.DrawsAsMesh(stancePose.State) && skin.TryGetClip(stancePose.State, out _);
+            if (onRoll) stateKey = stancePose.State;
+
             // ADR 0041: the switch is PER STATE. A state not listed keeps its sheet.
             if (!skin.DrawsAsMesh(stateKey)) { _refusalKey = stateKey; Stop(Refusal.StateNotMeshed); return; }
 
@@ -455,7 +485,7 @@ namespace HiddenHarbours.Art
             // seed and time); a one-shot runs from the moment its state was entered and holds its end.
             double clipStart = clip.Loop ? 0d : _stateStartSeconds;
             int seed = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
-            int frame = Rowing ? rowFrame : CharacterSkinPose.FrameFor(clip, seed, now, clipStart);
+            int frame = load?.State != null ? load.Frame : Rowing ? rowFrame : CharacterSkinPose.FrameFor(clip, seed, now, clipStart);
 
             // Stood BEFORE it is posed: the look reads where the figure stands this frame.
             Place(stand, skin);
@@ -464,6 +494,11 @@ namespace HiddenHarbours.Art
             bool idle = !Rowing && stance != CharacterStance.Oars && stance != CharacterStance.Helm
                         && IdleFidgetSchedule.IsStandingIdle(stateKey);
             IsoCharacterFigureRenderer.Life life = _life.Step(skin, _key, _keyHash, now, _figure, looks: true, idle: idle);
+            if (onRoll)
+            {
+                frame = stancePose.Frame(clip.FrameCount);
+                life.DeckWeight = stancePose.Weight(frame, clip.FrameCount);
+            }
             if (idle && _life.TryFidgetClip(skin, out string fidgetKey, out int fidgetFrame) && skin.DrawsAsMesh(fidgetKey))
             {
                 stateKey = fidgetKey;
@@ -477,6 +512,7 @@ namespace HiddenHarbours.Art
                 life.Rowing = true;
                 life.Row = row;
             }
+            _figure.Dress(WeatherAttire.Choose(false, stand as IAttireWeather));
             if (!_figure.SetPose(stateKey, frame, life))
             {
                 _refusalKey = stateKey;
@@ -484,6 +520,12 @@ namespace HiddenHarbours.Art
                 Stop(Refusal.PoseRefused);
                 return;
             }
+            PlaceLoad(load, _figure);
+            // Her footfalls, on the frames this figure plants a foot (the sheet is hidden, so it publishes none).
+            _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Villager,
+                       aboard: true, character.GetEntityId().GetHashCode());
+            _contacts.Step(stateKey, frame, clip.FrameCount, character.transform.position,
+                           character.GetEntityId().GetHashCode());
 
             _figure.Visible = true;
             sprite.forceRenderingOff = true;
@@ -552,7 +594,9 @@ namespace HiddenHarbours.Art
             bool inBeat = !driven && TryBeat(stand, skin, config, out stateKey, out beatStart, out beatScrub);
             _workInBeat = inBeat;
             bool working = inBeat || (!driven && TryWork(stand, skin, config, out stateKey));
-            if (driven)
+            var load = character.FigureLoad;
+            if (load?.State != null) stateKey = load.State;
+            else if (driven)
             {
                 stateKey = CharacterClipStateMap.StateKeyFor(move);
                 if (stateKey == null || !skin.TryGetClip(stateKey, out var moveClip) ||
@@ -621,13 +665,14 @@ namespace HiddenHarbours.Art
                 _ashoreStateStartSeconds = now;
             }
 
-            // RULE 5, as aboard: a looping clip runs from absolute game time, a one-shot from its entry. Her
+            // Clock frame for non-locomotion and fallback rigs. SetLocomotionPose replaces
+            // a walk's frame with the distance sample before footfall and prop reads. Her
             // key moves the loop's phase off her neighbours' (aboard's phase is untouched).
             // A beat's one-shot plays from the beat's own start, not from when this presenter first saw it,
             // so a villager walked into view mid-beat is drawn where the timeline says he is.
             double clipStart = clip.Loop ? 0d : inBeat ? beatStart : _ashoreStateStartSeconds;
             int seed = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
-            int frame = driven ? ScrubFrame(progress, clip.FrameCount)
+            int frame = load?.State != null ? load.Frame : driven ? ScrubFrame(progress, clip.FrameCount)
                 : inBeat && !float.IsNaN(beatScrub) ? ScrubFrame(beatScrub, clip.FrameCount)
                 : CharacterSkinPose.FrameFor(clip, AshorePhaseSeed(seed, _keyHash), now, clipStart);
 
@@ -639,25 +684,84 @@ namespace HiddenHarbours.Art
             heading = FigureHeadingDial.Heading(heading, FigureHeadingDial.LiveSteps);   // the pixel look's dial; 0: as is
             float yaw = skin.AzimuthCounterClockwise ? -heading : heading;
             _ashoreFigure.SetAshoreYaw(yaw);
+            // A seated villager on furniture a touch above her clips' seat is drawn up by it; 0 for every other stand.
+            _ashoreFigure.SetAshoreLiftPx(stand is ICharacterFigureLiftStand lift ? lift.FigureLiftPx : 0f);
+            // Her station defines the ground offset independently of her current turn.
+            Vector2 groundStep = stand is ICharacterFigureStepStand step ? step.FigureStepMetres : Vector2.zero;
+            // The keyed gestures were posed about the stool, while the tavern's
+            // sit-down and sitIdle put the hips behind the figure's ground origin.
+            // Keep the same stool for each build, including through a clip change.
+            if (inBeat && (stateKey == "sitDrink" || stateKey == "sitTalk" ||
+                           stateKey == "sitClap" || stateKey == "sitTapFoot")
+                && skin.TryGetClip("sitIdle", out var seated))
+            {
+                int hip = skin.IndexOfBone("pelvis");
+                if (hip >= 0)
+                {
+                    float along = seated.Keys[hip].Position.y - clip.Keys[hip].Position.y;
+                    groundStep += (Vector2)(Quaternion.AngleAxis(yaw, Vector3.forward) * (Vector3.up * along));
+                }
+            }
+            _ashoreFigure.SetAshoreGroundStep(groundStep);
 
             // Her life, by the aboard rules: the blink her one key seeds, and a look at the player nearby.
             // Idle fidgets only while she stands at the plain idle: never on a driven move, at work or in a beat.
             bool idle = !driven && !working && IdleFidgetSchedule.IsStandingIdle(stateKey);
-            IsoCharacterFigureRenderer.Life life = _life.Step(skin, _key, _keyHash, now, _ashoreFigure, looks: true, idle: idle);
+            // The clip drawn is named to the glance seam, so a head an instrument or a pour pins is left alone.
+            IsoCharacterFigureRenderer.Life life = _life.Step(skin, _key, _keyHash, now, _ashoreFigure, looks: true,
+                                                              idle: idle, clipKey: stateKey);
             if (idle && _life.TryFidgetClip(skin, out string fidgetKey, out int fidgetFrame) && skin.DrawsAsMesh(fidgetKey))
             {
                 stateKey = fidgetKey;
                 frame = fidgetFrame;
             }
+            // A glance's one-shot (a regular raising his mug at someone coming in) plays only over a station's clip,
+            // in place of it, with no tool in hand; the beat's blend carries the change in and out.
+            else if (inBeat && _life.TryGlanceClip(skin, now, out string gestureKey, out int gestureFrame)
+                     && skin.DrawsAsMesh(gestureKey))
+            {
+                stateKey = gestureKey;
+                frame = gestureFrame;
+                _workProp = null;
+            }
+            if (stand is ICharacterFigureClipPropStand station && config != null && config.MeshHandToolInHand)
+                station.TryGetClipPropSurface(out life.PropSurface);
             BlendBeatClipChange(inBeat, stateKey, now, config, ref life);
-            if (!_ashoreFigure.SetPose(stateKey, frame, life))
+            DressAshore(stand);
+            bool posed = driven || working
+                ? _ashoreFigure.SetPose(stateKey, frame, life)
+                : _ashoreFigure.SetLocomotionPose(stateKey, ref frame, life, now);
+            if (!posed)
             {
                 _refusalKey = stateKey;
                 _refusalFrame = frame;
                 Stop(Refusal.PoseRefused);
                 return;
             }
+            // SetAshoreGroundStep above resets the local offset on every sample.
+            if (driven && stand is ICharacterFigureAshoreClipStand crossing && crossing.ForegroundAgainst is Renderer hull)
+            {
+                var mesh = _ashoreFigure.FacetRenderer;
+                float shift = hull.bounds.min.z - mesh.bounds.max.z - 1f / skin.PxPerMetre;
+                if (shift < 0f) mesh.transform.position += Vector3.forward * shift;
+            }
+            PlaceLoad(load, _ashoreFigure);
             AshoreYawDegrees = yaw;
+            if (working && stateKey == "dig" && _workProp != null)
+            {
+                int release = DugHoleSettings.Current.NpcTossFrame;
+                _releaseDirt = _previousDigFrame < 0 ? frame == release
+                    : ClipContacts.Crossed(_previousDigFrame, frame, release, clip.FrameCount);
+                _previousDigFrame = frame;
+            }
+            else _previousDigFrame = -1;
+            // Her footfalls, on the frames this figure plants a foot (a driven move scrubs the same clip, so its
+            // plants follow the drawn feet too).
+            _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Villager,
+                       aboard: false, character.GetEntityId().GetHashCode());
+            // Her clip's contacts someone listens for (a mug on the table, a toast, a pour), on the drawn frame.
+            _contacts.Step(stateKey, frame, clip.FrameCount, character.transform.position,
+                           character.GetEntityId().GetHashCode());
 
             // ⭐ THE SAME-FRAME SORT. YSortSprite wrote her sprite's order at execution order 0, and the
             // figure's own copy, also at 0, may have run before it. This is order 100, so the copy made here
@@ -670,6 +774,28 @@ namespace HiddenHarbours.Art
             _hidSprite = true;
             DrawsInsteadOfSprite = true;
             _refusal = Refusal.None;
+        }
+
+        private void DressAshore(ICharacterFigureStand stand)
+        {
+            bool indoors = stand is IFigureShelter shelter && shelter.Indoors;
+            // Crossing a threshold doesn't guarantee cover: the player can follow through
+            // an open door. Keep the last drawn outfit until a hidden frame or the entire
+            // overlay (including the head and coat at the screen edge) leaves the game view.
+            if (_ashoreFigure.Visible && indoors != _dressedIndoors)
+            {
+                Camera camera = Camera.main;
+                if (camera != null)
+                {
+                    GeometryUtility.CalculateFrustumPlanes(camera, _attireFrustum);
+                    if (GeometryUtility.TestPlanesAABB(_attireFrustum, _ashoreFigure.AshoreOverlay.bounds))
+                        return;
+                }
+            }
+
+            // Re-read both inputs on reveal. A return trip can cancel a pending change.
+            _dressedIndoors = indoors;
+            _ashoreFigure.Dress(WeatherAttire.Choose(indoors, stand as IAttireWeather));
         }
 
         /// <summary>
@@ -786,6 +912,39 @@ namespace HiddenHarbours.Art
                               _ashoreFigure, width);
         }
 
+        /// <summary>
+        /// The props the clip drawn this frame puts in view of its own (<see cref="CharacterSkinDef.ClipProps"/>: the
+        /// tavern's mugs, cloth, jug), on her ashore figure where the clip's frame puts them; hidden on every other
+        /// frame. Runs after the pose, so the frame drawn is the one read. A clip with no track costs one lookup per
+        /// clip change. Her station says where a piece the clip sets down rests and how it sorts against the surface
+        /// it rests on (<see cref="ICharacterFigureClipPropStand"/>); with none, where the clip puts it, sorted with her.
+        /// </summary>
+        private void SettleClipProps(ICharacterFigureStand stand)
+        {
+            bool showing = DrawsInsteadOfSprite && _ashoreFigure != null && _ashoreFigure.Visible
+                           && _ashoreFigure.SkinDef != null && _ashoreFigure.SkinDef.ClipProps != null
+                           && _ashoreFigure.SkinDef.ClipProps.Length > 0;
+            if (!showing)
+            {
+                if (_clipProps != null && _clipProps.Drawing) _clipProps.Hide();
+                return;
+            }
+            GameConfig config = GameServices.Config;
+            _clipProps ??= new FigureClipPropMeshes(transform, ClipPropObjectName);
+            ClipPropSurface surface = default;
+            if (stand is ICharacterFigureClipPropStand props && props.TryGetClipPropSurface(out ClipPropSurface at))
+                surface = at;
+            _clipProps.TryDraw(config != null && config.MeshHandToolInHand, _ashoreFigure, in surface);
+        }
+
+        /// <summary>The name of the objects a clip's own props are drawn on.</summary>
+        public const string ClipPropObjectName = "MeshCastClipProp";
+
+        private FigureClipPropMeshes _clipProps;
+
+        /// <summary>The driver of the clip's own props, once made. For tests and plates.</summary>
+        public FigureClipPropMeshes ClipProps => _clipProps;
+
         private FigureHeldPropMesh HeldProp() =>
             _heldProp ??= new FigureHeldPropMesh(transform, HeldPropObjectName, IsoCharacterFigureRenderer.HeldReachHandTool);
 
@@ -801,6 +960,9 @@ namespace HiddenHarbours.Art
             // A figure not drawn is not standing idle: the skipper hidden aboard while he walks the wharf
             // must settle again when he steps back on deck, not resume an idle begun before he left.
             _life.EndIdle();
+            _feet.Reset();   // the sheet takes the feet over from here
+            _contacts.Reset();
+            _previousDigFrame = -1;
             RestoreSprite();
             if (_ashoreFigure != null) _ashoreFigure.Visible = false;
             StandDownAboard();
@@ -911,6 +1073,7 @@ namespace HiddenHarbours.Art
             try
             {
                 figure.Configure(skin);
+                figure.PrepareOutfits(_stand.FigureCharacter.Visual);
             }
             catch (Exception e)
             {
@@ -994,6 +1157,7 @@ namespace HiddenHarbours.Art
             try
             {
                 figure.Configure(skin);
+                figure.PrepareOutfits(_stand.FigureCharacter.Visual);
             }
             catch (Exception e)
             {
@@ -1035,6 +1199,11 @@ namespace HiddenHarbours.Art
             {
                 _heldProp.Dispose();
                 _heldProp = null;
+            }
+            if (_clipProps != null)
+            {
+                _clipProps.Dispose();
+                _clipProps = null;
             }
             if (_ashoreFigure != null)
             {
@@ -1090,6 +1259,17 @@ namespace HiddenHarbours.Art
         {
             if (o == null) return;
             if (Application.isPlaying) Destroy(o); else DestroyImmediate(o);
+        }
+
+        static void PlaceLoad(IFigureLoad load, IsoCharacterFigureRenderer figure)
+        {
+            if (load?.State == null || figure.FacetTransform == null) return;
+            var row = load.Sockets;
+            var skin = figure.SkinDef;
+            if (figure.TryBonePoint(skin.IndexOfBone(row.SocketLeft), out var left)
+                && figure.TryBonePoint(skin.IndexOfBone(row.SocketRight), out var right)
+                && figure.TryBonePoint(skin.IndexOfBone(row.BodyBone), out var body))
+                load.Place(figure.FacetTransform.localToWorldMatrix, left, right, body, figure.DrawnFrame);
         }
     }
 }

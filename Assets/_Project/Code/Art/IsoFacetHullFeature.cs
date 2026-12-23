@@ -189,6 +189,9 @@ namespace HiddenHarbours.Art
             // The calm mirror (GameConfig.WaterMirrorStrength): at 0 it records nothing and leaves every
             // value it owns at its unset 0. Before the early returns, so its per-camera state is never stale.
             CalmMirror.AddTo(renderer, renderingData.cameraData.camera);
+            // The village recedes while a roofed room is shown (LampShadowProfile.RoomRecedeStrength): at 0, or with
+            // no room shown, it records nothing. Enqueued after the mirror, so the mirror reads the undimmed frame.
+            VillageRecede.AddTo(renderer, renderingData.cameraData.camera);
             // "Hulls" is the facet block: every subject of the HHHullFacet list. A mesh hull is one;
             // a skinned figure standing on NO hull (ADR 0044, ashore) is the other, and only while
             // she holds a figure id. With neither registered this is false and nothing below changes.
@@ -204,6 +207,7 @@ namespace HiddenHarbours.Art
             // §26.10's activation opted the fleet in (IsoFacetHullPresentationService.Install) and
             // the trees in (DecorPrefabBuilder / AcadianTreeCatalog), so a live harbour records this
             // pass deliberately, and Water.mat ships _ObjectReflectStrength 0.5 to show it.
+            IsoFacetHullRegistry.PublishBerthRows();
             bool meshReflect = GameServices.HullMeshReflections;
             HullMeshReflection.SetMode(meshReflect);
             bool reflect = (meshReflect ? ReflectionRegistry.NonHullCount : ReflectionRegistry.Count) > 0;
@@ -349,6 +353,7 @@ namespace HiddenHarbours.Art
             // ADR 0040 B2: nor fading its lip under a curl nobody draws any more.
             CurlingBreakerPasses.Lower();
             CalmMirror.Release();
+            VillageRecede.Release();
             _pass?.Dispose();
             _pass = null;
             CoreUtils.Destroy(_resolveMaterial);
@@ -705,6 +710,7 @@ namespace HiddenHarbours.Art
                 public Material Material;
                 public TextureHandle Facet, Dark, Key, Depth;
                 public HullMeshReflection.Snapshot MeshSnapshot;
+                public Mesh Lights;
                 public Vector4 TexSize;
                 /// <summary>ADR 0031: this frame's keyline-gate value, applied to the material in
                 /// the render func through <see cref="IsoFacetKeylineGate.Apply"/>.</summary>
@@ -1212,6 +1218,32 @@ namespace HiddenHarbours.Art
                     });
                 }
 
+                // ---- the fittings the sea does not cover, ahead of the sea (ISeaCoverExemptFitting) --------
+                // A resting oar lies on the water by the gunwale. Drawn here, at its true place and depth,
+                // into the same MRT and z-buffer before the sea writes its depth: its colour is in, the sea
+                // cannot draw behind it, and the hull drawn below still sorts against it by true depth (an
+                // oarlock pin in front of its loom still shows). The full list draws it again after the sea,
+                // writing the same values where it passes. Nothing is recorded with no such fitting live.
+                if (drawHulls && DrawWater && IsoFacetPropRenderer.SeaExemptLive)
+                {
+                    using var builder = renderGraph.AddRasterRenderPass<FacetPassData>(
+                        "HH Hull Fittings Ahead Of Sea", out FacetPassData passData, profilingSampler);
+                    var sorting = new SortingSettings(cameraData.camera) { criteria = SortingCriteria.None };
+                    var drawing = new DrawingSettings(s_FacetTag, sorting) { perObjectData = PerObjectData.None };
+                    passData.Renderers = renderGraph.CreateRendererList(new RendererListParams(renderingData.cullResults,
+                        drawing, new FilteringSettings(IsoFacetPropRenderer.SeaExemptQueue)));
+                    builder.UseRendererList(passData.Renderers);
+                    builder.SetRenderAttachment(facet, 0);
+                    builder.SetRenderAttachment(dark, 1);
+                    builder.SetRenderAttachment(key, 2);
+                    builder.SetRenderAttachment(depthVal, 3);
+                    builder.SetRenderAttachmentDepth(depthBuf);
+                    builder.SetRenderFunc((FacetPassData data, RasterGraphContext ctx) =>
+                    {
+                        ctx.cmd.DrawRendererList(data.Renderers);
+                    });
+                }
+
                 if (DrawWater)
                 {
                     RTHandle waterTarget = GetWaterTarget(cameraData.camera.GetEntityId(), w, h);
@@ -1430,8 +1462,19 @@ namespace HiddenHarbours.Art
                 {
                     data.Material = snapshot.ResolveMaterial;
                     data.MeshSnapshot = snapshot;
+                    data.Lights = snapshot.Lights.Upload();
                     data.Facet = facet; data.Dark = dark; data.Key = key; data.Depth = trueDepth;
+                    float grid = GameServices.HullReflectionStreakPixels;
                     data.TexSize = new Vector4(outputWidth, outputHeight, 0, 0);
+                    data.Material.SetVector(HullMeshReflection.FadeId, new Vector4(0, 0, grid, 0));
+                    if (data.Lights)
+                    {
+                        data.Material.SetFloat("_HHGlassTolerance", BoatLampLook.Current.PaneHiddenBehindMetres);
+                        var glass = GlassLook.Current;
+                        var streak = glass.NavStreak;
+                        data.Material.SetVector("_HHStreakRows", new Vector4(streak.RowPixels / glass.PixelsPerMetre,
+                            streak.WidthMetres, streak.Wobble, streak.Breakup));
+                    }
                     data.KeylineFlood = KeylineFlood;
                     data.FigureInk = IsoFacetFigureInk.Value;
                     builder.UseTexture(facet, AccessFlags.Read);
@@ -1453,6 +1496,8 @@ namespace HiddenHarbours.Art
                         IsoFacetKeylineGate.Apply(d.Material, d.KeylineFlood);
                         IsoFacetFigureInk.Apply(d.Material, d.FigureInk);
                         Blitter.BlitTexture(ctx.cmd, new Vector4(1, 1, 0, 0), d.Material, 1);
+                        if (d.Lights)
+                            ctx.cmd.DrawMesh(d.Lights, Matrix4x4.identity, d.Material, 0, 2);
                         d.MeshSnapshot.InUse = false;
                     });
                 }

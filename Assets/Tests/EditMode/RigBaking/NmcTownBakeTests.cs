@@ -51,10 +51,12 @@ namespace HiddenHarbours.Tests.RigBaking
 
         static string Lf(string path) => File.ReadAllText(path, new UTF8Encoding(false)).Replace("\r\n", "\n");
 
-        static string Sha256Lf(string path)
+        static string Sha256Lf(string path, Func<string, string> read = null)
         {
+            string text = Lf(path);
+            if (read != null) text = read(text);
             using (var sha = SHA256.Create())
-                return string.Concat(sha.ComputeHash(Encoding.UTF8.GetBytes(Lf(path))).Select(b => b.ToString("x2")));
+                return string.Concat(sha.ComputeHash(Encoding.UTF8.GetBytes(text)).Select(b => b.ToString("x2")));
         }
 
         static (int W, int H) PngSize(string path)
@@ -94,8 +96,24 @@ namespace HiddenHarbours.Tests.RigBaking
             var pins = Regex.Matches(text, "\"path\": \"([^\"]+)\",\\s*\"sha256Lf\": \"([0-9a-f]{64})\"");
             Assert.That(pins.Count, Is.EqualTo(12), "ten scripts and the two records");
             foreach (Match pin in pins)
-                Assert.That(Sha256Lf(pin.Groups[1].Value), Is.EqualTo(pin.Groups[2].Value), pin.Groups[1].Value + " changed without a re-bake");
+            {
+                string path = pin.Groups[1].Value;
+                bool placed = Scenes.Any(s => s.Record == path && Placed.Contains(s.Id));
+                Assert.That(Sha256Lf(path, placed ? AsBaked : (Func<string, string>)null), Is.EqualTo(pin.Groups[2].Value), path + " changed without a re-bake");
+            }
         }
+
+        /// <summary>A placed record as the bake loaded it: its placement (<c>Placed</c>, <c>PlacementIds</c>) is the
+        /// editor step's to write once the bake is placed (the main street's, step 31), so it is read back as unplaced;
+        /// any other change to the record is still a change the bake did not see.</summary>
+        static string AsBaked(string text)
+        {
+            text = Regex.Replace(text, "(?m)^  Placed: 1$", "  Placed: 0");
+            return Regex.Replace(text, "(?m)^  PlacementIds:\n(?:  - [^\n]*\n)+", "  PlacementIds: []\n");
+        }
+
+        /// <summary>The town bake's records the editor has placed, each by its own step: the main street (31).</summary>
+        static readonly string[] Placed = { "keyscene.nmc_main_street" };
 
         [Test]
         public void EachManifestHoldsEveryPieceOfItsRecord_ByItsOwnIdAndInItsOrder()
@@ -116,7 +134,16 @@ namespace HiddenHarbours.Tests.RigBaking
         public void TheRecordsStayUnplaced_PlacingIsTheEditorStep()
         {
             foreach (var scene in Scenes)
+            {
+                // a record placed by its own editor step is on, and names the rows that step stood up
+                if (Placed.Contains(scene.Id))
+                {
+                    Assert.That(Lf(scene.Record), Does.Match("(?m)^  Placed: 1$"), scene.Id + " is placed by its own step");
+                    Assert.That(Lf(scene.Record), Does.Match("(?m)^  PlacementIds:\n  - "), scene.Id + " names the rows its step placed");
+                    continue;
+                }
                 Assert.That(Lf(scene.Record), Does.Match("(?m)^  Placed: 0$"), scene.Id + " was switched on without its placement patch");
+            }
         }
 
         [Test]

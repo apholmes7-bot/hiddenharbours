@@ -48,7 +48,7 @@ namespace HiddenHarbours.Art
     /// a bookkeeping one. Aboard is unchanged by the ashore path; that debt is still owed.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class IsoCharacterFigureRenderer : MonoBehaviour
+    public sealed partial class IsoCharacterFigureRenderer : MonoBehaviour
     {
         private CharacterSkinDef _def;
         private Material _facetMaterial;
@@ -104,6 +104,14 @@ namespace HiddenHarbours.Art
         // Every submesh's triangle list, joined once at Configure (topology never moves under skinning),
         // and a counter bumped on every re-skin: what a cast silhouette reads (MeshFigureCastSilhouette).
         private int[] _triangles;
+        private RowingPoseSolver.FootPlant _plant;
+        private WalkCycle _walk;
+        private bool _walkPosed;
+        private SpriteRenderer _leftPool, _rightPool;
+        private Sprite _sole;
+        private Texture2D _contact;
+        internal bool OnFloor => _plant.Active;
+        internal Vector2 FloorOffset => new Vector2(_ashoreStep.x, _ashoreStep.y * IsoGround.GroundDepthScale);
         private int _poseVersion;
 
         /// <summary>Bumped every time the posed mesh is re-skinned (and at Configure). A reader that
@@ -145,8 +153,10 @@ namespace HiddenHarbours.Art
             get => _meshRenderer != null && _meshRenderer.enabled;
             set
             {
+                if (!value) _walk?.Reset();
                 if (_meshRenderer != null) _meshRenderer.enabled = value;
                 if (_overlayRenderer != null) _overlayRenderer.enabled = value;
+                if (_leftPool) _leftPool.enabled = _rightPool.enabled = value && OnFloor;
                 SyncInk();
                 // The pixel look's hand-in, on the call, as LateUpdate does it: a figure shown after her own
                 // LateUpdate (a presenter at order 100) or before it (a capture on the call) would otherwise draw
@@ -214,6 +224,7 @@ namespace HiddenHarbours.Art
         /// </summary>
         public struct Life
         {
+            public ClipPropSurface PropSurface;
             /// <summary>True when <see cref="Target"/> names something to look at.</summary>
             public bool HasTarget;
 
@@ -247,6 +258,7 @@ namespace HiddenHarbours.Art
 
             /// <summary>0 draws the captured pose, 1 the frame asked for (<see cref="FigurePoseBlend"/>).</summary>
             public float BlendWeight;
+            public float? DeckWeight;
         }
 
         /// <summary>
@@ -281,6 +293,7 @@ namespace HiddenHarbours.Art
         // allocated with _world in Configure, so a blend costs no allocation).
         private Matrix4x4[] _drawnWorld, _blendFrom, _blendOut;
         private bool _hasDrawnPose;
+        private float _deckWeight = 1f;
         private bool _drawnBlending;
         private float _drawnBlendWeight = 1f;
 
@@ -378,7 +391,7 @@ namespace HiddenHarbours.Art
             Teardown(keepDef: true);
             _hull = GetComponentInParent<IsoFacetHullRenderer>();
 
-            ReadBindMesh(def);
+            ReadBindMesh(def, def.BindMesh);
             BuildFenceMaps(def);
             BuildRampTextures(def);
             BuildMaterial(def);
@@ -418,7 +431,7 @@ namespace HiddenHarbours.Art
                         $"{(colours[m] == null ? "none" : colours[m].Length.ToString())}.", nameof(colours));
                 copy[m] = (Color32[])colours[m].Clone();
             }
-            Repaint(RampsOf(_def, copy));
+            RepaintWardrobe(copy);
             Recoloured = true;
         }
 
@@ -426,7 +439,7 @@ namespace HiddenHarbours.Art
         public void ResetColours()
         {
             if (!IsConfigured || !Recoloured) return;
-            Repaint(RampsOf(_def, null));
+            RepaintWardrobe(null);
             Recoloured = false;
         }
 
@@ -437,19 +450,20 @@ namespace HiddenHarbours.Art
         /// uploaded, so a test reads these.</summary>
         internal Color32[][] ShownRamps { get; private set; }
 
-        private void Repaint(Color32[][] ramps)
+        private void Repaint(Color32[][] ramps, int paletteRow = -1)
         {
             DestroyRampTextures();
-            BuildRampTextures(_def, ramps);
+            if (paletteRow >= 0) UsePalette(ramps, paletteRow);
+            else BuildRampTextures(_def, ramps);
+            SetPaletteRows(_inkApplied);
             _facetMaterial.SetTexture(IsoFacetShaderIds.RampTex, _rampTex);
             _facetMaterial.SetTexture(IsoFacetShaderIds.DarkRampTex, _inkApplied ? _stepRampTex : _darkRampTex);
         }
 
         // ---------------------------------------------------------------- the bind mesh
 
-        private void ReadBindMesh(CharacterSkinDef def)
+        private void ReadBindMesh(CharacterSkinDef def, Mesh bind)
         {
-            Mesh bind = def.BindMesh;
             _srcVerts = bind.vertices;
             _srcNorms = bind.normals;
             if (_srcNorms == null || _srcNorms.Length != _srcVerts.Length)
@@ -458,7 +472,7 @@ namespace HiddenHarbours.Art
                 _srcNorms = bind.normals;
             }
             _weights = bind.boneWeights;
-            _bindposes = bind.bindposes;
+            if (_attire == null) _bindposes = bind.bindposes;
 
             int bones = def.Bones.Length;
             if (_bindposes == null || _bindposes.Length < bones)
@@ -468,17 +482,22 @@ namespace HiddenHarbours.Art
 
             _outVerts = (Vector3[])_srcVerts.Clone();   // the bind pose until the first SetPose
             _outNorms = new Vector3[_srcVerts.Length];
-            _world = new Matrix4x4[bones];
-            _drawnWorld = new Matrix4x4[bones];
-            _blendFrom = new Matrix4x4[bones];
-            _blendOut = new Matrix4x4[bones];
-            _hasDrawnPose = false;
-            _drawnBlending = false;
-            _drawnBlendWeight = 1f;
-            _skin = new Matrix4x4[bones];
-            // The skin's own torso, measured once from its bind mesh: the arms are kept out of it.
-            _rowSolver = new RowingPoseSolver(def.Bones, RowingBodyVolume.Of(def));
-            _drawnRowing = false;
+            if (_attire == null) // All three binds share the same pose buffers and joints.
+            {
+                _world = new Matrix4x4[bones];
+                _drawnWorld = new Matrix4x4[bones];
+                _blendFrom = new Matrix4x4[bones];
+                _blendOut = new Matrix4x4[bones];
+                _hasDrawnPose = false;
+                _drawnBlending = false;
+                _drawnBlendWeight = 1f;
+                _skin = new Matrix4x4[bones];
+                // The skin's own torso, measured once from its bind mesh: the arms are kept out of it.
+                _rowSolver = new RowingPoseSolver(def.Bones, RowingBodyVolume.Of(def));
+                _walk = new WalkCycle(def, _rowSolver, _world);
+                _walkPosed = false;
+                _drawnRowing = false;
+            }
 
             // ONE mesh, written into every frame — MarkDynamic so the driver keeps it in a buffer it
             // expects to be rewritten. The topology and every UV channel are copied once, here: only
@@ -630,13 +649,13 @@ namespace HiddenHarbours.Art
         /// given (a recolour), else the def's own. A material with no colours is drawn in the keyline,
         /// as it always has been.
         /// </summary>
-        private static Color32[][] RampsOf(CharacterSkinDef def, Color32[][] colours)
+        private Color32[][] RampsOf(CharacterSkinDef def, Color32[][] colours)
         {
-            int count = Mathf.Min(def.Materials.Length, CharacterSkinDef.MaxMaterials(def.ToneRule));
+            int count = Mathf.Min(ActiveMaterials.Length, CharacterSkinDef.MaxMaterials(def.ToneRule));
             var ramps = new Color32[count][];
             for (int m = 0; m < count; m++)
             {
-                Color32[] c = colours != null ? colours[m] : def.Materials[m].Colors;
+                Color32[] c = colours != null ? colours[m] : ActiveMaterials[m].Colors;
                 ramps[m] = c != null && c.Length > 0 ? c : new[] { def.Keyline };
             }
             return ramps;
@@ -730,11 +749,11 @@ namespace HiddenHarbours.Art
             _facetMaterial.SetFloat(IsoFacetShaderIds.PixelsPerMetre, def.PxPerMetre);
 
             var meta = new Vector4[CharacterSkinDef.RampSlots];
-            int count = Mathf.Min(def.Materials.Length, CharacterSkinDef.RampSlots);
+            int count = Mathf.Min(ActiveMaterials.Length, CharacterSkinDef.RampSlots);
             for (int m = 0; m < count; m++)
             {
-                Color32[] c = def.Materials[m].Colors;
-                meta[m] = new Vector4(c != null && c.Length > 0 ? c.Length : 1, def.Materials[m].Offset, 1f, 0);
+                Color32[] c = ActiveMaterials[m].Colors;
+                meta[m] = new Vector4(c != null && c.Length > 0 ? c.Length : 1, ActiveMaterials[m].Offset, 1f, 0);
             }
             _facetMaterial.SetVectorArray(IsoFacetShaderIds.RampMeta, meta);
 
@@ -782,7 +801,7 @@ namespace HiddenHarbours.Art
 
             var meta = new Vector4[CharacterSkinDef.V9RampSlots];
             var tone = new Vector4[CharacterSkinDef.V9RampSlots];
-            int count = Mathf.Min(def.Materials.Length, CharacterSkinDef.V9RampSlots);
+            int count = Mathf.Min(ActiveMaterials.Length, CharacterSkinDef.V9RampSlots);
             for (int m = 0; m < meta.Length; m++)
             {
                 if (m >= count)
@@ -791,7 +810,7 @@ namespace HiddenHarbours.Art
                     tone[m] = Vector4.zero;
                     continue;
                 }
-                CharacterSkinDef.Material mat = def.Materials[m];
+                CharacterSkinDef.Material mat = ActiveMaterials[m];
                 Color32[] c = mat.Colors;
                 float gain = def.Gain * mat.Gain;
                 float bias = IsoFacetFigureTone.FoldBias(gain, mat.BiasOr(def.Bias), def.Form, def.FormMid);
@@ -919,29 +938,66 @@ namespace HiddenHarbours.Art
         /// facet shader lights each such face by (<see cref="CharacterSkinPose.PoseSmoothNormals"/>).</item>
         /// </list>
         /// </summary>
-        public bool SetPose(string stateKey, int frame, in Life life)
+        public bool SetPose(string stateKey, int frame, in Life life) =>
+            PoseFigure(stateKey, ref frame, life, false, 0d);
+
+        /// <summary>Ordinary ashore movement only. Set yaw first. Returns the chosen
+        /// distance frame to the presenter for footfalls and contacts.</summary>
+        public bool SetLocomotionPose(string stateKey, ref int frame, in Life life, double now) =>
+            PoseFigure(stateKey, ref frame, life, true, now);
+
+        private bool PoseFigure(string stateKey, ref int frame, in Life life, bool locomotion, double now)
         {
             if (!IsConfigured || string.IsNullOrEmpty(stateKey)) return false;
             if (!_def.TryGetClip(stateKey, out CharacterSkinDef.SkinClip clip)) return false;
             if (clip.FrameCount <= 0) return false;
 
+            bool walking = locomotion && IsAshore && _walk != null && _walk.Advance(stateKey, clip.FrameCount,
+                IsoGround.ToGround(transform.position) + _ashoreStep, _meshChild.localRotation, now, ref frame);
+            if (!locomotion || !IsAshore) _walk?.Reset();
+
             frame = Mathf.Clamp(frame, 0, clip.FrameCount - 1);
             int drawn = _honestFrames.TryGetValue(stateKey, out int[] map) && frame < map.Length
                         ? map[frame] : frame;
 
-            bool sameClip = DrawnStateKey == stateKey;
+            float weight = life.DeckWeight ?? 1f;
+            bool sameClip = DrawnStateKey == stateKey && weight == _deckWeight;
+            _deckWeight = weight;
             bool composed = false;
             if (!sameClip || RequestedFrame != frame) composed = SampleLook(clip, drawn, life);
 
+            bool dance = stateKey == "danceLead" || stateKey == "danceFollow";
+            dance &= IsAshore && _rowSolver != null && _rowSolver.IsUsable;
+            // The station itself may walk, and the renderer snaps it to the
+            // pixel grid. Plant in that drawn space, independent of both.
+            Vector2 ground = _ashoreStep;
+            if (dance || walking)
+            {
+                var root = FigurePixelGrid.SnapDrawnRoot(transform.position, GameServices.FigurePixelTarget,
+                    GameServices.WorldUnitsPerRenderedPixel);
+                ground += new Vector2(root.x, root.y / IsoGround.GroundDepthScale);
+            }
+            bool stepping = dance && (!_plant.Active || _lastStep != ground || _lastFacing != _meshChild.localRotation);
+            if (!dance && _plant.Active)
+            {
+                _plant = default;
+                if (_leftPool) _leftPool.enabled = _rightPool.enabled = false;
+                stepping = true;
+            }
             bool rowing = life.Rowing && _rowSolver != null && _rowSolver.IsUsable;
+            var surface = life.PropSurface;
+            bool tableMoved = surface.DrinkRestState != _drawnSurface.DrinkRestState ||
+                              surface.SetDownAt != _drawnSurface.SetDownAt || surface.RiseMetres != _drawnSurface.RiseMetres;
             bool rowMoved = rowing != _drawnRowing || (rowing && RowTargetsMoved(in life.Row, in _drawnRow));
             // A helm blend re-poses every call it runs, and once more on the call it ends, so the last
             // blended frame is never left standing.
             bool blending = life.Blend && life.BlendWeight < 1f && _blendFrom != null;
-            if (!sameClip || DrawnFrame != drawn || _lookYaw != _drawnYaw || _lookPitch != _drawnPitch || rowMoved
-                || blending || _drawnBlending)
+            bool moveFeet = walking != _walkPosed || (walking &&
+                (_walk.Settling || _lastStep != ground || _lastFacing != _meshChild.localRotation));
+            if (moveFeet || stepping || !sameClip || DrawnFrame != drawn || _lookYaw != _drawnYaw || _lookPitch != _drawnPitch || rowMoved
+                || tableMoved || blending || _drawnBlending)
             {
-                if (!composed) CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world);
+                if (!composed) CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight);
                 if (_lookYaw != 0d || _lookPitch != 0d)
                 {
                     var limits = CharacterFigureLook.Limits.Of(_def);
@@ -963,6 +1019,23 @@ namespace HiddenHarbours.Art
                     FigurePoseBlend.BlendLocal(_blendFrom, _world, _def.Bones, life.BlendWeight, _blendOut);
                     System.Array.Copy(_blendOut, _world, _world.Length);
                 }
+                if (dance)
+                {
+                    _lastStep = ground;
+                    _lastFacing = _meshChild.localRotation;
+                    int beat = frame * 6 / clip.FrameCount;
+                    _rowSolver.PlantStep(_world, _lastStep, _lastFacing, beat, ref _plant);
+                }
+                if (walking)
+                {
+                    _lastStep = ground;
+                    _lastFacing = _meshChild.localRotation;
+                    _walk.Solve(_rowSolver, _world, ground);
+                }
+                _walkPosed = walking;
+                _drawnSurface = surface;
+                if (surface.TryDrinkAt(_def, stateKey, drawn, out _, out var grip, out bool reach) && reach)
+                    _rowSolver.ReachRightTool(_world, grip.Position);
                 _drawnBlending = blending;
                 _drawnBlendWeight = blending ? life.BlendWeight : 1f;
                 System.Array.Copy(_world, _drawnWorld, _world.Length);
@@ -980,6 +1053,7 @@ namespace HiddenHarbours.Art
                 _posedMesh.vertices = _outVerts;
                 _posedMesh.normals = _outNorms;
                 _posedMesh.RecalculateBounds();
+                if (stepping || dance) ApplyAshoreGroundOffset();
                 _poseVersion++;
 
                 if (_def.HasHeadSnap)
@@ -1011,6 +1085,7 @@ namespace HiddenHarbours.Art
 
         // The rowing solve (RowingPoseSolver), bound to the skin's bones in ReadBindMesh, and the
         // targets the drawn mesh was solved onto.
+        private ClipPropSurface _drawnSurface;
         private RowingPoseSolver _rowSolver;
         private bool _drawnRowing;
         private RowingPoseSolver.Targets _drawnRow;
@@ -1054,7 +1129,7 @@ namespace HiddenHarbours.Art
             _gaze = CharacterFigureLook.GazeOpen;
             if (!_def.HasLook || !life.HasTarget || !(life.HeadLook || life.EyeLook)) return false;
 
-            CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world);
+            CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight);
             CharacterFigureLook.Result r = CharacterSkinPose.LookAtFrame(
                 _def, _world, life.Target, life.HeadLook ? _def.LookHeadShare : 0d);
             if (life.HeadLook)
@@ -1158,6 +1233,7 @@ namespace HiddenHarbours.Art
                                         !on ? 0f
                                         : _def.KeylineDefault ? IsoFacetFigureShaderIds.InkWithRing
                                         : IsoFacetFigureShaderIds.InkWithoutRing);
+                SetPaletteRows(on);
                 _inkApplied = on;
             }
 
@@ -1256,6 +1332,13 @@ namespace HiddenHarbours.Art
 
         private void DestroyAshoreObjects()
         {
+            _plant = default;
+            _walk?.Reset();
+            if (_leftPool) _leftPool.sprite = null;
+            if (_rightPool) _rightPool.sprite = null;
+            if (_sole) DestroySafely(_sole);
+            if (_contact) DestroySafely(_contact);
+            _leftPool = _rightPool = null;
             if (_overlayChild != null) DestroySafely(_overlayChild.gameObject);
             if (_ashoreFrame != null) DestroySafely(_ashoreFrame.gameObject);
             if (_overlayQuad != null) DestroySafely(_overlayQuad);
@@ -1274,6 +1357,53 @@ namespace HiddenHarbours.Art
         {
             if (!IsAshore || _meshChild == null) return;
             _meshChild.localRotation = Quaternion.AngleAxis(degrees, Vector3.forward);
+        }
+
+        /// <summary>Ashore, her lift: <paramref name="px"/> screen pixels up from her ground point, as a rise along
+        /// the rig's up inside the ashore frame (one pixel up the screen is <c>1 / (PxPerMetre x cos elevation)</c>
+        /// metres of rise). 0 puts her back on the ground. No-op aboard.</summary>
+        public void SetAshoreLiftPx(float px)
+        {
+            if (!IsAshore || _meshChild == null || _def == null) return;
+            float z = 0f;
+            float perMetre = _def.PxPerMetre * Mathf.Cos(_def.ElevationDeg * Mathf.Deg2Rad);
+            if (px > 0f && perMetre > 0f) z = px / perMetre;
+            _ashoreLiftMetres = z;
+            ApplyAshoreGroundOffset();
+        }
+
+        /// <summary>Ashore, her step: <paramref name="metres"/> along the way she faces (her yaw, so call it after
+        /// <see cref="SetAshoreYaw"/>), on the ground of the ashore frame: drawn at a counter her walk cannot reach.
+        /// Her sprite, her sort and her shadow's foot stay where she stands. 0 puts her back. No-op aboard.</summary>
+        public void SetAshoreStepMetres(float metres)
+        {
+            if (!IsAshore || _meshChild == null || _def == null) return;
+            SetAshoreGroundStep(_meshChild.localRotation * new Vector3(0f, metres, 0f));
+        }
+
+        /// <summary>Draw the figure at a station-relative ground offset, independent of her yaw.</summary>
+        public void SetAshoreGroundStep(Vector2 step)
+        {
+            if (!IsAshore || _meshChild == null || _def == null) return;
+            _ashoreStep = step;
+            _ashoreStepMetres = step.magnitude;
+            ApplyAshoreGroundOffset();
+        }
+
+        private Vector2 _ashoreStep;
+
+        /// <summary>The step this figure is drawn ahead by (<see cref="SetAshoreStepMetres"/>), ground metres.</summary>
+        public float AshoreStepMetres => _ashoreStepMetres;
+
+        private float _ashoreLiftMetres, _ashoreStepMetres;
+
+        private void ApplyAshoreGroundOffset()
+        {
+            float height = OnFloor ? -_posedMesh.bounds.min.z : _ashoreLiftMetres;
+            var p = new Vector3(_ashoreStep.x, _ashoreStep.y, height);
+            if (_meshChild.localPosition != p) _meshChild.localPosition = p;
+            // The overlay is the window she is composited through: a step out of her cell is padded for.
+            SetHeldReachMetres(HeldReachStep, Mathf.Abs(_ashoreStepMetres));
         }
 
         /// <summary>
@@ -1363,7 +1493,7 @@ namespace HiddenHarbours.Art
         public void SetHeldReachMetres(float metres) => SetHeldReachMetres(HeldReachTool, metres);
 
         /// <summary>How many holders may claim room in the overlay at once.</summary>
-        public const int HeldReachClaimants = 4;
+        public const int HeldReachClaimants = 6;
 
         /// <summary>The claim of the tool in his hand (the rod).</summary>
         public const int HeldReachTool = 0;
@@ -1376,6 +1506,12 @@ namespace HiddenHarbours.Art
 
         /// <summary>The claim of a container hung from his hand (the pail).</summary>
         public const int HeldReachCarry = 3;
+
+        /// <summary>The claim of the props a clip draws of its own (a mug, the cloth, a jug: <see cref="ClipPropTrack"/>).</summary>
+        public const int HeldReachClipProps = 4;
+
+        /// <summary>The claim of her drawn step ahead of her ground point (<see cref="SetAshoreStepMetres"/>).</summary>
+        public const int HeldReachStep = 5;
 
         /// <summary>
         /// <see cref="SetHeldReachMetres(float)"/> for one holder (<see cref="HeldReachTool"/>,
@@ -1435,15 +1571,80 @@ namespace HiddenHarbours.Art
             _props.SetFloat(IsoFacetShaderIds.HullIdFore, 0f);
             _props.SetFloat(IsoFacetShaderIds.HullIdForeSpan, 0f);
             _meshRenderer.SetPropertyBlock(_props);
+            if (OnFloor)
+            {
+                p += (Vector3)FloorOffset;
+                DrawContacts();
+            }
+            RoomAmbient.SetFigureLight(_props, p);
             _overlayRenderer.SetPropertyBlock(_props);
 
             if (_sortSource == null) return;
             int layerId = _sortSource.sortingLayerID;
             int order = _sortSource.sortingOrder;
+            if (OnFloor)
+            {
+                order -= Mathf.RoundToInt(FloorOffset.y * SortingBands.OrdersPerMetre);
+                _leftPool.sortingOrder = _rightPool.sortingOrder = order - 1;
+                _leftPool.sortingLayerID = _rightPool.sortingLayerID = layerId;
+            }
             if (_overlaySortingGroup.sortingLayerID != layerId) _overlaySortingGroup.sortingLayerID = layerId;
             if (_overlaySortingGroup.sortingOrder != order) _overlaySortingGroup.sortingOrder = order;
             if (_overlayRenderer.sortingLayerID != layerId) _overlayRenderer.sortingLayerID = layerId;
             if (_overlayRenderer.sortingOrder != order) _overlayRenderer.sortingOrder = order;
+        }
+
+        private Vector2 _lastStep;
+        private Quaternion _lastFacing;
+
+        // The cast shadow can stretch away from a lamp. Two small contact
+        // pools stay under the boots in the same sorting group as the figure.
+        // Allocate only when this actor first takes the floor.
+        private void DrawContacts()
+        {
+            var look = SpriteShadow.SharedProfile;
+            if (!_leftPool)
+            {
+                int n = Mathf.Max(2, Mathf.RoundToInt(look.GroundContactRadius * _def.PxPerMetre));
+                _contact = new Texture2D(n, n, TextureFormat.RGBA32, false)
+                    { filterMode = FilterMode.Point, hideFlags = HideFlags.HideAndDontSave };
+                for (int y = 0; y < n; ++y)
+                for (int x = 0; x < n; ++x)
+                {
+                    Vector2 uv = new Vector2(x + .5f, y + .5f) * (2f / n) - Vector2.one;
+                    Color c = look.ShadowColor;
+                    c.a = look.MaxAlpha * look.GroundContactAlpha * Mathf.Clamp01(
+                        (1 - uv.sqrMagnitude) / Mathf.Max(.001f, look.GroundContactSoftness));
+                    _contact.SetPixel(x,y,c);
+                }
+                _contact.Apply(false, false);
+                _sole = Sprite.Create(_contact, new Rect(0,0,n,n), Vector2.one * .5f,
+                    _def.PxPerMetre, 0, SpriteMeshType.FullRect);
+                _leftPool = Contact();
+                _rightPool = Contact();
+            }
+            Place(_leftPool, _rowSolver.FootLeft);
+            Place(_rightPool, _rowSolver.FootRight);
+
+            SpriteRenderer Contact()
+            {
+                var go = new GameObject("Sole contact") { layer = gameObject.layer, hideFlags = HideFlags.DontSave };
+                go.transform.SetParent(_overlayChild, false);
+                go.transform.localScale = new Vector3(1, IsoGround.GroundDepthScale, 1);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = _sole;
+                return sr;
+            }
+
+            void Place(SpriteRenderer sr, int foot)
+            {
+                Vector3 ankle = _drawnWorld[foot].MultiplyPoint3x4(Vector3.zero);
+                ankle.z = 0;
+                Vector3 point = _meshChild.TransformPoint(ankle);
+                point.z = _overlayChild.position.z;
+                sr.transform.position = point;
+                sr.enabled = Visible;
+            }
         }
 
         // ---------------------------------------------------------------- aboard
@@ -1504,6 +1705,7 @@ namespace HiddenHarbours.Art
 
         private void Teardown(bool keepDef)
         {
+            ReleaseOutfits();
             ReleaseAshoreId();
             if (_inkJoined) IsoFacetFigureInk.Leave(this);
             _inkJoined = false;
@@ -1531,6 +1733,13 @@ namespace HiddenHarbours.Art
 
         private void DestroyRampTextures()
         {
+            if (_page != null)
+            {
+                _page.Release();
+                _page = null;
+                _rampTex = _darkRampTex = _stepRampTex = null;
+                return;
+            }
             if (_rampTex != null) DestroySafely(_rampTex);
             if (_darkRampTex != null) DestroySafely(_darkRampTex);
             if (_stepRampTex != null) DestroySafely(_stepRampTex);

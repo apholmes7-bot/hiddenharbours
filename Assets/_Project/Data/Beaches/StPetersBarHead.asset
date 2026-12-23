@@ -17,18 +17,18 @@ MonoBehaviour:
   LaneNodeName: flats_head
   Approach: []
   Spots:
-  - Top: {x: -54, y: -10}
-    Toe: {x: -66, y: -10}
+  - Top: {x: -54, y: -9}
+    Toe: {x: -66, y: -9}
     Why: South side of the bar head, well clear of the path down.
   - Top: {x: -54, y: -7}
     Toe: {x: -66, y: -7}
     Why: South side.
   - Top: {x: -54, y: -4.5}
     Toe: {x: -66, y: -4.5}
-    Why: South of the wet bucket, four metres off it.
+    Why: Between Junior's spot and his barrel, 1.5 m off the one and 1.25 m off the other.
   - Top: {x: -54, y: 5.5}
     Toe: {x: -66, y: 5.5}
-    Why: North of the clammer and his spot at the head of the path.
+    Why: North of the road at the head of the path.
   - Top: {x: -54, y: 8}
     Toe: {x: -66, y: 8}
     Why: North side.

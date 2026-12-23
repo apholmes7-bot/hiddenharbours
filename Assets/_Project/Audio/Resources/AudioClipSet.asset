@@ -15,7 +15,27 @@ MonoBehaviour:
   Id: audio.clip_set
   CalmBed: {fileID: 8300000, guid: bb2e65f96cac4a2e948010f970958368, type: 3}
   Gulls: {fileID: 8300000, guid: b06ad32a1d7542449276c7357d9a4353, type: 3}
+  GullCalls:
+  - {fileID: 8300000, guid: a85d35d00d494c9db712270a4e9f11cc, type: 3}
+  - {fileID: 8300000, guid: 8c0f5d31447d4345b239f4ea518b3b3b, type: 3}
+  - {fileID: 8300000, guid: 42bfdf651518422d8be2d401e89f01c7, type: 3}
+  - {fileID: 8300000, guid: 40e9f94a74aa42a9957ad8b5e626951b, type: 3}
+  - {fileID: 8300000, guid: 0eac1c169fe94674b567056cd9437e5e, type: 3}
+  - {fileID: 8300000, guid: 12d2e10dd1d4416391196230081d1adf, type: 3}
   HullRow: {fileID: 0}
+  Motoring:
+    VanStart: {fileID: 8300000, guid: 18e7c5f6a4254cf3b40c9eea78aac78b, type: 3}
+    VanIdle: {fileID: 8300000, guid: 602d2a072e0342cbb228d16589abc52e, type: 3}
+    VanStop: {fileID: 8300000, guid: 4f262322658b47dea6faea1f38884759, type: 3}
+    TruckStop: {fileID: 8300000, guid: fb31dd0bead04733b30b5dbb80fe0e0a, type: 3}
+    PetrolStart: {fileID: 8300000, guid: 8c1f43cfc6d644119ec48366632c1571, type: 3}
+    Road: {fileID: 8300000, guid: 53b58ab11e82407b8d926795e2db67d0, type: 3}
+    CutGain: 0.32
+    BlendSeconds: 0.34
+    Idle: {fileID: 8300000, guid: 03d03c17c7514b7d9a59f60aa2b97d50, type: 3}
+    PullAway: {fileID: 8300000, guid: 06dc69d74e2f455a8b84e4d04077e553, type: 3}
+    FullMetres: 4
+    EarshotMetres: 32
   OutboardEngine: {fileID: 8300000, guid: 53a2d7c984444aefb73920fcc7f14af9, type: 3}
   WindTell: {fileID: 8300000, guid: 805cd99312b140d285f919a6d93ac161, type: 3}
   CatchSting: {fileID: 8300000, guid: f04c52af2499af04b8d0d092837b18d3, type: 3}
@@ -26,6 +46,7 @@ MonoBehaviour:
   SaleChime: {fileID: 8300000, guid: 4ab2d3441b75466c91ce1b25d781a916, type: 3}
   DigStrike: {fileID: 8300000, guid: 5705b59c5ec54cef8347b3a6a50be380, type: 3}
   CastEntry: {fileID: 0}
+  TalkTick: {fileID: 8300000, guid: 87d1d51ae2b8490faf509fd89b4fad3f, type: 3}
   RodCreakLoop: {fileID: 8300000, guid: a7673b17c7b645b3a9822ccfa0ddcae5, type: 3}
   PayoutTickLoop: {fileID: 8300000, guid: c3a0f795504c42fcaaac96cb9395744e, type: 3}
   StrainGroanLoop: {fileID: 8300000, guid: caa29e605b044e3e9cf2cf09127fcc6c, type: 3}
@@ -42,8 +63,25 @@ MonoBehaviour:
   ModerateSeaBed: {fileID: 8300000, guid: 7d7a9499825640b6a9ddf17f86a6aa53, type: 3}
   RoughSeaBed: {fileID: 8300000, guid: 4865b82de0eb423582b74d2e45f9e12d, type: 3}
   Foghorn: {fileID: 8300000, guid: 0eb1b6ef1f234313a52b3ac1f46a28f2, type: 3}
+  RainOnGround: {fileID: 8300000, guid: 9bf7c28e04f04bc1a43397924c2196c0, type: 3}
+  RainOnWater: {fileID: 8300000, guid: e70be66cc8174e368516ecc42e15228f, type: 3}
+  TavernHearth: {fileID: 8300000, guid: ace802336a964bffa26c1a5a95dc2a27, type: 3}
+  ShoreSand: {fileID: 8300000, guid: 07f366a77b4143ca8e5032e90406cb8a, type: 3}
+  ShoreRocks: {fileID: 8300000, guid: a4a8e2bdccdb49d1be35f0e72a3dc34f, type: 3}
+  SurfFar: {fileID: 8300000, guid: ee7076500a9e4e03bafce067f7aa733f, type: 3}
+  DockLapping: {fileID: 8300000, guid: 0f7d7c405ca64144ac3071b0c23c7448, type: 3}
+  Creek: {fileID: 8300000, guid: af59bb27ad5340daba8e20e3e618ac3c, type: 3}
+  Hens: {fileID: 8300000, guid: 3a5a1aac32b549d39379efd27a233459, type: 3}
+  MeadowWind: {fileID: 8300000, guid: f64b96d1ee7a433e97b083c34bd471f1, type: 3}
   Songs: []
   SongGapSeconds: 4
+  MusicMix:
+    SongOutdoorsGain: 0.891
+    SongIndoorsGain: 0.794
+    VenueGain: 0.631
+    TalkDipDb: -2
+    TalkDipAttackSeconds: 0.3
+    TalkDipReleaseSeconds: 1.2
   OarStrokes:
     CatchGain: 0.8
     ReleaseGain: 0.8
@@ -61,3 +99,909 @@ MonoBehaviour:
     ReleaseStartSeconds: 1
     ReleaseLengthSeconds: 0.3
     CutFadeSeconds: 0.005
+  IndoorsAmbienceGain: 0.35
+  IndoorsAmbienceBlendSeconds: 0.35
+  TalkTicks:
+    Gain: 0.414
+    GainJitter: 0.13
+    OverheardGain: 0.35
+    InnerVoiceGain: 0
+    PitchLow: 1
+    PitchHigh: 1.5
+    PitchJitter: 0.05
+    CharactersPerTick: 4
+    MinSpacingSeconds: 0.05
+    OverheardMinSpacingSeconds: 0.065
+    ConversationHoldsSeconds: 0.3
+    FreshLineSeconds: 0.5
+    Voices: 4
+    Seed: 41
+  Footsteps:
+    PlayerGain: 0.3
+    RunGain: 1.15
+    VillagerGain: 0.12
+    VillagerFullMetres: 3
+    VillagerEarshotMetres: 12
+    VillagerMinSpacingSeconds: 0.15
+    OnScreenMargin: 0.05
+    PitchJitter: 0.06
+    GainJitter: 0.15
+    LeftRightPitch: 0.03
+    LeftRightGain: 0.1
+    TimingJitterSeconds: 0.02
+    Seed: 59
+    PanWidth: 0.4
+    PlayerVoices: 2
+    VillagerVoices: 3
+    SplashDepthMetres: 0.03
+    DeckSurface: boat_deck
+    WalkwaySurface: boat_deck
+    FloorSurface: boat_deck
+    WaterSurface: shallow_water
+    WadeDepthMetres: 0.25
+    WadeSurface: wading
+    UnpaintedSurface: gravel
+    Zones:
+    - Zone: grass
+      Surface: grass
+    - Zone: marram
+      Surface: grass
+    - Zone: sand
+      Surface: sand
+    - Zone: shingle
+      Surface: shingle
+    - Zone: ripple
+      Surface: sand
+    - Zone: shelf
+      Surface: shingle
+    - Zone: silt
+      Surface: mud
+    - Zone: dirt
+      Surface: dirt
+    - Zone: marsh
+      Surface: mud
+    - Zone: sedge
+      Surface: grass
+    - Zone: foreshore
+      Surface: sand
+    - Zone: talus
+      Surface: shingle
+    - Zone: ledge
+      Surface: shingle
+    - Zone: rockweed
+      Surface: mud
+    - Zone: musselbed
+      Surface: shingle
+    - Zone: oysterreef
+      Surface: shingle
+    - Zone: eelgrass
+      Surface: mud
+    - Zone: irishmoss
+      Surface: mud
+    - Zone: lawn
+      Surface: grass
+    - Zone: mud
+      Surface: mud
+    - Zone: path
+      Surface: dirt
+    Surfaces:
+    - Surface: dirt
+      Steps:
+      - {fileID: 8300000, guid: ed0c456c77a64998940a9b1103189117, type: 3}
+      - {fileID: 8300000, guid: 35492292afc14144a69c5a26f10834a7, type: 3}
+      - {fileID: 8300000, guid: 8b5ef65c512f4bf3b41e410d0490d934, type: 3}
+      - {fileID: 8300000, guid: 4646fc0dc0304af8b4fad451871895eb, type: 3}
+      - {fileID: 8300000, guid: 68bde2474ddd41cea1b45b08217f0387, type: 3}
+      Gain: 1.23
+    - Surface: gravel
+      Steps:
+      - {fileID: 8300000, guid: f10339d2294b4f5b87552011163fe310, type: 3}
+      - {fileID: 8300000, guid: 26be5ae34235429bbac940f6af7fc9d8, type: 3}
+      - {fileID: 8300000, guid: bd9277ff5e5d4f6db68f83ffb3e54341, type: 3}
+      - {fileID: 8300000, guid: bebe9f6b107241baaee8a9533f9b98ab, type: 3}
+      - {fileID: 8300000, guid: 27df8a5506114fd2b4d713515e5ab4bf, type: 3}
+      Gain: 0.871
+    - Surface: grass
+      Steps:
+      - {fileID: 8300000, guid: a401d3f37998417ea03736f2ab796ba2, type: 3}
+      - {fileID: 8300000, guid: 337b2b0ac70140d587b92dccaf5fd66b, type: 3}
+      - {fileID: 8300000, guid: 40fca9bad8634cfa8af27abb75bf6505, type: 3}
+      - {fileID: 8300000, guid: e53651168fd241698eae445baac5bcdc, type: 3}
+      - {fileID: 8300000, guid: 1e98bddc0c764ef79561ac994f4c6a6d, type: 3}
+      Gain: 0.226
+    - Surface: shingle
+      Steps:
+      - {fileID: 8300000, guid: c34a5b113e5943e98ecd878ad3e9d95b, type: 3}
+      - {fileID: 8300000, guid: c18de30e2f8f4d8a8a52fc90590e1d7b, type: 3}
+      - {fileID: 8300000, guid: 332e3c62de104900a99a0a024b95d845, type: 3}
+      - {fileID: 8300000, guid: 670901b5671f4f7195ca8991d80a7f85, type: 3}
+      - {fileID: 8300000, guid: 259cb85e416e429a9f0a77b93137ed28, type: 3}
+      Gain: 0.58
+    - Surface: mud
+      Steps:
+      - {fileID: 8300000, guid: 6546f16082144304b2ad1678b0dded5c, type: 3}
+      - {fileID: 8300000, guid: dba3bc73962d4c6e8bfd0c4f71c025b7, type: 3}
+      - {fileID: 8300000, guid: 5e5b6276ba934c668c8bf195347bd952, type: 3}
+      - {fileID: 8300000, guid: 1427ae5de95343299c78f89f3db90182, type: 3}
+      - {fileID: 8300000, guid: 7b9bb09a54ff470c9e58e98d56d3058d, type: 3}
+      Gain: 0.36
+    - Surface: shallow_water
+      Steps:
+      - {fileID: 8300000, guid: 60fc742b2ee149f09e9ae5b73add3e55, type: 3}
+      - {fileID: 8300000, guid: 35a66e5c56344bc3a8f40da7155bc84a, type: 3}
+      - {fileID: 8300000, guid: 63e66f7bff7648c1b44dbcb9b83a930e, type: 3}
+      Gain: 0.481
+    - Surface: boat_deck
+      Steps:
+      - {fileID: 8300000, guid: 280cb798758a483d8aabf277d0dcbe6f, type: 3}
+      - {fileID: 8300000, guid: f1a77ecef15840f19eb9f2563da28949, type: 3}
+      - {fileID: 8300000, guid: 12f986c5c1c449a2ad47fd5ad49e23b0, type: 3}
+      - {fileID: 8300000, guid: 1c5e4231e4c74328a893b12df0d44026, type: 3}
+      - {fileID: 8300000, guid: 81a4735d5abb4c93bc8807cc3b7773fe, type: 3}
+      - {fileID: 8300000, guid: db2b502d9ce349518e980010d33c6603, type: 3}
+      Gain: 1.123
+    - Surface: snow
+      Steps:
+      - {fileID: 8300000, guid: 7d1eda00368241c5b8e50b5974f824f8, type: 3}
+      - {fileID: 8300000, guid: 41389c0238514e28bb88e0bbc69b36e0, type: 3}
+      - {fileID: 8300000, guid: ccec9654e5a8405b9fd95119de87ce4d, type: 3}
+      - {fileID: 8300000, guid: 9e04680ec69640e7a45214dc70565430, type: 3}
+      - {fileID: 8300000, guid: 3a63c59be2a64866be4f5467f88e3527, type: 3}
+      Gain: 0.96
+    - Surface: sand
+      Steps:
+      - {fileID: 8300000, guid: fda18ae745d946ffa80646110d6b2df1, type: 3}
+      - {fileID: 8300000, guid: 84e506aace584f2ebb2c8df3d39fd242, type: 3}
+      - {fileID: 8300000, guid: 7d33637a605847e7aaccc344b0c82da5, type: 3}
+      - {fileID: 8300000, guid: eedec9e7ee6a4f5b9305573f0133fc7d, type: 3}
+      Gain: 0.5
+    - Surface: wading
+      Steps:
+      - {fileID: 8300000, guid: cd90a051e6224d48a3ed1b49b5766a76, type: 3}
+      - {fileID: 8300000, guid: d84c1cf1f3044092b4033262120f0d4c, type: 3}
+      - {fileID: 8300000, guid: 23f4867cf45c44a780b11ac641c93872, type: 3}
+      - {fileID: 8300000, guid: 9604a48defd645cea5e9b2e887987ef0, type: 3}
+      Gain: 0.5
+  Rain:
+    GroundGain: 0.594
+    WaterGain: 0.535
+    IntensityExponent: 1.3
+    FollowSeconds: 4
+    ShoreRingMetres: 8
+    ShoreSamples: 8
+    AtSeaWaterShare: 0.85
+    BlendSeconds: 2
+    IndoorsGain: 0.4
+    IndoorsCutoffHz: 900
+    OutdoorsCutoffHz: 22000
+    RoofSeconds: 2.5
+    UnderTellFloor: 0.15
+    UnderTellKnee: 0.15
+  Hearth:
+    VenueId: tavern.st_peters
+    OffsetMetres: {x: -4.95, y: 1.2}
+    Gain: 0.9
+    FullMetres: 2.5
+    FarMetres: 10
+    FarGain: 0.3
+    PanWidth: 0.4
+    PanNearMetres: 2
+    FadeInSeconds: 3
+    FadeOutSeconds: 4
+    InsideBlendSeconds: 0.6
+    TalkDuckDb: -6
+    TalkDuckAttackSeconds: 0.3
+    TalkDuckReleaseSeconds: 1
+  Outdoor:
+    RingMetres:
+    - 2
+    - 4
+    - 7
+    - 11
+    - 16
+    - 22
+    - 30
+    - 40
+    - 55
+    - 70
+    Rays: 16
+    RockZones:
+    - shingle
+    - shelf
+    - talus
+    - ledge
+    - rockweed
+    - musselbed
+    - oysterreef
+    - irishmoss
+    CreekRingMetres:
+    - 0
+    - 2
+    - 4
+    - 7
+    - 11
+    - 16
+    - 22
+    CreekRays: 8
+    CreekMinDepthMetres: 0.02
+    CreekSlopeStepMetres: 2
+    CreekMinSlope: 0.004
+    MaxPlaceLoops: 2
+    PlaceEaseSeconds: 5
+    HoldBias: 1.25
+    UnderTellFloor: 0.4
+    UnderTellKnee: 0.3
+    Places:
+    - Kind: 0
+      Gain: 0.284
+      FullMetres: 5
+      EarshotMetres: 28
+      CloseOutMetres: 0
+      CloseInMetres: 0
+      SeaFollow: 1
+      CalmLevel: 0.12
+      FullAtSeaState: 0.45
+      RoughGiveWay: 0.7
+    - Kind: 1
+      Gain: 0.252
+      FullMetres: 4
+      EarshotMetres: 24
+      CloseOutMetres: 0
+      CloseInMetres: 0
+      SeaFollow: 1
+      CalmLevel: 0.12
+      FullAtSeaState: 0.45
+      RoughGiveWay: 0.7
+    - Kind: 2
+      Gain: 0.221
+      FullMetres: 30
+      EarshotMetres: 75
+      CloseOutMetres: 6
+      CloseInMetres: 18
+      SeaFollow: 1
+      CalmLevel: 0.06
+      FullAtSeaState: 0.55
+      RoughGiveWay: 0.6
+    - Kind: 3
+      Gain: 0.158
+      FullMetres: 3
+      EarshotMetres: 16
+      CloseOutMetres: 0
+      CloseInMetres: 0
+      SeaFollow: 0.6
+      CalmLevel: 0.45
+      FullAtSeaState: 0.4
+      RoughGiveWay: 0.5
+    - Kind: 4
+      Gain: 0.19
+      FullMetres: 3
+      EarshotMetres: 18
+      CloseOutMetres: 0
+      CloseInMetres: 0
+      SeaFollow: 0
+      CalmLevel: 0.12
+      FullAtSeaState: 0.45
+      RoughGiveWay: 0.7
+    - Kind: 5
+      Gain: 0.533
+      FullMetres: 4
+      EarshotMetres: 26
+      CloseOutMetres: 0
+      CloseInMetres: 0
+      SeaFollow: 0
+      CalmLevel: 0.12
+      FullAtSeaState: 0.45
+      RoughGiveWay: 0.7
+    Songbirds:
+      Gain: 0.3
+      FullAfterSunriseHours: 0.5
+      GoesBeforeSunsetHours: 0.5
+      RampHours: 0.75
+      RainQuietFrom: 0.03
+      RainSilentAt: 0.25
+      WindQuietFromMs: 6
+      WindSilentMs: 10
+      SilentNearWaterMetres: 12
+      FullFromWaterMetres: 35
+      GullGiveWay: 0.8
+      GullKnee: 3
+      Phrases:
+      - {fileID: 8300000, guid: e379f3d1b5cc425581309ea31c187742, type: 3}
+      - {fileID: 8300000, guid: b8c3891d5c0c4508bf6d25e1e9f7895b, type: 3}
+      - {fileID: 8300000, guid: 6a5344922086428d95554fb4468364b4, type: 3}
+      - {fileID: 8300000, guid: f41c48c336044433b75546f3432f74b8, type: 3}
+      - {fileID: 8300000, guid: 9077867c64874223b23c533831ae3825, type: 3}
+      - {fileID: 8300000, guid: 0559e70b575f4b49a2634e0ea4898852, type: 3}
+      - {fileID: 8300000, guid: b9ecd11e94824515b9e40bb10b44b858, type: 3}
+      - {fileID: 8300000, guid: 421b4136b92947b68612ead4d2bb6a8d, type: 3}
+      GapMinSeconds: 6
+      GapMaxSeconds: 30
+      GapSkew: 3
+      NeighbourApart: 0.25
+      MinSilenceSeconds: 1.5
+      PatternLength: 64
+      FadeSeconds: 0.9
+      FollowSeconds: 3
+      Seed: 41
+    Meadow:
+      Gain: 0.2
+      Zones:
+      - grass
+      - marram
+      - sedge
+      RingMetres: 6
+      Points: 8
+      WindFromMs: 1
+      WindFullMs: 6
+      UnderTellFloor: 0.2
+      UnderTellKnee: 0.3
+      FollowSeconds: 4
+    Sea:
+      Gain: 0.794
+      FullMetres: 2
+      HalfMetresCalm: 12
+      HalfMetresRough: 26
+      Steepness: 3
+      FollowSeconds: 2
+      IndoorGain: 0.18
+      IndoorCutoffHz: 650
+      RoofSeconds: 0.8
+      BedGiveWayAtFullShore: 0.11
+  OneShots:
+    Seed: 61
+    WorldVoices: 3
+    FlatVoices: 2
+    PanWidth: 0.5
+    Cues:
+    - Id: cue.door_shut_soft
+      Moment: 1
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 0fd942cea946451483b5288e76f7f0ca, type: 3}
+      Gain: 0.263
+      PitchJitter: 0.03
+      GainJitter: 0.08
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.5
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 8
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.door_shut_far
+      Moment: 1
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: be27bc94f41f4d0fa40e89718579aee9, type: 3}
+      Gain: 0.151
+      PitchJitter: 0.04
+      GainJitter: 0.08
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.5
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 8
+      EarshotMetres: 24
+      FromMetres: 8
+      InsideVenueId: 
+    - Id: cue.door_knock
+      Moment: 2
+      Keys:
+      - door.stp_ne_light_house
+      - door.stp_whelps_cottage
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 8c66e4c26bfa426e9dc27ba792694f1d, type: 3}
+      Gain: 0.275
+      PitchJitter: 0.03
+      GainJitter: 0.08
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.6
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 3
+      EarshotMetres: 12
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.store_bell
+      Moment: 3
+      Keys:
+      - music.general_store
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 22ed0f46a671413fb1e1fd3d6c698b89, type: 3}
+      - {fileID: 8300000, guid: e3c08ec788a141f895440aac74a637d0, type: 3}
+      Gain: 0.06
+      PitchJitter: 0.02
+      GainJitter: 0.08
+      DelaySeconds: 0
+      MinSpacingSeconds: 2
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 4
+      EarshotMetres: 12
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.mug_down_seated
+      Moment: 5
+      Keys:
+      - drinkSeated
+      ContactFrame: 18
+      Takes:
+      - {fileID: 8300000, guid: 9c572fb545f848bd8b5d132ebf2d1f96, type: 3}
+      - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
+      - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
+      - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
+      Gain: 0.275
+      PitchJitter: 0.06
+      GainJitter: 0.15
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.35
+      GapGroup: tavern.mugs
+      GroupGapSeconds: 5
+      GroupGapJitterSeconds: 3
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.mug_down_standing
+      Moment: 5
+      Keys:
+      - drinkStanding
+      ContactFrame: 18
+      Takes:
+      - {fileID: 8300000, guid: 9c572fb545f848bd8b5d132ebf2d1f96, type: 3}
+      - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
+      - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
+      - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
+      Gain: 0.275
+      PitchJitter: 0.06
+      GainJitter: 0.15
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.35
+      GapGroup: tavern.mugs
+      GroupGapSeconds: 5
+      GroupGapJitterSeconds: 3
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.mug_down_bar
+      Moment: 5
+      Keys:
+      - barPutDownGlass
+      ContactFrame: 6
+      Takes:
+      - {fileID: 8300000, guid: 9c572fb545f848bd8b5d132ebf2d1f96, type: 3}
+      - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
+      - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
+      - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
+      Gain: 0.219
+      PitchJitter: 0.06
+      GainJitter: 0.15
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.35
+      GapGroup: tavern.mugs
+      GroupGapSeconds: 5
+      GroupGapJitterSeconds: 3
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.mug_down_bar_cloth
+      Moment: 5
+      Keys:
+      - barPutDownGlassAndCloth
+      ContactFrame: 7
+      Takes:
+      - {fileID: 8300000, guid: 9c572fb545f848bd8b5d132ebf2d1f96, type: 3}
+      - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
+      - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
+      - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
+      Gain: 0.49
+      PitchJitter: 0.06
+      GainJitter: 0.15
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.35
+      GapGroup: tavern.mugs
+      GroupGapSeconds: 5
+      GroupGapJitterSeconds: 3
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.mug_served
+      Moment: 5
+      Keys:
+      - barServe
+      ContactFrame: 5
+      Takes:
+      - {fileID: 8300000, guid: 9c572fb545f848bd8b5d132ebf2d1f96, type: 3}
+      - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
+      - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
+      - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
+      Gain: 0.245
+      PitchJitter: 0.06
+      GainJitter: 0.15
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.35
+      GapGroup: tavern.mugs
+      GroupGapSeconds: 5
+      GroupGapJitterSeconds: 3
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.jug_down
+      Moment: 5
+      Keys:
+      - barPutDownJug
+      ContactFrame: 7
+      Takes:
+      - {fileID: 8300000, guid: 9c572fb545f848bd8b5d132ebf2d1f96, type: 3}
+      - {fileID: 8300000, guid: caaf914db688478a857e105c5a89909b, type: 3}
+      - {fileID: 8300000, guid: 1a43ba15927a44fcb56c28db244a060e, type: 3}
+      - {fileID: 8300000, guid: 0f56a70cfae8499bac869b105e8c4a48, type: 3}
+      Gain: 0.155
+      PitchJitter: 0.05
+      GainJitter: 0.1
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.35
+      GapGroup: tavern.mugs
+      GroupGapSeconds: 5
+      GroupGapJitterSeconds: 3
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.toast_clink
+      Moment: 5
+      Keys:
+      - toast
+      ContactFrame: 9
+      Takes:
+      - {fileID: 8300000, guid: 21a247a9cccb4237805af8a220ee680b, type: 3}
+      - {fileID: 8300000, guid: 0d7e4e587e884ac999dbb87634a1039a, type: 3}
+      - {fileID: 8300000, guid: 534e313a98f843beac0f5afc5bbf9908, type: 3}
+      Gain: 0.281
+      PitchJitter: 0.05
+      GainJitter: 0.12
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.5
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.keeper_pour
+      Moment: 5
+      Keys:
+      - barPour
+      - barPullPint
+      ContactFrame: 1
+      FirstContactOnly: 1
+      Takes:
+      - {fileID: 8300000, guid: 04906d41e05348f5917b7212ac078313, type: 3}
+      - {fileID: 8300000, guid: f4fe11e0d128459c8b0fa82fcec275b2, type: 3}
+      - {fileID: 8300000, guid: 558c7b5f27bd480c87fec78e8d4f0a13, type: 3}
+      Gain: 0.12
+      PitchJitter: 0.03
+      GainJitter: 0.08
+      DelaySeconds: 0
+      MinSpacingSeconds: 1.2
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.till_register
+      Moment: 4
+      Keys:
+      - music.general_store
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: b8d487f6480544e89c3557e9f621f198, type: 3}
+      Gain: 0.168
+      PitchJitter: 0.02
+      GainJitter: 0.05
+      DelaySeconds: 0.3
+      MinSpacingSeconds: 1
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 3
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.till_coins
+      Moment: 4
+      Keys:
+      - music.general_store
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 56135e597fad4fce9a6e436a6df404d0, type: 3}
+      Gain: 0.141
+      PitchJitter: 0.03
+      GainJitter: 0.08
+      DelaySeconds: 1.3
+      MinSpacingSeconds: 1
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 3
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.cupboard
+      Moment: 8
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 9e6dcd912e2a440b951437a0ca0c38e8, type: 3}
+      - {fileID: 8300000, guid: 5ae256097a3a4dd48a829b3facd25370, type: 3}
+      Gain: 0.18
+      PitchJitter: 0.04
+      GainJitter: 0.05
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.4
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 8
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.light_switch
+      Moment: 7
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 8cd815dae637407b8ff4bc7ad5218040, type: 3}
+      - {fileID: 8300000, guid: 34644bb87a7e4071bf4438f34b71b2f8, type: 3}
+      Gain: 0.2
+      PitchJitter: 0.03
+      GainJitter: 0.08
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.15
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 6
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.stove_lights
+      Moment: 6
+      Keys:
+      - cooking_station.stove
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 3dede34d070c41abb870a981bf0f707a, type: 3}
+      Gain: 0.446
+      PitchJitter: 0.02
+      GainJitter: 0.06
+      DelaySeconds: 0
+      MinSpacingSeconds: 1
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 8
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.chopping
+      Moment: 6
+      Keys:
+      - cooking_station.prep_counter
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 76af2175a0bb4483b855e4a4fa394265, type: 3}
+      - {fileID: 8300000, guid: e67f60d97b9c43d09c95136e1bccd490, type: 3}
+      Gain: 0.316
+      PitchJitter: 0.03
+      GainJitter: 0.08
+      DelaySeconds: 0
+      MinSpacingSeconds: 1
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 8
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.notebook_open
+      Moment: 9
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: b19c075965724b839756246765db5992, type: 3}
+      Gain: 0.282
+      PitchJitter: 0.02
+      GainJitter: 0.06
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.2
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 1
+      FullMetres: 0
+      EarshotMetres: 0
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.notebook_close
+      Moment: 10
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 20e3a05db40f4b479ab8b5b8bb1da600, type: 3}
+      Gain: 0.699
+      PitchJitter: 0.02
+      GainJitter: 0.06
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.2
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 1
+      FullMetres: 0
+      EarshotMetres: 0
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.page_turn
+      Moment: 11
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 47d2e24abe7b411d8805f6c91b7488d8, type: 3}
+      - {fileID: 8300000, guid: 6871e5eb0add4327b1635be3b3f94da0, type: 3}
+      - {fileID: 8300000, guid: ba3688dcc369415581ca51272c470b93, type: 3}
+      Gain: 0.171
+      PitchJitter: 0.06
+      GainJitter: 0.12
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.08
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 1
+      FullMetres: 0
+      EarshotMetres: 0
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.letter_unfold
+      Moment: 12
+      Keys:
+      - npc.ned_letter
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 8d35c955b5ab4c0690cc2fb17500bba4, type: 3}
+      - {fileID: 8300000, guid: 832ec5f6a0a24a0d869724c2c96dc12b, type: 3}
+      Gain: 0.122
+      PitchJitter: 0.03
+      GainJitter: 0.08
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.5
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 1
+      FullMetres: 0
+      EarshotMetres: 0
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.pencil_line
+      Moment: 13
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: c1c69f75f06d4825b0c840b0f02a3789, type: 3}
+      - {fileID: 8300000, guid: 66f9a692e7894ff2b2c5062eaf139c3a, type: 3}
+      Gain: 0.076
+      PitchJitter: 0.03
+      GainJitter: 0.08
+      DelaySeconds: 1.2
+      MinSpacingSeconds: 0.5
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 1
+      FullMetres: 0
+      EarshotMetres: 0
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.camera_shutter
+      Moment: 14
+      Keys: []
+      ContactFrame: 0
+      Takes:
+      - {fileID: 8300000, guid: 5042cc255c754657899c95b1c9ee82ef, type: 3}
+      Gain: 0.785
+      PitchJitter: 0.02
+      GainJitter: 0.05
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.3
+      GapGroup: 
+      GroupGapSeconds: 0
+      GroupGapJitterSeconds: 0
+      Flat: 1
+      FullMetres: 0
+      EarshotMetres: 0
+      FromMetres: 0
+      InsideVenueId: 
+    - Id: cue.chair_sit
+      Moment: 5
+      Keys:
+      - sitDown
+      ContactFrame: 10
+      FirstContactOnly: 0
+      Takes:
+      - {fileID: 8300000, guid: 5a2bbbaca7b74f0a82bb9d72118954eb, type: 3}
+      - {fileID: 8300000, guid: e23ccd21e01b4f31979d0cba1b242b3e, type: 3}
+      - {fileID: 8300000, guid: 896fd3d5ac5b439787f7479b07887af9, type: 3}
+      - {fileID: 8300000, guid: 0d9151b954d844568eb235473368e24c, type: 3}
+      Gain: 0.22
+      PitchJitter: 0.05
+      GainJitter: 0.12
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.5
+      GapGroup: tavern.chairs
+      GroupGapSeconds: 4
+      GroupGapJitterSeconds: 4
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters
+    - Id: cue.chair_stand
+      Moment: 5
+      Keys:
+      - standUp
+      ContactFrame: 3
+      FirstContactOnly: 0
+      Takes:
+      - {fileID: 8300000, guid: 5a2bbbaca7b74f0a82bb9d72118954eb, type: 3}
+      - {fileID: 8300000, guid: e23ccd21e01b4f31979d0cba1b242b3e, type: 3}
+      - {fileID: 8300000, guid: 896fd3d5ac5b439787f7479b07887af9, type: 3}
+      - {fileID: 8300000, guid: 0d9151b954d844568eb235473368e24c, type: 3}
+      Gain: 0.22
+      PitchJitter: 0.05
+      GainJitter: 0.12
+      DelaySeconds: 0
+      MinSpacingSeconds: 0.5
+      GapGroup: tavern.chairs
+      GroupGapSeconds: 4
+      GroupGapJitterSeconds: 4
+      Flat: 0
+      FullMetres: 2
+      EarshotMetres: 10
+      FromMetres: 0
+      InsideVenueId: tavern.st_peters

@@ -69,19 +69,67 @@ namespace HiddenHarbours.Tests.Art.EditMode
         {
             Color at20 = Tint(20f, _shipped);
             Assert.Greater(Lum(at20), 0.7f, "20:00 must read as evening light, not dusk dark (was ~0.43)");
-            Assert.Greater(Lum(at20), Lum(Tint(20f, _legacy)) + 0.2f, "brighter than the old long blend at 20:00");
+            // The old long blend into the old navy dusk: the curve this pass replaced.
+            var oldLong = PreviousLook();
+            typeof(DayNightProfile).GetField("_nightBlendHours", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(oldLong, 100f);
+            try { Assert.Greater(Lum(at20), Lum(Tint(20f, oldLong)) + 0.2f, "brighter than the old long blend at 20:00"); }
+            finally { Object.DestroyImmediate(oldLong); }
             Assert.Less(at20.r / at20.b, 2.2f, "the red-to-blue cast stays modest (was ~1.7 at 20:00 on a dark frame)");
             Assert.Greater(at20.r, at20.b, "…but still warm");
+        }
+
+        // The look shipped before the softer-sunset pass (12-13): red glow at full strength, a one-hour blend
+        // into a navy dusk and night, sunset brightness 0.55. Used to prove the day did not move with it.
+        static DayNightProfile PreviousLook()
+        {
+            var p = DayNightProfile.CreateDefault();
+            const BindingFlags F = BindingFlags.NonPublic | BindingFlags.Instance;
+            var navy = new Color(0.12f, 0.16f, 0.34f);
+            GradientColorKey[] keys = p.SkyTint.colorKeys;
+            keys[0].color = navy; keys[6].color = navy; keys[7].color = navy;
+            var sky = new Gradient { colorKeys = keys, alphaKeys = p.SkyTint.alphaKeys };
+            typeof(DayNightProfile).GetField("_skyTint", F).SetValue(p, sky);
+            Keyframe[] k = p.Intensity.keys;
+            k[5].value = 0.55f;
+            typeof(DayNightProfile).GetField("_intensity", F).SetValue(p, new AnimationCurve(k));
+            typeof(DayNightProfile).GetField("_nightBlendHours", F).SetValue(p, 1f);
+            typeof(DayNightProfile).GetField("_sunsetGlowTint", F).SetValue(p, new Color(1.00f, 0.50f, 0.45f, 1f));
+            typeof(DayNightProfile).GetField("_sunsetGlowStrength", F).SetValue(p, 1f);
+            return p;
         }
 
         [Test]
         public void NoonAndNight_AreUnmoved()
         {
-            foreach (float h in new[] { 6f, 9f, 12f, 13f, 15f, 17f, 22f, 22.5f, 23.5f, 0f, 2f, 4f })
-                Assert.AreEqual(Tint(h, _legacy), Tint(h, _shipped), $"{h}h tint must be bit-identical to the old curve");
-            for (float h = 0f; h < 24f; h += 0.25f)
-                Assert.AreEqual(DayNightMath.IntensityPhase(h, _legacy), DayNightMath.IntensityPhase(h, _shipped), 0f,
-                    $"{h}h brightness timing does not move");
+            var before = PreviousLook();
+            try
+            {
+                // The day, dawn to the golden hold, is bit-identical to the look before the softer sunset.
+                foreach (float h in new[] { 6f, 9f, 12f, 13f, 13.5f, 15f, 17f })
+                {
+                    Assert.AreEqual(Tint(h, _legacy), Tint(h, _shipped), $"{h}h tint must be bit-identical to the long-blend curve");
+                    Assert.AreEqual(Tint(h, before), Tint(h, _shipped), $"{h}h daytime tint must be bit-identical to the previous look");
+                }
+                // The night: the slate-blue dusk key at NightHour (22:00) easing to the slate night key by midnight,
+                // all at the unchanged 0.18 floor (the ruled dark night), whatever the evening blend.
+                Color duskKey = _shipped.SkyTint.Evaluate(0.80f), nightKey = _shipped.SkyTint.Evaluate(0f);
+                Assert.AreEqual(0.36f, duskKey.r, 1e-4f); Assert.AreEqual(0.40f, duskKey.g, 1e-4f); Assert.AreEqual(0.52f, duskKey.b, 1e-4f);
+                Assert.AreEqual(0.15f, nightKey.r, 1e-4f); Assert.AreEqual(0.18f, nightKey.g, 1e-4f); Assert.AreEqual(0.27f, nightKey.b, 1e-4f);
+                foreach (float h in new[] { 22f, 22.5f, 23.5f, 0f, 2f, 4f })
+                    Assert.AreEqual(Tint(h, _legacy), Tint(h, _shipped), $"{h}h night tint does not depend on the evening blend");
+                foreach (float h in new[] { 22f, 22.5f, 23.5f, 0f })
+                {
+                    Color c = Tint(h, _shipped), key = _shipped.SkyTint.Evaluate(DayNightMath.TintPhase(h, _shipped));
+                    Assert.AreEqual(key.r * 0.18f, c.r, 1e-4f, $"{h}h r"); Assert.AreEqual(key.g * 0.18f, c.g, 1e-4f, $"{h}h g");
+                    Assert.AreEqual(key.b * 0.18f, c.b, 1e-4f, $"{h}h b");
+                    Assert.Greater(c.b, c.r, $"{h}h the night stays blue, not grey or warm");
+                }
+                Assert.LessOrEqual(Lum(Tint(0f, _shipped)), Lum(Tint(0f, before)) + 0.005f, "midnight is no brighter than the old navy night");
+                for (float h = 0f; h < 24f; h += 0.25f)
+                    Assert.AreEqual(DayNightMath.IntensityPhase(h, _legacy), DayNightMath.IntensityPhase(h, _shipped), 0f,
+                        $"{h}h brightness timing does not move");
+            }
+            finally { Object.DestroyImmediate(before); }
         }
 
         [Test]
@@ -153,12 +201,16 @@ namespace HiddenHarbours.Tests.Art.EditMode
         [Test]
         public void TheSunset_ReadsRedderThanTheGoldenHold()
         {
+            // Measured against the golden hold itself, so the pin keeps its meaning whatever the hold's colour.
             Color hold = Tint(19f, _shipped), sunset = Tint(21f, _shipped);
-            Color.RGBToHSV(hold, out float hHold, out _, out _);
+            Color.RGBToHSV(hold, out float hHold, out float sHold, out _);
             Color.RGBToHSV(sunset, out float hSun, out float sSun, out _);
             Assert.Less(hSun, hHold - 0.02f, "21:00 leans from gold toward red-rose");
-            Assert.Greater(sSun, 0.4f, "a sunset colour, not a grey haze");
-            Assert.Greater(sunset.r, sunset.g * 1.5f, "red over green: no khaki");
+            Assert.Greater(sSun, 0.8f * sHold, "a sunset colour, not a grey haze: nearly as rich as the golden hold");
+            Assert.Greater(sunset.r / sunset.g, 1.05f * (hold.r / hold.g), "redder over green than the golden hold: no khaki");
+            Assert.Greater(sunset.r, sunset.b, "red over blue: a rose, not a mauve");
+            // The softer sunset (12-13): the old full-strength red left green at 0.54 of red and the grass maroon.
+            Assert.Greater(sunset.g / sunset.r, 0.65f, "the grass keeps its green at 21:00: no maroon");
         }
 
         [Test]

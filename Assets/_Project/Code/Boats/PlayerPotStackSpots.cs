@@ -54,7 +54,7 @@ namespace HiddenHarbours.Boats
         public bool IsLive => this != null && enabled && gameObject.activeInHierarchy && !string.IsNullOrEmpty(_spotId) && _columns.Count > 0;
 
         // ---- IDeckLoad ----------------------------------------------------------------------------------
-        public int PotsAboard => Mathf.Min(PlayerPotStacks.State.CountAt(_spotId), Capacity);
+        public int PotsAboard => IsLive ? Mathf.Min(PlayerPotStacks.State.CountAt(_spotId), Capacity) : 0;
         public float DeckLoadKg => PotsAboard * _massPerPotKg;
         public bool MassIsAssumption => _massIsAssumption;
     }

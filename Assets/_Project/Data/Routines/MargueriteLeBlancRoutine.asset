@@ -19,8 +19,14 @@ MonoBehaviour:
   - StartHour: 7
     StationId: station.st_peters.store_counter
     Activity: 1
-    Why: "out of her own door and behind the counter \u2014 she opens before anyone
-      is up"
+    Why: "out of her own door to the board by the step, and she turns it to OPEN \u2014 she opens before anyone is up \u2014 then carries the goods out one at a time and sets them along the front"
+    Uninterruptible: 1
+    Doing: {fileID: 11400000, guid: faf543293efe4e33aad596f4e2d87cb1, type: 2}
+  - StartHour: 7.6
+    StationId: station.st_peters.store_counter
+    Activity: 1
+    Why: at her counter under the awning
+    Doing: {fileID: 11400000, guid: 98cfcd6a2349495187196054446177c7, type: 2}
   - StartHour: 13
     StationId: station.st_peters.post_office_door
     Activity: 2
@@ -29,16 +35,32 @@ MonoBehaviour:
   - StartHour: 14.5
     StationId: station.st_peters.store_counter
     Activity: 1
-    Why: back behind the counter
-  - StartHour: 18.5
+    Why: back at her counter
+    Doing: {fileID: 11400000, guid: 98cfcd6a2349495187196054446177c7, type: 2}
+  - StartHour: 16.9
+    StationId: station.st_peters.store_counter
+    Activity: 1
+    Why: "out along the front, straightening the goods, until near half past five: then to the board, she turns it to CLOSED, and carries the goods in one at a time, done in time for the green"
+    Uninterruptible: 1
+    Doing: {fileID: 11400000, guid: 666fad8618d04f56ac3dbbf9cf1454b5, type: 2}
+    ArriveByStartHour: 1
+  - StartHour: 17.7
     StationId: station.st_peters.green_c
     Activity: 3
-    Why: shuts up and comes down to the green
-  - StartHour: 20.65
+    Why: shut up, she comes down to the green
+  - StartHour: 20.47
     StationId: station.st_peters.tavern_table_a
     Activity: 3
-    Why: her talk on the green done, across the road to the tavern, the round table by the stove
-  - StartHour: 23.25
+    Why: her talk on the green done, across the road to the tavern, and she sits at the round table by the door until the band strikes up
+    Doing: {fileID: 11400000, guid: 3730275e0620469bb7742a4b0a2f533d, type: 2}
+    ArriveByStartHour: 1
+  - StartHour: 21.5
+    StationId: station.st_peters.tavern_table_a
+    Activity: 3
+    Why: she stays at the door table when the band strikes up, Eileen gone up to the stage with her whistle, and listens, tapping along, until it stops
+    Doing: {fileID: 11400000, guid: 3730275e0620469bb7742a4b0a2f533d, type: 2}
+    ArriveByStartHour: 1
+  - StartHour: 23
     StationId: station.st_peters.home_store
     Activity: 0
     Why: in, upstairs, and the storefront goes dark

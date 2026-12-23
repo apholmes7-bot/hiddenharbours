@@ -135,8 +135,12 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (string name in Scenes)
             {
                 string text = File.ReadAllText(KeyScene(name));
-                Assert.That(Field(text, "Placed"), Is.EqualTo("0"));
-                Assert.That(Field(text, "PlacementIds"), Is.EqualTo("[]"));
+                // Either still Phase A (unplaced, nothing listed), or placed by the key-scene step from baked art, which
+                // lists the rows it stood (NmcH7RowTests.PhaseB_EachOwnedRowIsPlacedExactlyOnce checks those).
+                bool placed = Field(text, "Placed") == "1";
+                Assert.That(Field(text, "Placed"), Is.EqualTo(placed ? "1" : "0"), name);
+                if (placed) Assert.That(Regex.IsMatch(text.Replace("\r\n", "\n"), @"(?m)^  PlacementIds:\n  - "), Is.True, name + ": a placed record lists its rows");
+                else Assert.That(Field(text, "PlacementIds"), Is.EqualTo("[]"), name);
             }
         }
 

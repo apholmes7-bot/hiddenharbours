@@ -1,3 +1,4 @@
+using HiddenHarbours.Core;
 using UnityEngine;
 
 namespace HiddenHarbours.World
@@ -147,6 +148,7 @@ namespace HiddenHarbours.World
         /// <summary>What each block's villager DOES at its station (<see cref="RoutineEntry.Doing"/>), or
         /// null. Empty for a day planned before activities existed: every block then does nothing more.</summary>
         public readonly NpcActivityDef[] Doings;
+        internal string[] StationIds = System.Array.Empty<string>();
 
         /// <summary>The activity block <paramref name="block"/> names, or null (out of range included).</summary>
         public NpcActivityDef DoingAt(int block) =>
@@ -172,6 +174,13 @@ namespace HiddenHarbours.World
             hoursSinceArrival = elapsed - TravelHours(block, secondsPerGameHour);
             hoursUntilDeparture = length - elapsed;
         }
+
+        /// <summary>The hour of the day block <paramref name="block"/>'s villager reaches its station: its departure
+        /// plus its walk, wrapped to the day. Pure; NaN for a block out of range.</summary>
+        public float ArrivalHour(int block, float secondsPerGameHour) =>
+            block < 0 || block >= BlockCount
+                ? float.NaN
+                : Mathf.Repeat(DepartureHours[block] + TravelHours(block, secondsPerGameHour), RoutineSchedule.HoursPerDay);
 
         public static bool IsVisible(RoutineShelter shelter, bool sharesInterior) =>
             shelter != RoutineShelter.OutOfSight &&
@@ -334,6 +343,21 @@ namespace HiddenHarbours.World
             int storey = shelter == RoutineShelter.InsideOrigin || shelter == RoutineShelter.InsideDestination
                 ? StoreyAlong(block, distance)
                 : 0;
+
+            // A couple on the tavern floor travels round it while the band plays: her place is moved off her spot
+            // onto the band's circuit, still a pure function of the hour (NpcDanceActivityDef.TryTravelAt).
+            if (!walking && block < Doings.Length && Doings[block] is NpcDanceActivityDef dance)
+            {
+                float blockHours = RoutineSchedule.ElapsedHours(DepartureHours[(block + 1) % BlockCount],
+                                                                DepartureHours[block]);
+                if (BlockCount == 1 || blockHours <= 0f) blockHours = RoutineSchedule.HoursPerDay;
+                if (dance.TryTravelAt(hourOfDay, secondsPerGameHour, elapsed - travel, blockHours - elapsed,
+                                      IsoGround.GroundDepthScale, out Vector2 travelled, out float facing))
+                {
+                    position += travelled - dance.OffsetFromStation;
+                    heading = facing;
+                }
+            }
 
             return new RoutinePose(position, block,
                                    Activities.Length > block ? Activities[block] : RoutineActivity.Home,

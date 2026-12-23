@@ -354,13 +354,17 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheRecordsStayUnplacedUntilTheSceneStepRuns()
+        public void TheRecordsWereBakedUnplaced_AndArePlacedOnlyWhereTheSceneStepStoodTheirRoot()
         {
+            string scene = File.ReadAllText("Assets/_Project/Scenes/NineMileCreek.unity");
             foreach (string folder in Folders)
             {
                 Manifest m = Read(folder);
                 KeySceneDef def = AssetDatabase.LoadAssetAtPath<KeySceneDef>(m.record);
-                Assert.AreEqual(def.Placed ? 1 : 0, m.recordPlaced, folder + ": the manifest records the placed flag it was baked against");
+                Assert.AreEqual(0, m.recordPlaced, folder + ": the bake drew its pictures against an unplaced record");
+                string root = "m_Name: NmcKeyScene_" + def.Id.Substring("keyscene.".Length) + "\n";
+                Assert.AreEqual(def.Placed, scene.Replace("\r\n", "\n").Contains(root),
+                    folder + ": the record says placed exactly when the key-scene step's root stands in the scene");
             }
         }
     }

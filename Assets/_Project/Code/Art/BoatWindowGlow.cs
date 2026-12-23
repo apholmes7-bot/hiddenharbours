@@ -148,6 +148,7 @@ namespace HiddenHarbours.Art
         static readonly int IdPaneFrame     = Shader.PropertyToID("_PaneFrame");
         static readonly int IdPaneLook2     = Shader.PropertyToID("_PaneLook2");
         static readonly int IdPaneTint      = Shader.PropertyToID("_PaneTint");
+        static readonly int IdPaneHiddenBehind = Shader.PropertyToID("_PaneHiddenBehind");
         static readonly int IdStreakMode    = Shader.PropertyToID("_StreakMode");
 
         private IsoFacetHullRenderer _hull;
@@ -163,6 +164,7 @@ namespace HiddenHarbours.Art
         // Each pane's drawn size in art pixels (UV1), for the glass look's frame and mullions. Rewritten
         // with the vertices: a pane seen edge-on is narrower than one seen square.
         private Vector2[] _paneSizes;
+        private Vector2[] _paneDepths;   // uv3: the glass's world z, and 1 = hide it behind her own mesh
         private int _breathSeed;
 
         private SceneLight[] _spills;
@@ -175,6 +177,8 @@ namespace HiddenHarbours.Art
         // Where each wall meets the deck under its lit glass (summed, like _wallAt): the pool's origin.
         private readonly Vector3[] _wallFoot = new Vector3[4];
         private readonly int[] _wallHits = new int[4];
+        // Each wall's outward direction in the world, summed over its lit glass (the 3D twin of _wallOut).
+        private readonly Vector3[] _wallOut3 = new Vector3[4];
 
         private bool _lit;
         private float _boost = 1f;
@@ -189,9 +193,25 @@ namespace HiddenHarbours.Art
         /// <summary>Which wall each entry of <see cref="Spills"/> belongs to.</summary>
         public HullWall[] SpillWalls => _spillWalls;
 
+        /// <summary>
+        /// The middle of a wall's lit glass this frame and the way that glass faces, both world (the posed hull),
+        /// for the boat's own glow to throw the window's light onto her side deck from. False when no pane of
+        /// that wall faces the camera this frame.
+        /// </summary>
+        public bool TryWallGlass(HullWall wall, out Vector3 glassWorld, out Vector3 outwardWorld)
+        {
+            int w = (int)wall;
+            glassWorld = outwardWorld = Vector3.zero;
+            if (w < 0 || w >= 4 || _wallHits[w] <= 0 || _wallOut3[w].sqrMagnitude < 1e-12f) return false;
+            glassWorld = _wallAt[w] / _wallHits[w];
+            outwardWorld = _wallOut3[w].normalized;
+            return true;
+        }
+
         /// <summary>Is her cabin lit right now, as <see cref="BoatLamps"/> last said? Public so a test
         /// reads the state rather than inferring it back out of which quads happen to be enabled.</summary>
         public bool Lit => _lit;
+        internal float DrawnIntensity => _mpb != null ? _mpb.GetFloat(IdIntensity) : 0f;
 
         /// <summary>The renderer the panes are drawn by — null before the first build. Public so a
         /// fixture can measure what actually draws rather than what was asked for.</summary>
@@ -366,6 +386,7 @@ namespace HiddenHarbours.Art
         {
             _verts = new Vector3[n * 4];
             _paneSizes = new Vector2[n * 4];
+            _paneDepths = new Vector2[n * 4];
             Transform root = BoatLamps.BoatRootOf(transform);
             _breathSeed = StableSeed(root != null ? root.name : name);
             var uvs = new Vector2[n * 4];
@@ -387,6 +408,7 @@ namespace HiddenHarbours.Art
             _mesh.uv = uvs;
             _mesh.SetUVs(1, _paneSizes);
             _mesh.SetUVs(2, WindowIds(n, _breathSeed));
+            _mesh.SetUVs(3, _paneDepths);
             _mesh.triangles = tris;
         }
 
@@ -545,7 +567,7 @@ namespace HiddenHarbours.Art
                 Mathf.Approximately(parent.z, 0f) ? 1f : 1f / parent.z);
 
             int v = 0;
-            for (int w = 0; w < 4; w++) { _wallOut[w] = Vector2.zero; _wallAt[w] = Vector3.zero; _wallFoot[w] = Vector3.zero; _wallHits[w] = 0; }
+            for (int w = 0; w < 4; w++) { _wallOut[w] = Vector2.zero; _wallOut3[w] = Vector3.zero; _wallAt[w] = Vector3.zero; _wallFoot[w] = Vector3.zero; _wallHits[w] = 0; }
 
             // How far under the glass the pool starts, in pane half-heights: one down to the sill,
             // then the look's own drop below it (data, BoatLampLook).
@@ -573,9 +595,14 @@ namespace HiddenHarbours.Art
                     _verts[v + 3] = new Vector3(a3.x, a3.y, 0f);
                     var size = new Vector2(((Vector2)(a1 - a0)).magnitude, ((Vector2)(a3 - a0)).magnitude) * ppm;
                     _paneSizes[v + 0] = _paneSizes[v + 1] = _paneSizes[v + 2] = _paneSizes[v + 3] = size;
+                    _paneDepths[v + 0] = new Vector2(a0.z, 1f);
+                    _paneDepths[v + 1] = new Vector2(a1.z, 1f);
+                    _paneDepths[v + 2] = new Vector2(a2.z, 1f);
+                    _paneDepths[v + 3] = new Vector2(a3.z, 1f);
 
                     int w = (int)p.Wall;
                     _wallOut[w] += new Vector2(nOut.x, nOut.y);
+                    _wallOut3[w] += nOut;
                     _wallAt[w] += c;
                     _wallFoot[w] += _posed.TransformPoint(p.CentreMetres - p.HalfUpMetres * footDrop);
                     _wallHits[w]++;
@@ -600,6 +627,7 @@ namespace HiddenHarbours.Art
             // allocates, and using the pair invites somebody to read it back in this same loop.
             _mesh.SetVertices(_verts);
             _mesh.SetUVs(1, _paneSizes);
+            _mesh.SetUVs(3, _paneDepths);
             _mesh.bounds = PaneBounds(_verts, v);   // see PaneBounds: SetVertices leaves them at zero
 
             if (_paneRenderer != null)
@@ -635,6 +663,7 @@ namespace HiddenHarbours.Art
             _mpb.SetVector(IdPaneFrame, new Vector4(p.FramePixels, p.MullionPixels, p.MullionMinPixels, 0f));
             _mpb.SetVector(IdPaneLook2, new Vector4(p.AcrossFalloff, p.Unevenness, p.TintVariation, 0f));
             _mpb.SetColor(IdPaneTint, p.TintAlt);
+            _mpb.SetFloat(IdPaneHiddenBehind, BoatLampLook.Current.PaneHiddenBehindMetres);
             _mpb.SetFloat(IdGlassCore, 0f);
             _mpb.SetFloat(IdCoreRadius, 0f);
             _mpb.SetFloat(IdStreakMode, 0f);

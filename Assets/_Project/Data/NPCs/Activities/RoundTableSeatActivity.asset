@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51c39b89e6674bd4a3db1d5c32fe71c9, type: 3}
+  m_Name: RoundTableSeatActivity
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcSeatedActivityDef
+  Id: npc_activity.sit_round_table
+  PoseState: sitIdle
+  PoseScrub01: 0
+  SeatLiftPx: 1
+  Rotation:
+    TurnSeconds: 8
+    SipState: sitDrink
+    SipEveryTurns: 3
+    Clips:
+    - StateKey: ""
+      Weight: 4
+      HeldProp: {fileID: 0}
+      BeatLocked: 0
+    - StateKey: drinkSeated
+      Weight: 2
+      HeldProp: {fileID: 0}
+      BeatLocked: 0
+    - StateKey: toast
+      Weight: 1
+      HeldProp: {fileID: 0}
+      BeatLocked: 0
+    - StateKey: talkSeated
+      Weight: 2
+      HeldProp: {fileID: 0}
+      BeatLocked: 0
+    - StateKey: listenNodSeated
+      Weight: 2
+      HeldProp: {fileID: 0}
+      BeatLocked: 0
+    - StateKey: laughSeated
+      Weight: 1
+      HeldProp: {fileID: 0}
+      BeatLocked: 0
+    - StateKey: cardsSeated
+      Weight: 1
+      HeldProp: {fileID: 0}
+      BeatLocked: 0
+    - StateKey: footTap
+      Weight: 2
+      HeldProp: {fileID: 0}
+      BeatLocked: 1
+    - StateKey: clapAlongSeated
+      Weight: 1
+      HeldProp: {fileID: 0}
+      BeatLocked: 1
+    - StateKey: sitDrink
+      Weight: 0
+      HeldProp: {fileID: 0}
+      BeatLocked: 0
+    - StateKey: sitTalk
+      Weight: 1.25
+      HeldProp: {fileID: 0}
+      BeatLocked: 0
+    - StateKey: sitClap
+      Weight: 1
+      HeldProp: {fileID: 0}
+      BeatLocked: 1
+    - StateKey: sitTapFoot
+      Weight: 1
+      HeldProp: {fileID: 0}
+      BeatLocked: 1
+    Band: {fileID: 11400000, guid: e4b73d48fffa44b0b8edaae91d26d08b, type: 2}
+  SitDownState: sitDown
+  StandUpState: standUp
+  DrinkRestState: drinkSeated
+  DrinkSortRungs: 3
+  Table: 1
+  SetDownAt: {x: 0.2, y: 0.24}
+  TableRiseMetres: -0.0708

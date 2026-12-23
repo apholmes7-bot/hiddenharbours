@@ -39,7 +39,7 @@ namespace HiddenHarbours.Art
     /// </summary>
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-105)]   // after the hull poses herself (-110), before SceneLight's own LateUpdate
-    public sealed class BoatLamps : MonoBehaviour, IVesselWayListener, ICabinLights
+    public sealed class BoatLamps : MonoBehaviour, IVesselWayListener, ICabinLights, HullMeshReflection.ILightSource
     {
         [Tooltip("How much brighter the CABIN glow burns while somebody is actually below on this " +
                  "hull, over the preset it shows when the room is merely lit (1 = no change). The " +
@@ -57,6 +57,7 @@ namespace HiddenHarbours.Art
         private Transform _posed;
         private HullLamp[] _lamps;
         private SceneLight[] _lights;
+        private float[] _baseIntensity;
         private BoatWindowGlow _windows;
         private bool _subscribed;
         private bool _cabinOccupied;
@@ -105,6 +106,43 @@ namespace HiddenHarbours.Art
         /// <summary>The built lights, in the same order as <see cref="Lamps"/>. Null before the first
         /// build; a slot is null for a lamp whose light could not be made.</summary>
         public SceneLight[] Lights => _lights;
+
+        void HullMeshReflection.ILightSource.CollectLights(HullMeshReflection.Emission batch,
+            IsoFacetHullRenderer hull, Matrix4x4 pose, Matrix4x4 project, float luma)
+        {
+            if (!isActiveAndEnabled) return;
+            bool cycle = luma >= BoatLampGlowSystem.CycleActiveLuminance;
+            var windows = Windows;
+            if (windows && windows.Lit && windows.PaneRenderer && windows.PaneRenderer.enabled &&
+                windows.Spills != null && windows.Spills.Length > 0 && windows.Spills[0])
+            {
+                float gain = windows.DrawnIntensity * windows.Spills[0].NightGateNow(luma, cycle);
+                if (gain > 0)
+                {
+                    Color colour = BoatLampPresets.For(HullLampKind.CabinGlow).Color.linear * gain;
+                    foreach (HullPane pane in windows.Panes)
+                    {
+                        if (!pane.IsUsable || !BoatWindowGlow.FacesCamera(pose.MultiplyVector(pane.Outward))) continue;
+                        var centre = pose.MultiplyPoint3x4(pane.CentreMetres);
+                        float foot = (centre.y + project.MultiplyPoint3x4(pane.CentreMetres).y) * .5f;
+                        float span = Mathf.Abs(pose.MultiplyVector(pane.Corner(1,0) - pane.Corner(-1,0)).x);
+                        batch.Streak(centre, Mathf.Min(foot, hull.PosedMesh.position.y), span, colour);
+                    }
+                }
+            }
+            if (Lights == null) return;
+            for (int i = 0; i < Lights.Length; i++)
+            {
+                var light = Lights[i];
+                if (!light || !light.isActiveAndEnabled) continue;
+                float gain = light.Intensity * light.NightGateNow(luma, cycle);
+                if (gain <= 0) continue;
+                var p = project.MultiplyPoint3x4(hull.LampLens(i));
+                float r = Mathf.Max(light.CoreRadiusMetres, BoatLampGlowLook.Current.LensRadiusMetres);
+                Vector3 x = Vector3.right * r, y = Vector3.up * r;
+                batch.Quad(p-x-y, p+x-y, p+x+y, p-x+y, light.Color.linear * gain, true);
+            }
+        }
 
         /// <summary>Is somebody below on this hull right now (what drives the cabin-glow boost)? Public
         /// so a test can read the state the bus put the lamps in without a second source of truth.</summary>
@@ -161,6 +199,9 @@ namespace HiddenHarbours.Art
         /// in <see cref="Build"/>.
         /// </summary>
         public bool HasWindows => _hull != null && _hull.Panes.Length > 0;
+
+        /// <summary>Her lit windows (null when she has none): the glow throws their light onto her side deck.</summary>
+        public BoatWindowGlow Windows => _windows != null || !HasWindows ? _windows : (_windows = GetComponent<BoatWindowGlow>());
 
         /// <summary>This hull's own trim on her cabin glow, from her lamp table; 1 when she declares
         /// no cabin row at all (a hull whose windows are lit by data her lamp table never mentioned
@@ -237,13 +278,29 @@ namespace HiddenHarbours.Art
             ApplyEnabled();
         }
 
+        private static readonly System.Collections.Generic.List<BoatLamps> s_Live = new System.Collections.Generic.List<BoatLamps>();
+
+        /// <summary>Every enabled hull's lamps: what <see cref="BoatLampGlowSystem"/> reads each frame.</summary>
+        public static System.Collections.Generic.IReadOnlyList<BoatLamps> Live => s_Live;
+
+        /// <summary>The hull renderer these lamps hang off (null until resolved).</summary>
+        public IsoFacetHullRenderer Hull => _hull;
+
+        /// <summary>Her posed mesh: the frame every lens is pushed through (null until resolved).</summary>
+        public Transform Posed => _posed;
+
+        /// <summary>Her searchlight, when she mounts one (null otherwise, or before the first pose).</summary>
+        public BoatSpotlight Beam => _beam;
+
         private void OnEnable()
         {
+            if (!s_Live.Contains(this)) s_Live.Add(this);
             // A hop or a hull swap may have replaced the renderer under us, so nothing is cached
             // across an enable — the same reason HullLocalAnchor clears its own resolution here.
             _hull = null;
             _posed = null;
             _windows = null;
+            _beam = null;
             Subscribe();
             Rebuild();
             RefreshWay();
@@ -251,13 +308,22 @@ namespace HiddenHarbours.Art
 
         private void OnDisable()
         {
+            s_Live.Remove(this);
             Unsubscribe();
             ApplyEnabled();
         }
 
-        private void LateUpdate()
+        private void LateUpdate() => PoseNow();
+
+        /// <summary>
+        /// Put every glow on its fitting's lens for the pose she is drawn in now, and the SEARCHLIGHT's
+        /// beam on its fitting's lens too. Runs each LateUpdate after the hull poses (-110) and before
+        /// the light quads pose (0); public so a fixture can pose a hull it has just turned. No allocation.
+        /// </summary>
+        public void PoseNow()
         {
             if (!Resolve()) return;
+            PoseBeam();
             if (_lights == null) return;
 
             for (int i = 0; i < _lights.Length; i++)
@@ -270,10 +336,78 @@ namespace HiddenHarbours.Art
                 // displaced-water depth bias and the ADR 0033 shear compensation, which are answers
                 // to a z-buffer question and mean nothing to a light. SceneLight re-pins the quad to
                 // the camera anyway; this only keeps the node itself somewhere sane to inspect.
-                Vector3 p = _posed.TransformPoint(_lamps[i].RigLocalMetres);
+                Vector3 p = _posed.TransformPoint(_hull.LampLens(i));
                 p.z = transform.position.z;
                 light.transform.position = p;
+
+                // A flush sidelight is shown only to its own side: once her side turns from the camera the
+                // hull stands between, so its glow goes (its quad has no depth to hide it by).
+                Vector3 n = _hull.LampNormal(i);
+                if (n.sqrMagnitude > 1e-8f && _baseIntensity != null && i < _baseIntensity.Length)
+                    light.Intensity = _baseIntensity[i] * BoatLampGlowLook.Current.SideShown(CameraFacing(n));
             }
+        }
+
+        /// <summary>How much of lamp <paramref name="i"/> is shown from the camera's side: 1 for an all-round lamp, a
+        /// flush sidelight's share as its side turns away (0 once the hull stands between). Its glow on her follows it.</summary>
+        public float ShownShare(int i)
+        {
+            if (_lights == null || i < 0 || i >= _lights.Length || _lights[i] == null) return 1f;
+            if (_baseIntensity == null || i >= _baseIntensity.Length || _baseIntensity[i] <= 0f) return 1f;
+            return Mathf.Clamp01(_lights[i].Intensity / _baseIntensity[i]);
+        }
+
+        /// <summary>
+        /// Whether her work light of this kind burns now. The DECK LIGHT is on while she is worked: under way,
+        /// or lying moored with someone on her deck. The darkness rule is the glow's, as for every lamp; the
+        /// master switch and a derelict's dead power put it out like the rest.
+        /// </summary>
+        public bool WorkLightOn(BoatLampFittingSet.WorkLightKind kind)
+        {
+            if (!_lampsOn || !isActiveAndEnabled || _way == VesselWay.Derelict) return false;
+            // The deck light, the pole flood and the dory's lantern burn by the same rule: while she is worked.
+            bool worked = _way == VesselWay.UnderWay || (_hull != null && _hull.DeckOccupied);
+            return worked;
+        }
+
+        /// <summary>The share of a rig-space normal that faces the camera through the posed frame (positive
+        /// toward it). Read against her own deck's up, which always faces the camera, so the frame's mirror and
+        /// the depth sign cannot invert it.</summary>
+        public float CameraFacing(Vector3 rigNormal)
+        {
+            if (_posed == null) return 1f;
+            Vector3 d = _posed.TransformVector(rigNormal);
+            Vector3 up = _posed.TransformVector(Vector3.forward);
+            float len = d.magnitude;
+            if (len < 1e-8f || Mathf.Abs(up.z) < 1e-8f) return 1f;
+            return d.z / len * Mathf.Sign(up.z);
+        }
+
+        /// <summary>
+        /// The searchlight's lens, through the same posed frame as every glow: the beam starts at its
+        /// fitting (the lamp's full rig point, height and all), not at that point's shadow on the boat's
+        /// flat plane. The beam lives on the ROOT, so it is found there (cached; re-found after a re-skin).
+        /// </summary>
+        private void PoseBeam()
+        {
+            if (_beam == null)
+            {
+                if (!DeclaresSearchlight()) return;   // a hull with no searchlight fitting mounts no beam
+                Transform root = BoatRootOf(transform);
+                _beam = root != null ? root.GetComponent<BoatSpotlight>() : null;
+                if (_beam == null) return;
+            }
+            if (!_beam.HullMounted) return;
+            _beam.PoseLensAt(_posed.TransformPoint(_beam.HullMountRigMetres));
+        }
+
+        private BoatSpotlight _beam;
+
+        private bool DeclaresSearchlight()
+        {
+            if (_lamps == null) return false;
+            for (int i = 0; i < _lamps.Length; i++) if (_lamps[i].Kind == HullLampKind.Spotlight) return true;
+            return false;
         }
 
         // -------------------------------------------------------------------------------------------
@@ -320,6 +454,7 @@ namespace HiddenHarbours.Art
             if (_lamps == null || _lamps.Length == 0) { _lights = null; return; }
 
             _lights = new SceneLight[_lamps.Length];
+            _baseIntensity = new float[_lamps.Length];
             for (int i = 0; i < _lamps.Length; i++)
             {
                 HullLamp lamp = _lamps[i];
@@ -366,6 +501,7 @@ namespace HiddenHarbours.Art
                 // read a little steeper than truth. Stated, not hidden; the def carries no waterline.
                 light.LampHeightMeters = Mathf.Max(0f, lamp.RigLocalMetres.z);
                 _lights[i] = light;
+                _baseIntensity[i] = light.Intensity;
             }
 
             ApplyCabinBoost();

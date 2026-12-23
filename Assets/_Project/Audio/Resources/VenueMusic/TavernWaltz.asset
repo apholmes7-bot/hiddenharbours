@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b92675c5aac406d8e705cc2250190aa, type: 3}
+  m_Name: TavernWaltz
+  m_EditorClassIdentifier: HiddenHarbours.Audio::HiddenHarbours.Audio.VenueMusicDef
+  Id: music.tavern_waltz
+  VenueId: tavern.st_peters
+  Loop: {fileID: 8300000, guid: 243d0fab80b3491da21bbf3cca82805e, type: 3}
+  PlaysOnlyInHours: 1
+  PlaysFromHour: 21.5
+  PlaysUntilHour: 23
+  Bpm: 66
+  BeatsPerBar: 3
+  LoopBeats: 48
+  Volume: 0.8
+  InsideTrimDb: 0
+  OutsideGain: 0.45
+  OutsideFullMetres: 7
+  AudibleRadiusMetres: 26
+  OutsideCutoffHz: 900
+  InsideCutoffHz: 22000
+  InsideBlendSeconds: 0.6
+  OutsidePanWidth: 0.6
+  PanNearMetres: 4
+  TalkDuckDb: -6
+  TalkDuckAttackSeconds: 0.3
+  TalkDuckReleaseSeconds: 1
+  FadeInSeconds: 4
+  FadeOutSeconds: 5
+  SongBusYield: 1

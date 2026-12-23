@@ -146,6 +146,28 @@ namespace HiddenHarbours.Tests.PlayMode
             }
         }
 
+        [UnityTest]
+        public IEnumerator MadeFast_DrawsToTheRisingHullWithoutChangingReach()
+        {
+            var boat = NewBoat(Vector3.right);
+            var visual = NewGo(BoatHullSkinner.VisualChildName, boat.tf.position).transform;
+            visual.SetParent(boat.tf);
+            yield return null;
+            var bollard = new Bollard(Vector2.zero, DeckElevation);
+            var cleat = new FloatingCleat(boat.tf, _sea, CleatFreeboard);
+            Assert.True(boat.mooring.MakeFast(cleat, bollard, 4f));
+            float reach = boat.mooring.HorizontalReachMetres;
+            var rope = boat.tf.Find("MooringRope").GetComponent<LineRenderer>();
+            foreach (float rise in new[] { LowWater, HighWater })
+            {
+                visual.localPosition = Vector3.up * rise;
+                yield return new WaitForFixedUpdate();
+                Assert.AreEqual(reach, boat.mooring.HorizontalReachMetres);
+                Assert.AreEqual(bollard.WorldPosition.y, rope.GetPosition(0).y, 0.001f);
+                Assert.AreEqual(cleat.WorldPosition.y + rise, rope.GetPosition(rope.positionCount - 1).y, 0.001f);
+            }
+        }
+
         // ============ 1. a made-fast line HOLDS her ============
 
         [UnityTest]

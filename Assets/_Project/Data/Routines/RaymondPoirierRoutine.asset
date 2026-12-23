@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e462da886a40bdc4b939f20562ce84c3, type: 3}
+  m_Name: RaymondPoirierRoutine
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.RoutineDef
+  Id: routine.raymond_poirier
+  RegionId: region.st_peters
+  Npc: {fileID: 11400000, guid: 6d49bfc650414c5c8358a8bd99608cb5, type: 2}
+  Entries:
+  - StartHour: 5.5
+    StationId: station.st_peters.farmhouse_dooryard_c
+    Activity: 1
+    Why: out at first light to see to the hens
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 9
+    StationId: station.st_peters.harbour_dooryard_a
+    Activity: 1
+    Why: across the village to lend Paul a hand at the harbour gable
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 12
+    StationId: station.st_peters.home_farmhouse_b
+    Activity: 0
+    Why: home up the hill for his dinner
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 13
+    StationId: station.st_peters.farmhouse_dooryard_c
+    Activity: 1
+    Why: an hour and a half about the farmhouse yard after his dinner
+    Uninterruptible: 0
+    RegionId:
+    CrossingCarrierId:
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 14.5
+    StationId: station.st_peters.flats_dig_b
+    Activity: 1
+    Why: down to the flats with the farmhouse bucket to dig beside Junior on the afternoon
+      tide
+    Uninterruptible: 0
+    RegionId:
+    CrossingCarrierId:
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: d682f2fd62784143b3fd08735f94db80, type: 2}
+    ArriveByStartHour: 0
+  - StartHour: 17
+    StationId: station.st_peters.home_farmhouse_b
+    Activity: 0
+    Why: home up the hill with his bucket of clams, for supper at the farmhouse with
+      Gisele and Eileen
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 19.5
+    StationId: station.st_peters.farmhouse_dooryard_c
+    Activity: 0
+    Why: out on the step with Gisele in the evening
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  - StartHour: 21.25
+    StationId: station.st_peters.home_farmhouse_b
+    Activity: 0
+    Why: in for the night
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 0}
+    ArriveByStartHour: 0
+  WalkSpeedMetresPerSecond: 1.15
+  ScheduleJitterMinutes: 6
+  CatchUpSpeedMultiplier: 1.6
+  WeeklyDays: []
+  Crossings: []
+  Passages: []

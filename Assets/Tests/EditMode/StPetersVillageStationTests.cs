@@ -47,20 +47,23 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(rows.Count, Is.EqualTo(7));
             string[] ids = { StPetersRoutines.StationStoreCounter, StPetersRoutines.StationStoreCustomerA,
                 StPetersRoutines.StationStoreCustomerB, StPetersRoutines.StationStoreCustomerC };
-            Vector2[] positions = { new Vector2(2.032163f,27.905405f), new Vector2(.9467809f,24.967386f),
-                new Vector2(1.8450282f,24.911245f), new Vector2(2.7432756f,24.855104f) };
+            // 2026-12-19: the storekeeper at the store's own counter under the awning, at the foot of its porch, and
+            // her three customers in a row in the lane in front of her.
+            Vector2[] positions = { new Vector2(3.2f,30.4f), new Vector2(2.3f,29.3f),
+                new Vector2(3.2f,29.3f), new Vector2(4.1f,29.3f) };
             for (int i = 0; i < ids.Length; i++)
             {
                 Assert.That(rows[ids[i]].Street, Is.True);
                 Assert.That(rows[ids[i]].Fallback, Is.False);
-                Assert.That(rows[ids[i]].Position, Is.EqualTo(positions[i]));
-                Assert.That(rows[ids[i]].Candidate, Is.EqualTo(positions[i]));
+                Assert.That(Vector2.Distance(rows[ids[i]].Position, positions[i]), Is.LessThan(1e-4f), ids[i]);
+                Assert.That(rows[ids[i]].Candidate, Is.EqualTo(rows[ids[i]].Position));
             }
             Assert.That(rows[StPetersRoutines.LaneSchool].Position, Is.EqualTo(new Vector2(-11.4f,29.985f)));
             Assert.That(rows[StPetersRoutines.StationSageDooryard].Position, Is.EqualTo(new Vector2(-21.5f,35.38f)));
             Assert.That(rows[StPetersRoutines.LaneSchool].Fallback, Is.True);
             Assert.That(rows[StPetersRoutines.StationSageDooryard].Fallback, Is.True);
-            Assert.That(rows["GeneralStoreCounter"].Position, Is.EqualTo(new Vector2(1.9385955f,26.408325f)));
+            Assert.That(Vector2.Distance(rows["GeneralStoreCounter"].Position, new Vector2(3.8f,31.15f)), Is.LessThan(1e-4f),
+                        "the store's trade stands at its own counter under the awning");
         }
 
         [Test]

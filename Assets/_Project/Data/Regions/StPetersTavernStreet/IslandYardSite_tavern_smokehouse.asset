@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba82c5332f63c3744a35510a10f58c21, type: 3}
+  m_Name: IslandYardSite_tavern_smokehouse
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.IslandYardSiteDef
+  Id: yardsite.st_peters_tavern_smokehouse
+  RegionId: region.st_peters
+  SceneName: smokehouse
+  Prefab: {fileID: 8097348274095955187, guid: 23db5ade477e2804f9ae7e66f9292e38, type: 3}
+  Position: {x: -15.6, y: -3.2}
+  Why: 'Stage 3: a smokehouse on the meadow south of the road, east of the upturned
+    dory, its back to the road and its door to the south, kept clear. Solid, no way
+    in. Its roof stays below the road, so nobody on the road walks behind it.'

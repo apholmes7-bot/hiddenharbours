@@ -18,7 +18,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
     /// TREE RIG PASS 6, THE INTAKE CONTRACT (no sheet is baked yet). Holds the ten species Defs to the rig's own
     /// gameplay sidecars, the C# season function to the rig's own answers, the sheet names to the sun-caster
     /// <c>tree</c> class (no ground pool, the trunk-foot shade), the texture memory to the kit's budget, and the
-    /// tree set to 25 tones apart from the master palette. Needs no V8 host and no graphics device.
+    /// tree set to 27 tones apart from the master palette. Needs no V8 host and no graphics device.
     ///
     /// <para>The Defs and the golden file are written by <c>tools/tree-pass-6/defs.mjs</c>; after any rig or
     /// sidecar change run it, then these tests.</para>
@@ -29,7 +29,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         const string BudgetPath = TreeKit6Catalog.KitFolder + "checks/out/budget.txt";
         const string MasterPalettePath = "Assets/_Project/Art/Palette/HiddenHarbours-Master.gpl";
         const string SunCasterRulesPath = "Assets/_Project/Resources/SunCasterRules.asset";
-        const int SpeciesCount = 10;
+        const int SpeciesCount = 11;   // the ten of pass 4 and the old dooryard apple, pass 6's own
         const double MiB = 1024.0 * 1024.0;
         static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
@@ -65,7 +65,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         public void TenSpecies_OneDefEach_IdIsTreeAndTheSnakeCaseKey()
         {
             string[] keys = SidecarKeys();
-            Assert.That(keys.Length, Is.EqualTo(SpeciesCount), "pass 6 draws all ten of pass 4's species");
+            Assert.That(keys.Length, Is.EqualTo(SpeciesCount), "pass 6 draws all ten of pass 4's species and the apple");
             CollectionAssert.AreEquivalent(keys, Defs.Select(d => d.SpeciesKey));
             foreach (TreeSpeciesDef d in Defs)
             {
@@ -94,6 +94,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 Assert.That(d.Variants, Is.EqualTo((int)Num(sp, "variants")), who);
                 CollectionAssert.AreEqual(Arr(j, "SHAPES").Cast<string>(), d.Shapes, who + " shapes");
                 CollectionAssert.AreEqual(Obj(Obj(j, "RAMPS"), "by_state").Keys, d.RampRows, who + " ramp rows");
+                CollectionAssert.AreEqual(Arr(Obj(j, "RAMPS"), "materials").Cast<string>(), d.RampColumns, who + " ramp columns");
                 Assert.That(d.PeakVariants, Is.EqualTo((int)Num(Obj(j, "RAMPS"), "peak_variants")), who);
                 Assert.That(Str(Obj(j, "RAMPS"), "peak_pick"),
                     Does.Contain(d.PeakPickMultiplier.ToString(Inv)), who + ": the pick's multiplier is the rig's");
@@ -254,7 +255,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
-        public void TheBake_Writes510Sheets_AndEveryOneFallsUnderTheTreeCasterClass()
+        public void TheBake_Writes591Sheets_AndEveryOneFallsUnderTheTreeCasterClass()
         {
             var rules = AssetDatabase.LoadAssetAtPath<SunCasterRules>(SunCasterRulesPath);
             Assert.That(rules, Is.Not.Null, SunCasterRulesPath);
@@ -262,14 +263,14 @@ namespace HiddenHarbours.Tests.Art.EditMode
             int perShape = TreeKit6Catalog.Channels.Length * TreeKit6Catalog.StageKeys.Length;
             int expected = Defs.Sum(d => d.Shapes.Length * perShape + 1);
             Assert.That(stems.Length, Is.EqualTo(expected));
-            Assert.That(stems.Length, Is.EqualTo(510), "the kit's own count: 500 sheets and ten ramp tables");
+            Assert.That(stems.Length, Is.EqualTo(591), "the kit's own count: 580 sheets and eleven ramp tables");
             CollectionAssert.AllItemsAreUnique(stems);
 
             SunCasterClassRule tree = rules.Classes.Single(c => c.Id == TreeKit6Catalog.SunCasterClassId);
             Assert.That(tree.CastsGroundContact, Is.False, "trees throw no circular pool at the trunk");
             Assert.That(tree.CastsTrunkFoot, Is.True, "the narrow trunk-foot shade meets the ground");
             CollectionAssert.AreEquivalent(Defs.Select(d => d.SpeciesKey + "*"), tree.Names,
-                "the tree class names exactly the ten species");
+                "the tree class names exactly the pass 6 species");
             foreach (string stem in stems.Where(s => !s.EndsWith(TreeKit6Catalog.RampsSuffix, StringComparison.Ordinal)))
             {
                 string sprite = stem + "_0";
@@ -283,11 +284,13 @@ namespace HiddenHarbours.Tests.Art.EditMode
         public void TextureMemory_IsTheKitsBudget()
         {
             string budget = ReadRepo(BudgetPath);
-            Match mature = Regex.Match(budget, @"10 species, mature: pass 4 ([0-9.]+) MB\s+->\s+pass 6 ([0-9.]+) MB \(lean ([0-9.]+) MB\)");
+            // "11 species, mature: pass 4 132.87 MB (10 species)  ->  pass 6 ...": pass 4 has no apple
+            Match mature = Regex.Match(budget, @"(\d+) species, mature: pass 4 ([0-9.]+) MB(?: \(\d+ species\))?\s+->\s+pass 6 ([0-9.]+) MB \(lean ([0-9.]+) MB\)");
             Match all = Regex.Match(budget, @"ALL FOUR STAGES[^:]*: pass 6 ([0-9.]+) MB \(lean ([0-9.]+) MB\)");
             Assert.That(mature.Success && all.Success, Is.True, BudgetPath + " changed its wording");
+            Assert.That(int.Parse(mature.Groups[1].Value, Inv), Is.EqualTo(Defs.Length), "the budget counts every species");
             double Mb(Group g) => double.Parse(g.Value, Inv);
-            // The kit prints two places, and its mature line leaves out the ten ramp tables (about 4.6 KB in all).
+            // The kit prints two places, and its mature line leaves out the ramp tables (about 5.4 KB in all).
             const double printed = 0.01;
 
             var matureOnly = new[] { "mature" };
@@ -295,11 +298,11 @@ namespace HiddenHarbours.Tests.Art.EditMode
             double mLean = Defs.Sum(d => TreeKit6Catalog.TextureBytes(d, matureOnly, lean: true)) / MiB;
             double a = Defs.Sum(d => TreeKit6Catalog.TextureBytes(d)) / MiB;
             double aLean = Defs.Sum(d => TreeKit6Catalog.TextureBytes(d, lean: true)) / MiB;
-            Assert.That(m, Is.EqualTo(Mb(mature.Groups[2])).Within(printed), "mature, all channels");
-            Assert.That(mLean, Is.EqualTo(Mb(mature.Groups[3])).Within(printed), "mature, lean");
+            Assert.That(m, Is.EqualTo(Mb(mature.Groups[3])).Within(printed), "mature, all channels");
+            Assert.That(mLean, Is.EqualTo(Mb(mature.Groups[4])).Within(printed), "mature, lean");
             Assert.That(a, Is.EqualTo(Mb(all.Groups[1])).Within(printed), "all four stages");
             Assert.That(aLean, Is.EqualTo(Mb(all.Groups[2])).Within(printed), "all four stages, lean");
-            Assert.That(m, Is.LessThan(Mb(mature.Groups[1])), "pass 6 at the stages the game imports costs less than pass 4");
+            Assert.That(m, Is.LessThan(Mb(mature.Groups[2])), "pass 6 at the stages the game imports costs less than pass 4");
         }
 
         // =====================================================================================
@@ -323,7 +326,7 @@ namespace HiddenHarbours.Tests.Art.EditMode
         }
 
         [Test]
-        public void TreeSet_IsTheRigs25Tones_ApartFromTheMaster_AndCoversEveryRamp()
+        public void TreeSet_IsTheRigs27Tones_ApartFromTheMaster_AndCoversEveryRamp()
         {
             var set = ReadGpl(TreeKit6Catalog.TreeSetPalettePath);
             var master = new HashSet<string>(ReadGpl(MasterPalettePath).Values, StringComparer.Ordinal);

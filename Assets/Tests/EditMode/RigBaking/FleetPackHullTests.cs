@@ -345,10 +345,10 @@ namespace HiddenHarbours.Tests.RigBaking
         /// <summary>
         /// <b>The zodiac's ramp table fits the shader, and it fits because it is HERS.</b>
         ///
-        /// <para>She declares eighteen materials and <c>_RampMeta</c> is a <c>float4[16]</c>, so her
+        /// <para>She declares twenty materials and <c>_RampMeta</c> is a <c>float4[16]</c>, so her
         /// first bake produced a def and then failed <see cref="HullMeshDef.IsUsable"/>. The bake
-        /// hands the extractor the materials her hull faces actually reference — fourteen, the same
-        /// fourteen on both builds. This pins both halves: that the table fits, and that it still
+        /// hands the extractor the materials her hull faces actually reference — sixteen, the same
+        /// sixteen on both builds (her two sidelight lenses, 2026-12-18, took the table to its cap). This pins both halves: that the table fits, and that it still
         /// starts with <c>hull</c>, which is what the face packer resolves an unknown material to.
         /// </para>
         /// </summary>
@@ -375,8 +375,8 @@ namespace HiddenHarbours.Tests.RigBaking
 
                 Assert.AreEqual(data.Materials.Count, def.Ramps.Length,
                     $"{b.Key}: the committed ramp count disagrees with a fresh extraction.");
-                Assert.AreEqual(14, data.Materials.Count,
-                    $"{b.Key}: her hull faces reference fourteen of her eighteen DECLARED materials " +
+                Assert.AreEqual(16, data.Materials.Count,
+                    $"{b.Key}: her hull faces reference sixteen of her twenty DECLARED materials " +
                     "(the four nobody names are tubed, blulit, amb and amblit — the last two are the " +
                     "lit nav-light variants her beacon renderer uses, not her hull). A different " +
                     "number means her palette moved: re-measure which materials her faces name " +

@@ -498,6 +498,26 @@ namespace HiddenHarbours.Tools.RigBaking
                 new[] { "Assets/_Project/Data/Boats/Visuals/CanoeIso.asset" }, new[] { "visual.canoe_iso" },
                 false, "Canoe", extraction: new RigHullExtraction { HullScope = "byId('canoe')" }),
 
+            // ---- new hulls, bake 3: the fishing and service hulls. Each is one hull per rig, scoped to
+            // her own id, with her deckhouse door and rooms from her walk. Flotation is her row in the
+            // flotation table (docs/design/fleet-flotation.md §10).
+            new FleetHull("purseSeiner", "docs/art/rigs/purseSeinerIsoRig.js", "PurseSeinerIso",
+                "Assets/_Project/Data/Boats/HullMeshes/PurseSeinerIsoHullMesh.asset", "hullmesh.purse_seiner_iso",
+                new[] { "Assets/_Project/Data/Boats/Visuals/PurseSeinerIso.asset" }, new[] { "visual.purse_seiner_iso" },
+                false, "Purse seiner", extraction: new RigHullExtraction { HullScope = "byId('purse_seiner')" }),
+            new FleetHull("coastGuardLifeboat", "docs/art/rigs/lifeboatIsoRig.js", "LifeboatIso",
+                "Assets/_Project/Data/Boats/HullMeshes/CoastGuardLifeboatIsoHullMesh.asset", "hullmesh.coast_guard_lifeboat_iso",
+                new[] { "Assets/_Project/Data/Boats/Visuals/CoastGuardLifeboatIso.asset" }, new[] { "visual.coast_guard_lifeboat_iso" },
+                false, "Rescue lifeboat", extraction: new RigHullExtraction { HullScope = "byId('coast_guard_lifeboat')" }),
+            new FleetHull("scallopDragger", "docs/art/rigs/scallopDraggerIsoRig.js", "ScallopDraggerIso",
+                "Assets/_Project/Data/Boats/HullMeshes/ScallopDraggerIsoHullMesh.asset", "hullmesh.scallop_dragger_iso",
+                new[] { "Assets/_Project/Data/Boats/Visuals/ScallopDraggerIso.asset" }, new[] { "visual.scallop_dragger_iso" },
+                false, "Scallop dragger", extraction: new RigHullExtraction { HullScope = "byId('scallop_dragger')" }),
+            new FleetHull("harbourTug", "docs/art/rigs/harbourTugIsoRig.js", "HarbourTugIso",
+                "Assets/_Project/Data/Boats/HullMeshes/HarbourTugIsoHullMesh.asset", "hullmesh.harbour_tug_iso",
+                new[] { "Assets/_Project/Data/Boats/Visuals/HarbourTugIso.asset" }, new[] { "visual.harbour_tug_iso" },
+                false, "Harbour tug", extraction: new RigHullExtraction { HullScope = "byId('harbour_tug')" }),
+
         };
 
         /// <summary>
@@ -536,25 +556,18 @@ namespace HiddenHarbours.Tools.RigBaking
                 // Each reason names her hull ids and what her bake owes; HullMeshFleetTests pins this
                 // list to exactly the rigs still waiting, so a new entry needs that test edited too.
                 // Bake 1 (2026-12-09) moved the lease scow and the paddle craft (kayak) out; bake 2
-                // moved the oyster skiff out after her rig's lining fix.
+                // moved the oyster skiff out after her rig's lining fix; bake 3 moved the purse seiner,
+                // the rescue lifeboat, the scallop dragger and the harbour tug out.
                 ["docs/art/rigs/musselBoatIsoRig.js"] = Waits +
                     "mussel_boat (#1776): mesh, visual, deck and the wheelhouse room and door.",
                 ["docs/art/rigs/dinghyIsoRig.js"] = Waits +
                     "sailing_dinghy (#1775): mesh, visual, deck, sail polar; flotation on her def.",
                 ["docs/art/rigs/bankSchoonerIsoRig.js"] = Waits +
                     "banks_schooner (#1775), scenery: blocked also on the spars ruling (mesh or strip atlas).",
-                ["docs/art/rigs/lifeboatIsoRig.js"] = Waits +
-                    "coast_guard_lifeboat (#1777): mesh, visual, deck, bridge room.",
-                ["docs/art/rigs/harbourTugIsoRig.js"] = Waits +
-                    "harbour_tug (#1777), service boat not for sale: mesh, visual, deck, rooms.",
                 ["docs/art/rigs/landingCraftIsoRig.js"] = Waits +
                     "island_landing_craft (#1778): mesh, visual, deck, rooms.",
                 ["docs/art/rigs/lobsterCarrierIsoRig.js"] = Waits +
                     "lobster_carrier (#1778): mesh, visual, deck, rooms.",
-                ["docs/art/rigs/purseSeinerIsoRig.js"] = Waits +
-                    "purse_seiner (#1779): mesh, visual, deck, rooms.",
-                ["docs/art/rigs/scallopDraggerIsoRig.js"] = Waits +
-                    "scallop_dragger (#1779): mesh, visual, deck, rooms.",
             };
 
         /// <summary>The shared opening of every batch-1 reason: the art is accepted, the bake has

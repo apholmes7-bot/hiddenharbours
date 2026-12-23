@@ -47,6 +47,7 @@ Shader "HiddenHarbours/LitSprite"
         _AlphaClip ("Alpha clip", Range(0, 1)) = 0.01
 
         [Header(Light response master (0 is off and the sprite draws flat))]
+        [HideInInspector] _PlantKind ("Seasonal plant channels", Float) = 0
         _LightResponse ("Light response", Range(0, 2)) = 1
 
         [Header(Baked channels (bound per renderer by SpriteLightBinder))]
@@ -94,6 +95,7 @@ Shader "HiddenHarbours/LitSprite"
         [Header(Emitter glow (a rig night glow from its own sheet))]
         // OPTIONAL. One byte per texel: the low five bits the glow level and the high three a source that
         // is RESERVED (see SpriteLightResponse.hlsl's EMITTER section). Only the village houses bake one.
+        [NoScaleOffset] _SnowMask ("Snow threshold", 2D) = "black" {}
         [NoScaleOffset] _LightEmit ("Emitter sheet (optional)", 2D) = "black" {}
         // 1 only when a renderer has bound the emitter sheet. At 0 the glow is never computed, so a sprite
         // with no emitter sheet draws exactly as it did before the glow existed.
@@ -112,6 +114,13 @@ Shader "HiddenHarbours/LitSprite"
         // EmitterSourceGains; every other house leaves them at 1 and glows by the dark alone, as before.
         [HideInInspector] _EmitSourceGainLo ("Glow per source 0-3", Vector) = (1, 1, 1, 1)
         [HideInInspector] _EmitSourceGainHi ("Glow per source 4-7", Vector) = (1, 1, 1, 1)
+        // The dusk stagger: each source's own phase (written per renderer by SpriteLightBinding from where the
+        // building stands), so a street's windows light one by one. Off (0) = the one shared ramp. A building
+        // that keeps its own hours (EmitterSourceGains) marks itself and keeps the shared ramp.
+        [HideInInspector] _EmitStaggerLo ("Dusk phase per source 0-3", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _EmitStaggerHi ("Dusk phase per source 4-7", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _EmitStaggerOn ("Dusk stagger on", Float) = 0
+        [HideInInspector] _EmitOwnHours ("Keeps its own hours", Float) = 0
         // The stencil bit a BUILDING marks where it draws, so the lamp pools (a light on the GROUND) skip its
         // walls and roof. 0 = marks nothing, which is every material that does not set it: the default draws
         // exactly as before. The pool material reads the same bit (LampPool.mat).
@@ -137,6 +146,7 @@ Shader "HiddenHarbours/LitSprite"
             #pragma multi_compile_instancing
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Assets/_Project/Art/Shaders/Include/PlantYear.hlsl"
             // The SHARED lit-decor consumer — the sheet declarations, the sun / day-night / boat-lamp
             // globals, the per-material rows and the assembled response. The same file the tree calls.
             #include "Assets/_Project/Art/Shaders/Include/SpriteLitDecor.hlsl"
@@ -172,6 +182,7 @@ Shader "HiddenHarbours/LitSprite"
                 // the SRP Batcher requires ONE UnityPerMaterial layout across a shader's passes: both take
                 // the rows from the same macros, which also keeps this shader and the tree on
                 // ONE property set as the family grows.
+                float _PlantKind;
                 SPRITE_LIT_DECOR_MATERIAL_ROWS
                 // The emitter glow's rows. This shader opts in; the tree does not (see
                 // SpriteLitDecor.hlsl's EMIT section), so its layout is untouched by them.
@@ -196,12 +207,39 @@ Shader "HiddenHarbours/LitSprite"
                 return OUT;
             }
 
+            TEXTURE2D(_SnowMask);
+            SAMPLER(sampler_SnowMask);
+            // _FoliageSnow is declared in PlantYear.hlsl.
+            float4 _SnowShade, _SnowMiddle, _SnowLight, _SnowDusk, _SnowSurfaces;
+
             half4 frag(Varyings IN) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(IN);
                 half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
                 half4 col = tex * IN.color;
                 clip(col.a - _AlphaClip);
+
+                [branch] if (_FoliageSnow > 0)
+                {
+                    // R8 baked by house-snow.cjs. Two relief bits, six cover bits.
+                    uint mask = (uint)round(SAMPLE_TEXTURE2D(_SnowMask, sampler_SnowMask, IN.uv).r * 255);
+                    float threshold = (mask & 63u) / 63.0;
+                    // Zero threshold with a nonzero tag belongs to the yard
+                    // kit. Bury blooms, brown off stems and the hedge underside.
+                    if (mask == 128u && _FoliageSnow >= .25) discard;
+                    if (mask == 64u || mask == 128u)
+                    {
+                        float value = dot(col.rgb, float3(.28,.57,.15));
+                        col.rgb = lerp(col.rgb, value * float3(.86,.76,.65), saturate(4*_FoliageSnow));
+                    }
+                    if (threshold > 0 && threshold <= _FoliageSnow)
+                    {
+                        uint tone = mask >> 6;
+                        float3 snow = tone == 0 ? _SnowLight.rgb : tone == 1 ? _SnowMiddle.rgb : _SnowShade.rgb;
+                        snow *= lerp(_SnowDusk.rgb, float3(1,1,1), saturate(1 + 5 * _SunElevation));
+                        col.rgb = lerp(col.rgb, snow * IN.color.rgb, _SnowSurfaces.x * lerp(.62,1,_FoliageSnow) * (tone == 3 ? 0.46 : 1.0));
+                    }
+                }
 
                 // Skipped entirely unless a renderer bound the light sheet AND the master is up, so an
                 // unbound sprite costs two scalar compares and nothing else.
@@ -232,6 +270,30 @@ Shader "HiddenHarbours/LitSprite"
                 // not foliage at all as they are adopted. That is correct and deliberate: anything the
                 // fisher can walk BEHIND should let her read through it. If a family ever wants out,
                 // the exit is its own material dial, not a second copy of this function.
+                // Legacy shrub and tidal sheets retain their UVs, so the light, tide and
+                // calendar channels continue to address the same cell when the water moves.
+                if (any(_PlantYear.xyz > 0) && _PlantKind > 0)
+                {
+                    bool green = tex.g > max(tex.r,tex.b) * 1.06;
+                    bool bare = _PlantYear.z > 0 || (_PlantYear.x > 0 && _PlantYear.w < .22);
+                    if (_PlantKind == 1)
+                    {
+                        half3 calendar = SAMPLE_TEXTURE2D(_LightRimGate, sampler_LightRimGate, IN.uv).rgb;
+                        if (bare && (green || calendar.g > .1)) discard;
+                        if (green || calendar.g > .1) col.rgb = PlantStraw(col.rgb, calendar.b);
+                        else col.rgb = lerp(col.rgb, half3(.71,.8,.85) * (1.0 + _SnowEdgeGrade.rgb), calendar.b * _FoliageSnow);
+                    }
+                    else if (_PlantKind == 2)
+                        col.rgb = PlantStraw(col.rgb, saturate(tex.g * 4));
+                    else if (_PlantKind == 3)
+                    {
+                        // homeDetails: the ivy has a much warmer green than the blue-green
+                        // shutter paint. Compare unlit linear channels, never the lit result.
+                        bool ivy = tex.g > tex.r*1.63 && tex.g > tex.b*1.4;
+                        bool bloom = tex.r > tex.g*3 && tex.r > tex.b*3;
+                        if (ivy || bloom) col.rgb = PlantStraw(col.rgb, saturate(tex.g * 4));
+                    }
+                }
                 col.rgb = SilhouetteThrough(col.rgb, IN.positionCS.xy);
 
                 return col;
@@ -285,6 +347,7 @@ Shader "HiddenHarbours/LitSprite"
             CBUFFER_START(UnityPerMaterial)
                 float4 _Color;
                 float  _AlphaClip;
+                float _PlantKind;
                 SPRITE_LIT_DECOR_MATERIAL_ROWS
                 SPRITE_LIT_DECOR_EMIT_ROWS
             CBUFFER_END

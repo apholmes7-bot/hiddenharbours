@@ -1,0 +1,62 @@
+{
+  "title": "The Other Cup",
+  "verse": "E",
+  "tempo_quarter": 76,
+  "pulse": 76,
+  "meter": "4/4",
+  "sample_rate": 48000,
+  "bits": 24,
+  "channels": 2,
+  "bars": 16,
+  "bar_start_frames": [
+    0,
+    151579,
+    303158,
+    454737,
+    606316,
+    757895,
+    909474,
+    1061053,
+    1212632,
+    1364211,
+    1515789,
+    1667368,
+    1818947,
+    1970526,
+    2122105,
+    2273684
+  ],
+  "loop_end_exclusive": 2425263,
+  "files": {
+    "evening": {
+      "stems": [
+        "bed",
+        "piano",
+        "guitar"
+      ],
+      "join_step": 0.0034018754959106445,
+      "nearby_step": 0.007811427116394043,
+      "melody_trim_db": 0,
+      "frames": 2425263,
+      "seconds": 50.5263125,
+      "LUFS_I": -22.65,
+      "peak_dBFS": -6.248,
+      "true_peak_dBTP": -6.25
+    },
+    "night": {
+      "stems": [
+        "bed",
+        "piano"
+      ],
+      "join_step": 0.0034012794494628906,
+      "nearby_step": 0.00781404972076416,
+      "melody_trim_db": 0,
+      "frames": 2425263,
+      "seconds": 50.5263125,
+      "LUFS_I": -22.85,
+      "peak_dBFS": -6.248,
+      "true_peak_dBTP": -6.25
+    }
+  },
+  "local_samples": 32
+}

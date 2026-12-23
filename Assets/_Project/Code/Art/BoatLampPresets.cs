@@ -263,6 +263,9 @@ namespace HiddenHarbours.Art
             if (light == null) return;
             LightPresets.Config c = For(HullLampKind.CabinGlow);
             LightPresets.Stamp(light, c);
+            // Window spill is a soft wash. The moving pane must not sweep
+            // long hard silhouettes across fixed objects on shore.
+            light.CastsShadows = false;
             light.Intensity = c.Intensity * Mathf.Max(0f, intensityScale);
             light.Shape = SceneLight.LightShape.Cone;
             light.ConeHalfAngle = WallSpillHalfAngleDeg;
@@ -276,8 +279,13 @@ namespace HiddenHarbours.Art
             // triangle lying on the picture. Now the wall POOLS: LampPoolSystem multiplies what is
             // already under the wedge, so the deck itself gets brighter. The painted wedge is a
             // data switch, off as shipped; with both off the wall throws nothing.
+            //
+            // ⭐ 2026-12-15: when the boat's own glow throws the window's light (BoatLampGlowLook.ThrowsWindowLight),
+            // the glow lights her side deck from the glass in its flat steps, and this soft screen-space pool
+            // would lie on top of it as an orange wedge; so the pool stands down. Glow off = the pool as before.
             BoatLampLook look = BoatLampLook.Current;
-            light.ReachMetres = look.SpillPoolsTheDeck ? reach : 0f;
+            bool glowThrowsIt = BoatLampGlowLook.Current.ThrowsWindowLight;
+            light.ReachMetres = look.SpillPoolsTheDeck && !glowThrowsIt ? reach : 0f;
             light.DrawsBloom = look.SpillPaintsWedge;
         }
 
@@ -361,6 +369,7 @@ namespace HiddenHarbours.Art
             if (light == null) return;
             LightPresets.Config c = Legacy(kind);
             LightPresets.Stamp(light, c);
+            light.CastsShadows = kind == HullLampKind.Spotlight;
             light.Intensity = c.Intensity * Mathf.Max(0f, intensityScale);
             // The disc had no cone and the shipped core boost; a light re-stamped from the spill
             // back to the disc has to have BOTH put back, or the A/B's other arm is not yesterday.
@@ -381,6 +390,7 @@ namespace HiddenHarbours.Art
             if (light == null) return;
             LightPresets.Config c = For(kind);
             LightPresets.Stamp(light, c);
+            light.CastsShadows = kind == HullLampKind.Spotlight;
             light.Intensity = c.Intensity * Mathf.Max(0f, intensityScale);
             if (IsNavigationLamp(kind))
             {

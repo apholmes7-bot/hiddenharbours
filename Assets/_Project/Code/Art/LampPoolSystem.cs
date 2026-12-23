@@ -184,8 +184,7 @@ namespace HiddenHarbours.Art
             gate = 0f;
             if (light == null || !light.isActiveAndEnabled) return false;
             if (light.Intensity <= 0f || light.ReachMetres <= 0f || light.LampHeightMeters <= 0f) return false;
-            gate = LightMath.NightGateWithFallback(tintLuminance, light.GateThreshold, light.GateSoftness,
-                                                   cycleActive, light.GateFallback);
+            gate = light.NightGateNow(tintLuminance, cycleActive);
             return gate > 0f;
         }
 
@@ -220,7 +219,7 @@ namespace HiddenHarbours.Art
             // paused game (a menu, a photo, a plate fixture freezing engine time) never chose again, and the
             // slots stayed with the lamps round wherever the camera had been: measured 2026-12-04, all eight
             // pools 200 m away at the creek's wharf while the camera stood in the campground.
-            float dt = Time.unscaledDeltaTime;
+            float dt = HiddenHarbours.Core.WallFrame.DeltaSeconds;
             _timer -= dt;
             bool reselect = _timer <= 0f;
             if (reselect) _timer = p.RefreshHz > 0f ? 1f / p.RefreshHz : 0.1f;
@@ -443,7 +442,10 @@ namespace HiddenHarbours.Art
                 // pixels changed. The factor that reconstructs albedo × (ambient + lamp) from a frame
                 // holding albedo × ambient is exactly 1 + lamp/ambient. See LightMath.PoolBaseGain.
                 // The hand-over weight scales the whole lift, so a pool fades in and out instead of popping.
-                float gain = LightMath.PoolBaseGain(p.PoolStrength, light.Intensity, gate, ambient,
+                // A flame whose only picture is its pool (the tavern's hearth) breathes on the floor with its own
+                // flicker; every other lamp's pool is steady, as it always was (SceneLight.PoolFlickers).
+                float poolIntensity = light.Intensity * light.PoolFlickerNow();
+                float gain = LightMath.PoolBaseGain(p.PoolStrength, poolIntensity, gate, ambient,
                                  SceneLight.PoolCeiling(p.PoolMaxGain, light.PoolMaxGain)) * slot.Weight;
 
                 // A lamp standing in a lit room (RoomAmbient): INSIDE the room's rectangle the frame under
@@ -462,7 +464,7 @@ namespace HiddenHarbours.Art
                     Bounds room = lit.Edge;
                     Color rc = LightMath.IndoorPoolColor(light.Color, roomTint, p.IndoorPoolOwnColour,
                                                          p.IndoorPoolMaxChannelLift, linear);
-                    float roomGain = LightMath.PoolBaseGain(p.PoolStrength, light.Intensity, gate,
+                    float roomGain = LightMath.PoolBaseGain(p.PoolStrength, poolIntensity, gate,
                                                             LightMath.Luminance(roomTint));
                     // Never a hotter patch than the lamp made before the room was lit: a new highlight is
                     // one the grade's bloom would spread past the walls (LightMath.RoomPoolGain).

@@ -277,7 +277,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 "the press went to the RAIL while she was lying against a wharf AND looking at it — " +
                 "step-ashore outranks the washboard, or a boat at a dock becomes a boat you fall out of");
             Assert.AreEqual(ControlMode.OnFoot, _switcher.Mode, "she stepped ashore");
-            Assert.IsTrue(StPetersWharf.DeckFootprint().Contains((Vector2)_playerGo.transform.position),
+            Assert.IsTrue(StPetersWharf.WholeFootprint().Contains((Vector2)_playerGo.transform.position),
                 $"…onto the planks, not into the water (she is at {_playerGo.transform.position})");
         }
 
@@ -306,7 +306,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 "turned away from the planks she has declined them, and the press is the rail's — the " +
                 "rung below step-ashore, reached because the rung above stood down on the FACING");
             Assert.AreEqual(ControlMode.OnDeck, _switcher.Mode, "…and the rail is a place on her deck");
-            Assert.IsFalse(StPetersWharf.DeckFootprint().Contains((Vector2)_playerGo.transform.position),
+            Assert.IsFalse(StPetersWharf.WholeFootprint().Contains((Vector2)_playerGo.transform.position),
                 "…she is still aboard, not on the planks");
         }
 
@@ -315,7 +315,7 @@ namespace HiddenHarbours.Tests.PlayMode
         private IEnumerator AlongsideThePier()
         {
             var pier = Spawn("Wharf").AddComponent<StandablePlatform>();
-            pier.Configure("wharf.st_peters", StPetersWharf.DeckFootprint(),
+            pier.Configure("wharf.st_peters", StPetersWharf.WholeFootprint() /* the scene's one floor: landing and extension */,
                            StPetersWharf.DeckElevationFrom(GameServices.TidalTerrain));
             AddThePiersLadder();
             AttachDeck("DoryIso");
@@ -327,7 +327,7 @@ namespace HiddenHarbours.Tests.PlayMode
         {
             var go = Spawn("Ladder_0");
             go.SetActive(false);
-            go.transform.position = StPetersWharf.LadderPosition();
+            go.transform.position = StPetersWharf.PlayerLadderPosition();   // the ladder nearest her berth off the extension head
             _ladder = go.AddComponent<WharfLadder>();
             _ladder.Configure("wharf.st_peters.ladder_0", StPetersWharf.DeckElevationFrom(GameServices.TidalTerrain),
                 StPetersWharf.MooringFaceHeadingDegrees, LadderBoardingMath.RigRungMetres,
@@ -369,7 +369,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// </summary>
         private float BearingToTheNearestPlank()
         {
-            Rect deck = StPetersWharf.DeckFootprint();
+            Rect deck = StPetersWharf.WholeFootprint();
             Vector2 here = _playerGo.transform.position;
             var nearest = new Vector2(Mathf.Clamp(here.x, deck.xMin, deck.xMax),
                                       Mathf.Clamp(here.y, deck.yMin, deck.yMax));

@@ -79,11 +79,36 @@ namespace HiddenHarbours.Art
         /// local space. Returns false (and leaves the sprite alone) when the figure has no pose to read.
         /// </summary>
         public bool Refresh(IsoCharacterFigureRenderer figure, Transform caster)
+            => Refresh(figure, caster, false, out _);
+
+        /// <summary>
+        /// <see cref="Refresh(IsoCharacterFigureRenderer, Transform)"/>, with the window on the FIGURE's own
+        /// feet when <paramref name="onFigureFeet"/>: a figure drawn away from its body (a moored skipper on his
+        /// deck, his body at the hull's pivot) is traced whole, and <paramref name="feetShiftWorld"/> says where
+        /// its feet stand from the caster's, world metres, for the shadow to be cast from there
+        /// (<see cref="SpriteShadow.SilhouetteFeetShift"/>). Zero when off.
+        /// </summary>
+        public bool Refresh(IsoCharacterFigureRenderer figure, Transform caster, bool onFigureFeet, out Vector3 feetShiftWorld)
         {
+            feetShiftWorld = Vector3.zero;
             if (figure == null || caster == null || figure.FacetTransform == null) return false;
             if (!figure.TryGetPosedGeometry(out Vector3[] verts, out int[] tris)) return false;
 
             Matrix4x4 m = caster.worldToLocalMatrix * figure.FacetTransform.localToWorldMatrix;
+            if (figure.OnFloor)
+            {
+                Vector3 feet = caster.InverseTransformPoint(figure.FacetTransform.position);
+                m.m03 -= feet.x;
+                m.m13 -= feet.y;
+                feetShiftWorld = caster.TransformVector(new Vector3(feet.x, feet.y, 0));
+            }
+            else if (onFigureFeet)
+            {
+                Vector3 feet = caster.InverseTransformPoint(figure.transform.position);
+                m.m03 -= feet.x;
+                m.m13 -= feet.y;
+                feetShiftWorld = caster.TransformVector(new Vector3(feet.x, feet.y, 0f));
+            }
             if (figure == _tracedFigure && figure.PoseVersion == _tracedVersion && SameXY(m, _tracedMatrix, RetraceTolerance))
                 return CoveredPixels > 0;
 

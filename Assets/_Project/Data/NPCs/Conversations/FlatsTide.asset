@@ -27,9 +27,9 @@ MonoBehaviour:
     Text: Good digging, then.
     Voice: {fileID: 0}
   RegionId: region.st_peters
-  StationId: station.st_peters.flats_head
+  StationId: station.st_peters.flats_dig
   RadiusMetres: 4
-  EarliestHour: 18
-  LatestHour: 18.9
+  EarliestHour: 17.5
+  LatestHour: 18.4
   Repeatable: 0
   GapSeconds: 3600

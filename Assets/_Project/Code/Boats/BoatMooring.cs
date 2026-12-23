@@ -135,6 +135,7 @@ namespace HiddenHarbours.Boats
         private Rigidbody2D _rb;
         private BoatController _boat;
         private LineRenderer _rope;
+        private Transform _madeFastVisual;
         private IConstrainedWalker _heldWalker;
         private Rigidbody2D _heldBody;
         private Vector2 _lastHullPosition;
@@ -400,6 +401,7 @@ namespace HiddenHarbours.Boats
             EnsureRefs();
             ReleaseWalker();
             _boatCleat = boatCleat;
+            _madeFastVisual = transform.Find(BoatHullSkinner.VisualChildName);
             _shoreCleat = shoreCleat;
             _scopeMetres = ClampScope(scopeMetres);
             _overloadSeconds = 0f;
@@ -483,6 +485,7 @@ namespace HiddenHarbours.Boats
         private void ClearLine()
         {
             _boatCleat = null;
+            _madeFastVisual = null;
             _shoreCleat = null;
             _scopeMetres = 0f;
             _overloadSeconds = 0f;
@@ -838,6 +841,10 @@ namespace HiddenHarbours.Boats
             if (State == MooringState.MadeFastToCleat && _boatCleat != null && _shoreCleat != null)
             {
                 boat = _boatCleat.WorldPosition;
+                // The plan cleat stays put for span and reach. Only the drawn end follows
+                // the vertical displacement already applied to the hull by BoatWaveMotion.
+                if (_madeFastVisual != null)
+                    boat.y += _madeFastVisual.position.y - transform.position.y;
                 tie = _shoreCleat.WorldPosition;
                 slack = Mathf.Clamp01(1f - _load01);
             }

@@ -806,6 +806,7 @@ namespace HiddenHarbours.UI
                                              System.StringComparison.Ordinal)) return;
 
             _captured = e.Captured;
+            if (_couplingLabel != null) _couplingLabel.text = e.Instruction ?? HudStrings.TrailerCaptured;
             _captureVehicleId = e.Captured ? e.VehicleId : null;
             ApplyCouplingNotice();
         }
@@ -912,8 +913,7 @@ namespace HiddenHarbours.UI
             _canvasGo = canvasGo;   // the handle the shell hides the band by
 
             var canvas = canvasGo.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 100; // above gameplay
+            ReadingSurface.Configure(canvas, ReadingSurface.Hud);
             canvas.pixelPerfect = true; // the face's pixels start on whole screen pixels
 
             var scaler = canvasGo.GetComponent<CanvasScaler>();

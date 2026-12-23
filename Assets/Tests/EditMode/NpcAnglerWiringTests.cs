@@ -265,7 +265,11 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.IsNotNull(routine, path);
                 int named = Regex.Matches(File.ReadAllText(path), @"(?m)^\s+Doing: \{fileID: [1-9-]").Count;
                 int resolved = 0;
-                foreach (RoutineEntry e in routine.Entries ?? Array.Empty<RoutineEntry>())
+                // The weekday variants' blocks count too: the text count above reads them as well.
+                var entries = new List<RoutineEntry>(routine.Entries ?? Array.Empty<RoutineEntry>());
+                foreach (RoutineWeeklyDay day in routine.WeeklyDays ?? Array.Empty<RoutineWeeklyDay>())
+                    if (day.Entries != null) entries.AddRange(day.Entries);
+                foreach (RoutineEntry e in entries)
                 {
                     if (e.Doing == null) continue;
                     resolved++;
@@ -565,7 +569,7 @@ namespace HiddenHarbours.Tests.EditMode
 
             int fishing = -1;
             for (int i = 0; i < routine.Entries.Length; i++)
-                if (routine.Entries[i].Doing != null) { Assert.AreEqual(-1, fishing, "two blocks name a doing"); fishing = i; }
+                if (routine.Entries[i].Doing is NpcAnglingActivityDef) { Assert.AreEqual(-1, fishing, "two blocks name a rod"); fishing = i; }
             Assert.GreaterOrEqual(fishing, 0, $"{routine.Id} has no angling slot");
             Assert.AreSame(wharfRod, routine.Entries[fishing].Doing, "his doing is not the wharf rod");
             Assert.IsTrue(wharfRod.IsPlayable(out string why), why);

@@ -64,13 +64,67 @@ MonoBehaviour:
   - StartHour: 12
     StationId: station.st_peters.tavern_keeper
     Activity: 1
-    Why: behind the bar at noon when the door opens, and there until it shuts at
-      midnight
+    Why: behind the bar at noon when the door opens; he keeps it until it shuts at
+      midnight, but for his turns at the stove
     Uninterruptible: 0
     RegionId: 
     CrossingCarrierId: 
     CrossingSpeedMetresPerSecond: 0
-    Doing: {fileID: 0}
+    Doing: {fileID: 11400000, guid: 95d9318ddd8c44eb90a89f268ebaea76, type: 2}
+  - StartHour: 13
+    StationId: station.st_peters.tavern_stove
+    Activity: 1
+    Why: through the staff door to the stove to see to the dinner pot while the booth eats
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: 2ef27fc6d08243da8eebe19e0e4cbcf4, type: 2}
+  - StartHour: 13.4
+    StationId: station.st_peters.tavern_keeper
+    Activity: 1
+    Why: back behind the bar
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: 95d9318ddd8c44eb90a89f268ebaea76, type: 2}
+  - StartHour: 18.25
+    StationId: station.st_peters.tavern_stove
+    Activity: 1
+    Why: the supper pot seen to at the stove before the room fills
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: 2ef27fc6d08243da8eebe19e0e4cbcf4, type: 2}
+  - StartHour: 18.65
+    StationId: station.st_peters.tavern_keeper
+    Activity: 1
+    Why: back behind the bar for the evening
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: 95d9318ddd8c44eb90a89f268ebaea76, type: 2}
+  - StartHour: 22.5
+    StationId: station.st_peters.tavern_stove
+    Activity: 1
+    Why: the stove wiped down and the pot off for the night before last orders
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: 2ef27fc6d08243da8eebe19e0e4cbcf4, type: 2}
+  - StartHour: 22.9
+    StationId: station.st_peters.tavern_keeper
+    Activity: 1
+    Why: back behind the bar until it shuts at midnight
+    Uninterruptible: 0
+    RegionId: 
+    CrossingCarrierId: 
+    CrossingSpeedMetresPerSecond: 0
+    Doing: {fileID: 11400000, guid: 95d9318ddd8c44eb90a89f268ebaea76, type: 2}
   WalkSpeedMetresPerSecond: 1.1
   ScheduleJitterMinutes: 3
   CatchUpSpeedMultiplier: 1.6

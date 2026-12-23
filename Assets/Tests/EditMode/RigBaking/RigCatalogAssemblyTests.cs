@@ -363,6 +363,10 @@ namespace HiddenHarbours.Tests.RigBaking
             // TalkCue draws its emote markers, so it wants the same canvas shim the bubble rig does.
             new Snapshot("talkCue", "docs/art/rigs/dialogue-bubble-kit/Art/talkCueRig.js",
                          "TalkCue", AzimuthConvention.Clockwise, "character"),
+            // Added by the tavern hand props (2026-12-13): the props rig 12's tavern clips hold, painted by rig 12
+            // (its prerequisite; the held bake reads its cell, scale and light off CharacterIso12).
+            new Snapshot("tavernProps", "docs/art/rigs/character/rig12-tavern-clips/Art/tavernProps.js",
+                         "TavernProps", AzimuthConvention.Clockwise, "characterRig12"),
             new Snapshot("trap", "docs/art/rigs/deck-loop-kit/Art/trapIsoRig.js",
                          "TrapIso", AzimuthConvention.Clockwise, "deckIsoSolid"),
             new Snapshot("trapFauna", "docs/art/rigs/deck-loop-kit/Art/trapFaunaRig.js",

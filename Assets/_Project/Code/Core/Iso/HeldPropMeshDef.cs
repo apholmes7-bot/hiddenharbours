@@ -34,6 +34,10 @@ namespace HiddenHarbours.Core
         public const string BucketFamily = "bucket";
         /// <summary>A crustacean held by the back, or a handful of shells (the crustacean rig hosts both).</summary>
         public const string ShellfishFamily = "shellfish";
+        /// <summary>The tavern's hand props (rig 12's tavern clips): mugs, glasses, cloth, jug, bottle, the band's
+        /// instruments and the cards. Drawn where each clip frame puts them (<see cref="ClipPropTrack"/>), not aimed
+        /// by a tool track.</summary>
+        public const string TavernFamily = "tavern";
 
         /// <summary>Every held-prop id starts here (CLAUDE.md §5: <c>type.snake_case</c>).</summary>
         public const string IdPrefix = "heldprop.";

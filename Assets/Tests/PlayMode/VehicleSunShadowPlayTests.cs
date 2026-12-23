@@ -17,7 +17,6 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
-using UnityEngine.Tilemaps;
 using Object = UnityEngine.Object;
 
 namespace HiddenHarbours.Tests.PlayMode
@@ -185,6 +184,8 @@ namespace HiddenHarbours.Tests.PlayMode
 
         static void Park(ParkedVehicle vehicle, Vector2 at)
         {
+            // The buyer's scheduled trip also writes the parked pose on every clock seek.
+            if (vehicle.TryGetComponent<ScheduledTrip>(out var trip)) trip.enabled = false;
             if (vehicle.Controller != null) vehicle.Controller.enabled = false;
             var rb = vehicle.GetComponent<Rigidbody2D>();
             if (rb != null) { rb.bodyType = RigidbodyType2D.Kinematic; rb.position = at; }
@@ -210,26 +211,37 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(LampShadowSystem.LiveCasterCount, Is.EqualTo(count));
         }
 
-        static (Vector2 world, string caption) RoadStation(Vector2 near, params Vector2[] avoid)
+        (Vector2 world, string caption) RoadStation(Vector2 near, params Vector2[] avoid)
         {
-            var road = Object.FindObjectsByType<Tilemap>(FindObjectsSortMode.None)
-                .FirstOrDefault(t => t.gameObject.scene.name == "NineMileCreek" && t.name == "RoadTop");
-            Assert.That(road, Is.Not.Null, "Read the road from the loaded scene, not its builder.");
+            // RoadTop no longer holds the pavement. Sample the authored centrelines and
+            // require the loaded scene's road motor map to confirm the station.
+            var probe = _stage.Track(new GameObject("RoadStationProbe"));
+            SceneManager.MoveGameObjectToScene(probe, SceneManager.GetSceneByName("NineMileCreek"));
             float nearest = float.PositiveInfinity;
-            Vector3Int chosen = default;
-            bool found = false;
-            foreach (var cell in road.cellBounds.allPositionsWithin)
+            Vector2 chosen = default;
+            string routeId = null;
+            foreach (var route in NineMileCreekRoadNetwork.Load().Routes)
             {
-                if (!road.HasTile(cell)) continue;
-                Vector2 world = road.GetCellCenterWorld(cell);
-                if (avoid.Any(p => Vector2.Distance(p, world) < 25f)) continue;
-                float distance = (world - near).sqrMagnitude;
-                if (distance >= nearest) continue;
-                nearest = distance; chosen = cell; found = true;
+                if (!route.Vehicles) continue;
+                for (int i = 1; i < route.Points.Length; i++)
+                {
+                    Vector2 a = route.Points[i - 1], b = route.Points[i];
+                    int metres = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(a, b)));
+                    for (int step = 0; step <= metres; step++)
+                    {
+                        Vector2 world = Vector2.Lerp(a, b, (float)step / metres);
+                        float distance = (world - near).sqrMagnitude;
+                        if (distance >= nearest || avoid.Any(p => Vector2.Distance(p, world) < 25f)) continue;
+                        probe.transform.position = world;
+                        if (!PavedRoads.Contains(probe)) continue;
+                        nearest = distance;
+                        chosen = world;
+                        routeId = route.Id;
+                    }
+                }
             }
-            Assert.That(found, Is.True, "A separated road tile must exist in the banked scene.");
-            Vector2 at = road.GetCellCenterWorld(chosen);
-            return (at, $"NineMileCreek/RoadTop cell={chosen}; world={at}");
+            Assert.That(routeId, Is.Not.Null, "A separated paved road station must exist in the loaded scene.");
+            return (chosen, $"NineMileCreek/{routeId}; world={chosen}");
         }
 
         static void ParkOtherVehicles(ParkedVehicle subject, Vector2 centre)
@@ -245,6 +257,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
                 Assert.Ignore("Opt-in GPU proof; presence and lamp registration run on the Null device.");
             yield return Load();
+            // A clock seek would otherwise drive parked traffic back into the comparison.
+            foreach (var trip in Object.FindObjectsByType<ScheduledTrip>())
+                if (trip.gameObject.scene.name == "NineMileCreek") trip.enabled = false;
             var truck = Placed().First(p => p.name == NineMileCreekTruckPark.TruckName);
             if (System.Environment.GetEnvironmentVariable("HH_SHADOWS_B_NIGHT_ONLY") == "1")
             {
@@ -254,9 +269,12 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield break;
             }
             Vector2 park = truck.transform.position;
-            var road = RoadStation(NineMileCreekMainland.WharfRoad[2]);
-            var quadSite = RoadStation(road.world + Vector2.left * 50f,
-                Placed().Select(p => (Vector2)p.transform.position).Concat(new[] { road.world, new Vector2(122f, 77f) }).ToArray());
+            // Reserve the constrained site first. The quad must clear every parked vehicle
+            // and the mooring. The truck then has the rest of the road, still 25 m clear.
+            Vector2 near = NineMileCreekMainland.WharfRoad[2];
+            var quadSite = RoadStation(near + Vector2.left * 50f,
+                Placed().Select(p => (Vector2)p.transform.position).Concat(new[] { new Vector2(122f, 77f) }).ToArray());
+            var road = RoadStation(near, quadSite.world);
             var quad = Quad(quadSite.world);
             yield return null;
             yield return Pair("truck-park-1700", truck, park, 17f, "authored truck park; world=" + park);
@@ -317,7 +335,8 @@ namespace HiddenHarbours.Tests.PlayMode
             foreach (var other in Placed())
                 if (other != subject)
                     Assert.That(GeometryUtility.TestPlanesAABB(planes, Body(other).OverlayRenderer.bounds), Is.False,
-                        other.name + ": another vehicle must not enter " + name);
+                        other.name + ": another vehicle must not enter " + name +
+                        $", parked at {other.transform.position}, bounds {Body(other).OverlayRenderer.bounds}, camera {_stage.Camera.transform.position}, height {_stage.Camera.orthographicSize * 2}");
             if (name == "atv-1700")
                 foreach (var other in Placed())
                     if (other != subject) Assert.That(Vector2.Distance(subject.transform.position, other.transform.position), Is.GreaterThanOrEqualTo(25f));

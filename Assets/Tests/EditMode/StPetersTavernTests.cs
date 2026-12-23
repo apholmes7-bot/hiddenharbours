@@ -29,7 +29,9 @@ namespace HiddenHarbours.Tests.EditMode
             return def;
         }
 
-        static readonly HashSet<string> Seats = new HashSet<string>(StPetersRoutines.TavernSeatIds, System.StringComparer.Ordinal);
+        /// <summary>The customers' seats and the stage: the places the hours rule holds a villager to.</summary>
+        static readonly HashSet<string> Seats = new HashSet<string>(
+            StPetersRoutines.TavernSeatIds.Concat(StPetersRoutines.TavernMusicStationIds), System.StringComparer.Ordinal);
 
         /// <summary>Every day a St Peters villager can live: the base day and each weekly variant.</summary>
         static IEnumerable<(RoutineDef routine, string day, RoutineEntry[] entries, float jitterHours)> Days()
@@ -133,9 +135,13 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TheKeeperGoesBehindTheBarAtOpening_AndNotBefore()
         {
-            RoutineEntry bar = Hubert().Entries.Single(e => e.StationId == StPetersRoutines.StationTavernKeeper);
+            // His first block at work (he comes back to the bar after each turn at the hearth).
+            RoutineEntry bar = Hubert().Entries.Where(e => e.StationId == StPetersRoutines.StationTavernKeeper)
+                                       .OrderBy(e => e.StartHour).First();
             Assert.That(bar.StartHour, Is.EqualTo(Def().OpensHour), "behind the bar when the door opens");
             Assert.That(bar.Activity, Is.EqualTo(RoutineActivity.Work));
+            Assert.That(Hubert().Entries.Where(e => System.Array.IndexOf(StPetersRoutines.TavernKeeperWorkStationIds, e.StationId) >= 0)
+                                .All(e => e.StartHour >= Def().OpensHour), Is.True, "none of his work begins before he opens");
         }
 
         [TestCase(1f)] [TestCase(4f)] [TestCase(8.5f)]
@@ -235,8 +241,17 @@ namespace HiddenHarbours.Tests.EditMode
                                 $"{d.routine.Id} ({d.day}) is sent in at {start} less {d.jitterHours:0.00} h of jitter, before it opens");
                     Assert.That(end + d.jitterHours, Is.LessThanOrEqualTo(def.ClosesHour),
                                 $"{d.routine.Id} ({d.day}) leaves at {end} plus jitter, after it shuts");
-                    Assert.That(i + 1 < e.Length && Seats.Contains(e[i + 1].StationId), Is.False,
-                                $"{d.routine.Id} ({d.day}) goes from one seat to another; one block is one seat");
+                    // One block is one seat. A villager may move on to another seat in the same room only because the
+                    // walk between two ground-floor seats now crosses the room by their ways (RoutinePlanner), and never
+                    // goes out of the door and back in: both seats must have one. A band part's own spot is measured
+                    // from its station, and the walk up to the stage is the same crossing.
+                    if (i + 1 < e.Length && Seats.Contains(e[i + 1].StationId))
+                    {
+                        StPetersTavern.Seat from = StPetersTavern.AllStations.Single(s => s.Id == e[i].StationId);
+                        StPetersTavern.Seat to = StPetersTavern.AllStations.Single(s => s.Id == e[i + 1].StationId);
+                        Assert.That(StPetersTavern.InsideWayOffsets(from) != null && StPetersTavern.InsideWayOffsets(to) != null, Is.True,
+                                    $"{d.routine.Id} ({d.day}) goes from one seat to another with no way across the room between them");
+                    }
                 }
             }
             Assert.That(blocks, Is.GreaterThanOrEqualTo(5), "the tavern is visited at all");
@@ -249,7 +264,10 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (var d in Days().Where(x => x.entries.Any(e => Seats.Contains(e.StationId))))
             {
                 RoutineEntry last = d.entries[d.entries.Length - 1];
-                Assert.That(last.StationId.StartsWith("station.st_peters.home_"), Is.True,
+                // Aunt Ginny's bed is her own cottage on her plot, whose night station is its step (it has no home_
+                // station of its own); she plays in the band and walks home to it.
+                Assert.That(last.StationId.StartsWith("station.st_peters.home_")
+                            || last.StationId == StPetersRoutines.StationCottageStep, Is.True,
                             $"{d.routine.Id} ({d.day}) ends the day at {last.StationId}, not at home");
                 Assert.That(last.Activity, Is.EqualTo(RoutineActivity.Home));
                 checkedDays++;
@@ -276,7 +294,9 @@ namespace HiddenHarbours.Tests.EditMode
                 int pc = RoutineLaneTree.WritePolyline(t.Parents, t.Positions, t.ViaStart, t.ViaCount, t.Via, nodePath, count, poly);
                 float travel = RoutineSchedule.TravelHours(RoutineLaneTree.PolylineLength(poly, 0, pc),
                                                            r.WalkSpeedMetresPerSecond, secondsPerGameHour);
-                float arrives = hours[i] + r.ScheduleJitterMinutes / 60f + travel;
+                // An arrive-by block's hour is its arrival (it sets off early by this very walk); any other's is
+                // its departure.
+                float arrives = hours[i] + r.ScheduleJitterMinutes / 60f + (r.Entries[i].ArriveByStartHour ? 0f : travel);
                 if (arrives <= 21f) inside.Add($"{r.Id} (in by {arrives:0.00})");
             }
             Assert.That(inside.Count, Is.GreaterThanOrEqualTo(4),
@@ -307,7 +327,8 @@ namespace HiddenHarbours.Tests.EditMode
         {
             if (System.Array.IndexOf(StPetersRoutines.GreenSlotIds, station) >= 0) return StPetersRoutines.LaneGreen;
             if (station == StPetersRoutines.StationWharfHead) return StPetersRoutines.LaneWharfHead;
-            if (station == StPetersRoutines.StationFlatsLookout || station == StPetersRoutines.StationFlatsHead) return StPetersRoutines.LaneFlatsHead;
+            if (station == StPetersRoutines.StationFlatsLookout || station == StPetersRoutines.StationFlatsHead ||
+                station == StPetersRoutines.StationFlatsDig) return StPetersRoutines.LaneFlatsHead;
             if (station == StPetersRoutines.StationSchoolDesk) return StPetersRoutines.LaneSchool;
             Assert.Fail("no lane node known for the station before a tavern block: " + station);
             return null;
@@ -535,8 +556,12 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(lamps.Def, Is.EqualTo(Def()));
                 int wallLamps = StPetersTavern.Furniture.Count(p => p.Lamp && p.Room != StPetersTavern.TavernRoom.Flat);
                 int flatLamps = StPetersTavern.Furniture.Count(p => p.Lamp && p.Room == StPetersTavern.TavernRoom.Flat);
-                Assert.That(lamps.LitObjects.Length, Is.EqualTo(wallLamps * 2 + 1),
-                            "each barroom and backroom lamp's lit picture and its glow, and the night glass on the panes");
+                int evening = 1 + go.transform.Find(StPetersTavernLight.WindowPoolsName).childCount + 1;   // + the post lantern
+                int door = 1;   // the light through the open front door (StPetersTavernDoor)
+                Assert.That(lamps.LitObjects.Length, Is.EqualTo(wallLamps * 2 + 1 + evening + door),
+                            "each barroom and backroom lamp's lit picture and its glow, the night glass on the panes, " +
+                            "the evening light's hearth, window pools and post lantern (StPetersTavernLight), " +
+                            "and the light through the open door (StPetersTavernDoor)");
                 Assert.That(lamps.FlatLitObjects.Length, Is.EqualTo(flatLamps * 2), "each of the flat's lamps, picture and glow");
                 Assert.That(flatLamps, Is.GreaterThanOrEqualTo(1), "the flat has lamps of its own");
                 Assert.That(lamps.LitObjects.Concat(lamps.FlatLitObjects).All(o => o != null), Is.True);
@@ -592,7 +617,14 @@ namespace HiddenHarbours.Tests.EditMode
         public void EachGlowStandsUnderItsFlame_BloomsInTheGlass_AndIsMountedOnItsWall()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(StPetersTavern.PrefabPath);
-            var glows = prefab.GetComponentsInChildren<HiddenHarbours.Art.PreconfiguredLight>(true);
+            // The evening light's hearth and window pools are lights with no lamp fitting, and its post lantern stands
+            // outside on its post, not on a wall (StPetersTavernLight).
+            var glows = prefab.GetComponentsInChildren<HiddenHarbours.Art.PreconfiguredLight>(true)
+                              .Where(g => g.name != StPetersTavernLight.HearthName
+                                          && g.name != StPetersTavernLight.PostLanternName
+                                          && g.name != StPetersTavernDoor.SpillLightName   // the light through the open door
+
+                                          && !g.name.StartsWith(StPetersTavernLight.WindowPoolPrefix)).ToArray();
             StPetersTavern.Piece[] lamps = StPetersTavern.Furniture.Where(p => p.Lamp).ToArray();
             Assert.That(glows.Length, Is.EqualTo(lamps.Length), "one glow a wall lamp");
             HiddenHarbours.Art.LampMounts mounts = HiddenHarbours.Art.LampMounts.Current;
@@ -634,7 +666,9 @@ namespace HiddenHarbours.Tests.EditMode
             // Round 5: the front tables' people sit on the tables' stools; the door-end lamps hang a little north
             // of the stools' row so their pools stay indoors (the evening-indoors fix), still in front of the back
             // tables' people, whose faces the back-wall lamps behind them cannot light.
-            float backTables = StPetersTavern.Furniture.Where(p => p.Sheet.Stem == StPetersTavern.RoundTable.Stem).Max(p => p.Offset.y);
+            // The back row: the band on the stage, where the booths stood along the back wall (the stage's front
+            // edge; its players stand and sit behind it).
+            float backTables = StPetersTavern.StageStationOffset.y;
             foreach (StPetersTavern.Piece p in doorEnd)
             {
                 Assert.That(p.Offset.y, Is.LessThan(backTables), p.Name);
@@ -725,10 +759,37 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.That(bi.Footprint.Contains(StPetersTavern.Site + p.Offset, 0f), Is.True, p.Name);
                 // Each storey's pieces on that storey's floor and each room's on its side of the partition.
                 Assert.DoesNotThrow(() => StPetersTavern.CheckAgainstTheRoom());
+                // Each table seat is a stool (a booth's bench was one too, until the stage took the booths' wall).
+                // The bar's three places are where a drinker stands at the counter BESIDE the stools: on the stools'
+                // row, clear of every stool's foot, within the counter's length, facing the keeper.
+                var bar = new HashSet<string>(new[]
+                {
+                    StPetersRoutines.StationTavernBarA, StPetersRoutines.StationTavernBarB, StPetersRoutines.StationTavernBarC,
+                }, System.StringComparer.Ordinal);
+                StPetersTavern.Piece counter = StPetersTavern.Furniture.Single(p => p.Sheet.Stem == StPetersTavern.BarCounter.Stem);
+                StPetersTavern.Piece[] stools = StPetersTavern.Furniture
+                    .Where(p => p.Sheet.Stem == StPetersTavern.Stool.Stem && p.Name.StartsWith("bar stool")).ToArray();
+                Assert.That(stools.Length, Is.EqualTo(3));
                 foreach (StPetersTavern.Seat s in StPetersTavern.Seats)
+                {
+                    if (bar.Contains(s.Id))
+                    {
+                        Assert.That(s.Offset.y, Is.EqualTo(stools[0].Offset.y).Within(1e-4f), s.Id + " stands on the stools' row");
+                        foreach (StPetersTavern.Piece st in stools)
+                            Assert.That(Mathf.Abs(s.Offset.x - st.Offset.x), Is.GreaterThan(StPetersTavern.Stool.FootW * 0.5f),
+                                        s.Id + " stands in " + st.Name);
+                        Assert.That(Mathf.Abs(s.Offset.x - counter.Offset.x), Is.LessThan(StPetersTavern.BarCounter.FootW * 0.5f),
+                                    s.Id + " stands past the counter's end");
+                        Assert.That(s.Heading, Is.EqualTo(0f), s.Id + " faces the keeper");
+                        continue;
+                    }
+                    // A table seat's station is the sitter's feet; her stool is behind them (SeatBehindFeetMetres).
+                    Vector2? under = StPetersTavern.StoolOf(s);
+                    Assert.That(under.HasValue, Is.True, s.Id + " is a table seat with a stool behind the sitter's feet");
                     Assert.That(StPetersTavern.Furniture.Any(p => p.Sheet.Stem == StPetersTavern.Stool.Stem &&
-                                                               Vector2.Distance(p.Offset, s.Offset) < 0.01f), Is.True,
+                                                               Vector2.Distance(p.Offset, under.Value) < 0.01f), Is.True,
                                 s.Id + " sits on a stool");
+                }
                 Transform furniture = go.transform.Find("Furniture");
                 Assert.That(furniture, Is.Not.Null);
                 Assert.That(furniture.childCount, Is.GreaterThanOrEqualTo(StPetersTavern.Furniture.Count(p => p.Level == 0)));

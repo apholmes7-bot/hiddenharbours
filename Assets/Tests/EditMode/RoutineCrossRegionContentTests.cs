@@ -103,6 +103,12 @@ namespace HiddenHarbours.Tests.EditMode
                 Check(crossing.Id, crossing.FromRegionId, crossing.FromStationId);
                 Check(crossing.Id, crossing.ToRegionId, crossing.ToStationId);
             }
+            // A passage's landings (an empty one means "from wherever they are, out of sight").
+            foreach (RegionPassageDef passage in Load<RegionPassageDef>())
+            {
+                if (!string.IsNullOrEmpty(passage.StationA)) Check(passage.Id, passage.RegionA, passage.StationA);
+                if (!string.IsNullOrEmpty(passage.StationB)) Check(passage.Id, passage.RegionB, passage.StationB);
+            }
             foreach (HomeDef home in Load<HomeDef>().Where(h => h.ResidentMove == HomeDef.ResidentMoveMode.Rehouse))
             {
                 Assert.That(home.ResidentMovesTo, Is.Not.Null.And.Not.Empty, home.Id);

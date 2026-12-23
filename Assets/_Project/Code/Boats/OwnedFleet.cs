@@ -49,8 +49,22 @@ namespace HiddenHarbours.Boats
             EventBus.Subscribe<ControlModeChanged>(OnControlModeChanged);
             EventBus.Subscribe<GameLoaded>(OnGameLoaded);
             // Deckhand slice S2: every hull the player can own is known to the crew roster.
-            if (_registry != null)
-                for (int i = 0; i < _registry.Length; i++) BoatVoyageRegistration.RegisterHull(_registry[i]);
+            foreach (var hull in RegisteredHulls()) BoatVoyageRegistration.RegisterHull(hull);
+        }
+
+        // Only on startup, purchase and load. Keep the authored scene entries first and never
+        // recurse through asset links. Ownership still comes solely from the save.
+        private System.Collections.Generic.IEnumerable<BoatHullDef> RegisteredHulls()
+        {
+            if (_registry == null) yield break;
+            foreach (var hull in _registry)
+                if (hull != null) yield return hull;
+            foreach (var hull in _registry)
+            {
+                if (hull == null || hull.PurchaseVariants == null) continue;
+                foreach (var variant in hull.PurchaseVariants)
+                    if (variant != null) yield return variant;
+            }
         }
 
         private void OnDisable()
@@ -190,12 +204,9 @@ namespace HiddenHarbours.Boats
         /// <summary>Find a hull in the registry by its stable Id. No DisplayName/name special-casing.</summary>
         private BoatHullDef FindHull(string boatId)
         {
-            if (_registry == null || string.IsNullOrEmpty(boatId)) return null;
-            for (int i = 0; i < _registry.Length; i++)
-            {
-                var h = _registry[i];
-                if (h != null && h.Id == boatId) return h;
-            }
+            if (string.IsNullOrEmpty(boatId)) return null;
+            foreach (var hull in RegisteredHulls())
+                if (hull.Id == boatId) return hull;
             return null;
         }
 

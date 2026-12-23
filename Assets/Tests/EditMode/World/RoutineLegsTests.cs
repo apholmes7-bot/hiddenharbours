@@ -62,11 +62,16 @@ namespace HiddenHarbours.Tests.World.EditMode
             foreach (RoutineDef r in AllRoutines())
             {
                 if (!r.IsWalkable) continue;
+                // An ordinary day that itself visits another region (over a passage) is not "the old engine's
+                // day"; RegionVisitTests holds those.
+                if (r.SpansRegionsIn(r.Entries)) continue;
                 checkedRoutines++;
                 float[] authored = r.Entries.Select(e => RoutineSchedule.Wrap24(e.StartHour)).ToArray();
                 uint seed = RoutineSchedule.RoutineSeed(Seed, r.Id);
                 float[] deps = Enumerable.Range(0, authored.Length)
                     .Select(i => RoutineSchedule.DepartureHour(authored, i, seed, r.ScheduleJitterMinutes)).ToArray();
+                // An arrive-by block someone is always early for comes through the door that much sooner, in both.
+                for (int i = 1; i < deps.Length; i++) deps[i] = RoutinePlanner.EarlyHour(deps[i], deps[i - 1], r.Entries[i]);
 
                 var it = new RoutineItinerary(r);
                 for (int day = 0; day < DaysPerWeek; day++)
@@ -109,7 +114,7 @@ namespace HiddenHarbours.Tests.World.EditMode
             }
 
             Pin(3f, "station.st_peters.home_sage_a", RoutineActivity.Home);
-            Pin(10f, "station.st_peters.flats_head", RoutineActivity.Work);
+            Pin(10f, "station.st_peters.flats_dig", RoutineActivity.Work);   // his digging spot, off the bar head (2026-12-15)
             Pin(13f, "station.st_peters.store_customer_b", RoutineActivity.Errand);
             Pin(20f, "station.st_peters.green_d", RoutineActivity.Recreation);
             Pin(23.5f, "station.st_peters.home_sage_a", RoutineActivity.Home);

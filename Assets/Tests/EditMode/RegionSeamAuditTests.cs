@@ -207,7 +207,7 @@ namespace HiddenHarbours.Tests.EditMode
             ["EastWater"] = new[] { "default.boat|-316.0|0.0|0.0", "st_peters.boat|-316.0|0.0|0.0", "opening.boat|-220.0|0.0|0.0" },
             ["Greywick"] = new[] { "default.boat|7.0|0.0|0.0", "default.foot|2.0|0.0|0.0" },
             ["NineMileCreek"] = new[] { "default.boat|86.2|83.1|0.0", "default.foot|86.2|87.35|0.0", "bar.foot|338.0|-197.7|0.0", "rpt_sea.boat|-366.0|-262.5|0.0", "rpt_sea.foot|-366.0|-190.0|0.0", "rpt_strand.foot|-366.0|-196.0|0.0" },
-            ["StPeters"] = new[] { "default.boat|213.0|-0.266548|0.0", "default.foot|211.0|3.633452|0.0", "east_water.boat|316.0|40.0|0.0", "bar.foot|-344.0|0.0|0.0" },
+            ["StPeters"] = new[] { "default.boat|234.35|-0.266548|0.0", "default.foot|232.35|3.633452|0.0", "east_water.boat|316.0|40.0|0.0", "bar.foot|-344.0|0.0|0.0" },
             ["RicePoint"] = new[] { "default.boat|-53.285|-109.825|0.0", "default.foot|-56.0|-108.4|0.0", "nmc_sea.boat|366.0|-162.5|0.0", "nmc_sea.foot|366.0|-90.0|0.0", "nmc_strand.foot|366.0|-96.0|0.0", "nmc_route_91.foot|366.0|-42.0|0.0", "south_water.boat|-46.0|-146.0|0.0", "south_water.foot|-56.0|-108.4|0.0" },
             ["Cumberland"] = new[] { "default.boat|210.25|-128.25|0.0", "default.foot|210.25|-125.25|0.0", "nmc_route_91.foot|-186.0|-266.0|0.0", "nmc_north_beach.foot|67.0|-266.0|0.0", "nmc_bay.boat|240.0|-266.0|0.0", "nmc_bay.foot|45.25|-266.0|0.0" },
             ["Greybox"] = new[] { "default.boat|-2.5|-13.5|0.0", "default.foot|0.0|-10.5|0.0" },
@@ -453,6 +453,21 @@ namespace HiddenHarbours.Tests.EditMode
             // The main street's chandlery and post office (keyscene.nmc_main_street) are two more seamless-interior
             // shells like the wholesalers: a BuildingInterior, sprites, YSort and wall colliders, no nested prefab and
             // no travel component. Re-counted: 35.
+            // The St Peters tavern street adds eight: the woodshed and the net loft (a sprite, a YSortSprite and a
+            // footprint collider), the cedar (a tree: sprite, sorter, trunk anchor, reflection, shadow), four yard props
+            // (a sprite and a YSortSprite) and the washroom kit's outhouse (a seat, its door art and a collider): no
+            // nested prefab and no travel component. Re-counted: 43.
+            // Its stage 2 adds three: Basil's house (the white gable's shell with its rooms, walls and his bed stood
+            // under it: a BuildingInterior, sprites, YSort and wall colliders, like the light keepers' house), an anchor
+            // and sawhorses (a sprite and a YSortSprite): no nested prefab and no travel component. Re-counted: 46.
+            // Its stage 3 adds ten: Basil's stone walk (a floor sprite), two hedge runs (a sorted, shadowed sprite per
+            // cell and one collider band), four flower clumps and the wall bed (a sprite), the apple tree (a sprite, a
+            // sorter, a shadow and its season pictures) and the smokehouse (a sprite, a YSortSprite and a footprint
+            // collider): no nested prefab and no travel component. Re-counted: 56.
+            // The kit's apple tree is replaced by the pass-6 old apple (a sprite on the stepped material, a sorter, its
+            // TreeStateRenderer, a shadow, a reflection and a trunk collider): no nested prefab and no travel
+            // component. One for one: 56.
+            // The tavern doorstep walk adds one floor sprite with no nested prefab or travel component (57).
             Assert.That(seen.Select(g => paths[g].Replace('\\', '/')).OrderBy(p => p, StringComparer.Ordinal), Is.EqualTo(new[] {
                 "Assets/_Project/Prefabs/Boats/SlipDory.prefab",
                 "Assets/_Project/Prefabs/Bridges/CampBrookBridge.prefab",
@@ -473,6 +488,27 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_HenYard.prefab",
                 "Assets/_Project/Prefabs/Decor/IslandYard/IslandYard_KitchenGarden.prefab",
                 "Assets/_Project/Prefabs/Decor/NavBuoy.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_basil_anchor.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_basil_house.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_basil_sawhorses.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_flower_bed_wall.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_flowers_basil_e.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_flowers_basil_w.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_flowers_smoke_e.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_flowers_smoke_w.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_hedge_road_e.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_hedge_road_w.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_menu_board.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_net_loft.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_old_apple.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_planter_corner.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_planter_door.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_smokehouse.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_walk_basil.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_walk_tavern.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_white_cedar.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_woodpile.prefab",
+                "Assets/_Project/Prefabs/Decor/TavernStreet/TavernStreet_woodshed.prefab",
                 "Assets/_Project/Prefabs/GasStation/dispenser_sDock.prefab",
                 "Assets/_Project/Prefabs/LightStation/LightKeepersHouse.prefab",
                 "Assets/_Project/Prefabs/LightStation/LightTower.prefab",
@@ -485,6 +521,7 @@ namespace HiddenHarbours.Tests.EditMode
                 "Assets/_Project/Prefabs/Props/Storage/GinnyGearLocker.prefab",
                 "Assets/_Project/Prefabs/Props/Storage/GinnyRodRack.prefab",
                 "Assets/_Project/Prefabs/Washrooms/Bath.prefab",
+                "Assets/_Project/Prefabs/Washrooms/Outhouse.prefab",
                 "Assets/_Project/Prefabs/Washrooms/Shower.prefab",
                 "Assets/_Project/Prefabs/Washrooms/Toilet.prefab",
                 "Assets/_Project/Prefabs/Washrooms/WashStand.prefab",

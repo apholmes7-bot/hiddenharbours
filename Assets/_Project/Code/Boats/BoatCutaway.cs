@@ -96,7 +96,7 @@ namespace HiddenHarbours.Boats
             _boatRoot = boatRoot != null ? boatRoot : transform;
             _hullToken = hullToken;
             _helmRoomCut = deck != null && deck.HasHelmStation
-                ? BoatHelmRoom.CutAt(cabin != null ? cabin.Def : null, mesh, deck.HelmStationLocalMeters)
+                ? BoatHelmRoom.CutAt(cabin != null ? cabin.Def : null, mesh, deck, deck.HelmStationLocalMeters, out _)
                 : HullMeshDef.Cut.None;
             _renderer = null;
             Subscribe();

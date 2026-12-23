@@ -30,6 +30,8 @@ namespace HiddenHarbours.Tests.Economy
     {
         const string DataRoot = "Assets/_Project/Data";
 
+        const string WorkFleet = "Work fleet only. Lent by the wharf or reserved for scheduled trips.";
+
         // Given, not sold: the four dory repair supplies come from people on the island (their
         // SupplyGiftDefs under Resources/NpcSupplies), not from a shop. Each reason names the giver.
         static readonly Dictionary<string, string> KnownMendingSellerExceptions = new Dictionary<string, string>(StringComparer.Ordinal)
@@ -66,6 +68,43 @@ namespace HiddenHarbours.Tests.Economy
         /// </summary>
         static readonly Dictionary<string, string> Exempt = new Dictionary<string, string>(StringComparer.Ordinal)
         {
+            // Working road builds. Dealer vehicles still require individual offers.
+            ["vehicle.banks_boom"] = WorkFleet,
+            ["vehicle.banks_boom_bolsters"] = WorkFleet,
+            ["vehicle.banks_pickup"] = WorkFleet,
+            ["vehicle.banks_pickup_crew_short"] = WorkFleet,
+            ["vehicle.banks_pickup_deck"] = WorkFleet,
+            ["vehicle.banks_pickup_extended_long"] = WorkFleet,
+            ["vehicle.banks_pickup_extended_short"] = WorkFleet,
+            ["vehicle.banks_pickup_plate"] = WorkFleet,
+            ["vehicle.banks_pickup_regular_long"] = WorkFleet,
+            ["vehicle.banks_pickup_regular_short"] = WorkFleet,
+            ["vehicle.banks_pickup_topper"] = WorkFleet,
+            ["vehicle.banks_tractor"] = WorkFleet,
+            ["vehicle.banks_tractor_day"] = WorkFleet,
+            ["vehicle.creek_highroof"] = WorkFleet,
+            ["vehicle.creek_highroof_cold"] = WorkFleet,
+            ["vehicle.creek_highroof_ladder"] = WorkFleet,
+            ["vehicle.creek_panel"] = WorkFleet,
+            ["vehicle.creek_panel_glazed"] = WorkFleet,
+            ["vehicle.ironbound_oil"] = WorkFleet,
+            ["vehicle.ironbound_oil_split"] = WorkFleet,
+            ["vehicle.landings_reefer"] = WorkFleet,
+            ["vehicle.landings_reefer_overnight"] = WorkFleet,
+            ["vehicle.quarry_tipper"] = WorkFleet,
+            ["vehicle.quarry_tipper_high"] = WorkFleet,
+            ["vehicle.strait_cube"] = WorkFleet,
+            ["vehicle.strait_cube_parcel"] = WorkFleet,
+            ["vehicle.strait_freight"] = WorkFleet,
+            ["vehicle.strait_freight_barn"] = WorkFleet,
+            ["vehicle.strait_freight_curtain"] = WorkFleet,
+            ["vehicle.strait_freight_long"] = WorkFleet,
+            ["vehicle.strait_freight_short"] = WorkFleet,
+            ["vehicle.wharf_service"] = WorkFleet,
+            ["vehicle.wharf_service_pipe"] = WorkFleet,
+            ["vehicle.wharf_stake"] = WorkFleet,
+            ["vehicle.wharf_stake_flat"] = WorkFleet,
+
             // ---- Starting kit -----------------------------------------------------------------------
             ["watch.harbour_digital"] = "starting item: worn from the first morning (StartsOwned); needs shop: a watch seller for a replacement",
             // Gear carried from the start of every game (the headlamp) is exempt by reading the shipped
@@ -105,6 +144,11 @@ namespace HiddenHarbours.Tests.Economy
             ["boat.lease_scow"] = "needs shop: a working boatyard (offer not placed yet)",
             ["boat.sea_kayak"] = "needs shop: a paddle-craft outfitter (offer not placed yet)",
             ["boat.canoe"] = "needs shop: a paddle-craft outfitter (offer not placed yet)",
+            // Bake 3: the fishing and service hulls.
+            ["boat.purse_seiner"] = "needs shop: a ship broker (offer not placed yet)",
+            ["boat.scallop_dragger"] = "needs shop: a ship broker (offer not placed yet)",
+            ["boat.coast_guard_lifeboat"] = "service boat, not for sale: the lifeboat station's own; needs: a lifeboat station",
+            ["boat.harbour_tug"] = "service boat, not for sale: the harbour's own tug; needs: a harbour authority",
 
             // ---- Pleasure craft: a working yard does not sell these ----------------------------------
             ["boat.bowrider"] = "needs shop: a pleasure-boat dealer",

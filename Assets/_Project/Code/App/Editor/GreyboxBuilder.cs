@@ -571,6 +571,7 @@ namespace HiddenHarbours.App.Editor
             });
 
             // Tier-1 "Punt / Skiff" (design/boats-and-navigation.md §1.1) — the first boat you BUY (VS-16).
+            LoadOrCreate<BoatHullDef>(DataBoats + "/PuntUpgraded.asset", ApplyPuntUpgradedStats);
             LoadOrCreate<BoatHullDef>(DataBoats + "/Punt.asset", ApplyPuntStats);
 
             // THE PILOTABLE FLEET. These are hulls the owner can put himself in via the dev boat picker —
@@ -580,9 +581,6 @@ namespace HiddenHarbours.App.Editor
             LoadOrCreate<BoatHullDef>(DataBoats + "/ConsoleSkiff.asset", ApplyConsoleSkiffStats);
             LoadOrCreate<BoatHullDef>(DataBoats + "/SportSkiff.asset", ApplySportSkiffStats);
             LoadOrCreate<BoatHullDef>(DataBoats + "/SportSkiffTwin.asset", ApplySportSkiffTwinStats);
-            // The punt's upgraded engine — a picker rung, NOT a purchase (no ShipwrightOffer: see the note
-            // on ApplyPuntUpgradedStats).
-            LoadOrCreate<BoatHullDef>(DataBoats + "/PuntUpgraded.asset", ApplyPuntUpgradedStats);
             // The Cape Islander — likewise a picker rung ONLY (no ShipwrightOffer): see ApplyCapeIslanderStats.
             LoadOrCreate<BoatHullDef>(DataBoats + "/CapeIslander.asset", ApplyCapeIslanderStats);
             // The lobster boat — likewise a picker rung ONLY (no ShipwrightOffer): see ApplyLobsterBoatStats.
@@ -905,6 +903,7 @@ namespace HiddenHarbours.App.Editor
         /// </summary>
         static void ApplyPuntStats(BoatHullDef h)
         {
+            h.PurchaseVariants = new[] { AssetDatabase.LoadAssetAtPath<BoatHullDef>(DataBoats + "/PuntUpgraded.asset") };
             h.Id = "boat.punt"; h.DisplayName = "The Punt";
             h.Propulsion = PropulsionType.Engine;   // buying the Punt swaps hand-rowing for an engine helm (P4)
             h.LengthMeters = 5.2f;                  // ART FACT: the drawn hull. Was 6 — see the note above.
@@ -929,12 +928,7 @@ namespace HiddenHarbours.App.Editor
         /// (PilotableFleetPlayTests): basic 2.32 m/s → upgraded 2.89 m/s, +25%. She stays a workboat, well
         /// under the sport skiff's 4.64.</para>
         ///
-        /// <para><b>No ShipwrightOffer, on purpose.</b> The owner called this "an upgrade"; a PURCHASABLE
-        /// engine upgrade is real economy work (P4) he has not asked for, and building it here would be scope
-        /// creep (rule 8). For now she is simply another rung on the dev picker's F cycle. Note this is a
-        /// second HULL id rather than an upgrade slot on the punt — the M2 way to model this is an engine slot
-        /// on one hull, and when that lands, this id is what gets retired (append-only: it can be orphaned,
-        /// never reused for something else).</para>
+        /// The yard sells this complete boat as a distinct variant. Component swaps remain M2.
         /// </summary>
         static void ApplyPuntUpgradedStats(BoatHullDef h)
         {

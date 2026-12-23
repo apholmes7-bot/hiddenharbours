@@ -1212,7 +1212,7 @@ MonoBehaviour:
     Kit: NmcShoreEstates (south-shore/nmcShoreEstates.js), gatePiers
     Piece: gatePiers
     State: 
-    At: {x: -345, y: -130.88}
+    At: {x: -345, y: -131.93}
     Z: 6
     StandsOn: ground
     MountHost: 
@@ -1221,7 +1221,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 4
     HasSortY: 1
-    SortY: -131.28
+    SortY: -132.33
     Layer: 
     Walk: 
     Collider: 
@@ -1248,7 +1248,7 @@ MonoBehaviour:
     - Key: nmc.rig
       Value: '"NmcShoreEstates"'
     - Key: nmc.centre
-      Value: '[-345,-130.88]'
+      Value: '[-345,-131.93]'
     - Key: nmc.family
       Value: '"prop"'
     - Key: nmc.cat
@@ -1267,7 +1267,7 @@ MonoBehaviour:
     - Key: nmc.lot
       Value: '"lot.nmc_south_shore_estate_1"'
     - Key: nmc.reachBox
-      Value: '[-348,-342,-133.88,-127.88,5.5,9.2]'
+      Value: '[-348,-342,-134.93,-128.93,5.5,9.2]'
     - Key: nmc.ownerScene
       Value: keyscene.nmc_south_shore
     - Key: nmc.type
@@ -1278,7 +1278,7 @@ MonoBehaviour:
     Kit: NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox
     Piece: mailbox
     State: 
-    At: {x: -349.2, y: -132.048}
+    At: {x: -349.2, y: -132.598}
     Z: 6
     StandsOn: ground
     MountHost: 
@@ -1287,7 +1287,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 4
     HasSortY: 1
-    SortY: -132.048
+    SortY: -132.598
     Layer: 
     Walk: 
     Collider: 
@@ -1303,7 +1303,7 @@ MonoBehaviour:
     - Key: nmc.rig
       Value: '"NmcCreekHouses"'
     - Key: nmc.centre
-      Value: '[-349.2,-132.048]'
+      Value: '[-349.2,-132.598]'
     - Key: nmc.family
       Value: '"prop"'
     - Key: nmc.cat
@@ -1322,7 +1322,7 @@ MonoBehaviour:
     - Key: nmc.lot
       Value: '"lot.nmc_south_shore_estate_1"'
     - Key: nmc.reachBox
-      Value: '[-349.6,-348.8,-132.45,-131.65,5.5,9.2]'
+      Value: '[-349.6,-348.8,-133,-132.2,5.5,9.2]'
     - Key: nmc.ownerScene
       Value: keyscene.nmc_south_shore
     - Key: nmc.type
@@ -1333,7 +1333,7 @@ MonoBehaviour:
     Kit: NmcCreekHouses (north-creek/nmcCreekProps.js), hedge
     Piece: hedge
     State: 
-    At: {x: -317.95, y: -124.56}
+    At: {x: -317.95, y: -125.61}
     Z: 6
     StandsOn: ground
     MountHost: 
@@ -1342,7 +1342,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 4
     HasSortY: 1
-    SortY: -125.06
+    SortY: -126.11
     Layer: 
     Walk: 
     Collider: 
@@ -1362,7 +1362,7 @@ MonoBehaviour:
     - Key: nmc.rig
       Value: '"NmcCreekHouses"'
     - Key: nmc.centre
-      Value: '[-317.95,-124.56]'
+      Value: '[-317.95,-125.61]'
     - Key: nmc.family
       Value: '"prop"'
     - Key: nmc.cat
@@ -1381,7 +1381,7 @@ MonoBehaviour:
     - Key: nmc.lot
       Value: '"lot.nmc_south_shore_estate_2"'
     - Key: nmc.reachBox
-      Value: '[-327.5,-308.4,-134.11,-115.01,5.5,9.2]'
+      Value: '[-327.5,-308.4,-135.16,-116.06,5.5,9.2]'
     - Key: nmc.ownerScene
       Value: keyscene.nmc_south_shore
     - Key: nmc.type
@@ -1947,7 +1947,7 @@ MonoBehaviour:
     Kit: NmcShoreEstates (south-shore/nmcShoreEstates.js), gatePiers
     Piece: gatePiers
     State: 
-    At: {x: -356, y: -128.222}
+    At: {x: -356, y: -126.972}
     Z: 6
     StandsOn: ground
     MountHost: 
@@ -1956,7 +1956,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 4
     HasSortY: 1
-    SortY: -128.622
+    SortY: -127.372
     Layer: 
     Walk: 
     Collider: 
@@ -1977,7 +1977,7 @@ MonoBehaviour:
     - Key: nmc.rig
       Value: '"NmcShoreEstates"'
     - Key: nmc.centre
-      Value: '[-356,-128.222]'
+      Value: '[-356,-126.972]'
     - Key: nmc.family
       Value: '"prop"'
     - Key: nmc.cat
@@ -1996,7 +1996,7 @@ MonoBehaviour:
     - Key: nmc.lot
       Value: '"lot.nmc_south_shore_estate_4"'
     - Key: nmc.reachBox
-      Value: '[-359,-353,-131.22,-125.22,5.5,9.2]'
+      Value: '[-359,-353,-129.97,-123.97,5.5,9.2]'
     - Key: nmc.ownerScene
       Value: keyscene.nmc_south_shore
     - Key: nmc.type
@@ -2007,7 +2007,7 @@ MonoBehaviour:
     Kit: NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox
     Piece: mailbox
     State: 
-    At: {x: -360, y: -130.75}
+    At: {x: -360, y: -130.1}
     Z: 6
     StandsOn: ground
     MountHost: 
@@ -2016,7 +2016,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 4
     HasSortY: 1
-    SortY: -130.75
+    SortY: -130.1
     Layer: 
     Walk: 
     Collider: 
@@ -2032,7 +2032,7 @@ MonoBehaviour:
     - Key: nmc.rig
       Value: '"NmcCreekHouses"'
     - Key: nmc.centre
-      Value: '[-360,-130.75]'
+      Value: '[-360,-130.1]'
     - Key: nmc.family
       Value: '"prop"'
     - Key: nmc.cat
@@ -2051,7 +2051,7 @@ MonoBehaviour:
     - Key: nmc.lot
       Value: '"lot.nmc_south_shore_estate_4"'
     - Key: nmc.reachBox
-      Value: '[-360.4,-359.6,-131.15,-130.35,5.5,9.2]'
+      Value: '[-360.4,-359.6,-130.5,-129.7,5.5,9.2]'
     - Key: nmc.ownerScene
       Value: keyscene.nmc_south_shore
     - Key: nmc.type
@@ -2235,7 +2235,7 @@ MonoBehaviour:
     Kit: NmcCreekHouses (north-creek/nmcCreekProps.js), hedge
     Piece: hedge
     State: 
-    At: {x: -269.8, y: -115.227}
+    At: {x: -269.8, y: -114.227}
     Z: 6
     StandsOn: ground
     MountHost: 
@@ -2244,7 +2244,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 4
     HasSortY: 1
-    SortY: -115.727
+    SortY: -114.727
     Layer: 
     Walk: 
     Collider: 
@@ -2264,7 +2264,7 @@ MonoBehaviour:
     - Key: nmc.rig
       Value: '"NmcCreekHouses"'
     - Key: nmc.centre
-      Value: '[-269.8,-115.227]'
+      Value: '[-269.8,-114.227]'
     - Key: nmc.family
       Value: '"prop"'
     - Key: nmc.cat
@@ -2283,7 +2283,7 @@ MonoBehaviour:
     - Key: nmc.lot
       Value: '"lot.nmc_south_shore_estate_6"'
     - Key: nmc.reachBox
-      Value: '[-286.6,-253,-132.03,-98.43,5.5,9.2]'
+      Value: '[-286.6,-253,-131.03,-97.43,5.5,9.2]'
     - Key: nmc.ownerScene
       Value: keyscene.nmc_south_shore
     - Key: nmc.type
@@ -2566,7 +2566,7 @@ MonoBehaviour:
     Kit: NmcShoreEstates (south-shore/nmcShoreEstates.js), lawnChairs
     Piece: lawnChairs
     State: 
-    At: {x: -250.8, y: -153.6}
+    At: {x: -252, y: -151.95}
     Z: 6
     StandsOn: ground
     MountHost: 
@@ -2575,7 +2575,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 4
     HasSortY: 1
-    SortY: -153.6
+    SortY: -151.95
     Layer: 
     Walk: 
     Collider: 
@@ -2595,7 +2595,7 @@ MonoBehaviour:
     - Key: nmc.rig
       Value: '"NmcShoreEstates"'
     - Key: nmc.centre
-      Value: '[-250.8,-153.6]'
+      Value: '[-252,-151.95]'
     - Key: nmc.family
       Value: '"prop"'
     - Key: nmc.cat
@@ -2618,7 +2618,7 @@ MonoBehaviour:
     - Key: nmc.nightOpts
       Value: '{"lit":true}'
     - Key: nmc.reachBox
-      Value: '[-252.8,-248.8,-155.6,-151.6,5.5,9.2]'
+      Value: '[-254,-250,-153.95,-149.95,5.5,9.2]'
     - Key: nmc.ownerScene
       Value: keyscene.nmc_south_shore
     - Key: nmc.type
@@ -2629,7 +2629,7 @@ MonoBehaviour:
     Kit: NmcShoreEstates (south-shore/nmcShoreEstates.js), flagpole
     Piece: flagpole
     State: 
-    At: {x: -256.4, y: -157}
+    At: {x: -256.85, y: -155.6}
     Z: 6
     StandsOn: ground
     MountHost: 
@@ -2638,7 +2638,7 @@ MonoBehaviour:
     Foot: {x: 0, y: 0}
     Dir: 4
     HasSortY: 1
-    SortY: -157
+    SortY: -155.6
     Layer: 
     Walk: 
     Collider: 
@@ -2654,7 +2654,7 @@ MonoBehaviour:
     - Key: nmc.rig
       Value: '"NmcShoreEstates"'
     - Key: nmc.centre
-      Value: '[-256.4,-157]'
+      Value: '[-256.85,-155.6]'
     - Key: nmc.family
       Value: '"prop"'
     - Key: nmc.cat
@@ -2668,7 +2668,7 @@ MonoBehaviour:
     - Key: nmc.rad
       Value: 0.6
     - Key: nmc.reachBox
-      Value: '[-257,-254,-157.6,-156.4,5.8,14.2]'
+      Value: '[-257.45,-254.45,-156.2,-155,5.8,14.2]'
     - Key: nmc.def
       Value: '{"name":"A flagpole","defType":"SetPieceDef","kit":"NmcShoreEstates
         (south-shore/nmcShoreEstates.js), flagpole","faces":"S (dir 4)"}'

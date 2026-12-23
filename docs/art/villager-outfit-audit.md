@@ -57,21 +57,21 @@ Starter outfits (wardrobe, on the fisher body): Harbour Teal (teal / white), Oil
 | 4 | Sam Landry | St Peters | `SamLandry` -> `char_build.boy` | boy | sweater + trousers / watchcap | outfit navy, shirt red, hat navy | - | no |
 | 5 | Lucie Landry | St Peters | `LucieLandry` -> `char_build.girl` | girl | workshirt + trousers / no hat | outfit moss, shirt cream | - | no |
 | 6 | Rose MacIsaac | St Peters | `RoseMacIsaac` -> `char_build.cutter` | cutter | apron + trousers / no hat | outfit moss, shirt ochre, trim rubber | 10, 22 | `char_build.cutter` + outfit moss, shirt ochre, apronCol rubber |
-| 7 | Marguerite LeBlanc | St Peters | `MargueriteLeBlanc` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 12, 17, 20 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
+| 7 | Marguerite LeBlanc | St Peters | `MargueriteLeBlanc` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 12, 17, 20, 41 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
 | 8 | Eileen Doiron | St Peters | `EileenDoiron` -> `char_build.nan` | nan | skirt / kerchief | outfit slate, shirt cream, hat rust | - | `char_build.nan` + outfit slate, shirt cream, hatCol rust |
 | 9 | Junior Poirier | St Peters | `JuniorPoirier` -> `char_build.hand` | hand | workshirt + trousers / ballcap | outfit slate, shirt ochre, hat navy | 13 | `char_build.hand` + outfit slate, shirt ochre, hatCol navy |
 | 10 | Monique Landry | St Peters | `MoniqueLandry` -> `char_build.cutter` | cutter | apron + trousers / no hat | outfit moss, shirt ochre, trim rubber | 6, 22 | `char_build.cutter` + outfit moss, shirt ochre, apronCol rubber |
-| 11 | Angus Gillis | St Peters | `AngusGillis` -> `char_build.fisher` | fisher | overalls / no hat | outfit teal, shirt white | 16, 21 | `char_build.fisher` + outfit teal, shirt white; starter `outfit.harbour_teal` |
-| 12 | Theresa Gillis | St Peters | `TheresaGillis` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 7, 17, 20 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
+| 11 | Angus Gillis | St Peters | `AngusGillis` -> `char_build.fisher` | fisher | overalls / no hat | outfit teal, shirt white | 16, 21, 39 | `char_build.fisher` + outfit teal, shirt white; starter `outfit.harbour_teal` |
+| 12 | Theresa Gillis | St Peters | `TheresaGillis` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 7, 17, 20, 41 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
 | 13 | Dougie MacNeil | St Peters | `DougieMacNeil` -> `char_build.hand` | hand | workshirt + trousers / ballcap | outfit slate, shirt ochre, hat navy | 9 | `char_build.hand` + outfit slate, shirt ochre, hatCol navy |
-| 14 | Rene Chiasson | St Peters | `ReneChiasson` -> `char_build.deckboss` | deckboss | vest + trousers / flatcap | outfit navy, shirt slate, hat char | 19 | `char_build.deckboss` + outfit navy, shirt slate, hatCol char |
+| 14 | Rene Chiasson | St Peters | `ReneChiasson` -> `char_build.deckboss` | deckboss | vest + trousers / flatcap | outfit navy, shirt slate, hat char | 19, 40 | `char_build.deckboss` + outfit navy, shirt slate, hatCol char |
 | 15 | Paul Landry | St Peters | `PaulLandry` -> `char_build.skipper` | skipper | oilskins / souwester | outfit oil, shirt navy, hat oil | 3 | `char_build.skipper` + outfit oil, shirt navy, hatCol oil |
-| 16 | Alban Doucet | St Peters | `AlbanDoucet` -> `char_build.fisher` | fisher | overalls / no hat | outfit teal, shirt white | 11, 21 | `char_build.fisher` + outfit teal, shirt white; starter `outfit.harbour_teal` |
-| 17 | Odile Marchand | St Peters (the Whelps cottage) | `OdileMarchand` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 7, 12, 20 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
+| 16 | Alban Doucet | St Peters | `AlbanDoucet` -> `char_build.fisher` | fisher | overalls / no hat | outfit teal, shirt white | 11, 21, 39 | `char_build.fisher` + outfit teal, shirt white; starter `outfit.harbour_teal` |
+| 17 | Odile Marchand | St Peters (the Whelps cottage) | `OdileMarchand` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 7, 12, 20, 41 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
 | 18 | Hubert Gaudet | St Peters (The Dory & Lantern) | `HubertGaudet` -> `char_build.hubert` | hubert (skipper body) | apron + trousers / no hat | outfit char, shirt white, trim canvas | - | `char_build.cutter` + outfit char, shirt white, apronCol canvas |
-| 19 | Wendell Arsenault | Nine Mile Creek | `WendellArsenault` -> `char_build.deckboss` | deckboss | vest + trousers / flatcap | outfit navy, shirt slate, hat char | 14 | `char_build.deckboss` + outfit navy, shirt slate, hatCol char |
-| 20 | Claudette Boudreau | Nine Mile Creek | `ClaudetteBoudreau` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 7, 12, 17 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
-| 21 | Lionel Cormier | Nine Mile Creek | `LionelCormier` -> `char_build.fisher` | fisher | overalls / no hat | outfit teal, shirt white | 11, 16 | `char_build.fisher` + outfit teal, shirt white; starter `outfit.harbour_teal` |
+| 19 | Wendell Arsenault | Nine Mile Creek | `WendellArsenault` -> `char_build.deckboss` | deckboss | vest + trousers / flatcap | outfit navy, shirt slate, hat char | 14, 40 | `char_build.deckboss` + outfit navy, shirt slate, hatCol char |
+| 20 | Claudette Boudreau | Nine Mile Creek | `ClaudetteBoudreau` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 7, 12, 17, 41 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
+| 21 | Lionel Cormier | Nine Mile Creek | `LionelCormier` -> `char_build.fisher` | fisher | overalls / no hat | outfit teal, shirt white | 11, 16, 39 | `char_build.fisher` + outfit teal, shirt white; starter `outfit.harbour_teal` |
 | 22 | Bernadette Pitre | Nine Mile Creek | `BernadettePitre` -> `char_build.cutter` | cutter | apron + trousers / no hat | outfit moss, shirt ochre, trim rubber | 6, 10 | `char_build.cutter` + outfit moss, shirt ochre, apronCol rubber |
 | 23 | Leo Arsenault | Nine Mile Creek | `ArsenaultLeo`.Skipper -> `visual.leo_arsenault_iso` | leo_arsenault | oilskins / ballcap | outfit navy, shirt red, hat rust | - | no |
 | 24 | Armand Chiasson | St Peters | `StPetersArrivalSkipper`.Skipper -> `visual.armand_chiasson_iso` | armand_chiasson | sweater + trousers / souwester | outfit char, shirt ochre, hat char | - | no |
@@ -89,8 +89,11 @@ Starter outfits (wardrobe, on the fisher body): Harbour Teal (teal / white), Oil
 | 36 | Vey Corren | Heron View golf | `VeyCorren` -> `char_build.vey_corren` | hand | workshirt + trousers / ballcap | outfit char, shirt moss, hat char | - | `char_build.hand` + outfit char, shirt moss, hatCol char |
 | 37 | Ione Merrow | Heron View golf | `IoneMerrow` -> `char_build.ione_merrow` | nan | skirt / kerchief | outfit khaki, shirt ochre, hat oat | - | `char_build.nan` + outfit khaki, shirt ochre, hatCol oat |
 | 38 | Pell Wickett | Heron View golf | `PellWickett` -> `char_build.pell_wickett` | hand | workshirt + trousers / ballcap | outfit cream, shirt cream, hat navy | - | `char_build.hand` + outfit cream, shirt cream, hatCol navy |
+| 39 | Fernand Comeau | St Peters | `FernandComeau` -> `char_build.fisher` | fisher | overalls / no hat | outfit teal, shirt white | 11, 16, 21 | `char_build.fisher` + outfit teal, shirt white; starter `outfit.harbour_teal` |
+| 40 | Raymond Poirier | St Peters | `RaymondPoirier` -> `char_build.deckboss` | deckboss | vest + trousers / flatcap | outfit navy, shirt slate, hat char | 14, 19 | `char_build.deckboss` + outfit navy, shirt slate, hatCol char |
+| 41 | Gisèle Poirier | St Peters | `GiselePoirier` -> `char_build.packer` | packer | apron + trousers / kerchief | outfit slate, shirt white, hat teal, trim canvas | 7, 12, 17, 20 | `char_build.packer` + outfit slate, shirt white, hatCol teal, apronCol canvas |
 
-**15 pairs match or nearly match today (15 exact, 0 near), and 27 of 38 drawn characters are within the creator's reach.**
+**24 pairs match or nearly match today (24 exact, 0 near), and 30 of 41 drawn characters are within the creator's reach.**
 
 <details><summary>Every matching pair today</summary>
 
@@ -100,15 +103,24 @@ Starter outfits (wardrobe, on the fisher body): Harbour Teal (teal / white), Oil
 - #7 Marguerite LeBlanc ~ #12 Theresa Gillis: exact
 - #7 Marguerite LeBlanc ~ #17 Odile Marchand: exact
 - #7 Marguerite LeBlanc ~ #20 Claudette Boudreau: exact
+- #7 Marguerite LeBlanc ~ #41 Gisèle Poirier: exact
 - #9 Junior Poirier ~ #13 Dougie MacNeil: exact
 - #10 Monique Landry ~ #22 Bernadette Pitre: exact
 - #11 Angus Gillis ~ #16 Alban Doucet: exact
 - #11 Angus Gillis ~ #21 Lionel Cormier: exact
+- #11 Angus Gillis ~ #39 Fernand Comeau: exact
 - #12 Theresa Gillis ~ #17 Odile Marchand: exact
 - #12 Theresa Gillis ~ #20 Claudette Boudreau: exact
+- #12 Theresa Gillis ~ #41 Gisèle Poirier: exact
 - #14 Rene Chiasson ~ #19 Wendell Arsenault: exact
+- #14 Rene Chiasson ~ #40 Raymond Poirier: exact
 - #16 Alban Doucet ~ #21 Lionel Cormier: exact
+- #16 Alban Doucet ~ #39 Fernand Comeau: exact
 - #17 Odile Marchand ~ #20 Claudette Boudreau: exact
+- #17 Odile Marchand ~ #41 Gisèle Poirier: exact
+- #19 Wendell Arsenault ~ #40 Raymond Poirier: exact
+- #20 Claudette Boudreau ~ #41 Gisèle Poirier: exact
+- #21 Lionel Cormier ~ #39 Fernand Comeau: exact
 
 </details>
 
@@ -130,7 +142,7 @@ Starter outfits (wardrobe, on the fisher body): Harbour Teal (teal / white), Oil
 | 12 | Theresa Gillis | changed | packer | coveralls / kerchief | outfit sky, hat white | a white kerchief over pale blue coveralls | `char_build.theresa_gillis` new, NpcDef.Build points at it |
 | 13 | Dougie MacNeil | changed | hand | apron + trousers / ballcap | outfit char, shirt red, hat teal, trim orange | an orange rubber gutting apron | `char_build.dougie_macneil` new, NpcDef.Build points at it |
 | 14 | Rene Chiasson | changed | deckboss | breton + trousers / flatcap | outfit navy, shirt cream, hat char, trim red | a red-striped breton top | `char_build.rene_chiasson` new, NpcDef.Build points at it |
-| 15 | Paul Landry | changed | skipper | workshirt + trousers / flatcap | outfit khaki, shirt sky, hat oat | an oat flat cap | `char_build.paul_landry` new, NpcDef.Build points at it |
+| 15 | Paul Landry | changed | deckboss | workshirt + trousers / flatcap | outfit khaki, shirt sky, hat oat | an oat flat cap | `char_build.paul_landry` new, NpcDef.Build points at it |
 | 16 | Alban Doucet | changed | fisher | greatcoat / watchcap | outfit navy, shirt white, hat black, trim red (hair salt) | a red scarf on a navy greatcoat | `char_build.alban_doucet` new, NpcDef.Build points at it |
 | 17 | Odile Marchand | changed | packer | cardigan + longskirt / sunhat | outfit teal, shirt cream, hat straw | a straw sun hat | `char_build.odile_marchand` new, NpcDef.Build points at it |
 | 18 | Hubert Gaudet | kept (owner decision) | hubert | apron + trousers / no hat | outfit char, shirt white, trim canvas | bareheaded, salt hair and full beard over a white shirt and a canvas bar apron | `char_build.hubert` unchanged |
@@ -154,6 +166,9 @@ Starter outfits (wardrobe, on the fisher body): Harbour Teal (teal / white), Oil
 | 36 | Vey Corren | proposal | hand | tee + trousers / no hat | outfit char, shirt moss (hair black) | a green polo (approved: close cropped hair, teal polo, charcoal slacks) | proposal only; `char_build.vey_corren` unchanged (golf lane) |
 | 37 | Ione Merrow | proposal | nan | cardigan + trousers / no hat | outfit orange, shirt white (hair white) | an amber cardigan (approved: white curls, amber cardigan, brown slacks) | proposal only; `char_build.ione_merrow` unchanged (golf lane) |
 | 38 | Pell Wickett | proposal | hand | sweater + trousers / ballcap | outfit cream, shirt cream, hat navy (hair sand) | a blue cap (approved: sandy hair, blue cap, cream pullover) | proposal only; `char_build.pell_wickett` unchanged (golf lane) |
+| 39 | Fernand Comeau | new | fisher | cardigan + trousers / flatcap | outfit char, shirt sky, hat navy (hair grey) | a charcoal cardigan over a blue check shirt, under a navy flat cap | `char_build.fernand_comeau` new, NpcDef.Build points at it |
+| 40 | Raymond Poirier | new | deckboss | overalls / ballcap | outfit denim, shirt red, hat teal | denim bib overalls over a red shirt, under a teal ball cap | `char_build.raymond_poirier` new, NpcDef.Build points at it |
+| 41 | Gisèle Poirier | new | packer | cardigan + longskirt / kerchief | outfit moss, shirt cream, hat rust | a rust kerchief over a moss cardigan and long skirt | `char_build.gisele_poirier` new, NpcDef.Build points at it |
 
 **After: 0 matching pairs between characters. Within the creator's reach: #18 Hubert Gaudet (`char_build.cutter` + outfit char, shirt white, apronCol canvas).**
 
@@ -191,7 +206,7 @@ Watch list (not a match by the rule: the same garment and main colour, but a dif
 - **#12 Theresa Gillis** (cannery hand): Was the packer body exactly (shared with Marguerite, Claudette, Odile).
 - **#13 Dougie MacNeil** (cannery hand): Was the deckhand body exactly (shared with Junior and Ross).
 - **#14 Rene Chiasson** (cannery hand): Was the deck boss body exactly (shared with Wendell and Marie's figure).
-- **#15 Paul Landry** (Monique's husband, the family's garden rows): Was the skipper body exactly (shared with Hector and Leo).
+- **#15 Paul Landry** (Monique's husband, the family's garden rows): Was the skipper body exactly (shared with Hector and Leo). Owner, 2026-12-19 (St Peters families, question 7): the father of a 7- and a 9-year-old moves from the elder skipper body to the adult deck boss body (Rene Chiasson's and Wendell Arsenault's face); clothes and a bake only, and his cut and colours are kept.
 - **#16 Alban Doucet** (the lightkeeper): Wore the player's own body and overalls. Salt hair takes him off the player's blond.
 - **#17 Odile Marchand** (watches the Whelps from her bench): Was the packer body exactly.
 - **#18 Hubert Gaudet** (tavern keeper): 2026-12-03, baked with The Dory & Lantern: his own outfit (char_build.hubert, skin charskin.hubert) on the skipper's elder body, a white shirt and a canvas bar apron, bareheaded. Kept as baked: the hat off is what tells him from Hector and Basil.
@@ -215,6 +230,9 @@ Watch list (not a match by the rule: the same garment and main colour, but a dif
 - **#36 Vey Corren** (golf visitor): Today the deckhand body recoloured. Rig limit: there is no teal shirt ramp; moss is the nearest.
 - **#37 Ione Merrow** (golf visitor): Today the nan's skirt, shawl and kerchief recoloured: the creator's nan body. Owner, 2026-12-05: the oil-yellow cardigan read as the creator's Oilskins, so the amber is the orange ramp, far from every creator Oilskins colour. Rig limit: the slacks take the cardigan's colour.
 - **#38 Pell Wickett** (golf visitor): Today the deckhand body recoloured.
+- **#39 Fernand Comeau** (Marguerite LeBlanc's husband, the store's back room and counter): Owner, 2026-12-19 (St Peters families, batch 1): new, on the fisher body (Angus Gillis', Alban Doucet's, Lionel Cormier's and Dan Peters' face). A grey cardigan over a check shirt, dark trousers and a flat cap: the rig draws a cardigan's legs in the cardigan's colour, so the cardigan is charcoal and the trousers dark with it; the check shirt is the sky ramp. Grey hair takes him off the player's blond.
+- **#40 Raymond Poirier** (Junior Poirier's father at the white farmhouse: hens, the field and odd jobs): Owner, 2026-12-19 (St Peters families, batch 1): new, on the deck boss body (Rene Chiasson's and Wendell Arsenault's face). Overalls over a red check shirt and a ball cap, as the families proposal asked.
+- **#41 Gisèle Poirier** (Raymond's wife at the white farmhouse, the west garden rows): Owner, 2026-12-19 (St Peters families, batch 1): new, on the packer body (Marguerite LeBlanc's, Theresa Gillis', Odile Marchand's, Claudette Boudreau's, Marie Gallant's and Celeste Bernard's face). A long skirt, a cardigan and a kerchief, as the families proposal asked; the rig draws the skirt in the cardigan's colour.
 
 ## Not drawn, so not dressed
 

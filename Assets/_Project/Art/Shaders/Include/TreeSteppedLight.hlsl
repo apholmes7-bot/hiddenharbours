@@ -60,6 +60,14 @@
 #define TREE_STEP_MAT_BARK 3
 #define TREE_STEP_MAT_TWIG 4
 #define TREE_STEP_MAT_SNOW 5
+// the apple's fruit (TreeRig6.MAT.FRUIT): a seventh ramp column on a species that bears; lit as the leaf mass it hangs
+// in (the rig's light treats every pixel of a clump as foliage). No other species has a texel of it.
+#define TREE_STEP_MAT_FRUIT 6
+
+bool TreeStepIsFoliage(uint material)
+{
+    return material == TREE_STEP_MAT_FOL_A || material == TREE_STEP_MAT_FOL_B || material == TREE_STEP_MAT_FRUIT;
+}
 #define TREE_STEP_BANDS 4
 
 // ---- the lamp -----------------------------------------------------------------------------------------------
@@ -186,7 +194,7 @@ int TreeStepRigLampSteps(uint material, float eastTrueM, float heightTrueM, bool
                       float lampEastM, float lampSouthM, float lampUpM, float rangeM, float power,
                       float lowestMassTrueM)
 {
-    bool foliage = material == TREE_STEP_MAT_FOL_A || material == TREE_STEP_MAT_FOL_B;
+    bool foliage = TreeStepIsFoliage(material);
     bool wood = material == TREE_STEP_MAT_BARK || material == TREE_STEP_MAT_TWIG;
     if (power <= 0.0 || rangeM <= 0.0 || !(foliage || wood)) return 0;
     float east = eastTrueM * TREE_STEP_BAKE_SCALE;
@@ -228,7 +236,7 @@ int TreeStepLampSteps(uint material, float eastTrueM, float heightTrueM, bool sn
 {
     int s = TreeStepRigLampSteps(material, eastTrueM, heightTrueM, snowed, n, lampEastM, lampSouthM, lampUpM,
                                  rangeM, power, lowestMassTrueM);
-    bool foliage = material == TREE_STEP_MAT_FOL_A || material == TREE_STEP_MAT_FOL_B;
+    bool foliage = TreeStepIsFoliage(material);
     if (s > 0 || !broadleaf || !foliage || power <= 0.0 || rangeM <= 0.0) return s;
     float east = eastTrueM * TREE_STEP_BAKE_SCALE, up = heightTrueM * TREE_STEP_BAKE_SCALE;
     float mr = TREE_STEP_LAMP_MASS_RADIUS_TRUE_M * TREE_STEP_BAKE_SCALE;

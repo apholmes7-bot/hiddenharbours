@@ -175,8 +175,10 @@ namespace HiddenHarbours.App.Editor
             Doc current = ExistingRoot(scene, name), template = current ?? scene.RootNamed(oldName);
             var ids = new IdAllocator(scene, current == null ? new HashSet<long>() : scene.SubtreeOf(current.FileId));
             long go = Allocate(ids, name, "go"), tr = Allocate(ids, name, "tr");
-            var monos = scene.ComponentsOf(template).Where(d => scripts.Any(d.IsScript)).ToArray();
-            if (monos.Length == 0) throw new Refusal(name + ": no vendor template.");
+            var monos = scene.ComponentsOf(template).Where(d => scripts.Any(d.IsScript)).ToList();
+            if (monos.Count == 0) throw new Refusal(name + ": no vendor template.");
+            if (name == NineMileCreekWharfYard.CatalogueName)
+                monos.AddRange(StoreWiringPatch.MissingYardVendors(scene, template));
             var map = monos.ToDictionary(d => d.FileId, d => Allocate(ids, name, d.Field("m_EditorClassIdentifier") + "/" + d.Field("_offer")));
             map[template.FileId] = go; map[scene.TransformOf(template).FileId] = tr;
             var talk = talkNpc == null ? default : TalkAnchor(ids, name, go, talkNpc);

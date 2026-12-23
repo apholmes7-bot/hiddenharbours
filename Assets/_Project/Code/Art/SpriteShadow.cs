@@ -75,6 +75,7 @@ namespace HiddenHarbours.Art
         private static readonly int IdShadowUV     = Shader.PropertyToID("_ShadowUV");
         private static readonly int IdShadowUVPerUnit = Shader.PropertyToID("_ShadowUVPerUnit");
         private static readonly int IdShadowSelfRect = Shader.PropertyToID("_ShadowSelfRect");
+        private static readonly int IdShadowCastFloor = Shader.PropertyToID("_ShadowCastFloor");
         private static readonly int IdEdgeSoftness = Shader.PropertyToID("_EdgeSoftness");
         private static readonly int IdGroundContact = Shader.PropertyToID("_GroundContact");
         private static readonly int IdSunDir        = Shader.PropertyToID("_SunDir");
@@ -85,6 +86,18 @@ namespace HiddenHarbours.Art
         private static readonly int IdFootMap    = Shader.PropertyToID("_FootMap");
         private static readonly int IdFootUV     = Shader.PropertyToID("_FootUV");
         private static readonly int IdFootShape  = Shader.PropertyToID("_FootShape");
+        private static readonly int IdDeckOccluderId    = Shader.PropertyToID("_HHDeckOccluderId");
+        private static readonly int IdDeckOccluderIdTop = Shader.PropertyToID("_HHDeckOccluderIdTop");
+
+        /// <summary>The shader a caster aboard a mesh hull draws through, so the hull's own parts can stand in
+        /// front of it (the deck-occupant seam).</summary>
+        public const string DeckOccludedShaderName = "HiddenHarbours/DeckOccludedSprite";
+
+        // The caster's deck-occupant ids, read from its own block (see PublishDeckOccluder). The material is
+        // checked only when it changes, so a caster that is not aboard pays one reference compare a tick.
+        private MaterialPropertyBlock _casterBlock;
+        private Material _occluderCheckedFor;
+        private bool _casterAboard;
 
         // ONE shared fallback material for the missing-Resources path, minted at most once across ALL
         // casters (the normal path loads Resources/SpriteShadow.mat). A per-instance Material here would
@@ -290,6 +303,45 @@ namespace HiddenHarbours.Art
             set => _footOffset = value;
         }
 
+        // ── the cast floor ──────────────────────────────────────────────────────────────────────────
+        private float _castFloorBelowPivot = float.PositiveInfinity;
+
+        /// <summary>
+        /// How far BELOW the pivot, in the caster's local units, its picture still casts; rows drawn lower than
+        /// that receive the shadow but throw no silhouette of their own.
+        /// Infinity (the default) is no floor: every caster casts exactly as before. Set by
+        /// <see cref="SunCasterInstaller"/> from a <see cref="SunCastFloor"/> on the caster: a building whose
+        /// pivot is the centre of its ground footprint draws its front wall below the pivot, and low entry steps
+        /// drawn out below that wall's foot would otherwise rake south like a wall-high slab.
+        /// </summary>
+        public float CastFloorBelowPivot
+        {
+            get => _castFloorBelowPivot;
+            set
+            {
+                float next = value >= 0f ? value : float.PositiveInfinity;
+                if (next.Equals(_castFloorBelowPivot)) return;
+                _castFloorBelowPivot = next;
+                if (isActiveAndEnabled && _shadow != null) Tick();   // published at once, not at the next refresh
+            }
+        }
+
+        /// <summary>The value published to the shader when there is no floor: far below any picture.</summary>
+        public const float NoCastFloor = -1000000f;
+
+        /// <summary>
+        /// The cast floor in the shader's units (caster heights above the pivot, the same as its upFrac) for a
+        /// floor <paramref name="metresBelowPivot"/> under the pivot of a caster
+        /// <paramref name="casterLocalHeight"/> tall. No floor (infinite, NaN or negative) or no height gives
+        /// <see cref="NoCastFloor"/>. Pure.
+        /// </summary>
+        public static float CastFloorUpFrac(float metresBelowPivot, float casterLocalHeight)
+        {
+            if (!(metresBelowPivot >= 0f) || float.IsInfinity(metresBelowPivot) || !(casterLocalHeight > 1e-6f))
+                return NoCastFloor;
+            return -metresBelowPivot / casterLocalHeight;
+        }
+
         // ── a caster in the air ─────────────────────────────────────────────────────────────────────
         // Everything above treats the caster as an upright standee, which is right for a tree, a post or
         // a figure and wrong for a bird on the wing: seen by the sun a flying gull is FLAT, so its shadow
@@ -356,7 +408,11 @@ namespace HiddenHarbours.Art
         }
 
         private bool _castOnWalkingDeck;
-        private bool CasterVisible => _caster != null && !(_artExcluded && _silhouetteOverride == null) && !Quiet &&
+        // A supported pallet already has its contact on the host and shares its ground shadow.
+        // Projecting another standing silhouette here paints a second shadow across the cab.
+        private ILiftable _load;
+        private bool _onBed;
+        private bool CasterVisible => !_onBed && _caster != null && !(_artExcluded && _silhouetteOverride == null) && !Quiet &&
             (_caster.enabled || (_castOnWalkingDeck && DeckStance.IsActive));
 
         // ── what the shadow traces when the caster is drawn some other way ─────────────────────────
@@ -382,10 +438,21 @@ namespace HiddenHarbours.Art
             }
         }
 
+        /// <summary>
+        /// Where the override's feet stand relative to the caster's, world metres (zero by default, and
+        /// ignored without an override). For a mesh figure drawn away from its hidden body: a moored
+        /// skipper stands on his deck while his body stays at the hull's pivot, and his shadow was cast from
+        /// the pivot, as a fragment of him clipped by the outline's window (the 12-17 sixth review: a hooked
+        /// mark on the wall by the doorway and dark fragments on the deck where he used to stand).
+        /// </summary>
+        public Vector3 SilhouetteFeetShift { get; set; }
+
+        private Vector3 CastShift => _silhouetteOverride != null ? SilhouetteFeetShift : Vector3.zero;
+
         /// <summary>Whether the caster's own visibility rules would show a shadow now, whatever its shape:
         /// an owner that traces an override asks this first, so nothing is traced for a shadow nobody
         /// sees (the rower at the oars, whose body is disabled off a walking deck).</summary>
-        public bool WouldCast => isActiveAndEnabled && _caster != null && !Quiet &&
+        public bool WouldCast => !_onBed && isActiveAndEnabled && _caster != null && !Quiet &&
             (_caster.enabled || (_castOnWalkingDeck && DeckStance.IsActive));
 
         /// <summary>The sprite the shadow is cast from this frame: the override, else the caster's own.</summary>
@@ -681,6 +748,8 @@ namespace HiddenHarbours.Art
         private void Awake()
         {
             _caster = GetComponent<SpriteRenderer>();
+            _load = GetComponentInParent<ILiftable>();
+            _onBed = _load?.Support == LoadSupportKind.VehicleBed;
             _mpb = new MaterialPropertyBlock();
             _resolvedProfile = _profile != null ? _profile : Resources.Load<DayNightProfile>("DayNightProfile");
             if (_resolvedProfile == null) _resolvedProfile = DayNightProfile.CreateDefault();
@@ -737,9 +806,9 @@ namespace HiddenHarbours.Art
             bool flipX = _silhouetteOverride == null && _caster.flipX;   // an override is the drawn shape
             bool flipY = _silhouetteOverride == null && _caster.flipY;
 
-            Vector3 foot = transform.TransformPoint(new Vector3(0f, -_footOffset, 0f));
+            Vector3 foot = transform.TransformPoint(new Vector3(0f, -_footOffset, 0f)) + CastShift;
             LampShadowMath.SpriteWorldRect(
-                (Vector2)transform.position, transform.lossyScale, sprite.rect, sprite.pivot,
+                (Vector2)(transform.position + CastShift), transform.lossyScale, sprite.rect, sprite.pivot,
                 sprite.pixelsPerUnit, flipX, flipY, out Vector2 min, out Vector2 max);
 
             state.Foot = new Vector2(foot.x, foot.y);
@@ -763,6 +832,11 @@ namespace HiddenHarbours.Art
         // the throttle); both are cheap, and the heavier light recompute stays throttled in Update.
         private void LateUpdate()
         {
+            if (_load != null && _onBed != (_load.Support == LoadSupportKind.VehicleBed))
+            {
+                _onBed = _load.Support == LoadSupportKind.VehicleBed;
+                Tick();
+            }
             SyncSilhouette();
             PoseShadow();
             SyncFootOffset();
@@ -819,6 +893,34 @@ namespace HiddenHarbours.Art
         /// The <c>_ShadowUVPerUnit</c> block: xy = uv per object unit, z = the foot offset in local units.
         /// Recorded as published, so <see cref="SyncFootOffset"/> rewrites only on a change.
         /// </summary>
+        /// <summary>
+        /// Copy the caster's deck-occupant id range (<c>_HHDeckOccluderId</c>, <c>_HHDeckOccluderIdTop</c>) into
+        /// <paramref name="block"/>, so wherever the hull's own parts stand in front of a caster aboard her (a
+        /// skipper inside her wheelhouse), the shade it throws is hidden there just as the caster is: a man under
+        /// a roof throws no shade over the roof. A caster not drawn through the deck-occluded shader publishes
+        /// zero, which the shadow shader takes as "nothing in front of it", exactly as before.
+        /// </summary>
+        private void PublishDeckOccluder(MaterialPropertyBlock block)
+        {
+            float id = 0f, top = 0f;
+            Material material = _caster != null ? _caster.sharedMaterial : null;
+            if (!ReferenceEquals(material, _occluderCheckedFor))
+            {
+                _occluderCheckedFor = material;
+                _casterAboard = material != null && material.shader != null &&
+                                material.shader.name == DeckOccludedShaderName;
+            }
+            if (_casterAboard && _caster.HasPropertyBlock())
+            {
+                _casterBlock ??= new MaterialPropertyBlock();
+                _caster.GetPropertyBlock(_casterBlock);
+                id = _casterBlock.GetFloat(IdDeckOccluderId);
+                top = _casterBlock.GetFloat(IdDeckOccluderIdTop);
+            }
+            block.SetFloat(IdDeckOccluderId, id);
+            block.SetFloat(IdDeckOccluderIdTop, top);
+        }
+
         /// <summary>
         /// Write the shade arm's self lookup into <paramref name="block"/>: <c>_ShadowUVPerUnit</c> (uv per
         /// unit, foot offset) and <c>_ShadowSelfRect</c> (the caster's own cell). Every write of either goes
@@ -1029,8 +1131,8 @@ namespace HiddenHarbours.Art
             // judged by the majority of its foot and its drawn bounds). Asked only when the profile has a
             // water rule at all, so a land-only profile does not sample the terrain.
             bool overWater = ShadowOnWater.AnyRule(look) &&
-                             (_caster != null ? ShadowOnWater.IsOverWater(transform.position, _caster.bounds)
-                                              : ShadowOnWater.IsOverWater(transform.position));
+                             (_caster != null ? ShadowOnWater.IsOverWater(transform.position + CastShift, _caster.bounds)
+                                              : ShadowOnWater.IsOverWater(transform.position + CastShift));
             lenMul = ShadowOnWater.LengthMultiplier(lenMul, overWater, look.WaterMaxLength);
             alpha *= ShadowOnWater.AlphaScale(elevation, overWater, look.HullWaterLowSunAlpha,
                                               look.HullWaterFullSunElevation, look.WaterAlpha);
@@ -1067,6 +1169,10 @@ namespace HiddenHarbours.Art
             // first frame without depending on a silhouette swap ever happening.
             _mpb.SetVector(IdShadowUV, _shearMap);
             PublishSelfLookup(_mpb);
+            // Republished every tick: a property block is sticky, and the default must read as no floor.
+            _mpb.SetFloat(IdShadowCastFloor,
+                CastFloorUpFrac(_castFloorBelowPivot, cast != null ? cast.bounds.size.y : 0f));
+            PublishDeckOccluder(_mpb);
             _mpb.SetFloat(IdEdgeSoftness, look.EdgeSoftness);
             // 0 = draw this caster's sheared SILHOUETTE. Published explicitly rather than left to the
             // material's default, because a MaterialPropertyBlock is STICKY: the pool below sets this on
@@ -1176,6 +1282,7 @@ namespace HiddenHarbours.Art
             _pool.transform.localScale = new Vector3(size.x / parentX, size.y / parentY, 1f);
 
             _pool.GetPropertyBlock(_mpb);
+            PublishDeckOccluder(_mpb);
             _mpb.SetColor(IdShadowColor, new Color(color.r, color.g, color.b, poolAlpha));
             // ⚠️ ONE float carries BOTH "this is a pool" and "this is its softness", and the shader's mode
             // test is `> 0`. So a hard-edged pool (softness 0) must still publish something positive or it
@@ -1229,6 +1336,7 @@ namespace HiddenHarbours.Art
             float alpha = castAlpha * look.TrunkFootAlpha;
 
             _pool.GetPropertyBlock(_mpb);
+            PublishDeckOccluder(_mpb);
             _mpb.SetTexture(IdFootTex, tex);
             _mpb.SetFloat(IdFootShade, 1f);
             // Ground mode in the shader (no shear, no cast-path self-exclusion); the foot flag picks its shape.
@@ -1267,7 +1375,7 @@ namespace HiddenHarbours.Art
             // WORLD-space _ShadowDir in the vertex stage — stays correct even if the caster sprite itself
             // rotates (a top-down boat turning); only its on-screen size tracks the caster (localScale 1, so it
             // inherits the parent's scale and matches the caster's footprint).
-            Vector3 footWorld = transform.TransformPoint(new Vector3(0f, -_footOffset, 0f));
+            Vector3 footWorld = transform.TransformPoint(new Vector3(0f, -_footOffset, 0f)) + CastShift;
             if (_pixelSnap && _pixelsPerUnit > 0f)
             {
                 // Snap the WORLD anchor to the pixel grid so the swinging shadow stays crisp pixel art.

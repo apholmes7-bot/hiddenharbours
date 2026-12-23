@@ -72,6 +72,8 @@ namespace HiddenHarbours.App.Editor
             public int Storey;
             public Vector2[] StairApproach;
             public Vector2 StairHead;
+            /// <summary>Ground-floor seats: the way across the room from the door, door end first, or null.</summary>
+            public Vector2[] InsideWay;
         }
 
         /// <summary>
@@ -268,6 +270,10 @@ namespace HiddenHarbours.App.Editor
                         new[] { "    Storey: " + row.Storey, "    StairApproach:" }
                             .Concat((row.StairApproach ?? new Vector2[0]).Select(p => "    - " + Vec2Yaml(p)))
                             .Concat(new[] { "    StairHead: " + Vec2Yaml(row.StairHead) }));
+                // Promo clip 2: a ground-floor seat is walked to by the barroom's aisle, not through the tables.
+                else if (row.InsideWay != null && row.InsideWay.Length > 0)
+                    entry += "\n" + string.Join("\n",
+                        new[] { "    InsideWay:" }.Concat(row.InsideWay.Select(p => "    - " + Vec2Yaml(p))));
                 if (!text.ContainsKey(row.Id)) order.Add(row.Id);
                 text[row.Id] = entry;
             }
@@ -289,10 +295,11 @@ namespace HiddenHarbours.App.Editor
             // The junction's via start is where the OTHER nodes' bends end, as the lane table's own builder counts
             // it (StPetersRoutines.BuildLaneTable), and never the count of lines under _via: the landing step's
             // rewrite leaves a stale tail line there that no node points at, and counting it put this node one
-            // past the builder, so the landing step always had one edit left.
+            // past the builder, so the landing step always had one edit left. Only the nodes BEFORE it count, as the
+            // builder adds them in order: a node appended after it (Basil's door yard, 2026-12-15) owns a later slice.
             int viaTotal = 0;
             for (int i = 0; i < names.Count; i++)
-                if (i != at) viaTotal = Math.Max(viaTotal, viaStart[i] + viaCount[i]);
+                if (at < 0 || i < at) viaTotal = Math.Max(viaTotal, viaStart[i] + viaCount[i]);
             string l = lanes.Text;
             if (at < 0)
             {
@@ -304,7 +311,9 @@ namespace HiddenHarbours.App.Editor
             }
             else
             {
-                if (parents[at] != parent || viaCount[at] != 0) throw new Refusal($"RoutineLanes' {laneNode} is not a bendless child of {parentNode}.");
+                // Its bends are the lane table's (StPetersRoutines.BuildLaneTable, written by the village-life step): kept
+                // as they stand, always the last slice of _via, which is where viaTotal puts its start.
+                if (parents[at] != parent) throw new Refusal($"RoutineLanes' {laneNode} is not a child of {parentNode}.");
                 positions[at + 1] = "  - " + Vec2Yaml(laneAt);
                 viaStart[at] = viaTotal;
             }

@@ -22,8 +22,8 @@ namespace HiddenHarbours.Tests.EditMode
     /// and a counter that sells its provider's hold still does.
     ///
     /// <para>In the committed scene, Wendell's counter names itself with the id his sell row names, and it sells what
-    /// is carried. The builder has nothing left to do, and it rebuilds both fields to the byte. No St Peters sell point
-    /// sells what is carried.</para>
+    /// is carried. The builder has nothing left to do, and it rebuilds both fields to the byte. St Peters also keeps its
+    /// belt inventory available.</para>
     /// </summary>
     public class NmcCarriedCounterTests
     {
@@ -126,7 +126,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void AProviderCounter_StillSellsItsProvidersHold_AndNotThePailInHand()
+        public void AProviderCounter_PricesTheDeliveryAndBeltTogether()
         {
             var pail = Filled(new TestPail("container.bucket"), 2);
             var provider = Filled(new TestPail("container.bucket"), 3);
@@ -134,9 +134,29 @@ namespace HiddenHarbours.Tests.EditMode
             var wallet = new TestWallet();
             WharfSellPoint counter = Counter(carried: false, provider: provider, wallet: wallet);
 
-            Assert.That(counter.SellOverTheCounter(), Is.GreaterThan(0), "St Peters' counters sell as they did");
+            int offer = counter.QuoteOverTheCounter(out int units);
+            Assert.That(units, Is.EqualTo(5));
+            Assert.That(offer, Is.GreaterThan(0));
+            Assert.That(wallet.Money, Is.Zero);
+            Assert.That(counter.SellOverTheCounter(), Is.EqualTo(offer));
+            Assert.That(counter.LastUnitsSold, Is.EqualTo(5));
             Assert.That(provider.UsedUnits, Is.EqualTo(0), "its provider's hold was sold");
-            Assert.That(pail.UsedUnits, Is.EqualTo(2), "the pail in hand was not");
+            Assert.That(pail.UsedUnits, Is.Zero, "the pail in hand was sold too");
+        }
+
+        [Test]
+        public void AContainerReferencedTwice_IsQuotedAndSoldOnlyOnce()
+        {
+            var pail = Filled(new TestPail("container.bucket"), 2);
+            GameServices.Hands = new OneHand(pail);
+            var wallet = new TestWallet();
+            var counter = Counter(carried: false, provider: pail, wallet: wallet);
+            int quote = counter.QuoteOverTheCounter(out int units);
+            Assert.AreEqual(2, units);
+            Assert.AreEqual(quote, counter.SellOverTheCounter());
+            Assert.AreEqual(2, counter.LastUnitsSold);
+            Assert.AreEqual(0, counter.SellOverTheCounter());
+            Assert.AreEqual(quote, wallet.Money);
         }
 
         [Test]
@@ -177,7 +197,7 @@ namespace HiddenHarbours.Tests.EditMode
             int others = Scene.Docs.Count(x => x.ClassId == 114 && x.Field("_buyOnlySellerId") == NineMileCreekWharfLandSide.WendellSellerId);
             Assert.That(others, Is.EqualTo(1), "one counter answers to Wendell's id");
             string stPeters = File.ReadAllText(StPetersPath);
-            Assert.That(stPeters.Contains("_sellsWhatIsCarried: 1"), Is.False, "no St Peters counter sells what is carried");
+            Assert.That(stPeters.Contains("_sellsWhatIsCarried: 1"), Is.False, "St Peters keeps its belt provider alongside the delivery");
             Assert.That(stPeters.Contains("_buyOnlySellerId: seller."), Is.False, "no St Peters counter names itself");
         }
 

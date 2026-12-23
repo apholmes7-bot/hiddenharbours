@@ -16,15 +16,18 @@ const CHECKS = {
   contract() {   // what the game depends on is what pass 4 has
     const o = []; const eq = (n, a, b) => o.push([JSON.stringify(a) === JSON.stringify(b), n + ': ' + JSON.stringify(a) + (JSON.stringify(a) === JSON.stringify(b) ? '' : ' != pass 4 ' + JSON.stringify(b))]);
     eq('PPU', R.PPU, R4.PPU); eq('SCALE', R.SCALE, R4.SCALE); eq('ELEV', R.ELEV, R4.ELEV); eq('STAGES', R.STAGES, R4.STAGES); eq('VARIANTS', R.VARIANTS, R4.VARIANTS); eq('KEYLINE_DEFAULT', R.KEYLINE_DEFAULT, R4.KEYLINE_DEFAULT);
-    for (const k of KEYS) { const a = R.byKey[k], b = R4.byKey[k]; o.push([!!b, k + ' is a pass 4 species key']); if (b) { eq(k + ' true height m', a.real, b.real); eq(k + ' true crown m', a.crown, b.crown); eq(k + ' true dbh m', a.dbh, b.dbh); eq(k + ' latin', a.latin, b.latin); } }
-    for (const k of KEYS) for (const st of R.STAGE_KEYS) { const s = R.sheetSpec(k, R.STAGES[st]); o.push([s.fits, k + '/' + st + ' cell ' + s.cell.join('x') + ' pivot ' + s.pivot.join(',') + ' sway sheet ' + s.w + 'x' + s.h + ' fits 2048']); eq(k + '/' + st + ' metres', s.metres, +(R4.byKey[k].real * R4.SCALE * R.STAGES[st]).toFixed(2)); }
+    const own = (k) => !!R.byKey[k].form4;   // a species pass 6 adds (the apple): its form is pass 4's builder drawing pass 6's form4, lent in memory
+    for (const k of KEYS) { const a = R.byKey[k];
+      if (own(k)) { o.push([!R4.SPECIES.some(s => s.key === k), k + ' is pass 6\'s own species: not in pass 4\'s species list (pass 4 and what the game bakes from it are untouched); its form is drawn by pass 4\'s builder from pass 6\'s form4, lent by key in memory']); continue; }
+      const b = R4.byKey[k]; o.push([!!b, k + ' is a pass 4 species key']); if (b) { eq(k + ' true height m', a.real, b.real); eq(k + ' true crown m', a.crown, b.crown); eq(k + ' true dbh m', a.dbh, b.dbh); eq(k + ' latin', a.latin, b.latin); } }
+    for (const k of KEYS) for (const st of R.STAGE_KEYS) { const s = R.sheetSpec(k, R.STAGES[st]); o.push([s.fits, k + '/' + st + ' cell ' + s.cell.join('x') + ' pivot ' + s.pivot.join(',') + ' sway sheet ' + s.w + 'x' + s.h + ' fits 2048']); eq(k + '/' + st + ' metres', s.metres, +((own(k) ? R.byKey[k] : R4.byKey[k]).real * R4.SCALE * R.STAGES[st]).toFixed(2)); }
     let threw = false; try { R.sheetSpec('RedMaple', 'mature'); } catch (e) { threw = true; } o.push([threw, 'sheetSpec refuses a stage NAME (pass 4 returned a degenerate cell)']);
     threw = false; try { R.frame('NoSuchTree'); } catch (e) { threw = true; } o.push([threw, 'an unknown species key throws (pass 4 drew the default tree)']);
     return o;
   },
   palette() {    // every ramp tone and every albedo pixel is a palette tone
     const o = [], pal = new Set(Object.values(R.PALETTE).map(h => h.toLowerCase())), used = new Set();
-    for (const k of KEYS) for (const [, st, v] of R.rampRows(k)) { const r = R.rampOf(k, st, { variant: v }); for (const m of R.MAT_KEYS) if (r[m]) for (const t of r[m]) { o.push([t in R.PALETTE, k + ' ' + st + ' ' + m + ' tone ' + t]); used.add(t); } }
+    for (const k of KEYS) for (const [, st, v] of R.rampRows(k)) { const r = R.rampOf(k, st, { variant: v }); for (const m of R.matKeysOf(k)) if (r[m]) for (const t of r[m]) { o.push([t in R.PALETTE, k + ' ' + st + ' ' + m + ' tone ' + t]); used.add(t); } }
     let off = 0, n = 0;
     eachFrame((fr, k) => { for (const st of R.byKey[k].states) { if (R.STATES[st].shape !== fr.shape) continue; const a = R.channel(fr, 'albedo', { state: st }); for (let i = 0; i < a.length; i += 4) { if (!a[i + 3]) continue; n++; if (a[i + 3] !== 255) off++; const h = '#' + [a[i], a[i + 1], a[i + 2]].map(v => v.toString(16).padStart(2, '0')).join(''); if (!pal.has(h)) off++; } } });
     o.push([off === 0, n + ' albedo pixels over every species, stage, shape, state and variant: ' + off + ' off the palette or not binary alpha']);
@@ -62,7 +65,7 @@ const CHECKS = {
       for (let i = 0; i < fr.w * fr.h; i++) { if (fr.part[i] < 0 || fr.parts[fr.part[i]].kind !== 'clump') continue; const n = nrm[i * 4] << 16 | nrm[i * 4 + 1] << 8 | nrm[i * 4 + 2];
         const M = fr.leaf[i] >= 0 ? per : dark, id = fr.leaf[i] >= 0 ? fr.leaf[i] : fr.parts[fr.part[i]].m, s = M.get(id) || new Set(); s.add(n); M.set(id, s); }
       for (const s of per.values()) maxN = Math.max(maxN, s.size); for (const s of dark.values()) maxD = Math.max(maxD, s.size);
-      for (const sky of skies) { const lit = R.light(fr, sky, { state: DEF[sh] }), byMat = new Map(); for (let i = 0; i < fr.w * fr.h; i++) { if (fr.part[i] < 0) continue; const s = byMat.get(fr.mat[i]) || new Set(); s.add(lit[i * 4] << 16 | lit[i * 4 + 1] << 8 | lit[i * 4 + 2]); byMat.set(fr.mat[i], s); } for (const [m, s] of byMat) if (/^fol/.test(R.MAT_KEYS[m])) maxFol = Math.max(maxFol, s.size); else maxTones = Math.max(maxTones, s.size);
+      for (const sky of skies) { const lit = R.light(fr, sky, { state: DEF[sh] }), byMat = new Map(); for (let i = 0; i < fr.w * fr.h; i++) { if (fr.part[i] < 0) continue; const s = byMat.get(fr.mat[i]) || new Set(); s.add(lit[i * 4] << 16 | lit[i * 4 + 1] << 8 | lit[i * 4 + 2]); byMat.set(fr.mat[i], s); } for (const [m, s] of byMat) if (/^fol/.test(R.MAT_ALL[m])) maxFol = Math.max(maxFol, s.size); else maxTones = Math.max(maxTones, s.size);
         const W = fr.w, col = (j) => lit[j * 4] << 16 | lit[j * 4 + 1] << 8 | lit[j * 4 + 2];
         for (let i = 0; i < W * fr.h; i++) { if (fr.part[i] < 0 || fr.parts[fr.part[i]].kind !== 'clump') continue; litN++; const c = col(i), x = i % W;
           if (![x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W].some(j => j >= 0 && j < W * fr.h && fr.part[j] >= 0 && col(j) === c)) litDots++; } } }
@@ -102,7 +105,7 @@ const CHECKS = {
         const fr = R.frame(k, { stage: 'mature', variant: 0, state: st, snow }), l = R.light(fr, skies[name], { state: st, snow }), sb = Math.round(snow * 254);
         for (let i = 0; i < fr.part.length; i++) { if (fr.part[i] < 0 || (snow && fr.snow[i] <= sb)) continue; m++; if (l[i * 4 + 2] >= l[i * 4 + 1] && l[i * 4 + 2] > l[i * 4]) b++; } }
       per.push(name + ' ' + b); blue += b; n += m; }
-    o.push([blue === 0, 'tree px (snow itself aside) that read navy or teal, blue at least green and above red: ten species, summer, bare and peak, bare and under 0.8 snow, six skies: ' + blue + ' of ' + n + ' (' + per.join(', ') + ')']);
+    o.push([blue === 0, 'tree px (snow itself aside) that read navy or teal, blue at least green and above red: ' + KEYS.length + ' species, summer, bare and peak, bare and under 0.8 snow, six skies: ' + blue + ' of ' + n + ' (' + per.join(', ') + ')']);
     return o;
   },
   bark() {       // quiet bark: grain is a few streaks one step from what is beside them, never two; never the lightest by the darkest
@@ -117,7 +120,7 @@ const CHECKS = {
             for (const j of [x < W - 1 ? i + 1 : -1, i + W]) { if (j < 0 || j >= N || !bark(j) || fr.chain[j] !== fr.chain[i]) continue; all++;
               const d = Math.abs(B[i] - B[j]); if (d === 3) ends++; if (d >= 2) farAll++; if (fr.brk[i] || fr.brk[j]) { pairs++; if (d >= 2) far++; } } } } }
       gpx += kg; bpx += kb; per.push(k + ' ' + (100 * kg / kb).toFixed(1) + '%'); }
-    o.push([far === 0, 'bark beside grain, ten species, mature, four variants, noon, afternoon, sunset and overcast: ' + far + ' of ' + pairs + ' neighbouring pairs two or more bark tones apart (must be 0)']);
+    o.push([far === 0, 'bark beside grain, ' + KEYS.length + ' species, mature, four variants, noon, afternoon, sunset and overcast: ' + far + ' of ' + pairs + ' neighbouring pairs two or more bark tones apart (must be 0)']);
     o.push([farAll === 0 && ends === 0, 'bark anywhere along one limb, its segment joins included (light strips and self-shadow edges too): ' + farAll + ' of ' + all + ' neighbouring pairs two or more tones apart; ' + ends + ' the lightest beside the darkest']);
     o.push([true, 'share of the bark the grain darkens (one step, never up): ' + (100 * gpx / bpx).toFixed(1) + '% overall; ' + per.join(', ')]);
     return o;
@@ -203,16 +206,41 @@ const CHECKS = {
     }
     return o;
   },
-  budget() {     // texture memory, pass 4 as shipped against pass 6, mature, four variants at rest
+  fruit() {      // the apple's fruit and blossom: whole clusters, placed, only where and when they belong
+    const o = []; let other = 0, wrongShape = 0, pieces = 0, small = 0, big = 0, notRed = 0; const per = [];
+    eachFrame((fr, k, st, sh) => { const W = fr.w, N = W * fr.h, F = (i) => fr.part[i] >= 0 && fr.mat[i] === R.MAT.FRUIT;
+      let n = 0; for (let i = 0; i < N; i++) if (F(i)) n++; if (!n) return;
+      if (!R.byKey[k].fruit) { other += n; return; } if (sh !== 'full') { wrongShape += n; return; }
+      const lab = new Int32Array(N).fill(-1); let id = 0; const lit = st === 'mature' ? R.light(fr, WS.at({ time: 14 }), { state: 'fruit' }) : null;
+      for (let i0 = 0; i0 < N; i0++) { if (!F(i0) || lab[i0] >= 0) continue; const P = [], q = [i0]; lab[i0] = id;
+        while (q.length) { const i = q.pop(); P.push(i); const x = i % W; for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < N && F(j) && lab[j] < 0) { lab[j] = id; q.push(j); } }
+        pieces++; if (!P.some(i => (i % W) < W - 1 && lab[i + 1] === id && lab[i + W] === id && lab[i + W + 1] === id)) small++; if (P.length > 9) big++;
+        if (lit && P.some(i => !(lit[i * 4] > lit[i * 4 + 1] * 1.4))) notRed++; id++; }
+      if (st === 'mature' && fr.sway === 0) per.push(id); });
+    o.push([other === 0, 'fruit px on a species that bears none: ' + other + ' (must be 0)']);
+    o.push([wrongShape === 0, 'fruit px on a thin, fall or bare shape: ' + wrongShape + ' (must be 0: apples hang in the full crown only)']);
+    o.push([small === 0, pieces + ' apples over every stage, variant and sway pose: ' + small + ' cannot hold a 2 x 2 block (must be 0: whole clusters, never a dot)']);
+    o.push([big === 0, 'apples over 3 x 3 (9 px): ' + big + ' (must be 0: two touching apples would read as one blot)']);
+    o.push([notRed === 0, 'mature apples lit in the ripe state, afternoon: ' + notRed + ' with a pixel that is not clearly red (red over 1.4 x green)']);
+    o.push([per.length > 0 && Math.min(...per) >= 12 && Math.max(...per) <= 16, 'apples on a mature tree, four variants: ' + per.join(', ') + ' (a few, placed, enough to show at game zoom: 12 to 16)']);
+    for (const k of KEYS.filter(k => R.byKey[k].fruit)) { const sp = R.byKey[k], same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+      const hid = sp.states.filter(st => st !== 'fruit' && !same(R.rampOf(k, st).fruit, R.rampOf(k, st).folA));
+      o.push([hid.length === 0, k + ': the fruit wears its leaves\' ramp in every state but the ripe one (' + (hid.length ? 'not in ' + hid.join(' ') : 'so no apple shows before or after') + ')']);
+      const bl = R.rampOf(k, 'blossom'), pale = (t) => /^bl|^foam$/.test(t), n = (r) => r.filter(pale).length;
+      o.push([n(bl.folA) >= 2 && n(bl.folB) >= 2 && !pale(bl.folA[0]) && !pale(bl.folB[0]), k + ' blossom: pale pink and white over every mass (folA ' + bl.folA.join(' ') + ', folB ' + bl.folB.join(' ') + '), the shade step green so leaf shows between the clusters']); }
+    return o;
+  },  budget() {     // texture memory, pass 4 as shipped against pass 6, mature, four variants at rest
     const o = [], MB = (b) => (b / 1048576).toFixed(2); let t4 = 0, t6 = 0, t6l = 0;
     o.push([true, 'RGBA32 = 4 B/px, snow as R8 = 1 B/px. Pass 4 per season with its own maps: albedo mask normal wind phase + snow = 21 B/px; a borrowed-map autumn = 4 B/px.']);
     o.push([true, 'Pass 6 per shape: albedo mask normal form + snow = 17 B/px (lean: 13 B/px once the engine colours from the ramp table and drops the albedo sheet).']);
-    for (const k of KEYS) { const sp = R.byKey[k], c4 = R4.cellOf(R4.byKey[k], 1), px4 = c4.w * c4.h * 4, b4 = px4 * (21 + 21 + (R4.byKey[k].fall ? 4 : 0)), n4 = 12 + (R4.byKey[k].fall ? 1 : 0);
+    for (const k of KEYS.filter(k => !R.byKey[k].form4)) { const sp = R.byKey[k], c4 = R4.cellOf(R4.byKey[k], 1), px4 = c4.w * c4.h * 4, b4 = px4 * (21 + 21 + (R4.byKey[k].fall ? 4 : 0)), n4 = 12 + (R4.byKey[k].fall ? 1 : 0);
       const c6 = R.cellOf(k, 'mature'), px6 = c6.w * c6.h * 4, b6 = px6 * 17 * sp.shapes.length, b6l = px6 * 13 * sp.shapes.length; t4 += b4; t6 += b6; t6l += b6l;
       o.push([true, k + ': pass 4 cell ' + c4.w + 'x' + c4.h + ', ' + n4 + ' sheets, ' + px4 + ' px a sheet, ' + MB(b4) + ' MB for 3 seasons  ->  pass 6 cell ' + c6.w + 'x' + c6.h + ', ' + (5 * sp.shapes.length) + ' sheets + a ' + (R.MAT_KEYS.length * 4) + 'x' + R.rampRows(k).length + ' ramp table (a row a state and a row per extra peak colour), ' + px6 + ' px a sheet, ' + MB(b6) + ' MB (lean ' + MB(b6l) + ' MB) for ' + sp.states.length + ' states']); }
-    o.push([true, KEYS.length + ' species, mature: pass 4 ' + MB(t4) + ' MB  ->  pass 6 ' + MB(t6) + ' MB (lean ' + MB(t6l) + ' MB)']);
+    for (const k of KEYS.filter(k => R.byKey[k].form4)) { const sp = R.byKey[k], c6 = R.cellOf(k, 'mature'), px6 = c6.w * c6.h * 4, b6 = px6 * 17 * sp.shapes.length, b6l = px6 * 13 * sp.shapes.length; t6 += b6; t6l += b6l;
+      o.push([true, k + ': no pass 4 tree (pass 6\'s own)  ->  pass 6 cell ' + c6.w + 'x' + c6.h + ', ' + (5 * sp.shapes.length) + ' sheets + a ' + (R.matKeysOf(k).length * 4) + 'x' + R.rampRows(k).length + ' ramp table, ' + px6 + ' px a sheet, ' + MB(b6) + ' MB (lean ' + MB(b6l) + ' MB) for ' + sp.states.length + ' states']); }
+    o.push([true, KEYS.length + ' species, mature: pass 4 ' + MB(t4) + ' MB (' + KEYS.filter(k => !R.byKey[k].form4).length + ' species)  ->  pass 6 ' + MB(t6) + ' MB (lean ' + MB(t6l) + ' MB)']);
     let a6 = 0, a6l = 0, a4 = 0, sheets = 0; for (const k of KEYS) { const sp = R.byKey[k]; for (const st of R.STAGE_KEYS) { const c6 = R.cellOf(k, st), px6 = c6.w * c6.h * 4; a6 += px6 * 17 * sp.shapes.length; a6l += px6 * 13 * sp.shapes.length; sheets += 5 * sp.shapes.length;
-      const c4 = R4.cellOf(R4.byKey[k], R.STAGES[st]), px4 = c4.w * c4.h * 4; a4 += px4 * (21 + 21 + (R4.byKey[k].fall ? 4 : 0)); } sheets++; }
+      if (!sp.form4) { const c4 = R4.cellOf(R4.byKey[k], R.STAGES[st]), px4 = c4.w * c4.h * 4; a4 += px4 * (21 + 21 + (R4.byKey[k].fall ? 4 : 0)); } } sheets++; }
     o.push([true, KEYS.length + ' species, ALL FOUR STAGES (what the bake writes, ' + sheets + ' sheets with the ramp tables): pass 6 ' + MB(a6) + ' MB (lean ' + MB(a6l) + ' MB); pass 4 at the same four stages would be ' + MB(a4) + ' MB (the game imports pass 4 mature only)']);
     return o;
   },
@@ -234,7 +262,7 @@ const CHECKS = {
       const cmp = (what, a, b) => { n++; if (JSON.stringify(a) !== JSON.stringify(b)) miss.push(k + ' ' + what + ': bake ' + JSON.stringify(a) + ', sidecar ' + JSON.stringify(b)); };
       cmp('shapes', js.shapes, sc.SHAPES); cmp('ramp rows', js.rampRows, Object.keys(sc.RAMPS.by_state)); cmp('peak colours', js.peakVariants, sc.RAMPS.peak_variants);
       for (const row of js.rampRows) cmp('ramp ' + row, js.ramps[row], sc.RAMPS.by_state[row]);
-      cmp('ramp table size', got['bake/' + k + '_ramps.png'], [R.MAT_KEYS.length * 4, js.rampRows.length]);
+      cmp('ramp table size', got['bake/' + k + '_ramps.png'], [R.matKeysOf(k).length * 4, js.rampRows.length]);
       for (const st of R.STAGE_KEYS) { const t = J.trees[k + '/' + st], S = sc.STAGES[st].SPRITE;
         cmp(st + ' cell', t.cell, S.cell_px); cmp(st + ' pivot', t.pivot, S.pivot_px); cmp(st + ' trunk anchor', t.trunkAnchor, S.trunk_anchor);
         cmp(st + ' rest sheet', t.sheet, S.rest_sheet_px); cmp(st + ' shapes', t.shapes, sc.SHAPES);
@@ -256,7 +284,7 @@ function sumFiles() {
 }
 function sidecars() {
   const r1 = (v) => +v.toFixed(3);
-  for (const k of KEYS) { const sp = R.byKey[k], ramps = {}; for (const [row, st, v] of R.rampRows(k)) { const r = R.rampOf(k, st, { variant: v }); ramps[row] = {}; for (const m of R.MAT_KEYS) if (r[m]) ramps[row][m] = r[m].map(t => R.PALETTE[t]); }
+  for (const k of KEYS) { const sp = R.byKey[k], ramps = {}; for (const [row, st, v] of R.rampRows(k)) { const r = R.rampOf(k, st, { variant: v }); ramps[row] = {}; for (const m of R.matKeysOf(k)) if (r[m]) ramps[row][m] = r[m].map(t => R.PALETTE[t]); }
     const STAGES = {};
     for (const st of R.STAGE_KEYS) { const size = R.STAGES[st], spec = R.sheetSpec(k, size), CAN = {};
       for (const sh of sp.shapes) { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, lo = 1e9, hi = 0, n = 0;
@@ -271,11 +299,12 @@ function sidecars() {
       rig: 'Art/treeIsoRig6.js', exportSymbol: 'TreeRig6', derivedFromRigSha256: sha(path.join(RIGS, 'treeIsoRig6.js')), species: k,
       frame: { units: 'metres (scene)', scale_px_per_m: R.PPU, origin: 'the trunk foot: ground level, centre of the bole. It IS the sprite pivot.', axes: '+x east (screen right) · +y south (toward the camera) · +z up',
         bake_scale: { scale: R.SCALE, px_per_true_m: R.M2PX }, plan_to_screen: 'screen_dx = east_px · screen_dy = south_px · sin40° − up_px · cos40°' },
-      SPECIES: { name: sp.name, latin: sp.latin, form: sp.form, evergreen: sp.evergreen, true_height_m: sp.real, true_crown_m: sp.crown, true_dbh_m: sp.dbh, variants: R.VARIANTS },
+      SPECIES: Object.assign({ name: sp.name, latin: sp.latin, form: sp.form, evergreen: sp.evergreen, true_height_m: sp.real, true_crown_m: sp.crown, true_dbh_m: sp.dbh, variants: R.VARIANTS },
+        sp.form4 ? { form_source: 'pass 6\'s own species: drawn by pass 4\'s broadleaf builder from treeIsoRig6.js form4 (lent in memory, never written to pass 4), then pass 6\'s OLD_FORM (lean, droop) and twig form', fruit: !!sp.fruit } : {}),
       SHAPES: sp.shapes, STATES: Object.fromEntries(sp.states.map(s => [s, { shape: R.STATES[s].shape, wind_share: R.STATES[s].wind }])),
       YEAR: { year_days: R.YEAR_DAYS, day_0: 'the first day of EarlySpring', table: sp.year.map(([state, day]) => ({ state, first_day: day })), turn_days: sp.turnDays, stagger_days: sp.stagger,
         law: 'day_for_tree = day − (u − 0.5) · stagger_days, u the per-tree number 0–1. The state is the last table row at or before that day. Over the turn_days before a row whose shape is the same, turn = 1 − days_left / turn_days and a clump whose form.A byte ≤ turn · 255 wears the next state\'s ramp. A row with a different shape is a sheet swap on its day. TreeRig6.seasonAt is the reference.' },
-      RAMPS: { materials: R.MAT_KEYS, bands: ['shade', 'half', 'lit', 'key'], by_state: ramps, peak_variants: 1 + (sp.peaks || []).length, peak_pick: 'variant = floor(frac(u · 4.618) · peak_variants), u the per-tree number that also staggers the year; variant 0 is the plain state row, variant v ≥ 1 the row named state/(v+1)' },
+      RAMPS: { materials: R.matKeysOf(k), bands: ['shade', 'half', 'lit', 'key'], by_state: ramps, peak_variants: 1 + (sp.peaks || []).length, peak_pick: 'variant = floor(frac(u · 4.618) · peak_variants), u the per-tree number that also staggers the year; variant 0 is the plain state row, variant v ≥ 1 the row named state/(v+1)' },
       LIGHT: { baked: false, bands: R.BANDS, law: 'TreeRig6.light: exposure = sky · (0.56 + 0.30 · up-facing) · skyShade[s] + sun · max(0, N·L) · sunShade[s] · 0.8 (+ sun · 0.4 · (−N·L)^0.7 · sunShade[s] on foliage turned away), cut at ' + R.BAND_CUT.join(' / ') + ' into four bands; the form tone step moves the band (a step up never into key, none under snow); leaf edges from the normal sheet: away from the sun one band down, toward it on a key leaf the tip; tone = ramp[state][material][band] × the sky colour for the band. The kit README has the exact rule.', band_cut: R.BAND_CUT, sky_shade: [1, 0.80, 0.60], sun_shade: [1, 0.70, 0.40] },
       STAGES,
       WIND: { sway_rows: R.SWAY, foot_fixed: true, species: { bend: sp.wind[0], limb_sway_px_per_300px: sp.wind[1] }, state_share: 'STATES.*.wind_share', snow_share: R.SNOW_WIND, law: 'trunk ∝ (height / H)^1.8, zero at the ground; each limb group sways on its own phase; clumps move whole.' },

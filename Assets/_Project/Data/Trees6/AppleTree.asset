@@ -1,0 +1,302 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 141923a48aa19d844d3aeea92a01ff4b, type: 3}
+  m_Name: AppleTree
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.TreeSpeciesDef
+  Id: tree.apple_tree
+  SpeciesKey: AppleTree
+  DisplayName: Apple (old dooryard)
+  Latin: Malus domestica
+  Form: round
+  Evergreen: 0
+  TrueHeightM: 7.2
+  TrueCrownM: 9.2
+  TrueDbhM: 0.42
+  Variants: 4
+  Shapes:
+  - full
+  - thin
+  - fall
+  - bare
+  RampRows:
+  - bare
+  - leafout
+  - blossom
+  - summer
+  - fruit
+  - peak
+  - fall
+  Stages:
+  - Stage: sapling
+    Size: 0.22
+    SceneHeightM: 0.95
+    TrueHeightM: 1.58
+    CellW: 65
+    CellH: 40
+    PivotX: 32
+    PivotY: 35
+    PadBelowPx: 4
+    WindPadPx: 4
+    TrunkAnchor: 0.125
+    RestSheetW: 260
+    RestSheetH: 40
+    TrunkRadiusM: 0.045
+    TrunkFootRadiusM: 0.02
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -0.615
+      PlanEastM: 0.589
+      PlanNorthM: -0.409
+      PlanSouthM: 0.275
+      BaseM: 0.184
+      TopM: 0.934
+      WalkUnder: 0
+    - Shape: thin
+      Foliage: 1
+      PlanWestM: -0.615
+      PlanEastM: 0.589
+      PlanNorthM: -0.409
+      PlanSouthM: 0.275
+      BaseM: 0.184
+      TopM: 0.934
+      WalkUnder: 0
+    - Shape: fall
+      Foliage: 1
+      PlanWestM: -0.615
+      PlanEastM: 0.589
+      PlanNorthM: -0.409
+      PlanSouthM: 0.275
+      BaseM: 0.184
+      TopM: 0.934
+      WalkUnder: 0
+    - Shape: bare
+      Foliage: 0
+      PlanWestM: -0.627
+      PlanEastM: 0.639
+      PlanNorthM: -0.382
+      PlanSouthM: 0.314
+      BaseM: 0.285
+      TopM: 1.043
+      WalkUnder: 0
+  - Stage: young
+    Size: 0.45
+    SceneHeightM: 1.94
+    TrueHeightM: 3.24
+    CellW: 111
+    CellH: 66
+    PivotX: 55
+    PivotY: 61
+    PadBelowPx: 4
+    WindPadPx: 6
+    TrunkAnchor: 0.0758
+    RestSheetW: 444
+    RestSheetH: 66
+    TrunkRadiusM: 0.045
+    TrunkFootRadiusM: 0.02
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -1.248
+      PlanEastM: 1.246
+      PlanNorthM: -0.577
+      PlanSouthM: 0.622
+      BaseM: 0.41
+      TopM: 1.813
+      WalkUnder: 0
+    - Shape: thin
+      Foliage: 1
+      PlanWestM: -1.248
+      PlanEastM: 1.246
+      PlanNorthM: -0.577
+      PlanSouthM: 0.622
+      BaseM: 0.41
+      TopM: 1.813
+      WalkUnder: 0
+    - Shape: fall
+      Foliage: 1
+      PlanWestM: -1.248
+      PlanEastM: 1.246
+      PlanNorthM: -0.577
+      PlanSouthM: 0.622
+      BaseM: 0.41
+      TopM: 1.813
+      WalkUnder: 0
+    - Shape: bare
+      Foliage: 0
+      PlanWestM: -1.29
+      PlanEastM: 1.258
+      PlanNorthM: -0.524
+      PlanSouthM: 0.597
+      BaseM: 0.553
+      TopM: 1.929
+      WalkUnder: 0
+  - Stage: pole
+    Size: 0.7
+    SceneHeightM: 3.02
+    TrueHeightM: 5.04
+    CellW: 162
+    CellH: 99
+    PivotX: 80
+    PivotY: 94
+    PadBelowPx: 4
+    WindPadPx: 8
+    TrunkAnchor: 0.0505
+    RestSheetW: 648
+    RestSheetH: 99
+    TrunkRadiusM: 0.073
+    TrunkFootRadiusM: 0.033
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -1.991
+      PlanEastM: 1.933
+      PlanNorthM: -0.913
+      PlanSouthM: 0.937
+      BaseM: 0.736
+      TopM: 3.083
+      WalkUnder: 0
+    - Shape: thin
+      Foliage: 1
+      PlanWestM: -1.991
+      PlanEastM: 1.933
+      PlanNorthM: -0.913
+      PlanSouthM: 0.937
+      BaseM: 0.736
+      TopM: 3.083
+      WalkUnder: 0
+    - Shape: fall
+      Foliage: 1
+      PlanWestM: -1.991
+      PlanEastM: 1.933
+      PlanNorthM: -0.913
+      PlanSouthM: 0.937
+      BaseM: 0.736
+      TopM: 3.083
+      WalkUnder: 0
+    - Shape: bare
+      Foliage: 0
+      PlanWestM: -1.975
+      PlanEastM: 1.932
+      PlanNorthM: -0.897
+      PlanSouthM: 1.043
+      BaseM: 0.859
+      TopM: 3.118
+      WalkUnder: 0
+  - Stage: mature
+    Size: 1
+    SceneHeightM: 4.32
+    TrueHeightM: 7.2
+    CellW: 237
+    CellH: 138
+    PivotX: 115
+    PivotY: 133
+    PadBelowPx: 4
+    WindPadPx: 10
+    TrunkAnchor: 0.0362
+    RestSheetW: 948
+    RestSheetH: 138
+    TrunkRadiusM: 0.129
+    TrunkFootRadiusM: 0.058
+    Canopy:
+    - Shape: full
+      Foliage: 1
+      PlanWestM: -2.987
+      PlanEastM: 3.091
+      PlanNorthM: -1.222
+      PlanSouthM: 1.47
+      BaseM: 1.1
+      TopM: 4.612
+      WalkUnder: 0
+    - Shape: thin
+      Foliage: 1
+      PlanWestM: -2.987
+      PlanEastM: 3.091
+      PlanNorthM: -1.222
+      PlanSouthM: 1.47
+      BaseM: 1.1
+      TopM: 4.612
+      WalkUnder: 0
+    - Shape: fall
+      Foliage: 1
+      PlanWestM: -2.987
+      PlanEastM: 3.091
+      PlanNorthM: -1.222
+      PlanSouthM: 1.47
+      BaseM: 1.1
+      TopM: 4.612
+      WalkUnder: 0
+    - Shape: bare
+      Foliage: 0
+      PlanWestM: -2.994
+      PlanEastM: 3.226
+      PlanNorthM: -1.185
+      PlanSouthM: 1.459
+      BaseM: 1.247
+      TopM: 4.852
+      WalkUnder: 0
+  States:
+  - State: bare
+    Shape: bare
+    WindShare: 0.45
+  - State: leafout
+    Shape: thin
+    WindShare: 0.8
+  - State: blossom
+    Shape: full
+    WindShare: 0.9
+  - State: summer
+    Shape: full
+    WindShare: 1
+  - State: fruit
+    Shape: full
+    WindShare: 1
+  - State: peak
+    Shape: full
+    WindShare: 1
+  - State: fall
+    Shape: fall
+    WindShare: 0.75
+  Year:
+  - State: bare
+    FirstDay: 0
+  - State: leafout
+    FirstDay: 12
+  - State: blossom
+    FirstDay: 18
+  - State: summer
+    FirstDay: 26
+  - State: fruit
+    FirstDay: 50
+  - State: peak
+    FirstDay: 66
+  - State: fall
+    FirstDay: 74
+  - State: bare
+    FirstDay: 82
+  YearDays: 112
+  TurnDays: 6
+  StaggerDays: 4
+  PeakVariants: 1
+  PeakPickMultiplier: 4.618
+  SnowWindShare: 0.5
+  PaleBark: 0
+  Broadleaf: 1
+  RigSha256: e52e95bc147cda6cd7574b5e73b89a6831e0b3b9078122892ea43d067f74c144
+  RampMaterials:
+  - none
+  - folA
+  - folB
+  - bark
+  - twig
+  - snow
+  - fruit

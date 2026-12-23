@@ -17,6 +17,11 @@ namespace HiddenHarbours.World
 
         /// <summary>On the crossing itself, between one region's station and the next region's.</summary>
         Crossing = 2,
+
+        /// <summary>In transit over an off-stage <see cref="RegionPassageDef"/>: drawn in NO region. The
+        /// whereabouts' region is the one they are travelling to; <see cref="RoutineWhereabouts.FromRegionId"/>
+        /// the one they left.</summary>
+        Passage = 3,
     }
 
     /// <summary>The inputs a cross-region routine is resolved against, besides the routine and the time.
@@ -74,6 +79,15 @@ namespace HiddenHarbours.World
 
         /// <summary>The crossing being walked or waited at, or null.</summary>
         public RegionCrossingDef Crossing;
+
+        /// <summary>The passage they are in transit over (<see cref="RoutineLegKind.Passage"/>), or null.</summary>
+        public RegionPassageDef Passage;
+
+        /// <summary>On a passage, the region they left; otherwise <see cref="RegionId"/>.</summary>
+        public string FromRegionId;
+
+        /// <summary>True when the hour falls in an off-stage passage: they are drawn in no region.</summary>
+        public bool InTransit => Kind == RoutineLegKind.Passage;
     }
 
     /// <summary>
@@ -93,6 +107,14 @@ namespace HiddenHarbours.World
         public string StationId;
         public RegionCrossingDef Crossing;
         public bool Reversed;
+
+        /// <summary>The passage of a <see cref="RoutineLegKind.Passage"/> segment; on the in-region segment that
+        /// follows one, the passage it ARRIVED by (its walk starts at that passage's landing); otherwise null.</summary>
+        public RegionPassageDef Passage;
+
+        /// <summary>A passage's origin region (its <see cref="RegionId"/> is where it lands); otherwise the
+        /// segment's own region.</summary>
+        public string FromRegionId;
     }
 
     /// <summary>
@@ -119,6 +141,10 @@ namespace HiddenHarbours.World
     /// <item>A crossing PUSHES: any later departure that falls before the arrival waits for it (a person
     /// cannot start their next block mid-bar). In-region blocks never push, which is the old engine's
     /// rule kept.</item>
+    /// <item>A block whose region differs and that no crossing joins, but one of the routine's
+    /// <see cref="RegionPassageDef"/>s does, is an OFF-STAGE trip: from its departure they are in transit (in no
+    /// region) for the passage's minutes, then in the far region from the arrival on. It pushes like a crossing.
+    /// No gate is asked.</item>
     /// <item>The day before is resolved too, so a crossing that runs past midnight carries into today.
     /// One day of carry is the bound: a hold that runs longer than a whole day is not represented
     /// (the tide opens the bar twice a day).</item>
@@ -228,6 +254,7 @@ namespace HiddenHarbours.World
                 }
                 into[i] = hour;
             }
+            for (int i = 1; i < n; i++) into[i] = RoutinePlanner.EarlyHour(into[i], into[i - 1], entries[i]);
         }
 
         /// <summary>The largest per-day shift block <paramref name="i"/> may take on top of the person's own
@@ -262,6 +289,18 @@ namespace HiddenHarbours.World
             if (all == null) return null;
             for (int i = 0; i < all.Length; i++)
                 if (all[i] != null && all[i].IsWalkable && all[i].Joins(from, to, out reversed)) return all[i];
+            reversed = false;
+            return null;
+        }
+
+        /// <summary>The routine's passage that joins <paramref name="from"/> to <paramref name="to"/>, or null.</summary>
+        public static RegionPassageDef FindPassage(RoutineDef routine, string from, string to, out bool reversed)
+        {
+            reversed = false;
+            RegionPassageDef[] all = routine != null ? routine.Passages : null;
+            if (all == null) return null;
+            for (int i = 0; i < all.Length; i++)
+                if (all[i] != null && all[i].Joins(from, to, out reversed)) return all[i];
             reversed = false;
             return null;
         }
@@ -309,6 +348,25 @@ namespace HiddenHarbours.World
                 }
 
                 RegionCrossingDef crossing = FindCrossing(routine, region, target, out bool reversed);
+                RegionPassageDef passage = crossing == null ? FindPassage(routine, region, target, out _) : null;
+                if (passage != null)
+                {
+                    // Off stage: in transit (no region drawn) for the passage's minutes, then in the far region.
+                    double landed = dep + passage.TravelHours;
+                    seg.Start = dep; seg.End = landed; seg.Kind = RoutineLegKind.Passage;
+                    seg.RegionId = target; seg.FromRegionId = region; seg.Passage = passage;
+                    into.Add(seg);
+
+                    region = target;
+                    busyUntil = landed;
+                    into.Add(new RoutineSegment
+                    {
+                        Start = landed, End = double.NaN, Kind = RoutineLegKind.InRegion, Day = dayIndex, Block = k,
+                        RegionId = target, FromRegionId = target, Activity = e.Activity, StationId = e.StationId,
+                        Passage = passage,
+                    });
+                    continue;
+                }
                 if (crossing == null)
                 {
                     // A content fault (RoutineCrossRegionContentTests forbids it): no way across. They change
@@ -386,7 +444,8 @@ namespace HiddenHarbours.World
             RoutineSegment s = window[at];
             // A crossing whose arrival has passed hands over to the in-region segment that follows it;
             // the list holds that one next, so this only matters for an hour exactly at the arrival.
-            if (s.Kind == RoutineLegKind.Crossing && gameHour >= s.End && at + 1 < window.Count) s = window[at + 1];
+            if ((s.Kind == RoutineLegKind.Crossing || s.Kind == RoutineLegKind.Passage) && gameHour >= s.End &&
+                at + 1 < window.Count) s = window[at + 1];
 
             w.Kind = s.Kind;
             w.Day = s.Day;
@@ -395,6 +454,8 @@ namespace HiddenHarbours.World
             w.StationId = s.StationId;
             w.RegionId = s.RegionId;
             w.Crossing = s.Crossing;
+            w.Passage = s.Kind == RoutineLegKind.Passage ? s.Passage : null;
+            w.FromRegionId = string.IsNullOrEmpty(s.FromRegionId) ? s.RegionId : s.FromRegionId;
 
             switch (s.Kind)
             {

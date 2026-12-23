@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.express_cruiser_iso
   SourceSidecar: docs/art/rigs/gameplay/cruiserIsoRig.express_cruiser.walk.json
   SourceRig: docs/art/rigs/cruiserIsoRig.js
-  DerivedFromRigSha256: e431aafbd98293864a7a16ab1d88e3d591623c2da7841dcbc8cf31c00aed72e5
+  DerivedFromRigSha256: 7fc3490bea450a0970f2c1a12157a170200e77e8bbba1068d63b3e205e2e5b47
   LoaMeters: 10.2
   Areas:
   - Id: aft_cockpit

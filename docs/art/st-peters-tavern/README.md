@@ -72,6 +72,25 @@ python3 docs/art/st-peters-tavern/make_contact_sheet.py
 
 Node 16 or later and Python 3 with Pillow. No Unity, no dependencies to install.
 
+### The front door swung open
+
+```bash
+node docs/art/st-peters-tavern/bake_tavern_door.mjs           # writes the strip
+node docs/art/st-peters-tavern/bake_tavern_door.mjs --check   # proves, writes nothing
+```
+
+The house rig draws its own front door open (`houseIsoRig.js`, `openDoor`, asked for with the live look's
+`doorOpen`, 0 shut to 1 open; shut, the rig draws exactly what it always drew). The bake first re-bakes the shell's
+exterior cell (cell 2) shut and stops unless all four channels are byte for byte the committed sheets; then bakes the
+door at 25, 50, 75 and 100 percent open and cuts every frame to the one rectangle the open door changes (34 x 48 px
+at 235, 428 of the cell; fully opaque, so it covers the shut door it lies over). Out: `TavernDoor_Leaf.png` and its
+`_mask`, `_normal`, `_emit` channels, four frames in a row, and `TavernDoor_Leaf.json` (frame size, the pivot that
+lands each frame on the shell's door, the openness of each). Only the tavern door bake supplies a painted room behind the open leaf. It draws the floorboards,
+shelf, stool and glowing sconce through the house rig's own polygon routine. The stamped house rig and other
+buildings keep their original hall. The check compares all four open strip PNGs in both output directories. In the editor,
+`Hidden Harbours/World/St Peters Tavern/Front Door (dry run)` then `(apply)` (`StPetersTavernDoor`) imports the strip
+and stands it on the tavern prefab.
+
 ## Reused instead of redrawn
 
 Every furniture and room-kit piece was checked first (`docs/art/home-furniture-audit.md`, `Interiors.json`, the prop
@@ -166,3 +185,13 @@ seen in-engine. Unverified:
   carries the light; there is no glow sprite for it.
 - **The board's lettering is 7 px high** in the hand of LeBlanc's board. TAVERN reads at 1x; the V and N are the least
   certain glyphs.
+
+## Occupied places in St Peters
+
+A drink is part of the villager's pose. No sale, inventory change or save entry occurs. The tavern admits no pets. Only the hearth flickers.
+
+Set DrinkRestState on the activity to a clip whose first frame has a resting vessel. The seated activities use drinkSeated for the pewter mug, the standing customer uses drinkStanding for stoneware. The round table and booth set their own grip points and height corrections. DrinkSortRungs clears the furniture at the seat's sort point. Leave DrinkRestState empty elsewhere.
+
+The presenter uses one mesh for the whole visit. SipEveryTurns schedules one cycle of SipState with an offset from the villager's key. Other turns keep the weighted choices, including quiet turns and gestures that follow the band. The right hand targets the adjusted grip after the pose blend. No drink is spawned on the furniture prefab.
+
+For a four-place camera check, run TavernLifeBeatPlatePlayTests with `-tavernLifeBeatPlates <output> -drinkTable yes`. The fixture lends the door table two extra places and restores the stations and routines after capture.

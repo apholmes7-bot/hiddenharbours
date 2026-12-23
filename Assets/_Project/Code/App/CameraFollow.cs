@@ -294,6 +294,13 @@ namespace HiddenHarbours.App
         // and never read by the sim: this is presentation (rule 5), the same as the deck step above.
         private int _playerZoomStep;
         private bool _playerZoomStepKnown;
+        // INDOORS (the evening light, item 5): while a roofed room is shown the walker frames one stop closer
+        // (PlayerZoomSettings.IndoorStopsCloser), unless her hand says otherwise; her hand is kept apart for
+        // indoors and outdoors (CameraZoomPolicy.IndoorStep). Presentation only, never saved, per camera.
+        private bool _outdoorZoomByHand;
+        private int _indoorZoomStep;
+        private bool _indoorZoomByHand;
+        private bool _indoorsLast;
 
         // THE ABOARD BAND (owner ruling 2026-08-22) — her offset in whole rungs from whatever the helm
         // or the deck ruled. Transient by design and RESET on every tier change (a commit, a new hull),
@@ -397,7 +404,7 @@ namespace HiddenHarbours.App
         public void OnControlModeChanged(ControlModeChanged e)
         {
             Transform next = e.Mode == ControlMode.Aboard ? _boatTarget : _onFootTarget;
-            if (next != null) Target = next;
+            if (next != null && !FramingHeld) Target = next;
             _mode = e.Mode;
             _modeKnown = true;
             // Both deck-context flags are released by leaving the deck. The haul because it is deck
@@ -705,15 +712,16 @@ namespace HiddenHarbours.App
 
         private void LateUpdate()
         {
+            ReframeOnIndoorsChange();
             FollowTarget(Time.deltaTime);
-            TickFrame(Time.timeAsDouble, Time.unscaledDeltaTime, _targetSpeedMps);
+            TickFrame(Time.timeAsDouble, WallFrame.DeltaSeconds, _targetSpeedMps);
         }
 
         /// <summary>
         /// The rest of the frame after the follow, in the order the comments below defend: zoom
         /// policy → framing tween → <b>feel</b> (juice PR 2) → pixel snap → clamp. Public with explicit
         /// time so EditMode tests drive a whole frame; in play <paramref name="unscaledDt"/> is
-        /// <c>Time.unscaledDeltaTime</c> (charter §3: PR 3's hit-stop must not freeze a shake mid-frame).
+        /// the wall frame (<c>WallFrame.DeltaSeconds</c>, the unscaled delta) (charter §3: PR 3's hit-stop must not freeze a shake mid-frame).
         /// </summary>
         public void TickFrame(double nowSeconds, float unscaledDt, float targetSpeedMps)
         {
@@ -890,6 +898,7 @@ namespace HiddenHarbours.App
         public void TickZoom(double nowSeconds)
         {
             if (!_modeKnown) return; // hold the builder-authored initial framing until control declares itself
+            if (FramingHeld) return; // a set shot owns the framing until it lets go (see FramingHeld)
             CameraFraming desired = CameraZoomPolicy.DesiredFraming(_mode, _haulLive, _haulTightensZoom,
                                                                     _carriedAboard);
             if (!_zoomPolicy.TryCommit(desired, nowSeconds, _zoomHoldSeconds)) return;
@@ -902,6 +911,29 @@ namespace HiddenHarbours.App
             _playerBandOffset = 0;
             SetFraming(WorldHeightFor(desired), TweenSecondsFor(desired));
         }
+
+        /// <summary>
+        /// <b>Hold a set framing</b> (recording fault, 2026-12-13). While true, a control change does not
+        /// swap the follow target and the zoom policy commits nothing, so a shot that placed the camera
+        /// with <see cref="Target"/> and <see cref="SetFraming"/> keeps it when the player stands up, sits
+        /// down or steps ashore. The mode is still recorded, so letting go hands the camera straight back
+        /// to the policy, which commits the framing for wherever the player now is (through its usual
+        /// hold) on the next tick. False by default and nothing in the game sets it: in play, the re-frame
+        /// on standing is the designed eased deck zoom (<c>_deckZoomTweenSeconds</c>), not a fault. Not
+        /// saved.
+        /// </summary>
+        public bool FramingHeld
+        {
+            get => _framingHeld;
+            set
+            {
+                _framingHeld = value;
+                if (value || !_modeKnown) return;
+                Transform next = _mode == ControlMode.Aboard ? _boatTarget : _onFootTarget;
+                if (next != null) Target = next;   // letting go follows whoever is in control now
+            }
+        }
+        private bool _framingHeld;
 
         /// <summary>The framing the camera has actually committed to right now, and whether it has
         /// committed at all. Read-only; public so a test can ask what the player is being shown rather
@@ -995,19 +1027,51 @@ namespace HiddenHarbours.App
             }
         }
 
-        /// <summary>The walking step, seeded from the configured default on the current viewport.</summary>
-        public int PlayerZoomStep
+        /// <summary>The walking step, seeded from the configured default on the current viewport: outdoors her
+        /// outdoor rung, indoors (a roofed room shown) <see cref="CameraZoomPolicy.IndoorStep"/>.</summary>
+        public int PlayerZoomStep => Indoors ? IndoorZoomStep : OutdoorZoomStep;
+
+        /// <summary>Is a roofed room shown (Core's <see cref="ShownRoofedRooms"/>, a fact about the view)?</summary>
+        public static bool Indoors => ShownRoofedRooms.Count > 0;
+
+        /// <summary>The walker's outdoor rung: her hand's, or the configured default.</summary>
+        public int OutdoorZoomStep
         {
             get
             {
                 if (!_playerZoomStepKnown)
                 {
-                    _playerZoomStep = CameraZoomPolicy.StepForWorldHeight(
-                        ZoomSettings.DefaultWorldHeightMeters, CurrentPpu(), FramingScreenHeightPx);
+                    _playerZoomStep = OutdoorDefaultStep;
                     _playerZoomStepKnown = true;
                 }
                 return CameraZoomPolicy.ClampPlayerStep(_playerZoomStep, ClosestStep, FarthestStep);
             }
+        }
+
+        /// <summary>The walker's indoor rung (<see cref="CameraZoomPolicy.IndoorStep"/>).</summary>
+        public int IndoorZoomStep
+            => CameraZoomPolicy.IndoorStep(OutdoorDefaultStep, OutdoorZoomStep, _outdoorZoomByHand,
+                                           _indoorZoomStep, _indoorZoomByHand, ZoomSettings.IndoorStopsCloser,
+                                           ClosestStep, FarthestStep);
+
+        private int OutdoorDefaultStep => CameraZoomPolicy.StepForWorldHeight(
+            ZoomSettings.DefaultWorldHeightMeters, CurrentPpu(), FramingScreenHeightPx);
+
+        /// <summary>
+        /// A door crossed: when the view goes from outdoors to a shown room or back while she is on foot, ease to
+        /// the rung for where she now is, with the wheel's own step ease. Nothing moves when the two rungs are one
+        /// (her hand chose one view for both). Public so EditMode tests drive it.
+        /// </summary>
+        public void ReframeOnIndoorsChange()
+        {
+            bool indoors = Indoors;
+            if (indoors == _indoorsLast) return;
+            _indoorsLast = indoors;
+            if (CameraZoomPolicy.FramingOnScreen(_zoomPolicy.Committed, _zoomPolicy.HasCommitted) != CameraFraming.OnFoot)
+                return;
+            if (Mathf.Approximately(_worldHeightMeters, WorldHeightFor(CameraFraming.OnFoot)))
+                return;
+            SetFraming(WorldHeightFor(CameraFraming.OnFoot), Mathf.Max(0f, ZoomSettings.StepSeconds));
         }
 
         /// <summary>The selected walking stop on the current viewport's pixel grid.</summary>
@@ -1061,7 +1125,9 @@ namespace HiddenHarbours.App
             int to = CameraZoomPolicy.StepPlayerZoom(from, notches, ClosestStep, FarthestStep);
             if (to == from) return false;       // saturated at a clamp — no re-frame, no tween
 
-            _playerZoomStep = to;
+            // Her hand, kept apart for indoors and outdoors (CameraZoomPolicy.IndoorStep).
+            if (Indoors) { _indoorZoomStep = to; _indoorZoomByHand = true; }
+            else { _playerZoomStep = to; _playerZoomStepKnown = true; _outdoorZoomByHand = true; }
             SetFraming(WorldHeightFor(CameraFraming.OnFoot), Mathf.Max(0f, ZoomSettings.StepSeconds));
             return true;
         }

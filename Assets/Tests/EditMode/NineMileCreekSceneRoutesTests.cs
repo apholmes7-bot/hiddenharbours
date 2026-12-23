@@ -130,6 +130,10 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         static Floor _floor;
+
+        /// <summary>The road floor, or the case is ignored when the checkout holds no bake. Only the paint cases read
+        /// it: every solid, height, deck and door check reads committed data alone (the scene, G3, the network file and
+        /// the bridge prefabs), so the full check, which has no bake, still runs them.</summary>
         static Floor TheFloor => _floor ??= ReadFloor();
 
         static Floor ReadFloor()
@@ -267,7 +271,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(At(Roads(RoadKitV3.SkirtLayerName)).FileId, Is.EqualTo(1501878149));
 
             // (a) The two layers are the paving step 06 keeps in kit v3, cell for cell and tile for tile.
-            NineMileCreekRoads.Paving paving = G.Pave(Plan), kept = G.PaveKeptV3(Plan);
+            NineMileCreekRoads.Paving kept = G.PaveKeptV3(Plan);
             var guids = new Dictionary<string, string>();
             var problems = new List<string>();
             foreach (string layer in new[] { RoadKitV3.TopLayerName, RoadKitV3.SkirtLayerName })
@@ -295,6 +299,14 @@ namespace HiddenHarbours.Tests.EditMode
                     problems.Add($"{layer}: {missing} missing, {extra} extra, {wrong} wrong tile; first {first}");
             }
             Assert.That(problems, Is.Empty, "the scene's roads are not the kept paving: " + string.Join("; ", problems));
+        }
+
+        /// <summary>Row 7's paint half: (c) of the layers' case, read through the road floor, so it is ignored in a
+        /// checkout without the bake while the layers' own case above still runs.</summary>
+        [Test]
+        public void G3sPavingTheKeptLayersLeave_IsPaintedByTheFloor_AndTheBarRoadEndToEnd()
+        {
+            NineMileCreekRoads.Paving paving = G.Pave(Plan), kept = G.PaveKeptV3(Plan);
 
             // (b) RETIRED BY NAME (NMC H4): "the road layer is the paving the code derives" has no v4 twin in C#. The
             // floor's paint is derived by the network's painter alone (RoadKit4.paint, run in Node by
@@ -348,6 +360,35 @@ namespace HiddenHarbours.Tests.EditMode
             (new Vector2Int(35, -37), 1.741f), (new Vector2Int(35, -36), 1.623f), (new Vector2Int(35, -35), 1.506f),
         };
 
+        /// <summary>The committed half of the dry-ground case: every cell the kept v3 layer draws and every cell whose
+        /// centre stands on one of the network's decks, held to the same rule (dry at spring high, or on a deck, the
+        /// six shore-path cells pinned). Read from the scene, the bridge prefabs and G3 alone, so it runs without the
+        /// floor; the case below holds the whole painted road, floor included.</summary>
+        [Test]
+        public void EveryCellTheKeptLayerAndTheDecksCarry_StandsOnDryGroundOrTheBridgesDeck()
+        {
+            var carried = new HashSet<Vector2Int>(Cells(Layer(RoadKitV3.TopLayerName)));
+            foreach (Deck d in Decks)
+                for (int x = Mathf.FloorToInt(d.Footprint.xMin); x < Mathf.CeilToInt(d.Footprint.xMax); x++)
+                    for (int y = Mathf.FloorToInt(d.Footprint.yMin); y < Mathf.CeilToInt(d.Footprint.yMax); y++)
+                        if (OnADeck(new Vector2(x + 0.5f, y + 0.5f))) carried.Add(new Vector2Int(x, y));
+            int onDeck = 0;
+            var wet = new Dictionary<Vector2Int, float>();
+            foreach (Vector2Int cell in carried)
+            {
+                var centre = new Vector2(cell.x + 0.5f, cell.y + 0.5f);
+                if (OnADeck(centre)) { onDeck++; continue; }
+                float bed = Ground(centre);
+                if (bed > High) continue;
+                wet[cell] = bed;
+            }
+            TestContext.WriteLine($"{carried.Count} cells the kept layer and the decks carry; {onDeck} on the decks; {wet.Count} off them " +
+                                  $"at or below spring high {Shown(High)}");
+            string[] unpinned = wet.Keys.Where(c => !ShorePathWet.Any(w => w.cell == c)).Select(c => $"{c} at {Shown(wet[c])}").ToArray();
+            Assert.That(unpinned, Is.Empty, "road cells the spring tide covers, beyond the six pinned on the shore path");
+            Assert.That(onDeck, Is.GreaterThan(0), "no road crosses the bridge");
+        }
+
         [Test]
         public void EveryCellTheRoadsDraw_StandsOnDryGroundOrTheBridgesDeck()
         {
@@ -397,15 +438,13 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(G.Route91[0].y, Is.EqualTo(region.yMax), "Route 91 no longer leaves by the north edge");
             Assert.That(G.Route91[G.Route91.Length - 1].x, Is.EqualTo(region.xMin), "Route 91 no longer reaches the west edge");
 
-            HashSet<Vector2Int> top = Cells(Layer(RoadKitV3.TopLayerName));
             var outlines = SolidOutlines(out var polygons);
             float lowest = float.MaxValue;
             Vector2 lowestAt = default;
             int inSolid = 0;
-            string firstSolid = null, firstGap = null;
+            string firstSolid = null;
             foreach (var station in Sweep(G.Route91, way.HalfWidth))
             {
-                if (!Painted(station.centre, top)) firstGap ??= At2(station.centre);
                 foreach (Vector2 q in station.across)
                 {
                     string solid = SolidAt(q, outlines, polygons);
@@ -419,7 +458,6 @@ namespace HiddenHarbours.Tests.EditMode
             TestContext.WriteLine($"Route 91, {way.Surface}, half width {Shown(way.HalfWidth)}: off the deck lowest {lowest:0.######} at " +
                                   $"{At2(lowestAt)} ({lowest - High:0.######} above spring high); nearest solid {nearest.who} " +
                                   $"{nearest.clearance:0.###} m from the centre line");
-            Assert.That(firstGap, Is.Null, $"Route 91's centre line runs off the painted road at {firstGap}");
             Assert.That(lowest - High, Is.GreaterThanOrEqualTo(Route91MarginAboveHigh), $"Route 91 runs low at {At2(lowestAt)}");
             Assert.That(inSolid, Is.Zero, $"Route 91's carriageway runs through {firstSolid}");
             Assert.That(nearest.clearance, Is.GreaterThanOrEqualTo(way.HalfWidth + 0.125f), $"{nearest.who} stands on Route 91");
@@ -437,6 +475,19 @@ namespace HiddenHarbours.Tests.EditMode
             var tail = Sweep(G.Route91, way.HalfWidth).Where(s => s.centre.x <= -340f).ToList();
             TestContext.WriteLine("Route 91 west of x -340: " + string.Join("; ", tail.Where((s, i) => i % 20 == 0 || i == tail.Count - 1)
                 .Select(s => $"{At2(s.centre)} centre {Shown(Ground(s.centre))}, edges {Shown(Ground(s.across[0]))}/{Shown(Ground(s.across[2]))}")));
+        }
+
+        /// <summary>Route 91's paint half, split from the case above so only it waits for the floor's bake: every
+        /// station of the final line's centre is painted (the kept v3 layer, the floor, or a deck).</summary>
+        [Test]
+        public void Route91sCentreLine_RunsOnThePaintedRoadEndToEnd()
+        {
+            NineMileCreekRoads.Way way = Way(NineMileCreekRoads.ThroughRoadName);
+            HashSet<Vector2Int> top = Cells(Layer(RoadKitV3.TopLayerName));
+            string firstGap = null;
+            foreach (var station in Sweep(G.Route91, way.HalfWidth))
+                if (!Painted(station.centre, top)) { firstGap = At2(station.centre); break; }
+            Assert.That(firstGap, Is.Null, $"Route 91's centre line runs off the painted road at {firstGap}");
         }
 
         /// <summary>The bridge lands on its banks: at each end of the deck, and half a metre past it, G3 across the
@@ -511,12 +562,11 @@ namespace HiddenHarbours.Tests.EditMode
         {
             NineMileCreekRoads.Way way = Way(NineMileCreekRoads.WharfRoadName);
             Assert.That(way.Route, Is.EqualTo(G.WharfRoad), "Wharf Road is not its final line");
-            HashSet<Vector2Int> top = Cells(Layer(RoadKitV3.TopLayerName));
             var outlines = SolidOutlines(out var polygons);
             float steepest = 0f, lowest = float.MaxValue, last = 0f;
             Vector2 steepestAt = default, lowestAt = default;
             int inSolid = 0;
-            string firstSolid = null, firstGap = null;
+            string firstSolid = null;
             foreach (var station in Sweep(G.WharfRoad, way.HalfWidth))
             {
                 float z = Ground(station.centre);
@@ -526,7 +576,6 @@ namespace HiddenHarbours.Tests.EditMode
                     steepestAt = station.centre;
                 }
                 last = z;
-                if (!Painted(station.centre, top)) firstGap ??= At2(station.centre);
                 foreach (Vector2 q in station.across)
                 {
                     float bed = Ground(q);
@@ -540,7 +589,6 @@ namespace HiddenHarbours.Tests.EditMode
             TestContext.WriteLine($"Wharf Road, {way.Surface}, half width {Shown(way.HalfWidth)}: steepest quarter-metre centre grade " +
                                   $"{steepest:0.######} at {At2(steepestAt)}; steepest over a metre {design:0.######} at {At2(designAt)}; " +
                                   $"lowest bed {lowest:0.######} at {At2(lowestAt)}; nearest solid {nearest.who} {nearest.clearance:0.###} m");
-            Assert.That(firstGap, Is.Null, $"Wharf Road's centre line runs off the painted road at {firstGap}");
             Assert.That(steepest, Is.LessThanOrEqualTo(RampLocalGrade + RampStationRoundOff), $"the ramp steepens at {At2(steepestAt)}");
             Assert.That(design, Is.LessThanOrEqualTo(RampDesignGrade), $"the ramp climbs past its design grade at {At2(designAt)}");
             Assert.That(lowest, Is.GreaterThanOrEqualTo(RampMinBed), $"the ramp dips at {At2(lowestAt)}");
@@ -550,6 +598,24 @@ namespace HiddenHarbours.Tests.EditMode
             // The ramp ends on the turning pad, and every cell of the pad is painted.
             Vector2 end = G.WharfRoad[G.WharfRoad.Length - 1];
             Assert.That(Vector2.Distance(end, G.TurningPadCentre), Is.LessThan(G.TurningPadRadius), "the ramp stops short of the pad");
+            // The solids that stand on the pad are later-wave leftovers the owner accepted (PR 2's road-footprint
+            // table); printed for the record, not held here.
+            string[] onPad = outlines.Where(o => DistanceToSegment(G.TurningPadCentre, o.a, o.b) - o.radius < G.TurningPadRadius)
+                                     .Select(o => o.who).Distinct().ToArray();
+            TestContext.WriteLine("turning pad: solids reaching into it: " + (onPad.Length == 0 ? "none" : string.Join(", ", onPad)));
+        }
+
+        /// <summary>Wharf Road's paint half, split from the case above so only it waits for the floor's bake: every
+        /// station of its centre line is painted, and every cell of the turning pad.</summary>
+        [Test]
+        public void WharfRoadsCentreLineAndTheTurningPad_ArePainted()
+        {
+            NineMileCreekRoads.Way way = Way(NineMileCreekRoads.WharfRoadName);
+            HashSet<Vector2Int> top = Cells(Layer(RoadKitV3.TopLayerName));
+            string firstGap = null;
+            foreach (var station in Sweep(G.WharfRoad, way.HalfWidth))
+                if (!Painted(station.centre, top)) { firstGap = At2(station.centre); break; }
+            Assert.That(firstGap, Is.Null, $"Wharf Road's centre line runs off the painted road at {firstGap}");
             int pad = 0, unpainted = 0;
             for (int x = Mathf.FloorToInt(G.TurningPadCentre.x - G.TurningPadRadius); x <= Mathf.CeilToInt(G.TurningPadCentre.x + G.TurningPadRadius); x++)
                 for (int y = Mathf.FloorToInt(G.TurningPadCentre.y - G.TurningPadRadius); y <= Mathf.CeilToInt(G.TurningPadCentre.y + G.TurningPadRadius); y++)
@@ -558,12 +624,7 @@ namespace HiddenHarbours.Tests.EditMode
                     pad++;
                     if (!Painted(new Vector2(x + 0.5f, y + 0.5f), top)) unpainted++;
                 }
-            // The solids that stand on the pad are later-wave leftovers the owner accepted (PR 2's road-footprint
-            // table); printed for the record, not held here.
-            string[] onPad = outlines.Where(o => DistanceToSegment(G.TurningPadCentre, o.a, o.b) - o.radius < G.TurningPadRadius)
-                                     .Select(o => o.who).Distinct().ToArray();
-            TestContext.WriteLine($"turning pad: {pad} cells, {unpainted} unpainted; solids reaching into it: " +
-                                  (onPad.Length == 0 ? "none" : string.Join(", ", onPad)));
+            TestContext.WriteLine($"turning pad: {pad} cells, {unpainted} unpainted");
             Assert.That(unpainted, Is.Zero, "the turning pad has holes");
         }
     }

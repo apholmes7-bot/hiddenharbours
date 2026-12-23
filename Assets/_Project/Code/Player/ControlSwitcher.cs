@@ -651,7 +651,34 @@ namespace HiddenHarbours.Player
         /// <see cref="BeginInteract"/>'s ladder and the popup — must agree on it, for the reason they
         /// agree on <see cref="StepAshoreOnThisPress"/>.</para>
         /// </summary>
-        public bool TakesTheHelmOnThisPress() => WithinHelmReach() && !ACabinDoorStandsNearerThanTheHelm();
+        public bool TakesTheHelmOnThisPress()
+            => WithinHelmReach() && !ACabinDoorStandsNearerThanTheHelm() && !LooksAtALadderAshore();
+
+        /// <summary>
+        /// ⭐ <b>Is she on deck LOOKING at a wharf ladder she could climb?</b> Then the press is the climb,
+        /// even inside the helm radius (recording fix, 2026-12-13).
+        ///
+        /// <para><b>Why.</b> On a dory the helm is the rowing thwart and the whole hull is not much wider
+        /// than its radius: a fisher who stands up from the oars beside a ladder is still "at the helm",
+        /// so E sat her straight back down however plainly she was looking at the rungs. "E answers the way
+        /// you are facing" is the deck's rule everywhere else; this extends it to the one step-off that is
+        /// unmistakable, a ladder at the landing.</para>
+        ///
+        /// <para><b>Narrow on purpose.</b> Only on deck, only with a READABLE facing (an unknown facing
+        /// keeps the old helm ranking, so every rig without a drawn figure is unchanged), only where
+        /// stepping ashore is possible at all, only when a ladder stands within
+        /// <see cref="LadderBoardingSettings.LadderReachMetres"/> of the landing, and only inside the
+        /// step-ashore arc. A wheel faces the bow; looking abeam at a ladder is not taking the wheel.</para>
+        /// </summary>
+        public bool LooksAtALadderAshore()
+        {
+            if (Mode != ControlMode.OnDeck || Player == null) return false;
+            if (DeckFacingWorld().sqrMagnitude <= 1e-8f) return false;          // unknown facing ⇒ unchanged
+            if (!CanStepAshore() || !TryShoreLanding(out Vector3 ashore)) return false;
+            LadderBoardingSettings cfg = GameServices.LadderBoarding;
+            if (!BoardingLadders.TryFindNearestNow((Vector2)ashore, cfg.LadderReachMetres, out _)) return false;
+            return FacesTheStepAshore();
+        }
 
         /// <summary>
         /// <b>Is the player standing at a cabin door rather than at the helm?</b> True when a registered
@@ -1077,7 +1104,11 @@ namespace HiddenHarbours.Player
             // the two branches below run exactly as they always did. "Away from the helm" means THIS
             // press does not take it, which includes a cabin door inside the helm radius (2026-09-17).
             bool onDeckAwayFromTheHelm = Mode == ControlMode.OnDeck && !TakesTheHelmOnThisPress();
-            if (onDeckAwayFromTheHelm && TryInteractCandidate()) return true;
+            // …except when she is LOOKING at a wharf ladder (LooksAtALadderAshore). Deck fixtures are
+            // proximity-only (ActorNow reports no deck facing), and in a dory the ice box and the fuel
+            // filler are always within reach of the thwart, so the climb could never be reached there.
+            // The fixtures still answer every press that is not looking at a ladder.
+            if (onDeckAwayFromTheHelm && !LooksAtALadderAshore() && TryInteractCandidate()) return true;
 
             // ⚠ The consult above covers BOTH routes off the deck: this move branch, and the fall-through
             // to TryInteract below when the move is switched off. Both are gated on the same two
@@ -1297,7 +1328,7 @@ namespace HiddenHarbours.Player
             BoardDeck();
         }
 
-        private void BoardDeckAt(Vector2? ladderLanding)
+        private void BoardDeckAt(Vector2? ladderLanding, Vector3? sole = null)
         {
             if (Mooring != null) Mooring.Stow();                     // the rope's stowed while you're aboard
             if (_boatController != null) _boatController.enabled = false;   // nobody at the helm yet
@@ -1308,7 +1339,10 @@ namespace HiddenHarbours.Player
             {
                 var deck = DeckWalk;
                 if (Player != null && Boat != null && deck != null)
-                    deck.SnapToFloorAtHeight(ladderLanding.Value, BoardSpotHeightMeters);
+                {
+                    if (!sole.HasValue || !deck.StandOnTheFloorNearest(sole.Value))
+                        deck.SnapToFloorAtHeight(ladderLanding.Value, BoardSpotHeightMeters);
+                }
                 else SnapPlayerToDeck(ladderLanding.Value);
             }
             else SnapPlayerToTheBoardSpot();
@@ -2011,6 +2045,8 @@ namespace HiddenHarbours.Player
         private Vector3 _returnFrom;
         private Vector3 _returnEnd;
         private float _returnSeconds;
+        private PlayerWashboardMove _crossing;
+        public WashboardCrossing.Stage? WashboardStage => _crossing.Stage;
         private IBoardingLadder _moveLadder;
         private Vector3 _moveLadderSeat;       // screen-space cap waypoint, including the rig's standoff
         private float _moveGapMetres;          // the tide gap this climb crosses (m), measured at the start
@@ -2113,6 +2149,7 @@ namespace HiddenHarbours.Player
                     Vector3.Distance(LegTwoStartWorld(), VaultEndWorld()), _boardApproachSpeed, _boardVaultHopMeters));
 
             // The fisher is now a free body in the air: nothing drives them but this move.
+            if (_crossing.Active) _moveLegTwoSeconds = _crossing.Path.Duration;
             if (_moveRoute == BoardingRoute.Ladder && kind == BoardingMoveKind.Disembarking)
                 Player.position = ApproachStartWorld(); // the free root takes over from the ridden picture here
             ApplyPlayerFor(Mode, inTransit: true);
@@ -2262,6 +2299,13 @@ namespace HiddenHarbours.Player
             // a MEASURED standoff off the plane, so seating the sprite on the stringers puts its hands
             // inside the wall. Never eyeballed (#454's contract states this outright).
             _moveLadderSeat = LadderSeatWorld(ladder, _moveBakeElevation);
+            if (_moveWashboards && _boatController != null && _boatController.Hull != null &&
+                _crossing.Begin(Player, Boat, _boatController.Hull.Visual, ladder, _moveShoreWorld, _boardApproachSpeed))
+            {
+                _moveGapMetres = _crossing.Path.Gap;
+                _moveEndPhase = _crossing.Path.Loops;
+                _moveClimbSeconds = _crossing.Path.ClimbSeconds;
+            }
             return true;
         }
 
@@ -2348,6 +2392,11 @@ namespace HiddenHarbours.Player
         /// </summary>
         private void TickLadderLeg(float legTwoElapsed, Vector3 climbStart)
         {
+            if (_crossing.Active)
+            {
+                Player.position = _crossing.At(legTwoElapsed, _moveKind == BoardingMoveKind.Boarding, Player.position.z);
+                return;
+            }
             Player.GetComponent<DeckRiderMeshPresenter>()?.BeginLadderForeground(Boat);
             bool descending = _moveKind == BoardingMoveKind.Boarding;
             float trans = _moveTransitionSeconds;
@@ -2376,15 +2425,17 @@ namespace HiddenHarbours.Player
             if (climbElapsed < _moveClimbSeconds)
             {
                 double phase = LadderBoardingMath.PhaseAt(climbElapsed, ClimbLoopSecondsNow());
-                double posePhase = descending ? phase : System.Math.Max(0.0, _moveEndPhase - phase);
+                // Older visuals have only the descent. Scrub that cycle backwards from
+                // the last rung, keeping the drawn phase and the vertical travel together.
+                bool reverse = !descending && ResolveClipPlayer()?.CanPlay(CharacterClip.LadderUp) != true;
+                var ladderClip = descending || reverse ? CharacterClip.LadderDown : CharacterClip.LadderUp;
+                double posePhase = reverse ? System.Math.Max(0.0, _moveEndPhase - phase) : phase;
                 if (_moveMesh)
                 {
                     var visual = ResolveClipPlayer()?.ResolvedVisual();
-                    int frames = visual != null ? visual.ClipFrameCount(CharacterClip.LadderDown) : 10;
-                    frames = Mathf.Max(1, frames);
-                    // Mesh poses are discrete. Translate by the phase actually drawn, so a planted pin holds.
+                    int frames = visual != null ? Mathf.Max(1, visual.ClipFrameCount(ladderClip)) : 10;
                     posePhase = System.Math.Floor(posePhase * frames + 1e-5) / frames;
-                    phase = descending ? posePhase : _moveEndPhase - posePhase;
+                    phase = reverse ? _moveEndPhase - posePhase : posePhase;
                 }
                 float travelled = LadderBoardingMath.TravelForFigure(phase, _moveEndPhase,
                     _moveGapMetres, RungOfMoveLadder(), ascending: !descending, mesh: _moveMesh);
@@ -2395,7 +2446,7 @@ namespace HiddenHarbours.Player
                 // It LOOPS — played once, left to run, and Stop()ped when the move ends (StopVaultClip).
                 // scaleToSeconds 0: a ladder is not a fixed-length move, so the clip keeps its baked rate
                 // and the climb simply takes as many loops as the tide has put rungs between the two decks.
-                PlayLadderClip(climberHeading, posePhase);
+                PlayLadderClip(ladderClip, climberHeading, posePhase);
                 return;
             }
 
@@ -2415,18 +2466,18 @@ namespace HiddenHarbours.Player
             PlayMoveClip(CharacterClip.BoardDown, climberHeading, _moveOffSeconds, holdOnFinish: true);
         }
 
-        private void PlayLadderClip(float heading, double phase)
+        private void PlayLadderClip(CharacterClip clip, float heading, double phase)
         {
             var player = ResolveClipPlayer();
             if (player == null) return;
-            if (!_moveClipAttempted || _moveClipAsked != CharacterClip.LadderDown)
+            if (!_moveClipAttempted || _moveClipAsked != clip)
             {
                 _moveClipAttempted = true;
-                _moveClipAsked = CharacterClip.LadderDown;
-                if (player.PlayDriven(CharacterClip.LadderDown, heading)) _moveClipPlaying = true;
+                _moveClipAsked = clip;
+                if (player.PlayDriven(clip, heading)) _moveClipPlaying = true;
             }
-            if (!player.IsDriven || player.Clip != CharacterClip.LadderDown) return;
-            int frames = player.ResolvedVisual().ClipFrameCount(CharacterClip.LadderDown);
+            if (!player.IsDriven || player.Clip != clip) return;
+            int frames = player.ResolvedVisual().ClipFrameCount(clip);
             player.SetHeading(heading);
             player.SeekFrame((float)System.Math.Max(0.0, phase) * frames);
         }
@@ -2460,6 +2511,8 @@ namespace HiddenHarbours.Player
         private Vector3 LegTwoStartWorld()
         {
             if (_moveRoute != BoardingRoute.Ladder) return RailWorld();
+            if (_crossing.Active) return _moveKind == BoardingMoveKind.Boarding
+                ? _moveShoreWorld : (Vector3)_crossing.DeckFeet;
             return _moveKind == BoardingMoveKind.Boarding
                 ? _moveLadderSeat
                 : _moveLadderSeat - new Vector3(0f,
@@ -2577,6 +2630,7 @@ namespace HiddenHarbours.Player
 
             bool ladderLanding = _moveRoute == BoardingRoute.Ladder && kind == BoardingMoveKind.Boarding;
             Vector2 landingRelative = _moveLadderLandingRelative;
+            Vector3? sole = _crossing.Active ? _crossing.Path.Sole : (Vector3?)null;
             if (Player != null)
                 Player.position = VaultEndWorld() - (ladderLanding ? HullRideOffsetNow() : Vector3.zero);
             _finishAtCurrentPosition = true;
@@ -2585,7 +2639,7 @@ namespace HiddenHarbours.Player
                 EndBoardingMove();
                 if (kind == BoardingMoveKind.Boarding)
                 {
-                    if (ladderLanding) BoardDeckAt(landingRelative);
+                    if (ladderLanding) BoardDeckAt(landingRelative, sole);
                     else BoardDeck();
                 }
                 else Disembark();
@@ -2620,6 +2674,7 @@ namespace HiddenHarbours.Player
         {
             if (_moveReturning) return;
             if (Player == null) { EndBoardingMove(); return; }
+            _crossing.End(false);
             _returnFrom = Player.position;
             _returnEnd = _moveKind == BoardingMoveKind.Boarding ? _moveShoreWorld : ApproachStartWorld();
             _returnSeconds = Mathf.Max(.01f, LadderBoardingMath.StepSeconds(
@@ -2651,7 +2706,8 @@ namespace HiddenHarbours.Player
         /// about everything else.</summary>
         private void EndBoardingMove()
         {
-            if (_moveRoute == BoardingRoute.Ladder && Player != null)
+            if (_crossing.Active) _crossing.End(_finishAtCurrentPosition && _moveKind == BoardingMoveKind.Disembarking);
+            else if (_moveRoute == BoardingRoute.Ladder && Player != null)
                 Player.GetComponent<DeckRiderMeshPresenter>()?.EndLadderForeground(
                     _finishAtCurrentPosition && _moveKind == BoardingMoveKind.Disembarking);
             _moveKind = BoardingMoveKind.None;
@@ -2694,6 +2750,7 @@ namespace HiddenHarbours.Player
 
         private Vector3 LadderLandingWorld()
         {
+            if (_crossing.Active) return _crossing.DeckFeet;
             var deck = DeckWalk;
             Vector3 world;
             if (deck == null || !deck.TryDeckPointWorldAtHeight(_moveLadderLandingRelative, BoardSpotHeightMeters, out world))
@@ -3319,8 +3376,13 @@ namespace HiddenHarbours.Player
             // switcher before the verb is consulted, so a candidate resolved here could never be acted on
             // — and a highlight burning on something the player cannot reach teaches them a lie, which is
             // the one thing this signal must never do.
+            // Looking at a wharf ladder from the deck, the press is the climb (BeginInteract), so no
+            // fixture is highlighted and the popup offers the step ashore.
             if (_interactVerb && Mode != ControlMode.Driving)
-                InteractVerb.PublishCandidate(ActorNow(), _interactArcDegrees);
+            {
+                if (LooksAtALadderAshore()) InteractVerb.ClearCandidate();
+                else InteractVerb.PublishCandidate(ActorNow(), _interactArcDegrees);
+            }
             else if (Mode == ControlMode.Driving) InteractVerb.ClearCandidate();
 
             UpdateOffer();

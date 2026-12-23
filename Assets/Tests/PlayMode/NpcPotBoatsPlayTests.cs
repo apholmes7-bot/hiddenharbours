@@ -48,7 +48,7 @@ namespace HiddenHarbours.Tests.PlayMode
             public bool IsPaused { get; set; } = true;
             public float TimeScale { get; set; }
             public int DayIndex => (int)System.Math.Floor(T / Day);
-            public Season Season => Season.EarlySpring;
+            public Season Season { get; set; } = Season.EarlySpring;
             public int Year => 1;
             public int DayOfSeason => 1;
             public Weekday Weekday => Weekday.Monday;
@@ -491,6 +491,88 @@ namespace HiddenHarbours.Tests.PlayMode
             if (aboard != null) Assert.IsTrue(aboard.enabled);
             for (int g = 0; g < deck.GradeCount; g++) Assert.That(deck.ShownInCrate(g), Is.EqualTo(0), "with empty crates");
             Assert.That((deck.StandDeckMeters - deck.HelmDeckMeters).magnitude, Is.LessThan(0.01f));
+        }
+
+        /// <summary>
+        /// Going ashore with a crate, frame by frame at 60 fps of the clock: she leaves her deck where her deck's
+        /// figure stood (her feet as her hull is drawn), climbs over seconds with no frame moving her more than a
+        /// step of the stair, is one figure throughout, and the crate is in front of her unless she faces away.
+        /// The faults a trailer take showed: a jump from the deck to the ladder head, two of her for a frame,
+        /// and the crate drawn over her body.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator Landing_UpTheLadder_SheClimbsFromHerRail_OneFigure_NoJump_CrateSorted()
+        {
+            const double Frame = 1.0 / 60.0;
+            const float MostPerFrameMetres = 0.1f;
+            const float HandOverMetres = 0.05f;
+            Assert.IsTrue(_boats.TryBind(_def, _hull));
+            yield return At(_today.ReturnSeconds + 5.0);
+            NpcPotLanding plan = _boats.LandingOf(_def.Id);
+            NpcPotLandingWalk walk = _boats.LandingWalkOf(_def.Id);
+            NpcPotDeck deck = _boats.DeckOf(_def.Id);
+            Assert.IsTrue(plan.HasLanding, "seed 4242 day 2 lands keepers");
+            double up = -1.0, top = -1.0;
+            for (double t = plan.StartSeconds; t < plan.EndSeconds && top < 0.0; t += Frame)
+            {
+                NpcLandingMoment m = plan.MomentAt(t);
+                if (up < 0.0 && m.OnLadder && m.Step == NpcLandingStep.Climbing) up = t;
+                else if (up >= 0.0 && !m.OnLadder) top = t;
+            }
+            Assert.That(up, Is.GreaterThan(0.0), "she climbs after setting down the crate");
+            Assert.That(top, Is.GreaterThan(up));
+
+            SpriteRenderer aboard = _hull.GetComponentInChildren<IsoCharacterSprite>(true)?.GetComponent<SpriteRenderer>();
+            var aboardFig = aboard != null ? aboard.GetComponent<HiddenHarbours.Art.CharacterFigurePresenter>() : null;
+            var ashoreFig = walk.FigureCharacter != null ? walk.FigureCharacter.GetComponent<HiddenHarbours.Art.CharacterFigurePresenter>() : null;
+            yield return At(up - Frame);
+            Vector2 rail = deck.DrawnStandFeet(_def.StepAshoreLocalMeters);   // where her deck's figure stands as she goes
+            Vector2 was = walk.Position;
+            float most = 0f;
+            int climbing = 0;
+            bool first = true;
+            for (double t = up; t <= top + 0.5; t += Frame)
+            {
+                _clock.T = t;
+                yield return null;   // this frame's Update and LateUpdate on t
+                yield return null;   // read after the next Update: every phase has run on t
+                if (!walk.IsAshore) continue;
+                if (first)
+                {
+                    Assert.That((walk.Position - rail).magnitude, Is.LessThan(HandOverMetres),
+                                $"she leaves her deck where her deck's figure stood {rail}, not at {walk.Position}");
+                    first = false;
+                }
+                else most = Mathf.Max(most, (walk.Position - was).magnitude);
+                was = walk.Position;
+                if (walk.Climbing) climbing++;
+                bool aboardDrawn = aboard != null && aboard.enabled
+                                   || aboardFig != null && aboardFig.DrawsInsteadOfSprite;
+                Assert.IsFalse(aboardDrawn, $"t {t:0.000}: two of her, the deck's figure is still drawn");
+                bool ashoreDrawn = walk.Body.enabled && (!walk.Body.forceRenderingOff
+                                                         || ashoreFig != null && ashoreFig.DrawsInsteadOfSprite);
+                Assert.IsTrue(ashoreDrawn, $"t {t:0.000}: none of her is drawn");
+                var moment = plan.MomentAt(t);
+                if (moment.OnLadder)
+                {
+                    Assert.IsFalse(walk.InHands.enabled, $"t {t:0.000}: she needs both hands to climb");
+                    Assert.IsFalse(deck.InHand.enabled);
+                    Assert.IsTrue(walk.AtLadderTop.enabled);
+                    Assert.GreaterOrEqual(moment.WharfCrate, 0);
+                }
+                else Assert.IsFalse(walk.AtLadderTop.enabled);
+                if (_def.LandingCrateSprite != null && moment.Crate >= 0)
+                    Assert.IsTrue(walk.InHands.enabled, $"t {t:0.000}: the crate left her hands");
+                if (walk.InHands.enabled)
+                {
+                    float faces = walk.FigureCharacter.HeadingDegrees;
+                    int want = walk.Body.sortingOrder + (NpcPotLandingWalk.CrateBehind(_def, faces) ? -1 : 1);
+                    Assert.That(walk.InHands.sortingOrder, Is.EqualTo(want), $"t {t:0.000}: the crate's side of her, facing {faces:0}");
+                }
+            }
+            TestContext.WriteLine($"ladder {up:0.00}..{top:0.00}: {climbing} frames on the rungs, most per frame {most:0.000} m");
+            Assert.That(most, Is.LessThan(MostPerFrameMetres), "a frame jumped her");
+            Assert.That(climbing / 60f, Is.GreaterThan(1f), "the climb takes seconds");
         }
 
         [UnityTest]

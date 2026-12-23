@@ -128,12 +128,29 @@ namespace HiddenHarbours.Tests.EditMode
         public void PhaseB_EachOwnedRowIsPlacedExactlyOnce(string scene, int count)
         {
             var ids = Rows(KeyScene(scene)).Select(r => Field(r, "Id")).ToArray();
-            var placements = PlacedIds(SceneDocuments()).Where(p => ids.Contains(p.Id)).ToArray();
+            string[] docs = SceneDocuments();
+            // A row stands as a SetPiecePlacement (_placementId / _id) or, placed by the creek's key-scene step (21), as
+            // an object under its root named by the row's id. One entry per (row, GameObject).
+            var placements = PlacedIds(docs).Where(p => ids.Contains(p.Id))
+                .Concat(docs.Where(d => d.StartsWith("1 &", StringComparison.Ordinal) && ids.Contains(Field(d, "m_Name")))
+                    .Select(d => (Id: Field(d, "m_Name"), GameObject: Regex.Match(d, @"^1 &(\d+)").Groups[1].Value)))
+                .Distinct().ToArray();
             if (placements.Length == 0 && Field(File.ReadAllText(KeyScene(scene)), "Placed") == "0")
                 Assert.Ignore("H7 Phase B: " + scene + " has no placements; art/scene work follows H9. No editor proof in Phase A.");
             Assert.That(ids.Length, Is.EqualTo(count));
-            Assert.That(placements.Select(p => p.Id), Is.EquivalentTo(ids), "partial placement, duplicate id or missing row");
+            WaitingOnAnotherKit.TryGetValue(scene, out string[] waiting);
+            waiting = waiting ?? System.Array.Empty<string>();
+            Assert.That(waiting.Except(ids), Is.Empty, scene + ": a waiting row the record does not hold");
+            Assert.That(placements.Select(p => p.Id), Is.EquivalentTo(ids.Except(waiting)),
+                "partial placement, duplicate id or missing row (only the named rows may wait on another kit)");
             Assert.That(Field(File.ReadAllText(KeyScene(scene)), "Placed"), Is.EqualTo("1"));
+            string[] listed = StepPlacementIds(KeyScene(scene));
+            if (listed.Length > 0)
+            {
+                StoodByALaterStep.TryGetValue(scene, out string[] later);
+                Assert.That(listed, Is.EquivalentTo(ids.Except(waiting).Except(later ?? System.Array.Empty<string>())),
+                    scene + ": the record lists exactly the rows that stand");
+            }
         }
 
         [Test]
@@ -215,6 +232,55 @@ namespace HiddenHarbours.Tests.EditMode
         internal static object Member(object value, string key) => DeckSidecarJson.Member(value, key);
         internal static string String(object value, string key) => DeckSidecarJson.String(Member(value, key));
         internal static List<object> Array(object value) => DeckSidecarJson.AsArray(value) ?? throw new FormatException("Expected JSON array");
+        /// <summary>Rows a placed key scene does not stand because another kit owns them, by name. A row missing from the
+        /// scene and not named here fails Phase B.</summary>
+        static readonly Dictionary<string, string[]> WaitingOnAnotherKit = new Dictionary<string, string[]>
+        {
+            // the town dory is the boat kit's (DoryIso); step 21 does not draw boats
+            { "town_bridge", new[] { "boat.nmc_town_dory" } },
+            // step 31: the chandlery (27), the post office (28) and the boat gear wholesaler on the east block's lot (22)
+            // stand as their own shells; the cars are the bake's reference only and the vans, pickup and truck the road
+            // fleet's (vehicles are driveable meshes); the benches and picnic tables wait on the shared set pieces kit,
+            // which draws none for this scene. The street lamps stand by step 32 with the town bridge's lamp picture, but
+            // the two whose points fall inside a building the street stands (the lot chargers, the restaurant)
+            { "main_street", new[]
+            {
+                "structure.nmc_chandlery", "structure.nmc_main_street_post_office", "structure.nmc_main_street_east_block",
+                "prop.nmc_square_bench_1", "prop.nmc_square_bench_2", "prop.nmc_square_bench_3", "prop.nmc_square_bench_4",
+                "prop.nmc_main_street_bench_1", "prop.nmc_main_street_bench_2",
+                "prop.nmc_square_picnic_1", "prop.nmc_square_picnic_2",
+                "prop.nmc_main_street_lot_lamp_2", "prop.nmc_main_street_lot_lamp_3",
+                "vehicle.nmc_water_street_car_a1", "vehicle.nmc_water_street_car_a2", "vehicle.nmc_water_street_car_a4",
+                "vehicle.nmc_water_street_car_a5", "vehicle.nmc_water_street_car_a6", "vehicle.nmc_water_street_car_b1",
+                "vehicle.nmc_lot_car_s0", "vehicle.nmc_lot_car_s1", "vehicle.nmc_lot_car_s3", "vehicle.nmc_lot_car_s4",
+                "vehicle.nmc_lot_car_s6", "vehicle.nmc_lot_car_s8", "vehicle.nmc_lot_car_s11", "vehicle.nmc_lot_car_n0",
+                "vehicle.nmc_lot_car_n2", "vehicle.nmc_lot_car_n3", "vehicle.nmc_lot_car_n5",
+                "vehicle.nmc_bakery_van", "vehicle.nmc_outfitter_van", "vehicle.nmc_lot_pickup", "vehicle.nmc_water_street_truck",
+            } },
+        };
+
+        /// <summary>Rows that stand, but by a later step under its own root, so the record's own list (the key-scene
+        /// step's) does not name them: the main street's lamps, stood by step 32 with the town bridge's lamp picture.</summary>
+        static readonly Dictionary<string, string[]> StoodByALaterStep = new Dictionary<string, string[]>
+        {
+            { "main_street", new[]
+            {
+                "prop.nmc_water_street_lamp_1", "prop.nmc_water_street_lamp_2", "prop.nmc_water_street_lamp_3",
+                "prop.nmc_water_street_lamp_4", "prop.nmc_water_street_lamp_5", "prop.nmc_water_street_lamp_6",
+                "prop.nmc_water_street_lamp_7", "prop.nmc_route_91_town_lamp_1", "prop.nmc_route_91_town_lamp_2",
+                "prop.nmc_main_street_lot_lamp_1",
+                "prop.nmc_water_street_east_lamp_1", "prop.nmc_water_street_east_lamp_2", "prop.nmc_water_street_east_lamp_3",
+            } },
+        };
+        /// <summary>The record's <c>PlacementIds</c> list (empty when the key-scene step has not placed it).</summary>
+        static string[] StepPlacementIds(string path)
+        {
+            Match m = Regex.Match(File.ReadAllText(path).Replace("\r\n", "\n"), @"(?m)^  PlacementIds:\n((?:  - [^\n]+\n?)+)");
+            return m.Success
+                ? m.Groups[1].Value.Split('\n').Where(l => l.StartsWith("  - ", StringComparison.Ordinal)).Select(l => l.Substring(4).Trim()).ToArray()
+                : System.Array.Empty<string>();
+        }
+
         internal static string[] SceneDocuments() => Regex.Split(File.ReadAllText(ScenePath), @"(?m)^--- !u!").Skip(1).ToArray();
         static string Ref(string text, string field) => Regex.Match(Field(text, field), @"fileID: (\d+)").Groups[1].Value;
         static (string Id, string GameObject)[] PlacedIds(string[] docs) => docs.Where(d => d.StartsWith("114 &", StringComparison.Ordinal))

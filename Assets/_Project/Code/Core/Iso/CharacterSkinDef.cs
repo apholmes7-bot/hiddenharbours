@@ -1,4 +1,7 @@
 using System;
+using System.IO;
+using System.IO.Compression;
+using UnityEngine.Serialization;
 using UnityEngine;
 
 namespace HiddenHarbours.Core
@@ -93,8 +96,17 @@ namespace HiddenHarbours.Core
     /// neither may reference the other (CLAUDE.md rule 4) — the same reasoning as
     /// <see cref="CharacterMeshDef"/> and <c>HullMeshDef</c>. It contains no URP type.</para>
     /// </summary>
-    public class CharacterSkinDef : ScriptableObject
+    public class CharacterSkinDef : ScriptableObject, ISerializationCallbackReceiver
     {
+        void ISerializationCallbackReceiver.OnBeforeSerialize() { }
+
+        void ISerializationCallbackReceiver.OnAfterDeserialize()
+        {
+            // Expand once on load. Readers copy SkinClip structs and must never inflate per pose.
+            if (Clips == null) return;
+            for (int i = 0; i < Clips.Length; i++) Clips[i].ExpandKeys(BoneCount);
+        }
+
         /// <summary>The facet resolve pass's <c>_RampMeta</c> is a <c>float4[16]</c>. Same cap, same
         /// reason, same number as <see cref="CharacterMeshDef.RampSlots"/> — deliberately not an
         /// alias, so a widening of one path is a deliberate decision about the other.</summary>
@@ -392,7 +404,56 @@ namespace HiddenHarbours.Core
             public int FrameCount;
 
             [Tooltip("FrameCount × BoneCount local bone transforms, frame-major. Use KeyOf().")]
-            public BoneKey[] Keys;
+            [FormerlySerializedAs("Keys"), SerializeField] BoneKey[] _plainKeys;
+            [SerializeField, HideInInspector] byte[] _deflatedKeys;
+            [NonSerialized] BoneKey[] _expandedKeys;
+
+            public BoneKey[] Keys
+            {
+                get => _expandedKeys ?? _plainKeys;
+                set { _plainKeys = value; _expandedKeys = null; _deflatedKeys = null; }
+            }
+
+            // The keyed add-on repeats long tracks on every cast member. Store the same
+            // seven little-endian floats per transform, without quantising the poses.
+#if UNITY_EDITOR
+            public void PackKeys()
+            {
+                using var buffer = new MemoryStream();
+                using (var stream = new DeflateStream(buffer, System.IO.Compression.CompressionLevel.Optimal, true))
+                using (var writer = new BinaryWriter(stream))
+                {
+                    foreach (var key in Keys)
+                    {
+                        var p = key.Position;
+                        var q = key.Rotation;
+                        writer.Write(p.x); writer.Write(p.y); writer.Write(p.z);
+                        writer.Write(q.x); writer.Write(q.y); writer.Write(q.z); writer.Write(q.w);
+                    }
+                }
+                _deflatedKeys = buffer.ToArray();
+                _expandedKeys = Keys;
+                _plainKeys = null;
+            }
+#endif
+
+            internal void ExpandKeys(int bones)
+            {
+                _expandedKeys = null;
+                if (_deflatedKeys == null || _deflatedKeys.Length == 0) return;
+                using var buffer = new MemoryStream(_deflatedKeys, false);
+                using var stream = new DeflateStream(buffer, CompressionMode.Decompress);
+                using var reader = new BinaryReader(stream);
+                var keys = new BoneKey[checked(FrameCount * bones)];
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    keys[i].Position = new Vector3(reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle());
+                    keys[i].Rotation = new Quaternion(reader.ReadSingle(), reader.ReadSingle(),
+                                                       reader.ReadSingle(), reader.ReadSingle());
+                }
+                if (stream.ReadByte() != -1) throw new InvalidDataException($"Extra keys in {StateKey}");
+                _expandedKeys = keys;
+            }
 
             [Tooltip("Named parts the rig PARKS for this clip — their bones sit inside the body so " +
                      "the geometry collapses. 'inseam' on swim/tread/sleep/drive, which is the " +
@@ -652,6 +713,13 @@ namespace HiddenHarbours.Core
                  "inspectable but nothing draws from it yet — which is this PR's shipped state.")]
         public string[] MeshStates = Array.Empty<string>();
 
+        [Header("Clip props (the hand props a clip draws, per frame)")]
+        [Tooltip("One track per clip that puts a prop in view (rig 12's tavern clips: mugs, cloth, jug, glass, " +
+                 "instruments, cards), baked from the rig's own per-frame pins for this build. Written by the " +
+                 "tavern prop step (CharacterSkinAssetBaker.WriteRig12TavernPropTracks), not the skin bake. Empty = " +
+                 "no clip of this skin draws a prop of its own.")]
+        public ClipPropTrack[] ClipProps = Array.Empty<ClipPropTrack>();
+
         [Header("Small-boat seats (written by the bake from CharacterOutfits)")]
         [Tooltip("True when this figure is never sat at a tiller: a dressed figure whose coat or life vest the " +
                  "tiller arm passes through even after the seat's girth slide (TillerStationConfig." +
@@ -760,6 +828,21 @@ namespace HiddenHarbours.Core
                         return true;
                     }
             clip = default;
+            return false;
+        }
+
+        /// <summary>The prop track of <paramref name="stateKey"/>'s clip (<see cref="ClipProps"/>), when it has a
+        /// well-formed one. Linear over a few dozen entries; a presenter resolves it once per clip change.</summary>
+        public bool TryGetClipProps(string stateKey, out ClipPropTrack track)
+        {
+            if (ClipProps != null && !string.IsNullOrEmpty(stateKey))
+                foreach (ClipPropTrack t in ClipProps)
+                    if (string.Equals(t.StateKey, stateKey, StringComparison.Ordinal) && t.WellFormed)
+                    {
+                        track = t;
+                        return true;
+                    }
+            track = default;
             return false;
         }
 

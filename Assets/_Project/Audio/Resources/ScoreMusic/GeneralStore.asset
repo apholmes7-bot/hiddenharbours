@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60f27f406d143b2418d3842a5be5c310, type: 3}
+  m_Name: GeneralStore
+  m_EditorClassIdentifier: HiddenHarbours.Audio::HiddenHarbours.Audio.ScoreThemeDef
+  Id: music.general_store
+  Role: 1
+  Mixes:
+  - {fileID: 8300000, guid: 2f0875e73a9b44040b4a30af549ca778, type: 3}
+  - {fileID: 8300000, guid: 5a0088057d3c98e45935653748cd9457, type: 3}
+  SampleRate: 48000
+  LoopFrames: 2425263
+  Bpm: 76
+  BeatsPerBar: 4
+  BarStartFrames: 000000001b50020036a0040051f006006c40090087900b00a2e00d00bd301000d8801200f3d014000d2117002871190043c11b005e111e007961200094b12200
+  Volume: 0.7
+  FadeInSeconds: 1
+  FadeOutSeconds: 2
+  CrossfadeSeconds: 0.04
+  ScheduleLeadSeconds: 0.25
+  HandOverReleaseSeconds: 0.15
+  RegionId: region.st_peters
+  Areas:
+  - serializedVersion: 2
+    x: -2
+    y: 31.7
+    width: 9
+    height: 7.5
+  IndoorsOnly: 1
+  MixRule: 2
+  AlternateFromSunsetMinutes: 30
+  AlternateUntilSunriseMinutes: 0
+  OpenWaterRegionIds: []
+  UnderWayMetres: 40
+  BreezeFromSeaState: 0.3
+  CalmBelowSeaState: 0.22
+  RoughFromSeaState: 0.62
+  BreezeBelowSeaState: 0.52
+  BlendSeconds: 3

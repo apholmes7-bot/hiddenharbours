@@ -38,11 +38,86 @@ namespace HiddenHarbours.App.Editor
         // Shorthand so a day reads as a table rather than as constructor noise.
         const string ActivitiesFolder = "Assets/_Project/Data/NPCs/Activities";
 
+        // The seats in the tavern, by what is done there (Data/NPCs/Activities).
+        const string Booth = "BoothSeatActivity";
+        // The stools at the two round tables (since the stage took the booths' wall).
+        const string RoundTable = "RoundTableSeatActivity";
+        // Stood at the bar (the tavern-life clips: lean, drink, talk, listen, laugh), and the keeper's round behind it.
+        const string BarCustomer = "BarCustomerActivity";
+        const string BarKeeper = "BarKeeperActivity";
+        // The keeper's turns at the kitchen stove.
+        const string StoveKeeper = "StoveKeeperActivity";
+        // The clam digger at work on the flats: the beach clam dig's own clip and tool (BeachClamDig's WorkState and
+        // HeldProp). Since 2026-12-20 the work shows what it makes: he fetches his bucket from beside his barrel, digs,
+        // lifts a clam out and puts it in the bucket beside him, again and again, and at his hour carries the bucket
+        // up to the barrel, tips the clams in and leaves it there (his Wednesday afternoon names the same work).
+        const string FlatsDig = "FlatsDigBucketActivity";
+        // His father beside him for part of the afternoon tide (2026-12-20, the director chose Raymond): he brings the
+        // farmhouse's own bucket down, sets it beside him at his spot two strides east of Junior's, digs toward his son,
+        // lifts each clam into it, and at his hour carries it home up the hill for the supper.
+        const string FlatsDigBeside = "FlatsDigBesideActivity";
+        // The band's parts (tavern_band.st_peters): each spot is measured from the stage's station on the north
+        // wall, the station every band block names. The band strikes up at half past nine and plays until eleven
+        // (tavern_band.st_peters' PlaysFromHour and PlaysUntilHour). Five players: the tin whistle is back (Eileen,
+        // 2026-12-15); the upright bass is heard in the music, never seen.
+        public const float BandHour = 21.5f;
+
+        /// <summary>Game minutes Rose is in through the tavern door before the band's hour. She and Ginny both come in
+        /// from outside for half past nine, and with their jitters (6 and 3 minutes) they could reach the door in the
+        /// same second and walk through each other on the step. Rose, from the green next door, can always be early;
+        /// Ginny, on the long road from her plot, cannot. 12 keeps Rose in before Ginny's earliest.</summary>
+        public const float RoseEarlyForTheBand = 12f;
+        /// <summary>When the band stops and the players and the door table's two go home: early enough that the
+        /// longest walk home is done before midnight (Basil's used to be, to the sage cottage; since 2026-12-15 he
+        /// lives two doors west of the tavern). Public: visitors from another
+        /// region leave with the audience, and their content test reads this hour.</summary>
+        public const float BandStopsHour = 23f;
+        const string BandStage = StPetersRoutines.StationTavernStage;
+        const string BandFiddle = "BandFiddle", BandAccordion = "BandAccordion", BandGuitar = "BandGuitar",
+                     BandBodhran = "BandBodhran", BandWhistle = "BandWhistle";
+        // The floor's second couple (tavern_band.st_peters' dance spots, DanceCoupleBLead and DanceCoupleBFollow) is
+        // not danced: Eileen, its lead, plays the whistle, and Marguerite stays at the door table and listens.
+
+        /// <summary>The storekeeper's board turns, by her own hand (2026-12-19): to OPEN as she comes out in the
+        /// morning, to CLOSED at the store's closing hour.</summary>
+        const string StoreBoardOpen = "StoreBoardOpenActivity", StoreBoardClose = "StoreBoardCloseActivity";
+
+        /// <summary>Opening and closing acted out (2026-12-20): in the morning she turns the board to OPEN and carries
+        /// the outdoor goods out one at a time; at closing she is busy along the front, turns the board to CLOSED at
+        /// half past five, and carries the goods in. Between, she tends her counter.</summary>
+        const string StoreOpenUp = "StoreOpenUpActivity", StoreCloseUp = "StoreCloseUpActivity",
+                     StoreCounterTending = "StoreCounterTendingActivity";
+
+        /// <summary>Game minutes she spends opening up (the board, then three goods carried out): the sequence's own
+        /// walking and lifting is ~23 game minutes, and the two 5-minute day jitters can shorten the window by ten.</summary>
+        public const float StoreOpenUpMinutes = 36f;
+
+        /// <summary>Game minutes before half past five she comes out along the front to straighten the goods, so she is
+        /// busy, not standing, until she turns the board. She still leaves for the green at its old hour (half past five
+        /// and <see cref="StoreBoardMinutes"/>), so the board turns about seven game minutes before half past five: the
+        /// walk to it, the turn, and the three goods carried in, each its own trip, take ~18.6 game minutes.</summary>
+        public const float StoreTidyMinutes = 36f;
+
+
+        /// <summary>The hour the general store shuts (the later 2026-12-15 ruling: half past five, so the tavern
+        /// evening can start earlier). The same as its front's and its shelves' ClosesHour; a content test holds the
+        /// three together. She reaches the board at this hour (arrive-by) and turns it.</summary>
+        public const float StoreShutsHour = 17.5f;
+
+        /// <summary>Game minutes after half past five she (and Fernand) leave for the green: the hour her evening was
+        /// built on (the fire on the sand, the tavern), kept when her closing came to be acted out (2026-12-20).</summary>
+        public const float StoreBoardMinutes = 12f;
+
+        /// <summary>The hour she is at her counter after turning the board to OPEN.</summary>
+        const float StoreServesFromHour = 7f + StoreOpenUpMinutes / 60f;
+
         static RoutineEntry At(float hour, string station, RoutineActivity activity, string why,
-                               string doingAsset = null) =>
+                               string doingAsset = null, bool arriveBy = false, bool uninterruptible = false,
+                               float earlyMinutes = 0f) =>
             new RoutineEntry
             {
                 StartHour = hour, StationId = station, Activity = activity, Why = why,
+                ArriveByStartHour = arriveBy, Uninterruptible = uninterruptible, EarlyMinutes = earlyMinutes,
                 // What they do there, by the activity asset's name under Data/NPCs/Activities (or nothing).
                 Doing = string.IsNullOrEmpty(doingAsset)
                     ? null
@@ -97,9 +172,10 @@ namespace HiddenHarbours.App.Editor
                            "back behind the counter for the afternoon"),
                         At(18.00f, StPetersRoutines.StationGreenA, RoutineActivity.Recreation,
                            "the green in the evening — the half of the day the village is a place to be IN"),
-                        At(21.50f, StPetersRoutines.StationTavernBarC, RoutineActivity.Recreation,
-                           "off the green and into the tavern for the last of the evening, a stool at the bar"),
-                        At(23.25f, StPetersRoutines.StationHomeSaltbox, RoutineActivity.Home,
+                        At(BandHour, BandStage, RoutineActivity.Recreation,
+                           "off the green and into the tavern for the last of the evening, up onto the stage with her fiddle for the band",
+                           BandFiddle, arriveBy: true, earlyMinutes: RoseEarlyForTheBand),
+                        At(BandStopsHour, StPetersRoutines.StationHomeSaltbox, RoutineActivity.Home,
                            "in through her own door for the night"),
                     }),
 
@@ -111,17 +187,31 @@ namespace HiddenHarbours.App.Editor
                     new[]
                     {
                         At(7.00f, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
-                           "out of her own door and behind the counter — she opens before anyone is up"),
+                           "out of her own door to the board by the step, and she turns it to OPEN — she opens before " +
+                           "anyone is up — then carries the goods out one at a time and sets them along the front",
+                           StoreOpenUp, uninterruptible: true),
+                        At(StoreServesFromHour, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
+                           "at her counter under the awning", StoreCounterTending),
                         At(13.00f, StPetersRoutines.StationPostOfficeDoor, RoutineActivity.Errand,
                            "up the lane with the day's mail. She crosses Rose coming the other way, which " +
                            "is a moment neither of them was scripted into"),
                         At(14.50f, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
-                           "back behind the counter"),
-                        At(18.50f, StPetersRoutines.StationGreenC, RoutineActivity.Recreation,
-                           "shuts up and comes down to the green"),
-                        At(20.65f, StPetersRoutines.StationTavernTableA, RoutineActivity.Recreation,
-                           "her talk on the green done, across the road to the tavern, the round table by the stove"),
-                        At(23.25f, StPetersRoutines.StationHomeStore, RoutineActivity.Home,
+                           "back at her counter", StoreCounterTending),
+                        At(StoreShutsHour - StoreTidyMinutes / 60f, StPetersRoutines.StationStoreCounter,
+                           RoutineActivity.Work,
+                           "out along the front, straightening the goods, until near half past five: then to the board, " +
+                           "she turns it to CLOSED, and carries the goods in one at a time, done in time for the green",
+                           StoreCloseUp,
+                           arriveBy: true, uninterruptible: true),
+                        At(StoreShutsHour + StoreBoardMinutes / 60f, StPetersRoutines.StationGreenC,
+                           RoutineActivity.Recreation, "shut up, she comes down to the green"),
+                        At(20.47f, StPetersRoutines.StationTavernTableA, RoutineActivity.Recreation,
+                           "her talk on the green done, across the road to the tavern, and she sits at the round table by " +
+                           "the door until the band strikes up", RoundTable, arriveBy: true),
+                        At(BandHour, StPetersRoutines.StationTavernTableA, RoutineActivity.Recreation,
+                           "she stays at the door table when the band strikes up, Eileen gone up to the stage with her " +
+                           "whistle, and listens, tapping along, until it stops", RoundTable, arriveBy: true),
+                        At(BandStopsHour, StPetersRoutines.StationHomeStore, RoutineActivity.Home,
                            "in, upstairs, and the storefront goes dark"),
                     }),
 
@@ -137,15 +227,20 @@ namespace HiddenHarbours.App.Editor
                         At(8.25f, StPetersRoutines.StationSchoolDesk, RoutineActivity.Work,
                            "down the lane and in — the schoolhouse door faces the green, so you see it open"),
                         At(12.25f, StPetersRoutines.StationTavernTableB, RoutineActivity.Errand,
-                           "her dinner hour in the tavern, the one place open at noon with a table to sit at"),
+                           "her dinner hour in the tavern, the one place open at noon with a table to sit at",
+                           RoundTable),
                         At(13.25f, StPetersRoutines.StationSchoolDesk, RoutineActivity.Work,
                            "afternoon lessons"),
-                        At(17.50f, StPetersRoutines.StationFlatsLookout, RoutineActivity.Recreation,
+                        At(16.50f, StPetersRoutines.StationFlatsLookout, RoutineActivity.Recreation,
                            "out the painted dirt path west to the head of the flats: the sun goes down " +
                            "over the bar, and this is the only place on the island you can watch it"),
                         At(19.75f, StPetersRoutines.StationTavernTableB, RoutineActivity.Recreation,
-                           "back up the island in the dusk and into the tavern on the way home"),
-                        At(22.25f, StPetersRoutines.StationHomeFarmhouse, RoutineActivity.Home,
+                           "back up the island in the dusk and into the tavern on the way home, and she sits at the round " +
+                           "table by the door until the band strikes up", RoundTable, arriveBy: true),
+                        At(BandHour, BandStage, RoutineActivity.Recreation,
+                           "up from the door table when the band strikes up, and onto the stage beside Rose with her tin " +
+                           "whistle until it stops", BandWhistle, arriveBy: true),
+                        At(BandStopsHour, StPetersRoutines.StationHomeFarmhouse, RoutineActivity.Home,
                            "up the lane and in"),
                     }),
 
@@ -157,19 +252,23 @@ namespace HiddenHarbours.App.Editor
                     new[]
                     {
                         At(6.00f, StPetersRoutines.StationSageDooryard, RoutineActivity.Home,
-                           "out early — through the same door Basil left by an hour before him, and Basil " +
-                           "is still a speck away up the island when he does it"),
-                        At(6.50f, StPetersRoutines.StationFlatsHead, RoutineActivity.Work,
-                           "west on the painted dirt to the head of the flats, and digs"),
+                           "out early through his own door, alone in the cottage since Basil moved to his own " +
+                           "house on the tavern street"),
+                        At(6.50f, StPetersRoutines.StationFlatsDig, RoutineActivity.Work,
+                           "west on the painted dirt to the head of the flats, and digs", FlatsDig),
                         At(12.00f, StPetersRoutines.StationStoreCustomerB, RoutineActivity.Errand,
                            "the long walk in for his dinner — the middle slot at the counter"),
-                        At(14.50f, StPetersRoutines.StationFlatsHead, RoutineActivity.Work,
-                           "back out west for the afternoon tide"),
-                        At(19.00f, StPetersRoutines.StationGreenD, RoutineActivity.Recreation,
+                        At(14.50f, StPetersRoutines.StationFlatsDig, RoutineActivity.Work,
+                           "back out west for the afternoon tide", FlatsDig),
+                        At(18.50f, StPetersRoutines.StationGreenD, RoutineActivity.Recreation,
                            "in off the flats to the green"),
                         At(20.25f, StPetersRoutines.StationTavernBarB, RoutineActivity.Recreation,
-                           "off the green and into the tavern, the middle stool"),
-                        At(23.25f, StPetersRoutines.StationHomeSageA, RoutineActivity.Home,
+                           "off the green and into the tavern, stood at the bar by the middle stool, talking " +
+                           "to the keeper", BarCustomer, arriveBy: true),
+                        At(BandHour, BandStage, RoutineActivity.Recreation,
+                           "off the bar and up onto the stage with the guitar when the band strikes up",
+                           BandGuitar, arriveBy: true),
+                        At(BandStopsHour, StPetersRoutines.StationHomeSageA, RoutineActivity.Home,
                            "in, one side of the doorway lane"),
                     }),
 
@@ -185,15 +284,23 @@ namespace HiddenHarbours.App.Editor
                     {
                         At(5.00f, StPetersRoutines.StationWharfHead, RoutineActivity.Work,
                            "away before anyone, up the wharf from the slip head, watching the water"),
-                        At(12.00f, StPetersRoutines.StationSlipHead, RoutineActivity.Work,
+                        At(11.50f, StPetersRoutines.StationSlipHead, RoutineActivity.Work,
                            "down to the shoreward end of the planks — where a boat's line gets taken"),
-                        At(15.00f, StPetersRoutines.StationWharfHead, RoutineActivity.Recreation,
+                        At(12.50f, StPetersRoutines.StationWharfHead, RoutineActivity.Recreation,
                            "back out to the pier head with a rod. He is who is there when you come home " +
                            "under power", doingAsset: "WharfRodActivity"),
+                        // Arrive-by: his walk to the tavern is ~218 m at 0.95 m/s, three game hours, so he
+                        // leaves the rod at about half past two to be at the bar at half past five.
                         At(17.50f, StPetersRoutines.StationTavernBarA, RoutineActivity.Recreation,
-                           "the whole island again in the dusk, and into the tavern at the end of it"),
-                        At(22.50f, StPetersRoutines.StationHomeSageB, RoutineActivity.Home,
-                           "across the green and in"),
+                           "the whole island again in the dusk, and into the tavern at the end of it",
+                           BarCustomer, arriveBy: true),
+                        At(BandHour, BandStage, RoutineActivity.Recreation,
+                           "off the bar and up onto the stage with the accordion when the band strikes up",
+                           BandAccordion, arriveBy: true),
+                        // Home is his own house on the tavern street since 2026-12-15, ~17 m west of the
+                        // tavern's door yard along the road, so he is in well before midnight.
+                        At(BandStopsHour, StPetersRoutines.StationHomeBasil, RoutineActivity.Home,
+                           "along the road to his own door, two doors west of the tavern, and in"),
                     }),
 
             // -----------------------------------------------------------------------------------------
@@ -218,7 +325,10 @@ namespace HiddenHarbours.App.Editor
                          "plot somewhere you walk out to. " +
                          "⭐ AND SHE HAS AN INSIDE NOW: the new cottage is a village-kit build with a " +
                          "baked room, so 'she keeps her step overnight because she has no inside to go " +
-                         "into' is no longer true — the step is a real doorstep in front of a real door",
+                         "into' is no longer true — the step is a real doorstep in front of a real door. " +
+                         "⚠️ SINCE THE BAND (2026-12-13) SHE WALKS IN AGAIN AT NIGHT: the bodhran is hers, so her " +
+                         "evening adds the walk to the tavern and back, two more crossings of 1.13 game hours each. " +
+                         "Take her band block out (and give the bodhran to someone nearer) if that is too much road",
                     new[]
                     {
                         At(4.50f, StPetersRoutines.StationGinnyVillageMark, RoutineActivity.Work,
@@ -228,7 +338,14 @@ namespace HiddenHarbours.App.Editor
                            "home the length of the island to her own garden, on the cottage's sunny " +
                            "south side, in the last of the light"),
                         At(20.00f, StPetersRoutines.StationCottageStep, RoutineActivity.Home,
-                           "in off the garden onto her own step, on her own ground, for the night"),
+                           "in off the garden onto her own step, on her own ground, for the evening"),
+                        // The band (2026-12-13): she is free from eight, and the bodhran is hers. The walk in and
+                        // back is the same 85 m each way as the morning's, so two crossings more a day.
+                        At(BandHour, BandStage, RoutineActivity.Recreation,
+                           "the length of the island again with the bodhran, into the tavern and up onto the stage for the band",
+                           BandBodhran, arriveBy: true),
+                        At(BandStopsHour, StPetersRoutines.StationCottageStep, RoutineActivity.Home,
+                           "home along the island to her own step, on her own ground, for the night"),
                     }),
 
             // -----------------------------------------------------------------------------------------
@@ -251,12 +368,221 @@ namespace HiddenHarbours.App.Editor
                         At(9.75f, StPetersRoutines.StationTavernFlatKitchen, RoutineActivity.Home,
                            "home through the back and up to his own stove for a bite before he opens"),
                         At(12.00f, StPetersRoutines.StationTavernKeeper, RoutineActivity.Work,
-                           "behind the bar at noon when the door opens, and there until it shuts at midnight"),
+                           "behind the bar at noon when the door opens; he keeps it until it shuts at midnight, but " +
+                           "for his turns at the stove", BarKeeper),
+                        // Three turns at the kitchen stove just through the staff door while it is open, each walked
+                        // along behind the counter and back (the dinner pot, the supper pot, the stove wiped down).
+                        At(13.00f, StPetersRoutines.StationTavernStove, RoutineActivity.Work,
+                           "through the staff door to the stove to see to the dinner pot while the booth eats",
+                           StoveKeeper),
+                        At(13.40f, StPetersRoutines.StationTavernKeeper, RoutineActivity.Work, "back behind the bar", BarKeeper),
+                        At(18.25f, StPetersRoutines.StationTavernStove, RoutineActivity.Work,
+                           "the supper pot seen to at the stove before the room fills", StoveKeeper),
+                        At(18.65f, StPetersRoutines.StationTavernKeeper, RoutineActivity.Work,
+                           "back behind the bar for the evening", BarKeeper),
+                        At(22.50f, StPetersRoutines.StationTavernStove, RoutineActivity.Work,
+                           "the stove wiped down and the pot off for the night before last orders", StoveKeeper),
+                        At(22.90f, StPetersRoutines.StationTavernKeeper, RoutineActivity.Work,
+                           "back behind the bar until it shuts at midnight", BarKeeper),
+                    }),
+        }.Concat(Households).ToArray();
+
+        /// <summary>
+        /// <b>THE HOUSEHOLDS, BATCH 1</b> (director 2026-12-19: "Yes, as proposed"; StPetersFamilies holds their places).
+        /// Nine days that overlap by household: two of a house out on their own step together at dawn and dusk, the
+        /// wharf stage worked by three, the west garden by two, and the store minded by Fernand while Marguerite walks
+        /// the mail. ⚠️ FERNAND'S DAY DOES NOT READ THE STORE'S SIGN OR ITS CLOSING: a change to both is in review on
+        /// another branch. When it lands, join his evening to her closing (he would lock up with her).
+        /// The tavern seats' clips (round table, bar) are rig 12's; these nine are on rig 10, so at a seat they stand.
+        /// </summary>
+        static IEnumerable<Day> Households => new[]
+        {
+            // ---- the cream saltbox ---------------------------------------------------------------------------------
+            new Day("AngusGillis", "routine.angus_gillis", walkSpeed: 1.15f, jitterMinutes: 6f,
+                    why: "Angus picks the mussel beds at the head of the flats in the morning and helps Theresa at the " +
+                         "wharf stage after his dinner; the two of them end the day on their own step",
+                    new[]
+                    {
+                        At(6.00f, StPetersFamilies.StationCreamDooryardA, RoutineActivity.Home,
+                           "out on his own step with the tea, looking at the sky over the east row"),
+                        At(7.00f, StPetersRoutines.StationFlatsLookout, RoutineActivity.Work,
+                           "west to the head of the flats to look over the mussel beds"),
+                        At(12.25f, StPetersRoutines.StationStoreCustomerC, RoutineActivity.Errand,
+                           "in to the store counter for his dinner"),
+                        At(13.50f, StPetersFamilies.StationWharfStageA, RoutineActivity.Work,
+                           "down to the wharf stage to give Theresa a hand"),
+                        At(17.50f, StPetersFamilies.StationCreamDooryardA, RoutineActivity.Home,
+                           "home along the row for his supper"),
+                        At(22.00f, StPetersFamilies.StationHomeCreamA, RoutineActivity.Home, "in for the night"),
+                    }),
+            new Day("TheresaGillis", "routine.theresa_gillis", walkSpeed: 1.05f, jitterMinutes: 5f,
+                    why: "the cannery is shut this year, so Theresa splits and salts at the wharf stage all day",
+                    new[]
+                    {
+                        At(6.25f, StPetersFamilies.StationCreamDooryardB, RoutineActivity.Home,
+                           "out on the step beside Angus before work"),
+                        At(7.25f, StPetersFamilies.StationWharfStageB, RoutineActivity.Work,
+                           "down the island to the wharf stage, splitting and salting"),
+                        At(15.00f, StPetersFamilies.StationHomeCreamB, RoutineActivity.Home,
+                           "home off the stage to get the supper on"),
+                        At(19.50f, StPetersFamilies.StationCreamDooryardB, RoutineActivity.Home,
+                           "out on the step with Angus in the evening"),
+                        At(21.50f, StPetersFamilies.StationHomeCreamB, RoutineActivity.Home, "in for the night"),
+                    }),
+
+            // ---- the white gable -----------------------------------------------------------------------------------
+            new Day("PaulLandry", "routine.paul_landry", walkSpeed: 1.10f, jitterMinutes: 6f,
+                    why: "Paul mends roofs: this week the harbour gable's while Dougie and Rene are at the wharf, and " +
+                         "his own in the afternoon",
+                    new[]
+                    {
+                        At(6.50f, StPetersFamilies.StationWhiteGableDooryardA, RoutineActivity.Home,
+                           "out on his own step at the east end of the row"),
+                        At(8.00f, StPetersFamilies.StationHarbourDooryardB, RoutineActivity.Work,
+                           "across the village to mend the harbour gable's roof"),
+                        At(12.00f, StPetersFamilies.StationHomeWhiteGableA, RoutineActivity.Home,
+                           "home for his dinner"),
+                        At(13.50f, StPetersFamilies.StationWhiteGableDooryardA, RoutineActivity.Work,
+                           "out to his own roof for the afternoon"),
+                        At(18.00f, StPetersFamilies.StationHomeWhiteGableA, RoutineActivity.Home, "in for supper"),
+                        At(19.50f, StPetersFamilies.StationWhiteGableDooryardA, RoutineActivity.Home,
+                           "out on the step with Monique in the evening"),
+                        At(21.50f, StPetersFamilies.StationHomeWhiteGableA, RoutineActivity.Home, "in for the night"),
+                    }),
+            new Day("MoniqueLandry", "routine.monique_landry", walkSpeed: 1.15f, jitterMinutes: 5f,
+                    why: "Monique keeps the family's rows in the west garden, morning and afternoon",
+                    new[]
+                    {
+                        At(6.25f, StPetersFamilies.StationWhiteGableDooryardB, RoutineActivity.Home,
+                           "out on the step before the day"),
+                        At(7.00f, StPetersFamilies.StationGardenRowsA, RoutineActivity.Work,
+                           "across the village to the family's rows in the west garden"),
+                        At(11.50f, StPetersRoutines.StationStoreCustomerC, RoutineActivity.Errand,
+                           "up to the store counter"),
+                        At(12.15f, StPetersFamilies.StationGardenRowsA, RoutineActivity.Work, "back to the rows"),
+                        At(17.00f, StPetersFamilies.StationHomeWhiteGableB, RoutineActivity.Home, "home for supper"),
+                        At(19.50f, StPetersFamilies.StationWhiteGableDooryardB, RoutineActivity.Home,
+                           "out on the step with Paul"),
+                        At(21.50f, StPetersFamilies.StationHomeWhiteGableB, RoutineActivity.Home, "in for the night"),
+                    }),
+
+            // ---- the harbour gable ---------------------------------------------------------------------------------
+            new Day("DougieMacNeil", "routine.dougie_macneil", walkSpeed: 1.30f, jitterMinutes: 7f,
+                    why: "Dougie was on the cannery floor until it shut; now he works the wharf stage, morning and afternoon",
+                    new[]
+                    {
+                        At(5.75f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Home, "out early on the step"),
+                        At(6.50f, StPetersFamilies.StationWharfStageC, RoutineActivity.Work,
+                           "down the island to the wharf stage, his dinner eaten on the stage"),
+                        At(15.75f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Home,
+                           "home off the stage, the flakes covered"),
+                        At(18.50f, StPetersFamilies.StationHomeHarbourA, RoutineActivity.Home, "in for his supper"),
+                        At(19.25f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Home,
+                           "out on the step with Rene in the evening"),
+                        At(21.00f, StPetersFamilies.StationHomeHarbourA, RoutineActivity.Home, "in for the night"),
+                    }),
+            new Day("ReneChiasson", "routine.rene_chiasson", walkSpeed: 1.20f, jitterMinutes: 6f,
+                    why: "Rene bosses the wharf stage in the morning and takes the boats' lines at the slip in the afternoon",
+                    new[]
+                    {
+                        At(5.50f, StPetersFamilies.StationHarbourDooryardB, RoutineActivity.Home, "out first on the step"),
+                        At(6.25f, StPetersFamilies.StationWharfStageA, RoutineActivity.Work,
+                           "down the island to the wharf stage"),
+                        At(13.00f, StPetersRoutines.StationSlipHead, RoutineActivity.Work,
+                           "his dinner eaten on the stage, along to the slip head for the afternoon, taking the boats' lines"),
+                        At(18.00f, StPetersFamilies.StationHarbourDooryardB, RoutineActivity.Home,
+                           "home to his own step for the evening"),
+                        At(21.00f, StPetersFamilies.StationHomeHarbourB, RoutineActivity.Home, "in for the night"),
+                    }),
+
+            // ---- the white farmhouse -------------------------------------------------------------------------------
+            new Day("RaymondPoirier", "routine.raymond_poirier", walkSpeed: 1.15f, jitterMinutes: 6f,
+                    why: "Raymond sees to the hens at first light and does the island's odd jobs with Paul; in the " +
+                         "afternoon he digs clams on the flats beside Junior and carries his bucket home for the supper. (The " +
+                         "homestead field is not cleared yet: his field hours wait for it. His Friday and Saturday " +
+                         "nights at the tavern wait for a free bar place: every one is a regular's or a visitor's.)",
+                    new[]
+                    {
+                        At(5.50f, StPetersFamilies.StationFarmhouseDooryardC, RoutineActivity.Work,
+                           "out at first light to see to the hens"),
+                        At(9.00f, StPetersFamilies.StationHarbourDooryardA, RoutineActivity.Work,
+                           "across the village to lend Paul a hand at the harbour gable"),
+                        At(12.00f, StPetersFamilies.StationHomeFarmhouseB, RoutineActivity.Home, "home up the hill for his dinner"),
+                        At(13.00f, StPetersFamilies.StationFarmhouseDooryardC, RoutineActivity.Work,
+                           "an hour and a half about the farmhouse yard after his dinner"),
+                        At(14.50f, StPetersRoutines.StationFlatsDigBeside, RoutineActivity.Work,
+                           "down to the flats with the farmhouse bucket to dig beside Junior on the afternoon tide",
+                           FlatsDigBeside),
+                        At(17.00f, StPetersFamilies.StationHomeFarmhouseB, RoutineActivity.Home,
+                           "home up the hill with his bucket of clams, for supper at the farmhouse with Gisele and Eileen"),
+                        At(19.50f, StPetersFamilies.StationFarmhouseDooryardC, RoutineActivity.Home,
+                           "out on the step with Gisele in the evening"),
+                        At(21.25f, StPetersFamilies.StationHomeFarmhouseB, RoutineActivity.Home, "in for the night"),
+                    }),
+            new Day("GiselePoirier", "routine.gisele_poirier", walkSpeed: 1.00f, jitterMinutes: 5f,
+                    why: "Gisele sees Eileen off to school, keeps her rows in the west garden beside Monique's, and is on " +
+                         "her own step in the evening. (Her Saturdays at the tavern for the band wait for a free bar place.)",
+                    new[]
+                    {
+                        At(7.25f, StPetersFamilies.StationFarmhouseDooryardB, RoutineActivity.Home,
+                           "out on the farmhouse step to see Eileen off down the hill"),
+                        At(9.75f, StPetersRoutines.StationStoreCustomerC, RoutineActivity.Errand,
+                           "down to the store for the morning's shopping"),
+                        At(10.50f, StPetersFamilies.StationGardenRowsB, RoutineActivity.Work,
+                           "her rows in the west garden, beside Monique's"),
+                        At(15.00f, StPetersFamilies.StationFarmhouseDooryardB, RoutineActivity.Home, "home to the farmhouse step"),
+                        At(18.00f, StPetersFamilies.StationHomeFarmhouseC, RoutineActivity.Home, "supper with Raymond and Eileen"),
+                        At(19.25f, StPetersFamilies.StationFarmhouseDooryardB, RoutineActivity.Home,
+                           "out on the farmhouse step with Raymond in the evening"),
+                        At(21.00f, StPetersFamilies.StationHomeFarmhouseC, RoutineActivity.Home, "in for the night"),
+                    }),
+
+            // ---- over the store ------------------------------------------------------------------------------------
+            new Day("FernandComeau", "routine.fernand_comeau", walkSpeed: 1.00f, jitterMinutes: 3f,
+                    why: "Fernand keeps the store's back room (the ice, the gas, the shelves) and minds the counter under " +
+                         "the awning while Marguerite walks the mail; once she has turned the board to CLOSED he walks down " +
+                         "to the green beside her. The board is hers to turn, so he never touches it. His tavern evening " +
+                         "with her waits for a free round-table place: every one is a regular's or a visitor's",
+                    new[]
+                    {
+                        At(6.50f, StPetersFamilies.StationHomeStoreB, RoutineActivity.Work,
+                           "down into the back room before she turns the board to OPEN: the ice, the gas and the shelves"),
+                        At(13.00f, StPetersRoutines.StationStoreCounter, RoutineActivity.Work,
+                           "at the counter under the awning while Marguerite walks the mail up the lane"),
+                        At(14.50f, StPetersFamilies.StationHomeStoreB, RoutineActivity.Work,
+                           "back to the back room when she is in again"),
+                        At(StoreShutsHour + StoreBoardMinutes / 60f, StPetersFamilies.StationGreenE, RoutineActivity.Errand,
+                           "the board turned to CLOSED, down to the green with Marguerite"),
+                        At(20.50f, StPetersFamilies.StationHomeStoreB, RoutineActivity.Home,
+                           "home and upstairs when she goes across to the tavern"),
                     }),
         };
 
         [MenuItem(MenuBuild, priority = 240)]
         public static void Build() => Author(overwrite: false);
+
+        /// <summary>Headless <see cref="Build"/> (<c>-executeMethod</c>): creates the absent routine assets only, and
+        /// with <c>-rewriteRoutines A,B</c> rewrites the named villagers' assets (by NpcDef asset name) from this table,
+        /// leaving every other villager's retimed asset alone. Grep the log for <c>[RoutineDefsBuilder] CLI OK</c>.</summary>
+        public static void BuildCli()
+        {
+            try
+            {
+                string[] args = System.Environment.GetCommandLineArgs();
+                int at = System.Array.IndexOf(args, "-rewriteRoutines");
+                string[] only = at >= 0 && at + 1 < args.Length
+                    ? args[at + 1].Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries)
+                    : null;
+                Author(overwrite: false, rewriteOnly: only);
+                Debug.Log("[RoutineDefsBuilder] CLI OK");
+                EditorApplication.Exit(0);
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"[RoutineDefsBuilder] CLI FAILED: {e}");
+                EditorApplication.Exit(1);
+            }
+        }
 
         [MenuItem(MenuRewrite, priority = 241)]
         public static void Rewrite()
@@ -270,7 +596,7 @@ namespace HiddenHarbours.App.Editor
             if (ok) Author(overwrite: true);
         }
 
-        static void Author(bool overwrite)
+        static void Author(bool overwrite, ICollection<string> rewriteOnly = null)
         {
             EnsureFolder(RoutinesFolder);
 
@@ -291,7 +617,8 @@ namespace HiddenHarbours.App.Editor
                 string path = $"{RoutinesFolder}/{day.NpcAsset}Routine.asset";
                 var existing = AssetDatabase.LoadAssetAtPath<RoutineDef>(path);
 
-                if (existing != null && !overwrite)
+                bool named = rewriteOnly != null && rewriteOnly.Contains(day.NpcAsset);
+                if (existing != null && !overwrite && !named)
                 {
                     kept.Add($"{npc.DisplayName} ({existing.Entries.Length} block(s))");
                     if (existing.RegionId != StPetersLayerRefresh.StPetersRegionId)
@@ -316,6 +643,8 @@ namespace HiddenHarbours.App.Editor
                 def.WalkSpeedMetresPerSecond = day.WalkSpeed;
                 def.ScheduleJitterMinutes = day.JitterMinutes;
                 def.Entries = day.Blocks;
+                // A named rewrite is the table's day exactly, and the table authors no weekday differences.
+                if (named) def.WeeklyDays = System.Array.Empty<RoutineWeeklyDay>();
 
                 if (existing != null)
                 {

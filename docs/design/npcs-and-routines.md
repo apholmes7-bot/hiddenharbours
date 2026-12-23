@@ -234,6 +234,7 @@ record**, and where it differs from the sketch above the sketch is the *target*,
 | `RoutineSchedule` | `World/Routines` | the pure time maths: which block, how long it has run, how long a walk takes, the seeded jitter |
 | `RoutinePlanner` → `RoutinePlan` | `World/Routines` | resolves a def + a region into flat arrays; then `SampleAt(hour)` is pure and allocation-free |
 | `VillagerRoutine` | `World/Routines` | the presenter: reads the pose, writes the transform, reveals/hides at a threshold |
+| `RegionPassageDef` + `RegionVisitorsDirector` | `World` | an off-stage way between two regions (travel minutes, a landing each side); the visited region gets one visitor figure per person, drawn only while the resolver puts them there. Someone stepping ashore where the camera is looking is drawn only once their walk leaves the view or goes in at a door (`ArriveOutOfSight`, `ArrivalSight`; presentation only, where they are is unchanged) |
 | `StPetersRoutines` | `App/Editor` | the island's stations and lanes, all DERIVED; validates both against the terrain |
 | `RoutineDefsBuilder` | `App/Editor` | authors the six shipped routine assets from a reviewable table |
 
@@ -401,6 +402,10 @@ is the logic and one example; no scene changed.
 - **Presence**: `VillagerRoutine` asks the resolver only for a routine that ever leaves its region (every
   other villager runs exactly the code it did). While the resolver puts them elsewhere they are hidden and
   cannot be talked to; on a crossing in this region they are placed on the crossing path.
+- **The rest of a crossing day here is an ordinary day's blocks** (`RoutinePlanner.OwnRegionStops`): each
+  block keeps its doing's own place (a band part's spot, a bar place) and its arrive-by, exactly as
+  `ResolveStops` makes them, so Junior plays from his own guitar spot on a Wednesday night as on any other
+  (`JuniorCreekDaysTests`, 40 seeds x 7 days).
 - **The example**: Junior Poirier's Wednesday — over the St Peters bar on the quad (5.5 m/s) at 08:30 to
   the Nine Mile Creek landing, fuel and the week's order at 10:30, back over at 11:30, a late dinner at 13:30, then the
   afternoon tide as any day. The bar as the game draws it is about 600 m from the bar head to the Nine Mile

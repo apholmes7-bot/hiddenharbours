@@ -1,0 +1,608 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e72940bfdac646969b26b2e0ba3cb020, type: 3}
+  m_Name: PurseSeinerIso
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.BoatInteriorDef
+  Id: interior.purse_seiner_iso
+  FitsHulls:
+  - PurseSeinerIso
+  SourceSidecar: docs/art/rigs/gameplay/purseSeinerIsoRig.purse_seiner.walk.json
+  SourceInteriorRig: docs/art/rigs/purseSeinerIsoRig.js
+  SourceHullRig: docs/art/rigs/purseSeinerIsoRig.js
+  InteriorRigSha256: 8efc6743d4f08b194bdaeb135386cb4be14c7bf5710a60ba2c871f8be84668c5
+  HullRigSha256: 8efc6743d4f08b194bdaeb135386cb4be14c7bf5710a60ba2c871f8be84668c5
+  PixelsPerMetre: 32
+  CellPixels: {x: 1024, y: 880}
+  PivotPixels: {x: 512, y: 546}
+  FootprintOutline:
+  - {x: -1.39, y: 0.91}
+  - {x: -0.15999997, y: 0.91}
+  - {x: -0.16, y: -0.27000022}
+  - {x: 0.16, y: -0.27}
+  - {x: 0.16, y: 0.9100002}
+  - {x: 0.18999994, y: 0.91}
+  - {x: 0.18999998, y: 2.3899999}
+  - {x: 2.37, y: 2.39}
+  - {x: 2.37, y: 2.97}
+  - {x: 0.51, y: 2.97}
+  - {x: 0.51, y: 3.31}
+  - {x: 1.29, y: 3.31}
+  - {x: 1.29, y: 3.67}
+  - {x: 0.79, y: 3.67}
+  - {x: 0.79, y: 4.67}
+  - {x: 0.51, y: 4.67}
+  - {x: 0.51, y: 5.23}
+  - {x: 1.59, y: 5.23}
+  - {x: 1.59, y: 5.69}
+  - {x: 0.51, y: 5.69}
+  - {x: 0.51, y: 6.15}
+  - {x: -0.15999997, y: 6.15}
+  - {x: -0.15999997, y: 5.69}
+  - {x: -0.5099999, y: 5.69}
+  - {x: -0.5099999, y: 5.57}
+  - {x: -0.82000005, y: 5.57}
+  - {x: -0.82, y: 5.78}
+  - {x: -1.62, y: 5.78}
+  - {x: -1.62, y: 3.63}
+  - {x: -0.82, y: 3.63}
+  - {x: -0.82, y: 3.78}
+  - {x: -0.51, y: 3.78}
+  - {x: -0.51, y: 3.3100002}
+  - {x: -0.51, y: 3.07}
+  - {x: -1.39, y: 3.07}
+  Levels:
+  - Id: house
+    SoleZMeters: 2.47
+    Outline:
+    - {x: -1.39, y: 0.91}
+    - {x: 0.18999994, y: 0.91}
+    - {x: 0.19, y: 2.83}
+    - {x: 0.5, y: 2.83}
+    - {x: 0.5, y: 5.23}
+    - {x: 1.59, y: 5.23}
+    - {x: 1.59, y: 5.69}
+    - {x: -0.5099999, y: 5.69}
+    - {x: -0.51, y: 3.07}
+    - {x: -1.39, y: 3.07}
+    Obstructions: []
+  - Id: bridge
+    SoleZMeters: 4.98
+    Outline:
+    - {x: -0.51, y: 3.31}
+    - {x: 1.29, y: 3.31}
+    - {x: 1.29, y: 3.67}
+    - {x: 0.79, y: 3.67}
+    - {x: 0.79, y: 4.67}
+    - {x: -0.18, y: 4.67}
+    - {x: -0.18, y: 5.57}
+    - {x: -1.29, y: 5.57}
+    - {x: -1.29, y: 5.3}
+    - {x: -0.51, y: 5.3}
+    Obstructions: []
+  - Id: below
+    SoleZMeters: 0.35
+    Outline:
+    - {x: -0.16, y: -0.27}
+    - {x: 0.16, y: -0.27}
+    - {x: 0.16, y: 2.39}
+    - {x: 2.37, y: 2.39}
+    - {x: 2.37, y: 2.97}
+    - {x: 0.51, y: 2.97}
+    - {x: 0.51, y: 6.15}
+    - {x: -0.15999997, y: 6.15}
+    - {x: -0.16, y: 4.12}
+    - {x: -0.81999993, y: 4.12}
+    - {x: -0.82, y: 5.78}
+    - {x: -1.62, y: 5.78}
+    - {x: -1.62, y: 3.63}
+    - {x: -0.82, y: 3.63}
+    - {x: -0.82, y: 3.78}
+    - {x: -0.16000003, y: 3.78}
+    Obstructions: []
+  Door:
+    EntryLanding:
+      OpeningStart: {x: 0, y: 0}
+      OpeningEnd: {x: 0, y: 0}
+      UpperPlateau: []
+      HeightMetres: 0
+      RouteId: 
+    OpeningMode: 0
+    OpeningReason: 
+    Id: house_door
+    Side: aft
+    ClearWidthMeters: 0.9
+    ClearHeightMeters: 2
+    PullConeDegrees: 30
+    PullReachClearWidths: 1
+    CrossingConeDegrees: 60
+    CrossingSettleSeconds: 0.16
+    ThresholdPoint: {x: -0.9, y: 0.6, z: 2.45}
+    Mechanism: 1
+    KeepClear:
+    - {x: -1.35, y: 0.585}
+    - {x: -0.41, y: 0.585}
+    - {x: -0.437, y: 0.362}
+    - {x: -0.516, y: 0.151}
+    - {x: -0.643, y: -0.035}
+    - {x: -0.811, y: -0.185}
+    - {x: -1.009, y: -0.291}
+    - {x: -1.227, y: -0.347}
+    - {x: -1.452, y: -0.349}
+    - {x: -1.671, y: -0.298}
+    CueFrames: 0
+    CueMillisecondsPerFrame: 0
+    CueReversedOnExit: 1
+  AdditionalDoors:
+  - EntryLanding:
+      OpeningStart: {x: 0, y: 0}
+      OpeningEnd: {x: 0, y: 0}
+      UpperPlateau: []
+      HeightMetres: 0
+      RouteId: 
+    OpeningMode: 0
+    OpeningReason: 
+    Id: wheelhouse_door
+    Side: aft
+    ClearWidthMeters: 0.65
+    ClearHeightMeters: 1.89
+    PullConeDegrees: 30
+    PullReachClearWidths: 1
+    CrossingConeDegrees: 60
+    CrossingSettleSeconds: 0.16
+    ThresholdPoint: {x: 0.875, y: 3, z: 4.96}
+    Mechanism: 1
+    KeepClear:
+    - {x: 1.2, y: 2.985}
+    - {x: 0.51, y: 2.985}
+    - {x: 0.528, y: 2.828}
+    - {x: 0.581, y: 2.68}
+    - {x: 0.667, y: 2.547}
+    - {x: 0.78, y: 2.438}
+    - {x: 0.915, y: 2.357}
+    - {x: 1.065, y: 2.308}
+    - {x: 1.223, y: 2.295}
+    - {x: 1.379, y: 2.319}
+    CueFrames: 0
+    CueMillisecondsPerFrame: 0
+    CueReversedOnExit: 1
+  InternalPassages: []
+  Anchors:
+  - Id: helm
+    Action: helm
+    ReachPoint: {x: -0.3, y: 5.2, z: 4.98}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: house_door
+    Action: open_close
+    ReachPoint: {x: -0.9, y: 0.17, z: 2.45}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: wheelhouse_door
+    Action: open_close
+    ReachPoint: {x: 0.875, y: 3.51, z: 4.98}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: berth_port_1
+    Action: sleep
+    ReachPoint: {x: -0.16, y: -0.26, z: 0.35}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: berth_port_2
+    Action: sleep
+    ReachPoint: {x: -0.16, y: 0.64, z: 0.35}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: berth_port_3
+    Action: sleep
+    ReachPoint: {x: -0.16, y: 1.54, z: 0.35}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: berth_port_4
+    Action: sleep
+    ReachPoint: {x: -0.16, y: 2.44, z: 0.35}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: berth_star_1
+    Action: sleep
+    ReachPoint: {x: 0.16, y: 0.1, z: 0.35}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: berth_star_2
+    Action: sleep
+    ReachPoint: {x: 0.16, y: 1, z: 0.35}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: berth_star_3
+    Action: sleep
+    ReachPoint: {x: 0.16, y: 1.9, z: 0.35}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: purse_winch
+    Action: haul
+    ReachPoint: {x: -1.81, y: -1.25, z: 2.45}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: purse_davit
+    Action: haul
+    ReachPoint: {x: 2.265, y: -0.9, z: 2.45}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: seine
+    Action: shoot_haul
+    ReachPoint: {x: 0, y: -6.12, z: 2.45}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: power_block
+    Action: use
+    ReachPoint: {x: -1.2, y: -6.12, z: 2.45}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: skiff
+    Action: use
+    ReachPoint: {x: 1.2, y: -6.12, z: 2.45}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: fish_pump
+    Action: use
+    ReachPoint: {x: 2.824, y: -2.92, z: 2.45}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: rsw_hatch_port_fwd
+    Action: open_close
+    ReachPoint: {x: -2.08, y: -2.8, z: 2.45}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: rsw_hatch_star_fwd
+    Action: open_close
+    ReachPoint: {x: 2.08, y: -2.8, z: 2.45}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: rsw_hatch_port_aft
+    Action: open_close
+    ReachPoint: {x: -0.95, y: -5.9, z: 2.45}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: rsw_hatch_star_aft
+    Action: open_close
+    ReachPoint: {x: 0.95, y: -5.9, z: 2.45}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: galley
+    Action: cook
+    ReachPoint: {x: -0.03, y: 5.61, z: 2.47}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: galley_sink
+    Action: wash_dishes
+    ReachPoint: {x: -0.45, y: 5.61, z: 2.47}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: fridge
+    Action: storage
+    ReachPoint: {x: 1.38, y: 5.61, z: 2.47}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: pantry
+    Action: storage
+    ReachPoint: {x: 0.77, y: 5.61, z: 2.47}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: mess_table
+    Action: use
+    ReachPoint: {x: 0.17, y: 1.86, z: 2.47}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: chart_table
+    Action: use
+    ReachPoint: {x: 0.74, y: 4.17, z: 4.98}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: sounder
+    Action: use
+    ReachPoint: {x: -0.35, y: 5.54, z: 4.98}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: windlass
+    Action: anchor
+    ReachPoint: {x: 0, y: 9.61, z: 4.353}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: dry_stores
+    Action: storage
+    ReachPoint: {x: 2.11, y: 2.9, z: 0.35}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: toilet
+    Action: toilet
+    ReachPoint: {x: -1.6, y: 5.7, z: 0.35}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: basin
+    Action: wash
+    ReachPoint: {x: -1.25, y: 5.76, z: 0.35}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: shower
+    Action: wash
+    ReachPoint: {x: -1.6, y: 3.865, z: 0.35}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  - Id: washer_dryer
+    Action: use
+    ReachPoint: {x: -1.6, y: 4.75, z: 0.35}
+    VisibleFacings: []
+    BunkLevel: 
+    BunkObstruction: 
+    MattressCentre: {x: 0, y: 0, z: 0}
+    PillowEnd: {x: 0, y: 0, z: 0}
+    KitchenStorageId: 
+    FurnitureLevel: 
+    FurnitureObstruction: 
+    FurniturePoint: {x: 0, y: 0, z: 0}
+  Routes:
+  - Id: fore_stair_port
+    FromLevel: well_deck
+    ToLevel: focsle_deck_1c
+    Mechanism: InteriorStair
+    Exterior: 1
+    TotalRiseMeters: 1.6819999
+    Placed: 1
+    FromPoint: {x: -2.05, y: 6.95, z: 2.45}
+    ToPoint: {x: -2.05, y: 8.36, z: 4.132}
+    NotPlacedBecause: 
+  - Id: stair_bridge
+    FromLevel: house
+    ToLevel: bridge
+    Mechanism: InteriorStair
+    Exterior: 0
+    TotalRiseMeters: 2.51
+    Placed: 1
+    FromPoint: {x: -1.12, y: 3, z: 2.47}
+    ToPoint: {x: -1.12, y: 5.35, z: 4.98}
+    NotPlacedBecause: 
+  - Id: stair_below
+    FromLevel: below
+    ToLevel: house
+    Mechanism: InteriorStair
+    Exterior: 0
+    TotalRiseMeters: 2.1200001
+    Placed: 1
+    FromPoint: {x: 1.16, y: 2.9, z: 0.35}
+    ToPoint: {x: 1.16, y: 5.3, z: 2.47}
+    NotPlacedBecause: 
+  FloorToleranceMetres: 0.1
+  RouteEndReachMetres: 0.3
+  RidesHullRock: 1

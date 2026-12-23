@@ -5,7 +5,7 @@
  "hull": "scallop_dragger",
  "label": "Scallop Dragger · 22 m",
  "kind": "ship",
- "derivedFromRigSha256": "6195cecb6d91f6e15f13700cb31f1f0a35fc575b8faa54344ee499f28d31b44f",
+ "derivedFromRigSha256": "27bb0c7c21c92708f5384bdd145d440346a2f596ff59d2e483407344dcbed0b2",
  "authoring": "Written by the rig: ScallopDraggerIso.byId('scallop_dragger').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by tools/rig-recipes/hull-walk.mjs. Regenerate with node tools/rig-recipes/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -151,19 +151,19 @@
      [
       [
        -1.69,
-       -1.58
+       -1.98
       ],
       [
        1.69,
-       -1.58
+       -1.98
       ],
       [
        1.69,
-       -0.12
+       -0.52
       ],
       [
        -1.69,
-       -0.12
+       -0.52
       ]
      ],
      [
@@ -1516,13 +1516,13 @@
    {
     "side": "port",
     "x": -0.62,
-    "y": -0.85,
+    "y": -1.25,
     "z": 2.84
    },
    {
     "side": "starboard",
     "x": 0.62,
-    "y": -0.85,
+    "y": -1.25,
     "z": 2.84
    }
   ],
@@ -1895,11 +1895,12 @@
     "z": 0.65
    },
    "reach": {
-    "x": -0.07,
-    "y": -0.08,
+    "x": -0.16,
+    "y": -0.26,
     "z": 0.1
    },
-   "area": "below_sole"
+   "area": "below_sole",
+   "note": "each facing pair of reach points is staggered along the aisle (port 0.18 aft of its berth’s middle, starboard 0.18 forward), so no two are under 0.45 m apart"
   },
   {
    "id": "berth_port_2",
@@ -1912,11 +1913,12 @@
     "z": 0.65
    },
    "reach": {
-    "x": -0.07,
-    "y": 0.82,
+    "x": -0.16,
+    "y": 0.64,
     "z": 0.1
    },
-   "area": "below_sole"
+   "area": "below_sole",
+   "note": "each facing pair of reach points is staggered along the aisle (port 0.18 aft of its berth’s middle, starboard 0.18 forward), so no two are under 0.45 m apart"
   },
   {
    "id": "berth_port_3",
@@ -1929,11 +1931,12 @@
     "z": 0.65
    },
    "reach": {
-    "x": -0.07,
-    "y": 1.72,
+    "x": -0.16,
+    "y": 1.54,
     "z": 0.1
    },
-   "area": "below_sole"
+   "area": "below_sole",
+   "note": "each facing pair of reach points is staggered along the aisle (port 0.18 aft of its berth’s middle, starboard 0.18 forward), so no two are under 0.45 m apart"
   },
   {
    "id": "berth_star_1",
@@ -1946,11 +1949,12 @@
     "z": 0.65
    },
    "reach": {
-    "x": 0.07,
-    "y": -0.08,
+    "x": 0.16,
+    "y": 0.1,
     "z": 0.1
    },
-   "area": "below_sole"
+   "area": "below_sole",
+   "note": "each facing pair of reach points is staggered along the aisle (port 0.18 aft of its berth’s middle, starboard 0.18 forward), so no two are under 0.45 m apart"
   },
   {
    "id": "berth_star_2",
@@ -1963,11 +1967,12 @@
     "z": 0.65
    },
    "reach": {
-    "x": 0.07,
-    "y": 0.82,
+    "x": 0.16,
+    "y": 1,
     "z": 0.1
    },
-   "area": "below_sole"
+   "area": "below_sole",
+   "note": "each facing pair of reach points is staggered along the aisle (port 0.18 aft of its berth’s middle, starboard 0.18 forward), so no two are under 0.45 m apart"
   },
   {
    "id": "berth_star_3",
@@ -1980,11 +1985,12 @@
     "z": 0.65
    },
    "reach": {
-    "x": 0.07,
-    "y": 1.72,
+    "x": 0.16,
+    "y": 1.9,
     "z": 0.1
    },
-   "area": "below_sole"
+   "area": "below_sole",
+   "note": "each facing pair of reach points is staggered along the aisle (port 0.18 aft of its berth’s middle, starboard 0.18 forward), so no two are under 0.45 m apart"
   },
   {
    "id": "tow_winch",
@@ -1994,16 +2000,16 @@
    "state": "winch",
    "at": {
     "x": 0,
-    "y": -0.85,
+    "y": -1.25,
     "z": 2.84
    },
    "reach": {
-    "x": 0,
-    "y": -1.7,
+    "x": -1.81,
+    "y": -1.25,
     "z": 2.1
    },
    "area": "work_deck",
-   "note": "the brake levers are on the winch’s after side: the winchman stands abaft it on the centreline, facing forward, a wire leading aft to each gallows"
+   "note": "the brake levers are at the winch’s port end: the winchman stands at that end, facing inboard, a wire leading aft to each gallows"
   },
   {
    "id": "dredge_port",

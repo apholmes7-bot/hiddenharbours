@@ -7,6 +7,8 @@ namespace HiddenHarbours.Tests.EditMode
         // 1,660 runtime sources; 186 exact fingerprints / 191 occurrences.
         // Since d46bde303e: 30 new/changed fingerprints, two stale render fingerprints removed.
         // Since bd571ba5c7: one new presentation fingerprint (catch sting minimum gap, AudioDirector).
+        // Score stingers: the catch-gap line is now used 3 times, plus one new presentation fingerprint
+        // (big catch stamping the catch gap), all AudioDirector cue gating.
         // Known faults include photo shutter eligibility and trial starting-place timeout;
         // this test records them explicitly and does not fix or approve their behaviour.
         // Unchanged entries retain their original source line references.
@@ -16,8 +18,8 @@ namespace HiddenHarbours.Tests.EditMode
         // This is a frozen inventory, not approval to expand any known fault or presentation exception.
         private static readonly SourceAllowance[] ReviewedSource =
         {
-            // PRESENTATION, base line(s) 709: Camera framing time only.
-            new SourceAllowance("App/CameraFollow.cs", "ce7d79846921bda0f372f516bd77ad3a318e1308ae092e9220f24b0f8cc8720a", 1),
+            // PRESENTATION, base line(s) 709: Camera framing time only (its frame delta is WallFrame.DeltaSeconds).
+            new SourceAllowance("App/CameraFollow.cs", "ff41c2e0a32af15b05cb5c1dd97498e857a8ea8ad64f068fc4984807d37fe44f", 1),
             // TRANSPORT, current line(s) 162: Connection-status or shutdown deadline only; no world-model clock or random draw.
             new SourceAllowance("App/CoopComposition/CoopDevStart.cs", "ae121ec9b7727b563c90a55e40fec04239e01047fcb84eceddf976516f14fc74", 1),
             // TRANSPORT, current line(s) 174: Connection-status or shutdown deadline only; no world-model clock or random draw.
@@ -48,8 +50,6 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("App/CoopSpike/CoopBoatReplica.cs", "654d80891682cf7cb8e4e086848bcaa515824c90deb73669310b009b95fc2767", 1),
             // TRANSPORT, current line(s) 102: Schedules publishing the host clock/seed snapshot; no new simulation seed or model draw.
             new SourceAllowance("App/CoopSpike/CoopBoatReplica.cs", "d6373c397b944631d15ace0290dda7c3d817b4c9c1a79d0a06b75dc8805a39f9", 1),
-            // PRESENTATION, base line(s) 160: Camera shake phase only.
-            new SourceAllowance("App/FightStrainCamera.cs", "c8f91b4c3b6033e0a93570eb390a144a564eb0bbdfd8adea3e1f26f8aa0cba1f", 1),
             // PRESENTATION, base line(s) 14: Crane picture refresh only.
             new SourceAllowance("App/NmcWharfCraneVisual.cs", "16d87341f8e7fd843986d8ebdacb187306b966a38198242756034f7a9c88c583", 1),
             // PRESENTATION, base line(s) 17: Crane picture refresh only.
@@ -164,8 +164,20 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("Audio/AudioDirector.cs", "a9ea392624dac2b363639399cdde53b475c8c4bc4f069cb7092ea4126c62ef90", 1),
             // PRESENTATION, base line(s) 397: Oar sound scheduling and listener discovery only.
             new SourceAllowance("Audio/AudioDirector.cs", "2939803ff16b63385ab07893e2298bb607b1956209bba6c7efb3e7dae5b3294a", 1),
-            // PRESENTATION, current line(s) 428: Catch sting minimum gap (one sting per haul) only.
-            new SourceAllowance("Audio/AudioDirector.cs", "e71a21c8e5753e2da3995557c90ea9b90d51bc832358ce8be5b3fd928a6ae4cf", 1),
+            // PRESENTATION, current line(s) 681, 695, 822: wall-clock gaps between one-shot music cues only:
+            // the score stingers' minimum gap (PlayStinger), the weather stinger's cool-down (HearTheWeather)
+            // and the catch sting's one-per-haul gap. Each gates whether a sound plays; none is saved or
+            // read by any game or simulation state.
+            new SourceAllowance("Audio/AudioDirector.cs", "e71a21c8e5753e2da3995557c90ea9b90d51bc832358ce8be5b3fd928a6ae4cf", 3),
+            // PRESENTATION, current line(s) 726: a big-catch stinger also stamps the catch sting's gap, so the
+            // haul's other fish stay quiet under it. Sound gating only.
+            new SourceAllowance("Audio/AudioDirector.cs", "4e0c76ab39dd274445d74aa3cd179df998e805f3ebc5297a09d383ac97bbc160", 1),
+            // PRESENTATION, current line(s) 421: a footstep's wall-clock time, only to space villagers' steps so
+            // a crowd never stacks; sound gating only, never saved or read by game state.
+            new SourceAllowance("Audio/AudioDirector.cs", "c7e6a0d16ba6471f2273dff746fe4b865ad73f9679e2c1dfd386713aebe130a0", 1),
+            // PRESENTATION: OneShotNow spaces audio cues and retires pooled talk voices.
+            // Playback only. The game clock determines when villagers speak.
+            new SourceAllowance("Audio/AudioDirector.cs", "fccc3c7181d2064d85408391e63e7b3eb8d2c16af05d59c107f04bd2c111d3ac", 1),
             // PRESENTATION, base line(s) 157: Fishing sound cooldown only.
             new SourceAllowance("Audio/FishingAudio.cs", "2fb92a6e8810f46e2150c5f470583a5033f668e0a49b55a4754e55db07090868", 1),
             // SIM, base line(s) 26: Comment or literal only; no executed read, RNG construction or divergence at this hit.
@@ -328,8 +340,6 @@ namespace HiddenHarbours.Tests.EditMode
             new SourceAllowance("Player/Photography/PlayerPhotoCamera.cs", "2fb92a6e8810f46e2150c5f470583a5033f668e0a49b55a4754e55db07090868", 1),
             // PRESENTATION, base line(s) 100: Cosmetic froth animation only.
             new SourceAllowance("Player/PlayerFrothPresenter.cs", "030c0681464ab12b0b3d7fde3f73462ad646d7ad4e009941da9502440cc32bc7", 1),
-            // PRESENTATION, base line(s) 994: Drawn churn and shudder phases only.
-            new SourceAllowance("Player/RodFightPresenter.cs", "f40d0e39b1dec542ba398cd2dfc9ad0dcebc513c86b5bb9695bcc90ce38c84e0", 1),
             // MENTION, current line(s) 1049: Comment/XML documentation only; no executed clock read or RNG construction at this hit.
             new SourceAllowance("Player/RodFightPresenter.cs", "189fd952bfe7ee89408386d11196a8684d7a0b82e4448b4da35808b043aeb057", 1),
             // PRESENTATION, current line(s) 1173: Drawn rod-line shudder phase only; the render call also passes the cast's settle, which reads no clock.

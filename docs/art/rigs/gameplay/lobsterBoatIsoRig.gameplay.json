@@ -77,6 +77,14 @@
       "provenance": "lobsterBoatIsoRig.js:247 (starboard of the same pair)"
     }
   ],
+  "ANCHORS": {
+    "helm": {
+      "x": 0,
+      "y": 2.45,
+      "z": 0.52,
+      "provenance": "authored — the skipper's feet just aft of the wheel. The room baked into her hull (boat-interiors-kit/boatInteriorRig.js LAYOUT.lobster) puts the helm console at y 2.95..3.44 with the wheel at y 2.90 and the pedestal seat at y 2.06; he stands 0.45 m aft of the wheel, the Cape Islander's own stand-off (her HELM y 1.35 against her wheel at 1.80), on the house sole z = DECK + 0.02 = 0.52. NOT the rig's `const HELM = { x:0, y:1.05, z:DECK+0.02 }`: that point is 1 m aft of the seat, from before the house was refitted, and would stand him in the doorway."
+    }
+  },
   "_excluded": [
     "hauling block + roller (line 320-322) \u2014 hauling gear, not a tie-off"
   ],

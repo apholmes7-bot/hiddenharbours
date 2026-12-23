@@ -13,6 +13,10 @@ namespace HiddenHarbours.Economy
     {
         [SerializeField] private Market _market;
 
+        internal int TradeDelivery(IHold carried, IHold provider, ICatchHands hands, IWallet wallet,
+                                   bool preview, out int units)
+            => SellService.TradeLot(carried, provider, hands, wallet, _market, SpoilContext.Capture(), preview, out units);
+
         /// <summary>
         /// Sell the whole hold to this buyer. Returns total ₲ paid. Routes through the within-lot
         /// marginal path (<see cref="SellService.SellAll"/>) so the instant "sell the lot" slides down

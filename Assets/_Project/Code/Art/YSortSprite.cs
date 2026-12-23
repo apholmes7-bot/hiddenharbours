@@ -148,7 +148,14 @@ namespace HiddenHarbours.Art
         private void Update() { if (!Application.isPlaying) Apply(); }
 
         // Play-mode movers re-sort AFTER they've moved this frame. Static sprites never get here (self-disabled).
-        private void LateUpdate() { if (Application.isPlaying && _dynamic) Apply(); }
+        internal static event System.Action<SpriteRenderer> MoverSorted;
+
+        private void LateUpdate()
+        {
+            if (!Application.isPlaying || !_dynamic) return;
+            Apply();
+            if (_sr != null) MoverSorted?.Invoke(_sr);
+        }
 
         private void Apply()
         {

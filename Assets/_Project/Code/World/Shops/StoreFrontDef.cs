@@ -76,6 +76,21 @@ namespace HiddenHarbours.World
         /// open after dark (its windows lit as well as its board). Same size and pivot. Empty = the one night
         /// picture at every hour of the night. Append-only: a front written before it keeps its meaning.</summary>
         public Sprite NightSpriteWhileOpen;
+
+        /// <summary>Out only while the store is shut, from the closing hour to the opening hour (the sandwich board
+        /// turned to its CLOSED side): the other half of <see cref="OnlyWhileOpen"/>, at the same hours. Not both on one piece.
+        /// Off for every piece authored before it. Append-only.</summary>
+        public bool OnlyWhileClosed;
+
+        /// <summary>Turned or taken in by the keeper's own hand (<see cref="StoreFrontDef.Keeper"/>) rather than by the
+        /// clock: it changes at the moment she turns the board, standing at it, on a day she does. Off for every piece
+        /// authored before it, which keeps the clock's hours. Append-only.</summary>
+        public bool ByKeepersHand;
+
+        /// <summary>Where the piece rides while the keeper carries it in or out (a step of her closing-up names it), from
+        /// her feet in metres: x to her right, y ahead of her on the ground, z up the screen to her hands. Unused for a
+        /// piece nobody carries. Append-only.</summary>
+        public Vector3 CarriedOffset;
     }
 
     /// <summary>
@@ -126,15 +141,31 @@ namespace HiddenHarbours.World
         [Tooltip("The material the pieces draw with (the village props' lit sprite material). Optional.")]
         public Material Material;
 
+        [Tooltip("Optional: who keeps the store and turns its board by hand. On a day her routine has a block that " +
+                 "turns this front's board (an NpcStoreBoardActivityDef naming this Id), the pieces marked 'by keeper's " +
+                 "hand' change at the moment she does; otherwise, and for a store with nobody named, at the hours above.")]
+        public NpcDef Keeper;
+
         /// <summary>The name board, its lamps and the displays.</summary>
         public List<StoreFrontPiece> Pieces = new List<StoreFrontPiece>();
 
-        /// <summary>True from the opening hour up to, not including, the closing hour.</summary>
+        /// <summary>True from the opening hour up to, not including, the closing hour. Every hour outside that is
+        /// shut, the small hours after midnight included.</summary>
         public static bool IsOpenAt(float hourOfDay, float opensHour, float closesHour)
             => hourOfDay >= opensHour && hourOfDay < closesHour;
 
         /// <summary>True when this store is open at <paramref name="hourOfDay"/>.</summary>
         public bool IsOpenAt(float hourOfDay) => IsOpenAt(hourOfDay, OpensHour, ClosesHour);
+
+        /// <summary>
+        /// True when the board reads OPEN at <paramref name="hourOfDay"/>, given the hours its keeper turns it today:
+        /// to OPEN at <paramref name="turnedOpenAt"/> and to CLOSED at <paramref name="turnedClosedAt"/>. Either one NaN
+        /// (no turn by hand today) falls back to that end's clock hour. Pure.
+        /// </summary>
+        public static bool IsOpenByHandAt(float hourOfDay, float opensHour, float closesHour,
+                                          float turnedOpenAt, float turnedClosedAt)
+            => IsOpenAt(hourOfDay, float.IsNaN(turnedOpenAt) ? opensHour : turnedOpenAt,
+                        float.IsNaN(turnedClosedAt) ? closesHour : turnedClosedAt);
 
         /// <summary>True when the lit night pictures should show at <paramref name="hourOfDay"/>, given whether
         /// the shared sky calls it night: night, or past <paramref name="litFromHour"/> when that is set.</summary>

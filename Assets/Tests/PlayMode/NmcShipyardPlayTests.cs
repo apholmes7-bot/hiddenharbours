@@ -227,7 +227,7 @@ namespace HiddenHarbours.Tests.PlayMode
             public void Save() { }
         }
         [UnityTest]
-        public IEnumerator AllFiveCommittedOffersSell_AndTheRepairChargesItsPrice()
+        public IEnumerator AllCommittedOffersSell_AndTheRepairChargesItsPrice()
         {
             yield return Load();
             previousSave = GameServices.Save; var save = new MemorySave(); GameServices.Save = save; saveChanged = true;
@@ -239,8 +239,8 @@ namespace HiddenHarbours.Tests.PlayMode
             try
             {
                 foreach (string root in new[] { "NmcWharfYardDoryTrade", "NmcWharfYardCatalogue", "NmcWharfYardOutboardTrade" })
+                foreach (var seller in GameObject.Find(root).GetComponents<Shipwright>())
                 {
-                    var seller = GameObject.Find(root).GetComponent<Shipwright>();
                     Assert.That(seller.Offer, Is.Not.Null, root);
                     int before = wallet.Money;
                     Assert.That(seller.TryBuy(seller.Offer,wallet), Is.True, root);
@@ -261,7 +261,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     Assert.That(shop.TryBuy(shop.Offer,wallet,save.Current), Is.True);
                     Assert.That(before-wallet.Money, Is.EqualTo(shop.Offer.Price));
                 }
-                CollectionAssert.AreEquivalent(new[] { "boat.dory", "boat.punt", "boat.dory_outboard" },boats);
+                CollectionAssert.AreEquivalent(new[] { "boat.dory", "boat.punt", "boat.punt_upgraded", "boat.dory_outboard" },boats);
                 Assert.That(pots, Is.EqualTo(2)); Assert.That(repairs, Is.EqualTo(1));
             }
             finally

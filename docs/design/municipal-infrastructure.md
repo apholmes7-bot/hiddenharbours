@@ -397,7 +397,7 @@ particle ask, not a rig ask (§6.2).
 |---|---|---|
 | the village well | `wellCap` + `handPump` | on the green, at the root node — a well is *why* a green is where it is |
 | household water | `cistern` / rain barrel under each downspout | every house |
-| the wet bucket | already shipped | at `(−59, 0)`, and `route.stpeters.bucket_walk` is what reaches it |
+| the wet bucket | already shipped | at `(−59, 0)` until 2026-12-15, now Junior's barrel at `(−58, −5.75)`; `route.stpeters.bucket_walk` was proposed against the old spot |
 | drainage | nothing — no catch basins, no manholes, no lift station | the island does not have a sewer and it must not look like it does |
 
 ⚠ **Nothing from the `sewer` category may be placed at St Peters.** `manhole`, `catchBasin`, `cleanout`,

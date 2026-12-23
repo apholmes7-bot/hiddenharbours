@@ -262,6 +262,11 @@ namespace HiddenHarbours.World
                     if (!string.Equals(activity.Beach.RegionId, regionId, System.StringComparison.Ordinal))
                         continue;
                     if (activity.Kind == BeachActivityKind.Gather && a != gathering) continue;
+                    // An appointment after the outing (an arrive-by block: the tavern in the evening) is always
+                    // kept: they leave the sand early enough to be at its door on its hour. A stay that would then be
+                    // shorter than the activity's own minimum is not taken that day at all. Staying the usual time and
+                    // arriving the length of the walk late put the tavern's evening people in 35 to 70 minutes after
+                    // their hour on about one evening in four (TavernEveningArrivalTests).
                     if (TryOuting(routineId, authored, block, lanes, walkSpeedMetresPerSecond, activity,
                                   rank, terrain, sky, day, out stops, out outing))
                         return true;
@@ -389,25 +394,26 @@ namespace HiddenHarbours.World
             metresOut += approachMetres;
             metresBack += approachMetres;
 
+            // An arrive-by block after the outing is an appointment (the tavern at half past eight): they leave the sand in
+            // time to walk to it and be at its door on its hour. First timed from the head of the beach; the day made
+            // below is then planned as it will be walked, from its last place on the sand, and the stay is cut shorter
+            // still by whatever that walk would make them late. A stay that would fall under the activity's own
+            // MinStayMinutes is never cut to fit: the outing is not taken that day and they keep their authored evening.
+            float metresOn = 0f;
+            bool appointment = authored[block + 1].ArriveBy &&
+                               TryLaneMetres(authored[block + 1], beach.LaneNodeName, nodeAt, lanes, out metresOn);
+            if (appointment)
+            {
+                next -= RoutineSchedule.TravelHours(metresOn + approachMetres, walkSpeed, day.SecondsPerGameHour);
+                if (!(next > departure)) return false;
+            }
+
             float perHour = day.SecondsPerGameHour;
             float atHead = departure + RoutineSchedule.TravelHours(metresOut, walkSpeed, perHour);
             if (atHead < activity.EarliestHour) return false;
-
-            // ---- how long the sea and sky let them stay: from arriving to the first hour a gate fails.
-            float hardEnd = Mathf.Min(next, activity.LatestHour);
-            if (atHead >= hardEnd) return false;
             if (!GatesPass(activity, sky, day, atHead)) return false;
 
             float step = Mathf.Max(1f, activity.GateSampleMinutes) / 60f;
-            float leave = atHead;
-            while (leave < hardEnd)
-            {
-                float t = Mathf.Min(leave + step, hardEnd);
-                if (!GatesPass(activity, sky, day, t)) break;
-                leave = t;
-            }
-
-            bool cutShort = leave < next - 1e-4f;
             float minStay = activity.MinStayMinutes / 60f;
             float waterStep = step / WaterReadsPerGateSample;
             uint beachDay = RoutineSchedule.Finalize(RoutineSchedule.Fold(
@@ -421,75 +427,108 @@ namespace HiddenHarbours.World
             Vector2 gatherAt = default;
             if (together && !TryGatheringCentre(activity, terrain, sky, day, out gatherAt)) return false;
 
-            // Two passes at most. The first assumes that somebody whose stay was cut short walks back
-            // to where their authored day had them. If there is no time for that walk before their next
-            // block, the second keeps them on the beach until it (placed for the water of that longer
-            // stay), because a walk that cannot finish would end in a jump.
             var beachStops = new List<RoutineStop>(4);
-            for (int pass = 0; pass < 2; pass++)
+            for (int attempt = 0; attempt < AppointmentAttempts; attempt++)
             {
-                bool goesBack = cutShort && pass == 0;
-                float until = goesBack ? leave : next;
-                // From reaching the head of the beach (the walk there is on the lanes, above every
-                // tide) until they are off the sand again: the stay, one more gate sample, and the walk
-                // back up from the farthest place the activity could have put them.
-                float keepAbove = HighestWater(sky, day, atHead, until + step + offSand, waterStep)
-                                  + activity.ClearanceMetres;
+                // ---- how long the sea and sky let them stay: from arriving to the first hour a gate fails.
+                float hardEnd = Mathf.Min(next, activity.LatestHour);
+                if (atHead >= hardEnd) return false;
 
-                beachStops.Clear();
-                if (!TryPlaces(activity, beach, approach, head, depth01, rank, beachDay, terrain,
-                               keepAbove, departure, metresOut, until, walkSpeed, perHour, gatherAt,
-                               beachStops, out float arrival, out Vector2 last) ||
-                    (activity.Kind == BeachActivityKind.Wade &&
-                     // In the water only while the gates hold, even on an evening they stay on the
-                     // sand afterwards because there is no time to walk back.
-                     !TryWade(activity, beach, approach, rank, person, terrain, sky, day, waterStep,
-                              arrival, Mathf.Min(until, leave), walkSpeed, perHour, beachStops)))
+                float leave = atHead;
+                while (leave < hardEnd)
                 {
-                    if (goesBack) continue;
-                    return false;
-                }
-                if (until - arrival < minStay)
-                {
-                    if (goesBack) continue;
-                    return false;
+                    float t = Mathf.Min(leave + step, hardEnd);
+                    if (!GatesPass(activity, sky, day, t)) break;
+                    leave = t;
                 }
 
-                if (goesBack)
+                bool cutShort = leave < next - 1e-4f;
+                float lateBy = 0f;
+
+                // Two passes at most. The first assumes that somebody whose stay was cut short walks back
+                // to where their authored day had them. If there is no time for that walk before their next
+                // block, the second keeps them on the beach until it (placed for the water of that longer
+                // stay), because a walk that cannot finish would end in a jump.
+                for (int pass = 0; pass < 2; pass++)
                 {
-                    float back = RoutineSchedule.TravelHours(metresBack + Vector2.Distance(last, head),
-                                                             walkSpeed, perHour);
-                    if (leave + back > next) continue;   // no time to get back: stay (second pass)
+                    bool goesBack = cutShort && pass == 0;
+                    float until = goesBack ? leave : next;
+                    // From reaching the head of the beach (the walk there is on the lanes, above every
+                    // tide) until they are off the sand again: the stay, one more gate sample, and the walk
+                    // back up from the farthest place the activity could have put them.
+                    float keepAbove = HighestWater(sky, day, atHead, until + step + offSand, waterStep)
+                                      + activity.ClearanceMetres;
+
+                    beachStops.Clear();
+                    if (!TryPlaces(activity, beach, approach, head, depth01, rank, beachDay, terrain,
+                                   keepAbove, departure, metresOut, until, walkSpeed, perHour, gatherAt,
+                                   beachStops, out float arrival, out Vector2 last) ||
+                        (activity.Kind == BeachActivityKind.Wade &&
+                         // In the water only while the gates hold, even on an evening they stay on the
+                         // sand afterwards because there is no time to walk back.
+                         !TryWade(activity, beach, approach, rank, person, terrain, sky, day, waterStep,
+                                  arrival, Mathf.Min(until, leave), walkSpeed, perHour, beachStops)))
+                    {
+                        if (goesBack) continue;
+                        return false;
+                    }
+                    if (until - arrival < minStay)
+                    {
+                        if (goesBack) continue;
+                        return false;
+                    }
+
+                    if (goesBack)
+                    {
+                        float back = RoutineSchedule.TravelHours(metresBack + Vector2.Distance(last, head),
+                                                                 walkSpeed, perHour);
+                        if (leave + back > next) continue;   // no time to get back: stay (second pass)
+                    }
+
+                    int n = authored.Length;
+                    stops = new RoutineStop[n - 1 + beachStops.Count + (goesBack ? 1 : 0)];
+                    int w = 0;
+                    for (int i = 0; i < block; i++) stops[w++] = authored[i];
+                    int first = w;
+                    for (int i = 0; i < beachStops.Count; i++) stops[w++] = beachStops[i];
+                    if (goesBack)
+                    {
+                        RoutineStop home = taken;
+                        home.DepartureHour = leave;
+                        stops[w++] = home;
+                    }
+                    int onward = w;
+                    for (int i = block + 1; i < n; i++) stops[w++] = authored[i];
+
+                    // The appointment is kept by the day as it will be walked, from wherever the last place on the
+                    // sand is (a wader out in the shallows, a walker at the far end). Late by any of it: leave the
+                    // sand that much sooner and plan the stay again.
+                    if (appointment && !ReachesByItsHour(routineId, stops, onward, lanes, walkSpeed, perHour,
+                                                         out lateBy))
+                    {
+                        stops = null;
+                        break;
+                    }
+
+                    outing = new BeachOuting
+                    {
+                        Activity = activity,
+                        AuthoredBlock = block,
+                        FirstStop = first,
+                        StopCount = beachStops.Count,
+                        DepartureHour = departure,
+                        ArrivalHour = arrival,
+                        LeaveHour = until,
+                        GoesBackFirst = goesBack,
+                        KeepAboveMetres = keepAbove,
+                        GatherAt = gatherAt,
+                    };
+                    return true;
                 }
 
-                int n = authored.Length;
-                stops = new RoutineStop[n - 1 + beachStops.Count + (goesBack ? 1 : 0)];
-                int w = 0;
-                for (int i = 0; i < block; i++) stops[w++] = authored[i];
-                int first = w;
-                for (int i = 0; i < beachStops.Count; i++) stops[w++] = beachStops[i];
-                if (goesBack)
-                {
-                    RoutineStop home = taken;
-                    home.DepartureHour = leave;
-                    stops[w++] = home;
-                }
-                for (int i = block + 1; i < n; i++) stops[w++] = authored[i];
-
-                outing = new BeachOuting
-                {
-                    Activity = activity,
-                    AuthoredBlock = block,
-                    FirstStop = first,
-                    StopCount = beachStops.Count,
-                    DepartureHour = departure,
-                    ArrivalHour = arrival,
-                    LeaveHour = until,
-                    GoesBackFirst = goesBack,
-                    KeepAboveMetres = keepAbove,
-                    GatherAt = gatherAt,
-                };
-                return true;
+                if (!(lateBy > 0f)) return false;
+                next -= lateBy + ArriveByToleranceHours;
+                if (!(next > departure)) return false;
             }
             return false;
         }
@@ -764,6 +803,33 @@ namespace HiddenHarbours.World
                 Strand = beach.Id,
             };
         }
+
+        /// <summary>Planned as the game plans it, does block <paramref name="onward"/> of <paramref name="stops"/> (an
+        /// arrive-by block) reach its door, or its station outdoors, by its own hour. <paramref name="lateBy"/> is how
+        /// many game hours after it they would get there (0 when on time; 0 too when the day cannot be planned at all,
+        /// which no shorter stay mends).</summary>
+        private static bool ReachesByItsHour(string routineId, RoutineStop[] stops, int onward, RoutineLanes lanes,
+                                             float walkSpeed, float perHour, out float lateBy)
+        {
+            lateBy = 0f;
+            RoutinePlan plan = RoutinePlanner.BuildFromStops(routineId, stops, lanes, walkSpeed, walkSpeed, out _, out _,
+                                                             perHour);
+            if (plan == null) return false;
+            float enter = plan.EnterAtMetres[onward];
+            float toDoor = float.IsInfinity(enter) ? plan.RouteLengthMetres[onward] : enter;
+            float atDoor = plan.DepartureHours[onward] + RoutineSchedule.TravelHours(toDoor, walkSpeed, perHour);
+            lateBy = Mathf.Max(0f, atDoor - stops[onward].DepartureHour);
+            return atDoor <= stops[onward].DepartureHour + ArriveByToleranceHours;
+        }
+
+        /// <summary>How late at the door an arrive-by block may be and still count as on its hour: a rounding, not a
+        /// minute (a game minute is 1/60 h).</summary>
+        private const float ArriveByToleranceHours = 1e-4f;
+
+        /// <summary>How many times a stay is planned again, each time ending sooner by what the last plan would have made
+        /// them late. The first shortening covers the walk from the last place on the sand rather than the head of the
+        /// beach; a second only a wader's place moved by the shorter stay's water.</summary>
+        private const int AppointmentAttempts = 4;
 
         /// <summary>
         /// Metres of walking between a stop and a lane node, exactly as the planner will lay it (doors

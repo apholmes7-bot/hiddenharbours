@@ -197,5 +197,19 @@ namespace HiddenHarbours.Art
         {
             return 1f - Mathf.Abs(Mathf.Repeat(life01, 1f) * 2f - 1f) >= SparkleLitAbove;
         }
+
+        /// <summary>
+        /// Twin of the shader's <c>SunSparkleDrift</c>: how far the sparkle grid has been carried at time
+        /// <paramref name="t"/>, in world metres, to ADD to the world position the grid is read at (the wind
+        /// chop's own convention, so the glints ride the same ripples the chop draws). <paramref name="drift"/>
+        /// (<c>_SunGlitterDrift</c>) scales the chop's speed: 0 is the world-fixed grid exactly.
+        /// </summary>
+        /// <param name="windDir">The wind direction (<c>_WindDir.xy</c>); a zero one falls back to +Y.</param>
+        /// <param name="chopSpeed">The wind chop band's scroll speed, m/s.</param>
+        public static Vector2 SparkleDrift(Vector2 windDir, float chopSpeed, float t, float drift)
+        {
+            Vector2 dir = (windDir + new Vector2(0f, 1e-4f)).normalized;
+            return dir * (chopSpeed * t * Mathf.Max(drift, 0f));
+        }
     }
 }

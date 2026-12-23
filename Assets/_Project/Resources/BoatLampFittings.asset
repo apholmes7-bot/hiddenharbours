@@ -1,0 +1,999 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 949ab5e8e94068645b290a3766419980, type: 3}
+  m_Name: BoatLampFittings
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.BoatLampFittingSet
+  Searchlight:
+    Mesh: {fileID: 11400000, guid: a3b1459d9bd8f814e8fe15cb178d1741, type: 2}
+    FootDepthMetres: 0.165
+    PostHalfWidthMetres: 0.03
+  SidelightPort:
+    Mesh: {fileID: 11400000, guid: b87d128f8ffcd044a96f18c4aff6abee, type: 2}
+    FootDepthMetres: 0.135
+    PostHalfWidthMetres: 0.015
+  SidelightStarboard:
+    Mesh: {fileID: 11400000, guid: 9c79e2401c270454a9fad066deeea5e9, type: 2}
+    FootDepthMetres: 0.135
+    PostHalfWidthMetres: 0.015
+  Lantern:
+    Mesh: {fileID: 11400000, guid: b4a34ea8a35923343972743d4f86ff21, type: 2}
+    FootDepthMetres: 0.18
+    PostHalfWidthMetres: 0.016
+  FlushPort:
+    Mesh: {fileID: 11400000, guid: b719a355bc413c24997a0569a117529c, type: 2}
+    BackMetres: 0.04
+    BackHalfSizeMetres: {x: 0.065, y: 0.042}
+  FlushStarboard:
+    Mesh: {fileID: 11400000, guid: 327b994e9eed8c04c99e1b1eb4892ffc, type: 2}
+    BackMetres: 0.04
+    BackHalfSizeMetres: {x: 0.065, y: 0.042}
+  MountChoices:
+  - HullId: hullmesh.cape_islander_iso
+    Mount: 0
+    Reason: Her nav points sit at the bow sheer, well forward of her house, so they
+      bolt flush to the bow topsides.
+  - HullId: hullmesh.coast_guard_lifeboat_iso
+    Mount: 2
+    Reason: A lifeboat's lights are on her wheelhouse sides, high and clear of the
+      sea.
+  - HullId: hullmesh.coastal_packet_iso
+    Mount: 2
+    Reason: 'A small ship: sidelights on the bridge sides.'
+  - HullId: hullmesh.console_iso
+    Mount: 0
+    Reason: Her red and green sit on the bow topsides just under the sheer, forward
+      of the console, so they bolt flush there.
+  - HullId: hullmesh.harbour_tug_iso
+    Mount: 2
+    Reason: A tug carries them on her wheelhouse sides, above her fendering.
+  - HullId: hullmesh.lobster_boat_iso
+    Mount: 0
+    Reason: 'An open working lobster boat: flush on the bow topsides.'
+  - HullId: hullmesh.lobster_inshore_hardtop_fundy_iso
+    Mount: 0
+    Reason: 'Fundy boats: high freeboard and a centreline mast, so on the bow topsides.'
+  - HullId: hullmesh.lobster_inshore_hardtop_newfoundland_iso
+    Mount: 2
+    Reason: 'On her wheelhouse sides, forward: on the rack they read as lights on
+      a pole at the game lens.'
+  - HullId: hullmesh.lobster_inshore_hardtop_northumberland_iso
+    Mount: 0
+    Reason: 'The island boat: low on her bow topsides, forward where they belong.
+      Pictured both ways; on her rail they sat 4 m aft at the arch top and read as
+      lights on a pole at the game lens.'
+  - HullId: hullmesh.lobster_inshore_open_fundy_iso
+    Mount: 0
+    Reason: 'Fundy boats: high freeboard and a centreline mast, so on the bow topsides.'
+  - HullId: hullmesh.lobster_inshore_open_newfoundland_iso
+    Mount: 0
+    Reason: 'An open boat with no arch: on the bow topsides.'
+  - HullId: hullmesh.lobster_inshore_open_northumberland_iso
+    Mount: 2
+    Reason: 'On her wheelhouse sides, forward: on the rack they read as lights on
+      a pole at the game lens.'
+  - HullId: hullmesh.lobster_offshore_hardtop_fundy_iso
+    Mount: 0
+    Reason: 'Fundy boats: high freeboard and a centreline mast, so on the bow topsides.'
+  - HullId: hullmesh.lobster_offshore_hardtop_newfoundland_iso
+    Mount: 0
+    Reason: 'On the bow topsides: on the rack they read as lights on a pole at the
+      game lens, and her house has no side wide enough for the fitting.'
+  - HullId: hullmesh.lobster_offshore_hardtop_northumberland_iso
+    Mount: 0
+    Reason: 'On the bow topsides: on the rack they read as lights on a pole at the
+      game lens, and her house has no side wide enough for the fitting.'
+  - HullId: hullmesh.lobster_offshore_open_fundy_iso
+    Mount: 0
+    Reason: 'Fundy boats: high freeboard and a centreline mast, so on the bow topsides.'
+  - HullId: hullmesh.lobster_offshore_open_newfoundland_iso
+    Mount: 0
+    Reason: 'An open boat with no arch: on the bow topsides.'
+  - HullId: hullmesh.lobster_offshore_open_northumberland_iso
+    Mount: 0
+    Reason: 'On the bow topsides: on the rack they read as lights on a pole at the
+      game lens, and her house has no side wide enough for the fitting.'
+  - HullId: hullmesh.lobster_standard_hardtop_fundy_iso
+    Mount: 0
+    Reason: 'Fundy boats: high freeboard and a centreline mast, so on the bow topsides.'
+  - HullId: hullmesh.lobster_standard_hardtop_newfoundland_iso
+    Mount: 0
+    Reason: 'On the bow topsides: on the rack they read as lights on a pole at the
+      game lens, and her house has no side wide enough for the fitting.'
+  - HullId: hullmesh.lobster_standard_hardtop_northumberland_iso
+    Mount: 2
+    Reason: 'On her wheelhouse sides, forward: on the rack they read as lights on
+      a pole at the game lens.'
+  - HullId: hullmesh.lobster_standard_open_fundy_iso
+    Mount: 0
+    Reason: 'Fundy boats: high freeboard and a centreline mast, so on the bow topsides.'
+  - HullId: hullmesh.lobster_standard_open_newfoundland_iso
+    Mount: 0
+    Reason: 'An open boat with no arch: on the bow topsides.'
+  - HullId: hullmesh.lobster_standard_open_northumberland_iso
+    Mount: 2
+    Reason: 'On her wheelhouse sides, forward: on the rack they read as lights on
+      a pole at the game lens.'
+  - HullId: hullmesh.punt_iso
+    Mount: 0
+    Reason: Her red and green sit on the bow topsides just under the sheer, so they
+      bolt flush there.
+  - HullId: hullmesh.purse_seiner_iso
+    Mount: 2
+    Reason: A seiner carries them on her wheelhouse sides.
+  - HullId: hullmesh.scallop_dragger_iso
+    Mount: 2
+    Reason: A dragger carries them on her wheelhouse sides.
+  - HullId: hullmesh.side_dragger_iso
+    Mount: 2
+    Reason: A side dragger carries them on her wheelhouse sides.
+  - HullId: hullmesh.sport_fisher_convertible_iso
+    Mount: 0
+    Reason: 'A sport fisher: flush on her bow topsides.'
+  - HullId: hullmesh.sport_fisher_skybridge_iso
+    Mount: 0
+    Reason: 'A sport fisher: flush on her bow topsides.'
+  - HullId: hullmesh.sport_skiff_iso
+    Mount: 0
+    Reason: 'A sport skiff: flush on her bow topsides, forward of the pulpit''s stanchions.'
+  - HullId: hullmesh.sport_skiff_mk2_iso
+    Mount: 0
+    Reason: 'A sport skiff: flush on her bow topsides under the sheer.'
+  - HullId: hullmesh.stern_trawler_iso
+    Mount: 2
+    Reason: A trawler carries them on her bridge sides.
+  - HullId: hullmesh.stern_trawler_mk2_iso
+    Mount: 2
+    Reason: A trawler carries them on her bridge sides.
+  - HullId: hullmesh.tanker_iso
+    Mount: 3
+    Reason: 'Her rig already draws the sidelight boxes on her bridge-wing ends: only
+      that one set remains.'
+  - HullId: hullmesh.yacht_tender_iso
+    Mount: 2
+    Reason: 'A tender''s lights are on her console''s sides, forward: her tubes take
+      no fitting.'
+  - HullId: hullmesh.zodiac_frc_iso
+    Mount: 3
+    Reason: 'Her rig draws a small light board on each console side with its lens:
+      a tube takes no fitting.'
+  - HullId: hullmesh.zodiac_hurricane_iso
+    Mount: 3
+    Reason: 'Her rig draws a small light board on each console side with its lens:
+      a tube takes no fitting.'
+  DefaultMount: 0
+  Mounts:
+  - HullId: hullmesh.bowrider_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.86790085, y: 1.5792, z: 1.1646672}
+    NormalMetres: {x: -0.8487649, y: 0.29410252, z: -0.43943363}
+    LensMetres: {x: -0.9018514, y: 1.5909641, z: 1.14709}
+  - HullId: hullmesh.bowrider_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.86790085, y: 1.5792, z: 1.1646672}
+    NormalMetres: {x: 0.8487649, y: 0.29410252, z: -0.43943363}
+    LensMetres: {x: 0.9018514, y: 1.5909641, z: 1.14709}
+  - HullId: hullmesh.cape_islander_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.5267117, y: 5.752, z: 3.0020006}
+    NormalMetres: {x: -0.82321745, y: 0.5624993, z: -0.07686062}
+    LensMetres: {x: -0.5596404, y: 5.7745, z: 2.9989262}
+  - HullId: hullmesh.cape_islander_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.5267117, y: 5.752, z: 3.0020006}
+    NormalMetres: {x: 0.82321745, y: 0.5624993, z: -0.07686062}
+    LensMetres: {x: 0.5596404, y: 5.7745, z: 2.9989262}
+  - HullId: hullmesh.coast_guard_lifeboat_iso
+    Row: 0
+    Mount: 2
+    SurfaceMetres: {x: -1.3399999, y: 1.3699987, z: 4.510002}
+    NormalMetres: {x: -1, y: 0, z: 0}
+    LensMetres: {x: -1.3799999, y: 1.3699987, z: 4.510002}
+  - HullId: hullmesh.coast_guard_lifeboat_iso
+    Row: 1
+    Mount: 2
+    SurfaceMetres: {x: 1.3399999, y: 1.3699987, z: 4.510002}
+    NormalMetres: {x: 1, y: 0, z: 0}
+    LensMetres: {x: 1.3799999, y: 1.3699987, z: 4.510002}
+  - HullId: hullmesh.coastal_packet_iso
+    Row: 0
+    Mount: 2
+    SurfaceMetres: {x: -5, y: -20.609943, z: 10.929984}
+    NormalMetres: {x: -1, y: 0, z: 0}
+    LensMetres: {x: -5.04, y: -20.609943, z: 10.929984}
+  - HullId: hullmesh.coastal_packet_iso
+    Row: 1
+    Mount: 2
+    SurfaceMetres: {x: 5, y: -20.609943, z: 10.929984}
+    NormalMetres: {x: 1, y: 0, z: 0}
+    LensMetres: {x: 5.04, y: -20.609943, z: 10.929984}
+  - HullId: hullmesh.console_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.72754574, y: 2.1, z: 0.65800077}
+    NormalMetres: {x: -0.87555796, y: 0.33486098, z: -0.34823337}
+    LensMetres: {x: -0.76256806, y: 2.1133943, z: 0.64407146}
+  - HullId: hullmesh.console_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.72754574, y: 2.1, z: 0.65800077}
+    NormalMetres: {x: 0.87555796, y: 0.33486098, z: -0.34823337}
+    LensMetres: {x: 0.76256806, y: 2.1133943, z: 0.64407146}
+  - HullId: hullmesh.expedition_yacht120_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -3.39748, y: 12.5, z: 6.8442874}
+    NormalMetres: {x: -0.9217085, y: 0.1903339, z: -0.33797404}
+    LensMetres: {x: -3.4343483, y: 12.507613, z: 6.8307686}
+  - HullId: hullmesh.expedition_yacht120_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 3.40035, y: 12.5, z: 6.8442874}
+    NormalMetres: {x: 0.9329714, y: 0.1911472, z: -0.30500352}
+    LensMetres: {x: 3.437669, y: 12.507646, z: 6.832087}
+  - HullId: hullmesh.express_cruiser_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -1.0958519, y: 2.835, z: 1.9468896}
+    NormalMetres: {x: -0.9207189, y: 0.26714465, z: -0.2844477}
+    LensMetres: {x: -1.1326807, y: 2.8456857, z: 1.9355117}
+  - HullId: hullmesh.express_cruiser_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 1.0958519, y: 2.835, z: 1.9468896}
+    NormalMetres: {x: 0.9207189, y: 0.26714465, z: -0.2844477}
+    LensMetres: {x: 1.1326807, y: 2.8456857, z: 1.9355117}
+  - HullId: hullmesh.go_fast_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.86119163, y: 3.57, z: 1.5794849}
+    NormalMetres: {x: -0.98861283, y: 0.15048164, z: 0}
+    LensMetres: {x: -0.90073615, y: 3.5760193, z: 1.5794849}
+  - HullId: hullmesh.go_fast_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.86119163, y: 3.57, z: 1.5794849}
+    NormalMetres: {x: 0.98861283, y: 0.15048164, z: 0}
+    LensMetres: {x: 0.90073615, y: 3.5760193, z: 1.5794849}
+  - HullId: hullmesh.harbour_tug_iso
+    Row: 0
+    Mount: 2
+    SurfaceMetres: {x: -2.09, y: 2.2099984, z: 7.6600137}
+    NormalMetres: {x: -1, y: 0, z: 0}
+    LensMetres: {x: -2.1299999, y: 2.2099984, z: 7.6600137}
+  - HullId: hullmesh.harbour_tug_iso
+    Row: 1
+    Mount: 2
+    SurfaceMetres: {x: 2.09, y: 2.2099984, z: 7.6600137}
+    NormalMetres: {x: 1, y: 0, z: 0}
+    LensMetres: {x: 2.1299999, y: 2.2099984, z: 7.6600137}
+  - HullId: hullmesh.lease_scow_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -1.4913963, y: 2.4, z: 0.8435207}
+    NormalMetres: {x: -0.9980972, y: 0.019464506, z: -0.058508147}
+    LensMetres: {x: -1.5313202, y: 2.4007788, z: 0.8411804}
+  - HullId: hullmesh.lease_scow_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 1.4914455, y: 2.4, z: 0.8435207}
+    NormalMetres: {x: 0.99792635, y: 0.019663088, z: -0.061289802}
+    LensMetres: {x: 1.5313625, y: 2.4007866, z: 0.8410691}
+  - HullId: hullmesh.lobster_boat_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.6608403, y: 5.6785154, z: 2.550001}
+    NormalMetres: {x: -0.8049724, y: 0.56455183, z: -0.18248491}
+    LensMetres: {x: -0.6930392, y: 5.7010975, z: 2.5427015}
+  - HullId: hullmesh.lobster_boat_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.6608403, y: 5.6785154, z: 2.550001}
+    NormalMetres: {x: 0.8049724, y: 0.56455183, z: -0.18248491}
+    LensMetres: {x: 0.6930392, y: 5.7010975, z: 2.5427015}
+  - HullId: hullmesh.lobster_inshore_hardtop_fundy_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.5995569, y: 3.767819, z: 2.3038406}
+    NormalMetres: {x: -0.7239028, y: 0.67358047, z: -0.149178}
+    LensMetres: {x: -0.62851304, y: 3.7947621, z: 2.2978735}
+  - HullId: hullmesh.lobster_inshore_hardtop_fundy_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.5995569, y: 3.767819, z: 2.3038406}
+    NormalMetres: {x: 0.7239028, y: 0.67358047, z: -0.149178}
+    LensMetres: {x: 0.62851304, y: 3.7947621, z: 2.2978735}
+  - HullId: hullmesh.lobster_inshore_hardtop_newfoundland_iso
+    Row: 0
+    Mount: 2
+    SurfaceMetres: {x: -1.1249065, y: 2.7703826, z: 2.2699983}
+    NormalMetres: {x: -0.9320981, y: 0.36195302, z: 0.013537483}
+    LensMetres: {x: -1.1621904, y: 2.7848608, z: 2.2705398}
+  - HullId: hullmesh.lobster_inshore_hardtop_newfoundland_iso
+    Row: 1
+    Mount: 2
+    SurfaceMetres: {x: 1.1249065, y: 2.7703826, z: 2.2699983}
+    NormalMetres: {x: 0.9320981, y: 0.36195302, z: 0.013537483}
+    LensMetres: {x: 1.1621904, y: 2.7848608, z: 2.2705398}
+  - HullId: hullmesh.lobster_inshore_hardtop_northumberland_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.52967525, y: 3.8124008, z: 2.2293608}
+    NormalMetres: {x: -0.7486904, y: 0.63462204, z: -0.19161841}
+    LensMetres: {x: -0.5596229, y: 3.8377857, z: 2.2216961}
+  - HullId: hullmesh.lobster_inshore_hardtop_northumberland_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.52967525, y: 3.8124008, z: 2.2293608}
+    NormalMetres: {x: 0.7486904, y: 0.63462204, z: -0.19161841}
+    LensMetres: {x: 0.5596229, y: 3.8377857, z: 2.2216961}
+  - HullId: hullmesh.lobster_inshore_open_fundy_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.5995569, y: 3.767819, z: 2.3038406}
+    NormalMetres: {x: -0.7239028, y: 0.67358047, z: -0.149178}
+    LensMetres: {x: -0.62851304, y: 3.7947621, z: 2.2978735}
+  - HullId: hullmesh.lobster_inshore_open_fundy_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.5995569, y: 3.767819, z: 2.3038406}
+    NormalMetres: {x: 0.7239028, y: 0.67358047, z: -0.149178}
+    LensMetres: {x: 0.62851304, y: 3.7947621, z: 2.2978735}
+  - HullId: hullmesh.lobster_inshore_open_newfoundland_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.6146591, y: 3.740384, z: 2.0880008}
+    NormalMetres: {x: -0.72861725, y: 0.6746887, z: -0.11794964}
+    LensMetres: {x: -0.6438038, y: 3.7673717, z: 2.0832827}
+  - HullId: hullmesh.lobster_inshore_open_newfoundland_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.6146591, y: 3.740384, z: 2.0880008}
+    NormalMetres: {x: 0.72861725, y: 0.6746887, z: -0.11794964}
+    LensMetres: {x: 0.6438038, y: 3.7673717, z: 2.0832827}
+  - HullId: hullmesh.lobster_inshore_open_northumberland_iso
+    Row: 0
+    Mount: 2
+    SurfaceMetres: {x: -0.8320348, y: 2.9623992, z: 2.4213583}
+    NormalMetres: {x: -0.97198325, y: 0.23505013, z: -0}
+    LensMetres: {x: -0.87091416, y: 2.9718013, z: 2.4213583}
+  - HullId: hullmesh.lobster_inshore_open_northumberland_iso
+    Row: 1
+    Mount: 2
+    SurfaceMetres: {x: 0.8320348, y: 2.9623992, z: 2.4213583}
+    NormalMetres: {x: 0.97198325, y: 0.23505013, z: -0}
+    LensMetres: {x: 0.87091416, y: 2.9718013, z: 2.4213583}
+  - HullId: hullmesh.lobster_offshore_hardtop_fundy_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.864594, y: 6.39653, z: 2.9128008}
+    NormalMetres: {x: -0.73563224, y: 0.6225491, z: -0.26697898}
+    LensMetres: {x: -0.89401925, y: 6.421432, z: 2.9021215}
+  - HullId: hullmesh.lobster_offshore_hardtop_fundy_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.864594, y: 6.39653, z: 2.9128008}
+    NormalMetres: {x: 0.73563224, y: 0.6225491, z: -0.26697898}
+    LensMetres: {x: 0.89401925, y: 6.421432, z: 2.9021215}
+  - HullId: hullmesh.lobster_offshore_hardtop_newfoundland_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.88093257, y: 6.3499546, z: 2.6280005}
+    NormalMetres: {x: -0.746873, y: 0.6231164, z: -0.23217818}
+    LensMetres: {x: -0.9108075, y: 6.3748794, z: 2.6187134}
+  - HullId: hullmesh.lobster_offshore_hardtop_newfoundland_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.88093257, y: 6.3499546, z: 2.6280005}
+    NormalMetres: {x: 0.746873, y: 0.6231164, z: -0.23217818}
+    LensMetres: {x: 0.9108075, y: 6.3748794, z: 2.6187134}
+  - HullId: hullmesh.lobster_offshore_hardtop_northumberland_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.7610707, y: 6.472215, z: 2.807201}
+    NormalMetres: {x: -0.758516, y: 0.5767223, z: -0.30338892}
+    LensMetres: {x: -0.79141134, y: 6.495284, z: 2.7950654}
+  - HullId: hullmesh.lobster_offshore_hardtop_northumberland_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.7610707, y: 6.472215, z: 2.807201}
+    NormalMetres: {x: 0.758516, y: 0.5767223, z: -0.30338892}
+    LensMetres: {x: 0.79141134, y: 6.495284, z: 2.7950654}
+  - HullId: hullmesh.lobster_offshore_open_fundy_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.864594, y: 6.39653, z: 2.9128008}
+    NormalMetres: {x: -0.73563224, y: 0.6225491, z: -0.26697898}
+    LensMetres: {x: -0.89401925, y: 6.421432, z: 2.9021215}
+  - HullId: hullmesh.lobster_offshore_open_fundy_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.864594, y: 6.39653, z: 2.9128008}
+    NormalMetres: {x: 0.73563224, y: 0.6225491, z: -0.26697898}
+    LensMetres: {x: 0.89401925, y: 6.421432, z: 2.9021215}
+  - HullId: hullmesh.lobster_offshore_open_newfoundland_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.88093257, y: 6.3499546, z: 2.6280005}
+    NormalMetres: {x: -0.746873, y: 0.6231164, z: -0.23217818}
+    LensMetres: {x: -0.9108075, y: 6.3748794, z: 2.6187134}
+  - HullId: hullmesh.lobster_offshore_open_newfoundland_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.88093257, y: 6.3499546, z: 2.6280005}
+    NormalMetres: {x: 0.746873, y: 0.6231164, z: -0.23217818}
+    LensMetres: {x: 0.9108075, y: 6.3748794, z: 2.6187134}
+  - HullId: hullmesh.lobster_offshore_open_northumberland_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.7610707, y: 6.472215, z: 2.807201}
+    NormalMetres: {x: -0.758516, y: 0.5767223, z: -0.30338892}
+    LensMetres: {x: -0.79141134, y: 6.495284, z: 2.7950654}
+  - HullId: hullmesh.lobster_offshore_open_northumberland_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.7610707, y: 6.472215, z: 2.807201}
+    NormalMetres: {x: 0.758516, y: 0.5767223, z: -0.30338892}
+    LensMetres: {x: 0.79141134, y: 6.495284, z: 2.7950654}
+  - HullId: hullmesh.lobster_standard_hardtop_fundy_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.7542131, y: 5.257422, z: 2.6360006}
+    NormalMetres: {x: -0.71825564, y: 0.64872336, z: -0.25152922}
+    LensMetres: {x: -0.7829433, y: 5.283371, z: 2.6259394}
+  - HullId: hullmesh.lobster_standard_hardtop_fundy_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.7542131, y: 5.257422, z: 2.6360006}
+    NormalMetres: {x: 0.71825564, y: 0.64872336, z: -0.25152922}
+    LensMetres: {x: 0.7829433, y: 5.283371, z: 2.6259394}
+  - HullId: hullmesh.lobster_standard_hardtop_newfoundland_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.7694211, y: 5.2191405, z: 2.3780005}
+    NormalMetres: {x: -0.7287823, y: 0.648913, z: -0.21860531}
+    LensMetres: {x: -0.7985724, y: 5.245097, z: 2.3692563}
+  - HullId: hullmesh.lobster_standard_hardtop_newfoundland_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.7694211, y: 5.2191405, z: 2.3780005}
+    NormalMetres: {x: 0.7287823, y: 0.648913, z: -0.21860531}
+    LensMetres: {x: 0.7985724, y: 5.245097, z: 2.3692563}
+  - HullId: hullmesh.lobster_standard_hardtop_northumberland_iso
+    Row: 0
+    Mount: 2
+    SurfaceMetres: {x: -1.0681605, y: 4.1696286, z: 2.7419982}
+    NormalMetres: {x: -0.9744837, y: 0.22445828, z: -0}
+    LensMetres: {x: -1.1071398, y: 4.178607, z: 2.7419982}
+  - HullId: hullmesh.lobster_standard_hardtop_northumberland_iso
+    Row: 1
+    Mount: 2
+    SurfaceMetres: {x: 1.0681605, y: 4.1696286, z: 2.7419982}
+    NormalMetres: {x: 0.9744837, y: 0.22445828, z: -0}
+    LensMetres: {x: 1.1071398, y: 4.178607, z: 2.7419982}
+  - HullId: hullmesh.lobster_standard_open_fundy_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.7542131, y: 5.257422, z: 2.6360006}
+    NormalMetres: {x: -0.71825564, y: 0.64872336, z: -0.25152922}
+    LensMetres: {x: -0.7829433, y: 5.283371, z: 2.6259394}
+  - HullId: hullmesh.lobster_standard_open_fundy_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.7542131, y: 5.257422, z: 2.6360006}
+    NormalMetres: {x: 0.71825564, y: 0.64872336, z: -0.25152922}
+    LensMetres: {x: 0.7829433, y: 5.283371, z: 2.6259394}
+  - HullId: hullmesh.lobster_standard_open_newfoundland_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.7694211, y: 5.2191405, z: 2.3780005}
+    NormalMetres: {x: -0.7287823, y: 0.648913, z: -0.21860531}
+    LensMetres: {x: -0.7985724, y: 5.245097, z: 2.3692563}
+  - HullId: hullmesh.lobster_standard_open_newfoundland_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.7694211, y: 5.2191405, z: 2.3780005}
+    NormalMetres: {x: 0.7287823, y: 0.648913, z: -0.21860531}
+    LensMetres: {x: 0.7985724, y: 5.245097, z: 2.3692563}
+  - HullId: hullmesh.lobster_standard_open_northumberland_iso
+    Row: 0
+    Mount: 2
+    SurfaceMetres: {x: -1.0681605, y: 4.1696286, z: 2.7419982}
+    NormalMetres: {x: -0.9744837, y: 0.22445828, z: -0}
+    LensMetres: {x: -1.1071398, y: 4.178607, z: 2.7419982}
+  - HullId: hullmesh.lobster_standard_open_northumberland_iso
+    Row: 1
+    Mount: 2
+    SurfaceMetres: {x: 1.0681605, y: 4.1696286, z: 2.7419982}
+    NormalMetres: {x: 0.9744837, y: 0.22445828, z: -0}
+    LensMetres: {x: 1.1071398, y: 4.178607, z: 2.7419982}
+  - HullId: hullmesh.motor_yacht84_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -2.7005196, y: 8, z: 3.967196}
+    NormalMetres: {x: -0.93688047, y: 0.23340252, z: -0.26034245}
+    LensMetres: {x: -2.7379947, y: 8.009336, z: 3.9567823}
+  - HullId: hullmesh.motor_yacht84_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 2.700876, y: 8, z: 3.967196}
+    NormalMetres: {x: 0.93877196, y: 0.22586423, z: -0.26017794}
+    LensMetres: {x: 2.738427, y: 8.009034, z: 3.9567888}
+  - HullId: hullmesh.oyster_skiff_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.87533295, y: 1.98, z: 0.4862726}
+    NormalMetres: {x: -0.94202155, y: 0.23383504, z: -0.24065852}
+    LensMetres: {x: -0.9130138, y: 1.9893534, z: 0.47664627}
+  - HullId: hullmesh.oyster_skiff_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.87549484, y: 1.98, z: 0.4862726}
+    NormalMetres: {x: 0.9378639, y: 0.24850324, z: -0.24219325}
+    LensMetres: {x: 0.9130094, y: 1.9899402, z: 0.47658488}
+  - HullId: hullmesh.punt_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.54622793, y: 1.56, z: 0.4920006}
+    NormalMetres: {x: -0.88120717, y: 0.30142912, z: -0.36416265}
+    LensMetres: {x: -0.5814762, y: 1.5720571, z: 0.4774341}
+  - HullId: hullmesh.punt_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.54622793, y: 1.56, z: 0.4920006}
+    NormalMetres: {x: 0.88120717, y: 0.30142912, z: -0.36416265}
+    LensMetres: {x: 0.5814762, y: 1.5720571, z: 0.4774341}
+  - HullId: hullmesh.purse_seiner_iso
+    Row: 0
+    Mount: 2
+    SurfaceMetres: {x: -1.8399999, y: 4.7900043, z: 6.710014}
+    NormalMetres: {x: -1, y: 0, z: 0}
+    LensMetres: {x: -1.8799999, y: 4.7900043, z: 6.710014}
+  - HullId: hullmesh.purse_seiner_iso
+    Row: 1
+    Mount: 2
+    SurfaceMetres: {x: 1.8399999, y: 4.7900043, z: 6.710014}
+    NormalMetres: {x: 1, y: 0, z: 0}
+    LensMetres: {x: 1.8799999, y: 4.7900043, z: 6.710014}
+  - HullId: hullmesh.scallop_dragger_iso
+    Row: 0
+    Mount: 2
+    SurfaceMetres: {x: -1.8400002, y: 4.7900043, z: 6.3600135}
+    NormalMetres: {x: -1, y: 0, z: 0}
+    LensMetres: {x: -1.8800001, y: 4.7900043, z: 6.3600135}
+  - HullId: hullmesh.scallop_dragger_iso
+    Row: 1
+    Mount: 2
+    SurfaceMetres: {x: 1.8400002, y: 4.7900043, z: 6.3600135}
+    NormalMetres: {x: 1, y: 0, z: 0}
+    LensMetres: {x: 1.8800001, y: 4.7900043, z: 6.3600135}
+  - HullId: hullmesh.side_dragger_iso
+    Row: 0
+    Mount: 2
+    SurfaceMetres: {x: -1.73, y: -6.4099965, z: 6.3100142}
+    NormalMetres: {x: -1, y: 0, z: 0}
+    LensMetres: {x: -1.77, y: -6.4099965, z: 6.3100142}
+  - HullId: hullmesh.side_dragger_iso
+    Row: 1
+    Mount: 2
+    SurfaceMetres: {x: 1.73, y: -6.4099965, z: 6.3100142}
+    NormalMetres: {x: 1, y: 0, z: 0}
+    LensMetres: {x: 1.77, y: -6.4099965, z: 6.3100142}
+  - HullId: hullmesh.sloop88_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -1.991756, y: 9.72, z: 3.689991}
+    NormalMetres: {x: -0.9186348, y: 0.22668943, z: -0.32360783}
+    LensMetres: {x: -2.0285013, y: 9.729068, z: 3.6770468}
+  - HullId: hullmesh.sloop88_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 1.9919598, y: 9.72, z: 3.689991}
+    NormalMetres: {x: 0.9184169, y: 0.22767517, z: -0.32353422}
+    LensMetres: {x: 2.0286965, y: 9.729107, z: 3.6770496}
+  - HullId: hullmesh.sloop_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.8807262, y: 3.384, z: 1.8472006}
+    NormalMetres: {x: -0.910379, y: 0.28885648, z: -0.29626355}
+    LensMetres: {x: -0.9171414, y: 3.3955543, z: 1.83535}
+  - HullId: hullmesh.sloop_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.8807262, y: 3.384, z: 1.8472006}
+    NormalMetres: {x: 0.910379, y: 0.28885648, z: -0.29626355}
+    LensMetres: {x: 0.9171414, y: 3.3955543, z: 1.83535}
+  - HullId: hullmesh.sport_fisher_convertible_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -2.5875518, y: 1.9, z: 2.5420008}
+    NormalMetres: {x: -0.96251845, y: 0.02249778, z: -0.27028158}
+    LensMetres: {x: -2.6260526, y: 1.9008999, z: 2.5311894}
+  - HullId: hullmesh.sport_fisher_convertible_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 2.5901709, y: 1.9, z: 2.5420008}
+    NormalMetres: {x: 0.9710815, y: 0.020758722, z: -0.23784408}
+    LensMetres: {x: 2.629014, y: 1.9008303, z: 2.532487}
+  - HullId: hullmesh.sport_fisher_skybridge_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -2.7163358, y: 8.2, z: 3.7159896}
+    NormalMetres: {x: -0.8199215, y: 0.2632726, z: -0.5083467}
+    LensMetres: {x: -2.7491326, y: 8.21053, z: 3.6956558}
+  - HullId: hullmesh.sport_fisher_skybridge_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 2.7183652, y: 8.2, z: 3.7159896}
+    NormalMetres: {x: 0.8296748, y: 0.26548016, z: -0.49108046}
+    LensMetres: {x: 2.751552, y: 8.210619, z: 3.6963463}
+  - HullId: hullmesh.sport_skiff_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.7728696, y: 1.96, z: 0.74840075}
+    NormalMetres: {x: -0.8415666, y: 0.37244686, z: -0.39121467}
+    LensMetres: {x: -0.80653226, y: 1.9748979, z: 0.73275214}
+  - HullId: hullmesh.sport_skiff_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.7728696, y: 1.96, z: 0.74840075}
+    NormalMetres: {x: 0.8415666, y: 0.37244686, z: -0.39121467}
+    LensMetres: {x: 0.80653226, y: 1.9748979, z: 0.73275214}
+  - HullId: hullmesh.sport_skiff_mk2_iso
+    Row: 0
+    Mount: 0
+    SurfaceMetres: {x: -0.9660293, y: 1.96, z: 1.2420006}
+    NormalMetres: {x: -0.8495158, y: 0.3019006, z: -0.43264195}
+    LensMetres: {x: -1.0000099, y: 1.972076, z: 1.2246948}
+  - HullId: hullmesh.sport_skiff_mk2_iso
+    Row: 1
+    Mount: 0
+    SurfaceMetres: {x: 0.9660293, y: 1.96, z: 1.2420006}
+    NormalMetres: {x: 0.8495158, y: 0.3019006, z: -0.43264195}
+    LensMetres: {x: 1.0000099, y: 1.972076, z: 1.2246948}
+  - HullId: hullmesh.stern_trawler_iso
+    Row: 0
+    Mount: 2
+    SurfaceMetres: {x: -2.53, y: 6.4400167, z: 8.730002}
+    NormalMetres: {x: -1, y: 0, z: 0}
+    LensMetres: {x: -2.57, y: 6.4400167, z: 8.730002}
+  - HullId: hullmesh.stern_trawler_iso
+    Row: 1
+    Mount: 2
+    SurfaceMetres: {x: 2.53, y: 6.4400167, z: 8.730002}
+    NormalMetres: {x: 1, y: 0, z: 0}
+    LensMetres: {x: 2.57, y: 6.4400167, z: 8.730002}
+  - HullId: hullmesh.stern_trawler_mk2_iso
+    Row: 0
+    Mount: 2
+    SurfaceMetres: {x: -2.6982007, y: 6.4400167, z: 8.730002}
+    NormalMetres: {x: -1, y: 0, z: 0}
+    LensMetres: {x: -2.7382007, y: 6.4400167, z: 8.730002}
+  - HullId: hullmesh.stern_trawler_mk2_iso
+    Row: 1
+    Mount: 2
+    SurfaceMetres: {x: 2.6982007, y: 6.4400167, z: 8.730002}
+    NormalMetres: {x: 1, y: 0, z: 0}
+    LensMetres: {x: 2.7382007, y: 6.4400167, z: 8.730002}
+  - HullId: hullmesh.tanker_iso
+    Row: 0
+    Mount: 3
+    SurfaceMetres: {x: -8.5, y: -34.5, z: 21.15}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: -8.5, y: -34.5, z: 21.15}
+  - HullId: hullmesh.tanker_iso
+    Row: 1
+    Mount: 3
+    SurfaceMetres: {x: 8.5, y: -34.5, z: 21.15}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: 8.5, y: -34.5, z: 21.15}
+  - HullId: hullmesh.yacht_tender_iso
+    Row: 0
+    Mount: 2
+    SurfaceMetres: {x: -0.3599999, y: 0.58999866, z: 0.9899994}
+    NormalMetres: {x: -1, y: 0, z: 0}
+    LensMetres: {x: -0.3999999, y: 0.58999866, z: 0.9899994}
+  - HullId: hullmesh.yacht_tender_iso
+    Row: 1
+    Mount: 2
+    SurfaceMetres: {x: 0.3599999, y: 0.58999866, z: 0.9899995}
+    NormalMetres: {x: 1, y: 0, z: 0}
+    LensMetres: {x: 0.3999999, y: 0.58999866, z: 0.9899995}
+  - HullId: hullmesh.zodiac_frc_iso
+    Row: 0
+    Mount: 3
+    SurfaceMetres: {x: -0.34402853, y: 0.856, z: 1.12}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: -0.34402853, y: 0.856, z: 1.12}
+  - HullId: hullmesh.zodiac_frc_iso
+    Row: 1
+    Mount: 3
+    SurfaceMetres: {x: 0.34402853, y: 0.856, z: 1.12}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: 0.34402853, y: 0.856, z: 1.12}
+  - HullId: hullmesh.zodiac_hurricane_iso
+    Row: 0
+    Mount: 3
+    SurfaceMetres: {x: -0.3441818, y: 0.925, z: 1.12}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: -0.3441818, y: 0.925, z: 1.12}
+  - HullId: hullmesh.zodiac_hurricane_iso
+    Row: 1
+    Mount: 3
+    SurfaceMetres: {x: 0.3441818, y: 0.925, z: 1.12}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: 0.3441818, y: 0.925, z: 1.12}
+  WorkLightChoices:
+  - HullId: hullmesh.dory_iso
+    Kind: 1
+    Reason: 'A dory carries no wiring: a lantern on a short post on her forward thwart.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_boat_iso
+    Kind: 0
+    Reason: 'A working lobster boat: traps come over the rail aft of the house.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.cape_islander_iso
+    Kind: 0
+    Reason: 'She hauls and bands over her open after deck: a flood under her roof''s
+      after edge.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_inshore_hardtop_fundy_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_inshore_hardtop_newfoundland_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_inshore_hardtop_northumberland_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_offshore_hardtop_fundy_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+    ReachMetres: 4.6
+    StationShare: 0
+  - HullId: hullmesh.lobster_offshore_hardtop_newfoundland_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+    ReachMetres: 4.6
+    StationShare: 0
+  - HullId: hullmesh.lobster_offshore_hardtop_northumberland_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+    ReachMetres: 4.6
+    StationShare: 0
+  - HullId: hullmesh.lobster_standard_hardtop_fundy_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_standard_hardtop_newfoundland_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_standard_hardtop_northumberland_iso
+    Kind: 0
+    Reason: 'Hardtop lobster boat: the flood hangs under the roof''s after edge over
+      the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.purse_seiner_iso
+    Kind: 0
+    Reason: Sets and pumps her net over the after deck at night.
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.scallop_dragger_iso
+    Kind: 0
+    Reason: Shucks on deck through the night.
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_inshore_open_fundy_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_inshore_open_newfoundland_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_inshore_open_northumberland_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_offshore_open_fundy_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_offshore_open_newfoundland_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_offshore_open_northumberland_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_standard_open_fundy_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_standard_open_newfoundland_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.lobster_standard_open_northumberland_iso
+    Kind: 2
+    Reason: 'Open lobster boat: no roof to hang a deck light under, so the flood
+      stands on a pole aft of her helm over the trap deck.'
+    ReachMetres: 0
+    StationShare: 0
+  - HullId: hullmesh.canoe_iso
+    Kind: 1
+    Reason: 'A canoe carries no wiring: a lantern on a short post on her forward
+      seat.'
+    ReachMetres: 0
+    StationShare: 0
+  WorkLights:
+  - HullId: hullmesh.canoe_iso
+    Kind: 1
+    MountMetres: {x: 0, y: 1.0499998, z: 0.24999988}
+    LensMetres: {x: 0, y: 1.0499998, z: 0.4299999}
+  - HullId: hullmesh.cape_islander_iso
+    Kind: 0
+    MountMetres: {x: 0, y: 0.28500083, z: 3.015}
+    LensMetres: {x: 0, y: 0.28500083, z: 2.959}
+  - HullId: hullmesh.dory_iso
+    Kind: 1
+    MountMetres: {x: 0, y: 1.356, z: 0.38599992}
+    LensMetres: {x: 0, y: 1.356, z: 0.5659999}
+  - HullId: hullmesh.lobster_boat_iso
+    Kind: 0
+    MountMetres: {x: 0, y: -1.4999977, z: 2.865}
+    LensMetres: {x: 0, y: -1.4999977, z: 2.809}
+  - HullId: hullmesh.lobster_inshore_hardtop_fundy_iso
+    Kind: 0
+    MountMetres: {x: 0, y: 0.34000117, z: 2.859144}
+    LensMetres: {x: 0, y: 0.34000117, z: 2.803144}
+  - HullId: hullmesh.lobster_inshore_hardtop_newfoundland_iso
+    Kind: 0
+    MountMetres: {x: 0, y: -0.23349886, z: 2.7043812}
+    LensMetres: {x: 0, y: -0.23349886, z: 2.6483812}
+  - HullId: hullmesh.lobster_inshore_hardtop_northumberland_iso
+    Kind: 0
+    MountMetres: {x: 0, y: -0.602499, z: 2.790152}
+    LensMetres: {x: 0, y: -0.602499, z: 2.734152}
+  - HullId: hullmesh.lobster_inshore_open_fundy_iso
+    Kind: 2
+    MountMetres: {x: 0.8799996, y: 0.8799999, z: 0.43999958}
+    LensMetres: {x: 0.8799996, y: 0.8799999, z: 2.7399995}
+  - HullId: hullmesh.lobster_inshore_open_newfoundland_iso
+    Kind: 2
+    MountMetres: {x: 1.0999994, y: 0.4199999, z: 0.44000006}
+    LensMetres: {x: 1.0999994, y: 0.4199999, z: 2.74}
+  - HullId: hullmesh.lobster_inshore_open_northumberland_iso
+    Kind: 2
+    MountMetres: {x: 0.95999956, y: 0.05999991, z: 0.4460001}
+    LensMetres: {x: 0.95999956, y: 0.05999991, z: 2.746}
+  - HullId: hullmesh.lobster_offshore_hardtop_fundy_iso
+    Kind: 0
+    MountMetres: {x: 0, y: 0.55000275, z: 3.58268}
+    LensMetres: {x: 0, y: 0.55000275, z: 3.52668}
+  - HullId: hullmesh.lobster_offshore_hardtop_newfoundland_iso
+    Kind: 0
+    MountMetres: {x: 0, y: -0.4184978, z: 3.7762}
+    LensMetres: {x: 0, y: -0.4184978, z: 3.7202}
+  - HullId: hullmesh.lobster_offshore_hardtop_northumberland_iso
+    Kind: 0
+    MountMetres: {x: 0, y: -1.0574976, z: 3.49644}
+    LensMetres: {x: 0, y: -1.0574976, z: 3.44044}
+  - HullId: hullmesh.lobster_offshore_open_fundy_iso
+    Kind: 2
+    MountMetres: {x: 1.2999992, y: 1.4999998, z: 0.5500002}
+    LensMetres: {x: 1.2999992, y: 1.4999998, z: 2.8500001}
+  - HullId: hullmesh.lobster_offshore_open_newfoundland_iso
+    Kind: 2
+    MountMetres: {x: 1.6399989, y: 0.73999983, z: 0.5500002}
+    LensMetres: {x: 1.6399989, y: 0.73999983, z: 2.8500001}
+  - HullId: hullmesh.lobster_offshore_open_northumberland_iso
+    Kind: 2
+    MountMetres: {x: 1.4399991, y: 0.099999845, z: 0.55599976}
+    LensMetres: {x: 1.4399991, y: 0.099999845, z: 2.8559997}
+  - HullId: hullmesh.lobster_standard_hardtop_fundy_iso
+    Kind: 0
+    MountMetres: {x: 0, y: 0.46500212, z: 3.2538}
+    LensMetres: {x: 0, y: 0.46500212, z: 3.1978}
+  - HullId: hullmesh.lobster_standard_hardtop_newfoundland_iso
+    Kind: 0
+    MountMetres: {x: 0, y: -0.34499824, z: 3.1223333}
+    LensMetres: {x: 0, y: -0.34499824, z: 3.0663333}
+  - HullId: hullmesh.lobster_standard_hardtop_northumberland_iso
+    Kind: 0
+    MountMetres: {x: 0, y: -0.8649981, z: 3.1754}
+    LensMetres: {x: 0, y: -0.8649981, z: 3.1194}
+  - HullId: hullmesh.lobster_standard_open_fundy_iso
+    Kind: 2
+    MountMetres: {x: 1.1199994, y: 1.22, z: 0.5000005}
+    LensMetres: {x: 1.1199994, y: 1.22, z: 2.8000004}
+  - HullId: hullmesh.lobster_standard_open_newfoundland_iso
+    Kind: 2
+    MountMetres: {x: 1.4199991, y: 0.6, z: 0.5}
+    LensMetres: {x: 1.4199991, y: 0.6, z: 2.8}
+  - HullId: hullmesh.lobster_standard_open_northumberland_iso
+    Kind: 2
+    MountMetres: {x: 1.2399993, y: 0.08000006, z: 0.50600004}
+    LensMetres: {x: 1.2399993, y: 0.08000006, z: 2.806}
+  - HullId: hullmesh.purse_seiner_iso
+    Kind: 0
+    MountMetres: {x: 0, y: 0.56500286, z: 4.9}
+    LensMetres: {x: 0, y: 0.56500286, z: 4.844}
+  - HullId: hullmesh.scallop_dragger_iso
+    Kind: 0
+    MountMetres: {x: 0, y: 0.56500286, z: 4.55}
+    LensMetres: {x: 0, y: 0.56500286, z: 4.494}
+  DeckLight:
+    Mesh: {fileID: 11400000, guid: a9434d8038c65b94d910f0292e4c27c0, type: 2}
+    BackMetres: 0.056
+    BackHalfSizeMetres: {x: 0.045, y: 0.08}
+  PoleFlood:
+    Mesh: {fileID: 11400000, guid: 2b3eefd5d4ed6fb4f90edaf5ce580a7b, type: 2}
+    FootDepthMetres: 0.12
+    PostHalfWidthMetres: 0.022
+  PoleFloodHeadMetres: 2.3
+  PoleFloodStationShare: 0.6
+  PoleFloodSide: 1
+  PoleFloodCornerInsetMetres: 0.1
+  PostUnit: {fileID: 11400000, guid: b153a84d67bf69544bc50a803a726fac, type: 2}
+  PostEmbedMetres: 0.02
+  MaxBracketMetres: 0.35
+  Drops:
+  - HullId: hullmesh.coast_guard_lifeboat_iso
+    Row: 6
+    BracketMetres: {x: 0, y: -0.109999895, z: 0.00000047683716}
+  - HullId: hullmesh.lobster_boat_iso
+    Row: 5
+    BracketMetres: {x: -0.12, y: 0, z: -0.09500003}
+  MountToleranceMetres: 0.05
+  LightToleranceMetres: 0.02

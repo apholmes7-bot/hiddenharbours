@@ -66,8 +66,19 @@ namespace HiddenHarbours.Audio
                 merged.Id = publicSet.Id;
                 merged.SongGapSeconds = publicSet.SongGapSeconds;
                 merged.OarStrokes = publicSet.OarStrokes;
+                merged.Motoring = publicSet.Motoring;
                 merged.CatchStingGain = publicSet.CatchStingGain;
                 merged.CatchStingMinGapSeconds = publicSet.CatchStingMinGapSeconds;
+                merged.IndoorsAmbienceGain = publicSet.IndoorsAmbienceGain;
+                merged.IndoorsAmbienceBlendSeconds = publicSet.IndoorsAmbienceBlendSeconds;
+                merged.TalkTicks = publicSet.TalkTicks;
+                merged.Footsteps = publicSet.Footsteps;
+                merged.Rain = publicSet.Rain;
+                merged.Hearth = publicSet.Hearth;
+                merged.Outdoor = publicSet.Outdoor;
+                merged.OneShots = publicSet.OneShots;
+                merged.MusicMix = publicSet.MusicMix;
+                merged.GullCalls = publicSet.GullCalls;
                 merged.Songs = SongsOf(publicSet);
                 CopyNonNullSlots(publicSet, merged);
             }
@@ -75,6 +86,10 @@ namespace HiddenHarbours.Audio
 
             var privateSongs = SongsOf(privateSet);
             if (privateSongs.Length > 0) merged.Songs = privateSongs;
+            // The separate gull calls go with the gull recording: a private recording in the slot plays its own
+            // calls, or none (then it plays as excerpts), never the public cuts of the public recording.
+            if (privateSet.Gulls != null || (privateSet.GullCalls != null && privateSet.GullCalls.Length > 0))
+                merged.GullCalls = privateSet.GullCalls ?? new AudioClip[0];
             return merged;
         }
 

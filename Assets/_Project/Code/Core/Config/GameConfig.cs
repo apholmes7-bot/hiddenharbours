@@ -323,6 +323,16 @@ namespace HiddenHarbours.Core
                                  + Mathf.Clamp(StartDayOfSeason, 1, System.Math.Max(1, DaysPerSeason)) - 1;
         [Min(1)] public int DaysPerWeek = 7;
         [Min(1)] public int DaysPerSeason = DefaultDaysPerSeason;
+        [Tooltip("First and last decorated days of Hard Winter, inclusive.")]
+        [Min(1)] public int FestiveStartDay = 10;
+        [Min(1)] public int FestiveEndDay = 18;
+        public TextAsset FestiveLayout;
+        public Texture2D FestiveAtlas;
+        public Material FestiveMaterial;
+
+        public bool IsFestive(Season season, int day) =>
+            season == Season.HardWinter && day >= 1 && day <= DaysPerSeason &&
+            day >= FestiveStartDay && day <= FestiveEndDay;
         [Tooltip("Which weekday is Market Day at Nine Mile Creek (0 = Monday).")]
         public int MarketDayIndex = 4; // Friday
 
@@ -1484,6 +1494,9 @@ namespace HiddenHarbours.Core
                  "every cast sprite is back exactly.")]
         public bool MeshCast = DefaultMeshCast;
 
+        [Tooltip("Deck stance bands in degrees of hull roll and the crew's share of the counter-lean.")]
+        public DeckStanceSettings DeckStances = new DeckStanceSettings();
+
         /// <summary>
         /// Code default for <see cref="MeshCastAshore"/>: <b>OFF</b>. The shipped
         /// <c>GameConfig.asset</c> turns it <b>ON</b>, by the owner's ruling of 2026-09-27
@@ -1535,11 +1548,12 @@ namespace HiddenHarbours.Core
                  "with no leaf detail left in it. 0.55 is the shipped read.")]
         public float FoliageSilhouetteStrength = DefaultFoliageSilhouetteStrength;
 
-        [Header("Foliage snow (tree snow by the calendar, recomputed and never saved)")]
+        [Header("Seasonal snow (recomputed, never saved)")]
         [Tooltip("When the snow comes to the trees and when it leaves, in days of the calendar. The trees " +
                  "wear the cover for the day the clock is on; nothing about it is saved, so a load shows " +
-                 "that day's snow. Ground, roof and shrub snow are later work and are not driven by this yet.")]
+                 "that day's snow. Ground, roofs and decks share this curve.")]
         public FoliageSnowSettings FoliageSnow = FoliageSnowSettings.Default;
+        public SnowfallSettings Snowfall = SnowfallSettings.Default;
 
         [Header("Depth drop (Rod Fishing v2 — the weighted rig's fall + the slack bottom tell)")]
         [Tooltip("The depth-fishing game's tunables (drop a weighted rig, count the fall, feel the floor): " +
@@ -3127,6 +3141,12 @@ namespace HiddenHarbours.Core
         /// runs the rig's own measured geometry at its own baked rate. Sized against that wharf's REAL
         /// numbers — a +3.0 m deck against a 2.2 m tide amplitude — so a dory is stepped onto around high
         /// water and climbed down to for the bottom half of the ebb.</summary>
+        [Tooltip("Seconds to step from the sole onto the washboard, or back down.")]
+        [Min(.01f)] public float WashboardStepSeconds;
+
+        [Tooltip("Seconds to steady on the cap before transferring to the ladder.")]
+        [Min(.01f)] public float WashboardGripSeconds;
+
         public static LadderBoardingSettings Default => new LadderBoardingSettings
         {
             BoardClampMetres = 1.2f,
@@ -3135,6 +3155,8 @@ namespace HiddenHarbours.Core
             StandoffMetres = LadderBoardingMath.RigStandoffMetres,
             ClimbLoopSeconds = LadderBoardingMath.RigLoopSeconds,
             TransitionSeconds = 0.45f,
+            WashboardStepSeconds = 0.9f,
+            WashboardGripSeconds = 0.4f,
         };
     }
 
@@ -3542,6 +3564,12 @@ namespace HiddenHarbours.Core
                  "deck, out to see the water you are crossing.")]
         [Min(0)] public int AboardStopsWider;
 
+        [Tooltip("How many crisp stops CLOSER than the walking default the view frames while a roofed room is " +
+                 "shown (inside the tavern, a shop, a house). 0 = indoors frames like outdoors. The player's own " +
+                 "wheel always wins and is remembered apart for indoors and outdoors; a player who has zoomed by " +
+                 "hand outdoors and never indoors keeps that view through the door.")]
+        [Min(0)] public int IndoorStopsCloser;
+
         /// <summary>
         /// The shipping range: 16.875 m out (one stop wider than the 11.25 m walking default) to 5.625 m in (the
         /// live-haul step, the closest framing already in the game), one input unit per tier,
@@ -3563,6 +3591,7 @@ namespace HiddenHarbours.Core
             StepSeconds = 0.18f,
             AboardStopsCloser = 2,               // two stops in from the hull's ruled framing…
             AboardStopsWider = 2,                // …and two out (owner ruling 2026-08-22)
+            IndoorStopsCloser = 1,               // a room one stop closer: 8.4375 m at 1080p
         };
 
         /// <summary>
@@ -3585,7 +3614,7 @@ namespace HiddenHarbours.Core
         public bool IsUnauthored =>
             DefaultWorldHeightMeters <= 0f && !WheelEnabled && ClosestWorldHeightMeters <= 0f && FarthestWorldHeightMeters <= 0f
             && WheelUnitsPerNotch <= 0f && StepSeconds <= 0f
-            && AboardStopsCloser == 0 && AboardStopsWider == 0;
+            && AboardStopsCloser == 0 && AboardStopsWider == 0 && IndoorStopsCloser == 0;
 
         /// <summary>
         /// These settings with any UNSET value replaced by the shipped default — the read every
@@ -3934,6 +3963,22 @@ namespace HiddenHarbours.Core
                  "is only the open rings round her (they frame her, sorted behind her), never the column and " +
                  "crown of a break that would pile onto her. 0 = the whole splash.")]
         [Min(0)] public int ThrashChurnFirstSplashFrame;
+        [Tooltip("IN THE DEEP FIGHT, THE RINGS. While she is hooked and down, the open rings of the fisher's " +
+                 "splash flipbook (from Thrash Churn First Splash Frame on) spread from where the line enters " +
+                 "the water every this many seconds of the deep fight, counted on the fight's own clock. Rings " +
+                 "spread and fade; nothing circles her. 0 = off.")]
+        [Min(0f)] public float HookedRingPeriodSeconds;
+        [Tooltip("IN THE DEEP FIGHT, THE SHADE. How deep (m) her dark shape is drawn under the point where the " +
+                 "line enters the water: the three-quarter view draws it this depth times cos 40 lower on the " +
+                 "screen, her head under the line. 0 = at the water point.")]
+        [Min(0f)] public float HookedShadeDepthM;
+        [Tooltip("IN THE DEEP FIGHT, THE SHADE. Her shape's width as a share of her length (her length is the " +
+                 "landed fish's, as the hands will hold her).")]
+        [Range(0.05f, 1f)] public float HookedShadeWidthOfLength;
+        [Tooltip("IN THE DEEP FIGHT, THE SHADE. Her length (m) when the catch has no held mesh to measure.")]
+        [Min(0.05f)] public float HookedShadeFallbackLengthM;
+        [Tooltip("IN THE DEEP FIGHT, THE SHADE. Her shape's one flat colour; its alpha lets the sea through.")]
+        public Color HookedShadeColor;
         [Tooltip("AT THE SURFACE, BY THE FISHER. Half the width (m) of the fisher's drawn figure round his feet. " +
                  "A darting fish whose drawn mouth would fall inside his figure (where the line, behind him, " +
                  "cannot be seen) is drawn thrashing at the surface instead, mouth clear of him.")]
@@ -4015,6 +4060,11 @@ namespace HiddenHarbours.Core
             FishUnderwaterTint = new Color(0.45f, 0.66f, 0.72f, 0.55f),
             ThrashChurnPeriodSeconds = 0.9f,
             ThrashChurnFirstSplashFrame = 5,
+            HookedRingPeriodSeconds = 1.1f,
+            HookedShadeDepthM = 0.25f,
+            HookedShadeWidthOfLength = 0.3f,
+            HookedShadeFallbackLengthM = 0.35f,
+            HookedShadeColor = new Color(0.07f, 0.12f, 0.13f, 0.55f),
             FisherFigureHalfWidthM = 0.35f,
             FisherFigureHeightM = 1.7f,
             LandLiftTravelSeconds = 1f,

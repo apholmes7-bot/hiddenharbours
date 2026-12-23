@@ -84,7 +84,9 @@ namespace HiddenHarbours.Tests.EditMode
             ("berth seaward", 230.25f, -0.25f, -4.000000f),
             ("approach cut", 245.25f, 0.25f, -4.000000f),
             ("approach mouth", 254.75f, 0.25f, -4.000000f),
-            ("pocket north of the wharf head", 212.25f, 8.25f, -4.000000f),
+            // The dory's pocket moved with the wharf head to the extension (2026-12-19); its old site went back to
+            // the ground without it (-1.02 m there now).
+            ("pocket north of the wharf head", 234.25f, 8.25f, -4.000000f),
             ("east door", 364.25f, 40.25f, -4.000000f),
             ("west door", -356.25f, 150.25f, -4.000000f),
             ("crossing bar", -200.25f, 0.25f, 0.878981f),
@@ -110,7 +112,8 @@ namespace HiddenHarbours.Tests.EditMode
             ("shore east 49", 179.75f, -30.25f, 1.575769f),
             ("shore west 50", -100.25f, -10.25f, -0.439643f),
             ("shore east 53", 199.75f, -10.25f, -1.927703f),
-            ("shore east 55", 239.75f, -10.25f, -2.858137f),
+            // Dredged with the lane south of the wharf (2026-12-19, "we can change seabed as needed"): was -2.858137 m.
+            ("shore east 55", 239.75f, -10.25f, -4.000000f),
             ("shore west 56", -100.25f, 9.75f, -0.327337f),
             ("shore east 60", 219.75f, 9.75f, -1.195758f),
             ("shore east 61", 239.75f, 9.75f, -1.973846f),
@@ -313,9 +316,32 @@ namespace HiddenHarbours.Tests.EditMode
             var plan = StPetersTerrainPlan.LoadPlan();
             var ask = Ask();
             var entrance = StPetersNavMarks.Entrance;
-            Assert.AreEqual(entrance.Waypoints.Length, ask.Line.Length, "the deep's fairway is the entrance's own waypoints");
+            // The deep holds the fairway the ground was shaped round: the entrance as it ran to the landing's head before
+            // the arrival berth moved onto the wharf extension. Moving the hold with the entrance would release the shelf
+            // over the old route and shoal it by metres, so the hold stays on it, and the moved entrance's own legs are
+            // proved deep on the painted ground below.
+            Vector2[] heldFairway = { new Vector2(340f, 40f), new Vector2(262f, 26f), new Vector2(255f, 0f), new Vector2(211f, -0.26654786f) };
+            Assert.AreEqual(heldFairway.Length, ask.Line.Length, "the deep holds the ground's fairway");
             for (int j = 0; j < ask.Line.Length; j++)
-                Assert.AreEqual(0f, Vector2.Distance(entrance.Waypoints[j], ask.Line[j]), 1e-4f, $"the fairway's point {j} is the entrance's");
+                Assert.AreEqual(0f, Vector2.Distance(heldFairway[j], ask.Line[j]), 1e-4f, $"the held fairway's point {j}");
+            Assert.AreEqual(heldFairway[0], entrance.Waypoints[0], "the entrance starts where the held fairway does");
+            var seabed = UnityEditor.AssetDatabase.LoadAssetAtPath<PaintedHeightMap>(StPetersTerrainPlan.SeabedPath);
+            float floor = StPetersBuilder.TideMean - StPetersBuilder.TideAmplitude
+                          - StPetersBuilder.ArrivalHullDraughtMetres - StPetersBuilder.BerthUnderKeelClearance;
+            float shoalest = float.MinValue; Vector2 shoalAt = default;
+            for (int j = 0; j + 1 < entrance.Waypoints.Length; j++)
+            {
+                Vector2 a = entrance.Waypoints[j], b = entrance.Waypoints[j + 1];
+                int n = Mathf.CeilToInt(Vector2.Distance(a, b) / 0.5f);
+                for (int k = 0; k <= n; k++)
+                {
+                    Vector2 p = Vector2.Lerp(a, b, k / (float)n);
+                    float z = seabed.Field.ElevationAt(p);
+                    if (z > shoalest) { shoalest = z; shoalAt = p; }
+                }
+            }
+            TestContext.WriteLine($"the entrance's shoalest bed {shoalest:0.00} m at {shoalAt}; the arrival hull needs {floor:0.00} m");
+            Assert.That(shoalest, Is.LessThanOrEqualTo(floor + 1e-3f), $"the moved entrance runs in water deep enough at {shoalAt}");
             float keep = entrance.HalfWidthMetres + plan.Keep.EntranceExtra + plan.Keep.EntranceFeather;
             Assert.GreaterOrEqual(ask.DeepHoldHalfWidth, keep, "the deep holds the whole arrival route the plan keeps");
 

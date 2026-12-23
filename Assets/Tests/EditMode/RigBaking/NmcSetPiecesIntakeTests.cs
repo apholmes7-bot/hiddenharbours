@@ -396,7 +396,9 @@ namespace HiddenHarbours.Tests.RigBaking
                     int copies = piece.Key == "officeTrailer" ? 1 : piece.Key == "fishMarket" || piece.Key == "restaurant" ? 3 :
                         h5Copies * (piece.Key == "harbourLight" ? 1 : 3);
                     bool here = Path.GetFullPath(scene) == patched;
-                    Assert.That(Regex.Matches(text, Regex.Escape(piece.Id)).Count, Is.EqualTo(here ? copies : 0), scene + ": " + piece.Id);
+                    // Whole ids only, as for the records below: the main street's structure.nmc_restaurant_bar and
+                    // structure.nmc_restaurant_terrace stand under its root by their own ids, and are not this Def.
+                    Assert.That(Regex.Matches(text, Regex.Escape(piece.Id) + @"(?![A-Za-z0-9_])").Count, Is.EqualTo(here ? copies : 0), scene + ": " + piece.Id);
                     string guid = AssetDatabase.AssetPathToGUID($"Assets/_Project/Data/SetPieces/SetPiece_{piece.Key}.asset");
                     Assert.That(guid, Is.Not.Empty);
                     Assert.That(Regex.Matches(text, guid).Count, Is.EqualTo(here ? (h5Copies > 0 ? h5Copies : copies > 0 ? 1 : 0) : 0), scene + ": " + piece.Key);
@@ -405,7 +407,9 @@ namespace HiddenHarbours.Tests.RigBaking
             foreach (string record in Directory.GetFiles(Abs("Assets/_Project/Data/KeyScenes"), "*.asset"))
             {
                 string text = File.ReadAllText(record);
-                if (!Pieces.Any(p => text.Contains(p.Id))) continue;
+                // Whole ids only: structure.nmc_restaurant is not structure.nmc_restaurant_bar (the town bridge record's
+                // takeover note names the bar, which the main street places).
+                if (!Pieces.Any(p => Regex.IsMatch(text, Regex.Escape(p.Id) + @"(?![A-Za-z0-9_])"))) continue;
                 bool wharf = Path.GetFileName(record) == "KeyScene_nmc_wharf.asset";
                 Assert.That(Regex.IsMatch(text, @"(?m)^  Placed: " + (wharf ? "1" : "0") + @"\r?$"), Is.True, record);
                 Match list = Regex.Match(text, @"(?m)^  PlacementIds:(?: \[\])?(?:\r?\n  - [^\r\n]*)*");

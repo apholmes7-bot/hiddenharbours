@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2199b30c0b4f44339ca6f07f071add82, type: 3}
+  m_Name: HelmPieceRadar
+  m_EditorClassIdentifier:
+  Id: helm_piece.radar
+  Size: {x: 112, y: 144}
+  Body: {fileID: 2800000, guid: e4e447dd983d4ea7b51191d9b2564db0, type: 3}
+  Overlay: {fileID: 2800000, guid: 121a2451dddf4ebca4178226e78cdc75, type: 3}
+  Parts:
+  - Name: sweep
+    Sheet: {fileID: 2800000, guid: 04afe569cab24c77b1f53a09b575311d, type: 3}
+    At: {x: 21, y: 25}
+    Cell: {x: 67, y: 67}
+    Frames: 48
+    Columns: 30
+    LinesPerState: 2
+    StateRows: 2
+    AtEach: []
+  - Name: echo
+    Sheet: {fileID: 2800000, guid: 9cdbe4b94b814d54a5ae7540c2fdd2ee, type: 3}
+    At: {x: 0, y: 0}
+    Cell: {x: 5, y: 5}
+    Frames: 4
+    Columns: 4
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+  - Name: range_knob
+    Sheet: {fileID: 2800000, guid: 58f91466bf1348f7949f48d305a32ee0, type: 3}
+    At: {x: 75, y: 111}
+    Cell: {x: 15, y: 15}
+    Frames: 6
+    Columns: 6
+    LinesPerState: 1
+    StateRows: 2
+    AtEach: []
+  - Name: power_lamp
+    Sheet: {fileID: 2800000, guid: 0dced67938564709b98f98c1095e64db, type: 3}
+    At: {x: 95, y: 19}
+    Cell: {x: 7, y: 7}
+    Frames: 1
+    Columns: 1
+    LinesPerState: 1
+    StateRows: 1
+    AtEach: []

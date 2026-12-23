@@ -128,6 +128,36 @@ namespace HiddenHarbours.Art
                  "halo past the walls.")]
         [Min(0f)] [SerializeField] private float _roomLightPoolMinGain = 1f;
 
+        public enum FigureLook { Now, RoomPools, WarmFill, Stage }
+
+        [Header("People in lit rooms")]
+        public FigureLook RoomFigures = FigureLook.WarmFill;
+        [Tooltip("Extra warm light on figure midtones in linear space. Black ink and white highlights stay put.")]
+        public Vector3 FigureFill = new Vector3(1.6f, 1.22f, 0.85f);
+        [Tooltip("Only this room sprite has a stage. Leave empty for none.")]
+        public string StageSheet;
+        [Tooltip("Pool centre relative to the room pivot (xy), then horizontal and vertical radii in metres.")]
+        public Vector4 StagePool;
+        [Tooltip("Extra light at the centre of the stage, fading to zero at the edge.")]
+        public Vector3 StageLift;
+
+        [Header("The village recedes while a room is shown")]
+        [Tooltip("How far everything outside a shown roofed room steps back while the player is in it: the frame " +
+                 "outside the room's sheet is dimmed and greyed by this share of the two amounts below. 0 = no " +
+                 "recede at all, today's frame (the pass is not even recorded). The room itself and the HUD are " +
+                 "never touched. Flat tones: a multiply and a pull toward grey per pixel, no dither, no blur.")]
+        [Range(0f, 1f)] [SerializeField] private float _roomRecedeStrength = 0.5f;
+
+        [Tooltip("At strength 1, the share of its brightness the village outside the room loses (0.5 = half as bright).")]
+        [Range(0f, 1f)] [SerializeField] private float _roomRecedeDimAtFull = 0.5f;
+
+        [Tooltip("At strength 1, the share of the way the village outside the room is pulled toward its own grey " +
+                 "(0 = colours kept, 1 = grey).")]
+        [Range(0f, 1f)] [SerializeField] private float _roomRecedeGreyAtFull = 0.5f;
+
+        [Tooltip("Seconds the recede takes to come in when a room is shown, and to go when none is. 0 = a cut.")]
+        [Min(0f)] [SerializeField] private float _roomRecedeEaseSeconds = 0.35f;
+
         [Header("Darkness")]
         [Tooltip("THE dial. The fraction of the light at a pixel a lamp's shadow removes, at the caster's " +
                  "feet, at the cone's core: 1 = a fully shadowed pixel keeps none of the lamp's light, 0 = " +
@@ -177,6 +207,22 @@ namespace HiddenHarbours.Art
         [Tooltip("Hard CAP on the length (× height), so a low lamp cannot shoot a silhouette across the " +
                  "whole harbour.")]
         [Min(0f)] [SerializeField] private float _maxLength = 7f;
+
+        [Tooltip("The cap for a lamp INSIDE a room (× the caster's height). Wall sconces hang at about the " +
+                 "height of the people beside them, so the outdoor cap lays a seated figure over into a " +
+                 "thin streak across the walls and booths; indoors the shadow stays short at the feet.")]
+        [Min(0f)] [SerializeField] private float _indoorMaxLength = 0.6f;
+
+        [Tooltip("How much of a caster's height a lamp INSIDE a room lays down on the floor (0..1; capped at " +
+                 "1 − the min shear denominator). 0 = the upright skewed silhouette an outdoor lamp throws, which " +
+                 "stands a figure's shadow up the wall behind it or leans it into a sliver past its head; higher " +
+                 "squashes the same silhouette toward the floor, so a room's shadows lie as short pools round " +
+                 "the feet.")]
+        [Range(0f, 0.95f)] [SerializeField] private float _indoorLayDown = 0.7f;
+
+        [Tooltip("How dark a shadow from a lamp INSIDE a room is, as a share of an outdoor one (0..1). A room's " +
+                 "walls throw the lamplight back into the shade; 1 = as dark as under a lamp post.")]
+        [Range(0f, 1f)] [SerializeField] private float _indoorShadowStrength = 0.6f;
 
         [Tooltip("The lowest a lamp is ever treated as sitting above the ground its casters stand on " +
                  "(metres). A lamp that declares no height, or one declared at ground level, is floored " +
@@ -236,6 +282,14 @@ namespace HiddenHarbours.Art
         public float RoomLightMaskCutoff { get => _roomLightMaskCutoff; set => _roomLightMaskCutoff = Mathf.Clamp(value, 0.01f, 1f); }
         /// <summary>The least gain a lamp's pool keeps over a lit room's light (LightMath.RoomPoolGain).</summary>
         public float RoomLightPoolMinGain { get => _roomLightPoolMinGain; set => _roomLightPoolMinGain = Mathf.Max(0f, value); }
+        /// <summary>How far the village outside a shown room recedes (0 = not at all, today's frame).</summary>
+        public float RoomRecedeStrength { get => _roomRecedeStrength; set => _roomRecedeStrength = Mathf.Clamp01(value); }
+        /// <summary>At strength 1, the share of brightness the village outside the room loses.</summary>
+        public float RoomRecedeDimAtFull { get => _roomRecedeDimAtFull; set => _roomRecedeDimAtFull = Mathf.Clamp01(value); }
+        /// <summary>At strength 1, the share of the way the village outside the room is pulled toward grey.</summary>
+        public float RoomRecedeGreyAtFull { get => _roomRecedeGreyAtFull; set => _roomRecedeGreyAtFull = Mathf.Clamp01(value); }
+        /// <summary>Seconds the recede takes to come and to go (0 = a cut).</summary>
+        public float RoomRecedeEaseSeconds { get => _roomRecedeEaseSeconds; set => _roomRecedeEaseSeconds = Mathf.Max(0f, value); }
 
         public float Strength { get => _strength; set => _strength = Mathf.Clamp01(value); }
         public Color ShadowColor { get => _shadowColor; set => _shadowColor = value; }
@@ -254,6 +308,10 @@ namespace HiddenHarbours.Art
         public float LengthAtNoon { get => _lengthAtNoon; set => _lengthAtNoon = Mathf.Max(0f, value); }
         public float LengthAtHorizon { get => _lengthAtHorizon; set => _lengthAtHorizon = Mathf.Max(0f, value); }
         public float MaxLength { get => _maxLength; set => _maxLength = Mathf.Max(0f, value); }
+        /// <summary>The length cap for a lamp inside a room (× height); see <see cref="LampShadowMath.MaxLengthFor"/>.</summary>
+        public float IndoorMaxLength { get => _indoorMaxLength; set => _indoorMaxLength = Mathf.Max(0f, value); }
+        public float IndoorLayDown { get => _indoorLayDown; set => _indoorLayDown = Mathf.Clamp(value, 0f, 0.95f); }
+        public float IndoorShadowStrength { get => _indoorShadowStrength; set => _indoorShadowStrength = Mathf.Clamp01(value); }
         public float MinLampHeightMeters { get => _minLampHeightMeters; set => _minLampHeightMeters = Mathf.Max(0.05f, value); }
         public float MinShearDenominator { get => _minShearDenominator; set => _minShearDenominator = Mathf.Clamp(value, 0.05f, 1f); }
         public bool PixelSnap { get => _pixelSnap; set => _pixelSnap = value; }

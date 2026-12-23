@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using HiddenHarbours.Core;
@@ -206,15 +207,25 @@ namespace HiddenHarbours.Tests.EditMode
         /// ⭐ She is ACCESSIBLE — the owner's word. Her outline is within boarding reach of the pier's
         /// planks, so you step off the deck straight aboard rather than swimming to your own boat.
         /// </summary>
+        /// <summary>The extension's walking top at the survey's half-metre spacing, with its far corners.</summary>
+        static IEnumerable<Vector2> ExtensionPlankSamples()
+        {
+            Rect r = StPetersWharf.ExtensionFootprint();
+            for (float y = r.yMin; y <= r.yMax; y += .5f)
+            for (float x = r.xMin; x <= r.xMax; x += .5f) yield return new Vector2(x, y);
+            yield return r.max;
+            yield return new Vector2(r.xMax, r.yMin);
+        }
+
         [Test]
         public void SheIsBoardableFromThePlanks()
         {
             HullFootprint her = HerBerth();
-            Rect deck = StPetersWharf.DeckFootprint();
+            Rect deck = StPetersWharf.WholeFootprint();   // she lies off the extension head (2026-12-19)
 
             float best = float.MaxValue;
             Vector2 from = Vector2.zero;
-            foreach (var cell in LandingDockEvidence.PlankSamples())
+            foreach (var cell in LandingDockEvidence.PlankSamples().Concat(ExtensionPlankSamples()))
             {
                 var p = cell;
                 float d = her.DistanceTo(p);
@@ -241,7 +252,7 @@ namespace HiddenHarbours.Tests.EditMode
         public void HerOutlineClearsThePlanks_SoSheIsAMooringYouCanSee()
         {
             HullFootprint her = HerBerth();
-            Rect deck = StPetersWharf.DeckFootprint();
+            Rect deck = StPetersWharf.WholeFootprint();   // the old deck and its extension, one walking top
 
             float best = float.MaxValue;
             const int steps = 120;

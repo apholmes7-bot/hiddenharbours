@@ -78,26 +78,104 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void TheBarKeepsItsOwnShelfTablesAndStools_TheKitsAlternativesAreNotStoodBesideThem()
+        public void TheBackBarReplacesTheShelf_TheBoothsGaveWayToTheStage_ThePubTableAndStoolAreNotStood()
         {
-            string[] alternatives = { "backBar", "pubTable", "pubStool" };
-            Assert.That(Kit.Furniture.Where(p => alternatives.Contains(p.Key)), Is.Empty);
-            Assert.That(StPetersTavern.Furniture.Count(p => p.Name == "back shelf"), Is.EqualTo(1));
+            string[] doubles = { "pubTable", "pubStool" };
+            Assert.That(Kit.Furniture.Where(p => doubles.Contains(p.Key)), Is.Empty);
+            Assert.That(Kit.Furniture.Count(p => p.Key == "backBar"), Is.EqualTo(1));
+            // The two booths stood on the back wall until the stage took it (TavernStage): retired, never stood again.
+            Assert.That(Kit.Furniture.Count(p => p.Key == "booth"), Is.Zero);
+            Assert.That(Kit.RetiredKit, Is.EquivalentTo(new[] { "booth west", "booth east" }));
+            foreach (string name in Kit.RetiredKit)
+                Assert.That(Kit.Furniture.Any(p => p.Name == name), Is.False, name + " is retired");
+            foreach (string name in Kit.Retired)
+                Assert.That(StPetersTavern.Furniture.Any(p => p.Name == name), Is.False, name + " is retired");
+            Assert.That(StPetersTavern.Furniture.Count(p => p.Sheet.Stem == StPetersTavern.BackShelf.Stem), Is.Zero,
+                        "no shelf beside the back bar");
         }
 
         [Test]
-        public void WallPieces_HangOnTheBackWall_AndRankBehindTheRoom()
+        public void ThePrefabHasNoRetiredPiece_AndEachMovedPieceStandsWhereTheListSays()
         {
             var go = Object.Instantiate(Prefab());
             try
             {
-                foreach (Kit.Stood s in Kit.Plan(new Kit.EditorKitAssets(), Lift(go)).Where(s => s.Piece.How == Kit.Mount.Wall))
+                Transform ground = go.transform.Find(BuildingInteriorStander.PropsChildName);
+                Transform upper = go.transform.Find(BuildingInteriorStander.UpperPropsChildName);
+                foreach (var (name, change) in Kit.Tidy(ground, upper, Lift(go), apply: false))
+                    Assert.That(change, Is.EqualTo(Kit.OwnChange.Unchanged), name);
+                foreach (string name in Kit.Retired)
+                    Assert.That(ground.Cast<Transform>().Concat(upper.Cast<Transform>()).Any(t => t.name == name), Is.False, name);
+                foreach (string name in Kit.RetiredKit)
+                    Assert.That(Kit.RetiredKitChildren(ground, name).Concat(Kit.RetiredKitChildren(upper, name)), Is.Empty,
+                                "the kit's " + name + " is still stood");
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        /// <summary>The table seats A and B are the door table's two stools (the west booth's two benches, until the
+        /// stage took its wall), the sitters facing each other across the table.</summary>
+        [Test]
+        public void TheDoorTablesStools_AreTheTwoTableSeats_FacingAcrossIt()
+        {
+            StPetersTavern.Piece table = StPetersTavern.Furniture.Single(p => p.Name == "round table by the door");
+            foreach (string id in new[] { StPetersRoutines.StationTavernTableA, StPetersRoutines.StationTavernTableB })
+            {
+                StPetersTavern.Seat seat = StPetersTavern.Seats.Single(s => s.Id == id);
+                // The station is her feet; the stool under her seat is behind them.
+                Vector2 stool = StPetersTavern.StoolOf(seat) ?? seat.Offset;
+                Assert.That(StPetersTavern.Furniture.Any(p => p.Name.StartsWith("door table stool") &&
+                                                               Vector2.Distance(p.Offset, stool) < 0.01f), Is.True,
+                            id + " is on one of the door table's stools");
+                bool west = seat.Offset.x < table.Offset.x;
+                Assert.That(seat.Heading, Is.EqualTo(west ? 90f : 270f), id + " faces across the table");
+            }
+        }
+
+        [Test]
+        public void WallPieces_HangOnTheBackWall_AndRankBehindTheRoom_OrJustOverWhatTheyStandAbove()
+        {
+            var go = Object.Instantiate(Prefab());
+            try
+            {
+                var plan = Kit.Plan(new Kit.EditorKitAssets(), Lift(go));
+                foreach (Kit.Stood s in plan.Where(s => s.Piece.How == Kit.Mount.Wall))
                 {
                     Assert.That(s.Piece.Offset.y, Is.EqualTo(Kit.BackWallY).Within(1e-4f), s.Piece.Name);
-                    Assert.That(s.Local.y + s.SortPivotYOffset, Is.EqualTo(Kit.BackWallY).Within(1e-4f),
-                                s.Piece.Name + " is ranked at the wall's foot");
                     Assert.That(s.Walls, Is.Empty, s.Piece.Name + " blocks nobody");
+                    if (s.Piece.Over == null)
+                    {
+                        Assert.That(s.Local.y + s.SortPivotYOffset, Is.EqualTo(Kit.BackWallY).Within(1e-4f),
+                                    s.Piece.Name + " is ranked at the wall's foot");
+                        continue;
+                    }
+                    Kit.Stood under = plan.Single(u => u.Piece.Name == s.Piece.Over);
+                    float rank = s.Local.y + s.SortPivotYOffset;
+                    Assert.That(rank, Is.LessThan(under.Local.y + under.SortPivotYOffset), s.Piece.Name + " draws over the " + under.Piece.Name);
+                    Assert.That(rank, Is.EqualTo(under.FootMin.y - Kit.OverRankMetres).Within(1e-4f), s.Piece.Name + " is ranked at its front edge");
                 }
+            }
+            finally { Object.DestroyImmediate(go); }
+        }
+
+        /// <summary>The back bar is ranked at its front edge, so the keeper behind the counter draws over it.</summary>
+        [Test]
+        public void TheBackBarRanksAtItsFront()
+        {
+            var go = Object.Instantiate(Prefab());
+            try
+            {
+                var plan = Kit.Plan(new Kit.EditorKitAssets(), Lift(go));
+                Kit.Stood bar = plan.Single(s => s.Piece.Name == "back bar");
+                Vector2 keeper = StPetersTavern.Posts.Single(s => s.Id == StPetersRoutines.StationTavernKeeper).Offset;
+                Assert.That(bar.Local.y + bar.SortPivotYOffset, Is.EqualTo(bar.FootMin.y).Within(1e-4f));
+                Assert.That(keeper.y, Is.LessThan(bar.FootMin.y), "the keeper stands in front of the back bar");
+                // The Y-sort's order is round(-y x OrdersPerMetre): the chalkboard on the back bar's top must land
+                // on an order of its own between the back bar's and the keeper's.
+                Kit.Stood board = plan.Single(s => s.Piece.Name == "chalkboard");
+                int Order(float y) => Mathf.RoundToInt(-y * HiddenHarbours.Core.SortingBands.OrdersPerMetre);
+                Assert.That(Order(board.Local.y + board.SortPivotYOffset), Is.GreaterThan(Order(bar.FootMin.y)), "the board draws over the back bar");
+                Assert.That(Order(keeper.y), Is.GreaterThan(Order(board.Local.y + board.SortPivotYOffset)), "the keeper draws over the board");
             }
             finally { Object.DestroyImmediate(go); }
         }

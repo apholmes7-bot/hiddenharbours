@@ -156,6 +156,11 @@ Shader "HiddenHarbours/SpriteShadow"
         // The caster's own CELL on its sheet in uv (xMin, yMin, xMax, yMax): the self lookup only counts a
         // texel inside it. The default is the whole sheet, the bound the lookup always had.
         [HideInInspector] _ShadowSelfRect ("caster cell uv rect (published per renderer)", Vector) = (0, 0, 1, 1)
+        // THE CAST FLOOR, in the same caster heights as upFrac: rows of the caster's picture BELOW it cast no
+        // silhouette. They receive the wall's shade just like the ground beyond them.
+        // Published per renderer from SunCastFloor (a building's low entry steps drawn below its front wall). The
+        // default is far below any picture, so a caster that names no floor casts exactly as it always did.
+        [HideInInspector] _ShadowCastFloor ("cast floor in caster heights (published per renderer)", Float) = -1000000
         // THE ARM. 0 = a dark sprite sorted under the caster (the shipped look); 1 = a multiply composited
         // over the assembled frame in the SunShade band, which is what darkens a RECEIVER. See the header.
         [HideInInspector] _ScreenShade ("Screen-space shade arm (0 = under the caster, 1 = over the frame)", Float) = 0
@@ -177,6 +182,12 @@ Shader "HiddenHarbours/SpriteShadow"
         // A caster on LAND whose shade runs out over open water: (cut fraction in caster heights, water
         // alpha, breakup, on). Only the pixels the published seabed puts under the sea are touched.
         [HideInInspector] _HHWaterEdge ("Water edge for a land caster (cut, alpha, breakup, on)", Vector) = (0, 0, 0, 0)
+        // A caster standing ON A HULL whose own parts may stand in front of it (DeckOccludedSprite): the
+        // occupant's id range, copied by SpriteShadow from the caster's own block. Where the hull's resolved
+        // picture puts one of those parts at this pixel (her wheelhouse roof, in front of a skipper standing
+        // inside), the caster is hidden there, and so is his shade. 0 = not aboard, nothing is tested.
+        [HideInInspector] _HHDeckOccluderId ("Deck occluder low id over 255 (published per renderer)", Float) = 0
+        [HideInInspector] _HHDeckOccluderIdTop ("Deck occluder high id over 255 (published per renderer)", Float) = 0
     }
 
     SubShader
@@ -254,6 +265,7 @@ Shader "HiddenHarbours/SpriteShadow"
                 float  _GroundContact;
                 float4 _ShadowUVPerUnit;
                 float4 _ShadowSelfRect;
+                float  _ShadowCastFloor;
                 float  _ScreenShade;
                 float  _HHWaterBreak;
                 float4 _HHWaterGrid;
@@ -263,7 +275,14 @@ Shader "HiddenHarbours/SpriteShadow"
                 float4 _FootUV;
                 float4 _FootShape;
                 float4 _FootTex_ST;
+                float  _HHDeckOccluderId;
+                float  _HHDeckOccluderIdTop;
             CBUFFER_END
+            float _FoliageSnow;
+
+            // GLOBAL, bound by IsoFacetHullFeature after the keyline resolve (a 1x1 clear fallback before it
+            // has ever run): every mesh hull's pixels, alpha = her id over 255. Read only by a deck caster.
+            Texture2D<float4> _HHHullScreenTex;
 
             // The sea level and the seabed the water is drawing (WaterSurface / SeabedGlobals): globals, the
             // same height map the C# side's ShadowOnWater.IsOverWater reads, so the two cannot disagree.
@@ -357,6 +376,19 @@ Shader "HiddenHarbours/SpriteShadow"
 
             half4 frag(Varyings IN) : SV_Target
             {
+                // A CASTER ABOARD IS HIDDEN BY HER PARTS IN FRONT OF IT, AND SO IS ITS SHADE: the same id test
+                // DeckOccludedSprite makes for the caster itself, so a skipper inside a wheelhouse throws no
+                // shade over its roof. Uniform per draw; 0 (everything not aboard) skips it.
+                if (_HHDeckOccluderId > 0.0)
+                {
+                    float hullId = _HHHullScreenTex.Load(int3(int2(IN.positionCS.xy), 0)).a * 255.0;
+                    if (hullId > _HHDeckOccluderId * 255.0 - 0.5 &&
+                        hullId < _HHDeckOccluderIdTop * 255.0 + 0.5) discard;
+                    // AND IT FALLS ONLY ON HER: a man on her deck shades her, never the open sea past her
+                    // rail (the 12-17 seventh review: a moored skipper's shade lay on the water above him).
+                    if (hullId < 0.5) discard;
+                }
+
                 half mask;
                 if (_GroundContact > 0.0 && _FootShade > 0.0)
                 {
@@ -389,6 +421,9 @@ Shader "HiddenHarbours/SpriteShadow"
                 }
                 else
                 {
+                    // Below the cast floor the caster's picture throws nothing: a building's low entry steps,
+                    // drawn below its front wall's foot, would otherwise rake like a wall-high slab.
+                    if (IN.upFrac < _ShadowCastFloor) discard;
                     // Sample the caster's sprite — we only use its ALPHA (the silhouette mask); the colour is
                     // the flat _ShadowColor. So a textured caster casts a shadow of its own shape.
                     half srcA = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv).a;
@@ -406,9 +441,13 @@ Shader "HiddenHarbours/SpriteShadow"
                 if (_ScreenShade > 0.0 && _GroundContact <= 0.0)
                 {
                     float2 uvSelf = IN.uv + IN.shearUV;
+                    // Test the receiving texel against the same floor as the projecting texel.
+                    // A low step shares the wall sprite but lies outside its standing silhouette.
+                    float selfUpFrac = uvSelf.y * _ShadowUV.x + _ShadowUV.y;
                     // Bounded by the caster's own CELL: displaced by a gull's altitude the lookup would
                     // otherwise land on a neighbouring frame of the sheet and punch it into this shadow.
-                    if (all(uvSelf >= _ShadowSelfRect.xy) && all(uvSelf <= _ShadowSelfRect.zw) &&
+                    if (selfUpFrac >= _ShadowCastFloor &&
+                        all(uvSelf >= _ShadowSelfRect.xy) && all(uvSelf <= _ShadowSelfRect.zw) &&
                         SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uvSelf).a > 0.5)
                         discard;   // discards the STENCIL write too, so a neighbour's shade may still land here
                 }
@@ -422,6 +461,17 @@ Shader "HiddenHarbours/SpriteShadow"
                     if (IN.upFrac > _HHWaterEdge.x) discard;
                     a *= (half)_HHWaterEdge.y *
                          HHShadowWaterKeep(IN.worldXY, _HHWaterEdge.z, _HHWaterGrid.x, _HHWaterGrid.y, _HHWaterGrid.z);
+                }
+                // Skylight reflected from the snow fills large cast shadows.
+                // Preserve contact pools and feather only the inside of silhouettes.
+                [branch] if (_FoliageSnow > 0 && _GroundContact <= 0.0)
+                {
+                    float2 d = _ShadowUVPerUnit.xy * .16;
+                    half support = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv + d).a
+                                 + SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv - d).a
+                                 + SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv + float2(d.x,-d.y)).a
+                                 + SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv - float2(d.x,-d.y)).a;
+                    a *= lerp(1.0, .014 * support * support, _FoliageSnow);
                 }
                 if (a <= 0.0) discard;   // no contribution -> skip (also the night/overcast = 0-alpha case)
 

@@ -144,6 +144,11 @@ namespace HiddenHarbours.Art
                  "at the foot of the wall, not up at the glass.")]
         [Min(0f)] [SerializeField] private float _spillFootBelowSillPaneHeights = 1f;
 
+        [Tooltip("A lit window is hidden wherever her own mesh stands at least this much nearer the camera than " +
+                 "the glass (the searchlight's drum over the windscreen, a mast). 0 = never hidden (the glass " +
+                 "burns through whatever stands in front of it).")]
+        [Min(0f)] [SerializeField] private float _paneHiddenBehindMetres = 0.4f;
+
         /// <summary>The look of one navigation lamp kind. Range light = masthead; anything that is not
         /// a navigation lamp answers the stern light, the same safe landing the presets always had.</summary>
         public NavLampLook For(HullLampKind kind)
@@ -172,6 +177,7 @@ namespace HiddenHarbours.Art
         public float WallSpillAngularSoftness => Mathf.Clamp01(_wallSpillAngularSoftness);
         public float WallSpillEdgeSoftness => Mathf.Clamp01(_wallSpillEdgeSoftness);
         public float SpillFootBelowSillPaneHeights => Mathf.Max(0f, _spillFootBelowSillPaneHeights);
+        public float PaneHiddenBehindMetres => Mathf.Max(0f, _paneHiddenBehindMetres);
 
         // ---- the one in force ------------------------------------------------------------------
 

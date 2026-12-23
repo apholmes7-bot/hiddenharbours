@@ -179,6 +179,7 @@ namespace HiddenHarbours.Player
                  "under half — the deck rolls 5° and they take about 3°. This is the runtime's stand-in " +
                  "for the rig's own counterLean, which needs a re-bake to draw properly.")]
         [SerializeField, Range(0f, 1f)] private float _footing = 0.6f;
+        public float DeckFooting => Mathf.Clamp01(_footing * _rideStrength);
 
         [Tooltip("How much of the hull's DISPLACED RIDE the character takes — the sea lifting the whole " +
                  "boat bodily, which on any real sea is by far the biggest thing the deck does (the rock " +
@@ -1265,9 +1266,28 @@ namespace HiddenHarbours.Player
             if (dt <= 1e-6f) return;
 
             Vector2 deckVelocity = step / dt;
-            _deckBearingDegrees = DeckRiderFacingMath.DeckBearing(deckVelocity, _deckStepMinSpeed,
-                                                                  _deckBearingDegrees);
+            _deckBearingDegrees = DeckBearingAfterStep(deckVelocity, _deckWalk.HeldDeckDirection,
+                                                       _deckStepMinSpeed, _deckBearingDegrees);
             deckSpeed = deckVelocity.magnitude;
+        }
+
+        /// <summary>
+        /// The deck bearing after one tick: the way she WENT when she really moved, else the way she is
+        /// HOLDING her key, else the bearing she had.
+        ///
+        /// <para>⭐ The middle arm is the ladder fix (recording, 2026-12-13). A dory is about a metre and a
+        /// half across, so a fisher stood up from the oars who holds her key toward a wharf ladder abeam
+        /// is clamped at the side after a step or two and moves nowhere. Read off motion alone, her bearing
+        /// stayed on the stern, where the oars had left it, and the step-ashore press, which is a FACING,
+        /// never saw her look at the ladder. Pushing at a wall turns you to face it; it does here too. Both
+        /// vectors are in the hull frame (x abeam to starboard, y toward the bow).</para>
+        /// </summary>
+        public static float DeckBearingAfterStep(Vector2 deckVelocity, Vector2 heldDeckDirection,
+                                                 float minSpeed, float heldBearing)
+        {
+            if (deckVelocity.sqrMagnitude >= minSpeed * minSpeed || heldDeckDirection.sqrMagnitude <= 1e-8f)
+                return DeckRiderFacingMath.DeckBearing(deckVelocity, minSpeed, heldBearing);
+            return DeckRiderFacingMath.DeckBearing(heldDeckDirection, 0f, heldBearing);
         }
 
         /// <summary>

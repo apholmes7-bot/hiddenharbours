@@ -36,14 +36,25 @@ namespace HiddenHarbours.Tools.RigBaking
         /// Never null; empty for a rig that stands alone. See <see cref="RigPropExtraction.AddOnRigKeys"/>.</summary>
         public readonly string[] AddOnKeys;
 
+        /// <summary>Symbols beyond <c>held</c> and <c>PX</c> the rig must have, widened or reconstructed
+        /// (<see cref="RigMeshSymbols.Reconstructions"/>): a held rig that is not a rig of its own (the tavern props
+        /// carry no cell, camera or light, and borrow rig 12's). Never null.</summary>
+        public readonly string[] ExtraSymbols;
+
+        /// <summary>The material table's builder, called with the state: <c>held.mats</c> unless the family
+        /// names another (the tavern props' tone window, <see cref="RigMeshSymbols.Reconstructions"/>).</summary>
+        public readonly string MaterialsBuilder;
+
         public HeldPropFamily(string family, string catalogKey, string cellPath, string label,
-                              string[] addOnKeys = null)
+                              string[] addOnKeys = null, string[] extraSymbols = null, string materialsBuilder = null)
         {
             Family = family;
             CatalogKey = catalogKey;
             CellPath = cellPath;
             Label = label;
             AddOnKeys = addOnKeys ?? Array.Empty<string>();
+            ExtraSymbols = extraSymbols ?? Array.Empty<string>();
+            MaterialsBuilder = string.IsNullOrEmpty(materialsBuilder) ? HeldPropFleet.HeldSymbol + ".mats" : materialsBuilder;
         }
 
         /// <summary>The rig's own declared prerequisites (<see cref="RigEntry.Prerequisites"/>), installed
@@ -165,7 +176,18 @@ namespace HiddenHarbours.Tools.RigBaking
             new HeldPropFamily(HeldPropMeshDef.ShellfishFamily, "crustacean2", cellPath: "",
                                label: "crustaceans by the back, shellfish by the handful",
                                addOnKeys: new[] { "shellfish2", CatchPass2Baker.CoastRigKey }),
+            // The tavern's hand props (rig 12's tavern clips): the kit's own held contract, every piece in its own
+            // frame with the grip at the origin. The file is props only, so its cell, camera, light and tone window
+            // are rig 12's, read off CharacterIso12 (its prerequisite); see the tavernProps entry of
+            // RigMeshSymbols.Reconstructions.
+            new HeldPropFamily(HeldPropMeshDef.TavernFamily, TavernPropsRigKey, cellPath: "cell",
+                               label: "the tavern's mugs, glasses, cloth, jug, bottle, instruments and cards",
+                               extraSymbols: new[] { "cell", "defaultElev", "KEY", "toneMats" },
+                               materialsBuilder: "toneMats"),
         };
+
+        /// <summary>The tavern props' key in <see cref="RigCatalog"/>.</summary>
+        public const string TavernPropsRigKey = "tavernProps";
 
         /// <summary>
         /// The held states a rig enumerates, in its own order — read by running the rig with
@@ -230,11 +252,11 @@ namespace HiddenHarbours.Tools.RigBaking
             var extraction = new RigPropExtraction
             {
                 FaceBuilderCall = $"{HeldSymbol}.faces('{variant}')",
-                MaterialsCall = $"{HeldSymbol}.mats('{variant}')",
+                MaterialsCall = $"{family.MaterialsBuilder}('{variant}')",
                 CellPath = family.CellPath,
                 // None of the four exports its pixel scale either; `held` and `PX` are both
                 // reconstructions (PX = the rig's own S, as for the skiff motor).
-                ExtraSymbols = new[] { HeldSymbol, "PX" },
+                ExtraSymbols = new[] { HeldSymbol, "PX" }.Concat(family.ExtraSymbols).ToArray(),
                 AddOnRigKeys = family.AddOnKeys,
                 PrerequisiteRigKeys = family.PrerequisiteKeys,
                 // The hull rule: a back-lit face is re-lit only when b <= -1. It IS the rule of the

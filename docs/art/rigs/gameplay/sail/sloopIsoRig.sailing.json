@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/boat-sailing@1",
   "rig": "sloopIsoRig.js",
   "exportSymbol": "SloopIso",
-  "derivedFromRigSha256": "f3ce26cd395077251c64994d91e3ed8d119e7c84dc5b9df68e7123c9d204b498",
+  "derivedFromRigSha256": "c7d6ee6ef91332ae7b355d19812809844c374014a402ad61e8fa899926840e8a",
   "pairs_with": {
     "gameplay_sidecar": "sloopIsoRig.gameplay.json",
     "same_rig_hash": true,

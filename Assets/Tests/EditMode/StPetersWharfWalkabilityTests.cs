@@ -64,8 +64,9 @@ namespace HiddenHarbours.Tests.EditMode
             // cell geometry and the deck height MEASURED off the terrain at the pier root.
             _pierGo = new GameObject("StPetersWharf_Test");
             _pier = _pierGo.AddComponent<StandablePlatform>();
+            // One standable floor over the landing and its extension, as the dock step writes it.
             _pier.Configure(StPetersWharf.SurfaceId,
-                            StPetersWharf.DeckFootprint(),
+                            StPetersWharf.WholeFootprint(),
                             StPetersWharf.DeckElevationFrom(_terrain));
         }
 
@@ -144,9 +145,9 @@ namespace HiddenHarbours.Tests.EditMode
         public void TheRatifiedDisembarkPoint_LandsOnTheDeck_AndIsDryTheMomentYouStepOff()
         {
             Vector2 disembark = StPetersBuilder.DisembarkPos;
-            Assert.IsTrue(StandablePlatform.Contains(StPetersWharf.DeckFootprint(), disembark),
+            Assert.IsTrue(StandablePlatform.Contains(StPetersWharf.WholeFootprint(), disembark),
                 $"the ratified disembark {disembark} must fall inside the deck footprint " +
-                $"{StPetersWharf.DeckFootprint()} — this is the whole reason the pier is this long");
+                $"{StPetersWharf.WholeFootprint()} — the landing and its extension, where the arrival berth is");
 
             var highTide = new FixedTide { Level = SpringHighWater };
             Assert.IsTrue(TidalWalkability.IsWalkable(_terrain, highTide, Deck, 0.0, disembark),

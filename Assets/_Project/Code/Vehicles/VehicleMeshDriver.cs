@@ -43,6 +43,8 @@ namespace HiddenHarbours.Vehicles
         private Transform _visual;
         private VehicleMeshDef _def;
         private VehicleController _controller;
+        internal float TrailerTravelMeters { get; set; }
+        internal Vector3 TrailerProjectionOffset { get; set; }
 
         private VehicleFitment[] _fitments = System.Array.Empty<VehicleFitment>();
         private IHullPropRenderer[] _wheels = System.Array.Empty<IHullPropRenderer>();
@@ -176,36 +178,29 @@ namespace HiddenHarbours.Vehicles
                 ? 0f
                 : f.SlidePath[f.SlidePath.Length - 1].OffsetMeters.magnitude;
 
-        /// <summary>
-        /// The order a machine standing at <paramref name="groundY"/> sorts at among the things people walk
-        /// round: the decor band's own Y-sort (ADR 0032, the rule every <c>YSortSprite</c> follows), taken
-        /// from her root, which is where she stands on the ground, and one rung BEHIND it.
-        ///
-        /// <para><b>Why the rung.</b> A machine that shows her driver stands him on her root, so his own
-        /// Y-sort lands on exactly her order. A tie between a sorting group and a sprite is broken by
-        /// nothing we control, so the machine yields the rung and the rider on her always draws over
-        /// her. A quarter metre is less than any body she has, so nobody beside her notices.</para>
-        /// </summary>
+        /// <summary>Yield one decor rung to a walker at the same ground contact (ADR 0032).
+        /// The rider and cargo take their orders from the resulting body order.</summary>
         public static int OrderAt(float groundY)
         {
             int order = Mathf.RoundToInt(SortingBands.DecorBase - groundY * SortingBands.OrdersPerMetre) - 1;
             return Mathf.Clamp(order, SortingBands.DecorFloor, SortingBands.DecorCeiling);
         }
 
-        /// <summary>
-        /// ⭐ <b>Sort her by where she stands</b>, like everything else a person can walk round.
-        ///
-        /// <para>Her picture is a mesh in a SortingGroup, and nothing ever set that group's order, so every
-        /// machine sat at 0: under the whole decor band. A player (or a villager, or a tuft of grass)
-        /// north of a parked trailer then drew OVER her roof, because every one of them sorts in the
-        /// band and she sorted below it. ADR 0032 calls a fixed order on an upright world object a bug
-        /// by default; this is that bug, closed the way <c>BeachedWreck</c> closed it for a hull on the
-        /// beach. Goes through the Core seam (<see cref="IHullMeshRenderer.SetSorting"/>) because
-        /// Vehicles may not name the Art renderer (rule 4).</para>
-        /// </summary>
         private void PoseSorting()
         {
-            int order = OrderAt(transform.position.y);
+            float groundY = transform.position.y + TrailerProjectionOffset.y;
+            // A shrub under the near half of a truck would win a centre-pivot sort and
+            // appear inside the bed. Project the nearest solid corner at ground level,
+            // using the rig axes (+x right, +y nose) only for rigs authored for this.
+            if (_def.SortAtNearEdge && _def.HasCollider)
+            {
+                Vector3 min = _def.ColliderMinMeters, max = _def.ColliderMaxMeters;
+                float rightY = transform.right.y, noseY = transform.up.y;
+                float nearY = Mathf.Min(rightY * min.x, rightY * max.x)
+                            + Mathf.Min(noseY * min.y, noseY * max.y);
+                groundY += ForkMath.ProjectRigOffset(new Vector2(0f, nearY), 0f, _def.ElevationDeg).y;
+            }
+            int order = OrderAt(groundY);
             if (order == _sortOrder) return;
             _renderer.SetSorting(SortingLayer.NameToID("Default"), order);
             _sortOrder = order;
@@ -220,6 +215,9 @@ namespace HiddenHarbours.Vehicles
         {
             Vector2 up = transform.up;
             Vector2 axle = (Vector2)transform.position + up * _def.RearAxleY;
+            if (_controller == null && TrailerProjectionOffset != Vector3.zero)
+                axle = (Vector2)(transform.position + TrailerProjectionOffset) +
+                    ForkMath.ProjectRigOffset(up * _def.RearAxleY, 0, _def.ElevationDeg);
             float tire = _def.TireWidthMeters > 0f
                 ? _def.TireWidthMeters
                 : GroundPrintSettings.Current.DefaultTireWidthMetres;
@@ -262,13 +260,8 @@ namespace HiddenHarbours.Vehicles
         private void PosePixelGrid()
         {
             float grid = VehicleGridSnapMeters;
-            if (grid <= 0f)
-            {
-                if (_visual.localPosition != Vector3.zero) _visual.localPosition = Vector3.zero;
-                return;
-            }
-
-            Vector3 snapped = PixelGrid.Snap(transform.position, grid);
+            Vector3 origin = transform.position + TrailerProjectionOffset;
+            Vector3 snapped = grid > 0 ? PixelGrid.Snap(origin, grid) : origin;
             if (_visual.position != snapped) _visual.position = snapped;
         }
 
@@ -391,7 +384,7 @@ namespace HiddenHarbours.Vehicles
             }
             else
             {
-                float distance = _controller != null ? _controller.OdometerMeters : 0f;
+                float distance = _controller != null ? _controller.OdometerMeters : TrailerTravelMeters;
                 float revolutions =
                     -VehicleSteeringMath.RollRevolutions(distance, _def.WheelRadiusMeters);
                 rollLeftDegrees = revolutions * 360f;

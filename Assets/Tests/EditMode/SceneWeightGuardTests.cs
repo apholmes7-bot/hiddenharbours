@@ -162,7 +162,12 @@ namespace HiddenHarbours.Tests.EditMode
         public void StPetersPlantField_RetiresTheMeasuredRootsWithoutSavingItsChunks()
         {
             var weight = MeasureFile("Assets/_Project/Scenes/StPeters.unity");
-            const long MeasuredStPetersSceneBytes = 5_522_390;
+            const long MeasuredStPetersSceneBytes = 5_699_804;   // 2026-12-20: the households batch (nine villagers, 23 places,
+            // four junctions, four outfit colourings) together with the wharf extension, the moved berths, the re-dressed
+            // entrance marks and the dory at the new head
+            // 5,654,796 on 2026-12-19: the households alone (+58,478 over main's 5,596,318)
+            // 5,647,367 on 2026-12-19: the wharf extension alone (about +50.8 KB on the banked file)
+            // 5,569,740 on 2026-12-15: Basil's house, two yard props, his home row and junction (+8,841)
             const long SharedSceneHeadroomBytes = 64L * 1024;
             const long MinimumPopulatedSceneBytes = 4_500_000;
             // 5,259,646 after PR 5p's plant retirement; 4,792,419 after K0 retired the 186 atlas deck tiles, 467,309 bytes;
@@ -215,6 +220,12 @@ namespace HiddenHarbours.Tests.EditMode
             // 5,522,390 with the keel-up dory placed in the Whelps cottage yard by the KeelUpDory step on top of the
             // shore growth (her prefab instance, its stripped transform, her root and its transform: 95 lines, 3,514
             // bytes over main's 5,518,876), re-measured from the applied scene file.
+            // 5,530,142 with the landing's two tyre fenders hung at the rub band (two objects of four documents under
+            // the pier's fittings) and its coiled line in its own picture: 6,678 bytes over main's 5,523,464,
+            // re-measured from the applied scene file.
+            // 5,560,899 with the tavern street's nine pieces placed by the TavernStreet step (nine prefab
+            // instances and their stripped transforms, the root and its transform: 24,715 bytes over 5,536,184),
+            // re-measured from the applied scene file.
             // Main's data/water edits move this shared file by tens of bytes per merge. Allow 64 KiB
             // above the measured retirement. The 4.5 MB floor rejects a truncated scene; names prove
             // retirement. It sits about 1,019 KB below the measured weight.

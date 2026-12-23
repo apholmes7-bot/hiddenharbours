@@ -1522,7 +1522,12 @@ namespace HiddenHarbours.App.Editor
                 List<NavRecord> records = RecordsFor(prefab, mark, def, phases.TryGetValue(mark.Id, out float ph) ? ph : -1f);
                 var changed = new List<string>();
 
-                if (byName.TryGetValue(name, out SceneMark hit) && used.Add(hit))
+                // A standing plain mark the plan re-dresses (a re-routed channel turns its marks) is written afresh, dressed
+                // by the placer's own probe, and the old one goes; a mark carrying added components still refuses below.
+                bool redressed = byName.TryGetValue(name, out SceneMark hit) && assets is INavMarkDresser
+                                 && hit.Attached.Count == 0 && !WearsDressing(hit.Pi.Lines.ToList(), records);
+                if (redressed) patch.Note(name, "re-dressed", "the plan turns it; written afresh by the placer's dressing");
+                if (hit != null && !redressed && used.Add(hit))
                 {
                     List<string> had = hit.Pi.Lines.ToList();
                     RequireDressing(name, had, records, "the scene's mark");

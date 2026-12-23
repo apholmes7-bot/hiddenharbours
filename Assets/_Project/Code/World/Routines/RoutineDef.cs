@@ -66,6 +66,20 @@ namespace HiddenHarbours.World
                  "block authored before activities existed.")]
         public NpcActivityDef Doing;
 
+        [Tooltip("Tick this and StartHour is when they ARRIVE (at the door, for an indoor station) rather than " +
+                 "when they set off: they leave early by however long the walk from wherever they are takes, " +
+                 "never before they have got to the block before. LEAVE IT OFF for a block that is 'he sets off " +
+                 "at': that is what every block authored before this existed means. Reach for it where the hour " +
+                 "is an appointment — the tavern at seven — and the walk there is long or varies by day.")]
+        public bool ArriveByStartHour;
+
+        [Tooltip("Arrive-by blocks only: they come through the door this many GAME minutes before the hour, after " +
+                 "their jitter (someone who is always early). For two people who share an appointment and the " +
+                 "same door (the band at half past nine), so the first is in before the second reaches it rather " +
+                 "than both stepping into the doorway at once. 0, the default, is on the hour. Never pulls a block " +
+                 "before the one before it.")]
+        [Min(0f)] public float EarlyMinutes;
+
         /// <summary>True when a conversation may stop this block — the default, because the field
         /// records the EXCEPTION. A routine authored before this existed deserializes to false here and
         /// is therefore interruptible, which is what it always was.</summary>
@@ -162,8 +176,6 @@ namespace HiddenHarbours.World
                  "walking away at their own speed.")]
         [Min(1f)] public float CatchUpSpeedMultiplier = 1.6f;
 
-        /// <summary>Metres per second this person moves while catching up after a conversation — their
-        /// walk, hurried. Not a stored field: one number times another, so the two can never drift.</summary>
         [Header("Other days and other regions (owner ask 2026-11-15)")]
         [Tooltip("Days of the week that differ from the one above, e.g. a weekly errand to Nine Mile " +
                  "Creek. Empty: every day is the day above, exactly as before.")]
@@ -173,6 +185,13 @@ namespace HiddenHarbours.World
                  "any of their days must be joined by one of these (RoutineCrossRegionContentTests).")]
         public RegionCrossingDef[] Crossings = System.Array.Empty<RegionCrossingDef>();
 
+        [Tooltip("The off-stage passages this person uses when a block names another region and no crossing " +
+                 "above joins the two: they travel out of sight for the passage's minutes and step ashore at its " +
+                 "landing (RegionPassageDef). A crossing, when one joins the regions, is always preferred.")]
+        public RegionPassageDef[] Passages = System.Array.Empty<RegionPassageDef>();
+
+        /// <summary>Metres per second this person moves while catching up after a conversation — their
+        /// walk, hurried. Not a stored field: one number times another, so the two can never drift.</summary>
         public float CatchUpSpeedMetresPerSecond =>
             WalkSpeedMetresPerSecond * Mathf.Max(1f, CatchUpSpeedMultiplier);
 

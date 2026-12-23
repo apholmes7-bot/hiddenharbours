@@ -42,7 +42,9 @@ namespace HiddenHarbours.World
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-1)]   // LateUpdate: after every Update (his routine's heading), before the sprite's (0)
     public sealed class NpcFigureStand : MonoBehaviour, ICharacterFigureWorkStand, ICharacterFigureBeatStand,
-                                         IAnglerStand, IAnglerApproach, IAnglerShowCatch
+                                         ICharacterFigureLiftStand, ICharacterFigureStepStand,
+                                         ICharacterFigureClipPropStand, IAnglerStand,
+                                         IAnglerApproach, IAnglerShowCatch, IFigureShelter
     {
         private IsoCharacterSprite _character;
         private string _key;
@@ -110,7 +112,8 @@ namespace HiddenHarbours.World
             scrub01 = float.NaN;
             heldProp = null;
             AnglerStatus status = Sample();
-            if (status == AnglerStatus.None) return false;
+            if (status == AnglerStatus.None)
+                return TryStationClip(out stateKey, out scrub01, out heldProp);
             heldProp = _angling.Rod;
             if (status == AnglerStatus.InSession && !string.IsNullOrEmpty(_beat.StateKey))
             {
@@ -164,6 +167,17 @@ namespace HiddenHarbours.World
         /// <inheritdoc/>
         public IsoCharacterSprite FigureCharacter => _character;
 
+        public bool Indoors
+        {
+            get
+            {
+                EnsureRoutine();
+                return _routine != null && _routine.IsLiving
+                    ? _routine.DrawnShelter != RoutineShelter.Outdoors
+                    : ShownRoofedRooms.AnyCovers(transform.position);
+            }
+        }
+
         /// <inheritdoc/>
         /// <remarks>Always null: she stands on the ground.</remarks>
         public Transform FigureHull => null;
@@ -209,12 +223,120 @@ namespace HiddenHarbours.World
             if (service != null) _anglerAttached = service.Attach(gameObject, this) != null;
         }
 
-        /// <summary>The show-catch turn: while the beat has him turned at all, his facing is the timeline's.</summary>
+        /// <summary>The show-catch turn: while the beat has him turned at all, his facing is the timeline's. Standing
+        /// about at a station whose activity turns her (<see cref="NpcStandingActivityDef.TurnDegrees"/>), her facing
+        /// is the station's turned by it while she is free.</summary>
         private void LateUpdate()
         {
-            if (!_anglerAttached || _character == null) return;
-            if (Sample() == AnglerStatus.InSession && _beat.ShowCatchTurn01 > 0f)
+            _danceActive = false;
+            if (_character == null) return;
+            if (_anglerAttached && Sample() == AnglerStatus.InSession && _beat.ShowCatchTurn01 > 0f)
+            {
                 _character.HoldHeading(Mathf.Repeat(_beat.FacingDegrees, 360f));
+                return;
+            }
+            if (!TryAtStation(out NpcActivityDef doing, out float stationHeading, out bool free) || !free) return;
+            if (doing is NpcStandingActivityDef standing && standing.TurnDegrees > 0f)
+                _character.HoldHeading(standing.FacingDegrees(stationHeading, _keyHash));
+            else if (doing is NpcDanceActivityDef dancer)
+                Dance(dancer);
+            else if (doing is NpcBeatLoopActivityDef part)
+                _character.HoldHeading(Mathf.Repeat(part.FacingDegrees, 360f)); // the band and the floor face the room
+        }
+
+        private Vector2 _danceStep;
+        private bool _danceActive;
+
+        private void Dance(NpcDanceActivityDef dancer)
+        {
+            float facing = _routine.Pose.HeadingDegrees;
+            _character.HoldHeading(facing);
+            var band = dancer.Band;
+            var clock = GameServices.Clock;
+            if (!band || !band.Circuit.IsSet || clock == null || !band.PlaysAt(clock.HourOfDay)) return;
+            var c = band.Circuit;
+            float sph = GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay;
+            double lap = DanceCircuitMath.LapSeconds(c, band, sph);
+            if (!(lap > 0)) return;
+            double since = RoutineSchedule.ElapsedHours(clock.HourOfDay, band.PlaysFromHour) * (double)sph;
+            NpcChoreographyActivityDef.Window(_routine.Today, _routine.Pose.BlockIndex, clock.HourOfDay, sph,
+                out double arrived, out double window);
+            float ease = DanceCircuitMath.Ease(since, c.EaseSeconds)
+                * DanceCircuitMath.Ease(DanceCircuitMath.EveningSeconds(band, sph) - since, c.EaseSeconds)
+                * DanceCircuitMath.Ease(arrived, c.EaseSeconds) * DanceCircuitMath.Ease(window - arrived, c.EaseSeconds);
+            if (!(ease > 0)) return;
+            double phase = dancer.LoopPhase(MusicClocks.Current, clock.FlowSeconds);
+            DanceCircuitMath.Phrase(c, dancer.LapStart01 + since / lap, lap, band.LoopSeconds,
+                phase, dancer.Role, out var step, out float heading);
+            _danceStep = step * ease;
+            _danceActive = true;
+            _character.HoldHeading(Mathf.Repeat(Mathf.LerpAngle(facing, heading, ease), 360f));
+        }
+
+        /// <inheritdoc/>
+        public Vector2 FigureStepMetres
+        {
+            get
+            {
+                if (!TryAtStation(out NpcActivityDef doing, out float heading, out bool free)) return Vector2.zero;
+                if (doing is NpcBarKeeperActivityDef keeper)
+                    return SeatSorting.Ahead(heading) * keeper.CounterStepMetres;
+                if (!free) return Vector2.zero;
+                if (doing is NpcDanceActivityDef && _danceActive) return _danceStep;
+                if (doing is NpcStandingActivityDef standing)
+                    return standing.CounterStep(heading);
+                // A band spot names the stool. Table stations already name the feet.
+                if (doing is NpcBeatLoopActivityDef part && part.Seated && TryBeatLoop(out _, out _))
+                    return part.FootOffset;
+                return Vector2.zero;
+            }
+        }
+
+        /// <inheritdoc/>
+        /// <remarks>At her station: a seat's table (<see cref="NpcSeatedActivityDef.Surface"/>) or the keeper's counter
+        /// (<see cref="NpcBarKeeperActivityDef.Surface"/>); false anywhere else, and on her way.</remarks>
+        public bool TryGetClipPropSurface(out ClipPropSurface surface)
+        {
+            surface = default;
+            if (!TryAtStation(out NpcActivityDef doing, out _, out _)) return false;
+            switch (doing)
+            {
+                case NpcSeatedActivityDef seated when !_routine.IsAway && TrySeated(out _):
+                    var skin = _character.Visual.Skin;
+                    if (SeatStepNow(seated, skin, out _, out _) != TavernClipSchedule.SeatStep.Seated) return false;
+                    surface = seated.Surface;
+                    return true;
+                case NpcStandingActivityDef customer when !_routine.IsAway &&
+                    _routine.HoldPhase == ConversationHoldPhase.Idle && !string.IsNullOrEmpty(customer.DrinkRestState):
+                    surface = customer.Surface;
+                    return true;
+                case NpcBarKeeperActivityDef keeper: surface = keeper.Surface; return true;
+                default: return false;
+            }
+        }
+
+        /// <summary>The activity of the block she is at, once she has got there and is in sight: the block's walk is
+        /// over and she is not on her way anywhere. Her station's heading, and whether she is free (not away, not
+        /// talking). Read off her routine's pose; allocation-free.</summary>
+        private bool TryAtStation(out NpcActivityDef doing, out float stationHeading, out bool free)
+        {
+            doing = null;
+            stationHeading = 0f;
+            free = false;
+            EnsureRoutine();
+            if (_routine == null || !_routine.IsLiving) return false;
+            RoutinePlan plan = _routine.Today;
+            if (plan == null) return false;
+            RoutinePose pose = _routine.Pose;
+            if (pose.Walking || pose.Shelter == RoutineShelter.OutOfSight || pose.Shelter == RoutineShelter.InsideOrigin)
+                return false;
+            doing = plan.DoingAt(pose.BlockIndex);
+            if (doing == null) return false;
+            stationHeading = pose.BlockIndex >= 0 && plan.StandHeadingDegrees != null
+                             && pose.BlockIndex < plan.StandHeadingDegrees.Length
+                ? plan.StandHeadingDegrees[pose.BlockIndex] : pose.HeadingDegrees;
+            free = !_routine.IsAway && _routine.HoldPhase == ConversationHoldPhase.Idle;
+            return true;
         }
 
         private void OnDisable()
@@ -230,6 +352,235 @@ namespace HiddenHarbours.World
             if (_routineLooked) return;
             _routineLooked = true;
             TryGetComponent(out _routine);
+        }
+
+        /// <summary>
+        /// The seat this frame's block names (<see cref="NpcSeatedActivityDef"/>), when she is at it: the block's
+        /// walk is over (not walking, in the block's own place), and she is not on her way anywhere. False, and
+        /// she stands, the moment the next block sets her walking. Read off her routine's pose; allocation-free.
+        /// </summary>
+        public bool TrySeated(out NpcSeatedActivityDef seated)
+        {
+            seated = null;
+            EnsureRoutine();
+            if (_routine == null || !_routine.IsLiving) return false;
+            RoutinePlan plan = _routine.Today;
+            if (plan == null) return false;
+            RoutinePose pose = _routine.Pose;
+            if (pose.Walking || pose.Shelter == RoutineShelter.OutOfSight || pose.Shelter == RoutineShelter.InsideOrigin)
+                return false;
+            seated = plan.DoingAt(pose.BlockIndex) as NpcSeatedActivityDef;
+            // Only on a skin with the seated clip itself: anywhere else she stands at the seat.
+            CharacterVisualDef visual = _character != null ? _character.Visual : null;
+            return seated != null && seated.DrawsOn(visual != null ? visual.Skin : null);
+        }
+
+        /// <inheritdoc/>
+        /// <remarks>Her seat's lift while she sits (<see cref="NpcSeatedActivityDef.SeatLiftPx"/>); 0 otherwise.</remarks>
+        public float FigureLiftPx
+        {
+            get
+            {
+                if (TrySeated(out NpcSeatedActivityDef seated))
+                {
+                    // Getting in or out of the seat: the lift comes on as she sinks and goes as she rises, so her feet
+                    // are on the ground while she stands and the seated pose lands on the seat.
+                    CharacterVisualDef visual = _character != null ? _character.Visual : null;
+                    switch (SeatStepNow(seated, visual != null ? visual.Skin : null, out _, out float scrub))
+                    {
+                        case TavernClipSchedule.SeatStep.SittingDown: return seated.SeatLiftPx * scrub;
+                        case TavernClipSchedule.SeatStep.StandingUp: return seated.SeatLiftPx * (1f - scrub);
+                        default: return seated.SeatLiftPx;
+                    }
+                }
+                // A seated band part, while she plays it (talking, she stands at her stool).
+                // The balance clip already raises the pelvis. Keep the boots on the floor.
+                if (_danceActive) return 0f;
+                return TryBeatLoop(out NpcBeatLoopActivityDef part, out _) && part.Seated ? part.SeatLiftPx : 0f;
+            }
+        }
+
+        /// <summary>
+        /// The band part or dance spot her block names, when she is at it, free, and her skin draws its clip; and the
+        /// skin. Read off her routine's pose; allocation-free.
+        /// </summary>
+        public bool TryBeatLoop(out NpcBeatLoopActivityDef part, out CharacterSkinDef skin)
+        {
+            part = null;
+            skin = null;
+            if (!TryAtStation(out NpcActivityDef doing, out _, out bool free) || !free) return false;
+            part = doing as NpcBeatLoopActivityDef;
+            CharacterVisualDef visual = _character != null ? _character.Visual : null;
+            skin = visual != null ? visual.Skin : null;
+            return part != null && part.DrawsOn(skin);
+        }
+
+        /// <summary>
+        /// What she does at the station her block names, once she has got there and is not on her way anywhere:
+        /// seated, the seat's turn of clips between held frames of the seated pose; standing, the station's turn of
+        /// clips between plain idles (false: she stands); the keeper, his round behind the bar. While she talks to
+        /// the player a seated villager holds the seated pose and anyone else stands. Pure function of her routine's
+        /// pose, the clock and her key; allocation-free.
+        /// </summary>
+        private bool TryStationClip(out string stateKey, out float scrub01, out HeldPropMeshDef heldProp)
+        {
+            stateKey = null;
+            scrub01 = float.NaN;
+            heldProp = null;
+            EnsureRoutine();
+            if (_routine == null || !_routine.IsLiving) return false;
+            RoutinePlan plan = _routine.Today;
+            if (plan == null) return false;
+            RoutinePose pose = _routine.Pose;
+            if (pose.Walking)
+                return CarryWalkNow(plan, pose, out stateKey);
+            if (pose.Shelter == RoutineShelter.OutOfSight || pose.Shelter == RoutineShelter.InsideOrigin)
+                return false;
+            CharacterVisualDef visual = _character != null ? _character.Visual : null;
+            CharacterSkinDef skin = visual != null ? visual.Skin : null;
+            if (skin == null) return false;
+            NpcActivityDef doing = plan.DoingAt(pose.BlockIndex);
+            bool free = !_routine.IsAway && _routine.HoldPhase == ConversationHoldPhase.Idle;
+            if (doing is NpcChoreographyActivityDef acted)
+                return free && ChoreographyClipNow(acted, plan, pose, out stateKey, out scrub01, out heldProp);
+            IGameClock clock = GameServices.Clock;
+            double flow = clock != null ? clock.FlowSeconds : double.NaN;
+            var lengths = new TavernClipSchedule.SkinClipLengths(skin);
+
+            float hour = clock != null ? clock.HourOfDay : float.NaN;
+            switch (doing)
+            {
+                case NpcSeatedActivityDef seated when seated.DrawsOn(skin):
+                    // Into the seat as she arrives, out of it before she leaves (where her skin draws the clips).
+                    if (free && SeatStepNow(seated, skin, out stateKey, out scrub01) != TavernClipSchedule.SeatStep.Seated)
+                        return true;
+                    if (free && seated.Rotation != null
+                        && TryRotation(seated.Rotation, flow, hour, in lengths, out stateKey, out scrub01, out heldProp))
+                        return true;
+                    stateKey = seated.PoseState;
+                    scrub01 = seated.PoseScrub01;
+                    heldProp = null;
+                    return true;
+                case NpcStandingActivityDef standing:
+                    return free && standing.Rotation != null
+                           && TryRotation(standing.Rotation, flow, hour, in lengths, out stateKey, out scrub01, out heldProp);
+                case NpcBarKeeperActivityDef keeper:
+                    return free && TavernClipSchedule.TryKeeperStep(keeper.Tasks, keeper.RestSeconds, flow, _keyHash,
+                                                                    in lengths, out stateKey, out scrub01);
+                case NpcBeatLoopActivityDef part:
+                    // The band and the floor: the frame is the music's, the same for every player and dancer.
+                    double phase = part.LoopPhase(MusicClocks.Current, flow);
+                    if (part is NpcDanceActivityDef dancer && part.Band)
+                        phase = DanceCircuitMath.GesturePhase(part.Band.Circuit, dancer.Role, phase, part.Band.BeatsPerLoop);
+                    return free && part.TryPoseAt(skin, phase, out stateKey, out scrub01);
+                case NpcStoreBoardActivityDef board:
+                    // At her store's board: one reach, timed off her arrival, the board turning on its frame
+                    // (StoreFront reads the same numbers). Before and after it she stands.
+                    return free && BoardReachNow(board, plan, pose, in lengths, out stateKey, out scrub01);
+                default:
+                    return false;
+            }
+        }
+
+        /// <summary>The clip of the step of acted work she is at now (<see cref="NpcChoreographyActivityDef"/>): none (she
+        /// stands or walks plainly) where the step names none. Pure function of the plan and the clock; allocation-free.</summary>
+        private static bool ChoreographyClipNow(NpcChoreographyActivityDef acted, RoutinePlan plan, in RoutinePose pose,
+                                                out string stateKey, out float scrub01, out HeldPropMeshDef heldProp)
+        {
+            stateKey = null;
+            scrub01 = float.NaN;
+            heldProp = null;
+            IGameClock clock = GameServices.Clock;
+            if (clock == null) return false;
+            float secondsPerGameHour = GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay;
+            NpcChoreographyActivityDef.Window(plan, pose.BlockIndex, clock.HourOfDay, secondsPerGameHour,
+                                              out double since, out double window);
+            if (!acted.TrySampleAt(since, window, plan.WalkSpeedMetresPerSecond, clock.FlowSeconds,
+                                   out NpcChoreographyActivityDef.Sample sample) || sample.State == null)
+                return false;
+            stateKey = sample.State;
+            scrub01 = sample.Scrub01;
+            heldProp = sample.HeldProp;
+            return true;
+        }
+
+        /// <summary>On her routine's walk to a block of acted work that she arrives at carrying its piece (Junior's
+        /// bucket), or away from one she leaves carrying it: that work's carry walk. False otherwise.</summary>
+        private static bool CarryWalkNow(RoutinePlan plan, in RoutinePose pose, out string stateKey)
+        {
+            stateKey = null;
+            if (pose.Shelter != RoutineShelter.Outdoors) return false;
+            if (NpcChoreographyProps.CarriedOnLeg(plan, pose.BlockIndex, out NpcChoreographyActivityDef acted, out _))
+                stateKey = string.IsNullOrEmpty(acted.CarryWalkState) ? null : acted.CarryWalkState;
+            return stateKey != null;
+        }
+
+        /// <summary>Whether she is reaching for her store's board now, and how far through the reach: real seconds since
+        /// she reached the board (her routine's window at the station), only while the pose is that block's and her skin
+        /// draws the reach. Pure function of the plan and the clock; allocation-free.</summary>
+        private static bool BoardReachNow(NpcStoreBoardActivityDef board, RoutinePlan plan, in RoutinePose pose,
+                                          in TavernClipSchedule.SkinClipLengths lengths, out string stateKey,
+                                          out float scrub01)
+        {
+            stateKey = null;
+            scrub01 = float.NaN;
+            IGameClock clock = GameServices.Clock;
+            if (clock == null || !lengths.TryClip(board.ReachState, out _, out _)) return false;
+            float secondsPerGameHour = GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay;
+            plan.StationWindowAt(clock.HourOfDay, secondsPerGameHour, out int block, out float since, out _);
+            if (block != pose.BlockIndex || !board.TryReachAt(since * (double)secondsPerGameHour, out scrub01)) return false;
+            stateKey = board.ReachState;
+            return true;
+        }
+
+        /// <summary>A station's turn of clips now: while its band plays (<see cref="NpcClipRotation.BandPlaysAt"/>) the
+        /// beat-locked choices are in the draw, on the band's phase from the venue's music clock (the figure clock while
+        /// none is heard), the same seam the players read. Pure function of the clocks and her key; allocation-free.</summary>
+        private bool TryRotation(NpcClipRotation rotation, double flow, float hour,
+                                 in TavernClipSchedule.SkinClipLengths lengths, out string stateKey, out float scrub01,
+                                 out HeldPropMeshDef heldProp)
+        {
+            bool band = rotation.BandPlaysAt(hour);
+            double phase = band ? rotation.Band.LoopPhase(MusicClocks.Current, flow) : 0d;
+            return rotation.TryAt(flow, _keyHash, in lengths, band, phase, out stateKey, out scrub01, out heldProp);
+        }
+
+        /// <summary>
+        /// Whether she is sitting down into <paramref name="seated"/> or standing up out of it now, and the clip and
+        /// scrub that show it (<see cref="TavernClipSchedule.SeatStepAt"/>): timed off her routine's window at the
+        /// station (when she arrived, when the next block sets her walking), and only while the pose is that block's,
+        /// she has stopped walking, and she is free. A clip her skin does not draw is no step. Pure function of the
+        /// routine's plan and the clock; allocation-free.
+        /// </summary>
+        public TavernClipSchedule.SeatStep SeatStepNow(NpcSeatedActivityDef seated, CharacterSkinDef skin,
+                                                       out string stateKey, out float scrub01)
+        {
+            stateKey = null;
+            scrub01 = float.NaN;
+            EnsureRoutine();
+            IGameClock clock = GameServices.Clock;
+            if (seated == null || skin == null || clock == null || _routine == null || !_routine.IsLiving
+                || _routine.IsAway || _routine.HoldPhase != ConversationHoldPhase.Idle)
+                return TavernClipSchedule.SeatStep.Seated;
+            RoutinePlan plan = _routine.Today;
+            if (plan == null || plan.BlockCount == 0) return TavernClipSchedule.SeatStep.Seated;
+            RoutinePose pose = _routine.Pose;
+            float secondsPerGameHour = GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay;
+            plan.StationWindowAt(clock.HourOfDay, secondsPerGameHour, out int block, out float since, out float until);
+            if (pose.Walking || block != pose.BlockIndex) return TavernClipSchedule.SeatStep.Seated;
+            var lengths = new TavernClipSchedule.SkinClipLengths(skin);
+            float sit = lengths.TryClip(seated.SitDownState, out float sitSeconds, out _) ? sitSeconds : 0f;
+            float stand = lengths.TryClip(seated.StandUpState, out float standSeconds, out _) ? standSeconds : 0f;
+            int next = (block + 1) % plan.BlockCount;
+            bool walkedIn = block < plan.RouteLengthMetres.Length && plan.RouteLengthMetres[block] > 0f;
+            bool walksOff = plan.BlockCount > 1 && next < plan.RouteLengthMetres.Length && plan.RouteLengthMetres[next] > 0f;
+            TavernClipSchedule.SeatStep step = TavernClipSchedule.SeatStepAt(
+                since * (double)secondsPerGameHour, until * (double)secondsPerGameHour, walkedIn, walksOff, sit, stand,
+                out scrub01);
+            stateKey = step == TavernClipSchedule.SeatStep.SittingDown ? seated.SitDownState
+                     : step == TavernClipSchedule.SeatStep.StandingUp ? seated.StandUpState
+                     : null;
+            return step;
         }
 
         /// <summary>This frame's angler answer, worked out once per frame and clock reading.</summary>

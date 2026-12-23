@@ -1030,8 +1030,11 @@ namespace HiddenHarbours.Tests.EditMode
                 "_Project/Code/World/NotebookPresenter.cs",
             })
             {
+                // WallFrame.DeltaSeconds is the unscaled frame, stepped by the capture frame only when a
+                // recording sets one; either way the hit-stop's time scale cannot reach it.
                 string src = Source(file);
-                StringAssert.Contains("unscaledDeltaTime", src, file + " must tick on Time.unscaledDeltaTime");
+                Assert.IsTrue(src.Contains("WallFrame.DeltaSeconds") || src.Contains("unscaledDeltaTime"),
+                              file + " must tick on the wall frame (WallFrame.DeltaSeconds or Time.unscaledDeltaTime)");
             }
         }
 

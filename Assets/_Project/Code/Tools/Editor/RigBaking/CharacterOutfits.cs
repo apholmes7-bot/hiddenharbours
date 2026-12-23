@@ -123,9 +123,10 @@ namespace HiddenHarbours.Tools.RigBaking
             // #14 Rene Chiasson (from the build at run time: apronCol red)
             new Outfit(CharacterRigKit.Rig10, "rene_chiasson", "ReneChiasson", "deckboss", "DeckBoss", "Rene Chiasson",
                        ("garment", "breton"), ("shirt", "cream")),
-            // #15 Paul Landry
-            new Outfit(CharacterRigKit.Rig10, "paul_landry", "PaulLandry", "skipper", "Skipper", "Paul Landry",
-                       ("garment", "workshirt"), ("hat", "flatcap"), ("outfit", "khaki"), ("shirt", "sky"), ("hatCol", "oat")),
+            // #15 Paul Landry (2026-12-19, St Peters families Q7: moved from the elder skipper body to the adult deck
+            // boss body; the deck boss already wears a flat cap, so the cap is no longer a change)
+            new Outfit(CharacterRigKit.Rig10, "paul_landry", "PaulLandry", "deckboss", "DeckBoss", "Paul Landry",
+                       ("garment", "workshirt"), ("outfit", "khaki"), ("shirt", "sky"), ("hatCol", "oat")),
             // #16 Alban Doucet (from the build at run time: apronCol red, hair salt)
             new Outfit(CharacterRigKit.Rig10, "alban_doucet", "AlbanDoucet", "fisher", "Fisher", "Alban Doucet",
                        ("garment", "greatcoat"), ("hat", "watchcap"), ("outfit", "navy"), ("hatCol", "black")),
@@ -168,6 +169,15 @@ namespace HiddenHarbours.Tools.RigBaking
             // #30 Dan Peters (from the build at run time: hair black)
             new Outfit(CharacterRigKit.Rig10, "dan_peters", "DanPeters", "fisher", "Fisher", "Dan Peters",
                        ("garment", "tee"), ("bottom", "cropped"), ("hat", "bucket"), ("outfit", "slate"), ("shirt", "ochre"), ("hatCol", "oat")),
+            // #39 Fernand Comeau (from the build at run time: hair grey)
+            new Outfit(CharacterRigKit.Rig10, "fernand_comeau", "FernandComeau", "fisher", "Fisher", "Fernand Comeau",
+                       ("garment", "cardigan"), ("hat", "flatcap"), ("outfit", "char"), ("shirt", "sky"), ("hatCol", "navy")),
+            // #40 Raymond Poirier
+            new Outfit(CharacterRigKit.Rig10, "raymond_poirier", "RaymondPoirier", "deckboss", "DeckBoss", "Raymond Poirier",
+                       ("garment", "overalls"), ("hat", "ballcap"), ("outfit", "denim"), ("shirt", "red"), ("hatCol", "teal")),
+            // #41 Gisèle Poirier
+            new Outfit(CharacterRigKit.Rig10, "gisele_poirier", "GiselePoirier", "packer", "Packer", "Gisèle Poirier",
+                       ("garment", "cardigan"), ("bottom", "longskirt"), ("outfit", "moss"), ("shirt", "cream"), ("hatCol", "rust")),
         };
 
         /// <summary>
@@ -177,8 +187,35 @@ namespace HiddenHarbours.Tools.RigBaking
         /// copies the clothes, it never restates them), baked by <c>CharacterSkinAssetBaker.BakeRig12VillagersCli</c>
         /// into its own skin beside the rig 10 one, which stays in place. Since 12.4's skin fix (<c>LONE_SKIN</c>: no
         /// rule changes a skin facet's tone) every skin face keeps rig 10's tone, which Junior Poirier's bronze needed.
+        /// Batch 2 (2026-12-11), the same rules: the St Peters people met in the first week who were still on rig 10
+        /// and who stay ashore (Hubert behind the tavern bar, Basil on the wharf, Aunt Ginny, Odile Marchand).
+        /// Batch 3 (2026-12-14): Bernadette Pitre, the Nine Mile Creek keeper who comes over for the tavern music; then
+        /// Marguerite LeBlanc and Lionel Cormier, so the tavern floor has two couples. Each of those two differs in one
+        /// accepted way (Marguerite's head shows one skin face more on rig 12; rig 12 draws the fisher's stubble, which
+        /// Lionel wears, in one flat colour), named in CharacterOutfitsTests.Rig12ColourExceptions. Both are still
+        /// painted over at run time (CastFigureColours: her white apron, his brown hair) from the rig 10 builder contract.
+        /// Batch 4 (2026-12-14): the skippers the player sees at their boats, all passing the colour check with no
+        /// exception: Monique Landry at the St Peters wharf, and at Nine Mile Creek Leo Arsenault, Yvette Doiron, Marie
+        /// Gallant and Ross MacDonald. Every state their rig 10 skins draw is on the rig 12 skin except five; the seated pleasure-boat
+        /// helms and the rowing stroke are not baked from rig 12 and take their fallbacks (PlayerMeshRule), which none of
+        /// their boats asks for. Then Alban Doucet, the St Peters light keeper, with one accepted difference named in
+        /// CharacterOutfitsTests.Rig12ColourExceptions (rig 12 draws the fisher body's stubble, which he wears, in one flat
+        /// colour, as for Lionel); he is painted over at run time (red trim, salt hair).
+        /// Hector Bernard (2026-12-15), the fish buyer at Nine Mile Creek, once the rig 12 host installs the cast's own
+        /// ramps (<see cref="CastRamps"/>: his drab) as the rig 10 host does.
+        /// Raymond Poirier and Wendell Arsenault use the cast palette extension for the original deck boss colours.
+        /// Append-only: a key added here is a villager whose visual names the rig 12 skin.
         /// </summary>
-        public static readonly string[] Rig12VillagerKeys = { "eileen_doiron", "junior_poirier", "rose_macisaac" };
+        public static readonly string[] Rig12VillagerKeys =
+        {
+            "eileen_doiron", "junior_poirier", "rose_macisaac",
+            "hubert", "basil", "aunt_ginny", "odile_marchand",
+            "bernadette_pitre", "marguerite_leblanc", "lionel_cormier",
+            "monique_landry", "leo_arsenault", "yvette_doiron", "marie_gallant", "ross_macdonald",
+            "alban_doucet",
+            "hector_bernard",
+            "raymond_poirier", "wendell_arsenault",
+        };
 
         static Outfit[] _rig12Villagers;
 
@@ -256,7 +293,14 @@ namespace HiddenHarbours.Tools.RigBaking
             if (host == null) throw new ArgumentNullException(nameof(host));
             if (kit == null) throw new ArgumentNullException(nameof(kit));
             string g = kit.GlobalName;
-            if (kit == CharacterRigKit.Rig10) InstallCastRamps(host, g);
+            // The cast's own ramps go into every kit the cast is baked from: rig 10, and rig 12 since Hector Bernard
+            // moved there (2026-12-15) in his drab. One definition (CastRamps), the same steps on both rigs.
+            if (kit == CharacterRigKit.Rig10 || kit == CharacterRigKit.Rig12) InstallCastRamps(host, g);
+            if (kit == CharacterRigKit.Rig12 && !host.EvaluateBool($"!!{g}.castPalette10"))
+            {
+                string file = System.IO.Path.Combine(kit.KitRoot, "Art/characterIsoRig12.castPalette.js");
+                host.Execute($"({System.IO.File.ReadAllText(file)})({g});");
+            }
             Outfit[] outfits = kit == CharacterRigKit.Rig12 ? Rig12Villagers : All;
             foreach (Outfit o in outfits)
             {
@@ -270,7 +314,9 @@ namespace HiddenHarbours.Tools.RigBaking
                     throw new InvalidOperationException(
                         $"Outfit '{o.Key}' wears '{o.BasePreset}', which is not one of {kit}'s {kit.PresetTable}.");
 
-                var js = new StringBuilder($"Object.assign({{}},{g}.BUILDS[{Js(o.BasePreset)}],{{label:{Js(o.Label)}");
+                string preset = Js(o.BasePreset);
+                string palette = kit == CharacterRigKit.Rig12 ? $",{g}.castPalette10[{preset}]" : "";
+                var js = new StringBuilder($"Object.assign({{}},{g}.BUILDS[{preset}]{palette},{{label:{Js(o.Label)}");
                 foreach ((string field, string value) in o.Changes)
                 {
                     if (!host.EvaluateBool($"{g}.FIELDS.indexOf({Js(field)})>=0"))

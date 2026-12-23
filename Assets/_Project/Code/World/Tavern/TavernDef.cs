@@ -90,6 +90,79 @@ namespace HiddenHarbours.World
                  "shared sky's night) in the evening, whether or not the bar is open.")]
         [Range(0f, 12f)] public float FlatLampsOutHour = 0.75f;
 
+        [Header("The hearth and the lit windows on the ground outside (the evening light, pass 1)")]
+        [Tooltip("Where the hearth's light stands on the barroom floor, metres from the ground floor's centre (the " +
+                 "frame the furniture stands in): just east of the stone hearth on the west wall. Lit with the lamps, " +
+                 "on the Lantern preset, so it carries the flame's flicker. Read when the tavern's evening-light step runs.")]
+        public Vector2 HearthGlowOffset = new Vector2(-4.95f, 1.2f);
+
+        [Tooltip("How bright the hearth's light is over the Lantern preset (1 = the preset).")]
+        [Min(0f)] public float HearthGlowIntensityScale = 1.8f;
+
+        [Tooltip("How far the hearth's light reaches across the floor, metres.")]
+        [Min(0f)] public float HearthGlowReachMetres = 2.6f;
+
+        [Tooltip("How high over the floor the fire's light comes from, metres: it shapes the pool on the floor.")]
+        [Min(0f)] public float HearthGlowHeightMetres = 0.5f;
+
+        [Tooltip("Does the hearth's light throw people's shadows? Off keeps the lamp-shadow budget for the lamps.")]
+        public bool HearthCastsShadows;
+
+        [Tooltip("How bright each lit ground-floor window's pool on the ground outside is over the Window Glow preset.")]
+        [Min(0f)] public float WindowPoolIntensityScale = 1.4f;
+
+        [Tooltip("How far each window's pool reaches across the ground, metres. Small enough that the ground between " +
+                 "two windows stays dark.")]
+        [Min(0f)] public float WindowPoolReachMetres = 0.9f;
+
+        [Tooltip("Lit glass closer than this, metres, is one window (the shared window-spill clustering).")]
+        [Min(0f)] public float WindowPoolMergeMetres = 0.5f;
+
+        [Tooltip("The fewest lit texels a window needs to throw a pool: the door's small panes fall under it.")]
+        [Min(1)] public int WindowPoolMinPixels = 400;
+
+        [Tooltip("The most window pools the front throws.")]
+        [Min(1)] public int WindowPoolMaxCount = 6;
+
+        [Tooltip("The picture alpha above which a texel is drawn (the shell's silhouette, the delivery door over a window).")]
+        [Range(0f, 1f)] public float WindowPoolAlphaThreshold = 0.5f;
+
+        [Tooltip("Do the window pools throw shadows? Off: steady pools of light, no shadow slots spent.")]
+        public bool WindowPoolsCastShadows;
+
+        [Header("The light through the open front door (its leaf: DoorLeaf, timed by its DoorLeafDef)")]
+        [Tooltip("How bright the barroom's light falling out of the open door onto the step is over the Window Glow " +
+                 "preset the window pools burn. Lit only while the door is open and the lamps are.")]
+        [Min(0f)] public float DoorSpillIntensityScale = 1.6f;
+
+        [Tooltip("How far the light out of the open door reaches across the step and the ground before it, metres.")]
+        [Min(0f)] public float DoorSpillReachMetres = 1.3f;
+
+        [Tooltip("How far out from the threshold, metres (the building's own ground metres), the light's foot stands. " +
+                 "A window glow lights only the ground in front of its foot (Resources/LampMounts, the window spill's " +
+                 "wall line), and the step's top is drawn above its own ground by its height, so a NEGATIVE value, the " +
+                 "foot back inside the doorway, is what lets the light start at the door as drawn instead of halfway " +
+                 "down the step.")]
+        [Range(-2f, 2f)] public float DoorSpillOutMetres = 0.6f;
+
+        [Tooltip("How high over the ground the light comes from, metres: the middle of the doorway it pours out of.")]
+        [Min(0f)] public float DoorSpillHeightMetres = 1.0f;
+
+        [Header("The post lantern by the step (painted with the house; its glass is the shell's porch light)")]
+        [Tooltip("How far the post lantern's light reaches across the step, the door and the road, metres. The " +
+                 "island's lantern posts reach 3.6; the tavern's reaches a little further (4.2) so its door is in the " +
+                 "light, not at the pool's soft rim. Read when the tavern's evening-light step runs.")]
+        [Min(0f)] public float PostLanternReachMetres = 3.6f;
+
+        [Tooltip("How bright the post lantern is over the Hung Lantern preset the island's lantern posts burn " +
+                 "(1 = the preset, as theirs).")]
+        [Min(0f)] public float PostLanternIntensityScale = 1f;
+
+        [Tooltip("Does the post lantern throw people's shadows, as the island's lantern posts do? Off at the tavern: " +
+                 "it stands close to the front wall, and a person on the step threw a long streak up the wall and " +
+                 "the door frame.")]
+        public bool PostLanternCastsShadows;
+
         [Header("Visiting the flat (owner 2026-12-04: once the player has a relationship with the keeper)")]
         [Tooltip("How well the player must stand with the keeper before the stair takes him up to the flat. The " +
                  "owner named no tier; Acquaintance (says hello by name) is the first warm one. The keeper and his " +

@@ -1,0 +1,72 @@
+{
+  "title": "Twelve Turns",
+  "verse": "F",
+  "tempo_quarter": 76,
+  "pulse": 76,
+  "meter": "4/4",
+  "sample_rate": 48000,
+  "bits": 24,
+  "channels": 2,
+  "bars": 24,
+  "bar_start_frames": [
+    0,
+    151579,
+    303158,
+    454737,
+    606316,
+    757895,
+    909474,
+    1061053,
+    1212632,
+    1364211,
+    1515789,
+    1667368,
+    1818947,
+    1970526,
+    2122105,
+    2273684,
+    2425263,
+    2576842,
+    2728421,
+    2880000,
+    3031579,
+    3183158,
+    3334737,
+    3486316
+  ],
+  "loop_end_exclusive": 3637895,
+  "files": {
+    "day": {
+      "stems": [
+        "bed",
+        "lamp",
+        "melody",
+        "light"
+      ],
+      "join_step": 0.003250718116760254,
+      "nearby_step": 0.006175041198730469,
+      "melody_trim_db": 0,
+      "frames": 3637895,
+      "seconds": 75.78947916666667,
+      "LUFS_I": -20.35,
+      "peak_dBFS": -7.76,
+      "true_peak_dBTP": -7.76
+    },
+    "night": {
+      "stems": [
+        "bed",
+        "lamp",
+        "light"
+      ],
+      "join_step": 0.0032514333724975586,
+      "nearby_step": 0.006175398826599121,
+      "melody_trim_db": 0,
+      "frames": 3637895,
+      "seconds": 75.78947916666667,
+      "LUFS_I": -22.3,
+      "peak_dBFS": -10.868,
+      "true_peak_dBTP": -10.87
+    }
+  },
+  "local_samples": 23
+}

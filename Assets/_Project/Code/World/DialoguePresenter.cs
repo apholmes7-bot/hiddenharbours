@@ -46,8 +46,9 @@ namespace HiddenHarbours.World
     /// exercisable. <c>DialogueBubbleArtTests</c> is the tripwire that fires when the kit lands and names
     /// the flip.</para>
     ///
-    /// <para><b>Cross-module clean (rule 4).</b> It publishes <see cref="DialogueTypewriterTick"/> and
-    /// <see cref="DialogueOptionPicked"/> through Core and subscribes to nothing. The audio of the tick is
+    /// <para><b>Cross-module clean (rule 4).</b> It publishes <see cref="DialogueTypewriterTick"/>,
+    /// <see cref="DialogueOptionPicked"/> and the <see cref="DialogueOpened"/> / <see cref="DialogueClosed"/>
+    /// pair through Core, and subscribes only to <see cref="CatalogClosed"/>. The audio of the tick is
     /// the audio lane's own PR; no sound is synthesised here.</para>
     /// </summary>
     [DefaultExecutionOrder(-40)]
@@ -297,6 +298,12 @@ namespace HiddenHarbours.World
         private IReadOnlyList<DialogueOption> _options;
         private string _dialogueId;
         private string _speakerId;
+        private string _playerKey;
+
+        // Whether DialogueOpened has gone out without its DialogueClosed yet, and for whom. Kept apart from
+        // IsShowing so the pair is published exactly once each, whichever way the conversation ends.
+        private bool _announcedOpen;
+        private DialogueOpened _announcement;
         private CanvasGroup _rootGroup;
         private bool _awaitingCatalog;
 
@@ -369,7 +376,11 @@ namespace HiddenHarbours.World
             HideRoot();
         }
 
-        private void OnEnable() => EventBus.Subscribe<CatalogClosed>(OnCatalogClosed);
+        private void OnEnable()
+        {
+            EventBus.Subscribe<CatalogClosed>(OnCatalogClosed);
+            if (IsShowing) AnnounceOpen();   // re-enabled mid-conversation: it is up again
+        }
 
         private void OnDisable()
         {
@@ -377,6 +388,28 @@ namespace HiddenHarbours.World
 
             // A bubble destroyed/disabled mid-line must never leave interaction wedged off.
             if (IsShowing) InteractionGate.Reset();
+
+            // ...nor leave a listener believing a conversation is still up.
+            AnnounceClosed();
+        }
+
+        /// <summary>Publishes <see cref="DialogueOpened"/> on the edge into a conversation (once).</summary>
+        private void AnnounceOpen()
+        {
+            if (_announcedOpen) return;
+            _announcedOpen = true;
+            _announcement = new DialogueOpened(_speakerId, _playerKey);
+            EventBus.Publish(_announcement);
+        }
+
+        /// <summary>Publishes <see cref="DialogueClosed"/> for the conversation announced open (once).</summary>
+        private void AnnounceClosed()
+        {
+            if (!_announcedOpen) return;
+            _announcedOpen = false;
+            var opened = _announcement;
+            _announcement = default;
+            EventBus.Publish(new DialogueClosed(opened.SpeakerId, opened.PlayerKey));
         }
 
         /// <summary>
@@ -428,6 +461,7 @@ namespace HiddenHarbours.World
             _options = request.Options;
             _dialogueId = request.DialogueId;
             _speakerId = request.SpeakerId;
+            _playerKey = request.PlayerKey;
             _picker = null;
             _awaitingCatalog = false;   // a fresh conversation never inherits a previous book's hold
             SetDimmed(false);
@@ -444,6 +478,7 @@ namespace HiddenHarbours.World
                 if (!TryOpenOptions()) { Finish(); return; }
                 IsShowing = true;
                 InteractionGate.IsBlocked = true;
+                AnnounceOpen();
                 ShowRoot();
                 Track();
                 return;
@@ -451,6 +486,7 @@ namespace HiddenHarbours.World
 
             IsShowing = true;
             InteractionGate.IsBlocked = true;
+            AnnounceOpen();
             ShowRoot();
             Render(_runner.Current);
             Track();
@@ -524,6 +560,7 @@ namespace HiddenHarbours.World
             if (_cursor != null) _cursor.enabled = false;
             InteractionGate.IsBlocked = false;
             HideRoot();
+            AnnounceClosed();   // before the callback, which may chain the next conversation straight on
             var cb = _onComplete;
             _onComplete = null;
             cb?.Invoke();
@@ -734,7 +771,19 @@ namespace HiddenHarbours.World
             {
                 // Nobody on screen to hang it off (a legacy string conversation, or no camera at all):
                 // park it where the old panel sat, low and centred, and keep the tail hidden.
-                anchorPoint = new Vector2(canvasSize.x * 0.5f, canvasSize.y * 0.22f);
+                float y = canvasSize.y * 0.22f;
+                // A full task leaf can reach this low speaking position on a small screen.
+                // Only a free bubble may move. An anchored tail still tracks its speaker.
+                Rect note = QuestNoteFootprint.Current;
+                float scale = _canvas.scaleFactor;
+                if (!QuestNoteFootprint.IsEmpty(note) && scale > 0f &&
+                    note.xMin < (canvasSize.x + _bubbleRect.sizeDelta.x) * 0.5f * scale)
+                {
+                    float raised = Mathf.Ceil(note.yMax / scale) + ScreenMargin - TailHeight;
+                    if (raised + TailHeight + _bubbleRect.sizeDelta.y <= canvasSize.y - ScreenMargin)
+                        y = Mathf.Max(y, raised);
+                }
+                anchorPoint = new Vector2(canvasSize.x * 0.5f, y);
             }
 
             bool hasAnchor = _anchor != null && cam != null;
@@ -1034,6 +1083,19 @@ namespace HiddenHarbours.World
             return filled;
         }
 
+        // Only asked when the picker opens or the cursor moves. Prices can change while
+        // browsing, so revisiting the choices always asks the counter again.
+        private static string OptionLabel(DialogueOption option)
+        {
+            string label = option.Label;
+            if (!option.SellsAtCounter || !label.Contains(DialogueOption.PayoutToken)) return label;
+            int count = 0, price = 0;
+            EventBus.Publish(new CounterQuoteRequested(option.SellAtSellerId,
+                (units, offer) => { count = units; price = offer; }));
+            return label.Replace(DialogueOption.UnitsToken, count.ToString())
+                        .Replace(DialogueOption.PayoutToken, price.ToString());
+        }
+
         private void DrawOptions()
         {
             EnsureOptionRows(_options.Count);
@@ -1051,9 +1113,8 @@ namespace HiddenHarbours.World
                 if (!used) continue;
 
                 bool selected = i == _picker.Index;
-                _optionRows[i].text = hasCursorArt
-                    ? _options[i].Label
-                    : (selected ? WorldStrings.OptionCursor : "   ") + _options[i].Label;
+                string label = OptionLabel(_options[i]);
+                _optionRows[i].text = hasCursorArt ? label : (selected ? WorldStrings.OptionCursor : "   ") + label;
 
                 // On gold, the selected label is dark ink at full strength; the unselected rows keep
                 // the greybox's soft treatment either way.
@@ -1185,8 +1246,7 @@ namespace HiddenHarbours.World
             var canvasGo = new GameObject("Dialogue_Canvas", typeof(Canvas), typeof(PixelSnappedCanvasScaler));
             canvasGo.transform.SetParent(transform, false);
             _canvas = canvasGo.GetComponent<Canvas>();
-            _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            _canvas.sortingOrder = 110; // above the HUD (100)
+            ReadingSurface.Configure(_canvas, ReadingSurface.Dialogue);
             var scaler = canvasGo.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1280f, 720f);

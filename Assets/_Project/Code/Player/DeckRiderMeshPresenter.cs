@@ -162,6 +162,7 @@ namespace HiddenHarbours.Player
         // has no key, hash 0) and the carry-pose table, loaded once on first ask (a missing table carries
         // nothing).
         private readonly CharacterFigureLife _life = new CharacterFigureLife();
+        private readonly FootPlantTracker _feet = new FootPlantTracker();
 
         /// <summary>The idle fidget his figure is playing as of the last pose (plates and tests).</summary>
         public IdleFidgetMoment Fidget => _life.Fidget;
@@ -454,6 +455,13 @@ namespace HiddenHarbours.Player
             ApplyTwoHand(skin, character, meshOnly,
                          apply: !clipPose && !Rowing && string.IsNullOrEmpty(seatedKey), ref stateKey);
 
+            var stancePose = new DeckStancePose(config.DeckStances, hull.RollDegrees, hull.RollPeakDegrees,
+                hull.RollPhaseDegrees, stand.FigureDeckBearingDegrees, _rider != null ? _rider.DeckFooting : config.DeckStances.CrewFooting);
+            bool onRoll = !clipPose && !Rowing && string.IsNullOrEmpty(seatedKey)
+                && (stateKey == CharacterSkinStateMap.Balance || stateKey == CharacterSkinStateMap.Idle)
+                && skin.DrawsAsMesh(stancePose.State) && skin.TryGetClip(stancePose.State, out _);
+            if (onRoll) stateKey = stancePose.State;
+
             // ADR 0041: the switch is PER STATE. A state not listed still plays its sheet, which is
             // how the sheets retire one at a time at parity instead of all at once on a promise.
             // ADR 0061: for the player, with the legacy switch off, the baked clip itself is the
@@ -509,6 +517,11 @@ namespace HiddenHarbours.Player
             bool idle = !clipPose && !atOars && string.IsNullOrEmpty(seatedKey) && !IdleFidgetInput.ActedRecently
                         && character.Stance != CharacterStance.Helm && IdleFidgetSchedule.IsStandingIdle(stateKey);
             IsoCharacterFigureRenderer.Life life = _life.Step(skin, string.Empty, 0u, now, _figure, looks: false, idle: idle);
+            if (onRoll)
+            {
+                frame = stancePose.Frame(clip.FrameCount);
+                life.DeckWeight = stancePose.Weight(frame, clip.FrameCount);
+            }
             if (idle && _life.TryFidgetClip(skin, out string fidgetKey, out int fidgetFrame)
                 && (meshOnly || skin.DrawsAsMesh(fidgetKey)))
             {
@@ -536,6 +549,9 @@ namespace HiddenHarbours.Player
             bool seatedNow = !string.IsNullOrEmpty(seatedKey) || atOars;
             StepHelmMove(config, seatedNow, ref life);
             if (!_figure.SetPose(stateKey, frame, life)) { Stop($"could not pose '{stateKey}' frame {frame}"); return; }
+            // His footfalls on deck, on the frames this figure plants a foot (his sheet is hidden meanwhile).
+            _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Player,
+                       aboard: true, character.GetEntityId().GetHashCode());
             _lastPoseDrew = true;
             _lastPoseSeated = seatedNow;
 
@@ -664,7 +680,8 @@ namespace HiddenHarbours.Player
                 _ashoreStateKey = stateKey;
                 _ashoreStateStartSeconds = now;
             }
-            // RULE 5, exactly as aboard: loops from absolute game time, one-shots from their entry.
+            // Default clock sample. Ordinary walk frames are replaced by the
+            // distance sample below, after we know the figure's ground heading.
             double clipStart = clip.Loop ? 0d : _ashoreStateStartSeconds;
             int seed = GameServices.Environment != null ? GameServices.Environment.WorldSeed : 0;
             int frame = SabotageHoldFrameZero
@@ -681,8 +698,6 @@ namespace HiddenHarbours.Player
                 stateKey = fidgetKey;
                 frame = fidgetFrame;
             }
-            if (!_ashoreFigure.SetPose(stateKey, frame, life)) { HoldSprite($"could not pose '{stateKey}' frame {frame}"); return; }
-            ApplyAshoreWaterline(skin, clip, stateKey, water, config, body);
 
             // Her facing: the sprite's own compass heading, through the def's MEASURED azimuth sign. The
             // ashore frame is a hull frame at heading 0, where a deck bearing and a compass heading are
@@ -691,6 +706,14 @@ namespace HiddenHarbours.Player
             heading = FigureHeadingDial.Heading(heading, FigureHeadingDial.LiveSteps);   // the pixel look's dial; 0: as is
             float yaw = skin.AzimuthCounterClockwise ? -heading : heading;
             _ashoreFigure.SetAshoreYaw(yaw);
+            bool posed = clipPose || SabotageHoldFrameZero
+                ? _ashoreFigure.SetPose(stateKey, frame, life)
+                : _ashoreFigure.SetLocomotionPose(stateKey, ref frame, life, GameServices.Clock?.FlowSeconds ?? now);
+            if (!posed) { HoldSprite($"could not pose '{stateKey}' frame {frame}"); return; }
+            // Footfalls follow the frame chosen by the distance cycle.
+            _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Player,
+                       aboard: false, character.GetEntityId().GetHashCode());
+            ApplyAshoreWaterline(skin, clip, stateKey, water, config, body);
             PlaceLadderForeground(skin);
             AshoreYawDegrees = yaw;
 

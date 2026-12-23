@@ -420,9 +420,11 @@ namespace HiddenHarbours.Tests.EditMode
                     $"mesh contact frame at phase {pin.u}");
         }
 
-        [TestCase("south alongside", "StPeters", "wharf.st_peters.ladder_0", "required")]
-        [TestCase("return berth", "StPeters", "wharf.st_peters.ladder_0", "required")]
-        [TestCase("arrival passenger", "StPeters", "wharf.st_peters.ladder_0", "required")]
+        // The arrival berth moved onto the wharf extension with its own ladder; the landing's ladder serves the island
+        // lobster boat's berth (her skipper's climb; StPetersIslandBoatTests holds her landing walk to it).
+        [TestCase("south alongside", "StPeters", "wharf.st_peters.ladder_1", "required")]
+        [TestCase("return berth", "StPeters", "wharf.st_peters.ladder_1", "required")]
+        [TestCase("arrival passenger", "StPeters", "wharf.st_peters.ladder_1", "required")]
         [TestCase("north dory: deferred to K0 session", "StPeters", "", "deferred")]
         // NMC H5: the wharf's register gives every wall berth a ladder of its own, on its registered id. The old
         // Ladder_0 between berths is retired with its id; the player's berth ladder keeps its place under the

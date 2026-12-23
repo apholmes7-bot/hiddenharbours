@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.punt_iso
   SourceSidecar: docs/art/rigs/gameplay/puntIsoRig.gameplay.json
   SourceRig: docs/art/rigs/puntIsoRig.js
-  DerivedFromRigSha256: f668badd568cb61dcf2af872a8823deb963426695ab0b1de365c18986eb3783d
+  DerivedFromRigSha256: 53ed21eb6625437da4bc596bd437f277edf734a9a9b7617a02f9c4930b1a155e
   LoaMeters: 5.2
   Areas:
   - Id: floor

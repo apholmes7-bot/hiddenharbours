@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: deck.console_iso
   SourceSidecar: docs/art/rigs/gameplay/consoleIsoRig.gameplay.json
   SourceRig: docs/art/rigs/consoleIsoRig.js
-  DerivedFromRigSha256: 4224a59981894f536278729fca13e62680239f9660fdd5c22801d0a9ab02ff9d
+  DerivedFromRigSha256: 543ef4d8b666a2b19b0a53f4f4f6ed3fe92714980f2f7963ee3b1a06c1780534
   LoaMeters: 7
   Areas:
   - Id: cockpit
@@ -50,9 +50,9 @@ MonoBehaviour:
   - Id: bow_1
     Type: cleat
     PositionMeters: {x: 0, y: 3.1, z: 1.047}
-  HasHelmStation: 0
-  HelmStationLocalMeters: {x: 0, y: 0, z: 0}
-  HelmStationSource: 
+  HasHelmStation: 1
+  HelmStationLocalMeters: {x: 0, y: -0.55, z: 0.28}
+  HelmStationSource: ANCHORS.helm
   WalkCenter: {x: 0, y: -0.5250001}
   WalkHalfExtents: {x: 0.935, y: 2.625}
   BoardingFreeboardMetres: 0.84

@@ -84,7 +84,7 @@ namespace HiddenHarbours.Player
         private void Update()
         {
             if (!_armed) return;   // the idle cost: one compare
-            TickFrame(Time.unscaledDeltaTime);
+            TickFrame(WallFrame.DeltaSeconds);
         }
 
         /// <summary>One frame toward the beat on the caller's UNSCALED delta. Public for tests.</summary>

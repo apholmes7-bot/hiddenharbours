@@ -34,7 +34,7 @@ MonoBehaviour:
       Liked:
       - 'Now that''s a fair trade for nothing at all. Thank you.'
       Neutral:
-      - 'Kind of you. It''ll ride home in the van with me.'
+      - 'Kind of you. It''ll ride home in the van to my mother. Alma will want to know who it was from.'
       Disliked:
       - 'Herring. In my van. All the way up Route 19. Well, thank you, I suppose.'
       NotGiftable: []

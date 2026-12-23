@@ -145,6 +145,13 @@ namespace HiddenHarbours.Art
                  "wrong in, and the owner has picked.")]
         [SerializeField] private bool _screenSpaceShade = true;
 
+        [Tooltip("The roof keeps the sun off the room the player is in (RoomRoofShade): while the cutaway " +
+                 "shows a room, no sun shade lands on its floor or far walls, whoever casts it - a tree " +
+                 "outside, a post at the door, the people inside. The ground outside the walls keeps its " +
+                 "shadows. Off = the sun's shade crosses the shown room as if it had no roof (long bands " +
+                 "across the barroom floor in the afternoon). Needs Screen Space Shade on.")]
+        [SerializeField] private bool _roofKeepsSunOffRoom = true;
+
         [Header("Look")]
         [Tooltip("Edge feather of the silhouette (0 = crisp pixel cutout — the pixel-art default; up to " +
                  "1 = soft-edged). The shape is always the caster's own sprite alpha.")]
@@ -239,6 +246,7 @@ namespace HiddenHarbours.Art
         /// (ADR 0032).</para>
         /// </summary>
         public bool ScreenSpaceShade { get => _screenSpaceShade; set => _screenSpaceShade = value; }
+        public bool RoofKeepsSunOffRoom { get => _roofKeepsSunOffRoom; set => _roofKeepsSunOffRoom = value; }
         public float EdgeSoftness { get => _edgeSoftness; set => _edgeSoftness = Mathf.Clamp01(value); }
         public float HullWaterLowSunAlpha { get => _hullWaterLowSunAlpha; set => _hullWaterLowSunAlpha = Mathf.Clamp01(value); }
         public float HullWaterFullSunElevation { get => _hullWaterFullSunElevation; set => _hullWaterFullSunElevation = Mathf.Clamp(value, 0.01f, 1f); }

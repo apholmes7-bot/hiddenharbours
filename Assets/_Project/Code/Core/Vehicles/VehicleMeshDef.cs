@@ -138,6 +138,18 @@ namespace HiddenHarbours.Core
                  "ground.")]
         [Min(0f)] public float TireWidthMeters;
 
+        [Header("Working road fleet")]
+        public Vector3[] HeadLenses;
+        public Vector3[] TailLenses;
+        public Vector3 ReceiverBall;
+        public float TowRatingKg;
+        public int SeatCount;
+        public float HeadlightRange = 8f;
+        public float HeadlightHalfAngle = 19f;
+        public float TailGlowRange = 0.45f;
+        public float HeadlightIntensity = 0.24f;
+        public float TailIntensity = 0.6f;
+
         [Tooltip("Peak steer of the INNER front wheel at full lock, degrees (the rig's STEER_MAX).")]
         [Min(0f)] public float MaxInnerSteerDegrees;
 
@@ -305,6 +317,10 @@ namespace HiddenHarbours.Core
                  "Min == Max means no box was published, which VehicleMeshDef.HasCollider reads as " +
                  "'unknown' rather than 'zero-sized'. Measured art, not feel (rule 6).")]
         public Vector3 ColliderMaxMeters;
+
+        [Tooltip("Sort the body at the nearest projected ground corner of the solid bounds. " +
+                 "Use for rigs that drive through low growth. Other rigs keep their pivot sort.")]
+        public bool SortAtNearEdge;
 
         /// <summary>
         /// True when this def carries the art's solid box. The same shape as <see cref="Floats"/>

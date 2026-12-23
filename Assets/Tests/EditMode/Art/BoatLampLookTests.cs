@@ -285,6 +285,11 @@ namespace HiddenHarbours.Tests.Art.EditMode
         [Test]
         public void AWallSpillPoolsTheDeckAndPaintsNoWedge()
         {
+            // The pool is the cabin light's way onto the deck when the boat's own glow does not throw it
+            // (the glow's switch off): the A/B's other arm.
+            BoatLampGlowLook glowOff = ScriptableObject.CreateInstance<BoatLampGlowLook>();
+            glowOff.Enabled = false;
+            BoatLampGlowLook.Current = glowOff;
             SceneLight light = NewLight("spill-pool");
             try
             {
@@ -301,6 +306,30 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 Assert.IsTrue(LampPoolSystem.PoolsLight(light, 0.1f, true, out float gate),
                               "LampPoolSystem must take a boat's wall spill as a pool candidate");
                 Assert.Greater(gate, 0f);
+            }
+            finally
+            {
+                Object.DestroyImmediate(light.gameObject);
+                BoatLampGlowLook.Current = null;
+                Object.DestroyImmediate(glowOff);
+            }
+        }
+
+        [Test]
+        public void WhenTheGlowThrowsTheWindowLight_TheWallSpillLaysNoPool()
+        {
+            // As shipped: the boat's own glow lights her side deck from the glass in flat steps, so the soft
+            // screen-space pool (the orange wedge on her rail) is not laid on top of it.
+            BoatLampGlowLook.Current = null;
+            Assert.IsTrue(BoatLampGlowLook.Current.ThrowsWindowLight, "the shipped glow throws the window light");
+            SceneLight light = NewLight("spill-glow");
+            try
+            {
+                BoatLampPresets.ApplyWallSpill(light, windowWidthMetres: 0.66f);
+                light.LampHeightMeters = 1.6f;
+                Assert.AreEqual(0f, light.ReachMetres, Eps, "no screen-space pool under the glow's own window light");
+                Assert.IsFalse(light.DrawsBloom, "and no painted wedge");
+                Assert.IsFalse(LampPoolSystem.PoolsLight(light, 0.1f, true, out _));
             }
             finally { Object.DestroyImmediate(light.gameObject); }
         }

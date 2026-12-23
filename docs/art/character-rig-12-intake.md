@@ -148,3 +148,43 @@ Rig 10 stays the live kit; villagers move one batch at a time, each with a plate
   - Junior was taken out once, when 12.4 still drew the hands, neck, nose and ears a tone down; on his bronze skin
     that read as a darker person. The rig's skin fix (`LONE_SKIN`) put skin facets back as rig 10 lights them,
     and he is in again.
+- **Batch 2 (2026-12-11).** Hubert, Basil, Aunt Ginny and Odile Marchand: the St Peters people met in the first
+  week who were still on rig 10 and pass every rule above. Same route as batch 1; plate:
+  `Tests/PlayMode/VillagersRig12Batch2PlatePlayTests.cs` (one sheet per villager, rig 10 left and rig 12 right,
+  four standing facings and front and side walk frames at 3x and game zoom, then the villager in play by day).
+  - Still on rig 10 at St Peters: Marguerite LeBlanc and Alban Doucet (painted over at run time). The skippers
+    who keep a boat (Leo Arsenault, Marie Gallant, Yvette Doiron, Ross MacDonald, Alma Boudreau) wait for the
+    seated helm and oars states.
+- **Batch 3 (2026-12-14).** Bernadette Pitre, the Nine Mile Creek keeper who visits the St Peters tavern in the
+  evening. Same route, then `BakeAndEnableRig12TavernCli` (since the tavern clips, a new rig 12 villager needs its
+  tavern states switched on, or she stands where she should sit). Plate:
+  `Tests/PlayMode/VillagersRig12Batch3PlatePlayTests.cs` (asked for with `-rig12Batch3Plates <dir>`: Marguerite,
+  Bernadette and Lionel each on their own figure at 21:00 at the game lens and a 3x close, Marguerite on the green
+  at 19:00, and the floor at 22:00; file names carry the rig revision drawn, so a run before and after pairs up).
+  - Then Marguerite LeBlanc and Lionel Cormier, each with one accepted colour difference named in
+    `CharacterOutfitsTests.Rig12ColourExceptions` (the one reviewed place; each allows exactly its stated difference,
+    and the check fails on an exception no longer needed): Marguerite's head shows one skin face more on rig 12 (29
+    against 28, at the same tone); rig 12 draws the fisher's stubble (`stub`), which Lionel wears, in one flat colour
+    where rig 10 shades it over six. Both are also painted over at run time (her white apron, his brown hair);
+    `RunTimePaint_GivesTheSameColours_OnRig12AsOnRig10` holds that paint to the same colours on both rigs.
+  - The floor's two couples dance while the band plays, by routine data: Lionel leads Bernadette (couple A) and
+    Eileen leads Marguerite (couple B), each a block at the stage's station from the band's hour, arrive-by, until
+    it stops. Eileen and Marguerite leave the door table for it; Marguerite now sits there from 20:28 (20.47), which
+    leaves room for a walk back from the far beaches before the dance and for a 45-minute stay at an evening
+    gathering, and the green talk with Rose (`GreenDory`) now ends at 20:24 (20.4). Those three margins are narrow:
+    `StPetersBeachLifeTests` and `ConversationContentValidationTests` are the ones to rerun after touching her
+    evening.
+- **Batch 4 (2026-12-14).** The skippers the player sees at their boats, each passing
+  `EveryVillagerMovedToRig12_KeepsItsColours` with no exception: Monique Landry (her lobster boat at the St Peters
+  mooring) and, at Nine Mile Creek, Leo Arsenault, Yvette Doiron, Marie Gallant and Ross MacDonald. Same route
+  (`BakeAndEnableRig12TavernCli`). Plate: `Tests/PlayMode/VillagersRig12Batch4PlatePlayTests.cs` (asked for with
+  `-rig12Batch4Plates <dir>`; one case per region, each villager framed at the first of a few game hours its figure is
+  drawn, game lens and 3x close, and the St Peters taproom at 22:00).
+  - Aboard: every state their rig 10 skins draw is on the rig 12 skin except the three seated pleasure-boat helms,
+    the jet ski seat and the rowing stroke, which take their `PlayerMeshRule` fallbacks; none of their boats asks for
+    them (lobster boats and a Cape Islander under power).
+  - Then Alban Doucet, the light keeper at the St Peters tower door, with one accepted difference named in
+    `Rig12ColourExceptions`: rig 12 draws the fisher body's stubble (`stub`) in one flat colour, as for Lionel.
+  - Not moved: Wendell Arsenault (deck boss body: the skin, beard and hair ramps resolve one step off) fails the check; Hector Bernard wears the
+    cast-only `drab`, which only the rig 10 host installs, so his rig 12 bake would refuse; Armand Chiasson passes but
+    is drawn only in the arrival opening, which the plate cannot frame.

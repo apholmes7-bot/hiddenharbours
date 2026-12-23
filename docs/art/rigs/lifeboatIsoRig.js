@@ -294,13 +294,13 @@
   // the deck, open to the sea (no bulwark, no rail)
   const WELL = { i0:1, i1:3, z:DECK-0.30, x0:1.15 }; WELL.y0=yOf(WELL.i0/NSEG); WELL.y1=yOf(WELL.i1/NSEG);
   // the tow gear aft: the line on its reel, the towing post abaft it, the stern lead on the taffrail
-  const REEL = { y:-4.55, hx:0.30, z:DECK+0.52, r0:0.30, r1:0.15 };
-  const TOWPOST = { y:-5.15, hx:0.20, h:1.00 };
+  const REEL = { y:-4.95, hx:0.30, z:DECK+0.52, r0:0.30, r1:0.15 };
+  const TOWPOST = { y:-5.55, hx:0.20, h:1.00 };
   const STERN_LEAD = { x:0, y:-L/2+0.06, z:sheerU(0)+0.12 };
   const TOW_END = { x:0, y:-L/2-1.30, z:DWL-0.10 };       // where the streamed line meets the water
   const HATCHES = [ { x0:-1.05, x1:-0.25 }, { x0:0.25, x1:1.05 } ].map(h=>Object.assign(h,{ y0:-6.45, y1:-5.62 }));   // the engine room's two flush hatches
   const DBOX = { x0:-1.72, x1:-1.16, y0:-5.45, y1:-4.55, h:0.50 };                     // the rescue gear locker on the port side of the after deck
-  const VENT = { x:-1.05, y:-3.72, r:0.17 };
+  const VENT = { x:-1.44, y:-5.64, r:0.17 };                                          // the vent: hard against the locker's after end, clear of the door and the side deck
   const LADDER = { x:0.80, hw:0.22, y0:HYa-0.45, y1:HYa-0.05 };                       // the ladder up the cabin's aft wall to its roof
   const QUARTER = { y:-6.62 }, MIDCLEAT = { y:0.20 };
   // the whaleback: its stations from the break to the stem, 0.10 under the sheer, inside the plating
@@ -1254,7 +1254,7 @@
         holes:[ nlGrow(-(REEL.hx+0.12),TOWPOST.y-0.16,REEL.hx+0.12,REEL.y+0.24,R), nlGrow(DBOX.x0,DBOX.y0,DBOX.x1,DBOX.y1,R),
                 nlGrow(VENT.x-VENT.r,VENT.y-VENT.r,VENT.x+VENT.r,VENT.y+VENT.r,R) ],
         note:'the after deck, from the taffrail to the cabin’s aft wall: the cabin door and the ladder to the cabin roof open onto it, a side deck runs forward from each of its corners, and its starboard edge '+
-          'steps down into the recovery well between y '+q3(WELL.y0)+' and '+q3(WELL.y1)+'. Holes: the tow reel and the towing post (one), the rescue gear locker, the vent. The engine room’s hatches are flush: walked over.' }); }
+          'steps down into the recovery well between y '+q3(WELL.y0)+' and '+q3(WELL.y1)+'. Holes: the tow reel and the towing post (one), the rescue gear locker, the vent (hard against the locker’s after end, so the two make one block and the deck straight aft of the door is clear). The engine room’s hatches are flush: walked over.' }); }
     // -- the recovery well: 0.30 m under the deck, open to the sea --
     { const xo=(y)=>onHull(1,uOf(y),WELL.z,0)[0]-0.30, ya=WELL.y0+0.06+R*0.5, yb=WELL.y1-0.06-R*0.5;
       areas.push({ id:'recovery_well', cut:'deck', z:q3(WELL.z), poly:[[q3(WELL.x0),q3(ya)],[q3(xo(ya)),q3(ya)],[q3(xo(yb)),q3(yb)],[q3(WELL.x0),q3(yb)]], holes:[],
@@ -1295,8 +1295,8 @@
     // -- the bridge --
     { const bx=q3(BR.x-R), by0=q3(BR.y0+R), yc=q3(CONSOLE_Y-R), xb=q3(BENCH.x1+R);
       areas.push({ id:'bridge_sole', cut:'bridge', z:BR.z0, headroom:q3(BR.zt-BR.z0),
-        poly:[[xb,by0],[bx,by0],[bx,yc],[xb,yc]], holes:[ nlGrow(HELM.x-0.25,HELM.y-0.30,HELM.x+0.25,HELM.y+0.20,R) ],
-        note:'the bridge: from the archway forward between the settee (port) and the helm chair to the console; the hole is the helm chair' }); }
+        poly:[[xb,by0],[bx,by0],[bx,q3(HELM.y-0.30-R)],[q3(HELM.x-0.25-R),q3(HELM.y-0.30-R)],[q3(HELM.x-0.25-R),yc],[xb,yc]], holes:[],
+        note:'the bridge: from the archway forward between the settee (port) and the helm chair to the console; the helm chair is cut out of the outline (its starboard forward corner), so the floor has no hole' }); }
     // -- the ladder, the cabin roof and the upper station --
     { const A=LADDER;
       areas.push({ id:'roof_ladder', cut:'deck', kind:'ladder', ramp:{ axis:'y', a0:q3(A.y0), a1:q3(A.y1), z0:DECK, z1:HRZ }, zMid:q3((DECK+HRZ)/2), cutHi:'deck', cutLo:'deck',

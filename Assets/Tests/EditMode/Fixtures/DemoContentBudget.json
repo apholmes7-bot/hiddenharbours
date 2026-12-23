@@ -25,7 +25,7 @@
     "Finnigan",
     "NewScotland"
   ],
-  "recordedBytes": 336273589,
+  "recordedBytes": 631000000,
   "growthMarginBytes": 16777216,
   "knownExceptions": [
     {
@@ -1428,6 +1428,11 @@
     },
     {
       "rule": "ExternalPackageInclude",
+      "target": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl",
+      "reason": "GardenYearSprite uses the installed Core colour conversion to recover sRGB basket pigment keys."
+    },
+    {
+      "rule": "ExternalPackageInclude",
       "target": "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl",
       "reason": "Registry shader include; retained as an external dependency, with package bytes outside the project-source budget."
     },
@@ -1445,6 +1450,21 @@
       "rule": "ExternalPackageInclude",
       "target": "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Core2D.hlsl",
       "reason": "Registry shader include; retained as an external dependency, with package bytes outside the project-source budget."
+    },
+    {
+      "rule": "ExternalPackageInclude",
+      "target": "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Lit2DCommon.hlsl",
+      "reason": "GardenYearSprite uses URP's lit sprite vertex and lighting inputs for indexed garden shapes."
+    },
+    {
+      "rule": "ExternalPackageInclude",
+      "target": "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/Normals2DCommon.hlsl",
+      "reason": "GardenYearSprite keeps the URP sprite normals pass and its cutout mask."
+    },
+    {
+      "rule": "ExternalPackageInclude",
+      "target": "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/ShapeLightShared.hlsl",
+      "reason": "GardenYearSprite uses the same URP 2D shape light variants as the original garden sprites."
     }
   ],
   "importerInputs": [

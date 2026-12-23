@@ -15,6 +15,8 @@ namespace HiddenHarbours.Art
         /// (materialId, faceBias b, depthBias db, 0)).</summary>
         public Mesh Mesh;
         public bool ReceivesWaterCaustics;
+        public bool SnowOnRoof;
+        public bool SnowAtBerth;
         /// <summary>Her door leaf shut and open, in <see cref="Mesh"/>'s layout
         /// (<see cref="HiddenHarbours.Core.HullMeshDef.DoorLeafClosed"/>). Both null on a hull with no
         /// split leaf, and then nothing is drawn beside the hull mesh.</summary>
@@ -60,6 +62,17 @@ namespace HiddenHarbours.Art
         /// (<see cref="HiddenHarbours.Core.HullMeshDef.Lamps"/>). Null or empty = no lamps, which is
         /// the shipped answer for every hull whose rig has not been measured: absence is data.</summary>
         public HiddenHarbours.Core.HullLamp[] Lamps;
+        /// <summary>Where each of <see cref="Lamps"/> is drawn: the lens of the fitting it burns in, rig
+        /// metres, same order (<see cref="HullLampFittings.LensFor"/>). Null = each lamp's own point.</summary>
+        public Vector3[] LampLenses;
+        /// <summary>Each lamp's lens normal where its fitting is bolted flush to her (a sidelight on her side,
+        /// rail or house), rig metres, same order; zero where the lamp shows all round. Null = none flush.</summary>
+        public Vector3[] LampNormals;
+        /// <summary>Her work lights (a deck light, a lantern) as the bake measured them; null or empty = none.</summary>
+        public HiddenHarbours.Core.BoatLampFittingSet.WorkLight[] WorkLights;
+        /// <summary>Each of <see cref="WorkLights"/>' reach from the owner's table, metres, same order; 0 (or
+        /// null) = the glow look's own reach for its kind.</summary>
+        public float[] WorkLightReach;
         /// <summary>The windows of the room her cabin glow lights, in her own rig metres
         /// (<see cref="HiddenHarbours.Core.HullMeshDef.Panes"/>). Null or empty = no lit windows,
         /// which is the shipped answer for every open boat: absence is data.</summary>
@@ -101,7 +114,7 @@ namespace HiddenHarbours.Art
     [ExecuteAlways]
     [DisallowMultipleComponent]
     public sealed class IsoFacetHullRenderer : MonoBehaviour,
-        HiddenHarbours.Core.IHullMeshRenderer, HiddenHarbours.Core.IHullCutaway,
+        HiddenHarbours.Core.IHullMeshRenderer, HiddenHarbours.Core.IDeckRollSource, HiddenHarbours.Core.IHullCutaway,
         HiddenHarbours.Core.IHullDoorLeaf, HiddenHarbours.Core.IHullDoorLeaves
     {
         [Tooltip("Heading in RIG dir units (1 unit = 45°, CCW, fractional allowed).")]
@@ -112,6 +125,8 @@ namespace HiddenHarbours.Art
         [SerializeField] private float _ridePixels;
 
         private IsoFacetHullSetup _setup;
+        private IVesselWay _snowVessel;
+        private static readonly int SnowSurface = Shader.PropertyToID("_SnowSurface");
         private Material _facetMaterial;
         private Material _overlayMaterial;
         private Texture2D _rampTex;
@@ -365,6 +380,9 @@ namespace HiddenHarbours.Art
             set { if (!Mathf.Approximately(_headingDirUnits, value)) { _headingDirUnits = value; _poseDirty = true; } }
         }
 
+        public float RollPhaseDegrees { get; set; }
+        public float RollPeakDegrees { get; set; }
+
         public float RollDegrees
         {
             get => _rollDegrees;
@@ -437,6 +455,8 @@ namespace HiddenHarbours.Art
 
         /// <summary>The id in [1,255] this hull writes into the facet buffer's alpha. 0 = not registered.</summary>
         public int HullId => _hullId;
+
+        internal HullMeshReflection.ILightSource DecorativeLights { get; set; }
 
         /// <summary>
         /// <b>This hull's y→z shear, as the facet shader wants it</b> (ADR 0033): x = the shear
@@ -586,6 +606,38 @@ namespace HiddenHarbours.Art
                 ? _setup.Lamps
                 : System.Array.Empty<HiddenHarbours.Core.HullLamp>();
 
+        /// <summary>Lamp row <paramref name="row"/>'s lens: where its glow is drawn, rig metres (its fitting's
+        /// lens; the lamp's own point when the setup carries no lens table).</summary>
+        public Vector3 LampLens(int row)
+        {
+            var lamps = Lamps;
+            if (row < 0 || row >= lamps.Length) return Vector3.zero;
+            Vector3[] lens = _setup != null ? _setup.LampLenses : null;
+            return lens != null && lens.Length == lamps.Length ? lens[row] : lamps[row].RigLocalMetres;
+        }
+
+        /// <summary>Her work lights, rig metres (empty when she carries none).</summary>
+        public HiddenHarbours.Core.BoatLampFittingSet.WorkLight[] WorkLights =>
+            _setup != null && _setup.WorkLights != null ? _setup.WorkLights : System.Array.Empty<HiddenHarbours.Core.BoatLampFittingSet.WorkLight>();
+
+        /// <summary>Work light <paramref name="w"/>'s reach from the owner's table, metres; 0 = the look's own.</summary>
+        public float WorkLightReach(int w)
+        {
+            float[] r = _setup != null ? _setup.WorkLightReach : null;
+            return r != null && w >= 0 && w < r.Length ? r[w] : 0f;
+        }
+
+        /// <summary>True while someone stands on her deck (a deck slot is in use this frame).</summary>
+        public bool DeckOccupied => _publishedDeckOccupants > 0;
+
+        /// <summary>Lamp row <paramref name="row"/>'s flush lens normal, rig metres (zero: it shows all round).</summary>
+        public Vector3 LampNormal(int row)
+        {
+            var lamps = Lamps;
+            Vector3[] n = _setup != null ? _setup.LampNormals : null;
+            return n != null && n.Length == lamps.Length && row >= 0 && row < n.Length ? n[row] : Vector3.zero;
+        }
+
         /// <summary>
         /// The windows of the room her cabin glow lights, in her own rig metres — the def's table,
         /// handed straight through, and empty for every hull with no room to light (absence is data).
@@ -653,6 +705,7 @@ namespace HiddenHarbours.Art
 
             ReleaseOwned();
             _setup = setup;
+            _snowVessel = setup.SnowAtBerth ? GetComponentInParent<IVesselWay>() : null;
             _causticVertices = setup.ReceivesWaterCaustics ? setup.Mesh.vertices : null;
             _footprintRadiusMeters = DisplacedWaterMath.FootprintRadiusMeters(
                 setup.CellW, setup.PxPerMetre);
@@ -1233,6 +1286,8 @@ namespace HiddenHarbours.Art
             _props.SetVector(IsoFacetShaderIds.HullShear, depthShear);
             // Written unconditionally, the 0 included, so a re-used block never carries one hull's cut.
             _props.SetVector(IsoFacetShaderIds.HullFlatSeaCut, FlatSeaCutPlane);
+            bool exposed = _setup.SnowOnRoof || _snowVessel?.Way == VesselWay.Moored;
+            _props.SetFloat(SnowSurface, exposed ? 1f : 0f);
             _props.SetFloat(IsoFacetShaderIds.HullId, _hullId / 255f);
             _props.SetFloat(IsoFacetShaderIds.HullIdFore, _foreHullId / 255f);
             _props.SetFloat(IsoFacetShaderIds.HullIdForeSpan, DeckOccupantSlots);

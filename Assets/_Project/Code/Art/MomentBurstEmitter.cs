@@ -401,7 +401,7 @@ namespace HiddenHarbours.Art
         {
             if (_alive == 0) return;                      // the idle cost: one compare
             // UNSCALED: a landing's hit-stop dips Time.timeScale, and the splash it fires must not freeze with the world.
-            _tickTimer -= Time.unscaledDeltaTime;
+            _tickTimer -= WallFrame.DeltaSeconds;
             if (_tickTimer > 0f) return;
             float hz = Mathf.Max(1f, Settings.MomentTickHz);
             float step = 1f / hz;

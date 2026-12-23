@@ -733,6 +733,14 @@ namespace HiddenHarbours.Tests.EditMode
             "heldprop.shellfish_mussel", "heldprop.shellfish_clam", "heldprop.shellfish_scallop",
             "heldprop.shellfish_oyster", "heldprop.shellfish_periwinkle",
             "heldprop.shellfish_quahog", "heldprop.shellfish_surfclam",
+            // The tavern clips' hand props (appended 2026-12-13).
+            "heldprop.tavern_mug_pewter", "heldprop.tavern_mug_stoneware", "heldprop.tavern_glass_small",
+            "heldprop.tavern_glass_pint", "heldprop.tavern_glass_pint_full", "heldprop.tavern_cloth",
+            "heldprop.tavern_bottle", "heldprop.tavern_jug", "heldprop.tavern_fiddle", "heldprop.tavern_bow",
+            "heldprop.tavern_whistle", "heldprop.tavern_bodhran", "heldprop.tavern_tipper", "heldprop.tavern_guitar",
+            "heldprop.tavern_cards_hand", "heldprop.tavern_card", "heldprop.tavern_accordion_w05",
+            "heldprop.tavern_accordion_w09", "heldprop.tavern_accordion_w13", "heldprop.tavern_accordion_w17",
+            "heldprop.tavern_accordion_w21",
         };
 
         /// <summary>

@@ -94,7 +94,7 @@ five-step colour ramp.
 | 12 | Theresa Gillis | St Peters | changed | packer | coveralls, kerchief | outfit sky, hat white | a white kerchief over pale blue coveralls | `char_build.theresa_gillis` |
 | 13 | Dougie MacNeil | St Peters | changed | hand | apron + trousers, ballcap | outfit char, shirt red, hat teal, trim orange | an orange rubber gutting apron | `char_build.dougie_macneil` |
 | 14 | Rene Chiasson | St Peters | changed | deckboss | breton + trousers, flatcap | outfit navy, shirt cream, hat char, trim red | a red-striped breton top | `char_build.rene_chiasson` |
-| 15 | Paul Landry | St Peters | changed | skipper | workshirt + trousers, flatcap | outfit khaki, shirt sky, hat oat | an oat flat cap | `char_build.paul_landry` |
+| 15 | Paul Landry | St Peters | changed | deckboss (was skipper; moved 2026-12-19, families Q7) | workshirt + trousers, flatcap | outfit khaki, shirt sky, hat oat | an oat flat cap | `char_build.paul_landry` |
 | 16 | Alban Doucet | St Peters | changed | fisher | greatcoat, watchcap | outfit navy, shirt white, hat black, trim red, hair salt | a red scarf on a navy greatcoat | `char_build.alban_doucet` |
 | 17 | Odile Marchand | St Peters (the Whelps cottage) | changed | packer | cardigan + longskirt, sunhat | outfit teal, shirt cream, hat straw | a straw sun hat | `char_build.odile_marchand` |
 | 18 | Hubert Gaudet | St Peters (The Dory & Lantern) | kept | hubert (skipper body) | apron + trousers, no hat | outfit char, shirt white, trim canvas | bareheaded, a canvas bar apron over a white shirt | kept (`char_build.hubert`, baked with the tavern) |
@@ -117,6 +117,9 @@ five-step colour ramp.
 | 35 | Vey Corren | Heron View golf | proposal | hand | tee + trousers, no hat | outfit char, shirt moss, hair black | a green polo | proposal only |
 | 36 | Ione Merrow | Heron View golf | proposal | nan | cardigan + trousers, no hat | outfit orange, shirt white, hair white | an amber cardigan | proposal only |
 | 37 | Pell Wickett | Heron View golf | proposal | hand | sweater + trousers, ballcap | outfit cream, shirt cream, hat navy, hair sand | a blue cap | proposal only |
+| 39 | Fernand Comeau | St Peters | new (2026-12-19, families batch 1) | fisher | cardigan + trousers, flatcap | outfit char, shirt sky, hat navy, hair grey | a charcoal cardigan over a blue check shirt, under a navy flat cap | `char_build.fernand_comeau` |
+| 40 | Raymond Poirier | St Peters | new (2026-12-19, families batch 1) | deckboss | overalls, ballcap | outfit denim, shirt red, hat teal | denim bib overalls over a red shirt, under a teal ball cap | `char_build.raymond_poirier` |
+| 41 | Gisèle Poirier | St Peters | new (2026-12-19, families batch 1) | packer | cardigan + longskirt, kerchief | outfit moss, shirt cream, hat rust | a rust kerchief over a moss cardigan and long skirt | `char_build.gisele_poirier` |
 
 The golf visitors' proposals follow the approved look sentences in `docs/design/heron-view-golf.md`; their builds are not
 changed here (see Owed 6).

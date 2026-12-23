@@ -3,7 +3,7 @@
 > - **Status:** PLAN, for the owner's ruling. Session 1 of the village redesign arc. Docs only: no code, no asset, no scene.
 > - **Lane:** world-content, with art-pipeline. Charter: `seat/HANDOFF-2026-09-25-st-peters-village-redesign.md`.
 > - **Pillars:**
->   - **P3 Living Working Coast:** a village you can read from its street: a school, a store, a post office, six homes, a square to gather in, a garden, and a flake yard where the cannery's hands turn the fish.
+>   - **P3 Living Working Coast:** a village you can read from its street: a school, a store, a post office, seven homes (six until 2026-12-15), a square to gather in, a garden, and a flake yard where the cannery's hands turn the fish.
 >   - **P2 Dory to Dynasty:** the island's work has somewhere to live: the cannery's four hands get homes on the island (settlement-population Q8).
 >   - **P5 Cozy but with Teeth:** at dusk the village lights itself a lantern at a time, by the hands of the people who live there. There is still no pole and no wire.
 > - **Siblings:** `docs/design/st-peters-terrain-pass-9.md` · `docs/design/municipal-infrastructure.md` · `docs/design/settlement-population.md` · `docs/design/lighting-and-daynight.md` · `docs/design/world-and-regions.md` · ADRs 0003, 0004, 0016, 0019.
@@ -23,13 +23,15 @@
 - **The square** lies between the street and the green, round the hearth, which stays the middle of the village. It has log benches by the fire pit, a notice board, two benches, flower beds and two young maples. The school, the store and the post office face it from across the street. Rose's red saltbox faces it from the east, across the East Walk. Those are the houses round the square.
 - **The west garden** is the square's other half: four garden beds, two benches, a water butt and a potting bench, on public ground.
 - **Breaking the grid.** Two homes do not face the street. Rose's red saltbox and Eileen's white farmhouse each sit down a walk of their own, on the island's two largest lots (17.6 × 27.5 m and 14.4 × 23.5 m), facing west. The fronts step back by 0 to 1.7 m, the lots run from 8 to 18 m across, and every home has its own kind of fence.
-- **Nearer the shore.** The sage cottage (Junior and Basil) moves up to the Shore Walk above the harbour shore, and a new house, the harbour gable, stands at the head of the Bluff Path.
+- **Nearer the shore.** The sage cottage (Junior and Basil; Junior alone since 2026-12-15) moves up to the Shore Walk above the harbour shore, and a new house, the harbour gable, stands at the head of the Bluff Path.
 - **Closer together.** The store, the post office and the new cream saltbox stand shoulder to shoulder, their yards 1 m apart. The white gable and the farmhouse have room round them.
 - **Six homes.** Three are today's (the red saltbox, the white farmhouse and the sage cottage). Three are new, all clapboard:
   - the cream saltbox and the harbour gable, with two of the cannery's four hands in each. This answers Q8: they live on the island;
   - the white gable, for a family. Its two children need your ruling that children exist (Q6).
 
   Marguerite still lives over the store, and Ginny's plot does not change.
+
+  **Seven homes (2026-12-15).** Basil Samson moved out of the sage cottage into a house of his own on the tavern street, stage 2 of the street (§16). Junior keeps the sage cottage.
 - **Doors.** 7 of the 9 doors face south, and the camera sees them. Rose's and Eileen's face west onto their walks. Today's art shows those two doors side-on, so each is marked by a doorstep lantern and a gate. Claude Design's Job 1 can give them a side entry that turns the house's best face to the camera (asked in §10).
 - **Yards.** One per home, each with its own fence (pickets, post and rail, wire or stone), its gate on the home's path, and dressing that says whose it is. No fence crosses a path.
 - **Paths.** A path goes to every door. Green Row is the street (4 m of dirt); the rest are 1.5 m footpaths. The villagers walk a tree of them, as the game's rule requires. Five links that a routine might like would make a loop, so they stay the player's (decision 2).
@@ -79,8 +81,8 @@
 | the post office | (15, 43), the scene's `IslandShops/postOffice` (`StPetersShops.cs:98`) | moves 7.4 |
 | the cannery, 12 m round | (170, 16) | unchanged |
 | Ginny's camper and freezer | (84, 42) and (78, 24) | unchanged |
-| the hearth and the start spawn | (0, 14) and (5, 0) | unchanged, as are the green (2.5, 7), Ginny's mark (4, 11) and Ned's letter (−2, 10.5) (`StPetersBuilder.cs:685-715`) |
-| the wet bucket | (−59, 0) | unchanged |
+| the hearth and the start spawn | (0, 14) and (5, 0) | unchanged, as are the green (2.5, 7) and Ginny's mark (4, 11) (`StPetersBuilder.cs:685-715`). Ned's letter was (−2, 10.5), inside the tavern's footprint; since 2026-12-15 it waits in a mailbox at (2.5, 5.1), beside the road nearest the spawn, and the plan's `nedLetter` fixed point follows it |
+| the wet bucket | (−59, 0) | moved 2026-12-15: Junior's barrel at (−58, −5.75), beside his spot on the bar head's sand (−59.5, −3) |
 | the roads, 3 m each side | the slip road and the bar-head road (`StPetersStarterSplat.cs:215-372`) | unchanged; every footprint and yard keeps 3.75 m from them (the least: 3.80 m (`red_saltbox`'s yard)) |
 | the yards, each outline + 3 m | the 153 placed objects under `Yards` | the village's yards are redrawn (§5); Ginny's and the camper's are unchanged |
 | the passages, the cliff walls, the nav marks and the clam holes | round the island | unchanged |
@@ -160,7 +162,7 @@
 | `yard_ginny_plot` | `green_row_east` | (76.74, 26.13) | StPetersGinnyPlot.Dooryard (unchanged); via (62, 27) |
 | `garden_gate` | `cross_walk` | (-17.5, 12.5) | the west garden's gate, where the Garden Path meets the Garden Walk |
 | `yard_cottage` | `green` | (4, 11) | Ginny's village mark (4, 11), unchanged |
-| `flats_head` | `green` | (-55, 2.5) | unchanged, with its bends (bar road) |
+| `flats_head` | `green` | (-57.92, -0.10) | the bar head on the road where it meets the sand (2026-12-15); Junior's digging spot (-59.5, -3) hangs off it as station `flats_dig`; with its bends (bar road) |
 | `slip_head` | `green` | (190, 0) | unchanged, with its bends (slip road) |
 | `wharf_head` | `slip_head` | (207.5, 1.5) | unchanged |
 
@@ -191,7 +193,7 @@
 | `white_gable` | HouseIso · new: white_gable | (53, 35.2) | S (4) · (53, 32.48) | seen | Green Row · (53, 28.3) | new | a family with two school-age children (the school gets its pupils) |
 | `red_saltbox` | HouseIso · Buildings.json redSaltbox | (22.56, 19.6) | W (6) · (18.22, 19.6) | edge-on | East Walk · (13.25, 20.3) | 11.8 from (25, 8) | Rose |
 | `white_farmhouse` | HouseIso · Buildings.json whiteFarmhouse | (43.43, 18.9) | W (6) · (38.46, 18.9) | edge-on | Farm Walk · (34, 18.9) | 23.5 from (21, 26) | Eileen |
-| `sage_cottage` | HouseIso · Buildings.json sageCottage | (-21.5, 41.64) | S (4) · (-21.5, 39.05) | seen | Shore Walk · (-21.5, 34.5) | 69.2 from (10, -20) | Junior and Basil (housemates) |
+| `sage_cottage` | HouseIso · Buildings.json sageCottage | (-21.5, 41.64) | S (4) · (-21.5, 39.05) | seen | Shore Walk · (-21.5, 34.5) | 69.2 from (10, -20) | Junior (Basil's too until 2026-12-15) |
 | `harbour_gable` | HouseIso · new: harbour_gable | (-6.25, 46.12) | S (4) · (-6.25, 43.47) | seen | Bluff Path · (-6.25, 41.1) | new | the other two cannery hands (Q8) |
 
 **Facings:**
@@ -346,7 +348,7 @@ Every piece is from today's kits: the yard kit's fire pit, benches, island beds,
 | lanternPost | (3.92, 8.3) | green | hurricane lantern (lanternPost) | lit at dusk by whoever is last up from the slip |
 | lanternPost | (32.58, 26.52) | farm_walk | hurricane lantern (lanternPost) | lit at dusk by Eileen, home from the school |
 | lanternPost | (42.42, 30.09) | barren_gap | hurricane lantern (lanternPost) | lit at dusk by the cannery hands at the cream saltbox |
-| lanternPost | (-16.08, 26.52) | bluff_walk | hurricane lantern (lanternPost) | lit at dusk by Junior or Basil, whoever is home first |
+| lanternPost | (-16.08, 26.52) | bluff_walk | hurricane lantern (lanternPost) | lit at dusk by Junior on his way home (Basil until 2026-12-15) |
 | firePit | (0, 14) | square | wood (the hearth ring) | a hall night or a warm evening only |
 | batteryShedLight | (-17.9, 44.9) | sage_cottage | battery set (a shed light) | a gear night |
 
@@ -356,7 +358,7 @@ Every piece is from today's kits: the yard kit's fire pit, benches, island beds,
   - whoever is last up from the slip, at the green, where the two roads come in;
   - Eileen, home from the school, at the Farm Walk's head;
   - the cannery hands, at the Barren Gap;
-  - Junior or Basil, whoever is home first, at the foot of the Bluff Walk.
+  - Junior, on his way home, at the foot of the Bluff Walk (Basil lives on the tavern street since 2026-12-15).
 
   The ruling gives the hurricane lantern on a `lanternPost` to "working after dark in a dooryard" (`:358`), and one lantern to the slip head, "lit by whoever is last off the water" (`:359`). The slip head keeps its own lantern, outside the village. These five posts read "dooryard" as the village's shared ground as well as a household's; that reading is yours to confirm (decision 3).
 - **The fire pit.** A wood fire in the hearth ring, on a hall night or a warm evening only.
@@ -796,6 +798,60 @@ It is `option: "B"`: a new layout. Option A, today's pads turned camera-first, i
     - *Recommendation:* approve.
 
 ---
+
+## 15. The tavern street, stage 1 (2026-12-15)
+
+The owner chose option 3 of the tavern-quarter study, a street west of the tavern, to be built in stages. Stage 1 uses only art the game already has. It is not part of this plan's package. The scene step `TavernStreet` places it from its own site Defs, `Data/Regions/StPetersTavernStreet/` (one `IslandYardSiteDef` per piece, ids `yardsite.st_peters_tavern_*`), under the root `StPetersTavernStreet`. `StPetersTavernStreetBuilder` writes the prefabs and the sites. `StPetersTavernStreetClearance` keeps the plant field off them.
+
+| piece | where | made from | notes |
+|---|---|---|---|
+| woodshed | (-17.3, 7.6), door east | `Village_ginnyWoodshed` facing 2, footprint collider | 0.9 m east of the study's spot, to stay off the white gable house's ground |
+| privy | (-15.2, 10.6), door south | the washroom kit's `Outhouse.prefab` | a working outhouse: its door opens and the seat is a toilet |
+| net loft | (-30, 8), gable to the road | `Village_stPetersNetLoft` facing 4, footprint collider | its door is drawn shut and offers nothing, like the net shed's; the ground before it is kept clear |
+| white cedar | (-13.9, 8.2), in the gap between the woodshed and the tavern | `WhiteCedar` variant 2, planted through `AcadianTreeCatalog.Configure` | its foot is behind both front lines, so each wall draws over its edge of the crown |
+| upturned dory | (-21.3, -1.6) | `IslandYard_DoryKeelUp.prefab` | south of the road |
+| two barrel planters, the chalk menu board | the tavern's front wall and south-west corner | yard kit and wharf decor, as the roadside pieces | |
+| woodpile | before the woodshed | wharf decor | moved off the privy's door |
+
+The sheds have no inside, so they have nothing to press, and they cast no shadow, like the tavern, the houses and the fuel shed. Kept clear: the strip north of the tavern (x -13.27 to -1.23, y 11.53 to 14.1), the white gable house's ground (6.84 x 5.44 m at (-24, 8.6)), every lane, the painted road, the stations, the tavern's door, the start and the mailbox (`StPetersTavernStreetTests`).
+
+## 16. The tavern street, stage 2: Basil's house (2026-12-15)
+
+Stage 2 is one house on the south road for Basil Samson, the boat man, on the ground stage 1 kept for it. It is the village's seventh home; the canon's house count (`docs/vision-and-pillars.md`) says seven from this date. Like stage 1 it is not part of this plan's package grid: no lot, yard or walk Def. The plan lists the building (`building.stp_basil_house`) so the house list is whole.
+
+| piece | where | made from | notes |
+|---|---|---|---|
+| Basil's house | (-24, 8.6), door south to the road | the white gable's village sheet at its south-door facing, and the white gable's two rooms stood under it (`StPetersBasilHouse`) | his bed on the ground floor (plan key `basilHouse`); the painted kitchen is his kitchen; the upper room is the white gable's, with no stair stood, as in every white gable |
+| an anchor | (-26.2, 5.2) | yard kit `anchorSet` | west of his walk |
+| sawhorses | (-21.9, 5.0) | yard kit `sawhorses` | east of his walk |
+
+- **Why the white gable.** The plot is 7.87 m wide between the net loft and the woodshed. The harbour gable's 8.26 m does not fit. The red saltbox is the house the player can buy. The white gable's and the cream saltbox's 6.84 x 5.44 m footprint is the plot. The white gable's twin stands 77 m away at the east end of Green Row, in no frame with the tavern street; the cream saltbox stands in the store's frame. Here it has no pickets and none of the family's toys: a boat man's anchor and sawhorses, between a net loft and a woodshed.
+- **Basil's day.** His home station is `station.st_peters.home_basil`, just inside his door. His junction `yard_basil_house` hangs off the tavern's door yard and runs down to the road in front of his door and along it, as the flats lane does. Only his 23:00 block changes: home is now about 17 m from the tavern's door yard instead of about 220 m. `home_sage_b` stays in the station table (ids are append-only), unused. Junior keeps `home_sage_a`.
+- **The step.** The tavern street step stands the house as one prefab instance with a stripped copy of its room, and appends his home row and his junction to the routine tables (`BasilHouseRoutines`). The plant field is closed over the house, its walk to the road, the anchor and the sawhorses.
+- **Not done.** No bathroom: the white gable's rooms paint none, every ground-floor corner holds painted furniture, and its upper storey has no stair stood. No doorstep lantern Def. The walk to the road is the road's own dirt and the meadow, not a painted footpath (paths are painted by the terrain-plan bake). Stage 3 lays stones on it.
+
+## 17. The tavern street, stage 3: the street kit (2026-12-16)
+
+Stage 3 stands the tavern street kit (`docs/art/rigs/tavern-street-kit`): a stone path, a hedge, flowers and a smokehouse, and beside them one pass-6 tree, an old dooryard apple. Each kit picture is imported as the kit's sidecar says (Point, PPU 32, its custom pivot) under `Art/Sprites/TavernStreet`, with one `PropPieceDef` each (`proppiece.tavern_street_*`, `Data/PropPieces/TavernStreet`). The same tavern street step stands them, one site Def and prefab per piece.
+
+| piece | where | notes |
+|---|---|---|
+| stone walk, Basil | (-24.0, 4.75) down to the road's near edge (about y 3.0), 1.2 m | from the foot of his steps to the road's near edge; the base tile |
+| hedge, 1 m, west | cells from x -27.85 to -24.85 at y 3.65, 3 m | on the road's north edge, from Basil's walk west to just short of the fish flake's legs |
+| hedge, 1 m, east | cells from x -23.25 to -19.25 at y 3.65, 4 m | on the road's north edge, from Basil's walk east to just short of the scrub at the verge; the wayside bench stands on its road side |
+| wall bed | (-12.2, 5.5), 2 m | against the tavern's front wall west of the door |
+| flower clumps | daisy (-25.5, 4.6), lupin (-21.0, 4.75), rose (-17.9, -3.35), lupin (-13.3, -3.35) | at Basil's porch and the smokehouse's front corners |
+| old apple | (-27.6, -2.7) | the pass-6 `AppleTree`, variant 1 (the open, crooked one), site `yardsite.st_peters_tavern_old_apple`; on the meadow south of the road, north of the marsh's reeds, its crown 0.9 m clear of the upturned dory (7.2 m tall, crown 9.2 m); its midday shadow reaches the road's south edge, its trunk on the grass. Solid at the trunk only |
+| smokehouse | front wall foot at (-15.6, -3.2), 4 x 3 m | on the meadow south of the road, its back to the road and its door south; solid, no way in, no shadow (like every St Peters building) |
+
+- **The tavern has no stone walk.** The road comes within half a metre of its front step, so a walk cut to the road's near edge was a scrap of stones with a grass hole; the road itself meets the step.
+- **The stone walks are ground decals.** The terrain's last zone (Path) is taken, and a new layer would mean a repaint of the frozen St Peters splat. Each walk is one flat sprite cut from the kit's own tile at the world's texel grid, laid at the floor sorting band under every figure. A stone is laid or left whole by where its centre lies: within the walk's width, not behind the step, and no more than 0.1 m past the road's near edge. A laid stone that touches no other is dropped, and joints are drawn only between two laid stones, so the outer stones meet the grass with no joint round them. The walk starts square at the step and stops in a tidy edge at the road. Its sprite name is excluded from the sun's casters, as every floor piece is.
+- **The hedge** is one prefab per run, one sorter per 1 m cell and one solid band at the kit's thickness. Like the island's shrubs, it draws on the shrubs' lit material (the player shows through it) and casts their shadow. A villager behind it shows from the waist up.
+- **The tavern's 50 cm hedge is left out** (round 2). The lawn's road side runs on the slant the road climbs, the kit's runs are east-west, and between the corner planter, the farm stand and the walk there is no straight 4 m of lawn by the road; a two-cell clump there read as a stray bush.
+- **The old apple is a pass-6 tree** (`docs/art/tree-rig-kit-v6`, `Data/Trees6/AppleTree`), planted through `TreeKit6Plant`: the stepped material, a `TreeStateRenderer` with its four mature shapes, the trees' sun shadow (no round pool, the trunk-foot shade), a reflection and a circle collider the size of its trunk, so a person walks round the trunk and under the crown. It replaces the kit's apple picture, which is gone from the kit, the import, the Defs and the scene (2026-12-16), and stands 0.8 m west of where that stood, so its crown clears the dory.
+- **Seasons.** The other St Peters trees keep their summer leaf all year and only take snow. The old apple goes through its year with the calendar (the season driver, `TreeSeasonBridge`): bare, leaf-out, blossom, summer, fruit, peak and fall at the dates in its Def, each tree on its own number, and takes snow like the rest. A figure behind its crown shows through as a silhouette, as behind every island tree.
+- **The fish flake** on the meadow above the road moved 1.2 m west in all, to (-29.2, 4.516), in the village plan's roadside list (0.8 m at first, 0.4 m more in round 2 to clear the west hedge). The wayside bench moved to the hedge's road side, (-22.0, 3.38), still looking south and 0.45 m clear of the road's walked line. The village pass moved only their transforms and the bench's sorting order.
+- **The plant field** is closed under the new pieces (`StPetersTavernStreetClearance`). A named step (`StPetersTavernStreetReopen`) gives back street-closed cells that nothing still needs, from a ledger of the cells stages 1 to 3 closed. In round 2 it gave back 9 cells; every other ledger cell lies under a piece or in the 1.5 m every St Peters building keeps clear round its rooms (`StPetersBuildingClearance`). That ring makes the straight-edged plain patch before Basil's porch.
 
 ## Appendix A. The prototype's checks
 

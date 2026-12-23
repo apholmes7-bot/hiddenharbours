@@ -19,29 +19,40 @@ MonoBehaviour:
   - StartHour: 6
     StationId: station.st_peters.sage_dooryard
     Activity: 0
-    Why: "out early \u2014 through the same door Basil left by an hour before him,
-      and Basil is still a speck away up the island when he does it"
+    Why: out early through his own door, alone in the cottage since Basil moved to
+      his own house on the tavern street
   - StartHour: 6.5
-    StationId: station.st_peters.flats_head
+    StationId: station.st_peters.flats_dig
     Activity: 1
     Why: west on the painted dirt to the head of the flats, and digs
+    Doing: {fileID: 11400000, guid: 4a0f60854e244b47bb617bea26bfeed7, type: 2}
   - StartHour: 12
     StationId: station.st_peters.store_customer_b
     Activity: 2
     Why: "the long walk in for his dinner \u2014 the middle slot at the counter"
   - StartHour: 14.5
-    StationId: station.st_peters.flats_head
+    StationId: station.st_peters.flats_dig
     Activity: 1
     Why: back out west for the afternoon tide
-  - StartHour: 19
+    Doing: {fileID: 11400000, guid: 4a0f60854e244b47bb617bea26bfeed7, type: 2}
+  - StartHour: 18.5
     StationId: station.st_peters.green_d
     Activity: 3
     Why: in off the flats to the green
   - StartHour: 20.25
     StationId: station.st_peters.tavern_bar_b
     Activity: 3
-    Why: off the green and into the tavern, the middle stool
-  - StartHour: 23.25
+    Why: off the green and into the tavern, stood at the bar by the middle stool, talking
+      to the keeper
+    Doing: {fileID: 11400000, guid: 357e975165e74327833536f2d0e9e782, type: 2}
+    ArriveByStartHour: 1
+  - StartHour: 21.5
+    StationId: station.st_peters.tavern_stage
+    Activity: 3
+    Why: off the bar and up onto the stage with the guitar when the band strikes up
+    Doing: {fileID: 11400000, guid: fe64b5979f2d4fcf92fe470c071d9af6, type: 2}
+    ArriveByStartHour: 1
+  - StartHour: 23
     StationId: station.st_peters.home_sage_a
     Activity: 0
     Why: in, one side of the doorway lane
@@ -113,14 +124,15 @@ MonoBehaviour:
       CrossingCarrierId:
       CrossingSpeedMetresPerSecond: 0
     - StartHour: 14.5
-      StationId: station.st_peters.flats_head
+      StationId: station.st_peters.flats_dig
       Activity: 1
       Why: back out west for the afternoon tide, as any day
       Uninterruptible: 0
       RegionId:
       CrossingCarrierId:
       CrossingSpeedMetresPerSecond: 0
-    - StartHour: 19
+      Doing: {fileID: 11400000, guid: 4a0f60854e244b47bb617bea26bfeed7, type: 2}
+    - StartHour: 18.5
       StationId: station.st_peters.green_d
       Activity: 3
       Why: in off the flats to the green
@@ -136,7 +148,20 @@ MonoBehaviour:
       RegionId:
       CrossingCarrierId:
       CrossingSpeedMetresPerSecond: 0
-    - StartHour: 23.25
+      Doing: {fileID: 11400000, guid: 357e975165e74327833536f2d0e9e782, type: 2}
+      ArriveByStartHour: 1
+      EarlyMinutes: 12
+    - StartHour: 21.5
+      StationId: station.st_peters.tavern_stage
+      Activity: 3
+      Why: off the bar and up onto the stage with the guitar when the band strikes up
+      Uninterruptible: 0
+      RegionId:
+      CrossingCarrierId:
+      CrossingSpeedMetresPerSecond: 0
+      Doing: {fileID: 11400000, guid: fe64b5979f2d4fcf92fe470c071d9af6, type: 2}
+      ArriveByStartHour: 1
+    - StartHour: 23
       StationId: station.st_peters.home_sage_a
       Activity: 0
       Why: in, one side of the doorway lane

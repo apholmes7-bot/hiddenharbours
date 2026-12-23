@@ -160,6 +160,14 @@
       "provenance": "tankerIsoRig.js:475 (starboard of the same pair)"
     }
   ],
+  "ANCHORS": {
+    "helm": {
+      "x": 0,
+      "y": -35.12,
+      "z": 19.72,
+      "provenance": "authored - the skipper's feet just aft of the wheel, on the wheelhouse sole. The room baked into her hull (boat-interiors-kit/boatInteriorRig.js LAYOUT.tanker, level bridge) puts the helm console at y -34.85..-34.30 with the wheel at y -34.35, z 20.90, and the pedestal seat at y -35.60 (footprint -35.86..-35.38); he stands in the gap between seat and console, on the bridge sole z = WZ0 + 0.02 = 19.72 (tankerIsoRig.js: WZ0=19.7), the lobster boat's convention. NOT the rig's const HELM = { x:0.35, y:-34.6, z:20.9 }: that is the seated figure's projection point, inside the console's footprint."
+    }
+  },
   "_excluded": [
     "WASHBOARD \u2014 full-beam steel weather deck inside bulwarks, no washboard strips",
     "windlass drums + mooring winches \u2014 machinery, not tie-offs",

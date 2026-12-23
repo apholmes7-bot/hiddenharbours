@@ -757,6 +757,10 @@ Shader "HiddenHarbours/Water"
         _SunGlitterCell   ("Sun sparkle grid (x,y = cell metres, z = share of cells lit in the lane, w = lives per second)", Vector) = (0.5, 0.25, 0.35, 1.2)
         _SunGlitterDash   ("Sun sparkle dash (x = half length m, y = half thickness m, z = lane half width m, w = share lit outside the lane)", Vector) = (0.09, 0.016, 3.0, 0.15)
         _SunGlitterSpark  ("Sun sparkle brightness (a gain on the sparkle form only)", Range(0,16)) = 1
+        // The sparkles' grid read at a position carried along the wind at the wind chop's own speed, so the glints
+        // ride the ripples that make them instead of blinking on a grid nailed to the world (the dusk clip's
+        // "fixed yellow dashes"). 0 = the world-fixed grid exactly. Twin: WaterLowSun.SparkleDrift.
+        _SunGlitterDrift  ("Sun sparkle drift (0 = a world-fixed grid, 1 = they ride the wind chop)", Range(0,4)) = 0
 
         [Header(LOW SUN (the sea at sunrise and sunset))]
         // The whole frame is multiplied by _DayNightTint after this shader (ADR 0013). Two things go wrong for
@@ -1770,6 +1774,7 @@ Shader "HiddenHarbours/Water"
             float _WaveSwellBand;
             float4 _WaveSwellHarbour, _WaveSwellCove;
             float _WaveSwellFeather;
+            float4 _WaveSwellHarbourShelter; // x harbour swell share (0 = glass), y harbour feather metres (0 = _WaveSwellFeather)
             float4 _WaveFetchGrowth;
             float _WaveFetchFullStrength;
             float _WaveFetchGrowthPower;
@@ -2056,6 +2061,7 @@ Shader "HiddenHarbours/Water"
                 float4 _SunGlitterCell;
                 float4 _SunGlitterDash;
                 float  _SunGlitterSpark;
+                float  _SunGlitterDrift;
                 float4 _LowSunWindow;
                 float4 _LowSunSheen;
                 float4 _LowSunSkyNear;
@@ -4136,10 +4142,23 @@ Shader "HiddenHarbours/Water"
                 float t = saturate(distance / max(_WaveSwellFeather, 1e-3));
                 return t * t * (3.0 - 2.0 * t);
             }
+            // The harbour keeps a share of the swell (x), over its own feather (y, 0 = the basins' one):
+            // SwellShelterSettings.HarbourTransmissionAt, line for line. Share 0 is the glass basin exactly.
+            float SwellHarbourTransmission(float2 p)
+            {
+                float4 b = _WaveSwellHarbour;
+                if (b.z <= 0.0 || b.w <= 0.0) return 1.0;
+                float distance = max(abs(p.x - b.x) - b.z, abs(p.y - b.y) - b.w);
+                float feather = _WaveSwellHarbourShelter.y > 0.0 ? _WaveSwellHarbourShelter.y : _WaveSwellFeather;
+                float t = saturate(distance / max(feather, 1e-3));
+                float open = t * t * (3.0 - 2.0 * t);
+                float share = saturate(_WaveSwellHarbourShelter.x);
+                return (share <= 0.0 || open >= 1.0) ? open : share + (1.0 - share) * open;
+            }
             // Stage C transmission: a swell cannot regrow in the shadow of land.
             #define SWELL_MARCH_BODY(ELEV_FN) \
                 if (_WaveSwell.x <= 0.0) return 1.0; \
-                float transmission = SwellBasinTransmission(worldXY, _WaveSwellHarbour) \
+                float transmission = SwellHarbourTransmission(worldXY) \
                                    * SwellBasinTransmission(worldXY, _WaveSwellCove); \
                 if (transmission <= 0.0) return 0.0; \
                 [unroll] for (int si = 1; si <= FETCH_MARCH_STEPS; si++) \
@@ -5431,11 +5450,23 @@ Shader "HiddenHarbours/Water"
             }
 
             // ---- SUN SPARKLES (the sun path's form 1; twin: WaterLowSun.SparkleLitShare / SparkleLength) ----
-            // A world-fixed grid of cells. Each cell holds at most one short LEVEL dash (this is a 3/4 view: a
+            // A grid of cells, read where SunSparkleDrift has carried it (world-fixed at drift 0). Each cell holds at most one short LEVEL dash (this is a 3/4 view: a
             // glint on a wavelet is foreshortened into a level stroke whatever the sun's bearing). A dash lives
             // one cycle: it is born short, flares to full length and dies short, then the cell draws a new
             // place and a new chance. `lit` is the share of cells lit here (the lane's envelope), so the path
             // is made of MORE glints, never of brighter ones. Pure in (pp, t): nothing is stored.
+            // How far the sparkle grid has been carried by time t: the wind chop's own direction and speed (its
+            // scroll in WindChop, less the shoal term), scaled by _SunGlitterDrift. ADDED to the world position the
+            // grid is read at, the chop's own convention, so the glints move with the ripples. 0 = world-fixed.
+            float2 SunSparkleDrift(float t)
+            {
+                if (_SunGlitterDrift <= 0.0) return float2(0.0, 0.0);
+                float2 dir = normalize(_WindDir.xy + float2(0, 1e-4));
+                float lambda = 1.0 / max(BandFreq(_WindChopScale), 1e-4);
+                float speed = DispersionBandSpeed(_WindChopSpeed, _DispersionChopMult, lambda);
+                return dir * (speed * t * _SunGlitterDrift);
+            }
+
             float SunSparkle(float2 pp, float lit, float t)
             {
                 float2 cellSize = max(_SunGlitterCell.xy, float2(1e-3, 1e-3));
@@ -5744,7 +5775,7 @@ Shader "HiddenHarbours/Water"
                         float  lit = saturate(_SunGlitterCell.z)
                                    * lerp(outside, 1.0, lane * lerp(0.5, 1.0, toward))
                                    * lerp(0.4, 1.6, surf);
-                        sunPathMask = lerp(sunPathMask, SunSparkle(pp, lit, t) * max(_SunGlitterSpark, 0.0), saturate(_SunGlitterForm));
+                        sunPathMask = lerp(sunPathMask, SunSparkle(Pixelize(worldXY + SunSparkleDrift(t)), lit, t) * max(_SunGlitterSpark, 0.0), saturate(_SunGlitterForm));
                     }
 
                     // sun-gated content -> the compensated post-grade bucket (survives the dusk tint).

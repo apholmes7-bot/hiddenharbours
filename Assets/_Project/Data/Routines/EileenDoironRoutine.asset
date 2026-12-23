@@ -29,11 +29,12 @@ MonoBehaviour:
     StationId: station.st_peters.tavern_table_b
     Activity: 2
     Why: her dinner hour in the tavern, the one place open at noon with a table to sit at
+    Doing: {fileID: 11400000, guid: 3730275e0620469bb7742a4b0a2f533d, type: 2}
   - StartHour: 13.25
     StationId: station.st_peters.school_desk
     Activity: 1
     Why: afternoon lessons
-  - StartHour: 17.5
+  - StartHour: 16.5
     StationId: station.st_peters.flats_lookout
     Activity: 3
     Why: 'out the painted dirt path west to the head of the flats: the sun goes down
@@ -41,8 +42,16 @@ MonoBehaviour:
   - StartHour: 19.75
     StationId: station.st_peters.tavern_table_b
     Activity: 3
-    Why: back up the island in the dusk and into the tavern on the way home
-  - StartHour: 22.25
+    Why: back up the island in the dusk and into the tavern on the way home, and she sits at the round table by the door until the band strikes up
+    Doing: {fileID: 11400000, guid: 3730275e0620469bb7742a4b0a2f533d, type: 2}
+    ArriveByStartHour: 1
+  - StartHour: 21.5
+    StationId: station.st_peters.tavern_stage
+    Activity: 3
+    Why: up from the door table when the band strikes up, and onto the stage beside Rose with her tin whistle until it stops
+    Doing: {fileID: 11400000, guid: 392d84605d8d48e0a34734bf06097697, type: 2}
+    ArriveByStartHour: 1
+  - StartHour: 23
     StationId: station.st_peters.home_farmhouse
     Activity: 0
     Why: up the lane and in

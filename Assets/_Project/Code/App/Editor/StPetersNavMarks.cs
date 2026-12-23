@@ -91,6 +91,17 @@ namespace HiddenHarbours.App.Editor
         /// does not hold; the dredged pocket alongside the wharf is where a hull that draws anything
         /// actually stops.</para>
         /// </summary>
+        /// <summary>
+        /// The entrance's turn and mouth marks. The berth moved 21.35 m east onto the wharf extension, and these two
+        /// moved with it (21.5 and 21.35 m), so the last leg into the approach gate (one hull length astern of the berth)
+        /// keeps the length it had and the turn keeps its angle. The mouth now lies in the open −4 m bay east of the
+        /// dredged channel's seaward end. ⚠ The exact values matter to the mark plan: a station laid ON a turn must
+        /// measure as standing on the leg that ends there, and with (283, 26)/(276, 0) the float sum of the legs ran a
+        /// hair past the mouth, so its pair was hung square to the last leg instead of mitred across the turn.
+        /// </summary>
+        public static readonly Vector2 EntranceTurn = new Vector2(283.5f, 26f);
+        public static readonly Vector2 EntranceMouth = new Vector2(276.35f, 0f);
+
         public static NavChannel Entrance => new NavChannel
         {
             Id = "channel.stpeters_entrance",
@@ -99,8 +110,8 @@ namespace HiddenHarbours.App.Editor
             Waypoints = new[]
             {
                 new Vector2(340f, 40f),          // the landfall, out in the −4 m bay
-                new Vector2(262f, 26f),          // the turn onto the approach
-                StPetersBuilder.ApproachFrom,    // square onto the channel's line, ON the −4 m contour
+                EntranceTurn,                    // the turn onto the approach
+                EntranceMouth,                   // square onto the berth's line, in the −4 m bay off the channel
                 new Vector2(StPetersBuilder.DockZonePos.x,
                             StPetersBuilder.DockZonePos.y),  // the dock — derived, never typed
             },
@@ -281,11 +292,28 @@ namespace HiddenHarbours.App.Editor
         /// adopts his paint — is what the marks are derived from. Binding to the concrete class is how
         /// "paint = sail" quietly becomes "paint = sail, except the buoys".</para>
         /// </summary>
-        public static NavMarkPlanResult Plan(ITidalTerrain terrain) =>
-            terrain == null
-                ? new NavMarkPlanResult()
-                : NavMarkPlan.Plan(Channels, Cardinals, terrain.ElevationAt,
-                                   StPetersBuilder.TideMean, StPetersBuilder.TideAmplitude, Tuning);
+        public static NavMarkPlanResult Plan(ITidalTerrain terrain)
+        {
+            if (terrain == null) return new NavMarkPlanResult();
+            var plan = NavMarkPlan.Plan(Channels, Cardinals, terrain.ElevationAt,
+                                        StPetersBuilder.TideMean, StPetersBuilder.TideAmplitude, Tuning);
+            // ⚠ The dory's berth pocket off the wharf head is the water SHE lies in, not fairway. Its dredge is deep
+            // enough to float a buoy, and the entrance's last leg runs close enough that a starboard mark would be
+            // stood a metre off her side. A mark there marks nothing a skipper steers by: refused, not nudged.
+            Rect berth = StPetersBuilder.NorthPocketRectangle;
+            for (int i = plan.Marks.Count - 1; i >= 0; i--)
+            {
+                if (!berth.Contains(plan.Marks[i].At)) continue;
+                plan.Refusals.Add(new NavMarkRefusal
+                {
+                    OwnerId = plan.Marks[i].OwnerId,
+                    At = plan.Marks[i].At,
+                    Reason = $"{plan.Marks[i].Id} would stand in the dory's berth pocket {berth}. Refused, not nudged.",
+                });
+                plan.Marks.RemoveAt(i);
+            }
+            return plan;
+        }
 
         /// <summary>
         /// Stand the marks up. Returns how many were placed. Null-tolerant throughout: a missing def

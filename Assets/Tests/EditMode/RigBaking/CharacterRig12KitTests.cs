@@ -162,8 +162,9 @@ namespace HiddenHarbours.Tests.RigBaking
             foreach (string field in List(Host10, G10 + ".FIELDS"))
             {
                 if (!Host10.EvaluateBool($"Array.isArray({G10}.OPTIONS[{Js(field)}])")) continue;
-                // The rig 10 host also holds the cast's own ramps (CharacterOutfits.CastRamps, e.g. 'drab'),
-                // installed into that host's OPTIONS only and never offered by the rig: they are not rig 10's ids.
+                // Both hosts also hold the cast's own ramps (CharacterOutfits.CastRamps, e.g. 'drab'), installed
+                // into each host's OPTIONS only (after the rig's own ids) and never offered by the rig: they are
+                // not rig 10's ids, and on rig 12 they come after every id compared here.
                 var castOnly = new HashSet<string>(StringComparer.Ordinal);
                 foreach (CharacterOutfits.CastRamp r in CharacterOutfits.CastRamps)
                     if (r.Axis == field) castOnly.Add(r.Key);
@@ -182,6 +183,21 @@ namespace HiddenHarbours.Tests.RigBaking
             CollectionAssert.AreEquivalent(RetiredStances, retired);
             foreach (string r in RetiredStances)
                 CollectionAssert.DoesNotContain(stances, r, $"the retired stance '{r}' is offered again");
+        }
+
+        [Test]
+        public void CastPalette_KeepsTheOriginalDeepAndBlack_AlongsideRig12sDefaults()
+        {
+            Assert.AreEqual("deep", Host12.EvaluateString($"{G12}.BUILDS.deckboss.skin"));
+            Assert.AreEqual("jet", Host12.EvaluateString($"{G12}.BUILDS.deckboss.hair"));
+            Assert.AreEqual(1, Array.FindAll(List(Host12, G12 + ".OPTIONS.skin"), s => s == "deep10").Length);
+            foreach (var (field, table) in new[] { ("skin", "SKINS"), ("hair", "HAIRS") })
+            {
+                string original = $"{G10}.BUILDS.deckboss.{field}";
+                string copy = $"{G12}.castPalette10.deckboss.{field}";
+                Assert.AreEqual(Host10.EvaluateString($"{G10}.palettes.{table}[{original}].join(',')"),
+                                Host12.EvaluateString($"{G12}.palettes.{table}[{copy}].join(',')"), field);
+            }
         }
 
         [Test]

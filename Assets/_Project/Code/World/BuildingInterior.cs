@@ -77,7 +77,7 @@ namespace HiddenHarbours.World
     /// still has no idea a save file exists (rule 4) — and no allocation per frame (rule 5, rule 7).</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed partial class BuildingInterior : MonoBehaviour
+    public sealed partial class BuildingInterior : MonoBehaviour, IFestiveSite
     {
         [Header("What swaps")]
         [Tooltip("The exterior shell's renderer. Switched OFF while the occupant is inside.")]
@@ -271,6 +271,8 @@ namespace HiddenHarbours.World
 
         /// <summary>The facing the footprint is turned to, out of <see cref="Facings"/>.</summary>
         public int Facing => _facing;
+        Transform IFestiveSite.Ground => transform;
+        SpriteRenderer IFestiveSite.ShellRenderer => _shell;
 
         /// <summary>How many facings make a full turn for this building's footprint.</summary>
         public int Facings => _facings;
@@ -531,6 +533,7 @@ namespace HiddenHarbours.World
             RoomFixtureReach.Unregister(this);
             EventBus.Unsubscribe<PlayerWokeAt>(OnPlayerWokeAt);
             PlayerStorey.Report(this, false, 0);
+            ShownRoofedRooms.Set(this, false);
 
             // A house torn down mid-climb must not take the player's legs and the move keys with it. The
             // walk is presentation and the storey is already true, so dropping it costs nothing.
@@ -1016,6 +1019,9 @@ namespace HiddenHarbours.World
             // The mesh reveal, when this building is a mesh dwelling. A component lookup on a transition, not
             // a poll; TryGetComponent does not allocate when nothing is there, which is every sprite house.
             if (TryGetComponent(out IInteriorReveal meshReveal)) meshReveal.Reveal(inside, Level);
+
+            // The lighting is told the cutaway is open on this room (or shut): a fact about the view.
+            ShownRoofedRooms.Set(this, inside);
 
             // Core is told which storey he is on, for things in other modules that stand on a floor.
             PlayerStorey.Report(this, inside, Level);

@@ -5,7 +5,12 @@
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "HiddenHarbours.Core",
-        "HiddenHarbours.Audio"
+        "HiddenHarbours.Audio",
+        "HiddenHarbours.UI",
+        "HiddenHarbours.Tests.Support",
+        "HiddenHarbours.World",
+        "HiddenHarbours.Player",
+        "HiddenHarbours.App"
     ],
     "includePlatforms": [],
     "precompiledReferences": [

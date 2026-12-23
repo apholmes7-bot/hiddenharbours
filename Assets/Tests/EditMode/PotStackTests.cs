@@ -215,8 +215,8 @@ namespace HiddenHarbours.Tests.EditMode
             var decks = AssetDatabase.FindAssets("t:BoatDeckDef", new[] { "Assets/_Project/Data/Boats/Decks" })
                 .Select(gd => AssetDatabase.LoadAssetAtPath<BoatDeckDef>(AssetDatabase.GUIDToAssetPath(gd)))
                 .Where(d => d != null && (d.name.StartsWith("LobsterInshore") || d.name.StartsWith("LobsterStandard") ||
-                                          d.name.StartsWith("LobsterOffshore") || d.name == "CapeIslanderIso")).ToList();
-            Assert.AreEqual(19, decks.Count, "eighteen lobster boats and the Cape Islander");
+                                          d.name.StartsWith("LobsterOffshore") || d.name == "CapeIslanderIso" || d.name == "PuntIso")).ToList();
+            Assert.AreEqual(20, decks.Count, "eighteen lobster boats, the Cape Islander and the Punt");
             List<DeckPotStowageDef> stowages = LoadStowages();
             foreach (BoatDeckDef d in decks)
                 Assert.AreEqual(1, stowages.Count(s => s.Deck == d), $"{d.name}: one stowage");
@@ -247,7 +247,7 @@ namespace HiddenHarbours.Tests.EditMode
                     }
                     else
                     {
-                        Assert.IsFalse(cols[i].AlongHull, $"{s.Id} column {i}: round ends out to the rails");
+                        Assert.AreEqual(s.Deck.name == "PuntIso", cols[i].AlongHull, $"{s.Id} column {i}: only the narrow Punt loads lengthwise");
                         Assert.IsTrue(DeckPotPacker.Fits(r, area.Outline, null), $"{s.Id} column {i} leaves the deck");
                         float e = s.EdgeInsetMeters;
                         Assert.IsTrue(DeckPotPacker.Fits(new Rect(r.x - e, r.y - e, r.width + 2f * e, r.height + 2f * e), area.Outline, null),
@@ -289,6 +289,7 @@ namespace HiddenHarbours.Tests.EditMode
         /// <summary>The cockpit aft of the house after the reserves, five high, round ends out, plus two-high rail stacks. Smaller than the whole-deck estimate
         /// (which counted the house floor and the foredeck); the ranges are the class's, wide enough for its three
         /// regional builds.</summary>
+        [TestCase("PuntIso", 5, 5)]
         [TestCase("Inshore", 20, 35)]
         [TestCase("Standard", 40, 80)]
         [TestCase("Offshore", 80, 130)]

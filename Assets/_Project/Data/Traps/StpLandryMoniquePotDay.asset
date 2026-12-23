@@ -17,31 +17,43 @@ MonoBehaviour:
   RegionSceneName: StPeters
   Season: {fileID: 11400000, guid: bfa82f8edf5b4b9cb1150174c585f9bb, type: 2}
   Trap: {fileID: 11400000, guid: 028d7dace8964b369c36e8b39f67a3d0, type: 2}
-  BerthPosition: {x: 219.2, y: 4.4}
-  BerthHeadingDegrees: 90
+  BerthPosition: {x: 208.5, y: 0.133452}
+  BerthHeadingDegrees: 270
   DraughtMeters: 1.15
   KeelClearanceMeters: 0.2
   LiesToMooring: 1
-  MooringPosition: {x: 232, y: 4.4}
-  MooringHeadingDegrees: 90
+  MooringPosition: {x: 224, y: -17}
+  MooringHeadingDegrees: 270
   AlongsideBeforeDepartSeconds: 120
   AlongsideAfterLandingSeconds: 20
   DepartHour: 6
   DepartJitterMinutes: 20
+  SecondTripPots: 3
+  SecondTripDepartHour: 15.33
   PassageOut:
-  - {x: 226, y: 2.5}
-  - {x: 255, y: 0}
+  - {x: 222, y: -9}
+  - {x: 252, y: -9}
   - {x: 264, y: -30}
   PassageHome:
   - {x: 300, y: -20}
-  - {x: 255, y: 0}
-  - {x: 226, y: 2.5}
+  - {x: 252, y: -7}
+  - {x: 222, y: -7}
   HarbourLegCount: 2
   HarbourSpeed: 2.2
   CruiseSpeed: 4.5
   WorkSpeed: 1.6
   TurnSeconds: 4
   MakeFastSeconds: 8
+  HelmsAlongside: 1
+  TurningRadiusMeters: 4
+  AlongsideRunMeters: 5
+  GatherWayMeters: 3
+  ShedWayMeters: 10
+  BackOffMeters: 6
+  AsternSpeed: 1.5
+  AlongsideStandoffMeters: 1.5
+  AlongsideApproachDegrees: 12
+  AlongsideSwingPivotMeters: 4.3
   StringStart: {x: 268, y: -40}
   StringBearingDegrees: 90
   PotCount: 6
@@ -51,7 +63,7 @@ MonoBehaviour:
   ShoreStack:
     NoStack: 0
     Override: 1
-    OffsetFromLadder: {x: -3.5, y: -0.55}
+    OffsetFromLadder: {x: -1.1, y: 0.816548}
     RowRunsToward: {x: -1, y: 0}
     RowsStepToward: {x: 0, y: 1}
     StacksPerRow: 8
@@ -87,14 +99,18 @@ MonoBehaviour:
   HandHeightMeters: 0.9
   CatchSortingOrder: 30
   LandingRoute:
-  - {x: 213.4, y: 4.4}
-  - {x: 211.5, y: 3.8}
+  - {x: 211, y: 3.033452}
+  - {x: 211, y: 3.8}
   - {x: 203.5, y: 3.8}
-  StepAshoreLocalMeters: {x: 0, y: -4.1}
+  StepAshoreLocalMeters: {x: 1.8, y: -2.5}
   LandingHelmLocalMeters: {x: 0, y: 1}
   LandingStartDelaySeconds: 10
   LandingWalkSpeed: 1.3
-  LadderSeconds: 6
+  LadderSeconds: 4.2
+  LadderUpClip: 18
+  LadderUpClipPlaysBackward: 0
+  LadderClimbLoopSeconds: 1.4
+  LadderClimbSlowestLoopSeconds: 2.4
   CrateLiftSeconds: 3
   CrateSetDownSeconds: 3
   SaleSeconds: 20
@@ -112,7 +128,11 @@ MonoBehaviour:
   DeckCrateFootprintMeters: {x: 0.72, y: 0.56}
   PotAboardYawDegrees: 0
   PotRestAftOfHaulerMeters: 1
+  LandingAnchors: {fileID: 11400000, guid: c8c38e5415365444a8d219b5b872baba, type: 2}
+  HeldCrateSize: {x: 0.5, y: 0.4, z: 0.35}
   CrateCarryOffsetMeters: {x: 0, y: 0.3}
+  CrateCarryAheadMeters: 0.25
+  CrateBehindWithinDegrees: 100
   CounterCrateOffsetMeters: {x: 0, y: 0.5}
   CounterCrateSpacingMeters: 0.7
   CrewStepSeconds: 0.55

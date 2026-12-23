@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+﻿#if UNITY_EDITOR
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -16,8 +16,8 @@ namespace HiddenHarbours.App.Editor
     /// <c>design/npcs-and-routines.md</c> §2's routine system (P3, A Living Working Coast).
     ///
     /// <para><b>⭐ EVERY COORDINATE HERE IS DERIVED.</b> A dooryard comes out of its building's own site
-    /// through <see cref="StPetersInhabitants.Dooryard"/>; the counter's customer side comes out of
-    /// <see cref="StPetersBuilder.GeneralStoreCounterPos"/>; a room point comes out of the baked
+    /// through <see cref="StPetersInhabitants.Dooryard"/>; the store's keeper and customer places come out of
+    /// the store's drawn door frame (<see cref="StPetersVillageStations"/>); a room point comes out of the baked
     /// <c>InteriorFootprint</c>; and two of the three lanes are literally the dirt paths the terrain
     /// painter already paints (<see cref="StPetersStarterSplat.VillageToSlipPath"/> /
     /// <see cref="StPetersStarterSplat.VillageToBarHeadPath"/>) — so a villager walking east is walking on
@@ -65,22 +65,6 @@ namespace HiddenHarbours.App.Editor
         /// other.</summary>
         public const float HousemateStrideMetres = 0.6f;
 
-        /// <summary>
-        /// How far out from the store's COUNTER a customer stands, in metres — the keeper is one stride
-        /// behind it, the customer one stride in front, so it is
-        /// <see cref="StPetersBuilder.StoreCounterStrideMetres"/> again and the two end up 3 m apart:
-        /// comfortably inside the 4 m <c>StallGate.DefaultRange</c> every stall interaction uses, even with
-        /// a slot's sideways offset on top. A customer further out would be a person queueing in the lane
-        /// rather than standing at the counter.
-        ///
-        /// <para>⚠️ It was <c>× 2</c> for one build, which measured from the DOORYARD rather than from the
-        /// counter and put the far slot <b>4.59 m</b> from the keeper — outside the reach, so the shop and
-        /// the shopkeeper came apart into two things to walk up to.
-        /// <c>TheThreeCustomerSlotsAreDistinct_AndAllWithinStallReachOfTheKeeper</c> caught it, and holds
-        /// the bound rather than the number.</para>
-        /// </summary>
-        public const float CustomerStrideMetres = StPetersBuilder.StoreCounterStrideMetres;
-
         /// <summary>How far apart the counter's customer slots stand, ALONG the counter, in metres. Wide
         /// enough that three people at once read as three people and not as one flickering sprite.</summary>
         public const float CustomerSlotStrideMetres = 0.9f;
@@ -100,6 +84,21 @@ namespace HiddenHarbours.App.Editor
         /// sunset spot beside Junior's working one. Toward the village, so the offset can only ever move a
         /// station onto HIGHER ground than the one it was derived from.</summary>
         public const float BesideStationMetres = 3f;
+
+        /// <summary>Raymond's digging spot from Junior's, metres (2026-12-20, the director: Raymond digs beside his
+        /// son): two strides east of him, on the inland side of the same sand (west of Junior the sand is under spring
+        /// high water), so Raymond digs looking out over his son's shoulder toward the bar, clear of Junior's bucket
+        /// (south of Junior), of the barrel (south) and of the lookout (east).</summary>
+        public static readonly Vector2 FlatsDigBesideOffset = new Vector2(1.8f, -0.5f);
+
+        /// <summary>The way Raymond faces at his digging spot: west-north-west, toward Junior and the bar.</summary>
+        public const float FlatsDigBesideHeadingDegrees = 285f;
+
+        /// <summary>How far back along the bar-head road toward the green, in metres, the bar head stands from where the
+        /// road passes nearest Junior's digging spot. The bar head is the flats lane's end and the landing the creek
+        /// boat and the quad use, so it stays on the road's own line; only Junior (and whoever takes the lookout)
+        /// steps down off it onto the sand. About where the road's dirt meets the beach.</summary>
+        public const float BarHeadShortOfDigMetres = 1.5f;
 
         /// <summary>Sample step (m) along a lane when checking it against the terrain. Finer than the
         /// narrowest thing a lane could stray into — the wharf deck is 6 m wide — so a two-metre puddle
@@ -366,11 +365,23 @@ namespace HiddenHarbours.App.Editor
             Add(LaneGinnyPlot, StPetersGinnyPlot.Dooryard, nGreen);
 
             // --- WEST, on the painted dirt: out to the head of the flats where the clam digging is. The
-            //     node is the digger's own validated spot rather than the bar head itself, because the bar
-            //     FLOODS at every tide (crest 0.88 m against a 2.2 m spring high) and a lane must not end
-            //     in the sea.
-            Add(LaneFlatsHead, JuniorSpot, nGreen,
-                InteriorBends(StPetersStarterSplat.VillageToBarHeadPath()));
+            //     node is the bar head where the road meets the sand (BarHeadOn), not the bar itself, because
+            //     the bar FLOODS at every tide (crest 0.88 m against a 2.2 m spring high) and a lane must not
+            //     end in the sea.
+            // Its parent is the tavern's door yard (set below, once that node exists), not the green: the
+            // painted dirt's last stretch to the green runs past the tavern's front, so a walker off the flats
+            // for the tavern used to walk 9.75 m on past its door to the green and back again (promo clip 2).
+            // Its bends are the DRAWN road's (the terrain plan's bar-head road, read from its asset, so the lane
+            // follows the road wherever the plan moves it): off the road at its nearest point to the digger's
+            // spot, along it, and up off it where it passes straight in front of the tavern's door (clip 3: the
+            // lane used to keep only the painter's two interior bends and walked the grass north of the road).
+            Vector2[] road = BarHeadRoadWalk(LoadBarHeadRoad());
+            float doorAlong = TavernDoorAlong(road);
+            // The node is the BAR HEAD on the road (2026-12-15), not Junior's digging spot: the creek visitors and the
+            // quad cross from it, so their way must not walk down to the sand and back. His spot hangs off it as its
+            // own station (StationFlatsDig), a short last walk of his own.
+            Vector2 barHead = BarHeadOn(road);
+            int nFlats = Add(LaneFlatsHead, barHead, nGreen, FlatsBends(road, barHead, doorAlong));
 
             // --- EAST, on the painted dirt: down the island to the slip, then out along the planks. The
             //     slip end lands ON the wharf deck (BerthTo is inside StPetersWharf.DeckFootprint), which
@@ -382,11 +393,162 @@ namespace HiddenHarbours.App.Editor
 
             // --- WEST, on the road past the green: the tavern's door yard (owner, 2026-12-03). Last, so the
             //     committed scene's table gained it as one appended node and every older index stands.
-            Add(LaneTavern, StPetersTavern.Dooryard, nGreen);
+            //     The walk in from the green keeps to the drawn road, on its sea side past the front, clear of the
+            //     post lantern, the kegs, the crate and the rain barrel the road runs past (StPetersTavern
+            //     .FrontPass*), and comes up to the door from the road straight in front of it; the flats hang off
+            //     it (above).
+            int nTavern = Add(LaneTavern, StPetersTavern.Dooryard, nGreen, TavernBends(road, doorAlong));
+            parents[nFlats] = nTavern;
+
+            // --- Basil's house on the tavern street (stage 2, 2026-12-15), appended last so every older index
+            //     stands: off the tavern's door yard, down to the road in front of his door and along it, the way
+            //     the flats lane comes (his door is between the tavern and the flats).
+            Vector2 basilYard = StPetersBasilHouse.Dooryard;
+            Add(LaneBasilHouse, basilYard, nTavern, FlatsBends(road, basilYard, doorAlong));
+
+            // --- The households, batch 1 (2026-12-19): the three village homes' door yards and the west garden,
+            //     appended after Basil's so every older index stands (StPetersFamilies).
+            foreach (StPetersFamilies.Node node in StPetersFamilies.Nodes())
+                Add(node.Name, node.Position, names.IndexOf(node.Parent), node.Bends);
 
             return new LaneTable(names.ToArray(), positions.ToArray(), parents.ToArray(),
                                  viaStart.ToArray(), viaCount.ToArray(), via.ToArray());
         }
+
+        // ---- the bar-head road, as the terrain plan draws it --------------------------------------
+
+        /// <summary>The terrain plan's bar-head road: the drawn dirt the flats lane and the tavern's walk in keep to.</summary>
+        public const string BarHeadRoadAsset = "Assets/_Project/Data/Terrain/StPetersPlan/Path_BarHeadRoad.asset";
+
+        /// <summary>The bar-head road's Def. Refuses (throws) when it is missing: the flats lane follows it.</summary>
+        public static PathDef LoadBarHeadRoad()
+        {
+            var road = AssetDatabase.LoadAssetAtPath<PathDef>(BarHeadRoadAsset);
+            if (road == null)
+                throw new System.InvalidOperationException(
+                    $"[StPetersRoutines] no road at {BarHeadRoadAsset}: the flats lane and the tavern's walk in follow it.");
+            return road;
+        }
+
+        /// <summary>The road's centre line, green end first, as <see cref="TerrainPlanDerivation.PathLineOf"/> lays it
+        /// for the whole plan: the builder's line it names (<see cref="PathDef.LineSource"/>) run on into its join
+        /// points (<see cref="TerrainPlanDerivation.JoinedLine"/>).</summary>
+        public static Vector2[] BarHeadRoadCentre(PathDef road)
+        {
+            Vector2[] source = StPetersTerrainPlan.Line(road.LineSource);
+            PlanPoint[] joined = TerrainPlanDerivation.JoinedLine(road, TerrainPlanMath.Num(source));
+            return joined.Select(p => new Vector2((float)p.X, (float)p.Y)).ToArray();
+        }
+
+        /// <summary>The line walked along the road: its centre, with two neighbouring points nearer each other than
+        /// the road is wide walked as one, at their middle. The joined line's 0.92 m sideways jog at x -40 (where the
+        /// builder's line meets the plan's join points) is a step across the road's own width, not a turn in it; a
+        /// walker who took it would sidestep in the middle of the road.</summary>
+        public static Vector2[] BarHeadRoadWalk(PathDef road)
+        {
+            Vector2[] centre = BarHeadRoadCentre(road);
+            var walk = new List<Vector2>();
+            for (int i = 0; i < centre.Length; i++)
+            {
+                bool merge = i + 1 < centre.Length && i > 0 && i + 1 < centre.Length - 1 &&
+                             Vector2.Distance(centre[i], centre[i + 1]) < road.Width;
+                if (merge) { walk.Add((centre[i] + centre[i + 1]) * 0.5f); i++; }
+                else walk.Add(centre[i]);
+            }
+            return walk.ToArray();
+        }
+
+        /// <summary>How far along <paramref name="road"/> (from its green end) it passes straight in front of the
+        /// tavern's door: where the line from the door yard out the way the door faces
+        /// (<see cref="StPetersTavern.DooryardOffset"/>) first meets it. Throws when it never does.</summary>
+        public static float TavernDoorAlong(Vector2[] road)
+        {
+            Vector2 from = StPetersTavern.Dooryard, dir = StPetersTavern.DooryardOffset.normalized;
+            float travelled = 0f, best = float.MaxValue, along = -1f;
+            for (int i = 0; i + 1 < road.Length; i++)
+            {
+                Vector2 a = road[i], leg = road[i + 1] - a;
+                float len = leg.magnitude;
+                float den = dir.x * leg.y - dir.y * leg.x;
+                if (len > 0f && Mathf.Abs(den) > 1e-6f)
+                {
+                    Vector2 w = a - from;
+                    float t = (w.x * leg.y - w.y * leg.x) / den;     // along the door's line
+                    float u = (w.x * dir.y - w.y * dir.x) / den;     // along this leg, 0..1
+                    if (t >= 0f && u >= 0f && u <= 1f && t < best) { best = t; along = travelled + u * len; }
+                }
+                travelled += len;
+            }
+            if (along < 0f)
+                throw new System.InvalidOperationException(
+                    "[StPetersRoutines] the bar-head road never passes in front of the tavern's door, so the walk in has no way up to it.");
+            return along;
+        }
+
+        /// <summary>The bar head: on the bar-head road's own line, <see cref="BarHeadShortOfDigMetres"/> back toward the
+        /// green from where the road passes nearest <see cref="JuniorSpot"/>.</summary>
+        public static Vector2 BarHeadOn(Vector2[] road)
+        {
+            Polyline.NearestPoint(road, 0, road.Length, JuniorSpot, out float digAlong);
+            return Polyline.PointAlong(road, 0, road.Length, Mathf.Max(0f, digAlong - BarHeadShortOfDigMetres));
+        }
+
+        /// <summary>The bar head, on the terrain plan's drawn road (<see cref="BarHeadOn"/>).</summary>
+        public static Vector2 BarHead => BarHeadOn(BarHeadRoadWalk(LoadBarHeadRoad()));
+
+        /// <summary>The flats edge's bends, child→parent: off the road at its nearest point to <paramref name="flats"/>
+        /// (none when the node is on the road),
+        /// every road point between there and the door, then the road's point in front of the door.</summary>
+        public static Vector2[] FlatsBends(Vector2[] road, Vector2 flats, float doorAlong)
+        {
+            Polyline.NearestPoint(road, 0, road.Length, flats, out float flatsAlong);
+            Vector2 onRoad = Polyline.PointAlong(road, 0, road.Length, flatsAlong);
+            var bends = new List<Vector2>();
+            if (Vector2.Distance(onRoad, flats) > SameBendMetres) bends.Add(onRoad);   // a node on the road needs no step off it
+            float[] at = Alongs(road);
+            for (int k = road.Length - 1; k >= 0; k--)
+                if (at[k] < flatsAlong - SameBendMetres && at[k] > doorAlong + SameBendMetres) bends.Add(road[k]);
+            bends.Add(Polyline.PointAlong(road, 0, road.Length, doorAlong));
+            return bends.ToArray();
+        }
+
+        /// <summary>The tavern edge's bends, child (the door yard) → parent (the green): down to the road in front of
+        /// the door, out to the road's sea side (<see cref="StPetersTavern.FrontPassOffsetMetres"/>) past the post
+        /// lantern, along it past the yard pieces and the rain barrel, then back to the road's own line at the green.</summary>
+        public static Vector2[] TavernBends(Vector2[] road, float doorAlong)
+        {
+            var bends = new List<Vector2> { Polyline.PointAlong(road, 0, road.Length, doorAlong) };
+            float from = doorAlong - StPetersTavern.FrontPassFromMetres, to = doorAlong - StPetersTavern.FrontPassToMetres;
+            if (to <= SameBendMetres)
+                throw new System.InvalidOperationException("[StPetersRoutines] the tavern's front pass runs past the green end of the road.");
+            bends.Add(SeaSide(road, from));
+            float[] at = Alongs(road);
+            for (int k = road.Length - 1; k >= 0; k--)
+                if (at[k] < from - SameBendMetres && at[k] > to + SameBendMetres) bends.Add(SeaSide(road, at[k]));
+            bends.Add(SeaSide(road, to));
+            return bends.ToArray();
+        }
+
+        /// <summary>The point <paramref name="along"/> the road, moved off its centre to the side away from the tavern by
+        /// <see cref="StPetersTavern.FrontPassOffsetMetres"/>.</summary>
+        static Vector2 SeaSide(Vector2[] road, float along)
+        {
+            Vector2 p = Polyline.PointAlong(road, 0, road.Length, along);
+            Vector2 t = Polyline.TangentAlong(road, 0, road.Length, along).normalized;
+            Vector2 n = new Vector2(-t.y, t.x);
+            if (Vector2.Dot(n, StPetersTavern.Site - p) > 0f) n = -n;      // away from the house
+            return p + n * StPetersTavern.FrontPassOffsetMetres;
+        }
+
+        static float[] Alongs(Vector2[] line)
+        {
+            var at = new float[line.Length];
+            for (int i = 1; i < line.Length; i++) at[i] = at[i - 1] + Vector2.Distance(line[i - 1], line[i]);
+            return at;
+        }
+
+        /// <summary>Two bends nearer than this along a road are one (a road point on top of a foot).</summary>
+        const float SameBendMetres = 0.05f;
 
         /// <summary>The bend points of a painted path — everything but its two ends — REVERSED, because
         /// <see cref="RoutineLaneTree"/> stores an edge's via list in child→parent order and the painter
@@ -487,11 +649,10 @@ namespace HiddenHarbours.App.Editor
             Outdoor(StationSageDooryard, sage, HeadingTo(sage, green), LaneSageCottage,
                     "the sage cottage's dooryard — the last house before the shore");
 
-            // --- the store. The KEEPER's spot is the storekeeper's own dooryard (where #354 put her,
-            //     behind the counter #506 baked); the three CUSTOMER slots are the far side of it.
+            // --- the store. The KEEPER's spot is at the store's own counter under the awning, on its porch
+            //     (2026-12-19: the detached counter in the lane is gone); the three CUSTOMER slots are in front of her.
             Vector2 keeper = StPetersInhabitants.Dooryard(StPetersBuilder.GeneralStorePos);
-            Outdoor(StationStoreCounter, keeper, HeadingTo(keeper, green), LaneStore,
-                    "behind the store counter — the storekeeper's own doorstep, unmoved");
+            Outdoor(StationStoreCounter, keeper, HeadingTo(keeper, green), LaneStore, StoreCounterWhy);
             for (int slot = 0; slot < CustomerSlotIds.Length; slot++)
             {
                 Vector2 at = CustomerSlot(slot - 1);   // −1, 0, +1 along the counter
@@ -505,13 +666,10 @@ namespace HiddenHarbours.App.Editor
                     LanePostOffice, "the post office's own doorstep — where you hand in the day's mail");
 
             // --- the working spots, west and east.
-            Outdoor(StationFlatsHead, JuniorSpot, 270f, LaneFlatsHead,
-                    "the head of the flats, a few strides off the wet bucket — where a man who digs for a " +
-                    "living stands, looking west out over the bar (#354's own spot, unmoved)");
-            Vector2 lookout = Toward(JuniorSpot, green, BesideStationMetres);
-            Outdoor(StationFlatsLookout, lookout, 270f, LaneFlatsHead,
-                    "a few strides inland of the digging, looking west — the sun goes down over the bar, " +
-                    "and this is the only place on the island you can watch it do that");
+            Outdoor(StationFlatsHead, BarHead, 270f, LaneFlatsHead, FlatsHeadWhy);
+            Outdoor(StationFlatsLookout, FlatsLookout, 270f, LaneFlatsHead, FlatsLookoutWhy);
+            Outdoor(StationFlatsDig, JuniorSpot, 270f, LaneFlatsHead, FlatsDigWhy);
+            Outdoor(StationFlatsDigBeside, FlatsDigBeside, FlatsDigBesideHeadingDegrees, LaneFlatsHead, FlatsDigBesideWhy);
             Outdoor(StationSlipHead, StPetersLandingLayout.Entry,
                     HeadingTo(StPetersLandingLayout.Entry, BasilSpot),
                     LaneSlipHead,
@@ -527,9 +685,12 @@ namespace HiddenHarbours.App.Editor
                    "the farmhouse hall — the biggest floor on the island, and the only one that seats four");
             Indoor(StationHomeSageA, "sageCottage", -HousemateStrideMetres, LaneSageCottage,
                    "the fisherman's cottage, one side of the doorway lane — Junior's");
+            // Basil's until 2026-12-15, when he moved to his own house on the tavern street (StationHomeBasil). The
+            // station is kept, words and all: ids are append-only, and nobody's routine sends anyone here now.
             Indoor(StationHomeSageB, "sageCottage", HousemateStrideMetres, LaneSageCottage,
                    "the same cottage, the other side — Basil's. Two men of the water under one roof, and " +
                    "two people leaving one door at dawn is a thing you can watch happen");
+            Indoor(StationHomeBasil, StPetersBasilHouse.Name, 0f, LaneBasilHouse, StPetersBasilHouse.HomeWhy);
             Indoor(StationHomeStore, "generalStore", 0f, LaneStore,
                    "the store's own floor — the storekeeper lives over her shop, which is why the shop is " +
                    "dark at night by the same data that draws her asleep");
@@ -538,6 +699,12 @@ namespace HiddenHarbours.App.Editor
             Indoor(StationPostOfficeCounter, "postOffice", 0f, LanePostOffice,
                    "behind the post office counter. ⚠️ Its street door is on the OPPOSITE wall to a " +
                    "house's and 1.68 m off its centre, both MEASURED — see InsideStandPoint");
+
+            // --- the households, batch 1 (StPetersFamilies): their homes, dooryards and places of work.
+            foreach (StPetersFamilies.IndoorRow row in StPetersFamilies.IndoorRows())
+                Indoor(row.Id, row.Building, row.Lateral, row.Lane, row.Why);
+            foreach (StPetersFamilies.OutdoorRow row in StPetersFamilies.OutdoorRows())
+                Outdoor(row.Id, row.Position, row.Heading, row.Lane, row.Why);
 
             // --- the tavern's seats: offsets measured off its barroom, so they follow the building.
             if (interiors.TryGetValue(StPetersTavern.BuildingName, out BuildingInterior tavern) && tavern != null)
@@ -892,6 +1059,10 @@ namespace HiddenHarbours.App.Editor
         /// from <see cref="StPetersTavern.Site"/>, so moving the tavern moves it.</summary>
         public const string LaneTavern = "lane_tavern";
 
+        /// <summary>A stride in front of Basil's door on the tavern street (2026-12-15), off the tavern's door yard.
+        /// Derived from <see cref="StPetersBasilHouse.Site"/>, so moving the house moves it.</summary>
+        public const string LaneBasilHouse = "yard_basil_house";
+
         // Stations.
         const string P = "station.st_peters.";
         public const string StationGreenA = P + "green_a";
@@ -918,6 +1089,9 @@ namespace HiddenHarbours.App.Editor
         public const string StationFarmhouseDooryard = P + "farmhouse_dooryard";
         public const string StationSageDooryard = P + "sage_dooryard";
         public const string StationStoreCounter = P + "store_counter";
+        /// <summary>Why the storekeeper's station is where it is: the store's own counter, under its awning (the
+        /// detached counter that stood across the lane was taken away 2026-12-19).</summary>
+        public const string StoreCounterWhy = "at the store counter under the awning, on the porch by the door";
         public const string StationStoreCustomerA = P + "store_customer_a";
         public const string StationStoreCustomerB = P + "store_customer_b";
         public const string StationStoreCustomerC = P + "store_customer_c";
@@ -926,6 +1100,10 @@ namespace HiddenHarbours.App.Editor
         public const string StationSchoolDesk = P + "school_desk";
         public const string StationFlatsHead = P + "flats_head";
         public const string StationFlatsLookout = P + "flats_lookout";
+        /// <summary>Junior's digging spot on the sand, off the bar head's lane node (2026-12-15).</summary>
+        public const string StationFlatsDig = P + "flats_dig";
+        /// <summary>Raymond's digging spot beside Junior's (2026-12-20), off the same lane node.</summary>
+        public const string StationFlatsDigBeside = P + "flats_dig_b";
         public const string StationSlipHead = P + "slip_head";
         public const string StationWharfHead = P + "wharf_head";
         public const string StationHomeSaltbox = P + "home_saltbox";
@@ -933,6 +1111,9 @@ namespace HiddenHarbours.App.Editor
         public const string StationHomeSageA = P + "home_sage_a";
         public const string StationHomeSageB = P + "home_sage_b";
         public const string StationHomeStore = P + "home_store";
+
+        /// <summary>Basil's home, inside his own house on the tavern street (2026-12-15).</summary>
+        public const string StationHomeBasil = P + "home_basil";
 
         // The tavern's six seats (owner, 2026-12-03): three stools at the bar, three places at the tables.
         public const string StationTavernBarA = P + "tavern_bar_a";
@@ -952,19 +1133,37 @@ namespace HiddenHarbours.App.Editor
         public const string StationTavernFlatKitchen = P + "tavern_flat_kitchen";
         public const string StationTavernFlatArmchair = P + "tavern_flat_armchair";
 
+        // The keeper's other place of work while the bar is open: the kitchen stove in the backroom, through the staff
+        // door behind the bar, where he goes now and then to see to the pot and comes back to the bar.
+        public const string StationTavernStove = P + "tavern_stove";
+
+        // The stage against the barroom's north wall, where the booths stood: the band's place on a music evening.
+        // Its station is the stage's front middle; every part's own spot is measured from it (tavern_band.st_peters).
+        public const string StationTavernStage = P + "tavern_stage";
+
         /// <summary>The keeper's three places upstairs in the flat (storey 1).</summary>
         public static readonly string[] TavernFlatStationIds =
             { StationTavernFlatBed, StationTavernFlatKitchen, StationTavernFlatArmchair };
 
         /// <summary>The tavern's stations, in the order <see cref="StPetersTavern.AllStations"/> lays them: the
-        /// seats, then the keeper's places (behind the bar, the stair foot, then his three upstairs).</summary>
+        /// seats, then the keeper's places (behind the bar, the stair foot, his three upstairs, then the stove), then
+        /// the stage.</summary>
         public static readonly string[] TavernStationIds =
         {
             StationTavernBarA, StationTavernBarB, StationTavernBarC,
             StationTavernTableA, StationTavernTableB, StationTavernTableC,
             StationTavernKeeper, StationHomeTavern,
             StationTavernFlatBed, StationTavernFlatKitchen, StationTavernFlatArmchair,
+            StationTavernStove,
+            StationTavernStage,
         };
+
+        /// <summary>The places of the tavern's music: the stage. Not a customer's seat and not the keeper's; its
+        /// blocks keep the tavern's hours as a seat's do.</summary>
+        public static readonly string[] TavernMusicStationIds = { StationTavernStage };
+
+        /// <summary>The keeper's places of work while the bar is open: behind the bar, and the stove he tends.</summary>
+        public static readonly string[] TavernKeeperWorkStationIds = { StationTavernKeeper, StationTavernStove };
 
         /// <summary>The six places a villager sits as a customer: the tavern's stations less the keeper's. The
         /// hours rule (nobody sent in while it is shut, one block one seat) is about these; the keeper's day
@@ -990,7 +1189,7 @@ namespace HiddenHarbours.App.Editor
         /// checks that every routine asset names one of them — so a typo in a routine is a red test rather
         /// than a villager who quietly stands still for the rest of the milestone.
         /// </summary>
-        public static readonly string[] AllStationIds =
+        public static readonly string[] AllStationIds = new[]
         {
             StationGreenA, StationGreenB, StationGreenC, StationGreenD,
             StationCottageStep, StationCottageGarden, StationGinnyVillageMark,
@@ -1004,15 +1203,20 @@ namespace HiddenHarbours.App.Editor
             StationTavernTableA, StationTavernTableB, StationTavernTableC,
             StationTavernKeeper, StationHomeTavern,
             StationTavernFlatBed, StationTavernFlatKitchen, StationTavernFlatArmchair,
-        };
+            StationTavernStove, StationTavernStage,
+            StationFlatsDig,
+            StationHomeBasil,
+            StationFlatsDigBeside,
+        }.Concat(StPetersFamilies.AllStationIds).ToArray();
 
         /// <summary>Every lane junction this region declares — the names a station may hang off.</summary>
-        public static readonly string[] AllLaneNodeNames =
+        public static readonly string[] AllLaneNodeNames = new[]
         {
             LaneGreen, LaneStore, LaneSchool, LaneFarmhouse, LanePostOffice,
             LaneSaltbox, LaneSageCottage, LaneCottage, LaneGinnyPlot,
             LaneFlatsHead, LaneSlipHead, LaneWharfHead, LaneTavern,
-        };
+            LaneBasilHouse,
+        }.Concat(StPetersFamilies.LaneNodeNames).ToArray();
 
         // =====================================================================================
         //  THE TWO SPOTS THIS FILE SHARES WITH THE ANCHORED PLACEMENT
@@ -1022,6 +1226,27 @@ namespace HiddenHarbours.App.Editor
         /// <see cref="StPetersInhabitants"/>' own derivation rather than retyped, so the man and his
         /// station cannot end up in two places.</summary>
         public static Vector2 JuniorSpot => PersonSpot("JuniorPoirier");
+
+        /// <summary>The flats lookout: <see cref="BesideStationMetres"/> from Junior's spot toward the green, so it is
+        /// on higher ground than the digging and between it and the village.</summary>
+        public static Vector2 FlatsLookout => Toward(JuniorSpot, StPetersBuilder.VillageGreen, BesideStationMetres);
+
+        /// <summary>Raymond's digging spot: <see cref="FlatsDigBesideOffset"/> from Junior's.</summary>
+        public static Vector2 FlatsDigBeside => JuniorSpot + FlatsDigBesideOffset;
+
+        /// <summary>The three flats stations' reasons, as the station table carries them.</summary>
+        public const string FlatsHeadWhy =
+            "the bar head, where the bar-head road meets the sand - the landing the creek boat and the quad cross " +
+            "from, and the end of the lane west (on the road since 2026-12-15)";
+        public const string FlatsDigWhy =
+            "the head of the flats, on the sand above the tide with his barrel up the beach behind him - where a " +
+            "man who digs for a living stands, looking west out over the bar, a few strides down off the road's end";
+        public const string FlatsDigBesideWhy =
+            "two strides east of Junior's digging, on the inland side of the same sand, looking out past him to the " +
+            "bar - where his father digs beside him for part of the afternoon tide";
+        public const string FlatsLookoutWhy =
+            "a few strides inland of the digging, looking west - the sun goes down over the bar, and this is the " +
+            "only place on the island you can watch it do that";
 
         /// <summary>Basil's spot up the wharf, by the same rule.</summary>
         public static Vector2 BasilSpot => PersonSpot("BasilSamson");

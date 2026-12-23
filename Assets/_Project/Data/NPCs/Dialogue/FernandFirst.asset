@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88201f4f4f3247558c87e55aa4fb8ac4, type: 3}
+  m_Name: FernandFirst
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.DialogueDef
+  Id: dialogue.fernand_first
+  FirstLines:
+  - 'Fernand Comeau. Marguerite''s husband. The back room is mine: the ice, the gas, and whatever the boat leaves on the step.'
+  - 'When she walks the mail I mind the counter. I don''t carry the prices in my head the way she does, so I write down what you took.'
+  - 'Our girl is at the university in Antigonish. Eileen says the road doesn''t send them back. I say it sends them home at Christmas.'
+  RepeatLines:
+  - 'Ice is in and the gas is topped up. Of an evening you''ll find the two of us on the green, or at the door table in the tavern.'

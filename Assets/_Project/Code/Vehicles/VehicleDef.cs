@@ -44,6 +44,20 @@ namespace HiddenHarbours.Vehicles
                  "she cannot be drawn OR driven — the wheelbase and lock angles live there.")]
         public VehicleMeshDef Mesh;
 
+        [Tooltip("The model is reserved for job loans or NPCs and has no dealer offer.")]
+        public bool WorkFleetOnly;
+        public TrailerRating[] BallTrailers;
+        public RoadMotor EngineSound;
+
+        [Header("Rear cargo position from the body layout")]
+        public Vector3 CargoSpot;
+        public RoadPalletSlot PalletSlot;
+        public string[] CargoKinds;
+        public bool CoveredCargo;
+        [Min(0)] public float LoadingReach = 1.5f;
+        public bool Fits(string kind) => CargoKinds != null && !string.IsNullOrEmpty(kind)
+            && System.Array.IndexOf(CargoKinds, kind) >= 0;
+
         [Tooltip("The paint jobs this model comes in (one VehiclePaintSchemeDef per file, baked against Mesh). " +
                  "A placement that names none wears one of these, picked from the world seed and the " +
                  "placement's stable key (VehiclePaintPick); empty means every one wears the mesh's own colours. " +

@@ -347,6 +347,8 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `service-use|Art/InteractAffordancePresenter.cs|InteractAffordancePresenter.ResolveTarget|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|Art/MoodGradeDirector.cs|MoodGradeDirector.Tick|GameServices.CurrentRegionId` (2) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|Art/WalkerLights.cs|WalkerLights.FindWalker|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
+- `service-use|Audio/AudioDirector.cs|AudioDirector.PlayerFeet|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
+- `service-use|Audio/AudioDirector.cs|AudioDirector.TickRegionThemes|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
 - `service-use|Boats/DeckIceBox.cs|DeckIceBox.IsAvailable|GameServices.PlayerTransform` (2) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|Core/Cleanliness/CleanlinessResponder.cs|CleanlinessResponder.SayNoSoap|GameServices.PlayerTransform` (1) -- PER PLAYER -- Pass the intended player transform; keep a separate local-view binding where needed.
 - `service-use|Core/Food/FoodEater.cs|FoodEater.FoodEater|GameServices.CurrentRegionId` (1) -- PER PLAYER -- Pass the queried player's region, or an explicit region for world simulation.
@@ -528,6 +530,8 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|App/NpcPotBoats.cs|NpcPotBoats._instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|App/NpcTrawlBoats.cs|NpcTrawlBoats.Instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|App/NpcTrawlBoats.cs|NpcTrawlBoats._instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
+- `static|Art/BoatLampGlowLook.cs|BoatLampGlowLook.Current` (1) -- SHARED -- The one authored table of how a boat's own lamps light her (a Resources asset of reach, strength, colour and bands); it holds no boat's or player's state, so no player-state split is needed.
+- `static|Art/BoatLampGlowLook.cs|BoatLampGlowLook.s_Current` (1) -- SHARED -- The one authored table of how a boat's own lamps light her (a Resources asset of reach, strength, colour and bands); it holds no boat's or player's state, so no player-state split is needed.
 - `static|Art/BoatLampLook.cs|BoatLampLook.Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Art/BoatLampLook.cs|BoatLampLook.s_Current` (1) -- SHARED -- This is immutable metadata, tuning, a comparer or a shared rendering resource; no player-state split is needed.
 - `static|Art/CliffRibWarpDef.cs|CliffRibWarpDef.Current` (1) -- SHARED -- Shared configuration, enum-size metadata or immutable empty rows; keep individual clothing state in the keyed wardrobe.
@@ -576,6 +580,8 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|Boats/RadarContactSource.cs|RadarContactSource.Instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|Boats/RadarContactSource.cs|RadarContactSource._instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|Boats/TrapBuoyPresenter.cs|TrapBuoyPresenter._instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
+- `static|Core/Boats/BoatLampFittingSet.cs|BoatLampFittingSet.Current` (1) -- SHARED -- The one authored table of lamp fittings every hull is built from (a Resources asset); it holds no boat's or player's state, so no player-state split is needed.
+- `static|Core/Boats/BoatLampFittingSet.cs|BoatLampFittingSet.s_Current` (1) -- SHARED -- The one authored table of lamp fittings every hull is built from (a Resources asset); it holds no boat's or player's state, so no player-state split is needed.
 - `static|Core/Boats/DeckOccupantSlots.cs|NoDeckOccupantSlots.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
 - `static|Core/Body/IPlayerStrength.cs|NeutralStrength.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
 - `static|Core/Body/IPlayerStrength.cs|NoCarriedLoad.Instance` (1) -- SHARED -- This is a stateless fallback provider; retain one instance and keep real personal state outside it.
@@ -665,6 +671,7 @@ Added personal globals are recorded debt from main, not permission to introduce 
 - `static|World/Beach/BeachLifeDirector.cs|BeachLifeDirector.Instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|World/Campaign/CampaignBarrierDirector.cs|CampaignBarrierDirector.Instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|World/Conversations/NpcConversationDirector.cs|NpcConversationDirector.Instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
+- `static|World/Routines/RegionVisitorsDirector.cs|RegionVisitorsDirector._instance` (1) -- SHARED -- World presentation registry; retain explicit region and object inputs when more than one region is active.
 - `static|World/Shops/SoldOutSignsDirector.cs|SoldOutSignsDirector._instance` (1) -- SHARED -- This owns world objects or facts; use a session or region registry when both players occupy different places.
 - `static|World/Shops/StoreFrontsDirector.cs|StoreFrontsDirector._instance` (1) -- SHARED -- World presentation registry; retain explicit region and object inputs when more than one region is active.
 
@@ -679,6 +686,5 @@ The stacks of a save stand in the world and are counted against the one pot lock
 - `static|Core/Traps/PotStacks.cs|PlayerPotStacks.ShoreTiers` (1) -- SHARED -- How high a wharf stack goes, copied from the shared pot data.
 - `static|Core/Traps/PotStacks.cs|PlayerPotStacks.AboardCounters` (1) -- SHARED -- A registry of every deck-work controller's worked-pot count, summed (never last-writer-wins), so two boats working pots at once are both counted.
 - `static|App/PlayerPotStacksRuntime.cs|PlayerPotStacksRuntime.AutoBind` (1) -- SHARED -- A fixture switch for the session wiring; selects no player.
-- `static|App/PlayerPotStacksRuntime.cs|PlayerPotStacksRuntime._begun` (1) -- SHARED -- The shared ledger is begun once per session; selects no player.
 - `accessor|App/PlayerPotStacksRuntime.cs|PlayerPotStacksRuntime.LoadDef` (1) -- SHARED -- Loads the shared stacks data asset from Resources; selects no player.
 - `lookup|App/PlayerPotStacksRuntime.cs|PlayerPotStacksRuntime.FindTrap|FindFirstObjectByType<PlacedTrapService>` (1) -- SHARED -- Finds the trap registry service to read a trap's art and mass; resolve it from the region when two regions are live.

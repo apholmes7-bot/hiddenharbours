@@ -409,6 +409,62 @@ namespace HiddenHarbours.Art
             set { _sideOffset = value.x; _bowOffset = value.y; }
         }
 
+        // ---- the hull mount: where the lamp's LENS is, on the hull she is bolted to ------------------
+        // The beam used to start at MountOffsetMetres on the ROOT's flat plane: the lamp's x and y with
+        // its height dropped and the ¾ projection ignored, so on a mesh hull it began metres below and
+        // ahead of the lamp (the wheelhouse front, or the waterline under the bow). A hull mount names
+        // the lamp's full rig point; her lamps (BoatLamps) push its posed world point here every
+        // LateUpdate, and the beam's quad starts at it. The WATER term keeps MountOffsetMetres: the sea
+        // is lit from the point on her plane under the lamp, which is what that offset is.
+        private bool _hullMounted;
+        private Vector3 _hullMountRig;
+        private bool _lensPosed;
+        private Vector2 _lensLocal;
+
+        /// <summary>Is this beam bolted to a hull fitting (its lens posed by the hull's lamps)?</summary>
+        public bool HullMounted => _hullMounted;
+
+        /// <summary>The fitting's lens in the hull's rig metres (+x starboard, +y bow, +z up).</summary>
+        public Vector3 HullMountRigMetres => _hullMountRig;
+
+        /// <summary>Bolt the beam to a hull's searchlight fitting: its lens at this rig point.</summary>
+        public void MountOnHull(Vector3 rigMetres)
+        {
+            _hullMounted = true;
+            _hullMountRig = rigMetres;
+            _lensPosed = false;
+            MountOffsetMetres = new Vector2(rigMetres.x, rigMetres.y);
+        }
+
+        /// <summary>Unbolt it (the hull she is on has no searchlight fitting): the beam goes back to its
+        /// plane offset.</summary>
+        public void UnmountFromHull()
+        {
+            _hullMounted = false;
+            _lensPosed = false;
+        }
+
+        /// <summary>The lens's world point this frame, from the hull's posed child. Called by the hull's
+        /// lamps after she is posed and before the light quads are.</summary>
+        public void PoseLensAt(Vector3 lensWorld)
+        {
+            if (!_hullMounted) return;
+            _lensLocal = LensOffsetInRoot(transform.worldToLocalMatrix, lensWorld);
+            _lensPosed = true;
+            if (_light != null) _light.OriginOffset = _lensLocal;
+        }
+
+        /// <summary>A world point restated as the root-plane offset the beam's quad starts from. Pure, so
+        /// the fitting tests ask the same question the game does.</summary>
+        public static Vector2 LensOffsetInRoot(Matrix4x4 rootWorldToLocal, Vector3 lensWorld)
+        {
+            Vector3 l = rootWorldToLocal.MultiplyPoint3x4(lensWorld);
+            return new Vector2(l.x, l.y);
+        }
+
+        /// <summary>Where the beam's quad starts, in this root's plane: the posed lens when hull-mounted.</summary>
+        private Vector2 QuadOrigin => _hullMounted && _lensPosed ? _lensLocal : new Vector2(_sideOffset, _bowOffset);
+
         /// <summary>
         /// Throw the light switch. Turning the beam OFF must leave NOTHING lit, and the beam reaches the frame by
         /// TWO independent mechanisms (ADR 0016), so both are shut down here: the additive <see cref="SceneLight"/>
@@ -522,7 +578,7 @@ namespace HiddenHarbours.Art
             _light.ReachMetres = _range;
             // The bow anchor: forward along the boat heading (transform.up) plus any side offset. SceneLight
             // throws the cone along this transform's up, so the beam already points along the bow.
-            _light.OriginOffset = new Vector2(_sideOffset, _bowOffset);
+            _light.OriginOffset = QuadOrigin;
         }
 
         private void Update()
@@ -574,7 +630,7 @@ namespace HiddenHarbours.Art
             _light.Range = _range * Mathf.Clamp(_quadGlowScale, 0.05f, 1f);
             _light.Color = _color;
             _light.FlickerAmount = _flickerAmount;
-            _light.OriginOffset = new Vector2(_sideOffset, _bowOffset);
+            _light.OriginOffset = QuadOrigin;
 
             float wayFactor = 1f;
             if (_dimWhenStationary)

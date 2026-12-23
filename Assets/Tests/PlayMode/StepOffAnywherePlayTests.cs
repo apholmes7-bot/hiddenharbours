@@ -69,7 +69,7 @@ namespace HiddenHarbours.Tests.PlayMode
             // THE PIER, exactly as the region registers it: its own footprint, its own measured deck.
             var pierGo = Spawn("StPetersWharf");
             _pier = pierGo.AddComponent<StandablePlatform>();
-            _pier.Configure("wharf.st_peters", StPetersWharf.DeckFootprint(),
+            _pier.Configure("wharf.st_peters", StPetersWharf.WholeFootprint() /* the scene's one floor: landing and extension */,
                             StPetersWharf.DeckElevationFrom(GameServices.TidalTerrain));
 
             _playerGo = Spawn("Player");
@@ -163,7 +163,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// <summary>The plank cell nearest her berth — where a player standing on the pier would be.</summary>
         private static Vector3 PlanksBesideHer()
         {
-            Rect deck = StPetersWharf.DeckFootprint();
+            Rect deck = StPetersWharf.WholeFootprint();
             return new Vector3(StPetersBuilder.DoryMooredPos.x, deck.yMax - 0.5f, 0f);
         }
 
@@ -184,7 +184,7 @@ namespace HiddenHarbours.Tests.PlayMode
             _playerGo.transform.position = PlanksBesideHer();
             yield return null;
 
-            Rect deck = StPetersWharf.DeckFootprint();
+            Rect deck = StPetersWharf.WholeFootprint();
             float deckY = StPetersWharf.DeckElevationFrom(GameServices.TidalTerrain);
             var said = new System.Text.StringBuilder(
                 $"[step-off/probe] surfaces={StandableSurfaces.Count}; pier deck rect {deck} at " +
@@ -265,13 +265,13 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(_switcher.CanStepAshore(),
                 "she is lying against a wharf; that is what stepping ashore IS");
 
-            Assert.IsTrue(StPetersWharf.DeckFootprint().Contains(landing),
-                $"the landing {landing} is not on the pier's planks {StPetersWharf.DeckFootprint()} — " +
+            Assert.IsTrue(StPetersWharf.WholeFootprint().Contains(landing),
+                $"the landing {landing} is not on the pier's planks {StPetersWharf.WholeFootprint()} — " +
                 "a step ashore that puts you in the water is not a step ashore");
 
             Debug.Log($"[step-off] she lies at {StPetersBuilder.DoryMooredPos} on " +
                       $"{StPetersBuilder.DoryMooredHeadingDegrees:F0}°; the planks answer at {landing}, " +
-                      $"inside the deck {StPetersWharf.DeckFootprint()}.");
+                      $"inside the deck {StPetersWharf.WholeFootprint()}.");
         }
 
         /// <summary>…and the whole round trip, through the shipping verb rather than the predicates.</summary>
@@ -297,8 +297,116 @@ namespace HiddenHarbours.Tests.PlayMode
 
             Assert.AreEqual(ControlMode.OnFoot, _switcher.Mode,
                 "she never got off — the boarding move either refused or never landed");
-            Assert.IsTrue(StPetersWharf.DeckFootprint().Contains((Vector2)_playerGo.transform.position),
+            Assert.IsTrue(StPetersWharf.WholeFootprint().Contains((Vector2)_playerGo.transform.position),
                 $"she stepped off to {_playerGo.transform.position}, which is not on the planks");
+        }
+
+        /// <summary>
+        /// ⭐ <b>Off the extension head, at the bottom and the top of the tide.</b> Her berth moved with the
+        /// wharf head (2026-12-19), so the whole round of the starting dory is walked again where she lies now:
+        /// from the top of the player's own ladder along dry planks to beside her, aboard, onto her thwart, and
+        /// rowed out of her berth — afloat the whole way at a spring low and a spring high.
+        ///
+        /// <para>The walk is the plank surface itself, sampled every quarter metre on the way a player goes; the
+        /// rest goes through the shipping verb and her oars, with the clock pinned so a stroke is seconds.</para>
+        /// </summary>
+        [UnityTest]
+        public IEnumerator OffTheExtensionHead_SheIsWalkedTo_Boarded_AndRowedOut([Values(-1f, 1f)] float tide)
+        {
+            float captureBefore = Time.captureDeltaTime, scaleBefore = Time.timeScale;
+            Time.captureDeltaTime = 1f / 50f;
+            Time.timeScale = 1f;
+            try
+            {
+                _tide.Level = StPetersBuilder.TideMean + tide * StPetersBuilder.TideAmplitude;
+                string water = tide < 0f ? "spring low" : "spring high";
+                ServeTheFixtureBerth();
+
+                // 1. The walk: off the top of his ladder, across the extension and along it to beside her.
+                Rect planks = StPetersWharf.WholeFootprint();
+                var ladderTop = new Vector2(StPetersWharf.PlayerLadderPosition().x, planks.yMin + 0.5f);
+                Vector2 beside = PlanksBesideHer();
+                var turn = new Vector2(ladderTop.x, beside.y);
+                foreach (var (from, to) in new[] { (ladderTop, turn), (turn, beside) })
+                {
+                    int steps = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(from, to) / 0.25f));
+                    for (int i = 0; i <= steps; i++)
+                    {
+                        Vector2 p = Vector2.Lerp(from, to, i / (float)steps);
+                        Assert.IsTrue(StandableSurfaces.TryGetDeckElevationNow(p, out float deck),
+                            $"at {water} ({_tide.Level:F2} m) the walk to her leaves the planks at {p}");
+                        Assert.Greater(deck, _tide.Level, $"at {water} the planks at {p} are under water");
+                    }
+                }
+
+                // 2. Aboard.
+                _playerGo.transform.position = beside;
+                yield return null;
+                Assert.IsTrue(_switcher.WithinBoardReach(), $"at {water} she is out of reach of the planks beside her");
+                Assert.IsTrue(HiddenHarbours.Tests.Support.TimedBoarding.BeginInteract(_switcher), $"E boards her at {water}");
+                yield return SettleTheMove();
+                Assert.AreEqual(ControlMode.OnDeck, _switcher.Mode, $"at {water} boarding never put him on her deck");
+
+                // 3. Her thwart, and the oars.
+                var deckDef = _dory.GetComponent<BoatDeckAreas>().Deck;
+                Vector3 seat = deckDef.HelmStationLocalMeters;
+                _playerGo.GetComponent<DeckWalkController>().SnapToDeckLocal(new Vector2(seat.x, seat.y));
+                yield return null;
+                Assert.IsTrue(_switcher.WithinHelmReach(), $"at {water} he is not at her thwart");
+                Assert.IsTrue(_switcher.BeginInteract(), $"E at her thwart seats him at {water}");
+                yield return SettleTheMove();
+                Assert.AreEqual(ControlMode.Aboard, _switcher.Mode, $"at {water} he never took her oars");
+
+                // 4. Out the way her berth was surveyed (StPetersNorthPocketTests' escape): stern first down its
+                // marks, off the planks and south-east out of her pocket onto the approach, then on past his
+                // stern. Ahead along the face instead runs her up the shoaling water west of her pocket at a
+                // spring low, which is the shore and was never her way out; straight astern runs her out of the
+                // pocket's east end onto the bank.
+                var input = _dory.GetComponent<DevBoatInput>();
+                Vector2 berth = StPetersBuilder.DoryMooredPos;
+                var marks = new[]
+                {
+                    berth + new Vector2(2.3f, -1.7f), berth + new Vector2(4.2f, -3.7f),
+                    new Vector2(berth.x + 6f, 2f), new Vector2(berth.x + 8f, 1f),
+                };
+                Vector2 open = marks[marks.Length - 1];
+                const float passing = 1f, arrived = 1.5f, budget = 90f, swing = 45f, pivotOnly = 60f;
+                float clock = 0f;
+                bool everAground = false;
+                for (int m = 0; m < marks.Length; m++)
+                {
+                    float near = m == marks.Length - 1 ? arrived : passing;
+                    while (clock < budget && Vector2.Distance(_dory.transform.position, marks[m]) > near)
+                    {
+                        // Stern first: her STERN is aimed at the mark and both oars back water.
+                        float error = Vector2.SignedAngle(-_dory.transform.up, marks[m] - (Vector2)_dory.transform.position);
+                        float turnOars = Mathf.Clamp(error / swing, -1f, 1f);
+                        float back = Mathf.Abs(error) > pivotOnly ? 0f : -1f;
+                        // OarYawTorque: the starboard oar pulling harder swings her to port (a positive angle).
+                        input.DriveOars(Mathf.Clamp(back - turnOars, -1f, 1f), Mathf.Clamp(back + turnOars, -1f, 1f), false);
+                        yield return null;
+                        clock += Time.deltaTime;
+                        if (_dory.IsAground && !everAground)
+                            Debug.Log($"[dory-head] {water}: first touched at {_dory.transform.position} heading " +
+                                      $"{_dory.transform.eulerAngles.z:F0} after {clock:F1} s, bed under her root " +
+                                      $"{GameServices.TidalTerrain.ElevationAt(_dory.transform.position):F2} m");
+                        everAground |= _dory.IsAground;
+                    }
+                }
+                input.DriveOars(0f, 0f, false);
+                float left = Vector2.Distance(open, _dory.transform.position);
+                Debug.Log($"[dory-head] {water} {_tide.Level:F2} m: walked " +
+                          $"{Vector2.Distance(ladderTop, turn) + Vector2.Distance(turn, beside):F1} m of planks, boarded, " +
+                          $"rowed {clock:F1} s out to {_dory.transform.position} ({left:F2} m from the approach mark " +
+                          $"{open}), aground {everAground}");
+                Assert.IsFalse(everAground, $"at {water} she touched bottom rowing out of her berth");
+                Assert.LessOrEqual(left, arrived, $"at {water} {clock:F0} s at the oars left her {left:F2} m short of the approach");
+            }
+            finally
+            {
+                Time.captureDeltaTime = captureBefore;
+                Time.timeScale = scaleBefore;
+            }
         }
 
         // =============================================================================================

@@ -739,11 +739,31 @@ namespace HiddenHarbours.App.Editor
 
         /// <summary>
         /// Ned's letter — the opening's other piece, and the one thing that stayed behind when the cottage
-        /// went. It reads as lying on the ground where the hearth used to be, a few strides from where you
-        /// wake; it is the PLAYER's letter at the PLAYER's spawn, so it belongs to the opening and not to
-        /// Ginny. The vacated site gets nothing else: an empty lot is what an empty lot looks like.
+        /// went. It is the PLAYER's letter at the PLAYER's spawn, so it belongs to the opening and not to
+        /// Ginny.
+        /// <para>⚠ MOVED 2026-12-15 (owner ruling): it lay on the ground at (−2, 10.5), where the hearth used to
+        /// be — which is inside the tavern's footprint now (x −13.27 to −1.23, y 5.85 to 11.53). It waits in a
+        /// MAILBOX a few strides north-west of where you wake: the box's post foot stands here, on the green's
+        /// grass at +6.0 m, 3.8 m from the spawn (5, 0), 2.5 m clear of the starting tools around it and 4 m off
+        /// the lane up to the green, so it neither blocks the start nor offers itself on the first frame (the
+        /// interactor's reach is 1.8 m). The letter is read AT the box.</para>
+        /// <para>⚠ MOVED AGAIN 2026-12-15 (round 2): standing alone in the grass at (1.5, 1.5) it read as a post
+        /// lost in a field. A mailbox stands at the road, so its post foot is here: on the grass a metre south of
+        /// the painted edge of the road past the green (the road's south edge is at y ≈ 6.1 from x 1 to 4.75),
+        /// beside the road and not on it. That is 5.7 m from the spawn, the road edge nearest where you wake,
+        /// inside the game lens from the spawn (half height 7 m), and 4.8 m from the bench.</para>
         /// </summary>
-        public static readonly Vector3 NedsLetterPos = new Vector3(-2f, 10.5f, 0f);     // where the hearth was
+        public static readonly Vector3 NedsLetterPos = new Vector3(2.5f, 5.1f, 0f);     // the mailbox's post foot
+
+        /// <summary>
+        /// ⭐ JUNIOR'S WORKING SPOT, the head of the flats — his own value since 2026-12-15 (it used to be the wet
+        /// bucket's spot plus (4, 2.5), which put him on the island's grass at +4.98 m). Here he stands on the
+        /// sand of the bar head's upper beach, painted ground +2.83 m: 0.6 m clear of spring high water (2.2 m),
+        /// so the tide never reaches his feet; the ground under him is drawn as sand with dune grass (the terrain paints that band from 1.6 m to 4.2 m) and the bare sand starts 2.5 m west of him. Between the bar
+        /// head's beach lines at y −1.5 and −4.5, 3 m south of the road, and his lane comes off the road's
+        /// west end straight to him across the sand. He faces west, over the bar.
+        /// </summary>
+        public static readonly Vector3 JuniorFlatsPos = new Vector3(-59.5f, -3f, 0f);
         // ⭐ The wet bucket belongs AT THE WATER, and on this island that means the HEAD OF THE FLATS — the
         // last dry ground before the sandbar's cobble spine runs out west. The ground here is +4.49 m
         // (measured off the analytic profile — the same beach-band point the old island had it at), about
@@ -755,7 +775,48 @@ namespace HiddenHarbours.App.Editor
         // (ground 4.49 m) ended up 2.3 m above the highest tide, i.e. up the beach, and
         // StPetersVillageTests caught it. At −59 the ground is 3.02 m — 0.8 m clear of spring high, which
         // is the same "dry, but only just" it had before (it was 0.99 m clear).
-        public static readonly Vector3 WetBucketPos  = new Vector3(-59f, 0f, 0f);
+        // ⚠ MOVED 2026-12-15 (owner ruling): the greybox square stood in the middle of the bar-head road. It is
+        // JUNIOR'S BARREL now, 3.1 m from his working spot (JuniorFlatsPos), up the beach behind him to the
+        // south-east: painted ground +3.47 m, 1.27 m clear of spring high water, still on the bar's footprint and
+        // still "at the water" (the bare flats are four metres west). It stands between the bar head's beach
+        // lines at y −4.5 and −7 (1.25 m off each), 5.75 m south of the road and 3.1 m from the end of his lane.
+        public static readonly Vector3 WetBucketPos  = new Vector3(-58f, -5.75f, 0f);
+
+        /// <summary>The barrel's art: the open seawater barrel from the St Peters work props rig (one ¾ view, water
+        /// showing in the mouth, two iron hoops). Its pivot is the barrel's foot.</summary>
+        public const string WetBucketBarrelSheet = "Assets/_Project/Art/Sprites/StPeters/WorkProps/seawaterBarrel.png";
+        public const string WetBucketBarrelSprite = "seawaterBarrel";
+
+        /// <summary>The letter in the box: a sheet of paper drawn as an overlay on the mailbox's door, from the same
+        /// rig as the barrel (<c>docs/art/rigs/st-peters-work-props-kit</c>). It shows while the letter is unread.</summary>
+        public const string MailboxLetterSheet = "Assets/_Project/Art/Sprites/StPeters/WorkProps/nedsLetter.png";
+        public const string MailboxLetterName = "Letter";
+
+        /// <summary>Where the letter sits on the box, from the post foot: the rig's own projected offset (8 px right
+        /// and 24 px up at 32 px a metre), so the paper lies in the door.</summary>
+        public static readonly Vector3 MailboxLetterOffset = new Vector3(0.25f, 0.75f, 0f);
+
+        /// <summary>The letter draws this many orders in front of the box it sits in.</summary>
+        public const int MailboxLetterOrderAboveBox = 1;
+
+        /// <summary>The letter's mailbox: the black YardLane post box, door to the east (toward the spawn), red
+        /// flag up. One sprite, pivot at the post's foot.</summary>
+        public const string MailboxSheet = "Assets/_Project/Art/Sprites/Yard/YardAndLane/YardLane_mailboxEastBlack.png";
+
+        /// <summary>The child the letter's bubble hangs from, and its height above the post foot: just over the
+        /// box's lid (the box's top edge is 1.06 m up the 1.22 m sprite), where a person's would be over their
+        /// head.</summary>
+        public const string MailboxBubbleAnchorName = "BubbleAnchor";
+        public const float MailboxBubbleAnchorHeight = 1.35f;
+
+        /// <summary>A sprite from a sheet: the one named, or the sheet's only sprite when no name is given. Null
+        /// when it is missing (the caller falls back to the greybox square).</summary>
+        public static Sprite LoadSubSprite(string sheet, string name)
+        {
+            Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath(sheet).OfType<Sprite>().ToArray();
+            if (name == null) return sprites.Length == 1 ? sprites[0] : null;
+            return sprites.FirstOrDefault(s => s.name == name);
+        }
 
         // --- THE FIVE BUILDINGS (§5.1: "three clapboard houses, a one-room school, a general store") ----
         // ⭐ AUTHORED, NOT SCATTERED (ADR 0002: author identity, simulate variety). A village is the one
@@ -798,17 +859,6 @@ namespace HiddenHarbours.App.Editor
             (new Vector2(VillageHearthPos.x, VillageHearthPos.y) +
              new Vector2(StartSpawnPos.x, StartSpawnPos.y)) * 0.5f;
 
-        /// <summary>
-        /// How far out past the storekeeper's own doorstep the general store's COUNTER stands, in metres —
-        /// one stride nearer the lane than she is, so you meet the counter and then her behind it.
-        ///
-        /// <para>It has to stay well inside <c>StallGate.DefaultRange</c> (4 m, the reach every stall
-        /// interaction uses) or the shop and the shopkeeper come apart into two things to walk up to —
-        /// the same margin <c>NineMileCreekPeople.ByHisTruckMetres</c> keeps between the buyer and his
-        /// till, for the same reason.</para>
-        /// </summary>
-        public const float StoreCounterStrideMetres = 1.5f;
-
         /// <summary>Whose counter the general store's is — the seller id every vendor on it carries, and
         /// the id a catalog row in Marguerite's dialogue opens her book against. Stock is CONTENT now
         /// (CatalogListing): the listings name this seller, so adding to her shelf is one asset and never
@@ -816,68 +866,12 @@ namespace HiddenHarbours.App.Editor
         public const string StoreSellerId = "seller.leblancs";
 
         /// <summary>
-        /// The counter keeps its offset in the store's drawn door frame.
+        /// Where the store's trade stands: at the counter drawn under the store's own awning, kept in the store's
+        /// drawn door frame (StPetersVillageStations.json). It has no picture of its own since 2026-12-19, when the
+        /// detached counter that stood across the lane was taken away; its keeper stands in front of it.
         /// </summary>
         public static Vector3 GeneralStoreCounterPos => StPetersVillageStations.Current["GeneralStoreCounter"].Position;
 
-        /// <summary>
-        /// Dresses the general store's counter in the REAL baked fixture, turned so its service face
-        /// meets the customer walking up from <see cref="VillageGreen"/>.
-        ///
-        /// <para><b>The art only. Nothing here moves the counter.</b> Its position is
-        /// <see cref="GeneralStoreCounterPos"/> and the five vendors, the market, the buyer and the sell
-        /// point are all components on that one GameObject — so the stand-point every one of them is
-        /// reached at is the transform this method is handed, and this method never touches it. The
-        /// fixture's pivot is its GROUND CENTRE, which is why no offset is needed and why adding one
-        /// would sink it: under the ¾ camera the near half of the footprint projects below that point.</para>
-        ///
-        /// <para><b>The facing is derived, never typed.</b> <c>ShopFixtureCatalog.FacingToward</c> reads
-        /// the bake's own per-facing service-face anchors through <c>BuildingFacing</c> — the same call
-        /// that aims every shop door and every village house, and the reason there is one piece of sign
-        /// reasoning in the repo instead of two. A counter that faced the wrong way would read as an art
-        /// bug, and the arithmetic version of this got a schoolhouse 92° wrong before #495 measured it.</para>
-        ///
-        /// <para>Falls back to the tinted placeholder, loudly, when the fixture has not been baked or
-        /// sliced — a checkout that has not run the bake still gets a village it can trade in.</para>
-        /// </summary>
-        static void PlaceStoreCounterArt(GameObject counterGo, Sprite fallbackSprite)
-        {
-            var fixture = HiddenHarbours.Art.Editor.ShopFixtureCatalog.Find("counter", "generalStore");
-            if (fixture.IsValid)
-            {
-                int facing = HiddenHarbours.Art.Editor.ShopFixtureCatalog.FacingToward(
-                    fixture, counterGo.transform.position, VillageGreen);
-                Sprite baked = HiddenHarbours.Art.Editor.ShopFixtureCatalog.LoadFacing(fixture, facing);
-                if (baked != null)
-                {
-                    // Configure pins unit scale, identity rotation, a white tint (this REPLACES a tinted
-                    // placeholder — a leftover tint would multiply through the baked art) and YSortSprite.
-                    HiddenHarbours.Art.Editor.ShopFixtureCatalog.Configure(counterGo, fixture, baked);
-                    return;
-                }
-
-                Debug.LogWarning(
-                    $"[StPetersBuilder] the store counter's facing {facing} has no sprite — its sheet is " +
-                    $"missing or unsliced ({fixture.SheetPath}). Standing the placeholder instead. " +
-                    "⚠️ A sheet can be Multiple-mode and still not be sliced this kit's way: run " +
-                    "Hidden Harbours ▸ Art ▸ Bake Shop Fixtures, then ▸ Slice Shop Fixture Sheets.");
-            }
-            else
-            {
-                Debug.LogWarning(
-                    "[StPetersBuilder] no baked counter in the shop-fixture contract, so the store is " +
-                    "trading over a tinted rectangle. Run Hidden Harbours ▸ Art ▸ Bake Shop Fixtures.");
-            }
-
-            var sr = counterGo.GetComponent<SpriteRenderer>();
-            if (sr == null) sr = counterGo.AddComponent<SpriteRenderer>();
-            sr.sprite = fallbackSprite;
-            sr.color = new Color(0.55f, 0.42f, 0.28f);   // a shop counter in oiled wood, until art lands
-            sr.sortingOrder = HiddenHarbours.Art.Editor.ShopFixtureCatalog.SortingOrder;
-            counterGo.transform.localScale = new Vector3(1.6f, 0.9f, 1f);
-            if (counterGo.GetComponent<YSortSprite>() == null)
-                counterGo.AddComponent<YSortSprite>();   // walk-up prop: layers by world Y (see the freezer)
-        }
 
         // --- St Peters DOCK / mooring geometry (the persistent rig binds here; mirrors the cove pattern) ---
         // ⭐ THE DOCK IS ON THE EAST END, opposite the sandbar (§5.1a, ruled 2026-07-23): you walk out the
@@ -998,12 +992,12 @@ namespace HiddenHarbours.App.Editor
             Mathf.Atan2(StPetersWharf.AxisInward().x, StPetersWharf.AxisInward().y) * Mathf.Rad2Deg;
 
         /// <summary>
-        /// Where along the pier she lies — <b>abreast of the head's north pilehead</b>
-        /// (<c>StPetersWharf.Fittings</c> stands one at <c>HeadCellX + 0.5</c>, <c>MaxCellY + 0.5</c>).
-        /// The north face carries exactly one fitting and this is it, so a small boat tied up there is
-        /// tied to something rather than parked beside nothing.
+        /// Where along the pier she lies — <b>abreast of the head's north pilehead</b>, and the head is the
+        /// EXTENSION's now (<c>StPetersWharf.ExtensionFittings</c> stands one at its north-east corner, inset
+        /// as the landing's). She showed just past the old head; with the pier carried on east she lies just
+        /// past the new one (director's choice, 2026-12-19), tied to something rather than parked beside nothing.
         /// </summary>
-        public static float DoryMooredX => StPetersWharf.DeckFootprint().xMax - StPetersLandingLayout.StandingInset;
+        public static float DoryMooredX => StPetersWharf.ExtensionFootprint().xMax - StPetersLandingLayout.StandingInset;
 
         /// <summary>
         /// How far north she lies: the pier's NORTH face, plus the fendering gap, plus her own
@@ -1071,9 +1065,10 @@ namespace HiddenHarbours.App.Editor
         public static float AlongsideBerthY =>
             StPetersWharf.MooringFaceY - AlongsideFenderGapMetres - ArrivalHullHalfBeamMetres;
 
-        /// <summary>Where along the face she lies: <b>abreast of the ladder</b> — the one fitting on
-        /// this pier whose whole job is getting a person between a boat and the planks.</summary>
-        public static float AlongsideBerthX => StPetersWharf.LadderPosition().x;
+        /// <summary>Where along the face she lies: <b>abreast of the player's ladder</b> on the extension's south
+        /// face — the one fitting whose whole job is getting a person between a boat and the planks. (The landing's
+        /// own ladder berth, west of it, is the island lobster boat's.)</summary>
+        public static float AlongsideBerthX => StPetersWharf.PlayerLadderPosition().x;
 
         /// <summary>Her inboard gunwale — the rail you step from. Derived, so the step ashore is
         /// measured off the HULL rather than off the pier's centre-line (which is what left the old
@@ -1155,6 +1150,26 @@ namespace HiddenHarbours.App.Editor
         public static Rect NorthPocketRectangle => Rect.MinMaxRect(
             NorthPocketFrom.x - NorthPocketHalfWidth, DoryMooredY - NorthPocketHalfWidth,
             NorthPocketTo.x + NorthPocketHalfWidth, DoryMooredY + NorthPocketHalfWidth);
+
+        // --- THE SOUTH LANE POCKET: the island lobster boat's water past a boat lying at the extension ----------
+        // A third local cut on the same only-ever-downward rule, south of the wharf: her way in and out past the
+        // player's berth, her turning water off her ladder berth, and her mooring. Sized to the water her plan
+        // actually sweeps (StPetersBerthingTests walks every pose of it against the bed). Its west end stops short
+        // of the beach slip, which keeps drying; it only ever lowers the bed, so no channel or pocket gets shallower.
+
+        /// <summary>West end of the lane pocket's centre-line.</summary>
+        public static readonly Vector2 LanePocketFrom = new Vector2(212f, -9f);
+        /// <summary>East end of the lane pocket's centre-line.</summary>
+        public static readonly Vector2 LanePocketTo = new Vector2(246f, -9f);
+        /// <summary>The flat bottom, y −13.5 to −4.5: her lane in at y −7 and out at y −9 with her hull and half a
+        /// metre round it, and the turns off her berth and onto her mooring. The shoulder takes it to y −15.1 and −2.9.</summary>
+        public const float LanePocketThalwegHalfWidth = 4.5f;
+        public static float LanePocketHalfWidth => LanePocketThalwegHalfWidth + BerthPocketShoulderMetres;
+        /// <summary>The same dredge as the channel it opens off.</summary>
+        public static float LanePocketBedElevation => ApproachBedElevation;
+        public static Rect LanePocketRectangle => Rect.MinMaxRect(
+            LanePocketFrom.x - LanePocketHalfWidth, LanePocketFrom.y - LanePocketHalfWidth,
+            LanePocketTo.x + LanePocketHalfWidth, LanePocketTo.y + LanePocketHalfWidth);
 
         /// <summary>ADR 0028: the ground renders as the splat-shaded field and the painter skips the
         /// ground/fringe tile layers. Flip to false and rebuild for the tiled-coast A/B.</summary>
@@ -1393,11 +1408,7 @@ namespace HiddenHarbours.App.Editor
             // Nulls are FILTERED, not tolerated: a missing asset would otherwise be a dead rung he cycles
             // into. The picker is NOT the fleet: being on it sells nothing.
             //
-            // The punts are the one nuance. boat.punt is NOT a dev-only hull — she is a REAL purchasable M1
-            // boat (PuntOffer, ₲1800) and lives in OwnedFleet's registry; she rides the picker so her new iso
-            // skin can be felt against the others, not because the picker owns her. Her upgraded engine
-            // (boat.punt_upgraded) is a picker rung ONLY: deliberately no ShipwrightOffer, because a
-            // purchasable engine upgrade is real economy work nobody has asked for (rule 8).
+            // Both punts are sold at the yard. The registered Punt links its upgraded variant by data.
             //
             // ⚠️ EVERY "TAILS THE CYCLE / position N" CLAIM BELOW IS HISTORICAL. Each paragraph records
             // why a hull was ADDED and where she landed AT THE TIME she arrived, and each of the Cape, the
@@ -1536,7 +1547,7 @@ namespace HiddenHarbours.App.Editor
                 PlayerStartPos   = StartSpawnPos,
                 BoatMooredPos    = DoryMooredPos,
                 BoatPictureDatum = StPetersLandingLayout.DatumElevation,
-                BoatPier = StPetersWharf.DeckFootprint(),
+                BoatPier = StPetersWharf.WholeFootprint(),   // she lies off the extension's north face
                 BoatMooredHeadingDegrees = DoryMooredHeadingDegrees,   // she lies ALONGSIDE, not athwart
                 TideGatedWalk    = true,
                 CurrentSceneName = SceneName,
@@ -1583,13 +1594,14 @@ namespace HiddenHarbours.App.Editor
             // house. StPetersGinnyPlot places it. That is a live cold-chain change — freezing a catch
             // was three metres from the spawn and is now an 85 m walk inland — and nothing in the
             // economy was retuned to match.
+            // ⭐ 2026-12-15: Junior's barrel — the wharf's bait barrel art (WetBucketBarrelSprite), untinted at unit
+            // scale, foot on the ground point. A barrel that SHOWS its water is an art ask; the square it replaces
+            // was a blue greybox marker. StPetersLayerRefresh's flats-head step writes the same into the scene.
             var wetGo = new GameObject("WetBucketSpot");
-            wetGo.transform.position = WetBucketPos;   // the head of the flats — the last dry ground
+            wetGo.transform.position = WetBucketPos;   // Junior's barrel, up the beach behind his working spot
             var wetSr = wetGo.AddComponent<SpriteRenderer>();
-            wetSr.sprite = waterSprite;
-            wetSr.color = new Color(0.25f, 0.45f, 0.60f);   // a seawater barrel, reads wet
+            wetSr.sprite = LoadSubSprite(WetBucketBarrelSheet, WetBucketBarrelSprite) ?? waterSprite;
             wetSr.sortingOrder = 3;   // pre-Play default only; the YSortSprite below OWNS the order
-            wetGo.transform.localScale = new Vector3(0.9f, 0.9f, 1f);
             wetGo.AddComponent<WetBucketPoint>();
             wetGo.AddComponent<YSortSprite>();   // walk-up prop: layers by world Y (see the freezer above)
 
@@ -2035,7 +2047,8 @@ namespace HiddenHarbours.App.Editor
             // in the first hour instead of explained in a tooltip.
             var storeCounter = new GameObject("GeneralStoreCounter");
             storeCounter.transform.position = GeneralStoreCounterPos;
-            PlaceStoreCounterArt(storeCounter, waterSprite);
+            // No picture of its own (2026-12-19: "Counter needs to be removed as the in store counter should be the
+            // store counter"): it stands at the counter drawn under the store's awning, and carries the trade.
 
             // The wallet is the persistent services root's (St Peters IS the start scene, so it is in this
             // scene rather than behind a proxy — the cove's pattern, not the creek's).
@@ -2184,11 +2197,28 @@ namespace HiddenHarbours.App.Editor
 
             // "Ned's Letter" on the cottage step — the remembered presence (no inherited dory; the boat is
             // bought + mended). Read it to set read_logbook. A small book-sized marker if the art's absent.
-            var letterGo = MakeNpc("NedsLetter", NedsLetterPos, null,
+            // ⭐ 2026-12-15: it waits in a MAILBOX near the spawn (the black YardLane box; its raised red flag is
+            // drawn on the art, and the letter itself shows in the door until it is read). The
+            // bubble hangs from the box's own anchor, not head height. StPetersLayerRefresh's flats-head step
+            // writes the same into the scene.
+            var letterGo = MakeNpc("NedsLetter", NedsLetterPos, LoadSubSprite(MailboxSheet, null),
                                    waterSprite, new Color(0.62f, 0.47f, 0.30f));
-            letterGo.transform.localScale = new Vector3(0.6f, 0.8f, 1f);
             var letterIt = letterGo.AddComponent<Interactable>();
             ConfigureInteractableNpc(letterIt, nedNpc);
+            var letterAnchor = new GameObject(MailboxBubbleAnchorName).transform;
+            letterAnchor.SetParent(letterGo.transform, false);
+            letterAnchor.localPosition = new Vector3(0f, MailboxBubbleAnchorHeight, 0f);
+            letterIt.ConfigureBubbleAnchor(letterAnchor);
+            // The letter itself, in the box's door, drawn only until it has been read.
+            var paper = new GameObject(MailboxLetterName);
+            paper.transform.SetParent(letterGo.transform, false);
+            paper.transform.localPosition = MailboxLetterOffset;
+            var paperSr = paper.AddComponent<SpriteRenderer>();
+            paperSr.sprite = LoadSubSprite(MailboxLetterSheet, null);
+            var boxSr = letterGo.GetComponent<SpriteRenderer>();
+            paperSr.sortingLayerID = boxSr.sortingLayerID;
+            paperSr.sortingOrder = boxSr.sortingOrder + MailboxLetterOrderAboveBox;
+            paper.AddComponent<ShownWhileFlagUnset>().Configure(OnboardingFlags.ReadLogbookKey, paperSr);
 
             // --- THE ISLAND'S OWN PEOPLE (M1 §7.1) -------------------------------------------------------
             // Ginny and the letter are the OPENING; these five are the PLACE. §7.1 asks for "4–6 named
@@ -2561,6 +2591,8 @@ namespace HiddenHarbours.App.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
             terrain.ConfigureNorthPocket(NorthPocketFrom, NorthPocketTo, NorthPocketHalfWidth,
                                          NorthPocketThalwegHalfWidth, NorthPocketBedElevation);
+            terrain.ConfigureLanePocket(LanePocketFrom, LanePocketTo, LanePocketHalfWidth,
+                                        LanePocketThalwegHalfWidth, LanePocketBedElevation);
         }
 
         /// <summary>Write the sector ring onto a serialized array field. Element-wise rather than by

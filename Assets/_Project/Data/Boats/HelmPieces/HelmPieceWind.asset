@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2199b30c0b4f44339ca6f07f071add82, type: 3}
+  m_Name: HelmPieceWind
+  m_EditorClassIdentifier:
+  Id: helm_piece.wind
+  Size: {x: 112, y: 144}
+  Body: {fileID: 2800000, guid: 96f6565aa57d401a816fb71ff9a64eaf, type: 3}
+  Overlay: {fileID: 2800000, guid: eb9a115b9bc2466a9919c5a90bab9cf2, type: 3}
+  Parts:
+  - Name: needle
+    Sheet: {fileID: 2800000, guid: c8eebe27380b4e7c96f16dd945b7d902, type: 3}
+    At: {x: 13, y: 29}
+    Cell: {x: 87, y: 87}
+    Frames: 72
+    Columns: 23
+    LinesPerState: 4
+    StateRows: 2
+    AtEach: []

@@ -1,0 +1,27 @@
+{
+  "schema": "fleet-cargo/1",
+  "id": "vehicle.compact_tractor",
+  "rig": "tractor-kit/tractorIsoRig.js",
+  "sidecar": "gameplay/vehicles/tractorIsoRig.compactTractor.gameplay.json",
+  "pick": "compactTractor",
+  "derivedFromRigSha256": "0a385697ad5eec2a823df1492225276ca01663c059a229b021800a478c5456c7",
+  "cargo": {
+    "payloadKg": 0,
+    "basis": "No stowage surface. Coupling, saddle and lifting implements are separate.",
+    "axles": [
+      {
+        "kind": "front",
+        "y": [
+          0.95
+        ]
+      },
+      {
+        "kind": "rear",
+        "y": [
+          -0.85
+        ]
+      }
+    ],
+    "bays": []
+  }
+}

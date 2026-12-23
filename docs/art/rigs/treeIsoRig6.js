@@ -90,20 +90,26 @@
     pb3: '#C0BCAE', pa3: '#A9AB99',                   // birch and aspen bark, lit
     or1: '#6D4321', or2: '#9B6434',                   // oak russet, mid and high
     e5: '#7E2A20', e6: '#A8432A', e7: '#C8752E', e8: '#C1A040', e9: '#917A2C',   // leaf dark red, red, orange, yellow, gold
+    // the apple's own (APPLE_TONES): each sits between two tones above, so nothing new is out of the set's range
+      bl1: '#B98E98', bl2: '#E0C9D0',   // apple blossom: a cool rose for the thin shade step, a light cool pink; the white is the master foam
   };
   const PALETTE_EXTENSION = ['t0', 'sp2', 'sp3', 'bs3', 'mp2', 'mp3', 'tm2', 'tm3', 'wp2', 'wp3', 'cb2', 'cb3', 'bk2', 'bk3', 'pg1', 'pa2', 'pb3', 'pa3',
-    'or1', 'or2', 'e5', 'e6', 'e7', 'e8', 'e9'];   // the TREE SET: for trees only, not the master ramp
+    'or1', 'or2', 'e5', 'e6', 'e7', 'e8', 'e9', 'bl1', 'bl2'];   // the TREE SET: for trees only, not the master ramp
   const PAL_RGB = {}; for (const k in PALETTE) PAL_RGB[k] = h2r(PALETTE[k]);
   const R4 = (a, b, c, d) => [a, b, c, d];
 
   // ---- MATERIALS: the ramp table's columns ------------------------------------------------------
-  const MAT = { NONE: 0, FOL_A: 1, FOL_B: 2, BARK: 3, TWIG: 4, SNOW: 5 };
-  const MAT_KEYS = ['none', 'folA', 'folB', 'bark', 'twig', 'snow'];
+  // FRUIT (the apple, the one species that bears): a seventh column, after the six every species has, so the other
+  // trees' ramp tables keep their six columns and an old reader's columns are where they were. A species that bears
+  // lists it in its own material keys (matKeysOf); its fruit wears its leaves' ramp in every state but the ripe one.
+  const MAT = { NONE: 0, FOL_A: 1, FOL_B: 2, BARK: 3, TWIG: 4, SNOW: 5, FRUIT: 6 };
+  const MAT_KEYS = ['none', 'folA', 'folB', 'bark', 'twig', 'snow'], MAT_ALL = MAT_KEYS.concat('fruit');
   const SNOW_RAMP = R4('fogG', 'haze', 'foam', 'foam');
   const BARK = R4('t0', 'tar', 'bk2', 'bk3');                    // pass 4's bark: deep, warm shade, mid and lit browns; twigs alike
   const BIRCH_BARK = R4('bk2', 'pg1', 'pa2', 'pb3');             // pass 4's warm white birch bark over warm greys (its twigs stay brown)
   const ASPEN_BARK = R4('bk2', 'pg1', 'pa2', 'pa3');             // pass 4's grey-green aspen bark over the same greys
   const TWIG = R4('t0', 'tar', 'bk2', 'bk2');                    // a bare crown's fine twigs: one step darker than the bark, never its lit brown
+  const APPLE_BARK = R4('t0', 'tar', 'pg1', 'bk3'), APPLE_BARK_BARE = R4('t0', 'tar', 'tar', 'bk2');   // bare (and fallen) limbs: a step darker, so the spurs read against the sky              // an old apple's rough bark: grey-brown over the warm shade grey, brown-black under
   const ev = (folA, flushA) => ({ summer: { folA, folB: folA, bark: BARK, twig: TWIG }, flush: { folA: flushA, folB: folA, bark: BARK, twig: TWIG } });
 
   // ---- STATES: what a tree can be on a given day ------------------------------------------------
@@ -114,6 +120,8 @@
     leafout: { shape: 'thin', wind: 0.80 },
     summer:  { shape: 'full', wind: 1.00 },
     flush:   { shape: 'full', wind: 1.00 },     // conifers: pale new tips in early summer
+    blossom: { shape: 'full', wind: 0.90 },     // the apple: whole leaf masses in pink and white among the green
+    fruit:   { shape: 'full', wind: 1.00 },     // the apple: ripe red apples in the summer crown
     peak:    { shape: 'full', wind: 1.00 },
     fall:    { shape: 'fall', wind: 0.75 },
   };
@@ -215,9 +223,40 @@
         { peak: { folA: R4('wood', 'e9', 'e7', 'e8'), folB: R4('wood', 'e9', 'e9', 'e7') }, fall: { folA: R4('wood', 'e9', 'e7', 'e8'), folB: R4('tar', 'wood', 'e9', 'e7') } }],
       paleBark: true,
       year: [['bare', 0], ['leafout', 13], ['summer', 21], ['peak', 66], ['fall', 74], ['bare', 80]], turnDays: 5, stagger: 4 },
+    // THE APPLE: an old dooryard apple, the one species pass 4 never had. Its form is drawn by pass 4's own broadleaf
+    // builder from `form4` below (pass 4's species fields, in its own words), lent to TreeRig4 in memory and never written
+    // into its file or its species list (lend4); then pass 6's apple rules (APPLE) and its twig form make it old: low,
+    // wide, a short leaning trunk that splits low into crooked limbs, an open crown of separate masses, drooping boughs.
+    { key: 'AppleTree', name: 'Apple (old dooryard)', latin: 'Malus domestica', form: 'round', evergreen: false,
+      real: 7.2, crown: 9.2, dbh: 0.42, wind: [0.050, 3.0],
+      ramps: {
+        bare: { folA: R4('t0', 'kelp', 'cb2', 'cb3'), folB: R4('t0', 'kelp', 'cb2', 'cb3'), bark: APPLE_BARK_BARE, twig: TWIG, fruit: R4('t0', 'kelp', 'cb2', 'cb3') },
+        leafout: { folA: R4('kelp', 'cb2', 'cb3', 'tm3'), folB: R4('kelp', 'cb2', 'cb3', 'cb3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('kelp', 'cb2', 'cb3', 'tm3') },
+        blossom: { folA: R4('kelp', 'bl1', 'bl2', 'foam'), folB: R4('kelp', 'cb2', 'bl2', 'foam'), bark: APPLE_BARK, twig: TWIG, fruit: R4('kelp', 'bl1', 'bl2', 'foam') },
+        summer: { folA: R4('t0', 'kelp', 'cb2', 'cb3'), folB: R4('t0', 'kelp', 'cb2', 'cb3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('t0', 'kelp', 'cb2', 'cb3') },
+        fruit: { folA: R4('t0', 'kelp', 'cb2', 'cb3'), folB: R4('t0', 'kelp', 'cb2', 'cb3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('e5', 'e6', 'e6', 'e6') },
+        peak: { folA: R4('tm2', 'tm3', 'e9', 'e8'), folB: R4('kelp', 'tm2', 'tm3', 'e9'), bark: APPLE_BARK, twig: TWIG, fruit: R4('tm2', 'tm3', 'e9', 'e8') },
+        fall: { folA: R4('tm2', 'e9', 'e8', 'e8'), folB: R4('kelp', 'tm2', 'e9', 'e8'), bark: APPLE_BARK_BARE, twig: TWIG, fruit: R4('tm2', 'e9', 'e8', 'e8') },
+      },
+      fruit: true, fallThin: 0.30,
+      year: [['bare', 0], ['leafout', 12], ['blossom', 18], ['summer', 26], ['fruit', 50], ['peak', 66], ['fall', 74], ['bare', 82]], turnDays: 6, stagger: 4,
+      form4: { form: 'round', grain: 'small', barkGrain: 'furrow', fol: '#4c7036', bark: '#5c5246', fall: '#b09a3a', wind: [0.050, 3.0, 0.40, 0.7], sigma: 0.058, trans: 0.8,
+        shimmer: [0.40, 0.04], under: '#9aa77c', fork: 0.28, nP: 6, curve: 'oak', kink: 0.30, limbR: [0.85, 0.55, 0.25], cycF: 0.64, chF: 0.44, underOpen: 0.80,
+        flor: 0.22, hang: 2, secs: 1, secAt: 0.4, droop: 0.22, fill: 1.0 } },
   ];
   const byKey = {}; SPECIES.forEach(s => { byKey[s.key] = s; s.worldH = s.real * M2PX; s.states = Object.keys(s.ramps); s.shapes = s.evergreen ? ['full'] : SHAPES.slice(); });
   const need = (key) => { const sp = byKey[key]; if (!sp) throw new Error('TreeRig6: unknown species key "' + key + '" (pass 6 draws ' + SPECIES.map(s => s.key).join(', ') + ')'); return sp; };
+  const matKeysOf = (key) => need(key).fruit ? MAT_ALL : MAT_KEYS;   // the ramp table's columns for this species
+  // LEND4: a species pass 4 never had (the apple) is lent to TreeRig4 in memory, by key only, the first time pass 6
+  // needs its form: pass 4's own builder, leaves and traced shadow then draw it from its `form4` fields as they draw
+  // any of pass 4's trees. Nothing is written to pass 4's file, its SPECIES list (what the game bakes) is not touched,
+  // and the ten trees pass 4 has are never lent (their own entries are used, as before).
+  function lend4(sp) {
+    const P4 = root.TreeRig4; if (!sp.form4 || !P4 || !P4.byKey || P4.byKey[sp.key]) return;
+    const s4 = Object.assign({ key: sp.key, name: sp.name, latin: sp.latin, real: sp.real, crown: sp.crown, dbh: sp.dbh }, sp.form4);
+    s4.worldH = s4.real * P4.M2PX; s4.h = s4.worldH; s4.w = s4.crown * P4.M2PX; s4.birch = !!s4.pale; s4.lent = 'TreeRig6';
+    P4.byKey[sp.key] = s4;
+  }
   const sizeOf = (o) => { o = o || {}; if (o.size != null) return +o.size; const st = o.stage || 'mature'; if (!(st in STAGES)) throw new Error('TreeRig6: unknown stage "' + st + '"'); return STAGES[st]; };
   const stageName = (size) => STAGE_KEYS.find(k => Math.abs(STAGES[k] - size) < 1e-6) || null;
 
@@ -228,7 +267,8 @@
   function rampOf(key, state, u) {
     const sp = need(key), r0 = sp.ramps[state]; if (!r0) throw new Error('TreeRig6: ' + key + ' has no state "' + state + '"');
     const v = u && typeof u === 'object' ? u.variant : peakOf(key, u), alt = v > 0 && sp.peaks && sp.peaks[v - 1] && sp.peaks[v - 1][state], r = alt ? Object.assign({}, r0, alt) : r0;
-    return { none: null, folA: r.folA, folB: r.folB, bark: r.bark, twig: r.twig, snow: SNOW_RAMP };
+    const o = { none: null, folA: r.folA, folB: r.folB, bark: r.bark, twig: r.twig, snow: SNOW_RAMP };
+    if (sp.fruit) o.fruit = r.fruit; return o;
   }
   // the ramp table's rows: one per state, then one per extra peak variant of each state it changes ([row name, state, variant])
   function rampRows(key) {
@@ -282,6 +322,7 @@
   // limb, and every leaf mass as ONE clump whose lobes are that mass's ellipsoids. So the silhouette, the fork,
   // the sky gaps, the root flare and the true height are pass 4's by construction, for every variant and stage.
   // Pass 4 space: x across, y down the sheet (baseY the ground), z toward the camera  ->  here: east, south, up.
+  const OPEN_CROWN = { };   // species whose crown keeps no heart mass (see buildFrom4)
   const INWARD_H = 0.08, INWARD_EL = 50 * Math.PI / 180, REROOT_EL = 45 * Math.PI / 180;   // a side limb running back in by 8 % of the height, under 50 deg, re-roots to rise at 45 deg or steeper
   // RISE (the oak): pass 4's oak side limbs leave the fork at 30 to 40 degrees and steepen toward their mass, so bare
   // they sweep out low and turn up, a U. Each chain of segments from the stem to its mass is laid again on one curve
@@ -332,7 +373,8 @@
   }
   function buildFrom4(sp, size, variant) {
     const P4 = globalThis.TreeRig4; if (!P4 || !P4.model) throw new Error('TreeRig6: load treeIsoRig4.js first; pass 6 takes its tree forms from it');
-    const g = P4.model(sp.key, { size, season: 'summer', variant }).g, T = newTree(sp, size, variant);
+    lend4(sp);
+    const g =P4.model(sp.key, { size, season: 'summer', variant }).g, T = newTree(sp, size, variant);
     const W3 = (x, y, z) => [x - g.cx, z, g.baseY - y];
     T.H = g.H; T.trunkR = g.trunkR;
     if (g.env.ell) { const e = g.env.ell; T.env = { c: W3(e.x, e.y, 0), r: [e.rx, e.rz, e.ry] }; }
@@ -355,7 +397,10 @@
       limb(T, o.a, bowOf(sp, o.a, o.b, o.stem, T.limbs.length), o.b, o.r0, o.r0 === L[6] ? L[7] : Math.min(L[7], o.r0), L[8] === 2 ? MAT.BARK : MAT.TWIG, o.stem ? 0 : 1 + L[9], o.stem ? 0 : 1);
     }
     joinLimbs(T);
-    const by = new Map(); for (const c of g.clumps) { if (!by.has(c.m)) by.set(c.m, []); by.get(c.m).push(c); }
+    // an OPEN CROWN (the old apple): pass 4's broadleaf fills its crown's heart with one deep mass (its last), so the
+    // crown is one silhouette; the apple leaves it out, so its leaf masses stand apart with sky and limbs between them
+    const heartM = OPEN_CROWN[sp.key] && !sp.evergreen ? g.clumps.reduce((a, c) => Math.max(a, c.m), -1) : null;
+    const by = new Map(); for (const c of g.clumps) { if (c.m === heartM) continue; if (!by.has(c.m)) by.set(c.m, []); by.get(c.m).push(c); }
     for (const [m, list] of by) {
       const main = list.reduce((A, B) => A.rx * A.ry * A.rz >= B.rx * B.ry * B.rz ? A : B), c = W3(main.x, main.y, main.z);
       const lobes = list.filter(q => q !== main).map(q => ({ o: sub(W3(q.x, q.y, q.z), c), r: [q.rx, q.rz, q.ry] }));
@@ -367,9 +412,33 @@
     }
     if (!sp.evergreen) bareCrown(T, sp);
     rankClumps(T);
+    if (OLD_FORM[sp.key] && sp.form4) oldForm(T, OLD_FORM[sp.key], variant % 2 ? 1 : -1, T.H * sp.form4.fork);
     return T;
   }
-  // BARE CROWNS. Pass 4's limbs run straight from the trunk to each leaf mass; in leaf they are hidden, bare they read
+  // OLD FORM (the old apple), laid over pass 4's upright tree once it is whole (limbs, masses, twig crowns):
+  //   LEAN   the short trunk leans: every point moves east by `lean` px for each px it stands above the ground, up to
+  //          the fork's height z1, and by lean x z1 above it, so the crown rides over on the trunk whole. Odd variants
+  //          lean east, even west.
+  //   DROOP  the outer boughs hang: above the fork, a point `out` of the way from the trunk to the crown's edge or
+  //          further drops by droop x H x ((out - from) / (1 - from))^2, blended in over the half fork height above
+  //          the fork, never below `floor` x H; the limbs bend down with their masses.
+  // A leaf mass carries its move as whole screen px (C.lean east, C.drop down) for its leaves, which come from pass 4's
+  // upright tree; its centre moves by exactly that. Each limb keeps its upright points (a0 c0 b0) so the wood can
+  // still find itself in pass 4's traced crown.
+  const OLD_FORM = { AppleTree: { lean: 0.28, droop: 0.20, from: 0.35, floor: 0.30 } };
+  function oldForm(T, F, side, z1) {
+    const k = F.lean * side; z1 = Math.round(Math.abs(k) * z1) / Math.abs(k);   // the crown moves a whole number of px
+    const R = T.cw / 2, H = T.H, done = new Set();
+    const dzOf = (p) => { const f = clamp((p[2] - z1) / (z1 * 0.5), 0, 1); if (!f) return 0; const s = clamp((Math.hypot(p[0], p[1]) / R - F.from) / (1 - F.from), 0, 1.3);
+      return -Math.min(F.droop * H * s * s * f, Math.max(0, p[2] - F.floor * H)); };
+    const mv = (p) => { if (!p || done.has(p)) return; done.add(p); const dz = dzOf(p); p[0] += Math.round(k * clamp(p[2], 0, z1) * 4) / 4; p[2] += dz; };
+    for (const L of T.limbs) { L.a0 = L.a.slice(); L.c0 = L.c.slice(); L.b0 = L.b.slice(); }
+    for (const C of T.clumps) { const p = C.c, dx = Math.round(k * clamp(p[2], 0, z1)), dy = Math.round(-dzOf(p) * CE); if (!done.has(p)) { done.add(p); p[0] += dx; p[2] -= dy / CE; } C.lean = dx; C.drop = dy; }
+    for (const L of T.limbs) { mv(L.a); mv(L.c); mv(L.b); }
+    for (const M of T.masses || []) mv(M.c);
+    if (T.env) T.env.c = [T.env.c[0] + k * z1, T.env.c[1], T.env.c[2]];
+    T.old = { lean: k, z1 };
+  }  // BARE CROWNS. Pass 4's limbs run straight from the trunk to each leaf mass; in leaf they are hidden, bare they read
   // as sticks. So a deciduous limb takes a gentle bow (its ends stay where pass 4 put them), and each leaf mass grows
   // its own TWIG CROWN from its centre, where pass 4's limb ends: a few primaries outward, each forking again and
   // again into shorter, curving twigs, clipped to the mass's own volume. The bare silhouette is the summer crown's,
@@ -386,6 +455,7 @@
     WhiteBirch:     { n: 3, forks: 2, ang: 28, len: 0.48, ratio: 0.76, depth: 4, up: -0.55, arc: -0.14, crook: 0.12, bow: -0.06, lcrook: 0.03 },
     TremblingAspen: { n: 4, forks: 2, ang: 24, len: 0.48, ratio: 0.72, depth: 4, up: 0.70, arc: 0.06, crook: 0.10, bow: 0.06, lcrook: 0.02 },
     Tamarack:       { n: 3, forks: 2, ang: 40, len: 0.65, ratio: 0.70, depth: 4, up: -0.30, arc: 0.20, crook: 0.10, bow: -0.08, lcrook: 0.02 },
+    AppleTree:      { n: 4, forks: 2, ang: 44, len: 0.55, ratio: 0.68, depth: 3, up: 0.55, arc: 0.10, crook: 0.26, bow: 0.06, lcrook: 0.16, kinks: 3, lead: true, spread: 1.0, shoot: 4, reach: 1.15 },
   };
   function bowOf(sp, a, b, stem, idx) {
     const f = TWIG_FORM[sp.key], mid = mul(add(a, b), 0.5); if (!f || stem) return mid;
@@ -569,6 +639,7 @@
     WhiteBirch: { tone: 0.20, bark: 'paper', conifer: false },
     RedOak:    { tone: 0.24, bark: 'furrow', conifer: false },
     TremblingAspen: { tone: 0.20, bark: 'smooth', conifer: false },
+    AppleTree: { tone: 0.30, bark: 'scaly', conifer: false },
   };
   // the quiet bark grain, per pass 4 grain: lane width across the limb, streak length range and cell length along it
   // (px), chance a cell holds a streak. Streaks are one step down, never up; never across the limb.
@@ -579,6 +650,7 @@
     furrow: { lane: 2, len: [8, 20], cell: 30, p: 0.36 },   // oak: long furrows
     shred:  { lane: 2, len: [10, 22], cell: 32, p: 0.36 },  // cedar: long strips
     smooth: { lane: 2, len: [2, 3], cell: 20, p: 0.15 },    // fir, aspen: rare knots
+    scaly:  { lane: 2, len: [3, 7], cell: 11, p: 0.42 },    // the old apple: short rough scales, close together
   };
   const BIRCH_MARK = { cell: 9, p: 0.5 };                     // birch: a dash in a cell of this many px along the stem, at this chance
   function lh(a, b, c) { let x = (Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(c | 0, 1274126177)) | 0; x = Math.imul(x ^ (x >>> 13), 1103515245); x ^= x >>> 16; return (x >>> 0) / 4294967296; }
@@ -600,6 +672,7 @@
     const id = key + '|' + size + '|' + variant; let L = LEAVES4.get(id); if (L) return L;
     const M4 = root.TreeMaps4, R4 = root.TreeRig4;
     if (!M4 || !R4) throw new Error('TreeRig6: load treeIsoRig4.js and treeMaps4.js first; pass 6 takes its leaves from pass 4');
+    lend4(need(key));
     const f4 = M4.rest(key, { size, season: 'summer', variant }), v = f4.v, W4 = v.w, H4 = v.h, N4 = W4 * H4, FOL = R4.M.FOLIAGE, info = LEAF4[key];
     const isF = (j) => v.a[j] && v.mat[j] === FOL;
     const step = new Uint8Array(N4), useMass = new Uint8Array(N4), mass = new Map(), stamp = new Map(), sv = new Float32Array(N4);
@@ -678,7 +751,8 @@
         const t = s / steps, R0 = bez(a, c, b, t), P = pose.at(R0, lg), r = lerp(L.r0, L.r1, t);
         { const rx = R0[0], ry = -R0[2] * CE + R0[1] * SE; if (s > 0) arc += Math.hypot(rx - prx, ry - pry); prx = rx; pry = ry; }   // px along the limb, at rest
         const sx = px + P[0], sy = py - P[2] * CE + P[1] * SE, dP = P[1] * CE + P[2] * SE;
-        const shx = Math.round(sx - (px + R0[0])), shy = Math.round(sy - (py - R0[2] * CE + R0[1] * SE));
+        const U0 = L.a0 ? bez(L.a0, L.c0, L.b0, t) : R0;   // where pass 4 had this point (OLD FORM moves it), for its traced crown
+        const shx = Math.round(sx - (px + U0[0])), shy = Math.round(sy - (py - U0[2] * CE + U0[1] * SE));
         const Tg = [2 * (1 - t) * (c[0] - a[0]) + 2 * t * (b[0] - c[0]), 2 * (1 - t) * (c[1] - a[1]) + 2 * t * (b[1] - c[1]), 2 * (1 - t) * (c[2] - a[2]) + 2 * t * (b[2] - c[2])];
         let tx = Tg[0], ty = -Tg[2] * CE + Tg[1] * SE; { const an = Math.round(Math.atan2(ty, tx) / AXIS_STEP) * AXIS_STEP; tx = Math.cos(an); ty = Math.sin(an); }   // the limb's axis on screen, in 16 directions
         const rr = Math.max(r, 0.6), x0 = Math.floor(sx - rr), x1 = Math.ceil(sx + rr), y0 = Math.floor(sy - rr), y1 = Math.ceil(sy + rr), snap = rr >= 2.5;
@@ -722,7 +796,7 @@
     if (shape !== 'bare' || held) {
       const L4 = leaves4(key, size, T.variant), v = L4.v, W4 = v.w, H4 = v.h, ox = px - L4.pivot.x, oy = py - L4.pivot.y, byM = new Map();
       for (const C of T.clumps) {
-        if (shape === 'fall' && !(C.order > 0.5)) continue;           // leaf-fall by whole masses
+        if (shape === 'fall' && !sp.fallThin && !(C.order > 0.5)) continue;   // leaf-fall by whole masses (the apple: by leaves, below)
         const M = L4.mass.get(C.m); if (!M) continue;
         const cc = pose.at(C.c, C.g), pid = parts.length;
         parts.push({ kind: 'clump', mat: C.mat, clump: C, c: cc, orderByte: C.orderByte, g: C.g, m: C.m, nm: M.n, occ: M.occ,
@@ -733,8 +807,9 @@
         const j = y * W4 + x; if (!v.a[j] || v.mat[j] !== L4.FOL) continue;
         const pid = byM.get(v.mid[j]); if (pid == null) continue;
         const s = v.st[j]; if (shape === 'thin' && !thinKeep(L4, s, x, y, v.mid[j], THIN_KEEP)) continue;
+        if (shape === 'fall' && sp.fallThin && !thinKeep(L4, s, x, y, v.mid[j], sp.fallThin)) continue;   // FALL THIN (the apple): every mass keeps sp.fallThin of its leaves, so what is left is scattered over the whole crown
         if (held && !thinKeep(L4, s, x, y, v.mid[j], sp.winterLeaves.keep)) continue;
-        const P = parts[pid], X = x + ox + P.dx, Y = y + oy + P.dy; if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue;
+        const P = parts[pid], X = x + ox + P.dx + (P.clump.lean || 0), Y = y + oy + P.dy + (P.clump.drop || 0); if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue;
         const i = Y * W + X, d = v.z[j] + P.dz; if (d <= depth[i]) continue;
         depth[i] = d; part[i] = pid; face[i] = FACE.FRONT; mat[i] = P.mat; hz[i] = P.c[2]; brk[i] = L4.step[j]; wr[i] = 0;
         if (L4.useMass[j]) { setN(i, P.nm[0], P.nm[1], P.nm[2]); occ[i] = P.occ; leaf[i] = -1; order[i] = P.orderByte; }
@@ -763,8 +838,57 @@
     const fr = { key, sp, T, size, stage: stageName(size), shape, state, variant: T.variant, sway: o.sway | 0, w: W, h: Hh, pivot: cell.pivot.slice(), cell,
       depth, part, face, mat, hz, nv, occ, brk, leaf, order, wr, chain: gch, parts, wood, removed: 0, merged: 0, leaves: 0, loose: 0, hung: 0, cutWood: 0 };
     tidy(fr);
+    if (sp.fruit && shape === 'full') bearFruit(fr);
     finish(fr);
     return fr;
+  }
+
+  // ---- FRUIT (the apple) ------------------------------------------------------------------------------
+  // A few apples, placed, never confetti: on each folA leaf mass (whose ramp the fruit wears in every state but the
+  // ripe one, so the apples are only there to see when ripe) up to FRUIT_PER mass (one more on a mass on the near half
+  // of the crown, south of the trunk), each a flat cluster of the FRUIT material, 3 x 3 where the mass holds it (every
+  // other apple tries) and 2 x 2 on one leaf otherwise, inside the crown (every pixel round it is the same mass), in the
+  // lower part of the mass (its lowest FRUIT_LOW: apples hang), at least FRUIT_GAP px from the next. It keeps its leaf's
+  // normal, self-shadow and turn order, so it is one tone of red under any sun; a placement that would leave any pixel
+  // round it a single pixel of its own value is not made.
+  const FRUIT_PER = [1, 1, 1, 1], FRUIT_LOW = 0.7, FRUIT_GAP = 5;
+  function bearFruit(fr) {
+    const W = fr.w, Hh = fr.h, N = W * Hh, part = fr.part, parts = fr.parts, placed = [];
+    const isC = (i) => part[i] >= 0 && parts[part[i]].kind === 'clump';
+    const kv = (i) => part[i] < 0 ? -1 : keyOf(fr, i) * 8 + fr.mat[i];
+    const lone = (i) => { if (part[i] < 0) return false; const x = i % W, k = kv(i); return ![x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W].some(j => j >= 0 && j < N && kv(j) === k); };
+    const holds2 = (j0) => { const L = fr.leaf[j0], seen = new Set([j0]), st = [j0];   // the piece of j0's leaf it sits in holds a 2 x 2 block
+      const same = (j) => j >= 0 && j < N && isC(j) && fr.mat[j] !== MAT.FRUIT && fr.leaf[j] === L;
+      while (st.length) { const i = st.pop(), x = i % W; if (x < W - 1 && same(i + 1) && same(i + W) && same(i + W + 1)) return true;
+        for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (same(j) && !seen.has(j)) { seen.add(j); st.push(j); } }
+      return false; };
+    const box = new Map();
+    for (let i = 0; i < N; i++) { if (!isC(i)) continue; const p = part[i], y = (i / W) | 0; let b = box.get(p); if (!b) box.set(p, b = [y, y]); if (y < b[0]) b[0] = y; if (y > b[1]) b[1] = y; }
+    for (const [pid, b] of box) {
+      const P = parts[pid]; if (P.mat !== MAT.FOL_A) continue;
+      const want = FRUIT_PER[Math.floor(lh(P.m, fr.variant, 71) * FRUIT_PER.length)] + (P.clump && P.clump.c[1] > 0 ? 1 : 0); if (!want) continue;
+      const yLow = b[0] + (b[1] - b[0]) * (1 - FRUIT_LOW), cand = [];
+      for (let i = 0; i < N; i++) { if (part[i] !== pid || fr.leaf[i] < 0) continue; const x = i % W, y = (i / W) | 0; if (y < yLow || x < 2 || x > W - 4 || y < 2 || y > Hh - 4) continue;
+        const q = [i, i + 1, i + W, i + W + 1]; if (q.some(j => fr.leaf[j] !== fr.leaf[i] || fr.brk[j] !== fr.brk[i] || part[j] !== pid || fr.mat[j] !== P.mat)) continue;
+        let inside = true; for (let dy = -1; dy <= 1 && inside; dy++) for (let dx = -1; dx <= 2; dx++) if (part[i + dy * W + dx] !== pid) { inside = false; break; }
+        if (inside) cand.push(i); }
+      cand.sort((a, c) => lh(a, P.m, 73) - lh(c, P.m, 73));
+      let n = 0;
+      for (const i of cand) { if (n >= want) break; const x = i % W, y = (i / W) | 0; if (placed.some(([px, py]) => Math.abs(px - x) < FRUIT_GAP && Math.abs(py - y) < FRUIT_GAP)) continue;
+        const tryAt = (s) => { if (x + s >= W || y + s >= Hh) return false; const q = [], ring = [];
+          for (let dy = 0; dy < s; dy++) for (let dx = 0; dx < s; dx++) q.push(i + dy * W + dx);
+          if (q.some(j => part[j] !== pid || fr.mat[j] !== P.mat)) return false;
+          for (let dy = -1; dy <= s; dy++) for (let dx = -1; dx <= s; dx++) { const j = i + dy * W + dx; if (dy >= 0 && dy < s && dx >= 0 && dx < s) continue; if (dy < s && part[j] !== pid) return false; ring.push(j); }
+          // one apple is one flat shape: every pixel takes the anchor leaf's normal, self-shadow, turn order and leaf
+          const was = ring.map(lone), keep = q.map(j => [fr.mat[j], fr.brk[j], fr.leaf[j], fr.occ[j], fr.order[j], fr.nv[j * 3], fr.nv[j * 3 + 1], fr.nv[j * 3 + 2]]);
+          for (const j of q) { fr.mat[j] = MAT.FRUIT; fr.brk[j] = STEP.NONE; fr.leaf[j] = fr.leaf[i]; fr.occ[j] = fr.occ[i]; fr.order[j] = fr.order[i]; for (let c = 0; c < 3; c++) fr.nv[j * 3 + c] = fr.nv[i * 3 + c]; }
+          const cut = ring.some(j => isC(j) && fr.mat[j] !== MAT.FRUIT && fr.leaf[j] >= 0 && !holds2(j));   // a leaf the apple cuts keeps a 2 x 2 of itself
+          if (cut || ring.some((j, k) => lone(j) && !was[k])) { q.forEach((j, k) => { const K = keep[k]; fr.mat[j] = K[0]; fr.brk[j] = K[1]; fr.leaf[j] = K[2]; fr.occ[j] = K[3]; fr.order[j] = K[4]; fr.nv[j * 3] = K[5]; fr.nv[j * 3 + 1] = K[6]; fr.nv[j * 3 + 2] = K[7]; }); return false; }
+          return true; };
+        if (!((placed.length % 2 === 0 && tryAt(3)) || tryAt(2))) continue;
+        placed.push([x, y]); n++; }
+    }
+    fr.fruit = placed.length;
   }
 
   // ---- CONIFER SILHOUETTES: pass 4's three spruce-like trees pushed apart, each the way pass 4 already leans --------
@@ -1020,7 +1144,7 @@
       if (fr.part[i] < 0) continue;
       const p = parts[fr.part[i]], q = i * 4, fol = p.kind === 'clump';
       let r = 0, g = 0, b = 0, a = 255;
-      if (name === 'albedo') { const c = PAL_RGB[ramp[MAT_KEYS[fr.mat[i]]][2]]; r = c[0]; g = c[1]; b = c[2]; }
+      if (name === 'albedo') { const c = PAL_RGB[ramp[MAT_ALL[fr.mat[i]]][2]]; r = c[0]; g = c[1]; b = c[2]; }
       else if (name === 'normal') { const n = faceNormalView(fr, i); r = Math.round((n[0] * 0.5 + 0.5) * 255); g = Math.round((-n[1] * 0.5 + 0.5) * 255); b = Math.round((n[2] * 0.5 + 0.5) * 255); }
       else if (name === 'mask') {
         const n = faceNormalView(fr, i);
@@ -1249,7 +1373,7 @@
       if (fr.part[i] < 0) continue;
       const p = parts[fr.part[i]], q = i * 4, fol = p.kind === 'clump', nv = NV[i], snowed = SNOWED[i];
       const ob = fol ? fr.order[i] : 0, R = (ob && ob <= turnByte) || !ob ? to : from;
-      const tones = snowed ? SNOW_RAMP : R[MAT_KEYS[fr.mat[i]]];
+      const tones = snowed ? SNOW_RAMP : R[MAT_ALL[fr.mat[i]]];
       const band = BAND[i] - (EDGE[i] === 1 ? 1 : 0), tip = EDGE[i] >= 2;
       // lamps: read back from the channels' own quantities — clump east and height (form R, G), flat depth (mask B)
       let lr = 0, lg = 0, lb = 0, lift = 0;
@@ -1347,6 +1471,6 @@
     PASS: 6, PPU, SCALE, M2PX, ELEV, CE, SE, VARIANTS, SWAY, KEYLINE_DEFAULT, MIN_SHAPE, BANDS, HEIGHT_STEP_M, EAST_STEP_M,
     STAGES, STAGE_KEYS, SHAPES, STATES, SNOW_WIND, SPECIES, byKey, PALETTE, PALETTE_EXTENSION, YEAR_DAYS, MAT, MAT_KEYS, SNOW_RAMP, FACE, CHANNELS, REF_SKY, REF_KEY,
     sizeOf, stageName, toView, dirOf, rampOf, rampRows, peakOf, seasonAt, model, frame, channel, light, lightColours, grade, BAND_CUT, castShadow, shearOf,
-    sheetSpec, cellOf, windReach, report, bandOf, exposure, clearCache,
+    sheetSpec, cellOf, windReach, report, bandOf, exposure, clearCache, MAT_ALL, matKeysOf, OLD_FORM,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

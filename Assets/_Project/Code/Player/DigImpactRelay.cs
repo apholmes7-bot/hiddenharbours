@@ -170,7 +170,7 @@ namespace HiddenHarbours.Player
         private void Update()
         {
             if (!_armed && !_tossArmed) return;   // the idle cost: one compare
-            TickFrame(Time.unscaledDeltaTime);
+            TickFrame(WallFrame.DeltaSeconds);
         }
 
         /// <summary>One frame toward the blade on the caller's UNSCALED delta. Public for tests.</summary>

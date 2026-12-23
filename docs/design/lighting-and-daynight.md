@@ -32,8 +32,10 @@ every sprite).
 
 | Field | What it does | Default |
 |---|---|---|
-| **Sky tint** (Gradient) | The whole-screen MULTIPLY colour across the day fraction (0 = midnight, 0.5 = noon, 1 = midnight). This is the main dial — paint the *mood* of each hour here. | warm low dawn → bright cool noon → orange-red dusk → dark blue night |
-| **Intensity** (Curve, 0..1) | Overall brightness multiplied into the tint. Pull the night down HARD here for a darker night without changing hue. | ~0.18 at night, 1.0 at noon |
+| **Sky tint** (Gradient) | The whole-screen MULTIPLY colour across the day fraction (0 = midnight, 0.5 = noon, 1 = midnight). This is the main dial — paint the *mood* of each hour here. | warm low dawn → bright cool noon → golden hold (1, 0.75, 0.56) → slate-blue dusk (0.36, 0.40, 0.52) → dark slate night (0.15, 0.18, 0.27) |
+| **Intensity** (Curve, 0..1) | Overall brightness multiplied into the tint. Pull the night down HARD here for a darker night without changing hue. | 0.18 at night, 1.0 at noon, 0.60 at the warm key |
+| **Night blend hours** | Hours before night over which the golden hold sinks toward the dusk key. | 2 |
+| **Sunset glow tint / strength / lead** | The rose the light is pulled toward as the sun meets the sea (a clear evening reads as a sunset, 2026-11-21), at full strength at sunset and gone by night. Softened 2026-12-13 so 21:00 keeps its green (no maroon grass). | (1, 0.62, 0.52) / 0.6 / 2 h |
 | **Sunrise hour / Sunset hour** | When the sun crosses the horizon. Solar noon sits halfway between; the sun arc + specular + (PR 2) shadows derive from these. | 6 / 20 |
 | **Shadow south-bias** | How far north every shadow leans even at a low sun (the sun sits in the south). | 0.2 |
 | **Shadow noon-lift** | Extra northward push at noon so the midday shadow points straight up (reads as "short, sun overhead"). | 0.9 |

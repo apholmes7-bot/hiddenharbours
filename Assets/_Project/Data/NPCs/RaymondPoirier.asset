@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2794216af134af8a37690830c8d2064, type: 3}
+  m_Name: RaymondPoirier
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NpcDef
+  Id: npc.raymond_poirier
+  DisplayName: Raymond Poirier
+  Kind: 0
+  Dialogue: {fileID: 11400000, guid: e827c27606604526931e1cffc2f03bf1, type: 2}
+  CompletionFlag: met_raymond
+  Build: {fileID: 11400000, guid: 4dabef34b5d046b81c51be62132b9635, type: 2}
+  Gifts:
+    LovedItemIds:
+    - fish.soft_shell_clam
+    LikedItemIds: []
+    DislikedItemIds:
+    - fish.cunner
+    LovedTags: []
+    LikedTags:
+    - inshore_groundfish
+    DislikedTags: []
+    Lines:
+      Loved:
+      - 'Clams! Junior won''t look at one after a day on the flats, but I''ll eat a feed of them fried any night.'
+      Liked:
+      - 'A good fish for the table. Gisèle will be pleased, and so will I.'
+      Neutral:
+      - 'Thanks. That''ll go up the hill with me.'
+      Disliked:
+      - 'Cunner. The hens might have it. Thank you anyhow.'
+      NotGiftable: []
+      AlreadyGiftedToday: []

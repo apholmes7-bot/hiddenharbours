@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/boat-gameplay-geometry@1",
   "rig": "puntIsoRig.js",
   "exportSymbol": "PuntIso",
-  "derivedFromRigSha256": "f668badd568cb61dcf2af872a8823deb963426695ab0b1de365c18986eb3783d",
+  "derivedFromRigSha256": "53ed21eb6625437da4bc596bd437f277edf734a9a9b7617a02f9c4930b1a155e",
   "units": "metres",
   "frame": {
     "origin": "amidships / keel-bottom / centreline",
