@@ -456,9 +456,12 @@ function checkHull(boat, C, flot) {
 
   check('B15 anchors: helm {x, y, z}; berths', () => {
     const A = w.anchors || {}, bad = [];
-    if (!xyz(A.helm)) bad.push('helm');
+    if (boat.towed) {
+      if (A.helm != null || H.kind !== 'open') bad.push('towed hull must be open without a helm');
+      if (!xyz(A.tow?.bowBridle) || !xyz(A.tow?.sternEye)) bad.push('both towing eyes required');
+    } else if (!xyz(A.helm)) bad.push('helm');
     for (const b of A.berths || []) if (!(str(b.id) && iid.has(b.interact) && ccw(b.poly) && fin(b.topZ) && fin(b.deckheadZ) && b.deckheadZ > b.topZ)) bad.push('berth ' + b.id);
-    return [!bad.length, bad.length ? list(bad) : 'helm (' + [A.helm.x, A.helm.y, A.helm.z].join(', ') + '); ' + (A.berths || []).length + ' berths' +
+    return [!bad.length, bad.length ? list(bad) : boat.towed ? 'towed, bow bridle and stern eye' : 'helm (' + [A.helm.x, A.helm.y, A.helm.z].join(', ') + '); ' + (A.berths || []).length + ' berths' +
       ((A.berths || []).length ? ' (' + A.berths.map((b) => b.id + ' top ' + b.topZ + ', deckhead ' + b.deckheadZ).join('; ') + ')' : '') + '; also ' + Object.keys(A).filter((k) => k !== 'helm' && k !== 'berths').join(', ')];
   });
 
