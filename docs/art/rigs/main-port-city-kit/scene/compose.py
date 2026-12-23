@@ -175,6 +175,9 @@ def draw(i, x, y, under=False):
 for i, x, y, _ in sheets:
     if i.get('wake'): wake(i, x, y)
     draw(i, x, y)
+    if i.get('wake') and dark is not None:               # a boat on her way under a bridge is in its shade as the water round her is
+        c = full(i['c']); j = c['j']; k = clip(x - j['px'], y - j['py'], j['w'], j['h'])
+        if k: a = c['img'][k[2], k[3]][..., 3] > 0; a = a if c['depth'] is None else a & (c['depth'][k[2], k[3]] == 0); r = img[k[0], k[1]]; dim(r, np.where(a, shade[k[0], k[1]], 0))
 for i, x, y, _ in sheets if dark is not None else []:
     j = cell(i['c'])['j']; k = clip(x - j['px'], y - j['py'], j['w'], j['h'])
     if i.get('deck') and k: r = img[k[0], k[1]]; dim(r, np.where(full(i['c'])['img'][k[2], k[3]][..., 3] > 0, deck[k[0], k[1]], 0))

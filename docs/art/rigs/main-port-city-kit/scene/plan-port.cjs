@@ -50,26 +50,33 @@ module.exports = (plans, { DROP, BRICK, SLAB, street, setts, paving, promenade, 
   /* ---- THE PASSENGER MOLE */
   take(mole, 'mole', MOLE[0], () => MOLE[1]);
 
+  /* ---- small mends to the scenes now that they are one: the one piece nearest a place is moved, swapped for another, or left out */
+  const mend = (k, c, x, y, o) => { const L = out[k].filter(i => i.c === c && Math.hypot(i.x - x, i.y - y) < 1.5); if (L.length !== 1) throw new Error('mend ' + c + ' at ' + [x, y] + ': ' + L.length); Object.assign(L[0], o); };
+  mend('items', 'rowNavy', 410.1, 13.5, { x: 264.4 });                                   // it stood in Cooper Street
+  mend('items', 'leanShed', 279.6, 19.9, { skip: 1 }); mend('items', 's_bikes', 346.4, 15, { x: 343.4 });
+  mend('items', 'v_reefer_trailer_w', 485, 33, { c: 'v_pickup_red_w' }); mend('items', 'v_box_trailer_e', 615, 35.9, { c: 'v_fish_reefer_e' }); mend('items', 'v_reefer_trailer_w', 658, 32.9, { c: 'v_panel_van_w' });          // no trailer stands in the road without its truck
+  mend('water', 'lobster_n', 501.2, 73.2, { id: 'fish:lobster_2' }); mend('water', 'capeb_n', 506.2, 73.2, { id: 'fish:capeb_2' });
+  for (const [id, ax, ay, x, sag] of [['capeb_n', -8, -200, 3, 3], ['lobster_n', -8, -181, 8.6, 3], ['carrier_n', -6, -196, 66, 4], ['lobster_2', -8, -181, 88, 4], ['capeb_2', -8, -200, 95, 3]]) out.lines.push({ on: 'fish:' + id, at: [ax, ay], to: [X.fish + x, 47.5 + 18.4], z: .4, sag });
   /* ---- the streets, as one net */
   const lane = (id, x, y) => street(id, [[x, y], [x, 30]], { w: 4.8, stop: true, bands: SLAB });          // each begins in the old streets, off this picture (plan-region.cjs)
   const routes = [
-    street('main_street', ROAD.slice().reverse(), { w: 5.2, bands: SLAB }), setts('back_lane', [[60, 16.3], [X.end + 6, 16.3]], 3.4),
+    street('main_street', ROAD.slice().reverse(), { w: 5.2, bands: SLAB, ends: 'flat' }), setts('back_lane', [[60, 16.3], [X.end + 6, 16.3]], 3.4),
     lane('boatyard_hill', 166.6, -187), lane('cooper_street', 413.2, -94), lane('cold_store_hill', 550.6, -58),
     street('water_street', [[262.9, 37], [262.9, 40], [262.9, 44], [262.9, 48], [263.9, 51.4], [267.4, 53.4], [271.4, 53.7], [276, 53.7], [320, 53.7], [379, 53.7]], { ends: 'flat', walkSurf: 'brick', bands: BRICK }),
     promenade(62, 379, 61.6), paving('landing', 'slab', [[64, 65.2], [334.6, 65.2]], 2.4),
-    { id: 'finnigans.boardwalk', cls: 'boardwalk', w: 1.9, pts: BOARDS },
+    { id: 'finnigans.boardwalk', cls: 'boardwalk', w: 1.9, pts: [...BOARDS.slice(1, -1), [44, 205.1]] },
     Object.assign(moved(road(key, 'spindle_hill'), X.key, 0, {}), { pts: [[X.key + 32.55, -94], [X.key + 32.55, 52]] }),
     ...['landing_street', 'chapel_lane', 'freight_lane', 'apron_gate', 'back_walk', 'forecourt_hotel', 'forecourt_exchange', 'forecourt_chapel', 'foot_w', 'foot_u', 'foot_u2', 'foot_u3', 'square_axis', 'square_way', 'square_stand', 'fountain_court'].map(n => moved(road(key, n), X.key, 0)),
-    paving('back_walk_e', 'slab', [[305, 13.9], [408, 13.9]], 1.0), paving('back_walk_f', 'slab', [[418.6, 13.9], [441, 13.9]], 1.0), paving('back_walk_q', 'slab', [[556, 13.9], [584, 13.9]], 1.0), paving('back_walk_m', 'slab', [[242, 13.9], [265, 13.9]], 1.0),
+    paving('back_walk_e', 'slab', [[305, 13.9], [407.5, 13.9]], 1.0), paving('back_walk_f', 'slab', [[418.6, 13.9], [441, 13.9]], 1.0), paving('back_walk_q', 'slab', [[556, 13.9], [584, 13.9]], 1.0), paving('back_walk_m', 'slab', [[242, 13.9], [266, 13.9]], 1.0),
     setts('apron', [[X.key + 110.9, 56], [X.fish + .4, 56]], 17, 'flat'),
-    paving('boat_yard', 'slab', [[168, 59], [204, 59]], 14.6, [], 'yard'), paving('club_way', 'brick', [[122, 37], [122, 48.4]], 2.4, [], 'sq'), setts('yard_gate', [[166.6, 35], [166.6, 58]], 3.4, 'flat'), setts('car_park', [[145.6, 49], [165, 49]], 9, 'flat'),
+    paving('boat_yard', 'slab', [[168, 59], [204, 59]], 14.6, [], 'yard'), paving('club_way', 'brick', [[122, 37], [122, 48.4]], 2.4, [], 'sq'), setts('yard_gate', [[166.6, 35], [166.6, 58]], 3.4, 'flat'), paving('mole_end', 'slab', [[223.2, 203], [223.2, 237]], 1.6, [], 'end'), setts('car_park', [[145.6, 49], [165, 49]], 9, 'flat'),
     paving('shop_foot', 'slab', [[62, 57.8], [102, 57.8]], 1.8), paving('office_foot', 'slab', [[142, 58], [162, 58]], 1.4), paving('hotel_foot', 'slab', [[210, 57.6], [258, 57.6]], 2.0),
     setts('works_yard', [[X.fish, 52.9], [X.end + 12.4, 52.9]], 28.8, 'flat'), paving('crane_way', 'slab', [[STEP - .4, 73.8], [X.end + 12.4, 73.8]], 13.4, [], 'prom2'),
     setts('gate_f', [[509, 35], [509, 44]], 4.2, 'flat'), ...[52.6, 93, 170.4].map((x, k) => setts('gate_' + k, [[X.quay + x, 35], [X.quay + x, 46]], 4.2, 'flat')),
     paving('net_ground', 'shell', [[441, 8.4], [543, 8.4]], 12.4, [], 'net'), setts('trailer_yard', [[592, 7], [X.end + 12.4, 7]], 15.4, 'flat'), setts('trailer_gate', [[640, 10], [640, 17]], 5, 'flat'),
-    ...['forecourt', 'mole_yard', 'mole_apron', 'garden_w'].map(n => moved(road(mole, n), ...MOLE)), paving('yacht_walk', 'slab', [[44, 205.1], [230, 205.1]], 2.2, [{ role: 'walk', w: .9, z: 0, surf: 'brick' }, { role: 'kerb', w: .25, z: .04 }], 'prom'), paving('wood_glade', 'slab', [[21, 128], [35, 128]], 1.2, [], 'glade'),
+    ...['forecourt', 'mole_yard', 'mole_apron', 'garden_w'].map(n => moved(road(mole, n), ...MOLE)), paving('yacht_walk', 'slab', [[44, 205.1], [222.4, 205.1]], 2.2, [{ role: 'walk', w: .9, z: 0, surf: 'brick' }, { role: 'kerb', w: .25, z: .04 }], 'prom'), paving('wood_glade', 'slab', [[21, 128], [35, 128]], 1.2, [], 'glade'),
   ];
-  routes.find(r => /mole_yard/.test(r.id)).pts[1][0] = 230; routes.find(r => /mole_apron/.test(r.id)).pts[1][0] = 230;
+  routes.find(r => /mole_yard/.test(r.id)).pts[1][0] = 222.4; routes.find(r => /mole_apron/.test(r.id)).pts[1][0] = 222.4;
 
   /* ---- the poles go on carrying their wires along the works */
   { const poles = [...[12, 32, 52, 72, 92, 112, 132].map(x => ['fish', x]), ...[12, 32, 52, 72, 92, 112, 132, 152, 172, 192].map(x => ['quay', x])], at = ([t, x]) => X[t] + x; let n = 0;
@@ -91,8 +98,8 @@ module.exports = (plans, { DROP, BRICK, SLAB, street, setts, paving, promenade, 
     I('s_notice_board', 47, 40.4), I('s_bikes', 51.6, 40.2), I('s_bench', 40.6, 42.4), I('s_drinking_fountain', 55.6, 40.6), I('y_oak_a', 33.6, 53.6), I('y_sugarmaple_b', 44.4, 55.4), I('y_birch_a', 55.4, 57), I('l_lupin_b', 36.6, 46), I('l_daisy_b', 50, 47.6), I('l_meadow_a', 57, 45.8), I('l_rose_c', 61, 52), I('l_grass_b', 43.6, 48.4), I('p_by_pair_a', 49.2, 42.2), I('p_by_boy', 53.2, 43.4), I('p_lucie_play', 54.4, 43.8), I('v_suv_blue_e', 47, 35.8), I('v_van_teal_e', 24.6, 55.4, { skip: 1 }), ...[30.6, 44, 57].map((x, k) => I('s_lamp_acorn', x, [38.6, 30.6, 31.0][k])),
     // the road through it, the glade, the boardwalk
     I('v_suv_silver_s', 16.8, 110), I('v_van_champagne_n', 20.2, 84), I('v_sedan_silver_n', 20.6, 176), I('v_pickup_work_s', 17.2, 150), ...[[23.4, 74], [14.6, 100], [22.2, 134], [14.2, 164], [24.4, 194]].map(([x, y]) => I('s_lamp_acorn', x, y)),
-    I('s_picnic_table', 25.4, 124), I('s_picnic_table', 31.6, 131), I('p_bench_alma_hubert', 30.4, 122.2), I('p_by_girl', 27.4, 126.6), I('p_by_elder', 25, 129), I('p_tobin_wave', 28.4, 130.2), I('p_by_pair_b', 32.2, 126.4), I('l_daisy_a', 34, 121.4), I('l_daisy_b', 23.4, 119.6), I('s_bins', 35, 130),
-    I('p_eileen_walk', 58.4, 65.6), I('p_elsi_walk', 47.4, 77.6), I('p_vey_walk', 41.4, 95.4), I('p_by_hoodie', 37.6, 113), I('p_by_suit', 35.4, 140), I('p_by_dress', 34.4, 141), I('p_nella_walk', 34.8, 163), I('p_by_visitor', 38.2, 188.4), I('p_by_visitor_two', 37.4, 187.6), I('s_bench', 41, 104), I('s_bench', 37, 147), I('s_bench', 38, 171), I('s_life_ring', 42.4, 98.4), ...[[59.6, 62.8], [46.6, 82.4], [40.4, 103], [37, 122], [35.6, 145.6], [36.4, 174], [41.2, 194]].map(([x, y]) => I('s_lamp_post', x, y)),
+    I('s_picnic_table', 25.4, 124), I('s_picnic_table', 31.6, 131), I('p_bench_alma_hubert', 30.4, 122.2), I('p_by_girl', 27.4, 126.6), I('p_by_elder', 25, 129), I('p_tobin_wave', 28.4, 130.2), I('p_by_pair_b', 32.2, 126.4), I('l_daisy_a', 34, 121.4), I('l_daisy_b', 23.4, 119.6), I('s_bins', 33.8, 130),
+    I('p_eileen_walk', 58.4, 65.6), I('p_elsi_walk', 47.4, 77.6), I('p_vey_walk', 41.4, 95.4), I('p_by_hoodie', 37.6, 113), I('p_by_suit', 35.4, 140), I('p_by_dress', 34.4, 141), I('p_nella_walk', 34.8, 163), I('p_by_visitor', 38.2, 188.4), I('p_by_visitor_two', 37.4, 187.6), I('s_bench', 41, 104), I('s_bench', 37, 147), I('s_bench', 37.4, 171), I('s_life_ring', 42.4, 98.4), ...[[59.6, 62.8], [46.6, 82.4], [40.4, 103], [37, 122], [35.6, 145.6], [36.4, 174], [41.2, 194]].map(([x, y]) => I('s_lamp_post', x, y)),
     // the fishing stand, looking down on the liner
     I('s_bench', 36, 233.4), I('p_bench_eileen', 30, 234.6), I('p_dan_rod', 34.4, 244.2), I('p_sam_rod', 27.8, 247.8), I('p_by_captain', 38.6, 236), I('p_alban_fish', 31.6, 244), I('c_baskets', 33, 244.4), I('s_lamp_post', 33, 229.8), I('s_picnic_table', 24.6, 238), I('l_rose_a', 41.4, 238.6), I('l_bayberry_a', 44.8, 240.2), I('l_rose_b', 62.4, 64.6), I('l_grass_a', 61.2, 65.6), I('l_alder_a', 58.6, 17.4), I('l_alder_b', 57.8, 15.6), I('l_bayberry_b', 20.6, 246), I('l_juniper_a', 14.6, 249.4), I('l_meadow_a', 37.6, 240.8), I('l_lupin_b', 27.4, 241.8), I('l_grass_a', 30.6, 239.6), I('l_daisy_a', 22.4, 242), I('y_wspruce_coast_a', 18, 247), I('y_fir_coast_b', 10.6, 248.6), I('y_birch_coast_a', 5, 249.6), I('l_juniper_b', 7.6, 251), I('l_rose_c', 38.4, 232.6), I('y_ash_b', 44, 215.6), I('y_ash_a', 38, 214.4), I('s_bus_shelter', 40.4, 231));
   out.items = out.items.filter(i => !i.skip);
@@ -116,7 +123,7 @@ module.exports = (plans, { DROP, BRICK, SLAB, street, setts, paving, promenade, 
     I('boxes_b', 600, 9.6), I('boxes_c', 622, 9.4), I('boxes_a', 652, 8.4), I('v_box_trailer_e', 606, 13), I('v_reefer_trailer_w', 628, 13.2), I('v_box_trailer_e', 660, 12.8), I('boxes_d', 672, 7.4), I('v_reefer_trailer_w', 684, 12.6), I('v_flatbed_e', 700, 8), I('c_lumber', 711, 8.6), I('c_lumber', 711, 11), I('boxes_c', 726, 9.6), I('v_forklift_pallet_e', 644.6, 12), I('v_forklift_s', 716, 11.6), I('c_pallets_pair', 692, 7), I('c_pallet_cartons', 694.6, 7.2), I('p_by_mate', 648, 13), I('p_by_docker', 706, 11.6), I('p_by_coveralls', 636, 9.8), I('v_flatbed_e', 734, 13.2), I('floodmast', 616, 5), I('floodmast', 664, 5), I('floodmast', 718, 5));
 
   /* ---- the new street corners */
-  put('items', I('s_lamp_acorn', 257.8, 40.6), I('s_lamp_basket', 268, 50.4, { skip: 1 }), I('s_post_box', 257.6, 46.4), I('v_sedan_maroon_s', 261.6, 44), I('p_by_cardigan', 267.4, 43.6), I('p_by_visitor', 257.9, 50), ...[162.6, 409.4, 546.6].map(x => I('s_lamp_acorn', x, 26.6)));
+  put('items', I('s_lamp_acorn', 257.8, 40.6), I('s_lamp_basket', 268, 50.4, { skip: 1 }), I('s_post_box', 257.6, 46.4), I('v_sedan_maroon_s', 261.6, 44), I('p_by_cardigan', 267.4, 43.6), I('p_by_visitor', 257.9, 50), ...[[162.6, 26.6], [409.6, 22.4], [546.6, 26.6]].map(([x, y]) => I('s_lamp_acorn', x, y)));
   out.items = out.items.filter(i => !i.skip);
 
   /* ---- THE WATER BETWEEN : the cove off the wood, the fairway, the turning basin */
@@ -152,7 +159,7 @@ module.exports = (plans, { DROP, BRICK, SLAB, street, setts, paving, promenade, 
       /* the wood stops on a wandering line: metres in from the nearest open ground, with long grass along the edge */
       const u = x + (soft(x / 9, y / 8, 61) - .5) * 13 + (soft(x / 3, y / 2.6, 62) - .5) * 4, v = y + (soft(x / 8, y / 9, 63) - .5) * 11 + (soft(x / 2.8, y / 3, 64) - .5) * 4;
       const off = (x0, y0, x1, y1) => Math.hypot(Math.max(x0 - u, 0, u - x1), Math.max(y0 - v, 0, v - y1));
-      const m = Math.min(off(64, 18, 999, 60), off(126, -9, 999, 60), off(26, 28, 70, 51), off(26, 221, 99, 300), Math.hypot(u - GLADE[0], (v - GLADE[1]) * 1.1) - GLADE[2]);
+      const m = Math.min(off(64, 18, 999, 60), off(126, -9, 999, 60), off(142, -99, 999, 60), off(26, 28, 70, 51), off(26, 221, 99, 300), Math.hypot(u - GLADE[0], (v - GLADE[1]) * 1.1) - GLADE[2]);
       return m <= 0 ? lawn : m < 2.4 ? ['grass', .3 + .5 * soft(x / 4, y / 3, 44)] : ['woodsfloor', .1 + .9 * soft(x / 6, y / 5, 42)]; },
     fetch: (x, y) => .14 + .72 * Math.max(ss(230, 430, x) * ss(76, 150, y), ss(236, 262, y) * .8),
     floors: [...[0, 74, 148, 222, 296, 370, 444].map((x, k, a) => [x, 0, a[k + 1] || STEP, 67]), ...[STEP, 593, 667].map((x, k, a) => [x, 0, a[k + 1] || X.end, 81]), [0, 67, 68, 131], [0, 131, 50, 195], [0, 195, 50, 256], [50, 202, 108, 238], [108, 202, 166, 238], [166, 202, 225, 238]],
