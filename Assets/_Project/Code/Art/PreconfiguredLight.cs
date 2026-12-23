@@ -67,13 +67,13 @@ namespace HiddenHarbours.Art
             set { _poolOnly = value; if (_light == null) _light = GetComponent<SceneLight>(); ConfigureLight(); }
         }
 
-        /// <summary>The lamp type this placement names (Unset = the palette's rules, else the preset's colour).</summary>
         public Color FittingColour
         {
             get => _fittingColour;
             set { _fittingColour = value; ConfigureLight(); }
         }
 
+        /// <summary>A named lamp type takes precedence over a fitting or preset colour.</summary>
         public LampType LampType
         {
             get => _lampType;
