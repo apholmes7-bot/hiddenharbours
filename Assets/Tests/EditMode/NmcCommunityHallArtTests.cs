@@ -13,6 +13,23 @@ namespace HiddenHarbours.Tests.EditMode
     public class NmcCommunityHallArtTests
     {
         [Test]
+        public void BothRoofsUseTheSameShellRendererPathAsTheWholesalers()
+        {
+            SpriteRenderer Roof(NmcBuildingShells.Shell building)
+            {
+                var shell = AssetDatabase.LoadAssetAtPath<GameObject>(building.PrefabPath).transform.Find("Shell");
+                Assert.That(shell.GetComponent<YSortSprite>(), Is.Not.Null, building.Name);
+                return shell.GetComponent<SpriteRenderer>();
+            }
+
+            var material = Roof(NmcBuildingShells.BoatGearWholesaler).sharedMaterial;
+            Assert.That(material, Is.Not.Null);
+            foreach (var b in new[] { NmcBuildingShells.FishingGearWholesaler,
+                NmcBuildingShells.FishPlant, NmcBuildingShells.CommunityHall })
+                Assert.That(Roof(b).sharedMaterial, Is.EqualTo(material), b.Name);
+        }
+
+        [Test]
         public void ParishHallHasItsOwnCutawayAndTheEightFittedGymPieces()
         {
             var hall = NmcBuildingShells.CommunityHall;
