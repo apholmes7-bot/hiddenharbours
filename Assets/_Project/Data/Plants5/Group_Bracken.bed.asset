@@ -16,16 +16,16 @@ MonoBehaviour:
   Key: Bracken.bed
   Main: {fileID: 11400000, guid: 0fd33be5377d46c985ad5eb530468208, type: 2}
   Role: 0
-  MinimumCore: 0.8
-  Share: 0.65
-  WindScale: 0.4
-  Salt: 81
   WidthM:
   - 1.7
   - 2.7
   - 2.1
   - 2.4
   DepthM: 1
+  MinimumCore: 0.8
+  Share: 0.65
+  WindScale: 0.4
+  Salt: 81
   Pages:
   - Albedo: {fileID: 2800000, guid: 5292ceae2a5d498d88c9f5792a9ca8f4, type: 3}
     Normal: {fileID: 2800000, guid: 195967d55a8a44b4813ea0202db7fe07, type: 3}
@@ -45,7 +45,7 @@ MonoBehaviour:
       width: 53
       height: 33
     Pivot: {x: 28, y: 1}
-    HeightM: 0.5396758748721772
+    HeightM: 0.5396759
   - Stage: 0
     Season: 0
     Variant: 1
@@ -59,7 +59,7 @@ MonoBehaviour:
       width: 85
       height: 34
     Pivot: {x: 42, y: 1}
-    HeightM: 0.6111436352916677
+    HeightM: 0.61114365
   - Stage: 0
     Season: 0
     Variant: 2
@@ -73,7 +73,7 @@ MonoBehaviour:
       width: 65
       height: 33
     Pivot: {x: 23, y: 1}
-    HeightM: 0.5791792711380992
+    HeightM: 0.5791793
   - Stage: 0
     Season: 0
     Variant: 3
@@ -87,7 +87,7 @@ MonoBehaviour:
       width: 75
       height: 34
     Pivot: {x: 50, y: 1}
-    HeightM: 0.5676076373428357
+    HeightM: 0.56760764
   - Stage: 0
     Season: 1
     Variant: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
       width: 63
       height: 41
     Pivot: {x: 33, y: 1}
-    HeightM: 0.8564897136143781
+    HeightM: 0.8564897
   - Stage: 0
     Season: 1
     Variant: 1
@@ -115,7 +115,7 @@ MonoBehaviour:
       width: 95
       height: 44
     Pivot: {x: 47, y: 1}
-    HeightM: 0.9756924689180938
+    HeightM: 0.97569245
   - Stage: 0
     Season: 1
     Variant: 2
@@ -129,7 +129,7 @@ MonoBehaviour:
       width: 77
       height: 42
     Pivot: {x: 29, y: 1}
-    HeightM: 0.9225372434241701
+    HeightM: 0.92253727
   - Stage: 0
     Season: 1
     Variant: 3
@@ -143,7 +143,7 @@ MonoBehaviour:
       width: 86
       height: 43
     Pivot: {x: 56, y: 1}
-    HeightM: 0.9057433937443878
+    HeightM: 0.9057434
   - Stage: 0
     Season: 2
     Variant: 0
@@ -157,7 +157,7 @@ MonoBehaviour:
       width: 63
       height: 38
     Pivot: {x: 33, y: 1}
-    HeightM: 0.7312721032777366
+    HeightM: 0.7312721
   - Stage: 0
     Season: 2
     Variant: 1
@@ -171,7 +171,7 @@ MonoBehaviour:
       width: 95
       height: 40
     Pivot: {x: 47, y: 1}
-    HeightM: 0.8245728411244069
+    HeightM: 0.82457286
   - Stage: 0
     Season: 2
     Variant: 2
@@ -185,7 +185,7 @@ MonoBehaviour:
       width: 77
       height: 39
     Pivot: {x: 29, y: 1}
-    HeightM: 0.7829798458142304
+    HeightM: 0.78297985
   - Stage: 0
     Season: 2
     Variant: 3
@@ -199,7 +199,7 @@ MonoBehaviour:
       width: 86
       height: 40
     Pivot: {x: 56, y: 2}
-    HeightM: 0.7684055934070637
+    HeightM: 0.7684056
   - Stage: 0
     Season: 3
     Variant: 0
@@ -213,7 +213,7 @@ MonoBehaviour:
       width: 61
       height: 27
     Pivot: {x: 32, y: 1}
-    HeightM: 0.4304340088309255
+    HeightM: 0.43043402
   - Stage: 0
     Season: 3
     Variant: 1
@@ -227,7 +227,7 @@ MonoBehaviour:
       width: 93
       height: 29
     Pivot: {x: 46, y: 1}
-    HeightM: 0.4602917180780787
+    HeightM: 0.4602917
   - Stage: 0
     Season: 3
     Variant: 2
@@ -241,7 +241,7 @@ MonoBehaviour:
       width: 74
       height: 29
     Pivot: {x: 28, y: 1}
-    HeightM: 0.4149884134856984
+    HeightM: 0.41498843
   - Stage: 0
     Season: 3
     Variant: 3
@@ -255,4 +255,4 @@ MonoBehaviour:
       width: 84
       height: 29
     Pivot: {x: 55, y: 1}
-    HeightM: 0.43548804434598426
+    HeightM: 0.43548805

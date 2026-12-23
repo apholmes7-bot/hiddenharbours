@@ -54,7 +54,7 @@ namespace HiddenHarbours.Tests.EditMode
                         var zone = (PlantZone)mask[Mathf.FloorToInt(root.y)*d.Width+Mathf.FloorToInt(root.x)];
                         if (code == 52) Assert.IsTrue((zone & PlantZone.Wood) != 0);
                         if (code == 51) Assert.IsTrue((zone & (PlantZone.Wood | PlantZone.Edge)) != 0);
-                        if (code == 53) Assert.AreEqual(9, ground.Sample(plant.root.x,plant.root.y).Material);
+                        if (code == 53) Assert.AreEqual(TerrainPlanZones.IndexOf("sedge"), ground.Sample(plant.root.x,plant.root.y).Material);
                     }
                 }
                 foreach (var site in sites)

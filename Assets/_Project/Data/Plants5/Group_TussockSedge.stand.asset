@@ -16,16 +16,16 @@ MonoBehaviour:
   Key: TussockSedge.stand
   Main: {fileID: 11400000, guid: 3a8c0fcbccdb261df2b311e775432fc4, type: 2}
   Role: 0
-  MinimumCore: 0.8
-  Share: 0.65
-  WindScale: 0.4
-  Salt: 81
   WidthM:
   - 1.5
   - 2.3
   - 1.8
   - 2.1
   DepthM: 0.95
+  MinimumCore: 0.8
+  Share: 0.65
+  WindScale: 0.4
+  Salt: 81
   Pages:
   - Albedo: {fileID: 2800000, guid: 1aab006ee8dc43488faa21b59f759f23, type: 3}
     Normal: {fileID: 2800000, guid: 312316e358a24629920a052c95c53473, type: 3}
@@ -45,7 +45,7 @@ MonoBehaviour:
       width: 61
       height: 41
     Pivot: {x: 39, y: 1}
-    HeightM: 0.6795365589372258
+    HeightM: 0.6795366
   - Stage: 0
     Season: 0
     Variant: 1
@@ -59,7 +59,7 @@ MonoBehaviour:
       width: 87
       height: 39
     Pivot: {x: 52, y: 1}
-    HeightM: 0.6841878930860485
+    HeightM: 0.6841879
   - Stage: 0
     Season: 0
     Variant: 2
@@ -73,7 +73,7 @@ MonoBehaviour:
       width: 71
       height: 36
     Pivot: {x: 34, y: 1}
-    HeightM: 0.7234105286801227
+    HeightM: 0.72341055
   - Stage: 0
     Season: 0
     Variant: 3
@@ -87,7 +87,7 @@ MonoBehaviour:
       width: 71
       height: 37
     Pivot: {x: 26, y: 1}
-    HeightM: 0.6839916107559093
+    HeightM: 0.6839916
   - Stage: 0
     Season: 1
     Variant: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
       width: 69
       height: 51
     Pivot: {x: 43, y: 1}
-    HeightM: 1.0315664678472154
+    HeightM: 1.0315665
   - Stage: 0
     Season: 1
     Variant: 1
@@ -115,7 +115,7 @@ MonoBehaviour:
       width: 96
       height: 47
     Pivot: {x: 56, y: 1}
-    HeightM: 1.1420826696689175
+    HeightM: 1.1420827
   - Stage: 0
     Season: 1
     Variant: 2
@@ -129,7 +129,7 @@ MonoBehaviour:
       width: 78
       height: 45
     Pivot: {x: 38, y: 1}
-    HeightM: 1.2071534319481916
+    HeightM: 1.2071534
   - Stage: 0
     Season: 1
     Variant: 3
@@ -143,7 +143,7 @@ MonoBehaviour:
       width: 75
       height: 45
     Pivot: {x: 25, y: 1}
-    HeightM: 1.09324698471491
+    HeightM: 1.0932469
   - Stage: 0
     Season: 2
     Variant: 0
@@ -157,7 +157,7 @@ MonoBehaviour:
       width: 69
       height: 51
     Pivot: {x: 43, y: 1}
-    HeightM: 1.0315664678472154
+    HeightM: 1.0315665
   - Stage: 0
     Season: 2
     Variant: 1
@@ -171,7 +171,7 @@ MonoBehaviour:
       width: 96
       height: 47
     Pivot: {x: 56, y: 1}
-    HeightM: 1.1420826696689175
+    HeightM: 1.1420827
   - Stage: 0
     Season: 2
     Variant: 2
@@ -185,7 +185,7 @@ MonoBehaviour:
       width: 78
       height: 45
     Pivot: {x: 38, y: 1}
-    HeightM: 1.2071534319481916
+    HeightM: 1.2071534
   - Stage: 0
     Season: 2
     Variant: 3
@@ -199,7 +199,7 @@ MonoBehaviour:
       width: 75
       height: 45
     Pivot: {x: 25, y: 1}
-    HeightM: 1.09324698471491
+    HeightM: 1.0932469
   - Stage: 0
     Season: 3
     Variant: 0
@@ -213,7 +213,7 @@ MonoBehaviour:
       width: 67
       height: 41
     Pivot: {x: 40, y: 1}
-    HeightM: 0.9429941500184391
+    HeightM: 0.9429942
   - Stage: 0
     Season: 3
     Variant: 1
@@ -227,7 +227,7 @@ MonoBehaviour:
       width: 95
       height: 39
     Pivot: {x: 56, y: 1}
-    HeightM: 0.9453695528283182
+    HeightM: 0.94536954
   - Stage: 0
     Season: 3
     Variant: 2
@@ -241,7 +241,7 @@ MonoBehaviour:
       width: 78
       height: 36
     Pivot: {x: 36, y: 1}
-    HeightM: 0.8697300789836532
+    HeightM: 0.86973006
   - Stage: 0
     Season: 3
     Variant: 3
@@ -255,4 +255,4 @@ MonoBehaviour:
       width: 76
       height: 39
     Pivot: {x: 31, y: 2}
-    HeightM: 0.8909231801897081
+    HeightM: 0.8909232

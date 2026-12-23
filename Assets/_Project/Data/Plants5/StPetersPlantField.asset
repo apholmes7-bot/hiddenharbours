@@ -44963,7 +44963,8 @@ MonoBehaviour:
   UnderWaterSwayWavelengthM: 9
   Meadow:
     Recipe: {fileID: 11400000, guid: 8ffda0559b2775b5373b56810311af99, type: 2}
-    Material: 0
+    Zones:
+    - grass
     Salt: 92
     Step: {x: 1.81, y: 0.65}
     Jitter: 0.15

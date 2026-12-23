@@ -16,16 +16,16 @@ MonoBehaviour:
   Key: Raspberry.thicket
   Main: {fileID: 11400000, guid: 0bf13571eb0d621ad0deeb9cbd668219, type: 2}
   Role: 0
-  MinimumCore: 0.8
-  Share: 0.65
-  WindScale: 0.4
-  Salt: 81
   WidthM:
   - 2.1
   - 3.1
   - 2.5
   - 2.8
   DepthM: 1
+  MinimumCore: 0.8
+  Share: 0.65
+  WindScale: 0.4
+  Salt: 81
   Pages:
   - Albedo: {fileID: 2800000, guid: e8ffc8debd9847a6b7d1227a8d6c037c, type: 3}
     Normal: {fileID: 2800000, guid: 6e551bfcd98049cf91698c164c8b6380, type: 3}
@@ -45,7 +45,7 @@ MonoBehaviour:
       width: 94
       height: 51
     Pivot: {x: 56, y: 3}
-    HeightM: 1.1983037749644165
+    HeightM: 1.1983038
   - Stage: 0
     Season: 0
     Variant: 1
@@ -59,7 +59,7 @@ MonoBehaviour:
       width: 122
       height: 55
     Pivot: {x: 44, y: 8}
-    HeightM: 1.1528568927890976
+    HeightM: 1.152857
   - Stage: 0
     Season: 0
     Variant: 2
@@ -73,7 +73,7 @@ MonoBehaviour:
       width: 98
       height: 55
     Pivot: {x: 48, y: 9}
-    HeightM: 1.2990969008705238
+    HeightM: 1.299097
   - Stage: 0
     Season: 0
     Variant: 3
@@ -87,7 +87,7 @@ MonoBehaviour:
       width: 114
       height: 54
     Pivot: {x: 59, y: 3}
-    HeightM: 1.2453363337973675
+    HeightM: 1.2453363
   - Stage: 0
     Season: 1
     Variant: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
       width: 94
       height: 53
     Pivot: {x: 56, y: 3}
-    HeightM: 1.1983037749644165
+    HeightM: 1.1983038
   - Stage: 0
     Season: 1
     Variant: 1
@@ -115,7 +115,7 @@ MonoBehaviour:
       width: 122
       height: 55
     Pivot: {x: 44, y: 8}
-    HeightM: 1.153380797026205
+    HeightM: 1.1533808
   - Stage: 0
     Season: 1
     Variant: 2
@@ -129,7 +129,7 @@ MonoBehaviour:
       width: 98
       height: 55
     Pivot: {x: 48, y: 9}
-    HeightM: 1.2990969008705238
+    HeightM: 1.299097
   - Stage: 0
     Season: 1
     Variant: 3
@@ -143,7 +143,7 @@ MonoBehaviour:
       width: 114
       height: 54
     Pivot: {x: 59, y: 3}
-    HeightM: 1.2453363337973675
+    HeightM: 1.2453363
   - Stage: 0
     Season: 2
     Variant: 0
@@ -157,7 +157,7 @@ MonoBehaviour:
       width: 94
       height: 51
     Pivot: {x: 56, y: 3}
-    HeightM: 1.1983037749644165
+    HeightM: 1.1983038
   - Stage: 0
     Season: 2
     Variant: 1
@@ -171,7 +171,7 @@ MonoBehaviour:
       width: 122
       height: 55
     Pivot: {x: 44, y: 8}
-    HeightM: 1.153380797026205
+    HeightM: 1.1533808
   - Stage: 0
     Season: 2
     Variant: 2
@@ -185,7 +185,7 @@ MonoBehaviour:
       width: 98
       height: 55
     Pivot: {x: 48, y: 9}
-    HeightM: 1.2990969008705238
+    HeightM: 1.299097
   - Stage: 0
     Season: 2
     Variant: 3
@@ -199,7 +199,7 @@ MonoBehaviour:
       width: 114
       height: 54
     Pivot: {x: 59, y: 3}
-    HeightM: 1.2453363337973675
+    HeightM: 1.2453363
   - Stage: 0
     Season: 3
     Variant: 0
@@ -213,7 +213,7 @@ MonoBehaviour:
       width: 82
       height: 49
     Pivot: {x: 53, y: 2}
-    HeightM: 1.11430499340016
+    HeightM: 1.114305
   - Stage: 0
     Season: 3
     Variant: 1
@@ -227,7 +227,7 @@ MonoBehaviour:
       width: 109
       height: 46
     Pivot: {x: 40, y: 1}
-    HeightM: 1.0884163977534187
+    HeightM: 1.0884165
   - Stage: 0
     Season: 3
     Variant: 2
@@ -241,7 +241,7 @@ MonoBehaviour:
       width: 92
       height: 44
     Pivot: {x: 45, y: 1}
-    HeightM: 1.0983679097588042
+    HeightM: 1.0983679
   - Stage: 0
     Season: 3
     Variant: 3
@@ -255,4 +255,4 @@ MonoBehaviour:
       width: 99
       height: 46
     Pivot: {x: 55, y: 1}
-    HeightM: 1.0676041413389175
+    HeightM: 1.0676042

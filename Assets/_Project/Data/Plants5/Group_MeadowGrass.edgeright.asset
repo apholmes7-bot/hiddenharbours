@@ -16,16 +16,16 @@ MonoBehaviour:
   Key: MeadowGrass.edgeright
   Main: {fileID: 11400000, guid: 5b4c54e27dffd66e24f161231a87d5f9, type: 2}
   Role: 9
-  MinimumCore: 0.8
-  Share: 0.65
-  WindScale: 0.4
-  Salt: 81
   WidthM:
   - 1.4
   - 2
   - 1.6
   - 1.8
   DepthM: 1
+  MinimumCore: 0.8
+  Share: 0.65
+  WindScale: 0.4
+  Salt: 81
   Pages:
   - Albedo: {fileID: 2800000, guid: 9bc630fdfba54d858edcf0a30f99e5a9, type: 3}
     Normal: {fileID: 2800000, guid: b578114d910049ae8175235ed95828ee, type: 3}
@@ -45,7 +45,7 @@ MonoBehaviour:
       width: 44
       height: 25
     Pivot: {x: 24, y: 1}
-    HeightM: 0.18646547319375995
+    HeightM: 0.18646547
   - Stage: 0
     Season: 0
     Variant: 1
@@ -59,7 +59,7 @@ MonoBehaviour:
       width: 69
       height: 27
     Pivot: {x: 37, y: 2}
-    HeightM: 0.17525637401152025
+    HeightM: 0.17525637
   - Stage: 0
     Season: 0
     Variant: 2
@@ -73,7 +73,7 @@ MonoBehaviour:
       width: 45
       height: 25
     Pivot: {x: 18, y: 1}
-    HeightM: 0.1661534080232926
+    HeightM: 0.1661534
   - Stage: 0
     Season: 0
     Variant: 3
@@ -87,7 +87,7 @@ MonoBehaviour:
       width: 55
       height: 28
     Pivot: {x: 34, y: 3}
-    HeightM: 0.18758042027013339
+    HeightM: 0.18758042
   - Stage: 0
     Season: 1
     Variant: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
       width: 44
       height: 27
     Pivot: {x: 24, y: 1}
-    HeightM: 0.2663792474196571
+    HeightM: 0.26637924
   - Stage: 0
     Season: 1
     Variant: 1
@@ -115,7 +115,7 @@ MonoBehaviour:
       width: 69
       height: 28
     Pivot: {x: 37, y: 2}
-    HeightM: 0.2503662485878861
+    HeightM: 0.25036624
   - Stage: 0
     Season: 1
     Variant: 2
@@ -129,7 +129,7 @@ MonoBehaviour:
       width: 45
       height: 26
     Pivot: {x: 18, y: 1}
-    HeightM: 0.23736201146184652
+    HeightM: 0.23736201
   - Stage: 0
     Season: 1
     Variant: 3
@@ -143,7 +143,7 @@ MonoBehaviour:
       width: 55
       height: 29
     Pivot: {x: 34, y: 3}
-    HeightM: 0.26797202895733346
+    HeightM: 0.26797202
   - Stage: 0
     Season: 2
     Variant: 0
@@ -157,7 +157,7 @@ MonoBehaviour:
       width: 44
       height: 27
     Pivot: {x: 24, y: 1}
-    HeightM: 0.2663792474196571
+    HeightM: 0.26637924
   - Stage: 0
     Season: 2
     Variant: 1
@@ -171,7 +171,7 @@ MonoBehaviour:
       width: 69
       height: 28
     Pivot: {x: 37, y: 2}
-    HeightM: 0.2503662485878861
+    HeightM: 0.25036624
   - Stage: 0
     Season: 2
     Variant: 2
@@ -185,7 +185,7 @@ MonoBehaviour:
       width: 45
       height: 26
     Pivot: {x: 18, y: 1}
-    HeightM: 0.23736201146184652
+    HeightM: 0.23736201
   - Stage: 0
     Season: 2
     Variant: 3
@@ -199,7 +199,7 @@ MonoBehaviour:
       width: 55
       height: 29
     Pivot: {x: 34, y: 3}
-    HeightM: 0.26797202895733346
+    HeightM: 0.26797202
   - Stage: 0
     Season: 3
     Variant: 0
@@ -213,7 +213,7 @@ MonoBehaviour:
       width: 36
       height: 23
     Pivot: {x: 24, y: 1}
-    HeightM: 0.15023569551392305
+    HeightM: 0.1502357
   - Stage: 0
     Season: 3
     Variant: 1
@@ -227,7 +227,7 @@ MonoBehaviour:
       width: 41
       height: 23
     Pivot: {x: 28, y: 1}
-    HeightM: 0.13041989908113877
+    HeightM: 0.1304199
   - Stage: 0
     Season: 3
     Variant: 2
@@ -241,7 +241,7 @@ MonoBehaviour:
       width: 45
       height: 24
     Pivot: {x: 18, y: 1}
-    HeightM: 0.13603594907107172
+    HeightM: 0.13603595
   - Stage: 0
     Season: 3
     Variant: 3
@@ -255,4 +255,4 @@ MonoBehaviour:
       width: 35
       height: 14
     Pivot: {x: 34, y: 1}
-    HeightM: 0.09819138446405246
+    HeightM: 0.09819139

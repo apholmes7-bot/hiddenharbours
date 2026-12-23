@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using HiddenHarbours.Core;
 
 namespace HiddenHarbours.Art
 {
@@ -65,6 +66,12 @@ namespace HiddenHarbours.Art
             _sites.RemoveAll(s => s.Group == null && covered.Contains(s.Row * Width + s.Col));
         }
 
+        // Use the region's named habitat, independent of splat weights and material numbering.
+        bool IsMeadow(float x, float y, PlantGroundSample g, MeadowSettings m) =>
+            !g.Excluded && g.Recipe >= 0 && Recipes[g.Recipe] == m.Recipe &&
+            _ground is IGroundZoneSource zones && zones.TryGetZone(new Vector2(x,y), out var zone) &&
+            System.Array.IndexOf(m.Zones, zone) >= 0;
+
         void GrowMeadow()
         {
             var m = Definition?.Meadow;
@@ -77,7 +84,7 @@ namespace HiddenHarbours.Art
             {
                 if ((Zone(Column(x),Row(y)) & (PlantZone.Clear | PlantZone.Wood | PlantZone.Yard)) != 0) return false;
                 var g = _ground.Sample(x,y);
-                return !g.Excluded && g.Recipe >= 0 && Recipes[g.Recipe] == m.Recipe && g.Material == m.Material;
+                return IsMeadow(x,y,g,m);
             }
 
             // Retain the open-grown shrubs and the strongest drifts, with loose flowers at their edges.
@@ -90,7 +97,9 @@ namespace HiddenHarbours.Art
             {
                 double Roll(int offset) => PlantFieldScatter.Hash(i,j,Seed,m.Salt + offset);
                 float x = Origin.x + (i + (j & 1) * .5f + (float)(Roll(1)*2-1) * m.Jitter) * m.Step.x;
-                float y = Origin.y + (j + (float)(Roll(2)*2-1) * m.Jitter) * m.Step.y;
+                // Share a foot row inside one draw chunk. Keep true Y sorting, variants and X jitter.
+                double rowOffset = PlantFieldScatter.Hash(Mathf.FloorToInt(x / ChunkWidth),j,Seed,m.Salt + 2);
+                float y = Origin.y + (j + (float)(rowOffset*2-1) * m.Jitter) * m.Step.y;
                 if (!Open(x,y)) continue;
                 double height = PlantClumpLaw.Lattice(x,y,m.HeightSpan,Seed,m.Salt + 3);
                 bool flowers = PlantClumpLaw.Lattice(x,y,m.FlowerSpan,Seed,m.Salt + 4) > m.FlowersAbove;

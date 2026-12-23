@@ -203,7 +203,7 @@ namespace HiddenHarbours.Art
                 var recipe = Recipes[g.Recipe];
                 var row = recipe.ForMaterial(g.Material);
                 var meadow = Definition?.Meadow;
-                if (meadow != null && recipe == meadow.Recipe && g.Material == meadow.Material)
+                if (meadow != null && IsMeadow(px,py,g,meadow))
                 {
                     var zone = Zone(x,y);
                     if ((zone & PlantZone.Wood) != 0) row = meadow.Shade ?? row;

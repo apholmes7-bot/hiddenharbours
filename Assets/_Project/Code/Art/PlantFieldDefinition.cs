@@ -58,7 +58,8 @@ namespace HiddenHarbours.Art
     {
         public BiomeRecipeDef Recipe;
         public PlantMaterialRecipe Shade, Bank;
-        public int Material, Salt = 92;
+        public string[] Zones = { "grass" };
+        public int Salt = 92;
         public Vector2 Step = new Vector2(1.81f,.65f);
         [Range(0,.4f)] public float Jitter = .15f;
         [Range(3,6)] public float HeightSpan = 5;
