@@ -80,15 +80,16 @@ namespace HiddenHarbours.Player
         private string _resolvedId;
 
         /// <summary>The Def this tool draws its identity from.</summary>
-        public ToolDef Tool => _tool;
+        public ToolDef Tool => _tool != null && _tool.PurchasedSetup != null && PlayerGear.Owns(_tool.GearId)
+            ? _tool.PurchasedSetup : _tool;
         public bool IsFishingRod => _tool != null && _tool.IsFishingRod;
-        public RodFishingProfile RodFishing => _tool != null ? _tool.RodFishing : RodFishingProfile.Default;
+        public RodFishingProfile RodFishing => _tool != null ? Tool.RodFishing : RodFishingProfile.Default;
 
         // ---- IRodPartsEquipment: the fit is keyed by the tool id (this player's deep rod) ----------
-        public string RodKey => _tool != null ? _tool.Id : null;
-        public RodBlankDef RodBlank => _tool != null ? _tool.RodBlank : null;
-        public FishingLineDef DefaultLine => _tool != null ? _tool.DefaultLine : null;
-        public FishingReelDef DefaultReel => _tool != null ? _tool.DefaultReel : null;
+        public string RodKey => _tool != null ? Tool.Id : null;
+        public RodBlankDef RodBlank => _tool != null ? Tool.RodBlank : null;
+        public FishingLineDef DefaultLine => _tool != null ? Tool.DefaultLine : null;
+        public FishingReelDef DefaultReel => _tool != null ? Tool.DefaultReel : null;
 
         // ---- ICarriable -----------------------------------------------------------------------------
 
@@ -290,7 +291,7 @@ namespace HiddenHarbours.Player
         {
             get
             {
-                string what = _tool != null && !string.IsNullOrEmpty(_tool.DisplayName) ? _tool.DisplayName : "it";
+                string what = _tool != null && !string.IsNullOrEmpty(Tool.DisplayName) ? Tool.DisplayName : "it";
                 if (!string.Equals(what, _labelledWhat, System.StringComparison.Ordinal))
                 {
                     _labelledWhat = what;
@@ -336,7 +337,7 @@ namespace HiddenHarbours.Player
                 return;
             }
 
-            string what = _tool != null && !string.IsNullOrEmpty(_tool.DisplayName) ? _tool.DisplayName : "it";
+            string what = _tool != null && !string.IsNullOrEmpty(Tool.DisplayName) ? Tool.DisplayName : "it";
             EventBus.Publish(new DevNotice(wasCarried ? CarryMath.SetDownLine(what, handsFull)
                                                       : $"You pick up the {what}."));
         }

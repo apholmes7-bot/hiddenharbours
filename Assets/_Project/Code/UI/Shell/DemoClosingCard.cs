@@ -124,10 +124,12 @@ namespace HiddenHarbours.UI
             PaperUi.MakeText(host, ShellStrings.DemoEndTitle, 52, TextAnchor.UpperLeft,
                              MarginX, TitleY, TextW, 66f, PaperUi.Chalk);
             PaperUi.MakeRule(host, MarginX, RuleY, 520f);
-            PaperUi.MakeText(host, ShellStrings.DemoEndLine1, 26, TextAnchor.UpperLeft,
-                             MarginX, Line1Y, TextW, LineH, PaperUi.Chalk);
+            var first = PaperUi.MakeText(host, ShellStrings.DemoEndLine1, 26, TextAnchor.UpperLeft,
+                                         MarginX, Line1Y, TextW, LineH, PaperUi.Chalk);
+            // The pixel face can wrap the final word onto a second row.
+            float firstHeight = Mathf.Max(1f, Mathf.Ceil(first.preferredHeight / LineH)) * LineH;
             PaperUi.MakeText(host, ShellStrings.DemoEndLine2, 26, TextAnchor.UpperLeft,
-                             MarginX, Line1Y - LineH, TextW, LineH, PaperUi.Chalk);
+                             MarginX, Line1Y - firstHeight, TextW, LineH, PaperUi.Chalk);
 
             Button leave = PaperUi.MakeMenuItem(host, "BackToTitle", ShellStrings.DemoEndLeave,
                                                 MarginX, ItemY, ItemW, ItemH, OnLeave);

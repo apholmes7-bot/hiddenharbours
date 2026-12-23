@@ -98,6 +98,9 @@ namespace HiddenHarbours.World
         {
             if (!IsLive(gate, flags)) return null;
             if (facts.AllHold) return string.IsNullOrWhiteSpace(gate.AllHoldNote) ? null : gate.AllHoldNote;
+            if (facts.Held == (IslandWeekFact.All & ~IslandWeekFact.DayReached) &&
+                !string.IsNullOrEmpty(gate.Opening?.PotsGivenFlag) && flags.Get(gate.Opening.PotsGivenFlag))
+                return gate.Opening.BandLine;
             return TryFirstMissing(gate, in facts, out StoryGateNote note) && !string.IsNullOrWhiteSpace(note.TaskNote)
                 ? note.TaskNote
                 : null;
@@ -232,11 +235,15 @@ namespace HiddenHarbours.World
 
         /// <summary>The Tasks note of the first live gate, right now, or null. It reads the facts, which
         /// allocates: a per-frame caller asks <see cref="FirstLive"/> first and keeps the answer.</summary>
-        public static string TaskNote(IFlagStore flags)
+        public static string TaskNote(IFlagStore flags) => TaskNote(flags, out _);
+
+        public static string TaskNote(IFlagStore flags, out bool beforeWordDay)
         {
+            beforeWordDay = false;
             StoryGateDef gate = FirstLive(flags);
             if (gate == null) return null;
             IslandWeekSnapshot facts = ReadFacts(out _);
+            beforeWordDay = facts.Holds(IslandWeekFact.DoryMended) && !facts.Holds(IslandWeekFact.DayReached);
             return StoryGate.TaskNote(gate, flags, in facts);
         }
 

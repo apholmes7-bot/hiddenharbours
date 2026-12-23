@@ -458,7 +458,7 @@ namespace HiddenHarbours.World
             if (_presenter == null) return;
 
             bool metBefore = _flags.Get(it.CompletionFlag);
-            if (BeginStoryGate(it, metBefore))
+            if (BeginStoryGate(it, metBefore, out string[] hint))
             {
                 RecordTalk(it);
                 return;
@@ -492,6 +492,7 @@ namespace HiddenHarbours.World
                 rows = UnderLicenceTalk.WithRows(npc.Id, rows, save,
                                                  () => CarriedItem.Held(GameServices.Hands, HandLoad.Container) as IHold,
                                                  () => SlipDoryStory.HostHere);
+                IslandErrands.AddTo(it, ref text, ref rows);
             }
 
             // A photo request she carries (data in Resources/PhotoRequests) adds her asking, a reminder
@@ -513,6 +514,13 @@ namespace HiddenHarbours.World
                     withRead[text.Length] = read;
                     text = withRead;
                 }
+            }
+
+            if (hint != null && hint.Length > 0)
+            {
+                int count = text.Length;
+                System.Array.Resize(ref text, count + hint.Length);
+                System.Array.Copy(hint, 0, text, count, hint.Length);
             }
 
             string flag = it.CompletionFlag;
@@ -556,8 +564,9 @@ namespace HiddenHarbours.World
         /// (<see cref="StoryGateDef"/>); the facts come through Core. True when the gate took the
         /// conversation; with no gate on this speaker nothing changes what they say.
         /// </summary>
-        private bool BeginStoryGate(Interactable it, bool metBefore)
+        private bool BeginStoryGate(Interactable it, bool metBefore, out string[] hint)
         {
+            hint = null;
             if (!it.HasNpcData) return false;
             NpcDef npc = it.Npc;
             string flag = it.CompletionFlag;
@@ -576,15 +585,9 @@ namespace HiddenHarbours.World
                 return true;
             }
 
-            // Their ordinary talk, with the gate's one line after it.
-            string[] own = it.DialogueLines(metBefore, _flagStore);
-            if (own == null || own.Length == 0) return false;
-            var all = new string[own.Length + gate.Lines.Length];
-            System.Array.Copy(own, all, own.Length);
-            System.Array.Copy(gate.Lines, 0, all, own.Length, gate.Lines.Length);
-            Speak(it, all, DialogueOptionPicker.RowsFor(npc.Dialogue.Options), npc.Dialogue.Id,
-                  () => { if (!string.IsNullOrEmpty(flag)) _flags.Set(flag, true); });
-            return true;
+            // Keep the ordinary conversation path, including the supply questions.
+            hint = gate.Lines;
+            return false;
         }
 
         /// <summary>

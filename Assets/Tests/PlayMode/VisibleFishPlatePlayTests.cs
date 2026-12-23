@@ -147,6 +147,14 @@ namespace HiddenHarbours.Tests.PlayMode
             // nearest school is then chosen below and the framing is PROVED to have reached it.
             var wide = new Rect(eye.x - 700f, eye.y - 700f, 1400f, 1400f);
             int n = view.SchoolsInView(wide, now, _schools);
+            // The model reuses its species lists on every query. Keep the original view
+            // for comparison after the presenter and the rod query the model again.
+            for (int i = 0; i < _schools.Count; i++)
+            {
+                FishSchool s = _schools[i];
+                _schools[i] = new FishSchool(s.Centre, s.RadiusMetres, s.DepthMetres, s.MarkCount,
+                    s.SpeciesIds == null ? null : new List<string>(s.SpeciesIds), s.StartSeconds, s.EndSeconds);
+            }
 
             // The whole census, before any of it is judged: how many, how deep, and holding what. If the
             // sea turns out to be empty at this hour on this seed, that is a CONTENT fact and the log has

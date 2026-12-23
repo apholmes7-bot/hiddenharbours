@@ -29,6 +29,25 @@ namespace HiddenHarbours.World
         }
     }
 
+    /// <summary>All three panels in one canvas coordinate system, including any fit scaling.</summary>
+    public readonly struct DialogueStack
+    {
+        public readonly DialogueBubblePlacement Speech;
+        public readonly Rect Body, Name, Options;
+        public readonly float SpeechScale, OptionScale;
+
+        public DialogueStack(DialogueBubblePlacement speech, Rect body, Rect name, Rect options,
+                             float speechScale, float optionScale)
+        {
+            Speech = speech;
+            Body = body;
+            Name = name;
+            Options = options;
+            SpeechScale = speechScale;
+            OptionScale = optionScale;
+        }
+    }
+
     /// <summary>
     /// <b>The Eastward read: the bubble slides to stay on screen, the tail keeps pointing at whoever is
     /// talking.</b> Pure static maths — no camera, no canvas, no <c>Time</c> — so every edge case that
@@ -51,6 +70,78 @@ namespace HiddenHarbours.World
     /// </summary>
     public static class DialogueBubbleLayout
     {
+        /// <summary>
+        /// Reserve the name on the edge away from the speaker before placing any choices.
+        /// Flip the complete stack if possible. When neither side has the height, leave
+        /// the tail on the speaker and use the wider side of the screen for the list.
+        /// </summary>
+        public static DialogueStack SolveStack(Vector2 anchor, Vector2 body, Vector2 name, Vector2 options,
+                                               Vector2 screen, float margin, float tailHeight, float tailInset,
+                                               float mount, float gap, bool pinCorner, float speakerHeight)
+        {
+            float width = screen.x - 2f * margin;
+            float height = screen.y - 2f * margin;
+            float above = screen.y - margin - anchor.y - tailHeight;
+            float below = anchor.y - speakerHeight - margin - tailHeight;
+            float room = Mathf.Max(above, below);
+            bool choices = options.y > 0f;
+            // A very long line must still leave room for the tail at mid-screen.
+            float speechScale = Mathf.Min(1f, room / (body.y + name.y));
+            float maxWidth = choices ? width - gap - tailInset : width;
+            speechScale = Mathf.Min(speechScale, maxWidth / body.x);
+            body *= speechScale;
+            name *= speechScale;
+            float spoken = body.y + name.y;
+            float optionScale = choices ? Mathf.Min(1f, width / options.x) : 1f;
+            float full = spoken + (choices ? gap + options.y * optionScale : 0f);
+            bool stack = full <= room;
+            // A flipped tail points up from below the speaker's feet. Using the
+            // head for both directions would cover the person doing the talking.
+            bool down = (stack ? full : spoken) <= above || above >= below;
+            float rootY = down ? anchor.y + tailHeight : anchor.y - speakerHeight - tailHeight;
+            float x = Mathf.Clamp(anchor.x - body.x * 0.5f, margin, screen.x - margin - body.x);
+            float y = down ? rootY : rootY - body.y;
+            Rect list = default;
+
+            if (choices)
+            {
+                optionScale = Mathf.Min(optionScale, height / options.y);
+                Vector2 size = options * optionScale;
+                var corner = new Rect(new Vector2(screen.x - margin - size.x, margin), size);
+                var speech = new Rect(x, down ? anchor.y : rootY - spoken, body.x, spoken + tailHeight);
+                if (pinCorner && !speech.Overlaps(corner))
+                {
+                    list = corner;
+                }
+                else if (stack)
+                {
+                    float left = Mathf.Clamp(x + (body.x - size.x) * 0.5f,
+                                             margin, screen.x - margin - size.x);
+                    list = new Rect(new Vector2(left, down ? rootY + spoken + gap : rootY - full), size);
+                }
+                else
+                {
+                    bool right = anchor.x <= screen.x * 0.5f;
+                    float toEdge = (right ? screen.x - anchor.x : anchor.x) - margin;
+                    float space = Mathf.Min(width - body.x, toEdge - tailInset) - gap;
+                    optionScale = Mathf.Min(optionScale, space / options.x);
+                    size = options * optionScale;
+                    x = right ? Mathf.Min(x, screen.x - margin - size.x - gap - body.x)
+                              : Mathf.Max(x, margin + size.x + gap);
+                    float left = right ? x + body.x + gap : x - size.x - gap;
+                    float bottom = Mathf.Clamp(y + (body.y - size.y) * 0.5f, margin, screen.y - margin - size.y);
+                    list = new Rect(new Vector2(left, bottom), size);
+                }
+            }
+
+            var panel = new Rect(new Vector2(x, y), body);
+            var chip = new Rect(new Vector2(x + mount * speechScale, down ? panel.yMax : y - name.y), name);
+            float inset = Mathf.Min(tailInset, body.x * 0.5f);
+            float rootX = Mathf.Clamp(anchor.x, x + inset, panel.xMax - inset);
+            var placement = new DialogueBubblePlacement(panel.center, new Vector2(rootX, rootY), down);
+            return new DialogueStack(placement, panel, chip, list, speechScale, optionScale);
+        }
+
         /// <summary>
         /// Place a bubble of <paramref name="bubbleSize"/> for a speaker whose head is at
         /// <paramref name="anchor"/> (screen pixels), inside a <paramref name="screenSize"/> screen.

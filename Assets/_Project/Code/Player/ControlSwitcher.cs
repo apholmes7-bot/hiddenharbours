@@ -3359,7 +3359,14 @@ namespace HiddenHarbours.Player
             // facing filter is the first customer: it lives in HiddenHarbours.World, which may not name a
             // Player type (rule 4), so the actor this component already composes for the verb is relayed
             // through Core rather than reached for. One composition, one mode→context mapping, one facing.
-            InteractActorProbe.Set(ActorNow());
+            InteractActor actor = ActorNow();
+            if (_playerWalk != null)
+            {
+                _playerWalk.TryGetComponent(out CarryHands actorHands);
+                _playerWalk.TryGetComponent(out ClamBucket belt);
+                actor = actor.WithCarriedCatch(actorHands, belt);
+            }
+            InteractActorProbe.Set(actor);
 
             // What the verb WOULD act on, republished only when it changes — the signal the diegetic
             // outline rides (M2-39; no screen-space prompt). Resolved after the press so the highlight

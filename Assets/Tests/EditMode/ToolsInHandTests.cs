@@ -436,19 +436,42 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void RodTiers_LoadValidateAndReuseEveryAppearanceField()
         {
-            var names = new[] { "Rod", "RodCoast", "RodDeep" };
-            var ids = new[] { "tool.rod", "tool.rod_coast", "tool.rod_deep" };
-            var rods = names.Select(n => AssetDatabase.LoadAssetAtPath<ToolDef>(
-                $"Assets/_Project/Data/Tools/{n}.asset")).ToArray();
+            var tiers = new (string asset, string id, string label, string flavor, string variant)[]
+            {
+                ("Rod", "tool.rod", "worn rod", "A worn cane rod with a short cast. Try it off the wharf.", "cane"),
+                ("RodCoast", "tool.rod_coast", "coast rod", "Longer reach and a stronger line for fishing off the rocks.", "coast"),
+                ("RodDeep", "tool.rod_deep", "Rod", "A cane rod. You cannot cast one you are not holding.", "cane")
+            };
+            var rods = tiers.Select(t => AssetDatabase.LoadAssetAtPath<ToolDef>(
+                $"Assets/_Project/Data/Tools/{t.asset}.asset")).ToArray();
             Assert.AreEqual(3, rods.Length);
             var improvements = new HashSet<string> { "CastMetres", "LineMetres", "ReelUpMetresPerSecond",
                 "TakeWindowMultiplier", "LineStrengthMultiplier", "LandingMultiplier" };
             for (int i = 0; i < rods.Length; i++)
             {
-                Assert.IsNotNull(rods[i], names[i]);
-                Assert.AreEqual(ids[i], rods[i].Id);
+                var tier = tiers[i];
+                Assert.IsNotNull(rods[i], tier.asset);
+                Assert.AreEqual(tier.id, rods[i].Id);
+                Assert.IsNotNull(rods[i].HeldMeshFor(tier.variant), tier.asset);
                 Assert.IsTrue(rods[i].IsFishingRod);
-                Assert.IsTrue(rods[i].RodFishing.IsValid, names[i]);
+                Assert.IsTrue(rods[i].RodFishing.IsValid, tier.asset);
+                foreach (var field in typeof(ToolDef).GetFields(System.Reflection.BindingFlags.Public |
+                             System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.DeclaredOnly))
+                {
+                    if (field.Name == "Id" || field.Name == "RodTier" || field.Name == "RodFishing") continue;
+                    // A rod's parts differ by tier on purpose; they set its numbers, not its look.
+                    if (field.Name == "RodBlank" || field.Name == "DefaultLine" || field.Name == "DefaultReel") continue;
+                    // Each tier selects its own mesh from the shared rig. Only the worn rod upgrades.
+                    object expected = field.Name switch
+                    {
+                        nameof(ToolDef.DisplayName) => tier.label,
+                        nameof(ToolDef.Flavor) => tier.flavor,
+                        nameof(ToolDef.PurchasedSetup) => i == 0 ? rods[1] : null,
+                        nameof(ToolDef.HeldMeshVariant) => tier.variant,
+                        _ => field.GetValue(rods[0])
+                    };
+                    Assert.AreEqual(expected, field.GetValue(rods[i]), $"{tier.asset}.{field.Name}");
+                }
                 if (i == 0) continue;
                 foreach (var field in typeof(RodFishingProfile).GetFields())
                 {
@@ -456,14 +479,6 @@ namespace HiddenHarbours.Tests.EditMode
                     float upper = (float)field.GetValue(rods[i].RodFishing);
                     if (improvements.Contains(field.Name)) Assert.Greater(upper, lower, field.Name);
                     else Assert.AreEqual(lower, upper, field.Name);
-                }
-                foreach (var field in typeof(ToolDef).GetFields(System.Reflection.BindingFlags.Public |
-                             System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.DeclaredOnly))
-                {
-                    if (field.Name == "Id" || field.Name == "RodTier" || field.Name == "RodFishing") continue;
-                    // A rod's parts differ by tier on purpose; they set its numbers, not its look.
-                    if (field.Name == "RodBlank" || field.Name == "DefaultLine" || field.Name == "DefaultReel") continue;
-                    Assert.AreEqual(field.GetValue(rods[0]), field.GetValue(rods[i]), field.Name);
                 }
             }
             Assert.AreEqual(RodFishingProfile.Default, rods[0].RodFishing);

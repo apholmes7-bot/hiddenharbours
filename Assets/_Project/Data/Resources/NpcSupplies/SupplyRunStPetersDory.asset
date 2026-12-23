@@ -21,9 +21,9 @@ MonoBehaviour:
   - 'A patch plank, and copper nails to hang it. A hank of oakum for the seam. A tin of linseed paint over the lot.'
   - 'I''ve none of it left. Ask about. This island keeps what it''s got.'
   MissingLines:
-  - 'Plank and nails, oakum, paint. Somebody''s got it put by.'
+  - 'Whatever you''re short of, somebody''s got it put by.'
   AllInHandLines:
-  - 'That''s the lot. Get her up on the blocks and go at it.'
+  - 'That''s the lot. She''s ready for you down at the slip. Go at it.'
   Gifts:
   - {fileID: 11400000, guid: b3e375a8771c48a39753cd2281e0b13c, type: 2}
   - {fileID: 11400000, guid: 33d0ad19f52d45de8a9f77789c8e623a, type: 2}

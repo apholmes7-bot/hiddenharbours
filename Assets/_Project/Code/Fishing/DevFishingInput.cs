@@ -208,6 +208,7 @@ namespace HiddenHarbours.Fishing
             bool keyHeld = Keyboard.current != null && Keyboard.current.spaceKey.isPressed;
             bool mouseHeld = Mouse.current != null && Mouse.current.leftButton.isPressed;
             bool pointerValid = TryPointerWorld(out Vector2 pointerWorld);
+            Fishing.CheckShorePrompt(Time.deltaTime, FishingLive && !ShellFlow.WorldInputBlocked);
             TickFishing(Time.deltaTime, keyHeld || mouseHeld, pointerWorld, pointerValid);
         }
 
