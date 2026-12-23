@@ -98,6 +98,23 @@ houses make nine, so `docs/vision-and-pillars.md` must change first.
 facing in the manifest (`anchors`). **Festive points** are there too: the four eave corners of each new house, and the hall's eave and
 porch gable. The standing houses keep the ones `docs/art/rigs/festive.cjs` gives them.
 
+## Trees
+
+The square's tree (15.3, 15.2), the green's (-2.9, 21.5) and Rose's apple are **yard-grown** trees of tree pass 7
+(`treeIsoRig7.js`, habit `yard`): two mountain ashes and an apple. They are not baked here. Import them with that pass; if it is not in yet,
+leave the three spots empty. The rest are trees the game already has.
+
+## The ground
+
+The scenes' lanes and cobbles are stand-ins, not sheets to import. What the ground kit should give: two or three flat tones, the middle
+worn by wheels, a broken grassy rim; on the cobbles, a few larger stones, moss only at the rim, and a smoother way where people walk. Those
+ways are `square.heart.worn` in the plan: from the hall's door to the tavern, and from lane to lane.
+
+## Fire and lamps
+
+`Yard_hearthRing_burning` has the flame and embers and **no glow**: the glow is the game's own lamp, at the hearth's ground point
+(5.6, 13.6). The plan's `lights` lists all of them with who lights each and when.
+
 ## Memory
 
 Uncompressed, every sheet at every facing: new houses 59 MB, what is built on 20 MB, other buildings 79 MB, overlays under 1 MB, square
@@ -119,8 +136,8 @@ Blocks walking: metres from the ground point, at cell 4. A porch deck is walked 
 | `Village_basilGambrel` | 434 x 472 | 217, 336 | house e -3.48 to 3.48, n -4.29 to 4.29 | (0, -4.235, 0) | (2, 1.2, 8.1) | (1.03, -4.465, 2.462) (-1.03, -4.465, 2.462) | 21.9 |
 | `Village_teachersCape` | 378 x 386 | 189, 266 | house e -3.06 to 3.06, n -3.56 to 3.56 | (-3, 0, 0) | (0, 1.96, 9.06) | (-5.7, -1.24, 1.924) | 15.6 |
 | `Village_nursesEll` | 472 x 424 | 236, 272 | house e -3.06 to 3.06, n -3.56 to 3.56; wing e -0.97 to 2.75, n -6.44 to -3 | (0.89, -6.44, 0) | (0, 1.96, 8.76) | (1.92, -6.67, 2.462) (-0.14, -6.67, 2.462) | 21.4 |
-| `Village_islandHall_tired` | 538 x 484 | 269, 320 | e -6.6 to 6.6, n -4.5 to 4.5 | (0, -4.5, 0) | (-4.2, 0.9, 7.95) | (-1.62, -4.7, 2.2) (1.62, -4.7, 2.2) | 27.8 |
-| `Village_islandHall_mended` | 538 x 484 | 269, 320 | e -6.6 to 6.6, n -4.5 to 4.5 | (0, -4.5, 0) | (-4.2, 0.9, 7.95) | (-1.62, -4.7, 2.2) (1.62, -4.7, 2.2) | 27.8 |
+| `Village_islandHall_tired` | 538 x 485 | 269, 321 | e -6.6 to 6.6, n -4.5 to 4.5 | (0, -4.5, 0) | (-4.2, 0.9, 7.95) | (-1.62, -4.7, 2.2) (1.62, -4.7, 2.2) | 27.9 |
+| `Village_islandHall_mended` | 538 x 485 | 269, 321 | e -6.6 to 6.6, n -4.5 to 4.5 | (0, -4.5, 0) | (-4.2, 0.9, 7.95) | (-1.62, -4.7, 2.2) (1.62, -4.7, 2.2) | 27.9 |
 | `Village_fuelShed_worn` | 174 x 169 | 87, 113 | e -1.6 to 1.6, n -1.1 to 1.1 | (-0.85, -1.1, 0) | - | - | 3.1 |
 | `Village_fogBell_worn` | 82 x 128 | 41, 102 | e -0.95 to 0.95, n -0.7 to 0.7 | - | - | - | 1.1 |
 | `Village_fuelShed_painted` | 174 x 169 | 87, 113 | e -1.6 to 1.6, n -1.1 to 1.1 | (-0.85, -1.1, 0) | - | - | 3.1 |
@@ -154,7 +171,7 @@ Blocks walking: metres from the ground point, at cell 4. A porch deck is walked 
 | `Yard_logBench` | 66 x 50 | 8 | 33, 32 | e -1 to 1, n -0.22 to 0.22 |
 | `Yard_longTable` | 232 x 160 | 8 | 116, 94 | e -3.6 to 3.6, n -1.15 to 1.15 |
 | `Yard_longTable_set` | 234 x 161 | 8 | 117, 95 | e -3.6 to 3.6, n -1.15 to 1.15 |
-| `Yard_noticeBoardRoofed` | 76 x 105 | 8 | 38, 85 | e -1 to 1, n -0.25 to 0.25 |
+| `Yard_noticeBoardRoofed` | 76 x 106 | 8 | 38, 86 | e -1 to 1, n -0.25 to 0.25 |
 | `Yard_cappedWell` | 114 x 101 | 8 | 57, 64 | e -1.2 to 1.75, n -0.75 to 0.75 |
 | `Yard_cappedWell_worn` | 114 x 101 | 8 | 57, 64 | e -1.2 to 1.75, n -0.75 to 0.75 |
 | `Yard_drumRack` | 78 x 71 | 8 | 39, 47 | e -1.2 to 1.2, n -0.55 to 0.55 |

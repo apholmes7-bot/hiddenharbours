@@ -13,6 +13,9 @@ const HOUSE = ['building-lifecycle-kit/buildingLifecycleRig.js', 'interiorPropRi
   'village-return/yard-landscaping-kit/outbuildingIsoRig.js', 'village-return/yard-landscaping-kit/yardIsoRig.js'];
 const TREE = ['treeIsoRig4.js', 'treeMaps4.js', 'treeIsoRig6.js']; let _t = null;
 function trees() { if (_t) return _t; const c = vm.createContext({ console }); run(c, 'nmc-set-pieces-kit/lib/weatherSky.js'); for (const f of TREE) run(c, f); return (_t = c); }
+const TREE7 = { path: 'docs/art/rigs/treeIsoRig7.js', commit: '56d0f4d24d98f3aa27c5e3b28e66ae778e552c3e' }; let _t7 = null;
+function trees7() { if (_t7) return _t7; const f = path.join(ROOT, TREE7.path); let src; if (fs.existsSync(f)) src = fs.readFileSync(f, 'utf8'); else try { src = require('child_process').execFileSync('git', ['show', TREE7.commit + ':' + TREE7.path], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { throw new Error('tree pass 7 is not here yet: git fetch origin ' + TREE7.commit); }
+  const c = vm.createContext({ console }); run(c, 'nmc-set-pieces-kit/lib/weatherSky.js'); vm.runInContext(src, c, { filename: TREE7.path }); return (_t7 = c); }
 let _y = null, _h = null, _c = null;
 function yard() { if (_y) return _y; const c = SH.load(); run(c, 'island-yard-kit/islandYardPieces.js');
   for (const p of PARTS) if (fs.existsSync(path.join(KIT, p))) run(c, 'st-peters-village-1/' + p); return (_y = c); }
@@ -57,4 +60,4 @@ function game(rel, name) { const key = rel + '|' + (typeof name === 'object' ? J
   const sn = 'Assets/_Project/Art/Resources/HouseSnow/' + path.basename(rel); if (fs.existsSync(path.join(ROOT, sn))) { const e = readPng(sn); if (e.w === im.w && e.h === im.h) { const r = cut(e); s.snow = new Uint8Array(c.w * c.h); for (let i = 0; i < s.snow.length; i++) s.snow[i] = r[i * 4]; } }
   cache.set(key, s); return s; }
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
-module.exports = { KIT, RIGS, ROOT, PARTS, HOUSE, TREE, yard, house, people, trees, png, grey, unpng, readPng, game, sha, SH };
+module.exports = { KIT, RIGS, ROOT, PARTS, HOUSE, TREE, yard, house, people, trees, trees7, png, grey, unpng, readPng, game, sha, SH };

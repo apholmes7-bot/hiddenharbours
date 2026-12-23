@@ -19,6 +19,9 @@ node docs/art/rigs/st-peters-village-1/bake.cjs [--out folder]   # every sheet, 
 node docs/art/rigs/st-peters-village-1/checks/check.cjs          # every check, with two bakes (about two minutes)
 ```
 
+The plan's two mountain ashes and Rose's apple are yard-grown trees from tree pass 7. Until that pass is in this branch the scenes read it
+from git, so fetch it once: `git fetch origin 56d0f4d24d98f3aa27c5e3b28e66ae778e552c3e`. The bake does not need it.
+
 `SPV1_CACHE=<folder>` keeps rendered sprites between runs while you work. A picture's key holds the hash of every script it could
 have been drawn by, so an edit is never served stale.
 
@@ -87,6 +90,11 @@ doghouse, lilac, mailbox, raspberry row, rhubarb, rose bush and sandbox are **al
 barrel carries a length of downpipe, so it must stand against a wall. One thing nobody asked about is not good enough: the dooryard
 clothesline reads as party bunting. `washPulley` replaces it.
 
+**Whose lot is it** (`review/yards-5-whose-lot-is-it.png`). Each household has things only it would have: Rose flowers and fruit, the
+Poiriers food for four, Junior traps and buoys, the two cannery hands a wash tub and a gutting table, the Landrys a sandbox and a dog, the
+Gillises the flakes, Basil his nets, wood and boats, the teacher a bicycle and a chair, the nurse roses and a bench to wait on. Fifteen
+ready groups (`review/yards-4-clusters.png`) carry most of it.
+
 ## What still reads wrong
 
 - The outside stair reads as a ladder from the front of the house. It needs a gable wall that faces the camera, and no standing house
@@ -94,5 +102,7 @@ clothesline reads as party bunting. `washPulley` replaces it.
 - The freshly painted front of the cream saltbox is only a shade cleaner. The pail on its porch does more than the paint.
 - The school and the sage cottage differ by 12.2 %, a hair over the limit. The new houses are what make the row read as varied.
 - The well's trough and the wall's cap stones are pale and flat beside the houses.
-- The cobbles are my stand-in, one even tone from edge to edge. The ground kit's cobble will decide whether the square looks trodden.
+- The lanes and cobbles in the scenes are stand-ins. They show what is wanted (wheel-worn middles, broken grassy rims, a smoother way
+  across the square, moss only at its rim); the ground kit has to do it in the game.
+- The tree behind the tavern's roof hides a person standing at the south edge of the green.
 - The street between the Bluff Path and the store is still thin, and so is the grass between the flakes and the teacher’s cape.

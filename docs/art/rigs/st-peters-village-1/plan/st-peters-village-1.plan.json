@@ -55,6 +55,37 @@
   ],
   "heart": {
    "surface": "cobble",
+   "worn": [
+    [
+     [
+      9.3,
+      17
+     ],
+     [
+      8.6,
+      13.2
+     ],
+     [
+      6.6,
+      10.9
+     ],
+     [
+      2.6,
+      9.6
+     ]
+    ],
+    [
+     [
+      2.6,
+      11
+     ],
+     [
+      17.4,
+      11
+     ]
+    ]
+   ],
+   "wornWhy": "feet have smoothed the way from the hall’s door to the tavern, and the lane straight across",
    "poly": [
     [
      3.5,
@@ -1925,8 +1956,8 @@
     "cell": "_4"
    },
    "at": [
-    13.6,
-    15.7
+    12.6,
+    15.9
    ],
    "faces": "s"
   },
@@ -2036,47 +2067,52 @@
    ]
   },
   {
-   "id": "chopping_rose_1",
-   "group": "cluster:chopping_rose",
+   "id": "flowers_rose_1",
+   "group": "cluster:flowers_rose",
    "art": {
-    "piece": "woodRow"
+    "piece": "flowerBorder"
    },
    "at": [
-    28.4,
-    14.3
+    28,
+    14.2
    ]
   },
   {
-   "id": "chopping_rose_2",
-   "group": "cluster:chopping_rose",
+   "id": "flowers_rose_2",
+   "group": "cluster:flowers_rose",
    "art": {
-    "piece": "sawbuck"
+    "yard": "hydrangea",
+    "o": {},
+    "cell": 4
+   },
+   "at": [
+    29,
+    13.3
+   ]
+  },
+  {
+   "id": "flowers_rose_3",
+   "group": "cluster:flowers_rose",
+   "art": {
+    "yard": "trellisVine",
+    "o": {},
+    "cell": 4
    },
    "at": [
     27.1,
-    13.4
+    14.5
    ]
   },
   {
-   "id": "chopping_rose_3",
-   "group": "cluster:chopping_rose",
+   "id": "flowers_rose_4",
+   "group": "cluster:flowers_rose",
    "art": {
-    "piece": "choppingBlock"
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/wheelbarrow.png",
+    "cell": "_5"
    },
    "at": [
-    28.6,
-    13.25
-   ]
-  },
-  {
-   "id": "chopping_rose_4",
-   "group": "cluster:chopping_rose",
-   "art": {
-    "piece": "splitHeap"
-   },
-   "at": [
-    29.1,
-    13.65
+    27.3,
+    13.15
    ]
   },
   {
@@ -2249,6 +2285,114 @@
    "at": [
     -31.7,
     36.1
+   ]
+  },
+  {
+   "id": "gear_junior_1",
+   "group": "cluster:gear_junior",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/buoyRack.png",
+    "cell": "_4"
+   },
+   "at": [
+    -19,
+    39.4
+   ]
+  },
+  {
+   "id": "gear_junior_2",
+   "group": "cluster:gear_junior",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/trapStack.png",
+    "cell": "_4"
+   },
+   "at": [
+    -19.3,
+    38.3
+   ]
+  },
+  {
+   "id": "gear_junior_3",
+   "group": "cluster:gear_junior",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/floatBags.png",
+    "cell": "_4"
+   },
+   "at": [
+    -18.3,
+    38.1
+   ]
+  },
+  {
+   "id": "nets_basil_1",
+   "group": "cluster:nets_basil",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/netFrame.png",
+    "cell": "_4"
+   },
+   "at": [
+    -33.6,
+    7.1
+   ]
+  },
+  {
+   "id": "nets_basil_2",
+   "group": "cluster:nets_basil",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/netReel.png",
+    "cell": "_4"
+   },
+   "at": [
+    -32.6,
+    6.2
+   ]
+  },
+  {
+   "id": "nets_basil_3",
+   "group": "cluster:nets_basil",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/netPile.png",
+    "cell": "_4"
+   },
+   "at": [
+    -34.5,
+    6
+   ]
+  },
+  {
+   "id": "casks_harbour_1",
+   "group": "cluster:casks_harbour",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/saltBin.png",
+    "cell": "_4"
+   },
+   "at": [
+    -1.3,
+    43.7
+   ]
+  },
+  {
+   "id": "casks_harbour_2",
+   "group": "cluster:casks_harbour",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/baitBarrel.png",
+    "cell": "_4"
+   },
+   "at": [
+    -2.3,
+    43.2
+   ]
+  },
+  {
+   "id": "casks_harbour_3",
+   "group": "cluster:casks_harbour",
+   "art": {
+    "game": "Assets/_Project/Art/Sprites/Wharf/Decor/guttingTable.png",
+    "cell": "_4"
+   },
+   "at": [
+    -1.1,
+    42.6
    ]
   },
   {
@@ -2463,10 +2607,12 @@
    "id": "porch_teacher_1",
    "group": "cluster:porch_teacher",
    "art": {
-    "piece": "flowerBorder"
+    "yard": "adirondack",
+    "o": {},
+    "cell": 4
    },
    "at": [
-    38.3,
+    38.2,
     40.8
    ]
   },
@@ -2478,7 +2624,7 @@
     "cell": "_4"
    },
    "at": [
-    39.4,
+    39.5,
     41.55
    ]
   },
@@ -3449,43 +3595,48 @@
    "why": "Basil’s stove burns wood; it is the only fire he has"
   },
   {
-   "id": "chopping_rose",
-   "name": "a chopping corner",
+   "id": "flowers_rose",
+   "name": "a flower corner",
    "at": [
-    28.1,
-    13.6
+    28,
+    13.5
    ],
    "parts": [
     [
      {
-      "piece": "woodRow"
+      "piece": "flowerBorder"
      },
-     0.3,
+     0,
      0.7
     ],
     [
      {
-      "piece": "sawbuck"
+      "yard": "hydrangea",
+      "o": {},
+      "cell": 4
      },
-     -1,
+     1,
      -0.2
     ],
     [
      {
-      "piece": "choppingBlock"
+      "yard": "trellisVine",
+      "o": {},
+      "cell": 4
      },
-     0.5,
-     -0.35
+     -0.9,
+     1
     ],
     [
      {
-      "piece": "splitHeap"
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/wheelbarrow.png",
+      "cell": "_5"
      },
-     1,
-     0.05
+     -0.7,
+     -0.35
     ]
    ],
-   "why": "by the east fence, seen from the lane"
+   "why": "Rose keeps the island’s best garden, and everybody passes it"
   },
   {
    "id": "wash_farm",
@@ -3642,6 +3793,111 @@
     ]
    ],
    "why": "planks and paint for whatever lies in the boathouse"
+  },
+  {
+   "id": "gear_junior",
+   "name": "a gear corner",
+   "at": [
+    -19,
+    38.6
+   ],
+   "parts": [
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/buoyRack.png",
+      "cell": "_4"
+     },
+     0,
+     0.8
+    ],
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/trapStack.png",
+      "cell": "_4"
+     },
+     -0.3,
+     -0.3
+    ],
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/floatBags.png",
+      "cell": "_4"
+     },
+     0.7,
+     -0.5
+    ]
+   ],
+   "why": "Junior’s traps and buoys, stacked for the season"
+  },
+  {
+   "id": "nets_basil",
+   "name": "a net corner",
+   "at": [
+    -33.6,
+    6.6
+   ],
+   "parts": [
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/netFrame.png",
+      "cell": "_4"
+     },
+     0,
+     0.5
+    ],
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/netReel.png",
+      "cell": "_4"
+     },
+     1,
+     -0.4
+    ],
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/netPile.png",
+      "cell": "_4"
+     },
+     -0.9,
+     -0.6
+    ]
+   ],
+   "why": "Basil’s nets, against the loft"
+  },
+  {
+   "id": "casks_harbour",
+   "name": "a fish corner",
+   "at": [
+    -1.3,
+    43.2
+   ],
+   "parts": [
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/saltBin.png",
+      "cell": "_4"
+     },
+     0,
+     0.5
+    ],
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/baitBarrel.png",
+      "cell": "_4"
+     },
+     -1,
+     0
+    ],
+    [
+     {
+      "game": "Assets/_Project/Art/Sprites/Wharf/Decor/guttingTable.png",
+      "cell": "_4"
+     },
+     0.2,
+     -0.6
+    ]
+   ],
+   "why": "two hands who bring their work home"
   },
   {
    "id": "potting",
@@ -3848,9 +4104,11 @@
    "parts": [
     [
      {
-      "piece": "flowerBorder"
+      "yard": "adirondack",
+      "o": {},
+      "cell": 4
      },
-     -0.6,
+     -0.7,
      0
     ],
     [
@@ -3858,7 +4116,7 @@
       "game": "Assets/_Project/Art/Sprites/Wharf/Decor/bicycle.png",
       "cell": "_4"
      },
-     0.5,
+     0.6,
      0.75
     ],
     [
@@ -3871,7 +4129,7 @@
      -0.7
     ]
    ],
-   "why": "the teacher’s bicycle and what she plants"
+   "why": "the teacher’s bicycle, and a chair to read in"
   }
  ],
  "addons": [
@@ -4048,8 +4306,8 @@
    "home": "red_saltbox",
    "who": "Rose",
    "wash": "the line behind the house",
-   "wood": "the chopping corner by the east fence",
-   "grows": "rhubarb, an apple tree",
+   "wood": "its own woodpile",
+   "grows": "flowers, rhubarb, an apple tree",
    "mends": null,
    "sits": "the porch chair, the cat willing"
   },
@@ -4314,14 +4572,14 @@
  "trees": [
   {
    "id": "tree_1",
-   "species": "RedMaple",
-   "stage": "young",
-   "variant": 1,
+   "species": "MountainAsh",
+   "habit": "yard",
+   "variant": 0,
    "at": [
-    16,
-    14.9
+    15.3,
+    15.2
    ],
-   "why": "the square’s own tree: small enough to see the hall past"
+   "why": "the square’s own tree: compact, upright, red with berries in the fall"
   },
   {
    "id": "tree_2",
@@ -4347,12 +4605,12 @@
   },
   {
    "id": "tree_4",
-   "species": "WhiteBirch",
-   "stage": "pole",
+   "species": "MountainAsh",
+   "habit": "yard",
    "variant": 1,
    "at": [
-    -2.7,
-    21.3
+    -2.9,
+    21.5
    ],
    "why": "the green’s east corner"
   },
@@ -4362,10 +4620,10 @@
    "stage": "pole",
    "variant": 2,
    "at": [
-    -15.5,
-    19.7
+    -7.4,
+    14.6
    ],
-   "why": "the green’s west corner"
+   "why": "behind the tavern: the green’s south side, clear of the seesaw"
   },
   {
    "id": "tree_6",
@@ -4381,11 +4639,11 @@
   {
    "id": "tree_7",
    "species": "AppleTree",
-   "stage": "pole",
-   "variant": 0,
+   "habit": "yard",
+   "variant": 1,
    "at": [
-    28.7,
-    16.3
+    28.2,
+    16.4
    ],
    "why": "Rose’s apple"
   },

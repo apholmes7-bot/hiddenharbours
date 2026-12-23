@@ -20,13 +20,15 @@
     spSnow: ['#7d8a95', '#98a5ae', '#b3bfc6', '#ccd6db', '#e0e8ec', '#f2f7f9'], spBrass: ['#6d5a33', '#8f7640', '#b39552', '#cfb46c', '#e6d08d', '#f3e3ae'],
   });
   const fl = Math.floor;
+  /* SHINGLES IN PATCHES, never a dash on every course: broad stepped patches of two or three tones, long plain stretches between them, and
+     only here and there a run of one course's shadow, a metre and more long. Nothing is small enough to turn into dots at a slant */
+  const vn = (x, y, s) => { const a = fl(x), b = fl(y), m = (p, q, t) => p + (q - p) * t, S = (t) => t * t * (3 - 2 * t); return m(m(hsh(a, b, s), hsh(a + 1, b, s), S(x - a)), m(hsh(a, b + 1, s), hsh(a + 1, b + 1, s), S(x - a)), S(y - b)); };
+  const patches = (CO, W, s, dark, pale, line) => (u, v) => { const row = fl(v / CO), f = v - row * CO, q = fl((u + (row & 1) * W / 2) / W), n = vn((q * W) / 2.6, (row * CO) / 1.1, s); if (f < 0.09 && hsh(fl((u + hsh(row, 2, s) * 2.8) / 2.8), row, s + 3) < line) return -1; return n < dark ? -1 : n > pale ? 1 : 0; };
   const TX = {
+    shing: patches(0.34, 0.6, 211, 0.22, 0.82, 0.32), cedar: patches(0.32, 0.55, 223, 0.24, 0.80, 0.34), asph: patches(0.32, 0.7, 227, 0.17, 0.90, 0.36),
     clap: (u, v) => md(v, 0.30) < 0.085 ? -1 : 0,                                               // the house rig's clapboard
-    shing: (u, v) => { const row = fl(v / 0.34), f = v - row * 0.34, su = md(u + (row & 1) * 0.15, 0.30); return f < 0.085 ? -1 : f > 0.255 ? 1 : su < 0.1 ? -1 : 0; },
     bat: (u) => { const s = md(u, 0.34); return s < 0.07 ? 1 : s < 0.14 ? -1 : 0; },             // board and batten
     vb: (u) => md(u, 0.24) < 0.065 ? -1 : 0, hb: (u, v) => md(v, 0.22) < 0.08 ? -1 : 0,          // boards upright, boards laid
-    cedar: (u, v) => { const row = fl(v / 0.24), f = v - row * 0.24, x = u + hsh(row, 7, 3) * 0.4, q = fl(x / 0.36); if (f < 0.07) return -2; if (x - q * 0.36 < 0.1) return -1; const h = hsh(row, q, 5); return h < 0.18 ? -1 : h > 0.9 ? 1 : 0; },
-    asph: (u, v) => { const row = fl(v / 0.24), f = v - row * 0.24, su = md(u + (row & 1) * 0.2, 0.4); return f < 0.07 ? -2 : su < 0.1 && f < 0.14 ? -2 : 0; },
     tin: (u) => { const s = md(u, 0.42); return s < 0.08 ? -2 : s < 0.16 ? 1 : 0; },
     stone: (u, v) => { const row = fl(v / 0.24), f = v - row * 0.24, x = u + hsh(row, 3, 11) * 0.5, w = 0.42, q = fl(x / w); if (f < 0.075 || x - q * w < 0.075) return -2; const h = hsh(q, row, 13); return h < 0.3 ? -1 : h > 0.75 ? 1 : 0; },
     deck: (u) => md(u, 0.25) < 0.0625 ? -1 : 0,
@@ -53,7 +55,7 @@
     slope(C, [x0, s0, zs + t], [x1, s0, zs + t], [x1, nm, rz + t], [x0, nm, rz + t], mat, tex); slope(C, [x1, s1, zs + t], [x0, s1, zs + t], [x0, nm, rz + t], [x1, nm, rz + t], mat, tex);
     box(C, x0, x1, s0 - 0.03, s0 + 0.05, zs - 0.06, zs + t, trim); box(C, x0, x1, s1 - 0.05, s1 + 0.03, zs - 0.06, zs + t, trim);
     for (const [x, d] of [[x0, -1], [x1, 1]]) { for (const [a, z] of [[s0, zs], [s1, zs]]) { const y = x + d * 0.03; F(C, [[y, a, z - 0.08], [y, nm, rz - 0.08], [y, nm, rz + t + 0.02], [y, a, z + t + 0.02]], trim); } }
-    box(C, x0, x1, nm - 0.09, nm + 0.09, rz + t - 0.03, rz + t + 0.05, trim === 'spTrim' ? mat : trim, { b: -1 }); }
+    box(C, x0, x1, nm - 0.17, nm + 0.17, rz + t - 0.12, rz + t + 0.09, trim === 'spTrim' ? mat : trim, { b: -1 }); }
   /* the same with its ridge running north-south */
   function gableNS(C, e0, e1, n0, n1, ez, rz, mat, tex, trim, o) { o = o || {}; const em = (e0 + e1) / 2, t = 0.14, ov = o.ov != null ? o.ov : 0.25, k = (rz - ez) / (em - e0), w0 = e0 - ov, w1 = e1 + ov, zs = ez - ov * k, y0 = n0 - ov, y1 = n1 + (o.ovN != null ? o.ovN : ov);
     slope(C, [w0, y1, zs + t], [w0, y0, zs + t], [em, y0, rz + t], [em, y1, rz + t], mat, tex); slope(C, [w1, y0, zs + t], [w1, y1, zs + t], [em, y1, rz + t], [em, y0, rz + t], mat, tex);
@@ -67,5 +69,5 @@
   function cord(C, e0, e1, n0, d, h, seed, mat) { const s = 0.17, nx = Math.max(1, Math.round((e1 - e0) / s)), nz = Math.max(1, Math.round(h / s)); box(C, e0, e1, n0 + 0.05, n0 + d - 0.05, 0.05, h - 0.08, 'spBark', { b: -1 });
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const q = hsh(i, j, seed), x = e0 + (i + 0.5) * (e1 - e0) / nx, z = 0.05 + (j + 0.5) * s, out = 0.05 * hsh(i, j, seed + 1); if (j === nz - 1 && q < 0.22) continue; box(C, x - 0.07, x + 0.07, n0 - out, n0 + d + out, z - 0.07, z + 0.07, 'spBark', { s: { mat: 'spEnd', b: q < 0.3 ? -1 : q > 0.8 ? 1 : 0 }, nf: { mat: 'spEnd' }, topB: j === nz - 1 ? 1 : 0 }); } }
   const def = (name, label, foot, fn, x) => { B[name] = function (C) { fn(C, C.s.o); C.st.length = 0; if (!C.dims) C.dims = {}; }; K[name] = Object.assign({ label, foot }, x || {}); reg.push(name); }, reg = [];
-  root.SPV = { version: '1.0.0', TX, face, sash, door, slope, gableEW, gableNS, lantern, log, cord, def, pieces: reg, foot: (n) => K[n].foot.slice(), info: (n) => K[n], houses: {} };
+  root.SPV = { version: '1.1.0', TX, patches, face, sash, door, slope, gableEW, gableNS, lantern, log, cord, def, pieces: reg, foot: (n) => K[n].foot.slice(), info: (n) => K[n], houses: {} };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
