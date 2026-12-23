@@ -503,6 +503,7 @@
   // far up the stem stays one stem), profile, sizes (leaf masses, shares of the crown's half width, big first), sep (how
   // far apart they sit: 1 = just touching), flat, stretch, depth (crown depth over its width), rise (the least angle a
   // limb climbs at, degrees), arch (> 0 leaves steep and spreads, < 0 leaves flat and turns up), crook, heart, limb.
+  const SNAP_PX = 5;                                     // a broken top stands this far out of the leaves, on screen, so it reads as snapped and not as a hole
   function broadleaf(T) {
     const { F, ev, rng, H, R, trunkR: r0 } = T, side = ev.side || (rng() < 0.5 ? -1 : 1);
     const lean = (ev.lean == null ? (rng() - 0.5) * 0.05 : ev.lean) * H, zc = H * (ev.clear || F.clear), zt = H * (ev.broken ? 0.84 : 1), stems = [], leaders = [];
@@ -577,7 +578,7 @@
     // a LOST LIMB: the stub where it tore off; a BROKEN TOP: the splintered stem standing out of the crown
     const st0 = stems[0], onStem = (z) => { let A = st0[0]; for (const n of st0) if (n.p[2] <= z) A = n; return A; };
     if (ev.lost) { const n = onStem(zc * ev.lost), s = side, r = Math.max(1.8, n.r * 0.5), b = add(n.p, [s * (n.r + 9), 3, 8]); limb(T, n.p, add(n.p, [s * (n.r + 4), 2, 1]), b, r * 1.25, r, MAT.BARK, 0, 1).stub = true; }
-    if (ev.broken) { const S = stems[stems.length - 1], n = S[S.length - 1], r = Math.max(2.4, r0 * 0.42), top = zt + H * 0.035, b = [n.p[0] + side * 2, n.p[1], top];
+    if (ev.broken) { const S = stems[stems.length - 1], n = S[S.length - 1], r = Math.max(2.4, r0 * 0.42), leaves = Math.max(...T.clumps.flatMap(C => [{ o: [0, 0, 0], r: C.r }, ...C.lobes].map(l => (C.c[2] + l.o[2]) * CE - (C.c[1] + l.o[1]) * SE + Math.hypot(l.r[2] * CE, l.r[1] * SE)))), top = Math.max(zt + H * 0.035, (leaves + SNAP_PX + n.p[1] * SE) / CE), b = [n.p[0] + side * 4, n.p[1] - 4, top];
       limb(T, n.p, mix3(n.p, b, 0.5), b, Math.max(r * 1.15, n.r), r, MAT.BARK, 0, 0); for (const [dx, up, q] of [[-0.5, 7, 0.55], [0.55, 4, 0.5]]) limb(T, b, add(b, [r * dx, 0, up * 0.5]), add(b, [r * dx * 1.2, 0, up]), r * q, 0.7, MAT.BARK, 0, 0); }
     if (ev.dead) for (let k = 0; k < ev.dead; k++) deadTwig(T, rng, onStem(zc * (0.72 + 0.30 * k / ev.dead)), (k % 2 ? 1 : -1) * side, R * 0.35, 8);
     T.env = { c: [axisAt(zc + cr / 2, leaders[0]), 0, zc + cr / 2], r: [R, R * dep, cr / 2] };
