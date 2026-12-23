@@ -161,6 +161,8 @@ namespace HiddenHarbours.Tools.RigBaking
             if (!loaded)
             {
                 RigCatalog.InstallModule(host, kit.Entry);
+                if (kit == CharacterRigKit.Rig13)
+                    host.Execute("(" + ReadRepoText(kit.ScriptPath.Replace(".js", ".castPalette.js")) + ")(" + kit.GlobalName + ");");
                 if (addOns)
                     foreach (CharacterClipAddOn addOn in kit.ClipAddOns)
                     {
@@ -194,6 +196,8 @@ namespace HiddenHarbours.Tools.RigBaking
             // A cast member's own clothes over a preset's body, in this host's copy of BUILDS only;
             // the rig's CAST10 and its bytes stay as they ship (CharacterOutfits).
             CharacterOutfits.Install(host, kit);
+            if (!loaded && addOns && kit == CharacterRigKit.Rig13)
+                host.Execute(ReadRepoText(kit.ScriptPath.Replace(".js", ".weather.js")));
             if (held == null) HostKits.Add(host, kit);
             if (!loaded && addOns && kit.ClipAddOns.Length > 0) HostsWithAddOns.Add(host, kit);
         }

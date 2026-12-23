@@ -1508,7 +1508,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 // The file is props only: it exports its pieces through the held contract (held, MATS) and nothing
                 // of a camera. Its pieces are painted by rig 12's own painter ("every material is a ramp the rig's
                 // own painter steps ... at the rig's camera and scale"), so the cell, the scale, the elevation, the
-                // keyline colour and the key light are read off CharacterIso12 (the entry's prerequisite), never
+                // keyline colour and the key light are read off CharacterIso13 (the entry's prerequisite), never
                 // retyped: W/H/pivot, PX, ELEV, SHADING.keyline and SHADING.fleetKey (the fleet's light, the one the
                 // other held props shade by).
                 // ⚠️ THE TONE WINDOW. Rig 12 steps a material by clamp(round(s*gain + bias + b), lo, hi) + off; the
@@ -1519,11 +1519,11 @@ namespace HiddenHarbours.Tools.RigBaking
                 // dith 0: flat stepped tones (owner ruling 2026-12-05, no dots), as the kit draws them.
                 ["tavernProps.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    ["PX"] = "root.CharacterIso12.PX",
-                    ["cell"] = "{W:root.CharacterIso12.W,H:root.CharacterIso12.H,pivot:root.CharacterIso12.pivot}",
-                    ["defaultElev"] = "root.CharacterIso12.ELEV",
-                    ["KEY"] = "root.CharacterIso12.SHADING.keyline",
-                    ["LN"] = "root.CharacterIso12.SHADING.fleetKey",
+                    ["PX"] = "root.CharacterIso13.PX",
+                    ["cell"] = "{W:root.CharacterIso13.W,H:root.CharacterIso13.H,pivot:root.CharacterIso13.pivot}",
+                    ["defaultElev"] = "root.CharacterIso13.ELEV",
+                    ["KEY"] = "root.CharacterIso13.SHADING.keyline",
+                    ["LN"] = "root.CharacterIso13.SHADING.fleetKey",
                     ["GAIN"] =
                         "(function(){var v=null;for(var k in MATS){var x=MATS[k].gain;" +
                         "if(v!==null&&x!==v)throw new Error('TavernProps: the materials differ in gain');v=x;}return v;})()",

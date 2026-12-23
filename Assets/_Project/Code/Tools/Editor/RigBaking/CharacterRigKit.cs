@@ -54,8 +54,13 @@ namespace HiddenHarbours.Tools.RigBaking
             exportsNumbers: true, clipAddOns: new[] { CharacterClipAddOn.Stow12, CharacterClipAddOn.Tavern12, CharacterClipAddOn.Keyed12 },
             personRowsFile: "builds/presets.json");
 
+        public static readonly CharacterRigKit Rig13 = new CharacterRigKit(
+            "characterRig13", "characterIsoRig13", "13.0", 13, "v13", "CAST10", faceMarks: true,
+            exportsNumbers: true, clipAddOns: CharacterClipAddOn.Rig13,
+            personRowsFile: "builds/presets.json");
+
         /// <summary>Every kit the reader knows, oldest first.</summary>
-        public static readonly CharacterRigKit[] All = { Rig9, Rig10, Rig11, Rig12 };
+        public static readonly CharacterRigKit[] All = { Rig9, Rig10, Rig11, Rig12, Rig13 };
 
         /// <summary>The kit whose body script is <paramref name="scriptPath"/> (repo-relative, as a
         /// skin def records it), or null when no kit's is.</summary>
