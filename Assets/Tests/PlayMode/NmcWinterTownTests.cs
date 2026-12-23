@@ -113,6 +113,10 @@ namespace HiddenHarbours.Tests.PlayMode
                 for (int i = 0; i < 8; i++) yield return null;
                 clock.TimeScale = 0;
                 Debug.Log($"Survey {period.Item1} {clock.HourOfDay} snow {Shader.GetGlobalFloat(FoliageSnowBridge.CoverageProperty)}");
+                if (period.Item1 == "night")
+                    foreach (var mount in Object.FindObjectsByType<UnityEngine.Rendering.SortingGroup>(FindObjectsSortMode.None))
+                        if (mount.name.StartsWith("Midwinter "))
+                            Debug.Log("Survey mount " + mount.transform.parent.name);
                 foreach (var view in Views)
                 {
                     cam.orthographicSize = view.height / 2;
