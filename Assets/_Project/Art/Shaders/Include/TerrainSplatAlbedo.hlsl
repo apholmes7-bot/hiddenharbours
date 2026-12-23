@@ -122,12 +122,6 @@ float2 TSA_MatUV(int i, float2 wp)
     return uv;
 }
 
-// One material from the kit at a given intensity: bracket the ladder (README §2's HLSL,
-// verbatim in spirit) and lerp two adjacent steps of the SAME material.
-//
-// Takes the world-position screen derivatives EXPLICITLY (SampleGrad): this is called
-// inside a divergent [branch], where implicit-gradient sampling is illegal — the
-// derivatives are computed once, outside all flow control, and scaled per material.
 // One address per art texel. Perturb only the narrow transitions around 64 and 192.
 float TSA_Slice(int i, float2 wp, float intensity)
 {
@@ -139,6 +133,7 @@ float TSA_Slice(int i, float2 wp, float intensity)
     return TSA_BaseSlice(i, wp) + step(63.5 + rag, value) + step(191.5 + rag, value);
 }
 
+// Pass explicit gradients from outside the divergent material branch.
 float3 TSA_SampleMat(int i, float2 wp, float intensity, float2 dwx, float2 dwy)
 {
     float metres = MAT_METRES[i];
@@ -257,7 +252,7 @@ void TSA_GroundWeights(float2 wp, float2 wpx, float2 uv, float e,
         w[3] += spineW;
     }
 
-    // --- PAINTED OVERRIDES: twenty-one channels, value = weight AND ladder intensity ---
+    // --- PAINTED OVERRIDES: twenty-four channels, value = weight AND ladder intensity ---
     float4 pA = TSA_SAMPLE_SPLAT(_SplatA, sampler_SplatA, uv);
     float4 pB = TSA_SAMPLE_SPLAT(_SplatB, sampler_SplatB, uv);
     float4 pC = TSA_SAMPLE_SPLAT(_SplatC, sampler_SplatC, uv);
@@ -309,7 +304,7 @@ void TSA_GroundWeights(float2 wp, float2 wpx, float2 uv, float e,
     // E.a joined it with Mud (2026-09-17): both committed SplatE PNGs (St Peters and Nine
     // Mile Creek) were verified zero in .a before that slot was adopted too.
     // F.r joined them with Path (terrain pass 9): the sixth map arrived blank in every
-    // region, so no committed byte changed meaning. F.g, F.b and F.a are not read.
+    // region, so no committed byte changed meaning. F.gba now hold Woodsfloor, Heath and Tilled.
     // The sea's floor binds the same six through TerrainSplatSurface.WriteGroundFloor, the
     // same writer, so it never samples a default either.
 

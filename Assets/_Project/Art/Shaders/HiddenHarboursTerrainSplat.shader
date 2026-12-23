@@ -4,11 +4,11 @@
 // painted height data the water shader and the walk gate read (the _HeightTex vocabulary of
 // HiddenHarboursWater.shader, verbatim), classifies elevation into the StPetersShoreMap band
 // ladder with SOFT metre-scale edges, and shades each material from the terrain material kit
-// (docs/art/rigs/terrain — 21 plan-projection materials x 3 intensity steps, packed into ONE
+// (docs/art/rigs/terrain — 24 plan-projection materials plus two grass variants, three steps each, packed into ONE
 // Texture2DArray by TerrainTexArrayBuilder). World-space sampling with per-cell hashed offsets
 // on the kit's offset-allowed materials means repetition cannot align by construction.
 //
-// PAINTED OVERRIDES (PR 2): six splat maps carry twenty-one 0..1 channels, one per material. A
+// PAINTED OVERRIDES (PR 2): six splat maps carry twenty-four 0..1 channels, one per material. A
 // channel's value is BOTH the blend weight against the height-derived bands AND the position on
 // that material's intensity ladder (_Lo -> base -> _Hi; the kit designs low intensity to READ
 // sparse — README §2 — so one number does both jobs honestly). Unpainted ground renders the
@@ -36,10 +36,9 @@
 // ramp, and TerrainLight6 relights a tile per texel under the sky: Include/TerrainLight6.hlsl, statement
 // for statement from docs/art/rigs/terrain/pass9/terrainLight6.js, whose C# twin the tests hold to the
 // rig byte for byte. With the maps bound (_RelightLoaded, pushed by TerrainSplatSurface.ConfigureRelight)
-// a material whose tiles have maps renders the rig's bytes for each ladder step, lerped by the albedo's
-// own k: the ladder is kept, and a channel still picks the step. A tile without maps (the lawn's) and
-// every material while _RelightLoaded is 0 take the albedo path unchanged. Left out on purpose: ground
-// snow (the plan's decision 4) and the shoreline foam and tide (decision 5: the sea plane owns them). The
+// a channel picks one step and both paths use the same slice. Tiles without maps and
+// every material while _RelightLoaded is 0 use albedo. Snow follows the relight, and the
+// sea plane owns shoreline foam and tide. The
 // three inputs TerrainLight6 added default to unset: occ 0 and skyv 1 (_TLOccSkyv black), seaDir 1
 // (_TLSeaDir 0). The pass 9 kit's Path took index 20, F.r, the first channel of a sixth map, _SplatF,
 // when Path's tiles joined the array (slice 60).
@@ -353,6 +352,7 @@ Shader "HiddenHarbours/TerrainSplat"
             //   18 lawn                                                          (the mown dooryard)
             //   19 mud                                                           (the px kit, E.a)
             //   20 path                                                          (terrain pass 9, F.r)
+            //   21 woodsfloor 22 heath 23 tilled (F.gba). Two more grass triplets start at 72 and 75.
             //  ONE array since the px flip (2026-09-17, owner ruling A2): every material samples
             //  _DetailArr256 at 8 m, and the old MAT_ARRAY selector retired with the 512 array.
             //  MAT_SLICE: base slice (the _Lo step; +1 base, +2 _Hi — the kit ladder, README §2). The
@@ -414,8 +414,7 @@ Shader "HiddenHarbours/TerrainSplat"
             // The blends drawn: one material per art texel where the weights are fractions (terrain blends).
             #include "Assets/_Project/Art/Shaders/Include/TerrainPixelTrueBlend.hlsl"
 
-            // The same material RELIT (terrain pass 9): TSA_SampleMat's ladder bracket, each step's texel
-            // relit by TerrainLight6 from the kit's maps, and the two steps lerped by the same k. The
+            // Relight the same slice that TSA_SampleMat would use. The
             // rig returns sRGB bytes; the albedo array samples sRGB into linear, so the bytes are
             // linearised to land where the albedo would. The maps are LOADed whole texels (data, never
             // filtered), so no derivatives are needed inside the branch.
@@ -572,8 +571,8 @@ Shader "HiddenHarbours/TerrainSplat"
                         // Terrain pass 9, the maps bound: the relight's sky, the texel on the world's
                         // pixel grid (the rig's X east and Y SOUTH, where it anchors its noise and
                         // hashes) and the two per-texel inputs, once per fragment. Then every material
-                        // present, relit when its tiles have maps and from the albedo when not (the
-                        // lawn's). A real loop: unrolled, the relight would be inlined twenty-one times.
+                        // present, relit when its tiles have maps and from the albedo otherwise.
+                        // A real loop: unrolled, the relight would be inlined twenty-four times.
                         TL6Sky sky = TerrainSky();
                         int2 W = int2((int)floor((wp.x - _TLOrigin.x) * ppm), (int)floor((_TLOrigin.y - wp.y) * ppm));
                         float2 os = SAMPLE_TEXTURE2D_LOD(_TLOccSkyv, sampler_TLOccSkyv, uv, 0).rg;

@@ -170,7 +170,7 @@ def paint(region, verify):
     kind[m], cover[m] = 23, 128
     report(region, "after", land, kind)
     # The low two bits are the ladder (0 means untouched), upper bits are the canonical slot.
-    encoded = np.zeros_like(cover)
+    encoded = np.zeros_like(cover, dtype=np.uint8)
     for step, value in enumerate(STEPS, 1):
         use = cover == value
         encoded[use] = kind[use]*4 + step
@@ -180,6 +180,7 @@ def paint(region, verify):
     assert not encoded[data[:,:,18] != 0].any()
     target = OUTPUT / (region + "SplatA.bytes")
     payload = encoded[::-1].tobytes()
+    assert len(payload) == h * w
     if verify:
         assert gzip.decompress(target.read_bytes()) == payload
     else:
