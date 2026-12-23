@@ -41,7 +41,7 @@ module.exports = (port, { DROP, SLAB, street, setts, paving, I, W }) => {
     ['orchard', 24, -86, 94, -42], ['pasture', 100, -86, 156, -42], ['hay', -6, -176, 72, -104], ['drill', 80, -176, 156, -104], ['hay', 2, -262, 84, -201], ['wood', 92, -262, 156, -201],
     ['plots', 180, -172, 288, -130], ['hay', 178, -262, 290, -182], ['pasture', 314, -176, 404, -130], ['hay', 316, -262, 404, -184], ['orchard', 424, -178, 540, -134], ['play', 424, -126, 542, -82], ['hay', 424, -262, 546, -186],
     ['race', 588, -178, 684, -124], ['hay', 580, -262, 684, -200], ['pasture', 566, -116, 686, -72], ['wood', 700, -262, 880, -92], ['pasture', 724, -88, 800, -58],
-    ['wood', 1000, -262, 1066, -90], ['pasture', 1008, 72, 1066, 128], ['drill', 1006, 136, 1066, 206], ['hay', 1012, 214, 1066, 282], ['wood', 1000, 300, 1066, 462], ['pasture', 956, 80, 978, 150], ['pasture', 948, 262, 990, 340]];
+    ['wood', 1000, -262, 1066, -90], ['pasture', 1008, 72, 1066, 128], ['drill', 1006, 136, 1066, 206], ['hay', 1012, 214, 1066, 282], ['wood', 1000, 300, 1066, 462], ['pasture', 956, 80, 978, 150], ['pasture', 948, 262, 990, 340], ['plots', 424, -49, 544, -28]];
   const at = (x, y) => FIELDS.find(([, a, b, c, d]) => x >= a && y >= b && x < c && y < d);
   const HOLES = [ // tee, the bends, the green, half the fairway's width
     { p: [[-262, 287], [-240, 288.6], [-216, 289], [-196, 287], [-178, 286]], w: 10.5 }, { p: [[-160, 320], [-178, 316], [-200, 312.4], [-226, 311.6], [-262, 311]], w: 10 }, { p: [[-206, 120], [-202, 160], [-194, 200], [-200, 226], [-204, 250]], w: 10 }, { p: [[-160, 262], [-154, 240], [-158, 210], [-168, 186], [-176, 160]], w: 8.6 }, { p: [[-206, 348], [-176, 350], [-140, 340], [-112, 322], [-104, 300]], w: 9 }, { p: [[-208, 398], [-160, 404], [-100, 398], [-42, 404]], w: 10.5 },
@@ -59,12 +59,11 @@ module.exports = (port, { DROP, SLAB, street, setts, paving, I, W }) => {
     return ['grass', .35 + .6 * soft(x / 9, y / 7, 134)]; }
   /* what the ground is, by kinds of our own; paint() below turns them into ground pass 10's */
   function kind(x, y) {
-    const u = x + wander(x, y, 141), w = y + wander(x, y, 143); if (inPort(x, y) || near(u, w)) return port.ground(x, y);
+    const u = x + wander(x, y, 141), w = y + wander(x, y, 143), f = at(x, y); if (inPort(x, y) || (near(u, w) && !(f && f[0] === 'plots'))) return port.ground(x, y);
     if (y > 100 && x < 420) return x > 236 ? ['grass', .35 + .5 * soft(x / 7, y / 6, 135)] : golf(x, y);
-    const f = at(x, y);
-    if (f) { const [k, x0, y0, x1, y1] = f, e = Math.min(x - x0, y - y0, x1 - x, y1 - y); if (e < 1.6 && k !== 'wood' && k !== 'race' && k !== 'play') return ['grass', .55]; const v = soft(x / 9, y / 7, 136);
+    if (f) { const [k, x0, y0, x1, y1] = f, e = Math.min(x - x0, y - y0, x1 - x, y1 - y); if (e < 1.6 && k !== 'wood' && k !== 'race' && k !== 'play' && k !== 'plots') return ['grass', .55]; const v = soft(x / 9, y / 7, 136);
       if (k === 'hay') return ['grass', .82 + .12 * v]; if (k === 'pasture') return ['grass', .22 + .34 * v]; if (k === 'orchard') return ['grass', .3 + .2 * v]; if (k === 'wood') return e < 4 + 5 * v ? ['grass', .4 + .4 * v] : ['woodsfloor', .1 + .9 * soft(x / 6, y / 5, 42)];
-      if (k === 'play') return ['lawn', Math.floor((x - x0) / 5) % 2 ? .5 : .9]; if (k === 'drill') return ['tilled', Math.abs(((y - y0) % .9) - .45) < .24 ? .5 : .16]; if (k === 'plots') { const px = (x - x0) % 12, py = (y - y0) % 10.5; return px < 1.4 || py < 1.6 ? ['lawn', .5] : hash(Math.floor((x - x0) / 12), Math.floor((y - y0) / 10.5), 137) < .72 ? ['tilled', .4 + .3 * v] : ['grass', .6]; }
+      if (k === 'play') return ['lawn', Math.floor((x - x0) / 5) % 2 ? .5 : .9]; if (k === 'drill') return ['tilled', Math.abs(((y - y0) % .9) - .45) < .24 ? .5 : .16]; if (k === 'plots') { const px = (x - x0) % 12, py = (y - y0) % 10.5; return px < 1.4 || py < 1.6 ? ['lawn', .5] : hash(Math.floor((x - x0) / 12) + x0 - 180, Math.floor((y - y0) / 10.5), 137) < .72 ? ['tilled', .4 + .3 * v] : ['grass', .6]; }
       if (k === 'race') { const u = Math.max(0, Math.abs(x - 636) - 20), q = Math.hypot(u, y + 150); return q > 15.2 && q < 22.5 ? ['tilled', q % 1.5 < .75 ? .46 : .6] : q <= 15.2 ? ['lawn', .75] : ['grass', .3 + .55 * soft(x / 10, y / 8, 138)]; } }
     if (town(u, w)) return ['lawn', .15 + .7 * soft(x / 7, y / 6, 43)];
     return ['grass', .3 + .55 * soft(x / 10, y / 8, 138)]; }
@@ -80,7 +79,7 @@ module.exports = (port, { DROP, SLAB, street, setts, paving, I, W }) => {
     shores: [{ name: 'headland', box: [-52, 22, 0, 264] }, { name: 'bridge-foot', box: [-62, -126, 6, -22] }, { name: 'west', box: [-224, -24, -122, 66], skin: 'soil' }, { name: 'point', box: [240, 368, 424, 458] }, { name: 'bridgehead', box: [741, 18, 824, 116], skin: 'soil' }, { name: 'far', box: [842, 162, 956, 278], skin: 'soil' },
       { name: 'north-w', box: [-134, -210, -94, -164], skin: 'soil' }, { name: 'north-e', box: [-50, -210, -8, -164], skin: 'soil' }, { name: 'low-w', box: [794, -76, 862, -22], skin: 'soil' }, { name: 'low-e', box: [912, -76, 978, -22], skin: 'soil' }],
     bankAt: (x, y) => x < -100 ? 3 : y > 300 ? 2.3 + 2.1 * ss(262, 330, x) : 2.3,
-    apron: (x, y) => y > 236 && y < 266 && x > -16 && x < 2 ? 1 - ss(-15, -1, x) : 1,
+    apron: (x, y) => y > 225 && y < 280 && x > -24 && x < 70 ? Math.max(.06, 1 - ss(-24, -3, x)) : 1,
     fetch: (x, y) => { const s = Math.max(ss(230, 430, x) * ss(76, 150, y), ss(236, 262, y) * .8); return .14 + .72 * s * ss(-150, 0, x) * (1 - .55 * ss(790, 930, x)) * (1 - .7 * ss(264, 312, y) * (1 - ss(60, 220, x))); },
   });
   P.plot = { X4, YA, YB, YC, clear, off, at, FIELDS, sd, fall, FAR, POINT, WALK };
