@@ -216,7 +216,7 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 FuelSpeedProfileDef p = ProfileOf(h);
                 Assert.AreSame(h, p.Hull, h.Id);
-                bool fuelled = h.FuelCapacityLitres > 0f && h.Propulsion != PropulsionType.Oars;
+                bool fuelled = h.HasFuelEngine;
                 if (fuelled)
                     Assert.IsTrue(p.IsCalibrated, $"{h.Id} carries fuel but has no reference cruise speed");
                 else

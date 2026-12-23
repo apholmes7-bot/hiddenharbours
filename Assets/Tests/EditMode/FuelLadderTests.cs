@@ -78,11 +78,14 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var tankless = new List<string>();
             foreach (var h in Hulls())
-                if (h.FuelCapacityLitres <= 0f) tankless.Add(h.Id);
+            {
+                if (h.Propulsion.IsTowed()) Assert.AreEqual(0f, h.FuelCapacityLitres, h.Id);
+                else if (h.FuelCapacityLitres <= 0f) tankless.Add(h.Id);
+            }
 
             // New hulls: the sea kayak (bake 1) and the canoe (bake 2) are paddled, so they carry no tank either.
             CollectionAssert.AreEquivalent(new[] { "boat.dory", "boat.sea_kayak", "boat.canoe" }, tankless,
-                "§9.6.2 lists the hulls that row or paddle as '(none)'. Every other boat drinks something.");
+                "§9.6.2 lists the hulls that row or paddle as '(none)'. Every other independently driven boat drinks something.");
         }
 
         [Test]

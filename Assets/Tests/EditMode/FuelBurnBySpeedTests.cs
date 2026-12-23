@@ -23,6 +23,7 @@ namespace HiddenHarbours.Tests.EditMode
             public string Id;
             public float Capacity, FullBurn, CruiseThrottle;
             public bool HasFuelEngine;
+            public PropulsionType Propulsion;
             public FuelSpeedCurve Curve;
             public override string ToString() => Id;
             public IFuelBurnBySpeed Model(float cruiseSpeed = 3.7f) =>
@@ -93,7 +94,7 @@ namespace HiddenHarbours.Tests.EditMode
                 else profiles.Add(f);
             }
             Assert.AreEqual(2, curves.Count, "One Def for each candidate hydrodynamic class.");
-            Assert.AreEqual(54, hulls.Count, "Pinned-main fleet changed: deliberately review content coverage.");
+            Assert.AreEqual(55, hulls.Count, "54 plus the first towed deck barge: deliberately review content coverage.");
             Assert.AreEqual(hulls.Count, profiles.Count, "Every hull needs exactly one separate binding.");
             CollectionAssert.AreEquivalent(new[] { "fuelcurve.displacement", "fuelcurve.planing" },
                 curves.Values.Select(c => c["Id"]));
@@ -112,17 +113,20 @@ namespace HiddenHarbours.Tests.EditMode
                 float burn = Number(h, "FullThrottleLitresPerHour");
                 Assert.That(cap, Is.GreaterThanOrEqualTo(0f));
                 if (cap > 0f) Assert.That(burn, Is.GreaterThan(0f));
+                var propulsion = (PropulsionType)(int)Number(h, "Propulsion");
                 result.Add(new HullCase
                 {
                     Id = h["Id"], Capacity = cap, FullBurn = burn,
-                    HasFuelEngine = cap > 0f && Number(h, "Propulsion") != 0f,
+                    Propulsion = propulsion,
+                    HasFuelEngine = cap > 0f && !propulsion.IsTowed() && propulsion != PropulsionType.Oars,
                     CruiseThrottle = Number(c, "ReferenceCruiseThrottle"),
                     Curve = new FuelSpeedCurve((FuelSpeedHullClass)(int)Number(c, "HullClass"),
                         Number(c, "DisplacementExponent"), Number(c, "HumpSpeedOverCruise"),
                         Number(c, "PlaningExponent"))
                 });
             }
-            Assert.AreEqual(40, result.Count(h => h.Curve.HullClass == FuelSpeedHullClass.Displacement));   // +8: the lease scow and the sea kayak (bake 1), the oyster skiff and the canoe (bake 2), the purse seiner, the rescue lifeboat, the scallop dragger and the harbour tug (bake 3)
+            // One more displacement hull: the deck barge binds a zero-burn profile.
+            Assert.AreEqual(41, result.Count(h => h.Curve.HullClass == FuelSpeedHullClass.Displacement));   // +8: the lease scow and the sea kayak (bake 1), the oyster skiff and the canoe (bake 2), the purse seiner, the rescue lifeboat, the scallop dragger and the harbour tug (bake 3)
             Assert.AreEqual(14, result.Count(h => h.Curve.HullClass == FuelSpeedHullClass.Planing));
             return result.OrderBy(h => h.Id, StringComparer.Ordinal).ToArray();
         }
@@ -157,7 +161,7 @@ namespace HiddenHarbours.Tests.EditMode
             {
                 float next = model.LitresPerHour(i * 3.7f / 200f, true);
                 if (hull.HasFuelEngine) Assert.That(next, Is.GreaterThan(previous), "speed index " + i);
-                else Assert.AreEqual(0f, next, "Rowed dory has no fuel engine.");
+                else Assert.AreEqual(0f, next, "An unpowered hull burns nothing.");
                 previous = next;
             }
         }
@@ -169,10 +173,19 @@ namespace HiddenHarbours.Tests.EditMode
             float fullSpeed = 3.7f / hull.CruiseThrottle; // comparison scenario, not a claimed measured top
             float halfRate = model.LitresPerHour(fullSpeed * 0.5f, true);
             float fullRate = model.LitresPerHour(fullSpeed, true);
+            if (hull.Propulsion.IsTowed())
+            {
+                Assert.IsFalse(hull.HasFuelEngine);
+                Assert.AreEqual(0f, hull.Capacity);
+                Assert.AreEqual(0f, hull.FullBurn);
+                Assert.AreEqual(0f, halfRate);
+                Assert.AreEqual(0f, fullRate);
+                return;
+            }
             if (!hull.HasFuelEngine)
             {
                 Assert.That(hull.Id, Is.EqualTo("boat.dory").Or.EqualTo("boat.sea_kayak").Or.EqualTo("boat.canoe"),
-                    "Only the rowed dory and the paddled sea kayak are fuel-free in the pinned fleet.");
+                    "The only other fuel-free hulls are rowed or paddled.");
                 Assert.AreEqual(0f, hull.Capacity);
                 Assert.AreEqual(0f, halfRate);
                 Assert.AreEqual(0f, fullRate);
@@ -287,7 +300,7 @@ namespace HiddenHarbours.Tests.EditMode
             var profiles = UnityEditor.AssetDatabase.FindAssets("t:FuelSpeedProfileDef", new[] { "Assets/_Project/Data" })
                 .Select(g => UnityEditor.AssetDatabase.LoadAssetAtPath<FuelSpeedProfileDef>(UnityEditor.AssetDatabase.GUIDToAssetPath(g)))
                 .ToArray();
-            Assert.AreEqual(54, hulls.Count);
+            Assert.AreEqual(55, hulls.Count); // 54 plus the first towed deck barge.
             Assert.AreEqual(hulls.Count, profiles.Length);
             var seen = new HashSet<string>();
             foreach (var p in profiles)
@@ -296,7 +309,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.IsTrue(seen.Add(p.Hull.Id));
                 Assert.AreSame(hulls[p.Hull.Id], p.Hull);
                 Assert.AreEqual("fuelprofile." + p.Hull.Id.Substring(5), p.Id);
-                float expected = p.Hull.FuelCapacityLitres > 0f && p.Hull.Propulsion != PropulsionType.Oars
+                float expected = p.Hull.HasFuelEngine
                     ? FuelBurn.LitresPerHour(p.Hull.FullThrottleLitresPerHour, p.Curve.ReferenceCruiseThrottle,
                         0f, 0f, 0f, settings) : 0f;
                 Assert.AreEqual(expected, p.CreateModel(3.7f, settings).LitresPerHour(3.7f, true));

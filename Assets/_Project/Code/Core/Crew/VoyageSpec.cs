@@ -17,17 +17,19 @@ namespace HiddenHarbours.Core
         /// <summary>Separate sleep places (<see cref="BunkCount.Of"/>). Never below 0.</summary>
         public readonly int Bunks;
         public readonly TripKind LongestTrip;
+        public readonly bool RequiresTow;
 
         private readonly int[] _minCrew;
         private readonly VoyageWorkRequirement[] _work;
 
         public VoyageSpec(string hullId, int crewSlots, int bunks, TripKind longestTrip,
-            int[] minCrewByTrip, VoyageWorkRequirement[] work)
+            int[] minCrewByTrip, VoyageWorkRequirement[] work, bool requiresTow = false)
         {
             HullId = hullId ?? "";
             CrewSlots = Math.Max(0, crewSlots);
             Bunks = Math.Max(0, bunks);
             LongestTrip = longestTrip;
+            RequiresTow = requiresTow;
             _minCrew = new int[4];
             for (int i = 0; i < _minCrew.Length; i++)
                 _minCrew[i] = Math.Max(1, minCrewByTrip != null && i < minCrewByTrip.Length ? minCrewByTrip[i] : 1);

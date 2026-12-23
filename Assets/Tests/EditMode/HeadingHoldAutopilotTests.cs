@@ -326,9 +326,9 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (BoatHullDef h in hulls)
             {
                 bool outboard = OutboardHullIds.Contains(h.Id);
-                bool helmHull = h.Propulsion != PropulsionType.Oars;   // the rowed dory has no rudder
+                bool helmHull = !h.Propulsion.IsTowed() && h.Propulsion != PropulsionType.Oars;   // the rowed dory has no rudder
                 Assert.AreEqual(helmHull && !outboard, h.AutopilotOffered,
-                    $"{h.Id}: offered on every helm hull without an outboard, never on an outboard or rowed one " +
+                    $"{h.Id}: offered on every helm hull without an outboard, never on an outboard, towed or rowed one " +
                     $"(outboard {outboard}, propulsion {h.Propulsion}).");
                 if (h.AutopilotOffered)
                     Assert.IsTrue(BoatController.AutopilotFitted(h),

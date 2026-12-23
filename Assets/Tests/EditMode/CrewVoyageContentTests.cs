@@ -143,7 +143,7 @@ namespace HiddenHarbours.Tests.EditMode
                 for (var trip = TripKind.Day; trip <= TripKind.Month; trip++)
                 {
                     var v = VoyageLimits.Check(spec, crew, new VoyagePlan(trip), roles, CrewPolicy.Default);
-                    Assert.That(v.Allowed, Is.EqualTo(trip <= spec.LongestTripNow), hull.Id + " " + trip + ": " + v);
+                    Assert.That(v.Allowed, Is.EqualTo(!hull.Propulsion.IsTowed() && trip <= spec.LongestTripNow), hull.Id + " " + trip + ": " + v);
                 }
             }
         }

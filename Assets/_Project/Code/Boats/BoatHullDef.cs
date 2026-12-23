@@ -21,6 +21,12 @@ namespace HiddenHarbours.Boats
         Towed,
     }
 
+    public static class PropulsionRules
+    {
+        /// <summary>A passive hull has deck space but no independent drive or helm.</summary>
+        public static bool IsTowed(this PropulsionType propulsion) => propulsion == PropulsionType.Towed;
+    }
+
     /// <summary>
     /// Data definition for a hull on the Dory→Dynasty ladder. Content is data, not code
     /// (ADR 0003): make a new boat by creating one of these assets, not a new class.
@@ -66,6 +72,8 @@ namespace HiddenHarbours.Boats
         [Tooltip("How this hull is driven. Oars = differential hand-rowing (the dory); Engine = " +
                  "throttle/rudder (boats you buy). Buying an engine boat swaps hand-rowing for a helm (P4).")]
         public PropulsionType Propulsion = PropulsionType.Oars;   // the starting boat is the rowed dory
+
+        public bool HasFuelEngine => !Propulsion.IsTowed() && Propulsion != PropulsionType.Oars && FuelCapacityLitres > 0f;
 
         [Header("Wake")]
         [Tooltip("How she drives the water astern, which shapes the wash she leaves. Propeller = the wide " +
