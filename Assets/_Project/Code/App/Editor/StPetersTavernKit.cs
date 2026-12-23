@@ -150,7 +150,7 @@ namespace HiddenHarbours.App.Editor
             new KitPiece("wood box", "woodBox", FacingCamera, new Vector2(-5.3f, -0.78f), Bar),
 
             // ---- the backroom
-            new KitPiece("picture schooner", "pictureSchooner", FacingCamera, new Vector2(3.55f, BackWallY), Back, Mount.Wall),
+            new KitPiece("picture schooner", "pictureSchooner", FacingCamera, new Vector2(3.87f, BackWallY), Back, Mount.Wall, hookZ: 3.6f),
 
             // ---- the flat
             new KitPiece("braided rug", "braidedRug", FacingCamera, new Vector2(-1.0f, -0.5f), Flat, Mount.FloorLayer),
@@ -475,7 +475,9 @@ namespace HiddenHarbours.App.Editor
 
         internal static int DressRoom(Transform ground, bool apply)
         {
-            int edits = 0;
+            // Rehang the schooner above the stovepipe, using its original kit placement.
+            var picture = Plan(new EditorKitAssets(), Vector2.zero).Single(s => s.Piece.Name == "picture schooner");
+            int edits = Stand(ground, null, new[] { picture }, apply).Count(p => p.change != Change.Unchanged);
             var band = StPetersTavern.LoadBand();
             var (lo, hi) = StPetersTavern.StageBox(band);
             var stage = Picture("stage", "band platform", (lo + hi) * .5f, 86, 63, hi.y);
@@ -501,7 +503,7 @@ namespace HiddenHarbours.App.Editor
                 Picture("stageChair", name + " chair", (Vector2)seat.localPosition + Vector2.up * band.StageLift,
                         10, 27, seat.localPosition.y + OverRankMetres);
             }
-            var board = Picture("musicBoard", "music tonight", new Vector2(hi.x - .68f, hi.y + 2.82f * IsoGround.HeightScale),
+            var board = Picture("musicBoard", "music tonight", new Vector2(hi.x - .68f, hi.y + 3.24f * IsoGround.HeightScale),
                                 18, 12, hi.y - OverRankMetres);
             var lamps = new SerializedObject(ground.GetComponentInParent<TavernLamps>(true));
             Reference("_band", band);
@@ -524,7 +526,7 @@ namespace HiddenHarbours.App.Editor
                 edits++;
                 if (apply) sr.enabled = false;
             }
-            var at = StPetersTavern.StoveOffset + Vector2.left * .17f;
+            var at = StPetersTavern.StoveOffset + Vector2.right * .13f;
             var range = Picture("kitchenRange", "kitchen range", at, 21, 70, at.y);
             // The kit's x points to the cook's left, y out into the room.
             Vector2 Top(float x, float y) => at + new Vector2(-x, .82f * IsoGround.HeightScale - y * IsoGround.GroundDepthScale);
