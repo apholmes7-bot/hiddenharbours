@@ -1,5 +1,5 @@
 'use strict';
-/* The checks.   node checks/run.js [part ...]      parts: look groups cover catalog same      (none = all, in separate processes)
+/* The checks.   node checks/run.js [part ...]      parts: look groups sizes cover catalog same      (none = all, in separate processes)
    Every check is also run on something broken, and must fail there: rig 5.1 where the fault was rig 5.1's, else a spoiled copy. */
 const fs = require('fs'), path = require('path'), crypto = require('crypto'), { fork } = require('child_process');
 const KIT = path.join(__dirname, '..'), OLD = path.join(KIT, '..', 'plants');
@@ -52,6 +52,11 @@ function groups() {
   const str = (keys, sp) => keys.flatMap(k => V4.map(v => [k + ' look ' + v, runs(sp ? sp(px(R, k, { variant: v })) : px(R, k, { variant: v }))])).filter(q => q[1] > 6).map(q => q[0] + ' has a straight edge of ' + q[1] + ' px');
   check('groups: no straight edge longer than 6 px, blades let off', str(R.GROUPS.map(g => g.key))); breaks('a piece cut off square', str(['SpeckledAlder.thicket'], (q) => { for (let i = q.w * (q.piv.y - 20); i < q.c.length; i++) q.c[i] = -1; return q; }));
 }
+/* the size of a group piece against the brief: how wide it may be, and how high grass a person walks through may stand (m) */
+function sizes() {
+  const RULE = [[/thicket/, 2, 4], [/mat|bed|carpet/, 1, 3], [/drift/, 1.5, 3], [/Meadow|tall/, 1, 2.5], [/stand/, 1, 3]], UP = [[/short/, 0.5, 'knee'], [/middle/, 0.8, 'middle of the thigh'], [/tall/, 1, 'waist']], bad = (grow, up) => R.GROUPS.flatMap(g => V4.flatMap(v => { const f = R.frame(g.key, { season: 'summer', variant: v }), w = K.cut(f).w / R.PPU * grow, r = RULE.find(q => q[0].test(g.key)), h = UP.find(q => q[0].test(g.key)), H = f.mdl.hmax / R.PPU * up; return [w < r[1] - 0.05 || w > r[2] + 0.05 ? g.key + ' look ' + v + ' is ' + w.toFixed(2) + ' m wide' : '', h && H > h[1] ? g.key + ' look ' + v + ' stands ' + H.toFixed(2) + ' m, over the ' + h[2] : ''].filter(Boolean); }));
+  check('groups: thickets 2 to 4 m wide, mats 1 to 3, drifts 1.5 to 3, meadow 1 to 2.5; short grass under the knee, tall under the waist', bad(1, 1)); breaks('everything a third bigger', bad(1.34, 1.34));
+}
 /* 20 x 20 m of short meadow from a seeded scatter: the rule the intake document gives the game */
 function scatter(o) {
   const looks = ['MeadowGrass.short', 'MeadowGrass.shortflowers'].flatMap(k => V4.map(v => ({ k, v, q: px(R, k, { variant: v }) }))), W = 640, H = Math.round(640 * R.SE), map = new Uint8Array(W * H), put = []; let s = 77; const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -85,7 +90,7 @@ function same(share) {
   check('same seed, same plant: two bakes are byte for byte equal [' + (share[0] + 1) + ' of ' + share[1] + ']', bad, keys.length + ' sets'); if (process.send) process.send({ hashes });
   if (share[0] === 0) { const o = { stage: 'mature', season: 'summer', variant: 0 }, a = sha(R.view(R.frame('Lupin', o), 'unlit')), q = R.frame('Lupin', o).v.tone; for (let i = 0; i < q.length; i += 5) q[i]--; breaks('one leaf tone nudged', sha(R.view(R.frame('Lupin', o), 'unlit')) !== a ? ['Lupin differs between two bakes'] : []); R.clearCache(); }
 }
-const PARTS = { look, groups, cover, catalog }, args = process.argv.slice(2).filter(a => !a.startsWith('--')), SPLIT = 4;
+const PARTS = { look, groups, sizes, cover, catalog }, args = process.argv.slice(2).filter(a => !a.startsWith('--')), SPLIT = 4;
 if (args.length) { for (const a of args) { const m = /^same(?::(\d+))?$/.exec(a); m ? same(m[1] == null ? [0, 1] : [+m[1], SPLIT]) : PARTS[a](); } console.log(results.filter(x => x).length + ' of ' + results.length + ' as they should be'); process.exitCode = results.every(x => x) ? 0 : 1; }
 else {
   const jobs = [...Object.keys(PARTS), ...Array.from({ length: SPLIT }, (_, i) => 'same:' + i)], all = {}; let left = jobs.length, bad = 0;
