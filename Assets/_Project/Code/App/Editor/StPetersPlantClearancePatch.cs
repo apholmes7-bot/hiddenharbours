@@ -17,7 +17,14 @@ namespace HiddenHarbours.App.Editor
         public static void DryRun() => Apply(false);
         public static void Write() => Apply(true);
 
-        static void Apply(bool write)
+        public static void Refresh()
+        {
+            DryRun();
+            Write();
+            if (Apply(false)) throw new InvalidDataException("Plant clearance changed on the second pass");
+        }
+
+        static bool Apply(bool write)
         {
             var def = AssetDatabase.LoadAssetAtPath<PlantFieldDefinition>(Path);
             string next = PlantClearance.Encode(Build(def));
@@ -29,6 +36,7 @@ namespace HiddenHarbours.App.Editor
                 AssetDatabase.SaveAssetIfDirty(def);
             }
             Debug.Log($"Plant clearance write={write} changed={changed} characters={next.Length}");
+            return changed;
         }
 
         public static byte[] Build(PlantFieldDefinition d)
@@ -78,18 +86,22 @@ namespace HiddenHarbours.App.Editor
                 Road(a,lanes.Positions[lanes.Parents[i]],c.Route);
             }
 
-            Color32[] Paint(string suffix)
+            Color32[] Paint(string zone, out int channel)
             {
+                int slot = TerrainPlanZones.IndexOf(zone);
+                if (slot < 0) throw new InvalidDataException("Missing terrain zone " + zone);
+                channel = slot % 4;
+                char suffix = (char)('A' + slot / 4);
                 var tex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Project/Data/Terrain/StPetersSplat"+suffix+".png");
                 if (tex.width != d.Width || tex.height != d.Height) throw new InvalidDataException("Plant grid differs from terrain");
                 return tex.GetPixels32();
             }
-            var paths = Paint("F");
-            var lawns = Paint("E");
+            var paths = Paint("path", out int pathChannel);
+            var lawns = Paint("lawn", out int lawnChannel);
             for (int i = 0; i < paths.Length; i++)
             {
-                if (lawns[i].b > byte.MaxValue/2) result[i] |= (byte)PlantZone.Yard;
-                if (paths[i].r <= byte.MaxValue/2) continue;
+                if (lawns[i][lawnChannel] > byte.MaxValue/2) result[i] |= (byte)PlantZone.Yard;
+                if (paths[i][pathChannel] <= byte.MaxValue/2) continue;
                 var p = d.Origin + new Vector2(i%d.Width+.5f,i/d.Width+.5f)*d.CellSize;
                 Road(p,p,halfDiagonal);
             }
