@@ -109,7 +109,16 @@ namespace HiddenHarbours.App.Editor
                 case "overhead": sr.sortingOrder = SortingBands.AboveDecor; break;
                 case "raised":
                     Sort(go, sortOffset);
-                    if (piece.Info.Get("walk").Text == "solid") Ensure<SpriteShadow>(go);
+                    if (piece.Info.Get("walk").Text == "solid")
+                    {
+                        // Static pieces such as the truck dock must obey the same exclusions as the
+                        // installer. A refresh also has to retire a caster saved by an older layer.
+                        var rules = Resources.Load<SunCasterRules>(nameof(SunCasterRules));
+                        if (!rules) throw new InvalidDataException("Missing SunCasterRules");
+                        if (!rules.IsExcludedArt(sr)) Ensure<SpriteShadow>(go);
+                        else if (go.TryGetComponent<SpriteShadow>(out var stale))
+                            UnityEngine.Object.DestroyImmediate(stale);
+                    }
                     break;
                 default: throw new InvalidDataException(piece.Layer);
             }

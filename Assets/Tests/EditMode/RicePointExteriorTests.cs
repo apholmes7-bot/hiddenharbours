@@ -20,6 +20,9 @@ namespace HiddenHarbours.Tests.EditMode
             var scene = EditorSceneManager.OpenScene(RicePointBuilder.LoadPlan().ScenePath);
             var layer = scene.GetRootGameObjects().Single(g => g.name == "LandRegion").transform.Find(RicePointLayer.Root);
             var wharf = layer.Find("keyscene.rpt_wharf");
+            var dock = layer.Find("keyscene.rpt_fish_landing/structure.rpt_truck_dock");
+            Assert.That(dock.GetComponent<SpriteShadow>(), Is.Null, "The loading platform is excluded truck art.");
+            Assert.That(wharf.Find("structure.rpt_ice_house").GetComponent<SpriteShadow>(), Is.Not.Null);
             var posts = wharf.Cast<Transform>().Where(t => t.name.StartsWith("prop.rpt_wharf_lamp_")).ToArray();
             Assert.That(posts.Length, Is.EqualTo(5));
             foreach (var post in posts)

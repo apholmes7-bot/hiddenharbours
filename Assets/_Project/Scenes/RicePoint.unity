@@ -41112,7 +41112,6 @@ GameObject:
   - component: {fileID: 1803793792}
   - component: {fileID: 1803793796}
   - component: {fileID: 1803793795}
-  - component: {fileID: 1803793794}
   - component: {fileID: 1803793793}
   m_Layer: 0
   m_Name: structure.rpt_truck_dock
@@ -41187,28 +41186,6 @@ PolygonCollider2D:
       - {x: 3, y: 2.5}
       - {x: -3, y: 2.5}
   m_UseDelaunayMesh: 1
---- !u!114 &1803793794
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1803793791}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 049bcc2b351a4705a5527003c8eeecd0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SpriteShadow
-  _sortingOffset: -1
-  _pixelSnap: 1
-  _pixelsPerUnit: 32
-  _castsGroundContact: 1
-  _castsTrunkFoot: 0
-  _castsLampShadow: 1
-  _footOffset: 0
-  _fallbackHour: 10
-  _refreshHz: 10
-  _profile: {fileID: 0}
 --- !u!114 &1803793795
 MonoBehaviour:
   m_ObjectHideFlags: 0
