@@ -38,6 +38,26 @@ namespace HiddenHarbours.Art
         /// <summary>The relight ramp's width: sixteen palettes of five bands at x = palette * 5 + band,
         /// then the slice's parameters at x = 80 (TL6_RAMP_PARAMS in Include/TerrainLight6.hlsl).</summary>
         public const int RelightRampWidth = 81;
+        public const int RampSets = 8;
+        static readonly int IdGroundYear = Shader.PropertyToID("_GroundYear");
+
+        // The turn lasts the final quarter of each season, including the wrap from spring to summer.
+        public static Vector4 GroundYear(double day, int daysPerSeason, int depth)
+        {
+            float season = (float)(day / Mathf.Max(1, daysPerSeason));
+            int whole = Mathf.FloorToInt(season);
+            int from = (whole + 3) % 4;
+            float turn = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.75f, 1f, season - whole));
+            return new Vector4(from * depth, ((from + 1) % 4) * depth, turn, 4 * depth);
+        }
+
+        void PushGroundYear()
+        {
+            bool seasonal = RelightLoaded && _relightRamp.height == RampSets * _detailArray256.depth;
+            _mpb.SetVector(IdGroundYear, seasonal
+                ? GroundYear(TreeSeasonBridge.CurrentDayOfYear(), TreeSeasonBridge.DaysPerSeason, _detailArray256.depth)
+                : Vector4.zero);
+        }
 
         [Header("Extent (the region rectangle, from RegionDef)")]
         [SerializeField] private Vector2 _worldCenter;
@@ -280,7 +300,7 @@ namespace HiddenHarbours.Art
                 if (_detailArray256 == null || _relightRamp == null) return false;
                 int depth = _detailArray256.depth;
                 return Fits(_relightNormal, depth) && Fits(_relightLight, depth) && Fits(_relightDetail, depth)
-                    && _relightRamp.width == RelightRampWidth && _relightRamp.height == depth;
+                    && _relightRamp.width == RelightRampWidth && (_relightRamp.height == depth || _relightRamp.height == depth * RampSets);
             }
         }
 
@@ -544,6 +564,7 @@ namespace HiddenHarbours.Art
             }
             _mpb.SetFloat(IdRoadLoaded, road ? 1f : 0f);
 
+            PushGroundYear();
             _mpb.SetFloat(IdWaterLevel, ResolveWaterLevel());
             _renderer.SetPropertyBlock(_mpb);
             LiveVersion++;
@@ -638,6 +659,7 @@ namespace HiddenHarbours.Art
         {
             if (_renderer == null) return;
             _renderer.GetPropertyBlock(_mpb);
+            PushGroundYear();
             _mpb.SetFloat(IdWaterLevel, ResolveWaterLevel());
             _renderer.SetPropertyBlock(_mpb);
         }

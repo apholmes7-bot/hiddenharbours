@@ -55,7 +55,7 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.AreEqual(detail.depth, map.depth, map.name + ": not as deep as the detail array");
             }
             Assert.AreEqual(RampWidth, set.Ramp.width, "the ramp has no column for the slice's parameters");
-            Assert.AreEqual(detail.depth, set.Ramp.height, "the ramp has not one row per slice");
+            Assert.AreEqual(detail.depth * 8, set.Ramp.height, "the ramp has not one row per slice");
         }
 
         [Test]

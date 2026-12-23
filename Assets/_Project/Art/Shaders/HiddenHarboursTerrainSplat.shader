@@ -673,7 +673,7 @@ Shader "HiddenHarbours/TerrainSplat"
                     float fleck = SnowGrain(px);
                     float chip = SnowGrain(floor(px / 3));
                     float bank = TSA_VNoise(wpx * _SnowCoast.z * 5.0, 41.0);
-                    float field = w[0] + w[1] + w[8] + w[9] + w[12] + w[18];
+                    float field = w[0] + w[1] + w[8] + w[9] + w[12] + w[18] + w[21] + w[22] + w[23];
                     float eligible = field + w[2] * _SnowGround.x + (w[3] + w[5] + w[11]) * _SnowGround.y;
                     float crumble = .22 * (chip - .5) + .15 * (fleck - .5);
                     float winter = saturate(4 * _FoliageSnow);
@@ -681,7 +681,7 @@ Shader "HiddenHarbours/TerrainSplat"
                     // Winter stubble keeps the native ground's grain. A surviving
                     // bank favours lee sides, hedges and local depressions.
                     float value = dot(col,float3(.26,.62,.12));
-                    col = lerp(col, value * float3(1.32,1.03,.62), winter * saturate(field));
+                    col = lerp(col, value * float3(1.32,1.03,.62), winter * saturate(w[1] + w[9] + w[12]));
                     float threshold = .65 * bank + .35 * chip + crumble * .25;
                     [branch] if (melt > 0)
                     {

@@ -46,7 +46,7 @@ namespace HiddenHarbours.Art.Editor
                 RequireArray(arrays[a], false, true, recipePath);
             }
             var ramp = Named<Texture2D>(objects, RampName, recipePath);
-            if (ramp.width != TerrainSplatSurface.RelightRampWidth || ramp.height != TerrainTexArrayBuilder.Depth
+            if (ramp.width != TerrainSplatSurface.RelightRampWidth || ramp.height != TerrainTexArrayBuilder.Depth * TerrainSplatSurface.RampSets
                 || ramp.format != TextureFormat.RGBAFloat || ramp.mipmapCount != 1 || !ramp.isReadable
                 || ramp.isDataSRGB || ramp.filterMode != FilterMode.Point || ramp.wrapMode != TextureWrapMode.Clamp)
                 throw Fault(recipePath, RampName + " has an invalid texture contract.");

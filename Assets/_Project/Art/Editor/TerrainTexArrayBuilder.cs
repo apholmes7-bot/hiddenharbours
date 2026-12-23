@@ -113,12 +113,16 @@ namespace HiddenHarbours.Art.Editor
                     throw Fault(manifestPath, "'" + Order256[m] + "' has a partial ladder.");
             }
 
+            string seasons = SourcePath(directory, "GroundSeasons.json");
+            dependsOnSource(seasons);
+            rampPixels = SeasonRows(seasons, tiles, rampPixels);
+
             var output = new Object[4];
             try
             {
                 for (int a = 0; a < RelightMapSuffixes.Length; a++)
                     output[a] = NewArray(TerrainArrayAssets.RelightNames[a], false, true);
-                var ramp = new Texture2D(TerrainSplatSurface.RelightRampWidth, Depth, TextureFormat.RGBAFloat,
+                var ramp = new Texture2D(TerrainSplatSurface.RelightRampWidth, Depth * TerrainSplatSurface.RampSets, TextureFormat.RGBAFloat,
                     mipChain: false, linear: true)
                 {
                     name = TerrainArrayAssets.RampName,
@@ -146,6 +150,60 @@ namespace HiddenHarbours.Art.Editor
             {
                 foreach (Object obj in output) if (obj != null) Object.DestroyImmediate(obj);
                 throw;
+            }
+        }
+
+        [Serializable] sealed class Palette
+        {
+            public string tile;
+            public int palette;
+            public string[] summer, autumn, winter, spring;
+        }
+
+        [Serializable] sealed class Year
+        {
+            public Palette[] rows;
+            public Night nightOption;
+        }
+
+        [Serializable] sealed class Night { public Palette[] rows; }
+
+        // Summer first so TL6Params, the legacy preview and all non-seasonal tiles keep their addresses.
+        static Color[] SeasonRows(string path, RelightTile[] tiles, Color[] summer)
+        {
+            var year = JsonUtility.FromJson<Year>(File.ReadAllText(path));
+            int stride = summer.Length;
+            var pixels = new Color[stride * TerrainSplatSurface.RampSets];
+            for (int i = 0; i < 4; ++i) Array.Copy(summer, 0, pixels, i * stride, stride);
+            Apply(year.rows, 0);
+            Array.Copy(pixels, 0, pixels, 4 * stride, 4 * stride);
+            Apply(year.nightOption.rows, 4);
+            return pixels;
+
+            void Apply(Palette[] rows, int first)
+            {
+                var seen = new HashSet<int>();
+                foreach (var row in rows)
+                {
+                    int slice = Array.FindIndex(tiles, t => t != null && t.name == row.tile);
+                    int col = row.palette * RelightBands;
+                    int index = slice * TerrainSplatSurface.RelightRampWidth + col;
+                    if (slice < 0 || col < 0 || col + RelightBands > tiles[slice].palettes.Length || !seen.Add(index))
+                        throw Fault(path, $"unknown or duplicate palette {row.tile}/{row.palette}");
+                    int start = index + stride * first;
+                    foreach (var bands in new[] { row.summer, row.autumn, row.winter, row.spring })
+                    {
+                        if (bands?.Length != RelightBands) throw Fault(path, "incomplete palette " + row.tile);
+                        for (int i = 0; i < RelightBands; i++)
+                        {
+                            if (!ColorUtility.TryParseHtmlString(bands[i], out Color colour))
+                                throw Fault(path, "bad colour " + bands[i]);
+                            Color32 rgb = colour;
+                            pixels[start + i] = new Color(rgb.r, rgb.g, rgb.b, 255);
+                        }
+                        start += stride;
+                    }
+                }
             }
         }
 

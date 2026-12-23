@@ -45,7 +45,7 @@ namespace HiddenHarbours.Tests.EditMode
             CollectionAssert.AreEquivalent(new[] { relight.Normal.name, "TerrainRelightLight", "TerrainRelightDetail",
                     "TerrainRelightRamp" }, Textures(TerrainArrayAssets.RelightRecipePath).Select(t => t.name).ToArray());
             Assert.AreEqual(81, relight.Ramp.width);
-            Assert.AreEqual(detail.depth, relight.Ramp.height);
+            Assert.AreEqual(detail.depth * 8, relight.Ramp.height);
             Assert.AreEqual(0, relight.Ramp.anisoLevel);
         }
 
@@ -115,14 +115,14 @@ namespace HiddenHarbours.Tests.EditMode
             var before = TerrainArrayAssets.LoadRelightRequired(fixture.RelightPath);
             string[] maps = { ArrayHashes(before.Normal)[0], ArrayHashes(before.Light)[0], ArrayHashes(before.Detail)[0] };
             var manifest = JsonUtility.FromJson<Manifest>(File.ReadAllText(fixture.ManifestPath));
-            Tile grass = manifest.tiles.Single(t => t.name == "Grass_Lo");
+            Tile grass = manifest.tiles.Single(t => t.name == "Marram_Lo");
             grass.palettes[0] = "#010203";
             grass.heightRange = 0.5f;
             File.WriteAllText(fixture.ManifestPath, JsonUtility.ToJson(manifest), new UTF8Encoding(false));
             ImportSource(fixture.ManifestPath);
             var changed = TerrainArrayAssets.LoadRelightRequired(fixture.RelightPath);
-            Assert.AreEqual(new Color(1, 2, 3, 255), changed.Ramp.GetPixels()[0]);
-            Assert.AreEqual(0.5f, changed.Ramp.GetPixels()[80].g);
+            Assert.AreEqual(new Color(1, 2, 3, 255), changed.Ramp.GetPixels()[3 * 81]);
+            Assert.AreEqual(0.5f, changed.Ramp.GetPixels()[3 * 81 + 80].g);
             CollectionAssert.AreEqual(maps, new[] { ArrayHashes(changed.Normal)[0],
                 ArrayHashes(changed.Light)[0], ArrayHashes(changed.Detail)[0] });
 
@@ -344,7 +344,7 @@ namespace HiddenHarbours.Tests.EditMode
         static string RampHash(Texture2D ramp)
         {
             using var bytes = new MemoryStream();
-            foreach (Color c in ramp.GetPixels())
+            foreach (Color c in ramp.GetPixels(0, 0, ramp.width, TerrainTexArrayBuilder.Depth))
             foreach (float channel in new[] { c.r, c.g, c.b, c.a })
             {
                 byte[] bits = BitConverter.GetBytes(channel);
@@ -395,6 +395,7 @@ namespace HiddenHarbours.Tests.EditMode
                                 Root + "/" + stem + map + ".png");
                     }
                     File.Copy(TerrainTexArrayBuilder.RelightJsonPath, ManifestPath);
+                    File.Copy(TerrainTexArrayBuilder.TexDir + "/GroundSeasons.json", Root + "/GroundSeasons.json");
                     File.Copy(TerrainArrayAssets.DetailRecipePath, DetailPath);
                     File.Copy(TerrainArrayAssets.RelightRecipePath, RelightPath);
                     AssetDatabase.Refresh(Sync);

@@ -159,7 +159,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsNotNull(ramp, $"{TerrainArrayAssets.RelightRecipePath} did not import its ramp.");
             const int width = TerrainTexArrayBuilder.RelightPalettes * TerrainTexArrayBuilder.RelightBands + 1;
             Assert.AreEqual(width, ramp.width, "the ramp is not 81 texels wide");
-            Assert.AreEqual(Depth, ramp.height, "the ramp is not one row per slice");
+            Assert.AreEqual(Depth * 8, ramp.height, "the ramp is not one row per slice");
             Assert.IsTrue(ramp.isReadable, "the ramp is not readable, so its numbers cannot be checked");
             Color[] px = ramp.GetPixels();
 

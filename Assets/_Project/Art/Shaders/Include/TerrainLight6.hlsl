@@ -144,7 +144,23 @@ float4 TL6LoadDetail(int s, int2 T) { return TL6Bytes(LOAD_TEXTURE2D_ARRAY(_Reli
 float4 TL6Params(int s) { return LOAD_TEXTURE2D(_RelightRamp, int2(TL6_RAMP_PARAMS, s)); }
 
 // Palette p's band b of slice s, sRGB bytes.
-float3 TL6Pal(int s, int p, int b) { return LOAD_TEXTURE2D(_RelightRamp, int2(p * 5 + b, s)).rgb; }
+float4 _GroundYear;
+float3 TL6Pal(int s, int p, int b)
+{
+    int2 first = int2(p * 5 + b, s + (int)_GroundYear.x);
+    int2 next = int2(first.x, s + (int)_GroundYear.y);
+    float3 day = LOAD_TEXTURE2D(_RelightRamp, first).rgb;
+    if (_GroundYear.z > 0) day = lerp(day, LOAD_TEXTURE2D(_RelightRamp, next).rgb, _GroundYear.z);
+    float dusk = 1 - smoothstep(-0.2, 0.0, _SunElevation);
+    if (dusk > 0 && (s < 3 || s >= 72))
+    {
+        int2 offset = int2(0, (int)_GroundYear.w);
+        float3 night = LOAD_TEXTURE2D(_RelightRamp, first + offset).rgb;
+        if (_GroundYear.z > 0) night = lerp(night, LOAD_TEXTURE2D(_RelightRamp, next + offset).rgb, _GroundYear.z);
+        day = lerp(day, night, dusk);
+    }
+    return day;
+}
 
 float TL6Height(int s, int2 T, float4 prm) { return prm.x + TL6LoadLight(s, T).b / 255.0 * prm.y; }
 float TL6Pond(int s, int2 T, float4 prm)   { return TL6LoadNormal(s, T).a / 255.0 * prm.z; }
