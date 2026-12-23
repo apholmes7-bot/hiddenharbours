@@ -31,7 +31,7 @@ const SKY = L.SKIES, DEPTH = { dry: -0.85, awash: 0.5, covered: 1.5 };
 
 // ---- 1. the audit ---------------------------------------------------------------------------------------------------------
 function audit() {
-  const keys = R6.SPECIES.map(s => s.key), T = R6.TIDE, rows = []; let H = 16;
+  const keys = R6.SPECIES.map(s => s.key).filter(k => k in R5.byKey), T = R6.TIDE, rows = []; let H = 16;
   for (const k of keys) { const f = T.map(w => R5.frame(k, { water: w, season: 'summer', stage: 'mature', variant: 0 })), up = Math.max(...f.map(q => q.mdl.empty ? 0 : q.mdl.pivot.y)), dn = Math.max(...f.map(q => q.mdl.empty ? 0 : q.v.h - q.mdl.pivot.y)); rows.push({ k, f, y: H + up }); H += up + dn + 6; }
   const c = new L.Canvas(660, H + 128, '#8f8264'); T.forEach((t, i) => c.text(t === -0.85 ? 'dry' : t + ' m', 142 + i * 108, 5));
   for (const r of rows) { c.text(r.k, 3, r.y - 4); r.f.forEach((f, i) => plant2(c, R5, f, 152 + i * 108, r.y)); }
@@ -94,12 +94,13 @@ function shorePlants() {
   scatter(['SugarKelp.bed5'], 54, 3, (x, y, h) => h < -2.1 && y < SH - 16); scatter(['SugarKelp.bed3'], 34, 5, (x, y, h) => h < -2.0);
   scatter(['Eelgrass.bed5', 'Eelgrass.bed3'], 40, 5, (x, y, h) => !rock(x) && h < -1.35 && h > -2.2); scatter(['Eelgrass.bed2'], 20, 5, (x, y, h) => !rock(x) && h < -1.1 && h > -2.2);
   scatter(['Cordgrass.stand3'], 40, 6, (x, y, h) => x > 440 && h > 0.15 && h < 1.1); scatter(['Cordgrass.stand2'], 22, 8, (x, y, h) => x > 425 && h > 0.05 && h < 1.2);
-  scatter(['SaltmeadowHay.stand3'], 38, 5, (x, y, h) => x > 440 && h > 1.2 && h < 2.1); scatter(['SaltmeadowHay.stand2', 'BlackRush.stand2'], 20, 7, (x, y, h) => x > 430 && h > 1.15 && h < 2.2);
+  scatter(['SeaLavender.stand3'], 34, 2, (x, y, h) => x > 450 && x < 610 && h > 1.15 && h < 1.9); scatter(['SaltmeadowHay.stand3'], 38, 5, (x, y, h) => x > 440 && h > 1.2 && h < 2.1); scatter(['SaltmeadowHay.stand2', 'BlackRush.stand2'], 20, 7, (x, y, h) => x > 430 && h > 1.15 && h < 2.2);
   scatter(['MarramGrass.line3', 'MarramGrass.stand3'], 36, 7, (x, y, h) => h > 2.5);
+  scatter(['HorsetailKelp.bed3', 'HorsetailKelp.bed2'], 26, 3, (x, y, h) => h < -2.35 && y < SH - 12); scatter(['HorsetailKelp'], 16, 4, (x, y, h) => h < -2.3);
   const st = (q) => ({ stage: q() < 0.35 ? 'mature' : q() < 0.6 ? 'young' : 'seedling' });
   scatter(['MarramGrass'], 13, 34, (x, y, h) => h > 2.45, st); scatter(['Cordgrass'], 12, 18, (x, y, h) => x > 415 && h > -0.1 && h < 1.2, st);
   scatter(['KnottedWrack', 'Bladderwrack'], 11, 30, (x, y, h) => (!mid(x) || r() < 0.10) && h < 0.05 && h > -1.7, st); scatter(['SugarKelp'], 18, 6, (x, y, h) => h < -1.95, st); scatter(['Eelgrass'], 12, 12, (x, y, h) => !rock(x) && h < -1.1, st);
-  scatter(['IrishMoss.bed2'], 18, 4, (x, y, h) => rock(x) && h < -1.2 && h > -2.05); scatter(['IrishMoss', 'SeaLettuce'], 8, 20, (x, y, h) => !mid(x) && h < -0.9 && h > -2.0, st); scatter(['BeachPea'], 22, 3, (x, y, h) => h > 2.45 && x < 420); scatter(['Glasswort.stand2', 'Glasswort'], 14, 6, (x, y, h) => x > 415 && h > 0.0 && h < 0.8);
+  scatter(['IrishMoss.bed2'], 18, 4, (x, y, h) => rock(x) && h < -1.2 && h > -2.05); scatter(['Dulse'], 7, 9, (x, y, h) => rock(x) && h < -1.3 && h > -2.1, st); scatter(['IrishMoss', 'SeaLettuce'], 8, 20, (x, y, h) => !mid(x) && h < -0.9 && h > -2.0, st); scatter(['BeachPea'], 22, 3, (x, y, h) => h > 2.45 && x < 420); scatter(['Glasswort.stand2', 'Glasswort'], 14, 6, (x, y, h) => x > 415 && h > 0.0 && h < 0.8);
   return all.sort((a, b) => a.y - b.y);
 }
 /* the wrack line: walk the high-tide mark from the west edge and lay pieces nose to tail, each the best fit of those not just used */
@@ -151,11 +152,13 @@ function flats() {
 // ---- 5. the whole kit ----------------------------------------------------------------------------------------------------------------
 function kit() {
   /* rows of frames set on their roots, a label before each */
-  const sheet = (name, rows, bg, k) => { let H = 6, W = 0; const laid = rows.map(([label, fr]) => { const up = Math.max(...fr.map(f => f.mdl.pivot.y)), dn = Math.max(...fr.map(f => f.v.h - f.mdl.pivot.y)), y = H + 8 + up; H = y + dn + 5; W = Math.max(W, 6 + fr.reduce((a, f) => a + f.v.w + 6, 0)); return { label, fr, y, up }; }); const c = new L.Canvas(Math.max(W, 200), H, bg); for (const q of laid) { c.text(q.label, 4, q.y - q.up - 7, '#2a2a24'); let x = 6; for (const f of q.fr) { c.blit(R6.view(f, 'unlit'), f.v.w, f.v.h, x, q.y - f.mdl.pivot.y); x += f.v.w + 6; } } out(c, name, 1); if (k) out(c, name, k); };
+  const sheet = (name, rows, bg, k) => { let H = 6, W = 0; const laid = rows.map(([label, fr]) => { const up = Math.max(...fr.map(f => f.mdl.pivot.y)), dn = Math.max(...fr.map(f => f.v.h - f.mdl.pivot.y)), y = H + 8 + up; H = y + dn + 5; W = Math.max(W, 6 + fr.reduce((a, f) => a + f.v.w + 6, 0), 8 + label.length * 6); return { label, fr, y, up }; }); const c = new L.Canvas(Math.max(W, 200), H, bg); for (const q of laid) { c.text(q.label, 4, q.y - q.up - 7, '#2a2a24'); let x = 6; for (const f of q.fr) { c.blit(R6.view(f, 'unlit'), f.v.w, f.v.h, x, q.y - f.mdl.pivot.y); x += f.v.w + 6; } } out(c, name, 1); if (k) out(c, name, k); };
   const F = (key, o) => R6.frame(key, Object.assign({ season: 'summer', stage: 'mature', variant: 0 }, o)), V = [0, 1, 2, 3], sea = R6.SPECIES.filter(s => s.sea), dry = R6.SPECIES.filter(s => !s.sea), poses = (k) => [...new Set(R6.TIDE.map(w => R6.poseOf(k, w)))];
   sheet('kit-sea', sea.flatMap(s => [[s.name + ': ' + poses(s.key).join(', ') + '. then young and seedling, dry and covered', poses(s.key).flatMap(p => V.map(v => F(s.key, { variant: v, pose: p }))).concat(['young', 'seedling'].flatMap(g => ['dry', 'covered'].map(p => F(s.key, { stage: g, pose: p, variant: 1 }))))]]), '#a08f70', 3);
-  for (const s of sea.filter(q => (q.key + '.bed3') in R6.PIECES)) sheet('beds-' + s.key, poses(s.key).flatMap(p => [[p + ', fresh', V.map(v => F(s.key + '.bed3', { variant: v, pose: p })).concat(V.map(v => F(s.key + '.bed2', { variant: v, pose: p })))], [p + ', 5 m, the last worn', V.map(v => F(s.key + '.bed5', { variant: v, pose: p, season: v === 3 ? 'winter' : 'summer' }))]]), p6(s.key), 2);
+  for (const s of sea.filter(q => (q.key + '.bed5') in R6.PIECES)) sheet('beds-' + s.key, poses(s.key).flatMap(p => [[p + ', fresh', V.map(v => F(s.key + '.bed3', { variant: v, pose: p })).concat(V.map(v => F(s.key + '.bed2', { variant: v, pose: p })))], [p + ', 5 m, the last worn', V.map(v => F(s.key + '.bed5', { variant: v, pose: p, season: v === 3 ? 'winter' : 'summer' }))]]), p6(s.key), 2);
   sheet('beds-drape', ['dry', 'awash', 'covered'].map(p => ['drape over a ledge, ' + p, V.map(v => F('KnottedWrack.drape3', { variant: v, pose: p })).concat(V.map(v => F('KnottedWrack.drape2', { variant: v, pose: p })))]), '#a08f70', 2);
+  sheet('beds-HorsetailKelp', poses('HorsetailKelp').map(p => [p, V.map(v => F('HorsetailKelp.bed3', { variant: v, pose: p })).concat(V.map(v => F('HorsetailKelp.bed2', { variant: v, pose: p })))]), '#a08f70', 2);
+  sheet('raked', ['KnottedWrack', 'Bladderwrack', 'IrishMoss'].flatMap(k => [[R6.byKey[k].name + ': the bed, dry', V.map(v => F(k + '.bed3', { variant: v }))], ['just raked, the same wet or dry', V.map(v => F(k + '.cut3', { variant: v }))], ['half grown back, dry then covered', V.map(v => F(k + '.half3', { variant: v })).concat(V.map(v => F(k + '.half3', { variant: v, pose: 'covered' })))]]), '#8d8272', 2);
   function p6() { return '#a08f70'; }
   const yr = (key) => R6.SEASONS.map((s, i) => F(key, { season: s, variant: i }));
   sheet('kit-marsh', dry.map(s => [s.name + ': spring, summer, autumn, winter; young, seedling' + (poses(s.key).length > 1 ? '; standing in 0.5 and 1 m' : ''), yr(s.key).concat([F(s.key, { stage: 'young', variant: 1 }), F(s.key, { stage: 'seedling', variant: 2 })], poses(s.key).slice(1).map(p => F(s.key, { pose: p })))]), '#b8ab88', 3);

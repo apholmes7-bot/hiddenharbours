@@ -64,8 +64,8 @@
     IrishMoss: ['#231a22', '#38202c', '#522a39', '#6e3a48', '#8d5558', '#b98d74'],
     Eelgrass: ['#1c2f24', '#28452b', '#385c31', '#4f773a', '#719347', '#9bb25e'],
     SeaLettuce: ['#243a2e', '#35522f', '#4b7034', '#64903d', '#86ad4c', '#b0c968'],
-    HorsetailKelp: ['#261d13', '#3a2916', '#523a1a', '#6d4d1f', '#8a672b', '#ab8743'],
-    Dulse: ['#2a161c', '#431d25', '#61262e', '#823438', '#a34c47', '#c67562'],
+    HorsetailKelp: ['#231d14', '#332819', '#46361d', '#5b4522', '#745a2d', '#947a45'],
+    Dulse: ['#25141a', '#3a1a21', '#522329', '#6b2e32', '#863f3d', '#a75f53'],
   };
   /* golden and bleached: the drift sheets' other two rows, on the old kit's own hexes */
   const GOLDEN = ['#33250f', '#4a3517', '#63481e', '#7f5f26', '#a37f30', '#e0b13a'], BLEACHED = ['#5a5c4a', '#74765f', '#8f9077', '#aeab90', '#cbc6b2', '#e9e6df'];
@@ -92,6 +92,10 @@
     { key: 'Threesquare', name: 'Threesquare Bulrush', latin: 'Schoenoplectus pungens', hab: 'highmarsh', zone: 3.35, h: 36, w: 36, fol: '#4c7040', fall: '#a89250', wind: WGRASS },
     { key: 'MarramGrass', name: 'Marram Grass', latin: 'Ammophila breviligulata', hab: 'upland', zone: 4.65, h: 33, w: 50, fol: '#7d9470', fall: '#bcb07a', wind: WGRASS },
     { key: 'BeachPea', name: 'Beach Pea', latin: 'Lathyrus japonicus', hab: 'upland', zone: 4.65, h: 16, w: 78, fol: '#648a5c', fall: '#8a8a4a', bloom: '#8464ad', wind: WMAT },
+    /* new with rig 6 */
+    { key: 'HorsetailKelp', name: 'Horsetail Kelp', latin: 'Laminaria digitata', hab: 'fringe', zone: 0.05, h: 76, w: 66, fol: '#523a1a', trans: 0.9, sea: true, wind: WALGA },
+    { key: 'Dulse', name: 'Dulse', latin: 'Palmaria palmata', hab: 'fringe', zone: 0.15, h: 12, w: 32, fol: '#7a2f36', trans: 1.1, sea: true, wind: WALGA },
+    { key: 'SeaLavender', name: 'Sea Lavender', latin: 'Limonium carolinianum', hab: 'highmarsh', zone: 3.35, h: 14, w: 28, fol: '#5f7f4c', fall: '#9c8f86', bloom: '#8d80ae', wind: WGRASS },
   ];
   const byKey = {}; SPECIES.forEach(s => { s.fam = 'shore'; s.trans = s.trans == null ? 0.8 : s.trans; byKey[s.key] = s; });
 
@@ -105,7 +109,7 @@
     marsh: ['dry', 'dry', 'wade1', 'wade2', 'dry'],
     land: ['dry', 'dry', 'dry', 'dry', 'dry'],
   };
-  const LADDER = { SugarKelp: 'weed', KnottedWrack: 'weed', Bladderwrack: 'weed', Eelgrass: 'weed', IrishMoss: 'low', SeaLettuce: 'low',
+  const LADDER = { SugarKelp: 'weed', KnottedWrack: 'weed', Bladderwrack: 'weed', Eelgrass: 'weed', IrishMoss: 'low', SeaLettuce: 'low', HorsetailKelp: 'weed', Dulse: 'low', SeaLavender: 'land',
     Cordgrass: 'marsh', Cattail: 'marsh', Threesquare: 'marsh', BlackRush: 'marsh', SaltmeadowHay: 'land', Glasswort: 'land', MarramGrass: 'land', BeachPea: 'land' };
   const POSE_WATER = { dry: null, awash: 0.5, covered: 2, wade1: 0.5, wade2: 1 };
   const AWASH_LOW = 0.16;                                    // the skim a low plant is awash in, metres
@@ -118,7 +122,7 @@
   const tideIndex = (water) => { let b = 0, d = 1e9; TIDE.forEach((t, i) => { const e = Math.abs(water - t); if (e < d) { d = e; b = i; } }); return b; };
   const TALL = { spring: 0.62, summer: 1, autumn: 1, winter: 0.74 }, WADE = { wade1: 0.35, wade2: 0.95 };   // a grass's height through its year; the least height, metres, that stands out of 0.5 and 1 m
   function poseOf(key, water, stage, season) {
-    const k = baseKey(key), l = POSES[LADDER[k]]; if (!l) throw unknown(key); if (water == null) return 'dry';
+    const k = baseKey(key), l = POSES[(PIECES[key] && PIECES[key].ladder) || LADDER[k]]; if (!l) throw unknown(key); if (water == null) return 'dry';
     const p = l[tideIndex(water)]; return WADE[p] && byKey[k].h / PPU * (STAGES[stage] || 1) * (TALL[season] || 1) < WADE[p] ? 'dry' : p;
   }
   const unknown = (key) => new Error('ShorePlantRig6: unknown plant key "' + String(key) + '"');
@@ -352,6 +356,39 @@
     }
   }
 
+  /* HORSETAIL KELP.  A stiff stalk, and at the end of it a hand of long smooth straps. No ruffle and no pale middle: that is how
+     it is told from sugar kelp. Dry, the stalk leans down and the hand lies over the rock */
+  function horsetail(B, at, size, o) {
+    const sp = byKey.HorsetailKelp, pose = o.pose, dry = pose === 'dry', to = o.to == null ? EBB : o.to, n = o.blades || Math.max(3, Math.round(9 * (0.4 + 0.6 * size))), top = pose === 'awash' ? 16 : COVER_TOP - 1, sl = sp.h * 0.24 * size, hw = 1.9 * (0.6 + 0.4 * size), part0 = o.part == null ? 0 : o.part, lvl = o.lvl || 0, lean = B.r(-0.25, 0.25);
+    const stem = []; for (let i = 0; i <= 5; i++) { const s = i / 5; stem.push(dry ? [at[0] + Math.cos(to + lean) * sl * s, at[1] + Math.sin(to + lean) * sl * s, 1 + 3.2 * Math.sin(s * Math.PI * 0.8)] : [at[0] + sl * (0.16 * s + 0.22 * s * s) + lean * 5 * s, at[1], 0.4 + Math.min(top - 4, sl * 0.86) * s]); }
+    B.ribbon(stem, (s) => 1.25 - 0.25 * s, dry ? flatAcross(to + lean) : [1, 0, 0], o.rid, (s, u) => u < 0 ? 2 : 1, { part: part0, edge: 0, lift: lvl, mat: M.STEM });
+    const hand = stem[5], ord = []; for (let k = 0; k < n; k++) ord.push(k); if (dry) ord.sort((a, b) => Math.abs(b - (n - 1) / 2) - Math.abs(a - (n - 1) / 2) || a - b);
+    ord.forEach((k, j) => {
+      const q = n < 2 ? 0 : k / (n - 1) - 0.5, L = sp.h * size * (dry ? 0.60 : 0.56) * (1 - 0.55 * q * q) * B.r(0.80, 1.02) * (o.len || 1), m = Math.max(6, Math.round(L / 2.6)), st = L / m, ph = B.rnd() * TAU, pts = [hand.slice()], hd = [], far = q < 0 ? 0 : 1; let p = hand.slice(), h = dry ? to + q * 1.7 : FLOW + q * 2.3;
+      hd.push(h);
+      for (let i = 1; i <= m; i++) {
+        const s = i / m; h = dry ? turn(h, turn(to + q * 1.7, to, s * 0.75) + Math.sin(ph + s * 6) * 0.30 * s, 0.5) : turn(FLOW + q * 2.3, FLOW, s * 0.55) + Math.sin(ph + s * 5) * 0.22 * s;
+        if (dry) p = [p[0] + Math.cos(h) * st, p[1] + Math.sin(h) * st, Math.max(0.6, p[2] - 0.35 * st) + 0.25 * Math.sin(ph + s * 9)];
+        else { const room = clamp((top - 9 * (pose === 'awash' ? 0 : (k * 0.618) % 1) - p[2]) / 6, 0, 1), el = pose === 'awash' ? 1.25 * room : (1.10 - 0.55 * Math.abs(q)) * room * (1 - 0.55 * s) - 0.40 * s * s; p = [p[0] + Math.cos(h) * Math.cos(el) * st, p[1] + Math.sin(h) * Math.cos(el) * st, clamp(p[2] + Math.sin(el) * st, 0.5, top)]; }
+        pts.push(p.slice()); hd.push(h);
+      }
+      const fa = faceAcross(pts), across = (s, i) => { const g = flatAcross(hd[Math.min(m, i)]); if (dry || (pose === 'awash' && pts[i][2] > top - 1.5)) return g; const f = fa(s, i), c = 0.75; return nrm([f[0] * c + g[0] * (1 - c), f[1] * c + g[1] * (1 - c), f[2] * c + g[2] * (1 - c)]); };
+      const t0 = dry ? (j < n * 0.45 ? 0 : 1) : (j % 3 === 0 ? 0 : 1);
+      B.ribbon(pts, (s) => hw * (0.62 + 0.55 * Math.sin(Math.PI * clamp(s * 1.05, 0, 1))) * (s > 0.86 ? 1 - (s - 0.86) * 4 : 1), across, o.rid, (s, u) => t0 + (u < -0.15 && s > 0.10 && s < 0.94 ? 2 : 1) + (s > 0.12 && s < 0.45 && u < -0.15 && j % 2 ? 1 : 0), { part: o.part == null ? 1 + k % 6 : o.part, lift: lvl + 0.6 + (dry ? j * 0.5 : far * 0.4 + q), edge: 0, tilt: 0.3 });
+    });
+  }
+  /* DULSE.  Small flat hands, deep red, each cut into two or three broad fingers. Flat to the rock when dry, a fan when covered */
+  function dulse(B, at, size, o) {
+    const sp = byKey.Dulse, pose = o.pose, dry = pose === 'dry', to = o.to == null ? EBB : o.to, n = Math.max(3, Math.round((dry ? 7 : 5) * (0.45 + 0.55 * size))), top = pose === 'awash' ? AWASH_LOW * PPU : 16;
+    for (let k = 0; k < n; k++) {
+      const q = n < 2 ? 0 : k / (n - 1) - 0.5, j = (k * 0.618 + 0.31) % 1, L = sp.w * (dry ? 0.455 : 0.47) * size * B.r(0.80, 1.05), part = o.part == null ? k % 6 : o.part, tone = dry ? (k < n * 0.4 ? 0 : 1) : (k % 2 ? 3 : 2), w = (dry ? 1.9 : 2.0) * (0.6 + 0.4 * size), th = dry ? to + (j - 0.5) * 3.8 : q * 2.5 + 0.16;
+      const base = [at[0] + B.r(-1.5, 1.5), at[1] + B.r(-1, 1), dry ? 1.2 + k * 0.2 : 0.4], step = (p, a, l) => dry ? [p[0] + Math.cos(a) * l, p[1] + Math.sin(a) * l, Math.max(0.5, p[2] - 0.2)] : (() => { const z = p[2] + Math.cos(a) * l * 0.92, over = Math.max(0, z - top); return [p[0] + Math.sin(a) * l + over * 0.4, p[1] + over * 0.8 + (q + 0.5) * 0.5, Math.max(0.5, Math.min(top, z))]; })();
+      const palm = step(base, th, L * 0.48), ac = (a, b) => dry ? flatAcross(Math.atan2(b[1] - a[1], b[0] - a[0])) : pose === 'awash' ? [0.8, 0.6, 0] : nrm([b[2] - a[2], 0, -(b[0] - a[0])]);
+      B.ribbon([base, [(base[0] + palm[0]) / 2, (base[1] + palm[1]) / 2, (base[2] + palm[2]) / 2 + (dry ? 0.3 : 0)], palm], (s) => w * (0.45 + 0.95 * s), ac(base, palm), o.rid, (s) => tone - (s < 0.35 ? 1 : 0), { part, edge: 0, lift: (o.lvl || 0) + k * 0.5, sky: dry ? 0 : 0.45 });
+      const fs = k % 3 === 0 ? [-0.62, 0, 0.62] : [-0.42, 0.42]; fs.forEach((f, i) => { const a = th + f * B.r(0.85, 1.15), e = step(palm, a, L * B.r(0.42, 0.56)); B.ribbon([[palm[0] - (e[0] - palm[0]) * 0.18, palm[1] - (e[1] - palm[1]) * 0.18, palm[2]], [(palm[0] + e[0]) / 2, (palm[1] + e[1]) / 2, (palm[2] + e[2]) / 2], e], (s) => w * (0.80 + 0.35 * Math.sin(s * 2.6)) * (s > 0.8 ? 0.8 : 1), ac(palm, e), o.rid, (s, u) => tone + (s > 0.62 ? 1 : 0) + (u < -0.35 && s > 0.3 ? 1 : 0), { part, edge: 0, lift: (o.lvl || 0) + k * 0.5 + 0.1 + i * 0.05, sky: dry ? 0 : 0.45 }); });
+    }
+  }
+
   // ---- the marsh and the dune -----------------------------------------------------------------------------------------------
   /* colours of a grass through its year: green shoots, summer, gold, straw */
   function grassYear(B, sp) {
@@ -465,7 +502,32 @@
   }
 
   // ---- what each key draws ------------------------------------------------------------------------------------------------
+  /* SEA LAVENDER.  A flat rosette of leaves and, in late summer, wiry sprays that fork and fork again under small pale purple
+     flowers: a haze over the marsh. The flowers sit in clusters of three pixels and more, never one by one */
+  function lavYear(B) { const s = B.o.season, f = byKey.SeaLavender; return { s, leaf: B.ramp(folRamp(s === 'autumn' ? mix(f.fol, '#a0603c', 0.55) : s === 'winter' ? mix(f.fall, DEAD, 0.6) : s === 'spring' ? mix(f.fol, SPRING, 0.35) : f.fol)), wire: B.ramp(folRamp(s === 'summer' ? '#74885c' : s === 'spring' ? '#7f9a55' : '#a08e68')), fl: s === 'summer' ? B.ramp(petalRamp(f.bloom)) : B.ramp(petalRamp(s === 'autumn' ? '#8f8190' : '#8f8266')), full: s === 'summer' ? 1 : s === 'autumn' ? 0.75 : 0.42 }; }
+  function lavender(B, at, size, o) {
+    const sp = byKey.SeaLavender, Y = o.year || lavYear(B), leaves = o.leaves == null ? Math.max(4, Math.round(8 * size)) : o.leaves, pt = (k) => o.part == null ? k % 7 : o.part, n = Y.s === 'spring' ? 0 : o.sprays == null ? Math.max(1, Math.round(6 * size * size + 0.4)) : o.sprays;
+    const a0 = B.rnd() * TAU;
+    for (let k = 0; k < leaves; k++) { const a = a0 + (k + 0.6 * B.rnd()) / leaves * TAU, L = 7.5 * (0.5 + 0.5 * size) * B.r(0.65, 1.15), e = [at[0] + Math.cos(a) * L, at[1] + Math.sin(a) * L, 1.6]; B.ribbon([[at[0], at[1], 0.6], [(at[0] + e[0]) / 2, (at[1] + e[1]) / 2, 2.6], e], (s) => 0.7 + 1.0 * Math.sin(s * 2.7), flatAcross(a), Y.leaf, (s) => (Math.sin(a) < 0 ? 2 : 1) + (s > 0.5 ? 1 : 0), { part: pt(k), edge: 0, lift: Math.sin(a) * 0.5 }); }
+    for (let k = 0; k < n; k++) {
+      const q = n < 2 ? 0 : k / (n - 1) - 0.5, H = sp.h * 0.94 * size * B.r(0.62, 1) * (o.tall || 1), y = at[1] + B.r(-2, 2.5) * size, foot = [at[0] + q * 3, y, 0.6], fork = [foot[0] + q * 9.5 * size, y, H * 0.44];
+      B.ribbon([foot, fork], () => 0.5, [1, 0, 0], Y.wire, () => 2, { part: pt(k), edge: 0, mat: M.STEM, lift: 0.4 });
+      for (const [f, l] of [[-1.15, 0.86], [-0.35, 1.0], [0.40, 0.90], [1.2, 0.80]]) {
+        if (B.rnd() > 0.55 + 0.45 * Y.full) continue; const a = f + q * 0.9, len = H * 0.50 * l, e = [fork[0] + Math.sin(a) * len * 1.25, y + B.r(-1, 1), Math.min(H, fork[2] + Math.cos(a) * len)];
+        B.ribbon([fork, [(fork[0] + e[0]) / 2 + Math.sin(a), y, (fork[2] + e[2]) / 2], e], () => 0.45, [1, 0, 0], Y.wire, () => 3, { part: pt(k), edge: 0, mat: M.STEM, lift: 0.5 });
+        if (B.rnd() < Y.full) B.stamp([e[0], e[1], e[2]], B.rnd() < 0.5 ? ['.43', '433', '32.'] : ['44.', '333'], Y.fl, { part: pt(k), lift: 1.2 + B.rnd() * 0.4, mat: M.PETAL });
+        if (B.rnd() < Y.full * 0.7) B.stamp([lerp(fork[0], e[0], 0.55) - 1, e[1], lerp(fork[2], e[2], 0.62)], ['33', '32'], Y.fl, { part: pt(k), lift: 0.9, mat: M.PETAL });
+      }
+    }
+  }
+  function lavStand(B, P, v) {
+    const R = P.metres * PPU / 2 * 0.90, sd = strH(P.species + P.metres) % 9973 + v * 131, F = patch(sd, v, R), Y = lavYear(B); rootsOver(B, F, R, 9.5).forEach((q, i) => lavender(B, [q[0], q[1], 0], lerp(0.72, 1, q[2]), { year: Y, leaves: 5, sprays: Y.s === 'spring' ? 0 : 2 + (q[2] > 0.55 ? 1 : 0), part: i % 11, tall: lerp(0.75, 1, noise(q[0] + 400, q[1] + 400, 24, sd + 2)) }));
+  }
+
   const PLANT = {
+    HorsetailKelp: horsetail,
+    Dulse: dulse,
+    SeaLavender: lavender,
     KnottedWrack: (B, at, size, o) => (o.pose === 'dry' ? wrackDry : wrackWet)(B, 'KnottedWrack', at, size, o),
     Bladderwrack: (B, at, size, o) => (o.pose === 'dry' ? wrackDry : wrackWet)(B, 'Bladderwrack', at, size, o),
     SugarKelp: (B, at, size, o) => (o.pose === 'dry' ? kelpDry : kelpWet)(B, at, size, o),
@@ -484,11 +546,15 @@
   const PIECES = {};
   const bed = (key, list) => list.forEach(m => { PIECES[key + '.bed' + Math.round(m)] = { species: key, kind: 'bed', metres: m, looks: ['fresh', 'worn'] }; });
   bed('KnottedWrack', [1.5, 3, 5]); bed('Bladderwrack', [1.5, 3, 5]); bed('SugarKelp', [1.5, 3, 5]); bed('Eelgrass', [1.5, 3, 5]); bed('IrishMoss', [1.5, 3, 5]);
+  bed('HorsetailKelp', [1.5, 3]);
+  /* raked: `cut3` is bed3 just after the rake, `half3` the same bed half grown back. The same variant has the same patch, so
+     one can take the other's place. The stubs stand the same wet or dry; the half-grown weed is short, so it is bared or covered */
+  for (const k of ['KnottedWrack', 'Bladderwrack', 'IrishMoss']) for (const m of [1.5, 3, 5]) { PIECES[k + '.cut' + Math.round(m)] = { species: k, kind: 'bed', metres: m, looks: ['fresh'], rake: 'cut', ladder: 'land' }; PIECES[k + '.half' + Math.round(m)] = { species: k, kind: 'bed', metres: m, looks: ['fresh'], rake: 'half', ladder: 'low' }; }
   /* a drape: rooted along the lip of a rock or ledge, 1.5 and 3 m wide. Dry it hangs down the face below the pivot */
   for (const m of [1.5, 3]) PIECES['KnottedWrack.drape' + Math.round(m)] = { species: 'KnottedWrack', kind: 'drape', metres: m, looks: ['fresh', 'worn'] };
   /* a stand: 1.5 and 3 m of marsh, four seasons */
   const stand = (key, list) => list.forEach(m => { PIECES[key + '.stand' + Math.round(m)] = { species: key, kind: 'stand', metres: m }; });
-  for (const k of ['Cordgrass', 'SaltmeadowHay', 'BlackRush', 'Threesquare', 'Cattail', 'Glasswort', 'MarramGrass']) stand(k, [1.5, 3]);
+  for (const k of ['Cordgrass', 'SaltmeadowHay', 'BlackRush', 'Threesquare', 'Cattail', 'Glasswort', 'MarramGrass', 'SeaLavender']) stand(k, [1.5, 3]);
   stand('BeachPea', [3]); PIECES['MarramGrass.line3'] = { species: 'MarramGrass', kind: 'line', metres: 3 };
   const LOOK_OF = { spring: 'fresh', summer: 'fresh', autumn: 'worn', winter: 'worn' };
   /* how full a patch is at (x, y), 0..1: a bent, stretched blob, eaten at the rim and holed. Four outlines a size */
@@ -519,13 +585,21 @@
     Bladderwrack: { gap: [10, 12], size: [0.68, 1.0], back: 10, swirl: 1.2, dry: { dens: 0.62, fan: 0.66 }, up: { dens: 0.55 } },
     SugarKelp: { gap: [15, 19], size: [0.78, 1.0], back: 22, swirl: 1.7, dry: { blades: 3, fan: 0.70, folds: 0.25, wave: 0.42, len: 0.74 }, up: { blades: 3 } },
     Eelgrass: { gap: [10, 10], size: [0.6, 1.0], back: 10, swirl: 0.8, dry: { blades: 8, rx: 7 }, up: { blades: 8, rx: 7 } },
+    HorsetailKelp: { gap: [16, 18], size: [0.72, 1.0], back: 24, swirl: 1.4, dry: { blades: 6 }, up: { blades: 6 } },
     IrishMoss: { gap: [9, 11], size: [0.60, 1.0], back: 3, swirl: 1.2, dry: { rx: 9.5, n: 15, inside: true }, up: { rx: 9, n: 8 } },
   };
+  /* what a rake leaves: short stiff stumps with a pale cut end, and the bare rock between them */
+  function stubs(B, key, q, rid, part) {
+    const moss = key === 'IrishMoss', n = moss ? 6 : 6, H = moss ? 3.0 : 4.6; if (q[2] < 0.20) return;
+    B.mass([q[0], q[1], 0.2], moss ? [6.0, 3.4, 0.8] : [6.6, 3.8, 0.9], rid, 1, { amp: 2.6, part });
+    for (let k = 0; k < n; k++) { const f = n < 2 ? 0 : k / (n - 1) - 0.5, x = q[0] + f * (moss ? 10 : 11) + B.r(-0.8, 0.8), y = q[1] + B.r(-2.6, 2.6), a = f * 1.3 + B.r(-0.25, 0.25), h = H * B.r(0.65, 1.1); B.ribbon([[x, y, 0.3], [x + Math.sin(a) * h * 0.5, y, 0.3 + Math.cos(a) * h * 0.5], [x + Math.sin(a) * h, y, 0.3 + Math.cos(a) * h]], () => moss ? 1.0 : 1.15, [1, 0, 0], rid, (s) => s > 0.6 ? (k % 3 ? 4 : 5) : y > q[1] ? 3 : 2, { part, edge: 0, lift: y - q[1], sky: 0.8 }); }
+  }
   function drawBed(B, P, v, pose) {
     const T = BED[P.species], dry = pose === 'dry', R = P.metres * PPU / 2 * 0.94, sd = strH(P.species + P.metres) % 9973 + v * 137, F = patch(sd, v, R), rid = B.weed(P.species), roots = rootsOver(B, F, R, T.gap[dry ? 0 : 1]);
+    if (P.rake === 'cut') { roots.forEach((q, i) => stubs(B, P.species, q, rid, i % 11)); return; }
     roots.forEach((q, i) => {
       const slope = F(q[0] + 7, q[1] + 5) - F(q[0] - 7, q[1] - 5), mound = slope > 0.28 ? 1 : slope < -0.28 ? -0.4 : 0.01;
-      const size = lerp(T.size[0], T.size[1], q[2]) * B.r(0.88, 1.08), to = EBB + (noise(q[0] + 900, q[1] + 900, 34, sd + 5) - 0.5) * T.swirl, bk = dry ? T.back * size : 0;
+      const size = lerp(T.size[0], T.size[1], q[2]) * B.r(0.88, 1.08) * (P.rake === 'half' ? 0.56 : 1), to = EBB + (noise(q[0] + 900, q[1] + 900, 34, sd + 5) - 0.5) * T.swirl, bk = dry ? T.back * size : 0;
       /* a strap that would lie out over bare ground is cut short by it: the rim and the holes stay ragged */
       const over = dry ? F(q[0] + Math.cos(to) * 16, q[1] + Math.sin(to) * 16) : 1, O = Object.assign({}, dry ? T.dry : T.up); if (over < 0.12) O.len = (O.len || 1) * 0.68;
       /* dry, the row up the ebb lies over the one below it, like thatch; standing, the near row is in front */
@@ -663,7 +737,7 @@
       const [w, h] = K[name].cell; if (mdl.cell.w - 2 > w || mdl.cell.h - 2 > h) mdl.over = [mdl.cell.w - 2, mdl.cell.h - 2];
       const dx = Math.floor((w - mdl.cell.w) / 2), dy = Math.floor((h - mdl.cell.h) / 2); mdl.pivot = { x: mdl.pivot.x + dx, y: mdl.pivot.y + dy }; mdl.cell = { w, h }; for (let i = 0; i < mdl.cen.length; i += 3) { mdl.cen[i] += dx; mdl.cen[i + 1] += dy; } mdl.gridOff = [mdl.gridOff[0] - dx, mdl.gridOff[1] - dy];
     }
-    const fr = { mdl, v: raster(mdl, { w: 0 }, 0), frame: 0, wind: { w: 0 } };
+    mdl.rest = null; const fr = { mdl, v: raster(mdl, { w: 0 }, 0), frame: 0, wind: { w: 0 } };
     if (ends) { const e = (p) => { const q = toView([p[0], p[1], 0]); return [Math.round(mdl.pivot.x + q[0]), Math.round(mdl.pivot.y + q[1])]; }; fr.from = e(ends.from); fr.to = e(ends.to); }
     if (set === 'float') fr.anchors = anchorsOf(fr, name); FRAMES.set(fk, fr); return fr;
   }
@@ -683,7 +757,7 @@
   function resolve(key, o) {
     const P = PIECES[key], sp = byKey[baseKey(key)]; if (!sp || (String(key).includes('.') && !P)) throw unknown(key);
     const variant = (((o.variant | 0) % VARIANTS) + VARIANTS) % VARIANTS, season = SEASONS.includes(o.season) ? o.season : 'summer', stage = P ? 'mature' : STAGES[o.stage] ? o.stage : 'mature';
-    const pose = o.pose || poseOf(key, o.water == null ? null : o.water, stage, season), look = P && P.looks ? LOOK_OF[season] : null;
+    const pose = o.pose || poseOf(key, o.water == null ? null : o.water, stage, season), look = P && P.looks ? (P.looks.length > 1 ? LOOK_OF[season] : P.looks[0]) : null;
     return { P, sp, variant, season, stage, pose, look };
   }
   /* the one name of a picture: states that give the same name are the same picture */
@@ -693,7 +767,7 @@
     if (MODELS.has(mk)) return MODELS.get(mk);
     const { P, sp, variant, season, stage, pose, look } = r, size = STAGES[stage], seed = (strH(key) + variant * 7919) | 0;
     const B = new Builder(sp, { variant, season, stage, size, seed, pose, look, bed: !!P });
-    if (P) (P.kind === 'bed' ? drawBed : P.kind === 'drape' ? drawDrape : { SaltmeadowHay: hayStand, Glasswort: glassStand, BeachPea: peaStand, MarramGrass: marramStand }[sp.key] || drawStand)(B, P, variant, pose); else PLANT[sp.key](B, [0, 0, 0], size, { pose, rid: WEED[sp.key] ? B.weed(sp.key) : 0 });
+    if (P) (P.kind === 'bed' ? drawBed : P.kind === 'drape' ? drawDrape : { SaltmeadowHay: hayStand, Glasswort: glassStand, BeachPea: peaStand, MarramGrass: marramStand, SeaLavender: lavStand }[sp.key] || drawStand)(B, P, variant, pose); else PLANT[sp.key](B, [0, 0, 0], size, { pose, rid: WEED[sp.key] ? B.weed(sp.key) : 0 });
     const water = pose === 'covered' ? POSE_WATER.covered : pose === 'awash' ? (LADDER[sp.key] === 'low' ? AWASH_LOW : 0.5) : POSE_WATER[pose];
     const mdl = finish(B, { key, sp, variant, season, stage, size, pose, look, water, piece: !!P });
     MODELS.set(mk, mdl); if (MODELS.size > 300) MODELS.delete(MODELS.keys().next().value);
@@ -715,6 +789,8 @@
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (f.a[y * w + x]) { if (x < a) a = x; if (x > b) b = x; if (y < c) c = y; if (y > d) d = y; }
     a -= 1; c -= 1; mdl.pivot = { x: mdl.pivot.x - a, y: mdl.pivot.y - c }; mdl.cell = { w: b + 2 - a, h: d + 2 - c };
     const cen = mdl.cen; for (let i = 0; i < cen.length; i += 3) { cen[i] -= a; cen[i + 1] -= c; } mdl.gridOff = [a, c];
+    /* the still picture is drawn already: keep it, cut to the same bounds */
+    const n = { w: mdl.cell.w, h: mdl.cell.h }; for (const k in f) { if (k === 'w' || k === 'h') continue; const g = n[k] = new f[k].constructor(n.w * n.h); if (k === 'z') g.fill(-1e9); if (k === 'st') g.fill(-1); for (let y = 0; y < n.h; y++) { const Y = y + c; if (Y < 0 || Y >= h) continue; for (let x = 0; x < n.w; x++) { const X = x + a; if (X >= 0 && X < w) g[y * n.w + x] = f[k][Y * w + X]; } } } mdl.rest = n;
   }
   /* 5.1's opacity grid, 2 px voxels over the rest pose, and five marches up for the sky each piece can see */
   function buildGrid(mdl) {
@@ -766,7 +842,7 @@
     o = o || {}; const mdl = model(key, o), Wn = o.wind || { w: 0, gust: 0, dir: 1 }, fi = (((o.frame | 0) % LOOP) + LOOP) % LOOP;
     const fk = [pictureOf(key, o), Math.round((Wn.w || 0) * 100), Math.round((Wn.gust || 0) * 100), Wn.dir < 0 ? -1 : 1, (Wn.w || 0) > 0 ? fi : 0].join('|');
     if (FRAMES.has(fk)) return FRAMES.get(fk);
-    const fr = { mdl, v: raster(mdl, Wn, fi), frame: fi, wind: Wn }; FRAMES.set(fk, fr); if (FRAMES.size > 600) FRAMES.delete(FRAMES.keys().next().value); return fr;
+    const fr = { mdl, v: !((Wn.w || 0) > 0) && mdl.rest || raster(mdl, Wn, fi), frame: fi, wind: Wn }; mdl.rest = null; FRAMES.set(fk, fr); if (FRAMES.size > 600) FRAMES.delete(FRAMES.keys().next().value); return fr;
   }
   function raster(mdl, Wn, fi) {
     const { w, h } = mdl.cell, N = w * h, P = mdl.pivot, ph = fi / LOOP;

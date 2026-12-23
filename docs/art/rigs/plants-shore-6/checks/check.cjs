@@ -33,7 +33,7 @@ const CHECK = {
   },
   whole() {
     /* covered weed is one picture at every depth that covers it, no pixel of it is painted as water, and every part of it that was drawn is there: nothing is cut off below some height */
-    const bad = []; for (const k of SEA.concat(PIECES.filter(p => R.byKey[R.PIECES[p].species].sea))) for (const v of V) {
+    const bad = []; for (const k of SEA.concat(PIECES.filter(p => R.byKey[R.PIECES[p].species].sea && R.PIECES[p].rake !== 'cut'))) for (const v of V) {   // the stubs of a raked bed have one picture for every depth
       const deep = R.TIDE.filter(w => R.poseOf(k, w) === 'covered'), names = new Set(deep.map(w => R.pictureOf(k, o(v, w)))); if (deep.length < 2 || !deep.includes(2)) bad.push(k + ' is not covered at 2 m'); if (names.size !== 1) bad.push(k + ' changes with depth once covered');
       const f = R.frame(k, o(v, 2)), a = f.v.a.slice(); if (hurt('whole')) for (let y = f.mdl.pivot.y - 6; y < f.v.h; y++) a.fill(0, y * f.v.w, (y + 1) * f.v.w); if (f.v.sub.some(x => x)) bad.push(k + ' has water painted on it');
       const { x, y } = f.mdl.pivot; let foot = false; const reach = R.PIECES[k] ? 999 : 7; for (let j = 0; j < f.v.h && !foot; j++) for (let i = 0; i < f.v.w; i++) if (a[j * f.v.w + i] && Math.abs(i - x) <= reach && Math.abs(j - y) <= (R.PIECES[k] ? 999 : 5)) { foot = true; break; } if (!foot) bad.push(k + ' v' + v + ' has lost its foot');
@@ -111,9 +111,9 @@ const CHECK = {
     const M = (x) => (x / 1e6).toFixed(2); return [bad, 'total ' + M(sum) + ' MB of 85. ' + Object.keys(by).map(k => k + ' ' + M(by[k][0]) + (by[k][1] ? ' + pieces ' + M(by[k][1]) : '')).join(', ') + ', loose weed ' + M(lo)];
   },
   nothing_lost() {
-    const bad = [], C = cat(), OLD = ['SugarKelp', 'IrishMoss', 'Eelgrass', 'KnottedWrack', 'Bladderwrack', 'SeaLettuce', 'Cordgrass', 'Glasswort', 'SaltmeadowHay', 'BlackRush', 'Cattail', 'Threesquare', 'MarramGrass', 'BeachPea'], table = JSON.parse(fs.readFileSync(path.join(L.RIGS, 'plants/catalog.json'), 'utf8')).species; let n = 0, uniq = 0;
+    const bad = [], C = { species: ALL.map(k => B.species(k)) }, OLD = ['SugarKelp', 'IrishMoss', 'Eelgrass', 'KnottedWrack', 'Bladderwrack', 'SeaLettuce', 'Cordgrass', 'Glasswort', 'SaltmeadowHay', 'BlackRush', 'Cattail', 'Threesquare', 'MarramGrass', 'BeachPea'], table = JSON.parse(fs.readFileSync(path.join(L.RIGS, 'plants/catalog.json'), 'utf8')).species; let n = 0, uniq = 0;
     for (const k of OLD) { const e = C.species.find(s => s.key === k), was = table.find(s => s.key === k); if (!e) { bad.push(k + ' is missing'); continue; } const have = new Set(e.cells.map(c => [c.stage, c.season, c.variant, c.tide].join())); if (hurt('nothing_lost')) have.delete(have.values().next().value); for (const c of was.cells) { n++; if (!have.has([c.stage, c.season, c.variant, c.tide].join())) bad.push(k + ' has no answer for ' + [c.stage, c.season, c.variant, c.tide]); } uniq += e.pictures; if (e.habitat !== was.habitat || e.standingHeightM !== was.standingHeightM || e.family !== was.family) bad.push(k + ' has changed its habitat, height or family'); for (const c of e.cells) if (c.x < 0 || c.y < 0 || c.x + c.w > e.pages[0].w || c.y + c.h > e.pages[0].h) bad.push(k + ' has a cell off its page'); }
-    return [bad, n + ' states of the 14 plants all answered, by ' + uniq + ' pictures'];
+    for (const e of C.species) if (new Set(e.cells.map(c => [c.stage, c.season, c.variant, c.tide].join())).size !== 240) bad.push(e.key + ' does not answer 240 states'); return [bad, n + ' states of the 14 plants all answered, by ' + uniq + ' pictures; ' + (C.species.length - 14) + ' new plants beside them'];
   },
   async same_seed() {
     /* two bakes from nothing, in two fresh processes side by side: the catalog and every map of every page */
