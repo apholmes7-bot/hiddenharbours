@@ -104,7 +104,6 @@ namespace HiddenHarbours.Tests.RigBaking
             "docs/art/rigs/dinghyIsoRig.js",
             "docs/art/rigs/bankSchoonerIsoRig.js",
             "docs/art/rigs/landingCraftIsoRig.js",
-            "docs/art/rigs/lobsterCarrierIsoRig.js",
         };
 
         [Test]

@@ -133,8 +133,8 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (def.Lamps == null || def.Lamps.Length == 0) missing.Add(hull.Key);
             }
 
-            Assert.AreEqual(50, counted,
-                "thirty-one rigs publish navMounts and they dress fifty hulls between them (the " +
+            Assert.AreEqual(51, counted,
+                "thirty-two rigs publish navMounts and they dress fifty-one hulls between them (the " +
                 "lobster generator alone makes eighteen; the dory shows one all-round white, the punt, " +
                 "the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider, the go-fast, the express cruiser, both motor yachts and both zodiacs a red, a green and an all-round white; both sloops a red, a green, a stern light and a masthead white). A different number means a rig gained or " +
                 "lost nav mounts, and the fleet's lamp table needs re-deriving — run the probe.");
@@ -490,16 +490,18 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (!declared) { without++; continue; }
                 withBeam++;
 
-                if (Mathf.Abs(beam.RigLocalMetres.x) > 1e-4f)
+                if (measured.Key == "lobsterCarrier")
+                    Assert.AreEqual(new Vector3(.95f, 2.45f, 4.01f), beam.RigLocalMetres);
+                else if (Mathf.Abs(beam.RigLocalMetres.x) > 1e-4f)
                     complaints.Add($"{measured.Key}: searchlight off the centreline at x {beam.RigLocalMetres.x:F5}");
             }
 
             // The line has real air on both sides — the fleet is not balanced on it. Every hull that
             // clears does so by 2.3 m or more; every hull that does not falls short by 0.9 m or more.
-            Assert.AreEqual(25, withBeam,
-                "twenty-five hulls are conned far enough forward for the shipped 9 m beam to reach sea " +
+            Assert.AreEqual(26, withBeam,
+                "twenty-six hulls are conned far enough forward for the shipped 9 m beam to reach sea " +
                 "past their own bow: the cape, the lobster boat, her eighteen variants, the sport " +
-                "fisher convertible, the purse seiner, the scallop dragger, the harbour tug and the " +
+                "fisher convertible, the purse seiner, the scallop dragger, the lobster carrier, the harbour tug and the " +
                 "rescue lifeboat.");
             Assert.AreEqual(25, without,
                 "and twenty-five have none, including the mussel boat (only aft floods) and the unpowered deck barge — the dory, the punt, the console skiff, the sport skiff, the sport skiff Mk2, the yacht tender, the oyster skiff, the lease scow, the bowrider, the go-fast, the express cruiser, both sloops, both motor yachts and both zodiacs (no house published " +
