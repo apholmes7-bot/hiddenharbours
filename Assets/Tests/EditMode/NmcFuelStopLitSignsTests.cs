@@ -20,7 +20,6 @@ namespace HiddenHarbours.Tests.EditMode
         // The semi lane alone retains the original sheets. The outskirts layer owns the other signs.
         static readonly string[] Signs =
         {
-            "canopy.fascia", "canopy.pumps", "iceBox.ice", "pylon.name", "pylon.open", "store.open", "store.sign",
             "truck.fascia", "truck.pumps",
         };
 

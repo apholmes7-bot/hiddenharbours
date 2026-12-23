@@ -597,7 +597,7 @@ MonoBehaviour:
       blank, the goods board COFFEE  ICE  BAIT)"
     Piece: lampPole
     State: 
-    At: {x: -171.4, y: 118.2}
+    At: {x: -170.4, y: 118.2}
     Z: 6
     StandsOn: ground
     MountHost: 
