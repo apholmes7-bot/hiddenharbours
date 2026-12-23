@@ -1069,6 +1069,7 @@
     const fr = { key, sp, T, habit: T.habit, size, shape, state, variant: T.variant, sway: o.sway | 0, w: W, h: Hh, pivot: cell.pivot.slice(), cell,
       depth, part, face, mat, hz, nv, occ, brk, leaf, order, wr, chain: gch, parts, wood, removed: 0, merged: 0, leaves: 0, loose: 0, hung: 0, cutWood: 0 };
     tidy(fr);
+    if (shape === 'full' && !sp.evergreen) holdNumbers(fr);
     if (sp.fruit && shape === 'full') bearFruit(fr);
     finish(fr);
     return fr;
@@ -1655,19 +1656,94 @@
     return { x0, y0, w, h, a, shear: sh, foot: ft };
   }
 
+  // ---- THE TWO-PICTURE YEAR ---------------------------------------------------------------------------
+  // A leaf-dropping tree needs two pictures, not four: `full` and `bare`. Each leaf carries ONE number, and it is one the
+  // sheet already has: the TURN ORDER in _form alpha (1-254, 0 = wood). Its meaning does not change, it is the leaf's place
+  // in line; pass 7 lets it stand in one line for the whole year: the leaf that turns first falls first, and the leaf that
+  // falls last is out first in spring. A reader at a leaf step shows the full picture's leaf where its number is over the
+  // step's cut, and the bare picture everywhere else (every channel of the pixel from the one picture).
+  // Leaves go by PATCHES, so what is left are clusters and the holes between them are holes. The numbers are spread by area,
+  // so a step's cut is also its share of the crown. And they are settled against the bare tree when they are made: at every
+  // step each patch left still touches wood or a patch that does (one that would not goes a step earlier), and no pixel is
+  // left alone.
+  const LEAF_STEPS = [                                               // share = how much of the crown is out; shadow = which picture casts it
+    { name: 'full', cut: 0, share: 1, shadow: 'full' }, { name: 'most', cut: 76, share: 0.70, shadow: 'full' }, { name: 'half', cut: 140, share: 0.45, shadow: 'full' },
+    { name: 'few', cut: 205, share: 0.20, shadow: 'bare' }, { name: 'none', cut: 254, share: 0, shadow: 'bare' }];
+  const leafStep = (name) => { const q = LEAF_STEPS.find(l => l.name === name); if (!q) throw new Error('TreeRig7: unknown leaf step "' + name + '"'); return q; };
+  const HOLD_CELL = [11, 8], HOLD_MIX = [0.42, 0.50, 0.12];           // a patch's screen cell, px; its place in line = its mass's order, its own chance, wood beside it
+  const HOLDS = new Map();
+  function holdNumbers(fr) {
+    const T = fr.T, W = fr.w, N = W * fr.h, isF = (i) => fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'clump'; let H = HOLDS.get(T.id);
+    if (!H) { H = settleHolds(fr.sway === 0 ? fr : frame(fr.key, { habit: fr.habit, size: fr.size, variant: fr.variant, shape: 'full' }), frame(fr.key, { habit: fr.habit, size: fr.size, variant: fr.variant, shape: 'bare' })); HOLDS.set(T.id, H); if (HOLDS.size > 24) HOLDS.delete(HOLDS.keys().next().value); }
+    if (fr.sway === 0) { for (let i = 0; i < N; i++) if (isF(i)) fr.order[i] = H.px[i]; fr.held = H; return; }
+    // a swaying frame: the leaf keeps its number, the dark between leaves takes the leaf's beside it
+    const q = []; for (let i = 0; i < N; i++) { if (!isF(i)) continue; const h = fr.leaf[i] >= 0 ? H.leaf.get(fr.leaf[i]) : 0; fr.order[i] = h || 0; if (h) q.push(i); }
+    for (let a = 0; a < q.length; a++) { const i = q[a], x = i % W; for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < N && isF(j) && !fr.order[j]) { fr.order[j] = fr.order[i]; q.push(j); } }
+    for (let i = 0; i < N; i++) if (isF(i) && !fr.order[i]) fr.order[i] = fr.parts[fr.part[i]].orderByte;
+  }
+  function settleHolds(full, bare) {
+    const W = full.w, Hh = full.h, N = W * Hh, isF = (i) => full.part[i] >= 0 && full.parts[full.part[i]].kind === 'clump', nb4 = (i) => { const x = i % W; return [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i >= W ? i - W : -1, i < N - W ? i + W : -1]; };
+    // patches: a leaf belongs to the screen cell its centre falls in, inside its own mass; the dark between leaves to the leaf beside it
+    const cen = new Map(); for (let i = 0; i < N; i++) { const l = full.leaf[i]; if (l < 0 || !isF(i)) continue; const c = cen.get(l) || [0, 0, 0, full.part[i]]; c[0] += i % W; c[1] += (i / W) | 0; c[2]++; cen.set(l, c); }
+    const ids = new Map(), P = [], pt = new Int32Array(N).fill(-1), patchOf = (pid, cx, cy) => { const k = pid + '|' + cx + '|' + cy; let p = ids.get(k); if (p == null) { p = P.length; ids.set(k, p); const C = full.parts[pid]; P.push({ m: C.m, order: C.clump.order, cx, cy, n: 0, wood: 0 }); } return p; };
+    const lp = new Map(); for (const [l, c] of cen) { const sh = full.parts[c[3]].m * 5; lp.set(l, patchOf(c[3], Math.floor((c[0] / c[2] + sh) / HOLD_CELL[0]), Math.floor((c[1] / c[2] + sh * 0.6) / HOLD_CELL[1]))); }
+    const q = []; for (let i = 0; i < N; i++) if (isF(i) && full.leaf[i] >= 0) { pt[i] = lp.get(full.leaf[i]); q.push(i); }
+    for (const same of [true, false]) { for (let a = 0; a < q.length; a++) { const i = q[a]; for (const j of nb4(i)) if (j >= 0 && isF(j) && pt[j] < 0 && (!same || full.part[j] === full.part[i])) { pt[j] = pt[i]; q.push(j); } } }
+    for (let i = 0; i < N; i++) if (isF(i) && pt[i] < 0) pt[i] = patchOf(full.part[i], 0, 0);
+    const K = new Float64Array(N), KB = new Float64Array(N); for (let i = 0; i < N; i++) { K[i] = keyOf(full, i); KB[i] = keyOf(bare, i); }
+    for (let pass = 0; pass < 6; pass++) { let ch = 0; for (let i = 0; i < N; i++) { if (!isF(i) || full.leaf[i] >= 0) continue; const ns = nb4(i).filter(j => j >= 0 && isF(j) && K[j] === K[i]); if (!ns.length || ns.some(j => pt[j] === pt[i])) continue; pt[i] = pt[ns[0]]; ch++; } if (!ch) break; }   // no dark pixel alone in its patch
+    const onBare = (i) => bare.part[i] >= 0;
+    for (let i = 0; i < N; i++) if (pt[i] >= 0) { P[pt[i]].n++; if (onBare(i) && bare.mat[i] === MAT.BARK) P[pt[i]].wood++; }
+    // the line: by rank, spread by area over 1-254
+    P.forEach((p, i) => { p.i = i; p.s = HOLD_MIX[0] * p.order + HOLD_MIX[1] * lh(p.cx * 3 + p.m * 17, p.cy, 401) + HOLD_MIX[2] * Math.min(1, p.wood / 12); });
+    const line = P.slice().sort((a, b) => a.s - b.s || a.i - b.i), all = line.reduce((n, p) => n + p.n, 0) || 1; let sum = 0; for (const p of line) { p.v = clamp(1 + Math.round((sum + p.n / 2) / all * 253), 1, 254); sum += p.n; }
+    // settled, the barest step first, so what is made to go earlier at one step is judged again at the next
+    let fixed = 0; const cuts = LEAF_STEPS.filter(l => l.cut > 0 && l.cut < 254).map(l => l.cut).sort((a, b) => b - a);
+    cuts.forEach((cut, ci) => { const over = ci ? cuts[ci - 1] : 255;
+      for (let round = 0; round < 30; round++) { const show = (i) => pt[i] >= 0 && P[pt[i]].v > cut, on = (i) => show(i) || onBare(i), go = new Set(), come = new Set(), want = LEAF_STEPS.find(l => l.cut === cut).share * all; let now = 0; for (const p of P) if (p.v > cut) now += p.n;
+        const lab = new Uint8Array(N), st = []; let foot = -1, bd = 1e9; for (let i = 0; i < N; i++) if (onBare(i)) { const d = Math.hypot(i % W - bare.pivot[0], (i / W | 0) - bare.pivot[1]); if (d < bd) { bd = d; foot = i; } } lab[foot] = 1; st.push(foot);
+        while (st.length) { const i = st.pop(), x = i % W, y = i / W | 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= Hh) continue; const j = Y * W + X; if (on(j) && !lab[j]) { lab[j] = 1; st.push(j); } } }
+        for (let i = 0; i < N; i++) { if (!on(i) || lab[i]) continue; if (show(i)) go.add(pt[i]); else for (const j of nb4(i)) if (j >= 0 && show(j)) go.add(pt[j]); }            // floating
+        for (let i = 0; i < N; i++) { if (show(i) || !onBare(i)) continue; const x = i % W; let ok = false; for (let dy = -1; dy <= 1 && !ok; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const X = x + dx, j = i + dy * W + dx; if (X < 0 || X >= W || j < 0 || j >= N || show(j) || !onBare(j)) continue; if (KB[j] === KB[i]) { ok = true; break; } }
+          if (ok) continue; if (now < want && pt[i] >= 0 && P[pt[i]].v <= cut && !P[pt[i]].put) { if (!come.has(pt[i])) { come.add(pt[i]); now += P[pt[i]].n; } continue; } let best = null; for (const j of nb4(i)) if (j >= 0 && show(j)) { const p = P[pt[j]]; if (p.v <= over && (!best || p.n < best.n)) best = p; } if (best) go.add(best.i); }                                                      // a dot of wood in a hole
+        let ch = 0; for (const g of come) { P[g].v = Math.min(over, cut + 1); P[g].put = 1; ch++; fixed++; }   // a hole filled, while the step has less than its share
+         for (const g of go) if (P[g].v > cut && (P[g].v <= over || !ci)) { P[g].v = cut; P[g].out = cut; now -= P[g].n; ch++; fixed++; }
+        if (round < 24 && now < want - 0.02 * all) for (const p of P.filter(p => p.v <= cut && p.out !== cut).sort((a, b) => b.v - a.v || b.s - a.s || a.i - b.i)) { if (now >= want) break; p.v = Math.min(over, cut + 1); now += p.n; ch++; }   // the next in line come out, to make up the share
+        if (!ch) break; } });
+    const px = new Uint8Array(N), leaf = new Map(); for (let i = 0; i < N; i++) if (pt[i] >= 0) px[i] = P[pt[i]].v; for (const [l, p] of lp) leaf.set(l, P[p].v);
+    return { px, leaf, fixed, patches: P.length, share: LEAF_STEPS.map(l => P.reduce((n, p) => n + (p.v > l.cut ? p.n : 0), 0) / all) };
+  }
+  // the picture a two-picture reader puts together at a leaf step: the leaf where its number is over the cut, else the bare tree
+  function twoPicture(key, o) {
+    const step = leafStep(o.step || 'full'), q = { habit: o.habit, variant: o.variant, size: o.size, stage: o.stage, sway: o.sway, wind: o.wind }, full = frame(key, Object.assign({ shape: 'full' }, q)); if (step.name === 'full') return Object.assign(full, { step: 'full' });
+    const bare = frame(key, Object.assign({ shape: 'bare' }, q)); bare.step = step.name; if (step.name === 'none') return bare;
+    const off = bare.parts.length, N = bare.w * bare.h; bare.parts = bare.parts.concat(full.parts); bare.shape = 'two';
+    for (let i = 0; i < N; i++) { if (!(full.order[i] > step.cut)) continue; bare.part[i] = full.part[i] + off; for (const a of ['face', 'mat', 'hz', 'occ', 'brk', 'order', 'snow', 'wr', 'depth', 'chain', 'leaf']) bare[a][i] = full[a][i]; for (let c = 0; c < 3; c++) bare.nv[i * 3 + c] = full.nv[i * 3 + c]; }
+    bare.zmin = Math.min(bare.zmin, full.zmin); bare.zmax = Math.max(bare.zmax, full.zmax); return bare;
+  }
+  // which leaf step a tree is at on a day (its state, its colours and its turn stay seasonAt's): in spring it fills over the
+  // thin states' days, in autumn it empties over the fall state's days, a third of them a step
+  function leavesAt(key, day, u) {
+    const a = seasonAt(key, day, u), Y = need(key).year; let step = 'full';
+    if (a.shape === 'bare') step = 'none';
+    else if (a.shape !== 'full') { const i = Y.findIndex(y => y[0] === a.state), p = (a.day - Y[i][1]) / ((i + 1 < Y.length ? Y[i + 1][1] : YEAR_DAYS) - Y[i][1]);
+      const buds = Y.some(y => y[0] === 'bud');
+      step = a.shape === 'fall' ? (p < 1 / 3 ? 'most' : p < 2 / 3 ? 'half' : 'few') : a.state === 'bud' ? (p < 0.5 ? 'few' : 'half') : buds ? (p < 0.4 ? 'half' : 'most') : p < 1 / 3 ? 'few' : p < 2 / 3 ? 'half' : 'most'; }   // a tree that flowers bare starts filling with its flowers
+    const l = leafStep(step); return { step, cut: l.cut, shadow: l.shadow, state: a.state, from: a.from, to: a.to, turn: a.turn, wind: a.wind };
+  }
+
   // ---- REPORT: what the checker reads -------------------------------------------------------------------
   function report(fr) {
     const W = fr.w, N = W * fr.h; let cover = 0, fol = 0, x0 = W, x1 = -1, y0 = fr.h, y1 = -1;
     for (let i = 0; i < N; i++) if (fr.part[i] >= 0) { cover++; if (fr.parts[fr.part[i]].kind === 'clump') fol++; const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     return { cover, foliage: fol, bounds: [x0, y0, x1, y1], removed: fr.removed, merged: fr.merged, clumps: fr.parts.filter(p => p.kind === 'clump').length, limbs: fr.parts.filter(p => p.kind === 'limb').length };
   }
-  function clearCache() { MODELS.clear(); CELLS.clear(); }
-  function clearCache() { MODELS.clear(); CELLS.clear(); WORK.clear(); LEAVES.clear(); }
+  function clearCache() { MODELS.clear(); CELLS.clear(); WORK.clear(); LEAVES.clear(); HOLDS.clear(); }
 
   root.TreeRig7 = {
     PASS: 7, PPU, SCALE, M2PX, ELEV, CE, SE, SWAY, KEYLINE_DEFAULT, MIN_SHAPE, BANDS, HEIGHT_STEP_M, EAST_STEP_M,
     STAGES, STAGE_KEYS, HABITS, SHAPES, STATES, SNOW_WIND, SPECIES, byKey, PALETTE, PALETTE_EXTENSION, YEAR_DAYS, MAT, MAT_KEYS, SNOW_RAMP, FACE, CHANNELS, REF_SKY, REF_KEY,
     sizeOf, habitOf, variantsOf, toView, dirOf, rampOf, rampRows, peakOf, seasonAt, model, frame, channel, light, lightColours, grade, BAND_CUT, castShadow, shearOf,
-    cellOf, sheetSpec, cellImage, WIND_PAD, windReach, report, bandOf, exposure, clearCache, MAT_ALL, matKeysOf,
+    cellOf, sheetSpec, cellImage, WIND_PAD, windReach, report, LEAF_STEPS, leafStep, leavesAt, twoPicture, bandOf, exposure, clearCache, MAT_ALL, matKeysOf,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

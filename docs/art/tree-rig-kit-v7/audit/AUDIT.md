@@ -28,7 +28,7 @@ Six things cause it, and each became a rule with a number in the checks:
 4. **Poles.** The trunk hardly widens at the ground and is cut off level there, so trees stand on the grass, not in it.
 5. **Level tiers.** Conifer boughs come in rings at even steps, all the same length for their height.
 6. **Shared greens.** Red spruce and balsam fir have the same two summer tones, and so do red maple and red oak, and
-   tamarack and aspen, and white cedar and white birch, so in a wood they melt together.
+   tamarack and aspen, and white cedar, white birch and apple, so in a wood they melt together.
 
 One thing the shapes also decide: a crown of flat, overlapping ovals keeps its lower ones in shade by the light rule, so the
 maple and the oak are 60 % or more dark at noon. The rule stays. Opening the crown's underside and letting big masses sit
