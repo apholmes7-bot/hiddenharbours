@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: char_build.pell_wickett
   PlayerDisplayName: 
   Preset: hand
-  Visual: {fileID: 11400000, guid: c18fe4c6087024e4a99bfe10f156fbcd, type: 2}
+  Visual: {fileID: 11400000, guid: c839d1e7133d76b48aa89106daa35530, type: 2}
   Skin: 
   Hair: sand
   Outfit: cream

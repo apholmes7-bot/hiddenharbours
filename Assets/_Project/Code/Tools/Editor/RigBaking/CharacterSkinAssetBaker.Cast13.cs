@@ -76,6 +76,8 @@ namespace HiddenHarbours.Tools.RigBaking
                 EditorUtility.SetDirty(v);
                 if (CharacterOutfits.Has(CharacterRigKit.Rig10, key)) continue;
                 var build = AssetDatabase.LoadAssetAtPath<CharacterBuildDef>($"{CastFolder}/Builds/{o.Stem}Build.asset");
+                // Cumberland's golfers still use the shared preset for both scene placement and repaint.
+                if (build && build.Preset != key) continue;
                 if (!build)
                 {
                     // The two schoolchildren otherwise share the creator's base builds.

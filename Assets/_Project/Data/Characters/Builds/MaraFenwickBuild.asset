@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: char_build.mara_fenwick
   PlayerDisplayName: 
   Preset: hand
-  Visual: {fileID: 11400000, guid: 7f30f7303b8106a498f077e98cded16b, type: 2}
+  Visual: {fileID: 11400000, guid: c839d1e7133d76b48aa89106daa35530, type: 2}
   Skin: 
   Hair: grey
   Outfit: cream
