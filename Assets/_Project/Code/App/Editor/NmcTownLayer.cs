@@ -39,7 +39,7 @@ namespace HiddenHarbours.App.Editor
             public int dir;
             public string[] replaces;
             public Vector2 At => new Vector2(at[0], at[1]);
-            public Vector2 Size => new Vector2(foot[0], foot[1]);
+            public Vector2 Size => dir % 4 == 2 ? new Vector2(foot[1], foot[0]) : new Vector2(foot[0], foot[1]);
         }
         [Serializable] public class Move { public string id; public float[] to; }
         [Serializable] public class Plan { public Piece[] pieces; public Move[] moved; public string[] removed; }
@@ -82,6 +82,13 @@ namespace HiddenHarbours.App.Editor
         public static IEnumerable<Piece> Furniture()
         {
             foreach (var p in Read<Plan>("plan/town-extras").pieces) yield return p;
+            foreach (var p in Wharf.pieces)
+            {
+                if (p.role != "traps" && p.role != "corner" && p.role != "deck" && p.role != "watch") continue;
+                if (p.picture.StartsWith("Sprites/Wharf/Decor/", StringComparison.Ordinal))
+                    p.picture = "nm_clean_" + Path.GetFileName(p.picture);
+                yield return p;
+            }
             foreach (var p in Street.pieces)
                 if (p.role == "thing" || p.role == "wall") yield return p;
         }
