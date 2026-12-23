@@ -51,7 +51,7 @@ function bare(id, emit) {
   const J = JSON.parse(fs.readFileSync(path.join(SHARED, 'pieces', id + '.json'), 'utf8')), up = '../../../helm-instruments/';
   const [w, h] = J.body.cell, B = readCanvas(path.join(SHARED, J.body.sheet)), O = readCanvas(path.join(SHARED, J.overlay.sheet)), S = new Canvas(B.w, B.h), SO = new Canvas(B.w, B.h);
   for (let i = 0; i < 4; i++) { const ov = O.crop(i * w, 0, w, h), b = bareCell(B.crop(i * w, 0, w, h), ov); S.blit(b, i * w, 0); SO.blit(ov, i * w, 0); }
-  J.id += '_bare'; J.name += ', on a bare back'; J.class = CLASSOF(id); J.kind = 'as the shared piece, without the plate: her own dash shows round it'; J.bare_of = 'helm_piece.' + id;
+  delete J.period; delete J.source_note; J.name = J.name.replace(/ \([^)]*\d0s[^)]*\)/, ''); J.id += '_bare'; J.name += ', on a bare back'; J.class = CLASSOF(id); J.kind = 'as the shared piece, without the plate: her own dash shows round it'; J.bare_of = 'helm_piece.' + id;
   J.body.sheet = emit(id + '_bare_body', S); let same = true; for (let i = 0; i < O.a.length; i++) if (O.a[i] !== SO.a[i]) same = false;
   J.overlay.sheet = same ? up + J.overlay.sheet : emit(id + '_bare_overlay', SO);
   for (const p of J.parts || []) p.sheet = up + p.sheet; return J;

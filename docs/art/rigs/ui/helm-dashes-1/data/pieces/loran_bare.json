@@ -139,7 +139,6 @@
   }
  },
  "reads": "Loran-C without numbers. The real set shows two time differences in digits; the skipper only ever uses them to get back to the same water. So this one shows the getting-back: a STEER BAR of eleven segments (the lit one is where the stored numbers lie, port or starboard of the bow; centre = on track), a CLOSING BAR of eight blocks that empties as you arrive, ten MEMORY PIPS (which stored set is selected, which hold numbers), and the FIX LAMP: steady green good, blinking amber doubtful, dark no chain. Keys: previous, next, save here (red flag), nudge less/more, clear — pictograms only",
- "period": "a grey early-1980s Loran-C box with orange gas-discharge segments",
  "fits": "helm.cape_islander only has the slot today (HelmConsoleDef.SupportsLoran); the piece fits any band",
  "class": "housing",
  "bare_of": "helm_piece.loran"

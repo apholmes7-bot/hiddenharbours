@@ -85,7 +85,6 @@
  "reads": "the handle's ball up = pay out, level over the boss = stop, down = haul; the chevrons say which way is which; the gauge is the strain on the line, the amber lamp the pump engaged",
  "carried_by": "boats that haul pots: the Novi lobster boats, and the Cape Islander in place of its radar once a hauler can be driven (the owner's ruling of 12-05)",
  "replaces": "the first pass's slot lever, which read as a slider",
- "source_note": "the haul itself is a deck station (fishing-methods.md); this is its helm-side control",
  "class": "housing",
  "bare_of": "helm_piece.hauler"
 }

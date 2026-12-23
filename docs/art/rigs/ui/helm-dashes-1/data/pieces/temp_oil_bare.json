@@ -67,7 +67,6 @@
  ],
  "hits": {},
  "reads": "two small faces: the thermometer face (top) is hot when the needle reaches the red band on the right; the oil-can face (bottom) is low when it sits in the red band on the left",
- "source_note": "Core has no temperature or oil model yet (WorkingHelm Engine flag is logic only): until one lands, the host holds temp at 0.5 and oil at 0.6 while running, 0 when off",
  "class": "housing",
  "bare_of": "helm_piece.temp_oil"
 }

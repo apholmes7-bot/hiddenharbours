@@ -76,7 +76,6 @@
  ],
  "hits": {},
  "reads": "three lamp bars; the lowest three fuel segments are red and notched (shape as well as colour); port under the red dot, starboard under the green",
- "source_note": "only the one real fuel tank is modelled: until split tanks exist feed bars 0 and 1 the same",
  "class": "housing",
  "bare_of": "helm_piece.tanks"
 }

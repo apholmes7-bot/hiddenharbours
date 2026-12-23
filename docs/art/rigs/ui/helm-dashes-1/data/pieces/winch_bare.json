@@ -106,7 +106,6 @@
  "reads": "one handle per warp, in the hauler's hand: the ball up = pay out, level over the boss = stop, down = haul; the chevrons say which way is which; the gauge is the strain on the line, the amber lamp the pump engaged",
  "carried_by": "the draggers and stern trawlers (trawl warps)",
  "replaces": "the first pass's slot levers, which read as a slider",
- "source_note": "the haul itself is a deck station (fishing-methods.md); this is its helm-side control",
  "class": "housing",
  "bare_of": "helm_piece.winch"
 }

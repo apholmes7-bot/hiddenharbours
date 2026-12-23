@@ -127,7 +127,6 @@
  },
  "reads": "head-up PPI: heading flash straight up, two range rings, echoes as stepped phosphor blobs that fade over a turn. The range is the range knob's pointer (six detents), never a number",
  "replaces": "the band's radar housing (the word RADAR). The raised radar card (text bar, readout table, smooth round echoes) is the dated, text-heavy piece: this is its period, wordless face",
- "period": "a mid-1980s small-craft radar: round CRT, rubber viewing hood, green phosphor; amber at night",
  "class": "housing",
  "bare_of": "helm_piece.radar"
 }

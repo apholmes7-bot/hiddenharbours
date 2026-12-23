@@ -103,7 +103,6 @@
  },
  "reads": "set course by the knob's pointer against its skirt ticks; mode by the lever (up = auto) and the lamp (steady green = holding, pulsing amber = warning); the rudder by the needle, port half red with triangle marks, starboard half green with square marks",
  "carried_by": "every hull without an outboard, as the paid add-on (instrument.autopilot, 6000, AutopilotOffered); not on outboard hulls",
- "period": "a 1980s hydraulic autopilot head: one big course knob, a lamp and a lever",
  "class": "housing",
  "bare_of": "helm_piece.autopilot"
 }

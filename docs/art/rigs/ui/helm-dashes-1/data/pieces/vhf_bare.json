@@ -99,8 +99,6 @@
   }
  },
  "reads": "the channel is the big knob's pointer against twelve detents (the red ring is the calling channel); red lamp = transmitting, green = a station on the air; the mic on or off its hook",
- "period": "a crystal-set 12-channel VHF of the late 1970s and 80s, still bolted into workboats in the 90s",
- "source_note": "there is no radio model in Core; the piece is drawn for when one is chartered (helms-pass §2.2: P3)",
  "class": "housing",
  "bare_of": "helm_piece.vhf"
 }

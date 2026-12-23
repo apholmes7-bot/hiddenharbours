@@ -202,7 +202,6 @@
  },
  "replaces": "the band's sounder housing (the word SOUNDER, digits and M/FT) and, as a period piece, the raised digital LCD card's job on the band",
  "reads": "depth: how far down the screen the bottom echo sits, against the left-edge ticks, with the lit range lamp (1, 2 or 3 bars) and the range knob's pointer giving the scale. Bottom type, by shape first: ROCK is a ragged, stepped top with boulders, a thick red-brown echo and a strong second echo at twice the depth; SAND is a flat line with small even ripples, a thin orange and yellow echo with no red and a faint second echo; MUD is smooth, has no red at all, a long soft blue tail and two layer lines beneath it, and no second echo",
- "period": "an eight-colour CRT video sounder of the mid 1980s",
  "class": "housing",
  "bare_of": "helm_piece.sounder"
 }

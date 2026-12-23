@@ -1,7 +1,7 @@
 {
  "schema": "hh.helm-piece/1",
  "id": "helm_piece.plotter_bare",
- "name": "Chart plotter (early-1990s monochrome LCD), on a bare back",
+ "name": "Chart plotter, on a bare back",
  "size": [120, 144],
  "scale": "drawn at 1 rig px; shown at the band's whole-number scale k (1 from 720p to 1440p, 2 at 4K); never resampled by a fraction, never rotated as a raster",
  "kind": "as the shared piece, without the plate: her own dash shows round it",
@@ -136,7 +136,6 @@
  },
  "reads": "a picture screen: coast, contour, route and the own-boat dart; the range is the row of pips along the bottom (no scale numbers), the keys carry pictograms (in, out, mark, cursor). No position digits, no labels: a skipper reads where the dart sits against the coast",
  "replaces": "the band's plotter housing (the word PLOTTER); the raised chartplotter card keeps its own art",
- "period": "an early-1990s monochrome LCD plotter, amber backlight at night (the fleet's night idiom)",
  "class": "housing",
  "bare_of": "helm_piece.plotter"
 }

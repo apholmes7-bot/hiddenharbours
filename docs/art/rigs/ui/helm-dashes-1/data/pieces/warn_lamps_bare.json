@@ -89,7 +89,6 @@
  ],
  "hits": {},
  "reads": "six lenses, each a panel symbol; lit = the fault. Red for engine-stopping faults, amber for notices",
- "source_note": "only low fuel has a live source today (TryReadFuel); glow, charge, oil, temp and bilge wait on the engine/electrical/bilge models (WorkingHelm flags are logic only)",
  "class": "housing",
  "bare_of": "helm_piece.warn_lamps"
 }
