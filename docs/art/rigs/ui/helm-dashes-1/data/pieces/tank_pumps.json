@@ -1,0 +1,66 @@
+{
+ "schema": "hh.helm-piece/1",
+ "id": "helm_piece.tank_pumps",
+ "name": "the live tanks: a lamp for each pump",
+ "size": [64, 144],
+ "scale": "drawn at 1 art px; shown at the strip's whole-number scale on a desktop, three art px to two on a phone; never rotated",
+ "kind": "band piece, no plate of its own",
+ "proposal": true,
+ "class": "housing",
+ "stack": "body, then each part in the order listed, then overlay",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/pieces/tank_pumps_body.png",
+  "cell": [64, 144],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "overlay": {
+  "sheet": "sheets/pieces/tank_pumps_overlay.png",
+  "cell": [64, 144],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "lit",
+   "at": [0, 0],
+   "cell": [19, 19],
+   "drive": "one lit lens a socket",
+   "value": "the live-tank pumps",
+   "sheet": "sheets/pieces/tank_pumps_lit.png",
+   "frames": 1,
+   "columns": 1,
+   "lines_per_state": 1,
+   "rows": [
+    "both"
+   ],
+   "sockets": [
+    [7, 23],
+    [39, 23],
+    [7, 50],
+    [39, 50],
+    [7, 77],
+    [39, 77],
+    [7, 104],
+    [39, 104]
+   ]
+  }
+ ],
+ "hits": {
+  "bank": {
+   "x": 4,
+   "y": 10,
+   "w": 56,
+   "h": 124
+  }
+ }
+}
