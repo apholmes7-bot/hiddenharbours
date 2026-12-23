@@ -75,4 +75,6 @@ function hidden(R, fr, d) {
 // how far north of the foot a path may run and nobody on it be hidden for longer than SOUTH_M; 0: not even beside it
 const SOUTH_M = 0.75, SOUTH_STEP = 0.25;
 function southOf(R, fr) { let d = 0; for (let q = 0.75; q <= 6; q += SOUTH_STEP) { if (hidden(R, fr, q) > SOUTH_M) break; d = q; } return d; }
-module.exports = { snowLine, hidden, southOf, PERSON, SOUTH_M, isC, isW, box, shared, bareTrunk, lean, foot, masses, bands, leafSize, open };
+// the tree's pixels that pass `on`, in pieces (a corner joins)
+function pieces(fr, on) { const W = fr.w, N = W * fr.h, seen = new Uint8Array(N), out = []; for (let i = 0; i < N; i++) { if (seen[i] || fr.part[i] < 0 || !on(i)) continue; const p = [i]; seen[i] = 1; for (let n = 0; n < p.length; n++) { const j = p[n], x = j % W; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const k = j + dy * W + dx; if (x + dx < 0 || x + dx >= W || k < 0 || k >= N || seen[k] || fr.part[k] < 0 || !on(k)) continue; seen[k] = 1; p.push(k); } } out.push(p.length); } return out; }
+module.exports = { snowLine, pieces, hidden, southOf, PERSON, SOUTH_M, isC, isW, box, shared, bareTrunk, lean, foot, masses, bands, leafSize, open };

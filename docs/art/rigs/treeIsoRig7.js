@@ -1560,7 +1560,7 @@
   //   the shelf is one flat shape; it is at least 2 x 2 everywhere (what cannot hold a 2 x 2 waits for the next step).
   //   WOOD: only short caps on the upper edge (the top two rows of the wood's outline, three on a limb SNOW_DEEP_PX thick) of a limb at least SNOW_LIMB_PX thick
   //   that leans well out of the upright (3 px of it in a row), broken by a noise into pieces, and the top of a FORK (the
-  //   wood between two limbs where they part, a small wedge): small flat shapes. Twigs never take snow: they stay bark.
+  //   wood between two limbs where they part, a small wedge): small flat shapes. A conifer's and a dead tree's twigs never take snow.
   //   THE MAIN LIMBS, a bare tree's SNOW_MAIN thickest limbs (chains of level 1 and up, by their thickest radius), hold
   //   more: a cap from 2 px thick, on an edge facing up by SNOW_MAIN_UP or more, broken in SNOW_MAIN_GAP of its 6 px
   //   pieces, one cover step sooner, and as deep ACROSS the limb as a flat limb's cap is down: SNOW_MAIN_DEEP of the
@@ -1572,10 +1572,18 @@
   //   ACROSS the limb, so a steep limb's line is as wide as a level one's), broken by short gaps, more of them the steeper
   //   it stands, none on a limb steeper than SNOW_LINE_STEEP. The thick limbs whiten first. Never over half the limb but on
   //   one 3 px thick, always with dark wood under it, and the forks hold a heap, FORK_HEAP px wide at the top.
+  //   SNOW ON THE TWIGS, on the same trees: a twig two pixels deep or more is white along its top (two rows where it is three
+  //   deep), but for a twig steeper than TWIG_STEEP and for a scrap of white under TWIG_LEAST px. A twig one pixel deep stays
+  //   wood. The twigs whiten after the limbs, a bunch of TWIG_BUNCH px at a time, half at the second step, half at the third.
+  //   THE WOOD STAYS WHOLE at every step: snow never cuts a dark twig off its tree, for on snowy ground it would hang loose.
   const UPV = toView([0, 0, 1]);
   const SNOW_LINE_PX = 1.9, SNOW_LINE_STEEP = 0.30, SNOW_LINE_CELL = 9, FORK_HEAP = 9;   // STEEP: the share of level in the limb's run on the screen
+  const TWIG_STEEP = 0.2, TWIG_CLEAR = 1, TWIG_LEAST = 6, TWIG_BUNCH = 12;
   const SHELF_PX = [2, 3, 5], SNOW_STEPS = [64, 128, 200], SNOW_LIMB_PX = 3, SNOW_DEEP_PX = 6, FORK_REACH = 4;   // a limb SNOW_DEEP_PX thick takes a cap three rows deep
   const SNOW_MAIN = 9, SNOW_MAIN_UP = 0.2, SNOW_MAIN_GAP = 0.3, SNOW_MAIN_DEEP = 0.4, FORK_WEDGE = 7;
+  // the eight pixels round i, and the tree's pixels that pass `on` in pieces (a corner joins)
+  const around = (fr, i, f) => { const W = fr.w, x = i % W, N = W * fr.h; for (let dy = -W; dy <= W; dy += W) for (let dx = -1; dx <= 1; dx++) { const k = i + dy + dx; if ((dx || dy) && x + dx >= 0 && x + dx < W && k >= 0 && k < N) f(k); } };
+  const piecesOf = (fr, on) => { const N = fr.w * fr.h, seen = new Uint8Array(N), out = []; for (let i = 0; i < N; i++) { if (seen[i] || fr.part[i] < 0 || !on(i)) continue; const p = [i]; seen[i] = 1; for (let n = 0; n < p.length; n++) around(fr, p[n], k => { if (!seen[k] && fr.part[k] >= 0 && on(k)) { seen[k] = 1; p.push(k); } }); out.push(p); } return out; };
   function finish(fr) {
     const W = fr.w, Hh = fr.h, N = W * Hh, part = fr.part, parts = fr.parts;
     let zmin = 1e9, zmax = -1e9; for (let i = 0; i < N; i++) if (part[i] >= 0) { if (fr.depth[i] < zmin) zmin = fr.depth[i]; if (fr.depth[i] > zmax) zmax = fr.depth[i]; }
@@ -1633,6 +1641,21 @@
       const D = t >= 6.5 ? 3 : t >= 3.6 ? 2 : 1, rows = Math.max(1, Math.min(Math.round(D / hz), (h + 1) >> 1, h - 1)), first = t >= 5 ? 0 : 1;
       for (let d = 0; d < rows; d++) { const j = e + d * W; if (fr.mat[j] === MAT.TWIG) break; snow[j] = Math.min(snow[j], SNOW_STEPS[Math.min(2, first + (d >= rows / 2 && d ? 1 : 0))]); }
     }
+    if (drops) for (let x = 0; x < W; x++) for (let y = 0; y < Hh; y++) {   // SNOW ON THE TWIGS
+      const e = y * W + x, a = e - W; if (!isW(e) || fr.mat[e] !== MAT.TWIG || (a >= 0 && part[a] >= 0 && !(isW(a) && fr.depth[a] < fr.depth[e] - TWIG_CLEAR))) continue;
+      let h = 1; while (h < 5 && y + h < Hh && isW(e + h * W) && fr.mat[e + h * W] === MAT.TWIG) h++;
+      if (h < 2) continue;   // one pixel of wood stays wood: on snowy ground it would be gone
+      const L = parts[part[e]].limb, ax = L.b[0] - L.a[0], ay = -(L.b[2] - L.a[2]) * CE + (L.b[1] - L.a[1]) * SE, hz = Math.abs(ax) / (Math.hypot(ax, ay) || 1);
+      if (hz < TWIG_STEEP) continue;
+      for (let d = 0; d < Math.min(2, h - 1); d++) snow[e + d * W] = Math.min(snow[e + d * W], SNOW_STEPS[lh(Math.floor(x / TWIG_BUNCH), Math.floor(y / TWIG_BUNCH), 19) < 0.5 ? 1 : 2]);
+    }
+    if (drops) {   // THE WOOD STAYS WHOLE: every dark piece the snow cut off is led back to the tree along the way that costs the least snow
+      const all = piecesOf(fr, i => !isW(i) || snow[i] === 255).sort((a, b) => b.length - a.length), dist = new Int32Array(N).fill(1e9), from = new Int32Array(N).fill(-1), Q = [all[0].slice()];
+      const own = new Uint8Array(N); for (const p of all) for (const i of p) own[i] = 1; for (const i of all[0]) dist[i] = 0;
+      if (all.length > 1) for (let c = 0; c < Q.length; c++) for (let q = 0; Q[c] && q < Q[c].length; q++) { const i = Q[c][q]; if (dist[i] === c) around(fr, i, k => { if (part[k] < 0) return; const d = c + (own[k] ? 0 : fr.mat[k] === MAT.TWIG ? 1 : 4); if (d < dist[k]) { dist[k] = d; from[k] = i; (Q[d] = Q[d] || []).push(k); } }); }
+      for (const p of all.slice(1)) for (let k = p.reduce((a, b) => dist[b] < dist[a] ? b : a); k >= 0; k = from[k]) if (isW(k)) snow[k] = 255;
+      for (const p of piecesOf(fr, i => isW(i) && snow[i] < 255)) if (p.length < TWIG_LEAST && p.every(k => fr.mat[k] === MAT.TWIG)) for (const k of p) snow[k] = 255;   // no crumbs of white either
+    }
     // no dots, at every step (snow lit facing up takes its leaf's self-shadow, so one leaf's snow is one tone): a snowed
     // foliage pixel needs a snowed 4-neighbour of its own leaf (or of its own mass's dark), a snowed wood pixel any
     // snowed 4-neighbour; and what a shelf leaves of a leaf is never one pixel: a bare foliage pixel beside the snow
@@ -1651,6 +1674,7 @@
         if (!ok) { snow[i] = nx; ch++; } }
       if (!ch) break;
     }
+    if (drops) for (const q of SNOW_STEPS.slice(0, 2)) for (const p of piecesOf(fr, i => !isW(i) || snow[i] > q).sort((a, b) => b.length - a.length).slice(1)) if (p.every(k => isW(k))) for (const k of p) snow[k] = Math.min(snow[k], q);   // under a lighter snow: a scrap between two caps turns with them
     fr.snow = snow;
   }
 
