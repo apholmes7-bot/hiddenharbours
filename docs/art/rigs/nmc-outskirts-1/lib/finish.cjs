@@ -105,13 +105,17 @@ function snowOn(L, reg, o = {}) { const R = rng('snow' + (o.key || reg.x0)), s =
 function eaveSnow(L, x, y, w, o = {}) { const R = rng('eave' + x + y), s = L.snow, e = wander(w, 1, 4, 5, R); for (let i = 0; i < w; i++) for (let j = -2; j < e[i]; j++) s.set(x + i, y + j, c('snow', j === e[i] - 1 ? 2 : 4)); for (let i = R.i(6, 30); i < w - 6; i += R.ok(0.5) ? R.i(5, 9) : R.i(24, 70)) { const h = R.i(4, o.ice || 10); s.rect(x + i, y + e[i], 2, h, c('snow', 3)); s.rect(x + i, y + e[i], 1, h, c('snow', 5)); } }
 function sill(L, x, y, w) { const R = rng('sill' + x), e = wander(w, 2, 4, 4, R); for (let i = 0; i < w; i++) for (let j = 0; j < e[i]; j++) L.snow.set(x + i, y - 1 - j + 1, c('snow', j ? 4 : 3)); }
 
+/* snow lying on a slab or a step: no ruled side. in: the side (l, r or both) that was cleared, broken deepest */
+function lying(L, x, y, w, h, cleared) { x = Math.round(x); w = Math.round(w); const R = rng('ly' + x + ',' + y), s = L.snow, deep = Math.min(15, Math.max(3, Math.round(w * 0.34))), out = Math.min(4, Math.max(1, Math.floor(w * 0.16))), side = (k) => wander(h, 0, cleared.includes(k) ? deep : out, 3, R), a = side('l'), b = side('r'), t = wander(w, 0, Math.min(4, Math.max(2, h * 0.14)), 4, R), f = wander(w, 0, Math.min(6, Math.max(2, h * 0.2)), 4, R);
+  const on = (i, j) => i >= 0 && j >= 0 && i < w && j < h && i >= a[j] && i < w - b[j] && j >= t[i] && j < h - f[i]; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (on(i, j)) s.set(x + i, y + j, c('snow', !on(i, j + 1) || !on(i, j + 2) ? 2 : (cleared.includes('r') && !on(i + 2, j)) || (cleared.includes('l') && !on(i - 2, j)) ? 3 : 4)); }
+
 /* a gooseneck over a board: arm, shade, and the lamp's point for the sidecar */
 function gooseneck(L, x, y, out = 11, ramp = 'ink') { const d = L.day; d.rect(x, y - 5, 2, 7, c(ramp, 3)); d.rect(x, y - 6, 2, 1, c(ramp, 4)); d.rect(x - 3, y + 2, 8, 2, c(ramp, 3)); d.rect(x - 5, y + 4, 12, 3, c(ramp, 2)); d.rect(x - 5, y + 4, 4, 1, c(ramp, 4)); d.rect(x - 3, y + 7, 8, 1, c('cream', 4)); L.snow.rect(x - 4, y + 2, 9, 2, c('snow', 4)); L.keepLamp = (L.keepLamp || 0) + 1; return [x + 1, y + 8]; }
 
 /* the wet square round a roof drain: the sheet it sits in, in two square steps */
 function sump(L, x, y, w, h, ramp) { L.flush(() => { L.day.shadeRect(x - w / 2, y - h / 2, w, h, -1); L.day.rect(x - 8, y - 4, 16, 8, c(ramp, 1)); L.day.rect(x - 5, y - 2, 10, 4, c('ink', 3)); }); }
 
-module.exports = { sump, track, streaks,
+module.exports = { lying, sump, track, streaks,
   outline, within, seam, ribbed, membrane, shingle, stain, patch, rustRun, curb, cap, fanUnit, stack, ridgeVent, skylight, hatch, pipe, boards, blocks, sheet, gutter, downpipe, snowOn, eaveSnow, sill, gooseneck };
 
 /* a slope that runs to the side, seen from the gable end. The finish is laid flat on a sheet of its own (its long way along the

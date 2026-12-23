@@ -20,6 +20,7 @@ node docs/art/rigs/nmc-outskirts-1/sheets.cjs [name ...]    the review sheets, i
 | `lib/trim.cjs`, `lib/props.cjs` | Doors, boards, bollards, spruce; the single things the groups are made of. |
 | `buildings/*.cjs` | One file a building. Each paints day, snow, night, lit sign and December into one set of layers. |
 | `groups.cjs`, `ground.cjs` | The clutter groups; the flat ground pieces. |
+| `campers.cjs` | New roofs for the camp's eight painted trailers, laid over their own pictures. |
 | `plans.cjs` | Where everything goes, in plan metres. |
 | `lib/scene.cjs`, `sheets.cjs` | The review scenes. Grass, road, dusk and lamp pools in them are stand-ins. |
 | `today/` | Today's pictures, frozen on 23 December, so "before" can still be measured after they are replaced. |

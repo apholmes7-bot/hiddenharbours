@@ -27,17 +27,17 @@
     "snow": {
      "file": "buildings/boatGear_snow.png",
      "w": 404,
-     "h": 366,
+     "h": 365,
      "pivotPx": [
       202,
       266
      ],
      "pivotUnity": [
       0.5,
-      0.273
+      0.271
      ],
-     "bytes": 591456,
-     "rgbaSha256": "e5aa512a65fe414b3e5a570849cfa27ea2c82ed4b669c172bb967976982b3da1"
+     "bytes": 589840,
+     "rgbaSha256": "41a444deb920020dee2710738957d4700e28c3122408cf0b2b0752058511a4c9"
     },
     "night": {
      "file": "buildings/boatGear_night.png",
@@ -330,7 +330,7 @@
       0.292
      ],
      "bytes": 973044,
-     "rgbaSha256": "37b212038c0bfbe3307a3baa7593353d3499da771a407251f69713f005bd1d13"
+     "rgbaSha256": "2e0a36064c11cc666a803e998a667104bd5ecc00d7b9b843307264090121d106"
     },
     "night": {
      "file": "buildings/communityHall_night.png",
@@ -943,17 +943,17 @@
     "snow": {
      "file": "buildings/fishPlant_snow.png",
      "w": 1643,
-     "h": 776,
+     "h": 775,
      "pivotPx": [
       781,
       469
      ],
      "pivotUnity": [
       0.475,
-      0.396
+      0.395
      ],
-     "bytes": 5099872,
-     "rgbaSha256": "9c99eeb908f0e68bb7f7bd962f67f52cb3572d6146d55194189bbf9562260972"
+     "bytes": 5093300,
+     "rgbaSha256": "131fbdcbcc2bd4bd81315db5c5a6ef2a21e001f33c2278009d1a67ae430e16ef"
     },
     "night": {
      "file": "buildings/fishPlant_night.png",
@@ -1223,17 +1223,17 @@
     "snow": {
      "file": "buildings/fishingGear_snow.png",
      "w": 602,
-     "h": 546,
+     "h": 545,
      "pivotPx": [
       301,
       370
      ],
      "pivotUnity": [
       0.5,
-      0.322
+      0.321
      ],
-     "bytes": 1314768,
-     "rgbaSha256": "bb9c25470e1625d9aefb6a62aade5edc2738f0a4cdb3fad1629e8f95c89c816f"
+     "bytes": 1312360,
+     "rgbaSha256": "db8b5afe7a0a2d975c65c546e70f84b88d46c19312adbf3866affe595e2ac811"
     },
     "night": {
      "file": "buildings/fishingGear_night.png",
@@ -1421,17 +1421,17 @@
     "snow": {
      "file": "buildings/gymHall_snow.png",
      "w": 538,
-     "h": 392,
+     "h": 391,
      "pivotPx": [
       269,
       241
      ],
      "pivotUnity": [
       0.5,
-      0.385
+      0.384
      ],
-     "bytes": 843584,
-     "rgbaSha256": "fd1e3916aca781b8bbd81eb112bcc7f3a41470519b697208f93b9e85dcb16015"
+     "bytes": 841432,
+     "rgbaSha256": "2ef00c24155550ea8c92e086c6f72a1043f508ee7f647f82f0b3fcbeb0e761de"
     },
     "night": {
      "file": "buildings/gymHall_night.png",
@@ -1566,7 +1566,7 @@
       0.407
      ],
      "bytes": 1329336,
-     "rgbaSha256": "a9f9fc8feefdf66e4d14c98770f9425e41456fceaa3b0cbd9ec94e207e7b60a8"
+     "rgbaSha256": "ce8ea1df46e9a1cf60b878a3c29efa8287653cfe334c317bc451a294ded63b89"
     },
     "night": {
      "file": "buildings/industrialShed_night.png",
@@ -1715,17 +1715,17 @@
     "snow": {
      "file": "buildings/vehicleDealer_snow.png",
      "w": 552,
-     "h": 373,
+     "h": 370,
      "pivotPx": [
       276,
       228
      ],
      "pivotUnity": [
       0.5,
-      0.389
+      0.384
      ],
-     "bytes": 823584,
-     "rgbaSha256": "40765979598f69442810c8edc29bf2c4fb9415e48dfa45fd331e191fdb45fe60"
+     "bytes": 816960,
+     "rgbaSha256": "4ce5d135ff4724bc8c0cbb178d24d2a0d0365e8c6d3996ae3d55cb54da576cc1"
     },
     "night": {
      "file": "buildings/vehicleDealer_night.png",
@@ -3792,7 +3792,7 @@
     0.5
    ],
    "bytes": 18432,
-   "rgbaSha256": "1b1c09ca7fea745bb8837687bf3fa62357f5a0cf3a903cb881bb584d80d7a23d"
+   "rgbaSha256": "0f177663c810392b4a74c3c4f16b11a8aece8df6b726ed0128a8f579ea2409b4"
   },
   "asphaltEdgeS": {
    "name": "asphalt breaking up to the south",
@@ -3814,7 +3814,7 @@
     0.5
    ],
    "bytes": 18432,
-   "rgbaSha256": "0956e49599cea305691c0b9cbefbdc4fb7886bafd3d8405d8a2e7ba6ffcb55cd"
+   "rgbaSha256": "b5104b4ced8c7c50328f0d701b9438f1c513e1ab2e05f8affadd17980c1ef507"
   },
   "asphaltEdgeW": {
    "name": "asphalt breaking up to the west",
@@ -3836,7 +3836,7 @@
     0.5
    ],
    "bytes": 14976,
-   "rgbaSha256": "fcf9bef95e8950e9c45ca0f6666b0b6dd8fb98487fed31bc7ce344eb369e0c13"
+   "rgbaSha256": "e167860355f24e4eef351ea76501de8b6f9186bcdd0877c3a41d02c2b5fae8d6"
   },
   "asphaltEdgeE": {
    "name": "asphalt breaking up to the east",
@@ -3858,7 +3858,7 @@
     0.5
    ],
    "bytes": 14976,
-   "rgbaSha256": "9020ffef12c19a6930769ab0ae1cbede47ca3b8a1cafb99492b145fd25e7696b"
+   "rgbaSha256": "bde2e8ee41db1314857fa4c3cd7747d9ac5cd807b409193a3b60c440a67ea6ba"
   },
   "gravelEdgeN": {
    "name": "gravel breaking up to the north",
@@ -3880,7 +3880,7 @@
     0.5
    ],
    "bytes": 18432,
-   "rgbaSha256": "39935972fd8bdd24ff09ae2893e4f3ed49ed9cac84356a22c79bd0d8e9419b8f"
+   "rgbaSha256": "d9f11b137929127a0c60384bde46b06b2303ca54cbd153f708b9e65c477960bd"
   },
   "gravelEdgeS": {
    "name": "gravel breaking up to the south",
@@ -3902,7 +3902,7 @@
     0.5
    ],
    "bytes": 18432,
-   "rgbaSha256": "2e7082f1949c8444d11d795d5c06d232823b6974e75972e98cb3c8551f1b1b99"
+   "rgbaSha256": "d3ddd5cee8aef66dfceaad3ac01359ddf60fa9582ab1910f32ad568c537854f6"
   },
   "gravelEdgeW": {
    "name": "gravel breaking up to the west",
@@ -3924,7 +3924,7 @@
     0.5
    ],
    "bytes": 14976,
-   "rgbaSha256": "8c5a43a5586db054641ea5b3b9f7412da4e13629e65d9ad2aa2627594e4f67be"
+   "rgbaSha256": "80b95048662e50d7eb908936e448351f4f4fcbde6a0cff7e4124fa86413d3586"
   },
   "gravelEdgeE": {
    "name": "gravel breaking up to the east",
@@ -3946,7 +3946,7 @@
     0.5
    ],
    "bytes": 14976,
-   "rgbaSha256": "372dd28b3948888b10693a854fae67483a20b55fad081e6c374e2f4ff553a7e9"
+   "rgbaSha256": "1f61de01d9054e746baee185153d96fa669fecaf4c7e9b6190f6ab5804853e1a"
   },
   "gravelApron": {
    "name": "gravel that thins out into the grass",
@@ -4500,7 +4500,7 @@
     0.1
    ],
    "bytes": 30720,
-   "rgbaSha256": "7443dc6267f63db9442272964e6902e09fd444d2b18f1b7999362dae43fc9901"
+   "rgbaSha256": "7cbb3641398a7e7e5f56649b94dbecf36b8468df01770b54569a713fdf6c39ca"
   },
   "ploughHeapS": {
    "name": "ploughed heap, 2.5 m",
@@ -4526,7 +4526,7 @@
     0.143
    ],
    "bytes": 8960,
-   "rgbaSha256": "67722eab561b555edf40c35bb73151308e6dedd260fbd3d043efb9d53416c560"
+   "rgbaSha256": "2476073c11a105d2c30fcb3f52ae50d514ac83f1b034e01947b36600f4404d58"
   },
   "shovelledPath": {
    "name": "a shovelled way running north: banks each side, the path itself clear",
@@ -4592,7 +4592,7 @@
     0.5
    ],
    "bytes": 43008,
-   "rgbaSha256": "6a0cd7df72cf85e8238944cecaf0fa7476cd1e060f72fde21b0a51a9ed7ae1b1"
+   "rgbaSha256": "84b3f4bbc50d93390cd9832f769acc2b628ec851eefc7b2c454da0b7ef4277cf"
   },
   "snowEdgeS": {
    "name": "ploughed snow, thinning to the south",
@@ -4614,7 +4614,7 @@
     0.5
    ],
    "bytes": 43008,
-   "rgbaSha256": "bb3b64f0d5d1de03afe1e3468e58bfc43bde713c5e70421a55396c9d1e3ec9b2"
+   "rgbaSha256": "7afc3e1573a1a3d1e2891d95734446841073f3b0abdca15b40577aac83037458"
   },
   "snowEdgeW": {
    "name": "ploughed snow, thinning to the west",
@@ -4636,7 +4636,7 @@
     0.5
    ],
    "bytes": 32256,
-   "rgbaSha256": "5788668769925821591c0e46a922a2080489b7c66ebde666817395e044e6dddb"
+   "rgbaSha256": "a38f8fa66845f6833a5b9fac7017bf62c9e766a8fa9c4d8c726c3641c7473a53"
   },
   "snowEdgeE": {
    "name": "ploughed snow, thinning to the east",
@@ -4658,7 +4658,7 @@
     0.5
    ],
    "bytes": 32256,
-   "rgbaSha256": "b2d9a3f39c9e2fa28476ab3599b4e9b818143ca77393d55312a3164b7ff73ffb"
+   "rgbaSha256": "4202d741921aa6329f9a9555be2672b59c227838c240771837d077a9a4d7903d"
   },
   "snowPatchA": {
    "name": "snow the plough went round, 5 m",
@@ -7105,11 +7105,149 @@
    }
   }
  },
+ "camperRoofs": {
+  "a5": {
+   "liesOver": "NmcCamp_boxCamper_d4_fbfac3b9",
+   "row": "camper.nmc_camp_a5",
+   "file": "campers/roof_a5.png",
+   "w": 262,
+   "h": 51,
+   "pivotPx": [
+    131,
+    99
+   ],
+   "pivotUnity": [
+    0.5,
+    -0.941
+   ],
+   "bytes": 53448,
+   "rgbaSha256": "4d1a7734f30881f5a6d17bc2369676393376fc74ed806b1281e554628f511989"
+  },
+  "a7": {
+   "liesOver": "NmcCamp_fifthWheel_d4_3ac31768",
+   "row": "camper.nmc_camp_a7",
+   "file": "campers/roof_a7.png",
+   "w": 317,
+   "h": 54,
+   "pivotPx": [
+    167,
+    108
+   ],
+   "pivotUnity": [
+    0.527,
+    -1
+   ],
+   "bytes": 68472,
+   "rgbaSha256": "15a7c8ec51eb2cef4d20202c8be4e8d7f579bcea8560b216bc0719a568d73979"
+  },
+  "a8": {
+   "liesOver": "NmcCamp_boxCamper_d4_b8500090",
+   "row": "camper.nmc_camp_a8",
+   "file": "campers/roof_a8.png",
+   "w": 198,
+   "h": 51,
+   "pivotPx": [
+    99,
+    99
+   ],
+   "pivotUnity": [
+    0.5,
+    -0.941
+   ],
+   "bytes": 40392,
+   "rgbaSha256": "90bee0a566e69e9c91da9b9595114ffc9319f85e4ee9116a1fed8de49fc299be"
+  },
+  "a11": {
+   "liesOver": "NmcCamp_boxCamper_d4_0d38b101",
+   "row": "camper.nmc_camp_a11",
+   "file": "campers/roof_a11.png",
+   "w": 302,
+   "h": 51,
+   "pivotPx": [
+    151,
+    99
+   ],
+   "pivotUnity": [
+    0.5,
+    -0.941
+   ],
+   "bytes": 61608,
+   "rgbaSha256": "673e4b79532767af3ebf87629aee03109a6b982f4eee2c6c85d60a80ad7e914e"
+  },
+  "a20": {
+   "liesOver": "NmcCamp_boxCamper_d0_9d1949f0",
+   "row": "camper.nmc_camp_a20",
+   "file": "campers/roof_a20.png",
+   "w": 198,
+   "h": 51,
+   "pivotPx": [
+    99,
+    99
+   ],
+   "pivotUnity": [
+    0.5,
+    -0.941
+   ],
+   "bytes": 40392,
+   "rgbaSha256": "0d048f27cb2613afcc70db90da79f0dbe5dd26a30475891f25f73fe730172c27"
+  },
+  "a21": {
+   "liesOver": "NmcCamp_fifthWheel_d0_dcf43fc1",
+   "row": "camper.nmc_camp_a21",
+   "file": "campers/roof_a21.png",
+   "w": 317,
+   "h": 54,
+   "pivotPx": [
+    150,
+    108
+   ],
+   "pivotUnity": [
+    0.473,
+    -1
+   ],
+   "bytes": 68472,
+   "rgbaSha256": "cbaa8ae15f8af1136a184147501bf13025714e2d3b5f10c9f1113e61e066e3a8"
+  },
+  "a22": {
+   "liesOver": "NmcCamp_boxCamper_d0_1e444e7d",
+   "row": "camper.nmc_camp_a22",
+   "file": "campers/roof_a22.png",
+   "w": 262,
+   "h": 51,
+   "pivotPx": [
+    131,
+    99
+   ],
+   "pivotUnity": [
+    0.5,
+    -0.941
+   ],
+   "bytes": 53448,
+   "rgbaSha256": "802019c8d9171bc648fd01d621217f66b37461a490ef5b06f22ce1f08afb1e67"
+  },
+  "a25": {
+   "liesOver": "NmcCamp_boxCamper_d0_936b638e",
+   "row": "camper.nmc_camp_a25",
+   "file": "campers/roof_a25.png",
+   "w": 223,
+   "h": 51,
+   "pivotPx": [
+    111,
+    99
+   ],
+   "pivotUnity": [
+    0.498,
+    -0.941
+   ],
+   "bytes": 45492,
+   "rgbaSha256": "468c5f7b7db29610cb66b4bdff93a79d431710e77392ab0576ce57b9468ed53a"
+  }
+ },
  "memory": {
   "buildings": {
    "boatGear": {
     "day": 683928,
-    "overlays": 763676,
+    "overlays": 762060,
     "replacesDay": 683928
    },
    "campPool": {
@@ -7144,17 +7282,17 @@
    },
    "fishPlant": {
     "day": 5210256,
-    "overlays": 8215120,
+    "overlays": 8208548,
     "replacesDay": 5210256
    },
    "fishingGear": {
     "day": 1356640,
-    "overlays": 2095224,
+    "overlays": 2092816,
     "replacesDay": 1356640
    },
    "gymHall": {
     "day": 891620,
-    "overlays": 1138308,
+    "overlays": 1136156,
     "replacesDay": 891620
    },
    "industrialShed": {
@@ -7164,12 +7302,13 @@
    },
    "vehicleDealer": {
     "day": 869804,
-    "overlays": 990304,
+    "overlays": 983680,
     "replacesDay": 869804
    }
   },
-  "addedBytes": 24458852,
+  "addedBytes": 24871204,
   "groupsBytes": 1259872,
-  "groundBytes": 2096808
+  "groundBytes": 2096808,
+  "camperRoofsBytes": 431724
  }
 }

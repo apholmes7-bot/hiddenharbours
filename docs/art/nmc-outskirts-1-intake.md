@@ -2,21 +2,21 @@
 
 For whoever puts it into the game. Source and bake: `docs/art/rigs/nmc-outskirts-1/`. Sizes, pivots, hashes, lamps, strings, signs and
 the full placing plans, ground rows included, are in `bake/outskirts.json`; this page says what to do with them.
-**None of this has been run in the game.** It was made and checked with Node alone.
+**Status: ready for the game side** (passed by the director's side on 23 December). **None of this has been run in the game.** It was made and checked with Node alone.
 
 ## Where the brief and the repository differ
 
 1. **The station has paving.** The road network data (`NineMileCreekRoadNetwork.json`, section `forecourt`) already lays asphalt, the pump pad, a kerbed
    walk and eight painted stalls there. The pictures the pass was asked from show grass, so either they are older than that data or it is not
-   being drawn. Find out first. The new surfaces stand on the same lines. **Do not lay both**: where the network's paving shows, leave out
-   the pieces named in the plan's `skipWherePaved` and keep the kerbs, drains, oil, tyre wear, puddles and snow.
+   being drawn. **Decided: the network's paving stays.** Leave out the pieces named in the plan's `skipWherePaved` and lay the rest: kerbs, drains,
+   oil, tyre wear, puddles and snow. The review scenes show the station with this pass's own surfaces, which stand on the same lines.
 2. **The game spaces things 32 px to a metre north as well as east**; only the inside of a picture is squashed. A concrete bay of
    128 x 72 px therefore covers 4 x 2.25 m of the map. The plans are written that way.
 3. **The plant's east gable board and dock doors are edge on to this camera**, so no picture can show them. What stands out is the dock roof and the
    ice chute, and those are redrawn. The dock itself is told by its concrete, its tubs and its pallets.
 4. **The hall's front door is in its west wall**, also edge on, under a hood a metre deep. The chairs cannot stand under it and be seen, so
    they lean on the south wall. The hall has a walk from its gate to its door now.
-5. **The trailers at the camp already carry their own awnings**, so none was drawn over them. The old couple at a8 already have a string of lights in the record.
+5. **The trailers at the camp already carry their own awnings**, so none was drawn over them; they got new roofs instead (below). The old couple at a8 already have a string of lights in the record.
 6. The finish module that might have been borrowed (`cmb-finish`, branch `art/cumberland-2`) is not in the repository yet. This pass has its own, `lib/finish.cjs`.
 
 ## Swapping a building
@@ -29,6 +29,12 @@ the full placing plans, ground rows included, are in `bake/outskirts.json`; this
   inside), so take their four lights away. Its door light stays.
 - The walk-in cutaway pictures are not touched. Colliders stay as they are.
 - Import as the ones they replace: 32 px a unit, point filter, no compression, no mipmaps.
+
+## The trailers' roofs
+
+`camperRoofs` in the JSON: eight cut pictures, `campers/roof_a5` and so on, one for each painted trailer of Loop A. Lay each over the trailer's own day picture
+(`liesOver`), at the same position, by its own pivot. Everything below the eave is today's, so the glow pictures still fit. The three aluminium trailers and the two fold-down ones are not touched.
+None has a snow overlay.
 
 ## What lies over what, and when
 
@@ -235,7 +241,7 @@ Add to these the ones today's buildings already have (`lampsUnchanged`).
 | industrialShed | 1.32 MB, in place of the same | 1.94 MB |
 | vehicleDealer | 0.83 MB, in place of the same | 0.94 MB |
 
-Groups 1.2 MB, ground 2.0 MB. **Added in all: 23.3 MB** of the 45 MB asked for, at 4 bytes a pixel.
+Groups 1.2 MB, ground 2.0 MB, trailer roofs 0.4 MB. **Added in all: 23.7 MB** of the 45 MB asked for, at 4 bytes a pixel.
 
 ## What still reads wrong
 
@@ -247,6 +253,7 @@ Groups 1.2 MB, ground 2.0 MB. **Added in all: 23.3 MB** of the 45 MB asked for, 
 - The pool at night is dark. The record has a lamp in the water; the game's light has to do that work.
 - The ground sheets have few enough variants that a yard wider than about 40 m, such as the plant's, will show the same soft stain twice.
 - The small lit box at the plant reads PACKERS where it read NORTH SHORE PACKERS: two-pixel letters do not fit the box twice. The full name is on the board right above.
+- The trailers' walls and awnings still have today's frayed marks; only their roofs are new.
 - The station's semi lane, bench, bin, picnic tables and lamp posts are still today's, and look older than what stands beside them.
 - Where concrete meets asphalt the edge is ruled straight. True of a new forecourt, a little neat for an old one.
 

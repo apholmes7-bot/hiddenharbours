@@ -6,7 +6,7 @@ module.exports = { name: 'NmcOutskirts_communityHall', today: 'NmcCommunityHall_
   // ---- the hood over the front door, its steps and the ramp
   d.rect(37, 400, 5, 34, c('wood', 4)); d.rect(37, 434, 5, 8, c('navy', 2)); d.rect(23, 338, 19, 47, c('conc', 5)); d.rect(23, 338, 19, 2, c('conc', 6)); d.rect(23, 385, 19, 11, c('conc', 2)); for (const [x, y, h] of [[13, 346, 46], [4, 351, 41]]) { d.rect(x, y, 10, h, c('conc', x < 9 ? 4 : 5)); d.rect(x, y, 10, 1, c('conc', 6)); d.rect(x, y + h, 10, 4, c('conc', 2)); d.rect(x + 9, y, 1, h, c('conc', 2)); } d.shade(K.lobe(16, 368, 11, 7, rng('stp')), -1);
   F.shingle(L, { x0: 7, y0: 273, x1: 42, y1: 334 }, { key: 'hood', ramp: 'char', step: 5, course: 8, per: 4000 }); F.snowOn(L, { x0: 7, y0: 273, x1: 42, y1: 334 }, { key: 'hood', flat: true, edge: 4 }); d.rect(6, 334, 36, 5, c('green', 3)); d.rect(6, 338, 36, 1, c('green', 1)); d.rect(12, 339, 4, 50, c('white', 4)); d.rect(15, 339, 1, 50, c('white', 2)); F.eaveSnow(L, 6, 334, 34, { ice: 6 });
-  for (const [x, w] of [[4, 5], [36, 5]]) L.snow.rect(x, 352, w, 38, c('snow', 4));
+  for (const [x, w] of [[4, 5], [36, 5]]) F.lying(L, x, 352, w, 38, x < 9 ? 'r' : 'l');
   // ---- the gable wall, clapboard; then the roof comes down over its top
   F.boards(L, 55, 400, 390, 154, 'white', 3, { course: 6, under: 0, damp: 6, key: 'hallwall' }); d.each([[41, 380], [250, 380], [41, 492]], (x, y) => { d.d[y * 463 + x] = 0; }); 
   d.rect(55, 554, 390, 6, c('green', 2)); d.rect(55, 559, 390, 1, c('green', 1)); F.blocks(L, 56, 560, 388, 17, 'conc', 3, { bh: 8, bw: 28, key: 'hallfoot', damp: 5 }); d.rect(56, 560, 388, 2, c('conc', 1)); for (const x of [55, 439]) { d.rect(x, 490, 6, 70, c('green', 2)); d.rect(x + 5, 490, 1, 70, c('green', 1)); }

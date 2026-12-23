@@ -1027,5 +1027,61 @@
    -16.48,
    -58.25
   ]
+ },
+ "NmcCamp_boxCamper_d4_fbfac3b9": {
+  "w": 311,
+  "h": 131,
+  "pivotPx": [
+   135,
+   99
+  ],
+  "source": "Campground/NmcCamp_boxCamper_d4_fbfac3b9.png",
+  "row": "camper.nmc_camp_a5",
+  "at": [
+   -4.89,
+   -24.76
+  ]
+ },
+ "NmcCamp_fifthWheel_d4_3ac31768": {
+  "w": 337,
+  "h": 151,
+  "pivotPx": [
+   170,
+   112
+  ],
+  "source": "Campground/NmcCamp_fifthWheel_d4_3ac31768.png",
+  "row": "camper.nmc_camp_a7",
+  "at": [
+   0.28,
+   -47.25
+  ]
+ },
+ "NmcCamp_boxCamper_d0_9d1949f0": {
+  "w": 247,
+  "h": 145,
+  "pivotPx": [
+   144,
+   121
+  ],
+  "source": "Campground/NmcCamp_boxCamper_d0_9d1949f0.png",
+  "row": "camper.nmc_camp_a20",
+  "at": [
+   -13.93,
+   -80.54
+  ]
+ },
+ "NmcCamp_boxCamper_d0_936b638e": {
+  "w": 300,
+  "h": 145,
+  "pivotPx": [
+   184,
+   121
+  ],
+  "source": "Campground/NmcCamp_boxCamper_d0_936b638e.png",
+  "row": "camper.nmc_camp_a25",
+  "at": [
+   -16.9,
+   -24.91
+  ]
  }
 }
