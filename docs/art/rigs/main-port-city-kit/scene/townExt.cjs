@@ -16,8 +16,11 @@ function install(host) {
   const { F, box, plate, flat, stick, cyl, fbox, lamp, letters, textW, TEX, md, hsh } = ns.lib, { wallX, roofQ, rail } = SL;
   // painted clapboards and shingles: the kits' own ramps under names msBlock reads as boards
   ramps(R);
-  const shingles = (u, v) => { const row = Math.floor(v / .25), cu = u + (row % 2) * .22; if (md(v, .25) < .0625) return -1; const t = hsh(Math.floor(cu / .44), row, 19); return t < .16 ? 1 : 0; };
-  const slates = (u, v) => { const row = Math.floor(v / .25), cu = u + (row % 2) * .19; if (md(v, .25) < .0625) return -1; const t = hsh(Math.floor(cu / .375), row, 23); return t < .13 ? 1 : t > .9 ? -1 : 0; };
+  /* every wall and roof pattern repeats each 4 m (128 px), so that one swatch serves every building of its material (parts.cjs) */
+  const repeat = (f) => (u, v, ...r) => f(((u % 4) + 4) % 4, v, ...r);
+  for (const k of ['brick', 'stoneC', 'clap', 'shingle']) if (TEX[k]) TEX[k] = repeat(TEX[k]);
+  const shingles = repeat((u, v) => { const row = Math.floor(v / .25), cu = u + (row % 2) * .22; if (md(v, .25) < .0625) return -1; const t = hsh(Math.floor(cu / .44), row, 19); return t < .16 ? 1 : 0; });
+  const slates = repeat((u, v) => { const row = Math.floor(v / .25), cu = u + (row % 2) * .19; if (md(v, .25) < .0625) return -1; const t = hsh(Math.floor(cu / .375), row, 23); return t < .13 ? 1 : t > .9 ? -1 : 0; });
   const rtexOf = (t) => t === 'slate' ? slates : t === 'seam' ? TEX.seamRoof || TEX.seam : shingles;
   const P2 = (a, b, s) => a + (b - a) * s;
 

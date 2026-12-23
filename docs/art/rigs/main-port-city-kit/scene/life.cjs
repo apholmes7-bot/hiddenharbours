@@ -229,10 +229,12 @@ function decor(get, name, dir, opts, o) { o = o || {}; const A = get(), op = Obj
 const GULL = rigIn('seagullIsoRig.js', 'SeagullIso'), CORM = rigIn('cormorantIsoRig.js', 'CormorantIso');
 function bird(get, anim, frame, dir, o) { const A = get(), wet = o && o.wet; const day = binary(rgbaOf(A.render(dir, { anim, frame, waterZ: wet ? 0 : null }))); return { w: A.W, h: A.H, px: A.pivot.x, py: A.pivot.y, day, dusk: duskMap(day), glow: null, lamps: [], shadow: null, metres: [A.BODY.wingspan_m, A.BODY.length_m], rig: get === GULL ? 'seagullIsoRig.js' : 'cormorantIsoRig.js', version: 'flat tones 12-05', alt: (A.MOTION[anim] || {}).alt }; }
 
-/* ---- TREES : TreeRig6 (pass 6), lit by its own light() under each sky -------------------------------------------------------------- */
+/* ---- TREES : TreeRig6 (pass 6), lit by its own light(). Its night greens carry no tint of the sky, on purpose: in the game the
+   day and night grade is laid over the whole frame afterwards. This picture has no such last step, so at dusk the tree takes the same
+   day-to-dusk map as every other piece drawn in one light. */
 const TREE = lazy(() => loadInto(vm.createContext({ console }), ['treeIsoRig4.js', 'treeMaps4.js', 'treeIsoRig6.js']).TreeRig6);
 function tree(key, stage, variant, state) { const T = TREE(), fr = T.frame(key, { stage, variant }), pv = fr.pivot, a = (s) => binary(new Uint8ClampedArray(T.light(fr, s, { state: state || 'summer' }))); const s = T.castShadow(fr, DAY()), m = new Uint8Array(s.w * s.h); for (let i = 0; i < m.length; i++) m[i] = s.a[i] ? 1 : 0; const day = a(DAY()); let top = 0; for (let i = 0; i < day.length; i += 4) if (day[i + 3]) { top = Math.floor(i / 4 / fr.w); break; }
-  return { w: fr.w, h: fr.h, px: pv[0] != null ? pv[0] : pv.x, py: pv[1] != null ? pv[1] : pv.y, day, dusk: a(DUSK()), glow: null, lamps: [], shadow: { w: s.w, h: s.h, px: -s.x0, py: -s.y0, mask: m }, metres: [+(fr.w / 32).toFixed(1), +(fr.w / 32).toFixed(1), +(T.model(key, { stage, variant }).H / 32).toFixed(1)], rig: 'treeIsoRig6.js (tree-rig-kit-v6)', version: 'pass 6' }; }
+  return { w: fr.w, h: fr.h, px: pv[0] != null ? pv[0] : pv.x, py: pv[1] != null ? pv[1] : pv.y, day, dusk: duskMap(day), glow: null, lamps: [], shadow: { w: s.w, h: s.h, px: -s.x0, py: -s.y0, mask: m }, metres: [+(fr.w / 32).toFixed(1), +(fr.w / 32).toFixed(1), +(T.model(key, { stage, variant }).H / 32).toFixed(1)], rig: 'treeIsoRig6.js (tree-rig-kit-v6)', version: 'pass 6' }; }
 
 /* ---- PLANTING : garden plants pass 5 (docs/art/rigs/plants, 12-20); hedges and flower clumps from the tavern street kit ------------- */
 const PLANT = lazy(() => loadInto(vm.createContext({ console }), ['plants/plantIsoRig5.js']).PlantRig5);

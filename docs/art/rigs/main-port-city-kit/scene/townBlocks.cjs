@@ -16,6 +16,11 @@ module.exports = [
     bays: [{ w: 8, n: 3, s: shop('BAKER', 'barn', 'cream', { disp: 'cakes', door: 'L', aw: { t: 'stripe', m: ['barn', 'cream'], pj: 1.05, drop: .55 } }) }], chim: [[3.5, 4.9]] } },
   { name: 'lampWick', opts: { id: 'lamp', w: 6, d: 10, fl: [4.2, 3.1, 3.0], clad: 'brickO', seed: 21, top: { t: 'flat', par: 1.3, cor: 'corbel', plaque: 1, raise: .45, rw: 1.5 }, up: 'seg', open: ['on'],
     bays: [{ w: 6, n: 2, s: shop('LAMP & WICK', 'plum', 'cream', { disp: 'antiques', door: 'L' }) }], chim: [[-2.6, 8.4, { pots: 2 }], [2.6, 5]], roof: { hatch: [[.6, 6.6]], sky: [[0, 3.6, 1.5, 1]] } } },
+  /* the port's own post office and chandlery */
+  { name: 'portPost', opts: { id: 'post', w: 8.5, d: 9, fl: [4.4, 3.2], clad: 'brickO', dress: 'cap', seed: 61, top: { t: 'hip', rise: 2.4, ins: .7, roof: 'slateB', rtex: 'slate' }, up: 'seg', open: ['on'],
+    bays: [{ w: 2.6, gw: 1, n: 1 }, { w: 3.3, n: 1, s: shop('POST', 'barn', 'cream', { door: 'C', disp: 'brochures' }) }, { w: 2.6, gw: 1, n: 1 }], chim: [[-2.9, 4.6, { pots: 2 }], [2.9, 4.6, { pots: 2 }]] } },
+  { name: 'portChandlery', opts: { id: 'chand', w: 8.6, d: 9, fl: [4.2, 3.0], clad: 'clapNavy', dress: 'trimW', seed: 64, top: { t: 'side', rise: 2.8, roof: 'roofA', dorm: [{ e: 0, w: 3.0, win: 'WW', h: 1.35 }] }, up: 'cap', open: ['on'],
+    bays: [{ w: 8.6, n: 3, s: shop('CHANDLERY', 'trimW', 'navy', { disp: 'outfit', door: 'R' }) }], chim: [[-3.6, 4.5]] } },
   { name: 'netLoft', opts: { id: 'net', w: 9, d: 9.5, fl: [4.2, 3.2], clad: 'clapBarn', seed: 24, top: { t: 'sidegam', h: 2.2, rise: 1.4, bk: 1.35, roof: 'roofA', dorm: [{ e: 0, w: 4.4, win: 'WW', h: 1.45, n: .3 }] }, up: 'cap', open: ['off'],
     bays: [{ w: 9, n: 3, s: shop('NETS & TWINE', 'trimW', 'navy', { disp: 'outfit', door: 'R' }) }], chim: [[-3.8, 4.75]] } },
   { name: 'pilotFlats', opts: { id: 'pilot', w: 11, d: 10, fl: [3.6, 3.0, 3.0, 3.0], base: .3, clad: 'brick', seed: 27, top: { t: 'flat', par: 1.1, cor: 'corbel' }, up: 'seg', flatDoor: 'navy', doors: 'on',
