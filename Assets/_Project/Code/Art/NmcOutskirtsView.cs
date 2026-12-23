@@ -24,7 +24,7 @@ namespace HiddenHarbours.Art
             public Fitting[] Lamps;
             Sprite _open;
             SpriteRenderer _snow, _trim, _night, _sign, _chains, _bulbs, _roof, _water;
-            SceneLight[] _poolLights;
+            GameObject _waterLight;
 
             SpriteRenderer Layer(Sprite sprite, bool lit)
             {
@@ -53,7 +53,8 @@ namespace HiddenHarbours.Art
                 if (Closed)
                 {
                     _water = Layer(Water[0], false);
-                    _poolLights = Surface.GetComponentsInChildren<SceneLight>(true);
+                    // The first emitter on the pool row sits under the cover. The other three light the building.
+                    _waterLight = Surface.transform.Find("lamp_0").gameObject;
                 }
                 if (Lamps == null) return;
                 foreach (var f in Lamps)
@@ -93,8 +94,7 @@ namespace HiddenHarbours.Art
                     if (Surface.sprite != day)
                     {
                         Surface.sprite = day;
-                        foreach (var lamp in _poolLights)
-                            if (lamp.Color.b > lamp.Color.r) lamp.enabled = !closed;
+                        _waterLight.SetActive(!closed);
                     }
                     Show(_water, show && !closed && !night, order);
                     if (_water.enabled)

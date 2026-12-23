@@ -124,11 +124,13 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(4, ripples.Count);
             yield return Seek(PlateCalendar.SecondsAt(GameServices.Config, Season.HardWinter, 16, 12));
             Assert.AreSame(pool.Closed, pool.Surface.sprite);
+            Assert.IsFalse(pool.Surface.transform.Find("lamp_0").gameObject.activeSelf);
             Assert.IsFalse(water.enabled);
             Assert.IsFalse(view.Bare[0].activeSelf);
             Assert.IsTrue(view.Winter[0].activeSelf);
             yield return Seek(noon);
             Assert.AreNotSame(pool.Closed, pool.Surface.sprite);
+            Assert.IsTrue(pool.Surface.transform.Find("lamp_0").gameObject.activeSelf);
             Assert.IsTrue(view.Bare[0].activeSelf);
             Assert.IsFalse(view.Winter[0].activeSelf);
         }
@@ -172,6 +174,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 ("station", -154, 122, 51), ("store", -155, 138, 17), ("pumps", -155, 111, 26),
                 ("plant", -262, -41, 41), ("hall", -157, 64, 22), ("boat", -144, 239, 19),
                 ("fishing", -301, 126, 24), ("pool", -37, -78, 16), ("camp", -6, -58, 24),
+                ("anglers", 12, -94, 17), ("market-board", 91, 130, 12.375f),
                 ("market", 91, 130, 16), ("teal", -206, 118, 16),
                 ("water", 132, 87, 27), ("square", -208, 250, 24)
             } : Views;
@@ -227,8 +230,8 @@ namespace HiddenHarbours.Tests.PlayMode
                         if (paradeView && period.Item1 != "night" && period.Item1 != "festive") continue;
                         if (!paradeView && period.Item1 == "night" && view.name != "store" && view.name != "pool") continue;
                         if (period.Item1 == "dusk" && view.name != "plant" && view.name != "hall") continue;
-                        if (period.Item1 == "festive" && !paradeView && view.name != "hall" && view.name != "pumps" && view.name != "boat" && view.name != "store") continue;
-                        if (period.Item1 == "parade" && view.name != "plant" && view.name != "pool" && view.name != "fishing") continue;
+                        if (period.Item1 == "festive" && !paradeView && view.name != "hall" && view.name != "pumps" && view.name != "boat" && view.name != "plant" && view.name != "fishing" && view.name != "store") continue;
+                        if (period.Item1 == "parade" && view.name != "plant" && view.name != "pool" && view.name != "fishing" && view.name != "hall" && view.name != "station") continue;
                         if (period.Item1 == "summer" && view.name == "store") continue;
                     }
                     if (view.name == "road" && period.Item1 != "night") continue;

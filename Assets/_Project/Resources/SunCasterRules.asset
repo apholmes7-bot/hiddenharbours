@@ -36,6 +36,19 @@ MonoBehaviour:
   - 'TavernStreet_walk_*'
   - '*GroundPatch*'
   - fishPlant_day
+  - PlantDock
+  - boatGear_day
+  - fishingGear_day
+  - rodCounter
+  - creekStore_day
+  - NmcCamp_boxCamper_d4_fbfac3b9
+  - NmcCamp_fifthWheel_d4_3ac31768
+  - NmcCamp_boxCamper_d4_b8500090
+  - NmcCamp_boxCamper_d4_0d38b101
+  - NmcCamp_boxCamper_d0_9d1949f0
+  - NmcCamp_fifthWheel_d0_dcf43fc1
+  - NmcCamp_boxCamper_d0_1e444e7d
+  - NmcCamp_boxCamper_d0_936b638e
   - campPool_day
   - campPoolClosed_day
   - creekCanopy_day
