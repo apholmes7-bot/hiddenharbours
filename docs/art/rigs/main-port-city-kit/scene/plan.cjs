@@ -2,7 +2,8 @@
 /* The two plans. Metres: x east, y south (down the picture); a building is set by its front wall's foot, everything else by its
    ground pivot. `node plan.cjs <key>` prints the plan as JSON for compose.py.
    gate : one block, the shopping block beside two Nine Mile Creek buildings, with a street, the quay and the harbour.
-   key  : the waterfront from Spindle Row to the freight apron, two screens wide at the game's scale. */
+   key  : the waterfront from Spindle Row to the freight apron, two screens wide at the game's scale.
+   quay, fish, mole, marina : the working harbour (plan-harbour.cjs). */
 const SKY = { day: { time: 14, cloud: .1, wind: .3 }, dusk: { time: 20.75, cloud: .18, wind: .3 } };
 const DROP = 56;                                                     // px: 2.3 m of quay wall above the water (harbour.cjs TIDE, DECK)
 const BRICK = [{ role: 'gutter', w: .3, z: -.015 }, { role: 'kerb', w: .16, z: .14 }, { role: 'walk', w: 2.2, z: .125, surf: 'brick' }];
@@ -15,7 +16,7 @@ const promenade = (x0, x1, y, w) => paving('promenade', 'slab', [[x0, y], [x1, y
 const I = (c, x, y, o) => Object.assign({ c, x, y }, o);
 const at = (on, c, dx, dy, o) => Object.assign({ c, on, dx, dy }, o);        // on another cell: pixels from that cell's pivot
 const row = (y, x, gap, names) => names.map((n) => { const w = W[n] || 9, it = I(n, x + w / 2, y); x += w + gap; return it; });
-const W = { portPost: 8.5, portChandlery: 8.6, brickTerrace: 20.4, rowNavy: 5.4, rowOchre: 5.4, rowRose: 5.4, rowTeal: 5.4, bakerRow: 8, chandlersRow: 9, cornerGrocer: 11, cornerPilot: 10, cornerSavings: 9, cornerTeas: 9.5, customsHouse: 12, doubleShop: 13, dryGoods: 7.5, ferryOffice: 10, harbourPrint: 9, lampWick: 6, library: 15, milliner: 6.5, netLoft: 9, nettleHardware: 8, orielFlats: 8.5, pilotFlats: 11, ropeWarehouse: 13, saltWarehouse: 15, taylorFlats: 7, tideCafe: 6.5 };
+const W = { canneryLofts: 31, portPost: 8.5, portChandlery: 8.6, brickTerrace: 20.4, rowNavy: 5.4, rowOchre: 5.4, rowRose: 5.4, rowTeal: 5.4, bakerRow: 8, chandlersRow: 9, cornerGrocer: 11, cornerPilot: 10, cornerSavings: 9, cornerTeas: 9.5, customsHouse: 12, doubleShop: 13, dryGoods: 7.5, ferryOffice: 10, harbourPrint: 9, lampWick: 6, library: 15, milliner: 6.5, netLoft: 9, nettleHardware: 8, orielFlats: 8.5, pilotFlats: 11, ropeWarehouse: 13, saltWarehouse: 15, taylorFlats: 7, tideCafe: 6.5 };
 
 /* ------------------------------------------------------------------------------------------------------------------------------ */
 const gate = {
@@ -50,5 +51,6 @@ const gate = {
 };
 module.exports = { SKY, DROP, gate };
 try { module.exports.key = require('./plan-key.cjs')({ DROP, BRICK, SLAB, street, setts, paving, promenade, I, at, row, W }); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; }
-for (const k of ['gate', 'key']) if (module.exports[k]) { const p = module.exports[k]; p.sea = (p.h * 32 - p.land * 32 - p.drop) / 32; }
+{ const lib = { DROP, BRICK, SLAB, street, setts, paving, promenade, I, at, row, W }; Object.assign(module.exports, require('./plan-harbour.cjs')(lib)); }
+for (const k of Object.keys(module.exports).filter(k => module.exports[k].land)) if (module.exports[k]) { const p = module.exports[k]; p.sea = (p.h * 32 - p.land * 32 - p.drop) / 32; }
 if (require.main === module) process.stdout.write(JSON.stringify(module.exports[process.argv[2]]));

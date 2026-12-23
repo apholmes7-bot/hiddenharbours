@@ -23,7 +23,7 @@
   const MATS = {}; for (const k in R) MATS[k] = { ramp: R[k], off: 0, dith: 0 };
 
   // ------------------------------------------------------------------------------------------------ solids
-  const FONT = { S: '111100111001111', A: '010101111101101', B: '110101110101110', L: '100100100100111', E: '111100110100111', Q: '111101101111001', U: '101101101101111', N: '110101101101101', T: '111010010010010', I: '111010010010111', D: '110101101101110', R: '110101110101101', O: '111101101101111', M: '101111111101101', G: '111100101101111', H: '101101111101101', W: '101101111111101', F: '111100110100100', C: '111100100100111', K: '101101110101101', P: '111101111100100', V: '101101101101010', Y: '101101010010010' };
+  const FONT = { S: '01111100001000001110000010000111110', A: '01110100011000111111100011000110001', B: '11110100011000111110100011000111110', L: '10000100001000010000100001000011111', E: '11111100001000011110100001000011111', Q: '01110100011000110001101011001001101', U: '10001100011000110001100011000101110', N: '10001110011100110101100111001110001' };        // 5 x 7, the letters the names need
   function build() { const F = [];
     const face = (v, mat, b, db, x) => { F.push(Object.assign({ v, mat, b: b || 0, db: db || 0 }, x)); };
     const box = (x0, x1, y0, y1, z0, z1, mat, b, db, top) => { const f = (v, m) => face(v, m || mat, b, db); f([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], top);
@@ -72,7 +72,7 @@
     /* a flat shape laid on the shell: a port, a letter's dot, an anchor pocket */
     const onShell = (s, y, z, w, h, mat, b, x, round) => { const v = (yy, zz) => { let vv = (yy + L / 2) / L; for (let k = 0; k < 4; k++) vv += (yy - pt(s, vv, fz(vv, zz))[1]) / L; return at(s, cl(vv, 0, 1), zz, 0.02); }; const Q = []; if (round) for (let k = 0; k < 8; k++) { const a = PI / 8 + k * PI / 4; Q.push(v(y + Math.cos(a) * w / 2, z + Math.sin(a) * h / 2)); } else Q.push(v(y - w / 2, z - h / 2), v(y + w / 2, z - h / 2), v(y + w / 2, z + h / 2), v(y - w / 2, z + h / 2)); K.face(Q, mat, b || 0, 0.12 + (x && x.up || 0), Object.assign({ side: s }, x)); };
     const port = (s, y, z, d, on) => { onShell(s, y, z, d + 0.26, d + 0.26, 'steel', -0.4, null, true); onShell(s, y, z, d, d, 'glasb', 0, { on, up: 0.05 }, true); };
-    const word = (str, s, y, z, c, mat) => { const n = str.length * 4 * c - c; let y0 = y - s * n / 2; for (const ch of str) { const g = FONT[ch]; if (g) for (let r = 0; r < 5; r++) for (let k = 0; k < 3; k++) if (g[r * 3 + k] === '1') onShell(s, y0 + s * (k + 0.5) * c, z - (r + 0.5) * c, c, c, mat, 0.6); y0 += s * 4 * c; } };
+    const word = (str, s, y, z, c, mat) => { const n = str.length * 6 * c - c; let y0 = y - s * n / 2; for (const ch of str) { const g = FONT[ch]; if (g) for (let r = 0; r < 7; r++) for (let k = 0; k < 5; k++) if (g[r * 5 + k] === '1') onShell(s, y0 + s * (k + 0.5) * c, z - (r + 0.5) * c, c, c, mat, 0.6); y0 += s * 6 * c; } };
     const line = (v0, v1, n) => { const o2 = []; for (let i = 0; i <= n; i++) { const p = pt(1, lerp(v0, v1, i / n), 1); o2.push(p); } return o2; };
     return { half, pt, at, fz, deck, onShell, port, word, line, sheer, L, B }; }
 
@@ -97,7 +97,7 @@
     for (const s of [-1, 1]) { for (let i = 0; i < 44; i++) { const y = -57 + i * 2.5; if (Math.abs(y - 6) < 2.4 || Math.abs(y + 34) < 2.4) continue; if (y < 36) H.port(s, y, 10.7, 0.6, hsh(i, 3) < 0.55 ? 1 : 0); if (y > -48 && y < 40) H.port(s, y, 8.45, 0.5, hsh(i, 9) < 0.4 ? 1 : 0); }
       for (const y of [6, -34]) { H.onShell(s, y, 9.55, 3.2, 3.1, 'white', -1.4); H.onShell(s, y, 9.55, 2.9, 2.8, scheme, 0.35, { up: 0.05 }); }                       // the shell doors the gangway lands at
       H.onShell(s, 56.6, 11.4, 1.7, 1.9, 'iron', 0.2); H.onShell(s, 56.6, 11.2, 0.4, 1.7, 'steel', 0); H.onShell(s, 56.6, 10.6, 1.3, 0.36, 'steel', 0);     // the anchor in its pocket
-      H.word('SABLE QUEEN', s, 45.4, 13.1, 0.34, 'cream'); }
+      H.word('SABLE QUEEN', s, 45.4, 13.1, 0.25, 'cream'); }
     // the decks the shell carries: teak the length of her, the foredeck stepped up to the stem
     H.deck(0.0, 0.8, MD, 'teak', 0, 0.3); K.seams(5.4, -69.4, -55.2, MD); for (const s of [-1, 1]) for (const x of [7.9, 8.7]) face([[s * x - 0.017, -55, MD], [s * x + 0.017, -55, MD], [s * x + 0.017, 34, MD], [s * x - 0.017, 34, MD]], 'teak', -1.7, 0.012); H.deck(0.78, 0.985, (v) => sheer(v) - 1.1, 'deckg', 0.2, 0.3); { const v = 0.78, p = H.pt(1, v, 1); face([[-p[0] + 0.3, p[1], MD], [p[0] - 0.3, p[1], MD], [p[0] - 0.3, p[1], sheer(v) - 1.1], [-p[0] + 0.3, p[1], sheer(v) - 1.1]], 'white', -0.4); }
     { const l = H.line(0.86, 0.985, 8).map(p => [p[0] - 0.2, p[1], p[2]]); rail(l, 0, 0.9, { one: 1 }); rail(l.map(p => [-p[0], p[1], p[2]]), 0, 0.9, { one: 1 }); const a = H.line(0.0, 0.08, 4).map(p => [p[0] - 0.2, p[1], p[2]]); rail(a, 0, 0.8, { one: 1 }); rail(a.map(p => [-p[0], p[1], p[2]]), 0, 0.8, { one: 1 }); }

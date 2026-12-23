@@ -12,6 +12,9 @@ plan, ground, out, name, hour = json.load(open(sys.argv[1])), sys.argv[2], sys.a
 dirs = sys.argv[6:]
 W, H, LAND, DROP = round(plan['w'] * M), round(plan['h'] * M), round(plan['land'] * M), plan['drop']
 NIGHT = hour == 'dusk'
+# a plan may give its land as rectangles [x0, y0, x1, y1] and its water as bands [y0, y1]; without them the land is the top and the sea the rest
+TOP = round(plan.get('floorTop', 0) * M); isle = np.zeros((H, W), bool)
+for a, b, c, d in plan.get('lands') or [[0, 0, plan['w'], plan['land']]]: isle[round(b * M):round(d * M), round(a * M):round(c * M)] = True
 load = lambda p: np.asarray(Image.open(p).convert('RGBA'))
 cache = {}
 def cell(n):
@@ -32,8 +35,9 @@ def strips(n, h):
     fs = sorted((f for f in os.listdir(ground) if f.startswith(n + '-') and f.endswith('.png')), key=lambda f: int(f[:-4].split('-')[-1]))
     return np.concatenate([load(f'{ground}/{f}') for f in fs], 1)[:h, :, :3]
 levels = [0] if NIGHT else [0, 2, 3]
-floors = {s: strips(f'floor-{hour}-{s}', LAND) for s in levels}
-seas = {s: load(f'{ground}/sea-{hour}-{s}.png')[..., :3] for s in ([0] if NIGHT else [0, 3])}
+floors = {s: strips(f'floor-{hour}-{s}', LAND - TOP) for s in levels}
+bands = [(round(a * M), round(b * M)) for a, b in plan['seas']] if 'seas' in plan else [(LAND + DROP, H)]
+seas = [{s: load(f'{ground}/sea{k or ""}-{hour}-{s}.png')[..., :3] for s in ([0] if NIGHT else [0, 3])} for k in range(len(bands))]
 # ---- where each piece goes
 place = {}
 def spot(i, water):
@@ -57,8 +61,11 @@ def cast(i, x, y):
 for i, x, y, _ in items: cast(i, x, y)
 img = np.zeros((H, W, 3), np.uint8); glow = np.zeros((H, W, 4), np.uint8)
 def pick(src, lv): r = src[0].copy(); [np.copyto(r, src[s], where=(lv == s)[..., None]) for s in src if s]; return r
-img[:LAND] = pick(floors, shade[:LAND]); wy = LAND + DROP
-sl = np.where(shade[wy:wy + seas[0].shape[0]] > 0, 3, 0); img[wy:H] = pick(seas, sl[:H - wy])
+wy = LAND + DROP
+for (a, b), q in zip(bands, seas): b = min(b, H, a + q[0].shape[0]); img[a:b] = pick({s: v[:b - a] for s, v in q.items()}, np.where(shade[a:b] > 0, 3, 0))
+f = pick(floors, shade[TOP:LAND]); img[TOP:LAND][isle[TOP:LAND]] = f[isle[TOP:LAND]]; del f
+if 'lands' in plan:    # a dark line where the land ends without a face to show: its back and its ends
+    e = np.zeros_like(isle); e[:, 1:] |= isle[:, :-1]; e[:, :-1] |= isle[:, 1:]; e[:-1] |= isle[1:]; e[:, 2:] |= isle[:, :-2]; e[:, :-2] |= isle[:, 2:]; e[:-2] |= isle[2:]; e &= ~isle; img[e] = (img[e] * .45).astype(np.uint8); del e
 # the shade as a colour change, for the decks that are pictures and not floor: the ground's own ratio of shade to sun
 dark = None if NIGHT else (floors[3].reshape(-1, 3).mean(0) / floors[0].reshape(-1, 3).mean(0))
 # ---- under the water: a hull or a pile fades into the sea in three flat steps and is gone
@@ -77,7 +84,7 @@ def wake(i, x, y):
             if rng.random() > (.9 if side else .6) * (1 - s / (8 * i['wake'])): continue
             off = side * (B * .8 + s * .2) + rng.normal(0, .12 if side else B * .35); a = -(L + s - .3); gx, gy = hx * a - hy * off, hy * a + hx * off
             n = int(rng.integers(2, 7)); X, Y = int(x + gx * M), int(y + gy * M * .6428); R += [Y] * n; Q += range(X, X + n)
-    R, Q = np.array(R), np.array(Q); ok = (R >= wy) & (R < H) & (Q >= 0) & (Q < W); lace(R[ok], Q[ok], -.12)
+    R, Q = np.array(R), np.array(Q); ok = (R >= (0 if 'lands' in plan else wy)) & (R < H) & (Q >= 0) & (Q < W); ok[ok] &= ~isle[R[ok], Q[ok]]; lace(R[ok], Q[ok], -.12)
 def rope(l):
     p = place[l['on']]; x0, y0 = p[0] + l['at'][0], p[1] + l['at'][1]; x1, y1 = l['to'][0] * M, l['to'][1] * M - l.get('z', 0) * 24.5; n = int(max(abs(x1 - x0), abs(y1 - y0))) + 1; t = np.linspace(0, 1, n)
     X, Y = np.round(x0 + (x1 - x0) * t).astype(int), np.round(y0 + (y1 - y0) * t + 4 * l.get('sag', 5) * t * (1 - t)).astype(int); ok = (X >= 0) & (X < W) & (Y >= 0) & (Y < H - 1); X, Y = X[ok], Y[ok]
@@ -87,6 +94,7 @@ def draw(i, x, y, under=False):
     c = cell(i['c']); a = c['img']; k = clip(x - c['px'], y - c['py'], a.shape[1], a.shape[0])
     if k is None: return
     s = a[k[2], k[3]]; on = s[..., 3] > 0; dst = img[k[0], k[1]]; g = glow[k[0], k[1]]
+    if i.get('behind'): on = on & ~isle[k[0], k[1]]     # lying off the back of the land: the quay hides what is lower than it
     if c['below'] is not None:
         b = c['below'][k[2], k[3]] & on; dry = on & ~b; h, w = b.shape; depth = np.zeros((h, w), np.int32); d = np.zeros(w, np.int32)
         for r in range(h): d = np.where(b[r], d + 1, 0); depth[r] = d
@@ -99,10 +107,10 @@ def draw(i, x, y, under=False):
     if c['glow'] is not None: e = c['glow'][k[2], k[3]]; m = (e[..., 3] > 0) & on; g[m] = e[m]
 for i, x, y, _ in sheets: draw(i, x, y)
 if dark is not None:   # shade that falls on the quay's own coping
-    band = slice(LAND - 90, wy); m = (shade[band] > 0); m[:, :] &= True; reg = img[band]; top = np.zeros_like(m)
+    band = slice(TOP if 'lands' in plan else LAND - 90, wy); m = (shade[band] > 0); reg = img[band]; top = np.zeros_like(m)
     for i, x, y, _ in sheets:
         c = cell(i['c']); a = c['img']; k = clip(x - c['px'], y - c['py'], a.shape[1], a.shape[0]); t = np.zeros((H, W), bool); t[k[0], k[1]] = a[k[2], k[3]][..., 3] > 0; top |= t[band]
-    lim = np.zeros_like(m); lim[:LAND - band.start] = True; m &= top & lim; reg[m] = (reg[m] * dark).astype(np.uint8)
+    m &= top & isle[band]; reg[m] = (reg[m] * dark).astype(np.uint8)
 for i, x, y, _ in items:
     if i.get('wake'): wake(i, x, y)
 for i, x, y, _ in items: draw(i, x, y)

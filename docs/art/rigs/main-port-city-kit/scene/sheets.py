@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""The proofs, from build.sh's pictures. sheets.py <workDir>/out <proofsDir> <plates|marked|scale|check>
+"""The proofs, from build.sh's pictures. sheets.py <workDir>/out <proofsDir> <plates|marked|scale|check|harbour|fleet>
 plates: each scene at 1x and at exactly 4x (nearest neighbour). marked: the dusk scene with a ring at every lamp's own pixel.
-scale: the gate's front row at 2x with rulers in metres. check: what a program can tell about the plates."""
+scale: the gate's front row at 2x with rulers in metres. check: what a program can tell about the plates.
+harbour: the four harbour scenes at 1x and a detail window of each at exactly 4x. fleet: every size of hull side by side, on one scale."""
 import json, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -24,6 +25,27 @@ if what == 'plates':
         i = Image.open(f'{src}/{p[0]}.png').convert('RGB'); i.save(f'{dst}/{p[1]}.png', optimize=True)
         i.resize((i.width * 4, i.height * 4), Image.NEAREST).save(f'{dst}/{p[1]}-4x.png', compress_level=9)
     with ThreadPoolExecutor(4) as ex: list(ex.map(one, PLATES))
+elif what == 'harbour':
+    from concurrent.futures import ThreadPoolExecutor
+    WIN = dict(quay=(360, 1500), fish=(1000, 1060), mole=(2260, 1500), marina=(140, 2640)); NAME = dict(quay='long-quay', fish='fish-quay', mole='passenger-mole', marina='marinas')
+    def one(a):
+        k, h = a; i = Image.open(f'{src}/{k}-{h}.png').convert('RGB'); i.save(f'{dst}/harbour-{NAME[k]}-{h}.png', optimize=True); x, y = WIN[k]
+        c = i.crop((x, y, x + 1200, y + 680)); f = f'{dst}/harbour-{NAME[k]}-{h}-detail-4x.png'; c.resize((4800, 2720), Image.NEAREST).save(f, compress_level=9)
+        b = np.asarray(Image.open(f)); assert (b[::4, ::4] == np.asarray(c)).all() and (b[3::4, 3::4] == np.asarray(c)).all() and (np.asarray(Image.open(f'{dst}/harbour-{NAME[k]}-{h}.png')) == np.asarray(i)).all(); print(NAME[k], h, i.size)
+    with ThreadPoolExecutor(4) as ex: list(ex.map(one, [(k, h) for k in WIN for h in ('day', 'dusk')]))
+elif what == 'fleet':
+    cells = src + '/../cells'; F = [[('liner_e', 'Visiting liner', 140)], [('tanker_e', 'Gas tanker', 110)], [('yacht245_e', 'Yacht 245', 74.7), ('packet_w', 'Coastal packet', 60)], [('yacht165_w', 'Yacht 165', 50.3), ('exp120_e', 'Expedition Yacht 120', 36.75), ('sloop88_e', 'Sloop 88', 27)], [('seiner_e', 'Seiner', 0), ('tug_e', 'Harbour tug', 0), ('lobster_e', 'Lobster boat', 0), ('v_box_trailer_e', 'Box trailer', 0), ('p_by_captain', '1.8 m figure', 0)]]
+    def cell(n): j = json.load(open(f'{cells}/{n}.json')); return Image.open(f'{cells}/{n}.png').convert('RGBA'), j
+    rows = [[(*cell(n), t, L) for n, t, L in r] for r in F]; gap = 70; W = max(sum(c[0].width + gap for c in r) for r in rows) + gap; H = sum(max(c[0].height for c in r) + 110 for r in rows) + 90
+    o = Image.new('RGB', (W, H), (58, 92, 100)); d = ImageDraw.Draw(o); f = font(30); g = font(24); y = 30; d.text((gap, 24), 'The fleet on one scale. 32 px to the metre along the hull. Hulls marked new were drawn for this port; the rest are the game’s own.', font=f, fill=(230, 234, 236)); y = 80
+    for r in rows:
+        h = max(c[0].height for c in r); x = gap
+        for im, j, t, L in r:
+            o.paste(im, (x, y + h - im.height), im); a = np.asarray(im)[..., 3] > 0; on = np.where(a.any(axis=0))[0]; b = y + h + 16; new = j['name'].startswith(('liner', 'yacht'))
+            if L: d.line((x + on[0], b, x + on[-1], b), fill=(255, 236, 150), width=3); [d.line((q, b - 9, q, b + 9), fill=(255, 236, 150), width=3) for q in (x + on[0], x + on[-1])]
+            d.text((x + on[0], b + 12), t + (f', {L:g} m' if L else '') + (', new' if new else ''), font=f, fill=(230, 234, 236)); x += max(im.width, 230) + gap
+        y += h + 110
+    o.save(f'{dst}/harbour-fleet-scale.png', optimize=True); print(o.size)
 elif what == 'marked':
     i = Image.open(f'{src}/key-dusk.png').convert('RGB'); d = ImageDraw.Draw(i); L = json.load(open(f'{src}/key-dusk-lamps.json')); n = [0] * len(GROUP)
     for l in L:
