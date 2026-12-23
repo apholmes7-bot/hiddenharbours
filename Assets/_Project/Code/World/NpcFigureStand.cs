@@ -265,6 +265,13 @@ namespace HiddenHarbours.World
                 * DanceCircuitMath.Ease(DanceCircuitMath.EveningSeconds(band, sph) - since, c.EaseSeconds)
                 * DanceCircuitMath.Ease(arrived, c.EaseSeconds) * DanceCircuitMath.Ease(window - arrived, c.EaseSeconds);
             if (!(ease > 0)) return;
+            if (dancer.TravelsInHold)
+            {
+                dancer.WaltzAt(since, out _, out _danceStep, out float bearing, out _);
+                _danceActive = true;
+                _character.HoldHeading(bearing);
+                return;
+            }
             double phase = dancer.LoopPhase(MusicClocks.Current, clock.FlowSeconds);
             DanceCircuitMath.Phrase(c, dancer.LapStart01 + since / lap, lap, band.LoopSeconds,
                 phase, dancer.Role, out var step, out float heading);
@@ -467,6 +474,13 @@ namespace HiddenHarbours.World
                 case NpcBarKeeperActivityDef keeper:
                     return free && TavernClipSchedule.TryKeeperStep(keeper.Tasks, keeper.RestSeconds, flow, _keyHash,
                                                                     in lengths, out stateKey, out scrub01);
+                case NpcDanceActivityDef waltz when waltz.TravelsInHold:
+                    if (!free || clock == null || !waltz.DrawsOn(skin) || !waltz.Band.PlaysAt(hour)) return false;
+                    double since = RoutineSchedule.ElapsedHours(hour, waltz.Band.PlaysFromHour)
+                        * (double)(GameServices.SecondsPerDay / RoutineSchedule.HoursPerDay);
+                    waltz.WaltzAt(since, out _, out _, out _, out scrub01);
+                    stateKey = waltz.StateKey;
+                    return true;
                 case NpcBeatLoopActivityDef part:
                     // The band and the floor: the frame is the music's, the same for every player and dancer.
                     double phase = part.LoopPhase(MusicClocks.Current, flow);

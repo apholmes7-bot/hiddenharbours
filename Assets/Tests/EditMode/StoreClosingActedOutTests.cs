@@ -27,7 +27,7 @@ namespace HiddenHarbours.Tests.EditMode
         const string ClosePath = "Assets/_Project/Data/NPCs/Activities/StoreCloseUpActivity.asset";
         const string OpenPath = "Assets/_Project/Data/NPCs/Activities/StoreOpenUpActivity.asset";
         const string TendPath = "Assets/_Project/Data/NPCs/Activities/StoreCounterTendingActivity.asset";
-        const string SkinPath = "Assets/_Project/Data/Characters/SkinNext/marguerite_leblanc_rig12.asset";
+        const string SkinPath = "Assets/_Project/Data/Characters/SkinNext/marguerite_leblanc_rig13.asset";
         const float ShutsHour = 17.5f;
         const float JitterHours = 5f / 60f;
         static readonly string[] Goods = { "front.buoy_rack", "front.potato_crate", "front.bucket_stand" };

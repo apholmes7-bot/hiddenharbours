@@ -18,6 +18,26 @@ namespace HiddenHarbours.Tests.RigBaking
         // hat, and the clothing schema has a 'bottom' slot beside the garment's. So an outfit may change it; every
         // other field below stays the base's.
         [Test]
+        public void Rig13VillagersHaveTheirOwnClipFidgets()
+        {
+            var library = HiddenHarbours.Core.IdleFidgetLibraryDef.Shipped;
+            int personal = 0;
+            foreach (var o in CharacterOutfits.Rig13Villagers)
+            {
+                var expected = CharacterOutfits.PersonalIdles(o.Key);
+                if (expected.Length == 0) continue;
+                var skin = UnityEditor.AssetDatabase.LoadAssetAtPath<HiddenHarbours.Core.CharacterSkinDef>(
+                    CharacterSkinAssetBaker.VariantPathFor(CharacterRigKit.Rig13, o.Key));
+                var available = new System.Collections.Generic.List<string>();
+                foreach (var f in library.Fidgets)
+                    if (!string.IsNullOrEmpty(f.ClipKey) && f.AvailableFor(skin)) available.Add(f.ClipKey);
+                CollectionAssert.AreEquivalent(expected, available, o.Key);
+                personal++;
+            }
+            Assert.AreEqual(37, personal);
+        }
+
+        [Test]
         public void Rig13UsesIndividualFacesButKeepsClothesAndSkinRamps()
         {
             using var old = RigScriptHostFactory.Create();

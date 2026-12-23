@@ -252,8 +252,9 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.That(couple.Key, Does.StartWith("couple."));
                 NpcDanceActivityDef lead = couple.Single(d => d.Role == DanceRole.Lead);
                 NpcDanceActivityDef follow = couple.Single(d => d.Role == DanceRole.Follow);
-                Assert.That(lead.StateKey, Is.EqualTo("danceLead"));
-                Assert.That(follow.StateKey, Is.EqualTo("danceFollow"));
+                Assert.That(lead.TravelsInHold, Is.EqualTo(follow.TravelsInHold));
+                Assert.That(lead.StateKey, Is.EqualTo(lead.TravelsInHold ? "waltzLead" : "danceLead"));
+                Assert.That(follow.StateKey, Is.EqualTo(follow.TravelsInHold ? "waltzFollow" : "danceFollow"));
                 Assert.That(follow.FacingDegrees, Is.EqualTo(lead.FacingDegrees), couple.Key + " faces one way");
                 float f = lead.FacingDegrees * Mathf.Deg2Rad;
                 var right = new Vector2(Mathf.Cos(f), -Mathf.Sin(f)); // 0 = North, clockwise

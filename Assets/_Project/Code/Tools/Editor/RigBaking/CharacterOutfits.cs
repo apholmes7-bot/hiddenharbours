@@ -270,6 +270,15 @@ namespace HiddenHarbours.Tools.RigBaking
         [Serializable] sealed class Person
         {
             public string key = "", name = "", core = "", where = "";
+            public string[] fidgets = null;
+        }
+
+        // No row preference means the ordinary library. Look tracks stay available
+        // on every body. Clip fidgets are selected by the existing skin availability check.
+        public static string[] PersonalIdles(string key)
+        {
+            var rows = UnityEngine.JsonUtility.FromJson<CastTable>(PeopleJson).people;
+            return Array.Find(rows, p => p.key == key)?.fidgets ?? Array.Empty<string>();
         }
 
         static string PeopleJson => System.IO.File.ReadAllText(

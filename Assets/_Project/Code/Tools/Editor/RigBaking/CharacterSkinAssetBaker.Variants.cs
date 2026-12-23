@@ -90,6 +90,7 @@ namespace HiddenHarbours.Tools.RigBaking
             def.Id = VariantIdFor(kit, preset);
             if (kit == CharacterRigKit.Rig13 && CharacterOutfits.Has(kit, preset))
             {
+                SelectPersonalIdles(def);
                 def.MeshStates = Array.ConvertAll(def.Clips, clip => clip.StateKey);
                 foreach (var clip in def.Clips)
                     if (!clip.KeysWellFormed(def.BoneCount)) throw new InvalidOperationException(preset + "/" + clip.StateKey);
@@ -135,6 +136,18 @@ namespace HiddenHarbours.Tools.RigBaking
         /// <see cref="NextVariants"/>. Fails loud on the first that fails and exits 1. Grep the log for
         /// the closing marker; a fresh worktree's first run skips <c>-executeMethod</c>.</summary>
         public static void BakeNextVariantsCli() => BakeNextVariantsOf(null);
+
+        static void SelectPersonalIdles(CharacterSkinDef def)
+        {
+            var personal = CharacterOutfits.PersonalIdles(def.Preset);
+            if (personal.Length == 0) return;
+            def.Clips = Array.FindAll(def.Clips, clip =>
+                !clip.Anim.StartsWith("idle", StringComparison.Ordinal) ||
+                clip.Anim.Length == 4 || !char.IsUpper(clip.Anim[4]) ||
+                Array.IndexOf(personal, clip.Anim) >= 0);
+            foreach (string state in personal)
+                if (!def.TryGetClip(state, out _)) throw new InvalidOperationException(def.Preset + "/" + state);
+        }
 
         // The three trial skins have been promoted. Refresh the entire catalog
         // so the trial entry point cannot erase the calibrated player states.

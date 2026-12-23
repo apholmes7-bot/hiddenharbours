@@ -204,6 +204,35 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void Waltz_BothPartnersShareOneDrawnOriginAndKeepTheirOwnDepth()
+        {
+            var band = Band();
+            int active = 0;
+            foreach ((NpcDanceActivityDef lead, NpcDanceActivityDef follow) in Couples(band))
+            {
+                if (!lead.TravelsInHold) continue;
+                active++;
+                Assert.IsTrue(follow.TravelsInHold);
+                Assert.AreEqual(48, lead.WaltzMiddle.Length);
+                Assert.AreEqual(12, lead.WaltzBeats);
+                double loop = band.LoopSeconds * lead.WaltzBeats / band.BeatsPerLoop;
+                for (int i = 0; i < 4 * 48; ++i)
+                {
+                    double t = loop * (i + .25) / 48;
+                    lead.WaltzAt(t, out var l, out var dl, out float hl, out float sl);
+                    follow.WaltzAt(t, out var r, out var dr, out float hr, out float sr);
+                    Assert.Less(Vector2.Distance(l + dl, r + dr), 0.0001f);
+                    Assert.That((l + dl).magnitude, Is.EqualTo(1.25f).Within(0.001f));
+                    Assert.Greater(Vector2.Distance(l, r), 0.61f);
+                    Assert.AreEqual(hl, hr);
+                    Assert.AreEqual(sl, sr);
+                    Assert.AreEqual(Mathf.Repeat(180 - 90 * (i / 48), 360f), hl);
+                }
+            }
+            Assert.AreEqual(1, active);
+        }
+
+        [Test]
         public void TheTravel_IsAPureFunctionOfTheClock()
         {
             TavernBandDef band = Band();

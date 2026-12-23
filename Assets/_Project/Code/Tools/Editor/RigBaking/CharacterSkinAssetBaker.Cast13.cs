@@ -95,6 +95,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 EditorUtility.SetDirty(build);
             }
             AssetDatabase.SaveAssets();
+            if (keys.Length == CharacterOutfits.Rig13Villagers.Length) BakeActivities13Cli();
             Debug.Log($"[cast13] finished {keys.Length} villagers");
         }
     }
