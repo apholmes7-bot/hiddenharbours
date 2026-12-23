@@ -6,20 +6,28 @@ The island capital stands between two tidal rivers. On the last bend past Rocky 
 
 ## Ground and walking distance
 
-North is +Y and east is +X. The coast bends from south to southeast. Downtown streets run north–south and east–west. The long streets end at the shore road, and the building fronts face the south camera. The west-side water connects to the north-running river. The wider eastern river passes under the low bridge. The West River enters from the west and follows the north side of the Rocky Point peninsula. Its pocket cove opens into the approach. Open water wraps the lighthouse tip before the harbour mouth. The point park inside the city is a different point from Rocky Point at the approach. Route 91 arrives from the northwest after its two large crossings. The low eastern bridge leads to the settlement across the river.
+North is +Y and east is +X. The city stands on a neck of land between two tidal rivers, with a third across from it.
+
+- **The North River** comes down the west side of the city, 75 to 100 m wide, past Battery Wood and into the inner harbour. Route 91 crosses it on a raised road bridge.
+- **The East River** is the wider one, 125 to 140 m. It comes down past the freight yards. The same raised bridge crosses it between two short causeways, to the far bank and its shore road.
+- **The West River** comes in from the west, 90 m wide, and meets the North River opposite Battery Wood. Its lower side is the back of the Rocky Point peninsula.
+
+All three have a dredged or scoured channel, shallows with eelgrass, bars that dry, salt marsh in the slack bends and red banks where the stream cuts. The three waters join in the inner harbour and pass Rocky Point and its light on the way to the mouth. Downtown streets run north–south and east–west. The long streets end at the shore road, and the building fronts face the south camera. The point park inside the city is a different point from Rocky Point at the approach.
+
+**Boats up to lobster-boat size pass under both bridges, at every tide.** Each bridge climbs from street level, 8 in 100, over 60 m of ramp to a middle span 24 m wide. The clear height there is 5.9 m at the highest spring tide, 8.1 m at mean sea and 10.3 m at the lowest. The 12 m lobster boat stands 5.85 m above the water with her aerials up. The cape boat, the cruiser and every open boat are lower. The lobster carrier fits as well. Sailing boats, the lifeboat and the tugs do not, and stay below. Green, white and red lamps on the south parapet mark the span. The channel under it stays at least 28 m wide, and no mooring lies in it.
 
 The region is **1,280 × 720 m**, widened from 960 m so that the first key scene and the working harbour stand on one shore. The chart uses one metre per map pixel before the page margin. Adopt roughly 1:4 linear compression for distance between districts, using a conceptual 3.8 km waterfront-and-approach envelope as the comparison, not surveyed coordinates. Omit repeated streets and shorten river reaches. Keep buildings, road widths, berths, turning water and people at full metric size. The region loads as its own scene, cut into the mini regions below.
 
 | Choice | Water and land rectangle | Buildings | Walk on streets |
 |---|---|---:|---|
 | First chosen | 960 × 720 m | 96 | 840 m from the park gate to the far bridgehead, about 4 min 40 s |
-| **Adopted** | **1,280 × 720 m** | **111 drawn, 51 to place** | **1,060 m from the Battery Wood bend to the far bridgehead, about 5 min 50 s** |
+| **Adopted** | **1,280 × 720 m** | **162, all placed** | **1,060 m from the Battery Wood bend to the far bridgehead, about 5 min 50 s** |
 
-Walks are design allowances along the street network at 3 m/s. They exclude stops. The added 320 m is all waterfront. The town behind keeps its depth of blocks, and the shore road runs on past the freight yard to the low bridge. St Peters measures 760 × 520 m, with an island about 240 × 140 m. Nine Mile Creek measures 760 × 560 m. See the two region Defs and [scene sizing](scene-sizing-and-world-scale.md). The city earns its extra width with berths for the 110 m tanker and the 140 m liner, and with the water to turn them.
+Walks are design allowances along the street network at 3 m/s. They exclude stops. The added 320 m is all waterfront. The town behind keeps its depth of blocks, and the shore road runs on past the freight yard to the East River bridge. St Peters measures 760 × 520 m, with an island about 240 × 140 m. Nine Mile Creek measures 760 × 560 m. See the two region Defs and [scene sizing](scene-sizing-and-world-scale.md). The city earns its extra width with berths for the 110 m tanker and the 140 m liner, and with the water to turn them.
 
 ## Arrival and mooring
 
-Round Rocky Point and its light, pass the pocket bay and come north through the mouth. On the inbound run, keep green cans to port and red nuns to starboard. Pick up the two range lights beyond the freight apron. The breakwater head has its own light and leaves a gap to the east. A skipper for the leisure basins turns west before the working piers. The big ships swing in the outer bowl and lie alongside outside the low bridge. A southerly drives a vessel onto the quay. In an easterly the outer arms are exposed while the west slips lie in the lee. Allow a 220 m turning diameter in the harbour and a 70 m entrance fairway for the freight route.
+Round Rocky Point and its light, pass the pocket bay and come north through the mouth. On the inbound run, keep green cans to port and red nuns to starboard. Pick up the two range lights beyond the freight apron. The breakwater head has its own light and leaves a gap to the east. A skipper for the leisure basins turns west before the working piers. The big ships swing in the outer bowl and lie alongside below the East River bridge. A southerly drives a vessel onto the quay. In an easterly the outer arms are exposed while the west slips lie in the lee. Allow a 220 m turning diameter in the harbour and a 70 m entrance fairway for the freight route.
 
 Dimensions below are proposals. Depth is **water remaining at lowest design tide**, continuously from the channel to the named berth. For a spring low of −2.2 m, the 8 m channel needs a bed at or below −10.2 m. Test under-keel clearance over the swept hull, including the turn, as in the [island berth survey](../world/st-peters-berth-depth-audit.md). A rig’s drawn waterline alone cannot establish its gameplay draft.
 
@@ -34,7 +42,7 @@ Dimensions below are proposals. Depth is **water remaining at lowest design tide
 
 The Long Quay now has room for a 75 m and a 135 m berth end to end, once the seiner moves off its west corner. The liner needs two tugs in the 220 m turning circle, which is a little over one and a half times her length. Hull drafts for the lifeboat, tug and seiner still need checking.
 
-Fuel sits on the working side with a separate small-craft dispenser. Preserve the dredged route at all tides. Only the beach landing and inner mud fringe dry. Berth lengths include line handling room. The low river bridge serves shallow-draft local traffic. Post its measured vertical clearance before allowing passage.
+Fuel sits on the working side with a separate small-craft dispenser. Preserve the dredged route at all tides. Only the beach landing and inner mud fringe dry. Berth lengths include line handling room. Both river bridges carry a posted clearance of 5.9 m at the highest spring tide, enough for a lobster boat. Taller vessels stay below them.
 
 ## What the player finds ashore
 
@@ -43,12 +51,12 @@ P1 is sea and weather, P2 fleet progression, P3 the working community, P4 earned
 | District · buildings | Player activity and buildings needed | Scenery and pillar |
 |---|---|---|
 | Fish Quay and Long Quay · 42 | Sell fish to the buyer, buy ice, refuel, trade freight at the bonded shed, repair or enlarge a hull at Bellweather Marine. Reserve the tug and rescue station faces. | Fenced tanker pipes, reefer plugs and crane travel stay outside the walking lane. P1 tide and wind, P2 big-hull access, P3 crews, P4 contracts, P5 freight crossings. |
-| Marinas and mole · 38 | Moor, visit the marina office and boat yard, meet a crew at the floating bar, swim at the sea baths, meet the liner at the terminal. | Yacht clubhouse upper storey, the great yachts and the liner. P1 sheltered entrances, P2 yacht ladder, P3 meeting places, P5 refuge. |
-| Spindle Row, in the Landing · 25 | A continuous walk between a grocer, outfitter, lunch bar, dry goods, post counter, chandlery and upstairs rentals. Take a room at Soundings House. Separate delivery court behind. | Upper offices and closed shop doors supply density. P2 property, P3 trade, P4 pooled deliveries. |
+| Marinas and mole · 39 | Moor, visit the marina office and boat yard, meet a crew at the floating bar, swim at the sea baths, meet the liner at the terminal. | Yacht clubhouse upper storey, the great yachts and the liner. P1 sheltered entrances, P2 yacht ladder, P3 meeting places, P5 refuge. |
+| Spindle Row, in the Landing · 24 | A continuous walk between a grocer, outfitter, lunch bar, dry goods, post counter, chandlery and upstairs rentals. Take a room at Soundings House. Separate delivery court behind. | Upper offices and closed shop doors supply density. P2 property, P3 trade, P4 pooled deliveries. |
 | Assembly Green, in the Landing · 6 | Read permits and market notices in the Exchange, walk to the meeting hall, use the public washroom. | Paired Beacon Chapel spires mark the channel. Archive wings and chapel nave are scenery. P2 licences, P3 town life, P5 shelter. |
-| Old streets · 34 to place | Visit households, rent a flat, walk past the clinic, school and community gym. | Gardens, sheds and most upstairs flats. P3 home and work routines, P5 home after a rough run. |
-| Battery Wood · 3 to place | Follow the boardwalk to a fishing stand, picnic shelter and old battery overlook. | Earthworks and trees. P1 watch the tide, P3 gathering place, P5 exposed steps. |
-| Bridgehead and far bank · 14 to place | Buy yard supplies, collect deliveries, drive the low bridge. Far bank has a small neighbourhood, service station and farm road. | Tank farm, rail siding and inland racetrack. P1 shoaling river, P2 logistics, P3 shift traffic, P4 dispatch. |
+| Old streets · 34 | Visit households, rent a flat, walk past the clinic, school and community gym. | Gardens, sheds and most upstairs flats. P3 home and work routines, P5 home after a rough run. |
+| Battery Wood · 3 | Follow the boardwalk to a fishing stand, picnic shelter and old battery overlook. | Earthworks and trees. P1 watch the tide, P3 gathering place, P5 exposed steps. |
+| Bridgehead and far bank · 14 | Buy yard supplies, collect deliveries, drive the East River bridge. Far bank has a small neighbourhood, service station and farm road. | Tank farm, rail siding and the racetrack inland. P1 shoaling river, P2 logistics, P3 shift traffic, P4 dispatch. |
 
 ## The key scene
 
@@ -101,7 +109,7 @@ It also needs:
 
 ![The whole waterfront by day](../art/rigs/main-port-city-kit/proofs/waterfront/whole-day.png)
 
-The first key scene and the working harbour are one place: 741 × 264 m, drawn at the same scale and in the same view as the scene above, by day and [at dusk](../art/rigs/main-port-city-kit/proofs/waterfront/whole-dusk.png). One shore road, one promenade and one line of quay run through it. From the west: Battery Wood on its headland, the marinas, the Landing with the hotel, chapel and Exchange, the Fish Quay, and the Long Quay. The mole runs out from the foot of Battery Wood and shelters the marinas. It holds 111 buildings, 162 boats, 135 vehicles and 296 villager cells.
+The first key scene and the working harbour are one place: 741 × 264 m, drawn at the same scale and in the same view as the scene above, by day and [at dusk](../art/rigs/main-port-city-kit/proofs/waterfront/whole-dusk.png). One shore road, one promenade and one line of quay run through it. From the west: Battery Wood on its headland, the marinas, the Landing with the hotel, chapel and Exchange, the Fish Quay, and the Long Quay. The mole runs out from the foot of Battery Wood and shelters the marinas. It holds 111 buildings, 162 boats, 136 vehicles and 297 villager cells.
 
 Nine Mile Creek is the small harbour with one wharf. Finnigan’s Landing is where its fish, freight and visitors end up.
 
@@ -126,6 +134,35 @@ The cuts fall in the gaps between large buildings, or on open water. A few boats
 
 [The fleet on one scale](../art/rigs/main-port-city-kit/proofs/harbour-fleet-scale.png) sets the ships beside a trailer and a 1.8 m figure.
 
+## The whole region
+
+![The whole region by day](../art/rigs/main-port-city-kit/proofs/region/whole-day.png)
+
+The waterfront now stands in its own country: 1,280 × 720 m, drawn from one plan at the same scale and in the same view, by day and [at dusk](../art/rigs/main-port-city-kit/proofs/region/whole-dusk.png). The picture above is one tenth of full size. It holds 162 buildings, 274 boats, 226 vehicles, 467 villager cells and about 5,400 trees.
+
+Nine more mini regions are cut from it at full size, beside the eight of the waterfront. Every edge joins to the pixel, and the waterfront’s own cuts still do.
+
+| Mini region | Size | What the player finds | Pillar |
+|---|---|---|---|
+| 9 · [North River bridge](../art/rigs/main-port-city-kit/proofs/region/9-north-bridge-day.png) | 136 × 92 m | Route 91 climbs over the water on six piers, with lamps and flower baskets. A lobster boat passes under the middle span. Red banks, salt marsh and small boats on moorings. | P3, the road in. P1, a tidal river. |
+| 10 · [West River](../art/rigs/main-port-city-kit/proofs/region/10-west-river-day.png) | 136 × 100 m | Oyster lines, a lease scow, a mussel boat, and two docks at the end of a farm lane. | P3, crews at work. P4, a farm that runs by itself. |
+| 11 · [River shore](../art/rigs/main-port-city-kit/proofs/region/11-river-shore-day.png) | 76 × 136 m | The back of Battery Wood: the picnic shelter, the old battery, and the city’s moorings in the North River. | P5, shelter. P1, watching the tide. |
+| 12 · [Old streets](../art/rigs/main-port-city-kit/proofs/region/12-old-streets-day.png) | 136 × 92 m | Painted rows, the clinic, the gym and houses with gardens, hedges and washing lines, and allotments behind the school. | P3, home and work. P5, home after a rough run. |
+| 13 · [Freight yards](../art/rigs/main-port-city-kit/proofs/region/13-freight-yards-day.png) | 184 × 92 m | The timber yard, the rail shed and its siding, the truck shop, and the tank yard on the city’s side. | P4, dispatch. P2, freight for the big hulls. |
+| 14 · [East River bridge](../art/rigs/main-port-city-kit/proofs/region/14-east-bridge-day.png) | 160 × 92 m | The raised road to the far bank, with its walks, lamps and channel lights. A lobster boat comes down through it. Sailing boats lie below. | P1, a shoaling river. P3, traffic. |
+| 15 · [Far bank](../art/rigs/main-port-city-kit/proofs/region/15-far-bank-day.png) | 116 × 92 m | The service station, the truck dealer and a row of shore houses. | P3, a small neighbourhood. |
+| 16 · [Rocky Point](../art/rigs/main-port-city-kit/proofs/region/16-rocky-point-day.png) | 144 × 100 m | The light on its red cliff, the oil house, spruce and birch. | P1, the mark to steer by. |
+| 17 · [Racetrack](../art/rigs/main-port-city-kit/proofs/region/17-racetrack-day.png) | 136 × 92 m | A clay oval with a small stand and a judges’ box. | P3, a day off. |
+
+Around and between them lie hay fields, potato drills, pasture, two orchards, woods and hedgerows, and nine holes of golf along the point road. They show in the picture of the whole and on the chart.
+
+What changed from the first chart, and why:
+
+- **Rocky Point has a golf links where the first chart had fields.** The game has a full set of golf pieces, and the ground there is poor for crops. The farm fields lie north of the city and on the far bank.
+- **The West River’s mouth is further north**, so that its stream meets the North River clear of the moorings.
+- **The road on the west bank stops at a farm lane.** The first chart hinted at a second Route 91 crossing over the West River. It would stand off this map.
+- **The tank yard stays on the city’s side** of the East River bridge, as first drawn.
+
 ### Cost of the harbour
 
 The harbour adds 42 new port pieces: buildings, cranes, floats, pontoons and freight. As whole pictures they need 46.7 MiB. Counting each different 8 px tile once brings that to 7.0, plus 1.1 for their light. The budget below holds both. The tile figure is a count, not a tested rebuild. Joining the scenes added no new port art: the headland, wood, gardens, net ground and buoys use the game’s own ground, tree, plant, coast and buoy kits.
@@ -146,19 +183,20 @@ The [kit README](../art/rigs/main-port-city-kit/README.md#the-working-harbour) h
 
 Costs are **planning envelopes in MiB**, RGBA32, one south-camera facing, no mips. They cover unique packed cells and glass/sign masks where needed. Repeats use the same textures. Full 4× review sheets are never runtime textures. Budget the landmarks as sliced repeated bays. A single whole-hotel exterior and glow would cost more. The final atlas needs native profiling.
 
-| Group | Pieces, footprint in metres | Night | In the first key scene, MiB | In the harbour, MiB | Still to draw, MiB |
-|---|---|---|---:|---:|---:|
-| Block and street | Stone walk 4 × 4, kerb 4 × 1, loading cut 4 × 2 | Street lamps | | | 0.5 |
-| Row buildings | Three front shops as whole pictures; 22 town buildings from shared parts; the old streets still to come | Individual sash glass, hours on fascia | 9.56 | | 5.7 |
-| Landmarks | Soundings House 24 × 14 with setback rooms; Exchange 20 × 12 with clock lantern; Beacon Chapel 14 × 22 with two spires | Hotel occupancy, office glass, muted lancets | 5.76 | | |
-| Pier and terminal | Freight shed 26 × 13 and quay crane; the terminal, cold store, fish hall, cranes, floats, pontoons and freight boxes, from shared tiles | Typed quay lamps, cab panes, terminal and float lights | 3.23 | 8.2 | |
-| Park | Battery bank 8 × 5 and lookout pad 5 × 4 | Path lamps only | | | 1 |
-| Street furniture | Market stalls and string lights; cast lamp 0.6 × 0.6; café table and shade 2.4 × 2.4 | Lamp emitter, table unlit | 0.37 | | 0.5 |
-| Signs | Bar blade 1.2 × 0.25; fascia 4 × 0.2 | Same-pivot letter masks, hours | | | 0.5 |
-| Bridge | 12 × 10 repeat span, 10 × 8 abutment | Navigation lamps on outer faces | | | 2.5 |
-| **Total new, 37.8 of 38** | Excludes reused assets, hulls, interiors and review sheets | | **18.9** | **8.2** | **10.7** |
+| Group | Pieces, footprint in metres | Night | In the first key scene, MiB | In the harbour, MiB | In the region, MiB | Still to draw, MiB |
+|---|---|---|---:|---:|---:|---:|
+| Block and street | Stone walk 4 × 4, kerb 4 × 1, loading cut 4 × 2 | Street lamps | | | | 0.5 |
+| Row buildings | Three front shops as whole pictures; 22 town buildings from shared parts; 22 more for the old streets, the yards and Battery Wood | Individual sash glass, hours on fascia | 9.56 | | 4.8 | |
+| Landmarks | Soundings House 24 × 14 with setback rooms; Exchange 20 × 12 with clock lantern; Beacon Chapel 14 × 22 with two spires | Hotel occupancy, office glass, muted lancets | 5.76 | | | |
+| Pier and terminal | Freight shed 26 × 13 and quay crane; the terminal, cold store, fish hall, cranes, floats, pontoons and freight boxes, from shared tiles | Typed quay lamps, cab panes, terminal and float lights | 3.23 | 8.2 | | |
+| Park | Lookout pad 5 × 4. The battery bank and shelter are drawn and counted with the buildings | Path lamps only | | | | 0.5 |
+| Street furniture | Market stalls and string lights; cast lamp 0.6 × 0.6; café table and shade 2.4 × 2.4 | Lamp emitter, table unlit | 0.37 | | | 0.5 |
+| Signs | Bar blade 1.2 × 0.25; fascia 4 × 0.2 | Same-pivot letter masks, hours | | | | 0.5 |
+| Bridges | Two road bridges from one design, 168 m with their ramps, from the town bridge’s own parts | Lamps on both walks, channel lamps on the south side | | | 1.1 | |
+| Racetrack and siding | Rails, stand and judges’ box; track, three cars and a buffer | None | | | 0.8 | |
+| **Total new, 33.8 of 38** | Excludes reused assets, hulls, interiors and review sheets | | **18.9** | **8.2** | **6.7** | **2.0** |
 
-The old streets, bridgehead and Battery Wood have 51 buildings still to place. A repeat adds no texture, and a new design adds about 0.2 MiB of parts and light, going by the 22 already drawn. The 5.7 MiB line holds about 25 new designs, so the 51 would be those and repeats. Keep repeats out of the same screen, and give each street its own mix of cladding.
+The 51 buildings of the old streets, the yards, the far bank and Battery Wood use 51 designs. Five are row fronts the waterfront already has. Twenty-two are new and the port’s own. The other 24 are houses, flats, barns and highway shops the game already has. The region column counts each different 8 px tile once, with light as one channel. As whole pictures those pieces need 11.7 MiB. The region also has to load about 10.7 MiB, by the same count, of the game’s existing art: those houses and shops, plants, farm and golf pieces and small boats. The first two columns left such reused pieces out, so this one does too.
 
 ## Release order
 
@@ -178,8 +216,13 @@ The old streets, bridgehead and Battery Wood have 51 buildings still to place. A
 - Give the port its own post office and chandlery. Nine Mile Creek’s are scale references only.
 - Match the trees to the rest of the scene at dusk. The tree kit needed no change, since the game’s own day and night colour does this.
 
+- Keep every building: 162, against the 96 first set.
+- Join the waterfront to the original chart, with the North, East and West Rivers.
+- Boats up to lobster-boat size pass under the bridges.
+
 Still to decide:
 
-- **Number of buildings.** The first extent was set at 96, before the harbour was asked for. The drawn waterfront alone now holds 111. With the 51 planned for the old streets, the bridgehead and Battery Wood, the finished city comes to about 162. Keeping them all is recommended: they are inside the 38 MiB, since they come from the same shared parts. The other way is to leave most of the old streets as gardens and trees.
+- **The way in from the north-west.** The North River has a road bridge here, as on the first chart. The world plan also allows for a ferry. The bridge is drawn; a ferry landing could stand in its place or beside it.
+- **The top of the map.** The old streets hold their 34 buildings and stop at fields. If the city should fill the map to its north edge, that is more buildings than the 162.
 
 [Proofs, rig sources and local import sequence](../art/rigs/main-port-city-kit/README.md)

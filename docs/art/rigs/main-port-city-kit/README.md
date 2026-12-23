@@ -1,12 +1,125 @@
 # Finnigan’s Landing · exterior studies
 
-![The whole waterfront by day](proofs/waterfront/whole-day.png)
+![The whole region by day](proofs/region/whole-day.png)
 
 [Region design, berth dimensions and piece budget](../../../design/main-port-city.md)
 
+## The whole region
+
+The joined waterfront now stands in its own country: the first chart’s neck of land between the North and East Rivers, with the West River across from it. The region is 1,280 × 720 m, in the game’s own view at 32 px to the metre. At full size that is 40,960 × 23,040 px. It is shown whole at one tenth, and cut at full size into 17 mini regions: the waterfront’s eight and nine more. [The region chart shows the cuts](proofs/region.png).
+
+| Mini region | Size | By day | At dusk |
+|---|---|---|---|
+| Whole region, at one tenth | 1,280 × 720 m | [picture](proofs/region/whole-day.png) | [picture](proofs/region/whole-dusk.png) |
+| 9 · North River bridge | 136 × 92 m, 4352 × 2944 px | [1×](proofs/region/9-north-bridge-day.png) | [1×](proofs/region/9-north-bridge-dusk.png) |
+| 10 · West River | 136 × 100 m, 4352 × 3200 px | [1×](proofs/region/10-west-river-day.png) | [1×](proofs/region/10-west-river-dusk.png) |
+| 11 · River shore | 76 × 136 m, 2432 × 4352 px | [1×](proofs/region/11-river-shore-day.png) | [1×](proofs/region/11-river-shore-dusk.png) |
+| 12 · Old streets | 136 × 92 m, 4352 × 2944 px | [1×](proofs/region/12-old-streets-day.png) | [1×](proofs/region/12-old-streets-dusk.png) |
+| 13 · Freight yards | 184 × 92 m, 5888 × 2944 px | [1×](proofs/region/13-freight-yards-day.png) | [1×](proofs/region/13-freight-yards-dusk.png) |
+| 14 · East River bridge | 160 × 92 m, 5120 × 2944 px | [1×](proofs/region/14-east-bridge-day.png) | [1×](proofs/region/14-east-bridge-dusk.png) |
+| 15 · Far bank | 116 × 92 m, 3712 × 2944 px | [1×](proofs/region/15-far-bank-day.png) | [1×](proofs/region/15-far-bank-dusk.png) |
+| 16 · Rocky Point | 144 × 100 m, 4608 × 3200 px | [1×](proofs/region/16-rocky-point-day.png) | [1×](proofs/region/16-rocky-point-dusk.png) |
+| 17 · Racetrack | 136 × 92 m, 4352 × 2944 px | [1×](proofs/region/17-racetrack-day.png) | [1×](proofs/region/17-racetrack-dusk.png) |
+
+| Mini region | Buildings | Boats | Vehicles | Villager cells | Trees |
+|---|---:|---:|---:|---:|---:|
+| Waterfront | 111 | 162 | 136 | 297 | 540 |
+| 9 · North River bridge | 0 | 8 | 5 | 6 | 29 |
+| 10 · West River | 0 | 7 | 0 | 4 | 6 |
+| 11 · River shore | 2 | 6 | 0 | 5 | 113 |
+| 12 · Old streets | 15 | 0 | 10 | 27 | 58 |
+| 13 · Freight yards | 3 | 0 | 10 | 11 | 27 |
+| 14 · East River bridge | 0 | 12 | 4 | 12 | 9 |
+| 15 · Far bank | 7 | 0 | 8 | 6 | 58 |
+| 16 · Rocky Point | 0 | 5 | 3 | 9 | 65 |
+| 17 · Racetrack | 0 | 0 | 10 | 27 | 19 |
+| The rest | 24 | 74 | 40 | 63 | 4,456 |
+| **All** | **162** | **274** | **226** | **467** | **5,380** |
+
+“Waterfront” is the eight regions in the next section. “The rest” is the country between the cuts, shown in the whole picture only.
+
+### How it is drawn
+
+- **One plan.** `scene/plan-region.cjs` takes the waterfront’s plan as it is, in the waterfront’s own metres, and adds the rivers, roads, fields and links around it. `scene/regionLand.cjs` holds the shape of the land and the river beds. `scene/regionLife.cjs` places everything that stands or floats.
+- **The land is one line.** The shore, the channels, the marsh and the banks come from the same few curves, so the chart, the ground and the placing agree.
+- **Ground in squares.** Open country is drawn in 219 squares of 64 m. Shores and roads go through the full ground, road and tide kits. Plain field and deep water repeat one lit tile, which is what makes a map this size possible.
+- **Bridges a lobster boat can pass.** `scene/regionBridge.cjs` draws the deck level and then steps its columns up by a set rule, so rails, posts and lamps stay upright. The rule is in `scene/regionLand.cjs`. People and cars take their height from it. The middle span is 24 m between piers and leaves 5.9 m of clear height at the highest spring tide. The 12 m lobster boat needs 5.85 m with her aerials up.
+- **Banks only where the camera sees them.** The view is from the south, so red and earth banks show their faces on shores that face south. Shores that face north show their turf edge.
+
+### Where the new pieces come from
+
+| In the region | Rig and pass | Changed here |
+|---|---|---|
+| Two road bridges | `nmc-set-pieces-kit` route bridge, the town bridge’s own parts | One design used twice. Turned east–west, raised over the channel, 168 m with its ramps, on six piers. Walks widened to meet the street, channel lamps on the south side |
+| Painted rows, school, clinic, brick terrace, flats | The town builder, as on the waterfront | New colours and fronts, SCHOOL and CLINIC boards |
+| Nine old-street houses | `north-creek` creek house | New shapes and colours from its own options |
+| Walk-up and terrace | `nmc-missing-buildings-kit` | Nothing |
+| Seven more houses, two cottages, village store, hall, farmhouse, barn | Cumberland’s village, houses and resort kits | Nothing but the board on the hall |
+| Three shore houses and the house by the brook | `rice-point-kit` | Nothing |
+| Service station, truck shop, truck dealer, gym | `nmc-outskirts-1` | Boards lettered; another village’s name taken off |
+| Timber store, sheds and racks | `plaza-stores`, `nmc-main-street-plaza-kit` | One small repair to the store’s shade |
+| Lighthouse, oil house | `lighthouse-rig-kit-v2`, the coast tower | Its own clapboard and band options |
+| Golf links, farm gear, fences, crops | `cmb-course-kit`, `cmb-yard-kit`, `island-yard-kit`, `yard-landscaping-kit` | Bunkers and hay stands arranged from the kits’ own grass and sand |
+| Shore plants, land plants, trees, rocks, banks | `plants-shore-6`, `plants-land-6`, tree rig 7, coast 11 | Nothing |
+| Oyster skiffs, lease scow, mussel boat, canoes, herons | Each from its newest standalone rig | Nothing |
+| Fields, marsh, mud, bars and rivers | Ground pass 10 and terrain pass 9 with its tide | Nothing |
+
+New drawing, and why nothing older could be extended: a **racetrack** with its rail, stand and judges’ box, a **siding** with two box cars and a tank car, and the **battery, shelter and fishing stand** in Battery Wood. No kit has them. All are built from the town builder’s own boxes, boards and shingles.
+
+### Texture cost of the region
+
+RGBA32, one facing, each cell once. The tile column counts each different 8 px tile once. It is a count, not a tested rebuild. Light is one channel, in the 32 px tiles that hold any.
+
+| Group | Cells | Whole pictures, MiB | Different 8 px tiles, MiB | Light, MiB |
+|---|---:|---:|---:|---:|
+| Buildings of the port’s own | 22 | 11.74 | 4.56 | 0.26 |
+| Bridges | 2 | 19.76 | 1.00 | 0.07 |
+| Racetrack | 34 | 1.46 | 0.52 | 0.00 |
+| Rail siding | 5 | 0.86 | 0.31 | 0.00 |
+| Pieces from other kits | 140 | 28.43 | 10.06 | 0.60 |
+
+The port’s own new art comes to 6.7 MiB, which brings the city to 33.8 of its 38. The last row is art other towns already use. It is not new, but this region must load it too.
+
+### What changed on the waterfront
+
+- **Trees cast shade.** The ground’s half-shade copy came out the same as full sun, so no tree threw a shadow in the last pictures. Leaf shade is now laid at the ground kit’s own strength, 55 parts in 100 of full shade. All eight day pictures are redrawn for this.
+- **Streets run on.** The lanes that stopped at the waterfront’s top edge now come down from the old streets.
+- **One track under the four cranes.** Each stood on its own short piece of rail. One crane and a stack of boxes moved up to 2.4 m to meet it.
+- **A house out of the road.** The navy row house stood in the line of Cooper Street, now that the street runs through. It moved to the back row by the marinas. The first scene’s lean shed is left out, since it stood out on the back lane. It was never one of the 162.
+- **Trailers with their trucks.** Three that stood alone on the shore road are trucks now.
+- **Lines ashore.** Five more boats at the Fish Quay are tied up. The bows of three boats were open in the pictures and are closed, and the green buoys no longer rust orange.
+- Every other building, berth and boat is where it was.
+
+### What still reads wrong in the region
+
+- The rail siding has no line in or out. It is two tracks between buffers.
+- The rail shed, the barns and some of the garages have no lit window at dusk. River shore has no lamp at all, so it goes very dark.
+- The service station, the truck dealer and the sheds light up cool green-white at dusk, from their own kits, beside the town’s warm windows.
+- Two old-street houses keep a faint, thin orange line along the roof ridge at dusk.
+- The bridges’ brick walks read a little like planks, as they do on the town bridge they come from. Paving changes in a hard line at each bridge end.
+- The clay of the racetrack repeats every 16 m.
+- The golf bunkers are regular ovals. People on docks cast no shade on the boards.
+- The stairs on the bunker tanks read as loose planks, and their handrails go orange at dusk.
+- The wet band on the beaches ends in a hard upright edge in a few places. That is the shore kit’s, and is written down for a later job.
+- The river flats dry at low water, so only small open boats lie on them. Keel boats are moored in the deeper water at the mouths.
+
+Every mini region was looked at whole and at native size, by day and at dusk, and doubtful places at four times. A second look went over them again after the first round of mends. All 15 cuts between mini regions were drawn a second time in one go, by day and at dusk, and differ by no pixel. No fixed light in the region is brighter than the Exchange clock. The plan was checked by script for buildings that overlap, vehicles off the road, people in water, moorings in the marked channels, and boats too tall for the bridge above them.
+
+### Rebuild the region
+
+```sh
+scene/build.sh /tmp/landing region
+for w in region region-joins port; do python3 scene/sheets.py /tmp/landing/out proofs $w; done
+python3 chart.py && python3 scene/harbour_chart.py proofs
+```
+
+The ground took about 80 minutes here on four processes, and the pictures about 5 minutes more. The bank needs the palette pictures from LFS named under the waterfront’s own steps.
+
 ## The joined waterfront
 
-The first key scene and the four harbour scenes are now one waterfront, 741 × 264 m, in the game’s own view at 32 px to the metre. At full size that is 23,712 × 8,448 px, so it is cut into eight mini regions. [The plan shows the cuts](proofs/harbour-plan.png) and [the region chart shows where it lies](proofs/region.png).
+![The whole waterfront by day](proofs/waterfront/whole-day.png)
+
+The first key scene and the four harbour scenes are one waterfront, 741 × 264 m, in the game’s own view at 32 px to the metre. At full size that is 23,712 × 8,448 px, so it is cut into eight mini regions. [The plan shows the cuts](proofs/harbour-plan.png) and [the region chart shows where it lies](proofs/region.png).
 
 | Mini region | Size | By day | At dusk |
 |---|---|---|---|
@@ -25,14 +138,14 @@ A window over each join at exact 4×: wood to marinas ([day](proofs/waterfront/j
 | Mini region | Buildings | Boats and ships | Vehicles | Villager cells | Trees |
 |---|---:|---:|---:|---:|---:|
 | 1 · Battery Wood | 0 | 4 | 3 | 12 | 259 |
-| 2 · The marinas | 32 | 42 | 21 | 107 | 80 |
-| 3 · The Landing | 31 | 21 | 23 | 61 | 34 |
+| 2 · The marinas | 33 | 42 | 21 | 107 | 80 |
+| 3 · The Landing | 30 | 21 | 23 | 61 | 34 |
 | 4 · The Fish Quay | 17 | 22 | 19 | 31 | 3 |
-| 5 · The Long Quay | 25 | 18 | 52 | 32 | 6 |
+| 5 · The Long Quay | 25 | 18 | 53 | 33 | 6 |
 | 6 · The Passenger Mole | 6 | 32 | 17 | 53 | 158 |
 | 7 · The Fairway | 0 | 14 | 0 | 0 | 0 |
 | 8 · The Turning Basin | 0 | 9 | 0 | 0 | 0 |
-| **All** | **111** | **162** | **135** | **296** | **540** |
+| **All** | **111** | **162** | **136** | **297** | **540** |
 
 ### How the scenes were joined
 
@@ -40,7 +153,7 @@ A window over each join at exact 4×: wood to marinas ([day](proofs/waterfront/j
 - **The quay steps out once**, by 14 m, where the Fish Quay ends and the 8 m water begins.
 - **Battery Wood** is new. The headland road and the boardwalk run through it to the mole, with a red bank down to the cove.
 - **Third row.** Some street buildings moved back to a third row, as the first scene has. Gardens, a net ground and a trailer yard fill the ground between. One shop was dropped where the marinas meet the Landing. No building was added.
-- **No shop front twice on one screen.** Five were changed for this. The navy and ochre row houses still repeat 55 m apart.
+- **No shop front twice on one screen.** Five were changed for this. The navy row house still repeats 44 m apart, and the ochre one 55 m.
 - **Channel marks.** Green cans to port and red nuns to starboard, coming in.
 
 ### Newer kits taken up
