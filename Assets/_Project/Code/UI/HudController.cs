@@ -524,6 +524,10 @@ namespace HiddenHarbours.UI
                 atHelm ? helm.Style : HelmControlStyle.None,
                 atHelm ? helm.Fit : HelmFit.None,
                 in covered, HudScreen.Width, HudScreen.Height);
+            if (placement == NavClusterPlacement.BottomCentre &&
+                HelmHullView.TryScreenRect(helm as Component, Camera.main, HudScreen.Width, HudScreen.Height, out Rect hull) &&
+                hull.Overlaps(HelmHudSuppression.NavClusterScreenRect(placement, HudScreen.Width, HudScreen.Height)))
+                placement = NavClusterPlacement.ClearOfTheDash;
             SetNavPlacement(placement,
                 HelmHudSuppression.NavClusterLiftRef(placement, in covered, HudScreen.Width, HudScreen.Height));
             if (placement == NavClusterPlacement.Hidden) return;   // nothing to format into hidden labels

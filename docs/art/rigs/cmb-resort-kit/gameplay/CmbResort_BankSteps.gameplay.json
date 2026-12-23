@@ -1,0 +1,153 @@
+{
+ "schema": "hidden-harbours/cmb-resort-piece@1",
+ "generatedBy": "cmb-resort-kit/bake.cjs, CmbResortPieces 1.0 (2026-12-05: Group B)",
+ "key": "CmbResort_BankSteps",
+ "piece": "bankSteps",
+ "kind": "cmbBankSteps",
+ "name": "The marina steps",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_resort"
+ ],
+ "ids": [
+  "structure.cmb_marina_steps"
+ ],
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbResort_BankSteps.png",
+  "w": 160,
+  "h": 556,
+  "pivotPx": [
+   67,
+   283
+  ],
+  "pivotUnity": [
+   0.41875,
+   0.491007
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 1.8,
+  "d": 24.37,
+  "h": 2.2,
+  "floor": 0.59
+ },
+ "bounds": {
+  "e": [
+   -2.07,
+   2.873
+  ],
+  "n": [
+   -11,
+   13.218
+  ],
+  "z": [
+   -1.86,
+   1.368
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -1.5,
+  1.5,
+  -12,
+  12
+ ],
+ "layer": "ground",
+ "walk": "deck",
+ "mount": "ground",
+ "colliders": [],
+ "decks": [
+  {
+   "id": "flight1",
+   "floor": [
+    0.59,
+    0.06
+   ],
+   "pts": [
+    [
+     1.127,
+     13.218
+    ],
+    [
+     -1.9,
+     1.111
+    ],
+    [
+     -0.1,
+     0.889
+    ],
+    [
+     2.873,
+     12.782
+    ]
+   ]
+  },
+  {
+   "id": "flight2",
+   "floor": [
+    0.06,
+    -1.61
+   ],
+   "pts": [
+    [
+     -1.9,
+     1.111
+    ],
+    [
+     -1.9,
+     -11
+    ],
+    [
+     -0.1,
+     -11
+    ],
+    [
+     -0.1,
+     0.889
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -11,
+  "pivotYOffsetUnits": -7.071,
+  "note": "A deck on the ground: it sorts under anything standing on or beside it (layer ground)."
+ },
+ "stations": [],
+ "options": {
+  "pts": [
+   [
+    2,
+    13
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    -11
+   ]
+  ],
+  "zs": [
+   0.59,
+   0.06,
+   -1.61
+  ]
+ },
+ "map": null,
+ "boards": [],
+ "fronts": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

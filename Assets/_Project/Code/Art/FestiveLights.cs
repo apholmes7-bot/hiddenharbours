@@ -12,12 +12,27 @@ namespace HiddenHarbours.Art
     public sealed class FestiveLights : MonoBehaviour
     {
         [Serializable]
-        public sealed class Layout
+        public class Layout
         {
             public string region;
             public int ppu;
             public float strength;
             public Piece[] pieces;
+        }
+
+        [Serializable]
+        public sealed class Catalog : Layout
+        {
+            // Keep the original island layout at the root for older readers.
+            public Layout[] regions;
+            public Layout ForScene(string name)
+            {
+                if (region == name) return this;
+                if (regions != null)
+                    foreach (var entry in regions)
+                        if (entry.region == name) return entry;
+                return null;
+            }
         }
 
         [Serializable]
@@ -92,7 +107,7 @@ namespace HiddenHarbours.Art
 
         static void Loaded(Scene scene, LoadSceneMode mode)
         {
-            if (!scene.isLoaded || scene.name != "StPeters") return;
+            if (!scene.isLoaded || (scene.name != "StPeters" && scene.name != "NineMileCreek")) return;
             var host = new GameObject(nameof(FestiveLights));
             SceneManager.MoveGameObjectToScene(host, scene);
             host.AddComponent<FestiveLights>();
@@ -190,15 +205,19 @@ namespace HiddenHarbours.Art
         {
             _built = true;
             if (!config.FestiveLayout || !config.FestiveAtlas || !config.FestiveMaterial) return;
-            _layout = JsonUtility.FromJson<Layout>(config.FestiveLayout.text);
-            if (_layout.region != gameObject.scene.name) return;
+            _layout = JsonUtility.FromJson<Catalog>(config.FestiveLayout.text).ForScene(gameObject.scene.name);
+            if (_layout == null) return;
             _threshold = config.FestiveMaterial.GetFloat("_EmitGateThreshold");
             _softness = config.FestiveMaterial.GetFloat("_EmitGateSoftness");
             _block = new MaterialPropertyBlock();
             var sites = new Dictionary<(string, int), IFestiveSite>();
             var vessels = new Dictionary<string, Transform>();
+            var street = new Dictionary<string, SpriteRenderer>();
             foreach (var root in gameObject.scene.GetRootGameObjects())
             {
+                if (_layout.region == "NineMileCreek")
+                    foreach (var renderer in root.GetComponentsInChildren<SpriteRenderer>(true))
+                        if (renderer.sprite) street[renderer.name] = renderer;
                 foreach (var site in root.GetComponentsInChildren<IFestiveSite>(true))
                 {
                     sites[(site.Ground.name, site.Facing)] = site;
@@ -219,6 +238,11 @@ namespace HiddenHarbours.Art
                     hull = host.GetComponentInChildren<IsoFacetHullRenderer>(true);
                     if (!hull) continue;
                 }
+                else if ((p.slot == "facade" || p.slot == "green") && street.TryGetValue(p.host, out var sprite))
+                {
+                    host = sprite.transform;
+                    if (p.slot == "facade") surface = sprite;
+                }
                 else
                 {
                     if (!sites.TryGetValue((p.host, p.face), out var site)) continue;
@@ -233,7 +257,7 @@ namespace HiddenHarbours.Art
                 root.transform.position = host.position + new Vector3(p.footX, p.footY) / _layout.ppu;
                 root.transform.SetParent(host, true);
                 var group = root.AddComponent<SortingGroup>();
-                group.sortingOrder = p.slot == "shell"
+                group.sortingOrder = p.slot == "shell" || p.slot == "facade"
                     ? surface.sortingOrder + 1 : FootOrder(root.transform.position.y);
                 if (surface) group.sortingLayerID = surface.sortingLayerID;
                 var mount = new Mount { Root = root, Trim = Layer(false), Surface = surface,

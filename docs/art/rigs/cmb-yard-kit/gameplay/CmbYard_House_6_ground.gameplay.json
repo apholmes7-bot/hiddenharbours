@@ -1,0 +1,51 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_House_6_ground",
+ "kind": "cmbYardGround",
+ "name": "Painting day: a door across two sawhorses, tins of teal, a bucket",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_route_house_1",
+ "scene": "keyscene.cmb_route_91",
+ "at": [
+  -171.6,
+  -237.75
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_route_91, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_House_6_ground.png",
+  "w": 187,
+  "h": 28,
+  "pivotPx": [
+   73,
+   13
+  ],
+  "pivotUnity": [
+   0.390374,
+   0.535714
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 6.45,
+  "d": 1.05
+ },
+ "layer": "floor",
+ "walk": "on",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": null,
+  "pivotYOffsetUnits": null,
+  "note": "lies on the ground, under everything"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

@@ -1,0 +1,2205 @@
+{
+ "schema": "hidden-harbours/cmb-yard-today@1",
+ "note": "What stands around Cumberland’s buildings and on its docks. Written by bake.cjs; do not edit by hand.",
+ "kit": {
+  "folder": "docs/art/rigs/cmb-yard-kit",
+  "scripts": [
+   {
+    "path": "nmc-set-pieces-kit/lib/weatherSky.js",
+    "sha256Lf": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"
+   },
+   {
+    "path": "nmc-set-pieces-kit/lib/coastalPass.js",
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
+   },
+   {
+    "path": "plaza-stores/nmcStores.js",
+    "sha256Lf": "823ce694e88354c29183bf2f1ac613bc5cb17ac2066ad05ec074601f576452c8"
+   },
+   {
+    "path": "nmc-shore-kit/lib/shoreLaneLib.js",
+    "sha256Lf": "439e3c535a6e169c0af496e28b982c3cd66c636b259c537ac6510a273715cba1"
+   },
+   {
+    "path": "cmb-finish/cmbFinish.js",
+    "sha256Lf": "ecf528cc876e89e8baf1b60be6b8950e948d70f6967b932552f1802653d7c705"
+   },
+   {
+    "path": "cmb-finish/cmbDetails.js",
+    "sha256Lf": "96301f7e0450d5a004af03c9b9580e11d76f56939927d11db3a93f0f1bfb451d"
+   },
+   {
+    "path": "cmb-marina-kit/cmbMarinaPieces.js",
+    "sha256Lf": "0e8eeb81ec5e02d6f3c17ce29fb8f3fce16cd7ea6cd463c47c7b61357dd23298"
+   },
+   {
+    "path": "cmb-resort-kit/cmbResortPieces.js",
+    "sha256Lf": "ff06fb946a4eb827af69907c9a3e4ea48ee615351e7e10040c530932a14a2f9c"
+   },
+   {
+    "path": "cmb-course-kit/cmbCoursePieces.js",
+    "sha256Lf": "93e44aba8c2b4ca6058a6a273448c8ab2332bcc49a22f7573c3279c676894f23"
+   },
+   {
+    "path": "north-creek/nmcCreekHouses.js",
+    "sha256Lf": "e77506ca97083142c1656a7a1b0aa59935e5bc2699a9871daff034b21644abc3"
+   },
+   {
+    "path": "south-shore/nmcShoreEstates.js",
+    "sha256Lf": "e9c245ba748caa6d5e4bad97657f64bb816cb2cdd14d143f99071a46292dc384"
+   },
+   {
+    "path": "nmc-shore-kit/nmcShorePieces.js",
+    "sha256Lf": "f9eae7fa2b27564053a6f808e6428de7840076a4a852e1797e751337dd023f42"
+   },
+   {
+    "path": "main-street/nmcMainStreet.js",
+    "sha256Lf": "da85e4557b0fc5388be06959449c6ee797a053da7cad692af56b2d7b2a8f4941"
+   },
+   {
+    "path": "cmb-houses-kit/cmbHousesPieces.js",
+    "sha256Lf": "bafa46598a879483cbb1fb4acf81962964e131d4b90c8498e1d28688f3790621"
+   },
+   {
+    "path": "cmb-shore-kit/cmbShorePieces.js",
+    "sha256Lf": "fb8e2fa914475cdd83fab7bf48b368e08fbf1bfbe05edd8836c6b53a7da48be9"
+   },
+   {
+    "path": "island-yard-kit/islandYardPieces.js",
+    "sha256Lf": "41901a9f1680562758f4d8e510b00c02fe4599fe0d3248408250d74494999272"
+   },
+   {
+    "path": "cmb-yard-kit/cmbYardPieces.js",
+    "sha256Lf": "1b12215a08726fe2220879f0fc25525e0563b1200d531c581c1e319067489ec9"
+   },
+   {
+    "path": "cmb-yard-kit/cmbYardGroups.js",
+    "sha256Lf": "dee69bdad9870570b02d8cffe8684469440a13f6ce5df38cb0cffdf719ef30e6"
+   }
+  ],
+  "revision": "1.0"
+ },
+ "bake": {
+  "sky": {
+   "time": 14,
+   "cloud": 0.1,
+   "wind": 0.3
+  },
+  "outline": false,
+  "ppu": 32,
+  "night": "none"
+ },
+ "sprites": [
+  {
+   "name": "CmbYard_Barn_North",
+   "group": "Barn_North",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_north_farm_barn",
+   "scene": "keyscene.cmb_fork",
+   "at": [
+    -287.6,
+    142
+   ],
+   "z": 6,
+   "file": "CmbYard_Barn_North.png",
+   "w": 169,
+   "h": 71,
+   "pivotPx": [
+    79,
+    49
+   ],
+   "sidecar": "gameplay/CmbYard_Barn_North.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Barn_North_b",
+   "group": "Barn_North_b",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_north_farm_barn",
+   "scene": "keyscene.cmb_fork",
+   "at": [
+    -266.3,
+    139
+   ],
+   "z": 6,
+   "file": "CmbYard_Barn_North_b.png",
+   "w": 138,
+   "h": 66,
+   "pivotPx": [
+    51,
+    39
+   ],
+   "sidecar": "gameplay/CmbYard_Barn_North_b.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Barn_North_b_ground",
+   "group": "Barn_North_b",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_north_farm_barn",
+   "scene": "keyscene.cmb_fork",
+   "at": [
+    -266.3,
+    139
+   ],
+   "z": 6,
+   "file": "CmbYard_Barn_North_b_ground.png",
+   "w": 183,
+   "h": 44,
+   "pivotPx": [
+    81,
+    20
+   ],
+   "sidecar": "gameplay/CmbYard_Barn_North_b_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Barn_North_ground",
+   "group": "Barn_North",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_north_farm_barn",
+   "scene": "keyscene.cmb_fork",
+   "at": [
+    -287.6,
+    142
+   ],
+   "z": 6,
+   "file": "CmbYard_Barn_North_ground.png",
+   "w": 203,
+   "h": 52,
+   "pivotPx": [
+    82,
+    24
+   ],
+   "sidecar": "gameplay/CmbYard_Barn_North_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Barn_South",
+   "group": "Barn_South",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_south_farm_barn",
+   "scene": "keyscene.cmb_fork",
+   "at": [
+    -313.6,
+    -171.8
+   ],
+   "z": 6,
+   "file": "CmbYard_Barn_South.png",
+   "w": 202,
+   "h": 124,
+   "pivotPx": [
+    96,
+    87
+   ],
+   "sidecar": "gameplay/CmbYard_Barn_South.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Barn_South_b",
+   "group": "Barn_South_b",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_south_farm_barn",
+   "scene": "keyscene.cmb_fork",
+   "at": [
+    -299.5,
+    -175.5
+   ],
+   "z": 6,
+   "file": "CmbYard_Barn_South_b.png",
+   "w": 56,
+   "h": 36,
+   "pivotPx": [
+    25,
+    27
+   ],
+   "sidecar": "gameplay/CmbYard_Barn_South_b.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Barn_South_b_ground",
+   "group": "Barn_South_b",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_south_farm_barn",
+   "scene": "keyscene.cmb_fork",
+   "at": [
+    -299.5,
+    -175.5
+   ],
+   "z": 6,
+   "file": "CmbYard_Barn_South_b_ground.png",
+   "w": 99,
+   "h": 22,
+   "pivotPx": [
+    49,
+    9
+   ],
+   "sidecar": "gameplay/CmbYard_Barn_South_b_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Barn_South_ground",
+   "group": "Barn_South",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_south_farm_barn",
+   "scene": "keyscene.cmb_fork",
+   "at": [
+    -313.6,
+    -171.8
+   ],
+   "z": 6,
+   "file": "CmbYard_Barn_South_ground.png",
+   "w": 256,
+   "h": 64,
+   "pivotPx": [
+    129,
+    20
+   ],
+   "sidecar": "gameplay/CmbYard_Barn_South_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_BoatShed",
+   "group": "BoatShed",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_marina_shed",
+   "scene": "keyscene.cmb_marina_ashore",
+   "at": [
+    233.2,
+    -118.2
+   ],
+   "z": 3.4,
+   "file": "CmbYard_BoatShed.png",
+   "w": 149,
+   "h": 87,
+   "pivotPx": [
+    87,
+    57
+   ],
+   "sidecar": "gameplay/CmbYard_BoatShed.gameplay.json"
+  },
+  {
+   "name": "CmbYard_BoatShed_b",
+   "group": "BoatShed_b",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_marina_shed",
+   "scene": "keyscene.cmb_marina_ashore",
+   "at": [
+    262.2,
+    -119.7
+   ],
+   "z": 3.4,
+   "file": "CmbYard_BoatShed_b.png",
+   "w": 125,
+   "h": 71,
+   "pivotPx": [
+    55,
+    54
+   ],
+   "sidecar": "gameplay/CmbYard_BoatShed_b.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Canteen",
+   "group": "Canteen",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_beach_canteen",
+   "scene": "keyscene.cmb_north_beach",
+   "at": [
+    31.2,
+    -245.7
+   ],
+   "z": 6,
+   "file": "CmbYard_Canteen.png",
+   "w": 210,
+   "h": 54,
+   "pivotPx": [
+    63,
+    35
+   ],
+   "sidecar": "gameplay/CmbYard_Canteen.gameplay.json"
+  },
+  {
+   "name": "CmbYard_CanteenShut",
+   "group": "CanteenShut",
+   "kind": "cmbCanteen",
+   "layer": "state",
+   "near": "structure.cmb_beach_canteen",
+   "stateOf": "CmbShore_Canteen",
+   "scene": "keyscene.cmb_north_beach",
+   "at": [
+    31,
+    -240
+   ],
+   "z": 6,
+   "file": "CmbYard_CanteenShut.png",
+   "w": 214,
+   "h": 222,
+   "pivotPx": [
+    107,
+    160
+   ],
+   "sidecar": "gameplay/CmbYard_CanteenShut.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Canteen_ground",
+   "group": "Canteen",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_beach_canteen",
+   "scene": "keyscene.cmb_north_beach",
+   "at": [
+    31.2,
+    -245.7
+   ],
+   "z": 6,
+   "file": "CmbYard_Canteen_ground.png",
+   "w": 208,
+   "h": 48,
+   "pivotPx": [
+    92,
+    20
+   ],
+   "sidecar": "gameplay/CmbYard_Canteen_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_CartShed",
+   "group": "CartShed",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_cart_shed",
+   "scene": "keyscene.cmb_clubhouse",
+   "at": [
+    203.2,
+    52
+   ],
+   "z": 6,
+   "file": "CmbYard_CartShed.png",
+   "w": 175,
+   "h": 60,
+   "pivotPx": [
+    98,
+    54
+   ],
+   "sidecar": "gameplay/CmbYard_CartShed.gameplay.json"
+  },
+  {
+   "name": "CmbYard_CartShed_ground",
+   "group": "CartShed",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_cart_shed",
+   "scene": "keyscene.cmb_clubhouse",
+   "at": [
+    203.2,
+    52
+   ],
+   "z": 6,
+   "file": "CmbYard_CartShed_ground.png",
+   "w": 206,
+   "h": 43,
+   "pivotPx": [
+    96,
+    22
+   ],
+   "sidecar": "gameplay/CmbYard_CartShed_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Church",
+   "group": "Church",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_church",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -105.4,
+    -39.3
+   ],
+   "z": 6,
+   "file": "CmbYard_Church.png",
+   "w": 181,
+   "h": 57,
+   "pivotPx": [
+    78,
+    38
+   ],
+   "sidecar": "gameplay/CmbYard_Church.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Church_ground",
+   "group": "Church",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_church",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -105.4,
+    -39.3
+   ],
+   "z": 6,
+   "file": "CmbYard_Church_ground.png",
+   "w": 98,
+   "h": 20,
+   "pivotPx": [
+    44,
+    2
+   ],
+   "sidecar": "gameplay/CmbYard_Church_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Clubhouse",
+   "group": "Clubhouse",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_clubhouse",
+   "scene": "keyscene.cmb_clubhouse",
+   "at": [
+    226.5,
+    51.4
+   ],
+   "z": 6,
+   "file": "CmbYard_Clubhouse.png",
+   "w": 176,
+   "h": 54,
+   "pivotPx": [
+    106,
+    36
+   ],
+   "sidecar": "gameplay/CmbYard_Clubhouse.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Clubhouse_ground",
+   "group": "Clubhouse",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_clubhouse",
+   "scene": "keyscene.cmb_clubhouse",
+   "at": [
+    226.5,
+    51.4
+   ],
+   "z": 6,
+   "file": "CmbYard_Clubhouse_ground.png",
+   "w": 97,
+   "h": 16,
+   "pivotPx": [
+    43,
+    2
+   ],
+   "sidecar": "gameplay/CmbYard_Clubhouse_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Cottage_1",
+   "group": "Cottage_1",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_resort_cottage_1",
+   "scene": "keyscene.cmb_resort",
+   "at": [
+    291,
+    -98.6
+   ],
+   "z": 5.1,
+   "file": "CmbYard_Cottage_1.png",
+   "w": 113,
+   "h": 77,
+   "pivotPx": [
+    60,
+    54
+   ],
+   "sidecar": "gameplay/CmbYard_Cottage_1.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Cottage_1_ground",
+   "group": "Cottage_1",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_resort_cottage_1",
+   "scene": "keyscene.cmb_resort",
+   "at": [
+    291,
+    -98.6
+   ],
+   "z": 5.1,
+   "file": "CmbYard_Cottage_1_ground.png",
+   "w": 102,
+   "h": 21,
+   "pivotPx": [
+    52,
+    20
+   ],
+   "sidecar": "gameplay/CmbYard_Cottage_1_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Cottage_2",
+   "group": "Cottage_2",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_resort_cottage_2",
+   "scene": "keyscene.cmb_resort",
+   "at": [
+    310.9,
+    -86.4
+   ],
+   "z": 5.95,
+   "file": "CmbYard_Cottage_2.png",
+   "w": 123,
+   "h": 85,
+   "pivotPx": [
+    68,
+    61
+   ],
+   "sidecar": "gameplay/CmbYard_Cottage_2.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Cottage_2_ground",
+   "group": "Cottage_2",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_resort_cottage_2",
+   "scene": "keyscene.cmb_resort",
+   "at": [
+    310.9,
+    -86.4
+   ],
+   "z": 5.95,
+   "file": "CmbYard_Cottage_2_ground.png",
+   "w": 148,
+   "h": 30,
+   "pivotPx": [
+    72,
+    13
+   ],
+   "sidecar": "gameplay/CmbYard_Cottage_2_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Cottage_3",
+   "group": "Cottage_3",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_resort_cottage_3",
+   "scene": "keyscene.cmb_resort",
+   "at": [
+    292.6,
+    -69.4
+   ],
+   "z": 6,
+   "file": "CmbYard_Cottage_3.png",
+   "w": 159,
+   "h": 94,
+   "pivotPx": [
+    86,
+    60
+   ],
+   "sidecar": "gameplay/CmbYard_Cottage_3.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Cottage_3_ground",
+   "group": "Cottage_3",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_resort_cottage_3",
+   "scene": "keyscene.cmb_resort",
+   "at": [
+    292.6,
+    -69.4
+   ],
+   "z": 6,
+   "file": "CmbYard_Cottage_3_ground.png",
+   "w": 140,
+   "h": 60,
+   "pivotPx": [
+    71,
+    30
+   ],
+   "sidecar": "gameplay/CmbYard_Cottage_3_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Cottage_4",
+   "group": "Cottage_4",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_resort_cottage_4",
+   "scene": "keyscene.cmb_resort",
+   "at": [
+    333.6,
+    -56.6
+   ],
+   "z": 6,
+   "file": "CmbYard_Cottage_4.png",
+   "w": 120,
+   "h": 111,
+   "pivotPx": [
+    60,
+    83
+   ],
+   "sidecar": "gameplay/CmbYard_Cottage_4.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Cottage_4_ground",
+   "group": "Cottage_4",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_resort_cottage_4",
+   "scene": "keyscene.cmb_resort",
+   "at": [
+    333.6,
+    -56.6
+   ],
+   "z": 6,
+   "file": "CmbYard_Cottage_4_ground.png",
+   "w": 101,
+   "h": 41,
+   "pivotPx": [
+    49,
+    6
+   ],
+   "sidecar": "gameplay/CmbYard_Cottage_4_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Dock_Clean",
+   "group": "Dock_Clean",
+   "kind": "cmbDockGroup",
+   "layer": "raised",
+   "near": "float.cmb_t_head",
+   "scene": "keyscene.cmb_marina",
+   "at": [
+    247.8,
+    -159
+   ],
+   "z": 0.5,
+   "file": "CmbYard_Dock_Clean.png",
+   "w": 101,
+   "h": 46,
+   "pivotPx": [
+    54,
+    38
+   ],
+   "sidecar": "gameplay/CmbYard_Dock_Clean.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Dock_East",
+   "group": "Dock_East",
+   "kind": "cmbDockGroup",
+   "layer": "raised",
+   "near": "float.cmb_east_pier",
+   "scene": "keyscene.cmb_marina",
+   "at": [
+    252.65,
+    -144.9
+   ],
+   "z": 0.5,
+   "file": "CmbYard_Dock_East.png",
+   "w": 32,
+   "h": 52,
+   "pivotPx": [
+    10,
+    23
+   ],
+   "sidecar": "gameplay/CmbYard_Dock_East.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Dock_Head_E",
+   "group": "Dock_Head_E",
+   "kind": "cmbDockGroup",
+   "layer": "raised",
+   "near": "float.cmb_t_head",
+   "scene": "keyscene.cmb_marina",
+   "at": [
+    235,
+    -159
+   ],
+   "z": 0.5,
+   "file": "CmbYard_Dock_Head_E.png",
+   "w": 174,
+   "h": 47,
+   "pivotPx": [
+    85,
+    41
+   ],
+   "sidecar": "gameplay/CmbYard_Dock_Head_E.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Dock_Head_W",
+   "group": "Dock_Head_W",
+   "kind": "cmbDockGroup",
+   "layer": "raised",
+   "near": "float.cmb_t_head",
+   "scene": "keyscene.cmb_marina",
+   "at": [
+    206.4,
+    -159
+   ],
+   "z": 0.5,
+   "file": "CmbYard_Dock_Head_W.png",
+   "w": 136,
+   "h": 37,
+   "pivotPx": [
+    62,
+    30
+   ],
+   "sidecar": "gameplay/CmbYard_Dock_Head_W.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Dock_Pier",
+   "group": "Dock_Pier",
+   "kind": "cmbDockGroup",
+   "layer": "raised",
+   "near": "pier.cmb_main_pier",
+   "scene": "keyscene.cmb_marina",
+   "at": [
+    226,
+    -127.4
+   ],
+   "z": 3.4,
+   "file": "CmbYard_Dock_Pier.png",
+   "w": 27,
+   "h": 37,
+   "pivotPx": [
+    15,
+    19
+   ],
+   "sidecar": "gameplay/CmbYard_Dock_Pier.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Farmhouse_North",
+   "group": "Farmhouse_North",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_north_farmhouse",
+   "scene": "keyscene.cmb_fork",
+   "at": [
+    -240.7,
+    113.7
+   ],
+   "z": 6,
+   "file": "CmbYard_Farmhouse_North.png",
+   "w": 269,
+   "h": 83,
+   "pivotPx": [
+    105,
+    74
+   ],
+   "sidecar": "gameplay/CmbYard_Farmhouse_North.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Farmhouse_North_ground",
+   "group": "Farmhouse_North",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_north_farmhouse",
+   "scene": "keyscene.cmb_fork",
+   "at": [
+    -240.7,
+    113.7
+   ],
+   "z": 6,
+   "file": "CmbYard_Farmhouse_North_ground.png",
+   "w": 186,
+   "h": 38,
+   "pivotPx": [
+    102,
+    13
+   ],
+   "sidecar": "gameplay/CmbYard_Farmhouse_North_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Farmhouse_South",
+   "group": "Farmhouse_South",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_south_farmhouse",
+   "scene": "keyscene.cmb_fork",
+   "at": [
+    -262.4,
+    -158
+   ],
+   "z": 6,
+   "file": "CmbYard_Farmhouse_South.png",
+   "w": 234,
+   "h": 91,
+   "pivotPx": [
+    136,
+    69
+   ],
+   "sidecar": "gameplay/CmbYard_Farmhouse_South.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Farmhouse_South_b",
+   "group": "Farmhouse_South_b",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_south_farmhouse",
+   "scene": "keyscene.cmb_fork",
+   "at": [
+    -264.6,
+    -162.4
+   ],
+   "z": 6,
+   "file": "CmbYard_Farmhouse_South_b.png",
+   "w": 239,
+   "h": 105,
+   "pivotPx": [
+    100,
+    73
+   ],
+   "sidecar": "gameplay/CmbYard_Farmhouse_South_b.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Farmhouse_South_b_ground",
+   "group": "Farmhouse_South_b",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_south_farmhouse",
+   "scene": "keyscene.cmb_fork",
+   "at": [
+    -264.6,
+    -162.4
+   ],
+   "z": 6,
+   "file": "CmbYard_Farmhouse_South_b_ground.png",
+   "w": 258,
+   "h": 76,
+   "pivotPx": [
+    123,
+    38
+   ],
+   "sidecar": "gameplay/CmbYard_Farmhouse_South_b_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Farmhouse_South_ground",
+   "group": "Farmhouse_South",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_south_farmhouse",
+   "scene": "keyscene.cmb_fork",
+   "at": [
+    -262.4,
+    -158
+   ],
+   "z": 6,
+   "file": "CmbYard_Farmhouse_South_ground.png",
+   "w": 241,
+   "h": 41,
+   "pivotPx": [
+    137,
+    12
+   ],
+   "sidecar": "gameplay/CmbYard_Farmhouse_South_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Garage_3",
+   "group": "Garage_3",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_garage_3",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -25.7,
+    -17.6
+   ],
+   "z": 6,
+   "file": "CmbYard_Garage_3.png",
+   "w": 133,
+   "h": 85,
+   "pivotPx": [
+    58,
+    62
+   ],
+   "sidecar": "gameplay/CmbYard_Garage_3.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Garage_3_ground",
+   "group": "Garage_3",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_garage_3",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -25.7,
+    -17.6
+   ],
+   "z": 6,
+   "file": "CmbYard_Garage_3_ground.png",
+   "w": 148,
+   "h": 37,
+   "pivotPx": [
+    73,
+    12
+   ],
+   "sidecar": "gameplay/CmbYard_Garage_3_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Garage_4",
+   "group": "Garage_4",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_garage_4",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -0.4,
+    -62.9
+   ],
+   "z": 6,
+   "file": "CmbYard_Garage_4.png",
+   "w": 215,
+   "h": 72,
+   "pivotPx": [
+    83,
+    53
+   ],
+   "sidecar": "gameplay/CmbYard_Garage_4.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Garage_4_ground",
+   "group": "Garage_4",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_garage_4",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -0.4,
+    -62.9
+   ],
+   "z": 6,
+   "file": "CmbYard_Garage_4_ground.png",
+   "w": 221,
+   "h": 39,
+   "pivotPx": [
+    98,
+    15
+   ],
+   "sidecar": "gameplay/CmbYard_Garage_4_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Garage_5",
+   "group": "Garage_5",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_garage_5",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    34.3,
+    -13.8
+   ],
+   "z": 6,
+   "file": "CmbYard_Garage_5.png",
+   "w": 70,
+   "h": 71,
+   "pivotPx": [
+    29,
+    49
+   ],
+   "sidecar": "gameplay/CmbYard_Garage_5.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Garage_5_ground",
+   "group": "Garage_5",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_garage_5",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    34.3,
+    -13.8
+   ],
+   "z": 6,
+   "file": "CmbYard_Garage_5_ground.png",
+   "w": 128,
+   "h": 37,
+   "pivotPx": [
+    63,
+    14
+   ],
+   "sidecar": "gameplay/CmbYard_Garage_5_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Hall",
+   "group": "Hall",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_hall",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -156.6,
+    -58.7
+   ],
+   "z": 6,
+   "file": "CmbYard_Hall.png",
+   "w": 220,
+   "h": 48,
+   "pivotPx": [
+    114,
+    36
+   ],
+   "sidecar": "gameplay/CmbYard_Hall.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Hall_b",
+   "group": "Hall_b",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_hall",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -145.4,
+    -57.3
+   ],
+   "z": 6,
+   "file": "CmbYard_Hall_b.png",
+   "w": 147,
+   "h": 59,
+   "pivotPx": [
+    57,
+    39
+   ],
+   "sidecar": "gameplay/CmbYard_Hall_b.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Hall_b_ground",
+   "group": "Hall_b",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_hall",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -145.4,
+    -57.3
+   ],
+   "z": 6,
+   "file": "CmbYard_Hall_b_ground.png",
+   "w": 157,
+   "h": 33,
+   "pivotPx": [
+    65,
+    10
+   ],
+   "sidecar": "gameplay/CmbYard_Hall_b_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Hall_ground",
+   "group": "Hall",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_hall",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -156.6,
+    -58.7
+   ],
+   "z": 6,
+   "file": "CmbYard_Hall_ground.png",
+   "w": 212,
+   "h": 48,
+   "pivotPx": [
+    114,
+    22
+   ],
+   "sidecar": "gameplay/CmbYard_Hall_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_1",
+   "group": "House_1",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_house_1",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -125.9,
+    -87
+   ],
+   "z": 6,
+   "file": "CmbYard_House_1.png",
+   "w": 175,
+   "h": 88,
+   "pivotPx": [
+    81,
+    63
+   ],
+   "sidecar": "gameplay/CmbYard_House_1.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_1_ground",
+   "group": "House_1",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_house_1",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -125.9,
+    -87
+   ],
+   "z": 6,
+   "file": "CmbYard_House_1_ground.png",
+   "w": 228,
+   "h": 62,
+   "pivotPx": [
+    111,
+    29
+   ],
+   "sidecar": "gameplay/CmbYard_House_1_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_1b",
+   "group": "House_1b",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_house_1",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -114.3,
+    -86.9
+   ],
+   "z": 6,
+   "file": "CmbYard_House_1b.png",
+   "w": 151,
+   "h": 61,
+   "pivotPx": [
+    75,
+    42
+   ],
+   "sidecar": "gameplay/CmbYard_House_1b.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_1b_ground",
+   "group": "House_1b",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_house_1",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -114.3,
+    -86.9
+   ],
+   "z": 6,
+   "file": "CmbYard_House_1b_ground.png",
+   "w": 96,
+   "h": 22,
+   "pivotPx": [
+    49,
+    10
+   ],
+   "sidecar": "gameplay/CmbYard_House_1b_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_2",
+   "group": "House_2",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_house_2",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -64.9,
+    -71.6
+   ],
+   "z": 6,
+   "file": "CmbYard_House_2.png",
+   "w": 236,
+   "h": 95,
+   "pivotPx": [
+    111,
+    73
+   ],
+   "sidecar": "gameplay/CmbYard_House_2.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_2_ground",
+   "group": "House_2",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_house_2",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -64.9,
+    -71.6
+   ],
+   "z": 6,
+   "file": "CmbYard_House_2_ground.png",
+   "w": 191,
+   "h": 42,
+   "pivotPx": [
+    105,
+    19
+   ],
+   "sidecar": "gameplay/CmbYard_House_2_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_3",
+   "group": "House_3",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_house_3",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -50,
+    -17.9
+   ],
+   "z": 6,
+   "file": "CmbYard_House_3.png",
+   "w": 159,
+   "h": 69,
+   "pivotPx": [
+    69,
+    50
+   ],
+   "sidecar": "gameplay/CmbYard_House_3.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_3_ground",
+   "group": "House_3",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_house_3",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -50,
+    -17.9
+   ],
+   "z": 6,
+   "file": "CmbYard_House_3_ground.png",
+   "w": 93,
+   "h": 20,
+   "pivotPx": [
+    37,
+    2
+   ],
+   "sidecar": "gameplay/CmbYard_House_3_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_4",
+   "group": "House_4",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_house_4",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -17.9,
+    -65.1
+   ],
+   "z": 6,
+   "file": "CmbYard_House_4.png",
+   "w": 162,
+   "h": 102,
+   "pivotPx": [
+    87,
+    86
+   ],
+   "sidecar": "gameplay/CmbYard_House_4.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_4_ground",
+   "group": "House_4",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_house_4",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    -17.9,
+    -65.1
+   ],
+   "z": 6,
+   "file": "CmbYard_House_4_ground.png",
+   "w": 206,
+   "h": 44,
+   "pivotPx": [
+    103,
+    18
+   ],
+   "sidecar": "gameplay/CmbYard_House_4_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_5",
+   "group": "House_5",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_house_5",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    10.6,
+    -11
+   ],
+   "z": 6,
+   "file": "CmbYard_House_5.png",
+   "w": 173,
+   "h": 88,
+   "pivotPx": [
+    60,
+    66
+   ],
+   "sidecar": "gameplay/CmbYard_House_5.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_5_ground",
+   "group": "House_5",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_house_5",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    10.6,
+    -11
+   ],
+   "z": 6,
+   "file": "CmbYard_House_5_ground.png",
+   "w": 186,
+   "h": 31,
+   "pivotPx": [
+    84,
+    7
+   ],
+   "sidecar": "gameplay/CmbYard_House_5_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_5b",
+   "group": "House_5b",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_house_5",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    10.4,
+    -15.6
+   ],
+   "z": 6,
+   "file": "CmbYard_House_5b.png",
+   "w": 166,
+   "h": 129,
+   "pivotPx": [
+    78,
+    95
+   ],
+   "sidecar": "gameplay/CmbYard_House_5b.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_5b_ground",
+   "group": "House_5b",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_house_5",
+   "scene": "keyscene.cmb_village",
+   "at": [
+    10.4,
+    -15.6
+   ],
+   "z": 6,
+   "file": "CmbYard_House_5b_ground.png",
+   "w": 202,
+   "h": 88,
+   "pivotPx": [
+    101,
+    48
+   ],
+   "sidecar": "gameplay/CmbYard_House_5b_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_6",
+   "group": "House_6",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_route_house_1",
+   "scene": "keyscene.cmb_route_91",
+   "at": [
+    -171.6,
+    -237.75
+   ],
+   "z": 6,
+   "file": "CmbYard_House_6.png",
+   "w": 207,
+   "h": 43,
+   "pivotPx": [
+    94,
+    35
+   ],
+   "sidecar": "gameplay/CmbYard_House_6.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_6_ground",
+   "group": "House_6",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_route_house_1",
+   "scene": "keyscene.cmb_route_91",
+   "at": [
+    -171.6,
+    -237.75
+   ],
+   "z": 6,
+   "file": "CmbYard_House_6_ground.png",
+   "w": 187,
+   "h": 28,
+   "pivotPx": [
+    73,
+    13
+   ],
+   "sidecar": "gameplay/CmbYard_House_6_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_6b",
+   "group": "House_6b",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_route_house_1",
+   "scene": "keyscene.cmb_route_91",
+   "at": [
+    -162.4,
+    -238.8
+   ],
+   "z": 6,
+   "file": "CmbYard_House_6b.png",
+   "w": 228,
+   "h": 142,
+   "pivotPx": [
+    129,
+    99
+   ],
+   "sidecar": "gameplay/CmbYard_House_6b.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_6b_ground",
+   "group": "House_6b",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_route_house_1",
+   "scene": "keyscene.cmb_route_91",
+   "at": [
+    -162.4,
+    -238.8
+   ],
+   "z": 6,
+   "file": "CmbYard_House_6b_ground.png",
+   "w": 268,
+   "h": 89,
+   "pivotPx": [
+    135,
+    53
+   ],
+   "sidecar": "gameplay/CmbYard_House_6b_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_7",
+   "group": "House_7",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_route_house_2",
+   "scene": "keyscene.cmb_route_91",
+   "at": [
+    -229,
+    -203.3
+   ],
+   "z": 6,
+   "file": "CmbYard_House_7.png",
+   "w": 181,
+   "h": 91,
+   "pivotPx": [
+    82,
+    67
+   ],
+   "sidecar": "gameplay/CmbYard_House_7.gameplay.json"
+  },
+  {
+   "name": "CmbYard_House_7_ground",
+   "group": "House_7",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_route_house_2",
+   "scene": "keyscene.cmb_route_91",
+   "at": [
+    -229,
+    -203.3
+   ],
+   "z": 6,
+   "file": "CmbYard_House_7_ground.png",
+   "w": 179,
+   "h": 47,
+   "pivotPx": [
+    84,
+    13
+   ],
+   "sidecar": "gameplay/CmbYard_House_7_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Huts",
+   "group": "Huts",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_beach_hut_1",
+   "scene": "keyscene.cmb_north_beach",
+   "at": [
+    32,
+    -260
+   ],
+   "z": 6,
+   "file": "CmbYard_Huts.png",
+   "w": 130,
+   "h": 90,
+   "pivotPx": [
+    73,
+    70
+   ],
+   "sidecar": "gameplay/CmbYard_Huts.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Huts_ground",
+   "group": "Huts",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_beach_hut_1",
+   "scene": "keyscene.cmb_north_beach",
+   "at": [
+    32,
+    -260
+   ],
+   "z": 6,
+   "file": "CmbYard_Huts_ground.png",
+   "w": 156,
+   "h": 29,
+   "pivotPx": [
+    76,
+    4
+   ],
+   "sidecar": "gameplay/CmbYard_Huts_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Lodge",
+   "group": "Lodge",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_resort_lodge",
+   "scene": "keyscene.cmb_resort",
+   "at": [
+    214.2,
+    -71.5
+   ],
+   "z": 6,
+   "file": "CmbYard_Lodge.png",
+   "w": 206,
+   "h": 56,
+   "pivotPx": [
+    98,
+    32
+   ],
+   "sidecar": "gameplay/CmbYard_Lodge.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Lodge_b",
+   "group": "Lodge_b",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_resort_lodge",
+   "scene": "keyscene.cmb_resort",
+   "at": [
+    246.8,
+    -71.9
+   ],
+   "z": 6,
+   "file": "CmbYard_Lodge_b.png",
+   "w": 200,
+   "h": 50,
+   "pivotPx": [
+    94,
+    40
+   ],
+   "sidecar": "gameplay/CmbYard_Lodge_b.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Lodge_b_ground",
+   "group": "Lodge_b",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_resort_lodge",
+   "scene": "keyscene.cmb_resort",
+   "at": [
+    246.8,
+    -71.9
+   ],
+   "z": 6,
+   "file": "CmbYard_Lodge_b_ground.png",
+   "w": 142,
+   "h": 26,
+   "pivotPx": [
+    43,
+    7
+   ],
+   "sidecar": "gameplay/CmbYard_Lodge_b_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Lodge_ground",
+   "group": "Lodge",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_resort_lodge",
+   "scene": "keyscene.cmb_resort",
+   "at": [
+    214.2,
+    -71.5
+   ],
+   "z": 6,
+   "file": "CmbYard_Lodge_ground.png",
+   "w": 159,
+   "h": 31,
+   "pivotPx": [
+    54,
+    5
+   ],
+   "sidecar": "gameplay/CmbYard_Lodge_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Office",
+   "group": "Office",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_marina_office",
+   "scene": "keyscene.cmb_marina_ashore",
+   "at": [
+    198.8,
+    -118.6
+   ],
+   "z": 3.4,
+   "file": "CmbYard_Office.png",
+   "w": 155,
+   "h": 62,
+   "pivotPx": [
+    75,
+    42
+   ],
+   "sidecar": "gameplay/CmbYard_Office.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Store",
+   "group": "Store",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_store",
+   "scene": "keyscene.cmb_fork",
+   "at": [
+    -179.4,
+    -131.9
+   ],
+   "z": 6,
+   "file": "CmbYard_Store.png",
+   "w": 239,
+   "h": 65,
+   "pivotPx": [
+    108,
+    51
+   ],
+   "sidecar": "gameplay/CmbYard_Store.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Store_ground",
+   "group": "Store",
+   "kind": "cmbYardGround",
+   "layer": "floor",
+   "near": "structure.cmb_store",
+   "scene": "keyscene.cmb_fork",
+   "at": [
+    -179.4,
+    -131.9
+   ],
+   "z": 6,
+   "file": "CmbYard_Store_ground.png",
+   "w": 256,
+   "h": 46,
+   "pivotPx": [
+    124,
+    20
+   ],
+   "sidecar": "gameplay/CmbYard_Store_ground.gameplay.json"
+  },
+  {
+   "name": "CmbYard_Washrooms",
+   "group": "Washrooms",
+   "kind": "cmbYard",
+   "layer": "raised",
+   "near": "structure.cmb_marina_washrooms",
+   "scene": "keyscene.cmb_marina_ashore",
+   "at": [
+    190.9,
+    -121.6
+   ],
+   "z": 3.4,
+   "file": "CmbYard_Washrooms.png",
+   "w": 53,
+   "h": 59,
+   "pivotPx": [
+    28,
+    40
+   ],
+   "sidecar": "gameplay/CmbYard_Washrooms.gameplay.json"
+  }
+ ],
+ "files": {
+  "CmbYard_Barn_North.png": {
+   "w": 169,
+   "h": 71,
+   "sha256": "bb1bfe67cf9e305a3d777d37bf8163fc06e2c8443a4fc429eaa8c9d0a333672f"
+  },
+  "CmbYard_Barn_North_b.png": {
+   "w": 138,
+   "h": 66,
+   "sha256": "251be091513128e5065409c5676cfca43c0c1e9b17b7369c65a211f77442ed82"
+  },
+  "CmbYard_Barn_North_b_ground.png": {
+   "w": 183,
+   "h": 44,
+   "sha256": "9ff67104183296fcd44d9614b4546918bbaddaf74925a2a13e56b04c1aace0e9"
+  },
+  "CmbYard_Barn_North_ground.png": {
+   "w": 203,
+   "h": 52,
+   "sha256": "3859147a4ca88e9362f9aadd5ef1bb0b4352decd96bfc1abb0a9478ecf89a522"
+  },
+  "CmbYard_Barn_South.png": {
+   "w": 202,
+   "h": 124,
+   "sha256": "1fb7b887fdf7e51ce78cf0a81660ae08f11647b9cb83ce531d2fecd44a0367cb"
+  },
+  "CmbYard_Barn_South_b.png": {
+   "w": 56,
+   "h": 36,
+   "sha256": "baefa2be818d5f7684f294a970486f3416a2a3e724ec89292aa36cd1a60522bb"
+  },
+  "CmbYard_Barn_South_b_ground.png": {
+   "w": 99,
+   "h": 22,
+   "sha256": "f86329c0a5e004de3247d8f79a708d0e4acb55500004c6e3a56c381818c191f9"
+  },
+  "CmbYard_Barn_South_ground.png": {
+   "w": 256,
+   "h": 64,
+   "sha256": "98625d48c86a9c074afdadd6ba7ca3d52406b31441901cd0aa0a3cd2071c052e"
+  },
+  "CmbYard_BoatShed.png": {
+   "w": 149,
+   "h": 87,
+   "sha256": "0314e52aa51a18ed520786d4b6f1b73505009d65596533b3ebbb3415745ab01d"
+  },
+  "CmbYard_BoatShed_b.png": {
+   "w": 125,
+   "h": 71,
+   "sha256": "044eb70fd37229beac64105b6086fc40720120ab0bf48da3cbe89170b990c8c3"
+  },
+  "CmbYard_Canteen.png": {
+   "w": 210,
+   "h": 54,
+   "sha256": "a2689c42fcbb327d422774fa49573837082a75861fa0c6a236becfbb34b61e5a"
+  },
+  "CmbYard_CanteenShut.png": {
+   "w": 214,
+   "h": 222,
+   "sha256": "f390580c83cb1769445e04306cd6be3b3175f0a3a4ef2e9cb30abde9f2aae636"
+  },
+  "CmbYard_Canteen_ground.png": {
+   "w": 208,
+   "h": 48,
+   "sha256": "3facade1ef46fd1072d602c3747a79d18051e446e49bb82dfce3366454e9c9eb"
+  },
+  "CmbYard_CartShed.png": {
+   "w": 175,
+   "h": 60,
+   "sha256": "af0136df851ef59fb9461d5ba617de90f955c9e23559440da0963dc312ad816a"
+  },
+  "CmbYard_CartShed_ground.png": {
+   "w": 206,
+   "h": 43,
+   "sha256": "2d61162a4e2e0c351d9557c534ccad9ff5c267176462878d30eb9ba071249797"
+  },
+  "CmbYard_Church.png": {
+   "w": 181,
+   "h": 57,
+   "sha256": "c53649499e7ab0e75cda5e69806e9e3bdbd8474b3373656a663d7117f5d9f4e2"
+  },
+  "CmbYard_Church_ground.png": {
+   "w": 98,
+   "h": 20,
+   "sha256": "1a00c5398e66d7fa09a8e84eeac53f2b220f7c49a9ce5578bb0f8b358ed46bf7"
+  },
+  "CmbYard_Clubhouse.png": {
+   "w": 176,
+   "h": 54,
+   "sha256": "d7aaa1d8612a70ef1f32c76b4c063b2b01a06975df3a1de949ab7120374a1e8a"
+  },
+  "CmbYard_Clubhouse_ground.png": {
+   "w": 97,
+   "h": 16,
+   "sha256": "0eddf1770b1a579eea38ef8ac45808582211ce47245234f0fa1a7efc4dee8c77"
+  },
+  "CmbYard_Cottage_1.png": {
+   "w": 113,
+   "h": 77,
+   "sha256": "5db14f77901c6a6b8de64ba5a7cd59276b288e89cdfef17c3fd09311ce7eb3ba"
+  },
+  "CmbYard_Cottage_1_ground.png": {
+   "w": 102,
+   "h": 21,
+   "sha256": "f783e6490e340dfc705a1063233c5062e6745467fe365bade7386a0add3699e6"
+  },
+  "CmbYard_Cottage_2.png": {
+   "w": 123,
+   "h": 85,
+   "sha256": "4e1e089c8cbf90665be0731216c875692a5620ddc69f2cb85b39d424e1da5451"
+  },
+  "CmbYard_Cottage_2_ground.png": {
+   "w": 148,
+   "h": 30,
+   "sha256": "53521149c1e1754ca742cbc87ab26a6dfc3bcf2f054e5233b8c47f42b321c7ab"
+  },
+  "CmbYard_Cottage_3.png": {
+   "w": 159,
+   "h": 94,
+   "sha256": "c6c7178252e59fbf87019e65b43b2e8ab1e1fae97b762b1deee4cb3dd1458ca8"
+  },
+  "CmbYard_Cottage_3_ground.png": {
+   "w": 140,
+   "h": 60,
+   "sha256": "2bdfdd42719eddbec0492031e370b7e1310851b7e399c3f4ff3cc1a9b9811f5f"
+  },
+  "CmbYard_Cottage_4.png": {
+   "w": 120,
+   "h": 111,
+   "sha256": "e36c3db57002c9b928939da51ce858abb42cd926c24a4f8283b2f1eac2b9af01"
+  },
+  "CmbYard_Cottage_4_ground.png": {
+   "w": 101,
+   "h": 41,
+   "sha256": "6e7bab47ce602046764e40166a04b98747a988552f41cf06b21d2bd14c3f516a"
+  },
+  "CmbYard_Dock_Clean.png": {
+   "w": 101,
+   "h": 46,
+   "sha256": "a8736519007a90fd70c4fed7e7859e533402fc0cf0bd634c6371810c68e93dce"
+  },
+  "CmbYard_Dock_East.png": {
+   "w": 32,
+   "h": 52,
+   "sha256": "23ef9c0dbbf23f585857c88cc25ed6274b93984b0c6b25bc8cbf04293ff8fe34"
+  },
+  "CmbYard_Dock_Head_E.png": {
+   "w": 174,
+   "h": 47,
+   "sha256": "dc859e51c92e4d3d5bfb768ecc20f55b4a45db686979397d501a206788078e71"
+  },
+  "CmbYard_Dock_Head_W.png": {
+   "w": 136,
+   "h": 37,
+   "sha256": "9834323b2c520ad8e48aeee0e39244850ea1b29b3c0c179b94516fed70652d4b"
+  },
+  "CmbYard_Dock_Pier.png": {
+   "w": 27,
+   "h": 37,
+   "sha256": "446d1033969c7a6cd430594a7e1b600050268068b5fe8e6dd77f5b6b51cf4480"
+  },
+  "CmbYard_Farmhouse_North.png": {
+   "w": 269,
+   "h": 83,
+   "sha256": "4bba95591705dca8b38f2f0ca2291d78269353e9fa14457464eed6fa5031a2e6"
+  },
+  "CmbYard_Farmhouse_North_ground.png": {
+   "w": 186,
+   "h": 38,
+   "sha256": "7b8257d065ee1f40836153c3295ffe77d05d221ba1df6540fa1baa873e5915e4"
+  },
+  "CmbYard_Farmhouse_South.png": {
+   "w": 234,
+   "h": 91,
+   "sha256": "5714a00b77cb8172c1c921377134ab3f6f004ee7aa2f67af93fec27a739d67a0"
+  },
+  "CmbYard_Farmhouse_South_b.png": {
+   "w": 239,
+   "h": 105,
+   "sha256": "5724c7db115869b03b73c00436262df25f43bac4e23d9d4f3d935e368e84c451"
+  },
+  "CmbYard_Farmhouse_South_b_ground.png": {
+   "w": 258,
+   "h": 76,
+   "sha256": "2cb33bb96240844fa08b0e095d39c58205a64ca8bfcf3630ca69bff1f115f680"
+  },
+  "CmbYard_Farmhouse_South_ground.png": {
+   "w": 241,
+   "h": 41,
+   "sha256": "4bd1e687879f21f841cc5a8f9ead19a781b65802d1e6e4aa3fd3a63e9bb3a2d9"
+  },
+  "CmbYard_Garage_3.png": {
+   "w": 133,
+   "h": 85,
+   "sha256": "09d5c141e43079b3bc25daa8f9c70258099ee6f0f88c706ea17585c7e9a07184"
+  },
+  "CmbYard_Garage_3_ground.png": {
+   "w": 148,
+   "h": 37,
+   "sha256": "b11e600b8969024909128c6d4ca3d8fafa0453a80e72ffef08ee366b19ad04da"
+  },
+  "CmbYard_Garage_4.png": {
+   "w": 215,
+   "h": 72,
+   "sha256": "60c6864a0e2d233bab59f974f1831cd5f5e9246874d6544d1ac2db4e954a116c"
+  },
+  "CmbYard_Garage_4_ground.png": {
+   "w": 221,
+   "h": 39,
+   "sha256": "bbe99a3be442fbe6bd947f6f80a871a7682361e399071cc9af34795059ab482d"
+  },
+  "CmbYard_Garage_5.png": {
+   "w": 70,
+   "h": 71,
+   "sha256": "c1a2a32b9120eea0ac7a316b7d246f6eadfa9a81e688bb1e7bde96dd773cac18"
+  },
+  "CmbYard_Garage_5_ground.png": {
+   "w": 128,
+   "h": 37,
+   "sha256": "98f36b39521565ba917257aaff42e40baf8a9a765b4ae030d8048e6949cfb610"
+  },
+  "CmbYard_Hall.png": {
+   "w": 220,
+   "h": 48,
+   "sha256": "36c7e0f4fba391a9a6ca74ace93641cb0e00f35e05469d8ab29bdb530153c200"
+  },
+  "CmbYard_Hall_b.png": {
+   "w": 147,
+   "h": 59,
+   "sha256": "8cdda17075ebef66f85f9a5c361961ad1c1c9048f0717e24ac0be0d524359853"
+  },
+  "CmbYard_Hall_b_ground.png": {
+   "w": 157,
+   "h": 33,
+   "sha256": "618371a35ccbf915ab1a0b04c8dcd3edf0302f3c5aa6582d95d1bb143cf4ab27"
+  },
+  "CmbYard_Hall_ground.png": {
+   "w": 212,
+   "h": 48,
+   "sha256": "ecf0fd943cc886819daeae9c87d73b3f87c29bbf50cbeca8a81d7197448bc297"
+  },
+  "CmbYard_House_1.png": {
+   "w": 175,
+   "h": 88,
+   "sha256": "66b6517431f584681b7c293c6b35f24672eb1084e37831787fe6015869239cda"
+  },
+  "CmbYard_House_1_ground.png": {
+   "w": 228,
+   "h": 62,
+   "sha256": "4f14b4d1a6f51ceb1193ad830035fc92efb80b46596bce3d9c2a86213d60186b"
+  },
+  "CmbYard_House_1b.png": {
+   "w": 151,
+   "h": 61,
+   "sha256": "4d87a5c44245bdd2c9adc59b2bb1a30657e177781fd2bbfc0e830d62060c6ddf"
+  },
+  "CmbYard_House_1b_ground.png": {
+   "w": 96,
+   "h": 22,
+   "sha256": "75973b070ec8dc13d510baf0bc08fd2ff03aeeacc7bc7fdf03e2675d0a2f5b46"
+  },
+  "CmbYard_House_2.png": {
+   "w": 236,
+   "h": 95,
+   "sha256": "48ba3c864a969e89e986ff8635a1288ec881f61e837eee6824f693d413b03c7e"
+  },
+  "CmbYard_House_2_ground.png": {
+   "w": 191,
+   "h": 42,
+   "sha256": "f57c97eb1bb31eda4cc1cd37d316af5b870106bbd94bcfc38ff527f4bcd9ddd7"
+  },
+  "CmbYard_House_3.png": {
+   "w": 159,
+   "h": 69,
+   "sha256": "e595c664297d2f7d508c90837c9df5cc71246f3a8e23658a0872dbecadfa9b94"
+  },
+  "CmbYard_House_3_ground.png": {
+   "w": 93,
+   "h": 20,
+   "sha256": "25b397d3da10be4ba01e1eedd6045c4e8261c05340f97f9a401b5d5a5122a72b"
+  },
+  "CmbYard_House_4.png": {
+   "w": 162,
+   "h": 102,
+   "sha256": "ed69e9af2d6bc617681ca1daff2a369fa604692fca834889b2df9bb4c18f2ea6"
+  },
+  "CmbYard_House_4_ground.png": {
+   "w": 206,
+   "h": 44,
+   "sha256": "0ea0841e9dc9a4c41f1a67439cb0725cde7b6dca9baf48ef79214054ff51c321"
+  },
+  "CmbYard_House_5.png": {
+   "w": 173,
+   "h": 88,
+   "sha256": "28a02e491b171f69e6d934061d6d739d343e508eb3a74c5e969af5774b1b131d"
+  },
+  "CmbYard_House_5_ground.png": {
+   "w": 186,
+   "h": 31,
+   "sha256": "f1e93dd1cdfade079c63ef419a4e8d0c0a5d6510f64fdc3b43e403a64b9a8194"
+  },
+  "CmbYard_House_5b.png": {
+   "w": 166,
+   "h": 129,
+   "sha256": "c0d427a077138e82dbebc1ec27b7d5600ba77b21d1ae09359f70a72a85ffc032"
+  },
+  "CmbYard_House_5b_ground.png": {
+   "w": 202,
+   "h": 88,
+   "sha256": "2791696d9126622cba3b46ff84b984e3c9a29985331556d402961d2f82825393"
+  },
+  "CmbYard_House_6.png": {
+   "w": 207,
+   "h": 43,
+   "sha256": "d2464a4cd706b7378fd1e2a37b92b2961158cda364586709ac0d97ac76d4b784"
+  },
+  "CmbYard_House_6_ground.png": {
+   "w": 187,
+   "h": 28,
+   "sha256": "b8ab2e345a66bc4185a17d4d6e43f90017c59a5f5df385fd53b4f3b114b811ce"
+  },
+  "CmbYard_House_6b.png": {
+   "w": 228,
+   "h": 142,
+   "sha256": "253cd618151b8fe09abfae5ad03ec732787f761ed41061206a3830bbf1845053"
+  },
+  "CmbYard_House_6b_ground.png": {
+   "w": 268,
+   "h": 89,
+   "sha256": "5ef1ebbf26d553307459372de54213c74b64a5c0d91b1ca91a2b69fe65a504b2"
+  },
+  "CmbYard_House_7.png": {
+   "w": 181,
+   "h": 91,
+   "sha256": "9638d3e6790b6a63b22fed70a1607ca377c88cbbe715b0134e2bbec3230d34ef"
+  },
+  "CmbYard_House_7_ground.png": {
+   "w": 179,
+   "h": 47,
+   "sha256": "97bc735d2c41408154cfd55a69d4b5580ada9e40f86430494a482c132d38836b"
+  },
+  "CmbYard_Huts.png": {
+   "w": 130,
+   "h": 90,
+   "sha256": "3b461d184e9f51a5bc05deb281ccb9f8eaf7ba40e8d289f89a8005133e3eaf70"
+  },
+  "CmbYard_Huts_ground.png": {
+   "w": 156,
+   "h": 29,
+   "sha256": "b691f0c858c2281a4e12e4f4e5a5c0546d43ab8e9543cb812efce7aaa16b35ef"
+  },
+  "CmbYard_Lodge.png": {
+   "w": 206,
+   "h": 56,
+   "sha256": "a86d4428889154a6c217fe1622d748ca60eb9c759f96a3965d5b70a1f27da5e3"
+  },
+  "CmbYard_Lodge_b.png": {
+   "w": 200,
+   "h": 50,
+   "sha256": "457bc9f44a459585e1522d7020778d1cb43d4d7e505579c55ed877c5776e84b1"
+  },
+  "CmbYard_Lodge_b_ground.png": {
+   "w": 142,
+   "h": 26,
+   "sha256": "27a6635c68218901202e5585de40c51b4ab03380074e2d765715b06313f7fbfd"
+  },
+  "CmbYard_Lodge_ground.png": {
+   "w": 159,
+   "h": 31,
+   "sha256": "1ff6ac61f359e0582a083ff59969511616173006750329aa89f39787ee1c2e0d"
+  },
+  "CmbYard_Office.png": {
+   "w": 155,
+   "h": 62,
+   "sha256": "795991a6230a12f505cc2de735c779a4984ab38c2fd98937ef6cf48248cc81b5"
+  },
+  "CmbYard_Store.png": {
+   "w": 239,
+   "h": 65,
+   "sha256": "0b18c88698a740c92200f00ed8a8180730f4d194c91db77a6361555c4609c107"
+  },
+  "CmbYard_Store_ground.png": {
+   "w": 256,
+   "h": 46,
+   "sha256": "642aab47df9def1c562fc0fe734a121baa505059e73a7ab2f5ae71528b325577"
+  },
+  "CmbYard_Washrooms.png": {
+   "w": 53,
+   "h": 59,
+   "sha256": "a519bddda1fe5e20027981ca257284047bc1fb2bf05f80c54a163fa6a32082c0"
+  }
+ },
+ "sidecars": {
+  "CmbYard_Barn_North.gameplay.json": "29d6e516dc1515125631584d0159ec8f4c634bc3e6b9c84eb6e096c10c3adbb8",
+  "CmbYard_Barn_North_b.gameplay.json": "b8d6c5d89c513a4491c9a96a37e03e1442a8863287bf6a6eb79485f1f6e57a66",
+  "CmbYard_Barn_North_b_ground.gameplay.json": "d8cb93c5311cbd2dff64e88289d35256831b2bcdd00c6dfdcf2a19da1aaf8577",
+  "CmbYard_Barn_North_ground.gameplay.json": "a920e7550a1fdb32fed25b2fd93c3c4ede92134a2d58b4edcc244db52821888e",
+  "CmbYard_Barn_South.gameplay.json": "c23fffc6a46d00215dbcce01dcc3d33fa3234d1fcf68a71779db3cfae1cb69c0",
+  "CmbYard_Barn_South_b.gameplay.json": "f76e9daaf9b0494e69090ea0eb9a8dccbc3444fd4284d03f3750b98e2cfc6467",
+  "CmbYard_Barn_South_b_ground.gameplay.json": "c94c03a395b953ba42f053026def1ad052b7fd05c8ab0230836fd5b429f7a9c1",
+  "CmbYard_Barn_South_ground.gameplay.json": "bd53cb8b33da3a8ebcc62966f55e057793196ccc831b34f6fedd3a97342d40b0",
+  "CmbYard_BoatShed.gameplay.json": "af007892a6ce6060cc38e339eb070970309f50cabd0e281e6974f3a7a91a56dc",
+  "CmbYard_BoatShed_b.gameplay.json": "e3a9bf68e957a125b7287c11f004fac1c000402a9b61886409b340b30caa07cd",
+  "CmbYard_Canteen.gameplay.json": "9444824ff0aacd396ba69e245aa28c528e291348d610e640ca4c9024a19c401d",
+  "CmbYard_CanteenShut.gameplay.json": "f29802f6529794fe20a4db0a2ade2fa23ff477c249a001a95b93918e4129737c",
+  "CmbYard_Canteen_ground.gameplay.json": "6255cc9b2ff9674c83e7239826beed06d05ef11b912225e40f5235313ad32b32",
+  "CmbYard_CartShed.gameplay.json": "0ac0bb65c178d6ac9992f324c8537379d68554717c2cc5cf052891e7ecfdc682",
+  "CmbYard_CartShed_ground.gameplay.json": "b9dea97935a8a80f28b3d6ae3523014550c5882e7ee891e6bfeb45ad4ae1acbd",
+  "CmbYard_Church.gameplay.json": "95bb8aae147d6e94177b85b841ceff137d7e83231e5e55746fbef0f12f26fb7a",
+  "CmbYard_Church_ground.gameplay.json": "315af815ca96455baee08e0263e784f3bf35700d80bf91b844131ba7d57e4c42",
+  "CmbYard_Clubhouse.gameplay.json": "601c59187ec6f814b795cf3277e747a7adc9472b4a615fd78d3fc55594f53518",
+  "CmbYard_Clubhouse_ground.gameplay.json": "fbade677bb610a8c7dec749a3e31dc6b507c482931ced2d27325d6620b8155a2",
+  "CmbYard_Cottage_1.gameplay.json": "2a3921229b04d4b67735359e911b45b3b76a285993d0bcd72d3fa631e5c9bb4f",
+  "CmbYard_Cottage_1_ground.gameplay.json": "18ca91bdb3adaca810b768a804450f74816ecc2bba22efff8bb62adf6e059998",
+  "CmbYard_Cottage_2.gameplay.json": "8b412bf3fa09ee73b642cc10f00296f7c234241a125c438daa3cb1ae6959b648",
+  "CmbYard_Cottage_2_ground.gameplay.json": "8976e49f054a480260a20165d0f87f081434d55be1c0234702a0822dc953ac76",
+  "CmbYard_Cottage_3.gameplay.json": "d0550e36f1113414dd1c5013c495eccfb143da1a55e24927a6c7da79b737b6c7",
+  "CmbYard_Cottage_3_ground.gameplay.json": "51ae9349eba14e185353f8304f4cb6ce68849a092a2788293c251977c958166c",
+  "CmbYard_Cottage_4.gameplay.json": "e177603c358c68c40c05209902a6e3e31994fbbbad814dcae7b6ff947f7eedab",
+  "CmbYard_Cottage_4_ground.gameplay.json": "ca41bf32fd481df40ac0f47ac71985de3e1877d369cc2154f22d638da1b079d2",
+  "CmbYard_Dock_Clean.gameplay.json": "1f6270b8eeff6a53ac59cb091d852f25eb52fe809ac8ca9c53a5c0c8c619c887",
+  "CmbYard_Dock_East.gameplay.json": "5f99391d0faab5c0c46a2529f7309e999b92105ef6d5c15cedac94f87fb3c375",
+  "CmbYard_Dock_Head_E.gameplay.json": "b8b75f104cb79ea6e6ae4b7ceb54b4a49f2b54405d943c25cc6525e95550362e",
+  "CmbYard_Dock_Head_W.gameplay.json": "23c514847dc4024224adc0b6b3116ba5ff86563c7fa30e30e480f7d0cd11eac2",
+  "CmbYard_Dock_Pier.gameplay.json": "8b62afc88dda0aa368d8f8f060b8c09dc3a8c9ab49d98193ca05426ea022fe70",
+  "CmbYard_Farmhouse_North.gameplay.json": "c166cb625a2d5cc217b31b0e9ee9d7fa67b1d3a114381040024b066223c268da",
+  "CmbYard_Farmhouse_North_ground.gameplay.json": "2a059f3b7ac513c66b66e1f9921eeeb9d2a9649c1d3883e4f7e98cbee6399170",
+  "CmbYard_Farmhouse_South.gameplay.json": "f122fd2fc35b85f53f00063fc70b6d510f137965762d8e887a3deadce4fd618c",
+  "CmbYard_Farmhouse_South_b.gameplay.json": "2995cb9bda31c01bbde68341c93a57e7519f15cd0f02c5658a2044651c3c94bf",
+  "CmbYard_Farmhouse_South_b_ground.gameplay.json": "40c7dea98760fddb7baadca81a6e3ca6530abfc558d2cbf87beee5f69d41ade6",
+  "CmbYard_Farmhouse_South_ground.gameplay.json": "5c5bf938a7b7a5e0ceb714564783422d1c53cd66dda2169edc01edf836803ea8",
+  "CmbYard_Garage_3.gameplay.json": "115ac11216a10c2037ede2293b4315e9853d9216166fbdf85e6f43f44ff0ed44",
+  "CmbYard_Garage_3_ground.gameplay.json": "e6c3905f7cbbdfcbff31069f7f7537cd07f7058283e47bc542689fa89526c1de",
+  "CmbYard_Garage_4.gameplay.json": "cb91d926ff9428a8f0330732bd6d34fee9594b81fb5d6cf3197a89cb8b246126",
+  "CmbYard_Garage_4_ground.gameplay.json": "987e9925af1873cef7abe9e8e9dce4acc3d675711d9d013a12dbe28c6d8cb9e4",
+  "CmbYard_Garage_5.gameplay.json": "6cbef144033de9b32da71117f1f4a09ffd99025542af6b67a1d070db720a8e91",
+  "CmbYard_Garage_5_ground.gameplay.json": "6baad7802c0898a5206485294644fb964fdec53978c094b42dbb2555358d82e6",
+  "CmbYard_Hall.gameplay.json": "37bb8afbef6d6c0ae5c1c1d8cb8d57953639566ab0bcc8bf566bb5c5f91c3a91",
+  "CmbYard_Hall_b.gameplay.json": "3a0ceb6b80c1783f4b5bf57d2852d9e53e0fabe85cc63833afe2ce5637f48190",
+  "CmbYard_Hall_b_ground.gameplay.json": "2ea1f3c49c336d06e2d13acc9ece06127f71e9643d107611fa3e9271f083121e",
+  "CmbYard_Hall_ground.gameplay.json": "7761263561b425da17e563063735bb9b9b8044066f316f01b4fad34e0d04e30f",
+  "CmbYard_House_1.gameplay.json": "d4c7c4c7a51c94033ba170e5c067f03ed4d0753fc9fb8b95e5023d4b2e89aebf",
+  "CmbYard_House_1_ground.gameplay.json": "57a17ed01a2801a39c7927806a76be13f0278dd06032c39d3ad13a6a486683fb",
+  "CmbYard_House_1b.gameplay.json": "82a77e1694a3f33f04e0f79f59cf5204731dd2ef5de636402e5ebacebf664c21",
+  "CmbYard_House_1b_ground.gameplay.json": "da7e8507c8285678aa46c1f64c01fe05f94f51807f7b2c38851dcefd02258d97",
+  "CmbYard_House_2.gameplay.json": "108f307784d2fdbd8322b6d0d95887108cb9ddd516f11df6c6bdddd7d24f206b",
+  "CmbYard_House_2_ground.gameplay.json": "2b4200fb2b96440868438ec63d5430b78832ff581a5f1d7c75b84defd9f0b2e6",
+  "CmbYard_House_3.gameplay.json": "d73e5f747fa194c3624b67f5e3499b64619ba53fe6d439779f9154df7959cbcd",
+  "CmbYard_House_3_ground.gameplay.json": "f20c3f1e520e6e7ca67ce78a6fe13ef1099fb374e8f7326dd62dec8bcca126ff",
+  "CmbYard_House_4.gameplay.json": "3a2a89eea709f3ae781b672c87367742f6483cafd25f641f933d3c53340107ec",
+  "CmbYard_House_4_ground.gameplay.json": "b1902d9848027a21d122bb0c68cf13db537da674dd8dbeddc407494398c98ba4",
+  "CmbYard_House_5.gameplay.json": "44a8e0dd2bcb8584d241eaf0fb5146e8dc53a1164e56aa64d2ded1f1e256e6bf",
+  "CmbYard_House_5_ground.gameplay.json": "df2fd314630cd86ab3b5457b3e638bb7c07597e304406e4538091713d16ebac5",
+  "CmbYard_House_5b.gameplay.json": "c90925e4f2207d3986080a58604997bc49d02ea686b9d7bfc911868fdeadac5b",
+  "CmbYard_House_5b_ground.gameplay.json": "6b7f2fd1f667a945b7c9f010fdac0dbeae0a7cced497f22b5f48c9556b711282",
+  "CmbYard_House_6.gameplay.json": "8f6d9d22ba445709872dc734a8550420f07e6a8d1853b07cca9af3d0b44fa2e9",
+  "CmbYard_House_6_ground.gameplay.json": "d6d3f9e617f26df4057e034266a5a2dbecca82eb5e031ddc31bff726293d7a2b",
+  "CmbYard_House_6b.gameplay.json": "3e80a7ce4cb4f703d1a1b8c85c9189cc3754dd4c6079222d861ac2db066bf8a9",
+  "CmbYard_House_6b_ground.gameplay.json": "cfbe8995c7ff2a6d6808bcc00a034c81769786c338c270eee7d0bdb2a3a19239",
+  "CmbYard_House_7.gameplay.json": "ab246a2cbc857a0814f7b8f8e6d147a9050f77a468b2f09a98cc77c2aac27f2a",
+  "CmbYard_House_7_ground.gameplay.json": "f2e379203ea7260b7cfa49860d28e0f223877c89d46bb59ecd3dc71418ace0b6",
+  "CmbYard_Huts.gameplay.json": "b2d994c821c9440d0251ee0ce0f958d3942090eec010fc7b6aac55a48f40cdc5",
+  "CmbYard_Huts_ground.gameplay.json": "cbf26b880f897af9d416d2d228bf3d821f75857f9d1eb8770fdb7d3dbf3aba61",
+  "CmbYard_Lodge.gameplay.json": "5b73ac0fa7c95900219be3dd2dce22862ac7b5d0775ba1cefc254bcddafe9aa3",
+  "CmbYard_Lodge_b.gameplay.json": "5ee3e04447b395683e619a731bf1bde3af77b46413f9e8eee68883ceb43f5376",
+  "CmbYard_Lodge_b_ground.gameplay.json": "deb37ac8d97c1c27beeca824bd0ea5dbbe2039aca9adf3abd265fbc52c006161",
+  "CmbYard_Lodge_ground.gameplay.json": "02386cf51f72d78ef88a6e0573b9931f992053d0724095ecdb9597a257e3697e",
+  "CmbYard_Office.gameplay.json": "a9811805fd56db0948d42c56f9fc031ec7220015ba2caa4de11b1b7fff049ae7",
+  "CmbYard_Store.gameplay.json": "32c7516d936fea3699e09ee745c5382f0ac31dc028e429b3baeb9c02f0dc9ee3",
+  "CmbYard_Store_ground.gameplay.json": "7025863e661a4832b53e3a5d5834f72ca1378da2acd853ff4326a0dc2d6e451c",
+  "CmbYard_Washrooms.gameplay.json": "449b6e0e27c244cf0dad029b209eb91ec264a435d38889b2d1d6d48d446f3145"
+ }
+}
