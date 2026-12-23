@@ -4,6 +4,485 @@
  "dir": 4,
  "note": "pivotPx from the top left; pivotUnity from the bottom left, 0 to 1. Every overlay sits at the same place as its day picture.",
  "buildings": {
+  "boatGear": {
+   "replaces": "NmcBoatGearWholesaler_exterior",
+   "source": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcBoatGearWholesaler_exterior.png",
+   "era": "rustic",
+   "day": {
+    "file": "buildings/boatGear_day.png",
+    "w": 413,
+    "h": 414,
+    "pivotPx": [
+     206,
+     305
+    ],
+    "pivotUnity": [
+     0.499,
+     0.263
+    ],
+    "bytes": 683928,
+    "rgbaSha256": "ff5087d19cd1c1526ae94a2c4708f838b1cfc84362878202f4df4cb46fecc77d"
+   },
+   "overlays": {
+    "snow": {
+     "file": "buildings/boatGear_snow.png",
+     "w": 404,
+     "h": 366,
+     "pivotPx": [
+      202,
+      266
+     ],
+     "pivotUnity": [
+      0.5,
+      0.273
+     ],
+     "bytes": 591456,
+     "rgbaSha256": "a2ca1dd0277e11dad2c30edfe58c06d5498ea7d6ba86efa58467f25e562d9f5c"
+    },
+    "night": {
+     "file": "buildings/boatGear_night.png",
+     "w": 310,
+     "h": 128,
+     "pivotPx": [
+      155,
+      56
+     ],
+     "pivotUnity": [
+      0.5,
+      0.563
+     ],
+     "bytes": 158720,
+     "rgbaSha256": "f096f5718f9995ed9a220d369f2353eab11881e93953957b1d1991faf3802b66"
+    },
+    "fest": {
+     "file": "buildings/boatGear_fest.png",
+     "w": 135,
+     "h": 25,
+     "pivotPx": [
+      100,
+      -13
+     ],
+     "pivotUnity": [
+      0.741,
+      1.52
+     ],
+     "bytes": 13500,
+     "rgbaSha256": "52cdc10cd770b1f8f9c2d1b4904b979851ba415988ede111f7aa73742ef9436c"
+    }
+   },
+   "frontM": 3.1,
+   "footprintMetres": {
+    "eastWest": 12,
+    "northSouth": 9
+   },
+   "doors": [
+    [
+     186,
+     338,
+     40,
+     71
+    ]
+   ],
+   "lamps": [
+    {
+     "id": "lamp.nmc_boat_gear_w",
+     "type": "incandescent",
+     "px": [
+      141,
+      292
+     ],
+     "atM": [
+      -2.031,
+      0.406
+     ],
+     "heightM": 3.3
+    },
+    {
+     "id": "lamp.nmc_boat_gear_e",
+     "type": "incandescent",
+     "px": [
+      272,
+      292
+     ],
+     "atM": [
+      2.063,
+      0.406
+     ],
+     "heightM": 3.3
+    }
+   ],
+   "lampsUnchanged": [
+    {
+     "id": "lamp.sign0",
+     "atPx": [
+      271.6,
+      295.4
+     ]
+    },
+    {
+     "id": "lamp.sign1",
+     "atPx": [
+      140.4,
+      295.4
+     ]
+    }
+   ],
+   "stringLights": [
+    {
+     "id": "lights.nmc_boat_gear_eave",
+     "fromPx": [
+      6,
+      247
+     ],
+     "toPx": [
+      406,
+      247
+     ],
+     "fromM": [
+      -6.25,
+      -3.1,
+      6.413
+     ],
+     "toM": [
+      6.25,
+      -3.1,
+      6.413
+     ],
+     "bulbs": 26,
+     "colours": [
+      "#ffd9a0"
+     ],
+     "sagM": 0.12
+    }
+   ]
+  },
+  "campPool": {
+   "replaces": "NmcCamp_poolArea",
+   "source": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_poolArea_d4_4f53cda1.png",
+   "era": "mid",
+   "day": {
+    "file": "buildings/campPool_day.png",
+    "w": 605,
+    "h": 374,
+    "pivotPx": [
+     288,
+     242
+    ],
+    "pivotUnity": [
+     0.476,
+     0.353
+    ],
+    "bytes": 905080,
+    "rgbaSha256": "940e057c077750840c873b17e6bb29d21aeaee078c420415b1aca48a7f0fa3bd"
+   },
+   "overlays": {
+    "night": {
+     "file": "buildings/campPool_night.png",
+     "w": 120,
+     "h": 25,
+     "pivotPx": [
+      60,
+      126
+     ],
+     "pivotUnity": [
+      0.5,
+      -4.04
+     ],
+     "bytes": 12000,
+     "rgbaSha256": "3acc39075d4a39acda4a31996df8f1cce02589586cc091ab696b20094ea6a7eb"
+    },
+    "light0": {
+     "file": "buildings/campPool_light0.png",
+     "w": 298,
+     "h": 75,
+     "pivotPx": [
+      144,
+      14
+     ],
+     "pivotUnity": [
+      0.483,
+      0.813
+     ],
+     "bytes": 89400,
+     "rgbaSha256": "6862b60922e8494fc1b00b878acdfa59e7a658720bac5c32e9e009016507e888"
+    },
+    "light1": {
+     "file": "buildings/campPool_light1.png",
+     "w": 305,
+     "h": 72,
+     "pivotPx": [
+      151,
+      11
+     ],
+     "pivotUnity": [
+      0.495,
+      0.847
+     ],
+     "bytes": 87840,
+     "rgbaSha256": "bfe05a30c640105d1c0edff0a5326fdaf506401e0e9a6c95e6318f53d6d6176c"
+    },
+    "light2": {
+     "file": "buildings/campPool_light2.png",
+     "w": 305,
+     "h": 70,
+     "pivotPx": [
+      151,
+      13
+     ],
+     "pivotUnity": [
+      0.495,
+      0.814
+     ],
+     "bytes": 85400,
+     "rgbaSha256": "b0cf704f68c6658bde9275e3d53fd6d56879b26d07ec64584580a20e0430e8cf"
+    },
+    "light3": {
+     "file": "buildings/campPool_light3.png",
+     "w": 301,
+     "h": 74,
+     "pivotPx": [
+      147,
+      17
+     ],
+     "pivotUnity": [
+      0.488,
+      0.77
+     ],
+     "bytes": 89096,
+     "rgbaSha256": "ad8af3305afe3c08748a4f278d28cbf023abf7e19a2ab3a35b31ee39b624fd9e"
+    }
+   },
+   "frontM": 3.9,
+   "lamps": [],
+   "stringLights": []
+  },
+  "campPoolClosed": {
+   "replaces": "NmcCamp_poolArea",
+   "source": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_poolArea_d4_4f53cda1.png",
+   "era": "mid",
+   "day": {
+    "file": "buildings/campPoolClosed_day.png",
+    "w": 605,
+    "h": 374,
+    "pivotPx": [
+     288,
+     242
+    ],
+    "pivotUnity": [
+     0.476,
+     0.353
+    ],
+    "bytes": 905080,
+    "rgbaSha256": "e6a560dca86ee4f1b75189344646369b108da464101de0a40ba1d7449d01c7e1"
+   },
+   "overlays": {
+    "snow": {
+     "file": "buildings/campPoolClosed_snow.png",
+     "w": 567,
+     "h": 338,
+     "pivotPx": [
+      284,
+      240
+     ],
+     "pivotUnity": [
+      0.501,
+      0.29
+     ],
+     "bytes": 766584,
+     "rgbaSha256": "f99177cbeceddc7f87e73825808729ddcbc9929166228f999ef66db2815a1442"
+    }
+   },
+   "frontM": 3.9,
+   "extraPicture": true,
+   "lamps": [],
+   "stringLights": []
+  },
+  "communityHall": {
+   "replaces": "NmcCommunityHall_exterior",
+   "source": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcCommunityHall_exterior.png",
+   "era": "rustic",
+   "day": {
+    "file": "buildings/communityHall_day.png",
+    "w": 463,
+    "h": 581,
+    "pivotPx": [
+     250,
+     386
+    ],
+    "pivotUnity": [
+     0.54,
+     0.336
+    ],
+    "bytes": 1076012,
+    "rgbaSha256": "4ace4f0ea67d852905c814d07ecc1ce64a09631336d11866738405c2f8c10f5c"
+   },
+   "overlays": {
+    "snow": {
+     "file": "buildings/communityHall_snow.png",
+     "w": 453,
+     "h": 537,
+     "pivotPx": [
+      246,
+      380
+     ],
+     "pivotUnity": [
+      0.543,
+      0.292
+     ],
+     "bytes": 973044,
+     "rgbaSha256": "fe85478e13d996652de32c9c28749f926183b7409eca04408073644fb286b943"
+    },
+    "night": {
+     "file": "buildings/communityHall_night.png",
+     "w": 266,
+     "h": 46,
+     "pivotPx": [
+      133,
+      -108
+     ],
+     "pivotUnity": [
+      0.5,
+      3.348
+     ],
+     "bytes": 48944,
+     "rgbaSha256": "7e6b9e2e0e2aeca15510488c928bc32ea0c476f9485024175433d39589f4800e"
+    },
+    "fest": {
+     "file": "buildings/communityHall_fest.png",
+     "w": 266,
+     "h": 34,
+     "pivotPx": [
+      133,
+      -86
+     ],
+     "pivotUnity": [
+      0.5,
+      3.529
+     ],
+     "bytes": 36176,
+     "rgbaSha256": "68f1f20b884c955bdea1d2383de8e8ac79ddd74e490769655eedbd1de7b5707d"
+    },
+    "festNight": {
+     "file": "buildings/communityHall_festNight.png",
+     "w": 266,
+     "h": 9,
+     "pivotPx": [
+      133,
+      -111
+     ],
+     "pivotUnity": [
+      0.5,
+      13.333
+     ],
+     "bytes": 9576,
+     "rgbaSha256": "76dfff06d858fdd5a955b805ae7bcbd9392a09806628281fd1d4d8200e38c034"
+    }
+   },
+   "frontM": 5.95,
+   "footprintMetres": {
+    "eastWest": 12,
+    "northSouth": 18
+   },
+   "doors": [
+    [
+     4,
+     273,
+     38,
+     124
+    ]
+   ],
+   "lamps": [
+    {
+     "id": "lamp.nmc_hall_board_w",
+     "type": "incandescent",
+     "px": [
+      213,
+      448
+     ],
+     "atM": [
+      -1.156,
+      -1.938
+     ],
+     "heightM": 4
+    },
+    {
+     "id": "lamp.nmc_hall_board_e",
+     "type": "incandescent",
+     "px": [
+      287,
+      448
+     ],
+     "atM": [
+      1.156,
+      -1.938
+     ],
+     "heightM": 4
+    }
+   ],
+   "lampsUnchanged": [
+    {
+     "id": "light.hall_door",
+     "atPx": [
+      54.2,
+      300.9
+     ]
+    }
+   ],
+   "stringLights": [
+    {
+     "id": "lights.nmc_hall_gable_w",
+     "fromPx": [
+      45,
+      497
+     ],
+     "toPx": [
+      250,
+      401
+     ],
+     "fromM": [
+      -6.406,
+      -5.95,
+      3.239
+     ],
+     "toM": [
+      0,
+      -5.95,
+      7.155
+     ],
+     "bulbs": 14,
+     "colours": [
+      "#ffd9a0"
+     ],
+     "sagM": 0.12
+    },
+    {
+     "id": "lights.nmc_hall_gable_e",
+     "fromPx": [
+      250,
+      401
+     ],
+     "toPx": [
+      455,
+      497
+     ],
+     "fromM": [
+      0,
+      -5.95,
+      7.155
+     ],
+     "toM": [
+      6.406,
+      -5.95,
+      3.239
+     ],
+     "bulbs": 14,
+     "colours": [
+      "#ffd9a0"
+     ],
+     "sagM": 0.12
+    }
+   ]
+  },
   "creekCanopy": {
    "replaces": "SetPiece_canopy",
    "source": "Assets/_Project/Art/Sprites/NineMileCreek/FuelStop/SetPiece_canopy.png (cell 4)",
@@ -127,18 +606,28 @@
      "heightM": 4.4
     }
    ],
-   "sign": {
-    "boxPx": [
-     3,
-     165,
-     805,
-     218
-    ],
-    "atM": [
-     0,
-     1.266
-    ]
-   },
+   "litSigns": [
+    {
+     "id": "sign.nmc_creek_canopy",
+     "style": "backlitBox",
+     "era": "contemporary",
+     "daySprite": "creekCanopy_day.png",
+     "glowSprite": "creekCanopy_sign.png",
+     "colours": [
+      "#fdeab4",
+      "#ac4d3d"
+     ],
+     "castColour": "#ffe2b0",
+     "radiusM": 3,
+     "strength": 0.35,
+     "castOffsetM": [
+      0,
+      0.666
+     ],
+     "castHeightM": 1.4,
+     "schedule": "night"
+    }
+   ],
    "stringLights": [
     {
      "id": "lights.nmc_canopy_edge",
@@ -149,6 +638,16 @@
      "toPx": [
       806,
       192
+     ],
+     "fromM": [
+      -12.563,
+      -2.06,
+      4.321
+     ],
+     "toM": [
+      12.563,
+      -2.06,
+      4.321
      ],
      "bulbs": 50,
      "colours": [
@@ -226,18 +725,29 @@
    },
    "frontM": 0.6,
    "lamps": [],
-   "sign": {
-    "boxPx": [
-     10,
-     17,
-     118,
-     113
-    ],
-    "atM": [
-     0,
-     4.031
-    ]
-   },
+   "litSigns": [
+    {
+     "id": "sign.nmc_creek_pylon",
+     "style": "backlitBox",
+     "era": "contemporary",
+     "daySprite": "creekPylon_day.png",
+     "glowSprite": "creekPylon_sign.png",
+     "colours": [
+      "#fdeab4",
+      "#fff2d8",
+      "#ff6a4c"
+     ],
+     "castColour": "#ffe2b0",
+     "radiusM": 1.8,
+     "strength": 0.35,
+     "castOffsetM": [
+      0,
+      3.431
+     ],
+     "castHeightM": 1.4,
+     "schedule": "night"
+    }
+   ],
    "stringLights": []
   },
   "creekStore": {
@@ -358,18 +868,29 @@
      "heightM": 2.3
     }
    ],
-   "sign": {
-    "boxPx": [
-     90,
-     272,
-     438,
-     351
-    ],
-    "atM": [
-     -0.844,
-     -1.359
-    ]
-   },
+   "litSigns": [
+    {
+     "id": "sign.nmc_creek_store",
+     "style": "backlitBox",
+     "era": "contemporary",
+     "daySprite": "creekStore_day.png",
+     "glowSprite": "creekStore_sign.png",
+     "colours": [
+      "#fff2d8",
+      "#ff6a4c",
+      "#5a9cff"
+     ],
+     "castColour": "#ffe2b0",
+     "radiusM": 3,
+     "strength": 0.4,
+     "castOffsetM": [
+      -0.844,
+      -1.959
+     ],
+     "castHeightM": 1.4,
+     "schedule": "night"
+    }
+   ],
    "stringLights": [
     {
      "id": "lights.nmc_store_band",
@@ -380,6 +901,16 @@
      "toPx": [
       576,
       319
+     ],
+     "fromM": [
+      -8.906,
+      -3.9,
+      3.011
+     ],
+     "toM": [
+      8.906,
+      -3.9,
+      3.011
      ],
      "bulbs": 38,
      "colours": [
@@ -618,18 +1149,28 @@
      "era": "mid"
     }
    ],
-   "sign": {
-    "boxPx": [
-     1389,
-     696,
-     1461,
-     715
-    ],
-    "atM": [
-     20,
-     -7.328
-    ]
-   },
+   "litSigns": [
+    {
+     "id": "sign.nmc_fish_plant",
+     "style": "backlitBox",
+     "era": "mid",
+     "daySprite": "fishPlant_day.png",
+     "glowSprite": "fishPlant_sign.png",
+     "colours": [
+      "#fdeab4",
+      "#e04030"
+     ],
+     "castColour": "#fff0d8",
+     "radiusM": 2,
+     "strength": 0.45,
+     "castOffsetM": [
+      20,
+      -7.928
+     ],
+     "castHeightM": 1.4,
+     "schedule": "night"
+    }
+   ],
    "stringLights": [
     {
      "id": "lights.nmc_plant_eave",
@@ -641,7 +1182,719 @@
       1300,
       690
      ],
+     "fromM": [
+      -7.031,
+      -9.28,
+      3.18
+     ],
+     "toM": [
+      16.094,
+      -9.28,
+      3.18
+     ],
      "bulbs": 46,
+     "colours": [
+      "#ffd9a0"
+     ],
+     "sagM": 0.12
+    }
+   ]
+  },
+  "fishingGear": {
+   "replaces": "NmcFishingGearWholesaler_exterior",
+   "source": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcFishingGearWholesaler_exterior.png",
+   "era": "rustic",
+   "day": {
+    "file": "buildings/fishingGear_day.png",
+    "w": 610,
+    "h": 556,
+    "pivotPx": [
+     305,
+     375
+    ],
+    "pivotUnity": [
+     0.5,
+     0.326
+    ],
+    "bytes": 1356640,
+    "rgbaSha256": "d7d9a49f95914b2d348d7b4eec8f12c966b7aa61ef023a959db4aef1ff427037"
+   },
+   "overlays": {
+    "snow": {
+     "file": "buildings/fishingGear_snow.png",
+     "w": 602,
+     "h": 546,
+     "pivotPx": [
+      301,
+      370
+     ],
+     "pivotUnity": [
+      0.5,
+      0.322
+     ],
+     "bytes": 1314768,
+     "rgbaSha256": "7aca5b5c2388c1b58bf1c2d39d794bd210798f1164080f96de9c8d690acd6d38"
+    },
+    "night": {
+     "file": "buildings/fishingGear_night.png",
+     "w": 482,
+     "h": 373,
+     "pivotPx": [
+      229,
+      255
+     ],
+     "pivotUnity": [
+      0.475,
+      0.316
+     ],
+     "bytes": 719144,
+     "rgbaSha256": "acbcae9fb489936a28a5757bcf8e5dc2a760d874005efe6869bf67e10e203a68"
+    },
+    "fest": {
+     "file": "buildings/fishingGear_fest.png",
+     "w": 255,
+     "h": 62,
+     "pivotPx": [
+      127,
+      -34
+     ],
+     "pivotUnity": [
+      0.498,
+      1.548
+     ],
+     "bytes": 63240,
+     "rgbaSha256": "f02a6228792753628262bdd70f4e806388ee88b1847859c9dc184f9ef9d10a91"
+    }
+   },
+   "frontM": 5.3,
+   "footprintMetres": {
+    "eastWest": 18,
+    "northSouth": 14
+   },
+   "doors": [
+    [
+     349,
+     474,
+     40,
+     57
+    ]
+   ],
+   "lamps": [
+    {
+     "id": "lamp.nmc_fishing_gear_w",
+     "type": "incandescent",
+     "px": [
+      220,
+      387
+     ],
+     "atM": [
+      -2.656,
+      -0.375
+     ],
+     "heightM": 3.4
+    },
+    {
+     "id": "lamp.nmc_fishing_gear_c",
+     "type": "incandescent",
+     "px": [
+      305,
+      387
+     ],
+     "atM": [
+      0,
+      -0.375
+     ],
+     "heightM": 3.4
+    },
+    {
+     "id": "lamp.nmc_fishing_gear_e",
+     "type": "incandescent",
+     "px": [
+      390,
+      387
+     ],
+     "atM": [
+      2.656,
+      -0.375
+     ],
+     "heightM": 3.4
+    }
+   ],
+   "lampsUnchanged": [
+    {
+     "id": "lamp.sign0",
+     "atPx": [
+      389.8,
+      388.4
+     ]
+    },
+    {
+     "id": "lamp.sign1",
+     "atPx": [
+      305,
+      388.4
+     ]
+    },
+    {
+     "id": "lamp.sign2",
+     "atPx": [
+      220.2,
+      388.4
+     ]
+    }
+   ],
+   "stringLights": [
+    {
+     "id": "lights.nmc_fishing_gear_w",
+     "fromPx": [
+      8,
+      388
+     ],
+     "toPx": [
+      305,
+      316
+     ],
+     "fromM": [
+      -9.281,
+      -5.3,
+      6.388
+     ],
+     "toM": [
+      0,
+      -5.3,
+      9.326
+     ],
+     "bulbs": 20,
+     "colours": [
+      "#ffd9a0"
+     ],
+     "sagM": 0.12
+    },
+    {
+     "id": "lights.nmc_fishing_gear_e",
+     "fromPx": [
+      305,
+      316
+     ],
+     "toPx": [
+      602,
+      388
+     ],
+     "fromM": [
+      0,
+      -5.3,
+      9.326
+     ],
+     "toM": [
+      9.281,
+      -5.3,
+      6.388
+     ],
+     "bulbs": 20,
+     "colours": [
+      "#ffd9a0"
+     ],
+     "sagM": 0.12
+    }
+   ]
+  },
+  "gymHall": {
+   "replaces": "NmcGymHall_exterior",
+   "source": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcGymHall_exterior.png",
+   "era": "contemporary",
+   "day": {
+    "file": "buildings/gymHall_day.png",
+    "w": 545,
+    "h": 409,
+    "pivotPx": [
+     272,
+     246
+    ],
+    "pivotUnity": [
+     0.499,
+     0.399
+    ],
+    "bytes": 891620,
+    "rgbaSha256": "34908cc9dd12b811c7883cc87b0a05c01c9744cddfb2b0208ce3eb65fc960874"
+   },
+   "overlays": {
+    "snow": {
+     "file": "buildings/gymHall_snow.png",
+     "w": 538,
+     "h": 392,
+     "pivotPx": [
+      269,
+      241
+     ],
+     "pivotUnity": [
+      0.5,
+      0.385
+     ],
+     "bytes": 843584,
+     "rgbaSha256": "9f4dcaa841c80e2b6dbefaa8ba38be9d26ec5f06eef76b3d5e7adb3eca5600a0"
+    },
+    "night": {
+     "file": "buildings/gymHall_night.png",
+     "w": 356,
+     "h": 198,
+     "pivotPx": [
+      180,
+      111
+     ],
+     "pivotUnity": [
+      0.506,
+      0.439
+     ],
+     "bytes": 281952,
+     "rgbaSha256": "cfd151c7a8bac10329cb99d26a45528f264680226020d82f65aad98397e66685"
+    },
+    "fest": {
+     "file": "buildings/gymHall_fest.png",
+     "w": 169,
+     "h": 21,
+     "pivotPx": [
+      84,
+      -47
+     ],
+     "pivotUnity": [
+      0.497,
+      3.238
+     ],
+     "bytes": 14196,
+     "rgbaSha256": "0bff0a14d7ea04924b168448bcbd2fadd3949b9786955984c7e5dc37a8883e7b"
+    }
+   },
+   "frontM": 3.94,
+   "footprintMetres": {
+    "acrossScreen": 16,
+    "deep": 12
+   },
+   "doors": [
+    [
+     237,
+     303,
+     70,
+     101
+    ]
+   ],
+   "lamps": [],
+   "lampsUnchanged": [
+    {
+     "id": "light.gym_sign_w",
+     "atPx": [
+      220.8,
+      290
+     ],
+     "heightM": 3.76,
+     "castsShadows": true,
+     "fitting": "gooseneck over the wall sign and the door",
+     "kind": "LED",
+     "colour": "#f0f3f7"
+    },
+    {
+     "id": "light.gym_sign_e",
+     "atPx": [
+      323.2,
+      290
+     ],
+     "heightM": 3.76,
+     "castsShadows": true,
+     "fitting": "gooseneck over the wall sign and the door",
+     "kind": "LED",
+     "colour": "#f0f3f7"
+    }
+   ],
+   "stringLights": [
+    {
+     "id": "lights.nmc_gym_eave",
+     "fromPx": [
+      6,
+      274
+     ],
+     "toPx": [
+      538,
+      274
+     ],
+     "fromM": [
+      -8.313,
+      -3.94,
+      4.001
+     ],
+     "toM": [
+      8.313,
+      -3.94,
+      4.001
+     ],
+     "bulbs": 34,
+     "colours": [
+      "#ffd9a0"
+     ],
+     "sagM": 0.12
+    }
+   ]
+  },
+  "industrialShed": {
+   "replaces": "NmcIndustrialShed_exterior",
+   "source": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcIndustrialShed_exterior.png",
+   "era": "mid",
+   "day": {
+    "file": "buildings/industrialShed_day.png",
+    "w": 673,
+    "h": 515,
+    "pivotPx": [
+     336,
+     301
+    ],
+    "pivotUnity": [
+     0.499,
+     0.416
+    ],
+    "bytes": 1386380,
+    "rgbaSha256": "234871e1d377c45ca638fc1588abf526ba38640f87e155d08c7d71aca150993a"
+   },
+   "overlays": {
+    "snow": {
+     "file": "buildings/industrialShed_snow.png",
+     "w": 666,
+     "h": 499,
+     "pivotPx": [
+      333,
+      296
+     ],
+     "pivotUnity": [
+      0.5,
+      0.407
+     ],
+     "bytes": 1329336,
+     "rgbaSha256": "76093878e75dd85956d8de32bb855877c1622d405e41aa275dfcd6edada03f59"
+    },
+    "night": {
+     "file": "buildings/industrialShed_night.png",
+     "w": 503,
+     "h": 292,
+     "pivotPx": [
+      215,
+      150
+     ],
+     "pivotUnity": [
+      0.427,
+      0.486
+     ],
+     "bytes": 587504,
+     "rgbaSha256": "cfc884880dddd652413b27e509ad1e071e2396e5a7780e4b84dd92e8a8e5a703"
+    },
+    "fest": {
+     "file": "buildings/industrialShed_fest.png",
+     "w": 345,
+     "h": 84,
+     "pivotPx": [
+      142,
+      -31
+     ],
+     "pivotUnity": [
+      0.412,
+      1.369
+     ],
+     "bytes": 115920,
+     "rgbaSha256": "6defc34eb14165c55b9eb82fcab07fb6c64178ca3146e3f3d0bcb3537d6b25de"
+    }
+   },
+   "frontM": 4.45,
+   "footprintMetres": {
+    "acrossScreen": 20,
+    "deep": 14
+   },
+   "doors": [
+    [
+     515,
+     389,
+     36,
+     78
+    ]
+   ],
+   "lamps": [],
+   "lampsUnchanged": [
+    {
+     "id": "light.industrial_office_door",
+     "atPx": [
+      532.8,
+      387.1
+     ],
+     "heightM": 2.47,
+     "castsShadows": true,
+     "fitting": "wall pack over the office door",
+     "kind": "high-pressure sodium",
+     "colour": "#ff9d4a"
+    },
+    {
+     "id": "light.industrial_sign_w",
+     "atPx": [
+      230.4,
+      323
+     ],
+     "heightM": 5.58,
+     "castsShadows": true,
+     "fitting": "gooseneck over the wall sign",
+     "kind": "high-pressure sodium",
+     "colour": "#ff9d4a"
+    },
+    {
+     "id": "light.industrial_sign_c",
+     "atPx": [
+      329.6,
+      323
+     ],
+     "heightM": 5.58,
+     "castsShadows": true,
+     "fitting": "gooseneck over the wall sign",
+     "kind": "high-pressure sodium",
+     "colour": "#ff9d4a"
+    },
+    {
+     "id": "light.industrial_sign_e",
+     "atPx": [
+      428.8,
+      323
+     ],
+     "heightM": 5.58,
+     "castsShadows": true,
+     "fitting": "gooseneck over the wall sign",
+     "kind": "high-pressure sodium",
+     "colour": "#ff9d4a"
+    }
+   ],
+   "stringLights": [
+    {
+     "id": "lights.nmc_shed_eave",
+     "fromPx": [
+      6,
+      316
+     ],
+     "toPx": [
+      666,
+      316
+     ],
+     "fromM": [
+      -10.313,
+      -4.45,
+      5.197
+     ],
+     "toM": [
+      10.313,
+      -4.45,
+      5.197
+     ],
+     "bulbs": 42,
+     "colours": [
+      "#ffd9a0"
+     ],
+     "sagM": 0.12
+    }
+   ]
+  },
+  "vehicleDealer": {
+   "replaces": "NmcVehicleDealer_exterior",
+   "source": "Assets/_Project/Art/Sprites/Buildings/NineMileCreek/NmcVehicleDealer_exterior.png",
+   "era": "contemporary",
+   "day": {
+    "file": "buildings/vehicleDealer_day.png",
+    "w": 559,
+    "h": 389,
+    "pivotPx": [
+     279,
+     237
+    ],
+    "pivotUnity": [
+     0.499,
+     0.391
+    ],
+    "bytes": 869804,
+    "rgbaSha256": "d58dbbe30eb519b6cbd9a4a9c1e3d25d15a1e27b44bffd9323ce6ff6ab35c658"
+   },
+   "overlays": {
+    "snow": {
+     "file": "buildings/vehicleDealer_snow.png",
+     "w": 552,
+     "h": 373,
+     "pivotPx": [
+      276,
+      228
+     ],
+     "pivotUnity": [
+      0.5,
+      0.389
+     ],
+     "bytes": 823584,
+     "rgbaSha256": "215948ce97607e7523891f49a84a92212210dd3f46da881ee75ff7780f75aec5"
+    },
+    "night": {
+     "file": "buildings/vehicleDealer_night.png",
+     "w": 429,
+     "h": 71,
+     "pivotPx": [
+      248,
+      -35
+     ],
+     "pivotUnity": [
+      0.578,
+      1.493
+     ],
+     "bytes": 121836,
+     "rgbaSha256": "225975d3db837b725dc898f17932d5a69c495d77862f561d89c1139322e04b3b"
+    },
+    "sign": {
+     "file": "buildings/vehicleDealer_sign.png",
+     "w": 269,
+     "h": 25,
+     "pivotPx": [
+      214,
+      -13
+     ],
+     "pivotUnity": [
+      0.796,
+      1.52
+     ],
+     "bytes": 26900,
+     "rgbaSha256": "923d22709e16ae4dc85db080629793c091f4280f8dab26933f9dd1ef6f725772"
+    },
+    "fest": {
+     "file": "buildings/vehicleDealer_fest.png",
+     "w": 281,
+     "h": 16,
+     "pivotPx": [
+      219,
+      -40
+     ],
+     "pivotUnity": [
+      0.779,
+      3.5
+     ],
+     "bytes": 17984,
+     "rgbaSha256": "f414b8f59d77e86a45eb2102ac79e8484a3504d24911a88484314250b7cf4545"
+    }
+   },
+   "frontM": 3.5,
+   "footprintMetres": {
+    "acrossScreen": 16,
+    "deep": 11
+   },
+   "doors": [
+    [
+     165,
+     276,
+     68,
+     110
+    ]
+   ],
+   "lamps": [
+    {
+     "id": "lamp.nmc_dealer_bay",
+     "type": "metalHalide",
+     "px": [
+      455,
+      270
+     ],
+     "atM": [
+      5.5,
+      -1.031
+     ],
+     "heightM": 3.4
+    }
+   ],
+   "lampsUnchanged": [
+    {
+     "id": "light.dealer_bay",
+     "atPx": [
+      455,
+      267.7
+     ],
+     "heightM": 3.47,
+     "castsShadows": true,
+     "fitting": "wall pack over the handover bay door",
+     "kind": "metal halide",
+     "colour": "#e4ecff"
+    },
+    {
+     "id": "light.dealer_sign_w",
+     "atPx": [
+      99.8,
+      254.9
+     ],
+     "heightM": 4.85,
+     "castsShadows": true,
+     "fitting": "gooseneck over the name board",
+     "kind": "metal halide",
+     "colour": "#e4ecff"
+    },
+    {
+     "id": "light.dealer_sign_c",
+     "atPx": [
+      199,
+      254.9
+     ],
+     "heightM": 4.85,
+     "castsShadows": true,
+     "fitting": "gooseneck over the name board",
+     "kind": "metal halide",
+     "colour": "#e4ecff"
+    },
+    {
+     "id": "light.dealer_sign_e",
+     "atPx": [
+      298.2,
+      254.9
+     ],
+     "heightM": 4.85,
+     "castsShadows": true,
+     "fitting": "gooseneck over the name board",
+     "kind": "metal halide",
+     "colour": "#e4ecff"
+    }
+   ],
+   "litSigns": [
+    {
+     "id": "sign.nmc_vehicle_dealer",
+     "style": "backlitBox",
+     "era": "contemporary",
+     "daySprite": "vehicleDealer_day.png",
+     "glowSprite": "vehicleDealer_sign.png",
+     "colours": [
+      "#fdeab4",
+      "#ac4d3d"
+     ],
+     "castColour": "#ffe2b0",
+     "radiusM": 1.6,
+     "strength": 0.35,
+     "castOffsetM": [
+      -2.484,
+      -1.397
+     ],
+     "castHeightM": 1.4,
+     "schedule": "night"
+    }
+   ],
+   "stringLights": [
+    {
+     "id": "lights.nmc_dealer_edge",
+     "fromPx": [
+      3,
+      276
+     ],
+     "toPx": [
+      555,
+      276
+     ],
+     "fromM": [
+      -8.625,
+      -3.5,
+      2.978
+     ],
+     "toM": [
+      8.625,
+      -3.5,
+      2.978
+     ],
+     "bulbs": 36,
      "colours": [
       "#ffd9a0"
      ],
@@ -1524,6 +2777,60 @@
     "rgbaSha256": "a5c9b650c352a906f60954dcf007a37109fb2220fe1372c00d0e47609414d065"
    }
   },
+  "hallFlagpole": {
+   "name": "a flagpole with nothing on it, a bench at its foot",
+   "trade": "hall",
+   "holds": [
+    "pole",
+    "ring of white stones",
+    "bench",
+    "planter"
+   ],
+   "footprintMetres": [
+    2.4,
+    0.9
+   ],
+   "colliderWorld": [
+    [
+     -1.2,
+     0
+    ],
+    [
+     1.2,
+     0.579
+    ]
+   ],
+   "day": {
+    "file": "groups/hallFlagpole.png",
+    "w": 86,
+    "h": 181,
+    "pivotPx": [
+     45,
+     179
+    ],
+    "pivotUnity": [
+     0.523,
+     0.011
+    ],
+    "bytes": 62264,
+    "rgbaSha256": "f8b8484e02e350b84d5ea0bd8db15e499e247128927729b553f11ec6a8c4faaa"
+   },
+   "snow": {
+    "file": "groups/hallFlagpole_snow.png",
+    "w": 61,
+    "h": 167,
+    "pivotPx": [
+     31,
+     179
+    ],
+    "pivotUnity": [
+     0.508,
+     -0.072
+    ],
+    "bytes": 40748,
+    "rgbaSha256": "babf08055a29cbfdd37f316268fdf629368836d16f0b1e86bdfd34f4f7f3bf7d"
+   }
+  },
   "skiffOnTrailer": {
    "name": "a skiff on her trailer",
    "trade": "boatGear",
@@ -2202,6 +3509,67 @@
     ],
     "bytes": 160,
     "rgbaSha256": "01e4941296f975fa52a50626af9c74afdbc1e56fbd298cac0be6e75a1dee91f0"
+   }
+  },
+  "pennantLine": {
+   "name": "pennants over the parking row, 8 m",
+   "trade": "dealer",
+   "holds": [
+    "two poles",
+    "the line",
+    "pennants"
+   ],
+   "footprintMetres": [
+    8,
+    0.2
+   ],
+   "colliderWorld": [
+    [
+     -4,
+     0
+    ],
+    [
+     -3.8,
+     0.2
+    ],
+    [
+     3.8,
+     0
+    ],
+    [
+     4,
+     0.2
+    ]
+   ],
+   "day": {
+    "file": "groups/pennantLine.png",
+    "w": 254,
+    "h": 107,
+    "pivotPx": [
+     127,
+     107
+    ],
+    "pivotUnity": [
+     0.5,
+     0
+    ],
+    "bytes": 108712,
+    "rgbaSha256": "9e06ee5fc3e6f4d84df056325a13498b51902a06260f046df0f948f6c3954294"
+   },
+   "snow": {
+    "file": "groups/pennantLine_snow.png",
+    "w": 254,
+    "h": 3,
+    "pivotPx": [
+     127,
+     107
+    ],
+    "pivotUnity": [
+     0.5,
+     -34.667
+    ],
+    "bytes": 3048,
+    "rgbaSha256": "44e4a6058b1b03fd90724cef83503d7bf1a05bded990bcc1e4e9c27877b8b917"
    }
   }
  },
@@ -5093,11 +6461,6 @@
      -57.6
     ],
     [
-     "snowTracks",
-     -240,
-     -56
-    ],
-    [
      "ploughHeapL",
      -274,
      -61
@@ -5144,16 +6507,6 @@
      "pathFlags",
      -163.2,
      62.8
-    ],
-    [
-     "earthTrack",
-     -159.4,
-     55.2
-    ],
-    [
-     "earthTrack",
-     -155.4,
-     55
     ]
    ],
    "things": [
@@ -5168,22 +6521,27 @@
      59.7
     ],
     [
+     "hallFlagpole",
+     -167.4,
+     56.4
+    ],
+    [
      "hallFlowers",
-     -156,
+     -156.9,
      56
     ],
     [
+     "hallChairs",
+     -152.8,
+     56.2
+    ],
+    [
      "hallFlowersB",
-     -150.2,
+     -149,
      56.1
     ]
    ],
    "winter": [
-    [
-     "snowEdgeN",
-     -164.2,
-     61.6
-    ],
     [
      "ploughHeapS",
      -167.6,
@@ -5200,10 +6558,575 @@
      63.6
     ]
    ]
+  },
+  "boatYard": {
+   "name": "boat gear",
+   "local": true,
+   "buildings": [
+    [
+     "boatGear",
+     0,
+     0
+    ]
+   ],
+   "roads": [],
+   "ground": [
+    [
+     "gravelA",
+     10.4,
+     -1.2
+    ],
+    [
+     "gravelEdgeN",
+     10.4,
+     1.3
+    ],
+    [
+     "gravelEdgeS",
+     10.4,
+     -3.7
+    ],
+    [
+     "gravelEdgeE",
+     14.8,
+     -1.2
+    ]
+   ],
+   "things": [
+    [
+     "skiffOnTrailer",
+     9.4,
+     0.2
+    ],
+    [
+     "outboardStand",
+     8.2,
+     -2.6
+    ],
+    [
+     "mooringGear",
+     12.2,
+     -2.8
+    ]
+   ],
+   "winter": [
+    [
+     "snowEdgeS",
+     10.4,
+     0.5
+    ],
+    [
+     "ploughHeapS",
+     13.4,
+     -0.4
+    ]
+   ]
+  },
+  "fishingYard": {
+   "name": "fishing gear",
+   "local": true,
+   "buildings": [
+    [
+     "fishingGear",
+     0,
+     0
+    ]
+   ],
+   "roads": [],
+   "ground": [
+    [
+     "gravelA",
+     -9,
+     -7.6
+    ],
+    [
+     "gravelA",
+     -1,
+     -7.6
+    ],
+    [
+     "gravelA",
+     7,
+     -7.6
+    ],
+    [
+     "gravelA",
+     15,
+     -7.6
+    ],
+    [
+     "gravelEdgeS",
+     -9,
+     -10.1
+    ],
+    [
+     "gravelEdgeS",
+     -1,
+     -10.1
+    ],
+    [
+     "gravelEdgeS",
+     7,
+     -10.1
+    ],
+    [
+     "gravelEdgeS",
+     15,
+     -10.1
+    ],
+    [
+     "gravelEdgeW",
+     -13.4,
+     -7.6
+    ],
+    [
+     "gravelEdgeE",
+     19.4,
+     -7.6
+    ],
+    [
+     "tyresTurn",
+     -3.4,
+     -8
+    ],
+    [
+     "oilB",
+     -5,
+     -7.4
+    ],
+    [
+     "puddleB",
+     9.6,
+     -8.6
+    ],
+    [
+     "earthTrack",
+     2,
+     -6
+    ]
+   ],
+   "things": [
+    [
+     "potPile",
+     12,
+     -5.7
+    ],
+    [
+     "ropeAndHooks",
+     16.4,
+     -5.8
+    ],
+    [
+     "potPile",
+     -11.6,
+     -5.8
+    ],
+    [
+     "mooringGear",
+     -11.2,
+     -8.6
+    ]
+   ],
+   "winter": [
+    [
+     "snowEdgeN",
+     -9,
+     -9.4
+    ],
+    [
+     "snowEdgeN",
+     7,
+     -9.4
+    ],
+    [
+     "snowEdgeN",
+     15,
+     -9.4
+    ],
+    [
+     "snowPatchB",
+     5.4,
+     -7.4
+    ],
+    [
+     "ploughHeapL",
+     14.4,
+     -8.6
+    ]
+   ]
+  },
+  "dealerYard": {
+   "name": "the vehicle dealer",
+   "local": true,
+   "buildings": [
+    [
+     "vehicleDealer",
+     0,
+     0
+    ]
+   ],
+   "roads": [],
+   "ground": [
+    [
+     "asphaltD",
+     -12,
+     -10.35
+    ],
+    [
+     "asphaltC",
+     -4,
+     -10.35
+    ],
+    [
+     "asphaltD",
+     4,
+     -10.35
+    ],
+    [
+     "asphaltA",
+     12,
+     -10.35
+    ],
+    [
+     "asphaltA",
+     -12,
+     -5.85
+    ],
+    [
+     "asphaltB",
+     -4,
+     -5.85
+    ],
+    [
+     "asphaltD",
+     4,
+     -5.85
+    ],
+    [
+     "asphaltC",
+     12,
+     -5.85
+    ],
+    [
+     "asphaltEdgeS",
+     -12,
+     -12.8
+    ],
+    [
+     "asphaltEdgeS",
+     -4,
+     -12.8
+    ],
+    [
+     "asphaltEdgeS",
+     4,
+     -12.8
+    ],
+    [
+     "asphaltEdgeS",
+     12,
+     -12.8
+    ],
+    [
+     "asphaltEdgeW",
+     -16.4,
+     -10.35
+    ],
+    [
+     "asphaltEdgeE",
+     16.4,
+     -10.35
+    ],
+    [
+     "asphaltEdgeW",
+     -16.4,
+     -5.85
+    ],
+    [
+     "asphaltEdgeE",
+     16.4,
+     -5.85
+    ],
+    [
+     "baysPaint",
+     -10.4,
+     -10
+    ],
+    [
+     "baysPaint",
+     0.1,
+     -10
+    ],
+    [
+     "arrowPaint",
+     9.6,
+     -7.8
+    ],
+    [
+     "oilB",
+     5.6,
+     -5.4
+    ]
+   ],
+   "things": [
+    [
+     "dealerFront",
+     -11.2,
+     -3.9
+    ],
+    [
+     "pennantLine",
+     -9.6,
+     -11.5
+    ],
+    [
+     "pennantLine",
+     -1.6,
+     -11.5
+    ]
+   ],
+   "winter": [
+    [
+     "snowEdgeE",
+     -15.2,
+     -5.9
+    ],
+    [
+     "snowEdgeE",
+     -15.2,
+     -10.4
+    ],
+    [
+     "snowEdgeW",
+     15.2,
+     -5.9
+    ],
+    [
+     "snowPatchB",
+     7.4,
+     -8.6
+    ],
+    [
+     "ploughHeapL",
+     11.8,
+     -11
+    ]
+   ]
+  },
+  "shedYard": {
+   "name": "the industrial shed",
+   "local": true,
+   "buildings": [
+    [
+     "industrialShed",
+     0,
+     0
+    ]
+   ],
+   "roads": [],
+   "ground": [
+    [
+     "gravelA",
+     -12,
+     -11.15
+    ],
+    [
+     "asphaltD",
+     -4,
+     -11.15
+    ],
+    [
+     "asphaltB",
+     4,
+     -11.15
+    ],
+    [
+     "gravelA",
+     12,
+     -11.15
+    ],
+    [
+     "gravelEdgeW",
+     -16.4,
+     -11.15
+    ],
+    [
+     "gravelEdgeE",
+     16.4,
+     -11.15
+    ],
+    [
+     "gravelA",
+     -12,
+     -6.65
+    ],
+    [
+     "asphaltD",
+     -4,
+     -6.65
+    ],
+    [
+     "asphaltD",
+     4,
+     -6.65
+    ],
+    [
+     "gravelA",
+     12,
+     -6.65
+    ],
+    [
+     "gravelEdgeW",
+     -16.4,
+     -6.65
+    ],
+    [
+     "gravelEdgeE",
+     16.4,
+     -6.65
+    ],
+    [
+     "gravelEdgeS",
+     -12,
+     -13.6
+    ],
+    [
+     "asphaltEdgeS",
+     -4,
+     -13.6
+    ],
+    [
+     "asphaltEdgeS",
+     4,
+     -13.6
+    ],
+    [
+     "gravelEdgeS",
+     12,
+     -13.6
+    ],
+    [
+     "tyresStraight",
+     -2.8,
+     -9.2
+    ],
+    [
+     "oilB",
+     -9,
+     -7.6
+    ],
+    [
+     "oilB",
+     -12.6,
+     -8.8
+    ],
+    [
+     "puddleA",
+     11,
+     -11.4
+    ]
+   ],
+   "things": [
+    [
+     "truckInPieces",
+     -9.6,
+     -6.4
+    ],
+    [
+     "drumsAndScrap",
+     13,
+     -5.6
+    ],
+    [
+     "palletCorner",
+     13.2,
+     -8.4
+    ]
+   ],
+   "winter": [
+    [
+     "snowEdgeN",
+     4,
+     -12.8
+    ],
+    [
+     "snowEdgeN",
+     12,
+     -12.8
+    ],
+    [
+     "ploughHeapL",
+     4.6,
+     -9
+    ],
+    [
+     "snowPatchA",
+     -11.6,
+     -11
+    ]
+   ]
+  },
+  "camp": {
+   "name": "the campground",
+   "buildings": [
+    [
+     "campPool",
+     -37,
+     -79.5
+    ]
+   ],
+   "roads": [],
+   "ground": [],
+   "things": [
+    [
+     "campTable",
+     4.6,
+     -62.2
+    ],
+    [
+     "campWash",
+     -18,
+     -53.2
+    ],
+    [
+     "campBoater",
+     -17.4,
+     -63.9
+    ],
+    [
+     "campAnglers",
+     12.4,
+     -94.8
+    ]
+   ],
+   "winter": [],
+   "closedInWinter": {
+    "campPool": "campPoolClosed"
+   }
   }
  },
  "memory": {
   "buildings": {
+   "boatGear": {
+    "day": 683928,
+    "overlays": 763676,
+    "replacesDay": 683928
+   },
+   "campPool": {
+    "day": 905080,
+    "overlays": 363736,
+    "replacesDay": 905080
+   },
+   "campPoolClosed": {
+    "day": 905080,
+    "overlays": 766584,
+    "replacesDay": 0
+   },
+   "communityHall": {
+    "day": 1076012,
+    "overlays": 1067740,
+    "replacesDay": 1076012
+   },
    "creekCanopy": {
     "day": 1893952,
     "overlays": 1149604,
@@ -5223,10 +7146,30 @@
     "day": 5210256,
     "overlays": 9337104,
     "replacesDay": 5210256
+   },
+   "fishingGear": {
+    "day": 1356640,
+    "overlays": 2097152,
+    "replacesDay": 1356640
+   },
+   "gymHall": {
+    "day": 891620,
+    "overlays": 1139732,
+    "replacesDay": 891620
+   },
+   "industrialShed": {
+    "day": 1386380,
+    "overlays": 2032760,
+    "replacesDay": 1386380
+   },
+   "vehicleDealer": {
+    "day": 869804,
+    "overlays": 990304,
+    "replacesDay": 869804
    }
   },
-  "addedBytes": 15245828,
-  "groupsBytes": 1045100,
+  "addedBytes": 25587364,
+  "groupsBytes": 1259872,
   "groundBytes": 2096808
  }
 }
