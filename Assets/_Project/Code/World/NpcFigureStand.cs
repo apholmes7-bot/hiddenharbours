@@ -248,6 +248,34 @@ namespace HiddenHarbours.World
         private bool _danceActive;
         private float _danceScrub;
 
+        // The two walks to the floor can take different times. Ease both figures over
+        // the intersection of their station windows, even when the room loads mid-song.
+        private static readonly System.Collections.Generic.List<NpcFigureStand> ActiveStands = new();
+
+        private void OnEnable() => ActiveStands.Add(this);
+
+        private float PartnerEase(NpcDanceActivityDef dancer, float hour, float sph)
+        {
+            foreach (var stand in ActiveStands)
+            {
+                if (stand == this || stand.gameObject.scene != gameObject.scene) continue;
+                stand.EnsureRoutine();
+                var routine = stand._routine;
+                if (!routine || !routine.IsLiving || routine.Today == null) continue;
+                var plan = routine.Today;
+                if (plan.DoingAt(routine.Pose.BlockIndex) is not NpcDanceActivityDef other ||
+                    other.Band != dancer.Band || other.CoupleId != dancer.CoupleId || other.Role == dancer.Role)
+                    continue;
+                if (routine.Pose.Walking || routine.IsAway || routine.HoldPhase != ConversationHoldPhase.Idle)
+                    return 0f;
+                NpcChoreographyActivityDef.Window(plan, routine.Pose.BlockIndex, hour, sph,
+                    out double arrived, out double window);
+                float duration = dancer.Band.Circuit.EaseSeconds;
+                return DanceCircuitMath.Ease(arrived, duration) * DanceCircuitMath.Ease(window - arrived, duration);
+            }
+            return 0f;
+        }
+
         private void Dance(NpcDanceActivityDef dancer)
         {
             float facing = _routine.Pose.HeadingDegrees;
@@ -265,9 +293,9 @@ namespace HiddenHarbours.World
             float ease = DanceCircuitMath.Ease(since, c.EaseSeconds)
                 * DanceCircuitMath.Ease(DanceCircuitMath.EveningSeconds(band, sph) - since, c.EaseSeconds)
                 * DanceCircuitMath.Ease(arrived, c.EaseSeconds) * DanceCircuitMath.Ease(window - arrived, c.EaseSeconds);
-            if (!(ease > 0)) return;
             if (dancer.TravelsInHold)
             {
+                ease = Mathf.Min(ease, PartnerEase(dancer, clock.HourOfDay, sph));
                 // The routine keeps its hour-only answer. Place the free dancer for this
                 // frame before Y sorting, using the same sample as the figure and hands.
                 var plan = _routine.Today;
@@ -277,10 +305,11 @@ namespace HiddenHarbours.World
                     out var offset, out _danceStep, out float bearing, out _danceScrub);
                 var feet = spot - dancer.OffsetFromStation + offset;
                 transform.position = new Vector3(feet.x, feet.y, transform.position.z);
-                _danceActive = true;
+                _danceActive = ease > 0f;
                 _character.HoldHeading(bearing);
                 return;
             }
+            if (!(ease > 0)) return;
             double phase = dancer.LoopPhase(MusicClocks.Current, clock.FlowSeconds);
             DanceCircuitMath.Phrase(c, dancer.LapStart01 + since / lap, lap, band.LoopSeconds,
                 phase, dancer.Role, out var step, out float heading);
@@ -357,6 +386,7 @@ namespace HiddenHarbours.World
 
         private void OnDisable()
         {
+            ActiveStands.Remove(this);
             // Back on: a fresh run, so a villager re-enabled mid-block is judged from the clock again.
             _runBlock = -1;
             _runPlan = null;
