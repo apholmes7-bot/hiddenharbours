@@ -97,6 +97,49 @@ It also needs:
 - glow pictures for the skiff, cruiser, tenders, dory, punt and barge;
 - colliders, doors, walk lanes, sort lines and berths, which a picture does not prove.
 
+## The working harbour
+
+![The Long Quay by day](../art/rigs/main-port-city-kit/proofs/harbour-long-quay-day.png)
+
+Nine Mile Creek is the small harbour with one wharf. Finnigan’s Landing is where its fish, freight and visitors end up. Four scenes show it working, by day and at dusk, in the same view and scale as the first.
+
+| Scene | What the player finds | Pillar |
+|---|---|---|
+| [The Long Quay](../art/rigs/main-port-city-kit/proofs/harbour-long-quay-day.png), 196 × 95 m | The packet loading under three cranes and the gas tanker on her loading arms. Behind them the box park, cold store, bonded store, tanks and port control. | P2, the largest hulls to work for. P4, contracts. |
+| [The Fish Quay](../art/rigs/main-port-city-kit/proofs/harbour-fish-quay-day.png), 134 × 94 m | Three jetties of lobster boats, scallopers, seiners, draggers and the trawler, with the fish hall, ice house and cold store behind. | P3, crews at work. P4, selling and ice. |
+| [The Passenger Mole](../art/rigs/main-port-city-kit/proofs/harbour-passenger-mole-day.png), 176 × 96 m | A visiting liner on the south side at the terminal, customs and the taxi rank. On the north side, 17 yachts moored by the stern. | P3, visitors ashore. P1, shelter behind the mole. |
+| [The marinas](../art/rigs/main-port-city-kit/proofs/harbour-marinas-day.png), 204 × 111 m | A small-craft marina, a great-yacht marina, a boat yard, and a walk out over the water to the Slack Tide bar, four food stands, the sea baths and a bandstand. | P5, somewhere easy to be. P2, the yacht ladder. |
+
+[The fleet on one scale](../art/rigs/main-port-city-kit/proofs/harbour-fleet-scale.png) sets the ships beside a trailer and a 1.8 m figure.
+
+### Berths as drawn
+
+| Berth | Longest hull shown | Face or slip | Proposed low-water depth |
+|---|---|---|---:|
+| Mole, south side | Visiting liner, 140 m, drawing 6 m | 176 m face | 8 m |
+| Long Quay | Gas tanker, 110 m, and Coastal Packet, 60 m, 11 m apart | 196 m face for both | 8 m |
+| Great marina, outer pontoon | Yacht 245 at 74.7 m and Yacht 165 at 50.3 m, drawing 3.5 and 2.8 m | 126 m face for both | 5.5 m |
+| Mole, north side | Yacht 165 at 50.3 m, by the stern | 17 berths | 5.5 m |
+| Great marina, slips | Expedition Yacht 120 at 36.75 m | 11 berths | 5.5 m |
+| Fish Quay jetties | Stern Trawler, 38 m | 12 berths | 5.5 m |
+| Small marina | Sloops, cruisers, skiffs and tenders to 12 m | 22 slips | 2.5 m |
+
+The two largest yachts are longer than any the fleet had. The liner needs two tugs in the 220 m turning circle, which is a little over one and a half times her length. The scene shows both. The Long Quay is 14 m shorter than the 75 m and 135 m faces in the arrival table, so either the quay grows or the two ships share the room between them.
+
+### How it fits together
+
+![Proposed harbour plan](../art/rigs/main-port-city-kit/proofs/harbour-plan.png)
+
+The marinas, the first key scene, the Fish Quay and the Long Quay follow one another along the same shore road. The mole runs out from Battery Wood and shelters the marinas. **This needs 677 m of shore, and the approved 960 m region has about 370 m between Battery Wood and the East River.** The plan above is a proposal. The approved chart at the top of this page has not changed.
+
+### Cost of the harbour
+
+The harbour adds 42 new port pieces: buildings, cranes, floats, pontoons and freight. As whole pictures they need 46.7 MiB. Counting each different 8 px tile once brings that to 7.0, plus 1.1 for their light. The budget below allows 2.4 for the pier and terminal, so the harbour is about 5.8 MiB over it. The tile figure is a count, not a tested rebuild.
+
+The liner and the two large yachts are ships and belong to the fleet’s own cost: 31.9 MiB whole, or 3.1 by the same count, plus 0.8 for their light. The liner’s picture is 4,525 px wide. It has to be cut into sections for phones that stop at 4,096.
+
+The [kit README](../art/rigs/main-port-city-kit/README.md#the-working-harbour) has the cost by group, where each piece comes from and what still reads wrong.
+
 ## Existing pieces to keep
 
 - Use the chandlery exterior and room, the post counter, shop shelving, till and food goods at their current size. Put the small freestanding shops on the side streets. A strip of detached cottages would leave the main shopping frontage too open.
@@ -139,5 +182,10 @@ The back rows have 65 buildings still to place. A repeat adds no texture, and a 
 - Keep the crane’s whole swing off the promenade. It stands at least its own reach, 17.4 m, east of the walk’s end.
 - Give the port its own post office and chandlery. Nine Mile Creek’s are scale references only.
 - Match the trees to the rest of the scene at dusk. The tree kit needed no change, since the game’s own day and night colour does this.
+
+Still to decide for the working harbour:
+
+- **Region width.** Widen the region to about 1,280 × 720 m, with the same 96 buildings and more shore. The other way is to keep 960 m and shorten or drop scenes. The wider region is recommended.
+- **Harbour budget.** Raise the envelope from 32 to 38 MiB for the harbour pieces, built from shared tiles, or cut pieces to fit. Raising it is recommended.
 
 [Proofs, rig sources and local import sequence](../art/rigs/main-port-city-kit/README.md)

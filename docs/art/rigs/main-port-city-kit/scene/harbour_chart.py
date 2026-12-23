@@ -80,7 +80,7 @@ for i, (t, a, b) in enumerate([('The marinas', '204 × 111 m', ['22 small craft 
     for j, s in enumerate(b): T(x + 36, y + 54 + j * 21, s, 13)
 y = H - 118; v.line((30, y, W - 30, y), fill=stone); T(30, y + 14, 'LOW-WATER DEPTH', 13, 'SansCondensed-Bold')
 for i, (c_, s) in enumerate(((mid, '2.5 m'), (slate, '5.5 m'), (channel, '8 m'))): v.rectangle((170 + i * 100, y + 14, 190 + i * 100, y + 26), fill=c_); T(196 + i * 100, y + 12, s, 13)
-v.rectangle((520, y + 17, 620, y + 23), fill=ink); v.rectangle((620, y + 17, 720, y + 23), outline=ink); T(730, y + 12, '100 m', 13); T(820, y + 12, 'North is up. Gold frames are the new scenes.', 13)
+v.rectangle((520, y + 17, 620, y + 23), fill=ink); v.rectangle((620, y + 17, 720, y + 23), outline=ink); T(730, y + 12, '100 m', 13); T(820, y + 12, 'Plain water has no depth set. North is up. Gold frames are the new scenes.', 13)
 T(30, y + 44, 'Hulls that lie north and south are drawn at the depth the game’s camera gives them, 0.64 of their length. Hulls that lie east and west are at full length.', 13)
 T(30, y + 68, 'The shore here is 677 m of quay. The approved region is 960 m wide and leaves about 370 m between Battery Wood and the East River, so this plan needs a wider region: a decision for the owner.', 13)
 out.mkdir(exist_ok=True); page.save(out / 'harbour-plan.png', optimize=True); print(page.size)

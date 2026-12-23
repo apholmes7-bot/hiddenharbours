@@ -145,6 +145,79 @@ node scene/parts.cjs key /tmp/landing/cells
 
 `plan.cjs` and `plan-key.cjs` hold every placement in metres. `scene.cjs` draws the cells, `ground.cjs` the ground and sea, `compose.py` lays them back to front with the rigs’ own shadow masks. After a change to a road or path, redraw every ground strip: the road kit reseeds its cracks and patches across the whole network. A build from an empty folder gives the same pixels each time.
 
+## The working harbour
+
+![The Long Quay by day](proofs/harbour-long-quay-day.png)
+
+Four more pictures in the same view and at the same scale, each at 14.00 and at 20.45. Nine Mile Creek’s wharf is the small harbour. This is the hub: it has a berth long enough for every hull in the fleet, up to the 110 m tanker, and for a 140 m visiting liner.
+
+| Scene | Size | By day | At dusk | One window at exact 4× |
+|---|---|---|---|---|
+| The Long Quay: packet, tanker, three cranes, cold store, box park, bunkers, port control | 196 × 95 m, 6272 × 3040 px | [1×](proofs/harbour-long-quay-day.png) | [1×](proofs/harbour-long-quay-dusk.png) | [day](proofs/harbour-long-quay-day-detail-4x.png), [dusk](proofs/harbour-long-quay-dusk-detail-4x.png) |
+| The Fish Quay: three jetties, fish hall, ice house with its chute, the big draggers and seiners | 134 × 94 m, 4288 × 3008 px | [1×](proofs/harbour-fish-quay-day.png) | [1×](proofs/harbour-fish-quay-dusk.png) | [day](proofs/harbour-fish-quay-day-detail-4x.png), [dusk](proofs/harbour-fish-quay-dusk-detail-4x.png) |
+| The Passenger Mole: the liner at the terminal, 17 yachts stern-to behind it | 176 × 96 m, 5632 × 3072 px | [1×](proofs/harbour-passenger-mole-day.png) | [1×](proofs/harbour-passenger-mole-dusk.png) | [day](proofs/harbour-passenger-mole-day-detail-4x.png), [dusk](proofs/harbour-passenger-mole-dusk-detail-4x.png) |
+| The marinas: small craft, great yachts, the floating bar, food stands, sea baths and bandstand | 204 × 111 m, 6528 × 3552 px | [1×](proofs/harbour-marinas-day.png) | [1×](proofs/harbour-marinas-dusk.png) | [day](proofs/harbour-marinas-day-detail-4x.png), [dusk](proofs/harbour-marinas-dusk-detail-4x.png) |
+
+[How the four lie along the shore with the first key scene](proofs/harbour-plan.png). [The fleet on one scale](proofs/harbour-fleet-scale.png), with a trailer and a 1.8 m figure.
+
+| Scene | Port buildings | Street buildings | Boats and ships | Vehicles | Villager cells |
+|---|---:|---:|---:|---:|---:|
+| Long Quay | 5 | 17 | 12 | 34 | 23 |
+| Fish Quay | 3 | 17 | 21 | 19 | 29 |
+| Passenger Mole | 2 | 4 | 24 | 15 | 43 |
+| Marinas | 3 | 29 | 42 | 14 | 101 |
+
+### What is new and where it comes from
+
+| New | Rig | Built on |
+|---|---|---|
+| Visiting liner *Sable Queen*, 140 × 19.6 m | `scene/cityShips.js` | The gas tanker’s deck plating, rails and windows, at the same view and light |
+| Yacht 245, 74.7 × 12.8 m, and Yacht 165, 50.3 × 9.4 m | `scene/cityShips.js` | The Expedition Yacht 120’s teak, glass and rails |
+| Terminal, cold store, fish hall, ice house, port control, tanks, yacht club, marina office, boat shed | `scene/cityHarbour.js` | The town builder, `plaza-stores/nmcStores.js`: its stone, brick, sashes, sheet and signs |
+| Tall quay crane in three poses, loading arms, pipe run, freight boxes, floodlight mast, gangways | `scene/cityHarbour.js` | The same builder, and the first scene’s crane |
+| Floating bar, four food stands, sea baths, bandstand, fuel float, pontoons in any length | `scene/cityHarbour.js` | The same builder’s awnings, counters and tables. The deck planks and piles follow the marina kit |
+
+The rest is the game’s own and is not changed: quays, jetties and small floats from the wharf and marina kits, the travel lift and hulls on the hard from the shipyard kit, and every other boat from its newest standalone rig. The freight, bonded and customs sheds are one shed with three signs. The 67 street buildings use designs already in the town set, plus Nine Mile Creek’s cannery lofts.
+
+### Texture cost of the harbour
+
+RGBA32, one facing, one frame, each cell once.
+
+| Group | Cells | Whole pictures, MiB | Different 8 px tiles only, MiB |
+|---|---:|---:|---:|
+| Port buildings, gangway, loading arms, pipes, mast | 17 | 22.58 | 4.14 |
+| Cranes, three poses | 3 | 6.91 | 1.06 |
+| Floats | 8 | 4.85 | 1.15 |
+| Pontoons | 9 | 9.37 | 0.35 |
+| Freight boxes | 5 | 2.99 | 0.38 |
+| **Port pieces together** | **42** | **46.71** | **7.02** |
+| Liner and the two yachts | 5 | 31.94 | 3.06 |
+
+Light, kept as one channel and only in the 32 px tiles that hold any, adds 1.14 MiB for the port pieces and 0.77 for the three hulls. The tile column is a count of different tiles, not a tested rebuild like the one for the row buildings. The liner’s picture is 4,525 px wide, over the 4,096 px that many phones allow, so she has to be cut into sections.
+
+### What still reads wrong in the harbour
+
+- The freight, bonded and customs sheds are dark at dusk, and so are the boat shed’s bay, the tank yard and the sea baths.
+- Yacht designs repeat. The Expedition Yacht 120 is on the mole five times, in three colours.
+- The larger yachts look plainer close up than the older 25 to 37 m ones.
+- Nobody on the floats is sitting down.
+- The yachts on the mole have no gangways to the walk, and only the larger vessels have mooring lines.
+- The mole’s north side shows no wall, since this camera only sees faces that look south.
+- The travel lift hides most of the boat shed’s door.
+- Some street buildings stand in more than one scene. They need their own mix if two scenes ever share a screen.
+- The yard kit’s floodlight has no lit lens, so the harbour uses its own mast. That kit is unchanged.
+- The gas tanker’s own rig draws the foot of her deckhouse outside the hull. It is moved in memory here, and the rig needs the fix in its own job.
+
+### Rebuild the harbour
+
+```sh
+for p in quay fish mole marina; do scene/build.sh /tmp/landing $p; done
+for w in harbour fleet; do python3 scene/sheets.py /tmp/landing/out proofs $w; done
+python3 scene/harbour_chart.py proofs
+```
+
+`plan-harbour.cjs` holds the four plans. The ground and sea took 3 to 5 minutes a scene here, on four processes. The liner alone takes about a minute and 0.8 GB of memory to draw. The fleet sheet also needs the `exp120_e` and `sloop88_e` cells, drawn with `node scene/harbour.cjs /tmp/landing/cells exp120_e sloop88_e`.
+
 ## First studies
 
 The waterfront sheets below are superseded by the key scene. They are kept because the region note and the review refer to them. The chart is current.
