@@ -293,7 +293,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_EOpensHerDoor_AndHerHouseIsCutOpenOnlyWhileSheIsBelow(
-            [Values("MusselBoat", "CapeIslander", "LobsterBoat", "SportFisherConvertible", "SportFisherSkybridge", "SternTrawler", "SternTrawlerMk2", "SideDragger", "ExpeditionYacht120", "MotorYacht84",
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterBoat", "SportFisherConvertible", "SportFisherSkybridge", "SternTrawler", "SternTrawlerMk2", "SideDragger", "ExpeditionYacht120", "MotorYacht84",
                     // 2026-11-14, the fleet audit's slice 5: the packet, and one lobster variant of each size
                     // (all eighteen are in the EditMode cabin census). The express cruiser's door is an entry
                     // landing with its own case, RecreationSwap_CruiserWalksHerLandingAndStair_...
@@ -367,7 +367,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_HerDoorLeafIsDrawnInThePoseHerDoorIsIn(
-            [Values("MusselBoat", "CapeIslander", "LobsterBoat", "SportFisherConvertible", "SportFisherSkybridge", "ExpeditionYacht120", "MotorYacht84")] string subjectName)
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterBoat", "SportFisherConvertible", "SportFisherSkybridge", "ExpeditionYacht120", "MotorYacht84")] string subjectName)
         {
             if (DoorWaits.TryGetValue((nameof(SwappedOnUnderHer_HerDoorLeafIsDrawnInThePoseHerDoorIsIn), subjectName), out string wait))
                 Assert.Ignore(wait);
@@ -507,7 +507,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// </summary>
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_SheWalksFromTheHelmThroughHerDoor(
-            [Values("MusselBoat", "CapeIslander", "LobsterBoat", "LobsterInshoreOpenNorthumberland",
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterBoat", "LobsterInshoreOpenNorthumberland",
                     "LobsterStandardHardtopNorthumberland", "LobsterOffshoreOpenNorthumberland",
                     "SportFisherConvertible", "SideDragger", "SportFisherSkybridge", "SternTrawler",
                     "SternTrawlerMk2", "CoastalPacket", "Tanker", "ExpeditionYacht120", "MotorYacht84")] string subjectName)
@@ -568,14 +568,14 @@ namespace HiddenHarbours.Tests.PlayMode
         /// </summary>
         [UnityTest]
         public IEnumerator SwappedOnUnderHerAtTheWheel_HerWheelhouseIsOpen_AndSteppingBackStandsHerInsideIt(
-            [Values("MusselBoat", "CapeIslander", "LobsterInshoreOpenNorthumberland")] string subjectName)
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterInshoreOpenNorthumberland")] string subjectName)
         {
             yield return SwappedOnAtTheWheel(subjectName, wheelRoomOpens: true);
         }
 
         [UnityTest]
         public IEnumerator SwappedOnUnderHerAtTheWheel_WithTheOwnersSwitchOff_HerHouseIsClosedUntilSheStepsBack(
-            [Values("MusselBoat", "CapeIslander", "LobsterInshoreOpenNorthumberland")] string subjectName)
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterInshoreOpenNorthumberland")] string subjectName)
         {
             GameServices.Config.CutTheHelmRoomAtTheWheel = false;
             yield return SwappedOnAtTheWheel(subjectName, wheelRoomOpens: false);
@@ -608,7 +608,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(ControlMode.Aboard, sw.Mode, "the swap happened under her at the wheel");
             yield return null;   // the cut is said again to the new skin once the outgoing one is gone
 
-            string roomId = subjectName == "MusselBoat" ? "wheelhouse" : "house_sole";
+            string roomId = subjectName == "LobsterCarrier" ? "bridge" : subjectName == "MusselBoat" ? "wheelhouse" : "house_sole";
             HullMeshDef.Cut wheelhouse = subject.Visual.HullMesh.CutawayForDeck(roomId);
             Assert.IsTrue(wheelhouse.Opens, $"premise: {subject.Id}'s mesh keys a cut for her wheelhouse");
             Assert.AreEqual(wheelhouse.Level, cutaway.HelmRoomCut.Level,
@@ -654,7 +654,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// </summary>
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_EveryDoorHerDefNamesIsBuilt(
-            [Values("MusselBoat", "CapeIslander", "LobsterBoat", "LobsterInshoreOpenNorthumberland",
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterBoat", "LobsterInshoreOpenNorthumberland",
                     "LobsterStandardHardtopNorthumberland", "LobsterOffshoreOpenNorthumberland",
                     "SportFisherConvertible", "SideDragger", "SportFisherSkybridge", "SternTrawler",
                     "SternTrawlerMk2", "CoastalPacket", "Tanker", "ExpeditionYacht120", "MotorYacht84")] string subjectName)
@@ -810,6 +810,139 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Walk(new Vector2(-0.57f, -0.08f));
             Assert.IsFalse(rig.Installer.Interior.IsInside);
             Assert.IsTrue(rig.Switcher.BeginInteract(), "close the door");
+            yield return WaitForCue(door);
+            Assert.IsFalse(door.IsOpen);
+        }
+
+        [UnityTest]
+        public IEnumerator LobsterCarrier_WalkFromTheCratesToBothBunksAndBack()
+        {
+            Rig rig = NewDoryRig();
+            var hull = LoadHull("LobsterCarrier");
+            PinTime();
+            yield return null;
+            yield return Board(rig);
+            rig.Picker.Show(hull);
+            yield return null;
+            var deck = rig.Player.GetComponent<DeckWalkController>();
+            var held = new HeldDeckIntents();
+            deck.ConfigureDeckInput(held);
+            Vector2 Reach(string id) => System.Array.Find(hull.Visual.Interior.Anchors, a => a.Id == id).ReachPoint;
+            IEnumerator Walk(Vector2 target)
+            {
+                var boat = rig.Boat.transform;
+                for (int i = 0; i < 240; i++)
+                {
+                    Vector2 delta = target - deck.DeckLocalPosition;
+                    if (delta.magnitude < 0.03f) break;
+                    held.Walk(DeckAreaMath.DeckToWorld(delta, 0f, DeckWalkController.DrawnHeadingDegreesOf(boat),
+                        DeckWalkController.BakeElevationDegreesOf(boat)).normalized);
+                    yield return null;
+                }
+                held.Release();
+                Assert.Less(Vector2.Distance(deck.DeckLocalPosition, target), 0.04f,
+                    $"stopped at {deck.DeckLocalPosition:F3} heading for {target:F3}");
+            }
+            deck.SnapToDeckLocal(Reach("crates"));
+            yield return null;
+            Assert.GreaterOrEqual(Vector2.Distance(Reach("crates"), Reach("derrick_hook")), .45f);
+            yield return Walk(Reach("derrick_hook"));
+            foreach (float side in new[] { -1f, 1f })
+            {
+                yield return Walk(new Vector2(side * 1.53f, -4.98f));
+                yield return Walk(Reach("derrick_hook"));
+            }
+            yield return Walk(Reach("tank_port"));
+            yield return Walk(Reach("tank_star"));
+            yield return Walk(new Vector2(0f, -1.14f));
+            yield return Walk(Reach("pump"));
+            yield return Walk(Reach("scale"));
+            yield return Walk(new Vector2(0f, -1.14f));
+            Assert.IsTrue(rig.Boat.GetComponent<AnchorInput>().AnchorKeyLive);
+            yield return Walk(new Vector2(.25f, -.08f));
+            Assert.IsTrue(rig.Switcher.BeginInteract(), "open door");
+            var door = rig.Installer.Door;
+            yield return WaitForCue(door);
+            Assert.IsTrue(door.IsOpen);
+            yield return Walk(new Vector2(.25f, .87f));
+            Assert.IsTrue(rig.Installer.Interior.IsInside);
+            yield return Walk(Reach("helm"));
+            Assert.IsTrue(rig.Switcher.TakesTheHelmOnThisPress());
+            Assert.IsTrue(rig.Switcher.BeginInteract());
+            Assert.AreEqual(ControlMode.Aboard, rig.Switcher.Mode);
+            yield return null;
+            Assert.IsTrue(rig.Switcher.BeginInteract());
+            yield return null;
+            Assert.AreEqual(ControlMode.OnDeck, rig.Switcher.Mode);
+            yield return Walk(new Vector2(.25f, .87f));
+            yield return Walk(Reach("slip_table"));
+            yield return Walk(new Vector2(-.905f, 1.36f));
+            yield return Walk(new Vector2(-1.32f, 1.86f));
+            var board = rig.Installer.LightSwitches[0].Board;
+            var before = board.Setting;
+            Assert.IsTrue(rig.Switcher.BeginInteract(), "switch");
+            Assert.AreNotEqual(before, board.Setting);
+            Assert.IsFalse(door.IsCueing);
+            Assert.AreEqual(ControlMode.OnDeck, rig.Switcher.Mode);
+            yield return Walk(new Vector2(-.905f, 1.36f));
+            yield return Walk(Reach("slip_table"));
+            yield return Walk(new Vector2(.25f, .87f));
+
+            IEnumerator Cross(Vector2 near, Vector2 far)
+            {
+                for (int i = 0; i < 120 && Vector2.Distance(deck.DeckLocalPosition, far) > .1f; i++)
+                {
+                    var delta = near - deck.DeckLocalPosition;
+                    held.Walk(DeckAreaMath.DeckToWorld(delta, 0f, DeckWalkController.DrawnHeadingDegreesOf(rig.Boat.transform),
+                        DeckWalkController.BakeElevationDegreesOf(rig.Boat.transform)).normalized);
+                    yield return null;
+                }
+                held.Release();
+                Assert.Less(Vector2.Distance(deck.DeckLocalPosition, far), .1f, $"stairs at {deck.DeckLocalPosition:F3}");
+            }
+            var route = hull.Visual.Interior.Routes[0];
+            Assert.IsTrue(route.Placed, route.NotPlacedBecause);
+            var oldClock = GameServices.Clock;
+            var clockGo = Spawn("CarrierClock");
+            clockGo.SetActive(false);
+            var clock = clockGo.AddComponent<HiddenHarbours.Environment.GameClock>();
+            typeof(HiddenHarbours.Environment.GameClock).GetField("_config",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(clock, GameServices.Config);
+            clockGo.SetActive(true);
+            GameServices.Clock = clock;
+            var installed = RestSaveResponder.Installed;
+            RestSaveResponder.Install();
+            SleepFlow.ChooserPresent = true;
+            GameServices.Config.BunkRequiresMooredOrAnchored = false;
+            try
+            {
+                foreach (string id in new[] { "berth_aft", "berth_v" })
+                {
+                    yield return Walk(new Vector2(1.14f, 1.2f));
+                    yield return Cross(route.FromPoint, route.ToPoint);
+                    Assert.AreEqual(.75f, deck.DeckHeightMeters, .01f);
+                    yield return Walk(Reach(id));
+                    yield return null;
+                    Assert.IsTrue(rig.Switcher.BeginInteract(), id);
+                    Assert.AreEqual(SleepPhase.Choosing, SleepFlow.Phase, id);
+                    StringAssert.EndsWith("." + id, SleepFlow.Request.BedId);
+                    SleepFlow.Decline();
+                    yield return null;
+                    yield return Cross(route.ToPoint, route.FromPoint);
+                    Assert.AreEqual(1.27f, deck.DeckHeightMeters, .01f);
+                }
+            }
+            finally
+            {
+                SleepFlow.Reset();
+                if (!installed) RestSaveResponder.Uninstall();
+                GameServices.Clock = oldClock;
+            }
+            yield return Walk(new Vector2(1.14f, 1.2f));
+            yield return Walk(new Vector2(.25f, .87f));
+            yield return Walk(new Vector2(.25f, -.08f));
+            Assert.IsFalse(rig.Installer.Interior.IsInside);
+            Assert.IsTrue(rig.Switcher.BeginInteract(), "close door");
             yield return WaitForCue(door);
             Assert.IsFalse(door.IsOpen);
         }

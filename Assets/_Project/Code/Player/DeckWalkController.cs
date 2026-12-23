@@ -1353,6 +1353,8 @@ namespace HiddenHarbours.Player
             return host != null ? host.Presenter : null;
         }
 
+        internal bool InsideCabin => LiveCabinFloors()?.IsInside == true;
+
         /// <summary>
         /// This hull's cabin floors, or null — <see cref="LiveCabinThresholds"/>' discipline exactly: one
         /// search per root-and-skin (rule 7; most of the fleet has no cabin and must not pay a hierarchy

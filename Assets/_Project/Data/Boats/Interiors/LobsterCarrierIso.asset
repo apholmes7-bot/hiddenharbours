@@ -280,5 +280,5 @@ MonoBehaviour:
     ToPoint: {x: 1.14, y: 3.45, z: 0.75}
     NotPlacedBecause: 
   FloorToleranceMetres: 0.1
-  RouteEndReachMetres: 0.3
+  RouteEndReachMetres: 0.085
   RidesHullRock: 1
