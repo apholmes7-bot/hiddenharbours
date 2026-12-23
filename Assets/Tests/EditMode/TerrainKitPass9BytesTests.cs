@@ -115,11 +115,11 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsEmpty(faults, "The relight arrays are not the bake's maps:\n  " + string.Join("\n  ", faults));
             Assert.AreEqual((TerrainTexArrayBuilder.Order256.Length - Unbaked.Length) * TerrainTexArrayBuilder.LadderSteps.Length,
                 relit, "not every baked material's slices were compared");
-            // The rig intentionally shares flat mark maps. All normal and light maps stay distinct.
+            // Only the ripple/foreshore and lawn/heath groups still share flat mark maps.
+            // Meadow variants and tilled soil have their own marks. Normal and light maps stay distinct.
             CollectionAssert.AreEquivalent(new[] {
                 "Ripple/detail", "Foreshore_Lo/detail", "Foreshore/detail",
-                "Lawn_Lo/detail", "Lawn/detail", "Lawn_Hi/detail", "Heath/detail",
-                "Grass_v2/detail", "Grass_v3/detail", "Tilled_Hi/detail"
+                "Lawn/detail", "Lawn_Hi/detail", "Heath/detail"
             }, duplicates);
         }
 
