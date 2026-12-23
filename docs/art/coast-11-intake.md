@@ -80,6 +80,14 @@ so their light is right. **Never flip a piece.**
   stands on the corner and that is enough there. Decided: no low corner is drawn until the low banks have been seen in the game.
 - `Slump` carries grass in its summer colours. `CoastRig11.join('Slump', {season: 'autumn'})` draws the other seasons. They are not in the bake.
 
+**Ends of a wall: two things in the way.** Found on 2026-12-23 by laying the pieces on St Peters' own heights; not seen in the game.
+
+- The game shortens a wall from its foot over the last 3 to 12 m of a run and fades the rock out (`RunEndKeep`, `RunEndTaper...` and `RunEndFade...` in
+  `CliffWallGeometry`). These are constants in the code, not settings, and they stay on beside a `RunEnd`: the foot would still lift off the floor next
+  to it. The wall has to keep its full height where a piece stands on its end.
+- `RunEnd` is 9 m high. St Peters' six open ends drop 1.4, 3.1, 3.5, 4.0, 4.5 and 6.6 m, so it fits none of them. **Do not place it there.** Lower
+  ends are still to be drawn.
+
 **Change of skin.** Today two skins swap 12 x 6 pixel squares over 6 m (`BlendMetres`, `BlendBlockTexels`). These two share their bed heights at every
 tile edge and step at the same places between, but their blocks differ, so they should meet on a line. **Decided: a hard change
 (`BlendMetres` 0), always with a `Gully` or a `Buttress` standing over it.**
