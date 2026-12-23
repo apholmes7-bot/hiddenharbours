@@ -1,5 +1,0 @@
-'use strict';
-/* a sheet of furnished rooms at 1x: node review/all.cjs out.png id [id ...] */
-const P = require('../lib/plan.cjs'), A = require('../lib/all.cjs'), { CV } = require('../lib/host.cjs'), [, , out, ...ids] = process.argv, BG = [58, 60, 66];
-function sheet(list, W, o) { const rows = []; let row = [], w = 0; for (const b of list) for (const l of Object.keys(b.levels)) for (const s of b.levels[l].sets ? Object.keys(b.levels[l].sets) : [null]) { const im = P.compose(b, l, Object.assign({ set: s }, o || {})).im; if (w + im.w + 10 > W) { rows.push(row); row = []; w = 0; } row.push([im, b.name + (l === 'upper' ? ', upstairs' : '') + (s ? ', ' + s : '')]); w += im.w + 10; } rows.push(row); const H = rows.reduce((a, r) => a + Math.max(...r.map(q => q[0].h)) + 6, 10), im = CV.make(W, H, BG); let y = 0; for (const r of rows) { const h = Math.max(...r.map(q => q[0].h)); let x = 6; for (const [i, t] of r) { CV.blit(im, i, x, y + h - i.h); CV.text(im, t, x + 4, y + h - 1, [226, 218, 198]); x += i.w + 10; } y += h + 8; } return im; }
-module.exports = { sheet, BG }; if (require.main === module) CV.save(sheet(ids.length ? ids.map(A.byId) : A.all, 1500), out);

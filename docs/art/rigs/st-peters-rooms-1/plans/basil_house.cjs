@@ -4,7 +4,7 @@
 module.exports = { id: 'basil_house', name: 'Basil’s gambrel', who: 'Basil Samson, net man and boat builder', only: ['a skiff on the stocks indoors', 'the net frame by the window', 'a full tool board over a bench'],
   levels: {
     ground: { rooms: [{ id: 'the house side', rects: [[-3.22, 0.4, -4.035, 4.035], [0.4, 1.2, -4.035, -1.9]], floor: 'wide', wall: 'woodLap' }, { id: 'the shop', rect: [0.4, 3.22, -1.9, 4.035], floor: 'greyE', wall: 'barn' }, { id: 'washroom', rect: [1.2, 3.22, -4.035, -1.9], floor: 'slab', wall: 'whiteBoard' }],
-      parts: [{ axis: 'ns', at: 0.4, from: -1.9, to: 4.035, doors: [[-1.1, 1.2]] }, { axis: 'ew', at: -1.9, from: 0.4, to: 3.22 }, { axis: 'ns', at: 1.2, from: -4.035, to: -1.9, doors: [[-2.75, 1.0]] }], stair: { dir: 'n', e0: -3.24, e1: -2.34, foot: 0.05, head: 2.85, open: 'e', riser: 'dark' },
+      parts: [{ axis: 'ns', at: 0.4, from: -1.9, to: 4.035, doors: [[-1.1, 1.2]] }, { axis: 'ew', at: -1.9, from: 0.4, to: 3.22 }, { axis: 'ns', at: 1.2, from: -4.035, to: -1.9, doors: [[-2.75, 1.25]] }], stair: { dir: 'n', e0: -3.24, e1: -2.34, foot: 0.05, head: 2.85, open: 'e', riser: 'dark' },
       items: [
         ['ap:kitchenSink', null, -1.436, 3.72, 'S'], ['ap:cookStove', null, -0.35, 3.72, 'S'], ['mugRow', 'two', -0.42, 4.035, 'S', { z: 0.62 }], ['dropLeaf', 'oak', 0.02, 2.0, 'W'], ['kitchenChair', 'green', -0.55, 2.0, 'E'], ['oilLamp', 'red', 0.0, 2.2, 'S', { z: 0.74, id: 'table lamp' }],
         ['boatRibs', 'ribs', 2.35, 0.75, 'S'], ['workBench', 'boat', 1.78, 3.68, 'S'], ['toolBoard', 'full', 2.55, 4.035, 'S'], ['barrelRope', 'oak', 2.92, 3.7, 'S'], ['stool', 'pine', 0.72, 3.7, 'S'], ['oilLamp', 'red', 2.4, 3.8, 'S', { z: 0.88, id: 'bench lamp' }],

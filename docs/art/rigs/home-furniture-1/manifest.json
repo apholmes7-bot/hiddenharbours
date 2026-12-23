@@ -1,0 +1,3900 @@
+{
+ "kit": "home-furniture-1",
+ "version": "1.0.0",
+ "pixelsPerMetre": 32,
+ "elevationDeg": 40,
+ "frames": "frame k shows rig dir (8 - k) % 8; frame 4 the show face to the south, 2 to the east, 6 to the west, 0 to the north",
+ "frame": "metres in the piece’s own plan: e east, n north, z up, show face south; pivots in pixels from the cell’s top left",
+ "pieces": {
+  "sofaCamel": {
+   "name": "Good sofa, camel back",
+   "group": "sitting",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.9, 0.84 ],
+   "foot": [ -0.95, 0.95, -0.42, 0.42 ],
+   "height": 0.98,
+   "sortsAt": "n -0.42 (its near edge)",
+   "backsOnto": "any",
+   "use": {
+    "seat": [
+     [ -0.45, -0.1, 0.44 ],
+     [ 0.45, -0.1, 0.44 ]
+    ]
+   },
+   "lamp": null,
+   "colourways": [
+    "teal",
+    "rose"
+   ],
+   "baked": {
+    "teal": {
+     "sheet": "sheets/Home_sofaCamel_teal.png",
+     "cell": [ 64, 57 ],
+     "pivot": [ 32, 38 ],
+     "bytes": 116736
+    },
+    "rose": {
+     "sheet": "sheets/Home_sofaCamel_rose.png",
+     "cell": [ 64, 57 ],
+     "pivot": [ 32, 38 ],
+     "bytes": 116736
+    }
+   },
+   "notes": "The parlour sofa nobody puts their feet on."
+  },
+  "sofaMended": {
+   "name": "Old sofa, mended",
+   "group": "sitting",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.96, 0.9 ],
+   "foot": [ -0.98, 0.98, -0.45, 0.45 ],
+   "height": 0.8,
+   "sortsAt": "n -0.45 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "seat": [
+     [ -0.45, -0.1, 0.42 ],
+     [ 0.45, -0.1, 0.42 ]
+    ],
+    "lie": [ 0, -0.08, 0.44 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "brown",
+    "green"
+   ],
+   "baked": {
+    "brown": {
+     "sheet": "sheets/Home_sofaMended_brown.png",
+     "cell": [ 68, 61 ],
+     "pivot": [ 34, 41 ],
+     "bytes": 132736
+    },
+    "green": {
+     "sheet": "sheets/Home_sofaMended_green.png",
+     "cell": [ 68, 61 ],
+     "pivot": [ 34, 41 ],
+     "bytes": 132736
+    }
+   },
+   "notes": "Square and sagging; two patches and a blanket over one arm. The dog’s, by right of use."
+  },
+  "settle": {
+   "name": "High-backed settle",
+   "group": "sitting",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.7, 0.56 ],
+   "foot": [ -0.85, 0.85, -0.28, 0.28 ],
+   "height": 1.3,
+   "sortsAt": "n -0.28 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "seat": [
+     [ -0.4, -0.05, 0.44 ],
+     [ 0.4, -0.05, 0.44 ]
+    ]
+   },
+   "lamp": null,
+   "colourways": [
+    "oak",
+    "blue"
+   ],
+   "baked": {
+    "oak": {
+     "sheet": "sheets/Home_settle_oak.png",
+     "cell": [ 56, 69 ],
+     "pivot": [ 28, 50 ],
+     "bytes": 123648
+    }
+   },
+   "notes": "A box bench with a tall boarded back: boots live under the lid."
+  },
+  "daybed": {
+   "name": "Daybed",
+   "group": "sitting",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.96, 0.84 ],
+   "foot": [ -0.98, 0.98, -0.42, 0.42 ],
+   "height": 0.78,
+   "sortsAt": "n -0.42 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "seat": [
+     [ -0.4, -0.1, 0.48 ]
+    ],
+    "lie": [ 0, 0, 0.5 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "stripe",
+    "wool"
+   ],
+   "baked": {
+    "stripe": {
+     "sheet": "sheets/Home_daybed_stripe.png",
+     "cell": [ 64, 61 ],
+     "pivot": [ 32, 40 ],
+     "bytes": 124928
+    },
+    "wool": {
+     "sheet": "sheets/Home_daybed_wool.png",
+     "cell": [ 64, 61 ],
+     "pivot": [ 32, 40 ],
+     "bytes": 124928
+    }
+   },
+   "notes": "A kitchen couch by the stove, for the nap after dinner."
+  },
+  "armchair": {
+   "name": "Armchair",
+   "group": "sitting",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.84, 0.84 ],
+   "foot": [ -0.42, 0.42, -0.42, 0.42 ],
+   "height": 0.96,
+   "sortsAt": "n -0.42 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "seat": [
+     [ 0, -0.08, 0.44 ]
+    ]
+   },
+   "lamp": null,
+   "colourways": [
+    "rust",
+    "moss",
+    "navy",
+    "rose"
+   ],
+   "baked": {
+    "rust": {
+     "sheet": "sheets/Home_armchair_rust.png",
+     "cell": [ 38, 46 ],
+     "pivot": [ 19, 35 ],
+     "bytes": 55936
+    },
+    "moss": {
+     "sheet": "sheets/Home_armchair_moss.png",
+     "cell": [ 38, 46 ],
+     "pivot": [ 19, 35 ],
+     "bytes": 55936
+    },
+    "navy": {
+     "sheet": "sheets/Home_armchair_navy.png",
+     "cell": [ 38, 46 ],
+     "pivot": [ 19, 35 ],
+     "bytes": 55936
+    },
+    "rose": {
+     "sheet": "sheets/Home_armchair_rose.png",
+     "cell": [ 38, 46 ],
+     "pivot": [ 19, 35 ],
+     "bytes": 55936
+    }
+   },
+   "notes": "Round-shouldered, with a crocheted square over the back."
+  },
+  "rockingChair": {
+   "name": "Rocking chair",
+   "group": "sitting",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.64, 0.9 ],
+   "foot": [ -0.32, 0.32, -0.45, 0.45 ],
+   "height": 1.12,
+   "sortsAt": "n -0.45 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "seat": [
+     [ 0, -0.05, 0.42 ]
+    ]
+   },
+   "lamp": null,
+   "colourways": [
+    "walnut",
+    "green",
+    "white"
+   ],
+   "baked": {
+    "walnut": {
+     "sheet": "sheets/Home_rockingChair_walnut.png",
+     "cell": [ 36, 48 ],
+     "pivot": [ 18, 38 ],
+     "bytes": 55296
+    },
+    "green": {
+     "sheet": "sheets/Home_rockingChair_green.png",
+     "cell": [ 36, 48 ],
+     "pivot": [ 18, 38 ],
+     "bytes": 55296
+    },
+    "white": {
+     "sheet": "sheets/Home_rockingChair_white.png",
+     "cell": [ 36, 48 ],
+     "pivot": [ 18, 38 ],
+     "bytes": 55296
+    }
+   }
+  },
+  "kitchenChair": {
+   "name": "Kitchen chair",
+   "group": "sitting",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.44, 0.44 ],
+   "foot": [ -0.22, 0.22, -0.22, 0.22 ],
+   "height": 0.9,
+   "sortsAt": "n -0.22 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "seat": [
+     [ 0, 0, 0.45 ]
+    ]
+   },
+   "lamp": null,
+   "colourways": [
+    "oak",
+    "green",
+    "blue",
+    "cream",
+    "red"
+   ],
+   "baked": {
+    "oak": {
+     "sheet": "sheets/Home_kitchenChair_oak.png",
+     "cell": [ 22, 35 ],
+     "pivot": [ 11, 29 ],
+     "bytes": 24640
+    },
+    "green": {
+     "sheet": "sheets/Home_kitchenChair_green.png",
+     "cell": [ 22, 35 ],
+     "pivot": [ 11, 29 ],
+     "bytes": 24640
+    },
+    "blue": {
+     "sheet": "sheets/Home_kitchenChair_blue.png",
+     "cell": [ 22, 35 ],
+     "pivot": [ 11, 29 ],
+     "bytes": 24640
+    },
+    "cream": {
+     "sheet": "sheets/Home_kitchenChair_cream.png",
+     "cell": [ 22, 35 ],
+     "pivot": [ 11, 29 ],
+     "bytes": 24640
+    },
+    "red": {
+     "sheet": "sheets/Home_kitchenChair_red.png",
+     "cell": [ 22, 35 ],
+     "pivot": [ 11, 29 ],
+     "bytes": 24640
+    }
+   },
+   "notes": "Hoop back, plank seat. One set a house: the paint tells whose."
+  },
+  "bench": {
+   "name": "Long bench",
+   "group": "sitting",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.6, 0.32 ],
+   "foot": [ -0.8, 0.8, -0.16, 0.16 ],
+   "height": 0.45,
+   "sortsAt": "n -0.16 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "seat": [
+     [ -0.45, 0, 0.45 ],
+     [ 0.45, 0, 0.45 ]
+    ]
+   },
+   "lamp": null,
+   "colourways": [
+    "pine",
+    "grey"
+   ],
+   "baked": {
+    "pine": {
+     "sheet": "sheets/Home_bench_pine.png",
+     "cell": [ 54, 43 ],
+     "pivot": [ 27, 29 ],
+     "bytes": 74304
+    },
+    "grey": {
+     "sheet": "sheets/Home_bench_grey.png",
+     "cell": [ 54, 43 ],
+     "pivot": [ 27, 29 ],
+     "bytes": 74304
+    }
+   }
+  },
+  "stool": {
+   "name": "Three-legged stool",
+   "group": "sitting",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.34, 0.34 ],
+   "foot": [ -0.17, 0.17, -0.17, 0.17 ],
+   "height": 0.42,
+   "sortsAt": "n -0.17 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "seat": [
+     [ 0, 0, 0.42 ]
+    ]
+   },
+   "lamp": null,
+   "colourways": [
+    "pine",
+    "red"
+   ],
+   "baked": {
+    "pine": {
+     "sheet": "sheets/Home_stool_pine.png",
+     "cell": [ 14, 19 ],
+     "pivot": [ 7, 15 ],
+     "bytes": 8512
+    },
+    "red": {
+     "sheet": "sheets/Home_stool_red.png",
+     "cell": [ 14, 19 ],
+     "pivot": [ 7, 15 ],
+     "bytes": 8512
+    }
+   }
+  },
+  "childChair": {
+   "name": "Child’s chair",
+   "group": "sitting",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.32, 0.32 ],
+   "foot": [ -0.16, 0.16, -0.16, 0.16 ],
+   "height": 0.6,
+   "sortsAt": "n -0.16 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "seat": [
+     [ 0, 0, 0.28 ]
+    ]
+   },
+   "lamp": null,
+   "colourways": [
+    "red",
+    "yellow"
+   ],
+   "baked": {
+    "red": {
+     "sheet": "sheets/Home_childChair_red.png",
+     "cell": [ 16, 25 ],
+     "pivot": [ 8, 20 ],
+     "bytes": 12800
+    },
+    "yellow": {
+     "sheet": "sheets/Home_childChair_yellow.png",
+     "cell": [ 16, 25 ],
+     "pivot": [ 8, 20 ],
+     "bytes": 12800
+    }
+   }
+  },
+  "tableSquare": {
+   "name": "Square table",
+   "group": "eating",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.9, 0.9 ],
+   "foot": [ -0.45, 0.45, -0.45, 0.45 ],
+   "height": 0.75,
+   "sortsAt": "n -0.45 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "top": [ 0, 0, 0.75 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "cloth",
+    "bare",
+    "oil"
+   ],
+   "baked": {
+    "cloth": {
+     "sheet": "sheets/Home_tableSquare_cloth.png",
+     "cell": [ 44, 46 ],
+     "pivot": [ 22, 33 ],
+     "bytes": 64768
+    },
+    "bare": {
+     "sheet": "sheets/Home_tableSquare_bare.png",
+     "cell": [ 42, 45 ],
+     "pivot": [ 21, 32 ],
+     "bytes": 60480
+    },
+    "oil": {
+     "sheet": "sheets/Home_tableSquare_oil.png",
+     "cell": [ 44, 46 ],
+     "pivot": [ 22, 33 ],
+     "bytes": 64768
+    }
+   }
+  },
+  "tableRound": {
+   "name": "Round table",
+   "group": "eating",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.1, 1.1 ],
+   "foot": [ -0.55, 0.55, -0.55, 0.55 ],
+   "height": 0.75,
+   "sortsAt": "n -0.55 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "top": [ 0, 0, 0.75 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "walnut",
+    "oak",
+    "laid"
+   ],
+   "baked": {
+    "walnut": {
+     "sheet": "sheets/Home_tableRound_walnut.png",
+     "cell": [ 38, 40 ],
+     "pivot": [ 19, 31 ],
+     "bytes": 48640
+    },
+    "oak": {
+     "sheet": "sheets/Home_tableRound_oak.png",
+     "cell": [ 38, 40 ],
+     "pivot": [ 19, 31 ],
+     "bytes": 48640
+    },
+    "laid": {
+     "sheet": "sheets/Home_tableRound_laid.png",
+     "cell": [ 38, 40 ],
+     "pivot": [ 19, 31 ],
+     "bytes": 48640
+    }
+   }
+  },
+  "tableFarm": {
+   "name": "Family table",
+   "group": "eating",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.9, 0.84 ],
+   "foot": [ -0.95, 0.95, -0.42, 0.42 ],
+   "height": 0.76,
+   "sortsAt": "n -0.42 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "top": [ 0, 0, 0.76 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "pine",
+    "laid",
+    "dark"
+   ],
+   "baked": {
+    "laid": {
+     "sheet": "sheets/Home_tableFarm_laid.png",
+     "cell": [ 64, 59 ],
+     "pivot": [ 32, 39 ],
+     "bytes": 120832
+    },
+    "dark": {
+     "sheet": "sheets/Home_tableFarm_dark.png",
+     "cell": [ 64, 59 ],
+     "pivot": [ 32, 39 ],
+     "bytes": 120832
+    }
+   },
+   "notes": "Scrubbed top, painted legs: six people and a pot."
+  },
+  "dropLeaf": {
+   "name": "Drop-leaf table",
+   "group": "eating",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.84, 0.56 ],
+   "foot": [ -0.42, 0.42, -0.28, 0.28 ],
+   "height": 0.74,
+   "sortsAt": "n -0.28 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "top": [ 0, 0, 0.74 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "oak",
+    "green"
+   ],
+   "baked": {
+    "oak": {
+     "sheet": "sheets/Home_dropLeaf_oak.png",
+     "cell": [ 34, 38 ],
+     "pivot": [ 17, 29 ],
+     "bytes": 41344
+    },
+    "green": {
+     "sheet": "sheets/Home_dropLeaf_green.png",
+     "cell": [ 34, 38 ],
+     "pivot": [ 17, 29 ],
+     "bytes": 41344
+    }
+   },
+   "notes": "One leaf down against the wall: a table for one in the space of a shelf."
+  },
+  "sideTable": {
+   "name": "Little side table",
+   "group": "eating",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.48, 0.48 ],
+   "foot": [ -0.24, 0.24, -0.24, 0.24 ],
+   "height": 0.58,
+   "sortsAt": "n -0.24 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "top": [ 0, 0, 0.58 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "walnut",
+    "blue"
+   ],
+   "baked": {
+    "walnut": {
+     "sheet": "sheets/Home_sideTable_walnut.png",
+     "cell": [ 18, 25 ],
+     "pivot": [ 9, 20 ],
+     "bytes": 14400
+    }
+   }
+  },
+  "bookcase": {
+   "name": "Bookcase, crammed",
+   "group": "living",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.2, 0.32 ],
+   "foot": [ -0.6, 0.6, -0.16, 0.16 ],
+   "height": 1.72,
+   "sortsAt": "n -0.16 (its near edge)",
+   "backsOnto": "back",
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "white",
+    "walnut"
+   ],
+   "baked": {
+    "white": {
+     "sheet": "sheets/Home_bookcase_white.png",
+     "cell": [ 42, 69 ],
+     "pivot": [ 21, 56 ],
+     "bytes": 92736
+    }
+   },
+   "notes": "Two bays: books every way they will go, a shell, a globe-sized gap."
+  },
+  "bookShelfLow": {
+   "name": "Low bookshelf",
+   "group": "living",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.9, 0.3 ],
+   "foot": [ -0.45, 0.45, -0.15, 0.15 ],
+   "height": 0.84,
+   "sortsAt": "n -0.15 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "top": [ 0, 0, 0.84 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "blue",
+    "pine"
+   ],
+   "baked": {
+    "blue": {
+     "sheet": "sheets/Home_bookShelfLow_blue.png",
+     "cell": [ 32, 41 ],
+     "pivot": [ 16, 31 ],
+     "bytes": 41984
+    },
+    "pine": {
+     "sheet": "sheets/Home_bookShelfLow_pine.png",
+     "cell": [ 32, 41 ],
+     "pivot": [ 16, 31 ],
+     "bytes": 41984
+    }
+   }
+  },
+  "writingDesk": {
+   "name": "Writing desk with a hutch",
+   "group": "living",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.1, 0.6 ],
+   "foot": [ -0.55, 0.55, -0.3, 0.3 ],
+   "height": 1.22,
+   "sortsAt": "n -0.3 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "stand": [ 0, -0.7, 0 ],
+    "top": [ 0, -0.1, 0.76 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "oak",
+    "green"
+   ],
+   "baked": {
+    "oak": {
+     "sheet": "sheets/Home_writingDesk_oak.png",
+     "cell": [ 42, 54 ],
+     "pivot": [ 21, 43 ],
+     "bytes": 72576
+    }
+   },
+   "notes": "Pigeon holes full of other people’s exercise books."
+  },
+  "sewingMachine": {
+   "name": "Treadle sewing machine",
+   "group": "living",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.9, 0.48 ],
+   "foot": [ -0.45, 0.45, -0.24, 0.24 ],
+   "height": 1.04,
+   "sortsAt": "n -0.24 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "stand": [ 0, -0.6, 0 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "red",
+    "sky"
+   ],
+   "baked": {
+    "red": {
+     "sheet": "sheets/Home_sewingMachine_red.png",
+     "cell": [ 34, 41 ],
+     "pivot": [ 17, 32 ],
+     "bytes": 44608
+    },
+    "sky": {
+     "sheet": "sheets/Home_sewingMachine_sky.png",
+     "cell": [ 34, 41 ],
+     "pivot": [ 17, 32 ],
+     "bytes": 44608
+    }
+   },
+   "notes": "Iron legs, the work still under the needle."
+  },
+  "radio": {
+   "name": "Wireless set on its stand",
+   "group": "living",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.6, 0.36 ],
+   "foot": [ -0.3, 0.3, -0.18, 0.18 ],
+   "height": 1,
+   "sortsAt": "n -0.18 (its near edge)",
+   "backsOnto": "back",
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "walnut",
+    "cream"
+   ],
+   "baked": {
+    "walnut": {
+     "sheet": "sheets/Home_radio_walnut.png",
+     "cell": [ 24, 36 ],
+     "pivot": [ 12, 29 ],
+     "bytes": 27648
+    },
+    "cream": {
+     "sheet": "sheets/Home_radio_cream.png",
+     "cell": [ 24, 36 ],
+     "pivot": [ 12, 29 ],
+     "bytes": 27648
+    }
+   },
+   "notes": "A round-topped set; the dial is dark until the game lights it."
+  },
+  "longClock": {
+   "name": "Standing clock",
+   "group": "living",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.48, 0.3 ],
+   "foot": [ -0.24, 0.24, -0.15, 0.15 ],
+   "height": 2.05,
+   "sortsAt": "n -0.15 (its near edge)",
+   "backsOnto": "back",
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "walnut",
+    "oak"
+   ],
+   "baked": {
+    "walnut": {
+     "sheet": "sheets/Home_longClock_walnut.png",
+     "cell": [ 22, 61 ],
+     "pivot": [ 11, 55 ],
+     "bytes": 42944
+    },
+    "oak": {
+     "sheet": "sheets/Home_longClock_oak.png",
+     "cell": [ 22, 61 ],
+     "pivot": [ 11, 55 ],
+     "bytes": 42944
+    }
+   }
+  },
+  "organ": {
+   "name": "Parlour organ",
+   "group": "living",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.24, 0.6 ],
+   "foot": [ -0.62, 0.62, -0.3, 0.3 ],
+   "height": 1.42,
+   "sortsAt": "n -0.3 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "stand": [ 0, -0.7, 0 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "walnut"
+   ],
+   "baked": {
+    "walnut": {
+     "sheet": "sheets/Home_organ_walnut.png",
+     "cell": [ 44, 63 ],
+     "pivot": [ 22, 49 ],
+     "bytes": 88704
+    }
+   },
+   "notes": "Pumped with the feet. A hymn book is open on it."
+  },
+  "parlourStove": {
+   "name": "Parlour stove",
+   "group": "living",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.6, 0.56 ],
+   "foot": [ -0.3, 0.3, -0.28, 0.28 ],
+   "height": 0.95,
+   "sortsAt": "n -0.28 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "cook": [ 0, -0.6, 0 ],
+    "fire": [ 0, -0.28, 0.42 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "iron",
+    "green"
+   ],
+   "baked": {
+    "iron": {
+     "sheet": "sheets/Home_parlourStove_iron.png",
+     "cell": [ 26, 73 ],
+     "pivot": [ 13, 65 ],
+     "bytes": 60736
+    },
+    "green": {
+     "sheet": "sheets/Home_parlourStove_green.png",
+     "cell": [ 26, 73 ],
+     "pivot": [ 13, 65 ],
+     "bytes": 60736
+    }
+   },
+   "notes": "Its pipe goes up the wall behind. The fire is the game’s to light."
+  },
+  "floorLamp": {
+   "name": "Standing lamp",
+   "group": "lamps",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.4, 0.4 ],
+   "foot": [ -0.2, 0.2, -0.2, 0.2 ],
+   "height": 1.55,
+   "sortsAt": "n -0.2 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": [ 0, 0, 1.36 ],
+   "colourways": [
+    "green",
+    "rose",
+    "lit"
+   ],
+   "baked": {
+    "green": {
+     "sheet": "sheets/Home_floorLamp_green.png",
+     "cell": [ 16, 45 ],
+     "pivot": [ 8, 41 ],
+     "bytes": 23040
+    },
+    "rose": {
+     "sheet": "sheets/Home_floorLamp_rose.png",
+     "cell": [ 16, 45 ],
+     "pivot": [ 8, 41 ],
+     "bytes": 23040
+    },
+    "lit": {
+     "sheet": "sheets/Home_floorLamp_lit.png",
+     "cell": [ 16, 45 ],
+     "pivot": [ 8, 41 ],
+     "bytes": 23040
+    }
+   }
+  },
+  "oilLamp": {
+   "name": "Oil lamp",
+   "group": "lamps",
+   "mount": "table",
+   "walk": "behind",
+   "footprint": [ 0.18, 0.18 ],
+   "foot": [ -0.09, 0.09, -0.09, 0.09 ],
+   "height": 0.42,
+   "sortsAt": "just after what it stands on",
+   "backsOnto": null,
+   "use": {},
+   "lamp": [ 0, 0, 0.26 ],
+   "colourways": [
+    "blue",
+    "red",
+    "lit"
+   ],
+   "baked": {
+    "blue": {
+     "sheet": "sheets/Home_oilLamp_blue.png",
+     "cell": [ 8, 14 ],
+     "pivot": [ 4, 12 ],
+     "bytes": 3584
+    },
+    "red": {
+     "sheet": "sheets/Home_oilLamp_red.png",
+     "cell": [ 8, 14 ],
+     "pivot": [ 4, 12 ],
+     "bytes": 3584
+    },
+    "lit": {
+     "sheet": "sheets/Home_oilLamp_lit.png",
+     "cell": [ 8, 14 ],
+     "pivot": [ 4, 12 ],
+     "bytes": 3584
+    }
+   }
+  },
+  "tableLamp": {
+   "name": "Table lamp",
+   "group": "lamps",
+   "mount": "table",
+   "walk": "behind",
+   "footprint": [ 0.26, 0.26 ],
+   "foot": [ -0.13, 0.13, -0.13, 0.13 ],
+   "height": 0.48,
+   "sortsAt": "just after what it stands on",
+   "backsOnto": null,
+   "use": {},
+   "lamp": [ 0, 0, 0.36 ],
+   "colourways": [
+    "cream",
+    "rose",
+    "lit"
+   ],
+   "baked": {
+    "cream": {
+     "sheet": "sheets/Home_tableLamp_cream.png",
+     "cell": [ 10, 16 ],
+     "pivot": [ 5, 14 ],
+     "bytes": 5120
+    },
+    "rose": {
+     "sheet": "sheets/Home_tableLamp_rose.png",
+     "cell": [ 10, 16 ],
+     "pivot": [ 5, 14 ],
+     "bytes": 5120
+    },
+    "lit": {
+     "sheet": "sheets/Home_tableLamp_lit.png",
+     "cell": [ 10, 16 ],
+     "pivot": [ 5, 14 ],
+     "bytes": 5120
+    }
+   }
+  },
+  "hangingLamp": {
+   "name": "Lamp over the table",
+   "group": "lamps",
+   "mount": "table",
+   "walk": "behind",
+   "footprint": [ 0.4, 0.4 ],
+   "foot": [ -0.2, 0.2, -0.2, 0.2 ],
+   "height": 2.3,
+   "sortsAt": "just after what it stands on",
+   "backsOnto": null,
+   "use": {},
+   "lamp": [ 0, 0, 1.08 ],
+   "colourways": [
+    "green",
+    "white",
+    "lit"
+   ],
+   "baked": {
+    "green": {
+     "sheet": "sheets/Home_hangingLamp_green.png",
+     "cell": [ 14, 19 ],
+     "pivot": [ 7, 41 ],
+     "bytes": 8512
+    },
+    "white": {
+     "sheet": "sheets/Home_hangingLamp_white.png",
+     "cell": [ 14, 19 ],
+     "pivot": [ 7, 41 ],
+     "bytes": 8512
+    },
+    "lit": {
+     "sheet": "sheets/Home_hangingLamp_lit.png",
+     "cell": [ 16, 20 ],
+     "pivot": [ 8, 41 ],
+     "bytes": 10240
+    }
+   },
+   "notes": "Its foot is the table top: the shade hangs 1.0 m above it. The cord is cut at the ceiling line."
+  },
+  "rugWoven": {
+   "name": "Woven rug",
+   "group": "rugs",
+   "mount": "ground",
+   "walk": "on",
+   "footprint": [ 1.9, 1.3 ],
+   "foot": [ -0.95, 0.95, -0.65, 0.65 ],
+   "height": 0.01,
+   "sortsAt": "with the floor",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "red",
+    "blue",
+    "moss"
+   ],
+   "baked": {
+    "red": {
+     "sheet": "sheets/Home_rugWoven_red.png",
+     "cell": [ 74, 48 ],
+     "pivot": [ 37, 24 ],
+     "bytes": 113664
+    },
+    "blue": {
+     "sheet": "sheets/Home_rugWoven_blue.png",
+     "cell": [ 74, 48 ],
+     "pivot": [ 37, 24 ],
+     "bytes": 113664
+    },
+    "moss": {
+     "sheet": "sheets/Home_rugWoven_moss.png",
+     "cell": [ 74, 48 ],
+     "pivot": [ 37, 24 ],
+     "bytes": 113664
+    }
+   }
+  },
+  "rugHooked": {
+   "name": "Hooked rug: a boat",
+   "group": "rugs",
+   "mount": "ground",
+   "walk": "on",
+   "footprint": [ 1.4, 1 ],
+   "foot": [ -0.7, 0.7, -0.5, 0.5 ],
+   "height": 0.01,
+   "sortsAt": "with the floor",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "boat",
+    "night"
+   ],
+   "baked": {
+    "boat": {
+     "sheet": "sheets/Home_rugHooked_boat.png",
+     "cell": [ 56, 37 ],
+     "pivot": [ 28, 19 ],
+     "bytes": 66304
+    },
+    "night": {
+     "sheet": "sheets/Home_rugHooked_night.png",
+     "cell": [ 56, 37 ],
+     "pivot": [ 28, 19 ],
+     "bytes": 66304
+    }
+   }
+  },
+  "rugBraided": {
+   "name": "Braided oval rug",
+   "group": "rugs",
+   "mount": "ground",
+   "walk": "on",
+   "footprint": [ 1.7, 1.1 ],
+   "foot": [ -0.85, 0.85, -0.55, 0.55 ],
+   "height": 0.01,
+   "sortsAt": "with the floor",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "warm",
+    "cool",
+    "moss"
+   ],
+   "baked": {
+    "warm": {
+     "sheet": "sheets/Home_rugBraided_warm.png",
+     "cell": [ 56, 37 ],
+     "pivot": [ 28, 19 ],
+     "bytes": 66304
+    },
+    "cool": {
+     "sheet": "sheets/Home_rugBraided_cool.png",
+     "cell": [ 56, 37 ],
+     "pivot": [ 28, 19 ],
+     "bytes": 66304
+    },
+    "moss": {
+     "sheet": "sheets/Home_rugBraided_moss.png",
+     "cell": [ 56, 37 ],
+     "pivot": [ 28, 19 ],
+     "bytes": 66304
+    }
+   }
+  },
+  "hallRunner": {
+   "name": "Runner",
+   "group": "rugs",
+   "mount": "ground",
+   "walk": "on",
+   "footprint": [ 0.64, 2.2 ],
+   "foot": [ -0.32, 0.32, -1.1, 1.1 ],
+   "height": 0.01,
+   "sortsAt": "with the floor",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "red",
+    "blue",
+    "green"
+   ],
+   "baked": {
+    "blue": {
+     "sheet": "sheets/Home_hallRunner_blue.png",
+     "cell": [ 72, 48 ],
+     "pivot": [ 36, 24 ],
+     "bytes": 110592
+    },
+    "green": {
+     "sheet": "sheets/Home_hallRunner_green.png",
+     "cell": [ 72, 48 ],
+     "pivot": [ 36, 24 ],
+     "bytes": 110592
+    }
+   }
+  },
+  "doorMat": {
+   "name": "Rope mat",
+   "group": "rugs",
+   "mount": "ground",
+   "walk": "on",
+   "footprint": [ 0.9, 0.56 ],
+   "foot": [ -0.45, 0.45, -0.28, 0.28 ],
+   "height": 0.01,
+   "sortsAt": "with the floor",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "rope"
+   ],
+   "baked": {
+    "rope": {
+     "sheet": "sheets/Home_doorMat_rope.png",
+     "cell": [ 36, 22 ],
+     "pivot": [ 18, 11 ],
+     "bytes": 25344
+    }
+   }
+  },
+  "potPlant": {
+   "name": "Pot plant",
+   "group": "living",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.36, 0.36 ],
+   "foot": [ -0.18, 0.18, -0.18, 0.18 ],
+   "height": 0.75,
+   "sortsAt": "n -0.18 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "green",
+    "bloom"
+   ],
+   "baked": {
+    "green": {
+     "sheet": "sheets/Home_potPlant_green.png",
+     "cell": [ 20, 24 ],
+     "pivot": [ 10, 21 ],
+     "bytes": 15360
+    },
+    "bloom": {
+     "sheet": "sheets/Home_potPlant_bloom.png",
+     "cell": [ 20, 26 ],
+     "pivot": [ 10, 23 ],
+     "bytes": 16640
+    }
+   }
+  },
+  "plantStand": {
+   "name": "Plant stand, three shelves",
+   "group": "living",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.9, 0.5 ],
+   "foot": [ -0.45, 0.45, -0.25, 0.25 ],
+   "height": 1.15,
+   "sortsAt": "n -0.25 (its near edge)",
+   "backsOnto": "back",
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "white",
+    "green"
+   ],
+   "baked": {
+    "white": {
+     "sheet": "sheets/Home_plantStand_white.png",
+     "cell": [ 34, 45 ],
+     "pivot": [ 17, 34 ],
+     "bytes": 48960
+    },
+    "green": {
+     "sheet": "sheets/Home_plantStand_green.png",
+     "cell": [ 34, 45 ],
+     "pivot": [ 17, 34 ],
+     "bytes": 48960
+    }
+   },
+   "notes": "Geraniums, and what is being brought on for the bed outside."
+  },
+  "vaseFlowers": {
+   "name": "Jug of flowers",
+   "group": "living",
+   "mount": "table",
+   "walk": "behind",
+   "footprint": [ 0.2, 0.2 ],
+   "foot": [ -0.1, 0.1, -0.1, 0.1 ],
+   "height": 0.36,
+   "sortsAt": "just after what it stands on",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "mixed",
+    "white"
+   ],
+   "baked": {
+    "mixed": {
+     "sheet": "sheets/Home_vaseFlowers_mixed.png",
+     "cell": [ 10, 13 ],
+     "pivot": [ 5, 11 ],
+     "bytes": 4160
+    },
+    "white": {
+     "sheet": "sheets/Home_vaseFlowers_white.png",
+     "cell": [ 10, 13 ],
+     "pivot": [ 5, 11 ],
+     "bytes": 4160
+    }
+   }
+  },
+  "woolBasket": {
+   "name": "Basket of wool",
+   "group": "living",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.44, 0.36 ],
+   "foot": [ -0.22, 0.22, -0.18, 0.18 ],
+   "height": 0.38,
+   "sortsAt": "n -0.18 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "mixed"
+   ],
+   "baked": {
+    "mixed": {
+     "sheet": "sheets/Home_woolBasket_mixed.png",
+     "cell": [ 14, 19 ],
+     "pivot": [ 7, 15 ],
+     "bytes": 8512
+    }
+   }
+  },
+  "toyBox": {
+   "name": "Toy box, open",
+   "group": "living",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.76, 0.54 ],
+   "foot": [ -0.38, 0.38, -0.3, 0.24 ],
+   "height": 0.66,
+   "sortsAt": "n -0.3 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "red",
+    "blue"
+   ],
+   "baked": {
+    "red": {
+     "sheet": "sheets/Home_toyBox_red.png",
+     "cell": [ 30, 35 ],
+     "pivot": [ 15, 25 ],
+     "bytes": 33600
+    },
+    "blue": {
+     "sheet": "sheets/Home_toyBox_blue.png",
+     "cell": [ 30, 35 ],
+     "pivot": [ 15, 25 ],
+     "bytes": 33600
+    }
+   }
+  },
+  "dogBed": {
+   "name": "Dog’s bed",
+   "group": "living",
+   "mount": "ground",
+   "walk": "on",
+   "footprint": [ 0.84, 0.6 ],
+   "foot": [ -0.42, 0.42, -0.3, 0.3 ],
+   "height": 0.2,
+   "sortsAt": "with the floor",
+   "backsOnto": null,
+   "use": {
+    "lie": [ 0, 0, 0.1 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "plaid",
+    "sack"
+   ],
+   "baked": {
+    "plaid": {
+     "sheet": "sheets/Home_dogBed_plaid.png",
+     "cell": [ 28, 23 ],
+     "pivot": [ 14, 13 ],
+     "bytes": 20608
+    }
+   }
+  },
+  "bedIronSingle": {
+   "name": "Iron bed, single",
+   "group": "sleeping",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.96, 2 ],
+   "foot": [ -0.48, 0.48, -1, 1 ],
+   "height": 1.05,
+   "sortsAt": "n -1 (its near edge)",
+   "backsOnto": "head",
+   "use": {
+    "lie": [ 0, 0, 0.55 ],
+    "stand": [ 0.88, 0, 0 ],
+    "pillow": "+n"
+   },
+   "lamp": null,
+   "colourways": [
+    "patch",
+    "stripe",
+    "star",
+    "wool",
+    "rose",
+    "grey",
+    "white"
+   ],
+   "baked": {
+    "patch": {
+     "sheet": "sheets/Home_bedIronSingle_patch.png",
+     "cell": [ 70, 71 ],
+     "pivot": [ 35, 49 ],
+     "bytes": 159040
+    },
+    "stripe": {
+     "sheet": "sheets/Home_bedIronSingle_stripe.png",
+     "cell": [ 70, 71 ],
+     "pivot": [ 35, 49 ],
+     "bytes": 159040
+    },
+    "star": {
+     "sheet": "sheets/Home_bedIronSingle_star.png",
+     "cell": [ 70, 71 ],
+     "pivot": [ 35, 49 ],
+     "bytes": 159040
+    },
+    "rose": {
+     "sheet": "sheets/Home_bedIronSingle_rose.png",
+     "cell": [ 70, 71 ],
+     "pivot": [ 35, 49 ],
+     "bytes": 159040
+    },
+    "grey": {
+     "sheet": "sheets/Home_bedIronSingle_grey.png",
+     "cell": [ 70, 71 ],
+     "pivot": [ 35, 49 ],
+     "bytes": 159040
+    },
+    "white": {
+     "sheet": "sheets/Home_bedIronSingle_white.png",
+     "cell": [ 70, 71 ],
+     "pivot": [ 35, 49 ],
+     "bytes": 159040
+    }
+   }
+  },
+  "bedIronDouble": {
+   "name": "Iron bed, double",
+   "group": "sleeping",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.44, 2.06 ],
+   "foot": [ -0.72, 0.72, -1.03, 1.03 ],
+   "height": 1.05,
+   "sortsAt": "n -1.03 (its near edge)",
+   "backsOnto": "head",
+   "use": {
+    "lie": [ 0, 0, 0.55 ],
+    "stand": [ 1.12, 0, 0 ],
+    "pillow": "+n"
+   },
+   "lamp": null,
+   "colourways": [
+    "patch",
+    "stripe",
+    "star",
+    "wool",
+    "rose",
+    "grey",
+    "white"
+   ],
+   "baked": {
+    "stripe": {
+     "sheet": "sheets/Home_bedIronDouble_stripe.png",
+     "cell": [ 82, 78 ],
+     "pivot": [ 41, 52 ],
+     "bytes": 204672
+    },
+    "wool": {
+     "sheet": "sheets/Home_bedIronDouble_wool.png",
+     "cell": [ 82, 78 ],
+     "pivot": [ 41, 52 ],
+     "bytes": 204672
+    }
+   }
+  },
+  "bedWoodSingle": {
+   "name": "Wooden bed, single",
+   "group": "sleeping",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1, 2.04 ],
+   "foot": [ -0.5, 0.5, -1.02, 1.02 ],
+   "height": 1.06,
+   "sortsAt": "n -1.02 (its near edge)",
+   "backsOnto": "head",
+   "use": {
+    "lie": [ 0, 0, 0.55 ],
+    "stand": [ 0.9, 0, 0 ],
+    "pillow": "+n"
+   },
+   "lamp": null,
+   "colourways": [
+    "patch",
+    "stripe",
+    "star",
+    "wool",
+    "rose",
+    "grey",
+    "white"
+   ],
+   "baked": {
+    "patch": {
+     "sheet": "sheets/Home_bedWoodSingle_patch.png",
+     "cell": [ 72, 73 ],
+     "pivot": [ 36, 50 ],
+     "bytes": 168192
+    },
+    "rose": {
+     "sheet": "sheets/Home_bedWoodSingle_rose.png",
+     "cell": [ 72, 73 ],
+     "pivot": [ 36, 50 ],
+     "bytes": 168192
+    },
+    "grey": {
+     "sheet": "sheets/Home_bedWoodSingle_grey.png",
+     "cell": [ 72, 73 ],
+     "pivot": [ 36, 50 ],
+     "bytes": 168192
+    }
+   }
+  },
+  "bedWoodDouble": {
+   "name": "Wooden bed, double",
+   "group": "sleeping",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.5, 2.1 ],
+   "foot": [ -0.75, 0.75, -1.05, 1.05 ],
+   "height": 1.06,
+   "sortsAt": "n -1.05 (its near edge)",
+   "backsOnto": "head",
+   "use": {
+    "lie": [ 0, 0, 0.55 ],
+    "stand": [ 1.15, 0, 0 ],
+    "pillow": "+n"
+   },
+   "lamp": null,
+   "colourways": [
+    "patch",
+    "stripe",
+    "star",
+    "wool",
+    "rose",
+    "grey",
+    "white"
+   ],
+   "baked": {
+    "patch": {
+     "sheet": "sheets/Home_bedWoodDouble_patch.png",
+     "cell": [ 84, 81 ],
+     "pivot": [ 42, 54 ],
+     "bytes": 217728
+    },
+    "star": {
+     "sheet": "sheets/Home_bedWoodDouble_star.png",
+     "cell": [ 84, 81 ],
+     "pivot": [ 42, 54 ],
+     "bytes": 217728
+    },
+    "rose": {
+     "sheet": "sheets/Home_bedWoodDouble_rose.png",
+     "cell": [ 84, 81 ],
+     "pivot": [ 42, 54 ],
+     "bytes": 217728
+    }
+   }
+  },
+  "bunk": {
+   "name": "Boat hand’s bunk",
+   "group": "sleeping",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 2.04, 0.84 ],
+   "foot": [ -1.02, 1.02, -0.42, 0.42 ],
+   "height": 0.86,
+   "sortsAt": "n -0.42 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "lie": [ 0, 0, 0.6 ],
+    "stand": [ 0, -0.75, 0 ],
+    "pillow": "-e"
+   },
+   "lamp": null,
+   "colourways": [
+    "wool",
+    "navy"
+   ],
+   "baked": {
+    "wool": {
+     "sheet": "sheets/Home_bunk_wool.png",
+     "cell": [ 68, 65 ],
+     "pivot": [ 34, 43 ],
+     "bytes": 141440
+    },
+    "navy": {
+     "sheet": "sheets/Home_bunk_navy.png",
+     "cell": [ 68, 65 ],
+     "pivot": [ 34, 43 ],
+     "bytes": 141440
+    }
+   },
+   "notes": "Built like one aboard: a leeboard, two drawers under, the head at the west end."
+  },
+  "cot": {
+   "name": "Child’s cot",
+   "group": "sleeping",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.72, 1.36 ],
+   "foot": [ -0.36, 0.36, -0.68, 0.68 ],
+   "height": 0.86,
+   "sortsAt": "n -0.68 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "lie": [ 0, 0, 0.45 ],
+    "stand": [ 0.75, 0, 0 ],
+    "pillow": "+n"
+   },
+   "lamp": null,
+   "colourways": [
+    "white",
+    "blue"
+   ],
+   "baked": {
+    "white": {
+     "sheet": "sheets/Home_cot_white.png",
+     "cell": [ 50, 53 ],
+     "pivot": [ 25, 37 ],
+     "bytes": 84800
+    }
+   }
+  },
+  "nightTable": {
+   "name": "Bedside table",
+   "group": "sleeping",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.44, 0.4 ],
+   "foot": [ -0.22, 0.22, -0.2, 0.2 ],
+   "height": 0.62,
+   "sortsAt": "n -0.2 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "top": [ 0, 0, 0.62 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "walnut",
+    "white",
+    "crate"
+   ],
+   "baked": {
+    "walnut": {
+     "sheet": "sheets/Home_nightTable_walnut.png",
+     "cell": [ 22, 28 ],
+     "pivot": [ 11, 22 ],
+     "bytes": 19712
+    },
+    "white": {
+     "sheet": "sheets/Home_nightTable_white.png",
+     "cell": [ 22, 28 ],
+     "pivot": [ 11, 22 ],
+     "bytes": 19712
+    },
+    "crate": {
+     "sheet": "sheets/Home_nightTable_crate.png",
+     "cell": [ 20, 29 ],
+     "pivot": [ 10, 22 ],
+     "bytes": 18560
+    }
+   }
+  },
+  "chestDrawers": {
+   "name": "Chest of drawers",
+   "group": "sleeping",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.96, 0.48 ],
+   "foot": [ -0.48, 0.48, -0.24, 0.24 ],
+   "height": 0.94,
+   "sortsAt": "n -0.24 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "top": [ 0, 0, 0.94 ],
+    "stand": [ 0, -0.6, 0 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "pine",
+    "blue",
+    "cream",
+    "walnut"
+   ],
+   "baked": {
+    "pine": {
+     "sheet": "sheets/Home_chestDrawers_pine.png",
+     "cell": [ 34, 45 ],
+     "pivot": [ 17, 34 ],
+     "bytes": 48960
+    },
+    "blue": {
+     "sheet": "sheets/Home_chestDrawers_blue.png",
+     "cell": [ 34, 45 ],
+     "pivot": [ 17, 34 ],
+     "bytes": 48960
+    },
+    "cream": {
+     "sheet": "sheets/Home_chestDrawers_cream.png",
+     "cell": [ 34, 45 ],
+     "pivot": [ 17, 34 ],
+     "bytes": 48960
+    },
+    "walnut": {
+     "sheet": "sheets/Home_chestDrawers_walnut.png",
+     "cell": [ 34, 45 ],
+     "pivot": [ 17, 34 ],
+     "bytes": 48960
+    }
+   }
+  },
+  "wardrobe": {
+   "name": "Wardrobe",
+   "group": "sleeping",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.04, 0.56 ],
+   "foot": [ -0.52, 0.52, -0.28, 0.28 ],
+   "height": 1.95,
+   "sortsAt": "n -0.28 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "stand": [ 0, -0.7, 0 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "blue",
+    "pine",
+    "walnut",
+    "mirror"
+   ],
+   "baked": {
+    "blue": {
+     "sheet": "sheets/Home_wardrobe_blue.png",
+     "cell": [ 40, 70 ],
+     "pivot": [ 20, 58 ],
+     "bytes": 89600
+    },
+    "pine": {
+     "sheet": "sheets/Home_wardrobe_pine.png",
+     "cell": [ 40, 70 ],
+     "pivot": [ 20, 58 ],
+     "bytes": 89600
+    },
+    "walnut": {
+     "sheet": "sheets/Home_wardrobe_walnut.png",
+     "cell": [ 40, 70 ],
+     "pivot": [ 20, 58 ],
+     "bytes": 89600
+    },
+    "mirror": {
+     "sheet": "sheets/Home_wardrobe_mirror.png",
+     "cell": [ 40, 70 ],
+     "pivot": [ 20, 58 ],
+     "bytes": 89600
+    }
+   },
+   "notes": "Arched head and one deep drawer below, so it is not the tavern’s."
+  },
+  "blanketBox": {
+   "name": "Blanket box",
+   "group": "sleeping",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1, 0.48 ],
+   "foot": [ -0.5, 0.5, -0.24, 0.24 ],
+   "height": 0.5,
+   "sortsAt": "n -0.24 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "seat": [
+     [ 0, 0, 0.5 ]
+    ]
+   },
+   "lamp": null,
+   "colourways": [
+    "green",
+    "pine",
+    "red"
+   ],
+   "baked": {
+    "green": {
+     "sheet": "sheets/Home_blanketBox_green.png",
+     "cell": [ 36, 36 ],
+     "pivot": [ 18, 24 ],
+     "bytes": 41472
+    },
+    "pine": {
+     "sheet": "sheets/Home_blanketBox_pine.png",
+     "cell": [ 36, 36 ],
+     "pivot": [ 18, 24 ],
+     "bytes": 41472
+    },
+    "red": {
+     "sheet": "sheets/Home_blanketBox_red.png",
+     "cell": [ 36, 36 ],
+     "pivot": [ 18, 24 ],
+     "bytes": 41472
+    }
+   }
+  },
+  "washstand": {
+   "name": "Washstand, jug and bowl",
+   "group": "sleeping",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.76, 0.44 ],
+   "foot": [ -0.38, 0.38, -0.22, 0.22 ],
+   "height": 1.1,
+   "sortsAt": "n -0.22 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "stand": [ 0, -0.6, 0 ],
+    "wash": [ 0, -0.6, 0 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "white",
+    "pine"
+   ],
+   "baked": {
+    "white": {
+     "sheet": "sheets/Home_washstand_white.png",
+     "cell": [ 30, 43 ],
+     "pivot": [ 15, 34 ],
+     "bytes": 41280
+    },
+    "pine": {
+     "sheet": "sheets/Home_washstand_pine.png",
+     "cell": [ 30, 43 ],
+     "pivot": [ 15, 34 ],
+     "bytes": 41280
+    }
+   }
+  },
+  "plateDresser": {
+   "name": "Dresser with plates",
+   "group": "kitchen",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.24, 0.48 ],
+   "foot": [ -0.62, 0.62, -0.24, 0.24 ],
+   "height": 1.98,
+   "sortsAt": "n -0.24 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "stand": [ 0, -0.6, 0 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "green",
+    "cream",
+    "pine"
+   ],
+   "baked": {
+    "green": {
+     "sheet": "sheets/Home_plateDresser_green.png",
+     "cell": [ 44, 76 ],
+     "pivot": [ 22, 63 ],
+     "bytes": 107008
+    },
+    "cream": {
+     "sheet": "sheets/Home_plateDresser_cream.png",
+     "cell": [ 44, 76 ],
+     "pivot": [ 22, 63 ],
+     "bytes": 107008
+    },
+    "pine": {
+     "sheet": "sheets/Home_plateDresser_pine.png",
+     "cell": [ 44, 76 ],
+     "pivot": [ 22, 63 ],
+     "bytes": 107008
+    }
+   }
+  },
+  "jarShelf": {
+   "name": "Preserve shelves",
+   "group": "kitchen",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1, 0.34 ],
+   "foot": [ -0.5, 0.5, -0.17, 0.17 ],
+   "height": 1.75,
+   "sortsAt": "n -0.17 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "stand": [ 0, -0.55, 0 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "full",
+    "low"
+   ],
+   "baked": {
+    "full": {
+     "sheet": "sheets/Home_jarShelf_full.png",
+     "cell": [ 34, 65 ],
+     "pivot": [ 17, 54 ],
+     "bytes": 70720
+    },
+    "low": {
+     "sheet": "sheets/Home_jarShelf_low.png",
+     "cell": [ 34, 65 ],
+     "pivot": [ 17, 54 ],
+     "bytes": 70720
+    }
+   },
+   "notes": "Four shelves of what the summer was: berries, pickles, peaches, relish."
+  },
+  "breadTable": {
+   "name": "Bread table",
+   "group": "kitchen",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1, 0.6 ],
+   "foot": [ -0.5, 0.5, -0.3, 0.3 ],
+   "height": 0.92,
+   "sortsAt": "n -0.3 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "stand": [ 0, -0.65, 0 ],
+    "cook": [ 0, -0.65, 0 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "pine",
+    "green"
+   ],
+   "baked": {
+    "pine": {
+     "sheet": "sheets/Home_breadTable_pine.png",
+     "cell": [ 38, 45 ],
+     "pivot": [ 19, 33 ],
+     "bytes": 54720
+    },
+    "green": {
+     "sheet": "sheets/Home_breadTable_green.png",
+     "cell": [ 38, 45 ],
+     "pivot": [ 19, 33 ],
+     "bytes": 54720
+    }
+   }
+  },
+  "flourBin": {
+   "name": "Flour bin",
+   "group": "kitchen",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.48, 0.44 ],
+   "foot": [ -0.24, 0.24, -0.22, 0.22 ],
+   "height": 0.72,
+   "sortsAt": "n -0.22 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "cream",
+    "white"
+   ],
+   "baked": {
+    "cream": {
+     "sheet": "sheets/Home_flourBin_cream.png",
+     "cell": [ 18, 28 ],
+     "pivot": [ 9, 23 ],
+     "bytes": 16128
+    },
+    "white": {
+     "sheet": "sheets/Home_flourBin_white.png",
+     "cell": [ 18, 28 ],
+     "pivot": [ 9, 23 ],
+     "bytes": 16128
+    }
+   }
+  },
+  "kitchenDresserLow": {
+   "name": "Kitchen cupboard and board",
+   "group": "kitchen",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.2, 0.54 ],
+   "foot": [ -0.6, 0.6, -0.27, 0.27 ],
+   "height": 0.92,
+   "sortsAt": "n -0.27 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "stand": [ 0, -0.62, 0 ],
+    "top": [ 0, 0, 0.88 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "white",
+    "blue",
+    "sage",
+    "red"
+   ],
+   "baked": {
+    "blue": {
+     "sheet": "sheets/Home_kitchenDresserLow_blue.png",
+     "cell": [ 42, 49 ],
+     "pivot": [ 21, 36 ],
+     "bytes": 65856
+    }
+   }
+  },
+  "icebox": {
+   "name": "Ice box",
+   "group": "kitchen",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.64, 0.54 ],
+   "foot": [ -0.32, 0.32, -0.27, 0.27 ],
+   "height": 1.2,
+   "sortsAt": "n -0.27 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "stand": [ 0, -0.62, 0 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "oak",
+    "white"
+   ],
+   "baked": {
+    "oak": {
+     "sheet": "sheets/Home_icebox_oak.png",
+     "cell": [ 28, 48 ],
+     "pivot": [ 14, 39 ],
+     "bytes": 43008
+    },
+    "white": {
+     "sheet": "sheets/Home_icebox_white.png",
+     "cell": [ 28, 48 ],
+     "pivot": [ 14, 39 ],
+     "bytes": 43008
+    }
+   }
+  },
+  "bootTray": {
+   "name": "Boot tray",
+   "group": "hall",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.84, 0.36 ],
+   "foot": [ -0.42, 0.42, -0.18, 0.18 ],
+   "height": 0.36,
+   "sortsAt": "n -0.18 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "two",
+    "small",
+    "one"
+   ],
+   "baked": {
+    "two": {
+     "sheet": "sheets/Home_bootTray_two.png",
+     "cell": [ 30, 25 ],
+     "pivot": [ 15, 15 ],
+     "bytes": 24000
+    },
+    "small": {
+     "sheet": "sheets/Home_bootTray_small.png",
+     "cell": [ 30, 27 ],
+     "pivot": [ 15, 17 ],
+     "bytes": 25920
+    },
+    "one": {
+     "sheet": "sheets/Home_bootTray_one.png",
+     "cell": [ 30, 22 ],
+     "pivot": [ 15, 12 ],
+     "bytes": 21120
+    }
+   }
+  },
+  "umbrellaCrock": {
+   "name": "Crock of sticks and brollies",
+   "group": "hall",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.3, 0.3 ],
+   "foot": [ -0.15, 0.15, -0.15, 0.15 ],
+   "height": 0.95,
+   "sortsAt": "n -0.15 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "blue"
+   ],
+   "baked": {
+    "blue": {
+     "sheet": "sheets/Home_umbrellaCrock_blue.png",
+     "cell": [ 11, 30 ],
+     "pivot": [ 5, 26 ],
+     "bytes": 10560
+    }
+   }
+  },
+  "broom": {
+   "name": "Broom and pan",
+   "group": "hall",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.4, 0.24 ],
+   "foot": [ -0.2, 0.2, -0.12, 0.12 ],
+   "height": 1.35,
+   "sortsAt": "n -0.12 (its near edge)",
+   "backsOnto": "back",
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "corn"
+   ],
+   "baked": {
+    "corn": {
+     "sheet": "sheets/Home_broom_corn.png",
+     "cell": [ 14, 42 ],
+     "pivot": [ 7, 37 ],
+     "bytes": 18816
+    }
+   }
+  },
+  "clothesHorse": {
+   "name": "Clothes horse",
+   "group": "hall",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.1, 0.52 ],
+   "foot": [ -0.55, 0.55, -0.26, 0.26 ],
+   "height": 1.1,
+   "sortsAt": "n -0.26 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "family",
+    "work"
+   ],
+   "baked": {
+    "family": {
+     "sheet": "sheets/Home_clothesHorse_family.png",
+     "cell": [ 38, 51 ],
+     "pivot": [ 19, 39 ],
+     "bytes": 62016
+    },
+    "work": {
+     "sheet": "sheets/Home_clothesHorse_work.png",
+     "cell": [ 38, 51 ],
+     "pivot": [ 19, 39 ],
+     "bytes": 62016
+    }
+   }
+  },
+  "washTub": {
+   "name": "Wash tub and board",
+   "group": "hall",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.64, 0.56 ],
+   "foot": [ -0.32, 0.32, -0.28, 0.28 ],
+   "height": 0.66,
+   "sortsAt": "n -0.28 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "tin"
+   ],
+   "baked": {
+    "tin": {
+     "sheet": "sheets/Home_washTub_tin.png",
+     "cell": [ 22, 26 ],
+     "pivot": [ 11, 20 ],
+     "bytes": 18304
+    }
+   }
+  },
+  "pic_dory": {
+   "name": "Picture: a yellow dory",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.5, 0.12 ],
+   "foot": [ -0.25, 0.25, -0.12, 0 ],
+   "height": 1.907939777916337,
+   "hang": [ 1.5, 1.907939777916337 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "plain"
+   ],
+   "baked": {
+    "plain": {
+     "sheet": "sheets/Home_pic_dory_plain.png",
+     "cell": [ 18, 22 ],
+     "pivot": [ 9, 53 ],
+     "bytes": 12672
+    }
+   }
+  },
+  "pic_islet": {
+   "name": "Picture: an islet",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.563, 0.12 ],
+   "foot": [ -0.281, 0.281, -0.12, 0 ],
+   "height": 1.907939777916337,
+   "hang": [ 1.5, 1.907939777916337 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "plain"
+   ],
+   "baked": {
+    "plain": {
+     "sheet": "sheets/Home_pic_islet_plain.png",
+     "cell": [ 20, 24 ],
+     "pivot": [ 10, 54 ],
+     "bytes": 15360
+    }
+   }
+  },
+  "pic_trawl": {
+   "name": "Picture: a red boat",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.625, 0.12 ],
+   "foot": [ -0.312, 0.313, -0.12, 0 ],
+   "height": 1.9487337557079707,
+   "hang": [ 1.5, 1.9487337557079707 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "plain"
+   ],
+   "baked": {
+    "plain": {
+     "sheet": "sheets/Home_pic_trawl_plain.png",
+     "cell": [ 22, 26 ],
+     "pivot": [ 11, 55 ],
+     "bytes": 18304
+    }
+   }
+  },
+  "pic_flowers": {
+   "name": "Picture: flowers",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.344, 0.12 ],
+   "foot": [ -0.172, 0.172, -0.12, 0 ],
+   "height": 2.030321711291238,
+   "hang": [ 1.5, 2.030321711291238 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "plain"
+   ],
+   "baked": {
+    "plain": {
+     "sheet": "sheets/Home_pic_flowers_plain.png",
+     "cell": [ 14, 23 ],
+     "pivot": [ 7, 55 ],
+     "bytes": 10304
+    }
+   }
+  },
+  "pic_couple": {
+   "name": "Picture: a wedding pair",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.375, 0.12 ],
+   "foot": [ -0.187, 0.188, -0.12, 0 ],
+   "height": 2.030321711291238,
+   "hang": [ 1.5, 2.030321711291238 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "plain"
+   ],
+   "baked": {
+    "plain": {
+     "sheet": "sheets/Home_pic_couple_plain.png",
+     "cell": [ 14, 23 ],
+     "pivot": [ 7, 55 ],
+     "bytes": 10304
+    }
+   }
+  },
+  "pic_codfish": {
+   "name": "Picture: a fish, stuffed or drawn",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.594, 0.12 ],
+   "foot": [ -0.297, 0.297, -0.12, 0 ],
+   "height": 1.8671458001247034,
+   "hang": [ 1.5, 1.8671458001247034 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "plain"
+   ],
+   "baked": {
+    "plain": {
+     "sheet": "sheets/Home_pic_codfish_plain.png",
+     "cell": [ 22, 24 ],
+     "pivot": [ 11, 53 ],
+     "bytes": 16896
+    }
+   }
+  },
+  "pic_child": {
+   "name": "A child’s drawing",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.375, 0.12 ],
+   "foot": [ -0.187, 0.188, -0.12, 0 ],
+   "height": 1.9487337557079707,
+   "hang": [ 1.5, 1.9487337557079707 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "plain"
+   ],
+   "baked": {
+    "plain": {
+     "sheet": "sheets/Home_pic_child_plain.png",
+     "cell": [ 14, 21 ],
+     "pivot": [ 7, 53 ],
+     "bytes": 9408
+    }
+   }
+  },
+  "mirror": {
+   "name": "Looking glass",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.38, 0.12 ],
+   "foot": [ -0.19, 0.19, -0.12, 0 ],
+   "height": 1.85,
+   "hang": [ 1.25, 1.85 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "gilt",
+    "white",
+    "driftwood"
+   ],
+   "baked": {
+    "white": {
+     "sheet": "sheets/Home_mirror_white.png",
+     "cell": [ 14, 25 ],
+     "pivot": [ 7, 51 ],
+     "bytes": 11200
+    }
+   }
+  },
+  "wallShelf": {
+   "name": "Shelf of odds and ends",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.8, 0.12 ],
+   "foot": [ -0.4, 0.4, -0.12, 0 ],
+   "height": 1.75,
+   "hang": [ 1.35, 1.75 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "boats",
+    "books",
+    "tins",
+    "medicine"
+   ],
+   "baked": {
+    "tins": {
+     "sheet": "sheets/Home_wallShelf_tins.png",
+     "cell": [ 30, 23 ],
+     "pivot": [ 15, 47 ],
+     "bytes": 22080
+    }
+   }
+  },
+  "coatHooks": {
+   "name": "Coat hooks",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.95, 0.12 ],
+   "foot": [ -0.475, 0.475, -0.12, 0 ],
+   "height": 1.7,
+   "hang": [ 0.75, 1.7 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "oilskins",
+    "family",
+    "coat",
+    "lone"
+   ],
+   "baked": {
+    "family": {
+     "sheet": "sheets/Home_coatHooks_family.png",
+     "cell": [ 32, 42 ],
+     "pivot": [ 16, 51 ],
+     "bytes": 43008
+    },
+    "lone": {
+     "sheet": "sheets/Home_coatHooks_lone.png",
+     "cell": [ 32, 42 ],
+     "pivot": [ 16, 51 ],
+     "bytes": 43008
+    }
+   }
+  },
+  "wallClock": {
+   "name": "Shelf clock",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.34, 0.12 ],
+   "foot": [ -0.17, 0.17, -0.12, 0 ],
+   "height": 1.95,
+   "hang": [ 1.45, 1.95 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "oak",
+    "blue"
+   ],
+   "baked": {
+    "oak": {
+     "sheet": "sheets/Home_wallClock_oak.png",
+     "cell": [ 16, 22 ],
+     "pivot": [ 8, 51 ],
+     "bytes": 11264
+    }
+   }
+  },
+  "calendar": {
+   "name": "Calendar, no year on it",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.28, 0.12 ],
+   "foot": [ -0.14, 0.14, -0.12, 0 ],
+   "height": 1.8,
+   "hang": [ 1.35, 1.8 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "boat"
+   ],
+   "baked": {
+    "boat": {
+     "sheet": "sheets/Home_calendar_boat.png",
+     "cell": [ 12, 21 ],
+     "pivot": [ 6, 51 ],
+     "bytes": 8064
+    }
+   }
+  },
+  "mugRow": {
+   "name": "A row of mugs",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.8, 0.12 ],
+   "foot": [ -0.4, 0.4, -0.12, 0 ],
+   "height": 1.62,
+   "hang": [ 1.4, 1.62 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "five",
+    "two"
+   ],
+   "baked": {
+    "two": {
+     "sheet": "sheets/Home_mugRow_two.png",
+     "cell": [ 28, 22 ],
+     "pivot": [ 14, 49 ],
+     "bytes": 19712
+    }
+   }
+  },
+  "panRow": {
+   "name": "Pans on hooks",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.8, 0.12 ],
+   "foot": [ -0.4, 0.4, -0.12, 0 ],
+   "height": 1.7,
+   "hang": [ 1.2, 1.7 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "iron",
+    "copper"
+   ],
+   "baked": {
+    "copper": {
+     "sheet": "sheets/Home_panRow_copper.png",
+     "cell": [ 30, 32 ],
+     "pivot": [ 15, 51 ],
+     "bytes": 30720
+    }
+   }
+  },
+  "barometer": {
+   "name": "Barometer",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.24, 0.12 ],
+   "foot": [ -0.12, 0.12, -0.12, 0 ],
+   "height": 1.9,
+   "hang": [ 1.3, 1.9 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "walnut"
+   ],
+   "baked": {
+    "walnut": {
+     "sheet": "sheets/Home_barometer_walnut.png",
+     "cell": [ 10, 50 ],
+     "pivot": [ 5, 48 ],
+     "bytes": 16000
+    }
+   }
+  },
+  "netFloats": {
+   "name": "Net and glass floats",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.9, 0.12 ],
+   "foot": [ -0.45, 0.45, -0.12, 0 ],
+   "height": 1.8,
+   "hang": [ 1, 1.8 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "green",
+    "cork"
+   ],
+   "baked": {
+    "green": {
+     "sheet": "sheets/Home_netFloats_green.png",
+     "cell": [ 30, 52 ],
+     "pivot": [ 15, 50 ],
+     "bytes": 49920
+    },
+    "cork": {
+     "sheet": "sheets/Home_netFloats_cork.png",
+     "cell": [ 30, 52 ],
+     "pivot": [ 15, 50 ],
+     "bytes": 49920
+    }
+   }
+  },
+  "crochet": {
+   "name": "Crocheted hanging",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.5, 0.12 ],
+   "foot": [ -0.25, 0.25, -0.12, 0 ],
+   "height": 1.8,
+   "hang": [ 1.1, 1.8 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "cream",
+    "blue"
+   ],
+   "baked": {
+    "cream": {
+     "sheet": "sheets/Home_crochet_cream.png",
+     "cell": [ 20, 25 ],
+     "pivot": [ 10, 51 ],
+     "bytes": 16000
+    }
+   }
+  },
+  "oars": {
+   "name": "A pair of oars",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 1.7, 0.12 ],
+   "foot": [ -0.85, 0.85, -0.12, 0 ],
+   "height": 1.85,
+   "hang": [ 1.45, 1.85 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "red",
+    "blue"
+   ],
+   "baked": {
+    "red": {
+     "sheet": "sheets/Home_oars_red.png",
+     "cell": [ 56, 45 ],
+     "pivot": [ 28, 63 ],
+     "bytes": 80640
+    },
+    "blue": {
+     "sheet": "sheets/Home_oars_blue.png",
+     "cell": [ 56, 45 ],
+     "pivot": [ 28, 63 ],
+     "bytes": 80640
+    }
+   },
+   "notes": "Hung crosswise over a door or a bed."
+  },
+  "curtains": {
+   "name": "Curtains, a common sash",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 1.1, 0.12 ],
+   "foot": [ -0.55, 0.55, -0.12, 0 ],
+   "height": 2.3,
+   "hang": [ 0.95, 2.3 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "red",
+    "linen",
+    "sage",
+    "blue",
+    "butter",
+    "rose",
+    "plaid"
+   ],
+   "baked": {
+    "linen": {
+     "sheet": "sheets/Home_curtains_linen.png",
+     "cell": [ 36, 57 ],
+     "pivot": [ 18, 68 ],
+     "bytes": 65664
+    },
+    "sage": {
+     "sheet": "sheets/Home_curtains_sage.png",
+     "cell": [ 36, 57 ],
+     "pivot": [ 18, 68 ],
+     "bytes": 65664
+    },
+    "butter": {
+     "sheet": "sheets/Home_curtains_butter.png",
+     "cell": [ 36, 57 ],
+     "pivot": [ 18, 68 ],
+     "bytes": 65664
+    },
+    "rose": {
+     "sheet": "sheets/Home_curtains_rose.png",
+     "cell": [ 36, 57 ],
+     "pivot": [ 18, 68 ],
+     "bytes": 65664
+    }
+   }
+  },
+  "curtainsCafe": {
+   "name": "Half curtains, a kitchen sash",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 1, 0.12 ],
+   "foot": [ -0.5, 0.5, -0.12, 0 ],
+   "height": 2.3,
+   "hang": [ 0.95, 2.3 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "red",
+    "linen",
+    "sage",
+    "blue",
+    "butter",
+    "rose",
+    "plaid"
+   ],
+   "baked": {
+    "red": {
+     "sheet": "sheets/Home_curtainsCafe_red.png",
+     "cell": [ 36, 52 ],
+     "pivot": [ 18, 67 ],
+     "bytes": 59904
+    },
+    "sage": {
+     "sheet": "sheets/Home_curtainsCafe_sage.png",
+     "cell": [ 36, 52 ],
+     "pivot": [ 18, 67 ],
+     "bytes": 59904
+    },
+    "butter": {
+     "sheet": "sheets/Home_curtainsCafe_butter.png",
+     "cell": [ 36, 52 ],
+     "pivot": [ 18, 67 ],
+     "bytes": 59904
+    },
+    "plaid": {
+     "sheet": "sheets/Home_curtainsCafe_plaid.png",
+     "cell": [ 36, 52 ],
+     "pivot": [ 18, 67 ],
+     "bytes": 59904
+    }
+   }
+  },
+  "curtainsTall": {
+   "name": "Curtains, the hall’s tall sash",
+   "group": "walls",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 1.3, 0.12 ],
+   "foot": [ -0.65, 0.65, -0.12, 0 ],
+   "height": 3.1,
+   "hang": [ 0.8, 3.1 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "red",
+    "linen",
+    "sage",
+    "blue",
+    "butter",
+    "rose",
+    "plaid"
+   ],
+   "baked": {
+    "red": {
+     "sheet": "sheets/Home_curtainsTall_red.png",
+     "cell": [ 44, 83 ],
+     "pivot": [ 22, 89 ],
+     "bytes": 116864
+    }
+   }
+  },
+  "netFrame": {
+   "name": "Net-mending frame",
+   "group": "work",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.6, 0.56 ],
+   "foot": [ -0.8, 0.8, -0.28, 0.28 ],
+   "height": 1.6,
+   "sortsAt": "n -0.28 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "stand": [ 0, -0.65, 0 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "twine",
+    "green"
+   ],
+   "baked": {
+    "twine": {
+     "sheet": "sheets/Home_netFrame_twine.png",
+     "cell": [ 54, 74 ],
+     "pivot": [ 27, 57 ],
+     "bytes": 127872
+    },
+    "green": {
+     "sheet": "sheets/Home_netFrame_green.png",
+     "cell": [ 54, 74 ],
+     "pivot": [ 27, 57 ],
+     "bytes": 127872
+    }
+   },
+   "notes": "The net hung to be worked, the torn place at eye height."
+  },
+  "trapHalf": {
+   "name": "Half-built trap",
+   "group": "work",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.9, 0.54 ],
+   "foot": [ -0.45, 0.45, -0.27, 0.27 ],
+   "height": 0.5,
+   "sortsAt": "n -0.27 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "lath"
+   ],
+   "baked": {
+    "lath": {
+     "sheet": "sheets/Home_trapHalf_lath.png",
+     "cell": [ 34, 33 ],
+     "pivot": [ 17, 22 ],
+     "bytes": 35904
+    }
+   },
+   "notes": "Bows and sills, the laths on one side only."
+  },
+  "trapStack": {
+   "name": "Two finished traps",
+   "group": "work",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.9, 0.54 ],
+   "foot": [ -0.45, 0.45, -0.27, 0.27 ],
+   "height": 0.95,
+   "sortsAt": "n -0.27 (its near edge)",
+   "backsOnto": "back",
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "lath"
+   ],
+   "baked": {
+    "lath": {
+     "sheet": "sheets/Home_trapStack_lath.png",
+     "cell": [ 34, 44 ],
+     "pivot": [ 17, 33 ],
+     "bytes": 47872
+    }
+   }
+  },
+  "buoyString": {
+   "name": "Painted buoys on a line",
+   "group": "work",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 1, 0.12 ],
+   "foot": [ -0.5, 0.5, -0.12, 0 ],
+   "height": 1.7,
+   "hang": [ 0.8, 1.7 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "own",
+    "blue"
+   ],
+   "baked": {
+    "own": {
+     "sheet": "sheets/Home_buoyString_own.png",
+     "cell": [ 34, 39 ],
+     "pivot": [ 17, 53 ],
+     "bytes": 42432
+    },
+    "blue": {
+     "sheet": "sheets/Home_buoyString_blue.png",
+     "cell": [ 34, 39 ],
+     "pivot": [ 17, 53 ],
+     "bytes": 42432
+    }
+   },
+   "notes": "His colours: nobody else sets them."
+  },
+  "toolBoard": {
+   "name": "Tool board",
+   "group": "work",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 1.1, 0.12 ],
+   "foot": [ -0.55, 0.55, -0.12, 0 ],
+   "height": 1.8,
+   "hang": [ 1.05, 1.8 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "full"
+   ],
+   "baked": {
+    "full": {
+     "sheet": "sheets/Home_toolBoard_full.png",
+     "cell": [ 38, 44 ],
+     "pivot": [ 19, 56 ],
+     "bytes": 53504
+    }
+   }
+  },
+  "workBench": {
+   "name": "Work bench",
+   "group": "work",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.6, 0.64 ],
+   "foot": [ -0.8, 0.8, -0.32, 0.32 ],
+   "height": 0.92,
+   "sortsAt": "n -0.32 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "stand": [ 0, -0.7, 0 ],
+    "top": [ 0, 0, 0.88 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "boat",
+    "plain"
+   ],
+   "baked": {
+    "boat": {
+     "sheet": "sheets/Home_workBench_boat.png",
+     "cell": [ 54, 57 ],
+     "pivot": [ 27, 41 ],
+     "bytes": 98496
+    },
+    "plain": {
+     "sheet": "sheets/Home_workBench_plain.png",
+     "cell": [ 54, 56 ],
+     "pivot": [ 27, 40 ],
+     "bytes": 96768
+    }
+   },
+   "notes": "A vice, shavings and a model hull half planked."
+  },
+  "boatRibs": {
+   "name": "Skiff on the stocks",
+   "group": "work",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.4, 3.2 ],
+   "foot": [ -0.7, 0.7, -1.6, 1.6 ],
+   "height": 0.95,
+   "sortsAt": "n -1.6 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "stand": [ -1.05, 0, 0 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "ribs"
+   ],
+   "baked": {
+    "ribs": {
+     "sheet": "sheets/Home_boatRibs_ribs.png",
+     "cell": [ 104, 80 ],
+     "pivot": [ 52, 55 ],
+     "bytes": 266240
+    }
+   },
+   "notes": "Keel, ribs and three strakes: this winter’s boat."
+  },
+  "barrelRope": {
+   "name": "Barrel of rope",
+   "group": "work",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.52, 0.52 ],
+   "foot": [ -0.26, 0.26, -0.26, 0.26 ],
+   "height": 0.82,
+   "sortsAt": "n -0.26 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "oak"
+   ],
+   "baked": {
+    "oak": {
+     "sheet": "sheets/Home_barrelRope_oak.png",
+     "cell": [ 18, 29 ],
+     "pivot": [ 9, 24 ],
+     "bytes": 16704
+    }
+   }
+  },
+  "fishCrates": {
+   "name": "Stacked fish boxes",
+   "group": "work",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.8, 0.54 ],
+   "foot": [ -0.4, 0.4, -0.27, 0.27 ],
+   "height": 0.72,
+   "sortsAt": "n -0.27 (its near edge)",
+   "backsOnto": "back",
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "grey"
+   ],
+   "baked": {
+    "grey": {
+     "sheet": "sheets/Home_fishCrates_grey.png",
+     "cell": [ 32, 38 ],
+     "pivot": [ 16, 28 ],
+     "bytes": 38912
+    }
+   }
+  },
+  "cardTable": {
+   "name": "Card table, a hand laid",
+   "group": "work",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.84, 0.84 ],
+   "foot": [ -0.42, 0.42, -0.42, 0.42 ],
+   "height": 0.72,
+   "sortsAt": "n -0.42 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "top": [ 0, 0, 0.72 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "baize"
+   ],
+   "baked": {
+    "baize": {
+     "sheet": "sheets/Home_cardTable_baize.png",
+     "cell": [ 40, 43 ],
+     "pivot": [ 20, 31 ],
+     "bytes": 55040
+    }
+   }
+  },
+  "chartStand": {
+   "name": "Eye chart on its stand",
+   "group": "nurse",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.48, 0.32 ],
+   "foot": [ -0.24, 0.24, -0.16, 0.16 ],
+   "height": 1.65,
+   "sortsAt": "n -0.16 (its near edge)",
+   "backsOnto": "back",
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "marks"
+   ],
+   "baked": {
+    "marks": {
+     "sheet": "sheets/Home_chartStand_marks.png",
+     "cell": [ 20, 53 ],
+     "pivot": [ 10, 46 ],
+     "bytes": 33920
+    }
+   },
+   "notes": "Shapes, not letters. It stands, because the surgery has no wall the camera sees whole."
+  },
+  "oilDrum": {
+   "name": "Oil drum on a cradle",
+   "group": "work",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.9, 0.64 ],
+   "foot": [ -0.45, 0.45, -0.32, 0.32 ],
+   "height": 0.92,
+   "sortsAt": "n -0.32 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "red",
+    "blue"
+   ],
+   "baked": {
+    "red": {
+     "sheet": "sheets/Home_oilDrum_red.png",
+     "cell": [ 36, 42 ],
+     "pivot": [ 18, 32 ],
+     "bytes": 48384
+    },
+    "blue": {
+     "sheet": "sheets/Home_oilDrum_blue.png",
+     "cell": [ 36, 42 ],
+     "pivot": [ 18, 32 ],
+     "bytes": 48384
+    }
+   }
+  },
+  "iceBlocks": {
+   "name": "Ice in sawdust",
+   "group": "work",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.5, 0.9 ],
+   "foot": [ -0.75, 0.75, -0.45, 0.45 ],
+   "height": 0.95,
+   "sortsAt": "n -0.45 (its near edge)",
+   "backsOnto": "back",
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "full",
+    "low"
+   ],
+   "baked": {
+    "full": {
+     "sheet": "sheets/Home_iceBlocks_full.png",
+     "cell": [ 56, 54 ],
+     "pivot": [ 28, 36 ],
+     "bytes": 96768
+    },
+    "low": {
+     "sheet": "sheets/Home_iceBlocks_low.png",
+     "cell": [ 56, 42 ],
+     "pivot": [ 28, 24 ],
+     "bytes": 75264
+    }
+   }
+  },
+  "potatoBin": {
+   "name": "Potato bin",
+   "group": "work",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.1, 0.64 ],
+   "foot": [ -0.55, 0.55, -0.32, 0.32 ],
+   "height": 0.7,
+   "sortsAt": "n -0.32 (its near edge)",
+   "backsOnto": "back",
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "potatoes",
+    "cabbages"
+   ],
+   "baked": {
+    "potatoes": {
+     "sheet": "sheets/Home_potatoBin_potatoes.png",
+     "cell": [ 42, 40 ],
+     "pivot": [ 21, 27 ],
+     "bytes": 53760
+    },
+    "cabbages": {
+     "sheet": "sheets/Home_potatoBin_cabbages.png",
+     "cell": [ 42, 40 ],
+     "pivot": [ 21, 27 ],
+     "bytes": 53760
+    }
+   }
+  },
+  "fiddle": {
+   "name": "Fiddle on its nail",
+   "group": "work",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.3, 0.12 ],
+   "foot": [ -0.15, 0.15, -0.12, 0 ],
+   "height": 1.75,
+   "hang": [ 1.1, 1.75 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "amber"
+   ],
+   "baked": {
+    "amber": {
+     "sheet": "sheets/Home_fiddle_amber.png",
+     "cell": [ 10, 46 ],
+     "pivot": [ 5, 44 ],
+     "bytes": 14720
+    }
+   }
+  },
+  "nurseCabinet": {
+   "name": "Glass-fronted cabinet",
+   "group": "nurse",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.84, 0.4 ],
+   "foot": [ -0.42, 0.42, -0.2, 0.2 ],
+   "height": 1.75,
+   "sortsAt": "n -0.2 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "stand": [ 0, -0.6, 0 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "white"
+   ],
+   "baked": {
+    "white": {
+     "sheet": "sheets/Home_nurseCabinet_white.png",
+     "cell": [ 32, 63 ],
+     "pivot": [ 16, 53 ],
+     "bytes": 64512
+    }
+   }
+  },
+  "couch": {
+   "name": "Examination couch",
+   "group": "nurse",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.84, 0.68 ],
+   "foot": [ -0.92, 0.92, -0.34, 0.34 ],
+   "height": 0.92,
+   "sortsAt": "n -0.34 (its near edge)",
+   "backsOnto": "back",
+   "use": {
+    "lie": [ 0, 0, 0.7 ],
+    "stand": [ 0, -0.7, 0 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "green"
+   ],
+   "baked": {
+    "green": {
+     "sheet": "sheets/Home_couch_green.png",
+     "cell": [ 60, 60 ],
+     "pivot": [ 30, 42 ],
+     "bytes": 115200
+    }
+   }
+  },
+  "scales": {
+   "name": "Standing scales",
+   "group": "nurse",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.4, 0.56 ],
+   "foot": [ -0.2, 0.2, -0.28, 0.28 ],
+   "height": 1.42,
+   "sortsAt": "n -0.28 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "white"
+   ],
+   "baked": {
+    "white": {
+     "sheet": "sheets/Home_scales_white.png",
+     "cell": [ 24, 49 ],
+     "pivot": [ 12, 41 ],
+     "bytes": 37632
+    }
+   }
+  },
+  "screen": {
+   "name": "Folding screen",
+   "group": "nurse",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.5, 0.28 ],
+   "foot": [ -0.75, 0.75, -0.14, 0.14 ],
+   "height": 1.6,
+   "sortsAt": "n -0.14 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "sky",
+    "rose"
+   ],
+   "baked": {}
+  },
+  "nurseDesk": {
+   "name": "Surgery desk",
+   "group": "nurse",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1, 0.56 ],
+   "foot": [ -0.5, 0.5, -0.28, 0.28 ],
+   "height": 0.86,
+   "sortsAt": "n -0.28 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "stand": [ 0, -0.65, 0 ],
+    "top": [ 0, 0, 0.75 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "white"
+   ],
+   "baked": {
+    "white": {
+     "sheet": "sheets/Home_nurseDesk_white.png",
+     "cell": [ 38, 43 ],
+     "pivot": [ 19, 32 ],
+     "bytes": 52288
+    }
+   }
+  },
+  "teacherDesk": {
+   "name": "Teacher’s desk",
+   "group": "school",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.4, 0.7 ],
+   "foot": [ -0.7, 0.7, -0.35, 0.35 ],
+   "height": 0.98,
+   "sortsAt": "n -0.35 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "stand": [ 0, 0.65, 0 ],
+    "top": [ 0, 0, 0.78 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "oak"
+   ],
+   "baked": {
+    "oak": {
+     "sheet": "sheets/Home_teacherDesk_oak.png",
+     "cell": [ 50, 51 ],
+     "pivot": [ 25, 36 ],
+     "bytes": 81600
+    }
+   },
+   "notes": "The front panel faces the class; she sits on +n."
+  },
+  "pupilDesk": {
+   "name": "Pupils’ double desk",
+   "group": "school",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1.1, 0.84 ],
+   "foot": [ -0.55, 0.55, -0.42, 0.42 ],
+   "height": 0.78,
+   "sortsAt": "n -0.42 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "seat": [
+     [ -0.27, -0.24, 0.4 ],
+     [ 0.27, -0.24, 0.4 ]
+    ]
+   },
+   "lamp": null,
+   "colourways": [
+    "oak",
+    "two"
+   ],
+   "baked": {
+    "oak": {
+     "sheet": "sheets/Home_pupilDesk_oak.png",
+     "cell": [ 46, 48 ],
+     "pivot": [ 23, 34 ],
+     "bytes": 70656
+    },
+    "two": {
+     "sheet": "sheets/Home_pupilDesk_two.png",
+     "cell": [ 46, 48 ],
+     "pivot": [ 23, 34 ],
+     "bytes": 70656
+    }
+   },
+   "notes": "Seat and desk in one; the pupils face +n, the blackboard."
+  },
+  "blackboard": {
+   "name": "Blackboard",
+   "group": "school",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 1.5, 0.12 ],
+   "foot": [ -0.75, 0.75, -0.12, 0 ],
+   "height": 1.95,
+   "hang": [ 0.85, 1.95 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "sums",
+    "clean"
+   ],
+   "baked": {
+    "sums": {
+     "sheet": "sheets/Home_blackboard_sums.png",
+     "cell": [ 50, 54 ],
+     "pivot": [ 25, 60 ],
+     "bytes": 86400
+    }
+   },
+   "notes": "1.5 m wide, to stand between the school’s two north windows. Chalk marks, no letters."
+  },
+  "globe": {
+   "name": "Globe on a stand",
+   "group": "school",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.4, 0.4 ],
+   "foot": [ -0.2, 0.2, -0.2, 0.2 ],
+   "height": 1.05,
+   "sortsAt": "n -0.2 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "blue"
+   ],
+   "baked": {
+    "blue": {
+     "sheet": "sheets/Home_globe_blue.png",
+     "cell": [ 14, 33 ],
+     "pivot": [ 7, 29 ],
+     "bytes": 14784
+    }
+   }
+  },
+  "wallMap": {
+   "name": "Map, no names on it",
+   "group": "school",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 1.1, 0.12 ],
+   "foot": [ -0.55, 0.55, -0.12, 0 ],
+   "height": 1.85,
+   "hang": [ 1, 1.85 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "island"
+   ],
+   "baked": {
+    "island": {
+     "sheet": "sheets/Home_wallMap_island.png",
+     "cell": [ 38, 55 ],
+     "pivot": [ 19, 53 ],
+     "bytes": 66880
+    }
+   }
+  },
+  "mapRack": {
+   "name": "Rack of rolled maps",
+   "group": "school",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.56, 0.36 ],
+   "foot": [ -0.28, 0.28, -0.18, 0.18 ],
+   "height": 1.1,
+   "sortsAt": "n -0.18 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "oak"
+   ],
+   "baked": {
+    "oak": {
+     "sheet": "sheets/Home_mapRack_oak.png",
+     "cell": [ 22, 38 ],
+     "pivot": [ 11, 31 ],
+     "bytes": 26752
+    }
+   }
+  },
+  "bookPress": {
+   "name": "Book press",
+   "group": "school",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 1, 0.4 ],
+   "foot": [ -0.5, 0.5, -0.2, 0.2 ],
+   "height": 1.6,
+   "sortsAt": "n -0.2 (its near edge)",
+   "backsOnto": "back",
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "green"
+   ],
+   "baked": {
+    "green": {
+     "sheet": "sheets/Home_bookPress_green.png",
+     "cell": [ 36, 62 ],
+     "pivot": [ 18, 51 ],
+     "bytes": 71424
+    }
+   }
+  },
+  "hallChair": {
+   "name": "Hall chair",
+   "group": "hall",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.44, 0.44 ],
+   "foot": [ -0.22, 0.22, -0.22, 0.22 ],
+   "height": 0.86,
+   "sortsAt": "n -0.22 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "seat": [
+     [ 0, 0, 0.45 ]
+    ]
+   },
+   "lamp": null,
+   "colourways": [
+    "green"
+   ],
+   "baked": {
+    "green": {
+     "sheet": "sheets/Home_hallChair_green.png",
+     "cell": [ 22, 35 ],
+     "pivot": [ 11, 28 ],
+     "bytes": 24640
+    }
+   }
+  },
+  "chairStack": {
+   "name": "Folded chairs in a stack",
+   "group": "hall",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.48, 0.84 ],
+   "foot": [ -0.24, 0.24, -0.42, 0.42 ],
+   "height": 1,
+   "sortsAt": "n -0.42 (its near edge)",
+   "backsOnto": "back",
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "green"
+   ],
+   "baked": {
+    "green": {
+     "sheet": "sheets/Home_chairStack_green.png",
+     "cell": [ 30, 43 ],
+     "pivot": [ 15, 33 ],
+     "bytes": 41280
+    }
+   }
+  },
+  "trestle": {
+   "name": "Trestle table",
+   "group": "hall",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 2.2, 0.76 ],
+   "foot": [ -1.1, 1.1, -0.38, 0.38 ],
+   "height": 0.76,
+   "sortsAt": "n -0.38 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "top": [ 0, 0, 0.76 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "bare",
+    "supper"
+   ],
+   "baked": {
+    "bare": {
+     "sheet": "sheets/Home_trestle_bare.png",
+     "cell": [ 72, 61 ],
+     "pivot": [ 36, 42 ],
+     "bytes": 140544
+    },
+    "supper": {
+     "sheet": "sheets/Home_trestle_supper.png",
+     "cell": [ 74, 62 ],
+     "pivot": [ 37, 43 ],
+     "bytes": 146816
+    }
+   }
+  },
+  "trestleFolded": {
+   "name": "Trestle tops, stacked",
+   "group": "hall",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 2.2, 0.4 ],
+   "foot": [ -1.1, 1.1, -0.2, 0.2 ],
+   "height": 0.8,
+   "sortsAt": "n -0.2 (its near edge)",
+   "backsOnto": "back",
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "pine"
+   ],
+   "baked": {
+    "pine": {
+     "sheet": "sheets/Home_trestleFolded_pine.png",
+     "cell": [ 72, 67 ],
+     "pivot": [ 36, 43 ],
+     "bytes": 154368
+    }
+   }
+  },
+  "lectern": {
+   "name": "Lectern",
+   "group": "hall",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.56, 0.44 ],
+   "foot": [ -0.28, 0.28, -0.22, 0.22 ],
+   "height": 1.2,
+   "sortsAt": "n -0.22 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "stand": [ 0, 0.5, 0 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "oak"
+   ],
+   "baked": {
+    "oak": {
+     "sheet": "sheets/Home_lectern_oak.png",
+     "cell": [ 24, 45 ],
+     "pivot": [ 12, 37 ],
+     "bytes": 34560
+    }
+   }
+  },
+  "urn": {
+   "name": "Tea urn",
+   "group": "hall",
+   "mount": "table",
+   "walk": "behind",
+   "footprint": [ 0.34, 0.34 ],
+   "foot": [ -0.17, 0.17, -0.17, 0.17 ],
+   "height": 0.56,
+   "sortsAt": "just after what it stands on",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "steel"
+   ],
+   "baked": {
+    "steel": {
+     "sheet": "sheets/Home_urn_steel.png",
+     "cell": [ 16, 18 ],
+     "pivot": [ 8, 15 ],
+     "bytes": 9216
+    }
+   }
+  },
+  "cupTray": {
+   "name": "Tray of cups",
+   "group": "hall",
+   "mount": "table",
+   "walk": "behind",
+   "footprint": [ 0.52, 0.34 ],
+   "foot": [ -0.26, 0.26, -0.17, 0.17 ],
+   "height": 0.14,
+   "sortsAt": "just after what it stands on",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "white"
+   ],
+   "baked": {
+    "white": {
+     "sheet": "sheets/Home_cupTray_white.png",
+     "cell": [ 22, 16 ],
+     "pivot": [ 11, 9 ],
+     "bytes": 11264
+    }
+   }
+  },
+  "bunting": {
+   "name": "Bunting",
+   "group": "hall",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 2.2, 0.12 ],
+   "foot": [ -1.1, 1.1, -0.12, 0 ],
+   "height": 2.35,
+   "hang": [ 1.95, 2.35 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "flags"
+   ],
+   "baked": {
+    "flags": {
+     "sheet": "sheets/Home_bunting_flags.png",
+     "cell": [ 72, 48 ],
+     "pivot": [ 36, 80 ],
+     "bytes": 110592
+    }
+   }
+  },
+  "noticeBoard": {
+   "name": "Notice board",
+   "group": "hall",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 1, 0.12 ],
+   "foot": [ -0.5, 0.5, -0.12, 0 ],
+   "height": 1.75,
+   "hang": [ 1.1, 1.75 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "cork"
+   ],
+   "baked": {
+    "cork": {
+     "sheet": "sheets/Home_noticeBoard_cork.png",
+     "cell": [ 34, 39 ],
+     "pivot": [ 17, 55 ],
+     "bytes": 42432
+    }
+   }
+  },
+  "hatCounter": {
+   "name": "Serving counter",
+   "group": "hall",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 2, 0.6 ],
+   "foot": [ -1, 1, -0.3, 0.3 ],
+   "height": 0.95,
+   "sortsAt": "n -0.3 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "stand": [ 0, 0.65, 0 ],
+    "top": [ 0, 0, 0.95 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "green"
+   ],
+   "baked": {
+    "green": {
+     "sheet": "sheets/Home_hatCounter_green.png",
+     "cell": [ 66, 66 ],
+     "pivot": [ 33, 45 ],
+     "bytes": 139392
+    }
+   }
+  },
+  "stackStove": {
+   "name": "Big hall stove",
+   "group": "hall",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.84, 0.72 ],
+   "foot": [ -0.42, 0.42, -0.36, 0.36 ],
+   "height": 1.2,
+   "sortsAt": "n -0.36 (its near edge)",
+   "backsOnto": null,
+   "use": {
+    "fire": [ 0, -0.36, 0.5 ]
+   },
+   "lamp": null,
+   "colourways": [
+    "iron"
+   ],
+   "baked": {
+    "iron": {
+     "sheet": "sheets/Home_stackStove_iron.png",
+     "cell": [ 30, 92 ],
+     "pivot": [ 15, 82 ],
+     "bytes": 88320
+    }
+   }
+  },
+  "festiveTree": {
+   "name": "Tree in a bucket",
+   "group": "festive",
+   "mount": "ground",
+   "walk": "solid",
+   "footprint": [ 0.84, 0.84 ],
+   "foot": [ -0.42, 0.42, -0.42, 0.42 ],
+   "height": 1.85,
+   "sortsAt": "n -0.42 (its near edge)",
+   "backsOnto": null,
+   "use": {},
+   "lamp": [ 0, 0, 1.1 ],
+   "colourways": [
+    "dressed"
+   ],
+   "baked": {
+    "dressed": {
+     "sheet": "sheets/Home_festiveTree_dressed.png",
+     "cell": [ 28, 52 ],
+     "pivot": [ 14, 48 ],
+     "bytes": 46592
+    }
+   }
+  },
+  "garlandWall": {
+   "name": "Garland",
+   "group": "festive",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 1.4, 0.12 ],
+   "foot": [ -0.7, 0.7, -0.12, 0 ],
+   "height": 2.3,
+   "hang": [ 1.95, 2.3 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "fir"
+   ],
+   "baked": {
+    "fir": {
+     "sheet": "sheets/Home_garlandWall_fir.png",
+     "cell": [ 48, 34 ],
+     "pivot": [ 24, 71 ],
+     "bytes": 52224
+    }
+   }
+  },
+  "garlandRail": {
+   "name": "Garland for a stair rail",
+   "group": "festive",
+   "mount": "table",
+   "walk": "behind",
+   "footprint": [ 0.12, 2 ],
+   "foot": [ -0.06, 0.06, -1, 1 ],
+   "height": 0.2,
+   "sortsAt": "just after what it stands on",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "fir"
+   ],
+   "baked": {
+    "fir": {
+     "sheet": "sheets/Home_garlandRail_fir.png",
+     "cell": [ 68, 50 ],
+     "pivot": [ 34, 25 ],
+     "bytes": 108800
+    }
+   },
+   "notes": "Lies along a stair rail or a landing rail, 2.0 m; stand it at the rail’s height."
+  },
+  "stockings": {
+   "name": "Stockings",
+   "group": "festive",
+   "mount": "wall",
+   "walk": "behind",
+   "footprint": [ 0.9, 0.12 ],
+   "foot": [ -0.45, 0.45, -0.12, 0 ],
+   "height": 1.6,
+   "hang": [ 1, 1.6 ],
+   "sortsAt": "with the wall, before everything that stands",
+   "backsOnto": null,
+   "use": {},
+   "lamp": null,
+   "colourways": [
+    "four",
+    "one"
+   ],
+   "baked": {
+    "four": {
+     "sheet": "sheets/Home_stockings_four.png",
+     "cell": [ 32, 28 ],
+     "pivot": [ 16, 49 ],
+     "bytes": 28672
+    },
+    "one": {
+     "sheet": "sheets/Home_stockings_one.png",
+     "cell": [ 10, 17 ],
+     "pivot": [ 5, 43 ],
+     "bytes": 5440
+    }
+   }
+  },
+  "windowCandle": {
+   "name": "Candle for a sill",
+   "group": "festive",
+   "mount": "table",
+   "walk": "behind",
+   "footprint": [ 0.16, 0.12 ],
+   "foot": [ -0.08, 0.08, -0.06, 0.06 ],
+   "height": 0.3,
+   "sortsAt": "just after what it stands on",
+   "backsOnto": null,
+   "use": {},
+   "lamp": [ 0, 0, 0.26 ],
+   "colourways": [
+    "out",
+    "lit"
+   ],
+   "baked": {
+    "lit": {
+     "sheet": "sheets/Home_windowCandle_lit.png",
+     "cell": [ 6, 12 ],
+     "pivot": [ 3, 9 ],
+     "bytes": 2304
+    }
+   }
+  }
+ },
+ "bytes": 13539968
+}

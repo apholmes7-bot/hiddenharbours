@@ -7,7 +7,7 @@ the village plan is in. Marks out of five: how much the room alone tells you abo
 |---|---|---|---|---|---|---:|
 | white gable | Paul and Monique Landry, Lucie, Sam | 6.84 x 8.47 | south, middle | yes, two floors | kitchen behind, stair up the middle, red sofa; upstairs a bed corner and a rug | 0 |
 | cream saltbox | Angus and Theresa Gillis | 6.84 x 8.47 | south, middle | yes, two floors | the white gable's, line for line | 0 |
-| harbour gable | Dougie MacNeil, René Chiasson | 8.26 x 6.72 | south, middle | yes, two floors | **a plan of its own**: a stair along the back wall, kitchen to the west, a shelf of books | 1 |
+| harbour gable | Dougie MacNeil, René Chiasson | 8.26 x 6.72 | south, middle | yes, two floors | the same plan again, seen from its side because the door is on the long wall, so it looks different at first | 1 |
 | red saltbox | Rose | 6.96 x 8.68 | south, middle | yes, one floor | the same plan in green paper; bed, table, two chairs, dresser, chest | 0 |
 | sage cottage | Junior | 6.6 x 8.05 | south, middle | yes, one floor | the same plan; bed, table, two chairs, dresser, chest | 1 |
 | white farmhouse | Raymond and Gisèle Poirier, Danielle, Marc | 7.68 x 9.94 | south, middle | yes, one floor | the same plan; a table with four chairs | 1 |
@@ -28,7 +28,8 @@ the village plan is in. Marks out of five: how much the room alone tells you abo
 
 ## Where the brief was wrong, or did not go far enough
 
-1. **The harbour gable is not one of the twins.** Turned the way it stands, its plan is its own. The other seven are one drawing.
+1. **All eight houses are one plan**, Aunt Ginny's and the harbour gable's included. The harbour gable only looks different because it is seen from
+   its side: 82 % of its furniture stands in the cream saltbox's places.
 2. **The game's furniture stands on the painted furniture.** In the red saltbox, the sage cottage, the school and the farmhouse the table stands on
    the stair and the bed on the kitchen sink, because the room sheets changed under the placement tables.
 3. **A lit fire is painted into every hearth**, which breaks the rule that no light is painted in.
