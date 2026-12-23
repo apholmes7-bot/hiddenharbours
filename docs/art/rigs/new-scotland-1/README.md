@@ -57,9 +57,8 @@ Changed in the copies: paths; `town.cjs` reads this shore's recipes; `harbourHul
 ## What still reads wrong
 
 - The headland's south cliff is one straight face, 58 m long, and its corner is square.
-- The bare setts north of the waiting room are a large plain field.
+- The setts north of the waiting room are still a large, plain field, with a few trees and benches on it.
 - Dusk is dark, because the pools of lamp light are laid by the game and are not painted in.
-- The brook goes under the shore road without a culvert.
 - Some goods and vehicles repeat within one look.
 - A faint line shows in the shallows where the painted sea bed stops.
 - The hidden ledges, their buoy and the south part of the ships' turning circle lie in the water where bad weather turns people back. See the plan.
