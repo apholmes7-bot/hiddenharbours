@@ -38,7 +38,7 @@ namespace HiddenHarbours.Art
         /// <summary>The relight ramp's width: sixteen palettes of five bands at x = palette * 5 + band,
         /// then the slice's parameters at x = 80 (TL6_RAMP_PARAMS in Include/TerrainLight6.hlsl).</summary>
         public const int RelightRampWidth = 81;
-        public const int RampSets = 8;
+        public const int RampSets = 4;
         static readonly int IdGroundYear = Shader.PropertyToID("_GroundYear");
 
         // The turn lasts the final quarter of each season, including the wrap from spring to summer.
@@ -48,7 +48,7 @@ namespace HiddenHarbours.Art
             int whole = Mathf.FloorToInt(season);
             int from = (whole + 3) % 4;
             float turn = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.75f, 1f, season - whole));
-            return new Vector4(from * depth, ((from + 1) % 4) * depth, turn, 4 * depth);
+            return new Vector4(from * depth, ((from + 1) % 4) * depth, turn, 0);
         }
 
         void PushGroundYear()
@@ -395,7 +395,7 @@ namespace HiddenHarbours.Art
             if (_splatA == null || !Application.isPlaying) return;
             TextAsset encoded = Resources.Load<TextAsset>("GroundPaint/" + _splatA.name);
             if (encoded == null) return;
-            using var bytes = new System.IO.MemoryStream(encoded.bytes);
+            using var bytes = new System.IO.MemoryStream(System.Convert.FromBase64String(encoded.text));
             using var stream = new System.IO.Compression.GZipStream(bytes, System.IO.Compression.CompressionMode.Decompress);
             using var reader = new System.IO.BinaryReader(stream);
             int cells = _splatA.width * _splatA.height;

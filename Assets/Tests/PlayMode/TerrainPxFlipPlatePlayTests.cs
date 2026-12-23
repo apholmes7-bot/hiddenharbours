@@ -399,8 +399,6 @@ namespace HiddenHarbours.Tests.PlayMode
                         FindTheGround(new Vector2(x, y));
                         if (place == "saltbox" && light == "summer")
                         {
-                            var block = new MaterialPropertyBlock();
-                            _ground.GetPropertyBlock(block);
                             foreach (var tex in Resources.FindObjectsOfTypeAll<Texture2DArray>())
                                 if (tex.width == 256 && tex.depth >= 60)
                                     Debug.Log($"GroundYear array {tex.name} {tex.depth} {tex.format} {tex.mipmapCount} {UnityEngine.Profiling.Profiler.GetRuntimeMemorySizeLong(tex)}");
@@ -425,19 +423,6 @@ namespace HiddenHarbours.Tests.PlayMode
                         picture.LoadRawTextureData(Capture());
                         picture.Apply();
                         File.WriteAllBytes(Path.Combine(dir, $"{region}-{place}-{light}.png"), picture.EncodeToPNG());
-                        if (light == "night" && (place == "field" || place == "garden" || place == "camp"))
-                        {
-                            var year = look.GetVector("_GroundYear");
-                            look.SetVector("_GroundYear", new Vector4(year.x, year.y, year.z, 0));
-                            _ground.SetPropertyBlock(look);
-                            picture.LoadRawTextureData(Capture());
-                            picture.Apply();
-                            string controls = Path.Combine(dir, "controls");
-                            Directory.CreateDirectory(controls);
-                            File.WriteAllBytes(Path.Combine(controls, $"{region}-{place}.png"), picture.EncodeToPNG());
-                            look.SetVector("_GroundYear", year);
-                            _ground.SetPropertyBlock(look);
-                        }
                         Object.DestroyImmediate(picture);
                     }
                 }

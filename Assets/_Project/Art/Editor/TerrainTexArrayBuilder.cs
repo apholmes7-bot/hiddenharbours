@@ -163,10 +163,7 @@ namespace HiddenHarbours.Art.Editor
         [Serializable] sealed class Year
         {
             public Palette[] rows;
-            public Night nightOption;
         }
-
-        [Serializable] sealed class Night { public Palette[] rows; }
 
         // Summer first so TL6Params, the legacy preview and all non-seasonal tiles keep their addresses.
         static Color[] SeasonRows(string path, RelightTile[] tiles, Color[] summer)
@@ -175,12 +172,10 @@ namespace HiddenHarbours.Art.Editor
             int stride = summer.Length;
             var pixels = new Color[stride * TerrainSplatSurface.RampSets];
             for (int i = 0; i < 4; ++i) Array.Copy(summer, 0, pixels, i * stride, stride);
-            Apply(year.rows, 0);
-            Array.Copy(pixels, 0, pixels, 4 * stride, 4 * stride);
-            Apply(year.nightOption.rows, 4);
+            Apply(year.rows);
             return pixels;
 
-            void Apply(Palette[] rows, int first)
+            void Apply(Palette[] rows)
             {
                 var seen = new HashSet<int>();
                 foreach (var row in rows)
@@ -190,7 +185,7 @@ namespace HiddenHarbours.Art.Editor
                     int index = slice * TerrainSplatSurface.RelightRampWidth + col;
                     if (slice < 0 || col < 0 || col + RelightBands > tiles[slice].palettes.Length || !seen.Add(index))
                         throw Fault(path, $"unknown or duplicate palette {row.tile}/{row.palette}");
-                    int start = index + stride * first;
+                    int start = index;
                     foreach (var bands in new[] { row.summer, row.autumn, row.winter, row.spring })
                     {
                         if (bands?.Length != RelightBands) throw Fault(path, "incomplete palette " + row.tile);

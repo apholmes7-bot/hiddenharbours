@@ -151,14 +151,6 @@ float3 TL6Pal(int s, int p, int b)
     int2 next = int2(first.x, s + (int)_GroundYear.y);
     float3 day = LOAD_TEXTURE2D(_RelightRamp, first).rgb;
     if (_GroundYear.z > 0) day = lerp(day, LOAD_TEXTURE2D(_RelightRamp, next).rgb, _GroundYear.z);
-    float dusk = 1 - smoothstep(-0.2, 0.0, _SunElevation);
-    if (dusk > 0 && (s < 3 || s >= 72))
-    {
-        int2 offset = int2(0, (int)_GroundYear.w);
-        float3 night = LOAD_TEXTURE2D(_RelightRamp, first + offset).rgb;
-        if (_GroundYear.z > 0) night = lerp(night, LOAD_TEXTURE2D(_RelightRamp, next + offset).rgb, _GroundYear.z);
-        day = lerp(day, night, dusk);
-    }
     return day;
 }
 

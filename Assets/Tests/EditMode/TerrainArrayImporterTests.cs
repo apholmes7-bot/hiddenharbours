@@ -45,7 +45,7 @@ namespace HiddenHarbours.Tests.EditMode
             CollectionAssert.AreEquivalent(new[] { relight.Normal.name, "TerrainRelightLight", "TerrainRelightDetail",
                     "TerrainRelightRamp" }, Textures(TerrainArrayAssets.RelightRecipePath).Select(t => t.name).ToArray());
             Assert.AreEqual(81, relight.Ramp.width);
-            Assert.AreEqual(detail.depth * 8, relight.Ramp.height);
+            Assert.AreEqual(detail.depth * 4, relight.Ramp.height);
             Assert.AreEqual(0, relight.Ramp.anisoLevel);
         }
 
@@ -344,7 +344,7 @@ namespace HiddenHarbours.Tests.EditMode
         static string RampHash(Texture2D ramp)
         {
             using var bytes = new MemoryStream();
-            foreach (Color c in ramp.GetPixels(0, 0, ramp.width, TerrainTexArrayBuilder.Depth))
+            foreach (Color c in ramp.GetPixels())
             foreach (float channel in new[] { c.r, c.g, c.b, c.a })
             {
                 byte[] bits = BitConverter.GetBytes(channel);

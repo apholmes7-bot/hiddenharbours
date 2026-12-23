@@ -2,6 +2,7 @@
 Run from repo root with Python 3, Pillow and NumPy. The PNGs are read-only data grids.
 """
 import argparse
+import base64
 import gzip
 import json
 import re
@@ -136,7 +137,9 @@ def paint(region, verify):
              + .23*np.sin(1.7*y-1.17*x))
     edge = near + drift*.55
     eligible = ((kind == 0) | (empty & (z >= cfg["cap"]))) & (z >= cfg["shore"])
-    eligible &= (data[:,:,18] == 0) & ~roads
+    # Keep existing dirt, paths and course masks. Planned centrelines with no road
+    # pixels still need short turf, or they leave a stripe of tall grass in the verge.
+    eligible &= (data[:,:,18] == 0) & (data[:,:,20] == 0) & (data[:,:,7] == 0)
     cover = np.zeros_like(kind)
     cover[eligible] = 128
     cover[eligible & (edge > cfg["rank"]) & (drift > cfg["drift"])] = 255
@@ -182,10 +185,10 @@ def paint(region, verify):
     payload = encoded[::-1].tobytes()
     assert len(payload) == h * w
     if verify:
-        assert gzip.decompress(target.read_bytes()) == payload
+        assert gzip.decompress(base64.b64decode(target.read_bytes(), validate=True)) == payload
     else:
         OUTPUT.mkdir(exist_ok=True)
-        target.write_bytes(gzip.compress(payload, mtime=0))
+        target.write_bytes(base64.b64encode(gzip.compress(payload, mtime=0)))
 
 
 if __name__ == "__main__":

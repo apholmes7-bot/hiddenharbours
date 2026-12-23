@@ -101,7 +101,11 @@ namespace HiddenHarbours.Tests.Art.EditMode
             int uses = Count(weights, @"(?<![A-Za-z0-9_.])uv(?![A-Za-z0-9_])");
             int reads = Count(weights, @"TSA_SAMPLE_SPLAT\(\s*_Splat[A-F]\s*,\s*sampler_Splat[A-F]\s*,\s*uv\s*\)");
             Assert.AreEqual(6, reads, "the six splat reads");
-            Assert.AreEqual(reads, uses, "the weights use uv for the splat reads only");
+            Assert.AreEqual(1, Count(weights, @"int2\s+cell\s*=\s*int2\(\s*uv\s*\*\s*float2\(width,\s*height\)"),
+                "the packed cover uses the same warped grid as the six splats");
+            Assert.AreEqual(1, Count(weights, @"LOAD_TEXTURE2D\(_GroundPaint,\s*cell\)"),
+                "the cover is read by cell without filtering its packed material index");
+            Assert.AreEqual(reads + 1, uses, "only the six splats and the packed cover take warped uv");
 
             string terrainCode = Body(Code(TerrainPath), TerrainFrag);
             string floorCode = Body(Code(WaterPath), FloorHelper);
