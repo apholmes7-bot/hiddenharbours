@@ -57,6 +57,7 @@ function stand(q, season, sk) {
   if (q.kind === 'tree') { const T = globalThis.TreeRig6, s = T.seasonAt(q.key, YEAR[season], q.u == null ? .5 : q.u), fr = T.frame(q.key, { variant: q.variant | 0, size: q.size, stage: q.stage, state: s.state }); return { rgba: T.light(fr, sk, { from: s.from, to: s.to, turn: s.turn, state: s.state }), w: fr.w, h: fr.h, px: fr.pivot[0], py: fr.pivot[1], sh: T.castShadow(fr, sk) }; }
   if (q.kind === 'person') { const C = globalThis.CharacterIso12, r = C.render({ build: q.build || 'fisher', clip: 'idle', frame: 0, dir: q.dir == null ? 4 : q.dir }); return { rgba: shade(r.rgba, sk), w: C.W, h: C.H, px: 40, py: 90, sh: silhouette(r.rgba, C.W, C.H, 40, 90, sk) }; }
   if (q.kind === 'house') { const H = globalThis.HouseIso, r = H.render(q.dir | 0, q.opts), a = r.rgba || r.data || r; return { rgba: shade(a, sk), w: H.W, h: H.H, px: 496, py: 676, sh: null }; }
+  if (q.kind === 'yard') { const Y = globalThis.YardIso, r = Y.render(q.key, q.dir | 0, q.opts), a = r.rgba || r.data || r; return { rgba: shade(a, sk), w: Y.W, h: Y.H, px: Y.pivot.x, py: Y.pivot.y, sh: silhouette(a, Y.W, Y.H, Y.pivot.x, Y.pivot.y, sk) }; }
   throw new Error('scene10: ' + q.kind);
 }
 /* older sprites carry their own light: give them the hour's grade only, so they sit in the picture */

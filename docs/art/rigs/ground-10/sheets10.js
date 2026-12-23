@@ -25,6 +25,12 @@ const village = (rows) => () => { S.props(); const V = require('./lib/village10.
 SHEETS['village-summer-autumn'] = village([['summer', 'noon'], ['autumn', 'noon']]);
 SHEETS['village-spring-winter'] = village([['spring', 'noon'], ['winter', 'noon']]);
 SHEETS['village-sunset-night'] = village([['summer', 'sunset'], ['summer', 'night']]);
+/* the village paths: seven pavings side by side, one village scene, and how a path arrives, at 3x */
+SHEETS['paths-kinds'] = () => { const X = require('./lib/paths10.js'), rows = [['summer', 'noon'], ['summer', 'sunset'], ['autumn', 'noon']], sh = new png.Sheet(X.W, (X.STRIP_H + 24) * rows.length); rows.forEach(([q, hr], r) => { const y = r * (X.STRIP_H + 24); X.STRIPS.forEach(([, n], k) => { const s = n.split(' ').pop(); sh.text(s, Math.round(X.W / 7 * (k + .5) - s.length * 6), y + 5); }); sh.put(X.strips({ season: q, hour: hr }), X.W, X.STRIP_H, 0, y + 24); }); return sh; };
+const paths = (rows) => () => { const X = require('./lib/paths10.js'), sh = new png.Sheet(X.W * 2 + 6, (X.H + 24) * rows.length); rows.forEach(([q, hr], r) => { const y = r * (X.H + 24); sh.text(`today: one strip of earth, ${q}, ${hr}`, 4, y + 5).put(X.scene({ set: 9, season: q, hour: hr }), X.W, X.H, 0, y + 24); sh.text(`new, ${q}, ${hr}`, X.W + 10, y + 5).put(X.scene({ season: q, hour: hr }), X.W, X.H, X.W + 6, y + 24); }); return sh; };
+SHEETS['paths-village'] = paths([['summer', 'noon'], ['autumn', 'sunset']]);
+SHEETS['paths-arrive'] = () => { const X = require('./lib/paths10.js'), a = X.scene({ hour: 'noon', bare: 1 }), w = 176, h = 112, z = 3, sh = new png.Sheet((w * z + 6) * 2 - 6, (h * z + 24) * 2);
+  [['at a doorstep', 476, 262], ['at a gate, and into the street', 476, 330], ['cobble runs out into earth', 200, 366], ['where people cut the corner', 140, 284]].forEach(([n, x0, y0], k) => { const c = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let q = 0; q < 4; q++) c[(y * w + x) * 4 + q] = a[((y + y0) * X.W + x + x0) * 4 + q]; const X0 = (k & 1) * (w * z + 6), Y0 = (k >> 1) * (h * z + 24); sh.text(n + ', 3x', X0 + 4, Y0 + 5).put(c, w, h, X0, Y0 + 24, { z }); }); return sh; };
 
 if (!isMainThread && workerData && workerData.sheet) { const { sheet, dir } = workerData; SHEETS[sheet]().save(path.join(dir, sheet + '.png')); }
 else if (require.main === module) {
