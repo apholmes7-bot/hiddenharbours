@@ -374,6 +374,10 @@
 
   // ---- the house, the gear ----
   const HW = 1.10, HY0 = 0.95, HY1 = 2.75, HT = 2.90, WS0 = 1.90, WS_RAKE = 0.28, ROOF_T = 0.08, LIN = 0.05;
+  const W_SIDE = [[1.15,1.72],[1.84,2.40]], W_FRONT = [[-0.98,-0.38],[-0.30,0.30],[0.38,0.98]];
+  // The fixed pane belongs above the hose reel, clear of the port door and its moving glass.
+  const W_AFT = { x0:0.14, x1:0.90, z0:2.18, z1:2.78 };
+  const aftPane = y => { const {x0,x1,z0,z1}=W_AFT; return [[x0,y,z0],[x1,y,z0],[x1,y,z1],[x0,y,z1]]; };
   const ROOF = { x: HW+0.12, y0: HY0-0.26, y1: HY1-WS_RAKE+0.36 };
   const DOOR = { x0: -0.92, x1: -0.22, z0: DECK, z1: DECK+1.98, t: 0.04, maxDeg: 170 };
   const frontY = (z) => z<=WS0 ? HY1 : HY1-WS_RAKE*(z-WS0)/(HT-WS0);   // the house front: plumb to the screen's foot, raked aft above it
@@ -525,13 +529,13 @@
     for(const side of [-1,1]){ const x=side*HW;
       face([[x,HY0,DECK],[x,HY1,DECK],[x,HY1,WS0],[x,HY1-WS_RAKE,HT],[x,HY0,HT]],'house',0,0,[side,0,0]);
       SEC='glass';
-      for(const [ya,yb] of [[1.15,1.72],[1.84,2.40]]) face([[x+side*0.006,ya,1.95],[x+side*0.006,yb,1.95],[x+side*0.006,yb,2.60],[x+side*0.006,ya,2.60]],'glass',0.6,0.02,[side,0,0]);
+      for(const [ya,yb] of W_SIDE) face([[x+side*0.006,ya,1.95],[x+side*0.006,yb,1.95],[x+side*0.006,yb,2.60],[x+side*0.006,ya,2.60]],'glass',0.6,0.02,[side,0,0]);
       SEC='house'; }
     face([[-HW,HY1,DECK],[HW,HY1,DECK],[HW,HY1,WS0],[-HW,HY1,WS0]],'house',0,0,[0,1,0]);
     face([[-HW,HY1,WS0],[HW,HY1,WS0],[HW,HY1-WS_RAKE,HT],[-HW,HY1-WS_RAKE,HT]],'house',0,0,[0,1,0.3]);
     SEC='glass';
     { const P=(x,t)=>[x,HY1-WS_RAKE*t+0.006,WS0+(HT-WS0)*t+0.002];
-      for(const [xa,xb] of [[-0.98,-0.38],[-0.30,0.30],[0.38,0.98]]) face([P(xa,0.10),P(xb,0.10),P(xb,0.86),P(xa,0.86)],'glass',0.6,0.02,[0,1,0.3]); }
+      for(const [xa,xb] of W_FRONT) face([P(xa,0.10),P(xb,0.10),P(xb,0.86),P(xa,0.86)],'glass',0.6,0.02,[0,1,0.3]); }
     SEC='house';
     { const y=HY0, n=[0,-1,0];
       face([[-HW,y,DECK],[DOOR.x0,y,DECK],[DOOR.x0,y,HT],[-HW,y,HT]],'house',0,0,n);            // port of the door
@@ -539,7 +543,7 @@
       face([[DOOR.x0,y,DOOR.z1],[DOOR.x1,y,DOOR.z1],[DOOR.x1,y,HT],[DOOR.x0,y,HT]],'house',0,0,n);   // the header
       face([[DOOR.x0,y+0.30,DOOR.z0],[DOOR.x1,y+0.30,DOOR.z0],[DOOR.x1,y+0.30,DOOR.z1],[DOOR.x0,y+0.30,DOOR.z1]],'dark',-2,0,[0,-1,0]);   // the dark of the room, seen through the open doorway
       SEC='glass';
-      face([[-0.90,y-0.006,1.95],[-0.14,y-0.006,1.95],[-0.14,y-0.006,2.55],[-0.90,y-0.006,2.55]],'glass',0.6,0.02,n); }
+      face(aftPane(y-0.006),'glass',0.6,0.02,n); }
     // on the house: a life ring a side, the sidelights' boxes, the washdown hose on its reel
     SEC='house_fit';
     for(const side of [-1,1]){
@@ -683,16 +687,16 @@
     SEC='room_lining';
     for(const side of [-1,1]){ const x=side*xi, n=[-side,0,0];
       face([[x,y0,zf],[x,fy(DECK),zf],[x,fy(WS0),WS0],[x,fy(zc),zc],[x,y0,zc]],'lining',-0.3,0,n);
-      for(const [ya,yb] of [[1.15,1.72],[1.84,2.40]]) face([[x-side*0.004,ya,1.95],[x-side*0.004,yb,1.95],[x-side*0.004,yb,2.60],[x-side*0.004,ya,2.60]],'glass',2.2,0.01,n); }
+      for(const [ya,yb] of W_SIDE) face([[x-side*0.004,ya,1.95],[x-side*0.004,yb,1.95],[x-side*0.004,yb,2.60],[x-side*0.004,ya,2.60]],'glass',2.2,0.01,n); }
     face([[-xi,fy(DECK),zf],[xi,fy(DECK),zf],[xi,fy(WS0),WS0],[-xi,fy(WS0),WS0]],'lining',-0.3,0,[0,-1,0]);
     face([[-xi,fy(WS0),WS0],[xi,fy(WS0),WS0],[xi,fy(zc),zc],[-xi,fy(zc),zc]],'lining',-0.3,0,[0,-1,-0.3]);
     { const P=(x,t)=>[x,fy(WS0+(zc-WS0)*t)-0.004,WS0+(zc-WS0)*t];
-      for(const [xa,xb] of [[-0.98,-0.38],[-0.30,0.30],[0.38,0.98]]) face([P(xa,0.10),P(xb,0.10),P(xb,0.86),P(xa,0.86)],'glass',2.2,0.01,[0,-1,-0.3]); }
+      for(const [xa,xb] of W_FRONT) face([P(xa,0.10),P(xb,0.10),P(xb,0.86),P(xa,0.86)],'glass',2.2,0.01,[0,-1,-0.3]); }
     { const n=[0,1,0];
       face([[-xi,y0,zf],[DOOR.x0,y0,zf],[DOOR.x0,y0,zc],[-xi,y0,zc]],'lining',-0.3,0,n);
       face([[DOOR.x1,y0,zf],[xi,y0,zf],[xi,y0,zc],[DOOR.x1,y0,zc]],'lining',-0.3,0,n);
       face([[DOOR.x0,y0,DOOR.z1],[DOOR.x1,y0,DOOR.z1],[DOOR.x1,y0,zc],[DOOR.x0,y0,zc]],'lining',-0.3,0,n);
-      face([[-0.90,y0+0.004,1.95],[-0.14,y0+0.004,1.95],[-0.14,y0+0.004,2.55],[-0.90,y0+0.004,2.55]],'glass',2.2,0.01,n);
+      face(aftPane(y0+0.004),'glass',2.2,0.01,n);
       SEC='room_fit';
       face([[-0.92,y0+0.03,DECK+0.75],[-0.52,y0+0.03,DECK+0.75],[-0.52,y0+0.03,DECK+1.12],[-0.92,y0+0.03,DECK+1.12]],'gear',0.5,0.02,n); }   // oilskins on their hook
     // the helm console across the starboard forward corner, its screen, the wheel on its aft face
@@ -1123,11 +1127,17 @@
   function navMounts(dir, opts){ return { port:_at(NAV.port,dir,opts), star:_at(NAV.star,dir,opts), stern:_at(NAV.stern,dir,opts), mast:_at(NAV.mast,dir,opts) }; }
   function helmSeat(dir, opts){ return _at(HELM_SEAT,dir,opts); }
 
+  const HOUSE = {
+    soleZ:DECK, door:DOOR, hx:HW, yAft:HY0, yFwd:HY1, roofZ:ROOF_Z, eaveZ:HT,
+    front:{ yBot:HY1, yTop:frontY(HT), zBot:WS0,
+            glass:{ z0:WS0+0.10*(HT-WS0), z1:WS0+0.86*(HT-WS0), panes:W_FRONT } },
+    sideGlass:{ z0:1.95, z1:2.60, runs:W_SIDE }, aftGlass:W_AFT
+  };
   const HULL_OBJ = { id: HULL_ID, label: LABEL, kind: 'cabin', faceList, partFaces, interiorFaces, doorFaces, geometry, matsFor, walk, fitCheck, render, renderCut, bounds,
     GAIN, BIAS, LN, BAYER, PX, W, H, pivot: { x: cx, y: cy }, defaultElev: DEFAULT_ELEV, KEYLINE_DEFAULT, KEY,
     cell: { W, H, pivot: { x: cx, y: cy }, PX, defaultElev: DEFAULT_ELEV },
     schemeIds: SCHEMES.map((p) => p.id), defaultScheme: DEFAULT_SCHEME, DWL, cockpitZ: COCKPIT_Z, loa: LOA,
-    DIRS: 8, order: ORDER.slice(), ROCK, rock: rockMotion, navMounts, NAV, helmSeat, HELM: HELM_SEAT, WHEEL_GEO, WHEEL_HUB, station,
+    DIRS: 8, order: ORDER.slice(), ROCK, rock: rockMotion, navMounts, NAV, HOUSE, helmSeat, HELM: HELM_SEAT, WHEEL_GEO, WHEEL_HUB, station,
     PAINTS: SCHEMES, SCHEMES, LV, RO, GHOST_ROLES,
     WEAR: wearModel(hullMatsOf(DEFAULT_SCHEME), musselWearSpec(DEFAULT_SCHEME)), wearFaces: () => WF.map((f) => tagged(f)),
     wearMats: (id, wear) => wearMatsFor(id, wear || {}) };
