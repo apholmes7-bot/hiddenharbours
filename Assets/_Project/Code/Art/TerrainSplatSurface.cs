@@ -384,10 +384,38 @@ namespace HiddenHarbours.Art
             _barSpineFloor = spineFloor;
         }
 
+        // A single byte per cell instead of another six RGBA maps. Only the surface draws
+        // this layer. ShoreLineDerivation, the sea and gameplay retain the original maps.
+        [System.Serializable] sealed class PaintRoads { public string folder; public int chunks; }
+        Texture2D _groundPaint;
+        static readonly int IdGroundPaint = Shader.PropertyToID("_GroundPaint");
+
+        void LoadGroundPaint()
+        {
+            if (_splatA == null || !Application.isPlaying) return;
+            TextAsset encoded = Resources.Load<TextAsset>("GroundPaint/" + _splatA.name);
+            if (encoded == null) return;
+            using var bytes = new System.IO.MemoryStream(encoded.bytes);
+            using var stream = new System.IO.Compression.GZipStream(bytes, System.IO.Compression.CompressionMode.Decompress);
+            using var reader = new System.IO.BinaryReader(stream);
+            int cells = _splatA.width * _splatA.height;
+            byte[] pixels = reader.ReadBytes(cells);
+            if (pixels.Length != cells || stream.ReadByte() != -1)
+                throw new System.IO.InvalidDataException("Ground paint size does not match " + _splatA.name);
+            _groundPaint = new Texture2D(_splatA.width, _splatA.height, TextureFormat.R8, false, true)
+            {
+                name = encoded.name + " cover", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp,
+                hideFlags = HideFlags.HideAndDontSave
+            };
+            _groundPaint.LoadRawTextureData(pixels);
+            _groundPaint.Apply(false, true);
+        }
+
         private void OnEnable()
         {
             _mpb ??= new MaterialPropertyBlock();
             EnsureBuilt();
+            LoadGroundPaint();
             _shoreLines?.Dispose();
             _shoreLines = null;
             PushAll();
@@ -397,6 +425,22 @@ namespace HiddenHarbours.Art
 
         private void Start()
         {
+            // Attach only the small village bake. Existing authored road floors take precedence.
+            if (_groundPaint != null && GetComponent<RoadFloorStreamer>() == null)
+            {
+                var plan = Resources.Load<TextAsset>("GroundPaint/" + _splatA.name + "Roads");
+                if (plan != null)
+                {
+                    var roads = JsonUtility.FromJson<PaintRoads>(plan.text);
+                    var host = new GameObject("Village road floor") { hideFlags = HideFlags.DontSave };
+                    host.SetActive(false);
+                    host.transform.SetParent(transform, false);
+                    host.AddComponent<RoadFloorStreamer>().Configure(this, roads.folder, roads.chunks,
+                        RoadFloorStreamer.DefaultUploadsPerFrame, RoadFloorStreamer.DefaultDecodesInFlight,
+                        RoadFloorStreamer.DefaultRingChunks, null);
+                    host.SetActive(true);
+                }
+            }
             // seat ruling s12, 11-07: all wall meshes must exist before the load-only footprint
             // qualifies the cliff coast. Start follows every scene component's OnEnable.
             if (_shoreLines == null)
@@ -416,6 +460,8 @@ namespace HiddenHarbours.Art
             _shoreLines = null;
             ShoreBrowLipSurface.Destroy(_shoreBrowLip);
             _shoreBrowLip = null;
+            if (_groundPaint != null) Destroy(_groundPaint);
+            _groundPaint = null;
             s_Live.Remove(this);
             LiveVersion++;
         }
@@ -525,6 +571,7 @@ namespace HiddenHarbours.Art
             }
 
             WriteLook(_mpb);
+            _mpb.SetTexture(IdGroundPaint, _groundPaint != null ? _groundPaint : ClearSplat());
             TerrainShoreLineBinding.Disable(_mpb);
             _shoreLines?.Bind(_mpb);
 

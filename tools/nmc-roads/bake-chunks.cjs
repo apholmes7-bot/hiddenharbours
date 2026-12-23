@@ -49,7 +49,9 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), zlib = req
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const KIT = path.join(ROOT, 'docs/art/rigs/road-path-kit-v4');
-const NETWORK = path.join(ROOT, 'Assets/_Project/Data/Terrain/NineMileCreekRoads/NineMileCreekRoadNetwork.json');
+// --village uses the same chunk format and grid with the ground-10 extension.
+const village = process.argv.includes('--village');
+const NETWORK = village ? path.join(ROOT, 'tools/ground-10/paving.routes') : path.join(ROOT, 'Assets/_Project/Data/Terrain/NineMileCreekRoads/NineMileCreekRoadNetwork.json');
 const LOAD = ['lib/pixelLanguage.js', 'lib/pxKit.js', 'lib/pxKit2.js', 'lib/weatherSky.js', 'lib/terrainLight4.js', 'lib/pxKit8.js', 'lib/terrainLight5.js', 'roadPathRig4.js'];
 
 // G3's ground grid (tools/nmc-walls/g3.cjs: 1520 x 1120 texels at 2 a metre, x from -380, rows from y 280)
@@ -79,6 +81,10 @@ function loadKit() {
     rigSha256[f] = crypto.createHash('sha256').update(src).digest('hex');
     vm.runInThisContext(src.toString('utf8'), { filename: file });
   }
+  if (village) {
+    const loader = require('../../docs/art/rigs/ground-10/lib/load10.js');
+    Object.assign(rigSha256, loader.kit(['groundRig10.js', 'villagePaths10.js']));
+  }
   const g = globalThis, kit = { RK: g.RoadKit4, K8: g.PxKit8, TL: g.TerrainLight5, K: g.PxKit, rigSha256 };
   if (!kit.RK || !kit.K8 || !kit.TL || !kit.K) throw new Error('the kit did not load');
   return kit;
@@ -106,7 +112,7 @@ const hex = (c) => '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
 // Q4, 10-24) follow the routes, so a route's index in the kit, and with it its seed, is the same with or without them
 // The fuel stop's lot (NMC H9, the owner's 11-14) follows them too, its routes overriding their class's group, priority,
 // strength, lift, wear, rag, camber and marks (keys no network route or flare carries, so those routes are unchanged)
-const KIT_FIELDS = ['id', 'cls', 'w', 'surf', 'bands', 'ends', 'group', 'pri', 'str', 'lift', 'wear', 'rag', 'camber', 'marks'];
+const KIT_FIELDS = ['id', 'cls', 'w', 'surf', 'bands', 'ends', 'group', 'pri', 'str', 'lift', 'wear', 'rag', 'camber', 'marks', 'fray', 'zone', 'snow', 'crown', 'ruts'];
 // the lot's groups the paint lands on: its asphalt and its flush concrete (not the raised islands or the kerbed walk)
 const FORECOURT_PAINTED = new Set(['fc_asphalt', 'fc_slab']);
 const FORECOURT_MARK0 = 57000;      // the paint's mark ids: past the kit's own (edge 1.., centre 20001.., crosswalk 50000.., stop 56000..)
@@ -269,6 +275,7 @@ function bakeWindow(kit, routes, win, opts) {
   const MATS = K.MATS, defs = Z.filter((k, i) => seen[i] && MATS[k]).map((k) => ({ key: k, step: 1, seed: (MATS[k].seed || 1) + SEED * 13, R: (x, y) => x >= 0 && y >= 0 && x < W && y < H && zone[y * W + x] === zi[k] }));
   const fl = K8.floor(W, H, defs, SEED + 5);
   RK.paint(fl.tile, net);
+  if (village) globalThis.VillagePaths10.paint(fl.tile, net, { season: 'summer' });
   if (routes.paint) paintForecourt(net, fl.tile, routes.paint, routes.map((r) => !!r.painted), { wx, wy, gx0: ax0 * SIZE, gy0: ay0 * SIZE });
   const t = fl.tile, G = TL.gbuf(t, { relief: 1.2 * K.DETAIL, wrap: false });
   RK.patchG(G, net);

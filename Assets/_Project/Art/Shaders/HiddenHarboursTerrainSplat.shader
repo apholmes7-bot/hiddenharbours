@@ -379,6 +379,8 @@ Shader "HiddenHarbours/TerrainSplat"
             #define HH_MAT_COUNT 24
             // The shared include's copy of the tables stands down (W4-4): these, pinned literal here,
             // are the ones, and ShallowsFloorShaderTests hold that copy equal to them.
+            TEXTURE2D(_GroundPaint);
+            #define TSA_GROUND_PAINT
             #define TSA_TABLES_DEFINED
 
             struct Attributes
@@ -493,7 +495,7 @@ Shader "HiddenHarbours/TerrainSplat"
                 // seat ruling s15, 11-07: physical protection on a wall's strand;
                 // the S11 procedural foot exclusion elsewhere, including fixtures without walls.
                 float protectedFoot = SL_FootGuard(uv, max(w[5], max(w[11], w[12])));
-                float2 weightWP = SL_Prepare(wp, uv, protectedFoot, w[0] + w[7] + w[18] + w[19],
+                float2 weightWP = SL_Prepare(wp, uv, protectedFoot, w[0] + w[7] + w[18] + w[19] + w[21] + w[22] + w[23],
                     max(w[2], w[3]), shoreAddresses);
                 float2 weightUV = (weightWP - _HeightWorldMin.xy) / max(_HeightWorldSize.xy, float2(1e-3, 1e-3));
                 float weightE = e;

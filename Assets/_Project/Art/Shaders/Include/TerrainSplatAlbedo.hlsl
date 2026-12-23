@@ -264,6 +264,31 @@ void TSA_GroundWeights(float2 wp, float2 wpx, float2 uv, float e,
     float4 pD = TSA_SAMPLE_SPLAT(_SplatD, sampler_SplatD, uv);
     float4 pE = TSA_SAMPLE_SPLAT(_SplatE, sampler_SplatE, uv);
     float4 pF = TSA_SAMPLE_SPLAT(_SplatF, sampler_SplatF, uv);
+    #ifdef TSA_GROUND_PAINT
+    // The packed layer uses the same warped address. Rag the cell boundaries in art
+    // texel space, never interpolate the packed material number or touch the water.
+    uint width, height;
+    _GroundPaint.GetDimensions(width, height);
+    if (width > 1u)
+    {
+        float2 jitter = float2(TSA_VNoise(wpx * 4, 53), TSA_VNoise(wpx * 4, 59)) - 0.5;
+        int2 cell = int2(uv * float2(width, height) + jitter * 0.72);
+        uint mark = (uint)round(LOAD_TEXTURE2D(_GroundPaint, cell).r * 255);
+        if (mark > 0u)
+        {
+            uint slot = mark >> 2;
+            uint rung = mark & 3u;
+            float strength = (rung == 1u ? 48.0 : rung == 2u ? 128.0 : 255.0) / 255.0;
+            pA.r = slot == 0u ? strength : 0.0;
+            pE.b = slot == 18u ? strength : 0.0;
+            pF.g = slot == 21u ? strength : 0.0;
+            pF.b = slot == 22u ? strength : 0.0;
+            pF.a = slot == 23u ? strength : 0.0;
+            if (slot == 23u) pB.a = 0;
+        }
+    }
+    #endif
+
     float p[HH_MAT_COUNT];
     p[0]  = pA.r; p[1]  = pA.g; p[2]  = pA.b; p[3]  = pA.a;
     p[4]  = pB.r; p[5]  = pB.g; p[6]  = pB.b; p[7]  = pB.a;
