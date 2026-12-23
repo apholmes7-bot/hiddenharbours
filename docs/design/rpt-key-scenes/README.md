@@ -125,7 +125,7 @@ carry words-table ids, and St Peters' tests forbid sign text in the key-scene fo
 | wharf ladder | `ladder.rpt_*` | now this kit's `faceLadder`, after `prop.wharf_ladder_nmc`: drawn for a +3.4 deck and the 0 +/- 2.2 tide |
 | lamp pole | `prop.rpt_wharf_lamp_*`, `prop.rpt_landing_lamp` | now this kit's `wharfLamp`, after the fuel stop's `lampPole` |
 | totes, fish boxes, trawl doors, net pile, net racks, net reel, pallets, scale, wood stack, bench | many | `Art/Sprites/Wharf/Decor` (kit `wharfDecor`) |
-| diesel pump | `prop.rpt_fuel_bowser` | now this kit's `dieselPump`, after `pump_sSingle_diesel` |
+| diesel pump | `prop.rpt_fuel_bowser` | now this kit's `dieselPump`, after `pump_sSingle_diesel`; moved 0.95 m toward the face, out from behind the lamp pole |
 | standpipe | `prop.rpt_water_standpipe` | `Art/Sprites/Utility` |
 | dually truck | `vehicle.rpt_landing_dually` | `vehicleIsoRig.js` (mesh rig; no sprite yet: Group B bakes it) |
 | forklift | `vehicle.rpt_landing_forklift` | the shipyard rig (rig only: Group B bakes it) |
@@ -223,7 +223,7 @@ rulings do not answer are still open.
 ## 6b. The second pass
 
 60 rows were added, each with the option `rpt.pass` = 2 and each unplaced: 18 on the wharf, 16 at the works, 5 at the landing, 7 round the wreck, 12 on the
-road in, 2 on the point. Twenty-eight first-pass rows then changed their kit and piece, not their place: the net racks, office bench, net piles, net reel, tote stacks, trawl doors, fish crates, pallets, wood stacks, the scale, the four ladders, the four lamp poles and the diesel pump, which are now drawn here. No other first-pass row changed. `clear.cjs` checks that no new piece stands in a road, a drive, a door, the forklift's lane, a ladder's
+road in, 2 on the point. Twenty-eight first-pass rows then changed their kit and piece, not their place (the diesel pump alone also moved, 0.95 m): the net racks, office bench, net piles, net reel, tote stacks, trawl doors, fish crates, pallets, wood stacks, the scale, the four ladders, the four lamp poles and the diesel pump, which are now drawn here. No other first-pass row changed. `clear.cjs` checks that no new piece stands in a road, a drive, a door, the forklift's lane, a ladder's
 head, the turning circle, the berth's edge or on the trap yard pad; `maps.cjs` draws `maps/`, one plan a scene with its list. The deck runs' tiles now take one of four
 pictures each (the kit's table, not the record).
 

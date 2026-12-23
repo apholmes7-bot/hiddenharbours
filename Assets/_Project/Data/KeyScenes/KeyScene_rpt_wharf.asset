@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_wharf
   DisplayName: the trawler wharf
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 52909 bytes, sha256 41e8ac78c3e1234299607239d3796fb65b74eceea9c5d895639862b3faf12173, scene keyscene.rpt_wharf
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 52911 bytes, sha256 0472d4ca8fbb1c083faa99e36d5179ed69abae905ea46265eb23594ca7be747d, scene keyscene.rpt_wharf
   Placed: 0
   Pieces:
   - Id: crib.rpt_head
@@ -1102,7 +1102,7 @@ MonoBehaviour:
     Kit: RptHarbour (rice-point-kit/rptGear.js)
     Piece: dieselPump
     State: 
-    At: {x: -64.254, y: -119.863}
+    At: {x: -63.318, y: -120.019}
     Z: 3.4
     StandsOn: deck
     MountHost: 
@@ -1123,7 +1123,7 @@ MonoBehaviour:
     - Key: face
       Value: 5
     - Key: rpt.uv
-      Value: '[29.5,-21]'
+      Value: '[30.4,-20.7]'
     - Key: rpt.sizeM
       Value: '[0.72,0.6,1.4]'
     - Key: rpt.note

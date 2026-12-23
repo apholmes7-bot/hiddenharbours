@@ -135,7 +135,7 @@ point: `mendRack`, `officeBench`, `netHeap`, `windReel`, `toteTower`, `oneDoor`,
 St Peters and Nine Mile Creek use them too. The scale's dial has no figures on it.
 
 **The lamp poles, ladders and fuel pump.** The nine rows that used the fuel stop's lamp pole, the wharf fender kit's ladder and the fuel storage kit's diesel
-pump now have this kit's own pictures, at the same place, size and facing. The originals are untouched. The game used those three as more than pictures, so
+pump now have this kit's own pictures, at the same place, size and facing (the pump alone moved a little). The originals are untouched. The game used those three as more than pictures, so
 the game side must connect these (nothing was changed there):
 
 - *Lamps* (`wharfLamp_1` to `_4`). The light hangs at (0, -1.4, 7.52), the same as the old pole's, high-pressure sodium, reach 9 m, and it is in each sidecar.
@@ -144,7 +144,8 @@ the game side must connect these (nothing was changed there):
   ladder has a set-piece Def (`prop.wharf_ladder_nmc`) and a height picture (`SetPiece_wharfLadderNmc_height.png`) for the waterline: these have neither, and need
   a height picture made if the tide is to wet them the same way. `_4` hangs on the far side of the deck, so only its head is drawn; the old picture
   showed the whole ladder lying over the planks.
-- *Pump* (`dieselPump`). Drawn already turned southeast. It has no fuel container Def: `fuelstore.diesel_pump_ssingle` still names the old picture, so fuelling
+- *Pump* (`dieselPump`). Moved 0.95 m toward the wharf's face, from (29.5, -21) to (30.4, -20.7) on the wharf's own grid, so the lamp pole no longer hides it.
+  Drawn already turned southeast. It has no fuel container Def: `fuelstore.diesel_pump_ssingle` still names the old picture, so fuelling
   needs that Def or a new one pointed at this. The hose starts at the `hose` anchor in the sidecar, (-0.304, -0.304, 1.37); it is not in the picture.
 
 **The sand drift** (`wreckDrift`) is one picture 35 m long. It blocks nothing and sorts in front of the wreck: it covers the edge where her bottom meets the
@@ -196,7 +197,6 @@ Four bytes a pixel, night pictures counted: 9.64 MB before, 12.62 MB after. Whar
 ## 8. Still a stand-in
 
 - The ground, water, cast shadows and lamp pools in the review scenes are made up for the sheets. The painted ground, coast and plants are other sessions'.
-- The lamp by the face, `prop.rpt_wharf_lamp_3`, stands in front of the fuel pump from this camera and hides part of it. Both are where the plan has them.
 - The forklift and the truck have no picture; their places and lanes are kept clear.
 - Snow lies on the buildings only. The deck and gear in the snow sheet wear it for the picture.
 - The finish library `lib/rptFinish.js` is this kit's own, because the shared `cmb-finish` did not exist when it was drawn. Same kinds, so it can be swapped.
