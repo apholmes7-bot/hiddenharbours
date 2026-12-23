@@ -425,8 +425,10 @@
 
     // ================= THE WORKING DECK: stern to the wheelhouse's front ==================================
     TAG('main_deck','floor',{ blk:'fit' });
-    { const N=14, y0=YS+TH, y1=FYb;
-      for(let i=0;i<N;i++){ const ya=lerp(y0,y1,i/N), yb=lerp(y0,y1,(i+1)/N), xa=dwY(ya)+0.04, xb=dwY(yb)+0.04;
+    // Take the plate to the inner skin, just under the liner. The walk's
+    // narrower clearance leaves a slit of red hull along the crate aisle.
+    { const N=14, y0=YS+TH, y1=FYb, edge=y=>halfAt(y,DECK,true)+0.02;
+      for(let i=0;i<N;i++){ const ya=lerp(y0,y1,i/N), yb=lerp(y0,y1,(i+1)/N), xa=edge(ya), xb=edge(yb);
         for(const [fa,fb,b] of [[-1,-0.38,0.15],[-0.38,0.38,-0.15],[0.38,1,0.15]])
           fo([[fa*xa,ya,DECK],[fb*xa,ya,DECK],[fb*xb,yb,DECK],[fa*xb,yb,DECK]],'deck',b,0,[0,0,1]); } }
     // the washboards: the side decks at the sheer, from the wheelhouse's after end forward to the foredeck

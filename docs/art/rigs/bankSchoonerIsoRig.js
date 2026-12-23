@@ -597,7 +597,9 @@
       B.face([[-w, st.y + TH, DECK], [w, st.y + TH, DECK], [st.ws - TH, st.y + TH, st.kz + st.dep], [-(st.ws - TH), st.y + TH, st.kz + st.dep]], 'bulwark', -0.2, 0.004, [0, 1, 0]); }
     // the break of the fo'c'sle: a bulkhead across the deck, and a flight of steps up it on each side
     B.sec = 'fbreak';
-    { const w = deckHalf(BREAK_Y, FDECK); B.face([[-w, BREAK_Y, DECK], [w, BREAK_Y, DECK], [w, BREAK_Y, FDECK], [-w, BREAK_Y, FDECK]], 'bulwark', -0.5, 0.004, [0, -1, 0]); }
+    // Follow the flare down to the narrower main deck so the pale corners stay inside the shell.
+    { const w = deckHalf(BREAK_Y, FDECK), foot = deckHalf(BREAK_Y, DECK);
+      B.face([[-foot, BREAK_Y, DECK], [foot, BREAK_Y, DECK], [w, BREAK_Y, FDECK], [-w, BREAK_Y, FDECK]], 'bulwark', -0.5, 0.004, [0, -1, 0]); }
     B.sec = 'stairs';
     { const rise = (FDECK - DECK) / 5; for (const s of [-1, 1]) for (let k = 0; k < 4; k++) B.box([s * 1.6, BREAK_Y - 0.12 - 0.24 * (3 - k), DECK + (k + 1) * rise / 2], [0.36, 0.12, (k + 1) * rise / 2], 'wood', 0.1, 0.01); }
     // the fish hatch: a coaming and a tarpaulined cover; abaft it the gurry kids, two open pens for the dressing

@@ -459,12 +459,15 @@
       for(let i=0;i<NSEG;i++){
         const u0=i/NSEG, u1=(i+1)/NSEG, z0=bandsAt(u0), z1=bandsAt(u1);
         SEC='hull';
-        face([keelPt(side,u0),keelPt(side,u1),skin(side,u1,0,0.03),skin(side,u0,0,0.03)],'bottom',-0.8,0,[side*0.2,0,-1]);   // drawn in 3 cm under the chine: the underside's edge does not peek past the boot
+        face([keelPt(side,u0),keelPt(side,u1),skin(side,u1,0),skin(side,u0,0)],'bottom',-0.8,0,[side*0.2,0,-1]);   // close the chine against the boot so the sea cannot see the lining
         for(let k=0;k<4;k++){ if(z0[k+1]-z0[k]<1e-6 && z1[k+1]-z1[k]<1e-6) continue;
           face([skinZ(side,u0,z0[k]),skinZ(side,u1,z1[k]),skinZ(side,u1,z1[k+1]),skinZ(side,u0,z0[k+1])],BAND_MAT[k],BAND_B[k],0,out); }
         SEC='lining';
         const zd=i<SEG_FD?DECK:FDZ;
-        face([skinZ(side,u0,zd,TH),skinZ(side,u1,zd,TH),skin(side,u1,1,TH),skin(side,u0,1,TH)],'deck',-0.4,0,[-side,0,0.2]);
+        // End the lining at the inside of the transom, clear of the outer skin.
+        const foot=skinZ(side,u0,zd,TH), head=skin(side,u0,1,TH);
+        if(i===0){ foot[1]+=TH; head[1]+=TH; }
+        face([foot,skinZ(side,u1,zd,TH),skin(side,u1,1,TH),head],'deck',-0.4,0,[-side,0,0.2]);
         SEC='cap';
         const s0=station(u0), s1=station(u1), zc0=capZ(u0), zc1=capZ(u1);
         const xo0=side*(s0.ws+0.02), xo1=side*(s1.ws+0.02), xi0=side*Math.max(0,s0.ws-TH-0.05), xi1=side*Math.max(0,s1.ws-TH-0.05);
