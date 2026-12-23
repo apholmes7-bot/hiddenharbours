@@ -438,6 +438,14 @@ docs/art/rigs/character/rig12/**/*.json               text eol=lf
 docs/art/rigs/character/rig12/**/*.txt                text eol=lf
 docs/art/rigs/character/rig12/**/*.md                 text eol=lf
 
+# The character rig 13 kit (docs/art/rigs/character/rig13/), for rig 12's reasons: SHA256SUMS.txt over the kit, all LF.
+# By extension, not `**`: the kit's PNG and GIF renders keep [attr]lfs's -text.
+docs/art/rigs/character/rig13/**/*.js                 text eol=lf
+docs/art/rigs/character/rig13/**/*.cjs                text eol=lf
+docs/art/rigs/character/rig13/**/*.json               text eol=lf
+docs/art/rigs/character/rig13/**/*.txt                text eol=lf
+docs/art/rigs/character/rig13/**/*.md                 text eol=lf
+
 # The bird rig kit (docs/art/rigs/birds/): each sidecar and sheet contract stamps derivedFromRigSha256
 # over the WORKING-TREE bytes of its rig, and birds/tools/build.cjs refuses a rig with CR in it. Same
 # reasoning as the seagull kit above: pin the working-tree form.
@@ -518,3 +526,11 @@ docs/art/rigs/gameplay/trees/treeIsoRig6.*.gameplay.json text eol=lf
 docs/art/tree-rig-kit-v6/**/*.js             text eol=lf
 docs/art/tree-rig-kit-v6/**/*.md             text eol=lf
 docs/art/tree-rig-kit-v6/**/*.txt            text eol=lf
+# The tree rig pass 7 kit (docs/art/tree-rig-kit-v7/) ships SHA256SUMS.txt over the same kinds of file, as pass 6's
+# above. Named by file or extension, so its audit and proof pngs stay on the *.png LFS rule.
+docs/art/rigs/treeIsoRig7.js                 text eol=lf
+docs/art/rigs/_treeBake7.js                  text eol=lf
+docs/art/rigs/gameplay/trees/treeIsoRig7.*.gameplay.json text eol=lf
+docs/art/tree-rig-kit-v7/**/*.js             text eol=lf
+docs/art/tree-rig-kit-v7/**/*.md             text eol=lf
+docs/art/tree-rig-kit-v7/**/*.txt            text eol=lf

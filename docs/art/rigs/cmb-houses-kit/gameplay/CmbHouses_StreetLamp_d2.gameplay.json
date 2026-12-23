@@ -1,0 +1,128 @@
+{
+ "schema": "hidden-harbours/cmb-houses-piece@1",
+ "generatedBy": "cmb-houses-kit/bake.cjs, CmbHousesPieces 1.0 (2026-12-05: Group E)",
+ "key": "CmbHouses_StreetLamp_d2",
+ "piece": "streetLamp",
+ "kind": "cmbStreetLamp",
+ "name": "A street lamp on a wooden pole",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_fork"
+ ],
+ "ids": [
+  "prop.cmb_fork_lamp_2"
+ ],
+ "kitPiece": false,
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbHouses_StreetLamp_d2.png",
+  "w": 80,
+  "h": 189,
+  "pivotPx": [
+   75,
+   185
+  ],
+  "pivotUnity": [
+   0.9375,
+   0.021164
+  ],
+  "ppu": 32,
+  "dir": 2,
+  "glow": null,
+  "rowFacings": [
+   2
+  ],
+  "drawnAt": "the rows’ own facing"
+ },
+ "size": {
+  "w": 0.4,
+  "d": 2.4,
+  "h": 7.4
+ },
+ "bounds": {
+  "e": [
+   -0.2,
+   0.2
+  ],
+  "n": [
+   -2.32,
+   0.129
+  ],
+  "z": [
+   0,
+   7.4
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -0.16,
+  0.16,
+  -0.16,
+  0.16
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the pole",
+   "pts": [
+    [
+     -0.15,
+     -0.15
+    ],
+    [
+     0.15,
+     -0.15
+    ],
+    [
+     0.15,
+     0.15
+    ],
+    [
+     -0.15,
+     0.15
+    ]
+   ]
+  }
+ ],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -0.15,
+  "pivotYOffsetUnits": -0.096,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [],
+ "options": {},
+ "boards": [],
+ "era": "rustic",
+ "light": {
+  "emitters": [],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     0,
+     -2.04,
+     6.84
+    ],
+    "px": [
+     9.72,
+     17.328
+    ],
+    "lampKind": "high-pressure sodium",
+    "colour": "#ff9a3c",
+    "intensity": 1,
+    "reachM": 9.5,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ }
+}

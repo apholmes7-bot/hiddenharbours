@@ -11,6 +11,26 @@ namespace HiddenHarbours.Tests.RigBaking
 {
     public sealed class HullWalkImportParityTests
     {
+        [Test]
+        public void DeckBarge_IsAWalkableTowWithoutDriveOrPropWash()
+        {
+            var hull = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/DeckBarge.asset");
+            Assert.That(hull.Id, Is.EqualTo("boat.deck_barge"));
+            Assert.That(hull.Propulsion, Is.EqualTo(PropulsionType.Towed));
+            Assert.That(hull.EnginePower, Is.Zero);
+            Assert.That(hull.OarPower, Is.Zero);
+            Assert.That(hull.AutopilotOffered, Is.False);
+            Assert.That(hull.Visual.HullMesh.Id, Is.EqualTo(HullMeshFleet.Get("deckBarge").MeshId));
+            Assert.That(hull.Visual.Deck.HasWalkableDeck(), Is.True);
+            Assert.That(hull.Visual.Deck.HasHelmStation, Is.False);
+            Assert.That(hull.Visual.Deck.Cleats.Length, Is.EqualTo(8));
+            Assert.That(hull.WakeStyle, Is.EqualTo(WakeStyle.Displacement));
+            var trail = WakeTrailMath.ForStyle(WakeTrailConfig.Default, hull.WakeStyle);
+            Assert.That(trail.CenterChurnFraction, Is.Zero);
+            Assert.That(trail.ChurnPuffsPerDeposit, Is.Zero);
+        }
+
+        [TestCase("deckBarge", 1, 0)]
         [TestCase("goFast", 23, 0)]
         [TestCase("bowrider", 4, 0)]
         [TestCase("expressCruiser", 25, 1)]

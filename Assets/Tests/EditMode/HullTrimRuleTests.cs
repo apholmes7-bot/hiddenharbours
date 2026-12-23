@@ -87,6 +87,7 @@ namespace HiddenHarbours.Tests.EditMode
             ["boat.purse_seiner"] = Form.Ship,
             ["boat.coast_guard_lifeboat"] = Form.Ship,
             ["boat.scallop_dragger"] = Form.Ship,
+            ["boat.deck_barge"] = Form.Ship,
             ["boat.harbour_tug"] = Form.Ship,
         };
 

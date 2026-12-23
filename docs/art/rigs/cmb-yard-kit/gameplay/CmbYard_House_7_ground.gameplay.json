@@ -1,0 +1,51 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_House_7_ground",
+ "kind": "cmbYardGround",
+ "name": "The winter’s wood: a covered pile, the chopping block, the dog’s house",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_route_house_2",
+ "scene": "keyscene.cmb_route_91",
+ "at": [
+  -229,
+  -203.3
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_route_91, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_House_7_ground.png",
+  "w": 179,
+  "h": 47,
+  "pivotPx": [
+   84,
+   13
+  ],
+  "pivotUnity": [
+   0.469274,
+   0.723404
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 4.93,
+  "d": 2.47
+ },
+ "layer": "floor",
+ "walk": "on",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": null,
+  "pivotYOffsetUnits": null,
+  "note": "lies on the ground, under everything"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

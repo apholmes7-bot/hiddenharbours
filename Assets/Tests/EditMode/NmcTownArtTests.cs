@@ -93,6 +93,21 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void WinterTrimHasOneOwnerOnEachWalkInShopAndLampPost()
+        {
+            var trim = NmcTownLayer.ShopTrim().ToArray();
+            var furniture = NmcTownLayer.Furniture().ToArray();
+            foreach (var shop in NmcMainStreetShops.All)
+            {
+                var winter = trim.Single(p => p.id == shop.RecordId + ".midwinter");
+                Assert.AreEqual("parade", winter.season);
+                Assert.NotNull(NmcTownLayer.Load(winter.picture + "_night"));
+                Assert.False(furniture.Any(p => p.id == winter.id));
+            }
+            Assert.False(furniture.Any(p => p.picture == "nm_PostGarland"));
+        }
+
+        [Test]
         public void WholeKitKeepsItsPixelGridAndGroundPoints()
         {
             var pictures = Pictures;

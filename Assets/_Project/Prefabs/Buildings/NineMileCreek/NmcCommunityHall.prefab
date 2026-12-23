@@ -455,7 +455,6 @@ GameObject:
   - component: {fileID: 2086764577914858066}
   - component: {fileID: 948495333882303855}
   - component: {fileID: 2775692829964708436}
-  - component: {fileID: 8834878447761022602}
   m_Layer: 0
   m_Name: Shell
   m_TagString: Untagged
@@ -527,7 +526,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1225
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 8d5d246da0229bc1a1e3aa4a431aab23, type: 3}
+  m_Sprite: {fileID: -7642887072140705674, guid: 85d66a8320115caa2ddb0500628d9b51, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -556,50 +555,6 @@ MonoBehaviour:
   _minOrder: 2
   _maxOrder: 2402
   _pivotYOffset: -5.785088
---- !u!114 &8834878447761022602
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 867699556452927366}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 97d340393dc55924a98099708161a3cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.NmcOutskirtsView
-  Faces:
-  - Surface: {fileID: 948495333882303855}
-    Snow: {fileID: 21300000, guid: f5ab6e008e01e24708b043267b605b58, type: 3}
-    Trim: {fileID: 21300000, guid: 83b262b000c980b4cb13daadcb205e54, type: 3}
-    Glass: {fileID: 0}
-    Sign: {fileID: 0}
-    Chains: {fileID: 21300000, guid: 1efe5dd6a68b40e14f141f891248b575, type: 3}
-    Bulbs: {fileID: 21300000, guid: ce0f8548597794bbcaa3373ae6c36f2e, type: 3}
-    Roof: {fileID: 0}
-    Closed: {fileID: 0}
-    ClosedSnow: {fileID: 0}
-    Water: []
-    RippleSeconds: 0
-    Lamps:
-    - Id: lamp.nmc_hall_board_w
-      Colour: '#ffcf89'
-      Lens: {x: -1.156, y: -1.938}
-      Height: 4
-      Width: 0.14
-      Reach: 3.5
-      Strength: 0.46
-      Limit: 0.6
-    - Id: lamp.nmc_hall_board_e
-      Colour: '#ffcf89'
-      Lens: {x: 1.156, y: -1.938}
-      Height: 4
-      Width: 0.14
-      Reach: 3.5
-      Strength: 0.46
-      Limit: 0.6
-  Winter: []
-  Bare: []
 --- !u!1 &1218276864218148901
 GameObject:
   m_ObjectHideFlags: 0

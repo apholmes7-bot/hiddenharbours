@@ -21,6 +21,15 @@ namespace HiddenHarbours.Art
             public float Height, Range, Strength, Flicker;
             public string Colour;
         }
+        [Serializable]
+        sealed class ShopTrim
+        {
+            public Transform Shop;
+            public string Id, Season;
+            public Sprite Trim, Glass;
+            [NonSerialized] public SpriteRenderer Wall, Layer;
+        }
+        [SerializeField] ShopTrim[] _shopTrim;
         [SerializeField] Fixture[] _fixtures;
         [SerializeField] Mount[] _mounts;
         [SerializeField] GameObject[] _fronts;
@@ -77,6 +86,33 @@ namespace HiddenHarbours.Art
             }
         }
 
+        void Start()
+        {
+            foreach (var trim in _shopTrim)
+            {
+                trim.Wall = trim.Shop.GetComponent<IFestiveSite>().ShellRenderer;
+                // The night-only wreath sits over the lit storefront glass, below
+                // its own candle flames. Daytime trim stays in the wall's depth band.
+                int order = trim.Season == "parade" ? SceneLight.MaxSortingOrder - 1 : trim.Wall.sortingOrder + 1;
+                trim.Layer = Attach(trim.Wall.transform, trim.Id, trim.Trim, order);
+                if (trim.Glass)
+                {
+                    var glow = Attach(trim.Layer.transform, trim.Id + ".lit", trim.Glass, SceneLight.MaxSortingOrder);
+                    glow.gameObject.AddComponent<NightGlass>().Bind(glow);
+                }
+
+                SpriteRenderer Attach(Transform parent, string id, Sprite picture, int sortingOrder)
+                {
+                    var layer = new GameObject(id).AddComponent<SpriteRenderer>();
+                    layer.transform.SetParent(parent, false);
+                    layer.sharedMaterial = trim.Wall.sharedMaterial;
+                    layer.sprite = picture;
+                    layer.sortingOrder = sortingOrder;
+                    return layer;
+                }
+            }
+        }
+
         void OnEnable() { _last = null; LateUpdate(); }
 
         void LateUpdate()
@@ -86,6 +122,14 @@ namespace HiddenHarbours.Art
             bool snow = FoliageSnowBridge.SnowOnGround;
             bool night = WatchFaceState.NightAt(clock.HourOfDay);
             var state = (clock.Season, snow, GameServices.Festive, night);
+            // The shell renderer also switches on entering or leaving the room,
+            // independently of the calendar. Its child carries both trim and light.
+            foreach (var trim in _shopTrim)
+            {
+                if (!trim.Layer) continue;
+                bool show = trim.Wall.enabled && Visible(trim.Season, state.Season, snow, state.Festive, night);
+                if (trim.Layer.gameObject.activeSelf != show) trim.Layer.gameObject.SetActive(show);
+            }
             if (_last == state) return;
             _last = state;
             int seed = GameServices.Environment?.WorldSeed ?? 0;

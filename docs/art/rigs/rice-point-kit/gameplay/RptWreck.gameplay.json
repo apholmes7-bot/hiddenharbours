@@ -1,0 +1,140 @@
+{
+ "schema": "hidden-harbours/rpt-wreck@1",
+ "rig": "rice-point-kit/rptWreck.js",
+ "exportSymbol": "RptWreck",
+ "derivedFromRigSha256": "afb6d70457268f55fcde43859bb5072c1710a7f8fe701aa5629c1711ef5701d2",
+ "wreck": "wreck.rpt_stern_trawler",
+ "pose": {
+  "heading": 85,
+  "heel": -65,
+  "at": [
+   -120,
+   -124
+  ]
+ },
+ "faces": {
+  "today": 3085,
+  "wreck": 5621,
+  "triangles": 11590
+ },
+ "materials": [
+  "hull",
+  "boot",
+  "cream",
+  "cove",
+  "deck",
+  "wood",
+  "glas",
+  "buff",
+  "net",
+  "steel",
+  "iron",
+  "blk",
+  "dark",
+  "safe",
+  "rm_join",
+  "rm_lino",
+  "rm_linen",
+  "rm_blanket",
+  "rm_stone",
+  "rm_cavity",
+  "wPaint",
+  "wRust",
+  "wRustD",
+  "wRed",
+  "wRedD",
+  "wSeam",
+  "wWeed",
+  "wBarn",
+  "wHole",
+  "wPly",
+  "wSand"
+ ],
+ "picture": {
+  "w": 1258,
+  "h": 390,
+  "originPx": [
+   625,
+   319
+  ],
+  "ppu": 32
+ },
+ "footprint": {
+  "solid": [
+   [
+    -19.37,
+    3.35
+   ],
+   [
+    -18.89,
+    -2.13
+   ],
+   [
+    -7.85,
+    -1.59
+   ],
+   [
+    11.32,
+    0.09
+   ],
+   [
+    19.28,
+    2.16
+   ],
+   [
+    19.55,
+    6.68
+   ],
+   [
+    17.53,
+    8.93
+   ],
+   [
+    8.53,
+    10.02
+   ],
+   [
+    2.44,
+    9.49
+   ],
+   [
+    -15.26,
+    7.22
+   ],
+   [
+    -19.13,
+    6.36
+   ]
+  ],
+  "clearRingM": 1.4,
+  "at": [
+   -120,
+   -124
+  ],
+  "units": "region metres about her own point (at), counterclockwise from above"
+ },
+ "holes": [
+  {
+   "side": 1,
+   "y": -5.6,
+   "s": 5.35,
+   "ry": 3.2,
+   "rs": 1
+  },
+  {
+   "side": 1,
+   "y": 9.6,
+   "s": 5.3,
+   "ry": 1.15,
+   "rs": 0.55
+  },
+  {
+   "side": -1,
+   "y": 1,
+   "s": 5.6,
+   "ry": 5.2,
+   "rs": 1.6
+  }
+ ],
+ "note": "the hull rig’s own faces, dimensions, origin and heading; only the faces’ cuts and materials differ. She lights no lamp."
+}

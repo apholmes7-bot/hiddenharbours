@@ -52,6 +52,9 @@ MonoBehaviour:
     Mount: 0
     Reason: Her red and green sit on the bow topsides just under the sheer, forward
       of the console, so they bolt flush there.
+  - HullId: hullmesh.deck_barge_iso
+    Mount: 3
+    Reason: The barge has screened lenses on her coamings.
   - HullId: hullmesh.harbour_tug_iso
     Mount: 2
     Reason: A tug carries them on her wheelhouse sides, above her fendering.
@@ -231,6 +234,18 @@ MonoBehaviour:
     SurfaceMetres: {x: 0.72754574, y: 2.1, z: 0.65800077}
     NormalMetres: {x: 0.87555796, y: 0.33486098, z: -0.34823337}
     LensMetres: {x: 0.76256806, y: 2.1133943, z: 0.64407146}
+  - HullId: hullmesh.deck_barge_iso
+    Row: 0
+    Mount: 3
+    SurfaceMetres: {x: -3, y: 6.25, z: 1.96}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: -3, y: 6.25, z: 1.96}
+  - HullId: hullmesh.deck_barge_iso
+    Row: 1
+    Mount: 3
+    SurfaceMetres: {x: 3, y: 6.25, z: 1.96}
+    NormalMetres: {x: 0, y: 0, z: 0}
+    LensMetres: {x: 3, y: 6.25, z: 1.96}
   - HullId: hullmesh.expedition_yacht120_iso
     Row: 0
     Mount: 0
