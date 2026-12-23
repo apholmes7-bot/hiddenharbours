@@ -50,7 +50,7 @@ function bake(emit, only) {
   return side;
 }
 /* what the placer needs to know of a bank piece: where its foot and brow are in the cell, how wide each variant stands, and whether it lies on the ground */
-function bankCard(f, pivot) { const F = C.BANKS.FORMS[f], v = [0, 1, 2, 3]; return { role: F.role, skins: F.skins, cell: F.cell, pivot, browRow: C.BANKS.TOP, metres: F.metres, ground: !!F.steps, widthM: v.map(q => +(C.bank(f, { variant: q, skin: F.skins[0] }).half / 16).toFixed(2)), openSide: v.map(q => F.steps ? 'none' : C.BANKS.SHAPE[q].open ? 'left, mirrored right' : 'none') }; }
+function bankCard(f, pivot) { const F = C.BANKS.FORMS[f], v = [0, 1, 2, 3]; return { role: F.role, skins: F.skins, cell: F.cell, pivot, browRow: C.BANKS.TOP, metres: F.metres, ground: !!F.steps && F.steps !== 3, faces: F.back ? 'away' : 'you', widthM: v.map(q => +(C.bank(f, { variant: q, skin: F.skins[0] }).half / 16).toFixed(2)), openSide: v.map(q => F.steps && F.steps !== 3 ? 'none' : C.BANKS.SHAPE[q].open ? 'left, mirrored right' : 'none') }; }
 /* a join piece described the way the rock importer reads a rock: a row for RockPx.json and a sidecar with its foot point and size */
 function joinCard(form) {
   const F = C.JOINS.FORMS[form], key = form[0].toLowerCase() + form.slice(1), m = (v) => +(v / 32).toFixed(2), variants = [0, 1, 2, 3].map(v => {
