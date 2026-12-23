@@ -35,4 +35,23 @@ HABITS.diver=(ctx,t)=>{ const sp=ctx.sp, D=sp.dive, R=round(ctx,t,D.round_s), n=
     const cs=clipLen(sp,'surface'); if (s<cs) return still('surface',s,o.to[0],o.to[1],dir); s-=cs; if (o.got){ const cg=clipLen(sp,'gulp'); if (s<cg) return still('gulp',s,o.to[0],o.to[1],dir); s-=cg; } }
   const f=flight(sp,last,next,s,sp.lift_water,'land',sp.flight.alt[0]); if (f) return f; s-=back.total;
   return still(sp.states.shake?'shake':'stand',Math.max(0,s),next[0],next[1],dirOf(next[0]-last[0],next[1]-last[1])); };
+/* HERON: works a pond edge or a salt pan at any tide it may, and the tide's own edge only while that stands nearly still (near low
+   water): this clock's tide runs out faster than a heron wades. Otherwise it stands on the bank. One turn is cycle_s long:
+   [stalk to the next spot][look][poise 2 to 10 s][strike][swallow] */
+const inEllipse=(e,u,v,k)=>{ // a point in an ellipse without sine: a point of the square, drawn in when it lies outside
+  let a=2*u-1,b=2*v-1; const m=hyp(a,b); if (m>1){ a/=m; b/=m; } return [e[0]+a*e[2]*k, e[1]+b*e[3]*k]; };
+function waderSpot(ctx,n){ const { sp, place, entry, world }=ctx, W=sp.wade, L=W.cycle_s, t0=n*L, t1=t0+L, night=isNight(ctx,t0+L*0.5), bank=()=>{ const P=entry.bank, k=Math.floor(unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n>>2,TAG.perch)*P.length); return { p:P[k], feed:false, night }; };
+  if (night) return bank(); const h0=world.tide(t0), h1=world.tide(t1), hm=(h0+h1)*0.5, u=unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n,TAG.spotU), v=unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n,TAG.spotV);
+  const early=world.tide(t0+W.flood_look_s)-h0<W.first_flood_m;   // falling, slack, or the first of the flood
+  if (entry.pans){ const k=Math.floor(unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n>>3,TAG.perch)*entry.pans.length), e=entry.pans[k], open=e[4]==null||(Math.max(h0,h1)<e[4]&&early); if (open) return { p:inEllipse(e,u,v,0.8), feed:true }; }
+  if (entry.edge&&early&&Math.abs(h1-h0)<=W.edge_change_m&&hm-W.depth_mid<entry.edge.below){ const d=C.lineAt(place,hm-W.depth_mid), bed=C.bedAt(place,d); if (Math.min(h0,h1)-bed>=W.depth[0]&&Math.max(h0,h1)-bed<=W.depth[1]){ const g=entry.edge.u, uu=g[0]+(g[1]-g[0])*(0.5+(unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,C.birdDay(t0),TAG.lag)-0.5)*0.9)+(u-0.5)*0.03; return { p:C.shoreAt(place,uu,d), feed:true }; } }
+  return bank(); }
+HABITS.wader=(ctx,t)=>{ const { sp }=ctx, W=sp.wade, L=W.cycle_s, n=Math.floor(t/L), s=t-n*L, a=waderSpot(ctx,n-1), b=waderSpot(ctx,n), dx=b.p[0]-a.p[0], dy=b.p[1]-a.p[1], d=hyp(dx,dy), dir=d>0.05?dirOf(dx,dy):Math.floor(unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n>>2,TAG.dir)*8);
+  const len=(k)=>clipLen(sp,k), poise=pick(ctx,W.poise_s,ctx.slot,n,TAG.spell), tail=poise+len('strike')+len('swallow');
+  let moved=0; if (d>0.05){ const wade=a.feed&&b.feed, v=wade?sp.states.stalk.v:sp.states.walk_dry.v, T=d/v; if ((wade||(!a.feed&&!b.feed&&d<9))&&T<=L-(b.feed?tail+1:0)){ if (s<T) return still(wade?'stalk':'walk_dry',s,a.p[0]+dx*s/T,a.p[1]+dy*s/T,dir); moved=T; }
+    else { const f=flight(sp,a.p,b.p,s,'takeoff','land',sp.flight.alt[0]); if (f) return Object.assign(f,{ surface:f.state==='takeoff'?(a.feed?'wading':'ground'):f.state==='land'?(b.feed?'wading':'ground'):'air' }); moved=flightLen(sp,a.p,b.p,'takeoff','land').total; } }
+  const x=b.p[0], y=b.p[1]; if (!b.feed){ if (b.night) return still('roost',t,x,y,dir); const i=C.idle(ctx,t,sp.idle,sp.idle_s,1); return still(i.state,i.s,x,y,dir); }
+  const strikeAt=Math.max(moved+poise,L-len('strike')-len('swallow')-unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n,TAG.hunt)*Math.min(W.spread_s,L-tail-moved));   // the hashed moment of the hunt
+  if (s<strikeAt-poise) return still('stand',s-moved,x,y,dir); if (s<strikeAt) return still('poise',s-strikeAt+poise,x,y,dir);
+  const q=s-strikeAt, got=unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n,TAG.catch)<W.catch_p; if (q<len('strike')) return still('strike',q,x,y,dir,{ fish:got }); const r=q-len('strike'); if (r<len('swallow')) return still('swallow',r,x,y,dir); return still('stand',r-len('swallow'),x,y,dir); };
 module.exports=HABITS;
