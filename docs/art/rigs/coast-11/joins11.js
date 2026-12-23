@@ -127,6 +127,67 @@
     return { foot: H0 + 6, dress(im) { const e = ends[7]; im.heap(mirrorX(pl, e + 4, 0), H0 + 6, 64, 18, { big: 34, min: 12, seed: s + 70 }); for (let k = 2; k < 7; k += 2) im.boulder(mirrorX(pl, ends[k - 1] + 9, 0), BEDS[k].y + 5, 13 + FL(r(k, 80) * 8), 9 + FL(r(k, 81) * 5), s + 90 + k); } };
   }
 
+  /* an outside corner: the two walls meet in one broken arris. Each wall keeps its own cuts, so a lit top on one side
+     never runs on round the corner, and each side ends raggedly where it goes back into its wall */
+  function cornerOut(pl, o) {
+    const s = o.seed, r = (a, b) => hash2(a, b, s), n = pl.n - 2 * PAD, out = 20, ends = BEDS.filter(b => b.main && b.y).map(b => b.y), ar = (y) => n * .5 + (r(1, 1) - .5) * 10 + (hash2(FL(y / 61), 9, s) - .5) * 13, used = {};
+    for (const sd of [1, 0]) {
+      const R = (a, b) => hash2(a, b + sd * 50, s), cuts = [0]; for (const y of ends) if (!used[y] && y - cuts[cuts.length - 1] > 40 && H0 - y > 30 && (R(y, 1) < .6 || y - cuts[cuts.length - 1] > 92)) { cuts.push(y); used[y] = 1; } cuts.push(H0); let prev = 0;
+      for (let i = 0; i < cuts.length - 1; i++) {
+        const ya = cuts[i], yb = cuts[i + 1], last = yb === H0, v = yb / H0, D = last ? out : Math.max(prev + 1, RD(out * v * .85 + (R(i, 2) - .5) * 6)), A = RD(ar((ya + yb) / 2)), w = RD(n * (.20 + .20 * R(i, 3) + .06 * v)), a = RD(w * (.34 + .3 * R(i, 4))), k = Math.max(0, BEDS.findIndex(b => b.y >= ya));
+        addNose(pl, { k, x: sd ? A : A - w, y0: ya + prev, y1: yb + D, planes: sd ? (R(i, 5) < .6 ? [[RIGHT, a], [FRONT, w - a]] : [[RIGHT, w]]) : (R(i, 5) < .5 ? [[LEFT, a], [FRONT, w - a]] : [[FRONT, w]]), tier: i + sd * 10, main: 1, depth: 4 + i * .3 - sd * .2, step: i ? Math.max(3, D - prev) : 7, tops: 1, f: .5 * (R(i, 6) - .5), seed: s + 300 * sd + i * 131, lean: 5, last, cut: i ? .5 : 1.2 }); prev = D;
+      }
+    }
+    return { foot: H0 + out, dress(im) { im.heap(mirrorX(pl, RD(n * .70), 0), H0 + out + 1, 40, 12, { big: 24, min: 10, seed: s + 41 }); } };
+  }
+  /* an inside corner: two walls turned to each other over one narrow dark cleft that closes here and there */
+  function cornerIn(pl, o) {
+    const s = o.seed, r = (a, b) => hash2(a, b, s), n = pl.n - 2 * PAD; let mid = n / 2 + (r(1, 1) - .5) * 8;
+    for (let k = 0; k < BEDS.length; k++) {
+      const ya = BEDS[k].y, yb = bedEnd(k), last = k === BEDS.length - 1, thin = !BEDS[k].main; mid += (r(k, 2) - .5) * 8;
+      const gap = 5 + FL(r(k, 3) * 8), gl = RD(mid - gap / 2), gr = gl + gap, wl = RD(gl - 6 - r(k, 4) * 14), wr = RD(n - 10 - gr - r(k, 5) * 12), pa = RD(wl * (.44 + .22 * r(k, 7))), pb = RD(wr * (.42 + .22 * r(k, 8))), D = thin ? -1 : 1.2 + r(k, 6) * 2;
+      addNose(pl, { k, x: gl - 4, y0: ya, y1: yb, planes: [[SLOT, gap + 8]], depth: -4, f: -.4, seed: s + k * 97 + 3, cut: 0, last });
+      addNose(pl, { k, x: gl - wl, y0: ya, y1: yb, planes: [[FRONT, wl - pa], [RIGHT, pa]], depth: D, step: 6, f: .1 * r(k, 9), seed: s + k * 97 + 11, cut: 0, last });
+      addNose(pl, { k, x: gr, y0: ya, y1: yb, planes: [[LEFT, pb], [FRONT, wr - pb]], depth: D - .4, step: 6, f: .1 * r(k, 10), seed: s + k * 97 + 23, cut: 0, last });
+    }
+    return { foot: H0 + 14, dress(im) { im.heap(mirrorX(pl, RD(mid), 0), H0 + 14, RD(n * .52), 20, { big: 28, min: 10, fan: 1, seed: s + 50 }); } };
+  }
+  /* turf and soil that have let go at the brow and come down over the face: a bite of bare soil at the top, a narrow ragged
+     chute, then a cone of earth against the wall with stones at its foot and torn rafts of turf riding on it */
+  function slump(pl, o) {
+    const s = o.seed, r = (a, b) => hash2(a, b, s), n = pl.n - 2 * PAD, foot = H0 + 24, c0 = n * (.47 + .08 * r(1, 2)), bite = 40 + 16 * r(1, 3), neck = H0 * (.40 + .10 * r(1, 4));
+    const mid = (y) => c0 + (r(2, 1) - .5) * 30 * Math.sin(y / foot * 3.1) + T.jag(y, s + 1, 19, 5);
+    const half = (y, sd) => { const g = T.jag(y, s + 3 + sd, 6, 4) + T.jag(y, s + 5 + sd, 17, 6), b = 13 + 5 * r(1, 5); if (y < neck) { const q = clamp(1 - y / (bite * 1.9), 0, 1); return b + n * .30 * q * q * (3 - 2 * q) + g * .8; } const v = (y - neck) / (foot - neck); return b + (n * (sd ? .50 : .46) - b - 8) * Math.pow(v, 1.12) + g * (1 - v * .5); };
+    return { foot, dress(im) {
+      /* a mirrored slump is lit from the same side as the rest, so its light and shade change places */
+      const soil = (x, y, v) => { v = pl.mirror ? 4 - v : v; im.set(mirrorX(pl, x, 1), y, 6, v === 3 ? 1 : v === 2 ? 0 : -1, 2, v === 3 ? -.2 : v === 1 ? .1 : 0, -.1, .5, 0); };
+      for (let y = 3; y < foot; y++) { const m = mid(y), x0 = Math.max(2, RD(m - half(y, 0))), x1 = Math.min(n - 7, RD(m + half(y, 1))), v = clamp((y - neck) / (foot - neck), 0, 1), ea = T.jag(y, s + 11, 5, 3), eb = T.jag(y, s + 12, 7, 3), w = x1 - x0;
+        const a = x0 + w * (y < bite ? .22 : .16 + .12 * v + .10 * Math.sin(y / 31 + s)) + ea, z = x0 + w * (y < bite ? .74 : .72 - .06 * v + .09 * Math.sin(y / 27 + s * 3)) + eb;
+        for (let x = x0; x < x1; x++) { const e = Math.min(x - x0, x1 - x); if (foot - y < 9 - e * .5 + T.jag(x, s + 13, 6, 2)) continue; soil(x, y, x < a ? 3 : x > z ? 1 : 2); } }
+      /* the brow's own shade over the bite, and slip steps across the cone */
+      const dark = (x, y, k) => { const X = mirrorX(pl, x, 1); if (im.inb(X, y) && im.a[y * pl.n + X]) im.set(X, y, 6, -1, k ? 1 : 0, .02, .3, .32, -1); };
+      for (let x = 0; x < n; x++) { const t = 3 + RD(3 + T.jag(x, s + 14, 7, 3)); for (let y = 3; y < 3 + t; y++) dark(x, y, y > t * .6 + 3); }
+      for (let q = 0; q < 4; q++) { const v = [.34, .52, .70, .84][q] + (r(q, 40) - .5) * .06, y = RD(foot * v), h2 = half(y, 0), w = RD(clamp(h2 * (.8 + .5 * r(q, 41)), 16, 58)), cx = RD(mid(y) + (r(q, 42) - .5) * h2 * .9), sag = 3 + r(q, 43) * 5; for (let d = 0; d < w; d++) { const u = (d + .5) / w * 2 - 1, Y = y + RD(sag * (1 - u * u) + (hash2(FL(d / 5), q, s + 15) - .5) * 3), t = RD(1.5 + 2.6 * (1 - Math.abs(u))); for (let k = 0; k < t; k++) dark(cx - (w >> 1) + d, Y + k, k > 1); if (Math.abs(u) < .75 && hash2(FL(d / 9), q, s + 16) < .75) for (let k = 1; k < 3; k++) { const X = mirrorX(pl, cx - (w >> 1) + d, 1); if (im.inb(X, Y - k) && im.a[(Y - k) * pl.n + X]) im.set(X, Y - k, 6, 1, 3, -.05, -.4, .6, 1); } } }
+      /* rafts of turf: a flat green top seen from above, torn, its long grass hanging over the lower side */
+      const G = C.LIP_SEASONS[o.season || 'summer'].grass, col = G.map(h => parseInt(h.slice(1), 16)), px = (X, Y, k) => { if (!im.inb(X, Y)) return; im.set(X, Y, 6, 0, 2, -.04, -.12, .6, 6); im.rgb[Y * pl.n + X] = col[k]; };
+      const raft = (cx, y, w, top, h, q) => { const X0 = mirrorX(pl, RD(cx), 0) - (w >> 1), tip = (r(q, 50) - .5) * 9; for (let x = 0; x < w; x++) { const u = (x + .5) / w * 2 - 1, t = RD(top * Math.pow(1 - Math.pow(Math.abs(u), 3), .6) + T.jag(x, s + q, 5, 3)); for (let k = 0; k < t; k++) px(X0 + x, y - k + RD(tip * u), k > t - 3 ? 4 : 3); }
+        const parts = Math.max(1, RD(w / 24)); for (let i = 0; i < parts; i++) { const pw = RD(w / parts) + 2, u = (i + .5) / parts * 2 - 1; for (let x = 2; x < pw + 1; x++) for (let k = 0; k < h * .8; k++) { const X = X0 + RD(i * w / parts) + x + 1, Y = y + k + RD(tip * u); if (im.inb(X, Y) && im.a[Y * pl.n + X] && im.rgb[Y * pl.n + X] < 0) im.set(X, Y, 6, -2, 1, .05, .3, .34, 0); }
+          C.LIP.tuft((x, Y, k) => px(X0 + RD(i * w / parts) + x, Y + RD(tip * u), k), y, pw, RD(h * (.8 + .4 * r(q, i + 60))), s + q * 7 + i); } };
+      const yA = RD(neck + (foot - neck) * (.30 + .1 * r(3, 1))), yB = RD(neck + (foot - neck) * (.66 + .1 * r(3, 2)));
+      raft(mid(yA) - half(yA, 0) * .25, yA, 40, 11, 14, 31); raft(mid(yB) + half(yB, 1) * .42, yB, 48, 13, 15, 32); if (r(3, 3) < .6) raft(mid(foot - 26) - half(foot - 26, 0) * .62, foot - 22, 30, 9, 11, 33);
+      for (let q = 0; q < 8; q++) { const y = foot - FL(r(q, 60) * 24), w = 9 + FL(Math.pow(r(q, 61), 1.5) * 21), x = clamp(mid(y) + (r(q, 62) * 2 - 1) * (half(y, 0) - 8), 16, n - 22); im.boulder(mirrorX(pl, RD(x), 0), Math.min(foot, y), w, RD(w * .66), s + 80 + q); }
+    } };
+  }
+  /* blocks that came down and stayed: piled against the wall, big ones low and forward */
+  function rockfall(pl, o) {
+    const s = o.seed, n = pl.n - 2 * PAD, foot = pl.m - 6, hi = foot - 26;
+    return { foot, dress(im) {
+      const list = [], rows = Math.max(3, RD(hi / 11)); for (let q = 0; q < rows; q++) { const v = (q + 1) / rows, w = (n - 8) * (.34 + .66 * Math.pow(v, .8)), y = foot - hi * (1 - v) * .74; let x = n / 2 - 3 - w / 2 + (hash2(q, 1, s) - .5) * 14 * (1 - v), k = 0; const x1 = x + w;
+        while (x < x1 - 8) { const z = Math.pow(hash2(k, q + 2, s), 2.1), ww = Math.min(RD(12 + z * (20 + 24 * v)), RD(x1 - x) + 2), hh = RD(ww * (.60 + .26 * hash2(k, q + 20, s))); list.push([x + ww / 2, RD(y + (v < 1 ? (hash2(k, q + 40, s) - .5) * 7 : -hash2(k, q + 40, s) * 3)), ww, hh, s + q * 53 + k * 7]); x += ww * (.66 + .4 * hash2(k, q + 60, s)); k++; } }
+      list.sort((a, b) => a[1] - b[1]); for (const [x, y, w, h, z] of list) im.boulder(mirrorX(pl, RD(clamp(x, w / 2 + 1, n - 7 - w / 2)), 0), Math.min(foot, y), w, h, z);
+    } };
+  }
+
   const two = (v) => v % 2 === 1;                                           /* A and C are the blunt nose, B and D the prow */
   const FORMS = {
     Buttress3: { cell: [116, 128], seed: 2203, build: buttress(99, two), role: 'buttress', height: 3 },
@@ -135,6 +196,12 @@
     Gully6: { cell: [124, 214], seed: 2309, build: gully(189), role: 'gully', height: 6 },
     Gully9: { cell: [136, 312], seed: 2333, build: gully(288), role: 'gully', height: 9 },
     RunEnd: { cell: [192, 296], end: 1, seed: 2411, build: runEnd, role: 'run end', height: 9 },
+    CornerOut: { cell: [116, 320], seed: 2503, build: cornerOut, role: 'outside corner', height: 9 },
+    CornerIn: { cell: [116, 310], seed: 2539, build: cornerIn, role: 'inside corner', height: 9 },
+    Slump: { cell: [164, 320], seed: 2609, build: slump, role: 'slump', height: 9, turf: 1 },
+    Rockfall2: { cell: [84, 64], seed: 2707, build: rockfall, role: 'rockfall', height: 1 },
+    Rockfall4: { cell: [148, 84], seed: 2729, build: rockfall, role: 'rockfall', height: 1 },
+    Rockfall6: { cell: [212, 100], seed: 2741, build: rockfall, role: 'rockfall', height: 1 },
   };
 
   /* ------------------------------------------------------------------------------------------ the picture */
@@ -185,7 +252,7 @@
   function join(form, o) {
     const F = FORMS[form]; if (!F) throw new Error('coast-11: no join piece ' + form);
     o = Object.assign({ variant: 0, tide: 'dry', mirror: false }, o || {}); o.skin = o.skin || (o.variant < 2 ? 'red' : 'tan'); o.seed = F.seed + o.variant % 2 * 389;
-    const [w, h] = F.cell, key = [form, o.variant, o.skin, !!o.mirror].join();
+    const [w, h] = F.cell, key = [form, o.variant, o.skin, !!o.mirror, o.season].join();
     if (last.key !== key) {                                                /* the three tide rows share one drawing */
       const pl = blank(w, h, o); pl.mirror = !!o.mirror;
       const r = F.build(pl, o), im = image(pl, o); if (r.dress) r.dress(im); seat(im, o.seed + 3); last = { key, r, im };

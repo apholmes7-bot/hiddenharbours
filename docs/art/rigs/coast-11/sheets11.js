@@ -38,14 +38,14 @@ const SHEETS = {
     const N = ['Ledge', 'Talus', 'Shelf', 'Shingle', 'Sand', 'Rockweed', 'Musselbed', 'Oysterreef', 'Eelgrass', 'Irishmoss'].filter(n => C.FLOOR.MAKE[n.toLowerCase()]), S = PNG.image(6 * 262, N.length * 280, BG);
     N.forEach((n, r) => ['today', 'new'].forEach((w, c) => [0, 1, 2].forEach(k => { const x = (c * 3 + k) * 262; PNG.text(S, `${w} ${n}${['_Lo', '', '_Hi'][k]}`, x + 4, r * 280 + 4); PNG.blit(S, opaque(tile(w, n, k)), x, r * 280 + 18); }))); save('ground-tiles', S);
   },
-  joins() {
+  joins(only) {
     /* every piece before a real join: a red face runs into a tan one, or S into SE. Left, the bare join; then A, B, C, D and one mirrored */
-    const F = Object.entries(C.JOINS.FORMS), hs = F.map(([, f]) => Math.max(120, f.cell[1]) + 34), S = PNG.image(6 * 260, hs.reduce((a, b) => a + b + 10, 0), BG), A = wall('new', 'red', 'S'), B = wall('new', 'tan', 'SE'), G = opaque(tile('new', 'Ledge', 1)), M = opaque(tile('new', 'Sand', 1)), GR = opaque(T.tile('Grass')); let y0 = 0;
-    F.forEach(([n, f], r) => { const h = hs[r], top = f.height * 32, foot = y0 + h - 44 + (f.height < 2 ? -6 : 0);
+    const F = Object.entries(C.JOINS.FORMS).filter(([n]) => !only || only.includes(n)), hs = F.map(([, f]) => Math.max(f.role === 'rockfall' ? 170 : 120, f.cell[1]) + 34), S = PNG.image(6 * 260, hs.reduce((a, b) => a + b + 10, 0), BG), A = wall('new', 'red', 'S'), B = wall('new', 'tan', 'SE'), G = opaque(tile('new', 'Ledge', 1)), M = opaque(tile('new', 'Sand', 1)), GR = opaque(T.tile('Grass')); let y0 = 0;
+    F.forEach(([n, f], r) => { const h = hs[r], top = f.height * 32, foot = y0 + h - 44;
       for (let c = 0; c < 6; c++) { const x0 = c * 260, w = 252; fill(S, GR, x0, y0 + 16, w, h - 16); fill(S, c % 2 ? M : G, x0, foot, w, y0 + h - foot);
         const r0 = Math.min(288, foot - y0 - 16), src = f.brow ? 0 : 288 - r0; if (f.end) { PNG.blit(S, B, x0, foot - r0, { sx: 200, sy: src, w: 60, h: r0 }); } else { PNG.blit(S, A, x0, foot - r0, { sx: 384 - w / 2, sy: src, w: w / 2, h: r0 }); PNG.blit(S, B, x0 + w / 2, foot - r0, { sx: 0, sy: src, w: w / 2, h: r0 }); }
         PNG.text(S, c ? `${n} ${'ABCDA'[c - 1]}${c === 5 ? ' mirrored' : ''}` : 'bare join', x0 + 4, y0 + 3);
-        if (c) { const b = C.join(n, { variant: (c - 1) % 4, mirror: c === 5 }), at = f.end ? (c === 5 ? 0 : 60 + 66) : w / 2; if (f.end && c === 5) { fill(S, GR, x0, y0 + 16, w, foot - y0 - 16); PNG.blit(S, A, x0 + 192, foot - r0, { sx: 0, sy: src, w: 60, h: r0 }); piece(S, n, { variant: 0, mirror: true }, x0 + 192 - 66, foot + (b.pivot[1] - Math.round(top))); } else piece(S, n, { variant: (c - 1) % 4, mirror: c === 5 }, x0 + at, foot + (f.out == null ? Math.min(40, b.pivot[1] - Math.round(top)) : f.out)); } }
+        if (c) { const b = C.join(n, { variant: (c - 1) % 4, mirror: c === 5 }), at = f.end ? (c === 5 ? 0 : 60 + 66) : w / 2; if (f.end && c === 5) { fill(S, GR, x0, y0 + 16, w, foot - y0 - 16); PNG.blit(S, A, x0 + 192, foot - r0, { sx: 0, sy: src, w: 60, h: r0 }); piece(S, n, { variant: 0, mirror: true }, x0 + 192 - 66, foot + (b.pivot[1] - Math.round(top))); } else piece(S, n, { variant: (c - 1) % 4, mirror: c === 5 }, x0 + at, foot + (f.role === 'rockfall' ? 24 : Math.min(40, b.pivot[1] - Math.round(top)))); } }
       y0 += h + 10; });
     save('join-pieces', S);
   },
@@ -55,4 +55,4 @@ const SHEETS = {
   },
 };
 module.exports = { SHEETS };
-if (require.main === module) { const a = process.argv.slice(2); if (a.length === 1) SHEETS[a[0]](); else { const q = (a.length ? a : Object.keys(SHEETS)).slice(), one = () => { const n = q.shift(); if (!n) return; return new Promise(r => { const c = cp.spawn(process.execPath, [__filename, n], { stdio: 'inherit' }); c.on('close', r); }).then(one); }; for (let i = 0; i < Math.max(2, require('os').cpus().length); i++) one(); } }
+if (require.main === module) { const a = process.argv.slice(2); if (a.length === 1) { const [n, x] = a[0].split(':'); SHEETS[n](x && x.split(',')); } else { const q = (a.length ? a : Object.keys(SHEETS)).slice(), one = () => { const n = q.shift(); if (!n) return; return new Promise(r => { const c = cp.spawn(process.execPath, [__filename, n], { stdio: 'inherit' }); c.on('close', r); }).then(one); }; for (let i = 0; i < Math.max(2, require('os').cpus().length); i++) one(); } }

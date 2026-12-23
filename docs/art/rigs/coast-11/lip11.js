@@ -163,5 +163,11 @@
     for (let i = 0; i < d.idx.length; i++) { const v = d.idx[i]; if (!v) continue; const c = pal[v]; rgba[i * 4] = c[0]; rgba[i * 4 + 1] = c[1]; rgba[i * 4 + 2] = c[2]; rgba[i * 4 + 3] = v === SH1 ? 190 : v === SH2 ? 110 : 255; }
     return { W: d.W, H: d.H, line: d.line, rgba, idx: d.idx };
   }
-  C.LIP = { STRIPS, SUMMER, SOIL, ROCK, STONE }; C.lip = lip;
+  /* one tuft on its own, for the pieces: the same heavy mass. put(x, y, k) with k the grass colour, 0 darkest to 4 */
+  function tuft(put, y0, w, h, seed) {
+    const n = Math.max(3, Math.round(w / 7)), r = (a, b) => hash2(a, b, seed); let x = 0;
+    for (let j = 0; j < n; j++) { const wl = j === n - 1 ? w - x : Math.max(4, Math.round(w / n + (r(j, 1) - .5) * 4)), mid = (j + .5) / n * 2 - 1, len = h * (1 - .5 * mid * mid) * (.66 + .4 * r(j, 2)), up = Math.round((1 - mid * mid) * 5 * (.5 + .7 * r(j, 3))), lit = r(j, 4) < .55 && mid < .6;
+      for (let q = 0; q < wl && x + q < w; q++) { const u = Math.abs((q + .5) / wl * 2 - 1), d = Math.max(3, Math.round(len * (1 - .5 * Math.pow(u, 1.3)))); for (let k = -up; k < d; k++) { const t = k / d; let v = k < 3 ? 3 : t < .7 ? 2 : 1; if (lit && q > 0 && q < 3 && t < .45) v = k < 4 ? 4 : 3; if (q >= wl - 1 && j < n - 1 && k > 2) v = t > .4 ? 0 : 1; if (mid > .7) v = Math.min(v, 1); put(x + q, y0 + k, v); } } x += wl; }
+  }
+  C.LIP = { STRIPS, SUMMER, SOIL, ROCK, STONE, tuft }; C.lip = lip;
 })(typeof globalThis !== 'undefined' ? globalThis : window);
