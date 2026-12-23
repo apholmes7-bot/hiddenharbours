@@ -1,0 +1,96 @@
+{
+ "schema": "hidden-harbours/cmb-houses-piece@1",
+ "generatedBy": "cmb-houses-kit/bake.cjs, CmbHousesPieces 1.0 (2026-12-05: Group E)",
+ "key": "CmbHouses_Road_Lane_Bend_d2",
+ "piece": "road",
+ "kind": "cmbRoad",
+ "name": "A piece of road",
+ "defType": "SetPieceDef",
+ "scenes": [],
+ "ids": [],
+ "kitPiece": true,
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbHouses_Road_Lane_Bend_d2.png",
+  "w": 170,
+  "h": 110,
+  "pivotPx": [
+   113,
+   73
+  ],
+  "pivotUnity": [
+   0.664706,
+   0.336364
+  ],
+  "ppu": 32,
+  "dir": 2,
+  "glow": null,
+  "rowFacings": [],
+  "drawnAt": "a kit piece: no row places it yet"
+ },
+ "size": {
+  "w": 7,
+  "d": 7,
+  "h": 0.02,
+  "floor": 0
+ },
+ "bounds": {
+  "e": [
+   -3.5,
+   1.75
+  ],
+  "n": [
+   -3.5,
+   1.75
+  ],
+  "z": [
+   0.003,
+   0.003
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -3.5,
+  3.5,
+  -3.5,
+  3.5
+ ],
+ "layer": "floor",
+ "walk": "on",
+ "mount": "ground",
+ "colliders": [],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -3.5,
+  "pivotYOffsetUnits": -2.25,
+  "note": "on the floor layer: under everything that stands on it"
+ },
+ "stations": [],
+ "options": {
+  "s": "lane",
+  "shape": "bend"
+ },
+ "boards": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "tiling": {
+  "moduleM": 7,
+  "modulePx": [
+   224,
+   143.984
+  ],
+  "note": "Flat, one tone a surface, no edge step: a straight, bend, tee, end or mouth fills its 7 m cell to the pixel, so the pieces butt both ways. The Y is three cells square.",
+  "surface": {
+   "w": 3.5,
+   "mat": "gravelL",
+   "z": 0.003
+  }
+ }
+}

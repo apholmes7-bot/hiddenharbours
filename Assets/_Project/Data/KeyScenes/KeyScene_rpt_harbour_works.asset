@@ -1,0 +1,927 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5d4ebc05de4cf6957872faaf3cb719, type: 3}
+  m_Name: KeyScene_rpt_harbour_works
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef
+  Id: keyscene.rpt_harbour_works
+  DisplayName: the harbour works
+  RegionId: region.rice_point
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48431 bytes, sha256 7488e6b52cdd9c2e8aaa698d6b2901e00b4c7dfd88c96b6ec769e9757d1eca91, scene keyscene.rpt_harbour_works
+  Placed: 0
+  Pieces:
+  - Id: shed.rpt_store
+    Kind: building
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: harbourOffice
+    State: 
+    At: {x: -107.807, y: -83.51}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-26,-9.25]'
+    - Key: rpt.sizeM
+      Value: '[12,8,7.2]'
+    - Key: rpt.note
+      Value: 'the old store reopened as the harbour office and store: shingled, a board sign over the door, two gooseneck lamps, single-pane windows lit at night'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: structure.rpt_net_loft
+    Kind: building
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: netLoft
+    State: 
+    At: {x: -130.513, y: -64.417}
+    Z: 5.024
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-55,-3]'
+    - Key: rpt.sizeM
+      Value: '[8,14,8.5]'
+    - Key: rpt.note
+      Value: 'two storeys: a gear store below, a loft above for mending trawl nets, a loading door and beam in the gable; proposed on the shed pad (the package''s stage-3 cold store site)'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 5.024
+  - Id: structure.rpt_weigh_shed
+    Kind: building
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: weighShed
+    State: 
+    At: {x: -94.207, y: -68.08}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-21.2,10.75]'
+    - Key: rpt.sizeM
+      Value: '[3.6,4.4,4.3]'
+    - Key: rpt.note
+      Value: a small shed over the platform scale where the catch is weighed before the truck
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: prop.rpt_net_rack_1
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: netFrame
+    State: 
+    At: {x: -125.782, y: -72.579}
+    Z: 5.034
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-47,-8]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor (the mending rack)
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.034
+  - Id: prop.rpt_net_rack_2
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: netFrame
+    State: 
+    At: {x: -123.442, y: -68.16}
+    Z: 5.026
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-47,-3]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.026
+  - Id: prop.rpt_yard_net_pile
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: netPile
+    State: 
+    At: {x: -120.219, y: -64.209}
+    Z: 5.018
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-46,2]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.018
+  - Id: prop.rpt_yard_trawl_doors
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: trawlDoor
+    State: 
+    At: {x: -117.23, y: -60.7}
+    Z: 5.012
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-45,6.5]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.012
+  - Id: prop.rpt_net_reel
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: netReel
+    State: 
+    At: {x: -129.889, y: -76.062}
+    Z: 5.058
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-49,-13]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 5.058
+  - Id: prop.rpt_wire_reel_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: wireReel
+    State: 
+    At: {x: -120.999, y: -59.27}
+    Z: 5.021
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-49,6]'
+    - Key: rpt.sizeM
+      Value: '[1.4,1.1,1.4]'
+    - Key: rpt.note
+      Value: a timber drum of trawl warp on its side
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 5.021
+  - Id: prop.rpt_wire_reel_2
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptHarbour.js)
+    Piece: wireReel
+    State: 
+    At: {x: -118.503, y: -57.762}
+    Z: 5.019
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-47.5,8.5]'
+    - Key: rpt.sizeM
+      Value: '[1.4,1.1,1.4]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 5.019
+  - Id: prop.rpt_yard_wood_stack
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: woodStack
+    State: 
+    At: {x: -120.739, y: -86.564}
+    Z: 4.966
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-36,-18]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 4.966
+  - Id: prop.rpt_office_bench
+    Kind: setPiece
+    Owner: 
+    Kit: wharfDecor
+    Piece: bench
+    State: 
+    At: {x: -110.608, y: -88.41}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.uv
+      Value: '[-26.183,-14.891]'
+    - Key: rpt.reference
+      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.group
+      Value: ref
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: prop.rpt_yard_rack_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: yardRack
+    State: 
+    At: {x: -134.5, y: -76.5}
+    Z: 5.081
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[5.4,1.6,2]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 5.081
+  - Id: prop.rpt_yard_boat_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: yardBoat
+    State: 
+    At: {x: -121.8, y: -53.4}
+    Z: 5.031
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[6.2,2.4,1.9]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 5.031
+  - Id: prop.rpt_yard_cribbing_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: yardCribbing
+    State: 
+    At: {x: -93.2, y: -74.4}
+    Z: 3.676
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[3.6,2,1.3]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 3.676
+  - Id: prop.rpt_yard_scrap_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: yardScrap
+    State: 
+    At: {x: -137.6, y: -73.6}
+    Z: 5.081
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[3.4,1.8,1.1]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 5.081
+  - Id: prop.rpt_gear_nets_2
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearNets
+    State: 
+    At: {x: -124.6, y: -74.8}
+    Z: 5.037
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[3.6,2,0.9]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 5.037
+  - Id: prop.rpt_gear_bobbins_2
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearBobbins
+    State: 
+    At: {x: -119.6, y: -55.2}
+    Z: 5.026
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[3.4,0.9,0.5]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 5.026
+  - Id: prop.rpt_gear_bench_2
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: gearBench
+    State: 
+    At: {x: -90.6, y: -66.4}
+    Z: 4.017
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: 
+    Walk: 
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[2.4,0.8,0.8]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 4.017
+  - Id: prop.rpt_yard_mud_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: yardMud
+    State: 
+    At: {x: -130.5, y: -73.2}
+    Z: 5.049
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: ground
+    Walk: none
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[4.6,2.8,0]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 5.049
+  - Id: prop.rpt_yard_mud_2
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: yardMud
+    State: 
+    At: {x: -104.8, y: -89.2}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: ground
+    Walk: none
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[4.6,2.8,0]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: prop.rpt_yard_puddle_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: yardPuddle
+    State: 
+    At: {x: -112.8, y: -70.2}
+    Z: 4.05
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: ground
+    Walk: none
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[2.6,1.5,0]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 4.05
+  - Id: prop.rpt_yard_puddle_2
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: yardPuddle
+    State: 
+    At: {x: -101.6, y: -78.2}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: ground
+    Walk: none
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[2.6,1.5,0]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: prop.rpt_yard_puddle_3
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: yardPuddle
+    State: 
+    At: {x: -125, y: -79.8}
+    Z: 4.464
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: ground
+    Walk: none
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[2.6,1.5,0]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 4.464
+  - Id: prop.rpt_yard_tracks_1
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: yardTracks
+    State: 
+    At: {x: -107.4, y: -77.9}
+    Z: 4.05
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: ground
+    Walk: none
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[4.2,2.2,0]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 4.05
+  - Id: prop.rpt_yard_tracks_2
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: yardTracks
+    State: 
+    At: {x: -103.2, y: -77.7}
+    Z: 4.05
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: ground
+    Walk: none
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[4.2,2.2,0]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 4.05
+  - Id: prop.rpt_yard_tracks_3
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: yardTracks
+    State: 
+    At: {x: -111.6, y: -78}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: ground
+    Walk: none
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[4.2,2.2,0]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 4
+  - Id: prop.rpt_yard_tracks_4
+    Kind: setPiece
+    Owner: 
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: yardTracks
+    State: 
+    At: {x: -99, y: -77.5}
+    Z: 4
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: ground
+    Walk: none
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: rpt.pass
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[4.2,2.2,0]'
+    - Key: rpt.group
+      Value: A
+    - Key: rpt.groundZ
+      Value: 4
+  Lights: []
+  RetiredIds: []
+  PlacementIds: []

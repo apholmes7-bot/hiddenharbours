@@ -1,0 +1,115 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptShore 1.0 (Rice Point group C, 12-05)",
+ "key": "RptShore_wreckPlates",
+ "piece": "wreckPlates",
+ "kit": "RptShore (rice-point-kit)",
+ "name": "Plates fallen on each other",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_beached_trawler"
+ ],
+ "ids": [
+  "prop.rpt_wreck_plates_1"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptShore_wreckPlates.png",
+  "w": 152,
+  "h": 52,
+  "pivotPx": [
+   79,
+   40
+  ],
+  "pivotUnity": [
+   0.519737,
+   0.230769
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": null
+ },
+ "sizeM": {
+  "e": 4.7,
+  "n": 1.6,
+  "h": 1.1
+ },
+ "bounds": {
+  "e": [
+   -2.448,
+   2.257
+  ],
+  "n": [
+   -0.65,
+   0.75
+  ],
+  "z": [
+   -0.027,
+   1.05
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": [
+  -2.3,
+  2.3,
+  -0.5,
+  0.7
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -2.3,
+     -0.5
+    ],
+    [
+     2.3,
+     -0.5
+    ],
+    [
+     2.3,
+     0.7
+    ],
+    [
+     -2.3,
+     0.7
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.5,
+  "pivotYOffsetUnits": -0.321,
+  "southBoundary": [
+   [
+    -2.3,
+    -0.5
+   ],
+   [
+    2.3,
+    -0.5
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}

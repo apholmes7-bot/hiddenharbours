@@ -1,0 +1,144 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Hall",
+ "kind": "cmbYard",
+ "name": "After the supper: two picnic tables, tubs of flowers",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_hall",
+ "scene": "keyscene.cmb_village",
+ "at": [
+  -156.6,
+  -58.7
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_village, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Hall.png",
+  "w": 220,
+  "h": 48,
+  "pivotPx": [
+   114,
+   36
+  ],
+  "pivotUnity": [
+   0.518182,
+   0.25
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 6.91,
+  "d": 1.95
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "picnic",
+   "pts": [
+    [
+     -2.58,
+     -0.75
+    ],
+    [
+     -0.62,
+     -0.75
+    ],
+    [
+     -0.62,
+     0.95
+    ],
+    [
+     -2.58,
+     0.95
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "picnic",
+   "pts": [
+    [
+     0.32,
+     -0.5
+    ],
+    [
+     2.28,
+     -0.5
+    ],
+    [
+     2.28,
+     1.2
+    ],
+    [
+     0.32,
+     1.2
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "planterTub",
+   "pts": [
+    [
+     -3.58,
+     0.12
+    ],
+    [
+     -2.82,
+     0.12
+    ],
+    [
+     -2.82,
+     0.88
+    ],
+    [
+     -3.58,
+     0.88
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "planterTub",
+   "pts": [
+    [
+     2.57,
+     -0.08
+    ],
+    [
+     3.33,
+     -0.08
+    ],
+    [
+     3.33,
+     0.68
+    ],
+    [
+     2.57,
+     0.68
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.75,
+  "pivotYOffsetUnits": -0.482,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

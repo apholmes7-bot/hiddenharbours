@@ -1,0 +1,121 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_Cottage_3",
+ "kind": "cmbYard",
+ "name": "A ring of chairs about the fire",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_resort_cottage_3",
+ "scene": "keyscene.cmb_resort",
+ "at": [
+  292.6,
+  -69.4
+ ],
+ "z": 6,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_resort, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_Cottage_3.png",
+  "w": 159,
+  "h": 94,
+  "pivotPx": [
+   86,
+   60
+  ],
+  "pivotUnity": [
+   0.540881,
+   0.361702
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 4.96,
+  "d": 4
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "lawnChairs",
+   "pts": [
+    [
+     -2,
+     -2
+    ],
+    [
+     2,
+     -2
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     -2,
+     2
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "bucket",
+   "pts": [
+    [
+     1.92,
+     0.42
+    ],
+    [
+     2.28,
+     0.42
+    ],
+    [
+     2.28,
+     0.78
+    ],
+    [
+     1.92,
+     0.78
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "planterTub",
+   "pts": [
+    [
+     -2.68,
+     0.32
+    ],
+    [
+     -1.92,
+     0.32
+    ],
+    [
+     -1.92,
+     1.08
+    ],
+    [
+     -2.68,
+     1.08
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -2,
+  "pivotYOffsetUnits": -1.286,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

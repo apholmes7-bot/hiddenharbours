@@ -651,9 +651,9 @@ Shader "HiddenHarbours/TerrainSplat"
                 if (_RoadLoaded > 0.5)
                     col = RF4Over(col, wp, TerrainSky());
 
-                // Snow stays under the road, on exposed ground above spring high water.
+                // Read the same relit floor and bank field as the bare ground.
                 // The margin may move inland, never seaward.
-                [branch] if (!RF4Covered && _FoliageSnow > 0 && e > _SnowCoast.x)
+                [branch] if (_FoliageSnow > 0 && e > _SnowCoast.x)
                 {
                     float2 px = floor(wp * ppm);
                     float fleck = SnowGrain(px);
@@ -662,6 +662,28 @@ Shader "HiddenHarbours/TerrainSplat"
                     float field = w[0] + w[1] + w[8] + w[9] + w[12] + w[18] + w[21] + w[22] + w[23];
                     float eligible = field + w[2] * _SnowGround.x + (w[3] + w[5] + w[11]) * _SnowGround.y;
                     float crumble = .22 * (chip - .5) + .15 * (fleck - .5);
+                    float2 bankUV = (wp - _SnowBankRect.xy) * _SnowBankRect.zw;
+                    float2 coverBank = _SnowBankRect.z > 0 && all(saturate(bankUV) == bankUV) ?
+                        SAMPLE_TEXTURE2D_LOD(_SnowBanks, sampler_LinearClamp, bankUV, 0).rg : 0;
+                    [branch] if (RF4Covered)
+                    {
+                        // RoadKit4's vegetation class covers sedge, ditches and verges.
+                        // The gutter is unmarked conc2. Leave paint, brick, kerb faces
+                        // and wheel paths clear except within the foot of a wall or post.
+                        int2 grid = RF4Pixel(wp);
+                        int slot = RF4Slot(grid);
+                        float4 light = RF4LoadLight(slot, grid);
+                        float4 detail = RF4LoadDetail(slot, grid);
+                        float3 swatch = RF4Pal(slot, (int)light.a >> 3, 2);
+                        bool gutter = all(abs(swatch - float3(142,143,135)) < .5) && !any(detail.rg);
+                        bool soft = detail.b == 0 || detail.b == 112;
+                        field = soft ? 1 : 0;
+                        // A little slush on the road kit's gravel fines.
+                        bool fines = all(abs(swatch - float3(151,138,116)) < .5);
+                        eligible = soft ? .80 : gutter ? .61 : fines ? .28 : 0;
+                        if (light.g != RF4_ROLE_FLOOR) eligible = 0;
+                        track = 0;
+                    }
                     float winter = saturate(4 * _FoliageSnow);
                     float melt = 1 - smoothstep(.38,.95,_FoliageSnow);
                     // Winter stubble keeps the native ground's grain. A surviving
@@ -671,9 +693,7 @@ Shader "HiddenHarbours/TerrainSplat"
                     float threshold = .65 * bank + .35 * chip + crumble * .25;
                     [branch] if (melt > 0)
                     {
-                        float2 bankUV = (wp - _SnowBankRect.xy) * _SnowBankRect.zw;
-                        float shelter = _SnowBankRect.z > 0 ?
-                            SAMPLE_TEXTURE2D_LOD(_SnowBanks, sampler_LinearClamp, bankUV, 0).r : 0;
+                        float shelter = coverBank.r;
                         float2 d = 1.5 / max(_HeightWorldSize.xy, float2(.01,.01));
                         float ne = SAMPLE_TEXTURE2D_LOD(_HeightTex, sampler_HeightTex, uv + d, 0).r;
                         float sw = SAMPLE_TEXTURE2D_LOD(_HeightTex, sampler_HeightTex, uv - d, 0).r;
@@ -685,11 +705,16 @@ Shader "HiddenHarbours/TerrainSplat"
                         float island = .32*bankScale + .48*bank + .20*chip + .22*crumble;
                         threshold = lerp(threshold, max(.025,island + .04 - .48*shelter - .25*hollow), melt);
                     }
+                    // A low broken lip sits against foundations, including on paving.
+                    float foot = coverBank.g;
+                    eligible = max(eligible, foot);
+                    float scallop = TSA_VNoise(wpx * 1.7, 57);
+                    threshold += .16 * (scallop - .5) + .13 * saturate(track * 3);
                     if (e > _SnowCoast.x + _SnowCoast.y * saturate(bank + crumble))
                     {
-                        if (track >= _SnowGround.z + crumble)
+                        if (track >= _SnowGround.z + crumble && foot < .35)
                             col *= lerp(float3(1,1,1), float3(0.49,0.57,0.65) * (1-.23*melt), winter);
-                        else if (eligible * _FoliageSnow > threshold)
+                        else if (eligible > 0 && eligible * _FoliageSnow > max(.01, threshold))
                         {
                             // Eight compass bearings, locked to world texels so wind
                             // shifts cannot slide the drift marks across the ground.
@@ -698,8 +723,15 @@ Shader "HiddenHarbours/TerrainSplat"
                             if (dot(axis,axis) < .5) axis = float2(1,0);
                             float2 drift = float2(dot(px,axis),dot(px,float2(-axis.y,axis.x)));
                             float driftMark = SnowGrain(floor(drift / float2(9,1)));
-                            float3 snow = fleck < .003 ? _SnowShade.rgb :
-                                driftMark < .012 && fleck < .84 ? _SnowMiddle.rgb : _SnowLight.rgb;
+                            float wave = TSA_VNoise(drift / float2(160,13), 59);
+                            float lee = .27 * bank + .60 * wave + .13 * scallop;
+                            float3 snow = lee > .76 ? _SnowShade.rgb :
+                                lee > .61 || driftMark < .045 ? _SnowMiddle.rgb : _SnowLight.rgb;
+                            snow = lerp(_SnowLight.rgb, snow, .48);
+                            float tuft = SnowGrain(floor(px / float2(2,4)));
+                            float bare = saturate((threshold - eligible * _FoliageSnow + .26) * 4);
+                            if (field > .3 && tuft < .13 * bare && fleck < .72)
+                                snow = lerp(snow, col, .76);
                             col = snow * lerp(_SnowDusk.rgb, float3(1,1,1), saturate(1 + 5 * _SunElevation));
                         }
                     }

@@ -1,0 +1,121 @@
+{
+ "schema": "hidden-harbours/cmb-yard-piece@1",
+ "generatedBy": "cmb-yard-kit/bake.cjs, CmbYardPieces 1.0",
+ "key": "CmbYard_BoatShed",
+ "kind": "cmbYard",
+ "name": "Work spilling out of the shed: planks on sawhorses, paint, a dory keel up",
+ "defType": "SetPieceDef",
+ "near": "structure.cmb_marina_shed",
+ "scene": "keyscene.cmb_marina_ashore",
+ "at": [
+  233.2,
+  -118.2
+ ],
+ "z": 3.4,
+ "standsOn": "ground",
+ "rows": "one new row in keyscene.cmb_marina_ashore, unplaced",
+ "units": "metres, map axes (x east, y north) from the group’s own ground point (the pivot); always drawn at facing 4",
+ "sprite": {
+  "file": "CmbYard_BoatShed.png",
+  "w": 149,
+  "h": 87,
+  "pivotPx": [
+   87,
+   57
+  ],
+  "pivotUnity": [
+   0.583893,
+   0.344828
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": null
+ },
+ "size": {
+  "w": 4.72,
+  "d": 3
+ },
+ "layer": "raised",
+ "walk": "solid",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "dory",
+   "pts": [
+    [
+     -2.4,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1.5
+    ],
+    [
+     -2.4,
+     1.5
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "sawhorses",
+   "pts": [
+    [
+     -1.65,
+     -1.5
+    ],
+    [
+     1.05,
+     -1.5
+    ],
+    [
+     1.05,
+     -0.6
+    ],
+    [
+     -1.65,
+     -0.6
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "barrel",
+   "pts": [
+    [
+     -2.72,
+     -1.22
+    ],
+    [
+     -2.08,
+     -1.22
+    ],
+    [
+     -2.08,
+     -0.58
+    ],
+    [
+     -2.72,
+     -0.58
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -1.5,
+  "pivotYOffsetUnits": -0.964,
+  "note": "YSortSprite.SortPivotYOffset: the south edge of its nearest thing"
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}

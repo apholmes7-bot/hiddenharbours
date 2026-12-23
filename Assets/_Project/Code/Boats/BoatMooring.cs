@@ -296,6 +296,22 @@ namespace HiddenHarbours.Boats
                     _rb.linearVelocity = Vector2.zero;
                 }
             }
+            if ((IsRooted || IsMadeFast) && _boat != null && _boat.Hull != null)
+            {
+                var slot = _boat.Berths.At(_boat.BerthRegionId, _rb.position);
+                if (slot != null && slot.Fits(_boat.Hull))
+                {
+                    var outline = HullFootprint.FromBowDirection(_rb.position, transform.up,
+                        _boat.Hull.LengthMeters, HullPresence.HalfBeamOf(_boat.Hull));
+                    Vector2 offset = slot.FenderOffset(outline);
+                    if (offset.sqrMagnitude > 0f && _boat.Berths.IntersectsDeck(_boat.BerthRegionId, outline))
+                    {
+                        _rb.position += offset;
+                        var normal = offset.normalized;
+                        _rb.linearVelocity -= normal * Mathf.Min(0f, Vector2.Dot(normal, _rb.linearVelocity));
+                    }
+                }
+            }
             _lastHullPosition = _rb.position;
             _hasHullPosition = true;
         }
@@ -344,15 +360,22 @@ namespace HiddenHarbours.Boats
             UpdateRopeVisual();
         }
 
-        /// <summary>
-        /// ROOT the rope to a fixed ground spot — the player drops the line at <paramref name="groundPoint"/>
-        /// (their feet) and is free to roam. The boat now tethers to that fixed point. Idempotent: re-rooting
-        /// just updates the spot.
-        /// </summary>
+        public bool BerthRefused()
+        {
+            EnsureRefs();
+            if (_boat == null || _boat.Hull == null) return false;
+            var slot = _boat.Berths.At(_boat.BerthRegionId, transform.position);
+            if (slot != null ? slot.Fits(_boat.Hull) :
+                !_boat.Berths.IntersectsDeck(_boat.BerthRegionId, transform, _boat.Hull)) return false;
+            PlayerBerth.Refuse();
+            return true;
+        }
+
+        /// <summary>Drop the painter at the walker's feet, releasing the walker.</summary>
         public void Root(Vector2 groundPoint)
         {
             if (State == MooringState.MadeFastToCleat) return;   // she is on a cleat, not on the ground
-            EnsureRefs();
+            if (BerthRefused()) return;
             ReleaseWalker();
             _anchor = new FixedAnchor(groundPoint);
             State = MooringState.RootedToGround;
@@ -398,7 +421,7 @@ namespace HiddenHarbours.Boats
             if (boatCleat == null || shoreCleat == null) return false;
             if (boatCleat.Side != CleatSide.Boat || shoreCleat.Side != CleatSide.Shore) return false;
 
-            EnsureRefs();
+            if (BerthRefused()) return false;
             ReleaseWalker();
             _boatCleat = boatCleat;
             _madeFastVisual = transform.Find(BoatHullSkinner.VisualChildName);

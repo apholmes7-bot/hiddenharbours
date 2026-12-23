@@ -1,0 +1,158 @@
+{
+ "schema": "hidden-harbours/cmb-houses-piece@1",
+ "generatedBy": "cmb-houses-kit/bake.cjs, CmbHousesPieces 1.0 (2026-12-05: Group E)",
+ "key": "CmbHouses_FarmGate_Open_d6",
+ "piece": "farmGate",
+ "kind": "cmbFarmGate",
+ "name": "A five-bar farm gate",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_fork"
+ ],
+ "ids": [
+  "prop.cmb_south_farm_gate"
+ ],
+ "kitPiece": false,
+ "reuses": null,
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbHouses_FarmGate_Open_d6.png",
+  "w": 108,
+  "h": 115,
+  "pivotPx": [
+   104,
+   76
+  ],
+  "pivotUnity": [
+   0.962963,
+   0.33913
+  ],
+  "ppu": 32,
+  "dir": 6,
+  "glow": null,
+  "rowFacings": [
+   6
+  ],
+  "drawnAt": "the rows’ own facing"
+ },
+ "size": {
+  "w": 3.5,
+  "d": 3.2,
+  "h": 1.5,
+  "floor": 0
+ },
+ "bounds": {
+  "e": [
+   -1.85,
+   1.85
+  ],
+  "n": [
+   -0.1,
+   3.23
+  ],
+  "z": [
+   0,
+   1.5
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -1.85,
+  1.85,
+  -0.12,
+  0.12
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "a post",
+   "pts": [
+    [
+     -1.85,
+     -0.1
+    ],
+    [
+     -1.65,
+     -0.1
+    ],
+    [
+     -1.65,
+     0.1
+    ],
+    [
+     -1.85,
+     0.1
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "a post",
+   "pts": [
+    [
+     1.65,
+     -0.1
+    ],
+    [
+     1.85,
+     -0.1
+    ],
+    [
+     1.85,
+     0.1
+    ],
+    [
+     1.65,
+     0.1
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "what": "the gate, swung back",
+   "pts": [
+    [
+     -1.68,
+     0.1
+    ],
+    [
+     -1.58,
+     0.1
+    ],
+    [
+     -1.58,
+     3.2
+    ],
+    [
+     -1.68,
+     3.2
+    ]
+   ]
+  }
+ ],
+ "decks": [],
+ "sort": {
+  "southEdgeM": -0.1,
+  "pivotYOffsetUnits": -0.064,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [],
+ "options": {
+  "open": true
+ },
+ "boards": [],
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ }
+}
