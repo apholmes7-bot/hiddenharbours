@@ -33,7 +33,7 @@ function plan(ctx) { const N = ctx.NineMileCreek1, S = R.record('street'), W = R
   s('corner_block', 'nmDressRail', -4.7, 3.2, BARE); s('corner_block', 'nmBread', 2.4, 3.2); s('corner_block', 'nmChalk', 1.1, 3.15, { opts: { word: 'BREAD' } }); s('corner_block', 'nmCafe', 4.3, 4.3, { season: 'summer', opts: { um: 'awnG', um2: 'cream' } }); s('corner_block', 'nmPlanter', 2.98, 0.5, { season: 'summer', opts: { m: 'red' } }); s('corner_block', 'nmPlanter', 2.98, 0.5, { season: 'winter', opts: { winter: 1 } });
   s('chandlery', 'nmOilskinRack', -2.6, 3.0); s('chandlery', 'nmTrapSale', 1.7, 3.02); s('chandlery', 'mound:ropeHeap', -4.0, 0.6);
   s('east_corner', 'nmBarberBench', 1.4, 2.95); s('east_corner', 'nmCafe', -5.1, 1.7, { season: 'summer', opts: { um: 'awnG', um2: 'cream' } }); s('east_corner', 'nmChalk', -2.9, 2.9);
-  s('east_block', 'nmCrates', -4.6, .7); s('east_block', 'nmChalk', -2.6, 3.0, { opts: { word: 'FISH' } }); s('east_block', 'nmPlanter', 8.4, 0.16, { season: 'summer' }); s('east_block', 'nmPlanter', 8.4, 0.16, { season: 'winter', opts: { winter: 1 } });
+  s('east_block', 'nmCrates', -3.4, .7); s('east_block', 'nmChalk', -2.6, 3.0, { opts: { word: 'FISH' } }); s('east_block', 'nmPlanter', 8.4, 0.16, { season: 'summer' }); s('east_block', 'nmPlanter', 8.4, 0.16, { season: 'winter', opts: { winter: 1 } });
   s('east_decker', 'nmPlanter', 4.9, 1.6, { season: 'summer' }); s('east_decker', 'nmSledge', 3.0, 3.1, WIN);
   s('gallery', 'nmEasel', -4.3, 0.55, BARE); s('gallery', 'nmPlanter', 5.3, 0.5, { season: 'summer', opts: { m: 'red' } }); s('pharmacy', 'nmBench', -3.3, 0.55); s('wine', 'nmWineBarrels', -3.0, 0.5); s('post_office', 'nmParcels', -3.4, 0.5); 
   // kerb and gutter
