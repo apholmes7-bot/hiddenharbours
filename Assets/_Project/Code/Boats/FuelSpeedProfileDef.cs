@@ -31,7 +31,7 @@ namespace HiddenHarbours.Boats
         public IFuelBurnBySpeed CreateModel(float measuredCruiseSpeedMps, in FuelSettings legacySettings)
         {
             if (Hull == null || Curve == null) throw new InvalidOperationException("Incomplete fuel speed profile.");
-            bool hasFuelEngine = Hull.FuelCapacityLitres > 0f && Hull.Propulsion != PropulsionType.Oars;
+            bool hasFuelEngine = Hull.HasFuelEngine;
             return FuelBurnBySpeed.FromLegacyReference(Curve.Curve, measuredCruiseSpeedMps,
                 Hull.FullThrottleLitresPerHour, Curve.ReferenceCruiseThrottle, hasFuelEngine, legacySettings);
         }
