@@ -212,7 +212,8 @@ namespace HiddenHarbours.Art
                     if (!masks.TryGetValue(source, out var mask))
                     {
                         string sheet = source.name;
-                        if (creek || sheet.StartsWith("Village_", System.StringComparison.Ordinal) ||
+                        if (creek || sheet.StartsWith("Rpt", System.StringComparison.Ordinal) ||
+                            sheet.StartsWith("Village_", System.StringComparison.Ordinal) ||
                             sheet.StartsWith("Yard_", System.StringComparison.Ordinal) ||
                             sheet.StartsWith("NmcCreek_creekHouse_", System.StringComparison.Ordinal) ||
                             sheet.StartsWith("TavernStreet_", System.StringComparison.Ordinal))

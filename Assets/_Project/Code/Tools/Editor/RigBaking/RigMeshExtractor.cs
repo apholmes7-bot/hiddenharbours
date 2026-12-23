@@ -2081,6 +2081,17 @@ namespace HiddenHarbours.Tools.RigBaking
             if (g == "RptWreck")
                 host.Execute(@"(function(t) {
                     for (var k of ['W','H','PX','pivot','defaultElev','KEY','render']) RptWreck[k] = t[k];
+                    // The shipped facet table has sixteen rows. Drop unused parent
+                    // materials, merge identical paint and reuse the nearest ramps
+                    // for one glass, five dark and four plywood faces.
+                    var alias = { hull:'wPaint', glas:'wPaint', dark:'wHole', wPly:'wood' };
+                    var faces = RptWreck.faceList(), used = {};
+                    faces.forEach(function(f) {
+                        f.mat = alias[f.mat] || f.mat;
+                        used[f.mat] = RptWreck.MATS[f.mat];
+                    });
+                    RptWreck.MATS = used;
+                    RptWreck.faceList = function() { return faces; };
                 })(SternTrawlerIso.byId('stern_trawler'));");
             if (!host.EvaluateBool($"typeof {g} === 'object' && {g} !== null"))
                 throw new InvalidOperationException(

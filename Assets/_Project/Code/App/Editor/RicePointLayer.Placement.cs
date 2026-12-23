@@ -22,7 +22,7 @@ namespace HiddenHarbours.App.Editor
             var root = Child(scene.GetRootGameObjects().Single(o => o.name == "LandRegion").transform,
                 Root, Vector2.zero).transform;
             Place(root, "Harbour", "wharf");
-            if (!File.Exists(MeshPath)) BakeWreck();
+            if (!File.Exists(VisualPath) || !File.Exists(MeshPath)) BakeWreck();
             RicePointWrecks.Ensure(scene, plan);
             Place(root, "Shore", "beached_trawler");
             Place(root, "Harbour", "harbour_works");
@@ -46,6 +46,7 @@ namespace HiddenHarbours.App.Editor
                 foreach (var item in harbour) pieces.Add(item.Key, item.Value);
                 rows.AddRange(shared);
             }
+            var settings = Read(Settings);
             var placed = new HashSet<string>();
             foreach (var row in rows.Where(r => r.Get("scene").Text == record.Id))
             {
@@ -53,7 +54,8 @@ namespace HiddenHarbours.App.Editor
                 var source = record.Pieces.Single(p => p.Id == id);
                 if (Vector2.Distance(source.At, At(row)) > .002f || !placed.Add(id))
                     throw new InvalidDataException("Stale placement " + id);
-                var go = Child(parent, id, At(row));
+                var offset = settings.Get("offsets").Get(id);
+                var go = Child(parent, id, At(row) + (offset == null ? Vector2.zero : XY(offset)));
                 if (row.Get("run")?.Kind == Json.Of.Object)
                     Run(go, row, pieces);
                 else
@@ -63,10 +65,21 @@ namespace HiddenHarbours.App.Editor
                         go.transform.localPosition += Vector3.up * (source.Z -
                             record.Pieces.Single(p => p.Id == source.MountHost).Z) * IsoGround.HeightScale;
                     Draw(go, piece, Number(piece.Info.Get("sort").Get("southEdgeM")));
+                    Fit(go, piece, settings);
                 }
             }
+            if (key == "wharf")
+                foreach (var post in settings.Get("posts").Items)
+                    Post(parent, post.Get("id").Text, At(post), settings);
             foreach (var p in record.Pieces)
-                if (!placed.Contains(p.Id) && Reference(parent, p)) placed.Add(p.Id);
+            {
+                if (p.Piece == "lampPole")
+                {
+                    if (key != "wharf") Post(parent, p.Id, p.At, settings);
+                    placed.Add(p.Id);
+                }
+                else if (!placed.Contains(p.Id) && Reference(parent, p)) placed.Add(p.Id);
+            }
             record.Placed = true;
             record.PlacementIds = record.Pieces.Where(p => placed.Contains(p.Id)).Select(p => p.Id).ToArray();
             EditorUtility.SetDirty(record);

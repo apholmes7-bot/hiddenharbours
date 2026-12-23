@@ -1,0 +1,61 @@
+{
+  "posts": [
+    {
+      "id": "prop.rpt_wharf_lamp_1",
+      "at": [
+        -92.35,
+        -77.83
+      ]
+    },
+    {
+      "id": "prop.rpt_wharf_lamp_2",
+      "at": [
+        -78.628,
+        -83.965
+      ]
+    },
+    {
+      "id": "prop.rpt_wharf_lamp_3",
+      "at": [
+        -58.665,
+        -91.139
+      ]
+    },
+    {
+      "id": "prop.rpt_wharf_lamp_4",
+      "at": [
+        -66.45,
+        -105.8
+      ]
+    },
+    {
+      "id": "prop.rpt_wharf_lamp_5",
+      "at": [
+        -64.95,
+        -122.1
+      ]
+    }
+  ],
+  "postReach": 8,
+  "postIntensity": 0.65,
+  "postHeight": 7.8,
+  "buildingFittingWidth": 0.3,
+  "offsets": {
+    "structure.rpt_ice_house": [
+      -1,
+      1
+    ],
+    "prop.rpt_ice_chute": [
+      -1,
+      1
+    ],
+    "shed.rpt_store": [
+      0,
+      -1.6
+    ],
+    "prop.rpt_office_bench": [
+      0,
+      0
+    ]
+  }
+}
