@@ -33,6 +33,30 @@ namespace HiddenHarbours.Tests.PlayMode
         };
 
         [Test]
+        public void PoweredMeshesPublishBothEndsOfTheirLightingRig()
+        {
+            int powered = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:VehicleMeshDef", new[] { "Assets/_Project/Data/Vehicles/Meshes" }))
+            {
+                var def = AssetDatabase.LoadAssetAtPath<VehicleMeshDef>(AssetDatabase.GUIDToAssetPath(guid));
+                if (def.name.StartsWith("trailer", System.StringComparison.OrdinalIgnoreCase)) continue;
+                Assert.IsNotEmpty(def.HeadLenses, def.name);
+                Assert.IsNotEmpty(def.TailLenses, def.name);
+                foreach (var head in def.HeadLenses)
+                {
+                    Assert.Greater(head.z, 0, def.name);
+                    foreach (var tail in def.TailLenses)
+                    {
+                        Assert.Greater(head.y, tail.y, def.name);
+                        Assert.Greater(tail.z, 0, def.name);
+                    }
+                }
+                powered++;
+            }
+            Assert.GreaterOrEqual(powered, 53);
+        }
+
+        [Test]
         public void SurveyFramesAreDistinct()
         {
             var names = new System.Collections.Generic.HashSet<string>();
@@ -114,7 +138,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 clock.TimeScale = 0;
                 Debug.Log($"Survey {period.Item1} {clock.HourOfDay} snow {Shader.GetGlobalFloat(FoliageSnowBridge.CoverageProperty)}");
                 if (period.Item1 == "night")
-                    foreach (var mount in Object.FindObjectsByType<UnityEngine.Rendering.SortingGroup>(FindObjectsSortMode.None))
+                    foreach (var mount in Object.FindObjectsByType<UnityEngine.Rendering.SortingGroup>())
                         if (mount.name.StartsWith("Midwinter "))
                             Debug.Log("Survey mount " + mount.transform.parent.name);
                 foreach (var view in Views)
