@@ -425,9 +425,18 @@ FAO, [Atlantic mackerel](https://www.fao.org/fi/static-media/FI/CDrom/ARTFIMED/A
 it would be less than a pixel, and it would blur the difference from cod. FAO gives mackerel bars on the back only and nothing on the
 belly, as drawn. NOAA also names a thin dark streak below the bars; it is left out.
 
-## 6. Data proposals (nothing is changed; all wait for the director's yes)
+## 6. Data proposals (nothing is changed here)
 
-**A. Four empty descriptions** (`Flavor` in `Assets/_Project/Data/Fish/`), built on `docs/design/fish-and-content.md`:
+**Decided by the director:**
+
+1. **A:** the four descriptions below, as written.
+2. **C:** cunner is the easy summer fish at St Peters. Winter flounder's season stays as it is.
+3. **D:** haddock also bites on the South Water Bank. It stays on the deep mud too, as today.
+4. **Icons lie level,** as delivered, not on the diagonal.
+
+Still to do on the game side: put A, C and D into the assets. The length ranges in B are for information: the game has no field for them.
+
+**A. Four empty descriptions, approved** (`Flavor` in `Assets/_Project/Data/Fish/`), built on `docs/design/fish-and-content.md`:
 
 | Asset | Words | Built on |
 |---|---|---|
@@ -455,16 +464,16 @@ Haddock, mackerel, pollock, bass and smelt are drawn longer at the heavy end tha
 size, so this is for the director to know, not something the art can change. NOAA gives haddock 1 to 3 feet, so the drawn
 83 cm is a real fish; it gives mackerel at most 16.5 inches (42 cm), FAO 50 cm, so the heavy mackerel is a giant.
 
-**C. A small, easy fish for St Peters in High Summer.** Recommended: **cunner.** Its season is already summer and autumn
+**C. A small, easy fish for St Peters in High Summer, approved: cunner.** Its season is already summer and autumn
 (`Cunner.asset`, `Seasons: 6`), it lives around ledges, wrecks and pilings (`FishEcology/Cunner.asset`), and
 `ShoreSpots/StPetersWharfHead.asset` already names it. It needs `region.st_peters` in its regions, and a scene that lists it as a catch. The
-other way is to open winter flounder's season to summer (`WinterFlounder.asset`, `Seasons: 5`, already at St Peters).
+other way, not taken, was to open winter flounder's season to summer (`WinterFlounder.asset`, `Seasons: 5`, already at St Peters).
 NOAA says it spawns inshore in winter and spring, which is what the present season follows. Not the other species, summer flounder.
 
-**D. Haddock on hard ground.** Its only ground is `SouthWaterDeepMud.asset`, soft mud at 70 m. Its own ecology file says firm sand, gravel,
-pebbles and clay (from NOAA). Recommended: add `fish.haddock` to `SouthWaterBank.asset`: rock and gravel at 35 m in the same
+**D. Haddock on hard ground, approved.** Its only ground is `SouthWaterDeepMud.asset`, soft mud at 70 m. Its own ecology file says firm sand, gravel,
+pebbles and clay (from NOAA). So add `fish.haddock` to `SouthWaterBank.asset`: rock and gravel at 35 m in the same
 region. That depth is in the Deep band, which haddock already has. `FishEcology/Haddock.asset` gives 40 to 150 m as typical, so 35 m is a
-little shallow. Whether it stays on the mud too is the director's choice.
+little shallow.
 
 ## 7. What still reads wrong
 
