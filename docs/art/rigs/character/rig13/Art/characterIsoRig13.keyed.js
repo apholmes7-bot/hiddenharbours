@@ -497,9 +497,24 @@
       for (const s of ['L', 'R']) { o.legs[s].p = vlerp(A.legs[s].p, Bi.legs[s].p, w); for (const a of ['yaw', 'pitch', 'roll', 'splay']) o.legs[s][a] = lp(A.legs[s][a] == null && a === 'splay' ? 0.10 : A.legs[s][a], Bi.legs[s][a] == null && a === 'splay' ? 0.10 : Bi.legs[s][a]);
         const pole = (s === 'L' ? [-0.12, -1, -0.1] : [0.12, -1, -0.1]); o.arms[s] = { c: vlerp(A.arms[s].c, Bi.arms[s].c, w), el: vlerp(A.arms[s].el || pole, Bi.arms[s].el || pole, w) }; }
       o.plant = { L: w < 0.5 ? A.plant.L : Bi.plant.L, R: w < 0.5 ? A.plant.R : Bi.plant.R }; o.face = w < 0.5 ? A.face : Bi.face; o.tool = w < 0.5 ? A.tool : Bi.tool; return o; }
+    /* 13.0 FEET ON THE FLOOR. These clips were keyed on the Fisher, hips at his height, so on a shorter body the feet hung in the air (rig 12: 5 to 9 cm on
+       four of the ten bodies, 37 cm on a child). The hips now come down until every planted foot reaches: by one amount through a loop, frame by
+       frame in a one-shot, whose ends already take the loop's. Hands kept by the chest come down with it; hands on a thing on the ground stay on it. A
+       body whose feet already reached is not touched. */
+    const LOWER = new WeakMap();
+    function hangs(J, K) { const D = K.D, rest = K.B.sk.rest, ix = K.B.sk.ix, Wp = bodyOf(J, K.B).Wp, lg = (D.thigh + D.shin) * 0.9985; let d = 0; for (const s of ['L', 'R']) if (J.plant[s]) { const h = fkp(Wp, rest[ix['hip_' + s]]), f = J.legs[s].p, hd = Math.hypot(h[0] - f[0], h[1] - f[1]); d = Math.max(d, h[2] - f[2] - Math.sqrt(Math.max(1e-6, lg * lg - hd * hd))); } return d > 5e-4 ? d : 0; }
+    function lowerBy(spec, K, J) { if (!spec.loop) return hangs(J, K); let M = LOWER.get(K.B); if (!M) LOWER.set(K.B, M = {}); if (M[spec.name] == null) { let d = 0; for (let k = 0; k < spec.frames; k++) d = Math.max(d, hangs(build(spec, k / spec.frames, K), K)); M[spec.name] = d; } return M[spec.name]; }
     function keyedPose(spec) {
       return function (u, I, K) {
-        const t = tOf(spec, u), bases = typeof spec.base === 'string' ? [[0, spec.base]] : spec.base;
+        const t = tOf(spec, u), J = build(spec, t, K), down = lowerBy(spec, K, J); if (down) J.pelvis.p = [J.pelvis.p[0], J.pelvis.p[1], J.pelvis.p[2] - down];
+        I.tool = null;
+        for (const k of ['pelvis', 'spine', 'chest', 'neck', 'head', 'legs', 'arms', 'face', 'plant']) I[k] = J[k];
+        if (spec.travel != null) I.pins.travel = { forward: spec.travel * t, perLoop: spec.travel };
+        I.meta = Object.assign({}, I.meta, { keyed: spec.name, t }); if (spec.rise != null) I.pins.climb = { rise: +(spec.rise * t).toFixed(4), perLoop: spec.rise };
+      };
+    }
+    function build(spec, t, K) {
+        const bases = typeof spec.base === 'string' ? [[0, spec.base]] : spec.base;
         let J = baseIntentAt(bases[0][1], K.B, K.o, t);
         for (let i = 1; i < bases.length; i++) { const t0 = bases[i - 1][0], t1 = bases[i][0];
           /* the blend into base i runs from the previous base's time to this one's, eased */
@@ -512,11 +527,7 @@
         for (const s of ['L', 'R']) { const A = J.arms[s]; if (A.w && A.k == null) A.k = 1; if (!A.w) delete A.k; }
         const air = spec.air || {}; J.plant = { L: J.plant.L, R: J.plant.R }; for (const s of ['L', 'R']) if (air[s]) J.plant[s] = !air[s].some((iv) => t > iv[0] + 1e-9 && t < iv[1] - 1e-9);
         if (spec.face && spec.face.length) { let f = null; for (const k of spec.face) if (t >= k[0] - 1e-9) f = k[1]; if (f) J.face = Object.assign({}, J.face, f); }
-        I.tool = null;
-        for (const k of ['pelvis', 'spine', 'chest', 'neck', 'head', 'legs', 'arms', 'face', 'plant']) I[k] = J[k];
-        if (spec.travel != null) I.pins.travel = { forward: spec.travel * t, perLoop: spec.travel };
-        I.meta = Object.assign({}, I.meta, { keyed: spec.name, t }); if (spec.rise != null) I.pins.climb = { rise: +(spec.rise * t).toFixed(4), perLoop: spec.rise };
-      };
+        return J;
     }
     const ITEM_KINDS = {
       crate: { shape: 'box', half: [0.25, 0.20, 0.175], mat: 'crate', top: 'crateTop', label: 'a fish crate, 0.50 m wide (x) x 0.40 deep (y) x 0.35 tall (z)' },

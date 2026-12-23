@@ -38,7 +38,7 @@
     "stance": "easy",
     "footwear": "rubber",
     "eyeHeight": "mid",
-    "eyeSpacing": "wide",
+    "eyeSpacing": "mid",
     "mouthHeight": "mid"
    },
    "fidgets": [
@@ -936,7 +936,7 @@
     "stance": "plain",
     "footwear": "shoes",
     "eyeHeight": "mid",
-    "eyeSpacing": "wide",
+    "eyeSpacing": "mid",
     "mouthHeight": "mid"
    },
    "fidgets": [
@@ -1306,7 +1306,7 @@
     "stance": "hips",
     "footwear": "rubber",
     "eyeHeight": "mid",
-    "eyeSpacing": "wide",
+    "eyeSpacing": "mid",
     "mouthHeight": "mid"
    },
    "fidgets": [
@@ -1397,7 +1397,7 @@
     "stance": "plain",
     "footwear": "sneakers",
     "eyeHeight": "mid",
-    "eyeSpacing": "wide",
+    "eyeSpacing": "mid",
     "mouthHeight": "mid"
    },
    "fidgets": [
@@ -1626,7 +1626,7 @@
     "stance": "folded",
     "footwear": "shoes",
     "eyeHeight": "mid",
-    "eyeSpacing": "wide",
+    "eyeSpacing": "mid",
     "mouthHeight": "mid"
    },
    "fidgets": [
@@ -1850,7 +1850,7 @@
     "stance": "folded",
     "footwear": "rubber",
     "eyeHeight": "mid",
-    "eyeSpacing": "wide",
+    "eyeSpacing": "mid",
     "mouthHeight": "mid"
    },
    "was": {
@@ -1934,7 +1934,7 @@
     "stance": "easy",
     "footwear": "shoes",
     "eyeHeight": "mid",
-    "eyeSpacing": "wide",
+    "eyeSpacing": "mid",
     "mouthHeight": "mid"
    },
    "proposed": "body, face, hair and clothes: nobody has drawn Danielle before",

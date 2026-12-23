@@ -22,7 +22,9 @@
   if (C.posesLoaded && C.posesLoaded()) throw new Error('characterIsoRig13.life.js: load this file before characterIsoRig13.poses.js');
   if (C.LIFE) return;
   const VERSION = '1.0.0', T = C.TAVERN.lib, DEG = Math.PI / 180, TAU = 2 * Math.PI;
-  const CLIPS = {}, POSE = {}, NAMES = [];
+  const CLIPS = {}, POSE = {}, NAMES = [], PAIRS = [];
+  /* two people on one clock: { name, a, b (the clips), at (b's pivot in a's frame), facing (b's, against a's), loops, frames: { what: k } } */
+  const pair = (o) => { PAIRS.push(o); };
   let L = null, BASE = null;
 
   // ---- small maths ----
@@ -75,7 +77,8 @@
     for (const s of SIDES) { I.legs[s].p = add(spin(J.legs[s].p, deg), at); I.legs[s].yaw = (J.legs[s].yaw || 0) + deg; if (I.arms[s].w) I.arms[s].w = add(spin(J.arms[s].w, deg), at); } return I; }
   const face = T.face;
   /* a blend of two intents by w, arms included (both hands taken in the chest's own frame) */
-  function mix(I, J0, J1, w, K) { copy(I, J0); L.blendIntent(I, J1, w); for (const s of SIDES) { const a = J0.arms[s], b = J1.arms[s]; if (w <= 0) { I.arms[s] = cp(a); continue; } if (w >= 1) { I.arms[s] = cp(b); continue; }
+  function mix(I, J0, J1, w, K) { copy(I, J0); L.blendIntent(I, J1, w); for (const s of SIDES) { const p0 = J0.legs[s].splay, p1 = J1.legs[s].splay; if (p0 != null || p1 != null) I.legs[s].splay = lerp(p0 == null ? 0.10 : p0, p1 == null ? 0.10 : p1, w); }
+    for (const s of SIDES) { const a = J0.arms[s], b = J1.arms[s]; if (w <= 0) { I.arms[s] = cp(a); continue; } if (w >= 1) { I.arms[s] = cp(b); continue; }
     if (a.c && b.c) I.arms[s] = { c: lerp3(a.c, b.c, w), el: lerp3(elOf(a, s), elOf(b, s), w) }; else I.arms[s] = { w: inReach(I, K, s, lerp3(handOf(J0, K, s, a), handOf(J1, K, s, b), w)), el: lerp3(elOf(a, s), elOf(b, s), w) }; } }
 
   // ---- pins ----
@@ -118,7 +121,10 @@
     const pts = []; for (const f of F) if (/^(torso|skirt|shawl)$/.test(String(f.part))) for (const v of f.v) pts.push(v);
     const near = (z, x, dz, dx) => pts.filter((p) => Math.abs(p[2] - z) < dz && Math.abs(p[0] - x) < dx);
     const trunk = F.filter((f) => /^(torso|shawl)$/.test(String(f.part))), tv = [].concat(...trunk.map((f) => f.v));
-    M = { front: (z, x) => { const q = near(z, x || 0, 0.07, 0.10); return q.length ? Math.max(...q.map((p) => p[1])) : 0.12; }, back: (z) => { const q = tv.filter((p) => Math.abs(p[2] - z) < 0.09); return q.length ? Math.min(...q.map((p) => p[1])) : -0.12; } };
+    /* the trunk's half width at a height, cut through its faces */
+    const side = (z) => { let m = 0; for (const f of trunk) for (let i = 0; i < f.v.length; i++) { const a = f.v[i], b = f.v[(i + 1) % f.v.length]; if ((a[2] - z) * (b[2] - z) <= 0 && a[2] !== b[2]) m = Math.max(m, Math.abs(a[0] + (b[0] - a[0]) * (z - a[2]) / (b[2] - a[2]))); } return m || 0.14; };
+    const av = []; for (const f of F) if (/^(upper|sleeve).*R$/.test(f.part)) for (const p of f.v) av.push(p[1]); const armR = av.length ? (Math.max(...av) - Math.min(...av)) / 2 : 0.09;   // his or her own arm, half as thick as it is
+    M = { armR, side: (z) => side(z), front: (z, x) => { const q = near(z, x || 0, 0.07, 0.10); return q.length ? Math.max(...q.map((p) => p[1])) : 0.12; }, back: (z) => { const q = tv.filter((p) => Math.abs(p[2] - z) < 0.09); return q.length ? Math.min(...q.map((p) => p[1])) : -0.12; } };
     SURF.set(K.B, M); return M; }
   /* the palm's place on the stomach, in the chest's frame: on the surface over the belt */
   const bellyC = (K, s, dx) => { const z = lerp(K.D.waistZ, K.D.chestZ, 0.15) - 0.06 * K.D.zs, M = surface(K), y = M ? M.front(z, 0) : 0.12; return [G(s) * (dx == null ? 0.035 : dx) * K.k.x, y + 0.030, z - K.D.chestZ]; };
@@ -128,6 +134,12 @@
   /* a level turn of the head, shared with the neck and, past what a neck does kindly, the chest */
   const look = (I, yaw, pitch) => { const c = Math.sign(yaw) * Math.max(0, Math.abs(yaw) - 46) * 0.6; I.chest.yaw += c * 0.6; I.spine.yaw += c * 0.4; I.neck.yaw += (yaw - c) * 0.42; I.head.yaw += (yaw - c) * 0.58; if (pitch) { I.neck.pitch += pitch * 0.4; I.head.pitch += pitch * 0.6; } };
   const pocketW = (I, K, s) => add(hip(I, K, s), [G(s) * 0.035 * K.k.x, 0.065 * K.k.l + 0.01, -0.055 * K.k.l]);
+  /* bend down (knees, then back) by as little as brings both shoulders within reach of what the hands go to: J is the pose it bends from */
+  function bend(K, J, tg, o) { o = Object.assign({ drop: 0.44, back: 0.13, lean: 74 }, o || {}); const at = (q) => { const I = cp(J), l = K.k.l; I.pelvis.p = [J.pelvis.p[0], J.pelvis.p[1] - o.back * q * l, J.pelvis.p[2] - o.drop * q * l]; I.pelvis.pitch = (J.pelvis.pitch || 0) + 0.20 * o.lean * q; I.spine.pitch += 0.45 * o.lean * q; I.chest.pitch += 0.35 * o.lean * q; I.neck.pitch -= 0.16 * o.lean * q; I.head.pitch -= 0.14 * o.lean * q; return I; };
+    const short = (I) => Math.max(...SIDES.filter((s) => tg[s]).map((s) => len(sub(tg[s], shoulder(I, K, s))))) - 0.955 * armLen(K); if (short(at(0)) <= 0) return at(0); let a = 0, b = 0; for (let i = 1; i <= 24; i++) { b = i / 24; if (short(at(b)) <= 0) break; a = b; } for (let i = 0; i < 10; i++) { const m = (a + b) / 2; if (short(at(m)) > 0) a = m; else b = m; } return at(b); }
+  /* a level walk at a speed the clip fixes for every body (two people under one load): u the cycle, v m/s (minus: backward), T its seconds */
+  function tread(I, K, u, v, T, o) { o = Object.assign({ beta: 0.62, lift: 0.045, width: 0.095, toe: 6 }, o || {}); const D = v * o.beta * T; I.plant = { L: true, R: true }; for (const s of SIDES) { const f = (((u + (s === 'R' ? 0.5 : 0)) % 1) + 1) % 1; let y, z = K.D.ankle, pitch = 0; if (f < o.beta) y = D / 2 - D * f / o.beta; else { const q = (f - o.beta) / (1 - o.beta); y = -D / 2 + D * sm(q); z += o.lift * K.k.l * Math.sin(Math.PI * q); pitch = (v > 0 ? lerp(16, -8, q) : lerp(-6, 14, q)) * Math.sin(Math.PI * q); I.plant[s] = false; }
+      I.legs[s] = { p: [G(s) * o.width * K.k.f, y + (o.y || 0), z], yaw: G(s) * o.toe, pitch }; } const c = Math.cos(TAU * (u - o.beta / 2)); I.pelvis.p = [0.022 * K.k.f * c, o.py || 0, K.D.pelvisZ - (o.drop || 0.03) * K.k.l + 0.008 * Math.cos(2 * TAU * (u - o.beta / 2))]; I.pelvis.roll = -1.5 * c; I.spine.roll = 1.3 * c; }
   const IDLE_ENDS = ['idle f0', 'idle f0'];
 
   /* ================= A3. waiting ================= */
@@ -159,7 +171,7 @@
 
   /* out to sea: the hand up as a visor, level, the eyes along the horizon from one side to the other */
   const VISOR = { brow: [0.082, 0.082, 0.082], chin: [0.11, 0.12, -0.08], chest: [0.12, 0.18, 0.18] };
-  clip('lookSea', { frames: 18, ms: 130, oneShot: true, group: 'wait', set: 'common', ends: IDLE_ENDS }, (t, u, I, K) => { const J0 = base(K, 'idle', 0), k = hump(t, 0.04, 0.28, 0.76, 0.98), q = clamp01(t < 0.5 ? t / 0.28 : (0.98 - t) / 0.22); copy(I, J0); shift(I, K, 0.7 * k); lean(I, 3.5 * k, 0.6);
+  clip('lookSea', { frames: 18, ms: 130, oneShot: true, group: 'wait', set: 'common', ends: IDLE_ENDS }, (t, u, I, K) => { const J0 = base(K, 'idle', 0), k = hump(t, 0.02, 0.36, 0.66, 1), q = clamp01(t < 0.5 ? t / 0.36 : (1 - t) / 0.36); copy(I, J0); shift(I, K, 0.7 * k); lean(I, 3.5 * k, 0.6);
     look(I, key(t, [[0, 0], [0.26, -10], [0.38, -34], [0.44, -34], [0.64, 30], [0.72, 30], [0.92, 0], [1, 0]]), -4 * k); const s = 'R', A = J0.arms[s], from = handOf(I, K, s, A), P = [from, chestPt(I, K, VISOR.chest), headPt(I, K, VISOR.chin), headPt(I, K, VISOR.brow)], e = sm(q) * 3, i = Math.min(2, Math.floor(e));
     const E = [elOf(A, s), [0.6, -0.6, -0.6], [0.9, -0.1, -0.7], [0.95, 0.10, -0.75]]; if (q > 0) I.arms[s] = { w: inReach(I, K, s, lerp3(P[i], P[i + 1], e - i)), el: lerp3(E[i], E[i + 1], e - i) };
     face(I, q >= 1 ? 'narrow' : 'open', q >= 1 ? 'knit' : 'flat', 'flat'); pin(I, { phase: q >= 1 ? 'looking out' : t < 0.5 ? 'hand up' : 'hand down', contact: { L: null, R: q >= 1 ? { what: 'own brow' } : null } }); });
@@ -181,7 +193,7 @@
 
   /* ================= A4. two people standing and talking =================
      talkStanding and listenNod are rig 12's and stay the talker and the listener; these are the greetings round them. */
-  clip('wave', { frames: 14, ms: 95, oneShot: true, group: 'talk', set: 'common', ends: IDLE_ENDS }, (t, u, I, K) => { const J0 = base(K, 'idle', 0), k = hump(t, 0.02, 0.26, 0.76, 0.98), w = Math.sin(TAU * (t - 0.26) * 5.2) * hump(t, 0.22, 0.30, 0.70, 0.80); copy(I, J0); shift(I, K, -0.6 * k); I.head.roll += 5 * k; I.head.yaw += 6 * k; I.chest.yaw -= 4 * k;
+  clip('wave', { frames: 14, ms: 95, oneShot: true, group: 'talk', set: 'common', ends: IDLE_ENDS }, (t, u, I, K) => { const J0 = base(K, 'idle', 0), k = hump(t, 0, 0.33, 0.67, 1), w = Math.sin(TAU * (t - 0.31) * 5.3) * hump(t, 0.29, 0.38, 0.62, 0.71); copy(I, J0); shift(I, K, -0.6 * k); I.head.roll += 5 * k; I.head.yaw += 6 * k; I.chest.yaw -= 4 * k;
     toward(I, K, 'R', J0.arms.R, chestPt(I, K, [0.315 + 0.085 * w, 0.12, 0.47 - 0.02 * Math.abs(w)]), k, [0.55, -0.35, -1], chestPt(I, K, [0.36, 0.17, 0.02])); face(I, 'open', k > 0.6 ? 'up' : 'flat', k > 0.3 ? 'smile' : 'flat'); pin(I, { phase: k >= 1 ? 'wave' : t < 0.5 ? 'hand up' : 'hand down' }); });
   clip('walkNod', { frames: 8, ms: 110, group: 'talk', set: 'common', travels: 'as walk' }, (t, u, I, K) => { const J = base(K, 'walk', u); copy(I, J); const n = Math.pow(bell(u, 0.10, 0.72), 1.3); I.neck.pitch += 7 * n; I.head.pitch += 15 * n; I.chest.pitch += 2.5 * n; I.head.yaw += 9 * bell(u, 0, 1); face(I, 'open', 'flat', 'smile'); pin(I, { phase: n > 0.5 ? 'nod' : 'walk', speed_mps: J.meta && J.meta.speed }); });
   clip('pointWay', { frames: 18, ms: 115, oneShot: true, group: 'talk', set: 'common', ends: IDLE_ENDS, points: '35 degrees to the right of his facing' }, (t, u, I, K) => { const J0 = base(K, 'idle', 0), k = hump(t, 0.06, 0.28, 0.76, 0.98), A = 35 * DEG, jab = 0.035 * (bell(t, 0.36, 0.48) + bell(t, 0.52, 0.64)); copy(I, J0); shift(I, K, 0.6 * k); I.chest.yaw += 12 * k; I.spine.yaw += 5 * k;
@@ -204,10 +216,72 @@
   clip('wornIdle', { frames: 8, ms: 260, group: 'need', set: 'common' }, (t, u, I, K) => { copy(I, base(K, 'idle', 0)); const b = Math.sin(TAU * u); I.pins = {}; shift(I, K, -0.7 - 0.15 * b); worn(I, K, b, 1); face(I, 'half', 'flat', 'flat'); if (u > 0.55 && u < 0.8) I.face.eyes = 'shut'; pin(I, { phase: 'worn out' }); });
   clip('wornWalk', { frames: 8, ms: 122, group: 'need', set: 'common', travels: '0.90 of walk' }, (t, u, I, K) => { const J = base(K, 'walk', u); copy(I, J); I.pins = {}; const c1 = Math.cos(TAU * u); I.pelvis.roll *= 1.35; I.spine.roll = (I.spine.roll || 0) * 1.3; worn(I, K, 0, 0.55); I.head.roll += 1.6 * c1; face(I, 'half', 'flat', 'flat'); const v = (J.meta && J.meta.speed || 0) * 110 / 122; I.meta.speed = +v.toFixed(3); pin(I, { phase: 'worn out', speed_mps: I.meta.speed }); });
 
+
+
+  /* ================= G. the children =================
+     Written on the two children; the clips are theirs alone (group 'child'). Lengths are metres on a body 1.31 m tall. */
+  const KID = 'the children';
+
+  /* a skip: step and hop, step and hop, the knee thrown up on the hop and the arms swung wide. While a foot is down it goes back by exactly the ground covered */
+  const SKIP = { frames: 10, ms: 80, speed: 1.25, foot: [[0, 0.125, 0], [1, 0.025, 0], [2, 0.030, 0.070], [3, 0.110, 0], [4, 0.010, 0], [5, -0.115, 0.072], [6, -0.105, 0.120], [7, 0.050, 0.200], [8, 0.150, 0.180], [9, 0.165, 0.070], [10, 0.125, 0]], pitch: [-6, 2, 26, -2, 3, 34, 46, 24, 4, -8, -6], down: [0, 1, 3, 4], up: [-0.022, -0.006, 0.050, -0.016, -0.010] };
+  clip('skip', { frames: SKIP.frames, ms: SKIP.ms, group: 'child', bodies: KID, travels: SKIP.speed + ' m/s' }, (t, u, I, K) => { copy(I, base(K, 'idle', 0)); I.pins = {}; const n = SKIP.frames, k = Math.round(u * n) % n, f = (u * n) % n, at = (tab, x) => { const i = Math.floor(x) % n, q = x - Math.floor(x); return lerp3(tab[i].slice(1).concat(0), tab[i + 1].slice(1).concat(0), q); };
+    I.plant = { L: false, R: false }; for (const s of SIDES) { const x = (f + (s === 'R' ? n / 2 : 0)) % n, p = at(SKIP.foot, x), i = Math.floor(x), pt = lerp(SKIP.pitch[i], SKIP.pitch[i + 1], x - i), dn = SKIP.down.indexOf(Math.round(x) % n) >= 0 && Math.abs(x - Math.round(x)) < 1e-6; I.legs[s] = dn ? rockFoot({ p: [G(s) * 0.070, p[0], K.D.ankle], yaw: G(s) * 4 }, pt > 3 ? pt : 0, K) : { p: [G(s) * 0.070, p[0], K.D.ankle + p[1] + (p[1] > 0 ? 0.012 : 0)], yaw: G(s) * 4, pitch: pt }; if (dn && pt > 3) I.legs[s].p[1] = p[0]; I.plant[s] = dn; }
+    const c = Math.cos(TAU * u), j = k % 5; I.pelvis.p = [-0.010 * c, 0.010, K.D.pelvisZ - 0.030 + SKIP.up[j]]; I.pelvis.yaw = 8 * c; I.chest.yaw = -13 * c; I.pelvis.roll = 2.4 * Math.sin(TAU * u); lean(I, j === 2 ? 3 : 6, 0.7); I.head.roll = 3 * Math.sin(TAU * u);
+    for (const s of SIDES) { const w = -G(s) * c; I.arms[s] = { c: [G(s) * (0.185 + 0.030 * Math.abs(w)), 0.03 + 0.19 * w, -0.150 + 0.070 * Math.abs(w)], el: [G(s) * 0.35, -1, -0.3] }; } face(I, 'open', 'up', 'smile'); I.meta.speed = SKIP.speed; pin(I, { phase: j === 2 ? 'hop' : 'step', speed_mps: SKIP.speed }); });
+
+  /* down at a rock pool: hunkered with one hand flat on the rock, the other stirring the water; down, a long look, up */
+  const POOL = { at: [0.060, 0.250, 0.035], stir: 0.028, rock: [-0.125, 0.235, 0.045] };
+  const poolSit = (K) => { const J = base(K, 'idle', 0); J.pins = {}; J.legs.L.p[1] += 0.03; J.legs.R.p[1] -= 0.02; J.legs.L.yaw = -16; J.legs.R.yaw = 16; const B = bend(K, J, { R: POOL.at, L: POOL.rock }, { drop: 0.62, back: 0.17, lean: 66 }); B.pins = {}; B.neck.pitch -= 9; B.head.pitch -= 12; return B; };
+  
+  const pool = (I, K, w, h) => { const J0 = base(K, 'idle', 0), J1 = poolSit(K); mix(I, J0, J1, w, K); I.pins = {}; toward(I, K, 'L', J0.arms.L, POOL.rock, sm(w * 1.15), [-0.8, -0.8, 0.1]); toward(I, K, 'R', J0.arms.R, h, sm(w * w), [0.6, -0.8, -0.2]); if (w < 1) delete I.want; };
+  const poolEnds = (I, K, w) => { if (w <= 0) I.face = cp(base(K, 'idle', 0).face); else face(I, 'open', 'up', 'flat'); pin(I, { phase: w >= 1 ? 'at the pool' : 'between', pool: { at: POOL.at.slice() }, contact: w >= 1 ? { L: { what: 'the rock' }, R: { what: 'the water' } } : { L: null, R: null } }); };
+  clip('poolDown', { frames: 6, ms: 95, oneShot: true, group: 'child', bodies: KID, ends: ['idle f0', 'poolLook f0'] }, (t, u, I, K) => { const w = sm(t); pool(I, K, t >= 1 ? 1 : w, POOL.at); poolEnds(I, K, t >= 1 ? 1 : w); });
+  clip('poolLook', { frames: 12, ms: 170, group: 'child', bodies: KID }, (t, u, I, K) => { const st = u < 0.5 ? Math.sin(TAU * u * 2) : 0, c2 = u < 0.5 ? 1 - Math.cos(TAU * u * 2) : 0, pk = bell(u, 0.55, 0.95), h = add(POOL.at, [POOL.stir * st, 0.5 * POOL.stir * c2 + 0.02 * pk, 0.020 * pk]); pool(I, K, 1, h);  I.head.roll += 5 * pk; I.head.yaw += 6 * st - 5 * pk; I.chest.pitch += 1.2 * Math.sin(TAU * u); palm(I, K, 'R', h, [0.6, -0.8, -0.2]); palm(I, K, 'L', POOL.rock, [-0.8, -0.8, 0.1]); face(I, u > 0.44 && u < 0.52 ? 'shut' : 'open', 'up', pk > 0.3 ? 'smile' : 'flat'); pin(I, { phase: u < 0.5 ? 'stirs the water' : 'sees something', pool: { at: POOL.at.slice() }, contact: { L: { what: 'the rock' }, R: { what: 'the water' } } }); });
+  clip('poolUp', { frames: 6, ms: 95, oneShot: true, group: 'child', bodies: KID, ends: ['poolLook f0', 'idle f0'] }, (t, u, I, K) => { const w = 1 - sm(t); pool(I, K, t <= 0 ? 1 : t >= 1 ? 0 : w, POOL.at); poolEnds(I, K, t <= 0 ? 1 : t >= 1 ? 0 : w); });
+
+  /* a stone thrown at the sea: back over the shoulder, a step into it, gone at frame 6 */
+  const THROW = { frames: 14, let: 7 };
+  clip('throwStone', { frames: THROW.frames, ms: 75, oneShot: true, group: 'child', bodies: KID, ends: ['idle f0, the stone in his right hand', 'idle f0'], contact: 'the stone leaves the hand after frame 7' }, (t, u, I, K) => { const J0 = base(K, 'idle', 0), n = THROW.frames - 1, r = THROW.let / n, b = 0.36; J0.pins = {}; copy(I, J0); I.pins = {}; const back = hump(t, 0.02, b - 0.04, b + 0.04, r), fwd = hump(t, b + 0.01, r + 0.09, r + 0.15, 0.98);
+    I.pelvis.p = add(I.pelvis.p, [0.014 * back - 0.02 * fwd, -0.030 * back + 0.055 * fwd, -0.012 * back - 0.030 * fwd]); I.pelvis.yaw += 16 * back - 14 * fwd; I.spine.yaw += 9 * back - 9 * fwd; I.chest.yaw += 18 * back - 18 * fwd; I.neck.yaw -= 20 * back - 16 * fwd; I.head.yaw -= 20 * back - 16 * fwd; lean(I, -7 * back + 13 * fwd, 0.7);
+    const f0 = J0.legs.L, f1 = { p: add(f0.p, [0.005, 0.150, 0]), yaw: -6 }, q1 = (t - 0.18) / (b + 0.10 - 0.18), q2 = (t - 0.76) / 0.20; I.plant = { L: !(q1 > 0 && q1 < 1) && !(q2 > 0 && q2 < 1), R: true }; I.legs.L = q2 > 0 ? step(f1, f0, q2, K, { lift: 0.06, pitch: 10 }) : step(f0, f1, q1, K, { lift: 0.11, pitch: 6 }); I.legs.R = rockFoot(J0.legs.R, 24 * fwd, K);
+    const P = key(t, [[0, [0, 0, 0]], [0.16, [0.24, -0.02, -0.18]], [b - 0.04, [0.30, -0.20, 0.13]], [b + 0.03, [0.30, -0.10, 0.25]], [b + 0.10, [0.27, 0.12, 0.32]], [r, [0.20, 0.30, 0.25]], [r + 0.13, [0.02, 0.30, -0.20]], [1, [0, 0, 0]]]), w = hump(t, 0, 0.16, r + 0.13, 1); toward(I, K, 'R', J0.arms.R, chestPt(I, K, t < 0.16 ? [0.24, -0.02, -0.18] : t > r + 0.13 ? [0.02, 0.30, -0.20] : P), w, [0.7, -0.4, -0.5]); toward(I, K, 'L', J0.arms.L, chestPt(I, K, [-0.12, 0.40, 0.02]), back * 0.9, [-0.7, -0.5, -0.5]); delete I.want;
+    face(I, 'open', t > 0.1 && t < 0.6 ? 'knit' : 'up', t > r ? 'smile' : 'flat'); if (t <= 0 || t >= 1) I.face = cp(J0.face); const has = t <= r + 1e-6; pin(I, { phase: t < b ? 'back' : has ? 'over' : 'gone', contact: { L: null, R: has ? { what: 'stone' } : null }, release: { frame: THROW.let, along: [0, 0.93, 0.37], speed_mps: 7 } }); if (has) prop(I, 'stone', 'R', add(handOf(I, K, 'R', I.arms.R), mul([0, 0.02, -0.01], 1)), null, true); });
+
+  /* a chase for two, on the run's own feet: one reaches, one looks back; and one run cycle each for the tag. The two keep CHASE.apart between them and
+     change places by the quarter turns */
+  const CHASE = { apart: 0.66, back: [0.02, 0.535, 0.800], tag: 3 };
+  const onRun = (I, K, u) => { copy(I, base(K, 'run', u)); const m = I.meta && I.meta.speed; I.pins = {}; I.meta = Object.assign({}, I.meta, { speed: m }); return m; };
+  const swing = (I, K, s, u) => { I.arms[s] = { c: [G(s) * 0.165, 0.075 + 0.145 * Math.cos(TAU * (u + (s === 'L' ? 0.5 : 0))), -0.075], el: [G(s) * 0.4, -1, -0.25] }; };
+  function chaser(I, K, u, w) { const v = onRun(I, K, u), b = Math.cos(TAU * u); lean(I, 4 + 5 * w, 0.9); I.chest.yaw = lerp(I.chest.yaw, -12, 0.75); swing(I, K, 'L', u); const hold = chestPt(I, K, [0.17, 0.36, 0.01 + 0.05 * b]); if (w > 0) toward(I, K, 'R', { w: hold, el: [0.6, -0.7, -0.5] }, CHASE.back, w, [0.6, -0.6, -0.5]); else I.arms.R = { w: inReach(I, K, 'R', hold), el: [0.6, -0.7, -0.5] }; face(I, 'open', w > 0.5 ? 'up' : 'knit', 'smile'); return v; }
+  function runner(I, K, u, w) { const v = onRun(I, K, u); I.chest.yaw = (I.chest.yaw || 0) + 14; I.neck.yaw = 26; I.head.yaw = 34; I.head.pitch -= 3; lean(I, -2 - 4 * w, 0.6); I.pelvis.p[2] -= 0.012 * w; swing(I, K, 'L', u); swing(I, K, 'R', u); for (const s of SIDES) I.arms[s].c = add(I.arms[s].c, [G(s) * 0.05 * w, -0.03 * w, 0.10 * w]); face(I, 'open', 'up', w > 0.5 ? 'open' : 'smile'); return v; }
+  const CR = { group: 'child', bodies: KID, travels: 'the run\'s own speed' };
+  clip('chaseRun', Object.assign({ frames: 6, ms: 80, partner: 'chaseFlee' }, CR), (t, u, I, K) => { const v = chaser(I, K, u, 0); pin(I, { phase: 'after', speed_mps: v }); });
+  clip('chaseFlee', Object.assign({ frames: 6, ms: 80, partner: 'chaseRun' }, CR), (t, u, I, K) => { const v = runner(I, K, u, 0); pin(I, { phase: 'away', speed_mps: v }); });
+  const tagAt = (u) => Math.max(0, 1 - Math.abs(u * 6 - CHASE.tag) / 2);
+  clip('chaseTag', Object.assign({ frames: 6, ms: 80, oneShot: true, partner: 'chaseCaught', ends: ['chaseRun f0', 'then chaseRun f0'], contact: 'frame 3, the hand on the other\'s back' }, CR), (t, u, I, K) => { const w = sm(tagAt(u)), v = chaser(I, K, u, w), on = w >= 1; pin(I, { phase: on ? 'tag' : 'after', speed_mps: v, contact: { L: null, R: on ? { what: 'the other\'s back' } : null } }); });
+  clip('chaseCaught', Object.assign({ frames: 6, ms: 80, oneShot: true, partner: 'chaseTag', ends: ['chaseFlee f0', 'then chaseFlee f0'] }, CR), (t, u, I, K) => { const v = runner(I, K, u, sm(clamp01((u * 6 - 2) / 1.2)) * (1 - sm(clamp01((u * 6 - 4.4) / 1.6)))); pin(I, { phase: u * 6 >= CHASE.tag ? 'caught' : 'away', speed_mps: v }); });
+  pair({ name: 'the chase', a: 'chaseRun', b: 'chaseFlee', at: [0, CHASE.apart, 0], facing: 0 }); pair({ name: 'the tag', a: 'chaseTag', b: 'chaseCaught', at: [0, CHASE.apart, 0], facing: 0, hand: { on: CHASE.tag, off: CHASE.tag } });
+
+  /* to school: the walk's own feet, a satchel on the right hip, its strap over the left shoulder and a hand on the strap */
+  clip('schoolWalk', { frames: 8, ms: 110, group: 'child', bodies: KID, travels: 'the walk\'s own speed' }, (t, u, I, K) => { copy(I, base(K, 'walk', u)); const v = I.meta && I.meta.speed; I.pins = {}; const h = chestPt(I, K, [-0.075, 0.185, -0.055]), b = Math.cos(TAU * 2 * u), hp = pelvisW(I, K), bag = L.fkp(hp, [K.D.hipX + 0.115, -0.015 + 0.012 * Math.sin(TAU * u), 0.095 + 0.006 * b]); palm(I, K, 'L', h, [-0.8, -0.5, -0.5]); face(I, u > 0.4 && u < 0.5 ? 'shut' : 'open', 'flat', 'smile'); I.meta = Object.assign({}, I.meta, { speed: v }); pin(I, { phase: 'walk', speed_mps: v, contact: { L: { what: 'the bag\'s strap' }, R: null }, strap: [r4(chestPt(I, K, [-0.10, 0.02, 0.24])), r4(h), r4(bag)] }); prop(I, 'bag', null, bag, null, true); });
+
+  /* at the desk: the seat low enough that both feet are flat on the floor. DESK is the furniture these were written on: metres, from the pivot */
+  const DESK = { seat: 0.32, at: -0.12, top: 0.54, near: 0.06, deep: 0.36, book: [0, 0.235], page: [0.02, 0.225] };
+  function atDesk(I, K, u) { const D = K.D, l = K.k.l; copy(I, base(K, 'sitIdle', 0)); I.pins = {}; delete I.pins.seat; I.pelvis.p = [0, DESK.at, DESK.seat + 0.061 * l]; I.pelvis.pitch = -4; I.spine.pitch = 8 + 0.6 * Math.sin(TAU * u); I.chest.pitch = 4; I.head.pitch = 3; I.neck.pitch = 0; for (const s of SIDES) { I.legs[s] = { p: [G(s) * 0.088, 0.075 + (s === 'L' ? 0.02 : -0.03), D.ankle], yaw: G(s) * 6 }; } I.plant = { L: true, R: true }; }
+  const deskPin = (I, o) => pin(I, Object.assign({ seat: { z: DESK.seat, y: DESK.at }, desk: { top: DESK.top, near: DESK.near, deep: DESK.deep } }, o));
+  const EL2 = (s) => [G(s) * 0.9, -0.6, 0.15], onBook = (s) => [G(s) * 0.125, DESK.book[1] - 0.045, DESK.top + 0.030];
+  const DB = { group: 'child', bodies: KID, mount: 'seat' };
+  function reads(I, K, u) { atDesk(I, K, u); palm(I, K, 'L', onBook('L'), EL2('L')); const a = 0.56, b = 0.94, q = clamp01((u - a) / (b - a)), o = onBook('R'), l = [-0.05, DESK.book[1] + 0.01, DESK.top + 0.035], tp = [0.05, DESK.book[1] - 0.01, DESK.top + 0.095], h = q <= 0 || q >= 1 ? o : key(q, [[0, o], [0.40, tp], [0.62, l], [1, o]]); palm(I, K, 'R', h, EL2('R')); const x = Math.sin(TAU * u); I.head.yaw = 5 * (u < a ? 2 * (u / a) - 1 : 1 - 2 * q); I.head.roll = 1.5 * x; face(I, 'open', 'flat', 'flat'); deskPin(I, { phase: q > 0 && q < 1 ? 'turns the page' : 'reads', contact: { L: { what: 'book' }, R: { what: q > 0 && q < 1 ? 'the page' : 'book' } } }); prop(I, 'book', null, [DESK.book[0], DESK.book[1], DESK.top + 0.004], null, false); }
+  clip('deskRead', Object.assign({ frames: 8, ms: 230 }, DB), (t, u, I, K) => reads(I, K, u));
+  clip('deskWrite', Object.assign({ frames: 8, ms: 140 }, DB), (t, u, I, K) => { atDesk(I, K, u); I.spine.pitch += 3; I.head.roll = -5; I.head.pitch = 5; I.head.yaw = 4; const w = u < 0.75, x = w ? lerp(-0.035, 0.065, u / 0.75) : lerp(0.065, -0.035, sm((u - 0.75) / 0.25)), z = w ? 0.010 * ((Math.round(u * 8) % 2)) : 0.028 * Math.sin(Math.PI * (u - 0.75) / 0.25), h = [DESK.page[0] + 0.03 + x, DESK.page[1], DESK.top + 0.040 + z]; palm(I, K, 'R', h, EL2('R')); palm(I, K, 'L', [-0.115, DESK.page[1] - 0.02, DESK.top + 0.022], EL2('L')); face(I, 'open', 'knit', 'flat');
+    deskPin(I, { phase: w ? 'writes a line' : 'back to the margin', contact: { L: { what: 'the page' }, R: { what: 'pencil' } } }); prop(I, 'book', null, [DESK.page[0], DESK.page[1], DESK.top + 0.004], null, false); prop(I, 'pencil', 'R', add(h, [0, 0.012, -0.004]), null, true); });
+  clip('deskHandUp', Object.assign({ frames: 10, ms: 100, oneShot: true, ends: ['deskRead f0', 'deskRead f0'], hold: [4, 5], contact: 'frames 4 and 5 alternate for as long as the hand stays up' }, DB), (t, u, I, K) => { reads(I, K, 0); const J = cp(I), w = hump(t, 0.02, 0.38, 0.62, 0.98), k = Math.round(t * 9), wv = k === 5 ? 1 : k === 4 ? -1 : 0; I.head.pitch = lerp(3, -7, w); I.head.yaw *= 1 - w; I.spine.pitch = lerp(8, 2, w); I.chest.pitch = lerp(4, -1, w); I.chest.roll = -6 * w; I.pelvis.p[2] += 0.010 * w; const up = chestPt(I, K, [0.235 + 0.025 * wv, 0.10, 0.78]); toward(I, K, 'R', J.arms.R, up, w, [0.8, 0.1, -0.4], chestPt(I, K, [0.27, 0.30, 0.16])); if (I.want) delete I.want.R; palm(I, K, 'L', onBook('L'), EL2('L')); if (t > 0 && t < 1) face(I, 'open', 'up', w > 0.6 ? 'open' : 'smile'); I.pins.life.phase = w >= 1 ? 'hand up' : w > 0 ? 'between' : 'reads'; I.pins.life.contact.R = w > 0 ? null : { what: 'book' }; });
+  const KIDS = { SKIP, POOL, THROW, CHASE, DESK };
+
 /*LIFE-MORE*/
-  C.LIFE = { VERSION, of: 'characterIsoRig13 ' + C.revision, CLIPS, names: () => NAMES.slice(), TURN, WALL, STONE,
+  C.LIFE = { VERSION, of: 'characterIsoRig13 ' + C.revision, CLIPS, names: () => NAMES.slice(), TURN, WALL, STONE, KIDS, PAIRS,
     fits: (n, build) => { const c = CLIPS[n]; if (!c || !c.ages) return true; const B = C.buildOf(build); return c.ages.indexOf(B.b.age) >= 0; },
     props: (n, k, build, o) => { const S = C.evalClip(n, C.uOf(C.ANIMS[n] ? n : n, k), C.buildOf(build), o), P = C.pinsOf(S); return (P.life && P.life.props) || (P.tavern && P.tavern.props) || []; },
-    lib: { clip, add, sub, mul, len, lerp, lerp3, clamp01, sm, seg, bell, hump, G, r4, SIDES, cp, key, loopKey, spin, mat3, A3, base, copy, stooped, bodyW, chestW, pelvisW, headW, shoulder, hip, armLen, sc, elOf, inReach, palm, handOf, toward, surface, bellyC, onBelly, shift, look, pocketW, chestPt, headPt, mouth,
+    lib: { clip, pair, add, sub, mul, len, lerp, lerp3, clamp01, sm, seg, bell, hump, G, r4, SIDES, cp, key, loopKey, spin, mat3, A3, base, copy, stooped, bodyW, chestW, pelvisW, headW, shoulder, hip, armLen, sc, elOf, inReach, palm, handOf, toward, surface, bellyC, onBelly, shift, look, pocketW, bend, tread, chestPt, headPt, mouth,
       footPivot, rockFoot, step, lean, turned, face, mix, pin, prop, TAU, DEG, pose: () => L } };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

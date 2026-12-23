@@ -39,20 +39,20 @@
   DORY.floorOrigin = [DORY.sit[0], DORY.sit[1] + 0.02, DORY.boards]; DORY.seatZ = +(DORY.sit[2] - DORY.boards).toFixed(4);
   /* the grip in the figure frame at a steer angle: the engine's own rotation about its swivel */
   const gripAt = (deg) => { const a = deg * DEG, g = DORY.motor.grip; return [-g[1] * Math.sin(a) - DORY.floorOrigin[0], DORY.motor.pivotY + g[1] * Math.cos(a) - DORY.floorOrigin[1], g[2] - DORY.floorOrigin[2]]; };
-  const SEAT = { turn: -50, chest: 14, lean: 7, knee: 0.17, foot: 0.33, apart: 0.105 };
+  const SEAT = { turn: -50, chest: 14, lean: 7, knee: 0.17, foot: 0.262, apart: 0.105 };
   function seated(t, I, K, steer, o) { o = o || {}; const D = K.D, g = gripAt(steer), hum = 0.0022 * Math.sin(2 * TAU * t), br = Math.sin(TAU * t), out = Math.max(0, steer / DORY.sweep[1]), home = Math.max(0, steer / DORY.sweep[0]), back = o.back || 0;
     copy(I, base(K, 'drive', 0)); I.pins = {}; g[2] += hum;
     I.pelvis.p = [0, -0.02, DORY.seatZ + 0.10]; I.pelvis.yaw = SEAT.turn; I.pelvis.pitch = -4; I.pelvis.roll = 0;
     const twist = SEAT.chest - 10 * out + 16 * home - 30 * back; I.spine.yaw = twist * 0.45; I.chest.yaw = twist * 0.55; I.spine.pitch = SEAT.lean + 5 * out + 7 * home; I.chest.pitch = 4 + 0.8 * br + 4 * home; I.spine.roll = 0; I.chest.roll = 0;
     const body = I.pelvis.yaw + twist, look = lerp(o.look || 0, -140, back), turn = Math.max(-66, Math.min(66, look - body)); I.neck.yaw = turn * 0.42; I.head.yaw = turn * 0.58; I.neck.pitch = -5; I.head.pitch = -2; I.neck.roll = 0; I.head.roll = 0;
-    for (const s of SIDES) { const f = X.spin([G(s) * SEAT.apart * K.k.x, SEAT.foot * K.k.l + (s === 'R' ? 0.03 : -0.02), 0], SEAT.turn); I.legs[s] = { p: [f[0], f[1], D.ankle], yaw: SEAT.turn + G(s) * 9, pitch: 0, splay: 0.22 }; }
+    for (const s of SIDES) { const f = X.spin([G(s) * SEAT.apart * K.k.x, SEAT.foot * K.k.l + (s === 'R' ? 0 : -0.03), 0], SEAT.turn); I.legs[s] = { p: [f[0], f[1], D.ankle], yaw: SEAT.turn + G(s) * 9, pitch: 0, splay: 0.22 }; }
     I.plant = { L: true, R: true };
     palm(I, K, 'L', g, [-0.55, -0.35, -0.9]); const kn = X.spin([0.13 * K.k.x, 0.25 * K.k.l, 0], SEAT.turn); palm(I, K, 'R', [kn[0], kn[1], DORY.seatZ + SEAT.knee * K.k.l + 0.004 * br], [0.9, -0.2, -0.4]);
     face(I, 'open', 'flat', 'flat');
     pin(I, { phase: back ? 'looking back' : steer ? 'steering' : 'looking ahead', contact: { L: { what: 'tiller', at: X.r4(g) }, R: { what: 'own knee' } }, steer_deg: +steer.toFixed(2), seat: { seatZ: DORY.seatZ, floorOrigin: DORY.floorOrigin.slice() } }); prop(I, 'tiller grip', 'L', g, null, true); }
   clip('tiller_helm_dory', { frames: 6, ms: 170, group: 'helm', set: 'job', bodies: 'whoever runs an outboard', mount: 'wheel' }, (t, u, I, K) => seated(t, I, K, 0));
   clip('tiller_helm_dory_back', { frames: 6, ms: 170, group: 'helm', set: 'job', bodies: 'whoever runs an outboard', mount: 'wheel' }, (t, u, I, K) => seated(t, I, K, 0, { back: 1 }));
-  clip('tiller_swing_dory', { frames: DORY.frames, ms: 90, oneShot: true, group: 'helm', set: 'job', bodies: 'whoever runs an outboard', mount: 'wheel', held: 'by the engine\'s angle: frame k is steer -18 + 6k degrees' },
+  clip('tiller_swing_dory', { frames: DORY.frames, ms: 90, oneShot: true, group: 'helm', set: 'job', bodies: 'whoever runs an outboard', mount: 'wheel', held: 'by the engine\'s angle: frame k is steer -18 + 6k degrees', ends: ['the engine at -18 degrees', 'the engine at +24 degrees'] },
     (t, u, I, K) => { const st = lerp(DORY.sweep[0], DORY.sweep[1], t); seated(0, I, K, st, { look: st * 0.7 }); });
   C.HELM = { VERSION: '1.0.0', ROWS, ROW, DORY, gripAt, names: () => Object.keys(ROWS).concat([ROW.state, 'tiller_helm_dory', 'tiller_helm_dory_back', 'tiller_swing_dory']) };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

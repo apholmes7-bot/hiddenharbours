@@ -1362,6 +1362,9 @@
     /* the far eye at a diagonal sits a column past the bridge; on a head too narrow for that (or where its hair or hat covers that pixel)
        the pair moves a column toward the near side: diagS 1 */
     const seenAt=(yawD,dx,dy)=>{ const [O,v]=rayOf(yawD,dx,dy), t=rayHit(O,v); if(t===null) return false; const t2=rayHit(O,v,OCC); return !(t2!==null && t2>t+0.004); };
+    /* 13.0: how deep under the hair a pixel lies from a camera (0: not), and whether a hat or hood covers it */
+    const OCCT=[]; for(const f of F) if(f.part==='hat'||f.part==='hood') for(let i=1;i+1<f.v.length;i++) OCCT.push([f.v[0],f.v[i],f.v[i+1]]);
+    const under=(yawD,dx,dy)=>{ const [O,v]=rayOf(yawD,dx,dy), t=rayHit(O,v); if(t===null) return { off:true, hat:true, hair:0 }; let hat=false; for(const e of [0,0.12,-0.12]) { const [O2,v2]=rayOf(yawD,dx+e,dy-Math.abs(e)*2), t3=rayHit(O2,v2,OCCT); if(t3!==null && t3>t+0.002) hat=true; } let hair=0; for(const e of [0,0.3,-0.3,0.5,-0.5]) for(const h of [0,-0.3,-0.5]){ const [O2,v2]=rayOf(yawD,dx+e,dy+h), a=rayHit(O2,v2), b2=rayHit(O2,v2,OCC); if(a!==null && b2!==null && b2>a) hair=Math.max(hair,b2-a); } return { hat, hair }; };
     /* 10.3: the body round the head (collar, shoulders, straps, the neck), taken into the head's unscaled frame. A diagonal eye pair or a
        mouth pixel the body covers from its camera (a child's head sits low between the shoulders) moves as it does for the hair */
     const OCCB=[]; { const k=D.kH, h0=D.headZ, un=(p)=>[p[0]/k, p[1]/k, h0+(p[2]-h0)/k], HPs={ head:1, nose:1, ear:1, hair:1, hat:1, beard:1, face:1 };
@@ -1369,34 +1372,41 @@
     const seenB=(yawD,dx,dy)=>{ if(!seenAt(yawD,dx,dy)) return false; const [O,v]=rayOf(yawD,dx,dy), t=rayHit(O,v), t3=rayHit(O,v,OCCB); return !(t3!==null && t3>t+0.004); };
     /* the pair holds 0.08 px inside the cheek's edge, so the small turn and roll of a clip's head (idle: 0.5 deg, 0.8 deg) cannot take the far
        eye's pixel off the face (10.2: the Wharf girl at SW) */
-    const pairAt=(sh)=>seenB(135, 1-sh, 0) && seenB(135, -1-sh, 0) && seenB(135, 1-sh+0.08, 0) && seenB(135, -1-sh-0.08, 0), diagS = pairAt(0) ? 0 : pairAt(1) ? 1 : 0;
+    let eyDy=ROWP[2]+(b.eyeHeight==='low'?1:0); const inEdge=eyDy>ROWP[2]?0.35:0.08; const OCCN=[]; for(const f of F) if(f.part==='nose') for(let i=1;i+1<f.v.length;i++) OCCN.push([f.v[0],f.v[i],f.v[i+1]]);
+    const noseAt=(dx,dy)=>{ const [O,v]=rayOf(135,dx,dy), t=rayHit(O,v), t2=rayHit(O,v,OCCN); return t!==null && t2!==null && t2>t; };
+    const pairAt=(sh)=>!noseAt(1-sh, eyDy) && !noseAt(-1-sh, eyDy) && seenB(135, 1-sh, eyDy) && seenB(135, -1-sh, eyDy) && seenB(135, 1-sh+inEdge, eyDy) && seenB(135, -1-sh-inEdge, eyDy), pairS=()=>pairAt(0) ? 0 : pairAt(1) ? 1 : -1; let diagS=pairS(), diagUp=0;
+    /* 13.0: low eyes on a head whose cheek runs in under them (oval, long): or whose far eye would stand on the nose: at the diagonals the pair stands on the middle row */
+    if(diagS<0 && eyDy>ROWP[2]){ eyDy=ROWP[2]; diagUp=-1; diagS=pairS(); } if(diagS<0) diagS=0;
     /* the face rows are anchored at headMid, on the centreline; the side plane is hwAt(1.31) nearer a profile camera, so at the same
        height it shows sideDy rows lower: a profile mark's row is the face row plus sideDy */
-    const EH=b.eyeHeight==='high'?-1:b.eyeHeight==='low'?1:0, ESP=1, EHALF=b.eyeSpacing==='wide'?1:b.eyeSpacing==='close'?-1:0, MH=b.mouthHeight==='high'?-1:b.mouthHeight==='low'?1:0;   // 13.0: the three steppers, in whole rows and columns
+    const EH=b.eyeHeight==='high'?-1:b.eyeHeight==='low'?1:0, ESP=b.eyeSpacing==='wide'?1:0, CLOSE=b.eyeSpacing==='close', MH=b.mouthHeight==='high'?-1:b.mouthHeight==='low'?1:0;   // 13.0: the three steppers, in whole rows and columns. Eyes stand a column each side of the nose, as they always have; wide is a column further out from ahead (at a diagonal the pair stays a pair: the far eye has no further column to go to), close has the bridge between them in shadow (they cannot stand nearer than the nose)
     const rowPx=(r)=>ROWP[r-1], sideDy=Math.round(seE*PX*D.kH*hwAt(1.31));
     /* 10.3: the profile eye sits a column further back than the front view's (SIDE). Where the hair, hat, hood or ear covers that pixel
        from the profile camera (the bob's curtain and the temple hair on the square and wide heads), it moves a column forward: sideS 1 */
-    const sideAt=(sh)=>seenAt(90, -(2-sh), rowPx(3)+sideDy) && seenAt(270, 2-sh, rowPx(3)+sideDy), sideS = sideAt(1) ? 1 : 0;   // 13.0: a column nearer the nose, so there is skin on both sides of the profile eye
+    const sideAt=(sh)=>seenAt(90, -(2-sh), rowPx(3)+sideDy) && seenAt(270, 2-sh, rowPx(3)+sideDy), sideS = sideAt(0) ? 0 : sideAt(1) ? 1 : 0;
     function markAt(group, mat, role, yawD, dx, dy, g, db, oh){ const [O,v]=rayOf(yawD,dx,dy), t=rayHit(O,v); if(t===null) return false;
       const P=vadd(O, vmul(v, t+0.002/D.kH)), nh=vnorm([v[0],v[1],0]), a=[-nh[1],nh[0],0], q=0.25*pxP, cn=(sa,sb)=>vadd(P, vadd(vmul(a,sa*q), [0,0,sb*q]));
       put([cn(-1,-1),cn(1,-1),cn(1,1),cn(-1,1)], same(4,HD), mat, 'face', { inside:vsub(P,vmul(nh,0.01)), db:(db||0.022)*D.kH, group, side:g, pt:1, oh:oh||0, az:Math.cos(ROLES[role].az*DEG) }); return true; }
     function marks(group, cells, g, o){ o=o||{};
       const emit=(role, list)=>{ if(!list) return; const R=ROLES[role];
-        for(const [c0,c1,r0,r1,mat] of list) for(let c=c0;c<=c1;c++) for(let r=Math.min(r0,r1);r<=Math.max(r0,r1);r++){ if(role==='far' && c>1) continue;
-          markAt(group, mat, role, R.yaw(g), R.dx(g,c+(role==='side'||role==='far'?0:(o.sp||0)),role==='side'?sideS:diagS), rowPx(r)+(o.dr||0)+(role==='side'?sideDy:0), g, o.bias || (o.db && (mat==='ink'||mat==='iris') ? o.db : 0), o.oh); } };
+        for(const [c0,c1,r0,r1,mat] of list) for(let c=c0;c<=c1;c++) for(let r=Math.min(r0,r1);r<=Math.max(r0,r1);r++){ if((role==='far' && c>1) || (role==='diag' && mat==='ink3')) continue;
+          /* 13.0: the two eyes are a pair: a row of the eye that a brim covers on either eye is drawn on neither (the lowest row always is), and a lock of the fringe that dips over one goes behind it */
+          let lift=0; if(o.pair && role!=='side'){ const yw=R.yaw(g), dy=rowPx(r)+(o.dr||0)+(role==='front'?0:diagUp), me=R.dx(g,c+(role==='front'?(o.sp||0):0),diagS), it=role==='front' ? -me : me+2*g, U=under(yw,me,dy); if(r<r1 && (U.hat || under(yw,it,dy).hat)) continue; if(U.hair) lift=U.hair*D.kH+0.03+(o.bias?0.002:0); }
+          markAt(group, mat, role, R.yaw(g), R.dx(g,c+(role==='front'?(o.sp||0):0),role==='side'?sideS:diagS), rowPx(r)+(o.dr||0)+(role==='side'?sideDy:role==='front'?0:diagUp), g, lift || o.bias || (o.db && (mat==='ink'||mat==='iris') ? o.db : 0), o.oh); } };
       emit('front', cells); emit('diag', cells); emit('far', o.far||cells); emit('side', o.side||cells); }
     const ES=EYE_SHAPES[b.eyeShape]||EYE_SHAPES.round;
     /* gaze: eyes.right turns the right eye's pupil out a column (away from the nose) and leaves the left eye's where the open eye has it;
        eyes.left the mirror. Where the eye turned out is the far eye at a diagonal, its pupil has gone round the face and that pixel shows
        white. In profile the eye turned toward the camera keeps its pupil and the eye turned away shows the half tone. The pupils of a gaze
        state win where a mark overlaps its neighbour (depth bias 0.024 against 0.022). */
+    /* 13.0: an eye draws over the fringe's edge (oh), and the two are laid as a pair, so neither a lock nor a brim can leave one shorter than the other */
     for(const st of FACE_SLOTS.eyes) for(const g of [-1,1]){
-      if(st==='left' || st==='right'){ const L=ES.gaze[(st==='right')===(g>0) ? 'out' : 'in']; marks('eyes.'+st, L.near==='open' ? ES.open : L.near, g, { side:L.side, far:L.far, db:0.024, sp:ESP, dr:EH }); }
-      else { const cells=ES[st], half=EHALF ? cells.filter(c=>c[4]==='ink').map(c=>EHALF>0 ? [c[1]+1,c[1]+1,c[2],c[3],'ink3'] : [c[0]-1,c[0]-1,c[2],c[3],'ink3']) : []; marks('eyes.'+st, cells.concat(half), g, { sp:ESP, dr:EH, far:cells, side:cells }); } }
+      if(st==='left' || st==='right'){ const L=ES.gaze[(st==='right')===(g>0) ? 'out' : 'in']; marks('eyes.'+st, L.near==='open' ? ES.open : L.near, g, { side:L.side, far:L.far, db:0.024, sp:ESP, dr:EH, oh:1, pair:1 }); }
+      else { const cells=ES[st], up=Math.min(...cells.map(c=>c[2])); marks('eyes.'+st, CLOSE && g>0 ? cells.concat([[0,0,up,up,'lid']]) : cells, g, { sp:ESP, dr:EH, far:cells, side:cells, oh:1, pair:1 }); } }
     const BR={ flat:[], up:[[1,2,1,1,'brow']], knit:[[1,1,1,1,'brow']] };   /* 10.0: the flat brow is the fringe's edge; knit is a pixel over each eye */
     /* 10.1: a brow may sit on the fringe's edge (oh). 10.3: and it wins over the eye's marks (depth bias 0.023 against 0.022), so knit
        shows over a lidded eye, whose lid is on the knit brow's pixel */
-    for(const st of FACE_SLOTS.brows) for(const g of [-1,1]) marks('brows.'+st, BR[st], g, { oh:1, bias:0.023, sp:ESP, dr:EH });
+    for(const st of FACE_SLOTS.brows) for(const g of [-1,1]) marks('brows.'+st, BR[st], g, { oh:1, bias:0.023, sp:ESP, dr:EH, pair:1 });
     /* the mouth: the centre column on the mouth row from ahead and at both diagonals (moved with the eyes by diagS); grit adds a column
        each side, a row up where the chin is too narrow for it; smile's corners are a row up */
     /* 10.3: the centre column too goes a row up where the chin is too short for the mouth row, or the collar covers it (the heart head, a
@@ -1412,7 +1422,7 @@
       const CAMS=[['front',180,0,0,[-1,1]],['diag',135,-1,-diagS,[-1-diagS,1-diagS]],['diag',225,1,diagS,[1+diagS,-1+diagS]],['side',90,-1,null,[-(2-sideS)]],['side',270,1,null,[2-sideS]]];
       for(const [role,yw,ear,nose,eyes] of CAMS){ const prof=role==='side';
         for(const rs of Object.keys(BS.marks)){ const r=+rs, spec=BS.marks[rs], dy=r+(prof?sideDy:0), V=vis(yw,dy); if(!V.length) continue;
-          const lo=V[0], hi=V[V.length-1], out=new Map(), add=(dx,mat,db)=>{ if(V.indexOf(dx)<0) return; if(r<=0 && eyes.some(c=>Math.abs(c-dx)<=(prof?1:0))) return; out.set(dx,[mat,db]); };
+          const lo=V[0], hi=V[V.length-1], out=new Map(), add=(dx,mat,db)=>{ if(V.indexOf(dx)<0) return; if(r<=Math.max(0,EH) && eyes.some(c=>Math.abs(c-dx)<=(prof?1:0))) return; out.set(dx,[mat,db]); };
           if(spec.indexOf('A')>=0) for(const dx of V) add(dx,'beard',0.018);
           if(spec.indexOf('E')>=0){ if(ear<=0) add(lo,'beard',0.018); if(ear>=0) add(hi,'beard',0.018); }
           if(spec.indexOf('T')>=0 || (BS.tache && r===1)){ const tm=BS.tache||'beard'; if(prof) add(yw===90?hi:lo, tm, 0.030); else for(const dx of [nose-1,nose,nose+1]) add(dx, tm, 0.030); }
