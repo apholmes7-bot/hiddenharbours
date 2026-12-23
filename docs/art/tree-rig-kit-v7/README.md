@@ -22,6 +22,7 @@ What the game side needs to take it in is in [`../tree-pass-7-intake.md`](../tre
     node docs/art/tree-rig-kit-v7/checks/render.js [sheet ...]        # proofs/*.png (no name: all of them)
     node docs/art/tree-rig-kit-v7/checks/run.js bake <dir>            # every sheet + Trees7.json (YEAR=four adds thin and fall)
     node docs/art/tree-rig-kit-v7/checks/run.js sidecars              # after any rig edit
+    node docs/art/tree-rig-kit-v7/checks/run.js table                 # species, stand, drawings, height, sheet, south of a path
     node docs/art/tree-rig-kit-v7/checks/run.js sums                  # last of all
 
 What a run prints is written to `checks/out/`, which git ignores.
@@ -35,6 +36,7 @@ What a run prints is written to `checks/out/`, which git ignores.
     proofs/dead-wood.png            the dead wood, in snow, and what each piece covers on the ground
     proofs/fallen-leaves.png        leaves on the ground at each step of autumn and under a first snow, leaves in the air
     proofs/headroom.png             two people under the outer boughs of every broadleaf yard tree
+    proofs/south-of-path.png        who may stand on the south side of a path, and who hides the people on it
     proofs/gate-*.png               the first three trees, at noon, sunset and night, and in one place with a house
 
 ## Habits: one species, grown up to three ways
@@ -43,21 +45,23 @@ What a run prints is written to `checks/out/`, which git ignores.
 |---|---|---|
 | `mature` | in a wood | tall and narrow. A broadleaf has its leaves in the upper half, on a trunk bare for 49 to 64 % of the height; a conifer has dead twigs under a high skirt. Four drawings. It keeps pass 6's key: it takes the place of today's sheets. |
 | `yard` | by a house, a lane, a field | broad and full, low heavy limbs, a short thick trunk (bare for 18 to 25 %) with its roots showing. A conifer is clothed nearly to the ground. Two drawings. |
-| `coast` | the shore and headlands | a third to two thirds of the height, dense, the trunk bent and the crown streaming RIGHT and slightly away, as the wind blows in every region; dead twigs to windward. Two drawings. **Never mirror one.** |
+| `coast` | the shore and headlands | a third to two thirds of the height, dense, the trunk bent and the crown streaming RIGHT and slightly away, as the wind blows in every region; dead twigs to windward. Two drawings, three of the white spruce. **Never mirror one.** |
 | `dead` | anywhere in a wood | the dead wood: no leaves, no season. |
 
 | | mature | yard | coast |
 |---|---|---|---|
 | Red spruce, white pine, white cedar, red maple, red oak | 4 | 2 | |
 | Black spruce, balsam fir, tamarack | 4 | | 2 |
-| White birch, **white spruce** (new) | 4 | 2 | 2 |
-| Trembling aspen | 4 | | |
+| White birch | 4 | 2 | 2 |
+| **White spruce** (new) | 4 | 2 | 3 |
+| Trembling aspen | 4 | 2 | |
 | **Sugar maple** (new) | 4 | 2 | |
 | Apple, **mountain ash** (new) | | 2 | |
 
-This is the list the brief gave. One disagreement, not acted on: an aspen by a lane is common on this coast, and today a
-lane has to borrow the wood's aspen, which looks like a pole when it stands alone. A `yard` aspen would be the next
-drawing to add (about 1 MB).
+Added after the first drop: the aspen's `yard` form, since an aspen by a lane is common on this coast and the wood's own
+looks like a pole when it stands alone; and a third shore drawing of the white spruce, taller, straighter and bare-legged, so
+a row on a shore no longer leans as one. Its sheet is taller for it, so the leaves of the first two are laid afresh; their
+outline and limbs are as they were. No other drawing changed but in its snow.
 
 **The drawings of a habit differ by what happened to them, not by noise.** Each drawing is one entry in the species' `v`
 list, and its events are: a forked leader, a broken top, a lost limb (its stub stays), a heavy side, twin trunks, a side
@@ -130,6 +134,16 @@ every mass by itself. `thin` and `fall` are still drawn on request (`shape: 'thi
 - **A clump of snow sliding off a bough**, four frames: it leans, slides, falls in two, breaks up. Plain snow white,
   with no painted shade. `snowBit(frame)`.
 
+## Snow on bare limbs
+
+One exception to pass 6's snow rules, for trees that drop their leaves only. Under pass 6's rule a tree's nine thickest limbs
+held a few caps, and a bare wood hardly read as snowy. Now every limb about 2 px thick or more carries a **broken white line**
+along its upper side: one row on a thin limb, two or three on a thick one, more gaps the steeper it stands, none on one that
+is nearly upright, and always dark wood under it. Each fork holds a small heap. Thick limbs whiten first. On limbs 3 px thick
+or more, 73 to 82 % of the upper edge is white at full cover, by species (it was about half).
+
+Twigs stay bare, as in pass 6. Conifers, dead wood, and the ground at a tree's foot are unchanged.
+
 ## Shadow
 
 As pass 6: one flat silhouette, sheared from the pivot by the game, and no disc and no pool at the foot; the root-flare
@@ -141,8 +155,8 @@ game a plain rule).
 
 As the game stores a tree (10 bytes a pixel in all). `checks/run.js memory` counts it from the cells.
 
-**58.18 MB, against a limit of 70.55 MB** (today's eleven species). With four pictures instead of two it would be 101.17 MB.
-By habit: mature 35.27, yard 17.94, coast 2.80, dead wood 1.28; and what falls 0.89. The dearest are the red oak (11.10), the red maple
+**60.28 MB, against a limit of 70.55 MB** (today's eleven species). With four pictures instead of two it would be 105.10 MB.
+By habit: mature 35.27, yard 19.78, coast 3.06, dead wood 1.28; and what falls 0.89. The dearest are the red oak (11.10), the red maple
 (8.24) and the sugar maple (8.20). The table by species is in [`../tree-pass-7-intake.md`](../tree-pass-7-intake.md).
 
 ## Checks
@@ -151,8 +165,8 @@ Pass 6's carried forward: `contract` (what the game depends on is pass 6's, word
 `lit`, `hue`, `bark`, `joined`, `pivot`, `seasons`, `lamp`, `shadow`, `snowedge`, `fruit`, `bakes`, `sums`.
 
 New: `outlines`, `trunks`, `headroom`, `coast`, `masses`, `feet`, `greens`, `leafsize`, `memory`, `same`, `twopicture`,
-`footprints`, `litter`; and `light`, which only measures. `broken` breaks each new rule on purpose, in memory, and passes only if
-its check then fails.
+`footprints`, `litter`, `snowline`, `southside`; and `light`, which only measures.
+`broken` breaks each new rule on purpose, in memory, and passes only if its check then fails.
 
 Where a check bends, and why:
 
@@ -177,7 +191,13 @@ Looked at at 1x, sheet by sheet.
 - **Yard broadleaves still sit in tiers.** The masses are of mixed sizes and hang from real limbs, but seen from 40 degrees
   they stack, and the red oak's crown most of all.
 - **The yard white pine** reads as shelves on a pole. True to the tree, but plain beside the spruce.
-- **The two shore drawings of a species lean alike.** Ten in a row read as one gust. Mix species along a shore.
+- **The shore drawings of a species lean alike**, but for the white spruce's third. Ten of one kind in a row read as one gust.
+  Mix species along a shore.
+- **A bare crown in snow is still brown at its edge.** The limbs carry snow now, the fine twigs do not, and a wood tree is
+  mostly twigs. The tamarack and the mountain ash have hardly a limb thick enough for a line.
+  And against white ground the line makes a limb look thinner before it looks white; it shows best over trunks, roofs and
+  dark trees behind. Side by side, pass 6's bare maple and apple still look snowier: their limbs are long and open, and
+  pass 7's are thinner and half hidden by twigs.
 - **The broken trunk's one stub** is small and easily lost at 1x.
 - **The apple** bears few apples: a fruit may not leave a scrap of leaf beside it, and small leaves leave few places.
 - **The leaves on the ground** are one drawing a species, sized to its wood form: under a yard tree one patch is too small, and
