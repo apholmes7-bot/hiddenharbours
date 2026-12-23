@@ -96,6 +96,7 @@
   const ASPEN_BARK = R4('bk2', 'pg1', 'pa2', 'pa3');             // pass 4's grey-green aspen bark over the same greys
   const TWIG = R4('t0', 'tar', 'bk2', 'bk2');                    // a bare crown's fine twigs: one step darker than the bark, never its lit brown
   const APPLE_BARK = R4('t0', 'tar', 'pg1', 'bk3'), APPLE_BARK_BARE = R4('t0', 'tar', 'tar', 'bk2');   // bare (and fallen) limbs: a step darker, so the spurs read against the sky              // an old apple's rough bark: grey-brown over the warm shade grey, brown-black under
+  const SUGAR_BARK = R4('t0', 'tar', 'bk2', 'pg1');              // sugar maple: grey-brown, no red in it
   const DEAD_BARK = R4('tar', 'pg1', 'pa2', 'dw3');              // dead wood with its bark gone: weathered grey over the warm shade grey
   const DEAD_TWIG = R4('tar', 'bk2', 'pg1', 'pa2');
   const MOSS = R4('t0', 'kelp', 'cb2', 'cb3');                   // moss on dead wood
@@ -136,8 +137,177 @@
       grow: {
         mature: { form: 'broadleaf', grain: 'mapleWood', h: 1.0, w: 0.78, d: 0.90, clear: 0.49, lead: 0.88, wob: 0.010, profile: 'oval', depth: 0.8, hug: 0.6, fill: 0.5, low: 0.80, sizes: [0.48, 0.44, 0.42, 0.38, 0.40, 0.34, 0.30, 0.28, 0.24, 0.22, 0.20, 0.18, 0.16, 0.16], sep: 0.90, belly: 2, flat: 0.64, stretch: 1.35, rise: 38, arch: 0.45, crook: 0.06, limb: 1, roots: { n: 5, reach: 1.0, rise: 1.6 },
           v: [{ h: 1.0 }, { fork: 0.6, h: 0.97, w: 1.05 }, { gap: { at: [0.0, 0.65] }, heavy: 0.15, h: 1.03, lost: 0.8 }, { broken: true, h: 1.0, w: 0.95, dead: 2, clear: 0.42 }] },
-        yard: { form: 'broadleaf', h: 0.80, w: 1.5, d: 1.55, clear: 0.24, lead: 0.62, wob: 0.012, profile: 'round', depth: 0.8, hug: 0.8, fill: 0.5, low: 0.85, sizes: [0.36, 0.33, 0.34, 0.30, 0.31, 0.27, 0.25, 0.24, 0.22, 0.20, 0.19, 0.17, 0.16, 0.15, 0.14, 0.13, 0.12, 0.12, 0.11], sep: 0.95, belly: 2.2, flat: 0.60, stretch: 1.35, rise: 14, arch: -0.10, crook: 0.08, limb: 1.25, roots: { n: 7, reach: 1.15, rise: 1.35, big: true },
+        yard: { form: 'broadleaf', h: 0.80, w: 1.5, d: 1.55, clear: 0.24, lead: 0.62, wob: 0.012, front: 0.7, profile: 'round', depth: 0.8, hug: 0.8, fill: 0.5, low: 0.85, sizes: [0.36, 0.33, 0.34, 0.30, 0.31, 0.27, 0.25, 0.24, 0.22, 0.20, 0.19, 0.17, 0.16, 0.15, 0.14, 0.13, 0.12, 0.12, 0.11], sep: 0.95, belly: 2.2, flat: 0.60, stretch: 1.35, rise: 14, arch: -0.10, crook: 0.08, limb: 1.25, roots: { n: 7, reach: 1.15, rise: 1.35, big: true },
           v: [{ h: 1.0 }, { fork: 0.7, h: 0.92, w: 0.96, heavy: 0.18, clear: 0.215 }] } } },
+    { key: 'RedSpruce', name: 'Red Spruce', latin: 'Picea rubens', form: 'spire', evergreen: true,
+      real: 21, crown: 6.0, dbh: 0.55, wind: [0.040, 2.4], grain: 'spruce', sigma: 0.075,
+      ramps: { summer: { folA: R4('t0', 'kelp', 'sp2', 'sp3'), folB: R4('t0', 'kelp', 'sp2', 'sp3'), bark: BARK, twig: TWIG }, flush: { folA: R4('kelp', 'sp2', 'sp3', 'sp3'), folB: R4('t0', 'kelp', 'sp2', 'sp3'), bark: BARK, twig: TWIG } },
+      year: [['summer', 0], ['flush', 24], ['summer', 40]], turnDays: 4, stagger: 3,
+      grow: {
+        mature: { form: 'conifer', h: 1.0, w: 0.96, d: 0.90, skirt: 0.34, taper: 0.72, top: 'spire', gap: 5.4, uneven: 0.42, hole: 0.09, droop: 0.42, tip: 0.24, pad: 0.36, minPad: 5, maxPad: 13, flatb: 0.50, low: 0.62, wob: 0.006, dead: 10, roots: { n: 5, reach: 1.12, rise: 1.5 },
+          v: [{}, { fork: 0.62, h: 0.94, skirt: 0.30 }, { gap: { at: [0, 0.28] }, heavy: 0.14, h: 1.03, skirt: 0.38, dead: 12 }, { broken: true, h: 0.99, w: 1.12, skirt: 0.27 }] },
+        yard: { form: 'conifer', h: 0.84, w: 1.22, d: 1.15, skirt: 0.085, taper: 0.84, top: 'spire', gap: 4.6, uneven: 0.24, hole: 0.02, droop: 0.34, tip: 0.26, pad: 0.36, minPad: 5, maxPad: 15, flatb: 0.50, low: 1, wob: 0.004, dead: 0, roots: { n: 6, reach: 1.0, rise: 1.3 },
+          v: [{}, { h: 0.88, w: 1.12, fork: 0.72, heavy: 0.10, skirt: 0.11 }] } } },
+    { key: 'BlackSpruce', name: 'Black Spruce', latin: 'Picea mariana', form: 'spire', evergreen: true,
+      real: 11, crown: 2.8, dbh: 0.28, wind: [0.050, 2.0], grain: 'spruce', sigma: 0.070,
+      ramps: ev(R4('t0', 'kelp', 'sp2', 'bs3'), R4('kelp', 'sp2', 'bs3', 'bs3')),
+      year: [['summer', 0], ['flush', 26], ['summer', 42]], turnDays: 4, stagger: 3,
+      grow: {
+        mature: { form: 'conifer', h: 1.06, w: 1.0, d: 0.95, skirt: 0.26, taper: 0.52, top: 'club', gap: 3.5, uneven: 0.46, hole: 0.12, droop: 0.55, tip: 0.10, pad: 0.60, minPad: 4.6, maxPad: 8, flatb: 0.62, low: 0.70, wob: 0.012, dead: 7, tipW: 5.4, roots: { n: 6, reach: 1.2, rise: 1.5 },
+          v: [{}, { h: 0.86, w: 1.25, skirt: 0.16, lean: 0.05 }, { h: 1.02, skirt: 0.40, dead: 10, w: 0.95, lean: -0.04, gap: { at: [0.1, 0.45] } }, { fork: 0.60, h: 0.92, w: 1.15 }] },
+        coast: { form: 'conifer', h: 0.56, w: 1.55, d: 1.0, skirt: 0.12, taper: 0.50, top: 'spire', gap: 3.0, uneven: 0.42, hole: 0.05, droop: 0.24, tip: 0.10, pad: 0.46, minPad: 4.6, maxPad: 8, flatb: 0.58, low: 0.90, wob: 0.014, dead: 2, roots: { n: 4, reach: 1.0, rise: 1.4 }, sweep: { bend: 0.34, pow: 1.3, wind: 0.30, lee: 1.35, shear: 0.3, lift: 0.04, crop: 0.2 },
+          v: [{}, { h: 0.72, w: 1.25, skirt: 0.26, dead: 6, bend: 1.4 }] } } },
+    { key: 'BalsamFir', name: 'Balsam Fir', latin: 'Abies balsamea', form: 'spire', evergreen: true,
+      real: 16, crown: 4.6, dbh: 0.40, wind: [0.034, 2.0], grain: 'firWood', sigma: 0.075,
+      ramps: ev(R4('t0', 'kelp', 'wp2', 'sp3'), R4('kelp', 'wp2', 'sp3', 'sp3')),
+      year: [['summer', 0], ['flush', 22], ['summer', 38]], turnDays: 4, stagger: 3,
+      grow: {
+        mature: { form: 'conifer', h: 1.06, w: 0.90, d: 0.90, skirt: 0.24, taper: 0.92, top: 'spire', gap: 4.4, uneven: 0.22, hole: 0.05, droop: 0.10, tip: 0.10, pad: 0.40, minPad: 5, maxPad: 11, flatb: 0.44, low: 0.80, wob: 0.003, dead: 7, roots: { n: 5, reach: 1.0, rise: 1.5 },
+          v: [{}, { h: 0.88, w: 1.15, skirt: 0.13, dead: 3 }, { h: 1.04, skirt: 0.36, gap: { at: [0.02, 0.42] }, dead: 10 }, { broken: true, h: 1.0, w: 1.05, skirt: 0.20 }] },
+        coast: { form: 'conifer', h: 0.52, w: 1.10, d: 0.95, skirt: 0.13, taper: 0.62, top: 'spire', gap: 3.5, uneven: 0.34, hole: 0.05, droop: 0.12, tip: 0.10, pad: 0.44, minPad: 5, maxPad: 10, flatb: 0.50, low: 0.85, wob: 0.010, dead: 2, roots: { n: 5, reach: 1.0, rise: 1.4 }, sweep: { bend: 0.30, pow: 1.35, wind: 0.32, lee: 1.35, shear: 0.3, lift: 0.05, crop: 0.2 },
+          v: [{}, { h: 0.76, w: 1.15, skirt: 0.28, dead: 6, bend: 1.35 }] } } },
+    { key: 'WhitePine', name: 'E. White Pine', latin: 'Pinus strobus', form: 'pine', evergreen: true,
+      real: 27, crown: 11, dbh: 0.90, wind: [0.050, 3.6], grain: 'pineTuft', sigma: 0.042,
+      ramps: ev(R4('t0', 'kelp', 'wp2', 'wp3'), R4('kelp', 'wp2', 'wp3', 'wp3')),   // flush: the pale candles of new growth
+      year: [['summer', 0], ['flush', 20], ['summer', 36]], turnDays: 4, stagger: 3,
+      grow: {
+        mature: { form: 'conifer', arms: true, grain: 'pineWood', h: 1.0, w: 0.86, d: 0.90, skirt: 0.46, taper: 0.55, top: 'flat', gap: 12, uneven: 0.45, hole: 0.12, droop: 0.02, tip: 0.16, pad: 0.36, minPad: 6.5, maxPad: 17, flatb: 0.42, low: 0.55, wob: 0.008, dead: 8, tipW: 7, roots: { n: 6, reach: 1.0, rise: 1.6 },
+          v: [{}, { fork: 0.66, h: 0.96, w: 1.05, skirt: 0.42 }, { gap: { at: [0, 0.55] }, heavy: 0.30, h: 1.02, skirt: 0.52, dead: 11 }, { broken: true, h: 0.95, w: 1.10, skirt: 0.38 }] },
+        yard: { form: 'conifer', arms: true, h: 0.80, w: 1.10, d: 1.25, skirt: 0.17, taper: 0.62, top: 'flat', gap: 10.5, uneven: 0.36, hole: 0.05, droop: 0.02, tip: 0.18, pad: 0.36, minPad: 6.5, maxPad: 19, flatb: 0.44, low: 0.85, wob: 0.006, dead: 0, tipW: 7, roots: { n: 7, reach: 1.1, rise: 1.4, big: true },
+          v: [{}, { fork: 0.45, h: 0.90, w: 1.08, heavy: 0.15, skirt: 0.21 }] } } },
+    { key: 'WhiteCedar', name: 'E. White Cedar', latin: 'Thuja occidentalis', form: 'cedar', evergreen: true,
+      real: 13, crown: 4.2, dbh: 0.45, wind: [0.030, 1.4], grain: 'scale', sigma: 0.085,
+      ramps: { summer: { folA: R4('t0', 'kelp', 'cb2', 'cb3'), folB: R4('t0', 'kelp', 'cb2', 'cb3'), bark: BARK, twig: TWIG } },   // no flush that reads at 1x
+      year: [['summer', 0]], turnDays: 4, stagger: 3,
+      grow: {
+        mature: { form: 'conifer', h: 1.04, w: 0.92, d: 0.95, skirt: 0.24, taper: 0.55, top: 'spire', gap: 4.6, uneven: 0.40, hole: 0.07, droop: 0.10, tip: 0.42, pad: 0.62, minPad: 5, maxPad: 11, flatb: 0.95, low: 0.62, wob: 0.010, dead: 7, roots: { n: 5, reach: 1.3, rise: 1.6 },
+          v: [{}, { fork: 0.34, h: 0.94, w: 1.10, skirt: 0.20 }, { h: 1.0, lean: 0.06, skirt: 0.36, gap: { at: [0.05, 0.4] }, dead: 9 }, { broken: true, h: 0.96, w: 1.12, skirt: 0.17 }] },
+        yard: { form: 'conifer', h: 0.80, w: 1.16, d: 1.15, skirt: 0.045, taper: 0.62, top: 'spire', gap: 3.9, uneven: 0.20, hole: 0.01, droop: 0.06, tip: 0.46, pad: 0.60, minPad: 5, maxPad: 12, flatb: 1.0, low: 0.88, wob: 0.004, dead: 0, roots: { n: 5, reach: 1.0, rise: 1.3 },
+          v: [{}, { fork: 0.12, h: 0.90, w: 1.18, heavy: 0.12 }] } } },
+    { key: 'Tamarack', name: 'Tamarack', latin: 'Larix laricina', form: 'larch', evergreen: false,
+      real: 17, crown: 5.2, dbh: 0.40, wind: [0.056, 3.0], grain: 'tuft', sigma: 0.040,
+      ramps: {
+        bare: { folA: R4('t0', 'kelp', 'tm2', 'tm3'), folB: R4('t0', 'kelp', 'tm2', 'tm3'), bark: BARK, twig: TWIG },
+        leafout: { folA: R4('kelp', 'tm2', 'tm3', 'tm3'), folB: R4('kelp', 'tm2', 'tm2', 'tm3'), bark: BARK, twig: TWIG },
+        summer: { folA: R4('t0', 'kelp', 'tm2', 'tm3'), folB: R4('t0', 'kelp', 'tm2', 'tm3'), bark: BARK, twig: TWIG },
+        peak: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('wood', 'e9', 'e9', 'e8'), bark: BARK, twig: TWIG },
+        fall: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('tar', 'wood', 'e9', 'e9'), bark: BARK, twig: TWIG },
+      },
+      year: [['bare', 0], ['leafout', 14], ['summer', 23], ['peak', 72], ['fall', 79], ['bare', 84]], turnDays: 6, stagger: 4,
+      grow: {
+        mature: { form: 'conifer', h: 1.02, w: 0.96, d: 0.92, skirt: 0.30, taper: 0.74, top: 'spire', gap: 6.4, uneven: 0.52, hole: 0.09, droop: 0.20, tip: 0.18, pad: 0.36, minPad: 5, maxPad: 10, flatb: 0.55, low: 0.66, wob: 0.010, dead: 8, roots: { n: 5, reach: 1.0, rise: 1.5 },
+          v: [{}, { h: 0.90, w: 1.12, skirt: 0.22, lean: 0.04 }, { fork: 0.58, h: 0.98, skirt: 0.34 }, { h: 1.04, skirt: 0.42, gap: { at: [0, 0.4] }, dead: 11, lean: -0.03 }] },
+        coast: { form: 'conifer', h: 0.50, w: 1.15, d: 1.0, skirt: 0.18, taper: 0.56, top: 'spire', gap: 5.0, uneven: 0.45, hole: 0.08, droop: 0.12, tip: 0.10, pad: 0.42, minPad: 5, maxPad: 9, flatb: 0.55, low: 0.85, wob: 0.014, dead: 3, roots: { n: 5, reach: 1.0, rise: 1.4 }, sweep: { bend: 0.36, pow: 1.3, wind: 0.28, lee: 1.45, shear: 0.3, lift: 0.04, crop: 0.2 },
+          v: [{}, { h: 0.78, w: 1.15, skirt: 0.30, dead: 6, bend: 1.3 }] } } },
+    { key: 'WhiteBirch', name: 'White Birch', latin: 'Betula papyrifera', form: 'oval', evergreen: false,
+      real: 17, crown: 7.0, dbh: 0.40, wind: [0.070, 3.6], grain: 'small', sigma: 0.048,
+      ramps: {
+        bare: { folA: R4('t0', 'kelp', 'cb2', 'tm3'), folB: R4('t0', 'kelp', 'cb2', 'tm3'), bark: BIRCH_BARK, twig: TWIG },
+        leafout: { folA: R4('kelp', 'cb2', 'tm3', 'tm3'), folB: R4('kelp', 'cb2', 'cb3', 'tm3'), bark: BIRCH_BARK, twig: TWIG },
+        summer: { folA: R4('t0', 'kelp', 'cb2', 'tm3'), folB: R4('t0', 'kelp', 'cb2', 'tm3'), bark: BIRCH_BARK, twig: TWIG },
+        peak: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('wood', 'e9', 'e9', 'e8'), bark: BIRCH_BARK, twig: TWIG },
+        fall: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('tar', 'wood', 'e9', 'e9'), bark: BIRCH_BARK, twig: TWIG },
+      },
+      paleBark: true,
+      peaks: [   // other birches: deeper gold, and a late one still half green
+        { peak: { folA: R4('wood', 'e9', 'e9', 'e8'), folB: R4('tar', 'wood', 'e9', 'e9') }, fall: { folA: R4('wood', 'e9', 'e9', 'e8'), folB: R4('tar', 'wood', 'e9', 'e9') } },
+        { peak: { folA: R4('kelp', 'cb2', 'e9', 'e8'), folB: R4('t0', 'kelp', 'cb2', 'cb3') }, fall: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('kelp', 'cb2', 'e9', 'e8') } }],
+      year: [['bare', 0], ['leafout', 12], ['summer', 20], ['peak', 64], ['fall', 72], ['bare', 80]], turnDays: 6, stagger: 4,
+      grow: {
+        mature: { form: 'broadleaf', h: 1.04, w: 0.86, d: 0.88, clear: 0.50, lead: 0.92, wob: 0.014, profile: 'oval', depth: 0.8, hug: 0.6, fill: 0.5, low: 0.80, sizes: [0.50, 0.44, 0.46, 0.38, 0.40, 0.34, 0.30, 0.28, 0.26, 0.24, 0.20], sep: 0.98, belly: 2, flat: 0.70, stretch: 1.25, rise: 48, arch: 0.50, crook: 0.05, limb: 0.9, roots: { n: 5, reach: 1.05, rise: 1.7 },
+          v: [{}, { twin: true, h: 0.96, w: 1.10 }, { gap: { at: [0, 0.6] }, heavy: 0.20, h: 1.03, lean: 0.07, clear: 0.53 }, { broken: true, h: 1.0, dead: 2, w: 0.95, lean: -0.05 }] },
+        yard: { form: 'broadleaf', h: 0.86, w: 1.42, d: 1.30, clear: 0.235, lead: 0.80, front: 0.7, wob: 0.014, profile: 'oval', depth: 0.8, hug: 0.55, fill: 0.5, low: 0.85, sizes: [0.40, 0.36, 0.38, 0.32, 0.30, 0.31, 0.27, 0.25, 0.23, 0.21, 0.20, 0.18, 0.17, 0.16, 0.15, 0.14], sep: 1.0, belly: 2.4, flat: 0.72, stretch: 1.25, rise: 30, arch: 0.35, crook: 0.06, limb: 1.05, roots: { n: 6, reach: 1.2, rise: 1.5, big: true },
+          v: [{ twin: true }, { h: 0.92, w: 0.95, heavy: 0.14, lean: 0.05 }] },
+        coast: { form: 'broadleaf', h: 0.50, w: 1.05, d: 0.90, clear: 0.28, lead: 0.80, wob: 0.03, profile: 'broad', depth: 0.8, hug: 0.5, fill: 0.5, low: 0.85, sizes: [0.42, 0.38, 0.36, 0.33, 0.30, 0.28, 0.26, 0.24, 0.22, 0.20, 0.19], sep: 0.94, belly: 1.8, flat: 0.58, stretch: 1.40, rise: 24, arch: 0.20, crook: 0.14, limb: 1.1, roots: { n: 5, reach: 1.1, rise: 1.5 }, sweep: { bend: 0.32, pow: 1.3, wind: 0.45, lee: 1.35, shear: 0.35, lift: 0.04, crop: 0.2 },
+          v: [{ dead: 2 }, { h: 0.76, w: 1.15, twin: true, bend: 1.25, dead: 1, clear: 0.24 }] } } },
+    { key: 'RedOak', name: 'Red Oak', latin: 'Quercus rubra', form: 'round', evergreen: false,
+      real: 22, crown: 15, dbh: 0.85, wind: [0.032, 2.4], grain: 'broad', sigma: 0.060,
+      ramps: {
+        bare: { folA: R4('bk2', 'wood', 'or1', 'or2'), folB: R4('bk2', 'wood', 'wood', 'or1'), bark: BARK, twig: TWIG },
+        leafout: { folA: R4('kelp', 'mp2', 'cb3', 'tm3'), folB: R4('kelp', 'mp2', 'cb3', 'cb3'), bark: BARK, twig: TWIG },
+        summer: { folA: R4('t0', 'kelp', 'mp2', 'cb3'), folB: R4('t0', 'kelp', 'mp2', 'cb3'), bark: BARK, twig: TWIG },
+        peak: { folA: R4('tar', 'bk2', 'or1', 'or2'), folB: R4('tar', 'bk2', 'or1', 'or1'), bark: BARK, twig: TWIG },
+        fall: { folA: R4('tar', 'bk2', 'wood', 'or1'), folB: R4('tar', 'bk2', 'or1', 'or2'), bark: BARK, twig: TWIG },
+      },
+      peaks: [   // other oaks: red-brown (russet with no orange high), and dull brown. Browns only: no red, so an oak never reads as a maple
+        { peak: { folA: R4('tar', 'bk2', 'or1', 'or1'), folB: R4('tar', 'bk2', 'bk2', 'or1') }, fall: { folA: R4('tar', 'bk2', 'wood', 'or1'), folB: R4('tar', 'bk2', 'or1', 'or1') } },
+        { peak: { folA: R4('tar', 'bk2', 'wood', 'drift'), folB: R4('tar', 'bk2', 'wood', 'wood') }, fall: { folA: R4('tar', 'bk2', 'wood', 'wood'), folB: R4('tar', 'bk2', 'bk2', 'wood') } }],
+      year: [['bare', 0], ['leafout', 18], ['summer', 26], ['peak', 70], ['fall', 80], ['bare', 96]], turnDays: 8, stagger: 5,
+      grow: {
+        mature: { form: 'broadleaf', grain: 'oakWood', h: 1.0, w: 0.60, d: 0.80, clear: 0.50, lead: 0.78, wob: 0.012, profile: 'broad', depth: 0.8, hug: 0.6, fill: 0.5, low: 0.78, sizes: [0.46, 0.42, 0.40, 0.36, 0.37, 0.33, 0.30, 0.27, 0.24, 0.22, 0.20, 0.18, 0.16], sep: 0.94, belly: 2, flat: 0.58, stretch: 1.45, rise: 30, arch: 0.25, crook: 0.16, limb: 1.15, roots: { n: 6, reach: 1.05, rise: 1.6 },
+          v: [{}, { fork: 0.8, h: 0.96, w: 1.06 }, { gap: { at: [0, 0.6] }, heavy: 0.22, h: 1.03, lost: 0.8, clear: 0.53 }, { broken: true, h: 0.98, dead: 3, w: 1.0 }] },
+        yard: { form: 'broadleaf', h: 0.74, w: 1.06, d: 1.35, clear: 0.255, lead: 0.55, front: 0.7, wob: 0.014, profile: 'broad', depth: 0.8, hug: 0.6, fill: 0.5, low: 0.90, sizes: [0.32, 0.29, 0.30, 0.27, 0.28, 0.25, 0.23, 0.22, 0.21, 0.19, 0.18, 0.17, 0.16, 0.15, 0.14, 0.13, 0.12, 0.11, 0.11, 0.10], sep: 1.0, belly: 2, flat: 0.55, stretch: 1.50, rise: 8, arch: -0.16, crook: 0.18, limb: 1.45, roots: { n: 8, reach: 1.2, rise: 1.3, big: true },
+          v: [{}, { fork: 0.6, h: 0.96, w: 0.92, heavy: 0.16, lost: 0.6, clear: 0.225 }] } } },
+    { key: 'TremblingAspen', name: 'Trembling Aspen', latin: 'Populus tremuloides', form: 'oval', evergreen: false,
+      real: 18, crown: 5.0, dbh: 0.35, wind: [0.060, 2.8], grain: 'coin', sigma: 0.044,
+      ramps: {
+        bare: { folA: R4('t0', 'kelp', 'tm2', 'cb3'), folB: R4('t0', 'kelp', 'tm2', 'cb3'), bark: ASPEN_BARK, twig: TWIG },
+        leafout: { folA: R4('kelp', 'tm2', 'tm3', 'tm3'), folB: R4('kelp', 'tm2', 'cb3', 'tm3'), bark: ASPEN_BARK, twig: TWIG },
+        summer: { folA: R4('t0', 'kelp', 'tm2', 'cb3'), folB: R4('t0', 'kelp', 'tm2', 'cb3'), bark: ASPEN_BARK, twig: TWIG },
+        peak: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('wood', 'e9', 'e9', 'e8'), bark: ASPEN_BARK, twig: TWIG },
+        fall: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('tar', 'wood', 'e9', 'e9'), bark: ASPEN_BARK, twig: TWIG },
+      },
+      peaks: [   // other aspens: pale yellow, and gold touched with orange
+        { peak: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('wood', 'e8', 'e8', 'e8') }, fall: { folA: R4('wood', 'e9', 'e8', 'e8'), folB: R4('wood', 'e9', 'e8', 'e8') } },
+        { peak: { folA: R4('wood', 'e9', 'e7', 'e8'), folB: R4('wood', 'e9', 'e9', 'e7') }, fall: { folA: R4('wood', 'e9', 'e7', 'e8'), folB: R4('tar', 'wood', 'e9', 'e7') } }],
+      paleBark: true,
+      year: [['bare', 0], ['leafout', 13], ['summer', 21], ['peak', 66], ['fall', 74], ['bare', 80]], turnDays: 5, stagger: 4,
+      grow: {
+        mature: { form: 'broadleaf', h: 1.04, w: 1.05, d: 0.92, clear: 0.55, lead: 0.94, wob: 0.008, profile: 'egg', depth: 0.85, hug: 0.6, fill: 0.5, low: 0.80, sizes: [0.56, 0.50, 0.48, 0.42, 0.44, 0.36, 0.32, 0.30, 0.28, 0.24], sep: 0.98, belly: 1.8, flat: 0.72, stretch: 1.15, rise: 46, arch: 0.35, crook: 0.05, limb: 0.9, roots: { n: 5, reach: 1.05, rise: 1.7 },
+          v: [{}, { fork: 0.9, h: 0.94, w: 1.06 }, { gap: { at: [0, 0.6] }, heavy: 0.18, h: 1.04, lean: 0.05, clear: 0.60 }, { broken: true, h: 1.0, dead: 2, w: 0.96, clear: 0.50, lean: -0.05 }] } } },
+    // THE APPLE: an old dooryard apple: low and wide, a short trunk that splits low into crooked limbs, an open crown of
+    // separate masses. It only grows by a house: its drawings are its yard form.
+    { key: 'AppleTree', name: 'Apple (old dooryard)', latin: 'Malus domestica', form: 'round', evergreen: false,
+      real: 7.2, crown: 9.2, dbh: 0.42, wind: [0.050, 3.0], grain: 'fine', sigma: 0.058,
+      ramps: {
+        bare: { folA: R4('t0', 'kelp', 'cb2', 'mp3'), folB: R4('t0', 'kelp', 'cb2', 'mp3'), bark: APPLE_BARK_BARE, twig: TWIG, fruit: R4('t0', 'kelp', 'cb2', 'mp3') },
+        leafout: { folA: R4('kelp', 'cb2', 'mp3', 'tm3'), folB: R4('kelp', 'cb2', 'mp3', 'mp3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('kelp', 'cb2', 'mp3', 'tm3') },
+        blossom: { folA: R4('kelp', 'bl1', 'bl2', 'foam'), folB: R4('kelp', 'cb2', 'bl2', 'foam'), bark: APPLE_BARK, twig: TWIG, fruit: R4('kelp', 'bl1', 'bl2', 'foam') },
+        summer: { folA: R4('t0', 'kelp', 'cb2', 'mp3'), folB: R4('t0', 'kelp', 'cb2', 'mp3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('t0', 'kelp', 'cb2', 'mp3') },
+        fruit: { folA: R4('t0', 'kelp', 'cb2', 'mp3'), folB: R4('t0', 'kelp', 'cb2', 'mp3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('e5', 'e6', 'e6', 'e6') },
+        peak: { folA: R4('tm2', 'tm3', 'e9', 'e8'), folB: R4('kelp', 'tm2', 'tm3', 'e9'), bark: APPLE_BARK, twig: TWIG, fruit: R4('tm2', 'tm3', 'e9', 'e8') },
+        fall: { folA: R4('tm2', 'e9', 'e8', 'e8'), folB: R4('kelp', 'tm2', 'e9', 'e8'), bark: APPLE_BARK_BARE, twig: TWIG, fruit: R4('tm2', 'e9', 'e8', 'e8') },
+      },
+      fruit: true, fallThin: 0.30,
+      year: [['bare', 0], ['leafout', 12], ['blossom', 18], ['summer', 26], ['fruit', 50], ['peak', 66], ['fall', 74], ['bare', 82]], turnDays: 6, stagger: 4,
+      grow: {
+        yard: { form: 'broadleaf', h: 1.08, w: 1.04, d: 1.35, clear: 0.40, lead: 0.50, wob: 0.03, profile: 'round', depth: 0.85, hug: 0.10, fill: 0.3, low: 0.55, apart: 1.0, sizes: [0.36, 0.30, 0.32, 0.27, 0.28, 0.24, 0.20, 0.21, 0.17, 0.16, 0.15], sep: 1.14, belly: 1.0, flat: 0.66, stretch: 1.25, rise: 26, arch: -0.05, crook: 0.26, limb: 1.45, roots: { n: 6, reach: 1.2, rise: 1.2, big: true },
+          v: [{ fork: -0.6, lean: 0.06, gap: { at: [0.45, 1], in: 0.1 } }, { fork: -0.3, lean: -0.10, w: 0.92, h: 0.94, heavy: 0.22, lost: 0.6, clear: 0.385 }] } } },
+    // MOUNTAIN ASH: the small dooryard tree. White flower heads in early summer, orange-red berries that ripen in the leaf
+    // and stay on the bare tree into the winter: both are the FRUIT column, and the berries are in the bare picture too.
+    { key: 'MountainAsh', name: 'Mountain Ash (dogberry)', latin: 'Sorbus americana', form: 'oval', evergreen: false,
+      real: 7.6, crown: 5.2, dbh: 0.24, wind: [0.055, 2.8], grain: 'fine', sigma: 0.052,
+      ramps: {
+        bare: { folA: R4('t0', 'kelp', 'mp2', 'wp3'), folB: R4('t0', 'kelp', 'mp2', 'wp3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('e5', 'e6', 'e6', 'e7') },
+        leafout: { folA: R4('kelp', 'mp2', 'mp3', 'tm3'), folB: R4('kelp', 'mp2', 'mp3', 'tm3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('kelp', 'mp2', 'mp3', 'tm3') },
+        blossom: { folA: R4('t0', 'kelp', 'mp2', 'wp3'), folB: R4('t0', 'kelp', 'mp2', 'wp3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('pa2', 'pa3', 'pb3', 'foam') },
+        summer: { folA: R4('t0', 'kelp', 'mp2', 'wp3'), folB: R4('t0', 'kelp', 'mp2', 'wp3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('t0', 'kelp', 'mp2', 'wp3') },
+        fruit: { folA: R4('t0', 'kelp', 'mp2', 'wp3'), folB: R4('t0', 'kelp', 'mp2', 'wp3'), bark: APPLE_BARK, twig: TWIG, fruit: R4('e6', 'e6', 'e7', 'e7') },
+        peak: { folA: R4('tm2', 'e9', 'e9', 'e8'), folB: R4('kelp', 'tm2', 'tm3', 'e9'), bark: APPLE_BARK, twig: TWIG, fruit: R4('e5', 'e6', 'e6', 'e7') },
+        fall: { folA: R4('wood', 'e9', 'e9', 'e8'), folB: R4('tar', 'wood', 'e9', 'e9'), bark: APPLE_BARK, twig: TWIG, fruit: R4('e5', 'e6', 'e6', 'e7') },
+      },
+      fruit: true, berries: true, fallThin: 0.30,
+      year: [['bare', 0], ['leafout', 13], ['blossom', 24], ['summer', 32], ['fruit', 52], ['peak', 64], ['fall', 72], ['bare', 80]], turnDays: 6, stagger: 4,
+      grow: {
+        yard: { form: 'broadleaf', h: 1.08, w: 1.06, d: 1.0, clear: 0.37, lead: 0.80, wob: 0.02, profile: 'oval', depth: 1.15, hug: 0, fill: 0.2, low: 0.60, front: 1.0, sizes: [0.48, 0.42, 0.42, 0.38, 0.36, 0.33, 0.30, 0.28, 0.26, 0.25], sep: 0.96, belly: 1.6, flat: 0.64, stretch: 1.25, rise: 42, arch: 0.25, crook: 0.10, limb: 1.1, roots: { n: 6, reach: 1.35, rise: 1.6 },
+          v: [{ fork: -0.6, clear: 0.35 }, { twin: true, h: 0.90, w: 1.06, heavy: 0.15, clear: 0.42 }] } } },
+    // SUGAR MAPLE: the planted lane tree. A dense egg of a crown on a straight trunk, orange and gold in autumn: never the
+    // red maple's reds.
+    { key: 'SugarMaple', name: 'Sugar Maple', latin: 'Acer saccharum', form: 'egg', evergreen: false,
+      real: 22, crown: 11, dbh: 0.75, wind: [0.038, 2.8], grain: 'maple', sigma: 0.060,
+      ramps: {
+        bare: { folA: R4('t0', 'kelp', 'mp2', 'tm3'), folB: R4('t0', 'kelp', 'mp2', 'tm3'), bark: SUGAR_BARK, twig: TWIG },
+        leafout: { folA: R4('kelp', 'mp2', 'tm3', 'tm3'), folB: R4('kelp', 'mp2', 'mp3', 'tm3'), bark: SUGAR_BARK, twig: TWIG },
+        summer: { folA: R4('t0', 'kelp', 'mp2', 'tm3'), folB: R4('t0', 'kelp', 'mp2', 'tm3'), bark: SUGAR_BARK, twig: TWIG },
+        peak: { folA: R4('or1', 'or2', 'e7', 'e8'), folB: R4('or1', 'e9', 'e7', 'e7'), bark: SUGAR_BARK, twig: TWIG },
+        fall: { folA: R4('or1', 'or2', 'e7', 'e8'), folB: R4('bk2', 'or1', 'or2', 'e7'), bark: SUGAR_BARK, twig: TWIG },
+      },
+      year: [['bare', 0], ['leafout', 15], ['summer', 23], ['peak', 62], ['fall', 71], ['bare', 78]], turnDays: 7, stagger: 5,
+      grow: {
+        yard: { form: 'broadleaf', h: 0.80, w: 1.06, d: 1.35, clear: 0.20, lead: 0.72, front: 0.7, wob: 0.008, profile: 'egg', depth: 0.85, hug: 0.8, fill: 0.7, low: 0.88, sizes: [0.36, 0.34, 0.33, 0.31, 0.30, 0.29, 0.27, 0.26, 0.24, 0.23, 0.21, 0.20, 0.19, 0.17, 0.16, 0.15, 0.14, 0.13, 0.12, 0.12], sep: 0.82, belly: 1.8, flat: 0.72, stretch: 1.20, rise: 34, arch: 0.10, crook: 0.05, limb: 1.1, roots: { n: 7, reach: 1.15, rise: 1.4, big: true },
+          v: [{}, { fork: 0.8, h: 0.92, w: 0.98, heavy: 0.12, clear: 0.185 }] },
+        mature: { form: 'broadleaf', grain: 'mapleWood', h: 1.02, w: 0.70, d: 0.86, clear: 0.51, lead: 0.86, wob: 0.006, profile: 'egg', depth: 0.8, hug: 0.6, fill: 0.6, low: 0.80, sizes: [0.48, 0.45, 0.42, 0.40, 0.38, 0.35, 0.32, 0.29, 0.26, 0.24, 0.21, 0.19, 0.17, 0.16], sep: 0.82, belly: 1.8, flat: 0.72, stretch: 1.20, rise: 42, arch: 0.40, crook: 0.05, limb: 1, roots: { n: 5, reach: 1.05, rise: 1.6 },
+          v: [{}, { fork: 0.7, h: 0.95, w: 1.08 }, { gap: { at: [0, 0.6] }, heavy: 0.18, h: 1.03, lost: 0.8, clear: 0.54 }, { broken: true, h: 0.99, dead: 2, clear: 0.46 }] } } },
     { key: 'WhiteSpruce', name: 'White Spruce', latin: 'Picea glauca', form: 'spire', evergreen: true,
       real: 19, crown: 6.2, dbh: 0.50, wind: [0.040, 2.2], grain: 'spruce', sigma: 0.075,
       ramps: ev(R4('t0', 'kelp', 'ws2', 'ws3'), R4('kelp', 'ws2', 'ws3', 'ws3')),
@@ -145,6 +315,8 @@
       grow: {
         mature: { form: 'conifer', h: 1.05, w: 0.92, d: 0.95, skirt: 0.30, taper: 0.66, top: 'spire', gap: 4.6, uneven: 0.36, hole: 0.05, droop: 0.30, tip: 0.12, pad: 0.40, minPad: 5, maxPad: 13, flatb: 0.55, low: 0.70, wob: 0.006, dead: 9, roots: { n: 5, reach: 1.0, rise: 1.5 },
           v: [{}, { fork: 0.74, h: 0.95, skirt: 0.40 }, { gap: { at: [0, 0.4] }, h: 1.04, w: 1.1, skirt: 0.28 }, { broken: true, h: 0.98, w: 1.05 }] },
+        yard: { form: 'conifer', h: 0.86, w: 1.12, d: 1.15, skirt: 0.06, taper: 0.62, top: 'spire', gap: 4.4, uneven: 0.24, hole: 0.02, droop: 0.26, tip: 0.16, pad: 0.40, minPad: 5, maxPad: 14, flatb: 0.55, low: 0.94, wob: 0.004, dead: 0, roots: { n: 6, reach: 1.0, rise: 1.3 },
+          v: [{}, { h: 0.86, w: 1.14, fork: 0.66, heavy: 0.10, skirt: 0.09 }] },
         coast: { form: 'conifer', h: 0.52, w: 1.0, d: 0.85, skirt: 0.16, taper: 0.55, top: 'spire', gap: 3.6, uneven: 0.42, hole: 0.06, droop: 0.22, tip: 0.10, pad: 0.46, minPad: 5, maxPad: 11, flatb: 0.55, low: 0.85, wob: 0.010, dead: 2, roots: { n: 5, reach: 1.0, rise: 1.4 }, sweep: { bend: 0.26, pow: 1.4, wind: 0.35, lee: 1.35, shear: 0.3, lift: 0.05, crop: 0.2 },
           v: [{}, { h: 0.78, w: 1.15, skirt: 0.30, dead: 7, bend: 1.3 }] } } },
     // ---- DEAD WOOD: no season, no leaves. Its own keys, one per piece kind, so each kind keeps a small cell of its own
@@ -157,6 +329,10 @@
   const LEAFINFO = {
     RedMaple:  { tone: 0.22, bark: 'plate', conifer: false },
     WhiteSpruce: { tone: 0.10, bark: 'scale', conifer: true },
+    WhiteBirch: { tone: 0.20, bark: 'paper', conifer: false }, RedOak: { tone: 0.24, bark: 'furrow', conifer: false }, TremblingAspen: { tone: 0.20, bark: 'smooth', conifer: false },
+    AppleTree: { tone: 0.30, bark: 'scaly', conifer: false }, MountainAsh: { tone: 0.24, bark: 'smooth', conifer: false }, SugarMaple: { tone: 0.22, bark: 'furrow', conifer: false },
+    RedSpruce: { tone: 0.10, bark: 'scale', conifer: true }, BlackSpruce: { tone: 0.10, bark: 'scale', conifer: true }, BalsamFir: { tone: 0.09, bark: 'smooth', conifer: true },
+    WhitePine: { tone: 0.12, bark: 'seam', conifer: true }, WhiteCedar: { tone: 0.11, bark: 'shred', conifer: true }, Tamarack: { tone: 0.13, bark: 'plate', conifer: true },
     DeadSpruce: { tone: 0, bark: 'check', conifer: true },
   };
   const HABITS = ['mature', 'yard', 'coast', 'dead'];
@@ -330,13 +506,15 @@
     const cand = (Rm, ld, h, a, rho) => { const top = zc + cr * ld.k, ca = Math.cos(a), sa = Math.sin(a); let y = sa * R * dep * rho * 0.8; const z0 = zc + Rm * F.flat * 0.9 + Math.max(0, y) * SE / CE * F.hug, z1 = top - Rm * F.flat * 0.75, z = lerp(z0, Math.max(z0, z1), h), hh = clamp((z - zc) / (top - zc), 0, 1), re = Math.max(0, prof(hh) * Rx(ca) - Rm * 0.80) * rho; y = sa * re * dep; return { x: axisAt(z, ld) + ca * re, y, z, h: hh }; };
     const VZ = 0.82 / F.flat;                                  // masses are flat, so they may sit closer one over another than side by side
     const near = (p, Rm) => { let d = 9; for (const q of put) d = Math.min(d, Math.hypot(p.x - q.x, (p.z - q.z) * VZ, (p.y - q.y) * 0.62) / (Rm + q.R)); return d; };
+    const apart = (p, Rm) => { let d = 9; for (const q of put) d = Math.min(d, Math.hypot(p.x - q.x, ((p.y - q.y) * SE - (p.z - q.z) * CE) * 1.35) / (Rm + q.R)); return d; };   // how far a mass stands off the others on screen
     sizes.forEach((Rm, i) => {
       let best = null; const ld = leaders[i % leaders.length];
       if (i < leaders.length) { const a = rng() * 6.28; best = Object.assign(cand(Rm, ld, 1, ev.broken ? 1.57 : a, ev.broken ? 0.6 : 0.35), { R: Rm }); }                                   // each leader carries a top
       else if (i < leaders.length + 2 && !multi) { const s = i % 2 ? side : -side; for (let q = 0; q < 12; q++) { const p = cand(Rm, ld, 0.10 + rng() * 0.45, s > 0 ? (rng() - 0.35) * 0.9 : Math.PI + (rng() - 0.35) * 0.9, 1); if (inGap(p.x, p.h)) continue; const e = Math.abs(near(p, Rm) - F.sep); if (!best || e < best.e) best = Object.assign(p, { R: Rm, e }); } }   // then both flanks
+      else if (F.front && i === (sizes.length >> 1)) for (let q = 0; q < 16; q++) { const p = cand(Rm, ld, rng() * 0.14, 1.57 + (rng() - 0.5) * 1.2, F.front * (0.5 + 0.5 * rng())), e = Math.abs(apart(p, Rm) - 0.62); if (!best || e < best.e) best = Object.assign(p, { R: Rm, e }); }   // one low bough comes toward the viewer, over the fork, and still belongs to the crown
       if (!best) for (let q = 0; q < 60; q++) {
         const p = cand(Rm, leaders[q % leaders.length], rng(), rng() * 6.2832, lerp(1, 0.25 + 0.75 * Math.sqrt(rng()), F.fill == null ? 0.6 : F.fill)); if (inGap(p.x, p.h)) continue;
-        const d = near(p, Rm), e = Math.abs(d - F.sep) * (d < F.sep ? 2.2 : 1) + (p.y < -0.25 * R * dep ? 0.30 : 0) + F.belly * Math.max(0, 0.45 - p.h) * (0.4 + 2 * Rm / R) * (Math.abs(p.x) < 0.4 * R ? 1.5 : 0.8) + rng() * 0.06;
+        const d = near(p, Rm), e = Math.abs(d - F.sep) * (d < F.sep ? 2.2 : 1) + (p.y < -0.25 * R * dep ? 0.30 : 0) + F.belly * Math.max(0, 0.45 - p.h) * (0.4 + 2 * Rm / R) * (Math.abs(p.x) < 0.4 * R ? 1.5 : 0.8) + (p.h < 0.45 ? 4 * Math.max(0, apart(p, Rm) - (F.apart || 0.85)) : 0) + rng() * 0.06;   // the lowest masses belong to the crown: none hangs off by itself
         if (!best || e < best.e) best = Object.assign(p, { R: Rm, e });
       }
       if (best) put.push(best);
@@ -413,7 +591,8 @@
         const h = (z - (st.second ? zs : zb)) / ((st.second ? Math.max(st.z1, zt) : st.z1) - (st.second ? zs : zb)), n = at(st.S, z), cw = R * cone(clamp(h, 0, 1)) * (st.second ? 0.72 : (second && z > stems[1].z0) ? 0.80 : 1);
         a += 2.39996 + (rng() - 0.5) * 0.9; let ca = Math.cos(a), sa = Math.sin(a); if (sa < -0.6) { sa = -sa * 0.8; }                       // a bough straight behind is never seen: it comes to the front
         const hv = 1 + (ev.heavy || 0) * (ca * side > 0 ? 1 : -1) * Math.abs(ca), inG = gaps.some(g => ca * (g.side || 1) * side > 0.1 && h > g.at[0] && h < g.at[1]);
-        let L = cw * (1 - F.uneven * rng()) * hv * (rng() < 0.12 ? 1.14 : 1); if (st.second && ca * side < 0) L *= 0.55; if (!st.second && second && z > stems[1].z0 && ca * side > 0) L *= 0.55;
+        let L = cw * (1 - F.uneven * rng()) * hv * (rng() < 0.12 ? 1.14 : 1); if (sa > 0) L = Math.min(L, Math.max(4, (n.p[2] * CE - r0 * 0.9 - 3) / (sa * 0.86 * SE + 0.12)));   // a low bough toward the viewer stops short of the foot, so the skirt ends in a line over the ground and not in a tail below it
+        if (st.second && ca * side < 0) L *= 0.55; if (!st.second && second && z > stems[1].z0 && ca * side > 0) L *= 0.55;
         const miss = inG || (h > 0.04 && h < 0.86 && rng() < F.hole);
         if (!miss && L > 3) bough(T, rng, n, L, ca, sa, h, ++i + (st.second ? 500 : 0)); else if (miss && rng() < 0.6) deadTwig(T, rng, n, ca < 0 ? -1 : 1, cw * 0.5, 5);
         z += Math.max(2.6, F.gap * T.size * lerp(1, 0.42, clamp(h, 0, 1)) * (0.55 + rng() * 0.9)) * (T.H / T.sp.worldH < 0.7 ? 0.85 : 1);
@@ -422,7 +601,7 @@
       if (!(ev.broken && !st.second)) { const p = at(st.S, st.z1).p, w = F.tipW || 4.2; clump(T, [p[0], p[1] + 1, st.z1 - w * 1.4], [w, w, w * (F.top === 'club' ? 1.2 : 1.9)], 0, [{ o: [0, 0, -w * 1.9], r: [w * 1.25, w * 1.2, w * 1.3] }], { tip: true }); }
       else { const n = at(main, zt), b = add(n.p, [side * -2, 0, 7]); limb(T, n.p, mix3(n.p, b, 0.5), b, n.r, 0.9, MAT.BARK, 0, 0); }
     }
-    for (let k = 0; k < (ev.dead == null ? F.dead : ev.dead); k++) { const z = zs * (1 - 0.62 * Math.pow((k + rng() * 0.8) / F.dead, 0.9)); if (z < r0 * 4) continue; deadTwig(T, rng, at(main, z), rng() < 0.5 ? 1 : -1, R * 0.62 * (0.6 + 0.6 * z / zs), 9); }
+    for (let k = 0; k < (ev.dead == null ? F.dead : ev.dead); k++) { const z = zs * (1 - 0.62 * Math.pow((k + rng() * 0.8) / F.dead, 0.9)); if (z < r0 * 4) continue; deadTwig(T, rng, at(main, z), rng() < 0.5 ? 1 : -1, Math.min(34, R * 0.62) * (0.6 + 0.6 * z / zs), 9); }
     T.env = { c: [lean * 0.4, 0, (zs + zt) / 2], r: [R, R * 0.8, (zt - zs) / 2], cone: true };
   }
   // a BOUGH: a feeder from the stem, and along it pads of needles that droop by its length and turn up at the tip. It is
@@ -509,6 +688,8 @@
     Tamarack:       { n: 3, forks: 2, ang: 40, len: 0.65, ratio: 0.70, depth: 4, up: -0.30, arc: 0.20, crook: 0.10, bow: -0.08, lcrook: 0.02 },
     AppleTree:      { n: 4, forks: 2, ang: 44, len: 0.55, ratio: 0.68, depth: 3, up: 0.55, arc: 0.10, crook: 0.26, bow: 0.06, lcrook: 0.16, kinks: 3, lead: true, spread: 1.0, shoot: 4, reach: 1.15 },
   };
+  TWIG_FORM.SugarMaple = { n: 3, forks: 2, ang: 26, len: 0.50, ratio: 0.74, depth: 4, shoot: 11, up: 0.60, arc: 0.08, crook: 0.10, bow: 0.08, lcrook: 0.03, reach: 1.4 };
+  TWIG_FORM.MountainAsh = { n: 3, forks: 2, ang: 32, len: 0.52, ratio: 0.72, depth: 3, shoot: 10, up: 0.70, arc: 0.08, crook: 0.14, bow: 0.06, lcrook: 0.05, reach: 1.2 };
   function bowOf(sp, a, b, stem, idx) {
     const f = TWIG_FORM[sp.key], mid = mul(add(a, b), 0.5); if (!f || stem) return mid;
     const d = sub(b, a), len = Math.hypot(d[0], d[1], d[2]) || 1, side = norm3([-d[1], d[0], 0]), u = lh(idx, 17, sp.key.length) - 0.5;
@@ -711,7 +892,9 @@
     small:    [['.oo.', 'oooo', '.oo.', '.o..'], ['.ooo', 'oooo', '.oo.', '..o.'], ['.ooo.', 'ooooo', '.ooo.', '..o..']],
     coin:     [['.oo.', 'oooo', '.oo.'], ['ooo', 'ooo', '.o.'], ['.oo', 'ooo', 'oo.']],
     fine:     [['.oo', 'ooo', '.o.'], ['oo.', 'ooo', '.oo'], ['oo', 'oo'], ['ooo', 'oo.']],               // pass 7: the smallest leaf, for the small trees (a mountain ash's leaflets, an apple's, a shore birch's)
-    spruce:   [['.o..o.', 'oooooo', '.oooo.'], ['o..o.', 'ooooo', '.ooo.'], ['.o.o', 'oooo', 'oooo']],   // pass 7: a shorter, stiffer needle comb (white and black spruce)
+    spruce:   [['.o..o.', 'oooooo', '.oooo.'], ['o..o.', 'ooooo', '.ooo.'], ['.o.o', 'oooo', 'oooo']],   // pass 7: a shorter, stiffer needle comb (the spruces)
+    firWood:  [['.o.o.', 'ooooo', '.ooo.'], ['o.o.', 'oooo', 'oooo'], ['.o.o', 'oooo', '.ooo']],         // pass 7: the fir's flat spray, a needle shorter
+    pineWood: [['o.o.', '.oo.', '.ooo', 'oooo'], ['.o.o', '.oo.', 'oooo'], ['o.o', '.oo', 'ooo', 'oo.']],   // pass 7: the forest pine's plume, a needle shorter
   };
   function parseStencil(rows, mirror) {
     const h = rows.length, w = rows[0].length, px = [];
@@ -739,6 +922,9 @@
     coin:     { w: 2.9, h: 2.4, rot:  0.40, jit: 0.85, warp: 1.4, tone: 0.20, edge: 'coin', flip: 0.10 },
   };
   GRAINS.mapleWood = { w: 3.7, h: 2.9, rot: -0.30, jit: 0.78, warp: 1.6, tone: 0.22, edge: 'maple', corner: 1, leaf: 'small' };   // the forest maple's narrower crown wants a smaller leaf
+  GRAINS.firWood = { w: 3.9, h: 2.6, rot: 0.08, jit: 0.62, warp: 2.0, tone: 0.09, edge: 'fir' };
+  GRAINS.pineWood = { w: 3.8, h: 2.4, rot: -0.50, jit: 0.70, warp: 2.1, tone: 0.12, edge: 'pineTuft' };
+  GRAINS.oakWood = { w: 3.8, h: 3.0, rot: 0.35, jit: 0.78, warp: 1.6, tone: 0.24, edge: 'broad', corner: 1, leaf: 'small' };
   GRAINS.fine = { w: 2.5, h: 2.1, rot: 0.40, jit: 0.85, warp: 1.2, tone: 0.18, edge: 'coin' };
   GRAINS.spruce = { w: 4.0, h: 2.6, rot: -0.50, jit: 0.62, warp: 2.2, tone: 0.10, edge: 'needle' };
   for (const k in GRAINS) GRAINS[k].shapes = STENCILS[GRAINS[k].leaf || k] || STENCILS[GRAINS[k].edge];
@@ -1070,7 +1256,7 @@
       depth, part, face, mat, hz, nv, occ, brk, leaf, order, wr, chain: gch, parts, wood, removed: 0, merged: 0, leaves: 0, loose: 0, hung: 0, cutWood: 0 };
     tidy(fr);
     if (shape === 'full' && !sp.evergreen) holdNumbers(fr);
-    if (sp.fruit && shape === 'full') bearFruit(fr);
+    if (sp.fruit && !o.unripe) { if (sp.berries) { if (shape !== 'thin') bearBerries(fr, pose); } else if (shape === 'full') bearFruit(fr); }
     finish(fr);
     return fr;
   }
@@ -1083,44 +1269,67 @@
   // lower part of the mass (its lowest FRUIT_LOW: apples hang), at least FRUIT_GAP px from the next. It keeps its leaf's
   // normal, self-shadow and turn order, so it is one tone of red under any sun; a placement that would leave any pixel
   // round it a single pixel of its own value is not made.
-  const FRUIT_PER = [1, 1, 1, 1], FRUIT_LOW = 0.7, FRUIT_GAP = 5;
+  const FRUIT_PER = [1, 1, 2, 2], FRUIT_LOW = 0.7, FRUIT_GAP = 5;
   function bearFruit(fr) {
-    const W = fr.w, Hh = fr.h, N = W * Hh, part = fr.part, parts = fr.parts, placed = [];
-    const isC = (i) => part[i] >= 0 && parts[part[i]].kind === 'clump';
-    const kv = (i) => part[i] < 0 ? -1 : keyOf(fr, i) * 8 + fr.mat[i];
-    const lone = (i) => { if (part[i] < 0) return false; const x = i % W, k = kv(i); return ![x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W].some(j => j >= 0 && j < N && kv(j) === k); };
-    const holds2 = (j0) => { const L = fr.leaf[j0], seen = new Set([j0]), st = [j0];   // the piece of j0's leaf it sits in holds a 2 x 2 block
-      const same = (j) => j >= 0 && j < N && isC(j) && fr.mat[j] !== MAT.FRUIT && fr.leaf[j] === L;
-      while (st.length) { const i = st.pop(), x = i % W; if (x < W - 1 && same(i + 1) && same(i + W) && same(i + W + 1)) return true;
-        for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (same(j) && !seen.has(j)) { seen.add(j); st.push(j); } }
-      return false; };
-    const box = new Map();
+    const W = fr.w, Hh = fr.h, N = W * Hh, part = fr.part, parts = fr.parts, placed = [], isC = (i) => part[i] >= 0 && parts[part[i]].kind === 'clump', box = new Map();
     for (let i = 0; i < N; i++) { if (!isC(i)) continue; const p = part[i], y = (i / W) | 0; let b = box.get(p); if (!b) box.set(p, b = [y, y]); if (y < b[0]) b[0] = y; if (y > b[1]) b[1] = y; }
     for (const [pid, b] of box) {
       const P = parts[pid]; if (P.mat !== MAT.FOL_A) continue;
-      const want = FRUIT_PER[Math.floor(lh(P.m, fr.variant, 71) * FRUIT_PER.length)] + (P.clump && P.clump.c[1] > 0 ? 1 : 0); if (!want) continue;
-      const yLow = b[0] + (b[1] - b[0]) * (1 - FRUIT_LOW), cand = [];
-      for (let i = 0; i < N; i++) { if (part[i] !== pid || fr.leaf[i] < 0) continue; const x = i % W, y = (i / W) | 0; if (y < yLow || x < 2 || x > W - 4 || y < 2 || y > Hh - 4) continue;
-        const q = [i, i + 1, i + W, i + W + 1]; if (q.some(j => fr.leaf[j] !== fr.leaf[i] || fr.brk[j] !== fr.brk[i] || part[j] !== pid || fr.mat[j] !== P.mat)) continue;
-        let inside = true; for (let dy = -1; dy <= 1 && inside; dy++) for (let dx = -1; dx <= 2; dx++) if (part[i + dy * W + dx] !== pid) { inside = false; break; }
+      const want = FRUIT_PER[Math.floor(lh(P.m, fr.variant, 71) * FRUIT_PER.length)] + (P.clump && P.clump.c[1] > 0 ? 1 : 0), yLow = b[0] + (b[1] - b[0]) * (1 - FRUIT_LOW), cand = [];
+      for (let i = 0; i < N; i++) { if (part[i] !== pid || fr.leaf[i] < 0) continue; const x = i % W, y = (i / W) | 0; if (y < yLow || x < 2 || x > W - 5 || y < 2 || y > Hh - 5) continue;
+        let inside = true; for (let dy = -1; dy <= 2 && inside; dy++) for (let dx = -1; dx <= 2; dx++) if (part[i + dy * W + dx] !== pid) { inside = false; break; }
         if (inside) cand.push(i); }
-      cand.sort((a, c) => lh(a, P.m, 73) - lh(c, P.m, 73));
-      let n = 0;
+      cand.sort((a, c) => lh(a, P.m, 73) - lh(c, P.m, 73)); let n = 0;
       for (const i of cand) { if (n >= want) break; const x = i % W, y = (i / W) | 0; if (placed.some(([px, py]) => Math.abs(px - x) < FRUIT_GAP && Math.abs(py - y) < FRUIT_GAP)) continue;
-        const tryAt = (s) => { if (x + s >= W || y + s >= Hh) return false; const q = [], ring = [];
-          for (let dy = 0; dy < s; dy++) for (let dx = 0; dx < s; dx++) q.push(i + dy * W + dx);
-          if (q.some(j => part[j] !== pid || fr.mat[j] !== P.mat)) return false;
-          for (let dy = -1; dy <= s; dy++) for (let dx = -1; dx <= s; dx++) { const j = i + dy * W + dx; if (dy >= 0 && dy < s && dx >= 0 && dx < s) continue; if (dy < s && part[j] !== pid) return false; ring.push(j); }
-          // one apple is one flat shape: every pixel takes the anchor leaf's normal, self-shadow, turn order and leaf
-          const was = ring.map(lone), keep = q.map(j => [fr.mat[j], fr.brk[j], fr.leaf[j], fr.occ[j], fr.order[j], fr.nv[j * 3], fr.nv[j * 3 + 1], fr.nv[j * 3 + 2]]);
-          for (const j of q) { fr.mat[j] = MAT.FRUIT; fr.brk[j] = STEP.NONE; fr.leaf[j] = fr.leaf[i]; fr.occ[j] = fr.occ[i]; fr.order[j] = fr.order[i]; for (let c = 0; c < 3; c++) fr.nv[j * 3 + c] = fr.nv[i * 3 + c]; }
-          const cut = ring.some(j => isC(j) && fr.mat[j] !== MAT.FRUIT && fr.leaf[j] >= 0 && !holds2(j));   // a leaf the apple cuts keeps a 2 x 2 of itself
-          if (cut || ring.some((j, k) => lone(j) && !was[k])) { q.forEach((j, k) => { const K = keep[k]; fr.mat[j] = K[0]; fr.brk[j] = K[1]; fr.leaf[j] = K[2]; fr.occ[j] = K[3]; fr.order[j] = K[4]; fr.nv[j * 3] = K[5]; fr.nv[j * 3 + 1] = K[6]; fr.nv[j * 3 + 2] = K[7]; }); return false; }
-          return true; };
+        const tryAt = (s) => { const q = []; for (let dy = 0; dy < s; dy++) for (let dx = 0; dx < s; dx++) q.push(i + dy * W + dx); return q.every(j => part[j] === pid && fr.mat[j] === P.mat) && fruitAt(fr, q, i, [fr.nv[i * 3], fr.nv[i * 3 + 1], fr.nv[i * 3 + 2]]); };   // one apple is one flat shape: every pixel takes the anchor leaf's normal, self-shadow, turn order and leaf
         if (!((placed.length % 2 === 0 && tryAt(3)) || tryAt(2))) continue;
         placed.push([x, y]); n++; }
     }
     fr.fruit = placed.length;
+  }
+  // BERRIES (the mountain ash): flat-topped heads at the twig ends, the white flowers of early summer and the red berries
+  // after them. A head hangs on wood, so it is in the leafy picture and in the bare one at the same place, and nothing
+  // jumps when the leaves fall. Each is one flat cluster of the FRUIT material (BERRY: its rows, px), BERRY_PER px of
+  // crown apart from the next at the least.
+  const BERRY = [[[0, 5], [0, 5], [1, 3]], [[0, 4], [0, 4]], [[0, 4], [0, 4], [1, 2]], [[0, 3], [0, 3]]], BERRY_GAP = [8, 6], BERRY_PER = 190, BERRY_FACE = [-0.2, -0.55, 0.811], HEADS = new Map();
+  function berrySpots(T) {
+    let H = HEADS.get(T.id); if (H) return H; const q = { habit: T.habit, size: T.size, variant: T.variant, unripe: true }, full = frame(T.key, Object.assign({ shape: 'full' }, q)), bare = frame(T.key, Object.assign({ shape: 'bare' }, q));
+    const W = full.w, N = W * full.h, cand = [], put = []; let area = 0;
+    for (let i = 0; i < N; i++) { if (full.part[i] < 0 || full.parts[full.part[i]].kind !== 'clump') continue; area++; if (bare.part[i] >= 0 && bare.mat[i] === MAT.TWIG && full.leaf[i] >= 0) cand.push(i); }
+    cand.sort((a, b) => lh(a, 7, 733) - lh(b, 7, 733)); H = []; const want = Math.round(area / BERRY_PER);
+    for (const i of cand) { if (H.length >= want) break; const x = i % W, y = (i / W) | 0; if (put.some(([a, b]) => Math.abs(a - x) < BERRY_GAP[0] && Math.abs(b - y) < BERRY_GAP[1])) continue;
+      const rows = BERRY[Math.floor(lh(i, 3, 739) * BERRY.length)], w = rows[0][1], x0 = x - (w >> 1), px = []; rows.forEach(([a, n], k) => { for (let c = 0; c < n; c++) px.push([x0 + a + c, y + k]); });
+      const pid = full.part[i]; if (!px.every(([X, Y]) => X > 1 && Y > 1 && X < W - 2 && Y < full.h - 2 && full.part[Y * W + X] >= 0 && full.parts[full.part[Y * W + X]].kind === 'clump')) continue;
+      put.push([x, y]); H.push({ at: i, px, m: full.parts[pid].m }); }
+    HEADS.set(T.id, H); if (HEADS.size > 24) HEADS.delete(HEADS.keys().next().value); return H;
+  }
+  // ONE FLAT CLUSTER of the FRUIT material over the pixels ix. `at` is the pixel it hangs from (its part, order and depth),
+  // nv its facing. A leaf it cuts keeps a 2 x 2 of itself, or what is left of it (CUT_PX at the most) goes into the
+  // cluster; a cluster that would leave a pixel alone in its tone, or a bigger scrap, is not made.
+  const CUT_PX = 4;
+  function fruitAt(fr, ix, at, nv, id) {
+    const W = fr.w, N = W * fr.h, isC = (i) => fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'clump', kv = (i) => fr.part[i] < 0 ? '' : keyOf(fr, i) + '|' + fr.mat[i] + '|' + fr.order[i];   // (with its place in line: it is not alone at a leaf step either)
+    const lone = (i) => { if (fr.part[i] < 0) return false; const x = i % W, k = kv(i); for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if ((!dx && !dy) || (isC(i) && dx && dy)) continue; const j = i + dy * W + dx; if (x + dx >= 0 && x + dx < W && j >= 0 && j < N && kv(j) === k) return false; } return true; };
+    const piece = (j0) => { const l = fr.leaf[j0], seen = new Set([j0]), st = [j0], same = (j) => j >= 0 && j < N && isC(j) && fr.mat[j] !== MAT.FRUIT && fr.leaf[j] === l; let two = false; while (st.length) { const i = st.pop(), x = i % W; if (x < W - 1 && same(i + 1) && same(i + W) && same(i + W + 1)) two = true; for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (same(j) && !seen.has(j)) { seen.add(j); st.push(j); } } return two ? null : seen; };
+    const ringOf = (S) => { const r = new Set(); for (const i of S) for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const j = i + b * W + a; if (j >= 0 && j < N && !S.has(j)) r.add(j); } return r; };
+    const P = fr.part[at], lf = isC(at) ? id == null ? fr.leaf[at] : id : -1, od = fr.order[at], dp = fr.depth[at], z = fr.hz[at], fc = isC(at) ? fr.face[at] : FACE.FRONT, oc = isC(at) ? fr.occ[at] : 0, keep = new Map(), was = new Map(), S = new Set(ix);
+    const put = (j) => { if (!keep.has(j)) keep.set(j, [fr.part[j], fr.mat[j], fr.brk[j], fr.leaf[j], fr.occ[j], fr.order[j], fr.face[j], fr.depth[j], fr.hz[j], fr.wr[j], fr.nv[j * 3], fr.nv[j * 3 + 1], fr.nv[j * 3 + 2]]);
+      fr.part[j] = P; fr.mat[j] = MAT.FRUIT; fr.brk[j] = STEP.NONE; fr.leaf[j] = lf; fr.occ[j] = oc; fr.order[j] = od; fr.face[j] = fc; if (fr.depth[j] < dp) fr.depth[j] = dp; fr.hz[j] = z; fr.wr[j] = 0; for (let c = 0; c < 3; c++) fr.nv[j * 3 + c] = nv[c]; };
+    const undo = () => { for (const [j, K] of keep) { fr.part[j] = K[0]; fr.mat[j] = K[1]; fr.brk[j] = K[2]; fr.leaf[j] = K[3]; fr.occ[j] = K[4]; fr.order[j] = K[5]; fr.face[j] = K[6]; fr.depth[j] = K[7]; fr.hz[j] = K[8]; fr.wr[j] = K[9]; for (let c = 0; c < 3; c++) fr.nv[j * 3 + c] = K[10 + c]; } return false; };
+    for (const j of ringOf(ringOf(S))) was.set(j, lone(j)); for (const j of ringOf(S)) was.set(j, lone(j));
+    ix.forEach(put);
+    for (const j of ringOf(new Set(ix))) { if (!isC(j) || fr.leaf[j] < 0 || fr.mat[j] === MAT.FRUIT) continue; const q = piece(j); if (!q) continue; if (q.size > CUT_PX) return undo(); for (const i of q) { put(i); S.add(i); } }
+    for (const j of [...S, ...ringOf(S)]) if (lone(j) && was.get(j) !== true) return undo();
+    return true;
+  }
+  function bearBerries(fr, pose) {
+    const W = fr.w, T = fr.T, mv = new Map(), isC = (i) => fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'clump'; let n = 0;
+    for (const C of T.clumps) { const c = pose.at(C.c, C.g); mv.set(C.m, [Math.round(c[0] - C.c[0]), Math.round(-(c[2] - C.c[2]) * CE + (c[1] - C.c[1]) * SE)]); }
+    for (const h of berrySpots(T)) { const [dx, dy] = mv.get(h.m), q = h.px.map(([x, y]) => [x + dx, y + dy]); if (q.some(([x, y]) => x < 2 || y < 2 || x >= W - 2 || y >= fr.h - 2)) continue; const ix = q.map(([x, y]) => y * W + x), leafy = ix.filter(isC).length;
+      if (fr.shape === 'full' ? leafy < ix.length : leafy && leafy < ix.length) continue;            // on leaves altogether, or on bare wood altogether
+      let at = leafy ? ix.find(i => fr.leaf[i] >= 0) : ix.find(i => fr.part[i] >= 0); if (at == null) for (const i of ix) for (const j of [i - W, i - 1, i + 1, i + W]) if (at == null && fr.part[j] >= 0 && !isC(j)) at = j; if (at == null) continue;
+      if (fruitAt(fr, ix, at, BERRY_FACE, 1e6 + h.at)) n++; }
+    fr.fruit = n;
   }
   // ---- TIDY: leaves are clusters, nothing is a dot ---------------------------------------------------
   // What decides a pixel's tone under ANY sky is its key: a leaf pixel's is its leaf (one normal, one sky
@@ -1674,7 +1883,7 @@
   const HOLDS = new Map();
   function holdNumbers(fr) {
     const T = fr.T, W = fr.w, N = W * fr.h, isF = (i) => fr.part[i] >= 0 && fr.parts[fr.part[i]].kind === 'clump'; let H = HOLDS.get(T.id);
-    if (!H) { H = settleHolds(fr.sway === 0 ? fr : frame(fr.key, { habit: fr.habit, size: fr.size, variant: fr.variant, shape: 'full' }), frame(fr.key, { habit: fr.habit, size: fr.size, variant: fr.variant, shape: 'bare' })); HOLDS.set(T.id, H); if (HOLDS.size > 24) HOLDS.delete(HOLDS.keys().next().value); }
+    if (!H) { H = settleHolds(fr.sway === 0 ? fr : frame(fr.key, { habit: fr.habit, size: fr.size, variant: fr.variant, shape: 'full', unripe: true }), frame(fr.key, { habit: fr.habit, size: fr.size, variant: fr.variant, shape: 'bare', unripe: true })); HOLDS.set(T.id, H); if (HOLDS.size > 24) HOLDS.delete(HOLDS.keys().next().value); }
     if (fr.sway === 0) { for (let i = 0; i < N; i++) if (isF(i)) fr.order[i] = H.px[i]; fr.held = H; return; }
     // a swaying frame: the leaf keeps its number, the dark between leaves takes the leaf's beside it
     const q = []; for (let i = 0; i < N; i++) { if (!isF(i)) continue; const h = fr.leaf[i] >= 0 ? H.leaf.get(fr.leaf[i]) : 0; fr.order[i] = h || 0; if (h) q.push(i); }
@@ -1738,7 +1947,7 @@
     for (let i = 0; i < N; i++) if (fr.part[i] >= 0) { cover++; if (fr.parts[fr.part[i]].kind === 'clump') fol++; const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     return { cover, foliage: fol, bounds: [x0, y0, x1, y1], removed: fr.removed, merged: fr.merged, clumps: fr.parts.filter(p => p.kind === 'clump').length, limbs: fr.parts.filter(p => p.kind === 'limb').length };
   }
-  function clearCache() { MODELS.clear(); CELLS.clear(); WORK.clear(); LEAVES.clear(); HOLDS.clear(); }
+  function clearCache() { MODELS.clear(); CELLS.clear(); WORK.clear(); LEAVES.clear(); HOLDS.clear(); HEADS.clear(); }
 
   root.TreeRig7 = {
     PASS: 7, PPU, SCALE, M2PX, ELEV, CE, SE, SWAY, KEYLINE_DEFAULT, MIN_SHAPE, BANDS, HEIGHT_STEP_M, EAST_STEP_M,
