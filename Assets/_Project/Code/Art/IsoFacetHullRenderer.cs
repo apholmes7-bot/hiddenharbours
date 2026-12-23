@@ -1286,7 +1286,10 @@ namespace HiddenHarbours.Art
             _props.SetVector(IsoFacetShaderIds.HullShear, depthShear);
             // Written unconditionally, the 0 included, so a re-used block never carries one hull's cut.
             _props.SetVector(IsoFacetShaderIds.HullFlatSeaCut, FlatSeaCutPlane);
-            bool exposed = _setup.SnowOnRoof || _snowVessel?.Way == VesselWay.Moored;
+            // Use the same local up-face test on a heeled wreck. Turning the
+            // snow normal with her heel would paint the exposed hull side.
+            bool exposed = _setup.SnowOnRoof || _snowVessel?.Way == VesselWay.Moored ||
+                _snowVessel?.Way == VesselWay.Derelict;
             _props.SetFloat(SnowSurface, exposed ? 1f : 0f);
             _props.SetFloat(IsoFacetShaderIds.HullId, _hullId / 255f);
             _props.SetFloat(IsoFacetShaderIds.HullIdFore, _foreHullId / 255f);

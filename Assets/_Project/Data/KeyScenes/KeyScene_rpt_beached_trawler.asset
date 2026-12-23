@@ -15,8 +15,9 @@ MonoBehaviour:
   Id: keyscene.rpt_beached_trawler
   DisplayName: the beached trawler
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48431 bytes, sha256 7488e6b52cdd9c2e8aaa698d6b2901e00b4c7dfd88c96b6ec769e9757d1eca91, scene keyscene.rpt_beached_trawler
-  Placed: 0
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48431 bytes, sha256 7488e6b52cdd9c2e8aaa698d6b2901e00b4c7dfd88c96b6ec769e9757d1eca91,
+    scene keyscene.rpt_beached_trawler
+  Placed: 1
   Pieces:
   - Id: wreck.rpt_stern_trawler
     Kind: boat
@@ -43,7 +44,9 @@ MonoBehaviour:
     Words: []
     Options:
     - Key: rpt.note
-      Value: 'already in RicePoint.unity from its WreckDef (heading 85, heel -65); never placed again. A wrecked paint scheme exists (SternTrawlerIso_Wrecked.asset) though the WreckDef''s Paint is empty'
+      Value: already in RicePoint.unity from its WreckDef (heading 85, heel -65);
+        never placed again. A wrecked paint scheme exists (SternTrawlerIso_Wrecked.asset)
+        though the WreckDef's Paint is empty
     - Key: rpt.group
       Value: owned
     - Key: rpt.groundZ
@@ -77,7 +80,8 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[1.6,1,0.1]'
     - Key: rpt.note
-      Value: 'a sheet of hull plate torn off, outer face up and bowed: dull red bottom paint in patches, rust over the rest and along the torn edges'
+      Value: 'a sheet of hull plate torn off, outer face up and bowed: dull red bottom
+        paint in patches, rust over the rest and along the torn edges'
     - Key: rpt.group
       Value: C
     - Key: rpt.groundZ
@@ -111,7 +115,8 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[1.6,1,0.1]'
     - Key: rpt.note
-      Value: 'a second sheet, bent near its north edge, which lifts; seen from the south like every piece (dir 4)'
+      Value: a second sheet, bent near its north edge, which lifts; seen from the
+        south like every piece (dir 4)
     - Key: rpt.group
       Value: C
     - Key: rpt.groundZ
@@ -143,7 +148,8 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[2.7,1.2,0.1]'
     - Key: rpt.note
-      Value: 'a loop of rusted trawl warp half in the sand: a turn and a quarter, diving under and coming up, both ends under'
+      Value: 'a loop of rusted trawl warp half in the sand: a turn and a quarter,
+        diving under and coming up, both ends under'
     - Key: rpt.group
       Value: C
     - Key: rpt.groundZ
@@ -175,7 +181,8 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[0.75,0.75,0.12]'
     - Key: rpt.note
-      Value: 'the trawler''s ring, faded orange with four bands of worn tape, rope gone, the name worn off (no letters)'
+      Value: the trawler's ring, faded orange with four bands of worn tape, rope
+        gone, the name worn off (no letters)
     - Key: rpt.group
       Value: C
     - Key: rpt.groundZ
@@ -614,4 +621,18 @@ MonoBehaviour:
       Value: -0.149
   Lights: []
   RetiredIds: []
-  PlacementIds: []
+  PlacementIds:
+  - prop.rpt_wreck_plate_1
+  - prop.rpt_wreck_plate_2
+  - prop.rpt_wreck_cable
+  - prop.rpt_wreck_lifebuoy
+  - prop.rpt_wreck_rope
+  - prop.rpt_wreck_float
+  - prop.rpt_wreck_driftwood
+  - prop.rpt_wreck_drift_1
+  - prop.rpt_wreck_scour_1
+  - prop.rpt_wreck_ladder_1
+  - prop.rpt_wreck_mast_1
+  - prop.rpt_wreck_plates_1
+  - prop.rpt_wreck_wrack_1
+  - prop.rpt_wreck_wrack_2

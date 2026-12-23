@@ -14,7 +14,20 @@ namespace HiddenHarbours.App
         [Tooltip("What the calm water shows of this deck's underside where its reflected face draws no art (a pier " +
                  "on piles). None: the gaps stay open water. A solid wall needs none. Presentation only.")]
         [SerializeField] UndersideDef _underside;
+        [SerializeField] bool _drawAtPlanHeight;
         public string Id => _id;
+
+        public void ConfigureAtGrade(string id, Vector2[] polygon, Vector2 from, Vector2 to,
+            float fromElevation, float toElevation)
+        {
+            _id = id;
+            _polygon = polygon;
+            _slopeFrom = from;
+            _slopeTo = to;
+            _fromElevation = fromElevation;
+            _toElevation = toElevation;
+            _drawAtPlanHeight = true;
+        }
         public UndersideDef Underside => _underside;
         /// <summary>Name the underside piece (the wharf builder; presentation only).</summary>
         public void SetUnderside(UndersideDef underside) => _underside = underside;
@@ -36,7 +49,7 @@ namespace HiddenHarbours.App
             for (int i = 0; i < n; i++)
             {
                 float e = ElevationAt(_polygon[i]);
-                drawn[i] = new Vector2(_polygon[i].x, _polygon[i].y + StandableOutline.Lift(e));
+                drawn[i] = _drawAtPlanHeight ? _polygon[i] : new Vector2(_polygon[i].x, _polygon[i].y + StandableOutline.Lift(e));
                 deckElevation[i] = e;
             }
             return n;
