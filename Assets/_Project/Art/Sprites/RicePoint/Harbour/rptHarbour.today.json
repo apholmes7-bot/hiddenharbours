@@ -26,7 +26,7 @@
    },
    {
     "path": "rice-point-kit/rptGear.js",
-    "sha256Lf": "e1fd03f4ac91d07955ca6b3864677c40dfb80cc80fe3070f6e495bd045225fda"
+    "sha256Lf": "8b7b67b9a0aa2fa831362919bb5442ce7f4e95bab2ee565171df2086d16254f2"
    }
   ],
   "recordReader": {
@@ -62,21 +62,21 @@
   {
    "id": "keyscene.rpt_wharf",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
-   "sha256Lf": "935fa8b6fd20954cff110c76c832ea4fbc7bd2821eb317750672efe7fdd9e9a9",
+   "sha256Lf": "bdaa9ae7208d84946517fff3d52495eea264226f92182f762eac0f71529c11d8",
    "placed": false,
    "rows": 53
   },
   {
    "id": "keyscene.rpt_harbour_works",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
-   "sha256Lf": "3361ba1dd0a32cbc7d05725d87c8f16471d8eff4554a9df27e24fea651e42e87",
+   "sha256Lf": "03207d483b5c00a61bcc961ec48dd50133706c7d7b8727e6068aa981ed38bca4",
    "placed": false,
    "rows": 28
   },
   {
    "id": "keyscene.rpt_fish_landing",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
-   "sha256Lf": "bc3c18fecaa3292e118df288c4dbffd242f378aecdc054fac51a32c1c2f2fcde",
+   "sha256Lf": "c233b5c9c1b13638e44cd411f2af5247186a26ae5fb99ccb5c11018a0b30c540",
    "placed": false,
    "rows": 15
   }
@@ -85,37 +85,37 @@
   {
    "id": "keyscene.rpt_wharf",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
-   "sha256Lf": "935fa8b6fd20954cff110c76c832ea4fbc7bd2821eb317750672efe7fdd9e9a9"
+   "sha256Lf": "bdaa9ae7208d84946517fff3d52495eea264226f92182f762eac0f71529c11d8"
   },
   {
    "id": "keyscene.rpt_harbour_works",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
-   "sha256Lf": "3361ba1dd0a32cbc7d05725d87c8f16471d8eff4554a9df27e24fea651e42e87"
+   "sha256Lf": "03207d483b5c00a61bcc961ec48dd50133706c7d7b8727e6068aa981ed38bca4"
   },
   {
    "id": "keyscene.rpt_fish_landing",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
-   "sha256Lf": "bc3c18fecaa3292e118df288c4dbffd242f378aecdc054fac51a32c1c2f2fcde"
+   "sha256Lf": "c233b5c9c1b13638e44cd411f2af5247186a26ae5fb99ccb5c11018a0b30c540"
   },
   {
    "id": "keyscene.rpt_beached_trawler",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_beached_trawler.asset",
-   "sha256Lf": "f21c0fd72d381cf8117d2b7cdf951edd0fa761023f42011bf5f8342c4fff359a"
+   "sha256Lf": "98ef6fb9c9135d99c2e7368212c388a4716e8fb29e1bb16a84362d1d9468b51b"
   },
   {
    "id": "keyscene.rpt_cove_marsh",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_cove_marsh.asset",
-   "sha256Lf": "a19a99ceb8978869ad6f5a7773a6710214fb7ae92c3d1b6a3ce193a6e27516f6"
+   "sha256Lf": "96bad674fe2c2ba5ab8a3ffa61ea11aa4fdbb5f68371ec1b5ed130384a6a0091"
   },
   {
    "id": "keyscene.rpt_road_in",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_road_in.asset",
-   "sha256Lf": "4c1653f306043296620074ce963f860728450824096a40f4656c7151ca388c94"
+   "sha256Lf": "314a866b53eec37392a5a5788e0a698563755c1c36a512b70752874486c3a689"
   },
   {
    "id": "keyscene.rpt_point_ledges",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_point_ledges.asset",
-   "sha256Lf": "8c6dd03966e436f8eae07f5e45922e3e1e0b26a1b5ef53f36ee03328973ba91a"
+   "sha256Lf": "5549708bcf5c16cc3464a65f08471525330214d832d1cd18063fe975a9d4a35c"
   }
  ],
  "sprites": [
@@ -1106,6 +1106,40 @@
    "opaque": 24927
   },
   {
+   "name": "RptHarbour_mendRack_1",
+   "piece": "mendRack",
+   "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+   "file": "RptHarbour_mendRack_1.png",
+   "w": 88,
+   "h": 64,
+   "pivotPx": [
+    44,
+    53
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_mendRack_1.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 3647
+  },
+  {
+   "name": "RptHarbour_mendRack_2",
+   "piece": "mendRack",
+   "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+   "file": "RptHarbour_mendRack_2.png",
+   "w": 88,
+   "h": 63,
+   "pivotPx": [
+    44,
+    53
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_mendRack_2.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 3535
+  },
+  {
    "name": "RptHarbour_wireReel",
    "piece": "wireReel",
    "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
@@ -1121,6 +1155,23 @@
    "rows": 2,
    "places": 2,
    "opaque": 1376
+  },
+  {
+   "name": "RptHarbour_officeBench",
+   "piece": "officeBench",
+   "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+   "file": "RptHarbour_officeBench.png",
+   "w": 62,
+   "h": 31,
+   "pivotPx": [
+    31,
+    26
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_officeBench.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 1092
   },
   {
    "name": "RptHarbour_yardRack",
@@ -3249,6 +3300,38 @@
    "nightLit": true
   },
   {
+   "id": "prop.rpt_net_rack_1",
+   "scene": "keyscene.rpt_harbour_works",
+   "sprite": "RptHarbour_mendRack_1",
+   "at": [
+    -125.782,
+    -72.579
+   ],
+   "z": 5.034,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.321,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_net_rack_2",
+   "scene": "keyscene.rpt_harbour_works",
+   "sprite": "RptHarbour_mendRack_2",
+   "at": [
+    -123.442,
+    -68.16
+   ],
+   "z": 5.026,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.321,
+   "nightLit": false
+  },
+  {
    "id": "prop.rpt_wire_reel_1",
    "scene": "keyscene.rpt_harbour_works",
    "sprite": "RptHarbour_wireReel",
@@ -3278,6 +3361,22 @@
    "standsOn": "ground",
    "sortY": null,
    "sortPivotYOffsetUnits": -0.354,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_office_bench",
+   "scene": "keyscene.rpt_harbour_works",
+   "sprite": "RptHarbour_officeBench",
+   "at": [
+    -110.608,
+    -88.41
+   ],
+   "z": 4,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.161,
    "nightLit": false
   },
   {
@@ -3763,22 +3862,6 @@
    "drawnBy": "the day trawler alongside the face, as its TrawlerDef berths it (heading 27.9); not drawn or placed here"
   },
   {
-   "id": "prop.rpt_net_rack_1",
-   "scene": "keyscene.rpt_harbour_works",
-   "kit": "wharfDecor",
-   "piece": "netFrame",
-   "group": "ref",
-   "drawnBy": "Art/Sprites/Wharf/Decor (the mending rack)"
-  },
-  {
-   "id": "prop.rpt_net_rack_2",
-   "scene": "keyscene.rpt_harbour_works",
-   "kit": "wharfDecor",
-   "piece": "netFrame",
-   "group": "ref",
-   "drawnBy": "Art/Sprites/Wharf/Decor"
-  },
-  {
    "id": "prop.rpt_yard_net_pile",
    "scene": "keyscene.rpt_harbour_works",
    "kit": "wharfDecor",
@@ -3807,14 +3890,6 @@
    "scene": "keyscene.rpt_harbour_works",
    "kit": "wharfDecor",
    "piece": "woodStack",
-   "group": "ref",
-   "drawnBy": "Art/Sprites/Wharf/Decor"
-  },
-  {
-   "id": "prop.rpt_office_bench",
-   "scene": "keyscene.rpt_harbour_works",
-   "kit": "wharfDecor",
-   "piece": "bench",
    "group": "ref",
    "drawnBy": "Art/Sprites/Wharf/Decor"
   },
@@ -4215,10 +4290,25 @@
    "h": 205,
    "sha256": "3adceed54aae2524e272f9fa16f8f5d51c0a56a83815be49f7582d643d926afb"
   },
+  "RptHarbour_mendRack_1.png": {
+   "w": 88,
+   "h": 64,
+   "sha256": "b68a010fdbd76aaeda48755931cf0c4738b36ae3e120bfcc8d0f4fb4fd8617b0"
+  },
+  "RptHarbour_mendRack_2.png": {
+   "w": 88,
+   "h": 63,
+   "sha256": "40a110e338d9ae5752e490c9456ed87bc6c27847591fcafa09f524b25ea61609"
+  },
   "RptHarbour_wireReel.png": {
    "w": 42,
    "h": 52,
    "sha256": "c84249f2f95b16860ba787bf464d2d84c74838aeeb59eab5b49352ec97dd6457"
+  },
+  "RptHarbour_officeBench.png": {
+   "w": 62,
+   "h": 31,
+   "sha256": "baf6c9ed8a6f92232d6b489169377ec4b27d2c83a8f960c932726ba5eaee0d70"
   },
   "RptHarbour_yardRack.png": {
    "w": 168,
@@ -4315,7 +4405,10 @@
   "RptHarbour_harbourOffice.gameplay.json": "d5cd063ca2008ae6dfcf6b43687d2d9758ce265a56e737365ddf7b203e4aef7b",
   "RptHarbour_netLoft.gameplay.json": "9ee11731dc406ea2915fba6c3eca1171314bba2dd7521b461ba6dd5b37c12cea",
   "RptHarbour_weighShed.gameplay.json": "c11670a754f07ccdb8052f0b4a1b79a123543b1025416770de857b8b3022fbc4",
+  "RptHarbour_mendRack_1.gameplay.json": "6bb17229a6f0b3b69f0cf6efa612cb6372dd65d306f9523955fdb97b26c1ebe2",
+  "RptHarbour_mendRack_2.gameplay.json": "88023f722f05492599857d908f41a33c9dccc103e0ef69f0fb29f82cdb9183eb",
   "RptHarbour_wireReel.gameplay.json": "849882e9c3f739097dfc2f6d963c6cc25970753a6738317995c4b4cc9b386d8c",
+  "RptHarbour_officeBench.gameplay.json": "f3417606e9e2c7800f8e379ee87f76575a6ac846de978577a3662a164582f339",
   "RptHarbour_yardRack.gameplay.json": "3e74d2469e061d1618026e5cd2d14c82da6b7441dd103d6752ed7337b5fb118c",
   "RptHarbour_yardBoat.gameplay.json": "6f6f0a3b049574b39c1a0dca3e1021d64550e9fb977f20d4c4ad5e9d5fab0cb2",
   "RptHarbour_yardCribbing.gameplay.json": "edd5822393e7a39aafe258bd4390dfec00c9bba15d4db55b8180d44fe2148f33",

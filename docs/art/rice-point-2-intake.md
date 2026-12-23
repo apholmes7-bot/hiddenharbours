@@ -1,7 +1,7 @@
 # Rice Point, second pass: what the game side needs
 
-The art is baked and checked in Node. Nothing here has been opened in Unity: no game test was run, and no scene, C# or shader was
-touched. Every row is still **unplaced**. The kit is `docs/art/rigs/rice-point-kit/` (its README has the look and the tools), the plan
+The art was baked and checked in Node. The game's EditMode and PlayMode tests passed in CI on it before it was merged, but nobody has seen it in the
+running game, and no scene, C# or shader was touched. Every row is still **unplaced**. The kit is `docs/art/rigs/rice-point-kit/` (its README has the look and the tools), the plan
 `docs/design/rpt-key-scenes/`, a map per scene in `docs/design/rpt-key-scenes/maps/`, and before-and-after windows the size of the game's
 view in `docs/art/rigs/rice-point-kit/review/scenes/`.
 
@@ -74,6 +74,9 @@ Layers: `raised` sorts with people; `ground` lies under them; `deckFlat` lies on
 | RptHarbour_gearSalt | 79 x 64 | 39, 47 | blocks [-1.2, 1.2, -0.55, 0.6] | raised | -0.55 |
 | RptHarbour_gearTubs | 87 x 46 | 45, 37 | blocks [-1.35, 1.35, -0.6, 0.6] | raised | -0.6 |
 | RptHarbour_gearWarp | 85 x 58 | 40, 44 | blocks [-1.4, 1.4, -0.65, 0.65] | raised | -0.65 |
+| RptHarbour_mendRack_1 | 88 x 64 | 44, 53 | blocks [-1.3, 1.3, -0.5, 0.5] | raised | -0.5 |
+| RptHarbour_mendRack_2 | 88 x 63 | 44, 53 | blocks [-1.3, 1.3, -0.5, 0.5] | raised | -0.5 |
+| RptHarbour_officeBench | 62 x 31 | 31, 26 | blocks [-0.9, 0.9, -0.25, 0.25] | raised | -0.25 |
 | RptHarbour_yardBoat | 175 x 78 | 88, 53 | blocks [-2.8, 2.8, -1, 1] | raised | -1 |
 | RptHarbour_yardCribbing | 96 x 66 | 47, 48 | blocks [-1.6, 1.6, -0.85, 0.85] | raised | -0.85 |
 | RptHarbour_yardMud | 149 x 56 | 75, 28 | none | ground | -1.34 |
@@ -101,6 +104,9 @@ Layers: `raised` sorts with people; `ground` lies under them; `deckFlat` lies on
 are as before; the manifest (`rptHarbour.today.json`, each run row's `tiles[].sprite`) says which picture each tile takes. The deck's
 `_d` has a short length of plank gone with the dark below: paint only, walk on it as on the rest. The face pictures `_d` / `_e` / the end's `_c`
 carry the ladder recesses.
+
+**The mending racks and the office bench** (`prop.rpt_net_rack_1`, `_2`, `prop.rpt_office_bench`) used the shared wharf dressing's `netFrame` and `bench`. They now have
+this kit's own pictures, at the same places, size and ground point. The shared sheets are untouched, because St Peters and Nine Mile Creek use them too.
 
 **The sand drift** (`wreckDrift`) is one picture 35 m long. It blocks nothing and sorts in front of the wreck: it covers the edge where her bottom meets the
 beach, and she blocks what is behind them.
@@ -145,14 +151,14 @@ the size of the day picture. That folder is outside this kit's reach: copy them 
 
 ## 7. Memory
 
-Four bytes a pixel, night pictures counted: 9.64 MB before, 12.32 MB after. Wharf and works 4.51 to 6.29, landing 0.17 to 0.18, shore 0.02 to 0.63, road
+Four bytes a pixel, night pictures counted: 9.64 MB before, 12.37 MB after. Wharf and works 4.51 to 6.34, landing 0.17 to 0.18, shore 0.02 to 0.63, road
 3.87 to 4.11, point 1.07 to 1.11. The snow masks, one byte a pixel, add about 1.1 MB when loaded.
 
 ## 8. Still a stand-in
 
 - The ground, water, cast shadows and lamp pools in the review scenes are made up for the sheets. The painted ground, coast and plants are other sessions'.
-- The ladders, lamp poles, totes, net racks, benches and the fuel pump are other kits' pieces and keep their old finish. Beside the new gear the first-pass racks and net pile look flat.
+- The ladders, lamp poles, totes, net piles, net reel and the fuel pump are other kits' pieces and keep their old finish.
 - The forklift and the truck have no picture; their places and lanes are kept clear.
 - Snow lies on the buildings only. The deck and gear in the snow sheet wear it for the picture.
 - The finish library `lib/rptFinish.js` is this kit's own, because the shared `cmb-finish` did not exist when it was drawn. Same kinds, so it can be swapped.
-- The masks, layers `deckFlat` and the variant tiles have never been imported.
+- The masks, layers `deckFlat` and the variant tiles have been imported only by the test run, never looked at in the game.

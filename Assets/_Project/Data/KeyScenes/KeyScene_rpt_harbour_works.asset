@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_harbour_works
   DisplayName: the harbour works
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48431 bytes, sha256 7488e6b52cdd9c2e8aaa698d6b2901e00b4c7dfd88c96b6ec769e9757d1eca91, scene keyscene.rpt_harbour_works
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48878 bytes, sha256 0c620778c5a0e44208eca048979ad697a1561356da0785ce270b00c6b25e5ec8, scene keyscene.rpt_harbour_works
   Placed: 0
   Pieces:
   - Id: shed.rpt_store
@@ -123,8 +123,8 @@ MonoBehaviour:
   - Id: prop.rpt_net_rack_1
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: netFrame
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: mendRack
     State: 
     At: {x: -125.782, y: -72.579}
     Z: 5.034
@@ -144,19 +144,23 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 1
     - Key: rpt.uv
       Value: '[-47,-8]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor (the mending rack)
+    - Key: rpt.sizeM
+      Value: '[2.7,1,2.1]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s netFrame, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 5.034
   - Id: prop.rpt_net_rack_2
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: netFrame
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: mendRack
     State: 
     At: {x: -123.442, y: -68.16}
     Z: 5.026
@@ -176,12 +180,16 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 2
     - Key: rpt.uv
       Value: '[-47,-3]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.sizeM
+      Value: '[2.7,1,2.1]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s netFrame, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 5.026
   - Id: prop.rpt_yard_net_pile
@@ -381,8 +389,8 @@ MonoBehaviour:
   - Id: prop.rpt_office_bench
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: bench
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: officeBench
     State: 
     At: {x: -110.608, y: -88.41}
     Z: 4
@@ -404,10 +412,12 @@ MonoBehaviour:
     Options:
     - Key: rpt.uv
       Value: '[-26.183,-14.891]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.sizeM
+      Value: '[1.88,0.5,0.86]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s bench, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 4
   - Id: prop.rpt_yard_rack_1

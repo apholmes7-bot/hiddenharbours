@@ -47,7 +47,7 @@ with rooms behind them, a deck that has been worked on, things standing about, a
 | Path | What |
 |---|---|
 | `lib/rptFinish.js` | Roofs (cedar, asphalt shingle, standing seam, corrugated tin, tarred), walls in three ages, windows, and what a roof carries. A finish may give each shingle or sheet its own **material**, not only its tone, and a window its own night: `bake.cjs` calls `skin` and `nightOn` for it. |
-| `rptGear.js` | Thirteen groups for the deck, two flat stains on it, four groups and three flat pieces for the yard (`RptHarbour`). |
+| `rptGear.js` | Thirteen groups for the deck, two flat stains on it, four groups and three flat pieces for the yard, and Rice Point's own mending racks and office bench (`RptHarbour`). |
 | `rptYards.js` | A yard group a household, a woodpile, a trodden path (`RptRoad`, `RptPoint`). |
 | `rptShore.js` | also: the drift, scour pool, mast, ladder, plates and tide line round the wreck. |
 | `rptWreck.js`, `wreck-sheet.cjs` | The stern trawler's faces as a wreck, her sidecar and her reference sheet. |

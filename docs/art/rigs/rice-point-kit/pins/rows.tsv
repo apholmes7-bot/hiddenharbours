@@ -37,8 +37,11 @@ prop.rpt_gear_fuel_2	keyscene.rpt_wharf	RptHarbour_gearFuel
 shed.rpt_store	keyscene.rpt_harbour_works	RptHarbour_harbourOffice
 structure.rpt_net_loft	keyscene.rpt_harbour_works	RptHarbour_netLoft
 structure.rpt_weigh_shed	keyscene.rpt_harbour_works	RptHarbour_weighShed
+prop.rpt_net_rack_1	keyscene.rpt_harbour_works	RptHarbour_mendRack_1
+prop.rpt_net_rack_2	keyscene.rpt_harbour_works	RptHarbour_mendRack_2
 prop.rpt_wire_reel_1	keyscene.rpt_harbour_works	RptHarbour_wireReel
 prop.rpt_wire_reel_2	keyscene.rpt_harbour_works	RptHarbour_wireReel
+prop.rpt_office_bench	keyscene.rpt_harbour_works	RptHarbour_officeBench
 prop.rpt_yard_rack_1	keyscene.rpt_harbour_works	RptHarbour_yardRack
 prop.rpt_yard_boat_1	keyscene.rpt_harbour_works	RptHarbour_yardBoat
 prop.rpt_yard_cribbing_1	keyscene.rpt_harbour_works	RptHarbour_yardCribbing
@@ -78,13 +81,10 @@ prop.rpt_water_standpipe	keyscene.rpt_wharf	-
 gull.rpt_wharf_gull_1	keyscene.rpt_wharf	-
 gull.rpt_wharf_gull_2	keyscene.rpt_wharf	-
 boat.rpt_face_trawler	keyscene.rpt_wharf	-
-prop.rpt_net_rack_1	keyscene.rpt_harbour_works	-
-prop.rpt_net_rack_2	keyscene.rpt_harbour_works	-
 prop.rpt_yard_net_pile	keyscene.rpt_harbour_works	-
 prop.rpt_yard_trawl_doors	keyscene.rpt_harbour_works	-
 prop.rpt_net_reel	keyscene.rpt_harbour_works	-
 prop.rpt_yard_wood_stack	keyscene.rpt_harbour_works	-
-prop.rpt_office_bench	keyscene.rpt_harbour_works	-
 structure.rpt_truck_dock	keyscene.rpt_fish_landing	-
 structure.rpt_time_clock	keyscene.rpt_fish_landing	-
 vehicle.rpt_landing_dually	keyscene.rpt_fish_landing	-
