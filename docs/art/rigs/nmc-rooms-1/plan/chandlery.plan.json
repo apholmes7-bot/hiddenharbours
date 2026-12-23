@@ -432,14 +432,16 @@
    "at": [-2.25, -0.02, 1.45],
    "colour": "#ffd9a0",
    "reachM": 0.9,
-   "night": true
+   "night": true,
+   "flicker": false
   },
   {
    "row": "sconce.17",
    "at": [1.35, 3.14, 2.22],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": false
+   "night": false,
+   "flicker": false
   }
  ],
  "ceilingLamps": {

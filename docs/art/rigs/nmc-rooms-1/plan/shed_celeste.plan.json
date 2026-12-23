@@ -35,11 +35,27 @@
  "backDoors": [],
  "rows": [
   {
-   "id": "outboards.0",
+   "id": "stackStove.0",
+   "piece": "home:stackStove",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-1.44, 2.23],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.84, 0.72],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.87
+  },
+  {
+   "id": "outboards.1",
    "piece": "outboards",
    "picture": "sf_outboards_1a999_S",
    "from": "shop-fittings-1",
-   "at": [-0.95, 2.28],
+   "at": [-1.22, 1.25],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -49,10 +65,10 @@
    "blocks": true,
    "walkedOn": false,
    "big": true,
-   "sortN": 2
+   "sortN": 0.98
   },
   {
-   "id": "workBench.1",
+   "id": "workBench.2",
    "piece": "home:workBench",
    "picture": null,
    "from": "home-furniture-1 (the other room session)",
@@ -68,11 +84,11 @@
    "sortN": 1.95
   },
   {
-   "id": "trapHalf.2",
+   "id": "trapHalf.3",
    "piece": "home:trapHalf",
    "picture": null,
    "from": "home-furniture-1 (the other room session)",
-   "at": [-1.4, 0.4],
+   "at": [-1.4, -0.5],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -81,14 +97,14 @@
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 0.13
+   "sortN": -0.77
   },
   {
-   "id": "trapStack.3",
+   "id": "trapStack.4",
    "piece": "home:trapStack",
    "picture": null,
    "from": "home-furniture-1 (the other room session)",
-   "at": [-1.4, -0.5],
+   "at": [-1.4, -1.2],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -97,10 +113,10 @@
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": -0.77
+   "sortN": -1.47
   },
   {
-   "id": "oilDrum.4",
+   "id": "oilDrum.5",
    "piece": "home:oilDrum",
    "picture": null,
    "from": "home-furniture-1 (the other room session)",
@@ -116,7 +132,7 @@
    "sortN": 0.18
   },
   {
-   "id": "floatBin.5",
+   "id": "floatBin.6",
    "piece": "floatBin",
    "picture": "sf_floatBin_47df7_W",
    "from": "shop-fittings-1",
@@ -132,7 +148,7 @@
    "sortN": -0.95
   },
   {
-   "id": "sconce.6",
+   "id": "sconce.7",
    "piece": "sconce",
    "picture": "sf_sconce_S",
    "from": "shop-fittings-1",
@@ -166,8 +182,8 @@
   "serve": [],
   "browse": [
    {
-    "row": "outboards.0",
-    "at": [-0.95, 1.53],
+    "row": "outboards.1",
+    "at": [-1.22, 0.5],
     "face": "N"
    }
   ],
@@ -177,11 +193,12 @@
  },
  "lamps": [
   {
-   "row": "sconce.6",
+   "row": "sconce.7",
    "at": [-1.7, 2.47, 2.52],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": false
+   "night": false,
+   "flicker": false
   }
  ],
  "ceilingLamps": {

@@ -186,20 +186,20 @@
    "sortN": -2.52
   },
   {
-   "id": "stackStove.9",
-   "piece": "home:stackStove",
-   "picture": null,
-   "from": "home-furniture-1 (the other room session)",
-   "at": [3.1, -4],
+   "id": "fishCrates.9",
+   "piece": "fishCrates",
+   "picture": "sf_fishCrates_W",
+   "from": "shop-fittings-1",
+   "at": [3.2, -3.6],
    "z": 0,
    "face": "W",
    "goods": null,
-   "footprint": [0.72, 0.84],
-   "topM": 1.2,
+   "footprint": [0.6, 0.95],
+   "topM": 1,
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": -4.42
+   "sortN": -4.07
   },
   {
    "id": "sconce.10",
@@ -245,7 +245,8 @@
    "at": [-3.35, 5.19, 2.52],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": false
+   "night": false,
+   "flicker": false
   }
  ],
  "ceilingLamps": {

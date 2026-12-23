@@ -35,11 +35,27 @@
  "backDoors": [],
  "rows": [
   {
-   "id": "netHeap.0",
+   "id": "stackStove.0",
+   "piece": "home:stackStove",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-1.82, 3.05],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.84, 0.72],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.69
+  },
+  {
+   "id": "netHeap.1",
    "piece": "netHeap",
    "picture": "sf_netHeap_bf2d9_S",
    "from": "shop-fittings-1",
-   "at": [-1.43, 2.4],
+   "at": [-1.43, 1.6],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -49,10 +65,10 @@
    "blocks": true,
    "walkedOn": false,
    "big": true,
-   "sortN": 1.9
+   "sortN": 1.1
   },
   {
-   "id": "netFrame.1",
+   "id": "netFrame.2",
    "piece": "home:netFrame",
    "picture": null,
    "from": "home-furniture-1 (the other room session)",
@@ -68,7 +84,7 @@
    "sortN": 2.82
   },
   {
-   "id": "netHeap.2",
+   "id": "netHeap.3",
    "piece": "netHeap",
    "picture": "sf_netHeap_e77cb_E",
    "from": "shop-fittings-1",
@@ -85,7 +101,7 @@
    "sortN": -0.5
   },
   {
-   "id": "stool.3",
+   "id": "stool.4",
    "piece": "home:stool",
    "picture": null,
    "from": "home-furniture-1 (the other room session)",
@@ -101,7 +117,7 @@
    "sortN": 1.73
   },
   {
-   "id": "woolBasket.4",
+   "id": "woolBasket.5",
    "piece": "home:woolBasket",
    "picture": null,
    "from": "home-furniture-1 (the other room session)",
@@ -117,7 +133,7 @@
    "sortN": 2.97
   },
   {
-   "id": "stepShelf.5",
+   "id": "stepShelf.6",
    "piece": "stepShelf",
    "picture": "sf_stepShelf_gear_89735_E",
    "from": "shop-fittings-1",
@@ -133,11 +149,11 @@
    "sortN": -1.5
   },
   {
-   "id": "coatPegs.6",
+   "id": "coatPegs.7",
    "piece": "coatPegs",
    "picture": "sf_coatPegs_5e765_S",
    "from": "shop-fittings-1",
-   "at": [-1.3, 3.45],
+   "at": [-0.75, 3.45],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -149,7 +165,7 @@
    "sortN": 3.45
   },
   {
-   "id": "sconce.7",
+   "id": "sconce.8",
    "piece": "sconce",
    "picture": "sf_sconce_S",
    "from": "shop-fittings-1",
@@ -183,7 +199,7 @@
   "serve": [],
   "browse": [
    {
-    "row": "stepShelf.5",
+    "row": "stepShelf.6",
     "at": [-1.15, -0.6],
     "face": "W"
    }
@@ -194,11 +210,12 @@
  },
  "lamps": [
   {
-   "row": "sconce.7",
+   "row": "sconce.8",
    "at": [-2.08, 3.29, 2.52],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": false
+   "night": false,
+   "flicker": false
   }
  ],
  "ceilingLamps": {

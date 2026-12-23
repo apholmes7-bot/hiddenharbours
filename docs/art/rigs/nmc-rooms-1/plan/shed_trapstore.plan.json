@@ -216,7 +216,8 @@
    "at": [-3.24, 4.97, 2.52],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": false
+   "night": false,
+   "flicker": false
   }
  ],
  "ceilingLamps": {

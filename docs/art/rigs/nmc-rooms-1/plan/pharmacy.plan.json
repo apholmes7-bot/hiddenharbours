@@ -500,21 +500,24 @@
    "at": [-4.3, 9.24, 2.25],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": true
+   "night": true,
+   "flicker": false
   },
   {
    "row": "deskLamp.17",
    "at": [-0.4, 6.55, 1.3],
    "colour": "#ffd9a0",
    "reachM": 3,
-   "night": false
+   "night": false,
+   "flicker": false
   },
   {
    "row": "sconce.18",
    "at": [0.7, 9.24, 2.25],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": false
+   "night": false,
+   "flicker": false
   }
  ],
  "ceilingLamps": {

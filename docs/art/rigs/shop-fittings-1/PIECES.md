@@ -30,7 +30,7 @@ edge; of a wall piece the wall; a table piece goes just after what it stands on.
 | `potPile` | Pile of traps | 2 x 1.8 | 1.65 | on the floor | yes | 5 | - |
 | `hallStage` | Stage with its curtain | 4 x 2.2 | 0.6 | on the floor | no | 1 | - |
 | `baitTubs` | Tubs of bait and salt | 2.25 x 0.75 | 0.8 | on the floor | yes | 1 | stand (0, -0.8) |
-| `paintBench` | Buoy painter’s bench | 1.8 x 0.65 | 0.88 | on the floor | yes | 1 | stand (0, -0.78) |
+| `paintBench` | Buoy painter’s bench | 1.65 x 0.65 | 0.88 | on the floor | yes | 1 | stand (0, -0.78) |
 | `netHeap` | Heap of net with its floats | 1.5 x 0.9 | 0.7 | on the floor | yes | 3 | - |
 | `puntUp` | Punt keel up on trestles | 2.6 x 1 | 1.05 | on the floor | yes | 1 | - |
 | `longlineTubs` | Tubs of baited line | 1.7 x 1 | 0.55 | on the floor | yes | 1 | stand (0, -0.85) |
@@ -127,7 +127,7 @@ edge; of a wall piece the wall; a table piece goes just after what it stands on.
 | `tableTwo` | Table for two | 0.7 x 0.7 | 0.75 | on the floor | yes | 4 | seatSpots (-0.65, 0) (0.65, 0) |
 | `chair` | Bentwood chair | 0.42 x 0.42 | 0.9 | on the floor | yes | 10 | sit (0, 0) |
 | `readingBench` | Reading bench | 1.7 x 0.5 | 0.95 | on the floor | yes | 4 | sit (-0.42, 0) (0.42, 0) |
-| `waitChair` | Waiting bench | 1.4 x 0.45 | 0.85 | on the floor | yes | 7 | sit (-0.35, 0) (0.35, 0) |
+| `waitChair` | Waiting bench | 1.5 x 0.45 | 0.85 | on the floor | yes | 6 | sit (-0.38, 0) (0.38, 0) |
 | `barberChair` | Barber’s chair | 0.75 x 0.85 | 1.25 | on the floor | yes | 2 | sit (0, 0) |
 | `tableFour` | Table for four | 1.2 x 0.85 | 0.76 | on the floor | yes | 3 | seatSpots (-0.3, 0.71) (0.3, 0.71) (-0.3, -0.71) (0.3, -0.71) |
 

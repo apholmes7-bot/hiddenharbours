@@ -148,20 +148,20 @@
    "sortN": -2.55
   },
   {
-   "id": "anchorShow.7",
-   "piece": "anchorShow",
-   "picture": "sf_anchorShow_S",
-   "from": "shop-fittings-1",
-   "at": [-1.74, 3.03],
+   "id": "stackStove.7",
+   "piece": "home:stackStove",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-1.78, 2.98],
    "z": 0,
    "face": "S",
    "goods": null,
-   "footprint": [0.9, 0.6],
-   "topM": 1,
+   "footprint": [0.84, 0.72],
+   "topM": 1.2,
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 2.73
+   "sortN": 2.62
   },
   {
    "id": "sconce.8",
@@ -219,7 +219,8 @@
    "at": [-2.04, 3.22, 2.52],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": false
+   "night": false,
+   "flicker": false
   }
  ],
  "ceilingLamps": {

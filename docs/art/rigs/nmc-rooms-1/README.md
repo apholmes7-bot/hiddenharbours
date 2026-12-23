@@ -54,5 +54,6 @@ picture with the lit lamps left bright. The figures are character rig 13's, for 
 - **The hall's big floor** still has empty stretches between the chairs and the trestles. A hall needs them, but at 1x it is the plainest room.
 - **The plant's front row** is one long strip; the rest of the plant's floors stay as they were.
 - **Toilets stand in plain view** in the back of small shops. The low walls round them read as low walls, not as a closed room.
+- **The bakery's oven is not under the block's chimney,** which stands at the other end of the roof. The roof is finished, so the oven stays where its door sees it.
 - **Stairs end at the cut.** There is a full flight but no landing above, because the floor above is not shown.
 - **Shed walls carry their outside paint inside too.** That ties each to its front, but real sheds would be raw boards.

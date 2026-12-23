@@ -35,7 +35,7 @@ above that floor.
 | `rooms`, `walls`, `stairs`, `backDoors` | rooms as boxes; each wall with its height (0.9 or 2.7) and its doorways |
 | `rows` | piece, picture, place, facing, goods, `footprint` as it stands (already turned), `topM`, `blocks`, `walkedOn`, `sortN` |
 | `keepers`, `customers`, `places` | who stands where; seats, browsing, serving, cooking and washing places |
-| `lamps` | light points of the lamps you see; `night: true` stays on when the shop is shut |
+| `lamps` | light points of the lamps you see; all steady but the fires, which have `flicker: true`; `night: true` stays on when the shop is shut |
 | `ceilingLamps` | light points with no picture: the ceiling is cut away |
 | `closed`, `festive` | loose pieces to add; `closed.hide` gives the numbers of the rows to take away (the chairs that go up on the tables) |
 
@@ -70,9 +70,19 @@ game's own foot (round, 0.70 m, on a floor whose depth counts 0.64) to every pla
 
 ## Things I would move, and drew without moving
 
+The plant's reception bench stays on its block, but faces into the room.
+
 1. **The fishing gear wholesaler's `OilskinRack`** stands behind the two float bins, so nobody can walk up to it. Moving the bins 0.8 m south would free it.
 2. **The boat gear wholesaler's `ShelfGondola`** stands under the display window, which leaves no room for a window stage there. The stage is short and to the west.
-3. **The two buildings on one lot:** the fish market block and the boat gear wholesaler. See the questions in the pull request.
+3. **The two buildings on one lot:** the fish market block and the boat gear wholesaler. Settled below.
+
+## Settled by the director
+
+1. **The shared lot:** the boat gear wholesaler stays where it is. The fish market gets a lot of its own, still to be chosen; its room (`nmRoom_east_block`) waits for it.
+2. **The flats** are reached by the stair at the back, from the back lane.
+3. **The chandlery's back store and the post office's sorting room** are open to walk into.
+4. **The home furniture goes into the game first.**
+5. **Goods stay part of their shelf's picture.** Shelves do not empty piece by piece.
 
 ## Stand-ins and gaps
 
@@ -109,7 +119,7 @@ The biggest single room with its pieces is the fishing gear wholesaler, 1.1 MB. 
 8. **The sheds,** in any order.
 9. **Closing time, night lamps and midwinter,** for all of them together.
 
-The fish market waits for the answer about its lot.
+The fish market comes last: it waits for its new lot.
 
 ## Not checked
 

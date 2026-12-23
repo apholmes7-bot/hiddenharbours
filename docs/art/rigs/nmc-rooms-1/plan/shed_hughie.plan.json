@@ -39,7 +39,7 @@
    "piece": "longlineTubs",
    "picture": "sf_longlineTubs_S",
    "from": "shop-fittings-1",
-   "at": [-1.15, 2.38],
+   "at": [1.15, 2.38],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -56,7 +56,7 @@
    "piece": "home:stackStove",
    "picture": null,
    "from": "home-furniture-1 (the other room session)",
-   "at": [1.58, 2.53],
+   "at": [-1.57, 2.53],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -72,7 +72,7 @@
    "piece": "home:rockingChair",
    "picture": null,
    "from": "home-furniture-1 (the other room session)",
-   "at": [1.58, 0.9],
+   "at": [-1.58, 1.55],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -81,7 +81,7 @@
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 0.45
+   "sortN": 1.1
   },
   {
    "id": "stepShelf.3",
@@ -149,7 +149,7 @@
   "stand": [
    {
     "row": "longlineTubs.0",
-    "at": [-1.15, 1.53],
+    "at": [1.15, 1.53],
     "face": "N"
    }
   ],
@@ -171,7 +171,8 @@
    "at": [-1.83, 2.76, 2.52],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": false
+   "night": false,
+   "flicker": false
   }
  ],
  "ceilingLamps": {

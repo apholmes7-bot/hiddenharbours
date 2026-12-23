@@ -920,18 +920,18 @@
   {
    "id": "waitChair.52",
    "piece": "waitChair",
-   "picture": "sf_waitChair_61600_S",
+   "picture": "sf_waitChair_61600_W",
    "from": "shop-fittings-1",
-   "at": [3, -8.4],
+   "at": [5.55, -7],
    "z": 0,
-   "face": "S",
+   "face": "W",
    "goods": null,
-   "footprint": [1.95, 0.45],
+   "footprint": [0.45, 1.95],
    "topM": 0.85,
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": -8.62
+   "sortN": -7.97
   },
   {
    "id": "sconce.53",
@@ -1012,13 +1012,13 @@
    },
    {
     "row": "waitChair.52",
-    "at": [2.51, -8.4],
-    "face": "S"
+    "at": [5.55, -6.51],
+    "face": "W"
    },
    {
     "row": "waitChair.52",
-    "at": [3.49, -8.4],
-    "face": "S"
+    "at": [5.55, -7.49],
+    "face": "W"
    }
   ],
   "cook": [
@@ -1066,14 +1066,16 @@
    "at": [-5.5, 8.64, 2.22],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": true
+   "night": true,
+   "flicker": false
   },
   {
    "row": "sconce.54",
    "at": [-0.9, 8.64, 2.22],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": false
+   "night": false,
+   "flicker": false
   }
  ],
  "ceilingLamps": {

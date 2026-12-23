@@ -670,20 +670,20 @@
    "sortN": 12.9
   },
   {
-   "id": "waitChair.34",
-   "piece": "waitChair",
-   "picture": "sf_waitChair_5b08b_S",
-   "from": "shop-fittings-1",
-   "at": [-1.55, 3.15],
+   "id": "potPlant.34",
+   "piece": "home:potPlant",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-1.85, 3.1],
    "z": 0,
    "face": "S",
    "goods": null,
-   "footprint": [1.1, 0.45],
-   "topM": 0.85,
+   "footprint": [0.36, 0.36],
+   "topM": 0.75,
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 2.93
+   "sortN": 2.92
   },
   {
    "id": "lobsterTank.35",
@@ -900,7 +900,7 @@
    "piece": "stoveRange",
    "picture": "sf_stoveRange_96a03_S",
    "from": "shop-fittings-1",
-   "at": [-4, 20.15],
+   "at": [-4.65, 20.15],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -916,7 +916,7 @@
    "piece": "stoveRange",
    "picture": "sf_stoveRange_6c492_S",
    "from": "shop-fittings-1",
-   "at": [-2.2, 20.15],
+   "at": [-2.95, 20.15],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -1467,16 +1467,6 @@
     "face": "W"
    },
    {
-    "row": "waitChair.34",
-    "at": [-1.83, 3.15],
-    "face": "S"
-   },
-   {
-    "row": "waitChair.34",
-    "at": [-1.27, 3.15],
-    "face": "S"
-   },
-   {
     "row": "readingBench.40",
     "at": [6.15, 7.4],
     "face": "W"
@@ -1490,12 +1480,12 @@
   "cook": [
    {
     "row": "stoveRange.48",
-    "at": [-4, 19.3],
+    "at": [-4.65, 19.3],
     "face": "N"
    },
    {
     "row": "stoveRange.49",
-    "at": [-2.2, 19.3],
+    "at": [-2.95, 19.3],
     "face": "N"
    }
   ],
@@ -1550,28 +1540,32 @@
    "at": [-5.4, 13.3, 1.6],
    "colour": "#ffd9a0",
    "reachM": 3,
-   "night": true
+   "night": true,
+   "flicker": false
   },
   {
    "row": "deskLamp.69",
    "at": [-3.8, 13.3, 1.6],
    "colour": "#ffd9a0",
    "reachM": 3,
-   "night": false
+   "night": false,
+   "flicker": false
   },
   {
    "row": "deskLamp.70",
    "at": [6.05, 10, 1.65],
    "colour": "#ffd9a0",
    "reachM": 3,
-   "night": true
+   "night": true,
+   "flicker": false
   },
   {
    "row": "deskLamp.71",
    "at": [2.95, 13.2, 1.57],
    "colour": "#ffd9a0",
    "reachM": 3,
-   "night": false
+   "night": false,
+   "flicker": false
   }
  ],
  "ceilingLamps": {

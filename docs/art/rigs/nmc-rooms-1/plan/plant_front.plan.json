@@ -111,11 +111,11 @@
   {
    "id": "waitChair.1",
    "piece": "waitChair",
-   "picture": "sf_waitChair_751ec_S",
+   "picture": "sf_waitChair_751ec_N",
    "from": "shop-fittings-1",
    "at": [22.5, -13.45],
    "z": 0,
-   "face": "S",
+   "face": "N",
    "goods": null,
    "footprint": [1.95, 0.5],
    "topM": 0.85,
@@ -800,18 +800,18 @@
   {
    "id": "waitChair.44",
    "piece": "waitChair",
-   "picture": "sf_waitChair_7a576_S",
+   "picture": "sf_waitChair_31820_W",
    "from": "shop-fittings-1",
-   "at": [-5.7, -13.4],
+   "at": [-4.4, -12.85],
    "z": 0,
-   "face": "S",
+   "face": "W",
    "goods": null,
-   "footprint": [1.95, 0.45],
+   "footprint": [0.45, 1.5],
    "topM": 0.85,
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": -13.62
+   "sortN": -13.6
   },
   {
    "id": "deskLamp.45",
@@ -909,13 +909,13 @@
   "sit": [
    {
     "row": "waitChair.1",
-    "at": [22.01, -13.45],
-    "face": "S"
+    "at": [22.99, -13.45],
+    "face": "N"
    },
    {
     "row": "waitChair.1",
-    "at": [22.99, -13.45],
-    "face": "S"
+    "at": [22.01, -13.45],
+    "face": "N"
    },
    {
     "row": "chair.10",
@@ -999,13 +999,13 @@
    },
    {
     "row": "waitChair.44",
-    "at": [-6.19, -13.4],
-    "face": "S"
+    "at": [-4.4, -12.47],
+    "face": "W"
    },
    {
     "row": "waitChair.44",
-    "at": [-5.21, -13.4],
-    "face": "S"
+    "at": [-4.4, -13.22],
+    "face": "W"
    }
   ],
   "cook": [
@@ -1059,14 +1059,16 @@
    "at": [16.5, -12.7, 1.3],
    "colour": "#ffd9a0",
    "reachM": 3,
-   "night": true
+   "night": true,
+   "flicker": false
   },
   {
    "row": "deskLamp.46",
    "at": [9, -9.05, 1.11],
    "colour": "#ffd9a0",
    "reachM": 3,
-   "night": false
+   "night": false,
+   "flicker": false
   }
  ],
  "ceilingLamps": {

@@ -412,8 +412,7 @@
    ],
    "bytes": 2784,
    "usedBy": [
-    "chandlery",
-    "shed_marie"
+    "chandlery"
    ],
    "lamps": [],
    "sha256": "e4c65572bb3d157b0ed0599e13cbfecbf4bd6e43de4dd168a150dc52666bcd93"
@@ -1019,6 +1018,36 @@
    "sha256": "6325b0e3619344fee1dc0fc397a17d8bfd2e66b0936e7ad178e66d7910c76bd8"
   },
   {
+   "name": "sf_buoyWall_6c20a_S",
+   "key": "buoyWall",
+   "face": "S",
+   "options": {
+    "w": 2.5,
+    "m1": "buoy_alma1",
+    "m2": "buoy_alma2",
+    "up": 1.75
+   },
+   "footprintM": [
+    2.5,
+    0.14
+   ],
+   "heightM": 1.9,
+   "mount": "wall",
+   "walk": "behind",
+   "w": 82,
+   "h": 16,
+   "pivotPx": [
+    41,
+    56
+   ],
+   "bytes": 5248,
+   "usedBy": [
+    "shed_alma"
+   ],
+   "lamps": [],
+   "sha256": "cb12742cc50ec3847ccd735f8c8035a52b8bc0231525ccd47e40ba028f7efa80"
+  },
+  {
    "name": "sf_buoyWall_d6e37_S",
    "key": "buoyWall",
    "face": "S",
@@ -1047,36 +1076,6 @@
    ],
    "lamps": [],
    "sha256": "de67609f9b1bd05622180511569d5d5bc49ec76e217863a0f1b1b551cff4b8d0"
-  },
-  {
-   "name": "sf_buoyWall_ff1b6_S",
-   "key": "buoyWall",
-   "face": "S",
-   "options": {
-    "w": 3.4,
-    "m1": "buoy_alma1",
-    "m2": "buoy_alma2",
-    "up": 1.75
-   },
-   "footprintM": [
-    3.4,
-    0.14
-   ],
-   "heightM": 1.9,
-   "mount": "wall",
-   "walk": "behind",
-   "w": 110,
-   "h": 16,
-   "pivotPx": [
-    55,
-    56
-   ],
-   "bytes": 7040,
-   "usedBy": [
-    "shed_alma"
-   ],
-   "lamps": [],
-   "sha256": "dc0293a9e85738a695c050c85f474e694686009576cc82416b0d41ab1f3e4e6a"
   },
   {
    "name": "sf_canoeWall_804c7_S",
@@ -5328,6 +5327,7 @@
    "usedBy": [
     "shed_bait",
     "shed_dan",
+    "shed_leo",
     "shed_ross"
    ],
    "lamps": [],
@@ -7174,32 +7174,33 @@
    "sha256": "7a9a8f319ea0468faf2474af2725fb9f05dc3143c9d615ad5272aefbe284cc21"
   },
   {
-   "name": "sf_paintBench_f24bc_S",
+   "name": "sf_paintBench_70525_S",
    "key": "paintBench",
    "face": "S",
    "options": {
+    "w": 1.65,
     "m1": "buoy_alma1",
     "m2": "buoy_alma2"
    },
    "footprintM": [
-    1.8,
+    1.65,
     0.65
    ],
    "heightM": 0.88,
    "mount": "ground",
    "walk": "solid",
-   "w": 60,
+   "w": 54,
    "h": 43,
    "pivotPx": [
-    30,
+    27,
     36
    ],
-   "bytes": 10320,
+   "bytes": 9288,
    "usedBy": [
     "shed_alma"
    ],
    "lamps": [],
-   "sha256": "b532750f3845567cea34e8e17138d58ac2baa2568e931c381cff4d69c75af20c"
+   "sha256": "424dd72e7b2730184495ca7be10a63de2908cc13951cf60071f03c3d70b436a0"
   },
   {
    "name": "sf_painting_28ba5_S",
@@ -11332,6 +11333,34 @@
    "sha256": "ecae5d5f7da7500da852fb991390f17c40e69d5ae6e111736b241112610d89bc"
   },
   {
+   "name": "sf_waitChair_31820_W",
+   "key": "waitChair",
+   "face": "W",
+   "options": {
+    "w": 1.5,
+    "mat": "sfBlue"
+   },
+   "footprintM": [
+    0.45,
+    1.5
+   ],
+   "heightM": 0.85,
+   "mount": "ground",
+   "walk": "solid",
+   "w": 16,
+   "h": 52,
+   "pivotPx": [
+    8,
+    37
+   ],
+   "bytes": 3328,
+   "usedBy": [
+    "plant_front"
+   ],
+   "lamps": [],
+   "sha256": "6d8ea58b311bd01a0d36b0af7e17892780bc744ce70ff032366278a23cb317b3"
+  },
+  {
    "name": "sf_waitChair_4a571_S",
    "key": "waitChair",
    "face": "S",
@@ -11359,60 +11388,32 @@
    "sha256": "7e253f8161c2eee71e878bda6b45a5faa917f7823efb12da04cac0e4a3467a49"
   },
   {
-   "name": "sf_waitChair_5b08b_S",
+   "name": "sf_waitChair_61600_W",
    "key": "waitChair",
-   "face": "S",
-   "options": {
-    "w": 1.1,
-    "mat": "sfNavy"
-   },
-   "footprintM": [
-    1.1,
-    0.45
-   ],
-   "heightM": 0.85,
-   "mount": "ground",
-   "walk": "solid",
-   "w": 36,
-   "h": 31,
-   "pivotPx": [
-    18,
-    26
-   ],
-   "bytes": 4464,
-   "usedBy": [
-    "restaurant"
-   ],
-   "lamps": [],
-   "sha256": "3a54a3268b3853eac5925d309a7afbeb4e34acd3643892fb2fdb6e911ea636b7"
-  },
-  {
-   "name": "sf_waitChair_61600_S",
-   "key": "waitChair",
-   "face": "S",
+   "face": "W",
    "options": {
     "w": 1.95,
     "mat": "sfTeal"
    },
    "footprintM": [
-    1.95,
-    0.45
+    0.45,
+    1.95
    ],
    "heightM": 0.85,
    "mount": "ground",
    "walk": "solid",
-   "w": 64,
-   "h": 31,
+   "w": 16,
+   "h": 61,
    "pivotPx": [
-    32,
-    26
+    8,
+    41
    ],
-   "bytes": 7936,
+   "bytes": 3904,
    "usedBy": [
     "hall"
    ],
    "lamps": [],
-   "sha256": "a0a07144da60f64ece76b56b5349e4121f39b7fa810a323e36c6d238eb4b3c45"
+   "sha256": "78dee472af04125a6773d7f7d045edc7f641ae6a85e3ef548c996635cbf518cd"
   },
   {
    "name": "sf_waitChair_70075_S",
@@ -11443,9 +11444,9 @@
    "sha256": "774f6ca15e1649e26d3e3fc55e076474de5580c05205b7f7b1ce224682b6bc18"
   },
   {
-   "name": "sf_waitChair_751ec_S",
+   "name": "sf_waitChair_751ec_N",
    "key": "waitChair",
-   "face": "S",
+   "face": "N",
    "options": {
     "kept": 1,
     "w": 1.95,
@@ -11460,72 +11461,44 @@
    "mount": "ground",
    "walk": "solid",
    "w": 64,
-   "h": 33,
+   "h": 24,
    "pivotPx": [
     32,
-    27
+    18
    ],
-   "bytes": 8448,
+   "bytes": 6144,
    "usedBy": [
     "plant_front"
    ],
    "lamps": [],
-   "sha256": "1fe29a51f6e6ce72654ea16afba99d816e922ee772e3352778fa38ea4fece5e4"
+   "sha256": "4a7603e7263d94bcfb3f3e84f505d45a6ed4736216e4a51a96efce9697ee6aec"
   },
   {
-   "name": "sf_waitChair_7a576_S",
+   "name": "sf_waitChair_a0ad9_W",
    "key": "waitChair",
-   "face": "S",
-   "options": {
-    "w": 1.95,
-    "mat": "sfBlue"
-   },
-   "footprintM": [
-    1.95,
-    0.45
-   ],
-   "heightM": 0.85,
-   "mount": "ground",
-   "walk": "solid",
-   "w": 64,
-   "h": 31,
-   "pivotPx": [
-    32,
-    26
-   ],
-   "bytes": 7936,
-   "usedBy": [
-    "plant_front"
-   ],
-   "lamps": [],
-   "sha256": "508b53df85bc2860ddf6772e843e891e3553c34e5c999d7e70a8f03c39359cbf"
-  },
-  {
-   "name": "sf_waitChair_a0ad9_S",
-   "key": "waitChair",
-   "face": "S",
+   "face": "W",
    "options": {
     "w": 1.3
    },
    "footprintM": [
-    1.3,
-    0.45
+    0.45,
+    1.3
    ],
    "heightM": 0.85,
    "mount": "ground",
    "walk": "solid",
-   "w": 42,
-   "h": 31,
+   "w": 16,
+   "h": 48,
    "pivotPx": [
-    21,
-    26
+    8,
+    35
    ],
-   "bytes": 5208,
+   "bytes": 3072,
    "usedBy": [
     "post_office"
    ],
    "lamps": [],
-   "sha256": "df6901ba0ac04cabc31034f82023b6dad0a879c1800201baa1c84541e46e1f54"
+   "sha256": "2249d06f10d18da4e4a868e1c63349ff9ae901e82611966769fd74e819ef926a"
   },
   {
    "name": "sf_wallBars_96a03_S",
@@ -11993,8 +11966,8 @@
  ],
  "totals": {
   "roomsBytes": 9594020,
-  "piecesBytes": 3135508,
+  "piecesBytes": 3115140,
   "rooms": 28,
-  "pieces": 386
+  "pieces": 385
  }
 }

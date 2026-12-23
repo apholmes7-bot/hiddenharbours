@@ -852,42 +852,48 @@
    "at": [-1.98, 7.4, 1.3],
    "colour": "#ffd9a0",
    "reachM": 3,
-   "night": true
+   "night": true,
+   "flicker": false
   },
   {
    "row": "floorLamp.13",
    "at": [-6, 11.1, 1.51],
    "colour": "#ffd9a0",
    "reachM": 1.6,
-   "night": false
+   "night": false,
+   "flicker": false
   },
   {
    "row": "sconce.14",
    "at": [-2.2, 12.14, 2.25],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": false
+   "night": false,
+   "flicker": false
   },
   {
    "row": "modelLighthouse.28",
    "at": [3.75, 11.7, 2.28],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": false
+   "night": false,
+   "flicker": false
   },
   {
    "row": "tableLamp.32",
    "at": [5.05, 8, 1.46],
    "colour": "#ffd9a0",
    "reachM": 0.9,
-   "night": true
+   "night": true,
+   "flicker": false
   },
   {
    "row": "sconce.33",
    "at": [4.6, 12.14, 2.25],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": false
+   "night": false,
+   "flicker": false
   }
  ],
  "ceilingLamps": {

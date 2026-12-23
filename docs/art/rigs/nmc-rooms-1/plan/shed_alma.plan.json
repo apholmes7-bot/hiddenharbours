@@ -35,15 +35,31 @@
  "backDoors": [],
  "rows": [
   {
-   "id": "paintBench.0",
-   "piece": "paintBench",
-   "picture": "sf_paintBench_f24bc_S",
-   "from": "shop-fittings-1",
-   "at": [-0.9, 2.27],
+   "id": "stackStove.0",
+   "piece": "home:stackStove",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-1.44, 2.23],
    "z": 0,
    "face": "S",
    "goods": null,
-   "footprint": [1.8, 0.65],
+   "footprint": [0.84, 0.72],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.87
+  },
+  {
+   "id": "paintBench.1",
+   "piece": "paintBench",
+   "picture": "sf_paintBench_70525_S",
+   "from": "shop-fittings-1",
+   "at": [-0.1, 2.27],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.65, 0.65],
    "topM": 0.88,
    "mount": "ground",
    "blocks": true,
@@ -52,15 +68,15 @@
    "sortN": 1.94
   },
   {
-   "id": "buoyWall.1",
+   "id": "buoyWall.2",
    "piece": "buoyWall",
-   "picture": "sf_buoyWall_ff1b6_S",
+   "picture": "sf_buoyWall_6c20a_S",
    "from": "shop-fittings-1",
-   "at": [0, 2.63],
+   "at": [0.45, 2.63],
    "z": 0,
    "face": "S",
    "goods": null,
-   "footprint": [3.4, 0.14],
+   "footprint": [2.5, 0.14],
    "topM": 1.9,
    "mount": "wall",
    "blocks": false,
@@ -68,7 +84,7 @@
    "sortN": 2.63
   },
   {
-   "id": "chestDrawers.2",
+   "id": "chestDrawers.3",
    "piece": "home:chestDrawers",
    "picture": null,
    "from": "home-furniture-1 (the other room session)",
@@ -84,7 +100,7 @@
    "sortN": 2.09
   },
   {
-   "id": "stool.3",
+   "id": "stool.4",
    "piece": "home:stool",
    "picture": null,
    "from": "home-furniture-1 (the other room session)",
@@ -100,7 +116,7 @@
    "sortN": 0.63
   },
   {
-   "id": "floatBin.4",
+   "id": "floatBin.5",
    "piece": "floatBin",
    "picture": "sf_floatBin_dbcd7_E",
    "from": "shop-fittings-1",
@@ -116,7 +132,7 @@
    "sortN": -0.05
   },
   {
-   "id": "floatBin.5",
+   "id": "floatBin.6",
    "piece": "floatBin",
    "picture": "sf_floatBin_c4ba3_E",
    "from": "shop-fittings-1",
@@ -132,7 +148,7 @@
    "sortN": -0.85
   },
   {
-   "id": "potPlant.6",
+   "id": "potPlant.7",
    "piece": "home:potPlant",
    "picture": null,
    "from": "home-furniture-1 (the other room session)",
@@ -148,7 +164,7 @@
    "sortN": -0.78
   },
   {
-   "id": "sconce.7",
+   "id": "sconce.8",
    "piece": "sconce",
    "picture": "sf_sconce_S",
    "from": "shop-fittings-1",
@@ -180,8 +196,8 @@
  "places": {
   "stand": [
    {
-    "row": "paintBench.0",
-    "at": [-0.9, 1.49],
+    "row": "paintBench.1",
+    "at": [-0.1, 1.49],
     "face": "N"
    }
   ],
@@ -193,11 +209,12 @@
  },
  "lamps": [
   {
-   "row": "sconce.7",
+   "row": "sconce.8",
    "at": [-1.7, 2.47, 2.52],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": false
+   "night": false,
+   "flicker": false
   }
  ],
  "ceilingLamps": {

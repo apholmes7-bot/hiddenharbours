@@ -1265,56 +1265,64 @@
    "at": [-0.02, 11.8, 1.15],
    "colour": "#ff9a4a",
    "reachM": 3.2,
-   "night": false
+   "night": false,
+   "flicker": true
   },
   {
    "row": "tableLampBrass.26",
    "at": [-1.65, 3.85, 1.48],
    "colour": "#ffd9a0",
    "reachM": 0.9,
-   "night": true
+   "night": true,
+   "flicker": false
   },
   {
    "row": "chocKettle.37",
    "at": [2.95, 12.25, 0.4],
    "colour": "#ff9a4a",
    "reachM": 2,
-   "night": false
+   "night": false,
+   "flicker": true
   },
   {
    "row": "sconce.44",
    "at": [-5.35, 13.14, 2.25],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": false
+   "night": false,
+   "flicker": false
   },
   {
    "row": "deskLamp.45",
    "at": [1.02, 8.15, 2.1],
    "colour": "#ffd9a0",
    "reachM": 3,
-   "night": true
+   "night": true,
+   "flicker": false
   },
   {
    "row": "deskLamp.46",
    "at": [5.3, 5.63, 1.3],
    "colour": "#ffd9a0",
    "reachM": 3,
-   "night": true
+   "night": true,
+   "flicker": false
   },
   {
    "row": "sconce.47",
    "at": [3.62, 13.14, 2.25],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": true
+   "night": true,
+   "flicker": false
   },
   {
    "row": "deskLamp.48",
    "at": [3.42, 9.4, 1.3],
    "colour": "#ffd9a0",
    "reachM": 3,
-   "night": false
+   "night": false,
+   "flicker": false
   }
  ],
  "ceilingLamps": {

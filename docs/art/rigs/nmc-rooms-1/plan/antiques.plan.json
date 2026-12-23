@@ -437,21 +437,24 @@
    "at": [-0.45, 0.6, 1.51],
    "colour": "#ffd9a0",
    "reachM": 1.6,
-   "night": true
+   "night": true,
+   "flicker": false
   },
   {
    "row": "tableLampBrass.11",
    "at": [-2.2, 5.35, 1.48],
    "colour": "#ffd9a0",
    "reachM": 0.9,
-   "night": false
+   "night": false,
+   "flicker": false
   },
   {
    "row": "sconce.16",
    "at": [0.5, 10.64, 2.25],
    "colour": "#ffd9a0",
    "reachM": 4,
-   "night": false
+   "night": false,
+   "flicker": false
   }
  ],
  "ceilingLamps": {
