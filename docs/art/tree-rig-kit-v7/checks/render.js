@@ -54,6 +54,12 @@ const SHEETS = {
       return s; };
     return ['proofs', table('DEAD WOOD', 'one look all year; it takes snow and carries moss. bottom row: what stops a person, on the ground. 1x', [['no snow', 0, 0], ['snow', 1, 0], ['footprint', 0, 1]].map(([lab, sn, ft]) => ({ label: lab, cells: P7.map(([k, v]) => ({ im: im(k, v, sn, ft), text: k + (v ? ' 2' : '') })) })))]; },
   // HEADROOM: a person standing under the outer boughs of every broadleaf yard tree, both sides
+  // who may stand south of a path: two people on a path 2 m north of each tree, one behind the trunk, one a step aside
+  'south-of-path'() { const PATH = [152, 132, 98], cell = (k, h, v) => { const fr = R.frame(k, { habit: h, variant: v, shape: 'full' }), b = D.boxOf(fr), half = Math.max(fr.pivot[0] - b.x0, b.x1 - fr.pivot[0], 60) + 8, w = half * 2, y = fr.pivot[1] - b.y0 + 8, p = y - Math.round(2 * R.PPU * R.SE);
+      return { im: D.scene({ w, h: y + 26, ground: (X, Y) => Math.abs(Y - p) < 14 ? PATH : GROUND, items: [{ x: half, y, tree: { key: k, habit: h, variant: v, state: 'summer' } }, { x: half - 4, y: p, sprite: D.person('fisher', 4) }, { x: half + 34, y: p, sprite: D.person('nan', 4) }] }, SKIES.noon), text: k + ' ' + h + ' ' + (v + 1) }; };
+    return ['proofs', table('SOUTH OF A PATH', 'two people on a path 2 m north of each tree, one straight behind it. above: trees that may stand there. below: trees that may not. 1x', [
+      { label: 'yes', cells: [['RedMaple', 'mature', 0], ['WhiteBirch', 'mature', 1], ['WhitePine', 'mature', 0], ['RedSpruce', 'mature', 2], ['WhiteSpruce', 'coast', 2]].map(q => cell(...q)) },
+      { label: 'no', cells: [['RedMaple', 'yard', 0], ['WhiteSpruce', 'yard', 0], ['AppleTree', 'yard', 0], ['WhiteSpruce', 'coast', 0]].map(q => cell(...q)) }], { lab: 40, loose: true })]; },
   // what leaves the crown is what lands: each leaf-dropper at its autumn steps with its patch, then the single leaves and the snow
   'fallen-leaves'() { const rows = Object.keys(R.LITTER).map(k => { const h = R.byKey[k].habits[0], fallS = R.byKey[k].states.includes('fall') ? 'fall' : 'peak';
       const cells = [['most', fallS, 0], ['half', fallS, 0], ['few', fallS, 0], ['none', 'bare', 0], ['none', 'bare', 0.4]].map(([step, state, snow]) => ({ im: D.plate(neu(k, h, 0, { step, state, snow, litter: true }), SKIES.noon, { half: 104, below: 60 }), text: snow ? 'a first snow' : step }));

@@ -43,7 +43,7 @@ namespace HiddenHarbours.App.Editor
         }
         [Serializable] public class Move { public string id; public float[] to; }
         [Serializable] public class DeckMarks { public float wall, lip, lane; }
-        [Serializable] public class Plan { public DeckMarks deckMarks; public float fittingWidth, frontPoolLimit, postPoolLimit; public Piece[] pieces; public Move[] moved; public string[] removed; public float windowMin, windowMax, lampScale, brazierFlicker; public int darkEvery; }
+        [Serializable] public class Plan { public DeckMarks deckMarks; public Lamp spanLamp, postLamp; public float paradeScale, paradeReach; public float fittingWidth, frontPoolLimit, postPoolLimit; public Piece[] pieces; public Move[] moved; public string[] removed; public float windowMin, windowMax, lampScale, brazierFlicker; public int darkEvery; }
 #pragma warning restore CS0649
         public static Plan Street => Read<Plan>("plan/nmcMainStreet.plan");
         public static Plan Wharf => Read<Plan>("plan/nmcWharf.plan");
@@ -214,14 +214,18 @@ namespace HiddenHarbours.App.Editor
                         fields.Add("  - Target: {fileID: " + ng + "}");
                         fields.Add("    Season: " + p.season);
                     }
-                    foreach (var lamp in picture.lamps ?? Array.Empty<Lamp>())
+                    bool parade = p.season == "parade";
+                    var lamps = picture.lamps ?? Array.Empty<Lamp>();
+                    if (parade && p.picture == "nm_clean_lanternPost") lamps = new[] { settings.postLamp };
+                    if (parade && p.picture.StartsWith("nm_Bulbs", StringComparison.Ordinal)) lamps = new[] { settings.spanLamp };
+                    foreach (var lamp in lamps)
                     {
                         string Number(float value) => value.ToString("G9", System.Globalization.CultureInfo.InvariantCulture);
                         fixtures.Add("  - Host: {fileID: " + t + "}");
                         fixtures.Add("    Offset: " + W.Vec2Yaml(new Vector2(lamp.atM[0], lamp.atM[1] * IsoGround.GroundDepthScale)));
                         fixtures.Add("    Height: " + Number(lamp.atM[2]));
-                        fixtures.Add("    Range: " + Number(lamp.reachM));
-                        fixtures.Add("    Strength: " + Number(lamp.strength * settings.lampScale));
+                        fixtures.Add("    Range: " + Number(lamp.reachM * (parade ? settings.paradeReach : 1)));
+                        fixtures.Add("    Strength: " + Number(lamp.strength * (parade ? settings.paradeScale : settings.lampScale)));
                         fixtures.Add("    Flicker: " + Number(lamp.flicker ? settings.brazierFlicker : 0));
                         fixtures.Add("    Colour: '" + lamp.colour + "'");
                     }

@@ -75,6 +75,57 @@ namespace HiddenHarbours.Tests.PlayMode
             Debug.Log("[rice-point] PLATES OK: 12 saved in " + folder);
         }
 
+        [UnityTest, Timeout(600000)]
+        public IEnumerator WorkingCoast()
+        {
+            if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null)
+                Assert.Ignore("Plates need a graphics device.");
+            _asyncShaders = ShaderUtil.allowAsyncCompilation;
+            _shaderSettingCaptured = true;
+            ShaderUtil.allowAsyncCompilation = false;
+            yield return LoadDirect();
+            _camera = Camera.main;
+            foreach (var component in _camera.GetComponents<Behaviour>())
+                if (component is CameraFollow || component.GetType().Name == "PixelPerfectCamera") component.enabled = false;
+            _target = new RenderTexture(800, 450, 24, RenderTextureFormat.ARGB32);
+            _target.Create();
+            _camera.targetTexture = _target;
+            _camera.aspect = 16f / 9;
+            string folder = Path.Combine(Evidence, "working-coast");
+            Directory.CreateDirectory(folder);
+            var views = new (string name, float x, float y, float size)[] {
+                ("wharf", -64, -114, 10), ("approach", -80, -88, 10),
+                ("works", -121, -66, 13), ("landing", -109, -80, 10),
+                ("strand", 300, -60, 8), ("cove-house", 140, -43, 8),
+                ("brook", 78, 43, 9), ("marsh", -40, -1, 8), ("boarded", -92, -56, 9),
+                ("point", -171, -77, 9), ("wreck", -120, -123, 13), ("cove-head", -15, -22, 24),
+                ("ice-house", -61, -107, 12), ("weigh-shed", -96, -68, 9),
+                ("wharf-head", -62, -109, 16), ("wreck-beach", -121, -126, 8)
+            };
+            var stats = new StringBuilder("view,ms,textureBytes\n");
+            foreach (var (light, hour) in new[] { ("noon",12d), ("dusk",19d), ("night",23d),
+                       ("snow",12d), ("high",14.53d), ("low",8.312d) })
+            {
+                SetHour(hour);
+                HiddenHarbours.Art.FoliageSnowBridge.OverrideCoverage(light == "snow" ? 1f : 0f);
+                foreach (var view in views)
+                {
+                    if ((light == "high" || light == "low") &&
+                        view.name != "wharf" && view.name != "wreck" && view.name != "wharf-head") continue;
+                    _camera.transform.position = new Vector3(view.x, view.y, -10);
+                    _camera.orthographicSize = view.size;
+                    for (int f = 0; f < 5; f++) yield return null;
+                    double start = Time.realtimeSinceStartupAsDouble;
+                    for (int f = 0; f < 10; f++) yield return null;
+                    double ms = (Time.realtimeSinceStartupAsDouble - start) * 100;
+                    string id = view.name + "-" + light;
+                    stats.AppendLine(FormattableString.Invariant($"{id},{ms:F2},{Texture.currentTextureMemory}"));
+                    Capture(Path.Combine(folder, id + ".png"));
+                }
+            }
+            File.WriteAllText(Path.Combine(folder, "frames.csv"), stats.ToString());
+        }
+
         void Capture(string path)
         {
             RenderTexture previous = RenderTexture.active;
@@ -83,8 +134,8 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 _camera.Render();
                 RenderTexture.active = _target;
-                pixels = new Texture2D(Width, Height, TextureFormat.RGB24, false);
-                pixels.ReadPixels(new Rect(0, 0, Width, Height), 0, 0);
+                pixels = new Texture2D(_target.width, _target.height, TextureFormat.RGB24, false);
+                pixels.ReadPixels(new Rect(0, 0, _target.width, _target.height), 0, 0);
                 pixels.Apply();
                 File.WriteAllBytes(path, pixels.EncodeToPNG());
             }
@@ -98,6 +149,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [TearDown]
         public void ReleasePlateResources()
         {
+            HiddenHarbours.Art.FoliageSnowBridge.ClearOverride();
             if (_camera != null) _camera.targetTexture = null;
             if (_target != null) { _target.Release(); UnityEngine.Object.DestroyImmediate(_target); }
             if (_shaderSettingCaptured) ShaderUtil.allowAsyncCompilation = _asyncShaders;

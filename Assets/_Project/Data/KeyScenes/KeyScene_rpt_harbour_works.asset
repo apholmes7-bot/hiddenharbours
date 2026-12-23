@@ -15,8 +15,9 @@ MonoBehaviour:
   Id: keyscene.rpt_harbour_works
   DisplayName: the harbour works
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48431 bytes, sha256 7488e6b52cdd9c2e8aaa698d6b2901e00b4c7dfd88c96b6ec769e9757d1eca91, scene keyscene.rpt_harbour_works
-  Placed: 0
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48431 bytes, sha256 7488e6b52cdd9c2e8aaa698d6b2901e00b4c7dfd88c96b6ec769e9757d1eca91,
+    scene keyscene.rpt_harbour_works
+  Placed: 1
   Pieces:
   - Id: shed.rpt_store
     Kind: building
@@ -47,7 +48,9 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[12,8,7.2]'
     - Key: rpt.note
-      Value: 'the old store reopened as the harbour office and store: shingled, a board sign over the door, two gooseneck lamps, single-pane windows lit at night'
+      Value: 'the old store reopened as the harbour office and store: shingled, a
+        board sign over the door, two gooseneck lamps, single-pane windows lit at
+        night'
     - Key: rpt.group
       Value: A
     - Key: rpt.groundZ
@@ -81,7 +84,9 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[8,14,8.5]'
     - Key: rpt.note
-      Value: 'two storeys: a gear store below, a loft above for mending trawl nets, a loading door and beam in the gable; proposed on the shed pad (the package''s stage-3 cold store site)'
+      Value: 'two storeys: a gear store below, a loft above for mending trawl nets,
+        a loading door and beam in the gable; proposed on the shed pad (the package''s
+        stage-3 cold store site)'
     - Key: rpt.group
       Value: A
     - Key: rpt.groundZ
@@ -115,7 +120,8 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[3.6,4.4,4.3]'
     - Key: rpt.note
-      Value: a small shed over the platform scale where the catch is weighed before the truck
+      Value: a small shed over the platform scale where the catch is weighed before
+        the truck
     - Key: rpt.group
       Value: A
     - Key: rpt.groundZ
@@ -924,4 +930,32 @@ MonoBehaviour:
       Value: 4
   Lights: []
   RetiredIds: []
-  PlacementIds: []
+  PlacementIds:
+  - shed.rpt_store
+  - structure.rpt_net_loft
+  - structure.rpt_weigh_shed
+  - prop.rpt_net_rack_1
+  - prop.rpt_net_rack_2
+  - prop.rpt_yard_net_pile
+  - prop.rpt_yard_trawl_doors
+  - prop.rpt_net_reel
+  - prop.rpt_wire_reel_1
+  - prop.rpt_wire_reel_2
+  - prop.rpt_yard_wood_stack
+  - prop.rpt_office_bench
+  - prop.rpt_yard_rack_1
+  - prop.rpt_yard_boat_1
+  - prop.rpt_yard_cribbing_1
+  - prop.rpt_yard_scrap_1
+  - prop.rpt_gear_nets_2
+  - prop.rpt_gear_bobbins_2
+  - prop.rpt_gear_bench_2
+  - prop.rpt_yard_mud_1
+  - prop.rpt_yard_mud_2
+  - prop.rpt_yard_puddle_1
+  - prop.rpt_yard_puddle_2
+  - prop.rpt_yard_puddle_3
+  - prop.rpt_yard_tracks_1
+  - prop.rpt_yard_tracks_2
+  - prop.rpt_yard_tracks_3
+  - prop.rpt_yard_tracks_4
