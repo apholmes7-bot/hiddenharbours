@@ -54,4 +54,34 @@ HABITS.wader=(ctx,t)=>{ const { sp }=ctx, W=sp.wade, L=W.cycle_s, n=Math.floor(t
   const strikeAt=Math.max(moved+poise,L-len('strike')-len('swallow')-unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n,TAG.hunt)*Math.min(W.spread_s,L-tail-moved));   // the hashed moment of the hunt
   if (s<strikeAt-poise) return still('stand',s-moved,x,y,dir); if (s<strikeAt) return still('poise',s-strikeAt+poise,x,y,dir);
   const q=s-strikeAt, got=unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n,TAG.catch)<W.catch_p; if (q<len('strike')) return still('strike',q,x,y,dir,{ fish:got }); const r=q-len('strike'); if (r<len('swallow')) return still('swallow',r,x,y,dir); return still('stand',r-len('swallow'),x,y,dir); };
+/* TERN: rests with its company, then fishes: [hover][plunge][dip][rise] and on to the next spot, turn after turn. One round is
+   round_s long: rest_s of it on the beach, the rest cut into even turns. A caught fish is carried on to the next spot. */
+HABITS.plunger=(ctx,t)=>{ const { sp, entry }=ctx, P=sp.plunge, R=round(ctx,t,P.round_s), n=R.n; let s=R.s; const len=(k)=>clipLen(sp,k), B=entry.beach, W=entry.water;
+  const seat=(k)=>{ const q=B[Math.floor(unit(ctx.seed,ctx.ph,0,k>>2,0,TAG.perch)*B.length)], sl=ctx.slot; return [q[0]+((sl%4)-1.5)*0.7+unit(ctx.seed,ctx.ph,ctx.sh,sl,k,TAG.spotU)*0.3, q[1]+(Math.floor(sl/4)-1)*0.7+unit(ctx.seed,ctx.ph,ctx.sh,sl,k,TAG.spotV)*0.3]; };
+  const home=seat(n), next=seat(n+1), wind=ctx.world.wind(R.at), into=dirOf(-wind[0],-wind[1]), dirRest=into;
+  if (isNight(ctx,t)) return still('sleep',t,home[0],home[1],dirRest);
+  if (s<P.rest_s){ const i=C.idle(ctx,t,sp.idle,sp.idle_s,1); return still(i.state,i.s,home[0],home[1],dirRest); } s-=P.rest_s;
+  const work=P.round_s-P.rest_s, turns=Math.floor(work/P.turn_s), L=work/turns, k=Math.min(turns-1,Math.floor(s/L)), q=s-k*L;   // the last turn flies home
+  const spot=(j)=>j<0?home:inBox(W,unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot*64+j,n,TAG.spotU),unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot*64+j,n,TAG.spotV)), high=(j)=>pick(ctx,P.height_m,ctx.slot*64+j,n,TAG.alt), got=(j)=>j>=0&&unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot*64+j,n,TAG.catch)<P.catch_p;
+  const a=spot(k-1), za=k===0?0:0.6, fish=got(k-1);
+  if (k===turns-1){ const D=hyp(next[0]-a[0],next[1]-a[1]), T=Math.max(2,D/sp.flight.cruise), dn=len('land'); if (q<T) return still(q>T*0.8?'glide':fish?'carry':'fly',q,lerp(a[0],next[0],q/T),lerp(a[1],next[1],q/T),dirOf(next[0]-a[0],next[1]-a[1]),{ z:Math.min(za+q*sp.flight.climb*1.5,4,(T-q)*sp.flight.sink), surface:'air', wing:true }); if (q<T+dn) return still('land',q-T,next[0],next[1],dirOf(next[0]-a[0],next[1]-a[1]),{ surface:'ground' }); const i=C.idle(ctx,t,sp.idle,sp.idle_s,1); return still(i.state,i.s,next[0],next[1],dirRest); }
+  const b=spot(k), z=high(k), fall=z/P.sink, hov=pick(ctx,P.hover_s,ctx.slot*64+k,n,TAG.spell), tail=hov+fall+len('dip')+len('rise'), fly=L-tail, dir=dirOf(b[0]-a[0],b[1]-a[1]);
+  if (q<fly){ // from the last spot to this one, along a line that bows out to one side: no sine needed
+    const up=k===0?len('takeoff'):0; if (q<up) return still('takeoff',q,a[0],a[1],dir,{ surface:'ground', wing:true }); const u=(q-up)/(fly-up), bow=4*u*(1-u)*P.bow_m*(unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot*64+k,n,TAG.wheel)-0.5)*2, D=hyp(b[0]-a[0],b[1]-a[1])||1, nx=-(b[1]-a[1])/D, ny=(b[0]-a[0])/D;
+    return still(fish?'carry':(u>0.45&&u<0.6?'glide':'fly'),q-up,lerp(a[0],b[0],u)+nx*bow,lerp(a[1],b[1],u)+ny*bow,dir,{ z:Math.min(za+(q-up)*sp.flight.climb*1.5,z), surface:'air', wing:true }); }
+  let r=q-fly; if (r<hov) return still('hover',r,b[0],b[1],into,{ z, surface:'air', wing:true }); r-=hov;
+  if (r<fall) return still('plunge',r,b[0],b[1],into,{ z:Math.max(0,z-r*P.sink), surface:'air', wing:true }); r-=fall; if (r<len('dip')) return still('dip',r,b[0],b[1],into,{ surface:'water', wing:true }); r-=len('dip');
+  return still(got(k)?'rise':'fly',r,b[0],b[1],into,{ z:got(k)?0:r*1.5, surface:'water', wing:true }); };
+
+/* BLACK DUCK: a company that drifts together. Every turn_s the company has a new middle; each bird keeps its own place round it,
+   swims there, then feeds: one tip-up a turn at a hashed moment, dabbling between. On a tidal shore the middle lies where the bed is
+   depth_mid under the water; on a pond it lies in the pond. Part of the day (and the night) is spent asleep on the water. */
+function company(ctx,n){ const { entry, place, world, sp }=ctx, G=sp.dabble, L=G.turn_s, u=unit(ctx.seed,ctx.ph,ctx.sh,n>>1,1,TAG.spotU), v=unit(ctx.seed,ctx.ph,ctx.sh,n>>1,1,TAG.spotV); if (entry.pond) return inEllipse(entry.pond,u,v,0.55);
+  const t=n*L, day=unit(ctx.seed,ctx.ph,ctx.sh,C.birdDay(t),2,TAG.lag), g=entry.shore, d=C.lineAt(place,Math.max(g.bed[0],Math.min(g.bed[1],world.tide(t+L*0.5)-G.depth_mid))); return C.shoreAt(place,g.u[0]+(g.u[1]-g.u[0])*(0.15+0.7*day)+(u-0.5)*0.04,d); }
+HABITS.dabbler=(ctx,t)=>{ const { sp }=ctx, G=sp.dabble, L=G.turn_s, n=Math.floor(t/L), s=t-n*L, wp=(k)=>{ const c=company(ctx,k), a=unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,k>>2,TAG.travelR), row=Math.floor(ctx.slot/4), col=ctx.slot%4, r=ctx.entry.spread||1.3; return [c[0]+(col-1.5)*r+(a-0.5)*0.5+(row%2)*0.5, c[1]+(row-0.5)*r*0.8+(unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,k>>2,TAG.travelA)-0.5)*0.5]; };
+  const a=wp(n-1), b=wp(n), dx=b[0]-a[0], dy=b[1]-a[1], d=hyp(dx,dy), v=Math.max(sp.states.float.v,d/(L*0.45)), T=d/v, dir=d>0.2?dirOf(dx,dy):Math.floor(unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n>>1,TAG.dir)*8);
+  if (s<T) return still('float',s,a[0]+dx*s/T,a[1]+dy*s/T,dir);
+  const h=hourOf(t), nap=isNight(ctx,t)||(h>=G.nap_h[0]&&h<G.nap_h[1]&&unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,Math.floor(n/8),TAG.rest)<G.nap_p); if (nap) return still(unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n>>1,TAG.idle)<0.75?'sleep_float':'float',s-T,b[0],b[1],dir);
+  const tip=clipLen(sp,'tipup'), at=T+(L-T-tip)*unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n,TAG.hunt)*0.95; if (s>=at&&s<at+tip) return still('tipup',s-at,b[0],b[1],dir);
+  const i=C.idle(ctx,t,sp.idle,sp.idle_s,1); if (s<at||s-at-tip>0) return still(i.state,s<at?Math.min(i.s,s-T):Math.min(i.s,s-at-tip),b[0],b[1],dir); return still('float',s,b[0],b[1],dir); };
 module.exports=HABITS;

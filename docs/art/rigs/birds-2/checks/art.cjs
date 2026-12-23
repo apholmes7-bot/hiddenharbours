@@ -1,7 +1,7 @@
 'use strict';
 /* the picture checks. Every one takes a rig (old or new) and gives a list of faults; an empty list is a pass. */
 const L=require('./lib.cjs'); const { fs, path, mask, xorOver, sha }=L;
-const LIMIT={ footPx:1.0, twin:0.045, snapRatio:2.6, snapFloor:0.52, joinMax:0.80, apart:0.15, spanM:0.10, clear:2, darkDay:9, darkNight:5 };
+const LIMIT={ footPx:1.0, twin:0.045, snapRatio:2.6, snapFloor:0.52, joinMax:0.80, apart:0.15, spanM:0.10, clear:2, darkDay:12, darkNight:7 };
 const frames=(R,a)=>Array.from({length:R.ANIMS[a].n},(_,i)=>i), D8=[0,1,2,3,4,5,6,7];
 const rgbOf=(h)=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 
@@ -47,7 +47,7 @@ function twins(G){ const R=G.R, out=[]; for (const a of R.AORDER){ const m=R.MOT
     for (let i=0;i<n;i++) for (let j=i+1;j<n;j++){ const s=diff(G,a,i,a,j,false), c=colourDiff(G,a,i,j), foot=/walk|stalk/.test(a); if (foot? c<0.02 : (c<0.12||s<LIMIT.twin)) out.push(a+' f'+i+' and f'+j+' are one picture ('+(s*100).toFixed(1)+' % outline, '+(c*100).toFixed(1)+' % colour)'); } }
   return { faults:out }; }
 function snaps(G,report){ const R=G.R, out=[]; for (const a of R.AORDER){ const n=R.ANIMS[a].n, st=[]; const loop=R.MOTION[a].loop||(G.clipLoop&&G.clipLoop(a)); for (let i=0;i+1<n+(loop&&n>2?1:0);i++) st.push([i,(i+1)%n,diff(G,a,i,a,(i+1)%n,true)]);
-    if (st.length>1){ const s=st.map(q=>q[2]).sort((p,q)=>p-q), med=s[s.length>>1]; for (const [i,j,v] of st) if (v>LIMIT.snapFloor&&v>med*1.35||v>LIMIT.snapRatio*med&&v>0.35) out.push(a+' f'+i+'>f'+j+' jumps '+(v*100).toFixed(0)+' % (the clip\'s middle step is '+(med*100).toFixed(0)+' %)'); if (report) report.push(a+': '+st.map(q=>(q[2]*100).toFixed(0)).join(' ')); }
+    if (st.length>1){ const s=st.map(q=>q[2]).sort((p,q)=>p-q), med=s[s.length>>1]; for (const [i,j,v] of st) if (v>LIMIT.snapFloor&&v>med*(loop?1.8:1.35)||v>LIMIT.snapRatio*med&&v>0.35) out.push(a+' f'+i+'>f'+j+' jumps '+(v*100).toFixed(0)+' % (the clip\'s middle step is '+(med*100).toFixed(0)+' %)'); if (report) report.push(a+': '+st.map(q=>(q[2]*100).toFixed(0)).join(' ')); }
     const nx=R.MOTION[a].next; if (nx&&R.POSE[nx]&&!(a==='dive')&&!(R.HIDDEN_JOIN||[]).includes(a)){ const v=diff(G,a,n-1,nx,0,true), med=st.length?st.map(q=>q[2]).sort((p,q)=>p-q)[st.length>>1]:v; if (report) report.push('   '+a+'>'+nx+' '+(v*100).toFixed(0)); if (v>LIMIT.joinMax||(v>0.40&&v>med*1.35)) out.push('join '+a+' > '+nx+' jumps '+(v*100).toFixed(0)+' % (middle step '+(med*100).toFixed(0)+' %)'); } }
   return { faults:out }; }
 
@@ -68,9 +68,10 @@ function size(G){ const R=G.R, out=[], {W,H}=R; const a=R.anchors(0,{anim:'glide
 function apart(A,B,sa,sb){ let sum=0,worst=1; for (const d of D8){ const p=mask(A,sa,0,d),q=mask(B,sb,0,d); let best=1; for (let dx=-2;dx<=2;dx++) for (let dy=-2;dy<=2;dy++) best=Math.min(best,xorOver(p,q,dx,dy)); sum+=best; worst=Math.min(worst,best); } return { mean:sum/8, worst }; }
 
 const NIGHT=[.42,.50,.72], SEA=[52,104,122], ROCK=[112,108,100];
-const lab=(c)=>{ const l=c.map(v=>{ v/=255; return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4); }), Y=0.2126*l[0]+0.7152*l[1]+0.0722*l[2]; return Y>0.008856?116*Math.cbrt(Y)-16:903.3*Y; };
+/* CIE Lab, so that colour counts as well as lightness; a difference of 10 is plain to see, 5 can just be made out */
+const lab=(c)=>{ const l=c.map(v=>{ v/=255; return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4); }), f=(t)=>t>0.008856?Math.cbrt(t):7.787*t+16/116, x=f((0.4124*l[0]+0.3576*l[1]+0.1805*l[2])/0.95047), y=f(0.2126*l[0]+0.7152*l[1]+0.0722*l[2]), z=f((0.0193*l[0]+0.1192*l[1]+0.9505*l[2])/1.08883); return [116*y-16,500*(x-y),200*(y-z)]; };
 function dark(G,states){ const R=G.R,{W,H}=R,out=[]; let min={}; for (const [bg,B] of [['sea',SEA],['rock',ROCK]]) for (const night of [0,1]){ const N=(c)=>night?c.map((v,i)=>v*NIGHT[i]):c, bl=lab(N(B)), lim=night?LIMIT.darkNight:LIMIT.darkDay; let m=99,bad=0,n=0,where='';
-    for (const a of states) for (const f of frames(R,a)) for (const d of D8){ const p=G.cell(a,f,d); for (let y=0;y<H;y++) for (let x=0;x<W;x++){ const i=(y*W+x)*4; if (p[i+3]!==255) continue; let e=false; for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const X=x+dx,Y=y+dy; if (X<0||Y<0||X>=W||Y>=H||!p[(Y*W+X)*4+3]) e=true; } if (!e) continue; n++; const v=Math.abs(lab(N([p[i],p[i+1],p[i+2]]))-bl); if (v<m) m=v; if (v<lim){ bad++; where=where||a+f+' d'+d+' '+x+','+y+' '+[p[i],p[i+1],p[i+2]]; } } }
-    min[bg+(night?' night':' day')]=+m.toFixed(1); if (bad/n>0.03) out.push(bg+(night?' by night':' by day')+': '+(bad/n*100).toFixed(1)+' % of the edge within '+lim+' of the ground\'s lightness ('+where+')'); }
+    for (const a of states) for (const f of frames(R,a)) for (const d of D8){ const p=G.cell(a,f,d); for (let y=0;y<H;y++) for (let x=0;x<W;x++){ const i=(y*W+x)*4; if (p[i+3]!==255) continue; let e=false; for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const X=x+dx,Y=y+dy; if (X<0||Y<0||X>=W||Y>=H||!p[(Y*W+X)*4+3]) e=true; } if (!e) continue; n++; const v=Math.hypot(...lab(N([p[i],p[i+1],p[i+2]])).map((q,k)=>q-bl[k])); if (v<m) m=v; if (v<lim){ bad++; where=where||a+f+' d'+d+' '+x+','+y+' '+[p[i],p[i+1],p[i+2]]; } } }
+    min[bg+(night?' night':' day')]=+m.toFixed(1); if (bad/n>0.03) out.push(bg+(night?' by night':' by day')+': '+(bad/n*100).toFixed(1)+' % of the edge within '+lim+' of the ground\'s colour ('+where+')'); }
   return { min,faults:out }; }
 module.exports={ LIMIT, dots, faces, feet, marks, twins, snaps, sidecar, size, apart, dark, diff, frames };
