@@ -5,8 +5,8 @@
  "global": "SnowshoeHareWinterIso",
  "speciesIdProposed": "wildlife.snowshoe_hare",
  "note": "The same frames in the white coat, for Hard Winter. A second sheet, not a tint.",
- "rigSha256": "a774fd9c55c33bdf21756921cf1124239b3be30066df4b035860af27b5997e80",
- "sheetRgbaSha256": "1cdc5f29e2ded5e02d19f096ebc27faa42c45ea015a446515a1efa58c46ffca4",
+ "rigSha256": "7ce1e6c42e15fac9e9fe7f5fac00623073c0c3eb32ae28333ea29465dbbb5e5e",
+ "sheetRgbaSha256": "3565b4f68cd7ab26232f2e78c9fe740b123b2400c9e0118fa9c4ea7fa23db47f",
  "cell": {
   "w": 48,
   "h": 48

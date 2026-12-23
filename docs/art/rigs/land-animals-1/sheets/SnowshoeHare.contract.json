@@ -4,8 +4,8 @@
  "rig": "snowshoeHareIsoRig.js",
  "global": "SnowshoeHareIso",
  "speciesIdProposed": "wildlife.snowshoe_hare",
- "rigSha256": "a774fd9c55c33bdf21756921cf1124239b3be30066df4b035860af27b5997e80",
- "sheetRgbaSha256": "d424a007855365df6f4e966c1aa0bf60765d0141168faaf11e1f044365c012cd",
+ "rigSha256": "7ce1e6c42e15fac9e9fe7f5fac00623073c0c3eb32ae28333ea29465dbbb5e5e",
+ "sheetRgbaSha256": "ada1ef694c83c19bb81560f9f7bbfb71f173c1d7466c8ff5973199a01cbf0eec",
  "cell": {
   "w": 48,
   "h": 48

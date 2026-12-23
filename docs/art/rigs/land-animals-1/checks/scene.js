@@ -1,7 +1,7 @@
 'use strict';
 /* One stretch of land about 20 m wide under one sky: the terrain kit's own ground, this kit's plants or rig 5.1's on the same
    spots, a pass 6 birch and a rig 12 villager.  Everything is drawn from source; nothing is read from the game. */
-const fs = require('fs'), path = require('path'), L = require('./lib.js');
+const fs = require('fs'), path = require('path'), L = require('../tools/img.cjs');
 const ROOT = path.join(__dirname, '..', '..', '..', '..', '..'), run = (f) => (0, eval)(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const RIGS = 'docs/art/rigs/', TD = RIGS + 'terrain/pass9/';
 for (const f of ['treeIsoRig4.js', 'treeMaps4.js', 'treeIsoRig6.js', 'plants/plantIsoRig5.js', 'character/rig12/Art/characterIsoRig12.js', 'character/rig12/Art/characterIsoRig12.poses.js']) run(RIGS + f);

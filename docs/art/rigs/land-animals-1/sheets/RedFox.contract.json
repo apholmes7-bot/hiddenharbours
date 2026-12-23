@@ -4,8 +4,8 @@
  "rig": "redFoxIsoRig.js",
  "global": "RedFoxIso",
  "speciesIdProposed": "wildlife.red_fox",
- "rigSha256": "a2c9212156704ab53ae839a9b52c92123acd9ec5780282777942765ec8a94bd9",
- "sheetRgbaSha256": "022cc51d8530a4db8ca3caf896fa9197ad4783755e46de381473a75ce39b1fcb",
+ "rigSha256": "b21a3e364bbba1c570b9b82f3ee1026531e5839d0165542084ac627f343884f1",
+ "sheetRgbaSha256": "37d722207cb4cf868e3a3c6a60ba533e3f61de561ca6e4bc77a4574e5411206f",
  "cell": {
   "w": 64,
   "h": 64

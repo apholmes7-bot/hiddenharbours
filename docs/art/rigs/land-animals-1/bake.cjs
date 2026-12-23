@@ -24,5 +24,9 @@ function contract(e, s) {
     states, transitions: R.TRANSITIONS.filter(t => !e.states || t.some(a => e.states.includes(a))), moments: R.MOMENTS, order: s.order.map((o, col) => ({ col, state: o.anim, frame: o.f })) };
 }
 const text = (e, s) => JSON.stringify(contract(e, s), null, 1) + '\n';
-module.exports = { list, sheet, contract, text, sha };
-if (require.main === module) { const out = path.resolve(process.argv[2] || path.join(KIT, 'sheets')); fs.mkdirSync(out, { recursive: true }); for (const e of list()) { const s = sheet(e); fs.writeFileSync(path.join(out, e.file + '.png'), L.png(s.w, s.h, s.rgba)); fs.writeFileSync(path.join(out, e.file + '.contract.json'), text(e, s)); console.log(e.file, s.w + 'x' + s.h, s.order.length + ' columns'); } }
+/* the small props, each bare and in snow */
+function props() { const P = globalThis.AnimalProps, o = []; for (const n of Object.keys(P.PIECES)) for (const s of [0, 1]) o.push([n + (s ? '_snow' : ''), P.draw(n, { snow: !!s })]); return o; }
+const propText = () => { const o = { schema: 'hidden-harbours/land-animal-props@1', pixelsPerUnit: 32, note: 'The pivot is the ground point the piece stands on. No shadow is drawn.', pieces: {} }; for (const [n, q] of props()) o.pieces[n] = Object.assign({ file: n + '.png', w: q.w, h: q.h, pivotTopLeft: q.pivot, rgbaSha256: sha(Buffer.from(q.rgba.buffer)) }, (globalThis.AnimalProps.INFO || {})[n.replace('_snow', '')]); return JSON.stringify(o, null, 1) + '\n'; };
+module.exports = { props, propText, list, sheet, contract, text, sha };
+if (require.main === module) { const out = path.resolve(process.argv[2] || path.join(KIT, 'sheets')); fs.mkdirSync(out, { recursive: true }); for (const e of list()) { const s = sheet(e); fs.writeFileSync(path.join(out, e.file + '.png'), L.png(s.w, s.h, s.rgba)); fs.writeFileSync(path.join(out, e.file + '.contract.json'), text(e, s)); console.log(e.file, s.w + 'x' + s.h, s.order.length + ' columns'); }
+  const P = globalThis.AnimalProps, pd = path.join(out, 'props'); fs.mkdirSync(pd, { recursive: true }); for (const [n, q] of props()) fs.writeFileSync(path.join(pd, n + '.png'), L.png(q.w, q.h, q.rgba)); fs.writeFileSync(path.join(pd, 'props.json'), propText()); }

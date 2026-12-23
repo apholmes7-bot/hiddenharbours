@@ -1,0 +1,219 @@
+{
+ "id": "den.stp_barren_fox",
+ "idIsProposal": true,
+ "region": "st_peters",
+ "species": "wildlife.red_fox",
+ "home": "The blueberry barren, above +3.8 m",
+ "den": {
+  "node": "den",
+  "heading": 4,
+  "prop": "foxDen",
+  "second": {
+   "node": "hole",
+   "heading": 4,
+   "prop": "foxDen"
+  }
+ },
+ "slots": ["a", "b"],
+ "nodes": {
+  "den": [34, 69.2],
+  "k1": [34, 65.5],
+  "k2": [37, 66.5],
+  "n1": [37, 56.5],
+  "w1": [29, 52],
+  "w2": [32.5, 53.5],
+  "m": [44, 52],
+  "c1": [50, 52.5],
+  "c2": [53, 50.5],
+  "e0": [62, 55.5],
+  "e1": [72.5, 53.5],
+  "e2": [76, 52.5],
+  "hole": [75.5, 69],
+  "g0": [69, 61],
+  "h1": [75, 65.8],
+  "b1": [42, 48],
+  "b2": [66, 49.5],
+  "s1": [32, 61.8],
+  "rock": [84.2, 51.4],
+  "rose": [22.5, 53]
+ },
+ "legs": [
+  ["den", "k1"],
+  ["k1", "k2"],
+  ["k1", "s1"],
+  ["s1", "n1"],
+  ["n1", "w2"],
+  ["w1", "w2"],
+  ["w2", "m"],
+  ["m", "c1"],
+  ["c1", "c2"],
+  ["m", "b1"],
+  ["c1", "e0"],
+  ["c2", "e0"],
+  ["c2", "b2"],
+  ["e0", "b2"],
+  ["e0", "e1"],
+  ["e1", "e2"],
+  ["e0", "g0"],
+  ["g0", "h1"],
+  ["h1", "hole"]
+ ],
+ "swim": [],
+ "roam": [
+  {
+   "node": "b1",
+   "kind": "blueberries, beetles"
+  },
+  {
+   "node": "m",
+   "kind": "beetles"
+  },
+  {
+   "node": "b2",
+   "kind": "blueberries"
+  },
+  {
+   "node": "e0",
+   "kind": "beetles"
+  },
+  {
+   "node": "w1",
+   "kind": "blueberries",
+   "season": [1, 2]
+  },
+  {
+   "node": "h1",
+   "kind": "voles, never shown"
+  }
+ ],
+ "bask": ["k1", "k2"],
+ "cover": [
+  "den",
+  "hole",
+  "rock",
+  "rose"
+ ],
+ "lookouts": [
+  {
+   "id": "knoll",
+   "nodes": ["k1", "k2"],
+   "standing": [
+    {
+     "x": 52,
+     "y": 66,
+     "from": [52.2, 57.1]
+    },
+    {
+     "x": 29.86,
+     "y": 50.5,
+     "from": [28.2, 45.7]
+    },
+    {
+     "x": 19,
+     "y": 66,
+     "from": [19, 61.5]
+    }
+   ],
+   "near": [
+    {
+     "x": 45.08,
+     "y": 57.97,
+     "from": [45, 57.5]
+    }
+   ]
+  },
+  {
+   "id": "west_heath",
+   "nodes": ["w1", "w2"],
+   "standing": [
+    {
+     "x": 47.66,
+     "y": 58.91,
+     "from": [48.6, 57.3]
+    },
+    {
+     "x": 43.39,
+     "y": 42.14,
+     "from": [44.6, 43.5]
+    },
+    {
+     "x": 18.11,
+     "y": 63.36,
+     "from": [17.25, 61.5]
+    }
+   ],
+   "near": [
+    {
+     "x": 21.17,
+     "y": 60.78,
+     "from": [20.6, 61.3]
+    }
+   ]
+  },
+  {
+   "id": "middle_heath",
+   "nodes": ["c1", "c2"],
+   "standing": [
+    {
+     "x": 67,
+     "y": 57.14,
+     "from": [67, 56.38]
+    },
+    {
+     "x": 51.5,
+     "y": 32,
+     "from": [53.67, 28.7]
+    },
+    {
+     "x": 36,
+     "y": 45.86,
+     "from": [36.2, 44.1]
+    }
+   ],
+   "near": [
+    {
+     "x": 41.92,
+     "y": 43.47,
+     "from": [41, 43.5]
+    }
+   ]
+  },
+  {
+   "id": "east_heath",
+   "nodes": ["e1", "e2"],
+   "standing": [
+    {
+     "x": 91.98,
+     "y": 49.87,
+     "from": [91.5, 50]
+    },
+    {
+     "x": 56.52,
+     "y": 56.13,
+     "from": [55.6, 57.6]
+    },
+    {
+     "x": 71.38,
+     "y": 69.25,
+     "from": [70.5, 70]
+    }
+   ],
+   "near": [
+    {
+     "x": 83.83,
+     "y": 61.03,
+     "from": [84.4, 61.5]
+    }
+   ]
+  }
+ ],
+ "waterEntries": [],
+ "plant": [
+  {
+   "key": "WildRose",
+   "x": 22.5,
+   "y": 54
+  }
+ ],
+ "note": "Cover: two holes, the boulder at 84.3,49.8 and one clump of wild rose to be planted at 22.5,54. The second hole lies on the north-east rise, so that a frightened fox always has one on its own side."
+}

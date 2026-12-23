@@ -52,14 +52,14 @@
   /* M: { W, H, pivot:[x, y], mats:{ name:[five colours] } }.  A solid marked `thin` (leg, ear, twig) needs less of a pixel to show.  solids: cone()s.  eyes: [{ p, n, c }]: a point, the way it looks, a colour. */
   function paint(M, solids, eyes, dir, o) {
     o = o || {}; const { W, H } = M, [cx, cy] = M.pivot, B = basis(dir), G = solids.map(q => prep(q, B));
-    const nS = N * N, zb = new Float32Array(W * H * nS).fill(1e9), who = new Array(W * H * nS).fill(null), sh = new Float32Array(W * H * nS), hz = new Float32Array(W * H * nS), tn = new Uint8Array(W * H * nS);
+    const nS = N * N; let back = -1; const zb = new Float32Array(W * H * nS).fill(1e9), who = new Array(W * H * nS).fill(null), sh = new Float32Array(W * H * nS), hz = new Float32Array(W * H * nS), tn = new Uint8Array(W * H * nS);
     for (const g of G) {
       const X0 = Math.max(0, Math.floor(cx + g.x0 * S)), X1 = Math.min(W - 1, Math.ceil(cx + g.x1 * S)), Y0 = Math.max(0, Math.floor(cy - g.y1 * S)), Y1 = Math.min(H - 1, Math.ceil(cy - g.y0 * S)), q = g.q;
       for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) for (let k = 0; k < nS; k++) {
         const vx = (x + ((k % N) + 0.5) / N - cx) / S, vy = (cy - y - (((k / N) | 0) + 0.5) / N) / S, r = hit(g, vx, vy); if (!r) continue;
         const i = (y * W + x) * nS + k, d = r[0] - q.db; if (d >= zb[i]) continue;
         const p = fromView([vx, vy, r[0]], B), m = typeof q.mat === 'function' ? q.mat({ t: r[2], p, n: fromView(r[1], B) }) : q.mat; if (!m) continue;
-        zb[i] = d; who[i] = m; hz[i] = p[2]; sh[i] = q.fix != null ? q.fix : (r[1][0] * LN[0] + r[1][1] * LN[1] - r[1][2] * LN[2]) * T.gain + T.bias + q.tone;
+        zb[i] = d; who[i] = m; if (r[1][2] > back) back = r[1][2]; hz[i] = p[2]; sh[i] = q.fix != null ? q.fix : (r[1][0] * LN[0] + r[1][1] * LN[1] - r[1][2] * LN[2]) * T.gain + T.bias + q.tone;
         tn[i] = q.thin ? 1 : 0;
       }
     }
@@ -75,12 +75,12 @@
     for (const i of new Set(cut)) col[i][1] = Math.max(0, col[i][1] - 1);
     const ramp = new Map(); for (const m of Object.keys(M.mats)) for (const c of M.mats[m]) if (!ramp.has(c)) ramp.set(c, m);
     const out = col.map(c => c ? M.mats[c[0]][c[1]] : null), eyeAt = [];
-    for (const e of eyes || []) { const v = toView(e.p, B), n = toView(e.n, B); if (n[2] > 0.12) continue; const x = Math.floor(cx + v[0] * S), y = Math.floor(cy - v[1] * S), i = y * W + x; if (x < 0 || y < 0 || x >= W || y >= H || !out[i] || v[2] - 0.035 > dep[i]) continue; out[i] = e.c; keep[i] = 1; eyeAt.push([x, y]); }
+    for (const e of eyes || []) { const v = toView(e.p, B), n = toView(e.n, B); if (n[2] > 0.12) continue; const x = Math.floor(cx + v[0] * S), y = Math.floor(cy - v[1] * S), i = y * W + x; if (x < 0 || y < 0 || x >= W || y >= H || !out[i] || v[2] - 0.035 > dep[i] || eyeAt.some(q => Math.abs(q[0] - x) < 2 && Math.abs(q[1] - y) < 2)) continue; out[i] = e.c; keep[i] = 1; eyeAt.push([x, y]); }
     clean(out, keep, W, H, (c) => ramp.get(c));
     const px = new Uint8ClampedArray(W * H * 4);
     for (let i = 0; i < W * H; i++) { if (!out[i]) continue; let c = rgb(out[i]), a = 255; if (o.waterZ != null && zz[i] < o.waterZ - 0.004) { const m0 = Math.min(0.72, 0.30 + (o.waterZ - zz[i]) * 0.9), m = 0.30 + Math.round((m0 - 0.30) / T.waterStep) * T.waterStep; c = c.map((v, k) => v * (1 - m) + T.water[k] * m); a = 160; } px[i * 4] = Math.round(c[0]); px[i * 4 + 1] = Math.round(c[1]); px[i * 4 + 2] = Math.round(c[2]); px[i * 4 + 3] = a; }
     if (o.waterZ != null) clearLonely(px, keep, W, H);
-    px.eyes = eyeAt; return px;
+    px.eyes = eyeAt; px.back = back; return px;
   }
 
   const N8 = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
@@ -94,7 +94,7 @@
       const done = new Uint8Array(W * H);
       for (let i = 0; i < W * H; i++) { const c = out[i]; if (!c || keep[i] || done[i]) continue; const p = [i]; done[i] = 1; for (let k = 0; k < p.length && p.length < 4; k++) for (const [dx, dy] of N8) { const x = p[k] % W + dx, y = (p[k] / W | 0) + dy, j = y * W + x; if (at(x, y) === c && !keep[j] && !p.includes(j)) { p.push(j); done[j] = 1; } }
         const min = 2; if (p.length >= min) continue; const wall = []; for (const q of p) for (const [dx, dy] of N8) { const x = q % W + dx, y = (q / W | 0) + dy, v = at(x, y); if (v && !keep[y * W + x] && v !== c) { wall.push(v); if (!dx || !dy) wall.push(v); } }
-        if (!wall.length) continue; const kin = wall.filter(v => fam(v) === fam(c)), b = most(kin.length ? kin : wall); for (const q of p) out[q] = b; changed++; }
+        if (!wall.length) { if (p.length === 1) { out[p[0]] = null; changed++; } continue; } const kin = wall.filter(v => fam(v) === fam(c)), b = most(kin.length ? kin : wall); for (const q of p) out[q] = b; changed++; }
       for (let y = 0; y + 1 < H; y++) for (let x = 0; x + 1 < W; x++) { const a = at(x, y), b = at(x + 1, y), c = at(x, y + 1), d = at(x + 1, y + 1); if (!a || a !== d || !b || b !== c || a === b) continue; const f = keep[y * W + x] || keep[(y + 1) * W + x + 1] ? [y * W + x + 1, a] : [(y + 1) * W + x + 1, b]; out[f[0]] = f[1]; changed++; }
       if (!changed) break; }
   }

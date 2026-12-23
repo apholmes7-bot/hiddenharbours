@@ -1,0 +1,130 @@
+{
+ "id": "den.stp_north_wood_hare",
+ "idIsProposal": true,
+ "region": "st_peters",
+ "species": "wildlife.snowshoe_hare",
+ "home": "The west edge of the north wood",
+ "den": {
+  "node": "form",
+  "heading": 6
+ },
+ "slots": ["a", "b"],
+ "nodes": {
+  "form": [113.5, 34],
+  "g": [109, 34.5],
+  "a1": [104.5, 35],
+  "a2": [106.2, 37.2],
+  "b1": [104.5, 28.5],
+  "b2": [106.5, 26.5],
+  "r1": [101.5, 39.5],
+  "r2": [108.5, 30.5],
+  "r3": [106, 43.5],
+  "bush": [112.5, 44.8],
+  "bush2": [112.8, 28],
+  "birch": [106.2, 13.2]
+ },
+ "legs": [
+  ["form", "g"],
+  ["g", "a1"],
+  ["g", "a2"],
+  ["a1", "a2"],
+  ["g", "r2"],
+  ["r2", "b1"],
+  ["r2", "b2"],
+  ["b1", "b2"],
+  ["a1", "r1"],
+  ["a2", "r3"],
+  ["r3", "bush"],
+  ["b2", "bush2"],
+  ["b2", "birch"],
+  ["r2", "bush2"],
+  ["r2", "form"]
+ ],
+ "swim": [],
+ "roam": [
+  {
+   "node": "r1",
+   "kind": "clover"
+  },
+  {
+   "node": "r2",
+   "kind": "grass"
+  },
+  {
+   "node": "r3",
+   "kind": "hazel shoots",
+   "season": [0, 3]
+  },
+  {
+   "node": "a1",
+   "kind": "grass"
+  }
+ ],
+ "bask": [],
+ "cover": [
+  "form",
+  "bush",
+  "bush2",
+  "birch"
+ ],
+ "lookouts": [
+  {
+   "id": "upper_edge",
+   "nodes": ["a1", "a2"],
+   "standing": [
+    {
+     "x": 121.6,
+     "y": 38.97,
+     "from": [119.33, 61.17]
+    },
+    {
+     "x": 89.1,
+     "y": 33.23,
+     "from": [89.3, 33.05]
+    },
+    {
+     "x": 94.74,
+     "y": 48.74,
+     "from": [92.63, 51.38]
+    }
+   ],
+   "near": [
+    {
+     "x": 97.32,
+     "y": 45.68,
+     "from": [91.5, 50]
+    }
+   ]
+  },
+  {
+   "id": "lower_edge",
+   "nodes": ["b1", "b2"],
+   "standing": [
+    {
+     "x": 117.07,
+     "y": 41.29,
+     "from": [117.67, 60.83]
+    },
+    {
+     "x": 94.89,
+     "y": 14.86,
+     "from": [80.2, 17.05]
+    },
+    {
+     "x": 88.59,
+     "y": 33.66,
+     "from": [89.3, 33.05]
+    }
+   ],
+   "near": [
+    {
+     "x": 95.92,
+     "y": 35.53,
+     "from": [83.55, 39.85]
+    }
+   ]
+  }
+ ],
+ "waterEntries": [],
+ "note": "The form is a hollow under the first maples; it is not drawn."
+}

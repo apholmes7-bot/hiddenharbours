@@ -1,0 +1,27 @@
+{
+ "schema": "hidden-harbours/land-animal-props@1",
+ "pixelsPerUnit": 32,
+ "note": "The pivot is the ground point the piece stands on. No shadow is drawn.",
+ "pieces": {
+  "foxDen": {
+   "file": "foxDen.png",
+   "w": 57,
+   "h": 39,
+   "pivotTopLeft": {
+    "x": 27,
+    "y": 17
+   },
+   "rgbaSha256": "00e1b9224a713d91eab316f7fcbeb524c44121bbd2f0ecebe34b3308da3bb342"
+  },
+  "foxDen_snow": {
+   "file": "foxDen_snow.png",
+   "w": 57,
+   "h": 39,
+   "pivotTopLeft": {
+    "x": 27,
+    "y": 17
+   },
+   "rgbaSha256": "22534d76d0742d888c02f4f9d29620b4c05b656ab76d101235ce9aa902f0f7c2"
+  }
+ }
+}

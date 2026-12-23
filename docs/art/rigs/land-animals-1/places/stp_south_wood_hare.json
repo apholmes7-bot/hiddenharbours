@@ -1,0 +1,128 @@
+{
+ "id": "den.stp_south_wood_hare",
+ "idIsProposal": true,
+ "region": "st_peters",
+ "species": "wildlife.snowshoe_hare",
+ "home": "The west edge of the south wood",
+ "den": {
+  "node": "form",
+  "heading": 6
+ },
+ "slots": ["a", "b"],
+ "nodes": {
+  "form": [37, -32],
+  "g": [32.5, -32.5],
+  "a1": [28, -34.5],
+  "a2": [30, -36.5],
+  "b1": [27, -27],
+  "b2": [29.5, -25.5],
+  "r1": [24.5, -31.5],
+  "r2": [33, -28],
+  "r3": [30, -41.5],
+  "bush": [37.2, -46.5],
+  "bush2": [38, -25],
+  "pine": [28.4, -19.5]
+ },
+ "legs": [
+  ["form", "g"],
+  ["g", "a1"],
+  ["g", "a2"],
+  ["a1", "a2"],
+  ["g", "r2"],
+  ["r2", "b1"],
+  ["r2", "b2"],
+  ["b1", "b2"],
+  ["a1", "r1"],
+  ["a2", "r3"],
+  ["r3", "bush"],
+  ["r2", "bush2"],
+  ["b2", "pine"],
+  ["r2", "form"]
+ ],
+ "swim": [],
+ "roam": [
+  {
+   "node": "r1",
+   "kind": "clover"
+  },
+  {
+   "node": "r2",
+   "kind": "grass"
+  },
+  {
+   "node": "r3",
+   "kind": "hazel shoots",
+   "season": [0, 3]
+  },
+  {
+   "node": "b1",
+   "kind": "grass"
+  }
+ ],
+ "bask": [],
+ "cover": [
+  "form",
+  "bush",
+  "bush2",
+  "pine"
+ ],
+ "lookouts": [
+  {
+   "id": "lower_edge",
+   "nodes": ["a1", "a2"],
+   "standing": [
+    {
+     "x": 40.57,
+     "y": -49.29,
+     "from": [41.4, -53.56]
+    },
+    {
+     "x": 12.75,
+     "y": -38.37,
+     "from": [9.43, -39.43]
+    },
+    {
+     "x": 18.39,
+     "y": -22.86,
+     "from": [6.75, -25]
+    }
+   ],
+   "near": [
+    {
+     "x": 31.17,
+     "y": -47.81,
+     "from": [33.25, -54.55]
+    }
+   ]
+  },
+  {
+   "id": "upper_edge",
+   "nodes": ["b1", "b2"],
+   "standing": [
+    {
+     "x": 37.25,
+     "y": -41.84,
+     "from": [36.6, -54.04]
+    },
+    {
+     "x": 12,
+     "y": -29.12,
+     "from": [7.69, -30.25]
+    },
+    {
+     "x": 20,
+     "y": -11.96,
+     "from": [5, -14.5]
+    }
+   ],
+   "near": [
+    {
+     "x": 15.94,
+     "y": -28.42,
+     "from": [7.69, -30.25]
+    }
+   ]
+  }
+ ],
+ "waterEntries": []
+}
