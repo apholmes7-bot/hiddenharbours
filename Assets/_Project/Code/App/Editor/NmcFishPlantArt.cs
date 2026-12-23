@@ -31,7 +31,7 @@ namespace HiddenHarbours.App.Editor
     /// <item><b>Lamps</b>: a shadow-casting <see cref="SceneLight"/> at each working lamp the kit anchors (the
     /// three door lamps, the three dock lamps and the gable floodlight), each mounted on its wall
     /// (<see cref="LampMounts"/>), plus one on each yard light's head.</item>
-    /// <item><b>The front</b> (<see cref="StoreFrontDef"/>, the StoreFront route): the lit-window night picture,
+    /// <item><b>The front</b> (<see cref="StoreFrontDef"/>, the StoreFront route): the shift lighting,
     /// and the five gooseneck lamps over the south and gable boards, all hidden while the player is inside.</item>
     /// </list>
     ///
@@ -575,14 +575,15 @@ namespace HiddenHarbours.App.Editor
         /// would swallow lettering. Half keeps the face under white with the lamp still reading as on.</summary>
         public const float SignGlowShare = 0.5f;
 
-        /// <summary>The plant's front: the lit-window night picture on the exterior's own rect, and a glow at each
+        /// <summary>The plant's front: the shift lighting on the exterior's own rect, and a glow at each
         /// gooseneck lamp's drawn head. All of it is on the wall, so it hides while the player is inside.</summary>
-        public static List<StoreFrontPiece> FrontPieces(Sidecar side, IEnumerable<KitLamp> lamps)
+        public static List<StoreFrontPiece> FrontPieces(Sidecar side, IEnumerable<KitLamp> lamps, int glassOrder)
         {
             var pieces = new List<StoreFrontPiece>
             {
-                new StoreFrontPiece { Id = "front.night", Offset = Vector2.zero, HideWhileInside = true, NightSprite = LoadSprite(side.NightSprite),
-                    NightOnlyWhileOpen = true, NightOpacity = 100f / 255f },
+                // The opening shift starts at sunrise. A night-only overlay would never turn on.
+                new StoreFrontPiece { Id = "front.glass", HideWhileInside = true, Sprite = LoadSprite(side.NightSprite),
+                    OnlyWhileOpen = true, SortingOrder = glassOrder, Opacity = 100f / 255f },
                 new StoreFrontPiece { Id = "front.porch", HideWhileInside = true, NightSprite = LoadSprite(side.Sign),
                     Glows = true, GlowOffset = side.Drawn("sign"), GlowColor = side.SignColour,
                     GlowRangeMetres = side.SignRange, GlowIntensity = side.SignStrength },
@@ -612,7 +613,7 @@ namespace HiddenHarbours.App.Editor
             def.ShopId = "";
             def.Material = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(NmcBuildingArt.VillagePropsMaterialGuid));
             def.BuildingName = NmcBuildingShells.FishPlant.Name;
-            def.Pieces = FrontPieces(side, lamps);
+            def.Pieces = FrontPieces(side, lamps, def.NightSortingOrder);
             if (make)
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(FrontPath));

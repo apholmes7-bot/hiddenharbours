@@ -19,8 +19,8 @@ The plant uses 24 of 28 kit sheets. The time clock has no support at the low cut
 the stalls conflict with the fitted washroom, and the kerb and bollard have no
 assigned locations. Their definitions are available. The original ice box, skip and
 wheel stops remain. The intake, gate and court lights use kit anchors.
-The working day is 05:30 to 18:00. The roof lights and wall glass share one night
-sheet at 100/255 opacity. The sign and outside lamps can light after closing.
+The working day is 05:30 to 18:00. The roof lights and wall glass share one sheet
+at 100/255 opacity during that shift, including daylight. The sign and outside lamps can light after closing.
 
 The board reads THE PARISH HALL from `lot.nmc_parish_hall`. Eight existing gym
 sprites sit over the fitted layout. Both buildings use the wholesalers' shell

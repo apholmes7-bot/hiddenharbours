@@ -25,6 +25,7 @@ MonoBehaviour:
   Pieces:
   - Id: front.glass
     Sprite: {fileID: 0}
+    Opacity: 1
     Offset: {x: 0, y: 0}
     SortingOrder: 0
     OnlyWhileOpen: 0
@@ -35,7 +36,6 @@ MonoBehaviour:
     GlowRangeMetres: 1.25
     GlowIntensity: 1
     NightSprite: {fileID: -3417322327667956479, guid: c0db2ccde080b13f669ba4df91f34bed, type: 3}
-    NightOpacity: 1
     GlowsOnlyWhileOpen: 0
     NightOnlyWhileOpen: 0
     NightUntilHour: 0
@@ -45,6 +45,7 @@ MonoBehaviour:
     CarriedOffset: {x: 0, y: 0, z: 0}
   - Id: front.hall_door
     Sprite: {fileID: 0}
+    Opacity: 1
     Offset: {x: -6.11875, y: 2.6593747}
     SortingOrder: 0
     OnlyWhileOpen: 0
@@ -55,7 +56,6 @@ MonoBehaviour:
     GlowRangeMetres: 1.25
     GlowIntensity: 1
     NightSprite: {fileID: 0}
-    NightOpacity: 1
     GlowsOnlyWhileOpen: 0
     NightOnlyWhileOpen: 0
     NightUntilHour: 0

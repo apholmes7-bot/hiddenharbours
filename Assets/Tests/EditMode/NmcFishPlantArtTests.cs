@@ -252,19 +252,20 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(front.Pieces.All(p => p.HideWhileInside), Is.True, "a wall piece shows while the player is inside");
 
             Sprite exterior = Prefab.transform.Find("Shell").GetComponent<SpriteRenderer>().sprite;
-            StoreFrontPiece night = front.Pieces.Single(p => p.NightOnlyWhileOpen);
+            StoreFrontPiece glass = front.Pieces.Single(p => p.OnlyWhileOpen);
+            Assert.That(glass.SortingOrder, Is.EqualTo(front.NightSortingOrder));
             Assert.That(front.IsOpenAt(5.5f), Is.True);
             Assert.That(front.IsOpenAt(18f), Is.False);
-            Assert.That(night.NightOpacity, Is.EqualTo(100f / 255f).Within(Tolerance));
+            Assert.That(glass.Opacity, Is.EqualTo(100f / 255f).Within(Tolerance));
             var porch = front.Pieces.Single(p => p.Id == "front.porch");
             Assert.That(porch.NightSprite.name, Is.EqualTo(side.Sign));
             Assert.That(porch.NightOnlyWhileOpen, Is.False);
             Assert.That(porch.GlowOffset, Is.EqualTo(side.Drawn("sign")));
             Assert.That(porch.NightSprite.pivot, Is.EqualTo(exterior.pivot));
-            Assert.That(night.Offset, Is.EqualTo(Vector2.zero));
-            Assert.That(night.NightSprite.name, Is.EqualTo(side.NightSprite));
-            Assert.That(night.NightSprite.rect.size, Is.EqualTo(exterior.rect.size), "the night picture is not the exterior's rect");
-            Assert.That(night.NightSprite.pivot, Is.EqualTo(exterior.pivot), "the night picture is not on the exterior's pivot");
+            Assert.That(glass.Offset, Is.EqualTo(Vector2.zero));
+            Assert.That(glass.Sprite.name, Is.EqualTo(side.NightSprite));
+            Assert.That(glass.Sprite.rect.size, Is.EqualTo(exterior.rect.size), "the night picture is not the exterior's rect");
+            Assert.That(glass.Sprite.pivot, Is.EqualTo(exterior.pivot), "the night picture is not on the exterior's pivot");
 
             var signs = NmcFishPlantArt.ReadKitLamps().Where(l => l.Role == NmcFishPlantArt.LampRole.Sign).ToList();
             Assert.That(signs.Count, Is.EqualTo(5), "three over the south board, two over the gable board");

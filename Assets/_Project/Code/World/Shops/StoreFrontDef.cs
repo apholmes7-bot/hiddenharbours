@@ -13,6 +13,7 @@ namespace HiddenHarbours.World
 
         /// <summary>The picture, pivoted at its bottom centre (where it stands on the ground).</summary>
         public Sprite Sprite;
+        [Range(0f, 1f)] public float Opacity = 1f;
 
         /// <summary>Where it stands, in world metres from the building's ground point (its transform).</summary>
         public Vector2 Offset;
@@ -48,7 +49,6 @@ namespace HiddenHarbours.World
         /// drawn over it above the night's darkness the way a lit window pane is, from sunset to sunrise (the
         /// shared sky's hours, <c>WatchFaceState.NightAt</c>). Same size and pivot as <see cref="Sprite"/>.</summary>
         public Sprite NightSprite;
-        [Range(0f, 1f)] public float NightOpacity = 1f;
 
         /// <summary>A lamp that is put out while the place is closed (the tavern's door lamp after midnight).
         /// Off for every piece authored before it, whose lamps burn all night as they always did.</summary>

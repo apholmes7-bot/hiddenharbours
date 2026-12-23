@@ -88,6 +88,7 @@ namespace HiddenHarbours.World
                 go.transform.localPosition = piece.Offset;
                 var sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = piece.Sprite;
+                sr.color = new Color(1f, 1f, 1f, piece.Opacity);
                 sr.sortingOrder = piece.SortingOrder;
                 if (def.Material != null) sr.sharedMaterial = def.Material;
                 if (piece.OnlyWhileOpen) _displays.Add(go);
@@ -115,7 +116,6 @@ namespace HiddenHarbours.World
                     lit.transform.SetParent(go.transform, false);
                     var litRenderer = lit.AddComponent<SpriteRenderer>();
                     litRenderer.sprite = piece.NightSprite;
-                    litRenderer.color = new Color(1f, 1f, 1f, piece.NightOpacity);
                     litRenderer.sortingOrder = def.NightSortingOrder;
                     lit.SetActive(false);
                     _nightPictures.Add(lit);

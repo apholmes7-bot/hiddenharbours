@@ -23,21 +23,21 @@ MonoBehaviour:
   Material: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   Keeper: {fileID: 0}
   Pieces:
-  - Id: front.night
-    Sprite: {fileID: 0}
+  - Id: front.glass
+    Sprite: {fileID: 8453488674828127182, guid: b41a263779c0eb5540e93fccf66242bd, type: 3}
+    Opacity: 0.39215687
     Offset: {x: 0, y: 0}
-    SortingOrder: 0
-    OnlyWhileOpen: 0
+    SortingOrder: 32765
+    OnlyWhileOpen: 1
     HideWhileInside: 1
     Glows: 0
     GlowOffset: {x: 0, y: 0}
     GlowColor: {r: 1, g: 0.84, b: 0.58, a: 1}
     GlowRangeMetres: 1.25
     GlowIntensity: 1
-    NightSprite: {fileID: 8453488674828127182, guid: b41a263779c0eb5540e93fccf66242bd, type: 3}
-    NightOpacity: 0.39215687
+    NightSprite: {fileID: 0}
     GlowsOnlyWhileOpen: 0
-    NightOnlyWhileOpen: 1
+    NightOnlyWhileOpen: 0
     NightUntilHour: 0
     NightSpriteWhileOpen: {fileID: 0}
     OnlyWhileClosed: 0
@@ -45,6 +45,7 @@ MonoBehaviour:
     CarriedOffset: {x: 0, y: 0, z: 0}
   - Id: front.porch
     Sprite: {fileID: 0}
+    Opacity: 1
     Offset: {x: 0, y: 0}
     SortingOrder: 0
     OnlyWhileOpen: 0
@@ -55,7 +56,6 @@ MonoBehaviour:
     GlowRangeMetres: 2
     GlowIntensity: 0.45
     NightSprite: {fileID: 6947460576859945129, guid: 2fc1587c17db6cf73fcc9ea845ceee43, type: 3}
-    NightOpacity: 1
     GlowsOnlyWhileOpen: 0
     NightOnlyWhileOpen: 0
     NightUntilHour: 0
@@ -65,6 +65,7 @@ MonoBehaviour:
     CarriedOffset: {x: 0, y: 0, z: 0}
   - Id: front.sign_1
     Sprite: {fileID: 0}
+    Opacity: 1
     Offset: {x: 17.099998, y: -6.21875}
     SortingOrder: 0
     OnlyWhileOpen: 0
@@ -75,7 +76,6 @@ MonoBehaviour:
     GlowRangeMetres: 1.25
     GlowIntensity: 0.5
     NightSprite: {fileID: 0}
-    NightOpacity: 1
     GlowsOnlyWhileOpen: 0
     NightOnlyWhileOpen: 0
     NightUntilHour: 0
@@ -85,6 +85,7 @@ MonoBehaviour:
     CarriedOffset: {x: 0, y: 0, z: 0}
   - Id: front.sign_2
     Sprite: {fileID: 0}
+    Opacity: 1
     Offset: {x: 19.900002, y: -6.21875}
     SortingOrder: 0
     OnlyWhileOpen: 0
@@ -95,7 +96,6 @@ MonoBehaviour:
     GlowRangeMetres: 1.25
     GlowIntensity: 0.5
     NightSprite: {fileID: 0}
-    NightOpacity: 1
     GlowsOnlyWhileOpen: 0
     NightOnlyWhileOpen: 0
     NightUntilHour: 0
@@ -105,6 +105,7 @@ MonoBehaviour:
     CarriedOffset: {x: 0, y: 0, z: 0}
   - Id: front.sign_3
     Sprite: {fileID: 0}
+    Opacity: 1
     Offset: {x: 22.7, y: -6.21875}
     SortingOrder: 0
     OnlyWhileOpen: 0
@@ -115,7 +116,6 @@ MonoBehaviour:
     GlowRangeMetres: 1.25
     GlowIntensity: 0.5
     NightSprite: {fileID: 0}
-    NightOpacity: 1
     GlowsOnlyWhileOpen: 0
     NightOnlyWhileOpen: 0
     NightUntilHour: 0
@@ -125,6 +125,7 @@ MonoBehaviour:
     CarriedOffset: {x: 0, y: 0, z: 0}
   - Id: front.gable_sign_1
     Sprite: {fileID: 0}
+    Opacity: 1
     Offset: {x: 24.409374, y: 8.79375}
     SortingOrder: 0
     OnlyWhileOpen: 0
@@ -135,7 +136,6 @@ MonoBehaviour:
     GlowRangeMetres: 1.25
     GlowIntensity: 0.5
     NightSprite: {fileID: 0}
-    NightOpacity: 1
     GlowsOnlyWhileOpen: 0
     NightOnlyWhileOpen: 0
     NightUntilHour: 0
@@ -145,6 +145,7 @@ MonoBehaviour:
     CarriedOffset: {x: 0, y: 0, z: 0}
   - Id: front.gable_sign_2
     Sprite: {fileID: 0}
+    Opacity: 1
     Offset: {x: 24.409374, y: 6.09375}
     SortingOrder: 0
     OnlyWhileOpen: 0
@@ -155,7 +156,6 @@ MonoBehaviour:
     GlowRangeMetres: 1.25
     GlowIntensity: 0.5
     NightSprite: {fileID: 0}
-    NightOpacity: 1
     GlowsOnlyWhileOpen: 0
     NightOnlyWhileOpen: 0
     NightUntilHour: 0

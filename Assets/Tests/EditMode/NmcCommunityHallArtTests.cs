@@ -22,7 +22,7 @@ namespace HiddenHarbours.Tests.EditMode
                 plant ? NmcFishPlantArt.FrontPath : NmcCommunityHallArt.FrontPath);
             string kit = plant ? "/NineMileCreek/FishPlant/" : "/NineMileCreek/Gym/";
             var textures = root.GetComponentsInChildren<SpriteRenderer>(true).Select(r => r.sprite)
-                .Concat(front.Pieces.Select(piece => piece.NightSprite))
+                .Concat(front.Pieces.SelectMany(piece => new[] { piece.Sprite, piece.NightSprite }))
                 .Where(sprite => sprite).Select(sprite => sprite.texture).Distinct()
                 .Where(t => t.name.StartsWith(b.Name + "_", System.StringComparison.Ordinal)
                             || AssetDatabase.GetAssetPath(t).Contains(kit)).ToList();
