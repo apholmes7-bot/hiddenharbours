@@ -12,6 +12,13 @@ collisions, sorting, routes, the frame rate and the real light are all still to 
 >   houses, what was built on to the old ones, and square and yard furniture. Loader `stPetersVillage1.js`, driver `bake.cjs`,
 >   checks `checks/check.cjs`. Intake: `docs/art/st-peters-village-1-intake.md`.
 
+## Decided by the owner, 2026-12-23
+
+- **Nine homes.** The teacher's cape and the nurse's ell go in; `docs/vision-and-pillars.md` says so.
+- **One facing.** Bake and import each building only at the facing the plan gives it: about 22 MB in all.
+- **The hearth keeps 6 m** of clear ground, not 8 m, and stands where the plan puts it.
+- **The hall starts tired**, and the village mends it from Rose's list.
+
 ## What differs from the brief
 
 1. **A third building never moved: the post office.** It stands at (15, 43); its path runs to its empty lot at (18.2, 33).
@@ -75,8 +82,8 @@ Read, not run. In `StPetersVillagePlanTests`:
   old tavern street, whose houses already stand closer.
 - **G02 to G04** need the new yard outlines.
 
-Tests that name today's positions, facings or number of homes will need the new ones. **The canon counts seven homes**; the two new
-houses make nine, so `docs/vision-and-pillars.md` must change first.
+Tests that name today's positions, facings or number of homes will need the new ones. The canon counts **nine homes**
+since 2026-12-23; the village plan and its tests still say seven, and change when the two houses are stood.
 
 ## Importing the sheets
 
