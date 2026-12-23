@@ -2,6 +2,7 @@ using System.Collections;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
+using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
 using HiddenHarbours.Tests.Support;
 using UnityEngine.SceneManagement;
@@ -46,6 +47,53 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(SceneSettle.ReadDoneProgress, Is.EqualTo(0.9f));
             Assert.That(SceneSettle.PendingOperationTimeoutSeconds, Is.GreaterThan(0d));
             Assert.That(SceneSettle.PendingOperationTimeoutSeconds, Is.LessThan(TestHangWatch.DefaultLimitSeconds));
+        }
+
+        [UnityTest]
+        public IEnumerator WakeRescan_DefersStaleSpriteCleanupUntilSceneOperationCompletes()
+        {
+            yield return SceneSettle.WaitForPendingSceneOperations("the wake premise");
+            // An empty unload exercises the same tracker without ever racing a native file read.
+            // Pause automatic rescans so only the two explicit scans after the boat dies can retire it.
+            float scale = Time.timeScale;
+            var emitter = Object.FindAnyObjectByType<BoatWakeEmitter>();
+            GameObject host = null;
+            var boat = new GameObject("SettleWake");
+            Transform wake = null;
+            try
+            {
+                Time.timeScale = 0f;
+                boat.AddComponent<BoatController>();
+                if (emitter == null)
+                {
+                    host = new GameObject("SettleEmitter");
+                    emitter = host.AddComponent<BoatWakeEmitter>();
+                }
+                emitter.SendMessage("Rescan");
+                wake = emitter.transform.Find("Wake[SettleWake]");
+                Assert.That(wake, Is.Not.Null);
+                Assert.That(wake.GetComponentInChildren<SpriteRenderer>(true), Is.Not.Null);
+                SceneSettle.DestroyNow(boat);
+
+                var unload = SceneManager.UnloadSceneAsync(SceneManager.CreateScene("SettleWakeEmpty"));
+                SceneLoadHold.Track(unload);
+                Assert.That(SceneLoadHold.InFlight, Is.Positive);
+                emitter.SendMessage("Rescan");
+                yield return SceneSettle.Await(unload, "empty wake scene unload");
+                yield return SceneSettle.Frames();
+                Assert.That(wake != null, Is.True, "the busy scan must not even queue a delayed destroy");
+
+                emitter.SendMessage("Rescan");
+                yield return SceneSettle.Frames();
+                Assert.That(wake == null, Is.True, "the next idle scan must release the stale pool");
+            }
+            finally
+            {
+                Time.timeScale = scale;
+                SceneSettle.DestroyNow(boat);
+                if (wake != null) SceneSettle.DestroyNow(wake.gameObject);
+                SceneSettle.DestroyNow(host);
+            }
         }
 
         [UnityTest]
