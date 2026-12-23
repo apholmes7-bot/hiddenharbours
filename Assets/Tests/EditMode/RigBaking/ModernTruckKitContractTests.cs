@@ -10,8 +10,8 @@ using NUnit.Framework;
 
 namespace HiddenHarbours.Tests.RigBaking
 {
-    [TestFixture("350", "9457a399d041e2b2590fb702305fdccf658ee7f1291bfe48664ee48ca361a8fb", 48)]
-    [TestFixture("2500", "7b483a56d32329f4841f7f5678cadb18ff2dcdbbbf8c4ed68727c912f025df3b", 50)]
+    [TestFixture("350", "330490c082ce1a0b9b0c5756cd3fbafabea5e60d4c4c49f98d99cf270f397359", 48)]
+    [TestFixture("2500", "f8c99a43df682b50ba7e33318b5d093a728725b936cc37da8a2659eaf2e98d28", 50)]
     public class ModernTruckKitContractTests
     {
         readonly string number, pin;

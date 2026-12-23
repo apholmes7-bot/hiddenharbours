@@ -8,7 +8,7 @@
   "variant": "crew_short",
   "kind": "road_vehicle",
   "label": "Island work pickup",
-  "derivedFromRigSha256": "8f57344de46731d2b63aa618da269ff4c7940517acf50709651819e25f1c2fb8",
+  "derivedFromRigSha256": "6e1cf84f55d88f76e6f169348f3a665be657556280c3e249224a42ff39678b55",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -229,7 +229,7 @@
       "parent": "body",
       "faces": [
         1206,
-        1339
+        1278
       ],
       "axis": "x",
       "pivot": [
@@ -249,8 +249,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1340,
-        1473
+        1279,
+        1351
       ],
       "axis": "x",
       "pivot": [
@@ -270,8 +270,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1474,
-        1607
+        1352,
+        1424
       ],
       "axis": "x",
       "pivot": [
@@ -291,8 +291,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        1608,
-        1741
+        1425,
+        1497
       ],
       "axis": "x",
       "pivot": [
