@@ -12,22 +12,22 @@
  "ids": [
   "structure.rpt_ice_house"
  ],
- "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece is turned -27.9 degrees counterclockwise off the grid.",
  "sprite": {
   "file": "RptHarbour_iceHouse.png",
-  "w": 246,
-  "h": 351,
+  "w": 330,
+  "h": 357,
   "pivotPx": [
-   123,
-   266
+   165,
+   257
   ],
   "pivotUnity": [
    0.5,
-   0.242165
+   0.280112
   ],
   "ppu": 32,
   "dir": 4,
-  "turnDeg": 0,
+  "turnDeg": -27.9,
   "night": "RptHarbour_iceHouse_night.png"
  },
  "sizeM": {
@@ -37,12 +37,12 @@
  },
  "bounds": {
   "e": [
-   -3.8,
-   3.8
+   -5.136,
+   5.136
   ],
   "n": [
-   -4.12,
-   3.8
+   -5.136,
+   5.136
   ],
   "z": [
    0,
@@ -68,63 +68,67 @@
    "blocks": "walk",
    "pts": [
     [
-     -3.5,
-     -3.5
+     -4.731,
+     -1.455
     ],
     [
-     3.5,
-     -3.5
+     1.455,
+     -4.731
     ],
     [
-     3.5,
-     3.5
+     4.731,
+     1.455
     ],
     [
-     -3.5,
-     3.5
+     -1.455,
+     4.731
     ]
    ]
   }
  ],
  "sort": {
-  "southEdgeM": -3.5,
-  "pivotYOffsetUnits": -2.25,
+  "southEdgeM": -4.731,
+  "pivotYOffsetUnits": -3.041,
   "southBoundary": [
    [
-    -3.5,
-    -3.5
+    -4.731,
+    -1.455
    ],
    [
-    3.5,
-    -3.5
+    1.455,
+    -4.731
+   ],
+   [
+    4.731,
+    1.455
    ]
   ],
-  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at its southmost corner: along its sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
  },
  "anchors": {
   "chute": {
    "at": [
-    3.5,
-    0,
+    3.093,
+    -1.638,
     4.5
    ],
    "px": [
-    235,
-    155.69
+    263.976,
+    180.382
    ]
   }
  },
  "stations": [],
  "door": {
   "at": [
-   -1.4,
-   -3.5,
+   -2.875,
+   -2.438,
    0.05
   ],
-  "facing": "S (the front the camera sees)",
+  "facing": "S of the piece",
   "px": [
-   78.2,
-   336.767
+   73,
+   305.922
   ]
  },
  "era": "rustic",
@@ -142,13 +146,13 @@
   "lights": [
    {
     "at": [
-     -1.6,
-     -3.92,
+     -3.248,
+     -2.716,
      4.932
     ],
     "px": [
-     71.8,
-     225.742
+     61.054,
+     191.97
     ],
     "kind": "incandescent",
     "colour": "#ffd9a0",

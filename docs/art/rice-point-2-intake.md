@@ -25,8 +25,9 @@ each the ground point is the same place on the building, only its pixel moved. A
 
 | picture | was (px at pivot) | is | pivot px |
 |---|---|---|---|
-| RptHarbour_gearStore | 210 x 231 at 105, 171 | 210 x 234 | 105, 173 |
-| RptHarbour_iceHouse | 246 x 352 at 123, 264 | 246 x 351 | 123, 266 |
+| RptHarbour_gearStore | 210 x 231 at 105, 171 | 268 x 244 (turned) | 134, 167 |
+| RptHarbour_iceHouse | 246 x 352 at 123, 264 | 330 x 357 (turned) | 165, 257 |
+| RptHarbour_iceChute | 219 x 61 at 2, 10 | 203 x 126 (turned) | 7, 10 |
 | RptHarbour_netLoft | 278 x 508 at 139, 361 | 278 x 509 | 139, 362 |
 | RptHarbour_weighShed | 137 x 187 at 67, 139 | 137 x 205 | 67, 139 |
 | RptLanding_timeClockShed | 72 x 97 at 36, 73 | 72 x 110 | 36, 86 |
@@ -36,7 +37,18 @@ each the ground point is the same place on the building, only its pixel moved. A
 | RptRoad_wharfHouse | 246 x 389 at 123, 287 | 246 x 390 | 123, 288 |
 | RptRoad_wharfHouse_bunkhouse | 246 x 389 at 123, 287 | 246 x 390 | 123, 288 |
 
-Footprints, doors, facings, colliders and rows did not change (`checks/check-look.cjs`, "place").
+Footprints, doors, facings, colliders and rows did not change (`checks/check-look.cjs`, "place"), but for the two buildings below, the fuel pump and one net pile.
+
+**The gear store and the ice house are turned with the wharf** (the director's change of 12-23, to leave a vehicle room). Both keep their ground point and size and turn 27.9 degrees
+clockwise; the front, door and sign now look southwest and the east wall is seen as well. Rows carry `rpt.rotDeg` = -27.9; the pictures are already turned, so place them unturned.
+Between the ice house and the face there are now 3 m of deck all along (2.4 m to the bollards), where its corner left 1.8 m; between the two buildings 8.2 m, where it was 5.9 m
+(5.3 m past the bench). The game must take from the sidecars:
+
+- *Colliders*: turned rectangles, no longer square boxes. The doors and lamps moved with the walls (section 4 for the lamps).
+- *Sorting*: **one sort line does not work for a turned building.** Someone standing by the west part of the front would be drawn behind the wall. Each sidecar's `sort.southBoundary`
+  gives the true foot line, west to east; cut the picture into upright strips (8 px does it, as `scenes.cjs` draws it) and sort each by that line.
+- *The chute* (`prop.rpt_ice_chute`) hangs from the turned wall: its row moved to (29, -6.5) on the wharf's grid and it runs straight out over the berth.
+- *Moved out of the way*: four second-pass groups (trawl doors, tubs, hose, salt) and one first-pass net pile, `prop.rpt_head_net_pile`, 0.8 m.
 
 ## 3. New pictures
 
@@ -157,9 +169,9 @@ Every building's lamp is warm (incandescent, `#ffd9a0`) and stands where it stoo
 
 | building | lamps | kind | night picture |
 |---|---|---|---|
-| RptHarbour_gearStore | (-0.729, -2.92, 3.018), (0.729, -2.92, 3.018) | incandescent, #ffd9a0 | yes |
+| RptHarbour_gearStore | (-2.086, -2.2, 3.018), (-0.647, -2.962, 3.018) | incandescent, #ffd9a0 | yes |
 | RptHarbour_harbourOffice | (0.323, -4.42, 3.368), (2.477, -4.42, 3.368), (0.55, -4.3, 2.15) | incandescent, #ffd9a0 | yes |
-| RptHarbour_iceHouse | (-1.6, -3.92, 4.932) | incandescent, #ffd9a0 | yes |
+| RptHarbour_iceHouse | (-3.248, -2.716, 4.932) | incandescent, #ffd9a0 | yes |
 | RptHarbour_netLoft | (-0.649, -7.42, 3.868), (0.649, -7.42, 3.868) | incandescent, #ffd9a0 | yes |
 | RptHarbour_weighShed | (0.3, -2.56, 2.968) | incandescent, #ffd9a0 | yes |
 | RptPoint_pointHouse | (0.8, -4.2, 2.55) | incandescent, #ffd9a0 | yes |
@@ -191,7 +203,7 @@ the size of the day picture. That folder is outside this kit's reach: copy them 
 
 ## 7. Memory
 
-Four bytes a pixel, night pictures counted: 9.64 MB before, 12.62 MB after. Wharf and works 4.51 to 6.59, landing 0.17 to 0.18, shore 0.02 to 0.63, road
+Four bytes a pixel, night pictures counted: 9.64 MB before, 13.03 MB after. Wharf and works 4.51 to 7.00, landing 0.17 to 0.18, shore 0.02 to 0.63, road
 3.87 to 4.11, point 1.07 to 1.11. The snow masks, one byte a pixel, add about 1.1 MB when loaded.
 
 ## 8. Still a stand-in

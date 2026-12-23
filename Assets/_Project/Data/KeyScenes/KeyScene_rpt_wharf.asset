@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_wharf
   DisplayName: the trawler wharf
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 52911 bytes, sha256 0472d4ca8fbb1c083faa99e36d5179ed69abae905ea46265eb23594ca7be747d, scene keyscene.rpt_wharf
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 53002 bytes, sha256 59adc8d80ffa525ad7dd5ec81abc1204d5f267a02b4bd994e083b8ae284961da, scene keyscene.rpt_wharf
   Placed: 0
   Pieces:
   - Id: crib.rpt_head
@@ -804,6 +804,8 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
       Value: '[26,7.75]'
     - Key: rpt.sizeM
@@ -838,6 +840,8 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
       Value: '[25.5,-6.5]'
     - Key: rpt.sizeM
@@ -854,7 +858,7 @@ MonoBehaviour:
     Kit: RptHarbour (rice-point-kit/rptHarbour.js)
     Piece: iceChute
     State: 
-    At: {x: -57.504, y: -105.177}
+    At: {x: -57.911, y: -106.814}
     Z: 7.9
     StandsOn: mount
     MountHost: structure.rpt_ice_house
@@ -872,8 +876,10 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: rpt.rotDeg
+      Value: -27.9
     - Key: rpt.uv
-      Value: '[28.594,-4.863]'
+      Value: '[29,-6.5]'
     - Key: rpt.sizeM
       Value: '[6.8,0.6,2]'
     - Key: rpt.note
@@ -1066,7 +1072,7 @@ MonoBehaviour:
     Kit: RptHarbour (rice-point-kit/rptGear.js)
     Piece: netHeap
     State: 
-    At: {x: -58.275, y: -93.609}
+    At: {x: -59.081, y: -93.635}
     Z: 3.4
     StandsOn: deck
     MountHost: 
@@ -1087,7 +1093,7 @@ MonoBehaviour:
     - Key: variant
       Value: 1
     - Key: rpt.uv
-      Value: '[22.5,5]'
+      Value: '[21.8,4.6]'
     - Key: rpt.sizeM
       Value: '[2.3,1.4,0.6]'
     - Key: rpt.note
@@ -1330,7 +1336,7 @@ MonoBehaviour:
     Kit: RptHarbour (rice-point-kit/rptGear.js)
     Piece: gearTubs
     State: 
-    At: {x: -65.539, y: -109.681}
+    At: {x: -65.475, y: -110.843}
     Z: 3.4
     StandsOn: deck
     MountHost: 
@@ -1351,7 +1357,7 @@ MonoBehaviour:
     - Key: rpt.pass
       Value: 2
     - Key: rpt.uv
-      Value: '[23.6,-12.603]'
+      Value: '[24.2,-13.6]'
     - Key: rpt.sizeM
       Value: '[2.9,1.4,1.1]'
     - Key: rpt.group
@@ -1432,7 +1438,7 @@ MonoBehaviour:
     Kit: RptHarbour (rice-point-kit/rptGear.js)
     Piece: gearDoors
     State: 
-    At: {x: -55.749, y: -89.06}
+    At: {x: -66.162, y: -117.269}
     Z: 3.4
     StandsOn: deck
     MountHost: 
@@ -1453,7 +1459,7 @@ MonoBehaviour:
     - Key: rpt.pass
       Value: 2
     - Key: rpt.uv
-      Value: '[22.604,10.202]'
+      Value: '[26.6,-19.6]'
     - Key: rpt.sizeM
       Value: '[3.6,1.6,1.6]'
     - Key: rpt.group
@@ -1534,7 +1540,7 @@ MonoBehaviour:
     Kit: RptHarbour (rice-point-kit/rptGear.js)
     Piece: gearSalt
     State: 
-    At: {x: -62.869, y: -99.731}
+    At: {x: -66.921, y: -107.588}
     Z: 3.4
     StandsOn: deck
     MountHost: 
@@ -1555,20 +1561,20 @@ MonoBehaviour:
     - Key: rpt.pass
       Value: 2
     - Key: rpt.uv
-      Value: '[21.304,-2.56]'
+      Value: '[21.4,-11.4]'
     - Key: rpt.sizeM
       Value: '[2.6,1.4,1.5]'
     - Key: rpt.group
       Value: A
     - Key: rpt.groundZ
-      Value: 3.4
+      Value: 3.201
   - Id: prop.rpt_gear_hose_1
     Kind: setPiece
     Owner: 
     Kit: RptHarbour (rice-point-kit/rptGear.js)
     Piece: gearHose
     State: 
-    At: {x: -51.649, y: -97.12}
+    At: {x: -58.603, y: -92.304}
     Z: 3.4
     StandsOn: deck
     MountHost: 
@@ -1589,7 +1595,7 @@ MonoBehaviour:
     - Key: rpt.pass
       Value: 2
     - Key: rpt.uv
-      Value: '[29.999,4.997]'
+      Value: '[21.6,6]'
     - Key: rpt.sizeM
       Value: '[2.2,1.3,1.1]'
     - Key: rpt.group

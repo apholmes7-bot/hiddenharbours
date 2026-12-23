@@ -105,7 +105,7 @@ manifest and the named placement step. Each row also carries `rpt.uv` (its wharf
 `rpt.sizeM`, `rpt.note`, `rpt.reference` (where an existing piece is), `rpt.group` and
 `rpt.groundZ` in its Options. Every building and piece drawn for Rice Point stands square to the
 grid, its front to the south (`Dir` 4), as the Nine Mile Creek buildings do: the owner's ruling of
-12-05. Only the wharf deck, the crib faces and the fender run follow the wharf's 28 degree face, as
+12-05. Two follow the wharf since 12-23, so a vehicle can get by: the gear store and the ice house, with its chute (`rpt.rotDeg` -27.9). Otherwise only the wharf deck, the crib faces and the fender run follow the wharf's 28 degree face, as
 tiling pieces drawn along it. Each of those is a run row: `run` in the plan names the frame axis it
 runs on, its two ends, its tile count and, for a face, which way it looks (`E` out along u, `S` along
 -v); the row stands at the run's middle and turns its piece with `rpt.rotDeg` (counterclockwise
@@ -185,7 +185,7 @@ each sidecar's lamp list. Undecided names stay blank boards.
 From the coordinator's answers file (`docs/handoffs/art-session-answers-2026-12-05.md`, branch
 `docs/art-session-answers`):
 
-- Every building stands square to the grid, one front and the roof, like Nine Mile Creek. Only the
+- Every building stands square to the grid, one front and the roof, like Nine Mile Creek (but for the gear store and the ice house, turned with the wharf on 12-23). Only the
   wharf deck, the crib face and the fender run follow the 28 degree face, as tiling pieces drawn along
   it. Signs go on the front that faces the camera. Night picture: window glass only. One sort line per
   building.
