@@ -13,6 +13,15 @@ namespace HiddenHarbours.Art
             public GameObject Target;
             public string Season;
         }
+        [Serializable]
+        public struct Fixture
+        {
+            public Transform Host;
+            public Vector2 Offset;
+            public float Height, Range, Strength, Flicker;
+            public string Colour;
+        }
+        [SerializeField] Fixture[] _fixtures;
         [SerializeField] Mount[] _mounts;
         [SerializeField] GameObject[] _fronts;
         [SerializeField] Vector2 _windowRange;
@@ -39,6 +48,25 @@ namespace HiddenHarbours.Art
                 "parade" => snow && festive && night,
                 _ => period == "always"
             };
+        }
+
+        void Awake()
+        {
+            foreach (var f in _fixtures)
+            {
+                var pivot = new GameObject("Fitting");
+                pivot.transform.SetParent(f.Host, false);
+                pivot.transform.localPosition = f.Offset;
+                var light = pivot.AddComponent<SceneLight>();
+                light.Shape = SceneLight.LightShape.Radial;
+                light.Range = light.ReachMetres = f.Range;
+                light.LampHeightMeters = f.Height;
+                light.BloomLiftMetres = f.Height * IsoGround.HeightScale;
+                light.Intensity = f.Strength;
+                light.FlickerAmount = f.Flicker;
+                light.PoolFlickers = f.Flicker > 0;
+                if (ColorUtility.TryParseHtmlString(f.Colour, out var colour)) light.Color = colour;
+            }
         }
 
         void OnEnable() { _last = null; LateUpdate(); }

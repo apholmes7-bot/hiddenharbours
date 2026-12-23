@@ -22,7 +22,7 @@ namespace HiddenHarbours.App.Editor
         public const string Art = "Assets/_Project/Art/Sprites/NmcTown/";
         const string Rig = "docs/art/rigs/nine-mile-creek-1/";
 #pragma warning disable CS0649
-        [Serializable] public class Lamp { public float[] atM; public float reachM, strength; public string colour; }
+        [Serializable] public class Lamp { public float[] atM; public bool flicker; public float reachM, strength; public string colour; }
         [Serializable] public class Picture
         {
             public string name;
@@ -89,13 +89,15 @@ namespace HiddenHarbours.App.Editor
             foreach (var p in Read<Plan>("plan/town-extras").pieces) yield return p;
             foreach (var p in Wharf.pieces)
             {
-                if (p.role != "traps" && p.role != "corner" && p.role != "deck" && p.role != "watch") continue;
+                if (p.role != "evening" && p.role != "traps" && p.role != "corner" && p.role != "deck" && p.role != "watch") continue;
                 if (p.picture.StartsWith("Sprites/Wharf/Decor/", StringComparison.Ordinal))
                     p.picture = "nm_clean_" + Path.GetFileName(p.picture);
                 yield return p;
             }
             foreach (var p in Street.pieces)
             {
+                // The east block was replaced by a working wholesaler with a different door.
+                if (p.role == "dressing" && p.building != "east_block" && p.season != "closed hours") yield return p;
                 if (p.role == "square" && p.season != "winter" && p.season != "parade" && p.season != "shoulder"
                     && p.replaces?.Length > 0) continue;
                 if (p.role == "thing" || p.role == "wall" || p.role == "kerb" || p.role == "square") yield return p;
@@ -132,6 +134,8 @@ namespace HiddenHarbours.App.Editor
             Existing("structure.nmc_bandstand", "summer");
             Existing("structure.nmc_square_fountain", "bare");
             Existing("structure.nmc_restaurant_terrace", "bare");
+            var fixtures = new List<string> { "  _fixtures:" };
+            var pictures = Pictures;
             var caps = Read<Catalogue>("manifest").pictures.Where(p => p.name.StartsWith("nm_snowcap_"))
                 .ToDictionary(p => p.name.Replace("nm_snowcap_", "nm_"));
             var material = new EditorKeySceneAssets().SpriteMaterial;
@@ -152,9 +156,39 @@ namespace HiddenHarbours.App.Editor
                 // The rig already projects hook height into the picture, including the span pivots.
                 int order = p.flat ? SortingBands.DecorFloor : YSortSprite.OrderFor(p.At.y - p.Size.y / 2,
                     SortingBands.DecorBase, SortingBands.OrdersPerMetre, SortingBands.DecorFloor, SortingBands.DecorCeiling);
+                if (p.role == "dressing") order++;
+                if (p.hookZ > 0) order = SortingBands.AboveDecor;
                 docs.Add((p.id, W.GameObjectYaml(go, p.id, components)));
                 docs.Add((p.id + "/tr", W.TransformYaml(t, go, p.At, Array.Empty<long>(), tr)));
                 if (p.picture != null) docs.Add((p.id + "/sprite", W.SpriteRendererYaml(r, go, material, W.SpriteAsset(Load(p.picture)), order)));
+                if (p.picture != null && pictures.TryGetValue(p.picture, out Picture picture))
+                {
+                    if (File.Exists(Art + p.picture + "_night.png"))
+                    {
+                        long ng = Id(p.id + "/lit"), nt = Id(p.id + "/lit/tr"), nr = Id(p.id + "/lit/sprite");
+                        long control = Id(p.id + "/lit/glass");
+                        children.Add(nt);
+                        docs.Add((p.id + "/lit", W.GameObjectYaml(ng, p.id + ".lit", new[] { nt, nr, control })));
+                        docs.Add((p.id + "/lit/tr", W.TransformYaml(nt, ng, p.At, Array.Empty<long>(), tr)));
+                        docs.Add((p.id + "/lit/sprite", W.SpriteRendererYaml(nr, ng, material, W.SpriteAsset(Load(p.picture + "_night")), SceneLight.MaxSortingOrder)));
+                        docs.Add((p.id + "/lit/glass", W.MonoBehaviourYaml(control, ng,
+                            W.Script("Assets/_Project/Code/Art/NightGlass.cs", "HiddenHarbours.Art", "HiddenHarbours.Art.NightGlass"),
+                            new[] { "  _glass: {fileID: " + nr + "}" })));
+                        fields.Add("  - Target: {fileID: " + ng + "}");
+                        fields.Add("    Season: " + p.season);
+                    }
+                    foreach (var lamp in picture.lamps ?? Array.Empty<Lamp>())
+                    {
+                        string Number(float value) => value.ToString("G9", System.Globalization.CultureInfo.InvariantCulture);
+                        fixtures.Add("  - Host: {fileID: " + t + "}");
+                        fixtures.Add("    Offset: " + W.Vec2Yaml(new Vector2(lamp.atM[0], lamp.atM[1] * IsoGround.GroundDepthScale)));
+                        fixtures.Add("    Height: " + Number(lamp.atM[2]));
+                        fixtures.Add("    Range: " + Number(lamp.reachM));
+                        fixtures.Add("    Strength: " + Number(lamp.strength * settings.lampScale));
+                        fixtures.Add("    Flicker: " + Number(lamp.flicker ? settings.brazierFlicker : 0));
+                        fixtures.Add("    Colour: '" + lamp.colour + "'");
+                    }
+                }
                 if (p.picture != null && caps.TryGetValue(p.picture, out var cap))
                 {
                     long cg = Id(p.id + "/cap"), ct = Id(p.id + "/cap/tr"), cr = Id(p.id + "/cap/sprite");
@@ -171,6 +205,7 @@ namespace HiddenHarbours.App.Editor
                     fields.Add("    Season: " + p.season);
                 }
             }
+            fields.AddRange(fixtures);
             docs.Insert(0, (Root, W.GameObjectYaml(root, Root, new[] { tr, seasons })));
             docs.Insert(1, (Root + "/tr", W.TransformYaml(tr, root, Vector2.zero, children, 0)));
             docs.Insert(2, (Root + "/seasons", W.MonoBehaviourYaml(seasons, root,
