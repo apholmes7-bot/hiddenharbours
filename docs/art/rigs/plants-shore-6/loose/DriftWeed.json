@@ -4,7 +4,7 @@
  "scale_px_per_m": 32,
  "y_foreshorten": 0.643,
  "conventions": "No outline, no dither, binary alpha, light from the upper left. Flat on the water, seen from the south at 40 degrees. The same straps, blades and tones as the growing plants of shorePlantRig6.js.",
- "derivedFromRigSha256": "ba8614a919dce987ff1e3d00c771f4361ec98406a98e12926a7187d24927c9bb",
+ "derivedFromRigSha256": "d9209a78e226c47a352dcf1e508a0f1075aee10580fa2053cc98740c5774d5c8",
  "frame": {
   "px": "cell-local, origin top-left, +x right, +y down-screen",
   "m": "metres on the water from the buoy: mx=(x-buoy.x)/32, my=(y-buoy.y)/(32*0.643) (+y toward the south)",

@@ -195,18 +195,18 @@
      bladders two by two beside the midrib and swollen forked tips (bladderwrack). reach: how far it lies when dry. */
   const WRACK = {
     KnottedWrack: { reach: 0.71, w: 1.25, fork: 0.26, bead: 8, tip: 0.35, under: 7, upper: 10, fronds: 8, shoot: 4 },
-    Bladderwrack: { reach: 1.00, w: 1.55, fork: 0.42, bead: 0, tip: 1.10, under: 6, upper: 9, fronds: 7, shoot: 3 },
+    Bladderwrack: { reach: 1.00, w: 1.55, fork: 0.42, bead: 0, tip: 1.10, under: 6, upper: 9, fronds: 7, shoot: 6, stem: 0.52, leaf: 1.10 },   // stem, leaf: when covered, a thin axis with many small blades, or it reads as coral
   };
   const beads = (B, T, L) => { if (!T.bead) return () => 0; const n = Math.max(1, Math.round(L / T.bead)), off = B.rnd(); return (s) => { if (s < 0.14) return 0; const f = (s * n + off) % 1; return f > 0.30 && f < 0.68 ? 1 : 0; }; };
   /* one strap lying down: it runs with the ebb, forks near its end, and shows its lit tips */
   function strapDry(B, T, from, th, to, L, w, rid, o) {
     const hump = o.hump == null ? 1.4 : o.hump, dip = o.dip, z = (s) => 0.4 + from[2] * Math.max(0, 1 - s * 1.6) + hump * Math.sin(Math.PI * Math.min(1, s * 1.1 + 0.05));
-    const g = walk(B, from, th, to, 0.75, L, o.wig == null ? 0.22 : o.wig, z), bd = o.under ? () => 0 : beads(B, T, L), last = !o.fork;
+    const g = walk(B, from, th, to, 0.75, L, o.wig == null ? 0.22 : o.wig, z), bd = o.under || o.still ? () => 0 : beads(B, T, L), last = !o.fork;
     if (dip) for (const p of g.pts) p[2] += dip(p[0], p[1]);
     B.ribbon(g.pts, (s) => w * (1 - 0.30 * s) * (last && s > 0.72 ? 0.85 + T.tip * 0.5 : 1) + bd(s) * 0.7, (s, i) => flatAcross(g.hd[i]), rid,
       (s) => o.tone + (o.under ? 0 : bd(s) ? 1 : 0) + (last && !o.under && !o.mute && s > 0.62 ? 1 : 0), { lift: o.lift, part: o.part });
     if (last) return; const e = g.pts[g.pts.length - 1], h = g.hd[g.hd.length - 1], base = [e[0], e[1], 0.6];
-    for (const sg of [-1, 1]) strapDry(B, T, base, h + sg * T.fork * B.r(0.7, 1.3), turn(h, to, 0.5) + sg * T.fork * 0.6, L * B.r(0.42, 0.75), w * 0.86, rid, Object.assign({}, o, { fork: o.fork - 1, tone: Math.min(3, o.tone + (o.mute && sg > 0 ? 0 : 1)), lift: o.lift + 0.12 }));
+    for (const sg of [-1, 1]) strapDry(B, T, base, h + sg * T.fork * B.r(0.7, 1.3), turn(h, to, 0.5) + sg * T.fork * 0.6, L * B.r(0.42, 0.75), w * 0.86, rid, Object.assign({}, o, { fork: o.fork - 1, tone: o.still ? o.tone : Math.min(3, o.tone + (o.mute && sg > 0 ? 0 : 1)), lift: o.lift + 0.12 }));
   }
   function wrackDry(B, key, at, size, o) {
     const T = WRACK[key], reach = byKey[key].h * T.reach * size * (o.len || 1), w = T.w * (0.72 + 0.28 * size), fan = o.fan == null ? 1.2 : o.fan, to = o.to == null ? EBB : o.to, dens = (0.4 + 0.6 * size) * (o.dens || 1), lvl = o.lvl || 0;
@@ -214,7 +214,7 @@
     const nu = Math.max(2, Math.round(T.under * dens)), nt = Math.max(3, Math.round(T.upper * dens)), rx = 4.2 * size, ry = 2.6 * size;
     for (let k = 0; k < nu; k++) { const q = nu < 2 ? 0 : (k + B.r(0.25, 0.75)) / nu - 0.5; strapDry(B, T, [at[0] - q * rx * 1.6, at[1] + B.r(-ry, ry * 0.4), 1.4], to + q * 2.5 * fan, to + q * 1.1 * fan, reach * B.r(0.55, 0.95) * (1 - 0.25 * q * q * 4), w * 1.45, o.rid, { under: 1, fork: 0, tone: o.dark ? 0 : q > 0.1 ? 0 : 1, lift: lvl + k * 0.05, part: o.part == null ? k % 6 : o.part, dip: o.dip }); }
     const ord = []; for (let k = 0; k < nt; k++) ord.push([(k + B.r(0.2, 0.8)) / nt - 0.5, B.rnd()]); ord.sort((a, b) => Math.abs(b[0]) + b[1] * 0.4 - Math.abs(a[0]) - a[1] * 0.4);
-    ord.forEach(([q, r], k) => strapDry(B, T, [at[0] - q * rx, at[1] + B.r(-ry, ry * 0.6), 2.2], to + q * 2.3 * fan, to + q * 1.0 * fan, reach * (0.36 + 0.24 * r) * (1 - 0.2 * Math.abs(q)), w, o.rid, { mute: o.mound && r < 0.36, fork: r > 0.75 ? 2 : 1, tone: clamp((o.mound ? (k % 3 === 0 ? 0 : 1) : k % 3 === 0 ? 1 : 2) + (o.mound || 0), 0, 3), lift: lvl + 0.8 + k * 0.45, part: o.part == null ? k % 6 : o.part, dip: o.dip }));
+    ord.forEach(([q, r], k) => strapDry(B, T, [at[0] - q * rx, at[1] + B.r(-ry, ry * 0.6), 2.2], to + q * 2.3 * fan, to + q * 1.0 * fan, reach * (0.36 + 0.24 * r) * (1 - 0.2 * Math.abs(q)), w, o.rid, { mute: o.calm || (o.mound && r < 0.36), still: o.calm, fork: r > 0.75 ? 2 : 1, tone: o.calm ? (k % 3 === 0 ? 2 : 1) : clamp((o.mound ? (k % 3 === 0 ? 0 : 1) : k % 3 === 0 ? 1 : 2) + (o.mound || 0), 0, 3), lift: lvl + 0.8 + k * 0.45, part: o.part == null ? k % 6 : o.part, dip: o.dip }));
   }
   /* one frond standing in the water: an axis that rises and leans, with side shoots off it. top: where it must lie over */
   function frondUp(B, T, from, lean, side, L, w, top, rid, o) {
@@ -224,12 +224,13 @@
       p = [p[0] + Math.sin(a) * st, p[1] + side * st * 0.16, Math.min(top, p[2] + Math.max(0, Math.cos(a)) * st)]; pts.push(p.slice()); an.push(a);
     }
     const bd = beads(B, T, L), tn = (s) => o.tone + (s > 0.35 ? 1 : 0) + (s > 0.8 ? 1 : 0);
-    B.ribbon(pts, (s) => w * (1 - 0.28 * s) * (s > 0.86 ? 0.9 + T.tip * 0.5 : 1) + bd(s) * 0.7, faceAcross(pts), rid, (s) => tn(s) + (bd(s) ? 1 : 0), { part: o.part, lift: o.lift || 0 });
+    const ws = w * (T.stem || 1), wl = w * (T.leaf || 0.8);
+    B.ribbon(pts, (s) => ws * (1 - 0.28 * s) * (s > 0.86 ? 0.9 + T.tip * 0.5 : 1) + bd(s) * 0.7, faceAcross(pts), rid, (s) => tn(s) + (bd(s) ? 1 : 0), { part: o.part, lift: o.lift || 0 });
     const ns = Math.max(1, Math.round(T.shoot * (L / 26))); let sg = B.rnd() < 0.5 ? -1 : 1;
     for (let k = 0; k < ns; k++, sg = -sg) {
       const s0 = 0.26 + 0.62 * (k + 0.5 * B.rnd()) / ns, i0 = Math.min(m - 1, Math.round(s0 * m)), l = L * B.r(0.16, 0.28) * (1.1 - 0.5 * s0), mm = Math.max(2, Math.round(l / 2.6)), q = [pts[i0].slice()]; let c = pts[i0].slice(), b = an[i0] + sg * B.r(0.55, 0.85) * (T.tip > 1 ? 1.1 : 0.9);
       for (let i = 1; i <= mm; i++) { const r = l / mm; b += 0.10 - sg * 0.10; c = [c[0] + Math.sin(b) * r, c[1], Math.max(0.6, Math.min(top, c[2] + Math.cos(b) * r))]; q.push(c.slice()); }
-      B.ribbon(q, (s) => w * 0.80 * (s > 0.55 ? 0.8 + T.tip * 0.6 : 0.9), faceAcross(q), rid, (s) => tn(s0) + (s > 0.45 ? 1 : 0), { part: o.part, lift: (o.lift || 0) + 0.3 });
+      B.ribbon(q, (s) => T.leaf ? wl * (s < 0.25 ? 0.5 : Math.sin(Math.PI * (0.18 + 0.74 * s))) : wl * (s > 0.55 ? 0.8 + T.tip * 0.6 : 0.9), faceAcross(q), rid, (s) => tn(s0) + (s > 0.45 ? 1 : 0), { part: o.part, lift: (o.lift || 0) + 0.3 });
     }
   }
   /* one frond awash: a stalk up through the water, then the strap lies flat on the surface and trails with the flow */
@@ -265,7 +266,7 @@
       if (s < stalk) return o.tone;
       const a = Math.abs(u), k = o.shade ? o.shade(s) : 0, r = ruf(s, u > 0 ? 1 : -1);
       if (a > 0.78 + 0.25 * r && hw > 2.2) return -1;                                                       // the edge draws in: no pixel
-      if (a < 0.40 && Math.abs(s - lit) < 0.27) return o.tone + 3 + k;                                       // the pale middle, along one stretch
+      if (a < 0.40 && Math.abs(s - lit) < 0.27) return o.tone + 4;                                       // the pale middle, along one stretch
       if (a > 0.60 && r > 0.35) return o.tone + 3 + k;                                                       // a crest of the ruffle, in the light
       return o.tone + 2 + k;
     }, { part: o.part, lift: o.lift, tilt: 0.25, edge: 0 });
@@ -597,12 +598,15 @@
   }
   function drawBed(B, P, v, pose) {
     const T = BED[P.species], dry = pose === 'dry', R = P.metres * PPU / 2 * 0.94, sd = strH(P.species + P.metres) % 9973 + v * 137, F = patch(sd, v, R), rid = B.weed(P.species), roots = rootsOver(B, F, R, T.gap[dry ? 0 : 1]);
+    /* a big bed of wrack lying dry has two or three darker, stiller places in it, where the eye can rest */
+    const calm = []; if (dry && P.metres >= 5 && WRACK[P.species]) { const n = 2 + (hsh(sd, 71) < 0.5 ? 1 : 0), ok = roots.filter(q => q[2] > 0.35); for (let k = 0; k < 12 && calm.length < n && ok.length; k++) { const c = ok[Math.floor(hsh(sd, 72 + k) * ok.length)]; if (calm.every(d => Math.hypot(d[0] - c[0], d[1] - c[1]) > 46)) calm.push([c[0], c[1], 17 + 7 * hsh(sd, 90 + k)]); } }
     if (P.rake === 'cut') { roots.forEach((q, i) => stubs(B, P.species, q, rid, i % 11)); return; }
     roots.forEach((q, i) => {
       const slope = F(q[0] + 7, q[1] + 5) - F(q[0] - 7, q[1] - 5), mound = slope > 0.28 ? 1 : slope < -0.28 ? -0.4 : 0.01;
       const size = lerp(T.size[0], T.size[1], q[2]) * B.r(0.88, 1.08) * (P.rake === 'half' ? 0.56 : 1), to = EBB + (noise(q[0] + 900, q[1] + 900, 34, sd + 5) - 0.5) * T.swirl, bk = dry ? T.back * size : 0;
       /* a strap that would lie out over bare ground is cut short by it: the rim and the holes stay ragged */
       const over = dry ? F(q[0] + Math.cos(to) * 16, q[1] + Math.sin(to) * 16) : 1, O = Object.assign({}, dry ? T.dry : T.up); if (over < 0.12) O.len = (O.len || 1) * 0.68;
+      if (calm.some(c => Math.hypot(q[0] - c[0], (q[1] - c[1]) * 1.2) < c[2])) O.calm = 1;
       /* dry, the row up the ebb lies over the one below it, like thatch; standing, the near row is in front */
       PLANT[P.species](B, [q[0] - Math.cos(to) * bk, q[1] - Math.sin(to) * bk, 0], size, Object.assign(O, { pose, rid, to, mound, part: i % 11, lvl: dry ? -q[1] * CE - q[1] * 0.25 : 0 }));
     });
@@ -932,7 +936,9 @@
   const REF_SUN = dirOf(290, 55);
   const REF_SKY = { name: 'Afternoon, reference key', sunW: REF_SUN, sunV: toView(REF_SUN), sunI: 1, skyI: 0.60, expo: 1, kc: '#fff0cf', ac: '#1d3b4a', ka: 0.16, aa: 0.30, wash: '#fff4dd', wa: 0.03, amb: 0.62, fogC: '#c3cdce', fog: 0, wet: 0, snow: 0, skyC: '#b0c9d8' };
   const UNLIT_SKY = { name: 'unlit', sunW: [0, 0, 1], sunV: UPV, sunI: 0, skyI: 1.25, expo: 1, grade: false, snow: 0, fog: 0 };
-  const SUBK = [0, 0.32, 0.50];
+  /* the wet part of a plant that stands out of the water. A marsh plant takes 5.1's sea colour. Weed is dark already and in 5.1's
+     blue its stalks read as pale wedges on mud: it goes one tone down instead, with only a breath of the sea in it */
+  const SUBK = [0, 0.32, 0.50], SUBK_WEED = [0, 0.05, 0.10];
   function relight(fr, sky) {
     sky = sky || REF_SKY; const mdl = fr.mdl, v = fr.v, w = v.w, h = v.h, N = w * h, RAMP = mdl.ramps, Lv = sky.sunV || REF_SKY.sunV, sunI = sky.sunI == null ? 1 : sky.sunI, skyI = sky.skyI == null ? 0.6 : sky.skyI, expo = sky.expo || 1, plain = sky.grade === false && sunI < 0.01, snow = sky.snow || 0, fog = sky.fog || 0;
     const T = sunI > 0.01 ? sunT(mdl, Lv) : null, AO = mdl.ao, zr = Math.max(1, mdl.zmax - mdl.zmin), kS = 0.36, kT = 0.62 * mdl.sp.trans, gB = 0.13 * (sunI * Math.max(0, (sky.sunW || REF_SKY.sunW)[2]) + 0.35 * skyI);
@@ -945,7 +951,7 @@
         const L = law(sunI * (v.sub[i] ? 0.45 : 1), skyI, t, AO[p], zn, nl, up, gB) * expo; b = clamp(b + bandF(L) - 2, 0, 5); lit = nl > 0.3 && t > 0.4 && sunI > 0.3 ? 1 : 0;
         if (snow > 0.02 && !v.sub[i] && !mdl.sp.sea && up > 1.02 - snow * 0.95 + (hsh(v.st[i], 91) - 0.5) * 0.3 && AO[p] > 0.2) { rid = 0; b = clamp(b + 1, 1, 5); }
       }
-      const r = RAMP[rid][b].slice(), sub = v.sub[i]; if (sub) for (let k = 0; k < 3; k++) r[k] += (wat[k] - r[k]) * SUBK[sub];
+      const sub = v.sub[i], weed = sub && mdl.sp.sea, r = RAMP[rid][weed ? Math.max(0, b - 1) : b].slice(); if (sub) for (let k = 0; k < 3; k++) r[k] += (wat[k] - r[k]) * (weed ? SUBK_WEED : SUBK)[sub];
       if (!plain) { const u = b / 5, ta = (sky.aa || 0) * (1 - u) * (1 - (sky.amb || 0) * 0.35), tk = (sky.ka || 0) * u * (lit ? 1 : 0.3), fq = fog > 0.01 ? Math.round(clamp(fog, 0, 1) * 4) * 0.17 : 0; for (let k = 0; k < 3; k++) { r[k] += (ac[k] - r[k]) * ta; r[k] += (kc[k] - r[k]) * tk; if (sky.wa) r[k] += (wc[k] - r[k]) * sky.wa; if (fq) r[k] += (fc[k] - r[k]) * fq; } }
       out[i * 4] = Math.round(r[0]); out[i * 4 + 1] = Math.round(r[1]); out[i * 4 + 2] = Math.round(r[2]); out[i * 4 + 3] = 255;
     }

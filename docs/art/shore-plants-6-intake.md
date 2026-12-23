@@ -9,7 +9,7 @@ how it was checked, is in its `README.md`.
 - Three new plants. Codes to give: see below.
 - 55 pieces the game cannot place yet: beds, drapes, stands, a marram line, raked beds.
 - New floating sheets with a new `DriftWeed.json`; washed-up clumps and a wrack line, which the game cannot place yet.
-- 75.6 MB of texture for all of it at 11 bytes a pixel. Today's 14 plants alone take 88.2 MB. **The plants without any piece take 15.3 MB.**
+- 75.7 MB of texture for all of it at 11 bytes a pixel. Today's 14 plants alone take 88.2 MB. **The plants without any piece take 15.3 MB.**
 
 The order that gives the most for the least: **A** the 14 plants, **B** the kelp setting, **C** the floating weed, **D** the beds,
 **E** the wrack line. A, B and C need no new system.
@@ -23,8 +23,8 @@ three new plants it is a proposal.
 | `SugarKelp` | dry, awash, covered | beds 1.5, 3, 5 m | 448 x 544 | 618 x 563 (`.bed5`) | Irishmoss |
 | `IrishMoss` | dry, covered | beds 1.5, 3, 5 m; raked and half grown 1.5, 3, 5 m | 736 x 75 | 788 x 229 (`.bed5`) | Irishmoss |
 | `Eelgrass` | dry, awash, covered | beds 1.5, 3, 5 m | 432 x 307 | 1210 x 271 (`.bed5`) | Eelgrass, Ripple |
-| `KnottedWrack` | dry, awash, covered | beds 1.5, 3, 5 m; drapes 1.5, 3 m; raked and half grown 1.5, 3, 5 m | 330 x 401 | 812 x 323 (`.bed5`) | Musselbed, Rockweed |
-| `Bladderwrack` | dry, awash, covered | beds 1.5, 3, 5 m; raked and half grown 1.5, 3, 5 m | 542 x 219 | 532 x 598 (`.bed5`) | Rockweed, Silt, Talus |
+| `KnottedWrack` | dry, awash, covered | beds 1.5, 3, 5 m; drapes 1.5, 3 m; raked and half grown 1.5, 3, 5 m | 330 x 401 | 814 x 324 (`.bed5`) | Musselbed, Rockweed |
+| `Bladderwrack` | dry, awash, covered | beds 1.5, 3, 5 m; raked and half grown 1.5, 3, 5 m | 602 x 196 | 532 x 597 (`.bed5`) | Rockweed, Silt, Talus |
 | `SeaLettuce` | dry, covered | none | 285 x 188 |  | Foreshore, Mud, Rockweed |
 | `Cordgrass` | dry, in 0.5 m, in 1 m | stands 1.5, 3 m | 516 x 374 | 1285 x 262 (`.stand3`) | Marsh, Silt |
 | `Glasswort` | one | stands 1.5, 3 m | 190 x 134 | 269 x 260 (`.stand3`) | Silt |
@@ -48,7 +48,7 @@ The catalog has the form of `docs/art/rigs/plants/catalog.json`. What differs fo
 2. **`heightM` is the height to compare with the water, not the drawn height.** `PlantField.RefreshSite` draws a plant under the
    water when the water over its root is at least `heightM`, and on top of it otherwise. Each picture serves a span of depths (up
    to 0.25 m, to 0.75, to 1.5, over). A picture with its wet part painted is told a height just above its span, a whole one a
-   height just below it. So no painted blue is drawn under the sea, and no covered plant stands dry on top of it. Two states can
+   height just below it. So no painted wet part is drawn under the sea, and no covered plant stands dry on top of it. Two states can
    share a picture and still have different heights, so **read `heightM` per cell**, as the baker does now.
 3. **`Import` and the tests count.** `PlantRig5Baker.Import` refuses a catalog that has not 50 species from one folder, and
    `PlantRig5CatalogTests` pins the rig's sha256, 50 keys, 5472 stage entries and 24 dormant states. The merged catalog keeps 50
@@ -161,7 +161,7 @@ Per plant and per piece in the kit's `README.md`. In steps, at 11 bytes a pixel:
 | and the three new ones | 17.8 |
 | and the beds, drapes, stands and the line, without raking | 68.3 |
 | and the raked beds | 74.6 |
-| and the loose weed | 75.6 |
+| and the loose weed | 75.7 |
 
 Nothing had to be dropped to fit under 85 MB. Beds and drapes have two looks a year, as asked, and raked beds have one.
 
@@ -181,7 +181,8 @@ One line, to be added when the art branches are in:
 
 ## To look at in the game
 - [ ] Weed through the real water at 0.3, 1 and 2.5 m, noon and night: can it be seen, and is any of it too bright?
-- [ ] The painted wet part of awash weed against the real water: does it show as blue wedges?
+- [ ] The wet part of awash weed against the real water. The game draws a half-covered plant on top of the water, so the water does not darken
+      it: the picture does, by one tone. Is that enough?
 - [ ] The moment the tide turns weed over: does it jump?
 - [ ] Beds under boats, and shellfish beds over weed.
 - [ ] Frame time with beds in place of many single plants. It should be cheaper: one 5 m bed is one

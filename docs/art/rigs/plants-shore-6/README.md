@@ -39,7 +39,8 @@ The game asks for one of five depths. Each has a pose, and depths with the same 
 | hay, glasswort, marram, beach pea, sea lavender, raked stubs | dry | dry | dry | dry | dry |
 
 - **Dry:** fallen, heavy, lapped like thatch, combed one way by the ebb (down the shore and a little east).
-- **Awash:** the stalks lean up, the tips lie flat on the water. The wet part is painted, as in 5.1.
+- **Awash:** the stalks lean up, the tips lie flat on the water. The wet part of weed is one
+  tone darker, with only a breath of the sea in it: 5.1's blue made pale wedges of the stalks. Marsh plants keep 5.1's blue.
 - **Covered:** up and streaming with gaps between. **No water is painted on it and nothing is cut away.** The game's water
   does the darkening and the blue.
 - A marsh plant too short to stand out of a depth (a seedling in 1 m) keeps its dry picture there.
@@ -62,7 +63,7 @@ marsh does not start as a wall.
 
 | Name | What | Looks a year |
 |---|---|---|
-| `.bed2` `.bed3` `.bed5` | 1.5, 3 and 5 m beds: both wracks, sugar kelp, eelgrass, Irish moss (horsetail kelp has no 5 m) | 2: fresh in spring and summer, worn in autumn and winter |
+| `.bed2` `.bed3` `.bed5` | 1.5, 3 and 5 m beds (a dry 5 m bed of wrack has two or three darker, stiller places in it): both wracks, sugar kelp, eelgrass, Irish moss (horsetail kelp has no 5 m) | 2: fresh in spring and summer, worn in autumn and winter |
 | `KnottedWrack.drape2` `.drape3` | 1.5 and 3 m of wrack over the lip of a ledge. The pivot is on the lip | 2 |
 | `.stand2` `.stand3` | 1.5 and 3 m stands: the marsh plants, marram, sea lavender; beach pea has the 3 m only | 4 |
 | `MarramGrass.line3` | a 3 m line of tufts | 4 |
@@ -94,8 +95,8 @@ here is 1.8 %. Counted over the four sides only, thin grass reaches 22 %, becaus
 | SugarKelp | 10.95 | 2.68 (144) | bed2 0.76, bed3 2.00, bed5 3.83 | 9.27 |
 | IrishMoss | 4.10 | 0.61 (96) | bed2 0.29, bed3 0.84, bed5 1.98, cut2 0.06, half2 0.10, cut3 0.17, half3 0.37, cut5 0.44, half5 0.89 | 5.74 |
 | Eelgrass | 5.49 | 1.46 (144) | bed2 0.76, bed3 1.73, bed5 3.61 | 7.55 |
-| KnottedWrack | 7.06 | 1.46 (144) | bed2 0.62, bed3 1.45, bed5 2.89, cut2 0.05, half2 0.10, cut3 0.19, half3 0.35, cut5 0.43, half5 0.74, drape2 0.47, drape3 0.88 | 9.61 |
-| Bladderwrack | 5.05 | 1.31 (144) | bed2 0.50, bed3 1.47, bed5 3.50, cut2 0.06, half2 0.12, cut3 0.19, half3 0.43, cut5 0.53, half5 1.06 | 9.16 |
+| KnottedWrack | 7.06 | 1.46 (144) | bed2 0.62, bed3 1.45, bed5 2.90, cut2 0.05, half2 0.10, cut3 0.19, half3 0.35, cut5 0.43, half5 0.77, drape2 0.47, drape3 0.88 | 9.66 |
+| Bladderwrack | 5.05 | 1.30 (144) | bed2 0.51, bed3 1.50, bed5 3.49, cut2 0.06, half2 0.12, cut3 0.19, half3 0.43, cut5 0.53, half5 1.06 | 9.19 |
 | SeaLettuce | 4.42 | 0.59 (96) | none | 0.59 |
 | Cordgrass | 10.85 | 2.12 (120) | stand2 1.60, stand3 3.70 | 7.42 |
 | Glasswort | 3.32 | 0.28 (48) | stand2 0.22, stand3 0.77 | 1.26 |
@@ -109,20 +110,18 @@ here is 1.8 %. Counted over the four sides only, thin grass reaches 22 %, becaus
 | Dulse | new | 0.40 (96) | none | 0.40 |
 | SeaLavender | new | 0.17 (48) | stand2 0.26, stand3 0.67 | 1.09 |
 | Loose weed | | | the wrack line and washed-up page 0.77, the floating sheets 0.31 | 1.08 |
-| **All** | **88.17** | **17.80** | **57.84** | **75.64** |
+| **All** | **88.17** | **17.79** | **57.92** | **75.71** |
 
 The 14 plants alone fall from 88.2 MB to 15.3 MB, because depths and seasons that look the same share a picture. The beds, stands,
 new plants and raked beds use the rest. To save more, drop the worn look of the 5 m beds first (about 8 MB), then `Cordgrass.stand3`
 from four seasons to two (about 2 MB).
 
 ## What still reads wrong
-- Covered bladderwrack has thick stems and reads a little like coral.
-- The painted wet part of awash wrack shows as pale blue wedges over dark mud. It is 5.1's blue; the game's water may hide it.
+- The stalks of awash wrack spread from one point, so a lone plant looks a little like a bird's foot. In a bed it does not show.
 - Eelgrass all leans one way, as asked. Where big beds overlap at low tide their rims line up and read a little like brush strokes.
 - Raked stubs are small separate tufts. A raked bed reads as thin weed, not at once as cut.
 - A 3 m stand has one pivot in its middle, so a person walking through it goes in front of or behind all of it at once.
 - Horsetail kelp under water can look like a palm leaf when it stands alone. In a bed it reads as kelp.
-- Sugar kelp's pale middle is faint at 1x.
 - Marram and black rush are on the dark side. Winter hay still has dark hollows. Covered dulse is a small hedge.
 - Some holes in the 5 m wrack beds are too round.
 - At night dark weed is hard to see, as it is today. The beds now have more lit tips, but the wracks keep the cliff-foot rockweed's six
