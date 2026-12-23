@@ -250,6 +250,7 @@
   // The herring gull's painter: every surface lands on the nearer step of its five-step ramp under one light from the upper
   // left. New here: a pixel is voted by SS x SS samples (so an edge is not left to where one pixel centre falls).
   let last=null;
+  const LOOK={}; for (const c of SP.CLIPS) if (c.look) LOOK[c.id]=SP.LOOKS[c.look];   // a clip may wear another dress: material names swapped, same shape
   function _paint(r,o){
     const B=camBasis(o), G=facesOf(r,B), WW=W*SS, HH=H*SS, zb=new Float32Array(WW*HH).fill(Infinity), fi=new Int16Array(WW*HH).fill(-1), tn=new Float32Array(WW*HH), zz=new Float32Array(WW*HH);
     const parts=[], pid={}; G.F.forEach((f,q)=>{ if (!(f.part in pid)){ pid[f.part]=parts.length; parts.push(f.part); } f.pi=pid[f.part];
@@ -265,7 +266,7 @@
     for (let y=0;y<H;y++) for (let x=0;x<W;x++){ const cnt=new Map(); let n=0;
       for (let v=0;v<SS;v++) for (let u=0;u<SS;u++){ const i=(y*SS+v)*WW+x*SS+u, q=fi[i]; if (q<0) continue; n++; const f=G.F[q], key=f.show+'|'+f.pi, c=cnt.get(key)||{n:0,t:0,d:0,z:0,f}; c.n++; c.t+=tn[i]; c.d+=zb[i]; c.z+=zz[i]; cnt.set(key,c); }
       if (n<COVER) continue; let best=null; for (const c of cnt.values()) if (!best||c.n>best.n) best=c;
-      const i=y*W+x; mat[i]=best.f.show; tone[i]=clamp(best.t/best.n,0,4); dep[i]=best.d/best.n; zw[i]=best.z/best.n; prt[i]=best.f.pi; }
+      const i=y*W+x; mat[i]=(LOOK[r.anim]||{})[best.f.show]||best.f.show; tone[i]=clamp(best.t/best.n,0,4); dep[i]=best.d/best.n; zw[i]=best.z/best.n; prt[i]=best.f.pi; }
     // depth edges: where one part stands clear in front of another, the far one drops a tone
     const drop=new Uint8Array(N); for (let y=0;y<H;y++) for (let x=0;x<W;x++){ const i=y*W+x; if (!mat[i]) continue; for (const j of [x+1<W?i+1:-1,y+1<H?i+W:-1]){ if (j<0||!mat[j]||prt[i]===prt[j]) continue; if (Math.abs(dep[i]-dep[j])>EDGE) drop[dep[i]>dep[j]?i:j]=1; } }
     for (let i=0;i<N;i++) if (drop[i]) tone[i]=Math.max(0,Math.round(tone[i])-SP.edgeDrop);
@@ -273,8 +274,8 @@
     const seen={}, note=(k,x,y)=>{ (seen[k]=seen[k]||[]).push([x,y]); };
     const line=(l,only)=>{ const a=projVert(l.a[0],l.a[1],l.a[2],B), b=projVert(l.b[0],l.b[1],l.b[2],B); let ax=a.sx-0.5,ay=a.sy-0.5,bx=b.sx-0.5,by=b.sy-0.5; const n=Math.max(1,Math.ceil(Math.max(Math.abs(bx-ax),Math.abs(by-ay))-0.05));
       let px=null; for (let t=0;t<=n;t++){ const u=t/n, x=Math.round(ax+(bx-ax)*u), y=Math.round(ay+(by-ay)*u); if (x<0||x>=W||y<0||y>=H) continue; const i=y*W+x, d=a.d+(b.d-a.d)*u-(l.bias||0);
-        if (only && (!mat[i]||!only.includes(mat[i]))) continue; if (l.fill){ if (!mat[i]){ mat[i]=l.mat; tone[i]=l.tone; dep[i]=d; zw[i]=a.zr+(b.zr-a.zr)*u; prt[i]=-3; } continue; } if (d>=dep[i]) continue;
-        mat[i]=l.mat; tone[i]=l.tone; dep[i]=d; zw[i]=a.zr+(b.zr-a.zr)*u; prt[i]=-2; lock[i]=1; note(l.part,x,y); } };
+        if (only && (!mat[i]||!only.includes(mat[i]))) continue; if (l.fill){ if (!mat[i]){ mat[i]=(LOOK[r.anim]||{})[l.mat]||l.mat; tone[i]=l.tone; dep[i]=d; zw[i]=a.zr+(b.zr-a.zr)*u; prt[i]=-3; } continue; } if (d>=dep[i]) continue;
+        mat[i]=(LOOK[r.anim]||{})[l.mat]||l.mat; tone[i]=l.tone; dep[i]=d; zw[i]=a.zr+(b.zr-a.zr)*u; prt[i]=-2; lock[i]=1; note(l.part,x,y); } };
     const view=[0,-B.ce,B.se], vis=(n)=>{ const t=turn(n,B); return t[1]*view[1]+t[2]*view[2]; };
     for (const l of G.L.filter(l=>l.fill)) line(l);
     for (const l of G.L.filter(l=>/leg/.test(l.part))) line(l);

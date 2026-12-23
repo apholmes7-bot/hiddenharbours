@@ -38,7 +38,7 @@
     leg:   { ramp:['#6e2f14','#96431c','#c25a28','#d67646','#e6976e'] },
     eye:   { ramp:['#07090b','#0c0f12','#14181c','#1c2126','#262c32'] },
   };
-  const N={ swim:{ hdy:0.062, hdz:0.105, na:0.7, ne:0.9, hp:-0.04 }, stand:{ hdy:0.070, hdz:0.120, na:0.7, ne:0.9, hp:-0.04 }, out:{ hdy:0.155, hdz:0.035, na:0.15, ne:0.1, hp:-0.03 }, tall:{ hdy:0.050, hdz:0.175, na:1.2, ne:1.35, hp:0.0 }, low:{ hdy:0.120, hdz:0.070, na:0.4, ne:0.3, hp:0 } };
+  const N={ swim:{ hdy:0.062, hdz:0.105, na:0.7, ne:0.9, hp:-0.04 }, stand:{ hdy:0.070, hdz:0.120, na:0.7, ne:0.9, hp:-0.04 }, out:{ hdy:0.180, hdz:0.035, na:0.15, ne:0.1, hp:-0.03 }, tall:{ hdy:0.050, hdz:0.175, na:1.2, ne:1.35, hp:0.0 }, low:{ hdy:0.120, hdz:0.070, na:0.4, ne:0.3, hp:0 } };
   const W0={ waterZ:0 }, sw=(...o)=>mk({ f:1, pitch:0.02, z:0.030, tl:0.1, ta:0.22 },W0,N.swim,...o), ST=mk({ f:1, pitch:0.16, z:0.165, tl:0.1, ta:0.0, lm:1, fl:[0.022,0], fr:[-0.006,0] },N.stand), st=(...o)=>mk(ST,...o), AIR={ pitch:0.04, tl:0.4 };
   const CLIPS=[
     { id:'fly', n:8, ms:45, loop:1, surface:'air', gull:'fly', motion:{ v:9.0, vz:0, alt:[3,10], note:'fast shallow beats, neck out; the white under the wing flashes on every upstroke' }, pose:i=>mk(AIR,N.out,flyBeat(i,0.80,0.022,{ sweep:0.08 })) },
@@ -74,7 +74,7 @@
     NECK:{ seg:4, r:t=>0.042-0.010*t, mat:(t,s)=>t>0.35?'head':'brown' },
     HEAD:{ root:[0,0.115,0.028], follow:0.4, r:0.044, l:1.30, w:0.86, mat:(i,s)=>s>0.62?'crown':'head', eye:[0.012,0.010], eyeSee:0.22, eyeTone:2, tip:[0,0.110,-0.016],
       bill:(r)=>[{ a:[0.012,0.050,-0.008],b:[0.014,0.104,-0.018],mat:'bill',tone:3 },{ a:[-0.012,0.050,-0.008],b:[-0.014,0.104,-0.018],mat:'bill',tone:3 }], lines:[] },
-    WING:{ root:[0.052,0.055,0.040], arm:0.125, fore:0.145, hand:0.170, chord:[0.150,0.155,0.140,0.095,0.025], lead:0.32, covert:0.55, under:(i,j)=>i===3?'brown':'white', upper:(i,j)=>j===1&&i===1?'violet':'brown',
+    WING:{ root:[0.052,0.055,0.040], arm:0.125, fore:0.145, hand:0.170, chord:[0.140,0.142,0.122,0.078,0.014], lead:0.32, covert:0.55, under:(i,j)=>i===3?'brown':'white', upper:(i,j)=>j===1&&i===1?'violet':'brown',
       shell:[[0.110,0.026,0.054,0.066,0.036,0.074,0.004],[0.055,0.010,0.080,0.086,0.050,0.094,-0.012],[-0.030,0.006,0.080,0.088,0.048,0.094,-0.014],[-0.110,0.005,0.066,0.064,0.042,0.070,0.000],[-0.175,0.004,0.052,0.036,0.040,0.038,0.018],[-0.215,0.002,0.044,0.012,0.038,0.012,0.030]], shellMat:(i,j)=>i===2&&j===2?'violet':'brown' },
     TAIL:{ y:-0.165, z:0.022, len:0.085, quads:(t)=>{ const w=0.028+0.040*t; return [{ p:[[-0.024,0],[0.024,0],[w,0.055],[-w,0.055]], mat:'brown' },{ p:[[-w,0.055],[w,0.055],[0.010,0.085],[-0.010,0.085]], mat:'brown' }]; } },
     LEG:{ hip:[0.032,-0.016,-0.050], up:0.060, low:0.062, track:0.036, foot:[0.046,0.045], web:1, tone:2 },
@@ -248,6 +248,7 @@
   // The herring gull's painter: every surface lands on the nearer step of its five-step ramp under one light from the upper
   // left. New here: a pixel is voted by SS x SS samples (so an edge is not left to where one pixel centre falls).
   let last=null;
+  const LOOK={}; for (const c of SP.CLIPS) if (c.look) LOOK[c.id]=SP.LOOKS[c.look];   // a clip may wear another dress: material names swapped, same shape
   function _paint(r,o){
     const B=camBasis(o), G=facesOf(r,B), WW=W*SS, HH=H*SS, zb=new Float32Array(WW*HH).fill(Infinity), fi=new Int16Array(WW*HH).fill(-1), tn=new Float32Array(WW*HH), zz=new Float32Array(WW*HH);
     const parts=[], pid={}; G.F.forEach((f,q)=>{ if (!(f.part in pid)){ pid[f.part]=parts.length; parts.push(f.part); } f.pi=pid[f.part];
@@ -263,7 +264,7 @@
     for (let y=0;y<H;y++) for (let x=0;x<W;x++){ const cnt=new Map(); let n=0;
       for (let v=0;v<SS;v++) for (let u=0;u<SS;u++){ const i=(y*SS+v)*WW+x*SS+u, q=fi[i]; if (q<0) continue; n++; const f=G.F[q], key=f.show+'|'+f.pi, c=cnt.get(key)||{n:0,t:0,d:0,z:0,f}; c.n++; c.t+=tn[i]; c.d+=zb[i]; c.z+=zz[i]; cnt.set(key,c); }
       if (n<COVER) continue; let best=null; for (const c of cnt.values()) if (!best||c.n>best.n) best=c;
-      const i=y*W+x; mat[i]=best.f.show; tone[i]=clamp(best.t/best.n,0,4); dep[i]=best.d/best.n; zw[i]=best.z/best.n; prt[i]=best.f.pi; }
+      const i=y*W+x; mat[i]=(LOOK[r.anim]||{})[best.f.show]||best.f.show; tone[i]=clamp(best.t/best.n,0,4); dep[i]=best.d/best.n; zw[i]=best.z/best.n; prt[i]=best.f.pi; }
     // depth edges: where one part stands clear in front of another, the far one drops a tone
     const drop=new Uint8Array(N); for (let y=0;y<H;y++) for (let x=0;x<W;x++){ const i=y*W+x; if (!mat[i]) continue; for (const j of [x+1<W?i+1:-1,y+1<H?i+W:-1]){ if (j<0||!mat[j]||prt[i]===prt[j]) continue; if (Math.abs(dep[i]-dep[j])>EDGE) drop[dep[i]>dep[j]?i:j]=1; } }
     for (let i=0;i<N;i++) if (drop[i]) tone[i]=Math.max(0,Math.round(tone[i])-SP.edgeDrop);
@@ -271,8 +272,8 @@
     const seen={}, note=(k,x,y)=>{ (seen[k]=seen[k]||[]).push([x,y]); };
     const line=(l,only)=>{ const a=projVert(l.a[0],l.a[1],l.a[2],B), b=projVert(l.b[0],l.b[1],l.b[2],B); let ax=a.sx-0.5,ay=a.sy-0.5,bx=b.sx-0.5,by=b.sy-0.5; const n=Math.max(1,Math.ceil(Math.max(Math.abs(bx-ax),Math.abs(by-ay))-0.05));
       let px=null; for (let t=0;t<=n;t++){ const u=t/n, x=Math.round(ax+(bx-ax)*u), y=Math.round(ay+(by-ay)*u); if (x<0||x>=W||y<0||y>=H) continue; const i=y*W+x, d=a.d+(b.d-a.d)*u-(l.bias||0);
-        if (only && (!mat[i]||!only.includes(mat[i]))) continue; if (l.fill){ if (!mat[i]){ mat[i]=l.mat; tone[i]=l.tone; dep[i]=d; zw[i]=a.zr+(b.zr-a.zr)*u; prt[i]=-3; } continue; } if (d>=dep[i]) continue;
-        mat[i]=l.mat; tone[i]=l.tone; dep[i]=d; zw[i]=a.zr+(b.zr-a.zr)*u; prt[i]=-2; lock[i]=1; note(l.part,x,y); } };
+        if (only && (!mat[i]||!only.includes(mat[i]))) continue; if (l.fill){ if (!mat[i]){ mat[i]=(LOOK[r.anim]||{})[l.mat]||l.mat; tone[i]=l.tone; dep[i]=d; zw[i]=a.zr+(b.zr-a.zr)*u; prt[i]=-3; } continue; } if (d>=dep[i]) continue;
+        mat[i]=(LOOK[r.anim]||{})[l.mat]||l.mat; tone[i]=l.tone; dep[i]=d; zw[i]=a.zr+(b.zr-a.zr)*u; prt[i]=-2; lock[i]=1; note(l.part,x,y); } };
     const view=[0,-B.ce,B.se], vis=(n)=>{ const t=turn(n,B); return t[1]*view[1]+t[2]*view[2]; };
     for (const l of G.L.filter(l=>l.fill)) line(l);
     for (const l of G.L.filter(l=>/leg/.test(l.part))) line(l);

@@ -14,7 +14,7 @@
     leg:   { ramp:['#6e2f14','#96431c','#c25a28','#d67646','#e6976e'] },
     eye:   { ramp:['#07090b','#0c0f12','#14181c','#1c2126','#262c32'] },
   };
-  const N={ swim:{ hdy:0.062, hdz:0.105, na:0.7, ne:0.9, hp:-0.04 }, stand:{ hdy:0.070, hdz:0.120, na:0.7, ne:0.9, hp:-0.04 }, out:{ hdy:0.155, hdz:0.035, na:0.15, ne:0.1, hp:-0.03 }, tall:{ hdy:0.050, hdz:0.175, na:1.2, ne:1.35, hp:0.0 }, low:{ hdy:0.120, hdz:0.070, na:0.4, ne:0.3, hp:0 } };
+  const N={ swim:{ hdy:0.062, hdz:0.105, na:0.7, ne:0.9, hp:-0.04 }, stand:{ hdy:0.070, hdz:0.120, na:0.7, ne:0.9, hp:-0.04 }, out:{ hdy:0.180, hdz:0.035, na:0.15, ne:0.1, hp:-0.03 }, tall:{ hdy:0.050, hdz:0.175, na:1.2, ne:1.35, hp:0.0 }, low:{ hdy:0.120, hdz:0.070, na:0.4, ne:0.3, hp:0 } };
   const W0={ waterZ:0 }, sw=(...o)=>mk({ f:1, pitch:0.02, z:0.030, tl:0.1, ta:0.22 },W0,N.swim,...o), ST=mk({ f:1, pitch:0.16, z:0.165, tl:0.1, ta:0.0, lm:1, fl:[0.022,0], fr:[-0.006,0] },N.stand), st=(...o)=>mk(ST,...o), AIR={ pitch:0.04, tl:0.4 };
   const CLIPS=[
     { id:'fly', n:8, ms:45, loop:1, surface:'air', gull:'fly', motion:{ v:9.0, vz:0, alt:[3,10], note:'fast shallow beats, neck out; the white under the wing flashes on every upstroke' }, pose:i=>mk(AIR,N.out,flyBeat(i,0.80,0.022,{ sweep:0.08 })) },
@@ -50,7 +50,7 @@
     NECK:{ seg:4, r:t=>0.042-0.010*t, mat:(t,s)=>t>0.35?'head':'brown' },
     HEAD:{ root:[0,0.115,0.028], follow:0.4, r:0.044, l:1.30, w:0.86, mat:(i,s)=>s>0.62?'crown':'head', eye:[0.012,0.010], eyeSee:0.22, eyeTone:2, tip:[0,0.110,-0.016],
       bill:(r)=>[{ a:[0.012,0.050,-0.008],b:[0.014,0.104,-0.018],mat:'bill',tone:3 },{ a:[-0.012,0.050,-0.008],b:[-0.014,0.104,-0.018],mat:'bill',tone:3 }], lines:[] },
-    WING:{ root:[0.052,0.055,0.040], arm:0.125, fore:0.145, hand:0.170, chord:[0.150,0.155,0.140,0.095,0.025], lead:0.32, covert:0.55, under:(i,j)=>i===3?'brown':'white', upper:(i,j)=>j===1&&i===1?'violet':'brown',
+    WING:{ root:[0.052,0.055,0.040], arm:0.125, fore:0.145, hand:0.170, chord:[0.140,0.142,0.122,0.078,0.014], lead:0.32, covert:0.55, under:(i,j)=>i===3?'brown':'white', upper:(i,j)=>j===1&&i===1?'violet':'brown',
       shell:[[0.110,0.026,0.054,0.066,0.036,0.074,0.004],[0.055,0.010,0.080,0.086,0.050,0.094,-0.012],[-0.030,0.006,0.080,0.088,0.048,0.094,-0.014],[-0.110,0.005,0.066,0.064,0.042,0.070,0.000],[-0.175,0.004,0.052,0.036,0.040,0.038,0.018],[-0.215,0.002,0.044,0.012,0.038,0.012,0.030]], shellMat:(i,j)=>i===2&&j===2?'violet':'brown' },
     TAIL:{ y:-0.165, z:0.022, len:0.085, quads:(t)=>{ const w=0.028+0.040*t; return [{ p:[[-0.024,0],[0.024,0],[w,0.055],[-w,0.055]], mat:'brown' },{ p:[[-w,0.055],[w,0.055],[0.010,0.085],[-0.010,0.085]], mat:'brown' }]; } },
     LEG:{ hip:[0.032,-0.016,-0.050], up:0.060, low:0.062, track:0.036, foot:[0.046,0.045], web:1, tone:2 },

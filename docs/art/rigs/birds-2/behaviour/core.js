@@ -18,7 +18,7 @@ function id(s){ let h=FNV>>>0; for (let i=0;i<s.length;i++){ h=(h^s.charCodeAt(i
 function mix(h,v){ v=v>>>0; for (let i=0;i<4;i++){ h=(h^((v>>>(i*8))&255))>>>0; h=Math.imul(h,PRIME)>>>0; } return h; }
 function mulberry(a){ a=(a+0x6D2B79F5)>>>0; let t=Math.imul(a^(a>>>15),1|a); t=((t+Math.imul(t^(t>>>7),61|t))^t)>>>0; return ((t^(t>>>14))>>>0)/4294967296; }
 const unit=(seed,place,species,a,b,tag)=>mulberry(mix(mix(mix(mix(mix(mix(FNV>>>0,seed),place),species),a),b),tag));
-const TAG={ jitter:1, arrive:2, spotU:3, spotV:4, phase:5, count:6, spell:7, travelR:8, travelA:9, rest:10, perch:11, idle:12, dir:13, catch:14, hunt:15, territory:16, alt:17, wheel:18, lag:19, lead:20 };
+const TAG={ jitter:1, arrive:2, spotU:3, spotV:4, phase:5, count:6, spell:7, travelR:8, travelA:9, rest:10, perch:11, idle:12, dir:13, catch:14, hunt:15, territory:16, alt:17, wheel:18, lag:19, lead:20, dress:21 };
 
 /* ---- the calendar ---- */
 const hourOf=(t)=>mod(t,DAY)/HOUR, dayOf=(t)=>Math.floor(t/DAY), birdDay=(t)=>Math.floor((t-3*HOUR)/DAY);   // a bird's day turns at 03:00, when nothing moves
@@ -65,7 +65,7 @@ function flight(sp,a,b,s,from,to,alt){ const L=flightLen(sp,a,b,from,to); if (s<
 function wheel(cx,cy,r,squash,period,phase,s){ const a=6.283185307179586*(s/period+phase), c=Math.cos(a), q=Math.sin(a); return { x:cx+r*c, y:cy+r*squash*q, hx:-q, hy:squash*c }; }
 
 /* ---- small idle turns: every `every` seconds a new choice from a weighted list, the same for ever ---- */
-function idle(ctx,t,list,every,key){ const n=Math.floor(t/every), u=unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n,TAG.idle+100*key); let k=0; for (const [st,w] of list){ k+=w; if (u<k) return { state:st, s:t-n*every }; } return { state:list[0][0], s:t-n*every }; }
+function idle(ctx,t,list,every,key){ const n=Math.floor(t/every), u=unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n,TAG.idle+100*key); let k=0; for (const [st,w] of list){ k+=w; if (u<k){ const c=ctx.sp.states[st], s=t-n*every, len=c.frames*c.ms/1000; return !c.loop&&s>=len ? { state:list[0][0], s:s-len } : { state:st, s }; } } return { state:list[0][0], s:t-n*every }; }
 /* a hashed number between two bounds */
 const pick=(ctx,range,a,b,tag)=>lerp(range[0],range[1],unit(ctx.seed,ctx.ph,ctx.sh,a,b,tag));
 
@@ -76,11 +76,11 @@ function context(seed,region,place,species,slot,world){ return { seed:seed|0, re
 function schedule(seed,region,place,species,slot,t,world){
   const ctx=context(seed,region,place,species,slot,world), none={ here:false,state:null,frame:0,x:0,y:0,z:0,dir:0,hidden:true,surface:null };
   if (!ctx.entry||slot>=ctx.entry.cap) return none;
-  const H=HABITS[species.habit], out=(m)=>({ here:true, state:m.state, frame:frameOf(species,m.state,m.s), x:m.x, y:m.y, z:m.z, dir:m.dir, hidden:!!m.hidden, surface:m.surface||species.states[m.state].surface });
+  const H=HABITS[species.habit], dress=(st)=>{ const H=species.hen; return H&&unit(ctx.seed,ctx.ph,ctx.sh,slot,0,TAG.dress)<H.share ? (H.states[st]||st) : st; }, out=(m)=>{ const st=dress(m.state); return { here:true, state:st, frame:frameOf(species,st,m.s), x:m.x, y:m.y, z:m.z, dir:m.dir, hidden:!!m.hidden, surface:m.surface||species.states[st].surface }; };
   const here=isHere(ctx,t), ch=lastChange(q=>isHere(ctx,q),t,30);
   if (!here){ if (!ch) return none; // on its way out: up and off along the place's own way, seen until it is out of sight
     const m=H(ctx,ch.at); if (m.hidden) return none; const A=[m.x,m.y], w=place.away, B=[A[0]+w[0]*species.flight.out_m,A[1]+w[1]*species.flight.out_m], s=t-ch.at;
-    if (m.wing){ const k=s*species.flight.cruise; if (k>species.flight.out_m) return none; return out(still('fly',s,A[0]+w[0]*k,A[1]+w[1]*k,dirOf(w[0],w[1]),{ z:m.z+Math.min(s*species.flight.climb,species.flight.alt[1]), surface:'air' })); }
+    if (m.wing||m.z>1){ const k=s*species.flight.cruise; if (k>species.flight.out_m) return none; return out(still('fly',s,A[0]+w[0]*k,A[1]+w[1]*k,dirOf(w[0],w[1]),{ z:m.z+Math.min(s*species.flight.climb,species.flight.alt[1]), surface:'air' })); }
     const wet=m.surface==='water', f=flight(species,A,B,s,wet?species.lift_water:'takeoff',wet?species.land_water:'land',species.flight.alt[1]); if (!f||f.state==='land'||f.state==='splash'||f.state==='glide') return none; return out(f); }
   if (ch){ // just come: in from where it left to
     const s=t-ch.at, F=species.flight, T=F.out_m/F.cruise, m0=H(ctx,ch.at+T+1.5), w=place.away, wet=m0.surface==='water', to=wet?species.land_water:'land';
@@ -122,5 +122,8 @@ const boatLead=(speed,length)=>speed<=BOAT.movingMs?0:length*lerp(BOAT.slowLengt
 function boatThreatens(b,x,y,ring,scale){ const sp=hyp(b.vx,b.vy), hl=b.length/2, hb=b.beam/2, lx=x-b.x, ly=y-b.y; if (sp>BOAT.movingMs){ const vx=b.vx/sp, vy=b.vy/sp, a=lx*vx+ly*vy, l=Math.abs(lx*vy-ly*vx); if (l<=hb+BOAT.marginM*scale+ring*scale&&a>=-hl-ring*scale&&a<=hl+boatLead(sp,b.length)*scale) return true; }
   const al=Math.abs(lx*b.bx+ly*b.by), ac=Math.abs(lx*b.by-ly*b.bx); return hyp(Math.max(0,al-hl),Math.max(0,ac-hb))<ring*scale; }
 
-module.exports={ DAY,HOUR,SEASON_DAYS,YEAR_DAYS,GRID,NARROW,TICK,DIR,TAG,clamp01,lerp,smooth,mod,hyp,dirOf,id,mix,mulberry,unit,hourOf,dayOf,birdDay,seasonOf,progressOf,curve,frozen,expected,owns,isHere,lastChange,shoreAt,bedAt,lineAt,frameOf,clipLen,still,flightLen,flight,wheel,idle,pick,HABITS,context,schedule,begin,react,closing,windScale,windAlong,escape,BOAT,boatLead,boatThreatens };
+/* an eagle on the wing: birds under it lift as if he had rushed them. True while it flies within reach_m of them */
+const underEagle=(eagle,x,y,reach_m)=>!!eagle&&eagle.here&&eagle.surface==='air'&&hyp(eagle.x-x,eagle.y-y)<reach_m;
+
+module.exports={ underEagle,DAY,HOUR,SEASON_DAYS,YEAR_DAYS,GRID,NARROW,TICK,DIR,TAG,clamp01,lerp,smooth,mod,hyp,dirOf,id,mix,mulberry,unit,hourOf,dayOf,birdDay,seasonOf,progressOf,curve,frozen,expected,owns,isHere,lastChange,shoreAt,bedAt,lineAt,frameOf,clipLen,still,flightLen,flight,wheel,idle,pick,HABITS,context,schedule,begin,react,closing,windScale,windAlong,escape,BOAT,boatLead,boatThreatens };
 require('./habits.js');

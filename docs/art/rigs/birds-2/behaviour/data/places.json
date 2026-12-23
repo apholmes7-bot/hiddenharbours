@@ -22,6 +22,11 @@
         [80, 71.4]
        ],
        "water": [79, 92, 14, 7]
+      },
+      "eider": {
+       "cap": 22,
+       "typical": 19,
+       "water": [78, 106, 10, 5]
       }
      }
     },
@@ -80,6 +85,12 @@
         [193, -39]
        ],
        "water": [203, -52, 12, 9]
+      },
+      "eider": {
+       "cap": 14,
+       "typical": 11,
+       "water": [206, -66, 10, 5],
+       "seasons": [0.6, 0, 0.8, 1]
       }
      }
     },
@@ -417,6 +428,26 @@
       }
      },
      "territory": "stp_west"
+    },
+    {
+     "id": "birdplace.stp_north_wood",
+     "kind": "tree_line",
+     "centre": [134, 42],
+     "half": [10, 6],
+     "away": [0.301131, 0.953583],
+     "birds": {
+      "eagle": {
+       "cap": 1,
+       "typical": 1.5,
+       "bough": [
+        134,
+        42,
+        6
+       ],
+       "water": [120, 98, 12, 6]
+      }
+     },
+     "territory": "stp_eagle"
     }
    ]
   },
@@ -441,6 +472,11 @@
         [120, -1.9]
        ],
        "water": [112, -14, 18, 7]
+      },
+      "eider": {
+       "cap": 22,
+       "typical": 18,
+       "water": [116, -30, 12, 6]
       }
      }
     },
@@ -461,6 +497,12 @@
         [41, -43]
        ],
        "water": [56, -38, 12, 10]
+      },
+      "eider": {
+       "cap": 14,
+       "typical": 11,
+       "water": [66, -52, 8, 6],
+       "seasons": [0.6, 0.5, 0.8, 1]
       }
      }
     },
@@ -591,6 +633,25 @@
       }
      },
      "freezes": true
+    },
+    {
+     "id": "birdplace.nmc_pine",
+     "kind": "tree_line",
+     "centre": [-58.5, 268.5],
+     "half": [8, 6],
+     "away": [0.6, -0.8],
+     "birds": {
+      "eagle": {
+       "cap": 1,
+       "typical": 1.5,
+       "bough": [
+        -58.5,
+        268.5,
+        6
+       ]
+      }
+     },
+     "territory": "nmc_eagle"
     }
    ]
   }

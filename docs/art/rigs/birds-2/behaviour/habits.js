@@ -84,4 +84,26 @@ HABITS.dabbler=(ctx,t)=>{ const { sp }=ctx, G=sp.dabble, L=G.turn_s, n=Math.floo
   const h=hourOf(t), nap=isNight(ctx,t)||(h>=G.nap_h[0]&&h<G.nap_h[1]&&unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,Math.floor(n/8),TAG.rest)<G.nap_p); if (nap) return still(unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n>>1,TAG.idle)<0.75?'sleep_float':'float',s-T,b[0],b[1],dir);
   const tip=clipLen(sp,'tipup'), at=T+(L-T-tip)*unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n,TAG.hunt)*0.95; if (s>=at&&s<at+tip) return still('tipup',s-at,b[0],b[1],dir);
   const i=C.idle(ctx,t,sp.idle,sp.idle_s,1); if (s<at||s-at-tip>0) return still(i.state,s<at?Math.min(i.s,s-T):Math.min(i.s,s-at-tip),b[0],b[1],dir); return still('float',s,b[0],b[1],dir); };
+/* EIDER: a raft. It drifts slowly; every wave_s the birds go under one after another, the nearest slot first, and pop up again. */
+HABITS.raft=(ctx,t)=>{ const { sp, entry }=ctx, G=sp.raft, L=G.wave_s, n=Math.floor(t/L), s=t-n*L, mid=(k)=>inBox(entry.water,unit(ctx.seed,ctx.ph,ctx.sh,k>>1,1,TAG.spotU),unit(ctx.seed,ctx.ph,ctx.sh,k>>1,1,TAG.spotV)), a=mid(n), b=mid(n+1), q=C.smooth(s/L);
+  const c=ctx.slot%G.across, r=Math.floor(ctx.slot/G.across), J=(tag)=>unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,0,tag)-0.5, x=lerp(a[0],b[0],q)+(c-(G.across-1)/2)*G.spacing_m+(r%2)*0.7+J(TAG.travelR)*0.8, y=lerp(a[1],b[1],q)+(r-1)*G.spacing_m*0.8+J(TAG.travelA)*0.7;
+  const dx=b[0]-a[0], dy=b[1]-a[1], moving=dx!==0||dy!==0, dir=moving?dirOf(dx,dy):mod(Math.floor(unit(ctx.seed,ctx.ph,ctx.sh,n>>1,3,TAG.dir)*8)+(J(TAG.spell)>0.3?1:0),8);
+  if (isNight(ctx,t)) return still('sleep_float',t,x,y,dir); const waves=unit(ctx.seed,ctx.ph,ctx.sh,n,2,TAG.hunt)<G.wave_p;
+  if (waves){ const at=4+ctx.slot*G.lag_s+unit(ctx.seed,ctx.ph,ctx.sh,ctx.slot,n,TAG.lag)*0.8, un=pick(ctx,G.under_s,ctx.slot,n,TAG.spell), cd=clipLen(sp,'dive'), cs=clipLen(sp,'surface'); let u=s-at; if (u>=0){ if (u<cd) return still('dive',u,x,y,dir); u-=cd; if (u<un) return still('dive',cd,x,y,dir,{ hidden:true, surface:'water' }); u-=un; if (u<cs) return still('surface',u,x,y,dir); } }
+  const i=C.idle(ctx,t,sp.idle,sp.idle_s,1); return still(i.state,waves?Math.min(i.s,Math.max(0,s)):i.s,x,y,dir); };
+
+/* EAGLE: sits on one bough and looks down. Now and then, most of all in the morning, it goes out: launch, a few wide rings over the
+   water, one snatch, and back to the bough. */
+HABITS.percher=(ctx,t)=>{ const { sp, entry }=ctx, G=sp.bough, R=round(ctx,t,G.round_s), B=entry.bough, h=B[2], x=B[0], y=B[1], n=R.n, dir=Math.floor(3+unit(ctx.seed,ctx.ph,ctx.sh,n,0,TAG.dir)*3);
+  if (isNight(ctx,t)) return still('sleep',t,x,y,dir,{ z:h }); const hour=hourOf(R.at), go=!!entry.water&&hour>=5.5&&hour<20&&unit(ctx.seed,ctx.ph,ctx.sh,n,0,TAG.hunt)<(hour<11?G.hunt_p[0]:G.hunt_p[1]);
+  if (go){ const W=entry.water, p=inBox(W,unit(ctx.seed,ctx.ph,ctx.sh,n,1,TAG.spotU),unit(ctx.seed,ctx.ph,ctx.sh,n,1,TAG.spotV)), r=G.ring_m, V=sp.flight.cruise, D=hyp(p[0]-x,p[1]-y), out=Math.max(4,D/V), P=6.283185307179586*r/V, rings=pick(ctx,G.rings,0,n,TAG.count)*P, sn=clipLen(sp,'snatch'), ln=clipLen(sp,'launch'), la=clipLen(sp,'land'), top=G.soar_m, down=(top)/2.5;
+    const w0=C.wheel(p[0],p[1],r,1,P,0,0), d0=dirOf(p[0]-x,p[1]-y); let s=R.s-G.sit_s;
+    if (s>=0){ if (s<ln) return still('launch',s,x+(w0.x-x)*0.02*s/ln,y+(w0.y-y)*0.02*s/ln,d0,{ z:h, wing:true }); s-=ln;
+      if (s<out){ const q=s/out; return still(q>0.6?'glide':'fly',s,lerp(x+(w0.x-x)*0.02,w0.x,q),lerp(y+(w0.y-y)*0.02,w0.y,q),d0,{ z:lerp(h,top,q), surface:'air', wing:true }); } s-=out;
+      if (s<rings){ const w=C.wheel(p[0],p[1],r,1,P,0,s); return still('glide',s,w.x,w.y,dirOf(w.hx,w.hy),{ z:top, surface:'air', wing:true }); }
+      const w=C.wheel(p[0],p[1],r,1,P,0,rings); s-=rings; if (s<down) return still('glide',s,lerp(w.x,p[0],s/down),lerp(w.y,p[1],s/down),dirOf(p[0]-w.x,p[1]-w.y),{ z:top*(1-s/down), surface:'air', wing:true }); s-=down;
+      const e=[p[0]-w.x,p[1]-w.y], m=hyp(e[0],e[1])||1, f=[p[0]+e[0]/m*3.2,p[1]+e[1]/m*3.2]; if (s<sn) return still('snatch',s,lerp(p[0],f[0],s/sn),lerp(p[1],f[1],s/sn),dirOf(e[0],e[1]),{ surface:'water', wing:true }); s-=sn;
+      const D2=hyp(x-f[0],y-f[1]), back=Math.max(h/1.2,D2/7), d2=dirOf(x-f[0],y-f[1]), got=unit(ctx.seed,ctx.ph,ctx.sh,n,0,TAG.catch)<G.catch_p; if (s<back){ const q=s/back; return still(got?'carry':'fly',s,lerp(f[0],x,q),lerp(f[1],y,q),d2,{ z:h*q, surface:'air', wing:true }); } s-=back; if (s<la) return still('land',s,x,y,d2,{ z:h, wing:s<la*0.6 }); } }
+  const turn=Math.floor(t/sp.idle_s); if (turn%G.look_every===0) return still('look_down',t-turn*sp.idle_s,x,y,dir,{ z:h });   // the picture always comes round
+  const i=C.idle(ctx,t,sp.idle,sp.idle_s,1); return still(i.state,i.s,x,y,dir,{ z:h }); };
 module.exports=HABITS;
