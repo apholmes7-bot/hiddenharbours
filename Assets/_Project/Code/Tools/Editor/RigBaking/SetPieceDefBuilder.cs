@@ -281,7 +281,10 @@ namespace HiddenHarbours.Tools.RigBaking
             if (kit.ExtraAnchorMembers.Contains("state") && stateValue != null)
             {
                 state = DeckSidecarJson.String(stateValue);
-                if (state == null || state != Str(options, "state")) Problem("anchors.state must equal options.state.");
+                string expected = Str(options, "state");
+                if (expected == null && DeckSidecarJson.Member(options, "open") is bool open)
+                    expected = open ? "open" : "shut";
+                if (state == null || state != expected) Problem("anchors.state must match the baked state or open flag.");
             }
             if (anchorsObj == null) Problem("the block has no anchors object.");
             else
@@ -391,7 +394,7 @@ namespace HiddenHarbours.Tools.RigBaking
                         if (!JsonEquals(DeckSidecarJson.Member(g, member), DeckSidecarJson.Member(block, member)))
                             Problem($"variant {name} differs in shared field {member}.");
                     foreach (string member in new[] { "words", "marks", "path" })
-                        if (!JsonEquals(DeckSidecarJson.Member(anchorsObj, member), DeckSidecarJson.Member(DeckSidecarJson.Member(block, "anchors"), member)))
+                        if (!JsonEquals(SharedAnchor(anchorsObj, member), SharedAnchor(DeckSidecarJson.Member(block, "anchors"), member)))
                             Problem($"variant {name} differs in shared anchors.{member}.");
                     object variantOptions = DeckSidecarJson.Member(variants[v], "options");
                     string variantState = Str(DeckSidecarJson.Member(block, "anchors"), "state");
@@ -405,7 +408,7 @@ namespace HiddenHarbours.Tools.RigBaking
                         var otherOptions = DeckSidecarJson.AsObject(DeckSidecarJson.Member(block, "options"));
                         var changed = baseOptions.Keys.Union(otherOptions.Keys).Where(k =>
                             !JsonEquals(DeckSidecarJson.Member(baseOptions, k), DeckSidecarJson.Member(otherOptions, k))).ToArray();
-                        if (changed.Length != 1 || name != changed[0] + "=" + Str(otherOptions, changed[0]))
+                        if (changed.Length != 1 || name != changed[0] + "=" + OptionText(DeckSidecarJson.Member(otherOptions, changed[0])))
                             Problem("a stateless variant needs one changed option and its member=value name.");
                     }
                     var temp = ScriptableObject.CreateInstance<SetPieceDef>();
@@ -593,6 +596,18 @@ namespace HiddenHarbours.Tools.RigBaking
 
         static string Str(object owner, string key) => DeckSidecarJson.String(DeckSidecarJson.Member(owner, key));
 
+        /// <summary>An option's value as a variant name writes it (<c>member=value</c>): a string as itself, a
+        /// boolean as <c>true</c>/<c>false</c>, a number in invariant form, as the kits' write-today scripts
+        /// print them.</summary>
+        static string OptionText(object value) => value switch
+        {
+            null => null,
+            string s => s,
+            bool b => b ? "true" : "false",
+            IFormattable f => f.ToString(null, System.Globalization.CultureInfo.InvariantCulture),
+            _ => value.ToString(),
+        };
+
         static void OnlyKnown(object obj, string where, ICollection<string> known, Action<string> problem)
         {
             var o = DeckSidecarJson.AsObject(obj);
@@ -636,6 +651,17 @@ namespace HiddenHarbours.Tools.RigBaking
                 return false;
             p = new Vector3((float)x, (float)y, (float)z);
             return true;
+        }
+
+        // The crop moves when the gate shuts. Compare its board in model space, keeping both
+        // projections in their respective gameplay records.
+        static object SharedAnchor(object anchors, string member)
+        {
+            object value = DeckSidecarJson.Member(anchors, member);
+            if (member != "words" || !(value is List<object> words)) return value;
+            return words.Select(w => w is Dictionary<string, object> row
+                ? row.Where(pair => pair.Key != "cornersPx").ToDictionary(pair => pair.Key, pair => pair.Value)
+                : w).ToList();
         }
 
         /// <summary>Structural equality of two parsed documents: same members, same order-free keys, equal

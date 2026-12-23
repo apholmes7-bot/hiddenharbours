@@ -51,6 +51,7 @@ export const BOATS = [
   { rig: 'lobsterCarrierIsoRig.js', sym: 'LobsterCarrierIso', hull: 'lobster_carrier' },
   { rig: 'purseSeinerIsoRig.js', sym: 'PurseSeinerIso', hull: 'purse_seiner' },
   { rig: 'scallopDraggerIsoRig.js', sym: 'ScallopDraggerIso', hull: 'scallop_dragger' },
+  { rig: 'deckBargeIsoRig.js', sym: 'DeckBargeIso', hull: 'deck_barge', towed: true },
   { rig: 'harbourTugIsoRig.js', sym: 'HarbourTugIso', hull: 'harbour_tug' },
 ];
 export const CHARACTER = {

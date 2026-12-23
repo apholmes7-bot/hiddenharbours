@@ -88,6 +88,7 @@ namespace HiddenHarbours.World
                 go.transform.localPosition = piece.Offset;
                 var sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = piece.Sprite;
+                sr.color = new Color(1f, 1f, 1f, piece.Opacity);
                 sr.sortingOrder = piece.SortingOrder;
                 if (def.Material != null) sr.sharedMaterial = def.Material;
                 if (piece.OnlyWhileOpen) _displays.Add(go);

@@ -1,0 +1,967 @@
+{
+ "kit": "drift-weed",
+ "generated": "shore plant rig 6",
+ "scale_px_per_m": 32,
+ "y_foreshorten": 0.643,
+ "conventions": "No outline, no dither, binary alpha, light from the upper left. Flat on the water, seen from the south at 40 degrees. The same straps, blades and tones as the growing plants of shorePlantRig6.js.",
+ "derivedFromRigSha256": "d9209a78e226c47a352dcf1e508a0f1075aee10580fa2053cc98740c5774d5c8",
+ "frame": {
+  "px": "cell-local, origin top-left, +x right, +y down-screen",
+  "m": "metres on the water from the buoy: mx=(x-buoy.x)/32, my=(y-buoy.y)/(32*0.643) (+y toward the south)",
+  "pivot": "buoy: the pixel to set on the water"
+ },
+ "ramp_rows": [
+  "living",
+  "golden",
+  "bleached"
+ ],
+ "ramp_row_note": "The same drawing in three colours. Six tones a row, dark to light.",
+ "species": {
+  "Bladderwrack": {
+   "name": "Bladderwrack",
+   "latin": "Fucus vesiculosus",
+   "note": "Forking straps with air bladders thrown out round a knot, the longer ones trailing",
+   "sheet": "Bladderwrack.png",
+   "cellW": 48,
+   "cellH": 36,
+   "cols": 4,
+   "rows": 3,
+   "ramps": {
+    "living": {
+     "tones": [
+      "#252920",
+      "#322d1d",
+      "#40351e",
+      "#544520",
+      "#705b30",
+      "#968049"
+     ]
+    },
+    "golden": {
+     "tones": [
+      "#33250f",
+      "#4a3517",
+      "#63481e",
+      "#7f5f26",
+      "#a37f30",
+      "#e0b13a"
+     ]
+    },
+    "bleached": {
+     "tones": [
+      "#5a5c4a",
+      "#74765f",
+      "#8f9077",
+      "#aeab90",
+      "#cbc6b2",
+      "#e9e6df"
+     ]
+    }
+   },
+   "variants": [
+    {
+     "cell": 0,
+     "params": {
+      "sizeM": 0.9
+     },
+     "buoy": {
+      "px": [
+       24,
+       17
+      ]
+     },
+     "snags": [
+      {
+       "px": [
+        31,
+        25
+       ],
+       "m": [
+        0.219,
+        0.389
+       ]
+      },
+      {
+       "px": [
+        28,
+        9
+       ],
+       "m": [
+        0.125,
+        -0.389
+       ]
+      },
+      {
+       "px": [
+        13,
+        14
+       ],
+       "m": [
+        -0.344,
+        -0.146
+       ]
+      }
+     ],
+     "dragTail": {
+      "px": [
+       10,
+       20
+      ],
+      "m": [
+       -0.437,
+       0.146
+      ]
+     },
+     "provenance": "measured from the drawn pixels: buoy = the ink pixel nearest the middle of the ink; snags = outer tips at least 60 degrees apart about it; dragTail = the farthest tip"
+    },
+    {
+     "cell": 1,
+     "params": {
+      "sizeM": 1.25
+     },
+     "buoy": {
+      "px": [
+       22,
+       17
+      ]
+     },
+     "snags": [
+      {
+       "px": [
+        7,
+        23
+       ],
+       "m": [
+        -0.469,
+        0.292
+       ]
+      },
+      {
+       "px": [
+        18,
+        6
+       ],
+       "m": [
+        -0.125,
+        -0.535
+       ]
+      },
+      {
+       "px": [
+        39,
+        19
+       ],
+       "m": [
+        0.531,
+        0.097
+       ]
+      }
+     ],
+     "dragTail": {
+      "px": [
+       32,
+       27
+      ],
+      "m": [
+       0.313,
+       0.486
+      ]
+     },
+     "provenance": "measured from the drawn pixels: buoy = the ink pixel nearest the middle of the ink; snags = outer tips at least 60 degrees apart about it; dragTail = the farthest tip"
+    },
+    {
+     "cell": 2,
+     "params": {
+      "sizeM": 0.6
+     },
+     "buoy": {
+      "px": [
+       24,
+       17
+      ]
+     },
+     "snags": [
+      {
+       "px": [
+        21,
+        23
+       ],
+       "m": [
+        -0.094,
+        0.292
+       ]
+      },
+      {
+       "px": [
+        25,
+        11
+       ],
+       "m": [
+        0.031,
+        -0.292
+       ]
+      },
+      {
+       "px": [
+        32,
+        20
+       ],
+       "m": [
+        0.25,
+        0.146
+       ]
+      }
+     ],
+     "dragTail": {
+      "px": [
+       14,
+       15
+      ],
+      "m": [
+       -0.312,
+       -0.097
+      ]
+     },
+     "provenance": "measured from the drawn pixels: buoy = the ink pixel nearest the middle of the ink; snags = outer tips at least 60 degrees apart about it; dragTail = the farthest tip"
+    },
+    {
+     "cell": 3,
+     "params": {
+      "sizeM": 1.05
+     },
+     "buoy": {
+      "px": [
+       22,
+       18
+      ]
+     },
+     "snags": [
+      {
+       "px": [
+        14,
+        26
+       ],
+       "m": [
+        -0.25,
+        0.389
+       ]
+      },
+      {
+       "px": [
+        12,
+        11
+       ],
+       "m": [
+        -0.312,
+        -0.34
+       ]
+      },
+      {
+       "px": [
+        35,
+        22
+       ],
+       "m": [
+        0.406,
+        0.194
+       ]
+      }
+     ],
+     "dragTail": {
+      "px": [
+       27,
+       8
+      ],
+      "m": [
+       0.156,
+       -0.486
+      ]
+     },
+     "provenance": "measured from the drawn pixels: buoy = the ink pixel nearest the middle of the ink; snags = outer tips at least 60 degrees apart about it; dragTail = the farthest tip"
+    }
+   ]
+  },
+  "SugarKelp": {
+   "name": "Sugar Kelp",
+   "latin": "Saccharina latissima",
+   "note": "One or two torn ruffled ribbons with a pale middle and a stub of stalk",
+   "sheet": "SugarKelp.png",
+   "cellW": 64,
+   "cellH": 36,
+   "cols": 3,
+   "rows": 3,
+   "ramps": {
+    "living": {
+     "tones": [
+      "#262014",
+      "#372b18",
+      "#4c3c1d",
+      "#635026",
+      "#806a35",
+      "#a99257"
+     ]
+    },
+    "golden": {
+     "tones": [
+      "#33250f",
+      "#4a3517",
+      "#63481e",
+      "#7f5f26",
+      "#a37f30",
+      "#e0b13a"
+     ]
+    },
+    "bleached": {
+     "tones": [
+      "#5a5c4a",
+      "#74765f",
+      "#8f9077",
+      "#aeab90",
+      "#cbc6b2",
+      "#e9e6df"
+     ]
+    }
+   },
+   "variants": [
+    {
+     "cell": 0,
+     "params": {
+      "sizeM": 1.6
+     },
+     "buoy": {
+      "px": [
+       30,
+       18
+      ]
+     },
+     "snags": [
+      {
+       "px": [
+        7,
+        21
+       ],
+       "m": [
+        -0.719,
+        0.146
+       ]
+      },
+      {
+       "px": [
+        44,
+        15
+       ],
+       "m": [
+        0.438,
+        -0.146
+       ]
+      },
+      {
+       "px": [
+        27,
+        15
+       ],
+       "m": [
+        -0.094,
+        -0.146
+       ]
+      }
+     ],
+     "dragTail": {
+      "px": [
+       55,
+       22
+      ],
+      "m": [
+       0.781,
+       0.194
+      ]
+     },
+     "provenance": "measured from the drawn pixels: buoy = the ink pixel nearest the middle of the ink; snags = outer tips at least 60 degrees apart about it; dragTail = the blade tip"
+    },
+    {
+     "cell": 1,
+     "params": {
+      "sizeM": 2
+     },
+     "buoy": {
+      "px": [
+       28,
+       18
+      ]
+     },
+     "snags": [
+      {
+       "px": [
+        3,
+        22
+       ],
+       "m": [
+        -0.781,
+        0.194
+       ]
+      },
+      {
+       "px": [
+        45,
+        22
+       ],
+       "m": [
+        0.531,
+        0.194
+       ]
+      },
+      {
+       "px": [
+        19,
+        11
+       ],
+       "m": [
+        -0.281,
+        -0.34
+       ]
+      }
+     ],
+     "dragTail": {
+      "px": [
+       60,
+       14
+      ],
+      "m": [
+       1,
+       -0.194
+      ]
+     },
+     "provenance": "measured from the drawn pixels: buoy = the ink pixel nearest the middle of the ink; snags = outer tips at least 60 degrees apart about it; dragTail = the blade tip"
+    },
+    {
+     "cell": 2,
+     "params": {
+      "sizeM": 1.1
+     },
+     "buoy": {
+      "px": [
+       32,
+       17
+      ]
+     },
+     "snags": [
+      {
+       "px": [
+        15,
+        12
+       ],
+       "m": [
+        -0.531,
+        -0.243
+       ]
+      },
+      {
+       "px": [
+        38,
+        21
+       ],
+       "m": [
+        0.188,
+        0.194
+       ]
+      },
+      {
+       "px": [
+        37,
+        16
+       ],
+       "m": [
+        0.156,
+        -0.049
+       ]
+      }
+     ],
+     "dragTail": {
+      "px": [
+       48,
+       20
+      ],
+      "m": [
+       0.5,
+       0.146
+      ]
+     },
+     "provenance": "measured from the drawn pixels: buoy = the ink pixel nearest the middle of the ink; snags = outer tips at least 60 degrees apart about it; dragTail = the blade tip"
+    }
+   ]
+  },
+  "Eelgrass": {
+   "name": "Eelgrass",
+   "latin": "Zostera marina",
+   "note": "A few loose blades, combed one way",
+   "sheet": "Eelgrass.png",
+   "cellW": 32,
+   "cellH": 24,
+   "cols": 4,
+   "rows": 3,
+   "ramps": {
+    "living": {
+     "tones": [
+      "#1c2f24",
+      "#28452b",
+      "#385c31",
+      "#4f773a",
+      "#719347",
+      "#9bb25e"
+     ]
+    },
+    "golden": {
+     "tones": [
+      "#33250f",
+      "#4a3517",
+      "#63481e",
+      "#7f5f26",
+      "#a37f30",
+      "#e0b13a"
+     ]
+    },
+    "bleached": {
+     "tones": [
+      "#5a5c4a",
+      "#74765f",
+      "#8f9077",
+      "#aeab90",
+      "#cbc6b2",
+      "#e9e6df"
+     ]
+    }
+   },
+   "variants": [
+    {
+     "cell": 0,
+     "params": {
+      "sizeM": 0.7
+     },
+     "buoy": {
+      "px": [
+       16,
+       10
+      ]
+     },
+     "snags": [
+      {
+       "px": [
+        4,
+        9
+       ],
+       "m": [
+        -0.375,
+        -0.049
+       ]
+      },
+      {
+       "px": [
+        27,
+        8
+       ],
+       "m": [
+        0.344,
+        -0.097
+       ]
+      },
+      {
+       "px": [
+        14,
+        17
+       ],
+       "m": [
+        -0.062,
+        0.34
+       ]
+      }
+     ],
+     "dragTail": {
+      "px": [
+       6,
+       15
+      ],
+      "m": [
+       -0.312,
+       0.243
+      ]
+     },
+     "provenance": "measured from the drawn pixels: buoy = the ink pixel nearest the middle of the ink; snags = outer tips at least 60 degrees apart about it; dragTail = the farthest tip"
+    },
+    {
+     "cell": 1,
+     "params": {
+      "sizeM": 0.9
+     },
+     "buoy": {
+      "px": [
+       15,
+       12
+      ]
+     },
+     "snags": [
+      {
+       "px": [
+        30,
+        10
+       ],
+       "m": [
+        0.469,
+        -0.097
+       ]
+      },
+      {
+       "px": [
+        1,
+        13
+       ],
+       "m": [
+        -0.437,
+        0.049
+       ]
+      },
+      {
+       "px": [
+        23,
+        19
+       ],
+       "m": [
+        0.25,
+        0.34
+       ]
+      }
+     ],
+     "dragTail": {
+      "px": [
+       2,
+       6
+      ],
+      "m": [
+       -0.406,
+       -0.292
+      ]
+     },
+     "provenance": "measured from the drawn pixels: buoy = the ink pixel nearest the middle of the ink; snags = outer tips at least 60 degrees apart about it; dragTail = the farthest tip"
+    },
+    {
+     "cell": 2,
+     "params": {
+      "sizeM": 0.45
+     },
+     "buoy": {
+      "px": [
+       15,
+       11
+      ]
+     },
+     "snags": [
+      {
+       "px": [
+        18,
+        15
+       ],
+       "m": [
+        0.094,
+        0.194
+       ]
+      },
+      {
+       "px": [
+        17,
+        7
+       ],
+       "m": [
+        0.063,
+        -0.194
+       ]
+      },
+      {
+       "px": [
+        9,
+        11
+       ],
+       "m": [
+        -0.187,
+        0
+       ]
+      }
+     ],
+     "dragTail": {
+      "px": [
+       22,
+       9
+      ],
+      "m": [
+       0.219,
+       -0.097
+      ]
+     },
+     "provenance": "measured from the drawn pixels: buoy = the ink pixel nearest the middle of the ink; snags = outer tips at least 60 degrees apart about it; dragTail = the farthest tip"
+    },
+    {
+     "cell": 3,
+     "params": {
+      "sizeM": 0.8
+     },
+     "buoy": {
+      "px": [
+       15,
+       12
+      ]
+     },
+     "snags": [
+      {
+       "px": [
+        25,
+        6
+       ],
+       "m": [
+        0.313,
+        -0.292
+       ]
+      },
+      {
+       "px": [
+        2,
+        11
+       ],
+       "m": [
+        -0.406,
+        -0.049
+       ]
+      },
+      {
+       "px": [
+        20,
+        15
+       ],
+       "m": [
+        0.156,
+        0.146
+       ]
+      }
+     ],
+     "dragTail": {
+      "px": [
+       29,
+       14
+      ],
+      "m": [
+       0.438,
+       0.097
+      ]
+     },
+     "provenance": "measured from the drawn pixels: buoy = the ink pixel nearest the middle of the ink; snags = outer tips at least 60 degrees apart about it; dragTail = the farthest tip"
+    }
+   ]
+  },
+  "TornMat": {
+   "name": "Torn Mat",
+   "latin": "mixed",
+   "note": "Knotted wrack, bladderwrack, a kelp scrap and eelgrass torn up together",
+   "sheet": "TornMat.png",
+   "cellW": 64,
+   "cellH": 48,
+   "cols": 3,
+   "rows": 3,
+   "ramps": {
+    "living": {
+     "tones": [
+      "#252920",
+      "#343220",
+      "#463d20",
+      "#5e5122",
+      "#7d6a3a",
+      "#968049"
+     ]
+    },
+    "golden": {
+     "tones": [
+      "#33250f",
+      "#4a3517",
+      "#63481e",
+      "#7f5f26",
+      "#a37f30",
+      "#e0b13a"
+     ]
+    },
+    "bleached": {
+     "tones": [
+      "#5a5c4a",
+      "#74765f",
+      "#8f9077",
+      "#aeab90",
+      "#cbc6b2",
+      "#e9e6df"
+     ]
+    }
+   },
+   "variants": [
+    {
+     "cell": 0,
+     "params": {
+      "sizeM": 1.4
+     },
+     "buoy": {
+      "px": [
+       32,
+       24
+      ]
+     },
+     "snags": [
+      {
+       "px": [
+        12,
+        20
+       ],
+       "m": [
+        -0.625,
+        -0.194
+       ]
+      },
+      {
+       "px": [
+        51,
+        26
+       ],
+       "m": [
+        0.594,
+        0.097
+       ]
+      },
+      {
+       "px": [
+        43,
+        14
+       ],
+       "m": [
+        0.344,
+        -0.486
+       ]
+      }
+     ],
+     "dragTail": {
+      "px": [
+       11,
+       28
+      ],
+      "m": [
+       -0.656,
+       0.194
+      ]
+     },
+     "provenance": "measured from the drawn pixels: buoy = the ink pixel nearest the middle of the ink; snags = outer tips at least 60 degrees apart about it; dragTail = the farthest tip"
+    },
+    {
+     "cell": 1,
+     "params": {
+      "sizeM": 2
+     },
+     "buoy": {
+      "px": [
+       32,
+       23
+      ]
+     },
+     "snags": [
+      {
+       "px": [
+        53,
+        33
+       ],
+       "m": [
+        0.656,
+        0.486
+       ]
+      },
+      {
+       "px": [
+        8,
+        28
+       ],
+       "m": [
+        -0.75,
+        0.243
+       ]
+      },
+      {
+       "px": [
+        49,
+        13
+       ],
+       "m": [
+        0.531,
+        -0.486
+       ]
+      }
+     ],
+     "dragTail": {
+      "px": [
+       9,
+       15
+      ],
+      "m": [
+       -0.719,
+       -0.389
+      ]
+     },
+     "provenance": "measured from the drawn pixels: buoy = the ink pixel nearest the middle of the ink; snags = outer tips at least 60 degrees apart about it; dragTail = the farthest tip"
+    },
+    {
+     "cell": 2,
+     "params": {
+      "sizeM": 1.15
+     },
+     "buoy": {
+      "px": [
+       32,
+       23
+      ]
+     },
+     "snags": [
+      {
+       "px": [
+        22,
+        32
+       ],
+       "m": [
+        -0.312,
+        0.438
+       ]
+      },
+      {
+       "px": [
+        45,
+        16
+       ],
+       "m": [
+        0.406,
+        -0.34
+       ]
+      },
+      {
+       "px": [
+        29,
+        16
+       ],
+       "m": [
+        -0.094,
+        -0.34
+       ]
+      }
+     ],
+     "dragTail": {
+      "px": [
+       15,
+       25
+      ],
+      "m": [
+       -0.531,
+       0.097
+      ]
+     },
+     "provenance": "measured from the drawn pixels: buoy = the ink pixel nearest the middle of the ink; snags = outer tips at least 60 degrees apart about it; dragTail = the farthest tip"
+    }
+   ]
+  }
+ }
+}
