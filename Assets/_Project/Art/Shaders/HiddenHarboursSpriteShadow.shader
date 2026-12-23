@@ -478,17 +478,17 @@ Shader "HiddenHarbours/SpriteShadow"
                 }
                 if (a <= 0.0) discard;   // no contribution -> skip (also the night/overcast = 0-alpha case)
 
-                // A foot pool lies on the ground. A projected row can only reach
-                // its original height above the pivot. Clip before stencil ownership.
-                if (_ScreenShade > 0.0)
-                    HHCheckSunReceiver(IN.positionCS.xy, _GroundContact > 0 ? 0 : IN.upFrac * _ShadowUV.z + _ShadowUV.w);
-
                 // THE SHADE ARM: dst *= lerp(1, tint, a) under Blend Zero SrcColor. Every pixel under the
                 // shade loses the same FRACTION of what it had, whoever drew it — which is what makes a
                 // fisher standing in a tree's shadow read shaded. At a == 0 the factor is exactly 1, and
                 // the discard above has already taken that case.
                 if (_ScreenShade > 0.0)
+                {
+                    // A foot pool lies on the ground. Clip an unreachable row
+                    // before this caster can claim it in the stencil.
+                    HHCheckSunReceiver(IN.positionCS.xy, _GroundContact > 0 ? 0 : IN.upFrac * _ShadowUV.z + _ShadowUV.w);
                     return half4(lerp(half3(1.0, 1.0, 1.0), _ShadowColor.rgb, a), 1.0);
+                }
 
                 return half4(_ShadowColor.rgb, a);
             }
