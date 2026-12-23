@@ -33,6 +33,7 @@ What a run prints is written to `checks/out/`, which git ignores.
     proofs/species-<Key>.png        every drawing of a species in every look, beside pass 6
     proofs/two-picture-*.png        the two-picture year beside four separate pictures
     proofs/dead-wood.png            the dead wood, in snow, and what each piece covers on the ground
+    proofs/fallen-leaves.png        leaves on the ground at each step of autumn and under a first snow, leaves in the air
     proofs/headroom.png             two people under the outer boughs of every broadleaf yard tree
     proofs/gate-*.png               the first three trees, at noon, sunset and night, and in one place with a house
 
@@ -116,6 +117,19 @@ back, and the share stays close to the table's: a patch of leaves that would han
 separate one, which drops whole masses at once; the spring is a little plainer, since the separate `thin` picture thins
 every mass by itself. `thin` and `fall` are still drawn on request (`shape: 'thin'`, or `year: 'four'` in the bake).
 
+## What falls
+
+- **A patch of leaves for the ground** under each of the eight leaf-dropping species: whole leaves in ragged drifts, flat, with
+  the ground showing through. It has the tree's own channels and ramp row, so it is lit as the tree is. A leaf **lies once its
+  number is no more than the step's cut**, so the ground fills exactly as the crown empties (within 3 points at every step).
+  `litterOn(key, day, u)` names the step for a day: from the first fall day to the end of winter, nothing from spring on. Snow
+  covers it from the edge in. `litterAt(key, { step, snow })` is the reference.
+- **A leaf in the air**, four shapes shared by the eight species, four frames each: its face, half turned, on edge, its back.
+  `leafBit(key, frame, { variant })`, in the tree's own peak colour. One flat tone a frame. Larger than life, or it would be
+  two pixels.
+- **A clump of snow sliding off a bough**, four frames: it leans, slides, falls in two, breaks up. Plain snow white,
+  with no painted shade. `snowBit(frame)`.
+
 ## Shadow
 
 As pass 6: one flat silhouette, sheared from the pivot by the game, and no disc and no pool at the foot; the root-flare
@@ -127,8 +141,8 @@ game a plain rule).
 
 As the game stores a tree (10 bytes a pixel in all). `checks/run.js memory` counts it from the cells.
 
-**57.29 MB, against a limit of 70.55 MB** (today's eleven species). With four pictures instead of two it would be 100.28 MB.
-By habit: mature 35.27, yard 17.94, coast 2.80, dead wood 1.28. The dearest are the red oak (11.10), the red maple
+**58.18 MB, against a limit of 70.55 MB** (today's eleven species). With four pictures instead of two it would be 101.17 MB.
+By habit: mature 35.27, yard 17.94, coast 2.80, dead wood 1.28; and what falls 0.89. The dearest are the red oak (11.10), the red maple
 (8.24) and the sugar maple (8.20). The table by species is in [`../tree-pass-7-intake.md`](../tree-pass-7-intake.md).
 
 ## Checks
@@ -137,7 +151,7 @@ Pass 6's carried forward: `contract` (what the game depends on is pass 6's, word
 `lit`, `hue`, `bark`, `joined`, `pivot`, `seasons`, `lamp`, `shadow`, `snowedge`, `fruit`, `bakes`, `sums`.
 
 New: `outlines`, `trunks`, `headroom`, `coast`, `masses`, `feet`, `greens`, `leafsize`, `memory`, `same`, `twopicture`,
-`footprints`; and `light`, which only measures. `broken` breaks each new rule on purpose, in memory, and passes only if
+`footprints`, `litter`; and `light`, which only measures. `broken` breaks each new rule on purpose, in memory, and passes only if
 its check then fails.
 
 Where a check bends, and why:
@@ -166,5 +180,8 @@ Looked at at 1x, sheet by sheet.
 - **The two shore drawings of a species lean alike.** Ten in a row read as one gust. Mix species along a shore.
 - **The broken trunk's one stub** is small and easily lost at 1x.
 - **The apple** bears few apples: a fruit may not leave a scrap of leaf beside it, and small leaves leave few places.
+- **The leaves on the ground** are one drawing a species, sized to its wood form: under a yard tree one patch is too small, and
+  the same patch under every tree of a grove would show. The red maple's has grey-brown leaves in it that read a little like
+  stones; they are pass 6's own late-autumn tones.
 - **Snow-covered tops against snow.** A spruce's white tip vanishes into white ground behind it, so its last dark flecks can
   look loose. They are joined; the snow between is the ground's own white.

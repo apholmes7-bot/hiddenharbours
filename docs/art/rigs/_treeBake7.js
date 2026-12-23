@@ -14,17 +14,22 @@
      <Key>_<habit>_<shape>_normal.png   view-space normal, R x · G y-up · B toward camera, one value per leaf
      <Key>_<habit>_<shape>_form.png     R mass east · G mass height · B material << 4 | step << 2 | self-shadow · A turn order
      <Key>_<habit>_<shape>_snow.png     the cover x 254 at which the pixel turns to snow (64 · 128 · 200 · 255 never)
+     <Key>_litter.png, _mask, _normal, _form, _snow    a leaf-dropping tree's leaves on the ground, one patch, same channels:
+                                a leaf lies once its form A is no more than the step's cut; snow hides it, it never whitens
+     <Key>_leaf.png                     its leaf in the air: four frames across, a row a peak colour (8 px cells)
+     Snow_clump.png                     snow sliding off a bough: four frames (16 px cells)
      <Key>_ramps.png                    the ramp table: a row per state, 4 tones x 6 materials (24 px wide; 28 for a tree with fruit)
 
    year: 'two' (the default)   a leaf-dropping tree is baked as `full` and `bare`; every step between them is read from the
                                two by the numbers already in the full sheet's form A (see LEAF_STEPS in Trees7.json)
          'four'                `thin` and `fall` as well, for a reader that swaps whole sheets as pass 6's does today
    shapes: [...]               just those
+   falls: false                no litter, leaf or snow sheets (they are also left out when habits or shapes are named)
 
    Also writes Trees7.json: the placement contract, the channel meanings, the leaf steps, the ground footprints of the dead
    wood, and per species the states, shapes, ramps and the season table.
 
-   opts: { dir, species[], habits[], shapes[], year, channels[], createCanvas, saveFile, writePng, writeText, log } */
+   opts: { dir, species[], habits[], shapes[], year, falls, channels[], createCanvas, saveFile, writePng, writeText, log } */
 globalThis.TREE_BAKE7 = async function (o) {
   o = o || {};
   const R = globalThis.TreeRig7;
@@ -88,6 +93,17 @@ globalThis.TREE_BAKE7 = async function (o) {
         log(stem + '  ' + spec.variants + ' x ' + cw + 'x' + ch + ' cell · pivot ' + spec.pivot.join(',') + ' · ' + spec.metres + ' m');
       }
     }
+  }
+  if (o.falls !== false && !o.habits && !o.shapes) {   // what falls: the ground patch and the bits in the air
+    contract.falls = { rule: 'a leaf lies on the ground once its form A is no more than the cut of the step litterOn(key, day, u) names: the tree\'s own from its first fall day to the end of winter, nothing from spring on; not drawn where the snow byte says it is under snow; lit as foliage in the ramp row `state`; casts nothing',
+      leafCell: R.BIT_CELL, snowCell: R.SNOW_CELL, frames: 4, species: {} };
+    for (const key of species) { if (!R.LITTER[key]) continue; const fr = R.litter(key), rows = 1 + (R.byKey[key].peaks || []).length, [w, h] = R.BIT_CELL;
+      for (const c of channels) { await writePng(dir + key + '_litter' + (c === 'albedo' ? '' : '_' + c) + '.png', fr.w, fr.h, R.channel(fr, c)); files++; }
+      const px = new Uint8ClampedArray(w * 4 * h * rows * 4); for (let v = 0; v < rows; v++) for (let f = 0; f < 4; f++) { const b = R.leafBit(key, f, { variant: v }).rgba; for (let y = 0; y < h; y++) px.set(b.subarray(y * w * 4, (y + 1) * w * 4), ((v * h + y) * w * 4 + f * w) * 4); }
+      await writePng(dir + key + '_leaf.png', w * 4, h * rows, px); files++;
+      contract.falls.species[key] = { cell: [fr.w, fr.h], pivot: fr.pivot, state: fr.state, leafRows: rows }; }
+    const [w, h] = R.SNOW_CELL, px = new Uint8ClampedArray(w * 4 * h * 4); for (let f = 0; f < 4; f++) { const b = R.snowBit(f).rgba; for (let y = 0; y < h; y++) px.set(b.subarray(y * w * 4, (y + 1) * w * 4), (y * w * 4 + f * w) * 4); }
+    await writePng(dir + 'Snow_clump.png', w * 4, h, px); files++;
   }
   if (writeText) await writeText(dir + 'Trees7.json', JSON.stringify(contract, null, 1));
   log('— ' + files + ' PNGs + Trees7.json → ' + dir);

@@ -6,11 +6,12 @@
     "TRUNK, CANOPY and FOOTPRINT hold one entry a drawing",
     "LEAF_STEPS",
     "FOOTPRINT on dead wood",
+    "LITTER on a leaf-dropping tree",
     "SHAPES lists what is baked; SHAPES_ON_REQUEST the rest"
   ],
   "rig": "Art/treeIsoRig7.js",
   "exportSymbol": "TreeRig7",
-  "derivedFromRigSha256": "e82f1e2c4629cafb34069304a7a170cced682ff028878e4bfdda59d5b47b093b",
+  "derivedFromRigSha256": "0ae7c897670733ccec0983609ad700492de4990f693c49f6588e15ac955ea945",
   "species": "DeadSpruce",
   "frame": {
     "units": "metres (scene)",

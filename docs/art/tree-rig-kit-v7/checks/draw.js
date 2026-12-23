@@ -21,11 +21,13 @@ function shadow(im, rig, fr, sky, fx, fy, mask, over) {
   for (let y = 0; y < c.h; y++) for (let x = 0; x < c.w; x++) { if (!c.a[y * c.w + x]) continue; const X = fx + c.x0 + x, Y = fy + c.y0 + y; if (X < 0 || Y < 0 || X >= im.w || Y >= im.h) continue; const k = Y * im.w + X; if (mask[k]) continue; mask[k] = 1; const d = k * 4; const s = shade([im.rgba[d], im.rgba[d + 1], im.rgba[d + 2]]); im.rgba[d] = s[0]; im.rgba[d + 1] = s[1]; im.rgba[d + 2] = s[2]; }
 }
 const boxOf = (fr) => { let x0 = fr.w, x1 = -1, y0 = fr.h, y1 = -1; for (let i = 0; i < fr.w * fr.h; i++) if (fr.part[i] >= 0) { const x = i % fr.w, y = (i / fr.w) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } return { x0, x1, y0, y1 }; };
+// the leaves on the ground under a tree at its leaf step, in the row the tree wears late in autumn; none under a full crown
+const fallen = (im, it, sky, x, y) => { if (!it.litter || (it.rig || R) !== R || !R.LITTER[it.key]) return; const fr = R.litterAt(it.key, { step: it.step || 'full', snow: it.snow }); L.blit(im, { w: fr.w, h: fr.h, rgba: R.light(fr, sky, { state: fr.state, u: it.u }) }, x - fr.pivot[0], y - fr.pivot[1]); };
 // one tree on its own patch of ground: item = { rig, key, habit, variant, state, snow, u }
 function plate(it, sky, o) {
   o = o || {}; const rig = it.rig || R, fr = frameOf(rig, it.key, it), b = boxOf(fr), pad = o.pad == null ? 14 : o.pad, up = o.h ? o.h - 18 : fr.pivot[1] - b.y0 + 8, g = lit(sky, it.snow ? SNOWG : GROUND);
-  const lx = Math.max(pad, (o.half || 0) - (0)), left = o.half || (fr.pivot[0] - b.x0 + pad), right = o.half || (b.x1 - fr.pivot[0] + pad), im = L.img(left + right, up + 18, g), mask = new Uint8Array(im.w * im.h);
-  shadow(im, rig, fr, sky, left, up, mask); L.blit(im, { w: fr.w, h: fr.h, rgba: rig.light(fr, sky, { state: it.state, snow: it.snow || 0, u: it.u, lamps: it.lamps }) }, left - fr.pivot[0], up - fr.pivot[1]); return im;
+  const lx = Math.max(pad, (o.half || 0) - (0)), left = o.half || (fr.pivot[0] - b.x0 + pad), right = o.half || (b.x1 - fr.pivot[0] + pad), im = L.img(left + right, up + (o.below || 18), g), mask = new Uint8Array(im.w * im.h);
+  fallen(im, it, sky, left, up); shadow(im, rig, fr, sky, left, up, mask); L.blit(im, { w: fr.w, h: fr.h, rgba: rig.light(fr, sky, { state: it.state, snow: it.snow || 0, u: it.u, lamps: it.lamps }) }, left - fr.pivot[0], up - fr.pivot[1]); return im;
 }
 // HOUSE and PEOPLE, drawn by their own rigs in their own afternoon light, then graded by the sky's middle band
 let H = null, C = null;
@@ -36,6 +38,7 @@ const NIGHTK = (sky) => { const m = R.lightColours(sky)[2]; return m; };
 function scene(o, sky) {
   const im = L.img(o.w, o.h, [0, 0, 0]); for (let y = 0; y < o.h; y++) for (let x = 0; x < o.w; x++) { const c = lit(sky, o.ground(x, y)), d = (y * o.w + x) * 4; im.rgba[d] = c[0]; im.rgba[d + 1] = c[1]; im.rgba[d + 2] = c[2]; im.rgba[d + 3] = 255; }
   const items = o.items.slice().sort((a, b) => a.y - b.y || a.x - b.x), mask = new Uint8Array(o.w * o.h);
+  for (const it of items) if (it.tree) fallen(im, it.tree, sky, it.x, it.y);
   for (const it of items) if (it.tree) { it.fr = frameOf(it.tree.rig || R, it.tree.key, it.tree); shadow(im, it.tree.rig || R, casterOf(it.tree.rig || R, it.tree.key, it.tree, it.fr), sky, it.x, it.y, mask); }
   for (const it of items) if (it.box && sky.sunI > 0.15) { const sh = R.shearOf(sky) || [0, 0], hh = it.box.h; for (let q = 0; q <= hh; q++) for (let k = 0; k <= it.box.n; k++) { const t = k / it.box.n, X = Math.round(it.x + it.box.x0 + (it.box.x1 - it.box.x0) * t + q * sh[0]), Y = Math.round(it.y + it.box.y0 + (it.box.y1 - it.box.y0) * t + q * sh[1]); if (X < 0 || Y < 0 || X >= o.w || Y >= o.h) continue; const i = Y * o.w + X; if (mask[i]) continue; mask[i] = 1; const d = i * 4, s = shade([im.rgba[d], im.rgba[d + 1], im.rgba[d + 2]]); for (let c = 0; c < 3; c++) im.rgba[d + c] = s[c]; } }
   for (const it of items) {

@@ -46,7 +46,7 @@ function draw(name, pass, season, sky) {
   const S = SCENES[name], snow = season === 'snow' ? 1 : 0, items = [], day = DAY[season];
   for (const t of S.trees) { const u = h2(t.x, t.y), k = pass === 7 ? t.key : OLD[t.key] || t.key, sp = pass === 7 ? R.byKey[k] : D.rig6().byKey[k]; if (!sp) continue; const st = sp.dead ? 'bare' : (pass === 7 ? R : D.rig6()).seasonAt(k, day, u).state, step = pass === 7 && !sp.dead && !sp.evergreen ? R.leavesAt(k, day, u).step : null;
     const drawings = pass === 7 ? 1 : D.rig6().VARIANTS;
-    items.push({ x: t.x, y: t.y, tree: Object.assign(pass === 7 ? { key: k, habit: t.habit, variant: t.variant, step } : { rig: D.rig6(), key: k, variant: (t.variant + (t.habit === 'mature' ? 0 : 2)) % drawings }, { state: st, snow, u }) }); }
+    items.push({ x: t.x, y: t.y, tree: Object.assign(pass === 7 ? { key: k, habit: t.habit, variant: t.variant, step, litter: season === 'autumn' } : { rig: D.rig6(), key: k, variant: (t.variant + (t.habit === 'mature' ? 0 : 2)) % drawings }, { state: st, snow, u }) }); }
   if (S.house) items.push({ x: S.house.x, y: S.house.y, sprite: D.house(S.house.dir, { preset: S.house.preset }) });
   for (const p of S.people) items.push({ x: p.x, y: p.y, sprite: D.person(p.who, p.dir) });
   return D.scene({ w: S.w, h: S.h, ground: snow ? S.bareGround : S.ground, items }, SKIES[sky || 'noon']);

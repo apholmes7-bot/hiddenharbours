@@ -30,7 +30,10 @@ pass 6, value by value. The top bit of `_form` blue is never set, so today's sha
 | `TreeKit6Plant`, `TreeStateRenderer.Stage` | `"mature"` is fixed in the planter; a planted tree now has a habit and a drawing |
 | `TreeSheetCleanup` | see "The bake's clean-up" below |
 
-Baked: `TREE_BAKE7({ dir, year: 'two' })` writes 255 PNGs and `Trees7.json`. `year: 'four'` adds `thin` and `fall`, which is
+Three more kinds of sheet are new and optional, for what falls (section 5): `<Key>_litter[_mask|_normal|_form|_snow].png`,
+`<Key>_leaf.png` and `Snow_clump.png`. `falls: false` leaves them out.
+
+Baked: `TREE_BAKE7({ dir, year: 'two' })` writes 304 PNGs and `Trees7.json`. `year: 'four'` adds `thin` and `fall`, which is
 all today's reader needs.
 
 ## 2. New species
@@ -55,7 +58,7 @@ all today's reader needs.
 ## 3. The two-picture year (the reader change)
 
 A leaf-dropping tree needs `full` and `bare` only. Until the reader changes, bake with `year: 'four'` and today's reader
-works, at the cost in section 5.
+works, at the cost in section 6.
 
 The number that says when a leaf comes and goes is **the alpha of the full sheet's `_form`**, which today's shader already
 reads as `order` for the colour turn. Its meaning does not change.
@@ -107,7 +110,23 @@ The steps are chosen by the day, so a tree changes between days, not while the p
 - **Coast trees lean and the shader's wind leans them more.** The sheets carry the lean of years; the shader's sway is on top.
   They may want less sway than a wood tree. That is a value to tune in the game, and it was not tried.
 
-## 5. Memory
+## 5. What falls (optional; nothing else waits for it)
+
+- **Leaves on the ground.** One flat patch for each leaf-dropping species, its pivot under the trunk foot. It is lit as the tree
+  is, in the ramp row the sidecar names (`LITTER.ramp_state`) and the tree's own peak colour. It casts no shadow and stops
+  nobody.
+  - It is read the other way round from the crown: a texel is drawn where its `_form` alpha is **no more than** the cut.
+  - The cut comes from `litterOn(key, day, u)`, not from `leavesAt`: leaves lie from the first fall day to the end of winter.
+    In spring the crown fills by the same steps, and the ground must not follow it.
+  - Snow **hides** it: do not draw a texel whose snow byte is no more than the cover. It must not be whitened as a tree is.
+  - It lies above the ground tiles and below every shadow, person and trunk.
+  - One patch fits a wood tree. Under a yard tree lay two or three, moved apart and mirrored. It may always be mirrored.
+  - It is one more thing to draw for every leaf-dropping tree, in autumn and winter only. That cost was not measured.
+- **Leaves in the air.** `<Key>_leaf.png`: 8 px cells, four frames across, a row for each peak colour. Plain colour, no
+  channels, so tint them with the day as other small bits are. A few at a time, only while the tree is at `most`, `half` or `few`.
+- **Snow off a bough.** `Snow_clump.png`: 16 px cells, four frames: it leans, slides, falls in two, breaks up.
+
+## 6. Memory
 
 At 10 bytes a pixel, as the game holds a tree today (`checks/run.js memory`).
 
@@ -128,16 +147,17 @@ At 10 bytes a pixel, as the game holds a tree today (`checks/run.js memory`).
 | SugarMaple (two pictures) | 5.37 (180 x 373) | 2.82 (241 x 293) |  | 8.20 |
 | WhiteSpruce | 1.58 (125 x 316) | 0.75 (148 x 252) | 0.39 (121 x 162) | 2.72 |
 | Dead wood, eight drawings | | | | 1.28 |
-| **All** | **35.27** | **17.94** | **2.80** | **57.29** |
+| What falls | | | | 0.89 |
+| **All** | **35.27** | **17.94** | **2.80** | **58.18** |
 | Limit (pass 6 today) | | | | 70.55 |
-| Left over | | | | 13.26 |
-| The same with four pictures | | | | 100.28 |
+| Left over | | | | 12.37 |
+| The same with four pictures | | | | 101.17 |
 
 Nothing was cut to get there. No sheet side is near 2048 px (the widest is 924 px). The two-picture year is what pays
-for the new habits: **taking pass 7 in with four pictures costs 100.3 MB, 29.7 MB over the limit.** To run on today's reader
-within the limit, bake only the `mature` habit and the apple first: 64.2 MB with four pictures.
+for the new habits: **taking pass 7 in with four pictures costs 101.2 MB, 30.6 MB over the limit.** To run on today's reader
+within the limit, bake only the `mature` habit and the apple first: 64.2 MB with four pictures, without what falls.
 
-## 6. Placing them
+## 7. Placing them
 
 Not done here, and the reason the habits exist.
 
@@ -152,13 +172,14 @@ Not done here, and the reason the habits exist.
   someone cuts wood.
 - **A replant must choose habits, not only swap sheets.** Today's trees are all `mature`, the yards' too.
 
-## 7. In order
+## 8. In order
 
 1. Bake with four pictures, `mature` and the apple only, and look at a grove plate against pass 6. No reader change.
 2. The two-picture reader, on the red maple, against the reference bytes and beside four pictures.
 3. The Defs, the importer and the renderer by habit; then `yard`, `coast` and the new species.
 4. Dead wood: its shadow class, its sort rule, its footprints.
 5. The replant, with a dry run first, as pass 6 did it.
+6. What falls, last: the ground patch first, then the leaf and the snow.
 
 ## What could not be checked here
 

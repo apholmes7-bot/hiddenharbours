@@ -16,6 +16,7 @@
    frame(key, { habit, variant, state | shape, snow, sway, wind })  → the drawing: per pixel part, material, normal, order
    channel(frame, 'albedo' | 'mask' | 'normal' | 'form' | 'snow')   → the baked sheets (pass 6's meanings, unchanged)
    light(frame, sky, { state, u, snow, lamps })                     → the picture, as the game's shader makes it
+   litterAt(key, { step, snow })  → the leaves on the ground, a frame like a tree's · litterOn(key, day, u) → its step that day · leafBit(key, frame) · snowBit(frame)
    castShadow(frame, sky) · seasonAt(key, day, u) · peakOf(key, u) · rampRows(key) · sheetSpec(key, habit)
 
    A species is a row of data: its size, its colours, its year, and for each habit how it grows (`grow`), with one entry in
@@ -2060,6 +2061,75 @@
     const l = leafStep(step); return { step, cut: l.cut, shadow: l.shadow, state: a.state, from: a.from, to: a.to, turn: a.turn, wind: a.wind };
   }
 
+  // ---- WHAT FALLS: leaves on the ground, a leaf in the air, a clump of snow ---------------------------------------------
+  // A PATCH is a drawing like a tree's, flat on the ground under it: drifts of whole leaves with a ragged edge and the ground
+  // showing through. It lies flat (one normal, straight up) and shades nothing, so a leaf is told from the next by its tone. It has the tree's own channels and is lit by the tree's own rule, in
+  // the ramp row the tree wears. Form A is the same number as in the crown, read the other way: a leaf LIES once its number
+  // is no more than the step's cut, so what leaves the crown is what lands. Snow does not whiten a patch, it hides it.
+  //            leaf px (across, down), how far the mat runs (1 = the crown's edge), colour groups px, which single leaf
+  const LITTER = {
+    RedMaple: { leaf: [8, 5], run: 1.0, group: 26, bit: 'palm' }, SugarMaple: { leaf: [8, 5], run: 1.0, group: 30, bit: 'palm' },
+    RedOak: { leaf: [8, 5], run: 0.95, group: 30, bit: 'lobed' }, WhiteBirch: { leaf: [6, 4], run: 1.0, group: 22, bit: 'round' },
+    TremblingAspen: { leaf: [6, 4], run: 1.05, group: 22, bit: 'round' }, AppleTree: { leaf: [6, 4], run: 0.9, group: 20, bit: 'round' },
+    MountainAsh: { leaf: [6, 3], run: 0.95, group: 16, bit: 'sliver' }, Tamarack: { leaf: [9, 3], run: 1.0, group: 24, bit: 'sliver' },
+  };
+  const LITTER_OPEN = 0.52, LITTER_FALL = 0.42, LITTER_TONE = 0.46, LITTER_SNOW = [64, 128];   // the share of the crown's ground left bare; how much the mat thins toward the edge; the share of leaves one step down (turned over, or under another); the cover that hides it, edge first
+  function smooth2(x, y, k) { const X = Math.floor(x), Y = Math.floor(y), u = x - X, v = y - Y, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v); return lerp(lerp(lh(X, Y, k), lh(X + 1, Y, k), a), lerp(lh(X, Y + 1, k), lh(X + 1, Y + 1, k), a), b); }
+  function litter(key) {
+    const sp = need(key), L = LITTER[key]; if (!L) throw new Error('TreeRig7: ' + key + ' drops no leaves');
+    const T = model(key, { variant: 0 }), k0 = hashKey(key) % 9973, rx = Math.round(T.env.r[0] * L.run), ry = Math.round(rx * SE * 0.9), W = rx * 2 + 4, Hh = ry * 2 + 4, N = W * Hh, px = W >> 1, py = Hh >> 1;
+    const [lw, ld] = L.leaf, seeds = [], at = new Map();
+    for (let gy = -1; gy <= Hh / ld; gy++) for (let gx = -1; gx <= W / lw; gx++) {
+      const x = (gx + 0.5 + (lh(gx, gy, k0) - 0.5) * 1.1) * lw, y = (gy + 0.5 + (lh(gx, gy, k0 + 1) - 0.5) * 1.1) * ld, e = Math.hypot((x - px) / rx, (y - py) / ry);
+      const mat = smooth2(x / 22, y / 22 / SE, k0 + 2) * 0.55 + smooth2(x / 10, y / 10 / SE, k0 + 3) * 0.45, f = mat - LITTER_FALL * e * e;
+      const S = { x, y, e, f, i: seeds.length, a: lh(gx, gy, k0 + 4), b: lh(gx, gy, k0 + 5), t: smooth2(x / 9, y / 9 / SE, k0 + 6) * 0.6 + lh(gx, gy, k0 + 8) * 0.4 }; seeds.push(S); at.set(gx + ',' + gy, S); }
+    const inside = seeds.filter(S => S.e < 1).sort((a, b) => b.f - a.f), keep = new Set(inside.slice(0, Math.round(inside.length * (1 - LITTER_OPEN))));
+    // every px goes to its nearest leaf; the ground is what the leaves that did not land leave open
+    const own = new Int32Array(N).fill(-1), IN = 2;
+    for (let y = IN; y < Hh - IN; y++) for (let x = IN; x < W - IN; x++) { const gx = Math.floor(x / lw), gy = Math.floor(y / ld); let b = null, bd = 1e9;
+      for (let j = -2; j <= 2; j++) for (let q = -2; q <= 2; q++) { const S = at.get((gx + q) + ',' + (gy + j)); if (!S) continue; const d = Math.hypot((x - S.x) / lw, (y - S.y) / ld); if (d < bd) { bd = d; b = S; } }
+      if (b && keep.has(b) && bd < 0.78) own[y * W + x] = b.i; }
+    // a leaf is only what a 2 x 2 of its own can cover: no thread and no crumb
+    for (let pass = 0; pass < 3; pass++) { const ok = new Uint8Array(N); for (let y = 0; y < Hh - 1; y++) for (let x = 0; x < W - 1; x++) { const i = y * W + x, v = own[i]; if (v >= 0 && own[i + 1] === v && own[i + W] === v && own[i + W + 1] === v) ok[i] = ok[i + 1] = ok[i + W] = ok[i + W + 1] = 1; } for (let i = 0; i < N; i++) if (!ok[i]) own[i] = -1; }
+    const down = [...new Set(own)].filter(v => v >= 0).map(v => seeds[v]).sort((a, b) => (b.f + b.a * 0.12) - (a.f + a.a * 0.12)), n = down.length, parts = [], part = new Int32Array(N).fill(-1), idx = new Map();   // the middle fills first
+    down.forEach((S, i) => { idx.set(S.i, i); const g = smooth2(S.x / L.group, S.y / L.group / SE, k0 + 7) + (S.b - 0.5) * 0.25;
+      parts.push({ kind: 'clump', c: [S.x - px, (S.y - py) / SE, 0], g: 0, depth: S.y, mat: g < 0.5 ? MAT.FOL_A : MAT.FOL_B, nv: UPV,
+        brk: S.t < LITTER_TONE ? STEP.DARK : STEP.NONE, order: 1 + Math.round(i / Math.max(1, n - 1) * 253), snow: LITTER_SNOW[S.e > 0.6 ? 0 : 1] }); });
+    const fr = { key, sp, T, habit: 'ground', shape: 'fall', state: sp.states.indexOf('fall') >= 0 ? 'fall' : 'peak', w: W, h: Hh, pivot: [px, py], parts, part, depth: new Float32Array(N).fill(-1e9), mat: new Uint8Array(N), brk: new Uint8Array(N), occ: new Uint8Array(N), order: new Uint8Array(N), snow: new Uint8Array(N).fill(255), leaf: new Int32Array(N).fill(-1), hz: new Float32Array(N), wr: new Float32Array(N), nv: new Float32Array(N * 3), face: new Int32Array(N).fill(-1), zmin: 0, zmax: Hh, litter: true };
+    for (let i = 0; i < N; i++) { if (own[i] < 0) continue; const q = idx.get(own[i]), p = parts[q]; part[i] = q; fr.leaf[i] = q; fr.depth[i] = p.depth; fr.mat[i] = p.mat; fr.brk[i] = p.brk; fr.order[i] = p.order; fr.snow[i] = p.snow; for (let c = 0; c < 3; c++) fr.nv[i * 3 + c] = p.nv[c]; }
+    return fr;
+  }
+  // the patch as it lies at a leaf step, under this much snow: the leaves still in the crown are not there, nor what snow hides
+  function litterAt(key, o) {
+    o = o || {}; const fr = litter(key), cut = leafStep(o.step || 'none').cut, sb = Math.round(clamp(o.snow || 0, 0, 1) * 254);
+    for (let i = 0; i < fr.part.length; i++) if (fr.part[i] >= 0 && (fr.order[i] > cut || (sb > 0 && fr.snow[i] <= sb))) { fr.part[i] = -1; fr.leaf[i] = -1; fr.mat[i] = MAT.NONE; }
+    return fr;
+  }
+  // the leaf step the ground is at on a day: the crown's own from the first leaf down to the end of winter, and 'full' (nothing
+  // lies) from spring on. Leaves come out again in spring by the same steps; the ones on the ground do not climb back.
+  function litterOn(key, day, u) { const a = seasonAt(key, day, u), f = need(key).year.find(y => STATES[y[0]].shape === 'fall'); return LITTER[key] && f && a.day >= f[1] ? leavesAt(key, day, u).step : 'full'; }
+  // SMALL THINGS IN THE AIR, four frames each, drawn by hand: a leaf turning as it falls (its face, half turned, on edge, its
+  // back), and a clump of snow letting go of a bough (it leans, slides, falls in two, breaks up). A digit is a band of
+  // the ramp; a frame is one tone, the leaf's face or its back, and snow is white all over: no light is painted on them. Larger than life: a true leaf would be 2 px.
+  const BIT_CELL = [8, 8], SNOW_CELL = [16, 16];
+  const BITS = {
+    palm:   [['..22..', '222222', '222222', '.2222.', '..22..'], ['..22.', '.222.', '2222.', '.222.', '.22..'], ['...22', '..222', '.222.', '22...'], ['..11..', '111111', '111111', '.1111.', '..11..']],
+    lobed:  [['..33.', '.3333', '333..', '3333.', '.333.', '33...'], ['...33', '..333', '.333.', '.333.', '33...'], ['...333', '.3333.', '333...'], ['..22.', '.2222', '222..', '2222.', '.222.', '22...']],
+    round:  [['.22..', '2222.', '2222.', '.2222', '...22'], ['.22.', '222.', '2222', '..22'], ['22...', '2222.', '..222'], ['.11..', '1111.', '1111.', '.1111', '...11']],
+    sliver: [['...22', '..222', '.222.', '222..', '22...'], ['..22', '.222', '.22.', '22..'], ['.2222', '2222.'], ['...11', '..111', '.111.', '111..', '11...']],
+  };
+  const SNOW_BIT = [
+    ['..........', '..333333..', '.33333333.', '3333333333', '.333333333', '...33333..'],
+    ['....33....', '..33333...', '.3333333..', '.33333333.', '..3333333.', '..3333333.', '...33333..', '....333...'],
+    ['..333.....', '.33333....', '.333333...', '..3333....', '......333.', '.....33333', '.....33333', '......333.'],
+    ['..........', '..........', '.33.......', '.333...33.', '..33..3333', '......3333', '.333......', '33333.....', '.3333.....'],
+  ];
+  function bit(rows, cell, ramp) { const out = new Uint8ClampedArray(cell[0] * cell[1] * 4), w = Math.max(...rows.map(q => q.length)), ox = (cell[0] - w) >> 1, oy = (cell[1] - rows.length) >> 1;
+    rows.forEach((row, y) => [...row].forEach((c, x) => { if (c === '.') return; const q = ((y + oy) * cell[0] + x + ox) * 4, t = PAL_RGB[ramp[+c]]; out[q] = t[0]; out[q + 1] = t[1]; out[q + 2] = t[2]; out[q + 3] = 255; })); return { w: cell[0], h: cell[1], rgba: out }; }
+  // a species' own leaf, in the colour that tree wears (variant = its peak colour); frame 0-3
+  const leafBit = (key, f, o) => { const L = LITTER[key]; if (!L) throw new Error('TreeRig7: ' + key + ' drops no leaves'); return bit(BITS[L.bit][f & 3], BIT_CELL, rampOf(key, 'peak', { variant: (o && o.variant) || 0 }).folA); };
+  const snowBit = (f) => bit(SNOW_BIT[f & 3], SNOW_CELL, SNOW_RAMP);
+
   // ---- REPORT: what the checker reads -------------------------------------------------------------------
   function report(fr) {
     const W = fr.w, N = W * fr.h; let cover = 0, fol = 0, x0 = W, x1 = -1, y0 = fr.h, y1 = -1;
@@ -2073,5 +2143,6 @@
     STAGES, STAGE_KEYS, HABITS, SHAPES, STATES, SNOW_WIND, SPECIES, byKey, PALETTE, PALETTE_EXTENSION, YEAR_DAYS, MAT, MAT_KEYS, SNOW_RAMP, FACE, CHANNELS, REF_SKY, REF_KEY,
     sizeOf, habitOf, variantsOf, toView, dirOf, rampOf, rampRows, peakOf, seasonAt, model, frame, channel, light, lightColours, grade, BAND_CUT, castShadow, shearOf,
     footprintOf, cellOf, sheetSpec, cellImage, WIND_PAD, windReach, report, LEAF_STEPS, leafStep, leavesAt, twoPicture, bandOf, exposure, clearCache, MAT_ALL, matKeysOf,
+    LITTER, litter, litterAt, litterOn, leafBit, snowBit, BITS, SNOW_BIT, BIT_CELL, SNOW_CELL,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
