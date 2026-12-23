@@ -164,7 +164,7 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = SceneManager.sceneCount - 1; i >= 0; i--)
             {
                 Scene s = SceneManager.GetSceneAt(i);
-                if (s.IsValid() && s != clean && (s.name == StPeters || s.name == NineMileCreek))
+                if (s.IsValid() && s != clean && (s.name == StPeters || s.name == NineMileCreek || s.name == "Cumberland" || s.name == "RicePoint"))
                     yield return HiddenHarbours.Tests.Support.SceneSettle.Unload(s);
             }
 
@@ -364,6 +364,80 @@ namespace HiddenHarbours.Tests.PlayMode
         // =============================================================================================
         //  The region, the hour and the frame
         // =============================================================================================
+
+        [UnityTest, Timeout(600000)]
+        public IEnumerator GroundYear()
+        {
+            string dir = System.Environment.GetEnvironmentVariable("HH_GROUND_PLATES");
+            if (string.IsNullOrEmpty(dir)) Assert.Ignore("Set HH_GROUND_PLATES to capture the seasonal survey.");
+            RequireAGraphicsDevice();
+            Directory.CreateDirectory(dir);
+            foreach (string region in new[] { StPeters, NineMileCreek, "Cumberland", "RicePoint" })
+            {
+                yield return LoadRegion(region);
+                var follow = FindPersistentFollow();
+                _cam = follow.GetComponent<Camera>();
+                follow.enabled = false;
+                _w = 512;
+                _h = 288;
+                _rt = new RenderTexture(_w, _h, 24, RenderTextureFormat.ARGBHalf);
+                _rt.Create();
+                _cam.targetTexture = _rt;
+                _cam.orthographicSize = _h / 64f;
+                var clock = GameServices.Clock;
+                clock.TimeScale = 0;
+                foreach (var (hour, day, light) in new[] { (12, 9, "summer"), (18, 41, "sunset"), (12, 69, "winter"), (23, 9, "night") })
+                {
+                    clock.SeekTo((day + hour / 24.0) * GameServices.Config.SecondsPerDay);
+                    for (int i = 0; i < 8; i++) yield return null;
+                    Debug.Log($"GroundYear {region} {light} {clock.Season} {clock.HourOfDay} {Shader.GetGlobalColor("_DayNightTint")}");
+                    foreach (var (place, x, y) in Stations(region))
+                    {
+                        _cam.transform.position = new Vector3(x, y, _cam.transform.position.z);
+                        for (int i = 0; i < 4; i++) yield return null;
+                        FindTheGround(new Vector2(x, y));
+                        if (place == "saltbox" && light == "summer")
+                        {
+                            var block = new MaterialPropertyBlock();
+                            _ground.GetPropertyBlock(block);
+                            foreach (var tex in Resources.FindObjectsOfTypeAll<Texture2DArray>())
+                                if (tex.width == 256 && tex.depth >= 60)
+                                    Debug.Log($"GroundYear array {tex.name} {tex.depth} {tex.format} {tex.mipmapCount} {UnityEngine.Profiling.Profiler.GetRuntimeMemorySizeLong(tex)}");
+                            var frames = new float[60];
+                            for (int i = 0; i < frames.Length; i++) { yield return null; frames[i] = Time.unscaledDeltaTime * 1000; }
+                            System.Array.Sort(frames);
+                            Debug.Log($"GroundYear saltbox ms median {frames[30]} p90 {frames[54]} {SystemInfo.graphicsDeviceName}");
+                        }
+                        var picture = new Texture2D(_w, _h, TextureFormat.RGBA32, false);
+                        picture.LoadRawTextureData(Capture());
+                        picture.Apply();
+                        File.WriteAllBytes(Path.Combine(dir, $"{region}-{place}-{light}.png"), picture.EncodeToPNG());
+                        Object.DestroyImmediate(picture);
+                    }
+                }
+                follow.enabled = true;
+                _cam.targetTexture = null;
+                _rt.Release();
+                Object.DestroyImmediate(_rt);
+                _rt = null;
+                clock.TimeScale = 1;
+            }
+        }
+
+        static (string, int, int)[] Stations(string region)
+        {
+            switch (region)
+            {
+                case StPeters: return new[] { ("saltbox",25,6), ("farm",21,23), ("square",3,30),
+                    ("garden",-16,19), ("school",-11,32), ("sage",84,26), ("wharf",189,-6),
+                    ("field",57,4), ("flats",-74,31), ("west",-40,-25) };
+                case NineMileCreek: return new[] { ("cottage",-208,58), ("saltbox-north",-148,194),
+                    ("camp",-5,-28), ("shore",52,-75), ("market",92,124), ("creek",-47,48),
+                    ("inland",-157,90), ("west",-240,110) };
+                case "Cumberland": return new[] { ("golf",-101,105), ("green",356,196), ("field",124,30) };
+                default: return new[] { ("pasture",103,62), ("coast",-77,-59) };
+            }
+        }
 
         static void RequireAGraphicsDevice()
         {
