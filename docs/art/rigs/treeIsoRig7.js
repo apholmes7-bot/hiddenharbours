@@ -773,6 +773,7 @@
   // its last bend it forks, a second thinner twig running to a point FEED_FORK of the mass's smallest radius off its
   // centre, square to the bend, so it meets the mass as two crooked twigs from one.
   const FEED_MIN = 6, FEED_BEND2 = 24, FEED_KINK = 0.14, FEED_FORK = 0.35;
+  const TAPER = [0.7, 0.05];                             // px of radius at a limb's tip, and per px of its run back from there
   function bareCrown(T, sp) {
     const f = TWIG_FORM[sp.key]; if (!f) return;
     const RE = f.reach || CROWN_REACH, ell = (q, r) => (q[0] / (r[0] * RE)) ** 2 + (q[1] / (r[1] * RE)) ** 2 + (q[2] / (r[2] * RE)) ** 2 <= 1;
@@ -816,6 +817,15 @@
             limb(T, a, add(mul(add(a, e), 0.5), [0, 0, (f.arc + FEED_ARC) * pl]), e, Math.max(0.6, rf), Math.max(0.5, rf * 0.7), MAT.TWIG, 1 + M.m, 2).spray = true; } } }
       const out = norm3([c[0], c[1], Math.max(0.2, 0.6 + f.up * 0.3) * Math.hypot(c[0], c[1]) + 1]);
       for (let j = 0; j < f.n; j++) { const ax = rot(perp(out), out, j * Math.PI * 2 / f.n + rnd(M.m * 3 + j, 9)), dir = rot(out, ax, (0.5 + 0.3 * (rnd(M.m * 3 + j, 8) + 0.5)) * f.ang * 1.6 * D2R); grow(c, dir, size * f.len, 0.9, 0, 1 + M.m); }
+    }
+    // A LIMB RUNS OUT IN TWIGS, NEVER IN A BLUNT END: a grown limb is no thicker than its run to its own farthest tip allows
+    // (TAPER), and each tip carries two twigs more. (The stub of a lost limb, outside the crown, stays blunt.)
+    if (T.F.form === 'broadleaf') {
+      const G = T.limbs.filter(L => !L.spray && !L.root && !L.dead && L.level >= 1), key3 = (p) => p.map(v => Math.round(v * 4)).join(), at = new Map(); for (const L of G) { const k = key3(L.a); (at.get(k) || at.set(k, []).get(k)).push(L); }
+      const reach = new Map(), run = (L) => { if (reach.has(L)) return reach.get(L); reach.set(L, 0); let m = 0; for (const c of at.get(key3(L.b)) || []) m = Math.max(m, run(c)); const v = m + Math.hypot(L.b[0] - L.a[0], L.b[1] - L.a[1], L.b[2] - L.a[2]); reach.set(L, v); L.past = m; return v; };
+      for (const L of G) run(L);
+      for (const L of G) { if (!L.past && !inside(L.b)) continue; L.r0 = Math.min(L.r0, TAPER[0] + TAPER[1] * reach.get(L)); L.r1 = Math.min(L.r1, L.r0, TAPER[0] + TAPER[1] * L.past); if (L.r0 < 1.2) L.mat = MAT.TWIG; }
+      G.forEach((L, i) => { if (L.past || !inside(L.b)) return; const d = norm3(sub(L.b, L.c)), M = near(L.b), q = Math.cbrt(M.R0[0] * M.R0[1] * M.R0[2]) * f.len * 0.6; for (const s of [-1, 1]) grow(L.b, rot(d, perp(d), s * f.ang * 0.6 * D2R * (1 + rnd(i * 29 + s, 31))), q, 0.7, Math.max(1, f.depth - 2), L.g || 1 + M.m); });
     }
     // side shoots along each limb where it runs inside the crown
     const n0 = T.limbs.length;
