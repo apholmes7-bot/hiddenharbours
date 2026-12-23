@@ -1,0 +1,15 @@
+#!/usr/bin/env node
+/* People from parts: the first sheets. node tools/gate.cjs [people|hats]
+   people: six people made only of parts, beside six of today's bodies, from the front, the side and behind. hats: every hat on the rig's 18 whole cuts and on 8 new heads of hair. At 1x and 4x, in renders/gate/. */
+'use strict';
+const X = require('./sheet.cjs'), fs = require('fs'), path = require('path'), { L, C, P, T, D } = X, OUT = path.join(L.KIT, 'renders', 'gate'), what = process.argv[2], TT = L.T, SIX = JSON.parse(fs.readFileSync(path.join(L.KIT, 'data', 'gate.json'), 'utf8')).people;
+const label = (big, x, y, s, k) => X.text(big, x, y, s, X.INK, k || 2);
+if (!what || what === 'people') { const TODAY = ['fisher', 'ginny', 'skipper', 'nan', 'packer', 'hand'], dirs = [4, 2, 0], bg = D.hex(D.GROUND.wharf[0]);
+  const rig = (k, d) => C.render({ build: k, clip: 'idle', frame: 0, dir: d }), a = X.grid(dirs.map((d) => TODAY.map((k) => rig(k, d))), X.BODY, bg), b = X.grid(dirs.map((d) => SIX.map((p) => X.pic(p.look, d))), X.BODY, bg);
+  const one = D.mk(a.W + b.W + 8, a.H, X.PAPER); X.paste(one, a, 0, 0); X.paste(one, b, a.W + 8, 0); D.png(one, path.join(OUT, 'six-people.1x.png'));
+  const four = D.scale(one, 4), big = D.mk(four.W, four.H + 30, X.PAPER); X.paste(big, four, 0, 30); label(big, 12, 8, "Today: six of the game's bodies"); label(big, (a.W + 8) * 4 + 12, 8, 'From parts: six new people, each piece chosen by itself'); D.png(big, path.join(OUT, 'six-people.4x.png')); }
+if (!what || what === 'hats') { const hats = C.OPTIONS.hat.filter((h) => h !== 'none'), NEW = { locs: ['locs', 'locs', 'locs'], natural: ['natural', 'natural', 'natural'], rows: ['rows', 'rows', 'rows'], puffs: ['rows', 'tucked', 'puffs'], topknot: ['bun', 'tucked', 'topknot'], plait: ['plait', 'tucked', 'plait'], twists: ['twists', 'fade', 'crop'], quiff: ['quiff', 'fade', 'undercut'] }, cuts = C.OPTIONS.hairStyle.concat(Object.keys(NEW)), bg = D.hex(D.GROUND.wharf[0]), COL = ['navy', 'oil', 'rust', 'oat', 'teal', 'char'];
+  const look = (hat, cut, i) => Object.assign({ sex: 'f', hat, hatCol: /^(sunhat|boater)$/.test(hat) ? 'straw' : /^(headscarf)$/.test(hat) ? 'rust' : (C.HATS[hat] && C.HATS[hat].look && C.HATS[hat].look.hatCol) || COL[i % COL.length], hairCol: 'auburn', topCol: 'white' }, P.OLD.CUT[cut] || { hairFront: NEW[cut][0], hairSides: NEW[cut][1], hairBack: NEW[cut][2] });
+  const V = [['front', 4], ['turned', 3], ['side', 2], ['behind', 0]], all = hats.map((h, i) => cuts.map((c) => { const m = P.make(look(h, c, i)); return V.map((v) => X.pic(m, v[1])); }));
+  for (const [vi, [n]] of V.entries()) { const g = X.grid(all.map((r) => r.map((c) => c[vi])), X.HEAD, bg); D.png(g, path.join(OUT, 'hats-' + n + '.1x.png')); const LW = 250, four = D.scale(g, 4), big = D.mk(four.W + LW, four.H + 30, X.PAPER); X.paste(big, four, LW, 30);
+    cuts.forEach((c, i) => label(big, LW + i * X.HEAD.cw * 4 + 6, 10, c)); hats.forEach((h, i) => label(big, 8, 30 + i * X.HEAD.ch * 4 + 40, (TT.HATS[h] || {}).label || h)); D.png(big, path.join(OUT, 'hats-' + n + '.4x.png')); } }

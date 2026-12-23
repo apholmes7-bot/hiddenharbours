@@ -1,0 +1,258 @@
+{
+ "about": "how far a joint is off when every body shares one set of movements with layers, written by tools/measure.moves.cjs; most_mm is 99 joints in 100",
+ "movements_tried": 223,
+ "frames_tried": 756,
+ "bodies": {
+  "found_on": 40,
+  "tried_on": 12
+ },
+ "rows": [
+  {
+   "layers": 0,
+   "middle_mm": 35,
+   "most_mm": 177.5,
+   "worst_mm": 273,
+   "movements_off_by_more_than_a_pixel": 223
+  },
+  {
+   "layers": 4,
+   "middle_mm": 5.5,
+   "most_mm": 29.4,
+   "worst_mm": 187,
+   "movements_off_by_more_than_a_pixel": 95
+  },
+  {
+   "layers": 6,
+   "middle_mm": 2.9,
+   "most_mm": 14.6,
+   "worst_mm": 175.3,
+   "movements_off_by_more_than_a_pixel": 24
+  },
+  {
+   "layers": 8,
+   "middle_mm": 2.1,
+   "most_mm": 12.1,
+   "worst_mm": 165.8,
+   "movements_off_by_more_than_a_pixel": 20
+  },
+  {
+   "layers": 10,
+   "middle_mm": 1.9,
+   "most_mm": 10.7,
+   "worst_mm": 126.5,
+   "movements_off_by_more_than_a_pixel": 15,
+   "which": {
+    "hungryWalk": {
+     "hand_R": 127,
+     "elbow_R": 104
+    },
+    "peckish": {
+     "hand_R": 126,
+     "elbow_R": 104
+    },
+    "hungryIdle": {
+     "hand_R": 126,
+     "elbow_R": 103
+    },
+    "waltzLead": {
+     "elbow_R": 65
+    },
+    "barPolishGlass": {
+     "elbow_R": 54
+    },
+    "barPutDownGlassAndCloth": {
+     "elbow_R": 53
+    },
+    "landBeside": {
+     "elbow_L": 52
+    },
+    "sitClap": {
+     "elbow_R": 51,
+     "elbow_L": 50
+    },
+    "yawn": {
+     "elbow_L": 48
+    },
+    "idleCap": {
+     "hand_R": 46,
+     "elbow_R": 35
+    },
+    "lineThrow": {
+     "elbow_R": 42
+    },
+    "lineLetGo": {
+     "elbow_R": 41,
+     "hand_R": 35
+    },
+    "barPickUpGlassAndCloth": {
+     "elbow_R": 40
+    },
+    "lineMakeFast": {
+     "elbow_R": 39,
+     "hand_R": 35
+    },
+    "lookSea": {
+     "hand_R": 35
+    }
+   }
+  },
+  {
+   "layers": 12,
+   "middle_mm": 1.8,
+   "most_mm": 9.7,
+   "worst_mm": 122.3,
+   "movements_off_by_more_than_a_pixel": 14,
+   "which": {
+    "hungryWalk": {
+     "hand_R": 122,
+     "elbow_R": 100
+    },
+    "peckish": {
+     "hand_R": 122,
+     "elbow_R": 100
+    },
+    "hungryIdle": {
+     "hand_R": 122,
+     "elbow_R": 99
+    },
+    "waltzLead": {
+     "elbow_R": 72
+    },
+    "barPolishGlass": {
+     "elbow_R": 56
+    },
+    "barPutDownGlassAndCloth": {
+     "elbow_R": 55
+    },
+    "landBeside": {
+     "elbow_L": 52
+    },
+    "sitClap": {
+     "elbow_R": 45,
+     "elbow_L": 44
+    },
+    "yawn": {
+     "elbow_L": 44
+    },
+    "barPickUpGlassAndCloth": {
+     "elbow_R": 42
+    },
+    "lineThrow": {
+     "elbow_R": 41
+    },
+    "idleCap": {
+     "hand_R": 38
+    },
+    "lineLetGo": {
+     "elbow_R": 34,
+     "hand_R": 33
+    },
+    "lineMakeFast": {
+     "elbow_R": 34,
+     "hand_R": 32
+    }
+   }
+  },
+  {
+   "layers": 16,
+   "middle_mm": 1.1,
+   "most_mm": 9,
+   "worst_mm": 75.2,
+   "movements_off_by_more_than_a_pixel": 11,
+   "which": {
+    "hungryWalk": {
+     "hand_R": 75,
+     "elbow_R": 63
+    },
+    "hungryIdle": {
+     "hand_R": 75,
+     "elbow_R": 62
+    },
+    "peckish": {
+     "hand_R": 75,
+     "elbow_R": 62
+    },
+    "waltzLead": {
+     "elbow_R": 58
+    },
+    "barPolishGlass": {
+     "elbow_R": 56
+    },
+    "barPutDownGlassAndCloth": {
+     "elbow_R": 56
+    },
+    "landBeside": {
+     "elbow_L": 50
+    },
+    "lineThrow": {
+     "elbow_R": 46
+    },
+    "barPickUpGlassAndCloth": {
+     "elbow_R": 43
+    },
+    "sitClap": {
+     "elbow_R": 34,
+     "elbow_L": 34
+    },
+    "lineMakeFast": {
+     "elbow_R": 32
+    }
+   }
+  },
+  {
+   "layers": 20,
+   "middle_mm": 0.7,
+   "most_mm": 6.6,
+   "worst_mm": 57.6,
+   "movements_off_by_more_than_a_pixel": 12,
+   "which": {
+    "barPolishGlass": {
+     "elbow_R": 58
+    },
+    "barPutDownGlassAndCloth": {
+     "elbow_R": 56
+    },
+    "waltzLead": {
+     "elbow_R": 54
+    },
+    "hungryWalk": {
+     "hand_R": 51,
+     "elbow_R": 33
+    },
+    "peckish": {
+     "hand_R": 50,
+     "elbow_R": 33
+    },
+    "hungryIdle": {
+     "hand_R": 50,
+     "elbow_R": 32
+    },
+    "landBeside": {
+     "elbow_L": 46
+    },
+    "lineThrow": {
+     "elbow_R": 42
+    },
+    "barPickUpGlassAndCloth": {
+     "elbow_R": 42
+    },
+    "yawn": {
+     "elbow_L": 37
+    },
+    "lineMakeFast": {
+     "elbow_R": 35
+    },
+    "lineLetGo": {
+     "elbow_R": 32
+    }
+   }
+  }
+ ],
+ "every_clip": {
+  "clips": 223,
+  "frames": 2877,
+  "bones": 28,
+  "bytes_one_layer_at_16_bit": 1127784,
+  "megabytes_with_10_layers": 12.4
+ }
+}
