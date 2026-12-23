@@ -1,0 +1,279 @@
+{
+ "schema": "hidden-harbours/nmc-room-plan@1",
+ "building": "structure.nmc_bait_shed",
+ "picture": "nmRoom_shed_bait",
+ "units": "metres from the building’s ground point: +e east (picture right), +n north (away from the camera), z above the ground; angles none, facings are the side a piece shows",
+ "sizeM": [6.4, 8.85],
+ "floorM": 0.42,
+ "outline": [
+  [-3.2, -4.42],
+  [3.2, -4.42],
+  [3.2, 4.43],
+  [-3.2, 4.43]
+ ],
+ "frontDoors": [
+  {
+   "id": "front.0",
+   "from": [-1.59, -4.42],
+   "to": [1.59, -4.42],
+   "room": "shed_bait"
+  }
+ ],
+ "frontWindows": [],
+ "rooms": [
+  {
+   "id": "shed_bait",
+   "name": "The bait shed: salt, ice and herring",
+   "kind": "shop",
+   "areas": [
+    [-3, 3, -4.42, 4.22]
+   ]
+  }
+ ],
+ "walls": [],
+ "stairs": [],
+ "backDoors": [],
+ "rows": [
+  {
+   "id": "baitTubs.0",
+   "piece": "baitTubs",
+   "picture": "sf_baitTubs_7a2f0_S",
+   "from": "shop-fittings-1",
+   "at": [-1.75, 3.77],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2.25, 0.75],
+   "topM": 0.8,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 3.4
+  },
+  {
+   "id": "iceBin.1",
+   "piece": "iceBin",
+   "picture": "sf_iceBin_S",
+   "from": "shop-fittings-1",
+   "at": [2.2, 3.72],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.5, 0.95],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 3.25
+  },
+  {
+   "id": "iceBin.2",
+   "piece": "iceBin",
+   "picture": "sf_iceBin_99c09_S",
+   "from": "shop-fittings-1",
+   "at": [2.2, 1.9],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.5, 0.95],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.42
+  },
+  {
+   "id": "pallet.3",
+   "piece": "pallet",
+   "picture": "sf_pallet_922fa_S",
+   "from": "shop-fittings-1",
+   "at": [-2.38, 0.7],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.2, 1],
+   "topM": 1.15,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.2
+  },
+  {
+   "id": "sacks.4",
+   "piece": "sacks",
+   "picture": "sf_sacks_S",
+   "from": "shop-fittings-1",
+   "at": [-2.45, -0.6],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1, 0.55],
+   "topM": 0.7,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -0.87
+  },
+  {
+   "id": "fishCrates.5",
+   "piece": "fishCrates",
+   "picture": "sf_fishCrates_W",
+   "from": "shop-fittings-1",
+   "at": [2.65, 0.4],
+   "z": 0,
+   "face": "W",
+   "goods": null,
+   "footprint": [0.6, 0.95],
+   "topM": 1,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -0.07
+  },
+  {
+   "id": "fishCrates.6",
+   "piece": "fishCrates",
+   "picture": "sf_fishCrates_47df7_W",
+   "from": "shop-fittings-1",
+   "at": [2.65, -0.7],
+   "z": 0,
+   "face": "W",
+   "goods": null,
+   "footprint": [0.6, 0.95],
+   "topM": 1,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -1.17
+  },
+  {
+   "id": "gutTable.7",
+   "piece": "gutTable",
+   "picture": "sf_gutTable_e257f_S",
+   "from": "shop-fittings-1",
+   "at": [-0.2, 2.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.5, 0.7],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.95
+  },
+  {
+   "id": "mopBucket.8",
+   "piece": "mopBucket",
+   "picture": "sf_mopBucket_S",
+   "from": "shop-fittings-1",
+   "at": [-2.7, -2.1],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.45, 0.4],
+   "topM": 1.4,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -2.3
+  },
+  {
+   "id": "sconce.9",
+   "piece": "sconce",
+   "picture": "sf_sconce_S",
+   "from": "shop-fittings-1",
+   "at": [-2.8, 4.22],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 4.22
+  }
+ ],
+ "keepers": [
+  {
+   "room": "shed_bait",
+   "at": [0.6, 0.9],
+   "face": "S"
+  }
+ ],
+ "customers": {
+  "shed_bait": [
+   [0, -2.4],
+   [-0.9, 1.3]
+  ]
+ },
+ "places": {
+  "stand": [
+   {
+    "row": "baitTubs.0",
+    "at": [-1.75, 2.97],
+    "face": "N"
+   },
+   {
+    "row": "iceBin.1",
+    "at": [2.2, 2.83],
+    "face": "N"
+   },
+   {
+    "row": "iceBin.2",
+    "at": [2.2, 1],
+    "face": "N"
+   }
+  ],
+  "serve": [],
+  "browse": [],
+  "sit": [],
+  "cook": [],
+  "wash": []
+ },
+ "lamps": [
+  {
+   "row": "sconce.9",
+   "at": [-2.8, 4.06, 2.52],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": false
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 2.97,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "shed_bait",
+    "at": [-1.5, -2.2625],
+    "night": false
+   },
+   {
+    "room": "shed_bait",
+    "at": [-1.5, 2.062499999999999],
+    "night": false
+   },
+   {
+    "room": "shed_bait",
+    "at": [1.5, -2.2625],
+    "night": false
+   },
+   {
+    "room": "shed_bait",
+    "at": [1.5, 2.062499999999999],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [],
+  "add": []
+ },
+ "festive": []
+}

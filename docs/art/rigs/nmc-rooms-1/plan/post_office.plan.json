@@ -1,0 +1,425 @@
+{
+ "schema": "hidden-harbours/nmc-room-plan@1",
+ "building": "structure.nmc_main_street_post_office",
+ "picture": "nmRoom_post_office",
+ "units": "metres from the building’s ground point: +e east (picture right), +n north (away from the camera), z above the ground; angles none, facings are the side a piece shows",
+ "sizeM": [8.75, 9.6],
+ "floorM": 0.15,
+ "outline": [
+  [-4.37, 0],
+  [4.38, 0],
+  [4.38, 9.6],
+  [-4.37, 9.6]
+ ],
+ "frontDoors": [
+  {
+   "id": "front.0",
+   "from": [-0.85, 0.12],
+   "to": [0.85, 0.12],
+   "room": "post_office"
+  }
+ ],
+ "frontWindows": [
+  {
+   "from": [-3.57, 0.1],
+   "to": [-2.47, 0.1]
+  },
+  {
+   "from": [2.48, 0.1],
+   "to": [3.58, 0.1]
+  }
+ ],
+ "rooms": [
+  {
+   "id": "post_office",
+   "name": "The post office lobby",
+   "kind": "shop",
+   "areas": [
+    [-4.17, 4.18, 0, 4.2]
+   ]
+  },
+  {
+   "id": "sorting",
+   "name": "The sorting room",
+   "kind": "back",
+   "areas": [
+    [-4.17, 4.18, 4.2, 9.4]
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "n": 4.1,
+   "e0": -4.175,
+   "e1": -2.55,
+   "heightM": 0.9,
+   "doors": [
+    [-3.95, -3]
+   ]
+  },
+  {
+   "n": 7.95,
+   "e0": 3.03,
+   "e1": 4.175,
+   "heightM": 0.9,
+   "doors": [
+    [3.12, 4.05]
+   ]
+  },
+  {
+   "e": 3.03,
+   "n0": 7.88,
+   "n1": 9.4,
+   "heightM": 0.9,
+   "doors": []
+  }
+ ],
+ "stairs": [],
+ "backDoors": [],
+ "rows": [
+  {
+   "id": "wicket.0",
+   "piece": "wicket",
+   "picture": "sf_wicket_3285e_S",
+   "from": "shop-fittings-1",
+   "at": [-0.8, 3.95],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [3.4, 0.6],
+   "topM": 1.18,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 3.65
+  },
+  {
+   "id": "boxWall.1",
+   "piece": "boxWall",
+   "picture": "sf_boxWall_6a2b5_S",
+   "from": "shop-fittings-1",
+   "at": [2.62, 4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [3.1, 0.35],
+   "topM": 2.15,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 3.83
+  },
+  {
+   "id": "scale.2",
+   "piece": "scale",
+   "picture": "sf_scale_S",
+   "from": "shop-fittings-1",
+   "at": [0.3, 4],
+   "z": 0.99,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.45, 0.25],
+   "topM": 1.41,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 3.88
+  },
+  {
+   "id": "writingShelf.3",
+   "piece": "writingShelf",
+   "picture": "sf_writingShelf_caf15_S",
+   "from": "shop-fittings-1",
+   "at": [-3.5, 2.1],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.2, 0.5],
+   "topM": 1.05,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.85
+  },
+  {
+   "id": "waitChair.4",
+   "piece": "waitChair",
+   "picture": "sf_waitChair_a0ad9_S",
+   "from": "shop-fittings-1",
+   "at": [3.3, 1.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.3, 0.45],
+   "topM": 0.85,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.08
+  },
+  {
+   "id": "doormat.5",
+   "piece": "doormat",
+   "picture": "sf_doormat_48f85_S",
+   "from": "shop-fittings-1",
+   "at": [0, 0.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.5, 0.6],
+   "topM": 0.02,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": true,
+   "sortN": 0.5
+  },
+  {
+   "id": "noticeBoard.6",
+   "piece": "home:noticeBoard",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-3.6, 4.1],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1, 0.12],
+   "topM": 1.75,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 4.1
+  },
+  {
+   "id": "sortCase.7",
+   "piece": "sortCase",
+   "picture": "sf_sortCase_4a4d0_S",
+   "from": "shop-fittings-1",
+   "at": [-1.7, 9.03],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [3, 0.7],
+   "topM": 2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 8.68
+  },
+  {
+   "id": "stockRack.8",
+   "piece": "stockRack",
+   "picture": "sf_stockRack_parcels_22f13_S",
+   "from": "shop-fittings-1",
+   "at": [1.4, 9.17],
+   "z": 0,
+   "face": "S",
+   "goods": "parcels",
+   "footprint": [1.6, 0.45],
+   "topM": 1.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 8.95
+  },
+  {
+   "id": "mailSacks.9",
+   "piece": "mailSacks",
+   "picture": "sf_mailSacks_S",
+   "from": "shop-fittings-1",
+   "at": [0.5, 6.6],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1, 0.55],
+   "topM": 0.7,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 6.32
+  },
+  {
+   "id": "toilet.10",
+   "piece": "appliance:toilet",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [3.55, 9],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.46, 0.7],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 8.65
+  },
+  {
+   "id": "sconce.11",
+   "piece": "sconce",
+   "picture": "sf_sconce_S",
+   "from": "shop-fittings-1",
+   "at": [-3.85, 9.4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 9.4
+  },
+  {
+   "id": "deskLamp.12",
+   "piece": "deskLamp",
+   "picture": "sf_deskLamp_0a9c7_S",
+   "from": "shop-fittings-1",
+   "at": [-1.9, 4],
+   "z": 0.99,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.3, 0.2],
+   "topM": 1.32,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 3.9
+  }
+ ],
+ "keepers": [
+  {
+   "room": "post_office",
+   "at": [-0.9, 4.85],
+   "face": "S"
+  }
+ ],
+ "customers": {
+  "post_office": [
+   [-1.7, 2.75],
+   [2.4, 2.9],
+   [0.3, 2.75]
+  ]
+ },
+ "places": {
+  "stand": [
+   {
+    "row": "wicket.0",
+    "at": [-1.3, 3.15],
+    "face": "N"
+   },
+   {
+    "row": "writingShelf.3",
+    "at": [-3.5, 1.4],
+    "face": "N"
+   },
+   {
+    "row": "sortCase.7",
+    "at": [-1.7, 8.18],
+    "face": "N"
+   }
+  ],
+  "serve": [
+   {
+    "row": "wicket.0",
+    "at": [-1.3, 4.7],
+    "face": "S"
+   }
+  ],
+  "browse": [
+   {
+    "row": "boxWall.1",
+    "at": [2.62, 3.28],
+    "face": "N"
+   }
+  ],
+  "sit": [
+   {
+    "row": "waitChair.4",
+    "at": [2.97, 1.3],
+    "face": "S"
+   },
+   {
+    "row": "waitChair.4",
+    "at": [3.63, 1.3],
+    "face": "S"
+   }
+  ],
+  "cook": [],
+  "wash": [
+   {
+    "row": "toilet.10",
+    "use": "toilet",
+    "at": [3.55, 8.3],
+    "face": "N"
+   }
+  ]
+ },
+ "lamps": [
+  {
+   "row": "sconce.11",
+   "at": [-3.85, 9.24, 2.25],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": false
+  },
+  {
+   "row": "deskLamp.12",
+   "at": [-1.9, 4, 1.34],
+   "colour": "#ffd9a0",
+   "reachM": 3,
+   "night": true
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 2.7,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "post_office",
+    "at": [-2.0875, 2.1],
+    "night": false
+   },
+   {
+    "room": "post_office",
+    "at": [2.0874999999999995, 2.1],
+    "night": false
+   },
+   {
+    "room": "sorting",
+    "at": [-2.0875, 6.800000000000001],
+    "night": false
+   },
+   {
+    "room": "sorting",
+    "at": [2.0874999999999995, 6.800000000000001],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [],
+  "add": []
+ },
+ "festive": [
+  {
+   "piece": "counterGreen",
+   "picture": "sf_counterGreen_2d331_S",
+   "from": "shop-fittings-1",
+   "at": [-0.8, 3.95],
+   "z": 0.9,
+   "face": "S"
+  },
+  {
+   "piece": "home:festiveTree",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-3.6, 0.8],
+   "z": 0,
+   "face": "S"
+  }
+ ]
+}

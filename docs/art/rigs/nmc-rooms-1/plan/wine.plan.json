@@ -1,0 +1,494 @@
+{
+ "schema": "hidden-harbours/nmc-room-plan@1",
+ "building": "structure.nmc_main_street_wine",
+ "picture": "nmRoom_wine",
+ "units": "metres from the building’s ground point: +e east (picture right), +n north (away from the camera), z above the ground; angles none, facings are the side a piece shows",
+ "sizeM": [8, 9.6],
+ "floorM": 0.15,
+ "outline": [
+  [-4, 0],
+  [4, 0],
+  [4, 9.6],
+  [-4, 9.6]
+ ],
+ "frontDoors": [
+  {
+   "id": "front.0",
+   "from": [2.65, 0.26],
+   "to": [3.65, 0.26],
+   "room": "wine"
+  }
+ ],
+ "frontWindows": [
+  {
+   "from": [-3.7, 0.06],
+   "to": [2.58, 0.06]
+  }
+ ],
+ "rooms": [
+  {
+   "id": "wine",
+   "name": "The wine and spirits store",
+   "kind": "shop",
+   "areas": [
+    [-3.8, 3.8, 0, 5.9],
+    [-3.8, 1, 5.9, 9.4]
+   ]
+  },
+  {
+   "id": "wine_back",
+   "name": "The stock room",
+   "kind": "back",
+   "areas": [
+    [1, 3.8, 5.9, 9.4]
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "n": 5.9,
+   "e0": 1,
+   "e1": 3.8,
+   "heightM": 0.9,
+   "doors": [
+    [1.15, 2.1]
+   ]
+  },
+  {
+   "e": 1,
+   "n0": 5.83,
+   "n1": 9.4,
+   "heightM": 0.9,
+   "doors": []
+  },
+  {
+   "n": 7.95,
+   "e0": 2.65,
+   "e1": 3.8,
+   "heightM": 0.9,
+   "doors": [
+    [2.75, 3.67]
+   ]
+  },
+  {
+   "e": 2.65,
+   "n0": 7.88,
+   "n1": 9.4,
+   "heightM": 0.9,
+   "doors": []
+  }
+ ],
+ "stairs": [],
+ "backDoors": [],
+ "rows": [
+  {
+   "id": "caskRow.0",
+   "piece": "caskRow",
+   "picture": "sf_caskRow_7a2f0_S",
+   "from": "shop-fittings-1",
+   "at": [-0.95, 8.9],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [3.36, 0.95],
+   "topM": 1.6,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 8.43
+  },
+  {
+   "id": "wineWall.1",
+   "piece": "wineWall",
+   "picture": "sf_wineWall_f8343_S",
+   "from": "shop-fittings-1",
+   "at": [-3.25, 9.2],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.05, 0.36],
+   "topM": 2.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 9.02
+  },
+  {
+   "id": "stage.2",
+   "piece": "stage",
+   "picture": "sf_stage_d4d62_S",
+   "from": "shop-fittings-1",
+   "at": [-0.6, 0.5],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [6, 0.55],
+   "topM": 0.5,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.22
+  },
+  {
+   "id": "doormat.3",
+   "piece": "doormat",
+   "picture": "sf_doormat_8da9d_S",
+   "from": "shop-fittings-1",
+   "at": [3.1, 0.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.95, 0.6],
+   "topM": 0.02,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": true,
+   "sortN": 0.5
+  },
+  {
+   "id": "stepShelf.4",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_wine_df65e_E",
+   "from": "shop-fittings-1",
+   "at": [-3.4, 4.7],
+   "z": 0,
+   "face": "E",
+   "goods": "wine",
+   "footprint": [0.7, 3],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 3.2
+  },
+  {
+   "id": "island.5",
+   "piece": "island",
+   "picture": "sf_island_wine_f0f85_S",
+   "from": "shop-fittings-1",
+   "at": [-1.05, 2.5],
+   "z": 0,
+   "face": "S",
+   "goods": "wine",
+   "footprint": [1.9, 0.7],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.15
+  },
+  {
+   "id": "island.6",
+   "piece": "island",
+   "picture": "sf_island_spirits_51b83_S",
+   "from": "shop-fittings-1",
+   "at": [-1.05, 4.6],
+   "z": 0,
+   "face": "S",
+   "goods": "spirits",
+   "footprint": [1.9, 0.7],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 4.25
+  },
+  {
+   "id": "uprightCask.7",
+   "piece": "uprightCask",
+   "picture": "sf_uprightCask_S",
+   "from": "shop-fittings-1",
+   "at": [1.35, 2.6],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.65, 0.65],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.28
+  },
+  {
+   "id": "counter.8",
+   "piece": "counter",
+   "picture": "sf_counter_0e6a8_S",
+   "from": "shop-fittings-1",
+   "at": [2.5, 4.35],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2.2, 0.6],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 4.05
+  },
+  {
+   "id": "till.9",
+   "piece": "till",
+   "picture": "sf_till_S",
+   "from": "shop-fittings-1",
+   "at": [3.2, 4.35],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.42, 0.4],
+   "topM": 1.35,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 4.15
+  },
+  {
+   "id": "tableLampBrass.10",
+   "piece": "tavern:tableLampBrass",
+   "picture": "SetPiece_tavern_tableLampBrass",
+   "from": "tavern-flat-and-bar-kit",
+   "at": [1.75, 4.4],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.28, 0.28],
+   "topM": 1.45,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 4.26
+  },
+  {
+   "id": "stockRack.11",
+   "piece": "stockRack",
+   "picture": "sf_stockRack_crates_fd35a_S",
+   "from": "shop-fittings-1",
+   "at": [1.8, 9.17],
+   "z": 0,
+   "face": "S",
+   "goods": "crates",
+   "footprint": [1.4, 0.45],
+   "topM": 1.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 8.95
+  },
+  {
+   "id": "toilet.12",
+   "piece": "appliance:toilet",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [3.25, 9],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.46, 0.7],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 8.65
+  },
+  {
+   "id": "sconce.13",
+   "piece": "sconce",
+   "picture": "sf_sconce_S",
+   "from": "shop-fittings-1",
+   "at": [0.85, 9.4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 9.4
+  }
+ ],
+ "keepers": [
+  {
+   "room": "wine",
+   "at": [2.5, 5.2],
+   "face": "S"
+  }
+ ],
+ "customers": {
+  "wine": [
+   [2.7, 3.4],
+   [-1.3, 7.4],
+   [-1.9, 3.7]
+  ]
+ },
+ "places": {
+  "stand": [
+   {
+    "row": "uprightCask.7",
+    "at": [1.35, 1.9],
+    "face": "N"
+   },
+   {
+    "row": "counter.8",
+    "at": [2.5, 3.55],
+    "face": "N"
+   }
+  ],
+  "serve": [
+   {
+    "row": "counter.8",
+    "at": [2.5, 5.1],
+    "face": "S"
+   }
+  ],
+  "browse": [
+   {
+    "row": "wineWall.1",
+    "at": [-3.25, 8.52],
+    "face": "N"
+   },
+   {
+    "row": "stage.2",
+    "at": [-0.6, 1.27],
+    "face": "S"
+   },
+   {
+    "row": "stepShelf.4",
+    "at": [-2.55, 4.7],
+    "face": "W"
+   },
+   {
+    "row": "island.5",
+    "at": [-1.05, 1.65],
+    "face": "N"
+   },
+   {
+    "row": "island.5",
+    "at": [-1.05, 3.35],
+    "face": "S"
+   },
+   {
+    "row": "island.6",
+    "at": [-1.05, 3.75],
+    "face": "N"
+   },
+   {
+    "row": "island.6",
+    "at": [-1.05, 5.45],
+    "face": "S"
+   }
+  ],
+  "sit": [],
+  "cook": [],
+  "wash": [
+   {
+    "row": "toilet.12",
+    "use": "toilet",
+    "at": [3.25, 8.3],
+    "face": "N"
+   }
+  ]
+ },
+ "lamps": [
+  {
+   "row": "tableLampBrass.10",
+   "at": [1.75, 4.4, 1.48],
+   "colour": "#ffd9a0",
+   "reachM": 0.9,
+   "night": true
+  },
+  {
+   "row": "sconce.13",
+   "at": [0.85, 9.24, 2.25],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": false
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 2.7,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "wine",
+    "at": [-1.9, 1.475],
+    "night": false
+   },
+   {
+    "room": "wine",
+    "at": [-1.9, 4.425000000000001],
+    "night": false
+   },
+   {
+    "room": "wine",
+    "at": [1.8999999999999995, 1.475],
+    "night": false
+   },
+   {
+    "room": "wine",
+    "at": [1.8999999999999995, 4.425000000000001],
+    "night": false
+   },
+   {
+    "room": "wine",
+    "at": [-1.4, 7.65],
+    "night": false
+   },
+   {
+    "room": "wine_back",
+    "at": [2.4, 7.65],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [],
+  "add": [
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_81a72_S",
+    "from": "shop-fittings-1",
+    "at": [-0.6, 0.5],
+    "z": 0.5,
+    "face": "S"
+   }
+  ]
+ },
+ "festive": [
+  {
+   "piece": "counterGreen",
+   "picture": "sf_counterGreen_7c764_S",
+   "from": "shop-fittings-1",
+   "at": [2.5, 4.35],
+   "z": 0.9,
+   "face": "S"
+  },
+  {
+   "piece": "home:garlandWall",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-1.4, 9.4],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "wreath",
+   "picture": "sf_wreath_S",
+   "from": "shop-fittings-1",
+   "at": [2.42, 5.83],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "home:festiveTree",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [0.4, 6.6],
+   "z": 0,
+   "face": "S"
+  }
+ ]
+}

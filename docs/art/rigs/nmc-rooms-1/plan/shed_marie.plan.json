@@ -1,0 +1,249 @@
+{
+ "schema": "hidden-harbours/nmc-room-plan@1",
+ "building": "structure.nmc_shed_marie",
+ "picture": "nmRoom_shed_marie",
+ "units": "metres from the building’s ground point: +e east (picture right), +n north (away from the camera), z above the ground; angles none, facings are the side a piece shows",
+ "sizeM": [4.89, 7.15],
+ "floorM": 0.42,
+ "outline": [
+  [-2.44, -3.57],
+  [2.44, -3.57],
+  [2.44, 3.58],
+  [-2.44, 3.58]
+ ],
+ "frontDoors": [
+  {
+   "id": "front.0",
+   "from": [-0.53, -3.57],
+   "to": [0.54, -3.57],
+   "room": "shed_marie"
+  }
+ ],
+ "frontWindows": [],
+ "rooms": [
+  {
+   "id": "shed_marie",
+   "name": "Marie’s shed: lobster and bluefin",
+   "kind": "shop",
+   "areas": [
+    [-2.24, 2.24, -3.57, 3.38]
+   ]
+  }
+ ],
+ "walls": [],
+ "stairs": [],
+ "backDoors": [],
+ "rows": [
+  {
+   "id": "rodRack.0",
+   "piece": "rodRack",
+   "picture": "sf_rodRack_45af5_S",
+   "from": "shop-fittings-1",
+   "at": [0, 3.38],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.6, 0.22],
+   "topM": 2.2,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 3.38
+  },
+  {
+   "id": "mapRack.1",
+   "piece": "home:mapRack",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [1.89, 3.1],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.56, 0.36],
+   "topM": 1.1,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.91
+  },
+  {
+   "id": "officeDesk.2",
+   "piece": "officeDesk",
+   "picture": "sf_officeDesk_0de52_E",
+   "from": "shop-fittings-1",
+   "at": [-1.82, 1],
+   "z": 0,
+   "face": "E",
+   "goods": null,
+   "footprint": [0.7, 1.3],
+   "topM": 0.76,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.35
+  },
+  {
+   "id": "fishCrates.3",
+   "piece": "fishCrates",
+   "picture": "sf_fishCrates_47df7_W",
+   "from": "shop-fittings-1",
+   "at": [1.89, 0.9],
+   "z": 0,
+   "face": "W",
+   "goods": null,
+   "footprint": [0.6, 0.95],
+   "topM": 1,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.43
+  },
+  {
+   "id": "floatBin.4",
+   "piece": "floatBin",
+   "picture": "sf_floatBin_804c7_W",
+   "from": "shop-fittings-1",
+   "at": [1.88, -0.6],
+   "z": 0,
+   "face": "W",
+   "goods": null,
+   "footprint": [0.6, 0.7],
+   "topM": 0.65,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -0.95
+  },
+  {
+   "id": "netFloats.5",
+   "piece": "home:netFloats",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [1.75, 3.38],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.9, 0.12],
+   "topM": 1.8,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 3.38
+  },
+  {
+   "id": "iceBin.6",
+   "piece": "iceBin",
+   "picture": "sf_iceBin_E",
+   "from": "shop-fittings-1",
+   "at": [-1.69, -1.8],
+   "z": 0,
+   "face": "E",
+   "goods": null,
+   "footprint": [0.95, 1.5],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -2.55
+  },
+  {
+   "id": "anchorShow.7",
+   "piece": "anchorShow",
+   "picture": "sf_anchorShow_S",
+   "from": "shop-fittings-1",
+   "at": [-1.74, 3.03],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.9, 0.6],
+   "topM": 1,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.73
+  },
+  {
+   "id": "sconce.8",
+   "piece": "sconce",
+   "picture": "sf_sconce_S",
+   "from": "shop-fittings-1",
+   "at": [-2.04, 3.38],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 3.38
+  }
+ ],
+ "keepers": [
+  {
+   "room": "shed_marie",
+   "at": [0.2, 0.4],
+   "face": "S"
+  }
+ ],
+ "customers": {
+  "shed_marie": [
+   [0, -1.8],
+   [-0.4, 1.6]
+  ]
+ },
+ "places": {
+  "stand": [
+   {
+    "row": "iceBin.6",
+    "at": [-0.79, -1.8],
+    "face": "W"
+   }
+  ],
+  "serve": [],
+  "browse": [
+   {
+    "row": "rodRack.0",
+    "at": [0, 2.68],
+    "face": "N"
+   }
+  ],
+  "sit": [],
+  "cook": [],
+  "wash": []
+ },
+ "lamps": [
+  {
+   "row": "sconce.8",
+   "at": [-2.04, 3.22, 2.52],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": false
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 2.97,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "shed_marie",
+    "at": [0, -1.8375000000000001],
+    "night": false
+   },
+   {
+    "room": "shed_marie",
+    "at": [0, 1.6375000000000002],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [],
+  "add": []
+ },
+ "festive": []
+}

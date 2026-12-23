@@ -1,0 +1,617 @@
+{
+ "schema": "hidden-harbours/nmc-room-plan@1",
+ "building": "structure.nmc_boat_gear_wholesaler",
+ "picture": "nmRoom_wholesale_boat",
+ "units": "metres from the building’s ground point: +e east (picture right), +n north (away from the camera), z above the ground; angles none, facings are the side a piece shows",
+ "sizeM": [12, 9],
+ "floorM": 0.12,
+ "outline": [
+  [-6, -4.5],
+  [6, -4.5],
+  [6, 4.5],
+  [-6, 4.5]
+ ],
+ "frontDoors": [
+  {
+   "id": "front.0",
+   "from": [-0.5, -4.5],
+   "to": [0.5, -4.5],
+   "room": "boat_gear"
+  }
+ ],
+ "frontWindows": [
+  {
+   "from": [-4.85, -4.5],
+   "to": [-1.15, -4.5]
+  }
+ ],
+ "rooms": [
+  {
+   "id": "boat_gear",
+   "name": "The boat gear floor",
+   "kind": "shop",
+   "areas": [
+    [-5.8, 5.8, -4.5, 1.2]
+   ]
+  },
+  {
+   "id": "boat_stock",
+   "name": "The stock room",
+   "kind": "back",
+   "areas": [
+    [-5.8, 3.6, 1.2, 4.3]
+   ]
+  },
+  {
+   "id": "boat_wash",
+   "name": "The staff washroom",
+   "kind": "back",
+   "areas": [
+    [3.6, 5.8, 1.2, 4.3]
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "n": 1.2,
+   "e0": -5.8,
+   "e1": 5.8,
+   "heightM": 0.9,
+   "doors": [
+    [-0.1, 1.3]
+   ]
+  },
+  {
+   "e": 3.6,
+   "n0": 1.35,
+   "n1": 4.3,
+   "heightM": 0.9,
+   "doors": [
+    [2.8, 4.2]
+   ]
+  }
+ ],
+ "stairs": [],
+ "backDoors": [],
+ "rows": [
+  {
+   "id": "counter.0",
+   "piece": "counter",
+   "picture": "sf_counter_38c92_S",
+   "from": "shop-fittings-1",
+   "at": [3.1, -0.65],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2.6, 0.5],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -0.9
+  },
+  {
+   "id": "till.1",
+   "piece": "till",
+   "picture": "sf_till_S",
+   "from": "shop-fittings-1",
+   "at": [3.9, -0.65],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.42, 0.4],
+   "topM": 1.35,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": -0.85
+  },
+  {
+   "id": "glassCounter.2",
+   "piece": "glassCounter",
+   "picture": "sf_glassCounter_electronics_49521_S",
+   "from": "shop-fittings-1",
+   "at": [-2.6, 0.7],
+   "z": 0,
+   "face": "S",
+   "goods": "electronics",
+   "footprint": [3.2, 0.5],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.45
+  },
+  {
+   "id": "island.3",
+   "piece": "island",
+   "picture": "sf_island_marine_62bdb_S",
+   "from": "shop-fittings-1",
+   "at": [-4.9, -1.98],
+   "z": 0,
+   "face": "S",
+   "goods": "marine",
+   "footprint": [1.8, 0.45],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -2.2
+  },
+  {
+   "id": "island.4",
+   "piece": "island",
+   "picture": "sf_island_marine_7ca37_S",
+   "from": "shop-fittings-1",
+   "at": [-2.9, -2.98],
+   "z": 0,
+   "face": "S",
+   "goods": "marine",
+   "footprint": [1.8, 0.45],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -3.2
+  },
+  {
+   "id": "reelStand.5",
+   "piece": "reelStand",
+   "picture": "sf_reelStand_e9b40_S",
+   "from": "shop-fittings-1",
+   "at": [3.05, -3.15],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.7, 0.7],
+   "topM": 1.15,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -3.5
+  },
+  {
+   "id": "outboards.6",
+   "piece": "outboards",
+   "picture": "sf_outboards_1a999_S",
+   "from": "shop-fittings-1",
+   "at": [4.9, 0.72],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.3, 0.55],
+   "topM": 1.15,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 0.44
+  },
+  {
+   "id": "anchorRow.7",
+   "piece": "anchorRow",
+   "picture": "sf_anchorRow_W",
+   "from": "shop-fittings-1",
+   "at": [5.45, -2.6],
+   "z": 0,
+   "face": "W",
+   "goods": null,
+   "footprint": [0.55, 1.8],
+   "topM": 1,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -3.5
+  },
+  {
+   "id": "doormat.8",
+   "piece": "doormat",
+   "picture": "sf_doormat_83168_S",
+   "from": "shop-fittings-1",
+   "at": [0, -3.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1, 0.6],
+   "topM": 0.02,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": true,
+   "sortN": -4.1
+  },
+  {
+   "id": "engine.9",
+   "piece": "engine",
+   "picture": "sf_engine_S",
+   "from": "shop-fittings-1",
+   "at": [-5.2, 0.55],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1, 0.7],
+   "topM": 0.85,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.2
+  },
+  {
+   "id": "window",
+   "piece": "stage",
+   "picture": "sf_stage_12f3c_S",
+   "from": "shop-fittings-1",
+   "at": [-4.85, -4.05],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.7, 0.45],
+   "topM": 0.5,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -4.27
+  },
+  {
+   "id": "propWall.11",
+   "piece": "propWall",
+   "picture": "sf_propWall_989f7_S",
+   "from": "shop-fittings-1",
+   "at": [-3.3, 4.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [3, 0.14],
+   "topM": 2.4,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 4.3
+  },
+  {
+   "id": "stockRack.12",
+   "piece": "stockRack",
+   "picture": "sf_stockRack_marine_fa6d4_S",
+   "from": "shop-fittings-1",
+   "at": [-5, 3.9],
+   "z": 0,
+   "face": "S",
+   "goods": "marine",
+   "footprint": [1.4, 0.5],
+   "topM": 1.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 3.65
+  },
+  {
+   "id": "stockRack.13",
+   "piece": "stockRack",
+   "picture": "sf_stockRack_stock_40ab8_S",
+   "from": "shop-fittings-1",
+   "at": [-1.6, 3.9],
+   "z": 0,
+   "face": "S",
+   "goods": "stock",
+   "footprint": [1.2, 0.5],
+   "topM": 1.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 3.65
+  },
+  {
+   "id": "pallet.14",
+   "piece": "pallet",
+   "picture": "sf_pallet_e8245_S",
+   "from": "shop-fittings-1",
+   "at": [-4.3, 2.4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.2, 1],
+   "topM": 1.15,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.9
+  },
+  {
+   "id": "pallet.15",
+   "piece": "pallet",
+   "picture": "sf_pallet_5e42b_S",
+   "from": "shop-fittings-1",
+   "at": [0.2, 3.7],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.2, 1],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 3.2
+  },
+  {
+   "id": "basin.16",
+   "piece": "appliance:basin",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [4.35, 3.98],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.58, 0.44],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 3.76
+  },
+  {
+   "id": "toilet.17",
+   "piece": "appliance:toilet",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [5.35, 3.85],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.46, 0.7],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 3.5
+  },
+  {
+   "id": "deskLamp.18",
+   "piece": "deskLamp",
+   "picture": "sf_deskLamp_55a46_S",
+   "from": "shop-fittings-1",
+   "at": [2.1, -0.6],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.3, 0.2],
+   "topM": 1.28,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": -0.7
+  },
+  {
+   "id": "sconce.19",
+   "piece": "sconce",
+   "picture": "sf_sconce_S",
+   "from": "shop-fittings-1",
+   "at": [0, 4.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 4.3
+  }
+ ],
+ "keepers": [
+  {
+   "room": "boat_gear",
+   "at": [1.9, 0.3],
+   "face": "S"
+  }
+ ],
+ "customers": {
+  "boat_gear": [
+   [2.4, -1.45],
+   [-2.6, -0.3],
+   [0, -2]
+  ]
+ },
+ "places": {
+  "stand": [
+   {
+    "row": "counter.0",
+    "at": [3.1, -1.4],
+    "face": "N"
+   },
+   {
+    "row": "glassCounter.2",
+    "at": [-2.6, -0.05],
+    "face": "N"
+   },
+   {
+    "row": "engine.9",
+    "at": [-5.2, -0.25],
+    "face": "N"
+   }
+  ],
+  "serve": [
+   {
+    "row": "counter.0",
+    "at": [3.1, 0.05],
+    "face": "S"
+   },
+   {
+    "row": "glassCounter.2",
+    "at": [-2.6, 1.4],
+    "face": "S"
+   }
+  ],
+  "browse": [
+   {
+    "row": "island.3",
+    "at": [-4.9, -2.7],
+    "face": "N"
+   },
+   {
+    "row": "island.3",
+    "at": [-4.9, -1.25],
+    "face": "S"
+   },
+   {
+    "row": "island.4",
+    "at": [-2.9, -3.7],
+    "face": "N"
+   },
+   {
+    "row": "island.4",
+    "at": [-2.9, -2.25],
+    "face": "S"
+   },
+   {
+    "row": "outboards.6",
+    "at": [4.9, -0.03],
+    "face": "N"
+   },
+   {
+    "row": "anchorRow.7",
+    "at": [4.7, -2.6],
+    "face": "E"
+   },
+   {
+    "row": "window",
+    "at": [-4.85, -3.32],
+    "face": "S"
+   },
+   {
+    "row": "propWall.11",
+    "at": [-3.3, 3.6],
+    "face": "N"
+   }
+  ],
+  "sit": [],
+  "cook": [],
+  "wash": [
+   {
+    "row": "basin.16",
+    "use": "basin",
+    "at": [4.35, 3.41],
+    "face": "N"
+   },
+   {
+    "row": "toilet.17",
+    "use": "toilet",
+    "at": [5.35, 3.15],
+    "face": "N"
+   }
+  ]
+ },
+ "lamps": [
+  {
+   "row": "deskLamp.18",
+   "at": [2.1, -0.6, 1.27],
+   "colour": "#ffd9a0",
+   "reachM": 3,
+   "night": true
+  },
+  {
+   "row": "sconce.19",
+   "at": [0, 4.14, 2.22],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": false
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 2.67,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "boat_gear",
+    "at": [-3.8666666666666663, -3.075],
+    "night": false
+   },
+   {
+    "room": "boat_gear",
+    "at": [-3.8666666666666663, -0.22499999999999964],
+    "night": false
+   },
+   {
+    "room": "boat_gear",
+    "at": [0, -3.075],
+    "night": false
+   },
+   {
+    "room": "boat_gear",
+    "at": [0, -0.22499999999999964],
+    "night": false
+   },
+   {
+    "room": "boat_gear",
+    "at": [3.8666666666666663, -3.075],
+    "night": false
+   },
+   {
+    "room": "boat_gear",
+    "at": [3.8666666666666663, -0.22499999999999964],
+    "night": false
+   },
+   {
+    "room": "boat_stock",
+    "at": [-4.233333333333333, 2.75],
+    "night": false
+   },
+   {
+    "room": "boat_stock",
+    "at": [-1.0999999999999996, 2.75],
+    "night": false
+   },
+   {
+    "room": "boat_stock",
+    "at": [2.033333333333333, 2.75],
+    "night": false
+   },
+   {
+    "room": "boat_wash",
+    "at": [4.7, 2.75],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [],
+  "add": [
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_cff11_S",
+    "from": "shop-fittings-1",
+    "at": [-2.6, 0.7],
+    "z": 1.2,
+    "face": "S"
+   },
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_42ad0_S",
+    "from": "shop-fittings-1",
+    "at": [-4.85, -4.05],
+    "z": 0.5,
+    "face": "S"
+   }
+  ]
+ },
+ "festive": [
+  {
+   "piece": "counterGreen",
+   "picture": "sf_counterGreen_a7c66_S",
+   "from": "shop-fittings-1",
+   "at": [3.1, -0.65],
+   "z": 0.9,
+   "face": "S"
+  },
+  {
+   "piece": "wreath",
+   "picture": "sf_wreath_S",
+   "from": "shop-fittings-1",
+   "at": [-5.4799999999999995, 1.05],
+   "z": 0,
+   "face": "S"
+  }
+ ]
+}

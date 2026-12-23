@@ -1,0 +1,517 @@
+{
+ "schema": "hidden-harbours/nmc-room-plan@1",
+ "building": "structure.nmc_main_street_flowers",
+ "picture": "nmRoom_flowers",
+ "units": "metres from the building’s ground point: +e east (picture right), +n north (away from the camera), z above the ground; angles none, facings are the side a piece shows",
+ "sizeM": [6, 10.5],
+ "floorM": 0.15,
+ "outline": [
+  [-3, 0],
+  [3, 0],
+  [3, 10.5],
+  [-3, 10.5]
+ ],
+ "frontDoors": [
+  {
+   "id": "front.0",
+   "from": [-2.65, 0.26],
+   "to": [-1.65, 0.26],
+   "room": "flowers"
+  }
+ ],
+ "frontWindows": [
+  {
+   "from": [-1.58, 0.06],
+   "to": [2.7, 0.06]
+  }
+ ],
+ "rooms": [
+  {
+   "id": "flowers",
+   "name": "The flower shop",
+   "kind": "shop",
+   "areas": [
+    [-2.8, 2.8, 0, 6.6],
+    [-2.8, -0.25, 6.6, 10.3]
+   ]
+  },
+  {
+   "id": "flowers_back",
+   "name": "The potting room",
+   "kind": "back",
+   "areas": [
+    [-0.25, 2.8, 6.6, 10.3]
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "n": 6.6,
+   "e0": -0.25,
+   "e1": 2.8,
+   "heightM": 0.9,
+   "doors": [
+    [0.7, 1.65]
+   ]
+  },
+  {
+   "e": -0.25,
+   "n0": 6.529999999999999,
+   "n1": 10.3,
+   "heightM": 0.9,
+   "doors": []
+  },
+  {
+   "n": 8.8,
+   "e0": -0.18,
+   "e1": 0.9199999999999999,
+   "heightM": 0.9,
+   "doors": [
+    [-0.12, 0.8]
+   ]
+  },
+  {
+   "e": 0.9199999999999999,
+   "n0": 8.73,
+   "n1": 10.3,
+   "heightM": 0.9,
+   "doors": []
+  }
+ ],
+ "stairs": [
+  {
+   "e": 1.8,
+   "n0": 7.6,
+   "n1": 10.3,
+   "w": 0.95,
+   "rail": "W"
+  }
+ ],
+ "backDoors": [
+  {
+   "e0": 1.11,
+   "e1": 1.79,
+   "mat": "sfPink"
+  }
+ ],
+ "rows": [
+  {
+   "id": "toilet.0",
+   "piece": "appliance:toilet",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [0.37, 9.9],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.46, 0.7],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 9.55
+  },
+  {
+   "id": "flowerBank.1",
+   "piece": "flowerBank",
+   "picture": "sf_flowerBank_d40c3_S",
+   "from": "shop-fittings-1",
+   "at": [-1.56, 9.68],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2.4, 1.2],
+   "topM": 1.7,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 9.08
+  },
+  {
+   "id": "hangingBasket.2",
+   "piece": "hangingBasket",
+   "picture": "sf_hangingBasket_804c7_S",
+   "from": "shop-fittings-1",
+   "at": [-2.2, 10.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.5, 0.3],
+   "topM": 2.3,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 10.3
+  },
+  {
+   "id": "stage.3",
+   "piece": "stage",
+   "picture": "sf_stage_1031c_S",
+   "from": "shop-fittings-1",
+   "at": [0.6, 0.5],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [4, 0.55],
+   "topM": 0.5,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.22
+  },
+  {
+   "id": "doormat.4",
+   "piece": "doormat",
+   "picture": "sf_doormat_2b418_S",
+   "from": "shop-fittings-1",
+   "at": [-2.15, 0.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.95, 0.6],
+   "topM": 0.02,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": true,
+   "sortN": 0.5
+  },
+  {
+   "id": "stepShelf.5",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_pots_0d2a0_E",
+   "from": "shop-fittings-1",
+   "at": [-2.5, 4.3],
+   "z": 0,
+   "face": "E",
+   "goods": "pots",
+   "footprint": [0.6, 1.9],
+   "topM": 1,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 3.35
+  },
+  {
+   "id": "table.6",
+   "piece": "table",
+   "picture": "sf_table_pots_793b5_S",
+   "from": "shop-fittings-1",
+   "at": [0.45, 2.55],
+   "z": 0,
+   "face": "S",
+   "goods": "pots",
+   "footprint": [1.3, 0.8],
+   "topM": 0.78,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.15
+  },
+  {
+   "id": "stepShelf.7",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_flowers_51614_W",
+   "from": "shop-fittings-1",
+   "at": [2.45, 2.75],
+   "z": 0,
+   "face": "W",
+   "goods": "flowers",
+   "footprint": [0.65, 2],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.75
+  },
+  {
+   "id": "counter.8",
+   "piece": "counter",
+   "picture": "sf_counter_26962_S",
+   "from": "shop-fittings-1",
+   "at": [1.6, 5.15],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2, 0.6],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 4.85
+  },
+  {
+   "id": "wrapRolls.9",
+   "piece": "wrapRolls",
+   "picture": "sf_wrapRolls_S",
+   "from": "shop-fittings-1",
+   "at": [1.3, 5.15],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.6, 0.3],
+   "topM": 1.15,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 5
+  },
+  {
+   "id": "till.10",
+   "piece": "till",
+   "picture": "sf_till_S",
+   "from": "shop-fittings-1",
+   "at": [2.3, 5.15],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.42, 0.4],
+   "topM": 1.35,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 4.95
+  },
+  {
+   "id": "vaseFlowers.11",
+   "piece": "home:vaseFlowers",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [0.85, 5.2],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.2],
+   "topM": 1.31,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 5.1
+  },
+  {
+   "id": "mopBucket.12",
+   "piece": "mopBucket",
+   "picture": "sf_mopBucket_S",
+   "from": "shop-fittings-1",
+   "at": [-0.5, 7.1],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.45, 0.4],
+   "topM": 1.4,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 6.9
+  },
+  {
+   "id": "sconce.13",
+   "piece": "sconce",
+   "picture": "sf_sconce_6fcaf_S",
+   "from": "shop-fittings-1",
+   "at": [-0.5, 10.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 10.3
+  },
+  {
+   "id": "deskLamp.14",
+   "piece": "deskLamp",
+   "picture": "sf_deskLamp_ca40a_S",
+   "from": "shop-fittings-1",
+   "at": [0.8, 5.2],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.3, 0.2],
+   "topM": 1.28,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 5.1
+  }
+ ],
+ "keepers": [
+  {
+   "room": "flowers",
+   "at": [1.6, 5.95],
+   "face": "S"
+  }
+ ],
+ "customers": {
+  "flowers": [
+   [1.2, 4.2],
+   [-1.55, 8.3],
+   [-0.9, 5.4]
+  ]
+ },
+ "places": {
+  "stand": [
+   {
+    "row": "counter.8",
+    "at": [1.6, 4.35],
+    "face": "N"
+   }
+  ],
+  "serve": [
+   {
+    "row": "counter.8",
+    "at": [1.6, 5.9],
+    "face": "S"
+   }
+  ],
+  "browse": [
+   {
+    "row": "flowerBank.1",
+    "at": [-1.56, 8.58],
+    "face": "N"
+   },
+   {
+    "row": "stage.3",
+    "at": [0.6, 1.27],
+    "face": "S"
+   },
+   {
+    "row": "stepShelf.5",
+    "at": [-1.7, 4.3],
+    "face": "W"
+   },
+   {
+    "row": "table.6",
+    "at": [0.45, 1.65],
+    "face": "N"
+   },
+   {
+    "row": "stepShelf.7",
+    "at": [1.63, 2.75],
+    "face": "E"
+   }
+  ],
+  "sit": [],
+  "cook": [],
+  "wash": [
+   {
+    "row": "toilet.0",
+    "use": "toilet",
+    "at": [0.37, 9.2],
+    "face": "N"
+   }
+  ]
+ },
+ "lamps": [
+  {
+   "row": "sconce.13",
+   "at": [-0.5, 10.14, 2.25],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": true
+  },
+  {
+   "row": "deskLamp.14",
+   "at": [0.8, 5.2, 1.3],
+   "colour": "#ffd9a0",
+   "reachM": 3,
+   "night": false
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 2.7,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "flowers",
+    "at": [-1.4, 1.65],
+    "night": false
+   },
+   {
+    "room": "flowers",
+    "at": [-1.4, 4.949999999999999],
+    "night": false
+   },
+   {
+    "room": "flowers",
+    "at": [1.3999999999999995, 1.65],
+    "night": false
+   },
+   {
+    "room": "flowers",
+    "at": [1.3999999999999995, 4.949999999999999],
+    "night": false
+   },
+   {
+    "room": "flowers",
+    "at": [-1.525, 8.45],
+    "night": false
+   },
+   {
+    "room": "flowers_back",
+    "at": [1.275, 8.45],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [],
+  "add": [
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_402ce_S",
+    "from": "shop-fittings-1",
+    "at": [0.6, 0.5],
+    "z": 0.5,
+    "face": "S"
+   },
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_668fc_S",
+    "from": "shop-fittings-1",
+    "at": [0.45, 2.55],
+    "z": 0.78,
+    "face": "S"
+   },
+   {
+    "piece": "blind",
+    "picture": "sf_blind_81192_S",
+    "from": "shop-fittings-1",
+    "at": [1.4500000000000002, 10.3],
+    "z": 0,
+    "face": "S"
+   }
+  ]
+ },
+ "festive": [
+  {
+   "piece": "counterGreen",
+   "picture": "sf_counterGreen_1906a_S",
+   "from": "shop-fittings-1",
+   "at": [1.6, 5.15],
+   "z": 0.9,
+   "face": "S"
+  },
+  {
+   "piece": "home:garlandWall",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-1.525, 10.3],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "wreath",
+   "picture": "sf_wreath_S",
+   "from": "shop-fittings-1",
+   "at": [1.97, 6.529999999999999],
+   "z": 0,
+   "face": "S"
+  }
+ ]
+}

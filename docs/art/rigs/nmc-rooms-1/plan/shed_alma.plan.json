@@ -1,0 +1,227 @@
+{
+ "schema": "hidden-harbours/nmc-room-plan@1",
+ "building": "structure.nmc_shed_alma",
+ "picture": "nmRoom_shed_alma",
+ "units": "metres from the building’s ground point: +e east (picture right), +n north (away from the camera), z above the ground; angles none, facings are the side a piece shows",
+ "sizeM": [4.19, 5.65],
+ "floorM": 0.42,
+ "outline": [
+  [-2.1, -2.82],
+  [2.1, -2.82],
+  [2.1, 2.83],
+  [-2.1, 2.83]
+ ],
+ "frontDoors": [
+  {
+   "id": "front.0",
+   "from": [-1.26, -2.82],
+   "to": [1.26, -2.82],
+   "room": "shed_alma"
+  }
+ ],
+ "frontWindows": [],
+ "rooms": [
+  {
+   "id": "shed_alma",
+   "name": "Alma’s shed: buoys to paint",
+   "kind": "shop",
+   "areas": [
+    [-1.9, 1.9, -2.82, 2.63]
+   ]
+  }
+ ],
+ "walls": [],
+ "stairs": [],
+ "backDoors": [],
+ "rows": [
+  {
+   "id": "paintBench.0",
+   "piece": "paintBench",
+   "picture": "sf_paintBench_f24bc_S",
+   "from": "shop-fittings-1",
+   "at": [-0.9, 2.27],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.8, 0.65],
+   "topM": 0.88,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 1.94
+  },
+  {
+   "id": "buoyWall.1",
+   "piece": "buoyWall",
+   "picture": "sf_buoyWall_ff1b6_S",
+   "from": "shop-fittings-1",
+   "at": [0, 2.63],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [3.4, 0.14],
+   "topM": 1.9,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 2.63
+  },
+  {
+   "id": "chestDrawers.2",
+   "piece": "home:chestDrawers",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [1.3, 2.33],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.96, 0.48],
+   "topM": 0.94,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.09
+  },
+  {
+   "id": "stool.3",
+   "piece": "home:stool",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [1.6, 0.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.34, 0.34],
+   "topM": 0.42,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.63
+  },
+  {
+   "id": "floatBin.4",
+   "piece": "floatBin",
+   "picture": "sf_floatBin_dbcd7_E",
+   "from": "shop-fittings-1",
+   "at": [-1.53, 0.3],
+   "z": 0,
+   "face": "E",
+   "goods": null,
+   "footprint": [0.6, 0.7],
+   "topM": 0.65,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -0.05
+  },
+  {
+   "id": "floatBin.5",
+   "piece": "floatBin",
+   "picture": "sf_floatBin_c4ba3_E",
+   "from": "shop-fittings-1",
+   "at": [-1.53, -0.5],
+   "z": 0,
+   "face": "E",
+   "goods": null,
+   "footprint": [0.6, 0.7],
+   "topM": 0.65,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -0.85
+  },
+  {
+   "id": "potPlant.6",
+   "piece": "home:potPlant",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [1.6, -0.6],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.36, 0.36],
+   "topM": 0.75,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": -0.78
+  },
+  {
+   "id": "sconce.7",
+   "piece": "sconce",
+   "picture": "sf_sconce_S",
+   "from": "shop-fittings-1",
+   "at": [-1.7, 2.63],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 2.63
+  }
+ ],
+ "keepers": [
+  {
+   "room": "shed_alma",
+   "at": [0.2, 0.2],
+   "face": "S"
+  }
+ ],
+ "customers": {
+  "shed_alma": [
+   [0, -1.5],
+   [-0.3, 1.1]
+  ]
+ },
+ "places": {
+  "stand": [
+   {
+    "row": "paintBench.0",
+    "at": [-0.9, 1.49],
+    "face": "N"
+   }
+  ],
+  "serve": [],
+  "browse": [],
+  "sit": [],
+  "cook": [],
+  "wash": []
+ },
+ "lamps": [
+  {
+   "row": "sconce.7",
+   "at": [-1.7, 2.47, 2.52],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": false
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 2.97,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "shed_alma",
+    "at": [0, -1.4625000000000001],
+    "night": false
+   },
+   {
+    "room": "shed_alma",
+    "at": [0, 1.2625000000000002],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [],
+  "add": []
+ },
+ "festive": []
+}

@@ -52,7 +52,7 @@
      shop's one big thing */
   function def(key, meta, build) { PIECES[key] = Object.assign({ key, mount: 'ground', walk: 'solid' }, meta, { build }); ORDER.push(key); }
   /* the tavern kit's own pieces answer to 'tavern:<key>': built by that kit, drawn here by the same camera. Their pictures exist already */
-  function borrowed(key) { if (PIECES[key] || !key.startsWith('tavern:')) return; const T = root.TavernFurniture.PIECES[key.slice(7)]; if (!T) throw new Error('no tavern piece ' + key); PIECES[key] = { key, name: T.name, group: 'tavern', mount: T.mount, walk: T.walk, h: T.h, foot: [T.foot[1] - T.foot[0], T.foot[3] - T.foot[2]], borrowed: true, build: (C) => { NS.B[T.kind](C); } }; }
+  function borrowed(key) { if (PIECES[key] || !/^(tavern|home):/.test(key)) return; const [kit, k] = key.split(':'), T = (kit === 'home' ? root.HomeFurniture : root.TavernFurniture).PIECES[k]; if (!T) throw new Error('no piece ' + key); PIECES[key] = { key, name: T.name, group: kit, mount: T.mount, walk: T.walk, h: T.h, foot: [T.foot[1] - T.foot[0], T.foot[3] - T.foot[2]], borrowed: true, build: (C, o) => { C.s.o = Object.assign({}, o); NS.B[kit === 'home' ? 'hf_' + k : T.kind](C); } }; }
   function make(key, o) { borrowed(key); const P = PIECES[key]; if (!P) throw new Error('no piece ' + key); o = Object.assign({}, P.defaults, o); const C = bag(o.seed || 1); C.o = o; P.build(C, o); C.foot = foot(key, o); return C; }
   function foot(key, o) { borrowed(key); const P = PIECES[key]; if (!P) throw new Error('no piece ' + key); o = Object.assign({}, P.defaults, o); return (typeof P.foot === 'function' ? P.foot(o) : P.foot).slice(); }
   function height(key, o) { const P = PIECES[key]; return typeof P.h === 'function' ? P.h(Object.assign({}, P.defaults, o)) : P.h; }

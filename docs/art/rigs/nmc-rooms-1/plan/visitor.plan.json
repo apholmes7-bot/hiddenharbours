@@ -1,0 +1,913 @@
+{
+ "schema": "hidden-harbours/nmc-room-plan@1",
+ "building": "structure.nmc_main_street_visitor",
+ "picture": "nmRoom_visitor",
+ "units": "metres from the building’s ground point: +e east (picture right), +n north (away from the camera), z above the ground; angles none, facings are the side a piece shows",
+ "sizeM": [12, 9.6],
+ "floorM": 0.45,
+ "outline": [
+  [-6, 0],
+  [6, 0],
+  [6, 9.6],
+  [-6, 9.6]
+ ],
+ "frontDoors": [
+  {
+   "id": "front.0",
+   "from": [-4.97, 0.12],
+   "to": [-4.03, 0.12],
+   "room": "washroom_west"
+  },
+  {
+   "id": "front.1",
+   "from": [-0.9, 0.12],
+   "to": [0.9, 0.12],
+   "room": "visitor"
+  },
+  {
+   "id": "front.2",
+   "from": [4.03, 0.12],
+   "to": [4.97, 0.12],
+   "room": "washroom_east"
+  }
+ ],
+ "frontWindows": [
+  {
+   "from": [-2.5, 0.1],
+   "to": [-1.5, 0.1]
+  },
+  {
+   "from": [1.5, 0.1],
+   "to": [2.5, 0.1]
+  }
+ ],
+ "rooms": [
+  {
+   "id": "visitor",
+   "name": "The visitor information centre",
+   "kind": "shop",
+   "areas": [
+    [-3.05, 3.05, 0, 9.4]
+   ]
+  },
+  {
+   "id": "washroom_west",
+   "name": "Public washroom, west door",
+   "kind": "room",
+   "areas": [
+    [-5.8, -3.05, 0, 5.2]
+   ]
+  },
+  {
+   "id": "washroom_east",
+   "name": "Public washroom, east door",
+   "kind": "room",
+   "areas": [
+    [3.05, 5.8, 0, 5.2]
+   ]
+  },
+  {
+   "id": "visitor_back",
+   "name": "The staff room",
+   "kind": "back",
+   "areas": [
+    [-5.8, -3.05, 5.2, 9.4]
+   ]
+  },
+  {
+   "id": "visitor_store",
+   "name": "The leaflet store",
+   "kind": "back",
+   "areas": [
+    [3.05, 5.8, 5.2, 9.4]
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "e": -3.05,
+   "n0": 0.2,
+   "n1": 9.4,
+   "heightM": 2.7,
+   "doors": [
+    [6.6, 7.6]
+   ]
+  },
+  {
+   "e": 3.05,
+   "n0": 0.2,
+   "n1": 9.4,
+   "heightM": 2.7,
+   "doors": [
+    [6.6, 7.6]
+   ]
+  },
+  {
+   "n": 5.2,
+   "e0": -5.8,
+   "e1": -3.12,
+   "heightM": 0.9,
+   "doors": []
+  },
+  {
+   "n": 5.2,
+   "e0": 3.12,
+   "e1": 5.8,
+   "heightM": 0.9,
+   "doors": []
+  }
+ ],
+ "stairs": [],
+ "backDoors": [],
+ "rows": [
+  {
+   "id": "wallMapBay.0",
+   "piece": "wallMapBay",
+   "picture": "sf_wallMapBay_08964_S",
+   "from": "shop-fittings-1",
+   "at": [0, 9.4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [3.4, 0.12],
+   "topM": 2.45,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 9.4
+  },
+  {
+   "id": "bayModel.1",
+   "piece": "bayModel",
+   "picture": "sf_bayModel_b07b4_S",
+   "from": "shop-fittings-1",
+   "at": [-1.35, 4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.9, 1.15],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 3.43
+  },
+  {
+   "id": "counter.2",
+   "piece": "counter",
+   "picture": "sf_counter_leaflets_2deb9_S",
+   "from": "shop-fittings-1",
+   "at": [1.4, 5.55],
+   "z": 0,
+   "face": "S",
+   "goods": "leaflets",
+   "footprint": [2, 0.6],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 5.25
+  },
+  {
+   "id": "globe.3",
+   "piece": "home:globe",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-2.7, 9],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.4, 0.4],
+   "topM": 1.05,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 8.8
+  },
+  {
+   "id": "leafletRack.4",
+   "piece": "leafletRack",
+   "picture": "sf_leafletRack_b0d4c_S",
+   "from": "shop-fittings-1",
+   "at": [2.35, 9.17],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.1, 0.4],
+   "topM": 1.6,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 8.97
+  },
+  {
+   "id": "stepShelf.5",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_leaflets_ec973_E",
+   "from": "shop-fittings-1",
+   "at": [-2.72, 2.1],
+   "z": 0,
+   "face": "E",
+   "goods": "leaflets",
+   "footprint": [0.5, 2],
+   "topM": 1.05,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.1
+  },
+  {
+   "id": "stepShelf.6",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_leaflets_5fceb_W",
+   "from": "shop-fittings-1",
+   "at": [2.72, 2.4],
+   "z": 0,
+   "face": "W",
+   "goods": "leaflets",
+   "footprint": [0.5, 2.4],
+   "topM": 1.05,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.2
+  },
+  {
+   "id": "doormat.7",
+   "piece": "doormat",
+   "picture": "sf_doormat_33d0f_S",
+   "from": "shop-fittings-1",
+   "at": [0, 0.8],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.5, 0.6],
+   "topM": 0.02,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": true,
+   "sortN": 0.5
+  },
+  {
+   "id": "pic_islet.8",
+   "piece": "home:pic_islet",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-2.35, 9.4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.56, 0.12],
+   "topM": 1.91,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 9.4
+  },
+  {
+   "id": "readingBench.9",
+   "piece": "readingBench",
+   "picture": "sf_readingBench_d4303_E",
+   "from": "shop-fittings-1",
+   "at": [-2.72, 5.3],
+   "z": 0,
+   "face": "E",
+   "goods": null,
+   "footprint": [0.5, 1.6],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 4.5
+  },
+  {
+   "id": "potPlant.10",
+   "piece": "home:potPlant",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [2.7, 8.2],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.36, 0.36],
+   "topM": 0.75,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 8.02
+  },
+  {
+   "id": "washStall.11",
+   "piece": "washStall",
+   "picture": "sf_washStall_S",
+   "from": "shop-fittings-1",
+   "at": [-4.02, 4.42],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1, 1.35],
+   "topM": 1.05,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 3.75
+  },
+  {
+   "id": "washStall.12",
+   "piece": "washStall",
+   "picture": "sf_washStall_S",
+   "from": "shop-fittings-1",
+   "at": [-5.12, 4.42],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1, 1.35],
+   "topM": 1.05,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 3.75
+  },
+  {
+   "id": "toilet.13",
+   "piece": "appliance:toilet",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [-4.02, 4.72],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.46, 0.7],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 4.37
+  },
+  {
+   "id": "toilet.14",
+   "piece": "appliance:toilet",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [-5.12, 4.72],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.46, 0.7],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 4.37
+  },
+  {
+   "id": "basin.15",
+   "piece": "appliance:basin",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [-5.52, 1.6],
+   "z": 0,
+   "face": "E",
+   "goods": null,
+   "footprint": [0.44, 0.58],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.31
+  },
+  {
+   "id": "basin.16",
+   "piece": "appliance:basin",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [-5.52, 2.5],
+   "z": 0,
+   "face": "E",
+   "goods": null,
+   "footprint": [0.44, 0.58],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.21
+  },
+  {
+   "id": "washStall.17",
+   "piece": "washStall",
+   "picture": "sf_washStall_S",
+   "from": "shop-fittings-1",
+   "at": [4.02, 4.42],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1, 1.35],
+   "topM": 1.05,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 3.75
+  },
+  {
+   "id": "washStall.18",
+   "piece": "washStall",
+   "picture": "sf_washStall_S",
+   "from": "shop-fittings-1",
+   "at": [5.12, 4.42],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1, 1.35],
+   "topM": 1.05,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 3.75
+  },
+  {
+   "id": "toilet.19",
+   "piece": "appliance:toilet",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [4.02, 4.72],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.46, 0.7],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 4.37
+  },
+  {
+   "id": "toilet.20",
+   "piece": "appliance:toilet",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [5.12, 4.72],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.46, 0.7],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 4.37
+  },
+  {
+   "id": "basin.21",
+   "piece": "appliance:basin",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [5.52, 1.6],
+   "z": 0,
+   "face": "W",
+   "goods": null,
+   "footprint": [0.44, 0.58],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.31
+  },
+  {
+   "id": "basin.22",
+   "piece": "appliance:basin",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [5.52, 2.5],
+   "z": 0,
+   "face": "W",
+   "goods": null,
+   "footprint": [0.44, 0.58],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.21
+  },
+  {
+   "id": "tableTwo.23",
+   "piece": "tableTwo",
+   "picture": "sf_tableTwo_0bdae_S",
+   "from": "shop-fittings-1",
+   "at": [-4.4, 7.6],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.7, 0.7],
+   "topM": 0.75,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 7.25
+  },
+  {
+   "id": "chair.24",
+   "piece": "chair",
+   "picture": "sf_chair_S",
+   "from": "shop-fittings-1",
+   "at": [-4.4, 8.25],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.42, 0.42],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 8.04
+  },
+  {
+   "id": "chair.25",
+   "piece": "chair",
+   "picture": "sf_chair_N",
+   "from": "shop-fittings-1",
+   "at": [-4.4, 6.95],
+   "z": 0,
+   "face": "N",
+   "goods": null,
+   "footprint": [0.42, 0.42],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 6.74
+  },
+  {
+   "id": "prepCounter.26",
+   "piece": "appliance:prepCounter",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [-5.2, 9.08],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.9, 0.6],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 8.78
+  },
+  {
+   "id": "basin.27",
+   "piece": "appliance:basin",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [-3.9, 9.15],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.58, 0.44],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 8.93
+  },
+  {
+   "id": "stockRack.28",
+   "piece": "stockRack",
+   "picture": "sf_stockRack_leaflets_94a72_S",
+   "from": "shop-fittings-1",
+   "at": [4, 9.17],
+   "z": 0,
+   "face": "S",
+   "goods": "leaflets",
+   "footprint": [1.5, 0.45],
+   "topM": 1.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 8.95
+  },
+  {
+   "id": "stockRack.29",
+   "piece": "stockRack",
+   "picture": "sf_stockRack_stock_e58fa_S",
+   "from": "shop-fittings-1",
+   "at": [5.2, 9.17],
+   "z": 0,
+   "face": "S",
+   "goods": "stock",
+   "footprint": [0.8, 0.45],
+   "topM": 1.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 8.95
+  },
+  {
+   "id": "mopBucket.30",
+   "piece": "mopBucket",
+   "picture": "sf_mopBucket_S",
+   "from": "shop-fittings-1",
+   "at": [5.4, 6],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.45, 0.4],
+   "topM": 1.4,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 5.8
+  },
+  {
+   "id": "deskLamp.31",
+   "piece": "deskLamp",
+   "picture": "sf_deskLamp_55a46_S",
+   "from": "shop-fittings-1",
+   "at": [2.2, 5.6],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.3, 0.2],
+   "topM": 1.28,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 5.5
+  },
+  {
+   "id": "sconce.32",
+   "piece": "sconce",
+   "picture": "sf_sconce_S",
+   "from": "shop-fittings-1",
+   "at": [-2.9, 9.4],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 9.4
+  }
+ ],
+ "keepers": [
+  {
+   "room": "visitor",
+   "at": [1.35, 6.35],
+   "face": "S"
+  }
+ ],
+ "customers": {
+  "visitor": [
+   [1.3, 4.6],
+   [-1.4, 7.8],
+   [-1.4, 2.2]
+  ]
+ },
+ "places": {
+  "stand": [
+   {
+    "row": "wallMapBay.0",
+    "at": [0, 8.2],
+    "face": "N"
+   },
+   {
+    "row": "counter.2",
+    "at": [1.4, 4.75],
+    "face": "N"
+   }
+  ],
+  "serve": [
+   {
+    "row": "counter.2",
+    "at": [1.4, 6.3],
+    "face": "S"
+   }
+  ],
+  "browse": [
+   {
+    "row": "bayModel.1",
+    "at": [-1.35, 2.93],
+    "face": "N"
+   },
+   {
+    "row": "bayModel.1",
+    "at": [-2.8, 4],
+    "face": "E"
+   },
+   {
+    "row": "bayModel.1",
+    "at": [0.1, 4],
+    "face": "W"
+   },
+   {
+    "row": "leafletRack.4",
+    "at": [2.35, 8.47],
+    "face": "N"
+   },
+   {
+    "row": "stepShelf.5",
+    "at": [-1.97, 2.1],
+    "face": "W"
+   },
+   {
+    "row": "stepShelf.6",
+    "at": [1.97, 2.4],
+    "face": "E"
+   }
+  ],
+  "sit": [
+   {
+    "row": "readingBench.9",
+    "at": [-2.72, 4.9],
+    "face": "E"
+   },
+   {
+    "row": "readingBench.9",
+    "at": [-2.72, 5.7],
+    "face": "E"
+   },
+   {
+    "row": "chair.24",
+    "at": [-4.4, 8.25],
+    "face": "S"
+   },
+   {
+    "row": "chair.25",
+    "at": [-4.4, 6.95],
+    "face": "N"
+   }
+  ],
+  "cook": [],
+  "wash": [
+   {
+    "row": "toilet.13",
+    "use": "toilet",
+    "at": [-4.02, 4.02],
+    "face": "N"
+   },
+   {
+    "row": "toilet.14",
+    "use": "toilet",
+    "at": [-5.12, 4.02],
+    "face": "N"
+   },
+   {
+    "row": "basin.15",
+    "use": "basin",
+    "at": [-4.88, 1.6],
+    "face": "W"
+   },
+   {
+    "row": "basin.16",
+    "use": "basin",
+    "at": [-4.88, 2.5],
+    "face": "W"
+   },
+   {
+    "row": "toilet.19",
+    "use": "toilet",
+    "at": [4.02, 4.02],
+    "face": "N"
+   },
+   {
+    "row": "toilet.20",
+    "use": "toilet",
+    "at": [5.12, 4.02],
+    "face": "N"
+   },
+   {
+    "row": "basin.21",
+    "use": "basin",
+    "at": [4.88, 1.6],
+    "face": "E"
+   },
+   {
+    "row": "basin.22",
+    "use": "basin",
+    "at": [4.88, 2.5],
+    "face": "E"
+   },
+   {
+    "row": "basin.27",
+    "use": "basin",
+    "at": [-3.9, 8.58],
+    "face": "N"
+   }
+  ]
+ },
+ "lamps": [
+  {
+   "row": "deskLamp.31",
+   "at": [2.2, 5.6, 1.6],
+   "colour": "#ffd9a0",
+   "reachM": 3,
+   "night": true
+  },
+  {
+   "row": "sconce.32",
+   "at": [-2.9, 9.24, 2.55],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": false
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 3,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "visitor",
+    "at": [-1.525, 1.5666666666666667],
+    "night": false
+   },
+   {
+    "room": "visitor",
+    "at": [-1.525, 4.7],
+    "night": false
+   },
+   {
+    "room": "visitor",
+    "at": [-1.525, 7.833333333333333],
+    "night": false
+   },
+   {
+    "room": "visitor",
+    "at": [1.5249999999999995, 1.5666666666666667],
+    "night": false
+   },
+   {
+    "room": "visitor",
+    "at": [1.5249999999999995, 4.7],
+    "night": false
+   },
+   {
+    "room": "visitor",
+    "at": [1.5249999999999995, 7.833333333333333],
+    "night": false
+   },
+   {
+    "room": "washroom_west",
+    "at": [-4.425, 2.6],
+    "night": false
+   },
+   {
+    "room": "washroom_east",
+    "at": [4.425, 2.6],
+    "night": false
+   },
+   {
+    "room": "visitor_back",
+    "at": [-4.425, 7.300000000000001],
+    "night": false
+   },
+   {
+    "room": "visitor_store",
+    "at": [4.425, 7.300000000000001],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [],
+  "add": [
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_df0f0_S",
+    "from": "shop-fittings-1",
+    "at": [1.4, 5.55],
+    "z": 0.95,
+    "face": "S"
+   }
+  ]
+ },
+ "festive": [
+  {
+   "piece": "counterGreen",
+   "picture": "sf_counterGreen_1906a_S",
+   "from": "shop-fittings-1",
+   "at": [1.4, 5.55],
+   "z": 0.9,
+   "face": "S"
+  },
+  {
+   "piece": "home:garlandWall",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [0, 9.4],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "home:festiveTree",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [0.1, 7.9],
+   "z": 0,
+   "face": "S"
+  }
+ ]
+}

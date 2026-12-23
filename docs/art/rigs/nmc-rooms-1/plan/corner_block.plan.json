@@ -85,8 +85,7 @@
    "name": "The bakehouse",
    "kind": "back",
    "areas": [
-    [-1.3, 2, 8.4, 9.3],
-    [-2.5, 2, 9.3, 13.3]
+    [-1.3, 2, 8.4, 13.3]
    ]
   },
   {
@@ -94,7 +93,8 @@
    "name": "The clothing boutique",
    "kind": "shop",
    "areas": [
-    [-5.5, -1.3, 0, 6.6]
+    [-5.5, -1.3, 0, 5.4],
+    [-5.5, -3.5, 5.4, 13.3]
    ]
   },
   {
@@ -102,15 +102,15 @@
    "name": "The sewing room",
    "kind": "back",
    "areas": [
-    [-5.5, -1.3, 6.6, 9.3]
+    [-3.5, -1.3, 5.4, 7.95]
    ]
   },
   {
    "id": "hall",
-   "name": "The flats’ stair, from the back lane",
+   "name": "The flats’ stair and the shops’ washroom",
    "kind": "hall",
    "areas": [
-    [-5.5, -2.5, 9.3, 13.3]
+    [-3.5, -1.3, 7.95, 13.3]
    ]
   },
   {
@@ -122,11 +122,27 @@
    ]
   },
   {
+   "id": "icecream_back",
+   "name": "The ice cream shop’s cold store",
+   "kind": "back",
+   "areas": [
+    [2, 3.6, 5.75, 7.7]
+   ]
+  },
+  {
    "id": "chocolates",
    "name": "The chocolates and candy",
    "kind": "shop",
    "areas": [
     [2, 5.7, 7.7, 13.3]
+   ]
+  },
+  {
+   "id": "chocolates_back",
+   "name": "The chocolatier’s store",
+   "kind": "back",
+   "areas": [
+    [2, 3.75, 7.7, 9.05]
    ]
   }
  ],
@@ -134,9 +150,11 @@
   {
    "e": -1.3,
    "n0": 0.2,
-   "n1": 9.3,
+   "n1": 13.3,
    "heightM": 2.7,
-   "doors": []
+   "doors": [
+    [9.65, 10.6]
+   ]
   },
   {
    "e": 2,
@@ -161,69 +179,101 @@
   },
   {
    "n": 8.4,
-   "e0": -1.3,
-   "e1": 2,
+   "e0": -1.23,
+   "e1": 1.93,
    "heightM": 0.9,
    "doors": [
-    [0.9, 1.9]
+    [0.9, 1.88]
    ]
   },
   {
-   "n": 6.6,
-   "e0": -5.5,
-   "e1": -1.3,
+   "n": 5.4,
+   "e0": -3.5,
+   "e1": -1.37,
    "heightM": 0.9,
-   "doors": [
-    [-2.5, -1.5]
-   ]
+   "doors": []
   },
   {
-   "n": 9.3,
-   "e0": -5.5,
-   "e1": -1.3,
-   "heightM": 0.9,
-   "doors": [
-    [-3.6, -2.65]
-   ]
-  },
-  {
-   "e": -2.5,
-   "n0": 9.3,
+   "e": -3.5,
+   "n0": 5.33,
    "n1": 13.3,
    "heightM": 0.9,
    "doors": [
-    [9.9, 10.85]
+    [6.9, 7.85]
    ]
   },
   {
-   "n": 11.7,
-   "e0": -3.6,
-   "e1": -2.5,
+   "n": 7.95,
+   "e0": -3.43,
+   "e1": -1.37,
    "heightM": 0.9,
    "doors": [
-    [-3.5, -2.6]
+    [-2.3, -1.38]
    ]
   },
   {
-   "e": -3.6,
-   "n0": 11.7,
-   "n1": 13.3,
+   "e": -2.36,
+   "n0": 8.02,
+   "n1": 9.55,
+   "heightM": 0.9,
+   "doors": [
+    [8.1, 9.05]
+   ]
+  },
+  {
+   "n": 9.55,
+   "e0": -3.43,
+   "e1": -2.29,
+   "heightM": 0.9,
+   "doors": []
+  },
+  {
+   "n": 5.75,
+   "e0": 2.07,
+   "e1": 3.6,
+   "heightM": 0.9,
+   "doors": [
+    [2.6, 3.53]
+   ]
+  },
+  {
+   "e": 3.6,
+   "n0": 5.68,
+   "n1": 7.63,
+   "heightM": 0.9,
+   "doors": [
+    [5.85, 6.8]
+   ]
+  },
+  {
+   "n": 9.05,
+   "e0": 2.07,
+   "e1": 3.75,
+   "heightM": 0.9,
+   "doors": [
+    [2.1, 3.02]
+   ]
+  },
+  {
+   "e": 3.75,
+   "n0": 7.77,
+   "n1": 9.12,
    "heightM": 0.9,
    "doors": []
   }
  ],
  "stairs": [
   {
-   "e": -5.45,
-   "n0": 10.4,
+   "e": -3.4,
+   "n0": 10.55,
    "n1": 13.3,
    "w": 0.95
   }
  ],
  "backDoors": [
   {
-   "e0": -4.35,
-   "e1": -3.7,
+   "e0": -2.28,
+   "e1": -1.55,
    "mat": "sfNavy"
   }
  ],
@@ -231,7 +281,7 @@
   {
    "id": "stage.0",
    "piece": "stage",
-   "picture": "sf_stage_30288_S",
+   "picture": "sf_stage_43443_S",
    "from": "shop-fittings-1",
    "at": [1.55, 0.48],
    "z": 0,
@@ -293,23 +343,7 @@
    "sortN": 5.4
   },
   {
-   "id": "wallShelf.4",
-   "piece": "wallShelf",
-   "picture": "sf_wallShelf_bread_1b7f4_S",
-   "from": "shop-fittings-1",
-   "at": [-0.25, 8.15],
-   "z": 0,
-   "face": "S",
-   "goods": "bread",
-   "footprint": [1.7, 0.34],
-   "topM": 1.75,
-   "mount": "ground",
-   "blocks": true,
-   "walkedOn": false,
-   "sortN": 7.98
-  },
-  {
-   "id": "coffeeMachine.5",
+   "id": "coffeeMachine.4",
    "piece": "coffeeMachine",
    "picture": "sf_coffeeMachine_S",
    "from": "shop-fittings-1",
@@ -323,6 +357,22 @@
    "blocks": false,
    "walkedOn": false,
    "sortN": 5.38
+  },
+  {
+   "id": "wallShelf.5",
+   "piece": "wallShelf",
+   "picture": "sf_wallShelf_bread_1b7f4_S",
+   "from": "shop-fittings-1",
+   "at": [-0.35, 8.15],
+   "z": 0,
+   "face": "S",
+   "goods": "bread",
+   "footprint": [1.7, 0.34],
+   "topM": 1.75,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 7.98
   },
   {
    "id": "tableTwo.6",
@@ -423,13 +473,13 @@
   {
    "id": "oven.12",
    "piece": "oven",
-   "picture": "sf_oven_bf681_S",
+   "picture": "sf_oven_fe852_S",
    "from": "shop-fittings-1",
-   "at": [-0.95, 12.65],
+   "at": [-0.02, 12.65],
    "z": 0,
    "face": "S",
    "goods": null,
-   "footprint": [2.5, 1.3],
+   "footprint": [2.3, 1.3],
    "topM": 2.6,
    "mount": "ground",
    "blocks": true,
@@ -438,59 +488,59 @@
    "sortN": 12
   },
   {
-   "id": "peels.13",
-   "piece": "peels",
-   "picture": "sf_peels_S",
-   "from": "shop-fittings-1",
-   "at": [0.75, 13.3],
-   "z": 0,
-   "face": "S",
-   "goods": null,
-   "footprint": [0.6, 0.12],
-   "topM": 1.7,
-   "mount": "wall",
-   "blocks": false,
-   "walkedOn": false,
-   "sortN": 13.3
-  },
-  {
-   "id": "trayRack.14",
+   "id": "trayRack.13",
    "piece": "trayRack",
-   "picture": "sf_trayRack_S",
+   "picture": "sf_trayRack_0a3d5_S",
    "from": "shop-fittings-1",
-   "at": [1.5, 12.9],
+   "at": [1.52, 13],
    "z": 0,
    "face": "S",
    "goods": null,
-   "footprint": [0.8, 0.6],
+   "footprint": [0.78, 0.55],
    "topM": 1.8,
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 12.6
+   "sortN": 12.73
+  },
+  {
+   "id": "stepShelf.14",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_bread_a3bc9_W",
+   "from": "shop-fittings-1",
+   "at": [1.7, 3.95],
+   "z": 0,
+   "face": "W",
+   "goods": "bread",
+   "footprint": [0.45, 1.3],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 3.3
   },
   {
    "id": "doughTable.15",
    "piece": "doughTable",
-   "picture": "sf_doughTable_0fc0e_S",
+   "picture": "sf_doughTable_7d05b_S",
    "from": "shop-fittings-1",
-   "at": [-0.45, 10.35],
+   "at": [-0.2, 10.75],
    "z": 0,
    "face": "S",
    "goods": null,
-   "footprint": [1.6, 0.8],
+   "footprint": [1.5, 0.8],
    "topM": 0.85,
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 9.95
+   "sortN": 10.35
   },
   {
    "id": "sacks.16",
    "piece": "sacks",
    "picture": "sf_sacks_S",
    "from": "shop-fittings-1",
-   "at": [-1.85, 10.95],
+   "at": [-0.72, 9],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -499,14 +549,14 @@
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 10.68
+   "sortN": 8.73
   },
   {
    "id": "kitchenSink.17",
    "piece": "appliance:kitchenSink",
    "picture": null,
    "from": "appliance-kit",
-   "at": [1.6, 10.6],
+   "at": [1.6, 11.6],
    "z": 0,
    "face": "W",
    "goods": null,
@@ -515,14 +565,223 @@
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 10.1
+   "sortN": 11.1
   },
   {
-   "id": "toilet.18",
+   "id": "stage.18",
+   "piece": "stage",
+   "picture": "sf_stage_f1ac4_S",
+   "from": "shop-fittings-1",
+   "at": [-2.92, 0.5],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2.6, 0.55],
+   "topM": 0.5,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.22
+  },
+  {
+   "id": "dressForm.19",
+   "piece": "dressForm",
+   "picture": "sf_dressForm_4eb86_S",
+   "from": "shop-fittings-1",
+   "at": [-3.75, 0.55],
+   "z": 0.5,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.5, 0.4],
+   "topM": 2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.35
+  },
+  {
+   "id": "dressForm.20",
+   "piece": "dressForm",
+   "picture": "sf_dressForm_1377b_S",
+   "from": "shop-fittings-1",
+   "at": [-2.92, 0.55],
+   "z": 0.5,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.5, 0.4],
+   "topM": 2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.35
+  },
+  {
+   "id": "dressForm.21",
+   "piece": "dressForm",
+   "picture": "sf_dressForm_c20c8_S",
+   "from": "shop-fittings-1",
+   "at": [-2.1, 0.55],
+   "z": 0.5,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.5, 0.4],
+   "topM": 2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.35
+  },
+  {
+   "id": "rug.22",
+   "piece": "rug",
+   "picture": "sf_rug_22f56_S",
+   "from": "shop-fittings-1",
+   "at": [-4.5, 8.6],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1, 5.6],
+   "topM": 0.02,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": true,
+   "sortN": 5.8
+  },
+  {
+   "id": "tripleMirror.23",
+   "piece": "tripleMirror",
+   "picture": "sf_tripleMirror_S",
+   "from": "shop-fittings-1",
+   "at": [-4.5, 13.05],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.88, 0.45],
+   "topM": 2.3,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 12.83
+  },
+  {
+   "id": "clothesRail.24",
+   "piece": "clothesRail",
+   "picture": "sf_clothesRail_d6008_E",
+   "from": "shop-fittings-1",
+   "at": [-5.2, 3.5],
+   "z": 0,
+   "face": "E",
+   "goods": null,
+   "footprint": [0.55, 2],
+   "topM": 1.45,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.5
+  },
+  {
+   "id": "clothesRail.25",
+   "piece": "clothesRail",
+   "picture": "sf_clothesRail_1b44b_E",
+   "from": "shop-fittings-1",
+   "at": [-5.2, 7.3],
+   "z": 0,
+   "face": "E",
+   "goods": null,
+   "footprint": [0.55, 2.2],
+   "topM": 1.45,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 6.2
+  },
+  {
+   "id": "counter.26",
+   "piece": "counter",
+   "picture": "sf_counter_folded_0dd46_S",
+   "from": "shop-fittings-1",
+   "at": [-2.3, 3.95],
+   "z": 0,
+   "face": "S",
+   "goods": "folded",
+   "footprint": [1.7, 0.55],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 3.68
+  },
+  {
+   "id": "tableLampBrass.27",
+   "piece": "tavern:tableLampBrass",
+   "picture": "SetPiece_tavern_tableLampBrass",
+   "from": "tavern-flat-and-bar-kit",
+   "at": [-1.65, 4.05],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.28, 0.28],
+   "topM": 1.45,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 3.91
+  },
+  {
+   "id": "potPlant.28",
+   "piece": "home:potPlant",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-1.65, 1.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.36, 0.36],
+   "topM": 0.75,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.12
+  },
+  {
+   "id": "hallChair.29",
+   "piece": "home:hallChair",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-3.75, 9.2],
+   "z": 0,
+   "face": "W",
+   "goods": null,
+   "footprint": [0.44, 0.44],
+   "topM": 0.86,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 8.98
+  },
+  {
+   "id": "cuttingTable.30",
+   "piece": "cuttingTable",
+   "picture": "sf_cuttingTable_0de52_S",
+   "from": "shop-fittings-1",
+   "at": [-2.05, 6.15],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.3, 0.7],
+   "topM": 0.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 5.8
+  },
+  {
+   "id": "toilet.31",
    "piece": "appliance:toilet",
    "picture": null,
    "from": "appliance-kit",
-   "at": [-3.05, 12.9],
+   "at": [-2.93, 9.1],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -531,14 +790,224 @@
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 12.55
+   "sortN": 8.75
   },
   {
-   "id": "sconce.19",
+   "id": "dipCounter.32",
+   "piece": "dipCounter",
+   "picture": "sf_dipCounter_282f7_S",
+   "from": "shop-fittings-1",
+   "at": [4.6, 5.75],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.75, 0.75],
+   "topM": 1.15,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 5.38
+  },
+  {
+   "id": "till.33",
+   "piece": "till",
+   "picture": "sf_till_S",
+   "from": "shop-fittings-1",
+   "at": [4, 5.95],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.42, 0.4],
+   "topM": 1.35,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 5.75
+  },
+  {
+   "id": "giantCone.34",
+   "piece": "giantCone",
+   "picture": "sf_giantCone_S",
+   "from": "shop-fittings-1",
+   "at": [2.5, 4.98],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.8, 0.8],
+   "topM": 2.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 4.58
+  },
+  {
+   "id": "stepShelf.35",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_fudge_6dbef_E",
+   "from": "shop-fittings-1",
+   "at": [2.4, 3.75],
+   "z": 0,
+   "face": "E",
+   "goods": "fudge",
+   "footprint": [0.6, 1.6],
+   "topM": 1.05,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.95
+  },
+  {
+   "id": "doormat.36",
+   "piece": "doormat",
+   "picture": "sf_doormat_8da9d_E",
+   "from": "shop-fittings-1",
+   "at": [5, 3.25],
+   "z": 0,
+   "face": "E",
+   "goods": null,
+   "footprint": [0.6, 0.95],
+   "topM": 0.02,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": true,
+   "sortN": 2.78
+  },
+  {
+   "id": "chestFreezer.37",
+   "piece": "appliance:chestFreezer",
+   "picture": null,
+   "from": "appliance-kit",
+   "at": [2.75, 7.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.3, 0.76],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 6.92
+  },
+  {
+   "id": "chocKettle.38",
+   "piece": "chocKettle",
+   "picture": "sf_chocKettle_S",
+   "from": "shop-fittings-1",
+   "at": [2.95, 12.75],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.5, 1.05],
+   "topM": 1.5,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 12.23
+  },
+  {
+   "id": "wallShelf.39",
+   "piece": "wallShelf",
+   "picture": "sf_wallShelf_sweets_81361_S",
+   "from": "shop-fittings-1",
+   "at": [4.62, 13.12],
+   "z": 0,
+   "face": "S",
+   "goods": "sweets",
+   "footprint": [1.5, 0.34],
+   "topM": 2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 12.95
+  },
+  {
+   "id": "counter.40",
+   "piece": "counter",
+   "picture": "sf_counter_chocolates_74001_E",
+   "from": "shop-fittings-1",
+   "at": [3.4, 10.3],
+   "z": 0,
+   "face": "E",
+   "goods": "chocolates",
+   "footprint": [0.6, 1.8],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 9.4
+  },
+  {
+   "id": "stage.41",
+   "piece": "stage",
+   "picture": "sf_stage_chocolates_6fa84_E",
+   "from": "shop-fittings-1",
+   "at": [5.2, 9.55],
+   "z": 0,
+   "face": "E",
+   "goods": "chocolates",
+   "footprint": [0.5, 3],
+   "topM": 0.5,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 8.05
+  },
+  {
+   "id": "copperPans.42",
+   "piece": "copperPans",
+   "picture": "sf_copperPans_381aa_S",
+   "from": "shop-fittings-1",
+   "at": [2.9, 13.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1.6, 0.14],
+   "topM": 2,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 13.3
+  },
+  {
+   "id": "doormat.43",
+   "piece": "doormat",
+   "picture": "sf_doormat_954e5_E",
+   "from": "shop-fittings-1",
+   "at": [5, 11.75],
+   "z": 0,
+   "face": "E",
+   "goods": null,
+   "footprint": [0.6, 0.95],
+   "topM": 0.02,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": true,
+   "sortN": 11.28
+  },
+  {
+   "id": "sacks.44",
+   "piece": "sacks",
+   "picture": "sf_sacks_4ee14_S",
+   "from": "shop-fittings-1",
+   "at": [3.15, 8.35],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1, 0.55],
+   "topM": 0.7,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 8.07
+  },
+  {
+   "id": "sconce.45",
    "piece": "sconce",
    "picture": "sf_sconce_S",
    "from": "shop-fittings-1",
-   "at": [0.62, 13.3],
+   "at": [-5.35, 13.3],
    "z": 0,
    "face": "S",
    "goods": null,
@@ -548,6 +1017,70 @@
    "blocks": false,
    "walkedOn": false,
    "sortN": 13.3
+  },
+  {
+   "id": "deskLamp.46",
+   "piece": "deskLamp",
+   "picture": "sf_deskLamp_0a9c7_S",
+   "from": "shop-fittings-1",
+   "at": [1.02, 8.15],
+   "z": 1.75,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.3, 0.2],
+   "topM": 2.08,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 8.05
+  },
+  {
+   "id": "deskLamp.47",
+   "piece": "deskLamp",
+   "picture": "sf_deskLamp_d2ade_S",
+   "from": "shop-fittings-1",
+   "at": [5.3, 5.9],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.3, 0.2],
+   "topM": 1.28,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 5.8
+  },
+  {
+   "id": "sconce.48",
+   "piece": "sconce",
+   "picture": "sf_sconce_6fcaf_S",
+   "from": "shop-fittings-1",
+   "at": [3.62, 13.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 13.3
+  },
+  {
+   "id": "deskLamp.49",
+   "piece": "deskLamp",
+   "picture": "sf_deskLamp_804c7_S",
+   "from": "shop-fittings-1",
+   "at": [3.42, 11.05],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.3, 0.2],
+   "topM": 1.28,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 10.95
   }
  ],
  "keepers": [
@@ -555,13 +1088,41 @@
    "room": "bakery",
    "at": [0.35, 6.45],
    "face": "S"
+  },
+  {
+   "room": "clothing",
+   "at": [-2.1, 4.65],
+   "face": "S"
+  },
+  {
+   "room": "icecream",
+   "at": [4.6, 6.65],
+   "face": "S"
+  },
+  {
+   "room": "chocolates",
+   "at": [2.6, 10.3],
+   "face": "E"
   }
  ],
  "customers": {
   "bakery": [
    [0.6, 4.65],
    [0.9, 1.3],
-   [2.35, 1.3]
+   [1.1, 3.4]
+  ],
+  "clothing": [
+   [-2.7, 3],
+   [-4.8, 4.6],
+   [-4.5, 11.6]
+  ],
+  "icecream": [
+   [4.2, 4.7],
+   [3.4, 4.3]
+  ],
+  "chocolates": [
+   [4.5, 10.3],
+   [4.5, 12.3]
   ]
  },
  "places": {
@@ -570,6 +1131,26 @@
     "row": "counter",
     "at": [0.97, 4.65],
     "face": "N"
+   },
+   {
+    "row": "tripleMirror.23",
+    "at": [-4.5, 12.05],
+    "face": "N"
+   },
+   {
+    "row": "counter.26",
+    "at": [-2.3, 3.18],
+    "face": "N"
+   },
+   {
+    "row": "dipCounter.32",
+    "at": [4.6, 4.88],
+    "face": "N"
+   },
+   {
+    "row": "counter.40",
+    "at": [4.2, 10.3],
+    "face": "W"
    }
   ],
   "serve": [
@@ -577,6 +1158,21 @@
     "row": "counter",
     "at": [0.97, 6.3],
     "face": "S"
+   },
+   {
+    "row": "counter.26",
+    "at": [-2.3, 4.68],
+    "face": "S"
+   },
+   {
+    "row": "dipCounter.32",
+    "at": [4.6, 6.58],
+    "face": "S"
+   },
+   {
+    "row": "counter.40",
+    "at": [2.65, 10.3],
+    "face": "E"
    }
   ],
   "browse": [
@@ -586,9 +1182,44 @@
     "face": "S"
    },
    {
-    "row": "wallShelf.4",
-    "at": [-0.25, 7.48],
+    "row": "wallShelf.5",
+    "at": [-0.35, 7.48],
     "face": "N"
+   },
+   {
+    "row": "stepShelf.14",
+    "at": [0.98, 3.95],
+    "face": "E"
+   },
+   {
+    "row": "stage.18",
+    "at": [-2.92, 1.27],
+    "face": "S"
+   },
+   {
+    "row": "clothesRail.24",
+    "at": [-4.42, 3.5],
+    "face": "W"
+   },
+   {
+    "row": "clothesRail.25",
+    "at": [-4.42, 7.3],
+    "face": "W"
+   },
+   {
+    "row": "stepShelf.35",
+    "at": [3.2, 3.75],
+    "face": "W"
+   },
+   {
+    "row": "wallShelf.39",
+    "at": [4.62, 12.45],
+    "face": "N"
+   },
+   {
+    "row": "stage.41",
+    "at": [4.45, 9.55],
+    "face": "E"
    }
   ],
   "sit": [
@@ -616,25 +1247,30 @@
   "cook": [
    {
     "row": "oven.12",
-    "at": [-0.95, 11.5],
+    "at": [-0.02, 11.5],
     "face": "N"
    },
    {
     "row": "doughTable.15",
-    "at": [-0.45, 9.5],
+    "at": [-0.2, 9.9],
     "face": "N"
    },
    {
     "row": "kitchenSink.17",
-    "at": [0.95, 10.6],
+    "at": [0.95, 11.6],
     "face": "E"
+   },
+   {
+    "row": "chocKettle.38",
+    "at": [2.95, 11.8],
+    "face": "N"
    }
   ],
   "wash": [
    {
-    "row": "toilet.18",
+    "row": "toilet.31",
     "use": "toilet",
-    "at": [-3.05, 12.2],
+    "at": [-2.93, 8.4],
     "face": "N"
    }
   ]
@@ -642,17 +1278,294 @@
  "lamps": [
   {
    "row": "oven.12",
-   "at": [-0.95, 11.8, 1.15],
+   "at": [-0.02, 11.8, 1.15],
    "colour": "#ff9a4a",
    "reachM": 3.2,
    "night": false
   },
   {
-   "row": "sconce.19",
-   "at": [0.62, 13.14, 2.25],
+   "row": "tableLampBrass.27",
+   "at": [-1.65, 4.05, 1.48],
+   "colour": "#ffd9a0",
+   "reachM": 0.9,
+   "night": true
+  },
+  {
+   "row": "chocKettle.38",
+   "at": [2.95, 12.25, 0.4],
+   "colour": "#ff9a4a",
+   "reachM": 2,
+   "night": false
+  },
+  {
+   "row": "sconce.45",
+   "at": [-5.35, 13.14, 2.25],
    "colour": "#ffd9a0",
    "reachM": 4,
    "night": false
+  },
+  {
+   "row": "deskLamp.46",
+   "at": [1.02, 8.15, 2.1],
+   "colour": "#ffd9a0",
+   "reachM": 3,
+   "night": true
+  },
+  {
+   "row": "deskLamp.47",
+   "at": [5.3, 5.9, 1.3],
+   "colour": "#ffd9a0",
+   "reachM": 3,
+   "night": true
+  },
+  {
+   "row": "sconce.48",
+   "at": [3.62, 13.14, 2.25],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": true
+  },
+  {
+   "row": "deskLamp.49",
+   "at": [3.42, 11.05, 1.3],
+   "colour": "#ffd9a0",
+   "reachM": 3,
+   "night": false
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 2.7,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "bakery",
+    "at": [0.34999999999999987, 2.1],
+    "night": false
+   },
+   {
+    "room": "bakery",
+    "at": [0.34999999999999987, 6.300000000000001],
+    "night": false
+   },
+   {
+    "room": "bakery",
+    "at": [3.85, 1.31],
+    "night": false
+   },
+   {
+    "room": "bakehouse",
+    "at": [0.34999999999999987, 10.850000000000001],
+    "night": false
+   },
+   {
+    "room": "clothing",
+    "at": [-3.4, 1.35],
+    "night": false
+   },
+   {
+    "room": "clothing",
+    "at": [-3.4, 4.050000000000001],
+    "night": false
+   },
+   {
+    "room": "clothing",
+    "at": [-4.5, 7.375],
+    "night": false
+   },
+   {
+    "room": "clothing",
+    "at": [-4.5, 11.325000000000001],
+    "night": false
+   },
+   {
+    "room": "clothing_back",
+    "at": [-2.4, 6.675000000000001],
+    "night": false
+   },
+   {
+    "room": "hall",
+    "at": [-2.4, 10.625],
+    "night": false
+   },
+   {
+    "room": "icecream",
+    "at": [3.85, 5.16],
+    "night": false
+   },
+   {
+    "room": "icecream_back",
+    "at": [2.8, 6.725],
+    "night": false
+   },
+   {
+    "room": "chocolates",
+    "at": [3.85, 9.1],
+    "night": false
+   },
+   {
+    "room": "chocolates",
+    "at": [3.85, 11.9],
+    "night": false
+   },
+   {
+    "room": "chocolates_back",
+    "at": [2.875, 8.375],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [7, 8, 10, 11],
+  "add": [
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_2b05e_S",
+    "from": "shop-fittings-1",
+    "at": [1.55, 0.48],
+    "z": 0.5,
+    "face": "S"
+   },
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_d0f5e_S",
+    "from": "shop-fittings-1",
+    "at": [0.97, 5.5],
+    "z": 1.2,
+    "face": "S"
+   },
+   {
+    "piece": "chairsUp",
+    "picture": "sf_chairsUp_50011_S",
+    "from": "shop-fittings-1",
+    "at": [-0.55, 3.55],
+    "z": 0.76,
+    "face": "S"
+   },
+   {
+    "piece": "chairsUp",
+    "picture": "sf_chairsUp_50011_S",
+    "from": "shop-fittings-1",
+    "at": [2.65, 2.15],
+    "z": 0.76,
+    "face": "S"
+   },
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_27c82_S",
+    "from": "shop-fittings-1",
+    "at": [-2.92, 0.5],
+    "z": 0.5,
+    "face": "S"
+   },
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_8e740_S",
+    "from": "shop-fittings-1",
+    "at": [-2.3, 3.95],
+    "z": 0.95,
+    "face": "S"
+   },
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_8fb49_E",
+    "from": "shop-fittings-1",
+    "at": [3.4, 10.3],
+    "z": 0.95,
+    "face": "E"
+   },
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_7f176_E",
+    "from": "shop-fittings-1",
+    "at": [5.2, 9.55],
+    "z": 0.5,
+    "face": "E"
+   },
+   {
+    "piece": "blind",
+    "picture": "sf_blind_6bbe8_S",
+    "from": "shop-fittings-1",
+    "at": [-1.915, 13.3],
+    "z": 0,
+    "face": "S"
+   }
+  ]
+ },
+ "festive": [
+  {
+   "piece": "counterGreen",
+   "picture": "sf_counterGreen_1297a_S",
+   "from": "shop-fittings-1",
+   "at": [0.97, 5.5],
+   "z": 1.2,
+   "face": "S"
+  },
+  {
+   "piece": "wreath",
+   "picture": "sf_wreath_S",
+   "from": "shop-fittings-1",
+   "at": [2.32, 2.5500000000000003],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "counterGreen",
+   "picture": "sf_counterGreen_178cd_S",
+   "from": "shop-fittings-1",
+   "at": [-2.3, 3.95],
+   "z": 0.9,
+   "face": "S"
+  },
+  {
+   "piece": "home:garlandWall",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-4.5, 13.3],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "wreath",
+   "picture": "sf_wreath_S",
+   "from": "shop-fittings-1",
+   "at": [-3.18, 5.33],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "counterGreen",
+   "picture": "sf_counterGreen_f4823_S",
+   "from": "shop-fittings-1",
+   "at": [4.6, 5.75],
+   "z": 0.92,
+   "face": "S"
+  },
+  {
+   "piece": "wreath",
+   "picture": "sf_wreath_S",
+   "from": "shop-fittings-1",
+   "at": [2.32, 7.63],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "home:garlandWall",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [3.85, 13.3],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "home:festiveTree",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-4, 5.9],
+   "z": 0,
+   "face": "S"
   }
  ]
 }

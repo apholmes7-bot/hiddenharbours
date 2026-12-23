@@ -143,15 +143,6 @@
    "doors": [
     [-2.32, -1.4]
    ]
-  },
-  {
-   "n": 10.7,
-   "e0": 1.3,
-   "e1": 3,
-   "heightM": 0.9,
-   "doors": [
-    [1.4, 2.32]
-   ]
   }
  ],
  "stairs": [
@@ -173,7 +164,7 @@
   {
    "id": "stage.0",
    "piece": "stage",
-   "picture": "sf_stage_233e0_S",
+   "picture": "sf_stage_0ee9a_S",
    "from": "shop-fittings-1",
    "at": [-3.82, 0.5],
    "z": 0,
@@ -332,41 +323,41 @@
    "sortN": 11.43
   },
   {
-   "id": "readingBench.10",
-   "piece": "readingBench",
-   "picture": "sf_readingBench_a0ad9_E",
-   "from": "shop-fittings-1",
-   "at": [-5.9, 9.7],
+   "id": "armchair.10",
+   "piece": "home:armchair",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-5.75, 9.75],
    "z": 0,
    "face": "E",
    "goods": null,
-   "footprint": [0.5, 1.3],
-   "topM": 0.95,
+   "footprint": [0.84, 0.84],
+   "topM": 0.96,
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 9.05
+   "sortN": 9.33
   },
   {
    "id": "globe.11",
-   "piece": "globe",
-   "picture": "sf_globe_S",
-   "from": "shop-fittings-1",
-   "at": [-3.4, 9.3],
+   "piece": "home:globe",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-3.4, 9.35],
    "z": 0,
    "face": "S",
    "goods": null,
    "footprint": [0.4, 0.4],
-   "topM": 1,
+   "topM": 1.05,
    "mount": "ground",
    "blocks": true,
    "walkedOn": false,
-   "sortN": 9.1
+   "sortN": 9.15
   },
   {
    "id": "deskLamp.12",
    "piece": "deskLamp",
-   "picture": "sf_deskLamp_S",
+   "picture": "sf_deskLamp_6fcaf_S",
    "from": "shop-fittings-1",
    "at": [-1.98, 7.4],
    "z": 0.95,
@@ -458,9 +449,271 @@
    "blocks": true,
    "walkedOn": false,
    "sortN": 11.83
+  },
+  {
+   "id": "stage.18",
+   "piece": "stage",
+   "picture": "sf_stage_373d5_S",
+   "from": "shop-fittings-1",
+   "at": [3.82, 0.5],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [4.6, 0.55],
+   "topM": 0.5,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 0.22
+  },
+  {
+   "id": "doormat.19",
+   "piece": "doormat",
+   "picture": "sf_doormat_77cc8_S",
+   "from": "shop-fittings-1",
+   "at": [0.85, 0.75],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.95, 0.6],
+   "topM": 0.02,
+   "mount": "ground",
+   "blocks": false,
+   "walkedOn": true,
+   "sortN": 0.45
+  },
+  {
+   "id": "stepShelf.20",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_gifts_4f751_W",
+   "from": "shop-fittings-1",
+   "at": [5.93, 4.9],
+   "z": 0,
+   "face": "W",
+   "goods": "gifts",
+   "footprint": [0.72, 2.6],
+   "topM": 1.2,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 3.6
+  },
+  {
+   "id": "table.21",
+   "piece": "table",
+   "picture": "sf_table_gifts_6a82e_S",
+   "from": "shop-fittings-1",
+   "at": [3.25, 2.75],
+   "z": 0,
+   "face": "S",
+   "goods": "gifts",
+   "footprint": [1.6, 0.85],
+   "topM": 0.78,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 2.33
+  },
+  {
+   "id": "table.22",
+   "piece": "table",
+   "picture": "sf_table_pottery_47060_S",
+   "from": "shop-fittings-1",
+   "at": [3.25, 5.3],
+   "z": 0,
+   "face": "S",
+   "goods": "pottery",
+   "footprint": [1.6, 0.85],
+   "topM": 0.78,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 4.88
+  },
+  {
+   "id": "cardSpinner.23",
+   "piece": "cardSpinner",
+   "picture": "sf_cardSpinner_S",
+   "from": "shop-fittings-1",
+   "at": [5.6, 2.2],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.5, 0.5],
+   "topM": 1.6,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 1.95
+  },
+  {
+   "id": "stepShelf.24",
+   "piece": "stepShelf",
+   "picture": "sf_stepShelf_wool_b1399_E",
+   "from": "shop-fittings-1",
+   "at": [0.4, 6],
+   "z": 0,
+   "face": "E",
+   "goods": "wool",
+   "footprint": [0.5, 2.2],
+   "topM": 1.1,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 4.9
+  },
+  {
+   "id": "counter.25",
+   "piece": "counter",
+   "picture": "sf_counter_0a319_S",
+   "from": "shop-fittings-1",
+   "at": [4.9, 7.95],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [2, 0.6],
+   "topM": 0.95,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 7.65
+  },
+  {
+   "id": "till.26",
+   "piece": "till",
+   "picture": "sf_till_S",
+   "from": "shop-fittings-1",
+   "at": [5.6, 7.95],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.42, 0.4],
+   "topM": 1.35,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 7.75
+  },
+  {
+   "id": "wrapRolls.27",
+   "piece": "wrapRolls",
+   "picture": "sf_wrapRolls_S",
+   "from": "shop-fittings-1",
+   "at": [4.45, 7.95],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.6, 0.3],
+   "topM": 1.15,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 7.8
+  },
+  {
+   "id": "modelLighthouse.28",
+   "piece": "modelLighthouse",
+   "picture": "sf_modelLighthouse_S",
+   "from": "shop-fittings-1",
+   "at": [3.75, 11.7],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [1, 1],
+   "topM": 2.45,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "big": true,
+   "sortN": 11.2
+  },
+  {
+   "id": "wallShelf.29",
+   "piece": "wallShelf",
+   "picture": "sf_wallShelf_gifts_3755b_S",
+   "from": "shop-fittings-1",
+   "at": [5.35, 12.1],
+   "z": 0,
+   "face": "S",
+   "goods": "gifts",
+   "footprint": [1.7, 0.36],
+   "topM": 1.75,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 11.92
+  },
+  {
+   "id": "netFloats.30",
+   "piece": "home:netFloats",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [5.3, 12.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.9, 0.12],
+   "topM": 1.8,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 12.3
+  },
+  {
+   "id": "stockRack.31",
+   "piece": "stockRack",
+   "picture": "sf_stockRack_stock_cb520_S",
+   "from": "shop-fittings-1",
+   "at": [2.05, 12.07],
+   "z": 0,
+   "face": "S",
+   "goods": "stock",
+   "footprint": [1.4, 0.45],
+   "topM": 1.9,
+   "mount": "ground",
+   "blocks": true,
+   "walkedOn": false,
+   "sortN": 11.85
+  },
+  {
+   "id": "tableLamp.32",
+   "piece": "home:tableLamp",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [5.05, 8],
+   "z": 0.95,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.26, 0.26],
+   "topM": 1.43,
+   "mount": "table",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 7.87
+  },
+  {
+   "id": "sconce.33",
+   "piece": "sconce",
+   "picture": "sf_sconce_S",
+   "from": "shop-fittings-1",
+   "at": [4.6, 12.3],
+   "z": 0,
+   "face": "S",
+   "goods": null,
+   "footprint": [0.2, 0.14],
+   "topM": 2.1,
+   "mount": "wall",
+   "blocks": false,
+   "walkedOn": false,
+   "sortN": 12.3
   }
  ],
  "keepers": [
+  {
+   "room": "gifts",
+   "at": [4.9, 8.7],
+   "face": "S"
+  },
   {
    "room": "books",
    "at": [-2.55, 8.1],
@@ -468,6 +721,11 @@
   }
  ],
  "customers": {
+  "gifts": [
+   [4.6, 7],
+   [1.7, 2.6],
+   [4.6, 4.2]
+  ],
   "books": [
    [-1.5, 5.9],
    [-4.2, 10.4],
@@ -480,12 +738,22 @@
     "row": "counter.7",
     "at": [-2.75, 6.55],
     "face": "N"
+   },
+   {
+    "row": "counter.25",
+    "at": [4.9, 7.15],
+    "face": "N"
    }
   ],
   "serve": [
    {
     "row": "counter.7",
     "at": [-2.75, 8.1],
+    "face": "S"
+   },
+   {
+    "row": "counter.25",
+    "at": [4.9, 8.7],
     "face": "S"
    }
   ],
@@ -529,20 +797,39 @@
     "row": "bookWall.9",
     "at": [-5.38, 10.86],
     "face": "N"
-   }
-  ],
-  "sit": [
+   },
    {
-    "row": "readingBench.10",
-    "at": [-5.9, 9.38],
+    "row": "stage.18",
+    "at": [3.82, 1.27],
+    "face": "S"
+   },
+   {
+    "row": "stepShelf.20",
+    "at": [5.07, 4.9],
     "face": "E"
    },
    {
-    "row": "readingBench.10",
-    "at": [-5.9, 10.02],
-    "face": "E"
+    "row": "table.21",
+    "at": [3.25, 1.83],
+    "face": "N"
+   },
+   {
+    "row": "table.22",
+    "at": [3.25, 4.38],
+    "face": "N"
+   },
+   {
+    "row": "stepShelf.24",
+    "at": [1.15, 6],
+    "face": "W"
+   },
+   {
+    "row": "wallShelf.29",
+    "at": [5.35, 11.42],
+    "face": "N"
    }
   ],
+  "sit": [],
   "cook": [],
   "wash": [
    {
@@ -565,7 +852,7 @@
    "at": [-1.98, 7.4, 1.3],
    "colour": "#ffd9a0",
    "reachM": 3,
-   "night": false
+   "night": true
   },
   {
    "row": "floorLamp.13",
@@ -580,6 +867,204 @@
    "colour": "#ffd9a0",
    "reachM": 4,
    "night": false
+  },
+  {
+   "row": "modelLighthouse.28",
+   "at": [3.75, 11.7, 2.28],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": false
+  },
+  {
+   "row": "tableLamp.32",
+   "at": [5.05, 8, 1.46],
+   "colour": "#ffd9a0",
+   "reachM": 0.9,
+   "night": true
+  },
+  {
+   "row": "sconce.33",
+   "at": [4.6, 12.14, 2.25],
+   "colour": "#ffd9a0",
+   "reachM": 4,
+   "night": false
+  }
+ ],
+ "ceilingLamps": {
+  "note": "light points only: the ceiling is cut away, so these lamps have no picture",
+  "kind": "incandescent",
+  "colour": "#ffd9a0",
+  "heightM": 2.7,
+  "reachM": 4.5,
+  "points": [
+   {
+    "room": "books",
+    "at": [-4.725, 2.225],
+    "night": false
+   },
+   {
+    "room": "books",
+    "at": [-4.725, 6.675000000000001],
+    "night": false
+   },
+   {
+    "room": "books",
+    "at": [-1.5750000000000002, 2.225],
+    "night": false
+   },
+   {
+    "room": "books",
+    "at": [-1.5750000000000002, 6.675000000000001],
+    "night": false
+   },
+   {
+    "room": "books",
+    "at": [-4.65, 10.600000000000001],
+    "night": false
+   },
+   {
+    "room": "books_back",
+    "at": [-2.15, 10.600000000000001],
+    "night": false
+   },
+   {
+    "room": "gifts",
+    "at": [1.575, 2.225],
+    "night": false
+   },
+   {
+    "room": "gifts",
+    "at": [1.575, 6.675000000000001],
+    "night": false
+   },
+   {
+    "room": "gifts",
+    "at": [4.725, 2.225],
+    "night": false
+   },
+   {
+    "room": "gifts",
+    "at": [4.725, 6.675000000000001],
+    "night": false
+   },
+   {
+    "room": "gifts",
+    "at": [4.65, 10.600000000000001],
+    "night": false
+   },
+   {
+    "room": "gifts_back",
+    "at": [2.15, 10.600000000000001],
+    "night": false
+   },
+   {
+    "room": "hall",
+    "at": [0, 10.600000000000001],
+    "night": false
+   }
+  ]
+ },
+ "closed": {
+  "hide": [],
+  "add": [
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_38c54_S",
+    "from": "shop-fittings-1",
+    "at": [-3.82, 0.5],
+    "z": 0.5,
+    "face": "S"
+   },
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_38c54_S",
+    "from": "shop-fittings-1",
+    "at": [3.82, 0.5],
+    "z": 0.5,
+    "face": "S"
+   },
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_c0c50_S",
+    "from": "shop-fittings-1",
+    "at": [3.25, 2.75],
+    "z": 0.78,
+    "face": "S"
+   },
+   {
+    "piece": "dustCloth",
+    "picture": "sf_dustCloth_c0c50_S",
+    "from": "shop-fittings-1",
+    "at": [3.25, 5.3],
+    "z": 0.78,
+    "face": "S"
+   },
+   {
+    "piece": "blind",
+    "picture": "sf_blind_601af_S",
+    "from": "shop-fittings-1",
+    "at": [0.55, 12.3],
+    "z": 0,
+    "face": "S"
+   }
+  ]
+ },
+ "festive": [
+  {
+   "piece": "counterGreen",
+   "picture": "sf_counterGreen_1906a_S",
+   "from": "shop-fittings-1",
+   "at": [-2.75, 7.35],
+   "z": 0.9,
+   "face": "S"
+  },
+  {
+   "piece": "home:garlandWall",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [-4.65, 12.3],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "wreath",
+   "picture": "sf_wreath_S",
+   "from": "shop-fittings-1",
+   "at": [-1.0799999999999998, 8.83],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "counterGreen",
+   "picture": "sf_counterGreen_1906a_S",
+   "from": "shop-fittings-1",
+   "at": [4.9, 7.95],
+   "z": 0.9,
+   "face": "S"
+  },
+  {
+   "piece": "home:garlandWall",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [4.65, 12.3],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "wreath",
+   "picture": "sf_wreath_S",
+   "from": "shop-fittings-1",
+   "at": [0.32, 8.83],
+   "z": 0,
+   "face": "S"
+  },
+  {
+   "piece": "home:festiveTree",
+   "picture": null,
+   "from": "home-furniture-1 (the other room session)",
+   "at": [5.7, 9.4],
+   "z": 0,
+   "face": "S"
   }
  ]
 }

@@ -38,7 +38,6 @@
   D('stackBooks', 'sfRed sfBlue tvLabel', '..CCCCCC../..DDDDDD../.dddddddd./.cccccccc./4444444444/3333333333');
   D('stackBooks2', 'sfGreen sfOrange tvLabel', '.cccccc.../.dddddd.../..44444444/..33333333/EEEEEEEEE./DDDDDDDDD./.cccccccc./.dddddddd.');
   D('faceBook', 'sfRed tvGilt', '444444/3eeee3/333333/33ee33/33ee33/333333/222222');
-  D('openBookBig', 'tvPaper sfRed', '..555555....555555../.55555555..55555555./555555555555555555555/554444455555544444555/555555555555555555555/554444455555544444555/555555555555555555555/554444455555544444555/555555555555555555555/.4444444444444444444./..ddddddddddddddddd..'.replace(/5{21}/g, '55555555554555555555').replace(/554444455555544444555/g, '55444444554554444455').replace('.4444444444444444444.', '.444444444344444444.').replace('..ddddddddddddddddd..', 'dddddddddcccdddddddd'));
   D('stackTall', 'sfRed sfGreen sfYel', '..CCCCCCCC../..DDDDDDDD../.dddddddddd./.cccccccccc./444444444444/333333333333/..DDDDDDDDD./..CCCCCCCCC./.dddddddddd./.cccccccccc.');
   const CLOTH = ['sfRed', 'sfBlue', 'sfGreen', 'tvGold', 'tvCloth', 'sfPlum', 'tvTan', 'sfNavy', 'sfTeal', 'sfOrange'];
   /* a run of spines, w pixels wide on a board with room for hMax rows: spines two and three pixels wide, two tones, a band on some */
