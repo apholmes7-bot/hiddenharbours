@@ -101,5 +101,5 @@ same habits, same species. Its back is drawn lighter than life, so that it still
 - Due north the legs of raccoon and beaver are only a foot at each side.
 - A leg crossing at an odd angle is drawn in the nearest of eight headings, as for the hens, so the feet drift sideways a little.
 - The fox in mid-pounce hangs well above its pivot. Without the game's shadow on the ground it looks like flying.
-- The silver fox is faint on dark grass at night: mostly its white brush tip shows. By day, at dusk and on snow it is clear.
+- The silver fox's back is light enough to show at night; by day its white brush tip stands out a little less for it.
 - The swimming beaver's wake is part of its frames: it ends with the cell.

@@ -12,7 +12,7 @@
   /* the silver fox: the same animal in a black coat frosted grey.  Lighter than life in the back, so that it still shows at night.
      Face and breast are dark; only the tip of the brush stays white. */
   const SILVER = {
-    coat: ['#26282d', '#363a41', '#4b5059', '#676d77', '#8a909a'], cream: ['#3a3e45', '#4f545c', '#686e77', '#828892', '#9ca2ab'], tip: ['#8d9298', '#aeb3b7', '#cdd1d3', '#e2e5e5', '#f3f4f2'],
+    coat: ['#2b2e34', '#41464e', '#626872', '#8f96a0', '#bcc2c9'], cream: ['#3a3e45', '#4f545c', '#686e77', '#828892', '#9ca2ab'], tip: ['#8d9298', '#aeb3b7', '#cdd1d3', '#e2e5e5', '#f3f4f2'],
     sock: ['#17181b', '#1e2023', '#27292d', '#313439', '#3d4046'], dark: ['#121316', '#17181b', '#1e2023', '#27292d', '#313439'],
   };
   const BODY = { label: 'Red fox', length_m: 0.80, total_m: 1.05, height_m: 0.38, side_px: [26, 34], mass_kg: 5, width_m: 0.17,

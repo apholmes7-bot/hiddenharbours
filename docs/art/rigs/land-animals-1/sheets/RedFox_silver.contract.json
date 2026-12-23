@@ -5,8 +5,8 @@
  "global": "SilverFoxIso",
  "speciesIdProposed": "wildlife.red_fox",
  "note": "The same frames in the silver coat. One fox wears it, the one in the fields of Nine Mile Creek. A second sheet, not a tint.",
- "rigSha256": "427eb13532d8c6fad3a1a2ede744a5813063cf23050086f2a39c16c5cee6d367",
- "sheetRgbaSha256": "e3fabba65047c0a8630edc4933b27d1535547b6f5fb8b4eddffd5de131f5108a",
+ "rigSha256": "1950ef644e83a0d06ad8f1bbdea2e4e232739b426006e9d35d82ffa48094a2eb",
+ "sheetRgbaSha256": "014d9d64ffe11d67f742e3db77d1626783d3f41abba97be81b4a60fc4bdef8ed",
  "cell": {
   "w": 64,
   "h": 64
