@@ -1,0 +1,1149 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5d4ebc05de4cf6957872faaf3cb719, type: 3}
+  m_Name: KeyScene_cmb_course
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef
+  Id: keyscene.cmb_course
+  DisplayName: 'The course: holes 1 to 4 and the 5th tee, the brook and its bridges, the two ponds'
+  RegionId: region.cumberland
+  Source: 'Assets/_Project/Data/Terrain/CumberlandGround/plan.json, sha256 26e65c680ea99c24dab713eb3654bd85820077a4787988b0d8473deb1bab3db1; Assets/_Project/Data/Terrain/CumberlandGround/CumberlandSeabed_HeightTex_plan.png, sha256 649a864b7b55a6449f66a91db9194aaafbd4a883a5e1b9dd6f65181e9dd06718; written by docs/design/cmb-key-scenes/tools/cmb_key_scenes.py'
+  Placed: 0
+  Pieces:
+  - Id: prop.cmb_tee_markers_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: teeMarkers
+    State: 
+    At: {x: -125, y: 118}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: 'none: on the turf'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"hole 2’s tee markers, a pair"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[3, 0.3, 0.3]'
+    - Key: cmb.source
+      Value: '"hole.cmb_2 (plan.json course.holes)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_ball_washer_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: ballWasher
+    State: 
+    At: {x: -130.48, y: 118.49}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a ball washer on its post, a towel and a bin"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.6, 0.4, 1.1]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_tee_bench_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: bench
+    State: 
+    At: {x: -130.7, y: 116}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a slatted bench at the tee"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.6, 0.6, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_hole_sign_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: holeSign
+    State: 
+    At: {x: -119.52, y: 117.51}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the hole’s board: its number, par and a plan of the hole"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.8, 0.2, 1.2]'
+    - Key: cmb.lettering
+      Value: '"HOLE 2  PAR 3"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_green_flag_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: greenFlag
+    State: 
+    At: {x: -112, y: 262}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: none
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"hole 2’s flag in its cup"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.6, 0.1, 2.3]'
+    - Key: cmb.source
+      Value: '"hole.cmb_2 (plan.json course.holes)"'
+    - Key: cmb.cloth
+      Value: '"a plain flag, numbered 2"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_tee_markers_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: teeMarkers
+    State: 
+    At: {x: -85, y: 262}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: 'none: on the turf'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"hole 3’s tee markers, a pair"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[3, 0.3, 0.3]'
+    - Key: cmb.source
+      Value: '"hole.cmb_3 (plan.json course.holes)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_ball_washer_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: ballWasher
+    State: 
+    At: {x: -84.47, y: 267.47}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a ball washer on its post, a towel and a bin"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.6, 0.4, 1.1]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_tee_bench_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: bench
+    State: 
+    At: {x: -86.96, y: 267.71}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a slatted bench at the tee"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.6, 0.6, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_hole_sign_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: holeSign
+    State: 
+    At: {x: -85.53, y: 256.53}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the hole’s board: its number, par and a plan of the hole"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.8, 0.2, 1.2]'
+    - Key: cmb.lettering
+      Value: '"HOLE 3  PAR 5"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_green_flag_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: greenFlag
+    State: 
+    At: {x: 330, y: 252}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: none
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"hole 3’s flag in its cup"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.6, 0.1, 2.3]'
+    - Key: cmb.source
+      Value: '"hole.cmb_3 (plan.json course.holes)"'
+    - Key: cmb.cloth
+      Value: '"a plain flag, numbered 3"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_tee_markers_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: teeMarkers
+    State: 
+    At: {x: 352, y: 236}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: 'none: on the turf'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"hole 4’s tee markers, a pair"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[3, 0.3, 0.3]'
+    - Key: cmb.source
+      Value: '"hole.cmb_4 (plan.json course.holes)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_ball_washer_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: ballWasher
+    State: 
+    At: {x: 357.45, y: 235.27}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a ball washer on its post, a towel and a bin"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.6, 0.4, 1.1]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_tee_bench_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: bench
+    State: 
+    At: {x: 357.78, y: 237.74}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a slatted bench at the tee"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.6, 0.6, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_hole_sign_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: holeSign
+    State: 
+    At: {x: 346.55, y: 236.73}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the hole’s board: its number, par and a plan of the hole"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.8, 0.2, 1.2]'
+    - Key: cmb.lettering
+      Value: '"HOLE 4  PAR 3"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_green_flag_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: greenFlag
+    State: 
+    At: {x: 338, y: 132}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: none
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"hole 4’s flag in its cup"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.6, 0.1, 2.3]'
+    - Key: cmb.source
+      Value: '"hole.cmb_4 (plan.json course.holes)"'
+    - Key: cmb.cloth
+      Value: '"a plain flag, numbered 4"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_tee_markers_5
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: teeMarkers
+    State: 
+    At: {x: 362, y: 106}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: 'none: on the turf'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"hole 5’s tee markers, a pair"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[3, 0.3, 0.3]'
+    - Key: cmb.source
+      Value: '"hole.cmb_5 (plan.json course.holes)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_ball_washer_5
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: ballWasher
+    State: 
+    At: {x: 361.62, y: 111.49}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a ball washer on its post, a towel and a bin"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.6, 0.4, 1.1]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_tee_bench_5
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: bench
+    State: 
+    At: {x: 359.13, y: 111.31}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a slatted bench at the tee"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.6, 0.6, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_hole_sign_5
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: holeSign
+    State: 
+    At: {x: 362.38, y: 100.51}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the hole’s board: its number, par and a plan of the hole"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.8, 0.2, 1.2]'
+    - Key: cmb.lettering
+      Value: '"HOLE 5  PAR 4"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_green_flag_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: greenFlag
+    State: 
+    At: {x: -95, y: 102}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: none
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"hole 1’s flag in its cup"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[0.6, 0.1, 2.3]'
+    - Key: cmb.source
+      Value: '"hole.cmb_1 (plan.json course.holes)"'
+    - Key: cmb.cloth
+      Value: '"a plain flag, numbered 1"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_bunker_edge_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: bunkerEdge
+    State: 
+    At: {x: -80, y: 92}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"bunker 1’s lip: a turf edge over the sand, in pieces round a 6 m bowl"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[12, 12]'
+    - Key: cmb.source
+      Value: '"plan.json course.bunkers[0]"'
+    - Key: cmb.question
+      Value: '"Q11"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_bunker_edge_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: bunkerEdge
+    State: 
+    At: {x: -104, y: 114}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"bunker 2’s lip: a turf edge over the sand, in pieces round a 5 m bowl"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[10, 10]'
+    - Key: cmb.source
+      Value: '"plan.json course.bunkers[1]"'
+    - Key: cmb.question
+      Value: '"Q11"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_bunker_edge_3
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: bunkerEdge
+    State: 
+    At: {x: 60, y: 114}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"bunker 3’s lip: a turf edge over the sand, in pieces round a 7 m bowl"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[14, 14]'
+    - Key: cmb.source
+      Value: '"plan.json course.bunkers[2]"'
+    - Key: cmb.question
+      Value: '"Q11"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_bunker_edge_4
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: bunkerEdge
+    State: 
+    At: {x: -96, y: 270}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"bunker 4’s lip: a turf edge over the sand, in pieces round a 5 m bowl"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[10, 10]'
+    - Key: cmb.source
+      Value: '"plan.json course.bunkers[3]"'
+    - Key: cmb.question
+      Value: '"Q11"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_bunker_edge_5
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: bunkerEdge
+    State: 
+    At: {x: 318, y: 262}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"bunker 5’s lip: a turf edge over the sand, in pieces round a 6 m bowl"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[12, 12]'
+    - Key: cmb.source
+      Value: '"plan.json course.bunkers[4]"'
+    - Key: cmb.question
+      Value: '"Q11"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_bunker_edge_6
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: bunkerEdge
+    State: 
+    At: {x: 346, y: 248}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"bunker 6’s lip: a turf edge over the sand, in pieces round a 5 m bowl"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[10, 10]'
+    - Key: cmb.source
+      Value: '"plan.json course.bunkers[5]"'
+    - Key: cmb.question
+      Value: '"Q11"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_bunker_edge_7
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: bunkerEdge
+    State: 
+    At: {x: 326, y: 118}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 4
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"bunker 7’s lip: a turf edge over the sand, in pieces round a 5 m bowl"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[10, 10]'
+    - Key: cmb.source
+      Value: '"plan.json course.bunkers[6]"'
+    - Key: cmb.question
+      Value: '"Q11"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: structure.cmb_cart_bridge
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: footbridge
+    State: 
+    At: {x: 45.42, y: 133.49}
+    Z: 4.26
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'on: its deck, between its rails'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"the cart path’s bridge over the brook: timber, square to the way it carries"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2.6, 7]'
+    - Key: cmb.source
+      Value: '"the crossing of path.cmb_cart_path with stream.cmb_brook (plan.json)"'
+    - Key: cmb.run
+      Value: '[-1.0, 0.02]'
+    - Key: cmb.square
+      Value: '"the deck runs along the way, its ends square to it"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: structure.cmb_fairway_footbridge
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: footbridge
+    State: 
+    At: {x: 44, y: 106}
+    Z: 4.07
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: 'on: its deck, between its rails'
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a footbridge over the brook on hole 1’s line: timber, square to the way it carries"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.6, 7]'
+    - Key: cmb.source
+      Value: '"the crossing of hole.cmb_1 with stream.cmb_brook (plan.json)"'
+    - Key: cmb.run
+      Value: '[-1.0, 0.0]'
+    - Key: cmb.square
+      Value: '"the deck runs along the way, its ends square to it"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_pond_bench_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: bench
+    State: 
+    At: {x: -96, y: 228}
+    Z: 4.44
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a bench by the west pond"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.6, 0.6, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  - Id: prop.cmb_pond_bench_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbCourse (docs/art/rigs/cmb-course-kit, Group C, planned)'
+    Piece: bench
+    State: 
+    At: {x: 340, y: 158}
+    Z: 5.58
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a bench by the east pond"'
+    - Key: cmb.artGroup
+      Value: '"C"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[1.6, 0.6, 0.8]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_course"'
+  Lights: []
+  RetiredIds: []
+  PlacementIds: []

@@ -1,0 +1,367 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c5d4ebc05de4cf6957872faaf3cb719, type: 3}
+  m_Name: KeyScene_cmb_route_91
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.KeySceneDef
+  Id: keyscene.cmb_route_91
+  DisplayName: 'Route 91 between the seam and the fork: its two houses and its hedges'
+  RegionId: region.cumberland
+  Source: 'Assets/_Project/Data/Terrain/CumberlandGround/plan.json, sha256 26e65c680ea99c24dab713eb3654bd85820077a4787988b0d8473deb1bab3db1; Assets/_Project/Data/Terrain/CumberlandGround/CumberlandSeabed_HeightTex_plan.png, sha256 649a864b7b55a6449f66a91db9194aaafbd4a883a5e1b9dd6f65181e9dd06718; written by docs/design/cmb-key-scenes/tools/cmb_key_scenes.py'
+  Placed: 0
+  Pieces:
+  - Id: structure.cmb_route_house_1
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: house
+    State: 
+    At: {x: -172, y: -232}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 1
+    SortY: -237
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[-176, -237], [-168, -237], [-168, -227], [-176, -227]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"route house 1: a bungalow facing Route 91"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[10, 8]'
+    - Key: cmb.source
+      Value: '"lot.cmb_route_house_1 (plan.json lots)"'
+    - Key: cmb.question
+      Value: '"Q2"'
+    - Key: cmb.kitchen
+      Value: '"a full kitchen"'
+    - Key: cmb.bathroom
+      Value: '"a bathroom with a tub"'
+    - Key: cmb.interior
+      Value: '"closed for now: exteriors only"'
+    - Key: cmb.forSale
+      Value: '"home.cumberland_route_bungalow"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_route_91"'
+  - Id: structure.cmb_route_garage_1
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: garage
+    State: 
+    At: {x: -172, y: -241.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 1
+    SortY: -245
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"route house 1’s garage"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7, 5]'
+    - Key: cmb.question
+      Value: '"Q2"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_route_91"'
+  - Id: prop.cmb_route_mailbox_1
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: mailbox
+    State: 
+    At: {x: -189.54, y: -230}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 2
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"route house 1’s mailbox at the road"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"candidate: NineMileCreek/Shore mailbox"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_route_91"'
+  - Id: structure.cmb_route_house_2
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: house
+    State: 
+    At: {x: -222, y: -198}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 1
+    SortY: -203
+    Layer: raised
+    Walk: solid
+    Collider: 'the footprint [[-226, -203], [-218, -203], [-218, -193], [-226, -193]]'
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"route house 2: a storey-and-a-half house facing Route 91"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[10, 8]'
+    - Key: cmb.source
+      Value: '"lot.cmb_route_house_2 (plan.json lots)"'
+    - Key: cmb.question
+      Value: '"Q2"'
+    - Key: cmb.kitchen
+      Value: '"a full kitchen"'
+    - Key: cmb.bathroom
+      Value: '"a bathroom with a tub"'
+    - Key: cmb.interior
+      Value: '"closed for now: exteriors only"'
+    - Key: cmb.forSale
+      Value: '""'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_route_91"'
+  - Id: structure.cmb_route_garage_2
+    Kind: building
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: garage
+    State: 
+    At: {x: -222, y: -207.5}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 1
+    SortY: -211
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"route house 2’s garage"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[7, 5]'
+    - Key: cmb.question
+      Value: '"Q2"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_route_91"'
+  - Id: prop.cmb_route_mailbox_2
+    Kind: setPiece
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: mailbox
+    State: 
+    At: {x: -198.48, y: -196}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"route house 2’s mailbox at the road"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"reuse"'
+    - Key: cmb.reuse
+      Value: '"candidate: NineMileCreek/Shore mailbox"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_route_91"'
+  - Id: plant.cmb_route_west_1
+    Kind: plant
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: hedgeRun
+    State: 
+    At: {x: -200.92, y: -241.24}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a hawthorn and wild rose hedge on its low bank, along Route 91"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2, 69.5]'
+    - Key: cmb.source
+      Value: '"hedge.cmb_route_west_1 (plan.json hedges)"'
+    - Key: cmb.pts
+      Value: '[[-196.74, -275], [-198.52, -261.24], [-200.92, -241.24], [-203.53, -221.19], [-205.2, -206]]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_route_91"'
+  - Id: plant.cmb_route_west_2
+    Kind: plant
+    Owner: CMB3
+    Kit: 'CmbHouses (docs/art/rigs/cmb-houses-kit, Group E, planned)'
+    Piece: hedgeRun
+    State: 
+    At: {x: -208.88, y: -160.55}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 6
+    HasSortY: 0
+    SortY: 0
+    Layer: raised
+    Walk: solid
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"a hawthorn and wild rose hedge on its low bank, along Route 91"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[2, 35.1]'
+    - Key: cmb.source
+      Value: '"hedge.cmb_route_west_2 (plan.json hedges)"'
+    - Key: cmb.pts
+      Value: '[[-206.74, -190], [-207.57, -180.77], [-208.88, -160.55], [-209.13, -155]]'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_route_91"'
+  - Id: road.cmb_route_91
+    Kind: setPiece
+    Owner: CMB2
+    Kit: 'road path kit v4 (docs/art/rigs/road-path-kit-v4), ground paint'
+    Piece: road
+    State: 
+    At: {x: -193, y: -220}
+    Z: 6
+    StandsOn: ground
+    MountHost: 
+    MountAnchor: 
+    HasFoot: 0
+    Foot: {x: 0, y: 0}
+    Dir: 0
+    HasSortY: 0
+    SortY: 0
+    Layer: floor
+    Walk: on
+    Collider: 
+    Variants:
+    - today
+    WhenTide: 
+    Words: []
+    Options:
+    - Key: cmb.name
+      Value: '"Route 91: asphalt, 5.8 m, in tiling pieces"'
+    - Key: cmb.artGroup
+      Value: '"E"'
+    - Key: cmb.status
+      Value: '"missing"'
+    - Key: cmb.size
+      Value: '[5.8, 170]'
+    - Key: cmb.source
+      Value: '"road.cmb.route_91 (plan.json roads)"'
+    - Key: cmb.ownerScene
+      Value: '"keyscene.cmb_route_91"'
+  Lights: []
+  RetiredIds: []
+  PlacementIds: []

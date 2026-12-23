@@ -1,0 +1,4527 @@
+{
+ "schema": "hidden-harbours/cmb-bar-float@1",
+ "defType": "SetPieceDef",
+ "facings": 8,
+ "pixelsPerMetre": 32,
+ "importSizeCap": 4096,
+ "note": "Cumberland’s bar float with its bar and stage (round 11): the marina kit’s venue family at Cumberland’s plan, drawn by the wharf rig pass 2, cut into three parts by the rig’s part buffer. Written by bake.cjs; do not edit by hand.",
+ "sources": [
+  {
+   "file": "nmc-set-pieces-kit/lib/weatherSky.js",
+   "sha256Lf": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"
+  },
+  {
+   "file": "nmc-set-pieces-kit/lib/coastalPass.js",
+   "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
+  },
+  {
+   "file": "nmc-shipyard-kit/wharfRig2.geo.js",
+   "sha256Lf": "988b98753567de584306bdf365fbe03697b61f3801415c82dc28e9f76d74502d"
+  },
+  {
+   "file": "nmc-shipyard-kit/wharfRig2.fam.js",
+   "sha256Lf": "d6933679ddca834c92043f595ad13958c3e512445ba46065e63bbbf1332c299c"
+  },
+  {
+   "file": "nmc-shipyard-kit/wharfRig2.verbs.js",
+   "sha256Lf": "e4f6cb4cc3277aa222b7e09ed9379464eb022646c8507fb4600f4ad91e6b4709"
+  },
+  {
+   "file": "nmc-shipyard-kit/wharfRig2.js",
+   "sha256Lf": "5be726967a5ee645cad6b155935b85c86f44b11b24f7c58de87e20e94044862a"
+  },
+  {
+   "file": "nmc-shipyard-kit/wharfRig2.kit.js",
+   "sha256Lf": "e896eeeb84567c0790a6fdf5d64ff27d2e5f9fbeb2e0d5bdc17c0e4a7185fbc1"
+  },
+  {
+   "file": "nmc-marina-kit/marinaRig.js",
+   "sha256Lf": "7c4733acd839b831d36cc18040b9f02de4b8236f2e96647e040a8133cde48602"
+  },
+  {
+   "file": "nmc-marina-kit/marinaBoats.js",
+   "sha256Lf": "888ed44486475890354e41502a6685cbc87f193392c0554838382435beb08229"
+  },
+  {
+   "file": "nmc-marina-kit/marinaKit.js",
+   "sha256Lf": "8a261b943dd697eac31ba2d34828afa9b3b4c39ecfdfc01a25b7895906856211"
+  },
+  {
+   "file": "nmc-marina-kit/marinaGangway.js",
+   "sha256Lf": "0b9b15b436f2be540d324798122355a5804a3cbdb3310dbfbaba92dccb74d6e1"
+  },
+  {
+   "file": "cmb-bar-float-kit/cmbBarFloat.js",
+   "sha256Lf": "1c40902ae632cb5183332ad2851a89e23a6a6bc3dd149fa32bf91010f5a6eac4"
+  },
+  {
+   "file": "cmb-bar-float-kit/bake.cjs",
+   "sha256Lf": "49cdfc8f9e453d7618bb68d676d60645208993120e893161559e555b05f5e4b1"
+  }
+ ],
+ "bake": {
+  "sky": {
+   "time": 14,
+   "cloud": 0.1,
+   "wind": 0.3
+  },
+  "outline": false,
+  "flatTones": "the wharf rig’s own (main’s flat light)",
+  "glow": "none: nothing on the float is window glass; its lamps are lit by the game",
+  "frameToDir": "dir = (8 - frame) % 8"
+ },
+ "module": {
+  "family": "cmbBarFloat",
+  "preset": "cmbBarFloat",
+  "hull": "concrete",
+  "lengthM": 10,
+  "widthM": 18,
+  "freeboard": 0.6,
+  "tideRange": 4.4,
+  "bedZ": -6,
+  "floating": true,
+  "frame": "metres from the float’s centre on the mean waterline: +x across the float (its east pier side), +y along it (its outer end), +z up. At the row’s facing (4) +x points west and +y south.",
+  "walkPolygon": [
+   [
+    -5,
+    -9
+   ],
+   [
+    5,
+    -9
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    -5,
+    9
+   ]
+  ],
+  "layout": {
+   "top": 0.6,
+   "plan": {
+    "L": 10,
+    "W": 18,
+    "bar": {
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -8.5,
+      -4.5
+     ]
+    },
+    "stage": {
+     "x": [
+      -3.5,
+      3.5
+     ],
+     "y": [
+      4,
+      8.5
+     ]
+    },
+    "boarding": [
+     -1.6,
+     1.6
+    ]
+   },
+   "bar": {
+    "footprint": [
+     [
+      -4,
+      4
+     ],
+     [
+      -8.5,
+      -4.5
+     ]
+    ],
+    "counter": [
+     [
+      -3.4,
+      -5.6
+     ],
+     [
+      3.4,
+      -5.15
+     ]
+    ],
+    "counterZ": 0.95,
+    "workZ": 0.8,
+    "back": [
+     [
+      -3.4,
+      -8.4
+     ],
+     [
+      3.4,
+      -7.95
+     ]
+    ],
+    "roofZ": 3.05
+   },
+   "tables": [
+    {
+     "at": [
+      -3,
+      -3
+     ],
+     "top": 0.75,
+     "seats": 4,
+     "seatZ": 0.45
+    },
+    {
+     "at": [
+      -0.6,
+      -3
+     ],
+     "top": 0.75,
+     "seats": 4,
+     "seatZ": 0.45
+    },
+    {
+     "at": [
+      1.8,
+      -3
+     ],
+     "top": 0.75,
+     "seats": 4,
+     "seatZ": 0.45
+    },
+    {
+     "at": [
+      -3,
+      -0.4
+     ],
+     "top": 0.75,
+     "seats": 4,
+     "seatZ": 0.45
+    },
+    {
+     "at": [
+      -0.6,
+      -0.4
+     ],
+     "top": 0.75,
+     "seats": 4,
+     "seatZ": 0.45
+    },
+    {
+     "at": [
+      1.8,
+      -0.4
+     ],
+     "top": 0.75,
+     "seats": 4,
+     "seatZ": 0.45
+    }
+   ],
+   "stage": {
+    "footprint": [
+     [
+      -3.5,
+      3.5
+     ],
+     [
+      4,
+      8.5
+     ]
+    ],
+    "deckZ": 0.45,
+    "trussZ": 4.45,
+    "faces": "north (-y)",
+    "steps": {
+     "at": [
+      3.95,
+      4.85
+     ],
+     "treads": 3,
+     "rise": 0.15
+    }
+   },
+   "dance": [
+    [
+     -3.4,
+     1
+    ],
+    [
+     3.4,
+     3.75
+    ]
+   ],
+   "boarding": {
+    "side": "+x (the east pier)",
+    "y": [
+     -1.6,
+     1.6
+    ]
+   },
+   "berth": {
+    "side": "-x (visitors’ boats)",
+    "y": [
+     -4.5,
+     4
+    ]
+   }
+  }
+ },
+ "pivot": "every part: the float’s centre on the mean waterline (z 0); its deck is freeboard above it, riding the tide; place all three parts at the float row’s point",
+ "era": "contemporary",
+ "parts": [
+  {
+   "key": "barFloat_deck",
+   "layer": "deck",
+   "row": "dock.cmb_bar_float",
+   "label": "the bar float’s deck: a 10 × 18 m concrete pontoon, six tables of four, the dance floor, festoon strings on six poles, rails, two guide piles at its shore end",
+   "cellSize": [
+    640,
+    592
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_barFloat_deck_0.png",
+     "sprite": "CmbWater_barFloat_deck_0_f0",
+     "rect": [
+      0,
+      592,
+      640,
+      592
+     ],
+     "native": [
+      329,
+      767
+     ],
+     "nativePivot": [
+      164,
+      420
+     ],
+     "crop": [
+      4,
+      195
+     ],
+     "pivot": [
+      160,
+      225
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_barFloat_deck_0.png",
+     "sprite": "CmbWater_barFloat_deck_0_f1",
+     "rect": [
+      640,
+      592,
+      640,
+      592
+     ],
+     "native": [
+      649,
+      774
+     ],
+     "nativePivot": [
+      324,
+      419
+     ],
+     "crop": [
+      4,
+      177
+     ],
+     "pivot": [
+      320,
+      242
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_barFloat_deck_0.png",
+     "sprite": "CmbWater_barFloat_deck_0_f2",
+     "rect": [
+      1280,
+      592,
+      640,
+      592
+     ],
+     "native": [
+      610,
+      562
+     ],
+     "nativePivot": [
+      312,
+      317
+     ],
+     "crop": [
+      4,
+      75
+     ],
+     "pivot": [
+      308,
+      242
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_barFloat_deck_0.png",
+     "sprite": "CmbWater_barFloat_deck_0_f3",
+     "rect": [
+      1920,
+      592,
+      640,
+      592
+     ],
+     "native": [
+      649,
+      633
+     ],
+     "nativePivot": [
+      324,
+      402
+     ],
+     "crop": [
+      4,
+      50
+     ],
+     "pivot": [
+      320,
+      352
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_barFloat_deck_0.png",
+     "sprite": "CmbWater_barFloat_deck_0_f4",
+     "rect": [
+      2560,
+      592,
+      640,
+      592
+     ],
+     "native": [
+      330,
+      605
+     ],
+     "nativePivot": [
+      165,
+      393
+     ],
+     "crop": [
+      5,
+      49
+     ],
+     "pivot": [
+      160,
+      344
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_barFloat_deck_0.png",
+     "sprite": "CmbWater_barFloat_deck_0_f5",
+     "rect": [
+      3200,
+      592,
+      640,
+      592
+     ],
+     "native": [
+      649,
+      633
+     ],
+     "nativePivot": [
+      324,
+      402
+     ],
+     "crop": [
+      4,
+      50
+     ],
+     "pivot": [
+      320,
+      352
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_barFloat_deck_0.png",
+     "sprite": "CmbWater_barFloat_deck_0_f6",
+     "rect": [
+      0,
+      0,
+      640,
+      592
+     ],
+     "native": [
+      610,
+      562
+     ],
+     "nativePivot": [
+      297,
+      317
+     ],
+     "crop": [
+      5,
+      75
+     ],
+     "pivot": [
+      292,
+      242
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_barFloat_deck_0.png",
+     "sprite": "CmbWater_barFloat_deck_0_f7",
+     "rect": [
+      640,
+      0,
+      640,
+      592
+     ],
+     "native": [
+      649,
+      774
+     ],
+     "nativePivot": [
+      324,
+      419
+     ],
+     "crop": [
+      4,
+      177
+     ],
+     "pivot": [
+      320,
+      242
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_barFloat_deck_0.png",
+     "width": 3840,
+     "height": 1184,
+     "sha256": "4001175253e1ab510035b4291848dfe95e3fa07803edded482898685448421f1"
+    }
+   ]
+  },
+  {
+   "key": "barFloat_bar",
+   "layer": "bar",
+   "row": "structure.cmb_float_bar",
+   "label": "the bar, 8 × 4 m across the float’s north end: a pavilion over a counter (0.95) and work shelf (0.80), a back bar, six stools, three pendants",
+   "cellSize": [
+    295,
+    282
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_barFloat_bar_0.png",
+     "sprite": "CmbWater_barFloat_bar_0_f0",
+     "rect": [
+      0,
+      0,
+      295,
+      282
+     ],
+     "native": [
+      329,
+      767
+     ],
+     "nativePivot": [
+      164,
+      420
+     ],
+     "crop": [
+      29,
+      412
+     ],
+     "pivot": [
+      135,
+      8
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_barFloat_bar_0.png",
+     "sprite": "CmbWater_barFloat_bar_0_f1",
+     "rect": [
+      295,
+      0,
+      295,
+      282
+     ],
+     "native": [
+      649,
+      774
+     ],
+     "nativePivot": [
+      324,
+      419
+     ],
+     "crop": [
+      32,
+      325
+     ],
+     "pivot": [
+      292,
+      94
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_barFloat_bar_0.png",
+     "sprite": "CmbWater_barFloat_bar_0_f2",
+     "rect": [
+      590,
+      0,
+      295,
+      282
+     ],
+     "native": [
+      610,
+      562
+     ],
+     "nativePivot": [
+      312,
+      317
+     ],
+     "crop": [
+      32,
+      137
+     ],
+     "pivot": [
+      280,
+      180
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_barFloat_bar_0.png",
+     "sprite": "CmbWater_barFloat_bar_0_f3",
+     "rect": [
+      885,
+      0,
+      295,
+      282
+     ],
+     "native": [
+      649,
+      633
+     ],
+     "nativePivot": [
+      324,
+      402
+     ],
+     "crop": [
+      32,
+      121
+     ],
+     "pivot": [
+      292,
+      281
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_barFloat_bar_0.png",
+     "sprite": "CmbWater_barFloat_bar_0_f4",
+     "rect": [
+      1180,
+      0,
+      295,
+      282
+     ],
+     "native": [
+      330,
+      605
+     ],
+     "nativePivot": [
+      165,
+      393
+     ],
+     "crop": [
+      27,
+      121
+     ],
+     "pivot": [
+      138,
+      272
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_barFloat_bar_0.png",
+     "sprite": "CmbWater_barFloat_bar_0_f5",
+     "rect": [
+      1475,
+      0,
+      295,
+      282
+     ],
+     "native": [
+      649,
+      633
+     ],
+     "nativePivot": [
+      324,
+      402
+     ],
+     "crop": [
+      322,
+      121
+     ],
+     "pivot": [
+      2,
+      281
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_barFloat_bar_0.png",
+     "sprite": "CmbWater_barFloat_bar_0_f6",
+     "rect": [
+      1770,
+      0,
+      295,
+      282
+     ],
+     "native": [
+      610,
+      562
+     ],
+     "nativePivot": [
+      297,
+      317
+     ],
+     "crop": [
+      297,
+      137
+     ],
+     "pivot": [
+      0,
+      180
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_barFloat_bar_0.png",
+     "sprite": "CmbWater_barFloat_bar_0_f7",
+     "rect": [
+      2065,
+      0,
+      295,
+      282
+     ],
+     "native": [
+      649,
+      774
+     ],
+     "nativePivot": [
+      324,
+      419
+     ],
+     "crop": [
+      322,
+      325
+     ],
+     "pivot": [
+      2,
+      94
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_barFloat_bar_0.png",
+     "width": 2360,
+     "height": 282,
+     "sha256": "c79a3a3bbdb4db5123a14ecf91da1276935c3804f3d4bef4a3a1162353b884f9"
+    }
+   ]
+  },
+  {
+   "key": "barFloat_stage",
+   "layer": "stage",
+   "row": "structure.cmb_float_stage",
+   "label": "the stage, 7 × 4.5 m across the float’s south end, 0.45 m up three treads, facing north: a lit truss with six cans, a banner on the rear beam, speakers, monitors, the mic, the keys and a conga",
+   "cellSize": [
+    277,
+    300
+   ],
+   "frames": [
+    {
+     "frame": 0,
+     "dir": 0,
+     "file": "CmbWater_barFloat_stage_0.png",
+     "sprite": "CmbWater_barFloat_stage_0_f0",
+     "rect": [
+      0,
+      0,
+      277,
+      300
+     ],
+     "native": [
+      329,
+      767
+     ],
+     "nativePivot": [
+      164,
+      420
+     ],
+     "crop": [
+      49,
+      121
+     ],
+     "pivot": [
+      115,
+      299
+     ],
+     "glow": false
+    },
+    {
+     "frame": 1,
+     "dir": 7,
+     "file": "CmbWater_barFloat_stage_0.png",
+     "sprite": "CmbWater_barFloat_stage_0_f1",
+     "rect": [
+      277,
+      0,
+      277,
+      300
+     ],
+     "native": [
+      649,
+      774
+     ],
+     "nativePivot": [
+      324,
+      419
+     ],
+     "crop": [
+      324,
+      121
+     ],
+     "pivot": [
+      0,
+      298
+     ],
+     "glow": false
+    },
+    {
+     "frame": 2,
+     "dir": 6,
+     "file": "CmbWater_barFloat_stage_0.png",
+     "sprite": "CmbWater_barFloat_stage_0_f2",
+     "rect": [
+      554,
+      0,
+      277,
+      300
+     ],
+     "native": [
+      610,
+      562
+     ],
+     "nativePivot": [
+      312,
+      317
+     ],
+     "crop": [
+      312,
+      121
+     ],
+     "pivot": [
+      0,
+      196
+     ],
+     "glow": false
+    },
+    {
+     "frame": 3,
+     "dir": 5,
+     "file": "CmbWater_barFloat_stage_0.png",
+     "sprite": "CmbWater_barFloat_stage_0_f3",
+     "rect": [
+      831,
+      0,
+      277,
+      300
+     ],
+     "native": [
+      649,
+      633
+     ],
+     "nativePivot": [
+      324,
+      402
+     ],
+     "crop": [
+      323,
+      285
+     ],
+     "pivot": [
+      1,
+      117
+     ],
+     "glow": false
+    },
+    {
+     "frame": 4,
+     "dir": 4,
+     "file": "CmbWater_barFloat_stage_0.png",
+     "sprite": "CmbWater_barFloat_stage_0_f4",
+     "rect": [
+      1108,
+      0,
+      277,
+      300
+     ],
+     "native": [
+      330,
+      605
+     ],
+     "nativePivot": [
+      165,
+      393
+     ],
+     "crop": [
+      24,
+      351
+     ],
+     "pivot": [
+      141,
+      42
+     ],
+     "glow": false
+    },
+    {
+     "frame": 5,
+     "dir": 3,
+     "file": "CmbWater_barFloat_stage_0.png",
+     "sprite": "CmbWater_barFloat_stage_0_f5",
+     "rect": [
+      1385,
+      0,
+      277,
+      300
+     ],
+     "native": [
+      649,
+      633
+     ],
+     "nativePivot": [
+      324,
+      402
+     ],
+     "crop": [
+      48,
+      285
+     ],
+     "pivot": [
+      276,
+      117
+     ],
+     "glow": false
+    },
+    {
+     "frame": 6,
+     "dir": 2,
+     "file": "CmbWater_barFloat_stage_0.png",
+     "sprite": "CmbWater_barFloat_stage_0_f6",
+     "rect": [
+      1662,
+      0,
+      277,
+      300
+     ],
+     "native": [
+      610,
+      562
+     ],
+     "nativePivot": [
+      297,
+      317
+     ],
+     "crop": [
+      22,
+      121
+     ],
+     "pivot": [
+      275,
+      196
+     ],
+     "glow": false
+    },
+    {
+     "frame": 7,
+     "dir": 1,
+     "file": "CmbWater_barFloat_stage_0.png",
+     "sprite": "CmbWater_barFloat_stage_0_f7",
+     "rect": [
+      1939,
+      0,
+      277,
+      300
+     ],
+     "native": [
+      649,
+      774
+     ],
+     "nativePivot": [
+      324,
+      419
+     ],
+     "crop": [
+      48,
+      121
+     ],
+     "pivot": [
+      276,
+      298
+     ],
+     "glow": false
+    }
+   ],
+   "sheets": [
+    {
+     "file": "CmbWater_barFloat_stage_0.png",
+     "width": 2216,
+     "height": 300,
+     "sha256": "b5cd8b00576f703713e7dba8faac43c31cadbaeb0a2552d6df9a835ae3d9d55f"
+    }
+   ]
+  }
+ ],
+ "rows": [
+  {
+   "id": "dock.cmb_bar_float",
+   "piece": "barFloat",
+   "kit": "MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)",
+   "at": [
+    258.4,
+    -137
+   ],
+   "z": 0.6,
+   "dir": 4,
+   "part": "barFloat_deck",
+   "drawnAt": [
+    258.4,
+    -137
+   ],
+   "offsetM": [
+    0,
+    0
+   ]
+  },
+  {
+   "id": "structure.cmb_float_bar",
+   "piece": "venueBar",
+   "kit": "MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)",
+   "at": [
+    258.4,
+    -130.5
+   ],
+   "z": 0.6,
+   "dir": 4,
+   "part": "barFloat_bar",
+   "drawnAt": [
+    258.4,
+    -137
+   ],
+   "offsetM": [
+    0,
+    6.5
+   ]
+  },
+  {
+   "id": "structure.cmb_float_stage",
+   "piece": "venueStage",
+   "kit": "MarinaGeo (docs/art/rigs/nmc-marina-kit/marinaRig.js on wharf rig pass 2)",
+   "at": [
+    258.4,
+    -143.25
+   ],
+   "z": 0.6,
+   "dir": 0,
+   "part": "barFloat_stage",
+   "drawnAt": [
+    258.4,
+    -137
+   ],
+   "offsetM": [
+    0,
+    -6.25
+   ]
+  }
+ ],
+ "lamps": [
+  {
+   "id": "lamp0",
+   "fitting": "pendant",
+   "part": "barFloat_bar",
+   "at": [
+    -2.4,
+    -5.585,
+    3.05
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.7,
+   "reachM": 3.2,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     87.2,
+     460.113
+    ],
+    [
+     143.32,
+     390.559
+    ],
+    [
+     133.28,
+     192.868
+    ],
+    [
+     251.932,
+     211.095
+    ],
+    [
+     241.8,
+     203.355
+    ],
+    [
+     504.68,
+     280.909
+    ],
+    [
+     475.72,
+     291.6
+    ],
+    [
+     396.068,
+     460.373
+    ]
+   ]
+  },
+  {
+   "id": "lamp1",
+   "fitting": "pendant",
+   "part": "barFloat_bar",
+   "at": [
+    0,
+    -5.585,
+    3.05
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.7,
+   "reachM": 3.2,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     164,
+     460.113
+    ],
+    [
+     197.626,
+     425.466
+    ],
+    [
+     133.28,
+     242.234
+    ],
+    [
+     197.626,
+     246.002
+    ],
+    [
+     165,
+     203.355
+    ],
+    [
+     450.374,
+     246.002
+    ],
+    [
+     475.72,
+     242.234
+    ],
+    [
+     450.374,
+     425.466
+    ]
+   ]
+  },
+  {
+   "id": "lamp2",
+   "fitting": "pendant",
+   "part": "barFloat_bar",
+   "at": [
+    2.4,
+    -5.585,
+    3.05
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.7,
+   "reachM": 3.2,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     240.8,
+     460.113
+    ],
+    [
+     251.932,
+     460.373
+    ],
+    [
+     133.28,
+     291.6
+    ],
+    [
+     143.32,
+     280.909
+    ],
+    [
+     88.2,
+     203.355
+    ],
+    [
+     396.068,
+     211.095
+    ],
+    [
+     475.72,
+     192.868
+    ],
+    [
+     504.68,
+     390.559
+    ]
+   ]
+  },
+  {
+   "id": "lamp3",
+   "fitting": "stageWash",
+   "part": "barFloat_stage",
+   "at": [
+    -2.8,
+    5.4,
+    3.25
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "cycle": [
+    "#ff4fa3",
+    "#3fd2ff",
+    "#ffb43c",
+    "#a06cff"
+   ],
+   "phase": 0,
+   "intensity": 1,
+   "reachM": 4.4,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     74.4,
+     229.258
+    ],
+    [
+     382.831,
+     220.065
+    ],
+    [
+     484.8,
+     179.738
+    ],
+    [
+     509.545,
+     360.147
+    ],
+    [
+     254.6,
+     424.405
+    ],
+    [
+     265.169,
+     441.597
+    ],
+    [
+     124.2,
+     294.925
+    ],
+    [
+     138.455,
+     301.515
+    ]
+   ]
+  },
+  {
+   "id": "lamp4",
+   "fitting": "stageWash",
+   "part": "barFloat_stage",
+   "at": [
+    -1.68,
+    5.4,
+    3.25
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "cycle": [
+    "#ff4fa3",
+    "#3fd2ff",
+    "#ffb43c",
+    "#a06cff"
+   ],
+   "phase": 1,
+   "intensity": 1,
+   "reachM": 4.4,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     110.24,
+     229.258
+    ],
+    [
+     408.174,
+     236.355
+    ],
+    [
+     484.8,
+     202.775
+    ],
+    [
+     484.202,
+     376.437
+    ],
+    [
+     218.76,
+     424.405
+    ],
+    [
+     239.826,
+     425.307
+    ],
+    [
+     124.2,
+     271.888
+    ],
+    [
+     163.798,
+     285.225
+    ]
+   ]
+  },
+  {
+   "id": "lamp5",
+   "fitting": "stageWash",
+   "part": "barFloat_stage",
+   "at": [
+    -0.56,
+    5.4,
+    3.25
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "cycle": [
+    "#ff4fa3",
+    "#3fd2ff",
+    "#ffb43c",
+    "#a06cff"
+   ],
+   "phase": 2,
+   "intensity": 1,
+   "reachM": 4.4,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     146.08,
+     229.258
+    ],
+    [
+     433.517,
+     252.645
+    ],
+    [
+     484.8,
+     225.813
+    ],
+    [
+     458.859,
+     392.727
+    ],
+    [
+     182.92,
+     424.405
+    ],
+    [
+     214.483,
+     409.017
+    ],
+    [
+     124.2,
+     248.85
+    ],
+    [
+     189.141,
+     268.935
+    ]
+   ]
+  },
+  {
+   "id": "lamp6",
+   "fitting": "stageWash",
+   "part": "barFloat_stage",
+   "at": [
+    0.56,
+    5.4,
+    3.25
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "cycle": [
+    "#ff4fa3",
+    "#3fd2ff",
+    "#ffb43c",
+    "#a06cff"
+   ],
+   "phase": 3,
+   "intensity": 1,
+   "reachM": 4.4,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     181.92,
+     229.258
+    ],
+    [
+     458.859,
+     268.935
+    ],
+    [
+     484.8,
+     248.85
+    ],
+    [
+     433.517,
+     409.017
+    ],
+    [
+     147.08,
+     424.405
+    ],
+    [
+     189.141,
+     392.727
+    ],
+    [
+     124.2,
+     225.813
+    ],
+    [
+     214.483,
+     252.645
+    ]
+   ]
+  },
+  {
+   "id": "lamp7",
+   "fitting": "stageWash",
+   "part": "barFloat_stage",
+   "at": [
+    1.68,
+    5.4,
+    3.25
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "cycle": [
+    "#ff4fa3",
+    "#3fd2ff",
+    "#ffb43c",
+    "#a06cff"
+   ],
+   "phase": 0,
+   "intensity": 1,
+   "reachM": 4.4,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     217.76,
+     229.258
+    ],
+    [
+     484.202,
+     285.225
+    ],
+    [
+     484.8,
+     271.888
+    ],
+    [
+     408.174,
+     425.307
+    ],
+    [
+     111.24,
+     424.405
+    ],
+    [
+     163.798,
+     376.437
+    ],
+    [
+     124.2,
+     202.775
+    ],
+    [
+     239.826,
+     236.355
+    ]
+   ]
+  },
+  {
+   "id": "lamp8",
+   "fitting": "stageWash",
+   "part": "barFloat_stage",
+   "at": [
+    2.8,
+    5.4,
+    3.25
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "cycle": [
+    "#ff4fa3",
+    "#3fd2ff",
+    "#ffb43c",
+    "#a06cff"
+   ],
+   "phase": 1,
+   "intensity": 1,
+   "reachM": 4.4,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     253.6,
+     229.258
+    ],
+    [
+     509.545,
+     301.515
+    ],
+    [
+     484.8,
+     294.925
+    ],
+    [
+     382.831,
+     441.597
+    ],
+    [
+     75.4,
+     424.405
+    ],
+    [
+     138.455,
+     360.147
+    ],
+    [
+     124.2,
+     179.738
+    ],
+    [
+     265.169,
+     220.065
+    ]
+   ]
+  },
+  {
+   "id": "lamp9",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    4.75,
+    -2.975,
+    3.387
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     316,
+     398.166
+    ],
+    [
+     364.164,
+     448.33
+    ],
+    [
+     216.8,
+     331.677
+    ],
+    [
+     149.203,
+     344.79
+    ],
+    [
+     13,
+     248.78
+    ],
+    [
+     283.836,
+     206.616
+    ],
+    [
+     392.2,
+     136.269
+    ],
+    [
+     498.797,
+     310.156
+    ]
+   ]
+  },
+  {
+   "id": "lamp10",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    4.75,
+    -1.025,
+    3.387
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     316,
+     358.056
+    ],
+    [
+     408.287,
+     419.968
+    ],
+    [
+     279.2,
+     331.677
+    ],
+    [
+     193.327,
+     373.152
+    ],
+    [
+     13,
+     288.89
+    ],
+    [
+     239.713,
+     234.978
+    ],
+    [
+     329.8,
+     136.269
+    ],
+    [
+     454.673,
+     281.794
+    ]
+   ]
+  },
+  {
+   "id": "lamp11",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    4.75,
+    0.925,
+    3.387
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     316,
+     317.947
+    ],
+    [
+     452.411,
+     391.606
+    ],
+    [
+     341.6,
+     331.677
+    ],
+    [
+     237.45,
+     401.514
+    ],
+    [
+     13,
+     329
+    ],
+    [
+     195.589,
+     263.34
+    ],
+    [
+     267.4,
+     136.269
+    ],
+    [
+     410.55,
+     253.432
+    ]
+   ]
+  },
+  {
+   "id": "lamp12",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    4.75,
+    2.875,
+    3.387
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     316,
+     277.837
+    ],
+    [
+     496.534,
+     363.244
+    ],
+    [
+     404,
+     331.677
+    ],
+    [
+     281.574,
+     429.876
+    ],
+    [
+     13,
+     369.109
+    ],
+    [
+     151.466,
+     291.702
+    ],
+    [
+     205,
+     136.269
+    ],
+    [
+     366.426,
+     225.07
+    ]
+   ]
+  },
+  {
+   "id": "lamp13",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    -4.75,
+    -2.975,
+    3.387
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     12,
+     398.166
+    ],
+    [
+     149.203,
+     310.156
+    ],
+    [
+     216.8,
+     136.269
+    ],
+    [
+     364.164,
+     206.616
+    ],
+    [
+     317,
+     248.78
+    ],
+    [
+     498.797,
+     344.79
+    ],
+    [
+     392.2,
+     331.677
+    ],
+    [
+     283.836,
+     448.33
+    ]
+   ]
+  },
+  {
+   "id": "lamp14",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    -4.75,
+    -1.025,
+    3.387
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     12,
+     358.056
+    ],
+    [
+     193.327,
+     281.794
+    ],
+    [
+     279.2,
+     136.269
+    ],
+    [
+     408.287,
+     234.978
+    ],
+    [
+     317,
+     288.89
+    ],
+    [
+     454.673,
+     373.152
+    ],
+    [
+     329.8,
+     331.677
+    ],
+    [
+     239.713,
+     419.968
+    ]
+   ]
+  },
+  {
+   "id": "lamp15",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    -4.75,
+    0.925,
+    3.387
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     12,
+     317.947
+    ],
+    [
+     237.45,
+     253.432
+    ],
+    [
+     341.6,
+     136.269
+    ],
+    [
+     452.411,
+     263.34
+    ],
+    [
+     317,
+     329
+    ],
+    [
+     410.55,
+     401.514
+    ],
+    [
+     267.4,
+     331.677
+    ],
+    [
+     195.589,
+     391.606
+    ]
+   ]
+  },
+  {
+   "id": "lamp16",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    -4.75,
+    2.875,
+    3.387
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     12,
+     277.837
+    ],
+    [
+     281.574,
+     225.07
+    ],
+    [
+     404,
+     136.269
+    ],
+    [
+     496.534,
+     291.702
+    ],
+    [
+     317,
+     369.109
+    ],
+    [
+     366.426,
+     429.876
+    ],
+    [
+     205,
+     331.677
+    ],
+    [
+     151.466,
+     363.244
+    ]
+   ]
+  },
+  {
+   "id": "lamp17",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    3.8,
+    -3.95,
+    3.523
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     285.6,
+     414.888
+    ],
+    [
+     320.606,
+     445.36
+    ],
+    [
+     185.6,
+     308.802
+    ],
+    [
+     148.638,
+     313.458
+    ],
+    [
+     43.4,
+     225.391
+    ],
+    [
+     327.394,
+     202.918
+    ],
+    [
+     423.4,
+     152.476
+    ],
+    [
+     499.362,
+     334.821
+    ]
+   ]
+  },
+  {
+   "id": "lamp18",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    1.9,
+    -3.95,
+    3.253
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     224.8,
+     421.506
+    ],
+    [
+     277.614,
+     424.344
+    ],
+    [
+     185.6,
+     276.339
+    ],
+    [
+     191.63,
+     292.441
+    ],
+    [
+     104.2,
+     232.009
+    ],
+    [
+     370.386,
+     237.172
+    ],
+    [
+     423.4,
+     198.176
+    ],
+    [
+     456.37,
+     369.074
+    ]
+   ]
+  },
+  {
+   "id": "lamp19",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    0,
+    -3.95,
+    3.15
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     164,
+     424.031
+    ],
+    [
+     234.622,
+     399.234
+    ],
+    [
+     185.6,
+     239.783
+    ],
+    [
+     234.622,
+     267.331
+    ],
+    [
+     165,
+     234.534
+    ],
+    [
+     413.378,
+     267.331
+    ],
+    [
+     423.4,
+     239.783
+    ],
+    [
+     413.378,
+     399.234
+    ]
+   ]
+  },
+  {
+   "id": "lamp20",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    -1.9,
+    -3.95,
+    3.253
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     103.2,
+     421.506
+    ],
+    [
+     191.63,
+     369.074
+    ],
+    [
+     185.6,
+     198.176
+    ],
+    [
+     277.614,
+     237.172
+    ],
+    [
+     225.8,
+     232.009
+    ],
+    [
+     456.37,
+     292.441
+    ],
+    [
+     423.4,
+     276.339
+    ],
+    [
+     370.386,
+     424.344
+    ]
+   ]
+  },
+  {
+   "id": "lamp21",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    -3.8,
+    -3.95,
+    3.523
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     42.4,
+     414.888
+    ],
+    [
+     148.638,
+     334.821
+    ],
+    [
+     185.6,
+     152.476
+    ],
+    [
+     320.606,
+     202.918
+    ],
+    [
+     286.6,
+     225.391
+    ],
+    [
+     499.362,
+     313.458
+    ],
+    [
+     423.4,
+     308.802
+    ],
+    [
+     327.394,
+     445.36
+    ]
+   ]
+  },
+  {
+   "id": "lamp22",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    3.8,
+    -0.05,
+    3.523
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     285.6,
+     334.668
+    ],
+    [
+     408.853,
+     388.636
+    ],
+    [
+     310.4,
+     308.802
+    ],
+    [
+     236.884,
+     370.182
+    ],
+    [
+     43.4,
+     305.611
+    ],
+    [
+     239.147,
+     259.642
+    ],
+    [
+     298.6,
+     152.476
+    ],
+    [
+     411.116,
+     278.097
+    ]
+   ]
+  },
+  {
+   "id": "lamp23",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    1.9,
+    -0.05,
+    3.253
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     224.8,
+     341.286
+    ],
+    [
+     365.861,
+     367.62
+    ],
+    [
+     310.4,
+     276.339
+    ],
+    [
+     279.877,
+     349.165
+    ],
+    [
+     104.2,
+     312.229
+    ],
+    [
+     282.139,
+     293.896
+    ],
+    [
+     298.6,
+     198.176
+    ],
+    [
+     368.123,
+     312.35
+    ]
+   ]
+  },
+  {
+   "id": "lamp24",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    0,
+    -0.05,
+    3.15
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     164,
+     343.811
+    ],
+    [
+     322.869,
+     342.51
+    ],
+    [
+     310.4,
+     239.783
+    ],
+    [
+     322.869,
+     324.055
+    ],
+    [
+     165,
+     314.754
+    ],
+    [
+     325.131,
+     324.055
+    ],
+    [
+     298.6,
+     239.783
+    ],
+    [
+     325.131,
+     342.51
+    ]
+   ]
+  },
+  {
+   "id": "lamp25",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    -1.9,
+    -0.05,
+    3.253
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     103.2,
+     341.286
+    ],
+    [
+     279.877,
+     312.35
+    ],
+    [
+     310.4,
+     198.176
+    ],
+    [
+     365.861,
+     293.896
+    ],
+    [
+     225.8,
+     312.229
+    ],
+    [
+     368.123,
+     349.165
+    ],
+    [
+     298.6,
+     276.339
+    ],
+    [
+     282.139,
+     367.62
+    ]
+   ]
+  },
+  {
+   "id": "lamp26",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    -3.8,
+    -0.05,
+    3.523
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     42.4,
+     334.668
+    ],
+    [
+     236.884,
+     278.097
+    ],
+    [
+     310.4,
+     152.476
+    ],
+    [
+     408.853,
+     259.642
+    ],
+    [
+     286.6,
+     305.611
+    ],
+    [
+     411.116,
+     370.182
+    ],
+    [
+     298.6,
+     308.802
+    ],
+    [
+     239.147,
+     388.636
+    ]
+   ]
+  },
+  {
+   "id": "lamp27",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    3.8,
+    3.85,
+    3.523
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     285.6,
+     254.448
+    ],
+    [
+     497.1,
+     331.912
+    ],
+    [
+     435.2,
+     308.802
+    ],
+    [
+     325.131,
+     426.906
+    ],
+    [
+     43.4,
+     385.831
+    ],
+    [
+     150.9,
+     316.366
+    ],
+    [
+     173.8,
+     152.476
+    ],
+    [
+     322.869,
+     221.373
+    ]
+   ]
+  },
+  {
+   "id": "lamp28",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    1.9,
+    3.85,
+    3.253
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     224.8,
+     261.066
+    ],
+    [
+     454.108,
+     310.896
+    ],
+    [
+     435.2,
+     276.339
+    ],
+    [
+     368.123,
+     405.889
+    ],
+    [
+     104.2,
+     392.449
+    ],
+    [
+     193.892,
+     350.62
+    ],
+    [
+     173.8,
+     198.176
+    ],
+    [
+     279.877,
+     255.626
+    ]
+   ]
+  },
+  {
+   "id": "lamp29",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    0,
+    3.85,
+    3.15
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     164,
+     263.591
+    ],
+    [
+     411.116,
+     285.786
+    ],
+    [
+     435.2,
+     239.783
+    ],
+    [
+     411.116,
+     380.78
+    ],
+    [
+     165,
+     394.974
+    ],
+    [
+     236.884,
+     380.78
+    ],
+    [
+     173.8,
+     239.783
+    ],
+    [
+     236.884,
+     285.786
+    ]
+   ]
+  },
+  {
+   "id": "lamp30",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    -1.9,
+    3.85,
+    3.253
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     103.2,
+     261.066
+    ],
+    [
+     368.123,
+     255.626
+    ],
+    [
+     435.2,
+     198.176
+    ],
+    [
+     454.108,
+     350.62
+    ],
+    [
+     225.8,
+     392.449
+    ],
+    [
+     279.877,
+     405.889
+    ],
+    [
+     173.8,
+     276.339
+    ],
+    [
+     193.892,
+     310.896
+    ]
+   ]
+  },
+  {
+   "id": "lamp31",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    -3.8,
+    3.85,
+    3.523
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     42.4,
+     254.448
+    ],
+    [
+     325.131,
+     221.373
+    ],
+    [
+     435.2,
+     152.476
+    ],
+    [
+     497.1,
+     316.366
+    ],
+    [
+     286.6,
+     385.831
+    ],
+    [
+     322.869,
+     426.906
+    ],
+    [
+     173.8,
+     308.802
+    ],
+    [
+     150.9,
+     331.912
+    ]
+   ]
+  },
+  {
+   "id": "lamp32",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    3.8,
+    -3.56,
+    3.518
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     285.6,
+     406.988
+    ],
+    [
+     329.431,
+     439.81
+    ],
+    [
+     198.08,
+     308.925
+    ],
+    [
+     157.462,
+     319.252
+    ],
+    [
+     43.4,
+     233.535
+    ],
+    [
+     318.569,
+     208.713
+    ],
+    [
+     410.92,
+     152.599
+    ],
+    [
+     490.538,
+     329.271
+    ]
+   ]
+  },
+  {
+   "id": "lamp33",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    1.9,
+    -2.78,
+    3.241
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     224.8,
+     397.734
+    ],
+    [
+     304.088,
+     407.621
+    ],
+    [
+     223.04,
+     276.633
+    ],
+    [
+     218.104,
+     309.753
+    ],
+    [
+     104.2,
+     256.37
+    ],
+    [
+     343.912,
+     254.483
+    ],
+    [
+     385.96,
+     198.471
+    ],
+    [
+     429.896,
+     352.351
+    ]
+   ]
+  },
+  {
+   "id": "lamp34",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    0,
+    -2,
+    3.135
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     164,
+     384.289
+    ],
+    [
+     278.745,
+     371.24
+    ],
+    [
+     248,
+     240.15
+    ],
+    [
+     278.745,
+     296.061
+    ],
+    [
+     165,
+     275.012
+    ],
+    [
+     369.255,
+     296.061
+    ],
+    [
+     361,
+     240.15
+    ],
+    [
+     369.255,
+     371.24
+    ]
+   ]
+  },
+  {
+   "id": "lamp35",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    -1.9,
+    -1.22,
+    3.241
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     103.2,
+     365.646
+    ],
+    [
+     253.402,
+     329.662
+    ],
+    [
+     272.96,
+     198.471
+    ],
+    [
+     339.387,
+     277.173
+    ],
+    [
+     225.8,
+     288.458
+    ],
+    [
+     394.598,
+     332.442
+    ],
+    [
+     336.04,
+     276.633
+    ],
+    [
+     308.613,
+     384.931
+    ]
+   ]
+  },
+  {
+   "id": "lamp36",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    -3.8,
+    -0.44,
+    3.518
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     42.4,
+     342.812
+    ],
+    [
+     228.06,
+     283.892
+    ],
+    [
+     297.92,
+     152.599
+    ],
+    [
+     400.028,
+     254.093
+    ],
+    [
+     286.6,
+     297.711
+    ],
+    [
+     419.94,
+     364.632
+    ],
+    [
+     311.08,
+     308.925
+    ],
+    [
+     247.972,
+     394.431
+    ]
+   ]
+  },
+  {
+   "id": "lamp37",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    3.8,
+    0.34,
+    3.518
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     285.6,
+     326.768
+    ],
+    [
+     417.678,
+     383.086
+    ],
+    [
+     322.88,
+     308.925
+    ],
+    [
+     245.709,
+     375.977
+    ],
+    [
+     43.4,
+     313.755
+    ],
+    [
+     230.322,
+     265.437
+    ],
+    [
+     286.12,
+     152.599
+    ],
+    [
+     402.291,
+     272.547
+    ]
+   ]
+  },
+  {
+   "id": "lamp38",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    1.9,
+    1.12,
+    3.241
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     224.8,
+     317.514
+    ],
+    [
+     392.335,
+     350.897
+    ],
+    [
+     347.84,
+     276.633
+    ],
+    [
+     306.351,
+     366.477
+    ],
+    [
+     104.2,
+     336.59
+    ],
+    [
+     255.665,
+     311.207
+    ],
+    [
+     261.16,
+     198.471
+    ],
+    [
+     341.649,
+     295.627
+    ]
+   ]
+  },
+  {
+   "id": "lamp39",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    0,
+    1.9,
+    3.135
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     164,
+     304.069
+    ],
+    [
+     366.992,
+     314.516
+    ],
+    [
+     372.8,
+     240.15
+    ],
+    [
+     366.992,
+     352.785
+    ],
+    [
+     165,
+     355.232
+    ],
+    [
+     281.008,
+     352.785
+    ],
+    [
+     236.2,
+     240.15
+    ],
+    [
+     281.008,
+     314.516
+    ]
+   ]
+  },
+  {
+   "id": "lamp40",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    -1.9,
+    2.68,
+    3.241
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     103.2,
+     285.427
+    ],
+    [
+     341.649,
+     272.938
+    ],
+    [
+     397.76,
+     198.471
+    ],
+    [
+     427.634,
+     333.897
+    ],
+    [
+     225.8,
+     368.677
+    ],
+    [
+     306.351,
+     389.166
+    ],
+    [
+     211.24,
+     276.633
+    ],
+    [
+     220.366,
+     328.207
+    ]
+   ]
+  },
+  {
+   "id": "lamp41",
+   "fitting": "festoon",
+   "part": "barFloat_deck",
+   "at": [
+    -3.8,
+    3.46,
+    3.518
+   ],
+   "lampKind": "LED",
+   "colour": "#f2f5ff",
+   "intensity": 0.5,
+   "reachM": 2.6,
+   "when": "night",
+   "painted": false,
+   "castsShadows": true,
+   "px": [
+    [
+     42.4,
+     262.592
+    ],
+    [
+     316.307,
+     227.168
+    ],
+    [
+     422.72,
+     152.599
+    ],
+    [
+     488.275,
+     310.817
+    ],
+    [
+     286.6,
+     377.931
+    ],
+    [
+     331.693,
+     421.356
+    ],
+    [
+     186.28,
+     308.925
+    ],
+    [
+     159.725,
+     337.707
+    ]
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "id": "stool-2.85",
+   "kind": "barStool",
+   "part": "barFloat_bar",
+   "verbs": [
+    "perch"
+   ],
+   "at": [
+    -2.85,
+    -4.49,
+    0.6
+   ],
+   "rot": 3.142,
+   "role": null,
+   "px": [
+    [
+     72.8,
+     497.648
+    ],
+    [
+     157.915,
+     428.145
+    ],
+    [
+     168.32,
+     243.67
+    ],
+    [
+     286.891,
+     280.534
+    ],
+    [
+     256.2,
+     285.936
+    ],
+    [
+     490.085,
+     363.439
+    ],
+    [
+     440.68,
+     360.914
+    ],
+    [
+     361.109,
+     511.049
+    ]
+   ]
+  },
+  {
+   "id": "stool-1.7",
+   "kind": "barStool",
+   "part": "barFloat_bar",
+   "verbs": [
+    "perch"
+   ],
+   "at": [
+    -1.7,
+    -4.49,
+    0.6
+   ],
+   "rot": 3.142,
+   "role": null,
+   "px": [
+    [
+     109.6,
+     497.648
+    ],
+    [
+     183.936,
+     444.871
+    ],
+    [
+     168.32,
+     267.324
+    ],
+    [
+     260.87,
+     297.261
+    ],
+    [
+     219.4,
+     285.936
+    ],
+    [
+     464.064,
+     346.712
+    ],
+    [
+     440.68,
+     337.26
+    ],
+    [
+     387.13,
+     494.323
+    ]
+   ]
+  },
+  {
+   "id": "stool-0.55",
+   "kind": "barStool",
+   "part": "barFloat_bar",
+   "verbs": [
+    "perch"
+   ],
+   "at": [
+    -0.55,
+    -4.49,
+    0.6
+   ],
+   "rot": 3.142,
+   "role": null,
+   "px": [
+    [
+     146.4,
+     497.648
+    ],
+    [
+     209.958,
+     461.598
+    ],
+    [
+     168.32,
+     290.979
+    ],
+    [
+     234.848,
+     313.987
+    ],
+    [
+     182.6,
+     285.936
+    ],
+    [
+     438.042,
+     329.986
+    ],
+    [
+     440.68,
+     313.605
+    ],
+    [
+     413.152,
+     477.597
+    ]
+   ]
+  },
+  {
+   "id": "stool0.6",
+   "kind": "barStool",
+   "part": "barFloat_bar",
+   "verbs": [
+    "perch"
+   ],
+   "at": [
+    0.6,
+    -4.49,
+    0.6
+   ],
+   "rot": 3.142,
+   "role": null,
+   "px": [
+    [
+     183.2,
+     497.648
+    ],
+    [
+     235.979,
+     478.324
+    ],
+    [
+     168.32,
+     314.633
+    ],
+    [
+     208.826,
+     330.713
+    ],
+    [
+     145.8,
+     285.936
+    ],
+    [
+     412.021,
+     313.26
+    ],
+    [
+     440.68,
+     289.95
+    ],
+    [
+     439.174,
+     460.871
+    ]
+   ]
+  },
+  {
+   "id": "stool1.75",
+   "kind": "barStool",
+   "part": "barFloat_bar",
+   "verbs": [
+    "perch"
+   ],
+   "at": [
+    1.75,
+    -4.49,
+    0.6
+   ],
+   "rot": 3.142,
+   "role": null,
+   "px": [
+    [
+     220,
+     497.648
+    ],
+    [
+     262.001,
+     495.05
+    ],
+    [
+     168.32,
+     338.288
+    ],
+    [
+     182.805,
+     347.44
+    ],
+    [
+     109,
+     285.936
+    ],
+    [
+     385.999,
+     296.533
+    ],
+    [
+     440.68,
+     266.296
+    ],
+    [
+     465.195,
+     444.144
+    ]
+   ]
+  },
+  {
+   "id": "stool2.9",
+   "kind": "barStool",
+   "part": "barFloat_bar",
+   "verbs": [
+    "perch"
+   ],
+   "at": [
+    2.9,
+    -4.49,
+    0.6
+   ],
+   "rot": 3.142,
+   "role": null,
+   "px": [
+    [
+     256.8,
+     497.648
+    ],
+    [
+     288.022,
+     511.777
+    ],
+    [
+     168.32,
+     361.943
+    ],
+    [
+     156.783,
+     364.166
+    ],
+    [
+     72.2,
+     285.936
+    ],
+    [
+     359.978,
+     279.807
+    ],
+    [
+     440.68,
+     242.641
+    ],
+    [
+     491.217,
+     427.418
+    ]
+   ]
+  },
+  {
+   "id": "barWork0",
+   "kind": "barWork",
+   "part": "barFloat_bar",
+   "verbs": [
+    "mixDrinks"
+   ],
+   "at": [
+    -1.8,
+    -6.16,
+    0.6
+   ],
+   "rot": 0,
+   "role": "bartender",
+   "px": [
+    [
+     106.4,
+     531.998
+    ],
+    [
+     143.886,
+     467.707
+    ],
+    [
+     114.88,
+     265.267
+    ],
+    [
+     225.344,
+     271.517
+    ],
+    [
+     222.6,
+     251.586
+    ],
+    [
+     504.114,
+     323.877
+    ],
+    [
+     494.12,
+     339.317
+    ],
+    [
+     422.656,
+     520.067
+    ]
+   ]
+  },
+  {
+   "id": "barWork1",
+   "kind": "barWork",
+   "part": "barFloat_bar",
+   "verbs": [
+    "mixDrinks"
+   ],
+   "at": [
+    1.8,
+    -6.16,
+    0.6
+   ],
+   "rot": 0,
+   "role": "bartender",
+   "px": [
+    [
+     221.6,
+     531.998
+    ],
+    [
+     225.344,
+     520.067
+    ],
+    [
+     114.88,
+     339.317
+    ],
+    [
+     143.886,
+     323.877
+    ],
+    [
+     107.4,
+     251.586
+    ],
+    [
+     422.656,
+     271.517
+    ],
+    [
+     494.12,
+     265.267
+    ],
+    [
+     504.114,
+     467.707
+    ]
+   ]
+  },
+  {
+   "id": "barFront0",
+   "kind": "barFront",
+   "part": "barFloat_bar",
+   "verbs": [
+    "orderDrink",
+    "pickUpTray"
+   ],
+   "at": [
+    -2.3,
+    -4.87,
+    0.6
+   ],
+   "rot": 3.142,
+   "role": "patron",
+   "px": [
+    [
+     90.4,
+     505.464
+    ],
+    [
+     161.761,
+     441.672
+    ],
+    [
+     156.16,
+     254.983
+    ],
+    [
+     265.848,
+     283.007
+    ],
+    [
+     238.6,
+     278.12
+    ],
+    [
+     486.239,
+     349.912
+    ],
+    [
+     452.84,
+     349.601
+    ],
+    [
+     382.152,
+     508.577
+    ]
+   ]
+  },
+  {
+   "id": "barFront1",
+   "kind": "barFront",
+   "part": "barFloat_bar",
+   "verbs": [
+    "orderDrink",
+    "pickUpTray"
+   ],
+   "at": [
+    0,
+    -4.87,
+    0.6
+   ],
+   "rot": 3.142,
+   "role": "patron",
+   "px": [
+    [
+     164,
+     505.464
+    ],
+    [
+     213.804,
+     475.124
+    ],
+    [
+     156.16,
+     302.292
+    ],
+    [
+     213.804,
+     316.46
+    ],
+    [
+     165,
+     278.12
+    ],
+    [
+     434.196,
+     316.46
+    ],
+    [
+     452.84,
+     302.292
+    ],
+    [
+     434.196,
+     475.124
+    ]
+   ]
+  },
+  {
+   "id": "barFront2",
+   "kind": "barFront",
+   "part": "barFloat_bar",
+   "verbs": [
+    "orderDrink",
+    "pickUpTray"
+   ],
+   "at": [
+    2.3,
+    -4.87,
+    0.6
+   ],
+   "rot": 3.142,
+   "role": "patron",
+   "px": [
+    [
+     237.6,
+     505.464
+    ],
+    [
+     265.848,
+     508.577
+    ],
+    [
+     156.16,
+     349.601
+    ],
+    [
+     161.761,
+     349.912
+    ],
+    [
+     91.4,
+     278.12
+    ],
+    [
+     382.152,
+     283.007
+    ],
+    [
+     452.84,
+     254.983
+    ],
+    [
+     486.239,
+     441.672
+    ]
+   ]
+  },
+  {
+   "id": "table0",
+   "kind": "dineTable",
+   "part": "barFloat_deck",
+   "verbs": [
+    "serveTable",
+    "dine"
+   ],
+   "at": [
+    -3,
+    -3.9,
+    0.6
+   ],
+   "rot": 0,
+   "role": "diner · waiter",
+   "seats": 4,
+   "seatZ": 0.45,
+   "px": [
+    [
+     68,
+     485.512
+    ],
+    [
+     167.871,
+     417.382
+    ],
+    [
+     187.2,
+     240.584
+    ],
+    [
+     303.635,
+     286.934
+    ],
+    [
+     261,
+     298.072
+    ],
+    [
+     480.129,
+     374.202
+    ],
+    [
+     421.8,
+     364
+    ],
+    [
+     344.365,
+     504.65
+    ]
+   ]
+  },
+  {
+   "id": "table1",
+   "kind": "dineTable",
+   "part": "barFloat_deck",
+   "verbs": [
+    "serveTable",
+    "dine"
+   ],
+   "at": [
+    -0.6,
+    -3.9,
+    0.6
+   ],
+   "rot": 0,
+   "role": "diner · waiter",
+   "seats": 4,
+   "seatZ": 0.45,
+   "px": [
+    [
+     144.8,
+     485.512
+    ],
+    [
+     222.177,
+     452.289
+    ],
+    [
+     187.2,
+     289.95
+    ],
+    [
+     249.33,
+     321.841
+    ],
+    [
+     184.2,
+     298.072
+    ],
+    [
+     425.823,
+     339.295
+    ],
+    [
+     421.8,
+     314.633
+    ],
+    [
+     398.67,
+     469.743
+    ]
+   ]
+  },
+  {
+   "id": "table2",
+   "kind": "dineTable",
+   "part": "barFloat_deck",
+   "verbs": [
+    "serveTable",
+    "dine"
+   ],
+   "at": [
+    1.8,
+    -3.9,
+    0.6
+   ],
+   "rot": 0,
+   "role": "diner · waiter",
+   "seats": 4,
+   "seatZ": 0.45,
+   "px": [
+    [
+     221.6,
+     485.512
+    ],
+    [
+     276.482,
+     487.196
+    ],
+    [
+     187.2,
+     339.317
+    ],
+    [
+     195.024,
+     356.748
+    ],
+    [
+     107.4,
+     298.072
+    ],
+    [
+     371.518,
+     304.388
+    ],
+    [
+     421.8,
+     265.267
+    ],
+    [
+     452.976,
+     434.836
+    ]
+   ]
+  },
+  {
+   "id": "table3",
+   "kind": "dineTable",
+   "part": "barFloat_deck",
+   "verbs": [
+    "serveTable",
+    "dine"
+   ],
+   "at": [
+    -3,
+    -1.3,
+    0.6
+   ],
+   "rot": 0,
+   "role": "diner · waiter",
+   "seats": 4,
+   "seatZ": 0.45,
+   "px": [
+    [
+     68,
+     432.032
+    ],
+    [
+     226.702,
+     379.566
+    ],
+    [
+     270.4,
+     240.584
+    ],
+    [
+     362.467,
+     324.75
+    ],
+    [
+     261,
+     351.552
+    ],
+    [
+     421.298,
+     412.018
+    ],
+    [
+     338.6,
+     364
+    ],
+    [
+     285.533,
+     466.834
+    ]
+   ]
+  },
+  {
+   "id": "table4",
+   "kind": "dineTable",
+   "part": "barFloat_deck",
+   "verbs": [
+    "serveTable",
+    "dine"
+   ],
+   "at": [
+    -0.6,
+    -1.3,
+    0.6
+   ],
+   "rot": 0,
+   "role": "diner · waiter",
+   "seats": 4,
+   "seatZ": 0.45,
+   "px": [
+    [
+     144.8,
+     432.032
+    ],
+    [
+     281.008,
+     414.473
+    ],
+    [
+     270.4,
+     289.95
+    ],
+    [
+     308.161,
+     359.657
+    ],
+    [
+     184.2,
+     351.552
+    ],
+    [
+     366.992,
+     377.111
+    ],
+    [
+     338.6,
+     314.633
+    ],
+    [
+     339.839,
+     431.927
+    ]
+   ]
+  },
+  {
+   "id": "table5",
+   "kind": "dineTable",
+   "part": "barFloat_deck",
+   "verbs": [
+    "serveTable",
+    "dine"
+   ],
+   "at": [
+    1.8,
+    -1.3,
+    0.6
+   ],
+   "rot": 0,
+   "role": "diner · waiter",
+   "seats": 4,
+   "seatZ": 0.45,
+   "px": [
+    [
+     221.6,
+     432.032
+    ],
+    [
+     335.314,
+     449.38
+    ],
+    [
+     270.4,
+     339.317
+    ],
+    [
+     253.855,
+     394.564
+    ],
+    [
+     107.4,
+     351.552
+    ],
+    [
+     312.686,
+     342.204
+    ],
+    [
+     338.6,
+     265.267
+    ],
+    [
+     394.145,
+     397.02
+    ]
+   ]
+  },
+  {
+   "id": "mic",
+   "kind": "micStand",
+   "part": "barFloat_stage",
+   "verbs": [
+    "sing"
+   ],
+   "at": [
+    0,
+    4.95,
+    1.05
+   ],
+   "rot": 3.142,
+   "role": "singer",
+   "px": [
+    [
+     164,
+     292.443
+    ],
+    [
+     436.006,
+     321.265
+    ],
+    [
+     470.4,
+     291.261
+    ],
+    [
+     436.006,
+     448.257
+    ],
+    [
+     165,
+     469.078
+    ],
+    [
+     211.994,
+     448.257
+    ],
+    [
+     138.6,
+     291.261
+    ],
+    [
+     211.994,
+     321.265
+    ]
+   ]
+  },
+  {
+   "id": "keys",
+   "kind": "keysStand",
+   "part": "barFloat_stage",
+   "verbs": [
+    "playKeys"
+   ],
+   "at": [
+    -2.2,
+    5.9,
+    1.05
+   ],
+   "rot": 3.142,
+   "role": "keys",
+   "px": [
+    [
+     93.6,
+     272.903
+    ],
+    [
+     407.721,
+     275.449
+    ],
+    [
+     500.8,
+     246.009
+    ],
+    [
+     507.282,
+     430.076
+    ],
+    [
+     235.4,
+     488.619
+    ],
+    [
+     240.279,
+     494.072
+    ],
+    [
+     108.2,
+     336.513
+    ],
+    [
+     140.718,
+     339.446
+    ]
+   ]
+  },
+  {
+   "id": "conga",
+   "kind": "conga",
+   "part": "barFloat_stage",
+   "verbs": [
+    "playDrum"
+   ],
+   "at": [
+    2.1,
+    5.8,
+    1.05
+   ],
+   "rot": 3.142,
+   "role": "drums",
+   "px": [
+    [
+     231.2,
+     274.96
+    ],
+    [
+     502.757,
+     339.446
+    ],
+    [
+     497.6,
+     334.456
+    ],
+    [
+     407.721,
+     491.163
+    ],
+    [
+     97.8,
+     486.562
+    ],
+    [
+     145.243,
+     430.076
+    ],
+    [
+     111.4,
+     248.066
+    ],
+    [
+     240.279,
+     278.358
+    ]
+   ]
+  },
+  {
+   "id": "dance0",
+   "kind": "danceSpot",
+   "part": "barFloat_deck",
+   "verbs": [
+    "dance"
+   ],
+   "at": [
+    -2,
+    2,
+    0.6
+   ],
+   "rot": 3.142,
+   "role": "dancer",
+   "px": [
+    [
+     100,
+     364.154
+    ],
+    [
+     324,
+     346.113
+    ],
+    [
+     376,
+     261.154
+    ],
+    [
+     414.51,
+     387.292
+    ],
+    [
+     229,
+     419.43
+    ],
+    [
+     324,
+     445.47
+    ],
+    [
+     233,
+     343.43
+    ],
+    [
+     233.49,
+     404.292
+    ]
+   ]
+  },
+  {
+   "id": "dance1",
+   "kind": "danceSpot",
+   "part": "barFloat_deck",
+   "verbs": [
+    "dance"
+   ],
+   "at": [
+    0,
+    3,
+    0.6
+   ],
+   "rot": 3.142,
+   "role": "dancer",
+   "px": [
+    [
+     164,
+     343.584
+    ],
+    [
+     391.882,
+     360.658
+    ],
+    [
+     408,
+     302.292
+    ],
+    [
+     391.882,
+     430.926
+    ],
+    [
+     165,
+     440
+    ],
+    [
+     256.118,
+     430.926
+    ],
+    [
+     201,
+     302.292
+    ],
+    [
+     256.118,
+     360.658
+    ]
+   ]
+  },
+  {
+   "id": "dance2",
+   "kind": "danceSpot",
+   "part": "barFloat_deck",
+   "verbs": [
+    "dance"
+   ],
+   "at": [
+    2,
+    2,
+    0.6
+   ],
+   "rot": 3.142,
+   "role": "dancer",
+   "px": [
+    [
+     228,
+     364.154
+    ],
+    [
+     414.51,
+     404.292
+    ],
+    [
+     376,
+     343.43
+    ],
+    [
+     324,
+     445.47
+    ],
+    [
+     101,
+     419.43
+    ],
+    [
+     233.49,
+     387.292
+    ],
+    [
+     233,
+     261.154
+    ],
+    [
+     324,
+     346.113
+    ]
+   ]
+  },
+  {
+   "id": "dance3",
+   "kind": "danceSpot",
+   "part": "barFloat_deck",
+   "verbs": [
+    "dance"
+   ],
+   "at": [
+    0,
+    1.6,
+    0.6
+   ],
+   "rot": 3.142,
+   "role": "dancer",
+   "px": [
+    [
+     164,
+     372.381
+    ],
+    [
+     360.204,
+     381.021
+    ],
+    [
+     363.2,
+     302.292
+    ],
+    [
+     360.204,
+     410.563
+    ],
+    [
+     165,
+     411.203
+    ],
+    [
+     287.796,
+     410.563
+    ],
+    [
+     245.8,
+     302.292
+    ],
+    [
+     287.796,
+     381.021
+    ]
+   ]
+  }
+ ],
+ "cleats": [
+  {
+   "at": [
+    -4.72,
+    -3.6,
+    0.6
+   ],
+   "side": -1
+  },
+  {
+   "at": [
+    -4.72,
+    -1.4,
+    0.6
+   ],
+   "side": -1
+  },
+  {
+   "at": [
+    -4.72,
+    1.4,
+    0.6
+   ],
+   "side": -1
+  },
+  {
+   "at": [
+    -4.72,
+    3.4,
+    0.6
+   ],
+   "side": -1
+  }
+ ],
+ "files": {
+  "CmbWater_barFloat_deck_0.png": {
+   "sha256": "4001175253e1ab510035b4291848dfe95e3fa07803edded482898685448421f1",
+   "bytes": 210773
+  },
+  "CmbWater_barFloat_bar_0.png": {
+   "sha256": "c79a3a3bbdb4db5123a14ecf91da1276935c3804f3d4bef4a3a1162353b884f9",
+   "bytes": 27876
+  },
+  "CmbWater_barFloat_stage_0.png": {
+   "sha256": "b5cd8b00576f703713e7dba8faac43c31cadbaeb0a2552d6df9a835ae3d9d55f",
+   "bytes": 59747
+  }
+ }
+}

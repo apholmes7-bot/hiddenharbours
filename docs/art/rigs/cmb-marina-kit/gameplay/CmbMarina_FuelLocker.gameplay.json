@@ -1,0 +1,251 @@
+{
+ "schema": "hidden-harbours/cmb-marina-piece@1",
+ "generatedBy": "cmb-marina-kit/bake.cjs, CmbMarinaPieces 1.1 (2026-12-05: Group A, the owner’s rulings: window glass only at night, letters one pixel a pixel, the travel lift and the flagpole redrawn)",
+ "key": "CmbMarina_FuelLocker",
+ "piece": "fuelLocker",
+ "kind": "cmbFuelLocker",
+ "name": "The fuel attendant’s locker",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.cmb_marina"
+ ],
+ "ids": [
+  "structure.cmb_fuel_locker"
+ ],
+ "units": "metres, the piece’s own frame: +e east, +n north, +z up from its ground point (the pivot); the show face south, turned to the sprite’s facing",
+ "sprite": {
+  "file": "CmbMarina_FuelLocker.png",
+  "w": 106,
+  "h": 78,
+  "pivotPx": [
+   52,
+   63
+  ],
+  "pivotUnity": [
+   0.490566,
+   0.192308
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "glow": "CmbMarina_FuelLocker_glow.png"
+ },
+ "size": {
+  "w": 2.2,
+  "d": 1.2,
+  "h": 2.6,
+  "floor": 0.08
+ },
+ "bounds": {
+  "e": [
+   -1.58,
+   1.65
+  ],
+  "n": [
+   -1.032,
+   0.72
+  ],
+  "z": [
+   0,
+   2.737
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footprint": [
+  -1.15,
+  1.6,
+  -0.65,
+  0.65
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "water",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.15,
+     -0.65
+    ],
+    [
+     1.15,
+     -0.65
+    ],
+    [
+     1.15,
+     0.65
+    ],
+    [
+     -1.15,
+     0.65
+    ]
+   ]
+  },
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     1.15,
+     -0.5
+    ],
+    [
+     1.6,
+     -0.5
+    ],
+    [
+     1.6,
+     0
+    ],
+    [
+     1.15,
+     0
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.65,
+  "pivotYOffsetUnits": -0.418,
+  "note": "YSortSprite.SortPivotYOffset: the foot of its southmost solid edge, in the piece’s own frame before its facing. A row with its own SortY in the record overrides this."
+ },
+ "stations": [
+  {
+   "id": "locker",
+   "verb": "open",
+   "at": [
+    -0.45,
+    -0.6,
+    0.98
+   ],
+   "stand": [
+    -0.45,
+    -1.2
+   ],
+   "px": [
+    37.6,
+    51.318
+   ]
+  }
+ ],
+ "options": {},
+ "boards": [
+  {
+   "id": "fuel",
+   "rows": [
+    "prop.cmb_fuel_sign"
+   ],
+   "words": "FUEL",
+   "waitingFor": null,
+   "lettering": "painted on the board in this sprite",
+   "cornersM": [
+    [
+     -0.95,
+     -0.66,
+     1.74
+    ],
+    [
+     0.95,
+     -0.66,
+     1.74
+    ],
+    [
+     0.95,
+     -0.66,
+     2.12
+    ],
+    [
+     -0.95,
+     -0.66,
+     2.12
+    ]
+   ],
+   "cornersPx": [
+    [
+     21.6,
+     33.922
+    ],
+    [
+     82.4,
+     33.922
+    ],
+    [
+     82.4,
+     24.607
+    ],
+    [
+     21.6,
+     24.607
+    ]
+   ]
+  }
+ ],
+ "era": "contemporary",
+ "light": {
+  "emitters": [
+   "win",
+   "glow"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     -0.532,
+     -0.94,
+     2.48
+    ],
+    "px": [
+     34.976,
+     21.542
+    ],
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   },
+   {
+    "at": [
+     0.532,
+     -0.94,
+     2.48
+    ],
+    "px": [
+     69.024,
+     21.542
+    ],
+    "lampKind": "LED",
+    "colour": "#f2f5ff",
+    "intensity": 0.55,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "building": {
+  "door": {
+   "at": [
+    -0.45,
+    -0.6,
+    0.08
+   ],
+   "facing": "S",
+   "px": [
+    37.6,
+    73.38
+   ]
+  },
+  "glowingWindows": 1,
+  "interior": null,
+  "kitchen": null,
+  "bathroom": null,
+  "windows": "marine: no cross frames",
+  "interiorNote": "Exteriors only in this lane: the interior is not drawn."
+ }
+}
