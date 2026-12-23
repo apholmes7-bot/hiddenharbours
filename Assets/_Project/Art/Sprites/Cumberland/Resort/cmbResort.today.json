@@ -18,15 +18,23 @@
    },
    {
     "path": "nmc-shore-kit/lib/shoreLaneLib.js",
-    "sha256Lf": "18a9423dec9b2858c7c2fce5193d5a89b76d3538539fe5ddbc5fd77c5d45c7a5"
+    "sha256Lf": "439e3c535a6e169c0af496e28b982c3cd66c636b259c537ac6510a273715cba1"
+   },
+   {
+    "path": "cmb-finish/cmbFinish.js",
+    "sha256Lf": "0d6d16362e36bb75bb4c6cf15ea8ae200b75c34df124d045f6521a08995bde94"
+   },
+   {
+    "path": "cmb-finish/cmbDetails.js",
+    "sha256Lf": "bb13b7cc2598b01861db00fdac89d201389fde8e3d61dadbedc50db713d7aaf2"
    },
    {
     "path": "cmb-marina-kit/cmbMarinaPieces.js",
-    "sha256Lf": "3d1578ae56b257e6ef881cff5861c83ae496e66bdd10112186dc1337ee6e5886"
+    "sha256Lf": "a026cc801c51bd2f67c7f27e49b21e687e1fea80f0210e22ea79158933a38fef"
    },
    {
     "path": "cmb-resort-kit/cmbResortPieces.js",
-    "sha256Lf": "60b1f7a443655dc5c61e7f0de9f87bccdbd31bec19a359113ec377cdb4f84c1d"
+    "sha256Lf": "ff06fb946a4eb827af69907c9a3e4ea48ee615351e7e10040c530932a14a2f9c"
    }
   ],
   "revisions": {
@@ -54,7 +62,7 @@
  "scene": {
   "id": "keyscene.cmb_resort",
   "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_resort.asset",
-  "sha256Lf": "95c09cf57e529a3ff98883c292c7289ce61c016dd5fe1a02eb44d61f3e52eab5",
+  "sha256Lf": "e8aa013486a8459e179afc8142e7e2b054936078a8db8772529636511c4df841",
   "placed": false,
   "rows": 59
  },
@@ -65,16 +73,16 @@
    "kind": "cmbLodge",
    "dir": 4,
    "file": "CmbResort_Lodge.png",
-   "w": 2081,
-   "h": 732,
+   "w": 2079,
+   "h": 748,
    "pivotPx": [
-    1040,
-    480
+    1039,
+    496
    ],
    "glow": "CmbResort_Lodge_glow.png",
    "sidecar": "gameplay/CmbResort_Lodge.gameplay.json",
    "rows": 1,
-   "opaque": 1466952
+   "opaque": 1467044
   },
   {
    "name": "CmbResort_Cottage_a",
@@ -91,7 +99,7 @@
    "glow": "CmbResort_Cottage_a_glow.png",
    "sidecar": "gameplay/CmbResort_Cottage_a.gameplay.json",
    "rows": 1,
-   "opaque": 50575
+   "opaque": 51656
   },
   {
    "name": "CmbResort_Cottage_b",
@@ -100,15 +108,15 @@
    "dir": 4,
    "file": "CmbResort_Cottage_b.png",
    "w": 232,
-   "h": 301,
+   "h": 332,
    "pivotPx": [
     116,
-    217
+    248
    ],
    "glow": "CmbResort_Cottage_b_glow.png",
    "sidecar": "gameplay/CmbResort_Cottage_b.gameplay.json",
    "rows": 1,
-   "opaque": 55590
+   "opaque": 55930
   },
   {
    "name": "CmbResort_Cottage_c",
@@ -117,15 +125,15 @@
    "dir": 4,
    "file": "CmbResort_Cottage_c.png",
    "w": 279,
-   "h": 259,
+   "h": 262,
    "pivotPx": [
     139,
-    185
+    188
    ],
    "glow": "CmbResort_Cottage_c_glow.png",
    "sidecar": "gameplay/CmbResort_Cottage_c.gameplay.json",
    "rows": 1,
-   "opaque": 58032
+   "opaque": 58132
   },
   {
    "name": "CmbResort_Cottage_aTurned",
@@ -134,15 +142,15 @@
    "dir": 4,
    "file": "CmbResort_Cottage_aTurned.png",
    "w": 264,
-   "h": 248,
+   "h": 261,
    "pivotPx": [
     132,
-    188
+    201
    ],
    "glow": "CmbResort_Cottage_aTurned_glow.png",
    "sidecar": "gameplay/CmbResort_Cottage_aTurned.gameplay.json",
    "rows": 1,
-   "opaque": 50575
+   "opaque": 51804
   },
   {
    "name": "CmbResort_TerraceTable",
@@ -1873,54 +1881,54 @@
  ],
  "files": {
   "CmbResort_Lodge.png": {
-   "w": 2081,
-   "h": 732,
-   "sha256": "d4923908710044d10a5432affb42dfd8dd85123120f1405082fa599eb5510e2e"
+   "w": 2079,
+   "h": 748,
+   "sha256": "5c46fcfc13c889e25240ce0d4f89589be814cefd764c0476a48ffe43f95e22c7"
   },
   "CmbResort_Lodge_glow.png": {
-   "w": 2081,
-   "h": 732,
-   "sha256": "5d133e3116faee571451ac89f843ab340fa8c1f421b25e384271a32a3211b82f"
+   "w": 2079,
+   "h": 748,
+   "sha256": "b5e8566e1548b2adc7f0477b0c575b3c493536f7d4368558431f46f25d2c727f"
   },
   "CmbResort_Cottage_a.png": {
    "w": 264,
    "h": 248,
-   "sha256": "f10087a92d5e8bc342f3cac980d64f35bf17901c0d0a6652182d909289b0f666"
+   "sha256": "d363a25f95b2c0159a2403831d18c27de8b177ebcd6b90cfe028bf0c491fb119"
   },
   "CmbResort_Cottage_a_glow.png": {
    "w": 264,
    "h": 248,
-   "sha256": "1512f817d090204f86d68f9d28db455f92124722edca4eac3f8e31aa89cfe98a"
+   "sha256": "6272008695675c64c671339d701b57276a44f01e9c4cc22764bf9cb1ad6ed7c6"
   },
   "CmbResort_Cottage_b.png": {
    "w": 232,
-   "h": 301,
-   "sha256": "b62918845a2a6acbdd140d62b24d4c883a569b41cffc19a62956640d818aeffd"
+   "h": 332,
+   "sha256": "f63d5c6d048196a6058e23d56c76a050604968f3a29557072210014823db1f66"
   },
   "CmbResort_Cottage_b_glow.png": {
    "w": 232,
-   "h": 301,
-   "sha256": "983352d190d3a4183197dc9252b6ff7713b7791c001465ed677211cc0cdf27cc"
+   "h": 332,
+   "sha256": "3f5ababbdf6a238398c1994d059c477a7ab610a5aaf7d78db36ff9f8733768cf"
   },
   "CmbResort_Cottage_c.png": {
    "w": 279,
-   "h": 259,
-   "sha256": "bb2b51d2784ea25a44c6ebfeb5b0e064c8dda99387e96a932d1f9827ec8572d6"
+   "h": 262,
+   "sha256": "70cc001ba1d6cc48e45ecf9dd8d1fed0e3e83e1acf020a014d6e381017594b8f"
   },
   "CmbResort_Cottage_c_glow.png": {
    "w": 279,
-   "h": 259,
-   "sha256": "1b42f6846cd9e503b94e747e4ff95987041b8f684be668b25aaa385eac14ecbc"
+   "h": 262,
+   "sha256": "7c96f7456692af7d34234e8ead2391acae0f3a42ab2f68a09ce207c6d9bedcf2"
   },
   "CmbResort_Cottage_aTurned.png": {
    "w": 264,
-   "h": 248,
-   "sha256": "6f581c302e8990f87711c6e5af7a25897ee7e494028c0555066b2f27c2a2e28a"
+   "h": 261,
+   "sha256": "56723a068308f486bac3120019eafdb3a8d5fac8cffab45692fd5c6997d3f623"
   },
   "CmbResort_Cottage_aTurned_glow.png": {
    "w": 264,
-   "h": 248,
-   "sha256": "9621d334f72019dd347be9035f617b2c5b0f4d1ab6ffe2a8ce2a523bb8ba38dc"
+   "h": 261,
+   "sha256": "a47f4334252ec85b74a82e88e0a63c108ad260c1d23008c7eb8b964e7ddff71e"
   },
   "CmbResort_TerraceTable.png": {
    "w": 68,
@@ -1940,12 +1948,12 @@
   "CmbResort_Lounger.png": {
    "w": 30,
    "h": 58,
-   "sha256": "d5b46983e2a1aff43d6f125db1ede551fb6847d9e2eb0cc134fe7f1246f73272"
+   "sha256": "e1de11fd8d99a756befab4e8636b49a09906517d9e22b7b0593f7390ed5ed8e7"
   },
   "CmbResort_Planter.png": {
    "w": 44,
    "h": 32,
-   "sha256": "5526006938e7e25c6b4def2b845a3dc0ddcedb2bc9455a300b2cbd7f89644b13"
+   "sha256": "0dba15ff9dcd0592115d1cba2e19c92af1c2c1331c97de4169118f005581a970"
   },
   "CmbResort_Croquet.png": {
    "w": 377,
@@ -2015,7 +2023,7 @@
   "CmbResort_BankSteps.png": {
    "w": 160,
    "h": 556,
-   "sha256": "c024d49575d5c32b62c9f03d7f90c17c0dd83fd65f17f6edf3db9ee2048c00ed"
+   "sha256": "251b7293b0ec707129910e1a2525f5a4a50e85aa46e4690c0d8db34c920b2e68"
   },
   "CmbResort_PathLamp.png": {
    "w": 10,
@@ -2025,7 +2033,7 @@
   "CmbResort_GateSign.png": {
    "w": 114,
    "h": 76,
-   "sha256": "2cee4b1f3808837c20a1b786dd2c11f281ba318ea0a3fcd52fc7e94414febe79"
+   "sha256": "a5a460ad06f012e91ab9e25b1e99759e5910456f6ff837e482a5a65a1fe57a80"
   },
   "CmbResort_WalkStraight.png": {
    "w": 308,
@@ -2049,11 +2057,11 @@
   }
  },
  "sidecars": {
-  "CmbResort_Lodge.gameplay.json": "ca22c956672aefa4984901d94d05c50461f3b3248121a402b9482b59f1c23f95",
-  "CmbResort_Cottage_a.gameplay.json": "e1cb0b3dddd0614bb565fe4fd7fa81cec031e74a5a37867ba7eeaebfb491c4f7",
-  "CmbResort_Cottage_b.gameplay.json": "9e922124efb2dddcb02497c7249324740742cd6540251903a136c469fa9b74f1",
-  "CmbResort_Cottage_c.gameplay.json": "227bb3fca1593984ad4d62961f08e674f42ec1aae085cc150b468d720d88f36c",
-  "CmbResort_Cottage_aTurned.gameplay.json": "13cf87a4c10a4f6db3779fe9a9f51f81fbe0f8f89e975bb171fbf5629d128733",
+  "CmbResort_Lodge.gameplay.json": "79d1c875e8db8d4fadbc10e69e41cb6a8e1a0e947c83dab4618aebbfc6a7f1e2",
+  "CmbResort_Cottage_a.gameplay.json": "aceb9c3bf85ef76aaee15813dc565d2ed7c24dd947db339970e429027c5cced9",
+  "CmbResort_Cottage_b.gameplay.json": "e53e902e5eede1d73f29d9aa583f817404070939e95578c355b8f81597e13c4d",
+  "CmbResort_Cottage_c.gameplay.json": "2b1918fc3f290641d822bfcc1ca51b2c9b93a3686142a5730bb54907b77b7bfc",
+  "CmbResort_Cottage_aTurned.gameplay.json": "378355f95b1c1a806c7e89c7d0b468bcf66f29e68a84e0942d8db51689566a6b",
   "CmbResort_TerraceTable.gameplay.json": "e6935308f04a5145bd206d2c49117de79b9c65c559eb72b0aff34612ceca5b8b",
   "CmbResort_Umbrella_open.gameplay.json": "7351070f9b9e2afedbdb0853047b5df0ab8ddd13cc6036114b60a18521041f34",
   "CmbResort_Umbrella_closed.gameplay.json": "123162e8a83d9c73ed24c1dfc74bb573ca2f912e5564daac4e0136c02b0d0e65",

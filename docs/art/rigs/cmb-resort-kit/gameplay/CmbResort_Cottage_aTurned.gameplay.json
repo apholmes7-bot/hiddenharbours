@@ -16,14 +16,14 @@
  "sprite": {
   "file": "CmbResort_Cottage_aTurned.png",
   "w": 264,
-  "h": 248,
+  "h": 261,
   "pivotPx": [
    132,
-   188
+   201
   ],
   "pivotUnity": [
    0.5,
-   0.241935
+   0.229885
   ],
   "ppu": 32,
   "dir": 4,
@@ -46,7 +46,7 @@
   ],
   "z": [
    0,
-   6.67
+   6.82
   ]
  },
  "foot": [
@@ -108,7 +108,7 @@
    ],
    "px": [
     132,
-    212.331
+    225.331
    ]
   }
  ],
@@ -122,8 +122,8 @@
  "era": "rustic",
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "glow",
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
@@ -135,7 +135,7 @@
     ],
     "px": [
      106.4,
-     174.378
+     187.378
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -156,10 +156,10 @@
    "facing": "S",
    "px": [
     132,
-    212.331
+    225.331
    ]
   },
-  "glowingWindows": 5,
+  "glowingWindows": 4,
   "storeys": null,
   "kitchen": "a kitchenette",
   "bathroom": "a bathroom with a shower",

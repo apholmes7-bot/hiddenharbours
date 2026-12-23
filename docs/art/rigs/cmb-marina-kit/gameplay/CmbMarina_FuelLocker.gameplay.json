@@ -187,8 +187,8 @@
  "era": "contemporary",
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "glow",
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [

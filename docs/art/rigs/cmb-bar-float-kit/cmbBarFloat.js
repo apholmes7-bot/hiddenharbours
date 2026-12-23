@@ -38,6 +38,11 @@
     at('pavilion', g, 1);
     for (const x of [px0, 0, px1]) for (const y of [py0, py1]) box(out, x - 0.09, x + 0.09, y - 0.09, y + 0.09, top, rzP, 'wood', 0.1, sawnTex(), false);
     box(out, px0 - 0.35, px1 + 0.35, py0 - 0.35, yv, rzP, rzP + 0.16, 'roofM', 0.2, null, false);
+    // the roof's skin: felt laid in strips a metre wide, each length its own tone, a lap where they meet, one strip mended, a vent for the pumps
+    { const h = (a, b) => { let q = Math.imul(a + 11, 374761393) + Math.imul(b + 5, 668265263) | 0; q = Math.imul(q ^ q >>> 13, 1274126177); return ((q ^ q >>> 16) >>> 0) / 4294967296; };
+      const felt = (u, v) => { const j = Math.floor((v + 40) / 0.72), l = (v + 40) - j * 0.72, i = Math.floor((u + 40 + h(j, 1) * 3) / 2.1), q = h(i, j); return l < 0.075 ? -2 : q < 0.3 ? -1 : q > 0.74 ? 1 : 0; }, X0 = px0 - 0.33, X1 = px1 + 0.33, Y0 = py0 - 0.33, Y1 = yv - 0.02;
+      slab(out, [[X0, Y0], [X1, Y0], [X1, Y1], [X0, Y1]], rzP + 0.17, 'roofM', 0, felt); slab(out, [[1.1, -7.4], [2.9, -7.4], [2.9, -6.68], [1.1, -6.68]], rzP + 0.18, 'galv', -0.4, null);
+      box(out, -2.5, -2.1, -7.2, -6.8, rzP + 0.16, rzP + 0.5, 'galv', 0, null, false); box(out, -2.6, -2.0, -7.3, -6.7, rzP + 0.5, rzP + 0.58, 'galv', 0.3, null, false); }
     decalY(out, yv, 1, px0 - 0.35, px1 + 0.35, rzP - 0.22, rzP + 0.16, 'canvas', 0.1, null, 0.02);
     for (let x = px0 - 0.2; x < px1 + 0.2; x += 0.6) out.push(F([[x + 0.6, yv + 0.01, rzP - 0.22], [x, yv + 0.01, rzP - 0.22], [x + 0.3, yv + 0.01, rzP - 0.40]], 'canvas', -0.1, 0.02));
     // ---- the bar: a counter to the front (0.95) with a work shelf behind it (0.80), the taps, a back bar against the north rail ----

@@ -8,6 +8,16 @@ doors and marine windows, and the resort kit's walls, hip and gable roofs, lante
 resort's bake (`cmb-resort-kit/bake.cjs`). It uses the marina's crop, edge step, despeckle, night picture and meta writer,
 and the resort's flat sky share and dash clean-up, all read through `require`, not copied.
 
+## The second pass
+
+Every building here now wears the shared finish ([`cmb-finish/`](../cmb-finish/README.md)): roofs of single shingles and sheets, walls
+that have aged, windows with something behind them, rooms that light differently at night. Where the text below says a roof is one flat
+tone in courses, or a wall is freshly painted, this section is the newer word. No footprint, door, ground point or facing moved.
+
+- **The clubhouse**: cream and white under slate, three dormers, a cupola; a veranda roof over part of the east deck, with rockers
+  that look at the last green. The deck, its rail and its steps are where they were.
+- **The cart shed**: a mended green metal roof, a dormer, rakes hung on its end.
+
 ## What is here
 
 | Path | What |
@@ -45,7 +55,7 @@ stands on are its `decks`.
 | Sprite | Rows | Size (m) | Picture (px) | Pivot (px) | Facing | Sort line | Blocks walking | Decks |
 |---|---|---|---|---|---|---|---|---|
 | `CmbCourse_Clubhouse` | 1 (+2 drawn on it) | 34 x 18 x 8.33 (house 26 x 16, deck 7 x 12) | 1108 x 478 | 561, 250 | 4 | -10.51 | the walls, the porch posts, the deck rail (open at its steps) | porch, shop landing, deck +0.5, their steps |
-| `CmbCourse_CartShed` | 1 | 12 x 6 x 3.95 | 216 x 353 | 108, 229 | 6 | -3.1 | the back, the two ends, the front posts | floor +0.1 |
+| `CmbCourse_CartShed` | 1 | 12 x 6 x 3.95 | 216 x 355 | 108, 231 | 6 | -3.1 | the back, the two ends, the front posts | floor +0.1 |
 | `CmbCourse_GolfCart_d0` / `_d2` / `_d4` / `_d6` | 0 / 1 / 3 / 2 | 1.2 x 2.4 x 1.8 | 40 x 81 / 78 x 70 / 40 x 85 / 78 x 70 | 20, 61 / 40, 57 / 20, 65 / 38, 57 | 0 / 2 / 4 / 6 | -1.2 | the cart | - |
 | `CmbCourse_BagRack` | 1 | 2.4 x 0.6 x 1.1 | 78 x 36 | 39, 30 | 4 | -0.3 | the rack | - |
 | `CmbCourse_DriveLamp` | 2 | 0.28 x 0.28 x 3.2 | 10 x 83 | 5, 79 | 4 | -0.13 | the post | - |

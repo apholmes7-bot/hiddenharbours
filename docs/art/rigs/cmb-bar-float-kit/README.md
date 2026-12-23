@@ -7,6 +7,10 @@ on the water) and P5 (cozy).
 Nothing here was run in the game. There is no Unity in the box this was made in. The EditMode test has not been compiled or run.
 The pictures were baked and checked with Node only (`checks/check-kit.cjs`, 25 of 25).
 
+## The second pass
+
+- **The bar's roof** is felt laid in strips, one of them mended, with a vent; it was one flat grey sheet from every side. Nothing else changed.
+
 ## What it draws
 
 The plan's three rows in the marina's record, unplaced:

@@ -18,23 +18,31 @@
    },
    {
     "path": "nmc-shore-kit/lib/shoreLaneLib.js",
-    "sha256Lf": "18a9423dec9b2858c7c2fce5193d5a89b76d3538539fe5ddbc5fd77c5d45c7a5"
+    "sha256Lf": "439e3c535a6e169c0af496e28b982c3cd66c636b259c537ac6510a273715cba1"
+   },
+   {
+    "path": "cmb-finish/cmbFinish.js",
+    "sha256Lf": "0d6d16362e36bb75bb4c6cf15ea8ae200b75c34df124d045f6521a08995bde94"
+   },
+   {
+    "path": "cmb-finish/cmbDetails.js",
+    "sha256Lf": "bb13b7cc2598b01861db00fdac89d201389fde8e3d61dadbedc50db713d7aaf2"
    },
    {
     "path": "cmb-marina-kit/cmbMarinaPieces.js",
-    "sha256Lf": "3d1578ae56b257e6ef881cff5861c83ae496e66bdd10112186dc1337ee6e5886"
+    "sha256Lf": "a026cc801c51bd2f67c7f27e49b21e687e1fea80f0210e22ea79158933a38fef"
    },
    {
     "path": "cmb-resort-kit/cmbResortPieces.js",
-    "sha256Lf": "60b1f7a443655dc5c61e7f0de9f87bccdbd31bec19a359113ec377cdb4f84c1d"
+    "sha256Lf": "ff06fb946a4eb827af69907c9a3e4ea48ee615351e7e10040c530932a14a2f9c"
    },
    {
     "path": "cmb-course-kit/cmbCoursePieces.js",
-    "sha256Lf": "0412d4c6c3303bcddf18b2f248abb699cd4240ffe24919c8905984ed5c153c0a"
+    "sha256Lf": "c5970b62fc68e56417ff61e3eaf5bd1cfcb943ba6fdc381b77c41905995fcf7b"
    },
    {
     "path": "cmb-shore-kit/cmbShorePieces.js",
-    "sha256Lf": "3764df5e0a23a356b07f7b0d3affe9314b6c0f0d3e4f94a690d1681459e92c51"
+    "sha256Lf": "fb8e2fa914475cdd83fab7bf48b368e08fbf1bfbe05edd8836c6b53a7da48be9"
    }
   ],
   "revisions": {
@@ -66,14 +74,14 @@
   {
    "id": "keyscene.cmb_north_beach",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_north_beach.asset",
-   "sha256Lf": "2cba2b8eaceab0311c1cee6f23e2f93fdd9ae354a88409796e46b47e6b4f2f45",
+   "sha256Lf": "a2b2c27ed737362bb30161a03b889495fc04eec5a9bafe6c9b2abb980ce99e1a",
    "placed": false,
    "rows": 29
   },
   {
    "id": "keyscene.cmb_marina",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_marina.asset",
-   "sha256Lf": "4c9c9399f83af43590bb4a42205826987cc963bfad7253a0efd2dc004894ada6",
+   "sha256Lf": "0613047cdb81f94064ec59815f4200caa50cad3f2625c37c453535d1a86efe90",
    "placed": false,
    "rows": 112
   }
@@ -222,15 +230,15 @@
    "dir": 4,
    "file": "CmbShore_Canteen.png",
    "w": 214,
-   "h": 195,
+   "h": 222,
    "pivotPx": [
     107,
-    133
+    160
    ],
    "glow": "CmbShore_Canteen_glow.png",
    "sidecar": "gameplay/CmbShore_Canteen.gameplay.json",
    "rows": 1,
-   "opaque": 37750
+   "opaque": 38099
   },
   {
    "name": "CmbShore_ChangeHut_1",
@@ -891,7 +899,7 @@
   "CmbShore_BeachStairs.png": {
    "w": 295,
    "h": 125,
-   "sha256": "2830815e80896a8838d1e5ab4e24475408775dabf36e8a994739215aaff4dc3b"
+   "sha256": "8399c88f07910f1c3b06411291be8bf597271aba5024231cdb66920b7573591f"
   },
   "CmbShore_BeachTowel_A.png": {
    "w": 28,
@@ -915,33 +923,33 @@
   },
   "CmbShore_Canteen.png": {
    "w": 214,
-   "h": 195,
-   "sha256": "a8769f70d131fdb86e26dc369ae734f9918c4f4006285767a87b33a21de72f34"
+   "h": 222,
+   "sha256": "cc91b0fd5532a90faf6e8c88685e80fadd28cb64a17190003fa7acdd1931e21d"
   },
   "CmbShore_Canteen_glow.png": {
    "w": 214,
-   "h": 195,
-   "sha256": "50961f26b559a7f7b5a5147cfaa54ca4849f020494b34f56353cfe507314102a"
+   "h": 222,
+   "sha256": "3855cd73d311cfcf99700b5b632dd8d2399ef2acf0224d74a0b4b43f172ccc12"
   },
   "CmbShore_ChangeHut_1.png": {
    "w": 146,
    "h": 134,
-   "sha256": "b451d07e614c9eaf0d9e972d14a94258cd47306d309ead09995d02753a3418d4"
+   "sha256": "9b670d68d1287cf38b3bfc21e4a0df639113bffbc0a8e962fcf54f2a7c2aa3a5"
   },
   "CmbShore_ChangeHut_1_glow.png": {
    "w": 146,
    "h": 134,
-   "sha256": "c01da16f5ee3b7e15a9c66eed94619599b5b58a10421accca6c9ace6e781c601"
+   "sha256": "8d5f2fe394f43dbf864b70a8caf3abb06d32213a9515d0ef52890179b837217c"
   },
   "CmbShore_ChangeHut_2.png": {
    "w": 146,
    "h": 152,
-   "sha256": "866a7d14aaa6adcfc2408bfda8f6ac2d63b69080a10fd0e2662f6b9e3c89eeb5"
+   "sha256": "71c3b205ee635e137afa235fb81fffae5fa88971b3a1b43e8badf4f7160dbf26"
   },
   "CmbShore_ChangeHut_2_glow.png": {
    "w": 146,
    "h": 152,
-   "sha256": "86d5af298c86c288b3f58cb7d7b9ffc588905db572914d59264e0790286b5268"
+   "sha256": "e389a45353a69b56500155c97d8c10d1e809039afd25a54eb21db5d3d6dc3645"
   },
   "CmbShore_DuneFence.png": {
    "w": 6,
@@ -966,7 +974,7 @@
   "CmbShore_LifeguardChair.png": {
    "w": 48,
    "h": 96,
-   "sha256": "29aa70dd62f281ea9f4da0c3ffc911644c2d8aaf76b54380c1718c20759b8c28"
+   "sha256": "531f6667d47367aaf3084b081a7114844dbddfcd5cde1e2226218066a08f2beb"
   },
   "CmbShore_SwimBuoy.png": {
    "w": 18,
@@ -988,9 +996,9 @@
   "CmbShore_BeachTowel_B.gameplay.json": "3a3879ea3deb01353ab9fcc499dc3f63bb2e3fbd91dde407a5946c9166120221",
   "CmbShore_BeachUmbrella_A.gameplay.json": "41305c0d2676fe5f23c3c37e7590837493b15ef6a7cf262d0f608a9457834b14",
   "CmbShore_BeachUmbrella_B.gameplay.json": "6401d85481a90f888524ace0f914421c52a7b63ae6ed7cbed92a1b5e58adc621",
-  "CmbShore_Canteen.gameplay.json": "d10fb505bcf592b82f2440da14b9325edd81c4c9e99cca50cb668bd7f981c508",
-  "CmbShore_ChangeHut_1.gameplay.json": "2dcf4baa47bef3dc2fe59d63bb14a7cd1d700e424a250bd4a8599d038819a66f",
-  "CmbShore_ChangeHut_2.gameplay.json": "63f8f377f3148b49ec5028dc174a3b1297fa53c397963d0c8993facc390dbbdd",
+  "CmbShore_Canteen.gameplay.json": "8816a1791c0b29135767f29eefa8d82f3ed0c583c74493ca6d9640f9b43668f7",
+  "CmbShore_ChangeHut_1.gameplay.json": "d2bce6559171bc367196fcbeaaea8eb9a0e5e195c3d9a84dcf8e1a6d61e8ac3f",
+  "CmbShore_ChangeHut_2.gameplay.json": "c3ebaa3ffcd5aed6048afc50fbbd991b184b28d7003f08014a6523eab2d22d37",
   "CmbShore_DuneFence.gameplay.json": "53c47ef005a7d0478594b73ae81a3c1636bd6c934e44c2d1f621177be0fc3d6a",
   "CmbShore_Ledge_0.gameplay.json": "7dddf9164c596c35bcbfe71ff3e498533113bba72aaa6e8815cf63a21eb8ae09",
   "CmbShore_Ledge_1.gameplay.json": "90a814768e1670239043444a1336ee49ea716c4e1deefe039508d1c87a9a9b7b",

@@ -7,7 +7,7 @@
    of its day picture, one texel size (32 px a metre, point filtered, uncompressed), boards in plain working words or blank and waiting
    for a name. The water side is not redrawn here (about two minutes): bakeWater.cjs into a scratch folder and a diff does that.
    One PASS or FAIL line per check, then one RESULT line. */
-const fs = require('fs'), path = require('path'), H = require('../../nmc-shore-kit/lib/host.cjs'), KS = require('../../nmc-shore-kit/lib/keyScene.cjs');
+const fs = require('fs'), path = require('path'), H = require('../../nmc-shore-kit/lib/host.cjs'), KS = require('../../cmb-finish/records.cjs');
 const BK = require('../bake.cjs'), WB = require('../bakeWater.cjs'), CS = require('../contact-sheet.cjs');
 const KIT = path.resolve(__dirname, '..'), RIGS = path.resolve(KIT, '..'), ROOT = path.resolve(RIGS, '../../..');
 const ART = path.join(ROOT, BK.ART), WART = path.join(ROOT, WB.ART), DATA = path.join(ROOT, 'Assets/_Project/Data/KeyScenes');

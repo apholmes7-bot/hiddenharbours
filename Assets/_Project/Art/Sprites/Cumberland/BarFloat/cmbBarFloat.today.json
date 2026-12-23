@@ -52,11 +52,11 @@
   },
   {
    "file": "cmb-bar-float-kit/cmbBarFloat.js",
-   "sha256Lf": "1c40902ae632cb5183332ad2851a89e23a6a6bc3dd149fa32bf91010f5a6eac4"
+   "sha256Lf": "5cb6f3f6105258142f0c17ab553b9dbb424fbe4ec83ba9586fb5f6fca364c588"
   },
   {
    "file": "cmb-bar-float-kit/bake.cjs",
-   "sha256Lf": "49cdfc8f9e453d7618bb68d676d60645208993120e893161559e555b05f5e4b1"
+   "sha256Lf": "6ee6e08e76d1a6fd9650645f257b8bf6346ed312c646362305a824a746c362a0"
   }
  ],
  "bake": {
@@ -520,7 +520,7 @@
      "file": "CmbWater_barFloat_deck_0.png",
      "width": 3840,
      "height": 1184,
-     "sha256": "4001175253e1ab510035b4291848dfe95e3fa07803edded482898685448421f1"
+     "sha256": "bfc7959bb4d913f8375abe9f7df406d51944fb98603379eb0bec2d49415ca10d"
     }
    ]
   },
@@ -772,7 +772,7 @@
      "file": "CmbWater_barFloat_bar_0.png",
      "width": 2360,
      "height": 282,
-     "sha256": "c79a3a3bbdb4db5123a14ecf91da1276935c3804f3d4bef4a3a1162353b884f9"
+     "sha256": "3f8822190856424004b7a6d5e4de3fc16b20592a92ad51912dc39d3b48060d15"
     }
    ]
   },
@@ -4512,12 +4512,12 @@
  ],
  "files": {
   "CmbWater_barFloat_deck_0.png": {
-   "sha256": "4001175253e1ab510035b4291848dfe95e3fa07803edded482898685448421f1",
-   "bytes": 210773
+   "sha256": "bfc7959bb4d913f8375abe9f7df406d51944fb98603379eb0bec2d49415ca10d",
+   "bytes": 210781
   },
   "CmbWater_barFloat_bar_0.png": {
-   "sha256": "c79a3a3bbdb4db5123a14ecf91da1276935c3804f3d4bef4a3a1162353b884f9",
-   "bytes": 27876
+   "sha256": "3f8822190856424004b7a6d5e4de3fc16b20592a92ad51912dc39d3b48060d15",
+   "bytes": 36896
   },
   "CmbWater_barFloat_stage_0.png": {
    "sha256": "b5cd8b00576f703713e7dba8faac43c31cadbaeb0a2552d6df9a835ae3d9d55f",

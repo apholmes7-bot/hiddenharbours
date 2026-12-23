@@ -23,7 +23,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
 const MK = path.resolve(__dirname, '..', 'cmb-marina-kit');
 const BW = require(path.join(MK, 'bakeWater.cjs')), META = require(path.join(MK, 'lib/meta.cjs')), DS = require(path.join(MK, 'lib/despeckle.cjs')), LK = require(path.join(MK, 'lib/lampKinds.cjs'));
-const host = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs');
+const host = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../cmb-finish/records.cjs');
 const KIT = __dirname, RIGS = path.resolve(KIT, '..'), ROOT = path.resolve(RIGS, '../../..');
 const ART = 'Assets/_Project/Art/Sprites/Cumberland/BarFloat', RECORD = 'Assets/_Project/Data/KeyScenes/KeyScene_cmb_marina.asset', SCRIPT = 'cmb-bar-float-kit/cmbBarFloat.js';
 const BAKE_SKY = { time: 14, cloud: 0.1, wind: 0.3 }, PPU = 32, FACINGS = 8, TIDE_RANGE = 4.4, BED = -6.0, ERA = 'contemporary', LAMP_KIND = 'LED';

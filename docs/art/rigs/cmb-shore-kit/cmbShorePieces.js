@@ -257,6 +257,18 @@
     C.dims = { w: L, d, h: H, floor: 0 }; C.beds = nb; };
   K.cmbBankFace = { label: 'A run of the point’s red bank', foot: [-10, 10, -0.4, 1] };
 
+  /* ================================================================================================================================
+     THE SECOND PASS (cmb-finish/): the beach's huts take the wind: paint thin, roofs mended; the canteen the one bright thing on the shore. ============== */
+  const FN = root.CmbFinish, D = root.CmbDetails;
+  FN.dress('cmbCanteen', (C) => { const shut = C.s.o.state === 'shut'; return { before: (C, from) => { for (let i = from; i < C.out.length; i++) if (C.out[i].tag === 'wall' && C.out[i].mat === 'clapW') C.out[i].mat = 'butter';
+        if (shut) { for (let i = C.out.length - 1; i >= from; i--) if (/^(shutter|counter)/.test(C.out[i].tag) || C.out[i].tag === 'win.glass' && C.out[i].v.every(q => Math.abs(q[0]) < 1.4 && q[1] > 1.8)) C.out.splice(i, 1); } },
+      finish: { seed: 601, age: 'tired', wear: 0.5, roof: 'asphalt', roofMat: 'rfAsphG', patch: 2, patchMat: 'rfAsphK', winMode: (q) => ({ what: 'shop', room: 'B' }) },
+      extras: (C) => { D.vent(C, -1.7, -0.7, 4.15); D.stove(C, -0.3, 1.0, 4.1, 5.4); if (shut) { for (const s of [-1, 1]) { const a = s < 0 ? -1.2 : 0.02, b = a + 1.18; box(C, a, b, -2.05, -1.98, 1.08, 2.12, 'blue', { tag: 'shutter', s: { mat: 'blue', tex: TEX.plankV } }); stick(C, [a + 0.08, -2.07, 1.2], [b - 0.08, -2.07, 2.0], 0.09, 'trimW', { tag: 'shutter.brace' }); } box(C, -0.1, 0.1, -2.12, -2.05, 1.5, 1.66, 'iron', { tag: 'shutter.bar' }); D.lbox(C, D.frame('S', 0, -2), -1.24, 1.24, 0, 0.1, 1.0, 1.08, 'wood', { tag: 'counter' }); }
+        else { // open: the striped blind out over the counter's ends, the board of prices, a crate of empties
+          for (let i = 0; i < 6; i++) for (const s of [-1, 1]) { const a = s * (1.28 + i * 0.2), b = s * (1.28 + (i + 1) * 0.2); if (Math.abs(b) > 2.75) continue; F(C, [[Math.min(a, b), -2.95, 2.0], [Math.max(a, b), -2.95, 2.0], [Math.max(a, b), -2.02, 2.35], [Math.min(a, b), -2.02, 2.35]], i % 2 ? 'trimW' : 'red', { tag: 'awning' }); } for (const s of [-1, 1]) stick(C, [s * 2.35, -2.92, 1.98], [s * 2.35, -2.02, 1.62], 0.065, 'iron', { tag: 'awning.arm' });
+          const M = D.frame('S', -2.35, -2); D.lbox(C, M, -0.32, 0.32, 0.02, 0.08, 0.75, 1.45, 'trimK', { tag: 'menu' }); for (let i = 0; i < 4; i++) D.lbox(C, M, -0.22, 0.02 + 0.06 * (i % 3), 0.08, 0.09, 0.87 + i * 0.13, 0.94 + i * 0.13, 'cuW', { tag: 'menu' }); for (const e of [-0.75, -0.45]) box(C, e, e + 0.16, -2.3, -2.14, 1.1, 1.36, e < -0.6 ? 'red' : 'yel', { tag: 'counter.bottle' }); } D.barrel(C, 2.62, -2.42, 0.03, 'signG', 'dark'); } }; });
+  FN.dress('cmbChangeHut', (C) => { const v = C.s.o.v || 1; return { before: (C, from) => { for (let i = from; i < C.out.length; i++) if (C.out[i].tag === 'wall' && C.out[i].mat === 'clapW') C.out[i].mat = v === 1 ? 'wChalk' : 'aqua'; }, finish: { seed: 601 + v, age: 'old', wear: 0.7, sag: 0.05, roof: v === 1 ? 'cedar' : 'tar', patch: 2, moss: 0.2, winMode: (q, k) => ({ what: 'bare', room: ['A', '-', 'C'][k % 3] }) }, extras: (C) => { D.vent(C, v === 1 ? 0.9 : -0.8, -0.5, 3.15); if (v === 1) D.buoys(C, 'S', -1.9, -1.5, 1.95, [['red', 'trimW']]); } }; });
+
   root.CmbShorePieces = { revision: '1.0 (2026-12-05: Group D)', kinds: ['cmbCanteen', 'cmbChangeHut', 'cmbBeachStairs', 'cmbLifeguardChair', 'cmbBeachUmbrella', 'cmbBeachTowel', 'cmbDuneFence', 'cmbSwimBuoy', 'cmbLedge', 'cmbBankFace'],
     lib: { hutDoor, slab, outline, hull, hr }, UMB, TOWEL, LEDGES };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

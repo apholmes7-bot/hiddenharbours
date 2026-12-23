@@ -7,7 +7,7 @@
    and flags' words to their records; and holds the look rules a file can show: no retired keyline colour on a silhouette edge, no
    half-transparent pixel, no scattered single pixel, one texel size (32 px a metre, point filtered, uncompressed), boards in plain
    working words or blank and waiting for a name. One PASS or FAIL line per check, then one RESULT line. */
-const fs = require('fs'), path = require('path'), H = require('../../nmc-shore-kit/lib/host.cjs'), KS = require('../../nmc-shore-kit/lib/keyScene.cjs');
+const fs = require('fs'), path = require('path'), H = require('../../nmc-shore-kit/lib/host.cjs'), KS = require('../../cmb-finish/records.cjs');
 const BK = require('../bake.cjs'), MB = require('../../cmb-marina-kit/bake.cjs'), RB = require('../../cmb-resort-kit/bake.cjs'), CS = require('../../cmb-marina-kit/contact-sheet.cjs'), DSP = require('../../cmb-marina-kit/lib/despeckle.cjs');
 const KIT = path.resolve(__dirname, '..'), RIGS = path.resolve(KIT, '..'), ROOT = path.resolve(RIGS, '../../..'), ART = path.join(ROOT, BK.ART);
 let n = 0, bad = 0; const row = (ok, id, msg) => { n++; if (!ok) bad++; console.log((ok ? 'PASS' : 'FAIL') + '  ' + id + (msg ? '  ' + msg : '')); };

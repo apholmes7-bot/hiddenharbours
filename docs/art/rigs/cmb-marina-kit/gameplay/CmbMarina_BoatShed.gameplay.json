@@ -16,14 +16,14 @@
  "sprite": {
   "file": "CmbMarina_BoatShed.png",
   "w": 798,
-  "h": 547,
+  "h": 551,
   "pivotPx": [
    399,
-   398
+   401
   ],
   "pivotUnity": [
    0.5,
-   0.272395
+   0.272232
   ],
   "ppu": 32,
   "dir": 4,
@@ -46,7 +46,7 @@
   ],
   "z": [
    -0.04,
-   10.124
+   11.574
   ]
  },
  "foot": [
@@ -106,7 +106,7 @@
    ],
    "px": [
     399,
-    541.984
+    544.984
    ]
   },
   {
@@ -123,7 +123,7 @@
    ],
    "px": [
     114.2,
-    541.984
+    544.984
    ]
   }
  ],
@@ -162,19 +162,19 @@
    "cornersPx": [
     [
      347.8,
-     391.647
+     394.647
     ],
     [
      450.2,
-     391.647
+     394.647
     ],
     [
      450.2,
-     379.88
+     382.88
     ],
     [
      347.8,
-     379.88
+     382.88
     ]
    ]
   }
@@ -182,8 +182,8 @@
  "era": "contemporary",
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "glow",
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
@@ -195,7 +195,7 @@
     ],
     "px": [
      88.6,
-     503.541
+     506.541
     ],
     "lampKind": "LED",
     "colour": "#f2f5ff",
@@ -212,7 +212,7 @@
     ],
     "px": [
      709.4,
-     503.541
+     506.541
     ],
     "lampKind": "LED",
     "colour": "#f2f5ff",
@@ -229,7 +229,7 @@
     ],
     "px": [
      370.328,
-     376.815
+     379.815
     ],
     "lampKind": "LED",
     "colour": "#f2f5ff",
@@ -246,7 +246,7 @@
     ],
     "px": [
      427.672,
-     376.815
+     379.815
     ],
     "lampKind": "LED",
     "colour": "#f2f5ff",
@@ -267,10 +267,10 @@
    "facing": "S",
    "px": [
     399,
-    541.984
+    544.984
    ]
   },
-  "glowingWindows": 8,
+  "glowingWindows": 6,
   "interior": "a boat shed and workshop, its big doors to the apron",
   "kitchen": null,
   "bathroom": null,

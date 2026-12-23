@@ -19,11 +19,11 @@
    A .meta is written once (fresh GUID) and on a re-bake only its rect and pivot change. The default outDir is
    Assets/_Project/Art/Sprites/Cumberland/Marina; with another outDir no meta, sidecar or pin is written. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
-const H = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs'), META = require('./lib/meta.cjs'), LK = require('./lib/lampKinds.cjs'), WATER = require('./bakeWater.cjs'), DS = require('./lib/despeckle.cjs');
+const H = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../cmb-finish/records.cjs'), META = require('./lib/meta.cjs'), LK = require('./lib/lampKinds.cjs'), WATER = require('./bakeWater.cjs'), DS = require('./lib/despeckle.cjs');
 const KIT = __dirname, RIGS = path.resolve(KIT, '..'), ROOT = path.resolve(RIGS, '../../..');
 const ART = 'Assets/_Project/Art/Sprites/Cumberland/Marina', DATA = 'Assets/_Project/Data/KeyScenes';
 const SCENES = ['keyscene.cmb_marina', 'keyscene.cmb_marina_ashore'], recordPath = (id) => DATA + '/KeyScene_' + id.replace('keyscene.', '') + '.asset';
-const SCRIPTS = ['nmc-set-pieces-kit/lib/weatherSky.js', 'nmc-set-pieces-kit/lib/coastalPass.js', 'plaza-stores/nmcStores.js', 'nmc-shore-kit/lib/shoreLaneLib.js', 'cmb-marina-kit/cmbMarinaPieces.js'];
+const SCRIPTS = ['nmc-set-pieces-kit/lib/weatherSky.js', 'nmc-set-pieces-kit/lib/coastalPass.js', 'plaza-stores/nmcStores.js', 'nmc-shore-kit/lib/shoreLaneLib.js', 'cmb-finish/cmbFinish.js', 'cmb-finish/cmbDetails.js', 'cmb-marina-kit/cmbMarinaPieces.js'];
 const BAKE_SKY = { time: 14, cloud: 0.1, wind: 0.3 }, PPU = 32, SE = Math.sin(40 * Math.PI / 180), CE = Math.cos(40 * Math.PI / 180);
 const EDGE_STEP = 0.86, OLD_KEYLINES = [[0x1a, 0x1c, 0x22], [0x10, 0x1d, 0x21]];
 const r3 = (v) => +(+v).toFixed(3), sha = (b) => crypto.createHash('sha256').update(b).digest('hex'), lf = (f) => Buffer.from(fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n'), 'utf8');
@@ -80,7 +80,7 @@ function draw(ctx, sp) { const NS = ctx.NmcStores, CPL = ctx.CoastalPass.light, 
   // their goosenecks are not painted into the night picture: the game lights each lamp, from the lights the sidecar lists
   const N = fr.W * fr.H, lit = new Uint8Array(N);
   for (let i = 0; i < N; i++) if (fr.gb.a[i] && /^win/.test(m.EM[fr.gb.em[i]] || '')) lit[i] = 1;
-  paneSteps(fr, m, day, night);
+  paneSteps(fr, m, day, night, ctx.CmbFinish.night(fr, m, night));   // a finished window is lit by its room (cmb-finish); any other in three steps
   const C = assembleInfo(ctx, sp);
   return { w: fr.W, h: fr.H, px: fr.C.ox, py: fr.C.oy, a: fr.gb.a, day, night, lit, EM: m.EM, lamps: m.lamps || [], model: m, st: m.st || [], dims: m.dims || null, door: m.door || null, boards: C.boards || [] }; }
 /* the signs keep the plain light: where a shadow edge splits a letter, the flat cleanup takes the letter's one-pixel strokes for specks and
@@ -91,9 +91,9 @@ function keepSigns(fr, m, day, plain) { const N = fr.W * fr.H, keep = m.TAGS.map
   for (let i = 0; i < N; i++) if (fr.gb.a[i] && keep[m.faces[fr.gb.fid[i]].ti]) for (let c = 0; c < 4; c++) day[i * 4 + c] = plain[i * 4 + c]; }
 /* lit panes in three flat steps: the rig lights a pane as one flat warm tone; here its lower third steps one tone down (the room's floor
    falls away from the lamp) and its glint (the day picture's highlight) one tone up, so each pane reads as warm glass, not a flat card */
-function paneSteps(fr, m, day, night) { const W = fr.W, N = W * fr.H, span = new Map();
+function paneSteps(fr, m, day, night, done) { const W = fr.W, N = W * fr.H, span = new Map();
   for (let i = 0; i < N; i++) { if (!fr.gb.a[i]) continue; const nm = m.EM[fr.gb.em[i]] || ''; if (!/^win/.test(nm)) continue; const y = (i / W) | 0, s = span.get(nm) || [1e9, -1e9]; s[0] = Math.min(s[0], y); s[1] = Math.max(s[1], y); span.set(nm, s); }
-  for (let i = 0; i < N; i++) { if (!fr.gb.a[i]) continue; const nm = m.EM[fr.gb.em[i]] || ''; if (!/^win/.test(nm)) continue; const y = (i / W) | 0, s = span.get(nm), a = i * 4;
+  for (let i = 0; i < N; i++) { if (!fr.gb.a[i]) continue; const nm = m.EM[fr.gb.em[i]] || ''; if (!/^win/.test(nm)) continue; if (done && done[i]) continue; const y = (i / W) | 0, s = span.get(nm), a = i * 4;
     const k = m.MA[fr.gb.mi[i]].key === 'glassHi' ? 1.12 : (y > s[0] + (s[1] - s[0]) * 0.66 ? 0.84 : 1);   // the glint, then the lower third (a frosted pane is light by day: go by material, not by tone)
     if (k !== 1) for (let c = 0; c < 3; c++) night[a + c] = Math.min(255, Math.round(night[a + c] * k)); } }
 /* the builder's own published extras (its boards) are not kept on the model: build once more to read them */

@@ -23,10 +23,10 @@
    A .meta is written once (fresh GUID) and on a re-bake only its rects and pivots change. The default outDir is
    Assets/_Project/Art/Sprites/Cumberland/Resort; with another outDir no meta, sidecar or pin is written. */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
-const MB = require('../cmb-marina-kit/bake.cjs'), H = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs'), META = require('../cmb-marina-kit/lib/meta.cjs'), LK = require('../cmb-marina-kit/lib/lampKinds.cjs');
+const MB = require('../cmb-marina-kit/bake.cjs'), H = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../cmb-finish/records.cjs'), META = require('../cmb-marina-kit/lib/meta.cjs'), LK = require('../cmb-marina-kit/lib/lampKinds.cjs');
 const KIT = __dirname, RIGS = path.resolve(KIT, '..'), ROOT = path.resolve(RIGS, '../../..');
 const ART = 'Assets/_Project/Art/Sprites/Cumberland/Resort', SCENE = 'keyscene.cmb_resort', RECORD = 'Assets/_Project/Data/KeyScenes/KeyScene_cmb_resort.asset';
-const SCRIPTS = ['nmc-set-pieces-kit/lib/weatherSky.js', 'nmc-set-pieces-kit/lib/coastalPass.js', 'plaza-stores/nmcStores.js', 'nmc-shore-kit/lib/shoreLaneLib.js', 'cmb-marina-kit/cmbMarinaPieces.js', 'cmb-resort-kit/cmbResortPieces.js'];
+const SCRIPTS = ['nmc-set-pieces-kit/lib/weatherSky.js', 'nmc-set-pieces-kit/lib/coastalPass.js', 'plaza-stores/nmcStores.js', 'nmc-shore-kit/lib/shoreLaneLib.js', 'cmb-finish/cmbFinish.js', 'cmb-finish/cmbDetails.js', 'cmb-marina-kit/cmbMarinaPieces.js', 'cmb-resort-kit/cmbResortPieces.js'];
 const PPU = MB.PPU, SE = Math.sin(40 * Math.PI / 180), SUN_RES = 64, HALF_RUN = 4.02;
 const r3 = (v) => +(+v).toFixed(3), sha = (b) => crypto.createHash('sha256').update(b).digest('hex'), lf = (f) => Buffer.from(fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n'), 'utf8');
 const rectPoly = (e0, e1, n0, n1) => [[r3(e0), r3(n0)], [r3(e1), r3(n0)], [r3(e1), r3(n1)], [r3(e0), r3(n1)]];

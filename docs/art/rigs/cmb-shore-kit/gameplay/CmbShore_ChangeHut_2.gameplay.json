@@ -51,7 +51,7 @@
   ],
   "z": [
    0,
-   3.47
+   3.605
   ]
  },
  "foot": [
@@ -199,7 +199,7 @@
     128.912
    ]
   },
-  "glowingWindows": 2,
+  "glowingWindows": 1,
   "storeys": 1,
   "kitchen": null,
   "bathroom": null,

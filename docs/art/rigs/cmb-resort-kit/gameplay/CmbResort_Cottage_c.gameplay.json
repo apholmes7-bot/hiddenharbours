@@ -16,14 +16,14 @@
  "sprite": {
   "file": "CmbResort_Cottage_c.png",
   "w": 279,
-  "h": 259,
+  "h": 262,
   "pivotPx": [
    139,
-   185
+   188
   ],
   "pivotUnity": [
    0.498208,
-   0.285714
+   0.282443
   ],
   "ppu": 32,
   "dir": 4,
@@ -42,7 +42,7 @@
   ],
   "n": [
    -3.562,
-   3.5
+   3.567
   ],
   "z": [
    0,
@@ -223,7 +223,7 @@
    ],
    "px": [
     91,
-    188.762
+    191.762
    ]
   }
  ],
@@ -236,8 +236,8 @@
  "era": "rustic",
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "glow",
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
@@ -249,7 +249,7 @@
     ],
     "px": [
      134.2,
-     150.808
+     153.808
     ],
     "lampKind": "incandescent",
     "colour": "#ffc774",
@@ -270,7 +270,7 @@
    "facing": "S",
    "px": [
     91,
-    188.762
+    191.762
    ]
   },
   "glowingWindows": 5,

@@ -23,7 +23,7 @@
    Writes (the default outDir is Assets/_Project/Art/Sprites/Cumberland/MarinaWater; with another outDir no meta is written):
      CmbWater_<part>_<page>.png (+ _glow) . cmbMarinaWater.today.json (every part, frame, rect, pivot, sha256 and its rows)  */
 const fs = require('fs'), path = require('path'), vm = require('vm'), crypto = require('crypto');
-const META = require('./lib/meta.cjs'), host = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../nmc-shore-kit/lib/keyScene.cjs');
+const META = require('./lib/meta.cjs'), host = require('../nmc-shore-kit/lib/host.cjs'), KS = require('../cmb-finish/records.cjs');
 const DS = require('./lib/despeckle.cjs'), LK = require('./lib/lampKinds.cjs');
 const KIT = __dirname, RIGS = path.resolve(KIT, '..'), ROOT = path.resolve(RIGS, '../../..');
 const ART = 'Assets/_Project/Art/Sprites/Cumberland/MarinaWater', DATA = 'Assets/_Project/Data/KeyScenes';

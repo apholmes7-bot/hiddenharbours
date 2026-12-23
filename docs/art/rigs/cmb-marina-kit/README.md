@@ -7,6 +7,18 @@ the wharf rig pass 2 and the marina kit, re-baked at Cumberland's sizes, the sam
 came from. The shore side is the Nine Mile Creek shore bake (`nmc-shore-kit/bake.cjs`), with new builders on the
 plaza-stores rasteriser for the pieces no kit draws.
 
+## The second pass
+
+Every building here now wears the shared finish ([`cmb-finish/`](../cmb-finish/README.md)): roofs of single shingles and sheets, walls
+that have aged, windows with something behind them, rooms that light differently at night. Where the text below says a roof is one flat
+tone in courses, or a wall is freshly painted, this section is the newer word. No footprint, door, ground point or facing moved.
+
+- **The office and chandlery**: shelves of goods in its windows, buoys under the eave, a barrel of oars, an aerial, a mended roof.
+- **The boat shed**: its two doors run back, a hull on props in the light of them; skylights, ventilators, rusted sheets.
+- **The washroom block** is plain, as it should be; the fuel locker has a tin roof.
+- **The water side** is as it was: its piles already carried their wet and weed lines. What a dock is used for (hoses, a dock box, a sail, the
+  cleaning table) is the yard kit's (`cmb-yard-kit`).
+
 ## What is here
 
 | Path | What |

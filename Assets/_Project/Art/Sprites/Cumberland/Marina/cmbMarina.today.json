@@ -18,11 +18,19 @@
    },
    {
     "path": "nmc-shore-kit/lib/shoreLaneLib.js",
-    "sha256Lf": "18a9423dec9b2858c7c2fce5193d5a89b76d3538539fe5ddbc5fd77c5d45c7a5"
+    "sha256Lf": "439e3c535a6e169c0af496e28b982c3cd66c636b259c537ac6510a273715cba1"
+   },
+   {
+    "path": "cmb-finish/cmbFinish.js",
+    "sha256Lf": "0d6d16362e36bb75bb4c6cf15ea8ae200b75c34df124d045f6521a08995bde94"
+   },
+   {
+    "path": "cmb-finish/cmbDetails.js",
+    "sha256Lf": "bb13b7cc2598b01861db00fdac89d201389fde8e3d61dadbedc50db713d7aaf2"
    },
    {
     "path": "cmb-marina-kit/cmbMarinaPieces.js",
-    "sha256Lf": "3d1578ae56b257e6ef881cff5861c83ae496e66bdd10112186dc1337ee6e5886"
+    "sha256Lf": "a026cc801c51bd2f67c7f27e49b21e687e1fea80f0210e22ea79158933a38fef"
    }
   ],
   "revisions": {
@@ -50,14 +58,14 @@
   {
    "id": "keyscene.cmb_marina",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_marina.asset",
-   "sha256Lf": "4c9c9399f83af43590bb4a42205826987cc963bfad7253a0efd2dc004894ada6",
+   "sha256Lf": "0613047cdb81f94064ec59815f4200caa50cad3f2625c37c453535d1a86efe90",
    "placed": false,
    "rows": 112
   },
   {
    "id": "keyscene.cmb_marina_ashore",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_cmb_marina_ashore.asset",
-   "sha256Lf": "562427274cc5e9fec719494025ada2d67d45e27903a47178a7515af85031d6f2",
+   "sha256Lf": "4472eeae0806343cba57ef87d2edfd7d443442ee436219a11cd95db9c11d48ba",
    "placed": false,
    "rows": 30
   }
@@ -155,15 +163,15 @@
    "dir": 4,
    "file": "CmbMarina_Office.png",
    "w": 466,
-   "h": 327,
+   "h": 342,
    "pivotPx": [
     233,
-    221
+    236
    ],
    "glow": "CmbMarina_Office_glow.png",
    "sidecar": "gameplay/CmbMarina_Office.gameplay.json",
    "rows": 1,
-   "opaque": 128219
+   "opaque": 128919
   },
   {
    "name": "CmbMarina_Washrooms",
@@ -189,15 +197,15 @@
    "dir": 4,
    "file": "CmbMarina_BoatShed.png",
    "w": 798,
-   "h": 547,
+   "h": 551,
    "pivotPx": [
     399,
-    398
+    401
    ],
    "glow": "CmbMarina_BoatShed_glow.png",
    "sidecar": "gameplay/CmbMarina_BoatShed.gameplay.json",
    "rows": 1,
-   "opaque": 378513
+   "opaque": 378638
   },
   {
    "name": "CmbMarina_Cradle",
@@ -1396,12 +1404,12 @@
   "CmbMarina_FuelLocker.png": {
    "w": 106,
    "h": 78,
-   "sha256": "9f700cb38461ae96a586b576459df3e3484f6e30a18347e01f776128c6d1c71e"
+   "sha256": "c24a0f52a143e2f51c1bd43d6cc3158d2834191cad44ca6d45f15cacca22cd1c"
   },
   "CmbMarina_FuelLocker_glow.png": {
    "w": 106,
    "h": 78,
-   "sha256": "ae2303aaaa73e7a392d775aeccd53aa960dee061c41281e1c4f9c7d466023188"
+   "sha256": "a53b3ec24673095d529591c6fabd2148d7db7348e95757cefe76c750d201b29c"
   },
   "CmbMarina_DockCart.png": {
    "w": 36,
@@ -1415,33 +1423,33 @@
   },
   "CmbMarina_Office.png": {
    "w": 466,
-   "h": 327,
-   "sha256": "49ea0c600123a8c7912f8a32746311905a0829af550f636bb5db8f44730bd85e"
+   "h": 342,
+   "sha256": "1026c9ccc89b7e72b48be181a02f2f7f559346482634b62fcb463cfa456e2ecd"
   },
   "CmbMarina_Office_glow.png": {
    "w": 466,
-   "h": 327,
-   "sha256": "d5b49318bab869e11db4f4625c549bf8ea4faf10df17742e8e9f890f7cf0230a"
+   "h": 342,
+   "sha256": "7734bf5ad08c04244105ec650e61520d74f23675117ff9e1bf53127ccaa50ff1"
   },
   "CmbMarina_Washrooms.png": {
    "w": 214,
    "h": 219,
-   "sha256": "32fa670f415aa4dc0690c0dc33bf537288d8dc4faa1d15e6141aaa0a18910e55"
+   "sha256": "56d7e80357f6ac15a7a75e753b3903991d914c90d6b9b6c2a8dcc34ace045d5e"
   },
   "CmbMarina_Washrooms_glow.png": {
    "w": 214,
    "h": 219,
-   "sha256": "24d202a6290d5c8f07126f2d7c27d8782535985ec84a69f2920fb22af9a0a94e"
+   "sha256": "34fed18f74c53b6ad2a84a9cf570a4f8b885821efa9483801b1a3e0872066059"
   },
   "CmbMarina_BoatShed.png": {
    "w": 798,
-   "h": 547,
-   "sha256": "4dde7c3b42d16a9663c1709004cc6f30e38f5ebdae6eeac3f15b89b67ae1f9cb"
+   "h": 551,
+   "sha256": "c905f8fc7b504089bab843ef715bcd6c5fa80c793abbb7d5e56d4802347c836b"
   },
   "CmbMarina_BoatShed_glow.png": {
    "w": 798,
-   "h": 547,
-   "sha256": "875690ab66dbd408d349dbd6c7d677c5f97bff14c228265c0443e50d90fb9e56"
+   "h": 551,
+   "sha256": "8153ff7687231a20954775de63a7cc5b6743433c555d9a81271819607ccd05a6"
   },
   "CmbMarina_Cradle.png": {
    "w": 78,
@@ -1467,12 +1475,12 @@
  "sidecars": {
   "CmbMarina_FuelPump_gas.gameplay.json": "c23f5d4aa6f502a7946684f3882b34ca4c648d9c67ca161c62578bbd41b69af2",
   "CmbMarina_FuelPump_diesel.gameplay.json": "ff6ea749aa5503d0db382dc2d2a873727ca401771eff8c85bc8891b636430821",
-  "CmbMarina_FuelLocker.gameplay.json": "b12f45a575bddaf4eac9320544c3263e0d416c72c3741978b73f95a2a4966f74",
+  "CmbMarina_FuelLocker.gameplay.json": "c406e10ab31dfd8d644ab30a18fbac8db691d3a8c842ef4524d87e3445539267",
   "CmbMarina_DockCart.gameplay.json": "f65afabb443cd409e867995c6419521afea9154f6553abad51d2e17f835d7ad3",
   "CmbMarina_PostSign.gameplay.json": "6a66b51297333620bf59e3edb881f3c34108d40ae48ad4381a5e83a1b0ef4b80",
-  "CmbMarina_Office.gameplay.json": "f65ccd3e4db3b69e42166484d50b262b9a2ad8e669a900f1504750428b13f51c",
-  "CmbMarina_Washrooms.gameplay.json": "81953f797a6e53c24891fa0b1a41d14b2730be48bc8350becbe6f25adf0b8bc7",
-  "CmbMarina_BoatShed.gameplay.json": "5be364f2b41aecbae34c88d65401b04253f07d45478960c6c54ade3eb7c45024",
+  "CmbMarina_Office.gameplay.json": "92bf39d9973e136886e5cef70a4bbb56323a6c872752bc2b35fcf5358347e676",
+  "CmbMarina_Washrooms.gameplay.json": "7d79020388c9f9879e147a56521bf71bfdbb48f8d3316eeda24e96eac894b0b6",
+  "CmbMarina_BoatShed.gameplay.json": "954a6f284741e6af39fe01de94d2c8f195960bd48c9266c0c3aa8875c73e85ed",
   "CmbMarina_Cradle.gameplay.json": "5c6725796fc2234bffbfedd0d628c71834593de69aac7d9800994a15903ed041",
   "CmbMarina_JackStands.gameplay.json": "b6a308ad5c03de00891dae303fd8ab239484a64894c0ecb69d1ff9d86a4612cd",
   "CmbMarina_TravelLift.gameplay.json": "8eb866138353a278bded1ad29c0cef96c588d98492d4f7d4125b980074b23d61",

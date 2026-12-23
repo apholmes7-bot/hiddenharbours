@@ -121,8 +121,8 @@
  "era": "rustic",
  "light": {
   "emitters": [
-   "win",
-   "glow"
+   "glow",
+   "win"
   ],
   "when": "dusk to dawn (the game’s lamp rule)",
   "lights": [
@@ -158,7 +158,7 @@
     212.331
    ]
   },
-  "glowingWindows": 5,
+  "glowingWindows": 4,
   "storeys": null,
   "kitchen": "a kitchenette",
   "bathroom": "a bathroom with a shower",

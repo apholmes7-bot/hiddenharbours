@@ -7,6 +7,19 @@ Lane's walls, sashes, doors, rails and garden furniture and the marina kit's boa
 the marina's shore bake (`cmb-marina-kit/bake.cjs`): its crop, its edge step, its despeckle, its night picture and its meta
 writer, read through `require`, not copied.
 
+## The second pass
+
+Every building here now wears the shared finish ([`cmb-finish/`](../cmb-finish/README.md)): roofs of single shingles and sheets, walls
+that have aged, windows with something behind them, rooms that light differently at night. Where the text below says a roof is one flat
+tone in courses, or a wall is freshly painted, this section is the newer word. No footprint, door, ground point or facing moved.
+
+- **The inn** is now two buildings that grew into one. West and centre, the old wing: silver shingle under a sagging cedar roof with a widow's
+  walk over the entrance gable, small dormers above the large, a ladder. East of a brick fire wall, the newer wing: cream clapboard,
+  wide shed dormers, a dark roof. Along the porch: rocking chairs in pairs, a basket in every bay, and at the steps urns and a red
+  runner to the door.
+- **The cottages**: one trim in butter and cedar, its turned twin red under tin, one brown shingle with a screened porch, one white with
+  blue-grey trim. Each has its own flowers, chair, and curtains.
+
 ## What is here
 
 | Path | What |
@@ -41,11 +54,11 @@ The walk-blocking outline is each sidecar's `colliders`; the floors the player s
 
 | Sprite | Rows | Size (m) | Picture (px) | Pivot (px) | Sort line | Blocks walking | Decks |
 |---|---|---|---|---|---|---|---|
-| `CmbResort_Lodge` | 1 (+3 drawn on it) | 64 x 22 x 17.6 | 2081 x 732 | 1040, 480 | -11.1 | the walls, the dining room and bar, the verandah rails (open at its steps) | verandah +0.6, its steps |
+| `CmbResort_Lodge` | 1 (+3 drawn on it) | 64 x 22 x 17.6 | 2079 x 748 | 1039, 496 | -11.1 | the walls, the dining room and bar, the verandah rails (open at its steps) | verandah +0.6, its steps |
 | `CmbResort_Cottage_a` | 1 | 7.6 x 4.8 x 6.7 | 264 x 248 | 132, 188 | -1.65 | the cottage | - |
-| `CmbResort_Cottage_b` | 1 | 6.4 x 6.6 x 6.4 | 232 x 301 | 116, 217 | -3.25 | the house and its screened porch | porch +0.4 |
-| `CmbResort_Cottage_c` | 1 | 8 x 6 x 5.2 | 279 x 259 | 139, 185 | -2.85 | the cottage, its wing, the deck's rails | deck +0.35 |
-| `CmbResort_Cottage_aTurned` | 1 | 7.6 x 4.8 x 6.7 | 264 x 248 | 132, 188 | -1.65 | as cottage a, mirrored | - |
+| `CmbResort_Cottage_b` | 1 | 6.4 x 6.6 x 6.4 | 232 x 332 | 116, 248 | -3.25 | the house and its screened porch | porch +0.4 |
+| `CmbResort_Cottage_c` | 1 | 8 x 6 x 5.2 | 279 x 262 | 139, 188 | -2.85 | the cottage, its wing, the deck's rails | deck +0.35 |
+| `CmbResort_Cottage_aTurned` | 1 | 7.6 x 4.8 x 6.7 | 264 x 261 | 132, 201 | -1.65 | as cottage a, mirrored | - |
 | `CmbResort_TerraceTable` | 6 | 2.2 x 2.2 x 0.9 | 68 x 66 | 34, 44 | -1.05 | the table and chairs | - |
 | `CmbResort_Umbrella_open` / `_closed` | 6 (each) | 2.6 x 2.6 x 2.6 | 78 x 76 / 10 x 65 | 39, 75 / 5, 64 | -1.1 | none (it stands in its table) | - |
 | `CmbResort_Lounger` | 4 | 0.7 x 1.9 x 0.8 | 30 x 58 | 15, 38 | -0.98 | the lounger | - |

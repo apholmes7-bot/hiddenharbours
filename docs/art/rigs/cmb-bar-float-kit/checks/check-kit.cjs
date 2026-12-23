@@ -4,7 +4,7 @@
    same bytes come out (about 20 s; --no-rebake skips that). Prints one line a check and a total; exits 1 on a failure. */
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
 const KIT = path.resolve(__dirname, '..'), ROOT = path.resolve(KIT, '../../../..'), ART = path.join(ROOT, 'Assets/_Project/Art/Sprites/Cumberland/BarFloat');
-const H = require('../../nmc-shore-kit/lib/host.cjs'), KS = require('../../nmc-shore-kit/lib/keyScene.cjs'), CS = require('../contact-sheet.cjs');
+const H = require('../../nmc-shore-kit/lib/host.cjs'), KS = require('../../cmb-finish/records.cjs'), CS = require('../contact-sheet.cjs');
 const DSP = require('../../cmb-marina-kit/lib/despeckle.cjs'), LK = require('../../cmb-marina-kit/lib/lampKinds.cjs'), BK = require('../bake.cjs');
 let pass = 0, fail = 0; const ok = (name, cond, why) => { if (cond) { pass++; console.log('PASS ' + name); } else { fail++; console.log('FAIL ' + name + (why ? ': ' + why : '')); } };
 const today = JSON.parse(fs.readFileSync(path.join(ART, 'cmbBarFloat.today.json'), 'utf8'));

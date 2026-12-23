@@ -8,6 +8,17 @@ kit's boards and marine windows, and the resort kit's walls, gable roofs in cour
 the course's bake (`cmb-course-kit/bake.cjs`), itself the resort's. It uses the marina's crop, edge step, despeckle, night
 picture and meta writer, and the resort's flat sky share and dash clean-up, all read through `require`, not copied.
 
+## The second pass
+
+Every building here now wears the shared finish ([`cmb-finish/`](../cmb-finish/README.md)): roofs of single shingles and sheets, walls
+that have aged, windows with something behind them, rooms that light differently at night. Where the text below says a roof is one flat
+tone in courses, or a wall is freshly painted, this section is the newer word. No footprint, door, ground point or facing moved.
+
+- **The canteen**: butter yellow, a striped blind, bottles on the counter, a price board. Shut for the season it is a second picture on the
+  same ground point, `CmbYard_CanteenShut` (`cmb-yard-kit`).
+- **The change huts**: one chalk white under cedar, one sea green under tarred felt, both worn by the wind.
+- **The ledges and bank faces are not redrawn**: the coast session is drawing new ones. Leave them out of the plan.
+
 ## What is here
 
 | Path | What |
@@ -45,7 +56,7 @@ canteen's does). The walk-blocking outline is each sidecar's `colliders`, and th
 
 | Sprite | Rows | Size (m) | Picture (px) | Pivot (px) | Drawn at | Sort line | Blocks walking | Decks |
 |---|---|---|---|---|---|---|---|---|
-| `CmbShore_Canteen` | 1 (+1 drawn on it) | 6 x 4 x 4.95, floor +0.15 | 214 x 195 | 107, 133 | 4 (row 6) | -2.05 | the walls | the paved pad before the hatch +0.03 |
+| `CmbShore_Canteen` | 1 (+1 drawn on it) | 6 x 4 x 4.95, floor +0.15 | 214 x 222 | 107, 160 | 4 (row 6) | -2.05 | the walls | the paved pad before the hatch +0.03 |
 | `CmbShore_ChangeHut_1` | 1 | 4 x 3 x 3.47, floor +0.12 | 146 x 134 | 73, 101 | 4 (row 6) | -1.55 | the walls | - |
 | `CmbShore_ChangeHut_2` | 1 | 4 x 3 x 3.47, floor +0.12 | 146 x 152 | 73, 101 | 4 (row 6) | -1.55 | the walls | the shower's duckboard +0.07 |
 | `CmbShore_BeachStairs` | 1 | 1.62 x 9 x 3.48 (a fall of 2.48) | 295 x 125 | 147, 63 | 6 | -4.5 | the two rails | the boardwalk, two flights (stairs) and the landing, each with its heights |
