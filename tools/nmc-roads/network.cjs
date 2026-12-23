@@ -199,6 +199,20 @@ function routeOf(RK, o, from, extra = {}) {
   if (ends) r.ends = ends;
   if (OFF_VEHICLES[r.id]) { r.vehicles = false; r.vehiclesWhy = OFF_VEHICLES[r.id]; }
   if (extra.clip) r.clip = extra.clip;
+  if (/^lot\.nmc_(water_street_stalls_[ab]|main_street_row_(s0|s1|n0)|east_court)$/.test(r.id)) {
+    r.marks = {};
+    // Perpendicular stalls: the same 2.6 m pitch, 5.1 m depth and 120 mm stripe as Creek Service.
+    const pitch = 2.6, depth = 5.1, stripe = .12;
+    const length = lengthOf(o.pts), count = Math.floor(length / pitch);
+    r.stallLines = [];
+    for (let i = 0; i <= count; i++) {
+      const s = (length - count * pitch) / 2 + i * pitch;
+      const [x, y, dx, dy] = pointAt(o.pts, s);
+      const k = depth / 2;
+      const end = sign => [r3(x + sign * dy * k), r3(y - sign * dx * k)];
+      r.stallLines.push({ colour: 'W', w: stripe, pts: [end(-1), end(1)] });
+    }
+  }
   if (extra.stalls) r.stalls = extra.stalls;
   r.pts = (extra.pts || o.pts).map((p) => [r3(p[0]), r3(p[1])]);
   if (r.id === 'road.nmc_wharf_road') {
