@@ -91,13 +91,13 @@ P.gardens = [{ id: 'garden.nsc_cove', poly: [[-236, 166], [-222, 164], [-220, 17
 const L = (id, what, x, y, w, d, z, o) => Object.assign({ id: 'lot.nsc_' + id, what, at: [x, y], size: [w, d], z, faces: 'S' }, o);
 P.lots = [
   L('seafarers', 'the seafarers\' house: beds, a hot meal, a letter box', -46, 107, 14, 9, 4), L('outfitter', 'boots and oilskins', -31, 107, 8, 9, 4), L('lunch', 'the lunch counter, opened by somebody who came in on a ship', -18.5, 107, 9, 9, 4),
-  L('baker', 'the baker', -6.5, 107, 7.6, 9, 4), L('grocer', 'the grocer', 14, 107, 9.5, 9, 4), L('bank', 'the savings bank on the corner', 29, 107, 10, 9.5, 4),
+  L('baker', 'the baker', -6.5, 107, 7.6, 9, 4), L('grocer', 'the grocer', 14, 107, 11, 9, 4), L('bank', 'the savings bank on the corner', 29, 107, 10, 9.5, 4),
   L('chandler', 'the ship chandler', 51.5, 107, 10, 9.5, 4), L('post', 'the post office', 64, 107, 8.6, 9, 4), L('pilots', 'the pilots\' and customs office', 78, 107, 11, 9, 4), L('house_a', 'a house', 93, 107, 8, 8.5, 4),
   L('street_1w', 'a house on the climb, its foot stepped', 28.5, 130, 8.4, 8.5, 7, { stepped: 1 }), L('street_1e', 'the school over the street', 52, 130, 11, 9, 7, { stepped: 1 }),
-  L('t1_a', 'a house', -45, 157, 8, 8.5, 9), L('t1_b', 'a house', -30, 157, 7.4, 8, 9), L('t1_c', 'net and sail loft', -9, 157, 10, 9, 9), L('t1_d', 'a house', 9, 157, 8.6, 8.5, 9), L('t1_e', 'the barber and a flat', 28.5, 157, 9, 9, 9),
-  L('t1_f', 'the hardware', 52, 157, 9.4, 9, 9), L('t1_g', 'a house', 68, 157, 8, 8.5, 9), L('t1_h', 'a house', 90, 157, 8.6, 8.5, 9),
+  L('t1_a', 'a house', -45, 157, 8, 8.5, 9), L('t1_b', 'a house', -30, 157, 7.4, 8, 9), L('t1_c', 'net and sail loft', -9, 157, 11.4, 9, 9), L('t1_d', 'a house', 9, 157, 8.6, 8.5, 9), L('t1_e', 'the barber and a flat', 28.5, 157, 9, 9, 9),
+  L('t1_f', 'a house', 52, 157, 9.4, 9, 9), L('t1_g', 'a house', 68, 157, 8, 8.5, 9), L('t1_h', 'a house', 90, 157, 8.6, 8.5, 9),
   L('street_2w', 'a house on the climb', 28.5, 180, 8, 8.5, 12, { stepped: 1 }), L('street_2e', 'a house on the climb', 51.5, 180, 8.4, 8.5, 12, { stepped: 1 }),
-  L('t2_a', 'a house', -36, 207, 8, 8.5, 14), L('t2_b', 'a house', -14, 207, 8.6, 8.5, 14), L('t2_c', 'the library room and a flat', 27, 207, 9, 9, 14), L('t2_d', 'a house', 53, 207, 8.4, 8.5, 14), L('t2_e', 'the clinic', 72, 207, 10, 9, 14),
+  L('t2_a', 'a house', -36, 207, 8, 8.5, 14), L('t2_b', 'a house', -14, 207, 8.6, 8.5, 14), L('t2_c', 'a house, the lending library in its front room', 27, 207, 9, 9, 14), L('t2_d', 'a house', 53, 207, 8.4, 8.5, 14), L('t2_e', 'a house, the nurse in its front room', 72, 207, 10, 9, 14),
   L('meeting', 'the meeting house at the street\'s head', 40, 238, 12, 14, 16),
   L('market', 'the market hall', 130, 117, 36, 16, 4.4, { door: [130, 116.4] }), L('ropeworks', 'the rope works', 250, 149, 72, 8, 6, { door: [222, 148.4] }),
   L('shed_1', 'the granite shed', 112, 44, 26, 14, 3.4), L('shed_2', 'the spruce shed', 158, 44, 30, 14, 3.4), L('shed_3', 'the transit shed', 244, 44, 30, 14, 3.4), L('coldstore', 'the cold store', 290, 44, 22, 14, 3.4),

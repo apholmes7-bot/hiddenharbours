@@ -1,0 +1,71 @@
+# New Scotland 1
+
+A whole new region as art and plan: a small ferry and cargo port on another shore, south-east of home across a wide ocean strait. Grey granite, dark spruce, deep cold
+water and a town that climbs. The plan in plain words is [`docs/design/new-scotland.md`](../../../design/new-scotland.md); what the game needs to take it in is
+[`docs/art/new-scotland-1-intake.md`](../../new-scotland-1-intake.md).
+
+**The game was not run.** This was made on a machine without Unity, a graphics card or C#. Every check below reads files and pictures only. No game test is claimed.
+
+## What to look at first
+
+| Picture | What it shows |
+|---|---|
+| [`review/region-tenth-day.png`](review/region-tenth-day.png), [`-dusk`](review/region-tenth-dusk.png) | the whole region at one tenth |
+| [`review/gate/`](review/gate) | the ferry, the landing and Main Street at full size, day and dusk, and each beside home's city |
+| [`review/gate/granite-beside-red.png`](review/gate/granite-beside-red.png) | 24 m of the granite face, 9 m high, beside home's red one and today's basalt |
+| [`review/regions/`](review/regions) | the mini regions at 1x: 120 x 112 m each, cut from one drawing |
+| [`review/scenes/`](review/scenes) | the eight key scenes at 1x, by day and at dusk |
+| [`review/pieces-1.png`](review/pieces-1.png) and on | every new piece by day, at dusk and in winter |
+| [`review/plan-map.png`](review/plan-map.png) | the plan, north up |
+
+The pictures show the game's own view with the game's own light and the pieces' own shadow masks laid over them, at tide +1.1. **The pieces themselves carry no cast shadow and no lamp light.**
+
+## New here
+
+- **The granite face**, `lib/graniteFace.js`: great rounded blocks that lap over one another, no beds, few joints. S, SW and W at wall slope, on the shared colour table's own greys.
+- **Grey ground ramps**, `ground/GraniteSeasons.json`: Ledge, Talus, Rockweed and Shelf in four seasons.
+- **Sixteen houses and shops**, `lib/nscHouses.cjs`, recipes for the creek-house and main-street builders: granite ground floors, dark boards in ochre, bottle green, slate blue and tar black, steep
+  slate, deep dormers with slanted sides. A meeting house and a gear shed beside them.
+- **Works**, `lib/nscWorks.js`: retaining walls of 5, 3, 2 and 1.5 m with corners and rails, wall stairs, market hall, rope works, quay sheds, dry dock, pump house, storm mast, leading lights, stacks of
+  squared granite and spruce logs.
+- **The light**, `lib/nscLight.cjs`: the lighthouse kit's conical tower in bare grey stone with a black lantern.
+
+## Reused, loaded and not edited
+
+Quay, dolphins and bollards (`wharf-rig-kit-v2`), streets (`road-path-kit-v4`), ground (`ground-10`, `terrain/pass9`), boulders in granite and the grass of the cliff lip (`coast-11`), ships (`cargo-fleet-1`), boats, trees (`treeIsoRig7.js`),
+plants (`plants-land-6`), people (`character/rig13`), vehicles (`road-fleet-kit-2`, `trailer-kit-2`, car kits), marks (`nav-buoy-kit`), street furniture and goods.
+
+**Copies**, taken from open branches as the brief asks:
+
+| Files in `lib/` | From |
+|---|---|
+| `cells`, `life`, `harbour`, `harbourHull`, `harbourWharf`, `port`, `front`, `frontages`, `town`, `townExt` (`.cjs`), `cityHarbour.js`, `cityLandmarks.js` | home's city, commit `b8e84ec6657ceaaf9d760390f3db75aa5ff56b3c`. Drawing code only: none of its houses, shops or landmarks is used. Its crane and cold store stand here in another paint |
+| `ferry/` | the car ferry, commit `962ff14cdcc8e05bfbdb4819b83d8566e331ae6b`, unchanged |
+
+Changed in the copies: paths; `town.cjs` reads this shore's recipes; `harbourHull.cjs` can read the cargo fleet's painter; `cells`, `front`, `town` and `life` also make a winter picture.
+
+## Stand-ins
+
+- **The ferry's pieces**: shore bridge, waiting room, ticket booth, departures board, barrier. Plain grey, true sizes. The branch `art/harbour-mouth-1` did not exist when this was drawn, and no open pull request held its folder.
+- The ferry herself is as her own branch left her.
+- `docs/art/rigs/new-scotland-1/lib/scene.cjs` puts the people in summer clothes in every season.
+
+## Checks
+
+```
+node checks/ground.cjs --prove                 frame, depths, the ferry's and a 110 m ship's way in, bridge, walks, lorries, look-out
+node checks/art.cjs <cells> review/regions --prove   grey not red, shapes, lone pixels, edges, memory, night, joins
+```
+
+Each check is broken on purpose by `--prove` and must fail then.
+
+## Make it again
+
+```
+node ground/build.cjs && node ground/granite-seasons.cjs
+node lib/scene.cjs > W/scene.json && node lib/faces.cjs W/faces
+node lib/cellsRun.cjs W/scene.json W/cells 0/1        about four minutes
+node lib/groundQueue.cjs W/g                          start one a processor; about an hour and a half on four
+node lib/regions.cjs W cells && node lib/regions.cjs W joins && node lib/regions.cjs W gate && node lib/regions.cjs W scenes
+node lib/records.cjs W/scene.json W/cells
+```

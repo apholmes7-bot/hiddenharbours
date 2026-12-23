@@ -5,6 +5,14 @@
  "status": "proposed; no game file reads it yet",
  "date": "2026-12-23",
  "brief": "New Scotland, a whole new region: art and plan",
+ "setting": {
+  "word": "New Scotland lies south-east of the home region, across a large ocean strait (the director, 2026-12-23).",
+  "means": [
+   "home lies to the north-west, out of sight: no shore of home is drawn, and none is seen from the hill",
+   "the west edge is open ocean along its whole length, and every ship comes in from there",
+   "the crossing is a voyage of its own and is not in this region"
+  ]
+ },
  "units": {
   "position": "New Scotland's own region metres: centre (0, 0), 960 x 560 m (x -480..480, y -280..280); x east, y north, both ground metres. No edge is shared with any region.",
   "world": "on the map a metre is 32 px both ways; inside a picture depth is squashed to 0.643 and height to 0.766 (ADR 0042). A lot's footprint here is its place on the map: width by depth x 0.643.",
@@ -51,7 +59,7 @@
    -24,
    24
   ],
-  "neighbours": "none yet; the strait, when it is drawn, meets the west edge at -20.0"
+  "neighbours": "none yet; the ocean strait, when it is drawn, meets the west edge at -20.0"
  },
  "coast": {
   "line": [
@@ -2423,26 +2431,26 @@
      107
     ],
     "size": [
-     9.5,
+     11,
      9
     ],
     "z": 4,
     "faces": "S",
     "footprint": [
      [
-      9.25,
+      8.5,
       107
      ],
      [
-      18.75,
+      19.5,
       107
      ],
      [
-      18.75,
+      19.5,
       112.787
      ],
      [
-      9.25,
+      8.5,
       112.787
      ]
     ],
@@ -2785,26 +2793,26 @@
      157
     ],
     "size": [
-     10,
+     11.4,
      9
     ],
     "z": 9,
     "faces": "S",
     "footprint": [
      [
-      -14,
+      -14.7,
       157
      ],
      [
-      -4,
+      -3.3,
       157
      ],
      [
-      -4,
+      -3.3,
       162.787
      ],
      [
-      -14,
+      -14.7,
       162.787
      ]
     ],
@@ -2887,7 +2895,7 @@
    },
    {
     "id": "lot.nsc_t1_f",
-    "what": "the hardware",
+    "what": "a house",
     "at": [
      52,
      157
@@ -3141,7 +3149,7 @@
    },
    {
     "id": "lot.nsc_t2_c",
-    "what": "the library room and a flat",
+    "what": "a house, the lending library in its front room",
     "at": [
      27,
      207
@@ -3213,7 +3221,7 @@
    },
    {
     "id": "lot.nsc_t2_e",
-    "what": "the clinic",
+    "what": "a house, the nurse in its front room",
     "at": [
      72,
      207
@@ -3945,7 +3953,7 @@
    34
   ],
   "at0": 14,
-  "what": "a bench, the storm mast, the way back seen over the roofs"
+  "what": "a bench, the storm mast, and over the roofs the open ocean she came across; home is too far off to be seen"
  },
  "fields": [
   {
