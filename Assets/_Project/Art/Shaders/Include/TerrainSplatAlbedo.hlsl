@@ -19,7 +19,7 @@
 //     _SectorFeather, _SectorBlend, _BarFrom, _BarTo, _BarHalfWidth, _BarSpineHalfWidth, _BarSpineFloor,
 //     _BarEdgeBlend, _DetailOffsetCellMetres, _MacroScale, _MacroStrength, _MacroTint, _WetBandMetres,
 //     _WetStrength and _WetTint;
-//   - the textures _SplatA.._SplatF, the packed _GroundPaint (integer load, no sampler) and the kit array _DetailArr256;
+//   - the textures _SplatA.._SplatF and the kit array _DetailArr256;
 //   - TSA_SAMPLE_SPLAT(tex, smp, uv): one splat read, a float4;
 //   - TSA_SAMPLE_KIT(uv, slice, duvx, duvy): one kit read with explicit gradients, a float4.
 // The terrain reads each texture through its own sampler (the import state). The sea reads through URP's
@@ -34,6 +34,9 @@
 // meaning is documented beside the terrain's.
 //
 // Visual only: drives no sim, saves nothing (rule 5).
+
+// The packed cover belongs to both readers. Integer loads need no sampler.
+TEXTURE2D(_GroundPaint);
 
 #ifndef TSA_TABLES_DEFINED
 #define TSA_TABLES_DEFINED

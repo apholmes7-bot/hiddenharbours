@@ -294,7 +294,9 @@ namespace HiddenHarbours.Tests.Art.EditMode
                 AssertDeclaredAsTheTerrainDoes(name, "float4", terrain, water, block, properties);
             foreach (string name in IncludeSplats)
                 AssertDeclaredAsTheTerrainDoes(name, "TEXTURE2D", terrain, water, block, properties);
-            AssertDeclaredAsTheTerrainDoes("_GroundPaint", "TEXTURE2D", terrain, water, block, properties);
+            CollectionAssert.AreEqual(new[] { "TEXTURE2D" }, Declarations(Code(IncludePath), "_GroundPaint"));
+            CollectionAssert.IsEmpty(Declarations(terrain + "\n" + water, "_GroundPaint"));
+            StringAssert.DoesNotContain("_GroundPaint", properties);
             AssertDeclaredAsTheTerrainDoes("_DetailArr256", "TEXTURE2D_ARRAY", terrain, water, block, properties);
 
             // The floor reads the ground where the terrain does: the terrain's own statements at the floor's
