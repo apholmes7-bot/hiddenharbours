@@ -78,7 +78,11 @@ The plant's reception bench stays on its block, but faces into the room.
 
 ## Settled by the director
 
-1. **The shared lot:** the boat gear wholesaler stays where it is. The fish market gets a lot of its own, still to be chosen; its room (`nmRoom_east_block`) waits for it.
+1. **The shared lot:** the boat gear wholesaler stays where it is. The fish market block goes to **the east end of
+   Water Street, just past the captain's flats: the middle of its front at (-109.7, 226), facing south** (dir 4), 12.6 x 12.4 m, so its box is x -116 to -103.4,
+   y 226 to 238.4 in the record's metres. `structure.nmc_main_street_east_block` moves there from (-148.9, 232.16) with its front and its room (`nmRoom_east_block`).
+   The records show no building, tree or prop on the spot. **Still to check in the scene:** that the ground is level and clear of the riverbank, and the walk from
+   the lane to the door. Move the lot in `NineMileCreekGroundMasks` too. The small fish market on the wharf stays.
 2. **The flats** are reached by the stair at the back, from the back lane.
 3. **The chandlery's back store and the post office's sorting room** are open to walk into.
 4. **The home furniture goes into the game first.**
@@ -119,7 +123,7 @@ The biggest single room with its pieces is the fishing gear wholesaler, 1.1 MB. 
 8. **The sheds,** in any order.
 9. **Closing time, night lamps and midwinter,** for all of them together.
 
-The fish market comes last: it waits for its new lot.
+The fish market comes last, on its new lot at the east end of Water Street.
 
 ## Not checked
 
