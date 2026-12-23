@@ -1289,16 +1289,15 @@
   "picture": "CmbCourse_CartShed.png",
   "facing": 6,
   "floor": 0.1,
-  "foot": [
-   null,
-   null,
-   null,
-   null
+  "foot": [ -6.1, 6.1, -3.1, 3.1 ],
+  "polys": [
+   { "what": "the shed’s back", "pts": [ [ -6.1, 2.9 ], [ 6.1, 2.9 ], [ 6.1, 3.1 ], [ -6.1, 3.1 ] ] },
+   { "what": "the shed’s west end", "pts": [ [ -6.1, -3.1 ], [ -5.9, -3.1 ], [ -5.9, 3.1 ], [ -6.1, 3.1 ] ] },
+   { "what": "the shed’s east end", "pts": [ [ 5.9, -3.1 ], [ 6.1, -3.1 ], [ 6.1, 3.1 ], [ 5.9, 3.1 ] ] }
   ],
-  "polys": [],
   "doors": [],
   "windows": [
-   { "wall": "N", "at": -2.34, "c": 0, "w": 0.78, "z0": 3.02, "z1": 3.37 }
+   { "wall": "S", "at": -2.34, "c": 0, "w": 0.78, "z0": 3.02, "z1": 3.37 }
   ],
   "flues": [
    { "kind": "vent", "e": -2.6, "n": 0.9, "w": 0.54, "d": 0.54, "top": 4.16 },

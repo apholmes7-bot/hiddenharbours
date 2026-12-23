@@ -1,0 +1,117 @@
+{
+ "id": "beach_canteen",
+ "name": "the beach canteen",
+ "record": "structure.cmb_beach_canteen",
+ "use": "public",
+ "who": "one behind the hatch in summer",
+ "theOneBigThing": "the hooded grill and the red cooler behind the hatch",
+ "outside": "CmbShore_Canteen.png",
+ "facing": 4,
+ "axes": "house metres: origin the floor’s centre, +y toward the building’s own front door, +x to your left as you come in",
+ "centreInOutsideMetres": { "e0": 0, "n0": 0 },
+ "onScreen": "+x is left, +y is down",
+ "floorAboveGround": 0.15,
+ "groundPoint": "the pictures’ pivot is the building’s own ground point, lifted by the floor’s height",
+ "notes": [
+  "Fryer and grill are electric and hooded; the hood outside is theirs. The stovepipe outside has nothing under it.",
+  "Shut in winter: the set shut puts the shutter in the hatch and cloths over the rest.",
+  "The record says facing 6; the picture is drawn at 4 and so is this."
+ ],
+ "storeys": {
+  "ground": {
+   "picture": [
+    "sheets/CmbRoom_beach_canteen.png"
+   ],
+   "floorAboveGroundFloor": 0,
+   "rooms": [
+    { "name": "the canteen", "areas": [ { "x0": -2.85, "x1": 2.85, "y0": -1.85, "y1": 1.85 } ], "floor": "linoSun", "wall": "seaBoard" }
+   ],
+   "partitions": [],
+   "doorways": [],
+   "outsideDoors": [
+    { "wall": "north", "onScreen": "north", "at": [ 1.05, -2.05 ], "drawnWidth": 0.9, "clear": 1 }
+   ],
+   "windows": [
+    { "wall": "south", "onScreen": "south", "at": 0, "width": 2.4, "sill": 0.95, "head": 1.95, "drawn": false },
+    { "wall": "west", "onScreen": "west", "at": -0.1, "width": 1, "sill": 1.09, "head": 1.9, "drawn": false }
+   ],
+   "stairs": [],
+   "stairwells": [],
+   "fixed": [],
+   "furniture": [
+    { "kit": "resort-and-harbour-fittings-1", "key": "grillTop", "picture": "rf_grillTop_S", "x": -1.55, "y": -1.42, "faces": "south", "blocks": { "x0": -2.25, "x1": -0.85, "y0": -1.795, "y1": -1.045 }, "sortsAt": 1.045, "flue": "none needed: hooded" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "fryer", "picture": "rf_fryer_S", "x": -0.35, "y": -1.45, "faces": "south", "blocks": { "x0": -0.8, "x1": 0.1, "y0": -1.8, "y1": -1.1 }, "sortsAt": 1.1, "flue": "none needed: hooded" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "drinksCooler", "picture": "rf_drinksCooler_W", "x": -2.48, "y": -0.1, "faces": "west", "blocks": { "x0": -2.805, "x1": -2.155, "y0": -0.6, "y1": 0.4 }, "sortsAt": -0.4, "name": "cooler" },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "hatchCounter",
+     "picture": "rf_hatchCounter_cff3c_S",
+     "options": { "w": 2.6 },
+     "x": 0,
+     "y": 1.5,
+     "faces": "south",
+     "blocks": { "x0": -1.3, "x1": 1.3, "y0": 1.225, "y1": 1.775 },
+     "sortsAt": -1.775
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "sinkRun",
+     "picture": "rf_sinkRun_4eb84_S",
+     "options": { "w": 0.95, "look": "steel", "mat": "rfWhite", "top": "rfSteel", "bare": 1 },
+     "x": 2.33,
+     "y": -1.5,
+     "faces": "south",
+     "blocks": { "x0": 1.855, "x1": 2.805, "y0": -1.81, "y1": -1.19 },
+     "sortsAt": 1.19
+    },
+    {
+     "kit": "shop-fittings-1",
+     "key": "stockRack",
+     "options": { "goods": "stock", "w": 1.4 },
+     "x": 2.6,
+     "y": 0.2,
+     "faces": "east",
+     "blocks": { "x0": 2.375, "x1": 2.825, "y0": -0.5, "y1": 0.9 },
+     "sortsAt": -0.9
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "lampBulb", "picture": "rf_lampBulb_a3eba_S", "options": { "mat": "rfRed" }, "x": 0.35, "y": -1.85, "faces": "south", "sortsAt": "wall", "name": "canteen bulb" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "duckboard", "picture": "rf_duckboard_498fe_S", "options": { "w": 1.9, "d": 0.7 }, "x": -0.9, "y": -0.6, "faces": "south", "sortsAt": "floor" }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "cooler", "at": [ -2.18, -0.1, 1.7 ] },
+     { "of": "canteen bulb", "at": [ 0.35, -1.53, 1.94 ] }
+    ],
+    "cook": [
+     { "on": "rf:grillTop", "at": [ -1.55, -0.57 ] },
+     { "on": "rf:fryer", "at": [ -0.35, -0.65 ] }
+    ],
+    "wash": [
+     { "on": "rf:sinkRun", "at": [ 2.33, -0.78 ] }
+    ],
+    "serve": [
+     { "on": "rf:hatchCounter", "at": [ 0, 0.7 ] }
+    ],
+    "stand": [
+     { "on": "rf:drinksCooler", "at": [ -1.58, -0.1 ] }
+    ]
+   },
+   "lampsLit": { "evening": [ "canteen bulb", "cooler" ], "night": [] },
+   "festive": [
+    { "kit": "home-furniture-1", "key": "garlandWall", "colourway": "fir", "x": 0, "y": -1.85, "z": 0.18, "faces": "south", "frame": 4, "sortsAt": "wall" }
+   ],
+   "sets": {
+    "shut": {
+     "note": "winter, and after the last customer",
+     "takeAway": [
+      "cooler lit"
+     ],
+     "add": [
+      { "kit": "resort-and-harbour-fittings-1", "key": "hatchShutter", "picture": "rf_hatchShutter_S", "x": 0, "y": 1.78, "faces": "south", "sortsAt": -1.84 },
+      { "kit": "shop-fittings-1", "key": "dustCloth", "options": { "w": 1.3, "d": 0.7, "mat": "sfTaupe" }, "x": -1.55, "y": -1.42, "faces": "south", "sortsAt": 1.07 }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "id": "garage_3",
+ "name": "the garage of house 3",
+ "record": "structure.cmb_village_house_3_garage",
+ "use": "work",
+ "who": "the one who builds ships",
+ "theOneBigThing": "a full tool wall over a long bench",
+ "outside": "CmbHouses_Garage_3.png",
+ "facing": 4,
+ "axes": "house metres: origin the floor’s centre, +y toward the building’s own front door, +x to your left as you come in",
+ "centreInOutsideMetres": { "e0": 0, "n0": 0 },
+ "onScreen": "+x is left, +y is down",
+ "floorAboveGround": 0.12,
+ "groundPoint": "the pictures’ pivot is the building’s own ground point, lifted by the floor’s height",
+ "notes": [
+  "One shell with six others; the middle is left clear for the car."
+ ],
+ "storeys": {
+  "ground": {
+   "picture": [
+    "sheets/CmbRoom_garage_3.png"
+   ],
+   "floorAboveGroundFloor": 0,
+   "rooms": [
+    { "name": "the garage", "areas": [ { "x0": -2.3, "x1": 2.3, "y0": -3.3, "y1": 3.3 } ], "floor": "patchedPine", "wall": "pineBoard" }
+   ],
+   "partitions": [],
+   "doorways": [],
+   "outsideDoors": [
+    { "wall": "south", "onScreen": "south", "at": [ 0, 3.5 ], "drawnWidth": 2.6, "clear": 2.6 },
+    { "wall": "west", "onScreen": "west", "at": [ 2.5, -1.5 ], "drawnWidth": 0.95, "clear": 1.15 }
+   ],
+   "windows": [
+    { "wall": "east", "onScreen": "east", "at": 0, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": false },
+    { "wall": "north", "onScreen": "north", "at": 0, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": true },
+    { "wall": "west", "onScreen": "west", "at": 1.1, "width": 0.9, "sill": 0.85, "head": 2.25, "drawn": false }
+   ],
+   "stairs": [],
+   "stairwells": [],
+   "fixed": [],
+   "furniture": [
+    { "kit": "home-furniture-1", "key": "toolBoard", "colourway": "full", "x": 1.2, "y": -3.3, "faces": "south", "frame": 4, "sortsAt": "wall" },
+    { "kit": "home-furniture-1", "key": "toolBoard", "colourway": "full", "x": -1.3, "y": -3.3, "faces": "south", "frame": 4, "sortsAt": "wall" },
+    { "kit": "home-furniture-1", "key": "workBench", "colourway": "boat", "x": 1.35, "y": -2.95, "faces": "south", "frame": 4, "blocks": { "x0": 0.55, "x1": 2.15, "y0": -3.27, "y1": -2.63 }, "sortsAt": 2.63 },
+    { "kit": "home-furniture-1", "key": "workBench", "colourway": "plain", "x": -1, "y": -2.95, "faces": "south", "frame": 4, "blocks": { "x0": -1.8, "x1": -0.2, "y0": -3.27, "y1": -2.63 }, "sortsAt": 2.63 },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "junkShelf",
+     "picture": "rf_junkShelf_dc2cd_W",
+     "options": { "seed": 8 },
+     "x": -2.05,
+     "y": -0.1,
+     "faces": "west",
+     "blocks": { "x0": -2.26, "x1": -1.84, "y0": -0.85, "y1": 0.65 },
+     "sortsAt": -0.65
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "potStove", "picture": "rf_potStove_S", "x": -1.5, "y": -1.72, "faces": "south", "blocks": { "x0": -1.875, "x1": -1.125, "y0": -2.095, "y1": -1.345 }, "sortsAt": 1.345, "name": "garage stove" },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "woodStack",
+     "picture": "rf_woodStack_5f678_W",
+     "options": { "w": 1.8 },
+     "x": -2,
+     "y": 1.8,
+     "faces": "west",
+     "blocks": { "x0": -2.25, "x1": -1.75, "y0": 0.9, "y1": 2.7 },
+     "sortsAt": -2.7
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "tyres",
+     "picture": "rf_tyres_1a999_S",
+     "options": { "k": 2 },
+     "x": 1.85,
+     "y": 1.6,
+     "faces": "south",
+     "blocks": { "x0": 1.475, "x1": 2.225, "y0": 1.225, "y1": 1.975 },
+     "sortsAt": -1.975
+    }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "garage stove", "at": [ -1.5, -1.42, 0.5 ] }
+    ],
+    "stand": [
+     { "on": "home:workBench", "at": [ 1.35, -2.25 ] },
+     { "on": "home:workBench", "at": [ -1, -2.25 ] },
+     { "on": "rf:junkShelf", "at": [ -1.25, -0.1 ] },
+     { "on": "rf:potStove", "at": [ -1.5, -0.87 ] }
+    ]
+   },
+   "lampsLit": { "evening": [], "night": [] },
+   "festive": [],
+   "sets": {}
+  }
+ }
+}

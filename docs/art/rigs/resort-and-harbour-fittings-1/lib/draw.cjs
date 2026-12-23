@@ -1,5 +1,5 @@
 'use strict';
-/* A COPY of shop-fittings-1/lib/draw.cjs, commit 2b7f8362 of art/rooms-2-nine-mile-creek, unchanged but for this line and the lit tone (NEW).
+/* A COPY of shop-fittings-1/lib/draw.cjs, commit 2b7f8362 of art/rooms-2-nine-mile-creek, unchanged but for this line and calm() (NEW).
    draw.cjs: a model to a picture. The camera is the street buildings' own (NmcStores.render at dir 4: 40 degrees, 32 px a metre):
    screen x = e * 32, screen y = -(n * sin 40 + z * cos 40) * 32. One z-buffer, one flat tone a face, no light pass: the tone of a
    face is its ramp step, measured from the tavern kit's day pictures (a top four steps up, a south front two; review/calibration).
@@ -42,8 +42,10 @@ function draw(ctx, models, o) {
     const dd = d + (t.h - r - 0.5) / S / CE * SE + 0.012, i = Y0 * W + X0; if (dd <= zb[i]) continue; put(i, dd, colour(q[0], q[1]), polys.length); }
   const im = { w: W, h: H, px: -bx[0], py: -bx[1], rgba, who, zb };
   if (o.clean !== false) for (let k = 0; k < 4; k++) if (!(despeckle(im) + undot(im))) break;
-  return im;
+  return o.clean !== false ? calm(im) : im;
 }
+/* NEW (as home-furniture-1/lib/draw.cjs does): while more than 4 % of a picture's pixels are unlike all four neighbours, each of them takes the tone most of its neighbours share */
+function calm(im) { const { w: W, h: H, rgba: p } = im, eq = (i, j) => p[j * 4 + 3] && p[i * 4] === p[j * 4] && p[i * 4 + 1] === p[j * 4 + 1] && p[i * 4 + 2] === p[j * 4 + 2]; for (let k = 0; k < 6; k++) { let all = 0; const L = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (!p[i * 4 + 3]) continue; all++; if (!((x && eq(i, i - 1)) || (x < W - 1 && eq(i, i + 1)) || (y && eq(i, i - W)) || (y < H - 1 && eq(i, i + W)))) L.push(i); } if (L.length <= all * 0.04) break; for (const i of L) { const v = new Map(); for (const j of [i - 1, i + 1, i - W, i + W]) { if (j < 0 || j >= W * H || !p[j * 4 + 3]) continue; const c = p[j * 4] << 16 | p[j * 4 + 1] << 8 | p[j * 4 + 2]; v.set(c, (v.get(c) || 0) + 1); } let b = -1, n = 0; for (const [c, q] of v) if (q > n || (q === n && c < b)) { b = c; n = q; } if (b >= 0) { p[i * 4] = b >> 16; p[i * 4 + 1] = b >> 8 & 255; p[i * 4 + 2] = b & 255; } else p[i * 4 + 3] = 0; } } return im; }
 /* cut a picture to its own ink, one clear pixel round it */
 function trim(im) { let a = im.w, b = -1, c = im.h, d = -1; for (let y = 0; y < im.h; y++) for (let x = 0; x < im.w; x++) if (im.rgba[(y * im.w + x) * 4 + 3]) { if (x < a) a = x; if (x > b) b = x; if (y < c) c = y; if (y > d) d = y; }
   if (b < 0) return im; a--; c--; b++; d++; const w = b - a + 1, h = d - c + 1, o = new Uint8Array(w * h * 4);

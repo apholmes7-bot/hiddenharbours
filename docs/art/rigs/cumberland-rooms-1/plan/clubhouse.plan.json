@@ -381,7 +381,7 @@
      "blocks": { "x0": 6.4, "x1": 8.8, "y0": -0.4, "y1": 0.2 },
      "sortsAt": -1.2
     },
-    { "kit": "shop-fittings-1", "key": "till", "x": 7, "y": -0.1, "z": 0.95, "faces": "south", "sortsAt": "just after what it stands on" },
+    { "kit": "shop-fittings-1", "key": "till", "x": 7, "y": -0.1, "z": 0.95, "faces": "south", "sortsAt": "just after what it stands on", "name": "till" },
     { "kit": "resort-and-harbour-fittings-1", "key": "goods", "picture": "rf_goods_f5e91_S", "options": { "kind": "balls", "w": 0.8 }, "x": 8.1, "y": -0.1, "z": 0.95, "faces": "south", "sortsAt": "just after what it stands on" },
     {
      "kit": "resort-and-harbour-fittings-1",
@@ -662,7 +662,18 @@
     { "kit": "home-furniture-1", "key": "garlandWall", "colourway": "fir", "x": -8.4, "y": -7.8, "faces": "south", "frame": 4, "sortsAt": "wall" },
     { "kit": "home-furniture-1", "key": "garlandWall", "colourway": "fir", "x": -10.3, "y": -7.8, "faces": "south", "frame": 4, "sortsAt": "wall" }
    ],
-   "sets": { "closed": { "takeAway": [], "add": [] } }
+   "sets": {
+    "closed": {
+     "note": "after the last round: cloths on both counters, the till put away",
+     "takeAway": [
+      "till"
+     ],
+     "add": [
+      { "kit": "shop-fittings-1", "key": "dustCloth", "options": { "w": 2.5, "d": 0.7, "mat": "sfGreen" }, "x": 7.6, "y": -0.1, "faces": "south", "sortsAt": -1.25 },
+      { "kit": "shop-fittings-1", "key": "dustCloth", "options": { "w": 2.4, "d": 0.7, "mat": "sfTaupe" }, "x": -3.4, "y": -5, "faces": "east", "sortsAt": 2.8 }
+     ]
+    }
+   }
   }
  }
 }

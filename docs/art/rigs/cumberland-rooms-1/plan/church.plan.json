@@ -1,0 +1,290 @@
+{
+ "id": "church",
+ "name": "the church",
+ "record": "structure.cmb_church",
+ "use": "public",
+ "who": "whoever comes",
+ "theOneBigThing": "the coloured glass over the table, and the long red runner that leads up to it",
+ "outside": "CmbVillage_Church.png",
+ "facing": 4,
+ "axes": "house metres: origin the floor’s centre, +y toward the building’s own front door, +x to your left as you come in",
+ "centreInOutsideMetres": { "e0": 0, "n0": 0.2 },
+ "onScreen": "+x is left, +y is down",
+ "floorAboveGround": 0.5,
+ "groundPoint": "the pictures’ pivot is the building’s own ground point, lifted by the floor’s height",
+ "notes": [
+  "Plain wood; no denomination, no writing, no memorials.",
+  "The lower back window and the back door are the outside’s own; the little one is high in the gable."
+ ],
+ "storeys": {
+  "ground": {
+   "picture": [
+    "sheets/CmbRoom_church.png"
+   ],
+   "floorAboveGroundFloor": 0,
+   "rooms": [
+    { "name": "the nave", "areas": [ { "x0": -4.3, "x1": 4.3, "y0": -8.6, "y1": 6 } ], "floor": "pale", "wall": "shellBoard over pineBoard" },
+    { "name": "under the bell", "areas": [ { "x0": -1.4, "x1": 1.4, "y0": 6, "y1": 8.6 } ], "floor": "pale", "wall": "shellBoard" },
+    { "name": "the vestry", "areas": [ { "x0": -4.3, "x1": -1.3, "y0": -8.6, "y1": -5.7 } ], "floor": "linoGrey", "wall": "shellBoard" },
+    { "name": "the washroom", "areas": [ { "x0": 2.6, "x1": 4.3, "y0": -8.6, "y1": -5.7 } ], "floor": "linoGrey", "wall": "shellBoard" }
+   ],
+   "partitions": [
+    { "x0": 0.7, "x1": 1.5, "y0": 6.04, "y1": 6.16 },
+    { "x0": -1.5, "x1": -0.7, "y0": 6.04, "y1": 6.16 },
+    { "x0": -1.85, "x1": -1.3, "y0": -5.76, "y1": -5.64 },
+    { "x0": -4.3, "x1": -2.95, "y0": -5.76, "y1": -5.64 },
+    { "x0": -1.36, "x1": -1.24, "y0": -8.6, "y1": -5.7 },
+    { "x0": 3.92, "x1": 4.3, "y0": -5.76, "y1": -5.64 },
+    { "x0": 2.6, "x1": 2.92, "y0": -5.76, "y1": -5.64 },
+    { "x0": 2.54, "x1": 2.66, "y0": -8.6, "y1": -5.7 }
+   ],
+   "doorways": [
+    { "at": [ 0, 6.1 ], "clear": 1.4, "kind": "doorway" },
+    { "at": [ -2.4, -5.7 ], "clear": 1.1, "kind": "doorway" },
+    { "at": [ 3.42, -5.7 ], "clear": 1, "kind": "doorway" }
+   ],
+   "outsideDoors": [
+    { "wall": "north", "onScreen": "north", "at": [ -2.3, -8.8 ], "drawnWidth": 0.95, "clear": 1 },
+    { "wall": "south", "onScreen": "south", "at": [ 0, 8.8 ], "drawnWidth": 0.95, "clear": 1 }
+   ],
+   "windows": [
+    { "wall": "east", "onScreen": "east", "at": 3.7, "width": 0.9, "sill": 0.3, "head": 2.3, "drawn": false },
+    { "wall": "east", "onScreen": "east", "at": 0.2, "width": 0.9, "sill": 0.3, "head": 2.3, "drawn": false },
+    { "wall": "east", "onScreen": "east", "at": -3.3, "width": 0.9, "sill": 0.3, "head": 2.3, "drawn": false },
+    { "wall": "east", "onScreen": "east", "at": -6.8, "width": 0.9, "sill": 0.3, "head": 2.3, "drawn": false },
+    { "wall": "east", "onScreen": "east", "at": 3.7, "width": 0.9, "sill": 2.85, "head": 4.85, "drawn": false },
+    { "wall": "east", "onScreen": "east", "at": 0.2, "width": 0.9, "sill": 2.85, "head": 4.85, "drawn": false },
+    { "wall": "east", "onScreen": "east", "at": -3.3, "width": 0.9, "sill": 2.85, "head": 4.85, "drawn": false },
+    { "wall": "east", "onScreen": "east", "at": -6.8, "width": 0.9, "sill": 2.85, "head": 4.85, "drawn": false },
+    { "wall": "east", "onScreen": "east", "at": 7.2, "width": 0.7, "sill": 6.55, "head": 7.35, "drawn": false },
+    { "wall": "east", "onScreen": "east", "at": -0.8, "width": 0.6, "sill": 6.95, "head": 7.52, "drawn": false },
+    { "wall": "east", "onScreen": "east", "at": -5.3, "width": 0.6, "sill": 6.95, "head": 7.52, "drawn": false },
+    { "wall": "north", "onScreen": "north", "at": 2, "width": 0.9, "sill": 0.3, "head": 2.3, "drawn": true },
+    { "wall": "north", "onScreen": "north", "at": 0, "width": 0.7, "sill": 3.9, "head": 4.7, "drawn": true },
+    { "wall": "south", "onScreen": "south", "at": 3.1, "width": 0.9, "sill": 0.3, "head": 2.3, "drawn": false },
+    { "wall": "south", "onScreen": "south", "at": -3.1, "width": 0.9, "sill": 0.3, "head": 2.3, "drawn": false },
+    { "wall": "south", "onScreen": "south", "at": 3.1, "width": 0.9, "sill": 2.85, "head": 4.85, "drawn": false },
+    { "wall": "south", "onScreen": "south", "at": -3.1, "width": 0.9, "sill": 2.85, "head": 4.85, "drawn": false },
+    { "wall": "south", "onScreen": "south", "at": 0, "width": 0.9, "sill": 5.5, "head": 7.5, "drawn": false },
+    { "wall": "west", "onScreen": "west", "at": 4.2, "width": 0.9, "sill": 0.3, "head": 2.3, "drawn": false },
+    { "wall": "west", "onScreen": "west", "at": 0.7, "width": 0.9, "sill": 0.3, "head": 2.3, "drawn": false },
+    { "wall": "west", "onScreen": "west", "at": -2.8, "width": 0.9, "sill": 0.3, "head": 2.3, "drawn": false },
+    { "wall": "west", "onScreen": "west", "at": -6.3, "width": 0.9, "sill": 0.3, "head": 2.3, "drawn": false },
+    { "wall": "west", "onScreen": "west", "at": 4.2, "width": 0.9, "sill": 2.85, "head": 4.85, "drawn": false },
+    { "wall": "west", "onScreen": "west", "at": 0.7, "width": 0.9, "sill": 2.85, "head": 4.85, "drawn": false },
+    { "wall": "west", "onScreen": "west", "at": -2.8, "width": 0.9, "sill": 2.85, "head": 4.85, "drawn": false },
+    { "wall": "west", "onScreen": "west", "at": -6.3, "width": 0.9, "sill": 2.85, "head": 4.85, "drawn": false },
+    { "wall": "west", "onScreen": "west", "at": 7.2, "width": 0.7, "sill": 6.55, "head": 7.35, "drawn": false },
+    { "wall": "west", "onScreen": "west", "at": -0.8, "width": 0.6, "sill": 6.95, "head": 7.4, "drawn": false },
+    { "wall": "west", "onScreen": "west", "at": -5.3, "width": 0.6, "sill": 6.95, "head": 7.4, "drawn": false }
+   ],
+   "stairs": [],
+   "stairwells": [],
+   "fixed": [],
+   "furniture": [
+    { "kit": "resort-and-harbour-fittings-1", "key": "runner", "picture": "rf_runner_a7705_E", "options": { "w": 9.6, "d": 1.2, "mat": "rfRed" }, "x": 0, "y": 1.2, "faces": "east", "sortsAt": "floor" },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "pew",
+     "picture": "rf_pew_b33e9_N",
+     "options": { "w": 2.7 },
+     "x": 2.4,
+     "y": 3.3,
+     "faces": "north",
+     "blocks": { "x0": 1.05, "x1": 3.75, "y0": 2.99, "y1": 3.61 },
+     "sortsAt": -3.41
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "pew",
+     "picture": "rf_pew_b33e9_N",
+     "options": { "w": 2.7 },
+     "x": -2.4,
+     "y": 3.3,
+     "faces": "north",
+     "blocks": { "x0": -3.75, "x1": -1.05, "y0": 2.99, "y1": 3.61 },
+     "sortsAt": -3.41
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "pew",
+     "picture": "rf_pew_b33e9_N",
+     "options": { "w": 2.7 },
+     "x": 2.4,
+     "y": 1.9,
+     "faces": "north",
+     "blocks": { "x0": 1.05, "x1": 3.75, "y0": 1.59, "y1": 2.21 },
+     "sortsAt": -2.01
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "pew",
+     "picture": "rf_pew_b33e9_N",
+     "options": { "w": 2.7 },
+     "x": -2.4,
+     "y": 1.9,
+     "faces": "north",
+     "blocks": { "x0": -3.75, "x1": -1.05, "y0": 1.59, "y1": 2.21 },
+     "sortsAt": -2.01
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "pew",
+     "picture": "rf_pew_b33e9_N",
+     "options": { "w": 2.7 },
+     "x": 2.4,
+     "y": 0.5,
+     "faces": "north",
+     "blocks": { "x0": 1.05, "x1": 3.75, "y0": 0.19, "y1": 0.81 },
+     "sortsAt": -0.61
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "pew",
+     "picture": "rf_pew_b33e9_N",
+     "options": { "w": 2.7 },
+     "x": -2.4,
+     "y": 0.5,
+     "faces": "north",
+     "blocks": { "x0": -3.75, "x1": -1.05, "y0": 0.19, "y1": 0.81 },
+     "sortsAt": -0.61
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "pew",
+     "picture": "rf_pew_b33e9_N",
+     "options": { "w": 2.7 },
+     "x": 2.4,
+     "y": -0.9,
+     "faces": "north",
+     "blocks": { "x0": 1.05, "x1": 3.75, "y0": -1.21, "y1": -0.59 },
+     "sortsAt": 0.79
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "pew",
+     "picture": "rf_pew_b33e9_N",
+     "options": { "w": 2.7 },
+     "x": -2.4,
+     "y": -0.9,
+     "faces": "north",
+     "blocks": { "x0": -3.75, "x1": -1.05, "y0": -1.21, "y1": -0.59 },
+     "sortsAt": 0.79
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "altarTable", "picture": "rf_altarTable_S", "x": 0.3, "y": -7.7, "faces": "south", "blocks": { "x0": -0.65, "x1": 1.25, "y0": -8.075, "y1": -7.325 }, "sortsAt": 7.525 },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "communionRail",
+     "picture": "rf_communionRail_a0ad9_S",
+     "options": { "w": 1.3 },
+     "x": 1.9,
+     "y": -4.8,
+     "faces": "south",
+     "blocks": { "x0": 1.25, "x1": 2.55, "y0": -4.91, "y1": -4.69 },
+     "sortsAt": 4.89
+    },
+    {
+     "kit": "resort-and-harbour-fittings-1",
+     "key": "communionRail",
+     "picture": "rf_communionRail_a0ad9_S",
+     "options": { "w": 1.3 },
+     "x": -0.75,
+     "y": -4.8,
+     "faces": "south",
+     "blocks": { "x0": -1.4, "x1": -0.1, "y0": -4.91, "y1": -4.69 },
+     "sortsAt": 4.89
+    },
+    { "kit": "resort-and-harbour-fittings-1", "key": "pulpit", "picture": "rf_pulpit_S", "x": -2.7, "y": -4.4, "faces": "south", "blocks": { "x0": -3.2, "x1": -2.2, "y0": -4.9, "y1": -3.9 }, "sortsAt": 4.1 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "font", "picture": "rf_font_S", "x": 3.9, "y": -3.1, "faces": "south", "blocks": { "x0": 3.55, "x1": 4.25, "y0": -3.45, "y1": -2.75 }, "sortsAt": 2.95 },
+    { "kit": "home-furniture-1", "key": "organ", "colourway": "walnut", "x": -3.9, "y": -2.7, "faces": "west", "frame": 6, "blocks": { "x0": -4.2, "x1": -3.6, "y0": -3.32, "y1": -2.08 }, "sortsAt": 2.28 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "bellRope", "picture": "rf_bellRope_S", "x": -0.9, "y": 7.4, "faces": "south", "blocks": { "x0": -1.05, "x1": -0.75, "y0": 7.25, "y1": 7.55 }, "sortsAt": -7.35 },
+    { "kit": "shop-fittings-1", "key": "doormat", "options": { "w": 1.3, "d": 0.7, "mat": "sfTaupe" }, "x": 0, "y": 8.2, "faces": "south", "sortsAt": "floor" },
+    { "kit": "home-furniture-1", "key": "hallChair", "colourway": "green", "x": 1.1, "y": 7.8, "faces": "east", "frame": 2, "blocks": { "x0": 0.88, "x1": 1.32, "y0": 7.58, "y1": 8.02 }, "sortsAt": -7.82 },
+    { "kit": "resort-and-harbour-fittings-1", "key": "lampBulb", "picture": "rf_lampBulb_S", "x": 1.05, "y": -8.6, "z": 0.6, "faces": "south", "sortsAt": "wall", "name": "table bulb west" },
+    { "kit": "resort-and-harbour-fittings-1", "key": "lampBulb", "picture": "rf_lampBulb_S", "x": -0.75, "y": -8.6, "z": 0.6, "faces": "south", "sortsAt": "wall", "name": "table bulb east" },
+    { "kit": "home-furniture-1", "key": "wardrobe", "colourway": "pine", "x": -4, "y": -6.5, "faces": "west", "frame": 6, "blocks": { "x0": -4.28, "x1": -3.72, "y0": -7.02, "y1": -5.98 }, "sortsAt": 6.18 },
+    {
+     "kit": "shop-fittings-1",
+     "key": "officeDesk",
+     "options": { "w": 1.2 },
+     "x": -3.6,
+     "y": -8.1,
+     "faces": "south",
+     "blocks": { "x0": -4.2, "x1": -3, "y0": -8.475, "y1": -7.725 },
+     "sortsAt": 7.925
+    },
+    { "kit": "home-furniture-1", "key": "hallChair", "colourway": "green", "x": -3.6, "y": -7.2, "faces": "north", "frame": 0, "blocks": { "x0": -3.82, "x1": -3.38, "y0": -7.42, "y1": -6.98 }, "sortsAt": 7.18 },
+    { "kit": "appliance-kit", "key": "toilet", "x": 3.98, "y": -8.2, "faces": "south", "frame": 4, "blocks": { "x0": 3.75, "x1": 4.21, "y0": -8.55, "y1": -7.85 }, "sortsAt": 8.05 },
+    { "kit": "home-furniture-1", "key": "potPlant", "colourway": "green", "x": 4.08, "y": -7.2, "faces": "south", "frame": 4, "blocks": { "x0": 3.9, "x1": 4.26, "y0": -7.38, "y1": -7.02 }, "sortsAt": 7.22 },
+    { "kit": "appliance-kit", "key": "basin", "x": 3.08, "y": -8.35, "faces": "south", "frame": 4, "blocks": { "x0": 2.79, "x1": 3.37, "y0": -8.57, "y1": -8.13 }, "sortsAt": 8.33 },
+    {
+     "kit": "shop-fittings-1",
+     "key": "readingBench",
+     "options": { "w": 1.6, "pad": "sfRed" },
+     "x": 3.3,
+     "y": 5.6,
+     "faces": "north",
+     "blocks": { "x0": 2.5, "x1": 4.1, "y0": 5.35, "y1": 5.85 },
+     "sortsAt": -5.65
+    },
+    { "kit": "shop-fittings-1", "key": "leafletRack", "x": -3.6, "y": 5.7, "faces": "north", "blocks": { "x0": -4.15, "x1": -3.05, "y0": 5.5, "y1": 5.9 }, "sortsAt": -5.7 }
+   ],
+   "places": {
+    "lamps": [
+     { "of": "table bulb west", "at": [ 1.05, -8.28, 2.54 ] },
+     { "of": "table bulb east", "at": [ -0.75, -8.28, 2.54 ] }
+    ],
+    "seats": [
+     { "on": "rf:pew", "at": [ 1.5, 3.3, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ 2.4, 3.3, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ 3.3, 3.3, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ -3.3, 3.3, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ -2.4, 3.3, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ -1.5, 3.3, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ 1.5, 1.9, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ 2.4, 1.9, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ 3.3, 1.9, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ -3.3, 1.9, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ -2.4, 1.9, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ -1.5, 1.9, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ 1.5, 0.5, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ 2.4, 0.5, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ 3.3, 0.5, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ -3.3, 0.5, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ -2.4, 0.5, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ -1.5, 0.5, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ 1.5, -0.9, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ 2.4, -0.9, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ 3.3, -0.9, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ -3.3, -0.9, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ -2.4, -0.9, 0.45 ], "faces": "north" },
+     { "on": "rf:pew", "at": [ -1.5, -0.9, 0.45 ], "faces": "north" },
+     { "on": "home:hallChair", "at": [ 1.1, 7.8, 0.45 ], "faces": "east" },
+     { "on": "home:hallChair", "at": [ -3.6, -7.2, 0.45 ], "faces": "north" },
+     { "on": "shop:readingBench", "at": [ 2.9, 5.6 ], "faces": "north" },
+     { "on": "shop:readingBench", "at": [ 3.7, 5.6 ], "faces": "north" }
+    ],
+    "wash": [
+     { "on": "ap:basin", "at": [ 3.08, -7.81 ] }
+    ],
+    "toilets": [
+     { "on": "ap:toilet", "at": [ 3.98, -8.2, 0.43 ] }
+    ],
+    "stand": [
+     { "on": "home:organ", "at": [ -3.2, -2.7 ] },
+     { "on": "rf:bellRope", "at": [ -0.9, 8 ] },
+     { "on": "home:wardrobe", "at": [ -3.3, -6.5 ] }
+    ],
+    "browse": [
+     { "on": "shop:leafletRack", "at": [ -3.6, 5 ] }
+    ]
+   },
+   "lampsLit": { "evening": [ "table bulb west", "table bulb east" ], "night": [ "table bulb west" ] },
+   "festive": [
+    { "kit": "home-furniture-1", "key": "garlandWall", "colourway": "fir", "x": 0.3, "y": -8.6, "z": 0.2, "faces": "south", "frame": 4, "sortsAt": "wall" },
+    { "kit": "home-furniture-1", "key": "festiveTree", "colourway": "dressed", "x": 2, "y": -3.8, "faces": "south", "frame": 4, "blocks": { "x0": 1.58, "x1": 2.42, "y0": -4.22, "y1": -3.38 }, "sortsAt": 3.58 }
+   ],
+   "sets": {}
+  }
+ }
+}
