@@ -44955,3 +44955,17 @@ MonoBehaviour:
   UnderWaterSwayM: 0.12
   UnderWaterSwayPeriodS: 7
   UnderWaterSwayWavelengthM: 9
+  Meadow:
+    Recipe: {fileID: 11400000, guid: 8ffda0559b2775b5373b56810311af99, type: 2}
+    Material: 0
+    Salt: 92
+    Step: {x: 1.81, y: 0.65}
+    Jitter: 0.15
+    HeightSpan: 5
+    FlowerSpan: 4
+    Rim: 1.2
+    MiddleAbove: 0.38
+    TallAbove: 0.7
+    FlowersAbove: 0.72
+    RimGaps: 0.25
+    SingleFlowers: 0.15

@@ -65,6 +65,53 @@ namespace HiddenHarbours.Art
             _sites.RemoveAll(s => s.Group == null && covered.Contains(s.Row * Width + s.Col));
         }
 
+        void GrowMeadow()
+        {
+            var m = Definition?.Meadow;
+            if (m == null || !m.Recipe || m.Step.x <= 0 || m.Step.y <= 0) return;
+            var roles = new Dictionary<PlantRole, PlantGroupDef>();
+            foreach (var group in Definition.Groups)
+                if (group.Role != PlantRole.Patch) roles.Add(group.Role, group);
+
+            bool Open(float x, float y)
+            {
+                var g = _ground.Sample(x,y);
+                return !g.Excluded && g.Recipe >= 0 && Recipes[g.Recipe] == m.Recipe && g.Material == m.Material;
+            }
+
+            // Retain the open-grown shrubs and the strongest drifts, with loose flowers at their edges.
+            _sites.RemoveAll(s => Open(s.X,s.Y) && (s.Def.Family == "grass" ||
+                (s.Def.Family == "flower" && s.Group == null &&
+                 PlantFieldScatter.Hash(s.Col,s.Row,Seed,m.Salt) > m.SingleFlowers)));
+
+            for (int j = 0; j * m.Step.y < Height * CellSize; j++)
+            for (int i = 0; i * m.Step.x < Width * CellSize; i++)
+            {
+                double Roll(int offset) => PlantFieldScatter.Hash(i,j,Seed,m.Salt + offset);
+                float x = Origin.x + (i + (j & 1) * .5f + (float)(Roll(1)*2-1) * m.Jitter) * m.Step.x;
+                float y = Origin.y + (j + (float)(Roll(2)*2-1) * m.Jitter) * m.Step.y;
+                if (!Open(x,y)) continue;
+                double height = PlantClumpLaw.Lattice(x,y,m.HeightSpan,Seed,m.Salt + 3);
+                bool flowers = PlantClumpLaw.Lattice(x,y,m.FlowerSpan,Seed,m.Salt + 4) > m.FlowersAbove;
+                PlantRole role;
+                if (!Open(x,y+m.Rim)) role = PlantRole.EdgeBack;
+                else if (!Open(x,y-m.Rim)) role = PlantRole.EdgeFront;
+                else if (!Open(x-m.Rim,y)) role = PlantRole.EdgeLeft;
+                else if (!Open(x+m.Rim,y)) role = PlantRole.EdgeRight;
+                else if (height < m.MiddleAbove || !Open(x,y+m.Rim*2) || !Open(x,y-m.Rim*2) ||
+                         !Open(x-m.Rim*2,y) || !Open(x+m.Rim*2,y))
+                    role = flowers ? PlantRole.ShortFlowers : PlantRole.Short;
+                else if (height < m.TallAbove) role = flowers ? PlantRole.MiddleFlowers : PlantRole.Middle;
+                else role = PlantRole.Tall;
+                if ((int)role >= (int)PlantRole.EdgeBack && Roll(5) < m.RimGaps) continue;
+                var group = roles[role];
+                int variant = PlantFieldScatter.Variant(i,j,Seed);
+                _sites.Add(new Site { X = x, Y = y, Z = _ground.Sample(x,y).Elevation, Def = group.Main,
+                    Group = group, DrawId = _drawIds[group], Variant = variant, Col = Column(x), Row = Row(y),
+                    Tone = _toned ? PlantClumpLaw.ToneFor(PlantClumpLaw.Field(x,y,Seed,Clump),x,y,i,j,Seed,Clump) + 1 : 0 });
+            }
+        }
+
         int Column(float x) => Mathf.FloorToInt((x - Origin.x) / CellSize);
         int Row(float y) => Mathf.FloorToInt((y - Origin.y) / CellSize);
     }

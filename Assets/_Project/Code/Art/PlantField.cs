@@ -215,6 +215,7 @@ namespace HiddenHarbours.Art
                 _sites.Add(s);
             }
             ComposePatches();
+            GrowMeadow();
             foreach (var s in _sites) RefreshSite(s);
             if (Definition != null)
             {
