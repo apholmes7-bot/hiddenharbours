@@ -98,10 +98,11 @@ namespace HiddenHarbours.Art
                 double Roll(int offset) => PlantFieldScatter.Hash(i,j,Seed,m.Salt + offset);
                 float x = Origin.x + (i + (j & 1) * .5f + (float)(Roll(1)*2-1) * m.Jitter) * m.Step.x;
                 // Share a foot row inside one draw chunk. Keep true Y sorting, variants and X jitter.
-                double rowOffset = PlantFieldScatter.Hash(Mathf.FloorToInt(x / ChunkWidth),j,Seed,m.Salt + 2);
+                double rowOffset = PlantFieldScatter.Hash(Mathf.FloorToInt(x / m.DrawWidth),j,Seed,m.Salt + 2);
                 float y = Origin.y + (j + (float)(rowOffset*2-1) * m.Jitter) * m.Step.y;
                 if (!Open(x,y)) continue;
                 double height = PlantClumpLaw.Lattice(x,y,m.HeightSpan,Seed,m.Salt + 3);
+                height += (Roll(6)*2-1) * m.HeightVariation;
                 bool flowers = PlantClumpLaw.Lattice(x,y,m.FlowerSpan,Seed,m.Salt + 4) > m.FlowersAbove;
                 PlantRole role;
                 if (!Open(x,y+m.Rim)) role = PlantRole.EdgeBack;
@@ -114,6 +115,12 @@ namespace HiddenHarbours.Art
                 else if (height < m.TallAbove) role = flowers ? PlantRole.MiddleFlowers : PlantRole.Middle;
                 else role = PlantRole.Tall;
                 if ((int)role >= (int)PlantRole.EdgeBack && Roll(5) < m.RimGaps) continue;
+                // Low cover does not need to line up with standing stems to batch together.
+                if (role == PlantRole.Short || role == PlantRole.ShortFlowers || (int)role >= (int)PlantRole.EdgeBack)
+                {
+                    y = Origin.y + (j + (float)(Roll(7)*2-1) * m.LowJitter) * m.Step.y;
+                    if (!Open(x,y)) continue;
+                }
                 var group = roles[role];
                 int variant = PlantFieldScatter.Variant(i,j,Seed);
                 _sites.Add(new Site { X = x, Y = y, Z = _ground.Sample(x,y).Elevation, Def = group.Main,

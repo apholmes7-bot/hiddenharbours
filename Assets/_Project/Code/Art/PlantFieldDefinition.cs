@@ -62,6 +62,8 @@ namespace HiddenHarbours.Art
         public int Salt = 92;
         public Vector2 Step = new Vector2(1.81f,.65f);
         [Range(0,.4f)] public float Jitter = .15f;
+        [Min(1)] public float DrawWidth = 16;
+        [Range(0,.5f)] public float LowJitter = .42f, HeightVariation = .12f;
         [Range(3,6)] public float HeightSpan = 5;
         [Min(.1f)] public float FlowerSpan = 4, Rim = 1.2f;
         [Range(0,1)] public float MiddleAbove = .38f, TallAbove = .7f, FlowersAbove = .72f;

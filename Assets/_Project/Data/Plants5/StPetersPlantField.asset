@@ -143,13 +143,16 @@ MonoBehaviour:
     Zones:
     - grass
     Salt: 92
-    Step: {x: 1.81, y: 0.65}
-    Jitter: 0.15
+    Step: {x: 1.87, y: 0.71}
+    Jitter: 0.22
+    DrawWidth: 16
+    LowJitter: 0.42
+    HeightVariation: 0.12
     HeightSpan: 5
     FlowerSpan: 4
     Rim: 1.2
-    MiddleAbove: 0.38
-    TallAbove: 0.7
+    MiddleAbove: 0.52
+    TallAbove: 0.65
     FlowersAbove: 0.72
     RimGaps: 0.25
     SingleFlowers: 0.15

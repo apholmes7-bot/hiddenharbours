@@ -27,8 +27,9 @@ Salt per group. WidthM and DepthM come from the rig. WindScale controls the
 fraction of tip displacement in both the colour mesh and the sun shadow.
 
 On St Peters the meadow recipe and named ground Zones select open grass.
-Step and Jitter space staggered strips. The same row shares its Y coordinate
-within a draw chunk. HeightSpan, MiddleAbove and TallAbove control height,
+Step and Jitter space staggered strips. Standing strips share a foot row
+inside DrawWidth. LowJitter breaks up the shorter strips independently.
+HeightSpan, HeightVariation, MiddleAbove and TallAbove control height,
 FlowerSpan and FlowersAbove the drifts, and Rim, RimGaps and SingleFlowers
 the transitions. Shade and Bank are independent plant mixes around trees.
 Keep the ground names in sync when adding terrain zones. No grass paint

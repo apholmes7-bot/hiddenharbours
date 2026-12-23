@@ -301,7 +301,11 @@ namespace HiddenHarbours.Art
             _cells.TryGetValue((s.Sheet, s.Stage, season, s.Variant, s.Group == null ? tide : 0), out var cell);
             bool under = s.Def.TideLadder.Length != 0 && ShorePlantTideMath.IsSubmerged(over, cell != null ? cell.HeightM : s.Def.StandingHeightM);
             // Under every hull if it lies flat; under a hull it stands behind (PlantHullSorting).
-            bool flat = PlantHullSorting.LiesFlat(s.Def, GroundCoverMaxHeightM, LyingHabitats);
+            // A mown-height strip has a much shorter silhouette than its parent species.
+            // Share the ground-cover order only for the low strip and rim art.
+            bool flat = s.Group != null && s.Group.Role != PlantRole.Patch
+                ? cell != null && cell.HeightM <= GroundCoverMaxHeightM
+                : PlantHullSorting.LiesFlat(s.Def, GroundCoverMaxHeightM, LyingHabitats);
             bool behind = !under && !flat &&
                 PlantHullSorting.BehindAHull(new Vector2(s.X, s.Y), HullPresences.Active, HullPictureRiseM);
             int order = PlantHullSorting.OrderFor(s.Y, under, SubmergedOrder, flat, behind);
@@ -309,8 +313,10 @@ namespace HiddenHarbours.Art
             s.CastsSun = CanCastSun(cell, over);
             s.Cell = cell; s.Tide = tide; s.Order = order; return changed;
         }
+        int ChunkColumn(Site s) => Mathf.FloorToInt(s.X /
+            (s.Group != null && s.Group.Role != PlantRole.Patch ? Definition.Meadow.DrawWidth : ChunkWidth));
         (int, int, int, int) Key(Site s) =>
-            (Mathf.FloorToInt(s.X / ChunkWidth), s.Order, s.Sheet, s.Cell != null ? s.Cell.Page : -1);
+            (ChunkColumn(s), s.Order, s.Sheet, s.Cell != null ? s.Cell.Page : -1);
         void BuildChunks(HashSet<(int, int, int, int)> dirty = null)
         {
             if (dirty == null) ClearChunks();
@@ -449,7 +455,7 @@ namespace HiddenHarbours.Art
         }
 
         (int, int, int) ShadowKey(Site site) =>
-            (Mathf.FloorToInt(site.X / ChunkWidth), site.Sheet, site.Cell != null ? site.Cell.Page : -1);
+            (ChunkColumn(site), site.Sheet, site.Cell != null ? site.Cell.Page : -1);
 
         void BuildShadows()
         {
