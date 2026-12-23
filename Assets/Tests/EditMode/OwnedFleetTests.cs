@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEditor;
+using HiddenHarbours.App.Editor;
 using HiddenHarbours.Core;
 using HiddenHarbours.Boats;
 
@@ -12,7 +14,7 @@ namespace HiddenHarbours.Tests.EditMode
     /// active boat. Covers: a known id swaps the BoatController + ShipHold to that hull via a
     /// data-driven registry lookup (hold grows 6→14) and swaps the sprite; an unknown id is a graceful
     /// no-op (no swap, no throw); the lookup is by Id, not DisplayName (no name special-casing). Defs
-    /// are built in-code (CreateInstance) — no asset files needed. Drives the real handler through the
+    /// are built in-code except for the St Peters mooring cases. Drives the real handler through the
     /// real EventBus so the publish→swap path is what's under test.
     /// </summary>
     public class OwnedFleetTests
@@ -83,6 +85,30 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         // ---- tests --------------------------------------------------------------------------
+
+        [TestCase(false, TestName = "Restore_PreservesClearMooringInsideApproach")]
+        [TestCase(true, TestName = "Restore_MovesHullCuttingDeckToBerth")]
+        public void Restore_ChecksTheRotatedHullAtTheSameMark(bool acrossPier)
+        {
+            var dory = AssetDatabase.LoadAssetAtPath<BoatHullDef>("Assets/_Project/Data/Boats/Dory.asset");
+            var (fleet, boat, _, _) = MakeFleet(new[] { dory }, dory);
+            boat.BerthRegionId = "region.st_peters";
+            Vector3 mark = StPetersBuilder.DoryMooredPos;
+            var slot = boat.Berths.At(boat.BerthRegionId, mark);
+            Assert.IsNotNull(slot);
+            Assert.IsTrue(slot.Fits(dory));
+            // Bow east leaves her side on the fender line. Bow north puts her stern under the deck.
+            Quaternion rotation = Quaternion.Euler(0, 0, acrossPier ? 0f : -90f);
+            boat.transform.SetPositionAndRotation(mark, rotation);
+            Assert.AreEqual(acrossPier, boat.Berths.IntersectsDeck(boat.BerthRegionId, boat.transform, dory));
+
+            fleet.RestoreFromSave(new SaveData { ActiveHullId = dory.Id });
+
+            Assert.AreEqual(acrossPier ? (Vector3)slot.Centre(dory) : mark, boat.transform.position);
+            var expected = acrossPier ? Quaternion.Euler(0, 0, -slot.Heading) : rotation;
+            Assert.That(Vector3.Distance(expected * Vector3.up, boat.transform.up), Is.LessThan(1e-5f));
+            Assert.IsFalse(boat.Berths.IntersectsDeck(boat.BerthRegionId, boat.transform, dory));
+        }
 
         [Test]
         public void DirectVariant_IsGrantedAndRestored_ButItsChildrenAreNotRegistered()
