@@ -47,11 +47,11 @@ with rooms behind them, a deck that has been worked on, things standing about, a
 | Path | What |
 |---|---|
 | `lib/rptFinish.js` | Roofs (cedar, asphalt shingle, standing seam, corrugated tin, tarred), walls in three ages, windows, and what a roof carries. A finish may give each shingle or sheet its own **material**, not only its tone, and a window its own night: `bake.cjs` calls `skin` and `nightOn` for it. |
-| `rptGear.js` | Thirteen groups for the deck, two flat stains on it, four groups and three flat pieces for the yard, and Rice Point's own versions of six pieces of the shared wharf dressing: racks, bench, net piles, reel, totes and trawl doors (`RptHarbour`). |
+| `rptGear.js` | Thirteen groups for the deck, two flat stains on it, four groups and three flat pieces for the yard, and Rice Point's own versions of ten pieces of the shared wharf dressing: racks, bench, net piles, reel, totes, trawl doors, fish crates, pallets, wood stacks and scale (`RptHarbour`). |
 | `rptYards.js` | A yard group a household, a woodpile, a trodden path (`RptRoad`, `RptPoint`). |
 | `rptShore.js` | also: the drift, scour pool, mast, ladder, plates and tide line round the wreck. |
 | `rptWreck.js`, `wreck-sheet.cjs` | The stern trawler's faces as a wreck, her sidecar and her reference sheet. |
-| `scenes.cjs` | Seven windows of the game's size and the wreck whole, before and after, by the hour: `review/scenes/`. |
+| `scenes.cjs` | Ten windows of the game's size and the wreck whole, before and after, by the hour: `review/scenes/`. |
 | `snow.cjs`, `snow/` | A snow mask a building. |
 | `checks/check-look.cjs` | Holds the pictures to the brief; `--before` runs it on the first pass, which fails the five marked checks. |
 | `lib/before.cjs` | The first pass, drawn from git's history, for the comparisons. |

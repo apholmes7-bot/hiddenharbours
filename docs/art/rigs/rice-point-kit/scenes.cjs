@@ -17,6 +17,9 @@ const SCENES = {
   road_in: { c: [80.6, 38.6], z: 6, tide: 0.2, people: [['nan', 79.6, 35.4, 6], ['boy', 72.4, 35.6, 5]] },
   marsh_cottage: { c: [-41, -4], z: 4.6, tide: 0.2, people: [['fisher', -45.2, -6.6, 2], ['ginny', -37.6, -7.2, 5]] },
   wharf_snow: { c: [-58.4, -98.6], z: 3.4, tide: 0.2, snow: 0.42, people: [['hand', -56.6, -98.4, 4, 3.4], ['skipper', -62.8, -99.6, 5, 3.4]] },
+  weigh_shed: { c: [-95.8, -69.6], z: 4.05, tide: 0.2, people: [['packer', -98.4, -71.6, 5], ['deckboss', -94.9, -72.4, 3]] },
+  cove_house: { c: [140.4, -44.6], z: 5.1, tide: 0.2, people: [['fisher', 135.2, -49.4, 3]] },
+  point_house: { c: [-166, -79], z: 4.8, tide: 0.2, people: [['ginny', -162.6, -84.4, 5]] },
   net_loft: { c: [-126.5, -67], z: 4.05, tide: 0.2, people: [['hand', -127, -76.9, 3], ['cutter', -119.4, -73.2, 4]] } };
 const HOURS = { noon: { t: [1, 1, 1], lamps: 0 }, sunset: { t: [0.98, 0.76, 0.62], lamps: 0.55 }, night: { t: [0.3, 0.36, 0.5], lamps: 1 } };
 const SNOWY = { 'light snow': { t: [0.9, 0.94, 1.0], lamps: 0 }, 'light snow, dusk': { t: [0.5, 0.56, 0.74], lamps: 0.8 } }, SN = require('./snow.cjs');   // the snow scene's two hours

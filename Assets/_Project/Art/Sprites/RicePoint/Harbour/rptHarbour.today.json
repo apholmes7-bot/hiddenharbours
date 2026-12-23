@@ -26,7 +26,7 @@
    },
    {
     "path": "rice-point-kit/rptGear.js",
-    "sha256Lf": "d198bef7bdd52588254962435100a0610418da3780cb9600ccbbee5a93810ab7"
+    "sha256Lf": "878e223665b4ee03bcd765019dd00c85477ce1a098935ba6c32591fd2ff03e73"
    }
   ],
   "recordReader": {
@@ -62,60 +62,74 @@
   {
    "id": "keyscene.rpt_wharf",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
-   "sha256Lf": "e68707bcf612e74952f6b3fa9b58c03db3c965a4fafb9099651388ebc840815c",
+   "sha256Lf": "3d26d0242e16e0d9567916e711ca8fe5716954acf476334286c88e3aba7a63b7",
    "placed": false,
    "rows": 53
   },
   {
    "id": "keyscene.rpt_harbour_works",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
-   "sha256Lf": "cf747bda60b60aba79e350bde6032a002cdbc12f53dd3f50f3d8d804a31bb06c",
+   "sha256Lf": "6142382f49393b61b72eb6d074d7b9431425503fa2c3eea44a19d8bf3d218dfb",
    "placed": false,
    "rows": 28
   },
   {
    "id": "keyscene.rpt_fish_landing",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
-   "sha256Lf": "d909e03e0fef292471aa2d060d143e24d987e0f43b712068e5051cd65cc960a1",
+   "sha256Lf": "9832f7fe1d22e3117ee9fd9f5cac7a3f405513a6ca1c2428737e7c3b6aaf54f1",
    "placed": false,
    "rows": 15
+  },
+  {
+   "id": "keyscene.rpt_road_in",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_road_in.asset",
+   "sha256Lf": "1e9bf13fe0f3f111db484cc60defe191d8494ad733a5b0bb73e18703bd3b487b",
+   "placed": false,
+   "rows": 26
+  },
+  {
+   "id": "keyscene.rpt_point_ledges",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_point_ledges.asset",
+   "sha256Lf": "4ff7193968148ba75b444a885c0e4dd38bf8a0ec6fc1af21c41ad9533b80692b",
+   "placed": false,
+   "rows": 19
   }
  ],
  "recordsRead": [
   {
    "id": "keyscene.rpt_wharf",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
-   "sha256Lf": "e68707bcf612e74952f6b3fa9b58c03db3c965a4fafb9099651388ebc840815c"
+   "sha256Lf": "3d26d0242e16e0d9567916e711ca8fe5716954acf476334286c88e3aba7a63b7"
   },
   {
    "id": "keyscene.rpt_harbour_works",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
-   "sha256Lf": "cf747bda60b60aba79e350bde6032a002cdbc12f53dd3f50f3d8d804a31bb06c"
+   "sha256Lf": "6142382f49393b61b72eb6d074d7b9431425503fa2c3eea44a19d8bf3d218dfb"
   },
   {
    "id": "keyscene.rpt_fish_landing",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
-   "sha256Lf": "d909e03e0fef292471aa2d060d143e24d987e0f43b712068e5051cd65cc960a1"
+   "sha256Lf": "9832f7fe1d22e3117ee9fd9f5cac7a3f405513a6ca1c2428737e7c3b6aaf54f1"
   },
   {
    "id": "keyscene.rpt_beached_trawler",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_beached_trawler.asset",
-   "sha256Lf": "51e36c2976d283d3816f0433ac3319db0bfb98fa2e63a8ac7ea8f56ed2774571"
+   "sha256Lf": "9225f549f0b63fb345817a7321d59e544e0221c68b2b76ff7e6fdf353384a819"
   },
   {
    "id": "keyscene.rpt_cove_marsh",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_cove_marsh.asset",
-   "sha256Lf": "b88d9123784f93e7109e6e90c61b06ef29317cb2c089717d03e2408939a08366"
+   "sha256Lf": "aef6669fc416f023b743c2f72fb6060114f50a23067e4ec6e2730c9d38cfd8c8"
   },
   {
    "id": "keyscene.rpt_road_in",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_road_in.asset",
-   "sha256Lf": "4b9b1e083e16a4ecd6031d9b4fcf6df2d5f9d0939ae75d16d7dcf555f1d570e1"
+   "sha256Lf": "1e9bf13fe0f3f111db484cc60defe191d8494ad733a5b0bb73e18703bd3b487b"
   },
   {
    "id": "keyscene.rpt_point_ledges",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_point_ledges.asset",
-   "sha256Lf": "5eb6a338d0285f997361a582e1f0fff8ca35b7bacb2d159f568a15dbaed2d9c6"
+   "sha256Lf": "4ff7193968148ba75b444a885c0e4dd38bf8a0ec6fc1af21c41ad9533b80692b"
   }
  ],
  "sprites": [
@@ -851,6 +865,23 @@
    "opaque": 1044
   },
   {
+   "name": "RptHarbour_slatCrates",
+   "piece": "slatCrates",
+   "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+   "file": "RptHarbour_slatCrates.png",
+   "w": 25,
+   "h": 33,
+   "pivotPx": [
+    12,
+    26
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_slatCrates.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 674
+  },
+  {
    "name": "RptHarbour_oneDoor_1",
    "piece": "oneDoor",
    "kit": "RptHarbour (rice-point-kit/rptGear.js)",
@@ -1293,6 +1324,23 @@
    "opaque": 1376
   },
   {
+   "name": "RptHarbour_stakedWood_1",
+   "piece": "stakedWood",
+   "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+   "file": "RptHarbour_stakedWood_1.png",
+   "w": 72,
+   "h": 29,
+   "pivotPx": [
+    36,
+    23
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_stakedWood_1.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 1629
+  },
+  {
    "name": "RptHarbour_officeBench",
    "piece": "officeBench",
    "kit": "RptHarbour (rice-point-kit/rptGear.js)",
@@ -1429,6 +1477,40 @@
    "opaque": 2581
   },
   {
+   "name": "RptHarbour_palletPair_1",
+   "piece": "palletPair",
+   "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+   "file": "RptHarbour_palletPair_1.png",
+   "w": 37,
+   "h": 26,
+   "pivotPx": [
+    19,
+    17
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_palletPair_1.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 822
+  },
+  {
+   "name": "RptHarbour_palletPair_2",
+   "piece": "palletPair",
+   "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+   "file": "RptHarbour_palletPair_2.png",
+   "w": 39,
+   "h": 29,
+   "pivotPx": [
+    19,
+    18
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_palletPair_2.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 913
+  },
+  {
    "name": "RptHarbour_toteTower_4",
    "piece": "toteTower",
    "kit": "RptHarbour (rice-point-kit/rptGear.js)",
@@ -1444,6 +1526,57 @@
    "rows": 1,
    "places": 1,
    "opaque": 972
+  },
+  {
+   "name": "RptHarbour_tripodScale",
+   "piece": "tripodScale",
+   "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+   "file": "RptHarbour_tripodScale.png",
+   "w": 40,
+   "h": 62,
+   "pivotPx": [
+    20,
+    54
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_tripodScale.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 772
+  },
+  {
+   "name": "RptHarbour_stakedWood_2",
+   "piece": "stakedWood",
+   "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+   "file": "RptHarbour_stakedWood_2.png",
+   "w": 72,
+   "h": 33,
+   "pivotPx": [
+    36,
+    27
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_stakedWood_2.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 1916
+  },
+  {
+   "name": "RptHarbour_stakedWood_3",
+   "piece": "stakedWood",
+   "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+   "file": "RptHarbour_stakedWood_3.png",
+   "w": 72,
+   "h": 34,
+   "pivotPx": [
+    36,
+    28
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptHarbour_stakedWood_3.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 1676
   }
  ],
  "rows": [
@@ -3165,6 +3298,22 @@
    "nightLit": false
   },
   {
+   "id": "prop.rpt_head_fish_boxes",
+   "scene": "keyscene.rpt_wharf",
+   "sprite": "RptHarbour_slatCrates",
+   "at": [
+    -68.595,
+    -114.17
+   ],
+   "z": 3.4,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "deck",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.174,
+   "nightLit": false
+  },
+  {
    "id": "prop.rpt_head_trawl_doors",
    "scene": "keyscene.rpt_wharf",
    "sprite": "RptHarbour_oneDoor_1",
@@ -3645,6 +3794,22 @@
    "nightLit": false
   },
   {
+   "id": "prop.rpt_yard_wood_stack",
+   "scene": "keyscene.rpt_harbour_works",
+   "sprite": "RptHarbour_stakedWood_1",
+   "at": [
+    -120.739,
+    -86.564
+   ],
+   "z": 4.966,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.193,
+   "nightLit": false
+  },
+  {
    "id": "prop.rpt_office_bench",
    "scene": "keyscene.rpt_harbour_works",
    "sprite": "RptHarbour_officeBench",
@@ -3917,6 +4082,38 @@
    "nightLit": false
   },
   {
+   "id": "prop.rpt_landing_pallet_1",
+   "scene": "keyscene.rpt_fish_landing",
+   "sprite": "RptHarbour_palletPair_1",
+   "at": [
+    -118.301,
+    -84.43
+   ],
+   "z": 4,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.27,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_landing_pallet_2",
+   "scene": "keyscene.rpt_fish_landing",
+   "sprite": "RptHarbour_palletPair_2",
+   "at": [
+    -116.671,
+    -84.41
+   ],
+   "z": 4,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.27,
+   "nightLit": false
+  },
+  {
    "id": "prop.rpt_landing_totes",
    "scene": "keyscene.rpt_fish_landing",
    "sprite": "RptHarbour_toteTower_4",
@@ -3930,6 +4127,22 @@
    "standsOn": "ground",
    "sortY": null,
    "sortPivotYOffsetUnits": -0.18,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_landing_scale",
+   "scene": "keyscene.rpt_fish_landing",
+   "sprite": "RptHarbour_tripodScale",
+   "at": [
+    -96.829,
+    -70.255
+   ],
+   "z": 4.008,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.257,
    "nightLit": false
   },
   {
@@ -4011,6 +4224,38 @@
    "sortY": null,
    "sortPivotYOffsetUnits": -0.861,
    "nightLit": false
+  },
+  {
+   "id": "prop.rpt_cove_house_wood",
+   "scene": "keyscene.rpt_road_in",
+   "sprite": "RptHarbour_stakedWood_2",
+   "at": [
+    147,
+    -42
+   ],
+   "z": 5.284,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.193,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_point_house_wood",
+   "scene": "keyscene.rpt_point_ledges",
+   "sprite": "RptHarbour_stakedWood_3",
+   "at": [
+    -172.5,
+    -75
+   ],
+   "z": 4.735,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.193,
+   "nightLit": false
   }
  ],
  "notBakedHere": [
@@ -4071,14 +4316,6 @@
    "drawnBy": "SetPiece_lampPole"
   },
   {
-   "id": "prop.rpt_head_fish_boxes",
-   "scene": "keyscene.rpt_wharf",
-   "kit": "wharfDecor",
-   "piece": "crateStack",
-   "group": "ref",
-   "drawnBy": "Art/Sprites/Wharf/Decor"
-  },
-  {
    "id": "prop.rpt_fuel_bowser",
    "scene": "keyscene.rpt_wharf",
    "kit": "fuel-storage-kit",
@@ -4119,14 +4356,6 @@
    "drawnBy": "the day trawler alongside the face, as its TrawlerDef berths it (heading 27.9); not drawn or placed here"
   },
   {
-   "id": "prop.rpt_yard_wood_stack",
-   "scene": "keyscene.rpt_harbour_works",
-   "kit": "wharfDecor",
-   "piece": "woodStack",
-   "group": "ref",
-   "drawnBy": "Art/Sprites/Wharf/Decor"
-  },
-  {
    "id": "structure.rpt_truck_dock",
    "scene": "keyscene.rpt_fish_landing",
    "kit": "RptLanding (rice-point-kit)",
@@ -4159,30 +4388,6 @@
    "drawnBy": "no landing-sized forklift exists: the shipyard rig's (shipyardRig2) is a boat-hauling machine with no sprite, and a forklift rig is proposed for M3 (docs/art/rigs/charters/forklift.md); left as a reference (owner ruling 12-05: reuse the existing)"
   },
   {
-   "id": "prop.rpt_landing_pallet_1",
-   "scene": "keyscene.rpt_fish_landing",
-   "kit": "wharfDecor",
-   "piece": "pallet",
-   "group": "ref",
-   "drawnBy": "Art/Sprites/Wharf/Decor"
-  },
-  {
-   "id": "prop.rpt_landing_pallet_2",
-   "scene": "keyscene.rpt_fish_landing",
-   "kit": "wharfDecor",
-   "piece": "pallet",
-   "group": "ref",
-   "drawnBy": "Art/Sprites/Wharf/Decor"
-  },
-  {
-   "id": "prop.rpt_landing_scale",
-   "scene": "keyscene.rpt_fish_landing",
-   "kit": "wharfDecor",
-   "piece": "weighScale",
-   "group": "ref",
-   "drawnBy": "Art/Sprites/Wharf/Decor"
-  },
-  {
    "id": "prop.rpt_landing_lamp",
    "scene": "keyscene.rpt_fish_landing",
    "kit": "fuelStopRig (pass 6)",
@@ -4197,6 +4402,350 @@
    "piece": "perch",
    "group": "ref",
    "drawnBy": "seagull"
+  },
+  {
+   "id": "structure.rpt_strand_house",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit)",
+   "piece": "strandHouse",
+   "group": "D",
+   "drawnBy": "a storey-and-a-half Cape, white shingles, a glassed porch to the south; a residence: kitchen and bathroom (kitchen window by the back door, a small bathroom window, a plumbing vent through the roof)"
+  },
+  {
+   "id": "prop.rpt_strand_house_mailbox",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox",
+   "piece": "mailbox",
+   "group": "ref",
+   "drawnBy": "the NMC mailbox"
+  },
+  {
+   "id": "prop.rpt_strand_house_fence",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), picketFence",
+   "piece": "picketFence",
+   "group": "ref",
+   "drawnBy": "the NMC shore lane picket fence"
+  },
+  {
+   "id": "prop.rpt_strand_house_clothesline",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), clothesline",
+   "piece": "clothesline",
+   "group": "ref",
+   "drawnBy": "the NMC shore lane clothesline"
+  },
+  {
+   "id": "structure.rpt_cove_house",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit)",
+   "piece": "coveHouse",
+   "group": "D",
+   "drawnBy": "a small bungalow with a deck over the cove; a residence: kitchen and bathroom"
+  },
+  {
+   "id": "prop.rpt_cove_house_mailbox",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox",
+   "piece": "mailbox",
+   "group": "ref",
+   "drawnBy": "the NMC mailbox"
+  },
+  {
+   "id": "structure.rpt_brook_house",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit)",
+   "piece": "brookHouse",
+   "group": "D",
+   "drawnBy": "a storey-and-a-half house, grey shingles, its gable end to the south (the lot is 7 wide and 10 deep): the door there, the kitchen's back door to the brook's wood (west); a residence: kitchen and bathroom"
+  },
+  {
+   "id": "prop.rpt_brook_house_mailbox",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox",
+   "piece": "mailbox",
+   "group": "ref",
+   "drawnBy": "the NMC mailbox"
+  },
+  {
+   "id": "prop.rpt_brook_house_garden",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "yardIso",
+   "piece": "vegRows",
+   "group": "ref",
+   "drawnBy": "the yard kit's vegetable rows"
+  },
+  {
+   "id": "structure.rpt_marsh_cottage",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit)",
+   "piece": "marshCottage",
+   "group": "D",
+   "drawnBy": "a fisherman's cottage, shingled, its back to the road, its window over the marsh; a residence: kitchen and bathroom"
+  },
+  {
+   "id": "prop.rpt_marsh_cottage_mailbox",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "NmcCreekHouses (north-creek/nmcCreekProps.js), mailbox",
+   "piece": "mailbox",
+   "group": "ref",
+   "drawnBy": "the NMC mailbox"
+  },
+  {
+   "id": "prop.rpt_marsh_cottage_clothesline",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), clothesline",
+   "piece": "clothesline",
+   "group": "ref",
+   "drawnBy": "the NMC shore lane clothesline"
+  },
+  {
+   "id": "structure.rpt_wharf_house",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit)",
+   "piece": "wharfHouse",
+   "group": "D",
+   "drawnBy": "two storeys, pale yellow clapboard, its gable end to the south (the lot is 7 wide and 8 deep), the door there, facing the yard: the old buyer's house at the slip's head, the crew's bunkhouse once the wharf works (the package's stage 2); a residence: kitchen and bathroom"
+  },
+  {
+   "id": "prop.rpt_yard_seed_1",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "piece": "yardSeed",
+   "group": "D",
+   "drawnBy": "RptRoad (rice-point-kit/rptYards.js)"
+  },
+  {
+   "id": "prop.rpt_yard_wood_1",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "piece": "yardWood",
+   "group": "D",
+   "drawnBy": "RptRoad (rice-point-kit/rptYards.js)"
+  },
+  {
+   "id": "prop.rpt_yard_skiff_1",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "piece": "yardSkiff",
+   "group": "D",
+   "drawnBy": "RptRoad (rice-point-kit/rptYards.js)"
+  },
+  {
+   "id": "prop.rpt_yard_wood_2",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "piece": "yardWood",
+   "group": "D",
+   "drawnBy": "RptRoad (rice-point-kit/rptYards.js)"
+  },
+  {
+   "id": "prop.rpt_yard_poles_1",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "piece": "yardPoles",
+   "group": "D",
+   "drawnBy": "RptRoad (rice-point-kit/rptYards.js)"
+  },
+  {
+   "id": "prop.rpt_yard_wood_3",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "piece": "yardWood",
+   "group": "D",
+   "drawnBy": "RptRoad (rice-point-kit/rptYards.js)"
+  },
+  {
+   "id": "prop.rpt_yard_shingles_1",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "piece": "yardShingles",
+   "group": "D",
+   "drawnBy": "RptRoad (rice-point-kit/rptYards.js)"
+  },
+  {
+   "id": "prop.rpt_yard_wood_4",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "piece": "yardWood",
+   "group": "D",
+   "drawnBy": "RptRoad (rice-point-kit/rptYards.js)"
+  },
+  {
+   "id": "prop.rpt_yard_left_1",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "piece": "yardLeft",
+   "group": "D",
+   "drawnBy": "RptRoad (rice-point-kit/rptYards.js)"
+  },
+  {
+   "id": "prop.rpt_yard_path_1",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "piece": "yardPath",
+   "group": "D",
+   "drawnBy": "RptRoad (rice-point-kit/rptYards.js)"
+  },
+  {
+   "id": "prop.rpt_yard_path_2",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "piece": "yardPath",
+   "group": "D",
+   "drawnBy": "RptRoad (rice-point-kit/rptYards.js)"
+  },
+  {
+   "id": "prop.rpt_yard_path_3",
+   "scene": "keyscene.rpt_road_in",
+   "kit": "RptRoad (rice-point-kit/rptYards.js)",
+   "piece": "yardPath",
+   "group": "D",
+   "drawnBy": "RptRoad (rice-point-kit/rptYards.js)"
+  },
+  {
+   "id": "structure.rpt_point_house",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "RptPoint (rice-point-kit)",
+   "piece": "pointHouse",
+   "group": "E",
+   "drawnBy": "a storey-and-a-half house on the point's bank top, its front to the ledges; the home for sale (Data/Homes/RicePointPointHouse.asset names it); a residence: kitchen and bathroom"
+  },
+  {
+   "id": "aid.rpt_point_day_mark",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "RptPoint (rice-point-kit)",
+   "piece": "dayMark",
+   "group": "E",
+   "drawnBy": "a port-hand day beacon on the bank top at the point's tip: a green square board with a white border on a creosoted post, to the south, the approach by the gut (red right returning); no light, no number"
+  },
+  {
+   "id": "prop.rpt_pool_rim_1",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "RptPoint (rice-point-kit)",
+   "piece": "poolRim",
+   "group": "E",
+   "drawnBy": "rockweed and barnacles round the pool on ledge 1 (its water is the ground's still texture): flat on the ledge at the rim's height"
+  },
+  {
+   "id": "prop.rpt_pool_rim_2",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "RptPoint (rice-point-kit)",
+   "piece": "poolRim",
+   "group": "E",
+   "drawnBy": "rockweed and barnacles round the pool on ledge 2 (its water is the ground's still texture): flat on the ledge at the rim's height"
+  },
+  {
+   "id": "prop.rpt_pool_rim_3",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "RptPoint (rice-point-kit)",
+   "piece": "poolRim",
+   "group": "E",
+   "drawnBy": "rockweed and barnacles round the pool on ledge 3 (its water is the ground's still texture): flat on the ledge at the rim's height"
+  },
+  {
+   "id": "prop.rpt_pool_rim_4",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "RptPoint (rice-point-kit)",
+   "piece": "poolRim",
+   "group": "E",
+   "drawnBy": "rockweed and barnacles round the pool on ledge 4 (its water is the ground's still texture): flat on the ledge at the rim's height"
+  },
+  {
+   "id": "prop.rpt_pool_rim_5",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "RptPoint (rice-point-kit)",
+   "piece": "poolRim",
+   "group": "E",
+   "drawnBy": "rockweed and barnacles round the pool on ledge 5 (its water is the ground's still texture): flat on the ledge at the rim's height"
+  },
+  {
+   "id": "prop.rpt_point_house_clothesline",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), clothesline",
+   "piece": "clothesline",
+   "group": "ref",
+   "drawnBy": "the NMC shore lane clothesline"
+  },
+  {
+   "id": "prop.rpt_point_bench",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "NmcSetPieces 1.4.0, bench",
+   "piece": "bench",
+   "group": "ref",
+   "drawnBy": "the NMC set-pieces bench"
+  },
+  {
+   "id": "rock.rpt_ledge_rock_1",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "pxRockIso3",
+   "piece": "skerry",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Shore/RockPx"
+  },
+  {
+   "id": "rock.rpt_ledge_rock_2",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "pxRockIso3",
+   "piece": "slab",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Shore/RockPx"
+  },
+  {
+   "id": "rock.rpt_ledge_rock_3",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "pxRockIso3",
+   "piece": "knuckle",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Shore/RockPx"
+  },
+  {
+   "id": "rock.rpt_ledge_rock_4",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "pxRockIso3",
+   "piece": "rock",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Shore/RockPx"
+  },
+  {
+   "id": "rock.rpt_ledge_rock_5",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "pxRockIso3",
+   "piece": "slab",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Shore/RockPx"
+  },
+  {
+   "id": "rock.rpt_ledge_rock_6",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "pxRockIso3",
+   "piece": "rock",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Shore/RockPx"
+  },
+  {
+   "id": "gull.rpt_ledge_gull",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "seagull",
+   "piece": "perch",
+   "group": "ref",
+   "drawnBy": "seagull"
+  },
+  {
+   "id": "prop.rpt_yard_chop_1",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "RptPoint (rice-point-kit/rptYards.js)",
+   "piece": "yardChop",
+   "group": "E",
+   "drawnBy": "RptPoint (rice-point-kit/rptYards.js)"
+  },
+  {
+   "id": "prop.rpt_yard_path_4",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "RptPoint (rice-point-kit/rptYards.js)",
+   "piece": "yardPath",
+   "group": "E",
+   "drawnBy": "RptPoint (rice-point-kit/rptYards.js)"
   }
  ],
  "files": {
@@ -4425,6 +4974,11 @@
    "h": 44,
    "sha256": "cd0351b31e24cdfc8d4bfc5b8b9a7928c5f62429b89b66862981bcf7978119cc"
   },
+  "RptHarbour_slatCrates.png": {
+   "w": 25,
+   "h": 33,
+   "sha256": "03497257b1786d7ddcc8f3c8edf59f28fd662707358e6f9a03f39cb508564b8a"
+  },
   "RptHarbour_oneDoor_1.png": {
    "w": 60,
    "h": 42,
@@ -4570,6 +5124,11 @@
    "h": 52,
    "sha256": "c84249f2f95b16860ba787bf464d2d84c74838aeeb59eab5b49352ec97dd6457"
   },
+  "RptHarbour_stakedWood_1.png": {
+   "w": 72,
+   "h": 29,
+   "sha256": "152f5a24951045cd3325838589bc0d9851f188c969d01bf4f137c51aa0e69806"
+  },
   "RptHarbour_officeBench.png": {
    "w": 62,
    "h": 31,
@@ -4610,10 +5169,35 @@
    "h": 45,
    "sha256": "c0f1f3da7a5235e98ee9b4013577945a18c679ee915fb60056184675395cb731"
   },
+  "RptHarbour_palletPair_1.png": {
+   "w": 37,
+   "h": 26,
+   "sha256": "748862634f6e24dc9093f4a78691470834964f8a362dc38aaa7f42d9ac0e27ba"
+  },
+  "RptHarbour_palletPair_2.png": {
+   "w": 39,
+   "h": 29,
+   "sha256": "ff66d6f909cafe9e9a3218236305c9077efc6bb11e184ecea0ec9bd732c86679"
+  },
   "RptHarbour_toteTower_4.png": {
    "w": 28,
    "h": 42,
    "sha256": "788b114d89a9994cb0bde390d590392a063e94ac89c2aefa971f05a02f735a70"
+  },
+  "RptHarbour_tripodScale.png": {
+   "w": 40,
+   "h": 62,
+   "sha256": "3858bd3d09e4fc9cf934e696fab0d5f4cab6699451ce0ccca06281d9c8da4513"
+  },
+  "RptHarbour_stakedWood_2.png": {
+   "w": 72,
+   "h": 33,
+   "sha256": "9eb86b305171c6f44696d1c88f5cfb5f5c2c6dd3bf2b1eeb4bebc36fe484eba7"
+  },
+  "RptHarbour_stakedWood_3.png": {
+   "w": 72,
+   "h": 34,
+   "sha256": "8e9351dd0961cb1938a95b6cd81b1fe1f360b9986c2a75686149d9a95c1fd521"
   }
  },
  "sidecars": {
@@ -4660,6 +5244,7 @@
   "RptHarbour_toteTower_1.gameplay.json": "d6f5323026521922f478c26a760bda6ab09e5e5f895c56dfdf66dbd3f3a99f2f",
   "RptHarbour_toteTower_2.gameplay.json": "244fdcbd049ad95b83e217a7320ca04c4302556ad0d7b9b507d631998404627c",
   "RptHarbour_toteTower_3.gameplay.json": "db4a2fd28a5171321993588cc12a16404331a2fb5609bbf8b4dcf2fd8834902b",
+  "RptHarbour_slatCrates.gameplay.json": "0ff3c51c9be2e41364c8a8a9c37dde269442a0c54c5c14e69c4ca217f622123a",
   "RptHarbour_oneDoor_1.gameplay.json": "38fc0c98c24eb4e8e7a4c03a9ff208f67b9477a3668d1a192ede9c49ac5bf536",
   "RptHarbour_netHeap_1.gameplay.json": "765cc880f1e24692d11837f48219349071c16c617fe77563f574cd5f2f027fb8",
   "RptHarbour_deckWet.gameplay.json": "8895305c6189e868cc50466258fb009fe29c429e99d8bb3bf72dc4c71a551682",
@@ -4686,6 +5271,7 @@
   "RptHarbour_oneDoor_2.gameplay.json": "66e56f5d6ffcde3ffe6e0c3bec36140a56641d604b157a14ae0a2d5d9f058697",
   "RptHarbour_windReel.gameplay.json": "42867515c874d4a9d1d0933a3a803daa594d09965609217f4b5ec00a54eb3038",
   "RptHarbour_wireReel.gameplay.json": "849882e9c3f739097dfc2f6d963c6cc25970753a6738317995c4b4cc9b386d8c",
+  "RptHarbour_stakedWood_1.gameplay.json": "416921bdae8b8e453bbf57e2ebcae026c5eaaf15f5c7c4500a41e78ecdde3722",
   "RptHarbour_officeBench.gameplay.json": "f3417606e9e2c7800f8e379ee87f76575a6ac846de978577a3662a164582f339",
   "RptHarbour_yardRack.gameplay.json": "3e74d2469e061d1618026e5cd2d14c82da6b7441dd103d6752ed7337b5fb118c",
   "RptHarbour_yardBoat.gameplay.json": "6f6f0a3b049574b39c1a0dca3e1021d64550e9fb977f20d4c4ad5e9d5fab0cb2",
@@ -4694,6 +5280,11 @@
   "RptHarbour_yardMud.gameplay.json": "bc5a9b16c510d480c449d3f51092ba5d0f58468b5f92dcbafada49ff68fbd882",
   "RptHarbour_yardPuddle.gameplay.json": "ac52b1f960184abf8a917da01a615c867d413d845b64084109342f29c0fc48bb",
   "RptHarbour_yardTracks.gameplay.json": "c6da62e82e7ffcc73b00defc15d8ec65b37c82e74de08ff5271f5d8f64069354",
-  "RptHarbour_toteTower_4.gameplay.json": "e0160a707d4ef51a35a71b79bdcdb4bf7bfa5cb670598a840e371e3032d4eeae"
+  "RptHarbour_palletPair_1.gameplay.json": "fb08ad2c1e697d9eb0bf079805737a5a3ab0e06481409c4238b7e545715a8f99",
+  "RptHarbour_palletPair_2.gameplay.json": "412359be8bdcacff06190b8c445c6490289c5abf1d63d48f582a287c8ce9693a",
+  "RptHarbour_toteTower_4.gameplay.json": "e0160a707d4ef51a35a71b79bdcdb4bf7bfa5cb670598a840e371e3032d4eeae",
+  "RptHarbour_tripodScale.gameplay.json": "363b0e1e1140b4b43380f5b7af1b0f7cf1a39e7c206b1258ac2a7eb135a38765",
+  "RptHarbour_stakedWood_2.gameplay.json": "6f3cf46a81fbc345c915654c023da177310ec9118344bb7db559b63b959d4f2d",
+  "RptHarbour_stakedWood_3.gameplay.json": "6fa6842bc4e5fac7f713e49138f51ce42529fcb9d4b34c1589c97baa7c87b2b0"
  }
 }

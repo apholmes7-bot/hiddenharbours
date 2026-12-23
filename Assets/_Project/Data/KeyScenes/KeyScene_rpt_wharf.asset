@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_wharf
   DisplayName: the trawler wharf
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 50368 bytes, sha256 4930269575dff6034cca8ecc82bba54ff083fb758d855397fd70ca2b749ef7e2, scene keyscene.rpt_wharf
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 51510 bytes, sha256 712a10e33f50a5d1fd7183454a25e1c0afe7066cd95513424d2d17f87e996219, scene keyscene.rpt_wharf
   Placed: 0
   Pieces:
   - Id: crib.rpt_head
@@ -965,8 +965,8 @@ MonoBehaviour:
   - Id: prop.rpt_head_fish_boxes
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: crateStack
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: slatCrates
     State: 
     At: {x: -68.595, y: -114.17}
     Z: 3.4
@@ -988,10 +988,12 @@ MonoBehaviour:
     Options:
     - Key: rpt.uv
       Value: '[23,-18]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.sizeM
+      Value: '[0.72,0.52,0.88]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s crateStack, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 3.4
   - Id: prop.rpt_head_trawl_doors

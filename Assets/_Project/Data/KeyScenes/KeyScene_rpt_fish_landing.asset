@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_fish_landing
   DisplayName: the fish landing
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 50368 bytes, sha256 4930269575dff6034cca8ecc82bba54ff083fb758d855397fd70ca2b749ef7e2, scene keyscene.rpt_fish_landing
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 51510 bytes, sha256 712a10e33f50a5d1fd7183454a25e1c0afe7066cd95513424d2d17f87e996219, scene keyscene.rpt_fish_landing
   Placed: 0
   Pieces:
   - Id: structure.rpt_truck_dock
@@ -155,8 +155,8 @@ MonoBehaviour:
   - Id: prop.rpt_landing_pallet_1
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: pallet
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: palletPair
     State: 
     At: {x: -118.301, y: -84.43}
     Z: 4
@@ -176,19 +176,23 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 1
     - Key: rpt.uv
       Value: '[-34.844,-14.973]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.sizeM
+      Value: '[1.15,0.95,0.28]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s pallet, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 4
   - Id: prop.rpt_landing_pallet_2
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: pallet
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: palletPair
     State: 
     At: {x: -116.671, y: -84.41}
     Z: 4
@@ -208,12 +212,16 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 2
     - Key: rpt.uv
       Value: '[-33.413,-14.193]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.sizeM
+      Value: '[1.15,0.95,0.28]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s pallet, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 4
   - Id: prop.rpt_landing_totes
@@ -255,8 +263,8 @@ MonoBehaviour:
   - Id: prop.rpt_landing_scale
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: weighScale
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: tripodScale
     State: 
     At: {x: -96.829, y: -70.255}
     Z: 4.008
@@ -278,10 +286,12 @@ MonoBehaviour:
     Options:
     - Key: rpt.uv
       Value: '[-22.5,7.6]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.sizeM
+      Value: '[1.2,0.9,2.1]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s weighScale, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 4.008
   - Id: prop.rpt_landing_lamp

@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_harbour_works
   DisplayName: the harbour works
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 50368 bytes, sha256 4930269575dff6034cca8ecc82bba54ff083fb758d855397fd70ca2b749ef7e2, scene keyscene.rpt_harbour_works
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 51510 bytes, sha256 712a10e33f50a5d1fd7183454a25e1c0afe7066cd95513424d2d17f87e996219, scene keyscene.rpt_harbour_works
   Placed: 0
   Pieces:
   - Id: shed.rpt_store
@@ -367,8 +367,8 @@ MonoBehaviour:
   - Id: prop.rpt_yard_wood_stack
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: woodStack
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: stakedWood
     State: 
     At: {x: -120.739, y: -86.564}
     Z: 4.966
@@ -388,12 +388,16 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 1
     - Key: rpt.uv
       Value: '[-36,-18]'
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: rpt.sizeM
+      Value: '[2.2,0.6,0.9]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s woodStack, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 4.966
   - Id: prop.rpt_office_bench
