@@ -10,9 +10,9 @@ const GROUPS = {
   D: { id: 'D', lib: 'RptRoad', script: 'rice-point-kit/rptRoad.js', what: 'the road in and its houses', art: ART + 'Road', manifest: 'rptRoad.today.json', schema: 'hidden-harbours/rpt-road-today@1', prefix: 'RptRoad_', pins: 'pins/road', review: 'review/road', sheet: 'rpt_road', layout: ['keyscene.rpt_road_in'], rows: 5 },
   E: { id: 'E', lib: 'RptPoint', script: 'rice-point-kit/rptPoint.js', what: 'the point', art: ART + 'Point', manifest: 'rptPoint.today.json', schema: 'hidden-harbours/rpt-point-today@1', prefix: 'RptPoint_', pins: 'pins/point', review: 'review/point', sheet: 'rpt_point', layout: ['keyscene.rpt_point_ledges'], rows: 7 },
 };
-const BASE = ['nmc-set-pieces-kit/lib/weatherSky.js', 'nmc-set-pieces-kit/lib/coastalPass.js', 'plaza-stores/nmcStores.js'];
+const BASE = ['nmc-set-pieces-kit/lib/weatherSky.js', 'nmc-set-pieces-kit/lib/coastalPass.js', 'plaza-stores/nmcStores.js', 'rice-point-kit/lib/rptFinish.js'];
 /* the scripts a group's bake loads, in order */
-const scripts = (G) => BASE.concat(G.id === 'A' ? [G.script] : [GROUPS.A.script, G.script]);
+const scripts = (G) => BASE.concat([GROUPS.A.script, 'rice-point-kit/rptGear.js'], G.id === 'A' ? [] : [G.script]);
 /* the group named on the command line (--group X), else A; the rest of the arguments */
 function fromArgs(argv) { const a = argv.slice(2), i = a.indexOf('--group'); let id = 'A'; if (i >= 0) { id = String(a[i + 1] || '').toUpperCase(); a.splice(i, 2); }
   if (!GROUPS[id]) throw new Error('no group ' + id + ' (A to E)'); return { G: GROUPS[id], rest: a }; }

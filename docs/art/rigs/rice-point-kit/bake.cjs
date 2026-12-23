@@ -45,6 +45,8 @@ const WALK = { iceChute: 'over', deck: 'surface', cribFace: 'none', fender: 'non
 
 // ---- the rows, and the pictures they need ------------------------------------------------------------------------------------------------
 function plan(ctx) {
+  const VR = (ctx || (ctx = H.load(G)))[LIB].KINDS;   // a tiling piece's variants (KINDS[piece].variants): which one each tile of a run draws
+  const variant = (r, k) => { const t = VR[r.piece] && VR[r.piece].variants && VR[r.piece].variants[r.id]; if (!t) return {}; if (t === 'each') return { v: k + 3 }; const q = t[k]; return typeof q === 'number' ? { v: q } : q; };
   const scenes = SCENES.map(id => { const file = recordPath(id), rec = KS.read(path.join(H.ROOT, file)); if (rec.id !== id) throw new Error(file + ' is ' + rec.id); return { id, file, rec, sha256Lf: H.sha(H.lf(path.join(H.ROOT, file))) }; });
   const sprites = [], byKey = new Map(), count = {}, rows = [], notBaked = [];
   const spriteFor = (r, scene, rot, options, run) => { const key = r.piece + '|' + rot + '|' + JSON.stringify(options); let sp = byKey.get(key);
@@ -56,14 +58,14 @@ function plan(ctx) {
     const rot = r.options['rpt.rotDeg'] != null ? +r.options['rpt.rotDeg'] : 0;
     if (r.options['rpt.run'] == null) { rows.push({ row: r, scene: s.id, sp: spriteFor(r, s.id, rot, options, null), tiles: null }); continue; }
     const js = (v) => typeof v === 'string' ? JSON.parse(v) : v, run = js(r.options['rpt.run']), list = js(r.options['rpt.tiles']);
-    const tiles = list.map((t, k) => ({ k, at: [t[0], t[1]], z: t[2], bed: t.slice(3), lip: lip(run, rot, t), sp: spriteFor(r, s.id, rot, Object.assign({}, options, tileOptions(run, t)), run) }));
+    const tiles = list.map((t, k) => ({ k, at: [t[0], t[1]], z: t[2], bed: t.slice(3), lip: lip(run, rot, t), sp: spriteFor(r, s.id, rot, Object.assign({}, options, tileOptions(run, t), variant(r, k)), run) }));
     rows.push({ row: r, scene: s.id, sp: null, run, tiles }); }
   const baked = new Set(rows.map(q => q.scene));
   for (const s of scenes) if (baked.has(s.id)) for (const r of s.rec.rows) if (family(r.kit) !== LIB) notBaked.push({ id: r.id, scene: s.id, kit: r.kit, piece: r.piece, group: r.options['rpt.group'] || '', drawnBy: r.options['rpt.reference'] || r.options['rpt.note'] || r.kit });
   // a building or prop is named for its piece (numbered where rows draw it differently); a tile for its piece and its run's row
   for (const sp of sprites) if (!sp.tile) sp.name = PREFIX + sp.piece + (count[sp.piece] > 1 ? '_' + sp.n : '');
   const perRun = new Map(); for (const sp of sprites) if (sp.tile) perRun.set(sp.run, (perRun.get(sp.run) || []).concat([sp]));
-  for (const [id, l] of perRun) l.forEach((sp, i) => { sp.name = PREFIX + sp.piece + '_' + runTag(id) + (l.length > 1 ? '_' + (i + 1) : ''); });
+  for (const [id, l] of perRun) { const t = VR[l[0].piece].variants && VR[l[0].piece].variants[id]; l.forEach((sp, i) => { sp.name = PREFIX + sp.piece + '_' + runTag(id) + (l.length < 2 ? '' : Array.isArray(t) ? (i ? '_' + 'abcdefgh'[i] : '') : '_' + (i + 1)); }); }
   // a later stage's picture (the kit's KINDS[piece].stages): the row's piece as it will stand at that stage of the package, drawn
   // under its own name (today's name and the stage's key) right after today's picture, the same size and pivot for the game to swap
   // in; no row places it today, and each sidecar names the other
@@ -89,7 +91,9 @@ const placements = (P) => P.rows.flatMap(q => q.tiles ? q.tiles.map(t => ({ row:
 function draw(ctx, sp) {
   const NS = ctx.NmcStores, CPL = ctx.CoastalPass.light, sky = ctx.WeatherSky.at(BAKE_SKY), o = Object.assign(JSON.parse(JSON.stringify(sp.options)), { rot: sp.rot });
   if (!NS.B[sp.piece] || !ctx[LIB].KINDS[sp.piece]) throw new Error('no builder for ' + sp.piece + ' (' + sp.kit + ')');
-  const fr = NS.frame(sp.piece, DIR, o), day = NS.relight(fr, sky, { lit: 0 }), night = NS.relight(fr, CPL.NIGHT_SKY, { need: 1 }), m = fr.mdl, g = fr.gb;
+  const fr = ctx.RptFinish.skin(NS.frame(sp.piece, DIR, o)), day = NS.relight(fr, sky, { lit: 0 }), undo = ctx.RptFinish.nightOn(fr), night = NS.relight(fr, CPL.NIGHT_SKY, { need: 1 }), m = fr.mdl, g = fr.gb; undo();
+  // the flat-light cleanup rounds off one-pixel strokes, so a board's letters are taken from the plain lighting instead
+  if (m.TAGS.some(t => /^sign\.letter/.test(t))) { fr.flatLight = false; const plain = NS.relight(fr, sky, { lit: 0 }); for (let i = 0; i < g.a.length; i++) if (g.a[i] && /^sign\.(letter|board)$/.test(m.TAGS[g.tg[i]])) for (let c = 0; c < 4; c++) day[i * 4 + c] = plain[i * 4 + c]; }
   const N = fr.W * fr.H, lit = new Uint8Array(N);
   for (let i = 0; i < N; i++) if (g.a[i] && NIGHT_LIT.test(m.EM[g.em[i]] || '')) lit[i] = 1;
   return { w: fr.W, h: fr.H, px: fr.C.ox, py: fr.C.oy, a: g.a, day, night, lit, EM: m.EM, emAt: g.em, mi: g.mi, tg: g.tg, TAGS: m.TAGS, lamps: m.lamps || [], model: m, st: m.st || [], door: m.door || null, tile: !!sp.tile };
@@ -98,11 +102,11 @@ function draw(ctx, sp) {
    its sky visibility pixel by pixel and the edge step flips along a sloped edge, so they leave single pixels and short dashes on
    shadow edges, grazing faces and thin members. Every patch of one colour (eight-connected) smaller than MIN_SHAPE pixels takes the
    colour most of the drawn pixels around it carry, those of its own part first; a patch with nothing drawn around it is cleared.
-   A patch smaller than MIN_TONE that is only a tone of the part it lies on (most of the pixels around it are that same part) is
+   A patch smaller than MIN_TONE (12: a shingle, a sheet's flute and a curtain fold are bigger; it was 24 while the roofs were plain) that is only a tone of the part it lies on (most of the pixels around it are that same part) is
    lighting noise too, and takes that part's tone; a small part of its own (a knob, a lamp, a bolt) keeps its colours. Repeated
    until no small patch is left. A sign keeps its shapes (rule 6): a letter patch only ever takes a letter tone and a board patch
    a board tone, or stays as it is. rgba: W x H; on(i): drawn; mat(i): the part (its tag); hard(i): a sign pixel. */
-const MIN_SHAPE = 4, MIN_TONE = 24;
+const MIN_SHAPE = 4, MIN_TONE = 12;
 const N8 = [[0, -1], [-1, 0], [1, 0], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]];
 function despeckle(rgba, W, Hh, on, mat, hard) { let changed = 0; const col = (i) => rgba[i * 4] << 16 | rgba[i * 4 + 1] << 8 | rgba[i * 4 + 2];
   for (let pass = 0; pass < 12; pass++) { const lab = new Int32Array(W * Hh).fill(-1); let n = 0, next = 0;
