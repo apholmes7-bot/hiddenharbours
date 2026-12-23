@@ -128,6 +128,17 @@ float2 TSA_MatUV(int i, float2 wp)
 // Takes the world-position screen derivatives EXPLICITLY (SampleGrad): this is called
 // inside a divergent [branch], where implicit-gradient sampling is illegal — the
 // derivatives are computed once, outside all flow control, and scaled per material.
+// One address per art texel. Perturb only the narrow transitions around 64 and 192.
+float TSA_Slice(int i, float2 wp, float intensity)
+{
+    float value = intensity * 255.0;
+    float2 texel = floor(wp * 32.0);
+    float rag = 0.0;
+    if (min(abs(value - 63.5), abs(value - 191.5)) < 12.0)
+        rag = 24.0 * (TSA_VNoise(texel / 6.0, 53.0) - 0.5);
+    return TSA_BaseSlice(i, wp) + step(63.5 + rag, value) + step(191.5 + rag, value);
+}
+
 float3 TSA_SampleMat(int i, float2 wp, float intensity, float2 dwx, float2 dwy)
 {
     float metres = MAT_METRES[i];
@@ -135,16 +146,8 @@ float3 TSA_SampleMat(int i, float2 wp, float intensity, float2 dwx, float2 dwy)
     float2 duvx = dwx / metres;
     float2 duvy = dwy / metres;
 
-    float f = saturate(intensity) * 2.0;
-    float a = floor(min(f, 1.999));
-    float k = f - a;
-    float s0 = TSA_BaseSlice(i, wp) + a;
-    float s1 = min(s0 + 1.0, TSA_BaseSlice(i, wp) + 2.0);
-
-    // One array since the px flip: the 512 branch retired with its array.
-    float3 cA = TSA_SAMPLE_KIT(uv, s0, duvx, duvy).rgb;
-    float3 cB = TSA_SAMPLE_KIT(uv, s1, duvx, duvy).rgb;
-    return lerp(cA, cB, k);
+    float slice = TSA_Slice(i, wp, intensity);
+    return TSA_SAMPLE_KIT(uv, slice, duvx, duvy).rgb;
 }
 
 // THE SPLAT WARP (terrain-fidelity 3b, seat ruling t16): the splats' half-metre texels stair-step every
@@ -285,10 +288,15 @@ void TSA_GroundWeights(float2 wp, float2 wpx, float2 uv, float e,
     // The sea's floor binds the same six through TerrainSplatSurface.WriteGroundFloor, the
     // same writer, so it never samples a default either.
 
+    // Fairways carry the inverse lawn weight in grass. Let the lawn own the interior.
+    p[0] *= 1.0 - saturate(p[18] * (255.0 / 32.0));
     float paintSum = p[0]  + p[1]  + p[2]  + p[3]  + p[4]  + p[5]  + p[6]
                    + p[7]  + p[8]  + p[9]  + p[10] + p[11] + p[12] + p[13]
                    + p[14] + p[15] + p[16] + p[17] + p[18] + p[19] + p[20] + p[21] + p[22] + p[23];
-    float paintTotal = saturate(paintSum);
+    // A ladder byte controls the step independently of how much base remains.
+    // Only these five land covers close up early. Beds and shore keep their old shares.
+    float cover = p[0] + p[18] + p[21] + p[22] + p[23];
+    float paintTotal = saturate(paintSum - cover + cover * (255.0 / 32.0));
     // The painted share (paintTotal) is distributed by each channel's fraction of the
     // whole (p / paintSum) — in BOTH regimes, so the weights below always sum to 1.
     // Normalising only above 1 would leave partial paint summing to
@@ -303,9 +311,7 @@ void TSA_GroundWeights(float2 wp, float2 wpx, float2 uv, float e,
             float basePart  = w[mi] * baseKeep;          // band ground, ladder base (0.5)
             float paintPart = p[mi] * norm * paintTotal; // painted, ladder = channel value
             w[mi] = basePart + paintPart;
-            intensity[mi] = w[mi] > 1e-4
-                ? (0.5 * basePart + saturate(p[mi]) * paintPart) / w[mi]
-                : 0.5;
+            intensity[mi] = p[mi] > 0.0 ? p[mi] : 0.5;
         }
     }
 }

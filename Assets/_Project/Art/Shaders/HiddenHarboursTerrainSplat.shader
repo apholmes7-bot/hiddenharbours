@@ -422,23 +422,8 @@ Shader "HiddenHarbours/TerrainSplat"
                 float2 t = floor(frac(TSA_MatUV(i, wp)) * TL6_TILE);
                 int2 T = int2((int)t.x, (TL6_TILE - 1) - (int)t.y);   // the array's rows run up the tile, the rig's down
 
-                float f = saturate(intensity) * 2.0;
-                float a = floor(min(f, 1.999));
-                float k = f - a;
-                int s0 = (int)(TSA_BaseSlice(i, wp) + a);
-                int s1 = (int)min(s0 + 1.0, TSA_BaseSlice(i, wp) + 2.0);
-
-                // One relight body, run once or twice: the relight is large, and two inlined copies
-                // would double the program for a step most texels never blend.
-                int steps = k > 1e-3 ? 2 : 1;
-                float3 c = float3(0, 0, 0);
-                [loop]
-                for (int st = 0; st < steps; st++)
-                {
-                    float share = steps == 1 ? 1.0 : (st == 0 ? 1.0 - k : k);
-                    c += share * TL6SrgbToLinear(TL6Relight(st == 0 ? s0 : s1, T, W, sky, occ, skyv));
-                }
-                return c;
+                int slice = (int)TSA_Slice(i, wp, intensity);
+                return TL6SrgbToLinear(TL6Relight(slice, T, W, sky, occ, skyv));
             }
 
             // The relight's sky, once per fragment. The sun is the day/night cycle's while it runs,
