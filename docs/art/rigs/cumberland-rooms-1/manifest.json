@@ -1,0 +1,44 @@
+{
+ "kit": "cumberland-rooms-1",
+ "pixelsPerMetre": 32,
+ "elevationDeg": 40,
+ "pivot": "the building’s ground point at that storey’s floor, in pixels from the picture’s top left",
+ "sortsAt": "metres up the screen from the ground point; a metre is 0.643 of a unit there",
+ "bytes": 1941616,
+ "rooms": {
+  "CmbRoom_clubhouse": {
+   "building": "structure.cmb_clubhouse",
+   "storey": "ground",
+   "sheet": "sheets/CmbRoom_clubhouse.png",
+   "size": [ 844, 419 ],
+   "pivot": [ 550, 229 ],
+   "bytes": 1414544,
+   "sha256": "20a04f0c5acde06202dc66dc4a904fd085234f285a02b62efce802213393267c",
+   "strips": {
+    "sheet": "sheets/CmbRoom_clubhouse_parts.png",
+    "size": [ 724, 182 ],
+    "bytes": 527072,
+    "sha256": "7fed8fdd1dc46a4114a358a79c8d1079a27fff6275ab3b5feb3ed0cbc5def1cd",
+    "pieces": [
+     { "id": "part1", "rect": [ 0, 0, 6, 182 ], "pivot": [ 259, 1 ], "sortsAt": -8.8 },
+     { "id": "part3", "rect": [ 7, 0, 4, 170 ], "pivot": [ 170, -11 ], "sortsAt": -8.8 },
+     { "id": "part4", "rect": [ 12, 0, 4, 170 ], "pivot": [ 82, -11 ], "sortsAt": -8.8 },
+     { "id": "part2", "rect": [ 17, 0, 6, 161 ], "pivot": [ 259, 162 ], "sortsAt": 0 },
+     { "id": "part17", "rect": [ 24, 0, 6, 121 ], "pivot": [ 35, 162 ], "sortsAt": 1.95 },
+     { "id": "part16", "rect": [ 31, 0, 6, 33 ], "pivot": [ 35, 41 ], "sortsAt": 0.4 },
+     { "id": "part14", "rect": [ 38, 0, 62, 29 ], "pivot": [ 256, 35 ], "sortsAt": 0.34 },
+     { "id": "part15", "rect": [ 101, 0, 133, 29 ], "pivot": [ 165, 35 ], "sortsAt": 0.34 },
+     { "id": "part5", "rect": [ 235, 0, 221, 28 ], "pivot": [ 538, 51 ], "sortsAt": 1.14 },
+     { "id": "part6", "rect": [ 457, 0, 29, 28 ], "pivot": [ 285, 51 ], "sortsAt": 1.14 },
+     { "id": "part10", "rect": [ 487, 0, 53, 28 ], "pivot": [ 256, -62 ], "sortsAt": -4.36 },
+     { "id": "part7", "rect": [ 541, 0, 50, 28 ], "pivot": [ 255, -7 ], "sortsAt": -1.66 },
+     { "id": "part8", "rect": [ 592, 0, 59, 28 ], "pivot": [ 176, -7 ], "sortsAt": -1.66 },
+     { "id": "part11", "rect": [ 652, 0, 4, 28 ], "pivot": [ 172, -62 ], "sortsAt": -4.36 },
+     { "id": "part12", "rect": [ 657, 0, 53, 28 ], "pivot": [ 168, -62 ], "sortsAt": -4.36 },
+     { "id": "part9", "rect": [ 711, 0, 8, 28 ], "pivot": [ 88, -7 ], "sortsAt": -1.66 },
+     { "id": "part13", "rect": [ 720, 0, 4, 28 ], "pivot": [ 84, -62 ], "sortsAt": -4.36 }
+    ]
+   }
+  }
+ }
+}

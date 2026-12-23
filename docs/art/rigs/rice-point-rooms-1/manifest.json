@@ -1,0 +1,30 @@
+{
+ "kit": "rice-point-rooms-1",
+ "pixelsPerMetre": 32,
+ "elevationDeg": 40,
+ "pivot": "the building’s ground point at that storey’s floor, in pixels from the picture’s top left",
+ "sortsAt": "metres up the screen from the ground point; a metre is 0.643 of a unit there",
+ "bytes": 922896,
+ "rooms": {
+  "RptRoom_net_loft": {
+   "building": "structure.rpt_net_loft",
+   "storey": "ground",
+   "sheet": "sheets/RptRoom_net_loft.png",
+   "size": [ 260, 410 ],
+   "pivot": [ 130, 263 ],
+   "bytes": 426400,
+   "sha256": "c73ecc04830bc62d920123ebda0c4243ce1cb0511fb2fd2cc4a57b1e3016ad53",
+   "strips": { "sheet": "sheets/RptRoom_net_loft_parts.png", "size": [ 133, 113 ], "bytes": 60116, "sha256": "74ad689bf919342fc30722c16aa86325849c632dbc697cd8cca176a34f4dcd35", "pieces": [ { "id": "stairRail", "rect": [ 0, 0, 133, 113 ], "pivot": [ 48, 230 ], "sortsAt": 5.72 } ] }
+  },
+  "RptRoom_net_loft_upper": {
+   "building": "structure.rpt_net_loft",
+   "storey": "upper",
+   "sheet": "sheets/RptRoom_net_loft_upper.png",
+   "size": [ 260, 407 ],
+   "pivot": [ 130, 260 ],
+   "bytes": 423280,
+   "sha256": "61a26e266e3674eac17d0c3e55f7cab1c31fd160046d9a89e4be8de6c87edb40",
+   "strips": { "sheet": "sheets/RptRoom_net_loft_upper_parts.png", "size": [ 131, 25 ], "bytes": 13100, "sha256": "7fce4e261161c04294b01f7906b2da3310731071a79f1553de49b30b9d299426", "pieces": [ { "id": "rail1", "rect": [ 0, 0, 131, 25 ], "pivot": [ 48, 141 ], "sortsAt": 5.65 } ] }
+  }
+ }
+}
