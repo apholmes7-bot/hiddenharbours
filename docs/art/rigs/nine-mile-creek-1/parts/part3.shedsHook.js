@@ -16,22 +16,27 @@
   };
   /* each owner's finish. body, front, roof, door, trim: ramps by name (NmcStores.RAMP or G.BODY); wall: [kind, repairs]; add: what the owner built or hung */
   const FIN = {
-    leo: { body: 'blueS', wall: ['batten', [[2, 4, 3.4, 9, 1]]], roof: ['nmRoofSlate', 'nmShingleE'], trim: 'trimW', door: 'trimW', add: ['stair', 'buoysR'], buoys: ['trimW', 'red', 'yel'] },
-    marie: { body: 'barn', wall: ['board', [[2, 5, 0, 1.4, 1]]], roof: ['nmTar', 'nmShingleC'], trim: 'trimW', door: 'trimW', add: ['buoysL', 'bench'], buoys: ['yel', 'navy', 'yel'], side: 'shingle' },
+    leo: { body: 'blueS', wall: ['batten', [[2, 4, 3.4, 9, 1]]], roof: ['nmRoofSlate', 'nmShingleE'], trim: 'trimW', door: 'trimW', add: ['stair', 'buoysR', 'loftLight'] },
+    marie: { body: 'barn', wall: ['board', [[2, 5, 0, 1.4, 1]]], roof: ['nmTar', 'nmShingleC'], trim: 'trimW', door: 'trimW', add: ['buoysL', 'bench'], side: 'shingle' },
     yvette: { body: 'shingleG', wall: ['shingle', [[6, 9, 2.6, 4.1, 1]]], roof: ['nmRoofCedar', 'nmShingleB'], trim: 'teal', door: 'teal', add: ['net', 'oilskins'] },
-    ross: { body: 'butter', wall: ['clap', [[0.4, 1.0, 0.6, 1.5, -1]]], roof: ['nmRoofGreen', 'nmSeam'], trim: 'awnG', door: 'awnG', add: ['leanE', 'buoysL'], buoys: ['awnG', 'trimW', 'prodO'] },
+    ross: { body: 'butter', wall: ['clap', [[0.4, 1.0, 0.6, 1.5, -1]]], roof: ['nmRoofGreen', 'nmSeam'], trim: 'awnG', door: 'awnG', add: ['leanE', 'buoysL'] },
     hughie: { body: 'nmTar', wall: ['tar', [[3, 4, 2.6, 3.8, 1], [0, 1, 0.4, 1.55, 1]]], roof: ['rust', 'nmCorr'], trim: 'shingle', door: 'shingle', add: ['trapsR'] },
-    celeste: { body: 'clapT', wall: ['clap', [[2.9, 3.8, 0.5, 1.3, 1]]], roof: ['nmRoofBrown', 'nmShingleA'], trim: 'cream', door: 'prodO', add: ['buoysL', 'flowers'], buoys: ['prodO', 'trimW', 'teal'] },
+    celeste: { body: 'clapT', wall: ['clap', [[2.9, 3.8, 0.5, 1.3, 1]]], roof: ['nmRoofBrown', 'nmShingleA'], trim: 'cream', door: 'prodO', add: ['buoysL', 'flowers'] },
     alma: { body: 'trimW', side: 'shingle', wall: ['board', [[1, 3, 0.4, 1.3, -1]]], roof: ['nmRoofRed', 'nmShingleD'], trim: 'navy', door: 'navy', add: ['net'] },
     dan: { body: 'shingle', wall: ['board', [[0, 2, 0.4, 2.2, 1]]], roof: ['nmRoofMoss', 'nmShingleB'], trim: 'shingleG', door: 'prodY', add: ['oilskins'], tarp: true },
-    bait: { body: 'galv', wall: ['corr', [[1, 2, 0.4, 2.1, -1]]], roof: ['steel', 'nmSeam'], trim: 'trimW', door: 'blueS', add: ['barrels'] },
-    trapstore: { body: 'clapG', wall: ['batten', [[10, 13, 0.45, 2.0, -1]]], roof: ['nmRoofBrown', 'nmShingleC'], trim: 'cream', door: 'cream', add: ['leanW', 'trapsR'] },
+    bait: { body: 'galv', wall: ['corr', [[1, 2, 0.4, 2.1, -1]]], roof: ['steel', 'nmSeam'], trim: 'trimW', door: 'blueS', add: ['barrels', 'doorCrack'] },
+    trapstore: { body: 'clapG', wall: ['batten', [[10, 13, 0.45, 2.0, -1]]], roof: ['nmRoofBrown', 'nmShingleC'], trim: 'cream', door: 'cream', add: ['leanW', 'trapsR', 'lowLight'] },
   };
+  /* the owners' own buoy colours: the scheme each boat owner's record names (Assets/_Project/Data/Boats/Owners/*.asset, BuoyScheme), its three
+     colours from the buoy rig itself. checks/check.cjs reads the records again and compares. */
+  const SCHEME = { leo: 'LobsterBoat', marie: 'CapeIslander', yvette: 'CoastalPacket', ross: 'SternTrawler', hughie: 'SideDragger', celeste: 'Tanker', alma: 'Dory', dan: 'Punt' };
+  { const h2 = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), at = (h, t) => '#' + h2(h).map(v => Math.max(0, Math.min(255, Math.round(t < 0 ? v * (1 + t) : v + (255 - v) * t))).toString(16).padStart(2, '0')).join(''); for (const k in SCHEME) { const s = root.BuoyIso.SCHEMES[SCHEME[k]]; FIN[k].buoys = ['pri', 'sec', 'top'].map(p => { const n = 'nmBuoy_' + SCHEME[k] + '_' + p; NS.RAMP[n] = [-0.55, -0.38, -0.2, 0, 0.12, 0.26].map(t => at(s[p], t)); return n; }); } }
   const NAMES = new Set(); const T = (m) => { NAMES.add(m); return 't_' + m; };
   const own = G.assemble, ownMats = G.mats;
   for (const k in NS.RAMP) G.RAMP['t_' + k] = NS.RAMP[k];
   NS.lib.TEX.nmCorr = (u, v) => (md(v, 1.9) < 0.07 ? -1 : md(u, 0.4) < 0.1 ? -1 : (fl(u / 1.2) === 3 && v > 1.9 && v < 3.8 ? 1 : 0)); NS.lib.TEX.nmCorr.nm = 'corr';
   const trap = (C, e, n, z, m) => root.NineMileCreek1.trapModel(C, e, n, z, m);
+  const q0 = (C) => C.hl;
   const ADD = {
     // an outside stair up the east wall to the net loft's own door
     stair(C, q) { const e0 = q.hw + 0.12, e1 = e0 + 0.95, k = 11, n0 = -q.hl + 0.5, zt = q.eave - 0.9, dn = 0.36; for (let i = 0; i < k; i++) { const z = (i + 1) * zt / k; box(C, e0, e1, n0 + i * dn, n0 + (i + 1) * dn + 0.04, z - 0.08, z, 'nmCanvas', { tag: 'nm.stair', topB: 1 }); box(C, e0, e1, n0 + (i + 1) * dn, n0 + (i + 1) * dn + 0.03, z - 0.08, z + zt / k - 0.05, 'nmCanvas', { tag: 'nm.stair', b: -1 }); }
@@ -47,6 +52,10 @@
     net(C, q) { const s = q.dw / 2 + 0.2, a = s, b = q.hw - 0.08, n = -q.hl - 0.1, z = q.fz + 2.3; if (b - a < 0.4) return; F(C, [[a, n - 0.12, z - 1.75], [b, n - 0.16, z - 1.55], [b, n, z], [a, n, z]], 'nmTarpG', { tag: 'nm.net', tex: NET, uv: [[0, 0], [b - a, 0.2], [b - a, 1.75], [0, 1.75]] }); stick(C, [a - 0.08, n, z], [b + 0.06, n, z], 0.09, 'cedarN', { tag: 'nm.netPole' }); for (let e = a + 0.12; e < b; e += 0.3) box(C, e - 0.05, e + 0.05, n - 0.08, n, z - 0.07, z + 0.06, 'prodO', { tag: 'nm.netFloat' }); },
     oilskins(C, q) { const a = -q.hw + 0.05, n = -q.hl - 0.05, b = a - 1.55, z = 2.0; stick(C, [b, n - 0.1, 0], [b, n - 0.1, z + 0.15], 0.1, 'shingleG', { tag: 'nm.linePost' }); stick(C, [b, n - 0.1, z], [a, n, z + 0.05], 0.035, 'wood', { tag: 'nm.line' }); coat(C, b + 0.42, n - 0.06, z - 0.02, 'nmOil'); coat(C, b + 1.12, n - 0.04, z, 'prodO'); },
     trapsR(C, q) { const e = q.hw - 0.45, n = -q.hl - 0.5; trap(C, e, n, 0, 'nmWireY'); trap(C, e - 0.06, n + 0.02, 0.36, 'nmWireG'); trap(C, e + 0.05, n, 0.72, 'nmWireY'); },
+    /* the three big barns' lights, one kind each: a loft window, a crack between the doors, a low window by the lean-to */
+    pane(C, e, z, w, h) { const n = -q0(C) - 0.02; box(C, e - w / 2 - 0.09, e + w / 2 + 0.09, n - 0.05, n, z - 0.09, z + h + 0.09, 'trimW', { tag: 'nm.barnSash' }); F(C, [[e - w / 2, n - 0.06, z], [e + w / 2, n - 0.06, z], [e + w / 2, n - 0.06, z + h], [e - w / 2, n - 0.06, z + h]], 'glass', { tag: 'nm.barnGlass' }); box(C, e - 0.035, e + 0.035, n - 0.09, n - 0.06, z, z + h, 'trimW', { tag: 'nm.barnSash' }); box(C, e - w / 2, e + w / 2, n - 0.09, n - 0.06, z + h / 2 - 0.035, z + h / 2 + 0.035, 'trimW', { tag: 'nm.barnSash' }); },
+    loftLight(C, q) { C.hl = q.hl; ADD.pane(C, -2.45, 3.95, 0.85, 1.05); }, lowLight(C, q) { C.hl = q.hl; ADD.pane(C, -2.65, 1.45, 0.95, 0.85); },
+    doorCrack(C, q) { const n = -q.hl - 0.09; F(C, [[-0.05, n, q.fz + 0.05], [0.05, n, q.fz + 0.05], [0.05, n, q.fz + q.dh - 0.1], [-0.05, n, q.fz + q.dh - 0.1]], 'dark', { tag: 'nm.barnCrack' }); F(C, [[-q.dw / 2 + 0.15, n, q.fz + 0.0], [q.dw / 2 - 0.15, n, q.fz + 0.0], [q.dw / 2 - 0.15, n, q.fz + 0.08], [-q.dw / 2 + 0.15, n, q.fz + 0.08]], 'dark', { tag: 'nm.barnCrack' }); },
     barrels(C, q) { for (const [e, n, m] of [[q.hw - 0.4, -q.hl - 0.45, 'blue'], [q.hw - 1.05, -q.hl - 0.5, 'blue'], [q.hw - 0.75, -q.hl - 0.95, 'galv']]) { cyl(C, e, n, 0.29, 0, 0.88, 10, m, { tag: 'nm.barrel', top: m, topB: 1 }); cyl(C, e, n, 0.31, 0.56, 0.64, 10, m, { tag: 'nm.barrelHoop', b: -1 }); } },
     flowers(C, q) { const e = q.hw - 0.4, n = -q.hl - 0.42; box(C, e - 0.3, e + 0.3, n - 0.2, n + 0.2, 0, 0.32, 'nmConc', { tag: 'nm.tub', top: 'soil' }); cyl(C, e, n, 0.24, 0.3, 0.6, 8, 'leaf', { tag: 'nm.greens', top: 'red' }); },
   };
@@ -62,5 +71,5 @@
       if (t === 'door.main' && q.mat === 't_' + f.trim && f.door !== f.trim) q.mat = T(f.trim); }
     const L = { out: [], lamps: [], st: [] }, q = { hw: s.hw, hl: s.hl, dw: s.dw, dh: s.dh, fz: s.fH, eave: s.eaveZ, ridge: s.ridgeZ, buoys: f.buoys || ['trimW', 'red', 'yel'], door: f.door }; for (const a of f.add || []) ADD[a](L, q);
     for (const x of L.out) { x.mat = T(x.mat); C.out.push(x); } return C; };
-  root.NmSheds = { FIN, WALL, coat, NET };
+  root.NmSheds = { SCHEME, FIN, WALL, coat, NET };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

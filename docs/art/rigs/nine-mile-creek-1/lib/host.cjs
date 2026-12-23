@@ -7,7 +7,7 @@ const PLAZA = require('../../nmc-main-street-plaza-kit/lib/host.cjs');
 const HOOK = 'nine-mile-creek-1/parts/part3.shedsHook.js';   // this folder's: it has to stand between the wharf kit's two files
 const FIRST = 'nine-mile-creek-1/nineMileCreek1.js';
 /* the kits, in load order: the plaza kit's own list first, then the wharf buildings, the wharf decor, the trees and the figures */
-const KITS = PLAZA.FILES.concat([FIRST, 'wharf-building-kit-v2/wharfBuildingRig2.geo.js', HOOK, 'wharf-building-kit-v2/wharfBuildingRig2.js', 'iso-rig-pack/wharf-decor-iso/wharfDecorRig.js',
+const KITS = PLAZA.FILES.concat([FIRST, 'deck-loop-kit/Art/isoSolid.js', 'deck-loop-kit/Art/buoyIsoRig.js', 'wharf-building-kit-v2/wharfBuildingRig2.geo.js', HOOK, 'wharf-building-kit-v2/wharfBuildingRig2.js', 'iso-rig-pack/wharf-decor-iso/wharfDecorRig.js',
   'treeIsoRig4.js', 'treeMaps4.js', 'treeIsoRig6.js']);
 const BOATS = ['capeIslanderIsoRig.js'];
 const FIGURES = ['character/rig12/Art/characterIsoRig12.js', 'character/rig12/Art/characterIsoRig12.poses.js'];

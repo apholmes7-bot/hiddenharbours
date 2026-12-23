@@ -23,7 +23,7 @@ filter, no compression, pivot = the ground point).
 | `msBandstand_*`, `msFountain_*` | `nm_Bandstand_summer`, `_bare`, `_midwinter`; `nm_Fountain`, `nm_Fountain_dry` | Same place, one shown at a time by season |
 | 61 `trapStack` rows | 34 rows of seven pictures | `replaces` lists the old ids each one takes over; three more are under `removed` |
 | `prop.nmc_buoys_marie`, `prop.nmc_nets_a`, `prop.nmc_baskets` | taken into the buoy and net corners | Listed under `removed` |
-| `Wharf/Decor/<key>` where the plan names one | `nm_clean_<key>` | Same model and ground point, drawn without dither |
+| `Wharf/Decor/<key>`, all 61 | `nm_clean_<key>` | Same model and ground point, drawn without dither, at dir 4. Other harbours that use other facings need those drawn the same way (`cleanDecor(key, dir)`) |
 
 Pictures grow only where this list says so. No street building grows upward past its old ground point or top edge. They are narrower
 where a cafe table used to be part of the picture. The sheds that grow: **Leo's** by an outside stair, 1.1 m past the east wall;
@@ -77,8 +77,8 @@ and it was cut to the old outlines. `nm_snowcap_*` covers loose pieces only.
 | Street buildings, day and night | 23.2 (the pictures they replace: 24.7) |
 | Sheds, day and night | 6.3 (the sheets they replace: 88.1) |
 | Dressings, one season at a time | 1.1 to 5.0 |
-| Every loose piece and snow cap | 3.0 |
-| **New on top of today, worst season** | **8.1** |
+| Every loose piece, the 61 cleaned decor pictures and the snow caps | 3.6 |
+| **New on top of today, worst season** | **8.6** |
 
 ## Not checked
 
@@ -91,9 +91,12 @@ and it was cut to the old outlines. `nm_snowcap_*` covers loose pieces only.
 - The task text lists the ten sheds' presets with `fishPlant`. The ten use `iceHouse` (the bait shed); `fishPlant` is the cold store, an
   eleventh building, which is not changed here.
 
-## Open questions
+## Settled at the review of this pass
 
-1. **May the shops' loose things leave the building pictures?** Recommended: yes. It is the only way flowers can go in winter.
-2. **Should the old decor be redrawn flat everywhere?** Recommended: yes. All 61 models pass at once and other harbours use them too.
-3. **May Leo's stair and the two lean-tos stand outside the old footprints?** Recommended: yes; the plan leaves room for them.
-4. **Do the boats' owners get their own buoy colours on the shed walls?** They are stand-ins now. Recommended: take the game's schemes.
+1. The shops' loose things leave the building pictures.
+2. The old decor is redrawn flat everywhere, all 61.
+3. Leo's stair and the two lean-tos may stand outside the old footprints.
+4. The owners' buoys use the colours the game already has for their boats. All eight owners have a scheme, so no colour of this kit's own is
+   left on a shed wall.
+
+The deck's worn lanes, truck ruts, joints, decked panels and wet patches are flat marks (`blocks: false`) and are hidden under snow.

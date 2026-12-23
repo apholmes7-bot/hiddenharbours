@@ -4,7 +4,7 @@ Rig source for the town's first real street and its working wharf. It loads the 
 them. It writes no prefab, no Def and no scene. What the game side has to do is in `docs/art/nine-mile-creek-1-intake.md`.
 
 ```
-node docs/art/rigs/nine-mile-creek-1/bake.cjs <outDir>     every picture (326), about 45 s on four cores
+node docs/art/rigs/nine-mile-creek-1/bake.cjs <outDir>     every picture (374), about 45 s on four cores
 node docs/art/rigs/nine-mile-creek-1/bake.cjs --facts      manifest.json and plan/*.json, no pictures
 node docs/art/rigs/nine-mile-creek-1/checks/check.cjs      all checks (--today: the starred ones must fail; --prove: broken copies must fail)
 node docs/art/rigs/nine-mile-creek-1/review/sheets.cjs     the review sheets, or name one
@@ -37,7 +37,7 @@ Node 18+, built-ins only. The same seed always draws the same thing: there is no
 - **Decor.** Of the 61 loose wharf pictures, only `toteSingle`, `iceChest` and `toteStack` are at or under 8 % speckle. The rest run
   from 10 to 66 %, and the cause is one thing: the old rig dithers. Its models are good. `NineMileCreek1.cleanDecor(key)` draws
   the same model through the same rig with every face flat, and all 61 then pass (`review/decor-cleaned-2x.png`). The plan uses
-  cleaned pictures; `netPile`, `deckChair`, `trapStack` and `oilDrum` are redrawn because their shapes did not read either.
+  cleaned pictures, and the bake draws all 61; `netPile`, `deckChair`, `trapStack` and `oilDrum` are redrawn because their shapes did not read either.
 
 ## How it is built
 
@@ -49,19 +49,19 @@ Node 18+, built-ins only. The same seed always draws the same thing: there is no
 - **Night pictures** hold warm glass and the shapes standing in it, nothing else. No light is painted.
 - **Dressings** are overlays: only the pixels that differ from the bare front.
 - **Corners are layouts.** A working corner is three to seven separate pieces, so people can walk between them and nothing is baked twice.
+- **Owners' buoys** on the shed walls take the colours of the scheme each owner's record names, from the buoy rig itself. A check reads
+  the eight records again.
 - **The front carries no loose things.** Benches, boards, planters, bicycles and cafe tables were part of today's building pictures.
   They are now pieces of their own, so summer flowers can go away in winter.
 
 ## What still reads wrong
 
-- **The angled cafe and deli windows on the two corner blocks.** They are about 16 pixels wide on screen. A mug and a hanging ham are
-  in them, but a stranger will read the sign.
+- **The angled cafe windows.** Each is about 16 pixels wide on screen and a pier hides part of the glass. The steaming cup reads; the red
+  coffee pot is still a red shape until you know. The deli's sausages and cheese read.
 - **The chandlery's red lantern** can be taken for a float.
-- **The visitor centre and the two porch houses** got a new roof and new windows upstairs; their porches are still dark and bare.
-- **The three big barns show no lit window at night.** Their only glass is under the hood, out of sight.
 - **The boards and cards** are blank or one trade word. At 1x the blank ones are just dark boards.
 - **The turn piece of the rope** (`RopeCorner`) shows its far span as a straight line up the picture. It is not in the plan.
-- **Slush strips** look like laid slabs on fresh snow. They need the painted winter ground under them to blend.
+- **Slush strips** have broken edges and wheel lines now, but they are still single pieces and need the painted winter ground under them.
 - **Snow caps on traps** hide the wire, so a snowed stack reads mostly by its outline.
 - **Two thirds of a flat-roofed block is still roof.** Party walls, wash and a pigeon loft help; from far off it is still a big grey field.
 - **The review scenes are stand-ins.** Ground, light and roof snow there are simple substitutes, not the game's.
