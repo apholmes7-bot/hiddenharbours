@@ -58,7 +58,6 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int i = 0; i < 4; i++) yield return null;
         }
 
-
         [UnityTest]
         public IEnumerator WalkTheDoorsAndCheckBothSides()
         {
@@ -131,7 +130,9 @@ namespace HiddenHarbours.Tests.PlayMode
             Vector2 plant = _plant.transform.position;
             Vector2 parish = hall.transform.position;
             yield return Put(_plant.DoorWorld + Vector2.down);
-            yield return _stage.FrameOn(plant);
+            yield return _stage.FrameOn(_plant.DoorWorld);
+            yield return SampleEntrance();
+
             var lens = _stage.Camera.GetComponent<UnityEngine.Rendering.Universal.PixelPerfectCamera>();
             bool was = lens && lens.enabled;
             float size = _stage.Camera.orthographicSize;
@@ -140,7 +141,8 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 foreach (var (label, hour, season) in new[] {
                     ("noon", 12f, Season.HighSummer), ("dusk", 19.5f, Season.HighSummer),
-                    ("night", 22.5f, Season.HighSummer), ("winter", 12f, Season.HardWinter) })
+                    ("night", 22.5f, Season.HighSummer), ("winter", 12f, Season.HardWinter),
+                    ("start", 5.75f, Season.HardWinter) })
                 {
                     Time.timeScale = 1f;
                     var config = GameServices.Config;
@@ -153,12 +155,16 @@ namespace HiddenHarbours.Tests.PlayMode
                     yield return new WaitForSecondsRealtime(wait + .25f);
                     yield return Shot("Plant-front-" + label, _plant.DoorWorld + Vector2.down,
                         plant + new Vector2(1, 2), 21);
+                    if (label == "start") continue;
                     yield return Shot("Plant-dock-" + label, plant + new Vector2(22, 10),
                         plant + new Vector2(20, 2), 13);
                     yield return Shot("Hall-front-" + label, hall.DoorWorld + Vector2.left,
                         parish + Vector2.up * 3, 11);
                     yield return Shot("Hall-back-" + label, parish + new Vector2(7, 6),
                         parish + Vector2.up * 4, 10);
+                    if (label == "night" || label == "noon")
+                        yield return Shot("Plant-porch-" + label, _plant.DoorWorld + Vector2.down,
+                            _plant.DoorWorld + new Vector2(-3, 2), 6);
                     if (label != "noon") continue;
 
                     yield return Shot("Hall-rooms", parish + Vector2.left * 2, parish, 7.8f);
@@ -175,6 +181,43 @@ namespace HiddenHarbours.Tests.PlayMode
                 _stage.Camera.orthographicSize = size;
                 if (lens) lens.enabled = was;
             }
+        }
+
+        // As in NineMileCreekFrameTimePlayTests, force a draw only when the editor
+        // isn't rendering the camera. Read a single pixel to wait for the GPU.
+        IEnumerator SampleEntrance()
+        {
+            var camera = _stage.Camera;
+            int draws = 0;
+            void Count(UnityEngine.Rendering.ScriptableRenderContext context, Camera rendered)
+            {
+                if (rendered == camera) draws++;
+            }
+
+            Time.timeScale = 1;
+            var probe = _stage.Track(new Texture2D(1, 1, TextureFormat.RGBAHalf, false, true));
+            UnityEngine.Rendering.RenderPipelineManager.endCameraRendering += Count;
+            try { for (int i = 0; i < 60; i++) yield return null; }
+            finally { UnityEngine.Rendering.RenderPipelineManager.endCameraRendering -= Count; }
+            const int count = 240;
+            var ms = new double[count];
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+            double last = 0;
+            for (int i = 0; i < count; i++)
+            {
+                yield return null;
+                if (draws < 30) camera.Render();
+                var previous = RenderTexture.active;
+                RenderTexture.active = camera.targetTexture;
+                try { probe.ReadPixels(new Rect(0, 0, 1, 1), 0, 0, false); }
+                finally { RenderTexture.active = previous; }
+                double now = timer.Elapsed.TotalMilliseconds;
+                ms[i] = now - last;
+                last = now;
+            }
+            System.Array.Sort(ms);
+            Debug.Log($"NMC entrance {_stage.Width}x{_stage.Height} ortho {camera.orthographicSize} " +
+                $"frames {count} autoDraws {draws}/60 mean {last/count:F2} median {ms[count/2]:F2} p95 {ms[count*95/100]:F2} ms");
         }
 
         IEnumerator Shot(string name, Vector2 feet, Vector2 centre, float size)

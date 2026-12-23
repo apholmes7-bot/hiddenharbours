@@ -12,6 +12,27 @@ namespace HiddenHarbours.Tests.EditMode
 {
     public class NmcCommunityHallArtTests
     {
+        [TestCase(true)]
+        [TestCase(false)]
+        public void ReportUniqueBuildingAndEquipmentTextures(bool plant)
+        {
+            var b = plant ? NmcBuildingShells.FishPlant : NmcBuildingShells.CommunityHall;
+            var root = AssetDatabase.LoadAssetAtPath<GameObject>(b.PrefabPath);
+            var front = AssetDatabase.LoadAssetAtPath<StoreFrontDef>(
+                plant ? NmcFishPlantArt.FrontPath : NmcCommunityHallArt.FrontPath);
+            string kit = plant ? "/NineMileCreek/FishPlant/" : "/NineMileCreek/Gym/";
+            var textures = root.GetComponentsInChildren<SpriteRenderer>(true).Select(r => r.sprite)
+                .Concat(front.Pieces.Select(piece => piece.NightSprite))
+                .Where(sprite => sprite).Select(sprite => sprite.texture).Distinct()
+                .Where(t => t.name.StartsWith(b.Name + "_", System.StringComparison.Ordinal)
+                            || AssetDatabase.GetAssetPath(t).Contains(kit)).ToList();
+            Assert.That(textures, Is.Not.Empty);
+            long rgba = textures.Sum(t => 4L * t.width * t.height);
+            long runtime = textures.Sum(t => UnityEngine.Profiling.Profiler.GetRuntimeMemorySizeLong(t));
+            Debug.Log($"NMC textures {b.Name} sheets {textures.Count} RGBA bytes {rgba} runtime {runtime} " +
+                string.Join(", ", textures.Select(t => $"{t.name} {t.width}x{t.height} {t.format}")));
+        }
+
         [Test]
         public void BothRoofsUseTheSameShellRendererPathAsTheWholesalers()
         {
