@@ -88,7 +88,8 @@ worn to earth, and that way stays earth. A stone is laid whole or left out, so n
 
 ## What still reads wrong
 
-- Grass at night: the three steps are nearly one colour. Today's are too.
+- Grass at night: the three steps are nearly one colour. Today's are too. `GroundSeasons.json` carries an optional set of night rows that
+  holds them further apart; the game does not have to use it.
 - Winter without snow: the lawn is told from the field by a paler, smoother tone alone. It is pale enough to look a little like bare
   ground from far off.
 - Heath, tilled, woods, marsh and flats have one tile a step. In a field wider than about 16 m a careful eye finds the ripple and
@@ -99,7 +100,7 @@ worn to earth, and that way stays earth. A stone is laid whole or left out, so n
 
 ## Checks
 
-    node checkGround10.js       40 of 40 hold
+    node checkGround10.js       43 of 43 hold
     node checkPaths10.js         8 of 8 hold
 
 They read bytes. They do not say that it looks right, and they do not run the game.

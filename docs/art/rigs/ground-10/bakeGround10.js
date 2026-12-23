@@ -5,7 +5,8 @@
      <Name>[_v2|_v3][_Lo|_Hi].png         the colour map, unlit, opaque
      ..._normal.png  _light.png  _detail.png   the other three, alphas as pass 9's
      TerrainRelight.json                  pass 9's layout, one row per tile of THIS pass (see the intake for joining the two)
-     GroundSeasons.json                   one row per palette of TerrainRelight.json, in its order: five bands for each season
+     GroundSeasons.json                   one row per palette of TerrainRelight.json, in its order: five bands for each season,
+                                          and apart from them nightOption, which nothing has to use
 
    No clock and no unseeded randomness: the same source gives the same bytes, whatever the order or the number of jobs. */
 'use strict';
@@ -22,6 +23,17 @@ function seasons(done) {
   const rows = [];
   for (const { row, roles, cls } of done) roles.forEach((role, i) => { const r = { tile: row.name, palette: i, role, surface: cls[i] }; for (const s of G10.SEASONS) r[s] = G10.ramp(role, s); rows.push(r); });
   return { kit: 'Hidden Harbours ground seasons', version: 1, seasons: G10.SEASONS, bands: 5, order: 'one row per palette of TerrainRelight.json, tile by tile in its order; five bands dark to light', bakedSeason: 'summer', rows };
+}
+/* AN OPTION, NOT A SEASON. At night the three grasses come out nearly one colour. These are grass's own rows again, thin turf a
+   little lighter and rank meadow darker, to be worn only while it is night. The rows above are the ones to use if in doubt. */
+const NIGHT = { grass: [1.15, 1, .76] };
+function nightOption(rows) {
+  const hex = (h, k) => '#' + [1, 3, 5].map(i => Math.min(255, Math.round(parseInt(h.slice(i, i + 2), 16) * k)).toString(16).padStart(2, '0')).join(''), out = [];
+  for (const r of rows) {
+    const T = G10.TILES.find(t => t.name === r.tile), k = NIGHT[T.key]; if (!k) continue;
+    const n = { ...r }; for (const s of G10.SEASONS) n[s] = r[s].map(h => hex(h, k[T.step])); out.push(n);
+  }
+  return out;
 }
 /* bake(dir, {only, jobs, reverse}) -> Promise of the two documents it wrote */
 async function bake(dir, o) {
@@ -40,8 +52,8 @@ async function bake(dir, o) {
   }, year = seasons(out);
   fs.writeFileSync(path.join(dir, 'TerrainRelight.json'), JSON.stringify(relight, null, 1) + '\n');
   /* a row to a line, so a colour change reads as one line in a diff */
-  const { rows, ...head } = year;
-  fs.writeFileSync(path.join(dir, 'GroundSeasons.json'), JSON.stringify(head, null, 1).slice(0, -2) + ',\n "rows": [\n' + rows.map(r => '  ' + JSON.stringify(r)).join(',\n') + '\n ]\n}\n');
+  const { rows, ...head } = year, lines = (q) => q.map(r => '  ' + JSON.stringify(r)).join(',\n');
+  fs.writeFileSync(path.join(dir, 'GroundSeasons.json'), JSON.stringify(head, null, 1).slice(0, -2) + ',\n "rows": [\n' + lines(rows) + '\n ],\n "nightOption": {\n  "use": "optional: these rows in place of the same tile and palette above, at night only; the light still darkens them",\n  "rows": [\n' + lines(nightOption(rows)) + '\n  ]\n }\n}\n');
   return { relight, year };
 }
 module.exports = { bake, seasons };

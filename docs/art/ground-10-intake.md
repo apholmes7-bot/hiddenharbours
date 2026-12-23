@@ -6,15 +6,54 @@ drawn and checked in Node, on a machine without Unity. Line numbers are from `ma
 ## Decide these first
 
 1. **St Peters is painted at full strength.** In `StPetersSplatA.png` every grass cell but three holds 255, and the shader reads 255 as
-   the full step. Take this pass in as it is and the whole island becomes rank meadow. The fields have to be repainted: about 128 for
-   ordinary grass, falling towards 0 beside paths and doors, and 255 only where nobody goes.
+   the full step. Take this pass in as it is and the whole island becomes rank meadow. The fields have to be repainted: 128 for ordinary
+   grass, 255 only where nobody goes. **Thin turf beside paths needs a change in the shader first**, because no painted value can show it
+   today: see "Which painted value gives which step".
 2. **No lawn is painted** on St Peters or Nine Mile Creek. The lawn's place (`SplatE`, blue) is empty there and on Rice Point; only
    Cumberland uses it. The new lawn will not be seen in the village until yards are painted with it.
 3. **Mowing stripes are not drawn anywhere yet.** The brief says that the game draws them live. `YardStyles.cs` names a striped style,
    but no shader draws a stripe. The lawn tiles are plain, so stripes can go over them when that is built.
-4. **Neighbouring steps are cross-faded.** `TSA_SampleMat` mixes two steps by the painted value, so 0.25 shows half of each picture on
-   top of the other: soft doubled marks, and colours outside the palettes. Choosing one step per texel, with the ragged edge that kinds
-   already use against each other, would keep the drawing whole. Paint 0, 128 and 255 until then.
+4. **Neighbouring steps are cross-faded.** `TSA_SampleMat` mixes two steps by the painted strength, so a strength of 0.25 shows half of
+   each picture on top of the other: soft doubled marks, and colours outside the palettes. Choosing one step per texel, with the ragged
+   edge that kinds already use against each other, would keep the drawing whole. Until then paint grass at 128 and 255 only.
+
+## Which painted value gives which step
+
+With the cross-fade gone, the strength picks the nearest step: under a quarter is sparse, a quarter to three quarters is middle, more is
+full. But the strength is not the painted value alone. `TSA_GroundWeights` mixes the paint with the ground that the height gives, and that
+ground always counts as middle. Worked out from the shader's own sums and its default blend settings, not seen in the game:
+
+| Painted value (0 to 255) | Grass, where the height gives grass too | Any other kind, painted over grass |
+|---|---|---|
+| 0 | middle: nothing is painted | not there |
+| 1 to 37 | middle | not there |
+| 38 to 63 | middle | sparse, in scattered clumps on up to a tenth of the ground |
+| 64 to 191 | middle | middle, on a tenth of the ground rising to nine tenths; half of it at 128 |
+| 192 to 206 | middle | full, on nearly all of it |
+| 207 to 217 | full | full, on nearly all of it |
+| 218 to 255 | full | full, on all of it |
+
+So as the shader stands:
+
+- **Thin turf never shows** on ground that the height calls grass. The lowest strength that any value gives there is 0.44.
+- **A kept lawn, a sparse woods floor or a middle heath can never cover the ground.** By the time a kind is solid it is at its full step.
+
+Two rules would put all three steps in the painter's hands:
+
+1. Where a kind is painted at all, its painted value alone picks the step.
+2. A kind takes the whole of the ground from 32 upwards, and only the values below that make its ragged edge.
+
+| Painted value, with both rules | What shows |
+|---|---|
+| 0 | what the height gives, at its middle step |
+| 1 to 31 | the ragged edge, in the sparse step |
+| 32 to 63 | sparse, solid. Paint 48 |
+| 64 to 191 | middle, solid. Paint 128 |
+| 192 to 255 | full, solid. Paint 255 |
+
+**Keep rule 2 to Grass, Lawn, Woodsfloor, Heath and Tilled.** Nine Mile Creek's weed beds are painted mostly below 72 so that they lie
+thin over the bottom, and rule 2 would make them solid. St Peters holds 255 nearly everywhere, so neither rule changes it. Cumberland's
+golf course is the one to look at, because its lawn is painted from 72 to 255.
 
 ## Names, and places on the map
 
@@ -82,6 +121,9 @@ The palette rows, heights and checksums differ between the three, so the choice 
 - The ramp is 81 wide with one row a slice. Four seasons are four sets of rows, or one set filled again when the season turns.
 - To pass slowly from one season to the next, mix the two ramps, not two pictures.
 - Kinds that this pass did not draw have no seasons. They keep the ramp they have.
+- **`nightOption`, at the end of the file, is optional.** At night the three grasses come out nearly one colour. It holds grass's 42 rows
+  again, thin turf 15 % lighter and rank meadow 24 % darker, to be worn at night only. In the kit's own night that takes thin and middle
+  from 4 to 9 apart to 11 to 15, and middle and rank from 3 to 5 apart to 7 to 15. Fade it in with dusk. Leave it out and nothing else changes.
 - **Switch off the winter browning** (about line 680 of the terrain shader) for Grass, Lawn and Marsh once they have a winter set. It
   multiplies them by a warm brown, and over straw that would be done twice.
 

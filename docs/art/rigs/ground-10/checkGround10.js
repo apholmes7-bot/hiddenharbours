@@ -45,7 +45,7 @@ function must(ok, what) { ran++; if (!ok) { bad++; console.log('  FAIL  ' + what
 const f1 = (v) => v.toFixed(1), f2 = (v) => v.toFixed(2);
 
 /* each rule: takes a set {name: {albedo, ..}} plus what it needs, returns a list of complaints (empty = passes) */
-const LIMIT = { lone: 7, colours: 30, step: 8, lawn: 15, point: 3.5, rows: 2, memory: 84 };
+const LIMIT = { lone: 7, colours: 30, step: 8, lawn: 15, point: 3.5, rows: 2, memory: 84, night: 7, lit: 5 };
 const RULE = {
   speckle: (s, names) => names.filter(n => lone(s[n].albedo) > LIMIT.lone).map(n => `${n} ${f1(lone(s[n].albedo))} %`),
   colours: (s, names) => names.filter(n => colours(s[n].albedo) > LIMIT.colours).map(n => `${n} ${colours(s[n].albedo)}`),
@@ -86,6 +86,22 @@ const RULE = {
       const r = S.rows[i]; if (!r) continue; const id = `row ${i} (${t.name} ${p})`; if (r.tile !== t.name || r.palette !== p) out.push(id + ' is out of order');
       for (const q of ['spring', 'summer', 'autumn', 'winter']) { const v = r[q]; if (!Array.isArray(v) || v.length !== 5 || !v.every(c => /^#[0-9a-f]{6}$/.test(c))) { out.push(`${id}: ${q}`); continue; } for (let b = 1; b < 5; b++) if (l(v[b]) <= l(v[b - 1])) out.push(`${id}: ${q}, band ${b} is not lighter than the one below`); }
       if (r.summer.join() !== t.palettes.slice(p * 5, p * 5 + 5).join()) out.push(id + ': summer is not what was baked');
+    }
+    return out;
+  },
+  /* the night option, under the kit's own night: neighbouring grasses at least LIMIT.night apart in every season, and thin turf not
+     brighter than crisp lawn by more than LIMIT.lit, or it would look lit */
+  night: (rows, G10) => {
+    const sky = globalThis.WeatherSky.at({ time: 22.75 }), out = [], rgb = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), lum = (c) => c[0] * .3 + c[1] * .59 + c[2] * .11;
+    for (const q of G10.SEASONS) {
+      const at = (key, step, own) => {
+        const b = G10.build(key, step), n = G10.TILES.find(t => t.key === key && t.step === step).name;
+        b.tile.pals = b.roles.map((r, p) => { const v = own ? rows.find(x => x.tile === n && x.palette === p)[q] : G10.ramp(r, q); if (!TL.CLASS_OF.has(v[2])) TL.CLASS_OF.set(v[2], G10.ROLES[r][0]); return v.map(rgb); });
+        return mean(TL.relight(TL.gbuf(b.tile, { relief: b.relief }), sky));
+      };
+      const g = [0, 1, 2].map(s => at('grass', s, 1)), lawn = at('lawn', 2, 0);
+      for (const k of [0, 1]) if (dist(g[k], g[k + 1]) < LIMIT.night) out.push(`${q}: steps ${k + 1} and ${k + 2} ${f1(dist(g[k], g[k + 1]))}, needs ${LIMIT.night}`);
+      if (lum(g[0]) > lum(lawn) + LIMIT.lit) out.push(`${q}: thin turf ${f1(lum(g[0]) - lum(lawn))} brighter than the lawn, at most ${LIMIT.lit}`);
     }
     return out;
   },
@@ -146,6 +162,10 @@ const RULE = {
 
     head('Seasons: every palette has four sets of five bands, dark to light'); { const c = RULE.seasons(R, S); must(!c.length, `ours, ${S.rows.length} palettes` + (c.length ? ': ' + c.slice(0, 6).join('; ') : '')); }
     for (const [what, fn] of [['two bands swapped', s => { const v = s.rows[3].autumn;[v[1], v[2]] = [v[2], v[1]]; }], ['a row missing', s => s.rows.splice(5, 1)], ['a season missing', s => delete s.rows[2].winter]]) { const s = JSON.parse(JSON.stringify(S)); fn(s); const c = RULE.seasons(R, s); must(c.length > 0, `a spoilt copy fails it: ${what}${c.length ? ' (' + c[0] + ')' : '. IT DID NOT'}`); }
+
+    three(`The night option: the three grasses ${LIMIT.night} apart at night in every season, none of them looking lit`, () => RULE.night(S.nightOption.rows, G10), null, () => RULE.night(S.rows, G10));
+    { const want = S.rows.filter(r => r.tile.startsWith('Grass')).map(r => r.tile + r.palette).join(), l = (h) => parseInt(h.slice(1, 3), 16) * .3 + parseInt(h.slice(3, 5), 16) * .59 + parseInt(h.slice(5), 16) * .11;
+      must(S.nightOption.rows.map(r => r.tile + r.palette).join() === want && S.nightOption.rows.every(r => G10.SEASONS.every(q => r[q].length === 5 && r[q].every((c, b) => /^#[0-9a-f]{6}$/.test(c) && (!b || l(c) > l(r[q][b - 1]))))), 'one row for every grass palette, in order, five bands dark to light'); }
 
     head('Memory: one step with its four maps is 1 MB unpacked (256 x 256 x 4 bytes x 4 maps)');
     const base = Object.values(kit9), mine = {}; for (const t of T) mine[G10.MATS[t.key].name] = (mine[G10.MATS[t.key].name] || 0) + 1;
