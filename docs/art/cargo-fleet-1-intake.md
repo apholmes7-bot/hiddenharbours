@@ -17,6 +17,13 @@ A ship is ready when she has rooms, a walk, and every line of the layout checker
 | Refrigerated ship | 26 | 34 of 34 | yes |
 | Fuel coaster | 13 | 34 of 34 | yes |
 
+## Decided by the owner, 2026-12-23
+
+- **The three ships over the weight aim stay as drawn** until they have been seen running in the game. Trim them only if they prove slow.
+- **The port changes, not the gas tanker.** Her manifold stays where it is; the big port gets one taller loading arm to reach it, 8.43 m over the resting water.
+- **No ship longer than 110 m** until the big ports exist.
+- **The flame over a wave stays** on the gas tanker's sides.
+
 ## Order to take them in
 
 Each step is whole on its own. Start with the small new ones: they touch no existing ship.
@@ -161,7 +168,7 @@ Read from the test files, not run.
 
 - **Hold floors are above the resting water** (coastal packet 2.05, cargo ship 2.55, island coaster 1.25, container coaster 2.16, refrigerated ship 2.02), because the sea would otherwise show through an open hold. The sea needs no mask for them at rest. Sink a loaded ship to her loaded waterline and it does.
 - **Lift the crane or derrick before the covers move.** The rig poses both but does not force the order.
-- **The gas tanker's manifold is 8.43 m over the resting water**; the port study's loading arms expect 5.3 to 6.0 m. The oil products ship's, at 5.66 m, suits them.
+- **The gas tanker's manifold is 8.43 m over the resting water**; the port study's loading arms expect 5.3 to 6.0 m. The port gets one taller arm for her. The oil products ship's, at 5.66 m, suits them.
 - **Cargo places** are at `anchors.cargo` in each walk. The pieces are never part of a hull.
 - Side doors show a clear width near nothing in the character fit table. Every ship in the fleet does; the tool measures along one axis.
 - Only one ship is called a tanker. The word is not in the oil products ship's row, so a search for "tanker" finds one hull.

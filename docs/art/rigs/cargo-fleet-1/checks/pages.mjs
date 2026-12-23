@@ -5,7 +5,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { SHIPS } from '.
 const load = JSON.parse(fs.readFileSync(path.join(KIT, 'cargo/loadings.json'), 'utf8')), f = (v, n = 2) => Number(v).toFixed(n), int = (v) => Math.round(v).toLocaleString('en-GB'), P = (a) => a ? `(${a.x ?? '-'}, ${a.y ?? '-'}, ${a.z ?? '-'})` : '-';
 const T = {   // what the numbers cannot say
   coastal_packet: { title: 'Coastal packet', keeps: 'Low blue hull with a lime line, white rail cap, seven mint covers, blue crane, foremast with a derrick.', gear: 'The seven covers run forward and tip on edge. The crane at the house front reaches the after two thirds of the hold and the derrick the rest. Lift crane and derrick off their rests before the covers move.', dens: 0, top: 6.5, wrong: 'With the house cut away, the open stair tower still stands up behind the rooms. The beam of 10.4 m now counts the rubbing strake.' },
-  tanker: { title: 'Gas tanker', keeps: 'Signal orange, two grey tank covers under a long catwalk, white house aft with a raked bridge front, navy funnel, yellow gear. Her sides carry a white flame over a wave; the letters are gone at the owner’s wish.', gear: 'Four pipes each side at the manifold, one hose crane to starboard. The tank covers do not open.', dens: 0.55, top: 13.6, wrong: 'Her manifold keeps its published height, 8.43 m over the resting water. The port study’s loading arms want 5.3 to 6.0 m, so they do not meet. She is over the weight aim.' },
+  tanker: { title: 'Gas tanker', keeps: 'Signal orange, two grey tank covers under a long catwalk, white house aft with a raked bridge front, navy funnel, yellow gear. Her sides carry a white flame over a wave; the letters are gone at the owner’s wish.', gear: 'Four pipes each side at the manifold, one hose crane to starboard. The tank covers do not open.', dens: 0.55, top: 13.6, wrong: 'Her manifold keeps its published height, 8.43 m over the resting water. The port study’s loading arms want 5.3 to 6.0 m, so the port is to get one taller arm for her. She is over the weight aim.' },
   cargo_ship: { title: 'Cargo ship', keeps: 'New. House amidships, two pairs of masts, eight derricks, four holds.', gear: 'Each hatch has two derricks. Its covers run to one end and tip on edge. Swing the derricks clear first.', dens: 0, top: 8.1, wrong: 'She is the heaviest over the weight aim. At half size her derrick wires thin to a dotted line.' },
   oil_products_ship: { title: 'Oil products ship', keeps: 'New. Harbour red, open pipe deck, catwalk from poop to forecastle, ten tank hatches, two small hose cranes.', gear: 'A manifold amidships on both sides, with a hose crane each side.', dens: 0.8, top: 6.2, wrong: 'Her outline is the closest in the fleet to the container coaster’s (they differ by 15.6 %, and 15 % is the limit). She is a little over the weight aim.' },
   island_coaster: { title: 'Island coaster', keeps: 'New. Small green ship, one hold, one derrick, house aft.', gear: 'One derrick on the foremast serves the whole hold. Covers run to one end and tip on edge.', dens: 0, top: 4.4, wrong: 'Her hold floor is high for so small a ship, because the sea would show through a deeper one.' },
@@ -93,6 +93,13 @@ A ship is ready when she has rooms, a walk, and every line of the layout checker
 | Ship | Rooms | Layout checker | Ready |
 |---|---|---|---|
 ${all.map((s) => `| ${s.t.title} | ${s.w.house.rooms.length} | ${/^(coastal_packet|tanker)$/.test(s.id) ? '33 of 34; B20 waits for the old file to go' : '34 of 34'} | ${/^(coastal_packet|tanker)$/.test(s.id) ? 'yes, once the old gameplay file is removed' : 'yes'} |`).join('\n')}
+
+## Decided by the owner, 2026-12-23
+
+- **The three ships over the weight aim stay as drawn** until they have been seen running in the game. Trim them only if they prove slow.
+- **The port changes, not the gas tanker.** Her manifold stays where it is; the big port gets one taller loading arm to reach it, ${f(tk.a.manifold[0].z - tk.G.DWL)} m over the resting water.
+- **No ship longer than 110 m** until the big ports exist.
+- **The flame over a wave stays** on the gas tanker's sides.
 
 ## Order to take them in
 
@@ -186,7 +193,7 @@ Read from the test files, not run.
 
 - **Hold floors are above the resting water** (${all.filter((s) => s.a.cargo[0].kind === 'hold').map((s) => s.t.title.toLowerCase() + ' ' + f(s.a.cargo[0].z)).join(', ')}), because the sea would otherwise show through an open hold. The sea needs no mask for them at rest. Sink a loaded ship to her loaded waterline and it does.
 - **Lift the crane or derrick before the covers move.** The rig poses both but does not force the order.
-- **The gas tanker's manifold is ${f(tk.a.manifold[0].z - tk.G.DWL)} m over the resting water**; the port study's loading arms expect 5.3 to 6.0 m. The oil products ship's, at ${f(all[3].a.manifold[0].z - all[3].G.DWL)} m, suits them.
+- **The gas tanker's manifold is ${f(tk.a.manifold[0].z - tk.G.DWL)} m over the resting water**; the port study's loading arms expect 5.3 to 6.0 m. The port gets one taller arm for her. The oil products ship's, at ${f(all[3].a.manifold[0].z - all[3].G.DWL)} m, suits them.
 - **Cargo places** are at \`anchors.cargo\` in each walk. The pieces are never part of a hull.
 - Side doors show a clear width near nothing in the character fit table. Every ship in the fleet does; the tool measures along one axis.
 - Only one ship is called a tanker. The word is not in the oil products ship's row, so a search for "tanker" finds one hull.

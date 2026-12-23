@@ -76,7 +76,7 @@ Signal orange, two grey tank covers under a long catwalk, white house aft with a
 
 **Loading.** Four pipes each side at the manifold, one hose crane to starboard. The tank covers do not open.
 
-**Still reads wrong.** Her manifold keeps its published height, 8.43 m over the resting water. The port study’s loading arms want 5.3 to 6.0 m, so they do not meet. She is over the weight aim.
+**Still reads wrong.** Her manifold keeps its published height, 8.43 m over the resting water. The port study’s loading arms want 5.3 to 6.0 m, so the port is to get one taller arm for her. She is over the weight aim.
 
 ## Cargo ship
 
