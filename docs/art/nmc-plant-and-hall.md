@@ -25,3 +25,11 @@ sheet at 100/255 opacity. The sign and outside lamps can light after closing.
 The board reads THE PARISH HALL from `lot.nmc_parish_hall`. Eight existing gym
 sprites sit over the fitted layout. Both buildings use the wholesalers' shell
 renderer and material. Main has no separate roof snow mask for these four shells.
+
+## Unplaced building art
+
+- `NmcVehicleDealer` has offers and a planned key scene, with no placed showroom or assigned lot. Site the proposed 36 × 28 m lot, check road access and fit a seller counter and vehicle handover.
+- `NmcIndustrialShed` has a seller and offers but no assigned repair yard. Site the proposed 48 × 36 m yard, check truck turns and fit the shed, loading space, counter and handover.
+- `NmcGymHall` has no separate lot. The gym occupies the 8 × 6 m back room on the wharf plan’s parish lot. A standalone gym needs a siting decision and a new entrance and interior plan.
+
+See [dealer lot](../world/nmc-dealer-lot.md), [gym](../world/nmc-gym.md) and `KeyScene_nmc_wharf`.
