@@ -101,7 +101,7 @@
   };
   // one ship's own table: the ids she wears in order, and one tired version of one of them
   const R7=(v)=>Array.isArray(v)?v:mix(v), _pal={};
-  function tired(p,o){ const w=(r,l,c)=>R7(r).map(h=>{ const [L_,C,H_]=hex2lch(h); return lch2hex(clamp01(L_*(1-l)+0.66*l),C*c,H_); }), q=Object.assign({},p); for(const k of ['hull','boot','line','funnel','band','gear']) q[k]=w(p[k],k==='hull'?0.30:0.18,0.62); q.house=w(p.house,0.10,1.2).map(h=>{ const [L_,C]=hex2lch(h); return lch2hex(L_*0.95,Math.max(C,0.022),88); }); q.deck=mix('#75604f'); q.hatch=w(p.hatch,0.2,0.6); q.hullE=mix('#8a4a2c'); q.hullP=mix(o.patch||'#7f5a4a'); q.houseE=mix('#9a6642'); return q; }
+  function tired(p,o){ const w=(r,l,c)=>R7(r).map(h=>{ const [L_,C,H_]=hex2lch(h); return lch2hex(clamp01(L_*(1-l)+0.66*l),C*c,H_); }), q=Object.assign({},p); for(const k of ['hull','boot','line','funnel','band','gear']) q[k]=w(p[k],k==='hull'?(o.l||0.30):0.18,0.62); q.house=w(p.house,0.10,1.2).map(h=>{ const [L_,C]=hex2lch(h); return lch2hex(L_*0.95,Math.max(C,0.022),88); }); q.deck=mix('#75604f'); q.hatch=w(p.hatch,0.2,0.6); q.hullE=mix('#8a4a2c'); q.hullP=mix(o.patch||'#7f5a4a'); q.houseE=mix('#9a6642'); return q; }
   const SCHEMES={}; for(const id of WEARS.schemes){ if(!FLEET[id]&&!(WEARS.own||{})[id]) throw new Error('scheme '+id); SCHEMES[id]=Object.assign({ id },(WEARS.own||{})[id]||FLEET[id]); }
   SCHEMES[WEARS.tired.id]=Object.assign({ id:WEARS.tired.id, worn:WEARS.tired.of }, tired(SCHEMES[WEARS.tired.of],WEARS.tired),{ name:SCHEMES[WEARS.tired.of].name+', tired', note:SCHEMES[WEARS.tired.of].name+' after hard years: chalked, browned at the edges, the deck worn through, mended plates of another shade' });
   const schemeIds=Object.keys(SCHEMES), defaultScheme=schemeIds[0];

@@ -291,7 +291,7 @@
   function hold(h){ HOLDS.push(h); const { hx,y0,y1,zf,zc,dz }=h, W=0.20, X=hx, mc=h.cm||'house'; h.stow=h.stow||'fwd'; const sl=h.slot||0.44, sp=h.n*sl+0.35; const pd=h.pad||W; h.o0=h.stow==='aft'?y0+sp:y0+pd; h.o1=h.stow==='fwd'?y1-sp:y1-pd; const o0=h.o0, o1=h.o1, dk=h.dk||'main';
     ob(dk,-X,X,y0,y1); at('main_deck','fit');
     for(const s of [-1,1]){ add(pX([],s,s*X,y0,y1,dz,zc,mc,-0.1)); add(pX([],-s,s*(X-W),o0,o1,dz-0.10,zc,mc,-1.0)); add(pZ([],1,zc,s>0?X-W:-X,s>0?X:-X+W,y0,y1,mc,0.3)); add(box(s>0?X:-X-0.14,s>0?X+0.14:-X,y0,y1,zc-0.16,zc-0.04,mc,{bs:-0.2,bt:0.4,bot:1}));
-      const n=Math.round((y1-y0)/1.5); for(let i=0;i<=n;i++){ const y=lerp(y0+0.15,y1-0.15,i/n); for(const e of [-0.03,0.03]) add(fc([],[[s*X,y+e,dz],[s*(X+0.34),y+e,dz],[s*(X+0.12),y+e,zc-0.16],[s*X,y+e,zc-0.16]],mc,-0.7,0,[0,e,0])); add(fc([],[[s*(X+0.34),y-0.03,dz],[s*(X+0.34),y+0.03,dz],[s*(X+0.12),y+0.03,zc-0.16],[s*(X+0.12),y-0.03,zc-0.16]],mc,0.2,0,[s,0,0.3])); }
+      const n=Math.round((y1-y0)/(L>80?2.4:1.5)); for(let i=0;i<=n;i++){ const y=lerp(y0+0.15,y1-0.15,i/n); for(const e of [-0.03,0.03]) add(fc([],[[s*X,y+e,dz],[s*(X+0.34),y+e,dz],[s*(X+0.12),y+e,zc-0.16],[s*X,y+e,zc-0.16]],mc,-0.7,0,[0,e,0])); add(fc([],[[s*(X+0.34),y-0.03,dz],[s*(X+0.34),y+0.03,dz],[s*(X+0.12),y+0.03,zc-0.16],[s*(X+0.12),y-0.03,zc-0.16]],mc,0.2,0,[s,0,0.3])); }
       ob(dk,s*X,s*(X+0.30),y0,y1); }
     add(pY([],-1,y0,-X,X,dz,zc,mc,-0.1)); add(pY([],1,y1,-X,X,dz,zc,mc,-0.1)); add(pY([],1,o0,-X+W,X-W,dz-0.10,zc,mc,-1.0)); add(pY([],-1,o1,-X+W,X-W,dz-0.10,zc,mc,-1.0)); add(pZ([],1,zc,-X+W,X-W,y0,o0,mc,0.2)); add(pZ([],1,zc,-X+W,X-W,o1,y1,mc,0.2));
     for(let k=0;k<h.n;k++){ const y=h.stow==='fwd'?o1+0.2+sl*k:o0-0.2-sl*k; if(k%2===0) for(const s of [-1,1]) add(box(s*(X-0.5)-0.10,s*(X-0.5)+0.10,y-0.05,y+0.05,zc,zc+0.10,'iron',{bt:0.6})); }
@@ -432,7 +432,7 @@
   };
   // one ship's own table: the ids she wears in order, and one tired version of one of them
   const R7=(v)=>Array.isArray(v)?v:mix(v), _pal={};
-  function tired(p,o){ const w=(r,l,c)=>R7(r).map(h=>{ const [L_,C,H_]=hex2lch(h); return lch2hex(clamp01(L_*(1-l)+0.66*l),C*c,H_); }), q=Object.assign({},p); for(const k of ['hull','boot','line','funnel','band','gear']) q[k]=w(p[k],k==='hull'?0.30:0.18,0.62); q.house=w(p.house,0.10,1.2).map(h=>{ const [L_,C]=hex2lch(h); return lch2hex(L_*0.95,Math.max(C,0.022),88); }); q.deck=mix('#75604f'); q.hatch=w(p.hatch,0.2,0.6); q.hullE=mix('#8a4a2c'); q.hullP=mix(o.patch||'#7f5a4a'); q.houseE=mix('#9a6642'); return q; }
+  function tired(p,o){ const w=(r,l,c)=>R7(r).map(h=>{ const [L_,C,H_]=hex2lch(h); return lch2hex(clamp01(L_*(1-l)+0.66*l),C*c,H_); }), q=Object.assign({},p); for(const k of ['hull','boot','line','funnel','band','gear']) q[k]=w(p[k],k==='hull'?(o.l||0.30):0.18,0.62); q.house=w(p.house,0.10,1.2).map(h=>{ const [L_,C]=hex2lch(h); return lch2hex(L_*0.95,Math.max(C,0.022),88); }); q.deck=mix('#75604f'); q.hatch=w(p.hatch,0.2,0.6); q.hullE=mix('#8a4a2c'); q.hullP=mix(o.patch||'#7f5a4a'); q.houseE=mix('#9a6642'); return q; }
   const SCHEMES={}; for(const id of WEARS.schemes){ if(!FLEET[id]&&!(WEARS.own||{})[id]) throw new Error('scheme '+id); SCHEMES[id]=Object.assign({ id },(WEARS.own||{})[id]||FLEET[id]); }
   SCHEMES[WEARS.tired.id]=Object.assign({ id:WEARS.tired.id, worn:WEARS.tired.of }, tired(SCHEMES[WEARS.tired.of],WEARS.tired),{ name:SCHEMES[WEARS.tired.of].name+', tired', note:SCHEMES[WEARS.tired.of].name+' after hard years: chalked, browned at the edges, the deck worn through, mended plates of another shade' });
   const schemeIds=Object.keys(SCHEMES), defaultScheme=schemeIds[0];
@@ -496,6 +496,8 @@
         .concat(PARTS.map(p=>{ const o={ id:p.id, group:'tag', tag:p.tag, state:p.group||p.state, lv:p.lv||'rigging', ro:p.ro||'part', pivot:p.pivot.map(q3), axis:p.axis.map(q3), note:p.note||'' }; if(p.range) o.range=p.range; if(p.pivotOpen) o.pivotOpen=p.pivotOpen.map(q3); if(p.pose){ o.slew={ stowed:p.stow[0], working:p.work[0] }; o.luff={ stowed:p.stow[1], working:p.work[1], lift:p.lift, min:p.lmin||8, max:p.lmax||82 }; o.boom_m=q3(p.len); o.heel_m=p.heel; o.reach_m=[q3(p.heel+p.len*Math.cos((p.lmax||82)*DEG)),q3(p.heel+p.len*Math.cos((p.lmin||8)*DEG))]; o.range=[Math.min(p.stow[0],p.work[0]),Math.max(p.stow[0],p.work[0])]; o.serves=p.serves||[]; } return o; }))
         .concat([{ id:'door', group:'doorFaces', lv:'house', ro:'wall', kind:'hinge', maxDeg:DOORS[0].maxDeg, note:'doorFaces(t): every outside door’s leaf ('+DOORS.map(d=>d.id).join(', ')+')' }]), states }; }
 
+  // the floor under the low end of a stair (less than 1.9 m clear) is not walked
+  const underStair=(V)=>FL.filter(s=>Math.abs(Math.min(s.za,s.zb)-V.z0)<0.06).map(s=>{ const f=Math.min(1,1.9/Math.abs(s.zb-s.za)), a=s.za<s.zb?s.ya:s.yb, b=s.za<s.zb?s.yb:s.ya, e=lerp(a,b,f); return [s.x0,s.x1,Math.min(a,e),Math.max(a,e)]; });
   let _walk=null;
   function walk(){ if(_walk) return _walk; const G=geometry(), A=[], R=R_, grow=(b)=>rect(b[0]-R,b[2]-R,b[1]+R,b[3]+R), over=(b,x0,x1,y0,y1)=>b[1]+R>x0&&b[0]-R<x1&&b[3]+R>y0&&b[2]-R<y1;
     const zed=(z)=>typeof z==='number'?{ z:q3(z) }:{ ramp:{ axis:z.axis||'y', a0:q3(z.a0), a1:q3(z.a1), z0:q3(z.z0), z1:q3(z.z1) } };
@@ -505,7 +507,7 @@
     for(const s of CLIMBS) A.push(climb(s,s.cutHi,s.cutLo));
     for(const d of DOORS){ const n=DN[d.face], o=d.at+(SIDE_AX(d)?n[0]:n[1])*(R+0.14), i=d.at-(SIDE_AX(d)?n[0]:n[1])*(WALL+R+0.08), a=d.a+R, b=d.b-R; A.push({ id:d.id+'_doorway', cut:'deck', z:q3(d.sill), poly:SIDE_AX(d)?rect(Math.min(o,i),a,Math.max(o,i),b):rect(a,Math.min(o,i),b,Math.max(o,i)), holes:[], door:d.id, note:'through '+d.name.toLowerCase()+': a wall while the leaf is shut' }); }
     for(const lv of Object.keys(LEVELS)){ const V=LEVELS[lv]; for(const r of V.rooms){ const b=[r.x0+R,r.x1-R,r.y0+R,r.y1-R]; if(b[1]-b[0]<0.02||b[3]-b[2]<0.02) throw new Error('room too narrow to walk: '+r.id);
-        A.push({ id:lv+'_'+r.id, cut:lv, z:q3(V.z0), headroom:q3(V.zt-V.z0), poly:rect(b[0],b[2],b[1],b[3]), holes:V.fx.filter(f=>f.hole!==false).map(f=>[f.x0,f.x1,f.y0,f.y1]).concat(V.wells).filter(h=>over(h,...b)).map(grow), room:r.id, note:r.name }); }
+        A.push({ id:lv+'_'+r.id, cut:lv, z:q3(V.z0), headroom:q3(V.zt-V.z0), poly:rect(b[0],b[2],b[1],b[3]), holes:V.fx.filter(f=>f.hole!==false).map(f=>[f.x0,f.x1,f.y0,f.y1]).concat(V.wells).concat(underStair(V)).filter(h=>over(h,...b)).map(grow), room:r.id, note:r.name }); }
       for(const g of V.gaps){ const e=R+0.12; A.push({ id:lv+'_'+g.id, cut:lv, z:q3(V.z0), headroom:q3(V.zt-V.z0), poly:g.ax==='y'?rect(g.a+R,g.at-e,g.b-R,g.at+e):rect(g.at-e,g.a+R,g.at+e,g.b-R), holes:[], door:lv+'_'+g.id, note:'an open doorway' }); } }
     for(const s of FL) A.push(climb(s,s.hi,s.lo)); for(const d of LANDS) A.push({ id:d.id, cut:d.cut||'house', z:q3(d.z), poly:rect(d.x0+R,d.y0+R,d.x1-R,d.y1-R), holes:[], note:d.note||'a half landing inside the closed storey' });
     const on=(a,x,y)=>pip(x,y,a.poly)&&!a.holes.some(h=>pip(x,y,h)), find=(x,y,z,not)=>A.find(a=>!a.kind&&!a.door&&on(a,x,y)&&Math.abs(areaZ(a,x,y)-z)<0.33);

@@ -26,6 +26,8 @@
         .concat(PARTS.map(p=>{ const o={ id:p.id, group:'tag', tag:p.tag, state:p.group||p.state, lv:p.lv||'rigging', ro:p.ro||'part', pivot:p.pivot.map(q3), axis:p.axis.map(q3), note:p.note||'' }; if(p.range) o.range=p.range; if(p.pivotOpen) o.pivotOpen=p.pivotOpen.map(q3); if(p.pose){ o.slew={ stowed:p.stow[0], working:p.work[0] }; o.luff={ stowed:p.stow[1], working:p.work[1], lift:p.lift, min:p.lmin||8, max:p.lmax||82 }; o.boom_m=q3(p.len); o.heel_m=p.heel; o.reach_m=[q3(p.heel+p.len*Math.cos((p.lmax||82)*DEG)),q3(p.heel+p.len*Math.cos((p.lmin||8)*DEG))]; o.range=[Math.min(p.stow[0],p.work[0]),Math.max(p.stow[0],p.work[0])]; o.serves=p.serves||[]; } return o; }))
         .concat([{ id:'door', group:'doorFaces', lv:'house', ro:'wall', kind:'hinge', maxDeg:DOORS[0].maxDeg, note:'doorFaces(t): every outside door’s leaf ('+DOORS.map(d=>d.id).join(', ')+')' }]), states }; }
 
+  // the floor under the low end of a stair (less than 1.9 m clear) is not walked
+  const underStair=(V)=>FL.filter(s=>Math.abs(Math.min(s.za,s.zb)-V.z0)<0.06).map(s=>{ const f=Math.min(1,1.9/Math.abs(s.zb-s.za)), a=s.za<s.zb?s.ya:s.yb, b=s.za<s.zb?s.yb:s.ya, e=lerp(a,b,f); return [s.x0,s.x1,Math.min(a,e),Math.max(a,e)]; });
   let _walk=null;
   function walk(){ if(_walk) return _walk; const G=geometry(), A=[], R=R_, grow=(b)=>rect(b[0]-R,b[2]-R,b[1]+R,b[3]+R), over=(b,x0,x1,y0,y1)=>b[1]+R>x0&&b[0]-R<x1&&b[3]+R>y0&&b[2]-R<y1;
     const zed=(z)=>typeof z==='number'?{ z:q3(z) }:{ ramp:{ axis:z.axis||'y', a0:q3(z.a0), a1:q3(z.a1), z0:q3(z.z0), z1:q3(z.z1) } };
@@ -35,7 +37,7 @@
     for(const s of CLIMBS) A.push(climb(s,s.cutHi,s.cutLo));
     for(const d of DOORS){ const n=DN[d.face], o=d.at+(SIDE_AX(d)?n[0]:n[1])*(R+0.14), i=d.at-(SIDE_AX(d)?n[0]:n[1])*(WALL+R+0.08), a=d.a+R, b=d.b-R; A.push({ id:d.id+'_doorway', cut:'deck', z:q3(d.sill), poly:SIDE_AX(d)?rect(Math.min(o,i),a,Math.max(o,i),b):rect(a,Math.min(o,i),b,Math.max(o,i)), holes:[], door:d.id, note:'through '+d.name.toLowerCase()+': a wall while the leaf is shut' }); }
     for(const lv of Object.keys(LEVELS)){ const V=LEVELS[lv]; for(const r of V.rooms){ const b=[r.x0+R,r.x1-R,r.y0+R,r.y1-R]; if(b[1]-b[0]<0.02||b[3]-b[2]<0.02) throw new Error('room too narrow to walk: '+r.id);
-        A.push({ id:lv+'_'+r.id, cut:lv, z:q3(V.z0), headroom:q3(V.zt-V.z0), poly:rect(b[0],b[2],b[1],b[3]), holes:V.fx.filter(f=>f.hole!==false).map(f=>[f.x0,f.x1,f.y0,f.y1]).concat(V.wells).filter(h=>over(h,...b)).map(grow), room:r.id, note:r.name }); }
+        A.push({ id:lv+'_'+r.id, cut:lv, z:q3(V.z0), headroom:q3(V.zt-V.z0), poly:rect(b[0],b[2],b[1],b[3]), holes:V.fx.filter(f=>f.hole!==false).map(f=>[f.x0,f.x1,f.y0,f.y1]).concat(V.wells).concat(underStair(V)).filter(h=>over(h,...b)).map(grow), room:r.id, note:r.name }); }
       for(const g of V.gaps){ const e=R+0.12; A.push({ id:lv+'_'+g.id, cut:lv, z:q3(V.z0), headroom:q3(V.zt-V.z0), poly:g.ax==='y'?rect(g.a+R,g.at-e,g.b-R,g.at+e):rect(g.at-e,g.a+R,g.at+e,g.b-R), holes:[], door:lv+'_'+g.id, note:'an open doorway' }); } }
     for(const s of FL) A.push(climb(s,s.hi,s.lo)); for(const d of LANDS) A.push({ id:d.id, cut:d.cut||'house', z:q3(d.z), poly:rect(d.x0+R,d.y0+R,d.x1-R,d.y1-R), holes:[], note:d.note||'a half landing inside the closed storey' });
     const on=(a,x,y)=>pip(x,y,a.poly)&&!a.holes.some(h=>pip(x,y,h)), find=(x,y,z,not)=>A.find(a=>!a.kind&&!a.door&&on(a,x,y)&&Math.abs(areaZ(a,x,y)-z)<0.33);
