@@ -141,6 +141,42 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.NotNull(_def.ValidationError());
         }
 
+
+        [TestCase(5f, 3.5f)]
+        [TestCase(4.5f, 3.1875f)]
+        [TestCase(3f, 2.125f)]
+        public void AlbumFollowsTheBestKindAndClampsOnlyItsPrint(float w, float h)
+        {
+            _def.Subjects.Add(new PhotoSubjectEntry
+            {
+                SubjectId = Gull, DisplayName = "gull", CropWidthMetres = w, CropHeightMetres = h
+            });
+            Assert.IsNull(_def.ValidationError());
+            Rect frame = PhotoScoring.FrameAt(_def, Vector2.zero);
+            var list = new[] { S(Seal, 0, 0, WildlifePose.Sliding), S(Gull, -4.5f, 3, WildlifePose.Resting),
+                               S(Gull, 4, -3, WildlifePose.Swimming) };
+            var results = new PhotoSubjectResult[2];
+            Assert.AreEqual(2, PhotoScoring.Evaluate(_def, Vector2.zero, frame, list, 3, results));
+            Assert.AreEqual(Gull, results[0].SubjectId);
+            Assert.AreEqual(2, results[0].Count);
+            Assert.AreEqual(new Rect(frame.xMin, frame.yMax - h, w, h),
+                            PhotoThumbnailCapture.AlbumFrame(_def, frame, results[0]));
+            Assert.AreEqual(frame, PhotoThumbnailCapture.AlbumFrame(_def, frame, results[1]));
+            results[0].WorldPosition = Vector2.one;
+            Assert.AreEqual(Vector2.one, PhotoThumbnailCapture.AlbumFrame(_def, frame, results[0]).center);
+        }
+
+        [TestCase(11f, 7.8f)]
+        [TestCase(3f, 3f)]
+        [TestCase(0f, 2f)]
+        [TestCase(-1f, 0f)]
+        public void RejectInvalidPrintSizes(float w, float h)
+        {
+            _def.Subject(Seal).CropWidthMetres = w;
+            _def.Subject(Seal).CropHeightMetres = h;
+            Assert.NotNull(_def.ValidationError());
+        }
+
         // ---- scoring ------------------------------------------------------------------------------
 
         [Test]

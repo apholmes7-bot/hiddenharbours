@@ -27,6 +27,10 @@ namespace HiddenHarbours.Core
         [Tooltip("What the album calls several (\"grey seals\").")]
         public string PluralName = "";
 
+        [Tooltip("Album only. Leave both dimensions at zero for the full viewfinder.")]
+        [Min(0f)] public float CropWidthMetres;
+        [Min(0f)] public float CropHeightMetres;
+
         [Tooltip("Named moments (moment.snake_case) replace the pose quality for this subject only.")]
         public List<PhotoMomentEntry> Moments = new List<PhotoMomentEntry>();
     }
@@ -68,6 +72,7 @@ namespace HiddenHarbours.Core
 
         /// <summary>How many poses <see cref="WildlifePose"/> has; the per-pose tables are this long.</summary>
         public const int PoseCount = 5;
+        private const float CropAspectTolerance = 0.02f;
 
         [Header("Identity")]
         [Tooltip("Stable id, append-only (photo_camera.snake_case).")]
@@ -335,6 +340,15 @@ namespace HiddenHarbours.Core
                 PhotoSubjectEntry s = Subjects[i];
                 if (s == null || string.IsNullOrWhiteSpace(s.SubjectId)) return "A subject has no id.";
                 if (string.IsNullOrWhiteSpace(s.DisplayName)) return "Subject " + s.SubjectId + " has no name.";
+                float w = s.CropWidthMetres, h = s.CropHeightMetres;
+                if (w != 0f || h != 0f)
+                {
+                    if (!(w > 0f && h > 0f && w <= FrameWidthMetres && h <= FrameHeightMetres))
+                        return s.SubjectId + " needs two positive crop dimensions within the frame, or two zeros.";
+                    float ratio = (w * ThumbnailHeightPx) / (h * ThumbnailWidthPx);
+                    if (ratio < 1f - CropAspectTolerance || ratio > 1f + CropAspectTolerance)
+                        return s.SubjectId + " crop must match the thumbnail aspect within 2%.";
+                }
                 if (s.Moments != null)
                 {
                     var ids = new HashSet<string>(StringComparer.Ordinal);
