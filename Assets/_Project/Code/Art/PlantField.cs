@@ -121,6 +121,8 @@ namespace HiddenHarbours.Art
             public PlantSpeciesDef Def;
             public int Col, Row, DrawId;
             public PlantGroupDef Group;
+            // Both vertex passes square the normalised height to bend from a fixed foot.
+            public float Bend => Group == null ? 1 : Mathf.Sqrt(Group.WindScale);
             public int Sheet => Group == null ? Def.Code : DrawId;
             public PlantSheetPage[] Pages => Group == null ? Def.Pages : Group.Pages;
             public PlantCell Cell;
@@ -347,7 +349,7 @@ namespace HiddenHarbours.Art
                     verts.Add(new Vector3(s.X + (cx - c.Pivot.x) / 32, rootY + (cy - c.Pivot.y) / 32, 0));
                     uv.Add(new Vector2((c.Rect.x + cx) / page.Albedo.width, (c.Rect.y + cy) / page.Albedo.height));
                     // w: the foot-bend flag in the unit, the tone step in twos above it (HiddenHarboursPlant.shader).
-                    roots.Add(new Vector4(s.X, rootY, Mathf.Max(0, (cy - c.Pivot.y) / Math.Max(1, c.Rect.height - c.Pivot.y)), (s.Def.Family == "shrub" ? 0 : 1) + 2 * s.Tone));
+                    roots.Add(new Vector4(s.X, rootY, s.Bend * Mathf.Max(0, (cy - c.Pivot.y) / Math.Max(1, c.Rect.height - c.Pivot.y)), (s.Def.Family == "shrub" ? 0 : 1) + 2 * s.Tone));
                 }
                 for (int row = 0; row < strips; row++)
                 {
@@ -423,7 +425,8 @@ namespace HiddenHarbours.Art
         void ApplyUnderWater((int, int, int, int) key, MeshRenderer mr)
         {
             if (mr == null) return;
-            var species = key.Item3 > 0 && key.Item3 < _codes.Length ? _codes[key.Item3] : null;
+            var species = key.Item3 > 0 && key.Item3 < _codes.Length ? _codes[key.Item3] :
+                key.Item3 >= _codes.Length ? Definition.Groups[key.Item3 - _codes.Length].Main : null;
             bool tidal = species != null && species.TideLadder != null && species.TideLadder.Length > 0;
             bool under = JoinsUnderWater(key.Item2, SubmergedOrder, tidal, UnderWater, _propsOn);
             uint mask = ShorePlantTideMath.UnderWaterMask(mr.renderingLayerMask, under, true);
@@ -504,7 +507,7 @@ namespace HiddenHarbours.Art
                     float height = (cy - cell.Pivot.y) / PlantPixelsPerMetre;
                     chunk.Vertices.Add(new Vector3(site.X + (cx - cell.Pivot.x) / PlantPixelsPerMetre, rootY + height, 0));
                     chunk.Uv.Add(new Vector2((cell.Rect.x + cx) / page.Albedo.width, (cell.Rect.y + cy) / page.Albedo.height));
-                    chunk.Roots.Add(new Vector4(site.X, rootY, Mathf.Max(0, (cy - cell.Pivot.y) / Math.Max(1, cell.Rect.height - cell.Pivot.y)), site.Def.Family == "shrub" ? 0 : 1));
+                    chunk.Roots.Add(new Vector4(site.X, rootY, site.Bend * Mathf.Max(0, (cy - cell.Pivot.y) / Math.Max(1, cell.Rect.height - cell.Pivot.y)), site.Def.Family == "shrub" ? 0 : 1));
                     chunk.Cells.Add(rect); tallest = Mathf.Max(tallest, Mathf.Abs(height));
                 }
                 chunk.Triangles.Add(first); chunk.Triangles.Add(first + 2); chunk.Triangles.Add(first + 1);

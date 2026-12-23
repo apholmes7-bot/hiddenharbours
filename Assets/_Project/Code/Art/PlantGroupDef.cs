@@ -14,6 +14,7 @@ namespace HiddenHarbours.Art
         public float[] WidthM;
         public float DepthM;
         [Range(0, 1)] public float MinimumCore = .8f, Share = .65f;
+        [Range(0, 1)] public float WindScale = .4f;
         public int Salt = 81;
         public PlantSheetPage[] Pages = Array.Empty<PlantSheetPage>();
         public PlantCell[] Cells = Array.Empty<PlantCell>();

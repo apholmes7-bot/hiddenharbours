@@ -38,6 +38,7 @@ namespace HiddenHarbours.Tests.EditMode
                 TestContext.WriteLine(string.Join(", ",counts.Select(k => k.Key+"="+k.Value)));
                 foreach (var group in d.Groups)
                 {
+                    Assert.That(group.WindScale, Is.GreaterThan(0f).And.LessThan(1f), group.Key);
                     Assert.AreEqual(16, group.Cells.Length,group.Key);
                     Assert.IsTrue(group.Cells.All(cell => cell.Stage == 0 && cell.Page < group.Pages.Length), group.Key);
                     if (group.Role != PlantRole.Patch) Assert.IsTrue(counts.ContainsKey(group.Key), group.Key);
