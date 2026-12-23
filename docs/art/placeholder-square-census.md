@@ -16,7 +16,6 @@ The Nine Mile Creek fish plant has released the layout squares, including disabl
 | Prefab | Square renderers |
 | --- | ---: |
 | `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcBoatGearWholesaler.prefab` | 15 |
-| `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcCommunityHall.prefab` | 22 |
 | `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishingGearWholesaler.prefab` | 24 |
 | `Assets/_Project/Prefabs/Props/Storage/CamperShoreLead.prefab` | 3 |
 | `Assets/_Project/Prefabs/Props/Storage/GinnyGearLocker.prefab` | 1 |
@@ -43,33 +42,6 @@ The Nine Mile Creek fish plant has released the layout squares, including disabl
 | 2070437347853515749 | Zone_ShopFloor | {r: 0.8, g: 0.77, b: 0.7, a: 1} | {x: 24, y: 7.327778, z: 1} |
 | 7733633093412484615 | Zone_StaffWashroom | {r: 0.6, g: 0.68, b: 0.78, a: 1} | {x: 4.8, y: 4.242398, z: 1} |
 | 8443580675395337129 | Zone_StockRoom | {r: 0.68, g: 0.64, b: 0.55, a: 1} | {x: 19.2, y: 4.242398, z: 1} |
-
-### `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcCommunityHall.prefab`
-
-| Renderer fileID | Object name | Tint RGBA | Local scale XYZ |
-| --- | --- | --- | --- |
-| 7389743444338569386 | BackWallEnd | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 0.59999985, y: 4.3357024, z: 1} |
-| 3778371769516306703 | BackWallMiddle | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 0.59999985, y: 3.9500308, z: 1} |
-| 1216806961526625175 | BackWallNorth | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 0.5999998, y: 5.6212773, z: 1} |
-| 8468121234480545449 | BackWallSouth | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 0.5999994, y: 9.349446, z: 1} |
-| 8573551116451310831 | DoorStep | {r: 0.3, g: 0.3, b: 0.32, a: 1} | {x: 2, y: 1.7998054, z: 1} |
-| 1716117928528422878 | GymBench | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 0.79999983, y: 3.2605906, z: 1} |
-| 4562312955268947901 | GymKitchenWall | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 11.7, y: 1.7645526, z: 1} |
-| 8322856856588834340 | HallStage | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 8, y: 3.7475185, z: 1} |
-| 9185104858532816669 | Interior | {r: 0.55, g: 0.4, b: 0.26, a: 1} | {x: 24.000002, y: 23.140352, z: 1} |
-| 5626314013553859062 | KitchenWashroomWall | {r: 0.58, g: 0.58, b: 0.6, a: 1} | {x: 11.700001, y: 1.7645535, z: 1} |
-| 948495333882303855 | Shell | {r: 0.78, g: 0.72, b: 0.62, a: 1} | {x: 24.000002, y: 30.800797, z: 1} |
-| 784569706041752624 | Zone_FrontHall | {r: 0.8, g: 0.77, b: 0.7, a: 1} | {x: 11.999998, y: 23.140352, z: 1} |
-| 4733436728831797777 | Zone_Gym | {r: 0.7, g: 0.66, b: 0.6, a: 1} | {x: 11.999999, y: 10.284601, z: 1} |
-| 8363080353042196965 | Zone_Kitchen | {r: 0.55, g: 0.62, b: 0.6, a: 1} | {x: 12, y: 6.4278765, z: 1} |
-| 4599378568647697715 | Zone_Washroom | {r: 0.6, g: 0.68, b: 0.78, a: 1} | {x: 11.999999, y: 6.4278755, z: 1} |
-| 3412512821665127493 | gym_equipment.bench_press | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 4, y: 2.0516205, z: 1} |
-| 739523500381217006 | gym_equipment.grip_trainer | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 1.9999999, y: 2.664455, z: 1} |
-| 8334646408446695287 | gym_equipment.pull_up_bar | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 1.9999998, y: 4.8093796, z: 1} |
-| 8618639559350878005 | gym_equipment.rowing_machine | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 6, y: 2.2048287, z: 1} |
-| 7835466295187029648 | gym_equipment.skipping_rope | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 2, y: 1.3621798, z: 1} |
-| 2285363962650125835 | gym_equipment.squat_rack | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 4.0000005, y: 5.9417467, z: 1} |
-| 2347734893766794088 | gym_equipment.treadmill | {r: 0.78, g: 0.8, b: 0.82, a: 1} | {x: 3.9999998, y: 3.2772903, z: 1} |
 
 ### `Assets/_Project/Prefabs/Buildings/NineMileCreek/NmcFishingGearWholesaler.prefab`
 

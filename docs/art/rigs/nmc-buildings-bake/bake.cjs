@@ -24,6 +24,18 @@ function load() {
     'nmc-fish-plant-kit/nmcFishPlant.js', 'nmc-community-hall-kit/nmcCommunityHall.js'])
     vm.runInContext(fs.readFileSync(path.join(RIGS, f), 'utf8'), ctx, { filename: path.basename(f) });
   ctx.NmcCommunityHall.install(ctx.NmcFishPlant);
+  // The playable hall opens all three rooms off the corridor. Keep the rig's two
+  // cross walls and replace the continuous spine with the four spans in CommunityHall.Blocks.
+  const kit = ctx.NmcFishPlant, hall = kit.PIECES.communityHall, buildHall = hall.build;
+  hall.build = function (options) {
+    const model = buildHall.call(this, options);
+    if (options.cutaway) {
+      model.faces = model.faces.filter(f => f.tag !== 'partition' || !f.v.every(p => Math.abs(p[0]) <= 0.15));
+      for (const [from, to] of [[-9, -5.7], [-4.3, 1.9], [3.3, 5.3], [6.7, 9]])
+        kit.helpers.box(model.faces, -0.15, 0.15, from, to, 0.5, 1.6, 'trim', 'partition');
+    }
+    return model;
+  };
   return ctx;
 }
 
@@ -42,7 +54,8 @@ const BUILDINGS = [
   { name: 'NmcFishPlant', key: 'fishPlant', shell: 'NmcFishPlant', centre: [-265, -40], widthEW: 48, depthNS: 28, door: { wall: 'S', world: [-245, -49], localKey: 'door' },
     exterior: { doors: 'closed' }, cutaway: { cutaway: true } },
   { name: 'NmcCommunityHall', key: 'communityHall', shell: 'NmcCommunityHall', centre: [-153, 62.5], widthEW: 12, depthNS: 18, door: { wall: 'W', world: [-159, 62.5 + 0.5 * SE], localKey: 'door' },
-    exterior: {}, cutaway: { cutaway: true } },
+    // KeyScene_nmc_wharf, lot.nmc_parish_hall.
+    exterior: { text: 'THE PARISH HALL' }, cutaway: { cutaway: true } },
 ];
 
 // ---- metas: a sliced single-sprite sheet like the wharf buildings' (spriteMode 2, PPU 32, point, no compression)
