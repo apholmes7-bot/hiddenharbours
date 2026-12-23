@@ -252,10 +252,14 @@ namespace HiddenHarbours.Tests.Art.EditMode
             string water = Code(WaterPath);
             string terrain = Code(TerrainPath);
             Assert.AreEqual(1, Count(water, Regex.Escape(IncludeLine)), "the sea includes the ground's albedo once");
-            CollectionAssert.AreEquivalent(IncludeFloats.Concat(IncludeFloat4s).Concat(IncludeSplats).ToArray(),
+            StringAssert.Contains("#define TSA_GROUND_PAINT", terrain);
+            StringAssert.DoesNotContain("#define TSA_GROUND_PAINT", water);
+            StringAssert.DoesNotContain("_GroundPaint", water);
+            CollectionAssert.AreEquivalent(IncludeFloats.Concat(IncludeFloat4s).Concat(IncludeSplats)
+                    .Concat(new[] { "_GroundPaint" }).ToArray(),
                 Regex.Matches(Code(IncludePath), @"(?<![A-Za-z0-9_])_[A-Z][A-Za-z0-9_]*").Cast<Match>()
                     .Select(m => m.Value).Distinct().ToArray(),
-                "the include reads the thirty values and the six splats named here, and nothing else");
+                "the include reads only the named inputs and the terrain-only visual overlay");
 
             // The floor's block: desktop only, its declarations, its two sampling macros, then the include.
             StringAssert.Contains("#if!defined(SHADER_API_MOBILE)#defineHH_SHALLOWS_FLOOR1#endif", Squash(water),

@@ -83,6 +83,7 @@ namespace HiddenHarbours.Tests.EditMode
 
             var faults = new List<string>();
             var seen = new HashSet<string>();
+            var duplicates = new List<string>();
             int relit = 0;
             foreach (var (slice, name, baked) in Slices())
             {
@@ -105,7 +106,7 @@ namespace HiddenHarbours.Tests.EditMode
                 {
                     string want = a == 0 ? tile.sha256?.normal : a == 1 ? tile.sha256?.light : tile.sha256?.detail;
                     string got = TerrainPass9Bake.PixelSha256(arrays[a].GetPixels32(slice, 0), size, size);
-                    seen.Add(got);
+                    if (!seen.Add(got)) duplicates.Add(name + "/" + RelightMaps[a]);
                     if (got != want)
                         faults.Add($"{name}: slice {slice} of the {RelightMaps[a]} array is {Short(got)}…, " +
                                    $"the bake's {RelightMaps[a]} map is {Short(want)}…");
@@ -114,8 +115,12 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsEmpty(faults, "The relight arrays are not the bake's maps:\n  " + string.Join("\n  ", faults));
             Assert.AreEqual((TerrainTexArrayBuilder.Order256.Length - Unbaked.Length) * TerrainTexArrayBuilder.LadderSteps.Length,
                 relit, "not every baked material's slices were compared");
-            Assert.AreEqual(relit * RelightMaps.Length, seen.Count,
-                "two relit slices hash the same: the arrays repeat a map, or the hash read no pixels");
+            // The rig intentionally shares flat mark maps. All normal and light maps stay distinct.
+            CollectionAssert.AreEquivalent(new[] {
+                "Ripple/detail", "Foreshore_Lo/detail", "Foreshore/detail",
+                "Lawn_Lo/detail", "Lawn/detail", "Lawn_Hi/detail", "Heath/detail",
+                "Grass_v2/detail", "Grass_v3/detail", "Tilled_Hi/detail"
+            }, duplicates);
         }
 
         [Test]
