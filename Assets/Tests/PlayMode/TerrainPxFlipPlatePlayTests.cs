@@ -372,32 +372,53 @@ namespace HiddenHarbours.Tests.PlayMode
             if (string.IsNullOrEmpty(dir)) Assert.Ignore("Set HH_GROUND_PLATES to capture the seasonal survey.");
             RequireAGraphicsDevice();
             Directory.CreateDirectory(dir);
+            string pass = System.Environment.GetEnvironmentVariable("HH_GROUND_COMPARISON");
+            bool compare = !string.IsNullOrEmpty(pass);
             foreach (string region in new[] { StPeters, NineMileCreek, "Cumberland", "RicePoint" })
             {
+                if (compare && (region == "Cumberland" || (pass == "before" && region == "RicePoint"))) continue;
                 yield return LoadRegion(region);
                 var follow = FindPersistentFollow();
                 _cam = follow.GetComponent<Camera>();
                 follow.enabled = false;
-                _w = 512;
-                _h = 288;
+                _w = compare ? 1920 : 512;
+                _h = compare ? 1080 : 288;
                 _rt = new RenderTexture(_w, _h, 24, RenderTextureFormat.ARGBHalf);
                 _rt.Create();
                 _cam.targetTexture = _rt;
-                _cam.orthographicSize = _h / 64f;
+                if (compare) follow.SetFraming(follow.WorldHeightFor(CameraFraming.OnFoot), 0f);
+                else _cam.orthographicSize = _h / 64f;
                 var clock = GameServices.Clock;
                 clock.TimeScale = 0;
-                foreach (var (hour, day, light) in new[] { (12, 9, "summer"), (18, 41, "sunset"), (12, 69, "winter"), (23, 9, "night") })
+                var env = GameServices.Environment;
+                var noons = Enumerable.Range(1, GameServices.DaysPerSeason - 1);
+                float Water(int d) => env.WaterLevelAt((d + 0.5) * GameServices.Config.SecondsPerDay);
+                int low = noons.OrderBy(Water).First();
+                int mid = noons.OrderBy(d => Mathf.Abs(Water(d) - env.ActiveTideProfile.MeanLevel)).First();
+                foreach (var (hour, day, light) in compare
+                    ? new[] { (12, low, "low"), (12, mid, "middle"), (12, 9, "summer"), (18, 9, "sunset"),
+                              (12, 41, "autumn"), (12, 69, "winter") }
+                    : new[] { (12, 9, "summer"), (18, 41, "sunset"), (12, 69, "winter"), (23, 9, "night") })
                 {
+                    bool tide = light == "low" || light == "middle";
+                    if ((pass == "before" && !tide) || (tide && region == "RicePoint")) continue;
                     clock.SeekTo((day + hour / 24.0) * GameServices.Config.SecondsPerDay);
                     yield return new WaitForSeconds(0.45f);
                     for (int i = 0; i < 8; i++) yield return null;
                     Debug.Log($"GroundYear {region} {light} {clock.Season} {clock.HourOfDay} {Shader.GetGlobalColor("_DayNightTint")}");
                     foreach (var (place, x, y) in Stations(region))
                     {
+                        if (compare)
+                        {
+                            if (tide && place != "flats" && place != "shore") continue;
+                            if (!tide && place != "square" && place != "farm" && place != "field" &&
+                                place != "flats" && place != "cottage" && place != "pasture") continue;
+                            if ((light == "winter" || light == "autumn") && place != "farm" && place != "field") continue;
+                        }
                         _cam.transform.position = new Vector3(x, y, _cam.transform.position.z);
                         for (int i = 0; i < 4; i++) yield return null;
                         FindTheGround(new Vector2(x, y));
-                        if (place == "saltbox" && light == "summer")
+                        if (place == (compare ? "farm" : "saltbox") && light == "summer")
                         {
                             foreach (var tex in Resources.FindObjectsOfTypeAll<Texture2DArray>())
                                 if (tex.width == 256 && tex.depth >= 60)
@@ -405,20 +426,33 @@ namespace HiddenHarbours.Tests.PlayMode
                             var frames = new float[60];
                             for (int i = 0; i < frames.Length; i++) { yield return null; frames[i] = Time.unscaledDeltaTime * 1000; }
                             System.Array.Sort(frames);
-                            Debug.Log($"GroundYear saltbox ms median {frames[30]} p90 {frames[54]} {SystemInfo.graphicsDeviceName}");
+                            Debug.Log($"GroundYear {place} ms median {frames[30]} p90 {frames[54]} {SystemInfo.graphicsDeviceName}");
                         }
                         var look = new MaterialPropertyBlock();
                         _ground.GetPropertyBlock(look);
                         var cover = look.GetTexture("_GroundPaint");
-                        Assert.IsNotNull(cover);
-                        Assert.AreEqual(1520, cover.width);
+                        if (pass != "old")
+                        {
+                            Assert.IsNotNull(cover);
+                            Assert.AreEqual(1520, cover.width);
+                            var floor = new MaterialPropertyBlock();
+                            _surface.WriteGroundFloor(floor);
+                            Assert.AreSame(cover, floor.GetTexture("_GroundPaint"), "the same painted cells below water");
+                        }
+                        if (compare)
+                        {
+                            var ramp = look.GetTexture("_RelightRamp");
+                            var weather = env.Sample();
+                            Debug.Log($"GroundMatch {region} {place} {light} at={x},{y} height={2*_cam.orthographicSize} day={day} seed={env.WorldSeed} wind={weather.WindVector} vis={weather.Visibility} water={env.WaterLevelAt(clock.TotalSeconds)} ramp={ramp.width}x{ramp.height} year={look.GetVector("_GroundYear")} relit={look.GetFloat("_RelightLoaded")}");
+                        }
                         Assert.AreEqual(1f, look.GetFloat("_RelightLoaded"));
-                        if (place == "square" && light == "summer")
+                        if (pass != "old" && place == "square" && light == "summer")
                         {
                             for (int i = 0; i < 20; i++) yield return null;
                             _ground.GetPropertyBlock(look);
                             Assert.AreEqual(1f, look.GetFloat("_RoadLoaded"));
                         }
+                        for (int i = 0; i < 4; i++) yield return null;
                         var picture = new Texture2D(_w, _h, TextureFormat.RGBA32, false);
                         picture.LoadRawTextureData(Capture());
                         picture.Apply();

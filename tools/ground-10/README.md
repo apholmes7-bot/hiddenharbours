@@ -2,7 +2,7 @@
 
 Run `python tools/ground-10/paint.py StPeters` from the project root. Substitute NineMileCreek, Cumberland or RicePoint for its own step. Python 3 with Pillow and NumPy reads the source grids and prints dominant-slot shares above mean sea level. Height means an unpainted cell classified by the shader. Add `--verify` to compare every byte without writing. A fresh derivation of the underlying plan should be followed by this step.
 
-The resource is a base64-encoded gzip stream of one byte per half-metre cell, south row first. Zero keeps the source. Other cells have the slot in the upper six bits and a one-based index into 48, 128, 255 in the lower two. Only the terrain renderer loads this R8 layer. The original six grids remain the inputs for the water floor, shoreline derivation, terrain-plan checks and plant data. The loader uses the source SplatA asset name, so a scratch texture with a different name is independent.
+The resource is a base64-encoded gzip stream of one byte per half-metre cell, south row first. Zero keeps the source. Other cells have the slot in the upper six bits and a one-based index into 48, 128, 255 in the lower two. The terrain renderer loads this R8 layer and shares it with the desktop shallows floor through WriteLook. Shoreline derivation, terrain-plan checks and plant data still read the original grids. The loader uses the source SplatA asset name, so a scratch texture with a different name is independent.
 
 ## Consumers
 

@@ -1519,6 +1519,7 @@ Shader "HiddenHarbours/Water"
                 float4 _WetTint;
                 TEXTURE2D(_SplatA); TEXTURE2D(_SplatB); TEXTURE2D(_SplatC);
                 TEXTURE2D(_SplatD); TEXTURE2D(_SplatE); TEXTURE2D(_SplatF);
+                TEXTURE2D(_GroundPaint);
                 TEXTURE2D_ARRAY(_DetailArr256);
                 // W4-4c: the props under the water (IsoFacetHullFeature's HHUnderWater list: albedo,
                 // premultiplied, camera resolution, LOADed so no sampler) and the flag its pass raises

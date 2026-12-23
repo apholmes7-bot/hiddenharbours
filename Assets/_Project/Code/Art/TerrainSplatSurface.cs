@@ -292,7 +292,7 @@ namespace HiddenHarbours.Art
 
         /// <summary>True when the detail array and all four relight maps are bound and the maps fit
         /// it: every map as deep as the array with <see cref="RelightTileTexels"/>-square slices, and
-        /// the ramp <see cref="RelightRampWidth"/> wide with one row per slice.</summary>
+        /// the ramp <see cref="RelightRampWidth"/> wide with one row per slice in each of four seasonal banks (or one legacy bank).</summary>
         public bool RelightLoaded
         {
             get
@@ -571,7 +571,6 @@ namespace HiddenHarbours.Art
             }
 
             WriteLook(_mpb);
-            _mpb.SetTexture(IdGroundPaint, _groundPaint != null ? _groundPaint : ClearSplat());
             TerrainShoreLineBinding.Disable(_mpb);
             _shoreLines?.Bind(_mpb);
 
@@ -591,7 +590,7 @@ namespace HiddenHarbours.Art
                 _relightMisfitWarned = true;
                 Debug.LogWarning("[TerrainSplatSurface] the relight maps do not fit the detail array " +
                                  $"(all four, as deep as the array, {RelightTileTexels}-square slices, the ramp " +
-                                 $"{RelightRampWidth} wide with a row per slice) — rebuild them with " +
+                                 $"{RelightRampWidth} wide with one or four rows per slice) — rebuild them with " +
                                  "TerrainTexArrayBuilder. The ground keeps the albedo.");
             }
             _mpb.SetFloat(IdRelightLoaded, relight ? 1f : 0f);
@@ -623,6 +622,7 @@ namespace HiddenHarbours.Art
         /// (<see cref="WriteGroundFloor"/>), so the two can never bind different values (W4-4).</summary>
         private void WriteLook(MaterialPropertyBlock mpb)
         {
+            mpb.SetTexture(IdGroundPaint, _groundPaint != null ? _groundPaint : ClearSplat());
             bool detailLoaded = _detailArray256 != null;
             if (detailLoaded)
                 mpb.SetTexture(IdDetailArr256, _detailArray256);

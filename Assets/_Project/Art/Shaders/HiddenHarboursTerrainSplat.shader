@@ -380,7 +380,6 @@ Shader "HiddenHarbours/TerrainSplat"
             // The shared include's copy of the tables stands down (W4-4): these, pinned literal here,
             // are the ones, and ShallowsFloorShaderTests hold that copy equal to them.
             TEXTURE2D(_GroundPaint);
-            #define TSA_GROUND_PAINT
             #define TSA_TABLES_DEFINED
 
             struct Attributes

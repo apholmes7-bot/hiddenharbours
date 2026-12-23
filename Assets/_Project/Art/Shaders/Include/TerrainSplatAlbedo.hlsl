@@ -19,7 +19,7 @@
 //     _SectorFeather, _SectorBlend, _BarFrom, _BarTo, _BarHalfWidth, _BarSpineHalfWidth, _BarSpineFloor,
 //     _BarEdgeBlend, _DetailOffsetCellMetres, _MacroScale, _MacroStrength, _MacroTint, _WetBandMetres,
 //     _WetStrength and _WetTint;
-//   - the textures _SplatA.._SplatF and the kit array _DetailArr256;
+//   - the textures _SplatA.._SplatF, the packed _GroundPaint (integer load, no sampler) and the kit array _DetailArr256;
 //   - TSA_SAMPLE_SPLAT(tex, smp, uv): one splat read, a float4;
 //   - TSA_SAMPLE_KIT(uv, slice, duvx, duvy): one kit read with explicit gradients, a float4.
 // The terrain reads each texture through its own sampler (the import state). The sea reads through URP's
@@ -259,7 +259,6 @@ void TSA_GroundWeights(float2 wp, float2 wpx, float2 uv, float e,
     float4 pD = TSA_SAMPLE_SPLAT(_SplatD, sampler_SplatD, uv);
     float4 pE = TSA_SAMPLE_SPLAT(_SplatE, sampler_SplatE, uv);
     float4 pF = TSA_SAMPLE_SPLAT(_SplatF, sampler_SplatF, uv);
-    #ifdef TSA_GROUND_PAINT
     // The packed layer uses the same warped address. Rag the cell boundaries in art
     // texel space, never interpolate the packed material number or touch the water.
     uint width, height;
@@ -282,7 +281,6 @@ void TSA_GroundWeights(float2 wp, float2 wpx, float2 uv, float e,
             if (slot == 23u) pB.a = 0;
         }
     }
-    #endif
 
     float p[HH_MAT_COUNT];
     p[0]  = pA.r; p[1]  = pA.g; p[2]  = pA.b; p[3]  = pA.a;
