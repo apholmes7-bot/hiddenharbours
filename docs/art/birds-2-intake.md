@@ -94,6 +94,13 @@ The game may have one small summer bait fish, so that tern, heron and cormorant 
 - It goes into the diet of tern, heron and cormorant (`BirdSpeciesDef`, step 3), and its schools scatter when they strike. How other fish bite does not change, and the birds take nothing from the player.
 - Whether the player can catch it as well is not decided.
 
-## 10. For the director
+## 10. Decided by the director (2026-12-23)
 
-The heron's 8 m on foot is a shade more than the screen shows to the north and south. 7.5 m would mend it when there is no wind.
+- **Ducks:** black duck and eider are the two. The merganser may come later.
+- **Sheets, not mesh.** The birds stay drawn sheets.
+- **The eagle sits in a white pine,** on a clear bough 5 to 7 m up (step 5). A dead standing tree may come later.
+
+## 11. Still open
+
+- The heron's careful distance on foot is 8 m, a shade more than the screen shows to the north and south. 7.5 m would mend it when there is no wind. The code and the sidecar still say 8.
+- Whether the player can catch the bait fish.
