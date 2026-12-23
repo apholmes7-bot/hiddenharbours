@@ -26,6 +26,8 @@ namespace HiddenHarbours.Art
         [SerializeField] GameObject[] _fronts;
         [SerializeField] Vector2 _windowRange;
         [SerializeField] int _darkEvery;
+        [SerializeField] GameObject _streetPosts;
+        [SerializeField] float _postPoolLimit, _frontPoolLimit, _fittingWidth;
 
         public static float GlassGain(int seed, int index, int darkEvery, Vector2 range)
         {
@@ -52,6 +54,11 @@ namespace HiddenHarbours.Art
 
         void Awake()
         {
+            foreach (var post in _streetPosts.GetComponentsInChildren<SceneLight>(true))
+                post.PoolMaxGain = _postPoolLimit;
+            foreach (var front in _fronts)
+                foreach (var lamp in front.GetComponentsInChildren<SceneLight>(true))
+                    lamp.PoolMaxGain = _frontPoolLimit;
             foreach (var f in _fixtures)
             {
                 var pivot = new GameObject("Fitting");
@@ -59,7 +66,8 @@ namespace HiddenHarbours.Art
                 pivot.transform.localPosition = f.Offset;
                 var light = pivot.AddComponent<SceneLight>();
                 light.Shape = SceneLight.LightShape.Radial;
-                light.Range = light.ReachMetres = f.Range;
+                light.Range = LightPresets.BloomForFitting(_fittingWidth);
+                light.ReachMetres = f.Range;
                 light.LampHeightMeters = f.Height;
                 light.BloomLiftMetres = f.Height * IsoGround.HeightScale;
                 light.Intensity = f.Strength;
@@ -75,7 +83,7 @@ namespace HiddenHarbours.Art
         {
             var clock = GameServices.Clock;
             if (clock == null || _mounts == null) return;
-            bool snow = FoliageSnowBridge.Published > 0;
+            bool snow = FoliageSnowBridge.SnowOnGround;
             bool night = WatchFaceState.NightAt(clock.HourOfDay);
             var state = (clock.Season, snow, GameServices.Festive, night);
             if (_last == state) return;

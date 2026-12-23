@@ -42,7 +42,8 @@ namespace HiddenHarbours.App.Editor
             public Vector2 Size => dir % 4 == 2 ? new Vector2(foot[1], foot[0]) : new Vector2(foot[0], foot[1]);
         }
         [Serializable] public class Move { public string id; public float[] to; }
-        [Serializable] public class Plan { public Piece[] pieces; public Move[] moved; public string[] removed; public float windowMin, windowMax, lampScale, brazierFlicker; public int darkEvery; }
+        [Serializable] public class DeckMarks { public float wall, lip, lane; }
+        [Serializable] public class Plan { public DeckMarks deckMarks; public float fittingWidth, frontPoolLimit, postPoolLimit; public Piece[] pieces; public Move[] moved; public string[] removed; public float windowMin, windowMax, lampScale, brazierFlicker; public int darkEvery; }
 #pragma warning restore CS0649
         public static Plan Street => Read<Plan>("plan/nmcMainStreet.plan");
         public static Plan Wharf => Read<Plan>("plan/nmcWharf.plan");
@@ -86,10 +87,17 @@ namespace HiddenHarbours.App.Editor
         {
             foreach (var p in Street.pieces.Concat(Wharf.pieces))
                 if (p.role == "bank" || p.role == "ground") yield return p;
-            foreach (var p in Read<Plan>("plan/town-extras").pieces) yield return p;
+            var settings = Read<Plan>("plan/town-extras");
+            foreach (var p in settings.pieces) yield return p;
             foreach (var p in Wharf.pieces)
             {
                 if (p.role != "evening" && p.role != "traps" && p.role != "corner" && p.role != "deck" && p.role != "watch") continue;
+                // Project the marks onto the slab above the exposed wall, keeping the traffic lane fixed.
+                var deck = settings.deckMarks;
+                if (p.role == "deck" && p.at[1] >= deck.wall && p.at[1] < deck.lane)
+                    p.at[1] = Mathf.Lerp(deck.lip, deck.lane, Mathf.InverseLerp(deck.wall, deck.lane, p.at[1]));
+                foreach (var move in settings.moved)
+                    if (move.id == p.id) p.at = move.to;
                 if (p.picture.StartsWith("Sprites/Wharf/Decor/", StringComparison.Ordinal))
                     p.picture = "nm_clean_" + Path.GetFileName(p.picture);
                 yield return p;
@@ -113,8 +121,14 @@ namespace HiddenHarbours.App.Editor
             var docs = new List<(string, string)>();
             var children = new List<long>();
             var settings = Read<Plan>("plan/town-extras");
+            var posts = scene.Docs.Single(d => d.ClassId == 1 && !d.Stripped &&
+                d.Field("m_Name") == "NmcKeyScene_nmc_main_street_lamps");
             var fields = new List<string>
             {
+                "  _streetPosts: {fileID: " + posts.FileId + "}",
+                "  _postPoolLimit: " + F(settings.postPoolLimit),
+                "  _frontPoolLimit: " + F(settings.frontPoolLimit),
+                "  _fittingWidth: " + F(settings.fittingWidth),
                 "  _windowRange: " + W.Vec2Yaml(new Vector2(settings.windowMin, settings.windowMax)),
                 "  _darkEvery: " + settings.darkEvery,
                 "  _fronts:"

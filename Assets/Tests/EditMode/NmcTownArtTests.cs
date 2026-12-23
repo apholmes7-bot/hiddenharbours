@@ -28,7 +28,7 @@ namespace HiddenHarbours.Tests.EditMode
         }
         [Serializable] class Manifest { public Picture[] pictures; }
         [Serializable] class Piece { public string role, picture; public float[] foot; public int dir; }
-        [Serializable] class Plan { public Piece[] pieces; }
+        [Serializable] class Plan { public Piece[] pieces; public Corridor[] crowds; }
         [Serializable] class Corridor { public string id; public float[] box, centre; public float radius; }
         [Serializable] class Clearance { public Corridor[] zones; }
 #pragma warning restore CS0649
@@ -39,6 +39,9 @@ namespace HiddenHarbours.Tests.EditMode
         {
             var zones = JsonUtility.FromJson<Clearance>(File.ReadAllText(Rig + "plan/clearance.json")).zones;
             Assert.AreEqual(288, zones.Length);
+            var crowds = new[] { "MainStreet", "Wharf" }.SelectMany(side =>
+                JsonUtility.FromJson<Plan>(File.ReadAllText(Rig + "plan/nmc" + side + ".plan.json")).crowds).ToArray();
+            Assert.AreEqual(3, crowds.Length);
             var plan = NmcTownLayer.Furniture().ToArray();
             Assert.AreEqual(34, plan.Count(p => p.picture?.StartsWith("nm_Stack") == true));
             Assert.AreEqual(77, plan.Count(p => p.role == "deck"));
@@ -53,7 +56,9 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (var p in plan.Where(p => p.blocks))
             {
                 var rect = new Rect(p.At - p.Size / 2, p.Size);
-                foreach (var zone in zones)
+                // Spectators sit on the watch seats. Keep the rest of the gathering space free.
+                bool parade = p.role != "watch" && (p.season == "always" || p.season == "winter" || p.season == "parade");
+                foreach (var zone in parade ? zones.Concat(crowds) : zones)
                 {
                     var b = zone.box;
                     bool cut = zone.radius > 0 ?

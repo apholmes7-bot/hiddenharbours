@@ -188,7 +188,7 @@
       "season": "winter",
       "at": [
         88,
-        86.66
+        89.55
       ],
       "foot": [
         0,
@@ -204,7 +204,7 @@
       "season": "winter",
       "at": [
         93,
-        86.66
+        89.55
       ],
       "foot": [
         0,
@@ -220,7 +220,7 @@
       "season": "winter",
       "at": [
         102.8,
-        86.66
+        89.55
       ],
       "foot": [
         0,
@@ -236,7 +236,7 @@
       "season": "winter",
       "at": [
         106.6,
-        86.66
+        89.55
       ],
       "foot": [
         0,
@@ -252,7 +252,7 @@
       "season": "winter",
       "at": [
         112,
-        86.66
+        89.55
       ],
       "foot": [
         0,
@@ -268,7 +268,7 @@
       "season": "winter",
       "at": [
         119.5,
-        86.66
+        89.55
       ],
       "foot": [
         0,
@@ -284,7 +284,7 @@
       "season": "winter",
       "at": [
         124,
-        86.66
+        89.55
       ],
       "foot": [
         0,
@@ -300,7 +300,7 @@
       "season": "winter",
       "at": [
         128,
-        86.66
+        89.55
       ],
       "foot": [
         0,
@@ -316,7 +316,7 @@
       "season": "winter",
       "at": [
         137,
-        86.66
+        89.55
       ],
       "foot": [
         0,
@@ -332,7 +332,7 @@
       "season": "winter",
       "at": [
         141.4,
-        86.66
+        89.55
       ],
       "foot": [
         0,
@@ -348,7 +348,7 @@
       "season": "winter",
       "at": [
         145,
-        86.66
+        89.55
       ],
       "foot": [
         0,
@@ -364,7 +364,7 @@
       "season": "winter",
       "at": [
         152.5,
-        86.66
+        89.55
       ],
       "foot": [
         0,
@@ -380,7 +380,7 @@
       "season": "winter",
       "at": [
         155.7,
-        86.66
+        89.55
       ],
       "foot": [
         0,
@@ -396,7 +396,7 @@
       "season": "winter",
       "at": [
         165.6,
-        86.66
+        89.55
       ],
       "foot": [
         0,
@@ -955,5 +955,57 @@
   "windowMax": 0.94,
   "darkEvery": 3,
   "lampScale": 0.32,
-  "brazierFlicker": 0.12
+  "brazierFlicker": 0.12,
+  "fittingWidth": 0.24,
+  "frontPoolLimit": 1.25,
+  "postPoolLimit": 4,
+  "deckMarks": {
+    "wall": 86.22,
+    "lip": 89.23,
+    "lane": 90.2
+  },
+  "moved": [
+    {
+      "id": "prop.nmc1_wharf_lean_rail_1",
+      "to": [
+        169.6,
+        89.22
+      ]
+    },
+    {
+      "id": "prop.nmc1_wharf_lean_rail_2",
+      "to": [
+        172.6,
+        89.22
+      ]
+    },
+    {
+      "id": "prop.nmc1_wharf_lean_rail_3",
+      "to": [
+        175.6,
+        89.22
+      ]
+    },
+    {
+      "id": "prop.nmc1_wharf_plank_seat_3",
+      "to": [
+        172,
+        89.9
+      ]
+    },
+    {
+      "id": "prop.nmc1_wharf_stool_1",
+      "to": [
+        168.6,
+        90
+      ]
+    },
+    {
+      "id": "prop.nmc1_wharf_stool_2",
+      "to": [
+        169.6,
+        90.15
+      ]
+    }
+  ]
 }

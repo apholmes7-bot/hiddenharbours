@@ -94,6 +94,8 @@ namespace HiddenHarbours.Art
         private static readonly int Mask = Shader.PropertyToID("_SnowMask");
         private static Material _snowMaterial;
         private static bool _snowing;
+        // Seasonal colliders read the same clock decision even on a machine without a graphics device.
+        internal static bool SnowOnGround => _snowing;
 
         // A small, transient shelter map. Rasterize north banks and hedge
         // footprints only on a scene change or first snow, never per frame.
