@@ -70,6 +70,8 @@
       if (n / nS < (c[best][4] * 2 > c[best][0] ? T.coverThin : T.cover)) continue;
       const e = c[best]; col[i] = [best, Math.max(0, Math.min(4, Math.round(e[1] / e[0])))]; dep[i] = e[2] / e[0]; zz[i] = e[3] / e[0];
     }
+    // heads drawn by hand, pixel by pixel, for the way they face the camera; each stands at the depth of its head
+    for (const g of (o.stamps || [])) { const v = toView(g.p, B), X = Math.floor(cx + v[0] * S), Y = Math.floor(cy - v[1] * S); for (const [dx, dy, m, st, dz] of g.px) { const x = X + dx, y = Y + dy, i = y * W + x; if (x < 0 || y < 0 || x >= W || y >= H || (col[i] && dep[i] < v[2] - g.r - 0.10 + dz)) continue; col[i] = [m, st]; dep[i] = v[2] - g.r * 0.5 + dz; zz[i] = g.p[2]; } }
     // a part that stands behind another goes one step down where they meet: form, not an outline
     const cut = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (!col[i]) continue; for (const [dx, dy] of [[1, 0], [0, 1]]) { if (x + dx >= W || y + dy >= H) continue; const j = i + dy * W + dx; if (col[j] && Math.abs(dep[i] - dep[j]) > T.edge) cut.push(dep[i] > dep[j] ? i : j); } }
     for (const i of new Set(cut)) col[i][1] = Math.max(0, col[i][1] - 1);

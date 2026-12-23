@@ -1,17 +1,18 @@
 'use strict';
 /* One command:  node docs/art/rigs/land-animals-1/checks/run.js            every check; the last line is RESULT: PASS or RESULT: FAIL
                  node ... run.js --prove                                    breaks each check on purpose: every one must then fail
+                 node ... run.js --part=looks                               one part alone (pixels looks motion habits walks ways bytes)
    The parts run side by side in their own processes.  It cannot run the game: nothing here is a game test. */
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process'), PART = (process.argv.find(a => a.startsWith('--part=')) || '').slice(7), PROVE = process.argv.includes('--prove');
 if (!PART) {
-  const parts = ['pixels', 'motion', 'habits', 'walks', 'ways', 'bytes'], out = {}; let left = parts.length; for (const p of parts) { const c = cp.spawn(process.execPath, [__filename, '--part=' + p, ...(PROVE ? ['--prove'] : [])]); out[p] = ''; c.stdout.on('data', d => out[p] += d); c.stderr.on('data', d => out[p] += d); c.on('close', (code) => { if (code) out[p] += (/FAIL/.test(out[p]) ? '' : 'FAIL ' + p + ' stopped with ' + code + '\n'); if (!--left) { const all = parts.map(q => out[q]).join(''), bad = (all.match(/^FAIL/gm) || []).length; process.stdout.write(all); console.log('RESULT: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS')); process.exit(bad ? 1 : 0); } }); }
+  const parts = ['pixels', 'looks', 'motion', 'habits', 'walks', 'ways', 'bytes'], out = {}; let left = parts.length; for (const p of parts) { const c = cp.spawn(process.execPath, [__filename, '--part=' + p, ...(PROVE ? ['--prove'] : [])]); out[p] = ''; c.stdout.on('data', d => out[p] += d); c.stderr.on('data', d => out[p] += d); c.on('close', (code) => { if (code) out[p] += (/FAIL/.test(out[p]) ? '' : 'FAIL ' + p + ' stopped with ' + code + '\n'); if (!--left) { const all = parts.map(q => out[q]).join(''), bad = (all.match(/^FAIL/gm) || []).length; process.stdout.write(all); console.log('RESULT: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS')); process.exit(bad ? 1 : 0); } }); }
 } else main();
 function main() {
   const { A, KIT, ROOT, old, L } = require('../tools/load.cjs'), { shape, apart } = require('../tools/shapes.cjs'), bake = require('../bake.cjs'), K = Object.keys(A).filter(k => A[k].MOTION), S = K.map(k => [k, A[k]]), WIN = globalThis.SnowshoeHareWinterIso, SIL = globalThis.SilverFoxIso;
   /* a check: its name, a function that returns what is wrong (a list), and the same function on something broken */
   const say = (name, wrong, broken) => { if (PROVE) { const b = broken ? broken() : ['']; console.log((b.length ? 'ok    proved: ' : 'FAIL  cannot fail: ') + name + (b.length ? '  (' + b.length + ': ' + String(b[0]).slice(0, 90) + ')' : '')); return; } const w = wrong(); console.log((w.length ? 'FAIL  ' : 'ok    ') + name + (w.length ? ': ' + w.length + ' wrong, ' + w.slice(0, 4).join(' | ') : '')); };
   const px = (R, d, a, f) => R.render(d, { anim: a, frame: f }), wrap = (R, fn) => Object.assign({}, R, { render: (d, o) => { const p = R.render(d, o), q = fn(new Uint8ClampedArray(p), d, o, R); q.eyes = p.eyes; q.back = p.back; return q; } }), oldFox = () => { const F = old().fox, n = ['u', 'r', 'r', 'r', 'd', 'l', 'l', 'l']; return { W: 32, H: 32, pivot: { x: 16, y: 16 }, AORDER: ['stand', 'walk'], ANIMS: { stand: { n: 2 }, walk: { n: 8 } }, render: (d, o) => { const p = F.renderFrame(o.anim === 'walk' ? 'w' + n[d] + '_' + o.frame : 'idle_' + n[d] + o.frame); p.eyes = []; return p; } }; };
-  const sheets = bake.list(); const E = { pixels, motion, habits, walks, ways, bytes }; E[PART]();
+  const sheets = bake.list(); const E = { pixels, looks, motion, habits, walks, ways, bytes }; E[PART]();
 
   function pixels() {
     const lum = (p, i) => 0.3 * p[i * 4] + 0.59 * p[i * 4 + 1] + 0.11 * p[i * 4 + 2];
@@ -33,6 +34,16 @@ function main() {
     say('length within a tenth', () => S.flatMap(([k, R]) => size(k, R)), () => size('a short fox', wrap(A.fox, (p, d, o, R) => { for (let i = 0; i < R.W * R.H; i++) if (i % R.W < 28) p[i * 4 + 3] = 0; return p; })));
     const pair = (a, b) => [1, 2, 3, 5, 6, 7].flatMap(d => { const q = apart(...[a, b].map(k => { const R = A[k]; return shape(px(R, d, 'stand', 0), R.W, R.H, R.pivot); })); return q < 0.15 ? [a + ' and ' + b + ' heading ' + d + ' differ in ' + Math.round(q * 100) + ' %'] : []; });
     say('told apart as black shapes', () => K.flatMap((a, i) => K.slice(i + 1).flatMap(b => pair(a, b))), () => pair('fox', 'fox'));
+  }
+  /* the second pass: what makes each animal known at a glance.  Each check is proved on the drawing as it was before (tools/before.cjs) */
+  function looks() {
+    const OLD = require('../tools/before.cjs').before(), lum = (p, i) => p[i * 4 + 3] < 128 ? -1 : 0.3 * p[i * 4] + 0.59 * p[i * 4 + 1] + 0.11 * p[i * 4 + 2], view = (R, a, f, d) => { const P = R.POSE[a][f]; return { v: (((d + Math.round(((P.yaw || 0) + ((P.neck || [])[1] || 0) + ((P.head || [])[1] || 0)) / (Math.PI / 4))) % 8) + 8) % 8, el: (P.head || [0])[0], shut: P.shut, solid: P.solidHead }; };
+    /* plain grey: two rows of dark side by side, light over them, light under them */
+    const band = (p, R, wide) => { for (let y = 1; y < R.H - 3; y++) for (let x = 0; x + wide <= R.W; x++) { let ok = true; for (let k = 0; k < wide && ok; k++) { const a = lum(p, y * R.W + x + k), b = lum(p, (y + 1) * R.W + x + k); if (a < 0 || a > 60 || ((b < 0 || b > 60) && k && k < wide - 1)) ok = false; } if (!ok) continue; let over = 0, under = 0; for (let k = -1; k <= wide; k++) { if (lum(p, (y - 1) * R.W + x + k) > 170) over++; if (Math.max(lum(p, (y + 2) * R.W + x + k), lum(p, (y + 3) * R.W + x + k)) > 170) under++; } if (over >= Math.ceil(wide * 0.5) && under >= 2) return true; } return false; };
+    const mask = (R, states) => { const w = [], T = A.raccoon; for (const a of states) for (let f = 0; f < T.ANIMS[a].n; f++) for (let d = 0; d < 8; d++) { const q = view(T, a, f, d); if (q.v < 2 || q.v > 6 || q.shut || q.el < -0.3) continue; const wide = q.v === 2 || q.v === 6 ? 3 : 6; if (!band(R.render(d, { anim: a, frame: f }), R, wide)) w.push(a + ' ' + f + ' heading ' + d); } return w; }, RS = OLD.raccoon.AORDER;
+    say("raccoon: a dark band over both eyes, light above and below, wherever its face shows", () => mask(A.raccoon, A.raccoon.AORDER.filter(a => !/sleep|liedown/.test(a))), () => mask(OLD.raccoon, RS));
+    const rings = new Set([...A.raccoon.MATS.ring]), tail = (R, states) => { const w = []; for (const a of states) for (let f = 0; f < R.ANIMS[a].n; f++) for (let d = 0; d < 8; d++) { const p = R.render(d, { anim: a, frame: f }); let c = 0; for (let i = 0; i < p.length; i += 4) if (p[i + 3] && rings.has('#' + [0, 1, 2].map(k => p[i + k].toString(16).padStart(2, '0')).join(''))) c++; if (c < 4) w.push(a + ' ' + f + ' heading ' + d + ': ' + c + ' dark pixels'); } return w; };
+    say('raccoon: the ringed tail shows in every frame', () => tail(A.raccoon, A.raccoon.AORDER), () => tail(OLD.raccoon, RS));
   }
   function props() { const P = globalThis.AnimalProps, o = []; for (const n of P.names()) for (const s of [0, 1]) { const q = P.draw(n, { snow: s }); o.push([n + (s ? '_snow' : ''), { w: q.w, h: q.h, rgba: q.rgba }]); } return o; }
   function motion() {

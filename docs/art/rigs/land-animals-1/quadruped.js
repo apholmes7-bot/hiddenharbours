@@ -31,7 +31,7 @@
     Q.push(cone(n0, n1, b.neckR[0], b.neckR[1], m.neck, { part: 'neck' }));
     const hd = r.head || [0, 0, 0], hy = (nk[1] || 0) + (hd[1] || 0), f = dirOf(hy, hd[0]), side = [Math.cos(hy), -Math.sin(hy), 0], up0 = cross(side, f), tl = hd[2] || 0, up = add(mul(up0, Math.cos(tl)), mul(side, Math.sin(tl))), sd = add(mul(side, Math.cos(tl)), mul(up0, -Math.sin(tl)));
     const H = (x, y, z) => add(add(add(n1, mul(sd, x)), mul(f, y)), mul(up, z)), hR = b.headR, hm = (fn) => (h) => { const d = sub(h.p, n1); return fn({ x: d[0] * sd[0] + d[1] * sd[1] + d[2] * sd[2], y: d[0] * f[0] + d[1] * f[1] + d[2] * f[2], z: d[0] * up[0] + d[1] * up[1] + d[2] * up[2], n: h.n, t: h.t }); };
-    Q.push(cone(H(0, 0, 0), H(0, hR * b.skull[0], 0), hR, hR * b.skull[1], hm(m.head), { squash: [sd, b.headW || 1.08] }));
+    const headFrom = Q.length; Q.push(cone(H(0, 0, 0), H(0, hR * b.skull[0], 0), hR, hR * b.skull[1], hm(m.head), { squash: [sd, b.headW || 1.08] }));
     Q.push(cone(H(0, hR * 0.6, -hR * b.muz[3]), H(0, b.muz[0], -hR * b.muz[3] - 0.006), b.muz[1], b.muz[2], hm(m.muzzle || m.head), { db: 0.004 }));
     if (r.jaw) Q.push(cone(H(0, hR * 0.5, -hR * b.muz[3] - 0.014), H(0, b.muz[0] * 0.90, -hR * b.muz[3] - 0.012 - r.jaw), b.muz[1] * 0.6, b.muz[2] * 0.7, m.jaw || 'cream'));
     const nose = H(0, b.muz[0] + b.muz[2] * 0.55, -hR * b.muz[3] + b.muz[2] * 0.35); Q.push(cone(nose, nose, b.nose, b.nose, 'dark', { db: 0.02 }));
@@ -44,6 +44,8 @@
       if (ep) { Q.push(cone(e0, ep, E.r[0], E.r[1], em, o), cone(ep, e1, E.r[1], E.r[2], em, o)); } else Q.push(cone(e0, e1, E.r[0], E.r[1], em, o));
       A[s < 0 ? 'earL' : 'earR'] = e1; });
     if (!r.shut) for (const s of [-1, 1]) eyes.push({ p: H(s * b.eye[0], b.eye[1], b.eye[2]), n: unit(add(mul(sd, s * b.eye[3]), add(mul(f, b.eye[4]), mul(up, 0.35)))), c: D.EYE });
+    /* a head drawn by hand (D.HEAD): the solids give way to it */
+    let stamp = null; if (D.HEAD && !r.solidHead) { stamp = { p: H(0, hR * 0.30, 0), yaw: hy, el: hd[0], r: hR, shut: !!r.shut }; for (let i = headFrom; i < Q.length; i++) Q[i].head = 1; }
     A.head = n1; A.nose = nose; A.mouth = H(0, b.muz[0] * 0.95, -hR * b.muz[3] - 0.012);
     // legs
     const F = r.feet || {}, rest = b.rest;
@@ -62,7 +64,7 @@
       for (let i = 0; i < n; i++) { const u = n > 1 ? i / (n - 1) : 0, e = lerp(el[0], el[1], u), y = lerp(yw[0], yw[1], u), d = [Math.sin(y) * Math.cos(e), -Math.cos(y) * Math.cos(e), Math.sin(e)], q = add(p, mul(d, L / n)), fl = b.tail.flat ? unit(cross(d, cross([0, 0, 1], d))) : null, i0 = i;
         const floor = b.tail.r[i + 1] * (fl ? b.tail.flat : 1) * 0.8; if (q[2] < floor && !r.wet) q[2] = floor; Q.push(cone(p, q, b.tail.r[i], b.tail.r[i + 1], (h) => m.tail((i0 + h.t) / n, h), Object.assign({ part: 'tail' }, fl ? { squash: [fl, b.tail.flat] } : {}))); p = q; }
       A.tail = p; }
-    return { Q, eyes, feet, A };
+    return { Q, eyes, feet, A, stamp };
   }
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
@@ -88,11 +90,18 @@
     const M = { W: D.W, H: D.H, pivot: D.pivot, mats: D.MATS };
     const poseOf = (o) => { const a = D.POSE[o.anim] ? o.anim : D.AORDER[0]; return D.POSE[a][P.mod(o.frame || 0, D.POSE[a].length)]; };
     const model = (o) => { const p = poseOf(o || {}); const q = build(D, p); if (D.extra) D.extra(q, p); if (p.yaw || p.lift) turn(q, p); return Object.assign(q, { pose: p }); };
-    function turn(q, p) { const c = Math.cos(p.yaw || 0), s = Math.sin(p.yaw || 0), f = (v) => [v[0] * c + v[1] * s, -v[0] * s + v[1] * c, v[2] + (p.lift || 0)]; for (const g of q.Q) { const mt = g.mat, i = (v) => [v[0] * c - v[1] * s, v[0] * s + v[1] * c, v[2] - (p.lift || 0)]; g.a = f(g.a); g.b = f(g.b); if (g.squash) { const u = g.squash[0]; g.squash = [[u[0] * c + u[1] * s, -u[0] * s + u[1] * c, u[2]], g.squash[1]]; } if (typeof mt === 'function') g.mat = (h) => { const n = h.n; return mt({ t: h.t, p: i(h.p), n: [n[0] * c - n[1] * s, n[0] * s + n[1] * c, n[2]] }); }; } for (const e of q.eyes) { e.p = f(e.p); const n = e.n; e.n = [n[0] * c + n[1] * s, -n[0] * s + n[1] * c, n[2]]; } for (const k in q.A) q.A[k] = f(q.A[k]); for (const k in q.feet) q.feet[k] = f(q.feet[k]); }
+    function turn(q, p) { const c = Math.cos(p.yaw || 0), s = Math.sin(p.yaw || 0), f = (v) => [v[0] * c + v[1] * s, -v[0] * s + v[1] * c, v[2] + (p.lift || 0)]; for (const g of q.Q) { const mt = g.mat, i = (v) => [v[0] * c - v[1] * s, v[0] * s + v[1] * c, v[2] - (p.lift || 0)]; g.a = f(g.a); g.b = f(g.b); if (g.squash) { const u = g.squash[0]; g.squash = [[u[0] * c + u[1] * s, -u[0] * s + u[1] * c, u[2]], g.squash[1]]; } if (typeof mt === 'function') g.mat = (h) => { const n = h.n; return mt({ t: h.t, p: i(h.p), n: [n[0] * c - n[1] * s, n[0] * s + n[1] * c, n[2]] }); }; } for (const e of q.eyes) { e.p = f(e.p); const n = e.n; e.n = [n[0] * c + n[1] * s, -n[0] * s + n[1] * c, n[2]]; } for (const k in q.A) q.A[k] = f(q.A[k]); if (q.stamp) { q.stamp.p = f(q.stamp.p); q.stamp.yaw += p.yaw || 0; } for (const k in q.feet) q.feet[k] = f(q.feet[k]); }
     function render(dir, o) {
       o = o || {}; const q = model(o), B = P.basis(dir), body = P.toView([0, 0, 0.2], B)[2];
       for (const g of q.Q) if (g.leg) { const s = g.leg[1] === 'L' ? -1 : 1, d = P.toView([s, g.leg[0] === 'F' ? 0.55 : -0.55, 0], B)[2]; if (d > 0.25) g.tone -= 1; }   // the far legs, one step down
-      const wz = o.waterZ !== undefined ? o.waterZ : (q.pose.waterZ !== undefined ? q.pose.waterZ : null); return P.paint(M, q.Q, q.eyes, dir, { waterZ: wz });
+      const wz = o.waterZ !== undefined ? o.waterZ : (q.pose.waterZ !== undefined ? q.pose.waterZ : null); const st = q.stamp && headPx(q.stamp, dir); return P.paint(M, st ? q.Q.filter(g => !g.head) : q.Q, st ? [] : q.eyes, dir, { waterZ: wz, stamps: st ? [st] : [] });
+    }
+    /* D.HEAD: { key: letter -> [material, step], views: { 0..7: rows of letters }, at: { view: [column, row] of the head's middle } }.  The view is
+       the way the head faces, 0 north and clockwise as the headings are; a view that is not given keeps the solids.  A nod slides the
+       columns of a head seen from the side, a pixel at a time. */
+    function headPx(h, dir) {
+      const V = P.mod(Math.round(dir + h.yaw / (Math.PI / 4)), 8), rows = D.HEAD.views[V]; if (!rows || h.el > (D.HEAD.up || 0.8)) return null; const [ax, ay] = D.HEAD.at[V], fx = [0, 1, 1, 1, 0, -1, -1, -1][V], el0 = h.el - (D.HEAD.el || 0), el = el0 > 0 ? el0 * 0.45 : el0, px = [];
+      rows.forEach((row, y) => [...row].forEach((c, x) => { if (c === '.' || c === ' ') return; const k = D.HEAD.key[c], dx = x - ax; px.push([dx, y - ay - (fx ? Math.round(Math.sin(el) * dx * fx * 0.8) : 0), k[0], k[1], 0]); })); return { p: h.p, r: h.r, px };
     }
     const sheetOrder = () => { const o = []; for (const a of D.AORDER) for (let f = 0; f < D.ANIMS[a].n; f++) o.push({ anim: a, f }); return o; };
     const anchors = (dir, o) => { const q = model(o || {}), B = P.basis(dir), out = {}; for (const [k, v] of Object.entries(Object.assign({}, q.A, q.feet))) { const w = P.toView(v, B); out[k] = { dx: Math.round(w[0] * 32), dy: Math.round(-w[1] * 32), z: +v[2].toFixed(3) }; } return out; };
