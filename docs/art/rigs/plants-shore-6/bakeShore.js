@@ -59,7 +59,7 @@
   /* a floating sheet in the old kit's own form: one kind, its variants across, its three colour rows down; and its anchors */
   function floatSheet(kind) {
     const K = R.LOOSE.float[kind], [w, h] = K.cell, n = K.size.length, W = w * n, H = h * R.FLOAT_ROWS.length, out = new Uint8Array(W * H * 4), variants = [];
-    R.FLOAT_ROWS.forEach((row, r) => { for (let v = 0; v < n; v++) { const f = R.loose('float', kind, { variant: v, row }), px = R.view(f, 'unlit'); for (let y = 0; y < h; y++) out.set(px.subarray(y * w * 4, (y + 1) * w * 4), ((r * h + y) * W + v * w) * 4); if (!r) variants.push(Object.assign({ cell: v, sizeM: K.size[v] }, f.anchors)); } });
+    R.FLOAT_ROWS.forEach((row, r) => { for (let v = 0; v < n; v++) { const f = R.loose('float', kind, { variant: v, row }), px = R.view(f, 'unlit'); for (let y = 0; y < h; y++) out.set(px.subarray(y * w * 4, (y + 1) * w * 4), ((r * h + y) * W + v * w) * 4); if (!r) variants.push(Object.assign({ cell: v, sizeM: K.told[v] }, f.anchors)); } });
     return { w: W, h: H, rgba: out, cellW: w, cellH: h, cols: n, rows: R.FLOAT_ROWS.length, variants };
   }
   const bytes = (e) => e.pages.reduce((a, p) => a + p.w * p.h * BYTES, 0);

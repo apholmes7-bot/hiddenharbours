@@ -2,7 +2,7 @@
 
    Starts from plant rig 5.1 (../plants/plantIsoRig5.js, never edited) and keeps its contract: 32 px a metre, a
    three-quarter camera from the south at 40 degrees, the ROOT as the pivot, binary alpha, no outline, true sizes,
-   the fourteen shore keys, three stages, four seasons, four variants, five water depths, and the four maps
+   the fourteen shore keys (and three new ones), three stages, four seasons, four variants, five water depths, and the four maps
    (unlit, normal, light, detail) with 5.1's meaning. What is drawn is new:
 
      A. RIBBONS.  A frond is a flat strap with a direction, a width across it and an edge that folds. It narrows when
@@ -638,10 +638,10 @@
      and cells. Everything lies flat: on the water (float) or on the sand (washed, line, scrap). */
   const LOOSE = {
     float: {
-      Bladderwrack: { cell: [48, 36], ramp: 'Bladderwrack', size: [0.90, 1.25, 0.62, 1.05] },
-      SugarKelp: { cell: [64, 36], ramp: 'SugarKelp', size: [1.6, 1.95, 1.1] },
-      Eelgrass: { cell: [32, 24], ramp: 'Eelgrass', size: [0.70, 0.82, 0.48, 0.78] },
-      TornMat: { cell: [64, 48], ramp: 'KnottedWrack', size: [1.4, 1.95, 1.15] },
+      Bladderwrack: { cell: [48, 36], ramp: 'Bladderwrack', size: [0.90, 1.25, 0.62, 1.05], told: [0.9, 1.25, 0.6, 1.05] },   // told: the size the game is told, the old kit's own numbers
+      SugarKelp: { cell: [64, 36], ramp: 'SugarKelp', size: [1.6, 1.95, 1.1], told: [1.6, 2, 1.1] },
+      Eelgrass: { cell: [32, 24], ramp: 'Eelgrass', size: [0.70, 0.82, 0.48, 0.78], told: [0.7, 0.9, 0.45, 0.8] },
+      TornMat: { cell: [64, 48], ramp: 'KnottedWrack', size: [1.4, 1.95, 1.15], told: [1.4, 2, 1.15] },
     },
     washed: { wisp: { cell: [12, 8], n: 4 }, clump: { cell: [20, 14], n: 4 }, mat: { cell: [32, 24], n: 4 } },
     /* the wrack line: len and thick in metres; a, b: the way it heads at its start and end, ground degrees (0 east, 90 south).
