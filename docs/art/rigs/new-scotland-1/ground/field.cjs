@@ -71,7 +71,7 @@ function height(x, y) {
     if (x > 338 && x < 420 && y > -48 && y < -26) { const D = P.dock.inside; if (x < D[1] && y > D[2] && y < D[3]) z = P.dock.floor; }
   } else if (y > 74 && x > -300 && x < -204) { const q = lined(x, y, [[-290, 142], [-219, 142]]); if (q > 3 && MUD(x, y) === 0 && y > 141) z = Math.min(z, -4.9); }
   /* the breakwater's stair: from its crest up through the cliff's lip */
-  if (Math.abs(x + 351) < 1.5 && y > 82 && y < 94.2) z = lerp(P.breakwater.crest, 12, clamp((y - 82.2) / 11.6, 0, 1));
+  if (Math.abs(x + 351) < 1.5 && y > 79.8 && y < 94.2) z = lerp(P.breakwater.crest, 12, clamp((y - 80) / 13.6, 0, 1));
   /* the edges: the strait is -20.0 flat, so that a later strait can meet it */
   if (x < -440) z = lerp(-20, z, sm(-470, -440, x)); if (y < -262 && x < 110) z = lerp(-20, z, Math.max(sm(-276, -262, y), sm(60, 110, x)));
   if (x < -372 && y > 262) z = lerp(-20, z, Math.max(sm(276, 262, y), sm(-384, -372, x)));
