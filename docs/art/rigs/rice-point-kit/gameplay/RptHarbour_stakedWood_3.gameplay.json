@@ -1,0 +1,117 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.3 (Rice Point group A, 12-05: lamp kinds, rustic era)",
+ "key": "RptHarbour_stakedWood_3",
+ "piece": "stakedWood",
+ "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+ "name": "Wood stacked between stakes",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_point_ledges"
+ ],
+ "ids": [
+  "prop.rpt_point_house_wood"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptHarbour_stakedWood_3.png",
+  "w": 72,
+  "h": 34,
+  "pivotPx": [
+   36,
+   28
+  ],
+  "pivotUnity": [
+   0.5,
+   0.176471
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": null
+ },
+ "sizeM": {
+  "e": 2.2,
+  "n": 0.6,
+  "h": 0.9
+ },
+ "bounds": {
+  "e": [
+   -1.08,
+   1.08
+  ],
+  "n": [
+   -0.34,
+   0.3
+  ],
+  "z": [
+   0,
+   0.92
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": [
+  -1.1,
+  1.1,
+  -0.3,
+  0.3
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.1,
+     -0.3
+    ],
+    [
+     1.1,
+     -0.3
+    ],
+    [
+     1.1,
+     0.3
+    ],
+    [
+     -1.1,
+     0.3
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.3,
+  "pivotYOffsetUnits": -0.193,
+  "southBoundary": [
+   [
+    -1.1,
+    -0.3
+   ],
+   [
+    1.1,
+    -0.3
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {
+  "variant": 3
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}

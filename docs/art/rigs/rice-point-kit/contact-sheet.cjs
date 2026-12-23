@@ -54,7 +54,7 @@ function run() { fs.mkdirSync(OUT, { recursive: true }); const ctx = H.load(G), 
     WAYS.forEach(([label, bg, night], i) => { const X = g + (i % 2) * (cw + g), Y = 20 + g + (i >> 1) * (ch + lab + g); rect(cv, X, Y, X + cw, Y + ch, night ? bg.map((v, j) => v * NIGHT[j]) : bg); paint(cv, q, X, Y, night, k, win); text(cv, FONT, label, X, Y + ch + 4, INK); });
     save(G.sheet + '_4x_' + q.short + '.png', cv); }
   // ---- the layout: every group A row (each tile of a run) at its record place: the deck, then the faces, then the rest by sort line ------------
-  const bySp = new Map(done.map(q => [q.sp, q])), PL = BK.placements(P), sides = new Map(done.map(q => [q.sp, BK.sidecar(ctx, q.sp, q.d, q.f, P)])), RANK = { deck: 0, face: 1 };
+  const bySp = new Map(done.map(q => [q.sp, q])), PL = BK.placements(P).filter(r => G.layout.includes(r.scene)), sides = new Map(done.map(q => [q.sp, BK.sidecar(ctx, q.sp, q.d, q.f, P)])), RANK = { deck: 0, face: 1 };
   let e0 = 1e9, e1 = -1e9, v0 = 1e9, v1 = -1e9; const zb = Math.min(...PL.map(r => r.z));
   const put = PL.map(r => { const q = bySp.get(r.sp), s = sides.get(r.sp), sx = r.at[0] * PPU, sy = -(r.at[1] * SE + (r.z - zb) * CE) * PPU;
     e0 = Math.min(e0, sx - q.f.px); e1 = Math.max(e1, sx - q.f.px + q.f.w); v0 = Math.min(v0, sy - q.f.py); v1 = Math.max(v1, sy - q.f.py + q.f.h);

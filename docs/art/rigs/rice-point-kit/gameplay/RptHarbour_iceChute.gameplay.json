@@ -12,22 +12,22 @@
  "ids": [
   "prop.rpt_ice_chute"
  ],
- "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece is turned -27.9 degrees counterclockwise off the grid.",
  "sprite": {
   "file": "RptHarbour_iceChute.png",
-  "w": 219,
-  "h": 61,
+  "w": 203,
+  "h": 126,
   "pivotPx": [
-   2,
+   7,
    10
   ],
   "pivotUnity": [
-   0.009132,
-   0.836066
+   0.034483,
+   0.920635
   ],
   "ppu": 32,
   "dir": 4,
-  "turnDeg": 0,
+  "turnDeg": -27.9,
   "night": null
  },
  "sizeM": {
@@ -37,12 +37,12 @@
  },
  "bounds": {
   "e": [
-   -0.04,
-   6.75
+   -0.199,
+   6.092
   ],
   "n": [
-   -0.35,
-   0.35
+   -3.397,
+   0.328
   ],
   "z": [
    -1.85,
@@ -66,10 +66,10 @@
  },
  "colliders": [],
  "sort": {
-  "southEdgeM": -0.35,
-  "pivotYOffsetUnits": -0.225,
+  "southEdgeM": -3.397,
+  "pivotYOffsetUnits": -2.184,
   "southBoundary": [],
-  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A mount sorts with its host, just in front of it."
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at its southmost corner: along its sides the true line is southBoundary (west to east, metres). A mount sorts with its host, just in front of it."
  },
  "anchors": {},
  "stations": [],

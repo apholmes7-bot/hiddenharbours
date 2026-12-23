@@ -47,11 +47,11 @@ with rooms behind them, a deck that has been worked on, things standing about, a
 | Path | What |
 |---|---|
 | `lib/rptFinish.js` | Roofs (cedar, asphalt shingle, standing seam, corrugated tin, tarred), walls in three ages, windows, and what a roof carries. A finish may give each shingle or sheet its own **material**, not only its tone, and a window its own night: `bake.cjs` calls `skin` and `nightOn` for it. |
-| `rptGear.js` | Thirteen groups for the deck, two flat stains on it, four groups and three flat pieces for the yard (`RptHarbour`). |
+| `rptGear.js` | Thirteen groups for the deck, two flat stains on it, four groups and three flat pieces for the yard, and Rice Point's own versions of ten pieces of the shared wharf dressing: racks, bench, net piles, reel, totes, trawl doors, fish crates, pallets, wood stacks and scale; and of three other shared pieces: lamp pole, ladder and diesel pump (`RptHarbour`). |
 | `rptYards.js` | A yard group a household, a woodpile, a trodden path (`RptRoad`, `RptPoint`). |
 | `rptShore.js` | also: the drift, scour pool, mast, ladder, plates and tide line round the wreck. |
 | `rptWreck.js`, `wreck-sheet.cjs` | The stern trawler's faces as a wreck, her sidecar and her reference sheet. |
-| `scenes.cjs` | Seven windows of the game's size and the wreck whole, before and after, by the hour: `review/scenes/`. |
+| `scenes.cjs` | Ten windows of the game's size and the wreck whole, before and after, by the hour: `review/scenes/`. |
 | `snow.cjs`, `snow/` | A snow mask a building. |
 | `checks/check-look.cjs` | Holds the pictures to the brief; `--before` runs it on the first pass, which fails the five marked checks. |
 | `lib/before.cjs` | The first pass, drawn from git's history, for the comparisons. |
@@ -80,16 +80,16 @@ script or a shared rig library changes, bake again; the check names what moved.
 
 ## The pieces
 
-Every building and prop stands square to the grid (the owner's ruling of 12-05). Sizes, feet and walk
+Every building and prop stands square to the grid (the owner's ruling of 12-05), but for the gear store and the ice house with its chute, turned with the wharf on 12-23. Sizes, feet and walk
 outlines are region metres about the piece's ground point (the sprite's pivot): east, north, high.
 
 | sprite | rows | size m (e x n x high) | sprite px | pivot px | foot / anchor | walk outline (metres about the pivot) | sort | night |
 |---|---|---|---|---|---|---|---|---|
 | RptHarbour_bollard | 7 | 0.4 x 0.4 x 0.7 | 14 x 25 | 7, 21 | ground point; foot [-0.2, 0.2, -0.2, 0.2] | (-0.2, -0.2) (0.2, -0.2) (0.2, 0.2) (-0.2, 0.2) | south edge -0.2 m (pivot offset -0.129) | no |
-| RptHarbour_derrick | 1 | 9.75 x 3.45 x 7.2 | 314 x 191 | 100, 183 | ground point; foot [-0.35, 0.35, -0.35, 0.35] | (-0.35, -0.35) (0.35, -0.35) (0.35, 0.35) (-0.35, 0.35); (-0.427, 0.073) (-3.257, 2.903) (-2.903, 3.257) (-0.073, 0.427); (0.073, 0.427) (2.903, 3.257) (3.257, 2.903) (0.427, 0.073); (-0.6, 1.1) (0.6, 1.1) (0.6, 1.9) (-0.6, 1.9) | south edge -0.35 m (pivot offset -0.225) | no |
-| RptHarbour_gearStore | 1 | 6 x 5 x 4.6 | 210 x 231 | 105, 171 | ground point; foot [-3, 3, -2.5, 2.5] | (-3, -2.5) (3, -2.5) (3, 2.5) (-3, 2.5) | south edge -2.5 m (pivot offset -1.607) | glass; 2 lamps in the sidecar |
-| RptHarbour_iceHouse | 1 | 7 x 7 x 8.1 | 246 x 352 | 123, 264 | ground point; foot [-3.5, 3.5, -3.5, 3.5]; anchor chute at (3.5, 0, 4.5) | (-3.5, -3.5) (3.5, -3.5) (3.5, 3.5) (-3.5, 3.5) | south edge -3.5 m (pivot offset -2.25) | glass; 1 lamp in the sidecar |
-| RptHarbour_iceChute | 1 | 6.8 x 0.6 x 2 | 219 x 61 | 2, 10 | hangs from the ice house anchor `chute`, 4.5 m up its east wall; pivot = the hinge | none (overhead) | with its host, just in front | no |
+| RptHarbour_derrick | 1 | 10.8 x 7.35 x 7.2 | 348 x 198 | 100, 183 | ground point; foot [-0.35, 0.35, -0.35, 0.35] | (-0.35, -0.35) (0.35, -0.35) (0.35, 0.35) (-0.35, 0.35); (-0.427, 0.073) (-3.257, 2.903) (-2.903, 3.257) (-0.073, 0.427); (0.073, 0.427) (2.903, 3.257) (3.257, 2.903) (0.427, 0.073); (-0.6, 1.1) (0.6, 1.1) (0.6, 1.9) (-0.6, 1.9) | south edge -0.35 m (pivot offset -0.225) | no |
+| RptHarbour_gearStore | 1 | 6 x 5 x 4.6, turned -27.9 | 268 x 244 | 134, 167 | ground point; foot [-3, 3, -2.5, 2.5] before the turn | (-3.821, -0.806) (1.481, -3.613) (3.821, 0.806) (-1.481, 3.613) | `southBoundary`, not one line; southmost corner -3.613 m | glass; 2 lamps in the sidecar |
+| RptHarbour_iceHouse | 1 | 7 x 7 x 8.1, turned -27.9 | 330 x 357 | 165, 257 | ground point; foot [-3.5, 3.5, -3.5, 3.5] and anchor chute (3.5, 0, 4.5) before the turn | (-4.731, -1.455) (1.455, -4.731) (4.731, 1.455) (-1.455, 4.731) | `southBoundary`, not one line; southmost corner -4.731 m | glass; 1 lamp in the sidecar |
+| RptHarbour_iceChute | 1 | 6.8 x 0.6 x 2, turned -27.9 | 203 x 126 | 7, 10 | hangs from the ice house anchor `chute`, 4.5 m up its east wall; pivot = the hinge | none (overhead) | with its host, just in front | no |
 | RptHarbour_harbourOffice | 1 | 12 x 8 x 7.2 | 406 x 315 | 203, 202 | ground point; foot [-6, 6, -4, 4] | (-6, -4) (6, -4) (6, 4) (-6, 4) | south edge -4 m (pivot offset -2.571) | glass; 3 lamps in the sidecar |
 | RptHarbour_netLoft | 1 | 8 x 14 x 8.5 | 278 x 508 | 139, 361 | ground point; foot [-4, 4, -7, 7] | (-4, -7) (4, -7) (4, 7) (-4, 7) | south edge -7 m (pivot offset -4.5) | glass; 2 lamps in the sidecar |
 | RptHarbour_weighShed | 1 | 3.6 x 4.4 x 4.3 | 137 x 187 | 67, 139 | ground point; foot [-1.8, 1.8, -2.2, 2.2] | (-1.8, -2.2) (1.8, -2.2) (1.8, 2.2) (-1.8, 2.2) | south edge -2.2 m (pivot offset -1.414) | glass; 1 lamp in the sidecar |
@@ -285,8 +285,9 @@ The point house, the day beacon and the rims of the ledge pools (`rptPoint.js`),
 ## Look rules the bake holds
 
 - One view: every building shows its roof and one front, the south one, square to the grid like the
-  Nine Mile Creek buildings. Its door and its word board are on that front. No building is turned to
-  follow the wharf; only the wharf deck, the crib faces and the fender run follow its 28 degree face, as
+  Nine Mile Creek buildings. Its door and its word board are on that front. Two buildings are turned to
+  follow the wharf (the director's change of 12-23): the gear store and the ice house, 27.9 degrees, their front to the southwest and
+  their east wall seen too. Every other stands square; the wharf deck, the crib faces and the fender run follow its 28 degree face, as
   tiles (above).
 - No keyline. A silhouette edge is the fill beside it one step darker (`EDGE_STEP`, only where the form
   is at least three pixels thick), as the Nine Mile Creek bakes. ADR 0031.
@@ -311,18 +312,17 @@ The point house, the day beacon and the rims of the ledge pools (`rptPoint.js`),
 - Lamps carry a kind and its colour (the ruling of 12-05, rounds 5 and 6), and each building its era
   (round 7: `"era"` in the sidecar, beside its sign and lamp data). Every Rice Point building is
   rustic, the old wharf's sheds and the older houses (the cove house, a 1960s bungalow, is `mid`),
-  so every lamp is incandescent (`#ffd9a0`, warm): the gooseneck lamps over the five boards, the
-  office's door lamp, and every house's door lamp. Sodium would be only for a lamp on a pole, and
-  there is none. No Rice Point sign is lit: the boards are painted and lit from outside, so there is
+  so every lamp on a building is incandescent (`#ffd9a0`, warm): the gooseneck lamps over the five boards, the
+  office's door lamp, and every house's door lamp. Sodium is only for a lamp on a pole: the four
+  `wharfLamp`s (`onPole` in their sidecars). No Rice Point sign is lit: the boards are painted and lit from outside, so there is
   no glow picture and no sign glow data. There are no string lights.
 
 ## What this bake does not do
 
 - It places nothing. Every record stays `Placed: 0`, and no scene file is touched.
-- The rows that name existing pieces (the ladders, lamp poles, deck clutter, the fuel bowser, the
-  standpipe, gulls) and the trawler are other kits' pictures: the manifest lists them under
+- The rows that name existing pieces (the standpipe, gulls, vehicles) and the trawler are other kits' pictures: the manifest lists them under
   `notBakedHere` with where each is.
-- One sort line per sprite, the foot of the south front: the buildings and props are square to the grid,
+- One sort line per sprite, the foot of the south front (the two turned buildings need more: `southBoundary` in their sidecars): the rest are square to the grid,
   so it holds along the whole front. The tiles sort by layer (deck, face), not by a line. The derrick's legs run back from its mast, so the mast foot is its south edge.
 - No interiors. None of these is a residence.
 
@@ -338,7 +338,7 @@ The point house, the day beacon and the rims of the ledge pools (`rptPoint.js`),
   on the roof through the sun's shadow map.
 - The ice chute is covered and held by a knee brace from below, not an open trough on a wire: the
   trough's floor and the wire's shadow both came out as ragged patches. It reaches 6.5 m from the ice
-  house's east wall, so it still ends over the hold of a boat at the face now that the house is square.
+  house's east wall, so it still ends over the hold of a boat at the face now that the house is turned with the wharf.
 - The derrick's two stiff legs run to the north-west and the north-east, not west and north: from this
   camera a leg straight north hides behind the mast.
 - The deck planks are told apart by tone, with no seam lines. A seam thin enough to read as a gap came

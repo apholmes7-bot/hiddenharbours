@@ -22,11 +22,11 @@
    },
    {
     "path": "rice-point-kit/rptHarbour.js",
-    "sha256Lf": "517eb70ad120afa2f90e4296bf4772dd8f619419cb148f34d0416a51586297bf"
+    "sha256Lf": "f981f1ea4d67cb5fcbcaa2d0f44c879f097111505eb94e33f910b7e77e7e2bf1"
    },
    {
     "path": "rice-point-kit/rptGear.js",
-    "sha256Lf": "e1fd03f4ac91d07955ca6b3864677c40dfb80cc80fe3070f6e495bd045225fda"
+    "sha256Lf": "95f977fe8a2d8ecb0fd565a853732aef1550331009e5309a57b546449614d937"
    },
    {
     "path": "rice-point-kit/rptLanding.js",
@@ -65,7 +65,7 @@
   {
    "id": "keyscene.rpt_fish_landing",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
-   "sha256Lf": "bc3c18fecaa3292e118df288c4dbffd242f378aecdc054fac51a32c1c2f2fcde",
+   "sha256Lf": "671828b50d438f5890e43197e3ba2e5e9f75da7df32f9cb05f652ad4095eb374",
    "placed": false,
    "rows": 15
   }
@@ -74,37 +74,37 @@
   {
    "id": "keyscene.rpt_wharf",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
-   "sha256Lf": "935fa8b6fd20954cff110c76c832ea4fbc7bd2821eb317750672efe7fdd9e9a9"
+   "sha256Lf": "538a09394f07fb65c63edafa58a2b1073707ce11fd034e3bcba1ad4ed63b646a"
   },
   {
    "id": "keyscene.rpt_harbour_works",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
-   "sha256Lf": "3361ba1dd0a32cbc7d05725d87c8f16471d8eff4554a9df27e24fea651e42e87"
+   "sha256Lf": "5aa882eee90c4ccea4c772bb0556b9be96f607027a1d3be5c651bb3289198a7a"
   },
   {
    "id": "keyscene.rpt_fish_landing",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
-   "sha256Lf": "bc3c18fecaa3292e118df288c4dbffd242f378aecdc054fac51a32c1c2f2fcde"
+   "sha256Lf": "671828b50d438f5890e43197e3ba2e5e9f75da7df32f9cb05f652ad4095eb374"
   },
   {
    "id": "keyscene.rpt_beached_trawler",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_beached_trawler.asset",
-   "sha256Lf": "f21c0fd72d381cf8117d2b7cdf951edd0fa761023f42011bf5f8342c4fff359a"
+   "sha256Lf": "9f7d86500a84fba5c390ed7d1a4c80e696295d82b09ef6bf8315d0b60ee9442c"
   },
   {
    "id": "keyscene.rpt_cove_marsh",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_cove_marsh.asset",
-   "sha256Lf": "a19a99ceb8978869ad6f5a7773a6710214fb7ae92c3d1b6a3ce193a6e27516f6"
+   "sha256Lf": "9f6966cd7dc5ec5fe6ed5bb9d33e789291b07a62244f3dcdbf48397332c71e30"
   },
   {
    "id": "keyscene.rpt_road_in",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_road_in.asset",
-   "sha256Lf": "4c1653f306043296620074ce963f860728450824096a40f4656c7151ca388c94"
+   "sha256Lf": "de5e4fe133b75f752125091d59b1d8423e47f30a7074d189dcf83bf9a322cf38"
   },
   {
    "id": "keyscene.rpt_point_ledges",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_point_ledges.asset",
-   "sha256Lf": "8c6dd03966e436f8eae07f5e45922e3e1e0b26a1b5ef53f36ee03328973ba91a"
+   "sha256Lf": "ad8a6a4f3d12805707a381603eed1aed500d39ac82e0032e983a9fa80e3d5226"
   }
  ],
  "sprites": [
@@ -197,42 +197,42 @@
   {
    "id": "prop.rpt_landing_pallet_1",
    "scene": "keyscene.rpt_fish_landing",
-   "kit": "wharfDecor",
-   "piece": "pallet",
-   "group": "ref",
-   "drawnBy": "Art/Sprites/Wharf/Decor"
+   "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+   "piece": "palletPair",
+   "group": "A",
+   "drawnBy": "the shared wharf dressing's pallet, redrawn in this kit's finish at the same size and ground point"
   },
   {
    "id": "prop.rpt_landing_pallet_2",
    "scene": "keyscene.rpt_fish_landing",
-   "kit": "wharfDecor",
-   "piece": "pallet",
-   "group": "ref",
-   "drawnBy": "Art/Sprites/Wharf/Decor"
+   "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+   "piece": "palletPair",
+   "group": "A",
+   "drawnBy": "the shared wharf dressing's pallet, redrawn in this kit's finish at the same size and ground point"
   },
   {
    "id": "prop.rpt_landing_totes",
    "scene": "keyscene.rpt_fish_landing",
-   "kit": "wharfDecor",
-   "piece": "toteStack",
-   "group": "ref",
-   "drawnBy": "Art/Sprites/Wharf/Decor"
+   "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+   "piece": "toteTower",
+   "group": "A",
+   "drawnBy": "the shared wharf dressing's toteStack, redrawn in this kit's finish at the same size and ground point"
   },
   {
    "id": "prop.rpt_landing_scale",
    "scene": "keyscene.rpt_fish_landing",
-   "kit": "wharfDecor",
-   "piece": "weighScale",
-   "group": "ref",
-   "drawnBy": "Art/Sprites/Wharf/Decor"
+   "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+   "piece": "tripodScale",
+   "group": "A",
+   "drawnBy": "the shared wharf dressing's weighScale, redrawn in this kit's finish at the same size and ground point"
   },
   {
    "id": "prop.rpt_landing_lamp",
    "scene": "keyscene.rpt_fish_landing",
-   "kit": "fuelStopRig (pass 6)",
-   "piece": "lampPole",
-   "group": "ref",
-   "drawnBy": "SetPiece_lampPole"
+   "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+   "piece": "wharfLamp",
+   "group": "A",
+   "drawnBy": "the fuel stop's lamp pole, redrawn in this kit's finish at the same size and ground point, its lamp in the same place"
   },
   {
    "id": "gull.rpt_landing_gull",

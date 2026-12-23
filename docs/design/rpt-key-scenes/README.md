@@ -105,7 +105,7 @@ manifest and the named placement step. Each row also carries `rpt.uv` (its wharf
 `rpt.sizeM`, `rpt.note`, `rpt.reference` (where an existing piece is), `rpt.group` and
 `rpt.groundZ` in its Options. Every building and piece drawn for Rice Point stands square to the
 grid, its front to the south (`Dir` 4), as the Nine Mile Creek buildings do: the owner's ruling of
-12-05. Only the wharf deck, the crib faces and the fender run follow the wharf's 28 degree face, as
+12-05. Two follow the wharf since 12-23, set in its corners so a truck can turn between them: the gear store and the ice house, with its chute (`rpt.rotDeg` -27.9). Otherwise only the wharf deck, the crib faces and the fender run follow the wharf's 28 degree face, as
 tiling pieces drawn along it. Each of those is a run row: `run` in the plan names the frame axis it
 runs on, its two ends, its tile count and, for a face, which way it looks (`E` out along u, `S` along
 -v); the row stands at the run's middle and turns its piece with `rpt.rotDeg` (counterclockwise
@@ -122,10 +122,10 @@ carry words-table ids, and St Peters' tests forbid sign text in the key-scene fo
 
 | piece | rows | where it is |
 |-------|------|-------------|
-| wharf ladder | `ladder.rpt_*` | `wharf-fender-kit`, `prop.wharf_ladder_nmc` (`SetPiece_wharfLadderNmc`): drawn for a +3.4 deck and the 0 +/- 2.2 tide |
-| lamp pole | `prop.rpt_wharf_lamp_*`, `prop.rpt_landing_lamp` | `fuel-stop` (`SetPiece_lampPole`), as on the NMC wharf |
+| wharf ladder | `ladder.rpt_*` | now this kit's `faceLadder`, after `prop.wharf_ladder_nmc`: drawn for a +3.4 deck and the 0 +/- 2.2 tide |
+| lamp pole | `prop.rpt_wharf_lamp_*`, `prop.rpt_landing_lamp` | now this kit's `wharfLamp`, after the fuel stop's `lampPole` |
 | totes, fish boxes, trawl doors, net pile, net racks, net reel, pallets, scale, wood stack, bench | many | `Art/Sprites/Wharf/Decor` (kit `wharfDecor`) |
-| diesel pump | `prop.rpt_fuel_bowser` | `fuel-storage-kit`, `pump_sSingle_diesel` |
+| diesel pump | `prop.rpt_fuel_bowser` | now this kit's `dieselPump`, after `pump_sSingle_diesel`; moved 0.95 m toward the face, out from behind the lamp pole |
 | standpipe | `prop.rpt_water_standpipe` | `Art/Sprites/Utility` |
 | dually truck | `vehicle.rpt_landing_dually` | `vehicleIsoRig.js` (mesh rig; no sprite yet: Group B bakes it) |
 | forklift | `vehicle.rpt_landing_forklift` | the shipyard rig (rig only: Group B bakes it) |
@@ -152,7 +152,7 @@ NMC shore kit does it.
 | A | harbourOffice | `shed.rpt_store` | 12 x 8 x 7.2 | the old store reopened; word sign over the door on its south front |
 | A | netLoft | `structure.rpt_net_loft` | 8 x 14 x 8.5 | two storeys, loading door and beam |
 | A | weighShed | `structure.rpt_weigh_shed` | 3.6 x 4.4 x 4.3 | over the platform scale; board WEIGH SCALE |
-| A | derrick | `prop.rpt_head_derrick` | 9.75 x 3.45 x 7.2 | a 1970s steel stiff-leg derrick, red oxide, its boom out over the berth |
+| A | derrick | `prop.rpt_head_derrick` | 10.8 x 7.35 x 7.2 | a 1970s steel stiff-leg derrick, red oxide, set back 3.6 m on 12-23 so vehicles can pass, its boom out over the berth |
 | A | deck (tiles) | `crib.rpt_head`, `crib.rpt_approach` | 17 tiles of 2.24 m each | the head's deck (12 m wide, +3.4) and the approach deck (8 m wide, +4.0 to +3.4), planks laid across |
 | A | cribFace (tiles) | `crib.rpt_face`, `crib.rpt_end`, `crib.rpt_approach_side` | 17, 5 and 17 tiles | cap log over the stacked logs, banded by tide: crib, barnacle, rockweed; down to the bed |
 | A | fender | `fender.rpt_face` | 0.34 x 0.32 x 6.2, 8 of them | a creosoted pile on every second joint of the face, clear of both ladders |
@@ -185,7 +185,7 @@ each sidecar's lamp list. Undecided names stay blank boards.
 From the coordinator's answers file (`docs/handoffs/art-session-answers-2026-12-05.md`, branch
 `docs/art-session-answers`):
 
-- Every building stands square to the grid, one front and the roof, like Nine Mile Creek. Only the
+- Every building stands square to the grid, one front and the roof, like Nine Mile Creek (but for the gear store and the ice house, turned with the wharf on 12-23). Only the
   wharf deck, the crib face and the fender run follow the 28 degree face, as tiling pieces drawn along
   it. Signs go on the front that faces the camera. Night picture: window glass only. One sort line per
   building.
@@ -223,7 +223,7 @@ rulings do not answer are still open.
 ## 6b. The second pass
 
 60 rows were added, each with the option `rpt.pass` = 2 and each unplaced: 18 on the wharf, 16 at the works, 5 at the landing, 7 round the wreck, 12 on the
-road in, 2 on the point. No first-pass row changed. `clear.cjs` checks that no new piece stands in a road, a drive, a door, the forklift's lane, a ladder's
+road in, 2 on the point. Twenty-eight first-pass rows then changed their kit and piece, not their place (until the director's changes of 12-23: see the intake note, section 2): the net racks, office bench, net piles, net reel, tote stacks, trawl doors, fish crates, pallets, wood stacks, the scale, the four ladders, the four lamp poles and the diesel pump, which are now drawn here. No other first-pass row changed. `clear.cjs` checks that no new piece stands in a road, a drive, a door, the forklift's lane, a ladder's
 head, the turning circle, the berth's edge or on the trap yard pad; `maps.cjs` draws `maps/`, one plan a scene with its list. The deck runs' tiles now take one of four
 pictures each (the kit's table, not the record).
 

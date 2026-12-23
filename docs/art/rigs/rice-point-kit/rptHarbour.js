@@ -117,7 +117,7 @@
      never grown: a word that does not fit gets a wider board or a shorter word. No border: the board stands off the wall by its
      tone (o.board, o.ink pick the paint). Returns the board's top. */
   function wordBoard(C, words, e, n, z0, o) { o = o || {}; const lines = Array.isArray(words) ? words : [words], sc = 1, S = 32, CE = Math.cos(40 * DEG);
-    const lh = 7 * sc / (S * CE), gap = 2 * sc / (S * CE), tw = Math.max(...lines.map(w => textW(w, sc))), pad = o.pad != null ? o.pad : 0.12;
+    const turned = +(C.s.o.rot || 0), lh = 7 * sc / (S * CE), gap = 2 * sc / (S * CE), tw = Math.max(...lines.map(w => textW(w, sc))) / Math.cos(turned * DEG), pad = o.pad != null ? o.pad : 0.12;
     const w = tw + 2 * pad, h = lines.length * lh + (lines.length - 1) * gap + 2 * pad * 0.8, e0 = e - w / 2, e1 = e + w / 2, z1 = z0 + h, d = 0.05;
     // a painted panel on the wall: one flat face (a thin proud rim's top faces speckle the roof above through the sun's shadow map)
     F(C, [[e0, n - d, z0], [e1, n - d, z0], [e1, n - d, z1], [e0, n - d, z1]], o.board || 'rptBoard', { tag: 'sign.board' });
@@ -128,7 +128,12 @@
      pixel grid of the square-on camera (x = ox + 32 e, y = oy - 32 (n sin 40 + z cos 40), ox and oy whole numbers), so a run covers
      whole pixels and no more; a proud box would put its edges on pixel centres and its top face above, and draw every stroke two
      pixels wide and one row too tall. The shared font, 5 x 7 on a 6 pixel pitch. */
-  function pxText(C, str, eC, n, z0, mat) { const S = 32, se = Math.sin(40 * DEG), ce = Math.cos(40 * DEG), ch = 1 / (S * ce);
+  function pxText(C, str, eC, n, z0, mat) { const S = 32, se = Math.sin(40 * DEG), ce = Math.cos(40 * DEG), ch = 1 / (S * ce), rot = +(C.s.o.rot || 0);
+    if (rot) {   // a turned board: each letter keeps upright whole pixels and the next steps up or down with the board, so the word stays readable
+      const c0 = Math.cos(rot * DEG), s0 = Math.sin(rot * DEG), X0 = Math.round((eC * c0 - n * s0 - textW(str, 1) / 2) * S), eAt = (X) => (X / S + n * s0) / c0, up = (e) => (e * s0 + n * c0) * se;
+      for (let k = 0; k < str.length; k++) { const g = FONT[str[k]]; if (!g) continue; const L = X0 + k * 6, Y0 = Math.round((up(eAt(L + 2.5)) + z0 * ce) * S), zAt = (e, Y) => (Y / S - up(e)) / ce;
+        for (let r = 0; r < 7; r++) for (let q = 0; q < 5; q++) if ((g[r] >> (4 - q)) & 1) { const a = eAt(L + q), b = eAt(L + q + 1), Y = Y0 + 6 - r; F(C, [[a, n, zAt(a, Y)], [b, n, zAt(b, Y)], [b, n, zAt(b, Y + 1)], [a, n, zAt(a, Y + 1)]], mat, { tag: 'sign.letter' }); } }
+      return; }
     const e0 = Math.round((eC - textW(str, 1) / 2) * S) / S, zb = (Math.round((n * se + z0 * ce) * S) / S - n * se) / ce;
     for (let k = 0; k < str.length; k++) { const g = FONT[str[k]]; if (!g) continue;
       for (let r = 0; r < 7; r++) { let c = 0; while (c < 5) { if (!((g[r] >> (4 - c)) & 1)) { c++; continue; } let c1 = c; while (c1 < 5 && ((g[r] >> (4 - c1)) & 1)) c1++;
@@ -137,7 +142,7 @@
      lamp is in the piece's lamp list); nothing of it is painted into the night picture */
   /* a lamp of a kind (the ruling of 12-05, rounds 5 and 6): its colour is its kind's, and the kind goes with it to the sidecar.
      Every Rice Point building is rustic (round 7: the old wharf sheds and buyers, the older houses): a painted board lit by warm
-     lamps over it, so every lamp here is incandescent. Sodium is for a lamp on a pole, and Rice Point has none. No light is
+     lamps over it, so every lamp here is incandescent. Sodium is for a lamp on a pole: rptGear's wharfLamp. No light is
      painted. */
   const LAMPS = { incandescent: '#ffd9a0', 'high-pressure sodium': '#ffad5a' };
   function lampOf(C, kind, e, n, z, I, r) { if (!LAMPS[kind]) throw new Error('rptHarbour: no lamp kind ' + kind); lamp(C, e, n, z, LAMPS[kind], I, r); C.lamps[C.lamps.length - 1].kind = kind; }
@@ -205,6 +210,10 @@
     const W = walls(C, -hw, hw, -hd, hd, z0, eave, { mat: 'rptBoardG', tex: RF.WALL.batten({ seed: 5, age: 2, mat: 'rptBoardG', patches: [{ u0: 4.62, u1: 5.46, v0: 0, v1: 1.3, mat: 'rfNew' }], runs: RF.drips(0.5, 1.4, 0.84, 2, 0.75, 2) }), gable: ['S', 'N'], ridge, cornerMat: 'rfBare',
       holes: { S: [hole(2.4, 3.6, 0.02, 2.02), hole(0.55, 1.35, 0.95, 1.85)], E: [hole(0.9, 1.75, 1.0, 1.9), hole(3.25, 4.1, 1.0, 1.9)], W: [hole(2.1, 2.9, 1.0, 1.9)] } });
     door(C, W.S, 2.4, 3.6, 0.02, 2.02, { mat: 'rptGreen', tex: PLK(3), straps: true }); marine(C, W.S, 0.55, 1.35, 0.95, 1.85, { dress: 'things', room: 'dim', salt: 1, seed: 4 });
+    // the east wall, which the camera sees now that the store is turned with the wharf: two windows and an old net hung between them to dry
+    marine(C, W.E, 0.9, 1.75, 1.0, 1.9, { dress: 'things', room: 'dim', salt: 1, seed: 6 }); marine(C, W.E, 3.25, 4.1, 1.0, 1.9, { dress: 'bare', room: 'dark', salt: 1, seed: 8 });
+    fbox(C, W.E.M, 1.95, 3.05, 2.12, 2.2, 0.0, 0.07, 'rfBare', { tag: 'store.rail' }); F(C, [W.E.M(2.0, 0.62, 0.09), W.E.M(2.55, 0.42, 0.09), W.E.M(3.0, 0.72, 0.09), W.E.M(3.0, 2.14, 0.08), W.E.M(2.0, 2.14, 0.08)], 'rfNetO', { tag: 'store.net', tex: NET(12), uv: [[0, 0.6], [0.55, 0.4], [1, 0.7], [1, 2.1], [0, 2.1]] });
+    for (const [u, z] of [[2.0, 0.55], [2.45, 0.36], [2.88, 0.6]]) fbox(C, W.E.M, u, u + 0.14, z, z + 0.14, 0.05, 0.18, 'prodO', { tag: 'store.float' });
     const R = roof(C, -hw, hw, -hd, hd, eave, ridge, 'n', 'rfTin', RF.ROOF.tin({ seed: 21, w: 1.32, rib: 0.1, len: 1.75, rust: 0.62, patches: [{ u0: 0.2, u1: 1.4, v0: 0, v1: 2.2 }] }), 0.25, { fascia: 'rfBare', cap: 'rfTinO' });
     RF.pipe(C, 1.3, 1.2, 3.9, 5.0);
     wordBoard(C, o.sign || KINDS.gearStore.sign, 0, -hd - 0.02, 2.25, { lampAt: [0.15, 0.85] });
@@ -230,6 +239,9 @@
     // the chute port: a steel frame and hatch on the east wall (the chute itself is its own piece, mounted here)
     fbox(C, W.E.M, 3.0, 4.0, 4.1, 4.9, -0.02, 0.06, 'rptGalv', { tag: 'ice.port' }); F(C, [W.E.M(3.08, 4.18, 0.0), W.E.M(3.92, 4.18, 0.0), W.E.M(3.92, 4.82, 0.0), W.E.M(3.08, 4.82, 0.0)], 'rptIron', { tag: 'ice.port' });
     fbox(C, W.S.M, 0.0, 7.0, 3.35, 3.45, 0.0, 0.06, 'rptGreen', { tag: 'wall.belt' });                      // the floor line of the machine room
+    // the east wall, seen now that the house is turned with the wharf: the same floor line, a window, and the drain down from the machine room
+    fbox(C, W.E.M, 0.0, 7.0, 3.35, 3.45, 0.0, 0.06, 'rptGreen', { tag: 'wall.belt' }); marine(C, W.E, 1.2, 2.2, 4.0, 5.0, { frame: 'rptGreen', dress: 'bare', room: 'dim', salt: 1, seed: 5 });
+    fbox(C, W.E.M, 5.3, 5.45, 0.3, 3.9, 0.02, 0.14, 'rfTinO', { tag: 'ice.drain' }); for (const z of [1.1, 2.6]) fbox(C, W.E.M, 5.24, 5.51, z, z + 0.1, 0.0, 0.16, 'rfTinR', { tag: 'ice.drainBand' });
     roof(C, -h, h, -h, h, eave, ridge, 'n', 'rfTin', RF.ROOF.tin({ seed: 33, w: 1.32, rib: 0.1, len: 1.9, rust: 0.4, patches: [{ u0: -3.6, u1: -1.2, v0: 1.9, v1: 4 }] }), 0.3, { fascia: 'rptGreen', cap: 'rfTinO' });
     cyl(C, 1.6, 1.2, 0.18, 6.7, 8.1, 8, 'rfTin', { tag: 'roofx.stack', top: 'rptIron' }); cyl(C, 1.6, 1.2, 0.2, 7.5, 7.68, 8, 'rfTinR', { tag: 'roofx.stack' });   // the plant's vent stack
     RF.ventilator(C, 0, -1.9, 7.5, { h: 0.6 }); RF.ventilator(C, 0, 2.2, 7.5, { h: 0.6 });
@@ -329,11 +341,11 @@
 
   /* derrick: a 1970s steel stiff-leg derrick for the wharf head, red-oxide paint. The mast stands on the piece's ground point; its
      two stiff legs run back 4 m to the north-west and the north-east on creosoted sills, so the camera sees both and the mast foot
-     is the southmost part (one sort line holds); the boom rises east at 38 degrees, 8 m, out over the berth, with its topping
-     lift, fall and hook, and swings through the south between the legs' feet; the winch house sits between the legs. Members are
+     is the southmost part (one sort line holds); the boom is hung 1.6 m up the mast, so a truck passes under it, and rises at 33 degrees,
+     10 m, swung square to the wharf's face (boomTurn) out over the berth, with its topping lift, fall and hook; the winch house sits between the legs. Members are
      thick enough to keep their shadows whole. */
-  const DK = { leg: 4, legZ: 0.45, boomLen: 8, boomDeg: 38, mastZ: 7.0, sill: 0.3, shoe: 0.25 };
-  B.derrick = function (C) { const mk = begin(C), mz = DK.mastZ, ba = DK.boomDeg * DEG, p0 = [0.25, 0, 0.8], tip = [p0[0] + DK.boomLen * Math.cos(ba), 0, p0[2] + DK.boomLen * Math.sin(ba)], q = DK.leg / Math.SQRT2;
+  const DK = { leg: 4, legZ: 0.45, boomLen: 10, boomDeg: 33, boomZ: 1.6, boomTurn: -27.9, mastZ: 7.0, sill: 0.3, shoe: 0.25 };
+  B.derrick = function (C) { const mk = begin(C), mz = DK.mastZ, ba = DK.boomDeg * DEG, az = DK.boomTurn * DEG, out = (r, z) => [r * Math.cos(az), r * Math.sin(az), z], reach = 0.25 + DK.boomLen * Math.cos(ba), p0 = out(0.25, DK.boomZ), tip = out(reach, DK.boomZ + DK.boomLen * Math.sin(ba)), q = DK.leg / Math.SQRT2;
     box(C, -0.35, 0.35, -0.35, 0.35, 0, 0.25, 'rptIron', { tag: 'derrick.foot' });
     box(C, -0.17, 0.17, -0.17, 0.17, 0.25, mz, 'rptRust', { tag: 'derrick.mast' }); box(C, -0.25, 0.25, -0.25, 0.25, mz, mz + 0.2, 'rptIron', { tag: 'derrick.cap' });
     for (const sg of [-1, 1]) { const ft = [sg * q, q];
@@ -341,8 +353,8 @@
       box(C, ft[0] - DK.shoe, ft[0] + DK.shoe, ft[1] - DK.shoe, ft[1] + DK.shoe, 0, 0.5, 'rptIron', { tag: 'derrick.shoe' });
       stick(C, [sg * 0.08, 0.08, mz - 0.1], [ft[0], ft[1], DK.legZ], 0.12, 'rptRust', { tag: 'derrick.leg' }); }
     stick(C, p0, tip, 0.14, 'rptRust', { tag: 'derrick.boom' });
-    stick(C, [0.1, 0, mz - 0.05], [tip[0] - 0.1, 0, tip[2] + 0.12], 0.035, 'rptIron', { tag: 'derrick.topping' });
-    stick(C, [tip[0], 0, tip[2] - 0.1], [tip[0], 0, 3.2], 0.03, 'rptIron', { tag: 'derrick.fall' }); box(C, tip[0] - 0.1, tip[0] + 0.1, -0.1, 0.1, 2.9, 3.2, 'rptIron', { tag: 'derrick.hook' });
+    box(C, -0.24, 0.24, -0.24, 0.24, DK.boomZ - 0.2, DK.boomZ + 0.05, 'rptIron', { tag: 'derrick.heel' }); stick(C, out(0.1, mz - 0.05), out(reach - 0.1, tip[2] + 0.12), 0.035, 'rptIron', { tag: 'derrick.topping' });
+    stick(C, [tip[0], tip[1], tip[2] - 0.1], [tip[0], tip[1], 3.2], 0.03, 'rptIron', { tag: 'derrick.fall' }); box(C, tip[0] - 0.1, tip[0] + 0.1, tip[1] - 0.1, tip[1] + 0.1, 2.9, 3.2, 'rptIron', { tag: 'derrick.hook' });
     box(C, -0.6, 0.6, 1.1, 1.9, 0, 0.9, 'rptGreen', { tag: 'derrick.winch', top: 'rptGreen' }); drumE(C, -0.5, 0.5, 0.92, 0.55, 0.18, 10, 'rptIron', { tag: 'derrick.drum' });
     end(C, mk); };
   // ---- the wharf's tiling pieces: deck, crib face and fender ------------------------------------------------------------------------------
@@ -452,7 +464,7 @@
     iceChute: { label: 'The ice chute', size: [6.8, 0.6, 2.0], foot: null, mount: { host: 'iceHouse', anchor: 'chute' } },
     harbourOffice: { label: 'The harbour office', size: [12, 8, 7.2], foot: [-6, 6, -4, 4], sign: 'HARBOUR OFFICE', era: 'rustic' },
     netLoft: { label: 'The net loft', size: [8, 14, 8.5], foot: [-4, 4, -7, 7], sign: 'NET LOFT', era: 'rustic' },
-    derrick: { label: 'The derrick (1970s, stiff-leg)', size: [9.75, 3.45, 7.2], foot: [-0.35, 0.35, -0.35, 0.35],
+    derrick: { label: 'The derrick (1970s, stiff-leg)', size: [10.8, 7.35, 7.2], foot: [-0.35, 0.35, -0.35, 0.35],
       colliders: [[-0.35, 0.35, -0.35, 0.35], strip([-0.25, 0.25], [-3.08, 3.08], 0.25), strip([0.25, 0.25], [3.08, 3.08], 0.25), [-0.6, 0.6, 1.1, 1.9]] },
     weighShed: { label: 'The weigh shed', size: [3.6, 4.4, 4.3], foot: [-1.8, 1.8, -2.2, 2.2], sign: 'WEIGH SCALE', era: 'rustic' },
     deck: { label: 'The wharf deck, a tile of its run', foot: null, tile: 'deck', variants: VARIANTS.deck },

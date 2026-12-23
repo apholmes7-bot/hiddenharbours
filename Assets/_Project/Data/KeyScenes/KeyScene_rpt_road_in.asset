@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_road_in
   DisplayName: the road in
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48431 bytes, sha256 7488e6b52cdd9c2e8aaa698d6b2901e00b4c7dfd88c96b6ec769e9757d1eca91, scene keyscene.rpt_road_in
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 53037 bytes, sha256 ecd1955bd281c944eb8704927745944fa84470c2515f47965d993aeb925b60d9, scene keyscene.rpt_road_in
   Placed: 0
   Pieces:
   - Id: structure.rpt_strand_house
@@ -205,8 +205,8 @@ MonoBehaviour:
   - Id: prop.rpt_cove_house_wood
     Kind: setPiece
     Owner: 
-    Kit: wharfDecor
-    Piece: woodStack
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: stakedWood
     State: 
     At: {x: 147, y: -42}
     Z: 5.284
@@ -226,10 +226,14 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
-    - Key: rpt.reference
-      Value: Art/Sprites/Wharf/Decor
+    - Key: variant
+      Value: 2
+    - Key: rpt.sizeM
+      Value: '[2.2,0.6,0.9]'
+    - Key: rpt.note
+      Value: 'the shared wharf dressing''s woodStack, redrawn in this kit''s finish at the same size and ground point'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 5.284
   - Id: structure.rpt_brook_house
