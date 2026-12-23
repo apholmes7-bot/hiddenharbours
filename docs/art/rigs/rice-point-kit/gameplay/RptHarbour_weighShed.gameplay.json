@@ -1,0 +1,151 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.3 (Rice Point group A, 12-05: lamp kinds, rustic era)",
+ "key": "RptHarbour_weighShed",
+ "piece": "weighShed",
+ "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+ "name": "The weigh shed",
+ "defType": "BuildingDef",
+ "scenes": [
+  "keyscene.rpt_harbour_works"
+ ],
+ "ids": [
+  "structure.rpt_weigh_shed"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptHarbour_weighShed.png",
+  "w": 137,
+  "h": 187,
+  "pivotPx": [
+   67,
+   139
+  ],
+  "pivotUnity": [
+   0.489051,
+   0.256684
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": "RptHarbour_weighShed_night.png"
+ },
+ "sizeM": {
+  "e": 3.6,
+  "n": 4.4,
+  "h": 4.3
+ },
+ "bounds": {
+  "e": [
+   -2.05,
+   2.15
+  ],
+  "n": [
+   -2.687,
+   2.45
+  ],
+  "z": [
+   0,
+   4.35
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": [
+  -1.8,
+  1.8,
+  -2.2,
+  2.2
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -1.8,
+     -2.2
+    ],
+    [
+     1.8,
+     -2.2
+    ],
+    [
+     1.8,
+     2.2
+    ],
+    [
+     -1.8,
+     2.2
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -2.2,
+  "pivotYOffsetUnits": -1.414,
+  "southBoundary": [
+   [
+    -1.8,
+    -2.2
+   ],
+   [
+    1.8,
+    -2.2
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": {
+  "at": [
+   -1.1,
+   -2.2,
+   0.02
+  ],
+  "facing": "S (the front the camera sees)",
+  "px": [
+   31.8,
+   183.762
+  ]
+ },
+ "era": "rustic",
+ "sign": {
+  "words": "WEIGH SCALE",
+  "on": "its south front, the one the camera sees: a painted board, its letters one art pixel per pixel and no border, under gooseneck lamps that the game lights (light.lights)",
+  "record": "the record’s Words stay empty: there is no Rice Point words table yet, so the words are painted into the picture"
+ },
+ "options": {},
+ "light": {
+  "emitters": [
+   "win"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     0.3,
+     -2.56,
+     2.968
+    ],
+    "px": [
+     76.6,
+     118.912
+    ],
+    "kind": "incandescent",
+    "colour": "#ffd9a0",
+    "intensity": 0.55,
+    "reachM": 2.6,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "residence": null
+}

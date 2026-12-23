@@ -1,0 +1,169 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptPoint 1.1 (Rice Point group E, 12-05: rustic era)",
+ "key": "RptPoint_pointHouse",
+ "piece": "pointHouse",
+ "kit": "RptPoint (rice-point-kit)",
+ "name": "The point house",
+ "defType": "BuildingDef",
+ "scenes": [
+  "keyscene.rpt_point_ledges"
+ ],
+ "ids": [
+  "structure.rpt_point_house"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptPoint_pointHouse.png",
+  "w": 342,
+  "h": 295,
+  "pivotPx": [
+   171,
+   193
+  ],
+  "pivotUnity": [
+   0.5,
+   0.345763
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": "RptPoint_pointHouse_night.png"
+ },
+ "sizeM": {
+  "e": 10,
+  "n": 8,
+  "h": 7.5
+ },
+ "bounds": {
+  "e": [
+   -5.3,
+   5.3
+  ],
+  "n": [
+   -4.9,
+   4.3
+  ],
+  "z": [
+   0,
+   7.51
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": [
+  -5,
+  5,
+  -4,
+  4
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -5,
+     -4
+    ],
+    [
+     5,
+     -4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     -5,
+     4
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -4,
+  "pivotYOffsetUnits": -2.571,
+  "southBoundary": [
+   [
+    -5,
+    -4
+   ],
+   [
+    5,
+    -4
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": {
+  "at": [
+   0,
+   -4,
+   0.5
+  ],
+  "facing": "S (the front the camera sees)",
+  "px": [
+   171,
+   263.02
+  ]
+ },
+ "era": "rustic",
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [
+   "win"
+  ],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     0.8,
+     -4.2,
+     2.55
+    ],
+    "px": [
+     196.6,
+     216.881
+    ],
+    "kind": "incandescent",
+    "colour": "#ffd9a0",
+    "intensity": 0.45,
+    "reachM": 3.2,
+    "when": "night",
+    "castsShadows": true
+   }
+  ]
+ },
+ "residence": {
+  "door": {
+   "at": [
+    0,
+    -4,
+    0.5
+   ],
+   "facing": "S",
+   "px": [
+    171,
+    263.02
+   ]
+  },
+  "glowingWindows": 5,
+  "household": null,
+  "interior": {
+   "source": "the piece’s kit, rice-point-kit/rptPoint.js (KINDS.pointHouse.residence); no interior is drawn: the exterior sprite only",
+   "rooms": "the front hall and stair in the centre bay; the parlour to the west; the kitchen to the east at the back, its door to the lane (north) and its window over the ledges; the bathroom off the kitchen (a small window on the east side); three bedrooms in the half storey, one under the centre gable",
+   "kitchen": true,
+   "bathroom": true
+  },
+  "interiorNote": "For sale (home.rice_point_point_house) and empty until bought: the game shows its night picture once someone lives there."
+ }
+}

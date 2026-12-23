@@ -1,0 +1,142 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptLanding 1.1 (Rice Point group B, 12-05: rustic era)",
+ "key": "RptLanding_truckDock",
+ "piece": "truckDock",
+ "kit": "RptLanding (rice-point-kit)",
+ "name": "The truck dock",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_fish_landing"
+ ],
+ "ids": [
+  "structure.rpt_truck_dock"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptLanding_truckDock.png",
+  "w": 223,
+  "h": 141,
+  "pivotPx": [
+   126,
+   86
+  ],
+  "pivotUnity": [
+   0.565022,
+   0.390071
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": null
+ },
+ "sizeM": {
+  "e": 6.9,
+  "n": 5.15,
+  "h": 1.35
+ },
+ "bounds": {
+  "e": [
+   -3.9,
+   3
+  ],
+  "n": [
+   -2.62,
+   2.65
+  ],
+  "z": [
+   0,
+   1.35
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": [
+  -3,
+  3,
+  -2.5,
+  2.5
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -3,
+     -2.5
+    ],
+    [
+     3,
+     -2.5
+    ],
+    [
+     3,
+     2.5
+    ],
+    [
+     -3,
+     2.5
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -2.5,
+  "pivotYOffsetUnits": -1.607,
+  "southBoundary": [
+   [
+    -3,
+    -2.5
+   ],
+   [
+    3,
+    -2.5
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {
+  "load": {
+   "at": [
+    0,
+    2.5,
+    1.2
+   ],
+   "px": [
+    126,
+    5.161
+   ]
+  }
+ },
+ "stations": [
+  {
+   "id": "truckDock.steps",
+   "verb": "climbSteps",
+   "at": [
+    -3.225,
+    -1.8,
+    0.8
+   ],
+   "stand": [
+    -4.4,
+    -1.8,
+    0
+   ]
+  }
+ ],
+ "door": null,
+ "sign": null,
+ "options": {},
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null
+}

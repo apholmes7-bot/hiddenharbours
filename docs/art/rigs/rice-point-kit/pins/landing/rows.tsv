@@ -1,0 +1,11 @@
+id	scene	sprite
+structure.rpt_truck_dock	keyscene.rpt_fish_landing	RptLanding_truckDock
+structure.rpt_time_clock	keyscene.rpt_fish_landing	RptLanding_timeClockShed
+vehicle.rpt_landing_dually	keyscene.rpt_fish_landing	-
+vehicle.rpt_landing_forklift	keyscene.rpt_fish_landing	-
+prop.rpt_landing_pallet_1	keyscene.rpt_fish_landing	-
+prop.rpt_landing_pallet_2	keyscene.rpt_fish_landing	-
+prop.rpt_landing_totes	keyscene.rpt_fish_landing	-
+prop.rpt_landing_scale	keyscene.rpt_fish_landing	-
+prop.rpt_landing_lamp	keyscene.rpt_fish_landing	-
+gull.rpt_landing_gull	keyscene.rpt_fish_landing	-

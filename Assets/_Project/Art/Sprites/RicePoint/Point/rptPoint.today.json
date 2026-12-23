@@ -1,0 +1,470 @@
+{
+ "schema": "hidden-harbours/rpt-point-today@1",
+ "note": "Every Rice Point key-scene row drawn by the RptPoint library (group E: the point) as baked: one sprite per distinct picture, each row pointing at its sprite. Written by bake.cjs; do not edit by hand.",
+ "kit": {
+  "folder": "docs/art/rigs/rice-point-kit",
+  "scripts": [
+   {
+    "path": "nmc-set-pieces-kit/lib/weatherSky.js",
+    "sha256Lf": "38300697d5fe685b4800b2a5252aa3c9f0fbcb08bad40e80f6ce3aee1e9c7062"
+   },
+   {
+    "path": "nmc-set-pieces-kit/lib/coastalPass.js",
+    "sha256Lf": "bc6066038cfe002900f2a813dee4592a3ade32f8a13c5eeeb0f27132b53584da"
+   },
+   {
+    "path": "plaza-stores/nmcStores.js",
+    "sha256Lf": "823ce694e88354c29183bf2f1ac613bc5cb17ac2066ad05ec074601f576452c8"
+   },
+   {
+    "path": "rice-point-kit/rptHarbour.js",
+    "sha256Lf": "fdca8260006d833fbcab987ea0b42723084e63f28e3c90b86d937ad6addbdd8d"
+   },
+   {
+    "path": "rice-point-kit/rptPoint.js",
+    "sha256Lf": "24fc4d2500512e6cf21128942444f7646bbef30baea7f70663c2e9c401eab9df"
+   }
+  ],
+  "recordReader": {
+   "path": "nmc-shore-kit/lib/keyScene.cjs",
+   "sha256Lf": "0cf783e079305ab529bcacd76ce4bfad2f493804708a0ddccec37e52db38b512"
+  },
+  "revisions": {
+   "NmcStores": "1.1 (10-06: the side docks)",
+   "RptHarbour": "1.3 (Rice Point group A, 12-05: lamp kinds, rustic era)",
+   "RptPoint": "1.1 (Rice Point group E, 12-05: rustic era)"
+  }
+ },
+ "bake": {
+  "sky": {
+   "time": 14,
+   "cloud": 0.1,
+   "wind": 0.3
+  },
+  "lit": 0,
+  "outline": false,
+  "edgeStep": 0.86,
+  "ppu": 32,
+  "dir": 4,
+  "facings": 1,
+  "turnDeg": [
+   0
+  ],
+  "importSizeCap": 4096,
+  "night": "window glass only, in two or three warm steps; lamps, sign lighting and light pools are left to the game, which lights each lamp in a sidecar’s light.lights"
+ },
+ "scenes": [
+  {
+   "id": "keyscene.rpt_point_ledges",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_point_ledges.asset",
+   "sha256Lf": "500ee48d302c1f5e7a28b17e91b5e6c96479a934077fd1ef689ccc1299bb452d",
+   "placed": false,
+   "rows": 17
+  }
+ ],
+ "recordsRead": [
+  {
+   "id": "keyscene.rpt_wharf",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
+   "sha256Lf": "0d072a5222aabaa73423ab3640109dae1ed8a97575b527824c1da2690420c19e"
+  },
+  {
+   "id": "keyscene.rpt_harbour_works",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
+   "sha256Lf": "431a23a6d01b6a3019e3bbef4e97361ae6f9c09e1a9ba73dfa3d2cd1be68a8b1"
+  },
+  {
+   "id": "keyscene.rpt_fish_landing",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
+   "sha256Lf": "ae454ce04af00276622d9dbdb2e5cdef50b8e65940fa504e0dcd17e4e0c1421d"
+  },
+  {
+   "id": "keyscene.rpt_beached_trawler",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_beached_trawler.asset",
+   "sha256Lf": "ac4035997923e05f2a8ced665796b8096ea7c56b5d51e28a4cf8a01bee3486b6"
+  },
+  {
+   "id": "keyscene.rpt_cove_marsh",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_cove_marsh.asset",
+   "sha256Lf": "4ab7c8540287fec28122a278a3635432866b723938b6aef9628b27d16f604fd3"
+  },
+  {
+   "id": "keyscene.rpt_road_in",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_road_in.asset",
+   "sha256Lf": "58f6f1cb5fe3e9509f688af3354263dadd8317c2e1e9c0295d3725cc20d792be"
+  },
+  {
+   "id": "keyscene.rpt_point_ledges",
+   "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_point_ledges.asset",
+   "sha256Lf": "500ee48d302c1f5e7a28b17e91b5e6c96479a934077fd1ef689ccc1299bb452d"
+  }
+ ],
+ "sprites": [
+  {
+   "name": "RptPoint_pointHouse",
+   "piece": "pointHouse",
+   "kit": "RptPoint (rice-point-kit)",
+   "file": "RptPoint_pointHouse.png",
+   "w": 342,
+   "h": 295,
+   "pivotPx": [
+    171,
+    193
+   ],
+   "night": "RptPoint_pointHouse_night.png",
+   "sidecar": "gameplay/RptPoint_pointHouse.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 88092
+  },
+  {
+   "name": "RptPoint_dayMark",
+   "piece": "dayMark",
+   "kit": "RptPoint (rice-point-kit)",
+   "file": "RptPoint_dayMark.png",
+   "w": 50,
+   "h": 135,
+   "pivotPx": [
+    25,
+    127
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptPoint_dayMark.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 3042
+  },
+  {
+   "name": "RptPoint_poolRim_1",
+   "piece": "poolRim",
+   "kit": "RptPoint (rice-point-kit)",
+   "file": "RptPoint_poolRim_1.png",
+   "w": 198,
+   "h": 80,
+   "pivotPx": [
+    99,
+    38
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptPoint_poolRim_1.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 4342
+  },
+  {
+   "name": "RptPoint_poolRim_2",
+   "piece": "poolRim",
+   "kit": "RptPoint (rice-point-kit)",
+   "file": "RptPoint_poolRim_2.png",
+   "w": 165,
+   "h": 78,
+   "pivotPx": [
+    82,
+    41
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptPoint_poolRim_2.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 3503
+  },
+  {
+   "name": "RptPoint_poolRim_3",
+   "piece": "poolRim",
+   "kit": "RptPoint (rice-point-kit)",
+   "file": "RptPoint_poolRim_3.png",
+   "w": 167,
+   "h": 105,
+   "pivotPx": [
+    87,
+    55
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptPoint_poolRim_3.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 4024
+  },
+  {
+   "name": "RptPoint_poolRim_4",
+   "piece": "poolRim",
+   "kit": "RptPoint (rice-point-kit)",
+   "file": "RptPoint_poolRim_4.png",
+   "w": 159,
+   "h": 86,
+   "pivotPx": [
+    79,
+    42
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptPoint_poolRim_4.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 3887
+  },
+  {
+   "name": "RptPoint_poolRim_5",
+   "piece": "poolRim",
+   "kit": "RptPoint (rice-point-kit)",
+   "file": "RptPoint_poolRim_5.png",
+   "w": 140,
+   "h": 77,
+   "pivotPx": [
+    64,
+    40
+   ],
+   "night": null,
+   "sidecar": "gameplay/RptPoint_poolRim_5.gameplay.json",
+   "rows": 1,
+   "places": 1,
+   "opaque": 2981
+  }
+ ],
+ "rows": [
+  {
+   "id": "structure.rpt_point_house",
+   "scene": "keyscene.rpt_point_ledges",
+   "sprite": "RptPoint_pointHouse",
+   "at": [
+    -165,
+    -78
+   ],
+   "z": 4.9,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -2.571,
+   "nightLit": true
+  },
+  {
+   "id": "aid.rpt_point_day_mark",
+   "scene": "keyscene.rpt_point_ledges",
+   "sprite": "RptPoint_dayMark",
+   "at": [
+    -179,
+    -81
+   ],
+   "z": 4.412,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -0.225,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_pool_rim_1",
+   "scene": "keyscene.rpt_point_ledges",
+   "sprite": "RptPoint_poolRim_1",
+   "at": [
+    -122.97,
+    -140.53
+   ],
+   "z": -0.531,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -1.293,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_pool_rim_2",
+   "scene": "keyscene.rpt_point_ledges",
+   "sprite": "RptPoint_poolRim_2",
+   "at": [
+    -108.76,
+    -141.69
+   ],
+   "z": -0.596,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -1.148,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_pool_rim_3",
+   "scene": "keyscene.rpt_point_ledges",
+   "sprite": "RptPoint_poolRim_3",
+   "at": [
+    -142.18,
+    -133.04
+   ],
+   "z": -0.567,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -1.538,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_pool_rim_4",
+   "scene": "keyscene.rpt_point_ledges",
+   "sprite": "RptPoint_poolRim_4",
+   "at": [
+    -161.42,
+    -119.73
+   ],
+   "z": -0.62,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -1.367,
+   "nightLit": false
+  },
+  {
+   "id": "prop.rpt_pool_rim_5",
+   "scene": "keyscene.rpt_point_ledges",
+   "sprite": "RptPoint_poolRim_5",
+   "at": [
+    -179.59,
+    -109.15
+   ],
+   "z": -0.61,
+   "dir": 4,
+   "turnDeg": 0,
+   "standsOn": "ground",
+   "sortY": null,
+   "sortPivotYOffsetUnits": -1.124,
+   "nightLit": false
+  }
+ ],
+ "notBakedHere": [
+  {
+   "id": "prop.rpt_point_house_clothesline",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "NmcShoreLane (shore-lane/nmcShoreLaneProps.js), clothesline",
+   "piece": "clothesline",
+   "group": "ref",
+   "drawnBy": "the NMC shore lane clothesline"
+  },
+  {
+   "id": "prop.rpt_point_house_wood",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "wharfDecor",
+   "piece": "woodStack",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Wharf/Decor"
+  },
+  {
+   "id": "prop.rpt_point_bench",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "NmcSetPieces 1.4.0, bench",
+   "piece": "bench",
+   "group": "ref",
+   "drawnBy": "the NMC set-pieces bench"
+  },
+  {
+   "id": "rock.rpt_ledge_rock_1",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "pxRockIso3",
+   "piece": "skerry",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Shore/RockPx"
+  },
+  {
+   "id": "rock.rpt_ledge_rock_2",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "pxRockIso3",
+   "piece": "slab",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Shore/RockPx"
+  },
+  {
+   "id": "rock.rpt_ledge_rock_3",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "pxRockIso3",
+   "piece": "knuckle",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Shore/RockPx"
+  },
+  {
+   "id": "rock.rpt_ledge_rock_4",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "pxRockIso3",
+   "piece": "rock",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Shore/RockPx"
+  },
+  {
+   "id": "rock.rpt_ledge_rock_5",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "pxRockIso3",
+   "piece": "slab",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Shore/RockPx"
+  },
+  {
+   "id": "rock.rpt_ledge_rock_6",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "pxRockIso3",
+   "piece": "rock",
+   "group": "ref",
+   "drawnBy": "Art/Sprites/Shore/RockPx"
+  },
+  {
+   "id": "gull.rpt_ledge_gull",
+   "scene": "keyscene.rpt_point_ledges",
+   "kit": "seagull",
+   "piece": "perch",
+   "group": "ref",
+   "drawnBy": "seagull"
+  }
+ ],
+ "files": {
+  "RptPoint_pointHouse.png": {
+   "w": 342,
+   "h": 295,
+   "sha256": "b19d6f457fad28d9193acb9a2208aee60688079191e765a8d093ea67601ea59e"
+  },
+  "RptPoint_pointHouse_night.png": {
+   "w": 342,
+   "h": 295,
+   "sha256": "ab4b8cc5c7700d1fa892148c3f1c083b0858baff8eb1af0b238c180c1ad1e329"
+  },
+  "RptPoint_dayMark.png": {
+   "w": 50,
+   "h": 135,
+   "sha256": "d0f6c77e01e6acbfaf1a7cd735282d763c08df51a842676e3cbf95a076725847"
+  },
+  "RptPoint_poolRim_1.png": {
+   "w": 198,
+   "h": 80,
+   "sha256": "76278eaeea427ee86cfb751989a847d573156a1aa5b3a6518c7e3b1339c7c85a"
+  },
+  "RptPoint_poolRim_2.png": {
+   "w": 165,
+   "h": 78,
+   "sha256": "297a508d0de93a8bf37fdd846c366481a07dbf3882c7cc4407f6059478cc5da5"
+  },
+  "RptPoint_poolRim_3.png": {
+   "w": 167,
+   "h": 105,
+   "sha256": "2e28ab9ff4978f3a3e9b328d9e5117d686412de8bde0268e3eff252acc23800f"
+  },
+  "RptPoint_poolRim_4.png": {
+   "w": 159,
+   "h": 86,
+   "sha256": "87f26707a2f1d3d31e983485943637ca893b3c247becbbd11fad693a313c63e5"
+  },
+  "RptPoint_poolRim_5.png": {
+   "w": 140,
+   "h": 77,
+   "sha256": "05805d199e2fde2749bfdfe09aa15fa723faa1801fddce177e487749b24057b2"
+  }
+ },
+ "sidecars": {
+  "RptPoint_pointHouse.gameplay.json": "00d544ced4e7e3f7f2f8500f1dc405db67eca42a62c39879c9cd5b31e0dafc86",
+  "RptPoint_dayMark.gameplay.json": "6adcb592ecc67e90edd83d939bd5a080f746c5632e3bc99b97bd635ab606e82f",
+  "RptPoint_poolRim_1.gameplay.json": "669974f646adf018af5c989489792eff15804b6e3053d166991f77038c65be26",
+  "RptPoint_poolRim_2.gameplay.json": "003c2665e184d269ae757f517d81033f8ca79d5ea45f6cc7fb1469a7fc739a88",
+  "RptPoint_poolRim_3.gameplay.json": "68a5783567617f7c13a219a2dce8090eba3f1e4c0cce6210504ebb878a85f726",
+  "RptPoint_poolRim_4.gameplay.json": "e8e1364badfcdfd76035bd7e64a85c15cc45e55c93d24fc455659594f3e8b204",
+  "RptPoint_poolRim_5.gameplay.json": "50a428a7ea36a8f6b1bfd46263bcac7c408bb94cfd076e21b5c18c47894f754f"
+ }
+}

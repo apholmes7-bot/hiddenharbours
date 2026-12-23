@@ -1,0 +1,266 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.3 (Rice Point group A, 12-05: lamp kinds, rustic era)",
+ "key": "RptHarbour_deck_head",
+ "piece": "deck",
+ "kit": "RptHarbour (rice-point-kit/rptHarbour.js)",
+ "name": "The wharf deck, a tile of its run",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_wharf"
+ ],
+ "ids": [
+  "crib.rpt_head"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. A tile of a run along the wharf’s face: drawn in the run’s own frame and turned 62.1 degrees counterclockwise onto the face, its pivot the deck edge at the tile’s middle (a deck tile: the deck’s centre line).",
+ "sprite": {
+  "file": "RptHarbour_deck_head.png",
+  "w": 376,
+  "h": 160,
+  "pivotPx": [
+   188,
+   80
+  ],
+  "pivotUnity": [
+   0.5,
+   0.5
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 62.1,
+  "night": null
+ },
+ "sizeM": {
+  "e": 11.688,
+  "n": 7.662,
+  "h": 0
+ },
+ "bounds": {
+  "e": [
+   -5.844,
+   5.844
+  ],
+  "n": [
+   -3.831,
+   3.831
+  ],
+  "z": [
+   0,
+   0
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": null,
+ "layer": "deck",
+ "walk": "surface",
+ "mount": "deck",
+ "colliders": [],
+ "sort": {
+  "southEdgeM": -3.831,
+  "pivotYOffsetUnits": -2.463,
+  "southBoundary": [],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is turned off the grid, so one sort line is only right at its southmost corner: along its sides the true line is southBoundary (west to east, metres). A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "sign": null,
+ "options": {
+  "L": 2.235294,
+  "w": [
+   -6,
+   6
+  ],
+  "slope": 0
+ },
+ "light": {
+  "emitters": [],
+  "when": "none",
+  "lights": []
+ },
+ "residence": null,
+ "tile": {
+  "run": "crib.rpt_head",
+  "role": "a deck tile: the walking surface",
+  "lengthM": 2.235294,
+  "overlapM": 0.04,
+  "joins": "each tile reaches 0.04 m past its two ends into its neighbours and repeats its texture exactly once, so a run reads as one piece; no edge step",
+  "bands": null,
+  "tide": null,
+  "places": [
+   {
+    "row": "crib.rpt_head",
+    "tile": 0,
+    "at": [
+     -69.164,
+     -121.656
+    ],
+    "z": 3.4,
+    "lip": null
+   },
+   {
+    "row": "crib.rpt_head",
+    "tile": 1,
+    "at": [
+     -68.118,
+     -119.681
+    ],
+    "z": 3.4,
+    "lip": null
+   },
+   {
+    "row": "crib.rpt_head",
+    "tile": 2,
+    "at": [
+     -67.072,
+     -117.705
+    ],
+    "z": 3.4,
+    "lip": null
+   },
+   {
+    "row": "crib.rpt_head",
+    "tile": 3,
+    "at": [
+     -66.026,
+     -115.73
+    ],
+    "z": 3.4,
+    "lip": null
+   },
+   {
+    "row": "crib.rpt_head",
+    "tile": 4,
+    "at": [
+     -64.98,
+     -113.754
+    ],
+    "z": 3.4,
+    "lip": null
+   },
+   {
+    "row": "crib.rpt_head",
+    "tile": 5,
+    "at": [
+     -63.934,
+     -111.779
+    ],
+    "z": 3.4,
+    "lip": null
+   },
+   {
+    "row": "crib.rpt_head",
+    "tile": 6,
+    "at": [
+     -62.888,
+     -109.803
+    ],
+    "z": 3.4,
+    "lip": null
+   },
+   {
+    "row": "crib.rpt_head",
+    "tile": 7,
+    "at": [
+     -61.842,
+     -107.828
+    ],
+    "z": 3.4,
+    "lip": null
+   },
+   {
+    "row": "crib.rpt_head",
+    "tile": 8,
+    "at": [
+     -60.796,
+     -105.852
+    ],
+    "z": 3.4,
+    "lip": null
+   },
+   {
+    "row": "crib.rpt_head",
+    "tile": 9,
+    "at": [
+     -59.751,
+     -103.876
+    ],
+    "z": 3.4,
+    "lip": null
+   },
+   {
+    "row": "crib.rpt_head",
+    "tile": 10,
+    "at": [
+     -58.705,
+     -101.901
+    ],
+    "z": 3.4,
+    "lip": null
+   },
+   {
+    "row": "crib.rpt_head",
+    "tile": 11,
+    "at": [
+     -57.659,
+     -99.925
+    ],
+    "z": 3.4,
+    "lip": null
+   },
+   {
+    "row": "crib.rpt_head",
+    "tile": 12,
+    "at": [
+     -56.613,
+     -97.95
+    ],
+    "z": 3.4,
+    "lip": null
+   },
+   {
+    "row": "crib.rpt_head",
+    "tile": 13,
+    "at": [
+     -55.567,
+     -95.974
+    ],
+    "z": 3.4,
+    "lip": null
+   },
+   {
+    "row": "crib.rpt_head",
+    "tile": 14,
+    "at": [
+     -54.521,
+     -93.999
+    ],
+    "z": 3.4,
+    "lip": null
+   },
+   {
+    "row": "crib.rpt_head",
+    "tile": 15,
+    "at": [
+     -53.475,
+     -92.023
+    ],
+    "z": 3.4,
+    "lip": null
+   },
+   {
+    "row": "crib.rpt_head",
+    "tile": 16,
+    "at": [
+     -52.429,
+     -90.048
+    ],
+    "z": 3.4,
+    "lip": null
+   }
+  ]
+ }
+}
