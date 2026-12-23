@@ -238,11 +238,11 @@ const baked = (name, ctx, f, fr, lamps, o) => { const L = ctx.CoastalPass.light,
 
 /* the far bank: Cumberland's houses, farm and village buildings, and three cottages of its resort */
 const cumberland = lazy(() => ({ HB: require(at('cmb-houses-kit/bake.cjs')), ctx: require(at('cmb-village-kit/bake.cjs')).load() }));
-const cmb = (name, kind, options, n0, rig, o) => add(name, () => { const { HB, ctx } = cumberland(), H = o && o.open && ctx.CmbHousesPieces.CMB_HOUSES[options.v], rec = H && H.rec; if (H) H.rec = (s) => { const r = rec(s); r.finish = { ...r.finish, winMode: null }; return r; };
+const cmb = (name, kind, options, n0, rig, o) => add(name, () => { const { HB, ctx } = cumberland(), H = o && (o.open || o.noPorch) && ctx.CmbHousesPieces.CMB_HOUSES[options.v], rec = H && H.rec; if (H) H.rec = (s) => { const r = rec(s); if (o.open) r.finish = { ...r.finish, winMode: null }; if (o.noPorch) r.porches = []; return r; };
   try { const pic = HB.picture(ctx, { kind, dir: 4, options, name }), fr = ctx.NmcStores.frame(kind, 4, options), d = pic.d.dims; fr.flatLight = true; return baked(name, ctx, pic.f, fr, pic.d.lamps, { n0, word: kind === 'cmbHall' && 'HALL', rig, version: '12-13', metres: { W: d.w, D: d.d, H: d.h } }); } finally { if (H) H.rec = rec; } });
 const HOUSES = 'cmb-houses-kit/cmbHousesPieces.js', VILLAGE = 'cmb-village-kit/cmbVillagePieces.js', RESORT = 'cmb-resort-kit/cmbResortPieces.js';
 cmb('cmbHall', 'cmbHall', {}, -5, VILLAGE); cmb('cmbStore', 'cmbStore', {}, -3, VILLAGE);
-for (const [v, n0] of [[1, -4], [2, -4.5], [3, -4.2], [4, -4.5], [5, -4], [6, -3.6], [7, -4]]) cmb('cmbHouse' + v, 'cmbHouse', { v }, n0, HOUSES, { open: v === 4 });
+for (const [v, n0] of [[1, -4], [2, -4.5], [3, -4.2], [4, -4.5], [5, -4], [6, -3.6], [7, -4]]) cmb('cmbHouse' + v, 'cmbHouse', { v }, n0, HOUSES, { open: v === 4, noPorch: v === 6 });
 for (const c of [1, 3, 5]) cmb('cmbGarage' + c, 'cmbGarage', { c }, -3.5, HOUSES);
 for (const [v, n0] of [[1, -2.5], [2, -2.6]]) cmb('cmbFarmhouse' + v, 'cmbFarmhouse', { v }, n0, VILLAGE);
 for (const [v, n0] of [[1, -6.5], [2, -6]]) cmb('cmbBarn' + v, 'cmbBarn', { v }, n0, VILLAGE);

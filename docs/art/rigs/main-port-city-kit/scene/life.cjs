@@ -292,8 +292,8 @@ P('p_rene_haul', 'rene_chiasson', 'haul', .05, S, 'hauls a line up over the quay
 P('p_wendell_tally', 'wendell_arsenault', 'tallyBook', .5, SE, 'tallies the landing on a clip board', { props: [H.clip()] });
 P('p_monique_setdown', 'monique_landry', 'crateSetDown', .6, E, 'sets a crate down', { props: [H.crateLow()] });
 /* ---- people about town */
-P('p_dan_rod', 'dan_peters', 'hold', 0, SE, 'fishes with a deep-water rod, south-east (the line drops 1.2 m below the quay)', { props: [H.rod('deep', 64, -1.2, .25)] });
-P('p_sam_rod', 'sam_landry', 'hold', 0, SW, 'the boy, fishes with a cane pole, south-west', { props: [H.rod('cane', 64, -1.2, .2)] });
+P('p_dan_rod', 'dan_peters', 'hold', 0, SE, 'fishes with a deep-water rod, south-east (the line drops 2.5 m below the quay)', { props: [H.rod('deep', 64, -2.5, .25)], size: [176, 240, 88, 146] });
+P('p_sam_rod', 'sam_landry', 'hold', 0, SW, 'the boy, fishes with a cane pole, south-west', { props: [H.rod('cane', 64, -2.7, .2)], size: [176, 240, 88, 146] });
 P('p_hector_paper', 'hector_bernard', 'tallyBook', .1, S, 'reads the paper', { props: [H.paper()] });
 P('p_marguerite_basket', 'marguerite_leblanc', 'carryBucketWalk', .1, S, 'walks to the camera with a market basket', { props: [H.basket('red')] });
 P('p_alban_fish', 'alban_doucet', 'showCatch', .85, SE, 'holds up a fish', { props: [H.fish('handL')] });

@@ -104,7 +104,7 @@ function bridge(name) { const c = setPieces(), P = c.NmcSetPieces, L = c.Coastal
   const col = (d, i) => (i % d.W - d.px + .5) / S, each = (d, f) => { for (let i = 0; i < d.W * d.H; i++) if (d.gb.a[i]) f(i, col(d, i), d.tag(i)); };
   /* piers, each drawn at the height the deck has there */
   for (const y of [12, 24, 36]) { const d = draw({ part: 'pier', len: 20, piers: [0], deck: DECK + rise(y), gauge: true }); each(d, (i, x, t) => { if (/^(pier|gauge)/.test(t)) for (const s of [-1, 1]) lay(far, d, i, s * y * S, 0); }); done(d); }
-  { const n = 12, d = draw({ part: 'pier', len: 2 * n, piers: [], deck: DECK + rise(SPAN / 2) }); each(d, (i, x, t) => { if (/^abutment/.test(t)) lay(far, d, i, (x < 0 ? -1 : 1) * (SPAN / 2 - n) * S, 0); }); done(d); }
+  { const n = 12, d = draw({ part: 'pier', len: 2 * n, piers: [], deck: DECK + rise(SPAN / 2) }); each(d, (i, x, t) => { if (/^abutment/.test(t) && d.gb.Z[i] >= DECK) lay(far, d, i, (x < 0 ? -1 : 1) * (SPAN / 2 - n) * S, 0); }); done(d); }
   { const len = (LEN - SPAN) / 2, d = draw({ part: 'pier', len, piers: [0], deck: DECK, wall: 4 }), s = (SPAN + len) / 2; each(d, (i, x) => { for (const m of [-s, s]) if ((d.gb.Z[i] - DECK) * CE * S <= RISE(m + x) + 1) lay(far, d, i, m * S, 0); }); done(d); }
   /* the deck: its girders and slab show between the abutments only, on the ramps the wall stands in their place */
   const south = (d) => d.fr.mdl.faces.map(f => { const t = d.fr.mdl.TAGS[f.ti] || ''; return /^nav/.test(t) || (/^(lamp|newel|deck\.railing|deck\.parapet)/.test(t) && f.v.every(v => v[0] > 0)); });

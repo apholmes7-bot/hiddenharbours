@@ -30,7 +30,7 @@ function patch(src, name) {
 }
 /* The gas tanker is authored at 16 px to the metre, half the fleet's scale. Her mesh is in metres, so she is drawn here at 32 by changing
    the two constants her projection reads, in memory only. */
-const RESCALE = { 'tankerIsoRig.js': (s) => { const t = s.replace('const PX = 16, S = 16;', 'const PX = 32, S = 32;').replace('const W = 1920, H = 1600, cx = 960, cy = 880;', 'const W = 3840, H = 3200, cx = 1920, cy = 1760;'); if (t === s) throw new Error('tankerIsoRig.js: its scale constants have moved'); return t; } };
+const RESCALE = { 'tankerIsoRig.js': (s) => { const t = s.replace('const PX = 16, S = 16;', 'const PX = 32, S = 32;').replace('const W = 1920, H = 1600, cx = 960, cy = 880;', 'const W = 3840, H = 3200, cx = 1920, cy = 1760;').replace("tubeF([0,53.4,1.7],[0,57.2,1.7],1.05,'boot',-0.2);", "tubeF([0,53.4,0.9],[0,55.6,0.9],1.0,'boot',-0.2);").replace("G:['110',", "G:['111',"); if (t === s) throw new Error('tankerIsoRig.js: its scale constants have moved'); return t; } };
 const CTX = new Map();
 function hullCtx(file) { let c = CTX.get(file); if (c) return c; let src = readRig(file); if (RESCALE[file]) src = RESCALE[file](src); c = vm.createContext({ console }); vm.runInContext(patch(src, file), c, { filename: path.basename(file) }); CTX.set(file, c); return c; }
 

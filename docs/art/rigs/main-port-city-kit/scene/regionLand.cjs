@@ -58,10 +58,11 @@ const cut = (() => { let G = null; const S = 4, w = Math.ceil(GW / S) + 1, h = M
   const u = Math.max(0, Math.min(w - 1.001, (x - G0[0]) / S)), v = Math.max(0, Math.min(h - 1.001, (y - G0[1]) / S)), i = Math.floor(u), j = Math.floor(v), f = u - i, g = v - j, q = j * w + i; return (G[q] * (1 - f) + G[q + 1] * f) * (1 - g) + (G[q + w] * (1 - f) + G[q + w + 1] * f) * g; }; })();
 const flats = (x, y) => x < 0 ? ss(236, 196, y) : ss(748, 790, x) * ss(196, 110, y);
 const DRY = [[-100, -112, 11, 6], [-45, -142.4, 5.6, 3.4], [-105, 11, 8, 4.6], [-118, 128, 15, 7], [-178, 90, 9, 4], [858, -112, 9, 6], [946, -132, 8, 5], [916, 14, 9, 5.4], [826, 44, 11, 5]];
-function bars(x, y) { const w = flats(x, y); if (w <= 0) return -9; const u = x * .8 + y * .5, v = y * .8 - x * .5, d = cut(x, y) + (soft(x / 17, y / 14, 91) - .5) * 15 + (soft(u / 5, v / 4, 92) - .5) * 5 + (soft(v / 1.7, u / 1.4, 95) - .5) * 1.6 + (soft(u / .5, v / .4, 96) - .5) * .5, half = 11.5 + 70 * (1 - w); if (d < half) return -.6 - .5 * (half - d);
-  let e = -.6 + .38 * ss(half, half + 13, d) - .2 * soft(u / 15, v / 9, 93) - .1 * soft(u / 5, v / 3.4, 94) + (soft(v / 1.3, u / 1.1, 97) - .5) * .05;
-  for (const [a, b, p, q] of DRY) { const r = Math.hypot((x - a) / p, (y - b) / q) + (soft(x / 4, y / 3, 98) - .5) * .5 + (soft(u / 1.3, v / 1, 99) - .5) * .16; if (r < 1.7) e = Math.max(e, .16 - .3 * Math.max(0, r - .55)); }
-  return e; }
+function bars(x, y) { const w = flats(x, y); if (w <= 0) return -9; const u = x * .8 + y * .5, v = y * .8 - x * .5, d = cut(x, y) + (soft(x / 17, y / 14, 91) - .5) * 15 + (soft(u / 5, v / 4, 92) - .5) * 5 + (soft(v / 1.7, u / 1.4, 95) - .5) * 1.6 + (soft(u / .5, v / .4, 96) - .5) * .5, half = 11.5 + 70 * (1 - w); let bar = -9;
+  for (const [a, b, p, q] of DRY) { const r = Math.hypot((x - a) / p, (y - b) / q) + (soft(x / 4, y / 3, 98) - .5) * .5 + (soft(u / 1.3, v / 1, 99) - .5) * .16; if (r < 3) bar = Math.max(bar, .16 - .3 * Math.max(0, r - .55)); }
+  if (d < half) return Math.max(-.6, bar) - .5 * (half - d);
+  const e = -.6 + .38 * ss(half, half + 13, d) - .2 * soft(u / 15, v / 9, 93) - .1 * soft(u / 5, v / 3.4, 94) + (soft(v / 1.3, u / 1.1, 97) - .5) * .05;
+  return Math.max(e, bar); }
 /* the two road bridges. Each climbs from the street 84 m either side of its middle, 8 in 100, to a 24 m span with 5.9 m of clear height at the highest spring tide.
    crown(x) -> how many pixels the deck stands above the street, x metres from the middle: 2 px a metre on the slopes, eased at the foot and the crown */
 const BRIDGES = [[-71.5, -187], [887, -50]], crown = (x) => { const d = 84 - Math.abs(x); return d <= 0 ? 0 : d < 2 ? .5 * d : d < 4 ? d - 1 : d < 71 ? 2 * d - 5 : d < 75 ? d + 66 : d < 79 ? .5 * d + 103.5 : 143; };

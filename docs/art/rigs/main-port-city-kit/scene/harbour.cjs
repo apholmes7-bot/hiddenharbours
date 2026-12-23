@@ -40,7 +40,7 @@ const R = {      // rig, global, asset stem (draft and lamp table), true metres
   seiner: { file: 'purseSeinerIsoRig.js', g: 'PurseSeinerIso', asset: 'PurseSeinerIso', m: [27, 7.4, 12], glass: true },
   scalloper: { file: 'scallopDraggerIsoRig.js', g: 'ScallopDraggerIso', asset: 'ScallopDraggerIso', m: [23, 6.6, 11], glass: true },
   lifeboat: { file: 'lifeboatIsoRig.js', g: 'LifeboatIso', asset: 'CoastGuardLifeboatIso', m: [14.6, 4.5, 7], glass: true },
-  exp120: { file: 'expeditionYacht120IsoRig.js', g: 'ExpeditionYacht120Iso', asset: 'ExpeditionYacht120Iso', m: [36.75, 8.4, 17], glass: true },
+  exp120: { file: 'expeditionYacht120IsoRig.js', g: 'ExpeditionYacht120Iso', asset: 'ExpeditionYacht120Iso', m: [36.75, 8.4, 17], glass: (f) => f.side == null },
   my84: { file: 'motorYacht84IsoRig.js', g: 'MotorYacht84Iso', asset: 'MotorYacht84Iso', m: [25.5, 6.1, 7.5], glass: true },
   sloop88: { file: 'sail-rig-kit/sloop-88/sloop88IsoRig.js', g: 'Sloop88Iso', asset: 'Sloop88Iso', m: [27, 6.2, 38], glass: true, o: { hoist: 0, cover: 1, furl: 1, awa: 0, aws: 0 } },
   skybridge: { file: 'sportFisherIsoRig2.js', api: (c) => c.SportFisherIso2.byId('skybridge'), g: 'SportFisherIso2', asset: 'SportFisherSkybridgeIso', m: [27.4, 7, 16], glass: true },
@@ -120,8 +120,8 @@ const PC = (k, extra) => Object.assign({ fam: 'catwalk', dir: 4, tide: 0, piece:
 const Q = (key, o, more) => Object.assign({ fam: key, dir: 4, o: Object.assign({ ends: J, width: 4 }, o), tile: true, face: true }, more || {});
 const W = {
   // the quay wall, seen from the water. 18 m (576 px) or 15 m (480 px) a module; ends joined, so modules butt.
-  quay_concrete: Q('concreteQuay', { stage: 'seasoned' }), quay_concrete_plain: Q('concreteQuay', { stage: 'seasoned', fittings: NONE, fixtures: [], variant: 2 }),
-  quay_concrete_lamps: Q('concreteQuay', { stage: 'seasoned', variant: 1, marina: { items: [lampPost(-6, -1.0), lampPost(3, -1.0)] } }),
+  quay_concrete: Q('concreteQuay', { stage: 'seasoned', fixtures: [{ kind: 'ringPost' }] }), quay_concrete_plain: Q('concreteQuay', { stage: 'seasoned', fittings: NONE, fixtures: [], variant: 2 }),
+  quay_concrete_lamps: Q('concreteQuay', { stage: 'seasoned', variant: 1, fixtures: [{ kind: 'ringPost' }], marina: { items: [lampPost(-6, -1.0), lampPost(3, -1.0)] } }),
   quay_block: Q('blockQuay', { stage: 'seasoned' }), quay_block_plain: Q('blockQuay', { stage: 'seasoned', fittings: NONE, fixtures: [], variant: 2 }),
   quay_steel: Q('torbayQuay', { stage: 'weathered' }), quay_timber: Q('timberQuay', { stage: 'weathered' }),
   // a jetty running south out of the quay (its long axis turned to the camera) and a concrete-decked one for bigger hulls
