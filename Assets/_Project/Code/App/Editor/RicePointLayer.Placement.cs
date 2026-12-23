@@ -14,6 +14,17 @@ namespace HiddenHarbours.App.Editor
 {
     public static partial class RicePointLayer
     {
+        public static void VerifyRefresh()
+        {
+            Apply();
+            var path = RicePointBuilder.LoadPlan().ScenePath;
+            var saved = File.ReadAllBytes(path);
+            Apply();
+            if (!saved.SequenceEqual(File.ReadAllBytes(path)))
+                throw new InvalidDataException("Rice Point refresh changed on the second pass.");
+            Debug.Log("RPT: identical second refresh");
+        }
+
         [MenuItem("Hidden Harbours/Rice Point/Refresh working coast")]
         public static void Apply()
         {
@@ -66,6 +77,8 @@ namespace HiddenHarbours.App.Editor
                             record.Pieces.Single(p => p.Id == source.MountHost).Z) * IsoGround.HeightScale;
                     Draw(go, piece, Number(piece.Info.Get("sort").Get("southEdgeM")));
                     Fit(go, piece, settings);
+                    if (group == "Shore" && piece.Layer == "ground")
+                        CutAtWater(go, source.Z);
                 }
             }
             if (key == "wharf")
@@ -83,6 +96,12 @@ namespace HiddenHarbours.App.Editor
             record.Placed = true;
             record.PlacementIds = record.Pieces.Where(p => placed.Contains(p.Id)).Select(p => p.Id).ToArray();
             EditorUtility.SetDirty(record);
+        }
+
+        static void CutAtWater(GameObject go, float elevation)
+        {
+            float foot = go.GetComponent<SpriteRenderer>().bounds.min.y;
+            Ensure<TidalFaceWaterline>(go).Configure(foot, elevation);
         }
 
         static void Run(GameObject go, Json row, Dictionary<string, Piece> pieces)
@@ -149,7 +168,16 @@ namespace HiddenHarbours.App.Editor
             {
                 sr.sortingOrder = Deck + 2;
                 Ensure<TidalFaceWaterline>(go).Configure(p.At.y, p.Z);
-                Ensure<WharfLadder>(go).Configure(p.Id, p.Z, Mathf.Repeat(-45f * p.Dir, 360));
+                var kit = AssetDatabase.LoadAssetAtPath<SetPieceDef>("Assets/_Project/Data/SetPieces/SetPiece_wharfLadderNmc.asset");
+                var kind = AssetDatabase.LoadAssetAtPath<WharfLadderDef>("Assets/_Project/Data/Regions/Ladders/WharfLadder_Galvanised.asset");
+                var ladder = Ensure<WharfLadder>(go);
+                ladder.Configure(p.Id, p.Z, Mathf.Repeat(-45f * p.Dir, 360), kind.RungMetres, kind.StandoffMetres);
+                ladder.ConfigureKind(kind, kit.BoundsMax.z - kit.BoundsMin.z);
+            }
+            else if (path.StartsWith("Shore/FindsIso/", StringComparison.Ordinal))
+            {
+                sr.sortingOrder = SortingBands.WharfDeckMin;
+                CutAtWater(go, p.Z);
             }
             else
             {
