@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "seagullIsoRig.js",
   "exportSymbol": "SeagullIso",
-  "derivedFromRigSha256": "b7f11d44d426d1449c341620fad92073ed99c2a13ca585b2c18359a6a2979ff1",
+  "derivedFromRigSha256": "23f7c927f0471c5688610414bc6a9e504591f20b56c031c7c209568b42e6e369",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",

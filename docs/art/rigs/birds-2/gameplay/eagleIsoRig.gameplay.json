@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "eagleIsoRig.js",
   "exportSymbol": "EagleIso",
-  "derivedFromRigSha256": "12dc1182de69587de79a52f2679c08dbe116c1fa61f4ac574a1f0fe44e59eae4",
+  "derivedFromRigSha256": "e4c7b9ce5075a9457e508c0ca72c390ce40ab74f2e9969f0e60c36da684d927d",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",

@@ -95,14 +95,14 @@
   // ---- poses ----------------------------------------------------------------------------------------
   // All angles are radians. BODY FRAME: +x right wing, +y bill, +z up. pitch/roll turn the trunk; z is its centre over the
   // contact plane. HEAD: hdy/hdz is the head's place from the neck root in the LEVEL frame (so the head stays quiet while the
-  // trunk pitches), hy its yaw, hp the bill's rise, na/ne the angle at which the neck leaves the trunk and reaches the head.
+  // trunk pitches), hy its yaw, hp the bill's rise, na/ne the angle at which the neck leaves the trunk and reaches the head, nk how far it goes that way before it turns.
   // WINGS: f = 1 is the folded wing (a shell on the flank); below that the wing is open: dh/eh/ph the rise of arm, forearm
   // and hand, sw/es/hs their sweep back, ck the chord, lk the length, wp the wing's own pitch (null = the trunk's).
   // WING.bend adds to sw/es/hs of every open wing (the arm forward, the hand back: the bend at the wrist). WING.rows cuts the wing into
   // more rows of feathers than two; WING.fingers opens the tip into separate feathers.
   // wL/wR override one side. TAIL: tl spread, ta bend up. LEGS: lm 0 tucked, 1 planted (fl/fr = [y, z] of each sole on the
   // contact plane), 2 hanging (ha swing, he reach), 3 trailing. fish: a small plain silver fish across the bill.
-  const BASE = { pitch:0, roll:0, z:0, hdy:0.1, hdz:0.1, hx:0, hy:0, hp:0, na:0.6, ne:0.6, f:1, dh:0, eh:0, ph:0, sw:0.1, es:0.1, hs:0.2, ck:1, lk:1, wp:null,
+  const BASE = { pitch:0, roll:0, z:0, hdy:0.1, hdz:0.1, hx:0, hy:0, hp:0, na:0.6, ne:0.6, nk:0.42, f:1, dh:0, eh:0, ph:0, sw:0.1, es:0.1, hs:0.2, ck:1, lk:1, wp:null,
     tl:0, ta:0, lm:0, fl:[0,0], fr:[0,0], ha:0, he:1, sl:0, waterZ:null, fish:0, gape:0, wL:null, wR:null, puff:0 };
   function mix(a,b,t){   // blend two poses; switches (lm, waterZ, fish) change at the later key
     const o={}; for (const k of Object.keys(b)){ const p=a[k], q=b[k];
@@ -173,7 +173,7 @@
       const v=projVert(hc[0]*SC,hc[1]*SC,hc[2]*SC,B), dx=(Math.round(v.sx-0.5)+0.5-v.sx)/S/SC, du=(v.sy-Math.round(v.sy-0.5)-0.5)/S/SC, yr=du*B.se; hc[0]+=dx*B.ct+yr*B.stt; hc[1]+=-dx*B.stt+yr*B.ct; hc[2]+=du*B.ce; }
     const hd=[-sy_*Math.cos(r.hp), cy_*Math.cos(r.hp), Math.sin(r.hp)], hu=[sy_*Math.sin(r.hp), -cy_*Math.sin(r.hp), Math.cos(r.hp)], hr=[cy_,sy_,0];
     const HP=(x,y,z)=>[hc[0]+hr[0]*x+hd[0]*y+hu[0]*z, hc[1]+hr[1]*x+hd[1]*y+hu[1]*z, hc[2]+hr[2]*x+hd[2]*y+hu[2]*z];
-    const back=HP(0,-HD.r*0.35,-HD.r*0.25), len=Math.hypot(...sub(back,root)), k=len*0.42;
+    const back=HP(0,-HD.r*0.35,-HD.r*0.25), len=Math.hypot(...sub(back,root)), k=len*r.nk;
     const P1=[root[0],root[1]+Math.cos(r.na)*k,root[2]+Math.sin(r.na)*k], yawN=(p)=>p;
     const nd=[-sy_*Math.cos(r.ne), cy_*Math.cos(r.ne), Math.sin(r.ne)], P2=[back[0]-nd[0]*k, back[1]-nd[1]*k, back[2]-nd[2]*k];
     const NN=SP.NECK.seg, bez=(t)=>{ const u=1-t; return [0,1,2].map(i=>u*u*u*root[i]+3*u*u*t*P1[i]+3*u*t*t*P2[i]+t*t*t*back[i]); };
@@ -233,10 +233,10 @@
           const bx=[0,-1,0], dot=bx[1]*u[1], pv=unit([-u[0]*dot,-1-u[1]*dot,-u[2]*dot]); ank=[0,1,2].map(m=>hip[m]+u[m]*a*q+pv[m]*h); }
         else if (r.lm===2){ const a1=r.ha-0.30, a2=r.ha+0.20, e=r.he; ank=[hip[0],hip[1]+Math.sin(a1)*LG.up*e,hip[2]-Math.cos(a1)*LG.up*e]; foot=[hip[0]+s*0.01,ank[1]+Math.sin(a2)*LG.low*e,ank[2]-Math.cos(a2)*LG.low*e]; }
         else { ank=T([s*LG.hip[0]*0.6,LG.hip[1]-LG.up,LG.hip[2]+0.02]); foot=T([s*LG.hip[0]*0.5,LG.hip[1]-LG.up-LG.low,LG.hip[2]+0.035]); toe=false; }
-        const far=s*Math.sign(1)>0?0:0;
+        const lt=r.lm===3&&LG.trail!=null?LG.trail:LG.tone;
         if (LG.thigh) L.push({a:hip,b:ank,mat:LG.thigh,tone:2,part:'leg'+s,bias:0.0});
-        else L.push({a:hip,b:ank,mat:'leg',tone:LG.tone,part:'leg'+s,bias:0.0});
-        L.push({a:ank,b:foot,mat:'leg',tone:LG.tone,part:'leg'+s,bias:0.0});
+        else L.push({a:hip,b:ank,mat:'leg',tone:lt,part:'leg'+s,bias:0.0});
+        L.push({a:ank,b:foot,mat:'leg',tone:lt,part:'leg'+s,bias:0.0});
         if (toe && LG.foot){ const [fl,fw]=LG.foot; if (LG.web) F.push({v:[[foot[0]-fw*0.2,foot[1]-0.02,foot[2]+0.002],[foot[0]+fw*0.2,foot[1]-0.02,foot[2]+0.002],[foot[0]+fw/2,foot[1]+fl,foot[2]+0.002],[foot[0]-fw/2,foot[1]+fl,foot[2]+0.002]],mat:'leg',matBack:'leg',ds:1,part:'foot'+s,b:-9+LG.tone,db:0,fixed:LG.tone});
           L.push({a:[foot[0],foot[1]-0.01,foot[2]],b:[foot[0],foot[1]+fl,foot[2]],mat:'leg',tone:LG.tone,part:'leg'+s,bias:0.0}); }
         anchors[s<0?'footL':'footR']=foot; } }

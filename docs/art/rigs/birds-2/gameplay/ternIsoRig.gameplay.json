@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "ternIsoRig.js",
   "exportSymbol": "TernIso",
-  "derivedFromRigSha256": "a6c95cb6b9d5cd3eca750d9d7d9a0509723a180aef3002773d1e788cf6410b72",
+  "derivedFromRigSha256": "e5cf96bd4b33542626f6700207cddfb300c08200b2c5c976021d65c41a6dd644",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",

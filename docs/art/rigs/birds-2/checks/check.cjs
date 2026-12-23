@@ -6,7 +6,7 @@
 const fs=require('fs'), path=require('path'), os=require('os'), cp=require('child_process'); const L=require('./lib.cjs'), A=require('./art.cjs'), K=require('./behave.cjs'), B=require('../behaviour/index.js');
 const ROOT=L.RIGS2, REPO=path.resolve(ROOT,'..','..','..','..'), order=JSON.parse(fs.readFileSync(path.join(ROOT,'birds','order.json'),'utf8')), GULL_NEW=order.includes('seagull');
 const DARK={ cormorant:1, blackduck:1, crow:1, guillemot:1, blackback:1 };
-const FLYING=['fly','glide','carry'], WINGED={ eagle:1 };   // third pass: which bird is held to which new check
+const FLYING=['fly','glide','carry'], WINGED={ eagle:1, heron:1 };   // third pass: which bird is held to which new check
 const say=(name,r)=>({ name, faults:r.faults||[], note:r.note||'' });
 const node=(f,...a)=>{ const r=cp.spawnSync(process.execPath,[f,...a],{encoding:'utf8',maxBuffer:1<<26}); return { code:r.status, last:(r.stdout||'').trim().split('\n').pop(), out:r.stdout+r.stderr }; };
 const JOBS={
