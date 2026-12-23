@@ -82,7 +82,8 @@ node tools/likeness.cjs         who is nearest to whom by day
 
 ## Checks, on both versions of the rig
 
-Run on main (`ec2d6ff9`, 14 checks) and on pull request 1953 (`0f035205`, 16 checks: it brings `under hats` and `crowns`). **RESULT: PASS on both, and every check notices its broken case on both.**
+Run on main (`ec2d6ff9`, 14 checks) and on pull request 1953 (`0f035205`, 16 checks: it brings `under hats` and `crowns`). **RESULT: PASS on both, and every check notices its broken case on both.** Run again on 2026-12-23 on main after 1938
+went in (`2560410f`) and on 1953's newest commit (`5c6d747a`): PASS on both, the kit is the same.
 
 | Check | Bar | On main | On 1953 |
 |---|---|---|---|

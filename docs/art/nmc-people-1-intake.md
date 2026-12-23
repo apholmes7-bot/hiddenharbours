@@ -1,9 +1,9 @@
 # Nine Mile Creek people 1: what the game side needs
 
 Sixteen new people for character rig 13, as data: `docs/art/rigs/character/nmc-people-1/`. No C#, scene or asset was touched and nothing was compiled, baked or seen in Unity. The notes on code below come from reading
-pull request 1938 at `2103f08f`; check them against what is merged.
+pull request 1938, which put rig 13 in the game and was merged on 2026-12-23.
 
-**Order:** pull request 1953 (rounder hats), then 1938 (rig 13 in the game), then this. Baked before 1953, every hat has to be baked twice.
+**Order:** 1938 is in main. Pull request 1953 (rounder hats) comes next and has its own list of things to make again, the rig 13 skins among them; then this. Baked before 1953, every hat has to be baked twice.
 
 ## 1. Data to merge
 
@@ -17,13 +17,13 @@ pull request 1938 at `2103f08f`; check them against what is merged.
 
 Two of the ids are in the game already without a figure: Georgina is `npc.nmc_harbourmaster`, Clarence `npc.nmc_yard`.
 
-**Look at this first.** On 1938 `CharacterOutfits.InstallPeople` takes only the head, the haircut, the beard and the eye shape from a row's `build`. Everything else (skin, hair colour, age, height, weight, frame, clothes) comes from the
+**Look at this first.** In main `CharacterOutfits.InstallPeople` takes only the head, the haircut, the beard and the eye shape from a row's `build`. Everything else (skin, hair colour, age, height, weight, frame, clothes) comes from the
 core body and the rig 10 row in `CharacterOutfits.cs`. These people have bodies of their own, and some wear hair colours rig 10 does not have (`chestnut`, `strawberry`, `ginger_g1`, `black_g1`). As it stands they would bake with the body
 of a core preset. For these sixteen the whole `build` has to be taken from the row.
 
 ## 2. Skins to bake: 16, not 20
 
-Claudette, Celeste, Dan and Alma are in 1938. `BakeCast13Cli` takes the keys:
+Claudette, Celeste, Dan and Alma are in the game already, by 1938. `BakeCast13Cli` takes the keys:
 
 ```
 -outfitKeys colette_vidal,alphonse_doiron,maureen_keating,samir_haddad,vera_whalen,delphine_thibodeau,pauline_cormier,effie_campbell
@@ -40,7 +40,7 @@ whose slicker back has changed.
 
 ## 3. Tests that count people
 
-Seen on 1938. Each will go red, or say nothing where it should.
+Seen in main after 1938. Each will go red, or say nothing where it should.
 
 | Test | What it counts |
 |---|---|
