@@ -201,6 +201,45 @@ namespace HiddenHarbours.Tests.PlayMode
                   .Append(" bpm on the game clock\n");
             yield return Lens(1f);
             double perDay = clock.Config.SecondsPerDay;
+            if (Arg("-stageKitchen") != null)
+            {
+                var hidden = new List<Renderer>();
+                void Hide(Transform root)
+                {
+                    foreach (var r in root.GetComponentsInChildren<Renderer>(true))
+                        if (!r.forceRenderingOff)
+                        {
+                            r.forceRenderingOff = true;
+                            hidden.Add(r);
+                        }
+                }
+                Hide(player);
+                foreach (var v in Object.FindObjectsByType<VillagerRoutine>(FindObjectsSortMode.None))
+                    Hide(v.transform);
+                double noon = 1.5 * perDay;
+                Vector2 kitchen = ground + new Vector2(4.1f, 1.12f);
+                Vector2 platform = ground + new Vector2(-2.75f, 2.5f);
+                try
+                {
+                    yield return Still(clock, output, "room-noon", ground, noon, report);
+                    yield return Lens(0.36f);
+                    yield return Still(clock, output, "stage-noon", platform, noon, report);
+                    yield return Lens(0.56f);
+                yield return Still(clock, output, "kitchen-noon", kitchen, noon, report);
+                }
+                finally { foreach (var r in hidden) if (r) r.forceRenderingOff = false; }
+                yield return Lens(0.3f);
+                yield return Still(clock, output, "kitchen-cook", ground + new Vector2(4f, 2.9f), (1d + StoveHour / 24d) * perDay, report);
+                yield return Lens(1f);
+                yield return Still(clock, output, "01-taproom-night", ground, downbeat, report);
+                yield return Lens(0.36f);
+                yield return Still(clock, output, "stage-night", platform, downbeat, report);
+                yield return Lens(0.56f);
+                yield return Still(clock, output, "kitchen-night", kitchen, downbeat, report);
+                Report(report, "the band", players, clock, band);
+                File.WriteAllText(Path.Combine(output, "tavern-band.txt"), report.ToString());
+                yield break;
+            }
             yield return Still(clock, output, "00-taproom-by-day-game-lens", ground + TaproomLook, (1.0 + DayHour / 24.0) * perDay, report);
             yield return Still(clock, output, "05-taproom-1300-keeper-at-the-stove-game-lens", ground + TaproomLook,
                                (1.0 + StoveHour / 24.0) * perDay, report);
