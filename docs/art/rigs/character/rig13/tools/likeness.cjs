@@ -21,7 +21,7 @@ function score(A, B) { let s = 0, hd = 0; for (let v = 0; v < VIEWS.length; v++)
     s += W.sil * (any ? both / any : 0) + W.col * col;
     let n = 0; for (let y = 0; y < 20; y++) for (let x = 28; x < 52; x++) { const i = ((y + a.y0) * a.W + x) * 4, j = ((y + b.y0) * b.W + x) * 4; if (a.rgba[i + 3] !== b.rgba[j + 3] || (a.rgba[i + 3] && (a.rgba[i] !== b.rgba[j] || a.rgba[i + 1] !== b.rgba[j + 1] || a.rgba[i + 2] !== b.rgba[j + 2]))) n++; } hd += n; }
   return { score: s / VIEWS.length, head: hd / VIEWS.length }; }
-function run(asked) { const rows = L.PEOPLE.map((r) => { const b = L.dress(r.key); return { key: r.key, name: r.name, place: place(r.where), b: asked && r.ask ? Object.assign(C.normBuild(Object.assign({}, r.build, r.ask.clothes), r.person), { preset: null }) : b }; });
+function run() { const rows = L.PEOPLE.map((r) => ({ key: r.key, name: r.name, place: place(r.where), b: L.dress(r.key) }));
   rows.push({ key: 'player', name: 'The default player', place: '*', b: Object.assign(C.normBuild('fisher', { headSize: 'big' }), { preset: null }) });
   const M = rows.map((r) => measure(r.b)), pairs = [];
   for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) { const same = rows[i].place === rows[j].place || rows[i].place === '*' || rows[j].place === '*', s = score(M[i], M[j]);
@@ -32,5 +32,4 @@ module.exports = { run, GATE };
 if (require.main === module) { const T = run(); console.log('gate ' + GATE + ', people of one place: ' + (T.gate.map((p) => p.a + '/' + p.b + ' ' + p.score + ' (head ' + p.head_px + ' px)').join(', ') || 'clear'));
   console.log('worst: ' + T.pairs.slice(0, 12).map((p) => p.a + '/' + p.b + ' ' + p.score + ' h' + p.head_px).join(', '));
   console.log('likest heads: ' + T.pairs.filter((p) => p.samePlace).sort((a, b) => a.head_px - b.head_px).slice(0, 14).map((p) => p.a + '/' + p.b + ' ' + p.head_px).join(', '));
-  { const A = run(true); console.log('with the clothes asked of the director: ' + (A.gate.map((p) => p.a + '/' + p.b + ' ' + p.score).join(', ') || 'clear')); }
   if (!process.argv.includes('--dry')) fs.writeFileSync(path.join(L.KIT, 'data', 'likeness.v13.json'), JSON.stringify({ gate: GATE, note: 'written by tools/likeness.cjs', over: T.gate, worst: T.pairs.slice(0, 40) }, null, 1) + '\n'); }
