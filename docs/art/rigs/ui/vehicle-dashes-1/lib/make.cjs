@@ -15,6 +15,7 @@ const LAMP = { // picture, colour, value, source
 const SOURCES = {
   speed: 'VehicleController.SpeedMetersPerSecond, its size', steer: 'VehicleController.Steer, +1 is left', brake: 'VehicleController.Brake', reverse: 'VehicleController.SpeedMetersPerSecond below zero',
   throttle: 'VehicleController.Throttle', distance: 'VehicleController.OdometerMeters', 'track.left': 'VehicleController.LeftTrackSpeedMetersPerSecond', 'track.right': 'VehicleController.RightTrackSpeedMetersPerSecond',
+  lift: 'ForkCarrier.LiftDemand', minute: 'the game clock', screen: 'VehicleController.Steer and Brake, and RoadLamps',
   afloat: 'VehicleController.IsAfloat', headlamps: 'RoadLamps: someone at the wheel (VehicleDoor.RunningLights) and the dark', 'open.hood': 'VehicleDoors, group hood', 'open.cab_doors': 'VehicleDoors, groups drive and ride',
   'open.tilt': 'VehicleDoors, group tilt', 'open.rollup': 'VehicleDoors, group rollup', 'open.gate': 'VehicleDoors, group gate', 'open.barn': 'VehicleDoors, group barn', 'open.slide': 'VehicleDoors, group slide',
   'bed.loaded': 'RoadBed.IsEmpty is false', 'fork.height': 'ForkCarrier.LiftMeters', 'fork.load': 'ForkCarrier.Load, its weight against ForkImplementDef.RatedKg', 'fork.refusal': 'ForkCarrier.LastRefusal',
@@ -42,12 +43,12 @@ const SCHEMA = 'hh.dash-piece/1', FRAME_AT = 'frame i of state row r (0 day, 1 n
 
 function make(d) {
   const W = d.w, pieces = [], stack = [], live = (v, s) => ({ value: v, source: s === 'proposal' ? 'not known to the game' : SOURCES[v] || v, status: s || 'live' })
-  const cars = d.vehicles.map(vehicle), top = Math.max(...cars.map(v => v.max)), scale = Math.ceil(top / .9 * 2) / 2
+  const cars = d.vehicles.map(vehicle), top = Math.max(...cars.map(v => v.max)), scale = d.scale || Math.ceil(top / .9 * 2) / 2
   const add = (name, o, at, layer) => { const p = { name: `${d.name}_${name}`, id: `dash_piece.${d.name}_${name}`, ...o }; pieces.push(p); if (at) stack.push({ piece: p.id, at, layer }); return p }
   const canvas = st => new Cv(W, 144, st)
   // 1. the fixed body, sliced where a seam falls
   const full = STATES.map(st => { const c = canvas(st); d.body(c); if (st === 'broken') (d.scars || []).forEach(s => (d.steel ? H.dent : H.tear)(c, ...s)); return c.clean() })
-  for (const [n, x, w] of d.cuts) add(n, { kind: 'body', size: [w, 144], body: full.map(c => c.cut(x, 0, w, 144)) }, [x, 0], 'body')
+  for (const [n, x, w] of d.cuts) add(n, { kind: 'body', size: [w, 144], body: full.map(c => c.cut(x, 0, w, 144).clean()) }, [x, 0], 'body')
   if (d.tile) { const T = STATES.map(st => { const c = new Cv(64, 144, st); d.tile(c); return c.clean() }); add('tile', { kind: 'tile', size: [64, 144], body: T }) }
   // 2. her paint
   if (d.paint) {
@@ -60,11 +61,15 @@ function make(d) {
   // 3. instruments, each in a slot with a blank plate its size
   const slots = [], instrument = (n, s, status, g, valueName) => {
     const [x, y, w, h] = s.rect, N = s.frames || 41
-    const body = STATES.map(st => { const c = canvas(st); c.cls('dial'); s.house(c); H.dialFace(c, g); if (s.dress) s.dress(c); if (st === 'broken') { H.needle(c, g, .35, 60); const [a, b] = g.win ? [g.win[0], g.win[1]] : [g.cx - g.r * .7, g.cy - g.r * .6], q = g.win ? Math.min(g.win[2], g.win[3] * 1.6) : g.r * 1.4; H.crack(c, [[a + 2, b + 2], [a + q * .4, b + q * .22], [a + q * .5, b + q * .5], [a + q * .9, b + q * .58]].map(e => e.map(rd)), P.R.pop[9]) } return c.clean().cut(x, y, w, h) })
+    const body = STATES.map(st => { const c = canvas(st); c.cls('dial'); s.house(c); H.dialFace(c, g); if (s.dress) s.dress(c); if (st === 'broken') { if (valueName !== 'hour') H.needle(c, g, .35, 60); const [a, b] = g.win ? [g.win[0], g.win[1]] : [g.cx - g.r * .7, g.cy - g.r * .6], q = g.win ? Math.min(g.win[2], g.win[3] * 1.6) : g.r * 1.4; H.crack(c, [[a + 2, b + 2], [a + q * .4, b + q * .22], [a + q * .5, b + q * .5], [a + q * .9, b + q * .58]].map(e => e.map(rd)), P.R.pop[9]) } return c.clean().cut(x, y, w, h) })
+    if (valueName === 'hour') { // two hands, each turning the whole way round
+      const hand = (n, L, w, N) => { const f = nights.map(st => Array.from({ length: N }, (_, i) => { const c = canvas(st), [dx, dy] = H.dir(360 * i / N); c.cls('dial'); c.line(g.cx - dx * 2, g.cy - dy * 2, g.cx + dx * L, g.cy + dy * L, w, H.FACES[g.face || 'black'].ink(c)); if (n === 'minute') c.disc(g.cx, g.cy, 2, c.m('chr', 3)); return c })), b = bounds(f.flat())
+        return { name: n, at: [b[0] - x, b[1] - y], ...strip(f.map(r => r.map(c => c.clean().cut(...b)))), drive: 'frame = floor(value01 * frames)', value: live(n), off_frame: 0, tips: [] } }
+      return add(n, { kind: 'instrument', size: [w, h], body, parts: [hand('hour', Math.round(g.r * .5), 3, 48), hand('minute', g.r - 5, 2, 60)] }, null) }
     const nd = nights.map(st => Array.from({ length: N }, (_, i) => { const c = canvas(st); H.needle(c, g, i / (N - 1)); return c })), bb = bounds(nd.flat())
     const t = strip(nd.map(r => r.map(c => c.clean().cut(...bb))))
-    return add(n, { kind: 'instrument', size: [w, h], body, parts: [{ name: 'needle', at: [bb[0] - x, bb[1] - y], ...t, drive: 'frame = round(value01 * (frames - 1)); in broken draw no needle, it is in the body', value: live(valueName, status), off_frame: 0,
-      tips: Array.from({ length: N }, (_, i) => { const q = H.tip(g, i / (N - 1)); return [q[0] - x, q[1] - y] }), sweep_deg: g.win && g.kind === 'ribbon' ? null : [g.a0 ?? -120, g.a1 ?? 120] }], scale: valueName === 'speed' || valueName.startsWith('track') ? { zero: 0, full: scale, unit: 'metres a second', note: 'marks only; reverse reads the same way' } : s.scale }, null)
+    return add(n, { kind: 'instrument', size: [w, h], body, parts: [{ name: 'needle', at: [bb[0] - x, bb[1] - y], ...t, drive: 'frame = round(value01 * (frames - 1)); in broken draw no needle, it is in the body', value: live(valueName, status), off_frame: valueName === 'trailer.swing' ? (N - 1) / 2 : 0,
+      tips: Array.from({ length: N }, (_, i) => { const q = H.tip(g, i / (N - 1)); return [q[0] - x, q[1] - y] }), sweep_deg: g.kind === 'ribbon' || g.kind === 'vert' ? null : [g.a0 ?? -120, g.a1 ?? 120] }], scale: valueName === 'speed' || valueName.startsWith('track') ? { zero: 0, full: scale, unit: 'metres a second', note: 'marks only; reverse reads the same way' } : s.scale }, null)
   }
   const blank = (n, s) => { const [x, y, w, h] = s.rect; return add(n, { kind: 'blank', size: [w, h], body: STATES.map(st => { const c = canvas(st); s.house(c)
     if (s.blankR) { const cx = x + (w >> 1), cy = y + (h >> 1); c.form(P.ell(cx, cy, s.blankR - 2, s.blankR - 2), s.bmat || 'iron', 3, { t: [[2, 1]] }); c.rect(cx - 5, cy - 1, 10, 2, c.m(s.bmat || 'iron', 1)) }
@@ -86,6 +91,9 @@ function make(d) {
       parts: [{ name: 'lit', ...strip([Ls.map(l => { const c = new Cv(21, 17); H.lens(c, 0, 0, l.pic, l.col, true, l.sh); return c.clean() })]), drive: 'draw frame i at lamps[i].at while its value is true; none in off or broken', lamps: Ls.map((l, i) => ({ lamp: l.id, picture: l.pic, colour: l.col, frame: i, at: [l.at[0] - lx, l.at[1] - ly], value: live(l.val, l.status) })) }] }, [lx, ly], 'lamps')
     if (q.vehicles) stack[stack.length - 1].vehicles = q.vehicles.map(v => cars.find(c => c.asset === v).id)
   }
+  // a screen: her own outline from above, with the front wheels turned and the lamps she shows
+  if (d.screen) { const s = d.screen, [x, y, w, h] = s.rect, F = nights.map(st => Array.from({ length: 20 }, (_, i) => { const c = canvas(st); s.picture(c, 1 - (i % 5) / 2, Math.floor(i / 5) % 2, Math.floor(i / 10)); return c.clean().cut(x + (w >> 1) - 24, y + 4, 48, h - 8) }))
+    add('screen', { kind: 'screen', size: [w, h], body: STATES.map(st => { const c = canvas(st); c.cls('screen'); s.glass(c, st); return c.clean().cut(x, y, w, h) }), parts: [{ name: 'picture', at: [(w >> 1) - 24, 4], ...strip(F), drive: 'frame = round((1 - steer) * 2) + 5 if braking + 10 if the headlamps are lit; none in off or broken', value: { ...live('screen'), of: ['steer', 'brake', 'headlamps'] } }] }, [x, y], 'instrument') }
   // 5. what else moves
   const part = p => {
     const st = nights.map(s => Array.from({ length: p.frames }, (_, i) => { const c = p.at_steer ? new Cv(...p.cell, s) : canvas(s); p.draw(c, i, p.frames); return p.at_steer ? c.clean() : c.clean().cut(p.at[0], p.at[1], ...p.cell) }))

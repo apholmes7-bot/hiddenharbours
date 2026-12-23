@@ -70,6 +70,12 @@ function dialFace(c, g) {
     for (let i = 0; i <= major * minor; i++) { const u = rd(x + 7 + (w - 15) * i / (major * minor)); i % minor ? c.rect(u, y + h - 6, 1, 4, dim) : c.rect(u - 1, y + h - 9, 2, 7, ink) }
     if (pic) icon(c, pic, x + w - 17, y + 3, dim); c.k = k; return
   }
+  if (g.kind === 'vert') { // an upright scale; mark is the height to travel at
+    const [x, y, w, h] = g.win; if (bez) plate(c, x - bw, y - bw, w + 2 * bw, h + 2 * bw, 4, bez, 3); c.rr(x, y, w, h, 2, F.face(c))
+    for (let i = 0; i <= major * minor; i++) { const v = rd(y + h - 5 - (h - 10) * i / (major * minor)); i % minor ? c.rect(x + 3, v, 4, 1, dim) : c.rect(x + 3, v - 1, 8, 2, ink) }
+    if (g.mark != null) { const v = rd(y + h - 5 - (h - 10) * g.mark); c.rect(x + w - 8, v - 2, 6, 5, c.night ? R.green[3] : R.green[2]) }
+    c.k = k; return
+  }
   if (g.kind === 'fan') {
     const [x, y, w, h] = g.win; if (bez) plate(c, x - bw, y - bw, w + 2 * bw, h + 2 * bw, g.wr ?? 5, bez, 3); c.rr(x, y, w, h, 3, F.face(c))
   } else { if (bez) bezel(c, cx, cy, r + bw, r, bez); c.disc(cx, cy, r, F.face(c)) }
@@ -86,6 +92,7 @@ function dialFace(c, g) {
 function needle(c, g, v, bent = 0) {
   const k = c.k; c.cls('dial'); const col = c.night ? R.red[4] : g.face === 'cream' || g.face === 'white' ? R.red[2] : R.pop[0]
   if (g.kind === 'ribbon') { const [x, y, w, h] = g.win, u = rd(x + 7 + (w - 15) * v); c.rect(u - 1, y + 2, 3, h - 6, col); c.k = k; return }
+  if (g.kind === 'vert') { const [x, y, w, h] = g.win, u = rd(y + h - 5 - (h - 10) * v); c.rect(x + 4, u - 1, w - 7, 3, col); c.rect(x + 4, u - 2, 3, 5, col); c.k = k; return }
   const { cx, cy, r, a0 = -120, a1 = 120, tail = 5 } = g, a = a0 + (a1 - a0) * v, [dx, dy] = dir(a), L = g.len || r - 6
   if (bent) { const [ex, ey] = dir(a + bent); c.line(cx, cy, cx + dx * L * .55, cy + dy * L * .55, 3, col); c.line(cx + dx * L * .55, cy + dy * L * .55, cx + dx * L * .55 + ex * L * .4, cy + dy * L * .55 + ey * L * .4, 3, col) }
   else c.line(cx - dx * tail, cy - dy * tail, cx + dx * L, cy + dy * L, 3, col)
@@ -95,6 +102,7 @@ function needle(c, g, v, bent = 0) {
 // The end of the needle, the part that must never be hidden.
 function tip(g, v) {
   if (g.kind === 'ribbon') { const [x, y, w] = g.win; return [rd(x + 7 + (w - 15) * v), y + 4] }
+  if (g.kind === 'vert') { const [x, y, , h] = g.win; return [x + 5, rd(y + h - 5 - (h - 10) * v)] }
   const { cx, cy, r, a0 = -120, a1 = 120 } = g, [dx, dy] = dir(a0 + (a1 - a0) * v), L = (g.len || r - 6) - 1; return [rd(cx + dx * L), rd(cy + dy * L)]
 }
 

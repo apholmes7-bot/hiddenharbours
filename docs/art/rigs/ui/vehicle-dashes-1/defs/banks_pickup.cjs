@@ -3,7 +3,7 @@ const P = require('../lib/px.cjs'), H = require('../lib/parts.cjs'), C = require
 const top = P.prof([[0, 30], [168, 30], [170, 42], [1180, 42], [1182, 30], [1280, 30]], false)
 const W = { R: 102, t: 9, k: 1, spokes: [[90, 7], [270, -7]], sw: 9, taper: .8, sm: 'galv', sb: 2, hub: 25, cap: 'iron', marks: [0] }, cx = 330, cy = 128
 module.exports = {
-  name: 'banks_pickup', title: 'Island work pickup', kind: 'band', w: 1280, phoneX: 12, steel: true,
+  name: 'banks_pickup', title: 'Island work pickup', kind: 'band', w: 1280, phoneX: 12, steel: true, scale: 12,
   cuts: [['door', 0, 170], ['driver', 170, 400], ['centre', 570, 330], ['passenger', 900, 380]],
   vehicles: ['banks_pickup', 'banks_pickup_crew_short', 'banks_pickup_deck', 'banks_pickup_extended_long', 'banks_pickup_extended_short', 'banks_pickup_plate', 'banks_pickup_regular_long', 'banks_pickup_regular_short', 'banks_pickup_topper'],
   tile(c) { c.form(P.under(30, 0, 64), 'iron', 3, { t: [[2, 2]], b: 0, l: 0, r: 0 }) },
@@ -29,7 +29,7 @@ module.exports = {
     for (const x of [186, 1160]) H.screw(c, x, 84)
   },
   paint: { part: 'door top', at: [0, 12], size: [172, 58], draw(c, m) { c.form(P.poly([[0, 14], [150, 14], [168, 28], [168, 66], [0, 66]]), m, 3, { t: [[3, 2], [9, 1]], l: 0, r: 4, b: 3 }); c.rect(0, 40, 164, 1, c.m(m, 1)) } },
-  speed: { rect: [282, 28, 96, 70], house(c) { c.form(P.poly([[282, 98], [282, 46], [298, 28], [362, 28], [378, 46], [378, 98]]), 'shingle', 2, { t: [[2, 2], [6, 1]], b: 0 }) }, blankRad: 14, g: { cx: 330, cy: 66, r: 29, bw: 4, major: 5, minor: 2, face: 'cream' }, numerals: { nums: [0, 3, 6, 9, 12, 15].map(String), major: 5 } },
+  speed: { rect: [282, 28, 96, 70], house(c) { c.form(P.poly([[282, 98], [282, 46], [298, 28], [362, 28], [378, 46], [378, 98]]), 'shingle', 2, { t: [[2, 2], [6, 1]], b: 0 }) }, blankRad: 14, g: { cx: 330, cy: 66, r: 29, bw: 4, major: 5, minor: 2, face: 'cream' }, numerals: { nums: ['0', '3', '6', '9', '12'], major: 4, minor: 3 } },
   lamps: [{ id: 'brake', at: [452, 62] }, { id: 'headlamps', at: [478, 62] }, { id: 'reverse', at: [504, 62] }, { id: 'load', at: [530, 62] }], lampPanel: { rect: [446, 57, 110, 27], r: 4, mat: 'iron', i: 2 },
   panels: [{ name: 'trailer', vehicles: ['banks_pickup_crew_short'], panel: { rect: [562, 55, 88, 33], r: 3, mat: 'galv', i: 1 }, lamps: [{ id: 'aligned', at: [570, 63] }, { id: 'coupled', at: [595, 63] }, { id: 'refused', at: [620, 63] }], note: 'a box bolted on afterwards: only the crew cab with the short bed draws a trailer' }],
   parts: [S.lampKnob(674, 73)],

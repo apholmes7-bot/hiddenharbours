@@ -3,7 +3,7 @@ const P = require('../lib/px.cjs'), H = require('../lib/parts.cjs'), { bars, tur
 const B = { cx: 300, cy: 76, deg: 15, look: .36, w: 13, gw: 25, grip: [198, 276], pts: [[0, 0, 0], [52, 0, 2], [96, -4, 26], [150, -10, 30], [280, -34, 24]], cable: [[120, 24, 30], [70, 40, 4]] }
 const cowl = P.poly([[222, 34], [240, 14], [360, 14], [378, 34], [388, 96], [366, 116], [234, 116], [212, 96]])
 module.exports = {
-  name: 'utility_quad', title: 'Utility quad', kind: 'pod', w: 600, cuts: [['frame', 154, 292]], vehicles: ['UtilityQuad'],
+  name: 'utility_quad', title: 'Utility quad', kind: 'pod', w: 600, cuts: [['frame', 156, 288]], vehicles: ['UtilityQuad'],
   body(c) {
     // the front rack: rails across, runners going ahead
     const rail = (a, b) => H.tube(c, [a, b], 9, 'iron', 0)

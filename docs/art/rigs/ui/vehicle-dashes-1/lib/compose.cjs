@@ -18,6 +18,8 @@ function compose(m, o = {}) {
     if (p.body) c.blit(p.body[si], x, y)
     for (const q of p.parts || []) {
       if (p.kind === 'lamps') { if (st === 'day' || st === 'night') for (const l of q.lamps) if (o.lamps === 'all' || o.lamps.includes(l.lamp)) frame(c, q, l.frame, st, x + l.at[0], y + l.at[1]); continue }
+      if (p.kind === 'screen') { if (st === 'day' || st === 'night') frame(c, q, Math.round((1 - o.steer) * 2) + (o.lamps === 'all' || o.lamps.includes('brake') ? 5 : 0) + (o.lamps === 'all' || o.lamps.includes('headlamps') ? 10 : 0), st, x + q.at[0], y + q.at[1]); continue }
+      if (q.name === 'hour' || q.name === 'minute') { if (st !== 'broken') frame(c, q, st === 'off' ? 0 : Math.floor(((o.values.hour || 0) * (q.name === 'hour' ? 1 : 12) % 1) * q.frames), st, x + q.at[0], y + q.at[1]); continue }
       let i = p.kind === 'paint' ? o.paint : p.kind === 'wheel' ? k : p.kind === 'wet' ? 0 : rd(v01(q.value.value) * (q.frames - 1))
       if (q.value.value !== 'speed' && s.rest != null && o.values[q.value.value] == null) i = s.rest
       if (p.kind === 'instrument') { if (st === 'broken') continue; if (st === 'off') i = q.off_frame }

@@ -23,4 +23,8 @@ function bars(c, o, steer) {
   if (brace) { const a = [-brace.x, brace.y || 0, brace.z], b = [brace.x, brace.y || 0, brace.z]; H.tube(c, [f(a), f(b)], 7, mat, 0); H.tube(c, [f([-brace.pad, brace.y || 0, brace.z]), f([brace.pad, brace.y || 0, brace.z])], brace.w || 18, 'rubber', 0, { round: true }) }
   c.k = k; return f
 }
-module.exports = { bars, turn }
+// The lift lever: down, at rest, up. It leans with the hand.
+const lift = (x, y, o = {}) => ({ name: 'lift_lever', at: [x, y], cell: [44, 92], frames: 3, drive: 'lift', value: 'lift', status: 'today', rest: 1, note: 'raises and lowers the forks', draw(c, i) {
+  c.cls('switch'); c.form(P.rrect(x + 8, y + 74, 28, 18, 4), 'iron', 2); c.rect(x + 13, y + 78, 18, 8, c.m('iron', 0)); const tx = x + 22 + (i - 1) * 3, ty = y + 14 + (1 - i) * 9
+  H.tube(c, [[x + 22, y + 82], [tx, ty + 6]], 7, 'galv', 0); H.knob(c, tx, ty, 10, o.knob || 'red'); } })
+module.exports = { lift, bars, turn }

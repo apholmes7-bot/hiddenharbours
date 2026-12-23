@@ -1,0 +1,65 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.modern_2500_clock",
+ "dash": "vehicle_dash.modern_2500",
+ "kind": "instrument",
+ "size": [56, 62],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/modern_2500_clock_body.png",
+  "cell": [56, 62],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "hour",
+   "at": [17, 20],
+   "frames": 48,
+   "columns": 48,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [23, 23],
+   "drive": "frame = floor(value01 * frames)",
+   "value": {
+    "value": "hour",
+    "source": "the game clock",
+    "status": "live"
+   },
+   "off_frame": 0,
+   "tips": [],
+   "sheet": "sheets/modern_2500_clock_hour.png"
+  },
+  {
+   "name": "minute",
+   "at": [12, 15],
+   "frames": 60,
+   "columns": 60,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [33, 33],
+   "drive": "frame = floor(value01 * frames)",
+   "value": {
+    "value": "minute",
+    "source": "the game clock",
+    "status": "live"
+   },
+   "off_frame": 0,
+   "tips": [],
+   "sheet": "sheets/modern_2500_clock_minute.png"
+  }
+ ],
+ "bytes": 781408
+}

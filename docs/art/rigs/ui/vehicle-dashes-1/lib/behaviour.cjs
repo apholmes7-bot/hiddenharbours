@@ -22,7 +22,7 @@ Keys: \`H\` would suit a horn but the boats use it, so \`B\` is offered. \`L\` i
     row('brake', 'Space', 'left trigger', 'left pedal', 'brake lamp', 'stops', 'today (keys)')
     row('get out', 'E', 'A', has('get out') ? 'press the door' : 'the game\'s own button', 'dash goes dark', 'driver steps down', 'today (keys)')
     if (has('forks up')) row('forks up, down', 'R, F', 'right stick', 'hold the lift lever, top or bottom', 'lift lever, fork scale', 'raises or lowers', 'today (keys)')
-    row('lamps', 'L', 'd-pad up', has('lamps') ? 'press the switch' : 'none', 'switch, headlamp lamp', 'lamps on or off by hand; today they light by themselves in the dark', 'proposal')
+    row('lamps', 'L', 'd-pad up', (def.parts || []).some(p => p.name === 'lamp_switch') ? 'press the switch' : 'press the headlamp lamp', (def.parts || []).some(p => p.name === 'lamp_switch') ? 'switch, headlamp lamp' : 'headlamp lamp', 'lamps on or off by hand; today they light by themselves in the dark', 'proposal')
     if (has('horn')) row('horn', 'B', 'press the left stick', 'press the middle of the wheel', 'nothing on the dash', 'sounds', 'proposal')
     for (const [c, k, g, t, m, w] of def.behaviour || []) row(c, k, g, t, m, w, 'proposal')
     const lamps = d.stack.flatMap(s => pieces[s.piece].parts.flatMap(q => (q.lamps || []).map(l => [l.lamp, l.value.status, s.vehicles]))), names = { headlamps: 'headlamps', load: 'load on the bed', doors: 'cab doors', rollup: 'roll-up door', gate: 'gate', barn: 'barn doors', slide: 'side door', hood: 'hood', tilt: 'tilted cab', refuse: 'forks refused', aligned: 'trailer lined up', coupled: 'trailer coupled', refused: 'trailer refused', chill: 'chiller', tank: 'tank', tip: 'body up', crane: 'crane out', freight: 'freight door' }

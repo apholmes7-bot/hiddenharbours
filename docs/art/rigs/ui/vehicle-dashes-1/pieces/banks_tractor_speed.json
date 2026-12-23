@@ -1,0 +1,93 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.banks_tractor_speed",
+ "dash": "vehicle_dash.banks_tractor",
+ "kind": "instrument",
+ "size": [76, 70],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/banks_tractor_speed_body.png",
+  "cell": [76, 70],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "needle",
+   "at": [16, 13],
+   "frames": 41,
+   "columns": 41,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [45, 35],
+   "drive": "frame = round(value01 * (frames - 1)); in broken draw no needle, it is in the body",
+   "value": {
+    "value": "speed",
+    "source": "VehicleController.SpeedMetersPerSecond, its size",
+    "status": "live"
+   },
+   "off_frame": 0,
+   "tips": [
+    [20, 46],
+    [19, 44],
+    [18, 41],
+    [17, 39],
+    [17, 37],
+    [17, 35],
+    [17, 33],
+    [17, 31],
+    [18, 29],
+    [19, 26],
+    [20, 25],
+    [21, 23],
+    [22, 21],
+    [24, 19],
+    [26, 18],
+    [28, 17],
+    [29, 16],
+    [32, 15],
+    [34, 14],
+    [36, 14],
+    [38, 14],
+    [40, 14],
+    [42, 14],
+    [44, 15],
+    [47, 16],
+    [49, 17],
+    [50, 18],
+    [52, 19],
+    [54, 21],
+    [55, 23],
+    [56, 25],
+    [57, 26],
+    [58, 29],
+    [59, 31],
+    [59, 33],
+    [59, 35],
+    [59, 37],
+    [59, 39],
+    [58, 41],
+    [57, 44],
+    [56, 46]
+   ],
+   "sweep_deg": [-120, 120],
+   "sheet": "sheets/banks_tractor_speed_needle.png"
+  }
+ ],
+ "speed_scale": {
+  "zero": 0,
+  "full": 13.5,
+  "unit": "metres a second",
+  "note": "marks only; reverse reads the same way"
+ },
+ "bytes": 601720
+}

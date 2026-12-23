@@ -51,7 +51,7 @@
    "reverse": 4
   }
  ],
- "speed_full_scale": 13,
+ "speed_full_scale": 12,
  "stack": [
   {
    "piece": "dash_piece.banks_pickup_door",

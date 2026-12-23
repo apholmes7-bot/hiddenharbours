@@ -85,7 +85,7 @@
  ],
  "speed_scale": {
   "zero": 0,
-  "full": 13,
+  "full": 12,
   "unit": "metres a second",
   "note": "marks only; reverse reads the same way"
  },

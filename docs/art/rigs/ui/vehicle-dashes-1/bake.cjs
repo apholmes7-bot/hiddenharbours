@@ -43,7 +43,7 @@ function one(name) {
   if (d.wet) list.push(compose(m, { speed: m.scale * .3, wet: true, values: DEMO, vehicle: last.id }))
   const G = P.hex('#b1a891'), c = new P.Cv(d.w + 16, list.length * 152 + 8); c.rect(0, 0, c.w, c.h, G); list.forEach((r, i) => c.blit(r, 8, 8 + i * 152))
   fs.writeFileSync(to('review', name + '_states_1x.png'), P.png(c)); 
-  const half = list.slice(0, 1).concat(list[3]).map(r => r.cut(0, 0, Math.min(640, d.w), 144)), q = new P.Cv(Math.min(640, d.w) + 8, 300); q.rect(0, 0, q.w, q.h, G); half.forEach((r, i) => q.blit(r, 4, 4 + i * 148)); fs.writeFileSync(to('review', name + '_4x.png'), P.png(q, 4))
+  const half = list.map(r => r.cut(0, 0, Math.min(640, d.w), 144)), q = new P.Cv(Math.min(640, d.w) + 8, half.length * 148 + 4); q.rect(0, 0, q.w, q.h, G); half.forEach((r, i) => q.blit(r, 4, 4 + i * 148)); fs.writeFileSync(to('review', name + '_4x.png'), P.png(q, 4))
   // the vehicle from eight sides, for the page and the contact sheet
   const { draw } = require('./lib/rigs.cjs')
   for (const v of m.cars) { const p = v.paints[0], variant = p.file.includes('road-fleet-kit-2') ? { variant: variantOf(p.file, v.asset) } : p.file.includes('atv-pack') ? { body: { UtilityQuad: 'quad', Trike200: 'trike', Enduro250: 'dirtbike' }[v.asset] } : {}

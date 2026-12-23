@@ -3,13 +3,13 @@
  "id": "dash_piece.utility_quad_frame",
  "dash": "vehicle_dash.utility_quad",
  "kind": "body",
- "size": [292, 144],
+ "size": [288, 144],
  "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
  "stack": "body, then each part in the order listed",
  "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
  "body": {
   "sheet": "sheets/utility_quad_frame_body.png",
-  "cell": [292, 144],
+  "cell": [288, 144],
   "cells": [
    "day",
    "night",
@@ -18,5 +18,5 @@
   ]
  },
  "parts": [],
- "bytes": 672768
+ "bytes": 663552
 }

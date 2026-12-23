@@ -32,7 +32,7 @@ const R = {}
 for (const [k, v] of Object.entries({ ...RAMP, ...ADDED })) R[k] = v.map(hex)
 // Pale ramps have no dark end of their own; their night steps go on down through these rig tones.
 const DEEP = { galv: ['#2e3338', '#3a4046'], trim: ['#3a4046', '#565b5f'], shingle: ['#4c463f', '#4c463f'],
-  sage: ['#22262b', '#2e3338'], slate: ['#1b2228', '#28323a'], cream: ['#3a3e46', '#5d564c'], paper: ['#38271a', '#4d3722'] }
+  sage: ['#3a4636', '#3a4636'], slate: ['#1b2228', '#28323a'], cream: ['#4c463f', '#5d564c'], paper: ['#38271a', '#4d3722'] }
 const PAL = new Set(Object.values(R).flat())
 const addPaint = (name, ramp) => { R[name] = ramp.map(hex); R[name].forEach(c => PAL.add(c)) }
 
@@ -85,7 +85,7 @@ class Cv {
       const u = run(x, y, 0, -1, bm + 1), rr = run(x, y, 1, 0, r + 1), ll = run(x, y, -1, 0, l + 1), dd = run(x, y, 0, 1, b + 1)
       let s = 0
       for (const [d, k] of bands) if (u > d) s = k
-      if (rr <= r && u > 1) s -= 1
+      if (rr <= r && u > 3) s -= 1
       else if (dd <= b && u > b) s -= 1
       else { const e = t.find(q => u <= q[0]); if (e) s = e[1]; else if (ll <= l) s += 1 }
       this.set(x, y, this.m(mat, base + s))

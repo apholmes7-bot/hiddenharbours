@@ -36,7 +36,7 @@ entry with `vehicles` is drawn on those only. One with `at_steer` moves with the
   one, from her rig. Night is two steps down each ramp, as in the rigs.
 - **Phone.** The same art, sunk so its top 104 rows show. `phone.x` is where the 844 pixel stretch begins; its last 132
   are under the two pedals.
-- **`broken`** draws no needle frame: the bent needle is in the body cell. `off` draws the needle's first frame and no lamp.
+- **`broken`** draws no needle frame: the bent needle is in the body cell. `off` draws the needle's `off_frame` and no lamp.
 - **`wet`** lies over an open machine in rain. Closed cabs have none.
 - **`cab`** is her dash as a later rig could show it through the glass, 32 pixels a metre, drawn at that size.
 

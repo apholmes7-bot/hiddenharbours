@@ -19,5 +19,15 @@ const lampKnob = (cx, cy, mat = 'rubber') => lampSwitch(cx - 14, cy - 14, 28, 28
 const lampRocker = (x, y, mat = 'plastic') => lampSwitch(x, y, 26, 24, (c, i) => { c.cls('switch'); H.recess(c, x, y, 26, 24, 3, 'rubber', 1); H.plate(c, x + 3, y + (i ? 3 : 2), 20, 19, 2, mat, i ? 2 : 4, { t: i ? [[2, -1]] : [[2, 1]] }); c.k = 5; require('../lib/icons.cjs').icon(c, 'head', x + 6, y + 7, i ? P.R.green[3] : c.m('trim', 0)) })
 const lampToggle = (cx, cy) => lampSwitch(cx - 9, cy - 14, 18, 28, (c, i) => { c.cls('switch'); c.disc(cx, cy, 8, c.m('galv', 1)); c.disc(cx, cy, 6, c.m('galv', 3)); H.tube(c, [[cx, cy], [cx, cy + (i ? 10 : -10)]], 6, 'galv', 0, { round: true }); c.rect(cx - 1, cy + (i ? 9 : -11), 3, 3, i ? P.R.green[3] : c.m('galv', 5)) })
 // The door top her paint wraps.
-const sill = (w, y, h, o = {}) => ({ part: 'door top', at: [0, Math.max(0, y - 14)], size: [w + 2, h + 14], draw(c, m) { c.form(P.poly([[0, y], [w - (o.cut ?? 18), y], [w, y + (o.drop ?? 14)], [w, y + h - 2], [0, y + h - 2]]), m, 3, { t: [[3, 2], [9, 1]], l: 0, r: 4, b: 3 }); if (o.line !== 0) c.rect(0, y + h - 24, w - 4, 1, c.m(m, 1)) } })
-module.exports = { lampSwitch, lampKnob, lampRocker, lampToggle, sill, dash, door, crank, pull, column, stalk, glovebox }
+const sill = (w, y, h, o = {}) => ({ part: 'door top', at: [0, Math.max(0, y - 14)], size: [w + 2, h + 14], draw(c, m) { c.form(P.poly([[0, y], [w - (o.cut ?? 18), y], [w, y + (o.drop ?? 14)], [w, y + h - 2], [0, y + h - 2]]), m, 3, { t: [[3, 2], [9, 1]], l: 0, r: 4, b: 3 }); for (let u = 0; u < w - 4; u++) if (c.get(u, y + h - 13) >= 0) c.set(u, y + h - 12, c.m(m, 1)) } })
+// A small screen: glass, and her own outline seen from above.
+const screen = (x, y, w, h, o = {}) => ({ rect: [x, y, w, h],
+  glass(c, st) { c.form(P.rrect(x, y, w, h, o.r ?? 5), 'rubber', 2, { t: [[2, 2]] }); c.rr(x + 4, y + 4, w - 8, h - 8, 2, st === 'day' ? P.R.sea[2] : st === 'night' ? P.R.sea[1] : P.R.sea[0]) },
+  picture(c, steer, brake, head) { const cx = x + (w >> 1), cy = y + (h >> 1) + 2, L = o.len || 30, W = o.wid || 15, q = P.R, line = c.night ? q.sea[4] : q.slate[5], y0 = cy - (L >> 1); c.cls('screen')
+    if (head) for (const s of [-1, 1]) c.poly([[cx + s * (W / 2 - 1), y0], [cx + s * (W / 2 - 5), y0], [cx + s * (W / 2 - 7), y0 - 8], [cx + s * (W / 2 + 4), y0 - 8]], q.pop[3])
+    for (const s of [-1, 1]) { const wx = cx + s * (W / 2 + 1), wy = y0 + 7, a = -steer * 28 * P.RAD; c.line(wx - Math.sin(a) * 3, wy + Math.cos(a) * 3, wx + Math.sin(a) * 3, wy - Math.cos(a) * 3, 3, q.trim[5]); c.rect(P.rd(wx) - 1, y0 + L - 10, 3, 7, q.trim[2]) }
+    c.rr(cx - (W >> 1), y0, W, L, 3, line); c.rect(cx - (W >> 1) + 2, y0 + 9, W - 4, 4, q.sea[1]); c.rect(cx - (W >> 1) + 2, y0 + (o.bed || 18), W - 4, L - (o.bed || 18) - 2, q.sea[3])
+    if (brake) for (const s of [0, 1]) c.rect(cx - (W >> 1) - 1 + s * (W - 4), y0 + L - 1, 6, 4, q.red[4]) } })
+// Paint and steel rubbed bare: a patch with an uneven edge.
+function worn(c, x, y, w, h, mat, i) { c.poly([[x, y + 2], [x + w * .2, y], [x + w * .55, y + 2], [x + w * .8, y], [x + w, y + h * .4], [x + w * .86, y + h], [x + w * .5, y + h * .74], [x + w * .24, y + h], [x + w * .06, y + h * .7]], c.m(mat, i)) }
+module.exports = { worn, screen, lampSwitch, lampKnob, lampRocker, lampToggle, sill, dash, door, crank, pull, column, stalk, glovebox }

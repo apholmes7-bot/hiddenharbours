@@ -1,11 +1,11 @@
 'use strict'
 // node tools/check.cjs           every check; ends in RESULT: PASS or FAIL
 // node tools/check.cjs --prove   breaks one thing at a time and shows its check catches it
-const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), { spawnSync } = require('node:child_process')
+const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), { spawn } = require('node:child_process')
 const P = require('../lib/px.cjs'), M = require('../lib/make.cjs'), { compose } = require('../lib/compose.cjs'), names = require('../defs/_index.cjs'), ROOT = path.join(__dirname, '..')
 const { Cv, PAL } = P, lum = c => .299 * (c >> 16) + .587 * (c >> 8 & 255) + .114 * (c & 255)
 const LIVE = new Set(['speed', 'brake', 'steer', 'reverse', 'throttle', 'distance', 'track.left', 'track.right', 'afloat', 'headlamps', 'open.hood', 'open.cab_doors', 'open.tilt', 'open.rollup', 'open.gate', 'open.barn', 'open.slide',
-  'bed.loaded', 'fork.height', 'fork.load', 'fork.refusal', 'trailer.coupled', 'trailer.swing', 'hour', 'paint', 'lift'])
+  'bed.loaded', 'fork.height', 'fork.load', 'fork.refusal', 'trailer.coupled', 'trailer.swing', 'hour', 'minute', 'paint', 'lift'])
 const sheetsOf = m => m.pieces.flatMap(p => [...(p.body || []).map((c, i) => [p, 'body ' + M.STATES[i], c]), ...(p.parts || []).map(q => [p, q.name, q.sheet])])
 const inside = (r, W, H) => r[0] >= 0 && r[1] >= 0 && r[0] + r[2] <= W && r[1] + r[3] <= H
 const over = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3]
@@ -36,15 +36,15 @@ const CHECKS = {
   'different by shape: 15% of the driver\'s half': ms => { const c = ms.map(classes), e = []; ms.near = []; for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) { const v = apart(c[i], c[j]); ms.near.push([v, ms[i].d.name, ms[j].d.name]); if (v < .15) e.push(`${ms[i].d.name} and ${ms[j].d.name}: ${(v * 100).toFixed(1)}%`) } ms.near.sort((a, b) => a[0] - b[0]); return e },
   'lit and unlit lamps differ in grey': ms => ms.flatMap(m => m.pieces.filter(p => p.kind === 'lamps').flatMap(p => p.parts[0].lamps.filter(l => { let a = 0, b = 0, n = 0; for (let y = 0; y < 17; y++) for (let x = 0; x < 21; x++) { const v = p.parts[0].sheet.get(l.frame * 21 + x, y), u = p.body[0].get(l.at[0] + x, l.at[1] + y); if (v < 0 || u < 0) continue; a += lum(v); b += lum(u); n++ } return Math.abs(a - b) / n < 40 }).map(l => p.name + ' ' + l.lamp))),
   'no digit off a scale': ms => { const F = digits(); return ms.flatMap(m => m.pieces.filter(p => !p.loose).flatMap(p => [...(p.body ? [p.body[0]] : []), ...(p.parts || []).map(q => q.sheet)].flatMap(c => { const h = find(c, F); return h ? [`${p.name}: ${h}`] : [] }))) },
-  'every live value is one the game knows': ms => ms.flatMap(m => m.pieces.flatMap(p => (p.parts || []).flatMap(q => (q.lamps || [q]).map(l => l.value)).filter(v => v && v.status !== 'proposal' && !LIVE.has(v.value)).map(v => p.name + ' ' + v.value)))
+  'every live value is one the game knows': ms => ms.flatMap(m => m.pieces.flatMap(p => (p.parts || []).flatMap(q => (q.lamps || [q]).flatMap(l => (l.value && l.value.of ? l.value.of.map(v => ({ value: v, status: l.value.status })) : [l.value]))).filter(v => v && v.status !== 'proposal' && !LIVE.has(v.value)).map(v => p.name + ' ' + v.value)))
 }
 function digits() { const { numeral } = require('../lib/icons.cjs'); return [0, 2, 3, 4, 5, 6, 7, 8, 9].map(d => { const c = new Cv(4, 7); numeral(c, d, 0, 0, 1); return [d, c] }) }
 function find(c, F) { for (let y = 1; y < c.h - 8; y++) for (let x = 1; x < c.w - 5; x++) { const v = c.p[y * c.w + x] >= 0 ? c.p[y * c.w + x] : -9
   for (const [d, f] of F) { const ink = d === 4 || f.p[0] >= 0 ? v : -9; if (ink < 0) continue; let ok = true; for (let b = -1; b <= 7 && ok; b++) for (let a = -1; a <= 4; a++) if ((c.get(x + a, y + b) === ink) !== (f.get(a, b) >= 0)) { ok = false; break } if (ok) return `${d} at ${x},${y}` } } return null }
 function files(dir, base = dir) { return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? files(path.join(dir, e.name), base) : [path.relative(base, path.join(dir, e.name))])).sort() }
-function sameBytes(tamper) {
+async function sameBytes(tamper) {
   const t = fs.mkdtempSync(path.join(os.tmpdir(), 'dash-')), e = []
-  try { const r = spawnSync(process.execPath, [path.join(ROOT, 'bake.cjs')], { env: { ...process.env, DASH_OUT: t }, encoding: 'utf8' }); if (r.status) return ['the bake failed: ' + r.stderr.slice(0, 300)]
+  try { const status = await new Promise(f => spawn(process.execPath, [path.join(ROOT, 'bake.cjs')], { env: { ...process.env, DASH_OUT: t }, stdio: ['ignore', 'ignore', 'inherit'] }).on('exit', f)); if (status) return ['the bake failed']
     if (tamper) { const f = path.join(t, 'sheets', files(path.join(t, 'sheets'))[0]), b = fs.readFileSync(f); b[b.length - 20] ^= 1; fs.writeFileSync(f, b) }
     for (const d of ['sheets', 'pieces', 'dashes', 'page/vehicles', 'review']) { const a = files(path.join(ROOT, d)), b = files(path.join(t, d)); for (const f of new Set([...a, ...b])) { if (d === 'review' && f.startsWith('window_')) continue; if (!a.includes(f) || !b.includes(f) || !fs.readFileSync(path.join(ROOT, d, f)).equals(fs.readFileSync(path.join(t, d, f)))) e.push(d + '/' + f) } }
     for (const f of ['page/data.js', 'behaviour.md']) if (!fs.readFileSync(path.join(ROOT, f)).equals(fs.readFileSync(path.join(t, f)))) e.push(f)
@@ -53,6 +53,7 @@ function sameBytes(tamper) {
 const build = list => list.map(n => M.make({ ...require('../defs/' + n + '.cjs') }))
 function run(ms, quiet) { const bad = {}; for (const [n, f] of Object.entries(CHECKS)) { const e = f(ms); bad[n] = e; if (!quiet) { console.log((e.length ? 'FAIL ' : 'ok   ') + n); e.slice(0, 8).forEach(x => console.log('       ' + x)) } } return bad }
 
+;(async () => {
 if (process.argv.includes('--prove')) {
   const fresh = () => build(names.slice(0, 1).concat(names.includes('banks_pickup') ? ['banks_pickup'] : names[1])), pc = (m, k) => m.pieces.find(p => p.kind === k)
   const BREAK = {
@@ -69,12 +70,13 @@ if (process.argv.includes('--prove')) {
     'no digit off a scale': ms => { require('../lib/icons.cjs').numeral(pc(ms[1], 'body').body[0], 7, 60, 120, P.R.trim[5]) },
     'every live value is one the game knows': ms => { pc(ms[0], 'instrument').parts[0].value = { value: 'fuel', status: 'live' } }
   }
-  let ok = true; for (const n of Object.keys(CHECKS)) { const good = CHECKS[n](fresh()); const ms = fresh(); BREAK[n](ms); const e = CHECKS[n](ms), pass = !good.length && e.length > 0; ok &&= pass; console.log((pass ? 'caught ' : 'MISSED ') + n + (e[0] ? ': ' + e[0] : '') + (good.length ? ' (and fails unbroken)' : '')) }
-  const s = sameBytes(true); console.log((s.length === 1 ? 'caught ' : 'MISSED ') + 'same input, same bytes: ' + s[0]); ok &&= s.length === 1
+  const rebake = sameBytes(true); let ok = true; for (const n of Object.keys(CHECKS)) { const good = CHECKS[n](fresh()); const ms = fresh(); BREAK[n](ms); const e = CHECKS[n](ms), pass = !good.length && e.length > 0; ok &&= pass; console.log((pass ? 'caught ' : 'MISSED ') + n + (e[0] ? ': ' + e[0] : '') + (good.length ? ' (and fails unbroken)' : '')) }
+  const s = await rebake; console.log((s.length === 1 ? 'caught ' : 'MISSED ') + 'same input, same bytes: ' + s[0]); ok &&= s.length === 1
   console.log('RESULT: ' + (ok ? 'PASS' : 'FAIL')); process.exit(ok ? 0 : 1)
 }
-const only = process.argv.slice(2).filter(a => !a.startsWith('-')), ms = build(only.length ? only : names), bad = run(ms); let fail = Object.values(bad).some(e => e.length)
+const only = process.argv.slice(2).filter(a => !a.startsWith('-')), rebake = only.length ? null : sameBytes(), ms = build(only.length ? only : names), bad = run(ms); let fail = Object.values(bad).some(e => e.length)
 for (const m of ms) { const b = sheetsOf(m).reduce((a, [, , c]) => a + c.w * c.h * 4, 0) / 1048576; console.log(`${b > 10 ? 'over ' : '     '}${m.d.name.padEnd(16)} ${b.toFixed(1)} MB`) }
 if (ms.near && ms.near.length) { console.log('nearest pairs:'); ms.near.slice(0, 6).forEach(([v, a, b]) => console.log(`       ${(v * 100).toFixed(1)}%  ${a}, ${b}`)) }
-if (!only.length) { const e = sameBytes(); console.log((e.length ? 'FAIL ' : 'ok   ') + 'same input, same bytes'); e.forEach(x => console.log('       ' + x)); fail ||= !!e.length }
+if (!only.length) { const e = await rebake; console.log((e.length ? 'FAIL ' : 'ok   ') + 'same input, same bytes'); e.forEach(x => console.log('       ' + x)); fail ||= !!e.length }
 console.log('RESULT: ' + (fail ? 'FAIL' : 'PASS')); process.exit(fail ? 1 : 0)
+})()

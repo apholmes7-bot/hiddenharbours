@@ -15,7 +15,7 @@
  "stack": [
   {
    "piece": "dash_piece.utility_quad_frame",
-   "at": [154, 0],
+   "at": [156, 0],
    "layer": "body"
   },
   {
@@ -70,7 +70,7 @@
   },
   {
    "piece": "dash_piece.utility_quad_wet",
-   "at": [154, 0],
+   "at": [156, 0],
    "layer": "wet"
   }
  ],
@@ -134,5 +134,5 @@
   },
   "note": "seen from the driver's side; left is the driver's door"
  },
- "bytes": 10531684
+ "bytes": 10520164
 }

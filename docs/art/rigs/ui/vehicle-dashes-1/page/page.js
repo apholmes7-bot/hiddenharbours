@@ -31,7 +31,7 @@ function part(q, i, x, y, st) { const r = q.rows.length > 1 && st === 'night' ? 
 function value(n) {
   const fork = car.id.includes('forklift') ? 3 : 1.2
   switch (n) { case 'speed': return Math.abs(S.v) / dash.speed_full_scale; case 'track.left': return Math.abs(S.v * (1 - S.steer * .45) - S.steer * .8) / dash.speed_full_scale; case 'track.right': return Math.abs(S.v * (1 + S.steer * .45) + S.steer * .8) / dash.speed_full_scale
-    case 'distance': return ((S.dist / 1000) % 1 + 1) % 1; case 'fork.height': return S.lift / fork; case 'throttle': return Math.abs(want().go); case 'lamp_switch': return S.sw ? 1 : 0; case 'horn': return S.horn > 0 ? 1 : 0; case 'steer': return (1 - S.steer) / 2 }
+    case 'distance': return ((S.dist / 1000) % 1 + 1) % 1; case 'fork.height': return S.lift / fork; case 'throttle': return Math.abs(want().go); case 'lift': return want().up ? 1 : want().down ? 0 : .5; case 'lamp_switch': return S.sw ? 1 : 0; case 'horn': return S.horn > 0 ? 1 : 0; case 'steer': return (1 - S.steer) / 2 }
   return +(S.vals[n] ?? 0)
 }
 const lit = n => ({ brake: want().brake, headlamps: st() === 'night' || S.sw, reverse: S.v < -.05 }[n] ?? !!S.vals[n]), st = () => $('state').value
@@ -64,10 +64,12 @@ function frame(t) {
     if (p.body) g.drawImage(load('../' + p.body), si * w, 0, w, h, ox + e.at[0], oy + e.at[1], w, h)
     for (const q of p.parts) {
       if (p.kind === 'lamps') { for (const l of q.lamps) { if (si < 2 && ($('all').checked || lit(l.value.value))) part(q, l.frame, ox + e.at[0] + l.at[0], oy + e.at[1] + l.at[1], s); if (l.value.status === 'proposal') props.push([e.at[0] + l.at[0], e.at[1] + l.at[1], 21, 17]) } continue }
-      const turn = q.name === 'turn' || q.name === 'thumb', n = q.frames; let i, at = e.at
+      if (p.kind === 'screen') { if (si < 2) part(q, Math.round((1 - S.steer) * 2) + (lit('brake') ? 5 : 0) + (lit('headlamps') ? 10 : 0), ox + e.at[0] + q.at[0], oy + e.at[1] + q.at[1], s); continue }
+      if (q.name === 'hour' || q.name === 'minute') { if (s !== 'broken') part(q, s === 'off' ? 0 : Math.floor(((S.vals.hour ?? .35) * (q.name === 'hour' ? 1 : 12) % 1) * q.frames), ox + e.at[0] + q.at[0], oy + e.at[1] + q.at[1], s); continue }
+      const n = q.frames; let i, at = e.at
       if (p.kind === 'paint') i = Math.max(0, q.paints.findIndex(z => z.schemes.includes(paint))); else if (p.kind === 'wet') i = 0; else i = Math.round((q.name === 'turn' ? (1 - S.steer) / 2 : clamp(value(q.value.value), 0, 1)) * (n - 1))
       if (e.at_steer) at = e.at_steer[Math.round((1 - S.steer) / 2 * (e.at_steer.length - 1))]
-      if (p.kind === 'instrument' && s === 'broken') continue; if (p.kind === 'instrument' && s === 'off') i = 0
+      if (p.kind === 'instrument' && s === 'broken') continue; if (p.kind === 'instrument' && s === 'off') i = q.off_frame
       part(q, i, ox + at[0] + q.at[0], oy + at[1] + q.at[1], s)
       if (q.value && q.value.status === 'proposal' && p.kind !== 'wet') props.push([...at, w, h])
     }
