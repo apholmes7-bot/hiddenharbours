@@ -1,0 +1,251 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_plantDryRack
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.nmc_plant_dry_rack
+  DisplayName: Dry store rack
+  RigKey: plantDryRack
+  SceneId: 
+  BakedOptionsJson: '{"bays":3,"stocked":true}'
+  Layer: raised
+  Walk: solid
+  Mount: ground
+  BoundsMin: {x: -3.04, y: -0.59, z: 0}
+  BoundsMax: {x: 3.04, y: 0.59, z: 2.4}
+  Frames:
+  - Sprite: {fileID: 109126938602599208, guid: 1b456812776d84f4494e54899bfdc31b, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 202, y: 91}
+    NativePivot: {x: 101, y: 74}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 97, y: 71}
+  - Sprite: {fileID: 4110084797290787509, guid: 1b456812776d84f4494e54899bfdc31b, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back
+    NativeSize: {x: 172, y: 172}
+    NativePivot: {x: 86, y: 115}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 82, y: 112}
+  - Sprite: {fileID: 5894788304743846989, guid: 1b456812776d84f4494e54899bfdc31b, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 45, y: 191}
+    NativePivot: {x: 22, y: 125}
+    Crop: {x: 3, y: 4}
+    Pivot: {x: 19, y: 121}
+  - Sprite: {fileID: -8308079090105360154, guid: 1b456812776d84f4494e54899bfdc31b, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face
+    NativeSize: {x: 172, y: 172}
+    NativePivot: {x: 86, y: 115}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 82, y: 112}
+  - Sprite: {fileID: 5739009023541173650, guid: 1b456812776d84f4494e54899bfdc31b, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 202, y: 91}
+    NativePivot: {x: 101, y: 74}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 97, y: 71}
+  - Sprite: {fileID: 8919100293246799103, guid: 1b456812776d84f4494e54899bfdc31b, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face
+    NativeSize: {x: 172, y: 172}
+    NativePivot: {x: 86, y: 115}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 82, y: 112}
+  - Sprite: {fileID: 3996080062018715233, guid: 1b456812776d84f4494e54899bfdc31b, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 45, y: 191}
+    NativePivot: {x: 22, y: 125}
+    Crop: {x: 3, y: 4}
+    Pivot: {x: 19, y: 121}
+  - Sprite: {fileID: -7459599074569830238, guid: 1b456812776d84f4494e54899bfdc31b, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back
+    NativeSize: {x: 172, y: 172}
+    NativePivot: {x: 86, y: 115}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 82, y: 112}
+  CellSize: {x: 194, y: 184}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: -3.05, y: -0.6}
+    - {x: 3.05, y: -0.6}
+    - {x: 3.05, y: 0.6}
+    - {x: -3.05, y: 0.6}
+  Anchors:
+  - Name: pick
+    Position: {x: 0, y: 1, z: 0}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: "{\"schema\":\"hidden-harbours/nmc-set-piece@1\",\"generatedBy\":\"NmcFishPlant
+    1.1.0\",\"key\":\"plantDryRack\",\"id\":\"prop.nmc_plant_dry_rack\",\"name\":\"Dry
+    store rack\",\"defType\":\"SetPieceDef\",\"scene\":null,\"units\":\"metres, the
+    piece\u2019s own frame: +x right, +y the show face, +z up from its ground point
+    (the pivot)\",\"bounds\":{\"x\":[-3.04,3.04],\"y\":[-0.59,0.59],\"z\":[0,2.4]},\"layer\":\"raised\",\"walk\":\"solid\",\"mount\":\"ground\",\"colliders\":[{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-3.05,-0.6],[3.05,-0.6],[3.05,0.6],[-3.05,0.6]]}],\"facings\":[{\"dir\":0,\"showFaces\":\"N\",\"bearingDeg\":0,\"cameraSees\":\"its
+    back\"},{\"dir\":1,\"showFaces\":\"NW\",\"bearingDeg\":315,\"cameraSees\":\"its
+    back\"},{\"dir\":2,\"showFaces\":\"W\",\"bearingDeg\":270,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":3,\"showFaces\":\"SW\",\"bearingDeg\":225,\"cameraSees\":\"the
+    show face\"},{\"dir\":4,\"showFaces\":\"S\",\"bearingDeg\":180,\"cameraSees\":\"the
+    show face\"},{\"dir\":5,\"showFaces\":\"SE\",\"bearingDeg\":135,\"cameraSees\":\"the
+    show face\"},{\"dir\":6,\"showFaces\":\"E\",\"bearingDeg\":90,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":7,\"showFaces\":\"NE\",\"bearingDeg\":45,\"cameraSees\":\"its
+    back\"}],\"cells\":[{\"dir\":0,\"w\":202,\"h\":91,\"pivot\":[101,74]},{\"dir\":1,\"w\":172,\"h\":172,\"pivot\":[86,115]},{\"dir\":2,\"w\":45,\"h\":191,\"pivot\":[22,125]},{\"dir\":3,\"w\":172,\"h\":172,\"pivot\":[86,115]},{\"dir\":4,\"w\":202,\"h\":91,\"pivot\":[101,74]},{\"dir\":5,\"w\":172,\"h\":172,\"pivot\":[86,115]},{\"dir\":6,\"w\":45,\"h\":191,\"pivot\":[22,125]},{\"dir\":7,\"w\":172,\"h\":172,\"pivot\":[86,115]}],\"anchors\":{\"pick\":[0,1,0],\"px\":{\"pick\":[101,94.6]}},\"options\":{\"bays\":3,\"stocked\":true},\"light\":null,\"notes\":\"The
+    DryStoreRacks block (12 x 1.5 m on the dry store\u2019s north wall): two at bays
+    3, dir 4, side by side. The goods are dressing, not stock.\",\"bake\":{\"facings\":[0,1,2,3,4,5,6,7]}}"
+  State: 
+  Variants:
+  - Name: stocked=false
+    BakedOptionsJson: '{"bays":3,"stocked":false}'
+    GameplayJson: "{\"schema\":\"hidden-harbours/nmc-set-piece@1\",\"generatedBy\":\"NmcFishPlant
+      1.1.0\",\"key\":\"plantDryRack\",\"id\":\"prop.nmc_plant_dry_rack\",\"name\":\"Dry
+      store rack\",\"defType\":\"SetPieceDef\",\"scene\":null,\"units\":\"metres,
+      the piece\u2019s own frame: +x right, +y the show face, +z up from its ground
+      point (the pivot)\",\"bounds\":{\"x\":[-3.04,3.04],\"y\":[-0.59,0.59],\"z\":[0,2.4]},\"layer\":\"raised\",\"walk\":\"solid\",\"mount\":\"ground\",\"colliders\":[{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[-3.05,-0.6],[3.05,-0.6],[3.05,0.6],[-3.05,0.6]]}],\"facings\":[{\"dir\":0,\"showFaces\":\"N\",\"bearingDeg\":0,\"cameraSees\":\"its
+      back\"},{\"dir\":1,\"showFaces\":\"NW\",\"bearingDeg\":315,\"cameraSees\":\"its
+      back\"},{\"dir\":2,\"showFaces\":\"W\",\"bearingDeg\":270,\"cameraSees\":\"the
+      show face, edge-on or at a diagonal\"},{\"dir\":3,\"showFaces\":\"SW\",\"bearingDeg\":225,\"cameraSees\":\"the
+      show face\"},{\"dir\":4,\"showFaces\":\"S\",\"bearingDeg\":180,\"cameraSees\":\"the
+      show face\"},{\"dir\":5,\"showFaces\":\"SE\",\"bearingDeg\":135,\"cameraSees\":\"the
+      show face\"},{\"dir\":6,\"showFaces\":\"E\",\"bearingDeg\":90,\"cameraSees\":\"the
+      show face, edge-on or at a diagonal\"},{\"dir\":7,\"showFaces\":\"NE\",\"bearingDeg\":45,\"cameraSees\":\"its
+      back\"}],\"cells\":[{\"dir\":0,\"w\":202,\"h\":91,\"pivot\":[101,74]},{\"dir\":1,\"w\":172,\"h\":172,\"pivot\":[86,115]},{\"dir\":2,\"w\":45,\"h\":191,\"pivot\":[22,125]},{\"dir\":3,\"w\":172,\"h\":172,\"pivot\":[86,115]},{\"dir\":4,\"w\":202,\"h\":91,\"pivot\":[101,74]},{\"dir\":5,\"w\":172,\"h\":172,\"pivot\":[86,115]},{\"dir\":6,\"w\":45,\"h\":191,\"pivot\":[22,125]},{\"dir\":7,\"w\":172,\"h\":172,\"pivot\":[86,115]}],\"anchors\":{\"pick\":[0,1,0],\"px\":{\"pick\":[101,94.6]}},\"options\":{\"bays\":3,\"stocked\":false},\"light\":null,\"notes\":\"The
+      DryStoreRacks block (12 x 1.5 m on the dry store\u2019s north wall): two at
+      bays 3, dir 4, side by side. The goods are dressing, not stock.\",\"bake\":{\"facings\":[0,1,2,3,4,5,6,7]}}"
+    BoundsMin: {x: -3.04, y: -0.59, z: 0}
+    BoundsMax: {x: 3.04, y: 0.59, z: 2.4}
+    Frames:
+    - Sprite: {fileID: -1833603553227211877, guid: 1b456812776d84f4494e54899bfdc31b, type: 3}
+      RigDir: 0
+      ShowFaces: N
+      BearingDeg: 0
+      CameraSees: its back
+      NativeSize: {x: 202, y: 91}
+      NativePivot: {x: 101, y: 74}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 97, y: 71}
+    - Sprite: {fileID: -8764388310673457958, guid: 1b456812776d84f4494e54899bfdc31b, type: 3}
+      RigDir: 7
+      ShowFaces: NE
+      BearingDeg: 45
+      CameraSees: its back
+      NativeSize: {x: 172, y: 172}
+      NativePivot: {x: 86, y: 115}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 82, y: 112}
+    - Sprite: {fileID: 5975495229024825725, guid: 1b456812776d84f4494e54899bfdc31b, type: 3}
+      RigDir: 6
+      ShowFaces: E
+      BearingDeg: 90
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 45, y: 191}
+      NativePivot: {x: 22, y: 125}
+      Crop: {x: 3, y: 4}
+      Pivot: {x: 19, y: 121}
+    - Sprite: {fileID: -982156996735688519, guid: 1b456812776d84f4494e54899bfdc31b, type: 3}
+      RigDir: 5
+      ShowFaces: SE
+      BearingDeg: 135
+      CameraSees: the show face
+      NativeSize: {x: 172, y: 172}
+      NativePivot: {x: 86, y: 115}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 82, y: 112}
+    - Sprite: {fileID: 539674463, guid: 1b456812776d84f4494e54899bfdc31b, type: 3}
+      RigDir: 4
+      ShowFaces: S
+      BearingDeg: 180
+      CameraSees: the show face
+      NativeSize: {x: 202, y: 91}
+      NativePivot: {x: 101, y: 74}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 97, y: 71}
+    - Sprite: {fileID: -886935777, guid: 1b456812776d84f4494e54899bfdc31b, type: 3}
+      RigDir: 3
+      ShowFaces: SW
+      BearingDeg: 225
+      CameraSees: the show face
+      NativeSize: {x: 172, y: 172}
+      NativePivot: {x: 86, y: 115}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 82, y: 112}
+    - Sprite: {fileID: -1779508078, guid: 1b456812776d84f4494e54899bfdc31b, type: 3}
+      RigDir: 2
+      ShowFaces: W
+      BearingDeg: 270
+      CameraSees: the show face, edge-on or at a diagonal
+      NativeSize: {x: 45, y: 191}
+      NativePivot: {x: 22, y: 125}
+      Crop: {x: 3, y: 4}
+      Pivot: {x: 19, y: 121}
+    - Sprite: {fileID: 144757435, guid: 1b456812776d84f4494e54899bfdc31b, type: 3}
+      RigDir: 1
+      ShowFaces: NW
+      BearingDeg: 315
+      CameraSees: its back
+      NativeSize: {x: 172, y: 172}
+      NativePivot: {x: 86, y: 115}
+      Crop: {x: 4, y: 3}
+      Pivot: {x: 82, y: 112}
+    Anchors:
+    - Name: pick
+      Position: {x: 0, y: 1, z: 0}
+    Colliders:
+    - Type: polygon
+      Blocks: walk
+      Points:
+      - {x: -3.05, y: -0.6}
+      - {x: 3.05, y: -0.6}
+      - {x: 3.05, y: 0.6}
+      - {x: -3.05, y: 0.6}
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

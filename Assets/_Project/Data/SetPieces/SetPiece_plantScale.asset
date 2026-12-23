@@ -1,0 +1,149 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01b51978faec4dbb8e54e23107a97ef5, type: 3}
+  m_Name: SetPiece_plantScale
+  m_EditorClassIdentifier: HiddenHarbours.Art::HiddenHarbours.Art.SetPieceDef
+  Id: prop.nmc_plant_scale
+  DisplayName: Platform scale
+  RigKey: plantScale
+  SceneId: 
+  BakedOptionsJson: '{}'
+  Layer: floor
+  Walk: on
+  Mount: ground
+  BoundsMin: {x: -1, y: -1.05, z: 0}
+  BoundsMax: {x: 1.62, y: 1.4, z: 1.52}
+  Frames:
+  - Sprite: {fileID: 6720295789034575685, guid: 254f4ffa9d2be5c46bb1cf83898b48f7, type: 3}
+    RigDir: 0
+    ShowFaces: N
+    BearingDeg: 0
+    CameraSees: its back
+    NativeSize: {x: 91, y: 58}
+    NativePivot: {x: 35, y: 32}
+    Crop: {x: 3, y: 3}
+    Pivot: {x: 32, y: 29}
+  - Sprite: {fileID: 2759489485308406635, guid: 254f4ffa9d2be5c46bb1cf83898b48f7, type: 3}
+    RigDir: 7
+    ShowFaces: NE
+    BearingDeg: 45
+    CameraSees: its back
+    NativeSize: {x: 107, y: 76}
+    NativePivot: {x: 49, y: 39}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 45, y: 35}
+  - Sprite: {fileID: 9013049575508193417, guid: 254f4ffa9d2be5c46bb1cf83898b48f7, type: 3}
+    RigDir: 6
+    ShowFaces: E
+    BearingDeg: 90
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 86, y: 56}
+    NativePivot: {x: 37, y: 27}
+    Crop: {x: 3, y: 4}
+    Pivot: {x: 34, y: 23}
+  - Sprite: {fileID: -2953094096669225468, guid: 254f4ffa9d2be5c46bb1cf83898b48f7, type: 3}
+    RigDir: 5
+    ShowFaces: SE
+    BearingDeg: 135
+    CameraSees: the show face
+    NativeSize: {x: 122, y: 81}
+    NativePivot: {x: 63, y: 42}
+    Crop: {x: 3, y: 4}
+    Pivot: {x: 60, y: 38}
+  - Sprite: {fileID: 330326588469081059, guid: 254f4ffa9d2be5c46bb1cf83898b48f7, type: 3}
+    RigDir: 4
+    ShowFaces: S
+    BearingDeg: 180
+    CameraSees: the show face
+    NativeSize: {x: 91, y: 94}
+    NativePivot: {x: 55, y: 62}
+    Crop: {x: 3, y: 4}
+    Pivot: {x: 52, y: 58}
+  - Sprite: {fileID: 5345187025226845451, guid: 254f4ffa9d2be5c46bb1cf83898b48f7, type: 3}
+    RigDir: 3
+    ShowFaces: SW
+    BearingDeg: 225
+    CameraSees: the show face
+    NativeSize: {x: 107, y: 115}
+    NativePivot: {x: 58, y: 76}
+    Crop: {x: 4, y: 4}
+    Pivot: {x: 54, y: 72}
+  - Sprite: {fileID: -969394956466943725, guid: 254f4ffa9d2be5c46bb1cf83898b48f7, type: 3}
+    RigDir: 2
+    ShowFaces: W
+    BearingDeg: 270
+    CameraSees: the show face, edge-on or at a diagonal
+    NativeSize: {x: 86, y: 95}
+    NativePivot: {x: 48, y: 71}
+    Crop: {x: 3, y: 4}
+    Pivot: {x: 45, y: 67}
+  - Sprite: {fileID: 2627710948074065560, guid: 254f4ffa9d2be5c46bb1cf83898b48f7, type: 3}
+    RigDir: 1
+    ShowFaces: NW
+    BearingDeg: 315
+    CameraSees: its back
+    NativeSize: {x: 122, y: 81}
+    NativePivot: {x: 58, y: 48}
+    Crop: {x: 4, y: 3}
+    Pivot: {x: 54, y: 45}
+  CellSize: {x: 114, y: 107}
+  PixelsPerMetre: 32
+  ElevationDeg: 40
+  BakedLit: 0
+  Colliders:
+  - Type: polygon
+    Blocks: walk
+    Points:
+    - {x: 0.95, y: -1.15}
+    - {x: 1.35, y: -1.15}
+    - {x: 1.35, y: -0.75}
+    - {x: 0.95, y: -0.75}
+  Anchors:
+  - Name: onScale
+    Position: {x: 0, y: 0, z: 0.1}
+  - Name: reader
+    Position: {x: 0.8, y: -0.2, z: 0}
+  Path: []
+  TideMarks: []
+  Words: []
+  HasLight: 0
+  Light:
+    Emitters: []
+    When: 
+  IsAnimated: 0
+  Animated:
+    Part: 
+    Input: 
+    Steps: 0
+    BakedAtDeg: 0
+    RigDir: 0
+    Headings: []
+  GameplayJson: "{\"schema\":\"hidden-harbours/nmc-set-piece@1\",\"generatedBy\":\"NmcFishPlant
+    1.1.0\",\"key\":\"plantScale\",\"id\":\"prop.nmc_plant_scale\",\"name\":\"Platform
+    scale\",\"defType\":\"SetPieceDef\",\"scene\":null,\"units\":\"metres, the piece\u2019s
+    own frame: +x right, +y the show face, +z up from its ground point (the pivot)\",\"bounds\":{\"x\":[-1,1.62],\"y\":[-1.05,1.4],\"z\":[0,1.52]},\"layer\":\"floor\",\"walk\":\"on\",\"mount\":\"ground\",\"colliders\":[{\"type\":\"polygon\",\"blocks\":\"walk\",\"pts\":[[0.95,-1.15],[1.35,-1.15],[1.35,-0.75],[0.95,-0.75]]}],\"facings\":[{\"dir\":0,\"showFaces\":\"N\",\"bearingDeg\":0,\"cameraSees\":\"its
+    back\"},{\"dir\":1,\"showFaces\":\"NW\",\"bearingDeg\":315,\"cameraSees\":\"its
+    back\"},{\"dir\":2,\"showFaces\":\"W\",\"bearingDeg\":270,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":3,\"showFaces\":\"SW\",\"bearingDeg\":225,\"cameraSees\":\"the
+    show face\"},{\"dir\":4,\"showFaces\":\"S\",\"bearingDeg\":180,\"cameraSees\":\"the
+    show face\"},{\"dir\":5,\"showFaces\":\"SE\",\"bearingDeg\":135,\"cameraSees\":\"the
+    show face\"},{\"dir\":6,\"showFaces\":\"E\",\"bearingDeg\":90,\"cameraSees\":\"the
+    show face, edge-on or at a diagonal\"},{\"dir\":7,\"showFaces\":\"NE\",\"bearingDeg\":45,\"cameraSees\":\"its
+    back\"}],\"cells\":[{\"dir\":0,\"w\":91,\"h\":58,\"pivot\":[35,32]},{\"dir\":1,\"w\":122,\"h\":81,\"pivot\":[58,48]},{\"dir\":2,\"w\":86,\"h\":95,\"pivot\":[48,71]},{\"dir\":3,\"w\":107,\"h\":115,\"pivot\":[58,76]},{\"dir\":4,\"w\":91,\"h\":94,\"pivot\":[55,62]},{\"dir\":5,\"w\":122,\"h\":81,\"pivot\":[63,42]},{\"dir\":6,\"w\":86,\"h\":56,\"pivot\":[37,27]},{\"dir\":7,\"w\":107,\"h\":76,\"pivot\":[49,39]}],\"anchors\":{\"onScale\":[0,0,0.1],\"reader\":[0.8,-0.2,0],\"px\":{\"onScale\":[55,59.5],\"reader\":[29.4,57.9]}},\"options\":{},\"light\":null,\"notes\":\"Walk-on:
+    only the indicator post blocks. The delivery side is +y (the ramp); the indicator
+    stands at the back corner, local (+1.15, -0.95).\",\"bake\":{\"facings\":[0,1,2,3,4,5,6,7]}}"
+  State: 
+  Variants: []
+  HasVendor: 0
+  Vendor:
+    Seller: 
+    At: {x: 0, y: 0, z: 0}

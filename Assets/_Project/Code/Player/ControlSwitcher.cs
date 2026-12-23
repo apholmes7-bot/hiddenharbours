@@ -652,7 +652,9 @@ namespace HiddenHarbours.Player
         /// agree on <see cref="StepAshoreOnThisPress"/>.</para>
         /// </summary>
         public bool TakesTheHelmOnThisPress()
-            => WithinHelmReach() && !ACabinDoorStandsNearerThanTheHelm() && !LooksAtALadderAshore();
+            // A missing station normally falls back to the tiller. A passive deck has neither.
+            => !(_boatController != null && _boatController.Hull != null && _boatController.Hull.Propulsion.IsTowed())
+               && WithinHelmReach() && !ACabinDoorStandsNearerThanTheHelm() && !LooksAtALadderAshore();
 
         /// <summary>
         /// ⭐ <b>Is she on deck LOOKING at a wharf ladder she could climb?</b> Then the press is the climb,
