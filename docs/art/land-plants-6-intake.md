@@ -8,7 +8,7 @@ below has been run in the game, and the code notes come from reading main at `5b
 - 36 land species redrawn under the same keys, stages, seasons and variants. **They can go in one at a time.**
 - 28 **group pieces** (thickets, mats, drifts, meadow with its rims, wet stands). The game cannot place these yet.
 - 3 new species: `Bracken`, `Bunchberry`, `BogCranberry`. They have no code yet.
-- 53.1 MB for everything, against 73.4 MB for the 36 alone today.
+- 52.9 MB for everything, against 73.4 MB for the 36 alone today.
 
 ## What it replaces
 
@@ -102,10 +102,11 @@ distance, take the one whose twin is nearest; if none is free, move the piece a 
 - **Heights drift over the field**, in patches 3 to 6 m wide, and do not change from piece to piece. Low patches lie in the
   middle of a field too. A field of one height reads as carpet.
 - **Tone:** `PlantClumpLaw.ToneFor` already gives neighbours one tint and changes it over about 11 m. Let the pieces wear it like
-  any other plant. In winter the driest step turns straw yellow; half its strength would do.
+  any other plant. In winter the driest step warms the grey straw to tan; half its strength would do.
 - **The rim:** where a field meets bare ground, set one row of `MeadowGrass.edgeback`, `.edgefront`, `.edgeleft` or `.edgeright` with
   the thin side outward, let the line wander by a metre, and leave a gap here and there. Go down from tall to short before it.
-- **Winter** needs nothing: the pieces themselves are thinner then. The short field above is 56 % open snow.
+- **Winter** needs nothing: the pieces themselves are thinner then. The short field above is 70 % open snow. Looks 2 and 4 of every
+  meadow piece are nearly buried on purpose: they make the clear patches. Do not take them for an error, and keep all four in the mix.
 
 The ground under the meadow should be the painted grass. The part that is not covered shows it.
 
@@ -175,16 +176,16 @@ a single and the highest tip of a piece in summer.
 | `Goldenrod.drift` | 4 | 1.9 / 2.3 / 2.8 / 3.0 | 1.4 | 496 x 130 | 37 |
 | `OxeyeDaisy.drift` | 4 | 1.6 / 2.0 / 2.4 / 2.8 | 1.1 | 224 x 211 | 41 |
 | `Buttercup.drift` | 4 | 1.7 / 1.9 / 2.3 / 2.6 | 0.8 | 304 x 128 | 42 |
-| `QueenAnne.drift` | 4 | 1.9 / 2.3 / 2.7 / 2.9 | 1.4 | 336 x 170 | 39 |
+| `QueenAnne.drift` | 4 | 1.9 / 2.3 / 2.7 / 2.9 | 1.4 | 320 x 170 | 39 |
 | `MeadowGrass.short` | 4 | 1.5 / 1.9 / 2.1 / 2.4 | 0.3 | 368 x 86 | 71 |
 | `MeadowGrass.shortflowers` | 4 | 1.5 / 1.9 / 2.0 / 2.3 | 0.5 | 368 x 89 | 71 |
-| `MeadowGrass.middle` | 4 | 1.5 / 1.9 / 2.0 / 2.3 | 0.7 | 144 x 206 | 88 |
-| `MeadowGrass.middleflowers` | 4 | 1.4 / 1.9 / 2.0 / 2.4 | 0.7 | 224 x 140 | 88 |
-| `Timothy.tall` | 4 | 1.4 / 1.7 / 2.2 / 2.3 | 0.9 | 272 x 118 | 88 |
-| `MeadowGrass.edgeback` | 4 | 1.4 / 1.7 / 1.8 / 2.3 | 0.3 | 176 x 149 | one row, 55 on 100 m of rim |
-| `MeadowGrass.edgefront` | 4 | 1.4 / 1.8 / 2.0 / 2.5 | 0.3 | 368 x 83 | one row, 55 on 100 m of rim |
-| `MeadowGrass.edgeleft` | 4 | 1.0 / 1.5 / 1.8 / 2.0 | 0.3 | 128 x 192 | one row, 55 on 100 m of rim |
-| `MeadowGrass.edgeright` | 4 | 1.4 / 1.4 / 1.7 / 2.2 | 0.3 | 240 x 112 | one row, 55 on 100 m of rim |
+| `MeadowGrass.middle` | 4 | 1.5 / 1.9 / 2.0 / 2.3 | 0.7 | 352 x 78 | 88 |
+| `MeadowGrass.middleflowers` | 4 | 1.4 / 1.9 / 2.0 / 2.4 | 0.7 | 272 x 104 | 88 |
+| `Timothy.tall` | 4 | 1.4 / 1.7 / 2.2 / 2.3 | 0.9 | 336 x 87 | 88 |
+| `MeadowGrass.edgeback` | 4 | 1.4 / 1.7 / 1.8 / 2.3 | 0.3 | 336 x 75 | one row, 55 on 100 m of rim |
+| `MeadowGrass.edgefront` | 4 | 1.4 / 1.8 / 2.0 / 2.5 | 0.3 | 352 x 83 | one row, 55 on 100 m of rim |
+| `MeadowGrass.edgeleft` | 4 | 1.0 / 1.5 / 1.8 / 2.0 | 0.3 | 288 x 81 | one row, 55 on 100 m of rim |
+| `MeadowGrass.edgeright` | 4 | 1.4 / 1.4 / 1.7 / 2.2 | 0.3 | 304 x 83 | one row, 55 on 100 m of rim |
 | `Bracken.bed` | 4 | 2.0 / 2.4 / 2.7 / 3.0 | 1.0 | 352 x 149 | 31 |
 | `Bunchberry.carpet` | 4 | 1.4 / 1.8 / 2.1 / 2.3 | 0.3 | 272 x 102 | 40 |
 | `BogCranberry.mat` | 4 | 1.6 / 1.6 / 2.0 / 2.5 | 0.3 | 368 x 83 | 38 |
@@ -194,7 +195,7 @@ a single and the highest tip of a piece in summer.
 ## Memory
 
 11 bytes a pixel (`unlit` 4, `normal` 4, `light` 2, `detail` 1), MB = 1 000 000 bytes, mipmaps not counted. The 36 species take
-33.6 MB (73.4 today), the three new ones 1.8, the 28 pieces 17.8. **Together 53.1 MB.** No look had to be dropped. Pieces add 28
+33.6 MB (73.4 today), the three new ones 1.8, the 28 pieces 17.6. **Together 52.9 MB.** No look had to be dropped. Pieces add 28
 page sets; if that costs too many material changes, a piece can share its main species' page, at the price that the two are
 then swapped together.
 
@@ -252,16 +253,16 @@ then swapped together.
 | Goldenrod.drift | 496 x 130 | 0.71 | new piece |
 | OxeyeDaisy.drift | 224 x 211 | 0.52 | new piece |
 | Buttercup.drift | 304 x 128 | 0.43 | new piece |
-| QueenAnne.drift | 336 x 170 | 0.63 | new piece |
+| QueenAnne.drift | 320 x 170 | 0.60 | new piece |
 | MeadowGrass.short | 368 x 86 | 0.35 | new piece |
 | MeadowGrass.shortflowers | 368 x 89 | 0.36 | new piece |
-| MeadowGrass.middle | 144 x 206 | 0.33 | new piece |
-| MeadowGrass.middleflowers | 224 x 140 | 0.34 | new piece |
-| Timothy.tall | 272 x 118 | 0.35 | new piece |
-| MeadowGrass.edgeback | 176 x 149 | 0.29 | new piece |
-| MeadowGrass.edgefront | 368 x 83 | 0.34 | new piece |
-| MeadowGrass.edgeleft | 128 x 192 | 0.27 | new piece |
-| MeadowGrass.edgeright | 240 x 112 | 0.30 | new piece |
+| MeadowGrass.middle | 352 x 78 | 0.30 | new piece |
+| MeadowGrass.middleflowers | 272 x 104 | 0.31 | new piece |
+| Timothy.tall | 336 x 87 | 0.32 | new piece |
+| MeadowGrass.edgeback | 336 x 75 | 0.28 | new piece |
+| MeadowGrass.edgefront | 352 x 83 | 0.32 | new piece |
+| MeadowGrass.edgeleft | 288 x 81 | 0.26 | new piece |
+| MeadowGrass.edgeright | 304 x 83 | 0.28 | new piece |
 | Bracken.bed | 352 x 149 | 0.58 | new piece |
 | Bunchberry.carpet | 272 x 102 | 0.31 | new piece |
 | BogCranberry.mat | 368 x 83 | 0.34 | new piece |
@@ -277,7 +278,8 @@ then swapped together.
 ## To look at first in the game
 
 1. One species, `WildRose`: does the crop and pivot stand right, does the wind bend it from the foot, does snow lie on top?
-2. The brightness of the meadow beside pass 6 trees and the painted ground. From here it looks a little too bright.
+2. The brightness of the meadow in the game's light. It was toned to the grass of ground pass 10 at summer noon (short 123 on ground
+   of 95). On today's ground it stands out a little more.
 3. The bend of wide pieces. The wind shears a quad by height, so a 3 m thicket moves as one body. If it looks like a board, give
    pieces less wind than singles.
 4. Frame time in a meadow filled as above. This was not measured.

@@ -65,9 +65,10 @@ taller (0.95, 0.58 and 0.42 m deep): a villager is seen from the belt up in all 
 
 - **Spring:** pale new leaves, thinner crowns. Blossom on serviceberry, rhodora, blueberry, leatherleaf and elderberry.
 - **Summer:** full leaf; lupin, fireweed, daisy, buttercup, rose. Unripe and first fruit.
-- **Autumn:** blueberry and huckleberry red, sumac scarlet, dogwood wine, rose orange, hazelnut and willow yellow, grass gold,
+- **Autumn:** blueberry and huckleberry red, sumac scarlet, dogwood wine, rose orange, hazelnut and willow yellow, grass tawny over a green foot,
   bracken brown, fireweed white with seed.
-- **Winter:** bare stems that rise from the foot, dry stalks and seed heads, the meadow beaten down, with about a quarter of it standing and the snow between. A good third of the drift stalks are gone. The
+- **Winter:** bare stems that rise from the foot, dry stalks and seed heads, the meadow beaten down and grey tan, never gold. Two looks of the four are nearly buried, so a field has clear snow a metre or two wide.
+  Autumn keeps the foot of the stand green, so the two seasons cannot be mistaken for each other. A good third of the drift stalks are gone. The
   two bright marks are dogwood's red stems and winterberry's fruit. Six herbs have no winter seedling, as today.
 
 ## The three new plants
@@ -105,10 +106,11 @@ Node 18 or newer, no packages.
 | two looks of a piece, shared outline | 0.6 | 0.59 at worst, see below |
 | straight edge, blades let off | 6 px | 6 px or less |
 | short meadow on 20 x 20 m, no look twice within 3 m | 90 % | 90.5 % |
-| the same field in winter, open snow | half | 56 % |
+| the same field in winter, open snow | two thirds | 70 % |
+| of that field, in clear patches a metre wide or more | 15 % | 20 % |
 | a villager in short, middle and tall meadow, hidden above the belt | 10 % | 9, 3 and 6 % in the worst of 60 places |
 | outline, dither, pixel size | none, none, one | as asked |
-| memory | 80 MB | 53.1 MB |
+| memory | 80 MB | 52.9 MB |
 | every key, stage, season, variant and depth of today | all | all; five depths, one picture |
 | two bakes | equal | byte for byte |
 
@@ -124,17 +126,22 @@ Three of these need a word, because the number alone says too much.
 - **Cover** uses `short` and `shortflowers` together, eight looks. Four looks alone cannot cover a field and also stay 3 m
   apart. The spacing (1.81 m across, 0.78 m deep, every second row shifted) is in the check and in the intake document.
 
-The limits for the villager (10 %) and for open snow (half) are mine, not from the brief.
+The limits for the villager (10 %) and for the snow (two thirds, 15 %) are mine, not from the brief.
+
+`proofs/3-lane-new-ground.png` is the same lane in summer, autumn and winter on the grass of ground pass 10. That kit is read, not
+copied. Until it lies beside this one, name its file: `GROUND10=/path/to/groundRig10.js node checks/render.js ground10`.
 
 The lane pictures use the tone steps the game ships for its patches (`PlantClump_StPeters.asset`), spread by noise. The light and
 dark drifts in them are the game's tints, not extra pages.
 
 ## What still reads wrong
 
-- The meadow is still brighter than the pass 6 trees. The alder now stands clear of it; the birch crown looks darker than both.
+- The meadow is still a step lighter than the ground and the trees, as sunlit grass is: on average 123 short, 112 middle and 106 tall,
+  on ground of 95 beside a birch crown of 74 (summer noon, 0 to 255). It no longer is the lightest thing in the picture.
 - Bracken reads as fern, but its fronds stand in arches that are a little too regular.
-- Goldenrod's winter heads are flat tan pads.
+- Goldenrod's winter heads are flat pads.
 - Huckleberry and blueberry are both red in autumn and differ only in height.
-- In winter the game's driest tone step turns the straw quite yellow, and the lying blades are small marks that look busy at 1x.
+- In winter the game's driest tone step still warms the straw to tan, and the lying blades are small marks.
+- In autumn the driest patches of tall grass are still the warmest part of the field, with green under them.
 - The rim of a field fades well toward the far side. On the left and right it is still a little scalloped.
 - Narrow dogwood thickets read as two shrubs touching.
