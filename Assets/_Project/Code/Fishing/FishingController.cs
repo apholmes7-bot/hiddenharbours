@@ -100,6 +100,11 @@ namespace HiddenHarbours.Fishing
 
         private RodFishingProfile _rod = RodFishingProfile.Default;
         private RodFishingProfile? _configuredRod;
+        private IActorServices _actorServices = new SinglePlayerActorServices();
+
+        /// <summary>Bind the session's participant lookup. Unconfigured rigs retain the solo adapter.</summary>
+        public void ConfigureActorServices(IActorServices actors)
+            => _actorServices = actors ?? throw new System.ArgumentNullException(nameof(actors));
 
         /// <summary>Session-only rig override; live play reads the held rod at each new cast.</summary>
         public void ConfigureRod(RodFishingProfile? profile)
@@ -137,7 +142,7 @@ namespace HiddenHarbours.Fishing
         {
             if (_configuredRod.HasValue) { _rod = _configuredRod.Value; return; }
             // A rod made from parts is fished with this angler's own line and reel on it (rods from parts).
-            if (RodFit.TryReadHeld(GameServices.Hands, GameServices.RodFittings.For(_anglerKey), out _rod)) return;
+            if (ActorHeldRod.TryRead(_actorServices, _anglerKey, GameServices.RodFittings, out _rod)) return;
             _rod = RodFishingProfile.Default;
             // Unwired rigs retain their authored configuration; held rods own these limits.
             if (_config == null) return;
