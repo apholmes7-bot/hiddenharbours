@@ -109,6 +109,8 @@ namespace HiddenHarbours.Tools.RigBaking
             using var data = new MemoryStream();
             using (var output = new BinaryWriter(new DeflateStream(data, System.IO.Compression.CompressionLevel.Optimal, true)))
             {
+                bool skirtWeights = target.boneWeights.Any(w => w.weight2 != 0f);
+                if (skirtWeights) output.Write((ushort)0);
                 output.Write(checked((ushort)target.vertexCount));
                 void Vector(BinaryWriter w, Vector3 v) { w.Write(v.x); w.Write(v.y); w.Write(v.z); }
                 WriteStream(output, source.vertices, target.vertices, Vector);
@@ -117,6 +119,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 {
                     w.Write(checked((byte)b.boneIndex0)); w.Write(b.weight0);
                     w.Write(checked((byte)b.boneIndex1)); w.Write(b.weight1);
+                    if (skirtWeights) { w.Write(checked((byte)b.boneIndex2)); w.Write(b.weight2); }
                 });
                 for (int channel = 0; channel < 3; ++channel)
                     WriteStream(output, CharacterAttireDef.Channel(source, channel),

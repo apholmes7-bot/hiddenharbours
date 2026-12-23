@@ -68,9 +68,12 @@ namespace HiddenHarbours.Tools.RigBaking
                 $"docs/art/rigs/character/rig13/Art/characterIsoRig13.{part}.js",
                 "CharacterIso13." + check, added, taken);
 
+        public static readonly CharacterClipAddOn Keyed13 =
+            Module13("keyed", "KEYED.clips.length===20", "CharacterIso13.KEYED.clips", "CharacterIso13.KEYED.clips");
+
         public static readonly CharacterClipAddOn[] Rig13 =
         {
-            Module13("keyed", "KEYED.clips.length===20", "CharacterIso13.KEYED.clips", "CharacterIso13.KEYED.clips"),
+            Keyed13,
             Module13("stow", "STOW.VERSION==='1.3.0'",
                 "CharacterIso13.STOW.showClips.concat(CharacterIso13.STOW.clips,CharacterIso13.STOW.carryClips)",
                 "CharacterIso13.STOW.carryClips"),

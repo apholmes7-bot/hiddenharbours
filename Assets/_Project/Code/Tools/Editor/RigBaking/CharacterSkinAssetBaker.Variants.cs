@@ -32,6 +32,9 @@ namespace HiddenHarbours.Tools.RigBaking
             (CharacterRigKit.Rig12, "fisher"),
             (CharacterRigKit.Rig12, "nan"),
             (CharacterRigKit.Rig12, "boy"),
+            (CharacterRigKit.Rig13, "fisher"),
+            (CharacterRigKit.Rig13, "nan"),
+            (CharacterRigKit.Rig13, "boy"),
         };
 
         /// <summary>The variant's file stem and id tail: <c>fisher_rig11</c>.</summary>
@@ -129,6 +132,8 @@ namespace HiddenHarbours.Tools.RigBaking
 
         /// <summary>Headless entry (<c>-executeMethod</c>): only rig 12's proposal skins of
         /// <see cref="NextVariants"/>, so the rig 11 assets are not rewritten by the same run.</summary>
+        public static void BakeRig13VariantsCli() => BakeNextVariantsOf(CharacterRigKit.Rig13);
+
         public static void BakeRig12VariantsCli() => BakeNextVariantsOf(CharacterRigKit.Rig12);
 
         /// <summary>Headless entry (<c>-executeMethod</c>): the villagers moved to rig 12

@@ -148,9 +148,11 @@ namespace HiddenHarbours.Tools.RigBaking
 
             string[] clipNames = CharacterSkinExtractor.ClipNames9(host);
             var packed = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var addOn in kit.ClipAddOns)
-                if (addOn == CharacterClipAddOn.Keyed10 || addOn == CharacterClipAddOn.Keyed12)
-                    packed.UnionWith(host.EvaluateString(addOn.TakenClipsJs + ".join(',')").Split(','));
+            if (CharacterSkinExtractor.HoldsClipAddOns(host))
+                foreach (var addOn in kit.ClipAddOns)
+                    if (addOn == CharacterClipAddOn.Keyed10 || addOn == CharacterClipAddOn.Keyed12 ||
+                        addOn == CharacterClipAddOn.Keyed13)
+                        packed.UnionWith(host.EvaluateString(addOn.TakenClipsJs + ".join(',')").Split(','));
             var clips = new List<CharacterSkinDef.SkinClip>(clipNames.Length);
             var keys = new Dictionary<string, string>(StringComparer.Ordinal);
             int totalFrames = 0, faceClips = 0, toolClips = 0;

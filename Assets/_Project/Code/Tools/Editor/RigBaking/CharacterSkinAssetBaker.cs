@@ -786,6 +786,7 @@ namespace HiddenHarbours.Tools.RigBaking
 
                     if (j == 0) { bw.boneIndex0 = b; bw.weight0 = w; }
                     else if (j == 1) { bw.boneIndex1 = b; bw.weight1 = w; }
+                    else if (j == 2) { bw.boneIndex2 = b; bw.weight2 = w; }
                     else throw new InvalidOperationException(
                         $"Corner {v} carries influence {j}; this path stores " +
                         $"{CharacterSkinDef.MaxBoneInfluences}. Refusing to drop it.");
