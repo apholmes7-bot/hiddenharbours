@@ -35,6 +35,27 @@ The frame is 960 x 560 m with its own centre at (0, 0). 55 % of it is water.
   her stern to the shore: she does not turn. There are two sisters, one leaving each shore every morning; one of them sleeps here every night. She has at least 10.2 m under the lowest datum the whole way, and 10 m clear on each side until her pocket.
 - **Tide** as everywhere: 2.2 m up and down. The quay and landing stand at +3.4. The bridge is never steeper than 1 in 8.
 
+### The way in from the strait, in numbers
+
+**A proposal, not yet approved. Worked out, never sailed.** This is the only place these numbers stand.
+
+| What | Number |
+|---|---|
+| Middle of this region in the world | (4840, -932) |
+| Where the ship lane meets the west edge | world (4360, -1022), here (-480, -90), heading due east after a straight of 180 m |
+| Tanker, west edge to cargo quay | about 6 minutes of play |
+| Morning ferry, the ship that slept here | leaves 07:00, crosses the west edge 08:14 |
+| Afternoon ferry, her sister from home | crosses the west edge 16:00, berthed 17:14 |
+| Bad weather that closes the open south edge | signs from 130 m (here y -150), pushes from 100 m (here y -180) |
+| The light is first seen | about 3 minutes out; a sweep of light and seabirds come before the land |
+
+What was drawn before these numbers and does not fit them:
+
+- **The ledges** at (-330, -190) lie inside the pushing water, and their buoy at (-326, -158) lies 8 m inside the signs.
+- **The turning circle** at (40, -135), 110 m in radius, reaches y -245. Its south part lies in the weather.
+
+The lane, the leading lights, the ferry's way and every berth fit.
+
 ## The places
 
 | Place | Where | What it is for |
