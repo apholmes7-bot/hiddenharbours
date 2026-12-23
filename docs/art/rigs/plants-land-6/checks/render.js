@@ -2,7 +2,7 @@
 /* The proofs, drawn from source.   node checks/render.js <part> [<part> ...]      parts: audit gate lane year groups new
    Every sheet is at 1x; "-4x" is the same sheet with every pixel four times as big. */
 const path = require('path'), S = require('./scene.js'), { L, R, P, T, C, SKY, plant, tree, man, scene, laneScene, groundPx } = S, OUT = path.join(__dirname, '..', 'proofs');
-const SEASONS = R.SEASONS, WOODY = R.SPECIES.filter(s => s.habit === 'woody' && !s.added).map(s => s.key), REST = R.SPECIES.filter(s => s.habit !== 'woody').map(s => s.key), OLD36 = WOODY.concat(REST);
+const SEASONS = R.SEASONS, WOODY = R.SPECIES.filter(s => s.habit === 'woody' && !s.added).map(s => s.key), REST = R.SPECIES.filter(s => s.habit !== 'woody' && !s.added).map(s => s.key), OLD36 = WOODY.concat(REST);
 const save = (n, im, big) => { L.save(path.join(OUT, n + '.png'), im); if (big) L.save(path.join(OUT, n + '-4x.png'), L.up(im, 4)); console.log(n, im.w + 'x' + im.h); };
 /* a shelf of things standing on the game's ground, wrapped to a width; each thing: {w, up, item(x, y)} */
 function shelf(things, o) {
@@ -24,6 +24,7 @@ const PARTS = {
   laneyear() { for (const s of ['spring', 'autumn', 'winter']) save('3-lane-new-' + s + '-noon', laneScene('new', s, 'noon')); for (const k of ['sunset', 'night']) save('3-lane-new-summer-' + k, laneScene('new', 'summer', k)); },
   year() { for (const s of SEASONS) { save('4-shrubs-' + s, shelf([MAN(), ...WOODY.flatMap(k => [P1(R, k, s, 0), P1(R, k, s, 2)])], { season: s, max: 620 }), s === 'summer'); save('5-flowers-grasses-' + s, shelf([MAN(), ...REST.flatMap(k => [P1(R, k, s, 0), P1(R, k, s, 1), P1(R, k, s, 2)])], { season: s, max: 480 }), s === 'summer'); } },
   groups() { for (const s of SEASONS) save('6-groups-' + s, shelf([MAN(), ...R.GROUPS.flatMap(g => [P1(R, g.key, s, 0), P1(R, g.key, s, 1)])], { season: s, max: 760 }), false); },
+  new() { const N = ['Bracken', 'Bunchberry', 'BogCranberry'], G = ['Bracken.bed', 'Bunchberry.carpet', 'BogCranberry.mat']; save('8-new-year', L.stack(SEASONS.map(s => shelf([MAN(), ...N.flatMap((k, i) => [P1(R, k, s, 0, 'young'), P1(R, k, s, 0), P1(R, k, s, 1), P1(R, G[i], s, 0), P1(R, G[i], s, 1)])], { season: s, max: 480 }))), true); },
   young() { save('7-young-summer', shelf(OLD36.flatMap(k => [P1(R, k, 'summer', 0, 'seedling'), P1(R, k, 'summer', 0, 'young')]), { max: 560 })); },
 };
 if (require.main === module) for (const p of process.argv.slice(2)) PARTS[p]();
