@@ -915,5 +915,117 @@
    242
   ],
   "source": "Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_poolArea_d4_4f53cda1.png"
+ },
+ "NmcCamp_campChairs_d4_4fb86f19": {
+  "w": 52,
+  "h": 60,
+  "pivotPx": [
+   -5,
+   58
+  ],
+  "source": "Campground/NmcCamp_campChairs_d4_4fb86f19.png",
+  "row": "prop.nmc_camp_chairs_a8",
+  "at": [
+   -1.77,
+   -62.99
+  ]
+ },
+ "NmcCamp_boxCamper_d4_b8500090": {
+  "w": 247,
+  "h": 131,
+  "pivotPx": [
+   103,
+   99
+  ],
+  "source": "Campground/NmcCamp_boxCamper_d4_b8500090.png",
+  "row": "camper.nmc_camp_a8",
+  "at": [
+   2.53,
+   -58.49
+  ]
+ },
+ "NmcCamp_boxCamper_d4_0d38b101": {
+  "w": 349,
+  "h": 131,
+  "pivotPx": [
+   154,
+   99
+  ],
+  "source": "Campground/NmcCamp_boxCamper_d4_0d38b101.png",
+  "row": "camper.nmc_camp_a11",
+  "at": [
+   9.26,
+   -92.22
+  ]
+ },
+ "NmcCamp_campChairs_d4_ecf533b1": {
+  "w": 94,
+  "h": 60,
+  "pivotPx": [
+   37,
+   58
+  ],
+  "source": "Campground/NmcCamp_campChairs_d4_ecf533b1.png",
+  "row": "prop.nmc_camp_chairs_a11",
+  "at": [
+   5.46,
+   -96.72
+  ]
+ },
+ "NmcCamp_campChairs_d4_885fbf1e": {
+  "w": 94,
+  "h": 55,
+  "pivotPx": [
+   57,
+   21
+  ],
+  "source": "Campground/NmcCamp_campChairs_d4_885fbf1e.png",
+  "row": "prop.nmc_camp_chairs_a22",
+  "at": [
+   -12.38,
+   -53.75
+  ]
+ },
+ "NmcCamp_fifthWheel_d0_dcf43fc1": {
+  "w": 337,
+  "h": 158,
+  "pivotPx": [
+   167,
+   133
+  ],
+  "source": "Campground/NmcCamp_fifthWheel_d0_dcf43fc1.png",
+  "row": "camper.nmc_camp_a21",
+  "at": [
+   -15.86,
+   -69.16
+  ]
+ },
+ "NmcCamp_campChairs_d4_ae44522f": {
+  "w": 94,
+  "h": 55,
+  "pivotPx": [
+   57,
+   21
+  ],
+  "source": "Campground/NmcCamp_campChairs_d4_ae44522f.png",
+  "row": "prop.nmc_camp_chairs_a21",
+  "at": [
+   -10.86,
+   -64.36
+  ]
+ },
+ "NmcCamp_boxCamper_d0_1e444e7d": {
+  "w": 311,
+  "h": 145,
+  "pivotPx": [
+   176,
+   121
+  ],
+  "source": "Campground/NmcCamp_boxCamper_d0_1e444e7d.png",
+  "row": "camper.nmc_camp_a22",
+  "at": [
+   -16.48,
+   -58.25
+  ]
  }
 }

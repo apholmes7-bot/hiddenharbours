@@ -101,3 +101,9 @@ function sill(L, x, y, w) { const R = rng('sill' + x), e = wander(w, 2, 4, 4, R)
 function gooseneck(L, x, y, out = 11, ramp = 'ink') { const d = L.day; d.rect(x, y - 5, 2, 7, c(ramp, 3)); d.rect(x, y - 6, 2, 1, c(ramp, 4)); d.rect(x - 3, y + 2, 8, 2, c(ramp, 3)); d.rect(x - 5, y + 4, 12, 3, c(ramp, 2)); d.rect(x - 5, y + 4, 4, 1, c(ramp, 4)); d.rect(x - 3, y + 7, 8, 1, c('cream', 4)); L.snow.rect(x - 4, y + 2, 9, 2, c('snow', 4)); L.keepLamp = (L.keepLamp || 0) + 1; return [x + 1, y + 8]; }
 
 module.exports = { outline, within, seam, ribbed, membrane, shingle, washes, stain, patch, rustRun, curb, cap, fanUnit, stack, ridgeVent, skylight, hatch, pipe, boards, blocks, sheet, gutter, downpipe, snowOn, eaveSnow, sill, gooseneck };
+
+/* a slope that runs to the side, seen from the gable end. The finish is laid flat on a sheet of its own (its long way along the
+   ridge) and carried over pixel by pixel, so every finish above serves here too.
+   s: { ridge: x, eave: x, top: [y at the ridge, y at the eave], long: length along the ridge in px, dim: steps darker (the far-from-sun side) } */
+function side(L, s, lay) { const w = Math.abs(s.eave - s.ridge), t = new K.Layers(s.long, w); lay(t, { x0: 0, y0: 0, x1: s.long, y1: w }); const dir = Math.sign(s.eave - s.ridge); for (let u = 0; u < w; u++) { const x = s.ridge + dir * u - (dir < 0 ? 1 : 0), y0 = Math.round(s.top[0] + (s.top[1] - s.top[0]) * u / w); for (let v = 0; v < s.long; v++) { const q = t.day.d[u * s.long + v]; if (q) L.day.set(x, y0 + v, s.dim ? K.stepBy(q, -s.dim) : q); const n = t.snow.d[u * s.long + v]; if (n) L.snow.set(x, y0 + v, s.dim ? K.stepBy(n, -s.dim) : n); } } }
+module.exports.side = side;
