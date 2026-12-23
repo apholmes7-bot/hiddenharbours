@@ -24,5 +24,5 @@
       im.disc(10, 35.4, 9.3, 6, EDGE); im.disc(10, 33.6, 9.3, 6, LID); if (snow) im.disc(10, 33.2, 7.6, 4.6, WHITE); return im; },
   };
   const old = T.draw; T.draw = (n, o) => T.PIX[n] ? T.PIX[n](o && o.snow) : old(n, o); T.names = () => Object.keys(T.PIECES).concat(Object.keys(T.PIX));
-  T.INFO = { binPairOpen: { replaces: 'Town/msProp_913a53.png', perch: { x: 0.12, y: 0, height: 1.02, heading: 6, on: 'the shut blue lid' } }, binOpen: { replaces: 'FuelStop/SetPiece_bin.png, frame RigDir 4', perch: { x: 0.18, y: 0, height: 0.92, heading: 6, on: 'the east rim' } }, foxDen: { mouth: { x: 0, y: -0.3, heading: 4 } } };
+  T.INFO = { binPairOpen: { replaces: 'Town/msProp_913a53.png', perch: { x: 0.12, y: 0, height: 1.02, heading: 6, on: 'the shut blue lid' } }, binOpen: { replaces: 'FuelStop/SetPiece_bin.png, frame RigDir 4', perch: { x: 0.18, y: 0, height: 0.92, heading: 6, on: 'the east rim' } }, beaverLodge: { across: 4.0, door: { x: 0.4, y: -3.4, note: 'under the water; nothing of it is drawn' } }, foxDen: { mouth: { x: 0, y: -0.3, heading: 4 } } };
 })(globalThis);

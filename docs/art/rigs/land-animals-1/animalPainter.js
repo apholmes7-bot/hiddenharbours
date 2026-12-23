@@ -10,7 +10,7 @@
 (function (root) {
   const S = 32, ELEV = 40 * Math.PI / 180, SE = Math.sin(ELEV), CE = Math.cos(ELEV), N = 4;
   const LN = (() => { const v = [-0.42, 0.72, 0.52], m = Math.hypot(...v); return v.map(c => c / m); })();
-  const T = { gain: 3.0, bias: 1.62, edge: 0.075, cover: 0.5, coverThin: 0.36, water: [41, 88, 104], waterStep: 0.14 };
+  const T = { gain: 3.0, bias: 1.62, edge: 0.075, cover: 0.5, coverThin: 0.36, water: [41, 88, 104], waterStep: 0.14, murk: 0.24 };
   const rgb = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const mod = (a, n) => ((a % n) + n) % n;
 
@@ -58,7 +58,7 @@
       for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) for (let k = 0; k < nS; k++) {
         const vx = (x + ((k % N) + 0.5) / N - cx) / S, vy = (cy - y - (((k / N) | 0) + 0.5) / N) / S, r = hit(g, vx, vy); if (!r) continue;
         const i = (y * W + x) * nS + k, d = r[0] - q.db; if (d >= zb[i]) continue;
-        const p = fromView([vx, vy, r[0]], B), m = typeof q.mat === 'function' ? q.mat({ t: r[2], p, n: fromView(r[1], B) }) : q.mat; if (!m) continue;
+        const p = fromView([vx, vy, r[0]], B); if (o.waterZ != null && p[2] < o.waterZ - T.murk) continue; const m = typeof q.mat === 'function' ? q.mat({ t: r[2], p, n: fromView(r[1], B) }) : q.mat; if (!m) continue;
         zb[i] = d; who[i] = m; if (r[1][2] > back) back = r[1][2]; hz[i] = p[2]; sh[i] = q.fix != null ? q.fix : (r[1][0] * LN[0] + r[1][1] * LN[1] - r[1][2] * LN[2]) * T.gain + T.bias + q.tone;
         tn[i] = q.thin ? 1 : 0;
       }

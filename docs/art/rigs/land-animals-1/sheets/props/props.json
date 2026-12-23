@@ -33,6 +33,98 @@
     "heading": 4
    }
   },
+  "beaverLodge": {
+   "file": "beaverLodge.png",
+   "w": 129,
+   "h": 90,
+   "pivotTopLeft": {
+    "x": 62,
+    "y": 48
+   },
+   "rgbaSha256": "7a787ae65ba1168495f81b0fe5cf5fd6223e8ff2dc0361747e709ce581836f2b",
+   "across": 4,
+   "door": {
+    "x": 0.4,
+    "y": -3.4,
+    "note": "under the water; nothing of it is drawn"
+   }
+  },
+  "beaverLodge_snow": {
+   "file": "beaverLodge_snow.png",
+   "w": 129,
+   "h": 90,
+   "pivotTopLeft": {
+    "x": 62,
+    "y": 48
+   },
+   "rgbaSha256": "c4ecf56d559fd238abba1358c6235032d6e93d082935fa291818b33eac6e9c0f",
+   "across": 4,
+   "door": {
+    "x": 0.4,
+    "y": -3.4,
+    "note": "under the water; nothing of it is drawn"
+   }
+  },
+  "stumpLarge": {
+   "file": "stumpLarge.png",
+   "w": 14,
+   "h": 20,
+   "pivotTopLeft": {
+    "x": 7,
+    "y": 13
+   },
+   "rgbaSha256": "4aeedc9f7b97f19e4689165d56435a07edda025ce8f64cdcf3115befbb3ce17f"
+  },
+  "stumpLarge_snow": {
+   "file": "stumpLarge_snow.png",
+   "w": 14,
+   "h": 18,
+   "pivotTopLeft": {
+    "x": 7,
+    "y": 13
+   },
+   "rgbaSha256": "d58350c1db2f2a9373c725117f32d90a48c2016a2c70d14ff9c770e390bd0248"
+  },
+  "stumpSmall": {
+   "file": "stumpSmall.png",
+   "w": 10,
+   "h": 15,
+   "pivotTopLeft": {
+    "x": 5,
+    "y": 9
+   },
+   "rgbaSha256": "e1eaea283c6ba46f091a8d07e7b723e4d6eca09a8371eab3b04c610a92cea085"
+  },
+  "stumpSmall_snow": {
+   "file": "stumpSmall_snow.png",
+   "w": 10,
+   "h": 12,
+   "pivotTopLeft": {
+    "x": 5,
+    "y": 9
+   },
+   "rgbaSha256": "2aa2f6359e441c5e1aaf4165e2caaca3bec7793c4a78f32e7d54978e3bee7413"
+  },
+  "cutBranch": {
+   "file": "cutBranch.png",
+   "w": 31,
+   "h": 11,
+   "pivotTopLeft": {
+    "x": 15,
+    "y": 7
+   },
+   "rgbaSha256": "54a006fa4e3da2e571a82236f2aa18f08581868032778c04cb1892d2ccffe193"
+  },
+  "cutBranch_snow": {
+   "file": "cutBranch_snow.png",
+   "w": 29,
+   "h": 9,
+   "pivotTopLeft": {
+    "x": 15,
+    "y": 6
+   },
+   "rgbaSha256": "1bfee8979d3c5e110b3de158d0d031ce141d07ef7da691708ba1fd7fd218ee90"
+  },
   "binPairOpen": {
    "file": "binPairOpen.png",
    "w": 57,
