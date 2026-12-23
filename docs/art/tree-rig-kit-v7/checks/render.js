@@ -1,0 +1,42 @@
+#!/usr/bin/env node
+// Sheets of the pass 7 kit — Node 18+, no packages:  node checks/render.js [sheet ...]   (no name: all of them)
+// Pass 6 stands beside pass 7 at the same scale in every comparison. Sheets go to ../proofs, the audit to ../audit.
+// JOBS=4 child processes draw them side by side.
+'use strict';
+const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process'), D = require('./draw.js'), { L, R, KIT, SKIES, GROUND, SNOWG } = D;
+const P = (d, n) => { fs.mkdirSync(path.join(KIT, d), { recursive: true }); return path.join(KIT, d, n + '.png'); };
+const BG = [58, 74, 58], INK = [232, 238, 240], SOFT = [167, 176, 179];
+const up = (im, k) => { if (k === 1) return im; const o = L.img(im.w * k, im.h * k); for (let y = 0; y < o.h; y++) for (let x = 0; x < o.w; x++) { const s = ((y / k | 0) * im.w + (x / k | 0)) * 4, d = (y * o.w + x) * 4; for (let q = 0; q < 4; q++) o.rgba[d + q] = im.rgba[s + q]; } return o; };
+// a table of plates: rows of { label, cells: [{ im, text }] }, each column as wide as its widest
+function table(title, note, rows, o) {
+  o = o || {}; const lab = o.lab == null ? 92 : o.lab, gap = 6, cols = Math.max(...rows.map(r => r.cells.length)), cw = Array.from({ length: cols }, (_, c) => o.loose ? 0 : Math.max(...rows.map(r => r.cells[c] ? r.cells[c].im.w : 0))), rh = rows.map(r => Math.max(...r.cells.map(c => c.im.h)) + 12);
+  const wide = o.loose ? Math.max(...rows.map(r => r.cells.reduce((s, c) => s + c.im.w + gap, 0))) : cw.reduce((s, w) => s + w + gap, 0), W = Math.max(lab + wide + gap, L.textW(title, 2) + 20, ...[].concat(note).map(n => L.textW(n, 1) + 20)), top = 28 + [].concat(note).length * 10, im = L.img(W, top + rh.reduce((s, h) => s + h + gap, 0) + 4, BG);
+  L.text(im, title, 8, 6, INK, 2); [].concat(note).forEach((n, i) => L.text(im, n, 8, 25 + i * 10, SOFT, 1)); let y = top;
+  rows.forEach((r, i) => { String(r.label).split('\n').forEach((t, q) => L.text(im, t, 8, y + 4 + q * 9, INK, 1)); let x = lab; r.cells.forEach((c, k) => { L.blit(im, c.im, x, y + rh[i] - 12 - c.im.h); if (c.text) L.text(im, c.text, x + 2, y + rh[i] - 9, SOFT, 1); x += (o.loose ? c.im.w : cw[k]) + gap; }); y += rh[i] + gap; });
+  return im;
+}
+const old = (key, v, o) => Object.assign({ rig: D.rig6(), key, variant: v || 0 }, o), neu = (key, habit, v, o) => Object.assign({ rig: R, key, habit, variant: v || 0 }, o);
+const day = [['summer', {}], ['peak', {}], ['bare', {}], ['bare, snow', { state: 'bare', snow: 1 }]];
+const LEAF = (sp) => sp.evergreen ? [['summer', { state: 'summer' }], ['summer, snow', { state: 'summer', snow: 1 }]] : [['summer', { state: 'summer' }], ['peak', { state: 'peak' }], ['bare', { state: 'bare' }], ['bare, snow', { state: 'bare', snow: 1 }]];
+const TIMES = ['noon', 'sunset', 'night'];
+
+const SHEETS = {
+  // STEP 1: all eleven of pass 6, all four drawings, at 1x; then the first drawing at 4x (its foot and its crown's lower half)
+  'audit-1x'() { const rows = D.rig6().SPECIES.map(sp => ({ label: sp.key, cells: [0, 1, 2, 3].map(v => ({ im: D.plate(old(sp.key, v, { state: 'summer' }), SKIES.noon), text: 'drawing ' + (v + 1) })).concat(sp.evergreen ? [{ im: D.plate(old(sp.key, 0, { state: 'summer', snow: 1 }), SKIES.noon), text: 'snow' }] : [{ im: D.plate(old(sp.key, 0, { state: 'bare', snow: 1 }), SKIES.noon), text: 'bare, snow' }]) })); return ['audit', table('PASS 6 AT GAME SIZE', 'every species, its four drawings, noon, one art pixel to one screen pixel', rows, { loose: true })]; },
+  'audit-4x'() { const crop = (im, x, y, w, h) => { const o = L.img(w, h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const X = x + i, Y = y + j; if (X < 0 || Y < 0 || X >= im.w || Y >= im.h) continue; const s = (Y * im.w + X) * 4, d = (j * w + i) * 4; for (let q = 0; q < 4; q++) o.rgba[d + q] = im.rgba[s + q]; } return o; };
+    const rows = [], sp6 = D.rig6().SPECIES; for (let i = 0; i < sp6.length; i += 3) rows.push({ label: '', cells: sp6.slice(i, i + 3).flatMap(sp => { const im = D.plate(old(sp.key, 0, { state: 'summer' }), SKIES.noon, { half: 90 }); return [{ im: up(crop(im, 40, im.h - 60, 100, 60), 4), text: sp.key + ': the foot' }, { im: up(crop(im, 40, Math.max(0, Math.round(im.h * 0.42)), 100, 60), 4), text: 'mid-height' }]; }) }); return ['audit', table('PASS 6 AT FOUR TIMES GAME SIZE', 'drawing 1 of each: the foot, and the tree at half its height', rows, { lab: 8, loose: true })]; },
+  // STEP 2, THE GATE: each beside its pass 6 relative
+  ...Object.fromEntries([['gate-maple', 'RedMaple', 'RedMaple', [['mature', 0], ['mature', 1], ['mature', 2], ['mature', 3], ['yard', 0], ['yard', 1]]], ['gate-white-spruce', 'RedSpruce', 'WhiteSpruce', [['mature', 0], ['mature', 1], ['mature', 2], ['mature', 3], ['coast', 0], ['coast', 1]]]].flatMap(([n, o6, k, hs]) => TIMES.map(t => [n + '-' + t, () => {
+    const sp = R.byKey[k], rows = LEAF(sp).map(([lab, so]) => ({ label: lab, cells: [{ im: D.plate(old(o6, 0, so), SKIES[t]), text: 'PASS 6 ' + o6 }, { im: D.plate(old(o6, 1, so), SKIES[t]), text: 'PASS 6' }].concat(hs.map(([h, v]) => ({ im: D.plate(neu(k, h, v, so), SKIES[t]), text: 'pass 7 ' + h + ' ' + (v + 1) }))) }));
+    return ['proofs', table((sp.name + ', ' + t).toUpperCase(), 'the first two are pass 6' + (o6 === k ? '' : "'s " + o6 + ' (it has no white spruce)') + '; same scale, same light, 1x', rows)]; }]))),
+  'gate-dead-spruce'() { const rows = [['no snow', 0], ['snow', 1]].map(([lab, snow]) => ({ label: lab, cells: TIMES.flatMap(t => [{ im: D.plate(old('Tamarack', 0, { state: 'bare', snow }), SKIES[t]), text: 'PASS 6 bare Tamarack' }, { im: D.plate(neu('DeadSpruce', 'dead', 0, { state: 'bare', snow }), SKIES[t]), text: t + ' 1' }, { im: D.plate(neu('DeadSpruce', 'dead', 1, { state: 'bare', snow }), SKIES[t]), text: '2' }]) })); return ['proofs', table('DEAD SPRUCE, NOON, SUNSET, NIGHT', 'pass 6 has no dead wood: its bare tamarack is the nearest thing to compare', rows)]; },
+  ...Object.fromEntries(['noon', 'sunset', 'snow'].map(q => ['gate-scene-' + q, () => { const snow = q === 'snow' ? 1 : 0, sky = SKIES[q === 'snow' ? 'noon' : q], st = (k) => R.byKey[k] && R.byKey[k].evergreen ? 'summer' : snow ? 'bare' : 'summer', g = () => snow ? SNOWG : GROUND;
+    const T = (x, y, key, habit, variant) => ({ x: x - 30, y: y + 50, tree: Object.assign(habit ? { key, habit, variant } : { rig: D.rig6(), key, variant }, { state: key === 'DeadSpruce' ? 'bare' : st(key === 'RedSpruce' ? 'WhiteSpruce' : key), snow }) });
+    const kit = (n) => [{ x: 440, y: 480, sprite: D.house(3, { preset: 'whiteFarmhouse' }) }, { x: 232, y: 570, sprite: D.person('fisher', 4) }, { x: 570, y: 610, sprite: D.person('nan', 4) }, { x: 980, y: 590, sprite: D.person('girl', 3) }].concat(n);
+    const a = D.scene({ w: 1280, h: 660, ground: g, items: kit([T(180, 500, 'RedMaple', null, 0), T(790, 330, 'RedMaple', null, 1), T(870, 300, 'RedMaple', null, 2), T(930, 370, 'RedSpruce', null, 0), T(1000, 330, 'RedSpruce', null, 1), T(1060, 400, 'RedSpruce', null, 2), T(1120, 510, 'RedSpruce', null, 3), T(1210, 560, 'RedSpruce', null, 0)]) }, sky);
+    const b = D.scene({ w: 1280, h: 660, ground: g, items: kit([T(180, 500, 'RedMaple', 'yard', 0), T(790, 330, 'RedMaple', 'mature', 0), T(870, 300, 'RedMaple', 'mature', 2), T(930, 370, 'WhiteSpruce', 'mature', 0), T(1000, 330, 'WhiteSpruce', 'mature', 1), T(1060, 400, 'DeadSpruce', 'dead', 0), T(1120, 510, 'WhiteSpruce', 'coast', 0), T(1210, 560, 'WhiteSpruce', 'coast', 1)]) }, sky);
+    return ['proofs', table('THE SAME PLACE, ' + q.toUpperCase(), 'above: pass 6 (red maple, red spruce). below: pass 7 (yard maple, forest maples, white spruces, a dead spruce, shore spruces). 1x', [{ label: 'PASS 6', cells: [{ im: a }] }, { label: 'PASS 7', cells: [{ im: b }] }], { lab: 50 })]; }])),
+};
+module.exports = { SHEETS, table, up };
+if (require.main === module) { const a = process.argv.slice(2); if (a[0] === '--child') { const [d, im] = SHEETS[a[1]](); L.save(P(d, a[1]), im); console.log(d + '/' + a[1] + '.png ' + im.w + ' x ' + im.h); }
+  else { const names = a.length ? Object.keys(SHEETS).filter(n => a.some(q => n === q || n.startsWith(q + '-'))) : Object.keys(SHEETS); let at = 0; Promise.all(Array.from({ length: Math.min(4, os.cpus().length) }, async () => { while (at < names.length) { const n = names[at++]; await new Promise(ok => cp.execFile(process.execPath, [__filename, '--child', n], (e, so, se) => { process.stdout.write(so || n + ' FAILED ' + se.slice(-600) + '\n'); if (e) process.exitCode = 1; ok(); })); } })); } }
