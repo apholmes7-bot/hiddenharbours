@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using HiddenHarbours.Art;
 using HiddenHarbours.Core;
+using HiddenHarbours.Tools.RigBaking;
 using HiddenHarbours.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -67,7 +68,9 @@ namespace HiddenHarbours.App.Editor
                     throw new InvalidDataException("Stale placement " + id);
                 var offset = settings.Get("offsets").Get(id);
                 var go = Child(parent, id, At(row) + (offset == null ? Vector2.zero : XY(offset)));
-                if (row.Get("run")?.Kind == Json.Of.Object)
+                if (id == "fender.rpt_face")
+                    HangFenders(go.transform, "RicePointFace");
+                else if (row.Get("run")?.Kind == Json.Of.Object)
                     Run(go, row, pieces);
                 else
                 {
@@ -88,8 +91,12 @@ namespace HiddenHarbours.App.Editor
                 }
             }
             if (key == "wharf")
+            {
+                HangFenders(Child(parent, "fender.rpt_end", parent.Find("crib.rpt_end").localPosition).transform,
+                    "RicePointEnd");
                 foreach (var post in settings.Get("posts").Items)
                     Post(parent, post.Get("id").Text, At(post), settings);
+            }
             foreach (var p in record.Pieces)
             {
                 if (p.Piece == "lampPole")
@@ -102,6 +109,30 @@ namespace HiddenHarbours.App.Editor
             record.Placed = true;
             record.PlacementIds = record.Pieces.Where(p => placed.Contains(p.Id)).Select(p => p.Id).ToArray();
             EditorUtility.SetDirty(record);
+        }
+
+        static void HangFenders(Transform parent, string key)
+        {
+            var run = AssetDatabase.LoadAssetAtPath<WharfFenderRunDef>(
+                "Assets/_Project/Data/Regions/Fenders/FenderRun_" + key + ".asset");
+            if (!run || run.RegionScene != parent.gameObject.scene.name)
+                throw new InvalidDataException("Missing or foreign fender run: " + key);
+            var art = WharfFenderBaker.FaceArtFor(run.ArtKey);
+            string prefix = "Fender_" + run.Id.Substring(run.Id.IndexOf('.') + 1) + "_";
+            for (int i = 0; i < run.HangerXs.Length; ++i)
+            {
+                // Keep the original timber tiles' scene IDs when fitting the tyre strings.
+                var tile = parent.Find("tile_" + i);
+                if (tile) tile.name = prefix + i;
+                float x = run.HangerXs[i], lip = run.LipYAt(x);
+                var go = Child(parent, prefix + i, new Vector2(x, lip) - (Vector2)parent.position);
+                var sr = Ensure<SpriteRenderer>(go);
+                sr.sprite = art.Sprite;
+                sr.sortingOrder = Deck + 2;
+                var face = Ensure<TidalFaceWaterline>(go);
+                face.Configure(lip, run.DeckElevationMetres);
+                face.ConfigureHeight(art.Height, art.MinimumLocalZ, art.HeightRange, -run.DeckElevationMetres);
+            }
         }
 
         static void CutAtWater(GameObject go, float elevation)

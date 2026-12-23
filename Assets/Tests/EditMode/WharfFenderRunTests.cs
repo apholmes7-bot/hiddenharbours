@@ -70,7 +70,7 @@ namespace HiddenHarbours.Tests.EditMode
             string prefix = run.RegionScene == "StPeters" ? "Fitting_tyre" : "Fender_" + run.Id.Substring(run.Id.IndexOf('.') + 1) + "_";
             float from = run.HangerXs.Min() - 1e-3f, to = run.HangerXs.Max() + 1e-3f;
             return scene.Docs.Where(d => d.ClassId == 1 && !d.Stripped && (d.Field("m_Name") ?? "").StartsWith(prefix, StringComparison.Ordinal))
-                .Where(d => Mathf.Abs(WorldOf(scene, d).y - run.LipWorldY) < 1e-3f)
+                .Where(d => Mathf.Abs(WorldOf(scene, d).y - run.LipYAt(WorldOf(scene, d).x)) < 1e-3f)
                 .Where(d => WorldOf(scene, d).x >= from && WorldOf(scene, d).x <= to).ToList();
         }
 
@@ -150,7 +150,7 @@ namespace HiddenHarbours.Tests.EditMode
                     StringAssert.Contains($"m_Sprite: {{fileID: {id}, guid: {guid}, type: 3}}", renderer.Text, run.Id + ": the string art");
                     Doc face = components.Single(d => d.IsScript(WaterlineType));
                     Assert.AreEqual(run.DeckElevationMetres, Num(face.Field("_lipElevation")), 1e-4f);
-                    Assert.AreEqual(run.LipWorldY, Num(face.Field("_lipWorldY")), 1e-4f);
+                    Assert.AreEqual(run.LipYAt(WorldOf(scene, s).x), Num(face.Field("_lipWorldY")), 1e-4f);
                     StringAssert.Contains("_configured: 1", face.Text);
                     StringAssert.DoesNotContain("_heightTexture: {fileID: 0}", face.Text, run.Id + ": cut by its own height map");
                     // St Peters' strings behind the landing's lobster boat are read from her line, so they stop where
@@ -191,20 +191,21 @@ namespace HiddenHarbours.Tests.EditMode
             int checkedCount = 0;
             // One face can carry several runs (St Peters' landing and its extension): each ladder on the face is held
             // clear of every string on it, once.
-            foreach (var face in Runs().GroupBy(r => (r.RegionScene, Math.Round(r.LipWorldY, 3))))
+            foreach (var face in Runs().GroupBy(r => (r.RegionScene, r.LipSlope, Math.Round(r.LipYAt(0), 3))))
             {
                 string sceneName = face.Key.RegionScene;
                 SceneYaml scene = Scene(sceneName);
                 var strings = face.SelectMany(run => StringsOf(run).Select(s => (run.Id, x: WorldOf(scene, s).x))).ToArray();
-                float lip = face.First().LipWorldY;
-                foreach (var l in LaddersIn(sceneName).Where(l => Mathf.Abs(l.at.y + l.climbTop - lip) < 0.01f))
+                var run = face.First();
+                foreach (var l in LaddersIn(sceneName).Where(l => Mathf.Abs(l.at.y + l.climbTop - run.LipYAt(l.at.x)) < 0.01f))
                 {
                     checkedCount++;
                     foreach (var s in strings)
-                        Assert.GreaterOrEqual(Mathf.Abs(s.x - l.at.x), kind.FaceClearanceMetres, $"{s.Id}: the string at {s.x} crowds {l.id}");
+                        Assert.GreaterOrEqual(Vector2.Distance(new Vector2(s.x, run.LipYAt(s.x)), new Vector2(l.at.x, run.LipYAt(l.at.x))),
+                            kind.FaceClearanceMetres, $"{s.Id}: the string at {s.x} crowds {l.id}");
                 }
             }
-            Assert.AreEqual(11, checkedCount, "St Peters' two ladders (the landing's and the extension's) and Nine Mile Creek's nine");
+            Assert.AreEqual(14, checkedCount, "St Peters' two ladders, Nine Mile Creek's nine and Rice Point's two outer face ladders and end ladder");
         }
 
         [Test]

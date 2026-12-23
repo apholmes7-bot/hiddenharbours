@@ -42,11 +42,24 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.That(boarded.GetComponentInChildren<NightGlass>(true), Is.Null);
             Assert.That(boarded.GetComponent<SpriteRenderer>().sprite.texture.name, Is.EqualTo("RptRoad_wharfHouse"));
             foreach (var (id, count) in new[] { ("crib.rpt_face", 17), ("crib.rpt_end", 5),
-                         ("crib.rpt_approach_side", 17), ("fender.rpt_face", 8) })
+                         ("crib.rpt_approach_side", 17), ("fender.rpt_face", 8), ("fender.rpt_end", 2) })
             {
                 var run = wharf.Find(id);
                 Assert.That(run.childCount, Is.EqualTo(count), id);
                 Assert.That(run.GetComponentsInChildren<TidalFaceWaterline>().Count(t => t.IsConfigured), Is.EqualTo(count), id);
+            }
+            foreach (string side in new[] { "face", "end" })
+            {
+                var wall = wharf.Find("crib.rpt_" + side);
+                Vector2 start = wall.GetChild(0).position, end = wall.GetChild(wall.childCount - 1).position;
+                foreach (Transform hanger in wharf.Find("fender.rpt_" + side))
+                {
+                    Vector2 at = hanger.position;
+                    float t = Vector2.Dot(at - start, end - start) / (end - start).sqrMagnitude;
+                    Assert.That(Vector2.Distance(at, Vector2.Lerp(start, end, t)), Is.LessThan(.01f), hanger.name);
+                    Assert.That(hanger.GetComponent<TidalFaceWaterline>().HangsFromItsLip, Is.True, hanger.name);
+                    Assert.That(hanger.GetComponent<Collider2D>(), Is.Null, hanger.name);
+                }
             }
         }
 
