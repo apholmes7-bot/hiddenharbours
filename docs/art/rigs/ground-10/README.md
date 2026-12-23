@@ -46,7 +46,7 @@ Everything loads pass 9 from `../terrain/pass9`, and paths load `../road-path-ki
 
 | Kind | Sparse | Middle | Full |
 |---|---|---|---|
-| Grass, three tiles a step | thin turf, soil showing evenly | sward, calm and full | rank meadow, straw lying in it |
+| Grass, three tiles a step | thin turf, soil showing evenly | sward, calm and full | rank meadow, laid over in a few patches |
 | Lawn | neglected, moss coming in | kept, a little clover | crisp, fine and even |
 | Woodsfloor | a few needles in thin grass | needle and leaf litter | deep litter, moss, twigs, cones |
 | Heath | lichen and grit | a low brown-green mat | dark peat, wet moss |
@@ -63,8 +63,8 @@ eye finds again 8 m on. Heights are rounded off before they are written, so a lo
 the same in all three, and the first difference in any of them is further in than that.
 
 **The year.** Colour changes, the picture does not. Spring is fresh and a little yellow with last year's straw in it. Summer is the
-bake. Autumn is tired green and straw, gold in the marsh, wine-red in places on the heath, yellow leaves in the woods. Winter is
-flat dull straw. The clover heads in the kept lawn fade into the grass in spring and winter by colour alone. No season needed a
+bake. In autumn the meadow goes tan and keeps some green in its darker clumps, the lawn stays a tired green, the marsh turns gold,
+the heath wine-red in places, and yellow leaves lie in the woods. Winter is flat dull straw, the lawn paler and smoother than the field. The clover heads in the kept lawn fade into the grass in spring and winter by colour alone. No season needed a
 picture of its own.
 
 ## The paving, judged
@@ -89,7 +89,8 @@ worn to earth, and that way stays earth. A stone is laid whole or left out, so n
 ## What still reads wrong
 
 - Grass at night: the three steps are nearly one colour. Today's are too.
-- Winter without snow: the kept lawn and the wild sward come close together.
+- Winter without snow: the lawn is told from the field by a paler, smoother tone alone. It is pale enough to look a little like bare
+  ground from far off.
 - Heath, tilled, woods, marsh and flats have one tile a step. In a field wider than about 16 m a careful eye finds the ripple and
   marsh patterns again. Much weaker than today, not gone.
 - The middle and full marsh are close to each other, most of all in autumn.
@@ -98,7 +99,7 @@ worn to earth, and that way stays earth. A stone is laid whole or left out, so n
 
 ## Checks
 
-    node checkGround10.js       38 of 38 hold
+    node checkGround10.js       40 of 40 hold
     node checkPaths10.js         8 of 8 hold
 
 They read bytes. They do not say that it looks right, and they do not run the game.

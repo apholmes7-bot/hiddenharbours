@@ -41,13 +41,24 @@ To add, always at the end of the list:
 
 ## What each new tile replaces
 
-| Tiles | In place of |
-|---|---|
-| `Grass_Lo`, `Grass`, `Grass_Hi` | the same three. The middle and full steps look quite different from today's. |
-| `Grass_v2_*`, `Grass_v3_*` | nothing: six more slices, 72 to 77 |
-| `Lawn_*` | the same three, which had a colour map and no other |
-| `Marsh_*` | the same three. **The sparse step is now open mud with a few clumps**, where today's is as green as the others. |
-| `Ripple_*`, `Foreshore_*` | the same three each. They hold no painted water: the live wetness has to do it. |
+Every tile is 256 x 256 px, 8 m across, and comes as four maps. `*` stands for the three steps `_Lo`, none, `_Hi`. The season rows are
+the kind's rows in `GroundSeasons.json`; that file is all that a change of season needs.
+
+| Kind | Tiles | In place of | Season rows | Memory |
+|---|---|---|---|---|
+| Grass | `Grass*`, `Grass_v2*`, `Grass_v3*` (9) | `Grass*`; `v2` and `v3` are new, slices 72 to 77 | 42 | 9 MB, was 3 |
+| Lawn | `Lawn*` (3) | `Lawn*`, which had a colour map and no other | 12 | 3 MB, as now |
+| Marsh | `Marsh*` (3) | `Marsh*` | 21 | 3 MB, as now |
+| Ripple | `Ripple*` (3) | `Ripple*` | 9 | 3 MB, as now |
+| Foreshore | `Foreshore*` (3) | `Foreshore*` | 9 | 3 MB, as now |
+| Woodsfloor | `Woodsfloor*` (3) | nothing; painted where Grass is now, under trees | 24 | 3 MB, new |
+| Heath | `Heath*` (3) | nothing; painted where Grass and Sedge are now, on the barrens | 17 | 3 MB, new |
+| Tilled | `Tilled*` (3) | nothing; painted where Dirt is now, in gardens | 10 | 3 MB, new |
+
+Ripple and Foreshore are the same in all four seasons. Two things change more than the look:
+
+- **The sparse marsh is now open mud with a few clumps**, where today's is as green as the other two steps.
+- Ripple and Foreshore hold no painted water: the live wetness has to do it.
 
 Everything else in pass 9 stays as it is.
 
@@ -94,14 +105,7 @@ The slices for the lawn's normal, light and detail maps exist already and are bl
 
 ## Memory
 
-One step with four maps is 1 MB unpacked.
-
-| Kind | Steps | Before | After |
-|---|---|---|---|
-| Grass | 9 | 3 MB | 9 MB |
-| Lawn | 3 | 3 MB (colour, and blank slices) | 3 MB |
-| Woodsfloor, Heath, Tilled | 3 each | none | 9 MB |
-| Marsh, Ripple, Foreshore | 3 each | 9 MB | 9 MB |
+One step with four maps is 1 MB unpacked. Per kind it is in the table above.
 
 By the brief's count that is 81 steps of the 84 allowed. The count includes Bank, which the game does not load; the game itself goes
 from 63 slices to 78. With mipmaps, by the figure in ADR 0047, that is about 72 MB to about 89 MB on the graphics card, and the same again

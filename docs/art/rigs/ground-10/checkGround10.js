@@ -50,6 +50,12 @@ const RULE = {
   speckle: (s, names) => names.filter(n => lone(s[n].albedo) > LIMIT.lone).map(n => `${n} ${f1(lone(s[n].albedo))} %`),
   colours: (s, names) => names.filter(n => colours(s[n].albedo) > LIMIT.colours).map(n => `${n} ${colours(s[n].albedo)}`),
   apart: (s, pairs) => pairs.filter(([a, b, d]) => dist(mean(s[a].albedo), mean(s[b].albedo)) < d).map(([a, b, d]) => `${a} and ${b} ${f1(dist(mean(s[a].albedo), mean(s[b].albedo)))}, needs ${d}`),
+  /* the same distances in all four seasons: every texel's palette and band read from its light map, its colour from the season's row */
+  year: (s, S, pairs) => ['spring', 'summer', 'autumn', 'winter'].flatMap(q => {
+    const rows = {}; for (const r of S.rows) (rows[r.tile] = rows[r.tile] || [])[r.palette] = r[q].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+    const at = (n) => { const m = [0, 0, 0], L = s[n].light; for (let i = 0; i < NN; i++) { const v = L[i * 4 + 3], c = rows[n][v >> 3][v & 7]; for (let k = 0; k < 3; k++) m[k] += c[k] / NN; } return m; };
+    return pairs.map(([a, b, d]) => [a, b, d, dist(at(a), at(b))]).filter(p => p[3] < p[2]).map(p => `${q}: ${p[0]} and ${p[1]} ${f1(p[3])}, needs ${p[2]}`);
+  }),
   point: (s, names) => names.filter(n => point(s[n].albedo) > LIMIT.point).map(n => `${n} ${f2(point(s[n].albedo))} sd`),
   rows: (s, names) => names.filter(n => rows(s[n].albedo) > LIMIT.rows).map(n => `${n} ${f2(rows(s[n].albedo))}`),
   seams: (s, pairs) => { const out = []; for (const [a, b] of pairs) for (const down of [false, true]) for (const k of KINDS) { const j = join(s[a][k], s[b][k], down); if (j > 1.0001) out.push(`${a} ${down ? 'above' : 'left of'} ${b}, ${k}: ${f2(j)} of the largest step inside`); } return out; },
@@ -122,6 +128,9 @@ const RULE = {
     three(`Few colours: at most ${LIMIT.colours} in a tile`, () => RULE.colours(ours, Object.keys(ours)), () => RULE.colours(today, Object.keys(today)), () => RULE.colours(spoil(G1, a => { for (let i = 0; i < NN; i++) a[i * 4 + 2] = i & 63; }), [G1]));
     const steps = ['grass', 'woodsfloor', 'heath', 'tilled'].flatMap(k => [0, 1, 2].slice(0, 2).flatMap(s => [0, 1, 2].slice(0, G10.MATS[k].variants).map(v => [name(k, s, v), name(k, s + 1, v), LIMIT.step])));
     three(`Told apart: neighbouring steps ${LIMIT.step} apart, crisp lawn and middle grass ${LIMIT.lawn}`, () => RULE.apart(ours, [...steps, [name('lawn', 2), G1, LIMIT.lawn]]), () => RULE.apart(today, [['Grass_Lo', 'Grass', LIMIT.step], ['Grass', 'Grass_Hi', LIMIT.step], ...(lawn ? [['Lawn_Hi', 'Grass', LIMIT.lawn]] : [])]), () => RULE.apart({ a: ours[G1], b: ours[name('grass', 1, 1)] }, [['a', 'b', LIMIT.step]]));
+    const all = [...[0, 1].map(k => [name('grass', k), name('grass', k + 1), LIMIT.step]), [name('lawn', 1), G1, LIMIT.lawn], [name('lawn', 2), G1, LIMIT.lawn]];
+    three(`Told apart all year: in each season the three grasses ${LIMIT.step} apart, kept and crisp lawn ${LIMIT.lawn} from middle grass`, () => RULE.year(ours, S, all), null, () => {
+      const W = JSON.parse(JSON.stringify(S)), g = W.rows.filter(r => r.tile === G1); W.rows.filter(r => r.tile === name('lawn', 1)).forEach((r, i) => { r.autumn = g[i % g.length].autumn; }); return RULE.year(ours, W, all); });
     three(`Nothing to point at: no half-metre square more than ${LIMIT.point} standard deviations from its tile`, () => RULE.point(ours, of('grass', 'lawn')), () => RULE.point(today, old('Grass')), () => RULE.point(spoil(G1, a => { for (let y = 100; y < 112; y++) for (let x = 60; x < 76; x++) a[(y * N + x) * 4] += 60; }), [G1]));
     three(`No rows: row averages spread at most ${LIMIT.rows} times as much as column averages`, () => RULE.rows(ours, FLAT), () => RULE.rows(today, old('Ripple', 'Foreshore')), () => RULE.rows(spoil(FLAT[1], a => { for (let y = 0; y < N; y++) if (y % 11 < 3) for (let x = 0; x < N; x++) a[(y * N + x) * 4 + 1] -= 12; }), [FLAT[1]]));
     const touch = []; for (const [k, M] of Object.entries(G10.MATS)) for (let s = 0; s < 3; s++) for (let a = 0; a < M.variants; a++) for (let b = 0; b < M.variants; b++) touch.push([name(k, s, a), name(k, s, b)]);

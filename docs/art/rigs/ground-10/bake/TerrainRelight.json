@@ -12,7 +12,7 @@
   "lib/pxKit8.js": "87b607ed2317d5cc32981c330cf6d9e5126cc2e4c1efac12f331284b0daeadf3",
   "terrainLight5.js": "7a2999ce088182560b8bafbae85bd13a95fdb2fb32d8f824269d7214a9797385",
   "terrainLight6.js": "f1fd93c0eeb85385182e3ed545dcd6a430f8a33341c52f729f58e6519bcc80f1",
-  "groundRig10.js": "6be9b1e92bfc91c4ecde4c290077fddee78490f13d86ed367f55bf61244d83d9"
+  "groundRig10.js": "4a2f0352e31311c152249fde595b40c4c242dcd9185d7d31a3ca1fef399f7d4f"
  },
  "size": 256,
  "ladder": [
@@ -308,26 +308,26 @@
     "#4d602d",
     "#5d6833",
     "#777a47",
-    "#424a31",
-    "#555b37",
-    "#6a6e3e",
-    "#767442",
-    "#8a8251",
-    "#38442b",
-    "#47532f",
-    "#586433",
-    "#666b38",
-    "#7c7b49"
+    "#36432c",
+    "#455330",
+    "#556335",
+    "#636a3a",
+    "#797a4b",
+    "#303f28",
+    "#3c4d2a",
+    "#4a5c2e",
+    "#596434",
+    "#717545"
    ],
-   "heightMin": 0,
-   "heightMax": 0.7150617241859436,
-   "heightRange": 0.7150617241859436,
-   "pondMax": 0.49838024377822876,
+   "heightMin": 0.03696639835834503,
+   "heightMax": 0.4756479859352112,
+   "heightRange": 0.43868158757686615,
+   "pondMax": 0.20601671934127808,
    "sha256": {
-    "albedo": "135f04561bc40b7ea53ed00c943c6360c4df6781ce764e0f30ded68b29ce731e",
-    "normal": "16dda8fd921c1dfea7b0295061d01d83b28316adac78278ac79c5324801b3ca9",
-    "light": "538670607eedbed80cee80fbe3c3a738f307d7b9912f4266cf96a6238afd294c",
-    "detail": "1f21174a7e1cba849315b43648f092a3edcf0374626411e4d781d249a59e2e11"
+    "albedo": "314b6468a6335a200a982c84e4ea71cc50a7862e8a14d4722e3372d8f42f3bfb",
+    "normal": "d11c41d6b4d3fda5dce96cc24f5c690a991a21b28dd777bc3758ecd0c19b99ff",
+    "light": "08dbab26bdb9477bd3806094755e5fc2ad48f1c320245850bd471214e5c7a72b",
+    "detail": "c0b0cb3527f5103bcda02b347cb0742b2dc0db01a682bee18711e6757e45c9f9"
    }
   },
   {
@@ -355,26 +355,26 @@
     "#4d602d",
     "#5d6833",
     "#777a47",
-    "#424a31",
-    "#555b37",
-    "#6a6e3e",
-    "#767442",
-    "#8a8251",
-    "#38442b",
-    "#47532f",
-    "#586433",
-    "#666b38",
-    "#7c7b49"
+    "#36432c",
+    "#455330",
+    "#556335",
+    "#636a3a",
+    "#797a4b",
+    "#303f28",
+    "#3c4d2a",
+    "#4a5c2e",
+    "#596434",
+    "#717545"
    ],
-   "heightMin": 0,
-   "heightMax": 0.7116049528121948,
-   "heightRange": 0.7116049528121948,
-   "pondMax": 0.5055345892906189,
+   "heightMin": 0.0630783960223198,
+   "heightMax": 0.4756479859352112,
+   "heightRange": 0.4125695899128914,
+   "pondMax": 0.21014824509620667,
    "sha256": {
-    "albedo": "8f61c7eb3588be9a564607447c56a0eb4decf3c520167807a3d00c336d9d2792",
-    "normal": "c36ca0bfb425decce07434de1f597c0da9631379febf68460b8dd93e7dd089fc",
-    "light": "7c6777228abb723b4c4dbd5833f1197541ada01cc6d7ea3062a54155a5f9784f",
-    "detail": "5ab33563f2fe525c8835ea51a9eda7a2ea54d4f4aa3db0e8436b678caaba4cf3"
+    "albedo": "278c2040c62330a3be778b3e7377fb35351d0915243dcf8ab51bdfdd91d29e53",
+    "normal": "cce79c81f3aa4564a7931d819782d4da0cf7ff39f690768090b2e8200d0e1753",
+    "light": "7b0c50dc324390b3428abfab96bd4bce65c2e2c29ff460c17ec797ae0404d937",
+    "detail": "e73492a05fbcf8563d271c3f6ab40e60e1f0299f5d68999ce74995497896b318"
    }
   },
   {
@@ -402,26 +402,26 @@
     "#4d602d",
     "#5d6833",
     "#777a47",
-    "#424a31",
-    "#555b37",
-    "#6a6e3e",
-    "#767442",
-    "#8a8251",
-    "#38442b",
-    "#47532f",
-    "#586433",
-    "#666b38",
-    "#7c7b49"
+    "#36432c",
+    "#455330",
+    "#556335",
+    "#636a3a",
+    "#797a4b",
+    "#303f28",
+    "#3c4d2a",
+    "#4a5c2e",
+    "#596434",
+    "#717545"
    ],
-   "heightMin": 0,
-   "heightMax": 0.7170370221138,
-   "heightRange": 0.7170370221138,
-   "pondMax": 0.526184618473053,
+   "heightMin": 0.0630783960223198,
+   "heightMax": 0.47897598147392273,
+   "heightRange": 0.41589758545160294,
+   "pondMax": 0.18763208389282227,
    "sha256": {
-    "albedo": "75be57e8dcf18cb5caf55f6a1ef6e8bd976540880f67aeb4dedcf05fdcf25ba4",
-    "normal": "531010d0fc21d4efc27844e82942e6206ffe92a30322bae85b442baac68d9238",
-    "light": "4e1d7673918626fcbc90cb309759c68326096216000d649b18abad960d8391b7",
-    "detail": "dddb58a69f261bb30013ebe5c8405250022634934e312975c1aefc795b37c7b3"
+    "albedo": "8162a630fde3eb802a413b95328fe53ff9082ccabce81d6d31e52a4c163af828",
+    "normal": "8f8c89ff14195571cb0e31921b7beb48805a907afd43be2f7aa777558944e46f",
+    "light": "ebd30c8ab2e18681d9d528368a0f18b62268ffc2e12b7c4582986869ba5cd994",
+    "detail": "70b6e6d4e0e2a36adeebdb2a55b08d82c4bda296dab54be765083bd6ebbe1b9e"
    }
   },
   {

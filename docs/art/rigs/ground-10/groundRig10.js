@@ -37,17 +37,17 @@
     // wild grass: worn turf, sward, rank meadow
     thinA: [CL.VEG, .6, '#717a43', '#667041', '#746e49', '#857b5d'], thinB: [CL.VEG, .6, '#7c8149', '#707946', '#7f774e', '#8d8263'], thinC: [CL.VEG, .6, '#66703f', '#5d683d', '#6a6746', '#7b7258'],
     soil: [CL.SOIL, .6, '#7b684b', '#78684b', '#75654b', '#7a6c55'],
-    turfA: [CL.VEG, .62, '#5b6d33', '#4c6030', '#66673a', '#847a56'], turfB: [CL.VEG, .62, '#697737', '#546830', '#777141', '#8d825c'], turfC: [CL.VEG, .62, '#506531', '#465b30', '#5a613a', '#7a7152'],
-    turfD: [CL.VEG, .62, '#7c7d43', '#5b6f35', '#827748', '#948962'],
-    rankA: [CL.VEG, .66, '#4e5e2f', '#3b5029', '#5f5f38', '#766c49'], rankB: [CL.VEG, .66, '#5b6832', '#445829', '#6d6b3d', '#807550'], rankC: [CL.VEG, .66, '#44562d', '#344829', '#505636', '#6b6346'],
-    rankD: [CL.VEG, .66, '#6a6f39', '#4d602d', '#777042', '#887d57'],
-    straw: [CL.LITTER, .6, '#837c49', '#6a6e3e', '#867b48', '#928761'], seed: [CL.LITTER, .6, '#73723f', '#586433', '#7d7344', '#8c815b'],
+    turfA: [CL.VEG, .62, '#5b6d33', '#4c6030', '#69663a', '#80744f'], turfB: [CL.VEG, .62, '#697737', '#546830', '#746f3f', '#8b7f5a'], turfC: [CL.VEG, .62, '#506531', '#465b30', '#57613a', '#746a4b'],
+    turfD: [CL.VEG, .62, '#7c7d43', '#5b6f35', '#85794a', '#958a63'],
+    rankA: [CL.VEG, .66, '#4e5e2f', '#3b5029', '#6f6640', '#716644'], rankB: [CL.VEG, .66, '#5b6832', '#445829', '#7f7247', '#7f734d'], rankC: [CL.VEG, .66, '#44562d', '#344829', '#5d5e3a', '#61583d'],
+    rankD: [CL.VEG, .66, '#6a6f39', '#4d602d', '#8b7d4e', '#8a7e57'],
+    straw: [CL.LITTER, .6, '#837c49', '#556335', '#948651', '#968b64'], seed: [CL.LITTER, .6, '#73723f', '#4a5c2e', '#85784a', '#8c815b'],
     // mown grass
-    letA: [CL.VEG, .62, '#637636', '#54693a', '#6b6d41', '#86805c'], letB: [CL.VEG, .62, '#727f3b', '#5e7139', '#797546', '#908761'], letC: [CL.VEG, .62, '#566a35', '#4b6038', '#5f653f', '#7b7556'],
-    keptA: [CL.VEG, .62, '#698338', '#58733a', '#6c7442', '#89845f'], keptB: [CL.VEG, .62, '#75893c', '#617b3c', '#777a47', '#918a63'], keptC: [CL.VEG, .62, '#5f7937', '#516b39', '#636d40', '#817c5a'],
-    cutA: [CL.VEG, .62, '#6d873f', '#648140', '#747e47', '#8d8962'], cutB: [CL.VEG, .62, '#748c41', '#6a8742', '#7b834a', '#928d65'], cutC: [CL.VEG, .62, '#66803e', '#5e7a3e', '#6d7845', '#88845f'],
-    clover: [CL.VEG, .62, '#577538', '#4c6a3a', '#5b683e', '#7e795a'], moss: [CL.VEG, .62, '#697637', '#5a6d35', '#676e3c', '#7e7a54'],
-    head: [CL.VEG, 0, ['#5d7a40', '#6b8544', '#75893c', '#838f45', '#92984f'], ['#546a3f', '#66804a', '#7d9459', '#8da267', '#9bad74'], ['#6a6d4e', '#7f7f5a', '#949068', '#a49e74', '#b2ab82'], ['#6c6a52', '#7f7b5e', '#928b66', '#a09870', '#ada47c']],
+    letA: [CL.VEG, .62, '#637636', '#54693a', '#5f693d', '#837c5c'], letB: [CL.VEG, .62, '#727f3b', '#5e7139', '#6b7140', '#8a8363'], letC: [CL.VEG, .62, '#566a35', '#4b6038', '#55613b', '#797255'],
+    keptA: [CL.VEG, .62, '#698338', '#58733a', '#5d723c', '#868061'], keptB: [CL.VEG, .62, '#75893c', '#617b3c', '#687a41', '#8b8567'], keptC: [CL.VEG, .62, '#5f7937', '#516b39', '#556a3a', '#807a5c'],
+    cutA: [CL.VEG, .62, '#6d873f', '#648140', '#667b40', '#8c8562'], cutB: [CL.VEG, .62, '#748c41', '#6a8742', '#6d8243', '#8f8865'], cutC: [CL.VEG, .62, '#66803e', '#5e7a3e', '#5f743e', '#88815f'],
+    clover: [CL.VEG, .62, '#577538', '#4c6a3a', '#50663b', '#7e785b'], moss: [CL.VEG, .62, '#697637', '#5a6d35', '#5b693a', '#777355'],
+    head: [CL.VEG, 0, ['#5d7a40', '#6b8544', '#75893c', '#838f45', '#92984f'], ['#546a3f', '#66804a', '#7d9459', '#8da267', '#9bad74'], ['#5c6a47', '#6e7b51', '#848c5e', '#969c6b', '#a5a978'], ['#6b6750', '#7b765c', '#8b8567', '#989170', '#a39b79']],
     // under the trees
     woodA: [CL.VEG, .62, '#5c6236', '#505a35', '#63593a', '#6c6249'], woodB: [CL.VEG, .62, '#676a3b', '#596339', '#6f613d', '#766a4e'], woodC: [CL.VEG, .62, '#50552f', '#464f31', '#574f35', '#605743'],
     duffA: [CL.LITTER, .62, '#5f4d39', '#5b4a37', '#614c36', '#64543f'], duffB: [CL.LITTER, .62, '#6d5840', '#68543d', '#70563a', '#705e47'], duffC: [CL.LITTER, .62, '#51422f', '#4e4030', '#523f2e', '#574a38'],
@@ -128,7 +128,7 @@
         for (let gy = 0; gy < n; gy++) for (let gx = 0; gx < n; gx++) {
           const inner = gx * p >= g && (gx + 1) * p <= N - g && gy * p >= g && (gy + 1) * p <= N - g, sd = seed + salt * 101 + (inner ? variant * VSEED : 0);
           const h = (k) => hash2(gx, gy, sd + k * 17);
-          const s = { x: Math.floor((gx + .5 + (h(1) - .5) * jit) * p) & 255, y: Math.floor((gy + .5 + (h(2) - .5) * jit) * p) & 255, r: h(3), r2: h(4), r3: h(5), h, id: (sd * 31 + gy * n + gx) | 0 };
+          const s = { inner, x: Math.floor((gx + .5 + (h(1) - .5) * jit) * p) & 255, y: Math.floor((gy + .5 + (h(2) - .5) * jit) * p) & 255, r: h(3), r2: h(4), r3: h(5), h, id: (sd * 31 + gy * n + gx) | 0 };
           if (!fn || fn(s)) out.push(s);
         }
         return out;
@@ -205,7 +205,7 @@
 
   // ---- the materials ---------------------------------------------------------------------------------------------
   const MATS = {
-    grass: { name: 'Grass', variants: 3, relief: 2, round: [2, 2, 1], chunkOffset: true, seeds: [1388, 2440, 3856],
+    grass: { name: 'Grass', variants: 3, relief: 2, round: [2, 2, 2], chunkOffset: true, seeds: [1388, 2440, 3948],
       steps: ['thin turf: short, worn, soil showing evenly', 'sward: calm and full', 'rank meadow: deep and coarse, straw and seed heads lying in it'],
       paint(c, st) {
         const t = c.t;
@@ -219,15 +219,22 @@
           sward(c, { cells: 17, salt: 20, pitch: 7, reach: 11, cut: [-.7, .8], ragged: .9, w: [8, 12], b: 4, L: 3, teeth: .55, lean: 1, tones: [C, A, B], blades: [A, B, D], litP: .5, run: 4, h: .11 });
         } else {
           const A = c.pal('rankA'), B = c.pal('rankB'), C = c.pal('rankC'), D = c.pal('rankD'), S = c.pal('straw'), H = c.pal('seed'); t.fill(A, 2, 0);
-          sward(c, { cells: 15, salt: 30, pitch: 8, reach: 17, cut: [-.75, .75], ragged: 1.2, w: [10, 16], b: 5, L: 7, teeth: .55, lean: 2, tones: [C, A, B], blades: [A, B, D], alt: H, altP: .14, litP: .5, run: 7, h: .3 });
-          /* the long grass that has gone over: a lock of it lodged one way, laid blade against blade so it reads as one soft shape,
-             with a blade or two of it paler and one of them straw, some still carrying a head */
-          for (const s of c.sites(19, .95, 40, 13)) {
-            const left = s.r3 < .5, a = (left ? 0 : Math.PI) + (s.r2 - .5) * 1.3, bend = (left ? 1 : -1) * (.03 + s.h(6) * .05), n = 4 + Math.floor(s.h(8) * 4), dry = Math.floor(s.h(7) * n * 1.15), L0 = 9 + s.h(9) * 7;
+          sward(c, { cells: 15, salt: 30, pitch: 8, reach: 17, cut: [-.8, .55], ragged: 1.2, w: [10, 16], b: 5, L: 7, teeth: .55, lean: 2, tones: [C, A, B], blades: [A, B, D], alt: H, altP: .14, litP: .5, run: 7, h: .16 });
+          /* the long grass that has gone over lies in a few laid patches two or three metres wide, each combed its own way, with
+             plain meadow between. They keep clear of the tile's edges, so each of the three tiles has its own */
+          const h = (k) => hash2(k, 7, c.seed + 4001 + c.variant * VSEED), laid = [];
+          for (let k = 0; k < 400 && laid.length < [3, 2, 3][c.variant]; k += 10) {
+            const x = 54 + h(k) * 148, y = 46 + h(k + 5) * 164; if (laid.some(q => Math.hypot(q.x - x, (q.y - y) * 1.3) < 84)) continue;
+            laid.push({ x, y, rx: 30 + h(k + 1) * 14, ry: 19 + h(k + 2) * 10, a: (h(k + 3) < .5 ? 0 : Math.PI) + (h(k + 4) - .5) * 1.1 });
+          }
+          for (const s of c.sites(10, .95, 40, 17)) {
+            let on = null, d = 1; if (s.inner) for (const q of laid) { const e = Math.hypot((q.x - s.x) / q.rx, (q.y - s.y) / q.ry) + (s.h(5) - .5) * .4; if (e < d) { d = e; on = q; } }
+            if (!on) continue;
+            const a = on.a + (s.r2 - .5) * .5, bend = (Math.cos(a) > 0 ? 1 : -1) * (.015 + s.h(6) * .03), n = 4 + Math.floor(s.h(8) * 4), L0 = 9 + s.h(9) * 8, dry = s.r3 < .3 ? Math.floor(s.h(7) * n) : -1;
             for (let q = 0; q < n; q++) {
-              const u = (q + .5) / n * 2 - 1, L = L0 * (1 - .45 * u * u) * (.8 + .4 * s.h(40 + q)), edge = s.h(50 + q), p = q === dry ? S : edge > .72 ? D : edge > .55 ? H : B;
-              const x = s.x - Math.cos(a) * L0 / 2 + (s.h(20 + q) - .5) * 3, y = s.y - Math.sin(a) * L0 / 2 + (q - n / 2) * 1.25;
-              const e = stroke(c, x, y, a - bend * L / 2, L, p, 2, .34, 60 + s.r * .5 + q * .01, bend); if (p === S && s.h(70 + q) < .45) stamp(c, e[0], e[1], ['oo', 'oo'], S, 2, .4, 61);
+              const u = (q + .5) / n * 2 - 1, L = L0 * (1 - .4 * u * u) * (.8 + .4 * s.h(40 + q)), edge = s.h(50 + q), p = q === dry ? S : edge > .8 ? H : edge > .6 ? D : B;
+              const x = s.x - Math.cos(a) * L0 / 2 + (s.h(20 + q) - .5) * 5, y = s.y - Math.sin(a) * L0 / 2 + (q - n / 2) * 1.1;
+              stroke(c, x, y, a - bend * L / 2, L, p, 2, .24, 60 + s.r * .5 + q * .01, bend);
             }
           }
         }
