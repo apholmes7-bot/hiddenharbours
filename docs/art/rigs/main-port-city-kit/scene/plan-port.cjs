@@ -78,7 +78,7 @@ module.exports = (plans, { DROP, BRICK, SLAB, street, setts, paving, promenade, 
     paving('net_ground', 'shell', [[441, 8.4], [543, 8.4]], 12.4, [], 'net'), setts('trailer_yard', [[592, 7], [X.end + 12.4, 7]], 15.4, 'flat'), setts('trailer_gate', [[640, 10], [640, 17]], 5, 'flat'),
     ...['forecourt', 'mole_gate', 'mole_yard', 'mole_apron', 'garden_w'].map(n => moved(road(mole, n), ...MOLE)), paving('yacht_walk', 'slab', [[44, 205.1], [222.4, 205.1]], 2.2, [{ role: 'walk', w: .9, z: 0, surf: 'brick' }, { role: 'kerb', w: .25, z: .04 }], 'prom'), paving('mole_foot', 'slab', [[45, 219.9], [80.4, 219.9]], 2.4), paving('apron_lip', 'slab', [[40, 229.9], [95, 229.9]], .8, [], 'corners'),
     // the step of a shop whose door stands across its corner
-    ...[[95.6, 28.75, 3.6], [81.2, 55.95, 3], [226, 28.75, 3.4], [306.6, 28.75, 3.2], [440.4, 28.75, 4.6], [531.2, 28.75, 3.2], [709.6, 28.75, 3.2]].map(([x, y, w], k) => paving('corner_' + k, 'slab', [[x - w / 2, y], [x + w / 2, y]], 2.2, [], 'corners')), paving('wood_glade', 'slab', [[21, 128], [35, 128]], 1.2, [], 'glade'),
+    ...[[95.6, 28.75, 3.6], [81.2, 55.95, 3], [226, 28.75, 3.4], [306.6, 28.75, 3.2], [440.4, 28.75, 4.6], [531.2, 28.75, 3.2], [709.6, 28.75, 3.2], [295.4, 28.75, 3.2], [255.35, 55.95, 3], [574.2, 12.75, 3.2], [72.8, 218.2, 3]].map(([x, y, w], k) => paving('corner_' + k, 'slab', [[x - w / 2, y], [x + w / 2, y]], 2.2, [], 'corners')), paving('wood_glade', 'slab', [[21, 128], [35, 128]], 1.2, [], 'glade'),
   ];
   routes.find(r => /mole_yard/.test(r.id)).pts[1][0] = 222.4; routes.find(r => /mole_apron/.test(r.id)).pts[1][0] = 222.4;
 

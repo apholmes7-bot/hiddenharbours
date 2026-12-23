@@ -23,18 +23,18 @@ The joined waterfront now stands in its own country: the first chart’s neck of
 
 | Mini region | Buildings | Boats | Vehicles | Villager cells | Trees |
 |---|---:|---:|---:|---:|---:|
-| Waterfront | 111 | 162 | 136 | 297 | 540 |
+| Waterfront | 111 | 162 | 135 | 297 | 533 |
 | 9 · North River bridge | 0 | 8 | 5 | 6 | 29 |
 | 10 · West River | 0 | 7 | 0 | 4 | 6 |
 | 11 · River shore | 2 | 6 | 0 | 5 | 113 |
 | 12 · Old streets | 15 | 0 | 10 | 27 | 58 |
 | 13 · Freight yards | 3 | 0 | 10 | 11 | 27 |
 | 14 · East River bridge | 0 | 12 | 4 | 12 | 9 |
-| 15 · Far bank | 7 | 0 | 8 | 6 | 58 |
+| 15 · Far bank | 7 | 0 | 9 | 6 | 58 |
 | 16 · Rocky Point | 0 | 5 | 3 | 9 | 65 |
 | 17 · Racetrack | 0 | 0 | 10 | 27 | 19 |
-| The rest | 24 | 74 | 40 | 63 | 4,456 |
-| **All** | **162** | **274** | **226** | **467** | **5,380** |
+| The rest | 24 | 74 | 39 | 63 | 4,455 |
+| **All** | **162** | **274** | **225** | **467** | **5,372** |
 
 “Waterfront” is the eight regions in the next section. “The rest” is the country between the cuts, shown in the whole picture only.
 
@@ -73,10 +73,10 @@ RGBA32, one facing, each cell once. The tile column counts each different 8 px t
 | Group | Cells | Whole pictures, MiB | Different 8 px tiles, MiB | Light, MiB |
 |---|---:|---:|---:|---:|
 | Buildings of the port’s own | 22 | 11.74 | 4.56 | 0.26 |
-| Bridges | 2 | 19.76 | 1.00 | 0.07 |
+| Bridges | 2 | 19.76 | 0.99 | 0.07 |
 | Racetrack | 34 | 1.46 | 0.52 | 0.00 |
 | Rail siding | 5 | 0.86 | 0.31 | 0.00 |
-| Pieces from other kits | 140 | 28.43 | 10.06 | 0.60 |
+| Pieces from other kits | 142 | 28.45 | 10.09 | 0.59 |
 
 The port’s own new art comes to 6.7 MiB, which brings the city to 33.8 of its 38. The last row is art other towns already use. It is not new, but this region must load it too.
 
@@ -86,9 +86,11 @@ The port’s own new art comes to 6.7 MiB, which brings the city to 33.8 of its 
 - **Streets run on.** The lanes that stopped at the waterfront’s top edge now come down from the old streets.
 - **One track under the four cranes.** Each stood on its own short piece of rail. One crane and a stack of boxes moved up to 2.4 m to meet it.
 - **A house out of the road.** The navy row house stood in the line of Cooper Street, now that the street runs through. It moved to the back row by the marinas. The first scene’s lean shed is left out, since it stood out on the back lane. It was never one of the 162.
+- **Paths to walk.** A river walk follows the North River from Main Street, through Battery Wood, to Route 91. Short paths lead to the small bay, the playing field and the lighthouse door.
 - **Trailers with their trucks.** Three that stood alone on the shore road are trucks now.
 - **Lines ashore.** Five more boats at the Fish Quay are tied up. The bows of three boats were open in the pictures and are closed, and the green buoys no longer rust orange.
-- Every other building, berth and boat is where it was.
+- **Small moves after a second look.** The Customs House stands 2.8 m further east, clear of the chart shop it cut into. The mole road opens on to the terminal yard, where a kerb had closed it. The power poles along the Long Quay stand between shop fronts, not before doors and signs.
+- Every other building and berth is where it was.
 
 ### What still reads wrong in the region
 
@@ -96,7 +98,7 @@ The port’s own new art comes to 6.7 MiB, which brings the city to 33.8 of its 
 - The rail shed, the barns and some of the garages have no lit window at dusk. River shore has no lamp at all, so it goes very dark.
 - The service station, the truck dealer and the sheds light up cool green-white at dusk, from their own kits, beside the town’s warm windows.
 - Two old-street houses keep a faint, thin orange line along the roof ridge at dusk.
-- The bridges’ brick walks read a little like planks, as they do on the town bridge they come from. Paving changes in a hard line at each bridge end.
+- The bridges’ brick walks read a little like planks, as they do on the town bridge they come from. Paving changes in a hard line at each bridge end, and where the highway turns into Boatyard Hill.
 - The clay of the racetrack repeats every 16 m.
 - The golf bunkers are regular ovals. People on docks cast no shade on the boards.
 - The stairs on the bunker tanks read as loose planks, and their handrails go orange at dusk.
@@ -137,15 +139,15 @@ A window over each join at exact 4×: wood to marinas ([day](proofs/waterfront/j
 
 | Mini region | Buildings | Boats and ships | Vehicles | Villager cells | Trees |
 |---|---:|---:|---:|---:|---:|
-| 1 · Battery Wood | 0 | 4 | 3 | 12 | 259 |
-| 2 · The marinas | 33 | 42 | 21 | 107 | 80 |
-| 3 · The Landing | 30 | 21 | 23 | 61 | 34 |
+| 1 · Battery Wood | 0 | 4 | 3 | 12 | 253 |
+| 2 · The marinas | 33 | 42 | 20 | 107 | 80 |
+| 3 · The Landing | 30 | 21 | 23 | 61 | 33 |
 | 4 · The Fish Quay | 17 | 22 | 19 | 31 | 3 |
 | 5 · The Long Quay | 25 | 18 | 53 | 33 | 6 |
 | 6 · The Passenger Mole | 6 | 32 | 17 | 53 | 158 |
 | 7 · The Fairway | 0 | 14 | 0 | 0 | 0 |
 | 8 · The Turning Basin | 0 | 9 | 0 | 0 | 0 |
-| **All** | **111** | **162** | **136** | **297** | **540** |
+| **All** | **111** | **162** | **135** | **297** | **533** |
 
 ### How the scenes were joined
 

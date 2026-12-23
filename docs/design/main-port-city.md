@@ -109,7 +109,7 @@ It also needs:
 
 ![The whole waterfront by day](../art/rigs/main-port-city-kit/proofs/waterfront/whole-day.png)
 
-The first key scene and the working harbour are one place: 741 × 264 m, drawn at the same scale and in the same view as the scene above, by day and [at dusk](../art/rigs/main-port-city-kit/proofs/waterfront/whole-dusk.png). One shore road, one promenade and one line of quay run through it. From the west: Battery Wood on its headland, the marinas, the Landing with the hotel, chapel and Exchange, the Fish Quay, and the Long Quay. The mole runs out from the foot of Battery Wood and shelters the marinas. It holds 111 buildings, 162 boats, 136 vehicles and 297 villager cells.
+The first key scene and the working harbour are one place: 741 × 264 m, drawn at the same scale and in the same view as the scene above, by day and [at dusk](../art/rigs/main-port-city-kit/proofs/waterfront/whole-dusk.png). One shore road, one promenade and one line of quay run through it. From the west: Battery Wood on its headland, the marinas, the Landing with the hotel, chapel and Exchange, the Fish Quay, and the Long Quay. The mole runs out from the foot of Battery Wood and shelters the marinas. It holds 111 buildings, 162 boats, 135 vehicles and 297 villager cells.
 
 Nine Mile Creek is the small harbour with one wharf. Finnigan’s Landing is where its fish, freight and visitors end up.
 
@@ -138,7 +138,7 @@ The cuts fall in the gaps between large buildings, or on open water. A few boats
 
 ![The whole region by day](../art/rigs/main-port-city-kit/proofs/region/whole-day.png)
 
-The waterfront now stands in its own country: 1,280 × 720 m, drawn from one plan at the same scale and in the same view, by day and [at dusk](../art/rigs/main-port-city-kit/proofs/region/whole-dusk.png). The picture above is one tenth of full size. It holds 162 buildings, 274 boats, 226 vehicles, 467 villager cells and about 5,400 trees.
+The waterfront now stands in its own country: 1,280 × 720 m, drawn from one plan at the same scale and in the same view, by day and [at dusk](../art/rigs/main-port-city-kit/proofs/region/whole-dusk.png). The picture above is one tenth of full size. It holds 162 buildings, 274 boats, 225 vehicles, 467 villager cells and about 5,400 trees.
 
 Nine more mini regions are cut from it at full size, beside the eight of the waterfront. Every edge joins to the pixel, and the waterfront’s own cuts still do.
 

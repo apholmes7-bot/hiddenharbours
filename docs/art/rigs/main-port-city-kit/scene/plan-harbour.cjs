@@ -65,7 +65,7 @@ module.exports = ({ DROP, BRICK, SLAB, street, setts, paving, I, at, row }) => {
       I('c_rope_coils', 6, 46.6), I('c_traps_low', 10, 45.6), I('c_net_pile', 14, 46), I('c_pallet_totes', 28, 45.6), I('c_fish_tubs', 31.4, 46), I('p_rene_haul', 35.2, 46.8), I('c_crates_stack', 41, 45.6), I('c_barrels', 44, 46), I('c_totes_loose', 57, 45.8), I('p_paul_boathook', 60, 46.8), I('c_net_frame', 88, 45.6), I('c_rope_coil', 93, 46.6), I('p_dan_rod', 104.4, 47.4), I('p_sam_rod', 102.6, 47.4), I('c_traps_low', 73.4, 46), I('b_gull_stand_e', 17.6, 46.8), I('b_gull_peck_se', 19, 46.4), I('b_gull_walk_w', 45.8, 44.6), I('b_gull_stand_sw', 64.8, 46.6), I('b_cormorant_stand', 99.6, 47.2),
       ...[3, 8.6, 27, 38, 59, 66, 88, 95, 106].map(x => I('piece_bollard', x, 47.5)), ...[18, 46, 74, 100].map(x => I('piece_lamppost', x, 46.6)),
       // out along the jetties
-      I('p_by_deckhand', 22.8, 53), I('c_traps_low', 21.4, 57), I('c_pallet_totes', 48.8, 52.6), I('c_plant_totes', 51.4, 56), I('p_by_mate', 50.4, 54), I('v_forklift_s', 49.6, 50.8), I('p_dougie_tote', 51.2, 59), I('p_nella_walk', 80.4, 52.4), I('c_fish_tubs', 80.8, 57.4),
+      I('p_by_deckhand', 22.8, 53), I('c_traps_low', 21.8, 57), I('c_pallet_totes', 48.8, 52.6), I('c_plant_totes', 51.4, 56), I('p_by_mate', 50.4, 54), I('v_forklift_s', 49.6, 50.8), I('p_dougie_tote', 51.2, 59), I('p_nella_walk', 80.4, 52.4), I('c_fish_tubs', 80.8, 57.4),
     ],
     water: [
       I('jetty_timber', 22, FE), I('jetty_steel', 50, FE), I('jetty_timber', 80, FE),

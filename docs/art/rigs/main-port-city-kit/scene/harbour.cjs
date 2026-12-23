@@ -122,8 +122,8 @@ const W = {
   // the quay wall, seen from the water. 18 m (576 px) or 15 m (480 px) a module; ends joined, so modules butt.
   quay_concrete: Q('concreteQuay', { stage: 'seasoned', fixtures: [{ kind: 'ringPost' }] }), quay_concrete_plain: Q('concreteQuay', { stage: 'seasoned', fittings: NONE, fixtures: [], variant: 2 }),
   quay_concrete_lamps: Q('concreteQuay', { stage: 'seasoned', variant: 1, fixtures: [{ kind: 'ringPost' }], marina: { items: [lampPost(-6, -1.0), lampPost(3, -1.0)] } }),
-  quay_block: Q('blockQuay', { stage: 'seasoned' }), quay_block_plain: Q('blockQuay', { stage: 'seasoned', fittings: NONE, fixtures: [], variant: 2 }),
-  quay_steel: Q('torbayQuay', { stage: 'weathered' }), quay_timber: Q('timberQuay', { stage: 'weathered' }),
+  quay_block: Q('blockQuay', { stage: 'seasoned', fixtures: [{ kind: 'ringPost' }] }), quay_block_plain: Q('blockQuay', { stage: 'seasoned', fittings: NONE, fixtures: [], variant: 2 }),
+  quay_steel: Q('torbayQuay', { stage: 'weathered', fixtures: [{ kind: 'ringPost' }] }), quay_timber: Q('timberQuay', { stage: 'weathered' }),
   // a jetty running south out of the quay (its long axis turned to the camera) and a concrete-decked one for bigger hulls
   jetty_timber: { fam: 'tallPier', dir: 2, o: { bays: 6, bayLen: 2.8, width: 4.2, ends: { px: 'join' }, stage: 'seasoned', marina: { items: [dockLight(-7.9, 1.7), dockLight(-7.9, -1.7)] } }, root: 'px' },
   jetty_short: { fam: 'tallPier', dir: 2, o: { bays: 3, bayLen: 2.8, width: 3.0, ends: { px: 'join' }, stage: 'seasoned' }, root: 'px' },
