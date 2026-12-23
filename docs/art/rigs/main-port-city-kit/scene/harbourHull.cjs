@@ -28,8 +28,11 @@ function patch(src, name) {
   if (!n) throw new Error(name + ': no fleet rasteriser found');
   return (out + src.slice(at)).replace(/BAYER\[x\s*&\s*3\]\[y\s*&\s*3\]/g, '(globalThis.__HG?0.5:$&)');
 }
+/* The gas tanker is authored at 16 px to the metre, half the fleet's scale. Her mesh is in metres, so she is drawn here at 32 by changing
+   the two constants her projection reads, in memory only. */
+const RESCALE = { 'tankerIsoRig.js': (s) => { const t = s.replace('const PX = 16, S = 16;', 'const PX = 32, S = 32;').replace('const W = 1920, H = 1600, cx = 960, cy = 880;', 'const W = 3840, H = 3200, cx = 1920, cy = 1760;'); if (t === s) throw new Error('tankerIsoRig.js: its scale constants have moved'); return t; } };
 const CTX = new Map();
-function hullCtx(file) { let c = CTX.get(file); if (c) return c; c = vm.createContext({ console }); vm.runInContext(patch(readRig(file), file), c, { filename: path.basename(file) }); CTX.set(file, c); return c; }
+function hullCtx(file) { let c = CTX.get(file); if (c) return c; let src = readRig(file); if (RESCALE[file]) src = RESCALE[file](src); c = vm.createContext({ console }); vm.runInContext(patch(src, file), c, { filename: path.basename(file) }); CTX.set(file, c); return c; }
 
 let _kit = null;   // the light law and the lamp bodies
 function kit() { if (_kit) return _kit; const c = vm.createContext({ console });
@@ -95,11 +98,12 @@ function render(spec) {
   const data = hullData(spec.asset), draft = spec.draft != null ? spec.draft : data ? data.draft : api.DWL;
   const fit = spec.fittings === false ? [] : fittings(data), extra = fit.concat(spec.cargo ? spec.cargo() : []).concat(spec.overlay ? capture(spec.overlay.file || spec.file, spec.overlay.call) : []);
   const fids = new Map(), faces = [], mats = [], face = new Int32Array(N).fill(-1), dep = new Float32Array(N).fill(1e9);
+  /* spec.nudge(face): a rig's own face moved a little in the depth test, for a plate that shows through another; see harbour.cjs */
   /* spec.back: shell plates on the far side (their outside is turned from the camera) pushed 0.3 m back in the depth test. The
      tug's own render lets that skin through the inside of her bulwark in dark teeth at dirs 1-3; pushed back it only fills gaps. */
   const th0 = spec.dir * Math.PI / 4, away = (f) => { const x = f.v.reduce((q, p) => q + p[0], 0) / f.v.length; return Math.abs(x) > 0.3 && Math.sign(x) * Math.sin(th0) > 0.3; };
   const pushed = (q) => spec.back ? q.map(f => spec.back.includes(f.mat) && away(f) ? Object.assign({}, f, { db: (f.db || 0) - 0.3 }) : f) : q;
-  c.__HG = { last: null, with: (fs2) => pushed(fs2).concat(extra), see(f, M) { this.last = f; if (!fids.has(f)) { fids.set(f, faces.length); faces.push(f); mats.push(M); } }, hit(i, d, f) { face[i] = fids.get(f); dep[i] = d; } };
+  c.__HG = { last: null, with: (fs2) => (spec.nudge ? pushed(fs2).map(spec.nudge) : pushed(fs2)).concat(extra), see(f, M) { this.last = f; if (!fids.has(f)) { fids.set(f, faces.length); faces.push(f); mats.push(M); } }, hit(i, d, f) { face[i] = fids.get(f); dep[i] = d; } };
   let day; try { day = new Uint8ClampedArray(api.render(spec.dir, Object.assign({ outline: false, keyline: false, flat: true }, spec.opts))); } finally { c.__HG = null; }
   const th = spec.dir * Math.PI / 4, C = { ct: Math.cos(th), st: Math.sin(th), se: SE, ce: CE, S, ox: cx, oy: cy };
   // height of every pixel above the keel datum, from the rig's own depth: v = up-screen metres, d = depth along the view

@@ -225,5 +225,5 @@
       if (o.load) { const w = 0.95, zl = zh - 2.7; for (const [a, b] of [[-w, -0.6], [w, -0.6], [w, 0.6], [-w, 0.6]]) stick(C, [hd[0], hd[1], zh], [hd[0] + a, hd[1] + b, zl + 1.35], 0.04, 'cream', { tag: 'crane.sling' }); box(C, hd[0] - 1.05, hd[0] + 1.05, hd[1] - 0.7, hd[1] + 0.7, zl, zl + 0.16, 'cord', { tag: 'load.pallet' }); for (const [a, b, h, m] of [[-1.0, 0.0, 1.15, 'lumber'], [0.02, 1.0, 0.95, 'cord']]) box(C, hd[0] + a, hd[0] + b, hd[1] - 0.62, hd[1] + 0.62, zl + 0.16, zl + 0.16 + h, m, { tag: 'load.crate', tex: TEX.box, s: { mat: m, tex: TEX.planks } }); } }
     lamp(C, 2.4 * ux, 2.4 * uy, zf + 2.5, '#fff0cf', 0.7, 9); C.dims = { w: 10.8, d: 9.4, h: zj, floor: 0 }; });
   // a pane switched off keeps its glass by day and has no night picture; the clock is the one thing the night picture draws in its own colour
-  root.CityLandmarks = { VERSION: '1.0.0', kinds: ['fl_hotel', 'fl_exchange', 'fl_chapel', 'fl_shed', 'fl_crane'] };
+  root.CityLandmarks = { VERSION: '1.0.0', kinds: ['fl_hotel', 'fl_exchange', 'fl_chapel', 'fl_shed', 'fl_crane'], lib: { def, slope, hip, chimney, dormer, south, rooms, gooseL, lantern, flagpole, WARM } };
 })(typeof globalThis === 'object' ? globalThis : this);
