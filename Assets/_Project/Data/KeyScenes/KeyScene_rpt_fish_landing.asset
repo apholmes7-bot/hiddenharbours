@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_fish_landing
   DisplayName: the fish landing
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 51510 bytes, sha256 712a10e33f50a5d1fd7183454a25e1c0afe7066cd95513424d2d17f87e996219, scene keyscene.rpt_fish_landing
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 52909 bytes, sha256 41e8ac78c3e1234299607239d3796fb65b74eceea9c5d895639862b3faf12173, scene keyscene.rpt_fish_landing
   Placed: 0
   Pieces:
   - Id: structure.rpt_truck_dock
@@ -297,8 +297,8 @@ MonoBehaviour:
   - Id: prop.rpt_landing_lamp
     Kind: setPiece
     Owner: 
-    Kit: fuelStopRig (pass 6)
-    Piece: lampPole
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: wharfLamp
     State: 
     At: {x: -114.916, y: -86.252}
     Z: 4
@@ -318,12 +318,16 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 4
     - Key: rpt.uv
       Value: '[-31,-15]'
-    - Key: rpt.reference
-      Value: SetPiece_lampPole
+    - Key: rpt.sizeM
+      Value: '[0.8,2,8.1]'
+    - Key: rpt.note
+      Value: 'the fuel stop''s lamp pole, redrawn in this kit''s finish at the same size and ground point, its lamp in the same place'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 4
   - Id: gull.rpt_landing_gull

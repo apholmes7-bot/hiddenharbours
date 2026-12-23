@@ -1,0 +1,137 @@
+{
+ "schema": "hidden-harbours/rpt-piece@1",
+ "generatedBy": "rice-point-kit/bake.cjs, RptHarbour 1.3 (Rice Point group A, 12-05: lamp kinds, rustic era)",
+ "key": "RptHarbour_wharfLamp_4",
+ "piece": "wharfLamp",
+ "kit": "RptHarbour (rice-point-kit/rptGear.js)",
+ "name": "A lamp on a pole",
+ "defType": "SetPieceDef",
+ "scenes": [
+  "keyscene.rpt_fish_landing"
+ ],
+ "ids": [
+  "prop.rpt_landing_lamp"
+ ],
+ "units": "metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. The piece stands square to the grid: the camera sees its roof and its south front.",
+ "sprite": {
+  "file": "RptHarbour_wharfLamp_4.png",
+  "w": 24,
+  "h": 206,
+  "pivotPx": [
+   12,
+   198
+  ],
+  "pivotUnity": [
+   0.5,
+   0.038835
+  ],
+  "ppu": 32,
+  "dir": 4,
+  "turnDeg": 0,
+  "night": null
+ },
+ "sizeM": {
+  "e": 0.8,
+  "n": 2,
+  "h": 8.1
+ },
+ "bounds": {
+  "e": [
+   -0.348,
+   0.348
+  ],
+  "n": [
+   -1.748,
+   0.34
+  ],
+  "z": [
+   0,
+   7.995
+  ]
+ },
+ "foot": [
+  0,
+  0
+ ],
+ "footM": [
+  -0.35,
+  0.35,
+  -0.35,
+  0.35
+ ],
+ "layer": "raised",
+ "walk": "solid",
+ "mount": "ground",
+ "colliders": [
+  {
+   "type": "polygon",
+   "blocks": "walk",
+   "pts": [
+    [
+     -0.35,
+     -0.35
+    ],
+    [
+     0.35,
+     -0.35
+    ],
+    [
+     0.35,
+     0.35
+    ],
+    [
+     -0.35,
+     0.35
+    ]
+   ]
+  }
+ ],
+ "sort": {
+  "southEdgeM": -0.35,
+  "pivotYOffsetUnits": -0.225,
+  "southBoundary": [
+   [
+    -0.35,
+    -0.35
+   ],
+   [
+    0.35,
+    -0.35
+   ]
+  ],
+  "note": "YSortSprite.SortPivotYOffset: the foot of its south front, as the Nine Mile Creek pieces. The piece is square to the grid, so one sort line holds along its whole front. A row that carries its own SortY in the record overrides this (see the manifest)."
+ },
+ "anchors": {},
+ "stations": [],
+ "door": null,
+ "era": "rustic",
+ "sign": null,
+ "options": {
+  "variant": 4
+ },
+ "light": {
+  "emitters": [],
+  "when": "dusk to dawn (the game’s lamp rule)",
+  "lights": [
+   {
+    "at": [
+     0,
+     -1.4,
+     7.52
+    ],
+    "px": [
+     12,
+     42.456
+    ],
+    "kind": "high-pressure sodium",
+    "colour": "#ffad5a",
+    "intensity": 0.9,
+    "reachM": 9,
+    "when": "night",
+    "castsShadows": true,
+    "onPole": true
+   }
+  ]
+ },
+ "residence": null
+}

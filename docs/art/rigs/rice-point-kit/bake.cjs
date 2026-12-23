@@ -201,7 +201,7 @@ function eraOf(K, sp, d) { if (!(K.building || K.sign || d.lamps.length)) return
 function sidecar(ctx, sp, d, f, P) {
   const K = kindOf(ctx, sp), col = colliders(ctx, sp), bb = bounds(d.model), pts = col.colliders.flatMap(c => c.pts), chain = southChain(col.colliders.length ? col.colliders[0].pts : []);
   const south = pts.length ? Math.min(...pts.map(p => p[1])) : bb.n[0];
-  const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(f, -l.p[0], -l.p[1], l.p[2]), kind: lampKind(l), colour: l.c, intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true }));
+  const lights = d.lamps.map(l => ({ at: [r3(-l.p[0]), r3(-l.p[1]), r3(l.p[2])], px: toPx(f, -l.p[0], -l.p[1], l.p[2]), kind: lampKind(l), colour: l.c, intensity: r3(l.I), reachM: r3(l.r), when: 'night', castsShadows: true, ...(l.onPole ? { onPole: true } : {}) }));
   const anchors = {}; for (const [k, a] of Object.entries(K.anchors || {})) { const [e, n] = turnPt(sp.rot, a[0], a[1]); anchors[k] = { at: [e, n, r3(a[2])], px: toPx(f, e, n, a[2]) }; }
   const square = !sp.rot, tile = sp.tile ? tileBlock(sp, f, P) : null;
   let mount = sp.first.standsOn || 'ground';
@@ -209,7 +209,7 @@ function sidecar(ctx, sp, d, f, P) {
     note: 'drawn about its anchor: the pivot is the hinge on the host’s wall; place it at the host row’s ground point plus the host’s anchor' }; }
   const side = { schema: 'hidden-harbours/rpt-piece@1', generatedBy: 'rice-point-kit/bake.cjs, ' + LIB + ' ' + ctx[LIB].revision, key: sp.name, piece: sp.piece, kit: sp.kit, name: K.label,
     defType: K.sign || K.building ? 'BuildingDef' : 'SetPieceDef', scenes: sp.scenes, ids: sp.ids,
-    units: 'metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. ' + (square ? 'The piece stands square to the grid: the camera sees its roof and its south front.' : sp.tile ? 'A tile of a run along the wharf’s face: drawn in the run’s own frame and turned ' + sp.rot + ' degrees counterclockwise onto the face, its pivot the deck edge at the tile’s middle (a deck tile: the deck’s centre line).' : 'The piece is turned ' + sp.rot + ' degrees counterclockwise off the grid.'),
+    units: 'metres, the region’s axes about the piece’s ground point (the pivot): +e east (right), +n north (away from the camera), +z up. ' + (K.hung ? 'The piece faces the water, dir ' + (sp.first.dir) + ' as its row says: it is drawn turned that way, so place it unturned.' : square ? 'The piece stands square to the grid: the camera sees its roof and its south front.' : sp.tile ? 'A tile of a run along the wharf’s face: drawn in the run’s own frame and turned ' + sp.rot + ' degrees counterclockwise onto the face, its pivot the deck edge at the tile’s middle (a deck tile: the deck’s centre line).' : 'The piece is turned ' + sp.rot + ' degrees counterclockwise off the grid.'),
     sprite: { file: sp.name + '.png', w: f.w, h: f.h, pivotPx: [f.px, f.py], pivotUnity: [+(f.px / f.w).toFixed(6), +((f.h - f.py) / f.h).toFixed(6)], ppu: PPU, dir: sp.dir, turnDeg: sp.rot, night: f.night ? sp.name + '_night.png' : null },
     sizeM: K.size ? { e: K.size[0], n: K.size[1], h: K.size[2] } : { e: r3(bb.e[1] - bb.e[0]), n: r3(bb.n[1] - bb.n[0]), h: r3(bb.z[1] - bb.z[0]) },
     bounds: bb, foot: [0, 0], footM: K.foot, layer: LAYER[sp.piece] || K.layer || 'raised', walk: col.walk, mount, colliders: col.colliders,

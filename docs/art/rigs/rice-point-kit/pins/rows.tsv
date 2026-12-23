@@ -12,6 +12,13 @@ prop.rpt_bollard_face_4	keyscene.rpt_wharf	RptHarbour_bollard
 prop.rpt_bollard_face_5	keyscene.rpt_wharf	RptHarbour_bollard
 prop.rpt_bollard_end_1	keyscene.rpt_wharf	RptHarbour_bollard
 prop.rpt_bollard_end_2	keyscene.rpt_wharf	RptHarbour_bollard
+ladder.rpt_face_north	keyscene.rpt_wharf	RptHarbour_faceLadder_1
+ladder.rpt_face_south	keyscene.rpt_wharf	RptHarbour_faceLadder_2
+ladder.rpt_end	keyscene.rpt_wharf	RptHarbour_faceLadder_3
+ladder.rpt_inner	keyscene.rpt_wharf	RptHarbour_faceLadder_4
+prop.rpt_wharf_lamp_1	keyscene.rpt_wharf	RptHarbour_wharfLamp_1
+prop.rpt_wharf_lamp_2	keyscene.rpt_wharf	RptHarbour_wharfLamp_2
+prop.rpt_wharf_lamp_3	keyscene.rpt_wharf	RptHarbour_wharfLamp_3
 prop.rpt_head_derrick	keyscene.rpt_wharf	RptHarbour_derrick
 shed.rpt_head_shed	keyscene.rpt_wharf	RptHarbour_gearStore
 structure.rpt_ice_house	keyscene.rpt_wharf	RptHarbour_iceHouse
@@ -22,6 +29,7 @@ prop.rpt_head_totes_3	keyscene.rpt_wharf	RptHarbour_toteTower_3
 prop.rpt_head_fish_boxes	keyscene.rpt_wharf	RptHarbour_slatCrates
 prop.rpt_head_trawl_doors	keyscene.rpt_wharf	RptHarbour_oneDoor_1
 prop.rpt_head_net_pile	keyscene.rpt_wharf	RptHarbour_netHeap_1
+prop.rpt_fuel_bowser	keyscene.rpt_wharf	RptHarbour_dieselPump
 prop.rpt_deck_wet_1	keyscene.rpt_wharf	RptHarbour_deckWet
 prop.rpt_deck_scales_1	keyscene.rpt_wharf	RptHarbour_deckScales
 prop.rpt_gear_tubs_1	keyscene.rpt_wharf	RptHarbour_gearTubs
@@ -72,6 +80,7 @@ prop.rpt_landing_pallet_1	keyscene.rpt_fish_landing	RptHarbour_palletPair_1
 prop.rpt_landing_pallet_2	keyscene.rpt_fish_landing	RptHarbour_palletPair_2
 prop.rpt_landing_totes	keyscene.rpt_fish_landing	RptHarbour_toteTower_4
 prop.rpt_landing_scale	keyscene.rpt_fish_landing	RptHarbour_tripodScale
+prop.rpt_landing_lamp	keyscene.rpt_fish_landing	RptHarbour_wharfLamp_4
 prop.rpt_gear_boxes_3	keyscene.rpt_fish_landing	RptHarbour_gearBoxes
 prop.rpt_gear_pallets_2	keyscene.rpt_fish_landing	RptHarbour_gearPallets
 prop.rpt_gear_bench_3	keyscene.rpt_fish_landing	RptHarbour_gearBench
@@ -79,14 +88,6 @@ prop.rpt_gear_cart_2	keyscene.rpt_fish_landing	RptHarbour_gearCart
 prop.rpt_yard_mud_3	keyscene.rpt_fish_landing	RptHarbour_yardMud
 prop.rpt_cove_house_wood	keyscene.rpt_road_in	RptHarbour_stakedWood_2
 prop.rpt_point_house_wood	keyscene.rpt_point_ledges	RptHarbour_stakedWood_3
-ladder.rpt_face_north	keyscene.rpt_wharf	-
-ladder.rpt_face_south	keyscene.rpt_wharf	-
-ladder.rpt_end	keyscene.rpt_wharf	-
-ladder.rpt_inner	keyscene.rpt_wharf	-
-prop.rpt_wharf_lamp_1	keyscene.rpt_wharf	-
-prop.rpt_wharf_lamp_2	keyscene.rpt_wharf	-
-prop.rpt_wharf_lamp_3	keyscene.rpt_wharf	-
-prop.rpt_fuel_bowser	keyscene.rpt_wharf	-
 prop.rpt_water_standpipe	keyscene.rpt_wharf	-
 gull.rpt_wharf_gull_1	keyscene.rpt_wharf	-
 gull.rpt_wharf_gull_2	keyscene.rpt_wharf	-
@@ -95,7 +96,6 @@ structure.rpt_truck_dock	keyscene.rpt_fish_landing	-
 structure.rpt_time_clock	keyscene.rpt_fish_landing	-
 vehicle.rpt_landing_dually	keyscene.rpt_fish_landing	-
 vehicle.rpt_landing_forklift	keyscene.rpt_fish_landing	-
-prop.rpt_landing_lamp	keyscene.rpt_fish_landing	-
 gull.rpt_landing_gull	keyscene.rpt_fish_landing	-
 structure.rpt_strand_house	keyscene.rpt_road_in	-
 prop.rpt_strand_house_mailbox	keyscene.rpt_road_in	-

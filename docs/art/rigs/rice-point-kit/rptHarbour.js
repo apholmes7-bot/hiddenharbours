@@ -137,7 +137,7 @@
      lamp is in the piece's lamp list); nothing of it is painted into the night picture */
   /* a lamp of a kind (the ruling of 12-05, rounds 5 and 6): its colour is its kind's, and the kind goes with it to the sidecar.
      Every Rice Point building is rustic (round 7: the old wharf sheds and buyers, the older houses): a painted board lit by warm
-     lamps over it, so every lamp here is incandescent. Sodium is for a lamp on a pole, and Rice Point has none. No light is
+     lamps over it, so every lamp here is incandescent. Sodium is for a lamp on a pole: rptGear's wharfLamp. No light is
      painted. */
   const LAMPS = { incandescent: '#ffd9a0', 'high-pressure sodium': '#ffad5a' };
   function lampOf(C, kind, e, n, z, I, r) { if (!LAMPS[kind]) throw new Error('rptHarbour: no lamp kind ' + kind); lamp(C, e, n, z, LAMPS[kind], I, r); C.lamps[C.lamps.length - 1].kind = kind; }

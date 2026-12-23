@@ -93,6 +93,15 @@ Layers: `raised` sorts with people; `ground` lies under them; `deckFlat` lies on
 | RptHarbour_stakedWood_2 | 72 x 33 | 36, 27 | blocks [-1.1, 1.1, -0.3, 0.3] | raised | -0.3 |
 | RptHarbour_stakedWood_3 | 72 x 34 | 36, 28 | blocks [-1.1, 1.1, -0.3, 0.3] | raised | -0.3 |
 | RptHarbour_tripodScale | 40 x 62 | 20, 54 | blocks [-0.55, 0.55, -0.4, 0.4] | raised | -0.4 |
+| RptHarbour_wharfLamp_1 | 24 x 206 | 12, 198 | blocks [-0.35, 0.35, -0.35, 0.35] | raised | -0.35 |
+| RptHarbour_wharfLamp_2 | 24 x 206 | 12, 198 | blocks [-0.35, 0.35, -0.35, 0.35] | raised | -0.35 |
+| RptHarbour_wharfLamp_3 | 24 x 206 | 12, 198 | blocks [-0.35, 0.35, -0.35, 0.35] | raised | -0.35 |
+| RptHarbour_wharfLamp_4 | 24 x 206 | 12, 198 | blocks [-0.35, 0.35, -0.35, 0.35] | raised | -0.35 |
+| RptHarbour_faceLadder_1 | 26 x 169 | 10, 7 | none | raised | -0.456 |
+| RptHarbour_faceLadder_2 | 26 x 169 | 10, 7 | none | raised | -0.456 |
+| RptHarbour_faceLadder_3 | 26 x 169 | 16, 7 | none | raised | -0.456 |
+| RptHarbour_faceLadder_4 | 25 x 19 | 15, 11 | none | raised | -0.276 |
+| RptHarbour_dieselPump | 32 x 45 | 16, 34 | blocks its turned plinth, 0.72 x 0.6 | raised | -0.467 |
 | RptHarbour_yardBoat | 175 x 78 | 88, 53 | blocks [-2.8, 2.8, -1, 1] | raised | -1 |
 | RptHarbour_yardCribbing | 96 x 66 | 47, 48 | blocks [-1.6, 1.6, -0.85, 0.85] | raised | -0.85 |
 | RptHarbour_yardMud | 149 x 56 | 75, 28 | none | ground | -1.34 |
@@ -125,12 +134,25 @@ carry the ladder recesses.
 point: `mendRack`, `officeBench`, `netHeap`, `windReel`, `toteTower`, `oneDoor`, `slatCrates`, `palletPair`, `stakedWood` and `tripodScale`. The shared sheets are untouched, because
 St Peters and Nine Mile Creek use them too. The scale's dial has no figures on it.
 
+**The lamp poles, ladders and fuel pump.** The nine rows that used the fuel stop's lamp pole, the wharf fender kit's ladder and the fuel storage kit's diesel
+pump now have this kit's own pictures, at the same place, size and facing. The originals are untouched. The game used those three as more than pictures, so
+the game side must connect these (nothing was changed there):
+
+- *Lamps* (`wharfLamp_1` to `_4`). The light hangs at (0, -1.4, 7.52), the same as the old pole's, high-pressure sodium, reach 9 m, and it is in each sidecar.
+  The code that lights the fuel stop's poles looks for a piece called `lampPole`, so it will not find these: use the sidecar's light. No light is painted.
+- *Ladders* (`faceLadder_1` and `_2` face southeast, `_3` southwest, `_4` northwest). Drawn already turned, so place them unturned. The pivot is the deck edge. The old
+  ladder has a set-piece Def (`prop.wharf_ladder_nmc`) and a height picture (`SetPiece_wharfLadderNmc_height.png`) for the waterline: these have neither, and need
+  a height picture made if the tide is to wet them the same way. `_4` hangs on the far side of the deck, so only its head is drawn; the old picture
+  showed the whole ladder lying over the planks.
+- *Pump* (`dieselPump`). Drawn already turned southeast. It has no fuel container Def: `fuelstore.diesel_pump_ssingle` still names the old picture, so fuelling
+  needs that Def or a new one pointed at this. The hose starts at the `hose` anchor in the sidecar, (-0.304, -0.304, 1.37); it is not in the picture.
+
 **The sand drift** (`wreckDrift`) is one picture 35 m long. It blocks nothing and sorts in front of the wreck: it covers the edge where her bottom meets the
 beach, and she blocks what is behind them.
 
 ## 4. Lamps and night
 
-Every lamp is warm (incandescent, `#ffd9a0`) and stands where it stood; none is painted lit. Metres about the ground point (east, north, up):
+Every building's lamp is warm (incandescent, `#ffd9a0`) and stands where it stood; the four on poles are sodium (section 3); none is painted lit. Metres about the ground point (east, north, up):
 
 | building | lamps | kind | night picture |
 |---|---|---|---|
@@ -168,13 +190,13 @@ the size of the day picture. That folder is outside this kit's reach: copy them 
 
 ## 7. Memory
 
-Four bytes a pixel, night pictures counted: 9.64 MB before, 12.48 MB after. Wharf and works 4.51 to 6.46, landing 0.17 to 0.18, shore 0.02 to 0.63, road
+Four bytes a pixel, night pictures counted: 9.64 MB before, 12.62 MB after. Wharf and works 4.51 to 6.59, landing 0.17 to 0.18, shore 0.02 to 0.63, road
 3.87 to 4.11, point 1.07 to 1.11. The snow masks, one byte a pixel, add about 1.1 MB when loaded.
 
 ## 8. Still a stand-in
 
 - The ground, water, cast shadows and lamp pools in the review scenes are made up for the sheets. The painted ground, coast and plants are other sessions'.
-- The ladders, lamp poles and the fuel pump are other kits' pieces and keep their old finish.
+- The lamp by the face, `prop.rpt_wharf_lamp_3`, stands in front of the fuel pump from this camera and hides part of it. Both are where the plan has them.
 - The forklift and the truck have no picture; their places and lanes are kept clear.
 - Snow lies on the buildings only. The deck and gear in the snow sheet wear it for the picture.
 - The finish library `lib/rptFinish.js` is this kit's own, because the shared `cmb-finish` did not exist when it was drawn. Same kinds, so it can be swapped.

@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_wharf
   DisplayName: the trawler wharf
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 51510 bytes, sha256 712a10e33f50a5d1fd7183454a25e1c0afe7066cd95513424d2d17f87e996219, scene keyscene.rpt_wharf
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 52909 bytes, sha256 41e8ac78c3e1234299607239d3796fb65b74eceea9c5d895639862b3faf12173, scene keyscene.rpt_wharf
   Placed: 0
   Pieces:
   - Id: crib.rpt_head
@@ -489,8 +489,8 @@ MonoBehaviour:
   - Id: ladder.rpt_face_north
     Kind: setPiece
     Owner: 
-    Kit: wharf-fender-kit
-    Piece: prop.wharf_ladder_nmc
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: faceLadder
     State: 
     At: {x: -49.411, y: -97.17}
     Z: 3.4
@@ -510,21 +510,25 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: face
+      Value: 5
+    - Key: variant
+      Value: 1
     - Key: rpt.uv
       Value: '[32,6]'
     - Key: rpt.sizeM
       Value: '[0.6,0.3,6.2]'
-    - Key: rpt.reference
-      Value: 'Art/Sprites (SetPiece_wharfLadderNmc): drawn for a +3.4 deck and the 0 +/- 2.2 tide, which Rice Point shares'
+    - Key: rpt.note
+      Value: 'the wharf fender kit''s ladder, redrawn in this kit''s finish at the same size, facing and ground point: a +3.4 deck and the 0 +/- 2.2 tide'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: -2.523
   - Id: ladder.rpt_face_south
     Kind: setPiece
     Owner: 
-    Kit: wharf-fender-kit
-    Piece: prop.wharf_ladder_nmc
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: faceLadder
     State: 
     At: {x: -60.641, y: -118.381}
     Z: 3.4
@@ -544,21 +548,25 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: face
+      Value: 5
+    - Key: variant
+      Value: 2
     - Key: rpt.uv
       Value: '[32,-18]'
     - Key: rpt.sizeM
       Value: '[0.6,0.3,6.2]'
-    - Key: rpt.reference
-      Value: as ladder.rpt_face_north
+    - Key: rpt.note
+      Value: 'the wharf fender kit''s ladder, redrawn in this kit''s finish at the same size, facing and ground point: a +3.4 deck and the 0 +/- 2.2 tide'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: -1.007
   - Id: ladder.rpt_end
     Kind: setPiece
     Owner: 
-    Kit: wharf-fender-kit
-    Piece: prop.wharf_ladder_nmc
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: faceLadder
     State: 
     At: {x: -69.687, y: -122.644}
     Z: 3.4
@@ -578,21 +586,25 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: face
+      Value: 3
+    - Key: variant
+      Value: 1
     - Key: rpt.uv
       Value: '[26,-26]'
     - Key: rpt.sizeM
       Value: '[0.6,0.3,6.2]'
-    - Key: rpt.reference
-      Value: as ladder.rpt_face_north
+    - Key: rpt.note
+      Value: 'the wharf fender kit''s ladder, redrawn in this kit''s finish at the same size, facing and ground point: a +3.4 deck and the 0 +/- 2.2 tide'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: -2.428
   - Id: ladder.rpt_inner
     Kind: setPiece
     Owner: 
-    Kit: wharf-fender-kit
-    Piece: prop.wharf_ladder_nmc
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: faceLadder
     State: 
     At: {x: -69.842, y: -110.115}
     Z: 3.4
@@ -612,21 +624,25 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: face
+      Value: 1
+    - Key: variant
+      Value: 1
     - Key: rpt.uv
       Value: '[20,-15]'
     - Key: rpt.sizeM
       Value: '[0.6,0.3,6.2]'
-    - Key: rpt.reference
-      Value: as ladder.rpt_face_north
+    - Key: rpt.note
+      Value: 'the wharf fender kit''s ladder, redrawn in this kit''s finish at the same size, facing and ground point: a +3.4 deck and the 0 +/- 2.2 tide'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: -1.688
   - Id: prop.rpt_wharf_lamp_1
     Kind: setPiece
     Owner: 
-    Kit: fuelStopRig (pass 6)
-    Piece: lampPole
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: wharfLamp
     State: 
     At: {x: -78.628, y: -83.965}
     Z: 3.716
@@ -646,19 +662,23 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 1
     - Key: rpt.uv
       Value: '[0,4]'
-    - Key: rpt.reference
-      Value: SetPiece_lampPole, as the NMC wharf uses it
+    - Key: rpt.sizeM
+      Value: '[0.8,2,8.1]'
+    - Key: rpt.note
+      Value: 'the fuel stop''s lamp pole, redrawn in this kit''s finish at the same size and ground point, its lamp in the same place'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 0.618
   - Id: prop.rpt_wharf_lamp_2
     Kind: setPiece
     Owner: 
-    Kit: fuelStopRig (pass 6)
-    Piece: lampPole
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: wharfLamp
     State: 
     At: {x: -65.579, y: -99.925}
     Z: 3.416
@@ -678,19 +698,23 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 2
     - Key: rpt.uv
       Value: '[19,-4]'
-    - Key: rpt.reference
-      Value: SetPiece_lampPole
+    - Key: rpt.sizeM
+      Value: '[0.8,2,8.1]'
+    - Key: rpt.note
+      Value: 'the fuel stop''s lamp pole, redrawn in this kit''s finish at the same size and ground point, its lamp in the same place'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: -1.571
   - Id: prop.rpt_wharf_lamp_3
     Kind: setPiece
     Owner: 
-    Kit: fuelStopRig (pass 6)
-    Piece: lampPole
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: wharfLamp
     State: 
     At: {x: -64.332, y: -123.216}
     Z: 3.4
@@ -710,12 +734,16 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: variant
+      Value: 3
     - Key: rpt.uv
       Value: '[31,-24]'
-    - Key: rpt.reference
-      Value: SetPiece_lampPole
+    - Key: rpt.sizeM
+      Value: '[0.8,2,8.1]'
+    - Key: rpt.note
+      Value: 'the fuel stop''s lamp pole, redrawn in this kit''s finish at the same size and ground point, its lamp in the same place'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 3.4
   - Id: prop.rpt_head_derrick
@@ -1071,8 +1099,8 @@ MonoBehaviour:
   - Id: prop.rpt_fuel_bowser
     Kind: setPiece
     Owner: 
-    Kit: fuel-storage-kit
-    Piece: pump_sSingle_diesel
+    Kit: RptHarbour (rice-point-kit/rptGear.js)
+    Piece: dieselPump
     State: 
     At: {x: -64.254, y: -119.863}
     Z: 3.4
@@ -1092,12 +1120,16 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
+    - Key: face
+      Value: 5
     - Key: rpt.uv
       Value: '[29.5,-21]'
-    - Key: rpt.reference
-      Value: 'Art/Sprites/FuelStorage; the hose is drawn at runtime'
+    - Key: rpt.sizeM
+      Value: '[0.72,0.6,1.4]'
+    - Key: rpt.note
+      Value: 'the fuel storage kit''s diesel pump, redrawn in this kit''s finish at the same size, facing and ground point; the hose is drawn at runtime'
     - Key: rpt.group
-      Value: ref
+      Value: A
     - Key: rpt.groundZ
       Value: 3.4
   - Id: prop.rpt_water_standpipe

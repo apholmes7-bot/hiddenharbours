@@ -47,7 +47,7 @@ with rooms behind them, a deck that has been worked on, things standing about, a
 | Path | What |
 |---|---|
 | `lib/rptFinish.js` | Roofs (cedar, asphalt shingle, standing seam, corrugated tin, tarred), walls in three ages, windows, and what a roof carries. A finish may give each shingle or sheet its own **material**, not only its tone, and a window its own night: `bake.cjs` calls `skin` and `nightOn` for it. |
-| `rptGear.js` | Thirteen groups for the deck, two flat stains on it, four groups and three flat pieces for the yard, and Rice Point's own versions of ten pieces of the shared wharf dressing: racks, bench, net piles, reel, totes, trawl doors, fish crates, pallets, wood stacks and scale (`RptHarbour`). |
+| `rptGear.js` | Thirteen groups for the deck, two flat stains on it, four groups and three flat pieces for the yard, and Rice Point's own versions of ten pieces of the shared wharf dressing: racks, bench, net piles, reel, totes, trawl doors, fish crates, pallets, wood stacks and scale; and of three other shared pieces: lamp pole, ladder and diesel pump (`RptHarbour`). |
 | `rptYards.js` | A yard group a household, a woodpile, a trodden path (`RptRoad`, `RptPoint`). |
 | `rptShore.js` | also: the drift, scour pool, mast, ladder, plates and tide line round the wreck. |
 | `rptWreck.js`, `wreck-sheet.cjs` | The stern trawler's faces as a wreck, her sidecar and her reference sheet. |
@@ -311,16 +311,15 @@ The point house, the day beacon and the rims of the ledge pools (`rptPoint.js`),
 - Lamps carry a kind and its colour (the ruling of 12-05, rounds 5 and 6), and each building its era
   (round 7: `"era"` in the sidecar, beside its sign and lamp data). Every Rice Point building is
   rustic, the old wharf's sheds and the older houses (the cove house, a 1960s bungalow, is `mid`),
-  so every lamp is incandescent (`#ffd9a0`, warm): the gooseneck lamps over the five boards, the
-  office's door lamp, and every house's door lamp. Sodium would be only for a lamp on a pole, and
-  there is none. No Rice Point sign is lit: the boards are painted and lit from outside, so there is
+  so every lamp on a building is incandescent (`#ffd9a0`, warm): the gooseneck lamps over the five boards, the
+  office's door lamp, and every house's door lamp. Sodium is only for a lamp on a pole: the four
+  `wharfLamp`s (`onPole` in their sidecars). No Rice Point sign is lit: the boards are painted and lit from outside, so there is
   no glow picture and no sign glow data. There are no string lights.
 
 ## What this bake does not do
 
 - It places nothing. Every record stays `Placed: 0`, and no scene file is touched.
-- The rows that name existing pieces (the ladders, lamp poles, deck clutter, the fuel bowser, the
-  standpipe, gulls) and the trawler are other kits' pictures: the manifest lists them under
+- The rows that name existing pieces (the standpipe, gulls, vehicles) and the trawler are other kits' pictures: the manifest lists them under
   `notBakedHere` with where each is.
 - One sort line per sprite, the foot of the south front: the buildings and props are square to the grid,
   so it holds along the whole front. The tiles sort by layer (deck, face), not by a line. The derrick's legs run back from its mast, so the mast foot is its south edge.
