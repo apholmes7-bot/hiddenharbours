@@ -257,7 +257,9 @@
       year: [['bare', 0], ['leafout', 13], ['summer', 21], ['peak', 66], ['fall', 74], ['bare', 80]], turnDays: 5, stagger: 4,
       grow: {
         mature: { form: 'broadleaf', h: 1.04, w: 1.05, d: 0.92, clear: 0.55, lead: 0.94, wob: 0.008, profile: 'egg', depth: 0.85, hug: 0.6, fill: 0.5, low: 0.80, sizes: [0.56, 0.50, 0.48, 0.42, 0.44, 0.36, 0.32, 0.30, 0.28, 0.24], sep: 0.98, belly: 1.8, flat: 0.72, stretch: 1.15, rise: 46, arch: 0.35, crook: 0.05, limb: 0.9, roots: { n: 5, reach: 1.05, rise: 1.7 },
-          v: [{}, { fork: 0.9, h: 0.94, w: 1.06 }, { gap: { at: [0, 0.6] }, heavy: 0.18, h: 1.04, lean: 0.05, clear: 0.60 }, { broken: true, h: 1.0, dead: 2, w: 0.96, clear: 0.50, lean: -0.05 }] } } },
+          v: [{}, { fork: 0.9, h: 0.94, w: 1.06 }, { gap: { at: [0, 0.6] }, heavy: 0.18, h: 1.04, lean: 0.05, clear: 0.60 }, { broken: true, h: 1.0, dead: 2, w: 0.96, clear: 0.50, lean: -0.05 }] },
+        yard: { form: 'broadleaf', h: 0.84, w: 1.62, d: 1.45, clear: 0.19, lead: 0.90, front: 0.7, wob: 0.010, profile: 'egg', depth: 0.85, hug: 0.6, fill: 0.5, low: 0.85, sizes: [0.44, 0.40, 0.38, 0.35, 0.33, 0.30, 0.28, 0.26, 0.24, 0.22, 0.20, 0.18, 0.17, 0.16], sep: 1.0, belly: 2.2, flat: 0.74, stretch: 1.18, rise: 40, arch: 0.30, crook: 0.05, limb: 1.0, roots: { n: 6, reach: 1.15, rise: 1.6, big: true },
+          v: [{}, { twin: true, h: 0.90, w: 1.08, lean: -0.04 }] } } },
     // THE APPLE: an old dooryard apple: low and wide, a short trunk that splits low into crooked limbs, an open crown of
     // separate masses. It only grows by a house: its drawings are its yard form.
     { key: 'AppleTree', name: 'Apple (old dooryard)', latin: 'Malus domestica', form: 'round', evergreen: false,
@@ -321,7 +323,7 @@
         yard: { form: 'conifer', h: 0.86, w: 1.12, d: 1.15, skirt: 0.06, taper: 0.62, top: 'spire', gap: 4.4, uneven: 0.24, hole: 0.02, droop: 0.26, tip: 0.16, pad: 0.40, minPad: 5, maxPad: 14, flatb: 0.55, low: 0.94, wob: 0.004, dead: 0, roots: { n: 6, reach: 1.0, rise: 1.3 },
           v: [{}, { h: 0.86, w: 1.14, fork: 0.66, heavy: 0.10, skirt: 0.09 }] },
         coast: { form: 'conifer', h: 0.52, w: 1.0, d: 0.85, skirt: 0.16, taper: 0.55, top: 'spire', gap: 3.6, uneven: 0.42, hole: 0.06, droop: 0.22, tip: 0.10, pad: 0.46, minPad: 5, maxPad: 11, flatb: 0.55, low: 0.85, wob: 0.010, dead: 2, roots: { n: 5, reach: 1.0, rise: 1.4 }, sweep: { bend: 0.26, pow: 1.4, wind: 0.35, lee: 1.35, shear: 0.3, lift: 0.05, crop: 0.2 },
-          v: [{}, { h: 0.78, w: 1.15, skirt: 0.30, dead: 7, bend: 1.3 }] } } },
+          v: [{}, { h: 0.78, w: 1.15, skirt: 0.30, dead: 7, bend: 1.3 }, { h: 1.16, w: 0.92, skirt: 0.40, dead: 10, bend: 0.55, gap: { at: [-1, 0.45] } }] } } },
     // ---- DEAD WOOD: no season, no leaves. Its own keys, one per piece kind, so each kind keeps a small cell of its own
     { key: 'DeadSpruce', name: 'Dead spruce (standing)', latin: 'Picea, dead', form: 'dead', evergreen: true, dead: true, paleBark: true,
       real: 18, crown: 4.6, dbh: 0.48, wind: [0.010, 0.4],
@@ -1565,7 +1567,13 @@
   //   limb's thickness (2 or 3 px), so on a steep limb it is a solid shape and not a 1 px line. A fork is a wedge
   //   FORK_WEDGE px wide at its top row, narrowing a pixel a side each row down, at the first step where open to the
   //   sky. Still caps, never a white limb: at most SNOW_MAIN_DEEP of the limb.
+  //   THE SNOW LINE, on a tree that drops its leaves: every limb SNOW_LINE_PX or more thick carries a white line along its
+  //   upper side, whatever its number in the tree: one row deep on a thin limb, two or three on a thick one (measured
+  //   ACROSS the limb, so a steep limb's line is as wide as a level one's), broken by short gaps, more of them the steeper
+  //   it stands, none on a limb steeper than SNOW_LINE_STEEP. The thick limbs whiten first. Never over half the limb but on
+  //   one 3 px thick, always with dark wood under it, and the forks hold a heap, FORK_HEAP px wide at the top.
   const UPV = toView([0, 0, 1]);
+  const SNOW_LINE_PX = 1.9, SNOW_LINE_STEEP = 0.30, SNOW_LINE_CELL = 9, FORK_HEAP = 9;   // STEEP: the share of level in the limb's run on the screen
   const SHELF_PX = [2, 3, 5], SNOW_STEPS = [64, 128, 200], SNOW_LIMB_PX = 3, SNOW_DEEP_PX = 6, FORK_REACH = 4;   // a limb SNOW_DEEP_PX thick takes a cap three rows deep
   const SNOW_MAIN = 9, SNOW_MAIN_UP = 0.2, SNOW_MAIN_GAP = 0.3, SNOW_MAIN_DEEP = 0.4, FORK_WEDGE = 7;
   function finish(fr) {
@@ -1584,7 +1592,8 @@
       if (j >= 0 && part[j] >= 0 && isF(j) && fr.depth[j] > fr.depth[i] + 1) continue;   // a nearer mass hangs over it
       snow[i] = d < SHELF_PX[0] ? SNOW_STEPS[0] : d < SHELF_PX[1] ? SNOW_STEPS[1] : SNOW_STEPS[2];
     }
-    // wood: thick leaning limbs' upper faces, and forks
+    // wood: thick leaning limbs' upper faces, and forks (a leaf-dropper's limbs wear the snow line below in place of these caps)
+    const drops = !!fr.sp && !fr.sp.evergreen && !fr.sp.dead;
     const run = (i, dx, dy) => { const p = part[i]; let n = 1; for (const sgn of [1, -1]) { let x = i % W, y = (i / W) | 0; for (;;) { x += dx * sgn; y += dy * sgn; if (x < 0 || y < 0 || x >= W || y >= Hh || part[y * W + x] !== p) break; n++; if (n > 12) return n; } } return n; };
     const thick = (i) => Math.min(run(i, 1, 0), run(i, 0, 1), run(i, 1, 1), run(i, 1, -1));
     const chR = new Map(); for (const p of parts) if (p.kind === 'limb' && p.level >= 1 && !p.limb.spray && p.mat !== MAT.TWIG) chR.set(p.chain, Math.max(chR.get(p.chain) || 0, p.limb.r0));
@@ -1601,16 +1610,28 @@
         rows = Math.min(6, Math.ceil(clamp(Math.round(th * SNOW_MAIN_DEEP), 2, 3) / Math.max(0.4, hz))); }   // as deep across a steep limb as down a flat one
       if (i + W >= N || !isW(i + W)) continue;   // PASS 7: a cap never takes a limb's last row, so there is always dark wood under the white and a thin limb is not lost on snowy ground
       let d = 0; while (d < rows && ab(d + 1)) d++;
-      if (d < rows && th >= (mn ? 2 : SNOW_LIMB_PX) && run(i, 1, 0) >= 3) { const e = i - d * W, oe = fr.occ[e];
+      if (!(drops && parts[part[i]].level >= 1) && d < rows && th >= (mn ? 2 : SNOW_LIMB_PX) && run(i, 1, 0) >= 3) { const e = i - d * W, oe = fr.occ[e];
         const upE = fr.nv[e * 3] * UPV[0] + fr.nv[e * 3 + 1] * UPV[1] + fr.nv[e * 3 + 2] * UPV[2];
         if (part[e] === part[i] && (mn ? upE > SNOW_MAIN_UP && lh(Math.floor(x / 6), Math.floor(e / W / 6), part[i] * 7 + 5) > SNOW_MAIN_GAP : upE > 0.30 && lh(Math.floor(x / 5), Math.floor(e / W / 7), part[i] * 7 + 3) > 0.45))
           snow[i] = SNOW_STEPS[Math.min(3, oe + (mn ? 0 : 1))] || 255; }
       // a fork: open sky above, and wood up-left and up-right within FORK_REACH, the two limbs it parts into
       if (i >= W && part[i - W] < 0 && thick(i) >= SNOW_LIMB_PX) {
         let l = false, r = false; for (let k = 1; k <= FORK_REACH; k++) { if (x - k >= 0 && isW(i - W - k) && fr.mat[i - W - k] !== MAT.TWIG) l = true; if (x + k < W && isW(i - W + k) && fr.mat[i - W + k] !== MAT.TWIG) r = true; }
-        if (l && r && o <= 1) for (let k = 0, h = FORK_WEDGE >> 1; h >= 0; k++, h--) for (let dx = -h; dx <= h; dx++) { const j = i + k * W + dx;   // a wedge in the crotch
+        if (l && r && o <= 1) for (let k = 0, h = (drops ? FORK_HEAP : FORK_WEDGE) >> 1; h >= 0; k++, h--) for (let dx = -h; dx <= h; dx++) { const j = i + k * W + dx;   // a wedge in the crotch
           if (j + 2 * W < N && x + dx >= 0 && x + dx < W && isW(j) && fr.mat[j] !== MAT.TWIG && isW(j + W) && isW(j + 2 * W)) snow[j] = Math.min(snow[j], SNOW_STEPS[o]); }
       }
+    }
+    if (drops) for (let x = 0; x < W; x++) for (let y = 0; y < Hh; y++) {   // THE SNOW LINE
+      const e = y * W + x; if (!isW(e) || fr.mat[e] === MAT.TWIG) continue; const p = parts[part[e]], ch = p.chain; if (p.level < 1) continue;
+      const a = e - W; if (a >= 0 && isW(a) && (fr.chain[a] === fr.chain[e] || fr.depth[a] > fr.depth[e] - 1)) continue;   // not the limb's upper edge, or another limb lies on it
+      if (a >= 0 && part[a] >= 0 && !isW(a)) continue;
+      let h = 1; while (y + h < Hh && isW(e + h * W) && fr.chain[e + h * W] === fr.chain[e]) h++;
+      const L = p.limb, ax = L.b[0] - L.a[0], ay = -(L.b[2] - L.a[2]) * CE + (L.b[1] - L.a[1]) * SE, hz = Math.abs(ax) / (Math.hypot(ax, ay) || 1), t = h * hz;
+      if (hz < SNOW_LINE_STEEP || t < SNOW_LINE_PX || h < 2) continue;
+      const k = Math.floor(x / SNOW_LINE_CELL), q = x - k * SNOW_LINE_CELL, b = lh(k, ch, 11) * (SNOW_LINE_CELL - 3), gone = lh(k, ch, 12) < (1 - hz) * 0.35;
+      if (gone || (q >= b && q < b + 1 + Math.round(lh(k, ch, 13)))) continue;
+      const D = t >= 6.5 ? 3 : t >= 3.6 ? 2 : 1, rows = Math.max(1, Math.min(Math.round(D / hz), (h + 1) >> 1, h - 1)), first = t >= 5 ? 0 : 1;
+      for (let d = 0; d < rows; d++) { const j = e + d * W; if (fr.mat[j] === MAT.TWIG) break; snow[j] = Math.min(snow[j], SNOW_STEPS[Math.min(2, first + (d >= rows / 2 && d ? 1 : 0))]); }
     }
     // no dots, at every step (snow lit facing up takes its leaf's self-shadow, so one leaf's snow is one tone): a snowed
     // foliage pixel needs a snowed 4-neighbour of its own leaf (or of its own mass's dark), a snowed wood pixel any

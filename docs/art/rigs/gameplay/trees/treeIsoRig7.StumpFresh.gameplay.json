@@ -7,11 +7,12 @@
     "LEAF_STEPS",
     "FOOTPRINT on dead wood",
     "LITTER on a leaf-dropping tree",
+    "SOUTH_OF_PATH_m on every standing drawing, SOUTH_OF_PATH says how to read it",
     "SHAPES lists what is baked; SHAPES_ON_REQUEST the rest"
   ],
   "rig": "Art/treeIsoRig7.js",
   "exportSymbol": "TreeRig7",
-  "derivedFromRigSha256": "0ae7c897670733ccec0983609ad700492de4990f693c49f6588e15ac955ea945",
+  "derivedFromRigSha256": "14c8575dac3111aefb9677eda385f2bc1d39201aeb664c20a3fc9141f648a414",
   "species": "StumpFresh",
   "frame": {
     "units": "metres (scene)",
@@ -137,6 +138,9 @@
         "wind_pad_px": 6,
         "trunk_anchor": 0.3913
       },
+      "SOUTH_OF_PATH_m": [
+        6
+      ],
       "FOOTPRINT": [
         {
           "treatment": "solid",
@@ -157,6 +161,15 @@
   },
   "WIND": {
     "none": "dead wood does not move"
+  },
+  "SOUTH_OF_PATH": {
+    "where": "HABITS.*.SOUTH_OF_PATH_m, one number a drawing",
+    "law": "the tree may stand south of a path whose middle runs this many metres north of its trunk foot, or nearer: nobody on it is then half hidden for longer than 0.75 m. 0: keep it off the south side. Beyond that a high crown hides people again, until the path is 1.19 x the tree's height away (cos40/sin40), where every tree is clear.",
+    "person_px": [
+      16,
+      46
+    ],
+    "measured_to_m": 6
   },
   "SHADOW": {
     "method": "the game's SpriteShadow: the sprite alpha sheared from the pivot. No shadow sheet is baked. The caster at each leaf step is LEAF_STEPS.steps[].shadow; an evergreen casts its one shape.",
