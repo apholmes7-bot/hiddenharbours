@@ -1,0 +1,111 @@
+{
+ "name": "Seagull",
+ "rig": "seagullIsoRig.js",
+ "global": "SeagullIso",
+ "sprite": "gull",
+ "plate": {
+  "rows": [
+   {
+    "ground": "rock",
+    "items": [
+     [
+      "bird",
+      "stand",
+      0
+     ],
+     [
+      "bird",
+      "stand",
+      1
+     ],
+     [
+      "bird",
+      "walk",
+      1
+     ],
+     [
+      "bird",
+      "walk",
+      3
+     ],
+     [
+      "bird",
+      "perch",
+      0
+     ]
+    ]
+   },
+   {
+    "ground": "sea",
+    "items": [
+     [
+      "bird",
+      "float",
+      0
+     ],
+     [
+      "bird",
+      "preen",
+      0
+     ],
+     [
+      "bird",
+      "peck",
+      2
+     ],
+     [
+      "bird",
+      "splash",
+      2
+     ]
+    ]
+   },
+   {
+    "ground": "air",
+    "alt": 26,
+    "items": [
+     [
+      "bird",
+      "fly",
+      0
+     ],
+     [
+      "bird",
+      "fly",
+      2
+     ],
+     [
+      "bird",
+      "fly",
+      4
+     ],
+     [
+      "bird",
+      "glide",
+      0
+     ],
+     [
+      "bird",
+      "swoop",
+      0
+     ]
+    ]
+   }
+  ],
+  "signature": {
+   "anim": "stand",
+   "frame": 0,
+   "ground": "rock"
+  }
+ },
+ "waiting": [
+  {
+   "fault": "swoop",
+   "why": "the old outline, kept pixel for pixel in this commit"
+  },
+  {
+   "fault": "glide span",
+   "why": "the old outline, kept pixel for pixel in this commit"
+  }
+ ]
+}
