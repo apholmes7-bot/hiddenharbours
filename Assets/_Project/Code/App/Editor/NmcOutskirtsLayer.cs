@@ -36,7 +36,7 @@ namespace HiddenHarbours.App.Editor
 
         public static IEnumerable<(string id, Vector2 drawn, Vector2 offset, float height)> Lamps()
         {
-            foreach (var b in Plan["buildings"].Values<JObject>())
+            foreach (var b in ((JObject)Plan["buildings"]).Properties().Select(p => p.Value))
                 foreach (var l in b["lamps"])
                     yield return ((string)l["id"], Vector2.Scale(Pair(l["px"]) - Pair(b["day"]["pivotPx"]),
                         new Vector2(1, -1)) / 32, Pair(l["atM"]), (float)l["heightM"]);
