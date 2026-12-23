@@ -50,8 +50,11 @@ const SHEETS = {
     save('join-pieces', S);
   },
   rocks() {
-    if (!C.ROCKS) return; const F = C.ROCKS.FORMS, S = PNG.image(1560, 0 + F.reduce((a, f) => a + 2 * (globalThis.PxRockIso2.build(f, {}).h + 6) + 16, 0), '#a68f7b'); let y = 0;
-    F.forEach(f => { PNG.text(S, f + '   left: today.  right: new.  sandstone, then granite', 4, y + 3, '#23272b'); y += 16; for (const stone of ['sandstone', 'granite']) { let h = 0; for (const w of [0, 1]) { let x = w * 780; for (let v = 0; v < 8; v++) { const b = w ? C.rock(f, { variant: v % 4, mirror: v > 3, stone }) : (q => ({ w: q.w, h: q.h, albedo: globalThis.PxRockIso2.albedo(q) }))(globalThis.PxRockIso2.build(f, { variant: v % 4, mirror: v > 3, stone })); h = b.h; if (x + b.w > (w + 1) * 780) break; PNG.blit(S, { w: b.w, h: b.h, d: Uint8ClampedArray.from(b.albedo) }, x, y); x += b.w + 2; } } y += h + 6; } }); save('rocks', S);
+    const F = C.ROCKS.FORMS, K = globalThis.PxRockIso2, hs = F.map(f => K.build(f, {}).h + 4), S = PNG.image(1560, hs.reduce((a, b) => a + 2 * b + 14, 0), '#a68f7b'); let y = 0;
+    F.forEach((f, i) => { PNG.text(S, `${f}  -  today: sandstone, granite`, 4, y + 2, '#23272b'); PNG.text(S, `new: dry A to D, A mirrored, wet, awash, barnacled, weeded`, 700, y + 2, '#23272b'); y += 14;
+      for (const stone of C.ROCKS.STONES) { let x = 0; for (let v = 0; v < 4; v++) { const b = K.build(f, { variant: v, stone }); PNG.blit(S, { w: b.w, h: b.h, d: Uint8ClampedArray.from(K.albedo(b)) }, x, y); x += b.w + 2; }
+        x = 620; for (const o of [{ variant: 0 }, { variant: 1 }, { variant: 2 }, { variant: 3 }, { variant: 0, mirror: true }, { variant: 3, tide: 'wet' }, { variant: 3, tide: 'awash' }, { variant: 3, dress: 1 }, { variant: 3, dress: 2, tide: 'wet' }]) { const b = C.rock(f, Object.assign({ stone }, o)); if (x + b.w <= 1560) PNG.blit(S, { w: b.w, h: b.h, d: b.albedo }, x, y); x += b.w + 2; } y += hs[i]; } });
+    save('rocks', S);
   },
 };
 module.exports = { SHEETS };

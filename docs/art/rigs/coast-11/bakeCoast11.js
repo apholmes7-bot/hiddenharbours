@@ -44,7 +44,7 @@ function bake(emit, only) {
   if (want('lips')) for (const n of Object.keys(C.LIP.STRIPS)) { const s = C.lip(n, 'summer'); emit('lips/' + n, s.W, s.H, s.rgba); }
   if (want('floor') && C.FLOOR) { side.floor = []; for (const key of Object.keys(C.FLOOR.MAKE)) for (let q = 0; q < 3; q++) { const name = key[0].toUpperCase() + key.slice(1) + STEP[q], m = tileMaps(C.floor(key, q), name); side.floor.push(m.row); for (const k of Object.keys(m.maps)) emit('floor/' + name + k, 256, 256, m.maps[k]); } }
   if (want('joins') && C.JOINS) { side.joins = {}; for (const f of Object.keys(C.JOINS.FORMS)) { const s = sheet((variant, tide, mirror) => C.join(f, { variant, tide, mirror })); side.joins[f] = { cell: C.JOINS.FORMS[f].cell, pivot: s.pivot, role: C.JOINS.FORMS[f].role, height: C.JOINS.FORMS[f].height }; for (const k of Object.keys(s.maps)) emit(`joins/${f}_sandstone${k === 'albedo' ? '' : '_' + k}`, s.w, s.h, s.maps[k]); } }
-  if (want('rocks') && C.ROCKS) for (const f of C.ROCKS.FORMS) for (const stone of C.ROCKS.STONES) { const s = sheet((variant, tide, mirror) => C.rock(f, { variant, tide, mirror, stone })); for (const k of Object.keys(s.maps)) emit(`rocks/${C.ROCKS.NAME[f]}_${stone}${k === 'albedo' ? '' : '_' + k}`, s.w, s.h, s.maps[k]); }
+  if (want('rocks') && C.ROCKS) for (const f of C.ROCKS.FORMS) for (const stone of C.ROCKS.STONES) { for (let dress = 0; dress < 3; dress++) { const s = sheet((variant, tide, mirror) => C.rock(f, { variant, tide, mirror, stone, dress })); for (const k of Object.keys(s.maps)) emit(`rocks/${C.ROCKS.NAME[f]}_${stone}${['', '_barnacled', '_weeded'][dress]}${k === 'albedo' ? '' : '_' + k}`, s.w, s.h, s.maps[k]); } }
   return side;
 }
 module.exports = { bake, sheet, tileMaps, sha, DIRS, SLOPES, NAMES, STEP };
