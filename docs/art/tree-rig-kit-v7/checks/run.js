@@ -231,6 +231,22 @@ const ALL = {
     tryIt('footprints: a fallen trunk that lost its footprint', () => { const f = R.footprintOf; R.footprintOf = () => []; return () => { R.footprintOf = f; }; }, () => ALL.footprints());
     return o;
   },
+  // THE BAKE: _treeBake7.js run whole, in memory, and what it writes against the sidecars; then thin and fall on request
+  async bakes() {
+    const W = require('./write.js'), got = {}, o = []; let text = null, bad = 0, r = null; (0, eval)(fs.readFileSync(path.join(RIGS, '_treeBake7.js'), 'utf8'));
+    r = await globalThis.TREE_BAKE7({ dir: 'bake/', writeText: async (p, t) => { text = t; }, writePng: async (p, w, h, b) => { got[p] = [w, h]; if (b.length !== w * h * 4) bad++; } });
+    const want = KEYS.reduce((n, k) => n + 1 + R.byKey[k].habits.length * 5 * bakedShapes(R.byKey[k]).length, 0); o.push([r.files === want && Object.keys(got).length === want && bad === 0, 'the bake runs whole: ' + r.files + ' PNGs (want ' + want + ': five a shape, two shapes for a leaf-dropper, one for the rest, and a ramp table a species); ' + bad + ' with a buffer that is not w x h x 4']);
+    o.push([r.over.length === 0, 'sheets over 2048 px: ' + (r.over.join(', ') || 'none') + '; the widest ' + Math.max(...Object.values(got).map(q => q[0])) + ' px, the tallest ' + Math.max(...Object.values(got).map(q => q[1])) + ' px']);
+    const J = JSON.parse(text); let n = 0; const miss = [], stale = [], rigSha = sha(path.join(RIGS, 'treeIsoRig7.js'));
+    for (const k of KEYS) { if (!fs.existsSync(W.FILE(k))) { miss.push(k + ' has no sidecar: node checks/run.js sidecars'); continue; } const sc = JSON.parse(fs.readFileSync(W.FILE(k), 'utf8')), js = J.species[k], cmp = (what, a, b) => { n++; if (JSON.stringify(a) !== JSON.stringify(b)) miss.push(k + ' ' + what + ': bake ' + JSON.stringify(a) + ', sidecar ' + JSON.stringify(b)); };
+      if (sc.derivedFromRigSha256 !== rigSha) stale.push(k); cmp('shapes', js.shapes, sc.SHAPES); cmp('habits', js.habits, Object.keys(sc.HABITS)); cmp('ramp rows', js.rampRows, Object.keys(sc.RAMPS.by_state)); for (const row of js.rampRows) cmp('ramp ' + row, js.ramps[row], sc.RAMPS.by_state[row]); cmp('ramp table', got['bake/' + k + '_ramps.png'], [R.matKeysOf(k).length * 4, js.rampRows.length]);
+      for (const h of js.habits) { const t = J.trees[k + '/' + h], S = sc.HABITS[h].SPRITE; cmp(h + ' drawings', t.drawings, sc.HABITS[h].drawings); cmp(h + ' cell', t.cell, S.cell_px); cmp(h + ' pivot', t.pivot, S.pivot_px); cmp(h + ' anchor', t.trunkAnchor, S.trunk_anchor); cmp(h + ' sheet', t.sheet, S.sheet_px); if (t.footprints) cmp(h + ' footprints', t.footprints, sc.HABITS[h].FOOTPRINT.map(q => q.shapes));
+        for (const sh of t.shapes) for (const c of ['', '_mask', '_normal', '_form', '_snow']) cmp(h + ' ' + sh + c, got['bake/' + k + '_' + h + '_' + sh + c + '.png'], t.sheet); } }
+    o.push([miss.length === 0, 'bake against the sidecars (shapes, habits, drawings, cell, pivot, anchor, sheet sizes, ramps, footprints): ' + (n - miss.length) + ' of ' + n + ' agree' + (miss.length ? '; ' + miss.slice(0, 5).join('; ') : '')]); o.push([stale.length === 0, 'every sidecar was written from this rig' + (stale.length ? ': NOT ' + stale.join(', ') : '')]);
+    const four = {}; let top = 0; await globalThis.TREE_BAKE7({ dir: 'q/', year: 'four', species: ['WhiteBirch', 'AppleTree'], channels: ['albedo', 'form'], writeText: async () => {}, writePng: async (p, w, h, b) => { four[p] = 1; if (/_form/.test(p)) for (let i = 2; i < b.length; i += 4) if (b[i] & 128) top++; } });
+    o.push([['WhiteBirch_mature_thin.png', 'WhiteBirch_coast_fall_form.png', 'AppleTree_yard_thin.png', 'AppleTree_yard_fall.png'].every(f => four['q/' + f]), 'thin and fall are still written on request (year: "four")']); o.push([top === 0, 'the top bit of form B is clear in every form sheet of that bake (' + top + ' px)']);
+    return o;
+  },
   sums() {
     const f = path.join(KIT, 'SHA256SUMS.txt'); if (!fs.existsSync(f)) return [[false, 'SHA256SUMS.txt is missing: node checks/run.js sums']];
     return fs.readFileSync(f, 'utf8').trim().split('\n').map(l => { const [h, rel] = l.split('  '), p = path.resolve(KIT, rel); if (!fs.existsSync(p)) return [false, rel + ' is missing']; const head = fs.readFileSync(p).subarray(0, 200).toString('latin1'), ptr = /^version https:\/\/git-lfs/.test(head) && /oid sha256:([0-9a-f]{64})/.exec(head); return [ptr ? ptr[1] === h : sha(p) === h, rel + (ptr ? ' (an LFS pointer: its own sum compared)' : '')]; });
@@ -241,7 +257,7 @@ module.exports = { PER, ALL, R, KEYS, frame, loosePieces };
 // ---- the runner ------------------------------------------------------------------------------------------------
 async function main() {
   const args = process.argv.slice(2), oi = args.indexOf('--only'); let keys = KEYS; if (oi >= 0) { keys = args[oi + 1].split(','); args.splice(oi, 2); }
-  if (args[0] === '--child') { const job = JSON.parse(args[1]), out = []; for (const c of job.checks) { let r; try { r = job.key ? PER[c](job.key) : ALL[c](); } catch (e) { r = [[false, 'threw: ' + (e.stack || e).split('\n').slice(0, 3).join(' | ')]]; } out.push([c, job.key, r]); } process.stdout.write(JSON.stringify(out)); return; }
+  if (args[0] === '--child') { const job = JSON.parse(args[1]), out = []; for (const c of job.checks) { let r; try { r = await (job.key ? PER[c](job.key) : ALL[c]()); } catch (e) { r = [[false, 'threw: ' + (e.stack || e).split('\n').slice(0, 3).join(' | ')]]; } out.push([c, job.key, r]); } process.stdout.write(JSON.stringify(out)); return; }
   for (const cmd of ['sidecars', 'bake']) if (args[0] === cmd) return require('./write.js')[cmd](args[1]);
   if (args[0] === 'sums' && args.length === 1) return require('./write.js').sums();
   const want = args.length ? args : Object.keys(PER).concat(Object.keys(ALL)), per = want.filter(c => PER[c]), all = want.filter(c => ALL[c]), jobs = [];
