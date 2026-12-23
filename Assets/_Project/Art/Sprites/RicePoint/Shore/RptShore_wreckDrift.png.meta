@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c17f1cb93f3a8af5e9e6c34a49b1f91a
+guid: 17ea83512ed68e49be321e98ed581a28
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3718493125260561216
-    second: RptShore_wreckDrift_1
+      213: 190219218831387337
+    second: RptShore_wreckDrift
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,23 +113,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: RptShore_wreckDrift_1
+      name: RptShore_wreckDrift
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 434
-        height: 82
+        width: 1125
+        height: 101
       alignment: 9
-      pivot: {x: 0.5, y: 0.62195122}
+      pivot: {x: 0.58577778, y: 0.53465347}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ada4248eeade8c97ca0df1686239b282
-      internalID: -9077595132175600267
+      spriteID: fd740bc20acad40b14345fca4313932b
+      internalID: 2748931279387410458
       vertices: []
       indices: 
       edges: []
@@ -138,7 +138,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 38f01ee4d5c70b5b5a767db85981bf8d
+    spriteID: 503d7665d165567df2fec8989317865c
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      RptShore_wreckDrift_1: -9077595132175600267
+      RptShore_wreckDrift: 2748931279387410458
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

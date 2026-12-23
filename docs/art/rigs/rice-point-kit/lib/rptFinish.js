@@ -84,12 +84,14 @@
 
   // ---- walls: u along the wall, v up it from the ground ------------------------------------------------------------------------------------
   /* o: mat (its paint), age 0 kept | 1 worn | 2 bare, seed, foot (the splash zone's height: damp and green), runs [{u, z, len, w}] (a stain
-     running down from z), patches [{u0,u1,v0,v1,mat}] */
+     running down from z, narrowing all the way; drips() makes a set), patches [{u0,u1,v0,v1,mat}] */
   const wallWear = (o, s, id, r, u, v, t, mat) => { const a = o.age || 0, low = Math.max(0, 1 - v / 1.5);
     if (hsh(id, r, s + 21) < [0.015, 0.1, 0.3][a] + low * [0.03, 0.14, 0.26][a]) { mat = 'rfBare'; t = steps3(hsh(id, r, s + 23), 0.4, 0.8); }
     for (const p of o.patches || []) if (inBox(p, u, v)) { mat = p.mat || 'rfNew'; t = steps3(hsh(id, r, s + 25), 0.35, 0.7); }
-    for (const q of o.runs || []) { const d = q.z - v; if (d > 0 && d < q.len * (0.6 + 0.4 * hsh(fl(u / 0.13), q.len * 10, s)) && Math.abs(u - q.u) < (q.w || 0.13) * (1 - 0.35 * d / q.len)) { mat = q.mat || 'rfStain'; t = d < q.len * 0.45 ? -1 : 0; } }
+    for (const q of o.runs || []) { const d = q.z - v; if (d > 0 && d < q.len && Math.abs(u - q.u) < Math.max(0.035, (q.w || 0.13) / 2 * Math.pow(1 - d / q.len, 0.65))) { mat = q.mat || 'rfStain'; t = d < q.len * 0.4 ? -1 : 0; } }
     if (v < (o.foot != null ? o.foot : 0.5) && hsh(fl(u / 0.45), 3, s + 27) < 0.35 + 0.2 * a) t -= 1; return [t, mat]; };
+  /* streaks under a sill, a beam or a gutter's end: n of them between u0 and u1 from z down, one or two boards wide, each its own length up to len */
+  const drips = (u0, u1, z, n, len, seed, mat) => Array.from({ length: n }, (_, i) => ({ u: u0 + (u1 - u0) * (i + 0.2 + 0.6 * hsh(i, seed, 61)) / n, z, len: len * (0.3 + 0.7 * hsh(i, seed, 62)), w: 0.11 + 0.1 * hsh(i, seed, 63), mat }));
   const WALL = {
     clap: (o) => { const s = o.seed || 1, c = o.c || 0.2; return make((u, v) => { const r = fl(v / c), L = 2.7, uo = u + hsh(r, s, 31) * L, k = fl(uo / L), h = hsh(k, r, s + 33); const q = wallWear(o, s, k * 3 + (md(uo, L) < L * (0.3 + 0.4 * hsh(k, r, s + 34)) ? 0 : 1), r, u, v, steps3(h, 0.16, 0.8), null); if (md(v, c) < 0.083) q[0] -= 1; return q; }); },
     shingle: (o) => { const s = o.seed || 1, c = o.c || 0.24, w = 0.68, M = o.mats || [o.mat, o.mat2 || 'rfCedarW']; return make((u, v) => { const r = fl(v / c), uo = u + hsh(r, s, 11) * w, k = fl(uo / w), cut = (0.36 + 0.28 * hsh(k, r, s + 2)) * w, id = k * 2 + (md(uo, w) < cut ? 0 : 1), h = hsh(id, r, s + 3);
@@ -161,5 +163,5 @@
   function gutter(C, e0, e1, n, z, o) { o = o || {}; const sag = o.sag || 0.0, m = o.mat || 'rfTin', em = (e0 + e1) / 2; for (const [a, b, za, zb] of [[e0, em, z, z - sag], [em, e1, z - sag, z]]) { F(C, [[a, n - 0.12, za - 0.1], [b, n - 0.12, zb - 0.1], [b, n - 0.12, zb], [a, n - 0.12, za]], m, { tag: 'wall.gutter', b: 0 }); F(C, [[a, n - 0.12, za], [b, n - 0.12, zb], [b, n, zb], [a, n, za]], 'rfTar', { tag: 'wall.gutter', b: -1 }); }
     if (o.pipe != null) box(C, o.pipe - 0.05, o.pipe + 0.05, (o.wall != null ? o.wall : n + 0.2) - 0.1, o.wall != null ? o.wall : n + 0.2, 0.15, z - sag - 0.12, m, { tag: 'wall.downpipe' }); }
 
-  root.RptFinish = { revision: '1.0 (Rice Point, second pass)', make, ROOF, WALL, planks, BRICK, skin, nightOn, nb, win, boarded, frame, ventilator, pipe, chimney, roofLadder, gutter };
+  root.RptFinish = { revision: '1.0 (Rice Point, second pass)', make, ROOF, WALL, drips, planks, BRICK, skin, nightOn, nb, win, boarded, frame, ventilator, pipe, chimney, roofLadder, gutter };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: keyscene.rpt_beached_trawler
   DisplayName: the beached trawler
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48994 bytes, sha256 ad16c3fa9e9a48b216bb1c5de1612a0f314aa0a7a5246b5aff3113dda515d361, scene keyscene.rpt_beached_trawler
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48431 bytes, sha256 7488e6b52cdd9c2e8aaa698d6b2901e00b4c7dfd88c96b6ec769e9757d1eca91, scene keyscene.rpt_beached_trawler
   Placed: 0
   Pieces:
   - Id: wreck.rpt_stern_trawler
@@ -394,8 +394,8 @@ MonoBehaviour:
     Kit: RptShore (rice-point-kit)
     Piece: wreckDrift
     State: 
-    At: {x: -129.5, y: -126}
-    Z: 0.158
+    At: {x: -120, y: -126.35}
+    Z: 0.555
     StandsOn: ground
     MountHost: 
     MountAnchor: 
@@ -412,92 +412,22 @@ MonoBehaviour:
     WhenTide: 
     Words: []
     Options:
-    - Key: variant
-      Value: 1
     - Key: rpt.pass
       Value: 2
     - Key: rpt.sizeM
-      Value: '[13.5,2.6,1.4]'
+      Value: '[35.2,5.4,0.9]'
     - Key: rpt.group
       Value: C
     - Key: rpt.groundZ
-      Value: 0.158
-  - Id: prop.rpt_wreck_drift_2
-    Kind: setPiece
-    Owner: 
-    Kit: RptShore (rice-point-kit)
-    Piece: wreckDrift
-    State: 
-    At: {x: -118.5, y: -125.6}
-    Z: 0.682
-    StandsOn: ground
-    MountHost: 
-    MountAnchor: 
-    HasFoot: 0
-    Foot: {x: 0, y: 0}
-    Dir: 4
-    HasSortY: 0
-    SortY: 0
-    Layer: raised
-    Walk: none
-    Collider: 
-    Variants:
-    - today
-    WhenTide: 
-    Words: []
-    Options:
-    - Key: variant
-      Value: 2
-    - Key: rpt.pass
-      Value: 2
-    - Key: rpt.sizeM
-      Value: '[13.5,2.6,1.4]'
-    - Key: rpt.group
-      Value: C
-    - Key: rpt.groundZ
-      Value: 0.682
-  - Id: prop.rpt_wreck_drift_3
-    Kind: setPiece
-    Owner: 
-    Kit: RptShore (rice-point-kit)
-    Piece: wreckDrift
-    State: 
-    At: {x: -109, y: -123.8}
-    Z: 0.609
-    StandsOn: ground
-    MountHost: 
-    MountAnchor: 
-    HasFoot: 0
-    Foot: {x: 0, y: 0}
-    Dir: 4
-    HasSortY: 0
-    SortY: 0
-    Layer: raised
-    Walk: none
-    Collider: 
-    Variants:
-    - today
-    WhenTide: 
-    Words: []
-    Options:
-    - Key: variant
-      Value: 3
-    - Key: rpt.pass
-      Value: 2
-    - Key: rpt.sizeM
-      Value: '[13.5,2.6,1.4]'
-    - Key: rpt.group
-      Value: C
-    - Key: rpt.groundZ
-      Value: 0.609
+      Value: 0.555
   - Id: prop.rpt_wreck_scour_1
     Kind: setPiece
     Owner: 
     Kit: RptShore (rice-point-kit)
     Piece: wreckScour
     State: 
-    At: {x: -140.5, y: -125.2}
-    Z: -0.254
+    At: {x: -101.6, y: -122.6}
+    Z: 0.117
     StandsOn: ground
     MountHost: 
     MountAnchor: 
@@ -521,15 +451,15 @@ MonoBehaviour:
     - Key: rpt.group
       Value: C
     - Key: rpt.groundZ
-      Value: -0.254
+      Value: 0.117
   - Id: prop.rpt_wreck_ladder_1
     Kind: setPiece
     Owner: 
     Kit: RptShore (rice-point-kit)
     Piece: wreckLadder
     State: 
-    At: {x: -121.6, y: -127.7}
-    Z: 0.329
+    At: {x: -121.6, y: -129.7}
+    Z: 0.089
     StandsOn: ground
     MountHost: 
     MountAnchor: 
@@ -553,7 +483,7 @@ MonoBehaviour:
     - Key: rpt.group
       Value: C
     - Key: rpt.groundZ
-      Value: 0.329
+      Value: 0.089
   - Id: prop.rpt_wreck_mast_1
     Kind: setPiece
     Owner: 

@@ -14,8 +14,8 @@
  },
  "faces": {
   "today": 3085,
-  "wreck": 9613,
-  "triangles": 19574
+  "wreck": 5621,
+  "triangles": 11590
  },
  "materials": [
   "hull",
@@ -39,15 +39,12 @@
   "rm_stone",
   "rm_cavity",
   "wPaint",
-  "wPaintB",
-  "wLead",
   "wRust",
   "wRustD",
+  "wRed",
+  "wRedD",
+  "wSeam",
   "wWeed",
-  "wWeedB",
-  "wFlat",
-  "wFlatB",
-  "wFlatR",
   "wBarn",
   "wHole",
   "wPly",
@@ -69,20 +66,16 @@
     3.35
    ],
    [
-    -18.88,
-    -2.18
+    -18.89,
+    -2.13
    ],
    [
-    -14.12,
-    -2.06
+    -7.85,
+    -1.59
    ],
    [
-    -9.14,
-    -1.79
-   ],
-   [
-    9.66,
-    -0.15
+    11.32,
+    0.09
    ],
    [
     19.28,
@@ -124,16 +117,16 @@
   {
    "side": 1,
    "y": -5.6,
-   "s": 5,
+   "s": 5.35,
    "ry": 3.2,
-   "rs": 1.15
+   "rs": 1
   },
   {
    "side": 1,
    "y": 9.6,
-   "s": 5,
+   "s": 5.3,
    "ry": 1.15,
-   "rs": 0.6
+   "rs": 0.55
   },
   {
    "side": -1,

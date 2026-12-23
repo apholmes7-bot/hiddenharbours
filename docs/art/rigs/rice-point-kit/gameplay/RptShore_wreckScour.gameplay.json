@@ -4,7 +4,7 @@
  "key": "RptShore_wreckScour",
  "piece": "wreckScour",
  "kit": "RptShore (rice-point-kit)",
- "name": "The scour pool at her stern",
+ "name": "The scour pool at her bow",
  "defType": "SetPieceDef",
  "scenes": [
   "keyscene.rpt_beached_trawler"

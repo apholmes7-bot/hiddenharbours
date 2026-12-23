@@ -184,7 +184,7 @@
      step. o.stage 'bunkhouse' draws the package's stage 2, reopened as the crew's bunkhouse: the same house with its walls painted, the
      roof patched, curtains and blinds, boots on the step. The two are the same size and pivot (both keep the taller's outline). */
   B.wharfHouse = function (C) { const mk = begin(C), hw = 3.5, hd = 4, eave = 5.6, ridge = 8.0, fz = 0.5, lived = C.s.o.stage === 'bunkhouse';
-    const up = [[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]], runs = lived ? [] : [{ u: 1.5, z: 3.5, len: 1.0, w: 0.3 }, { u: 5.5, z: 3.5, len: 0.9, w: 0.4 }, { u: 6.6, z: 5.5, len: 3.4, w: 0.36, mat: 'rfMoss' }, { u: 3.5, z: 6.0, len: 1.0, w: 0.26 }];
+    const up = [[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]], runs = lived ? [] : RF.drips(1, 2, 3.5, 2, 0.4, 3).concat(RF.drips(5, 6, 3.5, 3, 0.4, 5), RF.drips(6.5, 6.85, 5.5, 2, 3.4, 7, 'rfMoss'), RF.drips(3.2, 3.8, 6.05, 2, 1.0, 9));
     const W = walls(C, -hw, hw, -hd, hd, 0, eave, { mat: 'rptButter', tex: WALL.clap({ seed: 18, age: lived ? 0 : 2, c: 0.22, foot: lived ? 0.5 : 1.0, runs }), gable: ['S', 'N'], ridge, skirt: fz,
       holes: { S: [hole(0.8, 1.7, fz, fz + 2.0), hole(3.0, 4.0, 1.0, 2.4), hole(5.0, 6.0, 1.0, 2.4)].concat(up.map(([a, b]) => hole(a, b, 3.6, 4.9)), [hole(3.15, 3.85, 6.15, 6.85)]) } });
     hdoor(C, W.S, 0.8, 1.7, fz, fz + 2.0, { mat: lived ? 'rptOchre' : 'rptGreen', seed: 6, light: lived });

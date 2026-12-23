@@ -11,12 +11,12 @@ Each is whole on its own; the first two are the first things a player sees.
 
 1. **The trawler wharf** (`KeyScene_rpt_wharf`): the deck runs, the crib faces and fenders, then the buildings, then the second-pass groups.
    The deck and face tiles are the base: place all of a run or none of it.
-2. **The beached trawler**: needs the wreck's new mesh (section 5). Until then the drifts, plates and mast may go in round the old model.
+2. **The beached trawler**: needs the wreck's new mesh (section 5). Until then the drift, plates and mast may go in round the old model.
 3. **The harbour works**, then 4. **the fish landing**: they share the yard, so close together.
 5. **The road in**: house by house; each house and its yard group are one unit.
 6. **The point**. 7. **The cove head** (no new rows).
 
-Second-pass rows carry the option `rpt.pass` = 2 (62 rows). Leave them out and the first pass still stands complete.
+Second-pass rows carry the option `rpt.pass` = 2 (60 rows). Leave them out and the first pass still stands complete.
 
 ## 2. Pictures that changed size
 
@@ -90,10 +90,8 @@ Layers: `raised` sorts with people; `ground` lies under them; `deckFlat` lies on
 | RptRoad_yardShingles | 140 x 48 | 71, 30 | blocks [-2.3, 2.3, -0.8, 0.8] | raised | -0.8 |
 | RptRoad_yardSkiff | 162 x 60 | 81, 38 | blocks [-2.7, 2.7, -1, 0.95] | raised | -1 |
 | RptRoad_yardWood | 108 x 59 | 54, 50 | blocks [-1.5, 1.5, -0.45, 0.55] | raised | -0.45 |
-| RptShore_wreckDrift_1 | 434 x 82 | 217, 31 | none | raised | -2.433 |
-| RptShore_wreckDrift_2 | 306 x 69 | 153, 24 | none | raised | -2.126 |
-| RptShore_wreckDrift_3 | 370 x 88 | 185, 34 | none | raised | -2.598 |
-| RptShore_wreckLadder | 46 x 105 | 10, 89 | blocks [-0.35, 1.1, -0.75, 0] | raised | -0.75 |
+| RptShore_wreckDrift | 1125 x 101 | 659, 47 | none | raised | -2.618 |
+| RptShore_wreckLadder | 46 x 141 | 10, 125 | blocks [-0.35, 1.1, -0.75, 0] | raised | -0.75 |
 | RptShore_wreckMast | 179 x 56 | 98, 33 | blocks [-2.5, 2.4, -0.25, 0.45] | raised | -0.25 |
 | RptShore_wreckPlates | 152 x 52 | 79, 40 | blocks [-2.3, 2.3, -0.5, 0.7] | raised | -0.5 |
 | RptShore_wreckScour | 227 x 77 | 116, 40 | none | ground | -1.749 |
@@ -104,7 +102,7 @@ are as before; the manifest (`rptHarbour.today.json`, each run row's `tiles[].sp
 `_d` has a short length of plank gone with the dark below: paint only, walk on it as on the rest. The face pictures `_d` / `_e` / the end's `_c`
 carry the ladder recesses.
 
-**The sand drifts** (`wreckDrift_1` to `_3`) block nothing and sort in front of the wreck: they cover the edge where her bottom meets the
+**The sand drift** (`wreckDrift`) is one picture 35 m long. It blocks nothing and sorts in front of the wreck: it covers the edge where her bottom meets the
 beach, and she blocks what is behind them.
 
 ## 4. Lamps and night
@@ -134,7 +132,7 @@ picture while it is boarded up; `RptRoad_wharfHouse_bunkhouse` is the same house
   hull rig's own form (`v, mat, b, db, lv, ro, it`), `MATS`, `GAIN`, `BIAS`, `LN`, `BAYER`. Same frame, origin, length and beam. Bake it with the
   hull mesh baker as a hull of its own (the baker has to load two scripts), then give `RicePointSternTrawler.asset` a hull that uses that mesh. Do not
   set the paint scheme `SternTrawlerIso_Wrecked`: her materials already hold it, and a scheme would repaint them.
-- **Cost.** 9613 faces, 19574 triangles, against 3085 faces for the plain hull. One wreck, never moving.
+- **Cost.** 5621 faces, 11590 triangles, against 3085 faces for the plain hull. One wreck, never moving.
 - **Her solid box is in the wrong place today.** The game blocks 32.3 x 7.65 m centred on her keel line. Heeled 65 degrees she lies north of it: under a
   head's height she reaches from about 2.2 m south to 10 m north of that point, so a player can walk into her deck and house from the north. Her true outline is
   `footprint.solid` in `gameplay/RptWreck.gameplay.json`; keep 1.4 m clear all round. She can then be walked right round.
@@ -147,7 +145,7 @@ the size of the day picture. That folder is outside this kit's reach: copy them 
 
 ## 7. Memory
 
-Four bytes a pixel, night pictures counted: 9.64 MB before, 12.22 MB after. Wharf and works 4.51 to 6.29, landing 0.17 to 0.18, shore 0.02 to 0.53, road
+Four bytes a pixel, night pictures counted: 9.64 MB before, 12.32 MB after. Wharf and works 4.51 to 6.29, landing 0.17 to 0.18, shore 0.02 to 0.63, road
 3.87 to 4.11, point 1.07 to 1.11. The snow masks, one byte a pixel, add about 1.1 MB when loaded.
 
 ## 8. Still a stand-in

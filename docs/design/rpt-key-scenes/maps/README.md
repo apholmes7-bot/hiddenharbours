@@ -60,15 +60,13 @@ Drawn by `maps.cjs` from the plan. One map a scene, straight down, north up, 14 
 
 ![the beached trawler](rpt_beached_trawler.png)
 
-1. `prop.rpt_wreck_drift_1`: sand drifted against the wreck, at (-129.5, -126.0)
-2. `prop.rpt_wreck_drift_2`: sand drifted against the wreck, at (-118.5, -125.6)
-3. `prop.rpt_wreck_drift_3`: sand drifted against the wreck, at (-109.0, -123.8)
-4. `prop.rpt_wreck_scour_1`: the scour pool at her stern, at (-140.5, -125.2)
-5. `prop.rpt_wreck_ladder_1`: a ladder left against her, at (-121.6, -127.7)
-6. `prop.rpt_wreck_mast_1`: her mast on the sand, at (-110.6, -129.2)
-7. `prop.rpt_wreck_plates_1`: plates fallen on each other, at (-126.6, -130.4)
-8. `prop.rpt_wreck_wrack_1`: the tide line against her, at (-134.0, -129.4)
-9. `prop.rpt_wreck_wrack_2`: the tide line against her, at (-104.2, -128.4)
+1. `prop.rpt_wreck_drift_1`: the drift along the wreck, at (-120.0, -126.3)
+2. `prop.rpt_wreck_scour_1`: the scour pool at her bow, at (-101.6, -122.6)
+3. `prop.rpt_wreck_ladder_1`: a ladder left against her, at (-121.6, -129.7)
+4. `prop.rpt_wreck_mast_1`: her mast on the sand, at (-110.6, -129.2)
+5. `prop.rpt_wreck_plates_1`: plates fallen on each other, at (-126.6, -130.4)
+6. `prop.rpt_wreck_wrack_1`: the tide line against her, at (-134.0, -129.4)
+7. `prop.rpt_wreck_wrack_2`: the tide line against her, at (-104.2, -128.4)
 
 ## the road in
 

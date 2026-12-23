@@ -202,7 +202,7 @@
      corrugated roof whose ridge runs n: rusted sheets, one bay of new ones, a stovepipe. Its word board in the south gable over a plank
      door; pot buoys hung in a row on the south wall, a coil and an oilskin by the door */
   B.gearStore = function (C) { const mk = begin(C), o = C.s.o, hw = 3, hd = 2.5, eave = 2.8, ridge = 4.6, z0 = 0.0;
-    const W = walls(C, -hw, hw, -hd, hd, z0, eave, { mat: 'rptBoardG', tex: RF.WALL.batten({ seed: 5, age: 2, mat: 'rptBoardG', patches: [{ u0: 4.62, u1: 5.46, v0: 0, v1: 1.3, mat: 'rfNew' }], runs: [{ u: 0.95, z: 0.85, len: 0.7, w: 0.3 }] }), gable: ['S', 'N'], ridge, cornerMat: 'rfBare',
+    const W = walls(C, -hw, hw, -hd, hd, z0, eave, { mat: 'rptBoardG', tex: RF.WALL.batten({ seed: 5, age: 2, mat: 'rptBoardG', patches: [{ u0: 4.62, u1: 5.46, v0: 0, v1: 1.3, mat: 'rfNew' }], runs: RF.drips(0.5, 1.4, 0.84, 2, 0.75, 2) }), gable: ['S', 'N'], ridge, cornerMat: 'rfBare',
       holes: { S: [hole(2.4, 3.6, 0.02, 2.02), hole(0.55, 1.35, 0.95, 1.85)], E: [hole(0.9, 1.75, 1.0, 1.9), hole(3.25, 4.1, 1.0, 1.9)], W: [hole(2.1, 2.9, 1.0, 1.9)] } });
     door(C, W.S, 2.4, 3.6, 0.02, 2.02, { mat: 'rptGreen', tex: PLK(3), straps: true }); marine(C, W.S, 0.55, 1.35, 0.95, 1.85, { dress: 'things', room: 'dim', salt: 1, seed: 4 });
     const R = roof(C, -hw, hw, -hd, hd, eave, ridge, 'n', 'rfTin', RF.ROOF.tin({ seed: 21, w: 1.32, rib: 0.1, len: 1.75, rust: 0.62, patches: [{ u0: 0.2, u1: 1.4, v0: 0, v1: 2.2 }] }), 0.25, { fascia: 'rfBare', cap: 'rfTinO' });
@@ -222,7 +222,7 @@
      a drip stain under everything that sweats, blocks of ice left by the door and a short plank ramp for the barrow. The roof is
      corrugated, rusting from its laps, with two drum ventilators on the ridge and the plant's stack */
   B.iceHouse = function (C) { const mk = begin(C), o = C.s.o, h = 3.5, eave = 6.0, ridge = 7.5;
-    const W = walls(C, -h, h, -h, h, 0, eave, { mat: 'rptWhite', tex: RF.WALL.vboard({ seed: 7, age: 1, foot: 0.9, w: 0.24, runs: [{ u: 0.75, z: 3.3, len: 2.4, w: 0.42 }, { u: 3.6, z: 3.3, len: 1.1, w: 0.3 }, { u: 4.95, z: 3.3, len: 2.0, w: 0.34, mat: 'rfTinR' }, { u: 5.1, z: 3.9, len: 0.5, w: 0.4 }], patches: [{ u0: 3.36, u1: 4.32, v0: 0.3, v1: 1.5, mat: 'rfBare' }] }), gable: ['S', 'N'], ridge, cornerMat: 'rptGreen', skirt: 0.35,
+    const W = walls(C, -h, h, -h, h, 0, eave, { mat: 'rptWhite', tex: RF.WALL.vboard({ seed: 7, age: 0, foot: 0.9, w: 0.24, runs: RF.drips(4.56, 5.64, 3.88, 3, 1.5, 5).concat(RF.drips(0.1, 0.42, 5.8, 1, 2.4, 7), RF.drips(6.6, 6.9, 5.8, 1, 3.2, 9, 'rfTinR')) }), gable: ['S', 'N'], ridge, cornerMat: 'rptGreen', skirt: 0.35,
       holes: { S: [hole(1.2, 3.0, 0.05, 2.65), hole(4.6, 5.6, 4.0, 5.0), hole(5.6, 6.3, 0.05, 2.05)], E: [hole(1.2, 2.2, 4.0, 5.0), hole(3.0, 4.0, 4.1, 4.9)], W: [hole(3.0, 4.0, 4.0, 5.0)] } });
     door(C, W.S, 1.2, 3.0, 0.05, 2.65, { mat: 'rptWhite', tex: 'rptPanel', leaves: 2, straps: true, frame: 'rptGreen' });
     door(C, W.S, 5.6, 6.3, 0.05, 2.05, { mat: 'rptGreen', frame: 'rptGreen', tex: PLK(4) });
@@ -288,7 +288,7 @@
      with its block and a net half hauled up; a net hung out of the loft window to dry */
   B.netLoft = function (C) { const mk = begin(C), o = C.s.o, hw = 4, hd = 7, eave = 6.0, ridge = 8.5, fz = 0.25;
     const ew = [[1.0, 2.0], [4.0, 5.0], [9.0, 10.0], [12.0, 13.0]];
-    const W = walls(C, -hw, hw, -hd, hd, 0, eave, { mat: 'rptOchre', tex: RF.WALL.batten({ seed: 14, age: 1, foot: 0.8, runs: [{ u: 0.7, z: 3.9, len: 1.6, w: 0.3 }, { u: 7.2, z: 3.9, len: 2.2, w: 0.34, mat: 'rfTinR' }], patches: [{ u0: 6.3, u1: 7.56, v0: 0.2, v1: 1.5, mat: 'rfNew' }] }), gable: ['S', 'N'], ridge, skirt: fz,
+    const W = walls(C, -hw, hw, -hd, hd, 0, eave, { mat: 'rptOchre', tex: RF.WALL.batten({ seed: 14, age: 1, foot: 0.8, runs: RF.drips(0.55, 1.55, 3.88, 2, 1.6, 3).concat(RF.drips(6.45, 7.45, 3.88, 3, 1.9, 4, 'rfTinR'), RF.drips(3.8, 4.2, 7.1, 2, 0.9, 6)), patches: [{ u0: 6.3, u1: 7.56, v0: 0.2, v1: 1.5, mat: 'rfNew' }] }), gable: ['S', 'N'], ridge, skirt: fz,
       holes: { S: [hole(2.6, 5.4, fz, 2.85), hole(0.6, 1.5, 4.0, 5.1), hole(6.5, 7.4, 4.0, 5.1), hole(3.4, 4.6, 4.3, 5.95)],
         E: ew.map(([a, b]) => hole(a, b, 1.0, 2.0)).concat(ew.map(([a, b]) => hole(a, b, 4.0, 5.0)), [hole(6.6, 7.6, fz, fz + 2.05)]), W: [hole(4.0, 5.0, 4.0, 5.0), hole(9.0, 10.0, 4.0, 5.0)] } });
     door(C, W.S, 2.6, 5.4, fz, 2.85, { mat: 'rptWhite', leaves: 2, straps: true, frame: 'rptWhite', tex: PLKW(2) });

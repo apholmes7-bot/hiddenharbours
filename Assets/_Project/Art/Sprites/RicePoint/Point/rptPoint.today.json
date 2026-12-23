@@ -18,11 +18,11 @@
    },
    {
     "path": "rice-point-kit/lib/rptFinish.js",
-    "sha256Lf": "8b13d526e68d55e9b4f3f73650106c247e3453e87e00b20967345e83efd4163b"
+    "sha256Lf": "f3bb8a29d3443bb0d710c8c6048392c4fdc19bd221ff378bc1ca1d79af23d1e2"
    },
    {
     "path": "rice-point-kit/rptHarbour.js",
-    "sha256Lf": "0f03543f7aafd9904bc7502bfee408ccc15e2809c50c8dfcac2185d82775322b"
+    "sha256Lf": "517eb70ad120afa2f90e4296bf4772dd8f619419cb148f34d0416a51586297bf"
    },
    {
     "path": "rice-point-kit/rptGear.js",
@@ -69,7 +69,7 @@
   {
    "id": "keyscene.rpt_point_ledges",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_point_ledges.asset",
-   "sha256Lf": "97093fb1f620bddcf4894fb7ba94db9f8c653d50d2e7db6b8930b6e89696ef82",
+   "sha256Lf": "8c6dd03966e436f8eae07f5e45922e3e1e0b26a1b5ef53f36ee03328973ba91a",
    "placed": false,
    "rows": 19
   }
@@ -78,37 +78,37 @@
   {
    "id": "keyscene.rpt_wharf",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_wharf.asset",
-   "sha256Lf": "389f7aff0bba3c8a2b73c12331e2e5d7a2cef497e9b774ca7718263a8adf58d3"
+   "sha256Lf": "935fa8b6fd20954cff110c76c832ea4fbc7bd2821eb317750672efe7fdd9e9a9"
   },
   {
    "id": "keyscene.rpt_harbour_works",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_harbour_works.asset",
-   "sha256Lf": "4bfa1ae7e5d7e292cb7e4411a15872567fd7a025242f909ce6fb471689c40786"
+   "sha256Lf": "3361ba1dd0a32cbc7d05725d87c8f16471d8eff4554a9df27e24fea651e42e87"
   },
   {
    "id": "keyscene.rpt_fish_landing",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_fish_landing.asset",
-   "sha256Lf": "114402e0b7f80bf0f58343ad508040a8073c73148dcd49e31a2207c20722d067"
+   "sha256Lf": "bc3c18fecaa3292e118df288c4dbffd242f378aecdc054fac51a32c1c2f2fcde"
   },
   {
    "id": "keyscene.rpt_beached_trawler",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_beached_trawler.asset",
-   "sha256Lf": "6a3ec973c64be6ab951b5a05ccd163cc0e3e43317efee60476ece24faf62c1d7"
+   "sha256Lf": "f21c0fd72d381cf8117d2b7cdf951edd0fa761023f42011bf5f8342c4fff359a"
   },
   {
    "id": "keyscene.rpt_cove_marsh",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_cove_marsh.asset",
-   "sha256Lf": "1cee95826030babaa8a5bf38cfd6c346d59892de732b82490e9af532f686bcfb"
+   "sha256Lf": "a19a99ceb8978869ad6f5a7773a6710214fb7ae92c3d1b6a3ce193a6e27516f6"
   },
   {
    "id": "keyscene.rpt_road_in",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_road_in.asset",
-   "sha256Lf": "65d9a973264dc83d45439ffe84fd9e7d60a2775e397cf5b9e45f161d735718ba"
+   "sha256Lf": "4c1653f306043296620074ce963f860728450824096a40f4656c7151ca388c94"
   },
   {
    "id": "keyscene.rpt_point_ledges",
    "file": "Assets/_Project/Data/KeyScenes/KeyScene_rpt_point_ledges.asset",
-   "sha256Lf": "97093fb1f620bddcf4894fb7ba94db9f8c653d50d2e7db6b8930b6e89696ef82"
+   "sha256Lf": "8c6dd03966e436f8eae07f5e45922e3e1e0b26a1b5ef53f36ee03328973ba91a"
   }
  ],
  "sprites": [
