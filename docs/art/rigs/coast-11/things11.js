@@ -2,6 +2,7 @@
    its planks are 31 m long. Used for two things: the pictures of places11.js show the houses, the fences and the wharf, and its list says what a new edge would run into.
 
      things(SRC)          -> [{name, x, y, x0, x1, y0, y1, order, flat, file, pic()}]     metres, y up. flat: it lies on the ground (a deck, a landing): people walk on it
+     t.lie(k)             -> the picture of a beach find lying another way, one of the eight in its sheet
      onGround(t)          -> points it stands on: all of a flat thing, and the foot line of a standing one
 
    SRC is the scene, split at its document marks. Read only. A picture that is still a Git LFS pointer is left out of the pictures; its box counts all the same. */
@@ -28,7 +29,7 @@ function things(SRC, at, out) {
   for (const k in T) { const d = R[T[k].g], own = N[T[k].g]; if (!d || !own || SKIP.test(own[0]) || INDOORS.test(own[0]) || /\n  m_Enabled: 0/.test(d)) continue; const { x, y, root, on } = up(k); if (!on || /^(CliffWalls|Terrain|Ground)/.test(root)) continue;
     const sp = /m_Sprite: \{fileID: (-?\d+), guid: (\w+)/.exec(d), z = new RegExp(`m_Size: \\{x: ${num}, y: ${num}`).exec(d), s = sp && sprite(sp[2], sp[1]); if (!s || !z) continue; const w = (s.rect ? s.rect[2] / s.ppu : +z[1]) * Math.abs(T[k].s[0]), h = (s.rect ? s.rect[3] / s.ppu : +z[2]) * Math.abs(T[k].s[1]); if (w > 60 || h > 60) continue;
     const order = +(/m_SortingOrder: (-?\d+)/.exec(d) || [0, 0])[1]; if (order < 0) continue; const x0 = x - s.pivot[0] * w, y0 = y - s.pivot[1] * h;
-    out.push({ name: `${root}/${own[0]}`, x, y, x0, x1: x0 + w, y0, y1: y0 + h, order, flat: order < FLAT && !at.root, file: s.file, pic: () => cut(s, RD(w * 32), RD(h * 32), /m_FlipX: 1/.test(d)) }); }
+    out.push({ name: `${root}/${own[0]}`, x, y, x0, x1: x0 + w, y0, y1: y0 + h, order, flat: order < FLAT && !at.root, file: s.file, pic: () => cut(s, RD(w * 32), RD(h * 32), /m_FlipX: 1/.test(d)), lie: (k) => cut(Object.assign({}, s, { rect: turned(s, k) }), RD(w * 32), RD(h * 32), false) }); }
   /* what the scene places as prefabs: the lighthouse, the keeper's house, the tavern, the boat on the slip. Their own file, moved to where the scene puts them */
   for (const d of F) { const g = (/m_SourcePrefab: \{fileID: -?\d+, guid: (\w+)/.exec(d) || [])[1], f = fabs().get(g), v = (n) => (new RegExp('propertyPath: ' + n.replace('.', '\\.') + '\\n\\s+value: (.*)').exec(d) || [])[1], u = up((/m_TransformParent: \{fileID: (\d+)/.exec(d) || [])[1]); if (!f || !u.on || v('m_IsActive') === '0') continue;
     things(docsOf(f), { x: u.x + +(v('m_LocalPosition.x') || 0) , y: u.y + +(v('m_LocalPosition.y') || 0), root: v('m_Name') || path.basename(f, '.prefab') }, out); }
@@ -39,6 +40,8 @@ function cut(s, w, h, flip) {
   if (pics[s.file] === undefined) { try { pics[s.file] = PNG.read(s.file); } catch (e) { pics[s.file] = null; } } const im = pics[s.file]; if (!im) return null;
   const [rx, ry, rw, rh] = s.rect || [0, 0, im.w, im.h], o = { w, h, d: new Uint8ClampedArray(w * h * 4) }; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const u = rx + Math.min(rw - 1, Math.floor((flip ? w - 1 - x : x) * rw / w)), v = im.h - ry - rh + Math.min(rh - 1, Math.floor(y * rh / h)), i = (v * im.w + u) * 4, j = (y * w + x) * 4; for (let c = 0; c < 4; c++) o.d[j + c] = im.d[i + c]; } return o;
 }
+/* a sheet of finds: eight ways to lie, then the next variant, row after row */
+function turned(s, k) { cut(s, 1, 1); const im = pics[s.file], [x, y, w, h] = s.rect; if (!im) return s.rect; const n = RD(im.w / w), m = RD(im.h / h), i = (m - 1 - RD(y / h)) * n + RD(x / w), j = i - i % 8 + k; return [j % n * w, (m - 1 - Math.floor(j / n)) * h, w, h]; }
 /* where it touches the ground: a flat thing with every half metre of it that is planks and not posts (its own point, if there is none: weed is mostly gaps), a standing one with its foot line, less the tenth at each end that is roof or air */
 function onGround(t) {
   const P = []; if (!t.flat || t.y1 - t.y0 < 1) { const m = (t.x1 - t.x0) * .1; for (let k = 0, n = Math.max(1, Math.ceil((t.x1 - t.x0 - 2 * m) / .4)); k <= n; k++) P.push([t.x0 + m + (t.x1 - t.x0 - 2 * m) * k / n, t.y]); return P; }

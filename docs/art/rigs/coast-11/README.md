@@ -21,7 +21,7 @@ node places11.js               what stands where on St Peters, and the pictures 
 | `floor11.js` | part 4, ground tiles in the pass 9 format |
 | `rocks11.js` | part 5, ten rock forms in sandstone and granite, on the rock kit's shapes |
 | `banks11.js` | part 6, low ground to high ground: banks 2 to 9.5 m high, a path's steps, a brook's ledges, a path's steps down a drop that faces away, a boat slip that comes down sideways, and `bankLine`, which picks the pieces for a stretch |
-| `places11.js`, `StPetersBanks.json` | real places on St Peters, today and new, and the list for the island: pieces, lips, stairs, walls, ground to paint again, paths and brooks that move, what stands in the way |
+| `places11.js`, `StPetersBanks.json` | real places on St Peters, today and new, and the list for the island: pieces, lips, stairs, walls, ground to paint again, paths and brooks that move, what stands in the way, and new places for what the light's head hides |
 | `things11.js` | buildings, fences, boats and props of `StPeters.unity`, drawn into the place pictures. For looking only |
 | `bank11.js` | the low bank scene. Its weed is drawn by the shore plant kit (`../plants-shore-6`), which is loaded and not copied. `PLANTS6` can name another copy of its `shorePlantRig6.js`. Without the kit the scene has no weed |
 | `light11.js` | the game's cliff relight, ported, for looking |

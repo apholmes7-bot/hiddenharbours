@@ -11,7 +11,7 @@ the drops that face away, `west-point.png`: a valley between two fields, and `li
 `node docs/art/rigs/coast-11/bakeCoast11.js <outDir>` writes every picture named below, a `manifest.json` with sizes and hashes,
 and three ready-made painter scripts.
 
-## 0. Decided by the director, 2026-12-23
+## 0. Decided by the director, 2026-12-23 and 24
 
 1. **The two rock colourings meet on a hard line** under a `Gully` or a `Buttress`. No 6 m block blend (section 2).
 2. **The live effects that draw stripes are turned off or right down** (section 4). The numbers there are where to start. The last word on each
@@ -22,6 +22,7 @@ and three ready-made painter scripts.
 6. **The way from low ground to high ground is redrawn** (section 3). The director found these places blurry, with no sense of height, and approved
    the direction from two before and after sketches.
 7. **Banks over about 1.5 m block walking.** Paths and gentle slopes are the ways up (section 3).
+8. **The light's head hides part of its shore, and that is fine.** Five beach finds move to the open beach just south. Six rock pools, a rock and a kelp plant are given up (section 3).
 
 ## 1. What replaces what
 
@@ -143,7 +144,7 @@ island plan's brooks and head. 88 pieces in eight stretches, 37 lips and 7 ways 
 - `top` on a piece: the height of the grass on it. The sea's line on a piece that stands in water is counted from there, 24.5 px a metre, as the walls do it.
 
 And for the island: `lips` and `rises` (next paragraph), `walls` (two new walls), `stands` (a join piece on a wall), `repaint` (ground, half width, line, in order), `pathsMoved`, `brooksMoved`,
-`inTheWay` (what stands today where a new face, lip or path is drawn over it) and `plantsInTheWay` (hand-set plants by id, from `StPetersPlantField.asset`: 218 of them).
+`inTheWay` (what stands today where a new face, lip or path is drawn over it), `thingsMoved` and `thingsDropped` (what happens to those that the light's head hides), and `plantsInTheWay` (hand-set plants by id, from `StPetersPlantField.asset`: 218 of them).
 
 **The drops that face away** (485 m: the north shore and the Alder Fall, the light's head and the hollow under it, the neck, the cove's far side, the brook mouth, the marsh). Seen from here such a
 drop has no face. Today it is a soft brown strip, or a thin fringe where turf ends. It now has one unbroken lip: turf that gets paler to the edge, then flat dark, then two flat steps of see-through shade
@@ -172,12 +173,20 @@ runs to both brows. The brook keeps its line. The cliff on the point shows 6 m o
 
 **The light's head** (x 169 to 218). The island plan has its outline at +11 m (`Form_NeHead.asset`). **Its ring of walls already exists**, `Wall_079` to `Wall_146`, with status Held, so nothing is
 drawn of it. Bring those live and give them the red-brown face; do not add a second ring. `walls` has the same face as it should look: 42 m of brow, 170
-stations a quarter metre apart, right to left, each `brow x, y, toe x, y, drop`, in the order and sense of `CliffWallDef`. Its drops come from the height map and differ
-from the held walls' own by more than the 2 cm the tests allow: where they differ, the held walls are right. One red-brown `Buttress9` (`stands`) covers the seam at x 203. The neck beside it is nine bank pieces and a
+stations a quarter metre apart, right to left, each `brow x, y, toe x, y, drop`, in the order and sense of `CliffWallDef`. Its line is smoother than theirs, and its drops come from the height map as it
+is now. The held walls were measured before the rock pools were cut: 28 of their 290 toe points are more than 2 cm off the ground, by up to 0.9 m at the pools, and `StPetersWallsAgreeWithGroundTests` refuses that once
+they are live. **Measure `ToeElevations` and `DropMetres` again on the height map.** Both ends of the ring keep their full height. One red-brown `Buttress9` (`stands`) covers the seam at x 203. The neck beside it is nine bank pieces and a
 rockfall: 2 m high at the west, where the neck is a ramp people walk up, and growing to the wall's own height. Pieces were not used for the head itself: a wall is what the game already knows how to build, block and wet.
 **An 11 m face covers 8.4 m of the shore below it, as every wall on the island does.** That hides six of the fourteen rock pools (01 to 06), five of the six beach finds (`prop.stp_ne_find_0`,
-`_1`, `_3`, `_4`, `_5`), a rock and a kelp plant. They need new places before the wall goes in. **Not decided.** The lean: the finds go to the open beach just south (x 190 to 197, y 28 to
-33), and those six pools are dropped, leaving the eight round the north and east.
+`_1`, `_3`, `_4`, `_5`), a rock and a kelp plant. **Decided:**
+
+- **The five finds move to the open beach just south.** `thingsMoved` has each new place and the height of the ground there. They lie along the line of the highest tide (2.2 m), because the game draws the sea
+  under a find: one that lies lower shows on top of the water. Two are turned to lie along the beach (`dir`). To move them: `At`, `Z` and `Dir` in `KeyScene_stp_ne_light.asset`, the same five rows in `StPetersKeyScenesRecord.cs`, then
+  `StPetersLayerRefresh.ApplyKeyScenesPatchBatch`. A test wants `Z` within 5 cm of the ground. Taking the pinned package in again would put them back.
+- **The rest is given up, and nothing has to be taken out.** `thingsDropped` names the six pools, `Shoreline/Rock_bs` at (189.8, 35.8) and `ShorePlants/SugarKelp` at (210, 42.3). The wall in `walls` covers them and sorts
+  in front of them (`CliffWallGeometry.SortY`, read in the code, not run). **Leave their data alone**: a guard counts 24 rock pools on the island, and tests count its rocks and its shore plants.
+  The foot of the held ring lies up to 1.2 m higher up the shore, and the ring ends sooner. Laid as it is, a quarter of pool 06 and the bottom of the kelp stay in view. Kelp at the foot of a cliff in the sea is right.
+  For the pool, carry the end of the ring out to x 219, as `walls` has it. The eight pools round the north and east stay.
 
 The back of the head has the High lip, and the neck behind it has two low steps, an outer edge, and one more by the shore path, so the climb from 6 to 11 m can be seen. The track to the lighthouse keeps its
 line and no lip crosses it.
@@ -190,7 +199,7 @@ over the corner, its top under the grass strip.
 
 **What the game has to do.** Read in the code, not run:
 
-1. **End the wall at `wallStops`, at full height.** The taper and the fade must be off at that end. They are constants (`RunEndKeep`, `RunEndTaperPerDropMetre`,
+1. **End the wall at `wallStops`, at full height, and the light's head at both its ends.** The taper and the fade must be off there. They are constants (`RunEndKeep`, `RunEndTaperPerDropMetre`,
    `RunEndFadeMetres` in `CliffWallGeometry`), so this needs a switch for each end. Without it the wall still melts away beside the new piece.
 2. **No soft strip where pieces stand.** `Scarp` in `StPetersShoreLines.asset` is one switch for the whole island. Off is the simple choice: every
    drop it lies on now has a wall, a bank or a lip. `TurfLip_Bank` must not hang over the pieces either: they carry their own grass.
@@ -221,7 +230,7 @@ be loaded together. The two new walls use the red-brown and tan faces that are l
 - **The west point** has room for three steps only, so they are big ones.
 - **Paths to move in the island plan.** `pathsMoved` says from where to where, `repaint` has the new lines. `Path_ShorePath` moves in five short stretches (x -36, -9 to 3, 88 to 98, 108 to 110, and 157 to 159),
   `Path_EastGapPath` beside the lower fall, and the last 2 m of the slip road, which the code draws.
-- **Things to move**: a black rush (170.1, -50.1), a glasswort (155, -53.7), a knotted wrack (168.7, -43.5), the plants, and what the light's head hides (above). `inTheWay` has them all.
+- **Things to move**: a black rush (170.1, -50.1), a glasswort (155, -53.7), a knotted wrack (168.7, -43.5), the plants, and the five finds (above). `inTheWay` has them all.
 - **Pieces taller than their drop, on purpose**, where the last step has to reach a wall that stands beside it: the main beach at x -4 to 6 and at 57 and 68, the brook mouth's
   east side, and the last two steps up to the light's head. They are up to 3 m taller than the ground says.
 - **A slanting brow makes a wall's grass strip lean.** The game moves the strip a column at a time along the brow, so where the brow runs up the screen its stones and hanging grass lean with it. That is
@@ -295,7 +304,6 @@ that these ten need changed, so bring these grounds in after it.
 ## 9. Not checked, or still open
 
 - Nothing has been seen in the game: scale, live effects, sorting of the pieces against the player, walking against the banks, or frame time.
-- Open for the director: what happens to the pools and beach finds that the light's head would hide (section 3).
 - The new brook line at the Gap Brook moves points that `StPetersBrookRunOutTests` pins. Those tests change with it, or the line stays and the ledges move.
 - A bare 24 m run shows its 12 m repeat to someone looking for it.
 - `TurfLip_Ledge` is redrawn, but St Peters does not use it (`ShearedTurfLip` is empty there).
