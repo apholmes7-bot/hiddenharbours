@@ -1229,6 +1229,12 @@ MonoBehaviour:
       Surface: 1
     - Zone: lawn
       Surface: 1
+    - Zone: woodsfloor
+      Surface: 1
+    - Zone: heath
+      Surface: 1
+    - Zone: tilled
+      Surface: 4
     - Zone: sedge
       Surface: 1
     - Zone: marram

@@ -446,7 +446,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// where the 2D renderer sorted the book's order 400 against world sprites up to 32763 on the one
         /// sorting layer, and the world drew over the paper.)
         /// </summary>
-        static IEnumerator Plate(Camera camera, RectTransform cropTo, string path, bool aPageIsOpen = true)
+        internal static IEnumerator Plate(Camera camera, RectTransform cropTo, string path, bool aPageIsOpen = true)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             var previousTarget = camera.targetTexture;

@@ -261,7 +261,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     Assert.That(shop.TryBuy(shop.Offer,wallet,save.Current), Is.True);
                     Assert.That(before-wallet.Money, Is.EqualTo(shop.Offer.Price));
                 }
-                CollectionAssert.AreEquivalent(new[] { "boat.dory", "boat.punt", "boat.punt_upgraded", "boat.dory_outboard" },boats);
+                CollectionAssert.AreEquivalent(new[] { "boat.dory", "boat.punt", "boat.punt_upgraded", "boat.mussel_boat", "boat.dory_outboard" },boats);
                 Assert.That(pots, Is.EqualTo(2)); Assert.That(repairs, Is.EqualTo(1));
             }
             finally

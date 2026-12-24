@@ -293,7 +293,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_EOpensHerDoor_AndHerHouseIsCutOpenOnlyWhileSheIsBelow(
-            [Values("MusselBoat", "CapeIslander", "LobsterBoat", "SportFisherConvertible", "SportFisherSkybridge", "SternTrawler", "SternTrawlerMk2", "SideDragger", "ExpeditionYacht120", "MotorYacht84",
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterBoat", "SportFisherConvertible", "SportFisherSkybridge", "SternTrawler", "SternTrawlerMk2", "SideDragger", "ExpeditionYacht120", "MotorYacht84",
                     // 2026-11-14, the fleet audit's slice 5: the packet, and one lobster variant of each size
                     // (all eighteen are in the EditMode cabin census). The express cruiser's door is an entry
                     // landing with its own case, RecreationSwap_CruiserWalksHerLandingAndStair_...
@@ -367,7 +367,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_HerDoorLeafIsDrawnInThePoseHerDoorIsIn(
-            [Values("MusselBoat", "CapeIslander", "LobsterBoat", "SportFisherConvertible", "SportFisherSkybridge", "ExpeditionYacht120", "MotorYacht84")] string subjectName)
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterBoat", "SportFisherConvertible", "SportFisherSkybridge", "ExpeditionYacht120", "MotorYacht84")] string subjectName)
         {
             if (DoorWaits.TryGetValue((nameof(SwappedOnUnderHer_HerDoorLeafIsDrawnInThePoseHerDoorIsIn), subjectName), out string wait))
                 Assert.Ignore(wait);
@@ -507,7 +507,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// </summary>
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_SheWalksFromTheHelmThroughHerDoor(
-            [Values("MusselBoat", "CapeIslander", "LobsterBoat", "LobsterInshoreOpenNorthumberland",
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterBoat", "LobsterInshoreOpenNorthumberland",
                     "LobsterStandardHardtopNorthumberland", "LobsterOffshoreOpenNorthumberland",
                     "SportFisherConvertible", "SideDragger", "SportFisherSkybridge", "SternTrawler",
                     "SternTrawlerMk2", "CoastalPacket", "Tanker", "ExpeditionYacht120", "MotorYacht84")] string subjectName)
@@ -568,14 +568,14 @@ namespace HiddenHarbours.Tests.PlayMode
         /// </summary>
         [UnityTest]
         public IEnumerator SwappedOnUnderHerAtTheWheel_HerWheelhouseIsOpen_AndSteppingBackStandsHerInsideIt(
-            [Values("MusselBoat", "CapeIslander", "LobsterInshoreOpenNorthumberland")] string subjectName)
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterInshoreOpenNorthumberland")] string subjectName)
         {
             yield return SwappedOnAtTheWheel(subjectName, wheelRoomOpens: true);
         }
 
         [UnityTest]
         public IEnumerator SwappedOnUnderHerAtTheWheel_WithTheOwnersSwitchOff_HerHouseIsClosedUntilSheStepsBack(
-            [Values("MusselBoat", "CapeIslander", "LobsterInshoreOpenNorthumberland")] string subjectName)
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterInshoreOpenNorthumberland")] string subjectName)
         {
             GameServices.Config.CutTheHelmRoomAtTheWheel = false;
             yield return SwappedOnAtTheWheel(subjectName, wheelRoomOpens: false);
@@ -608,7 +608,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(ControlMode.Aboard, sw.Mode, "the swap happened under her at the wheel");
             yield return null;   // the cut is said again to the new skin once the outgoing one is gone
 
-            string roomId = subjectName == "MusselBoat" ? "wheelhouse" : "house_sole";
+            string roomId = subjectName == "LobsterCarrier" ? "bridge" : subjectName == "MusselBoat" ? "wheelhouse" : "house_sole";
             HullMeshDef.Cut wheelhouse = subject.Visual.HullMesh.CutawayForDeck(roomId);
             Assert.IsTrue(wheelhouse.Opens, $"premise: {subject.Id}'s mesh keys a cut for her wheelhouse");
             Assert.AreEqual(wheelhouse.Level, cutaway.HelmRoomCut.Level,
@@ -654,7 +654,7 @@ namespace HiddenHarbours.Tests.PlayMode
         /// </summary>
         [UnityTest]
         public IEnumerator SwappedOnUnderHer_EveryDoorHerDefNamesIsBuilt(
-            [Values("MusselBoat", "CapeIslander", "LobsterBoat", "LobsterInshoreOpenNorthumberland",
+            [Values("LobsterCarrier", "MusselBoat", "CapeIslander", "LobsterBoat", "LobsterInshoreOpenNorthumberland",
                     "LobsterStandardHardtopNorthumberland", "LobsterOffshoreOpenNorthumberland",
                     "SportFisherConvertible", "SideDragger", "SportFisherSkybridge", "SternTrawler",
                     "SternTrawlerMk2", "CoastalPacket", "Tanker", "ExpeditionYacht120", "MotorYacht84")] string subjectName)
@@ -812,6 +812,521 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(rig.Switcher.BeginInteract(), "close the door");
             yield return WaitForCue(door);
             Assert.IsFalse(door.IsOpen);
+        }
+
+        [UnityTest]
+        public IEnumerator LobsterCarrier_WalkFromTheCratesToBothBunksAndBack([Values(30, 60)] int fps)
+        {
+            Rig rig = NewDoryRig();
+            var hull = LoadHull("LobsterCarrier");
+            PinTime();
+            Time.captureDeltaTime = 1f / fps;
+            yield return null;
+            yield return Board(rig);
+            rig.Picker.Show(hull);
+            yield return null;
+            var deck = rig.Player.GetComponent<DeckWalkController>();
+            var held = new HeldDeckIntents();
+            deck.ConfigureDeckInput(held);
+            Vector2 Reach(string id) => System.Array.Find(hull.Visual.Interior.Anchors, a => a.Id == id).ReachPoint;
+            var cabin = rig.Installer.Interior;
+            void Hold(Vector2 direction, float magnitude = 1f)
+            {
+                var boat = rig.Boat.transform;
+                held.Walk(DeckAreaMath.DeckToWorld(direction, 0f, DeckWalkController.DrawnHeadingDegreesOf(boat),
+                    DeckWalkController.BakeElevationDegreesOf(boat)).normalized * magnitude);
+            }
+            IEnumerator Walk(Vector2 target)
+            {
+                int level = cabin.Level;
+                bool inside = cabin.IsInside;
+                for (int i = 0; i < 4 * fps; i++)
+                {
+                    Vector2 delta = target - deck.DeckLocalPosition;
+                    if (delta.magnitude < .008f) break;
+                    Hold(delta, Mathf.Min(1f, delta.magnitude * fps / 4f));
+                    yield return null;
+                    if (inside && cabin.IsInside)
+                        Assert.AreEqual(level, cabin.Level, $"unexpected stair on the walk to {target:F3}");
+                }
+                held.Release();
+                Assert.Less(Vector2.Distance(deck.DeckLocalPosition, target), .01f,
+                    $"stopped at {deck.DeckLocalPosition:F3} heading for {target:F3}");
+            }
+            deck.SnapToDeckLocal(Reach("crates"));
+            yield return null;
+            Assert.GreaterOrEqual(Vector2.Distance(Reach("crates"), Reach("derrick_hook")), .45f);
+            yield return Walk(Reach("derrick_hook"));
+            foreach (float side in new[] { -1f, 1f })
+            {
+                yield return Walk(new Vector2(side * 1.53f, -4.98f));
+                yield return Walk(Reach("derrick_hook"));
+            }
+            yield return Walk(Reach("tank_port"));
+            yield return Walk(Reach("tank_star"));
+            yield return Walk(new Vector2(0f, -1.14f));
+            yield return Walk(Reach("pump"));
+            yield return Walk(Reach("scale"));
+            yield return Walk(new Vector2(0f, -1.14f));
+            Assert.IsTrue(rig.Boat.GetComponent<AnchorInput>().AnchorKeyLive);
+            yield return Walk(new Vector2(.25f, -.08f));
+            Assert.IsTrue(rig.Switcher.BeginInteract(), "open door");
+            var door = rig.Installer.Door;
+            yield return WaitForCue(door);
+            Assert.IsTrue(door.IsOpen);
+            yield return Walk(new Vector2(.25f, .87f));
+            Assert.IsTrue(rig.Installer.Interior.IsInside);
+            yield return Walk(Reach("helm"));
+            Assert.IsTrue(rig.Switcher.TakesTheHelmOnThisPress());
+            Assert.IsTrue(rig.Switcher.BeginInteract());
+            Assert.AreEqual(ControlMode.Aboard, rig.Switcher.Mode);
+            yield return null;
+            Assert.IsTrue(rig.Switcher.BeginInteract());
+            yield return null;
+            Assert.AreEqual(ControlMode.OnDeck, rig.Switcher.Mode);
+            yield return Walk(new Vector2(.25f, .87f));
+            // Approach the pedestal from astern, then return to the door before going to port.
+            yield return Walk(new Vector2(-.35f, 1.06f));
+            yield return Walk(new Vector2(.25f, .87f));
+            yield return Walk(Reach("slip_table"));
+            yield return Walk(new Vector2(-.905f, 1.36f));
+            yield return Walk(new Vector2(-1.32f, 1.86f));
+            var board = rig.Installer.LightSwitches[0].Board;
+            var before = board.Setting;
+            Assert.IsTrue(rig.Switcher.BeginInteract(), "switch");
+            Assert.AreNotEqual(before, board.Setting);
+            Assert.IsFalse(door.IsCueing);
+            Assert.AreEqual(ControlMode.OnDeck, rig.Switcher.Mode);
+            yield return Walk(new Vector2(-.905f, 1.36f));
+            yield return Walk(Reach("slip_table"));
+            yield return Walk(new Vector2(.25f, .87f));
+
+            int bridge = cabin.Level;
+            int below = cabin.LevelIndexAtHeight(.75f);
+            IEnumerator Cross(Vector2 direction, int destination)
+            {
+                for (int i = 0; i < fps && cabin.Level != destination; i++)
+                {
+                    Hold(direction);
+                    yield return null;
+                }
+                held.Release();
+                Assert.AreEqual(destination, cabin.Level, $"stairs at {deck.DeckLocalPosition:F3}, {fps} fps");
+            }
+            Action noMoreSleep = LetTheBunksOfferSleep();
+            try
+            {
+                // Walk straight ahead from the full width of the well, including both edges.
+                // The way back up is the direct walk from one bunk's stand towards the other. That line runs
+                // through the middle of the foot's catch, so it says nothing about the sides of the floor:
+                // LobsterCarrier_FromAnyPartOfTheCuddy_OnePlainDirectionTakesHerUp walks those.
+                float[] starts = { .52f, .63f, .74f, .85f, .96f, 1.07f, 1.18f, 1.29f, 1.39f };
+                for (int i = 0; i < starts.Length; i++)
+                {
+                    yield return Walk(new Vector2(starts[i], .78f));
+                    yield return Cross(Vector2.up, below);
+                    Assert.AreEqual(.75f, deck.DeckHeightMeters, .01f);
+                    for (int frame = 0; frame < fps; frame++)
+                    {
+                        yield return null;
+                        Assert.AreEqual(below, cabin.Level, "standing at the foot");
+                    }
+                    string id = i % 2 == 0 ? "berth_aft" : "berth_v";
+                    yield return Walk(Reach(id));
+                    yield return null;
+                    Assert.IsTrue(rig.Switcher.BeginInteract(), id);
+                    Assert.AreEqual(SleepPhase.Choosing, SleepFlow.Phase, id);
+                    StringAssert.EndsWith("." + id, SleepFlow.Request.BedId);
+                    SleepFlow.Decline();
+                    yield return null;
+                    Vector2 opposite = Reach(i % 2 == 0 ? "berth_v" : "berth_aft");
+                    yield return Cross(opposite - deck.DeckLocalPosition, bridge);
+                    Assert.AreEqual(1.27f, deck.DeckHeightMeters, .01f);
+                }
+                // Turning back is ordinary: one step aft, or a look at the wheel without taking it,
+                // and the same stairs must catch her again.
+                foreach (var (turn, ahead) in new[] { (new Vector2(1.14f, 1.3f), Vector2.up), (Reach("helm"), Vector2.right) })
+                {
+                    yield return Walk(turn);
+                    yield return Cross(ahead, below);
+                    yield return Walk(Reach("berth_v"));
+                    yield return Cross(Reach("berth_aft") - deck.DeckLocalPosition, bridge);
+                }
+            }
+            finally { noMoreSleep(); }
+            yield return Walk(new Vector2(.95f, .78f));
+            yield return Walk(new Vector2(.25f, .87f));
+            yield return Walk(new Vector2(.25f, -.08f));
+            Assert.IsFalse(rig.Installer.Interior.IsInside);
+            Assert.IsTrue(rig.Switcher.BeginInteract(), "close door");
+            yield return WaitForCue(door);
+            Assert.IsFalse(door.IsOpen);
+        }
+
+        // ---- the lobster carrier's stairs, on plain held directions -------------------------------------
+
+        /// <summary>The carrier swapped on under her, the wheelhouse door open and her standing inside. From
+        /// here on only a held direction moves her, and no direction is worked out from the stair's point.</summary>
+        private sealed class CarrierRooms
+        {
+            public Rig Rig;
+            public DeckWalkController Deck;
+            public HeldDeckIntents Held;
+            public BoatInterior Cabin;
+            public int Fps, Bridge, Below;
+
+            public Vector2 At => Deck.DeckLocalPosition;
+            public bool IsUp => Cabin.IsInside && Cabin.Level == Bridge;
+            public bool IsBelow => Cabin.IsInside && Cabin.Level == Below;
+            public BoatInteriorRoute Stair => Array.Find(Cabin.Def.Routes, r => r.Id == "companion");
+            public Vector2 StandOf(string anchor) => Array.Find(Cabin.Def.Anchors, a => a.Id == anchor).ReachPoint;
+
+            /// <summary>Hold the key that draws along a direction of the HULL (x to starboard, y to the bow).</summary>
+            public void Hold(Vector2 alongHull, float magnitude = 1f)
+            {
+                Transform boat = Rig.Boat.transform;
+                Held.Walk(DeckAreaMath.DeckToWorld(alongHull, 0f, DeckWalkController.DrawnHeadingDegreesOf(boat),
+                    DeckWalkController.BakeElevationDegreesOf(boat)).normalized * magnitude);
+            }
+        }
+
+        private IEnumerator IntoTheCarriersWheelhouse(CarrierRooms room, int fps)
+        {
+            Rig rig = NewDoryRig();
+            BoatHullDef hull = LoadHull("LobsterCarrier");
+            PinTime();
+            Time.captureDeltaTime = 1f / fps;
+            yield return null;
+            yield return Board(rig);
+            rig.Picker.Show(hull);
+            yield return null;
+            room.Rig = rig;
+            room.Fps = fps;
+            room.Deck = rig.Player.GetComponent<DeckWalkController>();
+            room.Held = new HeldDeckIntents();
+            room.Deck.ConfigureDeckInput(room.Held);
+            BoatCabinDoor door = SwappedCabinDoor(rig, hull);
+            room.Cabin = rig.Installer.Interior;
+            room.Deck.SnapToDeckLocal(new Vector2(.25f, -.08f));
+            yield return null;
+            Assert.IsTrue(rig.Switcher.BeginInteract(), "open the wheelhouse door");
+            yield return WaitForCue(door);
+            Assert.IsTrue(door.IsOpen);
+            for (int f = 0; f < fps && !room.Cabin.IsInside; f++) { room.Hold(Vector2.up); yield return null; }
+            room.Held.Release();
+            Assert.IsTrue(room.Cabin.IsInside, "she walked in");
+            room.Bridge = room.Cabin.Level;
+            room.Below = room.Cabin.LevelIndexAtHeight(.75f);
+            Assert.AreNotEqual(room.Bridge, room.Below);
+        }
+
+        /// <summary>To a start point on the floor she stands on, a stair on the way being a failure.</summary>
+        private static IEnumerator WalkTo(CarrierRooms room, Vector2 target)
+        {
+            int level = room.Cabin.Level;
+            for (int f = 0; f < 4 * room.Fps; f++)
+            {
+                Vector2 delta = target - room.At;
+                if (delta.magnitude < .008f) break;
+                room.Hold(delta, Mathf.Min(1f, delta.magnitude * room.Fps / 4f));
+                yield return null;
+                Assert.IsTrue(room.Cabin.IsInside && room.Cabin.Level == level, $"no stair or door on the walk to {target:F3}");
+            }
+            room.Held.Release();
+            Assert.Less(Vector2.Distance(room.At, target), .01f, $"stopped at {room.At:F3} heading for {target:F3}");
+        }
+
+        /// <summary>One held direction for so many seconds, and she stays on the floor she is on.</summary>
+        private static IEnumerator HoldFor(CarrierRooms room, Vector2 alongHull, float seconds)
+        {
+            int level = room.Cabin.Level;
+            for (int f = 0; f < Mathf.RoundToInt(seconds * room.Fps); f++)
+            {
+                if (alongHull == Vector2.zero) room.Held.Release(); else room.Hold(alongHull);
+                yield return null;
+                Assert.IsTrue(room.Cabin.IsInside && room.Cabin.Level == level,
+                              $"holding {alongHull:F0} took her off her floor, to {room.At:F3}, {room.Fps} fps");
+            }
+            room.Held.Release();
+        }
+
+        private static IEnumerator StandStill(CarrierRooms room, float seconds) => HoldFor(room, Vector2.zero, seconds);
+
+        /// <summary>One held direction until <paramref name="there"/>, a second at most.</summary>
+        private static IEnumerator HoldUntil(CarrierRooms room, Vector2 alongHull, Func<bool> there, string what)
+        {
+            Vector2 from = room.At;
+            for (int f = 0; f < room.Fps && !there(); f++) { room.Hold(alongHull); yield return null; }
+            room.Held.Release();
+            Assert.IsTrue(there(), $"{what}: from {from:F3} holding {alongHull:F0} she is at {room.At:F3}, {room.Fps} fps");
+        }
+
+        private static IEnumerator DownTheCarriersStairs(CarrierRooms room)
+        {
+            yield return WalkTo(room, new Vector2(1f, .78f));
+            yield return HoldUntil(room, Vector2.up, () => room.IsBelow, "forward to the well");
+        }
+
+        /// <summary>At the wheel, a key held as she steers, and E with the key still down.</summary>
+        private static IEnumerator LeaveTheWheelHolding(CarrierRooms room, Vector2 alongHull)
+        {
+            yield return WalkTo(room, room.StandOf("helm"));
+            Assert.IsTrue(room.Rig.Switcher.TakesTheHelmOnThisPress());
+            Assert.IsTrue(room.Rig.Switcher.BeginInteract());
+            Assert.AreEqual(ControlMode.Aboard, room.Rig.Switcher.Mode);
+            if (alongHull != Vector2.zero) room.Hold(alongHull);
+            yield return null;
+            Assert.IsTrue(room.Rig.Switcher.BeginInteract());
+            Assert.AreEqual(ControlMode.OnDeck, room.Rig.Switcher.Mode);
+            Assert.IsTrue(room.IsUp, "she stands back in the wheelhouse");
+        }
+
+        /// <summary>A living clock and the rest responder, so a bunk offers its hours. The call it returns puts
+        /// everything back.</summary>
+        private Action LetTheBunksOfferSleep()
+        {
+            IGameClock clockBefore = GameServices.Clock;
+            bool installedBefore = RestSaveResponder.Installed;
+            var go = Spawn("CarrierClock");
+            go.SetActive(false);
+            var clock = go.AddComponent<HiddenHarbours.Environment.GameClock>();
+            typeof(HiddenHarbours.Environment.GameClock).GetField("_config",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(clock, GameServices.Config);
+            go.SetActive(true);
+            GameServices.Clock = clock;
+            RestSaveResponder.Install();
+            SleepFlow.ChooserPresent = true;
+            GameServices.Config.BunkRequiresMooredOrAnchored = false;
+            return () =>
+            {
+                SleepFlow.Reset();
+                if (!installedBefore) RestSaveResponder.Uninstall();
+                GameServices.Clock = clockBefore;
+            };
+        }
+
+        /// <summary>
+        /// <b>The foot of the stairs takes her from anywhere across the cuddy</b> (2026-12-24). The floor is a
+        /// quarter of a metre wide with both bunks to port, so a player heading for a bunk ends up against its
+        /// side. The foot's catch was a circle of 8.5 cm that stopped 1.4 cm short of there, and she could walk
+        /// up and down beside it for good. From each end of the floor, straight along the boat.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator LobsterCarrier_FromAnyPartOfTheCuddy_OnePlainDirectionTakesHerUp([Values(30, 60)] int fps)
+        {
+            var room = new CarrierRooms();
+            yield return IntoTheCarriersWheelhouse(room, fps);
+            var missed = new List<string>();
+            foreach (var (y, key, xs) in new[]
+                     {
+                         (3.213f, Vector2.up, new[] { 1.041f, 1.07f, 1.1f, 1.14f, 1.18f, 1.22f, 1.26f, 1.285f }),
+                         (3.717f, Vector2.down, new[] { 1.041f, 1.055f, 1.07f, 1.09f }),
+                     })
+                foreach (float x in xs)
+                {
+                    yield return DownTheCarriersStairs(room);
+                    yield return WalkTo(room, new Vector2(x, y));
+                    if (x < 1.05f) yield return HoldFor(room, Vector2.left, .1f);   // against the bunk's side
+                    Vector2 from = room.At;
+                    for (int f = 0; f < fps && !room.IsUp; f++) { room.Hold(key); yield return null; }
+                    room.Held.Release();
+                    if (room.IsUp) { Assert.AreEqual(1.27f, room.Deck.DeckHeightMeters, .01f); continue; }
+                    missed.Add($"from {from:F3} holding {key:F0} she ended at {room.At:F3}");
+                    yield return HoldUntil(room, (Vector2)room.Stair.ToPoint - room.At, () => room.IsUp, "out by the stair's own point");
+                }
+            Assert.AreEqual(0, missed.Count, $"walks past the foot at {fps} fps:\n{string.Join("\n", missed)}");
+        }
+
+        /// <summary>The same floor on the keys themselves, bow up the screen: off the stair to the bunk side,
+        /// and back along it. Before the last key she is still below; the last one takes her up.</summary>
+        [UnityTest]
+        public IEnumerator LobsterCarrier_OffTheStairToTheBunkSide_AndBack_TakesHerUp([Values(30, 60)] int fps)
+        {
+            var room = new CarrierRooms();
+            yield return IntoTheCarriersWheelhouse(room, fps);
+            Transform boat = room.Rig.Boat.transform;
+            Assert.AreEqual(0f, Mathf.DeltaAngle(DeckWalkController.DrawnHeadingDegreesOf(boat), 0f), .5f, "premise: bow up");
+            var missed = new List<string>();
+            foreach (var (name, keys) in new[]
+                     {
+                         ("up+left, down", new[] { new Vector2(-1f, 1f), Vector2.down }),
+                         ("up, left, down", new[] { Vector2.up, Vector2.left, Vector2.down }),
+                         ("up+left, down+left", new[] { new Vector2(-1f, 1f), new Vector2(-1f, -1f) }),
+                         ("down, left, up", new[] { Vector2.down, Vector2.left, Vector2.up }),
+                     })
+            {
+                yield return DownTheCarriersStairs(room);
+                for (int k = 0; k < keys.Length; k++)
+                {
+                    bool last = k == keys.Length - 1;
+                    for (int f = 0; f < (last ? fps : fps / 2) && !room.IsUp; f++)
+                    {
+                        room.Held.Walk(keys[k]);
+                        yield return null;
+                        if (!last) Assert.IsTrue(room.IsBelow, $"{name}: key {k} took her up at {fps} fps");
+                    }
+                }
+                room.Held.Release();
+                if (room.IsUp) continue;
+                missed.Add($"{name}: she ended at {room.At:F3}");
+                yield return HoldUntil(room, (Vector2)room.Stair.ToPoint - room.At, () => room.IsUp, "out by the stair's own point");
+            }
+            Assert.AreEqual(0, missed.Count, $"keys that never took her up at {fps} fps:\n{string.Join("\n", missed)}");
+        }
+
+        /// <summary>
+        /// <b>Neither bunk is a trap, and neither sends her upstairs by itself.</b> Pressed to the bunk on one
+        /// plain key, in and straight out again, then in and asleep to the morning: she stands a second with no
+        /// key and is still below. The plain key back then takes her up. Last, a bunk taken from the foot of
+        /// the stairs, where she has just arrived.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator LobsterCarrier_InAndOutOfEitherBunk_LeavesHerBelow([Values(30, 60)] int fps)
+        {
+            var room = new CarrierRooms();
+            yield return IntoTheCarriersWheelhouse(room, fps);
+            Action noMoreSleep = LetTheBunksOfferSleep();
+            try
+            {
+                foreach (var (id, toIt) in new[] { ("berth_v", Vector2.up), ("berth_aft", Vector2.down) })
+                    foreach (bool sleeps in new[] { false, true })
+                    {
+                        yield return DownTheCarriersStairs(room);
+                        yield return HoldFor(room, toIt, .5f);
+                        Assert.IsTrue(room.Rig.Switcher.BeginInteract(), id);
+                        Assert.AreEqual(SleepPhase.Choosing, SleepFlow.Phase, id);
+                        StringAssert.EndsWith("." + id, SleepFlow.Request.BedId);
+                        yield return StandStill(room, .5f);
+                        if (sleeps)
+                        {
+                            SleepFlow.Confirm();
+                            Assert.AreEqual(SleepPhase.Asleep, SleepFlow.Phase, id);
+                            for (int f = 0; f < 4000 && SleepFlow.InProgress; f++)
+                            {
+                                SleepFlow.Tick(.25f);
+                                yield return null;
+                                Assert.IsTrue(room.IsBelow, $"asleep in {id}");
+                            }
+                        }
+                        else SleepFlow.Decline();
+                        Assert.AreEqual(SleepPhase.Awake, SleepFlow.Phase, id);
+                        yield return StandStill(room, 1f);
+                        yield return HoldUntil(room, -toIt, () => room.IsUp, $"up again from {id}, slept {sleeps}");
+                    }
+
+                yield return DownTheCarriersStairs(room);
+                Assert.IsTrue(room.Rig.Switcher.BeginInteract(), "a bunk is in reach of the foot");
+                Assert.AreEqual(SleepPhase.Choosing, SleepFlow.Phase);
+                yield return StandStill(room, .5f);
+                SleepFlow.Decline();
+                yield return StandStill(room, 1f);
+            }
+            finally { noMoreSleep(); }
+        }
+
+        /// <summary>
+        /// <b>The key she steered with takes her down no stairs and out of no door</b> (2026-12-24). The stairs
+        /// begin 0.4 m to starboard of the wheel, so a player who pressed E with the starboard key still down
+        /// was below in a sixth of a second. Held, the key walks her across the well and she stays up; let go
+        /// and pressed again it is an ordinary step.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator LobsterCarrier_OnTheKeySheSteeredWith_NoStairOrDoorTakesHer([Values(30, 60)] int fps)
+        {
+            var room = new CarrierRooms();
+            yield return IntoTheCarriersWheelhouse(room, fps);
+            var (centre, radius) = room.Stair.CatchAt(true, room.Cabin.Def);
+            float FromTheWell() => Vector2.Distance(room.At, centre);
+
+            // Across the whole well on the held key, then a new key into it.
+            yield return LeaveTheWheelHolding(room, Vector2.right);
+            int over = 0;
+            for (int f = 0; f < 2 * fps; f++)
+            {
+                room.Hold(Vector2.right);
+                yield return null;
+                if (FromTheWell() < radius) over++;
+                Assert.IsTrue(room.IsUp, $"the steering key took her below {(f + 1f) / fps:0.00} s after the wheel, {fps} fps");
+            }
+            Assert.Greater(over, 3, "premise: the held key walked her over the stairs' catch");
+            yield return StandStill(room, .25f);
+            yield return HoldUntil(room, Vector2.up, () => room.IsBelow, "a new key at the well");
+            yield return HoldFor(room, Vector2.down, .5f);
+            yield return HoldUntil(room, Vector2.up, () => room.IsUp, "back up");
+
+            // Let go while she stands in the catch: nothing happens until the next key.
+            yield return LeaveTheWheelHolding(room, Vector2.right);
+            for (int f = 0; f < fps && FromTheWell() > radius - .05f; f++)
+            {
+                room.Hold(Vector2.right);
+                yield return null;
+                Assert.IsTrue(room.IsUp);
+            }
+            yield return StandStill(room, 1f);
+            Assert.Less(FromTheWell(), radius, "premise: she let go standing in the catch");
+            yield return HoldUntil(room, Vector2.up, () => room.IsBelow, "a new key from inside the catch");
+            yield return HoldFor(room, Vector2.down, .5f);
+            yield return HoldUntil(room, Vector2.up, () => room.IsUp, "back up");
+
+            // The open door, straight aft of the wheel.
+            yield return LeaveTheWheelHolding(room, Vector2.down);
+            for (int f = 0; f < 2 * fps; f++)
+            {
+                room.Hold(Vector2.down);
+                yield return null;
+                Assert.IsTrue(room.IsUp, $"the steering key took her out of the door {(f + 1f) / fps:0.00} s after the wheel, {fps} fps");
+            }
+            yield return StandStill(room, .25f);
+            yield return HoldUntil(room, Vector2.down, () => !room.Cabin.IsInside, "a new key at the door");
+            yield return HoldUntil(room, Vector2.up, () => room.IsUp, "in again");
+
+            // Nothing held at the wheel: her first key is an ordinary one.
+            yield return LeaveTheWheelHolding(room, Vector2.zero);
+            yield return null;
+            yield return HoldUntil(room, Vector2.right, () => room.IsBelow, "an ordinary step from the wheel to the well");
+        }
+
+        /// <summary>
+        /// <b>Where the wheelhouse is walked on the deck itself, the held key still walks her out of it.</b>
+        /// On the cape and the lobster boats the wheel stands right in front of the door and nothing stops her
+        /// feet at the sill, so the door may not wait for a new key there: she would stand in the cockpit with
+        /// her cabin still counting her inside.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator SwappedOnUnderHer_TheKeySheSteeredWithWalksHerOut_AndHerCabinLetsHerGo(
+            [Values("CapeIslander", "LobsterStandardHardtopNorthumberland")] string subjectName)
+        {
+            Rig rig = NewDoryRig();
+            BoatHullDef subject = LoadHull(subjectName);
+            PinTime();
+            yield return null;
+            yield return Board(rig);
+            var deck = rig.Player.GetComponent<DeckWalkController>();
+            var held = new HeldDeckIntents();
+            deck.ConfigureDeckInput(held);
+            rig.Picker.Show(subject);
+            yield return null;
+            BoatCabinDoor door = SwappedCabinDoor(rig, subject);
+            BoatInterior cabin = rig.Installer.Interior;
+            yield return WalkToTheDoor(rig, door);
+            Assert.IsTrue(rig.Switcher.BeginInteract(), "open the door");
+            yield return WaitForCue(door);
+            Assert.IsTrue(door.IsOpen);
+
+            rig.Player.transform.position = rig.Switcher.HelmWorldPosition;   // set and pressed in one frame (FromTheHelm)
+            Assert.IsTrue(rig.Switcher.TakesTheHelmOnThisPress());
+            Assert.IsTrue(rig.Switcher.BeginInteract());
+            Assert.AreEqual(ControlMode.Aboard, rig.Switcher.Mode);
+            Transform boat = rig.Boat.transform;
+            held.Walk(DeckAreaMath.DeckToWorld(Vector2.down, 0f, DeckWalkController.DrawnHeadingDegreesOf(boat),
+                                               DeckWalkController.BakeElevationDegreesOf(boat)).normalized);
+            yield return null;
+            Assert.IsTrue(rig.Switcher.BeginInteract());
+            Assert.IsTrue(cabin.IsInside, "premise: she steps back from the wheel in her wheelhouse");
+            for (int f = 0; f < 60; f++) yield return null;
+            held.Release();
+            Assert.Less(deck.DeckLocalPosition.y, door.Door.ThresholdPoint.y - .2f, "premise: her feet are out on the cockpit");
+            Assert.IsFalse(cabin.IsInside, "and her cabin does not count her inside");
         }
 
         /// <summary>The St Peters dory with the scene picker.</summary>
@@ -1505,18 +2020,18 @@ namespace HiddenHarbours.Tests.PlayMode
 
         /// <summary>
         /// To within reach of the route's near end, where the deck walk takes it. A route end re-arms once
-        /// she is clear of it by <see cref="RouteRearmMultiple"/> reaches, so where it does not take her
+        /// she is clear of it (<see cref="RouteRearmMultiple"/>), so where it does not take her
         /// she steps clear ONCE and walks back.
         /// </summary>
         private static IEnumerator TakeTheRoute(HelmWalk w, CabinNode live, CabinHop hop)
         {
             CabinWalkGraph g = w.Graph;
             BoatInteriorRoute route = g.Def.Routes[hop.Index];
-            Vector3 near = hop.NearEnd == 0 ? route.FromPoint : route.ToPoint;
+            var (near, reach) = route.CatchAt(hop.NearEnd == 0, g.Def);
             string end = $"{route.Id}'s end ({near.x:0.00}, {near.y:0.00}) at {near.z:0.00} m";
-            if (!TryTarget(w, live, near, g.Reach, out Vector2 target))
+            if (!TryTarget(w, live, near, reach, out Vector2 target))
             {
-                w.Fail($"no point of {g.Name(live)} she can stand on lies within {g.Reach:0.00} m of {end}");
+                w.Fail($"no point of {g.Name(live)} she can stand on lies within {reach:0.00} m of {end}");
                 yield break;
             }
             Func<bool> taken = () => !LiveNode(w).SamePlace(live);
@@ -1526,7 +2041,7 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int f = 0; f < CrossingFrames && !taken(); f++) yield return null;
             if (taken()) yield break;
 
-            float beyond = RouteRearmMultiple * g.Reach + CabinLegs.TargetMargin;
+            float beyond = reach + (RouteRearmMultiple - 1f) * g.Def.RouteEndReach + CabinLegs.TargetMargin;
             if (CabinLegs.TryBackOff(g, live, w.At, near, beyond, out Vector2 back))
             {
                 w.Report.AppendLine($"    stepped clear of {route.Id} to ({back.x:0.00}, {back.y:0.00}) and back, " +

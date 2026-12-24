@@ -17,21 +17,32 @@ using Object = UnityEngine.Object;
 
 namespace HiddenHarbours.Tests.PlayMode
 {
-    /// <summary>Opt-in camera proof. All hulls and owner records live only on this stage.</summary>
-    public class MusselBoatPlayTests
+    public class MusselBoatPlayTests : WorkingBoatCameraStage
     {
+        protected override string Subject => "MusselBoat";
+        protected override string Neighbour => "LobsterBoat";
+        protected override string PhotoVariable => "HH_MUSSEL_PHOTOS";
+    }
+
+    /// <summary>Opt-in camera proof. All hulls and owner records live only on this stage.</summary>
+    public abstract class WorkingBoatCameraStage
+    {
+        protected abstract string Subject { get; }
+        protected abstract string Neighbour { get; }
+        protected abstract string PhotoVariable { get; }
+        protected virtual IEnumerator BelowDeck(GameObject player, BoatController boat) { yield break; }
         const string Boats = "Assets/_Project/Data/Boats/";
-        WharfNightStage _stage;
+        internal WharfNightStage _stage;
         bool _intro;
         string _output;
         HiddenHarbours.Environment.GameClock _clock;
 
         static BoatHullDef Hull(string name) => AssetDatabase.LoadAssetAtPath<BoatHullDef>(Boats + name + ".asset");
 
-        IEnumerator Load(string scene)
+        IEnumerator Load(string scene, string variable = null)
         {
-            _output = System.Environment.GetEnvironmentVariable("HH_MUSSEL_PHOTOS");
-            if (string.IsNullOrEmpty(_output)) Assert.Ignore("Set HH_MUSSEL_PHOTOS to capture the mussel boat.");
+            _output = System.Environment.GetEnvironmentVariable(variable ?? PhotoVariable);
+            if (string.IsNullOrEmpty(_output)) Assert.Ignore($"Set {variable ?? PhotoVariable} to capture {Subject}.");
             WharfNightStage.RequireAGraphicsDevice();
             Directory.CreateDirectory(_output);
             _intro = GameServices.OpeningCinematicRunning;
@@ -81,7 +92,7 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return _stage.ReFrameOn(at);
             for (int i = 0; i < 3; i++) yield return null;
             _stage.SavePlate(name + ".png", _stage.Capture());
-            Debug.Log($"[mussel] {name} hour {GameServices.Clock.HourOfDay:F2} water {HullTideRide.WaterLevelNow():F3} zoom {_stage.Camera.orthographicSize}");
+            Debug.Log($"[{Subject}] {name} hour {GameServices.Clock.HourOfDay:F2} water {HullTideRide.WaterLevelNow():F3} zoom {_stage.Camera.orthographicSize}");
         }
 
         [UnityTest]
@@ -94,9 +105,9 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return _stage.FrameOn(at);
             var follow = _stage.Camera.GetComponent<CameraFollow>();
             follow.FramingHeld = true;
-            follow.SetFraming(Hull("MusselBoat").CameraWorldHeightMeters, false);
+            follow.SetFraming(Hull(Subject).CameraWorldHeightMeters, false);
             yield return Grab("wharf-before", at);
-            var boat = Spawn("MusselBoat", at, 90, true);
+            var boat = Spawn(Subject, at, 90, true);
             var ride = boat.GetComponentInChildren<HullTideRide>();
             var lamps = boat.GetComponentInChildren<BoatLamps>();
             Assert.IsNotNull(lamps);
@@ -125,28 +136,27 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 float heading = i * 45f;
                 Vector2 side = new Vector2(Mathf.Cos(heading * Mathf.Deg2Rad), -Mathf.Sin(heading * Mathf.Deg2Rad));
-                var left = Spawn("LobsterBoat", at - side * 7, heading);
+                var left = Spawn(Neighbour, at - side * 7, heading);
                 var right = Spawn("CapeIslander", at + side * 7, heading);
-                var middle = Spawn("MusselBoat", at, heading);
+                var middle = Spawn(Subject, at, heading);
                 yield return Grab($"fleet-{heading:000}", at);
                 foreach (var b in new[] { left, right, middle }) Object.DestroyImmediate(b.gameObject);
             }
         }
 
-        [UnityTest]
-        public IEnumerator AtTheWheelAndUnderWay()
+        protected IEnumerator BoardAtWheel(string variable = null)
         {
-            yield return Load("StPeters");
+            yield return Load("StPeters", variable);
             var picker = Object.FindAnyObjectByType<DevBoatPicker>();
             var sw = Object.FindAnyObjectByType<ControlSwitcher>();
             var player = Object.FindAnyObjectByType<PlayerWalkController>();
             var boat = picker.GetComponent<BoatController>();
-            var hull = Hull("MusselBoat");
+            var hull = Hull(Subject);
             Vector2 sea = NewHullsPlatePlayTests.FindSea(boat.transform.position, 3f, out _);
             // The St Peters starter dory was placed against the high pier's
             // picture datum. FindSea returns a plan point at mean sea level.
             var ride = boat.GetComponent<HullTideRide>();
-            Debug.Log($"[mussel] {sea} pier datum {ride.BakedWaterlineElevation} rise {ride.ScreenRiseNow()}");
+            Debug.Log($"[{Subject}] {sea} pier datum {ride.BakedWaterlineElevation} rise {ride.ScreenRiseNow()}");
             ride.Configure(0f);
             boat.transform.position = sea;
             Physics2D.SyncTransforms();
@@ -167,6 +177,17 @@ namespace HiddenHarbours.Tests.PlayMode
             boat.enabled = false;
             boat.transform.rotation = Quaternion.identity;
             yield return _stage.FrameOn(boat.transform.position);
+        }
+
+        [UnityTest]
+        public IEnumerator AtTheWheelAndUnderWay()
+        {
+            yield return BoardAtWheel();
+            var sw = Object.FindAnyObjectByType<ControlSwitcher>();
+            var boat = Object.FindAnyObjectByType<DevBoatPicker>().GetComponent<BoatController>();
+            var player = Object.FindAnyObjectByType<PlayerWalkController>();
+            var hull = Hull(Subject);
+            Vector2 sea = boat.transform.position;
             var follow = _stage.Camera.GetComponent<CameraFollow>();
             follow.FramingHeld = true;
             follow.SetFraming(8f, false);
@@ -179,12 +200,20 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsTrue(presenter.DrawsInsteadOfSprite, presenter.NotDrawingReason);
             // The room faces carry their depth shift in UV0.z. UV1.y marks
             // those faces. Compare the pilot to the actual bake at each heading.
+            var lamps = boat.GetComponentInChildren<BoatLamps>();
+            var kit = lamps.GetComponentsInChildren<IsoFacetPropRenderer>(true)
+                .Single(r => r.name == HullLampFittings.Slot);
             var mesh = hull.Visual.HullMesh.Mesh;
             var attrs = new List<Vector4>();
             var tags = new List<Vector3>();
             mesh.GetUVs(0, attrs);
             mesh.GetUVs(1, tags);
-            float roomShift = attrs.Where((_, i) => tags[i].y > .5f).Min(a => a.z);
+            // The rig shifts every room face by the shell diagonal. Trim may have
+            // negative depth offsets, so use the untrimmed majority as the datum.
+            var rooms = attrs.Where((_, i) => tags[i].y > .5f).ToArray();
+            var plain = rooms.GroupBy(a => a.z).OrderByDescending(g => g.Count()).First();
+            Assert.Greater(plain.Count(), rooms.Length / 2);
+            float roomShift = plain.Key;
             follow.enabled = false;
             foreach (int angle in new[] { 0, 45, 315, 270 })
             {
@@ -197,13 +226,18 @@ namespace HiddenHarbours.Tests.PlayMode
                 Time.timeScale = 0;
                 for (int i = 0; i < 3; i++) yield return null;
                 _stage.SavePlate($"wheelhouse-{angle:000}.png", _stage.Capture());
+                Assert.IsFalse(kit.Visible, "Lamp bodies left behind by the lifted mast");
+                for (int row = 0; row < lamps.Lamps.Length; row++)
+                    if (lamps.Lights[row] != null && lamps.Lamps[row].Kind != HullLampKind.CabinGlow)
+                        Assert.IsFalse(lamps.Lights[row].enabled, "Orphan navigation glow");
                 Assert.AreEqual(hull.Visual.SeatedHelmState, presenter.DrawnStateKey);
                 Assert.AreEqual(hull.Visual.SeatedHelmFloorOrigin, rider.DeckStandRigLocal);
                 var root = presenter.PresentationRoot;
                 Vector3 stand = root.parent.TransformPoint(presenter.DrawnFigureLocalMetres);
                 Assert.That(stand.z - root.position.z, Is.EqualTo(roomShift).Within(.001f), "Pilot behind room");
-                Debug.Log($"[mussel] helm {angle} at {rider.DeckStandRigLocal} state {presenter.DrawnStateKey} mesh {presenter.DrawsInsteadOfSprite} reason {presenter.NotDrawingReason} mode {sw.Mode}");
+                Debug.Log($"[{Subject}] helm {angle} at {rider.DeckStandRigLocal} state {presenter.DrawnStateKey} mesh {presenter.DrawsInsteadOfSprite} reason {presenter.NotDrawingReason} mode {sw.Mode}");
             }
+            yield return BelowDeck(player.gameObject, boat);
             follow.enabled = true;
             follow.SetFraming(hull.CameraWorldHeightMeters, false);
             var env = Object.FindAnyObjectByType<HiddenHarbours.Environment.EnvironmentService>();
@@ -235,7 +269,7 @@ namespace HiddenHarbours.Tests.PlayMode
                         for (int j = 0; j < 3; j++) yield return null;
                     }
                     yield return Grab($"{(laden ? "laden" : "empty")}-{(rough ? "rough" : "calm")}", boat.transform.position);
-                    Debug.Log($"[mussel] kg {boat.LoadEffect.LoadKg} sink {driver.LoadSinkMeters} roll {driver.AppliedRollDegrees} pitch {driver.AppliedPitchDegrees}");
+                    Debug.Log($"[{Subject}] motion {rb.linearVelocity:F3} current {env.Sample().CurrentVector:F3} kg {boat.LoadEffect.LoadKg} sink {driver.LoadSinkMeters} roll {driver.AppliedRollDegrees} pitch {driver.AppliedPitchDegrees}");
                 }
             }
             env.DevSeaState01 = 0;
@@ -254,6 +288,20 @@ namespace HiddenHarbours.Tests.PlayMode
                 _clock.TimeScale = 0;
                 yield return Grab("wake-" + leg.Item1, (Vector2)boat.transform.position - Vector2.right * 4);
             }
+            boat.Stop();
+            Time.timeScale = 1;
+            // Hold the clock still while the last wake particles age out.
+            yield return new WaitForSeconds(12);
+            Assert.Less(rb.linearVelocity.magnitude, .001f);
+            Debug.Log($"[{Subject}] stopped current {env.Sample().CurrentVector:F3}");
+            yield return Grab("stopped", boat.transform.position);
+            var injector = boat.GetComponentInChildren<FoamInjector>();
+            Assert.IsFalse(injector.TrailFromBow, "Following tide alone moved the wake to the bow");
+            Time.timeScale = 1; // ReFrameOn pauses after each exposure.
+            rb.linearVelocity = -Vector2.right * top * .45f;
+            yield return new WaitForSeconds(1);
+            Assert.IsTrue(injector.TrailFromBow, "Real reverse still sheds from the bow");
+            boat.Stop();
             env.DevForceSeaState = false;
         }
     }

@@ -71,12 +71,33 @@ namespace HiddenHarbours.Boats
         private PlayerBerth[] _slots;
         private PlayerBerth[] Slots => _slots ??= Resources.LoadAll<PlayerBerth>("PlayerBerths");
 
+        public PlayerBerth ById(string id)
+        {
+            if (!string.IsNullOrEmpty(id))
+                foreach (var slot in Slots)
+                    if (slot.Id == id) return slot;
+            return null;
+        }
+
         public PlayerBerth At(string region, Vector2 position)
         {
             if (string.IsNullOrEmpty(region)) return null;
             foreach (var slot in Slots)
                 if (slot.RegionId == region && slot.Approach.Contains(position)) return slot;
             return null;
+        }
+
+        /// <summary>
+        /// The berth a hull is laid at when the one at her mark is too small for her: the berth her offer
+        /// names (<see cref="BoatDeliveries"/>). Null leaves her at her mark. Loads the offers, so ask only
+        /// on a load.
+        /// </summary>
+        public PlayerBerth DeliveryInstead(string region, Vector2 position, BoatHullDef hull)
+        {
+            var here = At(region, position);
+            if (hull == null || here == null || here.Fits(hull)) return null;
+            var named = ById(BoatDeliveries.BerthIdFor(hull.Id));
+            return named != null && named.Fits(hull) ? named : null;
         }
 
         public bool IntersectsDeck(string region, Transform boat, BoatHullDef hull)

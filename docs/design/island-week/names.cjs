@@ -1,0 +1,56 @@
+// The words these pages use for places and deeds, so a page can be read back and tested.
+'use strict';
+const PLACE = {
+  ginny_village_mark: 'the green, by the crossing', cottage_garden: 'the cottage garden', cottage_step: 'the cottage step', tavern_stage: 'the tavern stage',
+  wharf_head: 'the wharf head', slip_head: 'the head of the slip', tavern_bar_a: 'the tavern bar', tavern_bar_b: 'the tavern bar, middle', tavern_bar_c: 'the tavern bar, end',
+  tavern_table_a: 'the tavern door table, west', tavern_table_b: 'the tavern door table, east', tavern_table_c: 'the small tavern table', tavern_keeper: 'behind the tavern bar', tavern_stove: 'the tavern stove',
+  tavern_flat_bed: 'upstairs, the bed', tavern_flat_armchair: 'upstairs, the armchair', tavern_flat_kitchen: 'upstairs, the kitchen',
+  cream_dooryard_a: 'the cream house step, his side', cream_dooryard_b: 'the cream house step, her side', home_cream_a: 'indoors, the cream house', home_cream_b: 'indoors, the cream house, back',
+  flats_lookout: 'the lookout over the flats', flats_dig: 'the flats, digging', flats_dig_b: 'the flats, beside Junior', flats_head: 'the head of the flats',
+  store_counter: 'the store counter', store_customer_a: 'the store porch, near end', store_customer_b: 'the store porch, middle', store_customer_c: 'the store porch, far end', home_store: 'indoors, the store', home_store_b: 'the store back room',
+  wharf_stage_a: 'the wharf stage, near end', wharf_stage_b: 'the wharf stage, splitting table', wharf_stage_c: 'the wharf stage, flakes',
+  harbour_dooryard_a: 'the harbour gable step, east', harbour_dooryard_b: 'the harbour gable step, west', home_harbour_a: 'indoors, the harbour gable, east', home_harbour_b: 'indoors, the harbour gable, west',
+  farmhouse_dooryard: 'the farmhouse step', farmhouse_dooryard_b: 'the farmhouse step, bench end', farmhouse_dooryard_c: 'the farmhouse yard', home_farmhouse: 'indoors, the farmhouse, front', home_farmhouse_b: 'indoors, the farmhouse', home_farmhouse_c: 'indoors, the farmhouse, back',
+  school_desk: 'the schoolroom', garden_rows_a: 'the west garden, Monique\'s rows', garden_rows_b: 'the west garden, Gisèle\'s rows',
+  green_a: 'the green, by the well', green_c: 'the green, near side', green_d: 'the green, far side', green_e: 'the green, hall end',
+  sage_dooryard: 'the sage cottage step', home_sage_a: 'indoors, the sage cottage', post_office_door: 'the post office door', post_office_counter: 'the post office counter',
+  white_gable_dooryard_a: 'the white gable step, his side', white_gable_dooryard_b: 'the white gable step, her side', home_white_gable_a: 'indoors, the white gable', home_white_gable_b: 'indoors, the white gable, back',
+  saltbox_dooryard: 'the red house step', home_saltbox: 'indoors, the red house', home_basil: 'indoors, Basil\'s house',
+  light_tower_door: 'the light tower door', light_yard: 'the light station yard', light_keepers_house: 'indoors, the light keeper\'s house',
+  whelps_cottage_door: 'the Whelps cottage step', whelps_lookout_bench: 'the bench over the Whelps', whelps_cottage_inside: 'indoors, the Whelps cottage',
+};
+// key: [the deed in words, is it kept in the save today, where]
+const DEED = {
+  sold: ['sold his first shellfish', true, '`st_peters.fact.shellfish_sold`'],
+  bought: ['bought the dory', true, 'owned boats: `boat.dory`'],
+  named: ['been told what the dory needs', true, '`st_peters.dory_supplies.named`'],
+  patch: ['hung the new plank', true, '`st_peters.dory_mend.patch_plank`'],
+  caulk: ['caulked the seam', true, '`st_peters.dory_mend.caulk_seam`'],
+  paint: ['painted the dory', true, '`st_peters.dory_mend.paint`'],
+  mended: ['mended the dory', true, 'repaired boats: `boat.dory`'],
+  dfish: ['kept a fish caught from the dory', true, '`st_peters.fact.fish_from_dory`'],
+  clamlic: ['signed for the shellfish licence', true, 'owned licences: `license.clam`'],
+  codlic: ['got the cod licence', true, 'owned licences: `license.cod`'],
+  fee: ['had the licence fee from Ginny', true, '`ginny_fronted_clam_fee`'],
+  logbook: ['read Ned\'s letter', true, '`read_logbook`'],
+  rod: ['has a rod', true, 'owned gear: `gear.rod`'],
+  traps: ['set his first pots', true, 'placed traps'],
+  holes: ['dug on the flats', true, 'dug holes: `SpentClamHoles`'],
+  bought2: ['bought something at the store', true, 'store purchases'],
+  photo: ['taken a photograph', true, 'photographs'],
+  asked: ['been asked for the seal picture', true, '`st_peters.odile_seals.asked`'],
+  seals: ['brought Odile her seal picture', true, '`st_peters.odile_seals.done`'],
+  dirty: ['is muddy', true, '`PlayerCleanliness`'],
+  slept: ['slept the night in a bed', true, '`RestWokeAtSeconds`'],
+  gift: ['has given this person something today', true, '`NpcGiftDays` (today only)'],
+  pots: ['been given Basil\'s old pots', true, '`st_peters.basil_lobster_pots_given`; handed over by the errand in change 1906'],
+  waltz: ['carried the tune for Eileen', true, '`st_peters.eileen_waltz.done`, once change 1906 is in'],
+  letter: ['carried Rose\'s letter to Dougie', true, '`st_peters.rose_post.done`, once change 1906 is in'],
+  met_all: ['met all sixteen on the island', true, 'the `met_` flags, all of them'],
+  giftafter: ['gave a cod, a day or more ago', false, 'which fish, and any day before today, are both forgotten'],
+  dish: ['carried the covered dish to Rene', false, 'new errand, proposal'],
+  blow: ['been out in the blow', false, 'nothing writes it down; needs one new fact'],
+};
+for (const n of 'theresa hubert rene gisele raymond junior marguerite fernand paul monique lucie dougie angus lionel bernadette basil'.split(' '))
+  DEED['met_' + n] = ['met ' + ({ gisele: 'Gisèle' }[n] || n[0].toUpperCase() + n.slice(1)), true, '`met_' + n + '`'];
+module.exports = { PLACE, DEED };
