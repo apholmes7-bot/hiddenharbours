@@ -291,3 +291,17 @@ instrument screens stay rig-drawn until their own input geometry and hosts are d
 - The band says what it covers through ADR 0050's seam (`HelmFootprint.FullWidthBand`), and the camera
   lifts her by `CameraBandShare` of its height (half, as shipped).
 - The panel is the greybox until H3 paints the band's art. The owner accepts the plates before the merge.
+
+## Vehicle instruments at St Peters
+
+The utility quad, trike and enduro name an optional dash on their vehicle definition.
+The editor imports their occupied dry layers from the vehicle rig. Each housing, moving
+part and indicator uses a point-filtered RawImage. Changing its UV rectangle selects a
+cell without copying pixels or enabling Read/Write. The lever also follows the authored
+position for each steering frame.
+
+The driving seat supplies live values through Core. The needle reads speed in both
+directions, and the green indicator follows a powered headlamp's night gate. Panel light
+follows the same daylight profile as the helm. The bottom-centred card uses the helm's
+whole-pixel scale and publishes its footprint so prompts and tasks can move clear.
+The camera stays put. M hides the card. Leaving the seat or region releases it.
