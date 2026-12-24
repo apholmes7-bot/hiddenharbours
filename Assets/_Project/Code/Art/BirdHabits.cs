@@ -223,6 +223,11 @@ namespace HiddenHarbours.Art
                 hi = lo;
                 lo -= Bracket;
             }
+            return Refine(lo,hi,here);
+        }
+
+        double Refine(double lo, double hi, bool here)
+        {
             while (hi-lo > .01)
             {
                 double mid = (lo+hi)*.5;
@@ -310,7 +315,16 @@ namespace HiddenHarbours.Art
             }
             bool changed = t >= _change;
             bool here = changed ? !_present : _present;
-            double change = changed ? _change : _previous, s = t-change;
+            double change = changed ? _change : _previous;
+            // Inside the crossing bracket the reference bisects up to the query
+            // itself. Preserve its sub-frame timing without accepting a second flip.
+            double lo = Floor(t/Bracket)*Bracket;
+            if (changed && change > lo && change > _previous+flight && Here(t) == here && Here(lo) != here)
+            {
+                double refined = Refine(lo,t,here);
+                if (Abs(refined-change) <= .01) change = refined;
+            }
+            double s = t-change;
             if (s >= flight) return here ? Dress(Habit(t)) : default;
             var w = _site.away;
             if (!here)
