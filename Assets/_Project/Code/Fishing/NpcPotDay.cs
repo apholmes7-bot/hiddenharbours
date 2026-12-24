@@ -360,6 +360,16 @@ namespace HiddenHarbours.Fishing
         public bool WorkedToday(int potIndex)
             => _left == null || potIndex < 0 || potIndex >= _left.Length || !_left[potIndex];
 
+        /// <summary>When the last pot she has worked today by <paramref name="now"/> went over the side; negative
+        /// infinity before the first. A pot left soaking is not one of them.</summary>
+        public double LastPotSetBy(double now)
+        {
+            double last = double.NegativeInfinity;
+            for (int i = 0; i < PotCount; i++)
+                if (WorkedToday(i) && SetEnd[i] <= now && SetEnd[i] > last) last = SetEnd[i];
+            return last;
+        }
+
         /// <summary>True while she lies in for the wind: her skipper is ashore, not standing aboard.</summary>
         public bool HeldByWind(double totalSeconds)
             => StaysIn || (WaitedSeconds > 0.0 && totalSeconds < ActiveFromSeconds);
@@ -367,7 +377,7 @@ namespace HiddenHarbours.Fishing
         private bool[] _left;
 
         /// <summary>How many days back a string is looked for that the wind has kept from being lifted.</summary>
-        private const int WindLookBackDays = 7;
+        private const int WindLookBackDays = 28;
         /// <summary>How finely a trip's hours are read for a puff, and how finely she puts off her cast-off.</summary>
         private const double WindReadHours = 0.1, WindWaitStepHours = 1.0 / 6.0;
 

@@ -265,7 +265,7 @@ namespace HiddenHarbours.App
                 case NpcPotBoatStage.PassageHome:
                     if (today != null && today.PotCount > 0 && _def.DeckWalkSeconds > 0f)
                     {
-                        double since = now - today.SetEnd[today.PotCount - 1];
+                        double since = now - today.LastPotSetBy(now);   // of this trip: a cut day has pots nobody lifted
                         stand = Vector2.Lerp(_rail, _helm, Mathf.Clamp01((float)(since / _def.DeckWalkSeconds)));
                         velocity = WalkVelocity(_rail, _helm, (float)(since / _def.DeckWalkSeconds), _def.DeckWalkSeconds);
                     }

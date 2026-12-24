@@ -66,7 +66,7 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (double hour in new[] { 12.0, 15.0, 17.5, 21.0, 23.9 })
                 StringAssert.Contains("Keep the dory in".ToLowerInvariant(),
                     Says(Saturday, hour).ToLowerInvariant().Replace("your dory", "the dory"), $"Saturday {hour}");
-            Assert.AreEqual(Says(Saturday, 21), Says(Sunday, 2), "past midnight he speaks of the same night");
+            Assert.IsTrue(basil.BlowingGaleLines.Any(l => Fits(l, Says(Saturday, 23))), "at eleven it is here, not coming");
             Assert.AreEqual(WeatherRead.LineFor(basil, service, service.WorldSeed, Saturday, spd), Says(Saturday, 9), "the morning is the day's read");
 
             var told = new HashSet<WindBand>();
@@ -75,15 +75,86 @@ namespace HiddenHarbours.Tests.EditMode
                 // The night's hardest puff, taken here minute by minute, apart from his own reading.
                 float worst = Mathf.Max(Puff(service, day, basil.NightLookFromHour, 24), Puff(service, day + 1, 0, basil.NightEndHour));
                 string line = Says(day, 19);
-                WindBand band = Enum.GetValues(typeof(WindBand)).Cast<WindBand>()
-                    .First(b => basil.NightLines(b).Any(l => Fits(l, line)));
+                WindBand[] says = Enum.GetValues(typeof(WindBand)).Cast<WindBand>()
+                    .Where(b => basil.NightLines(b).Any(l => Fits(l, line))).ToArray();
+                if (says.Length == 0) continue;   // it blows already, or has blown: the hour test below judges that
+                WindBand band = says[0];
+                worst = Mathf.Max(Puff(service, day, 19, 24), Puff(service, day + 1, 0, basil.NightEndHour));
                 told.Add(band);
                 float lower = band == WindBand.Light ? 0f : band == WindBand.Fresh ? basil.FreshFrom : band == WindBand.TooMuch ? basil.TooMuchFrom : basil.GaleFrom;
                 float upper = band == WindBand.Light ? basil.FreshFrom : band == WindBand.Fresh ? basil.TooMuchFrom : band == WindBand.TooMuch ? basil.GaleFrom : 99f;
                 Assert.That(worst, Is.InRange(lower, upper + 0.25f), $"day {day + 1}: '{line}' for a night of {worst:0.0} m/s");
-                Assert.AreEqual(line, Says(day, 22), "he does not change his mind in an evening");
             }
             TestContext.WriteLine("  ten weeks of evenings: " + string.Join(", ", told.OrderBy(b => (int)b)));
+        }
+
+        /// <summary>He is asked at every hour of five weeks in four worlds, and what he says is held against the wind
+        /// before, at and after that hour, read here minute by minute.</summary>
+        [TestCase(12345)]
+        [TestCase(1)]
+        [TestCase(777)]
+        [TestCase(987654)]
+        public void Basil_SpeaksOfTheHourHeIsAskedAt(int seed)
+        {
+            EnvironmentService service = SceneService();
+            Set(service, "_worldSeed", seed);
+            service.StandIn(Island);
+            WeatherReadDef basil = Basil();
+            float spd = Config().SecondsPerDay;
+            const float slack = 0.3f;
+            var wrong = new List<string>();
+            for (int day = 0; day < 35; day++)
+                for (double hour = 0.25; hour < 24; hour += 1.0)
+                {
+                    string line = WeatherRead.LineAt(basil, service, seed, At(day, hour), spd);
+                    bool night = hour < basil.MorningFromHour;
+                    float now = Around(service, day, hour, 0.25);
+                    float ahead = night || hour < 12 ? Puff(service, day, hour, night ? basil.NightEndHour : 17)
+                        : Mathf.Max(Puff(service, day, hour, 24), Puff(service, day + 1, 0, basil.NightEndHour));
+                    string asked = $"seed {seed}, day {day + 1}, {hour:00.0} h, now {now:0.0}, ahead {ahead:0.0}: {line}";
+                    float dusk = hour < 17 ? Puff(service, day, hour, 17) : 0f;
+                    float gone = Mathf.Max(Puff(service, day, hour < 17 ? 0 : 12, hour), night && day > 0 ? Puff(service, day - 1, 12, 24) : 0f);
+                    bool Among(string[] pool) => pool.Any(l => Fits(l, line));
+                    bool hard = Hard(basil).Any(l => Fits(l, line)), dayBlows = !hard && OpensWith(basil, line, WindBand.TooMuch, WindBand.Gale);
+                    float much = basil.TooMuchFrom, gale = basil.GaleFrom;
+                    if (now > much + slack && !hard && !dayBlows) wrong.Add("silent about what is here: " + asked);
+                    if (dayBlows && now < much - slack) wrong.Add("says it blows when it does not: " + asked);
+                    if (Among(basil.BlowingHardLines) && (now < much - slack || now > gale + slack)) wrong.Add("says it blows hard now: " + asked);
+                    if (Among(basil.BlowingGaleLines) && now < gale - slack) wrong.Add("says the gale is here: " + asked);
+                    if (Among(basil.BlowingFreshLines) && (now < basil.FreshFrom - slack || now > much + slack)) wrong.Add("says it is fresh now: " + asked);
+                    if (Among(basil.BlownByLines) && (now > much + slack || ahead > much + slack || gone < much - slack)) wrong.Add("says it is past: " + asked);
+                    if (Among(basil.LaterTodayLines) && (dusk < much - slack || now > much + slack)) wrong.Add("says it comes before dark: " + asked);
+                    foreach (WindBand band in new[] { WindBand.TooMuch, WindBand.Gale })
+                        if (basil.NightLines(band).Any(l => Fits(l, line)))
+                        {
+                            float edge = band == WindBand.Gale ? basil.GaleFrom : basil.TooMuchFrom;
+                            if (ahead < edge - slack) wrong.Add("foretells what is over: " + asked);
+                            else if (now > edge + slack) wrong.Add("foretells what is here: " + asked);
+                        }
+                }
+            foreach (string w in wrong.Take(12)) TestContext.WriteLine("  " + w);
+            Assert.IsEmpty(wrong, $"{wrong.Count} of 840 hours");
+        }
+
+        /// <summary>Every line that tells him to leave her where she lies for a wind that is here or due.</summary>
+        private static IEnumerable<string> Hard(WeatherReadDef basil) =>
+            basil.NightLines(WindBand.TooMuch).Concat(basil.NightLines(WindBand.Gale))
+                 .Concat(basil.BlowingHardLines).Concat(basil.BlowingGaleLines).Concat(basil.LaterTodayLines);
+
+        /// <summary>Is it the day's own line, opening with one of these winds?</summary>
+        private static bool OpensWith(WeatherReadDef basil, string line, params WindBand[] bands) =>
+            bands.SelectMany(b => basil.NowLines(b)).Any(l =>
+            {
+                string[] ends = l.Split(new[] { "{from}" }, StringSplitOptions.None);
+                return line.StartsWith(ends[0], StringComparison.Ordinal) && line.Contains(ends[1]);
+            });
+
+        private static float Around(EnvironmentService service, int day, double hour, double half)
+        {
+            float most = 0f;
+            for (double h = hour - half; h <= hour + half; h += 1.0 / 60.0)
+                most = Mathf.Max(most, service.WaveWindAt(Math.Max(0.0, At(day, h))).Wind.magnitude);
+            return most;
         }
 
         private static bool Fits(string template, string line)
@@ -108,6 +179,58 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.AreEqual(band == WindBand.Gale, line.Contains("gale") || line.Contains("Gale"), $"{band}: {line}");
                 }
             }
+        }
+
+        [Test]
+        public void Basil_HasWordsForWhatIsHereGoneAndDueBeforeDark()
+        {
+            WeatherReadDef basil = Basil();
+            foreach (string[] pool in new[] { basil.BlowingFreshLines, basil.BlowingHardLines, basil.BlowingGaleLines, basil.BlownByLines, basil.LaterTodayLines })
+            {
+                Assert.GreaterOrEqual(pool.Length, 2);
+                foreach (string line in pool)
+                    Assert.AreEqual(1, System.Text.RegularExpressions.Regex.Matches(line, @"\{from\}").Count, line);
+            }
+            foreach (string line in Hard(basil))
+                Assert.IsTrue(line.Contains("eep the dory in") || line.Contains("eep your dory") || line.Contains("eave the dory on her line"), line);
+            foreach (string line in basil.BlowingFreshLines.Concat(basil.BlownByLines))
+                Assert.IsFalse(line.Contains("eep the dory in"), line);
+        }
+
+        [Test]
+        public void ALongBlow_LeavesHerPotsOnTheBottom_HoweverManyDaysItLasts()
+        {
+            NpcPotDayDef def = Landry();
+            const int seed = 12345, day = 30;
+            float spd = Config().SecondsPerDay;
+            Func<double, float> wind = t => t / spd >= day && t / spd < day + 14 ? 10f : 2f;
+            NpcPotDay last = NpcPotDay.Build(def, seed, day - 1, spd, wind), thirteenth = NpcPotDay.Build(def, seed, day + 13, spd, wind);
+            Assert.IsTrue(thirteenth.StaysIn);
+            Assert.IsTrue(thirteenth.Fishing, "two weeks in port, and her pots are said to be on the wharf");
+            for (int p = 0; p < def.PotCount; p++)
+            {
+                Assert.AreEqual(last.SetPositions[p], thirteenth.SetPositions[p], "a pot nobody lifted moved");
+                Assert.AreEqual(last.SetEnd[p], thirteenth.SetEnd[p]);
+            }
+        }
+
+        [Test]
+        public void ComingHome_HeLeavesTheRailWhenTheLastPotOfTheTripIsOver_NotBefore()
+        {
+            NpcPotDayDef def = Landry();
+            const int seed = 12345, day = 20;
+            float spd = Config().SecondsPerDay;
+            NpcPotDay full = NpcPotDay.Build(def, seed, day, spd, _ => 2f);
+            NpcPotDay cut = NpcPotDay.Build(def, seed, day, spd, t => t >= full.TripDepartSeconds[1] && t < (day + 1) * (double)spd ? 10f : 2f);
+            Assert.IsTrue(cut.LeavesTheAfternoon, "control: the afternoon is off");
+            Assert.IsFalse(cut.WorkedToday(cut.PotCount - 1), "control: her last pot was not lifted");
+            Assert.Less(cut.SetEnd[cut.PotCount - 1], day * (double)spd, "control: that pot went over on another day");
+            double home = Enumerable.Range(0, cut.PotCount).Where(cut.WorkedToday).Max(p => cut.SetEnd[p]);
+            Assert.AreEqual(home, cut.LastPotSetBy(home + 1.0));
+            Assert.AreEqual(double.NegativeInfinity, cut.LastPotSetBy(day * (double)spd));
+            double noon = full.TripReturnSeconds[0];
+            Assert.LessOrEqual(full.LastPotSetBy(noon), noon, "a full day's first trip home is judged by its own pots");
+            Assert.Greater(full.LastPotSetBy(noon), day * (double)spd);
         }
 
         /// <summary>The sea's fish, listed for the length of one test: her pots catch nothing without them.</summary>
@@ -191,7 +314,8 @@ namespace HiddenHarbours.Tests.EditMode
                 }
                 float night = Mathf.Max(Puff(service, day, basil.NightLookFromHour, 24), Puff(service, day + 1, 0, basil.NightEndHour));
                 string line = WeatherRead.LineAt(basil, service, seed, At(day, 19), spd);
-                bool keepsIn = basil.NightLines(WindBand.TooMuch).Concat(basil.NightLines(WindBand.Gale)).Any(l => Fits(l, line));
+                bool keepsIn = Hard(basil).Any(l => Fits(l, line));
+                night = Mathf.Max(Puff(service, day, 19, 24), Puff(service, day + 1, 0, basil.NightEndHour));
                 if (night >= basil.TooMuchFrom + 0.25f) { hard++; Assert.IsTrue(keepsIn, $"seed {seed}, day {day + 1}, {night:0.0} m/s: {line}"); }
                 if (night < basil.TooMuchFrom - 0.25f) Assert.IsFalse(keepsIn, $"seed {seed}, day {day + 1}, {night:0.0} m/s: {line}");
             }
