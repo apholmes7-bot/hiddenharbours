@@ -25,6 +25,7 @@ MonoBehaviour:
   CombinedLimit: 48
   QuietPaths: 1
   MaxWalkingSpeed: 3.75
+  ResetGapSeconds: 4
   FullWindSpeed: 4
   ShellGravity: 9.81
   BillReach: 0.2

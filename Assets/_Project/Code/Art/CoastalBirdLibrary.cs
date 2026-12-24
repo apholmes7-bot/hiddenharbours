@@ -9,6 +9,7 @@ namespace HiddenHarbours.Art
         [Min(1)] public int CombinedLimit;
         public bool QuietPaths;
         public float MaxWalkingSpeed;
+        [Min(1)] public float ResetGapSeconds;
         public float FullWindSpeed;
         public float ShellGravity;
         public float BillReach;

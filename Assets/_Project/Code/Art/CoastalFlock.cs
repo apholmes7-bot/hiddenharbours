@@ -27,7 +27,7 @@ namespace HiddenHarbours.Art
         CoastalBirdLibrary _library;
         Bird[] _birds;
         int _seed;
-        double _at = double.NaN;
+        double _at = double.NaN, _lastFrame;
         float _fog;
         Vector2 _wind;
         Texture2D _texture;
@@ -189,19 +189,27 @@ namespace HiddenHarbours.Art
             }
             double now = clock.TotalSeconds;
             double at = Floor(now/Tick)*Tick;
-            bool reset = double.IsNaN(_at) || at < _at || at > _at+Tick || _seed != env.WorldSeed;
+            bool reset = double.IsNaN(_at) || now < _lastFrame ||
+                now-_lastFrame > _library.ResetGapSeconds || _seed != env.WorldSeed;
+            _lastFrame = now;
             if (_birds[0].Schedule == null || _seed != env.WorldSeed) Bind(env.WorldSeed);
             double hour = now / GameServices.SecondsPerDay * 24;
             _overhead = _library.Pass.At(_library.Eagle.Profile,_seed,Day(now),hour%24,GameServices.SecondsPerDay/24d);
             if (reset || at != _at)
             {
-                _at = at;
-                _tideCount = _stormCount = 0;
+                _at = reset ? at : _at+Tick;
                 var sample = env.Sample();
                 _wind = sample.WindVector;
                 _fog = 1-sample.Visibility;
+                // One real transform sample. Replay any missed decisions without
+                // pretending the entire displacement happened in one physics tick.
                 ReadThreats(reset,now);
-                for (int i = 0; i < _birds.Length; i++) Decide(_birds[i],i,reset);
+                for (;; _at += Tick)
+                {
+                    _tideCount = _stormCount = 0;
+                    for (int i = 0; i < _birds.Length; i++) Decide(_birds[i],i,reset);
+                    if (_at == at) break;
+                }
             }
 
             var camera = AmbientGlobals.ResolveCamera();
