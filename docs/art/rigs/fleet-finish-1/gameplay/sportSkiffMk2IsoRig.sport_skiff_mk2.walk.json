@@ -5,7 +5,7 @@
  "hull": "sport_skiff_mk2",
  "label": "Sport skiff II",
  "kind": "open",
- "derivedFromRigSha256": "7620a6a1f58b15b8127abd4d3626369a5c7d54fd33dc1df38314193853d4dee4",
+ "derivedFromRigSha256": "ea1283a88c4844557e2639486c325802a704eb460e536d72782ccb101a85182d",
  "authoring": "Written by the rig: SportSkiffMk2Iso.byId('sport_skiff_mk2').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -295,14 +295,19 @@
    "y": -0.92,
    "z": 1.02
   },
+  "helmSeat": {
+   "x": 0,
+   "y": -0.92,
+   "z": 1.02
+  },
   "wheel": {
    "x": 0,
-   "y": -0.36,
-   "z": 1.1
+   "y": -0.48,
+   "z": 1.25
   },
   "pilot": {
    "x": 0,
-   "y": -0.62,
+   "y": -0.74,
    "z": 0.46
   },
   "seats": [
@@ -395,8 +400,8 @@
    "prompt": "Take the wheel",
    "at": {
     "x": 0,
-    "y": -0.36,
-    "z": 1.1
+    "y": -0.48,
+    "z": 1.25
    },
    "reach": {
     "x": 0,
@@ -411,7 +416,7 @@
    },
    "stand": {
     "x": 0,
-    "y": -0.62,
+    "y": -0.74,
     "z": 0.46
    }
   },
@@ -505,7 +510,7 @@
    "id": "helm_stand",
    "of": "area",
    "z": 0.46,
-   "reason": "the standing room at the wheel, 0.34 m between the leaning post and the console: narrower than the walker’s 0.46 m. The helm is taken from behind the post (interact helm); the pilot stands here (anchors.pilot)."
+   "reason": "the standing room at the wheel, 0.51 m between the leaning post and the console, with the wheel hanging over it: too narrow for the walker’s 0.46 m. The helm is taken from behind the post (interact helm); the pilot stands here (anchors.pilot)."
   },
   {
    "id": "fore_sole",
@@ -606,8 +611,8 @@
      "clip": "drive",
      "world_opts": {
       "seatZ": 0.56,
-      "wheelZ": 0.64,
-      "wheelY": 0.54
+      "wheelZ": 0.79,
+      "wheelY": 0.42
      },
      "range": {
       "seatZ": [
@@ -623,22 +628,22 @@
        0.45
       ]
      },
-     "clamped": true,
+     "clamped": false,
      "wheel": {
       "hub": [
        0,
-       -0.36,
-       1.1
+       -0.48,
+       1.25
       ],
       "rim_m": 0.18,
-      "rake_deg": 12,
+      "rake_deg": -12,
       "clip_tilt_deg": 28
      },
-     "worst_grip_miss_m": 0.239,
-     "worst_hub_offset_m": 0.09,
-     "worst_ikShort_m": 0.104,
-     "note": "the opts clamp: the clip poses its wheel up to 0.09 m from the hub",
-     "builds_ok": 0,
+     "worst_grip_miss_m": 0.033,
+     "worst_hub_offset_m": 0,
+     "worst_ikShort_m": 0.09,
+     "note": "every build’s hands land on the rim (within 0.04 m) on every frame, the clip’s wheel on the hub",
+     "builds_ok": 30,
      "of": 30
     },
     {
@@ -647,12 +652,12 @@
      "clip": "helm_idle",
      "pivot": [
       0,
-      -0.62,
+      -0.74,
       0.46
      ],
-     "worst_grip_miss_m": 0.474,
-     "worst_hands_to_hub_m": 0.631,
-     "hub_over_floor_m": 0.64,
+     "worst_grip_miss_m": 0.389,
+     "worst_hands_to_hub_m": 0.494,
+     "hub_over_floor_m": 0.79,
      "hub_ahead_of_pilot_m": 0.26,
      "grip_by_build": {
       "over_floor_m": [
@@ -667,7 +672,7 @@
      "waitsOn": [
       "helm_idle.wheelOpts"
      ],
-     "note": "Why not: helm_idle takes no wheel opts, so each build holds its hands where its own arms put them: 0.784 to 1.231 m over the floor and 0.312 to 0.482 m ahead of its feet. One wheel is within 0.02 m of a few of those grips at most. This wheel is set for drive (seated, 30 of 30), which takes it no higher than 0.95 m over the floor (this hub: 0.64 m), and its seat is 0.56 m behind the hub, so a figure standing at the reach helm_idle holds would stand in the seat. At the rig’s pilot spot (0.26 m behind the hub) the hands’ midpoint misses the hub by up to 0.631 m. Standing waits on helm_idle taking wheelZ / wheelY (as drive does) and a helm with standing room in front of its seat.",
+     "note": "Why not: helm_idle takes no wheel opts, so each build holds its hands where its own arms put them: 0.784 to 1.231 m over the floor and 0.312 to 0.482 m ahead of its feet. One wheel is within 0.02 m of a few of those grips at most. This wheel is set for drive (seated, 30 of 30), which takes it no higher than 0.95 m over the floor (this hub: 0.79 m), and its seat is 0.44 m behind the hub, so a figure standing at the reach helm_idle holds would stand in the seat. At the rig’s pilot spot (0.26 m behind the hub) the hands’ midpoint misses the hub by up to 0.494 m. Standing waits on helm_idle taking wheelZ / wheelY (as drive does) and a helm with standing room in front of its seat.",
      "builds_ok": 0,
      "of": 30
     },

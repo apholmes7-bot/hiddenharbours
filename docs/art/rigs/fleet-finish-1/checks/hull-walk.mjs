@@ -187,6 +187,7 @@ function narrowest(a) {
   return r3(w);
 }
 
+// anchors.helm is the point the game stores, on most of these boats the place to stand; the chair is anchors.helmSeat
 // every fixture a figure uses on this hull, fitted for the thirty builds
 export function fit(G, W, C) {
   const B = builds(C), N = B.length, FX = [];
@@ -200,7 +201,7 @@ export function fit(G, W, C) {
   // ---- the helm
   const an = W.anchors || {};
   if (an.helm && an.wheel && G.WHEEL_GEO) {
-    const h = { hub: an.wheel, seat: an.helm, pilot: an.pilot, floorZ: an.pilot.z, rim: G.WHEEL_GEO.rad, rakeDeg: G.WHEEL_GEO.rake };
+    const h = { hub: an.wheel, seat: an.helmSeat || an.helm, pilot: an.pilot, floorZ: an.pilot.z, rim: G.WHEEL_GEO.rad, rakeDeg: G.WHEEL_GEO.rake };
     const S = helmFit(C, B, h, false), DR = driveRange(C);
     push({ id: 'helm_seated', what: 'seated at the wheel', clip: 'drive', world_opts: S.req, range: DR, clamped: S.clamped,
       wheel: { hub: [an.wheel.x, an.wheel.y, an.wheel.z], rim_m: h.rim, rake_deg: h.rakeDeg, clip_tilt_deg: S.tilt },
@@ -209,7 +210,7 @@ export function fit(G, W, C) {
         S.posN < N ? 'the opts clamp: the clip poses its wheel up to ' + S.worstHub + ' m from the hub' :
         'the clip’s wheel sits on the hub; the hands miss the rim by up to ' + S.worst + ' m (its rim tilts ' + S.tilt + '°, this wheel rakes ' + h.rakeDeg + '°)' }, okOf(S.per));
     if (S.okN < N && S.posN === N) allWaits.add('drive.tiltDeg');
-    const T = helmFit(C, B, h, true), hubZ = r3(an.wheel.z - h.floorZ), hubY = r3(an.wheel.y - an.pilot.y), seatBack = r3(an.wheel.y - an.helm.y);
+    const T = helmFit(C, B, h, true), hubZ = r3(an.wheel.z - h.floorZ), hubY = r3(an.wheel.y - an.pilot.y), seatBack = r3(an.wheel.y - (an.helmSeat || an.helm).y);
     const why = T.okN === N ? null : 'Why not: helm_idle takes no wheel opts, so each build holds its hands where its own arms put them: ' + T.grip.over_floor_m.join(' to ') +
       ' m over the floor and ' + T.grip.ahead_m.join(' to ') + ' m ahead of its feet. One wheel is within 0.02 m of a few of those grips at most. This wheel is set for ' +
       'drive (seated, 30 of 30), which takes it no higher than ' + DR.wheelZ[1] + ' m over the floor (this hub: ' + hubZ + ' m), and its seat is ' + seatBack +

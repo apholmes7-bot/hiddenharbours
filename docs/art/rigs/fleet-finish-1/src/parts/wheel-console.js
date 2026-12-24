@@ -1,4 +1,4 @@
-  const WHEEL_GEO = { rad:0.175, rimIn:0.146, rake:14, knobs:8, spokes:8, seg:14, hubR:0.052 };
+  const WHEEL_GEO = { rad:0.175, rimIn:0.146, rake:-12, knobs:8, spokes:8, seg:14, hubR:0.052 };
   const WHEEL_LOCK = 1.5;                                        // turns each way, matching wheelRig
   function wheelFaces(deg){
     const G=WHEEL_GEO, r=G.rake*DEG, out=[];

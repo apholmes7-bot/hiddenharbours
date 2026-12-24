@@ -1,5 +1,5 @@
-  const WHEEL_HUB = { x:0, y:-0.36, z:1.10 };
-  const WHEEL_GEO = { rad:0.180, rimIn:0.150, rake:12, spokes:6, seg:14, hubR:0.054 };
+  const WHEEL_HUB = { x:0, y:-0.48, z:1.25 };
+  const WHEEL_GEO = { rad:0.180, rimIn:0.150, rake:-12, spokes:6, seg:14, hubR:0.054 };
   const WHEEL_LOCK = 1.5;
   function wheelFaces(deg){
     const G=WHEEL_GEO, r=G.rake*DEG, out=[];

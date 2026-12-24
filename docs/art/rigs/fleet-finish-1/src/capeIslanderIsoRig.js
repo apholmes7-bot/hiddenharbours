@@ -1023,7 +1023,7 @@
         tags:{ lv:Object.assign({},LV), ro:Object.assign({},RO), ghostRoles:GHOST_ROLES.slice() },
         walk:{ radius:R, stepTol:WALK.stepTol, rule:RULE, spawn:Object.assign(near('cockpit',-0.5,lerp(YSTERN,HYaft,0.55)),{area:'cockpit'}), areas },
         house:{ door:doorGeo(), levels:g2.levels.filter((l)=>l.kind==='hard').map((l)=>l.id), decks },
-        anchors:{ helm:at(V.seat), helmStand:at(V.P.helm), wheel:at(V.hub), pilot:at(V.P.helm), hauler:at(H), haulerStation:near('cockpit',H[0],H[1]), potTable:at(table), bait:at(bait), stowedPots:at(pots), tubs:V.P.tubs.map((p)=>at(p)), nav:{ port:lampAt.port, star:lampAt.star, stern:lampAt.stern, mast:lampAt.mast }, lamps:lampAt, cabinGlow:at(V.P.glow), painter:at(bow), sternEyes:V.P.stern.map((p)=>at(p)) },
+        anchors:{ helm:at([V.P.helm[0],V.P.helm[1],V.P.helm[2]+0.02]), helmSeat:at(V.seat), helmStand:at(V.P.helm), wheel:at(V.hub), pilot:at(V.P.helm), hauler:at(H), haulerStation:near('cockpit',H[0],H[1]), potTable:at(table), bait:at(bait), stowedPots:at(pots), tubs:V.P.tubs.map((p)=>at(p)), nav:{ port:lampAt.port, star:lampAt.star, stern:lampAt.stern, mast:lampAt.mast }, lamps:lampAt, cabinGlow:at(V.P.glow), painter:at(bow), sternEyes:V.P.stern.map((p)=>at(p)) },
         interact, cleats, washboards:[washboard(-1),washboard(1)], _excluded, rock:Object.assign({},V.ROCK), qa:{ fitCheck:fitCheck() } };
     }
     return { id:V.id, label:V.label, kind:'cabin', faceList, partFaces, interiorFaces, doorFaces, geometry, matsFor:tables.matsFor, walk, fitCheck, render, renderCut, GAIN, BIAS, LN, BAYER, PX, W:tables.W, H:tables.H, pivot:tables.pivot, defaultElev:DEFAULT_ELEV, KEYLINE_DEFAULT, KEY:tables.KEY,

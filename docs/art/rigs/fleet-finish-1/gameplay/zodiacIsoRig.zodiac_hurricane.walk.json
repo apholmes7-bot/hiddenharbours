@@ -5,7 +5,7 @@
  "hull": "zodiac_hurricane",
  "label": "Rescue inflatable, 7.3 m",
  "kind": "open",
- "derivedFromRigSha256": "9331ae047d679cbe0150372dd1481a91f4a94ac990bb5a5105519ab187579415",
+ "derivedFromRigSha256": "459d64fff643e0f7823708fae08db52b0b0d91b6246c39fd04d31388990854e2",
  "authoring": "Written by the rig: ZodiacIso.byId('zodiac_hurricane').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -177,6 +177,11 @@
  "house": null,
  "anchors": {
   "helm": {
+   "x": 0.36,
+   "y": 0.185,
+   "z": 1.035
+  },
+  "helmSeat": {
    "x": 0.36,
    "y": 0.185,
    "z": 1.11

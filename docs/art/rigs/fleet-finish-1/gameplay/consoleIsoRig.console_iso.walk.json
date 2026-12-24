@@ -5,7 +5,7 @@
  "hull": "console_iso",
  "label": "Console skiff",
  "kind": "open",
- "derivedFromRigSha256": "8e550d15b7ba730522fca5a705a67aeeb8184a06ce5c5f9aabee950e0c816374",
+ "derivedFromRigSha256": "c37c4d1a25573601145e32b313a3df68e85b2f91dc960d7d403dd137a1e10b63",
  "authoring": "Written by the rig: ConsoleIso.byId('console_iso').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -176,11 +176,11 @@
      [
       [
        -0.53,
-       -1.32
+       -1.22
       ],
       [
        0.53,
-       -1.32
+       -1.22
       ],
       [
        0.53,
@@ -308,7 +308,12 @@
  "anchors": {
   "helm": {
    "x": 0,
-   "y": -0.86,
+   "y": -0.55,
+   "z": 0.28
+  },
+  "helmSeat": {
+   "x": 0,
+   "y": -0.76,
    "z": 0.68
   },
   "wheel": {
@@ -325,7 +330,7 @@
    {
     "id": "helm_seat",
     "x": 0,
-    "y": -0.86,
+    "y": -0.76,
     "z": 0.68
    },
    {
@@ -412,7 +417,7 @@
    "area": "cockpit",
    "seat": {
     "x": 0,
-    "y": -0.86,
+    "y": -0.76,
     "z": 0.68
    },
    "stand": {
@@ -561,7 +566,7 @@
    "of": "seat",
    "at": {
     "x": 0,
-    "y": -0.86,
+    "y": -0.76,
     "z": 0.68
    },
    "reason": "the seat at the wheel."
@@ -645,7 +650,7 @@
      "world_opts": {
       "seatZ": 0.4,
       "wheelZ": 0.67,
-      "wheelY": 0.53
+      "wheelY": 0.43
      },
      "range": {
       "seatZ": [
@@ -661,7 +666,7 @@
        0.45
       ]
      },
-     "clamped": true,
+     "clamped": false,
      "wheel": {
       "hub": [
        0,
@@ -669,14 +674,14 @@
        0.95
       ],
       "rim_m": 0.175,
-      "rake_deg": 14,
+      "rake_deg": -12,
       "clip_tilt_deg": 28
      },
-     "worst_grip_miss_m": 0.165,
-     "worst_hub_offset_m": 0.08,
-     "worst_ikShort_m": 0.027,
-     "note": "the opts clamp: the clip poses its wheel up to 0.08 m from the hub",
-     "builds_ok": 0,
+     "worst_grip_miss_m": 0.031,
+     "worst_hub_offset_m": 0,
+     "worst_ikShort_m": 0.008,
+     "note": "every build’s hands land on the rim (within 0.04 m) on every frame, the clip’s wheel on the hub",
+     "builds_ok": 30,
      "of": 30
     },
     {
@@ -688,7 +693,7 @@
       -0.55,
       0.28
      ],
-     "worst_grip_miss_m": 0.459,
+     "worst_grip_miss_m": 0.496,
      "worst_hands_to_hub_m": 0.611,
      "hub_over_floor_m": 0.67,
      "hub_ahead_of_pilot_m": 0.24,
@@ -705,7 +710,7 @@
      "waitsOn": [
       "helm_idle.wheelOpts"
      ],
-     "note": "Why not: helm_idle takes no wheel opts, so each build holds its hands where its own arms put them: 0.784 to 1.231 m over the floor and 0.312 to 0.482 m ahead of its feet. One wheel is within 0.02 m of a few of those grips at most. This wheel is set for drive (seated, 30 of 30), which takes it no higher than 0.95 m over the floor (this hub: 0.67 m), and its seat is 0.55 m behind the hub, so a figure standing at the reach helm_idle holds would stand in the seat. At the rig’s pilot spot (0.24 m behind the hub) the hands’ midpoint misses the hub by up to 0.611 m. Standing waits on helm_idle taking wheelZ / wheelY (as drive does) and a helm with standing room in front of its seat.",
+     "note": "Why not: helm_idle takes no wheel opts, so each build holds its hands where its own arms put them: 0.784 to 1.231 m over the floor and 0.312 to 0.482 m ahead of its feet. One wheel is within 0.02 m of a few of those grips at most. This wheel is set for drive (seated, 30 of 30), which takes it no higher than 0.95 m over the floor (this hub: 0.67 m), and its seat is 0.45 m behind the hub, so a figure standing at the reach helm_idle holds would stand in the seat. At the rig’s pilot spot (0.24 m behind the hub) the hands’ midpoint misses the hub by up to 0.611 m. Standing waits on helm_idle taking wheelZ / wheelY (as drive does) and a helm with standing room in front of its seat.",
      "builds_ok": 0,
      "of": 30
     },
