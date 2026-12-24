@@ -162,15 +162,18 @@ namespace HiddenHarbours.Tests.EditMode
             }
         }
 
-        [TestCase(0), TestCase(1), TestCase(2), TestCase(3)]
-        public void FirstMonthRespectsGroundAndWater(int index)
+        [TestCase(0,1), TestCase(1,1), TestCase(2,1), TestCase(3,1)]
+        [TestCase(0,12345), TestCase(1,12345), TestCase(2,12345), TestCase(3,12345)]
+        public void FirstMonthRespectsGroundAndWater(int index, int seed)
         {
             var place = _library.Places[index];
             var sp = place.Species.Profile;
             var sites = _library.Places.Where(p => p.Species == place.Species).Select(p => p.Site).ToArray();
-            var slots = Enumerable.Range(0,place.Site.cap).Select(i => new BirdHabits(1,sp,sites,place.Site,i,this)).ToArray();
             var ground = _map.Field;
             var still = _map.StillWater;
+            BirdPoint Footing(BirdPoint point, double water) => place.Footing(point,(float)water,_map,still);
+            var slots = Enumerable.Range(0,place.Site.cap)
+                .Select(i => new BirdHabits(seed,sp,sites,place.Site,i,this,Footing,_config.SecondsPerDay)).ToArray();
             int checkedCount = 0;
             for (int t = 0; t < 28*_config.SecondsPerDay; t++)
             {

@@ -37,6 +37,31 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void LongerDayKeepsRaftAsleepUntilItsOwnDawn()
+        {
+            var place = Resources.Load<CoastalBirdLibrary>("CoastalBirdLibrary").Places[3];
+            var sp = place.Species.Profile;
+            // Keep the season fixed and change only the clock conversion.
+            int sleepers = 0;
+            for (int i=0; i<place.Site.cap; i++)
+            {
+                var slot = new BirdHabits(12345,sp,new[]{place.Site},place.Site,i,this,secondsPerDay:2400);
+                var pose = slot.Schedule(100*(sp.night[1]-.5));
+                if (!pose.Here || pose.Wing) continue;
+                Assert.That(pose.State,Does.StartWith("sleep"));
+                sleepers++;
+            }
+            Assert.Positive(sleepers);
+        }
+
+        [Test]
+        public void ClosingSprinterOutranksStillBystander()
+        {
+            var k = Resources.Load<CoastalBirdLibrary>("CoastalBirdLibrary").Places[0].Species.Profile.react;
+            Assert.Less(15/BirdFright.FleeRadius(k,5.5,0),8/BirdFright.FleeRadius(k,0,0));
+        }
+
+        [Test]
         public void DaylightEagleCrossesOnceOnRoughlyHalfOfDays()
         {
             var library = Resources.Load<CoastalBirdLibrary>("CoastalBirdLibrary");
