@@ -433,6 +433,9 @@ namespace HiddenHarbours.App.Editor
 
         /// <summary>The component, added when missing (a Unity object's missing component is not a C# null, so ?? cannot be used).</summary>
         const string RoomArt = StPetersTavern.InteriorArtFolder + "/SetPiece_tavern_";
+        // The west chimney takes half a metre of the stock platform. Keep the end of
+        // the nosing and cut whole pixels from the boards, leaving the east end fixed.
+        const int ChimneyCutPx = 16;
 
         // Import only the displayed cell. Keep pivots in the source's top-left pixel convention.
         [Serializable] sealed class Manifest { public Cell[] pieces; }
@@ -447,14 +450,16 @@ namespace HiddenHarbours.App.Editor
                 if (piece.key is "stageStep" or "stageSmall") continue;
                 var sheet = new Texture2D(2, 2);
                 int w = piece.cell[0], h = piece.cell[1];
-                var face = new Texture2D(w, h, TextureFormat.RGBA32, false);
+                int cut = piece.key == "stage" ? ChimneyCutPx : 0;
+                var face = new Texture2D(w - cut, h, TextureFormat.RGBA32, false);
                 string path = RoomArt + piece.key + ".png";
                 try
                 {
                     if (!sheet.LoadImage(File.ReadAllBytes(source + piece.sheet)) || sheet.width != 8 * w || sheet.height != h)
                         throw new Refusal("Bad sheet: " + piece.sheet);
                     int cell = piece.key == "prepCounter" ? 2 : FacingCamera;
-                    face.SetPixels(sheet.GetPixels(cell * w, 0, w, h));
+                    face.SetPixels(sheet.GetPixels(cell * w + cut, 0, w - cut, h));
+                    if (cut > 0) face.SetPixels(0, 0, 2, h, sheet.GetPixels(cell * w, 0, 2, h));
                     face.Apply();
                     var bytes = face.EncodeToPNG();
                     if (!File.Exists(path) || !File.ReadAllBytes(path).SequenceEqual(bytes)) File.WriteAllBytes(path, bytes);
@@ -480,7 +485,7 @@ namespace HiddenHarbours.App.Editor
             int edits = Stand(ground, null, new[] { picture }, apply).Count(p => p.change != Change.Unchanged);
             var band = StPetersTavern.LoadBand();
             var (lo, hi) = StPetersTavern.StageBox(band);
-            var stage = Picture("stage", "band platform", (lo + hi) * .5f, 86, 63, hi.y);
+            var stage = Picture("stage", "band platform", (lo + hi) * .5f, 86 - ChimneyCutPx / 2, 63, hi.y);
             if (stage)
             {
                 var stop = stage.GetComponent<BoxCollider2D>();

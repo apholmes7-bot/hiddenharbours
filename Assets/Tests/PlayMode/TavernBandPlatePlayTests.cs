@@ -200,6 +200,13 @@ namespace HiddenHarbours.Tests.PlayMode
             report.Append("music clock set aside: the band keeps ").Append(band.FallbackBpm.ToString("F0", CultureInfo.InvariantCulture))
                   .Append(" bpm on the game clock\n");
             yield return Lens(1f);
+#if UNITY_EDITOR
+            if (Arg("-tavernFramePairs") is string skinPath)
+            {
+                yield return FramePairs(output, skinPath, clock, ground, downbeat, band);
+                yield break;
+            }
+#endif
             double perDay = clock.Config.SecondsPerDay;
             if (Arg("-stageKitchen") != null)
             {

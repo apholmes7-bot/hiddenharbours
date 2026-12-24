@@ -26,7 +26,7 @@ namespace HiddenHarbours.App.Editor
 
         /// <summary>The tavern's own pieces the step moves to where <see cref="StPetersTavern.Furniture"/> says.</summary>
         public static readonly string[] TavernStageMovedPieces =
-            { "round table by the door", "door table stool west", "door table stool east" };
+            { "round table by the door", "door table stool west", "door table stool east", "crate by the delivery door" };
 
         /// <summary>The tavern's own pieces the step stands where AND as <see cref="StPetersTavern.Furniture"/> says,
         /// turned to its facing (the placement pass: the tool shelf off the stair's top and its foot, into the south-east corner).</summary>

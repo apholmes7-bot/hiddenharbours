@@ -16,7 +16,7 @@ namespace HiddenHarbours.Tests.EditMode
 {
     /// <summary>
     /// <b>The Dory &amp; Lantern's stage and dance floor.</b> The barroom rearranged for the band: the stage on the north
-    /// wall where the booths stood (5.3 m by 2.0 m), the dance floor in front of it (3.9 m by 4.0 m) clear of furniture
+    /// wall clear of the chimney (4.8 m by 2.0 m), the dance floor in front of it (3.9 m by 4.0 m) clear of furniture
     /// and reached on foot, the way from the street door to the bar clear even while the floor is full, the five
     /// players on the stage facing the room, the couples side by side on one phase, and nobody on the floor or in the
     /// audience taken off a job, a child, or left without a way home.
@@ -41,7 +41,8 @@ namespace HiddenHarbours.Tests.EditMode
             (Vector2 s0, Vector2 s1) = StPetersTavern.StageBox(band);
             (Vector2 d0, Vector2 d1) = StPetersTavern.DanceFloorBox(band);
             // Floor metres: across as drawn, deep undone from the ground's depth scale.
-            Assert.That(s1.x - s0.x, Is.EqualTo(5.3f).Within(Real), "the stage runs 5.3 m along the wall");
+            Assert.That(s1.x - s0.x, Is.EqualTo(4.8f).Within(Real), "the stage stops at the chimney");
+            Assert.That(s0.x, Is.EqualTo(-5.12f).Within(.001f), "only the west end is shortened");
             Assert.That((s1.y - s0.y) / K, Is.EqualTo(2.0f).Within(Real), "the stage is 2.0 m deep");
             Assert.That(d1.x - d0.x, Is.EqualTo(3.9f).Within(Real), "the dance floor is 3.9 m across");
             Assert.That((d1.y - d0.y) / K, Is.EqualTo(4.0f).Within(Real), "the dance floor is 4.0 m deep");
@@ -73,6 +74,9 @@ namespace HiddenHarbours.Tests.EditMode
                 Assert.IsTrue(stop.enabled && !stop.isTrigger);
                 Assert.Less(Vector2.Distance((Vector2)platform.localPosition + stop.offset, (s0 + s1) / 2f), .001f);
                 Assert.Less(Vector2.Distance(stop.size, s1 - s0), .001f);
+                var deck = platform.GetComponent<SpriteRenderer>().sprite;
+                Assert.That(deck.rect.width - 2, Is.EqualTo(stop.size.x * deck.pixelsPerUnit).Within(.5f),
+                            "the boards inside the one-pixel margins match the collider");
                 Assert.AreEqual(.30f, band.StageHeightMetres, .001f);
                 foreach (var chair in StPetersTavern.StageStoolNames)
                 {
