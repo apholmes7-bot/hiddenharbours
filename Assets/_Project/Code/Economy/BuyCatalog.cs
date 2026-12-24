@@ -261,13 +261,12 @@ namespace HiddenHarbours.Economy
 
             if (arms.Shipwright != null)
             {
-                bool heldBack = Shipwright.HoldsBack;
                 foreach (ShipwrightOffer o in Each(stock.Boats))
                 {
                     bool owned = save?.OwnedBoats != null && !string.IsNullOrEmpty(o.BoatId)
                                  && save.OwnedBoats.Contains(o.BoatId);
                     bool repaired = RepairLedger.IsRepaired(save, o.BoatId);
-                    BuyQuote q = BuyLogic.Boat(o.Price, o.RepairCost, money, owned, o.StartsDamaged, repaired, heldBack);
+                    BuyQuote q = BuyLogic.Boat(o.Price, o.RepairCost, money, owned, o.StartsDamaged, repaired, Shipwright.HoldsBack(o));
                     into.Add(new BuyRow(arms.Shipwright, o, o.BoatId, o.DisplayName, "",
                                         NoteFor(q.Kind, o), q, o.Catalog.Section));
                 }

@@ -565,11 +565,6 @@ namespace HiddenHarbours.Tests.PlayMode
             ShipwrightOffer dory = yard.Offer;
             Afford(dory.Price, "the dory");
             before = wallet.Money;
-            // A new game has its first dory on the island slip, and no yard sells a hull before she is launched.
-            // That launch is SlipDoryMendAndLaunchPlayTests' journey; this loop is the yard's trade after it.
-            Assert.That(yard.TryBuy(), Is.False, "the yard sold a hull with the first dory still on the slip.");
-            Assert.That(wallet.Money, Is.EqualTo(before), "a refused sale took money.");
-            GameServices.Save.SetFlag(SlipDoryStory.OnTheSlipFlag, false);
             Assert.That(yard.TryBuy(), Is.True, "the yard would not sell the dory.");
             Assert.That(before - wallet.Money, Is.EqualTo(dory.Price), "the dory cost something other than its price.");
             Assert.That(save.OwnedBoats, Does.Contain(dory.BoatId), "bought, and the dory is not owned.");
@@ -590,6 +585,13 @@ namespace HiddenHarbours.Tests.PlayMode
             ShipwrightOffer outboard = hector.Offer;
             Afford(outboard.Price, "the outboard");
             before = wallet.Money;
+            // A new game's first dory is still on the island slip, and no other hull is sold before she is launched.
+            // Bought and mended at the yard, she can be. The slip is not on this core, so the launch is made by the
+            // call its press makes; the press itself is NmcVendorAnchorsPlayTests' and SlipDoryMendAndLaunchPlayTests'.
+            Assert.That(hector.TryBuy(), Is.False, "Hector sold an outboard with the first dory still on the slip.");
+            Assert.That(wallet.Money, Is.EqualTo(before), "a refused sale took money.");
+            Assert.That(SlipDoryStory.TryLaunch(GameServices.Save, dory.BoatId, SlipDoryStory.HostHere),
+                        Is.EqualTo(SlipDoryLaunchResult.Launched), "bought and mended at the yard, she would not launch.");
             Assert.That(hector.TryBuy(), Is.True, "Hector would not sell the outboard.");
             Assert.That(before - wallet.Money, Is.EqualTo(outboard.Price), "the outboard cost something other than its price.");
             Assert.That(save.OwnedBoats, Does.Contain(outboard.BoatId), "bought, and the outboard is not owned.");

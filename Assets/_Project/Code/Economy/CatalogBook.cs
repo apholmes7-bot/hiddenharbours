@@ -256,7 +256,7 @@ namespace HiddenHarbours.Economy
         /// <summary>The buy line of a row whose shelf is empty, the same words as the card on the shelf.</summary>
         public const string SoldOutStatus = "Sold out.";
 
-        /// <summary>The buy line of a boat no yard sells while the first dory is still on the slip.</summary>
+        /// <summary>The buy line of any other boat while the first dory is still on the slip.</summary>
         public const string HeldBackStatus = "Launch the dory first.";
 
         /// <summary>A price as the book writes it — the same as every other price in the game

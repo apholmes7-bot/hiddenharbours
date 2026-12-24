@@ -66,11 +66,13 @@ namespace HiddenHarbours.Economy
         }
 
         /// <summary>
-        /// True while no hull is sold at any counter: a new game keeps the player's boat out of the world
-        /// until the slip dory is launched (<see cref="SlipDoryStory"/>), so a hull bought now could not be
-        /// shown, and the launch would move the wrong one. The dory's own sale on the slip is not made here.
+        /// True while this offer is not sold at any counter. A new game keeps the player's boat out of the
+        /// world until the slip dory is launched (<see cref="SlipDoryStory"/>), so any other hull bought now
+        /// could not be shown, and the launch would move the wrong one. The dory on the slip is the exception
+        /// (<see cref="DoryMendingDef.Mends"/>): bought and repaired at a yard, she is the one the launch asks for.
         /// </summary>
-        public static bool HoldsBack => SlipDoryStory.WithholdsPlayersBoat(GameServices.Save);
+        public static bool HoldsBack(ShipwrightOffer offer) =>
+            SlipDoryStory.WithholdsPlayersBoat(GameServices.Save) && !DoryMendingDef.Mends(offer.BoatId);
 
         /// <summary>
         /// The no-arg interaction entrypoint (what dev input / the future buy screen calls). Buys the
@@ -105,7 +107,7 @@ namespace HiddenHarbours.Economy
                 return false;
             }
             if (wallet == null) return false;
-            if (HoldsBack)
+            if (HoldsBack(offer))
             {
                 Debug.Log($"[Shipwright] {offer.DisplayName} is not for sale yet: {CatalogBook.HeldBackStatus}");
                 return false;

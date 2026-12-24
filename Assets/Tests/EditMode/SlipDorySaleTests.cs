@@ -181,9 +181,68 @@ namespace HiddenHarbours.Tests.EditMode
                 "pressing on her once she is his says she needs mending");
         }
 
+        /// <summary>The hull on the slip is the one hull that can still be bought: she is what the launch
+        /// checks for, so the yard's damaged dory and its repair get him afloat as well as Basil's do. Every
+        /// other boat in the catalogue waits, bought or not, until she is in the water.</summary>
+        [Test]
+        public void TheYard_SellsTheDoryOnTheSlip_MendsHer_AndSheIsLaunched()
+        {
+            var save = NewGameOnTheSlip();
+            GameServices.Save = save;
+            var offers = new List<ShipwrightOffer>(Resources.LoadAll<ShipwrightOffer>("Catalog"));
+            ShipwrightOffer dory = offers.Find(o => o.BoatId == Sale().BoatId);
+            Assert.IsNotNull(dory, "no yard lists the dory");
+            offers.Remove(dory);
+            Assert.IsNotEmpty(offers);
+            var shop = new GameObject("Yard"); _spawned.Add(shop);
+            var seller = shop.AddComponent<Shipwright>();
+            var purse = new Purse(1000000);
+            BuyRow Row(ShipwrightOffer offer)
+            {
+                var rows = new List<BuyRow>();
+                BuyCatalog.BuildFrom(new BuyCatalog.SellerArms(seller, null, null, null, null, null, null),
+                    new BuyCatalog.CatalogStock(new[] { offer }, null, null, null, null, null, null),
+                    purse.Money, save.Current, null, rows);
+                return rows[0];
+            }
+            void OthersWait()
+            {
+                int money = purse.Money, bought = _bought.Count;
+                foreach (ShipwrightOffer other in offers)
+                {
+                    Assert.IsFalse(Row(other).Quote.CanBuy, other.BoatId);
+                    Assert.AreEqual(CatalogBook.HeldBackStatus, new CatalogBook(8).StatusFor(Row(other)), other.BoatId);
+                    Assert.IsFalse(seller.TryBuy(other, purse), other.BoatId);
+                }
+                Assert.AreEqual(money, purse.Money);
+                Assert.AreEqual(bought, _bought.Count);
+            }
+
+            OthersWait();
+            Assert.IsTrue(Row(dory).Quote.CanBuy, "the yard's dory is the one on the slip, and she can be bought");
+            Assert.IsTrue(seller.TryBuy(dory, purse));
+            Assert.AreEqual(1000000 - dory.Price, purse.Money);
+            Assert.AreEqual(1, _bought.Count);
+            Assert.AreEqual(Sale().BoatId, _bought[0].BoatId);
+            save.Current.OwnedBoats.Add(_bought[0].BoatId);   // the save service's part, on that signal
+            OthersWait();
+            Assert.AreEqual(SlipDoryLaunchResult.NotMended, SlipDoryStory.PeekLaunch(save, dory.BoatId, true));
+
+            Assert.AreEqual(BuyRowKind.BoatRepair, Row(dory).Quote.Kind);
+            Assert.IsTrue(Row(dory).Quote.CanBuy);
+            Assert.IsTrue(seller.TryRepair(dory, purse, save.Current));
+            Assert.AreEqual(1000000 - dory.Price - dory.RepairCost, purse.Money);
+            OthersWait();
+
+            Assert.AreEqual(SlipDoryLaunchResult.Launched, SlipDoryStory.TryLaunch(save, dory.BoatId, true));
+            Assert.AreEqual(dory.BoatId, save.Current.ActiveHullId, "the dory, and no other hull, is the boat he sails");
+            foreach (ShipwrightOffer other in offers) Assert.IsTrue(Row(other).Quote.CanBuy, other.BoatId + " is sold once she is afloat");
+        }
+
         [TestCase("MusselBoatOffer")]
         [TestCase("PuntOffer")]
-        public void TheYard_SellsNoHull_BeforeTheFirstDoryIsLaunched(string asset)
+        [TestCase("DoryOutboardOffer")]
+        public void NoOtherHullIsSold_BeforeTheFirstDoryIsLaunched(string asset)
         {
             var offer = Resources.Load<ShipwrightOffer>("Catalog/Shipwright/" + asset);
             Assert.IsNotNull(offer, asset + " is missing");

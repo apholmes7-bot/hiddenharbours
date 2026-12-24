@@ -50,8 +50,8 @@ namespace HiddenHarbours.Economy
         /// <summary>The row is counted and its shelf is empty: nothing to sell, whatever the purse.</summary>
         public bool SoldOut => OnShelf == 0;
 
-        /// <summary>The seller holds the sale back for now, whatever the purse: no hull is sold while the
-        /// game keeps the player's boat out of the world (<see cref="Shipwright.HoldsBack"/>).</summary>
+        /// <summary>The seller holds the sale back for now, whatever the purse: no hull but the dory on the slip
+        /// is sold while the game keeps the player's boat out of the world (<see cref="Shipwright.HoldsBack"/>).</summary>
         public readonly bool HeldBack;
 
         /// <summary>True iff Confirm should be enabled: not already owned, affordable, on the shelf, and not
