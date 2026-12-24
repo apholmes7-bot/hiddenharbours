@@ -142,6 +142,21 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
+        public void TheFuelTank_StandsOnTheCard_ClearOfTheGearLamps_AndItsNeedleReadsTheLitres()
+        {
+            Assert.AreEqual(0, HelmTillerCard.FuelFrameFor(0f, 9), "empty");
+            Assert.AreEqual(4, HelmTillerCard.FuelFrameFor(0.5f, 9), "half");
+            Assert.AreEqual(8, HelmTillerCard.FuelFrameFor(1f, 9), "full");
+            foreach (HelmDashDef dash in OwnCards())
+            {
+                Assert.AreEqual("helm_piece.portable_tank", dash.FuelTank.Id, dash.Id);
+                var tank = new RectInt(dash.FuelTankAt, dash.FuelTank.Size);
+                Assert.IsTrue(tank.xMin >= 0 && tank.yMin >= 0 && tank.xMax <= dash.CardSize.x && tank.yMax <= dash.CardSize.y, dash.Id);
+                Assert.IsFalse(tank.Overlaps(new RectInt(dash.GearAt, dash.Gear.Size)), dash.Id);
+            }
+        }
+
+        [Test]
         public void TheOwnCard_IsCentredOnWholePixels_AndStepsAsideWhole()
         {
             GameConfig cfg = UnityEditor.AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");

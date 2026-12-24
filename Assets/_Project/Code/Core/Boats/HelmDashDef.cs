@@ -43,6 +43,8 @@ namespace HiddenHarbours.Core
         public const string RunLampsPart = "run_lamps";
         /// <summary>The gear art's lamps: ahead, neutral, astern.</summary>
         public const string GearLampPart = "lit";
+        /// <summary>The fuel tank art's needle: empty to full.</summary>
+        public const string FuelNeedlePart = "needle";
 
         [Header("Identity")]
         [Tooltip("Stable id, helm_dash.snake_case (e.g. helm_dash.outboard_dory), the art record's own. Append-only.")]
@@ -69,6 +71,12 @@ namespace HiddenHarbours.Core
 
         [Tooltip("Where the gear lamps' top-left sits in the card, px, y down.")]
         public Vector2Int GearAt;
+
+        [Tooltip("The portable fuel tank on her floor, its needle at the litres she holds (empty = none drawn).")]
+        public HelmPieceDef FuelTank;
+
+        [Tooltip("Where the fuel tank's top-left sits in the card, px, y down.")]
+        public Vector2Int FuelTankAt;
 
         /// <summary>Does <paramref name="hullId"/> wear this dash?</summary>
         public bool Serves(string hullId)

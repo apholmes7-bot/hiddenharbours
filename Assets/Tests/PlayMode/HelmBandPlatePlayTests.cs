@@ -555,7 +555,24 @@ namespace HiddenHarbours.Tests.PlayMode
                 SetNight(false);
             }
 
-            yield return Board(LoadHull("DoryOutboard"));
+            // The same card without its fuel tank. In memory only: letting the dash go forgets it.
+            BoatHullDef dory = LoadHull("DoryOutboard");
+            HelmDashLibrary.Load(dory.Id).FuelTank = null;
+            yield return Board(dory);
+            Steam(40f, 3f);
+            foreach (bool night in new[] { false, true })
+            {
+                SetNight(night);
+                for (int f = 0; f < 3; f++) yield return null;
+                Assert.IsNull(_host.TillerCard.FuelFrame, "no tank is drawn");
+                yield return Shoot("P9", "dory_without_tank_" + (night ? "night" : "day"), _host.TillerCard.ArmRect,
+                                   "her own tiller card, no fuel tank", atLeast: 0.1f);
+            }
+            SetNight(false);
+            EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
+
+            yield return Board(dory);
+            Steam(0f, 0f);
             Vector3 home = _boat.transform.position;
             _boat.transform.position = Station + 3f * Vector3.down;   // low in the view, over the card's place
             _hullMarker.enabled = _bowMark.enabled = false;

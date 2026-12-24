@@ -87,6 +87,8 @@ namespace HiddenHarbours.Tools.Editor
             Slot tank = r.lists.full.pieces.First(p => p.kind == TankKind);
             Vector2Int tankAt = At(tank.at), tankSize = pieces[TankPiece].Size;
             int left = tankAt.x, right = dash.CardSize.x - tankAt.x - tankSize.x;
+            dash.FuelTank = pieces[TankPiece];
+            dash.FuelTankAt = tankAt;
             dash.GearAt = new Vector2Int(left < right ? dash.CardSize.x - left - dash.Gear.Size.x : right,
                                          dash.CardSize.y - dash.Gear.Size.y);
         }

@@ -53,16 +53,18 @@ namespace HiddenHarbours.Core
         {
             if (dash == null) return;
             Free(dash.Stern.Sheet);
-            HelmPieceDef tiller = dash.Tiller;
-            if (tiller != null)
-            {
-                Free(tiller.Body);
-                Free(tiller.Overlay);
-                if (tiller.Parts != null)
-                    for (int i = 0; i < tiller.Parts.Length; i++) Free(tiller.Parts[i].Sheet);
-                Free(tiller);
-            }
+            FreePiece(dash.Tiller);
+            FreePiece(dash.FuelTank);
             Free(dash);
+        }
+
+        private static void FreePiece(HelmPieceDef piece)
+        {
+            if (piece == null) return;
+            Free(piece.Body);
+            Free(piece.Overlay);
+            for (int i = 0; piece.Parts != null && i < piece.Parts.Length; i++) Free(piece.Parts[i].Sheet);
+            Free(piece);
         }
 
         private static void Free(UnityEngine.Object asset)

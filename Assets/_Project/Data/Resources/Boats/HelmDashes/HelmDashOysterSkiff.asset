@@ -24,3 +24,5 @@ MonoBehaviour:
     Cell: {x: 0, y: 0}
   Gear: {fileID: 11400000, guid: 864bd8ab1989453ca7f0539fe0897e81, type: 2}
   GearAt: {x: 4, y: 112}
+  FuelTank: {fileID: 11400000, guid: 64fb373dbda84fe0895b43074f03077e, type: 2}
+  FuelTankAt: {x: 268, y: 112}

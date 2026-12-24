@@ -391,8 +391,9 @@ namespace HiddenHarbours.UI
             if (HelmHullView.TryScreenRect(helm as Component, Camera.main, sw, sh, out Rect hull))
                 card = HelmOverlayLayout.ClearHullWhole(card, hull, sw);
             PublishFootprint(FootprintOf(HelmCardKind.Tiller, card, sh));
+            if (instruments == null || !instruments.TryReadFuel(out float fuel01)) fuel01 = -1f;
             var reading = new TillerReading(helm.Steer, helm.Drive, HelmTillerCard.MotorRuns(instruments),
-                                            HelmPanelLight.IsNight());
+                                            HelmPanelLight.IsNight(), fuel01);
             _tillerCard.Draw(card, k, in reading);
             ReadPointer(HelmControlStyle.Tiller, helm, _tillerCard.ArmRect, k, in cfg);
         }

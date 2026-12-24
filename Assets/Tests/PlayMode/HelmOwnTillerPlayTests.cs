@@ -99,6 +99,9 @@ namespace HiddenHarbours.Tests.PlayMode
             BoatFuelTank tank = _boat.GetComponent<BoatFuelTank>();
             if (tank == null) tank = _boat.gameObject.AddComponent<BoatFuelTank>();
             tank.SetLitres(tank.CapacityLitres);
+            yield return null;
+            yield return null;
+            Assert.AreEqual(8, _host.TillerCard.FuelFrame, "a full tank beside the tiller");
             _relay.DragDrive(1f);
             _relay.EndDrag();
             yield return null;
@@ -110,6 +113,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.IsFalse(_host.TillerCard.RunLampsLit, "dry: the motor is dead");
             Assert.AreEqual(0, _host.TillerCard.StepsLit, "and no step is lit");
             Assert.IsNull(_host.TillerCard.GearLit, "nor a gear lamp");
+            Assert.AreEqual(0, _host.TillerCard.FuelFrame, "the needle on empty");
         }
 
         // Asked of what is loaded: an unloaded texture still reads as there, since its file is on disk.

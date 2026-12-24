@@ -14,9 +14,12 @@ namespace HiddenHarbours.UI
         /// <summary>Is the motor alive? A dry tank stops it, and with it every lamp on the tiller.</summary>
         public readonly bool Running;
         public readonly bool Night;
+        /// <summary>How full her tank is, 0..1 (negative = it cannot be read, and no tank is drawn).</summary>
+        public readonly float Fuel01;
 
-        public TillerReading(float steer, float drive, bool running, bool night)
+        public TillerReading(float steer, float drive, bool running, bool night, float fuel01 = -1f)
         {
+            Fuel01 = fuel01;
             Steer = steer; Drive = drive; Running = running; Night = night;
         }
     }
@@ -36,11 +39,11 @@ namespace HiddenHarbours.UI
         private const int GearAhead = 0, GearNeutral = 1, GearAstern = 2;
 
         private readonly RectTransform _root;
-        private readonly Cut _stern, _gearBody, _gearLamp, _gearOverlay, _arm, _runLamps;
+        private readonly Cut _stern, _gearBody, _gearLamp, _gearOverlay, _arm, _runLamps, _tankBody, _tankNeedle, _tankOverlay;
         private Cut[] _steps = System.Array.Empty<Cut>();
 
         private HelmDashDef _dash;
-        private int _armPart = -1, _stepPart = -1, _lampPart = -1, _gearPart = -1;
+        private int _armPart = -1, _stepPart = -1, _lampPart = -1, _gearPart = -1, _needlePart = -1;
         private int _leans, _stepsPerLean;
         private Rect _rect;
         private int _k = 1;
@@ -52,6 +55,9 @@ namespace HiddenHarbours.UI
             _root.anchorMin = _root.anchorMax = _root.pivot = Vector2.zero;
             // Back to front.
             _stern = new Cut(_root, "Stern");
+            _tankBody = new Cut(_root, "FuelTank");
+            _tankNeedle = new Cut(_root, "FuelNeedle");
+            _tankOverlay = new Cut(_root, "FuelGlass");
             _gearBody = new Cut(_root, "Gear");
             _gearLamp = new Cut(_root, "GearLamp");
             _gearOverlay = new Cut(_root, "GearGlass");
@@ -75,12 +81,16 @@ namespace HiddenHarbours.UI
         /// <summary>Do the run lamps burn?</summary>
         public bool RunLampsLit => _runLamps.On;
 
+        /// <summary>The fuel needle's frame, 0 empty to the last full (null when no tank is drawn).</summary>
+        public int? FuelFrame => _tankNeedle.On ? _tankNeedle.Frame : (int?)null;
+
         /// <summary>The gear lamp lit: +1 ahead, 0 neutral, −1 astern (null for none).</summary>
         public int? GearLit => _gearLamp.On ? GearNeutral - _gearLamp.Frame : (int?)null;
 
         /// <summary>Image changes since construction (a steady frame makes none).</summary>
         public int Changes => _stern.Changes + _gearBody.Changes + _gearLamp.Changes + _gearOverlay.Changes
-                              + _arm.Changes + _runLamps.Changes + StepChanges();
+                              + _arm.Changes + _runLamps.Changes
+                              + _tankBody.Changes + _tankNeedle.Changes + _tankOverlay.Changes + StepChanges();
 
         private int StepChanges()
         {
@@ -106,6 +116,10 @@ namespace HiddenHarbours.UI
         /// <summary>The gear lamp's frame for a drive: the neutral snap makes 0 exact.</summary>
         public static int GearFrame(float drive) => drive > 0f ? GearAhead : drive < 0f ? GearAstern : GearNeutral;
 
+        /// <summary>The fuel needle's frame: the first empty, the last full.</summary>
+        public static int FuelFrameFor(float fuel01, int frames)
+            => frames < 2 ? 0 : DrawSurface.JsRound(Mathf.Clamp01(fuel01) * (frames - 1));
+
         /// <summary>
         /// The motor runs unless its tank reads dry. A hull whose tank cannot be read has a running motor,
         /// as the shared card has always drawn it.
@@ -128,6 +142,7 @@ namespace HiddenHarbours.UI
             _stepPart = Drawn(tiller, HelmDashDef.ThrottlePart);
             _lampPart = Drawn(tiller, HelmDashDef.RunLampsPart);
             _gearPart = Drawn(dash.Gear, HelmDashDef.GearLampPart);
+            _needlePart = Drawn(dash.FuelTank, HelmDashDef.FuelNeedlePart);
             _stepsPerLean = _stepPart < 0 ? 0 : tiller.Parts[_stepPart].Frames / _leans;
             if (_steps.Length < _stepsPerLean)
             {
@@ -151,9 +166,10 @@ namespace HiddenHarbours.UI
             Hide();
             _stern.Clear(); _gearBody.Clear(); _gearLamp.Clear(); _gearOverlay.Clear();
             _arm.Clear(); _runLamps.Clear();
+            _tankBody.Clear(); _tankNeedle.Clear(); _tankOverlay.Clear();
             for (int i = 0; i < _steps.Length; i++) _steps[i].Clear();
             _dash = null;
-            _armPart = _stepPart = _lampPart = _gearPart = -1;
+            _armPart = _stepPart = _lampPart = _gearPart = _needlePart = -1;
             LeanShown = -1;
             StepsLit = 0;
         }
@@ -184,6 +200,16 @@ namespace HiddenHarbours.UI
                 _stern.Show(_dash.Stern.Sheet, _dash.Stern.At, _dash.Stern.Cell, 0, row * _dash.Stern.Cell.y, row);
 
             HelmPieceState state = HelmPieceBlit.StateFor(r.Night);
+            bool tank = r.Fuel01 >= 0f && _needlePart >= 0;
+            Housing(_tankBody, _tankOverlay, tank ? _dash.FuelTank : null, _dash.FuelTankAt, state);
+            if (tank)
+            {
+                HelmPiecePart[] tankParts = _dash.FuelTank.Parts;
+                Part(_tankNeedle, in tankParts[_needlePart], _dash.FuelTankAt,
+                     FuelFrameFor(r.Fuel01, tankParts[_needlePart].Frames), row);
+            }
+            else _tankNeedle.Hide();
+
             Housing(_gearBody, _gearOverlay, _dash.Gear, _dash.GearAt, state);
             if (_gearPart >= 0 && r.Running) Part(_gearLamp, in _dash.Gear.Parts[_gearPart], _dash.GearAt, GearFrame(r.Drive), row);
             else _gearLamp.Hide();
