@@ -1,0 +1,332 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.expedition_yacht_fly",
+ "no": 21.5,
+ "name": "Expedition yacht, fly station",
+ "kind": "band",
+ "hulls": [
+  "boat.expedition_yacht_120"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": 0,
+  "spokes": 3,
+  "lever": "right"
+ },
+ "tells": "a small black pod under the hard top, off to starboard: compass, levers, a repeater",
+ "trim": {
+  "default": "champagne",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "champagne": {
+    "day": [
+     "#17457a",
+     "#245f9c",
+     "#3878ba",
+     "#5391cf"
+    ],
+    "night": [
+     "#0a1a35",
+     "#0e2241",
+     "#13294c",
+     "#1a3154"
+    ],
+    "lamp1": [
+     "#283530",
+     "#33453d",
+     "#435449",
+     "#586451"
+    ],
+    "lamp2": [
+     "#192632",
+     "#20333f",
+     "#2b3e4b",
+     "#3a4a53"
+    ]
+   },
+   "white": {
+    "day": [
+     "#1e3665",
+     "#2e4775",
+     "#3e5786",
+     "#506997"
+    ],
+    "night": [
+     "#0c152d",
+     "#101a33",
+     "#151f39",
+     "#1a253f"
+    ],
+    "lamp1": [
+     "#2e2b28",
+     "#3b362e",
+     "#484035",
+     "#564b3b"
+    ],
+    "lamp2": [
+     "#1d1f2a",
+     "#252730",
+     "#2e2f37",
+     "#38373d"
+    ]
+   },
+   "navy": {
+    "day": [
+     "#bab19d",
+     "#cec5b2",
+     "#e2d9c6",
+     "#f7eedb"
+    ],
+    "night": [
+     "#363a42",
+     "#3c4049",
+     "#414650",
+     "#474c58"
+    ],
+    "lamp1": [
+     "#ab783e",
+     "#bb8446",
+     "#cb914d",
+     "#dc9e55"
+    ],
+    "lamp2": [
+     "#725940",
+     "#7d6348",
+     "#886c4f",
+     "#947657"
+    ]
+   },
+   "expedition": {
+    "day": [
+     "#972a24",
+     "#a83e35",
+     "#b95146",
+     "#c96358"
+    ],
+    "night": [
+     "#2d1216",
+     "#31181c",
+     "#361d22",
+     "#3a2329"
+    ],
+    "lamp1": [
+     "#8f2410",
+     "#9c3016",
+     "#aa3c1d",
+     "#b74723"
+    ],
+    "lamp2": [
+     "#5f1a12",
+     "#682318",
+     "#722c1f",
+     "#7b3525"
+    ]
+   }
+  }
+ },
+ "panel": {
+  "sheet": "sheets/dashes/21b_expedition_yacht_fly_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/21b_expedition_yacht_fly_trim.png",
+   "cell": [606, 3],
+   "at": [400, 118],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/21b_expedition_yacht_fly_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/21b_expedition_yacht_fly_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/21b_expedition_yacht_fly_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_yacht3",
+ "proposal": true,
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Drive",
+     "piece": "twin_levers_bare",
+     "w": 124,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Drive",
+     "piece": "twin_levers_bare",
+     "w": 124,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "bilge"
+     ]
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Drive",
+     "piece": "twin_levers_bare",
+     "w": 124,
+     "plate": 120,
+     "touch": true
+    }
+   ]
+  }
+ },
+ "phone_drops": [],
+ "damage": "the black face crazed",
+ "note": "a second station: the game has one helm to a boat",
+ "memory_mb": 10.7
+}

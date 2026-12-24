@@ -5,6 +5,16 @@ reading main at `e8646a78`, and no game test was run.
 
 **Each animal stands alone.** Take the fox and the hare first; they are the ones the first week on St Peters needs.
 
+## Since the second pass
+
+- **Every sheet has new pixels; nothing else about them changed.** Ids, states, cells, pivots, row and column order, frame times, habits, places and vectors are as they were.
+- **Two new sheets:** `props/foxDen_spring.png` and `props/foxDen_autumn.png`, same cut and pivot as `foxDen` (summer) and `foxDen_snow`. Swap them with the season. One sheet
+  for the whole year still works.
+- **Keep tall grass away from the lookouts.** Middle and tall meadow grass (`plants-land-6`) standing within about a metre south of an animal covers a hare, raccoon or beaver
+  completely. The standing places and lookouts need short or no grass there, or no photograph can be taken.
+- **One check fails since other work landed, not through this pass:** a street brazier (`prop.nmc1_street_brazier_2`) now stands on the raccoon's way `eb-s1` in the town. The
+  places were not to be touched here, so `checks/run.js` ends with that one failure. Move the brazier or the point `s1` in `places/points.json`.
+
 ## Decided by the director, 2026-12-23
 
 1. **A beaver dam may raise the river pool later,** as its own piece of work. Not in this kit; nothing here waits for it.
@@ -96,7 +106,7 @@ one. These lean on things that do not stand yet:
 
 ## Props
 
-`sheets/props/`, each with a `_snow` twin and its pivot in `props.json`. The open bins are the shipped sprites repainted only where the
+`sheets/props/`, each with a `_snow` twin (the den also `_spring` and `_autumn`) and its pivot in `props.json`. The open bins are the shipped sprites repainted only where the
 lid was, read at `e8646a78`: `Town/msProp_913a53.png` and `FuelStop/SetPiece_bin.png` (rig dir 4). The canvas is wider on the west side
 for the lid, so use the new pivots. Their shut twins take snow from a mask; the open ones have it painted.
 

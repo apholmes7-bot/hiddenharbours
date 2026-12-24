@@ -1,0 +1,221 @@
+id	scene	kind	artGroup	status	kit	x	y	z	standsOn	dir	size	sortY	reuse	note
+bridge.wsr_route_91	keyscene.wsr_bridge	structure	W	drawn here, unplaced	west-river-1/pieces.cjs bridge	-213	-31	6	deck	4	[9.4,61,6]	-30	new	
+sign.wsr_clearance	keyscene.wsr_bridge	sign	W	drawn here, unplaced	west-river-1/pieces.cjs clearance_board	-200.4	-76.6	-3.1	ground	4	[0.84,0.34,9.7]	-76.6	new	metres of air under the span, read off at the water
+lamp.wsr_span_n	keyscene.wsr_bridge	lamp	W	drawn here, unplaced	west-river-1/pieces.cjs span_light_red	-207.9	-46	4.9	deck	4	[0.47,null,0.86]	-47.5	new	
+lamp.wsr_span_s	keyscene.wsr_bridge	lamp	W	drawn here, unplaced	west-river-1/pieces.cjs span_light_red	-207.9	-80	4.9	deck	4	[0.47,null,0.86]	-81.5	new	
+lamp.wsr_span_mid	keyscene.wsr_bridge	lamp	W	drawn here, unplaced	west-river-1/pieces.cjs span_light_green	-208.2	-63	4.9	deck	4	[0.47,null,0.86]	-63.1	new	
+person.wsr_angler_a	keyscene.wsr_bridge	person	ref	exists	character/rig13 (q_dan_rod)	-209.3	-58.6	6.16	deck	4	[0.6,0.4,1.86]	-58.6	reuse	
+person.wsr_angler_b	keyscene.wsr_bridge	person	ref	exists	character/rig13 (q_sam_rod)	-216.8	-68	6.16	deck	4	[0.6,0.4,1.31]	-68	reuse	
+person.wsr_bridge_walker	keyscene.wsr_bridge	person	ref	exists	character/rig13 (q_by_pair_a)	-209.4	-84	6.16	deck	4	[0.6,0.4,1.86]	-84	reuse	
+prop.wsr_bait_pail	keyscene.wsr_bridge	prop	ref	exists	iso-rig-pack/wharf-decor-iso/wharfDecorRig.js (c_baskets)	-209.2	-60	6.16	deck	4	[1.15,0.8,0.67]	-60	reuse	
+vehicle.wsr_bridge_pickup	keyscene.wsr_bridge	vehicle	ref	exists	road-fleet-kit-2/pickup (v_pickup_work_s)	-214.5	-44	6	deck	4	[2.67,5.43,2]	-44	reuse	
+vehicle.wsr_bridge_sedan	keyscene.wsr_bridge	vehicle	ref	exists	sedan-kit/sedanIsoRig.js (v_sedan_silver_n)	-211.5	-77	6	deck	0	[1.96,4.56,1.4]	-77	reuse	
+boat.wsr_bridge_skiff	keyscene.wsr_bridge	boat	ref	exists	oysterSkiffIsoRig.js (oysterskiff_w)	-222.5	-58.4	tide	water	2	[5.5,2,1.4]	-60	reuse	
+boat.wsr_bridge_dory	keyscene.wsr_bridge	boat	ref	exists	doryIsoRig.js (dory_n)	-198	-56.5	tide	water	0	[1.5,1.5,1.03]	-56.5	reuse	high water
+boat.wsr_bridge_dory_low	keyscene.wsr_bridge	boat	ref	exists	doryIsoRig.js (lean_dory_nw)	-198.6	-52.4	-0.76	ground	1	null	-52.4	reuse	low water; the same dory, left by the tide
+prop.wsr_pull_off_table	keyscene.wsr_bridge	prop	ref	exists	nmc-set-pieces-kit (s_picnic_table)	-224.6	-106.4	6	ground	4	[1.8,1.5,0.77]	-106.4	reuse	
+prop.wsr_pull_off_bikes	keyscene.wsr_bridge	prop	ref	exists	plaza-stores/nmcStores.js (s_bikes)	-219.6	-103.4	6	ground	4	[1.8,2,1.04]	-103.4	reuse	
+person.wsr_cyclist	keyscene.wsr_bridge	person	ref	exists	character/rig13 (q_by_hoodie)	-222	-103.6	6	ground	4	[0.6,0.4,1.75]	-103.6	reuse	
+vehicle.wsr_pull_off_car	keyscene.wsr_bridge	vehicle	ref	exists	suv-kit/suvIsoRig.js (v_suv_green_w)	-222.4	-117	6	ground	2	[2.08,4.61,1.75]	-117	reuse	
+rock.wsr_abutment_c	keyscene.wsr_bridge	rock	ref	exists	coast-11/rocks11.js (r_cobbles_dry_a)	-204.6	-85.8	0.42	ground	4	[0.84,0.45,0.19]	-85.8	reuse	
+rock.wsr_abutment_d	keyscene.wsr_bridge	rock	ref	exists	coast-11/rocks11.js (r_erratic_dry_a)	-221.2	-84.6	3.09	ground	4	[0.94,0.59,0.32]	-84.6	reuse	
+rock.wsr_abutment_f	keyscene.wsr_bridge	rock	ref	exists	coast-11/rocks11.js (r_cobbles_dry_b)	-220	-37	0.87	ground	4	[0.78,0.55,0.15]	-37	reuse	
+plant.wsr_bridge_alder_a	keyscene.wsr_bridge	plant	ref	exists	plants-land-6/landPlantRig6.js (l_alder_a)	-201.4	-93.6	2.5	ground	4	[4.19,4.19,4.09]	-93.6	reuse	
+plant.wsr_bridge_alder_b	keyscene.wsr_bridge	plant	ref	exists	plants-land-6/landPlantRig6.js (l_alder_b)	-203.2	-98.6	3.4	ground	4	[5.47,5.47,3.85]	-98.6	reuse	
+plant.wsr_bridge_rose_a	keyscene.wsr_bridge	plant	ref	exists	plants-land-6/landPlantRig6.js (l_rose_a)	-201	-30.6	3.23	ground	4	[3.25,3.25,1.27]	-30.6	reuse	
+plant.wsr_bridge_rose_b	keyscene.wsr_bridge	plant	ref	exists	plants-land-6/landPlantRig6.js (l_rose_c)	-224	-30.8	2.63	ground	4	[3.69,3.69,1.26]	-30.8	reuse	
+tree.wsr_bridge_birch	keyscene.wsr_bridge	plant	ref	exists	treeIsoRig6.js (t_birch_a)	-231.4	-101	4.65	ground	4	[4.7,4.7,7.1]	-101	reuse	
+tree.wsr_bridge_maple	keyscene.wsr_bridge	plant	ref	exists	treeIsoRig6.js (t_maple_a)	-198.6	-100.6	3.14	ground	4	[5.3,5.3,8.4]	-100.6	reuse	
+structure.wsr_grading_shed	keyscene.wsr_landing	building	W	drawn here, unplaced	west-river-1/pieces.cjs grading_shed	104.5	-34	3.2	ground	4	[10,7,5.1]	-34	new	the sliding door, 1.9 m clear
+pier.wsr_landing	keyscene.wsr_landing	structure	W	drawn here, unplaced	west-river-1/pieces.cjs pier	120	-44	3.2	deck	4	[7.2,18,3.2]	-43	new	
+float.wsr_landing	keyscene.wsr_landing	structure	W	drawn here, unplaced	west-river-1/pieces.cjs landing_float	120	-44	3.2	deck	4	[9,3,0.5]	-57	new	rides the tide; the gangway steepens
+slip.wsr_landing	keyscene.wsr_landing	structure	W	drawn here, unplaced	west-river-1/pieces.cjs landing_slip	139	-43	3.2	deck	4	[5.2,23,0]	-42.4	new	
+prop.wsr_hand_crane	keyscene.wsr_landing	prop	W	drawn here, unplaced	west-river-1/pieces.cjs hand_crane	118.6	-57.4	3.2	deck	4	[0.8,0.8,3.6]	-58	new	
+prop.wsr_pier_totes	keyscene.wsr_landing	prop	ref	exists	fleet-cargo-kit/fleetCargoIsoRig.js (c_totes_loose)	121.9	-59.2	3.2	deck	4	[1.9,1.02,0.62]	-60	reuse	
+prop.wsr_pier_ropes	keyscene.wsr_landing	prop	ref	exists	iso-rig-pack/wharf-decor-iso (c_rope_coil)	118.7	-51.6	3.2	deck	4	[0.7,0.7,0.21]	-52	reuse	
+prop.wsr_steel_table	keyscene.wsr_landing	prop	W	drawn here, unplaced	west-river-1/pieces.cjs steel_table	111.6	-40.2	3.2	ground	4	[2.78,null,2.16]	-40.2	new	
+prop.wsr_totes_mussels	keyscene.wsr_landing	prop	W	drawn here, unplaced	west-river-1/pieces.cjs totes_mussels	115.2	-39.4	3.2	ground	4	[2.47,null,3.14]	-39.4	new	
+prop.wsr_totes_oysters	keyscene.wsr_landing	prop	W	drawn here, unplaced	west-river-1/pieces.cjs totes_oysters	128.4	-40.4	3.2	ground	4	[2.34,null,3.06]	-40.4	new	
+prop.wsr_float_pile	keyscene.wsr_landing	prop	W	drawn here, unplaced	west-river-1/pieces.cjs float_pile	131.4	-30.6	3.2	ground	4	[2.66,null,2.41]	-30.6	new	
+prop.wsr_float_string	keyscene.wsr_landing	prop	W	drawn here, unplaced	west-river-1/pieces.cjs float_string	131.8	-36.2	3.2	ground	4	[4.97,null,0.94]	-36.2	new	
+prop.wsr_oyster_cages	keyscene.wsr_landing	prop	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_cages	143.6	-31	3.2	ground	4	[3.03,null,2.16]	-31	new	
+prop.wsr_oyster_cages_b	keyscene.wsr_landing	prop	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_cages	143.8	-35.6	3.2	ground	4	[3.03,null,2.16]	-35.6	new	
+prop.wsr_sock_rack	keyscene.wsr_landing	prop	W	drawn here, unplaced	west-river-1/pieces.cjs sock_rack	97.4	-40.6	3.2	ground	4	[3.59,null,2.29]	-40.6	new	
+prop.wsr_yard_ropes	keyscene.wsr_landing	prop	ref	exists	iso-rig-pack/wharf-decor-iso (c_rope_coils)	134.6	-40	3.2	ground	4	[1.46,1.26,0.28]	-40	reuse	
+prop.wsr_yard_pallets	keyscene.wsr_landing	prop	ref	exists	fleet-cargo-kit/fleetCargoIsoRig.js (c_pallets_empty)	97.8	-31.4	3.2	ground	4	[1.02,1.22,0.7]	-31.4	reuse	
+prop.wsr_yard_traps	keyscene.wsr_landing	prop	ref	exists	iso-rig-pack/wharf-decor-iso/wharfDecorRig.js (c_barrels)	100.6	-40.2	3.2	ground	4	[1.26,0.76,0.86]	-40.2	reuse	
+sign.wsr_west_river	keyscene.wsr_landing	sign	W	drawn here, unplaced	west-river-1/pieces.cjs board_west_river	110.9	-36.2	3.2	ground	4	[3.16,null,1.02]	-36.2	new	loose, leaning at the shed's corner
+sign.wsr_landing	keyscene.wsr_landing	sign	W	drawn here, unplaced	west-river-1/pieces.cjs sign_landing	115	-24.4	3.2	ground	4	[3.59,null,2.16]	-24.4	new	
+sign.wsr_no_wake	keyscene.wsr_landing	sign	W	drawn here, unplaced	west-river-1/pieces.cjs sign_no_wake	108.8	-62.6	-3.49	ground	4	[1.59,null,10.08]	-62.6	new	
+vehicle.wsr_cold_truck	keyscene.wsr_landing	vehicle	ref	exists	road-fleet-kit-2/fish (v_fish_reefer_w)	121.4	-30.4	3.2	ground	2	[2.68,8.45,3.72]	-30.4	reuse	
+vehicle.wsr_landing_pickup	keyscene.wsr_landing	vehicle	ref	exists	road-fleet-kit-2/pickup (v_pickup_work_s)	139.4	-26.6	3.2	ground	4	[2.67,5.43,2]	-26.6	reuse	
+person.wsr_grader_a	keyscene.wsr_landing	person	ref	exists	character/rig13 (q_marie_mop)	113.4	-42.4	3.2	ground	4	[0.6,0.4,1.8]	-42.4	reuse	hosing down by the table
+person.wsr_grader_b	keyscene.wsr_landing	person	ref	exists	character/rig13 (q_alban_fish)	111	-41.6	3.2	ground	4	[0.6,0.4,1.88]	-41.6	reuse	
+person.wsr_landing_hand	keyscene.wsr_landing	person	ref	exists	character/rig13 (q_dougie_tote)	119.6	-47.6	3.2	deck	4	[0.6,0.4,1.77]	-48	reuse	
+person.wsr_landing_tally	keyscene.wsr_landing	person	ref	exists	character/rig13 (q_wendell_tally)	121.6	-55	3.2	deck	4	[0.6,0.4,1.96]	-55.4	reuse	
+person.wsr_landing_crane	keyscene.wsr_landing	person	ref	exists	character/rig13 (q_rene_haul)	120	-58.6	3.2	deck	4	[0.6,0.4,1.96]	-59	reuse	
+boat.wsr_mussel_boat	keyscene.wsr_landing	boat	ref	exists	musselBoatIsoRig.js (musselboat_e)	120.4	-65.6	tide	water	6	[10.5,4.5,4.1]	-65.6	reuse	at the berth: afloat at every tide
+boat.wsr_landing_skiff	keyscene.wsr_landing	boat	ref	exists	oysterSkiffIsoRig.js (oysterskiff_e)	130.4	-64	tide	water	6	[2,2,1.67]	-64	reuse	high water
+boat.wsr_landing_skiff_low	keyscene.wsr_landing	boat	ref	exists	oysterSkiffIsoRig.js (lean_oysterskiff_e)	108.4	-57.4	-2.26	ground	6	null	-57.4	reuse	low water
+boat.wsr_landing_scow	keyscene.wsr_landing	boat	ref	exists	leaseScowIsoRig.js (leasescow_w)	104.4	-68.8	tide	water	2	[8,3,2.3]	-68.8	reuse	
+boat.wsr_landing_dory	keyscene.wsr_landing	boat	ref	exists	doryIsoRig.js (dory_w)	101.4	-56	tide	water	2	[1.5,1.5,1.03]	-56	reuse	high water
+boat.wsr_landing_dory_low	keyscene.wsr_landing	boat	ref	exists	doryIsoRig.js (lean_dory_sw)	101.4	-56	-1.38	ground	3	null	-56	reuse	low water
+boat.wsr_slip_dory	keyscene.wsr_landing	boat	ref	exists	nmc-street-and-shore-pieces-kit/boats.js (haul_dory)	143.6	-47.4	3.2	ground	4	[1.54,1.54,1.02]	-47.4	reuse	
+mooring.wsr_landing_a	keyscene.wsr_landing	prop	W	drawn here, unplaced	west-river-1/pieces.cjs pile_mooring	97.6	-61.4	-2.04	ground	4	[0.59,null,10.04]	-61.4	new	
+plant.wsr_landing_rose	keyscene.wsr_landing	plant	ref	exists	plants-land-6/landPlantRig6.js (l_rose_a)	96.6	-44.6	3.2	ground	4	[3.25,3.25,1.27]	-44.6	reuse	
+plant.wsr_landing_grass	keyscene.wsr_landing	plant	ref	exists	plants-land-6/landPlantRig6.js (l_grass_a)	134.6	-45.4	3.2	ground	4	[2.34,2.34,0.44]	-45.4	reuse	
+gear.wsr_mussel_line_1_1	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_high	262	-149	tide	water	6	[9.7,3.7,0.3]	-149	new	
+gear.wsr_mussel_line_1_2	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_high	271.67	-152.67	tide	water	6	[9.7,3.7,0.3]	-152.67	new	
+gear.wsr_mussel_line_1_3	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_high	281.33	-156.33	tide	water	6	[9.7,3.7,0.3]	-156.33	new	
+gear.wsr_mussel_line_1_4	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_high	291	-160	tide	water	6	[9.7,3.7,0.3]	-160	new	
+gear.wsr_mussel_line_1_5	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_high	300.67	-163.67	tide	water	6	[9.7,3.7,0.3]	-163.67	new	
+gear.wsr_mussel_line_1_6	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_high	310.33	-167.33	tide	water	6	[9.7,3.7,0.3]	-167.33	new	
+gear.wsr_mussel_line_2_1	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_high	262	-153.2	tide	water	6	[9.7,3.7,0.3]	-153.2	new	
+gear.wsr_mussel_line_2_2	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_high	271.67	-156.87	tide	water	6	[9.7,3.7,0.3]	-156.87	new	
+gear.wsr_mussel_line_2_3	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_high	281.33	-160.53	tide	water	6	[9.7,3.7,0.3]	-160.53	new	
+gear.wsr_mussel_line_2_4	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_high	291	-164.2	tide	water	6	[9.7,3.7,0.3]	-164.2	new	
+gear.wsr_mussel_line_2_5	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_high	300.67	-167.87	tide	water	6	[9.7,3.7,0.3]	-167.87	new	
+gear.wsr_mussel_line_2_6	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_high	310.33	-171.53	tide	water	6	[9.7,3.7,0.3]	-171.53	new	
+gear.wsr_mussel_line_3_1	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_low	262	-157.4	tide	water	6	[9.7,3.7,0.3]	-157.4	new	
+gear.wsr_mussel_line_3_2	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_low	271.67	-161.07	tide	water	6	[9.7,3.7,0.3]	-161.07	new	
+gear.wsr_mussel_line_3_3	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_low	281.33	-164.73	tide	water	6	[9.7,3.7,0.3]	-164.73	new	
+gear.wsr_mussel_line_3_4	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_low	291	-168.4	tide	water	6	[9.7,3.7,0.3]	-168.4	new	
+gear.wsr_mussel_line_3_5	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_low	300.67	-172.07	tide	water	6	[9.7,3.7,0.3]	-172.07	new	
+gear.wsr_mussel_line_3_6	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_low	310.33	-175.73	tide	water	6	[9.7,3.7,0.3]	-175.73	new	
+gear.wsr_mussel_line_4_1	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_dip	262	-161.6	tide	water	6	[9.7,3.7,0.3]	-161.6	new	
+gear.wsr_mussel_line_4_2	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_dip	271.67	-165.27	tide	water	6	[9.7,3.7,0.3]	-165.27	new	
+gear.wsr_mussel_line_4_3	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_dip	281.33	-168.93	tide	water	6	[9.7,3.7,0.3]	-168.93	new	
+gear.wsr_mussel_line_4_4	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_dip	291	-172.6	tide	water	6	[9.7,3.7,0.3]	-172.6	new	
+gear.wsr_mussel_line_4_5	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_dip	300.67	-176.27	tide	water	6	[9.7,3.7,0.3]	-176.27	new	
+gear.wsr_mussel_line_4_6	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_dip	310.33	-179.93	tide	water	6	[9.7,3.7,0.3]	-179.93	new	
+gear.wsr_mussel_line_5_1	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_low	262	-165.8	tide	water	6	[9.7,3.7,0.3]	-165.8	new	
+gear.wsr_mussel_line_5_2	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_low	271.67	-169.47	tide	water	6	[9.7,3.7,0.3]	-169.47	new	
+gear.wsr_mussel_line_5_3	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_low	281.33	-173.13	tide	water	6	[9.7,3.7,0.3]	-173.13	new	
+gear.wsr_mussel_line_5_4	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_low	291	-176.8	tide	water	6	[9.7,3.7,0.3]	-176.8	new	
+gear.wsr_mussel_line_5_5	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_low	300.67	-180.47	tide	water	6	[9.7,3.7,0.3]	-180.47	new	
+gear.wsr_mussel_line_5_6	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs mussel_line_low	310.33	-184.13	tide	water	6	[9.7,3.7,0.3]	-184.13	new	
+gear.wsr_lease_buoy_a	keyscene.wsr_leases	gear	ref	exists	pot-float-kit/potFloatRig.js (lease_spar)	262	-146	tide	water	4	[0.21,0.21,1.6]	-146	reuse	
+gear.wsr_lease_buoy_b	keyscene.wsr_leases	gear	ref	exists	pot-float-kit/potFloatRig.js (lease_spar)	320	-168	tide	water	4	[0.21,0.21,1.6]	-168	reuse	
+lamp.wsr_lease_sw	keyscene.wsr_leases	lamp	W	drawn here, unplaced	west-river-1/pieces.cjs lease_light	262	-168	tide	water	4	[0.97,null,2.45]	-168	new	
+lamp.wsr_lease_se	keyscene.wsr_leases	lamp	W	drawn here, unplaced	west-river-1/pieces.cjs lease_light	320	-190	tide	water	4	[0.97,null,2.45]	-190	new	
+gear.wsr_oyster_row_1_1	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	100	-108.2	tide	water	6	[8,0.8,0.3]	-108.2	new	
+gear.wsr_oyster_row_1_2	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	110	-110.1	tide	water	6	[8,0.8,0.3]	-110.1	new	
+gear.wsr_oyster_row_1_3	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	120	-112	tide	water	6	[8,0.8,0.3]	-112	new	
+gear.wsr_oyster_row_1_4	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	130	-113.9	tide	water	6	[8,0.8,0.3]	-113.9	new	
+gear.wsr_oyster_row_1_5	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	140	-115.8	tide	water	6	[8,0.8,0.3]	-115.8	new	
+gear.wsr_oyster_row_2_1	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	100.4	-111.8	tide	water	6	[8,0.8,0.3]	-111.8	new	
+gear.wsr_oyster_row_2_2	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	110.4	-113.7	tide	water	6	[8,0.8,0.3]	-113.7	new	
+gear.wsr_oyster_row_2_3	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	120.4	-115.6	tide	water	6	[8,0.8,0.3]	-115.6	new	
+gear.wsr_oyster_row_2_4	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	130.4	-117.5	tide	water	6	[8,0.8,0.3]	-117.5	new	
+gear.wsr_oyster_row_2_5	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	140.4	-119.4	tide	water	6	[8,0.8,0.3]	-119.4	new	
+gear.wsr_oyster_row_3_1	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	100.8	-115.4	tide	water	6	[8,0.8,0.3]	-115.4	new	
+gear.wsr_oyster_row_3_2	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	110.8	-117.3	tide	water	6	[8,0.8,0.3]	-117.3	new	
+gear.wsr_oyster_row_3_3	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	120.8	-119.2	tide	water	6	[8,0.8,0.3]	-119.2	new	
+gear.wsr_oyster_row_3_4	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	130.8	-121.1	tide	water	6	[8,0.8,0.3]	-121.1	new	
+gear.wsr_oyster_row_3_5	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	140.8	-123	tide	water	6	[8,0.8,0.3]	-123	new	
+gear.wsr_oyster_row_4_1	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	101.2	-119	tide	water	6	[8,0.8,0.3]	-119	new	
+gear.wsr_oyster_row_4_2	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	111.2	-120.9	tide	water	6	[8,0.8,0.3]	-120.9	new	
+gear.wsr_oyster_row_4_3	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	121.2	-122.8	tide	water	6	[8,0.8,0.3]	-122.8	new	
+gear.wsr_oyster_row_4_4	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	131.2	-124.7	tide	water	6	[8,0.8,0.3]	-124.7	new	
+gear.wsr_oyster_row_4_5	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs oyster_row	141.2	-126.6	tide	water	6	[8,0.8,0.3]	-126.6	new	
+gear.wsr_oyster_pole_a	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs lease_pole	95	-104	-1.04	ground	4	[0.41,null,10.08]	-104	new	
+gear.wsr_oyster_pole_b	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs lease_pole	150	-114	-1.49	ground	4	[0.41,null,10.08]	-114	new	
+gear.wsr_oyster_pole_c	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs lease_pole	150	-134	-0.9	ground	4	[0.41,null,10.08]	-134	new	
+gear.wsr_oyster_pole_d	keyscene.wsr_leases	gear	W	drawn here, unplaced	west-river-1/pieces.cjs lease_pole	95	-121	-0.93	ground	4	[0.41,null,10.08]	-121	new	
+boat.wsr_lease_scow	keyscene.wsr_leases	boat	ref	exists	leaseScowIsoRig.js (leasescow_e)	287	-181.6	tide	water	6	[8,3,2.3]	-181.6	reuse	at work on the outer line
+person.wsr_lease_hand_a	keyscene.wsr_leases	person	ref	exists	character/rig13 (q_rene_haul)	285.6	-181.9	tide	water	4	[0.6,0.4,1.96]	-182.4	reuse	
+person.wsr_lease_hand_b	keyscene.wsr_leases	person	ref	exists	character/rig13 (q_by_deckhand)	288.4	-181.6	tide	water	4	[0.6,0.4,1.75]	-182.5	reuse	
+boat.wsr_tong_skiff	keyscene.wsr_leases	boat	ref	exists	oysterSkiffIsoRig.js (oysterskiff_red_se)	156	-111	tide	water	5	[2,2,1.67]	-111	reuse	high water
+person.wsr_tonger	keyscene.wsr_leases	person	ref	exists	character/rig13 (q_paul_boathook)	156	-111.2	tide	water	4	[0.6,0.4,1.98]	-112	reuse	high water; one person with long tongs
+boat.wsr_tong_skiff_low	keyscene.wsr_leases	boat	ref	exists	oysterSkiffIsoRig.js (lean_oysterskiff_w)	157.4	-125	-1.46	ground	2	null	-125	reuse	low water
+person.wsr_picker_low	keyscene.wsr_leases	person	ref	exists	character/rig13 (q_gisele_look)	128	-119	-0.91	ground	4	[0.6,0.4,1.72]	-119	reuse	low water; walks the rows at low water
+structure.wsr_mill	keyscene.wsr_mill_brook	building	W	drawn here, unplaced	west-river-1/pieces.cjs mill	27	-36	3.35	ground	4	[9,7,8.2]	-36	new	the double door, 1.7 m, barred for now
+dam.wsr_mill	keyscene.wsr_mill_brook	structure	W	drawn here, unplaced	west-river-1/pieces.cjs mill_dam	44	-38	3.45	ground	4	[18,2.2,3.4]	-37	new	
+bridge.wsr_covered_deck	keyscene.wsr_mill_brook	structure	W	drawn here, unplaced	west-river-1/pieces.cjs covered_bridge_deck	40	-62	0.1	ground	4	[11.2,4.4,4.7]	-59.7	new	
+bridge.wsr_covered_top	keyscene.wsr_mill_brook	structure	W	drawn here, unplaced	west-river-1/pieces.cjs covered_bridge_top	40	-62	0.1	ground	4	[11.2,4.4,4.7]	-64.4	new	lifts away when the player is inside
+person.wsr_smelter_a	keyscene.wsr_mill_brook	person	ref	exists	character/rig13 (q_by_peacoat)	45.6	-54	1.76	ground	4	[0.6,0.4,1.77]	-54	reuse	Early Spring; Early Spring nights only: a lantern and a dip net at the smelt run
+person.wsr_smelter_b	keyscene.wsr_mill_brook	person	ref	exists	character/rig13 (q_bernadette_pail)	47.2	-55.4	2.82	ground	4	[0.6,0.4,1.57]	-55.4	reuse	Early Spring
+person.wsr_mill_walker	keyscene.wsr_mill_brook	person	ref	exists	character/rig13 (q_by_elder)	20	-50.6	3.35	ground	4	[0.6,0.4,1.61]	-50.6	reuse	
+vehicle.wsr_farm_truck	keyscene.wsr_mill_brook	vehicle	ref	exists	modern2500-kit/modern2500.rig.js (v_pickup_red_w)	58.6	-60	3.26	ground	2	[2.54,6.62,2.11]	-60	reuse	waits for the bridge to clear
+prop.wsr_mill_stone	keyscene.wsr_mill_brook	prop	ref	exists	coast-11/rocks11.js (r_slab_dry_a)	20.6	-44	3.35	ground	4	[1.5,0.76,0.18]	-44	reuse	
+prop.wsr_mill_sacks	keyscene.wsr_mill_brook	prop	ref	exists	iso-rig-pack/wharf-decor-iso/wharfDecorRig.js (c_barrels)	31	-42.2	3.35	ground	4	[1.26,0.76,0.86]	-42.2	reuse	
+prop.wsr_mill_bench	keyscene.wsr_mill_brook	prop	ref	exists	nmc-set-pieces-kit (s_bench)	22	-41.4	3.35	ground	4	[1.8,0.54,0.9]	-41.4	reuse	
+sign.wsr_mill_closed	keyscene.wsr_mill_brook	sign	W	drawn here, unplaced	west-river-1/pieces.cjs sign_closed	25.4	-41.8	3.35	ground	4	[2.22,null,1.71]	-41.8	new	
+plant.wsr_mill_alder_a	keyscene.wsr_mill_brook	plant	ref	exists	plants-land-6/landPlantRig6.js (l_alder_a)	35	-46	3.23	ground	4	[4.19,4.19,4.09]	-46	reuse	
+plant.wsr_mill_alder_b	keyscene.wsr_mill_brook	plant	ref	exists	plants-land-6/landPlantRig6.js (l_alder_b)	47.6	-49	2.37	ground	4	[5.47,5.47,3.85]	-49	reuse	
+plant.wsr_mill_rush	keyscene.wsr_mill_brook	plant	ref	exists	plants-shore-6/shorePlantRig6.js (w_rush_a)	47.4	-44.4	1.5	ground	4	[2.69,1.61,0.62]	-44.4	reuse	
+plant.wsr_mill_fern	keyscene.wsr_mill_brook	plant	ref	exists	plants-land-6/landPlantRig6.js (l_fern_a)	34.6	-52	2.72	ground	4	[2.56,2.56,0.95]	-52	reuse	
+tree.wsr_mill_maple	keyscene.wsr_mill_brook	plant	ref	exists	treeIsoRig6.js (t_maple_b)	16.4	-34	3.06	ground	4	[5.3,5.3,8.4]	-34	reuse	
+tree.wsr_mill_birch	keyscene.wsr_mill_brook	plant	ref	exists	treeIsoRig6.js (t_birch_a)	57	-44	3.35	ground	4	[4.7,4.7,7.1]	-44	reuse	
+rock.wsr_race_a	keyscene.wsr_mill_brook	rock	ref	exists	coast-11/rocks11.js (r_cobbles_dry_a)	38.4	-46	1.36	ground	4	[0.84,0.45,0.19]	-46	reuse	
+rock.wsr_race_b	keyscene.wsr_mill_brook	rock	ref	exists	coast-11/rocks11.js (r_erratic_dry_a)	45.6	-47.6	0.85	ground	4	[0.94,0.59,0.32]	-47.6	reuse	
+plant.wsr_pond_rush_a	keyscene.wsr_mill_brook	plant	ref	exists	plants-shore-6/shorePlantRig6.js (w_cattail_a)	35.4	-24	2.65	ground	4	[2.53,1.52,1.73]	-24	reuse	
+plant.wsr_pond_rush_b	keyscene.wsr_mill_brook	plant	ref	exists	plants-shore-6/shorePlantRig6.js (w_cattail_b)	63.6	-18	3.18	ground	4	[2.28,1.37,1.77]	-18	reuse	
+plant.wsr_pond_rush_c	keyscene.wsr_mill_brook	plant	ref	exists	plants-shore-6/shorePlantRig6.js (w_cattail_a)	65	4	2.96	ground	4	[2.53,1.52,1.73]	4	reuse	
+plant.wsr_pond_rush_d	keyscene.wsr_mill_brook	plant	ref	exists	plants-shore-6/shorePlantRig6.js (w_rush_b)	34	0	2.9	ground	4	[2.25,1.35,0.6]	0	reuse	
+pad.wsr_camp_1	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_tentPad_d4_610c15d6.png (camp_pad)	-62	-92	3.17	ground	4	null	-90	reuse	
+tent.wsr_camp_1	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_dome_d4_00ebd14c.png (camp_tent_blue)	-62	-91.8	3.17	ground	4	[2,2,1.1]	-91.8	reuse	
+fire.wsr_camp_1	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_fireRing_d0_a36bc7bf.png (camp_fire)	-57.6	-93	3.18	ground	4	null	-93	reuse	
+table.wsr_camp_1	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_picnicTable_d0_aca63d1a.png (camp_table)	-57.6	-89.8	3.14	ground	4	null	-89.8	reuse	
+pad.wsr_camp_2	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_tentPad_d4_610c15d6.png (camp_pad)	-38.5	-92.6	3.12	ground	4	null	-90.6	reuse	
+tent.wsr_camp_2	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_ridgeTent_d4_9da0f024.png (camp_tent_ridge)	-38.5	-92.4	3.12	ground	4	[3,4,1.6]	-92.4	reuse	
+fire.wsr_camp_2	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_fireRing_d0_a36bc7bf.png (camp_fire)	-42.9	-93.6	3.17	ground	4	null	-93.6	reuse	
+table.wsr_camp_2	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_picnicTable_d0_aca63d1a.png (camp_table)	-42.9	-90.4	3.14	ground	4	null	-90.4	reuse	
+pad.wsr_camp_3	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_tentPad_d4_610c15d6.png (camp_pad)	-64	-103	3.33	ground	4	null	-101	reuse	
+tent.wsr_camp_3	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_dome_d4_c6e84215.png (camp_tent_orange)	-64	-102.8	3.33	ground	4	[2.6,2.6,1.4]	-102.8	reuse	
+fire.wsr_camp_3	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_fireRing_d0_a36bc7bf.png (camp_fire)	-59.6	-104	3.28	ground	4	null	-104	reuse	
+table.wsr_camp_3	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_picnicTable_d0_aca63d1a.png (camp_table)	-59.6	-100.8	3.26	ground	4	null	-100.8	reuse	
+pad.wsr_camp_4	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_tentPad_d4_610c15d6.png (camp_pad)	-37	-104	3.23	ground	4	null	-102	reuse	
+tent.wsr_camp_4	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_cabinTent_d4_272247a2.png (camp_tent_cabin)	-37	-103.8	3.22	ground	4	[3.6,3,2]	-103.8	reuse	
+fire.wsr_camp_4	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_fireRing_d0_a36bc7bf.png (camp_fire)	-41.4	-105	3.22	ground	4	null	-105	reuse	
+table.wsr_camp_4	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_picnicTable_d0_aca63d1a.png (camp_table)	-41.4	-101.8	3.2	ground	4	null	-101.8	reuse	
+fire.wsr_camp_common	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_fireRing_d0_a36bc7bf.png (camp_fire)	-50	-100.4	3.19	ground	4	null	-100.4	reuse	
+chairs.wsr_camp_a	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_campChairs_d4_54d4e9f3.png (camp_chairs_a)	-52.6	-99.6	3.2	ground	4	null	-99.6	reuse	
+chairs.wsr_camp_b	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_campChairs_d4_55644fde.png (camp_chairs_b)	-47.2	-99.8	3.18	ground	4	null	-99.8	reuse	
+person.wsr_camp_family_a	keyscene.wsr_point	person	ref	exists	character/rig13 (q_by_pair_b)	-48.6	-112	3.11	ground	4	[0.6,0.4,1.8]	-112	reuse	
+person.wsr_camp_family_b	keyscene.wsr_point	person	ref	exists	character/rig13 (q_by_girl)	-45	-136	3.15	ground	4	[0.6,0.4,1.32]	-136	reuse	
+person.wsr_camp_family_c	keyscene.wsr_point	person	ref	exists	character/rig13 (q_by_boy)	-43.4	-136.6	3.02	ground	4	[0.6,0.4,1.31]	-136.6	reuse	
+person.wsr_camp_family_d	keyscene.wsr_point	person	ref	exists	character/rig13 (q_by_sundress)	-55.4	-134.6	3.2	ground	4	[0.6,0.4,1.72]	-134.6	reuse	
+structure.wsr_camp_privy	keyscene.wsr_point	building	W	drawn here, unplaced	west-river-1/pieces.cjs privy	-68	-86	3.07	ground	4	[1.6,1.6,2.8]	-86	new	
+prop.wsr_canoe_rack	keyscene.wsr_point	prop	W	drawn here, unplaced	west-river-1/pieces.cjs canoe_rack	-60	-127	3.19	ground	4	[4.91,null,3.71]	-127	new	
+boat.wsr_camp_canoe	keyscene.wsr_point	boat	ref	exists	paddleCraftIsoRig.js (canoe_e)	-34	-147	tide	water	6	[0.9,0.9,0.48]	-147	reuse	high water
+sign.wsr_camping	keyscene.wsr_point	sign	W	drawn here, unplaced	west-river-1/pieces.cjs sign_camping	-45.6	-79	3.04	ground	4	[2.53,null,1.71]	-79	new	
+sign.wsr_picnic	keyscene.wsr_point	sign	W	drawn here, unplaced	west-river-1/pieces.cjs sign_picnic	-44.4	-118	3.12	ground	4	[2.22,null,1.71]	-118	new	
+prop.wsr_picnic_a	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_picnicTable_d0_aca63d1a.png (camp_table)	-42.4	-121	3.15	ground	4	null	-121	reuse	
+prop.wsr_picnic_b	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_picnicTable_d0_aca63d1a.png (camp_table)	-58	-119.6	3.16	ground	4	null	-119.6	reuse	
+prop.wsr_cooler	keyscene.wsr_point	prop	ref	exists	Assets/_Project/Art/Sprites/NineMileCreek/Campground/NmcCamp_cooler_d4_6bd194f0.png (camp_cooler)	-40.4	-121.6	3.16	ground	4	null	-121.6	reuse	
+prop.wsr_swim_line	keyscene.wsr_point	prop	W	drawn here, unplaced	west-river-1/pieces.cjs swim_line	-46	-151	tide	water	4	[10.16,null,0.61]	-151	new	
+prop.wsr_swim_line_b	keyscene.wsr_point	prop	W	drawn here, unplaced	west-river-1/pieces.cjs swim_line	-56.6	-151.4	tide	water	4	[10.16,null,0.61]	-151.4	new	
+vehicle.wsr_camp_wagon	keyscene.wsr_point	vehicle	ref	exists	Assets/_Project/Art/Sprites/Cumberland/Houses/CmbHouses_Car_Wagon_Blue_d2.png (pic_wagon_blue)	-56	-85.4	3.14	ground	4	[4.6,1.8,1.4]	-85.4	reuse	
+dam.wsr_beaver	keyscene.wsr_beaver_pond	structure	W	drawn here, unplaced	west-river-1/pieces.cjs beaver_dam	-171	184	4.35	ground	4	[6,12,0.8]	184	new	
+spot.wsr_beaver_lodge	keyscene.wsr_beaver_pond	stand-in	W	drawn here, unplaced	west-river-1/pieces.cjs lodge_stand_in	-158	194.6	4.02	deck	4	[4,4,1.25]	194.6	new	a stand-in: the lodge and the gnawed stumps belong to the land animals
+structure.wsr_plank_hide	keyscene.wsr_beaver_pond	building	W	drawn here, unplaced	west-river-1/pieces.cjs plank_hide	-134	174	4.45	ground	0	[3.2,2.2,2.3]	174	new	
+tree.wsr_drowned_1	keyscene.wsr_beaver_pond	plant	ref	exists	treeIsoRig7.js (dead_spruce_0)	-162	190	4	deck	4	null	190	reuse	drowned, from the dead wood in treeIsoRig7
+tree.wsr_drowned_2	keyscene.wsr_beaver_pond	plant	ref	exists	treeIsoRig7.js (dead_spruce_1)	-156	183	4	deck	4	null	183	reuse	drowned, from the dead wood in treeIsoRig7
+tree.wsr_drowned_3	keyscene.wsr_beaver_pond	plant	ref	exists	treeIsoRig7.js (dead_spruce_2)	-147	198	4	deck	4	null	198	reuse	drowned, from the dead wood in treeIsoRig7
+tree.wsr_drowned_4	keyscene.wsr_beaver_pond	plant	ref	exists	treeIsoRig7.js (dead_spruce_0)	-141	186	4	deck	4	null	186	reuse	drowned, from the dead wood in treeIsoRig7
+tree.wsr_drowned_5	keyscene.wsr_beaver_pond	plant	ref	exists	treeIsoRig7.js (dead_spruce_1)	-133	194	4	deck	4	null	194	reuse	drowned, from the dead wood in treeIsoRig7
+tree.wsr_drowned_6	keyscene.wsr_beaver_pond	plant	ref	exists	treeIsoRig7.js (broken_trunk_1)	-151	191.6	4	deck	4	null	191.6	reuse	drowned, from the dead wood in treeIsoRig7
+tree.wsr_beaver_fallen	keyscene.wsr_beaver_pond	plant	ref	exists	treeIsoRig7.js (fallen_trunk_0)	-176	172.6	4.28	ground	4	null	172.6	reuse	
+plant.wsr_pond_cattail_1	keyscene.wsr_beaver_pond	plant	ref	exists	plants-shore-6/shorePlantRig6.js (w_cattail_a)	-166	180	3.98	ground	4	[2.53,1.52,1.73]	180	reuse	
+plant.wsr_pond_cattail_2	keyscene.wsr_beaver_pond	plant	ref	exists	plants-shore-6/shorePlantRig6.js (w_cattail_b)	-150	178.4	4.03	ground	4	[2.28,1.37,1.77]	178.4	reuse	
+plant.wsr_pond_cattail_3	keyscene.wsr_beaver_pond	plant	ref	exists	plants-shore-6/shorePlantRig6.js (w_cattail_a)	-131	183	4.6	ground	4	[2.53,1.52,1.73]	183	reuse	
+plant.wsr_pond_cattail_4	keyscene.wsr_beaver_pond	plant	ref	exists	plants-shore-6/shorePlantRig6.js (w_cattail_b)	-138	202	4.62	ground	4	[2.28,1.37,1.77]	202	reuse	
+plant.wsr_pond_cattail_5	keyscene.wsr_beaver_pond	plant	ref	exists	plants-shore-6/shorePlantRig6.js (w_cattail_a)	-160	201.6	4.56	ground	4	[2.53,1.52,1.73]	201.6	reuse	
+structure.wsr_river_farmhouse	keyscene.wsr_river_farm	building	ref	exists	Assets/_Project/Art/Sprites/Cumberland/Village/CmbVillage_Farmhouse_North.png (pic_farmhouse_b)	248	108	4.15	ground	4	[8.4,9,9]	108	reuse	
+structure.wsr_river_barn	keyscene.wsr_river_farm	building	ref	exists	Assets/_Project/Art/Sprites/Cumberland/Village/CmbVillage_Barn_South.png (pic_barn_a)	288	128	4.32	ground	4	[25,10,9]	128	reuse	
+structure.wsr_stand	keyscene.wsr_river_farm	building	ref	exists	village-return/yard-landscaping-kit/yardIsoRig.js (farmStand)	248	43.6	3.25	ground	4	[3.2,2,2.4]	43.6	reuse	
+sign.wsr_eggs	keyscene.wsr_river_farm	sign	W	drawn here, unplaced	west-river-1/pieces.cjs sign_eggs	244.4	42.4	3.23	ground	4	[1.59,null,1.71]	42.4	new	
+vehicle.wsr_tractor	keyscene.wsr_river_farm	vehicle	ref	exists	tractor-kit/tractorIsoRig.js (tractor_w)	272	108	4.17	ground	2	[1.61,1.61,2.02]	108	reuse	
+vehicle.wsr_hay_wagon	keyscene.wsr_river_farm	vehicle	ref	exists	cmb-yard-kit/cmbYardPieces.js (haywagon)	278.6	108	4.17	ground	4	[5.67,2,2.26]	108	reuse	
+structure.wsr_henhouse	keyscene.wsr_river_farm	building	ref	exists	island-yard-kit/islandYardPieces.js (henhouse)	238	98	3.89	ground	4	[1.78,1.8,1.46]	98	reuse	
+person.wsr_farmer	keyscene.wsr_river_farm	person	ref	exists	character/rig13 (q_by_coveralls)	266.6	105	4.17	ground	4	[0.6,0.4,1.96]	105	reuse	
+person.wsr_stand_keeper	keyscene.wsr_river_farm	person	ref	exists	character/rig13 (q_marguerite_basket)	250.6	42	3.25	ground	4	[0.6,0.4,1.72]	42	reuse	
+prop.wsr_farm_bales	keyscene.wsr_river_farm	prop	ref	exists	cmb-yard-kit/cmbYardPieces.js (hayBales)	281	118	4.25	ground	4	[2.16,0.84,0.86]	118	reuse	
+prop.wsr_farm_mailbox	keyscene.wsr_river_farm	prop	ref	exists	nmc-shore-kit/nmcShorePieces.js (farmMailbox)	258.4	35.6	3.2	ground	4	[0.24,0.5,1.38]	35.6	reuse	
+prop.wsr_stand_bins	keyscene.wsr_river_farm	prop	ref	exists	plaza-stores/nmcStores.js (m_produce_bins)	252.4	43.4	3.19	ground	4	[1.82,0.84,0.95]	43.4	reuse	
+prop.wsr_stand_crates	keyscene.wsr_river_farm	prop	ref	exists	fleet-cargo-kit/fleetCargoIsoRig.js (c_crates_few)	245.6	44.4	3.24	ground	4	[1.85,0.65,0.7]	44.4	reuse	
+prop.wsr_farm_line	keyscene.wsr_river_farm	prop	ref	exists	iso-rig-pack/wharf-decor-iso/wharfDecorRig.js (s_oilskin_line)	256	116	4.17	ground	4	[2.56,0.47,1.86]	116	reuse	
+vehicle.wsr_stand_car	keyscene.wsr_river_farm	vehicle	ref	exists	sedan-kit/sedanIsoRig.js (v_sedan_cream_w)	242.6	38	3.25	ground	2	[1.96,4.56,1.4]	38	reuse	
+tree.wsr_farm_maple	keyscene.wsr_river_farm	plant	ref	exists	treeIsoRig7.js (y_sugarmaple_a)	238.6	112	4.12	ground	4	[8.9,8.9,12.6]	112	reuse	
+gate.wsr_farm_gate	keyscene.wsr_river_farm	prop	ref	exists	cmb-houses-kit/cmbHousesPieces.js (farmGate_open)	268	122	4.15	ground	4	[6.25,2.22,1.5]	122	reuse	

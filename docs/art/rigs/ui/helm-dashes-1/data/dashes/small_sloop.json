@@ -1,0 +1,288 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.small_sloop",
+ "no": 31,
+ "name": "Small sloop",
+ "kind": "card",
+ "hulls": [
+  "boat.sloop_30"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": 0,
+  "spokes": 8,
+  "lever": "none"
+ },
+ "tells": "a white pedestal with the compass in its head and the rim of a thin wheel in front",
+ "trim": {
+  "default": "gelcoat-white",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "gelcoat-white": {
+    "day": [
+     "#5c0918",
+     "#6c1e1d",
+     "#7a2f22",
+     "#bc7564"
+    ],
+    "night": [
+     "#1d0812",
+     "#210e13",
+     "#251315",
+     "#37282d"
+    ],
+    "lamp1": [
+     "#60100b",
+     "#6c1d0d",
+     "#78270f",
+     "#ac5328"
+    ],
+    "lamp2": [
+     "#3f0a0d",
+     "#47140f",
+     "#4f1c11",
+     "#733d2a"
+    ]
+   },
+   "atlantic-navy": {
+    "day": [
+     "#5c0918",
+     "#6c1e1d",
+     "#7a2f22",
+     "#bc7564"
+    ],
+    "night": [
+     "#1d0812",
+     "#210e13",
+     "#251315",
+     "#37282d"
+    ],
+    "lamp1": [
+     "#60100b",
+     "#6c1d0d",
+     "#78270f",
+     "#ac5328"
+    ],
+    "lamp2": [
+     "#3f0a0d",
+     "#47140f",
+     "#4f1c11",
+     "#733d2a"
+    ]
+   },
+   "oyster-bone": {
+    "day": [
+     "#5c0918",
+     "#6c1e1d",
+     "#7a2f22",
+     "#bc7564"
+    ],
+    "night": [
+     "#1d0812",
+     "#210e13",
+     "#251315",
+     "#37282d"
+    ],
+    "lamp1": [
+     "#60100b",
+     "#6c1d0d",
+     "#78270f",
+     "#ac5328"
+    ],
+    "lamp2": [
+     "#3f0a0d",
+     "#47140f",
+     "#4f1c11",
+     "#733d2a"
+    ]
+   },
+   "squall-grey": {
+    "day": [
+     "#5c0918",
+     "#6c1e1d",
+     "#7a2f22",
+     "#bc7564"
+    ],
+    "night": [
+     "#1d0812",
+     "#210e13",
+     "#251315",
+     "#37282d"
+    ],
+    "lamp1": [
+     "#60100b",
+     "#6c1d0d",
+     "#78270f",
+     "#ac5328"
+    ],
+    "lamp2": [
+     "#3f0a0d",
+     "#47140f",
+     "#4f1c11",
+     "#733d2a"
+    ]
+   },
+   "bottle-green": {
+    "day": [
+     "#5c0918",
+     "#6c1e1d",
+     "#7a2f22",
+     "#bc7564"
+    ],
+    "night": [
+     "#1d0812",
+     "#210e13",
+     "#251315",
+     "#37282d"
+    ],
+    "lamp1": [
+     "#60100b",
+     "#6c1d0d",
+     "#78270f",
+     "#ac5328"
+    ],
+    "lamp2": [
+     "#3f0a0d",
+     "#47140f",
+     "#4f1c11",
+     "#733d2a"
+    ]
+   },
+   "graphite": {
+    "day": [
+     "#5c0918",
+     "#6c1e1d",
+     "#7a2f22",
+     "#bc7564"
+    ],
+    "night": [
+     "#1d0812",
+     "#210e13",
+     "#251315",
+     "#37282d"
+    ],
+    "lamp1": [
+     "#60100b",
+     "#6c1d0d",
+     "#78270f",
+     "#ac5328"
+    ],
+    "lamp2": [
+     "#3f0a0d",
+     "#47140f",
+     "#4f1c11",
+     "#733d2a"
+    ]
+   },
+   "cranberry": {
+    "day": [
+     "#5c0918",
+     "#6c1e1d",
+     "#7a2f22",
+     "#bc7564"
+    ],
+    "night": [
+     "#1d0812",
+     "#210e13",
+     "#251315",
+     "#37282d"
+    ],
+    "lamp1": [
+     "#60100b",
+     "#6c1d0d",
+     "#78270f",
+     "#ac5328"
+    ],
+    "lamp2": [
+     "#3f0a0d",
+     "#47140f",
+     "#4f1c11",
+     "#733d2a"
+    ]
+   },
+   "seafoam": {
+    "day": [
+     "#5c0918",
+     "#6c1e1d",
+     "#7a2f22",
+     "#bc7564"
+    ],
+    "night": [
+     "#1d0812",
+     "#210e13",
+     "#251315",
+     "#37282d"
+    ],
+    "lamp1": [
+     "#60100b",
+     "#6c1d0d",
+     "#78270f",
+     "#ac5328"
+    ],
+    "lamp2": [
+     "#3f0a0d",
+     "#47140f",
+     "#4f1c11",
+     "#733d2a"
+    ]
+   }
+  }
+ },
+ "card": {
+  "sheet": "sheets/dashes/31_small_sloop_card.png",
+  "cell": [384, 208],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/31_small_sloop_trim.png",
+   "cell": [50, 5],
+   "at": [166, 134],
+   "states": [
+    "day",
+    "night"
+   ]
+  },
+  "front": "sheets/dashes/31_small_sloop_front.png"
+ },
+ "proposal": true,
+ "lists": {
+  "now": {
+   "pieces": [
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "at": [136, 5]
+    }
+   ]
+  },
+  "full": {
+   "pieces": [
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "at": [136, 5]
+    }
+   ]
+  },
+  "phone": {
+   "pieces": [
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "at": [136, 5]
+    }
+   ]
+  }
+ },
+ "phone_drops": [],
+ "damage": "the pedestal cracked, the guard bent",
+ "note": "a card, not a strip. Her wheel is drawn standing still",
+ "memory_mb": 3.7
+}

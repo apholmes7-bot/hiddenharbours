@@ -101,7 +101,6 @@ namespace HiddenHarbours.Tests.RigBaking
         /// </summary>
         static readonly string[] AwaitingFirstBake =
         {
-            "docs/art/rigs/musselBoatIsoRig.js",
             "docs/art/rigs/dinghyIsoRig.js",
             "docs/art/rigs/bankSchoonerIsoRig.js",
             "docs/art/rigs/landingCraftIsoRig.js",

@@ -63,18 +63,25 @@
         tn[i] = q.thin ? 1 : 0;
       }
     }
-    const col = new Array(W * H).fill(null), dep = new Float32Array(W * H), zz = new Float32Array(W * H), keep = new Uint8Array(W * H);
+    const col = new Array(W * H).fill(null), dep = new Float32Array(W * H), zz = new Float32Array(W * H), keep = new Uint8Array(W * H), eyeAt = [];
     for (let i = 0; i < W * H; i++) {
       const c = {}; let n = 0; for (let k = 0; k < nS; k++) { const m = who[i * nS + k]; if (m) { n++; (c[m] || (c[m] = [0, 0, 0, 0, 0])); const e = c[m]; e[0]++; e[1] += sh[i * nS + k]; e[2] += zb[i * nS + k]; e[3] += hz[i * nS + k]; e[4] += tn[i * nS + k]; } }
       if (!n) continue; let best = null; for (const m of Object.keys(c)) if (!best || c[m][0] > c[best][0]) best = m;
       if (n / nS < (c[best][4] * 2 > c[best][0] ? T.coverThin : T.cover)) continue;
       const e = c[best]; col[i] = [best, Math.max(0, Math.min(4, Math.round(e[1] / e[0])))]; dep[i] = e[2] / e[0]; zz[i] = e[3] / e[0];
     }
+    // heads drawn by hand, pixel by pixel, for the way they face the camera; each stands at the depth of its head
+    for (const g of (o.stamps || [])) { const v = toView(g.p, B), X = Math.floor(cx + v[0] * S), Y = Math.floor(cy - v[1] * S); for (const [dx, dy, m, st, dz] of g.px) { const x = X + dx, y = Y + dy, i = y * W + x; if (x < 0 || y < 0 || x >= W || y >= H || (col[i] && dep[i] < v[2] - g.r - 0.10 + dz)) continue; col[i] = [m, st]; dep[i] = v[2] - g.r * 0.5 + dz; zz[i] = g.p[2]; if (m === 'eye') { keep[i] = 1; eyeAt.push([x, y]); } else keep[i] = 0; } }
     // a part that stands behind another goes one step down where they meet: form, not an outline
     const cut = []; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (!col[i]) continue; for (const [dx, dy] of [[1, 0], [0, 1]]) { if (x + dx >= W || y + dy >= H) continue; const j = i + dy * W + dx; if (col[j] && Math.abs(dep[i] - dep[j]) > T.edge) cut.push(dep[i] > dep[j] ? i : j); } }
     for (const i of new Set(cut)) col[i][1] = Math.max(0, col[i][1] - 1);
+    /* M.edge: found in the grass.  The upper edge of the shape, where the sky falls on it, goes one step up (a ramp may keep a sixth tone for
+       that alone); the lowest part near the ground goes down.  Both stay inside the shape and both are single flat steps, so it is no outline. */
+    if (M.edge) { const E = M.edge, up = [], dn = [], at = (x, y) => x >= 0 && y >= 0 && x < W && y < H && col[y * W + x], skip = new Set(E.skip || []); let low = -1; for (let i = 0; i < W * H; i++) if (col[i]) low = Math.max(low, i / W | 0);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, c = col[i]; if (!c || skip.has(c[0])) continue; if (!at(x, y - 1) && zz[i] > E.foot) up.push(i); else if (E.second && !at(x, y - 2) && zz[i] > E.foot) c[1] = Math.max(c[1], E.second); else if (o.waterZ == null && y > low - E.rows && zz[i] < E.foot && c[1] <= 4) dn.push(i); }
+      for (const i of up) { const c = col[i]; c[1] = Math.min(M.mats[c[0]].length - 1, Math.max(E.least, c[1] + 1)); } for (const i of dn) col[i][1] = Math.max(0, col[i][1] - 1); }
     const ramp = new Map(); for (const m of Object.keys(M.mats)) for (const c of M.mats[m]) if (!ramp.has(c)) ramp.set(c, m);
-    const out = col.map(c => c ? M.mats[c[0]][c[1]] : null), eyeAt = [];
+    const out = col.map(c => c ? M.mats[c[0]][c[1]] : null);
     for (const e of eyes || []) { const v = toView(e.p, B), n = toView(e.n, B); if (n[2] > 0.12) continue; const x = Math.floor(cx + v[0] * S), y = Math.floor(cy - v[1] * S), i = y * W + x; if (x < 0 || y < 0 || x >= W || y >= H || !out[i] || v[2] - 0.035 > dep[i] || eyeAt.some(q => Math.abs(q[0] - x) < 2 && Math.abs(q[1] - y) < 2)) continue; out[i] = e.c; keep[i] = 1; eyeAt.push([x, y]); }
     clean(out, keep, W, H, (c) => ramp.get(c));
     const px = new Uint8ClampedArray(W * H * 4);

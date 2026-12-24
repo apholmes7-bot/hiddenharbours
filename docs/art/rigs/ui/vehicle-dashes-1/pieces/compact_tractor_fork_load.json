@@ -1,0 +1,92 @@
+{
+ "schema": "hh.dash-piece/1",
+ "id": "dash_piece.compact_tractor_fork_load",
+ "dash": "vehicle_dash.compact_tractor",
+ "kind": "instrument",
+ "size": [40, 40],
+ "scale": "drawn at 1 art pixel; shown at a whole-number scale, never resampled, never rotated",
+ "stack": "body, then each part in the order listed",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/compact_tractor_fork_load_body.png",
+  "cell": [40, 40],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "needle",
+   "at": [9, 9],
+   "frames": 41,
+   "columns": 41,
+   "lines_per_state": 1,
+   "rows": [
+    "day",
+    "night"
+   ],
+   "cell": [23, 17],
+   "drive": "frame = round(value01 * (frames - 1)); in broken draw no needle, it is in the body",
+   "value": {
+    "value": "fork.load",
+    "source": "ForkCarrier.Load, its weight against ForkImplementDef.RatedKg",
+    "status": "live"
+   },
+   "off_frame": 0,
+   "tips": [
+    [11, 23],
+    [10, 23],
+    [10, 22],
+    [10, 21],
+    [10, 20],
+    [10, 19],
+    [10, 18],
+    [11, 17],
+    [11, 16],
+    [11, 15],
+    [12, 14],
+    [12, 14],
+    [13, 13],
+    [14, 12],
+    [15, 12],
+    [15, 11],
+    [16, 11],
+    [17, 10],
+    [18, 10],
+    [19, 10],
+    [20, 10],
+    [21, 10],
+    [22, 10],
+    [23, 10],
+    [24, 11],
+    [25, 11],
+    [25, 12],
+    [26, 12],
+    [27, 13],
+    [28, 14],
+    [28, 14],
+    [29, 15],
+    [29, 16],
+    [29, 17],
+    [30, 18],
+    [30, 19],
+    [30, 20],
+    [30, 21],
+    [30, 22],
+    [30, 23],
+    [29, 23]
+   ],
+   "sweep_deg": [-110, 110],
+   "sheet": "sheets/compact_tractor_fork_load_needle.png"
+  }
+ ],
+ "speed_scale": {
+  "zero": 0,
+  "full": "her rating at this height",
+  "unit": "share"
+ },
+ "bytes": 153848
+}

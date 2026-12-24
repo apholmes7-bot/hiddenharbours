@@ -548,6 +548,13 @@ namespace HiddenHarbours.Player
             // targets are solved from where he is GOING, so his hand lands on the grip exactly).
             bool seatedNow = !string.IsNullOrEmpty(seatedKey) || atOars;
             StepHelmMove(config, seatedNow, ref life);
+            // Place resets the transform each frame. Apply the cutaway's depth only
+            // after the move so neither the blend nor the next pose inherits it.
+            if (_rider != null && hull.CutawayShown.Opens)
+            {
+                float depth = _rider.HelmRoomDepth;
+                if (depth > 0f) _figureRoot.position -= Vector3.forward * depth;
+            }
             if (!_figure.SetPose(stateKey, frame, life)) { Stop($"could not pose '{stateKey}' frame {frame}"); return; }
             // His footfalls on deck, on the frames this figure plants a foot (his sheet is hidden meanwhile).
             _feet.Step(stateKey, frame, clip.FrameCount, character.transform.position, FootfallSource.Player,

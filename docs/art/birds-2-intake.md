@@ -91,7 +91,7 @@ Only the gull has a voice. States that want one: gull `call`; tern `call` and `h
 
 The game may have one small summer bait fish, so that tern, heron and cormorant have something to catch at St Peters. The game side makes it; the art here needs no change.
 
-- **Size 8 to 12 cm.** The fish drawn in the bill is 7.5 cm (tern), 12 cm (cormorant) and 13 cm (heron), plain silver.
+- **Size 8 to 12 cm.** The fish drawn in the bill is 7.5 cm (tern), 12 cm (cormorant) and about 19 cm (heron, so that its tail can be seen: the size of a smelt, larger than this bait fish), plain silver.
 - **Suggested kind:** Atlantic silverside, a small silver schooling fish of warm shallows. The name and the id are the game side's; none is written into the sidecars.
 - **It fills one gap only.** `fish.rainbow_smelt` is already at St Peters, small enough, in every season but High Summer: use it for heron and cormorant in Early Spring and The Turn, and for the first terns.
 - **Where and when:** High Summer, in the top half metre and the shallows, at the Lagoon Flats, the crossing flats, the north-east bar and off Reef Point.
@@ -105,6 +105,25 @@ The game may have one small summer bait fish, so that tern, heron and cormorant 
 - **The eagle sits in a white pine,** on a clear bough 5 to 7 m up (step 5). A dead standing tree may come later.
 - **The heron's careful distance on foot is 6.5 m** (the brief had 8), so that the whole bird is in view from every side in still air. The hasty distance stays 16 m.
 
-## 11. Still open
+## 11. The third pass: what changed for the game side
+
+Take the rigs, sidecars, sheets and contracts of the branch's head. Every rig and sidecar hash is new, because all share `birds/src/core.js`. The **pictures** of cormorant and guillemot are the same as before.
+
+| | |
+|---|---|
+| Frame counts changed | **none**, in any state of any bird |
+| Ids, states, cells, pivots, headings, frame times, `baked_z` | as before |
+| `behaviour/`, recorded answers | as before, byte for byte |
+| New optional fields | `hold_frames`, `hold_ms`, only in `dive` (both gulls) and `plunge` (tern) |
+
+**The dives.** Today a bird that is still falling when its dive clip ends keeps the last picture, for about two seconds from 6 m. Play the clip once, then show `hold_frames` in turn, `hold_ms` each, until it reaches the water: f2 and f3, 280 ms each for the gulls, 260 ms for the tern. `schedule()` goes on answering frame 3; choose the picture where the bird is drawn. A game that skips the two fields shows the old frozen picture and nothing breaks.
+
+More pictures would need room or new answers: the gulls' sheets are full (73 of 73 columns), and a longer `plunge` changes five rows of `behaviour/recorded/tern.json`.
+
+**The falling speed is still 2.5 m/s.** `review/dives.2x.gif` shows 2.5, 4 and 6 side by side for the director. If another is chosen, it is `vz` of the two dives and `plunge.sink` in `behaviour/data/tern.json`, and the tern has to be recorded again.
+
+## 12. Still open
+
+- The falling speed of the dives (step 11).
 
 - Whether the player can catch the bait fish.
