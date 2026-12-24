@@ -98,6 +98,7 @@ namespace HiddenHarbours.UI
         private bool _dragIsTiller;
 
         // The band (H2): painter + per-piece interaction.
+        private float _helmSeconds;                 // how long she has been steered: the drawn screens' own clock
         private readonly HelmBandController _bandCtl = new HelmBandController();
         private bool _bandShown;
 
@@ -369,7 +370,8 @@ namespace HiddenHarbours.UI
                 // The wind and the speed are read only for a band that carries a piece to show them.
                 if (_bandCtl.ReadsWind) glance = WithWind(in glance, seat);
                 if (_bandCtl.ReadsSpeed) glance = WithSpeed(in glance, in motion);
-                if (own) _bandCtl.ReadScreens(seat, in fit, heading, Time.time, in cfg);
+                _helmSeconds += Time.deltaTime;
+                if (own) _bandCtl.ReadScreens(seat, in fit, heading, _helmSeconds, in cfg);
                 _bandCtl.UpdateAndPaint(helm, in fit, heading, Time.deltaTime, in glance);
                 ApplyBand(sw, sh, own);
                 if (own) _ownStrip.Draw(_bandCtl, in fit, sw, sh, _bandCtl.NightShown);

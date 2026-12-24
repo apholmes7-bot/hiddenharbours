@@ -92,7 +92,10 @@ namespace HiddenHarbours.Tools.Editor
         }
 
         // The strips made into dashes; the other records wait for their boats' turn.
-        static readonly string[] Strips = { "mussel_boat", "cape", "lobster" };
+        static readonly string[] Strips = 
+        {
+            "mussel_boat", "cape", "lobster", "console_skiff", "sport_skiff", "sport_skiff_2", "inflatable",
+        };
 
         static bool Makes(JObject r, string file)
             => (string)r["kind"] == TillerCard || Strips.Contains(Path.GetFileNameWithoutExtension(file));

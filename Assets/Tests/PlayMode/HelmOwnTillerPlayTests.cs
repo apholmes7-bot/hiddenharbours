@@ -56,6 +56,7 @@ namespace HiddenHarbours.Tests.PlayMode
         [TearDown]
         public void TearDown()
         {
+            EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));   // the host may outlive a test: she is left
             GameServices.Reset();
             BoatUiWindows.Reset();
             foreach (GameObject go in _spawned) if (go != null) Object.Destroy(go);
@@ -186,7 +187,9 @@ namespace HiddenHarbours.Tests.PlayMode
         [UnityTest]
         public IEnumerator BackAtTheSameWheel_NoPictureIsReadAgain()
         {
+            HelmDashLibrary.Lend(Hull("ConsoleSkiff").Id, null);      // the shared strip: her own goes when she is left
             yield return Aboard("ConsoleSkiff");
+            Assert.IsNull(_host.OwnStrip.Strip, "premise: the shared strip");
             int reads = HelmPieceBlit.Reads, art = ArtPieces();
             Assert.Greater(HelmPieceBlit.Held, 0, "premise: her strip draws from the art");
 
@@ -212,9 +215,32 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator AStripWithOtherArt_LetsTheLastOnesPicturesGo()
+        public IEnumerator HerOwnStrip_IsLetGoAshore_AndDrawnWholeAgainAtHerWheel()
         {
             yield return Aboard("ConsoleSkiff");
+            Assert.IsNotNull(_host.OwnStrip.Strip, "premise: her own strip");
+            int held = HelmPieceBlit.Held, art = ArtPieces();
+            GameServices.Helm.SetPilotedHull(null);
+            GameServices.Helm.SetPlayersBoat(null);
+            EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));
+            Assert.IsNull(_host.OwnStrip.Strip, "ashore her strip is let go");
+            Assert.Less(HelmPieceBlit.Held, held, "and the copies of her pictures with it");
+            yield return null;
+            GameServices.Helm.SetPlayersBoat(_boat);
+            GameServices.Helm.SetPilotedHull(_boat);
+            yield return null;
+            yield return null;
+            Assert.IsNotNull(_host.OwnStrip.Strip, "back at her wheel her own strip is up");
+            Assert.AreEqual(art, ArtPieces(), "every piece is drawn from art again");
+            Assert.AreEqual(held, HelmPieceBlit.Held, "and no more is held than before");
+        }
+
+        [UnityTest]
+        public IEnumerator AStripWithOtherArt_LetsTheLastOnesPicturesGo()
+        {
+            HelmDashLibrary.Lend(Hull("ConsoleSkiff").Id, null);      // the shared strip waits; her own would go
+            yield return Aboard("ConsoleSkiff");
+            Assert.IsNull(_host.OwnStrip.Strip, "premise: the shared strip");
             int skiff = HelmPieceBlit.Held;
             GameServices.Helm.SetPlayersBoat(null);
             EventBus.Publish(new ControlModeChanged(ControlMode.OnFoot));

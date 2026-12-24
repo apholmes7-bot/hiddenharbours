@@ -675,7 +675,7 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
         /// <summary>
-        /// P11: every strip the game ships, one hull for each, under way at 1080p: nothing bought by day, then
+        /// P11: every hull that draws a strip of her own, under way at 1080p: nothing bought by day, then
         /// everything her helm can carry by day and by night.
         /// </summary>
         [UnityTest]
@@ -685,23 +685,24 @@ namespace HiddenHarbours.Tests.PlayMode
             GameServices.TidalTerrain = new ShoreTerrain();
             yield return Stage();
             yield return SetScreen(P1080);
-            foreach ((string file, string tag) in new[]
-                     {
-                         ("MusselBoat", "mussel"), ("CapeIslander", "cape"), ("LobsterBoat", "lobster"),
-                         ("LobsterInshoreOpenFundy", "inshore_fundy"), ("LobsterInshoreHardtopNorthumberland", "inshore_northumberland"),
-                         ("LobsterStandardOpenNewfoundland", "standard_newfoundland"), ("LobsterOffshoreHardtopFundy", "offshore_fundy"),
-                         ("ConsoleSkiff", "console"), ("SportSkiff", "sport"), ("SportSkiffTwin", "sport_twin"),
-                         ("SportSkiffMk2", "sport_mk2"), ("ZodiacHurricane", "hurricane"), ("ZodiacFrc", "frc"),
-                     })
+            int shot = 0;
+            foreach (string path in Directory.GetFiles(BoatsFolder, "*.asset").OrderBy(f => f, System.StringComparer.Ordinal))
             {
-                BoatHullDef hull = LoadHull(file);
+                string tag = Path.GetFileNameWithoutExtension(path);
+                if (path.EndsWith("Helm.asset") || !File.ReadAllText(path).Contains("  Helm: {fileID: 11400000")) continue;
+                BoatHullDef hull = LoadHull(tag);
                 if (HelmDashLibrary.NameFor(hull.Id) == null) continue;    // not loaded here: the helm loads and frees it
+                shot++;
                 yield return Board(hull);
                 Steam(40f, 3f);
                 _relay.DragDrive(0.6f);
                 _relay.EndDrag();
                 yield return Settle(SettleSeconds);
                 Assert.IsNotNull(_host.OwnStrip.Strip, tag + ": her own strip is drawn");
+                for (int i = 0; i < _host.BandController.PieceCount; i++)
+                    Assert.IsTrue(_host.BandController.ArtShown(i) || _host.BandController.Piece(i).Kind == HelmBandPieceKind.Cap
+                                  || (_host.BandController.Piece(i).Kind == HelmBandPieceKind.Drive && _host.BandController.LeverShown != null),
+                                  $"{tag}: {_host.BandController.Piece(i).Kind} is drawn from art after the last boat's was let go");
                 yield return Shoot("P11", tag + "_bare_day", BandRect(), tag + ": nothing bought, by day");
                 foreach (string id in FullKit(hull)) InstrumentLocker.Add(_save.Current, hull.Id, id);
                 yield return Settle(SettleSeconds);
@@ -714,6 +715,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 _relay.DragDrive(0f);
                 _relay.EndDrag();
             }
+            Assert.AreEqual(27, shot, "the hulls with a strip of their own");
         }
 
         /// <summary>A strip dash from one record's sheets, read off the art folder: nothing is imported.</summary>

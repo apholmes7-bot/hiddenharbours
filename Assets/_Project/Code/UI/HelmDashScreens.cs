@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using HiddenHarbours.Core;
 using UnityEngine;
 
@@ -192,7 +192,7 @@ namespace HiddenHarbours.UI
             }
             if (_row < 0) return;
             if (!ReferenceEquals(terrain, _drawnTerrain)) { _row = -1; return; }      // she crossed into other waters
-            Rect survey = GameServices.CurrentRegionBounds;
+            Rect survey = ChartplotterOverlayHost.Instance != null ? ChartplotterOverlayHost.Instance.Survey : default;
             for (int budget = Mathf.Max(samples, _w); budget >= _w && _row < _h; budget -= _w, _row++)
                 for (int x = 0; x < _w; x++)
                 {
@@ -236,7 +236,8 @@ namespace HiddenHarbours.UI
         private void ReadMarks()
         {
             int hash = Hash();
-            NavLocker.WaypointsIn(GameServices.Save?.Current, GameServices.CurrentRegionId, _waypoints);
+            string region = ChartplotterOverlayHost.Instance != null ? ChartplotterOverlayHost.Instance.RegionId : null;
+            NavLocker.WaypointsIn(GameServices.Save?.Current, region, _waypoints);
             _marks.Clear();
             for (int i = 0; i < _waypoints.Count; i++)
             {

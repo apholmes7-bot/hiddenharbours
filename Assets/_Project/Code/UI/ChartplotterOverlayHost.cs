@@ -168,6 +168,13 @@ namespace HiddenHarbours.UI
         /// column without synthesising a mouse.</summary>
         public int SelectedWaypoint => _selWpt;
 
+        /// <summary>The waters a fitted plotter charts, and how far their survey runs: read here once a frame,
+        /// for this card and for the small chart on a boat's own strip.</summary>
+        public string RegionId { get; private set; }
+
+        /// <inheritdoc cref="RegionId"/>
+        public Rect Survey { get; private set; }
+
         /// <summary>The rail's selected tool. Exposed for tests.</summary>
         public NavChartTool Tool => _tool;
 
@@ -276,6 +283,8 @@ namespace HiddenHarbours.UI
                 return;
             }
             Showing = true;
+            RegionId = GameServices.CurrentRegionId;
+            Survey = GameServices.CurrentRegionBounds;
 
             // Unraised, the housing in the band is the whole presentation, and the face is always the
             // console's (class remarks): no bake, no nav read, no raster.
@@ -290,7 +299,7 @@ namespace HiddenHarbours.UI
 
             ChartplotterSettings cfg = GameServices.Chartplotter;
             SaveData save = GameServices.Save?.Current;
-            string regionId = GameServices.CurrentRegionId;
+            string regionId = RegionId;
             ChartplotterPrefs prefs = Prefs(save, instruments.HullId, in cfg);
 
             // ONE backlight rule, the standing one (#421): a lit panel lights what is mounted in it, and
@@ -299,7 +308,7 @@ namespace HiddenHarbours.UI
 
             // The survey. A pure function of (region rect × palette × terrain), so this is four
             // comparisons on a steady frame and a bake only when the region or the lights change.
-            if (_chart.EnsureBaked(GameServices.CurrentRegionBounds, night, GameServices.TidalTerrain))
+            if (_chart.EnsureBaked(Survey, night, GameServices.TidalTerrain))
                 BaseBakeCount++;
 
             bool max = _maxFace;

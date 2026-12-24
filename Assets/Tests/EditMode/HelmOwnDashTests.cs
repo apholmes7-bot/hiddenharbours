@@ -4,6 +4,7 @@ using System.Linq;
 using HiddenHarbours.App;
 using HiddenHarbours.Boats;
 using HiddenHarbours.Core;
+using HiddenHarbours.Economy;
 using HiddenHarbours.UI;
 using NUnit.Framework;
 using UnityEditor;
@@ -17,7 +18,7 @@ namespace HiddenHarbours.Tests.EditMode
     public class HelmOwnDashTests
     {
         /// <summary>How many hulls in the game draw a strip of their own.</summary>
-        public const int OwnStrips = 21;
+        public const int OwnStrips = 27;
 
         private static readonly string[] Everything =
         {
@@ -126,7 +127,6 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void EveryOwnStrip_KeepsItsLimits_AndNamesWhatItsHelmHasNoPlaceFor()
         {
-            var gaps = new SortedSet<string>();
             foreach (BoatHullDef hull in Hulls())
             {
                 HelmBandController ctl = Band(hull, out HelmFit fit, Everything, new Vector2Int(1920, 1080));
@@ -138,12 +138,36 @@ namespace HiddenHarbours.Tests.EditMode
                         Assert.IsTrue(ctl.Piece(i).Kind == HelmBandPieceKind.Cap || ctl.Piece(i).Kind != ctl.Piece(j).Kind, $"{hull.Id}: two of {ctl.Piece(i).Kind}");
                 Debug.Log($"[own strip] {hull.Id}: {ctl.PieceCount} pieces, {ctl.Band.SideW(HelmBandSide.Left)} px to port, " +
                           $"{ctl.Band.SideW(HelmBandSide.Right)} px to starboard");
-                if (fit.Loran) gaps.Add("loran");
-                if (fit.Wind != WindInstrumentGrade.None) gaps.Add("wind");
             }
-            // The art has no wind or Loran face for these strips, and neither has the shared strip: they read on
-            // their own cards. A new name here is an instrument the player buys and never sees on her dash.
-            CollectionAssert.IsSubsetOf(gaps, new[] { "loran", "wind" });
+        }
+
+        [Test]
+        public void EveryWareForSale_ThatFitsABoat_ShowsOnHerStrip_ExceptTheLoran()
+        {
+            var unseen = new SortedSet<string>(System.StringComparer.Ordinal);
+            int wares = 0;
+            foreach (InstrumentOffer offer in Resources.LoadAll<InstrumentOffer>("Catalog/Instruments").Where(o => o.Catalog.Listed))
+            {
+                wares++;
+                foreach (BoatHullDef hull in Hulls())
+                {
+                    HelmBandController ctl = Band(hull, out HelmFit fit, new[] { offer.Id }, new Vector2Int(1920, 1080));
+                    HelmFit before = BoatEquipment.EffectiveFit(hull, new string[0]).WithBandLayout(fit.BandLayout);
+                    if (fit.Equals(before)) continue;           // her helm cannot take it, or came with it
+                    bool shows = false;
+                    for (int i = 0; i < ctl.PieceCount; i++)
+                    {
+                        HelmBandPieceKind kind = ctl.Piece(i).Kind;
+                        shows |= !HelmBandController.IsEmptyMount(kind, in fit)
+                                 && (HelmBandController.IsEmptyMount(kind, in before) || HelmBandController.SlotOf(kind, in fit) != HelmBandController.SlotOf(kind, in before)
+                                     || (kind == HelmBandPieceKind.Compass && fit.Compass != before.Compass));
+                    }
+                    if (!shows) unseen.Add(offer.Id);
+                }
+            }
+            Assert.AreEqual(4, wares, "premise: the sounder, the fish finder, the plotter and the Loran are for sale");
+            // The one known gap: the Loran has no face for any strip yet.
+            CollectionAssert.AreEqual(new[] { BoatEquipment.LoranId }, unseen);
         }
 
         // ---- the levers ------------------------------------------------------------------------------
@@ -195,7 +219,7 @@ namespace HiddenHarbours.Tests.EditMode
                     Assert.IsFalse(ctl.Interacting, lever.Id);
                 }
             }
-            Assert.GreaterOrEqual(seen.Count, 2, "the bare lever and the side lever");
+            Assert.AreEqual(4, seen.Count, "one lever, one lever at the side, two chrome levers, two binnacle levers");
         }
 
         // ---- the drawn screens -------------------------------------------------------------------------
