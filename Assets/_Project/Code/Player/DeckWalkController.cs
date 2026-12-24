@@ -109,7 +109,9 @@ namespace HiddenHarbours.Player
         /// <summary>How far past <see cref="BoatInteriorDef.RouteEndReach"/> she must walk from BOTH ends
         /// of a route before it will carry her again, as a multiple of that reach. Hysteresis, not a feel
         /// knob: at 1 a walker standing on the reach circle would re-arm and re-take a stair on float
-        /// noise; at 2 she has visibly walked away. The reach itself is the owner's, on the def.</summary>
+        /// noise; at 2 she has visibly walked away. The reach itself is the owner's, on the def.
+        /// An end with a reach of its own (<see cref="BoatInteriorRoute.CatchAt"/>) adds the HULL's margin to
+        /// it, never its own width again: a wide catch would stay dead halfway across the room.</summary>
         private const float RouteRearmReachMultiple = 2f;
 
         // The player's position IN THE HULL FRAME — the authoritative state on the polygon path, because
@@ -1426,7 +1428,7 @@ namespace HiddenHarbours.Player
         ///
         /// <para><b>One route per arrival.</b> Each route is latched as the doorway once was: spent on any attempt,
         /// taken or refused, and re-armed only once she stands clear of both its ends
-        /// (<see cref="RouteRearmReachMultiple"/> × the reach, or off the ends' floors). After every
+        /// (<see cref="RouteRearmReachMultiple"/>, or off the ends' floors). After every
         /// transition the latches re-seed from where she now stands, so she arrives ON the far end
         /// without being carried straight back. One transition a tick.</para>
         /// </summary>
@@ -1511,6 +1513,7 @@ namespace HiddenHarbours.Player
                 _routeArmed = new bool[routes.Length];   // on a new def only, never per tick (rule 7)
                 _routesSeeded = false;
             }
+            float margin = (RouteRearmReachMultiple - 1f) * def.RouteEndReach;
             bool seed = !_routesSeeded;
             _routesSeeded = true;
 
@@ -1529,8 +1532,8 @@ namespace HiddenHarbours.Player
                 }
                 if (!_routeArmed[i])
                 {
-                    _routeArmed[i] = IsClearOfRouteEnd(here, from.centre, from.radius, tolerance)
-                                     && IsClearOfRouteEnd(here, to.centre, to.radius, tolerance);
+                    _routeArmed[i] = IsClearOfRouteEnd(here, from.centre, from.radius, margin, tolerance)
+                                     && IsClearOfRouteEnd(here, to.centre, to.radius, margin, tolerance);
                     continue;
                 }
 
@@ -1584,12 +1587,12 @@ namespace HiddenHarbours.Player
             return dx * dx + dy * dy <= reach * reach && Mathf.Abs(here.z - end.z) <= tolerance;
         }
 
-        /// <summary>Has she walked clear of this route end — past <see cref="RouteRearmReachMultiple"/>
-        /// × the reach in plan, or off its floor?</summary>
-        private static bool IsClearOfRouteEnd(Vector3 here, Vector3 end, float reach, float tolerance)
+        /// <summary>Has she walked clear of this route end — past its reach and
+        /// the hull's re-arm margin in plan, or off its floor?</summary>
+        private static bool IsClearOfRouteEnd(Vector3 here, Vector3 end, float reach, float margin, float tolerance)
         {
             float dx = here.x - end.x, dy = here.y - end.y;
-            float clear = RouteRearmReachMultiple * reach;
+            float clear = reach + margin;
             return dx * dx + dy * dy > clear * clear || Mathf.Abs(here.z - end.z) > tolerance;
         }
 

@@ -952,6 +952,15 @@ namespace HiddenHarbours.Tests.PlayMode
                     yield return Cross(opposite - deck.DeckLocalPosition, bridge);
                     Assert.AreEqual(1.27f, deck.DeckHeightMeters, .01f);
                 }
+                // Turning back is ordinary: one step aft, or a look at the wheel without taking it,
+                // and the same stairs must catch her again.
+                foreach (var (turn, ahead) in new[] { (new Vector2(1.14f, 1.3f), Vector2.up), (Reach("helm"), Vector2.right) })
+                {
+                    yield return Walk(turn);
+                    yield return Cross(ahead, below);
+                    yield return Walk(Reach("berth_v"));
+                    yield return Cross(Reach("berth_aft") - deck.DeckLocalPosition, bridge);
+                }
             }
             finally
             {
@@ -1659,7 +1668,7 @@ namespace HiddenHarbours.Tests.PlayMode
 
         /// <summary>
         /// To within reach of the route's near end, where the deck walk takes it. A route end re-arms once
-        /// she is clear of it by <see cref="RouteRearmMultiple"/> reaches, so where it does not take her
+        /// she is clear of it (<see cref="RouteRearmMultiple"/>), so where it does not take her
         /// she steps clear ONCE and walks back.
         /// </summary>
         private static IEnumerator TakeTheRoute(HelmWalk w, CabinNode live, CabinHop hop)
@@ -1680,7 +1689,7 @@ namespace HiddenHarbours.Tests.PlayMode
             for (int f = 0; f < CrossingFrames && !taken(); f++) yield return null;
             if (taken()) yield break;
 
-            float beyond = RouteRearmMultiple * reach + CabinLegs.TargetMargin;
+            float beyond = reach + (RouteRearmMultiple - 1f) * g.Def.RouteEndReach + CabinLegs.TargetMargin;
             if (CabinLegs.TryBackOff(g, live, w.At, near, beyond, out Vector2 back))
             {
                 w.Report.AppendLine($"    stepped clear of {route.Id} to ({back.x:0.00}, {back.y:0.00}) and back, " +
