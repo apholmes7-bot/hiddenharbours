@@ -48,6 +48,30 @@ namespace HiddenHarbours.UI
         }
 
         /// <summary>
+        /// A hull's own card (<see cref="HelmDashDef"/>): <paramref name="size"/> rig px at the band's
+        /// whole-number scale <paramref name="k"/>, on the bottom edge (her stern runs off the screen),
+        /// centred at <c>SmallCenterX01</c> and on whole pixels.
+        /// </summary>
+        public static Rect OwnCardRect(Vector2Int size, int k, in HelmOverlaySettings s, float screenW)
+        {
+            float w = size.x * k, h = size.y * k;
+            return new Rect(Mathf.Round(screenW * s.SmallCenterX01 - w * 0.5f), 0f, w, h);
+        }
+
+        /// <summary>
+        /// Move a card whose picture never shrinks off the hull: to the starboard edge where it fits (the
+        /// compass can move to the left), else to the side with more room. Its art leans inside the card,
+        /// so nothing sweeps past its edges.
+        /// </summary>
+        public static Rect ClearHullWhole(Rect card, Rect hull, float width)
+        {
+            if (!card.Overlaps(hull)) return card;
+            float right = width - hull.xMax;
+            bool starboard = right >= card.width || right >= hull.xMin;
+            return new Rect(starboard ? width - card.width : 0f, card.y, card.width, card.height);
+        }
+
+        /// <summary>
         /// The tiller handle's Z rotation (deg, Unity CCW-positive) for a helm steer — the
         /// PHYSICAL tiller sense (owner fix 2026-08-03: "it should match the outboard tiller's
         /// position"): on a real outboard the whole motor pivots about the clamp, so steering to

@@ -372,6 +372,8 @@ namespace HiddenHarbours.Tests.PlayMode
                      {
                          ("ConsoleSkiff", "console"), ("SportSkiff", "sport"), ("LobsterBoat", "novi"),
                          ("CapeIslander", "cape"), ("DoryOutboard", "dory_outboard"), ("Punt", "punt"),
+                         ("PuntUpgraded", "punt_upgraded"), ("OysterSkiff", "oyster_skiff"),
+                         ("LeaseScow", "lease_scow"), ("Tanker", "tanker"),
                      })
             {
                 BoatHullDef hull = LoadHull(file);
@@ -505,12 +507,76 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return SetScreen(s);
                 yield return Settle(SettleSeconds);
                 Assert.That(_host.CardKind, Is.EqualTo(HelmOverlayHost.HelmCardKind.Tiller), "the tiller's card");
-                Rect card = HelmOverlayLayout.CardRect(TillerRigRender.W, TillerRigRender.H,
-                                                       GameServices.HelmOverlay, s.x, s.y);
-                yield return Shoot("P4", $"dory_{s.x}x{s.y}_tiller", card,
-                                   "the tiller's card where it always was, the camera still, the nav cluster clear of it",
+                Assert.IsTrue(_host.TillerCard.Up, "her own card");
+                yield return Shoot("P4", $"dory_{s.x}x{s.y}_tiller", _host.TillerCard.ArmRect,
+                                   "her own tiller card, the camera still, the nav cluster clear of it",
                                    atLeast: TillerCardCover);
             }
+        }
+
+        /// <summary>
+        /// P9: the own tiller cards. Each of the two tillers at its nine leans, then ahead, stopped and
+        /// astern by day and by night, at 1080p; then the outboard dory at 720p and 4K with her real hull
+        /// lying under the card, which steps aside.
+        /// </summary>
+        [UnityTest]
+        public IEnumerator P9_TheOwnTillers_NineLeans_AheadStopAstern_AndClearOfTheBoat()
+        {
+            WharfNightStage.RequireAGraphicsDevice();
+            yield return Stage();
+            foreach ((string file, string tag) in new[] { ("DoryOutboard", "dory"), ("Punt", "punt") })
+            {
+                yield return Board(LoadHull(file));
+                Steam(0f, 0f);
+                yield return SetScreen(P1080);
+                yield return Settle(SettleSeconds);
+                _relay.DragDrive(0.5f);
+                _relay.EndDrag();
+                for (int i = 0; i < 9; i++)
+                {
+                    _relay.DragSteer(1f - i * 0.25f);
+                    for (int f = 0; f < 3; f++) yield return null;
+                    Assert.AreEqual(i, _host.TillerCard.LeanShown, $"{tag}: lean {i}");
+                    yield return Shoot("P9", $"{tag}_lean{i}", _host.TillerCard.ArmRect,
+                                       $"lean {i} of 9: steer {1f - i * 0.25f:+0.00;-0.00;0}", atLeast: 0.1f);
+                }
+                _relay.DragSteer(0f);
+                _relay.EndSteerDrag();
+                foreach (bool night in new[] { false, true })
+                    foreach ((float drive, string way) in new[] { (1f, "ahead"), (0f, "stop"), (-1f, "astern") })
+                    {
+                        SetNight(night);
+                        _relay.DragDrive(drive);
+                        _relay.EndDrag();
+                        for (int f = 0; f < 3; f++) yield return null;
+                        yield return Shoot("P9", $"{tag}_{way}_{(night ? "night" : "day")}", _host.TillerCard.ArmRect,
+                                           $"{way}, " + (night ? "by night" : "by day"), atLeast: 0.1f);
+                    }
+                SetNight(false);
+            }
+
+            yield return Board(LoadHull("DoryOutboard"));
+            Vector3 home = _boat.transform.position;
+            _boat.transform.position = Station + 3f * Vector3.down;   // low in the view, over the card's place
+            _hullMarker.enabled = _bowMark.enabled = false;
+            foreach (Vector2Int s in new[] { P720, P4K })
+            {
+                yield return SetScreen(s);
+                yield return Settle(SettleSeconds);
+                Assert.IsTrue(HelmHullView.TryScreenRect(_relay, Camera.main, s.x, s.y, out Rect hull), "her hull is in view");
+                SpriteRenderer mark = Quad(_boat.transform, "RealHull", 12);
+                mark.color = HullDay;
+                Rect world = HelmHullView.Outline(_boat.GetComponent<IHullPresence>());
+                mark.transform.position = new Vector3(world.center.x, world.center.y, 0f);
+                mark.transform.localScale = new Vector3(world.width, world.height, 1f);
+                yield return null;
+                HelmFootprintArea said = HelmFootprint.Current;
+                yield return Shoot("P9", $"dory_{s.x}x{s.y}_clear_of_her", _host.TillerCard.ArmRect,
+                                   $"her hull's outline at {hull}, the card said at {said.Rect}", atLeast: 0.1f);
+                Assert.IsFalse(said.Rect.Overlaps(hull), $"the card stands clear of her: {said.Rect} and {hull}");
+                Object.Destroy(mark.gameObject);
+            }
+            _boat.transform.position = home;
         }
 
         // ---- P5: the raised cards (Q1, answer B) ----------------------------------------------------

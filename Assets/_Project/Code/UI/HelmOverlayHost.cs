@@ -13,6 +13,10 @@ namespace HiddenHarbours.UI
     /// by <see cref="HelmBandController"/>. A hull without one draws a single card at the bottom
     /// centre: the outboard TILLER, or the lone binnacle LEVER.
     ///
+    /// <para><b>Her own dash.</b> A hull the index names (<see cref="HelmDashLibrary"/>) draws her own
+    /// tiller card (<see cref="HelmTillerCard"/>). One dash is loaded, when her helm is taken, and let go
+    /// when she is left; the strip's pixel copies go with it.</para>
+    ///
     /// <para><b>No focus.</b> The click-to-focus state (owner addition 2026-08-03) retired with the
     /// dash card: the band's wheel, lever and anchor switch are live at the band's own scale, and a
     /// press anywhere on the tiller's card starts its throttle drag. A fitted instrument's housing in
@@ -94,6 +98,11 @@ namespace HiddenHarbours.UI
         private readonly HelmBandController _bandCtl = new HelmBandController();
         private bool _bandShown;
 
+        // Her own dash: the hull it was looked up for (null = no boat), what was found, and its card.
+        private HelmTillerCard _tillerCard;
+        private string _dashHull;
+        private HelmDashDef _dash;
+
         // True while what the Core footprint seam says is this host's statement (ADR 0050). Only an
         // owner clears it, so a host with no card up never stomps on anybody else's.
         private bool _footprintOwned;
@@ -103,6 +112,12 @@ namespace HiddenHarbours.UI
 
         /// <summary>The card currently shown. Exposed for tests.</summary>
         public HelmCardKind CardKind { get; private set; }
+
+        /// <summary>The dash of the hull at whose helm the player is, or was last (null when she has none).</summary>
+        public HelmDashDef Dash => _dash;
+
+        /// <summary>The hull's own tiller card (test seam: the lean, the lit steps and the lamps).</summary>
+        public HelmTillerCard TillerCard => _tillerCard;
 
         /// <summary>The band's painter and controls (test seam: pieces, wheel angle, steer session).</summary>
         public HelmBandController BandController => _bandCtl;
@@ -183,6 +198,7 @@ namespace HiddenHarbours.UI
             _image.raycastTarget = false;   // we hit-test ourselves; never block other UI
 
             _cardGo.SetActive(false);
+            _tillerCard = new HelmTillerCard(canvasGo.transform);
 
             _bandGo = new GameObject("HelmBand");
             _bandGo.transform.SetParent(canvasGo.transform, false);
@@ -226,6 +242,7 @@ namespace HiddenHarbours.UI
             PublishFootprint(HelmFootprintArea.None);   // and for the footprint (a no-op unless ours)
             if (_texture != null) Destroy(_texture);
             _bandCtl.ReleaseTextures();
+            LeaveDash();
         }
 
         // A disabled host draws nothing, so it covers nothing.
@@ -233,6 +250,29 @@ namespace HiddenHarbours.UI
         {
             if (_instance == this) _bandUp = false;
             PublishFootprint(HelmFootprintArea.None);
+        }
+
+        // Find this hull's own dash, once per hull. The last one is let go first, so two are never held.
+        private void FindDash(string hullId)
+        {
+            if (string.Equals(hullId, _dashHull, System.StringComparison.Ordinal)) return;
+            LeaveDash();
+            _dashHull = hullId;
+            _dash = HelmDashLibrary.Load(hullId);
+            _tillerCard.Bind(_dash);
+        }
+
+        // She is left: free her dash, and the pixel copies the strip's pieces were read into. The strip
+        // reads its art again at the next helm.
+        private void LeaveDash()
+        {
+            if (_dashHull == null) return;
+            _dashHull = null;
+            _tillerCard.Unbind();
+            HelmDashLibrary.Unload(_dash);
+            _dash = null;
+            HelmPieceBlit.ResetCache();
+            _bandCtl.ForgetArt();
         }
 
         private void Update()
@@ -257,10 +297,17 @@ namespace HiddenHarbours.UI
                 PublishFootprint(HelmFootprintArea.None);
                 if (_cardGo.activeSelf) _cardGo.SetActive(false);
                 if (_bandGo.activeSelf) _bandGo.SetActive(false);
+                _tillerCard.Hide();
+                // Stepping back onto her deck keeps her dash; leaving her lets it go.
+                if (_dashHull != null && style == HelmControlStyle.None
+                    && !string.Equals(GameServices.Helm.PlayersBoatId, _dashHull, System.StringComparison.Ordinal))
+                    LeaveDash();
                 return;
             }
 
             HelmOverlaySettings cfg = GameServices.HelmOverlay;
+            IHelmInstruments seat = GameServices.HelmInstruments;
+            FindDash(seat != null ? seat.HullId : "");
 
             // A lever hull with a console draws the BAND (every rig the fleet has); a hull only falls
             // back to the lone lever card if it has no console at all.
@@ -285,6 +332,7 @@ namespace HiddenHarbours.UI
             {
                 CardKind = HelmCardKind.Band;
                 if (_cardGo.activeSelf) _cardGo.SetActive(false);
+                _tillerCard.Hide();
                 if (!_bandGo.activeSelf) _bandGo.SetActive(true);
 
                 int sw = HudScreen.Width, sh = HudScreen.Height;
@@ -307,9 +355,17 @@ namespace HiddenHarbours.UI
             }
 
             if (_bandGo.activeSelf) _bandGo.SetActive(false);
+            CardKind = style == HelmControlStyle.Lever ? HelmCardKind.Lever : HelmCardKind.Tiller;
+
+            if (style == HelmControlStyle.Tiller && _tillerCard.Dash != null)
+            {
+                if (_cardGo.activeSelf) _cardGo.SetActive(false);
+                DrawOwnTiller(helm, seat, in cfg);
+                return;
+            }
+            _tillerCard.Hide();
             if (!_cardGo.activeSelf) _cardGo.SetActive(true);
 
-            CardKind = style == HelmControlStyle.Lever ? HelmCardKind.Lever : HelmCardKind.Tiller;
             int rigW = style == HelmControlStyle.Lever ? LeverRigRender.W : TillerRigRender.W;
             int rigH = style == HelmControlStyle.Lever ? LeverRigRender.H : TillerRigRender.H;
 
@@ -320,7 +376,21 @@ namespace HiddenHarbours.UI
 
             LayoutCard(style, card, helm.Steer);
             Repaint(style, helm);
-            ReadPointer(style, helm, card, in cfg);
+            ReadPointer(style, helm, card, card.height / rigH, in cfg);
+        }
+
+        // Her own tiller: at the strip's whole-number scale, moved aside whole when she lies under it.
+        private void DrawOwnTiller(IHelmControl helm, IHelmInstruments instruments, in HelmOverlaySettings cfg)
+        {
+            int sw = HudScreen.Width, sh = HudScreen.Height, k = HelmBandLayout.K(sh);
+            Rect card = HelmOverlayLayout.OwnCardRect(_dash.CardSize, k, in cfg, sw);
+            if (HelmHullView.TryScreenRect(helm as Component, Camera.main, sw, sh, out Rect hull))
+                card = HelmOverlayLayout.ClearHullWhole(card, hull, sw);
+            PublishFootprint(FootprintOf(HelmCardKind.Tiller, card, sh));
+            var reading = new TillerReading(helm.Steer, helm.Drive, HelmTillerCard.MotorRuns(instruments),
+                                            HelmPanelLight.IsNight());
+            _tillerCard.Draw(card, k, in reading);
+            ReadPointer(HelmControlStyle.Tiller, helm, _tillerCard.ArmRect, k, in cfg);
         }
 
         /// <summary>The compass's heading source: the PHYSICS ROOT's bow through the Core kinematics
@@ -567,9 +637,10 @@ namespace HiddenHarbours.UI
         /// <summary>
         /// The card's pointer (a tiller hull, or a lever hull with no console). No focus: a press
         /// anywhere on the tiller's card starts its throttle drag, and a press on the lone lever is a
-        /// grip drag or a travel-guide jump, live at the card's own scale.
+        /// grip drag or a travel-guide jump, live at the card's own scale (<paramref name="scale"/>, screen
+        /// px per rig px).
         /// </summary>
-        private void ReadPointer(HelmControlStyle style, IHelmControl helm, Rect card,
+        private void ReadPointer(HelmControlStyle style, IHelmControl helm, Rect card, float scale,
                                  in HelmOverlaySettings cfg)
         {
             var mouse = Mouse.current;
@@ -586,7 +657,7 @@ namespace HiddenHarbours.UI
                     {
                         // The drag is measured in the card's own px, so it divides by the scale the
                         // card is DRAWN at, HUD factor included.
-                        float scale = card.height / TillerRigRender.H;
+
                         helm.DragDrive(HelmOverlayLayout.TillerDragDrive(
                             _dragStartDrive, pos.y - _dragStartScreenY, scale, cfg.TillerDragFullDrivePx));
                     }

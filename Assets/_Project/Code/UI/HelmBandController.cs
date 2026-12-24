@@ -464,6 +464,14 @@ namespace HiddenHarbours.UI
             }
         }
 
+        /// <summary>Forget the band itself, so the next <see cref="Layout(ConsoleRigKind,int,int)"/> reads
+        /// its art again. For when the pixel copies are emptied (<see cref="HelmPieceBlit.ResetCache"/>).</summary>
+        public void ForgetArt()
+        {
+            _rig = ConsoleRigKind.None;
+            _layoutAsked = null;
+        }
+
         /// <summary>Forget everything shown (hull swap, style change) so the next paint is full.</summary>
         public void Invalidate()
         {
