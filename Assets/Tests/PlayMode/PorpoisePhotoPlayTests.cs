@@ -165,6 +165,41 @@ namespace HiddenHarbours.Tests.PlayMode
             return false;
         }
 
+        // The other tests ask the host for a roll. This one only waits, as a player lying off the
+        // Whelps does, and looks at what is drawn. It fails when no porpoise ever appears.
+        [UnityTest, Timeout(240000)]
+        public IEnumerator TheIslandShowsAPorpoiseToAPlayerWhoWaits()
+        {
+            yield return Island();
+            var backs = _host.GetComponentsInChildren<SpriteRenderer>(true)
+                .Where(r => r.name.StartsWith("Swimmer back")).ToArray();
+            Assert.AreEqual(6, backs.Length);
+            _camera.orthographicSize = 7.03125f;
+            float half = _camera.orthographicSize;
+            int frames = 0, reported = 0;
+            // Two groups half a lap apart pass her once each within a lap.
+            for (double t = 750; t < 750 + 145.43; t += .25)
+            {
+                _clock.SeekTo(t);
+                float y = Watch.y + TidalRide.ScreenRise(GameServices.Environment.WaterLevelAt(t), 0);
+                _camera.transform.position = new Vector3(Watch.x, y, -10);
+                yield return null;
+                foreach (var back in backs)
+                    if (back.enabled && back.gameObject.activeInHierarchy && back.sprite != null &&
+                        Mathf.Abs(back.transform.position.x - Watch.x) < half * _camera.aspect &&
+                        Mathf.Abs(back.transform.position.y - y) < half) frames++;
+                int n = _host.CopySightings(_seen);
+                for (int i = 0; i < n; i++) if (_seen[i].Visible) reported++;
+            }
+            Debug.Log($"[porpoise] drawn on {frames} looks, countable on {reported}");
+            Assert.GreaterOrEqual(frames, 8, "backs drawn inside the view from the dory");
+            Assert.GreaterOrEqual(reported, 4, "backs the camera can count");
+            _camera.transform.position = new Vector3(-500, 0, -10);
+            yield return null;
+            yield return null;
+            Assert.IsFalse(backs.Any(b => b.enabled), "nobody is drawn out of view");
+        }
+
         [UnityTest, Timeout(240000)]
         public IEnumerator CliffAndApproach()
         {
@@ -256,7 +291,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 var sea = GameServices.Environment;
                 for (; at < _clock.TotalSeconds + 2 * place.Seconds; at += .125)
                 {
-                    route.Sample(12345, place.Groups[0], at, at, sea.WaterLevelAt(at), sea.SeaState01At(at),
+                    route.Sample(12345, place.Groups[0], at, at, sea.WaterLevelAt(at), t => sea.SeaState01At(t),
                         t => sea.WaterLevelAt(t), probe);
                     if (probe[0].Moment && Vector2.Distance(probe[0].Position.World, Watch) < 12) break;
                 }
