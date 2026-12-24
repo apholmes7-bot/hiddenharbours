@@ -58,6 +58,42 @@ namespace HiddenHarbours.Tests.RigBaking
             Assert.GreaterOrEqual(checkedRooms, 15);
         }
 
+        /// <summary>The real import, onto the real file: a room it reads back unchanged keeps its bytes. The
+        /// side dragger's file is older than the stair reaches and leaves them out, so saving her unchanged
+        /// room would write them in; the carrier's has every field. Whatever the import wrote, a room or a
+        /// deck, is put back as it was.</summary>
+        [TestCase("LobsterCarrierIso")]
+        [TestCase("SideDraggerIso")]
+        public void ImportLeavesAnUnchangedRoomFileByteForByte(string stem)
+        {
+            string roomPath = "Assets/_Project/Data/Boats/Interiors/" + stem + ".asset";
+            string deckPath = DeckSidecarImporter.DeckAssetPath(stem);
+            var before = new[] { roomPath, deckPath }.ToDictionary(p => p, File.ReadAllBytes);
+            Assert.That(File.ReadAllText(roomPath).Contains("FromReach:"), Is.EqualTo(stem == "LobsterCarrierIso"),
+                "premise: only the carrier's file names the stair reaches");
+            var hull = HullMeshFleet.Hulls.Single(h => Path.GetFileName(h.MeshAssetPath) == stem + "HullMesh.asset");
+            var mesh = ScriptableObject.CreateInstance<HullMeshDef>();
+            try
+            {
+                using var host = RigScriptHostFactory.Create();
+                var rig = RigMeshExtractor.ExtractFrom(host, hull.ScriptPath, hull.GlobalName, hull: hull.Extraction);
+                var result = HullWalkSidecarImporter.Import(rig, stem, mesh, new BoatVisualDef[0]);
+                Assert.IsTrue(result.Ok, string.Join("; ", result.Refusals));
+                Assert.That(File.ReadAllBytes(roomPath).SequenceEqual(before[roomPath]), Is.True,
+                    roomPath + " was rewritten though nothing in the room had changed");
+            }
+            finally
+            {
+                Object.DestroyImmediate(mesh);
+                foreach (var file in before)
+                {
+                    if (File.ReadAllBytes(file.Key).SequenceEqual(file.Value)) continue;
+                    File.WriteAllBytes(file.Key, file.Value);
+                    AssetDatabase.ImportAsset(file.Key, ImportAssetOptions.ForceUpdate);
+                }
+            }
+        }
+
         [Test]
         public void DeckBarge_IsAWalkableTowWithoutDriveOrPropWash()
         {
