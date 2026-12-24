@@ -265,11 +265,12 @@ namespace HiddenHarbours.Tests.PlayMode
                 _camera.transform.position = new Vector3(centre.x, centre.y + TidalRide.ScreenRise(sea.WaterLevelAt(at), 0), -10);
                 _camera.orthographicSize = 7.03125f;
                 place.LapShare = 0;
-                yield return Measure(0);
+                yield return Measure(0, at);
                 place.LapShare = 1;
-                yield return Measure(6);
+                yield return Measure(6, at);
                 var sheets = place.Species.Roll.Pictures.Concat(place.Species.Travel.Pictures)
-                    .SelectMany(c => new[] { c.Above?.texture, c.Under.texture, c.Deep?.texture, c.Height })
+                    .SelectMany(c => new[] { c.Above != null ? c.Above.texture : null, c.Under.texture,
+                        c.Deep != null ? c.Deep.texture : null, c.Height })
                     .Concat(place.Species.Wake.Frames.Concat(place.Species.Ring.Frames).Select(s => s.texture))
                     .Where(t => t != null).Distinct().ToArray();
                 Assert.AreEqual(7, sheets.Length);
@@ -340,7 +341,7 @@ namespace HiddenHarbours.Tests.PlayMode
             return visits;
         }
 
-        IEnumerator Measure(int expected)
+        IEnumerator Measure(int expected, double at)
         {
             for (int i = 0; i < 20; i++) { _host.Refresh(_camera); yield return null; }
             Assert.AreEqual(expected, _host.Count);
@@ -350,11 +351,14 @@ namespace HiddenHarbours.Tests.PlayMode
             double last = 0, slow = 0;
             while (last < 60)
             {
+                // Replay the same two-second pass, including all three slow ticks.
+                _clock.SeekTo(at + last % 2);
                 long alloc = System.GC.GetAllocatedBytesForCurrentThread();
                 long before = watch.ElapsedTicks;
                 _host.Refresh(_camera);
                 long took = watch.ElapsedTicks - before;
                 bytes += System.GC.GetAllocatedBytesForCurrentThread() - alloc;
+                if (_host.Count != expected) Assert.Fail($"Expected {expected} in view, saw {_host.Count}");
                 ticks += took;
                 worst = System.Math.Max(worst, took);
                 frames++;
@@ -411,9 +415,13 @@ namespace HiddenHarbours.Tests.PlayMode
             string words = NotebookPhotoPage.Caption(def, kept);
             StringAssert.Contains("harbour porpoise", words.ToLowerInvariant());
             Debug.Log("[porpoise] " + words);
+            var rows = NotebookPhotoPage.Entries(_save.Current, SavePlayerKeys.Local, def, GameServices.Config.SecondsPerDay);
+            var entry = rows.Single();
+            Assert.AreEqual("Rolling", NotebookPhotoGrid.OnCardCaption(entry));
+            var grid = new NotebookPhotoGrid(1, 89, 18);
+            StringAssert.Contains(words, string.Join(" ", grid.CaptionLines(entry)));
             if (SystemInfo.graphicsDeviceType == GraphicsDeviceType.Null) yield break;
             Assert.IsTrue(PhotoThumbnail.IsValid(kept.Thumbnail));
-            var rows = NotebookPhotoPage.Entries(_save.Current, SavePlayerKeys.Local, def, GameServices.Config.SecondsPerDay);
             var book = NotebookPresenter.Instance;
             book.ScreenPixelsOverride = new Vector2Int(1920, 1080);
             book.WirePhotos(() => rows);
@@ -423,8 +431,13 @@ namespace HiddenHarbours.Tests.PlayMode
             yield return Settle();
             Assert.IsTrue(book.GetComponentsInChildren<UnityEngine.UI.Image>().Any(i =>
                 i.name == NotebookPresenter.PolaroidPicturePieceName && i.sprite != null));
+            Assert.IsTrue(book.GetComponentsInChildren<UnityEngine.UI.Text>().Any(text =>
+                text.name == NotebookPresenter.PolaroidCaptionPieceName && text.text.Contains("Harbour")));
             if (_target != null)
+            {
+                yield return new WaitForSecondsRealtime(def.ResultShowSeconds);
                 yield return ZzPhotoAlbumPolaroidPlatePlayTests.Plate(_camera, null, Path.Combine(_output, "album"));
+            }
         }
     }
 }
