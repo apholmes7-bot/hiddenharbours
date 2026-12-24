@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "blackbackIsoRig.js",
   "exportSymbol": "BlackBackIso",
-  "derivedFromRigSha256": "37cc112af78a5f4e94b15fba49fa92f74ef74d0f9192ff9d81511c24eb8c5249",
+  "derivedFromRigSha256": "2a046e7a9dd0538c2ab4f9a676f8a009e6f70a505b14f7d9951c885e000f20d3",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",
@@ -116,7 +116,12 @@
       ],
       "loop": false,
       "next": "splash",
-      "note": "tips, half folds, goes in bill first; hold f3 until the surface",
+      "hold_frames": [
+        2,
+        3
+      ],
+      "hold_ms": 280,
+      "note": "tips, half folds, goes in bill first; then falls with f2 and f3 in turn (hold_frames, hold_ms each: wings let out a little, drawn in again) until the surface",
       "surface": "air",
       "gull_fallback": "dive",
       "baked_z": [

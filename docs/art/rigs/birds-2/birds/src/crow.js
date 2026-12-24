@@ -6,6 +6,9 @@
   const BODY={ label:'AMERICAN CROW', length_m:0.45, wingspan_m:0.93, mass_kg:0.45, standZ:0.185 };
   const MATS={
     black: { ramp:['#08080c','#0d0e13','#15161d','#1e2029','#2a2d39'] },   // a cold black with a violet gloss
+    back:  { ramp:['#17191f','#20232b','#2b2f39','#373c48','#444a58'] },   // the light side: back and shoulders catch the sky
+    head:  { ramp:['#0f1116','#171a21','#21252e','#2c313c','#393f4c'] },
+    eye:   { ramp:['#5f6672','#7d8592','#a0a8b5','#bcc4ce','#d5dbe2'] },   // a glint: the eye itself is as dark as the bird
     flight:{ ramp:['#050508','#090a0e','#0f1015','#16171e','#1d1f28'] },   // flight feathers and tail: a step darker, so the wing has a shape
     bill:  { ramp:['#0a0b0d','#121417','#1c1f23','#2a2e33','#3a4046'] },
     leg:   { ramp:['#08080c','#0d0e13','#15161d','#1e2029','#2a2d39'] },
@@ -40,11 +43,11 @@
   ];
   const SP={
     file:'crowIsoRig.js', global:'CrowIso', cell:[40,64], pivotY:44, rest:'stand', BODY, MATS, CLIPS, edgeDrop:1,
-    TRUNK:{ nose:0.022, rump:0.03, st:[[0.105,0.034,0.034,-0.036],[0.065,0.054,0.050,-0.056],[0.000,0.060,0.054,-0.062],[-0.060,0.048,0.046,-0.048],[-0.115,0.026,0.030,-0.022]], mat:()=>'black' },
-    NECK:{ seg:4, r:t=>0.040-0.006*t, mat:()=>'black' },
-    HEAD:{ root:[0,0.092,0.020], follow:0.4, r:0.041, l:1.25, w:0.92, mat:()=>'black', eye:[0,0], eyeSee:9, eyeTone:2, tip:[0,0.106,-0.010], bill:()=>[{ a:[0,0.046,0.004],b:[0,0.108,-0.006],mat:'bill',tone:3 },{ a:[0,0.046,-0.014],b:[0,0.088,-0.014],mat:'bill',tone:3 }], lines:[] },
-    WING:{ root:[0.040,0.048,0.032], arm:0.120, fore:0.140, hand:0.165, chord:[0.150,0.155,0.145,0.120,0.055], lead:0.32, covert:0.5, under:(i,j)=>j===1||i===3?'flight':'black', upper:(i,j)=>j===1||i===3?'flight':'black',
-      shell:[[0.090,0.018,0.044,0.050,0.028,0.056,0.000],[0.040,0.008,0.060,0.062,0.036,0.068,-0.014],[-0.030,0.005,0.058,0.060,0.034,0.066,-0.016],[-0.100,0.004,0.044,0.042,0.030,0.046,-0.004],[-0.170,0.003,0.030,0.020,0.024,0.022,0.006],[-0.200,0.002,0.024,0.008,0.020,0.008,0.012]], shellMat:(i,j)=>i>=3||j===3?'flight':'black' },
+    TRUNK:{ nose:0.022, rump:0.03, st:[[0.105,0.034,0.034,-0.036],[0.065,0.054,0.050,-0.056],[0.000,0.060,0.054,-0.062],[-0.060,0.048,0.046,-0.048],[-0.115,0.026,0.030,-0.022]], mat:(i,s)=>s>0.3&&i>0?'back':'black' },
+    NECK:{ seg:4, r:t=>0.040-0.006*t, mat:t=>t>0.6?'head':'black' },
+    HEAD:{ root:[0,0.092,0.020], follow:0.4, r:0.041, l:1.25, w:0.92, front:0.130, mat:()=>'head', eye:[0.014,0.008], eyeSee:0.30, eyeTone:2, tip:[0,0.106,-0.010], bill:()=>[{ a:[0,0.046,0.004],b:[0,0.108,-0.006],mat:'bill',tone:3 },{ a:[0,0.046,-0.014],b:[0,0.088,-0.014],mat:'bill',tone:3 }], lines:[] },
+    WING:{ root:[0.040,0.048,0.032], arm:0.120, fore:0.140, hand:0.165, chord:[0.150,0.155,0.145,0.120,0.055], lead:0.32, covert:0.5, under:(i,j)=>j===1||i===3?'flight':'black', upper:(i,j)=>j===1||i===3?'flight':'back',
+      shell:[[0.090,0.018,0.044,0.050,0.028,0.056,0.000],[0.040,0.008,0.060,0.062,0.036,0.068,-0.014],[-0.030,0.005,0.058,0.060,0.034,0.066,-0.016],[-0.100,0.004,0.044,0.042,0.030,0.046,-0.004],[-0.170,0.003,0.030,0.020,0.024,0.022,0.006],[-0.200,0.002,0.024,0.008,0.020,0.008,0.012]], shellMat:(i,j)=>i>=3||j===3?'flight':j<2?'back':'black' },
     TAIL:{ y:-0.100, z:0.008, len:0.130, quads:(t)=>{ const w=0.024+0.046*t; return [{ p:[[-0.020,0],[0.020,0],[w,0.115],[-w,0.115]], mat:'flight' },{ p:[[-w,0.115],[w,0.115],[w*0.7,0.130],[-w*0.7,0.130]], mat:'flight' }]; } },
     LEG:{ hip:[0.024,-0.020,-0.040], up:0.075, low:0.078, track:0.028, foot:[0.036,0.03], tone:2, thigh:'black' }, fish:0.055,
     creature:{ label:BODY.label, species_id_proposed:'bird.american_crow', length_m:0.45, wingspan_m:0.93, mass_kg:0.45, body_centre_z:{ stand:0.185, perch:0.185 }, footprint_m:{ stand:[0.12,0.24], wings_open:[0.93,0.35] } },

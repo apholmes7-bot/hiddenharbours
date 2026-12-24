@@ -30,29 +30,31 @@
   const BODY = { label:'GREAT BLUE HERON', length_m:1.17, wingspan_m:1.83, mass_kg:2.4, stands_m:1.1, standZ:0.52, wade:0.12 };
   const MATS = {
     grey:  { ramp:['#33414d','#4a5c6b','#647a8b','#7b92a3','#93a9b8'] },   // back and wing coverts
-    slate: { ramp:['#12181d','#1c252c','#29343d','#37444f','#465560'] },   // flight feathers, belly side, tail end
+    slate: { ramp:['#12181d','#1a2229','#232d36','#2c3741','#374550'] },   // flight feathers, belly side, tail end
+    pale:  { ramp:['#4c5e6c','#6b8191','#879dad','#9db1bf','#b1c2cd'] },   // the wing's upper coverts
+    dull:  { ramp:['#1f2a32','#2d3a44','#3d4c58','#4c5d6a','#5b6d7a'] },   // flight feathers from below
     neck:  { ramp:['#6b5f59','#8c7e77','#ada099','#c4b9b2','#d8cfc8'] },   // greyish buff
     white: { ramp:['#8f9696','#b3b9b8','#d3d8d6','#e6eae8','#f4f6f5'] },
     stripe:{ ramp:['#07090b','#0d1114','#15191d','#1e242a','#2a3138'] },   // the stripe over the eye and its plume
     bill:  { ramp:['#7d5c14','#ad8220','#d9a93a','#e8bf58','#f3d583'] },
     leg:   { ramp:['#29261f','#3d392f','#545041','#6b6654','#837d69'] },
     eye:   { ramp:['#8c7a12','#c9b021','#f0d23c','#f7e27a','#fcf0b0'] },
-    fish:  { ramp:['#5d6b73','#8795a0','#b3c0c8','#d5dfe4','#eef3f5'] },
+    fish:  { ramp:['#46606f','#6d8796','#9db4c0','#d3e0e6','#eef3f5'] },
   };
   const WET={ waterZ:BODY.wade }, DEPTH=BODY.wade;
   // necks: na/ne are absolute, so the S is the same whatever the trunk does
-  const N = { s:{ hdy:0.165, hdz:0.330, na:0.25, ne:0.55, hp:0.02 }, tall:{ hdy:0.120, hdz:0.430, na:0.90, ne:1.15, hp:0.06 }, tuck:{ hdy:0.115, hdz:0.050, na:-0.55, ne:-0.35, hp:0.0 }, stalk:{ hdy:0.270, hdz:0.255, na:0.20, ne:0.45, hp:-0.10 },
+  const N = { s:{ hdy:0.165, hdz:0.330, na:0.25, ne:0.55, hp:0.02 }, tall:{ hdy:0.120, hdz:0.430, na:0.90, ne:1.15, hp:0.06 }, tuck:{ hdy:0.135, hdz:0.070, na:-0.70, ne:1.00, nk:1.45, hp:0.0 }, stalk:{ hdy:0.270, hdz:0.255, na:0.20, ne:0.45, hp:-0.10 },
     coil:{ hdy:0.190, hdz:0.160, na:0.95, ne:-0.45, hp:-0.42 }, hunch:{ hdy:0.115, hdz:0.115, na:0.10, ne:-0.30, hp:-0.10 }, low:{ hdy:0.230, hdz:0.150, na:0.30, ne:0.10, hp:0.0 } };
   const LEGS={ lm:1, fl:[0.045,0], fr:[-0.015,0] }, STAND=mk({ f:1, pitch:0.42, z:0.520, tl:0.1, ta:-0.10 },LEGS);
   const st=(...o)=>mk(STAND,N.s,WET,...o), dryst=(...o)=>mk(STAND,N.s,...o), hunt=(...o)=>mk(STAND,N.coil,WET,{ pitch:0.20, z:0.495, fl:[0.085,0], fr:[-0.055,0] },...o);
   const AIR={ pitch:0.05, tl:0.4, lm:3 };
   const CLIPS=[
     { id:'fly', n:8, ms:130, loop:1, surface:'air', gull:'fly', motion:{ v:7.5, vz:0, alt:[3,12], note:'slow deep beats, neck folded, legs straight out behind; alone and in a straight line' },
-      pose:i=>mk(AIR,N.tuck,flyBeat(i,0.95,0.045,{ z:0.09 })) },
+      pose:i=>mk(AIR,N.tuck,flyBeat(i,0.95,0.045,{ z:0.09, fold:0.45 })) },
     { id:'glide', n:2, ms:400, loop:1, surface:'air', gull:'glide', motion:{ v:7.0, vz:-0.6, alt:[2,12], note:'wings bowed, on the way down' },
       pose:i=>mk(AIR,N.tuck,{ f:0, dh:0.14+0.03*i, eh:0.02+0.03*i, ph:-0.22, sw:0.02, es:0.02, hs:0.16, tl:0.6, roll:i?-0.02:0.02, z:0.09+0.004*i }) },
     { id:'takeoff', n:4, ms:160, surface:'ground', gull:'takeoff', motion:{ v:2.5, vz:1.0, alt:[0,0.8], next:'fly', travel:1.6, note:'the calm lift from water or ground: crouch, open, two deep strokes; the legs hang, then trail' },
-      keys:[[0,mk(STAND,N.low,{ f:0.40, dh:0.50,eh:0.55,ph:0.20,sw:0.1,es:-0.2,hs:0.7,ck:0.85, z:0.430, pitch:0.38, fl:[0.02,0], fr:[-0.02,0] })],[1,mk({ f:0, dh:0.86,eh:0.72,ph:0.70,sw:0,es:0,hs:0.12, pitch:0.34, tl:0.7, lm:2, ha:-0.10, he:1, z:0.560 },N.low)],[2,mk({ f:0, dh:-0.02,eh:0.02,ph:0.18,sw:-0.05,es:-0.08,hs:0.05, pitch:0.26, tl:0.7, lm:2, ha:-0.55, z:0.740 },N.low,{ hdz:0.11, hdy:0.17 })],[3,mk(AIR,N.tuck,beat(3,0.95,0.0),{ pitch:0.14, z:0.900, lm:2, ha:-1.0 })]] },
+      keys:[[0,mk(STAND,N.low,{ f:0.40, dh:0.50,eh:0.55,ph:0.20,sw:0.1,es:-0.2,hs:0.7,ck:0.85, z:0.430, pitch:0.38, fl:[0.02,0], fr:[-0.02,0] })],[1,mk({ f:0, dh:0.86,eh:0.72,ph:0.70,sw:0,es:0,hs:0.12, pitch:0.34, tl:0.7, lm:2, ha:-0.10, he:1, z:0.560 },N.low)],[2,mk({ f:0, dh:-0.02,eh:0.02,ph:0.18,sw:-0.05,es:-0.08,hs:0.05, pitch:0.26, tl:0.7, lm:2, ha:-0.55, z:0.740 },N.low,{ hdz:0.11, hdy:0.17 })],[3,mk(AIR,N.tuck,beat(3,0.95,0.0,{ fold:0.45 }),{ pitch:0.14, z:0.900, lm:2, ha:-1.0 })]] },
     { id:'land', n:6, ms:145, surface:'ground', gull:'land', motion:{ v:1.6, vz:-0.9, alt:[0.8,0], next:'stand', travel:0.8, note:'legs reach, two back-beats, touch at f4, fold; ends in stand (water) or stand_dry' },
       keys:[[0,mk({ f:0, dh:0.32,eh:0.26,ph:0.08,sw:0,es:-0.05,hs:0.2, pitch:0.30, tl:1, lm:2, ha:0.30, z:0.950 },N.tuck,{ hdz:0.09 })],[1,mk({ f:0, dh:0.78,eh:0.68,ph:0.50,sw:-0.08,es:-0.1,hs:0.2, wp:0.60, pitch:0.45, tl:1, lm:2, ha:0.38, z:0.820 },N.low)],[2,mk({ f:0, dh:-0.22,eh:-0.25,ph:-0.15,sw:-0.15,es:-0.15,hs:0.2, wp:0.42, pitch:0.55, tl:1, lm:2, ha:0.35, z:0.720 },N.low,{ hdz:0.18 })],[3,mk({ f:0, dh:0.72,eh:0.66,ph:0.42,sw:-0.05,es:-0.1,hs:0.4, wp:0.65, pitch:0.55, tl:0.8, lm:2, ha:0.22, z:0.600 },N.low,{ hdz:0.22 })],[4,mk(STAND,N.s,{ f:0.50, dh:0.40,eh:0.60,ph:0.15,sw:0,es:-0.2,hs:0.6,ck:0.88, z:0.490 })],[5,mk(STAND,N.s,{ puff:0.6, hdz:0.315 })]] },
     { id:'stand', n:3, ms:900, loop:1, surface:'wading', gull:'stand', motion:{ v:0, vz:0, alt:[0,0], note:'in the shallows, still, looking about' },
@@ -62,12 +64,12 @@
     { id:'poise', n:2, ms:800, loop:1, surface:'wading', gull:'stand', motion:{ v:0, vz:0, alt:[0,0], cycles:[2,6], note:'frozen over a fish, neck drawn back like a spring' },
       pose:i=>hunt({ hdy:0.190-0.016*i, hdz:0.160-0.012*i, hp:-0.42-0.12*i }) },
     { id:'strike', n:4, ms:90, surface:'wading', gull:'peck', motion:{ v:0, vz:0, alt:[0,0], next:'swallow', ring_frame:2, note:'f1 the lunge, f2 the bill under the water (smallest burst of splashRig.js at the bill), f3 out again with the fish' },
-      keys:[[0,hunt({ hdy:0.150, hdz:0.170, hp:-0.60 })],[1,hunt({ pitch:0.06, hdy:0.390, hdz:-0.090, na:0.05, ne:-0.80, hp:-0.85, z:0.480 })],[2,hunt({ pitch:-0.08, hdy:0.420, hdz:-0.245, na:-0.10, ne:-1.00, hp:-1.00, z:0.470 })],[3,hunt({ pitch:0.26, hdy:0.260, hdz:0.190, na:0.30, ne:0.35, hp:-0.12, fish:1, z:0.500 })]] },
+      keys:[[0,hunt({ hdy:0.150, hdz:0.170, hp:-0.60 })],[1,hunt({ pitch:0.06, hdy:0.390, hdz:-0.090, na:0.05, ne:-0.80, hp:-0.85, z:0.480 })],[2,hunt({ pitch:-0.08, hdy:0.420, hdz:-0.245, na:-0.10, ne:-1.00, hp:-1.00, z:0.470 })],[3,hunt({ pitch:0.24, hdy:0.272, hdz:0.165, na:0.30, ne:0.35, hp:-0.12, fish:1, z:0.500 })]] },
     { id:'roost', n:2, ms:1100, loop:1, surface:'perch', gull:'perch', motion:{ v:0, vz:0, alt:[0,0], note:'dry and hunched, neck sunk between the shoulders' },
       pose:i=>mk(STAND,N.hunch,{ pitch:0.62, z:0.515, fl:[0.012,0], fr:[0.012,0], hy:[0,0.40][i], hdz:[0.115,0.122][i], puff:0.3 }) },
     // ---- new states ----
-    { id:'swallow', n:4, ms:420, surface:'wading', gull:'stand', motion:{ v:0, vz:0, alt:[0,0], next:'stand', hold_frame:1, note:'THE PICTURE goes on: the fish held crosswise (f0, f1), bill up, down it goes' },
-      keys:[[0,st({ hdy:0.200, hdz:0.290, hp:-0.05, fish:1 })],[1,st({ hdy:0.190, hdz:0.310, hp:0.10, fish:1 })],[2,st({ hdy:0.120, hdz:0.380, na:0.8, ne:1.2, hp:1.00 })],[3,st({ hdy:0.135, hdz:0.345, na:0.5, ne:0.75, hp:0.30, puff:0.5, hy:0.2 })]] },
+    { id:'swallow', n:4, ms:420, surface:'wading', gull:'stand', motion:{ v:0, vz:0, alt:[0,0], next:'stand', hold_frame:1, note:'THE PICTURE goes on: the fish held crosswise (f0, f1), then bill up and down it goes, head first (f2)' },
+      keys:[[0,st({ hdy:0.200, hdz:0.290, hp:-0.05, fish:1 })],[1,st({ hdy:0.190, hdz:0.310, hp:0.10, fish:1 })],[2,st({ hdy:0.120, hdz:0.380, na:0.8, ne:1.2, hp:1.00, fish:2 })],[3,st({ hdy:0.135, hdz:0.345, na:0.5, ne:0.75, hp:0.30, puff:0.5, hy:0.2 })]] },
     { id:'stand_dry', n:2, ms:900, loop:1, surface:'ground', gull:'stand', motion:{ v:0, vz:0, alt:[0,0], note:'on sand, mud or grass' },
       pose:i=>dryst({ hy:[0,-0.45][i], hdz:[0.330,0.338][i] }) },
     { id:'walk_dry', n:8, ms:190, loop:1, surface:'ground', gull:'walk', motion:{ v:0.42, vz:0, alt:[0,0], note:'long slow strides on dry ground; the head waits, then thrusts' },
@@ -86,19 +88,21 @@
       keys:[[0,st({ hdy:0.135, hdz:0.400, na:0.7, ne:0.95 })],[1,st({ hdy:0.155, hdz:0.350, na:0.38, ne:0.68, puff:0.9 })]] },
   ];
   const SP={
-    file:'heronIsoRig.js', global:'HeronIso', cell:[64,96], pivotY:72, rest:'stand', BODY, MATS, CLIPS, edgeDrop:1,
+    file:'heronIsoRig.js', global:'HeronIso', cell:[64,96], pivotY:72, rest:'stand', BODY, MATS, CLIPS, edgeDrop:1, billEdge:1,
     TRUNK:{ nose:0.030, rump:0.05, st:[[0.200,0.044,0.050,-0.055],[0.140,0.072,0.078,-0.085],[0.050,0.088,0.090,-0.100],[-0.050,0.080,0.084,-0.090],[-0.150,0.056,0.062,-0.058],[-0.220,0.034,0.036,-0.030]], mat:(i,s)=> i===0?'neck':s>-0.35?'grey':'slate' },
     NECK:{ seg:9, r:t=>t<0.35?0.050-0.048*t:0.0332-0.010*(t-0.35), mat:(t,s)=>'neck' },
     HEAD:{ root:[0,0.185,0.020], follow:0.55, r:0.046, l:1.30, w:0.95, mat:()=>'white', eye:[0.026,-0.004], eyeSee:0.16, eyeTone:2, tip:[0,0.195,-0.008],
       bill:(r)=>[{ a:[0,0.050,0.000],b:[0,0.190,-0.004],mat:'bill',tone:2 }],
       // the stripe: from over the eye back into the plume, one line a side, and the plume behind
       lines:[{ a:[0.040,0.000,0.012],b:[0.026,-0.075,0.004],n:[0.95,-0.20,0.25],mat:'stripe',tone:1,part:'stripe',bias:0.03,see:0.02 },{ a:[-0.040,0.000,0.012],b:[-0.026,-0.075,0.004],n:[-0.95,-0.20,0.25],mat:'stripe',tone:1,part:'stripe',bias:0.03,see:0.02 },{ a:[0,-0.066,0.000],b:[0,-0.120,-0.024],mat:'stripe',tone:1,part:'stripe',bias:0.01 }] },
-    WING:{ root:[0.066,0.110,0.050], arm:0.27, fore:0.31, hand:0.28, chord:[0.27,0.29,0.27,0.22,0.09], lead:0.30, covert:0.52,
-      under:(i,j)=>j===0&&i<3?'grey':'slate', upper:(i,j)=>j===0&&i<3?'grey':'slate',
+    WING:{ root:[0.066,0.110,0.050], arm:0.27, fore:0.31, hand:0.28, chord:[0.310,0.330,0.255,0.180,0.080], lead:0.30, covert:0.52, bend:[-0.34,-0.06,0.34], rows:[0,0.22,0.60,1],
+      fingers:{ n:3, fan:0.10, w:0.046, len:[1.24,1.26,0.98] },
+      // from above: grey edge, pale coverts, and the dark flight feathers along the trailing edge and round the tip; from below all dull
+      upper:(i,j)=>i>=3?'slate':['grey','pale','slate'][j], under:(i,j)=>i>=3?'slate':['slate','grey','dull'][j],
       shell:[[0.170,0.030,0.066,0.072,0.044,0.080,0.000],[0.090,0.012,0.098,0.092,0.062,0.102,-0.030],[-0.030,0.008,0.098,0.092,0.058,0.100,-0.040],[-0.150,0.006,0.080,0.070,0.048,0.078,-0.030],[-0.250,0.005,0.054,0.040,0.034,0.046,-0.014],[-0.310,0.003,0.036,0.014,0.024,0.016,0.004]],
       shellMat:(i,j)=> i>=4||(i>=2&&j===3)?'slate':'grey' },
     TAIL:{ y:-0.200, z:0.010, len:0.120, quads:(t)=>{ const w=0.034+0.050*t; return [{ p:[[-0.028,0],[0.028,0],[w,0.12],[-w,0.12]], mat:'grey' }]; } },
-    LEG:{ hip:[0.036,-0.040,-0.060], up:0.250, low:0.250, track:0.042, foot:[0.060,0.05], tone:2 }, fish:0.13,
+    LEG:{ hip:[0.036,-0.040,-0.060], up:0.250, low:0.250, track:0.042, foot:[0.060,0.05], tone:2, trail:1 }, fishAt:[0.186,0.180],
     creature:{ label:BODY.label, species_id:'bird.great_blue_heron', length_m:1.17, wingspan_m:1.83, mass_kg:2.4, stands_m:1.1, body_centre_z:{ stand:0.52 }, footprint_m:{ stand:[0.25,0.45], wings_open:[1.83,0.6] } },
     TRANSITIONS:[['stand','stalk'],['stalk','stand'],['stand','poise'],['stalk','poise'],['poise','strike'],['poise','stalk'],['poise','stand'],['strike','swallow'],['strike','stand'],['swallow','stand'],['stand','takeoff'],['stalk','takeoff'],['poise','takeoff'],['roost','takeoff'],['stand_dry','takeoff'],['takeoff','fly'],
       ['fly','glide'],['glide','fly'],['fly','land'],['glide','land'],['land','stand'],['land','roost'],['land','stand_dry'],['stand','stand_dry'],['stand_dry','stand'],['stand_dry','walk_dry'],['walk_dry','stand_dry'],['walk_dry','stalk'],['stalk','walk_dry'],['stand_dry','preen'],['preen','stand_dry'],['stand_dry','roost'],['roost','stand_dry'],
@@ -125,12 +129,14 @@
   // ---- poses ----------------------------------------------------------------------------------------
   // All angles are radians. BODY FRAME: +x right wing, +y bill, +z up. pitch/roll turn the trunk; z is its centre over the
   // contact plane. HEAD: hdy/hdz is the head's place from the neck root in the LEVEL frame (so the head stays quiet while the
-  // trunk pitches), hy its yaw, hp the bill's rise, na/ne the angle at which the neck leaves the trunk and reaches the head.
+  // trunk pitches), hy its yaw, hp the bill's rise, na/ne the angle at which the neck leaves the trunk and reaches the head, nk how far it goes that way before it turns.
   // WINGS: f = 1 is the folded wing (a shell on the flank); below that the wing is open: dh/eh/ph the rise of arm, forearm
   // and hand, sw/es/hs their sweep back, ck the chord, lk the length, wp the wing's own pitch (null = the trunk's).
+  // WING.bend adds to sw/es/hs of every open wing (the arm forward, the hand back: the bend at the wrist). WING.rows cuts the wing into
+  // more rows of feathers than two; WING.fingers opens the tip into separate feathers.
   // wL/wR override one side. TAIL: tl spread, ta bend up. LEGS: lm 0 tucked, 1 planted (fl/fr = [y, z] of each sole on the
   // contact plane), 2 hanging (ha swing, he reach), 3 trailing. fish: a small plain silver fish across the bill.
-  const BASE = { pitch:0, roll:0, z:0, hdy:0.1, hdz:0.1, hx:0, hy:0, hp:0, na:0.6, ne:0.6, f:1, dh:0, eh:0, ph:0, sw:0.1, es:0.1, hs:0.2, ck:1, lk:1, wp:null,
+  const BASE = { pitch:0, roll:0, z:0, hdy:0.1, hdz:0.1, hx:0, hy:0, hp:0, na:0.6, ne:0.6, nk:0.42, f:1, dh:0, eh:0, ph:0, sw:0.1, es:0.1, hs:0.2, ck:1, lk:1, wp:null,
     tl:0, ta:0, lm:0, fl:[0,0], fr:[0,0], ha:0, he:1, sl:0, waterZ:null, fish:0, gape:0, wL:null, wR:null, puff:0 };
   function mix(a,b,t){   // blend two poses; switches (lm, waterZ, fish) change at the later key
     const o={}; for (const k of Object.keys(b)){ const p=a[k], q=b[k];
@@ -166,6 +172,11 @@
     r.anim=anim; r.outline=opts.outline===true||(opts.outline==null&&KEYLINE_DEFAULT); r.flat=opts.flat!=null?!!opts.flat:FLAT_TONES.on;
     r.waterZ=opts.waterZ!==undefined?opts.waterZ:(p.waterZ!==undefined?p.waterZ:null); return r; }
 
+  // the small fish, [right, down, tone] in pixels from where the bill holds it: a dark back, a pale belly, a forked tail
+  const FISH={ side:[[1,-1,2],[0,-1,3],[0,0,3],[1,0,3],[2,0,2],[0,1,3],[1,1,2],[0,2,2],[-1,3,2],[0,3,2],[-2,4,2],[0,4,2]],
+    end:[[-3,0,3],[-2,-1,1],[-2,0,3],[-1,-1,1],[-1,0,3],[-1,1,3],[0,-1,1],[0,0,3],[1,0,1],[2,-1,1],[2,0,1],[3,-1,1],[3,1,1],[2,1,1]],
+    down:[[0,0,3],[1,0,2],[0,-1,3],[1,-1,2],[0,-2,2],[-1,-3,2],[0,-3,2],[1,-3,2],[-1,-4,2],[1,-4,2]] };
+
   // ---- geometry -------------------------------------------------------------------------------------
   // F: faces { v, n (one normal a corner, or none = flat), mat, matBack, ds (seen from both sides), part }.
   // L: drawn lines { a, b, mat, tone, part, bias }: legs, bill, stripes. One pixel wide, never lost between pixel centres.
@@ -197,11 +208,13 @@
     const HD=SP.HEAD, root=T(HD.root), cy_=Math.cos(r.hy), sy_=Math.sin(r.hy);
     const off=(y,z,x)=>[root[0]+(x||0)*cy_-y*Math.sin(r.hy*HD.follow), root[1]+(x||0)*sy_+y*Math.cos(r.hy*HD.follow), root[2]+z];
     const hc=off(r.hdy,r.hdz,r.hx);
+    // coming at us, a sitting bird's head falls right on its breast from this high camera: HEAD.front lifts it (metres) by as much as it faces us
+    if (B&&HD.front) hc[2]+=HD.front*r.f*Math.pow(Math.max(0,sy_*B.stt-cy_*B.ct),3)*Math.max(0,Math.cos(r.pitch))*clamp(r.hdz/0.06,0,1);
     if (B){   // the head's centre is set on a pixel, so eye, bill and stripes keep their pixels from frame to frame
       const v=projVert(hc[0]*SC,hc[1]*SC,hc[2]*SC,B), dx=(Math.round(v.sx-0.5)+0.5-v.sx)/S/SC, du=(v.sy-Math.round(v.sy-0.5)-0.5)/S/SC, yr=du*B.se; hc[0]+=dx*B.ct+yr*B.stt; hc[1]+=-dx*B.stt+yr*B.ct; hc[2]+=du*B.ce; }
     const hd=[-sy_*Math.cos(r.hp), cy_*Math.cos(r.hp), Math.sin(r.hp)], hu=[sy_*Math.sin(r.hp), -cy_*Math.sin(r.hp), Math.cos(r.hp)], hr=[cy_,sy_,0];
     const HP=(x,y,z)=>[hc[0]+hr[0]*x+hd[0]*y+hu[0]*z, hc[1]+hr[1]*x+hd[1]*y+hu[1]*z, hc[2]+hr[2]*x+hd[2]*y+hu[2]*z];
-    const back=HP(0,-HD.r*0.35,-HD.r*0.25), len=Math.hypot(...sub(back,root)), k=len*0.42;
+    const back=HP(0,-HD.r*0.35,-HD.r*0.25), len=Math.hypot(...sub(back,root)), k=len*r.nk;
     const P1=[root[0],root[1]+Math.cos(r.na)*k,root[2]+Math.sin(r.na)*k], yawN=(p)=>p;
     const nd=[-sy_*Math.cos(r.ne), cy_*Math.cos(r.ne), Math.sin(r.ne)], P2=[back[0]-nd[0]*k, back[1]-nd[1]*k, back[2]-nd[2]*k];
     const NN=SP.NECK.seg, bez=(t)=>{ const u=1-t; return [0,1,2].map(i=>u*u*u*root[i]+3*u*u*t*P1[i]+3*u*t*t*P2[i]+t*t*t*back[i]); };
@@ -217,7 +230,11 @@
     bl(HD.bill(r)); anchors.bill=HP(...HD.tip);
     for (const o of (HD.lines||[])) if (!o.side || true) marks.push(A({},o,{a:HP(...o.a),b:HP(...o.b),nrm:o.n?[0,1,2].map(m=>hr[m]*o.n[0]+hd[m]*o.n[1]+hu[m]*o.n[2]):null}));
     const eyes=[1,-1].map(s=>({ p:HP(s*HD.r*HD.w*0.95, HD.eye[0], HD.eye[1]), n:[0,1,2].map(m=>hr[m]*s*0.94+hd[m]*0.34+hu[m]*0.10) }));
-    if (r.fish>0.5){ const fl=SP.fish||0.11, t=HP(0,HD.tip[1]*0.82,HD.tip[2]-0.005); const a=[t[0]-hr[0]*fl*0.5,t[1]-hr[1]*fl*0.5,t[2]-0.012], b=[t[0]+hr[0]*fl*0.5,t[1]+hr[1]*fl*0.5,t[2]-0.012];
+    if (r.fish>0.5&&SP.fishAt){   // a fish drawn pixel by pixel, so that its tail is there from every side: 1 = held across the bill, 2 = going down head first
+      const b0=B||camBasis({}), at2=(p,x,y)=>[p[0]+(x*b0.ct-y*b0.se*b0.stt)/S/SC,p[1]+(-x*b0.stt-y*b0.se*b0.ct)/S/SC,p[2]-y*b0.ce/S/SC], bx=hd[0]*b0.ct-hd[1]*b0.stt, down=r.fish>1.5, end=Math.abs(bx)<0.2;
+      const p=down?HP(...HD.tip):HP(0,SP.fishAt[end?1:0],-0.004), sx=bx<-0.2?-1:1;
+      for (const [x,y,t] of FISH[down?'down':end?'end':'side']){ const q=at2(p,x*sx,y); L.push({a:q,b:q,mat:'fish',tone:t,part:'fish',bias:0.09}); } }
+    else if (r.fish>0.5){ const fl=SP.fish||0.11, t=HP(0,HD.tip[1]*0.82,HD.tip[2]-0.005); const a=[t[0]-hr[0]*fl*0.5,t[1]-hr[1]*fl*0.5,t[2]-0.012], b=[t[0]+hr[0]*fl*0.5,t[1]+hr[1]*fl*0.5,t[2]-0.012];
       L.push({a,b,mat:'fish',tone:3,part:'fish',bias:0.09}); L.push({a:[a[0],a[1],a[2]-0.02],b:[t[0],t[1],t[2]-0.032],mat:'fish',tone:1,part:'fish',bias:0.085}); }
 
     // wings
@@ -234,16 +251,20 @@
       const pitch=w.wp==null?r.pitch:w.wp, sh=T(sh0), lk=w.lk*(1-0.35*clamp(w.f,0,1));
       const dirOf3=(sw,dh)=>rot([s*Math.cos(sw)*Math.cos(dh), -Math.sin(sw)*Math.cos(dh), Math.sin(dh)],pitch,r.roll), chd=(sw)=>rot([s*Math.sin(sw),Math.cos(sw),0],pitch,r.roll);
       const add=(p,d,l)=>[p[0]+d[0]*l,p[1]+d[1]*l,p[2]+d[2]*l], fd=clamp(w.f,0,1);
-      const swA=lerp(w.sw,1.15,fd), swE=lerp(w.es,-0.75,fd), swH=lerp(w.hs,1.45,fd);
+      const bd=WG.bend||[0,0,0], swA=lerp(w.sw+bd[0],1.15,fd), swE=lerp(w.es+bd[1],-0.75,fd), swH=lerp(w.hs+bd[2],1.45,fd);
       const el=add(sh,dirOf3(swA,w.dh),WG.arm*lk), wr=add(el,dirOf3(swE,w.eh),WG.fore*lk), mh=add(wr,dirOf3((swE+swH*2)/3,(w.eh+w.ph*2)/3),WG.hand*0.5*lk), tp=add(mh,dirOf3(swH,w.ph),WG.hand*0.5*lk);
       const pts=[sh,el,wr,mh,tp], cds=[chd(lerp(swA,0,0.6)),chd((swA*0.4+swE*0.6)*0.7),chd((swE+swH)/2*0.8),chd(swH*0.9),chd(swH)], C=WG.chord.map(c=>c*w.ck);
       const at=(i,t)=>{ const c=C[i]; return add(pts[i],cds[i],lerp(c*WG.lead,-c*(1-WG.lead),t)); };   // t 0 leading edge .. 1 trailing edge
-      const rowsT=[0,WG.covert,1];
-      for (let i=0;i<4;i++) for (let j=0;j<2;j++){ const v=[at(i,rowsT[j]),at(i+1,rowsT[j]),at(i+1,rowsT[j+1]),at(i,rowsT[j+1])];
-        F.push({v:s>0?v:v.slice().reverse(),mat:WG.under(i,j),matBack:WG.upper(i,j),ds:1,part:'wing'+s,b:0,db:-0.01}); }
-      for (let i=0;i<4;i++) L.push({a:at(i,0.3),b:at(i+1,0.3),mat:WG.upper(i,0),tone:1,part:'spar',fill:true});   // a wing seen edge on stays one unbroken line
+      const rowsT=WG.rows||[0,WG.covert,1], FG=WG.fingers, NS=FG?3:4;
+      const sheet=(v,i,j)=>F.push({v:s>0?v:v.slice().reverse(),mat:WG.under(i,j),matBack:WG.upper(i,j),ds:1,part:'wing'+s,b:0,db:-0.01});
+      for (let i=0;i<NS;i++) for (let j=0;j+1<rowsT.length;j++) sheet([at(i,rowsT[j]),at(i+1,rowsT[j]),at(i+1,rowsT[j+1]),at(i,rowsT[j+1])],i,j);
+      let lead=null, far=tp; if (FG) for (let k=0;k<FG.n;k++){   // the tip: single feathers fanned back from the hand, the first the longest but one
+        const a0=at(3,k/FG.n), a1=at(3,(k+1)/FG.n), a=swH+(k-0.5)*FG.fan*(1-fd), l=WG.hand*0.5*lk*FG.len[k], d=dirOf3(a,w.ph), c=chd(a), m=add([0,1,2].map(q=>(a0[q]+a1[q])/2),d,l), h=FG.w/2;
+        sheet([a0,add(m,c,h),add(m,c,-h),a1],3,k); if (!lead) lead=[a0,m]; if (k===1) far=m; }
+      for (let i=0;i<NS;i++) L.push({a:at(i,0.3),b:at(i+1,0.3),mat:WG.upper(i,0),tone:1,part:'spar',fill:true});   // a wing seen edge on stays one unbroken line
+      if (lead) L.push({a:lead[0],b:lead[1],mat:WG.upper(3,0),tone:1,part:'spar',fill:true});
       if (WG.spot){ const [t0,t1]=WG.spot; const a=[0,1,2].map(m=>lerp(mh[m],tp[m],t0)), b=[0,1,2].map(m=>lerp(mh[m],tp[m],t1)); marks.push({a,b,mat:WG.spotMat,tone:3,part:'spot',only:WG.spotOn,bias:0.03}); }
-      anchors[s<0?'wingL':'wingR']=tp; anchors[s<0?'wristL':'wristR']=wr; }
+      anchors[s<0?'wingL':'wingR']=far; anchors[s<0?'wristL':'wristR']=wr; }
 
     // tail
     const TL=SP.TAIL, ct=Math.cos(r.ta), st=Math.sin(r.ta), tp=(x,d)=>T([x,TL.y-d*ct,TL.z+d*st]);
@@ -257,10 +278,10 @@
           const bx=[0,-1,0], dot=bx[1]*u[1], pv=unit([-u[0]*dot,-1-u[1]*dot,-u[2]*dot]); ank=[0,1,2].map(m=>hip[m]+u[m]*a*q+pv[m]*h); }
         else if (r.lm===2){ const a1=r.ha-0.30, a2=r.ha+0.20, e=r.he; ank=[hip[0],hip[1]+Math.sin(a1)*LG.up*e,hip[2]-Math.cos(a1)*LG.up*e]; foot=[hip[0]+s*0.01,ank[1]+Math.sin(a2)*LG.low*e,ank[2]-Math.cos(a2)*LG.low*e]; }
         else { ank=T([s*LG.hip[0]*0.6,LG.hip[1]-LG.up,LG.hip[2]+0.02]); foot=T([s*LG.hip[0]*0.5,LG.hip[1]-LG.up-LG.low,LG.hip[2]+0.035]); toe=false; }
-        const far=s*Math.sign(1)>0?0:0;
+        const lt=r.lm===3&&LG.trail!=null?LG.trail:LG.tone;
         if (LG.thigh) L.push({a:hip,b:ank,mat:LG.thigh,tone:2,part:'leg'+s,bias:0.0});
-        else L.push({a:hip,b:ank,mat:'leg',tone:LG.tone,part:'leg'+s,bias:0.0});
-        L.push({a:ank,b:foot,mat:'leg',tone:LG.tone,part:'leg'+s,bias:0.0});
+        else L.push({a:hip,b:ank,mat:'leg',tone:lt,part:'leg'+s,bias:0.0});
+        L.push({a:ank,b:foot,mat:'leg',tone:lt,part:'leg'+s,bias:0.0});
         if (toe && LG.foot){ const [fl,fw]=LG.foot; if (LG.web) F.push({v:[[foot[0]-fw*0.2,foot[1]-0.02,foot[2]+0.002],[foot[0]+fw*0.2,foot[1]-0.02,foot[2]+0.002],[foot[0]+fw/2,foot[1]+fl,foot[2]+0.002],[foot[0]-fw/2,foot[1]+fl,foot[2]+0.002]],mat:'leg',matBack:'leg',ds:1,part:'foot'+s,b:-9+LG.tone,db:0,fixed:LG.tone});
           L.push({a:[foot[0],foot[1]-0.01,foot[2]],b:[foot[0],foot[1]+fl,foot[2]],mat:'leg',tone:LG.tone,part:'leg'+s,bias:0.0}); }
         anchors[s<0?'footL':'footR']=foot; } }
@@ -302,6 +323,11 @@
     for (const l of G.L.filter(l=>l.fill)) line(l);
     for (const l of G.L.filter(l=>/leg/.test(l.part))) line(l);
     for (const l of G.L.filter(l=>!l.fill&&!/leg/.test(l.part))) line(l);
+    // the bill's shaded edge: where it stands free over the ground, one row of its darkest step goes under it (beside it, away from
+    // the light, when it points up or down), or a yellow bill is lost on sand
+    if (SP.billEdge&&seen.bill){ const q=seen.bill, X=q.map(p=>p[0]), Y=q.map(p=>p[1]), up=Math.max(...Y)-Math.min(...Y)>Math.max(...X)-Math.min(...X), e=[];
+      for (const side of [up,!up]) if (!e.length&&(side===up||Math.max(...X)>Math.min(...X))) for (const [x,y] of q){ const i=y*W+x, j=side?i+1:i+W; if ((side?x+1<W:y+1<H)&&!mat[j]&&/bill/.test(mat[i])&&!e.some(k=>k[1]===j)) e.push([i,j]); }
+      for (const [i,j] of e){ mat[j]=mat[i]; tone[j]=0; dep[j]=dep[i]; zw[j]=zw[i]; prt[j]=-2; lock[j]=1; } if (e.length===1) tone[e[0][0]]=0; }
     for (const m of G.marks) if (!m.nrm || vis(m.nrm)>(m.see||0.05)) line(m,m.only);
     for (const e of G.eyes){ if (vis(e.n)<=SP.HEAD.eyeSee || (r.waterZ!=null&&e.p[2]<r.waterZ)) continue; const v=projVert(e.p[0],e.p[1],e.p[2],B), x=Math.round(v.sx-0.5), y=Math.round(v.sy-0.5), i=y*W+x; if (x<0||x>=W||y<0||y>=H||!mat[i]||v.d-0.045>=dep[i]) continue;
       mat[i]='eye'; tone[i]=SP.HEAD.eyeTone; lock[i]=2; note('eye',x,y); }
@@ -322,7 +348,7 @@
     const at=(x,y)=>(x<0||x>=W||y<0||y>=H)?-1:pack[y*W+x], cp=(i,j)=>{ for (let c=0;c<3;c++) rgba[i*4+c]=rgba[j*4+c]; const a=rgba[i*4+3]; pack[i]=a<<24|rgba[i*4]<<16|rgba[i*4+1]<<8|rgba[i*4+2]; };
     for (let pass=0;pass<FLAT_TONES.cleanPasses;pass++){ let ch=0;
       for (let y=0;y<H;y++) for (let x=0;x<W;x++){ const i=y*W+x, c=pack[i]; if (c===-1||lock[i]===2) continue;
-        let twin=false; const near=new Map(); for (let dy=-1;dy<=1;dy++) for (let dx=-1;dx<=1;dx++){ if (!dx&&!dy) continue; const n=at(x+dx,y+dy); if (n===-1) continue; const j=(y+dy)*W+x+dx; if (n===c){ if (lock[j]!==2) twin=true; } else if (lock[j]!==2){ const e=near.get(n)||{n:0,j}; e.n+=(dx&&dy)?1:2; if (!lock[j]) e.n+=0.5; near.set(n,e); } }
+        let twin=false; const near=new Map(); for (let dy=-1;dy<=1;dy++) for (let dx=-1;dx<=1;dx++){ if (!dx&&!dy) continue; const n=at(x+dx,y+dy); if (n===-1) continue; const j=(y+dy)*W+x+dx; if (n===c){ if (lock[j]!==2) twin=true; } else if (lock[j]!==2){ const e=near.get(n)||{n:0,j}; e.n+=((dx&&dy)?1:2)*(lock[j]&&SP.lineWeight||1); if (!lock[j]) e.n+=0.5; near.set(n,e); } }
         let chk=false; if (!lock[i]||pass>=2) for (const [dx,dy] of [[1,1],[-1,1],[1,-1],[-1,-1]]){ const a=at(x+dx,y+dy),b=at(x+dx,y),d=at(x,y+dy); if (a===c&&b!==-1&&b===d&&b!==c) chk=true; }
         // a small island of one tone (one or two pixels) is a dot at 1x too
         if (twin&&!chk&&!lock[i]){ let four=0; for (const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) if (at(x+dx,y+dy)===c||at(x+dx,y+dy)===-1) four++; if (four===0&&pass<2) chk=true; }

@@ -2,7 +2,7 @@
   "schema": "hidden-harbours/creature-gameplay@1",
   "rig": "seagullIsoRig.js",
   "exportSymbol": "SeagullIso",
-  "derivedFromRigSha256": "6203ace018ea48ab33468a7626b2ef17b191beb87ebe243a09dc1865c646c0f0",
+  "derivedFromRigSha256": "08004f20112dc6a732338d5f8c5eea0c01fb13e9ce0ae46e9f0c8d84fd90f15d",
   "units": "metres",
   "frame": {
     "origin": "contact point under the body centre (rock, sand, perch top, water surface; the point straight below when airborne)",
@@ -116,7 +116,12 @@
       ],
       "loop": false,
       "next": "splash",
-      "note": "tips, half folds, goes in bill first; hold f3 until the surface",
+      "hold_frames": [
+        2,
+        3
+      ],
+      "hold_ms": 280,
+      "note": "tips, half folds, goes in bill first; then falls with f2 and f3 in turn (hold_frames, hold_ms each: wings let out a little, drawn in again) until the surface",
       "surface": "air",
       "gull_fallback": "dive",
       "baked_z": [
