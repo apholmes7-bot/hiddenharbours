@@ -85,6 +85,49 @@ namespace HiddenHarbours.World
         [Tooltip("Too much for a dory now; it eases later, but not enough to trust the day.")]
         [TextArea] public string[] StayInEasingLines = Array.Empty<string>();
 
+        [Header("The evening look: the coming night")]
+        [Tooltip("From this hour he speaks of the coming night instead of the day that is over.")]
+        [Range(0f, 24f)] public float NightLookFromHour = 17f;
+
+        [Tooltip("From this hour he already speaks of the coming night if it will be too much for a dory. Set it " +
+                 "to the evening hour to have him wait.")]
+        [Range(0f, 24f)] public float NightWarnFromHour = 12f;
+
+        [Tooltip("The hour of the next morning his night runs to. Before it, he still speaks of the night he is " +
+                 "standing in only until his morning look begins.")]
+        [Range(0f, 12f)] public float NightEndHour = 7f;
+
+        [Tooltip("After midnight he keeps to the night's read until this hour; from it he reads the new day.")]
+        [Range(0f, 12f)] public float MorningFromHour = 4f;
+
+        [Tooltip("How far apart (game hours) he looks through the night for its hardest wind.")]
+        [Range(0.05f, 2f)] public float NightLookStepHours = 0.25f;
+
+        [Header("Night lines ({from} = where the night's hardest wind comes from)")]
+        [Tooltip("A night with nothing in it for a dory at her mooring to feel.")]
+        [TextArea] public string[] NightFairLines = Array.Empty<string>();
+        [Tooltip("Fresh in the night, but not past what a dory can stand.")]
+        [TextArea] public string[] NightFreshLines = Array.Empty<string>();
+        [Tooltip("Too much for a dory in the night.")]
+        [TextArea] public string[] NightTooMuchLines = Array.Empty<string>();
+        [Tooltip("A gale in the night.")]
+        [TextArea] public string[] NightGaleLines = Array.Empty<string>();
+
+        /// <summary>The pool of night lines for the night's hardest wind. Never null.</summary>
+        public string[] NightLines(WindBand worst)
+        {
+            string[] pool;
+            switch (worst)
+            {
+                case WindBand.Light:
+                case WindBand.Moderate: pool = NightFairLines; break;
+                case WindBand.Fresh: pool = NightFreshLines; break;
+                case WindBand.TooMuch: pool = NightTooMuchLines; break;
+                default: pool = NightGaleLines; break;
+            }
+            return pool ?? Array.Empty<string>();
+        }
+
         /// <summary>The pool of now lines for a band. Never null.</summary>
         public string[] NowLines(WindBand band)
         {

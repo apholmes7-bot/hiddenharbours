@@ -46,6 +46,7 @@ namespace HiddenHarbours.World
         /// <summary>Salts that keep the now pick and the outlook pick independent of each other.</summary>
         private const uint NowSalt = 0x9E3779B9u;
         private const uint OutlookSalt = 0x85EBCA6Bu;
+        private const uint NightSalt = 0xC2B2AE35u;
 
         /// <summary>
         /// Today's line for <paramref name="def"/>, from the live services: the environment's wind law,
@@ -58,7 +59,50 @@ namespace HiddenHarbours.World
             IEnvironmentService env = GameServices.Environment;
             IGameClock clock = GameServices.Clock;
             if (!(env is IWaveWindSource wind) || clock == null) return null;
-            return LineFor(def, wind, env.WorldSeed, clock.DayIndex, GameServices.SecondsPerDay);
+            return LineAt(def, wind, env.WorldSeed, clock.TotalSeconds, GameServices.SecondsPerDay);
+        }
+
+        /// <summary>What he says at an hour of the clock: the day in the morning, the coming night in the evening,
+        /// and from noon the coming night already if it will be too much for a dory. Null when he has no words.</summary>
+        public static string LineAt(WeatherReadDef def, IWaveWindSource wind, int worldSeed, double totalSeconds,
+                                    float secondsPerDay)
+        {
+            if (def == null || wind == null || !(secondsPerDay > 0f)) return null;
+            int day = (int)System.Math.Floor(totalSeconds / secondsPerDay);
+            double hour = (totalSeconds / secondsPerDay - day) * 24.0;
+            bool afterMidnight = hour < def.MorningFromHour;
+            bool evening = afterMidnight || hour >= def.NightLookFromHour;
+            if (evening || hour >= def.NightWarnFromHour)
+            {
+                int night = afterMidnight ? day - 1 : day;
+                WindBand worst = NightWorst(def, wind, night, secondsPerDay, out Vector2 hardest);
+                if (evening || worst >= WindBand.TooMuch)
+                {
+                    string[] pool = def.NightLines(worst);
+                    if (pool.Length > 0)
+                        return pool[Pick(worldSeed, night, NightSalt, pool.Length)]
+                            .Replace("{from}", CompassWord(def, FromPointOf(hardest)));
+                }
+            }
+            return LineFor(def, wind, worldSeed, day, secondsPerDay);
+        }
+
+        /// <summary>The hardest wind between one evening and the next morning, single puffs counted: a boat at her
+        /// mooring feels the puff, not the average.</summary>
+        public static WindBand NightWorst(WeatherReadDef def, IWaveWindSource wind, int day, float secondsPerDay,
+                                          out Vector2 hardest)
+        {
+            double perHour = secondsPerDay / 24.0;
+            double from = day * (double)secondsPerDay + def.NightLookFromHour * perHour;
+            double to = (day + 1) * (double)secondsPerDay + def.NightEndHour * perHour;
+            double step = System.Math.Max(0.05, def.NightLookStepHours) * perHour;
+            hardest = Vector2.zero;
+            for (double t = from; t <= to; t += step)
+            {
+                Vector2 w = wind.WaveWindAt(t).Wind;
+                if (w.sqrMagnitude > hardest.sqrMagnitude) hardest = w;
+            }
+            return def.BandOf(hardest.magnitude);
         }
 
         /// <summary>The line for a given day, from any wind source. Null when the asset has no words for
