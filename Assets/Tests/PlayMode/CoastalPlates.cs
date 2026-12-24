@@ -408,6 +408,7 @@ namespace HiddenHarbours.Tests.PlayMode
             }
             Debug.Log($"BIRD CHECK month jumps={jumps} max={max} feet={feet} dry={dry} splash={splash} patter={patter} blink={blink}");
             CheckWarnings(far);
+            cam.transform.position=new Vector3(103,50,-10);
             CheckAllocations(morning,far);
             anchor.enabled=false;
             Step(morning,far);
