@@ -5,7 +5,7 @@
  "hull": "sport_skiff_mk2",
  "label": "Sport skiff II",
  "kind": "open",
- "derivedFromRigSha256": "e63bd4cf450a01118eb86c4d0224bb2253ded88d4776de12d79c46338be52b6b",
+ "derivedFromRigSha256": "7620a6a1f58b15b8127abd4d3626369a5c7d54fd33dc1df38314193853d4dee4",
  "authoring": "Written by the rig: SportSkiffMk2Iso.byId('sport_skiff_mk2').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -383,7 +383,7 @@
    "mast": {
     "x": 0,
     "y": -0.8,
-    "z": 2.6061
+    "z": 2.9161
    }
   }
  },

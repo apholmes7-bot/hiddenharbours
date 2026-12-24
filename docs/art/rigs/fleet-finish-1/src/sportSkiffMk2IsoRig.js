@@ -2,7 +2,8 @@
    'sport_skiff_mk2', an OPEN boat. A moulded hull: chine with its spray rail, a knuckle along the topside, cove and sheer
    band; a moulded sole with a drawn margin and three lids; a console with a wrap-round screen, twin chairs on a leaning
    post, a cushioned bow with its low rail, a hard top on four legs with the dome, the pod and a rack for four rods.
-   Her offsets, wheel, chairs, tubs, motor clamps, mooring points and lamps are those of docs/art/rigs/sportSkiffMk2IsoRig.js;
+   Her offsets, wheel, chairs, tubs, motor clamps, mooring points and sidelights are those of docs/art/rigs/sportSkiffMk2IsoRig.js;
+   the hard top is 0.31 m higher, so that everybody stands under it, and all that is bolted on it has gone up with it;
    the wheel is the same layer in the same cell. Written by checks/build.cjs from src/parts; change the parts, then build.
    Cell 244x216, pivot (122,120), 8 headings, 45 degree steps, 40 degree camera, light from the upper left, flat stepped
    tones, no outline ring, 32 px = 1 m. */
@@ -640,13 +641,13 @@
   const uY=(y)=>clamp01((y+L/2)/L), half=(y)=>inAt(uY(y),DECK)*0.985;
   const bowOf=(sh,u)=>sh-(COAM0+(TOE-COAM0)*Math.pow(clamp01((u-FORE_U)/(1-FORE_U)),0.45)), bowZ=(u)=>bowOf(sheer(u),u), ZBOW=bowOf(sheerT(FORE_U),FORE_U);
   const bw=(u)=>Math.max(0.02,inAt(u,bowZ(u))-0.004), bdy=(u)=>{ const s=fair(u); return s.y+rakeAt(u,fracAtZ(s,bowZ(u))); };
-  const TT={ hx:0.68, ya:-1.30, yf:0.86, z:2.22, th:0.055, ch:0.20, tilt:0.06 }, ttZ=(y)=>TT.z-TT.tilt*((y-TT.ya)/(TT.yf-TT.ya));
+  const TT={ hx:0.68, ya:-1.30, yf:0.86, z:2.53, th:0.055, ch:0.20, tilt:0.06 }, ttZ=(y)=>TT.z-TT.tilt*((y-TT.ya)/(TT.yf-TT.ya));
   const TRANSOM_Z=T[0][5]+T[0][4], MOUNT={ x:0, y:-L/2-0.035, z:TRANSOM_Z }, MOUNTS=[{x:-0.34,y:-L/2-0.055,z:TRANSOM_Z-0.10},{x:0.34,y:-L/2-0.055,z:TRANSOM_Z-0.10}], HELM={ x:0, y:-0.92, z:DECK+0.56 }, PILOT={ x:0, y:-0.62, z:DECK };
   const PAINTER=(()=>{ const u=0.962, s=station(u), z=s.kz+s.dep*0.58; return { x:0, y:s.y+rakeAt(u,fracAtZ(s,z))+0.025, z }; })(), STERN_EYE={ x:0, y:-L/2+0.02, z:T[0][5]+T[0][3]*0.5 };
   const TUBS=[{x:-0.56,y:-2.10,z:DECK},{x:0.56,y:-2.10,z:DECK},{x:0,y:1.28,z:DECK}];
   const NAV={ sideU:0.78, inset:0.08, rise:0.05, white:{ x:0, y:-0.80 }, pole:0.22, poleHalf:0.018, foot:0.18 };
   const navLens=(kind,side)=>{ if(kind==='white') return [NAV.white.x,NAV.white.y,ttZ(NAV.white.y)+NAV.pole+NAV.foot]; const s=station(NAV.sideU); return [side*(s.ws-NAV.inset),s.y,s.kz+s.dep+NAV.rise]; };
-  const DECKLAMP=[0,TT.ya+0.10,ttZ(TT.ya+0.10)-TT.th-0.075], BOW_CLEAT=[0,bdy(0.942)-0.045,bowZ(0.942)+0.05], CLEATS=[['quarter',0.94,-3.00,sheer(0.0714)],['mid',1.06,1.30,sheer(0.686)]];
+  const DECKLAMP=[0,TT.ya+0.10,ttZ(TT.ya+0.10)-TT.th-0.05], BOW_CLEAT=[0,bdy(0.942)-0.045,bowZ(0.942)+0.05], CLEATS=[['quarter',0.94,-3.00,sheer(0.0714)],['mid',1.06,1.30,sheer(0.686)]];
   const WHEEL_HUB = { x:0, y:-0.36, z:1.10 };
   const WHEEL_GEO = { rad:0.180, rimIn:0.150, rake:12, spokes:6, seg:14, hubR:0.054 };
   const WHEEL_LOCK = 1.5;
@@ -757,7 +758,7 @@
     // ---- her lamps ----
     pen.at('hull','fit'); for(const s of [-1,1]) sidelight(pen,LAMPS,s,navLens('side',s),sheerT(NAV.sideU),'cons','moto','a dark hood on a moulded foot screwed to the inside of the rail');
     pen.at('rigging','fit'); lantern(pen,LAMPS,navLens('white'),ttZ(NAV.white.y),'steel','moto','paint','a pole stepped in a plate on the hard top, behind the pod');
-    { const p=DECKLAMP; LAMPS.push({ id:'deck', kind:'deck', pos:p, on:'a bracket under the hard top’s after edge, turned down on the sole' }); pen.span(-0.03,0.03,p[1]-0.03,p[1]+0.03,p[2]+0.03,p[2]+0.085,'steel',-0.4,0.01); pen.block([0,p[1],p[2]+0.015],[0.10,0.05,0.03],'moto',-0.8,0.01); pen.block([0,p[1]-0.045,p[2]-0.012],[0.08,0.014,0.030],'paint',6,0.03,{ lit:LIT.white, lamp:'deck' }); }
+    { const p=DECKLAMP; LAMPS.push({ id:'deck', kind:'deck', pos:p, on:'a bracket under the hard top’s after edge, turned down on the sole' }); pen.span(-0.03,0.03,p[1]-0.03,p[1]+0.03,p[2]+0.03,p[2]+0.058,'steel',-0.4,0.01); pen.block([0,p[1],p[2]+0.015],[0.10,0.05,0.03],'moto',-0.8,0.01); pen.block([0,p[1]-0.045,p[2]-0.012],[0.08,0.014,0.030],'paint',6,0.03,{ lit:LIT.white, lamp:'deck' }); }
   })();
   (function wear(){ const dirt=dirtOf(WF,(y)=>half(y)-0.15), mark=markOf(WF,skin,NSEG), z=DECK+0.005;
     dirt('dmuck',-0.96,-0.36,-2.52,-1.40,0.12,z,-1.1,0.012); dirt('dmuck',0.36,0.96,-2.40,-1.55,0.12,z,-1.1,0.012); dirt('dmuck',-0.96,-0.48,0.20,1.05,0.12,z,-1.1,0.012); dirt('dmuck',0.48,0.96,-0.60,0.35,0.12,z,-1.1,0.012);

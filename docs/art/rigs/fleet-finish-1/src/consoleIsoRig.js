@@ -2,7 +2,8 @@
    'console_iso', an OPEN boat. A workboat's open hull: a long strake line, a painted sheer and a cove line, a planked
    sole and foredeck, a plain console standing on the boards with a hinged locker door, a low framed screen and one lever,
    a pedestal seat, a bench across the stern, a canvas awning on four legs. Her offsets, wheel, seat, tubs, motor clamp,
-   mooring points and lamps are those of docs/art/rigs/consoleIsoRig.js; the wheel is the same layer in the same cell.
+   mooring points and sidelights are those of docs/art/rigs/consoleIsoRig.js; the awning is 0.38 m higher, so that everybody
+   stands under it, and the lantern on it has gone up with it; the wheel is the same layer in the same cell.
    Written by checks/build.cjs from src/parts; change the parts, then build. Cell 244x216, pivot (122,120), 8 headings,
    45 degree steps, 40 degree camera, light from the upper left, flat stepped tones, no outline ring, 32 px = 1 m. */
 (function (root) {
@@ -627,7 +628,7 @@
   const MOUNT={ x:0, y:-L/2-0.03, z:T[0][3]+T[0][2] }, HELM={ x:0, y:-0.86, z:0.68 }, WHEEL_HUB={ x:0, y:-0.31, z:0.95 }, PILOT={ x:0, y:-0.55, z:DECK };
   const PAINTER=(()=>{ const s=station(0.988); return { x:0, y:s.y-0.05, z:s.kz+s.dep*0.42 }; })(), STERN_EYE={ x:0, y:-L/2+0.02, z:T[0][3]+T[0][2]*0.35 };
   const TUBS=[{x:-0.48,y:-1.95,z:DECK},{x:0.48,y:-1.95,z:DECK},{x:0,y:1.30,z:DECK}];
-  const NAV={ sideU:0.80, inset:0.08, rise:0.05, white:{ x:0, y:-1.02 }, ridgeZ:2.035, pole:0.22, poleHalf:0.018, foot:0.18 };
+  const NAV={ sideU:0.80, inset:0.08, rise:0.05, white:{ x:0, y:-1.02 }, ridgeZ:2.415, pole:0.22, poleHalf:0.018, foot:0.18 };
   const navLens=(kind,side)=>{ if(kind==='white') return [NAV.white.x,NAV.white.y,NAV.ridgeZ+NAV.pole+NAV.foot]; const s=station(NAV.sideU); return [side*(s.ws-NAV.inset),s.y,s.kz+s.dep+NAV.rise]; };
   const BOW_CLEAT=[0,3.10,station(0.94).kz+station(0.94).dep+0.033], QUARTER=(()=>{ const s=station(0.11); return [s.ws-TH*1.5,s.y,s.kz+s.dep+0.035]; })();
   const SEAT_Y=-0.86, BENCH_Y=-3.10, COOL={ y:0.82, hx:0.32, hy:0.18, h:0.42 };
@@ -711,9 +712,9 @@
     { const C=COOL, t=DECK+C.h; pen.span(-C.hx,C.hx,C.y-C.hy,C.y+C.hy,DECK,t-0.045,'canv',-0.2,0); pen.span(-C.hx-0.014,C.hx+0.014,C.y-C.hy-0.014,C.y+C.hy+0.014,t-0.045,t,'liner',0.4,0); for(const s of [-1,1]) pen.block([s*C.hx*0.55,C.y+C.hy+0.018,t-0.07],[0.026,0.010,0.028],'moto',0.6,0.02); for(const s of [-1,1]) pen.bar([s*(C.hx+0.018),C.y-0.08,t-0.13],[s*(C.hx+0.018),C.y+0.08,t-0.13],0.018,'moto',0.6,0.02); }
     // ---- the awning: four legs, two hoops, canvas with its seams and a short valance ----
     pen.at('rigging','fit');
-    for(const s of [-1,1]) for(const [ya,yt] of [[-0.88,-0.94],[0.50,0.56]]){ pen.bar([s*0.44,ya,DECK],[s*0.385,yt,1.90],0.026,'moto',0.8,0); pen.block([s*0.44,ya,DECK+0.012],[0.055,0.055,0.012],'moto',-0.6,0.01); }
+    for(const s of [-1,1]) for(const [ya,yt] of [[-0.88,-0.94],[0.50,0.56]]){ pen.bar([s*0.44,ya,DECK],[s*0.385,yt,2.28],0.026,'moto',0.8,0); pen.block([s*0.44,ya,DECK+0.012],[0.055,0.055,0.012],'moto',-0.6,0.01); }
     pen.at('rigging','roof');
-    { const Ya=-1.12, Yf=0.70, X=0.52, XM=0.29, ZE=1.88, ZM=1.985, ZR=2.035, ZS=ZE-0.085, c='canv', up=[0,0,1];
+    { const Ya=-1.12, Yf=0.70, X=0.52, XM=0.29, ZE=2.26, ZM=2.365, ZR=2.415, ZS=ZE-0.045, c='canv', up=[0,0,1];
       for(const [xa,za,xb,zb,b] of [[-X,ZE,-XM,ZM,0.3],[-XM,ZM,0,ZR,0.5],[0,ZR,XM,ZM,0.3],[XM,ZM,X,ZE,0.1]]){ pen.face([[xa,Ya,za],[xb,Ya,zb],[xb,Yf,zb],[xa,Yf,za]],c,b,0,up); pen.face([[xa,Ya,za-0.02],[xb,Ya,zb-0.02],[xb,Yf,zb-0.02],[xa,Yf,za-0.02]],c,-1.4,0,[0,0,-1]);
         for(const y of [Ya+0.10,-0.52,0.10,Yf-0.10]) pen.face([[xa,y-0.017,za+0.003],[xb,y-0.017,zb+0.003],[xb,y+0.017,zb+0.003],[xa,y+0.017,za+0.003]],c,b-1,0.01,up); }
       for(const [y,n] of [[Ya,-1],[Yf,1]]) pen.face([[-X,y,ZS],[X,y,ZS],[X,y,ZE],[XM,y,ZM],[0,y,ZR],[-XM,y,ZM],[-X,y,ZE]],c,-0.5,0.004,[0,n,0]);
@@ -735,7 +736,7 @@
   const { render, renderCut }=layoutOf({ painter:P2, CUTAWAY, faceList, doorFaces, interiorFaces, matsFor:TABLES.matsFor });
   const lampRows=()=>LAMPS.map((l)=>({ id:l.id, kind:l.kind, pos:v3(l.pos), on:l.on }));
   function geometry(){ return { schema:'hidden-harbours/hull-geometry@1', rig:'consoleIsoRig.js', exportSymbol:'ConsoleIso', hull:HULL_ID, units:'metres', frame:FRAME, ids:Object.assign({},LV), roles:Object.assign({},RO), ghostRoles:GHOST_ROLES.slice(), dwlZ:DWL,
-    levels:[{ id:'main_deck', deck:'sole', sole:COCKPIT_Z, ceil:null, kind:'open', soleZ:COCKPIT_Z, ceilingZ:null, ceiling:{ kind:'open', lid:null, note:'an open boat; the awning over the console is canvas, its valance 1.79 m up' } }],
+    levels:[{ id:'main_deck', deck:'sole', sole:COCKPIT_Z, ceil:null, kind:'open', soleZ:COCKPIT_Z, ceilingZ:null, ceiling:{ kind:'open', lid:null, note:'an open boat; the awning over the console is canvas, its valance '+q3(2.215-DECK)+' m over the sole' } }],
     cutaway:JSON.parse(JSON.stringify(CUTAWAY)), lamps:lampRows(),
     parts:[{ id:'wheel', group:'layer', mount:v3([WHEEL_HUB.x,WHEEL_HUB.y,WHEEL_HUB.z]), note:'the wheel is its own layer in her cell (renderWheel, wheelFaces), on the console’s after face' },{ id:'motor', group:'layer', mount:v3([MOUNT.x,MOUNT.y,MOUNT.z]), note:'the outboard is another rig’s layer, clamped to the motor board' },{ id:'awning', group:'level', note:'the awning and its legs are the level rigging: cut key cockpit lifts them' }], states:{} }; }
   function walk(){ const R=WALK.radius, Z=COCKPIT_Z, on=(x,y)=>({ x:q3(x), y:q3(y), z:Z }), sh=sheer(0.5), ys=[-2.71,-2.4,-2.0,-1.5,-1.0,-0.5,0,0.5,1.0,1.4,1.72];

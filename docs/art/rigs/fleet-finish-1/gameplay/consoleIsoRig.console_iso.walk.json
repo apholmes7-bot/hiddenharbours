@@ -5,7 +5,7 @@
  "hull": "console_iso",
  "label": "Console skiff",
  "kind": "open",
- "derivedFromRigSha256": "1a41afd8ca6638d794eed6936f46b61e1443a1fecfc7a6b422fbc9a92bb2973c",
+ "derivedFromRigSha256": "8e550d15b7ba730522fca5a705a67aeeb8184a06ce5c5f9aabee950e0c816374",
  "authoring": "Written by the rig: ConsoleIso.byId('console_iso').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
@@ -389,7 +389,7 @@
    "mast": {
     "x": 0,
     "y": -1.02,
-    "z": 2.435
+    "z": 2.815
    }
   }
  },
