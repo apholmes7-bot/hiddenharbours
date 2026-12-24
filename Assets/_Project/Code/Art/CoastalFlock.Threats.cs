@@ -222,6 +222,14 @@ namespace HiddenHarbours.Art
             if (q.Here && !p.Wing && !q.Wing && !q.Hidden && q.Surface == a.Surface &&
                 d <= pace*sp.react.settle_after_s)
             {
+                if (bird.Fright.Age == 0 && d <= pace*Tick)
+                {
+                    // His plan hardly moved. Take up its pose from here instead of turning on the spot.
+                    bird.Start = p;
+                    bird.Start.X = a.X; bird.Start.Y = a.Y;
+                    bird.End = q;
+                    return;
+                }
                 int dir = BirdHabits.Heading(dx,dy);
                 bird.Start = bird.Schedule.Dress(new(walk,bird.Fright.Age,a.Point,dir,surface:a.Surface));
                 bird.End = d <= pace*Tick ? q : bird.Schedule.Dress(new(walk,bird.Fright.Age+Tick,
