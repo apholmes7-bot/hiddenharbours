@@ -215,4 +215,4 @@ function where(who, day, hour) {
 const clock = h => { const m = Math.floor(h * 60 + 0.5); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
 
 module.exports = { ROOT, DATA, SEED, PER_HOUR, DAYS, TODAY, MEANT, BANDS, DORY_LIMIT, wind, windRead, bandOf, peak, visibility, skyWord, rain, seaState,
-  tide, tideWord, TURNS, PLACES, PEOPLE, where, clock, dist, read };
+  tide, tideWord, TURNS, PLACES, PEOPLE, route, len, where, clock, dist, read };
