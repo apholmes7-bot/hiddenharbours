@@ -358,11 +358,9 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return null;
                 spread++;
             }
-            int across = NotebookPhotoGrid.For(NotebookPhotoPage.Style(def), book.Fit.Cols).Across;
             Debug.Log($"[album plate] screen {Screen.width}x{Screen.height} fit cols {book.Fit.Cols} lines {book.Fit.Lines} " +
-                      $"scale {book.Fit.Scale} across {across} first spread {firstSpreadCards} spreads shot {spread}");
-            Assert.GreaterOrEqual(firstSpreadCards, 2 * across, "two full rows on the first spread");
-            Assert.GreaterOrEqual(firstSpreadCards, 4, "two rows to a leaf, four to a spread");
+                      $"scale {book.Fit.Scale} first spread {firstSpreadCards} spreads shot {spread}");
+            Assert.AreEqual(8, firstSpreadCards, "two rows of two to a leaf");
             Assert.Greater(spread, 1, "ten pictures turn the page");
             book.Close();
             yield return null;
@@ -377,49 +375,21 @@ namespace HiddenHarbours.Tests.PlayMode
             RectTransform bookRect = book.GetComponentsInChildren<RectTransform>(true).First(r => r.name == "Book");
             bookRect.localScale = Vector3.one * fit.Scale;
 
+            // The album's prints: his own picture, straight, at a whole number of pixels, never blurred.
             Image[] cards = book.GetComponentsInChildren<Image>(false)
-                                .Where(i => i.name == NotebookPresenter.PolaroidPieceName).ToArray();
-            Image[] pictures = book.GetComponentsInChildren<Image>(false)
-                                   .Where(i => i.name == NotebookPresenter.PolaroidPicturePieceName).ToArray();
-            Assert.Greater(cards.Length, 0, "a Polaroid card on the page");
-            Assert.AreEqual(cards.Length, pictures.Length, "every card holds its picture");
-            foreach (Image p in pictures)
+                                .Where(i => i.name == NotebookPresenter.PagePhotoPieceName).ToArray();
+            Assert.Greater(cards.Length, 0, "a picture on the page");
+            foreach (Image p in cards)
             {
                 Assert.AreEqual(FilterMode.Point, p.sprite.texture.filterMode, "point filtered, no mixels");
-                Assert.AreEqual(def.ThumbnailWidthPx, Mathf.RoundToInt(p.rectTransform.rect.width));
-                Assert.AreEqual(def.ThumbnailHeightPx, Mathf.RoundToInt(p.rectTransform.rect.height));
+                int scale = Mathf.RoundToInt(p.rectTransform.rect.width) / def.ThumbnailWidthPx;
+                Assert.GreaterOrEqual(scale, 1);
+                Assert.AreEqual(scale * def.ThumbnailWidthPx, Mathf.RoundToInt(p.rectTransform.rect.width));
+                Assert.AreEqual(scale * def.ThumbnailHeightPx, Mathf.RoundToInt(p.rectTransform.rect.height));
+                Assert.AreEqual(Quaternion.identity, p.rectTransform.localRotation, "a straight print");
             }
-            RectTransform card = cards[0].rectTransform;
-            Assert.AreEqual(def.PolaroidWidthPx, Mathf.RoundToInt(card.rect.width));
-            Assert.AreEqual(def.PolaroidHeightPx, Mathf.RoundToInt(card.rect.height));
-
-            // An album: straight cards (a tilt would be mixels), side by side with air, a caption under each.
-            foreach (Image c in cards)
-                Assert.AreEqual(Quaternion.identity, c.rectTransform.localRotation, "a straight card");
-            for (int i = 0; i < cards.Length; i++)
-                for (int j = i + 1; j < cards.Length; j++)
-                {
-                    RectTransform a = cards[i].rectTransform, b = cards[j].rectTransform;
-                    if (a.parent != b.parent ||
-                        !Mathf.Approximately(a.anchoredPosition.y, b.anchoredPosition.y)) continue;
-                    float gap = Mathf.Abs(a.anchoredPosition.x - b.anchoredPosition.x) - def.PolaroidWidthPx;
-                    Assert.GreaterOrEqual(gap, def.PolaroidMinGapPx, "air between two cards in a row");
-                }
-            // What and how many is written on each card's strip, inside the card and clear of its edges; the
-            // day and place sit under it.
-            Text[] onCard = book.GetComponentsInChildren<Text>(false)
-                                .Where(t => t.name == NotebookPresenter.PolaroidCardCaptionPieceName).ToArray();
-            Assert.AreEqual(cards.Length, onCard.Length, "every card has its line written on the strip");
-            foreach (Text t in onCard)
-            {
-                var r = t.rectTransform;
-                Assert.AreEqual(NotebookPresenter.PolaroidPieceName, r.parent.name, "written on the card itself");
-                Assert.IsFalse(t.text.Contains("\n"), "one line, never wrapped");
-                Assert.LessOrEqual(t.text.Length, NotebookPhotoPage.Style(def).OnCardCols, "clipped to the card");
-            }
-            Text[] under = book.GetComponentsInChildren<Text>(false)
-                               .Where(t => t.name == NotebookPresenter.PolaroidCaptionPieceName).ToArray();
-            Assert.GreaterOrEqual(under.Length, cards.Length, "the day and place under each card");
+            int written = book.Drawing.Marks.Count(m => m.Kind == NotebookMarkKind.Text);
+            Assert.GreaterOrEqual(written, 2 * cards.Length, "what is in it, and the day, under each print");
 
             cardsShown(cards.Length);
             RectTransform leaf = book.GetComponentsInChildren<RectTransform>(false).First(r => r.name == "Leaf");

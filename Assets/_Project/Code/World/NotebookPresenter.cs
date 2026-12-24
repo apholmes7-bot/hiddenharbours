@@ -51,7 +51,7 @@ namespace HiddenHarbours.World
     /// can never leave the player unable to walk.</para>
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class NotebookPresenter : MonoBehaviour
+    public sealed partial class NotebookPresenter : MonoBehaviour
     {
         /// <summary>Where the baked pieces live — the kit's own answer, not a second copy of it.</summary>
         public const string ArtFolder = NotebookKit.ArtFolder;
@@ -214,6 +214,7 @@ namespace HiddenHarbours.World
         private void OnDestroy()
         {
             if (_instance == this) _instance = null;
+            ReleasePagePictures();
             ReleasePolaroids();
         }
 
@@ -289,6 +290,7 @@ namespace HiddenHarbours.World
             _notes = notes;
             _flags = flags;
             _caught = caught;
+            _pageSource = null;
 
             // Wired EXPLICITLY, so the runtime defaults stand down — including when an argument is null.
             // A test that wants an empty book must be able to say so, and "you passed nothing" and "you
@@ -401,6 +403,7 @@ namespace HiddenHarbours.World
             _flags = NotebookContentSource.Flags();
             if (_gearSource == null) WireGear(null);
             if (_photos == null) WirePhotos(null);
+            if (_pageSource == null) WirePages(null);
         }
 
         // ---- open / close ----------------------------------------------------------------------------
@@ -504,7 +507,9 @@ namespace HiddenHarbours.World
             // as a fresh push the next time it opens, and the book would open on the wrong tab.
             _lastAxis = Vector2.zero;
 
+            ForgetPlaces();
             if (_root != null) _root.SetActive(false);
+            LetPagesGo();
             EventBus.Publish(new NotebookShown(false));
         }
 
@@ -518,6 +523,7 @@ namespace HiddenHarbours.World
         {
             Fit = FitForScreen();
 
+            string showing = TabIndex < _tabs.Count ? _tabs[TabIndex].Key : null;
             _tabs.Clear();
             IReadOnlyList<NotebookGearHolding> gear = null;
             if (_gearSource != null)
@@ -527,20 +533,24 @@ namespace HiddenHarbours.World
             }
             IReadOnlyList<NotebookPhotoEntry> photos = _photos?.Invoke();
             NotePhotos(photos);
+            IReadOnlyList<CaughtSpeciesEntry> caught = _caught?.Invoke();
             var built = NotebookContent.Build(
                 _quests?.Invoke(), _knowledge?.Invoke(), _notes?.Invoke(), _flags, Fit.Cols,
-                droppedTabs: null, caught: _caught?.Invoke(), gear: gear, gearPage: _gearPage,
-                photos: photos);
-            _tabs.AddRange(built);
+                droppedTabs: null, caught: caught, gear: gear, gearPage: _gearPage,
+                photos: photos, maxTabs: _pageSource != null ? int.MaxValue : NotebookKit.MaxTabs);
+            if (_pageSource != null) built = _pageSource.Weave(built, caught, photos, Fit);
+            _tabs.AddRange(NotebookTabGroups.Arrange(built));
 
             if (_tabs.Count == 0)
             {
                 _spreads = new List<NotebookSpread>();
+                _drawings = Array.Empty<NotebookPageDrawing>();
                 return;
             }
 
-            TabIndex = Mathf.Clamp(TabIndex, 0, _tabs.Count - 1);
-            _spreads = NotebookLayout.Paginate(_tabs[TabIndex].Blocks, Fit.Cols, Fit.Lines);
+            int same = showing != null ? TabIndexOf(showing) : -1;
+            TabIndex = same >= 0 ? same : Mathf.Clamp(TabIndex, 0, _tabs.Count - 1);
+            FlowTab();
             SpreadIndex = Mathf.Clamp(SpreadIndex, 0, Mathf.Max(0, _spreads.Count - 1));
         }
 
@@ -567,14 +577,7 @@ namespace HiddenHarbours.World
             int wrapped = ((index % _tabs.Count) + _tabs.Count) % _tabs.Count;
             if (wrapped == TabIndex) return;
 
-            TabIndex = wrapped;
-            SpreadIndex = 0;
-            _spreads = NotebookLayout.Paginate(_tabs[TabIndex].Blocks, Fit.Cols, Fit.Lines);
-            if (IsOpen)
-            {
-                Rebuild();
-                EventBus.Publish(new NotebookPageTurned(true));
-            }
+            OpenAt(wrapped, 0);
         }
 
         /// <summary>Turn a page. Clamped rather than wrapped: running off the end of a book puts you at
@@ -614,7 +617,7 @@ namespace HiddenHarbours.World
             bool wasX = Mathf.Abs(_lastAxis.x) > Off;
             bool wasY = Mathf.Abs(_lastAxis.y) > Off;
 
-            if (!wasY && Mathf.Abs(axis.y) > On) SelectTab(TabIndex + (axis.y > 0f ? -1 : 1));
+            if (!wasY && Mathf.Abs(axis.y) > On) StepChip(axis.y > 0f ? -1 : 1);
             if (!wasX && Mathf.Abs(axis.x) > On) TurnPage(axis.x > 0f ? 1 : -1);
 
             _lastAxis = axis;
@@ -645,7 +648,8 @@ namespace HiddenHarbours.World
         ///
         /// <para><b>The move axis turns pages and picks tabs</b>, through <see cref="DriveAxis"/>, which
         /// is edge-latched: a held key steps once, not once per frame. The claim raised in
-        /// <see cref="Open"/> is what stops the same push also walking the fisher.</para>
+        /// <see cref="Open"/> is what stops the same push also walking the fisher. A mouse or a finger
+        /// presses the stubs, the bottom corners and the lines of a list (<see cref="PressAt"/>).</para>
         /// </summary>
         private void Update()
         {
@@ -677,6 +681,8 @@ namespace HiddenHarbours.World
             if (CancelPressed(kb, pad) || InteractPressed(kb, pad) || OpenKeyPressed(kb)) { Close(); return; }
 
             DriveAxis(ReadAxis(kb, pad));
+            ReadPointer();
+            FollowTheTide();
         }
 
         /// <summary>
@@ -756,17 +762,7 @@ namespace HiddenHarbours.World
             // place — so the old spread would still be parented and drawing while the new one was
             // added under it, and a page turn would show both leaves at once for a frame. Taking them
             // out of the hierarchy now makes the swap atomic; the deferred Destroy still collects them.
-            for (int i = _bookRect.childCount - 1; i >= 0; i--)
-            {
-                GameObject child = _bookRect.GetChild(i).gameObject;
-                child.transform.SetParent(null, false);
-                child.SetActive(false);
-                // Deferred Destroy needs a frame to defer TO. Outside play mode there is not one, and
-                // Unity refuses the call by name — so an EditMode test or an editor preview that opens
-                // the book a second time would log an error rather than redraw. The detach above has
-                // already made the swap atomic; this only chooses who collects the corpses.
-                if (Application.isPlaying) Destroy(child); else DestroyImmediate(child);
-            }
+            TakePiecesDown();
 
             int cols = Fit.Cols, lines = Fit.Lines;
             _bookRect.sizeDelta = new Vector2(NotebookKit.SpreadWidthFor(cols), NotebookKit.SpreadHeightFor(lines));
@@ -774,15 +770,18 @@ namespace HiddenHarbours.World
 
             // The cover, then the two leaves, then the fore-edge stubs.
             AddPiece(_bookRect, "Cover", null, 0, 0,
-                     NotebookKit.SpreadWidthFor(cols), NotebookKit.SpreadHeightFor(lines), CoverInk);
+                     CoverWidth, NotebookKit.SpreadHeightFor(lines), CoverInk);
 
             int inset = NotebookKit.CoverPad + NotebookKit.Edge;
             int pageW = NotebookKit.PageWidthFor(cols), pageH = NotebookKit.PageHeightFor(lines);
 
             NotebookSpread spread = _spreads.Count > 0 ? _spreads[SpreadIndex] : new NotebookSpread();
 
-            DrawLeaf(spread.Left, inset, inset, pageW, pageH, cols, lines);
-            DrawLeaf(spread.Right, inset + pageW + NotebookKit.Gutter, inset, pageW, pageH, cols, lines);
+            NotebookPageDrawing drawing = Drawing;
+            _plain = drawing != null && drawing.Plain;
+            RectTransform left = DrawLeaf(spread.Left, inset, inset, pageW, pageH, cols, lines);
+            RectTransform right = DrawLeaf(spread.Right, inset + pageW + NotebookKit.Gutter, inset, pageW, pageH, cols, lines);
+            if (drawing != null) DrawMarks(drawing, left, right);
 
             DrawTabs(inset + 2 * pageW + NotebookKit.Gutter, inset);
             DrawPageMarks(inset, inset, pageW, pageH);
@@ -806,14 +805,25 @@ namespace HiddenHarbours.World
         /// </summary>
         private void DrawPurse(int x, int y, int pageW)
         {
+            if (Drawing != null)
+            {
+                // A drawn page letters its own heading there, so the purse stands at the leaf's foot.
+                _purseLabel = AddText(_bookRect, PurseLine(), x + NotebookPen.TitleX,
+                                      y + NotebookKit.PageHeightFor(Fit.Lines) - FootHeight,
+                                      pageW - NotebookPen.TitleX - FootMarkLane, InkFaint);
+                return;
+            }
+
             int w = pageW - NotebookKit.PadL - NotebookKit.PadR;
             _purseLabel = AddText(_bookRect, PurseLine(), x + NotebookKit.PadL, y + 2, w,
                                   InkStrong, TextAnchor.UpperRight);
         }
 
-        private void DrawLeaf(NotebookLeaf leaf, int x, int y, int pageW, int pageH, int cols, int lines)
+        private RectTransform DrawLeaf(NotebookLeaf leaf, int x, int y, int pageW, int pageH, int cols, int lines)
         {
             RectTransform page = AddPiece(_bookRect, "Leaf", _stock, x, y, pageW, pageH, PaperInk);
+
+            if (_plain) return page;
 
             // The printed margin rule — the lane the pointing hand rests over.
             AddPiece(page, "MarginRule", null, NotebookKit.PadL + NotebookKit.CursorLane - 1,
@@ -834,7 +844,7 @@ namespace HiddenHarbours.World
                          pageW - 2 * NotebookKit.RuleInset, 1, RuleInk);
             }
 
-            if (leaf == null) return;
+            if (leaf == null) return page;
 
             foreach (NotebookPlacement placement in leaf.Placements)
             {
@@ -898,6 +908,7 @@ namespace HiddenHarbours.World
                              NotebookKit.HeadHeight + placement.Row * NotebookKit.Pitch, 25, 10, GoldInk);
                 }
             }
+            return page;
         }
 
         /// <summary>The name of a drawn picture, and of the paper placeholder drawn where an id has none —
@@ -1079,53 +1090,6 @@ namespace HiddenHarbours.World
         private static void DestroyAsset(UnityEngine.Object o)
         {
             if (Application.isPlaying) Destroy(o); else DestroyImmediate(o);
-        }
-
-        private void DrawTabs(int x, int y)
-        {
-            for (int i = 0; i < _tabs.Count && i < NotebookKit.MaxTabs; i++)
-            {
-                int tabY = y + NotebookKit.TabTop + i * (NotebookKit.TabHeight + NotebookKit.TabGap);
-
-                // ⚠ TabChipWidth, not TabCol: the kit's chip is "the tab column plus the 9 px it
-                // stands proud of the fore-edge", and those 9 px are exactly what a five-character
-                // label needs — ChipChars × CellWidth = 25 px against TabCol's 22 px lane. Drawn at
-                // TabCol, TASKS overflowed its own chip (found on the 2026-08-20 eyeball proofs).
-                // The selected stub is the kit's "on" state: pulled out, inked edge, lit top row. A
-                // tint alone cannot carry it: a baked chip draws white, so the gold never showed.
-                bool on = i == TabIndex;
-                RectTransform chip = AddPiece(_bookRect, "Tab", _tab, on ? x + NotebookKit.TabPull : x, tabY,
-                                              NotebookKit.TabChipWidth, NotebookKit.TabHeight,
-                                              on ? GoldInk : TabInk);
-                if (on) DrawTabOn(chip);
-
-                // The chip clips at the kit's cap, applied here rather than at the model, so the full
-                // label stays readable to anything that wants it.
-                string label = _tabs[i].Label ?? "";
-                if (label.Length > NotebookKit.ChipChars) label = label.Substring(0, NotebookKit.ChipChars);
-
-                AddText(chip, label, NotebookKit.TabPad, NotebookKit.TabPad - 1,
-                        NotebookKit.TabChipWidth - 2 * NotebookKit.TabPad,
-                        i == TabIndex ? InkStrong : Ink);
-            }
-
-            if (_ribbon != null && _tabs.Count > 0)
-            {
-                AddPiece(_bookRect, "Ribbon", _ribbon, x - NotebookKit.RibbonWidth - 1, y, 5, 26, GoldInk);
-            }
-        }
-
-        /// <summary>The "on" stub's ink, drawn over the card in the rig's order: an ink line down the
-        /// end nearest the page and along the top, and a paper-lit row under the top line. Its outer
-        /// end takes the gold band, the one warm accent the shared palette keeps for the selected stub.</summary>
-        private void DrawTabOn(RectTransform chip)
-        {
-            int w = NotebookKit.TabChipWidth, h = NotebookKit.TabHeight;
-            AddPiece(chip, "TabOnGold", null, w - NotebookKit.TabPull, 0, NotebookKit.TabPull, h, GoldInk);
-            AddPiece(chip, "TabOnEdge", null, 0, 0, NotebookKit.Edge, h, InkStrong);
-            AddPiece(chip, "TabOnTop", null, 0, 0, w, NotebookKit.Edge, InkStrong);
-            AddPiece(chip, "TabOnLit", null, NotebookKit.Edge, NotebookKit.Edge,
-                     w - NotebookKit.Edge - NotebookKit.TabPull, NotebookKit.Edge, PaperInk);
         }
 
         private void DrawPageMarks(int x, int y, int pageW, int pageH)
@@ -1404,7 +1368,7 @@ namespace HiddenHarbours.World
         /// open letters them then; an empty register letters nothing).</summary>
         private void EnsureRegisterLabels()
         {
-            if (_bookRect == null) return;
+            if (_bookRect == null || Drawing != null) return;   // a drawn page has its own heading there
             if (_registerLabel == null && !string.IsNullOrEmpty(_registerLine))
                 _registerLabel = AddText(_bookRect, RegisterShown, _leftHeadX, _leftHeadY, _leftHeadW, Ink, TextAnchor.UpperLeft);
             if (_weightLabel == null && (_weight.Value > 0 || _weight.Running))
@@ -1435,6 +1399,8 @@ namespace HiddenHarbours.World
             int w = pageW - NotebookKit.PadL - NotebookKit.PadR;
             _coinFrom = new Vector2(_leftHeadX + _leftHeadW - 8, y + 2 + 2);
             _coinTo = new Vector2(purseX + NotebookKit.PadL + w - 8, y + 2 + 2);
+            if (Drawing != null)
+                _coinTo = new Vector2(purseX + NotebookPen.TitleX, y + NotebookKit.PageHeightFor(Fit.Lines) - FootHeight + 2);
             for (int i = 0; i < n; i++)
             {
                 RectTransform r = AddPiece(_bookRect, "Coin", null, (int)_coinFrom.x, (int)_coinFrom.y, 3, 3, GoldInk);

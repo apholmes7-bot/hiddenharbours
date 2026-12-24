@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2f7d008b77b27cf2f5d7d9dc7b2f4fe, type: 3}
+  m_Name: AtlanticCod
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NotebookAnimalDef
+  Id: notebook_animal.atlantic_cod
+  SubjectId: fish.atlantic_cod
+  Name: 'Atlantic Cod'
+  Chapter: 0
+  Order: 1
+  GrownCm: 0
+  SpanFrom: 0
+  SpanTo: 1
+  ShortText:
+  - 'Lies near bottom.'
+  - 'Fills a hold.'
+  LongText:
+  - 'Lies near bottom, any weather.'
+  - 'This fish built every wharf here.'
+  Plates:
+  - Key: NotebookPages/FishPlate_cod_large
+    Drawn:
+      x: 5
+      y: 22
+      width: 151
+      height: 51
+  - Key: NotebookPages/FishPlate_cod_small
+    Drawn:
+      x: 42
+      y: 36
+      width: 75
+      height: 25
+  Icon:
+    Key: NotebookPages/FishIconCell_cod
+    Drawn:
+      x: 8
+      y: 27
+      width: 41
+      height: 14

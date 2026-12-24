@@ -95,6 +95,8 @@ namespace HiddenHarbours.Tests.EditMode
             foreach (var page in All<QuestDef>()) corpus.AddAsset(page, "Notebook");
             foreach (var page in All<KnowledgePageDef>()) corpus.AddAsset(page, "Notebook");
             foreach (var page in All<NotebookGearPageDef>()) corpus.AddAsset(page, "Notebook");
+            foreach (var page in All<NotebookAnimalDef>()) corpus.AddAsset(page, "Notebook");
+            foreach (var page in All<NotebookHowToDef>()) corpus.AddAsset(page, "Notebook");
             foreach (var exchange in All<ConversationDef>())
                 if (corpus.InsideIds.Contains(exchange.RegionId)) corpus.AddAsset(exchange, "Dialogue");
             foreach (var line in All<InnerVoiceLineDef>())

@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2f7d008b77b27cf2f5d7d9dc7b2f4fe, type: 3}
+  m_Name: NorthernQuahog
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NotebookAnimalDef
+  Id: notebook_animal.northern_quahog
+  SubjectId: fish.northern_quahog
+  Name: 'Northern Quahog'
+  Chapter: 1
+  Order: 2
+  GrownCm: 0
+  SpanFrom: 0
+  SpanTo: 1
+  ShortText:
+  - 'Low on the flat.'
+  - 'Hard shell. Rake.'
+  LongText:
+  - 'Lower on the flat than the clams.'
+  - 'Hard shell. Dig it or rake it.'
+  Plates:
+  - Key: NotebookPages/ShellPlate_northern_quahog_large
+    Drawn:
+      x: 31
+      y: 6
+      width: 98
+      height: 84
+  - Key: NotebookPages/ShellPlate_northern_quahog_small
+    Drawn:
+      x: 39
+      y: 13
+      width: 82
+      height: 70
+  Icon:
+    Key: NotebookPages/ShellIcon_northern_quahog
+    Drawn:
+      x: 1
+      y: 1
+      width: 30
+      height: 26

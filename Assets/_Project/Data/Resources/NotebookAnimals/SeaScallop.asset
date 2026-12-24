@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2f7d008b77b27cf2f5d7d9dc7b2f4fe, type: 3}
+  m_Name: SeaScallop
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NotebookAnimalDef
+  Id: notebook_animal.sea_scallop
+  SubjectId: fish.sea_scallop
+  Name: 'Sea Scallop'
+  Chapter: 1
+  Order: 6
+  GrownCm: 0
+  SpanFrom: 0
+  SpanTo: 1
+  ShortText:
+  - 'Deep gravel beds.'
+  - 'Needs a dredge.'
+  LongText:
+  - 'Off the gravel beds, by dredge.'
+  - 'The meat is what sells.'
+  Plates:
+  - Key: NotebookPages/ShellPlate_sea_scallop_large
+    Drawn:
+      x: 35
+      y: 6
+      width: 90
+      height: 84
+  - Key: NotebookPages/ShellPlate_sea_scallop_small
+    Drawn:
+      x: 40
+      y: 11
+      width: 80
+      height: 74
+  Icon:
+    Key: NotebookPages/ShellIcon_sea_scallop
+    Drawn:
+      x: 1
+      y: 1
+      width: 34
+      height: 32

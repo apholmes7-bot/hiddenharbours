@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b3599a7e6e734d7cdaacdae12655918, type: 3}
+  m_Name: Cook
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NotebookHowToDef
+  Id: notebook_howto.cook
+  Heading: 'PICK AND COOK'
+  Order: 5
+  StepsText:
+  - 'Pick mussels at low water.'
+  - 'Boil them until they open.'
+  - 'One stays shut? Leave it.'
+  Drawings:
+  - 'NotebookPages/HowTo_cook_1'
+  - 'NotebookPages/HowTo_cook_2'
+  - 'NotebookPages/HowTo_cook_3'
+  OwnsGear:
+  - 'gear.mussel_sack'
+  HasPots: []
+  OwnsBoats: []
+  HasCaught:
+  - 'fish.blue_mussel'

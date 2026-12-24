@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2f7d008b77b27cf2f5d7d9dc7b2f4fe, type: 3}
+  m_Name: AtlanticSurfClam
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NotebookAnimalDef
+  Id: notebook_animal.atlantic_surf_clam
+  SubjectId: fish.atlantic_surf_clam
+  Name: 'Atlantic Surf Clam'
+  Chapter: 1
+  Order: 3
+  GrownCm: 0
+  SpanFrom: 0
+  SpanTo: 1
+  ShortText:
+  - 'Clean open sand.'
+  - 'Big low tides.'
+  LongText:
+  - 'Clean sand, right at the edge.'
+  - 'Only on the biggest low tides.'
+  Plates:
+  - Key: NotebookPages/ShellPlate_atlantic_surf_clam_large
+    Drawn:
+      x: 22
+      y: 7
+      width: 116
+      height: 82
+  - Key: NotebookPages/ShellPlate_atlantic_surf_clam_small
+    Drawn:
+      x: 40
+      y: 19
+      width: 80
+      height: 58
+  Icon:
+    Key: NotebookPages/ShellIcon_atlantic_surf_clam
+    Drawn:
+      x: 1
+      y: 1
+      width: 38
+      height: 28

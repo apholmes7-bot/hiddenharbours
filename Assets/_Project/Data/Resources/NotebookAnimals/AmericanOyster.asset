@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2f7d008b77b27cf2f5d7d9dc7b2f4fe, type: 3}
+  m_Name: AmericanOyster
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.NotebookAnimalDef
+  Id: notebook_animal.american_oyster
+  SubjectId: fish.american_oyster
+  Name: 'American Oyster'
+  Chapter: 1
+  Order: 5
+  GrownCm: 0
+  SpanFrom: 0
+  SpanTo: 1
+  ShortText:
+  - 'Out on the reef.'
+  - 'Slow to find.'
+  LongText:
+  - 'Out on the reef, lowest ground.'
+  - 'Slow to come by. Worth the wait.'
+  Plates:
+  - Key: NotebookPages/ShellPlate_american_oyster_large
+    Drawn:
+      x: 10
+      y: 6
+      width: 142
+      height: 84
+  - Key: NotebookPages/ShellPlate_american_oyster_small
+    Drawn:
+      x: 39
+      y: 23
+      width: 83
+      height: 50
+  Icon:
+    Key: NotebookPages/ShellIcon_american_oyster
+    Drawn:
+      x: 1
+      y: 3
+      width: 35
+      height: 20
