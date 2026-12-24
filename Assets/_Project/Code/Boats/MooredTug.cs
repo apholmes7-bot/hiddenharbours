@@ -9,28 +9,39 @@ namespace HiddenHarbours.Boats
     /// from <see cref="GaleLookSettings.StartsAtWind"/>.
     ///
     /// <para><b>The picture only.</b> Her body, her berth, her line's length and where she counts as lying are
-    /// untouched, so boarding and the tide work exactly as before; under the start wind this writes nothing.</para>
+    /// untouched, so boarding and the tide work exactly as before; under the start wind this writes nothing. It is
+    /// an addition to whatever place she is drawn at.</para>
     ///
-    /// <para><b>Never through the pier.</b> A boat with a line out is only ever thrown away from what she is tied
-    /// to, or along it; one with no line drawn lies bow in, and is only ever thrown astern. A neighbour's boat moves along her own keel, which is how she lies to her berth. The
-    /// player's boats lie still in this while he is aboard one: the deck under his feet does not slide.</para>
+    /// <para><b>Never into the pier or the next boat</b>, with neither end of her (<see cref="MooringRoom"/>). A
+    /// boat with a line out is thrown away from what she is tied to, or along it; one with no line drawn lies bow
+    /// in, and is thrown astern; a neighbour's boat on her two lines goes along her keel and a little off. The
+    /// longer she is, the smaller her swing: her ends go no further than her middle does. On the bottom she lies
+    /// still, and the player's boats lie still while he is aboard one.</para>
     ///
     /// <para>Runs after <see cref="BoatWaveMotion"/> has put the picture on her line and before
-    /// <see cref="MeshHullDriver"/> hands it to the renderer.</para>
+    /// <see cref="MeshHullDriver"/> hands it to the renderer. Holds with the game's clock.</para>
     /// </summary>
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-115)]
     public sealed class MooredTug : MonoBehaviour
     {
-        private const float EasePerSecond = 0.5f;
+        private const float EasePerSecond = 0.5f;       // how fast she takes up a new wind
+        private const float SettlePerSecond = 4f;       // how fast she comes to rest when he steps aboard
+        private const float AbeamShare = 0.5f;          // on two lines she goes along more than off
+        private const float LookAgainSeconds = 1f;
+        private const float ReachMarginMetres = 0.15f;
 
         private Transform _visual;
         private MooredBoat _neighbour;
         private BoatMooring _mooring;
         private BoatController _boat;
         private MeshHullDriver _mesh;
-        private double _seconds;   // its own running time: it stops when the game does
+        private HullPresence _hull;
+        private HullTideRide _ride;
+        private readonly MooringRoom _room = new MooringRoom();
+        private double _seconds, _lookAt;   // her own running time: it stops when the game does
         private float _weight;
+        private Vector2 _way;
         private Vector3 _written, _offset;
         private int _seed;
         private bool _playerAboard;
@@ -70,33 +81,72 @@ namespace HiddenHarbours.Boats
         /// <summary>One step. Public so a test can walk a gale without waiting on frames.</summary>
         public void Tick(float dt)
         {
-            _seconds += dt;
             var env = GameServices.Environment;
+            IGameClock clock = GameServices.Clock;
+            if (clock != null && clock.IsPaused)
+            {
+                // The sea stands still under her, so she does too: as she was drawn, on whatever place she has now.
+                if (_visual != null && (_offset != Vector3.zero || YawDegrees != 0f)) Place(_offset, YawDegrees);
+                return;
+            }
+
+            _seconds += dt;
             GaleLookSettings look = GameServices.GaleLook;
-            Vector2 wind = env != null && GameServices.Clock != null ? env.Sample().WindVector : Vector2.zero;
+            Vector2 wind = env != null && clock != null ? LocalWeather.Shade(env.Sample()).WindVector : Vector2.zero;
             float gale = look.Strength01(wind.magnitude);
             if (gale <= 0f && _weight <= 0f && _offset == Vector3.zero) return;   // an ordinary day costs one read
 
             Vector2 way = Vector2.zero;
             bool lying = _visual != null && Lies(wind, out way);
-            _weight = Mathf.MoveTowards(_weight, lying ? gale : 0f, EasePerSecond * dt);
+            if (lying) _way = way;
+            _weight = Mathf.MoveTowards(_weight, lying ? gale : 0f, (lying ? EasePerSecond : SettlePerSecond) * dt);
             if (_weight <= 0f || _visual == null) { Clear(); return; }
+
+            float yawMost = look.BoatYawDegrees;
+            if (_hull != null || TryGetComponent(out _hull))
+            {
+                HullFootprint lies = _hull.Footprint;
+                // Her ends swing no further than her middle is thrown.
+                if (lies.HalfLength > look.BoatSurgeMetres)
+                    yawMost = Mathf.Min(yawMost, Mathf.Asin(look.BoatSurgeMetres / lies.HalfLength) * Mathf.Rad2Deg);
+                if (_seconds >= _lookAt)
+                {
+                    _lookAt = _seconds + LookAgainSeconds;
+                    _room.Look(lies, 2f * look.BoatSurgeMetres + ReachMarginMetres, _hull,
+                               env != null ? env.WaterLevelAt(clock.TotalSeconds) : 0f);
+                    KeepOffHerBerth();
+                }
+            }
 
             float back = GaleBeat.Jerk01(_seconds, _seed, out float side);
             // She lies a little back on a taut line all the while the wind holds, and is thrown the rest.
-            Place(way * (look.BoatSurgeMetres * _weight * (0.15f + 0.85f * back)), look.BoatYawDegrees * _weight * side);
+            Vector2 shift = _way * (look.BoatSurgeMetres * _weight * (0.15f + 0.85f * back));
+            float yaw = yawMost * _weight * side;
+            _room.Fit(ref shift, ref yaw);
+            Place(shift, yaw);
+        }
+
+        /// <summary>At one of the player's berths the wall is known, wherever it is drawn.</summary>
+        private void KeepOffHerBerth()
+        {
+            if (_boat == null || _boat.Berths == null) return;
+            PlayerBerth slot = _boat.Berths.At(_boat.BerthRegionId, transform.position);
+            if (slot != null) _room.KeepOff(slot.NorthHead ? Vector2.right : Vector2.down);
         }
 
         /// <summary>Is she lying at a line with nobody aboard, and which way may the wind throw her?</summary>
         private bool Lies(Vector2 wind, out Vector2 way)
         {
             way = Vector2.zero;
+            if ((_ride != null || TryGetComponent(out _ride)) && _ride.IsAgroundNow()) return false;
+
             // TryGetComponent: asking plainly for a part she has not got makes garbage at every step.
             if ((_neighbour != null || TryGetComponent(out _neighbour)) && _neighbour.isActiveAndEnabled)
             {
                 if (_neighbour.Way != VesselWay.Moored) return false;
-                Vector2 keel = transform.up;
-                way = keel * Mathf.Clamp(Vector2.Dot(wind.normalized, keel), -1f, 1f);
+                Vector2 keel = transform.up, d = wind.normalized;
+                float along = Vector2.Dot(d, keel);
+                way = keel * along + (d - keel * along) * AbeamShare;
                 return true;
             }
 
@@ -147,6 +197,7 @@ namespace HiddenHarbours.Boats
             _offset = Vector3.zero;
             YawDegrees = 0f;
             _weight = 0f;
+            _lookAt = 0;
         }
     }
 }
