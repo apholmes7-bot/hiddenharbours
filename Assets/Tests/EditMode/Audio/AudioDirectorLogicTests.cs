@@ -43,6 +43,23 @@ namespace HiddenHarbours.Tests.Audio
         }
 
         [Test]
+        public void WindTell_IsNeverQuieterThanWhenItBeganAtEight()
+        {
+            // The older rule: from 8 to 16 m/s, quiet again under 6.5.
+            bool before = false, now = false;
+            for (int i = 0; i <= 800; i++)
+            {
+                float w = (i <= 400 ? i : 800 - i) * 0.05f;   // up to 20 and down again
+                before = before ? w > 6.5f : w >= 8f;
+                now = AudioDirectorLogic.TellActive(w, now);
+                float old = before ? UnityEngine.Mathf.Clamp01((w - 8f) / 8f) : 0f;
+                float voice = now ? AudioDirectorLogic.WindTell01(w) : 0f;
+                Assert.GreaterOrEqual(voice, old - Eps, $"quieter at {w:0.00} m/s");
+            }
+            Assert.Greater(AudioDirectorLogic.WindTell01(7.5f), 0f, "and it is heard before it was");
+        }
+
+        [Test]
         public void WindTell01_IsMonotonicNonDecreasing()
         {
             float prev = -1f;

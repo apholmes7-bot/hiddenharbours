@@ -48,9 +48,9 @@ namespace HiddenHarbours.Audio
         // Wind speed (m/s) where the warning STARTS to rise and where it's at FULL voice. The onset
         // sits well below the sea's danger band (the dory works safely to a 'Lively' sea), so the tell
         // is heard while there is still time to run for harbour — audible BEFORE trouble.
-        public const float TellOnsetMs   = 8f;    // ~Beaufort 5 (fresh breeze) — the sea is getting lively
+        public const float TellOnsetMs   = 6f;    // a fresh breeze: the first wind a rowed dory feels
         public const float TellFullMs    = 16f;   // ~Beaufort 7 (near gale) — real trouble
-        public const float TellReleaseMs = 6.5f;  // hysteresis: must drop below this to go quiet again
+        public const float TellReleaseMs = 5.2f;  // hysteresis: must drop below this to go quiet again
 
         // How far the calm ambient bed thins at a full tell (1 = untouched, floor = thinnest).
         public const float CalmBedFloor = 0.35f;
