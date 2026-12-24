@@ -571,10 +571,10 @@ namespace HiddenHarbours.Tests.PlayMode
             {
                 var hen=new BirdHabits(GameServices.Environment.WorldSeed,water.Species.Profile,new[]{water.Site},water.Site,slot,_flock,
                     secondsPerDay:GameServices.SecondsPerDay);
-                for(double t=0;t<7*GameServices.SecondsPerDay;t+=.25)
+                for(double t=0;t<28*GameServices.SecondsPerDay;t+=.25)
                 {
                     double hour=t%GameServices.SecondsPerDay/GameServices.SecondsPerDay*24;
-                    if(hour<8||hour>16)continue;
+                    if(hour<6.5||hour>20)continue;
                     var p=hen.Schedule(t);
                     if(p.State!="splash_hen")continue;
                     var at=new Vector2((float)p.X,(float)p.Y);
@@ -583,6 +583,7 @@ namespace HiddenHarbours.Tests.PlayMode
                     yield break;
                 }
             }
+            Assert.Fail("no hen comes down by daylight");
         }
         void CheckAllocations(double morning, Vector2 far)
         {
