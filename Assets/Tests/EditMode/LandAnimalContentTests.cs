@@ -65,6 +65,8 @@ namespace HiddenHarbours.Tests.EditMode
                     ["pine"] = "WhitePine_2", ["spruce"] = "RedSpruce_0",
                     ["bush"] = "RedOak_2", ["bush2"] = "RedMaple_1"
                 };
+                var faults = new HashSet<string>();
+                void Check(bool good, string label) { if (!good) faults.Add(label); }
                 foreach (var place in Library.Places)
                 {
                     var p = place.Range;
@@ -82,22 +84,22 @@ namespace HiddenHarbours.Tests.EditMode
                     {
                         var at = Point(node);
                         string label = place.Id + " " + node.key;
-                        Assert.True(bounds.Contains(at), label);
+                        Check(bounds.Contains(at), label);
                         float h = map.Field.ElevationAt(at);
-                        Assert.Greater(h, region.TideMeanLevel + region.TideAmplitude, label);
-                        Assert.False(map.StillWater.StillLevelAt(at) > h, label);
-                        Assert.GreaterOrEqual(clams.Min(c => Vector2.Distance(c.Position, at)), 20, label);
+                        Check(h > region.TideMeanLevel + region.TideAmplitude, label + " tide");
+                        Check(!(map.StillWater.StillLevelAt(at) > h), label + " pond");
+                        Check(clams.Min(c => Vector2.Distance(c.Position, at)) >= 20, label + " clams");
                         if (!p.cover.Contains(node.key))
                         {
-                            Assert.GreaterOrEqual(doors.Min(d => Vector2.Distance(d.DoorWorld, at)), 12, label);
+                            Check(doors.Min(d => Vector2.Distance(d.DoorWorld, at)) >= 12, label + " door");
                             continue;
                         }
 
                         if (node.key == "form") continue; // the hare's own unmarked hollow
                         if (node.key == "den" || node.key == "hole")
-                            Assert.True(place.Mouths.Any(m => Vector2.Distance(m, at) <= .51f), label);
+                            Check(place.Mouths.Any(m => Vector2.Distance(m, at) <= .51f), label);
                         else
-                            Assert.True(props.Any(t => t.name == cover[node.key] &&
+                            Check(props.Any(t => t.name == cover[node.key] &&
                                 Vector2.Distance(t.position, at) <= (node.key == "shed" ? 4 : 2)), label);
                     }
                     foreach (var leg in p.legs)
@@ -107,17 +109,18 @@ namespace HiddenHarbours.Tests.EditMode
                         string label = place.Id + " " + leg.a + "-" + leg.b;
                         foreach (var hit in Physics2D.LinecastAll(a, b, Physics2D.AllLayers))
                             if (hit.collider.gameObject.scene == scene && !hit.collider.isTrigger)
-                                Assert.Fail(label + " hits " + hit.collider.name);
+                                Check(false, label + " hits " + hit.collider.name);
                         int steps = Mathf.CeilToInt(Vector2.Distance(a, b) / .05f);
                         for (int i = 0; i <= steps; i++)
                         {
                             var at = Vector2.Lerp(a, b, (float)i / steps);
                             float h = map.Field.ElevationAt(at);
-                            Assert.Greater(h, region.TideMeanLevel + region.TideAmplitude, label);
-                            Assert.False(map.StillWater.StillLevelAt(at) > h + .2f, label);
+                            Check(h > region.TideMeanLevel + region.TideAmplitude, label + " tide");
+                            Check(!(map.StillWater.StillLevelAt(at) > h + .2f), label + " pond");
                         }
                     }
                 }
+                Assert.IsEmpty(faults, string.Join("\n", faults));
             }
             finally
             {

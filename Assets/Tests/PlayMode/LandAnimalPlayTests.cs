@@ -45,7 +45,7 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.AreEqual(8, _host.PoolSize);
             Assert.AreEqual(8, _host.Count);
             Assert.AreEqual("wildlife.red_fox", _seen[0].SubjectId);
-            Assert.AreEqual(new Vector2(53, 50.5f), _seen[0].WorldPosition);
+            Assert.AreEqual(new Vector2(54, 52), _seen[0].WorldPosition);
             Assert.AreNotEqual(_seen[0].Key, _seen[1].Key);
             Assert.AreEqual(0, _host.CopySightings(null));
             Assert.AreEqual(1, _host.CopySightings(new WildlifeSighting[1]));

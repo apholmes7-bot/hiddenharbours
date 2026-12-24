@@ -53,6 +53,7 @@ MonoBehaviour:
   - campPoolClosed_day
   - creekCanopy_day
   - '*ClamHole*'
+  - 'foxDen*'
   - '*Foam*'
   - '*Wake*'
   - '*Ripple*'

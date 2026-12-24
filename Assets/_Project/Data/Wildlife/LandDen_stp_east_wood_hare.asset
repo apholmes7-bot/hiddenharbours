@@ -30,8 +30,8 @@ MonoBehaviour:
       x: 107
       y: -46
     - key: a1
-      x: 104
-      y: -49
+      x: 102.5
+      y: -45.2
     - key: a2
       x: 106.5
       y: -50.5
@@ -42,14 +42,14 @@ MonoBehaviour:
       x: 114.5
       y: -50.5
     - key: r1
-      x: 101
-      y: -46.5
+      x: 99.5
+      y: -46.8
     - key: r2
       x: 110
       y: -47.5
     - key: r3
       x: 115.5
-      y: -48
+      y: -47.4
     - key: bush
       x: 94.6
       y: -40.7
