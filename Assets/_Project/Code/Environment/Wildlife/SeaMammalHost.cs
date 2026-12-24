@@ -243,8 +243,7 @@ namespace HiddenHarbours.Environment
             float wave = WaveMath.Sample(pose.Position.World, 0, field, slot.Fetch).Height;
             WaveReads++;
             pivot.y += TidalRide.ScreenRise(wave, 0);
-            SwimClip clip = _place.Species.Clip(pose.Stroke);
-            _pictures?[key].Draw(clip.Picture(pose.Heading, pose.Frame), pose.Position.World, pivot, (float)pose.Depth);
+            _pictures?[key].DrawAnimal(_place.Species, pose, pivot, _lastFlow);
             _seen[Count++] = Sighting(_place.Species, key, pose, pivot);
         }
 

@@ -121,10 +121,50 @@ namespace HiddenHarbours.Tests.PlayMode
                     Assert.AreEqual(plan.y - centre.y, picture.Back.transform.position.y - root.transform.position.y, .0001);
                     if (grab) yield return Grab(target, Path.Combine(output, $"tide-{tide}-offset-{side}.png"));
                 }
+            picture.Hide();
+            var animal = Resources.Load<SeaMammalDef>("SeaMammals/HarbourPorpoise");
+            foreach (float wave in new[] { 0f, .3f, .6f })
+            {
+                picture.Hide();
+                for (int f = -1; f <= 9; f++)
+                {
+                    float swell = wave * Mathf.Cos((f - 3) * Mathf.PI / 8);
+                    Vector2 lift = Vector2.up * TidalRide.ScreenRise(swell, 0);
+                    root.transform.position = centre + lift;
+                    if (f >= 0)
+                    {
+                        bool roll = f < 8;
+                        var stroke = roll ? animal.Roll : animal.Travel;
+                        int index = roll ? f : f - 8;
+                        var pose = new SwimPose
+                        {
+                            Position = new SwimPoint(centre.x + 5 + f * animal.Cruise * .175, centre.y),
+                            Stroke = roll ? SwimStroke.Roll : SwimStroke.Travel,
+                            Depth = stroke.Depth[index], Heading = System.Math.PI * .5, Frame = index,
+                            Left = stroke.Seconds - index * .175
+                        };
+                        picture.DrawAnimal(animal, pose, pose.Position.World + lift, f * .175);
+                        Assert.AreEqual(roll, picture.Back.enabled);
+                        Assert.IsNotNull(picture.Under.sprite);
+                        Assert.AreEqual(centre.y + lift.y, picture.Under.transform.position.y, .001);
+                    }
+                    if (grab && (wave < .6f || f == 3))
+                        yield return Grab(target, Path.Combine(output, $"porpoise-{wave*100:00}cm-{f}.png"));
+                }
+            }
+            picture.Hide();
+            root.transform.position = centre;
+            foreach (int side in new[] { -1, 1 })
+            {
+                var plan = centre + new Vector2(.65f, side * .5f);
+                picture.Draw(clip.Picture(System.Math.PI * .5, 3), plan, plan, (float)clip.Depth[3]);
+                Assert.AreEqual(dory.sortingOrder - side * 2, picture.Back.sortingOrder);
+                if (grab) yield return Grab(target, Path.Combine(output, side < 0 ? "in-front.png" : "behind.png"));
+            }
             if (cam != null) cam.targetTexture = null;
         }
 
-        static IEnumerator Grab(RenderTexture target, string path)
+        internal static IEnumerator Grab(RenderTexture target, string path)
         {
             for (int wait = 0; wait < 3; wait++) yield return null;
             var previous = RenderTexture.active;

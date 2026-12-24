@@ -10,7 +10,7 @@ namespace HiddenHarbours.Environment
     public struct SwimClip
     {
         public double Speed, Milliseconds;
-        public double[] Depth, Ahead, Up;
+        public double[] Depth, Ahead, Up, FinAhead, FinHeight;
         [Tooltip("Clockwise from north. All frames of a heading together.")]
         public SwimFrame[] Pictures;
         public SwimFrame Picture(double heading, int frame)
@@ -25,6 +25,23 @@ namespace HiddenHarbours.Environment
         public int Frame(double t) => Math.Min(Depth.Length - 1, (int)Math.Floor(t * 1000 / Milliseconds));
     }
 
+    [Serializable]
+    public struct SwimMarkClip
+    {
+        public int Milliseconds, Columns;
+        public Sprite[] Frames;
+
+        public Sprite At(double heading, double seconds, bool loop)
+        {
+            if (Frames == null || Columns <= 0 || Milliseconds <= 0 || seconds < 0) return null;
+            int frame = (int)(seconds * 1000 / Milliseconds);
+            if (!loop && frame >= Columns) return null;
+            int rows = Frames.Length / Columns;
+            int row = (int)SwimRoute.Mod(Math.Floor(heading * rows / (2 * Math.PI) + .5), rows);
+            return Frames[row * Columns + frame % Columns];
+        }
+    }
+
     [CreateAssetMenu(menuName = "Hidden Harbours/Sea Mammal")]
     public sealed class SeaMammalDef : ScriptableObject
     {
@@ -34,6 +51,7 @@ namespace HiddenHarbours.Environment
         public Season FirstSeason, LastSeason;
         public int MinGroup;
         public SwimPoint[] Slots;
+        public SwimMarkClip Ring, Wake;
         public SwimClip Travel, Roll, Dive, VeerLeft, VeerRight;
         public double FleeSpeed, ReturnSpeed, SinkSpeed, UnderSeconds, GiveUpSeconds, ShySeconds, TurnRate;
         public double Clearance, PathClearance, JumpSpeed;

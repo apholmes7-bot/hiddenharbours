@@ -8,7 +8,7 @@ namespace HiddenHarbours.Environment
     [System.Serializable]
     public struct SwimFrame
     {
-        public Sprite Above, Under;
+        public Sprite Above, Under, Deep;
         public Texture2D Height;
         public float Zero, Range, AxisDepth;
     }
@@ -22,10 +22,17 @@ namespace HiddenHarbours.Environment
         public SpriteRenderer Back { get; }
         public SpriteRenderer Under { get; }
 
+        readonly SpriteRenderer _wake, _ring;
+        double _lastFin = double.NegativeInfinity;
+        Vector2 _lastPivot;
+
         public SwimmerPicture(Transform parent, Material material, int key)
         {
             Back = Make("Swimmer back " + key, parent, material);
             Under = Make("Swimmer under " + key, parent, material);
+            _wake = Make("Swimmer wake " + key, parent, null);
+            _ring = Make("Swimmer ring " + key, parent, null);
+            _wake.sortingOrder = _ring.sortingOrder = SortingBands.Sea + 4;
             Under.sortingOrder = SortingBands.Sea + 2;
             Under.color = new Color32(255, 255, 255, 160);
         }
@@ -35,14 +42,15 @@ namespace HiddenHarbours.Environment
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
             var r = go.AddComponent<SpriteRenderer>();
-            r.sharedMaterial = material;
+            if (material != null) r.sharedMaterial = material;
             r.enabled = false;
             return r;
         }
 
         public void Hide()
         {
-            Under.enabled = Back.enabled = false;
+            Under.enabled = Back.enabled = _wake.enabled = _ring.enabled = false;
+            _lastFin = double.NegativeInfinity;
         }
 
         public static int Order(float planY) => Mathf.Clamp(
@@ -51,6 +59,30 @@ namespace HiddenHarbours.Environment
 
         public static float Shift(float depth, float axisDepth)
             => Mathf.Round(TidalRide.ScreenRise(axisDepth, depth) * 32) / 32;
+
+        public void DrawAnimal(SeaMammalDef species, in SwimPose pose, Vector2 pivot, double flow)
+        {
+            SwimClip clip = species.Clip(pose.Stroke);
+            SwimFrame cell = clip.Picture(pose.Heading, pose.Frame);
+            if (cell.Deep != null && pose.Depth >= (species.Deep + species.Travel.Depth[0]) * .5)
+                cell.Under = cell.Deep;
+            Draw(cell, pose.Position.World, pivot, (float)pose.Depth);
+            if (cell.Under == null) return;
+
+            // The wake follows the fin. Leave the last ring at the point of submergence.
+            bool fin = pose.Surface && clip.FinHeight[pose.Frame] > pose.Depth - cell.AxisDepth;
+            _wake.enabled = fin;
+            if (fin)
+            {
+                _lastFin = flow;
+                _lastPivot = pivot;
+                _wake.sprite = species.Wake.At(pose.Heading, clip.Seconds - pose.Left, true);
+                _wake.transform.position = pivot + SwimPoint.Forward(pose.Heading).World * (float)clip.FinAhead[pose.Frame];
+            }
+            _ring.sprite = fin || double.IsNegativeInfinity(_lastFin) ? null : species.Ring.At(0, flow - _lastFin, false);
+            _ring.enabled = _ring.sprite != null;
+            if (_ring.enabled) _ring.transform.position = _lastPivot;
+        }
 
         public void Draw(in SwimFrame frame, Vector2 plan, Vector2 ridingPivot, float depth)
         {
