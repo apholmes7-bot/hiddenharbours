@@ -364,7 +364,11 @@ namespace HiddenHarbours.Tests.PlayMode
                     vessel.transform.position = at;
                     if (vesselBody != null) { vesselBody.position = at; vesselBody.linearVelocity = Vector2.zero; }
                     // Read the committed scene datum; positioning this measurement hull does not rebase its ride.
-                    Assert.That(ride.BakedWaterlineElevation, Is.EqualTo(HiddenHarbours.App.Editor.StPetersLandingLayout.DatumElevation));
+                    // The dory is drawn from sea level since 2026-12-03 (owner): from the deck's datum her picture
+                    // always drew under the pier. The arrival boat keeps the deck datum.
+                    Assert.That(ride.BakedWaterlineElevation, Is.EqualTo(kind == "dory"
+                        ? HiddenHarbours.App.Editor.StPetersBuilder.DoryPictureDatumElevation
+                        : HiddenHarbours.App.Editor.StPetersLandingLayout.DatumElevation));
                     foreach (float level in new[] { -2.2f, 2.2f })
                     {
                         yield return HoldTide(level);
