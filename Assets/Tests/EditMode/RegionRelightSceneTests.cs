@@ -12,7 +12,7 @@ using Object = UnityEngine.Object;
 namespace HiddenHarbours.Tests.EditMode
 {
     /// <summary>
-    /// PR 5a: St Peters and Nine Mile Creek draw their ground relit (terrain pass 9's TerrainLight6, under the
+    /// All four painted regions draw their ground relit (terrain pass 9's TerrainLight6, under the
     /// day/night cycle's sun). Each region's TerrainSplatSurface holds the four relight maps as scene lines. A
     /// line lost, pointed at the wrong object, or naming a map that does not fit the region's detail array
     /// leaves the region unrelit, and quietly: the surface keeps the albedo and says so once in the console
@@ -30,6 +30,7 @@ namespace HiddenHarbours.Tests.EditMode
     {
         const string ScenesRoot = "Assets/_Project/Scenes/";
         const string SurfaceScript = "09c13e4d6f71605bc28d5e0f1a32b4c6";   // TerrainSplatSurface.cs.meta
+        const int Seasons = 4;   // one contiguous bank per season, each indexed by slice
         const int Tile = 256;      // TL6_TILE
         const int RampWidth = 81;  // sixteen palettes of five, then the parameters (TL6_RAMP_PARAMS = 80)
 
@@ -39,6 +40,8 @@ namespace HiddenHarbours.Tests.EditMode
 
         // ============================ THE REGIONS ============================
 
+        [TestCase("Cumberland", "1960827953")]
+        [TestCase("RicePoint", "135652811")]
         [TestCase("StPeters", "1201741992")]
         [TestCase("NineMileCreek", "1396913515")]
         public void TheRegionsGround_NamesTheFourRelightMaps_AndEachFitsItsDetailArray(string scene, string surfaceId)
@@ -59,8 +62,10 @@ namespace HiddenHarbours.Tests.EditMode
             var light = Resolve<Texture2DArray>(block, RelightFields[1], path);
             var marks = Resolve<Texture2DArray>(block, RelightFields[2], path);
             var ramp = Resolve<Texture2D>(block, RelightFields[3], path);
+            Assert.AreEqual((Tile, Tile), (detail.width, detail.height), path);
+            Assert.AreEqual(26 * 3, detail.depth, path + " requires all 26 three-step tile sets");
             faults = FitFaults(detail.depth, Shape(normal), Shape(light), Shape(marks), (ramp.width, ramp.height));
-            Assert.IsEmpty(faults, path + ": the surface would refuse the maps and keep the albedo.\n  " +
+            Assert.IsEmpty(faults, path + ": the region lacks a complete seasonal relight set.\n  " +
                                    string.Join("\n  ", faults));
         }
 
@@ -152,20 +157,23 @@ namespace HiddenHarbours.Tests.EditMode
         [Test]
         public void TheFitCheck_PassesMapsThatFit_AndRedsOnEachMisfit()
         {
-            int depth = 63;   // any depth: the fit is the maps' against the detail array's
+            int depth = 78;   // any depth: the fit is the maps' against the detail array's
+            int rows = depth * Seasons;
             (int, int, int) fits = (Tile, Tile, depth);
-            Assert.IsEmpty(FitFaults(depth, fits, fits, fits, (RampWidth, depth)), "premise: maps that fit pass");
+            Assert.IsEmpty(FitFaults(depth, fits, fits, fits, (RampWidth, rows)), "premise: maps that fit pass");
 
-            AssertOneFault(FitFaults(depth, (Tile, Tile, depth - 1), fits, fits, (RampWidth, depth)), 0,
+            AssertOneFault(FitFaults(depth, (Tile, Tile, depth - 1), fits, fits, (RampWidth, rows)), 0,
                 "a normal map one slice short");
-            AssertOneFault(FitFaults(depth, fits, (Tile / 2, Tile, depth), fits, (RampWidth, depth)), 1,
+            AssertOneFault(FitFaults(depth, fits, (Tile / 2, Tile, depth), fits, (RampWidth, rows)), 1,
                 "a light map half as wide");
-            AssertOneFault(FitFaults(depth, fits, fits, (Tile, Tile / 2, depth), (RampWidth, depth)), 2,
+            AssertOneFault(FitFaults(depth, fits, fits, (Tile, Tile / 2, depth), (RampWidth, rows)), 2,
                 "a detail map half as tall");
-            AssertOneFault(FitFaults(depth, fits, fits, fits, (RampWidth - 1, depth)), 3,
+            AssertOneFault(FitFaults(depth, fits, fits, fits, (RampWidth - 1, rows)), 3,
                 "a ramp with no column for the parameters");
-            AssertOneFault(FitFaults(depth, fits, fits, fits, (RampWidth, depth - 1)), 3, "a ramp one row short");
-            Assert.AreEqual(4, FitFaults(depth + 1, fits, fits, fits, (RampWidth, depth)).Count,
+            AssertOneFault(FitFaults(depth, fits, fits, fits, (RampWidth, rows - 1)), 3, "a ramp one row short");
+            AssertOneFault(FitFaults(depth, fits, fits, fits, (RampWidth, depth)), 3,
+                "a legacy single-season ramp fits the renderer but would lose the year");
+            Assert.AreEqual(4, FitFaults(depth + 1, fits, fits, fits, (RampWidth, rows)).Count,
                 "a detail array one slice deeper than all four maps");
         }
 
@@ -217,7 +225,7 @@ namespace HiddenHarbours.Tests.EditMode
 
         /// <summary>What would make the surface refuse the maps, one fault a map: each array as deep as the
         /// detail array with slices <see cref="Tile"/> texels square, and the ramp <see cref="RampWidth"/> wide
-        /// with a row per slice.</summary>
+        /// with one row per slice per season.</summary>
         internal static List<string> FitFaults(int depth, (int Width, int Height, int Depth) normal,
                                                (int Width, int Height, int Depth) light,
                                                (int Width, int Height, int Depth) detail, (int Width, int Height) ramp)
@@ -228,8 +236,8 @@ namespace HiddenHarbours.Tests.EditMode
                 if (arrays[i].Width != Tile || arrays[i].Height != Tile || arrays[i].Depth != depth)
                     faults.Add($"{RelightFields[i]}: {arrays[i].Width}x{arrays[i].Height}x{arrays[i].Depth}, " +
                                $"not {Tile}x{Tile}x{depth}");
-            if (ramp.Width != RampWidth || ramp.Height != depth)
-                faults.Add($"{RelightFields[3]}: {ramp.Width}x{ramp.Height}, not {RampWidth}x{depth}");
+            if (ramp.Width != RampWidth || ramp.Height != depth * Seasons)
+                faults.Add($"{RelightFields[3]}: {ramp.Width}x{ramp.Height}, not {RampWidth}x{depth * Seasons}");
             return faults;
         }
 

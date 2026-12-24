@@ -25,7 +25,7 @@ namespace HiddenHarbours.Tests.EditMode
     {
         /// <summary>The one material of the detail array the bake does not make: the kit has no Lawn. Its
         /// slices keep their albedo and carry no relight maps.</summary>
-        static readonly string[] Unbaked = { "Lawn" };
+        static readonly string[] Unbaked = { };
 
         static readonly string[] RelightMaps = { "normal", "light", "detail" };
 
@@ -64,7 +64,7 @@ namespace HiddenHarbours.Tests.EditMode
             var faults = new List<string>();
             foreach (var kv in stamps)
             {
-                string path = Path.Combine(TerrainPass9Bake.Root, TerrainPass9Bake.RigDir, kv.Key);
+                string path = Path.Combine(TerrainPass9Bake.Root, kv.Key == "groundRig10.js" ? "docs/art/rigs/ground-10" : TerrainPass9Bake.RigDir, kv.Key);
                 if (!File.Exists(path)) { faults.Add($"{kv.Key}: stamped, but not in {TerrainPass9Bake.RigDir}"); continue; }
                 string sha = TerrainPass9Bake.FileSha256(path);
                 if (sha != kv.Value) faults.Add($"{kv.Key}: committed {sha.Substring(0, 12)}…, the bake ran {kv.Value.Substring(0, 12)}…");
@@ -83,6 +83,7 @@ namespace HiddenHarbours.Tests.EditMode
 
             var faults = new List<string>();
             var seen = new HashSet<string>();
+            var duplicates = new List<string>();
             int relit = 0;
             foreach (var (slice, name, baked) in Slices())
             {
@@ -105,7 +106,7 @@ namespace HiddenHarbours.Tests.EditMode
                 {
                     string want = a == 0 ? tile.sha256?.normal : a == 1 ? tile.sha256?.light : tile.sha256?.detail;
                     string got = TerrainPass9Bake.PixelSha256(arrays[a].GetPixels32(slice, 0), size, size);
-                    seen.Add(got);
+                    if (!seen.Add(got)) duplicates.Add(name + "/" + RelightMaps[a]);
                     if (got != want)
                         faults.Add($"{name}: slice {slice} of the {RelightMaps[a]} array is {Short(got)}…, " +
                                    $"the bake's {RelightMaps[a]} map is {Short(want)}…");
@@ -114,8 +115,12 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsEmpty(faults, "The relight arrays are not the bake's maps:\n  " + string.Join("\n  ", faults));
             Assert.AreEqual((TerrainTexArrayBuilder.Order256.Length - Unbaked.Length) * TerrainTexArrayBuilder.LadderSteps.Length,
                 relit, "not every baked material's slices were compared");
-            Assert.AreEqual(relit * RelightMaps.Length, seen.Count,
-                "two relit slices hash the same: the arrays repeat a map, or the hash read no pixels");
+            // Only the ripple/foreshore and lawn/heath groups still share flat mark maps.
+            // Meadow variants and tilled soil have their own marks. Normal and light maps stay distinct.
+            CollectionAssert.AreEquivalent(new[] {
+                "Ripple/detail", "Foreshore_Lo/detail", "Foreshore/detail",
+                "Lawn/detail", "Lawn_Hi/detail", "Heath/detail"
+            }, duplicates);
         }
 
         [Test]
@@ -159,7 +164,7 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsNotNull(ramp, $"{TerrainArrayAssets.RelightRecipePath} did not import its ramp.");
             const int width = TerrainTexArrayBuilder.RelightPalettes * TerrainTexArrayBuilder.RelightBands + 1;
             Assert.AreEqual(width, ramp.width, "the ramp is not 81 texels wide");
-            Assert.AreEqual(Depth, ramp.height, "the ramp is not one row per slice");
+            Assert.AreEqual(Depth * 4, ramp.height, "expected one row per season per slice");
             Assert.IsTrue(ramp.isReadable, "the ramp is not readable, so its numbers cannot be checked");
             Color[] px = ramp.GetPixels();
 

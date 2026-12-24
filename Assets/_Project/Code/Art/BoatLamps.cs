@@ -313,6 +313,26 @@ namespace HiddenHarbours.Art
             ApplyEnabled();
         }
 
+        // Some wheelhouses carry every added fitting on their lid. The merged
+        // prop has no face-level cut tags. Lift it and its navigation glows as
+        // one, leaving the working beams, cabin and switch settings intact.
+        IsoFacetPropRenderer _roofFittings;
+        bool _roofLifted;
+        internal void SetRoofFittings(IsoFacetPropRenderer fittings)
+        {
+            _roofFittings = fittings;
+            UpdateRoofFittings();
+        }
+
+        void UpdateRoofFittings()
+        {
+            bool lifted = _roofFittings != null && _hull != null && _hull.CutawayShown.Opens;
+            if (_roofFittings != null && _roofFittings.Visible == lifted) _roofFittings.Visible = !lifted;
+            if (_roofLifted == lifted) return;
+            _roofLifted = lifted;
+            ApplyEnabled();
+        }
+
         private void LateUpdate() => PoseNow();
 
         /// <summary>
@@ -323,6 +343,7 @@ namespace HiddenHarbours.Art
         public void PoseNow()
         {
             if (!Resolve()) return;
+            if (_roofFittings != null || _roofLifted) UpdateRoofFittings();
             PoseBeam();
             if (_lights == null) return;
 
@@ -548,7 +569,7 @@ namespace HiddenHarbours.Art
                 bool allowed = _lamps != null && i < _lamps.Length
                              && (_lamps[i].Kind == HullLampKind.CabinGlow
                                  ? CabinLightsLit
-                                 : ShowsWhen(_lamps[i].Kind, _way, _cabinOccupied));
+                                 : !_roofLifted && ShowsWhen(_lamps[i].Kind, _way, _cabinOccupied));
                 _lights[i].enabled = on && allowed;
             }
         }

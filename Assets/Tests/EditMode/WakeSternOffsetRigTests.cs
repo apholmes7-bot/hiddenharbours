@@ -68,6 +68,7 @@ namespace HiddenHarbours.Tests.EditMode
             ("CoastGuardLifeboatIsoHullMesh", "lifeboatIsoRig.js", @"\bconst L\s*=\s*([0-9.]+)"),
             ("ScallopDraggerIsoHullMesh", "scallopDraggerIsoRig.js", @"\bconst L\s*=\s*([0-9.]+)"),
             ("MusselBoatIsoHullMesh", "musselBoatIsoRig.js", @"\bconst L\s*=\s*([0-9.]+)"),
+            ("LobsterCarrierIsoHullMesh", "lobsterCarrierIsoRig.js", @"\bconst L\s*=\s*([0-9.]+)"),
             ("DeckBargeIsoHullMesh", "deckBargeIsoRig.js", @"\bconst LOA\s*=\s*([0-9.]+)"),
             ("HarbourTugIsoHullMesh",    "harbourTugIsoRig.js",    @"\bconst L\s*=\s*([0-9.]+)"),
             ("SideDraggerIsoHullMesh",   "sideDraggerIsoRig.js",   @"\bconst L\s*=\s*([0-9.]+)"),
@@ -194,6 +195,8 @@ namespace HiddenHarbours.Tests.EditMode
                 if (hull.Def == "DeckBargeIsoHullMesh")
                     want -= (1f - def.RestingDraftMeters / 1.48f) * 1.3f; // raked stern at DWL
                 if (hull.Def == "MotorYacht84IsoHullMesh") want = MotorYachtSternAtDwl(src);
+                Assert.AreEqual(hull.Def == "LobsterCarrierIsoHullMesh" || hull.Def == "MusselBoatIsoHullMesh",
+                    def.WakeRequiresGroundMotion, hull.Def);
                 checkedHulls++;
                 report.AppendLine($"  {hull.Def,-46} rig {loft,7:0.00} m  transom {want,6:0.00} m  " +
                                   $"def {def.WakeSternOffsetMeters,6:0.00} m");
@@ -206,7 +209,7 @@ namespace HiddenHarbours.Tests.EditMode
             }
 
             TestContext.WriteLine(report.ToString());
-            Assert.AreEqual(53, checkedHulls, "39 fleet hulls plus the expedition yacht, her tender, the motor yacht 84, the jetski, the lease scow, the sea kayak, the oyster skiff, the canoe, the purse seiner, the rescue lifeboat, the scallop dragger, the harbour tug, the deck barge and the mussel boat; this table must cover every mesh.");
+            Assert.AreEqual(54, checkedHulls, "39 fleet hulls plus the expedition yacht, her tender, the motor yacht 84, the jetski, the lease scow, the sea kayak, the oyster skiff, the canoe, the purse seiner, the rescue lifeboat, the scallop dragger, the harbour tug, the deck barge, the mussel boat and the lobster carrier; this table must cover every mesh.");
             Assert.IsEmpty(failures.ToString(), "\n" + failures);
         }
 

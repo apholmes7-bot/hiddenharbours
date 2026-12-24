@@ -448,3 +448,6 @@ drawn drafts are (see above); move the drawn draft first if they read deep, and 
 **Mussel boat (2026-12-23).** Her 10.5 m loft puts the wake 5.25 m aft. The 0.45 m drawn draft
 gives 1.20 m gameplay draught after dividing by 0.38 and rounding to the nearest 0.05 m.
 The 0.80 m deck and 2.54 m clamp follow the table above. The actual half-beam is 2.25 m.
+**Lobster carrier (2026-12-23).** The 14 m overall length includes fittings. The 13.7 m loft
+puts the wake 6.85 m aft. The 0.80 m draft gives a 2.10 m game draught. The 1.25 m work
+deck and 2.82 m clamp half-beam follow the flotation table above.

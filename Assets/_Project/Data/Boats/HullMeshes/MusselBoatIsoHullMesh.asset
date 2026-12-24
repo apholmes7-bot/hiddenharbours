@@ -621,6 +621,7 @@ MonoBehaviour:
   WatertightDeckHeightMeters: 0.8
   WatertightHalfBeamMeters: 2.54
   WakeSternOffsetMeters: 5.25
+  WakeRequiresGroundMotion: 1
   Lamps:
   - Kind: 0
     RigLocalMetres: {x: -1.16, y: 2.2, z: 2.72}
