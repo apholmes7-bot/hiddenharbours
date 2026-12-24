@@ -201,7 +201,7 @@ namespace HiddenHarbours.Environment
         }
 
         /// <summary>One noise channel of the weather at an in-game hour: a point every
-        /// <paramref name="changeHours"/>, on the lane <paramref name="offset"/>, each point the seed's whose
+        /// <paramref name="changeHours"/>, shifted along the noise by <paramref name="offset"/>, each point the seed's whose
         /// weather it belongs to (<see cref="WeatherSeeds.At"/>). With one plain seed it is that seed's noise.</summary>
         internal static float Channel(double hours, float changeHours, float offset, in WeatherSeeds seeds)
         {

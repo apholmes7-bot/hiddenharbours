@@ -159,7 +159,7 @@ namespace HiddenHarbours.Core
     }
 
     /// <summary>What a new game's weather must hold, and how long the first week's stays as written. On
-    /// <see cref="GameConfig"/>, for the owner to tune.</summary>
+    /// <see cref="GameConfig"/>, to be tuned there.</summary>
     [Serializable]
     public struct WorldSeedSettings
     {
