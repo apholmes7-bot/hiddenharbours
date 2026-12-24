@@ -159,6 +159,45 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.AreEqual(sunday.DepartSeconds, fromAway.DepartSeconds);
         }
 
+        /// <summary>From the second week every world has weather of its own: whatever blows, she is never out in more
+        /// than her limit and Basil is never wrong about a night.</summary>
+        [TestCase(1)]
+        [TestCase(777)]
+        [TestCase(987654)]
+        [TestCase(20251224)]
+        public void InAnyWorldsWeather_SheIsNeverOutInABlow_AndBasilIsRight(int seed)
+        {
+            EnvironmentService service = SceneService();
+            Set(service, "_worldSeed", seed);
+            service.StandIn(Island);
+            Assert.AreEqual(seed, service.WorldSeed);
+            NpcPotDayDef def = Landry();
+            WeatherReadDef basil = Basil();
+            float spd = Config().SecondsPerDay;
+            double hour = Config().SecondsPerHour;
+            Func<double, float> wind = NpcPotDay.WindOver(def, service);
+            int sailed = 0, stayed = 0, waited = 0, hard = 0;
+            for (int day = 0; day < 35; day++)
+            {
+                NpcPotDay plan = NpcPotDay.Build(def, seed, day, spd, wind);
+                if (plan.StaysIn) stayed++;
+                else
+                {
+                    sailed++;
+                    if (plan.WaitedSeconds > 0.0) waited++;
+                    for (int trip = 0; trip < plan.TripDepartSeconds.Length; trip++)
+                        Assert.LessOrEqual(Puff(service, day, plan.TripDepartSeconds[trip] / hour - day * 24, plan.TripReturnSeconds[trip] / hour - day * 24),
+                            def.StaysInFromWind + 0.25f, $"seed {seed}, day {day + 1}, trip {trip + 1}");
+                }
+                float night = Mathf.Max(Puff(service, day, basil.NightLookFromHour, 24), Puff(service, day + 1, 0, basil.NightEndHour));
+                string line = WeatherRead.LineAt(basil, service, seed, At(day, 19), spd);
+                bool keepsIn = basil.NightLines(WindBand.TooMuch).Concat(basil.NightLines(WindBand.Gale)).Any(l => Fits(l, line));
+                if (night >= basil.TooMuchFrom + 0.25f) { hard++; Assert.IsTrue(keepsIn, $"seed {seed}, day {day + 1}, {night:0.0} m/s: {line}"); }
+                if (night < basil.TooMuchFrom - 0.25f) Assert.IsFalse(keepsIn, $"seed {seed}, day {day + 1}, {night:0.0} m/s: {line}");
+            }
+            TestContext.WriteLine($"  seed {seed}, five weeks: she sails {sailed} days ({waited} after waiting), stays in {stayed}; hard nights {hard}");
+        }
+
         [Test]
         public void ABlow_KeepsHerIn_TakesAnAfternoon_OrPutsOffASettingDay_AndHerPotsSoakOn()
         {
