@@ -148,7 +148,7 @@ namespace HiddenHarbours.Tests.RigBaking
         /// alongside because the fold touched no geometry — 2802 before and after — and a different
         /// face list would be a different truck, not a recolour.</para>
         ///
-        /// <para><b>2738 since 2026-09-18.</b> The owner's ruling D1 cut her two badge lettering
+        /// <para><b>2578 with four hand holes per outer rim (160 fewer faces than the 2738-face badge revision).</b> The owner's ruling D1 cut her two badge lettering
         /// draws, 32 faces on the grille and 32 on the tailgate, and nothing else. On node, every
         /// door, the hood and the gate stayed one rigid leaf about its pin to 1e-6 m, and the ramp
         /// counts below did not move: twelve faces of her body still paint with the badge ramp.</para>
@@ -162,7 +162,7 @@ namespace HiddenHarbours.Tests.RigBaking
 
             using IRigScriptHost host = BuilderHost();
 
-            Assert.That(host.EvaluateNumber("__faceCount()"), Is.EqualTo(2738d),
+            Assert.That(host.EvaluateNumber("__faceCount()"), Is.EqualTo(2578d),
                 "her face count changed, so this is not the rig these numbers were measured on " +
                 "(2802 until the owner's ruling D1 of 2026-09-18 cut her badge lettering).");
 

@@ -21,6 +21,7 @@ namespace HiddenHarbours.Tests.EditMode
         [TestCase("Assets/_Project/Art/Resources/HouseSnow/NmcCreek_creekHouse_d4.png", true)]
         [TestCase(@"Assets\StreamingAssets\RoadFloor\NineMileCreek\RoadFloor.json", true)]
         [TestCase("Assets/_Project/Data/Boats/Voyages/VoyageTanker.asset", true)]
+        [TestCase("Assets/_Project/Data/Resources/Catalog/Shipwright/MusselBoatOffer.asset", true)]
         [TestCase("Assets/_Project/Data/Boats/MusselBoat.asset", true)]
         [TestCase("Assets/_Project/Data/Boats/FuelSpeed/MusselBoatFuelSpeedProfile.asset", true)]
         [TestCase("Assets/_Project/Data/Boats/Voyages/VoyageMusselBoat.asset", true)]
@@ -47,6 +48,25 @@ namespace HiddenHarbours.Tests.EditMode
         {
             Type policy = Type.GetType("HiddenHarbours.Tools.Editor.DemoPayload, HiddenHarbours.Tools.Editor", true);
             Assert.AreEqual(excluded, policy.GetMethod("Excluded").Invoke(null, new object[] { path }), path);
+        }
+
+        [Test]
+        public void DemoStageRemovesTheMusselBoatFromTheAmbientPunt()
+        {
+            const string path = "Assets/_Project/Data/Boats/Punt.asset";
+            var punt = Object.Instantiate(AssetDatabase.LoadAssetAtPath<BoatHullDef>(path));
+            try
+            {
+                Assert.IsTrue(punt.PurchaseVariants.Any(h => h.Id == "boat.mussel_boat"));
+                using var data = new SerializedObject(punt);
+                string field = nameof(BoatHullDef.PurchaseVariants);
+                var stage = Type.GetType("HiddenHarbours.Tools.Editor.DemoBuildStage, HiddenHarbours.Tools.Editor", true);
+                stage.GetMethod("FilterReferences", BindingFlags.NonPublic | BindingFlags.Static)
+                    .Invoke(null, new object[] { data.FindProperty(field), path, field, null });
+                data.ApplyModifiedPropertiesWithoutUndo();
+                Assert.IsEmpty(punt.PurchaseVariants, "Both purchase variants belong to the mainland");
+            }
+            finally { Object.DestroyImmediate(punt); }
         }
 
         readonly List<GameObject> _hosts = new();

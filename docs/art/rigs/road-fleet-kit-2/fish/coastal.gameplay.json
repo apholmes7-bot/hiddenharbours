@@ -8,7 +8,7 @@
   "variant": "coastal",
   "kind": "road_vehicle",
   "label": "Fish buyer reefer",
-  "derivedFromRigSha256": "f9ff345d3e02702681ce6de6a95acb061b3350d6e454a435db447932d8d72a5a",
+  "derivedFromRigSha256": "162b776b1ad20802f170c08929086dd5ed572875b385ac35400db91975eef04a",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -235,7 +235,7 @@
       "parent": "body",
       "faces": [
         1654,
-        1787
+        1763
       ],
       "axis": "x",
       "pivot": [
@@ -255,8 +255,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1788,
-        1943
+        1764,
+        1895
       ],
       "axis": "x",
       "pivot": [
@@ -276,8 +276,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1944,
-        2077
+        1896,
+        2005
       ],
       "axis": "x",
       "pivot": [
@@ -297,8 +297,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        2078,
-        2233
+        2006,
+        2137
       ],
       "axis": "x",
       "pivot": [

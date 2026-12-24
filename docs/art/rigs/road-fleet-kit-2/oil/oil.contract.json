@@ -5,7 +5,7 @@
   "body": "ironbound_oil",
   "label": "Island oil delivery",
   "kind": "road_vehicle",
-  "rigSha256": "c149350fcdc55d2e9e7d2571376ae066af4624771575909f3dac823afea670b1",
+  "rigSha256": "a36998443a406d93f66b41df8ad2f94b5abc941d11f51e9bcd98fbf8c62180ec",
   "bake": {
     "scale_px_per_m": 32,
     "cell": {
@@ -254,7 +254,7 @@
           "parent": "body",
           "faces": [
             1700,
-            1833
+            1809
           ],
           "axis": "x",
           "pivot": [
@@ -274,8 +274,8 @@
           "param": "wRL",
           "parent": "body",
           "faces": [
-            1834,
-            1989
+            1810,
+            1941
           ],
           "axis": "x",
           "pivot": [
@@ -295,8 +295,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            1990,
-            2123
+            1942,
+            2051
           ],
           "axis": "x",
           "pivot": [
@@ -316,8 +316,8 @@
           "param": "wRR",
           "parent": "body",
           "faces": [
-            2124,
-            2279
+            2052,
+            2183
           ],
           "axis": "x",
           "pivot": [
@@ -443,7 +443,7 @@
           "parent": "body",
           "faces": [
             1734,
-            1867
+            1843
           ],
           "axis": "x",
           "pivot": [
@@ -463,8 +463,8 @@
           "param": "wRL",
           "parent": "body",
           "faces": [
-            1868,
-            2023
+            1844,
+            1975
           ],
           "axis": "x",
           "pivot": [
@@ -484,8 +484,8 @@
           "param": "wFR",
           "parent": "body",
           "faces": [
-            2024,
-            2157
+            1976,
+            2085
           ],
           "axis": "x",
           "pivot": [
@@ -505,8 +505,8 @@
           "param": "wRR",
           "parent": "body",
           "faces": [
-            2158,
-            2313
+            2086,
+            2217
           ],
           "axis": "x",
           "pivot": [

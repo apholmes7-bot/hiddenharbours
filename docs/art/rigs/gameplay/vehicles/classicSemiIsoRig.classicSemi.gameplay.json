@@ -2,7 +2,7 @@
   "rig": "classicSemiIsoRig.js",
   "exportSymbol": "ClassicSemiIso",
   "variant": "classicSemi",
-  "derivedFromRigSha256": "e426416186bebd8848faa49f00d7d84f944db1ca7f39bb350686e3b067ce9138",
+  "derivedFromRigSha256": "8b612b9ea5e82e677970f27d0340311cbafb7fbc61e89f6c0d4ee0c46d65a84a",
   "kind": "road_vehicle",
   "label": "Classic Long-Nose Semi",
   "generated": "measured off the rig source by hand-transcription with per-value provenance; no generator in the rig",
@@ -978,7 +978,7 @@
   "CAB_FIT": {
     "schema": 1,
     "space": "rig-local metres, unsuspended and untilted",
-    "derivedFromRigSha256": "e426416186bebd8848faa49f00d7d84f944db1ca7f39bb350686e3b067ce9138",
+    "derivedFromRigSha256": "8b612b9ea5e82e677970f27d0340311cbafb7fbc61e89f6c0d4ee0c46d65a84a",
     "profile": {
       "belt": 1.66,
       "rake": 0.13,

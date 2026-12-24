@@ -1009,11 +1009,14 @@
     if(!hub)return;
     tube(T,[xf,yc,r],[xf+sx*.012,yc,r],r*.65,16,'chrome',.4);
     tube(T,[xf+sx*.013,yc,r],[xf+sx*.019,yc,r],r*.54,16,'alloy',.0);
+    // Four large ports between the eight hub fasteners.
+    for(let i=0;i<4;i++){
+      const a=ph+Math.PI/8+i*Math.PI/2;
+      const py=yc+Math.cos(a)*.203,pz=r+Math.sin(a)*.203;
+      tube(T,[xf+sx*.020,py,pz],[xf+sx*.024,py,pz],.070,8,'shade',-.6);
+    }
     for(let i=0;i<8;i++){
-      let a=ph+i*Math.PI/4;
-      let py=yc+Math.cos(a)*.204,pz=r+Math.sin(a)*.204;
-      tube(T,[xf+sx*.020,py,pz],[xf+sx*.024,py,pz],.045,8,'shade',-.6);
-      py=yc+Math.cos(a)*.118;pz=r+Math.sin(a)*.118;
+      const a=ph+i*Math.PI/4,py=yc+Math.cos(a)*.118,pz=r+Math.sin(a)*.118;
       tube(T,[xf+sx*.020,py,pz],[xf+sx*.038,py,pz],.022,6,'chrome',.4);
     }
     tube(T,[xf+sx*.025,yc,r],[xf+sx*.065,yc,r],.085,12,'chrome',.3);
