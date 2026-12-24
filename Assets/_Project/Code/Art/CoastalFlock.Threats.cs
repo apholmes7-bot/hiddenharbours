@@ -171,6 +171,18 @@ namespace HiddenHarbours.Art
             }
             var old = fright.Mode;
             fright.Step(k,distance,closing,wind,Tick);
+            if (old == Phase.Away && fright.Mode == Phase.Back)
+            {
+                // Aim for the pose at rendezvous, never chase a moving shadow.
+                bird.Destination = Scheduled(bird,_at+k.back_s);
+                if (!bird.Destination.Here || bird.Destination.Hidden)
+                {
+                    fright.Mode = Phase.Away;
+                    fright.Age = k.return_after_s;
+                    bird.Start = bird.End = default;
+                    return;
+                }
+            }
             if (old == Phase.Alert && fright.Mode == Phase.Calm)
             {
                 fright.Mode = Phase.Rejoin;
@@ -267,13 +279,15 @@ namespace HiddenHarbours.Art
                 return bird.Schedule.Dress(new("fly",air,origin.Point.Along(bird.Away,distance),dir,
                     Min(sp.alt[1],rose+air*sp.climb),"air",true));
             }
-            if (!calm.Here || calm.Hidden) return calm;
+            calm = bird.Destination;
+            if (age >= sp.react.back_s) return calm;
             string land = wet ? sp.land_water : "land";
             double remaining = sp.react.back_s-age;
-            double descent = remaining-sp.Clip(land).Length;
+            double descent = remaining-(calm.Wing ? 0 : sp.Clip(land).Length);
+            double reach = calm.Wing ? calm.Z : bird.Schedule.Reach(land);
             dir = (dir+4)%8;
             return bird.Schedule.Dress(descent > 0
-                ? new("glide",age,calm.Point.Along(bird.Away,descent*sp.cruise),dir,Min(sp.alt[1],descent*sp.sink),"air",true)
+                ? new("glide",age,calm.Point.Along(bird.Away,descent*sp.cruise),dir,Min(sp.alt[1],reach+descent*sp.sink),"air",true)
                 : new(land,-descent,calm.Point,dir,surface:calm.Surface));
         }
     }

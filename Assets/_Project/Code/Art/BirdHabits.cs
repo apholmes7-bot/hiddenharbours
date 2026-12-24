@@ -231,7 +231,7 @@ namespace HiddenHarbours.Art
         }
 
         double Rise(string name) => Max(0,_sp.Clip(name).baked_z[^1] - _sp.Clip("fly").baked_z[0]);
-        double Reach(string name) => Max(0,_sp.Clip(name).baked_z[0] - _sp.Clip("fly").baked_z[0]);
+        internal double Reach(string name) => Max(0,_sp.Clip(name).baked_z[0] - _sp.Clip("fly").baked_z[0]);
 
         BirdPose Flight(BirdPoint a, BirdPoint b, double s, string from, string to, double alt, out double total, double duration = 0, double? joinHeight = null)
         {
