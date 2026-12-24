@@ -203,15 +203,21 @@ namespace HiddenHarbours.Art
             return Min(_site.cap,count) > _slot + Draw(_slot,day,2);
         }
 
-        double LastChange(double t, bool here)
+        // Sample both ends of a fixed window. A gust that reverses inside it
+        // cannot start two opposing flights. Locate the crossing once, using the
+        // kit's ten-second brackets, independent of the frame that asks.
+        const double Bracket = 10;
+        double _windowStart = double.NaN, _change, _previous;
+        bool _present;
+
+        double Crossing(double end, bool here, double width)
         {
-            double hi = t, lo = Floor(t/10)*10;
-            if (lo == t) lo -= 10;
-            while (Here(lo) == here)
+            if (Here(end-width) == here) return double.NegativeInfinity;
+            double hi = end, lo = end-Bracket;
+            while (lo > end-width && Here(lo) == here)
             {
                 hi = lo;
-                if (lo <= t-30) return double.NaN;
-                lo -= 10;
+                lo -= Bracket;
             }
             while (hi-lo > .01)
             {
@@ -283,9 +289,25 @@ namespace HiddenHarbours.Art
         public BirdPose Schedule(double t)
         {
             if (_slot >= _site.cap) return default;
-            bool here = Here(t);
-            double change = LastChange(t,here), s = t-change;
-            if (double.IsNaN(change)) return here ? Dress(Habit(t)) : default;
+            double travel = _sp.out_m/_sp.cruise;
+            double flight = travel+1.5;
+            // Two flight lengths fit in a window, so a delayed crossing cannot
+            // delay the one after next. This cache is also valid for random seeks.
+            double width = Bracket*Ceiling(2*flight/Bracket);
+            double startTime = Floor(t/width)*width;
+            if (_windowStart != startTime)
+            {
+                _windowStart = startTime;
+                _present = Here(startTime);
+                _previous = Crossing(startTime,_present,width);
+                _change = Crossing(startTime+width,Here(startTime+width),width);
+                if (!double.IsInfinity(_change)) _change = Max(_change,_previous+flight);
+                else _change = double.PositiveInfinity;
+            }
+            bool changed = t >= _change;
+            bool here = changed ? !_present : _present;
+            double change = changed ? _change : _previous, s = t-change;
+            if (s >= flight) return here ? Dress(Habit(t)) : default;
             var w = _site.away;
             if (!here)
             {
@@ -302,7 +324,6 @@ namespace HiddenHarbours.Art
                     wet ? _sp.land_water : "land",_sp.alt[1],out _);
                 return f.State is "land" or "splash" or "glide" ? default : Dress(f);
             }
-            double travel = _sp.out_m/_sp.cruise;
             var target = Habit(change+travel+1.5);
             if (target.Hidden) return s < travel+1.5 ? default : Dress(Habit(t));
             string to = target.Surface == "water" ? _sp.land_water : "land";
