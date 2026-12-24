@@ -129,6 +129,7 @@ the reason recorded in the guard.
 | `boat.lobster_inshore_open_northumberland` / `_hardtop_` | 7,200 each | nmc_yard | offer **added** |
 | `boat.cape_islander` | 17,400 | nmc_yard | offer **added** |
 | `boat.lobster_boat` | 20,200 | nmc_yard | offer **added** |
+| `boat.mussel_boat` | 15,800 | nmc_yard | offer **added** |
 | `boat.lobster_standard_open_northumberland` / `_hardtop_` | 20,200 each | nmc_yard | offer **added** |
 | `boat.lobster_offshore_open_northumberland` / `_hardtop_` | 37,200 each | nmc_yard | offer **added** |
 | `boat.side_dragger` | 216,000 | nmc_yard | offer **added** |
