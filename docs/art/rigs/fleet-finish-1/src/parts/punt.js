@@ -105,14 +105,17 @@
   // ---- wear: muck and weed on the boards, scum and scuffs on her side ----
   (function wear(){
     const put=(f,lv,ro)=>WF.push(Object.assign(f,{ lv:LV[lv], ro:RO[ro], it:false }));
-    const boards=(mat,x0,x1,ya,yb)=>{ const n=5, IN=[0.5,0.85,1,0.9,0.6], xm=(x0+x1)/2, hx=(x1-x0)/2; for(let i=0;i<n;i++){ x0=xm-hx*IN[i]; x1=xm+hx*IN[(i+1)%n===0?4:i]; const a=lerp(ya,yb,i/n), b=lerp(ya,yb,(i+1)/n), z=(y)=>{ const f=clamp01((uY(y)-0.004)/0.916)*16, k=Math.min(15,Math.floor(f)), Z=(j)=>fair(lerp(0.004,0.92,j/16)).kz+FT; return lerp(Z(k),Z(k+1),f-k); }, w=(y)=>Math.min(inAt(uY(y),FT)-0.02,9), X=(x,y)=>Math.sign(x)*Math.min(Math.abs(x),w(y));
-        put({ v:facing([[X(x0,a),a,z(a)],[X(x1,a),a,z(a)],[X(x1,b),b,z(b)],[X(x0,b),b,z(b)]],[0,0,1]), mat, b:0, db:0.004 },'main_deck','floor'); } };
-    boards('dmuck',-0.34,0.10,-0.95,-0.55); boards('dmuck',0.10,0.36,0.20,0.62); boards('dweed',-0.44,-0.14,-1.62,-1.15); boards('dweed',0.14,0.42,-0.92,-0.62); boards('dweed',-0.34,0.0,0.62,1.02);
-    const side=(s,mat,ua,ub,k,t0,t1)=>{ const [f0,f1]=LAPS[k], out=[s,0.1,-0.1]; for(let i=0;i<NSEG;i++){ const u0=i/NSEG, u1=(i+1)/NSEG, a=Math.max(ua,u0), b=Math.min(ub,u1); if(b-a<1e-6) continue;
-        const raw=[skin(s,u0,f0,k?LAP:0),skin(s,u1,f0,k?LAP:0),skin(s,u1,f1),skin(s,u0,f1)], v=facing(raw,out), rev=v!==raw, sa=(a-u0)*NSEG, sb=(b-u0)*NSEG;
-        put(wMark({ v, b:0.6, db:0 },[[sa,t0],[sb,t0],[sb,t1],[sa,t1]].map(([p,t])=>[p,rev?1-t:t]),mat,out),'hull','shell'); } };
-    for(const s of [-1,1]){ side(s,'hscum',s<0?0.10:0.20,s<0?0.46:0.60,0,0.36,0.98); side(s,'scuff',0.33,0.45,2,0.06,0.70); side(s,'scuff',s<0?0.60:0.70,s<0?0.68:0.80,1,0.06,0.70); }
-    side(-1,'hscum',0.62,0.76,0,0.36,0.98);
+    let seed=3; const zB=(y)=>{ const f=clamp01((uY(y)-0.004)/0.916)*16, k=Math.min(15,Math.floor(f)), Z=(j)=>fair(lerp(0.004,0.92,j/16)).kz+FT; return lerp(Z(k),Z(k+1),f-k); }, wB=(y)=>inAt(uY(y),FT)-0.02;
+    // half a board wide each, edge to edge with the boards
+    const boards=(mat,x0,x1,ya,yb)=>{ for(const [p,q,a0,b0,heart] of stainStrips(x0,x1,ya,yb,0.12,seed++)){ const n=Math.max(1,Math.round((b0-a0)/0.3)); for(let i=0;i<n;i++){ const a=lerp(a0,b0,i/n), b=lerp(a0,b0,(i+1)/n), m=Math.min(wB(a),wB(b)); if(Math.abs((p+q)/2)+0.02>m) continue; const X=(x)=>Math.max(-m,Math.min(m,x));
+        put({ v:facing([[X(p),a,zB(a)],[X(q),a,zB(a)],[X(q),b,zB(b)],[X(p),b,zB(b)]],[0,0,1]), mat, b:heart?-0.75:0, db:heart?0.006:0.004 },'main_deck','floor'); } } };
+    boards('dmuck',-0.36,0.12,-1.00,-0.42); boards('dmuck',0,0.36,0.14,0.68); boards('dweed',-0.48,-0.12,-1.72,-1.10); boards('dweed',0.12,0.48,-0.98,-0.55); boards('dweed',-0.36,0,0.55,1.08);
+    const side=(s,mat,ua,ub,k,at)=>{ const [f0,f1]=LAPS[k], out=[s,0.1,-0.1], C=alongCuts(ua,ub,12,NSEG); for(let j=0;j+1<C.length;j++){ const a=C[j], b=C[j+1], qa=at((a-ua)/(ub-ua)), qb=at((b-ua)/(ub-ua)); if(!qa||!qb) continue; const i=Math.min(NSEG-1,Math.floor((a+b)/2*NSEG)), u0=i/NSEG, u1=(i+1)/NSEG;
+        const raw=[skin(s,u0,f0,k?LAP:0),skin(s,u1,f0,k?LAP:0),skin(s,u1,f1),skin(s,u0,f1)], v=facing(raw,out), rev=v!==raw, sa=clamp01((a-u0)*NSEG), sb=clamp01((b-u0)*NSEG);
+        put(wMark({ v, b:0.6, db:0 },[[sa,qa[0]],[sb,qb[0]],[sb,qb[1]],[sa,qa[1]]].map(([p,t])=>[p,rev?1-t:t]),mat,out),'hull','shell'); } };
+    const wide=(k)=>(q)=>{ const r=rubAt(k)(q); return r&&[r[0]-0.10,r[1]+0.10]; };   // her strakes are narrow: the rubs are drawn a little fatter
+    for(const s of [-1,1]){ side(s,'hscum',s<0?0.10:0.20,s<0?0.46:0.60,0,scumAt(0.36,0.98)); for(let k=0;k<3;k++){ side(s,'scuff',0.31,0.47,2,wide(k)); side(s,'scuff',s<0?0.58:0.68,s<0?0.72:0.84,1,wide(k)); } }
+    side(-1,'hscum',0.62,0.76,0,scumAt(0.36,0.98));
   })();
 
   // ==== the hull layout: an open boat ====

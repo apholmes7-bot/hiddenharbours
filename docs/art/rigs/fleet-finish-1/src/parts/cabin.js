@@ -99,8 +99,9 @@
         for(let i=0;i<14;i++){ const a=flat(g[i],DECK)-m, b=flat(g[i+1],DECK)-m; pen.face([[-a,g[i],DECK+0.004],[a,g[i],DECK+0.004],[b,g[i+1],DECK+0.004],[-b,g[i+1],DECK+0.004]],M.sole,V.soleTone,0.01,[0,0,1]); } }
       // hatches: a coaming about each, the lid in it, a ring to lift it by
       for(const h of V.hatches){ pen.at('main_deck','fit'); const {x,y,w,l,z}=h, hh=z||0.035;
-        pen.block([x,y,DECK+hh/2],[w,l,hh/2],M.hatch,-0.5,0); const e=0.06;
+        pen.block([x,y,DECK+hh/2],[w,l,hh/2],M.hatch,V.solePlanks?-2.1:-0.5,0); const e=0.06;
         pen.face([[x-w+e,y-l+e,DECK+hh],[x+w-e,y-l+e,DECK+hh],[x+w-e,y+l-e,DECK+hh],[x-w+e,y+l-e,DECK+hh]],M.lid,V.lidTone,0.01,[0,0,1]);
+        for(const [a,b,c,d] of [[x-w+e-0.018,x-w+e+0.018,y-l+e,y+l-e],[x+w-e-0.018,x+w-e+0.018,y-l+e,y+l-e],[x-w+e,x+w-e,y-l+e-0.018,y-l+e+0.018],[x-w+e,x+w-e,y+l-e-0.018,y+l-e+0.018]]) pen.face([[a,c,DECK+hh+0.003],[b,c,DECK+hh+0.003],[b,d,DECK+hh+0.003],[a,d,DECK+hh+0.003]],M.hatch,V.solePlanks?-4.6:-2.2,0.014,[0,0,1]);   // the gap round the lid: it holds when the paint has gone
         if(w>0.4){ line(x,y-l+e,y+l-e,DECK+hh+0.003,M.lid,V.lidTone-1.6); }
         pen.block([x+(w>0.4?0.16:0),y-l+0.16,DECK+hh+0.015],[0.07,0.03,0.015],'iron',1.0,0.02); }
       // the foredeck, following the sheer
@@ -120,7 +121,7 @@
       const B=V.P.bow, zp=fdZ(B[1]);
       pen.span(-0.055,0.055,B[1]-0.055,B[1]+0.055,zp,B[2]+0.13,'iron',1.0,0); pen.span(-0.17,0.17,B[1]-0.03,B[1]+0.03,B[2]+0.01,B[2]+0.065,'iron',1.4,0);
       { const ya=FD0+0.32*V.lK+0.10, l=0.24, w=Math.min(0.28,fh(ya+2*l)-0.25), y=ya+l, z=fdZ(ya+2*l)+0.05;
-        if(w>0.12){ V.foreHatch=[0,y,z]; pen.span(-w,w,ya,ya+2*l,fdZ(ya)-0.02,z,M.hatch,-0.4,0); pen.face([[-w+0.05,ya+0.05,z],[w-0.05,ya+0.05,z],[w-0.05,ya+2*l-0.05,z],[-w+0.05,ya+2*l-0.05,z]],M.lid,V.lidTone,0.01,[0,0,1]); }
+        if(w>0.12){ V.foreHatch=[0,y,z]; pen.span(-w,w,ya,ya+2*l,fdZ(ya)-0.02,z,M.hatch,V.solePlanks?-2.1:-0.4,0); pen.face([[-w+0.05,ya+0.05,z],[w-0.05,ya+0.05,z],[w-0.05,ya+2*l-0.05,z],[-w+0.05,ya+2*l-0.05,z]],M.lid,V.lidTone,0.01,[0,0,1]); }
         const ax=Math.min(0.62,fh(y)-0.2); if(ax>0.3){ const za=fdZ(y+0.3)+0.04; pen.bar([ax,y-0.32,za],[ax,y+0.36,za+0.05],0.04,'iron',1.2,0); pen.bar([ax-0.17,y-0.28,za+0.02],[ax+0.17,y-0.28,za+0.02],0.04,'iron',1.2,0);
           pen.ring([-ax,y,fdZ(y+0.12)+0.045],[1,0,0],[0,0.999,0.03],0.06,0.17,8,'rope',0.4,0.02,[0,0,1]); } }
       // the stern cleats, each on its pad
@@ -313,21 +314,23 @@
     (function wear(){
       const put=(f,lv,ro)=>{ WF.push(Object.assign(f,{lv:LV[lv],ro:RO[ro],it:false})); };
       const dz=V.solePlanks?DECK:DECK+0.004, base=V.solePlanks?0:0.01, sTone=V.solePlanks?V.marginTone:V.soleTone;
-      const worn=(q)=>{ const o=[], cut=[0.34,0.16,0.28,0.22]; for(let i=0;i<4;i++){ const a=q[i], p=q[(i+3)%4], n=q[(i+1)%4], c=cut[i]; o.push([lerp(a[0],p[0],c),lerp(a[1],p[1],c)],[lerp(a[0],n[0],c),lerp(a[1],n[1],c)]); } return o; };   // no stain has four square corners
-      const dk=(mat,poly)=>put({ v:facing(worn(poly).map((p)=>[p[0],p[1],dz]),[0,0,1]), mat, b:sTone, db:base+WEAR_LIFT },'main_deck','floor');
+      let seed=1; const w0=V.solePlanks?0.21:0.13;
+      const dk=(mat,xa,xb,ya,yb)=>{ if(V.solePlanks){ xa=-1.68+0.21*Math.round((xa+1.68)/0.21); xb=xa+0.21*Math.max(2,Math.round((xb-xa)/0.21)); }   // on a planked deck a stain keeps to its boards
+        for(const [x0,x1,a,b,heart] of stainStrips(xa,xb,ya,yb,w0,seed++)){ const lim=(y)=>flat(y,DECK)-(V.solePlanks?0.06:0.20*V.bK+0.02), m=Math.min(lim(a),lim(b)); if(Math.abs((x0+x1)/2)+0.03>m) continue; const X=(x)=>Math.max(-m,Math.min(m,x)), yb2=Math.min(b,HYaft-0.05);
+          put({ v:facing([[X(x0),a,dz],[X(x1),a,dz],[X(x1),yb2,dz],[X(x0),yb2,dz]],[0,0,1]), mat, b:sTone-(heart?0.75:0), db:base+WEAR_LIFT+(heart?0.002:0) },'main_deck','floor'); } };
       const cy=(f)=>lerp(YSTERN,HYaft,f), k=V.bK, h=V.P.hauler, xm=Math.min(1.25*k,flat(cy(0.3),DECK)-0.24*k-0.05);
-      const quad=(xa,xb,ya,yb,s)=>[[xa,ya],[xb,ya+s],[xb,yb+s],[xa,yb]];
-      dk('dmuck',quad(0.68*k,xm,h[1]-0.95*V.lK,h[1]+0.25*V.lK,0.07)); dk('dmuck',quad(-xm,-0.68*k,cy(0.24),cy(0.48),-0.07));
-      dk('dweed',quad(-0.52*k,0.52*k,cy(0.05),cy(0.115),0.05)); dk('dweed',quad(0.68*k,xm,cy(0.10),cy(0.26),0.06));
+      dk('dmuck',0.62*k,xm,h[1]-1.05*V.lK,h[1]+0.35*V.lK); dk('dmuck',-xm,-0.62*k,cy(0.22),cy(0.50));
+      dk('dweed',-0.58*k,0.40*k,cy(0.035),cy(0.125)); dk('dweed',0.62*k,xm,cy(0.09),cy(0.27));
       // on her sides: the band between the waterline and the first seam, and between two seams
       const bandIx=(n)=>{ const B=bandsAt(0.5); let c=0; for(let i=0;i<B.length;i++) if(B[i][2]==='hull' && B[i][3]===(V.hullTone||0) && c++===n) return i; };
-      const hp=(side,mat,ya,yb,band,t0,t1)=>{ const out=[side,0.15,-0.1], ix=bandIx(band);
-        for(let i=0;i<NSEG;i++){ const u0=i/NSEG, u1=(i+1)/NSEG, a=Math.max((ya+HALF)/L,u0), b=Math.min((yb+HALF)/L,u1); if(b-a<1e-6) continue; const A=bandsAt(u0)[ix], B=bandsAt(u1)[ix];
-          const raw=[skin(side,u0,A[0]),skin(side,u1,B[0]),skin(side,u1,B[1]),skin(side,u0,A[1])], v=facing(raw,out), rev=v!==raw, sa=(a-u0)/(u1-u0), sb=(b-u0)/(u1-u0);
-          put(wMark({v,b:V.hullTone||0,db:0},[[sa,t0],[sb,t0],[sb,t1],[sa,t1]].map(([s,t])=>[s,rev?1-t:t]),mat,out),'hull','shell'); } };
-      const m=lerp(-HALF,HALF,0.40);
-      hp(1,'hscum',m-0.20*L,m+0.12*L,0,0.02,0.55); hp(-1,'hscum',m-0.24*L,m+0.02*L,0,0.02,0.55); hp(-1,'hscum',m+0.05*L,m+0.17*L,0,0.02,0.40);
-      hp(1,'scuff',h[1]-0.9*V.lK,h[1]+0.15*V.lK,1,0.10,0.90); hp(-1,'scuff',m-0.16*L,m-0.07*L,1,0.10,0.90); hp(-1,'scuff',m,m+0.10*L,1,0.10,0.90); hp(1,'scuff',0.24*L,0.30*L,1,0.10,0.90);
+      const hp=(side,mat,ya,yb,band,at)=>{ const out=[side,0.15,-0.1], ix=bandIx(band), a0=(ya+HALF)/L, b0=(yb+HALF)/L, C=alongCuts(a0,b0,14,NSEG);
+        for(let j=0;j+1<C.length;j++){ const a=C[j], b=C[j+1], qa=at((a-a0)/(b0-a0)), qb=at((b-a0)/(b0-a0)); if(!qa||!qb) continue;
+          const i=Math.min(NSEG-1,Math.floor((a+b)/2*NSEG)), u0=i/NSEG, u1=(i+1)/NSEG, A=bandsAt(u0)[ix], B=bandsAt(u1)[ix];
+          const raw=[skin(side,u0,A[0]),skin(side,u1,B[0]),skin(side,u1,B[1]),skin(side,u0,A[1])], v=facing(raw,out), rev=v!==raw, sa=clamp01((a-u0)/(u1-u0)), sb=clamp01((b-u0)/(u1-u0));
+          put(wMark({v,b:V.hullTone||0,db:0},[[sa,qa[0]],[sb,qb[0]],[sb,qb[1]],[sa,qa[1]]].map(([s,t])=>[s,rev?1-t:t]),mat,out),'hull','shell'); } };
+      const m=lerp(-HALF,HALF,0.40), rubs=(side,ya,yb)=>{ for(let r=0;r<3;r++) hp(side,'scuff',ya,yb,1,rubAt(r)); };
+      hp(1,'hscum',m-0.20*L,m+0.12*L,0,scumAt(0.02,0.62)); hp(-1,'hscum',m-0.24*L,m+0.02*L,0,scumAt(0.02,0.62)); hp(-1,'hscum',m+0.05*L,m+0.17*L,0,scumAt(0.02,0.42));
+      rubs(1,h[1]-1.1*V.lK,h[1]+0.35*V.lK); rubs(-1,m-0.18*L,m-0.05*L); rubs(-1,m,m+0.12*L); rubs(1,0.20*L,0.32*L);
     })();
 
     // ==== the hull layout ====

@@ -5,7 +5,7 @@
  "hull": "punt_iso",
  "label": "Punt",
  "kind": "open",
- "derivedFromRigSha256": "6dfce3f4ec0902223f8074dc8ef4afd766e7376014cf26fcee6a06de43c0e7df",
+ "derivedFromRigSha256": "f3f8f52496582ca1fd5ecc688e0c1b14ec11585ca0c9c14cfa60f2403377f90d",
  "authoring": "Written by the rig: PuntIso.byId('punt_iso').walk(), every number its own (mm), stamped with the rig's LF sha256 and fitted to character rig 10.3 (qa.character) by docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs. Regenerate with node docs/art/rigs/fleet-finish-1/checks/hull-walk.mjs --write; never edit by hand.",
  "units": "metres",
  "frame": "metres; +x starboard, +y bow, +z up; origin amidships, keel bottom, centreline; polygons counter-clockwise seen from above",
