@@ -156,6 +156,41 @@ namespace HiddenHarbours.Tests.PlayMode
             Assert.That(Vector2.Distance(_body.position, stop.Position), Is.LessThanOrEqualTo(Arrive));
         }
 
+#if UNITY_EDITOR
+        /// <summary>His foot follows the middle of the village roads and walks to the end and back, then goes a metre in
+        /// and out of every gate on the island. A fence or a post on either stops him.</summary>
+        [UnityTest, Timeout(600000)]
+        public IEnumerator VillageRoadsAndFenceGates_AreOpenToHisWalk()
+        {
+            const float StrideMetres = 2f;
+            yield return LoadIslandWalker();
+            GameServices.Clock.TimeScale = 0f;
+            foreach (string road in new[] { "school_lane", "cross_walk_east", "east_walk", "farm_walk", "bluff_path", "bluff_walk", "shore_walk" })
+            foreach (bool back in new[] { false, true })
+            {
+                var points = App.Editor.StPetersVillageYards.Read<RouteDef>("route.stpeters." + road).Points.ToArray();
+                if (back) System.Array.Reverse(points);
+                yield return Place(points[0] - _footOffset);
+                for (int i = 1; i < points.Length; i++)
+                {
+                    int strides = Mathf.CeilToInt(Vector2.Distance(points[i - 1], points[i]) / StrideMetres);
+                    for (int s = 1; s <= strides; s++)
+                        yield return Walk(Vector2.Lerp(points[i - 1], points[i], (float)s / strides) - _footOffset, road + (back ? " back" : ""));
+                }
+            }
+            foreach (var yard in App.Editor.StPetersYards.Yards.Where(y => y.Fence != YardFence.None))
+            foreach (var gate in yard.Gates)
+            {
+                App.Editor.YardDressing.NearestOnBoundary(yard.Polygon, gate, out var middle, out var a, out var b);
+                var outward = App.Editor.YardDressing.OutwardOf(yard, a, b);
+                Vector2 outside = middle + outward - _footOffset, inside = middle - outward - _footOffset;
+                yield return Place(outside);
+                yield return Walk(inside, yard.Name + " in at the gate");
+                yield return Walk(outside, yard.Name + " out at the gate");
+            }
+        }
+#endif
+
         [UnityTest, Timeout(300000)]
         public IEnumerator RoseLane_FourCompleteDaysKeepClearOfTheHall()
         {

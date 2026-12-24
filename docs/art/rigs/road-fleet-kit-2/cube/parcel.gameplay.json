@@ -8,7 +8,7 @@
   "variant": "parcel",
   "kind": "road_vehicle",
   "label": "Cutaway moving van",
-  "derivedFromRigSha256": "99e2b25ade8939e9dfeb6d8b766204e33c88535d54bb3bc0babf0454449b2acc",
+  "derivedFromRigSha256": "a0b049f8e2baddfa281119df8742c18901c89e8314dc3077e26251c6cc52b802",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -235,7 +235,7 @@
       "parent": "body",
       "faces": [
         1410,
-        1543
+        1519
       ],
       "axis": "x",
       "pivot": [
@@ -255,8 +255,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1544,
-        1699
+        1520,
+        1651
       ],
       "axis": "x",
       "pivot": [
@@ -276,8 +276,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1700,
-        1833
+        1652,
+        1761
       ],
       "axis": "x",
       "pivot": [
@@ -297,8 +297,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        1834,
-        1989
+        1762,
+        1893
       ],
       "axis": "x",
       "pivot": [

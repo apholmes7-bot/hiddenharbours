@@ -8,7 +8,7 @@
   "variant": "stake",
   "kind": "road_vehicle",
   "label": "Wharf stake truck",
-  "derivedFromRigSha256": "41290074ce0073582aab3bd4b2dfb140d6ba45442dc45ea36a7860d1e6df166a",
+  "derivedFromRigSha256": "810f920eda8b98f9aae93c85f4e029575ea248bbd1ee8518d165a25562db8412",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -175,7 +175,7 @@
       "parent": "body",
       "faces": [
         1692,
-        1825
+        1801
       ],
       "axis": "x",
       "pivot": [
@@ -195,8 +195,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1826,
-        1981
+        1802,
+        1933
       ],
       "axis": "x",
       "pivot": [
@@ -216,8 +216,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1982,
-        2115
+        1934,
+        2043
       ],
       "axis": "x",
       "pivot": [
@@ -237,8 +237,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        2116,
-        2271
+        2044,
+        2175
       ],
       "axis": "x",
       "pivot": [

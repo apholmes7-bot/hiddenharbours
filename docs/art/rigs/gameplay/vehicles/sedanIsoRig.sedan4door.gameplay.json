@@ -3,7 +3,7 @@
   "exportSymbol": "SedanIso",
   "variant": "sedan4door",
   "schema": "hidden-harbours-gameplay/sedan4door/v1",
-  "derivedFromRigSha256": "d7b03b1ea5ac9d106608f0099cad34877636f68beaf1188795620fae6a903663",
+  "derivedFromRigSha256": "95f780b4ee380589f99673dd0494a1ac2182617241ea2e84dc2b7f393b51ef09",
   "kind": "road_vehicle",
   "label": "Sedan",
   "generated": "measured on Node from the rig's own G, build() and anchors(); every number traces to a literal named under provenance",

@@ -8,7 +8,7 @@
   "variant": "rack",
   "kind": "road_vehicle",
   "label": "Wharf service pickup",
-  "derivedFromRigSha256": "cefe55dd76ff8060fd4be0cce2c168614cf4a4dd7c4de591d1867094819e80f7",
+  "derivedFromRigSha256": "66064ed907b6c7d4a501207e9468a1ed76b411305a51ef8de62b192372ba8fdc",
   "frame": {
     "units": "metres",
     "scale_px_per_m": 32,
@@ -289,7 +289,7 @@
       "parent": "body",
       "faces": [
         1458,
-        1591
+        1567
       ],
       "axis": "x",
       "pivot": [
@@ -309,8 +309,8 @@
       "param": "wRL",
       "parent": "body",
       "faces": [
-        1592,
-        1725
+        1568,
+        1677
       ],
       "axis": "x",
       "pivot": [
@@ -330,8 +330,8 @@
       "param": "wFR",
       "parent": "body",
       "faces": [
-        1726,
-        1859
+        1678,
+        1787
       ],
       "axis": "x",
       "pivot": [
@@ -351,8 +351,8 @@
       "param": "wRR",
       "parent": "body",
       "faces": [
-        1860,
-        1993
+        1788,
+        1897
       ],
       "axis": "x",
       "pivot": [

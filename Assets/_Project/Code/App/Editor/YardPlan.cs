@@ -42,11 +42,16 @@ namespace HiddenHarbours.App.Editor
         /// the ground, the fence and now the mowing all read the same object.</summary>
         public readonly MownStyle Mown;
 
+        /// <summary>How wide this yard opens at each of its gates (m). The kit's own spacing unless the row
+        /// says otherwise; a style with no leaf may leave a wider gap.</summary>
+        public readonly float GateWidthMetres;
+
         public Yard(string name, Vector2 owner, float ownerRadiusMetres, GroundPolygon polygon,
                     YardFence fence, Vector2[] gates, string reason,
-                    MownStyle mown = MownStyle.Kept)
+                    MownStyle mown = MownStyle.Kept, float gateWidthMetres = YardPlan.GateWidthMetres)
         {
             Mown = mown;
+            GateWidthMetres = gateWidthMetres;
             Name = name;
             Owner = owner;
             OwnerRadiusMetres = ownerRadiusMetres;
@@ -70,10 +75,10 @@ namespace HiddenHarbours.App.Editor
         /// carries the whole statement. That is a real look on this coast and not a hole in the data.
         /// </para>
         /// </summary>
-        public List<Vector2[]> FenceRuns(float gateWidthMetres = YardPlan.GateWidthMetres) =>
+        public List<Vector2[]> FenceRuns() =>
             Fence == YardFence.None
                 ? new List<Vector2[]>()
-                : Polygon.PerimeterRuns(Gates, gateWidthMetres);
+                : Polygon.PerimeterRuns(Gates, GateWidthMetres);
 
         /// <summary>
         /// <b>A dooryard: a rectangle between a building and whatever it faces.</b> The factory nearly
