@@ -122,6 +122,46 @@ namespace HiddenHarbours.Tests.EditMode
             finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
+        [Test]
+        public void FenStalkingRoutesStayShallowAcrossTheWholeStride()
+        {
+            var fen = _library.Places.Single(p => p.Id == "birdplace.stp_fen_pool");
+            var profile = fen.Species.Profile;
+            var pans = fen.Site.pans.Select(p => p.values).ToArray();
+            var still = _map.StillWater;
+            var bed = _map.Field;
+            // The kit picks points inside 80% of each oval. Sample the swept area
+            // between the near pans. Distant pans require a flight even at full stride.
+            for (int i = 0; i < pans.Length; i++)
+            for (int j = i; j < pans.Length; j++)
+            {
+                var a = pans[i];
+                var b = pans[j];
+                Vector2 start = new((float)a[0], (float)a[1]);
+                Vector2 end = new((float)b[0], (float)b[1]);
+                double gap = Vector2.Distance(start, end) - Math.Max(a[2], a[3]) - Math.Max(b[2], b[3]);
+                if (gap > profile.cycle_s * profile.Clip("stalk").v) continue;
+                for (int r = 0; r <= 3; r++)
+                for (int angle = 0; angle < (r == 0 ? 1 : 32); angle++)
+                {
+                    double theta = angle * Math.PI / 16;
+                    double dx = Math.Cos(theta) * .8 * r / 3;
+                    double dy = Math.Sin(theta) * .8 * r / 3;
+                    var from = start + new Vector2((float)(a[2]*dx), (float)(a[3]*dy));
+                    var to = end + new Vector2((float)(b[2]*dx), (float)(b[3]*dy));
+                    int steps = Math.Max(1, Mathf.CeilToInt(Vector2.Distance(from, to) * 32));
+                    for (int step = 0; step <= steps; step++)
+                    {
+                        var p = Vector2.Lerp(from, to, (float)step / steps);
+                        float depth = still.StillLevelAt(p) - bed.ElevationAt(p);
+                        float limit = step == 0 || step == steps ? .22f : .25f;
+                        if (depth < .04f || depth > limit)
+                            Assert.Fail($"Fen pans {i} to {j} at {p}, depth {depth} m");
+                    }
+                }
+            }
+        }
+
         [TestCase(0), TestCase(1), TestCase(2), TestCase(3)]
         public void FirstMonthRespectsGroundAndWater(int index)
         {
