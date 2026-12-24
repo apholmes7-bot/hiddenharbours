@@ -29,6 +29,7 @@ namespace HiddenHarbours.Tests.PlayMode
                 _dory.transform.up, boat.Hull.LengthMeters, HullPresence.HalfBeamOf(boat.Hull)));
         }
 
+
         /// <summary>The reach of the root key as the game ships it (ControlSwitcher).</summary>
         private const float PainterReachMetres = 4f;
 
@@ -140,6 +141,75 @@ namespace HiddenHarbours.Tests.PlayMode
                 yield return TravelTo(StPetersId, StPeters);
             }
             Assert.IsEmpty(failures, string.Join("\n", failures));
+        }
+
+        private static void SeekToHour(int day, float hour) =>
+            GameServices.Clock.SeekTo((day + hour / 24.0) * GameServices.Config.SecondsPerDay);
+
+        private static float SpriteHeight(Transform mark) => mark.Find("Visual").position.y - mark.position.y;
+
+        /// <summary>The background fishing boats beside their own buoys: lying to them, and under way between them.</summary>
+        [UnityTest, Timeout(1_800_000)]
+        public IEnumerator TheBackgroundBoats_RiseWithTheTide_AsTheirBuoysDo()
+        {
+            yield return Begin();
+            var failures = new List<string>();
+            yield return BoardAtThePier();
+            Transform boat = null, buoy = null;
+            for (int half = 0; half < 24 && buoy == null; half++)
+            {
+                SeekToHour(31 + half, 9f + 0.25f * half);   // a new day: each is laid where her plan has her
+                yield return Frames(20);
+                for (int b = 0; b < 4 && buoy == null; b++)
+                {
+                    GameObject her = GameObject.Find("AmbientFisher_" + b);
+                    if (her == null) continue;
+                    boat = her.transform;
+                    for (int j = 0; j < 2; j++)
+                    {
+                        GameObject mark = GameObject.Find($"AmbientBuoy_{b}_{j}");
+                        if (mark != null && mark.activeInHierarchy && Vector2.Distance(mark.transform.position, boat.position) < 10f)
+                            buoy = mark.transform;
+                    }
+                }
+            }
+            Assert.IsNotNull(buoy, "no background boat lies by her own buoy at any hour");
+            yield return CheckTheBackgroundBoat("hauling", boat, buoy, failures);
+
+            // Walk the clock on, a fifth of a second a picture, until she is well under way.
+            Vector2 from = boat.position;
+            PutHer((Vector2)boat.position + new Vector2(30f, 0f));
+            float until = Time.realtimeSinceStartup + 400f;
+            while (Vector2.Distance(from, boat.position) < 6f && Time.realtimeSinceStartup < until)
+            {
+                GameServices.Clock.SeekTo(GameServices.Clock.TotalSeconds + 0.2);
+                yield return null;
+            }
+            Say($"under way: {Vector2.Distance(from, boat.position):0.0} m from her buoy, heading {Fmt(boat.up)}");
+            Assert.Greater(Vector2.Distance(from, boat.position), 5f, "she never got under way");
+            yield return CheckTheBackgroundBoat("under-way", boat, buoy, failures);
+            Assert.IsEmpty(failures, string.Join("\n", failures));
+        }
+
+        private IEnumerator CheckTheBackgroundBoat(string doing, Transform boat, Transform buoy, List<string> failures)
+        {
+            Vector2 at = boat.position;
+            PutHer(at + new Vector2(-4f, -0.5f));
+            bool buoyOut = buoy.gameObject.activeInHierarchy;     // she may have hauled it before she left
+            float boatLow = 0f, buoyLow = 0f;
+            foreach (float water in Waters)
+            {
+                yield return Hold(water);
+                float hers = SpriteHeight(boat), its = SpriteHeight(buoy);
+                if (water == Waters[0]) { boatLow = hers; buoyLow = its; }
+                float owed = (water - Waters[0]) * IsoGround.HeightScale;
+                Say($"background boat {doing}, water {water:0.0}: drawn {hers:0.00} m above her place, buoy {its:0.00} m, sea rose {owed:0.00} m");
+                if (Mathf.Abs(hers - boatLow - owed) > SameHeightMetres) failures.Add($"{doing}, water {water:0.0}: she rose {hers - boatLow:0.00} m, the sea {owed:0.00} m");
+                if (buoyOut && Mathf.Abs(its - buoyLow - owed) > SameHeightMetres) failures.Add($"{doing}, water {water:0.0}: her buoy rose {its - buoyLow:0.00} m, the sea {owed:0.00} m");
+                if (Mathf.Abs(hers - water * IsoGround.HeightScale) > 0.15f) failures.Add($"{doing}, water {water:0.0}: she is drawn {hers:0.00} m up");
+                if (Vector2.Distance(at, boat.position) > 1e-3f) failures.Add($"{doing}: her place moved");
+                yield return Shoot($"background-{doing}-{Tide(water)}");
+            }
         }
 
         [UnityTest, Timeout(1_200_000)]

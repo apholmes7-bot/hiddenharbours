@@ -61,6 +61,45 @@ namespace HiddenHarbours.Tests.EditMode
             Assert.IsEmpty(faults, string.Join("\n", faults));
         }
 
+        /// <summary>A background boat whose art is one picture rides the tide too, as the ones with a full compass do.</summary>
+        [Test]
+        public void EveryBackgroundBoat_IsBuiltToRideTheTide([Values(true, false)] bool compass)
+        {
+            var shipped = AssetDatabase.LoadAssetAtPath<AmbientFleetDef>("Assets/_Project/Data/Boats/StPetersAmbientFleet.asset");
+            var def = Object.Instantiate(shipped);
+            if (!compass) { def.HullVisual = null; def.HullFacings = System.Array.Empty<Sprite>(); }
+            var go = new GameObject("fleet");
+            var sea = new Sea();
+            try
+            {
+                GameServices.Reset();
+                GameServices.Environment = sea;
+                Assert.AreEqual(compass, def.HasFullHullCompass());
+                var build = typeof(AmbientFleetPresenter).GetMethod("BuildFleet",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                build.Invoke(go.AddComponent<AmbientFleetPresenter>(), new object[] { def });
+                int boats = 0;
+                foreach (var wave in go.GetComponentsInChildren<BoatWaveMotion>(true))
+                {
+                    boats++;
+                    var ride = wave.GetComponent<HullTideRide>();
+                    Assert.IsNotNull(ride, wave.name + " does not ride the tide");
+                    foreach (float water in Waters)
+                    {
+                        sea.Level = water;
+                        Assert.That(ride.ScreenRiseNow(), Is.EqualTo(TidalRide.ScreenRise(water, 0f)).Within(1e-4f), wave.name);
+                    }
+                }
+                Assert.AreEqual(def.BoatCount, boats);
+            }
+            finally
+            {
+                GameServices.Reset();
+                Object.DestroyImmediate(go);
+                Object.DestroyImmediate(def);
+            }
+        }
+
         [TestCase("Dory")]
         [TestCase("LobsterBoat")]
         [TestCase("CapeIslander")]

@@ -361,6 +361,7 @@ namespace HiddenHarbours.Boats
 
                     var wave = fisher.Root.AddComponent<BoatWaveMotion>();
                     wave.Configure(visualGo.transform, (IBoatHullPresenter)null);
+                    BoatHullSkinner.EnsureTideRide(fisher.Root);   // on the same sea as her buoys
 
                     // Still one boat among the scenery (ADR 0059 step 3), as the skinned branch is.
                     BoatSortingGroup.Install(fisher.Root);
