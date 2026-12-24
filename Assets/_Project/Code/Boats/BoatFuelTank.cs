@@ -30,11 +30,11 @@ namespace HiddenHarbours.Boats
     /// <c>SecondsPerDay</c> for tide pacing cannot silently re-price every trip in the game.</para>
     ///
     /// <para><b>⚠ What this raises, and what it emphatically does not.</b> It publishes
-    /// <see cref="BoatFuelStateChanged"/> on a TRANSITION and nothing else. It does not strand anybody:
-    /// running dry is a fuel fact here, and the danger lane — which already owns breakdown, grounding,
-    /// holing and a fouled prop — decides what that means. Fuel must not open a second, parallel road to
-    /// the same set-piece. <b>If this class ever grows a drift timer or a tow, the seam was drawn in the
-    /// wrong place.</b></para>
+    /// <see cref="BoatFuelStateChanged"/> on a TRANSITION, and says the low and the dry tank once each to
+    /// the player at her helm. It does not strand anybody: a dry motor boat crawls home
+    /// (<see cref="DryTankCrawl"/>, applied by <see cref="BoatController"/>), and the danger lane, which
+    /// already owns breakdown, grounding, holing and a fouled prop, owns everything worse than that.
+    /// <b>If this class ever grows a drift timer or a tow, the seam was drawn in the wrong place.</b></para>
     ///
     /// <para><b>The level PERSISTS, per hull</b> (§9.3, save v14). Every mutation pushes a snapshot into
     /// the save blob and the <c>GameLoaded</c> edge restores it — the <c>ShipHold</c> pattern exactly
@@ -67,6 +67,7 @@ namespace HiddenHarbours.Boats
         private string _bankedHullId;
         private float _bankedCapacity;
         private BoatFuelState _state = BoatFuelState.Running;
+        private bool _drySaid;       // the dry notice has been given for this emptying of this tank
 
         // The memo behind HeldVessel() — the resolver reads Priority/IsAvailable on every offer
         // recompute, so an unguarded GetComponent here would run per boat per frame (rule 7).
@@ -328,6 +329,7 @@ namespace HiddenHarbours.Boats
             if (_primed) SyncToSave();          // bank the old hull, under the old hull's id
             Configure(hull);
             _primed = false;
+            _drySaid = false;
             Prime();                            // and read the new one's row, or brim-full
         }
 
@@ -335,6 +337,7 @@ namespace HiddenHarbours.Boats
         {
             // The blob under us has been replaced, so whatever was primed is from the previous game.
             _primed = false;
+            _drySaid = false;
             Prime();
         }
 
@@ -443,7 +446,29 @@ namespace HiddenHarbours.Boats
                          Time.fixedDeltaTime);
 
             PublishStateIfChanged();
+            SayDryOnce();
         }
+
+        /// <summary>
+        /// Tell the player at her helm why she has slowed, once per emptying. Read off the state rather
+        /// than the transition, so a game loaded with a dry tank explains the crawl the first time she
+        /// is taken out, and a boat nobody is driving says nothing.
+        /// </summary>
+        private void SayDryOnce()
+        {
+            if (_state != BoatFuelState.Dry) { _drySaid = false; return; }
+            if (_drySaid || !EngineIsTurning()) return;
+            _drySaid = true;
+            EventBus.Publish(new DevNotice(DryNotice(Grade)));
+        }
+
+        /// <summary>The low-tank warning, for a grade of fuel.</summary>
+        public static string LowNotice(string grade) =>
+            "She's low on " + FuelGrades.Display(grade) + " — mind how far home is";
+
+        /// <summary>The dry-tank notice, for a grade of fuel.</summary>
+        public static string DryNotice(string grade) =>
+            "Out of " + FuelGrades.Display(grade) + " — she'll only crawl now";
 
         /// <summary>
         /// What her engine drinks at one duty, in litres per REAL hour.
@@ -594,6 +619,11 @@ namespace HiddenHarbours.Boats
             EventBus.Publish(new BoatFuelStateChanged(
                 h != null ? h.Id : "", was, now, _litres, Fraction01,
                 h != null && h.CanRowHome));
+
+            // Only on the way DOWN: a splash poured into a dry tank also lands her here, and that is no
+            // moment for a warning.
+            if (was == BoatFuelState.Running && now == BoatFuelState.LowFuel && EngineIsTurning())
+                EventBus.Publish(new DevNotice(LowNotice(Grade)));
         }
 
         /// <summary>Re-read the state without announcing it — for the paths that SET a level rather than

@@ -90,6 +90,18 @@ namespace HiddenHarbours.Core
                  "which is the whole point of warning at all (P5: teeth, but the escape is in your hands).")]
         [Range(0f, 1f)] public float LowFuelFraction;
 
+        [Tooltip("How fast a motor boat still goes with her tank dry, in knots through still water at full " +
+                 "throttle. The same for every hull, laden or light: a dry engine is given only the share of " +
+                 "her power that holds her at this speed. 1.5 = the outboard dory at about a third of her " +
+                 "speed. Half throttle gives half of it, and astern is weaker, as always.\n\n" +
+                 "The strongest tide in the game runs about 0.7 knots. Keep this well above that or a dry " +
+                 "boat cannot get home; 0 stops her dead.")]
+        [Min(0f)] public float DryTankCrawlKnots;
+
+        [Tooltip("Seconds of real time the engine takes to fall off to the dry crawl, and to pick up again " +
+                 "when fuel goes in. 0 = at once.")]
+        [Min(0f)] public float DryTankEaseSeconds;
+
         [Tooltip("Does a boat you have just bought arrive FUELLED? True, because that is what a sale does, " +
                  "and a shipwright who hands you a dry boat you cannot move off his wharf is a bug shaped " +
                  "like realism. It is also the reading a save from before fuel existed is given.")]
@@ -114,6 +126,8 @@ namespace HiddenHarbours.Core
             SeaSurcharge = 0.6f,
             BurnScale = 1f,
             LowFuelFraction = 0.15f,
+            DryTankCrawlKnots = 1.5f,
+            DryTankEaseSeconds = 1.5f,
             NewBoatArrivesFull = true,
         };
     }
