@@ -1969,8 +1969,7 @@ Shader "HiddenHarbours/Water"
                                   / max(2.0 * length(float2(span, radius)), width);
                         float trail = saturate(1.0 - max(aft, 0.0) / max(2.0 * hull.z * bow.y, width));
                         float ridge = 1.0 - smoothstep(0.0, width, abs(arm - width));
-                        float echo = 1.0 - smoothstep(0.0, width, abs(arm + width));
-                        ripple = max(ripple, hull.y * trail * max(ridge, echo * saturate(1.0 - max(aft, 0.0) / max(halfBeam, width))));
+                        ripple = max(ripple, hull.y * trail * ridge);
                     }
                     float outside = length(d) * (1.0 - 1.0 / max(r, 1e-4));
                     float s = saturate((outside - a.z) / max(a.w - a.z, 1e-4));
@@ -10781,8 +10780,12 @@ Shader "HiddenHarbours/Water"
                 // A little contrast after the grade, which otherwise flattens
                 // the low crests at noon. The existing fast wake is untouched.
                 [branch] if (bowRipple > 0.0)
-                    col.rgb = lerp(col.rgb, _FoamColor.rgb, saturate(bowRipple * _SlowBow.w * seaReach
-                                   * FoamSheetLace(worldXY)) * lowSunDilute);
+                {
+                    // Torn into separate flat pieces by the sea's own lace, never one drawn line.
+                    float bowMark = bowRipple * FoamSheetLace(worldXY / 3.0);
+                    float bowTone = (step(0.34, bowMark) + step(0.52, bowMark)) * 0.5;
+                    col.rgb = lerp(col.rgb, _FoamColor.rgb, bowTone * _SlowBow.w * seaReach * lowSunDilute);
+                }
                 // LOW SUN: the sea keeps its own hue under the coloured light (see the LOW SUN header). After
                 // the grade, so the rail's ceiling cannot clip the held channels. Exactly 1 at weight 0.
                 // WARM LIGHT: above the window the sea keeps _WarmLight.x of its hue the same way; the two
