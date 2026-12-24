@@ -71,7 +71,7 @@ node checks/ground.cjs --prove                 frame, depths, the ferry's and a 
 node checks/art.cjs <cells> review/regions --prove   grey not red, shapes, lone pixels, edges, memory, night, joins
 ```
 
-Each check is broken on purpose by `--prove` and must fail then.
+`--prove` breaks the ground checks, grey granite, grey ground, house shapes, hard edges and night on purpose, and each must fail then. Joins, plain ground, lone pixels, memory and the granite's seam and double bake have no such test.
 
 ## Make it again
 
