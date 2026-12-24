@@ -32,9 +32,8 @@ namespace HiddenHarbours.Environment
         IEnvironmentService _sea;
         IGameClock _clock;
         int _seed;
-        double _lastObservation, _lastFlow, _lastHour;
+        double _lastObservation, _lastFlow;
         bool _running;
-        readonly WaveFieldAnimator _fallback = new WaveFieldAnimator();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Install()
@@ -156,7 +155,6 @@ namespace HiddenHarbours.Environment
             _sea = sea;
             _seed = sea.WorldSeed;
             _lastFlow = flow;
-            _lastHour = hour;
             if (_track.Due(flow))
             {
                 ObserveBoats(_running ? flow - _lastObservation : 0);
@@ -167,7 +165,6 @@ namespace HiddenHarbours.Environment
             _running = true;
 
             float level = sea.WaterLevelAt(hour);
-            var sample = sea.Sample();
             for (int key = 0; key < _track.Count; key++)
             {
                 if (!_track.TryGet(key, out SwimPose pose) || (pose.Surface &&
@@ -175,11 +172,25 @@ namespace HiddenHarbours.Environment
                         (float)(_place.Species.Clearance + _place.Species.Length / 2))))
                     _pictures?[key].Hide();
                 else
-                    Present(key, pose, camera, level, sample);
+                    Present(key, pose, camera, level);
             }
         }
 
-        void Present(int key, SwimPose pose, Camera camera, float level, EnvironmentSample sample)
+        // How far up the screen the water stands at a place. The tide lifts it as it lifts every picture that
+        // floats. The swell lifts it by the rule of the hulls and floating vehicles, as the water itself is
+        // drawn, and not at all where the water is drawn flat.
+        float Rise(Vector2 at, float level, in WaveFetchSample fetch)
+        {
+            float tide = TidalRide.ScreenRise(level, 0);
+            if (!DisplacedSea.TryGet(out DisplacedSeaState sea) || !SharedWaveField.TryGet(out WaveTrains field))
+                return tide;
+            WaveReads++;
+            float wave = WaveMath.Sample(at * sea.FreqScale, 0, field, fetch).Height;
+            float bed = GameServices.TidalTerrain?.ElevationAt(at) ?? float.NegativeInfinity;
+            return tide + ShoreFadeMath.DisplacedHeight(wave, level - bed, sea.ShoreFadeBandMeters, sea.Exaggeration);
+        }
+
+        void Present(int key, SwimPose pose, Camera camera, float level)
         {
             Vector2 pivot = pose.Position.World;
             pivot.y += TidalRide.ScreenRise(level, 0);
@@ -198,13 +209,14 @@ namespace HiddenHarbours.Environment
                 water.Fetch = GameServices.FetchAt(pose.Position.World);
                 water.Known = true;
             }
-            if (!SharedWaveField.TryGet(out WaveTrains field))
-                field = _fallback.Tick(0, _lastHour, _lastFlow, sample.WindVector, sample.SeaState01,
-                    GameServices.WaveField, WaveFieldAnimatorSettings.Default);
-            float wave = WaveMath.Sample(pose.Position.World, 0, field, water.Fetch).Height;
-            WaveReads++;
-            pivot.y += TidalRide.ScreenRise(wave, 0);
-            _pictures?[key].DrawAnimal(_place.Species, pose, pivot, _lastFlow);
+            Vector2 plan = pose.Position.World;
+            pivot.y = plan.y + Rise(plan, level, water.Fetch);
+            if (_pictures != null)
+            {
+                SwimmerPicture picture = _pictures[key];
+                picture.DrawAnimal(_place.Species, pose, pivot, _lastFlow);
+                if (picture.HasRing) picture.LiftRing(Rise(picture.RingPlan, level, water.Fetch));
+            }
             _seen[Count++] = Sighting(_place.Species, key, pose, pivot);
         }
 

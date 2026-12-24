@@ -21,10 +21,12 @@ namespace HiddenHarbours.Environment
         readonly MaterialPropertyBlock _properties = new MaterialPropertyBlock();
         public SpriteRenderer Back { get; }
         public SpriteRenderer Under { get; }
+        public bool HasRing => _ring.enabled;
+        /// <summary>Where on the plan the last ring spreads. It lies there while the water lifts it.</summary>
+        public Vector2 RingPlan { get; private set; }
 
         readonly SpriteRenderer _wake, _ring;
         double _lastFin = double.NegativeInfinity;
-        Vector2 _lastPivot;
         double _faint;
         bool _shown;
 
@@ -82,14 +84,16 @@ namespace HiddenHarbours.Environment
             if (fin)
             {
                 _lastFin = flow;
-                _lastPivot = pivot;
+                RingPlan = pose.Position.World;
                 _wake.sprite = species.Wake.At(pose.Heading, clip.Seconds - pose.Left, true);
                 _wake.transform.position = pivot + SwimPoint.Forward(pose.Heading).World * (float)clip.FinAhead[pose.Frame];
             }
             _ring.sprite = fin || double.IsNegativeInfinity(_lastFin) ? null : species.Ring.At(0, flow - _lastFin, false);
             _ring.enabled = _ring.sprite != null;
-            if (_ring.enabled) _ring.transform.position = _lastPivot;
+            if (_ring.enabled) LiftRing(pivot.y - pose.Position.World.y);
         }
+
+        public void LiftRing(float rise) => _ring.transform.position = RingPlan + Vector2.up * rise;
 
         public void Draw(in SwimFrame frame, Vector2 plan, Vector2 ridingPivot, float depth)
         {
