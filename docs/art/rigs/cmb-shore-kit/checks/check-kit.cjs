@@ -50,9 +50,9 @@ const boards = done.flatMap(q => (side(q.sp.name).boards || []).map(b => Object.
 row(boards.length === 1 && boards[0].sprite === 'CmbShore_Canteen' && boards[0].words === String(sign.options['cmb.lettering']) && boards[0].seen && boards[0].cornersPx.length === 4, 'board-words', 'one board, on the canteen: ' + boards.map(b => b.words).join(', ') + ', its record’s lettering, seen, its four corners recorded');
 row(today.onCanteen.length === 1 && today.onCanteen[0].id === 'prop.cmb_canteen_sign' && can.boards[0].rows.includes('prop.cmb_canteen_sign') && can.light.lights.length === 2, 'on-canteen', 'the sign’s row drawn on the canteen over its hatch; ' + can.light.lights.length + ' gooseneck lights in the sidecar');
 
-// 5. facings: the canteen and the huts facing the camera, square on their record footprints, their rows at facing 6; the rest at their rows'
+// 5. facings: the canteen and the huts facing the camera, square on their record footprints, as their rows and their board's row say; the rest at their rows'
 const turned = done.filter(q => q.sp.kind === 'cmbCanteen' || q.sp.kind === 'cmbChangeHut');
-row(turned.length === 3 && turned.every(q => q.sp.dir === 4 && q.sp.ids.every(id => byId.get(id).dir === 6)), 'face-camera', 'the canteen and the two change huts drawn at facing 4 (their rows at 6: the camera never shows an east wall)');
+row(turned.length === 3 && turned.every(q => q.sp.dir === 4 && q.sp.ids.every(id => byId.get(id).dir === 4)) && sign.dir === 4, 'face-camera', 'the canteen, its board and the two change huts at facing 4, in their rows and their pictures');
 const foot = (q) => { const r = byId.get(q.sp.ids[0]), s = r.options['cmb.size'], K = side(q.sp.name).size; return Math.abs(K.w - +s[0]) < 0.01 && Math.abs(K.d - +s[1]) < 0.01; };
 row(turned.every(foot), 'footprints', turned.map(q => q.sp.name.replace('CmbShore_', '') + ' ' + side(q.sp.name).size.w + ' x ' + side(q.sp.name).size.d + ' m').join(', ') + ': each its record’s size, square to the grid');
 row(done.filter(q => !turned.includes(q)).every(q => q.sp.ids.every(id => byId.get(id).dir === q.sp.dir)), 'row-facings', 'every other piece drawn at its rows’ own facing');

@@ -411,6 +411,39 @@ namespace HiddenHarbours.App.Editor
             foreach (StPetersFamilies.Node node in StPetersFamilies.Nodes())
                 Add(node.Name, node.Position, names.IndexOf(node.Parent), node.Bends);
 
+            // Keep the road and wharf geometry and existing station indices. VillagePlan supplies
+            // the street junctions. Family dooryards remain short leaf nodes off their own walks.
+            var tree = StPetersVillageYards.Read<VillagePlanDef>("village_plan.st_peters").Tree;
+            foreach (var node in tree)
+                if (!names.Contains(node.Node)) Add(node.Node, node.Position, RoutineLaneTree.NoParent);
+
+            void Connect(string child, string parent, Vector2 at, params Vector2[] bends)
+            {
+                int i = names.IndexOf(child), j = names.IndexOf(parent);
+                if (i < 0 || j < 0) throw new System.InvalidOperationException(child + " via " + parent);
+                positions[i] = at;
+                parents[i] = j;
+                viaStart[i] = via.Count;
+                viaCount[i] = bends.Length;
+                via.AddRange(bends);
+            }
+            foreach (var node in tree)
+                if (node.Node != LaneGreen && node.Node != LaneFlatsHead && node.Node != LaneSlipHead &&
+                    node.Node != LaneWharfHead && node.Node != LaneGinnyPlot)
+                    Connect(node.Node,node.Parent,node.Position,node.Via);
+            Connect(LaneGinnyPlot,"green_row_east",StPetersGinnyPlot.Dooryard,new Vector2(62,27));
+            Connect(StPetersFamilies.LaneCreamSaltbox,"lane_cream_saltbox",positions[names.IndexOf(StPetersFamilies.LaneCreamSaltbox)]);
+            Connect(StPetersFamilies.LaneHarbourGable,"lane_harbour_gable",positions[names.IndexOf(StPetersFamilies.LaneHarbourGable)]);
+            Connect(StPetersFamilies.LaneWhiteGable,"lane_white_gable",positions[names.IndexOf(StPetersFamilies.LaneWhiteGable)]);
+            Connect(StPetersFamilies.LaneWestGarden,"garden_gate",new Vector2(-19,20),new Vector2(-17.5f,20));
+            var compact = new List<Vector2>();
+            for (int i=0; i<names.Count; i++)
+            {
+                int first = viaStart[i];
+                viaStart[i] = compact.Count;
+                compact.AddRange(via.GetRange(first,viaCount[i]));
+            }
+            via = compact;
             return new LaneTable(names.ToArray(), positions.ToArray(), parents.ToArray(),
                                  viaStart.ToArray(), viaCount.ToArray(), via.ToArray());
         }
@@ -1207,16 +1240,18 @@ namespace HiddenHarbours.App.Editor
             StationFlatsDig,
             StationHomeBasil,
             StationFlatsDigBeside,
-        }.Concat(StPetersFamilies.AllStationIds).ToArray();
+        }.Concat(StPetersFamilies.AllStationIds)
+            .Union(HallSquarePlan.Stations.Select(row => P + row.Get("id").Text)).ToArray();
 
         /// <summary>Every lane junction this region declares — the names a station may hang off.</summary>
-        public static readonly string[] AllLaneNodeNames = new[]
+        public static string[] AllLaneNodeNames => new[]
         {
             LaneGreen, LaneStore, LaneSchool, LaneFarmhouse, LanePostOffice,
             LaneSaltbox, LaneSageCottage, LaneCottage, LaneGinnyPlot,
             LaneFlatsHead, LaneSlipHead, LaneWharfHead, LaneTavern,
             LaneBasilHouse,
-        }.Concat(StPetersFamilies.LaneNodeNames).ToArray();
+        }.Concat(StPetersFamilies.LaneNodeNames)
+            .Union(StPetersVillageYards.Read<VillagePlanDef>("village_plan.st_peters").Tree.Select(n => n.Node)).ToArray();
 
         // =====================================================================================
         //  THE TWO SPOTS THIS FILE SHARES WITH THE ANCHORED PLACEMENT

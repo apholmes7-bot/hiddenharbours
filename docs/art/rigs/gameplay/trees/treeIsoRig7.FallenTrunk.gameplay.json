@@ -7,11 +7,12 @@
     "LEAF_STEPS",
     "FOOTPRINT on dead wood",
     "LITTER on a leaf-dropping tree",
+    "SOUTH_OF_PATH_m on every standing drawing, SOUTH_OF_PATH says how to read it",
     "SHAPES lists what is baked; SHAPES_ON_REQUEST the rest"
   ],
   "rig": "Art/treeIsoRig7.js",
   "exportSymbol": "TreeRig7",
-  "derivedFromRigSha256": "0ae7c897670733ccec0983609ad700492de4990f693c49f6588e15ac955ea945",
+  "derivedFromRigSha256": "57a604e728998f92a34a68552a71e6c82b24cdf78196c1ca39fbee508d768905",
   "species": "FallenTrunk",
   "frame": {
     "units": "metres (scene)",
@@ -179,6 +180,9 @@
   },
   "WIND": {
     "none": "dead wood does not move"
+  },
+  "SOUTH_OF_PATH": {
+    "note": "it lies on the ground and hides nobody"
   },
   "SHADOW": {
     "method": "a lying piece: do NOT shear its alpha from the pivot (its far end is not high, it is far). Draw its own alpha moved toward the shadow side by its thickness (FOOTPRINT height × the sun's shear), under the sprite.",

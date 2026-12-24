@@ -610,6 +610,10 @@ namespace HiddenHarbours.Art
         // is IDENTICAL across the frames of one animation row, so a walking fisher recomputes it once per
         // turn rather than once per step. Identity until a sprite arrives.
         private Vector2 _shearMap = IdentityShearMap;
+        // The mask pass draws this same sprite unprojected. Use the cell's world height
+        // in both passes so sheet padding and off-centre pivots cancel out.
+        private Vector4 HeightMap(float height) => new Vector4(_shearMap.x, _shearMap.y, height, _heightAboveGround);
+        private bool _receivesShade;
         // uv per OBJECT unit for the current cell — (ppu / texWidth, ppu / texHeight). The shade arm needs
         // it to convert the vertex shear back into texture space and find the caster's own texel under a
         // shade fragment; see UvPerObjectUnit. Cached and republished exactly like _shearMap.
@@ -1030,7 +1034,7 @@ namespace HiddenHarbours.Art
             if (texMoved) _mpb.SetTexture(IdMainTex, tex);
             if (mapMoved)
             {
-                _mpb.SetVector(IdShadowUV, _shearMap);
+                _mpb.SetVector(IdShadowUV, HeightMap(CasterWorldHeight()));
                 PublishSelfLookup(_mpb);
             }
             _shadow.SetPropertyBlock(_mpb);
@@ -1167,7 +1171,7 @@ namespace HiddenHarbours.Art
             // Republished on every tick as well as on the sprite change above: this is the block write that
             // seeds a caster which never changes sprite (all of the decor), so the anchor is right from the
             // first frame without depending on a silhouette swap ever happening.
-            _mpb.SetVector(IdShadowUV, _shearMap);
+            _mpb.SetVector(IdShadowUV, HeightMap(worldHeight));
             PublishSelfLookup(_mpb);
             // Republished every tick: a property block is sticky, and the default must read as no floor.
             _mpb.SetFloat(IdShadowCastFloor,
@@ -1186,6 +1190,14 @@ namespace HiddenHarbours.Art
             // THE ARM. Re-read every tick and applied by reference compare, so flipping the profile switch
             // in the inspector moves every caster in the scene at the next tick.
             bool shade = look.ScreenSpaceShade;
+            bool receiver = shade && worldHeight >= look.ReceiverMinHeight && _heightAboveGround <= 0f;
+            if (receiver != _receivesShade)
+            {
+                _receivesShade = receiver;
+                _shadow.renderingLayerMask = receiver
+                    ? _shadow.renderingLayerMask | SilhouetteRegistry.RenderingLayer
+                    : _shadow.renderingLayerMask & ~SilhouetteRegistry.RenderingLayer;
+            }
             Material arm = ArmMaterial(shade);
             if (arm != null && _shadow.sharedMaterial != arm) _shadow.sharedMaterial = arm;
 

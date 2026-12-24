@@ -49,6 +49,7 @@ namespace HiddenHarbours.Tests.RigBaking
             "docs/art/rigs/gameplay/sternTrawlerMk2IsoRig.stern_trawler_mk2.walk.json",
             "docs/art/rigs/gameplay/purseSeinerIsoRig.purse_seiner.walk.json",
             "docs/art/rigs/gameplay/scallopDraggerIsoRig.scallop_dragger.walk.json",
+            "docs/art/rigs/gameplay/musselBoatIsoRig.mussel_boat.walk.json",
             "docs/art/rigs/gameplay/harbourTugIsoRig.harbour_tug.walk.json",
             "docs/art/rigs/gameplay/lifeboatIsoRig.coast_guard_lifeboat.walk.json",
         };

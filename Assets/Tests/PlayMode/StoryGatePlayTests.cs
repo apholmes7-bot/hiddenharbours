@@ -253,6 +253,13 @@ namespace HiddenHarbours.Tests.PlayMode
             CollectionAssert.Contains(shown, ShellStrings.DemoEndTitle);
             CollectionAssert.Contains(shown, ShellStrings.DemoEndLine1);
             CollectionAssert.Contains(shown, ShellStrings.DemoEndLine2);
+            foreach (var paragraph in card.GetComponentsInChildren<UnityEngine.UI.Text>())
+            {
+                if (paragraph.text != ShellStrings.DemoEndLine1 && paragraph.text != ShellStrings.DemoEndLine2)
+                    continue;
+                Assert.LessOrEqual(paragraph.preferredHeight, paragraph.rectTransform.rect.height,
+                    "The closing copy must fit above the next paragraph or button: " + paragraph.text);
+            }
 
             // The weather stays: in the demo no way off the island ever opens.
             foreach (CampaignBarrierDef wall in Walls().Where(w => w.RegionId == Region))
@@ -261,7 +268,15 @@ namespace HiddenHarbours.Tests.PlayMode
             // Its one button: the card comes down and the way on is taken, once.
             var leave = card.GetComponentsInChildren<UnityEngine.UI.Button>(true).Single();
             leave.onClick.Invoke();
+            Assert.IsFalse(leave.gameObject.activeSelf);
+            Assert.IsTrue(card.GetComponentsInChildren<UnityEngine.UI.Text>()
+                .Any(t => t.enabled && t.text == ShellStrings.DemoReturning));
+            Assert.IsTrue(ShellPause.IsPaused);
+            Assert.IsTrue(InteractionGate.IsBlocked);
+            leave.onClick.Invoke(); // two submit events in one frame must still mean one return
             yield return null;
+            Assert.IsTrue(DemoClosingCard.IsOpen, "allow the render queue to present the feedback");
+            for (int frame = 0; frame < 4 && DemoClosingCard.IsOpen; frame++) yield return null;
             Assert.IsFalse(DemoClosingCard.IsOpen, "the card is down");
             Assert.IsFalse(ShellPause.IsPaused, "the clock is handed back");
             Assert.IsFalse(InteractionGate.IsBlocked);

@@ -5,6 +5,7 @@ using System.Linq;
 using HiddenHarbours.App.Editor;
 using HiddenHarbours.World;
 using NUnit.Framework;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using static HiddenHarbours.Tests.EditMode.NineMileCreekLiveGround;
 
@@ -159,6 +160,38 @@ namespace HiddenHarbours.Tests.EditMode
                 }
             }
             Assert.That(faults, Is.Empty, string.Join("\n", faults));
+        }
+
+        [Test]
+        public void EveryVillagerLaneClearsTownFurnitureInEverySeason()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene(NineMileCreekLayerRefresh.ScenePath);
+            try
+            {
+                var villagers = scene.GetRootGameObjects()
+                    .SelectMany(root => root.GetComponentsInChildren<VillagerRoutine>(true)).ToArray();
+                Assert.That(villagers.Length, Is.GreaterThanOrEqualTo(NmcWholesalerKeepers.All.Length));
+                var solids = NmcTownLayer.Furniture().Where(p => p.blocks).ToArray();
+                foreach (var villager in villagers)
+                {
+                    var lanes = villager.Lanes;
+                    Assert.NotNull(lanes, villager.name);
+                    for (int i = 0; i < lanes.NodeCount; i++)
+                    {
+                        int parent = lanes.NodeParents[i];
+                        if (parent < 0) continue;
+                        Vector2 start = lanes.NodePositions[parent], delta = lanes.NodePositions[i] - start;
+                        foreach (var p in solids)
+                        {
+                            var bounds = new Bounds(p.At, new Vector3(p.Size.x, p.Size.y, 1));
+                            if (bounds.Contains(start) || bounds.IntersectRay(new Ray(start, delta), out float distance)
+                                && distance <= delta.magnitude)
+                                Assert.Fail($"{villager.name}: {lanes.NodeNames[parent]} to {lanes.NodeNames[i]} overlaps {p.id} ({p.season})");
+                        }
+                    }
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
         }
 
         static void Keep(Dictionary<(string, string), float> contacts, string way, string who, float clear)

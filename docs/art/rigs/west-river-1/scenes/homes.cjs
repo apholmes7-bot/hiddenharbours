@@ -1,0 +1,16 @@
+'use strict';
+const L = require('../lib/land.cjs');
+/* The homes and small places that are no key scene, and the few people, boats and gear about them. Five homes in all */
+const i = (c, x, y, e) => ({ c, at: [x, y], ...e }); /* what winter puts away or shuts, over the whole region */
+const AWAY = /^(hay|drill|camp_|p_|q_|mussel_line|oyster_row|lease_light|swim_line|float_string|sock_rack|totes_|steel_table|farmStand|sign_(eggs|camping|picnic)|m_|canoe|dinghy|dory|punt|oysterskiff|lean_|tractor|haywagon|w_eelgrass|w_cattail|w_glass|w_lav|l_fern|l_bracken|l_daisy|l_lupin|l_meadow|l_grass|v_van|v_suv|henhouse|c_baskets|c_totes|s_bikes)/, HANDS = new Set(['q_dougie_tote', 'q_by_coveralls']);
+const winter = (list) => list.filter(i => i.id !== 'boat.wsr_lease_scow' && !AWAY.test(i.c) || (HANDS.has(i.c))); /* slabs lie where the ebb leaves them, along both edges of the ice */
+const ice = () => { const o = []; for (let k = 6; k < L.LINE.length - 6; k += 7) { const p = L.LINE[k]; if (p.x > 376 || p.x < -376) continue; const a = L.LINE[k - 3], b = L.LINE[k + 3], l = Math.hypot(b.x - a.x, b.y - a.y); for (const s of [1, -1]) { const h = L.hash(k, s, 601), d = L.SIZE(p.s)[s > 0 ? 0 : 1] * (.5 + .4 * h), x = p.x + s * (b.y - a.y) / l * d, y = p.y - s * (b.x - a.x) / l * d; if (Math.abs(x) < 378 && L.bankAt(x, y) < -2 && !open(x, y) && L.hash(k, s, 602) > .35) o.push(i('edge_ice_' + (h > .5 ? 'a' : 'b'), x, y, { on: 'raft' })); } } return o; };
+const open = L.openInWinter;
+const homes = (o) => [
+  i('pic_farmhouse_a', -62, 136), i('pic_barn_b', -34, 140), i('shedSmall', -78, 128), i('hayBales', -44, 122), i('pic_sedan_red', -72, 121), i('y_sugarmaple_b', -74, 142), i('t_apple', -84, 134),
+  i('pic_house_6', -150, 2), i('pic_house_5', -126, 6), i('pic_mailbox', -165, 36), i('pic_wagon_blue', -140.6, -3), i('t_birch_a', -141, 10), i('y_redmaple_st_a', -116, 12), i('q_by_cardigan', -134, 0),
+  i('pic_house_1', 158, -2), i('pic_mailbox', 128.6, 27), i('haul_skiff_trailer', 148, -10), i('oyster_cages', 150, -14), i('float_pile', 146.4, -15), i('t_oak_a', 168, 8),
+  ...[[-58, -152, 'dory_w'], [-50, -156, 'punt_e'], [-41, -154, 'canoe_e'], [-32, -149, 'oysterskiff_ne'], [-24, -144, 'dinghy_e'], [-15, -140, 'punt_nw'], [-6, -147, 'dory_sw'], [-19, -151, 'oysterskiff_w']].map(([x, y, c]) => i(c, x, y, { on: 'water' })),
+  i('hayBales', 312, 62), i('hayBales', 334, 74), i('hayBales', -160, 92), i('hayBales', -120, 74), i('tractor_e', -330, -226), i('v_van_teal_e', 60, 39.4, { z: 3.95 }), i('v_oil_truck_e', 300, 29.9, { z: 3.2 }), i('v_suv_blue_e', -96, 40.2, { z: 3.45 }), i('v_sedan_cream_w', 186, 32.6, { z: 3.2 }), i('q_by_captain', 176, -47), i('bed_oyster_a', 148, -160.6, { when: 1 }),
+  ...[-214.4, -218.2, -222, -226, -230, -234].map(y => i('plank_way', 151, y, { z: 2 })), ...[-210, -206, -202, -198, -194, -190, -186, -182, -178, -174].map((y, k) => i('plank_way', 151, y, { z: Math.max(2, 2.1) })), i('creek_stake', 66, -120), i('creek_stake', 80, -143), i('creek_stake', 104, -157), i('creek_stake', 130, -160),
+  i('fallen_trunk_1', -368, 187, { z: 1.4 }), i('fallen_trunk_2', -372, 191, { z: 1.4 }), i('broken_trunk_0', -366, 180), i('hay_a', 312, 80)].filter(q => !q.when || o.tide < -.4); module.exports = { homes, winter, ice, AWAY };

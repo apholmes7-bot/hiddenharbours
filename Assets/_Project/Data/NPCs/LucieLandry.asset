@@ -17,7 +17,7 @@ MonoBehaviour:
   Kind: 0
   Dialogue: {fileID: 11400000, guid: b5c784172de2481d9bbe80ec15475fc5, type: 2}
   CompletionFlag: met_lucie
-  Build: {fileID: 11400000, guid: 27942a077c1371c49a30beb2f4b405a7, type: 2}
+  Build: {fileID: 11400000, guid: d1d02f30100a7484ab415a94ef5a713a, type: 2}
   Gifts:
     LovedItemIds:
     - fish.american_oyster

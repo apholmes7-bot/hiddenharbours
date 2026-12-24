@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8456d75e87964783b422a3fbbf45322b, type: 3}
+  m_Name: dash_piece.utility_quad_lamps
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.DashPieceDef
+  Id: dash_piece.utility_quad_lamps
+  Size: {x: 88, y: 23}
+  Body: {fileID: 2800000, guid: ff95bd2a4562a3f408d487e249d9c958, type: 3}
+  Parts:
+  - Drive: 4
+    Strip:
+      Name: lit
+      Sheet: {fileID: 2800000, guid: 4f1924df5f4e9e04fa31e327a3110345, type: 3}
+      At: {x: 6, y: 3}
+      Cell: {x: 21, y: 17}
+      Frames: 3
+      Columns: 3
+      LinesPerState: 1
+      StateRows: 1
+      AtEach: []
+      PivotEach: []
+      FrameNames: []
+      Sockets: []
+    LampFrame: 0
+  - Drive: 5
+    Strip:
+      Name: lit
+      Sheet: {fileID: 2800000, guid: 4f1924df5f4e9e04fa31e327a3110345, type: 3}
+      At: {x: 34, y: 3}
+      Cell: {x: 21, y: 17}
+      Frames: 3
+      Columns: 3
+      LinesPerState: 1
+      StateRows: 1
+      AtEach: []
+      PivotEach: []
+      FrameNames: []
+      Sockets: []
+    LampFrame: 1
+  - Drive: 6
+    Strip:
+      Name: lit
+      Sheet: {fileID: 2800000, guid: 4f1924df5f4e9e04fa31e327a3110345, type: 3}
+      At: {x: 62, y: 3}
+      Cell: {x: 21, y: 17}
+      Frames: 3
+      Columns: 3
+      LinesPerState: 1
+      StateRows: 1
+      AtEach: []
+      PivotEach: []
+      FrameNames: []
+      Sockets: []
+    LampFrame: 2

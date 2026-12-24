@@ -1,0 +1,120 @@
+{
+ "id": "den.nmc_river_beaver",
+ "idIsProposal": true,
+ "region": "nine_mile_creek",
+ "species": "wildlife.beaver",
+ "home": "The pool of the river, south of the river wood",
+ "den": {
+  "node": "door",
+  "heading": 2,
+  "prop": "beaverLodge",
+  "at": [-318.6, 216.2]
+ },
+ "slots": ["a", "b"],
+ "nodes": {
+  "door": [-318.2, 212.8],
+  "pool": [-320, 211.2],
+  "pool2": [-315, 210.3],
+  "up": [-323.8, 214.3],
+  "down": [-310.5, 208.4],
+  "land": [-314.4, 211.9],
+  "cut": [-312.2, 214.4],
+  "grass": [-311.2, 212.8]
+ },
+ "legs": [
+  ["door", "pool"],
+  ["door", "land"],
+  ["pool", "pool2"],
+  ["pool2", "land"],
+  ["pool2", "down"],
+  ["pool", "up"],
+  ["door", "up"],
+  ["land", "cut"],
+  ["land", "grass"]
+ ],
+ "swim": [
+  ["door", "pool"],
+  ["door", "land"],
+  ["pool", "pool2"],
+  ["pool2", "land"],
+  ["pool2", "down"],
+  ["pool", "up"],
+  ["door", "up"]
+ ],
+ "roam": [
+  {
+   "node": "pool2",
+   "kind": "water plants"
+  },
+  {
+   "node": "up",
+   "kind": "water plants"
+  },
+  {
+   "node": "down",
+   "kind": "water plants"
+  },
+  {
+   "node": "pool",
+   "kind": "water plants"
+  }
+ ],
+ "bask": [],
+ "cover": [
+  "land",
+  "door",
+  "pool",
+  "up",
+  "down"
+ ],
+ "lookouts": [
+  {
+   "id": "lodge_pool",
+   "nodes": ["cut", "door"],
+   "standing": [
+    {
+     "x": -294.2,
+     "y": 213.6,
+     "from": [-290, 214]
+    },
+    {
+     "x": -305.45,
+     "y": 196.71,
+     "from": [-306, 196]
+    },
+    {
+     "x": -324.95,
+     "y": 230.49,
+     "from": [-326, 238]
+    }
+   ],
+   "near": [
+    {
+     "x": -313.03,
+     "y": 201.29,
+     "from": [-312, 197]
+    }
+   ]
+  }
+ ],
+ "book": {
+  "cut": "cut",
+  "door": "door"
+ },
+ "carry": {
+  "from": "cut",
+  "to": "door"
+ },
+ "swimNodes": [
+  "door",
+  "pool",
+  "pool2",
+  "up",
+  "down",
+  "land"
+ ],
+ "waterEntries": [
+  "land"
+ ],
+ "note": "The lodge stands on the north bank with its foot in the pool; its door is under the water at the point door. The pool is 0.74 m deep at most: it slips under rather than dives."
+}

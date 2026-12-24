@@ -116,6 +116,7 @@ namespace HiddenHarbours.Core
             // Match RegionTravelCoordinator.ApplyArrival: the rig is placed by writing the transform.
             // Z is left exactly as the rig had it — the sort band reads Y (ADR 0032) and the anchor has
             // no business inventing a depth for a player it only ever knew in two dimensions.
+            anchor = WakeClearance.Resolve(anchor, player);
             Vector3 at = player.position;
             player.position = new Vector3(anchor.Position.x, anchor.Position.y, at.z);
 

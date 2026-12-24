@@ -15,8 +15,9 @@ MonoBehaviour:
   Id: keyscene.rpt_fish_landing
   DisplayName: the fish landing
   RegionId: region.rice_point
-  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48431 bytes, sha256 7488e6b52cdd9c2e8aaa698d6b2901e00b4c7dfd88c96b6ec769e9757d1eca91, scene keyscene.rpt_fish_landing
-  Placed: 0
+  Source: docs/design/rpt-key-scenes/rpt-key-scenes.json, 48431 bytes, sha256 7488e6b52cdd9c2e8aaa698d6b2901e00b4c7dfd88c96b6ec769e9757d1eca91,
+    scene keyscene.rpt_fish_landing
+  Placed: 1
   Pieces:
   - Id: structure.rpt_truck_dock
     Kind: setPiece
@@ -47,7 +48,9 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[6,5,1.2]'
     - Key: rpt.note
-      Value: 'a timber loading platform at truck-bed height, 6 x 5 m, square to the grid: the truck backs to its north edge (a rubbing strip and two bumpers there), two steps up at its west end'
+      Value: 'a timber loading platform at truck-bed height, 6 x 5 m, square to the
+        grid: the truck backs to its north edge (a rubbing strip and two bumpers
+        there), two steps up at its west end'
     - Key: rpt.group
       Value: B
     - Key: rpt.groundZ
@@ -81,7 +84,8 @@ MonoBehaviour:
     - Key: rpt.sizeM
       Value: '[1.8,1.5,2.6]'
     - Key: rpt.note
-      Value: 'a booth for the crew''s punch clock: its door and one window on its south front'
+      Value: 'a booth for the crew''s punch clock: its door and one window on its
+        south front'
     - Key: rpt.group
       Value: B
     - Key: rpt.groundZ
@@ -113,9 +117,11 @@ MonoBehaviour:
     - Key: rpt.uv
       Value: '[-39.119,-6.792]'
     - Key: rpt.note
-      Value: 'backed to the truck dock''s north edge, facing north to pull out round the turning circle'
+      Value: backed to the truck dock's north edge, facing north to pull out round
+        the turning circle
     - Key: rpt.reference
-      Value: 'vehicle.dually_3500, the game''s own runtime vehicle (Data/Vehicles/Dually3500.asset), reused as it is (owner ruling 12-05: reuse the existing trucks)'
+      Value: 'vehicle.dually_3500, the game''s own runtime vehicle (Data/Vehicles/Dually3500.asset),
+        reused as it is (owner ruling 12-05: reuse the existing trucks)'
     - Key: rpt.group
       Value: ref
     - Key: rpt.groundZ
@@ -147,7 +153,10 @@ MonoBehaviour:
     - Key: rpt.uv
       Value: '[-33.312,-6.434]'
     - Key: rpt.reference
-      Value: 'no landing-sized forklift exists: the shipyard rig''s (shipyardRig2) is a boat-hauling machine with no sprite, and a forklift rig is proposed for M3 (docs/art/rigs/charters/forklift.md); left as a reference (owner ruling 12-05: reuse the existing)'
+      Value: 'no landing-sized forklift exists: the shipyard rig''s (shipyardRig2)
+        is a boat-hauling machine with no sprite, and a forklift rig is proposed
+        for M3 (docs/art/rigs/charters/forklift.md); left as a reference (owner ruling
+        12-05: reuse the existing)'
     - Key: rpt.group
       Value: ref
     - Key: rpt.groundZ
@@ -506,4 +515,16 @@ MonoBehaviour:
       Value: 4.02
   Lights: []
   RetiredIds: []
-  PlacementIds: []
+  PlacementIds:
+  - structure.rpt_truck_dock
+  - structure.rpt_time_clock
+  - prop.rpt_landing_pallet_1
+  - prop.rpt_landing_pallet_2
+  - prop.rpt_landing_totes
+  - prop.rpt_landing_scale
+  - prop.rpt_landing_lamp
+  - prop.rpt_gear_boxes_3
+  - prop.rpt_gear_pallets_2
+  - prop.rpt_gear_bench_3
+  - prop.rpt_gear_cart_2
+  - prop.rpt_yard_mud_3

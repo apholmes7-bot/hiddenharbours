@@ -229,6 +229,12 @@ namespace HiddenHarbours.Art
             }
             foreach (var p in _layout.pieces)
             {
+                // The new street has its own projected garlands, tree and shop glass.
+                // Retain the existing post, boat and restaurant mounts.
+                if (_layout.region == "NineMileCreek" &&
+                    (p.host == "structure.nmc_square_fountain" ||
+                     p.host.StartsWith("structure.nmc_main_street_", StringComparison.Ordinal) ||
+                     p.host == "structure.nmc_shed_hughie")) continue;
                 Transform host;
                 SpriteRenderer surface = null;
                 IsoFacetHullRenderer hull = null;

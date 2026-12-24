@@ -258,6 +258,9 @@ namespace HiddenHarbours.Art
 
             /// <summary>0 draws the captured pose, 1 the frame asked for (<see cref="FigurePoseBlend"/>).</summary>
             public float BlendWeight;
+
+            /// <summary>Fraction towards the next honest pose for a continuously scrubbed hand motion.</summary>
+            public float FrameFraction;
             public float? DeckWeight;
         }
 
@@ -293,7 +296,7 @@ namespace HiddenHarbours.Art
         // allocated with _world in Configure, so a blend costs no allocation).
         private Matrix4x4[] _drawnWorld, _blendFrom, _blendOut;
         private bool _hasDrawnPose;
-        private float _deckWeight = 1f;
+        private float _deckWeight = 1f, _frameFraction;
         private bool _drawnBlending;
         private float _drawnBlendWeight = 1f;
 
@@ -961,7 +964,11 @@ namespace HiddenHarbours.Art
                         ? map[frame] : frame;
 
             float weight = life.DeckWeight ?? 1f;
-            bool sameClip = DrawnStateKey == stateKey && weight == _deckWeight;
+            // Never interpolate through a fenced key or beyond the last frame.
+            float fraction = drawn == frame && frame + 1 < clip.FrameCount &&
+                             (map == null || map[frame + 1] == frame + 1) ? life.FrameFraction : 0f;
+            bool sameClip = DrawnStateKey == stateKey && weight == _deckWeight && fraction == _frameFraction;
+            _frameFraction = fraction;
             _deckWeight = weight;
             bool composed = false;
             if (!sameClip || RequestedFrame != frame) composed = SampleLook(clip, drawn, life);
@@ -997,14 +1004,14 @@ namespace HiddenHarbours.Art
             if (moveFeet || stepping || !sameClip || DrawnFrame != drawn || _lookYaw != _drawnYaw || _lookPitch != _drawnPitch || rowMoved
                 || tableMoved || blending || _drawnBlending)
             {
-                if (!composed) CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight);
+                if (!composed) CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight, _frameFraction);
                 if (_lookYaw != 0d || _lookPitch != 0d)
                 {
                     var limits = CharacterFigureLook.Limits.Of(_def);
                     CharacterSkinPose.ApplyTurn(
                         clip, drawn, _def.Bones, _world,
                         _def.LookNeckBone, CharacterFigureLook.TurnOf(_lookYaw, _lookPitch, _def.LookSplitNeck, limits),
-                        _def.LookHeadBone, CharacterFigureLook.TurnOf(_lookYaw, _lookPitch, _def.LookSplitHead, limits));
+                        _def.LookHeadBone, CharacterFigureLook.TurnOf(_lookYaw, _lookPitch, _def.LookSplitHead, limits), _frameFraction);
                 }
                 // At the oars: sat on the thwart, feet braced, hands on the handles. After the clip and
                 // the look, before the skin; the composition the skin reads is the solved one.
@@ -1129,7 +1136,7 @@ namespace HiddenHarbours.Art
             _gaze = CharacterFigureLook.GazeOpen;
             if (!_def.HasLook || !life.HasTarget || !(life.HeadLook || life.EyeLook)) return false;
 
-            CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight);
+            CharacterSkinPose.ComposeWorld(clip, drawn, _def.Bones, _world, _deckWeight, _frameFraction);
             CharacterFigureLook.Result r = CharacterSkinPose.LookAtFrame(
                 _def, _world, life.Target, life.HeadLook ? _def.LookHeadShare : 0d);
             if (life.HeadLook)
@@ -1395,6 +1402,7 @@ namespace HiddenHarbours.Art
         /// <summary>The step this figure is drawn ahead by (<see cref="SetAshoreStepMetres"/>), ground metres.</summary>
         public float AshoreStepMetres => _ashoreStepMetres;
 
+        internal bool RaisedAshore => IsAshore && _ashoreLiftMetres > 0f;
         private float _ashoreLiftMetres, _ashoreStepMetres;
 
         private void ApplyAshoreGroundOffset()

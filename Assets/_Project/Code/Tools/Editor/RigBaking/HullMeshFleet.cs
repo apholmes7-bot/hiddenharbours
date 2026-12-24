@@ -92,6 +92,7 @@ namespace HiddenHarbours.Tools.RigBaking
         /// fitting's <see cref="RigPropExtraction"/> rather than a reuse of it.</para>
         /// </summary>
         public readonly RigHullExtraction Extraction;
+        public readonly bool AllowSearchlight;
 
         public bool FlipsToMesh => OverlayBlockedReason == null;
 
@@ -102,9 +103,10 @@ namespace HiddenHarbours.Tools.RigBaking
         public FleetHull(string key, string scriptPath, string globalName, string meshAssetPath,
                          string meshId, string[] visualAssetPaths, string[] visualIds,
                          bool hasBakedSheet, string label, string overlayBlockedReason = null,
-                         RigHullExtraction extraction = null)
+                         RigHullExtraction extraction = null, bool allowSearchlight = true)
         {
             Extraction = extraction;
+            AllowSearchlight = allowSearchlight;
             Key = key;
             ScriptPath = scriptPath;
             GlobalName = globalName;
@@ -513,6 +515,11 @@ namespace HiddenHarbours.Tools.RigBaking
                 "Assets/_Project/Data/Boats/HullMeshes/ScallopDraggerIsoHullMesh.asset", "hullmesh.scallop_dragger_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/ScallopDraggerIso.asset" }, new[] { "visual.scallop_dragger_iso" },
                 false, "Scallop dragger", extraction: new RigHullExtraction { HullScope = "byId('scallop_dragger')" }),
+            new FleetHull("musselBoat", "docs/art/rigs/musselBoatIsoRig.js", "MusselBoatIso",
+                "Assets/_Project/Data/Boats/HullMeshes/MusselBoatIsoHullMesh.asset", "hullmesh.mussel_boat_iso",
+                new[] { "Assets/_Project/Data/Boats/Visuals/MusselBoatIso.asset" }, new[] { "visual.mussel_boat_iso" },
+                false, "Mussel boat", extraction: new RigHullExtraction { HullScope = "byId('mussel_boat')" },
+                allowSearchlight: false),
             new FleetHull("deckBarge", "docs/art/rigs/deckBargeIsoRig.js", "DeckBargeIso",
                 "Assets/_Project/Data/Boats/HullMeshes/DeckBargeIsoHullMesh.asset", "hullmesh.deck_barge_iso",
                 new[] { "Assets/_Project/Data/Boats/Visuals/DeckBargeIso.asset" }, new[] { "visual.deck_barge_iso" },
@@ -563,8 +570,6 @@ namespace HiddenHarbours.Tools.RigBaking
                 // Bake 1 (2026-12-09) moved the lease scow and the paddle craft (kayak) out; bake 2
                 // moved the oyster skiff out after her rig's lining fix; bake 3 moved the purse seiner,
                 // the rescue lifeboat, the scallop dragger and the harbour tug out.
-                ["docs/art/rigs/musselBoatIsoRig.js"] = Waits +
-                    "mussel_boat (#1776): mesh, visual, deck and the wheelhouse room and door.",
                 ["docs/art/rigs/dinghyIsoRig.js"] = Waits +
                     "sailing_dinghy (#1775): mesh, visual, deck, sail polar; flotation on her def.",
                 ["docs/art/rigs/bankSchoonerIsoRig.js"] = Waits +

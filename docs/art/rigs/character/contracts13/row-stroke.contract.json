@@ -1,0 +1,12 @@
+{
+ "schema": "row-stroke@1",
+ "rig": "docs/art/rigs/character/rig13/Art/characterIsoRig13.js",
+ "poses": "docs/art/rigs/character/rig13/Art/characterIsoRig13.poses.js",
+ "rigSha256": "3adae0372c72444d8e5f19d1c9bba95c7370fdf0259b8bbc4df72ca526003753",
+ "posesSha256": "bca4449dbc9ab6ca93b001602759ca8f275a367d993c900b67dab12bf4f9ba21",
+ "state": "row_oars",
+ "source": "oars_row",
+ "strokesInSource": 2,
+ "frames": 16,
+ "ms": 55
+}

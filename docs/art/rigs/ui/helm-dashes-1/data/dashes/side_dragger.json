@@ -1,0 +1,408 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.side_dragger",
+ "no": 10,
+ "name": "Side dragger",
+ "kind": "band",
+ "hulls": [
+  "boat.side_dragger"
+ ],
+ "places": null,
+ "open": false,
+ "facts": {
+  "panes": 3,
+  "spokes": 3,
+  "lever": "right"
+ },
+ "tells": "green tongue-and-groove and tired brown boards, three wide panes, the oldest gear in the fleet, the stair to port, a chart always out",
+ "trim": {
+  "default": "rust-red",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "rust-red": {
+    "day": [
+     "#582a20",
+     "#7a382c",
+     "#b5604e",
+     "#c97a62"
+    ],
+    "night": [
+     "#1c1215",
+     "#251619",
+     "#352225",
+     "#3a2a2c"
+    ],
+    "lamp1": [
+     "#5c240e",
+     "#782d13",
+     "#a74620",
+     "#b75627"
+    ],
+    "lamp2": [
+     "#3c1a10",
+     "#4f2015",
+     "#703322",
+     "#7b3f29"
+    ]
+   },
+   "moss-green": {
+    "day": [
+     "#083426",
+     "#163d2d",
+     "#2e4e3a",
+     "#45634e"
+    ],
+    "night": [
+     "#061517",
+     "#0a1719",
+     "#101c1e",
+     "#172325"
+    ],
+    "lamp1": [
+     "#1c2a10",
+     "#283013",
+     "#3b3a18",
+     "#4d4720"
+    ],
+    "lamp2": [
+     "#101e12",
+     "#182315",
+     "#252b1a",
+     "#323522"
+    ]
+   },
+   "coal-black": {
+    "day": [
+     "#1f2327",
+     "#22262a",
+     "#282c2f",
+     "#3a3f42"
+    ],
+    "night": [
+     "#0c1017",
+     "#0d1018",
+     "#0f121a",
+     "#141821"
+    ],
+    "lamp1": [
+     "#2f2011",
+     "#312212",
+     "#362514",
+     "#44311b"
+    ],
+    "lamp2": [
+     "#1d1613",
+     "#1f1814",
+     "#221b16",
+     "#2c241d"
+    ]
+   },
+   "gulf-blue": {
+    "day": [
+     "#012a4d",
+     "#0b3256",
+     "#1d4366",
+     "#32587a"
+    ],
+    "night": [
+     "#041225",
+     "#071428",
+     "#0c192e",
+     "#121f35"
+    ],
+    "lamp1": [
+     "#17241f",
+     "#1f2923",
+     "#2d3429",
+     "#3e4130"
+    ],
+    "lamp2": [
+     "#0d1a21",
+     "#121e25",
+     "#1c252b",
+     "#282f32"
+    ]
+   }
+  }
+ },
+ "panel": {
+  "sheet": "sheets/dashes/10_side_dragger_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/10_side_dragger_trim.png",
+   "cell": [1040, 4],
+   "at": [168, 104],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/10_side_dragger_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/10_side_dragger_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/10_side_dragger_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_brown3",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 120,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 120,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Switches",
+     "piece": "breakers_red",
+     "w": 116,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_red2",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 92,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Switches",
+     "piece": "breakers_red",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_red2",
+     "w": 88,
+     "plate": 88,
+     "touch": true
+    },
+    {
+     "kind": "new:PaperChart",
+     "piece": "paper_chart_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false
+    },
+    {
+     "kind": "new:Winch",
+     "piece": "winch_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_red2",
+     "w": 88,
+     "plate": 88,
+     "touch": true
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "bilge"
+     ]
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "tach_bare",
+  "fuel_bare",
+  "radar_bare"
+ ],
+ "damage": "a board stove in, a door hanging",
+ "memory_mb": 8.9
+}

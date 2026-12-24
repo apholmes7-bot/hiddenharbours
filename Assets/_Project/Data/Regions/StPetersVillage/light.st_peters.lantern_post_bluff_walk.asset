@@ -17,8 +17,9 @@ MonoBehaviour:
   CommonsId: "commons.st_peters.west_garden"
   RouteId: "route.stpeters.bluff_walk"
   KitPiece: "lanternPost"
-  Position: {x: -16.08, y: 26.714264}
+  Position: {x: -16.2, y: 26.6}
   Preset: "HungLantern"
-  LitBy: "lit at dusk by Junior on his way home"
-  Reach: 3.6
+  LitBy: "dusk, by Junior"
+  Reach: 12
+  IntensityScale: 1.7
   CastsShadow: 1

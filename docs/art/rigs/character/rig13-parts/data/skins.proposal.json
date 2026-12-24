@@ -1,7 +1,0 @@
-{ "schema": "hidden-harbours/skins-proposal@1", "status": "proposal: nothing in use is changed",
-  "why": "On the villagers' sheet the 4th skin reads green and the 9th reads grey-purple. Each has two warmer versions here with the same light and dark steps.",
-  "skins": {
-    "olive": { "place": 4, "now": ["#4d3c22", "#68522f", "#85703f", "#a28c55", "#bda872", "#d6c497"],
-      "warm": ["#523820", "#6f4f2e", "#8d6a41", "#ab8757", "#c6a375", "#dec09a"], "warmer": ["#56361f", "#74492c", "#93633e", "#b28154", "#cc9e73", "#e2bc98"] },
-    "ebony": { "place": 9, "now": ["#221a1a", "#332727", "#473838", "#5d4b48", "#75625c", "#8e7a70"],
-      "warm": ["#231713", "#35231c", "#4a3128", "#604236", "#78574a", "#917062"], "warmer": ["#24150f", "#372017", "#4d2d20", "#643e2d", "#7d523d", "#976a52"] } } }

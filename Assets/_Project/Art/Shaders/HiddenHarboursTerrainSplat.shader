@@ -686,7 +686,15 @@ Shader "HiddenHarbours/TerrainSplat"
                         float4 detail = RF4LoadDetail(slot, grid);
                         float3 swatch = RF4Pal(slot, (int)light.a >> 3, 2);
                         bool gutter = all(abs(swatch - float3(142,143,135)) < .5) && !any(detail.rg);
-                        bool soft = detail.b == 0 || detail.b == 112;
+                        // The road kit carries its own ditch water. Freeze those texels
+                        // along a world-locked, broken edge before applying the snow grain.
+                        bool ice = detail.b == TL6_CL_WATER * 28;
+                        if (ice)
+                        {
+                            float freeze = smoothstep(.12, .66, _FoliageSnow + crumble);
+                            col = lerp(col, float3(.34,.46,.51) * (.8 + .2 * chip), freeze);
+                        }
+                        bool soft = detail.b == 0 || detail.b == 112 || ice;
                         field = soft ? 1 : 0;
                         // A little slush on the road kit's gravel fines.
                         bool fines = all(abs(swatch - float3(151,138,116)) < .5);
@@ -700,6 +708,11 @@ Shader "HiddenHarbours/TerrainSplat"
                     // bank favours lee sides, hedges and local depressions.
                     float value = dot(col,float3(.26,.62,.12));
                     col = lerp(col, value * float3(1.32,1.03,.62), winter * saturate(field));
+                    // Only soften the three-pixel gaps in settled, open snow.
+                    // Keep the original crumble for coasts, tracks and drift texture.
+                    if (!RF4Covered && field >= .999 && track <= 0 && !any(coverBank)
+                        && e > _SnowCoast.x + _SnowCoast.y)
+                        chip = lerp(chip, .5, smoothstep(.58, .8, _FoliageSnow));
                     float threshold = .65 * bank + .35 * chip + crumble * .25;
                     [branch] if (melt > 0)
                     {

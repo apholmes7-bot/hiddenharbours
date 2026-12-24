@@ -1,0 +1,412 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.lobster_collector",
+ "no": 34,
+ "name": "Lobster collector",
+ "kind": "band",
+ "hulls": [
+  "boat.lobster_carrier"
+ ],
+ "places": null,
+ "open": false,
+ "facts": {
+  "panes": 3,
+  "spokes": 3,
+  "lever": "left"
+ },
+ "tells": "a tidy cream-panelled dash with red-brown edges, the slip table and its cash box to port, a lamp for each live tank, the companion to starboard",
+ "trim": {
+  "default": "buyer-red",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "buyer-red": {
+    "day": [
+     "#711826",
+     "#7f282b",
+     "#984336",
+     "#ad5b47"
+    ],
+    "night": [
+     "#230c17",
+     "#261118",
+     "#2d191c",
+     "#332023"
+    ],
+    "lamp1": [
+     "#701910",
+     "#7c2312",
+     "#903417",
+     "#a0421d"
+    ],
+    "lamp2": [
+     "#4a1112",
+     "#521914",
+     "#602519",
+     "#6b311f"
+    ]
+   },
+   "buyer-white": {
+    "day": [
+     "#929691",
+     "#acb0aa",
+     "#dde0da",
+     "#f0f1ec"
+    ],
+    "night": [
+     "#2b323d",
+     "#323a46",
+     "#404857",
+     "#454d5e"
+    ],
+    "lamp1": [
+     "#8b6739",
+     "#a07743",
+     "#c79555",
+     "#d69f5c"
+    ],
+    "lamp2": [
+     "#5c4d3b",
+     "#6b5945",
+     "#866f57",
+     "#90775e"
+    ]
+   },
+   "harbour-blue": {
+    "day": [
+     "#08284e",
+     "#113056",
+     "#224066",
+     "#35557a"
+    ],
+    "night": [
+     "#061125",
+     "#091328",
+     "#0d182e",
+     "#121f35"
+    ],
+    "lamp1": [
+     "#1c2320",
+     "#242823",
+     "#313229",
+     "#403f30"
+    ],
+    "lamp2": [
+     "#101922",
+     "#151d25",
+     "#1f242b",
+     "#292e32"
+    ]
+   },
+   "bottle-green": {
+    "day": [
+     "#004132",
+     "#094d39",
+     "#266247",
+     "#427759"
+    ],
+    "night": [
+     "#04191b",
+     "#061c1e",
+     "#0e2223",
+     "#162929"
+    ],
+    "lamp1": [
+     "#163215",
+     "#1d3a18",
+     "#34471d",
+     "#4b5424"
+    ],
+    "lamp2": [
+     "#0c2517",
+     "#112a1a",
+     "#21341f",
+     "#303e26"
+    ]
+   },
+   "herring-gull": {
+    "day": [
+     "#797f7a",
+     "#909590",
+     "#babeb8",
+     "#cdd1cb"
+    ],
+    "night": [
+     "#252b35",
+     "#2b323d",
+     "#363e4b",
+     "#3b4452"
+    ],
+    "lamp1": [
+     "#775930",
+     "#896639",
+     "#ab8048",
+     "#ba8c4f"
+    ],
+    "lamp2": [
+     "#4f4232",
+     "#5b4c3b",
+     "#725f4a",
+     "#7d6851"
+    ]
+   }
+  }
+ },
+ "panel": {
+  "sheet": "sheets/dashes/34_lobster_collector_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/34_lobster_collector_trim.png",
+   "cell": [960, 5],
+   "at": [160, 107],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/34_lobster_collector_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/34_lobster_collector_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/34_lobster_collector_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_brown3",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_red2",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false,
+     "seat": 1
+    },
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "new:TankPumps",
+     "piece": "tank_pumps",
+     "w": 64,
+     "plate": 64,
+     "touch": true,
+     "proposal": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_red2",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "RadarPlate",
+     "piece": "radar_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "levers_red2",
+     "w": 92,
+     "plate": 88,
+     "touch": true
+    }
+   ],
+   "right": [
+    {
+     "kind": "SounderPlate",
+     "piece": "sounder_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "bilge"
+     ]
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true,
+     "seat": 1
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "fuel_bare",
+  "tank_pumps"
+ ],
+ "damage": "a panel kicked in",
+ "note": "the tank lamps are a proposal",
+ "memory_mb": 8.9
+}

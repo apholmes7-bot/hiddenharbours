@@ -355,11 +355,12 @@
       "heightSha256": "869be24d720959919f0a80e4f883bbe04f6ccbace1f6e5c3e66b498af7b3ab1c"
     }
   ],
+  "sharedDecorRevision": "0162d65e66cea4ff126d4498f96ad2c11d1f142a preserves the original masks and wire detail in the flat wharf bake from fc2e8be969b. All 61 grids, pivots and sprite identities are unchanged.",
   "protectedFiles": [
     {
       "path": "Assets/_Project/Code/App/Editor/NineMileCreekDressing.cs",
       "lf": true,
-      "sha256": "4c254f27d5528c1dff06d0090a287cbf766ede730aee81fc615f225894b47b60"
+      "sha256": "2ead1a5bd467c3fa297865ef149d3b217cee34f17f7fae68e94ce81ba6d90cba"
     },
     {
       "path": "Assets/_Project/Art/Editor/WharfKitCatalog.cs",
@@ -384,32 +385,32 @@
     {
       "path": "Assets/_Project/Art/Sprites/Wharf/Decor/dockCart.png",
       "lf": false,
-      "sha256": "fb5a9518ddfa3a010a6e0ea075c6f914d311066398fb655546fb48a523dcd42c"
+      "sha256": "25baf1239ef6509f0e23811ba2cd9e8db11503c0ae29e0220f9dba1183158a4c"
     },
     {
       "path": "Assets/_Project/Art/Sprites/Wharf/Decor/dockCart.recipe.json",
       "lf": true,
-      "sha256": "c08daf6a43cd81e0eec5bfb93f830ec3358a27a699f395fee4d672c5a81b1c54"
+      "sha256": "00e85c81357f1f1101d18b2680b43569f05cedf783adf005a90da0b803457acc"
     },
     {
       "path": "Assets/_Project/Art/Sprites/Wharf/Decor/trapStack.png",
       "lf": false,
-      "sha256": "e418abaf437d51f4bcc5adaf568d0287895a3884501e5de9fd6f4bfcb41c1445"
+      "sha256": "3b1558e1f38a5b3f399f1ab937ccb604caf4f8d9f8d3b4371d09b3d5552ad273"
     },
     {
       "path": "Assets/_Project/Art/Sprites/Wharf/Decor/trapStack.recipe.json",
       "lf": true,
-      "sha256": "7315d0f9a1485436569352c0b8a3de28b2a307cc95fb02fdb9e5496ed0628fe0"
+      "sha256": "ec8c9aa62d2157ec2a1b5102188f50f89f9e83c2b5130752e84f8b95dcc791a0"
     },
     {
       "path": "Assets/_Project/Art/Sprites/Wharf/Decor/toteStack.png",
       "lf": false,
-      "sha256": "372b181543daedd9846c5f9d3d9f0cb32ad8a56f99b54f639d6047f08c2f5c4e"
+      "sha256": "955e881434eb8767d1e553f3fc9c323be1d642d6fdb41351f08f699216225d56"
     },
     {
       "path": "Assets/_Project/Art/Sprites/Wharf/Decor/toteStack.recipe.json",
       "lf": true,
-      "sha256": "04a69bcd412d10209b0b2d7f4dc300d6e1a62086b6522af440d02da661b3aaea"
+      "sha256": "8a7496cedf4bb9f3a2a1c04b300d783147a30a3a952f18420b106575177a0ad6"
     }
   ]
 }

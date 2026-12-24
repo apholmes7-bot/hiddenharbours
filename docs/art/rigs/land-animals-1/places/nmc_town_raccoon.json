@@ -1,0 +1,156 @@
+{
+ "id": "den.nmc_town_raccoon",
+ "idIsProposal": true,
+ "region": "nine_mile_creek",
+ "species": "wildlife.raccoon",
+ "home": "The bins of the main street, by night",
+ "den": {
+  "node": "den",
+  "heading": 5,
+  "prop": "treeIsoRig7 root plate"
+ },
+ "slots": [
+  "a"
+ ],
+ "nodes": {
+  "den": [-179, 258.5],
+  "n1": [-181, 250],
+  "n2": [-181.5, 240],
+  "eb": [-189.13, 238.6],
+  "e0": [-186.5, 238],
+  "en": [-187.4, 240.4],
+  "s1": [-186, 231],
+  "s2": [-212, 230.5],
+  "s3": [-217.6, 230.5],
+  "drain": [-226, 224.6],
+  "w0": [-215.3, 231.9],
+  "wb": [-217.23, 233.6],
+  "a0": [-217, 241],
+  "alley": [-221, 242.7],
+  "w1": [-216.3, 236.5]
+ },
+ "legs": [
+  ["den", "n1"],
+  ["n1", "n2"],
+  ["n2", "e0"],
+  ["e0", "eb"],
+  ["e0", "s1"],
+  ["eb", "s1"],
+  ["eb", "en"],
+  ["en", "n1"],
+  ["s1", "s2"],
+  ["s2", "w0"],
+  ["w0", "wb"],
+  ["wb", "w1"],
+  ["wb", "s3"],
+  ["s3", "s2"],
+  ["s3", "drain"],
+  ["w1", "a0"],
+  ["a0", "alley"]
+ ],
+ "swim": [],
+ "roam": [
+  {
+   "node": "n2",
+   "kind": "grass, beetles"
+  },
+  {
+   "node": "s1",
+   "kind": "crumbs"
+  },
+  {
+   "node": "w0",
+   "kind": "crumbs"
+  }
+ ],
+ "bask": [],
+ "cover": [
+  "den",
+  "alley",
+  "drain"
+ ],
+ "lookouts": [
+  {
+   "id": "east_bins",
+   "nodes": [
+    "eb"
+   ],
+   "standing": [
+    {
+     "x": -199.74,
+     "y": 225.96,
+     "from": [-206, 227]
+    },
+    {
+     "x": -205.38,
+     "y": 235.73,
+     "from": [-206, 237]
+    },
+    {
+     "x": -202.92,
+     "y": 250.17,
+     "from": [-206, 237]
+    }
+   ],
+   "near": [
+    {
+     "x": -182.88,
+     "y": 249.43,
+     "from": [-182, 250]
+    }
+   ]
+  },
+  {
+   "id": "west_bins",
+   "nodes": [
+    "wb"
+   ],
+   "standing": [
+    {
+     "x": -201.73,
+     "y": 227.96,
+     "from": [-196, 226]
+    },
+    {
+     "x": -229.87,
+     "y": 222.99,
+     "from": [-236, 232]
+    },
+    {
+     "x": -232.73,
+     "y": 239.24,
+     "from": [-232, 240]
+    }
+   ],
+   "near": [
+    {
+     "x": -206.4,
+     "y": 227.35,
+     "from": [-206, 227]
+    }
+   ]
+  }
+ ],
+ "face": {
+  "eb": 6,
+  "wb": 6
+ },
+ "perch": {
+  "eb": {
+   "prop": "binPairOpen",
+   "piece": "prop.nmc_main_street_bins_e",
+   "x": -189.78,
+   "y": 238.6,
+   "height": 1.02
+  },
+  "wb": {
+   "prop": "binPairOpen",
+   "piece": "prop.nmc_main_street_bins_w",
+   "x": -217.88,
+   "y": 233.6,
+   "height": 1.02
+  }
+ },
+ "waterEntries": [],
+ "note": "The drain is the gutter through the top of the river wall at -226,224.6: it slips in there. Sits on the shut lid and reaches into its open neighbour. The game swaps the pair for binPairOpen while it is up there."
+}

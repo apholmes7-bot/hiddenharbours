@@ -25,6 +25,7 @@
         "Editor"
     ],
     "precompiledReferences": [
+        "Newtonsoft.Json.dll",
         "nunit.framework.dll"
     ],
     "defineConstraints": [

@@ -94,6 +94,8 @@ namespace HiddenHarbours.Art
         private static readonly int Mask = Shader.PropertyToID("_SnowMask");
         private static Material _snowMaterial;
         private static bool _snowing;
+        // Seasonal colliders read the same clock decision even on a machine without a graphics device.
+        internal static bool SnowOnGround => _snowing;
 
         // A small, transient shelter map. Rasterize north banks and hedge
         // footprints only on a scene change or first snow, never per frame.
@@ -103,6 +105,8 @@ namespace HiddenHarbours.Art
         private static readonly int BankRect = Shader.PropertyToID("_SnowBankRect");
 
         private static bool StreetFoot(string sheet) =>
+            sheet.StartsWith("nmTown_", System.StringComparison.Ordinal) ||
+            sheet.StartsWith("nmShed_", System.StringComparison.Ordinal) ||
             sheet.StartsWith("msBlock_", System.StringComparison.Ordinal) ||
             sheet.StartsWith("nmc_boardwalkLamp", System.StringComparison.Ordinal) ||
             sheet.StartsWith("NmcWharf_", System.StringComparison.Ordinal) ||
@@ -140,7 +144,8 @@ namespace HiddenHarbours.Art
                     centre.y = sr.transform.position.y;
                     // Wharf sheets pad every facing to the broadest view.
                     // The footprint follows the actual wall at this heading.
-                    if (sr.sprite.texture.name.StartsWith("NmcWharf_", System.StringComparison.Ordinal)
+                    if ((sr.sprite.texture.name.StartsWith("NmcWharf_", System.StringComparison.Ordinal) ||
+                         sr.sprite.texture.name.StartsWith("nmShed_", System.StringComparison.Ordinal))
                         && sr.TryGetComponent<PolygonCollider2D>(out var wall) && wall.bounds.size.x > 0)
                     {
                         b = wall.bounds;
@@ -212,7 +217,10 @@ namespace HiddenHarbours.Art
                     if (!masks.TryGetValue(source, out var mask))
                     {
                         string sheet = source.name;
-                        if (creek || sheet.StartsWith("Village_", System.StringComparison.Ordinal) ||
+                        if (sheet == "CmbYard_CanteenShut") sheet = "CmbShore_Canteen";
+                        if (creek || sheet.StartsWith("Cmb", System.StringComparison.Ordinal) ||
+                            sheet.StartsWith("Rpt", System.StringComparison.Ordinal) ||
+                            sheet.StartsWith("Village_", System.StringComparison.Ordinal) ||
                             sheet.StartsWith("Yard_", System.StringComparison.Ordinal) ||
                             sheet.StartsWith("NmcCreek_creekHouse_", System.StringComparison.Ordinal) ||
                             sheet.StartsWith("TavernStreet_", System.StringComparison.Ordinal))

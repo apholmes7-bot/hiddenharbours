@@ -28,6 +28,26 @@ namespace HiddenHarbours.Tests.RigBaking
     {
         const string BoatsFolder = "Assets/_Project/Data/Boats";
 
+        [Test]
+        public void MusselBoatLightsBothDrawnFloodsWithoutAddingAnotherFitting()
+        {
+            var set = Set();
+            var hull = LampedHulls().Single(h => h.Id == "hullmesh.mussel_boat_iso");
+            var heads = HullLampFittings.WorkLightsOf(set, hull.Id).OrderBy(h => h.LensMetres.x).ToArray();
+            Assert.AreEqual(2, heads.Length);
+            var shape = SidelightMountProbe.HullShape.Of(hull.Mesh);
+            for (int i = 0; i < heads.Length; i++)
+            {
+                Assert.AreEqual(BoatLampFittingSet.WorkLightKind.RigFlood, heads[i].Kind);
+                Vector3 p = heads[i].LensMetres;
+                Assert.AreEqual(new Vector3(i == 0 ? -0.7f : 0.7f, 0.77f, 3.18f), p);
+                Assert.LessOrEqual(LampMountGeometry.SegmentToMesh(p, p, shape.V, shape.T), RigBoxReachMetres);
+            }
+            Assert.IsEmpty(HullLampFittings.WorkPlacements(set, hull.Id));
+            Assert.IsFalse(hull.Lamps.Any(l => l.Kind == HullLampKind.Spotlight));
+            Assert.AreEqual(8, hull.Panes.Length);
+        }
+
         static BoatLampFittingSet Set()
         {
             var set = AssetDatabase.LoadAssetAtPath<BoatLampFittingSet>(BoatLampFittingBaker.SetPath);

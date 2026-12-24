@@ -1,27 +1,77 @@
 {
  "gate": 0.62,
  "note": "written by tools/likeness.cjs",
- "over": [],
- "worst": [
+ "over": [
   {
-   "a": "yvette_doiron",
-   "b": "alma_boudreau",
-   "score": 0.619,
-   "head_px": 197,
+   "a": "monique_landry",
+   "b": "dougie_macneil",
+   "score": 0.751,
+   "head_px": 175,
    "samePlace": true
   },
   {
-   "a": "basil",
-   "b": "hubert",
-   "score": 0.611,
+   "a": "wendell_arsenault",
+   "b": "lionel_cormier",
+   "score": 0.738,
    "head_px": 260,
+   "samePlace": true
+  }
+ ],
+ "worst": [
+  {
+   "a": "monique_landry",
+   "b": "dougie_macneil",
+   "score": 0.751,
+   "head_px": 175,
+   "samePlace": true
+  },
+  {
+   "a": "wendell_arsenault",
+   "b": "lionel_cormier",
+   "score": 0.738,
+   "head_px": 260,
+   "samePlace": true
+  },
+  {
+   "a": "rene_chiasson",
+   "b": "raymond_poirier",
+   "score": 0.615,
+   "head_px": 231,
    "samePlace": true
   },
   {
    "a": "basil",
    "b": "eileen_doiron",
-   "score": 0.596,
-   "head_px": 210,
+   "score": 0.613,
+   "head_px": 212,
+   "samePlace": true
+  },
+  {
+   "a": "basil",
+   "b": "hubert",
+   "score": 0.6,
+   "head_px": 266,
+   "samePlace": true
+  },
+  {
+   "a": "yvette_doiron",
+   "b": "alma_boudreau",
+   "score": 0.599,
+   "head_px": 215,
+   "samePlace": true
+  },
+  {
+   "a": "rene_chiasson",
+   "b": "alban_doucet",
+   "score": 0.594,
+   "head_px": 275,
+   "samePlace": true
+  },
+  {
+   "a": "claudette_boudreau",
+   "b": "marie_gallant",
+   "score": 0.594,
+   "head_px": 226,
    "samePlace": true
   },
   {
@@ -32,255 +82,220 @@
    "samePlace": true
   },
   {
-   "a": "claudette_boudreau",
-   "b": "marie_gallant",
-   "score": 0.583,
-   "head_px": 216,
-   "samePlace": true
-  },
-  {
-   "a": "basil",
-   "b": "armand_chiasson",
-   "score": 0.581,
-   "head_px": 270,
-   "samePlace": true
-  },
-  {
-   "a": "wendell_arsenault",
-   "b": "lionel_cormier",
-   "score": 0.58,
-   "head_px": 294,
-   "samePlace": true
-  },
-  {
-   "a": "angus_gillis",
-   "b": "armand_chiasson",
+   "a": "lionel_cormier",
+   "b": "leo_arsenault",
    "score": 0.578,
-   "head_px": 268,
+   "head_px": 244,
    "samePlace": true
   },
   {
    "a": "eileen_doiron",
    "b": "hubert",
-   "score": 0.57,
-   "head_px": 235,
+   "score": 0.576,
+   "head_px": 250,
    "samePlace": true
   },
   {
-   "a": "rene_chiasson",
-   "b": "alban_doucet",
-   "score": 0.569,
-   "head_px": 268,
-   "samePlace": true
-  },
-  {
-   "a": "rene_chiasson",
+   "a": "angus_gillis",
    "b": "armand_chiasson",
-   "score": 0.568,
-   "head_px": 253,
+   "score": 0.575,
+   "head_px": 267,
    "samePlace": true
   },
   {
    "a": "basil",
    "b": "fernand_comeau",
-   "score": 0.565,
-   "head_px": 209,
+   "score": 0.57,
+   "head_px": 215,
    "samePlace": true
   },
   {
    "a": "lionel_cormier",
    "b": "ross_macdonald",
-   "score": 0.559,
-   "head_px": 233,
+   "score": 0.57,
+   "head_px": 228,
    "samePlace": true
   },
   {
-   "a": "dougie_macneil",
-   "b": "raymond_poirier",
-   "score": 0.55,
-   "head_px": 220,
+   "a": "rene_chiasson",
+   "b": "armand_chiasson",
+   "score": 0.563,
+   "head_px": 253,
+   "samePlace": true
+  },
+  {
+   "a": "basil",
+   "b": "armand_chiasson",
+   "score": 0.558,
+   "head_px": 272,
+   "samePlace": true
+  },
+  {
+   "a": "hector_bernard",
+   "b": "claudette_boudreau",
+   "score": 0.558,
+   "head_px": 250,
    "samePlace": true
   },
   {
    "a": "wendell_arsenault",
    "b": "leo_arsenault",
    "score": 0.549,
-   "head_px": 263,
-   "samePlace": true
-  },
-  {
-   "a": "marguerite_leblanc",
-   "b": "hubert",
-   "score": 0.544,
-   "head_px": 260,
+   "head_px": 259,
    "samePlace": true
   },
   {
    "a": "basil",
    "b": "angus_gillis",
-   "score": 0.543,
-   "head_px": 263,
-   "samePlace": true
-  },
-  {
-   "a": "alban_doucet",
-   "b": "fernand_comeau",
-   "score": 0.543,
-   "head_px": 200,
-   "samePlace": true
-  },
-  {
-   "a": "rene_chiasson",
-   "b": "raymond_poirier",
-   "score": 0.538,
-   "head_px": 273,
-   "samePlace": true
-  },
-  {
-   "a": "claudette_boudreau",
-   "b": "ross_macdonald",
-   "score": 0.538,
-   "head_px": 228,
-   "samePlace": true
-  },
-  {
-   "a": "hector_bernard",
-   "b": "claudette_boudreau",
-   "score": 0.536,
-   "head_px": 251,
-   "samePlace": true
-  },
-  {
-   "a": "celeste_bernard",
-   "b": "dan_peters",
-   "score": 0.536,
-   "head_px": 251,
+   "score": 0.547,
+   "head_px": 264,
    "samePlace": true
   },
   {
    "a": "bernadette_pitre",
    "b": "dan_peters",
-   "score": 0.53,
-   "head_px": 195,
+   "score": 0.542,
+   "head_px": 204,
+   "samePlace": true
+  },
+  {
+   "a": "celeste_bernard",
+   "b": "dan_peters",
+   "score": 0.542,
+   "head_px": 253,
+   "samePlace": true
+  },
+  {
+   "a": "claudette_boudreau",
+   "b": "ross_macdonald",
+   "score": 0.537,
+   "head_px": 229,
+   "samePlace": true
+  },
+  {
+   "a": "elsi_brindle",
+   "b": "orrin_vale",
+   "score": 0.532,
+   "head_px": 271,
+   "samePlace": true
+  },
+  {
+   "a": "bernadette_pitre",
+   "b": "yvette_doiron",
+   "score": 0.525,
+   "head_px": 186,
+   "samePlace": true
+  },
+  {
+   "a": "marguerite_leblanc",
+   "b": "hubert",
+   "score": 0.523,
+   "head_px": 263,
    "samePlace": true
   },
   {
    "a": "junior_poirier",
    "b": "armand_chiasson",
-   "score": 0.524,
-   "head_px": 228,
+   "score": 0.518,
+   "head_px": 236,
+   "samePlace": true
+  },
+  {
+   "a": "eileen_doiron",
+   "b": "player",
+   "score": 0.516,
+   "head_px": 240,
+   "samePlace": true
+  },
+  {
+   "a": "tobin_rell",
+   "b": "nella_tarn",
+   "score": 0.516,
+   "head_px": 211,
+   "samePlace": true
+  },
+  {
+   "a": "junior_poirier",
+   "b": "dougie_macneil",
+   "score": 0.515,
+   "head_px": 199,
    "samePlace": true
   },
   {
    "a": "wendell_arsenault",
    "b": "ross_macdonald",
    "score": 0.514,
-   "head_px": 292,
-   "samePlace": true
-  },
-  {
-   "a": "tobin_rell",
-   "b": "nella_tarn",
-   "score": 0.514,
-   "head_px": 211,
-   "samePlace": true
-  },
-  {
-   "a": "bernadette_pitre",
-   "b": "yvette_doiron",
-   "score": 0.509,
-   "head_px": 178,
-   "samePlace": true
-  },
-  {
-   "a": "junior_poirier",
-   "b": "dougie_macneil",
-   "score": 0.505,
-   "head_px": 166,
-   "samePlace": true
-  },
-  {
-   "a": "elsi_brindle",
-   "b": "orrin_vale",
-   "score": 0.504,
-   "head_px": 270,
-   "samePlace": true
-  },
-  {
-   "a": "alban_doucet",
-   "b": "armand_chiasson",
-   "score": 0.503,
-   "head_px": 264,
-   "samePlace": true
-  },
-  {
-   "a": "eileen_doiron",
-   "b": "player",
-   "score": 0.502,
-   "head_px": 222,
+   "head_px": 291,
    "samePlace": true
   },
   {
    "a": "angus_gillis",
    "b": "rene_chiasson",
-   "score": 0.5,
+   "score": 0.503,
    "head_px": 277,
    "samePlace": true
   },
   {
-   "a": "dougie_macneil",
-   "b": "armand_chiasson",
+   "a": "junior_poirier",
+   "b": "rene_chiasson",
    "score": 0.497,
-   "head_px": 270,
+   "head_px": 242,
    "samePlace": true
   },
   {
-   "a": "dougie_macneil",
-   "b": "rene_chiasson",
-   "score": 0.495,
-   "head_px": 271,
-   "samePlace": true
-  },
-  {
-   "a": "junior_poirier",
-   "b": "monique_landry",
+   "a": "claudette_boudreau",
+   "b": "lionel_cormier",
    "score": 0.491,
-   "head_px": 212,
+   "head_px": 236,
    "samePlace": true
   },
   {
-   "a": "lionel_cormier",
-   "b": "dan_peters",
-   "score": 0.491,
-   "head_px": 250,
-   "samePlace": true
-  },
-  {
-   "a": "basil",
-   "b": "lucie_landry",
-   "score": 0.488,
-   "head_px": 239,
-   "samePlace": true
-  },
-  {
-   "a": "junior_poirier",
-   "b": "rene_chiasson",
-   "score": 0.487,
-   "head_px": 223,
-   "samePlace": true
-  },
-  {
-   "a": "bernadette_pitre",
-   "b": "alma_boudreau",
-   "score": 0.487,
-   "head_px": 225,
+   "a": "eileen_doiron",
+   "b": "gisele_poirier",
+   "score": 0.489,
+   "head_px": 262,
    "samePlace": true
   },
   {
    "a": "tobin_rell",
    "b": "vey_corren",
    "score": 0.487,
-   "head_px": 205,
+   "head_px": 202,
+   "samePlace": true
+  },
+  {
+   "a": "marie_gallant",
+   "b": "player",
+   "score": 0.486,
+   "head_px": 216,
+   "samePlace": true
+  },
+  {
+   "a": "dougie_macneil",
+   "b": "raymond_poirier",
+   "score": 0.485,
+   "head_px": 211,
+   "samePlace": true
+  },
+  {
+   "a": "alban_doucet",
+   "b": "armand_chiasson",
+   "score": 0.485,
+   "head_px": 273,
+   "samePlace": true
+  },
+  {
+   "a": "orrin_vale",
+   "b": "nella_tarn",
+   "score": 0.484,
+   "head_px": 279,
+   "samePlace": true
+  },
+  {
+   "a": "lucie_landry",
+   "b": "hubert",
+   "score": 0.482,
+   "head_px": 257,
    "samePlace": true
   }
  ]

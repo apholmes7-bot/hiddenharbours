@@ -120,6 +120,9 @@ namespace HiddenHarbours.Tests.EditMode
         {
             // Every scene object reachable through plain (unturned, unscaled) parents, at its world point. The
             // buildings' own instances and the meadow root (a single object at the origin) are not "placed things".
+            // A seasonal skin is on its own facade at the original kit pivot. Still reject a skin
+            // with a wall, a different host, or a pivot which drifted away from the plan.
+            var skins = NmcTownLayer.Furniture().Where(p => p.role == "dressing" && !p.blocks).ToList();
             var offenders = new List<string>();
             foreach (Doc tr in Scene.Docs.Where(d => d.ClassId == 4 && !d.Stripped))
             {
@@ -130,7 +133,18 @@ namespace HiddenHarbours.Tests.EditMode
                 if (top == "Yards" && Lineage(tr).Contains("Boundary")) continue;
                 foreach (var s in Shells)
                     if (NmcBuildingShells.WorldRect(s).Contains(at) && !BelongsInside(top, s))
-                        offenders.Add($"{Scene.Require(tr.FieldRef("m_GameObject"), "go").Field("m_Name")} (under {top}) at {at} in {s.Name}");
+                    {
+                        long go = tr.FieldRef("m_GameObject");
+                        string name = Scene.Require(go, "go").Field("m_Name");
+                        string host = s == NmcMainStreetShops.Chandlery ? NmcMainStreetShops.ChandleryId :
+                            s == NmcMainStreetShops.PostOffice ? NmcMainStreetShops.PostOfficeId : null;
+                        if (top == "NmcTownFurniture" && host != null &&
+                            skins.Any(p => p.id.StartsWith(host + ".") && (name == p.id || name == p.id + ".lit") &&
+                                Vector2.Distance(p.At, at) < .001f) &&
+                            !Scene.Docs.Any(d => !d.Stripped && (d.ClassId == 60 || d.ClassId == 61 || d.ClassId == 58 ||
+                                d.ClassId == 70 || d.ClassId == 68) && d.FieldRef("m_GameObject") == go)) continue;
+                        offenders.Add($"{name} (under {top}) at {at} in {s.Name}");
+                    }
             }
             Assert.That(offenders, Is.Empty, string.Join("\n", offenders));
         }

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Trike200
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.VehicleDef
   Id: vehicle.trike_200
+  Dash: {fileID: 11400000, guid: b1ee103a0d7485b45a12be1301f2c732, type: 2}
   DisplayName: Trike 200
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: fdd9e22f2548ba141b23a1f2959a8d7b, type: 2}

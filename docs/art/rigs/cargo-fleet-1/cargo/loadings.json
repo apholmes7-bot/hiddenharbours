@@ -1,0 +1,4786 @@
+{
+ "coastal_packet": {
+  "rated_t": 620,
+  "half": {
+   "total_t": 143.038,
+   "pieces": [
+    {
+     "place": "hold_1_aft",
+     "key": "freight.heap",
+     "w": 6.3,
+     "l": 13.4,
+     "fill": "salt",
+     "level": 2,
+     "x": 0,
+     "y": -6.5,
+     "z": 2.05,
+     "heading": 0,
+     "kg": 143038
+    }
+   ]
+  },
+  "full": {
+   "total_t": 195,
+   "pieces": [
+    {
+     "place": "hold_1_aft",
+     "x": -2.5,
+     "y": -9.05,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": -1.25,
+     "y": -9.05,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": 0,
+     "y": -9.05,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": 1.25,
+     "y": -9.05,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": 2.5,
+     "y": -9.05,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": -2.5,
+     "y": -3.95,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": -1.25,
+     "y": -3.95,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": 0,
+     "y": -3.95,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": 1.25,
+     "y": -3.95,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": 2.5,
+     "y": -3.95,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": -2.5,
+     "y": -9.05,
+     "z": 3.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": -1.25,
+     "y": -9.05,
+     "z": 3.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": 0,
+     "y": -9.05,
+     "z": 3.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": 1.25,
+     "y": -9.05,
+     "z": 3.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": 2.5,
+     "y": -9.05,
+     "z": 3.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": -2.5,
+     "y": -3.95,
+     "z": 3.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": -1.25,
+     "y": -3.95,
+     "z": 3.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": 0,
+     "y": -3.95,
+     "z": 3.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": 1.25,
+     "y": -3.95,
+     "z": 3.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_aft",
+     "x": 2.5,
+     "y": -3.95,
+     "z": 3.05,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -2.5,
+     "y": 3.45,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -1.25,
+     "y": 3.45,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 0,
+     "y": 3.45,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 1.25,
+     "y": 3.45,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 2.5,
+     "y": 3.45,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -2.5,
+     "y": 5.15,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -1.25,
+     "y": 5.15,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 0,
+     "y": 5.15,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 1.25,
+     "y": 5.15,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 2.5,
+     "y": 5.15,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -2.5,
+     "y": 6.85,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -1.25,
+     "y": 6.85,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 0,
+     "y": 6.85,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 1.25,
+     "y": 6.85,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 2.5,
+     "y": 6.85,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -2.5,
+     "y": 8.55,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -1.25,
+     "y": 8.55,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 0,
+     "y": 8.55,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 1.25,
+     "y": 8.55,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 2.5,
+     "y": 8.55,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -2.5,
+     "y": 10.25,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -1.25,
+     "y": 10.25,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 0,
+     "y": 10.25,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 1.25,
+     "y": 10.25,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 2.5,
+     "y": 10.25,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -2.5,
+     "y": 11.95,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -1.25,
+     "y": 11.95,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 0,
+     "y": 11.95,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 1.25,
+     "y": 11.95,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 2.5,
+     "y": 11.95,
+     "z": 2.05,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -2.5,
+     "y": 3.45,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -1.25,
+     "y": 3.45,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 0,
+     "y": 3.45,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 1.25,
+     "y": 3.45,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 2.5,
+     "y": 3.45,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -2.5,
+     "y": 5.15,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -1.25,
+     "y": 5.15,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 0,
+     "y": 5.15,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 1.25,
+     "y": 5.15,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 2.5,
+     "y": 5.15,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -2.5,
+     "y": 6.85,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -1.25,
+     "y": 6.85,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 0,
+     "y": 6.85,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 1.25,
+     "y": 6.85,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 2.5,
+     "y": 6.85,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -2.5,
+     "y": 8.55,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -1.25,
+     "y": 8.55,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 0,
+     "y": 8.55,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 1.25,
+     "y": 8.55,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 2.5,
+     "y": 8.55,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -2.5,
+     "y": 10.25,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -1.25,
+     "y": 10.25,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 0,
+     "y": 10.25,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 1.25,
+     "y": 10.25,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 2.5,
+     "y": 10.25,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -2.5,
+     "y": 11.95,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": -1.25,
+     "y": 11.95,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 0,
+     "y": 11.95,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 1.25,
+     "y": 11.95,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1_fwd",
+     "x": 2.5,
+     "y": 11.95,
+     "z": 3.27,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "covers",
+     "x": -1.45,
+     "y": -5.1,
+     "z": 6.62,
+     "heading": 0,
+     "key": "freight.timber_deck",
+     "kg": 11000
+    },
+    {
+     "place": "covers",
+     "x": 1.45,
+     "y": -5.1,
+     "z": 6.62,
+     "heading": 0,
+     "key": "freight.timber_deck",
+     "kg": 11000
+    },
+    {
+     "place": "covers",
+     "x": -1.45,
+     "y": 0.6,
+     "z": 6.62,
+     "heading": 0,
+     "key": "freight.timber_deck",
+     "kg": 11000
+    },
+    {
+     "place": "covers",
+     "x": 1.45,
+     "y": 0.6,
+     "z": 6.62,
+     "heading": 0,
+     "key": "freight.timber_deck",
+     "kg": 11000
+    },
+    {
+     "place": "covers",
+     "x": -1.45,
+     "y": 6.3,
+     "z": 6.62,
+     "heading": 0,
+     "key": "freight.timber_deck",
+     "kg": 11000
+    },
+    {
+     "place": "covers",
+     "x": 1.45,
+     "y": 6.3,
+     "z": 6.62,
+     "heading": 0,
+     "key": "freight.timber_deck",
+     "kg": 11000
+    }
+   ]
+  }
+ },
+ "tanker": {
+  "rated_t": 2050,
+  "half": {
+   "total_t": 1025,
+   "pieces": [
+    {
+     "place": "tank_fwd",
+     "tank_fill": 0.5,
+     "kg": 512500
+    },
+    {
+     "place": "tank_aft",
+     "tank_fill": 0.5,
+     "kg": 512500
+    }
+   ]
+  },
+  "full": {
+   "total_t": 2009,
+   "pieces": [
+    {
+     "place": "tank_fwd",
+     "tank_fill": 0.98,
+     "kg": 1004500
+    },
+    {
+     "place": "tank_aft",
+     "tank_fill": 0.98,
+     "kg": 1004500
+    }
+   ]
+  }
+ },
+ "cargo_ship": {
+  "rated_t": 2200,
+  "half": {
+   "total_t": 210.834,
+   "pieces": [
+    {
+     "place": "hold_1",
+     "key": "freight.heap",
+     "w": 8.1,
+     "l": 9.99,
+     "fill": "grain",
+     "level": 2,
+     "x": 0,
+     "y": 32.655,
+     "z": 2.55,
+     "heading": 0,
+     "kg": 89417
+    },
+    {
+     "place": "hold_4",
+     "key": "freight.heap",
+     "w": 8.1,
+     "l": 9.99,
+     "fill": "grain",
+     "level": 2,
+     "x": 0,
+     "y": -35.655,
+     "z": 2.55,
+     "heading": 0,
+     "kg": 89417
+    },
+    {
+     "place": "hold_2",
+     "x": -3,
+     "y": 13.345,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.pipes",
+     "kg": 3200
+    },
+    {
+     "place": "hold_2",
+     "x": -1.5,
+     "y": 13.345,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.pipes",
+     "kg": 3200
+    },
+    {
+     "place": "hold_2",
+     "x": 0,
+     "y": 13.345,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.pipes",
+     "kg": 3200
+    },
+    {
+     "place": "hold_2",
+     "x": 1.5,
+     "y": 13.345,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.pipes",
+     "kg": 3200
+    },
+    {
+     "place": "hold_2",
+     "x": 3,
+     "y": 13.345,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.pipes",
+     "kg": 3200
+    },
+    {
+     "place": "hold_2",
+     "x": -3,
+     "y": 13.345,
+     "z": 3.6,
+     "heading": 0,
+     "key": "freight.pipes",
+     "kg": 3200
+    },
+    {
+     "place": "hold_2",
+     "x": -1.5,
+     "y": 13.345,
+     "z": 3.6,
+     "heading": 0,
+     "key": "freight.pipes",
+     "kg": 3200
+    },
+    {
+     "place": "hold_2",
+     "x": 0,
+     "y": 13.345,
+     "z": 3.6,
+     "heading": 0,
+     "key": "freight.pipes",
+     "kg": 3200
+    },
+    {
+     "place": "hold_2",
+     "x": 1.5,
+     "y": 13.345,
+     "z": 3.6,
+     "heading": 0,
+     "key": "freight.pipes",
+     "kg": 3200
+    },
+    {
+     "place": "hold_2",
+     "x": 3,
+     "y": 13.345,
+     "z": 3.6,
+     "heading": 0,
+     "key": "freight.pipes",
+     "kg": 3200
+    }
+   ]
+  },
+  "full": {
+   "total_t": 543.116,
+   "pieces": [
+    {
+     "place": "hold_1",
+     "x": -3.125,
+     "y": 30.105,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -1.875,
+     "y": 30.105,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -0.625,
+     "y": 30.105,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 0.625,
+     "y": 30.105,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 1.875,
+     "y": 30.105,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 3.125,
+     "y": 30.105,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -3.125,
+     "y": 35.205,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -1.875,
+     "y": 35.205,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -0.625,
+     "y": 35.205,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 0.625,
+     "y": 35.205,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 1.875,
+     "y": 35.205,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 3.125,
+     "y": 35.205,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -3.125,
+     "y": 30.105,
+     "z": 3.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -1.875,
+     "y": 30.105,
+     "z": 3.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -0.625,
+     "y": 30.105,
+     "z": 3.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 0.625,
+     "y": 30.105,
+     "z": 3.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 1.875,
+     "y": 30.105,
+     "z": 3.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 3.125,
+     "y": 30.105,
+     "z": 3.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -3.125,
+     "y": 35.205,
+     "z": 3.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -1.875,
+     "y": 35.205,
+     "z": 3.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -0.625,
+     "y": 35.205,
+     "z": 3.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 0.625,
+     "y": 35.205,
+     "z": 3.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 1.875,
+     "y": 35.205,
+     "z": 3.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 3.125,
+     "y": 35.205,
+     "z": 3.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -3.125,
+     "y": 30.105,
+     "z": 4.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -1.875,
+     "y": 30.105,
+     "z": 4.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -0.625,
+     "y": 30.105,
+     "z": 4.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 0.625,
+     "y": 30.105,
+     "z": 4.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 1.875,
+     "y": 30.105,
+     "z": 4.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 3.125,
+     "y": 30.105,
+     "z": 4.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -3.125,
+     "y": 35.205,
+     "z": 4.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -1.875,
+     "y": 35.205,
+     "z": 4.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": -0.625,
+     "y": 35.205,
+     "z": 4.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 0.625,
+     "y": 35.205,
+     "z": 4.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 1.875,
+     "y": 35.205,
+     "z": 4.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_1",
+     "x": 3.125,
+     "y": 35.205,
+     "z": 4.55,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "hold_2",
+     "key": "freight.heap",
+     "w": 8.1,
+     "l": 9.99,
+     "fill": "salt",
+     "level": 3,
+     "x": 0,
+     "y": 13.345,
+     "z": 2.55,
+     "heading": 0,
+     "kg": 200458
+    },
+    {
+     "place": "hold_3",
+     "key": "freight.heap",
+     "w": 8.1,
+     "l": 9.99,
+     "fill": "salt",
+     "level": 3,
+     "x": 0,
+     "y": -16.345,
+     "z": 2.55,
+     "heading": 0,
+     "kg": 200458
+    },
+    {
+     "place": "hold_4",
+     "x": -2.6,
+     "y": -37.755,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.machine",
+     "kg": 7500
+    },
+    {
+     "place": "hold_4",
+     "x": 0,
+     "y": -37.755,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.machine",
+     "kg": 7500
+    },
+    {
+     "place": "hold_4",
+     "x": 2.6,
+     "y": -37.755,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.machine",
+     "kg": 7500
+    },
+    {
+     "place": "hold_4",
+     "x": -2.6,
+     "y": -33.555,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.machine",
+     "kg": 7500
+    },
+    {
+     "place": "hold_4",
+     "x": 0,
+     "y": -33.555,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.machine",
+     "kg": 7500
+    },
+    {
+     "place": "hold_4",
+     "x": 2.6,
+     "y": -33.555,
+     "z": 2.55,
+     "heading": 0,
+     "key": "freight.machine",
+     "kg": 7500
+    }
+   ]
+  }
+ },
+ "oil_products_ship": {
+  "rated_t": 1800,
+  "half": {
+   "total_t": 900,
+   "pieces": [
+    {
+     "place": "tank_1",
+     "tank_fill": 0.5,
+     "kg": 180000
+    },
+    {
+     "place": "tank_2",
+     "tank_fill": 0.5,
+     "kg": 180000
+    },
+    {
+     "place": "tank_3",
+     "tank_fill": 0.5,
+     "kg": 180000
+    },
+    {
+     "place": "tank_4",
+     "tank_fill": 0.5,
+     "kg": 180000
+    },
+    {
+     "place": "tank_5",
+     "tank_fill": 0.5,
+     "kg": 180000
+    }
+   ]
+  },
+  "full": {
+   "total_t": 1764,
+   "pieces": [
+    {
+     "place": "tank_1",
+     "tank_fill": 0.98,
+     "kg": 352800
+    },
+    {
+     "place": "tank_2",
+     "tank_fill": 0.98,
+     "kg": 352800
+    },
+    {
+     "place": "tank_3",
+     "tank_fill": 0.98,
+     "kg": 352800
+    },
+    {
+     "place": "tank_4",
+     "tank_fill": 0.98,
+     "kg": 352800
+    },
+    {
+     "place": "tank_5",
+     "tank_fill": 0.98,
+     "kg": 352800
+    }
+   ]
+  }
+ },
+ "island_coaster": {
+  "rated_t": 115,
+  "half": {
+   "total_t": 15,
+   "pieces": [
+    {
+     "place": "hold_1",
+     "x": -1.32,
+     "y": -1.875,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 0,
+     "y": -1.875,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 1.32,
+     "y": -1.875,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": -1.32,
+     "y": -0.075,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 0,
+     "y": -0.075,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 1.32,
+     "y": -0.075,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": -1.32,
+     "y": 1.725,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 0,
+     "y": 1.725,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 1.32,
+     "y": 1.725,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": -1.32,
+     "y": 3.525,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 0,
+     "y": 3.525,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 1.32,
+     "y": 3.525,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    }
+   ]
+  },
+  "full": {
+   "total_t": 35.4,
+   "pieces": [
+    {
+     "place": "hold_1",
+     "x": -1.32,
+     "y": -2.75,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 0,
+     "y": -2.75,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 1.32,
+     "y": -2.75,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": -1.32,
+     "y": -1.13,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 0,
+     "y": -1.13,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 1.32,
+     "y": -1.13,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": -1.32,
+     "y": 0.49,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 0,
+     "y": 0.49,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 1.32,
+     "y": 0.49,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": -1.32,
+     "y": -2.75,
+     "z": 2.47,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 0,
+     "y": -2.75,
+     "z": 2.47,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 1.32,
+     "y": -2.75,
+     "z": 2.47,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": -1.32,
+     "y": -1.13,
+     "z": 2.47,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 0,
+     "y": -1.13,
+     "z": 2.47,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 1.32,
+     "y": -1.13,
+     "z": 2.47,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": -1.32,
+     "y": 0.49,
+     "z": 2.47,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 0,
+     "y": 0.49,
+     "z": 2.47,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 1.32,
+     "y": 0.49,
+     "z": 2.47,
+     "heading": 0,
+     "key": "freight.sling_sacks",
+     "kg": 1250
+    },
+    {
+     "place": "hold_1",
+     "x": 0,
+     "y": 3.3,
+     "z": 1.25,
+     "heading": 0,
+     "key": "freight.machine",
+     "kg": 7500
+    },
+    {
+     "place": "covers",
+     "x": -0.85,
+     "y": 0.825,
+     "z": 4.51,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    },
+    {
+     "place": "covers",
+     "x": 0.85,
+     "y": 0.825,
+     "z": 4.51,
+     "heading": 0,
+     "key": "freight.sling_timber",
+     "kg": 2700
+    }
+   ]
+  }
+ },
+ "container_coaster": {
+  "rated_t": 1900,
+  "half": {
+   "total_t": 312,
+   "pieces": [
+    {
+     "place": "hold_1",
+     "x": -3.69,
+     "y": -19.765,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "blue",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1",
+     "x": -1.23,
+     "y": -19.765,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "rust",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1",
+     "x": 1.23,
+     "y": -19.765,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "slate",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1",
+     "x": 3.69,
+     "y": -19.765,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "ochre",
+     "kg": 21000
+    },
+    {
+     "place": "hold_2",
+     "x": -3.69,
+     "y": -0.055,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "green",
+     "kg": 21000
+    },
+    {
+     "place": "hold_2",
+     "x": -1.23,
+     "y": -0.055,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "blue",
+     "kg": 21000
+    },
+    {
+     "place": "hold_2",
+     "x": 1.23,
+     "y": -0.055,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "rust",
+     "kg": 21000
+    },
+    {
+     "place": "hold_2",
+     "x": 3.69,
+     "y": -0.055,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "slate",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3",
+     "x": -3.69,
+     "y": 14.135,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "cream",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3",
+     "x": -1.23,
+     "y": 14.135,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "green",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3",
+     "x": 1.23,
+     "y": 14.135,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "blue",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3",
+     "x": 3.69,
+     "y": 14.135,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "rust",
+     "kg": 21000
+    },
+    {
+     "place": "hold_2_top",
+     "x": -3.705,
+     "y": -0.195,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_6m_cold",
+     "kg": 15000
+    },
+    {
+     "place": "hold_2_top",
+     "x": -1.235,
+     "y": -0.195,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_6m_cold",
+     "kg": 15000
+    },
+    {
+     "place": "hold_2_top",
+     "x": 1.235,
+     "y": -0.195,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_6m_cold",
+     "kg": 15000
+    },
+    {
+     "place": "hold_2_top",
+     "x": 3.705,
+     "y": -0.195,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_6m_cold",
+     "kg": 15000
+    }
+   ]
+  },
+  "full": {
+   "total_t": 1180,
+   "pieces": [
+    {
+     "place": "hold_1",
+     "x": -3.69,
+     "y": -19.765,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "blue",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1",
+     "x": -1.23,
+     "y": -19.765,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "rust",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1",
+     "x": 1.23,
+     "y": -19.765,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "slate",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1",
+     "x": 3.69,
+     "y": -19.765,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "ochre",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1",
+     "x": -3.69,
+     "y": -19.765,
+     "z": 4.74,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "green",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1",
+     "x": -1.23,
+     "y": -19.765,
+     "z": 4.74,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "blue",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1",
+     "x": 1.23,
+     "y": -19.765,
+     "z": 4.74,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "rust",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1",
+     "x": 3.69,
+     "y": -19.765,
+     "z": 4.74,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "slate",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1_top",
+     "x": -3.705,
+     "y": -19.805,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "ochre",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1_top",
+     "x": -1.235,
+     "y": -19.805,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "cream",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1_top",
+     "x": 1.235,
+     "y": -19.805,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "green",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1_top",
+     "x": 3.705,
+     "y": -19.805,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "blue",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1_top",
+     "x": -3.705,
+     "y": -19.805,
+     "z": 10.4,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "slate",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1_top",
+     "x": -1.235,
+     "y": -19.805,
+     "z": 10.4,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "ochre",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1_top",
+     "x": 1.235,
+     "y": -19.805,
+     "z": 10.4,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "cream",
+     "kg": 21000
+    },
+    {
+     "place": "hold_1_top",
+     "x": 3.705,
+     "y": -19.805,
+     "z": 10.4,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "green",
+     "kg": 21000
+    },
+    {
+     "place": "hold_2",
+     "x": -3.69,
+     "y": -0.055,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "green",
+     "kg": 21000
+    },
+    {
+     "place": "hold_2",
+     "x": -1.23,
+     "y": -0.055,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "blue",
+     "kg": 21000
+    },
+    {
+     "place": "hold_2",
+     "x": 1.23,
+     "y": -0.055,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "rust",
+     "kg": 21000
+    },
+    {
+     "place": "hold_2",
+     "x": 3.69,
+     "y": -0.055,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "slate",
+     "kg": 21000
+    },
+    {
+     "place": "hold_2",
+     "x": -3.69,
+     "y": -0.055,
+     "z": 4.74,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "cream",
+     "kg": 21000
+    },
+    {
+     "place": "hold_2",
+     "x": -1.23,
+     "y": -0.055,
+     "z": 4.74,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "green",
+     "kg": 21000
+    },
+    {
+     "place": "hold_2",
+     "x": 1.23,
+     "y": -0.055,
+     "z": 4.74,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "blue",
+     "kg": 21000
+    },
+    {
+     "place": "hold_2",
+     "x": 3.69,
+     "y": -0.055,
+     "z": 4.74,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "rust",
+     "kg": 21000
+    },
+    {
+     "place": "hold_2_top",
+     "x": -3.705,
+     "y": -3.255,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "green",
+     "kg": 13000
+    },
+    {
+     "place": "hold_2_top",
+     "x": -1.235,
+     "y": -3.255,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "blue",
+     "kg": 13000
+    },
+    {
+     "place": "hold_2_top",
+     "x": 1.235,
+     "y": -3.255,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "rust",
+     "kg": 13000
+    },
+    {
+     "place": "hold_2_top",
+     "x": 3.705,
+     "y": -3.255,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "slate",
+     "kg": 13000
+    },
+    {
+     "place": "hold_2_top",
+     "x": -3.705,
+     "y": 2.865,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "slate",
+     "kg": 13000
+    },
+    {
+     "place": "hold_2_top",
+     "x": -1.235,
+     "y": 2.865,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "ochre",
+     "kg": 13000
+    },
+    {
+     "place": "hold_2_top",
+     "x": 1.235,
+     "y": 2.865,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "cream",
+     "kg": 13000
+    },
+    {
+     "place": "hold_2_top",
+     "x": 3.705,
+     "y": 2.865,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "green",
+     "kg": 13000
+    },
+    {
+     "place": "hold_2_top",
+     "x": -3.705,
+     "y": -3.255,
+     "z": 10.4,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "cream",
+     "kg": 13000
+    },
+    {
+     "place": "hold_2_top",
+     "x": -1.235,
+     "y": -3.255,
+     "z": 10.4,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "green",
+     "kg": 13000
+    },
+    {
+     "place": "hold_2_top",
+     "x": 1.235,
+     "y": -3.255,
+     "z": 10.4,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "blue",
+     "kg": 13000
+    },
+    {
+     "place": "hold_2_top",
+     "x": 3.705,
+     "y": -3.255,
+     "z": 10.4,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "rust",
+     "kg": 13000
+    },
+    {
+     "place": "hold_2_top",
+     "x": -3.705,
+     "y": 2.865,
+     "z": 10.4,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "rust",
+     "kg": 13000
+    },
+    {
+     "place": "hold_2_top",
+     "x": -1.235,
+     "y": 2.865,
+     "z": 10.4,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "slate",
+     "kg": 13000
+    },
+    {
+     "place": "hold_2_top",
+     "x": 1.235,
+     "y": 2.865,
+     "z": 10.4,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "ochre",
+     "kg": 13000
+    },
+    {
+     "place": "hold_2_top",
+     "x": 3.705,
+     "y": 2.865,
+     "z": 10.4,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "cream",
+     "kg": 13000
+    },
+    {
+     "place": "hold_3",
+     "x": -3.69,
+     "y": 14.135,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "cream",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3",
+     "x": -1.23,
+     "y": 14.135,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "green",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3",
+     "x": 1.23,
+     "y": 14.135,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "blue",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3",
+     "x": 3.69,
+     "y": 14.135,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "rust",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3",
+     "x": -3.69,
+     "y": 14.135,
+     "z": 4.74,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "ochre",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3",
+     "x": -1.23,
+     "y": 14.135,
+     "z": 4.74,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "cream",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3",
+     "x": 1.23,
+     "y": 14.135,
+     "z": 4.74,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "green",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3",
+     "x": 3.69,
+     "y": 14.135,
+     "z": 4.74,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "blue",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3_top",
+     "x": -3.705,
+     "y": 13.995,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "rust",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3_top",
+     "x": -1.235,
+     "y": 13.995,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "slate",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3_top",
+     "x": 1.235,
+     "y": 13.995,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "ochre",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3_top",
+     "x": 3.705,
+     "y": 13.995,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "cream",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3_top",
+     "x": -3.705,
+     "y": 13.995,
+     "z": 10.4,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "blue",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3_top",
+     "x": -1.235,
+     "y": 13.995,
+     "z": 10.4,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "rust",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3_top",
+     "x": 1.235,
+     "y": 13.995,
+     "z": 10.4,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "slate",
+     "kg": 21000
+    },
+    {
+     "place": "hold_3_top",
+     "x": 3.705,
+     "y": 13.995,
+     "z": 10.4,
+     "heading": 0,
+     "key": "freight.box_12m",
+     "colour": "ochre",
+     "kg": 21000
+    },
+    {
+     "place": "hold_4",
+     "x": -2.46,
+     "y": 29.665,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "rust",
+     "kg": 13000
+    },
+    {
+     "place": "hold_4",
+     "x": 0,
+     "y": 29.665,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "slate",
+     "kg": 13000
+    },
+    {
+     "place": "hold_4",
+     "x": 2.46,
+     "y": 29.665,
+     "z": 2.16,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "ochre",
+     "kg": 13000
+    },
+    {
+     "place": "hold_4",
+     "x": -2.46,
+     "y": 29.665,
+     "z": 4.74,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "blue",
+     "kg": 13000
+    },
+    {
+     "place": "hold_4",
+     "x": 0,
+     "y": 29.665,
+     "z": 4.74,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "rust",
+     "kg": 13000
+    },
+    {
+     "place": "hold_4",
+     "x": 2.46,
+     "y": 29.665,
+     "z": 4.74,
+     "heading": 0,
+     "key": "freight.box_6m",
+     "colour": "slate",
+     "kg": 13000
+    },
+    {
+     "place": "hold_4_top",
+     "x": -2.47,
+     "y": 29.665,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.tank_6m",
+     "colour": "rust",
+     "kg": 18000
+    },
+    {
+     "place": "hold_4_top",
+     "x": 0,
+     "y": 29.665,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.tank_6m",
+     "colour": "slate",
+     "kg": 18000
+    },
+    {
+     "place": "hold_4_top",
+     "x": 2.47,
+     "y": 29.665,
+     "z": 7.82,
+     "heading": 0,
+     "key": "freight.tank_6m",
+     "colour": "ochre",
+     "kg": 18000
+    }
+   ]
+  }
+ },
+ "reefer_ship": {
+  "rated_t": 200,
+  "half": {
+   "total_t": 21.504,
+   "pieces": [
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 15.987,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 15.987,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 15.987,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 15.987,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 17.286,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 17.286,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 17.286,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 17.286,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 18.585,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 18.585,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 18.585,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 18.585,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 19.884,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 19.884,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 19.884,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 19.884,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 3.966,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 3.966,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 3.966,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 3.966,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 5.265,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 5.265,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 5.265,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 5.265,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 6.565,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 6.565,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 6.565,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 6.565,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 7.864,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 7.864,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 7.864,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 7.864,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -28.833,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -28.833,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -28.833,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -28.833,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -27.534,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -27.534,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -27.534,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -27.534,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -26.235,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -26.235,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -26.235,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -26.235,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -24.937,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -24.937,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -24.937,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -24.937,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    }
+   ]
+  },
+  "full": {
+   "total_t": 86.016,
+   "pieces": [
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 15.987,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 15.987,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 15.987,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 15.987,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 17.286,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 17.286,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 17.286,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 17.286,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 18.585,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 18.585,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 18.585,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 18.585,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 19.884,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 19.884,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 19.884,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 19.884,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 15.987,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 15.987,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 15.987,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 15.987,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 17.286,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 17.286,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 17.286,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 17.286,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 18.585,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 18.585,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 18.585,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 18.585,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 19.884,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 19.884,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 19.884,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 19.884,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 15.987,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 15.987,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 15.987,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 15.987,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 17.286,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 17.286,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 17.286,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 17.286,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 18.585,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 18.585,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 18.585,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 18.585,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 19.884,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 19.884,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 19.884,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 19.884,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 15.987,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 15.987,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 15.987,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 15.987,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 17.286,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 17.286,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 17.286,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 17.286,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 18.585,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 18.585,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 18.585,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 18.585,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -1.644,
+     "y": 19.884,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": -0.548,
+     "y": 19.884,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 0.548,
+     "y": 19.884,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_1",
+     "x": 1.644,
+     "y": 19.884,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 3.966,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 3.966,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 3.966,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 3.966,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 5.265,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 5.265,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 5.265,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 5.265,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 6.565,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 6.565,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 6.565,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 6.565,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 7.864,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 7.864,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 7.864,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 7.864,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 3.966,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 3.966,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 3.966,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 3.966,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 5.265,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 5.265,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 5.265,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 5.265,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 6.565,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 6.565,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 6.565,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 6.565,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 7.864,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 7.864,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 7.864,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 7.864,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 3.966,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 3.966,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 3.966,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 3.966,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 5.265,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 5.265,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 5.265,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 5.265,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 6.565,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 6.565,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 6.565,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 6.565,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 7.864,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 7.864,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 7.864,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 7.864,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 3.966,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 3.966,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 3.966,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 3.966,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 5.265,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 5.265,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 5.265,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 5.265,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 6.565,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 6.565,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 6.565,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 6.565,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -1.644,
+     "y": 7.864,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": -0.548,
+     "y": 7.864,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 0.548,
+     "y": 7.864,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_2",
+     "x": 1.644,
+     "y": 7.864,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -28.833,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -28.833,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -28.833,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -28.833,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -27.534,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -27.534,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -27.534,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -27.534,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -26.235,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -26.235,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -26.235,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -26.235,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -24.937,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -24.937,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -24.937,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -24.937,
+     "z": 2.02,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -28.833,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -28.833,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -28.833,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -28.833,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -27.534,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -27.534,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -27.534,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -27.534,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -26.235,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -26.235,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -26.235,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -26.235,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -24.937,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -24.937,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -24.937,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -24.937,
+     "z": 3.04,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -28.833,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -28.833,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -28.833,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -28.833,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -27.534,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -27.534,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -27.534,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -27.534,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -26.235,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -26.235,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -26.235,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -26.235,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -24.937,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -24.937,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -24.937,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -24.937,
+     "z": 4.06,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -28.833,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -28.833,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -28.833,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -28.833,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -27.534,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -27.534,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -27.534,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -27.534,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -26.235,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -26.235,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -26.235,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -26.235,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -1.644,
+     "y": -24.937,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": -0.548,
+     "y": -24.937,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 0.548,
+     "y": -24.937,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    },
+    {
+     "place": "hold_3",
+     "x": 1.644,
+     "y": -24.937,
+     "z": 5.08,
+     "heading": 0,
+     "key": "palletload.wrapped_cartons",
+     "kg": 448
+    }
+   ]
+  }
+ },
+ "fuel_coaster": {
+  "rated_t": 260,
+  "half": {
+   "total_t": 130,
+   "pieces": [
+    {
+     "place": "tank_1",
+     "tank_fill": 0.5,
+     "kg": 32500
+    },
+    {
+     "place": "tank_2",
+     "tank_fill": 0.5,
+     "kg": 32500
+    },
+    {
+     "place": "tank_3",
+     "tank_fill": 0.5,
+     "kg": 32500
+    },
+    {
+     "place": "tank_4",
+     "tank_fill": 0.5,
+     "kg": 32500
+    }
+   ]
+  },
+  "full": {
+   "total_t": 254.8,
+   "pieces": [
+    {
+     "place": "tank_1",
+     "tank_fill": 0.98,
+     "kg": 63700
+    },
+    {
+     "place": "tank_2",
+     "tank_fill": 0.98,
+     "kg": 63700
+    },
+    {
+     "place": "tank_3",
+     "tank_fill": 0.98,
+     "kg": 63700
+    },
+    {
+     "place": "tank_4",
+     "tank_fill": 0.98,
+     "kg": 63700
+    }
+   ]
+  }
+ }
+}

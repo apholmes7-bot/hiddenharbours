@@ -1,37 +1,9 @@
 # Character rig 13 intake: what the game side needs
 
-Rig 13 stands beside rig 12.4 and rig 10.3. This page lists everything the game has to do to take it in. The kit is `docs/art/rigs/character/rig13/`, five line-ending rules in
-`.gitattributes` and this page; nothing of it was baked or seen in Unity by the one who drew it. **Pull request 1938 did the intake and was merged on 2026-12-23, with the kit as it was before section 0.** Section 0 is what has to be made again before the revised kit can follow it.
+Rig 13 is a **proposal** beside rig 12.4 and rig 10.3. This page lists everything the game has to do to take it in. None of it is done: the art branch holds
+`docs/art/rigs/character/rig13/`, five line-ending rules in `.gitattributes` and this page. No C#, scene or asset was touched, and nothing was compiled, baked or seen in Unity.
 
 What the kit is and what still reads wrong: `docs/art/rigs/character/rig13/README.md`. Every new clip with its frames, holds and contacts: `CLIPS.md` there, and the same as data in `data/clips.v13.json`.
-
-## 0. Decided on 2026-12-23, and what it asks of pull request 1938
-
-| Question | Decision |
-|---|---|
-| Hats and kerchief | rounder and softer, and lower where there was room (the captain's cap and the bucket hat from every side, the flat cap from behind): done in the kit (the rig script changed) |
-| Hands on hips | four people instead of eleven: done in `data/people.v13.json`. Raymond Poirier no longer folds his arms: with the new hats he and René Chiasson read alike (0.63 against the 0.62 gate) |
-| Two pairs that looked alike | Dougie MacNeil a white apron, Lionel Cormier a white cap: done in the kit, **not yet in the game's own table of clothes** (section 3) |
-| Skins, and who wears a hat | unchanged. Judge them in the game's light first |
-| 742 new frames | all of them, switched on in step 4 below. The older closed hold (`tavernHold.js`, `danceHold*`, 192 frames) **stays out of the bake**: the waltz does its work |
-| Face and footwear of the player | kept when the creator offers them, not before (section 3) |
-| Danielle's braids, Marc | left open until they can be judged in the game. Neither is in it yet: pull request 1938 skips both, and they have no NPC, build or place |
-
-**The rig script has a new hash, so every rig 13 skin baked before this is out of date.** The bake guard compares the hash of `characterIsoRig13.js` and `characterIsoRig13.poses.js` with the one in each skin. Once this kit and pull request 1938 meet,
-whichever goes first, these are red until they are made again: the 51 rig 13 skins, the creator's tables (`CharacterContract10`, `CharacterFit10`, `CharacterRamps10`), and the two files in `docs/art/rigs/character/contracts13/`. Pull request 1938 went first, so
-on main these three tests stay red until it is done: `EveryCommittedSkinDef_PinsTheRigsAsTheyAreToday`, `TheCommittedTables_AreTheRigsOwn_AsLiftedToday` and `CommittedSkins_ReplayEveryCalibratedFrameAndContactFromTheSourceRig`.
-
-The order that works:
-
-1. Take a branch from main and merge this kit into it. Do not edit the rig after that.
-2. Put the new hashes into `contracts13/row-stroke.contract.json` and `contracts13/seated-helm.contract.json`. No number in them moves: the hands, the seats and the feet are where they were (`helms`, 37 numbers).
-3. Change the two colours of clothes by hand (section 3 says where). Lionel's cap is part of his skin, so with this done first he is baked once.
-4. Switch the new clips on in `CharacterClipAddOn.Rig13`: `life` takes `CharacterIso13.LIFE.names()`, and `tavernHold` stays at `[]`. That list holds for every skin, so where a set belongs to some people only (the kit's README, "The cost") filter it by person in the
-   bake, as the tavern clips are. `CharacterRig13KitTests.AddOns_LoadBeforePoses_AndUnusedSetsStayOut` says today that `crewSet` is **not** taken: turn that line round in the same change and keep the one for `danceHoldLead`.
-5. `BakePlayer13Cli`, then `BakeCast13Cli` for **all 41 villagers, with their winter and rain clothes in the same run**. The weather clothes are patches laid on the wearer's own mesh by number. Baked apart from it they come out broken, and no test notices.
-6. Commit the skins, tables and weather clothes together. Look at the hats, then merge.
-
-A stance and a face come from `data/people.v13.json` when a villager is baked, and nothing turns red if that is forgotten: a villager who was not baked again keeps the old stance.
 
 ## In short
 
@@ -39,7 +11,7 @@ A stance and a face come from `data/people.v13.json` when a villager is baked, a
 2. Bake three people beside their rig 12 skins and look at them **in the game** before anything else.
 3. Change how the ashore walk sets the feet down, or the new heel-and-toe walk will not be seen.
 4. Move people over in batches, as rig 12 did; the player last, once the helms are baked.
-5. Switch the new clips on: decided for all of them (section 0, step 4).
+5. Then switch the new clips on, set by set.
 
 ## What does not change
 
@@ -117,27 +89,15 @@ Also:
 | `mouthHeight` | `low`, `mid`, `high` | no |
 
 - An outfit takes its base preset's person row today. These rows give every villager their own, so `CharacterOutfits` needs to lay a person row per villager and not per base.
-- `was` says what a row changes from rig 12's: head, cut, beard or eye shape only. `agreed` (two people) is a change of clothes the director allowed on 2026-12-23, as `[old, new]`.
-- **Where those two still have their old colours in the game.** A test compares every villager's clothes on rig 13 with the shared table, so change the table and not rig 13 alone:
-  - Dougie's apron, orange to white: his row in `docs/art/rigs/villager-outfits-kit/outfits.json`, the comment over his row in `CharacterOutfits.cs`, and `ApronCol` in `VillagerBuilds/DougieMacNeilBuild.asset`. It is paint laid on at run time and needs no bake.
-  - Lionel's cap, rust to white: his row in `CharacterOutfits.cs`, his row in `outfits.json`, `HatCol` in `VillagerBuilds/LionelCormierBuild.asset`, **and a bake of his skin**, all in one change. The asset alone turns `VillagerOutfitsRefreshTests` red. His winter toque is a garment of its own (`weather.js`) and stays rust.
-  - `outfits.json` is read by the villager outfits kit too, and that kit's `bake.cjs` **does not run on the branch of #1938**: `lib/rig.cjs` takes rig 10's hash from `CharacterContract10`, which holds rig 13's there, and `lib/cast.cjs` does not know the new builds of Sam and Lucie Landry. No C# test reads the audit or the sheets it makes, so they can wait until the kit is mended.
+- `was` says what a row changes from rig 12's: head, cut, beard or eye shape only. `ask` (two people) is a change of clothes the director has not allowed; do not apply it until they do.
 - `fidgets` names the idles each person falls into. `weather` holds the four pupils' winter and rain outfits; grown-ups go by the weather add-on, which now dresses everyone.
 - **Creator:** six haircuts appended (`pigtails`, `braids`, `perm`, `chignon`, `mullet`, `curly`), three face steppers, footwear. Do **not** offer the skins `deep_light` and `ebony_light`: they are kept only because ids are append-only.
 - All nine skins are rig 10.3's ramps exactly. Run-time recolouring (`CastFigureColours`) needs no new skin row.
 
-### The player's haircut, face and footwear (agreed, not made yet)
+### Would need a save change (not made)
 
-The creator offers whole bodies and colours. A haircut, an eye height or a mouth is **shape**, and the game's bodies are baked shapes, so choosing one needs a baked piece for each choice before there is anything to save. The director agreed to keep the player's
-choices when the creator is worked on. The creator was worked on (what it already has was made better: colours, names, random, undo), and these four fields were **left out on purpose**: saved today, they would be choices no one can see, and a saved id is there for good.
-
-The smallest step that would be real:
-
-- Bake haircuts and faces as small patches on a body, the way the weather clothes are (`CharacterAttireDef`). Two bodies first, Fisher and Cutter, both bare-headed; five haircuts and three eye shapes are about 28 patches. Then the three steppers.
-- In the same change, and not before: person options in the contract, recipe version 2, save 34 (`docs/adr/0070` keeps that number for the next change of shape) with its migration and an old-save test. `eyeHeight`, `eyeSpacing`, `mouthHeight`: appended ids, each falling back to `mid`.
-- **Footwear better goes with the clothes.** Boots are already something the player owns, wears and saves (the feet slot). Work boots, shoes, sneakers and coloured boots as garments need no new saved field.
-
-`headSize` and `stance` are not saved either. Villagers need no save change: their rows are data.
+The player's `footwear`, `eyeHeight`, `eyeSpacing` and `mouthHeight` are not among the twenty saved fields, so a player's choice of them cannot be kept today. Four appended ids, each falling back to its default when a save has none, would do it. `headSize` and `stance` are in the same
+position already. Villagers need no save change: their rows are data.
 
 ## 4. New clips: what each needs from the game
 

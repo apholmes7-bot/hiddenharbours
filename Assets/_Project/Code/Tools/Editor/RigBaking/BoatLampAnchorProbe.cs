@@ -311,7 +311,9 @@ namespace HiddenHarbours.Tools.RigBaking
             {
                 float mountY = house.ConnedRoofFrontY - SearchlightBracketAftMetres;
                 m.BeamClearanceMetres = mountY + ShippedBeamRangeMetres - m.StemY;
-                if (ClearsHerOwnStem(m.BeamClearanceMetres))
+                if (!hull.AllowSearchlight)
+                    m.SearchlightRefusal = "The roof carries work floods only.";
+                else if (ClearsHerOwnStem(m.BeamClearanceMetres))
                 {
                     float seat = SeatOnHerTop(hull.MeshAssetPath, mountY, house.ConnedRoofZ, out bool lifted);
                     m.Stations.Add(new Station(HullLampKind.Spotlight,

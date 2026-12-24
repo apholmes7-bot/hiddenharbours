@@ -1508,7 +1508,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 // The file is props only: it exports its pieces through the held contract (held, MATS) and nothing
                 // of a camera. Its pieces are painted by rig 12's own painter ("every material is a ramp the rig's
                 // own painter steps ... at the rig's camera and scale"), so the cell, the scale, the elevation, the
-                // keyline colour and the key light are read off CharacterIso12 (the entry's prerequisite), never
+                // keyline colour and the key light are read off CharacterIso13 (the entry's prerequisite), never
                 // retyped: W/H/pivot, PX, ELEV, SHADING.keyline and SHADING.fleetKey (the fleet's light, the one the
                 // other held props shade by).
                 // ⚠️ THE TONE WINDOW. Rig 12 steps a material by clamp(round(s*gain + bias + b), lo, hi) + off; the
@@ -1519,11 +1519,11 @@ namespace HiddenHarbours.Tools.RigBaking
                 // dith 0: flat stepped tones (owner ruling 2026-12-05, no dots), as the kit draws them.
                 ["tavernProps.js"] = new Dictionary<string, string>(StringComparer.Ordinal)
                 {
-                    ["PX"] = "root.CharacterIso12.PX",
-                    ["cell"] = "{W:root.CharacterIso12.W,H:root.CharacterIso12.H,pivot:root.CharacterIso12.pivot}",
-                    ["defaultElev"] = "root.CharacterIso12.ELEV",
-                    ["KEY"] = "root.CharacterIso12.SHADING.keyline",
-                    ["LN"] = "root.CharacterIso12.SHADING.fleetKey",
+                    ["PX"] = "root.CharacterIso13.PX",
+                    ["cell"] = "{W:root.CharacterIso13.W,H:root.CharacterIso13.H,pivot:root.CharacterIso13.pivot}",
+                    ["defaultElev"] = "root.CharacterIso13.ELEV",
+                    ["KEY"] = "root.CharacterIso13.SHADING.keyline",
+                    ["LN"] = "root.CharacterIso13.SHADING.fleetKey",
                     ["GAIN"] =
                         "(function(){var v=null;for(var k in MATS){var x=MATS[k].gain;" +
                         "if(v!==null&&x!==v)throw new Error('TavernProps: the materials differ in gain');v=x;}return v;})()",
@@ -1628,6 +1628,15 @@ namespace HiddenHarbours.Tools.RigBaking
                 // which runs the widened file over pass 1's global, would return before installing it and read
                 // pass 1's unwidened literal. This turns the guard into "replace it": the widened file installs.
                 // Nothing else in the file moves.
+                ["tavernStageProps.js"] = new[]
+                {
+                    new InnerWidening
+                    {
+                        AnchorPattern = @"if \(root\.TavernStageProps\)",
+                        Insert = " delete root.TavernStageProps; else if (false)",
+                        Why = "Reload with the rig 13 camera and material exports on pass two.",
+                    },
+                },
                 ["tavernProps.js"] = new[]
                 {
                     new InnerWidening
@@ -1667,6 +1676,13 @@ namespace HiddenHarbours.Tools.RigBaking
         public static string ExpressionFor(string scriptPath, string symbol, string viewOptions = null)
         {
             string file = Path.GetFileName(scriptPath ?? string.Empty);
+            // Both hand prop sheets use the rig 13 camera and identical material windows.
+            if (file == "tavernStageProps.js")
+            {
+                // The cook takes only the spoon. The unused drum has a different tonal range.
+                if (symbol == "BIAS") return "MATS.ts_spoon.bias-MATS.ts_spoon.lo";
+                file = "tavernProps.js";
+            }
             return Reconstructions.TryGetValue(file, out var bySymbol)
                    && bySymbol.TryGetValue(symbol, out string expr)
                 ? expr.Replace(ViewOptionsToken,
@@ -2073,7 +2089,26 @@ namespace HiddenHarbours.Tools.RigBaking
             if (prop != null) InstallAddOns(host, prop.PrerequisiteRigKeys);
 
             // ---- pass 1: run the rig UNMODIFIED and see what it already gives us -------------
+            // The derelict supplies new faces and ramps in the parent trawler's frame.
+            // Its own render() is a fixed beach view. Probe azimuth on the parent compass.
+            if (g == "RptWreck")
+                host.Execute(File.ReadAllText(Path.Combine(RigCatalog.RepoRoot, "docs/art/rigs/sternTrawlerIsoRig.js")));
             host.Execute(source);
+            if (g == "RptWreck")
+                host.Execute(@"(function(t) {
+                    for (var k of ['W','H','PX','pivot','defaultElev','KEY','render']) RptWreck[k] = t[k];
+                    // The shipped facet table has sixteen rows. Drop unused parent
+                    // materials, merge identical paint and reuse the nearest ramps
+                    // for one glass, five dark and four plywood faces.
+                    var alias = { hull:'wPaint', glas:'wPaint', dark:'wHole', wPly:'wood' };
+                    var faces = RptWreck.faceList(), used = {};
+                    faces.forEach(function(f) {
+                        f.mat = alias[f.mat] || f.mat;
+                        used[f.mat] = RptWreck.MATS[f.mat];
+                    });
+                    RptWreck.MATS = used;
+                    RptWreck.faceList = function() { return faces; };
+                })(SternTrawlerIso.byId('stern_trawler'));");
             if (!host.EvaluateBool($"typeof {g} === 'object' && {g} !== null"))
                 throw new InvalidOperationException(
                     $"Rig '{scriptPath}' ran but did not install globalThis.{g}. Either the global " +

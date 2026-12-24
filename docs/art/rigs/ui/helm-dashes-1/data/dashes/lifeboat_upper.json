@@ -1,0 +1,355 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.lifeboat_upper",
+ "no": 18.5,
+ "name": "Lifeboat, upper station",
+ "kind": "band",
+ "hulls": [
+  "boat.coast_guard_lifeboat"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": 0,
+  "spokes": 3,
+  "lever": "right"
+ },
+ "tells": "a bare white box on the roof: wheel, compass, levers, nothing that a sea could wreck",
+ "trim": {
+  "default": "rescue-red",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "rescue-red": {
+    "day": [
+     "#61071d",
+     "#6d1821",
+     "#833228",
+     "#994a3a"
+    ],
+    "night": [
+     "#1e0713",
+     "#210c15",
+     "#271417",
+     "#2d1b1e"
+    ],
+    "lamp1": [
+     "#640e0d",
+     "#6d190f",
+     "#7f2911",
+     "#903818"
+    ],
+    "lamp2": [
+     "#41090f",
+     "#481111",
+     "#541e13",
+     "#60291a"
+    ]
+   },
+   "harbour-white": {
+    "day": [
+     "#94978f",
+     "#b5b6af",
+     "#d4d5cd",
+     "#e7e7e0"
+    ],
+    "night": [
+     "#2c323c",
+     "#353c48",
+     "#3d4553",
+     "#424a5a"
+    ],
+    "lamp1": [
+     "#8c6838",
+     "#a77b45",
+     "#c08e50",
+     "#cf9957"
+    ],
+    "lamp2": [
+     "#5d4d3a",
+     "#705c47",
+     "#816a52",
+     "#8b7359"
+    ]
+   },
+   "pilot-black": {
+    "day": [
+     "#1f2327",
+     "#22262a",
+     "#282c2f",
+     "#3a3f42"
+    ],
+    "night": [
+     "#0c1017",
+     "#0d1018",
+     "#0f121a",
+     "#141821"
+    ],
+    "lamp1": [
+     "#2f2011",
+     "#312212",
+     "#362514",
+     "#44311b"
+    ],
+    "lamp2": [
+     "#1d1613",
+     "#1f1814",
+     "#221b16",
+     "#2c241d"
+    ]
+   },
+   "gulf-blue": {
+    "day": [
+     "#012a4d",
+     "#0b3256",
+     "#1d4366",
+     "#32587a"
+    ],
+    "night": [
+     "#041225",
+     "#071428",
+     "#0c192e",
+     "#121f35"
+    ],
+    "lamp1": [
+     "#17241f",
+     "#1f2923",
+     "#2d3429",
+     "#3e4130"
+    ],
+    "lamp2": [
+     "#0d1a21",
+     "#121e25",
+     "#1c252b",
+     "#282f32"
+    ]
+   },
+   "fog-grey": {
+    "day": [
+     "#3f4a50",
+     "#4c585e",
+     "#657177",
+     "#7a868b"
+    ],
+    "night": [
+     "#151b26",
+     "#191f2b",
+     "#1f2734",
+     "#252d3b"
+    ],
+    "lamp1": [
+     "#483820",
+     "#534126",
+     "#67502f",
+     "#785d37"
+    ],
+    "lamp2": [
+     "#2f2922",
+     "#362f28",
+     "#443b31",
+     "#4f4539"
+    ]
+   }
+  }
+ },
+ "panel": {
+  "sheet": "sheets/dashes/18b_lifeboat_upper_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/18b_lifeboat_upper_trim.png",
+   "cell": [638, 6],
+   "at": [388, 112],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/18b_lifeboat_upper_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/18b_lifeboat_upper_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/18b_lifeboat_upper_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_brown3",
+ "proposal": true,
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    }
+   ],
+   "right": [
+    {
+     "kind": "Drive",
+     "piece": "levers_red2",
+     "w": 120,
+     "plate": 120,
+     "touch": true
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 130,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "cabin",
+      "bilge",
+      "wipe",
+      "horn",
+      "inst"
+     ]
+    }
+   ],
+   "right": [
+    {
+     "kind": "Drive",
+     "piece": "levers_red2",
+     "w": 100,
+     "plate": 88,
+     "touch": true
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 130,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "deck",
+      "bilge"
+     ]
+    }
+   ],
+   "right": [
+    {
+     "kind": "Drive",
+     "piece": "levers_red2",
+     "w": 100,
+     "plate": 88,
+     "touch": true
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    }
+   ]
+  }
+ },
+ "phone_drops": [],
+ "damage": "the box cracked",
+ "note": "a second station: the game has one helm to a boat",
+ "memory_mb": 10.4
+}

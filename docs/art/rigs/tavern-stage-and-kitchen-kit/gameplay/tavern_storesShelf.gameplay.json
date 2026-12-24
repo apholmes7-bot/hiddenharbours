@@ -1,0 +1,327 @@
+{
+  "schema": "hidden-harbours/tavern-furniture-piece@1",
+  "generatedBy": "TavernStageKitchen 1.0.0",
+  "key": "storesShelf",
+  "id": "prop.tavern_stores_shelf",
+  "name": "Stores shelf",
+  "defType": "SetPieceDef",
+  "scene": "",
+  "group": "kitchen",
+  "units": "metres. Plan: e east, n north, z up, the show face south at dir 4. Piece frame (bounds, colliders, points): (-e, -n, z), +x right, +y the show face, +z up.",
+  "size": {
+    "w": 1.5,
+    "d": 0.4,
+    "h": 1.9,
+    "px": {
+      "w": 48,
+      "d": 13
+    },
+    "note": "A piece is its metres x 32 pixels across at dir 4 (32 px/m, scale 1)."
+  },
+  "foot": {
+    "e": [
+      -0.75,
+      0.75
+    ],
+    "n": [
+      -0.2,
+      0.2
+    ]
+  },
+  "bounds": {
+    "x": [
+      -0.77,
+      0.77
+    ],
+    "y": [
+      -0.2,
+      0.22
+    ],
+    "z": [
+      0,
+      1.9
+    ]
+  },
+  "layer": "raised",
+  "walk": "solid",
+  "mount": "ground",
+  "wall": "north",
+  "hang": null,
+  "hangZ": null,
+  "anchor": {
+    "kind": "floor contact",
+    "z": 0,
+    "note": "The pivot is the floor centre of the footprint."
+  },
+  "sort": {
+    "layer": "raised",
+    "rule": "y-sorted with figures on its front edge, the footprint's show-face side",
+    "frontY": 0.2
+  },
+  "colliders": [
+    {
+      "type": "polygon",
+      "blocks": "walk",
+      "pts": [
+        [
+          0.75,
+          0.2
+        ],
+        [
+          -0.75,
+          0.2
+        ],
+        [
+          -0.75,
+          -0.2
+        ],
+        [
+          0.75,
+          -0.2
+        ]
+      ]
+    }
+  ],
+  "points": {
+    "interact": [
+      0,
+      0.65,
+      0
+    ]
+  },
+  "view": {
+    "elevationDeg": 40,
+    "camera": "NmcStores camBasis at ELEV 40, the camera of the Nine Mile Creek street buildings: a top shows depth x sin 40 x 32 px, a front height x cos 40 x 32 px"
+  },
+  "light": null,
+  "facings": [
+    {
+      "dir": 0,
+      "showFaces": "N",
+      "bearingDeg": 0,
+      "cameraSees": "its back"
+    },
+    {
+      "dir": 7,
+      "showFaces": "NE",
+      "bearingDeg": 45,
+      "cameraSees": "its back, at a diagonal"
+    },
+    {
+      "dir": 6,
+      "showFaces": "E",
+      "bearingDeg": 90,
+      "cameraSees": "its side (the show face to the east)"
+    },
+    {
+      "dir": 5,
+      "showFaces": "SE",
+      "bearingDeg": 135,
+      "cameraSees": "the show face, at a diagonal"
+    },
+    {
+      "dir": 4,
+      "showFaces": "S",
+      "bearingDeg": 180,
+      "cameraSees": "the show face"
+    },
+    {
+      "dir": 3,
+      "showFaces": "SW",
+      "bearingDeg": 225,
+      "cameraSees": "the show face, at a diagonal"
+    },
+    {
+      "dir": 2,
+      "showFaces": "W",
+      "bearingDeg": 270,
+      "cameraSees": "its side (the show face to the west)"
+    },
+    {
+      "dir": 1,
+      "showFaces": "NW",
+      "bearingDeg": 315,
+      "cameraSees": "its back, at a diagonal"
+    }
+  ],
+  "cells": [
+    {
+      "dir": 0,
+      "w": 64,
+      "h": 70,
+      "pivot": [
+        31,
+        58
+      ]
+    },
+    {
+      "dir": 7,
+      "w": 59,
+      "h": 89,
+      "pivot": [
+        28,
+        67
+      ]
+    },
+    {
+      "dir": 6,
+      "w": 28,
+      "h": 92,
+      "pivot": [
+        13,
+        69
+      ]
+    },
+    {
+      "dir": 5,
+      "w": 59,
+      "h": 89,
+      "pivot": [
+        28,
+        67
+      ]
+    },
+    {
+      "dir": 4,
+      "w": 64,
+      "h": 69,
+      "pivot": [
+        31,
+        57
+      ]
+    },
+    {
+      "dir": 3,
+      "w": 59,
+      "h": 89,
+      "pivot": [
+        29,
+        67
+      ]
+    },
+    {
+      "dir": 2,
+      "w": 28,
+      "h": 92,
+      "pivot": [
+        14,
+        69
+      ]
+    },
+    {
+      "dir": 1,
+      "w": 59,
+      "h": 89,
+      "pivot": [
+        29,
+        67
+      ]
+    }
+  ],
+  "sheet": {
+    "file": "sheets/SetPiece_tavern_storesShelf.png",
+    "cell": [
+      52,
+      79
+    ],
+    "frames": [
+      {
+        "frame": 0,
+        "dir": 0,
+        "pivot": [
+          26,
+          63
+        ],
+        "crop": [
+          5,
+          -5
+        ]
+      },
+      {
+        "frame": 1,
+        "dir": 7,
+        "pivot": [
+          26,
+          63
+        ],
+        "crop": [
+          2,
+          4
+        ]
+      },
+      {
+        "frame": 2,
+        "dir": 6,
+        "pivot": [
+          25,
+          63
+        ],
+        "crop": [
+          -12,
+          6
+        ]
+      },
+      {
+        "frame": 3,
+        "dir": 5,
+        "pivot": [
+          26,
+          62
+        ],
+        "crop": [
+          2,
+          5
+        ]
+      },
+      {
+        "frame": 4,
+        "dir": 4,
+        "pivot": [
+          26,
+          63
+        ],
+        "crop": [
+          5,
+          -6
+        ]
+      },
+      {
+        "frame": 5,
+        "dir": 3,
+        "pivot": [
+          26,
+          62
+        ],
+        "crop": [
+          3,
+          5
+        ]
+      },
+      {
+        "frame": 6,
+        "dir": 2,
+        "pivot": [
+          26,
+          63
+        ],
+        "crop": [
+          -12,
+          6
+        ]
+      },
+      {
+        "frame": 7,
+        "dir": 1,
+        "pivot": [
+          26,
+          63
+        ],
+        "crop": [
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  "notes": "An open pine shelf unit, 1.5 m wide and 1.9 m tall. Top shelf: preserve jars (jam, pickles, honey) with white lids. Second: tins in red, cream and blue with paper labels. Third: two flour sacks and a stoneware crock. Bottom: a slatted crate of potatoes and a sack. Backs onto the north wall (its back at n +0.20)."
+}
