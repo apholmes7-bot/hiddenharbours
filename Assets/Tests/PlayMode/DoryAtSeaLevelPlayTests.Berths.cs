@@ -30,9 +30,6 @@ namespace HiddenHarbours.Tests.PlayMode
         }
 
 
-        /// <summary>The reach of the root key as the game ships it (ControlSwitcher).</summary>
-        private const float PainterReachMetres = 4f;
-
         private float PainterEndOffHerPicture()
         {
             foreach (LineRenderer line in Object.FindObjectsByType<LineRenderer>(FindObjectsSortMode.None))
@@ -70,16 +67,14 @@ namespace HiddenHarbours.Tests.PlayMode
                         failures.Add($"{where}, {hull}, {Tide(water)}: on her painter she lies {off:0.00} m off the wall");
                     float loose = PainterEndOffHerPicture();
                     if (loose > SameHeightMetres) failures.Add($"{where}, {hull}, {Tide(water)}: the painter ends {loose:0.00} m off her as drawn");
-                    // The line's reach is counted to her middle where the plan has her side, half a metre off the
-                    // face. The widest hull's middle is past it there, so he drops hers only a step nearer.
                     float middle = Vector2.Distance(_player.position,
                         (Vector2)_dory.transform.position + _dory.GetComponent<BoatController>().BerthPlanSide);
-                    bool dropped = _switcher.CanToggleMooring(), far = middle > PainterReachMetres;
+                    bool dropped = _switcher.CanToggleMooring();
                     Say($"{where}, {hull}, {Tide(water)}: {middle:0.00} m from her plan middle, line dropped {dropped}");
                     if (dropped) _switcher.ToggleMooring();
                     yield return new WaitForSeconds(1f);
                     off = OffTheWall(out _);
-                    if (dropped == far || float.IsNaN(off) || off < -SameHeightMetres || off > 1f)
+                    if (!dropped || float.IsNaN(off) || off < -SameHeightMetres || off > 1f)
                         failures.Add($"{where}, {hull}, {Tide(water)}: line dropped {dropped}, she lies {off:0.00} m off the wall");
                     yield return Shoot($"berth-{where}-{hull}-{Tide(water)}-ashore");
                 }

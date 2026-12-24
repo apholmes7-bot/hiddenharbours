@@ -1272,7 +1272,13 @@ namespace HiddenHarbours.Player
             => Mode == ControlMode.OnFoot
                && Mooring != null && Mooring.IsMoored
                && Player != null && Boat != null
-               && Vector2.Distance(Player.position, (Vector2)Boat.position + BerthPlanSide) <= _moorReach;
+               && Vector2.Distance(Player.position, LineReachPoint()) <= _moorReach;
+
+        // Letting go counts to her nearest side: from the usual landing a wide hull's middle is out of reach.
+        // Taking the line up again counts to her middle, which is what the painter's length holds him to.
+        private Vector2 LineReachPoint() => Mooring.IsHeld
+            ? (Vector2)NearestPointOnHull(BerthPlanSide)
+            : (Vector2)Boat.position + BerthPlanSide;
 
         /// <summary>
         /// Toggle HOLD ⇄ ROOT the rope (the root key). Held → root the line at the player's feet (the boat
