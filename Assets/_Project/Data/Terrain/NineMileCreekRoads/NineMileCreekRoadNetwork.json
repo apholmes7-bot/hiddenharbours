@@ -36,6 +36,7 @@
    "part": "south of the river bridge",
    "from": "roads[0]",
    "cls": "route",
+   "pri": 6,
    "w": 5.8,
    "clip": "starts at the bridge's south abutment; the deck carries it over the river",
    "pts": [
@@ -104,6 +105,7 @@
    "id": "road.nmc_wharf_road",
    "from": "roads[1]",
    "cls": "paved",
+   "pri": 5,
    "w": 5.8,
    "ends": "flat",
    "clip": "ends at (40, 118), where the wharf's own stub of Wharf Road takes over",
@@ -117,6 +119,235 @@
     [29, 108],
     [30.5, 114],
     [34, 118],
+    [40, 118]
+   ],
+   "travel": [
+    [-177.45, 92],
+    [-176.512, 92],
+    [-175.481, 92],
+    [-174.45, 92],
+    [-173.419, 92],
+    [-172.387, 92],
+    [-171.356, 92],
+    [-170.325, 92],
+    [-169.294, 92],
+    [-168.262, 92],
+    [-167.231, 92],
+    [-166.2, 92],
+    [-165.168, 92],
+    [-164.137, 92],
+    [-163.106, 92],
+    [-162.075, 92],
+    [-161.043, 92],
+    [-160.012, 92],
+    [-158.981, 92],
+    [-157.95, 92],
+    [-156.918, 92],
+    [-155.887, 92],
+    [-154.856, 92],
+    [-153.824, 92],
+    [-152.793, 92],
+    [-151.762, 92],
+    [-150.731, 92],
+    [-149.699, 92],
+    [-148.668, 92],
+    [-147.637, 92],
+    [-146.606, 92],
+    [-145.574, 92],
+    [-144.543, 92],
+    [-143.512, 92],
+    [-142.48, 92],
+    [-141.449, 92],
+    [-140.418, 92],
+    [-139.387, 92],
+    [-138.355, 92],
+    [-137.324, 92],
+    [-136.293, 92],
+    [-135.262, 92],
+    [-134.23, 92],
+    [-133.199, 92],
+    [-132.168, 92],
+    [-131.136, 92],
+    [-130.105, 92],
+    [-129.074, 92],
+    [-128.043, 92],
+    [-127.011, 92],
+    [-125.98, 92],
+    [-124.949, 92],
+    [-123.918, 92],
+    [-122.886, 92],
+    [-121.855, 92],
+    [-120.824, 92],
+    [-119.792, 92],
+    [-118.761, 92],
+    [-117.73, 92],
+    [-116.699, 92],
+    [-115.667, 92],
+    [-114.636, 92],
+    [-113.605, 92],
+    [-112.574, 92],
+    [-111.542, 92],
+    [-110.511, 92],
+    [-109.48, 92],
+    [-108.448, 92],
+    [-107.417, 92],
+    [-106.386, 92],
+    [-105.355, 92],
+    [-104.323, 92],
+    [-103.292, 92],
+    [-102.261, 92],
+    [-101.23, 92],
+    [-100.198, 92],
+    [-99.167, 92],
+    [-98.136, 92],
+    [-97.104, 92],
+    [-96.073, 92],
+    [-95.042, 92],
+    [-94.011, 92],
+    [-92.979, 92],
+    [-91.948, 92],
+    [-90.917, 92],
+    [-89.886, 92],
+    [-88.854, 92],
+    [-87.823, 92],
+    [-86.792, 92],
+    [-85.76, 92],
+    [-84.729, 92],
+    [-83.698, 92],
+    [-82.667, 92],
+    [-81.635, 92],
+    [-80.604, 92],
+    [-79.573, 92],
+    [-78.542, 92],
+    [-77.51, 92],
+    [-76.479, 92],
+    [-75.448, 92],
+    [-74.416, 92],
+    [-73.385, 92],
+    [-72.354, 92],
+    [-71.323, 92],
+    [-70.291, 92],
+    [-69.26, 92],
+    [-68.229, 92],
+    [-67.198, 92],
+    [-66.166, 92],
+    [-65.135, 92],
+    [-64.104, 92],
+    [-63.072, 92],
+    [-62.041, 92],
+    [-61.01, 92],
+    [-59.979, 92],
+    [-58.947, 92],
+    [-57.916, 92],
+    [-56.885, 92],
+    [-55.854, 92],
+    [-54.822, 92],
+    [-53.791, 92],
+    [-52.76, 92],
+    [-51.728, 92],
+    [-50.697, 92],
+    [-49.666, 92],
+    [-48.635, 92],
+    [-47.603, 92],
+    [-46.572, 92],
+    [-45.541, 92],
+    [-44.509, 92],
+    [-43.478, 92],
+    [-42.447, 92],
+    [-41.416, 92],
+    [-40.384, 92],
+    [-39.353, 91.999],
+    [-38.322, 91.995],
+    [-37.291, 91.988],
+    [-36.259, 91.978],
+    [-35.228, 91.965],
+    [-34.197, 91.95],
+    [-33.166, 91.933],
+    [-32.135, 91.914],
+    [-31.104, 91.893],
+    [-30.073, 91.871],
+    [-29.042, 91.847],
+    [-28.011, 91.822],
+    [-26.98, 91.795],
+    [-25.949, 91.768],
+    [-24.918, 91.74],
+    [-23.887, 91.712],
+    [-22.856, 91.683],
+    [-21.825, 91.653],
+    [-20.795, 91.624],
+    [-19.764, 91.594],
+    [-18.733, 91.564],
+    [-17.702, 91.534],
+    [-16.671, 91.505],
+    [-15.64, 91.476],
+    [-14.609, 91.447],
+    [-13.579, 91.419],
+    [-12.548, 91.392],
+    [-11.517, 91.366],
+    [-10.486, 91.342],
+    [-9.455, 91.318],
+    [-8.424, 91.296],
+    [-7.393, 91.276],
+    [-6.361, 91.257],
+    [-5.33, 91.241],
+    [-4.299, 91.227],
+    [-3.268, 91.216],
+    [-2.237, 91.207],
+    [-1.205, 91.202],
+    [-0.174, 91.201],
+    [0.857, 91.203],
+    [1.888, 91.21],
+    [2.92, 91.223],
+    [3.951, 91.241],
+    [4.982, 91.265],
+    [6.012, 91.297],
+    [7.043, 91.338],
+    [8.073, 91.388],
+    [9.102, 91.45],
+    [10.131, 91.525],
+    [11.158, 91.617],
+    [12.183, 91.73],
+    [13.205, 91.868],
+    [14.222, 92.041],
+    [15.234, 92.238],
+    [16.241, 92.462],
+    [17.239, 92.721],
+    [18.223, 93.028],
+    [19.186, 93.396],
+    [20.119, 93.836],
+    [21.015, 94.345],
+    [21.876, 94.913],
+    [22.698, 95.535],
+    [23.467, 96.222],
+    [24.187, 96.96],
+    [24.859, 97.742],
+    [25.485, 98.561],
+    [26.068, 99.412],
+    [26.607, 100.291],
+    [27.101, 101.196],
+    [27.513, 102.141],
+    [27.843, 103.118],
+    [28.114, 104.113],
+    [28.348, 105.117],
+    [28.564, 106.125],
+    [28.786, 107.133],
+    [29.035, 108.133],
+    [29.261, 109.139],
+    [29.447, 110.154],
+    [29.629, 111.169],
+    [29.845, 112.177],
+    [30.138, 113.165],
+    [30.556, 114.107],
+    [31.064, 115.004],
+    [31.632, 115.865],
+    [32.277, 116.669],
+    [33.02, 117.382],
+    [33.883, 117.944],
+    [34.862, 118.253],
+    [35.89, 118.324],
+    [36.919, 118.268],
+    [37.945, 118.159],
+    [38.97, 118.051],
     [40, 118]
    ]
   },
@@ -173,6 +404,7 @@
    "id": "road.nmc_mill_road",
    "from": "roads[4]",
    "cls": "street",
+   "pri": 6,
    "w": 5,
    "pts": [
     [-177.3, 158],
@@ -186,6 +418,7 @@
    "id": "road.nmc_north_creek_lane",
    "from": "roads[5]",
    "cls": "street",
+   "pri": 6,
    "w": 4.2,
    "surf": "asphalt",
    "pts": [
@@ -204,6 +437,7 @@
    "id": "road.nmc_creek_lane_south",
    "from": "roads[6]",
    "cls": "street",
+   "pri": 6,
    "w": 4.2,
    "surf": "asphalt",
    "pts": [
@@ -760,6 +994,113 @@
    "cls": "town",
    "w": 5.5,
    "ends": "flat",
+   "marks": {},
+   "stallLines": [
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-267.1, 262],
+      [-267.1, 256.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-264.5, 262],
+      [-264.5, 256.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-261.9, 262],
+      [-261.9, 256.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-259.3, 262],
+      [-259.3, 256.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-256.7, 262],
+      [-256.7, 256.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-254.1, 262],
+      [-254.1, 256.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-251.5, 262],
+      [-251.5, 256.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-248.9, 262],
+      [-248.9, 256.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-246.3, 262],
+      [-246.3, 256.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-243.7, 262],
+      [-243.7, 256.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-241.1, 262],
+      [-241.1, 256.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-238.5, 262],
+      [-238.5, 256.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-235.9, 262],
+      [-235.9, 256.9]
+     ]
+    }
+   ],
    "pts": [
     [-268, 259.45],
     [-235, 259.45]
@@ -771,6 +1112,49 @@
    "cls": "town",
    "w": 5.5,
    "ends": "flat",
+   "marks": {},
+   "stallLines": [
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-199.95, 262],
+      [-199.95, 256.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-197.35, 262],
+      [-197.35, 256.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-194.75, 262],
+      [-194.75, 256.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-192.15, 262],
+      [-192.15, 256.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-189.55, 262],
+      [-189.55, 256.9]
+     ]
+    }
+   ],
    "pts": [
     [-200, 259.45],
     [-189.5, 259.45]
@@ -782,6 +1166,81 @@
    "cls": "town",
    "w": 5.5,
    "ends": "flat",
+   "marks": {},
+   "stallLines": [
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-267.9, 274],
+      [-267.9, 268.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-265.3, 274],
+      [-265.3, 268.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-262.7, 274],
+      [-262.7, 268.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-260.1, 274],
+      [-260.1, 268.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-257.5, 274],
+      [-257.5, 268.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-254.9, 274],
+      [-254.9, 268.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-252.3, 274],
+      [-252.3, 268.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-249.7, 274],
+      [-249.7, 268.9]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-247.1, 274],
+      [-247.1, 268.9]
+     ]
+    }
+   ],
    "pts": [
     [-268, 271.45],
     [-247, 271.45]
@@ -808,6 +1267,89 @@
      "w": 3.2,
      "z": 0.125,
      "surf": "brick"
+    }
+   ],
+   "marks": {},
+   "stallLines": [
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-261.79, 237.218],
+      [-261.595, 232.121]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-259.192, 237.317],
+      [-258.996, 232.221]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-256.594, 237.417],
+      [-256.398, 232.32]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-253.995, 237.516],
+      [-253.8, 232.42]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-251.397, 237.615],
+      [-251.202, 232.519]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-248.799, 237.715],
+      [-248.604, 232.619]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-246.201, 237.814],
+      [-246.006, 232.718]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-243.603, 237.914],
+      [-243.408, 232.818]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-241.005, 238.013],
+      [-240.81, 232.917]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-238.273, 238.027],
+      [-238.343, 232.927]
+     ]
     }
    ],
    "pts": [
@@ -839,6 +1381,33 @@
      "surf": "brick"
     }
    ],
+   "marks": {},
+   "stallLines": [
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-228.56, 237.89],
+      [-228.64, 232.791]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-225.96, 237.85],
+      [-226.04, 232.75]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-223.36, 237.809],
+      [-223.44, 232.71]
+     ]
+    }
+   ],
    "pts": [
     [-229.2, 235.35],
     [-222.8, 235.25]
@@ -850,6 +1419,41 @@
    "cls": "town",
    "w": 5.5,
    "ends": "flat",
+   "marks": {},
+   "stallLines": [
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-164.175, 248.15],
+      [-164.175, 243.05]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-161.575, 248.15],
+      [-161.575, 243.05]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-158.975, 248.15],
+      [-158.975, 243.05]
+     ]
+    },
+    {
+     "colour": "W",
+     "w": 0.12,
+     "pts": [
+      [-156.375, 248.15],
+      [-156.375, 243.05]
+     ]
+    }
+   ],
    "pts": [
     [-164.7, 245.6],
     [-155.85, 245.6]
@@ -3417,6 +4021,7 @@
    "from": "flares[87]",
    "on": "road.nmc_mill_road",
    "cls": "street",
+   "pri": 6,
    "w": 2.38,
    "for": [
     "access the plaza's apron out, by mill drive 1 and Mill Road to Route 91 northbound (AeroSemi+TrailerReefer53, ClassicSemi, ClassicSemi+TrailerFlatbed28, ClassicSemi+TrailerFlatbed53)"
@@ -3442,6 +4047,7 @@
    "from": "flares[88]",
    "on": "road.nmc_mill_road",
    "cls": "street",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction drive.nmc_plaza_yard_out out onto road.nmc_mill_road reversed (ConvBox, Dually3500, HightopVan, Modern3500)"
@@ -3465,6 +4071,7 @@
    "from": "flares[89]",
    "on": "road.nmc_mill_road",
    "cls": "street",
+   "pri": 6,
    "w": 1,
    "for": [
     "access the plaza's apron in, from Route 91 southbound by Mill Road and mill drive 1 (ClassicSemi+TrailerFlatbed53)"
@@ -3480,6 +4087,7 @@
    "from": "flares[90]",
    "on": "road.nmc_mill_road",
    "cls": "street",
+   "pri": 6,
    "w": 1.165,
    "for": [
     "access the plaza's apron out, by mill drive 1 and Mill Road to Route 91 northbound (AeroSemi+TrailerReefer53, ClassicSemi+TrailerFlatbed53)"
@@ -3501,6 +4109,7 @@
    "from": "flares[91]",
    "on": "road.nmc_mill_road",
    "cls": "street",
+   "pri": 6,
    "w": 1.062,
    "for": [
     "junction drive.nmc_plaza_yard_out out onto road.nmc_mill_road reversed (ConvBox, Dually3500, HightopVan, Modern2500, Modern350, Modern3500)",
@@ -3519,6 +4128,7 @@
    "from": "flares[92]",
    "on": "road.nmc_north_creek_lane",
    "cls": "street",
+   "pri": 6,
    "w": 1.113,
    "surf": "asphalt",
    "for": [
@@ -3539,6 +4149,7 @@
    "from": "flares[93]",
    "on": "road.nmc_north_creek_lane",
    "cls": "street",
+   "pri": 6,
    "w": 1,
    "surf": "asphalt",
    "for": [
@@ -3562,6 +4173,7 @@
    "from": "flares[94]",
    "on": "road.nmc_north_creek_lane",
    "cls": "street",
+   "pri": 6,
    "w": 1,
    "surf": "asphalt",
    "for": [
@@ -3581,6 +4193,7 @@
    "from": "flares[95]",
    "on": "road.nmc_north_creek_lane",
    "cls": "street",
+   "pri": 6,
    "w": 1.033,
    "surf": "asphalt",
    "for": [
@@ -3606,6 +4219,7 @@
    "from": "flares[96]",
    "on": "road.nmc_north_creek_lane",
    "cls": "street",
+   "pri": 6,
    "w": 1,
    "surf": "asphalt",
    "for": [
@@ -3851,6 +4465,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "access the grocery court in, from Route 91 southbound by the entrance and the east drive (AeroSemi+TrailerReefer53)"
@@ -3867,6 +4482,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.951,
    "for": [
     "access the grocery court in, from Route 91 southbound by the entrance and the east drive (ClassicSemi, ClassicSemi+TrailerFlatbed28, ClassicSemi+TrailerFlatbed53)"
@@ -3887,6 +4503,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction road.nmc_shore_lane out onto road.nmc_route_91 (south of the river bridge) forward (HightopVan, Modern3500)"
@@ -3909,6 +4526,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 2.24,
    "for": [
     "junction drive.nmc_south_shore_3 out onto road.nmc_route_91 (south of the river bridge) forward (Dually3500, HightopVan, Modern350, Modern3500)"
@@ -3933,6 +4551,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction drive.nmc_south_shore_6 out onto road.nmc_route_91 (south of the river bridge) reversed (HightopVan, Modern3500)",
@@ -3952,6 +4571,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.107,
    "for": [
     "junction drive.nmc_south_shore_2 out onto road.nmc_route_91 (south of the river bridge) reversed (HightopVan)",
@@ -3976,6 +4596,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.14,
    "for": [
     "junction drive.nmc_south_shore_5 out onto road.nmc_route_91 (south of the river bridge) reversed (HightopVan, Modern350, Modern3500)",
@@ -3996,6 +4617,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.022,
    "for": [
     "junction road.nmc_route_91 (south of the river bridge) reversed into drive.nmc_south_shore_5 (Dually3500, HightopVan, Modern2500, Modern350, Modern3500)"
@@ -4015,6 +4637,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction drive.nmc_south_shore_2 out onto road.nmc_route_91 (south of the river bridge) forward (HightopVan, Modern350)"
@@ -4037,6 +4660,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.386,
    "for": [
     "junction drive.nmc_south_shore_1 out onto road.nmc_route_91 (south of the river bridge) forward (Dually3500, HightopVan, Modern2500, Modern350, Modern3500)",
@@ -4060,6 +4684,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.516,
    "for": [
     "junction drive.nmc_south_shore_1 out onto road.nmc_route_91 (south of the river bridge) forward (Dually3500, HightopVan, Modern2500, Modern350, Modern3500)",
@@ -4080,6 +4705,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "access the grocery court in, from Route 91 southbound by the entrance and the east drive (AeroSemi+TrailerReefer53, ClassicSemi+TrailerFlatbed53)"
@@ -4104,6 +4730,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction road.nmc_route_91 (south of the river bridge) forward into road.nmc_shore_lane (HightopVan, Modern350, Modern3500)"
@@ -4122,6 +4749,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.125,
    "for": [
     "junction road.nmc_route_91 (south of the river bridge) reversed into road.nmc_shore_lane (Dually3500, HightopVan, Modern2500, Modern350, Modern3500)"
@@ -4142,6 +4770,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction drive.nmc_south_shore_6 out onto road.nmc_route_91 (south of the river bridge) reversed (Modern350)"
@@ -4159,6 +4788,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.35,
    "for": [
     "junction drive.nmc_south_shore_2 out onto road.nmc_route_91 (south of the river bridge) reversed (Modern3500)",
@@ -4192,6 +4822,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction drive.nmc_south_shore_2 out onto road.nmc_route_91 (south of the river bridge) forward (HightopVan, Modern3500)",
@@ -4216,6 +4847,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction court.nmc_south_shore_1 forward into drive.nmc_south_shore_1 (HightopVan, Modern3500)",
@@ -4236,6 +4868,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.886,
    "for": [
     "junction drive.nmc_south_shore_1 out onto road.nmc_route_91 (south of the river bridge) forward (Dually3500, HightopVan, Modern2500, Modern350, Modern3500)",
@@ -4264,6 +4897,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1.235,
    "for": [
     "junction drive.nmc_south_shore_4 out onto road.nmc_route_91 (south of the river bridge) reversed (HightopVan, Modern3500)"
@@ -4282,6 +4916,7 @@
    "on": "road.nmc_route_91",
    "onPart": "south of the river bridge",
    "cls": "route",
+   "pri": 6,
    "w": 1,
    "for": [
     "junction drive.nmc_south_shore_4 out onto road.nmc_route_91 (south of the river bridge) reversed (HightopVan, Modern3500)"
@@ -4554,6 +5189,7 @@
    "from": "flares[133]",
    "on": "road.nmc_wharf_road",
    "cls": "paved",
+   "pri": 5,
    "w": 1.825,
    "for": [
     "access truck park in, from Wharf Road eastbound (AeroSemi+TrailerReefer53, ClassicSemi+TrailerFlatbed53)"
@@ -4572,6 +5208,7 @@
    "from": "flares[134]",
    "on": "road.nmc_wharf_road",
    "cls": "paved",
+   "pri": 5,
    "w": 1,
    "for": [
     "access truck park in, from Wharf Road eastbound (AeroSemi, ClassicSemi+TrailerFlatbed28)",
@@ -4590,6 +5227,7 @@
    "from": "flares[135]",
    "on": "road.nmc_wharf_road",
    "cls": "paved",
+   "pri": 5,
    "w": 1.269,
    "for": [
     "access truck park in, from Wharf Road eastbound (ClassicSemi+TrailerFlatbed53)",
@@ -4610,6 +5248,7 @@
    "from": "flares[136]",
    "on": "road.nmc_wharf_road",
    "cls": "paved",
+   "pri": 5,
    "w": 1,
    "for": [
     "access truck park in, from Wharf Road eastbound (AeroSemi+TrailerReefer53, ClassicSemi+TrailerFlatbed53)",
@@ -4635,6 +5274,7 @@
    "from": "flares[137]",
    "on": "road.nmc_wharf_road",
    "cls": "paved",
+   "pri": 5,
    "w": 1,
    "for": [
     "junction drive.nmc_truck_park_spur out onto road.nmc_wharf_road forward (HightopVan)"
@@ -4655,6 +5295,7 @@
    "from": "flares[138]",
    "on": "road.nmc_wharf_road",
    "cls": "paved",
+   "pri": 5,
    "w": 1,
    "for": [
     "junction road.nmc_bar_road out onto road.nmc_wharf_road forward (Modern3500)"
@@ -4671,6 +5312,7 @@
    "from": "flares[139]",
    "on": "road.nmc_wharf_road",
    "cls": "paved",
+   "pri": 5,
    "w": 1,
    "for": [
     "junction road.nmc_bar_road out onto road.nmc_wharf_road forward (Modern3500)"

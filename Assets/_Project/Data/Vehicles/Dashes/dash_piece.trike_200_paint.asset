@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8456d75e87964783b422a3fbbf45322b, type: 3}
+  m_Name: dash_piece.trike_200_paint
+  m_EditorClassIdentifier: HiddenHarbours.Core::HiddenHarbours.Core.DashPieceDef
+  Id: dash_piece.trike_200_paint
+  Size: {x: 116, y: 40}
+  Body: {fileID: 0}
+  Parts:
+  - Drive: 0
+    Strip:
+      Name: paint
+      Sheet: {fileID: 2800000, guid: bd9e3f85cac310e4eb609e52df511ed6, type: 3}
+      At: {x: 0, y: 0}
+      Cell: {x: 116, y: 40}
+      Frames: 4
+      Columns: 4
+      LinesPerState: 1
+      StateRows: 2
+      AtEach: []
+      PivotEach: []
+      FrameNames:
+      - vehiclepaint.trike_200_mustard
+      - vehiclepaint.trike_200_faded_red
+      - vehiclepaint.trike_200_dory_white
+      - vehiclepaint.trike_200_teal
+      Sockets: []
+    LampFrame: 0

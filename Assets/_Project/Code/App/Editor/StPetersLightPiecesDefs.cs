@@ -82,7 +82,7 @@ namespace HiddenHarbours.App.Editor
                 def.DisplayName = display;
                 def.Layer = p.layer == PropPieceDef.FloorLayer ? PropPieceDef.FloorLayer : PropPieceDef.RaisedLayer;
                 string[] files = p.kind == "run" ? p.sprites : new[] { p.sprite };
-                def.Sprites = files.Select(f => LoadSprite(ArtFolder + "/" + f)).ToArray();
+                def.Sprites = name == "FogBell" ? new[] { HallSquarePlan.Load("Village_fogBell_worn_d4") } : files.Select(f => LoadSprite(ArtFolder + "/" + f)).ToArray();
                 def.DirectionStepDegrees = p.kind == "run" ? p.directionStepDegrees : 0f;
                 def.PlanLengthMetres = p.planLengthMetres;
                 def.HeightMetres = p.heightMetres;

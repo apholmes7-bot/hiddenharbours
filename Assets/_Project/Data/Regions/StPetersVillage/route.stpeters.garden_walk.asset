@@ -16,6 +16,6 @@ MonoBehaviour:
   Class: "footpath"
   WidthMetres: 1.5
   Points:
-  - {x: -17.5, y: 12.5}
-  - {x: -17.5, y: 27.015}
+  - {x: -17.5, y: 28.3}
+  - {x: -17.5, y: 15.9}
   LotId: ""

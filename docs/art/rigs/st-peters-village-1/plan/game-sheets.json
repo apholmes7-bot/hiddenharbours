@@ -1,0 +1,2232 @@
+{
+  "sheets": [
+    {
+      "name": "Village_basilGambrel_d4",
+      "facing": 4,
+      "cellW": 257,
+      "cellH": 465,
+      "pivotUnity": [
+        0.478599,
+        0.277419
+      ],
+      "gpuBytes": 1673070,
+      "building": true,
+      "anchors": {
+        "doors": [
+          {
+            "metres": [
+              0,
+              -4.235,
+              0
+            ],
+            "px": [
+              [
+                123,
+                423
+              ]
+            ]
+          }
+        ],
+        "smoke": [
+          {
+            "metres": [
+              2,
+              1.2,
+              8.1
+            ],
+            "px": [
+              [
+                187,
+                113
+              ]
+            ]
+          }
+        ],
+        "lamps": [
+          {
+            "metres": [
+              1.03,
+              -4.465,
+              2.462
+            ],
+            "px": [
+              [
+                156,
+                367
+              ]
+            ]
+          },
+          {
+            "metres": [
+              -1.03,
+              -4.465,
+              2.462
+            ],
+            "px": [
+              [
+                90,
+                367
+              ]
+            ]
+          }
+        ],
+        "festive": [
+          {
+            "metres": [
+              -3.42,
+              -4.235,
+              4.85
+            ],
+            "px": [
+              [
+                14,
+                304
+              ]
+            ]
+          },
+          {
+            "metres": [
+              3.42,
+              -4.235,
+              4.85
+            ],
+            "px": [
+              [
+                232,
+                304
+              ]
+            ]
+          },
+          {
+            "metres": [
+              3.42,
+              4.235,
+              4.85
+            ],
+            "px": [
+              [
+                232,
+                130
+              ]
+            ]
+          },
+          {
+            "metres": [
+              -3.42,
+              4.235,
+              4.85
+            ],
+            "px": [
+              [
+                14,
+                130
+              ]
+            ]
+          }
+        ]
+      },
+      "litPixels": 3516
+    },
+    {
+      "name": "Village_islandHall_tired_d4",
+      "facing": 4,
+      "cellW": 448,
+      "cellH": 366,
+      "pivotUnity": [
+        0.5,
+        0.404372
+      ],
+      "gpuBytes": 2295552,
+      "building": true,
+      "anchors": {
+        "doors": [
+          {
+            "metres": [
+              0,
+              -4.5,
+              0
+            ],
+            "px": [
+              [
+                224,
+                311
+              ]
+            ]
+          }
+        ],
+        "smoke": [
+          {
+            "metres": [
+              -4.2,
+              0.9,
+              7.95
+            ],
+            "px": [
+              [
+                90,
+                5
+              ]
+            ]
+          }
+        ],
+        "lamps": [
+          {
+            "metres": [
+              -1.62,
+              -4.7,
+              2.2
+            ],
+            "px": [
+              [
+                172,
+                261
+              ]
+            ]
+          },
+          {
+            "metres": [
+              1.62,
+              -4.7,
+              2.2
+            ],
+            "px": [
+              [
+                276,
+                261
+              ]
+            ]
+          }
+        ],
+        "festive": [
+          {
+            "metres": [
+              -6.9,
+              -4.85,
+              4
+            ],
+            "px": [
+              [
+                3,
+                220
+              ]
+            ]
+          },
+          {
+            "metres": [
+              6.9,
+              -4.85,
+              4
+            ],
+            "px": [
+              [
+                445,
+                220
+              ]
+            ]
+          },
+          {
+            "metres": [
+              -2.7,
+              -6.7,
+              3.55
+            ],
+            "px": [
+              [
+                138,
+                269
+              ]
+            ]
+          },
+          {
+            "metres": [
+              0,
+              -6.7,
+              4.9
+            ],
+            "px": [
+              [
+                224,
+                236
+              ]
+            ]
+          },
+          {
+            "metres": [
+              2.7,
+              -6.7,
+              3.55
+            ],
+            "px": [
+              [
+                310,
+                269
+              ]
+            ]
+          }
+        ]
+      },
+      "footprintMetres": {
+        "e": [
+          -6.6,
+          6.6
+        ],
+        "n": [
+          -4.5,
+          4.5
+        ]
+      },
+      "litPixels": 5198
+    },
+    {
+      "name": "Village_teachersCape_d2",
+      "facing": 2,
+      "cellW": 256,
+      "cellH": 350,
+      "pivotUnity": [
+        0.480469,
+        0.342857
+      ],
+      "gpuBytes": 1254400,
+      "building": true,
+      "anchors": {
+        "doors": [
+          {
+            "metres": [
+              -3,
+              0,
+              0
+            ],
+            "px": [
+              [
+                123,
+                292
+              ]
+            ]
+          }
+        ],
+        "smoke": [
+          {
+            "metres": [
+              0,
+              1.96,
+              9.06
+            ],
+            "px": [
+              [
+                60,
+                8
+              ]
+            ]
+          }
+        ],
+        "lamps": [
+          {
+            "metres": [
+              -5.7,
+              -1.24,
+              1.924
+            ],
+            "px": [
+              [
+                163,
+                300
+              ]
+            ]
+          }
+        ],
+        "festive": [
+          {
+            "metres": [
+              -3,
+              -3.5,
+              4.15
+            ],
+            "px": [
+              [
+                235,
+                190
+              ]
+            ]
+          },
+          {
+            "metres": [
+              3,
+              -3.5,
+              4.15
+            ],
+            "px": [
+              [
+                235,
+                67
+              ]
+            ]
+          },
+          {
+            "metres": [
+              3,
+              3.5,
+              4.15
+            ],
+            "px": [
+              [
+                11,
+                67
+              ]
+            ]
+          },
+          {
+            "metres": [
+              -3,
+              3.5,
+              4.15
+            ],
+            "px": [
+              [
+                11,
+                190
+              ]
+            ]
+          }
+        ]
+      },
+      "litPixels": 1915
+    },
+    {
+      "name": "Village_nursesEll_d4",
+      "facing": 4,
+      "cellW": 231,
+      "cellH": 410,
+      "pivotUnity": [
+        0.47619,
+        0.370732
+      ],
+      "gpuBytes": 1325940,
+      "building": true,
+      "anchors": {
+        "doors": [
+          {
+            "metres": [
+              0.89,
+              -6.44,
+              0
+            ],
+            "px": [
+              [
+                138,
+                390
+              ]
+            ]
+          }
+        ],
+        "smoke": [
+          {
+            "metres": [
+              0,
+              1.96,
+              8.76
+            ],
+            "px": [
+              [
+                110,
+                3
+              ]
+            ]
+          }
+        ],
+        "lamps": [
+          {
+            "metres": [
+              1.92,
+              -6.67,
+              2.462
+            ],
+            "px": [
+              [
+                171,
+                335
+              ]
+            ]
+          },
+          {
+            "metres": [
+              -0.14,
+              -6.67,
+              2.462
+            ],
+            "px": [
+              [
+                106,
+                335
+              ]
+            ]
+          }
+        ],
+        "festive": [
+          {
+            "metres": [
+              -3,
+              -3.5,
+              4.15
+            ],
+            "px": [
+              [
+                14,
+                228
+              ]
+            ]
+          },
+          {
+            "metres": [
+              3,
+              -3.5,
+              4.15
+            ],
+            "px": [
+              [
+                206,
+                228
+              ]
+            ]
+          },
+          {
+            "metres": [
+              3,
+              3.5,
+              4.15
+            ],
+            "px": [
+              [
+                206,
+                84
+              ]
+            ]
+          },
+          {
+            "metres": [
+              -3,
+              3.5,
+              4.15
+            ],
+            "px": [
+              [
+                14,
+                84
+              ]
+            ]
+          }
+        ]
+      },
+      "litPixels": 1247
+    },
+    {
+      "name": "Village_boathouse_d4",
+      "facing": 4,
+      "cellW": 242,
+      "cellH": 297,
+      "pivotUnity": [
+        0.5,
+        0.383838
+      ],
+      "gpuBytes": 1006236,
+      "building": true,
+      "anchors": {
+        "doors": [],
+        "smoke": [],
+        "lamps": [],
+        "festive": []
+      },
+      "footprintMetres": {
+        "e": [
+          -2.4,
+          2.4
+        ],
+        "n": [
+          -3.3,
+          3.3
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Village_rootCellar_d4",
+      "facing": 4,
+      "cellW": 158,
+      "cellH": 117,
+      "pivotUnity": [
+        0.5,
+        0.384615
+      ],
+      "gpuBytes": 258804,
+      "building": true,
+      "anchors": {
+        "doors": [
+          {
+            "metres": [
+              0,
+              -1.46,
+              0
+            ],
+            "px": [
+              [
+                79,
+                102
+              ]
+            ]
+          }
+        ],
+        "smoke": [],
+        "lamps": [],
+        "festive": []
+      },
+      "footprintMetres": {
+        "e": [
+          -2.4,
+          2.4
+        ],
+        "n": [
+          -1.7,
+          1.9
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Village_fuelShed_worn_d4",
+      "facing": 4,
+      "cellW": 118,
+      "cellH": 124,
+      "pivotUnity": [
+        0.5,
+        0.346774
+      ],
+      "gpuBytes": 204848,
+      "building": true,
+      "anchors": {
+        "doors": [
+          {
+            "metres": [
+              -0.85,
+              -1.1,
+              0
+            ],
+            "px": [
+              [
+                32,
+                104
+              ]
+            ]
+          }
+        ],
+        "smoke": [],
+        "lamps": [],
+        "festive": []
+      },
+      "footprintMetres": {
+        "e": [
+          -1.6,
+          1.6
+        ],
+        "n": [
+          -1.1,
+          1.1
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Village_fogBell_worn_d4",
+      "facing": 4,
+      "cellW": 72,
+      "cellH": 96,
+      "pivotUnity": [
+        0.5,
+        0.166667
+      ],
+      "gpuBytes": 96768,
+      "building": true,
+      "anchors": {
+        "doors": [],
+        "smoke": [],
+        "lamps": [],
+        "festive": []
+      },
+      "footprintMetres": {
+        "e": [
+          -0.95,
+          0.95
+        ],
+        "n": [
+          -0.7,
+          0.7
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Village_stormPorch_sage_d4",
+      "facing": 4,
+      "cellW": 60,
+      "cellH": 118,
+      "pivotUnity": [
+        0.5,
+        0.186441
+      ],
+      "gpuBytes": 99120,
+      "building": true,
+      "anchors": {
+        "doors": [],
+        "smoke": [],
+        "lamps": [],
+        "festive": []
+      },
+      "footprintMetres": {
+        "e": [
+          -0.81,
+          0.81
+        ],
+        "n": [
+          -0.75,
+          0.75
+        ]
+      },
+      "litPixels": 940
+    },
+    {
+      "name": "Village_leanTo_harbourGable_d2",
+      "facing": 2,
+      "cellW": 76,
+      "cellH": 151,
+      "pivotUnity": [
+        0.407895,
+        0.238411
+      ],
+      "gpuBytes": 160664,
+      "building": true,
+      "anchors": {
+        "doors": [],
+        "smoke": [],
+        "lamps": [],
+        "festive": []
+      },
+      "footprintMetres": {
+        "e": [
+          -1.7,
+          1.7
+        ],
+        "n": [
+          -0.95,
+          0.95
+        ]
+      },
+      "litPixels": 252
+    },
+    {
+      "name": "Village_leanTo_cream_d6",
+      "facing": 6,
+      "cellW": 77,
+      "cellH": 151,
+      "pivotUnity": [
+        0.584416,
+        0.238411
+      ],
+      "gpuBytes": 162778,
+      "building": true,
+      "anchors": {
+        "doors": [],
+        "smoke": [],
+        "lamps": [],
+        "festive": []
+      },
+      "footprintMetres": {
+        "e": [
+          -1.7,
+          1.7
+        ],
+        "n": [
+          -0.95,
+          0.95
+        ]
+      },
+      "litPixels": 252
+    },
+    {
+      "name": "Village_outsideStair_d2",
+      "facing": 2,
+      "cellW": 37,
+      "cellH": 195,
+      "pivotUnity": [
+        0.486486,
+        0.215385
+      ],
+      "gpuBytes": 101010,
+      "building": true,
+      "anchors": {
+        "doors": [],
+        "smoke": [],
+        "lamps": [],
+        "festive": []
+      },
+      "footprintMetres": {
+        "e": [
+          -2,
+          2
+        ],
+        "n": [
+          -0.55,
+          0.55
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Village_backKitchen_redSaltbox_d2",
+      "facing": 2,
+      "cellW": 103,
+      "cellH": 170,
+      "pivotUnity": [
+        0.417476,
+        0.223529
+      ],
+      "gpuBytes": 245140,
+      "building": true,
+      "anchors": {
+        "doors": [],
+        "smoke": [
+          {
+            "metres": [
+              1.15,
+              0.45,
+              4.25
+            ],
+            "px": [
+              [
+                29,
+                4
+              ]
+            ]
+          }
+        ],
+        "lamps": [],
+        "festive": []
+      },
+      "footprintMetres": {
+        "e": [
+          -1.8,
+          1.8
+        ],
+        "n": [
+          -1.3,
+          1.3
+        ]
+      },
+      "litPixels": 432
+    },
+    {
+      "name": "Village_wallWoodshed_d2",
+      "facing": 2,
+      "cellW": 55,
+      "cellH": 133,
+      "pivotUnity": [
+        0.418182,
+        0.255639
+      ],
+      "gpuBytes": 102410,
+      "building": true,
+      "anchors": {
+        "doors": [],
+        "smoke": [],
+        "lamps": [],
+        "festive": []
+      },
+      "footprintMetres": {
+        "e": [
+          -1.6,
+          1.6
+        ],
+        "n": [
+          -0.7,
+          0.7
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Village_cellarHatch_d6",
+      "facing": 6,
+      "cellW": 51,
+      "cellH": 57,
+      "pivotUnity": [
+        0.509804,
+        0.350877
+      ],
+      "gpuBytes": 40698,
+      "building": true,
+      "anchors": {
+        "doors": [],
+        "smoke": [],
+        "lamps": [],
+        "festive": []
+      },
+      "footprintMetres": {
+        "e": [
+          -0.85,
+          0.85
+        ],
+        "n": [
+          -0.75,
+          0.75
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Village_wallWoodshed_d6",
+      "facing": 6,
+      "cellW": 55,
+      "cellH": 133,
+      "pivotUnity": [
+        0.581818,
+        0.255639
+      ],
+      "gpuBytes": 102410,
+      "building": true,
+      "anchors": {
+        "doors": [],
+        "smoke": [],
+        "lamps": [],
+        "festive": []
+      },
+      "footprintMetres": {
+        "e": [
+          -1.6,
+          1.6
+        ],
+        "n": [
+          -0.7,
+          0.7
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Village_dress_school",
+      "facing": 4,
+      "cellW": 166,
+      "cellH": 96,
+      "pivotUnity": [
+        0.421687,
+        0.989583
+      ],
+      "gpuBytes": 95616,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 1
+    },
+    {
+      "name": "Village_dress_sage_cottage",
+      "facing": 4,
+      "cellW": 184,
+      "cellH": 345,
+      "pivotUnity": [
+        0.391304,
+        0.286957
+      ],
+      "gpuBytes": 317400,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Village_dress_cream_saltbox",
+      "facing": 4,
+      "cellW": 222,
+      "cellH": 130,
+      "pivotUnity": [
+        0.5,
+        0.992308
+      ],
+      "gpuBytes": 144300,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Village_dress_white_gable",
+      "facing": 4,
+      "cellW": 148,
+      "cellH": 103,
+      "pivotUnity": [
+        0.5,
+        0.990291
+      ],
+      "gpuBytes": 76220,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Village_dress_red_saltbox",
+      "facing": 4,
+      "cellW": 169,
+      "cellH": 96,
+      "pivotUnity": [
+        0.443787,
+        0.989583
+      ],
+      "gpuBytes": 81120,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Village_dress_white_farmhouse",
+      "facing": 4,
+      "cellW": 221,
+      "cellH": 148,
+      "pivotUnity": [
+        0.371041,
+        0.810811
+      ],
+      "gpuBytes": 163540,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_washPulley_d4",
+      "facing": 4,
+      "cellW": 197,
+      "cellH": 70,
+      "pivotUnity": [
+        0.502538,
+        0.042857
+      ],
+      "gpuBytes": 68950,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -3,
+          3
+        ],
+        "n": [
+          -0.15,
+          0.15
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_washPulley_bare_d4",
+      "facing": 4,
+      "cellW": 197,
+      "cellH": 70,
+      "pivotUnity": [
+        0.502538,
+        0.042857
+      ],
+      "gpuBytes": 68950,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -3,
+          3
+        ],
+        "n": [
+          -0.15,
+          0.15
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_hearthRing_d4",
+      "facing": 4,
+      "cellW": 68,
+      "cellH": 50,
+      "pivotUnity": [
+        0.5,
+        0.42
+      ],
+      "gpuBytes": 17000,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -0.95,
+          0.95
+        ],
+        "n": [
+          -0.95,
+          0.95
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_hearthRing_burning_d4",
+      "facing": 4,
+      "cellW": 68,
+      "cellH": 50,
+      "pivotUnity": [
+        0.5,
+        0.42
+      ],
+      "gpuBytes": 20400,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -0.95,
+          0.95
+        ],
+        "n": [
+          -0.95,
+          0.95
+        ]
+      },
+      "litPixels": 421
+    },
+    {
+      "name": "Yard_logBench_d2",
+      "facing": 2,
+      "cellW": 14,
+      "cellH": 50,
+      "pivotUnity": [
+        0.5,
+        0.36
+      ],
+      "gpuBytes": 3500,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1,
+          1
+        ],
+        "n": [
+          -0.22,
+          0.22
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_logBench_d4",
+      "facing": 4,
+      "cellW": 66,
+      "cellH": 21,
+      "pivotUnity": [
+        0.5,
+        0.238095
+      ],
+      "gpuBytes": 6930,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1,
+          1
+        ],
+        "n": [
+          -0.22,
+          0.22
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_longTable_d4",
+      "facing": 4,
+      "cellW": 232,
+      "cellH": 58,
+      "pivotUnity": [
+        0.5,
+        0.396552
+      ],
+      "gpuBytes": 67280,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -3.6,
+          3.6
+        ],
+        "n": [
+          -1.15,
+          1.15
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_longTable_set_d4",
+      "facing": 4,
+      "cellW": 234,
+      "cellH": 58,
+      "pivotUnity": [
+        0.5,
+        0.396552
+      ],
+      "gpuBytes": 67860,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -3.6,
+          3.6
+        ],
+        "n": [
+          -1.15,
+          1.15
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_noticeBoardRoofed_d4",
+      "facing": 4,
+      "cellW": 76,
+      "cellH": 68,
+      "pivotUnity": [
+        0.5,
+        0.029412
+      ],
+      "gpuBytes": 25840,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1,
+          1
+        ],
+        "n": [
+          -0.25,
+          0.25
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_cappedWell_d4",
+      "facing": 4,
+      "cellW": 95,
+      "cellH": 54,
+      "pivotUnity": [
+        0.4,
+        0.296296
+      ],
+      "gpuBytes": 25650,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1.2,
+          1.75
+        ],
+        "n": [
+          -0.75,
+          0.75
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_drumRack_d4",
+      "facing": 4,
+      "cellW": 78,
+      "cellH": 51,
+      "pivotUnity": [
+        0.5,
+        0.254902
+      ],
+      "gpuBytes": 19890,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1.2,
+          1.2
+        ],
+        "n": [
+          -0.55,
+          0.55
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_fiddlerStand_d4",
+      "facing": 4,
+      "cellW": 78,
+      "cellH": 68,
+      "pivotUnity": [
+        0.5,
+        0.367647
+      ],
+      "gpuBytes": 26520,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1.2,
+          1.2
+        ],
+        "n": [
+          -0.9,
+          0.9
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_horseshoePit_d4",
+      "facing": 4,
+      "cellW": 60,
+      "cellH": 32,
+      "pivotUnity": [
+        0.5,
+        0.4375
+      ],
+      "gpuBytes": 9600,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -0.9,
+          0.9
+        ],
+        "n": [
+          -0.65,
+          0.65
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_horseshoePit_shoes_d4",
+      "facing": 4,
+      "cellW": 60,
+      "cellH": 32,
+      "pivotUnity": [
+        0.5,
+        0.4375
+      ],
+      "gpuBytes": 9600,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -0.9,
+          0.9
+        ],
+        "n": [
+          -0.65,
+          0.65
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_ropeEdge_d2",
+      "facing": 2,
+      "cellW": 10,
+      "cellH": 58,
+      "pivotUnity": [
+        0.5,
+        0.413793
+      ],
+      "gpuBytes": 2900,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1,
+          1
+        ],
+        "n": [
+          -0.12,
+          0.12
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_ropeEdge_post",
+      "facing": 4,
+      "cellW": 10,
+      "cellH": 25,
+      "pivotUnity": [
+        0.5,
+        0.12
+      ],
+      "gpuBytes": 1250,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1,
+          1
+        ],
+        "n": [
+          -0.12,
+          0.12
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_pottingBench_d4",
+      "facing": 4,
+      "cellW": 54,
+      "cellH": 39,
+      "pivotUnity": [
+        0.5,
+        0.179487
+      ],
+      "gpuBytes": 10530,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -0.8,
+          0.8
+        ],
+        "n": [
+          -0.35,
+          0.35
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_choppingBlock_d4",
+      "facing": 4,
+      "cellW": 29,
+      "cellH": 36,
+      "pivotUnity": [
+        0.37931,
+        0.194444
+      ],
+      "gpuBytes": 5220,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -0.35,
+          0.35
+        ],
+        "n": [
+          -0.35,
+          0.35
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_splitHeap_d4",
+      "facing": 4,
+      "cellW": 52,
+      "cellH": 23,
+      "pivotUnity": [
+        0.480769,
+        0.391304
+      ],
+      "gpuBytes": 5980,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -0.8,
+          0.8
+        ],
+        "n": [
+          -0.5,
+          0.5
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_woodRow_d4",
+      "facing": 4,
+      "cellW": 76,
+      "cellH": 45,
+      "pivotUnity": [
+        0.5,
+        0.111111
+      ],
+      "gpuBytes": 17100,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1.1,
+          1.1
+        ],
+        "n": [
+          -0.25,
+          0.25
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_washTub_d4",
+      "facing": 4,
+      "cellW": 50,
+      "cellH": 38,
+      "pivotUnity": [
+        0.5,
+        0.157895
+      ],
+      "gpuBytes": 9500,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -0.75,
+          0.75
+        ],
+        "n": [
+          -0.35,
+          0.35
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_meshHorse_d4",
+      "facing": 4,
+      "cellW": 54,
+      "cellH": 38,
+      "pivotUnity": [
+        0.5,
+        0.131579
+      ],
+      "gpuBytes": 10260,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -0.8,
+          0.8
+        ],
+        "n": [
+          -0.4,
+          0.4
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_stool",
+      "facing": 4,
+      "cellW": 14,
+      "cellH": 22,
+      "pivotUnity": [
+        0.5,
+        0.227273
+      ],
+      "gpuBytes": 1540,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -0.2,
+          0.2
+        ],
+        "n": [
+          -0.2,
+          0.2
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_buckets_d4",
+      "facing": 4,
+      "cellW": 26,
+      "cellH": 16,
+      "pivotUnity": [
+        0.5,
+        0.25
+      ],
+      "gpuBytes": 2080,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -0.4,
+          0.4
+        ],
+        "n": [
+          -0.2,
+          0.2
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_basket_potato",
+      "facing": 4,
+      "cellW": 16,
+      "cellH": 19,
+      "pivotUnity": [
+        0.5,
+        0.263158
+      ],
+      "gpuBytes": 1520,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -0.25,
+          0.25
+        ],
+        "n": [
+          -0.2,
+          0.2
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_basket_cabbage",
+      "facing": 4,
+      "cellW": 16,
+      "cellH": 19,
+      "pivotUnity": [
+        0.5,
+        0.263158
+      ],
+      "gpuBytes": 1520,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -0.25,
+          0.25
+        ],
+        "n": [
+          -0.2,
+          0.2
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_lowWall_run1_d2",
+      "facing": 2,
+      "cellW": 20,
+      "cellH": 57,
+      "pivotUnity": [
+        0.5,
+        0.385965
+      ],
+      "gpuBytes": 5700,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1,
+          1
+        ],
+        "n": [
+          -0.25,
+          0.25
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_lowWall_run1_d4",
+      "facing": 4,
+      "cellW": 66,
+      "cellH": 26,
+      "pivotUnity": [
+        0.5,
+        0.230769
+      ],
+      "gpuBytes": 8580,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1,
+          1
+        ],
+        "n": [
+          -0.25,
+          0.25
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_lowWall_run2_d4",
+      "facing": 4,
+      "cellW": 66,
+      "cellH": 26,
+      "pivotUnity": [
+        0.5,
+        0.230769
+      ],
+      "gpuBytes": 8580,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1,
+          1
+        ],
+        "n": [
+          -0.25,
+          0.25
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_lowWall_run3_d4",
+      "facing": 4,
+      "cellW": 66,
+      "cellH": 26,
+      "pivotUnity": [
+        0.5,
+        0.230769
+      ],
+      "gpuBytes": 8580,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1,
+          1
+        ],
+        "n": [
+          -0.25,
+          0.25
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_lowWall_run4_d4",
+      "facing": 4,
+      "cellW": 66,
+      "cellH": 26,
+      "pivotUnity": [
+        0.5,
+        0.230769
+      ],
+      "gpuBytes": 8580,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1,
+          1
+        ],
+        "n": [
+          -0.25,
+          0.25
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_lowWall_end",
+      "facing": 4,
+      "cellW": 24,
+      "cellH": 33,
+      "pivotUnity": [
+        0.5,
+        0.212121
+      ],
+      "gpuBytes": 3960,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1,
+          1
+        ],
+        "n": [
+          -0.25,
+          0.25
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_lowWall_corner",
+      "facing": 4,
+      "cellW": 28,
+      "cellH": 38,
+      "pivotUnity": [
+        0.5,
+        0.210526
+      ],
+      "gpuBytes": 5320,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1,
+          1
+        ],
+        "n": [
+          -0.25,
+          0.25
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_seesaw_level_d4",
+      "facing": 4,
+      "cellW": 104,
+      "cellH": 37,
+      "pivotUnity": [
+        0.5,
+        0.216216
+      ],
+      "gpuBytes": 19240,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1.6,
+          1.6
+        ],
+        "n": [
+          -0.35,
+          0.35
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_gate_postRail_open_d4",
+      "facing": 4,
+      "cellW": 33,
+      "cellH": 64,
+      "pivotUnity": [
+        0.969697,
+        0.015625
+      ],
+      "gpuBytes": 10560,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -0.9,
+          0.9
+        ],
+        "n": [
+          -0.08,
+          0.08
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_gate_stone_open_d4",
+      "facing": 4,
+      "cellW": 33,
+      "cellH": 58,
+      "pivotUnity": [
+        0.969697,
+        0.017241
+      ],
+      "gpuBytes": 9570,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -0.9,
+          0.9
+        ],
+        "n": [
+          -0.08,
+          0.08
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_beanPoles_spring_d4",
+      "facing": 4,
+      "cellW": 98,
+      "cellH": 69,
+      "pivotUnity": [
+        0.5,
+        0.202899
+      ],
+      "gpuBytes": 33810,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1.5,
+          1.5
+        ],
+        "n": [
+          -0.65,
+          0.65
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_flowerBorder_spring_d4",
+      "facing": 4,
+      "cellW": 86,
+      "cellH": 24,
+      "pivotUnity": [
+        0.5,
+        0.375
+      ],
+      "gpuBytes": 10320,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1.3,
+          1.3
+        ],
+        "n": [
+          -0.4,
+          0.4
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_beanPoles_summer_d4",
+      "facing": 4,
+      "cellW": 98,
+      "cellH": 69,
+      "pivotUnity": [
+        0.5,
+        0.202899
+      ],
+      "gpuBytes": 33810,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1.5,
+          1.5
+        ],
+        "n": [
+          -0.65,
+          0.65
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_flowerBorder_summer_d4",
+      "facing": 4,
+      "cellW": 86,
+      "cellH": 39,
+      "pivotUnity": [
+        0.5,
+        0.230769
+      ],
+      "gpuBytes": 16770,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1.3,
+          1.3
+        ],
+        "n": [
+          -0.4,
+          0.4
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_beanPoles_fall_d4",
+      "facing": 4,
+      "cellW": 98,
+      "cellH": 69,
+      "pivotUnity": [
+        0.5,
+        0.202899
+      ],
+      "gpuBytes": 33810,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1.5,
+          1.5
+        ],
+        "n": [
+          -0.65,
+          0.65
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_flowerBorder_fall_d4",
+      "facing": 4,
+      "cellW": 86,
+      "cellH": 27,
+      "pivotUnity": [
+        0.5,
+        0.333333
+      ],
+      "gpuBytes": 11610,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1.3,
+          1.3
+        ],
+        "n": [
+          -0.4,
+          0.4
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_beanPoles_winter_d4",
+      "facing": 4,
+      "cellW": 98,
+      "cellH": 69,
+      "pivotUnity": [
+        0.5,
+        0.202899
+      ],
+      "gpuBytes": 33810,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1.5,
+          1.5
+        ],
+        "n": [
+          -0.65,
+          0.65
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_flowerBorder_winter_d4",
+      "facing": 4,
+      "cellW": 86,
+      "cellH": 22,
+      "pivotUnity": [
+        0.5,
+        0.409091
+      ],
+      "gpuBytes": 9460,
+      "building": false,
+      "footprintMetres": {
+        "e": [
+          -1.3,
+          1.3
+        ],
+        "n": [
+          -0.4,
+          0.4
+        ]
+      },
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_hydrangea_d4",
+      "facing": 4,
+      "cellW": 44,
+      "cellH": 40,
+      "pivotUnity": [
+        0.5,
+        0.275
+      ],
+      "gpuBytes": 8800,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_trellisVine_d4",
+      "facing": 4,
+      "cellW": 45,
+      "cellH": 49,
+      "pivotUnity": [
+        0.511111,
+        0.061224
+      ],
+      "gpuBytes": 11025,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_compostBin_d4",
+      "facing": 4,
+      "cellW": 36,
+      "cellH": 41,
+      "pivotUnity": [
+        0.527778,
+        0.243902
+      ],
+      "gpuBytes": 7380,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_sandbox_d4",
+      "facing": 4,
+      "cellW": 42,
+      "cellH": 31,
+      "pivotUnity": [
+        0.52381,
+        0.387097
+      ],
+      "gpuBytes": 6510,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_doghouse_d4",
+      "facing": 4,
+      "cellW": 32,
+      "cellH": 51,
+      "pivotUnity": [
+        0.53125,
+        0.333333
+      ],
+      "gpuBytes": 8160,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_mailbox_d4",
+      "facing": 4,
+      "cellW": 16,
+      "cellH": 43,
+      "pivotUnity": [
+        0.5625,
+        0.093023
+      ],
+      "gpuBytes": 3440,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_roseBush_d4",
+      "facing": 4,
+      "cellW": 41,
+      "cellH": 36,
+      "pivotUnity": [
+        0.512195,
+        0.305556
+      ],
+      "gpuBytes": 7380,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_adirondack_d4",
+      "facing": 4,
+      "cellW": 63,
+      "cellH": 42,
+      "pivotUnity": [
+        0.492063,
+        0.261905
+      ],
+      "gpuBytes": 13230,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_birdbath_d4",
+      "facing": 4,
+      "cellW": 24,
+      "cellH": 35,
+      "pivotUnity": [
+        0.5,
+        0.2
+      ],
+      "gpuBytes": 4200,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_raspberryRow_d4",
+      "facing": 4,
+      "cellW": 66,
+      "cellH": 41,
+      "pivotUnity": [
+        0.5,
+        0.195122
+      ],
+      "gpuBytes": 13530,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_potato_grown_d4",
+      "facing": 4,
+      "cellW": 130,
+      "cellH": 75,
+      "pivotUnity": [
+        0.5,
+        0.426667
+      ],
+      "gpuBytes": 48750,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_cabbage_ready_d4",
+      "facing": 4,
+      "cellW": 130,
+      "cellH": 71,
+      "pivotUnity": [
+        0.5,
+        0.450704
+      ],
+      "gpuBytes": 46150,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_carrot_grown_d4",
+      "facing": 4,
+      "cellW": 130,
+      "cellH": 71,
+      "pivotUnity": [
+        0.5,
+        0.450704
+      ],
+      "gpuBytes": 46150,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_rhubarb_d4",
+      "facing": 4,
+      "cellW": 38,
+      "cellH": 28,
+      "pivotUnity": [
+        0.552632,
+        0.392857
+      ],
+      "gpuBytes": 5320,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_lilac_d4",
+      "facing": 4,
+      "cellW": 50,
+      "cellH": 62,
+      "pivotUnity": [
+        0.5,
+        0.145161
+      ],
+      "gpuBytes": 15500,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    },
+    {
+      "name": "Yard_garden_bare_d4",
+      "facing": 4,
+      "cellW": 130,
+      "cellH": 68,
+      "pivotUnity": [
+        0.5,
+        0.470588
+      ],
+      "gpuBytes": 44200,
+      "building": false,
+      "footprintMetres": null,
+      "litPixels": 0
+    }
+  ]
+}

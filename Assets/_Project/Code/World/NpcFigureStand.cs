@@ -238,6 +238,8 @@ namespace HiddenHarbours.World
             if (!TryAtStation(out NpcActivityDef doing, out float stationHeading, out bool free) || !free) return;
             if (doing is NpcStandingActivityDef standing && standing.TurnDegrees > 0f)
                 _character.HoldHeading(standing.FacingDegrees(stationHeading, _keyHash));
+            else if (doing is NpcBarKeeperActivityDef keeper && keeper.WorkTurnDegrees != 0f)
+                _character.HoldHeading(Mathf.Repeat(stationHeading + keeper.WorkTurnDegrees, 360f));
             else if (doing is NpcDanceActivityDef dancer)
                 Dance(dancer);
             else if (doing is NpcBeatLoopActivityDef part)
@@ -445,6 +447,13 @@ namespace HiddenHarbours.World
                 // A seated band part, while she plays it (talking, she stands at her stool).
                 // The balance clip already raises the pelvis. Keep the boots on the floor.
                 if (_danceActive) return 0f;
+                // Conversation interrupts playing but the platform remains under the speaker.
+                if (TryAtStation(out var doing, out _, out _) && doing is NpcBandActivityDef player && player.Band)
+                {
+                    var skin = _character != null && _character.Visual != null ? _character.Visual.Skin : null;
+                    float lift = skin ? player.Band.StageLift * skin.PxPerMetre : 0f;
+                    return lift + (player.Seated && TryBeatLoop(out _, out _) ? player.SeatLiftPx : 0f);
+                }
                 return TryBeatLoop(out NpcBeatLoopActivityDef part, out _) && part.Seated ? part.SeatLiftPx : 0f;
             }
         }

@@ -16,6 +16,7 @@ namespace HiddenHarbours.World
         public string Preset;
         public string LitBy;
         public float Reach;
+        [Min(0f)] public float IntensityScale = 1f;
         public bool CastsShadow;
     }
 }

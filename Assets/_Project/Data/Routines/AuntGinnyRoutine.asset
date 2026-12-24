@@ -26,7 +26,7 @@ MonoBehaviour:
     Activity: 1
     Why: "home the length of the island to her own garden, on the cottage's sunny
       south side, in the last of the light"
-  - StartHour: 20
+  - StartHour: 19.75
     StationId: station.st_peters.cottage_step
     Activity: 0
     Why: in off the garden onto her own step, on her own ground, for the evening
