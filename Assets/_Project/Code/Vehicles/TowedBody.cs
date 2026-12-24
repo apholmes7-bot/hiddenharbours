@@ -35,6 +35,7 @@ namespace HiddenHarbours.Vehicles
         [SerializeField] private VehicleMeshDef _mesh;
 
         private VehicleDoors _doors;
+        private VehicleMeshDriver _driver;
 
         public VehicleMeshDef Mesh => _mesh;
 
@@ -215,6 +216,18 @@ namespace HiddenHarbours.Vehicles
             VehicleCouplingMath.FollowStep(HeadingDegrees, kingpinWorld, tractorHeadingDegrees,
                                            distanceMeters, capDegrees, pin,
                                            out float heading, out Vector2 origin);
+
+            // A live hitch supplies a signed step. Ignore the snap onto the plate at coupling.
+            if (distanceMeters != 0f)
+            {
+                if (_driver == null) TryGetComponent(out _driver);
+                if (_driver != null)
+                {
+                    float mid = Mathf.LerpAngle(HeadingDegrees, heading, 0.5f);
+                    _driver.TrailerTravelMeters += Vector2.Dot(kingpinWorld - KingpinWorld,
+                                                               NavMath.DirectionFromBearing(mid));
+                }
+            }
 
             HeadingDegrees = heading;   // the setter mirrors into the transform's rotation
             transform.position = new Vector3(origin.x, origin.y, transform.position.z);

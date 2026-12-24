@@ -116,6 +116,10 @@ namespace HiddenHarbours.App.Editor
                 if (!text.ContainsKey(r.Id)) order.Add(r.Id);
                 text[r.Id] = StationEntry(r.Id, r.Position, r.Heading, 0, r.Lane, r.Why);
             }
+            // Once the square is present its shared stops own the outdoor garden and porch
+            // positions, and the freshly measured indoor stops keep the square's descriptions.
+            if (scene.Docs.Any(d => !d.Stripped && d.ClassId == GameObjectClass && d.Field("m_Name") == SquareRoot))
+                SquareStops(scene, StPetersRoutines.BuildLaneTable(), text, order);
             patch.Edit(stations, WithWallFieldBlock(stations.Text, "_stations", "  _stations:\n" + string.Join("\n", order.Select(id => text[id]))),
                        $"RoutineStations: the households' {StPetersFamilies.AllStationIds.Length} places");
 

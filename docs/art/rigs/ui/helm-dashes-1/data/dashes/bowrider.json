@@ -1,0 +1,471 @@
+{
+ "schema": "hh.helm-dash/1",
+ "id": "helm_dash.bowrider",
+ "no": 23,
+ "name": "Bowrider",
+ "kind": "band",
+ "hulls": [
+  "boat.bowrider"
+ ],
+ "places": null,
+ "open": true,
+ "facts": {
+  "panes": 1,
+  "spokes": 3,
+  "lever": "right"
+ },
+ "tells": "a black pod hard over to starboard under a visor, its gauges behind one long lens; to port the way through to the bow and the other seat's locker",
+ "trim": {
+  "default": "summer-navy",
+  "note": "the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step",
+  "paints": {
+   "summer-navy": {
+    "day": [
+     "#817417",
+     "#a68c3b",
+     "#c9a45a",
+     "#e5c586"
+    ],
+    "night": [
+     "#272811",
+     "#312f1e",
+     "#3a3629",
+     "#424039"
+    ],
+    "lamp1": [
+     "#7d520b",
+     "#9b6118",
+     "#b77024",
+     "#cd8435"
+    ],
+    "lamp2": [
+     "#533d0d",
+     "#67481a",
+     "#7b5326",
+     "#8a6337"
+    ]
+   },
+   "harbour-white": {
+    "day": [
+     "#817417",
+     "#a68c3b",
+     "#c9a45a",
+     "#e5c586"
+    ],
+    "night": [
+     "#272811",
+     "#312f1e",
+     "#3a3629",
+     "#424039"
+    ],
+    "lamp1": [
+     "#7d520b",
+     "#9b6118",
+     "#b77024",
+     "#cd8435"
+    ],
+    "lamp2": [
+     "#533d0d",
+     "#67481a",
+     "#7b5326",
+     "#8a6337"
+    ]
+   },
+   "cranberry": {
+    "day": [
+     "#817417",
+     "#a68c3b",
+     "#c9a45a",
+     "#e5c586"
+    ],
+    "night": [
+     "#272811",
+     "#312f1e",
+     "#3a3629",
+     "#424039"
+    ],
+    "lamp1": [
+     "#7d520b",
+     "#9b6118",
+     "#b77024",
+     "#cd8435"
+    ],
+    "lamp2": [
+     "#533d0d",
+     "#67481a",
+     "#7b5326",
+     "#8a6337"
+    ]
+   },
+   "tar-black": {
+    "day": [
+     "#817417",
+     "#a68c3b",
+     "#c9a45a",
+     "#e5c586"
+    ],
+    "night": [
+     "#272811",
+     "#312f1e",
+     "#3a3629",
+     "#424039"
+    ],
+    "lamp1": [
+     "#7d520b",
+     "#9b6118",
+     "#b77024",
+     "#cd8435"
+    ],
+    "lamp2": [
+     "#533d0d",
+     "#67481a",
+     "#7b5326",
+     "#8a6337"
+    ]
+   },
+   "champagne": {
+    "day": [
+     "#817417",
+     "#a68c3b",
+     "#c9a45a",
+     "#e5c586"
+    ],
+    "night": [
+     "#272811",
+     "#312f1e",
+     "#3a3629",
+     "#424039"
+    ],
+    "lamp1": [
+     "#7d520b",
+     "#9b6118",
+     "#b77024",
+     "#cd8435"
+    ],
+    "lamp2": [
+     "#533d0d",
+     "#67481a",
+     "#7b5326",
+     "#8a6337"
+    ]
+   },
+   "seafoam": {
+    "day": [
+     "#817417",
+     "#a68c3b",
+     "#c9a45a",
+     "#e5c586"
+    ],
+    "night": [
+     "#272811",
+     "#312f1e",
+     "#3a3629",
+     "#424039"
+    ],
+    "lamp1": [
+     "#7d520b",
+     "#9b6118",
+     "#b77024",
+     "#cd8435"
+    ],
+    "lamp2": [
+     "#533d0d",
+     "#67481a",
+     "#7b5326",
+     "#8a6337"
+    ]
+   },
+   "bottle-green": {
+    "day": [
+     "#817417",
+     "#a68c3b",
+     "#c9a45a",
+     "#e5c586"
+    ],
+    "night": [
+     "#272811",
+     "#312f1e",
+     "#3a3629",
+     "#424039"
+    ],
+    "lamp1": [
+     "#7d520b",
+     "#9b6118",
+     "#b77024",
+     "#cd8435"
+    ],
+    "lamp2": [
+     "#533d0d",
+     "#67481a",
+     "#7b5326",
+     "#8a6337"
+    ]
+   },
+   "squall-grey": {
+    "day": [
+     "#817417",
+     "#a68c3b",
+     "#c9a45a",
+     "#e5c586"
+    ],
+    "night": [
+     "#272811",
+     "#312f1e",
+     "#3a3629",
+     "#424039"
+    ],
+    "lamp1": [
+     "#7d520b",
+     "#9b6118",
+     "#b77024",
+     "#cd8435"
+    ],
+    "lamp2": [
+     "#533d0d",
+     "#67481a",
+     "#7b5326",
+     "#8a6337"
+    ]
+   }
+  }
+ },
+ "panel": {
+  "sheet": "sheets/dashes/23_bowrider_panel.png",
+  "cell": [1280, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "trim": {
+   "sheet": "sheets/dashes/23_bowrider_trim.png",
+   "cell": [1276, 18],
+   "at": [4, 116],
+   "states": [
+    "day",
+    "night"
+   ]
+  }
+ },
+ "tile": {
+  "sheet": "sheets/dashes/23_bowrider_tile.png",
+  "cell": [64, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ],
+  "note": "left cell repeats to port of the panel, right cell to starboard"
+ },
+ "caps": {
+  "sheet": "sheets/dashes/23_bowrider_caps.png",
+  "cell": [16, 144],
+  "states": [
+   "day",
+   "night",
+   "off",
+   "broken",
+   "wet",
+   "wet_night"
+  ]
+ },
+ "plates": {
+  "sheet": "sheets/dashes/23_bowrider_plates.png",
+  "cells": {
+   "blank_64": [0, 0],
+   "blank_88": [64, 0],
+   "blank_112": [152, 0],
+   "blank_120": [264, 0],
+   "seat_64": [384, 0],
+   "seat_88": [448, 0],
+   "seat_112": [536, 0],
+   "seat_120": [648, 0]
+  },
+  "height": 144,
+  "states": [
+   "day",
+   "night",
+   "broken"
+  ],
+  "note": "off shows the day cell. blank_<w>: nothing fitted there. seat_<w>: drawn under a fitted instrument whose slot says seat"
+ },
+ "wheel": "wheel_sport3",
+ "lists": {
+  "now": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 120,
+     "plate": 112,
+     "touch": false
+    }
+   ],
+   "right": [
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true,
+     "gear": "gear_bare"
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "full": {
+   "left": [
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    },
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 120,
+     "plate": 112,
+     "touch": false
+    }
+   ],
+   "right": [
+    {
+     "kind": "Switches",
+     "piece": "switches_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true,
+     "gear": "gear_bare"
+    },
+    {
+     "kind": "Cap",
+     "piece": null,
+     "w": 16
+    }
+   ]
+  },
+  "phone": {
+   "left": [
+    {
+     "kind": "Fuel",
+     "piece": "fuel_bare",
+     "w": 88,
+     "plate": 88,
+     "touch": false
+    },
+    {
+     "kind": "Tach",
+     "piece": "tach_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": false
+    }
+   ],
+   "right": [
+    {
+     "kind": "Switches",
+     "piece": "switches_phone",
+     "w": 144,
+     "plate": 0,
+     "touch": true,
+     "switches": [
+      "anchor",
+      "nav",
+      "bilge",
+      "horn"
+     ]
+    },
+    {
+     "kind": "Compass",
+     "piece": "compass_white_bare",
+     "w": 112,
+     "plate": 112,
+     "touch": true
+    },
+    {
+     "kind": "Drive",
+     "piece": "lever_bare",
+     "w": 120,
+     "plate": 120,
+     "touch": true,
+     "gear": "gear_bare"
+    }
+   ]
+  }
+ },
+ "phone_drops": [
+  "fuel_bare",
+  "speed_bare"
+ ],
+ "damage": "the lens starred",
+ "memory_mb": 11.2
+}

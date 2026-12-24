@@ -1,0 +1,23 @@
+'use strict';
+/* snow.cjs: light snow on what stands outdoors, in the houses' own mask format (tools/rig-recipes/house-snow.cjs and
+   cmb-finish/snow.cjs): one grey byte a pixel, the low six bits how much snow it takes to cover the pixel first (0 never), the top two its
+   tone.  Same size and file name as the picture it lies on, in sheets/snow/.  On rim, handle, lid, slat and rail; never on the catch. */
+const zlib = require('zlib'), path = require('path'), I = require('./img.cjs'), { load } = require('./load.cjs'), dried = require('./dried.cjs'), ROOT = path.resolve(__dirname, '../../../../..');
+const crc = (b) => { let c = ~0; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1; } return ~c >>> 0; };
+const chunk = (t, d) => { const b = Buffer.concat([Buffer.from(t, 'latin1'), d]), o = Buffer.alloc(8 + b.length); o.writeUInt32BE(d.length); b.copy(o, 4); o.writeUInt32BE(crc(b), 4 + b.length); return o; };
+function grey(w, h, v) { const q = Buffer.alloc(13); q.writeUInt32BE(w); q.writeUInt32BE(h, 4); q[8] = 8; const rows = Buffer.alloc((w + 1) * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) rows[y * (w + 1) + 1 + x] = v[y * w + x]; return Buffer.concat([Buffer.from('89504e470d0a1a0a', 'hex'), chunk('IHDR', q), chunk('IDAT', zlib.deflateSync(rows, { level: 9 })), chunk('IEND', Buffer.alloc(0))]); }
+const scatter = (x, y) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+// the colours each thing shows where it faces up; the catch and the water have none of them
+const UP = { pail: () => { const M = load().g.StoragePail.MATS; return M.LIP.concat(M.WOOD, M.WIRE.slice(2)); }, hod: () => ['#c3ced2', '#8f9ca3', '#8a6a48'], crate: () => load().g.DeckCrate.RAMPS.LID.concat(load().g.DeckCrate.RAMPS.SEAM), carry: () => ['#9a8e76'], dried: () => ['#c8a978', '#c8a97a'] };
+function mask(im, kind) { const c = new Set(kind === 'dried' ? driedUp() : UP[kind]()), v = new Uint8Array(im.w * im.h), hit = (i) => i >= 0 && i < im.w * im.h && im.rgba[i * 4 + 3] && c.has('#' + [0, 1, 2].map((q) => im.rgba[i * 4 + q].toString(16).padStart(2, '0')).join(''));
+  for (let y = 0; y < im.h; y++) for (let x = 0; x < im.w; x++) { const i = y * im.w + x; if (!hit(i)) continue; const edge = !hit(i + im.w), t = 6 + 22 * scatter(x >> 2, y >> 1) + (edge ? 12 : 0) + 8 * scatter(x >> 3, y >> 3); v[i] = (edge ? 2 : 0) * 64 + Math.min(63, Math.round(t)); }
+  // a crumb of snow under four pixels goes
+  const seen = new Uint8Array(v.length); for (let s = 0; s < v.length; s++) { if (!v[s] || seen[s]) continue; const q = [s]; seen[s] = 1; for (let a = 0; a < q.length; a++) { const X = q[a] % im.w; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const j = q[a] + dy * im.w + dx; if (X + dx < 0 || X + dx >= im.w || j < 0 || j >= v.length || !v[j] || seen[j]) continue; seen[j] = 1; q.push(j); } } if (q.length < 4) for (const i of q) v[i] = 0; }
+  return v; }
+let DU = null; function driedUp() { if (DU) return DU; const c = new Map(); for (const n of ['codFlake', 'herringSticks']) for (let k = 0; k < 8; k++) { const f = dried.frame(n, k, true); for (let i = 0; i < f.w * f.h; i++) if (f.rgba[i * 4 + 3]) { const h = '#' + [0, 1, 2].map((q) => f.rgba[i * 4 + q].toString(16).padStart(2, '0')).join(''); c.set(h, (c.get(h) || 0) + 1); } } return (DU = [...c].filter(([h]) => { const [r, g, b] = I.hex(h); return 0.3 * r + 0.59 * g + 0.11 * b > 150; }).map(([h]) => h)); }
+const kindOf = (o) => (o.group === 'pail' ? 'pail' : o.group === 'hod' && /_(back|front)\.png$/.test(o.file) ? 'hod' : o.group === 'crate' ? 'crate' : /^CarryLobsterCrate/.test(o.file) ? 'carry' : o.group === 'dried' ? 'dried' : null);
+function plan(all) { const out = [], add = (file, kind, get, o) => out.push({ group: 'snow', folder: 'snow', file, replaces: false, cell: o && o.cell, layout: 'grey mask over the picture of the same name', look: o && o.look, step: o && o.step, kind: undefined, make: () => { const im = get(); return grey(im.w, im.h, mask(im, kind)); } });
+  for (const o of all) { const k = kindOf(o); if (k) add(o.file, k, () => o.make(), { get cell() { return o.cell; }, look: o.look, step: o.step }); }
+  const game = (f) => () => I.read(path.join(ROOT, 'Assets/_Project/Art', f)); add('DeckCrate.png', 'crate', game('Fishing/DeckCrate.png'), { cell: [36, 36], step: 'shut' }); for (const f of ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']) add(`CarryLobsterCrate_Empty_${f}.png`, 'carry', game(`Sprites/DeckGear/Carry/CarryLobsterCrate_Empty_${f}.png`), { step: 'empty' });
+  return out; }
+module.exports = { plan, mask, kindOf };

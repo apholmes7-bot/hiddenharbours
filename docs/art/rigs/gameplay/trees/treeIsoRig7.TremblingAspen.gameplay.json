@@ -7,11 +7,12 @@
     "LEAF_STEPS",
     "FOOTPRINT on dead wood",
     "LITTER on a leaf-dropping tree",
+    "SOUTH_OF_PATH_m on every standing drawing, SOUTH_OF_PATH says how to read it",
     "SHAPES lists what is baked; SHAPES_ON_REQUEST the rest"
   ],
   "rig": "Art/treeIsoRig7.js",
   "exportSymbol": "TreeRig7",
-  "derivedFromRigSha256": "0ae7c897670733ccec0983609ad700492de4990f693c49f6588e15ac955ea945",
+  "derivedFromRigSha256": "57a604e728998f92a34a68552a71e6c82b24cdf78196c1ca39fbee508d768905",
   "species": "TremblingAspen",
   "frame": {
     "units": "metres (scene)",
@@ -34,7 +35,8 @@
     "true_dbh_m": 0.35,
     "fruit": false,
     "habits": [
-      "mature"
+      "mature",
+      "yard"
     ]
   },
   "SHAPES": [
@@ -493,6 +495,12 @@
         "wind_pad_px": 6,
         "trunk_anchor": 0.0194
       },
+      "SOUTH_OF_PATH_m": [
+        6,
+        6,
+        6,
+        5.75
+      ],
       "TRUNK": [
         {
           "shape": "circle",
@@ -639,6 +647,114 @@
         "form_height_step_scene_m": 0.075,
         "form_east_step_scene_m": 0.075
       }
+    },
+    "yard": {
+      "drawings": 2,
+      "scene_height_m": 9.07,
+      "true_height_m": 15.12,
+      "may_mirror": true,
+      "SPRITE": {
+        "cell_px": [
+          185,
+          248
+        ],
+        "pivot_px": [
+          101,
+          241
+        ],
+        "pad_below_px": 6,
+        "sheet_px": [
+          370,
+          248
+        ],
+        "fits_2048": true,
+        "wind_pad_px": 6,
+        "trunk_anchor": 0.0282
+      },
+      "SOUTH_OF_PATH_m": [
+        1.25,
+        0.75
+      ],
+      "TRUNK": [
+        {
+          "shape": "circle",
+          "centre_m": [
+            0,
+            0
+          ],
+          "r_m": 0.152,
+          "foot_r_m": 0.206,
+          "treatment": "solid"
+        },
+        {
+          "shape": "circle",
+          "centre_m": [
+            0,
+            0
+          ],
+          "r_m": 0.152,
+          "foot_r_m": 0.14,
+          "treatment": "solid"
+        }
+      ],
+      "CANOPY": {
+        "full": [
+          {
+            "plan_rect_m": [
+              -2.205,
+              2.099,
+              -1.874,
+              1.834
+            ],
+            "base_m": 3.014,
+            "top_m": 8.972,
+            "parts": 14
+          },
+          {
+            "plan_rect_m": [
+              -2.37,
+              1.91,
+              -1.615,
+              1.648
+            ],
+            "base_m": 1.956,
+            "top_m": 8.065,
+            "parts": 14
+          }
+        ],
+        "bare": [
+          {
+            "plan_rect_m": [
+              -2.142,
+              2.114,
+              -1.856,
+              1.828
+            ],
+            "base_m": 2.684,
+            "top_m": 9.24,
+            "parts": 1289
+          },
+          {
+            "plan_rect_m": [
+              -2.463,
+              1.942,
+              -1.543,
+              1.601
+            ],
+            "base_m": 1.922,
+            "top_m": 8.383,
+            "parts": 1413
+          }
+        ]
+      },
+      "LIGHT": {
+        "height_m": [
+          9.072,
+          8.165
+        ],
+        "form_height_step_scene_m": 0.075,
+        "form_east_step_scene_m": 0.075
+      }
     }
   },
   "WIND": {
@@ -650,6 +766,15 @@
     "state_share": "STATES.*.wind_share",
     "snow_share": 0.5,
     "law": "as pass 6: trunk ∝ (height / H)^1.8, zero at the ground; masses move whole."
+  },
+  "SOUTH_OF_PATH": {
+    "where": "HABITS.*.SOUTH_OF_PATH_m, one number a drawing",
+    "law": "the tree may stand south of a path whose middle runs this many metres north of its trunk foot, or nearer: nobody on it is then half hidden for longer than 0.75 m. 0: keep it off the south side. Beyond that a high crown hides people again, until the path is 1.19 x the tree's height away (cos40/sin40), where every tree is clear.",
+    "person_px": [
+      16,
+      46
+    ],
+    "measured_to_m": 6
   },
   "SHADOW": {
     "method": "the game's SpriteShadow: the sprite alpha sheared from the pivot. No shadow sheet is baked. The caster at each leaf step is LEAF_STEPS.steps[].shadow; an evergreen casts its one shape.",

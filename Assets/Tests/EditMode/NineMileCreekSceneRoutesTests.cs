@@ -146,6 +146,15 @@ namespace HiddenHarbours.Tests.EditMode
                 Manifest = RoadFloorManifest.Parse(File.ReadAllText(Path.Combine(root, RoadFloorStreamer.ManifestFile))),
             };
             Assert.That(floor.Manifest.Problems(), Is.Empty, "the streamer refuses the scene's road floor");
+            // Allow the same local, untracked road bake used by the camera survey.
+            string maps = System.Environment.GetEnvironmentVariable("HH_NMC_ROADS");
+            if (!string.IsNullOrEmpty(maps) && File.Exists(Path.Combine(maps, RoadFloorStreamer.ManifestFile)))
+            {
+                var external = RoadFloorManifest.Parse(File.ReadAllText(Path.Combine(maps, RoadFloorStreamer.ManifestFile)));
+                CollectionAssert.AreEqual(floor.Manifest.chunks.Select(c => c.sha256.light),
+                    external.chunks.Select(c => c.sha256.light), "The external road light maps must match the shipped manifest");
+                root = maps;
+            }
             const int LightMap = 1;   // RoadFloorMaps.MapSuffixes: "_light", the role in G
             byte[] rgba = new byte[RoadFloorMaps.MapBytes], scratch = new byte[RoadFloorPng.ScratchBytes];
             // Ruled 10-29: the baked PNGs stay out of the repo, so a checkout without them ignores, as

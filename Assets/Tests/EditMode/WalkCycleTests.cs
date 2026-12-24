@@ -13,6 +13,19 @@ namespace HiddenHarbours.Tests.EditMode
         static CharacterSkinDef Load(string id) =>
             AssetDatabase.LoadAssetAtPath<CharacterVisualDef>($"Assets/_Project/Data/Characters/{id}Iso.asset").Skin;
 
+        // Compare a fixed point on the unrolled print. A point on a boot
+        // above the sole travels when the heel comes up, even with zero slip.
+        static Vector3 Print(Matrix4x4 boot, float restHeight)
+        {
+            Vector3 forward = boot.GetColumn(1);
+            float pitch = Mathf.Asin(forward.z);
+            forward.z = 0f;
+            Vector3 p = boot.GetColumn(3);
+            p += forward.normalized * ((restHeight + p.z) * Mathf.Tan(pitch / 2f));
+            p.z = restHeight;
+            return p;
+        }
+
         [TestCase("Fisher", 3f)]
         [TestCase("AuntGinny", 1f)]
         [TestCase("Basil", 0.95f)]
@@ -24,6 +37,9 @@ namespace HiddenHarbours.Tests.EditMode
             var world = new Matrix4x4[skin.BoneCount];
             var cycle = new WalkCycle(skin, solver, world);
             Assert.Positive(cycle.StepMetres);
+            Assert.IsTrue(skin.TryGetClip("idle", out var idle));
+            CharacterSkinPose.ComposeWorld(idle, 0, skin.Bones, world);
+            float rest = world[solver.FootLeft].m23;
             foreach (string mode in new[] { "walk", "slow", "walk_buckets", "twoHandWalk" })
             for (int degrees = 0; degrees < 360; degrees += 45)
             {
@@ -46,8 +62,9 @@ namespace HiddenHarbours.Tests.EditMode
                     CharacterSkinPose.ComposeWorld(clip, frame, skin.Bones, world);
                     cycle.Solve(solver, world, drawn);
                     // A point forward of the ankle catches a boot pivoting on the spot.
-                    Vector3 point = (Vector3)drawn + yaw * world[left ? solver.FootLeft : solver.FootRight]
-                        .MultiplyPoint3x4(Vector3.up * 0.1f);
+                    var boot = world[left ? solver.FootLeft : solver.FootRight];
+                    Vector3 point = (Vector3)drawn + yaw * (skin.SourceRigRevision == "13.0"
+                        ? Print(boot, rest) : boot.MultiplyPoint3x4(Vector3.up * 0.1f));
                     if (last >= 0 && left != (last < clip.FrameCount / 2))
                     {
                         if (++supports == 3) break;
@@ -59,6 +76,63 @@ namespace HiddenHarbours.Tests.EditMode
                 }
                 Assert.AreEqual(3, supports, $"{mode} {degrees} never completed a stride");
                 Assert.Less(worst, LimitPx, $"{id} {mode} {degrees} degrees, art px");
+            }
+        }
+
+        [TestCase("fisher")]
+        [TestCase("nan")]
+        [TestCase("boy")]
+        public void ClipFeetRetainPitchAndHeightWithFixedPrints(string preset)
+        {
+            var skin = AssetDatabase.LoadAssetAtPath<CharacterSkinDef>(
+                $"Assets/_Project/Data/Characters/SkinNext/{preset}_rig13.asset");
+            var solver = new RowingPoseSolver(skin.Bones);
+            var world = new Matrix4x4[skin.BoneCount];
+            var cycle = new WalkCycle(skin, solver, world);
+            Assert.IsTrue(skin.TryGetClip("idle", out var idle));
+            CharacterSkinPose.ComposeWorld(idle, 0, skin.Bones, world);
+            float height = world[solver.FootLeft].m23;
+            Assert.IsTrue(skin.TryGetClip("walk", out var clip));
+            foreach (string state in new[] { "walk", "walkSlow", "walkNod", "hungryWalk", "wornWalk",
+                "schoolWalk", "displayCarryWalk", "crewCarryWalk", "crewCarryBack", "skip", "chaseRun",
+                "chaseFlee", "carryBucketWalk", "carryParcelWalk" })
+            for (int angle = 0; angle < 360; angle += 45)
+            {
+                cycle.Reset();
+                var yaw = Quaternion.AngleAxis(angle, Vector3.forward);
+                Vector2 direction = yaw * (state == "crewCarryBack" ? Vector3.down : Vector3.up);
+                Vector2 print = default;
+                int last = -1;
+                for (int tick = 0; tick < 80; tick++)
+                {
+                    Vector2 root = direction * (tick * cycle.StepMetres / 20f);
+                    Vector2 drawn = IsoGround.ToGround(FigurePixelGrid.SnapDrawnRoot(
+                        new Vector2(root.x, root.y * IsoGround.GroundDepthScale), true, 1f / 128));
+                    // Unshipped names reuse the walk fixture to exercise the distance clock.
+                    int f = 0;
+                    Assert.IsTrue(cycle.Advance(state, clip.FrameCount, root, yaw, tick / 60d, ref f), state);
+                    CharacterSkinPose.ComposeWorld(clip, f, skin.Bones, world);
+                    Matrix4x4 l = world[solver.FootLeft], r = world[solver.FootRight];
+                    cycle.Solve(solver, world, drawn);
+                    void Check(Matrix4x4 before, Matrix4x4 after)
+                    {
+                        Assert.AreEqual(before.m23, after.m23, .0001f);
+                        Assert.AreEqual(before.m21, after.m21, .0001f);
+                    }
+                    Check(l, world[solver.FootLeft]);
+                    Check(r, world[solver.FootRight]);
+                    int index = f < clip.FrameCount / 2 ? solver.FootLeft : solver.FootRight;
+                    Matrix4x4 boot = world[index];
+                    Vector3 forward = boot.GetColumn(1);
+                    float pitch = Mathf.Asin(forward.z);
+                    forward.z = 0f;
+                    Vector3 flat = (Vector3)boot.GetColumn(3) +
+                        forward.normalized * ((height + boot.m23) * Mathf.Tan(pitch / 2f));
+                    Vector2 point = drawn + (Vector2)(yaw * flat);
+                    if (index != last) print = point;
+                    Assert.Less(Vector2.Distance(print, point) * FigurePixelGrid.ArtPixelsPerMetre, LimitPx, state);
+                    last = index;
+                }
             }
         }
 
@@ -96,6 +170,9 @@ namespace HiddenHarbours.Tests.EditMode
             var solver = new RowingPoseSolver(skin.Bones);
             var world = new Matrix4x4[skin.BoneCount];
             var cycle = new WalkCycle(skin, solver, world);
+            skin.TryGetClip("idle", out var idle);
+            CharacterSkinPose.ComposeWorld(idle, 0, skin.Bones, world);
+            float rest = world[solver.FootLeft].m23;
             Vector3 Foot(int index) => world[index].GetColumn(3);
             Vector3 Sample(string state, Vector2 root, Quaternion yaw, double now)
             {
@@ -104,7 +181,8 @@ namespace HiddenHarbours.Tests.EditMode
                 bool active = cycle.Advance(state, clip.FrameCount, root, yaw, now, ref frame);
                 CharacterSkinPose.ComposeWorld(clip, frame, skin.Bones, world);
                 if (active) cycle.Solve(solver, world, root);
-                return (Vector3)root + yaw * Foot(solver.FootLeft);
+                return (Vector3)root + yaw * (state != "idle" && skin.SourceRigRevision == "13.0"
+                    ? Print(world[solver.FootLeft], rest) : Foot(solver.FootLeft));
             }
             var up = Quaternion.identity;
             var east = Quaternion.AngleAxis(-90, Vector3.forward);

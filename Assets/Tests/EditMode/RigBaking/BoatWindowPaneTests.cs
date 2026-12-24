@@ -220,9 +220,9 @@ namespace HiddenHarbours.Tests.RigBaking
                 if (w.Panes.Count > 0) hulls++;
             }
 
-            Assert.AreEqual(30, hulls,
+            Assert.AreEqual(31, hulls,
                 "lit hulls measured from the delivered rigs; the sport fishers' records now place their glass");
-            Assert.AreEqual(260, panes,
+            Assert.AreEqual(268, panes,
                 "lit panes across the fleet. If an art drop legitimately moved some glazing, re-run " +
                 "the probe's writer and update this number in the same commit.");
             Assert.AreEqual(124, bridge,

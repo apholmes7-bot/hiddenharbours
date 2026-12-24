@@ -6,13 +6,26 @@ how it was checked, is in its `README.md`.
 
 ## In one minute
 - The 14 shore plants of rig 5.1, redrawn. Same keys, codes, stages, seasons, variants and five depths. Swappable one at a time.
-- Three new plants. Codes to give: see below.
+- Three new plants, with codes 54 to 56 set aside for them.
 - 55 pieces the game cannot place yet: beds, drapes, stands, a marram line, raked beds.
 - New floating sheets with a new `DriftWeed.json`; washed-up clumps and a wrack line, which the game cannot place yet.
 - 75.7 MB of texture for all of it at 11 bytes a pixel. Today's 14 plants alone take 88.2 MB. **The plants without any piece take 15.3 MB.**
 
-The order that gives the most for the least: **A** the 14 plants, **B** the kelp setting, **C** the floating weed, **D** the beds,
-**E** the wrack line. A, B and C need no new system.
+## Decided
+By the owner, 23 December 2026:
+
+1. **First into the game:** the 14 redrawn plants and the kelp's colour setting (A), and the floating weed (C). They need no new system.
+2. **Then the beds and stands** (D), and **the three new plants** (B). They get codes, after the land plants: 54, 55 and 56.
+3. **St Peters and Nine Mile Creek are planted again** with these plants, as a job of its own, **after the owner has seen the new weed in
+   the game**. Until then both keep the fifth, older look in some places (see "Which old sets this replaces").
+4. **Bayberry and sweet fern** belong to the land plants, which have drawn them.
+
+The wrack line (E) has no date yet.
+
+**Start after the land plants are in** (pull request 1932, "meadows, ferns and flower drifts on St Peters"). It changes the importer and the
+plants' assets, and takes codes 51 to 53. What is said about the importer below was read there on 23 December, before it was merged,
+so look again. Its rules were repeated in Node on this kit's catalog: all 4,080 cells of the 17 plants pass, and the 14 have exactly
+the cells of rig 5.1. That is not a run in Unity.
 
 ## Plant by plant
 **Ground** is where the planting recipes (`Data/Plants5/Recipes`) set the plant today, by the terrain's own names. It does not change; for the
@@ -50,14 +63,15 @@ The catalog has the form of `docs/art/rigs/plants/catalog.json`. What differs fo
    to 0.25 m, to 0.75, to 1.5, over). A picture with its wet part painted is told a height just above its span, a whole one a
    height just below it. So no painted wet part is drawn under the sea, and no covered plant stands dry on top of it. Two states can
    share a picture and still have different heights, so **read `heightM` per cell**, as the baker does now.
-3. **`Import` and the tests count.** `PlantRig5Baker.Import` refuses a catalog that has not 50 species from one folder, and
-   `PlantRig5CatalogTests` pins the rig's sha256, 50 keys, 5472 stage entries and 24 dormant states. The merged catalog keeps 50
-   keys, and the cell counts are the same (240 a plant). The bake must take the 14 pages from this kit's `bake.cjs` and the rest
-   from `../plants/bake.cjs`. The file names match: `<key>_0_<channel>.png`. No shore plant is dormant.
+3. **One line brings them in.** `docs/art/plant-catalogs.json` says which kit draws which plant. The 14 keys left in the row of
+   `docs/art/rigs/plants` are exactly these 14: change that row's `source` to `docs/art/rigs/plants-shore-6` and run *Bake Plant Catalogs*. The
+   page names match (`<key>_0_<channel>.png`). To try one plant first, give it a row of its own.
+   **A test to extend:** `PlantRig5CatalogTests.CatalogDimensionsAndStates` wants a line for this kit: 17 single plants, no pieces in
+   `species`, 4,080 cells. It also expects 24 dormant states of every kit, and this one has none, so that number has to become part of the line.
 4. Pages are single, at most 2048 px, one plant a page.
 
-Two shore keys of rig 5.1 are **not** here because the brief does not name them: `Bayberry` and `SweetFern`. They are dry-ground
-shrubs, but they carry `shoreplant.*` ids and five depths each. The land session should have them, or they stay on 5.1.
+Two shore keys of rig 5.1 are **not** here: `Bayberry` and `SweetFern`. They are dry-ground shrubs, though they carry `shoreplant.*` ids and
+five depths each. `docs/art/rigs/plants-land-6/` draws them.
 
 ### What will look different, and the settings to turn
 | Setting | Now | Set to | Why |
@@ -65,6 +79,10 @@ shrubs, but they carry `shoreplant.*` ids and five depths each. The land session
 | `Plant_SugarKelp.asset` `UnderWaterTintAmount` | 1 | 0 | it paints blue kelp back to brown. The new kelp is never blue |
 | the same, `UnderWaterShade` | 0.8 | 1 | the darkening made up for the old bright blue. Lower it again only if the kelp looks too light |
 | `UnderWaterTint` on the others | off | off | nothing to do |
+
+**A test holds the old kelp setting.** `PlantFieldUnderWaterTests` wants the kelp's `UnderWaterTintAmount` above 0 and its `UnderWaterShade` below 1.
+Both were right for the blue kelp. Change the two lines together with the setting, and say why in the pull request. If the kelp
+then looks too light over the bottom, a shade of 0.9 keeps the second line as it is.
 
 - **Deep weed may show where it was hidden before.** Rig 5.1 cut away the lower part at 2 m, and wrack and lettuce vanished. Rig 6
   is whole at every depth, and only the water hides it. If the deep bottom gets busy, turn that species' `UnderWaterShade` down,
@@ -75,13 +93,13 @@ shrubs, but they carry `shoreplant.*` ids and five depths each. The land session
   Use the same offset in `IsSubmerged`, or a plant can be on the wrong side of the water for a moment.
 
 ## B. The new plants
-Codes 51 to 63 are free and shared with the land session. **I have not taken any.** Proposed, in this order after whatever land takes:
+The land plants take 51 to 53. These three get the next ones. **No code is written anywhere yet.** 57 to 63 stay free.
 
-| Key | Id | Habitat | Height, m | Elevation band, as its neighbours in `species-ids.json` |
-|---|---|---|---|---|
-| `HorsetailKelp` | `shoreplant.horsetail_kelp` | fringe | 2.38 | -3.45 to -2.2, below the lowest tide, among the deepest sugar kelp |
-| `Dulse` | `shoreplant.dulse` | fringe | 0.38 | -3.45 to -1.07, as Irish moss, on rock only |
-| `SeaLavender` | `shoreplant.sea_lavender` | highmarsh | 0.44 | 0.85 to 2.4, as saltmeadow hay, thin |
+| Code | Key | Id | Habitat | Height, m | Elevation band, as its neighbours in `species-ids.json` |
+|---|---|---|---|---|---|
+| 54 | `HorsetailKelp` | `shoreplant.horsetail_kelp` | fringe | 2.38 | -3.45 to -2.2, below the lowest tide, among the deepest sugar kelp |
+| 55 | `Dulse` | `shoreplant.dulse` | fringe | 0.38 | -3.45 to -1.07, as Irish moss, on rock only |
+| 56 | `SeaLavender` | `shoreplant.sea_lavender` | highmarsh | 0.44 | 0.85 to 2.4, as saltmeadow hay, thin |
 
 ## C. The floating weed
 Copy `loose/DriftWeed.json` and its four sheets over `Assets/_Project/Art/Sprites/Shore/Drift/`, then run *Slice Drift Weed Sheets* and
@@ -91,8 +109,33 @@ Copy `loose/DriftWeed.json` and its four sheets over `Assets/_Project/Art/Sprite
 - `sizeM` keeps the old kit's 14 numbers, because `DriftWeedKitContentTests` pins them and the merging reads them. The drawings are
   within about 12 % of that size, except the largest torn mat: it is drawn 1.6 m and told 2.0, to leave a clear edge in its cell.
 - `ramps` holds six tones a row, not named steps. The builder does not read them.
+- The owner's four rulings of 23 July 2026 stand in the new file word for word (`_ruled`). A test looks for them.
+- **Tests that pin the old drawing**, all in `DriftWeedSheetSliceTests`: the float points in `Sheets`, and `RigPath`, which has to be
+  `docs/art/rigs/plants-shore-6/shorePlantRig6.js`, the rig whose sha256 the file gives. The new float points, in cell order:
+
+| Kind | Float point of each drawing, px |
+|---|---|
+| `Bladderwrack` | (24, 17), (22, 17), (24, 17), (22, 18) |
+| `SugarKelp` | (30, 18), (28, 18), (32, 17) |
+| `Eelgrass` | (16, 10), (15, 12), (15, 11), (15, 12) |
+| `TornMat` | (32, 24), (32, 23), (32, 23) |
+
+  Sizes, points and metres meet the rules of `DriftWeedKitContentTests`; `checks/check.cjs kept` looks at the same things.
 
 ## D. Beds, drapes and stands
+**The land plants bring a way to place groups** (`PlantGroupDef`, `PlantField.Groups.cs`): one asset a piece, `Group_<key>.asset`, with the
+role `Patch`, set in the strong middle of a clump in place of the single plants there. It has the wind setting that pieces need
+(`WindScale`; 0 for a dry bed). Build on that. Three things it does not do yet, and the shore needs:
+
+- **It always draws depth 0.** `RefreshSite` looks a group up with tide 0, so a bed would lie dry on the bottom at high tide. It has to use the
+  depth, as single plants do. The pieces here have cells for all five.
+- **One `Patch` for each plant.** With `.bed5`, `.bed3` and `.bed2` in the list the last one wins. Beds of three sizes are what keeps
+  the flats from repeating. Until there is a choice by size, take `.bed3`.
+- **Pieces are read from `species`**, with `main`, four `widthM` and `depthM`. Here they stand in a list of their own, `pieces`, with `species` and `metres`.
+  It is a small change to this kit's `bakeShore.js`, best made when the beds are taken in.
+
+What follows was written before that and is the longer way: what a bed layer for the shore should do.
+
 The scatter gives each half-metre cell one plant, and a 63-code byte to say which. **A bed needs no code**: it is a second way to
 draw a plant that is already there. One way to do it, all derived at load, nothing saved:
 

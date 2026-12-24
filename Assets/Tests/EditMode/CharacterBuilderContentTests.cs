@@ -58,8 +58,8 @@ namespace HiddenHarbours.Tests.EditMode
             StringAssert.IsMatch("^[0-9a-f]{64}$", b.Contract.SourceRigSha256, "the contract names no rig source hash");
             Assert.AreEqual(b.Contract.SourceRigSha256, b.Fit.Spec.SourceRigSha256,
                 "the contract and the fit were lifted from different rigs");
-            StringAssert.Contains("characterIsoRig10.js", b.Contract.SourceRig);
-            StringAssert.Contains("characterIsoRig10.js", b.Ramps.SourceRig);
+            StringAssert.Contains("characterIsoRig13.js", b.Contract.SourceRig);
+            StringAssert.Contains("characterIsoRig13.js", b.Ramps.SourceRig);
 
             string[] paths = new Object[] { b, b.Contract, b.Ramps, b.Fit }.Select(o => AssetDatabase.GetAssetPath(o)).ToArray();
             CollectionAssert.AllItemsAreUnique(paths, "one entity per file (rule 2)");
@@ -83,7 +83,7 @@ namespace HiddenHarbours.Tests.EditMode
             }
             // Ruling 2 (2026-09-24): children are the cast's. Owner, 2026-12-05: Hector's olive drab oilskins
             // are a colour the creator does not offer (the cast ramp CharacterOutfits.CastRamps installs).
-            CollectionAssert.AreEqual(new[] { "age child", "outfit drab" },
+            CollectionAssert.AreEqual(new[] { "age child", "skin deep_light", "skin ebony_light", "skin deep10", "outfit drab" },
                 c.Fields.SelectMany(f => (f.CastOnly ?? Array.Empty<string>()).Select(v => $"{f.Name} {v}")).ToArray(),
                 "children and the drab cast ramp are the cast's, and nothing else is held back");
 
@@ -130,8 +130,8 @@ namespace HiddenHarbours.Tests.EditMode
 
             Assert.AreEqual(ColourFields.Length, b.Ramps.Axes.Length, "an axis that is no colour field");
             Assert.AreEqual(b.Ramps.RampCount, axisRamps);
-            Assert.AreEqual(70, axisRamps, "rig 10.3 offers 69 colour options, and the cast adds its drab outfit ramp");
-            Assert.AreEqual(6, b.Ramps.Fixed.Length, "rig 10.3 paints six fixed ramps (belt, boot, brass, ink, ink2, white)");
+            Assert.AreEqual(97, axisRamps);
+            Assert.AreEqual(7, b.Ramps.Fixed.Length);
             CollectionAssert.AllItemsAreUnique(ids, "ids are stable and unique (rule 2)");
         }
 
@@ -157,7 +157,7 @@ namespace HiddenHarbours.Tests.EditMode
                         int combos = 1;
                         foreach (string f in r.TableFields)
                         {
-                            Assert.AreEqual(CharacterFieldKind.Colour, c.Field(f)?.Kind, $"{r.Role} is tabled by '{f}'");
+                            Assert.AreEqual(r.Role is "boot" or "bootL" or "sole" ? CharacterFieldKind.Structure : CharacterFieldKind.Colour, c.Field(f)?.Kind, $"{r.Role} is tabled by '{f}'");
                             combos *= c.Field(f).Options.Length;
                         }
                         Assert.AreEqual(combos, r.Rows.Length, $"{r.Role}: one row per combination of {string.Join(" and ", r.TableFields)}");
@@ -342,7 +342,7 @@ namespace HiddenHarbours.Tests.EditMode
             // so the rig's own 24 stay pinned.
             CollectionAssert.Contains(added, "outfit.drab", "the cast's drab ramp is in the builder's ramps");
             added.Remove("outfit.drab");
-            Assert.AreEqual(24, added.Count, "the keys rig 10.3 adds: " + string.Join(" ", added));
+            Assert.AreEqual(51, added.Count, "the keys rig 13 adds: " + string.Join(" ", added));
             Debug.Log($"[CharacterBuilderContentTests] ramps: {b.Ramps.RampCount} axis ramps against the wardrobe's " +
                       $"{wardrobe.RampCount}; changed {string.Join("; ", detail)}; added {added.Count}: {string.Join(" ", added)}.");
         }

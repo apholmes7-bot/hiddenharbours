@@ -264,10 +264,78 @@ namespace HiddenHarbours.Tools.RigBaking
         };
 
         /// <summary>The outfit baked under <paramref name="key"/> from <paramref name="kit"/>, or null.</summary>
+        // Read identity and batch order from the kit. No new saved fields. The
+        // two proposed pupils have no NPC or build in the game yet.
+        [Serializable] sealed class CastTable { public Person[] people = null; }
+        [Serializable] sealed class Person
+        {
+            public string key = "", name = "", core = "", where = "";
+            public string[] fidgets = null;
+        }
+
+        // No row preference means the ordinary library. Look tracks stay available
+        // on every body. Clip fidgets are selected by the existing skin availability check.
+        public static string[] PersonalIdles(string key)
+        {
+            var rows = UnityEngine.JsonUtility.FromJson<CastTable>(PeopleJson).people;
+            return Array.Find(rows, p => p.key == key)?.fidgets ?? Array.Empty<string>();
+        }
+
+        static string PeopleJson => System.IO.File.ReadAllText(
+            System.IO.Path.Combine(CharacterRigKit.Rig13.KitRoot, "data/people.v13.json"));
+
+        static Outfit[] _rig13Villagers;
+        public static Outfit[] Rig13Villagers => _rig13Villagers ??= ReadCast();
+
+        static Outfit[] ReadCast()
+        {
+            var rows = UnityEngine.JsonUtility.FromJson<CastTable>(PeopleJson).people;
+            var result = new System.Collections.Generic.List<Outfit>();
+            foreach (var row in rows)
+            {
+                if (row.key is "danielle_poirier" or "marc_poirier") continue;
+                Outfit old = Find(CharacterRigKit.Rig10, row.key);
+                string stem = old?.Stem ?? row.name.Replace(" ", "");
+                string body = old?.BaseStem ?? char.ToUpperInvariant(row.core[0]) + row.core.Substring(1);
+                result.Add(new Outfit(CharacterRigKit.Rig13, row.key, stem, row.core, body, row.name));
+            }
+            return result.ToArray();
+        }
+
+        static void InstallPeople(IRigScriptHost host)
+        {
+            // Read build and person separately. Never apply the optional ask.clothes.
+            host.Execute("globalThis.__hhPeople=" + PeopleJson + ".people;");
+            // Use the existing garments and core body. Golfers currently wear
+            // their base preset with a build repaint. Keep that repaint in play.
+            foreach (Outfit old in All)
+            {
+                if (old.Kit != CharacterRigKit.Rig10) continue;
+                var changes = new StringBuilder("{}");
+                foreach (var change in old.Changes)
+                    changes.Append(",{").Append(change.field).Append(':').Append(Js(change.value)).Append('}');
+                host.Execute($"CharacterIso13.BUILDS['{old.Key}']=Object.assign({changes});");
+            }
+            host.Execute(@"(function(G,rows){
+                for (const r of rows) {
+                    const b=Object.assign({label:r.name},G.BUILDS[r.core],G.BUILDS[r.key],r.person);
+                    for(const k of ['head','hairStyle','beard','eyeShape']) b[k]=r.build[k];
+                    const normal=G.normBuild(b,r.person);
+                    for(const f of G.FIELDS.concat(G.PERSON_FIELDS))
+                        if(normal[f]!==b[f]) throw Error(r.key+'.'+f+' rejected '+b[f]);
+                    G.BUILDS[r.key]=b;
+                }
+                G.clearCache();
+            })(CharacterIso13,__hhPeople);");
+        }
+
         public static Outfit Find(CharacterRigKit kit, string key)
         {
             foreach (Outfit o in All)
                 if (o.Kit == kit && string.Equals(o.Key, key, StringComparison.Ordinal)) return o;
+            if (kit == CharacterRigKit.Rig13)
+                foreach (Outfit o in Rig13Villagers)
+                    if (string.Equals(o.Key, key, StringComparison.Ordinal)) return o;
             if (kit == CharacterRigKit.Rig12)
                 foreach (Outfit o in Rig12Villagers)
                     if (string.Equals(o.Key, key, StringComparison.Ordinal)) return o;
@@ -295,6 +363,15 @@ namespace HiddenHarbours.Tools.RigBaking
             string g = kit.GlobalName;
             // The cast's own ramps go into every kit the cast is baked from: rig 10, and rig 12 since Hector Bernard
             // moved there (2026-12-15) in his drab. One definition (CastRamps), the same steps on both rigs.
+            if (kit == CharacterRigKit.Rig13)
+            {
+                if (host.EvaluateBool("typeof globalThis.__hhPeople==='undefined'"))
+                {
+                    InstallCastRamps(host, g);
+                    InstallPeople(host);
+                }
+                return;
+            }
             if (kit == CharacterRigKit.Rig10 || kit == CharacterRigKit.Rig12) InstallCastRamps(host, g);
             if (kit == CharacterRigKit.Rig12 && !host.EvaluateBool($"!!{g}.castPalette10"))
             {

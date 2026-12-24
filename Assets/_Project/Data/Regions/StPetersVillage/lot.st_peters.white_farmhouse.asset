@@ -15,23 +15,23 @@ MonoBehaviour:
   Id: "lot.st_peters.white_farmhouse"
   BuildingId: "building.stp_white_farmhouse"
   BakeKey: "whiteFarmhouse"
-  StreetId: "route.stpeters.farm_walk"
-  Position: {x: 42.301, y: 16.78}
-  DoorOffset: {x: -3.84, y: 0.0}
+  StreetId: "route.stpeters.cross_walk_east"
+  Position: {x: 39.2, y: 16.9}
+  DoorOffset: {x: 0, y: -3.195}
   FootprintId: "footprint.st_peters.white_farmhouse"
   FacingCell: 4
-  Entry: "left"
-  DoorFaces: "W"
+  Entry: "front"
+  DoorFaces: "S"
   RoofTop: 26.97
   ArtBottom: 12.09
-  Gate: {x: 35.15, y: 18.9}
-  Approach: {x: 34.0, y: 18.9}
+  Gate: {x: 39.2, y: 12.2}
+  Approach: {x: 39.2, y: 11}
   Outline:
-  - {x: 35.15, y: 11.5}
-  - {x: 49.5, y: 11.5}
-  - {x: 49.5, y: 26.615}
-  - {x: 35.15, y: 26.615}
+  - {x: 32.7, y: 12.2}
+  - {x: 47.4, y: 12.2}
+  - {x: 47.4, y: 21.8}
+  - {x: 32.7, y: 21.8}
   SetbackMetres: 0.5
-  FrontageMetres: 23.515
-  DepthMetres: 14.35
+  FrontageMetres: 14.70
+  DepthMetres: 14.935
   WalkId: "route.stpeters.white_farmhouse_walk"

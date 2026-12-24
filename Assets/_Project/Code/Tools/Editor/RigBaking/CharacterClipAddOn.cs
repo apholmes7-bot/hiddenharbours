@@ -61,6 +61,35 @@ namespace HiddenHarbours.Tools.RigBaking
             "CharacterIso12.KEYED.clips",
             "CharacterIso12.KEYED.clips");
 
+        // LIFE owns the names registered by helm, dance and work. Evaluate that
+        // list only after all four have run. Keep unused sets out of the skin.
+        static CharacterClipAddOn Module13(string part, string check, string added = "[]", string taken = "[]") =>
+            new CharacterClipAddOn("rig13-" + part,
+                $"docs/art/rigs/character/rig13/Art/characterIsoRig13.{part}.js",
+                "CharacterIso13." + check, added, taken);
+
+        public static readonly CharacterClipAddOn Keyed13 =
+            Module13("keyed", "KEYED.clips.length===20", "CharacterIso13.KEYED.clips", "CharacterIso13.KEYED.clips");
+
+        public static readonly CharacterClipAddOn[] Rig13 =
+        {
+            Keyed13,
+            Module13("stow", "STOW.VERSION==='1.3.0'",
+                "CharacterIso13.STOW.showClips.concat(CharacterIso13.STOW.clips,CharacterIso13.STOW.carryClips)",
+                "CharacterIso13.STOW.carryClips"),
+            Module13("tavern", "TAVERN.VERSION==='1.2.0'", "CharacterIso13.TAVERN.clips", "CharacterIso13.TAVERN.clips"),
+            Module13("kitchen", "KITCHEN.clips.length===2", "CharacterIso13.KITCHEN.clips"),
+            Module13("tavernHold", "TAVERN_HOLD.clips.length===12", "CharacterIso13.TAVERN_HOLD.clips"),
+            Module13("closing", "CLOSING.clips.length===5", "CharacterIso13.CLOSING.clips"),
+            Module13("life", "LIFE!=null", "CharacterIso13.LIFE.names()"),
+            // The calibrated bake stamps the hull keys with their seat and grip pins.
+            // General extraction would key all three drive rows as "drive".
+            Module13("helm", "HELM!=null",
+                "Object.keys(CharacterIso13.ANIMS).filter(n=>/^(drive_helm_|astride_helm_|row_oars$)/.test(n))"),
+            Module13("dance", "DANCE!=null"),
+            Module13("work", "WORK!=null"),
+        };
+
         /// <summary>A short name, for messages.</summary>
         public readonly string Name;
 

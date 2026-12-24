@@ -22,12 +22,16 @@ namespace HiddenHarbours.Tests.EditMode
         }
 
         [Test]
-        public void HeldWestHomesAndHearth_KeepTheirMainPositions()
+        public void RoseStreetAndHearth_MatchTheHallSquarePlan()
         {
-            CheckPosition(StPetersBuilder.RedSaltboxPos, 25f, 8f);
-            CheckPosition(StPetersBuilder.WhiteFarmhousePos, 21f, 26f);
-            CheckPosition(StPetersShops.PostOfficePos, 15f, 43f);
-            CheckPosition(StPetersBuilder.VillageHearthPos, 0f, 14f);
+            // Both yards now face the southern street. The post office is on its actual lot.
+            CheckLot("red_saltbox", StPetersBuilder.RedSaltboxPos);
+            CheckLot("white_farmhouse", StPetersBuilder.WhiteFarmhousePos);
+            CheckLot("post_office", StPetersShops.PostOfficePos);
+            CheckPosition(StPetersBuilder.RedSaltboxPos, 23.4f, 18f);
+            CheckPosition(StPetersBuilder.WhiteFarmhousePos, 39.2f, 16.9f);
+            CheckPosition(StPetersShops.PostOfficePos, 16.5f, 35.766f);
+            CheckPosition(StPetersBuilder.VillageHearthPos, 5.6f, 13.6f);
             Assert.That(StPetersWoods.VillageClearingRadius, Is.EqualTo(44f));
         }
 

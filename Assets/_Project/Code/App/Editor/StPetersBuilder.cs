@@ -725,7 +725,7 @@ namespace HiddenHarbours.App.Editor
         /// facing east and planted the woods through the schoolhouse. So the cottage left and the anchor
         /// stayed, renamed for what it always meant.
         /// </summary>
-        public static readonly Vector3 VillageHearthPos = new Vector3(0f, 14f, 0f);
+        public static readonly Vector3 VillageHearthPos = new Vector3(5.6f, 13.6f, 0f);
 
         /// <summary>
         /// Ginny's mark IN THE VILLAGE — where she stands through the working day, and
@@ -838,8 +838,8 @@ namespace HiddenHarbours.App.Editor
         // the SALTBOX on the east side and the SAGE COTTAGE on the south, the last house before the shore.
         public static readonly Vector3 SchoolPos         = new Vector3(-11.4f, 35.423f, 0f);
         public static readonly Vector3 GeneralStorePos   = new Vector3(2.5f, 35.422f, 0f);
-        public static readonly Vector3 WhiteFarmhousePos = new Vector3( 21f,  26f, 0f);
-        public static readonly Vector3 RedSaltboxPos     = new Vector3( 25f,   8f, 0f);
+        public static readonly Vector3 WhiteFarmhousePos = new Vector3(39.2f, 16.9f, 0f);
+        public static readonly Vector3 RedSaltboxPos     = new Vector3(23.4f, 18f, 0f);
         public static readonly Vector3 SageCottagePos    = new Vector3(-21.5f, 41.643f, 0f);
         public static readonly Vector3 HarbourGablePos   = new Vector3(-6.25f, 46.125f, 0f);
         public static readonly Vector3 CreamSaltboxPos   = new Vector3(28.5f, 35.704f, 0f);
@@ -851,13 +851,8 @@ namespace HiddenHarbours.App.Editor
         // warning: nothing in placement may assume a facing count). It is the ground between the hearth
         // and the spawn: the midpoint of the two, which is where the life is.
         //
-        // ⚠ It is the midpoint of the HEARTH, not of Ginny's cottage. Those were the same point until
-        // 2026-08-16; they are not any more, and the green stayed with the village. Reading
-        // StPetersGinnyPlot.CottagePos here would drag the green — and every door on the island turned
-        // toward it — 85 m east into the woods.
-        public static Vector2 VillageGreen =>
-            (new Vector2(VillageHearthPos.x, VillageHearthPos.y) +
-             new Vector2(StartSpawnPos.x, StartSpawnPos.y)) * 0.5f;
+        // The slip and bar roads still meet here after the hearth moved into Hall Square.
+        public static Vector2 VillageGreen => new Vector2(2.5f, 7f);
 
         /// <summary>Whose counter the general store's is — the seller id every vendor on it carries, and
         /// the id a catalog row in Marguerite's dialogue opens her book against. Stock is CONTENT now

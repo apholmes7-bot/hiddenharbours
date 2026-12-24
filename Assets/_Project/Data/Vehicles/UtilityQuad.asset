@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: UtilityQuad
   m_EditorClassIdentifier: HiddenHarbours.Vehicles::HiddenHarbours.Vehicles.VehicleDef
   Id: vehicle.utility_quad
+  Dash: {fileID: 11400000, guid: 6077400fa33a56849b2c63e06c7b191c, type: 2}
   DisplayName: Utility Quad 4x4
   KindToken: road_vehicle
   Mesh: {fileID: 11400000, guid: 65940ec0a9c03aa4db75a8373e137abe, type: 2}

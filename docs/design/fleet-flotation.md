@@ -444,3 +444,7 @@ row exactly, with `WakeSternOffsetMeters` half her rig's loft length `L` (seiner
 11.0, tug 10.6). Their gameplay `DraughtMeters` follow the 1/0.38 rule to the fleet's 0.05 m: seiner 3.05,
 lifeboat 3.70, dragger 2.50, tug 4.20. The lifeboat's and the tug's are deep for their length because their
 drawn drafts are (see above); move the drawn draft first if they read deep, and these follow.
+
+**Mussel boat (2026-12-23).** Her 10.5 m loft puts the wake 5.25 m aft. The 0.45 m drawn draft
+gives 1.20 m gameplay draught after dividing by 0.38 and rounding to the nearest 0.05 m.
+The 0.80 m deck and 2.54 m clamp follow the table above. The actual half-beam is 2.25 m.

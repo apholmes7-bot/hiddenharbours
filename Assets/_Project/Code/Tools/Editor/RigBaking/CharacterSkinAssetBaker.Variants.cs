@@ -32,6 +32,9 @@ namespace HiddenHarbours.Tools.RigBaking
             (CharacterRigKit.Rig12, "fisher"),
             (CharacterRigKit.Rig12, "nan"),
             (CharacterRigKit.Rig12, "boy"),
+            (CharacterRigKit.Rig13, "fisher"),
+            (CharacterRigKit.Rig13, "nan"),
+            (CharacterRigKit.Rig13, "boy"),
         };
 
         /// <summary>The variant's file stem and id tail: <c>fisher_rig11</c>.</summary>
@@ -85,9 +88,16 @@ namespace HiddenHarbours.Tools.RigBaking
 
             CharacterSkinDef def = bake.Def;
             def.Id = VariantIdFor(kit, preset);
+            if (kit == CharacterRigKit.Rig13 && CharacterOutfits.Has(kit, preset))
+            {
+                SelectPersonalIdles(def);
+                def.MeshStates = Array.ConvertAll(def.Clips, clip => clip.StateKey);
+                foreach (var clip in def.Clips)
+                    if (!clip.KeysWellFormed(def.BoneCount)) throw new InvalidOperationException(preset + "/" + clip.StateKey);
+            }
             def.ReachPx = CharacterSkinPose.MeasureReach(def);
 
-            if (created)
+            if (created && def.MeshStates.Length == 0)
             {
                 var states = new List<string>();
                 foreach (string state in CastMeshStates)
@@ -127,8 +137,22 @@ namespace HiddenHarbours.Tools.RigBaking
         /// the closing marker; a fresh worktree's first run skips <c>-executeMethod</c>.</summary>
         public static void BakeNextVariantsCli() => BakeNextVariantsOf(null);
 
-        /// <summary>Headless entry (<c>-executeMethod</c>): only rig 12's proposal skins of
-        /// <see cref="NextVariants"/>, so the rig 11 assets are not rewritten by the same run.</summary>
+        static void SelectPersonalIdles(CharacterSkinDef def)
+        {
+            var personal = CharacterOutfits.PersonalIdles(def.Preset);
+            if (personal.Length == 0) return;
+            def.Clips = Array.FindAll(def.Clips, clip =>
+                !clip.Anim.StartsWith("idle", StringComparison.Ordinal) ||
+                clip.Anim.Length == 4 || !char.IsUpper(clip.Anim[4]) ||
+                Array.IndexOf(personal, clip.Anim) >= 0);
+            foreach (string state in personal)
+                if (!def.TryGetClip(state, out _)) throw new InvalidOperationException(def.Preset + "/" + state);
+        }
+
+        // The three trial skins have been promoted. Refresh the entire catalog
+        // so the trial entry point cannot erase the calibrated player states.
+        public static void BakeRig13VariantsCli() => BakePlayer13Cli();
+
         public static void BakeRig12VariantsCli() => BakeNextVariantsOf(CharacterRigKit.Rig12);
 
         /// <summary>Headless entry (<c>-executeMethod</c>): the villagers moved to rig 12
@@ -167,7 +191,7 @@ namespace HiddenHarbours.Tools.RigBaking
                 int baked = 0;
                 foreach ((CharacterRigKit kit, string preset) in NextVariants())
                 {
-                    if (only != null && kit != only) continue;
+                    if (kit == CharacterRigKit.Rig13 || (only != null && kit != only)) continue;
                     current = VariantStem(kit, preset);
                     BakeVariant(kit, preset);
                     baked++;

@@ -1,0 +1,56 @@
+{
+ "schema": "hh.helm-piece/1",
+ "id": "helm_piece.sonar",
+ "name": "fish sonar: a ring picture of the water round her",
+ "size": [112, 144],
+ "scale": "drawn at 1 art px; shown at the strip's whole-number scale on a desktop, three art px to two on a phone; never rotated",
+ "kind": "band piece, no plate of its own",
+ "proposal": true,
+ "class": "housing",
+ "stack": "body, then each part in the order listed, then overlay",
+ "frame_at": "frame i of state row r (0 day, 1 night) is the cell at x = (i % columns) * cell.w, y = (r * lines_per_state + i // columns) * cell.h",
+ "body": {
+  "sheet": "sheets/pieces/sonar_body.png",
+  "cell": [112, 144],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "overlay": {
+  "sheet": "sheets/pieces/sonar_overlay.png",
+  "cell": [112, 144],
+  "cells": [
+   "day",
+   "night",
+   "off",
+   "broken"
+  ]
+ },
+ "parts": [
+  {
+   "name": "sweep",
+   "at": [16, 20],
+   "cell": [81, 81],
+   "drive": "frame = the sweep, 15 degrees each",
+   "value": "the sonar beam; the schools are samples, the game would draw its own",
+   "sheet": "sheets/pieces/sonar_sweep.png",
+   "frames": 24,
+   "columns": 24,
+   "lines_per_state": 1,
+   "rows": [
+    "both"
+   ]
+  }
+ ],
+ "hits": {
+  "screen": {
+   "x": 12,
+   "y": 16,
+   "w": 88,
+   "h": 88
+  }
+ }
+}
