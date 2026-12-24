@@ -704,6 +704,8 @@ MonoBehaviour:
     SeaSurcharge: 0.6
     BurnScale: 1
     LowFuelFraction: 0.15
+    DryTankCrawlKnots: 1.5
+    DryTankEaseSeconds: 1.5
     NewBoatArrivesFull: 1
   StarterPotKit:
   - TrapDefId: trap.crab

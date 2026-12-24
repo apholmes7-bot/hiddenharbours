@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe34eef480b74a4891fdec95103fd6f3, type: 3}
+  m_Name: TheEndOfTheCheese
+  m_EditorClassIdentifier: HiddenHarbours.World::HiddenHarbours.World.ConversationDef
+  Id: conversation.the_end_of_the_cheese
+  Participants:
+  - {fileID: 11400000, guid: 5db3b957dab246c690b124962e23bc1c, type: 2}
+  - {fileID: 11400000, guid: af30118630634b70915595e0e002c834, type: 2}
+  Lines:
+  - SpeakerIndex: 0
+    Text: 'Bread, and the end of that cheese.'
+    Voice: {fileID: 0}
+  - SpeakerIndex: 1
+    Text: 'That''s the last of it.'
+    Voice: {fileID: 0}
+  - SpeakerIndex: 0
+    Text: 'Then it was waiting for me.'
+    Voice: {fileID: 0}
+  RegionId: region.st_peters
+  StationId: station.st_peters.store_counter
+  RadiusMetres: 3
+  EarliestHour: 13.2667
+  LatestHour: 13.4833
+  When:
+    Days: 2
+    Seasons: 0
+    FirstDay: 0
+    LastDay: 0
+    FromHour: 0
+    ToHour: 0
+    Tide: 0
+    Sky: 0
+    Wind: 0
+    FogEarlierFrom: 0
+    FogEarlierTo: 0
+    FogGoneBy: 0
+  Repeatable: 0
+  GapSeconds: 3600
