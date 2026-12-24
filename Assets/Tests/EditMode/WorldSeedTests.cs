@@ -32,6 +32,7 @@ namespace HiddenHarbours.Tests.EditMode
 
         readonly List<Object> _made = new List<Object>();
         string _dir, _file, _fixedBefore;
+        IDisposable _drawing;
 
         static GameConfig Config() => AssetDatabase.LoadAssetAtPath<GameConfig>("Assets/_Project/Data/Config/GameConfig.asset");
         static WindProfileDef IslandWind() => AssetDatabase.LoadAssetAtPath<WindProfileDef>("Assets/_Project/Data/Wind/Wind_StPeters.asset");
@@ -61,6 +62,7 @@ namespace HiddenHarbours.Tests.EditMode
             _file = Path.Combine(_dir, SaveStore.DefaultFileName);
             _fixedBefore = System.Environment.GetEnvironmentVariable(WorldSeeds.FixedSeedVariable);
             System.Environment.SetEnvironmentVariable(WorldSeeds.FixedSeedVariable, null);
+            _drawing = WorldSeeds.Unfixed();
             GameServices.Reset();
             ShellFlow.Reset();
         }
@@ -72,6 +74,7 @@ namespace HiddenHarbours.Tests.EditMode
             _made.Clear();
             GameServices.Reset();
             ShellFlow.Reset();
+            _drawing.Dispose();
             System.Environment.SetEnvironmentVariable(WorldSeeds.FixedSeedVariable, _fixedBefore);
             Directory.Delete(_dir, recursive: true);
         }

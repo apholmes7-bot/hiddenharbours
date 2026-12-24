@@ -46,6 +46,15 @@ namespace HiddenHarbours.Core
             return before;
         }
 
+        /// <summary><b>For the tests of the draw itself.</b> Lifts what <see cref="Fix"/> holds until the answer is
+        /// disposed. <see cref="FixedSeedVariable"/> still counts.</summary>
+        internal static IDisposable Unfixed()
+        {
+            var before = new Unfix(s_fixed);
+            s_fixed = 0;
+            return before;
+        }
+
         private sealed class Unfix : IDisposable
         {
             private readonly int _before;
