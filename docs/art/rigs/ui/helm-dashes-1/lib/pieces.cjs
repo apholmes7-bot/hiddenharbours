@@ -92,9 +92,20 @@ const LEVERS = [
   () => leverPiece('levers_red3', 'three red-knobbed levers on a steel quadrant, one to each end and one for both', 112, [['lever_a', 24, redK], ['lever_b', 56, redK], ['lever_c', 88, redK]], quadrant(M.ALLOY, 2, 112), { lamps: [['gear', 40], ['gear_b', 72]] }),
   () => leverPiece('lever_side', 'one side-mounted lever with a palm grip, black box', 72, [['lever_a', 36, { ramp: P.RUBBER.slice(1), style: 'tee', shaft: 8, sr: P.GRAPH }]], (c) => { plate(c, 10, 84, 52, 52, 8, P.GRAPH, 3, { edge: 3 }); c.rect(16, 90, 38, 2, P.GRAPH[5]); screw(c, 18, 130); screw(c, 52, 130); }, { lamps: [['gear', 36]] }),
   () => leverPiece('lever_brass1', 'one old brass lever with a wooden knob', 72, [['lever_a', 36, { ramp: M.KNOBW, style: 'ball', r: 11, sr: [P.BRASS[0], P.BRASS[0], P.BRASS[2], P.BRASS[3], P.BRASS[4]] }]], (c) => { plate(c, 12, 86, 48, 48, 4, P.BRASS, 2, { edge: 2 }); screw(c, 18, 92, P.BRASS.concat(P.BRASS[4])); screw(c, 52, 92, P.BRASS.concat(P.BRASS[4])); screw(c, 18, 128, P.BRASS.concat(P.BRASS[4])); screw(c, 52, 128, P.BRASS.concat(P.BRASS[4])); }, { lamps: [['gear', 36]] }),
+  () => leverPiece('lever_red1', 'one steel lever with a red ball, on a grey box', 72, [['lever_a', 36, { ramp: M.RUSTR, style: 'ball', r: 11 }]], (c) => { plate(c, 10, 86, 52, 48, 5, M.STEELG, 2, { edge: 3 }); c.rect(16, 90, 38, 2, M.STEELG[4]); screw(c, 18, 128); screw(c, 52, 128); }, { lamps: [['gear', 36]] }),
+  () => leverPiece('lever_cord1', 'one galvanised lever, its grip served in line', 72, [['lever_a', 36, { ramp: M.ROPE, style: 'ball', r: 12, sr: [P.STEEL[0], P.STEEL[1], P.STEEL[2], P.STEEL[3], P.STEEL[4]] }]], (c) => { plate(c, 10, 88, 52, 46, 2, M.OILED, 3, { edge: 2 }); screw(c, 17, 95); screw(c, 53, 95); screw(c, 17, 128); screw(c, 53, 128); }, { lamps: [['gear', 36]] }),
+  () => leverPiece('lever_white1', 'one chrome lever with a white ball, on a white box', 72, [['lever_a', 36, { ramp: P.WHT, style: 'ball', r: 11 }]], (c) => { plate(c, 10, 86, 52, 48, 12, M.GEL, 3, { edge: 3 }); c.rect(18, 90, 34, 2, M.GEL[6]); }, { lamps: [['gear', 36]] }),
   () => leverPiece('levers_sticks4', 'four tall sticks: two throttles, two shifts', 120, [['shift_a', 20, { ramp: P.RED.slice(1), r: 7, shaft: 4, reach: 30 }], ['shift_b', 46, { ramp: P.RED.slice(1), r: 7, shaft: 4, reach: 30 }], ['throttle_a', 74, { ramp: P.CHR, r: 8, shaft: 5, reach: 40 }], ['throttle_b', 100, { ramp: P.CHR, r: 8, shaft: 5, reach: 40 }]], (c) => { plate(c, 4, 90, 112, 44, 6, M.BLACKG, 2, { edge: 2 }); c.rect(8, 93, 102, 2, M.BLACKG[5]); screw(c, 12, 128); screw(c, 106, 128); c.rect(58, 96, 3, 34, M.BLACKG[0]); }),
   () => leverPiece('levers_chrome2', 'two chrome levers with black palm grips', 88, [['lever_a', 26, { ramp: P.RUBBER.slice(1), style: 'tee', shaft: 7 }], ['lever_b', 62, { ramp: P.RUBBER.slice(1), style: 'tee', shaft: 7 }]], (c) => { plate(c, 6, 90, 76, 44, 10, P.CHR, 3, { edge: 3 }); c.rect(14, 94, 58, 2, P.CHR[5]); }, { lamps: [['gear', 44]] }),
 ];
+
+// ---- a small rev counter: the speed log's case and ticks, the rev counter's own sign and red zone --------------------
+function smallTach(emit) {
+  let S0; const J = bare('speed', (n, q) => { S0 = q; return emit(n, q); }), rd = (n) => readCanvas(path.join(SHARED, 'sheets', n + '_body.png')), T = rd('tach'), c = S0.copy(); J.id = 'helm_piece.tach_small'; J.name = 'a small rev counter'; J.kind = 'the speed log with the rev counter sign and red zone'; J.reads = 'needle against the ticks, red zone at the top end, engine symbol on the face'; delete J.bare_of;
+  for (let s = 0; s < 4; s++) { const o = s * 88, t = s * 112, face = T.get(t + 56, 105), red = T.get(t + 97, 68); c.rect(o + 36, 80, 16, 11, face);
+    for (let y = 0; y < 11; y++) for (let x = 0; x < 14; x++) { const q = T.get(t + 49 + x, 85 + y); if (q >= 0) c.rect(o + 37 + x, 80 + y, 1, 1, q); }
+    for (let y = -31; y <= 31; y++) for (let x = -31; x <= 31; x++) { const d = Math.sqrt(x * x + y * y), a = Math.atan2(x, -y) * 180 / Math.PI; if (d >= 27.5 && d < 30.5 && a >= 82 && a <= 121) c.rect(o + 44 + x, 70 + y, 1, 1, red); } }
+  J.body.sheet = emit('tach_small_body', c.clean()); return J; }
 
 // ---- the old hull's red breakers: the shared rockers, their caps red ------------------------------------------
 function breakers(emit) {
@@ -156,4 +167,4 @@ const EXTRA = [phoneSwitches, sonar, roundRadar, orangeRadio,
   () => lampBank('panel_lamps', 'the light panel: navigation, deck and hold lights', 88, 3, 4, ['nav', 'deck', 'cabin'], { ramp: M.JOIN, b: 3, on: P.AMB[6], value: 'which lights burn' }),
   () => lampBank('tank_pumps', 'the live tanks: a lamp for each pump', 64, 2, 4, ['water'], { ramp: M.ALLOY, b: 3, value: 'the live-tank pumps' }),
 ];
-module.exports = { STATES, H, IDS, SHARED, ICONS, icon, Piece, record, bare, bareCell, PLATES, wheelPiece, LEVERS, EXTRA, breakers, night, leverFrame, CLASSOF };
+module.exports = { STATES, H, IDS, SHARED, ICONS, icon, Piece, record, bare, bareCell, PLATES, wheelPiece, LEVERS, EXTRA, breakers, smallTach, night, leverFrame, CLASSOF };

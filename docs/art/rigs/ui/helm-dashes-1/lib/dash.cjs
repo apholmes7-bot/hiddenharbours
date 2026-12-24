@@ -43,14 +43,17 @@ function wet(c, seed, y0) {   // spray: the board one step down its own ramp, wi
 const four = (r) => { const q = r.map((h) => (typeof h === 'string' ? hx(h) : h)), n = q.length; return n >= 5 ? [q[Math.floor(n * 0.2)], q[Math.floor(n * 0.42)], q[Math.floor(n * 0.62)], q[Math.floor(n * 0.82)]] : [q[0], q[Math.min(1, n - 1)], q[Math.min(1, n - 1)], q[n - 1]]; };
 
 function render(spec, emit, forget) {
-  const n = spec.no, id = String(n).replace('.5', 'b').padStart(n % 1 ? 3 : 2, '0') + '_' + spec.id, sts = ['day', 'night', 'off', 'broken'].concat(spec.open ? ['wet', 'wet_night'] : []), kind = spec.kind || 'band';
+  const n = spec.no, id = spec.file || String(n).replace('.5', 'b').padStart(n % 1 ? 3 : 2, '0') + '_' + spec.id, sts = ['day', 'night', 'off', 'broken'].concat(spec.open && !spec.dry ? ['wet', 'wet_night'] : []), kind = spec.kind || 'band';
   const J = { schema: 'hh.helm-dash/1', id: 'helm_dash.' + spec.id, no: n, name: spec.name, kind, hulls: spec.hulls, places: spec.places || null, open: !!spec.open, facts: spec.facts || {}, tells: spec.tells };
+  if (spec.paint) J.paint = spec.paint;
   // the paints
   const table = {}; let T = null; if (spec.paints) { for (const [k, r] of Object.entries(spec.paints())) { const f = four(r); f.forEach(admit); table[k] = { day: f.map(hex), night: f.map((c) => hex(NIGHT.get(c))), lamp1: f.map((c) => hex(LAMP1.get(c))), lamp2: f.map((c) => hex(LAMP2.get(c))) }; } T = four(Object.values(spec.paints())[0]); }
   const cv = (w, h, ox) => { const c = new Canvas(w, h); c.ox = ox || 0; return c; };
   const inState = (s, w, h, ox, paint, broken, lamps, warm) => { let c = cv(w, h, ox); paint(c); if (s === 'broken' && broken) broken(c); if (s.startsWith('wet')) { c = wet(c, n * 101 + w, 10); c.ox = ox || 0; } c.clean(); const nt = s === 'night' || s === 'wet_night'; if (nt) { c = dark(c, lamps, warm); c.ox = ox || 0; } for (const l of lamps) lampBody(c, l, nt); return c.clean(); };
   const stack = (name, w, h, ox, paint, broken, lamps) => { const S0 = new Canvas(w, h * sts.length); sts.forEach((s, i) => S0.blit(inState(s, w, h, ox, paint, broken, lamps || []), 0, i * h)); return { sheet: emit(id + '_' + name, S0), cell: [w, h], states: sts }; };
   const trimOf = (name, w, h, draw, lamps) => { const c = cv(w, h, 0); draw(c, T); c.clean(); let y0 = h, y1 = 0, x0 = w, x1 = 0; for (let i = 0; i < c.a.length; i++) if (c.a[i] >= 0) { const y = (i / w) | 0, x = i % w; y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1); x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1); } const cw = x1 - x0, ch = y1 - y0, nt = dark(c, lamps), S1 = new Canvas(cw, ch * 2); S1.blit(c, 0, 0, x0, y0, cw, ch); S1.blit(nt, 0, ch, x0, y0, cw, ch); return { sheet: emit(id + '_' + name, S1), cell: [cw, ch], at: [x0, y0], states: ['day', 'night'] }; };
+  // a layer of its own over the panel, day and night: the things on the ledge (warm: a lamp's far reach at least)
+  const layerOf = (name, draw, lamps, warm) => { const c = cv(1280, 144, 0); draw(c); c.clean(); const nt = dark(c, lamps, warm).clean(), w = c.w; let x0 = w, x1 = 0, y0 = 144, y1 = 0; for (let i = 0; i < c.a.length; i++) if (c.a[i] >= 0) { const y = (i / w) | 0, x = i % w; x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1); y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1); } const cw = x1 - x0, ch = y1 - y0, o = new Canvas(cw, ch * 2); o.blit(c, 0, 0, x0, y0, cw, ch); o.blit(nt, 0, ch, x0, y0, cw, ch); return { sheet: emit(id + '_' + name, o), cell: [cw, ch], at: [x0, y0], states: ['day', 'night'] }; };
   if (spec.paints) J.trim = { default: Object.keys(table)[0], note: 'the sheet wears the default paint; for another, swap the four colours of each row for hers, step for step', paints: table };
   if (kind === 'stern') {
     J.tiller = spec.tiller; J.stern = stack('stern', 384, 96, 0, spec.stern, spec.broken, []); J.stern.at = [0, 160]; J.stern.pivot = spec.pivot; J.stern.canvas = [384, 256]; if (spec.trim) J.stern.trim = trimOf('trim', 384, 96, spec.trim, []); J.lists = spec.lists; return finish(); }
@@ -64,6 +67,10 @@ function render(spec, emit, forget) {
     for (const v of spec.variants) { const key = v.len || 'panel'; if (!by[key]) by[key] = doPanel(v.len ? 'panel_' + v.len : 'panel', v); let si; if (spec.sill) { const sk = v.sillKey; if (SK[sk] == null) { SK[sk] = sills.length; sills.push(v); } si = SK[sk] + 1; } J.variants.push({ id: v.id, hulls: v.hulls, length: v.len, panes: v.panes, panel: by[key], sill: si, lists: v.lists ? v.lists : undefined }); }
     J.panel = Object.values(by)[0]; if (spec.sill) { J.sills = {}; for (const v of sills) J.sills[v.sillKey] = { sheet: emit(id + '_sill_' + v.sillKey, stackSill(v)), cell: [1280, 8], states: sts }; for (const v of J.variants) v.sill = J.sills[sills[v.sill - 1].sillKey]; }
   } else J.panel = doPanel('panel', null);
+  // the line in her hull's own colour: drawn in white and greys, multiplied by the hull's stripe when shown
+  if (spec.line) J.line = Object.assign(layerOf('line', spec.line, lampsOf(), false), { ramp: spec.lineRamp, shows: spec.lineShows });
+  // what stands on the ledge: the neutral things, and a neighbour's own on his boat alone
+  if (spec.ledge) { const lm = spec.ledgeLamps || lampsOf(); J.ledge = layerOf('ledge', (c) => spec.ledge(c, null), lm, true); if (spec.owner) J.owned = Object.assign({ owner: spec.owner }, layerOf('ledge_own', (c) => spec.ledge(c, spec.owner), lm, true)); }
   function stackSill(v) { const o = new Canvas(1280, 8 * sts.length); sts.forEach((s, i) => { let c = cv(1280, 8, 0); spec.sill(c, v); if (s.startsWith('wet')) c = c.map((q) => WETMAP.get(q)); c.clean(); if (s === 'night' || s === 'wet_night') c = dark(c, []); o.blit(c, 0, i * 8); if (i === 0) forget.classes[id + '_sill_' + v.sillKey] = c; }); return o; }
   
   // side tile: left then right; caps: left then right

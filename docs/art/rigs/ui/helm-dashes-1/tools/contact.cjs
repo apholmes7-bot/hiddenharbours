@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path'), { encode, hx, P, Canvas, mk, rgb, readCanvas } = require('../lib/px.cjs');
 const { disk, specs, ROOT } = require('./build.cjs'), { shower, big, onto } = require('../lib/show.cjs'), C = require('../page/compose.js'), rigs = require('../lib/rigs.cjs');
 const b = disk(), s = shower(b), only = process.argv[2] && process.argv[2].split(','), out = path.join(ROOT, 'contact'), SEA = hx('#3d5a68'), GREY = hx('#262b30');
-const save = (n, c) => fs.writeFileSync(path.join(out, n), encode(c.w, c.h, c.rgba())), tag = (d) => String(d.no).replace('.5', 'b').padStart(d.no % 1 ? 3 : 2, '0') + '_' + d.id.replace('helm_dash.', '');
+const save = (n, c) => fs.writeFileSync(path.join(out, n), encode(c.w, c.h, c.rgba())), tag = (d) => d.panel ? path.basename(d.panel.sheet, '.png').replace(/_panel(_\w+)?$/, '') : String(d.no).replace('.5', 'b').padStart(d.no % 1 ? 3 : 2, '0') + '_' + d.id.replace('helm_dash.', '');
 const SP = {}; for (const q of specs()) SP['helm_dash.' + q.id] = q;
 // her hull from astern, or her cabin with its roof off, cut to a tile
 function beside(d, W, Ht) {
