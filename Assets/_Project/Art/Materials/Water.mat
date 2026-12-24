@@ -168,10 +168,10 @@ Material:
     - _FoamWidth: 1.74
     - _HeightMax: 6
     - _HeightMin: -4
-    - _MoonGlitter: 1
+    - _MoonGlitter: 2
     - _MoonGlitterLength: 9
     - _MoonSize: 1.2
-    - _MoonStrength: 0.9
+    - _MoonStrength: 1.8
     - _NightSoftness: 0.3
     - _NightStart: 0.35
     - _NoiseScale: 0.35
